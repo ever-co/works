@@ -4463,96 +4463,96 @@
             "workAgent": {
                 "sections": {
                     "agent": {
-                        "title": "Work agent planning",
-                        "description": "Prepare approval-ready Work plans from high-level build requests. Live execution stays blocked until an executor is connected."
+                        "title": "Lập kế hoạch của Work Agent",
+                        "description": "Chuẩn bị các kế hoạch Work sẵn sàng để phê duyệt từ những yêu cầu dựng ở mức tổng quát. Việc thực thi thật vẫn bị chặn cho đến khi kết nối một trình thực thi."
                     },
                     "guardrails": {
-                        "title": "Guardrails",
-                        "description": "Set hard limits that future live execution must follow before creating Works, adding items, or spending budget."
+                        "title": "Rào chắn",
+                        "description": "Đặt các giới hạn cứng mà việc thực thi thật trong tương lai phải tuân theo trước khi tạo Works, thêm mục hoặc chi tiêu ngân sách."
                     },
                     "queue": {
-                        "title": "Queue a build request",
-                        "description": "Give the agent a broad instruction. It creates an approval-ready plan inside your guardrails."
+                        "title": "Đưa yêu cầu dựng vào hàng đợi",
+                        "description": "Giao cho agent một chỉ dẫn tổng quát. Agent sẽ tạo một kế hoạch sẵn sàng để phê duyệt trong phạm vi rào chắn của bạn."
                     },
                     "liveRun": {
-                        "title": "Live run",
-                        "description": "Current state and recent agent activity."
+                        "title": "Lượt chạy hiện tại",
+                        "description": "Trạng thái hiện tại và hoạt động gần đây của agent."
                     },
                     "recentGoals": {
-                        "title": "Recent build requests",
-                        "description": "Pending, running, and completed Work agent instructions."
+                        "title": "Yêu cầu dựng gần đây",
+                        "description": "Các chỉ dẫn cho Work Agent đang chờ, đang chạy và đã hoàn tất."
                     },
                     "autoGenerateIdeas": {
-                        "title": "Auto-generate Ideas",
-                        "description": "How often the platform suggests new Ideas across your account, and how many it suggests per cycle. Applies to both standalone Ideas and Ideas spawned by your Missions."
+                        "title": "Tự động tạo Ý tưởng",
+                        "description": "Tần suất nền tảng đề xuất Ý tưởng mới trên toàn tài khoản của bạn và số lượng đề xuất mỗi chu kỳ. Áp dụng cho cả Ý tưởng độc lập lẫn Ý tưởng sinh ra từ các Sứ mệnh của bạn."
                     },
                     "autoBuildWorks": {
-                        "title": "Auto-build Works",
-                        "description": "How aggressively the platform builds Works from your Ideas without asking. Daily throttle caps how many Works the auto-builder may create in a 24h window; the Mission cap limits how many outstanding Ideas each Mission may queue at once."
+                        "title": "Tự động dựng Works",
+                        "description": "Mức độ chủ động của nền tảng khi dựng Works từ Ý tưởng của bạn mà không hỏi trước. Giới hạn hằng ngày quy định số Works tối đa mà trình tự động dựng có thể tạo trong 24 giờ; giới hạn Sứ mệnh quy định số Ý tưởng chờ xử lý tối đa mà mỗi Sứ mệnh có thể đưa vào hàng đợi cùng lúc."
                     },
                     "autoRetry": {
-                        "title": "Auto-retry policy",
-                        "description": "When an Idea build fails on a transient error (network blip, rate limit, upstream 5xx), the platform will retry automatically up to the cap with exponential backoff. Permanent failures (invalid input, unknown) never retry."
+                        "title": "Chính sách tự động thử lại",
+                        "description": "Khi việc dựng một Ý tưởng thất bại do lỗi tạm thời (mạng chập chờn, giới hạn tốc độ, lỗi 5xx từ dịch vụ nguồn), nền tảng sẽ tự động thử lại đến mức giới hạn với thời gian chờ tăng theo cấp số nhân. Các lỗi vĩnh viễn (đầu vào không hợp lệ, không xác định) không bao giờ được thử lại."
                     },
                     "accountBudgets": {
-                        "title": "Account-wide budgets",
-                        "description": "Optional ceiling on total spend across every Work, Idea, and Mission in your account each calendar month. When enabled and reached, the platform pauses Idea generation + auto-build until the next cycle (or overage if allowed)."
+                        "title": "Ngân sách toàn tài khoản",
+                        "description": "Hạn mức tùy chọn cho tổng chi tiêu của mọi Work, Ý tưởng và Sứ mệnh trong tài khoản của bạn mỗi tháng dương lịch. Khi được bật và chạm hạn mức, nền tảng sẽ tạm dừng việc tạo Ý tưởng và tự động dựng cho đến chu kỳ tiếp theo (hoặc tiếp tục vượt hạn mức nếu được cho phép)."
                     }
                 },
                 "fields": {
-                    "enabled": "Enable Work agent",
-                    "autoApproveLowImpact": "Auto-approve low-impact changes",
-                    "dailySuggestions": "Daily suggestions",
-                    "dryRunByDefault": "Dry run by default",
-                    "maxWorksPerRun": "Max Works per run",
-                    "maxItemsPerWork": "Max items per Work",
-                    "maxBudgetPerRun": "Max budget per run",
-                    "approvalThreshold": "Approval threshold",
-                    "confirmBeforeCreate": "Confirm before creating Works",
-                    "confirmBeforeDelete": "Confirm before deleting items",
-                    "dryRunThisGoal": "Dry run this build request",
-                    "autoGenerateCadenceMinutes": "Run every N minutes",
-                    "autoGenerateBatchSize": "Ideas per cycle",
-                    "autoBuildThrottlePerDay": "Daily auto-build cap",
-                    "missionDefaultOutstandingCap": "Default outstanding-Ideas cap per Mission (-1 = unlimited)",
-                    "maxAutoRetries": "Max retries (0–5)",
-                    "backoffSeconds": "Initial backoff (seconds, 10–3600)",
-                    "exponentialBackoffFactor": "Backoff factor (1.0–4.0)",
-                    "accountWideCapEnabled": "Set a monthly cap",
-                    "accountWideMonthlyCap": "Monthly spend cap (USD)",
-                    "accountWideAllowOverage": "Allow overage past the cap (with warning)"
+                    "enabled": "Bật Work Agent",
+                    "autoApproveLowImpact": "Tự động phê duyệt các thay đổi ít ảnh hưởng",
+                    "dailySuggestions": "Gợi ý hằng ngày",
+                    "dryRunByDefault": "Mặc định chạy thử",
+                    "maxWorksPerRun": "Số Works tối đa mỗi lượt chạy",
+                    "maxItemsPerWork": "Số mục tối đa mỗi Work",
+                    "maxBudgetPerRun": "Ngân sách tối đa mỗi lượt chạy",
+                    "approvalThreshold": "Ngưỡng phê duyệt",
+                    "confirmBeforeCreate": "Xác nhận trước khi tạo Works",
+                    "confirmBeforeDelete": "Xác nhận trước khi xóa mục",
+                    "dryRunThisGoal": "Chạy thử yêu cầu dựng này",
+                    "autoGenerateCadenceMinutes": "Chạy mỗi N phút",
+                    "autoGenerateBatchSize": "Số Ý tưởng mỗi chu kỳ",
+                    "autoBuildThrottlePerDay": "Giới hạn tự động dựng hằng ngày",
+                    "missionDefaultOutstandingCap": "Giới hạn Ý tưởng chờ xử lý mặc định cho mỗi Sứ mệnh (-1 = không giới hạn)",
+                    "maxAutoRetries": "Số lần thử lại tối đa (0–5)",
+                    "backoffSeconds": "Thời gian chờ ban đầu (giây, 10–3600)",
+                    "exponentialBackoffFactor": "Hệ số thời gian chờ (1.0–4.0)",
+                    "accountWideCapEnabled": "Đặt hạn mức hằng tháng",
+                    "accountWideMonthlyCap": "Hạn mức chi tiêu hằng tháng (USD)",
+                    "accountWideAllowOverage": "Cho phép vượt hạn mức (kèm cảnh báo)"
                 },
                 "actions": {
-                    "saveSettings": "Save settings",
-                    "saveSection": "Save",
-                    "useDefault": "Use default",
-                    "queueGoal": "Queue build request",
-                    "preparePlan": "Prepare plan",
-                    "stop": "Stop"
+                    "saveSettings": "Lưu cài đặt",
+                    "saveSection": "Lưu",
+                    "useDefault": "Sử dụng mặc định",
+                    "queueGoal": "Đưa yêu cầu dựng vào hàng đợi",
+                    "preparePlan": "Chuẩn bị kế hoạch",
+                    "stop": "Dừng"
                 },
                 "queue": {
-                    "placeholder": "Create a Work of the top 50 AI startups in healthcare"
+                    "placeholder": "Tạo một Work về 50 công ty khởi nghiệp AI hàng đầu trong lĩnh vực y tế"
                 },
                 "metrics": {
                     "works": "Works",
-                    "items": "Items"
+                    "items": "Mục"
                 },
                 "labels": {
-                    "dryRun": "Dry run",
-                    "liveRun": "Live run"
+                    "dryRun": "Chạy thử",
+                    "liveRun": "Chạy thật"
                 },
                 "empty": {
-                    "noActiveRun": "No active Work agent run.",
-                    "noGoals": "No Work agent build requests yet.",
-                    "waitingForUpdate": "Waiting for the first run update."
+                    "noActiveRun": "Không có lượt chạy Work Agent nào đang hoạt động.",
+                    "noGoals": "Chưa có yêu cầu dựng nào cho Work Agent.",
+                    "waitingForUpdate": "Đang chờ bản cập nhật đầu tiên của lượt chạy."
                 },
                 "toasts": {
-                    "settingsSaved": "Work agent settings saved",
-                    "settingsError": "Failed to save settings",
-                    "goalQueued": "Work agent plan prepared",
-                    "goalError": "Failed to queue build request",
-                    "goalCanceled": "Work agent build request canceled",
-                    "cancelError": "Failed to cancel build request"
+                    "settingsSaved": "Đã lưu cài đặt Work Agent",
+                    "settingsError": "Không thể lưu cài đặt",
+                    "goalQueued": "Đã chuẩn bị kế hoạch của Work Agent",
+                    "goalError": "Không thể đưa yêu cầu dựng vào hàng đợi",
+                    "goalCanceled": "Đã hủy yêu cầu dựng của Work Agent",
+                    "cancelError": "Không thể hủy yêu cầu dựng"
                 }
             },
             "data": {

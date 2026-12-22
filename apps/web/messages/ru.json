@@ -4463,96 +4463,96 @@
             "workAgent": {
                 "sections": {
                     "agent": {
-                        "title": "Work agent planning",
-                        "description": "Prepare approval-ready Work plans from high-level build requests. Live execution stays blocked until an executor is connected."
+                        "title": "Планирование Work Agent",
+                        "description": "Подготавливайте планы Work, готовые к одобрению, по общим запросам на сборку. Реальное выполнение остается заблокированным, пока не подключен исполнитель."
                     },
                     "guardrails": {
-                        "title": "Guardrails",
-                        "description": "Set hard limits that future live execution must follow before creating Works, adding items, or spending budget."
+                        "title": "Ограничители",
+                        "description": "Задайте жесткие лимиты, которые будущее реальное выполнение должно соблюдать, прежде чем создавать Works, добавлять элементы или тратить бюджет."
                     },
                     "queue": {
-                        "title": "Queue a build request",
-                        "description": "Give the agent a broad instruction. It creates an approval-ready plan inside your guardrails."
+                        "title": "Поставить запрос на сборку в очередь",
+                        "description": "Дайте агенту общую инструкцию. Он создаст план, готовый к одобрению, в рамках ваших ограничителей."
                     },
                     "liveRun": {
-                        "title": "Live run",
-                        "description": "Current state and recent agent activity."
+                        "title": "Текущий запуск",
+                        "description": "Текущее состояние и недавняя активность агента."
                     },
                     "recentGoals": {
-                        "title": "Recent build requests",
-                        "description": "Pending, running, and completed Work agent instructions."
+                        "title": "Недавние запросы на сборку",
+                        "description": "Ожидающие, выполняющиеся и завершенные инструкции для Work Agent."
                     },
                     "autoGenerateIdeas": {
-                        "title": "Auto-generate Ideas",
-                        "description": "How often the platform suggests new Ideas across your account, and how many it suggests per cycle. Applies to both standalone Ideas and Ideas spawned by your Missions."
+                        "title": "Автогенерация Идей",
+                        "description": "Как часто платформа предлагает новые Идеи по всему вашему аккаунту и сколько Идей она предлагает за цикл. Применяется как к отдельным Идеям, так и к Идеям, созданным вашими Миссиями."
                     },
                     "autoBuildWorks": {
-                        "title": "Auto-build Works",
-                        "description": "How aggressively the platform builds Works from your Ideas without asking. Daily throttle caps how many Works the auto-builder may create in a 24h window; the Mission cap limits how many outstanding Ideas each Mission may queue at once."
+                        "title": "Автосборка Works",
+                        "description": "Насколько активно платформа собирает Works из ваших Идей, не спрашивая вас. Дневной лимит определяет, сколько Works автосборка может создать за 24 часа; лимит Миссии определяет, сколько ожидающих Идей каждая Миссия может одновременно держать в очереди."
                     },
                     "autoRetry": {
-                        "title": "Auto-retry policy",
-                        "description": "When an Idea build fails on a transient error (network blip, rate limit, upstream 5xx), the platform will retry automatically up to the cap with exponential backoff. Permanent failures (invalid input, unknown) never retry."
+                        "title": "Политика автоповторов",
+                        "description": "Если сборка Идеи завершается временной ошибкой (сбой сети, лимит частоты запросов, ошибка 5xx на стороне внешнего сервиса), платформа автоматически повторяет попытку до достижения лимита с экспоненциально растущей задержкой. При постоянных ошибках (неверные входные данные, неизвестная ошибка) повторов не бывает."
                     },
                     "accountBudgets": {
-                        "title": "Account-wide budgets",
-                        "description": "Optional ceiling on total spend across every Work, Idea, and Mission in your account each calendar month. When enabled and reached, the platform pauses Idea generation + auto-build until the next cycle (or overage if allowed)."
+                        "title": "Бюджеты для всего аккаунта",
+                        "description": "Необязательный предел общих расходов по всем Works, Идеям и Миссиям в вашем аккаунте за каждый календарный месяц. Если он включен и достигнут, платформа приостанавливает генерацию Идей и автосборку до следующего цикла (или переходит в превышение, если оно разрешено)."
                     }
                 },
                 "fields": {
-                    "enabled": "Enable Work agent",
-                    "autoApproveLowImpact": "Auto-approve low-impact changes",
-                    "dailySuggestions": "Daily suggestions",
-                    "dryRunByDefault": "Dry run by default",
-                    "maxWorksPerRun": "Max Works per run",
-                    "maxItemsPerWork": "Max items per Work",
-                    "maxBudgetPerRun": "Max budget per run",
-                    "approvalThreshold": "Approval threshold",
-                    "confirmBeforeCreate": "Confirm before creating Works",
-                    "confirmBeforeDelete": "Confirm before deleting items",
-                    "dryRunThisGoal": "Dry run this build request",
-                    "autoGenerateCadenceMinutes": "Run every N minutes",
-                    "autoGenerateBatchSize": "Ideas per cycle",
-                    "autoBuildThrottlePerDay": "Daily auto-build cap",
-                    "missionDefaultOutstandingCap": "Default outstanding-Ideas cap per Mission (-1 = unlimited)",
-                    "maxAutoRetries": "Max retries (0–5)",
-                    "backoffSeconds": "Initial backoff (seconds, 10–3600)",
-                    "exponentialBackoffFactor": "Backoff factor (1.0–4.0)",
-                    "accountWideCapEnabled": "Set a monthly cap",
-                    "accountWideMonthlyCap": "Monthly spend cap (USD)",
-                    "accountWideAllowOverage": "Allow overage past the cap (with warning)"
+                    "enabled": "Включить Work Agent",
+                    "autoApproveLowImpact": "Автоматически одобрять изменения с низким влиянием",
+                    "dailySuggestions": "Ежедневные предложения",
+                    "dryRunByDefault": "Пробный запуск по умолчанию",
+                    "maxWorksPerRun": "Макс. Works за запуск",
+                    "maxItemsPerWork": "Макс. элементов на Work",
+                    "maxBudgetPerRun": "Макс. бюджет на запуск",
+                    "approvalThreshold": "Порог одобрения",
+                    "confirmBeforeCreate": "Подтверждать перед созданием Works",
+                    "confirmBeforeDelete": "Подтверждать перед удалением элементов",
+                    "dryRunThisGoal": "Пробный запуск для этого запроса на сборку",
+                    "autoGenerateCadenceMinutes": "Запускать каждые N минут",
+                    "autoGenerateBatchSize": "Идей за цикл",
+                    "autoBuildThrottlePerDay": "Дневной лимит автосборки",
+                    "missionDefaultOutstandingCap": "Лимит ожидающих Идей на Миссию по умолчанию (-1 = без ограничений)",
+                    "maxAutoRetries": "Макс. повторов (0–5)",
+                    "backoffSeconds": "Начальная задержка (секунды, 10–3600)",
+                    "exponentialBackoffFactor": "Множитель задержки (1.0–4.0)",
+                    "accountWideCapEnabled": "Задать месячный лимит",
+                    "accountWideMonthlyCap": "Месячный лимит расходов (USD)",
+                    "accountWideAllowOverage": "Разрешить превышение лимита (с предупреждением)"
                 },
                 "actions": {
-                    "saveSettings": "Save settings",
-                    "saveSection": "Save",
-                    "useDefault": "Use default",
-                    "queueGoal": "Queue build request",
-                    "preparePlan": "Prepare plan",
-                    "stop": "Stop"
+                    "saveSettings": "Сохранить настройки",
+                    "saveSection": "Сохранить",
+                    "useDefault": "Использовать значение по умолчанию",
+                    "queueGoal": "Поставить запрос на сборку в очередь",
+                    "preparePlan": "Подготовить план",
+                    "stop": "Остановить"
                 },
                 "queue": {
-                    "placeholder": "Create a Work of the top 50 AI startups in healthcare"
+                    "placeholder": "Создайте Work о 50 ведущих ИИ-стартапах в здравоохранении"
                 },
                 "metrics": {
                     "works": "Works",
-                    "items": "Items"
+                    "items": "Элементы"
                 },
                 "labels": {
-                    "dryRun": "Dry run",
-                    "liveRun": "Live run"
+                    "dryRun": "Пробный запуск",
+                    "liveRun": "Реальный запуск"
                 },
                 "empty": {
-                    "noActiveRun": "No active Work agent run.",
-                    "noGoals": "No Work agent build requests yet.",
-                    "waitingForUpdate": "Waiting for the first run update."
+                    "noActiveRun": "Нет активного запуска Work Agent.",
+                    "noGoals": "Запросов на сборку для Work Agent пока нет.",
+                    "waitingForUpdate": "Ожидание первого обновления запуска."
                 },
                 "toasts": {
-                    "settingsSaved": "Work agent settings saved",
-                    "settingsError": "Failed to save settings",
-                    "goalQueued": "Work agent plan prepared",
-                    "goalError": "Failed to queue build request",
-                    "goalCanceled": "Work agent build request canceled",
-                    "cancelError": "Failed to cancel build request"
+                    "settingsSaved": "Настройки Work Agent сохранены",
+                    "settingsError": "Не удалось сохранить настройки",
+                    "goalQueued": "План Work Agent подготовлен",
+                    "goalError": "Не удалось поставить запрос на сборку в очередь",
+                    "goalCanceled": "Запрос на сборку Work Agent отменен",
+                    "cancelError": "Не удалось отменить запрос на сборку"
                 }
             },
             "data": {

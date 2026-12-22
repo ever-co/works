@@ -4463,96 +4463,96 @@
             "workAgent": {
                 "sections": {
                     "agent": {
-                        "title": "Work agent planning",
-                        "description": "Prepare approval-ready Work plans from high-level build requests. Live execution stays blocked until an executor is connected."
+                        "title": "Work エージェントの計画",
+                        "description": "大まかなビルドリクエストから、承認できる状態の Work 計画を作成します。実行環境が接続されるまで、本番実行はブロックされたままです。"
                     },
                     "guardrails": {
-                        "title": "Guardrails",
-                        "description": "Set hard limits that future live execution must follow before creating Works, adding items, or spending budget."
+                        "title": "ガードレール",
+                        "description": "今後の本番実行が Works の作成、アイテムの追加、予算の消費を行う前に従うべき厳格な上限を設定します。"
                     },
                     "queue": {
-                        "title": "Queue a build request",
-                        "description": "Give the agent a broad instruction. It creates an approval-ready plan inside your guardrails."
+                        "title": "ビルドリクエストをキューに追加",
+                        "description": "エージェントに大まかな指示を与えてください。ガードレールの範囲内で、承認できる状態の計画を作成します。"
                     },
                     "liveRun": {
-                        "title": "Live run",
-                        "description": "Current state and recent agent activity."
+                        "title": "現在の実行",
+                        "description": "現在の状態と、最近のエージェントのアクティビティ。"
                     },
                     "recentGoals": {
-                        "title": "Recent build requests",
-                        "description": "Pending, running, and completed Work agent instructions."
+                        "title": "最近のビルドリクエスト",
+                        "description": "保留中、実行中、完了済みの Work エージェントへの指示。"
                     },
                     "autoGenerateIdeas": {
-                        "title": "Auto-generate Ideas",
-                        "description": "How often the platform suggests new Ideas across your account, and how many it suggests per cycle. Applies to both standalone Ideas and Ideas spawned by your Missions."
+                        "title": "アイデアの自動生成",
+                        "description": "プラットフォームがアカウント全体で新しいアイデアを提案する頻度と、1 サイクルあたりの提案数です。単独のアイデアにも、ミッションから生まれたアイデアにも適用されます。"
                     },
                     "autoBuildWorks": {
-                        "title": "Auto-build Works",
-                        "description": "How aggressively the platform builds Works from your Ideas without asking. Daily throttle caps how many Works the auto-builder may create in a 24h window; the Mission cap limits how many outstanding Ideas each Mission may queue at once."
+                        "title": "Works の自動ビルド",
+                        "description": "プラットフォームが確認なしでアイデアから Works をビルドする積極度です。1 日の制限は、自動ビルダーが 24 時間以内に作成できる Works の数の上限です。ミッションの上限は、各ミッションが一度にキューに入れられる未処理アイデアの数を制限します。"
                     },
                     "autoRetry": {
-                        "title": "Auto-retry policy",
-                        "description": "When an Idea build fails on a transient error (network blip, rate limit, upstream 5xx), the platform will retry automatically up to the cap with exponential backoff. Permanent failures (invalid input, unknown) never retry."
+                        "title": "自動再試行ポリシー",
+                        "description": "アイデアのビルドが一時的なエラー（ネットワークの瞬断、レート制限、上流の 5xx）で失敗した場合、プラットフォームは指数バックオフを使って上限まで自動で再試行します。恒久的な失敗（無効な入力、不明なエラー）は再試行しません。"
                     },
                     "accountBudgets": {
-                        "title": "Account-wide budgets",
-                        "description": "Optional ceiling on total spend across every Work, Idea, and Mission in your account each calendar month. When enabled and reached, the platform pauses Idea generation + auto-build until the next cycle (or overage if allowed)."
+                        "title": "アカウント全体の予算",
+                        "description": "アカウント内のすべての Work、アイデア、ミッションにわたる、暦月ごとの総支出の上限です（任意）。有効にして上限に達すると、プラットフォームは次のサイクルまでアイデアの生成と自動ビルドを一時停止します（超過を許可している場合は超過して続行します）。"
                     }
                 },
                 "fields": {
-                    "enabled": "Enable Work agent",
-                    "autoApproveLowImpact": "Auto-approve low-impact changes",
-                    "dailySuggestions": "Daily suggestions",
-                    "dryRunByDefault": "Dry run by default",
-                    "maxWorksPerRun": "Max Works per run",
-                    "maxItemsPerWork": "Max items per Work",
-                    "maxBudgetPerRun": "Max budget per run",
-                    "approvalThreshold": "Approval threshold",
-                    "confirmBeforeCreate": "Confirm before creating Works",
-                    "confirmBeforeDelete": "Confirm before deleting items",
-                    "dryRunThisGoal": "Dry run this build request",
-                    "autoGenerateCadenceMinutes": "Run every N minutes",
-                    "autoGenerateBatchSize": "Ideas per cycle",
-                    "autoBuildThrottlePerDay": "Daily auto-build cap",
-                    "missionDefaultOutstandingCap": "Default outstanding-Ideas cap per Mission (-1 = unlimited)",
-                    "maxAutoRetries": "Max retries (0–5)",
-                    "backoffSeconds": "Initial backoff (seconds, 10–3600)",
-                    "exponentialBackoffFactor": "Backoff factor (1.0–4.0)",
-                    "accountWideCapEnabled": "Set a monthly cap",
-                    "accountWideMonthlyCap": "Monthly spend cap (USD)",
-                    "accountWideAllowOverage": "Allow overage past the cap (with warning)"
+                    "enabled": "Work エージェントを有効にする",
+                    "autoApproveLowImpact": "影響の小さい変更を自動承認する",
+                    "dailySuggestions": "毎日の提案",
+                    "dryRunByDefault": "デフォルトでドライラン",
+                    "maxWorksPerRun": "1 回の実行あたりの最大 Works 数",
+                    "maxItemsPerWork": "Work あたりの最大アイテム数",
+                    "maxBudgetPerRun": "1 回の実行あたりの最大予算",
+                    "approvalThreshold": "承認しきい値",
+                    "confirmBeforeCreate": "Works を作成する前に確認する",
+                    "confirmBeforeDelete": "アイテムを削除する前に確認する",
+                    "dryRunThisGoal": "このビルドリクエストをドライランする",
+                    "autoGenerateCadenceMinutes": "N 分ごとに実行",
+                    "autoGenerateBatchSize": "1 サイクルあたりのアイデア数",
+                    "autoBuildThrottlePerDay": "1 日の自動ビルド上限",
+                    "missionDefaultOutstandingCap": "ミッションごとの未処理アイデア上限のデフォルト（-1 = 無制限）",
+                    "maxAutoRetries": "最大再試行回数（0–5）",
+                    "backoffSeconds": "初回バックオフ（秒、10–3600）",
+                    "exponentialBackoffFactor": "バックオフ係数（1.0–4.0）",
+                    "accountWideCapEnabled": "月間上限を設定する",
+                    "accountWideMonthlyCap": "月間支出上限（USD）",
+                    "accountWideAllowOverage": "上限を超える超過を許可する（警告あり）"
                 },
                 "actions": {
-                    "saveSettings": "Save settings",
-                    "saveSection": "Save",
-                    "useDefault": "Use default",
-                    "queueGoal": "Queue build request",
-                    "preparePlan": "Prepare plan",
-                    "stop": "Stop"
+                    "saveSettings": "設定を保存",
+                    "saveSection": "保存",
+                    "useDefault": "デフォルトを使用",
+                    "queueGoal": "ビルドリクエストをキューに追加",
+                    "preparePlan": "計画を作成",
+                    "stop": "停止"
                 },
                 "queue": {
-                    "placeholder": "Create a Work of the top 50 AI startups in healthcare"
+                    "placeholder": "ヘルスケア分野の AI スタートアップ上位 50 社の Work を作成"
                 },
                 "metrics": {
                     "works": "Works",
-                    "items": "Items"
+                    "items": "アイテム"
                 },
                 "labels": {
-                    "dryRun": "Dry run",
-                    "liveRun": "Live run"
+                    "dryRun": "ドライラン",
+                    "liveRun": "本番実行"
                 },
                 "empty": {
-                    "noActiveRun": "No active Work agent run.",
-                    "noGoals": "No Work agent build requests yet.",
-                    "waitingForUpdate": "Waiting for the first run update."
+                    "noActiveRun": "実行中の Work エージェントはありません。",
+                    "noGoals": "Work エージェントへのビルドリクエストはまだありません。",
+                    "waitingForUpdate": "最初の実行の更新を待っています。"
                 },
                 "toasts": {
-                    "settingsSaved": "Work agent settings saved",
-                    "settingsError": "Failed to save settings",
-                    "goalQueued": "Work agent plan prepared",
-                    "goalError": "Failed to queue build request",
-                    "goalCanceled": "Work agent build request canceled",
-                    "cancelError": "Failed to cancel build request"
+                    "settingsSaved": "Work エージェントの設定を保存しました",
+                    "settingsError": "設定を保存できませんでした",
+                    "goalQueued": "Work エージェントの計画を作成しました",
+                    "goalError": "ビルドリクエストをキューに追加できませんでした",
+                    "goalCanceled": "Work エージェントのビルドリクエストをキャンセルしました",
+                    "cancelError": "ビルドリクエストをキャンセルできませんでした"
                 }
             },
             "data": {

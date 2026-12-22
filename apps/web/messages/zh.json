@@ -4463,96 +4463,96 @@
             "workAgent": {
                 "sections": {
                     "agent": {
-                        "title": "Work agent planning",
-                        "description": "Prepare approval-ready Work plans from high-level build requests. Live execution stays blocked until an executor is connected."
+                        "title": "Work 智能体规划",
+                        "description": "根据概括性的构建请求，准备可供批准的 Work 计划。在连接执行器之前，正式执行将一直被阻止。"
                     },
                     "guardrails": {
-                        "title": "Guardrails",
-                        "description": "Set hard limits that future live execution must follow before creating Works, adding items, or spending budget."
+                        "title": "护栏",
+                        "description": "设置今后正式执行在创建 Works、添加项目或花费预算之前必须遵守的硬性限制。"
                     },
                     "queue": {
-                        "title": "Queue a build request",
-                        "description": "Give the agent a broad instruction. It creates an approval-ready plan inside your guardrails."
+                        "title": "将构建请求加入队列",
+                        "description": "给智能体一个概括性的指令。它会在您的护栏范围内创建可供批准的计划。"
                     },
                     "liveRun": {
-                        "title": "Live run",
-                        "description": "Current state and recent agent activity."
+                        "title": "当前运行",
+                        "description": "当前状态和最近的智能体活动。"
                     },
                     "recentGoals": {
-                        "title": "Recent build requests",
-                        "description": "Pending, running, and completed Work agent instructions."
+                        "title": "最近的构建请求",
+                        "description": "待处理、运行中和已完成的 Work 智能体指令。"
                     },
                     "autoGenerateIdeas": {
-                        "title": "Auto-generate Ideas",
-                        "description": "How often the platform suggests new Ideas across your account, and how many it suggests per cycle. Applies to both standalone Ideas and Ideas spawned by your Missions."
+                        "title": "自动生成想法",
+                        "description": "平台在您的整个账户中提出新想法的频率，以及每个周期提出的数量。同时适用于独立想法和由您的使命衍生的想法。"
                     },
                     "autoBuildWorks": {
-                        "title": "Auto-build Works",
-                        "description": "How aggressively the platform builds Works from your Ideas without asking. Daily throttle caps how many Works the auto-builder may create in a 24h window; the Mission cap limits how many outstanding Ideas each Mission may queue at once."
+                        "title": "自动构建 Works",
+                        "description": "平台在不询问的情况下根据您的想法构建 Works 的积极程度。每日限流限制自动构建器在 24 小时内最多可创建的 Works 数量；使命上限限制每个使命一次可排队的未处理想法数量。"
                     },
                     "autoRetry": {
-                        "title": "Auto-retry policy",
-                        "description": "When an Idea build fails on a transient error (network blip, rate limit, upstream 5xx), the platform will retry automatically up to the cap with exponential backoff. Permanent failures (invalid input, unknown) never retry."
+                        "title": "自动重试策略",
+                        "description": "当想法构建因临时错误（网络抖动、速率限制、上游 5xx）失败时，平台会以指数退避方式自动重试，直至达到上限。永久性失败（输入无效、未知错误）不会重试。"
                     },
                     "accountBudgets": {
-                        "title": "Account-wide budgets",
-                        "description": "Optional ceiling on total spend across every Work, Idea, and Mission in your account each calendar month. When enabled and reached, the platform pauses Idea generation + auto-build until the next cycle (or overage if allowed)."
+                        "title": "账户级预算",
+                        "description": "可选的上限，限制您账户中所有 Work、想法和使命在每个自然月内的总支出。启用后一旦达到上限，平台会暂停想法生成和自动构建，直到下一个周期（如允许超额，则继续超额使用）。"
                     }
                 },
                 "fields": {
-                    "enabled": "Enable Work agent",
-                    "autoApproveLowImpact": "Auto-approve low-impact changes",
-                    "dailySuggestions": "Daily suggestions",
-                    "dryRunByDefault": "Dry run by default",
-                    "maxWorksPerRun": "Max Works per run",
-                    "maxItemsPerWork": "Max items per Work",
-                    "maxBudgetPerRun": "Max budget per run",
-                    "approvalThreshold": "Approval threshold",
-                    "confirmBeforeCreate": "Confirm before creating Works",
-                    "confirmBeforeDelete": "Confirm before deleting items",
-                    "dryRunThisGoal": "Dry run this build request",
-                    "autoGenerateCadenceMinutes": "Run every N minutes",
-                    "autoGenerateBatchSize": "Ideas per cycle",
-                    "autoBuildThrottlePerDay": "Daily auto-build cap",
-                    "missionDefaultOutstandingCap": "Default outstanding-Ideas cap per Mission (-1 = unlimited)",
-                    "maxAutoRetries": "Max retries (0–5)",
-                    "backoffSeconds": "Initial backoff (seconds, 10–3600)",
-                    "exponentialBackoffFactor": "Backoff factor (1.0–4.0)",
-                    "accountWideCapEnabled": "Set a monthly cap",
-                    "accountWideMonthlyCap": "Monthly spend cap (USD)",
-                    "accountWideAllowOverage": "Allow overage past the cap (with warning)"
+                    "enabled": "启用 Work 智能体",
+                    "autoApproveLowImpact": "自动批准低影响的更改",
+                    "dailySuggestions": "每日建议",
+                    "dryRunByDefault": "默认试运行",
+                    "maxWorksPerRun": "每次运行最多 Works 数",
+                    "maxItemsPerWork": "每个 Work 最多项目数",
+                    "maxBudgetPerRun": "每次运行最高预算",
+                    "approvalThreshold": "批准阈值",
+                    "confirmBeforeCreate": "创建 Works 前确认",
+                    "confirmBeforeDelete": "删除项目前确认",
+                    "dryRunThisGoal": "试运行此构建请求",
+                    "autoGenerateCadenceMinutes": "每 N 分钟运行一次",
+                    "autoGenerateBatchSize": "每个周期的想法数",
+                    "autoBuildThrottlePerDay": "每日自动构建上限",
+                    "missionDefaultOutstandingCap": "每个使命的默认未处理想法上限（-1 = 不限）",
+                    "maxAutoRetries": "最大重试次数（0–5）",
+                    "backoffSeconds": "初始退避时间（秒，10–3600）",
+                    "exponentialBackoffFactor": "退避系数（1.0–4.0）",
+                    "accountWideCapEnabled": "设置每月上限",
+                    "accountWideMonthlyCap": "每月支出上限（USD）",
+                    "accountWideAllowOverage": "允许超出上限（会发出警告）"
                 },
                 "actions": {
-                    "saveSettings": "Save settings",
-                    "saveSection": "Save",
-                    "useDefault": "Use default",
-                    "queueGoal": "Queue build request",
-                    "preparePlan": "Prepare plan",
-                    "stop": "Stop"
+                    "saveSettings": "保存设置",
+                    "saveSection": "保存",
+                    "useDefault": "使用默认",
+                    "queueGoal": "将构建请求加入队列",
+                    "preparePlan": "准备计划",
+                    "stop": "停止"
                 },
                 "queue": {
-                    "placeholder": "Create a Work of the top 50 AI startups in healthcare"
+                    "placeholder": "创建一个收录医疗健康领域前 50 家 AI 初创公司的 Work"
                 },
                 "metrics": {
                     "works": "Works",
-                    "items": "Items"
+                    "items": "项目"
                 },
                 "labels": {
-                    "dryRun": "Dry run",
-                    "liveRun": "Live run"
+                    "dryRun": "试运行",
+                    "liveRun": "正式运行"
                 },
                 "empty": {
-                    "noActiveRun": "No active Work agent run.",
-                    "noGoals": "No Work agent build requests yet.",
-                    "waitingForUpdate": "Waiting for the first run update."
+                    "noActiveRun": "没有正在进行的 Work 智能体运行。",
+                    "noGoals": "还没有 Work 智能体构建请求。",
+                    "waitingForUpdate": "正在等待第一次运行更新。"
                 },
                 "toasts": {
-                    "settingsSaved": "Work agent settings saved",
-                    "settingsError": "Failed to save settings",
-                    "goalQueued": "Work agent plan prepared",
-                    "goalError": "Failed to queue build request",
-                    "goalCanceled": "Work agent build request canceled",
-                    "cancelError": "Failed to cancel build request"
+                    "settingsSaved": "Work 智能体设置已保存",
+                    "settingsError": "保存设置失败",
+                    "goalQueued": "Work 智能体计划已准备好",
+                    "goalError": "将构建请求加入队列失败",
+                    "goalCanceled": "Work 智能体构建请求已取消",
+                    "cancelError": "取消构建请求失败"
                 }
             },
             "data": {

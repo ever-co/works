@@ -4463,96 +4463,96 @@
             "workAgent": {
                 "sections": {
                     "agent": {
-                        "title": "Work agent planning",
-                        "description": "Prepare approval-ready Work plans from high-level build requests. Live execution stays blocked until an executor is connected."
+                        "title": "Work ajanı planlaması",
+                        "description": "Üst düzey oluşturma isteklerinden onaya hazır Work planları hazırlayın. Bir yürütücü bağlanana kadar canlı yürütme engelli kalır."
                     },
                     "guardrails": {
-                        "title": "Guardrails",
-                        "description": "Set hard limits that future live execution must follow before creating Works, adding items, or spending budget."
+                        "title": "Korkuluklar",
+                        "description": "Gelecekteki canlı yürütmenin Work oluşturmadan, öğe eklemeden veya bütçe harcamadan önce uyması gereken kesin limitleri belirleyin."
                     },
                     "queue": {
-                        "title": "Queue a build request",
-                        "description": "Give the agent a broad instruction. It creates an approval-ready plan inside your guardrails."
+                        "title": "Oluşturma isteğini sıraya al",
+                        "description": "Ajana genel bir talimat verin. Ajan, korkuluklarınızın sınırları içinde onaya hazır bir plan oluşturur."
                     },
                     "liveRun": {
-                        "title": "Live run",
-                        "description": "Current state and recent agent activity."
+                        "title": "Canlı çalıştırma",
+                        "description": "Mevcut durum ve son ajan etkinliği."
                     },
                     "recentGoals": {
-                        "title": "Recent build requests",
-                        "description": "Pending, running, and completed Work agent instructions."
+                        "title": "Son oluşturma istekleri",
+                        "description": "Bekleyen, çalışan ve tamamlanan Work ajanı talimatları."
                     },
                     "autoGenerateIdeas": {
-                        "title": "Auto-generate Ideas",
-                        "description": "How often the platform suggests new Ideas across your account, and how many it suggests per cycle. Applies to both standalone Ideas and Ideas spawned by your Missions."
+                        "title": "Otomatik Fikir oluşturma",
+                        "description": "Platformun hesabınız genelinde ne sıklıkla yeni Fikirler önerdiği ve her döngüde kaç tane önerdiği. Hem bağımsız Fikirler hem de Misyonlarınızın oluşturduğu Fikirler için geçerlidir."
                     },
                     "autoBuildWorks": {
-                        "title": "Auto-build Works",
-                        "description": "How aggressively the platform builds Works from your Ideas without asking. Daily throttle caps how many Works the auto-builder may create in a 24h window; the Mission cap limits how many outstanding Ideas each Mission may queue at once."
+                        "title": "Otomatik Work oluşturma",
+                        "description": "Platformun size sormadan Fikirlerinizden ne kadar agresif biçimde Work oluşturacağı. Günlük limit, otomatik oluşturucunun 24 saatlik bir zaman diliminde en fazla kaç Work oluşturabileceğini belirler; Misyon limiti ise her Misyonun aynı anda sıraya alabileceği açık Fikir sayısını sınırlar."
                     },
                     "autoRetry": {
-                        "title": "Auto-retry policy",
-                        "description": "When an Idea build fails on a transient error (network blip, rate limit, upstream 5xx), the platform will retry automatically up to the cap with exponential backoff. Permanent failures (invalid input, unknown) never retry."
+                        "title": "Otomatik yeniden deneme politikası",
+                        "description": "Bir Fikir oluşturma işlemi geçici bir hata (kısa ağ kesintisi, hız sınırı, üst hizmette 5xx) nedeniyle başarısız olduğunda platform, üstel geri çekilmeyle limite kadar otomatik olarak yeniden dener. Kalıcı hatalar (geçersiz girdi, bilinmeyen) asla yeniden denenmez."
                     },
                     "accountBudgets": {
-                        "title": "Account-wide budgets",
-                        "description": "Optional ceiling on total spend across every Work, Idea, and Mission in your account each calendar month. When enabled and reached, the platform pauses Idea generation + auto-build until the next cycle (or overage if allowed)."
+                        "title": "Hesap geneli bütçeler",
+                        "description": "Her takvim ayında hesabınızdaki tüm Work, Fikir ve Misyonlardaki toplam harcama için isteğe bağlı üst sınır. Etkinleştirildiğinde ve sınıra ulaşıldığında platform, bir sonraki döngüye kadar Fikir oluşturmayı ve otomatik oluşturmayı duraklatır (izin verildiyse limit aşımıyla devam eder)."
                     }
                 },
                 "fields": {
-                    "enabled": "Enable Work agent",
-                    "autoApproveLowImpact": "Auto-approve low-impact changes",
-                    "dailySuggestions": "Daily suggestions",
-                    "dryRunByDefault": "Dry run by default",
-                    "maxWorksPerRun": "Max Works per run",
-                    "maxItemsPerWork": "Max items per Work",
-                    "maxBudgetPerRun": "Max budget per run",
-                    "approvalThreshold": "Approval threshold",
-                    "confirmBeforeCreate": "Confirm before creating Works",
-                    "confirmBeforeDelete": "Confirm before deleting items",
-                    "dryRunThisGoal": "Dry run this build request",
-                    "autoGenerateCadenceMinutes": "Run every N minutes",
-                    "autoGenerateBatchSize": "Ideas per cycle",
-                    "autoBuildThrottlePerDay": "Daily auto-build cap",
-                    "missionDefaultOutstandingCap": "Default outstanding-Ideas cap per Mission (-1 = unlimited)",
-                    "maxAutoRetries": "Max retries (0–5)",
-                    "backoffSeconds": "Initial backoff (seconds, 10–3600)",
-                    "exponentialBackoffFactor": "Backoff factor (1.0–4.0)",
-                    "accountWideCapEnabled": "Set a monthly cap",
-                    "accountWideMonthlyCap": "Monthly spend cap (USD)",
-                    "accountWideAllowOverage": "Allow overage past the cap (with warning)"
+                    "enabled": "Work ajanını etkinleştir",
+                    "autoApproveLowImpact": "Düşük etkili değişiklikleri otomatik onayla",
+                    "dailySuggestions": "Günlük öneriler",
+                    "dryRunByDefault": "Varsayılan olarak deneme çalıştırması",
+                    "maxWorksPerRun": "Çalıştırma başına en fazla Work",
+                    "maxItemsPerWork": "Work başına en fazla öğe",
+                    "maxBudgetPerRun": "Çalıştırma başına en fazla bütçe",
+                    "approvalThreshold": "Onay eşiği",
+                    "confirmBeforeCreate": "Work oluşturmadan önce onayla",
+                    "confirmBeforeDelete": "Öğeleri silmeden önce onayla",
+                    "dryRunThisGoal": "Bu oluşturma isteğini deneme olarak çalıştır",
+                    "autoGenerateCadenceMinutes": "Her N dakikada bir çalıştır",
+                    "autoGenerateBatchSize": "Döngü başına Fikir",
+                    "autoBuildThrottlePerDay": "Günlük otomatik oluşturma limiti",
+                    "missionDefaultOutstandingCap": "Misyon başına varsayılan açık Fikir limiti (-1 = sınırsız)",
+                    "maxAutoRetries": "En fazla yeniden deneme (0–5)",
+                    "backoffSeconds": "İlk geri çekilme süresi (saniye, 10–3600)",
+                    "exponentialBackoffFactor": "Geri çekilme çarpanı (1.0–4.0)",
+                    "accountWideCapEnabled": "Aylık limit belirle",
+                    "accountWideMonthlyCap": "Aylık harcama limiti (USD)",
+                    "accountWideAllowOverage": "Limitin aşılmasına izin ver (uyarıyla)"
                 },
                 "actions": {
-                    "saveSettings": "Save settings",
-                    "saveSection": "Save",
-                    "useDefault": "Use default",
-                    "queueGoal": "Queue build request",
-                    "preparePlan": "Prepare plan",
-                    "stop": "Stop"
+                    "saveSettings": "Ayarları kaydet",
+                    "saveSection": "Kaydet",
+                    "useDefault": "Varsayılanı kullan",
+                    "queueGoal": "Oluşturma isteğini sıraya al",
+                    "preparePlan": "Plan hazırla",
+                    "stop": "Durdur"
                 },
                 "queue": {
-                    "placeholder": "Create a Work of the top 50 AI startups in healthcare"
+                    "placeholder": "Sağlık alanındaki en iyi 50 AI girişiminden oluşan bir Work oluştur"
                 },
                 "metrics": {
-                    "works": "Works",
-                    "items": "Items"
+                    "works": "Work’ler",
+                    "items": "Öğeler"
                 },
                 "labels": {
-                    "dryRun": "Dry run",
-                    "liveRun": "Live run"
+                    "dryRun": "Deneme çalıştırması",
+                    "liveRun": "Canlı çalıştırma"
                 },
                 "empty": {
-                    "noActiveRun": "No active Work agent run.",
-                    "noGoals": "No Work agent build requests yet.",
-                    "waitingForUpdate": "Waiting for the first run update."
+                    "noActiveRun": "Etkin bir Work ajanı çalıştırması yok.",
+                    "noGoals": "Henüz Work ajanı oluşturma isteği yok.",
+                    "waitingForUpdate": "İlk çalıştırma güncellemesi bekleniyor."
                 },
                 "toasts": {
-                    "settingsSaved": "Work agent settings saved",
-                    "settingsError": "Failed to save settings",
-                    "goalQueued": "Work agent plan prepared",
-                    "goalError": "Failed to queue build request",
-                    "goalCanceled": "Work agent build request canceled",
-                    "cancelError": "Failed to cancel build request"
+                    "settingsSaved": "Work ajanı ayarları kaydedildi",
+                    "settingsError": "Ayarlar kaydedilemedi",
+                    "goalQueued": "Work ajanı planı hazırlandı",
+                    "goalError": "Oluşturma isteği sıraya alınamadı",
+                    "goalCanceled": "Work ajanı oluşturma isteği iptal edildi",
+                    "cancelError": "Oluşturma isteği iptal edilemedi"
                 }
             },
             "data": {

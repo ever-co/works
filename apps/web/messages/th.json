@@ -4463,96 +4463,96 @@
             "workAgent": {
                 "sections": {
                     "agent": {
-                        "title": "Work agent planning",
-                        "description": "Prepare approval-ready Work plans from high-level build requests. Live execution stays blocked until an executor is connected."
+                        "title": "การวางแผนของ Work Agent",
+                        "description": "เตรียมแผน Work ที่พร้อมให้อนุมัติจากคำขอสร้างแบบภาพรวม การรันจริงจะยังถูกบล็อกจนกว่าจะเชื่อมต่อตัวดำเนินการ"
                     },
                     "guardrails": {
-                        "title": "Guardrails",
-                        "description": "Set hard limits that future live execution must follow before creating Works, adding items, or spending budget."
+                        "title": "การ์ดเรล",
+                        "description": "กำหนดขีดจำกัดที่เข้มงวดซึ่งการรันจริงในอนาคตต้องปฏิบัติตามก่อนสร้าง Works เพิ่มรายการ หรือใช้งบประมาณ"
                     },
                     "queue": {
-                        "title": "Queue a build request",
-                        "description": "Give the agent a broad instruction. It creates an approval-ready plan inside your guardrails."
+                        "title": "เพิ่มคำขอสร้างเข้าคิว",
+                        "description": "ให้คำสั่งแบบกว้าง ๆ แก่เอเจนต์ เอเจนต์จะสร้างแผนที่พร้อมให้อนุมัติภายในการ์ดเรลของคุณ"
                     },
                     "liveRun": {
-                        "title": "Live run",
-                        "description": "Current state and recent agent activity."
+                        "title": "การรันปัจจุบัน",
+                        "description": "สถานะปัจจุบันและกิจกรรมล่าสุดของเอเจนต์"
                     },
                     "recentGoals": {
-                        "title": "Recent build requests",
-                        "description": "Pending, running, and completed Work agent instructions."
+                        "title": "คำขอสร้างล่าสุด",
+                        "description": "คำสั่งของ Work Agent ที่รอดำเนินการ กำลังรัน และเสร็จสิ้นแล้ว"
                     },
                     "autoGenerateIdeas": {
-                        "title": "Auto-generate Ideas",
-                        "description": "How often the platform suggests new Ideas across your account, and how many it suggests per cycle. Applies to both standalone Ideas and Ideas spawned by your Missions."
+                        "title": "สร้างไอเดียอัตโนมัติ",
+                        "description": "ความถี่ที่แพลตฟอร์มเสนอไอเดียใหม่ทั่วทั้งบัญชีของคุณ และจำนวนที่เสนอต่อรอบ ใช้กับทั้งไอเดียเดี่ยวและไอเดียที่เกิดจากภารกิจของคุณ"
                     },
                     "autoBuildWorks": {
-                        "title": "Auto-build Works",
-                        "description": "How aggressively the platform builds Works from your Ideas without asking. Daily throttle caps how many Works the auto-builder may create in a 24h window; the Mission cap limits how many outstanding Ideas each Mission may queue at once."
+                        "title": "สร้าง Works อัตโนมัติ",
+                        "description": "ระดับที่แพลตฟอร์มสร้าง Works จากไอเดียของคุณโดยไม่ถามก่อน การจำกัดรายวันกำหนดจำนวน Works สูงสุดที่ตัวสร้างอัตโนมัติสร้างได้ในช่วง 24 ชั่วโมง ส่วนขีดจำกัดของภารกิจกำหนดจำนวนไอเดียที่ค้างอยู่ซึ่งแต่ละภารกิจเข้าคิวได้ในคราวเดียว"
                     },
                     "autoRetry": {
-                        "title": "Auto-retry policy",
-                        "description": "When an Idea build fails on a transient error (network blip, rate limit, upstream 5xx), the platform will retry automatically up to the cap with exponential backoff. Permanent failures (invalid input, unknown) never retry."
+                        "title": "นโยบายลองใหม่อัตโนมัติ",
+                        "description": "เมื่อการสร้างจากไอเดียล้มเหลวเพราะข้อผิดพลาดชั่วคราว (เครือข่ายสะดุด ขีดจำกัดอัตรา 5xx จากต้นทาง) แพลตฟอร์มจะลองใหม่อัตโนมัติจนถึงขีดจำกัด โดยเว้นระยะแบบทวีคูณ ความล้มเหลวถาวร (อินพุตไม่ถูกต้อง ไม่ทราบสาเหตุ) จะไม่ลองใหม่"
                     },
                     "accountBudgets": {
-                        "title": "Account-wide budgets",
-                        "description": "Optional ceiling on total spend across every Work, Idea, and Mission in your account each calendar month. When enabled and reached, the platform pauses Idea generation + auto-build until the next cycle (or overage if allowed)."
+                        "title": "งบประมาณทั้งบัญชี",
+                        "description": "วงเงินสูงสุดของค่าใช้จ่ายรวมในทุก Work ไอเดีย และภารกิจในบัญชีของคุณในแต่ละเดือนปฏิทิน (ไม่บังคับ) เมื่อเปิดใช้และถึงวงเงินแล้ว แพลตฟอร์มจะหยุดการสร้างไอเดียและการสร้างอัตโนมัติชั่วคราวจนถึงรอบถัดไป (หรือใช้เกินวงเงินต่อหากอนุญาต)"
                     }
                 },
                 "fields": {
-                    "enabled": "Enable Work agent",
-                    "autoApproveLowImpact": "Auto-approve low-impact changes",
-                    "dailySuggestions": "Daily suggestions",
-                    "dryRunByDefault": "Dry run by default",
-                    "maxWorksPerRun": "Max Works per run",
-                    "maxItemsPerWork": "Max items per Work",
-                    "maxBudgetPerRun": "Max budget per run",
-                    "approvalThreshold": "Approval threshold",
-                    "confirmBeforeCreate": "Confirm before creating Works",
-                    "confirmBeforeDelete": "Confirm before deleting items",
-                    "dryRunThisGoal": "Dry run this build request",
-                    "autoGenerateCadenceMinutes": "Run every N minutes",
-                    "autoGenerateBatchSize": "Ideas per cycle",
-                    "autoBuildThrottlePerDay": "Daily auto-build cap",
-                    "missionDefaultOutstandingCap": "Default outstanding-Ideas cap per Mission (-1 = unlimited)",
-                    "maxAutoRetries": "Max retries (0–5)",
-                    "backoffSeconds": "Initial backoff (seconds, 10–3600)",
-                    "exponentialBackoffFactor": "Backoff factor (1.0–4.0)",
-                    "accountWideCapEnabled": "Set a monthly cap",
-                    "accountWideMonthlyCap": "Monthly spend cap (USD)",
-                    "accountWideAllowOverage": "Allow overage past the cap (with warning)"
+                    "enabled": "เปิดใช้ Work Agent",
+                    "autoApproveLowImpact": "อนุมัติการเปลี่ยนแปลงที่มีผลกระทบต่ำโดยอัตโนมัติ",
+                    "dailySuggestions": "คำแนะนำรายวัน",
+                    "dryRunByDefault": "ทดลองรันเป็นค่าเริ่มต้น",
+                    "maxWorksPerRun": "จำนวน Works สูงสุดต่อการรัน",
+                    "maxItemsPerWork": "จำนวนรายการสูงสุดต่อ Work",
+                    "maxBudgetPerRun": "งบประมาณสูงสุดต่อการรัน",
+                    "approvalThreshold": "เกณฑ์การอนุมัติ",
+                    "confirmBeforeCreate": "ยืนยันก่อนสร้าง Works",
+                    "confirmBeforeDelete": "ยืนยันก่อนลบรายการ",
+                    "dryRunThisGoal": "ทดลองรันคำขอสร้างนี้",
+                    "autoGenerateCadenceMinutes": "รันทุก N นาที",
+                    "autoGenerateBatchSize": "จำนวนไอเดียต่อรอบ",
+                    "autoBuildThrottlePerDay": "ขีดจำกัดการสร้างอัตโนมัติรายวัน",
+                    "missionDefaultOutstandingCap": "ขีดจำกัดไอเดียที่ค้างอยู่เริ่มต้นต่อภารกิจ (-1 = ไม่จำกัด)",
+                    "maxAutoRetries": "จำนวนครั้งลองใหม่สูงสุด (0–5)",
+                    "backoffSeconds": "ระยะเว้นเริ่มต้น (วินาที, 10–3600)",
+                    "exponentialBackoffFactor": "ตัวคูณระยะเว้น (1.0–4.0)",
+                    "accountWideCapEnabled": "ตั้งวงเงินรายเดือน",
+                    "accountWideMonthlyCap": "วงเงินค่าใช้จ่ายรายเดือน (USD)",
+                    "accountWideAllowOverage": "อนุญาตให้ใช้เกินวงเงิน (พร้อมคำเตือน)"
                 },
                 "actions": {
-                    "saveSettings": "Save settings",
-                    "saveSection": "Save",
-                    "useDefault": "Use default",
-                    "queueGoal": "Queue build request",
-                    "preparePlan": "Prepare plan",
-                    "stop": "Stop"
+                    "saveSettings": "บันทึกการตั้งค่า",
+                    "saveSection": "บันทึก",
+                    "useDefault": "ใช้ค่าเริ่มต้น",
+                    "queueGoal": "เพิ่มคำขอสร้างเข้าคิว",
+                    "preparePlan": "เตรียมแผน",
+                    "stop": "หยุด"
                 },
                 "queue": {
-                    "placeholder": "Create a Work of the top 50 AI startups in healthcare"
+                    "placeholder": "สร้าง Work ของ 50 สตาร์ทอัพ AI ชั้นนำด้านการดูแลสุขภาพ"
                 },
                 "metrics": {
                     "works": "Works",
-                    "items": "Items"
+                    "items": "รายการ"
                 },
                 "labels": {
-                    "dryRun": "Dry run",
-                    "liveRun": "Live run"
+                    "dryRun": "ทดลองรัน",
+                    "liveRun": "รันจริง"
                 },
                 "empty": {
-                    "noActiveRun": "No active Work agent run.",
-                    "noGoals": "No Work agent build requests yet.",
-                    "waitingForUpdate": "Waiting for the first run update."
+                    "noActiveRun": "ไม่มีการรันของ Work Agent ที่กำลังดำเนินอยู่",
+                    "noGoals": "ยังไม่มีคำขอสร้างของ Work Agent",
+                    "waitingForUpdate": "กำลังรอการอัปเดตแรกของการรัน"
                 },
                 "toasts": {
-                    "settingsSaved": "Work agent settings saved",
-                    "settingsError": "Failed to save settings",
-                    "goalQueued": "Work agent plan prepared",
-                    "goalError": "Failed to queue build request",
-                    "goalCanceled": "Work agent build request canceled",
-                    "cancelError": "Failed to cancel build request"
+                    "settingsSaved": "บันทึกการตั้งค่า Work Agent แล้ว",
+                    "settingsError": "บันทึกการตั้งค่าไม่สำเร็จ",
+                    "goalQueued": "เตรียมแผนของ Work Agent แล้ว",
+                    "goalError": "เพิ่มคำขอสร้างเข้าคิวไม่สำเร็จ",
+                    "goalCanceled": "ยกเลิกคำขอสร้างของ Work Agent แล้ว",
+                    "cancelError": "ยกเลิกคำขอสร้างไม่สำเร็จ"
                 }
             },
             "data": {

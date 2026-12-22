@@ -4463,96 +4463,96 @@
             "workAgent": {
                 "sections": {
                     "agent": {
-                        "title": "Work agent planning",
-                        "description": "Prepare approval-ready Work plans from high-level build requests. Live execution stays blocked until an executor is connected."
+                        "title": "Planejamento do Agente Work",
+                        "description": "Prepare planos de Work prontos para aprovação a partir de solicitações de build de alto nível. A execução real fica bloqueada até que um executor seja conectado."
                     },
                     "guardrails": {
-                        "title": "Guardrails",
-                        "description": "Set hard limits that future live execution must follow before creating Works, adding items, or spending budget."
+                        "title": "Salvaguardas",
+                        "description": "Defina limites rígidos que a futura execução real deverá seguir antes de criar Works, adicionar itens ou gastar orçamento."
                     },
                     "queue": {
-                        "title": "Queue a build request",
-                        "description": "Give the agent a broad instruction. It creates an approval-ready plan inside your guardrails."
+                        "title": "Colocar uma solicitação de build na fila",
+                        "description": "Dê ao agente uma instrução ampla. Ele cria um plano pronto para aprovação dentro das suas salvaguardas."
                     },
                     "liveRun": {
-                        "title": "Live run",
-                        "description": "Current state and recent agent activity."
+                        "title": "Execução em andamento",
+                        "description": "Estado atual e atividade recente do agente."
                     },
                     "recentGoals": {
-                        "title": "Recent build requests",
-                        "description": "Pending, running, and completed Work agent instructions."
+                        "title": "Solicitações de build recentes",
+                        "description": "Instruções do Agente Work pendentes, em execução e concluídas."
                     },
                     "autoGenerateIdeas": {
-                        "title": "Auto-generate Ideas",
-                        "description": "How often the platform suggests new Ideas across your account, and how many it suggests per cycle. Applies to both standalone Ideas and Ideas spawned by your Missions."
+                        "title": "Gerar Ideias automaticamente",
+                        "description": "Com que frequência a plataforma sugere novas Ideias em toda a sua conta e quantas sugere por ciclo. Vale tanto para Ideias avulsas quanto para Ideias geradas pelas suas Missões."
                     },
                     "autoBuildWorks": {
-                        "title": "Auto-build Works",
-                        "description": "How aggressively the platform builds Works from your Ideas without asking. Daily throttle caps how many Works the auto-builder may create in a 24h window; the Mission cap limits how many outstanding Ideas each Mission may queue at once."
+                        "title": "Construir Works automaticamente",
+                        "description": "Com que intensidade a plataforma constrói Works a partir das suas Ideias sem perguntar. A limitação diária define quantos Works a construção automática pode criar em uma janela de 24 horas; o limite por Missão define quantas Ideias pendentes cada Missão pode colocar na fila de uma vez."
                     },
                     "autoRetry": {
-                        "title": "Auto-retry policy",
-                        "description": "When an Idea build fails on a transient error (network blip, rate limit, upstream 5xx), the platform will retry automatically up to the cap with exponential backoff. Permanent failures (invalid input, unknown) never retry."
+                        "title": "Política de novas tentativas automáticas",
+                        "description": "Quando a construção de uma Ideia falha por um erro transitório (instabilidade de rede, limite de requisições, 5xx no serviço de origem), a plataforma tenta novamente de forma automática até o limite, com espera exponencial. Falhas permanentes (entrada inválida, desconhecida) nunca são repetidas."
                     },
                     "accountBudgets": {
-                        "title": "Account-wide budgets",
-                        "description": "Optional ceiling on total spend across every Work, Idea, and Mission in your account each calendar month. When enabled and reached, the platform pauses Idea generation + auto-build until the next cycle (or overage if allowed)."
+                        "title": "Orçamentos de toda a conta",
+                        "description": "Limite opcional para o gasto total de todos os Works, Ideias e Missões da sua conta em cada mês civil. Quando ativado e atingido, a plataforma pausa a geração de Ideias e a construção automática até o próximo ciclo (ou entra em excedente, se permitido)."
                     }
                 },
                 "fields": {
-                    "enabled": "Enable Work agent",
-                    "autoApproveLowImpact": "Auto-approve low-impact changes",
-                    "dailySuggestions": "Daily suggestions",
-                    "dryRunByDefault": "Dry run by default",
-                    "maxWorksPerRun": "Max Works per run",
-                    "maxItemsPerWork": "Max items per Work",
-                    "maxBudgetPerRun": "Max budget per run",
-                    "approvalThreshold": "Approval threshold",
-                    "confirmBeforeCreate": "Confirm before creating Works",
-                    "confirmBeforeDelete": "Confirm before deleting items",
-                    "dryRunThisGoal": "Dry run this build request",
-                    "autoGenerateCadenceMinutes": "Run every N minutes",
-                    "autoGenerateBatchSize": "Ideas per cycle",
-                    "autoBuildThrottlePerDay": "Daily auto-build cap",
-                    "missionDefaultOutstandingCap": "Default outstanding-Ideas cap per Mission (-1 = unlimited)",
-                    "maxAutoRetries": "Max retries (0–5)",
-                    "backoffSeconds": "Initial backoff (seconds, 10–3600)",
-                    "exponentialBackoffFactor": "Backoff factor (1.0–4.0)",
-                    "accountWideCapEnabled": "Set a monthly cap",
-                    "accountWideMonthlyCap": "Monthly spend cap (USD)",
-                    "accountWideAllowOverage": "Allow overage past the cap (with warning)"
+                    "enabled": "Ativar o Agente Work",
+                    "autoApproveLowImpact": "Aprovar automaticamente alterações de baixo impacto",
+                    "dailySuggestions": "Sugestões diárias",
+                    "dryRunByDefault": "Execução de teste por padrão",
+                    "maxWorksPerRun": "Máximo de Works por execução",
+                    "maxItemsPerWork": "Máximo de itens por Work",
+                    "maxBudgetPerRun": "Orçamento máximo por execução",
+                    "approvalThreshold": "Limiar de aprovação",
+                    "confirmBeforeCreate": "Confirmar antes de criar Works",
+                    "confirmBeforeDelete": "Confirmar antes de excluir itens",
+                    "dryRunThisGoal": "Executar esta solicitação de build como teste",
+                    "autoGenerateCadenceMinutes": "Executar a cada N minutos",
+                    "autoGenerateBatchSize": "Ideias por ciclo",
+                    "autoBuildThrottlePerDay": "Limite diário de construção automática",
+                    "missionDefaultOutstandingCap": "Limite padrão de Ideias pendentes por Missão (-1 = ilimitado)",
+                    "maxAutoRetries": "Máximo de novas tentativas (0–5)",
+                    "backoffSeconds": "Espera inicial (segundos, 10–3600)",
+                    "exponentialBackoffFactor": "Fator de espera (1.0–4.0)",
+                    "accountWideCapEnabled": "Definir um limite mensal",
+                    "accountWideMonthlyCap": "Limite de gasto mensal (USD)",
+                    "accountWideAllowOverage": "Permitir excedente além do limite (com aviso)"
                 },
                 "actions": {
-                    "saveSettings": "Save settings",
-                    "saveSection": "Save",
-                    "useDefault": "Use default",
-                    "queueGoal": "Queue build request",
-                    "preparePlan": "Prepare plan",
-                    "stop": "Stop"
+                    "saveSettings": "Salvar configurações",
+                    "saveSection": "Salvar",
+                    "useDefault": "Usar padrão",
+                    "queueGoal": "Colocar a solicitação de build na fila",
+                    "preparePlan": "Preparar plano",
+                    "stop": "Parar"
                 },
                 "queue": {
-                    "placeholder": "Create a Work of the top 50 AI startups in healthcare"
+                    "placeholder": "Criar um Work das 50 principais startups de IA na área da saúde"
                 },
                 "metrics": {
                     "works": "Works",
-                    "items": "Items"
+                    "items": "Itens"
                 },
                 "labels": {
-                    "dryRun": "Dry run",
-                    "liveRun": "Live run"
+                    "dryRun": "Execução de teste",
+                    "liveRun": "Execução real"
                 },
                 "empty": {
-                    "noActiveRun": "No active Work agent run.",
-                    "noGoals": "No Work agent build requests yet.",
-                    "waitingForUpdate": "Waiting for the first run update."
+                    "noActiveRun": "Nenhuma execução ativa do Agente Work.",
+                    "noGoals": "Nenhuma solicitação de build do Agente Work ainda.",
+                    "waitingForUpdate": "Aguardando a primeira atualização da execução."
                 },
                 "toasts": {
-                    "settingsSaved": "Work agent settings saved",
-                    "settingsError": "Failed to save settings",
-                    "goalQueued": "Work agent plan prepared",
-                    "goalError": "Failed to queue build request",
-                    "goalCanceled": "Work agent build request canceled",
-                    "cancelError": "Failed to cancel build request"
+                    "settingsSaved": "Configurações do Agente Work salvas",
+                    "settingsError": "Falha ao salvar as configurações",
+                    "goalQueued": "Plano do Agente Work preparado",
+                    "goalError": "Falha ao colocar a solicitação de build na fila",
+                    "goalCanceled": "Solicitação de build do Agente Work cancelada",
+                    "cancelError": "Falha ao cancelar a solicitação de build"
                 }
             },
             "data": {

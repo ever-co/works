@@ -4463,96 +4463,96 @@
             "workAgent": {
                 "sections": {
                     "agent": {
-                        "title": "Work agent planning",
-                        "description": "Prepare approval-ready Work plans from high-level build requests. Live execution stays blocked until an executor is connected."
+                        "title": "Work एजेंट की योजना",
+                        "description": "उच्च-स्तरीय बिल्ड अनुरोधों से स्वीकृति के लिए तैयार Work योजनाएँ बनाएँ। जब तक कोई एक्ज़ीक्यूटर कनेक्ट नहीं होता, लाइव निष्पादन रुका रहता है।"
                     },
                     "guardrails": {
-                        "title": "Guardrails",
-                        "description": "Set hard limits that future live execution must follow before creating Works, adding items, or spending budget."
+                        "title": "गार्डरेल",
+                        "description": "ऐसी सख्त सीमाएँ तय करें जिनका पालन भविष्य के लाइव निष्पादन को Works बनाने, आइटम जोड़ने या बजट खर्च करने से पहले करना होगा।"
                     },
                     "queue": {
-                        "title": "Queue a build request",
-                        "description": "Give the agent a broad instruction. It creates an approval-ready plan inside your guardrails."
+                        "title": "बिल्ड अनुरोध कतार में डालें",
+                        "description": "एजेंट को एक व्यापक निर्देश दें। यह आपके गार्डरेल के भीतर स्वीकृति के लिए तैयार योजना बनाता है।"
                     },
                     "liveRun": {
-                        "title": "Live run",
-                        "description": "Current state and recent agent activity."
+                        "title": "लाइव रन",
+                        "description": "मौजूदा स्थिति और एजेंट की हाल की गतिविधि।"
                     },
                     "recentGoals": {
-                        "title": "Recent build requests",
-                        "description": "Pending, running, and completed Work agent instructions."
+                        "title": "हाल के बिल्ड अनुरोध",
+                        "description": "लंबित, चल रहे और पूरे हो चुके Work एजेंट निर्देश।"
                     },
                     "autoGenerateIdeas": {
-                        "title": "Auto-generate Ideas",
-                        "description": "How often the platform suggests new Ideas across your account, and how many it suggests per cycle. Applies to both standalone Ideas and Ideas spawned by your Missions."
+                        "title": "आइडिया का स्वतः निर्माण",
+                        "description": "प्लेटफ़ॉर्म आपके पूरे खाते में कितनी बार नए आइडिया सुझाता है, और हर चक्र में कितने सुझाता है। यह अलग से बने आइडिया और आपके मिशनों से बने आइडिया, दोनों पर लागू होता है।"
                     },
                     "autoBuildWorks": {
-                        "title": "Auto-build Works",
-                        "description": "How aggressively the platform builds Works from your Ideas without asking. Daily throttle caps how many Works the auto-builder may create in a 24h window; the Mission cap limits how many outstanding Ideas each Mission may queue at once."
+                        "title": "Works का स्वतः बिल्ड",
+                        "description": "प्लेटफ़ॉर्म बिना पूछे आपके आइडिया से कितनी आक्रामकता से Works बनाता है। दैनिक सीमा तय करती है कि ऑटो-बिल्डर 24 घंटे में कितने Works बना सकता है; मिशन सीमा तय करती है कि हर मिशन एक साथ कितने लंबित आइडिया कतार में रख सकता है।"
                     },
                     "autoRetry": {
-                        "title": "Auto-retry policy",
-                        "description": "When an Idea build fails on a transient error (network blip, rate limit, upstream 5xx), the platform will retry automatically up to the cap with exponential backoff. Permanent failures (invalid input, unknown) never retry."
+                        "title": "स्वतः पुनः प्रयास नीति",
+                        "description": "जब किसी आइडिया का बिल्ड किसी अस्थायी त्रुटि (नेटवर्क में क्षणिक रुकावट, दर सीमा, अपस्ट्रीम 5xx) के कारण विफल होता है, तो प्लेटफ़ॉर्म घातांकीय बैकऑफ़ के साथ सीमा तक अपने-आप पुनः प्रयास करेगा। स्थायी विफलताओं (अमान्य इनपुट, अज्ञात) पर कभी पुनः प्रयास नहीं होता।"
                     },
                     "accountBudgets": {
-                        "title": "Account-wide budgets",
-                        "description": "Optional ceiling on total spend across every Work, Idea, and Mission in your account each calendar month. When enabled and reached, the platform pauses Idea generation + auto-build until the next cycle (or overage if allowed)."
+                        "title": "पूरे खाते के बजट",
+                        "description": "हर कैलेंडर माह में आपके खाते के हर Work, आइडिया और मिशन पर कुल खर्च की वैकल्पिक अधिकतम सीमा। चालू होने और सीमा पूरी होने पर, प्लेटफ़ॉर्म अगले चक्र तक आइडिया बनाना और स्वतः बिल्ड रोक देता है (या अनुमति होने पर सीमा से अधिक खर्च जारी रखता है)।"
                     }
                 },
                 "fields": {
-                    "enabled": "Enable Work agent",
-                    "autoApproveLowImpact": "Auto-approve low-impact changes",
-                    "dailySuggestions": "Daily suggestions",
-                    "dryRunByDefault": "Dry run by default",
-                    "maxWorksPerRun": "Max Works per run",
-                    "maxItemsPerWork": "Max items per Work",
-                    "maxBudgetPerRun": "Max budget per run",
-                    "approvalThreshold": "Approval threshold",
-                    "confirmBeforeCreate": "Confirm before creating Works",
-                    "confirmBeforeDelete": "Confirm before deleting items",
-                    "dryRunThisGoal": "Dry run this build request",
-                    "autoGenerateCadenceMinutes": "Run every N minutes",
-                    "autoGenerateBatchSize": "Ideas per cycle",
-                    "autoBuildThrottlePerDay": "Daily auto-build cap",
-                    "missionDefaultOutstandingCap": "Default outstanding-Ideas cap per Mission (-1 = unlimited)",
-                    "maxAutoRetries": "Max retries (0–5)",
-                    "backoffSeconds": "Initial backoff (seconds, 10–3600)",
-                    "exponentialBackoffFactor": "Backoff factor (1.0–4.0)",
-                    "accountWideCapEnabled": "Set a monthly cap",
-                    "accountWideMonthlyCap": "Monthly spend cap (USD)",
-                    "accountWideAllowOverage": "Allow overage past the cap (with warning)"
+                    "enabled": "Work एजेंट चालू करें",
+                    "autoApproveLowImpact": "कम प्रभाव वाले बदलाव अपने-आप स्वीकृत करें",
+                    "dailySuggestions": "दैनिक सुझाव",
+                    "dryRunByDefault": "डिफ़ॉल्ट रूप से ड्राई रन",
+                    "maxWorksPerRun": "प्रति रन अधिकतम Works",
+                    "maxItemsPerWork": "प्रति Work अधिकतम आइटम",
+                    "maxBudgetPerRun": "प्रति रन अधिकतम बजट",
+                    "approvalThreshold": "स्वीकृति थ्रेशोल्ड",
+                    "confirmBeforeCreate": "Works बनाने से पहले पुष्टि करें",
+                    "confirmBeforeDelete": "आइटम हटाने से पहले पुष्टि करें",
+                    "dryRunThisGoal": "इस बिल्ड अनुरोध का ड्राई रन करें",
+                    "autoGenerateCadenceMinutes": "हर N मिनट में चलाएँ",
+                    "autoGenerateBatchSize": "प्रति चक्र आइडिया",
+                    "autoBuildThrottlePerDay": "दैनिक स्वतः बिल्ड सीमा",
+                    "missionDefaultOutstandingCap": "प्रति मिशन लंबित आइडिया की डिफ़ॉल्ट सीमा (-1 = असीमित)",
+                    "maxAutoRetries": "अधिकतम पुनः प्रयास (0–5)",
+                    "backoffSeconds": "प्रारंभिक बैकऑफ़ (सेकंड, 10–3600)",
+                    "exponentialBackoffFactor": "बैकऑफ़ गुणक (1.0–4.0)",
+                    "accountWideCapEnabled": "मासिक सीमा सेट करें",
+                    "accountWideMonthlyCap": "मासिक खर्च सीमा (USD)",
+                    "accountWideAllowOverage": "सीमा से अधिक खर्च की अनुमति दें (चेतावनी के साथ)"
                 },
                 "actions": {
-                    "saveSettings": "Save settings",
-                    "saveSection": "Save",
-                    "useDefault": "Use default",
-                    "queueGoal": "Queue build request",
-                    "preparePlan": "Prepare plan",
-                    "stop": "Stop"
+                    "saveSettings": "सेटिंग्स सहेजें",
+                    "saveSection": "सहेजें",
+                    "useDefault": "डिफ़ॉल्ट उपयोग करें",
+                    "queueGoal": "बिल्ड अनुरोध कतार में डालें",
+                    "preparePlan": "योजना तैयार करें",
+                    "stop": "रोकें"
                 },
                 "queue": {
-                    "placeholder": "Create a Work of the top 50 AI startups in healthcare"
+                    "placeholder": "हेल्थकेयर के शीर्ष 50 AI स्टार्टअप का एक Work बनाएँ"
                 },
                 "metrics": {
                     "works": "Works",
-                    "items": "Items"
+                    "items": "आइटम"
                 },
                 "labels": {
-                    "dryRun": "Dry run",
-                    "liveRun": "Live run"
+                    "dryRun": "ड्राई रन",
+                    "liveRun": "लाइव रन"
                 },
                 "empty": {
-                    "noActiveRun": "No active Work agent run.",
-                    "noGoals": "No Work agent build requests yet.",
-                    "waitingForUpdate": "Waiting for the first run update."
+                    "noActiveRun": "कोई सक्रिय Work एजेंट रन नहीं।",
+                    "noGoals": "अभी कोई Work एजेंट बिल्ड अनुरोध नहीं।",
+                    "waitingForUpdate": "पहले रन अपडेट की प्रतीक्षा की जा रही है।"
                 },
                 "toasts": {
-                    "settingsSaved": "Work agent settings saved",
-                    "settingsError": "Failed to save settings",
-                    "goalQueued": "Work agent plan prepared",
-                    "goalError": "Failed to queue build request",
-                    "goalCanceled": "Work agent build request canceled",
-                    "cancelError": "Failed to cancel build request"
+                    "settingsSaved": "Work एजेंट सेटिंग्स सहेजी गईं",
+                    "settingsError": "सेटिंग्स सहेजने में विफल",
+                    "goalQueued": "Work एजेंट योजना तैयार हो गई",
+                    "goalError": "बिल्ड अनुरोध कतार में डालने में विफल",
+                    "goalCanceled": "Work एजेंट बिल्ड अनुरोध रद्द किया गया",
+                    "cancelError": "बिल्ड अनुरोध रद्द करने में विफल"
                 }
             },
             "data": {
