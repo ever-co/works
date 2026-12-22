@@ -55,8 +55,8 @@ describe('PluginOnboardingWizard auth mode badge', () => {
             title: 'Billing Mode',
             enum: ['subscription', 'api-key'],
             oneOf: [
-                { const: 'subscription', title: 'Plan subscription' },
-                { const: 'api-key', title: 'Provider API key' },
+                { type: 'string', const: 'subscription', title: 'Plan subscription' },
+                { type: 'string', const: 'api-key', title: 'Provider API key' },
             ],
         });
 
