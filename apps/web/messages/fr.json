@@ -5412,96 +5412,96 @@
                 }
             },
             "jobRuntime": {
-                "title": "Job Runtime",
-                "subtitle": "Override the platform-default job-runtime provider with your own credentials. Inherit falls back to the platform default; BYO keeps the same provider with tenant credentials; Override switches both provider and credentials.",
+                "title": "Environnement d’exécution des jobs",
+                "subtitle": "Utilisez vos propres identifiants à la place du fournisseur d’exécution des jobs par défaut de la plateforme. Avec Hériter, la valeur par défaut de la plateforme s’applique ; avec BYO, le même fournisseur est conservé avec les identifiants du client ; avec Remplacer, le fournisseur et les identifiants changent tous les deux.",
                 "mode": {
-                    "inherit": "Inherit (platform default)",
-                    "byo": "Bring your own credentials",
-                    "override": "Override provider and credentials"
+                    "inherit": "Hériter (valeur par défaut de la plateforme)",
+                    "byo": "Apporter vos propres identifiants",
+                    "override": "Remplacer le fournisseur et les identifiants"
                 },
                 "readout": {
-                    "mode": "Active mode",
-                    "provider": "Active provider",
-                    "providerNone": "Platform default",
-                    "credentialVersion": "Credential version",
-                    "credentialsRef": "Credential pointer",
-                    "noCredentials": "None",
-                    "noOverlay": "No overlay row",
-                    "updatedAt": "Last updated",
-                    "enabled": "Enabled",
-                    "yes": "Yes",
-                    "no": "No"
+                    "mode": "Mode actif",
+                    "provider": "Fournisseur actif",
+                    "providerNone": "Par défaut de la plateforme",
+                    "credentialVersion": "Version des identifiants",
+                    "credentialsRef": "Référence des identifiants",
+                    "noCredentials": "Aucune",
+                    "noOverlay": "Aucune entrée de surcouche",
+                    "updatedAt": "Dernière mise à jour",
+                    "enabled": "Activé",
+                    "yes": "Oui",
+                    "no": "Non"
                 },
                 "fields": {
-                    "providerLabel": "Provider",
-                    "providerHelper": "Picks the worker runtime used to dispatch background jobs for this tenant.",
+                    "providerLabel": "Fournisseur",
+                    "providerHelper": "Choisit l’environnement d’exécution des workers qui répartit les jobs en arrière-plan de ce client.",
                     "modeLabel": "Mode",
                     "modeHelper": {
-                        "inherit": "Use the platform-default credentials. The dispatcher resolves this tenant to the same runtime as everyone else.",
-                        "byo": "Keep the same provider as the platform default but use your own credentials.",
-                        "override": "Switch to a different provider and supply your own credentials."
+                        "inherit": "Utilisez les identifiants par défaut de la plateforme. Le répartiteur associe ce client au même environnement d’exécution que tous les autres.",
+                        "byo": "Conservez le même fournisseur que la valeur par défaut de la plateforme, mais utilisez vos propres identifiants.",
+                        "override": "Passez à un autre fournisseur et fournissez vos propres identifiants."
                     },
-                    "enabledLabel": "Enabled",
-                    "enabledHelper": "Soft-disable without dropping the credential pointer. When off, the dispatcher treats this tenant as inherit so operators can quickly fall back."
+                    "enabledLabel": "Activé",
+                    "enabledHelper": "Désactive temporairement sans supprimer la référence des identifiants. Une fois désactivé, le répartiteur traite ce client comme en mode Hériter, ce qui permet aux opérateurs de revenir rapidement en arrière."
                 },
                 "credentials": {
-                    "title": "Credentials",
-                    "subtitle": "Provide an opaque pointer into the encrypted secrets store. Plaintext credentials never round-trip through this UI — paste the JSON blob to record what was provisioned; the secret pointer is what the dispatcher resolves.",
-                    "secretRefLabel": "Secret pointer",
+                    "title": "Identifiants",
+                    "subtitle": "Indiquez une référence opaque vers le coffre de secrets chiffré. Les identifiants en clair ne transitent jamais par cette interface : collez le blob JSON pour garder trace de ce qui a été provisionné ; c’est la référence du secret que le répartiteur résout.",
+                    "secretRefLabel": "Référence du secret",
                     "secretRefPlaceholder": "tenant-job-runtime:42a1b8de:trigger:v3",
-                    "jsonLabel": "Credentials JSON (reference only)",
+                    "jsonLabel": "JSON des identifiants (à titre indicatif)",
                     "jsonPlaceholder": "{\n    \"token\": \"...\"\n}",
-                    "jsonHelper": "Per-provider schema-driven forms land in a follow-up sub-story. For now, paste the JSON shape from providers.md as a free-form reference."
+                    "jsonHelper": "Les formulaires par fournisseur générés à partir de schémas arriveront dans une sous-story ultérieure. En attendant, collez la structure JSON de providers.md à titre indicatif, en format libre."
                 },
                 "trigger": {
                     "banner": {
-                        "inherit": "Using the platform's shared Trigger.dev project. No tenant credentials are required — jobs dispatch through the operator-default project.",
-                        "byo": "Bring your own Trigger.dev account + project. Paste the PAT, project secret key, and project ref from your Trigger.dev dashboard.",
-                        "override": "Override the platform default with your own Trigger.dev project. Same credential shape as BYO — choose this when you're explicitly opting out of the platform default rather than supplementing it."
+                        "inherit": "Utilisation du projet Trigger.dev partagé de la plateforme. Aucun identifiant client n’est requis : les jobs passent par le projet par défaut de l’opérateur.",
+                        "byo": "Apportez votre propre compte et projet Trigger.dev. Collez le PAT, la clé secrète du projet et la référence du projet depuis votre tableau de bord Trigger.dev.",
+                        "override": "Remplacez la valeur par défaut de la plateforme par votre propre projet Trigger.dev. Mêmes identifiants qu’avec BYO : choisissez cette option si vous renoncez explicitement à la valeur par défaut de la plateforme au lieu de la compléter."
                     },
                     "fields": {
-                        "accessTokenLabel": "Personal Access Token (PAT)",
-                        "accessTokenHelper": "Trigger.dev management PAT (tr_pat_…) from your Trigger.dev account. Required for BYO / Override; unused in Inherit mode.",
-                        "secretKeyLabel": "Project Secret Key",
-                        "secretKeyHelper": "Project-scoped server secret (tr_dev_… or tr_prod_…) used by the SDK to authenticate tasks.trigger calls. Required for BYO / Override.",
-                        "projectRefLabel": "Project Ref",
-                        "projectRefHelper": "Trigger.dev project reference (e.g. proj_abc123). Required for BYO / Override.",
-                        "apiUrlLabel": "API URL (self-hosted only)",
-                        "apiUrlHelper": "Override the Trigger.dev API endpoint for a self-hosted instance. Leave blank to use https://api.trigger.dev."
+                        "accessTokenLabel": "Jeton d’accès personnel (PAT)",
+                        "accessTokenHelper": "PAT de gestion Trigger.dev (tr_pat_…) issu de votre compte Trigger.dev. Requis pour BYO / Remplacer ; inutilisé en mode Hériter.",
+                        "secretKeyLabel": "Clé secrète du projet",
+                        "secretKeyHelper": "Secret serveur propre au projet (tr_dev_… ou tr_prod_…) utilisé par le SDK pour authentifier les appels tasks.trigger. Requis pour BYO / Remplacer.",
+                        "projectRefLabel": "Référence du projet",
+                        "projectRefHelper": "Référence du projet Trigger.dev (par ex. proj_abc123). Requise pour BYO / Remplacer.",
+                        "apiUrlLabel": "URL de l’API (auto-hébergé uniquement)",
+                        "apiUrlHelper": "Remplace le point de terminaison de l’API Trigger.dev pour une instance auto-hébergée. Laissez vide pour utiliser https://api.trigger.dev."
                     }
                 },
                 "actions": {
-                    "save": "Save",
-                    "rotate": "Rotate credential",
-                    "forceInvalidate": "Force invalidate",
-                    "revert": "Revert to inherit"
+                    "save": "Enregistrer",
+                    "rotate": "Renouveler les identifiants",
+                    "forceInvalidate": "Forcer l’invalidation",
+                    "revert": "Revenir à Hériter"
                 },
                 "forceInvalidate": {
-                    "title": "Force-invalidate credential",
-                    "description": "Bumps the credential version and emits an audit row. Rate-limited to once per minute. In-flight runs keep their captured version and drain gracefully; new enqueues see the bumped version.",
-                    "cancel": "Cancel",
-                    "confirm": "Force invalidate"
+                    "title": "Forcer l’invalidation des identifiants",
+                    "description": "Incrémente la version des identifiants et écrit une ligne d’audit. Limité à une fois par minute. Les exécutions en cours gardent la version capturée et se terminent proprement ; les jobs mis en file ensuite reçoivent la nouvelle version.",
+                    "cancel": "Annuler",
+                    "confirm": "Forcer l’invalidation"
                 },
                 "revert": {
-                    "title": "Revert to inherit",
-                    "description": "Clears the credential pointer, bumps the credential version, and routes future jobs through the platform default. Idempotent — a tenant already in inherit mode is unchanged.",
-                    "cancel": "Cancel",
-                    "confirm": "Revert to inherit"
+                    "title": "Revenir à Hériter",
+                    "description": "Efface la référence des identifiants, incrémente leur version et fait passer les prochains jobs par la valeur par défaut de la plateforme. Idempotent : un client déjà en mode Hériter reste inchangé.",
+                    "cancel": "Annuler",
+                    "confirm": "Revenir à Hériter"
                 },
                 "messages": {
-                    "saveSuccess": "Job-runtime configuration saved",
-                    "saveError": "Failed to save job-runtime configuration",
-                    "rotateSuccess": "Credential rotated (now v{version})",
-                    "rotateError": "Failed to rotate credential",
-                    "invalidateSuccess": "Credential invalidated (now v{version})",
-                    "invalidateError": "Failed to force-invalidate credential",
-                    "revertSuccess": "Reverted to inherit",
-                    "revertError": "Failed to revert to inherit",
-                    "invalidJson": "Credentials JSON is not valid JSON",
-                    "secretRefRequired": "Secret pointer is required when mode is not inherit",
-                    "requiredFieldsMissing": "Required credential fields are empty: {fields}",
-                    "providerNoLongerAllowed": "Provider {provider} is no longer enabled by the operator. Revert to inherit or pick an allowed provider before saving.",
-                    "noProvidersAvailable": "The operator has not enabled any job-runtime providers for tenant overlays. Switch to inherit mode or contact your operator."
+                    "saveSuccess": "Configuration de l’environnement d’exécution des jobs enregistrée",
+                    "saveError": "Impossible d’enregistrer la configuration de l’environnement d’exécution des jobs",
+                    "rotateSuccess": "Identifiants renouvelés (désormais v{version})",
+                    "rotateError": "Impossible de renouveler les identifiants",
+                    "invalidateSuccess": "Identifiants invalidés (désormais v{version})",
+                    "invalidateError": "Impossible de forcer l’invalidation des identifiants",
+                    "revertSuccess": "Retour à Hériter effectué",
+                    "revertError": "Impossible de revenir à Hériter",
+                    "invalidJson": "Le JSON des identifiants n’est pas un JSON valide",
+                    "secretRefRequired": "La référence du secret est requise lorsque le mode n’est pas Hériter",
+                    "requiredFieldsMissing": "Des champs d’identifiants obligatoires sont vides : {fields}",
+                    "providerNoLongerAllowed": "Le fournisseur {provider} n’est plus activé par l’opérateur. Revenez à Hériter ou choisissez un fournisseur autorisé avant d’enregistrer.",
+                    "noProvidersAvailable": "L’opérateur n’a activé aucun fournisseur d’exécution des jobs pour les surcouches client. Passez en mode Hériter ou contactez votre opérateur."
                 }
             },
             "digest": {

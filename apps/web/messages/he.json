@@ -5412,96 +5412,96 @@
                 }
             },
             "jobRuntime": {
-                "title": "Job Runtime",
-                "subtitle": "Override the platform-default job-runtime provider with your own credentials. Inherit falls back to the platform default; BYO keeps the same provider with tenant credentials; Override switches both provider and credentials.",
+                "title": "סביבת הרצת עבודות",
+                "subtitle": "עקוף את ספק סביבת הרצת העבודות שמוגדר כברירת מחדל בפלטפורמה באמצעות פרטי הגישה שלך. ירושה חוזרת לברירת המחדל של הפלטפורמה; BYO שומר על אותו ספק עם פרטי הגישה של הדייר; עקיפה מחליפה גם את הספק וגם את פרטי הגישה.",
                 "mode": {
-                    "inherit": "Inherit (platform default)",
-                    "byo": "Bring your own credentials",
-                    "override": "Override provider and credentials"
+                    "inherit": "ירושה (ברירת המחדל של הפלטפורמה)",
+                    "byo": "שימוש בפרטי גישה משלך",
+                    "override": "עקיפת הספק ופרטי הגישה"
                 },
                 "readout": {
-                    "mode": "Active mode",
-                    "provider": "Active provider",
-                    "providerNone": "Platform default",
-                    "credentialVersion": "Credential version",
-                    "credentialsRef": "Credential pointer",
-                    "noCredentials": "None",
-                    "noOverlay": "No overlay row",
-                    "updatedAt": "Last updated",
-                    "enabled": "Enabled",
-                    "yes": "Yes",
-                    "no": "No"
+                    "mode": "מצב פעיל",
+                    "provider": "ספק פעיל",
+                    "providerNone": "ברירת המחדל של הפלטפורמה",
+                    "credentialVersion": "גרסת פרטי הגישה",
+                    "credentialsRef": "מצביע לפרטי הגישה",
+                    "noCredentials": "אין",
+                    "noOverlay": "אין שורת התאמה",
+                    "updatedAt": "עודכן לאחרונה",
+                    "enabled": "מופעל",
+                    "yes": "כן",
+                    "no": "לא"
                 },
                 "fields": {
-                    "providerLabel": "Provider",
-                    "providerHelper": "Picks the worker runtime used to dispatch background jobs for this tenant.",
-                    "modeLabel": "Mode",
+                    "providerLabel": "ספק",
+                    "providerHelper": "בוחר את סביבת ההרצה של העובדים שמשמשת לשיגור עבודות רקע עבור הדייר הזה.",
+                    "modeLabel": "מצב",
                     "modeHelper": {
-                        "inherit": "Use the platform-default credentials. The dispatcher resolves this tenant to the same runtime as everyone else.",
-                        "byo": "Keep the same provider as the platform default but use your own credentials.",
-                        "override": "Switch to a different provider and supply your own credentials."
+                        "inherit": "השתמש בפרטי הגישה של ברירת המחדל של הפלטפורמה. מנגנון השיגור מנתב את הדייר הזה לאותה סביבת הרצה כמו כל השאר.",
+                        "byo": "שמור על אותו ספק כמו בברירת המחדל של הפלטפורמה, אבל השתמש בפרטי הגישה שלך.",
+                        "override": "עבור לספק אחר והזן את פרטי הגישה שלך."
                     },
-                    "enabledLabel": "Enabled",
-                    "enabledHelper": "Soft-disable without dropping the credential pointer. When off, the dispatcher treats this tenant as inherit so operators can quickly fall back."
+                    "enabledLabel": "מופעל",
+                    "enabledHelper": "השבתה רכה בלי למחוק את המצביע לפרטי הגישה. כשהאפשרות כבויה, מנגנון השיגור מתייחס לדייר הזה כאל ירושה, כדי שהמפעילים יוכלו לחזור במהירות לברירת המחדל."
                 },
                 "credentials": {
-                    "title": "Credentials",
-                    "subtitle": "Provide an opaque pointer into the encrypted secrets store. Plaintext credentials never round-trip through this UI — paste the JSON blob to record what was provisioned; the secret pointer is what the dispatcher resolves.",
-                    "secretRefLabel": "Secret pointer",
+                    "title": "פרטי גישה",
+                    "subtitle": "הזן מצביע אטום אל מאגר הסודות המוצפן. פרטי גישה בטקסט גלוי לעולם לא עוברים דרך הממשק הזה. הדבק את ה-JSON כדי לתעד מה הוקצה; המצביע לסוד הוא מה שמנגנון השיגור מפענח.",
+                    "secretRefLabel": "מצביע לסוד",
                     "secretRefPlaceholder": "tenant-job-runtime:42a1b8de:trigger:v3",
-                    "jsonLabel": "Credentials JSON (reference only)",
+                    "jsonLabel": "JSON של פרטי הגישה (לעיון בלבד)",
                     "jsonPlaceholder": "{\n    \"token\": \"...\"\n}",
-                    "jsonHelper": "Per-provider schema-driven forms land in a follow-up sub-story. For now, paste the JSON shape from providers.md as a free-form reference."
+                    "jsonHelper": "טפסים מבוססי סכמה לכל ספק יגיעו בשלב המשך. בינתיים, הדבק את מבנה ה-JSON מתוך providers.md כהפניה חופשית."
                 },
                 "trigger": {
                     "banner": {
-                        "inherit": "Using the platform's shared Trigger.dev project. No tenant credentials are required — jobs dispatch through the operator-default project.",
-                        "byo": "Bring your own Trigger.dev account + project. Paste the PAT, project secret key, and project ref from your Trigger.dev dashboard.",
-                        "override": "Override the platform default with your own Trigger.dev project. Same credential shape as BYO — choose this when you're explicitly opting out of the platform default rather than supplementing it."
+                        "inherit": "נעשה שימוש בפרויקט Trigger.dev המשותף של הפלטפורמה. לא נדרשים פרטי גישה של הדייר: העבודות משוגרות דרך פרויקט ברירת המחדל של המפעיל.",
+                        "byo": "השתמש בחשבון ובפרויקט Trigger.dev משלך. הדבק את ה-PAT, את המפתח הסודי של הפרויקט ואת הפניית הפרויקט מלוח הבקרה של Trigger.dev.",
+                        "override": "עקוף את ברירת המחדל של הפלטפורמה עם פרויקט Trigger.dev משלך. מבנה פרטי הגישה זהה ל-BYO: בחר באפשרות הזו כשאתה בוחר במפורש לצאת מברירת המחדל של הפלטפורמה במקום להשלים אותה."
                     },
                     "fields": {
-                        "accessTokenLabel": "Personal Access Token (PAT)",
-                        "accessTokenHelper": "Trigger.dev management PAT (tr_pat_…) from your Trigger.dev account. Required for BYO / Override; unused in Inherit mode.",
-                        "secretKeyLabel": "Project Secret Key",
-                        "secretKeyHelper": "Project-scoped server secret (tr_dev_… or tr_prod_…) used by the SDK to authenticate tasks.trigger calls. Required for BYO / Override.",
-                        "projectRefLabel": "Project Ref",
-                        "projectRefHelper": "Trigger.dev project reference (e.g. proj_abc123). Required for BYO / Override.",
-                        "apiUrlLabel": "API URL (self-hosted only)",
-                        "apiUrlHelper": "Override the Trigger.dev API endpoint for a self-hosted instance. Leave blank to use https://api.trigger.dev."
+                        "accessTokenLabel": "אסימון גישה אישי (PAT)",
+                        "accessTokenHelper": "PAT לניהול של Trigger.dev (tr_pat_…) מחשבון Trigger.dev שלך. נדרש ב-BYO / עקיפה; לא בשימוש במצב ירושה.",
+                        "secretKeyLabel": "מפתח סודי של הפרויקט",
+                        "secretKeyHelper": "סוד שרת ברמת הפרויקט (tr_dev_… או tr_prod_…) שה-SDK משתמש בו כדי לאמת קריאות tasks.trigger. נדרש ב-BYO / עקיפה.",
+                        "projectRefLabel": "הפניית פרויקט",
+                        "projectRefHelper": "הפניית הפרויקט ב-Trigger.dev (לדוגמה proj_abc123). נדרש ב-BYO / עקיפה.",
+                        "apiUrlLabel": "כתובת API (באירוח עצמי בלבד)",
+                        "apiUrlHelper": "עקוף את נקודת הקצה של ה-API של Trigger.dev עבור מופע באירוח עצמי. השאר ריק כדי להשתמש ב-https://api.trigger.dev."
                     }
                 },
                 "actions": {
-                    "save": "Save",
-                    "rotate": "Rotate credential",
-                    "forceInvalidate": "Force invalidate",
-                    "revert": "Revert to inherit"
+                    "save": "שמור",
+                    "rotate": "החלף פרטי גישה",
+                    "forceInvalidate": "פסילה בכפייה",
+                    "revert": "חזרה לירושה"
                 },
                 "forceInvalidate": {
-                    "title": "Force-invalidate credential",
-                    "description": "Bumps the credential version and emits an audit row. Rate-limited to once per minute. In-flight runs keep their captured version and drain gracefully; new enqueues see the bumped version.",
-                    "cancel": "Cancel",
-                    "confirm": "Force invalidate"
+                    "title": "פסילת פרטי הגישה בכפייה",
+                    "description": "מעלה את גרסת פרטי הגישה ורושם שורת ביקורת. מוגבל לפעם אחת בדקה. הרצות שכבר בביצוע שומרות על הגרסה שנלכדה ומסתיימות בצורה מסודרת; עבודות חדשות שנכנסות לתור מקבלות את הגרסה החדשה.",
+                    "cancel": "ביטול",
+                    "confirm": "פסילה בכפייה"
                 },
                 "revert": {
-                    "title": "Revert to inherit",
-                    "description": "Clears the credential pointer, bumps the credential version, and routes future jobs through the platform default. Idempotent — a tenant already in inherit mode is unchanged.",
-                    "cancel": "Cancel",
-                    "confirm": "Revert to inherit"
+                    "title": "חזרה לירושה",
+                    "description": "מנקה את המצביע לפרטי הגישה, מעלה את גרסת פרטי הגישה ומנתב עבודות עתידיות דרך ברירת המחדל של הפלטפורמה. אפשר להריץ את הפעולה שוב בבטחה: דייר שכבר נמצא במצב ירושה לא משתנה.",
+                    "cancel": "ביטול",
+                    "confirm": "חזרה לירושה"
                 },
                 "messages": {
-                    "saveSuccess": "Job-runtime configuration saved",
-                    "saveError": "Failed to save job-runtime configuration",
-                    "rotateSuccess": "Credential rotated (now v{version})",
-                    "rotateError": "Failed to rotate credential",
-                    "invalidateSuccess": "Credential invalidated (now v{version})",
-                    "invalidateError": "Failed to force-invalidate credential",
-                    "revertSuccess": "Reverted to inherit",
-                    "revertError": "Failed to revert to inherit",
-                    "invalidJson": "Credentials JSON is not valid JSON",
-                    "secretRefRequired": "Secret pointer is required when mode is not inherit",
-                    "requiredFieldsMissing": "Required credential fields are empty: {fields}",
-                    "providerNoLongerAllowed": "Provider {provider} is no longer enabled by the operator. Revert to inherit or pick an allowed provider before saving.",
-                    "noProvidersAvailable": "The operator has not enabled any job-runtime providers for tenant overlays. Switch to inherit mode or contact your operator."
+                    "saveSuccess": "תצורת סביבת הרצת העבודות נשמרה",
+                    "saveError": "שמירת תצורת סביבת הרצת העבודות נכשלה",
+                    "rotateSuccess": "פרטי הגישה הוחלפו (כעת v{version})",
+                    "rotateError": "החלפת פרטי הגישה נכשלה",
+                    "invalidateSuccess": "פרטי הגישה נפסלו (כעת v{version})",
+                    "invalidateError": "פסילת פרטי הגישה בכפייה נכשלה",
+                    "revertSuccess": "בוצעה חזרה לירושה",
+                    "revertError": "החזרה לירושה נכשלה",
+                    "invalidJson": "ה-JSON של פרטי הגישה אינו JSON תקין",
+                    "secretRefRequired": "מצביע לסוד נדרש כשהמצב אינו ירושה",
+                    "requiredFieldsMissing": "שדות חובה של פרטי הגישה ריקים: {fields}",
+                    "providerNoLongerAllowed": "הספק {provider} כבר לא מופעל על ידי המפעיל. חזור לירושה או בחר ספק מותר לפני השמירה.",
+                    "noProvidersAvailable": "המפעיל לא הפעיל אף ספק של סביבת הרצת עבודות עבור התאמות של דיירים. עבור למצב ירושה או פנה למפעיל שלך."
                 }
             },
             "digest": {

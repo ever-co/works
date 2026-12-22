@@ -5186,96 +5186,96 @@
                 }
             },
             "jobRuntime": {
-                "title": "Job Runtime",
-                "subtitle": "Override the platform-default job-runtime provider with your own credentials. Inherit falls back to the platform default; BYO keeps the same provider with tenant credentials; Override switches both provider and credentials.",
+                "title": "작업 런타임",
+                "subtitle": "플랫폼 기본 작업 런타임 제공자를 자체 자격 증명으로 재정의합니다. 상속 모드는 플랫폼 기본값을 사용하고, BYO 모드는 같은 제공자를 유지하면서 테넌트 자격 증명을 사용하며, 재정의 모드는 제공자와 자격 증명을 모두 바꿉니다.",
                 "mode": {
-                    "inherit": "Inherit (platform default)",
-                    "byo": "Bring your own credentials",
-                    "override": "Override provider and credentials"
+                    "inherit": "상속(플랫폼 기본값)",
+                    "byo": "자체 자격 증명 사용",
+                    "override": "제공자 및 자격 증명 재정의"
                 },
                 "readout": {
-                    "mode": "Active mode",
-                    "provider": "Active provider",
-                    "providerNone": "Platform default",
-                    "credentialVersion": "Credential version",
-                    "credentialsRef": "Credential pointer",
-                    "noCredentials": "None",
-                    "noOverlay": "No overlay row",
-                    "updatedAt": "Last updated",
-                    "enabled": "Enabled",
-                    "yes": "Yes",
-                    "no": "No"
+                    "mode": "현재 모드",
+                    "provider": "현재 제공자",
+                    "providerNone": "플랫폼 기본값",
+                    "credentialVersion": "자격 증명 버전",
+                    "credentialsRef": "자격 증명 포인터",
+                    "noCredentials": "없음",
+                    "noOverlay": "오버레이 행 없음",
+                    "updatedAt": "마지막 업데이트",
+                    "enabled": "활성화",
+                    "yes": "예",
+                    "no": "아니오"
                 },
                 "fields": {
-                    "providerLabel": "Provider",
-                    "providerHelper": "Picks the worker runtime used to dispatch background jobs for this tenant.",
-                    "modeLabel": "Mode",
+                    "providerLabel": "제공자",
+                    "providerHelper": "이 테넌트의 백그라운드 작업을 디스패치하는 데 사용할 워커 런타임을 선택합니다.",
+                    "modeLabel": "모드",
                     "modeHelper": {
-                        "inherit": "Use the platform-default credentials. The dispatcher resolves this tenant to the same runtime as everyone else.",
-                        "byo": "Keep the same provider as the platform default but use your own credentials.",
-                        "override": "Switch to a different provider and supply your own credentials."
+                        "inherit": "플랫폼 기본 자격 증명을 사용합니다. 디스패처는 이 테넌트를 다른 모든 테넌트와 같은 런타임으로 연결합니다.",
+                        "byo": "플랫폼 기본값과 같은 제공자를 유지하되 자체 자격 증명을 사용합니다.",
+                        "override": "다른 제공자로 전환하고 자체 자격 증명을 입력합니다."
                     },
-                    "enabledLabel": "Enabled",
-                    "enabledHelper": "Soft-disable without dropping the credential pointer. When off, the dispatcher treats this tenant as inherit so operators can quickly fall back."
+                    "enabledLabel": "활성화",
+                    "enabledHelper": "자격 증명 포인터를 삭제하지 않고 일시적으로 비활성화합니다. 꺼져 있으면 디스패처가 이 테넌트를 상속 모드로 처리하므로 운영자가 빠르게 되돌릴 수 있습니다."
                 },
                 "credentials": {
-                    "title": "Credentials",
-                    "subtitle": "Provide an opaque pointer into the encrypted secrets store. Plaintext credentials never round-trip through this UI — paste the JSON blob to record what was provisioned; the secret pointer is what the dispatcher resolves.",
-                    "secretRefLabel": "Secret pointer",
+                    "title": "자격 증명",
+                    "subtitle": "암호화된 시크릿 저장소를 가리키는 불투명 포인터를 입력하세요. 평문 자격 증명은 이 화면을 통해 오가지 않습니다. 프로비저닝한 내용을 기록하려면 JSON 블롭을 붙여넣으세요. 디스패처가 확인하는 것은 시크릿 포인터입니다.",
+                    "secretRefLabel": "시크릿 포인터",
                     "secretRefPlaceholder": "tenant-job-runtime:42a1b8de:trigger:v3",
-                    "jsonLabel": "Credentials JSON (reference only)",
+                    "jsonLabel": "자격 증명 JSON(참고용)",
                     "jsonPlaceholder": "{\n    \"token\": \"...\"\n}",
-                    "jsonHelper": "Per-provider schema-driven forms land in a follow-up sub-story. For now, paste the JSON shape from providers.md as a free-form reference."
+                    "jsonHelper": "제공자별 스키마 기반 양식은 후속 하위 스토리에서 추가됩니다. 지금은 providers.md의 JSON 형식을 자유 형식 참고 자료로 붙여넣으세요."
                 },
                 "trigger": {
                     "banner": {
-                        "inherit": "Using the platform's shared Trigger.dev project. No tenant credentials are required — jobs dispatch through the operator-default project.",
-                        "byo": "Bring your own Trigger.dev account + project. Paste the PAT, project secret key, and project ref from your Trigger.dev dashboard.",
-                        "override": "Override the platform default with your own Trigger.dev project. Same credential shape as BYO — choose this when you're explicitly opting out of the platform default rather than supplementing it."
+                        "inherit": "플랫폼의 공유 Trigger.dev 프로젝트를 사용합니다. 테넌트 자격 증명은 필요하지 않으며, 작업은 운영자 기본 프로젝트를 통해 디스패치됩니다.",
+                        "byo": "자체 Trigger.dev 계정과 프로젝트를 사용합니다. Trigger.dev 대시보드에서 PAT, 프로젝트 시크릿 키, 프로젝트 참조를 붙여넣으세요.",
+                        "override": "플랫폼 기본값을 자체 Trigger.dev 프로젝트로 재정의합니다. 자격 증명 형식은 BYO와 같습니다. 플랫폼 기본값을 보완하지 않고 명시적으로 사용하지 않으려는 경우에 선택하세요."
                     },
                     "fields": {
-                        "accessTokenLabel": "Personal Access Token (PAT)",
-                        "accessTokenHelper": "Trigger.dev management PAT (tr_pat_…) from your Trigger.dev account. Required for BYO / Override; unused in Inherit mode.",
-                        "secretKeyLabel": "Project Secret Key",
-                        "secretKeyHelper": "Project-scoped server secret (tr_dev_… or tr_prod_…) used by the SDK to authenticate tasks.trigger calls. Required for BYO / Override.",
-                        "projectRefLabel": "Project Ref",
-                        "projectRefHelper": "Trigger.dev project reference (e.g. proj_abc123). Required for BYO / Override.",
-                        "apiUrlLabel": "API URL (self-hosted only)",
-                        "apiUrlHelper": "Override the Trigger.dev API endpoint for a self-hosted instance. Leave blank to use https://api.trigger.dev."
+                        "accessTokenLabel": "개인 액세스 토큰(PAT)",
+                        "accessTokenHelper": "Trigger.dev 계정에서 발급한 관리용 PAT(tr_pat_…)입니다. BYO / 재정의 모드에서는 필수이며 상속 모드에서는 사용하지 않습니다.",
+                        "secretKeyLabel": "프로젝트 시크릿 키",
+                        "secretKeyHelper": "SDK가 tasks.trigger 호출을 인증할 때 사용하는 프로젝트 범위 서버 시크릿(tr_dev_… 또는 tr_prod_…)입니다. BYO / 재정의 모드에서는 필수입니다.",
+                        "projectRefLabel": "프로젝트 참조",
+                        "projectRefHelper": "Trigger.dev 프로젝트 참조(예: proj_abc123)입니다. BYO / 재정의 모드에서는 필수입니다.",
+                        "apiUrlLabel": "API URL(셀프 호스팅 전용)",
+                        "apiUrlHelper": "셀프 호스팅 인스턴스용 Trigger.dev API 엔드포인트를 재정의합니다. https://api.trigger.dev를 사용하려면 비워 두세요."
                     }
                 },
                 "actions": {
-                    "save": "Save",
-                    "rotate": "Rotate credential",
-                    "forceInvalidate": "Force invalidate",
-                    "revert": "Revert to inherit"
+                    "save": "저장",
+                    "rotate": "자격 증명 교체",
+                    "forceInvalidate": "강제 무효화",
+                    "revert": "상속으로 되돌리기"
                 },
                 "forceInvalidate": {
-                    "title": "Force-invalidate credential",
-                    "description": "Bumps the credential version and emits an audit row. Rate-limited to once per minute. In-flight runs keep their captured version and drain gracefully; new enqueues see the bumped version.",
-                    "cancel": "Cancel",
-                    "confirm": "Force invalidate"
+                    "title": "자격 증명 강제 무효화",
+                    "description": "자격 증명 버전을 올리고 감사 기록을 남깁니다. 1분에 한 번만 실행할 수 있습니다. 진행 중인 실행은 가져온 버전을 유지한 채 정상적으로 마무리되고, 새로 대기열에 들어가는 작업은 올라간 버전을 사용합니다.",
+                    "cancel": "취소",
+                    "confirm": "강제 무효화"
                 },
                 "revert": {
-                    "title": "Revert to inherit",
-                    "description": "Clears the credential pointer, bumps the credential version, and routes future jobs through the platform default. Idempotent — a tenant already in inherit mode is unchanged.",
-                    "cancel": "Cancel",
-                    "confirm": "Revert to inherit"
+                    "title": "상속으로 되돌리기",
+                    "description": "자격 증명 포인터를 지우고 자격 증명 버전을 올린 뒤, 이후 작업을 플랫폼 기본값으로 라우팅합니다. 여러 번 실행해도 결과가 같으며, 이미 상속 모드인 테넌트는 변경되지 않습니다.",
+                    "cancel": "취소",
+                    "confirm": "상속으로 되돌리기"
                 },
                 "messages": {
-                    "saveSuccess": "Job-runtime configuration saved",
-                    "saveError": "Failed to save job-runtime configuration",
-                    "rotateSuccess": "Credential rotated (now v{version})",
-                    "rotateError": "Failed to rotate credential",
-                    "invalidateSuccess": "Credential invalidated (now v{version})",
-                    "invalidateError": "Failed to force-invalidate credential",
-                    "revertSuccess": "Reverted to inherit",
-                    "revertError": "Failed to revert to inherit",
-                    "invalidJson": "Credentials JSON is not valid JSON",
-                    "secretRefRequired": "Secret pointer is required when mode is not inherit",
-                    "requiredFieldsMissing": "Required credential fields are empty: {fields}",
-                    "providerNoLongerAllowed": "Provider {provider} is no longer enabled by the operator. Revert to inherit or pick an allowed provider before saving.",
-                    "noProvidersAvailable": "The operator has not enabled any job-runtime providers for tenant overlays. Switch to inherit mode or contact your operator."
+                    "saveSuccess": "작업 런타임 구성이 저장되었습니다",
+                    "saveError": "작업 런타임 구성을 저장하지 못했습니다",
+                    "rotateSuccess": "자격 증명이 교체되었습니다(현재 v{version})",
+                    "rotateError": "자격 증명을 교체하지 못했습니다",
+                    "invalidateSuccess": "자격 증명이 무효화되었습니다(현재 v{version})",
+                    "invalidateError": "자격 증명을 강제 무효화하지 못했습니다",
+                    "revertSuccess": "상속으로 되돌렸습니다",
+                    "revertError": "상속으로 되돌리지 못했습니다",
+                    "invalidJson": "자격 증명 JSON이 유효한 JSON이 아닙니다",
+                    "secretRefRequired": "모드가 상속이 아니면 시크릿 포인터가 필요합니다",
+                    "requiredFieldsMissing": "필수 자격 증명 필드가 비어 있습니다: {fields}",
+                    "providerNoLongerAllowed": "운영자가 더 이상 {provider} 제공자를 허용하지 않습니다. 저장하기 전에 상속으로 되돌리거나 허용된 제공자를 선택하세요.",
+                    "noProvidersAvailable": "운영자가 테넌트 오버레이용 작업 런타임 제공자를 하나도 활성화하지 않았습니다. 상속 모드로 전환하거나 운영자에게 문의하세요."
                 }
             },
             "digest": {

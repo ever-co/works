@@ -5186,96 +5186,96 @@
                 }
             },
             "jobRuntime": {
-                "title": "Job Runtime",
-                "subtitle": "Override the platform-default job-runtime provider with your own credentials. Inherit falls back to the platform default; BYO keeps the same provider with tenant credentials; Override switches both provider and credentials.",
+                "title": "作业运行时",
+                "subtitle": "使用您自己的凭据覆盖平台默认的作业运行时提供商。继承模式回退到平台默认设置；BYO 模式保留同一提供商并使用租户凭据；覆盖模式同时切换提供商和凭据。",
                 "mode": {
-                    "inherit": "Inherit (platform default)",
-                    "byo": "Bring your own credentials",
-                    "override": "Override provider and credentials"
+                    "inherit": "继承（平台默认）",
+                    "byo": "使用您自己的凭据",
+                    "override": "覆盖提供商和凭据"
                 },
                 "readout": {
-                    "mode": "Active mode",
-                    "provider": "Active provider",
-                    "providerNone": "Platform default",
-                    "credentialVersion": "Credential version",
-                    "credentialsRef": "Credential pointer",
-                    "noCredentials": "None",
-                    "noOverlay": "No overlay row",
-                    "updatedAt": "Last updated",
-                    "enabled": "Enabled",
-                    "yes": "Yes",
-                    "no": "No"
+                    "mode": "当前模式",
+                    "provider": "当前提供商",
+                    "providerNone": "平台默认",
+                    "credentialVersion": "凭据版本",
+                    "credentialsRef": "凭据指针",
+                    "noCredentials": "无",
+                    "noOverlay": "无覆盖层记录",
+                    "updatedAt": "最后更新",
+                    "enabled": "已启用",
+                    "yes": "是",
+                    "no": "否"
                 },
                 "fields": {
-                    "providerLabel": "Provider",
-                    "providerHelper": "Picks the worker runtime used to dispatch background jobs for this tenant.",
-                    "modeLabel": "Mode",
+                    "providerLabel": "提供商",
+                    "providerHelper": "选择为此租户调度后台作业所用的工作进程运行时。",
+                    "modeLabel": "模式",
                     "modeHelper": {
-                        "inherit": "Use the platform-default credentials. The dispatcher resolves this tenant to the same runtime as everyone else.",
-                        "byo": "Keep the same provider as the platform default but use your own credentials.",
-                        "override": "Switch to a different provider and supply your own credentials."
+                        "inherit": "使用平台默认凭据。调度器会将此租户解析到与其他所有租户相同的运行时。",
+                        "byo": "保留与平台默认相同的提供商，但使用您自己的凭据。",
+                        "override": "切换到其他提供商，并提供您自己的凭据。"
                     },
-                    "enabledLabel": "Enabled",
-                    "enabledHelper": "Soft-disable without dropping the credential pointer. When off, the dispatcher treats this tenant as inherit so operators can quickly fall back."
+                    "enabledLabel": "启用",
+                    "enabledHelper": "软禁用，不会删除凭据指针。关闭时，调度器会将此租户视为继承模式，以便运维人员快速回退。"
                 },
                 "credentials": {
-                    "title": "Credentials",
-                    "subtitle": "Provide an opaque pointer into the encrypted secrets store. Plaintext credentials never round-trip through this UI — paste the JSON blob to record what was provisioned; the secret pointer is what the dispatcher resolves.",
-                    "secretRefLabel": "Secret pointer",
+                    "title": "凭据",
+                    "subtitle": "提供一个指向加密密钥存储的不透明指针。明文凭据绝不会经由此界面往返传输。粘贴 JSON 数据以记录已配置的内容；调度器解析的是密钥指针。",
+                    "secretRefLabel": "密钥指针",
                     "secretRefPlaceholder": "tenant-job-runtime:42a1b8de:trigger:v3",
-                    "jsonLabel": "Credentials JSON (reference only)",
+                    "jsonLabel": "凭据 JSON（仅供参考）",
                     "jsonPlaceholder": "{\n    \"token\": \"...\"\n}",
-                    "jsonHelper": "Per-provider schema-driven forms land in a follow-up sub-story. For now, paste the JSON shape from providers.md as a free-form reference."
+                    "jsonHelper": "按提供商区分、基于 schema 的表单将在后续子故事中推出。目前请粘贴 providers.md 中的 JSON 结构，作为自由格式的参考。"
                 },
                 "trigger": {
                     "banner": {
-                        "inherit": "Using the platform's shared Trigger.dev project. No tenant credentials are required — jobs dispatch through the operator-default project.",
-                        "byo": "Bring your own Trigger.dev account + project. Paste the PAT, project secret key, and project ref from your Trigger.dev dashboard.",
-                        "override": "Override the platform default with your own Trigger.dev project. Same credential shape as BYO — choose this when you're explicitly opting out of the platform default rather than supplementing it."
+                        "inherit": "使用平台共享的 Trigger.dev 项目。无需租户凭据，作业通过运维人员默认的项目调度。",
+                        "byo": "使用您自己的 Trigger.dev 账户和项目。请从 Trigger.dev 仪表板粘贴 PAT、项目密钥和项目引用。",
+                        "override": "用您自己的 Trigger.dev 项目覆盖平台默认设置。凭据结构与 BYO 相同；如果您明确要停用平台默认设置，而不是对其进行补充，请选择此项。"
                     },
                     "fields": {
-                        "accessTokenLabel": "Personal Access Token (PAT)",
-                        "accessTokenHelper": "Trigger.dev management PAT (tr_pat_…) from your Trigger.dev account. Required for BYO / Override; unused in Inherit mode.",
-                        "secretKeyLabel": "Project Secret Key",
-                        "secretKeyHelper": "Project-scoped server secret (tr_dev_… or tr_prod_…) used by the SDK to authenticate tasks.trigger calls. Required for BYO / Override.",
-                        "projectRefLabel": "Project Ref",
-                        "projectRefHelper": "Trigger.dev project reference (e.g. proj_abc123). Required for BYO / Override.",
-                        "apiUrlLabel": "API URL (self-hosted only)",
-                        "apiUrlHelper": "Override the Trigger.dev API endpoint for a self-hosted instance. Leave blank to use https://api.trigger.dev."
+                        "accessTokenLabel": "个人访问令牌（PAT）",
+                        "accessTokenHelper": "来自您 Trigger.dev 账户的管理 PAT（tr_pat_…）。BYO / 覆盖模式下必填；继承模式下不使用。",
+                        "secretKeyLabel": "项目密钥",
+                        "secretKeyHelper": "项目级服务器密钥（tr_dev_… 或 tr_prod_…），SDK 用它来验证 tasks.trigger 调用。BYO / 覆盖模式下必填。",
+                        "projectRefLabel": "项目引用",
+                        "projectRefHelper": "Trigger.dev 项目引用（例如 proj_abc123）。BYO / 覆盖模式下必填。",
+                        "apiUrlLabel": "API URL（仅限自托管）",
+                        "apiUrlHelper": "为自托管实例覆盖 Trigger.dev API 端点。留空则使用 https://api.trigger.dev。"
                     }
                 },
                 "actions": {
-                    "save": "Save",
-                    "rotate": "Rotate credential",
-                    "forceInvalidate": "Force invalidate",
-                    "revert": "Revert to inherit"
+                    "save": "保存",
+                    "rotate": "轮换凭据",
+                    "forceInvalidate": "强制失效",
+                    "revert": "恢复为继承"
                 },
                 "forceInvalidate": {
-                    "title": "Force-invalidate credential",
-                    "description": "Bumps the credential version and emits an audit row. Rate-limited to once per minute. In-flight runs keep their captured version and drain gracefully; new enqueues see the bumped version.",
-                    "cancel": "Cancel",
-                    "confirm": "Force invalidate"
+                    "title": "强制凭据失效",
+                    "description": "提升凭据版本并写入一条审计记录。每分钟最多执行一次。进行中的运行会保留已获取的版本并平稳收尾；新入队的作业将使用提升后的版本。",
+                    "cancel": "取消",
+                    "confirm": "强制失效"
                 },
                 "revert": {
-                    "title": "Revert to inherit",
-                    "description": "Clears the credential pointer, bumps the credential version, and routes future jobs through the platform default. Idempotent — a tenant already in inherit mode is unchanged.",
-                    "cancel": "Cancel",
-                    "confirm": "Revert to inherit"
+                    "title": "恢复为继承",
+                    "description": "清除凭据指针，提升凭据版本，并让后续作业通过平台默认设置运行。此操作是幂等的：已处于继承模式的租户不会改变。",
+                    "cancel": "取消",
+                    "confirm": "恢复为继承"
                 },
                 "messages": {
-                    "saveSuccess": "Job-runtime configuration saved",
-                    "saveError": "Failed to save job-runtime configuration",
-                    "rotateSuccess": "Credential rotated (now v{version})",
-                    "rotateError": "Failed to rotate credential",
-                    "invalidateSuccess": "Credential invalidated (now v{version})",
-                    "invalidateError": "Failed to force-invalidate credential",
-                    "revertSuccess": "Reverted to inherit",
-                    "revertError": "Failed to revert to inherit",
-                    "invalidJson": "Credentials JSON is not valid JSON",
-                    "secretRefRequired": "Secret pointer is required when mode is not inherit",
-                    "requiredFieldsMissing": "Required credential fields are empty: {fields}",
-                    "providerNoLongerAllowed": "Provider {provider} is no longer enabled by the operator. Revert to inherit or pick an allowed provider before saving.",
-                    "noProvidersAvailable": "The operator has not enabled any job-runtime providers for tenant overlays. Switch to inherit mode or contact your operator."
+                    "saveSuccess": "作业运行时配置已保存",
+                    "saveError": "无法保存作业运行时配置",
+                    "rotateSuccess": "凭据已轮换（当前为 v{version}）",
+                    "rotateError": "无法轮换凭据",
+                    "invalidateSuccess": "凭据已失效（当前为 v{version}）",
+                    "invalidateError": "无法强制凭据失效",
+                    "revertSuccess": "已恢复为继承",
+                    "revertError": "无法恢复为继承",
+                    "invalidJson": "凭据 JSON 不是有效的 JSON",
+                    "secretRefRequired": "模式不是继承时，必须填写密钥指针",
+                    "requiredFieldsMissing": "必填的凭据字段为空：{fields}",
+                    "providerNoLongerAllowed": "运维人员已不再启用提供商 {provider}。保存前，请恢复为继承或选择允许的提供商。",
+                    "noProvidersAvailable": "运维人员尚未为租户覆盖层启用任何作业运行时提供商。请切换到继承模式或联系运维人员。"
                 }
             },
             "digest": {

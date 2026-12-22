@@ -5186,96 +5186,96 @@
                 }
             },
             "jobRuntime": {
-                "title": "Job Runtime",
-                "subtitle": "Override the platform-default job-runtime provider with your own credentials. Inherit falls back to the platform default; BYO keeps the same provider with tenant credentials; Override switches both provider and credentials.",
+                "title": "जॉब रनटाइम",
+                "subtitle": "प्लेटफ़ॉर्म के डिफ़ॉल्ट जॉब रनटाइम प्रदाता को अपने क्रेडेंशियल से ओवरराइड करें। इनहेरिट प्लेटफ़ॉर्म डिफ़ॉल्ट पर लौट जाता है; BYO उसी प्रदाता को टेनेंट क्रेडेंशियल के साथ रखता है; ओवरराइड प्रदाता और क्रेडेंशियल दोनों बदल देता है।",
                 "mode": {
-                    "inherit": "Inherit (platform default)",
-                    "byo": "Bring your own credentials",
-                    "override": "Override provider and credentials"
+                    "inherit": "इनहेरिट (प्लेटफ़ॉर्म डिफ़ॉल्ट)",
+                    "byo": "अपने क्रेडेंशियल इस्तेमाल करें",
+                    "override": "प्रदाता और क्रेडेंशियल ओवरराइड करें"
                 },
                 "readout": {
-                    "mode": "Active mode",
-                    "provider": "Active provider",
-                    "providerNone": "Platform default",
-                    "credentialVersion": "Credential version",
-                    "credentialsRef": "Credential pointer",
-                    "noCredentials": "None",
-                    "noOverlay": "No overlay row",
-                    "updatedAt": "Last updated",
-                    "enabled": "Enabled",
-                    "yes": "Yes",
-                    "no": "No"
+                    "mode": "सक्रिय मोड",
+                    "provider": "सक्रिय प्रदाता",
+                    "providerNone": "प्लेटफ़ॉर्म डिफ़ॉल्ट",
+                    "credentialVersion": "क्रेडेंशियल संस्करण",
+                    "credentialsRef": "क्रेडेंशियल पॉइंटर",
+                    "noCredentials": "कोई नहीं",
+                    "noOverlay": "कोई ओवरले पंक्ति नहीं",
+                    "updatedAt": "अंतिम अपडेट",
+                    "enabled": "सक्षम",
+                    "yes": "हाँ",
+                    "no": "नहीं"
                 },
                 "fields": {
-                    "providerLabel": "Provider",
-                    "providerHelper": "Picks the worker runtime used to dispatch background jobs for this tenant.",
-                    "modeLabel": "Mode",
+                    "providerLabel": "प्रदाता",
+                    "providerHelper": "इस टेनेंट के बैकग्राउंड जॉब भेजने के लिए इस्तेमाल होने वाला वर्कर रनटाइम चुनता है।",
+                    "modeLabel": "मोड",
                     "modeHelper": {
-                        "inherit": "Use the platform-default credentials. The dispatcher resolves this tenant to the same runtime as everyone else.",
-                        "byo": "Keep the same provider as the platform default but use your own credentials.",
-                        "override": "Switch to a different provider and supply your own credentials."
+                        "inherit": "प्लेटफ़ॉर्म के डिफ़ॉल्ट क्रेडेंशियल इस्तेमाल करें। डिस्पैचर इस टेनेंट को बाकी सभी की तरह उसी रनटाइम पर भेजता है।",
+                        "byo": "प्लेटफ़ॉर्म डिफ़ॉल्ट वाला ही प्रदाता रखें, लेकिन अपने क्रेडेंशियल इस्तेमाल करें।",
+                        "override": "किसी दूसरे प्रदाता पर जाएँ और अपने क्रेडेंशियल दें।"
                     },
-                    "enabledLabel": "Enabled",
-                    "enabledHelper": "Soft-disable without dropping the credential pointer. When off, the dispatcher treats this tenant as inherit so operators can quickly fall back."
+                    "enabledLabel": "सक्षम",
+                    "enabledHelper": "क्रेडेंशियल पॉइंटर हटाए बिना अस्थायी रूप से अक्षम करें। बंद होने पर डिस्पैचर इस टेनेंट को इनहेरिट मानता है, ताकि संचालक जल्दी से डिफ़ॉल्ट पर लौट सकें।"
                 },
                 "credentials": {
-                    "title": "Credentials",
-                    "subtitle": "Provide an opaque pointer into the encrypted secrets store. Plaintext credentials never round-trip through this UI — paste the JSON blob to record what was provisioned; the secret pointer is what the dispatcher resolves.",
-                    "secretRefLabel": "Secret pointer",
+                    "title": "क्रेडेंशियल",
+                    "subtitle": "एन्क्रिप्टेड सीक्रेट स्टोर में एक अपारदर्शी पॉइंटर दें। सादे टेक्स्ट वाले क्रेडेंशियल कभी इस UI से होकर नहीं गुज़रते। जो प्रावधान किया गया है उसे दर्ज करने के लिए JSON ब्लॉब पेस्ट करें; डिस्पैचर सीक्रेट पॉइंटर को ही रिज़ॉल्व करता है।",
+                    "secretRefLabel": "सीक्रेट पॉइंटर",
                     "secretRefPlaceholder": "tenant-job-runtime:42a1b8de:trigger:v3",
-                    "jsonLabel": "Credentials JSON (reference only)",
+                    "jsonLabel": "क्रेडेंशियल JSON (केवल संदर्भ के लिए)",
                     "jsonPlaceholder": "{\n    \"token\": \"...\"\n}",
-                    "jsonHelper": "Per-provider schema-driven forms land in a follow-up sub-story. For now, paste the JSON shape from providers.md as a free-form reference."
+                    "jsonHelper": "हर प्रदाता के लिए स्कीमा-आधारित फ़ॉर्म बाद की एक उप-स्टोरी में आएँगे। फ़िलहाल, providers.md से JSON संरचना को मुक्त संदर्भ के रूप में पेस्ट करें।"
                 },
                 "trigger": {
                     "banner": {
-                        "inherit": "Using the platform's shared Trigger.dev project. No tenant credentials are required — jobs dispatch through the operator-default project.",
-                        "byo": "Bring your own Trigger.dev account + project. Paste the PAT, project secret key, and project ref from your Trigger.dev dashboard.",
-                        "override": "Override the platform default with your own Trigger.dev project. Same credential shape as BYO — choose this when you're explicitly opting out of the platform default rather than supplementing it."
+                        "inherit": "प्लेटफ़ॉर्म की साझा Trigger.dev परियोजना इस्तेमाल हो रही है। टेनेंट क्रेडेंशियल की ज़रूरत नहीं है: जॉब संचालक की डिफ़ॉल्ट परियोजना से भेजे जाते हैं।",
+                        "byo": "अपना Trigger.dev खाता और परियोजना इस्तेमाल करें। अपने Trigger.dev डैशबोर्ड से PAT, परियोजना सीक्रेट कुंजी और परियोजना रेफ़ पेस्ट करें।",
+                        "override": "प्लेटफ़ॉर्म डिफ़ॉल्ट को अपनी Trigger.dev परियोजना से ओवरराइड करें। क्रेडेंशियल की संरचना BYO जैसी ही है: इसे तब चुनें जब आप प्लेटफ़ॉर्म डिफ़ॉल्ट को पूरक बनाने के बजाय स्पष्ट रूप से उससे बाहर निकल रहे हों।"
                     },
                     "fields": {
-                        "accessTokenLabel": "Personal Access Token (PAT)",
-                        "accessTokenHelper": "Trigger.dev management PAT (tr_pat_…) from your Trigger.dev account. Required for BYO / Override; unused in Inherit mode.",
-                        "secretKeyLabel": "Project Secret Key",
-                        "secretKeyHelper": "Project-scoped server secret (tr_dev_… or tr_prod_…) used by the SDK to authenticate tasks.trigger calls. Required for BYO / Override.",
-                        "projectRefLabel": "Project Ref",
-                        "projectRefHelper": "Trigger.dev project reference (e.g. proj_abc123). Required for BYO / Override.",
-                        "apiUrlLabel": "API URL (self-hosted only)",
-                        "apiUrlHelper": "Override the Trigger.dev API endpoint for a self-hosted instance. Leave blank to use https://api.trigger.dev."
+                        "accessTokenLabel": "व्यक्तिगत एक्सेस टोकन (PAT)",
+                        "accessTokenHelper": "आपके Trigger.dev खाते से Trigger.dev प्रबंधन PAT (tr_pat_…)। BYO / ओवरराइड के लिए आवश्यक; इनहेरिट मोड में इस्तेमाल नहीं होता।",
+                        "secretKeyLabel": "परियोजना सीक्रेट कुंजी",
+                        "secretKeyHelper": "परियोजना-स्तरीय सर्वर सीक्रेट (tr_dev_… या tr_prod_…), जिसका इस्तेमाल SDK tasks.trigger कॉल प्रमाणित करने के लिए करता है। BYO / ओवरराइड के लिए आवश्यक।",
+                        "projectRefLabel": "परियोजना रेफ़",
+                        "projectRefHelper": "Trigger.dev परियोजना संदर्भ (उदा. proj_abc123)। BYO / ओवरराइड के लिए आवश्यक।",
+                        "apiUrlLabel": "API URL (केवल सेल्फ-होस्टेड)",
+                        "apiUrlHelper": "सेल्फ-होस्टेड इंस्टेंस के लिए Trigger.dev API एंडपॉइंट ओवरराइड करें। https://api.trigger.dev इस्तेमाल करने के लिए खाली छोड़ें।"
                     }
                 },
                 "actions": {
-                    "save": "Save",
-                    "rotate": "Rotate credential",
-                    "forceInvalidate": "Force invalidate",
-                    "revert": "Revert to inherit"
+                    "save": "सहेजें",
+                    "rotate": "क्रेडेंशियल बदलें",
+                    "forceInvalidate": "ज़बरदस्ती अमान्य करें",
+                    "revert": "इनहेरिट पर लौटें"
                 },
                 "forceInvalidate": {
-                    "title": "Force-invalidate credential",
-                    "description": "Bumps the credential version and emits an audit row. Rate-limited to once per minute. In-flight runs keep their captured version and drain gracefully; new enqueues see the bumped version.",
-                    "cancel": "Cancel",
-                    "confirm": "Force invalidate"
+                    "title": "क्रेडेंशियल को ज़बरदस्ती अमान्य करें",
+                    "description": "क्रेडेंशियल संस्करण बढ़ाता है और एक ऑडिट पंक्ति दर्ज करता है। दर सीमा: प्रति मिनट एक बार। चल रहे रन अपना लिया गया संस्करण बनाए रखते हैं और सुचारू रूप से पूरे होते हैं; कतार में नए जुड़ने वाले जॉब बढ़ा हुआ संस्करण देखते हैं।",
+                    "cancel": "रद्द करें",
+                    "confirm": "ज़बरदस्ती अमान्य करें"
                 },
                 "revert": {
-                    "title": "Revert to inherit",
-                    "description": "Clears the credential pointer, bumps the credential version, and routes future jobs through the platform default. Idempotent — a tenant already in inherit mode is unchanged.",
-                    "cancel": "Cancel",
-                    "confirm": "Revert to inherit"
+                    "title": "इनहेरिट पर लौटें",
+                    "description": "क्रेडेंशियल पॉइंटर साफ़ करता है, क्रेडेंशियल संस्करण बढ़ाता है और आगे के जॉब को प्लेटफ़ॉर्म डिफ़ॉल्ट से भेजता है। इसे दोहराना सुरक्षित है: जो टेनेंट पहले से इनहेरिट मोड में है, वह नहीं बदलता।",
+                    "cancel": "रद्द करें",
+                    "confirm": "इनहेरिट पर लौटें"
                 },
                 "messages": {
-                    "saveSuccess": "Job-runtime configuration saved",
-                    "saveError": "Failed to save job-runtime configuration",
-                    "rotateSuccess": "Credential rotated (now v{version})",
-                    "rotateError": "Failed to rotate credential",
-                    "invalidateSuccess": "Credential invalidated (now v{version})",
-                    "invalidateError": "Failed to force-invalidate credential",
-                    "revertSuccess": "Reverted to inherit",
-                    "revertError": "Failed to revert to inherit",
-                    "invalidJson": "Credentials JSON is not valid JSON",
-                    "secretRefRequired": "Secret pointer is required when mode is not inherit",
-                    "requiredFieldsMissing": "Required credential fields are empty: {fields}",
-                    "providerNoLongerAllowed": "Provider {provider} is no longer enabled by the operator. Revert to inherit or pick an allowed provider before saving.",
-                    "noProvidersAvailable": "The operator has not enabled any job-runtime providers for tenant overlays. Switch to inherit mode or contact your operator."
+                    "saveSuccess": "जॉब रनटाइम कॉन्फ़िगरेशन सहेजा गया",
+                    "saveError": "जॉब रनटाइम कॉन्फ़िगरेशन सहेजा नहीं जा सका",
+                    "rotateSuccess": "क्रेडेंशियल बदला गया (अब v{version})",
+                    "rotateError": "क्रेडेंशियल नहीं बदला जा सका",
+                    "invalidateSuccess": "क्रेडेंशियल अमान्य किया गया (अब v{version})",
+                    "invalidateError": "क्रेडेंशियल को ज़बरदस्ती अमान्य नहीं किया जा सका",
+                    "revertSuccess": "इनहेरिट पर लौटा दिया गया",
+                    "revertError": "इनहेरिट पर नहीं लौटाया जा सका",
+                    "invalidJson": "क्रेडेंशियल JSON मान्य JSON नहीं है",
+                    "secretRefRequired": "मोड इनहेरिट न होने पर सीक्रेट पॉइंटर आवश्यक है",
+                    "requiredFieldsMissing": "आवश्यक क्रेडेंशियल फ़ील्ड खाली हैं: {fields}",
+                    "providerNoLongerAllowed": "संचालक ने प्रदाता {provider} को अब सक्षम नहीं रखा है। सहेजने से पहले इनहेरिट पर लौटें या कोई अनुमत प्रदाता चुनें।",
+                    "noProvidersAvailable": "संचालक ने टेनेंट ओवरले के लिए कोई जॉब रनटाइम प्रदाता सक्षम नहीं किया है। इनहेरिट मोड पर जाएँ या अपने संचालक से संपर्क करें।"
                 }
             },
             "digest": {

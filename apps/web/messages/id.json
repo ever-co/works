@@ -5186,96 +5186,96 @@
                 }
             },
             "jobRuntime": {
-                "title": "Job Runtime",
-                "subtitle": "Override the platform-default job-runtime provider with your own credentials. Inherit falls back to the platform default; BYO keeps the same provider with tenant credentials; Override switches both provider and credentials.",
+                "title": "Runtime Job",
+                "subtitle": "Timpa penyedia runtime job bawaan platform dengan kredensial Anda sendiri. Warisi kembali ke bawaan platform; BYO mempertahankan penyedia yang sama dengan kredensial tenant; Timpa mengganti penyedia sekaligus kredensial.",
                 "mode": {
-                    "inherit": "Inherit (platform default)",
-                    "byo": "Bring your own credentials",
-                    "override": "Override provider and credentials"
+                    "inherit": "Warisi (bawaan platform)",
+                    "byo": "Bawa kredensial Anda sendiri",
+                    "override": "Timpa penyedia dan kredensial"
                 },
                 "readout": {
-                    "mode": "Active mode",
-                    "provider": "Active provider",
-                    "providerNone": "Platform default",
-                    "credentialVersion": "Credential version",
-                    "credentialsRef": "Credential pointer",
-                    "noCredentials": "None",
-                    "noOverlay": "No overlay row",
-                    "updatedAt": "Last updated",
-                    "enabled": "Enabled",
-                    "yes": "Yes",
-                    "no": "No"
+                    "mode": "Mode aktif",
+                    "provider": "Penyedia aktif",
+                    "providerNone": "Bawaan platform",
+                    "credentialVersion": "Versi kredensial",
+                    "credentialsRef": "Penunjuk kredensial",
+                    "noCredentials": "Tidak ada",
+                    "noOverlay": "Tidak ada baris overlay",
+                    "updatedAt": "Terakhir diperbarui",
+                    "enabled": "Diaktifkan",
+                    "yes": "Ya",
+                    "no": "Tidak"
                 },
                 "fields": {
-                    "providerLabel": "Provider",
-                    "providerHelper": "Picks the worker runtime used to dispatch background jobs for this tenant.",
+                    "providerLabel": "Penyedia",
+                    "providerHelper": "Memilih runtime worker yang digunakan untuk mengirim job latar belakang bagi tenant ini.",
                     "modeLabel": "Mode",
                     "modeHelper": {
-                        "inherit": "Use the platform-default credentials. The dispatcher resolves this tenant to the same runtime as everyone else.",
-                        "byo": "Keep the same provider as the platform default but use your own credentials.",
-                        "override": "Switch to a different provider and supply your own credentials."
+                        "inherit": "Gunakan kredensial bawaan platform. Dispatcher mengarahkan tenant ini ke runtime yang sama dengan semua pengguna lain.",
+                        "byo": "Pertahankan penyedia yang sama dengan bawaan platform, tetapi gunakan kredensial Anda sendiri.",
+                        "override": "Beralih ke penyedia lain dan berikan kredensial Anda sendiri."
                     },
-                    "enabledLabel": "Enabled",
-                    "enabledHelper": "Soft-disable without dropping the credential pointer. When off, the dispatcher treats this tenant as inherit so operators can quickly fall back."
+                    "enabledLabel": "Diaktifkan",
+                    "enabledHelper": "Nonaktifkan sementara tanpa menghapus penunjuk kredensial. Saat dimatikan, dispatcher memperlakukan tenant ini sebagai Warisi sehingga operator dapat cepat kembali ke bawaan."
                 },
                 "credentials": {
-                    "title": "Credentials",
-                    "subtitle": "Provide an opaque pointer into the encrypted secrets store. Plaintext credentials never round-trip through this UI — paste the JSON blob to record what was provisioned; the secret pointer is what the dispatcher resolves.",
-                    "secretRefLabel": "Secret pointer",
+                    "title": "Kredensial",
+                    "subtitle": "Berikan penunjuk buram ke penyimpanan rahasia terenkripsi. Kredensial teks biasa tidak pernah melewati UI ini. Tempelkan blob JSON untuk mencatat apa yang telah disediakan; penunjuk rahasia itulah yang di-resolve oleh dispatcher.",
+                    "secretRefLabel": "Penunjuk rahasia",
                     "secretRefPlaceholder": "tenant-job-runtime:42a1b8de:trigger:v3",
-                    "jsonLabel": "Credentials JSON (reference only)",
+                    "jsonLabel": "JSON kredensial (hanya referensi)",
                     "jsonPlaceholder": "{\n    \"token\": \"...\"\n}",
-                    "jsonHelper": "Per-provider schema-driven forms land in a follow-up sub-story. For now, paste the JSON shape from providers.md as a free-form reference."
+                    "jsonHelper": "Formulir berbasis skema per penyedia akan hadir di sub-story lanjutan. Untuk saat ini, tempelkan struktur JSON dari providers.md sebagai referensi bebas."
                 },
                 "trigger": {
                     "banner": {
-                        "inherit": "Using the platform's shared Trigger.dev project. No tenant credentials are required — jobs dispatch through the operator-default project.",
-                        "byo": "Bring your own Trigger.dev account + project. Paste the PAT, project secret key, and project ref from your Trigger.dev dashboard.",
-                        "override": "Override the platform default with your own Trigger.dev project. Same credential shape as BYO — choose this when you're explicitly opting out of the platform default rather than supplementing it."
+                        "inherit": "Menggunakan proyek Trigger.dev bersama milik platform. Kredensial tenant tidak diperlukan: job dikirim melalui proyek bawaan operator.",
+                        "byo": "Bawa akun dan proyek Trigger.dev Anda sendiri. Tempelkan PAT, kunci rahasia proyek, dan ref proyek dari dasbor Trigger.dev Anda.",
+                        "override": "Timpa bawaan platform dengan proyek Trigger.dev Anda sendiri. Struktur kredensialnya sama dengan BYO: pilih ini jika Anda secara tegas memilih keluar dari bawaan platform, bukan melengkapinya."
                     },
                     "fields": {
-                        "accessTokenLabel": "Personal Access Token (PAT)",
-                        "accessTokenHelper": "Trigger.dev management PAT (tr_pat_…) from your Trigger.dev account. Required for BYO / Override; unused in Inherit mode.",
-                        "secretKeyLabel": "Project Secret Key",
-                        "secretKeyHelper": "Project-scoped server secret (tr_dev_… or tr_prod_…) used by the SDK to authenticate tasks.trigger calls. Required for BYO / Override.",
-                        "projectRefLabel": "Project Ref",
-                        "projectRefHelper": "Trigger.dev project reference (e.g. proj_abc123). Required for BYO / Override.",
-                        "apiUrlLabel": "API URL (self-hosted only)",
-                        "apiUrlHelper": "Override the Trigger.dev API endpoint for a self-hosted instance. Leave blank to use https://api.trigger.dev."
+                        "accessTokenLabel": "Token Akses Pribadi (PAT)",
+                        "accessTokenHelper": "PAT manajemen Trigger.dev (tr_pat_…) dari akun Trigger.dev Anda. Wajib untuk BYO / Timpa; tidak digunakan dalam mode Warisi.",
+                        "secretKeyLabel": "Kunci Rahasia Proyek",
+                        "secretKeyHelper": "Rahasia server tingkat proyek (tr_dev_… atau tr_prod_…) yang digunakan SDK untuk mengautentikasi panggilan tasks.trigger. Wajib untuk BYO / Timpa.",
+                        "projectRefLabel": "Ref Proyek",
+                        "projectRefHelper": "Referensi proyek Trigger.dev (mis. proj_abc123). Wajib untuk BYO / Timpa.",
+                        "apiUrlLabel": "URL API (khusus self-hosted)",
+                        "apiUrlHelper": "Timpa endpoint API Trigger.dev untuk instans self-hosted. Kosongkan untuk menggunakan https://api.trigger.dev."
                     }
                 },
                 "actions": {
-                    "save": "Save",
-                    "rotate": "Rotate credential",
-                    "forceInvalidate": "Force invalidate",
-                    "revert": "Revert to inherit"
+                    "save": "Simpan",
+                    "rotate": "Putar kredensial",
+                    "forceInvalidate": "Paksa invalidasi",
+                    "revert": "Kembali ke Warisi"
                 },
                 "forceInvalidate": {
-                    "title": "Force-invalidate credential",
-                    "description": "Bumps the credential version and emits an audit row. Rate-limited to once per minute. In-flight runs keep their captured version and drain gracefully; new enqueues see the bumped version.",
-                    "cancel": "Cancel",
-                    "confirm": "Force invalidate"
+                    "title": "Paksa invalidasi kredensial",
+                    "description": "Menaikkan versi kredensial dan mencatat baris audit. Dibatasi sekali per menit. Eksekusi yang sedang berjalan mempertahankan versi yang telah diambilnya dan selesai dengan mulus; job baru yang masuk antrean melihat versi yang dinaikkan.",
+                    "cancel": "Batal",
+                    "confirm": "Paksa invalidasi"
                 },
                 "revert": {
-                    "title": "Revert to inherit",
-                    "description": "Clears the credential pointer, bumps the credential version, and routes future jobs through the platform default. Idempotent — a tenant already in inherit mode is unchanged.",
-                    "cancel": "Cancel",
-                    "confirm": "Revert to inherit"
+                    "title": "Kembali ke Warisi",
+                    "description": "Menghapus penunjuk kredensial, menaikkan versi kredensial, dan mengarahkan job berikutnya melalui bawaan platform. Aman diulang: tenant yang sudah dalam mode Warisi tidak berubah.",
+                    "cancel": "Batal",
+                    "confirm": "Kembali ke Warisi"
                 },
                 "messages": {
-                    "saveSuccess": "Job-runtime configuration saved",
-                    "saveError": "Failed to save job-runtime configuration",
-                    "rotateSuccess": "Credential rotated (now v{version})",
-                    "rotateError": "Failed to rotate credential",
-                    "invalidateSuccess": "Credential invalidated (now v{version})",
-                    "invalidateError": "Failed to force-invalidate credential",
-                    "revertSuccess": "Reverted to inherit",
-                    "revertError": "Failed to revert to inherit",
-                    "invalidJson": "Credentials JSON is not valid JSON",
-                    "secretRefRequired": "Secret pointer is required when mode is not inherit",
-                    "requiredFieldsMissing": "Required credential fields are empty: {fields}",
-                    "providerNoLongerAllowed": "Provider {provider} is no longer enabled by the operator. Revert to inherit or pick an allowed provider before saving.",
-                    "noProvidersAvailable": "The operator has not enabled any job-runtime providers for tenant overlays. Switch to inherit mode or contact your operator."
+                    "saveSuccess": "Konfigurasi runtime job disimpan",
+                    "saveError": "Gagal menyimpan konfigurasi runtime job",
+                    "rotateSuccess": "Kredensial diputar (sekarang v{version})",
+                    "rotateError": "Gagal memutar kredensial",
+                    "invalidateSuccess": "Kredensial diinvalidasi (sekarang v{version})",
+                    "invalidateError": "Gagal memaksa invalidasi kredensial",
+                    "revertSuccess": "Dikembalikan ke Warisi",
+                    "revertError": "Gagal kembali ke Warisi",
+                    "invalidJson": "JSON kredensial bukan JSON yang valid",
+                    "secretRefRequired": "Penunjuk rahasia wajib diisi jika mode bukan Warisi",
+                    "requiredFieldsMissing": "Kolom kredensial wajib masih kosong: {fields}",
+                    "providerNoLongerAllowed": "Penyedia {provider} tidak lagi diaktifkan oleh operator. Kembali ke Warisi atau pilih penyedia yang diizinkan sebelum menyimpan.",
+                    "noProvidersAvailable": "Operator belum mengaktifkan penyedia runtime job apa pun untuk overlay tenant. Beralih ke mode Warisi atau hubungi operator Anda."
                 }
             },
             "digest": {
