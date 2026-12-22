@@ -18,9 +18,9 @@ import type { Skill } from '@/lib/api/skills';
 import { NewSkillDialog } from './NewSkillDialog';
 
 const { newPage, detail } = messages.dashboard.skillsPage;
-const createSkill = async () => ({ id: 'skill-1' }) as Skill;
+const createSkill = () => Promise.resolve({ id: 'skill-1' } as Skill);
 
-function renderInGerman(ideas: Array<{ id: string; label: string }>) {
+function renderInGerman(ideas: { id: string; label: string }[]) {
     render(
         <NextIntlClientProvider locale="de" messages={messages} timeZone="UTC">
             <NewSkillDialog createSkill={createSkill} ideas={ideas} />
