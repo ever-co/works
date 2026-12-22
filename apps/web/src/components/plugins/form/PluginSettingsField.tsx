@@ -15,7 +15,7 @@ import { PluginSettingsArrayField } from './PluginSettingsArrayField';
 import { GithubPackagesOAuthButton } from './GithubPackagesOAuthButton';
 import { GithubOwnerWidget, GithubRepoWidget } from './GithubRepoWidgets';
 import { K8sClusterSourceSelect } from './K8sClusterSourceSelect';
-import { isType, getPrimaryType } from './utils';
+import { isType, getPrimaryType, choiceLabel } from './utils';
 
 interface PluginSettingsFieldProps {
     name: string;
@@ -233,7 +233,7 @@ export function PluginSettingsField({
                     <option value="__none__">{t('selectPlaceholder')}</option>
                     {schema.enum.map((opt) => (
                         <option key={String(opt)} value={String(opt)}>
-                            {String(opt)}
+                            {choiceLabel(schema, opt)}
                         </option>
                     ))}
                 </Select>

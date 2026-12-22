@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 
 /**
  * The Dashboard tab's Idle behavior tile names each value the API stores
@@ -79,5 +79,15 @@ describe('Agent Dashboard tab — Idle behavior tile', () => {
 
         expect(tile).toHaveTextContent('sleep');
         expect(tile).not.toHaveTextContent('label:');
+    });
+
+    it('wraps a long value onto a second line instead of cutting it short', async () => {
+        getAgent.mockResolvedValue(agent('propose'));
+
+        const tile = await idleBehaviorTile();
+        const value = within(tile).getByText('label:propose');
+
+        expect(value).not.toHaveClass('truncate');
+        expect(value).toHaveClass('line-clamp-2', 'break-words');
     });
 });

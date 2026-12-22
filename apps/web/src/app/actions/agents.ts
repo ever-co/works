@@ -6,6 +6,7 @@ import {
     agentsAPI,
     type Agent,
     type AgentAssignCandidate,
+    type AgentBudgetSnapshot,
     type AgentExportEnvelope,
     type AgentPickerOption,
     type AgentGuardrails,
@@ -343,6 +344,26 @@ export async function listAgentSkillsAction(id: string) {
 export async function getAgentBudgetAction(id: string) {
     await ensureAuth();
     return agentsAPI.getBudget(id);
+}
+
+/** Returned as data, not thrown: Next.js redacts Server Action error messages in production. */
+export type SetAgentBudgetCapResult =
+    { ok: true; budget: AgentBudgetSnapshot } | { ok: false; message: string };
+
+/** Sets the Agent's spending cap in cents, or removes it with `null`. */
+export async function setAgentBudgetCapAction(
+    id: string,
+    capCents: number | null,
+): Promise<SetAgentBudgetCapResult> {
+    await ensureAuth();
+    try {
+        const budget = await agentsAPI.setBudget(id, capCents);
+        revalidatePath(`/agents/${id}/budgets`);
+        return { ok: true, budget };
+    } catch (err) {
+        const message = err instanceof Error ? err.message : String(err);
+        return { ok: false, message };
+    }
 }
 
 /**

@@ -3,7 +3,7 @@ id: commands
 title: CLI Commands
 sidebar_label: Commands
 sidebar_position: 2
-description: Every command group in the ever-works CLI: auth, work (including register and per-Work plugins), the account-level plugins group, fleet for your computers, completion, and the kb Knowledge Base group, with their options and exit codes.
+description: 'Every command group in the ever-works CLI: auth, work (including register and per-Work plugins), the account-level plugins group, fleet for your computers, completion, and the kb Knowledge Base group, with their options and exit codes.'
 ---
 
 # CLI Command Reference

@@ -35,13 +35,10 @@ export function ClaimForm({ token, preview }: ClaimFormProps) {
     if (result) {
         return (
             <div className="rounded-md border border-emerald-200 dark:border-emerald-900 bg-emerald-50 dark:bg-emerald-950 p-4 space-y-3 text-sm">
-                <p className="font-medium">Invitation accepted</p>
+                <p className="font-medium">{t('form.accepted')}</p>
                 {result.transferStatus === 'pending_recipient_acceptance' ? (
                     <>
-                        <p>
-                            The repository transfer is pending. Accept it on your git provider to
-                            finish handover.
-                        </p>
+                        <p>{t('form.transferPending')}</p>
                         {acceptanceHref ? (
                             <a
                                 href={acceptanceHref}
@@ -49,38 +46,34 @@ export function ClaimForm({ token, preview }: ClaimFormProps) {
                                 rel="noreferrer"
                                 className="inline-block underline"
                             >
-                                Open transfer page →
+                                {t('form.openTransferPage')}
                             </a>
                         ) : null}
                     </>
                 ) : result.transferStatus === 'completed' ? (
-                    <p>Repository transfer completed.</p>
+                    <p>{t('form.transferCompleted')}</p>
                 ) : result.transferStatus === 'failed' ? (
-                    <p>
-                        The repository transfer attempt failed. The invitation is recorded — contact
-                        the inviter to retry.
-                    </p>
+                    <p>{t('form.transferFailed')}</p>
                 ) : (
                     <p>
-                        You now have access to{' '}
-                        <a href={`/works/${result.workId}`} className="underline">
-                            {preview.workName}
-                        </a>
-                        .
+                        {t.rich('form.accessGranted', {
+                            workName: preview.workName,
+                            link: (chunks) => (
+                                <a href={`/works/${result.workId}`} className="underline">
+                                    {chunks}
+                                </a>
+                            ),
+                        })}
                     </p>
                 )}
                 {keptRepositories.length > 0 ? (
                     <div className="space-y-1">
-                        <p>
-                            {keptRepositories.length === 1
-                                ? 'This repository was not transferred and stays where it is:'
-                                : 'These repositories were not transferred and stay where they are:'}
-                        </p>
+                        <p>{t('form.keptRepositories', { count: keptRepositories.length })}</p>
                         <ul className="list-disc space-y-1 pl-5">
                             {keptRepositories.map((record) => (
                                 <li key={`${record.owner ?? ''}/${record.repo}`}>
                                     <KeptRepositoryName record={record} />:{' '}
-                                    {keptReasonSentence(record.reason)}
+                                    {keptReasonSentence(record.reason, t('form.noReason'))}
                                 </li>
                             ))}
                         </ul>
@@ -90,7 +83,7 @@ export function ClaimForm({ token, preview }: ClaimFormProps) {
                     owner at once, even while a repository transfer waits on the git provider. */}
                 {result.workId ? (
                     <a href={`/works/${result.workId}`} className="inline-block underline">
-                        Go to {preview.workName} →
+                        {t('form.goToWork', { workName: preview.workName })}
                     </a>
                 ) : null}
             </div>
@@ -98,11 +91,16 @@ export function ClaimForm({ token, preview }: ClaimFormProps) {
     }
 
     const describeAcceptError = (code: string): string => {
-        if (code.includes('outside_organization')) {
-            return t('errors.outsideOrganization');
-        }
-        return humanizeAcceptError(code);
+        return t(`errors.${acceptErrorKey(code)}`);
     };
+
+    let acceptLabel = t('form.accept');
+    if (isOwnerClaim) {
+        acceptLabel = t('form.acceptAndTransfer');
+    }
+    if (pending) {
+        acceptLabel = t('form.accepting');
+    }
 
     const onAccept = () => {
         setError(null);
@@ -124,17 +122,10 @@ export function ClaimForm({ token, preview }: ClaimFormProps) {
                 </div>
             ) : null}
             <Button onClick={onAccept} disabled={pending} className="w-full">
-                {pending
-                    ? 'Accepting…'
-                    : isOwnerClaim
-                      ? 'Accept and start transfer'
-                      : 'Accept invitation'}
+                {acceptLabel}
             </Button>
             {isOwnerClaim ? (
-                <p className="text-xs text-text-secondary">
-                    Accepting will initiate the repository transfer. You may need to confirm on your
-                    git provider afterward.
-                </p>
+                <p className="text-xs text-text-secondary">{t('form.transferNote')}</p>
             ) : null}
         </div>
     );
@@ -163,32 +154,35 @@ function KeptRepositoryName({ record }: { record: ClaimRepoTransfer }) {
  * detailed reason, which can name another account's repository, stays in the server log.
  * Rendered as text, as a sentence.
  */
-function keptReasonSentence(reason: string | undefined): string {
+function keptReasonSentence(reason: string | undefined, noReason: string): string {
     const text = reason?.trim();
-    if (!text) return 'No reason was given.';
+    if (!text) return noReason;
     const sentence = text.charAt(0).toUpperCase() + text.slice(1);
     return /[.!?]$/.test(sentence) ? sentence : `${sentence}.`;
 }
 
-function humanizeAcceptError(code: string): string {
-    if (code.includes('mismatch')) {
-        return 'The signed-in account does not match the recipient on this invitation.';
-    }
-    if (code.includes('expired')) return 'This invitation has expired.';
-    if (code.includes('revoked')) return 'This invitation has been revoked.';
-    if (code.includes('already')) return 'This invitation has already been accepted.';
-    if (code.includes('state_changed')) {
-        return 'Someone else just accepted or revoked this invitation.';
-    }
-    if (code === 'claim_failed' || code === 'preview_failed') {
-        return 'We could not complete the claim. Please try again.';
-    }
+type AcceptErrorKey =
+    | 'outsideOrganization'
+    | 'mismatch'
+    | 'expired'
+    | 'revoked'
+    | 'alreadyAccepted'
+    | 'stateChanged'
+    | 'claimFailed';
+
+function acceptErrorKey(code: string): AcceptErrorKey {
+    if (code.includes('outside_organization')) return 'outsideOrganization';
+    if (code.includes('mismatch')) return 'mismatch';
+    if (code.includes('expired')) return 'expired';
+    if (code.includes('revoked')) return 'revoked';
+    if (code.includes('already')) return 'alreadyAccepted';
+    if (code.includes('state_changed')) return 'stateChanged';
     // Security: never surface the raw backend error string to the DOM — an
     // unrecognized `code` is the propagated `err.message` and may carry internal
     // details (SQL/ORM fragments, service identifiers). Fall through to a generic
-    // message, mirroring the `default:` branch of `humanizeError` in
+    // message, mirroring the `default:` branch of `previewErrorKey` in
     // claim/[token]/page.tsx.
-    return 'We could not complete the claim. Please try again.';
+    return 'claimFailed';
 }
 
 // Security: only follow validated http(s) URLs; reject `javascript:`/`data:`/
