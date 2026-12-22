@@ -14,17 +14,11 @@ function texts(node: Tree, prefix = ''): Array<[string, string]> {
     });
 }
 
-/** Completed by a change of its own. */
-const LEFT_OUT = ['dashboard.tasksPage.detail.fileCount'];
-
 /** Without its own form a count falls back to "other", so Russian writes "2 ошибок" for "2 ошибки". */
 describe('plural forms', () => {
     it.each(localeNames())('are all written in %s', (locale) => {
         const incomplete: string[] = [];
         for (const [path, message] of texts(readLocaleBundle(locale) as Tree)) {
-            if (LEFT_OUT.includes(path)) {
-                continue;
-            }
             const missing = missingPluralForms(message, locale);
             if (missing.length > 0) {
                 incomplete.push(`${path} lacks ${missing.join(', ')}`);

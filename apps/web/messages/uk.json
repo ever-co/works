@@ -2098,7 +2098,7 @@
                 "post": "Опублікувати",
                 "draftPlaceholder": "Напишіть повідомлення. Використовуйте @agent-slug, щоб звернутися до Агента.",
                 "attachments": "Вкладення",
-                "fileCount": "{count, plural, one {# файл} other {# файлів}}",
+                "fileCount": "{count, plural, one {# файл} few {# файли} many {# файлів} other {# файлу}}",
                 "dropFiles": "Перетягніть файл сюди або",
                 "browse": "Огляд",
                 "uploading": "Завантаження...",

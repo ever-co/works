@@ -2129,7 +2129,7 @@
                 "post": "פרסם",
                 "draftPlaceholder": "כתוב מסר. השתמש ב@agent-slug כדי להזכיר סוכן.",
                 "attachments": "קבצים מצורפים",
-                "fileCount": "{count, plural, one {קובץ #} other {# קבצים}}",
+                "fileCount": "{count, plural, one {קובץ #} two {שני קבצים} other {# קבצים}}",
                 "dropFiles": "גרור ושחרר קובץ כאן או",
                 "browse": "עיין",
                 "uploading": "מעלה...",

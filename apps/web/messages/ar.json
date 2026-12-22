@@ -2129,7 +2129,7 @@
                 "post": "نشر",
                 "draftPlaceholder": "اكتب رسالة. استخدم @agent-slug لإخطار وكيل.",
                 "attachments": "المرفقات",
-                "fileCount": "{count, plural, one {1 ملف} other {# ملفات}}",
+                "fileCount": "{count, plural, zero {# ملف} one {ملف واحد} two {ملفان} few {# ملفات} many {# ملفًا} other {# ملف}}",
                 "dropFiles": "اسحب وأفلت ملفًا هنا أو",
                 "browse": "تصفح",
                 "uploading": "جاري الرفع...",
