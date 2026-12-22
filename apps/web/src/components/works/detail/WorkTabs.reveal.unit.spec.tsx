@@ -63,7 +63,7 @@ function isStrip(element: Element): boolean {
 }
 
 function isActiveTab(element: Element): boolean {
-    return element.getAttribute('href') === '/works/w1/settings';
+    return element.getAttribute('href') === pathname;
 }
 
 let resizeCallbacks: Array<() => void> = [];
@@ -120,11 +120,17 @@ describe('WorkTabs keeps the active tab readable in a strip that overflows', () 
     });
 
     it('scrolls back when the active tab starts before the visible part', () => {
+        layout.activeTab = { left: 100, right: 220 };
+        const { rerender } = render(<WorkTabs work={makeWork()} />);
+        // The row was scrolled to its end, then Overview, now 80px past the
+        // start edge, becomes the active tab.
+        stripOf().scrollLeft = 300;
+        pathname = '/works/w1';
         layout.activeTab = { left: -80, right: 40 };
 
-        render(<WorkTabs work={makeWork()} />);
+        rerender(<WorkTabs work={makeWork()} />);
 
-        expect(stripOf().scrollLeft).toBe(-80);
+        expect(stripOf().scrollLeft).toBe(220);
     });
 
     it('leaves the strip where it is when the active tab already fits', () => {
