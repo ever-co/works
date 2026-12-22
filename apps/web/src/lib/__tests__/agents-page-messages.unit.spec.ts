@@ -20,6 +20,12 @@ describeAreaStrings({
         'settings.orgCard.teamLabel': ['de', 'it', 'nl'],
         'guardrails.title': ['de'],
         'budgets.title': ['de', 'fr', 'it', 'nl'],
+        'tabs.dashboard': ['de', 'it', 'nl'],
+        'tabs.instructions': ['fr'],
+        'tabs.budgets': ['de', 'fr'],
+        'tabs.terminal': ['de', 'es', 'fr', 'id', 'it', 'nl', 'pl', 'pt', 'tr'],
+        'tabs.computer': ['de', 'it', 'nl'],
+        'tabs.inbox': ['nl'],
         'pageTabs.teams': ['de', 'nl'],
         'pageTabs.agents': ['fr'],
         'pageTabs.sessions': ['fr'],
@@ -52,14 +58,6 @@ describeAreaStrings({
             'zh',
         ],
     },
-    notRendered: [
-        'tabs.dashboard',
-        'tabs.instructions',
-        'tabs.budgets',
-        'tabs.terminal',
-        'tabs.computer',
-        'tabs.inbox',
-    ],
 });
 
 describeAreaStrings({
