@@ -447,7 +447,7 @@
             "noSettings": "Aucune configuration requise pour ce plugin.",
             "getTokenPrompt": "Créez d'abord un jeton, puis collez-le ci-dessous et enregistrez pour vérifier la connexion.",
             "loadingStatus": "Chargement du statut de connexion...",
-            "setupGuide": "Setup guide"
+            "setupGuide": "Guide de configuration"
         },
         "plugins": {
             "byokDescription": "Connectez votre propre clé pour débloquer la configuration complète.",
@@ -637,114 +637,189 @@
                 }
             }
         },
+        "rosterStep": {
+            "title": "Vos agents",
+            "subtitle": "D'après ce que vous nous avez dit, voici une équipe pour commencer. Renommez ce que vous voulez, retirez ce dont vous n'avez pas besoin, ajoutez ce qui manque.",
+            "loading": "Nous cherchons de qui vous avez besoin…",
+            "loadFailed": "Impossible de charger une équipe de départ. Vous pourrez configurer vos agents plus tard depuis Agents.",
+            "coordinatorChip": "coordinateur",
+            "addLane": "Ajouter un domaine",
+            "addLaneFull": "Nous configurons au maximum 8 agents à la fois. Vous pouvez en ajouter d'autres à tout moment depuis Agents.",
+            "remove": "Retirer",
+            "guardrailNotice": "Chacun de ces agents vous demande votre accord avant d'envoyer, de dépenser ou de publier quoi que ce soit. Vous pourrez assouplir cette règle plus tard, agent par agent.",
+            "primary": "Créer mes agents",
+            "nameRequired": "Donnez un nom à cet agent",
+            "nameTooLong": "Les noms peuvent comporter jusqu'à 60 caractères",
+            "noRolesNotice": "Nous avons choisi un point de départ. Modifiez tout ce que vous voulez.",
+            "readOnlyNotice": "Cette étape doit être effectuée par une personne autorisée à ajouter des agents.",
+            "provisionFailed": "Impossible de lancer la configuration de vos agents. Réessayez.",
+            "lanes": {
+                "coordination": "Coordination",
+                "research": "Recherche",
+                "content": "Contenu",
+                "outreach": "Prise de contact",
+                "visibility": "Visibilité dans les moteurs de recherche",
+                "social": "Réseaux sociaux",
+                "marketWatch": "Veille du marché"
+            },
+            "blurbs": {
+                "coordination": "Prend en charge tout ce que vous lui confiez, détermine qui doit s'en occuper et vous consulte quand ce n'est pas évident.",
+                "research": "Approfondit les questions et met ses conclusions par écrit.",
+                "content": "Rédige des brouillons de textes et de contenus longs. Toujours un brouillon, jamais publié.",
+                "outreach": "Rédige le premier message et les relances ; c'est vous qui les envoyez.",
+                "visibility": "Vérifie à quel point vos pages sont faciles à trouver et propose des corrections.",
+                "social": "Planifie et rédige des brouillons de publications dans un calendrier que vous approuvez.",
+                "marketWatch": "Garde un œil sur le secteur et signale ce qui a changé."
+            }
+        },
+        "provisioning": {
+            "working": "Configuration de vos agents…",
+            "readyTitle": "Vos agents sont prêts",
+            "progress": "{done} sur {total}",
+            "hint": "Cela prend environ une minute. Vous pouvez continuer, nous terminerons en arrière-plan.",
+            "meetThem": "Découvrir vos agents",
+            "renamed": "Nommé {finalName} : vous aviez déjà un agent nommé {requestedName}",
+            "partialTitle": "Agents configurés : {done} sur {total}",
+            "partialBody": "Agents supplémentaires que votre plan peut encore accueillir : {remaining}. Ceux que nous avons créés sont prêts à travailler.",
+            "finishNow": "Terminer la configuration",
+            "failedTitle": "Impossible de configurer vos agents",
+            "failedBody": "Rien n'a été créé, donc rien n'est à moitié fait. Réessayez, ou continuez et configurez-les plus tard depuis Agents.",
+            "retry": "Réessayer",
+            "stalledTitle": "Cela prend plus de temps que d'habitude",
+            "stalledBody": "Configurés jusqu'ici : {done} sur {total}. Rien n'est perdu : une nouvelle tentative reprendra là où celle-ci s'est arrêtée.",
+            "keepWaiting": "Continuer à attendre",
+            "outcomes": {
+                "created": "Créé",
+                "reused": "Réutilisé : vous aviez déjà cet agent",
+                "skippedNoSeat": "Pas assez de sièges dans votre plan",
+                "pending": "Non tenté",
+                "working": "Configuration…",
+                "binding": "Rattachement des compétences…"
+            },
+            "failures": {
+                "nameUnavailable": "Aucun nom disponible trouvé",
+                "noSeat": "Pas assez de sièges dans votre plan",
+                "permissionDenied": "Vous n'avez pas l'autorisation d'ajouter des agents",
+                "timedOut": "Délai dépassé. Réessayez",
+                "unknown": "Une erreur s'est produite de notre côté"
+            }
+        },
+        "introduction": {
+            "title": "Découvrez vos agents",
+            "reportsTo": "rattaché à {name}",
+            "everyoneReportsTo": "Tous les agents ci-dessous sont rattachés à {name}.",
+            "skills": "Compétences : {list}",
+            "guardrailNotice": "Aucun d'eux n'agit de sa propre initiative. Ils proposent, vous approuvez.",
+            "gotIt": "J'ai compris"
+        },
         "communicationStep": {
             "title": "Communication",
-            "description": "Connect the chat workspaces your team lives in. Mention the Ever Works bot to chat, build, and follow your Works without leaving the conversation.",
+            "description": "Connectez les espaces de discussion où votre équipe échange au quotidien. Mentionnez le bot Ever Works pour discuter, créer et suivre vos Works sans quitter la conversation.",
             "slack": {
                 "name": "Slack",
-                "description": "Install the Ever Works app for Slack: mention the bot to chat with the platform, ingest channel activity into Memory and Activities, and get replies in-thread.",
-                "action": "Connect Slack",
-                "close": "Close",
-                "enable": "Enable Slack",
-                "enabled": "Slack is connected",
-                "enabledToast": "Slack connected",
-                "enableFailed": "Could not enable Slack. Please try again.",
-                "advancedSettings": "Advanced settings"
+                "description": "Installez l'application Ever Works pour Slack : mentionnez le bot pour discuter avec la plateforme, intégrez l'activité des canaux dans Memory et Activités, et recevez les réponses dans le fil de discussion.",
+                "action": "Connecter Slack",
+                "close": "Fermer",
+                "enable": "Activer Slack",
+                "enabled": "Slack est connecté",
+                "enabledToast": "Slack connecté",
+                "enableFailed": "Impossible d'activer Slack. Veuillez réessayer.",
+                "advancedSettings": "Paramètres avancés"
             },
             "discord": {
                 "name": "Discord",
-                "description": "The Ever Works app for Discord is on the way.",
-                "comingSoon": "Coming soon"
+                "description": "L'application Ever Works pour Discord arrive bientôt.",
+                "comingSoon": "Bientôt disponible"
             },
-            "skipHint": "You can connect these anytime from Settings → Plugins."
+            "skipHint": "Vous pouvez les connecter à tout moment depuis Paramètres → Plugins."
         },
         "profileStep": {
-            "title": "What do you do",
-            "description": "Tell us about your role and team so we can suggest better starting points — pick as many roles as apply. Nothing is hidden based on your answers.",
-            "rolesLabel": "Your roles",
-            "teamSizeLabel": "Team size",
+            "title": "Que faites-vous dans la vie ?",
+            "description": "Parlez-nous de votre rôle et de votre équipe pour que nous puissions vous proposer de meilleurs points de départ. Choisissez tous les rôles qui vous correspondent. Rien n'est masqué en fonction de vos réponses.",
+            "rolesLabel": "Vos rôles",
+            "teamSizeLabel": "Taille de l'équipe",
             "roles": {
                 "founder-ceo": {
-                    "label": "Founder / CEO",
-                    "description": "I run the company and wear many hats"
+                    "label": "Fondateur(trice) / CEO",
+                    "description": "Je dirige l'entreprise et je porte plusieurs casquettes"
                 },
                 "engineering": {
-                    "label": "Engineering",
-                    "description": "I build and ship software"
+                    "label": "Ingénierie logicielle",
+                    "description": "Je développe et je livre des logiciels"
                 },
                 "product": {
-                    "label": "Product",
-                    "description": "I define what we build and why"
+                    "label": "Produit",
+                    "description": "Je définis ce que nous construisons et pourquoi"
                 },
                 "marketing": {
                     "label": "Marketing",
-                    "description": "I grow awareness, content, and campaigns"
+                    "description": "Je développe la notoriété, les contenus et les campagnes"
                 },
                 "sales": {
-                    "label": "Sales",
-                    "description": "I find, pitch, and close customers"
+                    "label": "Ventes",
+                    "description": "Je trouve des clients, je les convaincs et je conclus les ventes"
                 },
                 "consultant": {
-                    "label": "Consultant",
-                    "description": "I deliver projects and advice for clients"
+                    "label": "Conseil",
+                    "description": "Je réalise des projets pour des clients et je les conseille"
                 },
                 "research": {
-                    "label": "Research",
-                    "description": "I investigate, analyze, and synthesize"
+                    "label": "Recherche",
+                    "description": "J'étudie, j'analyse et je synthétise"
                 },
                 "operations": {
-                    "label": "Operations",
-                    "description": "I keep the business running smoothly"
+                    "label": "Opérations",
+                    "description": "Je veille au bon fonctionnement de l'entreprise"
                 },
                 "support": {
-                    "label": "Support",
-                    "description": "I help customers succeed and resolve issues"
+                    "label": "Support client",
+                    "description": "J'aide les clients à réussir et je résous les problèmes"
                 },
                 "finance": {
-                    "label": "Finance",
-                    "description": "I manage budgets, billing, and reporting"
+                    "label": "Finances",
+                    "description": "Je gère les budgets, la facturation et le reporting"
                 },
                 "hr": {
-                    "label": "HR",
-                    "description": "I hire, onboard, and support our people"
+                    "label": "Ressources humaines",
+                    "description": "Je recrute, j'intègre et j'accompagne nos équipes"
                 },
                 "legal": {
-                    "label": "Legal",
-                    "description": "I handle contracts, compliance, and policy"
+                    "label": "Juridique",
+                    "description": "Je m'occupe des contrats, de la conformité et des politiques"
                 },
                 "education": {
-                    "label": "Education",
-                    "description": "I teach, train, or create learning content"
+                    "label": "Éducation",
+                    "description": "J'enseigne, je forme ou je crée des contenus pédagogiques"
                 },
                 "other": {
-                    "label": "Other",
-                    "description": "Something else — tell us more later"
+                    "label": "Autre",
+                    "description": "Autre chose : vous nous en direz plus par la suite"
                 }
             },
             "teamSizes": {
-                "solo": "Solo",
-                "small-2-10": "Small (2–10)",
-                "mid-11-50": "Mid (11–50)",
-                "large-51-200": "Large (51–200)",
-                "enterprise-200-plus": "Enterprise (200+)"
+                "solo": "En solo",
+                "small-2-10": "Petite (2–10)",
+                "mid-11-50": "Moyenne (11–50)",
+                "large-51-200": "Grande (51–200)",
+                "enterprise-200-plus": "Grande entreprise (200+)"
             },
             "suggestions": {
-                "title": "Suggested agents for you",
-                "description": "Based on your roles — create one now, customize it later from Agents.",
-                "create": "Create agent",
-                "creating": "Creating…",
-                "created": "Created",
-                "createdToast": "Agent created — find it under Agents.",
-                "createFailed": "Failed to create the agent. Try again.",
-                "skillsTitle": "Skills that pair with these",
-                "seedAll": "Set up my starter agents",
-                "seeding": "Setting up…",
-                "seedDone": "Set up {count} starter agents — find them under Agents.",
-                "seedAlreadyDone": "Your starter agents are already set up.",
-                "seedPartial": "Set up {created} agents; {failed} could not be created.",
-                "seedFailed": "Could not set up your starter agents. Try again."
+                "title": "Agents suggérés pour vous",
+                "description": "D'après vos rôles : créez-en un maintenant et personnalisez-le plus tard depuis Agents.",
+                "create": "Créer un agent",
+                "creating": "Création…",
+                "created": "Créé",
+                "createdToast": "Agent créé. Retrouvez-le dans Agents.",
+                "createFailed": "Impossible de créer l'agent. Réessayez.",
+                "skillsTitle": "Compétences qui vont avec ces agents",
+                "seedAll": "Configurer mes agents de départ",
+                "seeding": "Configuration…",
+                "seedDone": "Agents de départ configurés : {count}. Retrouvez-les dans Agents.",
+                "seedAlreadyDone": "Vos agents de départ sont déjà configurés.",
+                "seedPartial": "Agents configurés : {created}. Agents qui n'ont pas pu être créés : {failed}.",
+                "seedFailed": "Impossible de configurer vos agents de départ. Réessayez."
             },
-            "skipHint": "Optional — skip if you'd rather not say. Your answers only improve suggestions and can be changed later."
+            "skipHint": "Facultatif : passez cette étape si vous préférez ne pas répondre. Vos réponses servent uniquement à améliorer les suggestions et peuvent être modifiées plus tard."
         }
     },
     "dashboard": {

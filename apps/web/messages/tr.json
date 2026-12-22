@@ -447,7 +447,7 @@
             "noSettings": "Bu eklenti için yapılandırma gerekmez.",
             "getTokenPrompt": "Önce bir belirteç oluşturun, ardından aşağıya yapıştırın ve bağlantıyı doğrulamak için kaydedin.",
             "loadingStatus": "Bağlantı durumu yükleniyor...",
-            "setupGuide": "Setup guide"
+            "setupGuide": "Kurulum kılavuzu"
         },
         "plugins": {
             "byokDescription": "Tam yapılandırmayı açmak için kendi anahtarınızı bağlayın.",
@@ -637,114 +637,189 @@
                 }
             }
         },
+        "rosterStep": {
+            "title": "Ajanlarınız",
+            "subtitle": "Bize anlattıklarınıza göre, işte başlangıç için bir ekip. İstediğinizin adını değiştirin, gerekmeyeni çıkarın, eksik olanı ekleyin.",
+            "loading": "Kimlere ihtiyacınız olduğu belirleniyor…",
+            "loadFailed": "Başlangıç ekibini yükleyemedik. Ajanlarınızı daha sonra Ajanlar sayfasından kurabilirsiniz.",
+            "coordinatorChip": "koordinatör",
+            "addLane": "İş alanı ekle",
+            "addLaneFull": "Tek seferde en fazla 8 ajan kuruyoruz. Ajanlar sayfasından istediğiniz zaman daha fazlasını ekleyebilirsiniz.",
+            "remove": "Kaldır",
+            "guardrailNotice": "Bunların her biri bir şey göndermeden, harcama yapmadan veya bir şey yayınlamadan önce size sorar. Bunu daha sonra her ajan için ayrı ayrı gevşetebilirsiniz.",
+            "primary": "Ajanlarımı oluştur",
+            "nameRequired": "Buna bir ad verin",
+            "nameTooLong": "Adlar en fazla 60 karakter olabilir",
+            "noRolesNotice": "Bir başlangıç noktası seçtik. Dilediğinizi değiştirin.",
+            "readOnlyNotice": "Bunu ajan ekleme izni olan birinin yapması gerekiyor.",
+            "provisionFailed": "Ajanlarınızı kurmaya başlayamadık. Tekrar deneyin.",
+            "lanes": {
+                "coordination": "Koordinasyon",
+                "research": "Araştırma",
+                "content": "İçerik",
+                "outreach": "Dış iletişim",
+                "visibility": "Arama görünürlüğü",
+                "social": "Sosyal medya",
+                "marketWatch": "Pazar takibi"
+            },
+            "blurbs": {
+                "coordination": "Ona devrettiğiniz her şeyi alır, kimin yapması gerektiğini belirler ve açık olmadığında size sorar.",
+                "research": "Soruları derinlemesine araştırır ve bulduklarını yazıya döker.",
+                "content": "Tanıtım metinleri ve uzun yazılar için taslak hazırlar. Her zaman taslak kalır, asla yayınlanmaz.",
+                "outreach": "İlk mesajı ve takip mesajlarını yazar, siz gönderirsiniz.",
+                "visibility": "Sayfalarınızın ne kadar kolay bulunduğunu kontrol eder ve düzeltmeler önerir.",
+                "social": "Gönderileri sizin onayladığınız bir takvimde planlar ve taslaklarını hazırlar.",
+                "marketWatch": "Sektörü izler ve nelerin değiştiğini bildirir."
+            }
+        },
+        "provisioning": {
+            "working": "Ajanlarınız kuruluyor…",
+            "readyTitle": "Ajanlarınız hazır",
+            "progress": "{done} / {total}",
+            "hint": "Bu yaklaşık bir dakika sürer. Siz devam edebilirsiniz, biz arka planda tamamlarız.",
+            "meetThem": "Ajanlarınızla tanışın",
+            "renamed": "{finalName} adı verildi: zaten {requestedName} adlı bir ajanınız vardı",
+            "partialTitle": "{total} ajandan {done} tanesi kuruldu",
+            "partialBody": "Planınızda {remaining} ajan daha için yer var. Oluşturduklarımız çalışmaya hazır.",
+            "finishNow": "Kurulumu tamamla",
+            "failedTitle": "Ajanlarınızı kuramadık",
+            "failedBody": "Hiçbir şey oluşturulmadı, yani yarım kalan bir şey de yok. Tekrar deneyin ya da devam edip onları daha sonra Ajanlar sayfasından kurun.",
+            "retry": "Tekrar dene",
+            "stalledTitle": "Bu her zamankinden uzun sürüyor",
+            "stalledBody": "Şu ana kadar {total} ajandan {done} tanesini kurduk. Hiçbir şey kaybolmadı: tekrar denediğinizde kaldığı yerden devam eder.",
+            "keepWaiting": "Beklemeye devam et",
+            "outcomes": {
+                "created": "Oluşturuldu",
+                "reused": "Yeniden kullanıldı: bu ajan sizde zaten vardı",
+                "skippedNoSeat": "Planınızda yeterli koltuk yok",
+                "pending": "Denenmedi",
+                "working": "Kuruluyor…",
+                "binding": "Yetenekler ekleniyor…"
+            },
+            "failures": {
+                "nameUnavailable": "Boşta bir ad bulunamadı",
+                "noSeat": "Planınızda yeterli koltuk yok",
+                "permissionDenied": "Ajan ekleme izniniz yok",
+                "timedOut": "Çok uzun sürdü, tekrar deneyin",
+                "unknown": "Bizim tarafımızda bir sorun oluştu"
+            }
+        },
+        "introduction": {
+            "title": "Ajanlarınızla tanışın",
+            "reportsTo": "{name} adlı ajana bağlı",
+            "everyoneReportsTo": "Aşağıdaki ajanların hepsi {name} adlı ajana bağlıdır.",
+            "skills": "Yetenekler: {list}",
+            "guardrailNotice": "Hiçbiri kendi başına hareket etmez. Onlar önerir, siz onaylarsınız.",
+            "gotIt": "Anladım"
+        },
         "communicationStep": {
-            "title": "Communication",
-            "description": "Connect the chat workspaces your team lives in. Mention the Ever Works bot to chat, build, and follow your Works without leaving the conversation.",
+            "title": "İletişim",
+            "description": "Ekibinizin gün boyu kullandığı sohbet çalışma alanlarını bağlayın. Konuşmadan ayrılmadan sohbet etmek, geliştirmek ve Work'lerinizi takip etmek için Ever Works botundan bahsedin.",
             "slack": {
                 "name": "Slack",
-                "description": "Install the Ever Works app for Slack: mention the bot to chat with the platform, ingest channel activity into Memory and Activities, and get replies in-thread.",
-                "action": "Connect Slack",
-                "close": "Close",
-                "enable": "Enable Slack",
-                "enabled": "Slack is connected",
-                "enabledToast": "Slack connected",
-                "enableFailed": "Could not enable Slack. Please try again.",
-                "advancedSettings": "Advanced settings"
+                "description": "Slack için Ever Works uygulamasını yükleyin: platformla sohbet etmek için bottan bahsedin, kanallarda olup bitenleri Memory'ye ve Etkinlik'e aktarın, yanıtları ileti dizisinin içinde alın.",
+                "action": "Slack'i bağla",
+                "close": "Kapat",
+                "enable": "Slack'i etkinleştir",
+                "enabled": "Slack bağlı",
+                "enabledToast": "Slack bağlandı",
+                "enableFailed": "Slack etkinleştirilemedi. Lütfen tekrar deneyin.",
+                "advancedSettings": "Gelişmiş ayarlar"
             },
             "discord": {
                 "name": "Discord",
-                "description": "The Ever Works app for Discord is on the way.",
-                "comingSoon": "Coming soon"
+                "description": "Discord için Ever Works uygulaması yolda.",
+                "comingSoon": "Yakında"
             },
-            "skipHint": "You can connect these anytime from Settings → Plugins."
+            "skipHint": "Bunları istediğiniz zaman Ayarlar → Eklentiler bölümünden bağlayabilirsiniz."
         },
         "profileStep": {
-            "title": "What do you do",
-            "description": "Tell us about your role and team so we can suggest better starting points — pick as many roles as apply. Nothing is hidden based on your answers.",
-            "rolesLabel": "Your roles",
-            "teamSizeLabel": "Team size",
+            "title": "Ne iş yapıyorsunuz?",
+            "description": "Size daha uygun başlangıç noktaları önerebilmemiz için bize rolünüzü ve ekibinizi anlatın. Size uyan tüm rolleri seçin. Yanıtlarınıza göre hiçbir şey gizlenmez.",
+            "rolesLabel": "Rolleriniz",
+            "teamSizeLabel": "Ekip büyüklüğü",
             "roles": {
                 "founder-ceo": {
-                    "label": "Founder / CEO",
-                    "description": "I run the company and wear many hats"
+                    "label": "Kurucu / CEO",
+                    "description": "Şirketi yönetiyorum ve aynı anda birçok rol üstleniyorum"
                 },
                 "engineering": {
-                    "label": "Engineering",
-                    "description": "I build and ship software"
+                    "label": "Mühendislik",
+                    "description": "Yazılım geliştirip yayına alıyorum"
                 },
                 "product": {
-                    "label": "Product",
-                    "description": "I define what we build and why"
+                    "label": "Ürün",
+                    "description": "Ne geliştireceğimizi ve nedenini belirliyorum"
                 },
                 "marketing": {
-                    "label": "Marketing",
-                    "description": "I grow awareness, content, and campaigns"
+                    "label": "Pazarlama",
+                    "description": "Bilinirliği, içeriği ve kampanyaları büyütüyorum"
                 },
                 "sales": {
-                    "label": "Sales",
-                    "description": "I find, pitch, and close customers"
+                    "label": "Satış",
+                    "description": "Müşteri buluyor, sunum yapıyor ve satışı kapatıyorum"
                 },
                 "consultant": {
-                    "label": "Consultant",
-                    "description": "I deliver projects and advice for clients"
+                    "label": "Danışman",
+                    "description": "Müşteriler için projeler yürütüyor ve danışmanlık veriyorum"
                 },
                 "research": {
-                    "label": "Research",
-                    "description": "I investigate, analyze, and synthesize"
+                    "label": "Araştırma",
+                    "description": "Araştırıyor, analiz ediyor ve bulguları bir araya getiriyorum"
                 },
                 "operations": {
-                    "label": "Operations",
-                    "description": "I keep the business running smoothly"
+                    "label": "Operasyon",
+                    "description": "İşlerin sorunsuz yürümesini sağlıyorum"
                 },
                 "support": {
-                    "label": "Support",
-                    "description": "I help customers succeed and resolve issues"
+                    "label": "Destek",
+                    "description": "Müşterilerin başarılı olmasına yardım ediyor ve sorunları çözüyorum"
                 },
                 "finance": {
-                    "label": "Finance",
-                    "description": "I manage budgets, billing, and reporting"
+                    "label": "Finans",
+                    "description": "Bütçeleri, faturalamayı ve raporlamayı yönetiyorum"
                 },
                 "hr": {
-                    "label": "HR",
-                    "description": "I hire, onboard, and support our people"
+                    "label": "İnsan Kaynakları",
+                    "description": "İşe alım ve uyum süreçlerini yürütüyor, çalışanlarımıza destek oluyorum"
                 },
                 "legal": {
-                    "label": "Legal",
-                    "description": "I handle contracts, compliance, and policy"
+                    "label": "Hukuk",
+                    "description": "Sözleşmeler, uyumluluk ve politikalarla ilgileniyorum"
                 },
                 "education": {
-                    "label": "Education",
-                    "description": "I teach, train, or create learning content"
+                    "label": "Eğitim",
+                    "description": "Ders veriyor, eğitim düzenliyor veya öğrenme içeriği hazırlıyorum"
                 },
                 "other": {
-                    "label": "Other",
-                    "description": "Something else — tell us more later"
+                    "label": "Diğer",
+                    "description": "Başka bir şey: ayrıntıları sonra anlatırsınız"
                 }
             },
             "teamSizes": {
-                "solo": "Solo",
-                "small-2-10": "Small (2–10)",
-                "mid-11-50": "Mid (11–50)",
-                "large-51-200": "Large (51–200)",
-                "enterprise-200-plus": "Enterprise (200+)"
+                "solo": "Tek başıma",
+                "small-2-10": "Küçük (2–10)",
+                "mid-11-50": "Orta (11–50)",
+                "large-51-200": "Büyük (51–200)",
+                "enterprise-200-plus": "Kurumsal (200+)"
             },
             "suggestions": {
-                "title": "Suggested agents for you",
-                "description": "Based on your roles — create one now, customize it later from Agents.",
-                "create": "Create agent",
-                "creating": "Creating…",
-                "created": "Created",
-                "createdToast": "Agent created — find it under Agents.",
-                "createFailed": "Failed to create the agent. Try again.",
-                "skillsTitle": "Skills that pair with these",
-                "seedAll": "Set up my starter agents",
-                "seeding": "Setting up…",
-                "seedDone": "Set up {count} starter agents — find them under Agents.",
-                "seedAlreadyDone": "Your starter agents are already set up.",
-                "seedPartial": "Set up {created} agents; {failed} could not be created.",
-                "seedFailed": "Could not set up your starter agents. Try again."
+                "title": "Sizin için önerilen ajanlar",
+                "description": "Rollerinize göre: şimdi bir tane oluşturun, daha sonra Ajanlar sayfasından özelleştirin.",
+                "create": "Ajan oluştur",
+                "creating": "Oluşturuluyor…",
+                "created": "Oluşturuldu",
+                "createdToast": "Ajan oluşturuldu. Ajanlar sayfasında bulabilirsiniz.",
+                "createFailed": "Ajan oluşturulamadı. Tekrar deneyin.",
+                "skillsTitle": "Bu ajanlarla uyumlu yetenekler",
+                "seedAll": "Başlangıç ajanlarımı kur",
+                "seeding": "Kuruluyor…",
+                "seedDone": "{count} başlangıç ajanı kuruldu. Ajanlar sayfasında bulabilirsiniz.",
+                "seedAlreadyDone": "Başlangıç ajanlarınız zaten kurulu.",
+                "seedPartial": "{created} ajan kuruldu; {failed} tanesi oluşturulamadı.",
+                "seedFailed": "Başlangıç ajanlarınız kurulamadı. Tekrar deneyin."
             },
-            "skipHint": "Optional — skip if you'd rather not say. Your answers only improve suggestions and can be changed later."
+            "skipHint": "İsteğe bağlı: belirtmek istemiyorsanız atlayın. Yanıtlarınız yalnızca önerileri iyileştirir ve daha sonra değiştirilebilir."
         }
     },
     "dashboard": {

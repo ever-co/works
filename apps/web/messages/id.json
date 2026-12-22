@@ -447,7 +447,7 @@
             "noSettings": "Tidak ada konfigurasi yang diperlukan untuk plugin ini.",
             "getTokenPrompt": "Buat token terlebih dahulu, lalu tempelkan di bawah ini dan simpan untuk memverifikasi koneksi.",
             "loadingStatus": "Memuat status koneksi...",
-            "setupGuide": "Setup guide"
+            "setupGuide": "Panduan penyiapan"
         },
         "plugins": {
             "byokDescription": "Hubungkan kunci Anda sendiri untuk membuka konfigurasi lengkap.",
@@ -637,114 +637,189 @@
                 }
             }
         },
+        "rosterStep": {
+            "title": "Agen Anda",
+            "subtitle": "Berdasarkan yang Anda ceritakan, inilah tim untuk memulai. Ganti nama apa pun, buang yang tidak Anda perlukan, tambahkan yang kurang.",
+            "loading": "Mencari tahu siapa yang Anda butuhkan…",
+            "loadFailed": "Kami tidak dapat memuat tim awal. Anda dapat menyiapkan agen nanti dari halaman Agen.",
+            "coordinatorChip": "koordinator",
+            "addLane": "Tambah bidang",
+            "addLaneFull": "Kami menyiapkan paling banyak 8 agen sekaligus. Anda dapat menambah lagi kapan saja dari halaman Agen.",
+            "remove": "Hapus",
+            "guardrailNotice": "Setiap agen ini bertanya kepada Anda sebelum mengirim, membelanjakan, atau menerbitkan apa pun. Anda dapat melonggarkannya nanti, per agen.",
+            "primary": "Buat agen saya",
+            "nameRequired": "Beri nama untuk agen ini",
+            "nameTooLong": "Nama maksimal 60 karakter",
+            "noRolesNotice": "Kami telah memilih titik awal. Ubah apa pun sesuka Anda.",
+            "readOnlyNotice": "Ini harus dilakukan oleh seseorang yang memiliki izin menambahkan agen.",
+            "provisionFailed": "Kami tidak dapat mulai menyiapkan agen Anda. Coba lagi.",
+            "lanes": {
+                "coordination": "Koordinasi",
+                "research": "Riset",
+                "content": "Konten",
+                "outreach": "Penjangkauan",
+                "visibility": "Visibilitas pencarian",
+                "social": "Media sosial",
+                "marketWatch": "Pantauan pasar"
+            },
+            "blurbs": {
+                "coordination": "Menerima apa pun yang Anda serahkan, menentukan siapa yang harus mengerjakannya, dan bertanya kepada Anda jika belum jelas.",
+                "research": "Mendalami pertanyaan dan menuliskan temuannya.",
+                "content": "Menyusun draf teks promosi dan tulisan panjang. Selalu berupa draf, tidak pernah diterbitkan.",
+                "outreach": "Menulis pesan pertama dan pesan tindak lanjut, untuk Anda kirim.",
+                "visibility": "Memeriksa seberapa mudah halaman Anda ditemukan dan mengusulkan perbaikan.",
+                "social": "Merencanakan dan menyusun draf postingan pada kalender yang Anda setujui.",
+                "marketWatch": "Memantau perkembangan pasar dan menandai apa yang berubah."
+            }
+        },
+        "provisioning": {
+            "working": "Menyiapkan agen Anda…",
+            "readyTitle": "Agen Anda sudah siap",
+            "progress": "{done} dari {total}",
+            "hint": "Ini memakan waktu sekitar satu menit. Anda bisa melanjutkan, kami akan menyelesaikannya di latar belakang.",
+            "meetThem": "Kenali agen Anda",
+            "renamed": "Diberi nama {finalName}: Anda sudah punya {requestedName}",
+            "partialTitle": "{done} dari {total} agen telah disiapkan",
+            "partialBody": "Paket Anda masih punya tempat untuk {remaining} agen lagi. Agen yang sudah kami buat siap bekerja.",
+            "finishNow": "Selesaikan penyiapan",
+            "failedTitle": "Kami tidak dapat menyiapkan agen Anda",
+            "failedBody": "Tidak ada yang dibuat, jadi tidak ada yang setengah jadi. Coba lagi, atau lanjutkan dan siapkan nanti dari halaman Agen.",
+            "retry": "Coba lagi",
+            "stalledTitle": "Ini memakan waktu lebih lama dari biasanya",
+            "stalledBody": "Sejauh ini kami telah menyiapkan {done} dari {total}. Tidak ada yang hilang: mencoba lagi akan melanjutkan dari titik terakhir.",
+            "keepWaiting": "Tetap menunggu",
+            "outcomes": {
+                "created": "Dibuat",
+                "reused": "Dipakai kembali: Anda sudah punya agen ini",
+                "skippedNoSeat": "Kursi di paket Anda tidak cukup",
+                "pending": "Belum dicoba",
+                "working": "Menyiapkan…",
+                "binding": "Memasangkan keterampilan…"
+            },
+            "failures": {
+                "nameUnavailable": "Tidak menemukan nama yang tersedia",
+                "noSeat": "Kursi di paket Anda tidak cukup",
+                "permissionDenied": "Anda tidak memiliki izin untuk menambahkan agen",
+                "timedOut": "Terlalu lama, coba lagi",
+                "unknown": "Terjadi masalah di pihak kami"
+            }
+        },
+        "introduction": {
+            "title": "Kenali agen Anda",
+            "reportsTo": "melapor kepada {name}",
+            "everyoneReportsTo": "Semua agen di bawah ini melapor kepada {name}.",
+            "skills": "Keterampilan: {list}",
+            "guardrailNotice": "Tidak satu pun bertindak sendiri. Mereka mengusulkan, Anda yang menyetujui.",
+            "gotIt": "Mengerti"
+        },
         "communicationStep": {
-            "title": "Communication",
-            "description": "Connect the chat workspaces your team lives in. Mention the Ever Works bot to chat, build, and follow your Works without leaving the conversation.",
+            "title": "Komunikasi",
+            "description": "Hubungkan ruang kerja chat tempat tim Anda beraktivitas sehari-hari. Sebut bot Ever Works untuk mengobrol, membangun, dan memantau Works Anda tanpa meninggalkan percakapan.",
             "slack": {
                 "name": "Slack",
-                "description": "Install the Ever Works app for Slack: mention the bot to chat with the platform, ingest channel activity into Memory and Activities, and get replies in-thread.",
-                "action": "Connect Slack",
-                "close": "Close",
-                "enable": "Enable Slack",
-                "enabled": "Slack is connected",
-                "enabledToast": "Slack connected",
-                "enableFailed": "Could not enable Slack. Please try again.",
-                "advancedSettings": "Advanced settings"
+                "description": "Instal aplikasi Ever Works untuk Slack: sebut bot untuk mengobrol dengan platform, masukkan aktivitas saluran ke Memory dan Aktivitas, dan terima balasan langsung di utasnya.",
+                "action": "Hubungkan Slack",
+                "close": "Tutup",
+                "enable": "Aktifkan Slack",
+                "enabled": "Slack terhubung",
+                "enabledToast": "Slack berhasil dihubungkan",
+                "enableFailed": "Slack tidak dapat diaktifkan. Harap coba lagi.",
+                "advancedSettings": "Pengaturan lanjutan"
             },
             "discord": {
                 "name": "Discord",
-                "description": "The Ever Works app for Discord is on the way.",
-                "comingSoon": "Coming soon"
+                "description": "Aplikasi Ever Works untuk Discord sedang disiapkan.",
+                "comingSoon": "Segera hadir"
             },
-            "skipHint": "You can connect these anytime from Settings → Plugins."
+            "skipHint": "Anda dapat menghubungkannya kapan saja dari Pengaturan → Plugin."
         },
         "profileStep": {
-            "title": "What do you do",
-            "description": "Tell us about your role and team so we can suggest better starting points — pick as many roles as apply. Nothing is hidden based on your answers.",
-            "rolesLabel": "Your roles",
-            "teamSizeLabel": "Team size",
+            "title": "Apa pekerjaan Anda?",
+            "description": "Ceritakan peran dan tim Anda agar kami dapat menyarankan titik awal yang lebih tepat. Pilih semua peran yang sesuai. Tidak ada yang disembunyikan berdasarkan jawaban Anda.",
+            "rolesLabel": "Peran Anda",
+            "teamSizeLabel": "Ukuran tim",
             "roles": {
                 "founder-ceo": {
-                    "label": "Founder / CEO",
-                    "description": "I run the company and wear many hats"
+                    "label": "Pendiri / CEO",
+                    "description": "Saya menjalankan perusahaan dan merangkap banyak peran"
                 },
                 "engineering": {
-                    "label": "Engineering",
-                    "description": "I build and ship software"
+                    "label": "Teknik",
+                    "description": "Saya membangun dan merilis perangkat lunak"
                 },
                 "product": {
-                    "label": "Product",
-                    "description": "I define what we build and why"
+                    "label": "Produk",
+                    "description": "Saya menentukan apa yang kami bangun dan alasannya"
                 },
                 "marketing": {
-                    "label": "Marketing",
-                    "description": "I grow awareness, content, and campaigns"
+                    "label": "Pemasaran",
+                    "description": "Saya mengembangkan awareness, konten, dan kampanye"
                 },
                 "sales": {
-                    "label": "Sales",
-                    "description": "I find, pitch, and close customers"
+                    "label": "Penjualan",
+                    "description": "Saya mencari pelanggan, mengajukan penawaran, dan menutup penjualan"
                 },
                 "consultant": {
-                    "label": "Consultant",
-                    "description": "I deliver projects and advice for clients"
+                    "label": "Konsultan",
+                    "description": "Saya mengerjakan proyek dan memberi saran untuk klien"
                 },
                 "research": {
-                    "label": "Research",
-                    "description": "I investigate, analyze, and synthesize"
+                    "label": "Riset",
+                    "description": "Saya menyelidiki, menganalisis, dan menyintesis"
                 },
                 "operations": {
-                    "label": "Operations",
-                    "description": "I keep the business running smoothly"
+                    "label": "Operasional",
+                    "description": "Saya menjaga bisnis tetap berjalan lancar"
                 },
                 "support": {
-                    "label": "Support",
-                    "description": "I help customers succeed and resolve issues"
+                    "label": "Dukungan",
+                    "description": "Saya membantu pelanggan berhasil dan menyelesaikan masalah"
                 },
                 "finance": {
-                    "label": "Finance",
-                    "description": "I manage budgets, billing, and reporting"
+                    "label": "Keuangan",
+                    "description": "Saya mengelola anggaran, penagihan, dan pelaporan"
                 },
                 "hr": {
-                    "label": "HR",
-                    "description": "I hire, onboard, and support our people"
+                    "label": "SDM",
+                    "description": "Saya merekrut, membantu orientasi, dan mendukung orang-orang kami"
                 },
                 "legal": {
-                    "label": "Legal",
-                    "description": "I handle contracts, compliance, and policy"
+                    "label": "Hukum",
+                    "description": "Saya menangani kontrak, kepatuhan, dan kebijakan"
                 },
                 "education": {
-                    "label": "Education",
-                    "description": "I teach, train, or create learning content"
+                    "label": "Pendidikan",
+                    "description": "Saya mengajar, melatih, atau membuat konten pembelajaran"
                 },
                 "other": {
-                    "label": "Other",
-                    "description": "Something else — tell us more later"
+                    "label": "Lainnya",
+                    "description": "Pekerjaan lain: ceritakan lebih lanjut nanti"
                 }
             },
             "teamSizes": {
-                "solo": "Solo",
-                "small-2-10": "Small (2–10)",
-                "mid-11-50": "Mid (11–50)",
-                "large-51-200": "Large (51–200)",
-                "enterprise-200-plus": "Enterprise (200+)"
+                "solo": "Sendiri",
+                "small-2-10": "Kecil (2–10)",
+                "mid-11-50": "Menengah (11–50)",
+                "large-51-200": "Besar (51–200)",
+                "enterprise-200-plus": "Perusahaan besar (200+)"
             },
             "suggestions": {
-                "title": "Suggested agents for you",
-                "description": "Based on your roles — create one now, customize it later from Agents.",
-                "create": "Create agent",
-                "creating": "Creating…",
-                "created": "Created",
-                "createdToast": "Agent created — find it under Agents.",
-                "createFailed": "Failed to create the agent. Try again.",
-                "skillsTitle": "Skills that pair with these",
-                "seedAll": "Set up my starter agents",
-                "seeding": "Setting up…",
-                "seedDone": "Set up {count} starter agents — find them under Agents.",
-                "seedAlreadyDone": "Your starter agents are already set up.",
-                "seedPartial": "Set up {created} agents; {failed} could not be created.",
-                "seedFailed": "Could not set up your starter agents. Try again."
+                "title": "Agen yang disarankan untuk Anda",
+                "description": "Berdasarkan peran Anda: buat satu sekarang, sesuaikan nanti dari halaman Agen.",
+                "create": "Buat agen",
+                "creating": "Membuat…",
+                "created": "Dibuat",
+                "createdToast": "Agen telah dibuat. Temukan di halaman Agen.",
+                "createFailed": "Gagal membuat agen. Coba lagi.",
+                "skillsTitle": "Keterampilan yang cocok dengan agen-agen ini",
+                "seedAll": "Siapkan agen awal saya",
+                "seeding": "Menyiapkan…",
+                "seedDone": "{count} agen awal telah disiapkan. Temukan di halaman Agen.",
+                "seedAlreadyDone": "Agen awal Anda sudah disiapkan.",
+                "seedPartial": "{created} agen telah disiapkan; {failed} tidak dapat dibuat.",
+                "seedFailed": "Agen awal Anda tidak dapat disiapkan. Coba lagi."
             },
-            "skipHint": "Optional — skip if you'd rather not say. Your answers only improve suggestions and can be changed later."
+            "skipHint": "Opsional: lewati jika Anda memilih tidak menjawab. Jawaban Anda hanya menyempurnakan saran dan dapat diubah nanti."
         }
     },
     "dashboard": {

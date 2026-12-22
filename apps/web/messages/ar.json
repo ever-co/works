@@ -447,7 +447,7 @@
             "noSettings": "لا يتطلب هذا الملحق تكويناً.",
             "getTokenPrompt": "أنشئ رمزاً أولاً، ثم الصقه أدناه واحفظه للتحقق من الاتصال.",
             "loadingStatus": "جاري تحميل حالة الاتصال...",
-            "setupGuide": "Setup guide"
+            "setupGuide": "دليل الإعداد"
         },
         "plugins": {
             "byokDescription": "قم بتوصيل مفتاحك الخاص لفتح التكوين الكامل.",
@@ -637,114 +637,189 @@
                 }
             }
         },
+        "rosterStep": {
+            "title": "وكلاؤك",
+            "subtitle": "بناءً على ما أخبرتنا به، إليك فريقًا تبدأ به. غيّر أي اسم، واستبعد ما لا تحتاج إليه، وأضف ما ينقصك.",
+            "loading": "جارٍ تحديد من تحتاج إليهم…",
+            "loadFailed": "تعذّر علينا تحميل فريق البداية. يمكنك إعداد وكلائك لاحقًا من صفحة الوكلاء.",
+            "coordinatorChip": "منسّق",
+            "addLane": "إضافة مجال",
+            "addLaneFull": "أقصى ما نُعدّه دفعة واحدة هو 8 وكلاء. يمكنك إضافة المزيد في أي وقت من صفحة الوكلاء.",
+            "remove": "إزالة",
+            "guardrailNotice": "كل وكيل من هؤلاء يسألك قبل أن يرسل أي شيء أو ينفق أو ينشر. يمكنك تخفيف ذلك لاحقًا لكل وكيل على حدة.",
+            "primary": "إنشاء وكلائي",
+            "nameRequired": "أدخل اسمًا لهذا الوكيل",
+            "nameTooLong": "يجب ألا يتجاوز الاسم 60 حرفًا",
+            "noRolesNotice": "اخترنا لك نقطة بداية. غيّر ما تشاء.",
+            "readOnlyNotice": "يجب أن يقوم بذلك شخص لديه صلاحية إضافة الوكلاء.",
+            "provisionFailed": "تعذّر علينا بدء إعداد وكلائك. حاول مرة أخرى.",
+            "lanes": {
+                "coordination": "التنسيق",
+                "research": "الأبحاث",
+                "content": "المحتوى",
+                "outreach": "التواصل الخارجي",
+                "visibility": "الظهور في نتائج البحث",
+                "social": "وسائل التواصل الاجتماعي",
+                "marketWatch": "متابعة السوق"
+            },
+            "blurbs": {
+                "coordination": "يتسلّم كل ما تسنده إليه، ويحدد من ينبغي أن ينفّذه، ويسألك عندما لا يكون الأمر واضحًا.",
+                "research": "يتعمّق في الأسئلة ويكتب ما توصّل إليه.",
+                "content": "يكتب مسودات للنصوص التسويقية والمقالات الطويلة. تبقى مسودات دائمًا، ولا تُنشر أبدًا.",
+                "outreach": "يكتب الرسالة الأولى ورسائل المتابعة، لترسلها أنت.",
+                "visibility": "يتحقق من مدى سهولة العثور على صفحاتك ويقترح إصلاحات.",
+                "social": "يخطّط للمنشورات ويكتب مسوداتها وفق تقويم توافق عليه.",
+                "marketWatch": "يراقب السوق وينبّه إلى ما تغيّر."
+            }
+        },
+        "provisioning": {
+            "working": "جارٍ إعداد وكلائك…",
+            "readyTitle": "وكلاؤك جاهزون",
+            "progress": "{done} من {total}",
+            "hint": "يستغرق هذا نحو دقيقة. يمكنك المتابعة، وسنُكمل الإعداد في الخلفية.",
+            "meetThem": "تعرّف على وكلائك",
+            "renamed": "سُمّي {finalName}: كان لديك بالفعل وكيل باسم {requestedName}",
+            "partialTitle": "تم إعداد {done} من الوكلاء من أصل {total}",
+            "partialBody": "عدد الوكلاء الإضافيين الذين تتسع لهم خطتك: {remaining}. الوكلاء الذين أنشأناهم جاهزون للعمل.",
+            "finishNow": "إكمال الإعداد",
+            "failedTitle": "تعذّر علينا إعداد وكلائك",
+            "failedBody": "لم يُنشأ أي شيء، لذا لا يوجد شيء غير مكتمل. حاول مرة أخرى، أو تابع وأعدّهم لاحقًا من صفحة الوكلاء.",
+            "retry": "حاول مرة أخرى",
+            "stalledTitle": "يستغرق هذا وقتًا أطول من المعتاد",
+            "stalledBody": "أعددنا حتى الآن {done} من {total}. لم يُفقد أي شيء: إعادة المحاولة تتابع من حيث توقف الإعداد.",
+            "keepWaiting": "مواصلة الانتظار",
+            "outcomes": {
+                "created": "تم إنشاؤه",
+                "reused": "أُعيد استخدامه: كان هذا الوكيل لديك بالفعل",
+                "skippedNoSeat": "لا توجد مقاعد كافية في خطتك",
+                "pending": "لم تُجرَ محاولة",
+                "working": "جارٍ الإعداد…",
+                "binding": "جارٍ إرفاق المهارات…"
+            },
+            "failures": {
+                "nameUnavailable": "تعذّر العثور على اسم متاح",
+                "noSeat": "لا توجد مقاعد كافية في خطتك",
+                "permissionDenied": "ليست لديك صلاحية إضافة الوكلاء",
+                "timedOut": "استغرق وقتًا أطول من اللازم: حاول مرة أخرى",
+                "unknown": "حدث خطأ ما من جانبنا"
+            }
+        },
+        "introduction": {
+            "title": "تعرّف على وكلائك",
+            "reportsTo": "يتبع {name}",
+            "everyoneReportsTo": "جميع الوكلاء أدناه يتبعون {name}.",
+            "skills": "المهارات: {list}",
+            "guardrailNotice": "لا يتصرف أي منهم من تلقاء نفسه. هم يقترحون وأنت توافق.",
+            "gotIt": "فهمت"
+        },
         "communicationStep": {
-            "title": "Communication",
-            "description": "Connect the chat workspaces your team lives in. Mention the Ever Works bot to chat, build, and follow your Works without leaving the conversation.",
+            "title": "التواصل",
+            "description": "اربط مساحات عمل المحادثة التي يقضي فيها فريقك يومه. أشر إلى روبوت Ever Works للدردشة والبناء ومتابعة الـ Works الخاصة بك من دون مغادرة المحادثة.",
             "slack": {
                 "name": "Slack",
-                "description": "Install the Ever Works app for Slack: mention the bot to chat with the platform, ingest channel activity into Memory and Activities, and get replies in-thread.",
-                "action": "Connect Slack",
-                "close": "Close",
-                "enable": "Enable Slack",
-                "enabled": "Slack is connected",
-                "enabledToast": "Slack connected",
-                "enableFailed": "Could not enable Slack. Please try again.",
-                "advancedSettings": "Advanced settings"
+                "description": "ثبّت تطبيق Ever Works لـ Slack: أشر إلى الروبوت للدردشة مع المنصة، وأدخل نشاط القنوات إلى Memory وصفحة النشاط، واحصل على الردود داخل سلسلة الرسائل نفسها.",
+                "action": "ربط Slack",
+                "close": "إغلاق",
+                "enable": "تفعيل Slack",
+                "enabled": "Slack متصل",
+                "enabledToast": "تم ربط Slack",
+                "enableFailed": "تعذّر تفعيل Slack. يرجى المحاولة مرة أخرى.",
+                "advancedSettings": "إعدادات متقدمة"
             },
             "discord": {
                 "name": "Discord",
-                "description": "The Ever Works app for Discord is on the way.",
-                "comingSoon": "Coming soon"
+                "description": "تطبيق Ever Works لـ Discord في الطريق إليك.",
+                "comingSoon": "قريبًا"
             },
-            "skipHint": "You can connect these anytime from Settings → Plugins."
+            "skipHint": "يمكنك ربطها في أي وقت من الإعدادات ← الإضافات."
         },
         "profileStep": {
-            "title": "What do you do",
-            "description": "Tell us about your role and team so we can suggest better starting points — pick as many roles as apply. Nothing is hidden based on your answers.",
-            "rolesLabel": "Your roles",
-            "teamSizeLabel": "Team size",
+            "title": "ما مجال عملك؟",
+            "description": "أخبرنا عن دورك وفريقك لنقترح عليك نقاط بداية أنسب. اختر كل الأدوار التي تنطبق عليك. لا يُخفى أي شيء بناءً على إجاباتك.",
+            "rolesLabel": "أدوارك",
+            "teamSizeLabel": "حجم الفريق",
             "roles": {
                 "founder-ceo": {
-                    "label": "Founder / CEO",
-                    "description": "I run the company and wear many hats"
+                    "label": "المؤسس / الرئيس التنفيذي",
+                    "description": "أدير الشركة وأتولّى أدوارًا كثيرة"
                 },
                 "engineering": {
-                    "label": "Engineering",
-                    "description": "I build and ship software"
+                    "label": "الهندسة",
+                    "description": "أبني البرمجيات وأطلقها"
                 },
                 "product": {
-                    "label": "Product",
-                    "description": "I define what we build and why"
+                    "label": "المنتج",
+                    "description": "أحدد ما نبنيه ولماذا"
                 },
                 "marketing": {
-                    "label": "Marketing",
-                    "description": "I grow awareness, content, and campaigns"
+                    "label": "التسويق",
+                    "description": "أعمل على زيادة الوعي وتنمية المحتوى والحملات"
                 },
                 "sales": {
-                    "label": "Sales",
-                    "description": "I find, pitch, and close customers"
+                    "label": "المبيعات",
+                    "description": "أبحث عن العملاء وأقدّم لهم العروض وأُتمّ الصفقات"
                 },
                 "consultant": {
-                    "label": "Consultant",
-                    "description": "I deliver projects and advice for clients"
+                    "label": "الاستشارات",
+                    "description": "أنفّذ المشاريع وأقدّم المشورة للعملاء"
                 },
                 "research": {
-                    "label": "Research",
-                    "description": "I investigate, analyze, and synthesize"
+                    "label": "الأبحاث",
+                    "description": "أستقصي وأحلّل وأستخلص النتائج"
                 },
                 "operations": {
-                    "label": "Operations",
-                    "description": "I keep the business running smoothly"
+                    "label": "العمليات",
+                    "description": "أحرص على سير العمل بسلاسة"
                 },
                 "support": {
-                    "label": "Support",
-                    "description": "I help customers succeed and resolve issues"
+                    "label": "الدعم",
+                    "description": "أساعد العملاء على النجاح وأحلّ المشكلات"
                 },
                 "finance": {
-                    "label": "Finance",
-                    "description": "I manage budgets, billing, and reporting"
+                    "label": "المالية",
+                    "description": "أدير الميزانيات والفوترة والتقارير"
                 },
                 "hr": {
-                    "label": "HR",
-                    "description": "I hire, onboard, and support our people"
+                    "label": "الموارد البشرية",
+                    "description": "أتولّى توظيف العاملين لدينا وتهيئتهم ودعمهم"
                 },
                 "legal": {
-                    "label": "Legal",
-                    "description": "I handle contracts, compliance, and policy"
+                    "label": "الشؤون القانونية",
+                    "description": "أتولّى العقود والامتثال والسياسات"
                 },
                 "education": {
-                    "label": "Education",
-                    "description": "I teach, train, or create learning content"
+                    "label": "التعليم",
+                    "description": "أدرّس أو أدرّب أو أُعدّ محتوى تعليميًا"
                 },
                 "other": {
-                    "label": "Other",
-                    "description": "Something else — tell us more later"
+                    "label": "أخرى",
+                    "description": "شيء آخر: أخبرنا بالمزيد لاحقًا"
                 }
             },
             "teamSizes": {
-                "solo": "Solo",
-                "small-2-10": "Small (2–10)",
-                "mid-11-50": "Mid (11–50)",
-                "large-51-200": "Large (51–200)",
-                "enterprise-200-plus": "Enterprise (200+)"
+                "solo": "بمفردي",
+                "small-2-10": "صغير (2–10)",
+                "mid-11-50": "متوسط (11–50)",
+                "large-51-200": "كبير (51–200)",
+                "enterprise-200-plus": "شركة كبرى (200+)"
             },
             "suggestions": {
-                "title": "Suggested agents for you",
-                "description": "Based on your roles — create one now, customize it later from Agents.",
-                "create": "Create agent",
-                "creating": "Creating…",
-                "created": "Created",
-                "createdToast": "Agent created — find it under Agents.",
-                "createFailed": "Failed to create the agent. Try again.",
-                "skillsTitle": "Skills that pair with these",
-                "seedAll": "Set up my starter agents",
-                "seeding": "Setting up…",
-                "seedDone": "Set up {count} starter agents — find them under Agents.",
-                "seedAlreadyDone": "Your starter agents are already set up.",
-                "seedPartial": "Set up {created} agents; {failed} could not be created.",
-                "seedFailed": "Could not set up your starter agents. Try again."
+                "title": "وكلاء مقترحون لك",
+                "description": "بناءً على أدوارك: أنشئ وكيلًا الآن، وخصّصه لاحقًا من صفحة الوكلاء.",
+                "create": "إنشاء وكيل",
+                "creating": "جارٍ الإنشاء…",
+                "created": "تم الإنشاء",
+                "createdToast": "تم إنشاء الوكيل. ستجده في صفحة الوكلاء.",
+                "createFailed": "فشل إنشاء الوكيل. حاول مرة أخرى.",
+                "skillsTitle": "مهارات تناسب هؤلاء الوكلاء",
+                "seedAll": "إعداد وكلاء البداية لي",
+                "seeding": "جارٍ الإعداد…",
+                "seedDone": "تم إعداد {count} من وكلاء البداية. ستجدهم في صفحة الوكلاء.",
+                "seedAlreadyDone": "تم إعداد وكلاء البداية لديك بالفعل.",
+                "seedPartial": "تم إعداد {created} من الوكلاء، وتعذّر إنشاء {failed}.",
+                "seedFailed": "تعذّر إعداد وكلاء البداية. حاول مرة أخرى."
             },
-            "skipHint": "Optional — skip if you'd rather not say. Your answers only improve suggestions and can be changed later."
+            "skipHint": "اختياري: تخطَّ هذه الخطوة إن كنت تفضّل عدم الإجابة. تُستخدم إجاباتك لتحسين الاقتراحات فقط، ويمكن تغييرها لاحقًا."
         }
     },
     "dashboard": {

@@ -447,7 +447,7 @@
             "noSettings": "ไม่ต้องตั้งค่าสำหรับปลั๊กอินนี้",
             "getTokenPrompt": "สร้างโทเค็นก่อน จากนั้นวางด้านล่างและบันทึกเพื่อยืนยันการเชื่อมต่อ",
             "loadingStatus": "กำลังโหลดสถานะการเชื่อมต่อ...",
-            "setupGuide": "Setup guide"
+            "setupGuide": "คู่มือการตั้งค่า"
         },
         "plugins": {
             "byokDescription": "เชื่อมต่อคีย์ของคุณเองเพื่อปลดล็อกการตั้งค่าเต็มรูปแบบ",
@@ -637,114 +637,189 @@
                 }
             }
         },
+        "rosterStep": {
+            "title": "เอเจนต์ของคุณ",
+            "subtitle": "จากสิ่งที่คุณบอกเรา นี่คือทีมสำหรับเริ่มต้น เปลี่ยนชื่อได้ทุกตัว นำตัวที่ไม่ต้องการออก และเพิ่มตัวที่ยังขาด",
+            "loading": "กำลังดูว่าคุณต้องการเอเจนต์ตัวใดบ้าง…",
+            "loadFailed": "โหลดรายชื่อทีมเริ่มต้นไม่สำเร็จ คุณตั้งค่าเอเจนต์ภายหลังได้จากหน้าเอเจนต์",
+            "coordinatorChip": "ผู้ประสานงาน",
+            "addLane": "เพิ่มสายงาน",
+            "addLaneFull": "เราตั้งค่าเอเจนต์ให้พร้อมกันได้สูงสุด 8 ตัว คุณเพิ่มได้อีกทุกเมื่อจากหน้าเอเจนต์",
+            "remove": "นำออก",
+            "guardrailNotice": "เอเจนต์ทุกตัวในนี้จะถามคุณก่อนส่ง ใช้จ่าย หรือเผยแพร่สิ่งใดก็ตาม คุณผ่อนปรนข้อนี้ภายหลังได้เป็นรายเอเจนต์",
+            "primary": "สร้างเอเจนต์ของฉัน",
+            "nameRequired": "ตั้งชื่อให้เอเจนต์ตัวนี้",
+            "nameTooLong": "ชื่อยาวได้ไม่เกิน 60 อักขระ",
+            "noRolesNotice": "เราเลือกจุดเริ่มต้นไว้ให้แล้ว เปลี่ยนได้ตามต้องการ",
+            "readOnlyNotice": "ต้องให้ผู้ที่มีสิทธิ์เพิ่มเอเจนต์เป็นคนทำขั้นตอนนี้",
+            "provisionFailed": "เริ่มตั้งค่าเอเจนต์ของคุณไม่สำเร็จ ลองอีกครั้ง",
+            "lanes": {
+                "coordination": "การประสานงาน",
+                "research": "การค้นคว้า",
+                "content": "เนื้อหา",
+                "outreach": "การติดต่อเชิงรุก",
+                "visibility": "การมองเห็นในการค้นหา",
+                "social": "โซเชียลมีเดีย",
+                "marketWatch": "จับตาตลาด"
+            },
+            "blurbs": {
+                "coordination": "รับทุกเรื่องที่คุณมอบหมาย พิจารณาว่าใครควรทำ และถามคุณเมื่อไม่ชัดเจน",
+                "research": "เจาะลึกคำถามและเขียนสรุปสิ่งที่พบ",
+                "content": "ร่างข้อความสั้นและงานเขียนขนาดยาว เป็นฉบับร่างเสมอ ไม่มีการเผยแพร่",
+                "outreach": "เขียนข้อความแรกและข้อความติดตามผลให้คุณเป็นคนส่ง",
+                "visibility": "ตรวจสอบว่าหน้าเว็บของคุณค้นหาเจอง่ายแค่ไหน และเสนอวิธีแก้ไข",
+                "social": "วางแผนและร่างโพสต์ตามปฏิทินที่คุณอนุมัติ",
+                "marketWatch": "คอยจับตาความเป็นไปในวงการและแจ้งสิ่งที่เปลี่ยนไป"
+            }
+        },
+        "provisioning": {
+            "working": "กำลังตั้งค่าเอเจนต์ของคุณ…",
+            "readyTitle": "เอเจนต์ของคุณพร้อมแล้ว",
+            "progress": "{done} จาก {total}",
+            "hint": "ใช้เวลาประมาณหนึ่งนาที คุณทำอย่างอื่นต่อได้ เราจะทำให้เสร็จในเบื้องหลัง",
+            "meetThem": "ทำความรู้จักเอเจนต์ของคุณ",
+            "renamed": "ตั้งชื่อเป็น {finalName} เพราะคุณมี {requestedName} อยู่แล้ว",
+            "partialTitle": "ตั้งค่าเอเจนต์แล้ว {done} จาก {total} ตัว",
+            "partialBody": "แพ็กเกจของคุณรองรับเอเจนต์ได้อีก {remaining} ตัว ตัวที่เราสร้างแล้วพร้อมทำงาน",
+            "finishNow": "ตั้งค่าให้เสร็จ",
+            "failedTitle": "ตั้งค่าเอเจนต์ของคุณไม่สำเร็จ",
+            "failedBody": "ยังไม่มีการสร้างสิ่งใด จึงไม่มีอะไรค้างอยู่ครึ่งๆ กลางๆ ลองอีกครั้ง หรือไปต่อแล้วค่อยตั้งค่าภายหลังจากหน้าเอเจนต์",
+            "retry": "ลองอีกครั้ง",
+            "stalledTitle": "ใช้เวลานานกว่าปกติ",
+            "stalledBody": "ตอนนี้ตั้งค่าไปแล้ว {done} จาก {total} ตัว ไม่มีอะไรสูญหาย หากลองอีกครั้ง ระบบจะทำต่อจากจุดที่ค้างไว้",
+            "keepWaiting": "รอต่อไป",
+            "outcomes": {
+                "created": "สร้างแล้ว",
+                "reused": "ใช้ตัวเดิม: คุณมีตัวนี้อยู่แล้ว",
+                "skippedNoSeat": "ที่นั่งในแพ็กเกจของคุณไม่พอ",
+                "pending": "ยังไม่ได้ลอง",
+                "working": "กำลังตั้งค่า…",
+                "binding": "กำลังแนบทักษะ…"
+            },
+            "failures": {
+                "nameUnavailable": "หาชื่อที่ว่างไม่ได้",
+                "noSeat": "ที่นั่งในแพ็กเกจของคุณไม่พอ",
+                "permissionDenied": "คุณไม่มีสิทธิ์เพิ่มเอเจนต์",
+                "timedOut": "ใช้เวลานานเกินไป ลองอีกครั้ง",
+                "unknown": "เกิดข้อผิดพลาดที่ฝั่งของเรา"
+            }
+        },
+        "introduction": {
+            "title": "ทำความรู้จักเอเจนต์ของคุณ",
+            "reportsTo": "รายงานต่อ {name}",
+            "everyoneReportsTo": "เอเจนต์ทุกตัวด้านล่างรายงานต่อ {name}",
+            "skills": "ทักษะ: {list}",
+            "guardrailNotice": "ไม่มีเอเจนต์ตัวใดลงมือเองโดยพลการ เอเจนต์เสนอ คุณอนุมัติ",
+            "gotIt": "เข้าใจแล้ว"
+        },
         "communicationStep": {
-            "title": "Communication",
-            "description": "Connect the chat workspaces your team lives in. Mention the Ever Works bot to chat, build, and follow your Works without leaving the conversation.",
+            "title": "การสื่อสาร",
+            "description": "เชื่อมต่อพื้นที่ทำงานแชทที่ทีมของคุณใช้เป็นประจำ กล่าวถึงบอต Ever Works เพื่อแชท สร้าง และติดตาม Works ของคุณได้โดยไม่ต้องออกจากการสนทนา",
             "slack": {
                 "name": "Slack",
-                "description": "Install the Ever Works app for Slack: mention the bot to chat with the platform, ingest channel activity into Memory and Activities, and get replies in-thread.",
-                "action": "Connect Slack",
-                "close": "Close",
-                "enable": "Enable Slack",
-                "enabled": "Slack is connected",
-                "enabledToast": "Slack connected",
-                "enableFailed": "Could not enable Slack. Please try again.",
-                "advancedSettings": "Advanced settings"
+                "description": "ติดตั้งแอป Ever Works สำหรับ Slack: กล่าวถึงบอตเพื่อแชทกับแพลตฟอร์ม นำความเคลื่อนไหวในช่องเข้าสู่หน่วยความจำและกิจกรรม และรับคำตอบในเธรด",
+                "action": "เชื่อมต่อ Slack",
+                "close": "ปิด",
+                "enable": "เปิดใช้งาน Slack",
+                "enabled": "เชื่อมต่อ Slack อยู่",
+                "enabledToast": "เชื่อมต่อ Slack แล้ว",
+                "enableFailed": "เปิดใช้งาน Slack ไม่สำเร็จ โปรดลองอีกครั้ง",
+                "advancedSettings": "การตั้งค่าขั้นสูง"
             },
             "discord": {
                 "name": "Discord",
-                "description": "The Ever Works app for Discord is on the way.",
-                "comingSoon": "Coming soon"
+                "description": "แอป Ever Works สำหรับ Discord กำลังจะมา",
+                "comingSoon": "เร็วๆ นี้"
             },
-            "skipHint": "You can connect these anytime from Settings → Plugins."
+            "skipHint": "คุณเชื่อมต่อแอปเหล่านี้ได้ทุกเมื่อจากการตั้งค่า → ปลั๊กอิน"
         },
         "profileStep": {
-            "title": "What do you do",
-            "description": "Tell us about your role and team so we can suggest better starting points — pick as many roles as apply. Nothing is hidden based on your answers.",
-            "rolesLabel": "Your roles",
-            "teamSizeLabel": "Team size",
+            "title": "คุณทำงานอะไร",
+            "description": "บอกเราเกี่ยวกับบทบาทและทีมของคุณ เพื่อให้เราแนะนำจุดเริ่มต้นที่เหมาะกว่าได้ เลือกได้ทุกบทบาทที่ตรงกับคุณ จะไม่มีอะไรถูกซ่อนเพราะคำตอบของคุณ",
+            "rolesLabel": "บทบาทของคุณ",
+            "teamSizeLabel": "ขนาดทีม",
             "roles": {
                 "founder-ceo": {
-                    "label": "Founder / CEO",
-                    "description": "I run the company and wear many hats"
+                    "label": "ผู้ก่อตั้ง / CEO",
+                    "description": "บริหารบริษัทและรับหลายบทบาท"
                 },
                 "engineering": {
-                    "label": "Engineering",
-                    "description": "I build and ship software"
+                    "label": "วิศวกรรม",
+                    "description": "พัฒนาและส่งมอบซอฟต์แวร์"
                 },
                 "product": {
-                    "label": "Product",
-                    "description": "I define what we build and why"
+                    "label": "ผลิตภัณฑ์",
+                    "description": "กำหนดว่าเราจะสร้างอะไรและเพราะอะไร"
                 },
                 "marketing": {
-                    "label": "Marketing",
-                    "description": "I grow awareness, content, and campaigns"
+                    "label": "การตลาด",
+                    "description": "ขยายการรับรู้ เนื้อหา และแคมเปญ"
                 },
                 "sales": {
-                    "label": "Sales",
-                    "description": "I find, pitch, and close customers"
+                    "label": "การขาย",
+                    "description": "หาลูกค้า นำเสนอ และปิดการขาย"
                 },
                 "consultant": {
-                    "label": "Consultant",
-                    "description": "I deliver projects and advice for clients"
+                    "label": "ที่ปรึกษา",
+                    "description": "ส่งมอบโครงการและให้คำปรึกษาแก่ลูกค้า"
                 },
                 "research": {
-                    "label": "Research",
-                    "description": "I investigate, analyze, and synthesize"
+                    "label": "การวิจัย",
+                    "description": "ค้นคว้า วิเคราะห์ และสังเคราะห์"
                 },
                 "operations": {
-                    "label": "Operations",
-                    "description": "I keep the business running smoothly"
+                    "label": "การดำเนินงาน",
+                    "description": "ดูแลให้ธุรกิจดำเนินไปอย่างราบรื่น"
                 },
                 "support": {
-                    "label": "Support",
-                    "description": "I help customers succeed and resolve issues"
+                    "label": "การสนับสนุนลูกค้า",
+                    "description": "ช่วยให้ลูกค้าประสบความสำเร็จและแก้ไขปัญหา"
                 },
                 "finance": {
-                    "label": "Finance",
-                    "description": "I manage budgets, billing, and reporting"
+                    "label": "การเงิน",
+                    "description": "จัดการงบประมาณ การเรียกเก็บเงิน และการรายงาน"
                 },
                 "hr": {
-                    "label": "HR",
-                    "description": "I hire, onboard, and support our people"
+                    "label": "ทรัพยากรบุคคล",
+                    "description": "สรรหา ดูแลพนักงานใหม่ และสนับสนุนคนในองค์กร"
                 },
                 "legal": {
-                    "label": "Legal",
-                    "description": "I handle contracts, compliance, and policy"
+                    "label": "กฎหมาย",
+                    "description": "ดูแลสัญญา การปฏิบัติตามข้อกำหนด และนโยบาย"
                 },
                 "education": {
-                    "label": "Education",
-                    "description": "I teach, train, or create learning content"
+                    "label": "การศึกษา",
+                    "description": "สอน ฝึกอบรม หรือสร้างเนื้อหาการเรียนรู้"
                 },
                 "other": {
-                    "label": "Other",
-                    "description": "Something else — tell us more later"
+                    "label": "อื่นๆ",
+                    "description": "อย่างอื่น ไว้ค่อยเล่าให้เราฟังเพิ่มเติมทีหลัง"
                 }
             },
             "teamSizes": {
-                "solo": "Solo",
-                "small-2-10": "Small (2–10)",
-                "mid-11-50": "Mid (11–50)",
-                "large-51-200": "Large (51–200)",
-                "enterprise-200-plus": "Enterprise (200+)"
+                "solo": "คนเดียว",
+                "small-2-10": "เล็ก (2–10 คน)",
+                "mid-11-50": "กลาง (11–50 คน)",
+                "large-51-200": "ใหญ่ (51–200 คน)",
+                "enterprise-200-plus": "องค์กรขนาดใหญ่ (200+ คน)"
             },
             "suggestions": {
-                "title": "Suggested agents for you",
-                "description": "Based on your roles — create one now, customize it later from Agents.",
-                "create": "Create agent",
-                "creating": "Creating…",
-                "created": "Created",
-                "createdToast": "Agent created — find it under Agents.",
-                "createFailed": "Failed to create the agent. Try again.",
-                "skillsTitle": "Skills that pair with these",
-                "seedAll": "Set up my starter agents",
-                "seeding": "Setting up…",
-                "seedDone": "Set up {count} starter agents — find them under Agents.",
-                "seedAlreadyDone": "Your starter agents are already set up.",
-                "seedPartial": "Set up {created} agents; {failed} could not be created.",
-                "seedFailed": "Could not set up your starter agents. Try again."
+                "title": "เอเจนต์ที่แนะนำสำหรับคุณ",
+                "description": "อิงจากบทบาทของคุณ สร้างตอนนี้ แล้วค่อยปรับแต่งภายหลังได้จากหน้าเอเจนต์",
+                "create": "สร้างเอเจนต์",
+                "creating": "กำลังสร้าง…",
+                "created": "สร้างแล้ว",
+                "createdToast": "สร้างเอเจนต์แล้ว ดูได้ที่หน้าเอเจนต์",
+                "createFailed": "สร้างเอเจนต์ไม่สำเร็จ ลองอีกครั้ง",
+                "skillsTitle": "ทักษะที่เข้ากันกับเอเจนต์เหล่านี้",
+                "seedAll": "ตั้งค่าเอเจนต์ชุดเริ่มต้นของฉัน",
+                "seeding": "กำลังตั้งค่า…",
+                "seedDone": "ตั้งค่าเอเจนต์ชุดเริ่มต้นแล้ว {count} ตัว ดูได้ที่หน้าเอเจนต์",
+                "seedAlreadyDone": "เอเจนต์ชุดเริ่มต้นของคุณตั้งค่าไว้แล้ว",
+                "seedPartial": "ตั้งค่าเอเจนต์แล้ว {created} ตัว และสร้างไม่สำเร็จ {failed} ตัว",
+                "seedFailed": "ตั้งค่าเอเจนต์ชุดเริ่มต้นของคุณไม่สำเร็จ ลองอีกครั้ง"
             },
-            "skipHint": "Optional — skip if you'd rather not say. Your answers only improve suggestions and can be changed later."
+            "skipHint": "ไม่บังคับ ข้ามได้หากไม่อยากบอก คำตอบของคุณใช้ปรับปรุงคำแนะนำเท่านั้น และเปลี่ยนได้ภายหลัง"
         }
     },
     "dashboard": {

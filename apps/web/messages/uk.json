@@ -447,7 +447,7 @@
             "noSettings": "Для цього плагіна не потрібне налаштування.",
             "getTokenPrompt": "Спочатку створіть токен, потім вставте його нижче та збережіть, щоб перевірити з'єднання.",
             "loadingStatus": "Завантаження статусу з'єднання...",
-            "setupGuide": "Setup guide"
+            "setupGuide": "Інструкція з налаштування"
         },
         "plugins": {
             "byokDescription": "Підключіть свій ключ, щоб розблокувати повне налаштування.",
@@ -637,114 +637,189 @@
                 }
             }
         },
+        "rosterStep": {
+            "title": "Ваші агенти",
+            "subtitle": "Ось команда для початку, дібрана за вашими відповідями. Перейменуйте кого завгодно, приберіть зайвих, додайте тих, кого бракує.",
+            "loading": "Визначаємо, хто вам потрібен…",
+            "loadFailed": "Не вдалося завантажити стартовий склад команди. Налаштувати агентів можна згодом у розділі «Агенти».",
+            "coordinatorChip": "координатор",
+            "addLane": "Додати напрям",
+            "addLaneFull": "За один раз ми налаштовуємо щонайбільше 8 агентів. Додати інших можна будь-коли в розділі «Агенти».",
+            "remove": "Прибрати",
+            "guardrailNotice": "Кожен із цих агентів запитує вас, перш ніж щось надіслати, витратити чи опублікувати. Згодом це правило можна пом’якшити для кожного агента окремо.",
+            "primary": "Створити моїх агентів",
+            "nameRequired": "Дайте цьому агенту ім’я",
+            "nameTooLong": "Ім’я може містити до 60 символів",
+            "noRolesNotice": "Ми вибрали варіант для початку: змінюйте все, що хочете.",
+            "readOnlyNotice": "Це має зробити той, хто має дозвіл додавати агентів.",
+            "provisionFailed": "Не вдалося почати налаштування ваших агентів. Спробуйте ще раз.",
+            "lanes": {
+                "coordination": "Координація",
+                "research": "Дослідження",
+                "content": "Контент",
+                "outreach": "Нові контакти",
+                "visibility": "Видимість у пошуку",
+                "social": "Соцмережі",
+                "marketWatch": "Моніторинг ринку"
+            },
+            "blurbs": {
+                "coordination": "Приймає все, що ви передасте, вирішує, хто має цим зайнятися, і запитує вас, якщо це неочевидно.",
+                "research": "Розбирається в питаннях і описує, що вдалося з’ясувати.",
+                "content": "Готує чернетки рекламних текстів і великих матеріалів. Завжди лише чернетка, без публікації.",
+                "outreach": "Пише перше повідомлення й наступні, а надсилаєте їх ви.",
+                "visibility": "Перевіряє, наскільки легко знайти ваші сторінки, і пропонує виправлення.",
+                "social": "Планує дописи та пише чернетки за календарем, який затверджуєте ви.",
+                "marketWatch": "Стежить за галуззю та повідомляє, що змінилося."
+            }
+        },
+        "provisioning": {
+            "working": "Налаштовуємо ваших агентів…",
+            "readyTitle": "Ваші агенти готові",
+            "progress": "{done} з {total}",
+            "hint": "Це триватиме близько хвилини. Можете продовжувати: ми завершимо у фоновому режимі.",
+            "meetThem": "Познайомитися з агентами",
+            "renamed": "Отримав ім’я {finalName}: {requestedName} у вас уже є",
+            "partialTitle": "Налаштовано агентів: {done} з {total}",
+            "partialBody": "Місць для нових агентів у вашому плані: {remaining}. Ті, кого ми створили, готові до роботи.",
+            "finishNow": "Завершити налаштування",
+            "failedTitle": "Не вдалося налаштувати ваших агентів",
+            "failedBody": "Нічого не створено, тож нічого не залишилося зробленим наполовину. Спробуйте ще раз або продовжуйте й налаштуйте агентів згодом у розділі «Агенти».",
+            "retry": "Спробувати ще раз",
+            "stalledTitle": "Це триває довше, ніж зазвичай",
+            "stalledBody": "Поки що налаштовано {done} з {total}. Нічого не втрачено: нова спроба продовжить із того самого місця.",
+            "keepWaiting": "Чекати далі",
+            "outcomes": {
+                "created": "Створено",
+                "reused": "Використано повторно: такий у вас уже був",
+                "skippedNoSeat": "Недостатньо місць у вашому плані",
+                "pending": "Спроби не було",
+                "working": "Налаштовуємо…",
+                "binding": "Додаємо навички…"
+            },
+            "failures": {
+                "nameUnavailable": "Не вдалося дібрати вільне ім’я",
+                "noSeat": "Недостатньо місць у вашому плані",
+                "permissionDenied": "У вас немає дозволу додавати агентів",
+                "timedOut": "Надто довго: спробуйте ще раз",
+                "unknown": "Щось пішло не так на нашому боці"
+            }
+        },
+        "introduction": {
+            "title": "Познайомтеся з вашими агентами",
+            "reportsTo": "підпорядковується агенту {name}",
+            "everyoneReportsTo": "Усі агенти нижче підпорядковуються агенту {name}.",
+            "skills": "Навички: {list}",
+            "guardrailNotice": "Жоден із них не діє самостійно. Вони пропонують, ви затверджуєте.",
+            "gotIt": "Зрозуміло"
+        },
         "communicationStep": {
-            "title": "Communication",
-            "description": "Connect the chat workspaces your team lives in. Mention the Ever Works bot to chat, build, and follow your Works without leaving the conversation.",
+            "title": "Спілкування",
+            "description": "Підключіть робочі чати, у яких живе ваша команда. Згадуйте бота Ever Works, щоб спілкуватися, створювати свої Works і стежити за ними, не виходячи з розмови.",
             "slack": {
                 "name": "Slack",
-                "description": "Install the Ever Works app for Slack: mention the bot to chat with the platform, ingest channel activity into Memory and Activities, and get replies in-thread.",
-                "action": "Connect Slack",
-                "close": "Close",
-                "enable": "Enable Slack",
-                "enabled": "Slack is connected",
-                "enabledToast": "Slack connected",
-                "enableFailed": "Could not enable Slack. Please try again.",
-                "advancedSettings": "Advanced settings"
+                "description": "Установіть застосунок Ever Works для Slack: згадуйте бота, щоб спілкуватися з платформою, передавайте активність каналів у Memory та «Активність» і отримуйте відповіді просто в гілці.",
+                "action": "Підключити Slack",
+                "close": "Закрити",
+                "enable": "Увімкнути Slack",
+                "enabled": "Slack підключено",
+                "enabledToast": "Slack підключено",
+                "enableFailed": "Не вдалося увімкнути Slack. Спробуйте ще раз.",
+                "advancedSettings": "Додаткові налаштування"
             },
             "discord": {
                 "name": "Discord",
-                "description": "The Ever Works app for Discord is on the way.",
-                "comingSoon": "Coming soon"
+                "description": "Застосунок Ever Works для Discord на підході.",
+                "comingSoon": "Незабаром"
             },
-            "skipHint": "You can connect these anytime from Settings → Plugins."
+            "skipHint": "Їх можна підключити будь-коли в розділі «Налаштування → Плагіни»."
         },
         "profileStep": {
-            "title": "What do you do",
-            "description": "Tell us about your role and team so we can suggest better starting points — pick as many roles as apply. Nothing is hidden based on your answers.",
-            "rolesLabel": "Your roles",
-            "teamSizeLabel": "Team size",
+            "title": "Чим ви займаєтеся?",
+            "description": "Розкажіть про свою роль і команду, щоб ми могли запропонувати кращі варіанти для початку. Виберіть усі ролі, які вам підходять. Через ваші відповіді нічого не приховується.",
+            "rolesLabel": "Ваші ролі",
+            "teamSizeLabel": "Розмір команди",
             "roles": {
                 "founder-ceo": {
-                    "label": "Founder / CEO",
-                    "description": "I run the company and wear many hats"
+                    "label": "Засновник / CEO",
+                    "description": "Керую компанією та поєдную багато ролей"
                 },
                 "engineering": {
-                    "label": "Engineering",
-                    "description": "I build and ship software"
+                    "label": "Розробка",
+                    "description": "Створюю та випускаю програмне забезпечення"
                 },
                 "product": {
-                    "label": "Product",
-                    "description": "I define what we build and why"
+                    "label": "Продукт",
+                    "description": "Визначаю, що ми створюємо й навіщо"
                 },
                 "marketing": {
-                    "label": "Marketing",
-                    "description": "I grow awareness, content, and campaigns"
+                    "label": "Маркетинг",
+                    "description": "Розвиваю впізнаваність, контент і кампанії"
                 },
                 "sales": {
-                    "label": "Sales",
-                    "description": "I find, pitch, and close customers"
+                    "label": "Продажі",
+                    "description": "Знаходжу клієнтів, роблю пропозиції та закриваю угоди"
                 },
                 "consultant": {
-                    "label": "Consultant",
-                    "description": "I deliver projects and advice for clients"
+                    "label": "Консалтинг",
+                    "description": "Веду проєкти та консультую клієнтів"
                 },
                 "research": {
-                    "label": "Research",
-                    "description": "I investigate, analyze, and synthesize"
+                    "label": "Дослідження",
+                    "description": "Досліджую, аналізую та узагальнюю"
                 },
                 "operations": {
-                    "label": "Operations",
-                    "description": "I keep the business running smoothly"
+                    "label": "Операційна діяльність",
+                    "description": "Дбаю, щоб бізнес працював без збоїв"
                 },
                 "support": {
-                    "label": "Support",
-                    "description": "I help customers succeed and resolve issues"
+                    "label": "Підтримка",
+                    "description": "Допомагаю клієнтам досягати результату та розв’язую проблеми"
                 },
                 "finance": {
-                    "label": "Finance",
-                    "description": "I manage budgets, billing, and reporting"
+                    "label": "Фінанси",
+                    "description": "Веду бюджети, розрахунки та звітність"
                 },
                 "hr": {
                     "label": "HR",
-                    "description": "I hire, onboard, and support our people"
+                    "description": "Наймаю людей, допомагаю їм освоїтися та підтримую їх"
                 },
                 "legal": {
-                    "label": "Legal",
-                    "description": "I handle contracts, compliance, and policy"
+                    "label": "Юридичні питання",
+                    "description": "Займаюся договорами, дотриманням вимог і регламентами"
                 },
                 "education": {
-                    "label": "Education",
-                    "description": "I teach, train, or create learning content"
+                    "label": "Освіта",
+                    "description": "Викладаю, навчаю або створюю навчальні матеріали"
                 },
                 "other": {
-                    "label": "Other",
-                    "description": "Something else — tell us more later"
+                    "label": "Інше",
+                    "description": "Щось інше: розкажете докладніше згодом"
                 }
             },
             "teamSizes": {
-                "solo": "Solo",
-                "small-2-10": "Small (2–10)",
-                "mid-11-50": "Mid (11–50)",
-                "large-51-200": "Large (51–200)",
-                "enterprise-200-plus": "Enterprise (200+)"
+                "solo": "Тільки я",
+                "small-2-10": "Невелика (2–10)",
+                "mid-11-50": "Середня (11–50)",
+                "large-51-200": "Велика (51–200)",
+                "enterprise-200-plus": "Велика компанія (200+)"
             },
             "suggestions": {
-                "title": "Suggested agents for you",
-                "description": "Based on your roles — create one now, customize it later from Agents.",
-                "create": "Create agent",
-                "creating": "Creating…",
-                "created": "Created",
-                "createdToast": "Agent created — find it under Agents.",
-                "createFailed": "Failed to create the agent. Try again.",
-                "skillsTitle": "Skills that pair with these",
-                "seedAll": "Set up my starter agents",
-                "seeding": "Setting up…",
-                "seedDone": "Set up {count} starter agents — find them under Agents.",
-                "seedAlreadyDone": "Your starter agents are already set up.",
-                "seedPartial": "Set up {created} agents; {failed} could not be created.",
-                "seedFailed": "Could not set up your starter agents. Try again."
+                "title": "Агенти, які вам підійдуть",
+                "description": "На основі ваших ролей. Створіть агента зараз, а налаштувати його під себе можна згодом у розділі «Агенти».",
+                "create": "Створити агента",
+                "creating": "Створення…",
+                "created": "Створено",
+                "createdToast": "Агента створено. Ви знайдете його в розділі «Агенти».",
+                "createFailed": "Не вдалося створити агента. Спробуйте ще раз.",
+                "skillsTitle": "Навички, що пасують цим агентам",
+                "seedAll": "Налаштувати моїх стартових агентів",
+                "seeding": "Налаштовуємо…",
+                "seedDone": "Налаштовано стартових агентів: {count}. Ви знайдете їх у розділі «Агенти».",
+                "seedAlreadyDone": "Ваших стартових агентів уже налаштовано.",
+                "seedPartial": "Налаштовано агентів: {created}. Не вдалося створити: {failed}.",
+                "seedFailed": "Не вдалося налаштувати стартових агентів. Спробуйте ще раз."
             },
-            "skipHint": "Optional — skip if you'd rather not say. Your answers only improve suggestions and can be changed later."
+            "skipHint": "Необов’язково: пропустіть, якщо не хочете відповідати. Ваші відповіді лише поліпшують рекомендації, і їх можна змінити згодом."
         }
     },
     "dashboard": {

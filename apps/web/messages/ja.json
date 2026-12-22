@@ -447,7 +447,7 @@
             "noSettings": "このプラグインには設定不要です。",
             "getTokenPrompt": "まずトークンを作成し、以下に貼り付けて保存して接続を検証してください。",
             "loadingStatus": "接続状態を読み込み中...",
-            "setupGuide": "Setup guide"
+            "setupGuide": "セットアップガイド"
         },
         "plugins": {
             "byokDescription": "独自のキーを接続して完全な設定をアンロックします。",
@@ -637,114 +637,189 @@
                 }
             }
         },
+        "rosterStep": {
+            "title": "あなたのエージェント",
+            "subtitle": "教えていただいた内容をもとに、最初のチームをご用意しました。名前を変えたり、不要なものを外したり、足りないものを加えたりできます。",
+            "loading": "必要なエージェントを検討しています…",
+            "loadFailed": "最初のチーム編成を読み込めませんでした。エージェントは後から「エージェント」でセットアップできます。",
+            "coordinatorChip": "コーディネーター",
+            "addLane": "担当分野を追加",
+            "addLaneFull": "一度にセットアップできるエージェントは最大 8 件です。追加は「エージェント」からいつでもできます。",
+            "remove": "外す",
+            "guardrailNotice": "どのエージェントも、何かを送信、支出、公開する前に必ずあなたに確認します。この制限は後からエージェントごとに緩められます。",
+            "primary": "エージェントを作成",
+            "nameRequired": "このエージェントに名前を付けてください",
+            "nameTooLong": "名前は 60 文字以内で入力してください",
+            "noRolesNotice": "出発点となる構成をこちらで選びました。自由に変更してください。",
+            "readOnlyNotice": "この操作は、エージェントを追加する権限のある人が行う必要があります。",
+            "provisionFailed": "エージェントのセットアップを開始できませんでした。もう一度お試しください。",
+            "lanes": {
+                "coordination": "全体調整",
+                "research": "リサーチ",
+                "content": "コンテンツ",
+                "outreach": "アウトリーチ",
+                "visibility": "検索での見つけやすさ",
+                "social": "SNS",
+                "marketWatch": "市場ウォッチ"
+            },
+            "blurbs": {
+                "coordination": "任されたことをすべて受け取り、どのエージェントが担当すべきかを判断し、はっきりしないときはあなたに確認します。",
+                "research": "疑問を深く掘り下げ、わかったことを文章にまとめます。",
+                "content": "コピーや長文コンテンツの下書きを作成します。常に下書きで、公開することはありません。",
+                "outreach": "最初のメッセージとフォローアップを書きます。送信するのはあなたです。",
+                "visibility": "ページがどれだけ見つけやすいかを確認し、修正案を提案します。",
+                "social": "あなたが承認したカレンダーに沿って、投稿を計画し、下書きします。",
+                "marketWatch": "業界の動きを見守り、変化があれば知らせます。"
+            }
+        },
+        "provisioning": {
+            "working": "エージェントをセットアップしています…",
+            "readyTitle": "エージェントの準備ができました",
+            "progress": "{done} / {total} 件",
+            "hint": "1 分ほどかかります。このまま先に進んでもかまいません。残りはバックグラウンドで完了します。",
+            "meetThem": "エージェントを見てみる",
+            "renamed": "{finalName} という名前にしました。{requestedName} はすでに存在します",
+            "partialTitle": "エージェント {total} 件中 {done} 件をセットアップしました",
+            "partialBody": "ご利用のプランでは、あと {remaining} 件のエージェントを追加できます。作成済みのエージェントはすぐに働けます。",
+            "finishNow": "セットアップを完了する",
+            "failedTitle": "エージェントをセットアップできませんでした",
+            "failedBody": "何も作成されていないため、作りかけのものもありません。もう一度試すか、このまま進んで後から「エージェント」でセットアップしてください。",
+            "retry": "再試行",
+            "stalledTitle": "通常より時間がかかっています",
+            "stalledBody": "これまでに {total} 件中 {done} 件をセットアップしました。失われたものはありません。再試行すると、中断したところから再開します。",
+            "keepWaiting": "このまま待つ",
+            "outcomes": {
+                "created": "作成済み",
+                "reused": "再利用：すでに存在していました",
+                "skippedNoSeat": "プランのシート数が足りません",
+                "pending": "未試行",
+                "working": "セットアップ中…",
+                "binding": "スキルを割り当てています…"
+            },
+            "failures": {
+                "nameUnavailable": "使用できる名前が見つかりませんでした",
+                "noSeat": "プランのシート数が足りません",
+                "permissionDenied": "エージェントを追加する権限がありません",
+                "timedOut": "時間がかかりすぎました。もう一度お試しください",
+                "unknown": "こちら側で問題が発生しました"
+            }
+        },
+        "introduction": {
+            "title": "エージェントのご紹介",
+            "reportsTo": "報告先：{name}",
+            "everyoneReportsTo": "以下のエージェントはすべて {name} に報告します。",
+            "skills": "スキル：{list}",
+            "guardrailNotice": "自分の判断だけで動くエージェントはありません。エージェントが提案し、あなたが承認します。",
+            "gotIt": "了解"
+        },
         "communicationStep": {
-            "title": "Communication",
-            "description": "Connect the chat workspaces your team lives in. Mention the Ever Works bot to chat, build, and follow your Works without leaving the conversation.",
+            "title": "コミュニケーション",
+            "description": "チームが普段使っているチャットのワークスペースを接続します。Ever Works のボットをメンションすると、会話から離れることなく、チャットしたり、構築したり、Works の動きを追ったりできます。",
             "slack": {
                 "name": "Slack",
-                "description": "Install the Ever Works app for Slack: mention the bot to chat with the platform, ingest channel activity into Memory and Activities, and get replies in-thread.",
-                "action": "Connect Slack",
-                "close": "Close",
-                "enable": "Enable Slack",
-                "enabled": "Slack is connected",
-                "enabledToast": "Slack connected",
-                "enableFailed": "Could not enable Slack. Please try again.",
-                "advancedSettings": "Advanced settings"
+                "description": "Slack 用の Ever Works アプリをインストールします。ボットをメンションしてプラットフォームとチャットし、チャンネルでのやり取りをメモリとアクティビティに取り込み、スレッド内で返信を受け取れます。",
+                "action": "Slack を接続",
+                "close": "閉じる",
+                "enable": "Slack を有効化",
+                "enabled": "Slack は接続済みです",
+                "enabledToast": "Slack を接続しました",
+                "enableFailed": "Slack を有効化できませんでした。もう一度お試しください。",
+                "advancedSettings": "詳細設定"
             },
             "discord": {
                 "name": "Discord",
-                "description": "The Ever Works app for Discord is on the way.",
-                "comingSoon": "Coming soon"
+                "description": "Discord 用の Ever Works アプリは現在準備中です。",
+                "comingSoon": "近日公開"
             },
-            "skipHint": "You can connect these anytime from Settings → Plugins."
+            "skipHint": "設定 → プラグイン からいつでも接続できます。"
         },
         "profileStep": {
-            "title": "What do you do",
-            "description": "Tell us about your role and team so we can suggest better starting points — pick as many roles as apply. Nothing is hidden based on your answers.",
-            "rolesLabel": "Your roles",
-            "teamSizeLabel": "Team size",
+            "title": "どのようなお仕事をされていますか？",
+            "description": "役割とチームについて教えてください。より適した出発点をご提案します。当てはまる役割はいくつでも選べます。回答によって何かが非表示になることはありません。",
+            "rolesLabel": "あなたの役割",
+            "teamSizeLabel": "チームの規模",
             "roles": {
                 "founder-ceo": {
-                    "label": "Founder / CEO",
-                    "description": "I run the company and wear many hats"
+                    "label": "創業者 / CEO",
+                    "description": "会社を経営し、何役もこなしています"
                 },
                 "engineering": {
-                    "label": "Engineering",
-                    "description": "I build and ship software"
+                    "label": "エンジニアリング",
+                    "description": "ソフトウェアを開発し、リリースしています"
                 },
                 "product": {
-                    "label": "Product",
-                    "description": "I define what we build and why"
+                    "label": "プロダクト",
+                    "description": "何を、なぜ作るのかを決めています"
                 },
                 "marketing": {
-                    "label": "Marketing",
-                    "description": "I grow awareness, content, and campaigns"
+                    "label": "マーケティング",
+                    "description": "認知度、コンテンツ、キャンペーンを伸ばしています"
                 },
                 "sales": {
-                    "label": "Sales",
-                    "description": "I find, pitch, and close customers"
+                    "label": "営業",
+                    "description": "顧客を見つけ、提案し、成約につなげています"
                 },
                 "consultant": {
-                    "label": "Consultant",
-                    "description": "I deliver projects and advice for clients"
+                    "label": "コンサルタント",
+                    "description": "クライアントにプロジェクトの成果と助言を提供しています"
                 },
                 "research": {
-                    "label": "Research",
-                    "description": "I investigate, analyze, and synthesize"
+                    "label": "リサーチ",
+                    "description": "調査、分析し、結果をまとめています"
                 },
                 "operations": {
-                    "label": "Operations",
-                    "description": "I keep the business running smoothly"
+                    "label": "業務運営",
+                    "description": "事業が円滑に回るようにしています"
                 },
                 "support": {
-                    "label": "Support",
-                    "description": "I help customers succeed and resolve issues"
+                    "label": "カスタマーサポート",
+                    "description": "お客様の成功を支え、問題を解決しています"
                 },
                 "finance": {
-                    "label": "Finance",
-                    "description": "I manage budgets, billing, and reporting"
+                    "label": "財務",
+                    "description": "予算、請求、レポートを管理しています"
                 },
                 "hr": {
-                    "label": "HR",
-                    "description": "I hire, onboard, and support our people"
+                    "label": "人事",
+                    "description": "採用、オンボーディング、社員のサポートを担当しています"
                 },
                 "legal": {
-                    "label": "Legal",
-                    "description": "I handle contracts, compliance, and policy"
+                    "label": "法務",
+                    "description": "契約、コンプライアンス、ポリシーを担当しています"
                 },
                 "education": {
-                    "label": "Education",
-                    "description": "I teach, train, or create learning content"
+                    "label": "教育",
+                    "description": "授業や研修を行ったり、学習コンテンツを作ったりしています"
                 },
                 "other": {
-                    "label": "Other",
-                    "description": "Something else — tell us more later"
+                    "label": "その他",
+                    "description": "上記以外。詳しくは後で教えてください"
                 }
             },
             "teamSizes": {
-                "solo": "Solo",
-                "small-2-10": "Small (2–10)",
-                "mid-11-50": "Mid (11–50)",
-                "large-51-200": "Large (51–200)",
-                "enterprise-200-plus": "Enterprise (200+)"
+                "solo": "1 人",
+                "small-2-10": "小規模 (2–10 人)",
+                "mid-11-50": "中規模 (11–50 人)",
+                "large-51-200": "大規模 (51–200 人)",
+                "enterprise-200-plus": "エンタープライズ (200 人以上)"
             },
             "suggestions": {
-                "title": "Suggested agents for you",
-                "description": "Based on your roles — create one now, customize it later from Agents.",
-                "create": "Create agent",
-                "creating": "Creating…",
-                "created": "Created",
-                "createdToast": "Agent created — find it under Agents.",
-                "createFailed": "Failed to create the agent. Try again.",
-                "skillsTitle": "Skills that pair with these",
-                "seedAll": "Set up my starter agents",
-                "seeding": "Setting up…",
-                "seedDone": "Set up {count} starter agents — find them under Agents.",
-                "seedAlreadyDone": "Your starter agents are already set up.",
-                "seedPartial": "Set up {created} agents; {failed} could not be created.",
-                "seedFailed": "Could not set up your starter agents. Try again."
+                "title": "あなたへのおすすめエージェント",
+                "description": "選んだ役割に基づくおすすめです。今すぐ作成し、後から「エージェント」でカスタマイズできます。",
+                "create": "エージェントを作成",
+                "creating": "作成中…",
+                "created": "作成済み",
+                "createdToast": "エージェントを作成しました。「エージェント」で確認できます。",
+                "createFailed": "エージェントを作成できませんでした。もう一度お試しください。",
+                "skillsTitle": "これらと相性のよいスキル",
+                "seedAll": "スターターエージェントをセットアップ",
+                "seeding": "セットアップ中…",
+                "seedDone": "スターターエージェントを {count} 件セットアップしました。「エージェント」で確認できます。",
+                "seedAlreadyDone": "スターターエージェントはすでにセットアップ済みです。",
+                "seedPartial": "エージェントを {created} 件セットアップしました。{failed} 件は作成できませんでした。",
+                "seedFailed": "スターターエージェントをセットアップできませんでした。もう一度お試しください。"
             },
-            "skipHint": "Optional — skip if you'd rather not say. Your answers only improve suggestions and can be changed later."
+            "skipHint": "任意です。答えたくない場合はスキップしてください。回答は提案の改善にのみ使用され、後から変更できます。"
         }
     },
     "dashboard": {

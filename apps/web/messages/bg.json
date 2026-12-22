@@ -447,7 +447,7 @@
             "noSettings": "Не е нужна конфигурация за този плъгин.",
             "getTokenPrompt": "Първо създайте токен, след това го поставете по-долу и запазете, за да проверите връзката.",
             "loadingStatus": "Зареждане на състоянието на връзката...",
-            "setupGuide": "Setup guide"
+            "setupGuide": "Ръководство за настройка"
         },
         "plugins": {
             "byokDescription": "Свържете своя ключ, за да отключите пълната конфигурация.",
@@ -637,114 +637,189 @@
                 }
             }
         },
+        "rosterStep": {
+            "title": "Вашите агенти",
+            "subtitle": "Според това, което ни казахте, ето екип за начало. Преименувайте каквото искате, махнете излишното, добавете липсващото.",
+            "loading": "Преценяваме кой ви е нужен…",
+            "loadFailed": "Началният състав не можа да бъде зареден. Можете да настроите агентите си по-късно от „Агенти“.",
+            "coordinatorChip": "координатор",
+            "addLane": "Добави направление",
+            "addLaneFull": "Наведнъж настройваме най-много 8 агента. Можете да добавите още по всяко време от „Агенти“.",
+            "remove": "Премахни",
+            "guardrailNotice": "Всеки от тези агенти ви пита, преди да изпрати, похарчи или публикува каквото и да било. По-късно можете да смекчите това за всеки агент поотделно.",
+            "primary": "Създай агентите ми",
+            "nameRequired": "Дайте име на този агент",
+            "nameTooLong": "Имената могат да са до 60 знака",
+            "noRolesNotice": "Избрахме отправна точка: променете каквото искате.",
+            "readOnlyNotice": "Това трябва да направи някой с право да добавя агенти.",
+            "provisionFailed": "Настройването на агентите ви не можа да започне. Опитайте отново.",
+            "lanes": {
+                "coordination": "Координация",
+                "research": "Проучвания",
+                "content": "Съдържание",
+                "outreach": "Нови контакти",
+                "visibility": "Видимост в търсачките",
+                "social": "Социални мрежи",
+                "marketWatch": "Наблюдение на пазара"
+            },
+            "blurbs": {
+                "coordination": "Поема всичко, което му възложите, преценява кой трябва да го свърши и ви пита, когато не е очевидно.",
+                "research": "Задълбава във въпросите и описва какво е открил.",
+                "content": "Подготвя чернови на рекламни текстове и по-дълги материали. Винаги чернова, никога публикувана.",
+                "outreach": "Пише първото съобщение и следващите след него, а вие ги изпращате.",
+                "visibility": "Проверява колко лесно се откриват страниците ви и предлага поправки.",
+                "social": "Планира и подготвя чернови на публикации по календар, който вие одобрявате.",
+                "marketWatch": "Следи бранша и съобщава какво се е променило."
+            }
+        },
+        "provisioning": {
+            "working": "Настройваме агентите ви…",
+            "readyTitle": "Агентите ви са готови",
+            "progress": "{done} от {total}",
+            "hint": "Това отнема около минута. Можете да продължите: ще довършим на заден план.",
+            "meetThem": "Запознайте се с агентите си",
+            "renamed": "Получи името {finalName}: вече имахте {requestedName}",
+            "partialTitle": "Настроени агенти: {done} от {total}",
+            "partialBody": "Места за още агенти в плана ви: {remaining}. Създадените вече са готови за работа.",
+            "finishNow": "Довърши настройването",
+            "failedTitle": "Агентите ви не можаха да бъдат настроени",
+            "failedBody": "Нищо не е създадено, така че нищо не е останало наполовина. Опитайте отново или продължете и ги настройте по-късно от „Агенти“.",
+            "retry": "Опитайте отново",
+            "stalledTitle": "Това отнема повече от обикновено",
+            "stalledBody": "Досега са настроени {done} от {total}. Нищо не е загубено: новият опит продължава оттам, където е спряло.",
+            "keepWaiting": "Изчакай още",
+            "outcomes": {
+                "created": "Създаден",
+                "reused": "Използван повторно: вече имахте този",
+                "skippedNoSeat": "Няма достатъчно места в плана ви",
+                "pending": "Не е правен опит",
+                "working": "Настройване…",
+                "binding": "Добавяне на умения…"
+            },
+            "failures": {
+                "nameUnavailable": "Не можа да се намери свободно име",
+                "noSeat": "Няма достатъчно места в плана ви",
+                "permissionDenied": "Нямате право да добавяте агенти",
+                "timedOut": "Отне твърде много време: опитайте отново",
+                "unknown": "Нещо се обърка при нас"
+            }
+        },
+        "introduction": {
+            "title": "Запознайте се с агентите си",
+            "reportsTo": "докладва на {name}",
+            "everyoneReportsTo": "Всички по-долу докладват на {name}.",
+            "skills": "Умения: {list}",
+            "guardrailNotice": "Никой от тях не действа самостоятелно. Те предлагат, вие одобрявате.",
+            "gotIt": "Разбрах"
+        },
         "communicationStep": {
-            "title": "Communication",
-            "description": "Connect the chat workspaces your team lives in. Mention the Ever Works bot to chat, build, and follow your Works without leaving the conversation.",
+            "title": "Комуникация",
+            "description": "Свържете чат пространствата, в които работи екипът ви. Споменавайте бота на Ever Works, за да разговаряте, да изграждате своите Works и да ги следите, без да напускате разговора.",
             "slack": {
                 "name": "Slack",
-                "description": "Install the Ever Works app for Slack: mention the bot to chat with the platform, ingest channel activity into Memory and Activities, and get replies in-thread.",
-                "action": "Connect Slack",
-                "close": "Close",
-                "enable": "Enable Slack",
-                "enabled": "Slack is connected",
-                "enabledToast": "Slack connected",
-                "enableFailed": "Could not enable Slack. Please try again.",
-                "advancedSettings": "Advanced settings"
+                "description": "Инсталирайте приложението Ever Works за Slack: споменавайте бота, за да разговаряте с платформата, прехвърляйте активността от каналите в Memory и „Активност“ и получавайте отговори в същата нишка.",
+                "action": "Свържи Slack",
+                "close": "Затвори",
+                "enable": "Включи Slack",
+                "enabled": "Slack е свързан",
+                "enabledToast": "Slack е свързан",
+                "enableFailed": "Slack не можа да бъде включен. Опитайте отново.",
+                "advancedSettings": "Разширени настройки"
             },
             "discord": {
                 "name": "Discord",
-                "description": "The Ever Works app for Discord is on the way.",
-                "comingSoon": "Coming soon"
+                "description": "Приложението Ever Works за Discord е на път.",
+                "comingSoon": "Очаквайте скоро"
             },
-            "skipHint": "You can connect these anytime from Settings → Plugins."
+            "skipHint": "Можете да ги свържете по всяко време от „Настройки → Добавки“."
         },
         "profileStep": {
-            "title": "What do you do",
-            "description": "Tell us about your role and team so we can suggest better starting points — pick as many roles as apply. Nothing is hidden based on your answers.",
-            "rolesLabel": "Your roles",
-            "teamSizeLabel": "Team size",
+            "title": "С какво се занимавате?",
+            "description": "Разкажете ни за ролята и екипа си, за да предложим по-подходящи начални варианти. Изберете всички роли, които се отнасят за вас. Нищо не се скрива въз основа на отговорите ви.",
+            "rolesLabel": "Вашите роли",
+            "teamSizeLabel": "Размер на екипа",
             "roles": {
                 "founder-ceo": {
-                    "label": "Founder / CEO",
-                    "description": "I run the company and wear many hats"
+                    "label": "Основател / CEO",
+                    "description": "Ръководя компанията и съвместявам много роли"
                 },
                 "engineering": {
-                    "label": "Engineering",
-                    "description": "I build and ship software"
+                    "label": "Разработка",
+                    "description": "Създавам и пускам софтуер"
                 },
                 "product": {
-                    "label": "Product",
-                    "description": "I define what we build and why"
+                    "label": "Продукт",
+                    "description": "Определям какво създаваме и защо"
                 },
                 "marketing": {
-                    "label": "Marketing",
-                    "description": "I grow awareness, content, and campaigns"
+                    "label": "Маркетинг",
+                    "description": "Развивам разпознаваемостта, съдържанието и кампаниите"
                 },
                 "sales": {
-                    "label": "Sales",
-                    "description": "I find, pitch, and close customers"
+                    "label": "Продажби",
+                    "description": "Намирам клиенти, представям офертата и сключвам сделки"
                 },
                 "consultant": {
-                    "label": "Consultant",
-                    "description": "I deliver projects and advice for clients"
+                    "label": "Консултиране",
+                    "description": "Изпълнявам проекти и консултирам клиенти"
                 },
                 "research": {
-                    "label": "Research",
-                    "description": "I investigate, analyze, and synthesize"
+                    "label": "Проучвания",
+                    "description": "Проучвам, анализирам и обобщавам"
                 },
                 "operations": {
-                    "label": "Operations",
-                    "description": "I keep the business running smoothly"
+                    "label": "Оперативна дейност",
+                    "description": "Грижа се бизнесът да върви гладко"
                 },
                 "support": {
-                    "label": "Support",
-                    "description": "I help customers succeed and resolve issues"
+                    "label": "Поддръжка",
+                    "description": "Помагам на клиентите да успяват и решавам проблеми"
                 },
                 "finance": {
-                    "label": "Finance",
-                    "description": "I manage budgets, billing, and reporting"
+                    "label": "Финанси",
+                    "description": "Управлявам бюджети, фактуриране и отчетност"
                 },
                 "hr": {
-                    "label": "HR",
-                    "description": "I hire, onboard, and support our people"
+                    "label": "Човешки ресурси",
+                    "description": "Наемам хората ни, въвеждам ги в работата и ги подкрепям"
                 },
                 "legal": {
-                    "label": "Legal",
-                    "description": "I handle contracts, compliance, and policy"
+                    "label": "Правни въпроси",
+                    "description": "Занимавам се с договори, спазване на изискванията и вътрешни правила"
                 },
                 "education": {
-                    "label": "Education",
-                    "description": "I teach, train, or create learning content"
+                    "label": "Образование",
+                    "description": "Преподавам, обучавам или създавам учебно съдържание"
                 },
                 "other": {
-                    "label": "Other",
-                    "description": "Something else — tell us more later"
+                    "label": "Друго",
+                    "description": "Нещо друго: ще ни разкажете по-късно"
                 }
             },
             "teamSizes": {
-                "solo": "Solo",
-                "small-2-10": "Small (2–10)",
-                "mid-11-50": "Mid (11–50)",
-                "large-51-200": "Large (51–200)",
-                "enterprise-200-plus": "Enterprise (200+)"
+                "solo": "Само аз",
+                "small-2-10": "Малък (2–10)",
+                "mid-11-50": "Среден (11–50)",
+                "large-51-200": "Голям (51–200)",
+                "enterprise-200-plus": "Голяма компания (200+)"
             },
             "suggestions": {
-                "title": "Suggested agents for you",
-                "description": "Based on your roles — create one now, customize it later from Agents.",
-                "create": "Create agent",
-                "creating": "Creating…",
-                "created": "Created",
-                "createdToast": "Agent created — find it under Agents.",
-                "createFailed": "Failed to create the agent. Try again.",
-                "skillsTitle": "Skills that pair with these",
-                "seedAll": "Set up my starter agents",
-                "seeding": "Setting up…",
-                "seedDone": "Set up {count} starter agents — find them under Agents.",
-                "seedAlreadyDone": "Your starter agents are already set up.",
-                "seedPartial": "Set up {created} agents; {failed} could not be created.",
-                "seedFailed": "Could not set up your starter agents. Try again."
+                "title": "Предложени агенти за вас",
+                "description": "Според вашите роли. Създайте агент сега и го персонализирайте по-късно от „Агенти“.",
+                "create": "Създай агент",
+                "creating": "Създаване…",
+                "created": "Създаден",
+                "createdToast": "Агентът е създаден. Ще го намерите в „Агенти“.",
+                "createFailed": "Агентът не можа да бъде създаден. Опитайте отново.",
+                "skillsTitle": "Умения, които подхождат на тези агенти",
+                "seedAll": "Настрой началните ми агенти",
+                "seeding": "Настройване…",
+                "seedDone": "Настроени начални агенти: {count}. Ще ги намерите в „Агенти“.",
+                "seedAlreadyDone": "Началните ви агенти вече са настроени.",
+                "seedPartial": "Настроени агенти: {created}. Неуспешно създадени: {failed}.",
+                "seedFailed": "Началните ви агенти не можаха да бъдат настроени. Опитайте отново."
             },
-            "skipHint": "Optional — skip if you'd rather not say. Your answers only improve suggestions and can be changed later."
+            "skipHint": "По желание: пропуснете, ако предпочитате да не отговаряте. Отговорите ви само подобряват предложенията и могат да се променят по-късно."
         }
     },
     "dashboard": {

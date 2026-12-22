@@ -447,7 +447,7 @@
             "noSettings": "Geen configuratie vereist voor deze plugin.",
             "getTokenPrompt": "Maak eerst een token aan, plak het hieronder en sla op om de verbinding te verifiëren.",
             "loadingStatus": "Verbindingsstatus laden...",
-            "setupGuide": "Setup guide"
+            "setupGuide": "Configuratiehandleiding"
         },
         "plugins": {
             "byokDescription": "Verbind je eigen sleutel om de volledige configuratie te ontgrendelen.",
@@ -637,114 +637,189 @@
                 }
             }
         },
+        "rosterStep": {
+            "title": "Je agents",
+            "subtitle": "Op basis van wat je ons hebt verteld, is dit een team om mee te beginnen. Hernoem wat je wilt, haal weg wat je niet nodig hebt en voeg toe wat ontbreekt.",
+            "loading": "We zoeken uit wie je nodig hebt…",
+            "loadFailed": "We konden geen startteam laden. Je kunt je agents later instellen via Agenten.",
+            "coordinatorChip": "coördinator",
+            "addLane": "Werkgebied toevoegen",
+            "addLaneFull": "We stellen maximaal 8 agents tegelijk in. Je kunt er op elk moment meer toevoegen via Agenten.",
+            "remove": "Verwijderen",
+            "guardrailNotice": "Elk van deze agents vraagt het je voordat er iets wordt verstuurd, geld wordt uitgegeven of iets wordt gepubliceerd. Dat kun je later per agent versoepelen.",
+            "primary": "Mijn agents aanmaken",
+            "nameRequired": "Geef deze agent een naam",
+            "nameTooLong": "Namen mogen maximaal 60 tekens lang zijn",
+            "noRolesNotice": "We hebben een startpunt gekozen. Pas aan wat je wilt.",
+            "readOnlyNotice": "Dit moet worden gedaan door iemand die agents mag toevoegen.",
+            "provisionFailed": "We konden niet beginnen met het instellen van je agents. Probeer het opnieuw.",
+            "lanes": {
+                "coordination": "Coördinatie",
+                "research": "Onderzoek",
+                "content": "Content",
+                "outreach": "Contact leggen",
+                "visibility": "Vindbaarheid in zoekmachines",
+                "social": "Sociale media",
+                "marketWatch": "Marktmonitoring"
+            },
+            "blurbs": {
+                "coordination": "Neemt alles aan wat je doorgeeft, bepaalt wie het moet doen en vraagt het je als dat niet duidelijk is.",
+                "research": "Zoekt vragen grondig uit en zet de bevindingen op papier.",
+                "content": "Schrijft concepten voor teksten en langere stukken. Altijd een concept, nooit gepubliceerd.",
+                "outreach": "Schrijft het eerste bericht en de opvolgberichten, zodat jij ze kunt versturen.",
+                "visibility": "Controleert hoe vindbaar je pagina's zijn en stelt verbeteringen voor.",
+                "social": "Plant berichten en schrijft concepten in een kalender die jij goedkeurt.",
+                "marketWatch": "Houdt het speelveld in de gaten en meldt wat er is veranderd."
+            }
+        },
+        "provisioning": {
+            "working": "Je agents worden ingesteld…",
+            "readyTitle": "Je agents zijn klaar",
+            "progress": "{done} van {total}",
+            "hint": "Dit duurt ongeveer een minuut. Je kunt gewoon doorgaan, wij ronden het op de achtergrond af.",
+            "meetThem": "Maak kennis met je agents",
+            "renamed": "Heet {finalName}: je had al een agent met de naam {requestedName}",
+            "partialTitle": "{done} van de {total} agents ingesteld",
+            "partialBody": "Aantal extra agents waarvoor je abonnement nog ruimte heeft: {remaining}. De agents die we hebben gemaakt, kunnen aan de slag.",
+            "finishNow": "Instellen afronden",
+            "failedTitle": "We konden je agents niet instellen",
+            "failedBody": "Er is niets aangemaakt, dus er is ook niets half af. Probeer het opnieuw, of ga verder en stel ze later in via Agenten.",
+            "retry": "Opnieuw proberen",
+            "stalledTitle": "Dit duurt langer dan normaal",
+            "stalledBody": "Tot nu toe hebben we er {done} van de {total} ingesteld. Er is niets verloren: een nieuwe poging gaat verder waar deze is gebleven.",
+            "keepWaiting": "Blijven wachten",
+            "outcomes": {
+                "created": "Aangemaakt",
+                "reused": "Hergebruikt: deze had je al",
+                "skippedNoSeat": "Niet genoeg plaatsen in je abonnement",
+                "pending": "Niet geprobeerd",
+                "working": "Instellen…",
+                "binding": "Vaardigheden koppelen…"
+            },
+            "failures": {
+                "nameUnavailable": "Geen vrije naam gevonden",
+                "noSeat": "Niet genoeg plaatsen in je abonnement",
+                "permissionDenied": "Je hebt geen rechten om agents toe te voegen",
+                "timedOut": "Duurde te lang. Probeer het opnieuw",
+                "unknown": "Er is bij ons iets misgegaan"
+            }
+        },
+        "introduction": {
+            "title": "Maak kennis met je agents",
+            "reportsTo": "rapporteert aan {name}",
+            "everyoneReportsTo": "Alle agents hieronder rapporteren aan {name}.",
+            "skills": "Vaardigheden: {list}",
+            "guardrailNotice": "Geen van hen handelt op eigen houtje. Zij stellen voor, jij keurt goed.",
+            "gotIt": "Begrepen"
+        },
         "communicationStep": {
-            "title": "Communication",
-            "description": "Connect the chat workspaces your team lives in. Mention the Ever Works bot to chat, build, and follow your Works without leaving the conversation.",
+            "title": "Communicatie",
+            "description": "Verbind de chatwerkruimtes waarin je team de hele dag zit. Vermeld de Ever Works-bot om te chatten en je Works te bouwen en te volgen zonder het gesprek te verlaten.",
             "slack": {
                 "name": "Slack",
-                "description": "Install the Ever Works app for Slack: mention the bot to chat with the platform, ingest channel activity into Memory and Activities, and get replies in-thread.",
-                "action": "Connect Slack",
-                "close": "Close",
-                "enable": "Enable Slack",
-                "enabled": "Slack is connected",
-                "enabledToast": "Slack connected",
-                "enableFailed": "Could not enable Slack. Please try again.",
-                "advancedSettings": "Advanced settings"
+                "description": "Installeer de Ever Works-app voor Slack: vermeld de bot om met het platform te chatten, neem kanaalactiviteit op in Memory en Activiteiten en krijg antwoorden in de thread.",
+                "action": "Slack verbinden",
+                "close": "Sluiten",
+                "enable": "Slack inschakelen",
+                "enabled": "Slack is verbonden",
+                "enabledToast": "Slack verbonden",
+                "enableFailed": "Slack kon niet worden ingeschakeld. Probeer het opnieuw.",
+                "advancedSettings": "Geavanceerde instellingen"
             },
             "discord": {
                 "name": "Discord",
-                "description": "The Ever Works app for Discord is on the way.",
-                "comingSoon": "Coming soon"
+                "description": "De Ever Works-app voor Discord is onderweg.",
+                "comingSoon": "Binnenkort beschikbaar"
             },
-            "skipHint": "You can connect these anytime from Settings → Plugins."
+            "skipHint": "Je kunt deze op elk moment verbinden via Instellingen → Plugins."
         },
         "profileStep": {
-            "title": "What do you do",
-            "description": "Tell us about your role and team so we can suggest better starting points — pick as many roles as apply. Nothing is hidden based on your answers.",
-            "rolesLabel": "Your roles",
-            "teamSizeLabel": "Team size",
+            "title": "Wat voor werk doe je?",
+            "description": "Vertel ons over je rol en je team, zodat we betere startpunten kunnen voorstellen. Kies alle rollen die van toepassing zijn. Op basis van je antwoorden wordt niets verborgen.",
+            "rolesLabel": "Je rollen",
+            "teamSizeLabel": "Teamgrootte",
             "roles": {
                 "founder-ceo": {
-                    "label": "Founder / CEO",
-                    "description": "I run the company and wear many hats"
+                    "label": "Oprichter / CEO",
+                    "description": "Ik leid het bedrijf en heb veel petten op"
                 },
                 "engineering": {
-                    "label": "Engineering",
-                    "description": "I build and ship software"
+                    "label": "Softwareontwikkeling",
+                    "description": "Ik bouw software en breng die uit"
                 },
                 "product": {
-                    "label": "Product",
-                    "description": "I define what we build and why"
+                    "label": "Productmanagement",
+                    "description": "Ik bepaal wat we bouwen en waarom"
                 },
                 "marketing": {
                     "label": "Marketing",
-                    "description": "I grow awareness, content, and campaigns"
+                    "description": "Ik werk aan meer naamsbekendheid, content en campagnes"
                 },
                 "sales": {
-                    "label": "Sales",
-                    "description": "I find, pitch, and close customers"
+                    "label": "Verkoop",
+                    "description": "Ik vind klanten, overtuig ze en sluit deals"
                 },
                 "consultant": {
-                    "label": "Consultant",
-                    "description": "I deliver projects and advice for clients"
+                    "label": "Consultancy",
+                    "description": "Ik voer projecten uit voor klanten en geef ze advies"
                 },
                 "research": {
-                    "label": "Research",
-                    "description": "I investigate, analyze, and synthesize"
+                    "label": "Onderzoek",
+                    "description": "Ik onderzoek, analyseer en breng inzichten samen"
                 },
                 "operations": {
-                    "label": "Operations",
-                    "description": "I keep the business running smoothly"
+                    "label": "Bedrijfsvoering",
+                    "description": "Ik zorg dat het bedrijf soepel draait"
                 },
                 "support": {
-                    "label": "Support",
-                    "description": "I help customers succeed and resolve issues"
+                    "label": "Klantenservice",
+                    "description": "Ik help klanten succesvol te zijn en los problemen op"
                 },
                 "finance": {
-                    "label": "Finance",
-                    "description": "I manage budgets, billing, and reporting"
+                    "label": "Financiën",
+                    "description": "Ik beheer budgetten, facturering en rapportages"
                 },
                 "hr": {
-                    "label": "HR",
-                    "description": "I hire, onboard, and support our people"
+                    "label": "Personeelszaken",
+                    "description": "Ik neem medewerkers aan, werk ze in en ondersteun ze"
                 },
                 "legal": {
-                    "label": "Legal",
-                    "description": "I handle contracts, compliance, and policy"
+                    "label": "Juridische zaken",
+                    "description": "Ik houd me bezig met contracten, compliance en beleid"
                 },
                 "education": {
-                    "label": "Education",
-                    "description": "I teach, train, or create learning content"
+                    "label": "Onderwijs",
+                    "description": "Ik geef les, train mensen of maak leermateriaal"
                 },
                 "other": {
-                    "label": "Other",
-                    "description": "Something else — tell us more later"
+                    "label": "Anders",
+                    "description": "Iets anders: vertel ons later meer"
                 }
             },
             "teamSizes": {
-                "solo": "Solo",
-                "small-2-10": "Small (2–10)",
-                "mid-11-50": "Mid (11–50)",
-                "large-51-200": "Large (51–200)",
-                "enterprise-200-plus": "Enterprise (200+)"
+                "solo": "Alleen ik",
+                "small-2-10": "Klein (2–10)",
+                "mid-11-50": "Middelgroot (11–50)",
+                "large-51-200": "Groot (51–200)",
+                "enterprise-200-plus": "Grote onderneming (200+)"
             },
             "suggestions": {
-                "title": "Suggested agents for you",
-                "description": "Based on your roles — create one now, customize it later from Agents.",
-                "create": "Create agent",
-                "creating": "Creating…",
-                "created": "Created",
-                "createdToast": "Agent created — find it under Agents.",
-                "createFailed": "Failed to create the agent. Try again.",
-                "skillsTitle": "Skills that pair with these",
-                "seedAll": "Set up my starter agents",
-                "seeding": "Setting up…",
-                "seedDone": "Set up {count} starter agents — find them under Agents.",
-                "seedAlreadyDone": "Your starter agents are already set up.",
-                "seedPartial": "Set up {created} agents; {failed} could not be created.",
-                "seedFailed": "Could not set up your starter agents. Try again."
+                "title": "Voorgestelde agents voor jou",
+                "description": "Op basis van je rollen: maak er nu een aan en pas die later aan via Agenten.",
+                "create": "Agent aanmaken",
+                "creating": "Aanmaken…",
+                "created": "Aangemaakt",
+                "createdToast": "Agent aangemaakt. Je vindt de agent onder Agenten.",
+                "createFailed": "De agent kon niet worden aangemaakt. Probeer het opnieuw.",
+                "skillsTitle": "Vaardigheden die hierbij passen",
+                "seedAll": "Mijn startagents instellen",
+                "seeding": "Instellen…",
+                "seedDone": "Ingestelde startagents: {count}. Je vindt ze onder Agenten.",
+                "seedAlreadyDone": "Je startagents zijn al ingesteld.",
+                "seedPartial": "Ingestelde agents: {created}. Konden niet worden aangemaakt: {failed}.",
+                "seedFailed": "Je startagents konden niet worden ingesteld. Probeer het opnieuw."
             },
-            "skipHint": "Optional — skip if you'd rather not say. Your answers only improve suggestions and can be changed later."
+            "skipHint": "Optioneel: sla dit over als je het liever niet zegt. Je antwoorden verbeteren alleen de suggesties en kunnen later worden gewijzigd."
         }
     },
     "dashboard": {

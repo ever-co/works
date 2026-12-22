@@ -447,7 +447,7 @@
             "noSettings": "Không yêu cầu cấu hình cho plugin này.",
             "getTokenPrompt": "Tạo một token trước, sau đó dán nó bên dưới và lưu để xác minh kết nối.",
             "loadingStatus": "Đang tải trạng thái kết nối...",
-            "setupGuide": "Setup guide"
+            "setupGuide": "Hướng dẫn thiết lập"
         },
         "plugins": {
             "byokDescription": "Kết nối khóa của riêng bạn để mở khóa cấu hình đầy đủ.",
@@ -637,114 +637,189 @@
                 }
             }
         },
+        "rosterStep": {
+            "title": "Tác nhân của bạn",
+            "subtitle": "Dựa trên những gì bạn đã chia sẻ, đây là đội ngũ để bạn bắt đầu. Đổi tên tùy ý, bỏ những gì bạn không cần và thêm những gì còn thiếu.",
+            "loading": "Đang xác định những tác nhân bạn cần…",
+            "loadFailed": "Không tải được danh sách đội ngũ ban đầu. Bạn có thể thiết lập tác nhân sau trong mục Tác nhân.",
+            "coordinatorChip": "điều phối viên",
+            "addLane": "Thêm mảng công việc",
+            "addLaneFull": "Chúng tôi thiết lập tối đa 8 tác nhân cùng lúc. Bạn có thể thêm nữa bất cứ lúc nào trong mục Tác nhân.",
+            "remove": "Gỡ",
+            "guardrailNotice": "Mọi tác nhân ở đây đều hỏi bạn trước khi gửi, chi tiêu hay xuất bản bất cứ thứ gì. Sau này bạn có thể nới lỏng điều đó cho từng tác nhân.",
+            "primary": "Tạo các tác nhân của tôi",
+            "nameRequired": "Hãy đặt tên cho tác nhân này",
+            "nameTooLong": "Tên có thể dài tối đa 60 ký tự",
+            "noRolesNotice": "Chúng tôi đã chọn sẵn một điểm khởi đầu. Bạn cứ thay đổi tùy ý.",
+            "readOnlyNotice": "Việc này cần do người có quyền thêm tác nhân thực hiện.",
+            "provisionFailed": "Không thể bắt đầu thiết lập các tác nhân của bạn. Hãy thử lại.",
+            "lanes": {
+                "coordination": "Điều phối",
+                "research": "Nghiên cứu",
+                "content": "Nội dung",
+                "outreach": "Tiếp cận",
+                "visibility": "Hiển thị trên tìm kiếm",
+                "social": "Mạng xã hội",
+                "marketWatch": "Theo dõi thị trường"
+            },
+            "blurbs": {
+                "coordination": "Nhận mọi việc bạn giao, xác định ai nên làm và hỏi bạn khi chưa rõ.",
+                "research": "Đào sâu các câu hỏi và viết lại những gì tìm được.",
+                "content": "Soạn nháp nội dung quảng bá và bài viết dài. Luôn là bản nháp, không bao giờ xuất bản.",
+                "outreach": "Viết tin nhắn đầu tiên và các tin nhắn tiếp nối để bạn gửi.",
+                "visibility": "Kiểm tra xem các trang của bạn dễ tìm thấy đến đâu và đề xuất cách khắc phục.",
+                "social": "Lên kế hoạch và soạn nháp bài đăng theo lịch mà bạn phê duyệt.",
+                "marketWatch": "Theo dõi lĩnh vực và báo lại những gì đã thay đổi."
+            }
+        },
+        "provisioning": {
+            "working": "Đang thiết lập các tác nhân của bạn…",
+            "readyTitle": "Các tác nhân của bạn đã sẵn sàng",
+            "progress": "{done}/{total}",
+            "hint": "Quá trình này mất khoảng một phút. Bạn cứ tiếp tục, chúng tôi sẽ hoàn tất trong nền.",
+            "meetThem": "Làm quen với các tác nhân",
+            "renamed": "Đã đặt tên là {finalName} vì bạn đã có {requestedName}",
+            "partialTitle": "Đã thiết lập {done}/{total} tác nhân",
+            "partialBody": "Gói của bạn còn chỗ cho {remaining} tác nhân nữa. Các tác nhân đã tạo đã sẵn sàng làm việc.",
+            "finishNow": "Hoàn tất thiết lập",
+            "failedTitle": "Không thiết lập được các tác nhân của bạn",
+            "failedBody": "Chưa có gì được tạo nên không có gì dang dở. Hãy thử lại, hoặc cứ tiếp tục và thiết lập sau trong mục Tác nhân.",
+            "retry": "Thử lại",
+            "stalledTitle": "Quá trình này lâu hơn bình thường",
+            "stalledBody": "Đến giờ chúng tôi đã thiết lập {done}/{total}. Không có gì bị mất, thử lại sẽ tiếp tục từ chỗ đang dừng.",
+            "keepWaiting": "Tiếp tục chờ",
+            "outcomes": {
+                "created": "Đã tạo",
+                "reused": "Dùng lại: bạn đã có tác nhân này rồi",
+                "skippedNoSeat": "Gói của bạn không đủ chỗ",
+                "pending": "Chưa thử",
+                "working": "Đang thiết lập…",
+                "binding": "Đang gắn kỹ năng…"
+            },
+            "failures": {
+                "nameUnavailable": "Không tìm được tên còn trống",
+                "noSeat": "Gói của bạn không đủ chỗ",
+                "permissionDenied": "Bạn không có quyền thêm tác nhân",
+                "timedOut": "Mất quá nhiều thời gian, hãy thử lại",
+                "unknown": "Đã xảy ra lỗi ở phía chúng tôi"
+            }
+        },
+        "introduction": {
+            "title": "Làm quen với các tác nhân của bạn",
+            "reportsTo": "báo cáo cho {name}",
+            "everyoneReportsTo": "Tất cả tác nhân bên dưới đều báo cáo cho {name}.",
+            "skills": "Kỹ năng: {list}",
+            "guardrailNotice": "Không tác nhân nào tự ý hành động. Tác nhân đề xuất, bạn phê duyệt.",
+            "gotIt": "Đã hiểu"
+        },
         "communicationStep": {
-            "title": "Communication",
-            "description": "Connect the chat workspaces your team lives in. Mention the Ever Works bot to chat, build, and follow your Works without leaving the conversation.",
+            "title": "Giao tiếp",
+            "description": "Kết nối các không gian làm việc trò chuyện mà nhóm bạn vẫn dùng. Nhắc đến bot Ever Works để trò chuyện, xây dựng và theo dõi các Work của bạn mà không cần rời cuộc trò chuyện.",
             "slack": {
                 "name": "Slack",
-                "description": "Install the Ever Works app for Slack: mention the bot to chat with the platform, ingest channel activity into Memory and Activities, and get replies in-thread.",
-                "action": "Connect Slack",
-                "close": "Close",
-                "enable": "Enable Slack",
-                "enabled": "Slack is connected",
-                "enabledToast": "Slack connected",
-                "enableFailed": "Could not enable Slack. Please try again.",
-                "advancedSettings": "Advanced settings"
+                "description": "Cài đặt ứng dụng Ever Works cho Slack: nhắc đến bot để trò chuyện với nền tảng, đưa hoạt động của kênh vào Bộ nhớ và Hoạt động, và nhận câu trả lời trong chuỗi trò chuyện.",
+                "action": "Kết nối Slack",
+                "close": "Đóng",
+                "enable": "Bật Slack",
+                "enabled": "Slack đã được kết nối",
+                "enabledToast": "Đã kết nối Slack",
+                "enableFailed": "Không bật được Slack. Vui lòng thử lại.",
+                "advancedSettings": "Cài đặt nâng cao"
             },
             "discord": {
                 "name": "Discord",
-                "description": "The Ever Works app for Discord is on the way.",
-                "comingSoon": "Coming soon"
+                "description": "Ứng dụng Ever Works cho Discord đang được chuẩn bị.",
+                "comingSoon": "Sắp ra mắt"
             },
-            "skipHint": "You can connect these anytime from Settings → Plugins."
+            "skipHint": "Bạn có thể kết nối các ứng dụng này bất cứ lúc nào trong Cài đặt → Plugin."
         },
         "profileStep": {
-            "title": "What do you do",
-            "description": "Tell us about your role and team so we can suggest better starting points — pick as many roles as apply. Nothing is hidden based on your answers.",
-            "rolesLabel": "Your roles",
-            "teamSizeLabel": "Team size",
+            "title": "Bạn làm công việc gì?",
+            "description": "Hãy cho chúng tôi biết về vai trò và nhóm của bạn để chúng tôi gợi ý điểm khởi đầu phù hợp hơn. Chọn tất cả vai trò đúng với bạn. Không có gì bị ẩn đi vì câu trả lời của bạn.",
+            "rolesLabel": "Vai trò của bạn",
+            "teamSizeLabel": "Quy mô nhóm",
             "roles": {
                 "founder-ceo": {
-                    "label": "Founder / CEO",
-                    "description": "I run the company and wear many hats"
+                    "label": "Nhà sáng lập / CEO",
+                    "description": "Tôi điều hành công ty và kiêm nhiều vai trò"
                 },
                 "engineering": {
-                    "label": "Engineering",
-                    "description": "I build and ship software"
+                    "label": "Kỹ thuật",
+                    "description": "Tôi xây dựng và phát hành phần mềm"
                 },
                 "product": {
-                    "label": "Product",
-                    "description": "I define what we build and why"
+                    "label": "Sản phẩm",
+                    "description": "Tôi xác định chúng tôi xây dựng gì và vì sao"
                 },
                 "marketing": {
-                    "label": "Marketing",
-                    "description": "I grow awareness, content, and campaigns"
+                    "label": "Tiếp thị",
+                    "description": "Tôi phát triển độ nhận biết, nội dung và chiến dịch"
                 },
                 "sales": {
-                    "label": "Sales",
-                    "description": "I find, pitch, and close customers"
+                    "label": "Bán hàng",
+                    "description": "Tôi tìm khách hàng, chào hàng và chốt giao dịch"
                 },
                 "consultant": {
-                    "label": "Consultant",
-                    "description": "I deliver projects and advice for clients"
+                    "label": "Tư vấn",
+                    "description": "Tôi thực hiện dự án và tư vấn cho khách hàng"
                 },
                 "research": {
-                    "label": "Research",
-                    "description": "I investigate, analyze, and synthesize"
+                    "label": "Nghiên cứu",
+                    "description": "Tôi tìm hiểu, phân tích và tổng hợp"
                 },
                 "operations": {
-                    "label": "Operations",
-                    "description": "I keep the business running smoothly"
+                    "label": "Vận hành",
+                    "description": "Tôi giữ cho hoạt động kinh doanh trôi chảy"
                 },
                 "support": {
-                    "label": "Support",
-                    "description": "I help customers succeed and resolve issues"
+                    "label": "Hỗ trợ khách hàng",
+                    "description": "Tôi giúp khách hàng thành công và giải quyết sự cố"
                 },
                 "finance": {
-                    "label": "Finance",
-                    "description": "I manage budgets, billing, and reporting"
+                    "label": "Tài chính",
+                    "description": "Tôi quản lý ngân sách, hóa đơn và báo cáo"
                 },
                 "hr": {
-                    "label": "HR",
-                    "description": "I hire, onboard, and support our people"
+                    "label": "Nhân sự",
+                    "description": "Tôi tuyển dụng, hướng dẫn người mới và hỗ trợ nhân viên"
                 },
                 "legal": {
-                    "label": "Legal",
-                    "description": "I handle contracts, compliance, and policy"
+                    "label": "Pháp lý",
+                    "description": "Tôi phụ trách hợp đồng, tuân thủ và chính sách"
                 },
                 "education": {
-                    "label": "Education",
-                    "description": "I teach, train, or create learning content"
+                    "label": "Giáo dục",
+                    "description": "Tôi giảng dạy, đào tạo hoặc tạo nội dung học tập"
                 },
                 "other": {
-                    "label": "Other",
-                    "description": "Something else — tell us more later"
+                    "label": "Khác",
+                    "description": "Công việc khác, hãy kể thêm cho chúng tôi sau"
                 }
             },
             "teamSizes": {
-                "solo": "Solo",
-                "small-2-10": "Small (2–10)",
-                "mid-11-50": "Mid (11–50)",
-                "large-51-200": "Large (51–200)",
-                "enterprise-200-plus": "Enterprise (200+)"
+                "solo": "Một mình",
+                "small-2-10": "Nhỏ (2–10 người)",
+                "mid-11-50": "Vừa (11–50 người)",
+                "large-51-200": "Lớn (51–200 người)",
+                "enterprise-200-plus": "Doanh nghiệp (200+ người)"
             },
             "suggestions": {
-                "title": "Suggested agents for you",
-                "description": "Based on your roles — create one now, customize it later from Agents.",
-                "create": "Create agent",
-                "creating": "Creating…",
-                "created": "Created",
-                "createdToast": "Agent created — find it under Agents.",
-                "createFailed": "Failed to create the agent. Try again.",
-                "skillsTitle": "Skills that pair with these",
-                "seedAll": "Set up my starter agents",
-                "seeding": "Setting up…",
-                "seedDone": "Set up {count} starter agents — find them under Agents.",
-                "seedAlreadyDone": "Your starter agents are already set up.",
-                "seedPartial": "Set up {created} agents; {failed} could not be created.",
-                "seedFailed": "Could not set up your starter agents. Try again."
+                "title": "Tác nhân gợi ý cho bạn",
+                "description": "Dựa trên vai trò của bạn. Tạo một tác nhân ngay bây giờ và tùy chỉnh sau trong mục Tác nhân.",
+                "create": "Tạo tác nhân",
+                "creating": "Đang tạo…",
+                "created": "Đã tạo",
+                "createdToast": "Đã tạo tác nhân. Bạn có thể tìm thấy trong mục Tác nhân.",
+                "createFailed": "Không tạo được tác nhân. Hãy thử lại.",
+                "skillsTitle": "Kỹ năng phù hợp với các tác nhân này",
+                "seedAll": "Thiết lập các tác nhân khởi đầu của tôi",
+                "seeding": "Đang thiết lập…",
+                "seedDone": "Đã thiết lập {count} tác nhân khởi đầu. Bạn có thể tìm thấy trong mục Tác nhân.",
+                "seedAlreadyDone": "Các tác nhân khởi đầu của bạn đã được thiết lập rồi.",
+                "seedPartial": "Đã thiết lập {created} tác nhân; không tạo được {failed} tác nhân.",
+                "seedFailed": "Không thiết lập được các tác nhân khởi đầu của bạn. Hãy thử lại."
             },
-            "skipHint": "Optional — skip if you'd rather not say. Your answers only improve suggestions and can be changed later."
+            "skipHint": "Không bắt buộc. Hãy bỏ qua nếu bạn không muốn trả lời. Câu trả lời của bạn chỉ giúp cải thiện gợi ý và có thể thay đổi sau."
         }
     },
     "dashboard": {

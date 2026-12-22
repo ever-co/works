@@ -447,7 +447,7 @@
             "noSettings": "इस प्लगइन के लिए कोई कॉन्फ़िगरेशन आवश्यक नहीं।",
             "getTokenPrompt": "पहले एक टोकन बनाएं, फिर इसे नीचे पेस्ट करें और कनेक्शन सत्यापित करने के लिए सहेजें।",
             "loadingStatus": "कनेक्शन स्थिति लोड हो रही है...",
-            "setupGuide": "Setup guide"
+            "setupGuide": "सेटअप गाइड"
         },
         "plugins": {
             "byokDescription": "पूर्ण कॉन्फ़िगरेशन अनलॉक करने के लिए अपना कुंजी कनेक्ट करें।",
@@ -637,114 +637,189 @@
                 }
             }
         },
+        "rosterStep": {
+            "title": "आपके एजेंट",
+            "subtitle": "आपने जो बताया उसके आधार पर, शुरुआत के लिए यह रही एक टीम। कोई भी नाम बदलें, जो नहीं चाहिए उसे हटाएँ, जो कम लगे उसे जोड़ें।",
+            "loading": "देख रहे हैं कि आपको किन एजेंटों की ज़रूरत है…",
+            "loadFailed": "हम शुरुआती टीम लोड नहीं कर सके। आप बाद में एजेंट पेज से अपने एजेंट सेट अप कर सकते हैं।",
+            "coordinatorChip": "समन्वयक",
+            "addLane": "कार्यक्षेत्र जोड़ें",
+            "addLaneFull": "हम एक बार में ज़्यादा से ज़्यादा 8 एजेंट सेट अप करते हैं। आप एजेंट पेज से कभी भी और जोड़ सकते हैं।",
+            "remove": "हटाएँ",
+            "guardrailNotice": "इनमें से हर एजेंट कुछ भी भेजने, खर्च करने या प्रकाशित करने से पहले आपसे पूछता है। आप बाद में हर एजेंट के लिए अलग से इसमें ढील दे सकते हैं।",
+            "primary": "मेरे एजेंट बनाएँ",
+            "nameRequired": "इसे एक नाम दें",
+            "nameTooLong": "नाम ज़्यादा से ज़्यादा 60 वर्णों का हो सकता है",
+            "noRolesNotice": "हमने एक शुरुआत चुन दी है। आप जो चाहें बदलें।",
+            "readOnlyNotice": "यह काम किसी ऐसे व्यक्ति को करना होगा जिसके पास एजेंट जोड़ने की अनुमति है।",
+            "provisionFailed": "हम आपके एजेंट सेट अप करना शुरू नहीं कर सके। पुनः प्रयास करें।",
+            "lanes": {
+                "coordination": "समन्वय",
+                "research": "रिसर्च",
+                "content": "कॉन्टेंट",
+                "outreach": "आउटरीच",
+                "visibility": "सर्च में दृश्यता",
+                "social": "सोशल मीडिया",
+                "marketWatch": "बाज़ार पर नज़र"
+            },
+            "blurbs": {
+                "coordination": "आप जो भी सौंपें उसे लेता है, तय करता है कि उसे कौन करे, और बात साफ़ न हो तो आपसे पूछता है।",
+                "research": "सवालों की गहराई में जाता है और जो मिला उसे लिखकर देता है।",
+                "content": "मार्केटिंग टेक्स्ट और लंबे लेखों के ड्राफ्ट तैयार करता है। हमेशा ड्राफ्ट, कभी प्रकाशित नहीं।",
+                "outreach": "पहला संदेश और फ़ॉलो-अप लिखता है, जिन्हें भेजते आप हैं।",
+                "visibility": "जाँचता है कि आपके पेज कितनी आसानी से मिलते हैं और सुधार सुझाता है।",
+                "social": "आपके स्वीकृत कैलेंडर के अनुसार पोस्ट की योजना बनाता है और उनके ड्राफ्ट लिखता है।",
+                "marketWatch": "आपके क्षेत्र पर नज़र रखता है और बताता है कि क्या बदला।"
+            }
+        },
+        "provisioning": {
+            "working": "आपके एजेंट सेट अप हो रहे हैं…",
+            "readyTitle": "आपके एजेंट तैयार हैं",
+            "progress": "{total} में से {done}",
+            "hint": "इसमें लगभग एक मिनट लगता है। आप आगे बढ़ सकते हैं, हम इसे बैकग्राउंड में पूरा कर देंगे।",
+            "meetThem": "अपने एजेंटों से मिलें",
+            "renamed": "{finalName} नाम दिया गया: आपके पास {requestedName} पहले से था",
+            "partialTitle": "{total} में से {done} एजेंट सेट अप हो गए",
+            "partialBody": "आपके प्लान में {remaining} और एजेंटों के लिए जगह है। जो एजेंट हमने बनाए हैं, वे काम के लिए तैयार हैं।",
+            "finishNow": "सेटअप पूरा करें",
+            "failedTitle": "हम आपके एजेंट सेट अप नहीं कर सके",
+            "failedBody": "कुछ भी नहीं बनाया गया, इसलिए कुछ अधूरा भी नहीं है। पुनः प्रयास करें, या आगे बढ़ें और बाद में एजेंट पेज से उन्हें सेट अप करें।",
+            "retry": "पुनः प्रयास करें",
+            "stalledTitle": "इसमें सामान्य से ज़्यादा समय लग रहा है",
+            "stalledBody": "अब तक हमने {total} में से {done} सेट अप कर दिए हैं। कुछ भी खोया नहीं है: दोबारा प्रयास करने पर काम वहीं से आगे बढ़ेगा जहाँ रुका था।",
+            "keepWaiting": "प्रतीक्षा जारी रखें",
+            "outcomes": {
+                "created": "बनाया गया",
+                "reused": "दोबारा इस्तेमाल किया गया: यह आपके पास पहले से था",
+                "skippedNoSeat": "आपके प्लान में पर्याप्त सीटें नहीं हैं",
+                "pending": "प्रयास नहीं किया गया",
+                "working": "सेट अप हो रहा है…",
+                "binding": "कौशल जोड़े जा रहे हैं…"
+            },
+            "failures": {
+                "nameUnavailable": "कोई खाली नाम नहीं मिला",
+                "noSeat": "आपके प्लान में पर्याप्त सीटें नहीं हैं",
+                "permissionDenied": "आपके पास एजेंट जोड़ने की अनुमति नहीं है",
+                "timedOut": "बहुत ज़्यादा समय लगा, पुनः प्रयास करें",
+                "unknown": "हमारी ओर से कुछ गड़बड़ हो गई"
+            }
+        },
+        "introduction": {
+            "title": "अपने एजेंटों से मिलें",
+            "reportsTo": "{name} को रिपोर्ट करता है",
+            "everyoneReportsTo": "नीचे दिए गए सभी एजेंट {name} को रिपोर्ट करते हैं।",
+            "skills": "कौशल: {list}",
+            "guardrailNotice": "इनमें से कोई भी अपने आप कार्रवाई नहीं करता। प्रस्ताव वे देते हैं, स्वीकृति आप देते हैं।",
+            "gotIt": "ठीक है"
+        },
         "communicationStep": {
-            "title": "Communication",
-            "description": "Connect the chat workspaces your team lives in. Mention the Ever Works bot to chat, build, and follow your Works without leaving the conversation.",
+            "title": "संचार",
+            "description": "वे चैट वर्कस्पेस कनेक्ट करें जिनमें आपकी टीम दिनभर रहती है। बातचीत छोड़े बिना चैट करने, बनाने और अपने Works पर नज़र रखने के लिए Ever Works बॉट को मेंशन करें।",
             "slack": {
                 "name": "Slack",
-                "description": "Install the Ever Works app for Slack: mention the bot to chat with the platform, ingest channel activity into Memory and Activities, and get replies in-thread.",
-                "action": "Connect Slack",
-                "close": "Close",
-                "enable": "Enable Slack",
-                "enabled": "Slack is connected",
-                "enabledToast": "Slack connected",
-                "enableFailed": "Could not enable Slack. Please try again.",
-                "advancedSettings": "Advanced settings"
+                "description": "Slack के लिए Ever Works ऐप इंस्टॉल करें: प्लेटफ़ॉर्म से चैट करने के लिए बॉट को मेंशन करें, चैनल की हलचल को Memory और गतिविधि में लाएँ, और थ्रेड में ही जवाब पाएँ।",
+                "action": "Slack कनेक्ट करें",
+                "close": "बंद करें",
+                "enable": "Slack सक्षम करें",
+                "enabled": "Slack कनेक्टेड है",
+                "enabledToast": "Slack कनेक्ट हो गया",
+                "enableFailed": "Slack को सक्षम नहीं किया जा सका। कृपया पुनः प्रयास करें।",
+                "advancedSettings": "उन्नत सेटिंग्स"
             },
             "discord": {
                 "name": "Discord",
-                "description": "The Ever Works app for Discord is on the way.",
-                "comingSoon": "Coming soon"
+                "description": "Discord के लिए Ever Works ऐप आने वाला है।",
+                "comingSoon": "जल्द आ रहा है"
             },
-            "skipHint": "You can connect these anytime from Settings → Plugins."
+            "skipHint": "आप इन्हें कभी भी सेटिंग्स → प्लगइन से कनेक्ट कर सकते हैं।"
         },
         "profileStep": {
-            "title": "What do you do",
-            "description": "Tell us about your role and team so we can suggest better starting points — pick as many roles as apply. Nothing is hidden based on your answers.",
-            "rolesLabel": "Your roles",
-            "teamSizeLabel": "Team size",
+            "title": "आपका काम क्या है?",
+            "description": "हमें अपनी भूमिका और टीम के बारे में बताएँ ताकि हम शुरुआत के लिए बेहतर सुझाव दे सकें। जितनी भूमिकाएँ आप पर लागू हों, सभी चुनें। आपके जवाबों के आधार पर कुछ भी छिपाया नहीं जाता।",
+            "rolesLabel": "आपकी भूमिकाएँ",
+            "teamSizeLabel": "टीम का आकार",
             "roles": {
                 "founder-ceo": {
-                    "label": "Founder / CEO",
-                    "description": "I run the company and wear many hats"
+                    "label": "संस्थापक / CEO",
+                    "description": "कंपनी चलाना और साथ में कई भूमिकाएँ निभाना मेरा काम है"
                 },
                 "engineering": {
-                    "label": "Engineering",
-                    "description": "I build and ship software"
+                    "label": "इंजीनियरिंग",
+                    "description": "सॉफ़्टवेयर बनाना और रिलीज़ करना मेरा काम है"
                 },
                 "product": {
-                    "label": "Product",
-                    "description": "I define what we build and why"
+                    "label": "प्रोडक्ट",
+                    "description": "हम क्या बनाएँ और क्यों, यह तय करना मेरा काम है"
                 },
                 "marketing": {
-                    "label": "Marketing",
-                    "description": "I grow awareness, content, and campaigns"
+                    "label": "मार्केटिंग",
+                    "description": "जागरूकता, कॉन्टेंट और कैंपेन को बढ़ाना मेरा काम है"
                 },
                 "sales": {
-                    "label": "Sales",
-                    "description": "I find, pitch, and close customers"
+                    "label": "सेल्स",
+                    "description": "ग्राहक ढूँढना, उन्हें पिच करना और सौदे पक्के करना मेरा काम है"
                 },
                 "consultant": {
-                    "label": "Consultant",
-                    "description": "I deliver projects and advice for clients"
+                    "label": "सलाहकार",
+                    "description": "क्लाइंट के लिए प्रोजेक्ट पूरे करना और सलाह देना मेरा काम है"
                 },
                 "research": {
-                    "label": "Research",
-                    "description": "I investigate, analyze, and synthesize"
+                    "label": "रिसर्च",
+                    "description": "पड़ताल करना, विश्लेषण करना और निचोड़ निकालना मेरा काम है"
                 },
                 "operations": {
-                    "label": "Operations",
-                    "description": "I keep the business running smoothly"
+                    "label": "ऑपरेशंस",
+                    "description": "कारोबार को सुचारु रूप से चलाते रखना मेरा काम है"
                 },
                 "support": {
-                    "label": "Support",
-                    "description": "I help customers succeed and resolve issues"
+                    "label": "सपोर्ट",
+                    "description": "ग्राहकों को सफल होने में मदद करना और समस्याएँ सुलझाना मेरा काम है"
                 },
                 "finance": {
-                    "label": "Finance",
-                    "description": "I manage budgets, billing, and reporting"
+                    "label": "फ़ाइनेंस",
+                    "description": "बजट, बिलिंग और रिपोर्टिंग सँभालना मेरा काम है"
                 },
                 "hr": {
-                    "label": "HR",
-                    "description": "I hire, onboard, and support our people"
+                    "label": "मानव संसाधन",
+                    "description": "हमारे लोगों की भर्ती, ऑनबोर्डिंग और मदद करना मेरा काम है"
                 },
                 "legal": {
-                    "label": "Legal",
-                    "description": "I handle contracts, compliance, and policy"
+                    "label": "कानूनी",
+                    "description": "अनुबंध, अनुपालन और नीतियाँ सँभालना मेरा काम है"
                 },
                 "education": {
-                    "label": "Education",
-                    "description": "I teach, train, or create learning content"
+                    "label": "शिक्षा",
+                    "description": "पढ़ाना, प्रशिक्षण देना या सीखने की सामग्री बनाना मेरा काम है"
                 },
                 "other": {
-                    "label": "Other",
-                    "description": "Something else — tell us more later"
+                    "label": "अन्य",
+                    "description": "कुछ और: बाद में हमें विस्तार से बताएँ"
                 }
             },
             "teamSizes": {
-                "solo": "Solo",
-                "small-2-10": "Small (2–10)",
-                "mid-11-50": "Mid (11–50)",
-                "large-51-200": "Large (51–200)",
-                "enterprise-200-plus": "Enterprise (200+)"
+                "solo": "सिर्फ़ मैं",
+                "small-2-10": "छोटी (2–10)",
+                "mid-11-50": "मध्यम (11–50)",
+                "large-51-200": "बड़ी (51–200)",
+                "enterprise-200-plus": "एंटरप्राइज़ (200+)"
             },
             "suggestions": {
-                "title": "Suggested agents for you",
-                "description": "Based on your roles — create one now, customize it later from Agents.",
-                "create": "Create agent",
-                "creating": "Creating…",
-                "created": "Created",
-                "createdToast": "Agent created — find it under Agents.",
-                "createFailed": "Failed to create the agent. Try again.",
-                "skillsTitle": "Skills that pair with these",
-                "seedAll": "Set up my starter agents",
-                "seeding": "Setting up…",
-                "seedDone": "Set up {count} starter agents — find them under Agents.",
-                "seedAlreadyDone": "Your starter agents are already set up.",
-                "seedPartial": "Set up {created} agents; {failed} could not be created.",
-                "seedFailed": "Could not set up your starter agents. Try again."
+                "title": "आपके लिए सुझाए गए एजेंट",
+                "description": "आपकी भूमिकाओं के आधार पर: अभी एक एजेंट बनाएँ, बाद में एजेंट पेज से उसे अपने हिसाब से बदलें।",
+                "create": "एजेंट बनाएँ",
+                "creating": "बनाया जा रहा है…",
+                "created": "बन गया",
+                "createdToast": "एजेंट बन गया। यह आपको एजेंट पेज पर मिलेगा।",
+                "createFailed": "एजेंट नहीं बनाया जा सका। पुनः प्रयास करें।",
+                "skillsTitle": "इन एजेंटों के साथ काम आने वाले कौशल",
+                "seedAll": "मेरे शुरुआती एजेंट सेट अप करें",
+                "seeding": "सेट अप हो रहा है…",
+                "seedDone": "{count} शुरुआती एजेंट सेट अप हो गए। ये आपको एजेंट पेज पर मिलेंगे।",
+                "seedAlreadyDone": "आपके शुरुआती एजेंट पहले से सेट अप हैं।",
+                "seedPartial": "{created} एजेंट सेट अप हो गए; {failed} नहीं बनाए जा सके।",
+                "seedFailed": "आपके शुरुआती एजेंट सेट अप नहीं हो सके। पुनः प्रयास करें।"
             },
-            "skipHint": "Optional — skip if you'd rather not say. Your answers only improve suggestions and can be changed later."
+            "skipHint": "वैकल्पिक: अगर आप न बताना चाहें तो इसे छोड़ दें। आपके जवाब केवल सुझावों को बेहतर बनाते हैं और बाद में बदले जा सकते हैं।"
         }
     },
     "dashboard": {

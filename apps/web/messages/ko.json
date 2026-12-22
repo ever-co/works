@@ -447,7 +447,7 @@
             "noSettings": "이 플러그인에 대한 구성 불필요.",
             "getTokenPrompt": "먼저 토큰을 생성한 후 아래에 붙여넣고 저장하여 연결을 확인하세요.",
             "loadingStatus": "연결 상태 로딩 중...",
-            "setupGuide": "Setup guide"
+            "setupGuide": "설정 가이드"
         },
         "plugins": {
             "byokDescription": "자신의 키를 연결하여 전체 구성을 해제하세요.",
@@ -637,114 +637,189 @@
                 }
             }
         },
+        "rosterStep": {
+            "title": "내 에이전트",
+            "subtitle": "알려 주신 내용을 바탕으로 처음 시작할 팀을 구성했습니다. 이름을 바꾸고, 필요 없는 것은 빼고, 부족한 것은 추가하세요.",
+            "loading": "필요한 에이전트를 찾고 있습니다…",
+            "loadFailed": "시작 팀 구성을 불러오지 못했습니다. 나중에 에이전트 메뉴에서 에이전트를 설정할 수 있습니다.",
+            "coordinatorChip": "코디네이터",
+            "addLane": "담당 분야 추가",
+            "addLaneFull": "한 번에 설정할 수 있는 에이전트는 최대 8개입니다. 에이전트 메뉴에서 언제든지 더 추가할 수 있습니다.",
+            "remove": "제거",
+            "guardrailNotice": "이 에이전트들은 모두 무언가를 보내거나, 지출하거나, 게시하기 전에 먼저 물어봅니다. 이 제한은 나중에 에이전트별로 완화할 수 있습니다.",
+            "primary": "내 에이전트 생성",
+            "nameRequired": "이 에이전트의 이름을 지정하세요",
+            "nameTooLong": "이름은 최대 60자까지 입력할 수 있습니다",
+            "noRolesNotice": "시작할 구성을 저희가 골라 두었습니다. 원하는 대로 바꾸세요.",
+            "readOnlyNotice": "에이전트 추가 권한이 있는 사람이 해야 하는 작업입니다.",
+            "provisionFailed": "에이전트 설정을 시작하지 못했습니다. 다시 시도하세요.",
+            "lanes": {
+                "coordination": "조율",
+                "research": "리서치",
+                "content": "콘텐츠",
+                "outreach": "아웃리치",
+                "visibility": "검색 노출",
+                "social": "소셜 미디어",
+                "marketWatch": "시장 동향"
+            },
+            "blurbs": {
+                "coordination": "맡긴 일은 무엇이든 받아 누가 해야 할지 판단하고, 분명하지 않으면 물어봅니다.",
+                "research": "질문을 깊이 파고들어 알아낸 내용을 정리합니다.",
+                "content": "카피와 긴 글의 초안을 작성합니다. 항상 초안이며, 게시하지는 않습니다.",
+                "outreach": "첫 메시지와 후속 메시지를 작성해 직접 보낼 수 있게 해 줍니다.",
+                "visibility": "페이지가 얼마나 잘 검색되는지 확인하고 개선안을 제안합니다.",
+                "social": "승인한 캘린더에 맞춰 게시물을 계획하고 초안을 작성합니다.",
+                "marketWatch": "업계를 지켜보며 달라진 점을 알려 줍니다."
+            }
+        },
+        "provisioning": {
+            "working": "에이전트를 설정하는 중…",
+            "readyTitle": "에이전트가 준비되었습니다",
+            "progress": "{total}개 중 {done}개",
+            "hint": "1분 정도 걸립니다. 계속 진행하셔도 됩니다. 나머지는 백그라운드에서 마무리합니다.",
+            "meetThem": "에이전트 만나 보기",
+            "renamed": "{finalName}(으)로 이름을 지정했습니다. {requestedName}은(는) 이미 있습니다",
+            "partialTitle": "에이전트 {total}개 중 {done}개를 설정했습니다",
+            "partialBody": "현재 요금제로 에이전트를 {remaining}개 더 추가할 수 있습니다. 만들어진 에이전트는 바로 일할 준비가 되어 있습니다.",
+            "finishNow": "설정 완료하기",
+            "failedTitle": "에이전트를 설정하지 못했습니다",
+            "failedBody": "아무것도 생성되지 않았으므로 만들다 만 것도 없습니다. 다시 시도하거나, 계속 진행하고 나중에 에이전트 메뉴에서 설정하세요.",
+            "retry": "다시 시도",
+            "stalledTitle": "평소보다 오래 걸리고 있습니다",
+            "stalledBody": "지금까지 {total}개 중 {done}개를 설정했습니다. 사라진 것은 없습니다. 다시 시도하면 멈춘 지점부터 이어서 진행합니다.",
+            "keepWaiting": "계속 기다리기",
+            "outcomes": {
+                "created": "생성됨",
+                "reused": "재사용됨: 이미 있던 에이전트입니다",
+                "skippedNoSeat": "요금제의 좌석이 부족합니다",
+                "pending": "시도하지 않음",
+                "working": "설정 중…",
+                "binding": "기술 연결 중…"
+            },
+            "failures": {
+                "nameUnavailable": "사용할 수 있는 이름을 찾지 못했습니다",
+                "noSeat": "요금제의 좌석이 부족합니다",
+                "permissionDenied": "에이전트를 추가할 권한이 없습니다",
+                "timedOut": "시간이 너무 오래 걸렸습니다. 다시 시도하세요",
+                "unknown": "저희 쪽에서 문제가 발생했습니다"
+            }
+        },
+        "introduction": {
+            "title": "에이전트를 소개합니다",
+            "reportsTo": "보고 대상: {name}",
+            "everyoneReportsTo": "아래의 모든 에이전트는 {name}에게 보고합니다.",
+            "skills": "기술: {list}",
+            "guardrailNotice": "스스로 행동하는 에이전트는 없습니다. 에이전트가 제안하면 사용자가 승인합니다.",
+            "gotIt": "확인"
+        },
         "communicationStep": {
-            "title": "Communication",
-            "description": "Connect the chat workspaces your team lives in. Mention the Ever Works bot to chat, build, and follow your Works without leaving the conversation.",
+            "title": "커뮤니케이션",
+            "description": "팀이 늘 사용하는 채팅 워크스페이스를 연결하세요. Ever Works 봇을 멘션하면 대화를 벗어나지 않고 채팅하고, 만들고, Works의 진행 상황을 확인할 수 있습니다.",
             "slack": {
                 "name": "Slack",
-                "description": "Install the Ever Works app for Slack: mention the bot to chat with the platform, ingest channel activity into Memory and Activities, and get replies in-thread.",
-                "action": "Connect Slack",
-                "close": "Close",
-                "enable": "Enable Slack",
-                "enabled": "Slack is connected",
-                "enabledToast": "Slack connected",
-                "enableFailed": "Could not enable Slack. Please try again.",
-                "advancedSettings": "Advanced settings"
+                "description": "Slack용 Ever Works 앱을 설치하세요. 봇을 멘션해 플랫폼과 채팅하고, 채널 활동을 메모리와 활동으로 가져오고, 스레드에서 답변을 받을 수 있습니다.",
+                "action": "Slack 연결",
+                "close": "닫기",
+                "enable": "Slack 활성화",
+                "enabled": "Slack이 연결되어 있습니다",
+                "enabledToast": "Slack을 연결했습니다",
+                "enableFailed": "Slack을 활성화하지 못했습니다. 다시 시도하세요.",
+                "advancedSettings": "고급 설정"
             },
             "discord": {
                 "name": "Discord",
-                "description": "The Ever Works app for Discord is on the way.",
-                "comingSoon": "Coming soon"
+                "description": "Discord용 Ever Works 앱을 준비하고 있습니다.",
+                "comingSoon": "출시 예정"
             },
-            "skipHint": "You can connect these anytime from Settings → Plugins."
+            "skipHint": "설정 → 플러그인에서 언제든지 연결할 수 있습니다."
         },
         "profileStep": {
-            "title": "What do you do",
-            "description": "Tell us about your role and team so we can suggest better starting points — pick as many roles as apply. Nothing is hidden based on your answers.",
-            "rolesLabel": "Your roles",
-            "teamSizeLabel": "Team size",
+            "title": "어떤 일을 하시나요?",
+            "description": "역할과 팀을 알려 주시면 더 알맞은 시작점을 제안해 드립니다. 해당하는 역할을 모두 선택하세요. 답변에 따라 숨겨지는 것은 없습니다.",
+            "rolesLabel": "내 역할",
+            "teamSizeLabel": "팀 규모",
             "roles": {
                 "founder-ceo": {
-                    "label": "Founder / CEO",
-                    "description": "I run the company and wear many hats"
+                    "label": "창업자 / CEO",
+                    "description": "회사를 운영하며 여러 역할을 맡고 있습니다"
                 },
                 "engineering": {
-                    "label": "Engineering",
-                    "description": "I build and ship software"
+                    "label": "엔지니어링",
+                    "description": "소프트웨어를 개발하고 출시합니다"
                 },
                 "product": {
-                    "label": "Product",
-                    "description": "I define what we build and why"
+                    "label": "제품",
+                    "description": "무엇을 왜 만들지 정합니다"
                 },
                 "marketing": {
-                    "label": "Marketing",
-                    "description": "I grow awareness, content, and campaigns"
+                    "label": "마케팅",
+                    "description": "인지도, 콘텐츠, 캠페인을 키웁니다"
                 },
                 "sales": {
-                    "label": "Sales",
-                    "description": "I find, pitch, and close customers"
+                    "label": "영업",
+                    "description": "고객을 발굴하고, 제안하고, 계약을 성사시킵니다"
                 },
                 "consultant": {
-                    "label": "Consultant",
-                    "description": "I deliver projects and advice for clients"
+                    "label": "컨설턴트",
+                    "description": "고객에게 프로젝트와 자문을 제공합니다"
                 },
                 "research": {
-                    "label": "Research",
-                    "description": "I investigate, analyze, and synthesize"
+                    "label": "리서치",
+                    "description": "조사하고, 분석하고, 종합합니다"
                 },
                 "operations": {
-                    "label": "Operations",
-                    "description": "I keep the business running smoothly"
+                    "label": "운영",
+                    "description": "비즈니스가 원활하게 돌아가도록 합니다"
                 },
                 "support": {
-                    "label": "Support",
-                    "description": "I help customers succeed and resolve issues"
+                    "label": "고객 지원",
+                    "description": "고객의 성공을 돕고 문제를 해결합니다"
                 },
                 "finance": {
-                    "label": "Finance",
-                    "description": "I manage budgets, billing, and reporting"
+                    "label": "재무",
+                    "description": "예산, 청구, 보고를 관리합니다"
                 },
                 "hr": {
-                    "label": "HR",
-                    "description": "I hire, onboard, and support our people"
+                    "label": "인사",
+                    "description": "직원을 채용하고, 온보딩하고, 지원합니다"
                 },
                 "legal": {
-                    "label": "Legal",
-                    "description": "I handle contracts, compliance, and policy"
+                    "label": "법무",
+                    "description": "계약, 규정 준수, 정책을 담당합니다"
                 },
                 "education": {
-                    "label": "Education",
-                    "description": "I teach, train, or create learning content"
+                    "label": "교육",
+                    "description": "수업이나 교육을 하거나 학습 콘텐츠를 만듭니다"
                 },
                 "other": {
-                    "label": "Other",
-                    "description": "Something else — tell us more later"
+                    "label": "기타",
+                    "description": "그 밖의 일입니다. 자세한 내용은 나중에 알려 주세요"
                 }
             },
             "teamSizes": {
-                "solo": "Solo",
-                "small-2-10": "Small (2–10)",
-                "mid-11-50": "Mid (11–50)",
-                "large-51-200": "Large (51–200)",
-                "enterprise-200-plus": "Enterprise (200+)"
+                "solo": "1인",
+                "small-2-10": "소규모(2–10명)",
+                "mid-11-50": "중규모(11–50명)",
+                "large-51-200": "대규모(51–200명)",
+                "enterprise-200-plus": "엔터프라이즈(200명 이상)"
             },
             "suggestions": {
-                "title": "Suggested agents for you",
-                "description": "Based on your roles — create one now, customize it later from Agents.",
-                "create": "Create agent",
-                "creating": "Creating…",
-                "created": "Created",
-                "createdToast": "Agent created — find it under Agents.",
-                "createFailed": "Failed to create the agent. Try again.",
-                "skillsTitle": "Skills that pair with these",
-                "seedAll": "Set up my starter agents",
-                "seeding": "Setting up…",
-                "seedDone": "Set up {count} starter agents — find them under Agents.",
-                "seedAlreadyDone": "Your starter agents are already set up.",
-                "seedPartial": "Set up {created} agents; {failed} could not be created.",
-                "seedFailed": "Could not set up your starter agents. Try again."
+                "title": "추천 에이전트",
+                "description": "선택한 역할을 바탕으로 추천합니다. 지금 하나 만들고 나중에 에이전트 메뉴에서 맞춤 설정하세요.",
+                "create": "에이전트 생성",
+                "creating": "생성 중…",
+                "created": "생성됨",
+                "createdToast": "에이전트를 생성했습니다. 에이전트 메뉴에서 확인할 수 있습니다.",
+                "createFailed": "에이전트를 생성하지 못했습니다. 다시 시도하세요.",
+                "skillsTitle": "함께 쓰기 좋은 기술",
+                "seedAll": "내 스타터 에이전트 설정",
+                "seeding": "설정 중…",
+                "seedDone": "스타터 에이전트 {count}개를 설정했습니다. 에이전트 메뉴에서 확인할 수 있습니다.",
+                "seedAlreadyDone": "스타터 에이전트가 이미 설정되어 있습니다.",
+                "seedPartial": "에이전트 {created}개를 설정했습니다. {failed}개는 생성하지 못했습니다.",
+                "seedFailed": "스타터 에이전트를 설정하지 못했습니다. 다시 시도하세요."
             },
-            "skipHint": "Optional — skip if you'd rather not say. Your answers only improve suggestions and can be changed later."
+            "skipHint": "선택 사항입니다. 답하고 싶지 않으면 건너뛰세요. 답변은 제안을 개선하는 데만 쓰이며 나중에 변경할 수 있습니다."
         }
     },
     "dashboard": {

@@ -447,7 +447,7 @@
             "noSettings": "此插件无需配置。",
             "getTokenPrompt": "首先创建令牌，然后粘贴到下方并保存以验证连接。",
             "loadingStatus": "正在加载连接状态...",
-            "setupGuide": "Setup guide"
+            "setupGuide": "设置指南"
         },
         "plugins": {
             "byokDescription": "连接您自己的密钥以解锁完整配置。",
@@ -637,114 +637,189 @@
                 }
             }
         },
+        "rosterStep": {
+            "title": "您的代理",
+            "subtitle": "根据您提供的信息，我们准备了一支可以直接上手的团队。名称可以随意修改，不需要的可以去掉，缺少的可以补上。",
+            "loading": "正在确定您需要哪些代理…",
+            "loadFailed": "无法加载初始团队名单。您可以稍后在“代理”中设置代理。",
+            "coordinatorChip": "协调者",
+            "addLane": "添加工作领域",
+            "addLaneFull": "一次最多设置 8 个代理。您可以随时在“代理”中添加更多。",
+            "remove": "移除",
+            "guardrailNotice": "其中每个代理在发送、支出或发布任何内容之前，都会先征求您的同意。以后您可以逐个代理放宽这一限制。",
+            "primary": "创建我的代理",
+            "nameRequired": "请为这个代理命名",
+            "nameTooLong": "名称最多 60 个字符",
+            "noRolesNotice": "我们为您选了一个起点，您可以随意更改。",
+            "readOnlyNotice": "此操作需要由有权添加代理的人来完成。",
+            "provisionFailed": "无法开始设置您的代理。请重试。",
+            "lanes": {
+                "coordination": "协调",
+                "research": "研究",
+                "content": "内容",
+                "outreach": "外联",
+                "visibility": "搜索可见度",
+                "social": "社交媒体",
+                "marketWatch": "市场观察"
+            },
+            "blurbs": {
+                "coordination": "接下您交办的任何事情，判断该由谁来做，不明确时会询问您。",
+                "research": "深入研究问题，并把发现整理成文。",
+                "content": "撰写文案和长文的草稿。始终只是草稿，从不发布。",
+                "outreach": "撰写首条消息和后续跟进消息，由您来发送。",
+                "visibility": "检查您的页面是否容易被找到，并提出改进建议。",
+                "social": "按照您批准的日历规划并起草帖子。",
+                "marketWatch": "关注行业动态，并指出发生的变化。"
+            }
+        },
+        "provisioning": {
+            "working": "正在设置您的代理…",
+            "readyTitle": "您的代理已准备就绪",
+            "progress": "{done} / {total}",
+            "hint": "大约需要一分钟。您可以继续操作，我们会在后台完成设置。",
+            "meetThem": "认识您的代理",
+            "renamed": "已命名为 {finalName}，因为您已有 {requestedName}",
+            "partialTitle": "已设置 {done} 个代理，共 {total} 个",
+            "partialBody": "您的套餐还可容纳 {remaining} 个代理。已创建的代理可以开始工作了。",
+            "finishNow": "完成设置",
+            "failedTitle": "无法设置您的代理",
+            "failedBody": "没有创建任何内容，因此也没有留下半成品。请重试，或者先继续，稍后在“代理”中设置。",
+            "retry": "重试",
+            "stalledTitle": "所需时间比平时长",
+            "stalledBody": "到目前为止已设置 {done} 个，共 {total} 个。没有丢失任何内容，重试会从中断处继续。",
+            "keepWaiting": "继续等待",
+            "outcomes": {
+                "created": "已创建",
+                "reused": "已复用：您原本就有这个代理",
+                "skippedNoSeat": "您的套餐席位不足",
+                "pending": "未尝试",
+                "working": "正在设置…",
+                "binding": "正在附加技能…"
+            },
+            "failures": {
+                "nameUnavailable": "找不到可用的名称",
+                "noSeat": "您的套餐席位不足",
+                "permissionDenied": "您没有添加代理的权限",
+                "timedOut": "耗时过长，请重试",
+                "unknown": "我们这边出了问题"
+            }
+        },
+        "introduction": {
+            "title": "认识您的代理",
+            "reportsTo": "向 {name} 汇报",
+            "everyoneReportsTo": "以下所有代理都向 {name} 汇报。",
+            "skills": "技能：{list}",
+            "guardrailNotice": "没有任何代理会自行采取行动。它们提出建议，由您批准。",
+            "gotIt": "知道了"
+        },
         "communicationStep": {
-            "title": "Communication",
-            "description": "Connect the chat workspaces your team lives in. Mention the Ever Works bot to chat, build, and follow your Works without leaving the conversation.",
+            "title": "沟通",
+            "description": "连接您团队日常使用的聊天工作区。@提及 Ever Works 机器人，无需离开对话即可聊天、构建并关注您的 Works。",
             "slack": {
                 "name": "Slack",
-                "description": "Install the Ever Works app for Slack: mention the bot to chat with the platform, ingest channel activity into Memory and Activities, and get replies in-thread.",
-                "action": "Connect Slack",
-                "close": "Close",
-                "enable": "Enable Slack",
-                "enabled": "Slack is connected",
-                "enabledToast": "Slack connected",
-                "enableFailed": "Could not enable Slack. Please try again.",
-                "advancedSettings": "Advanced settings"
+                "description": "安装适用于 Slack 的 Ever Works 应用：@提及机器人即可与平台聊天，将频道动态导入记忆和活动，并在消息列中收到回复。",
+                "action": "连接 Slack",
+                "close": "关闭",
+                "enable": "启用 Slack",
+                "enabled": "Slack 已连接",
+                "enabledToast": "已连接 Slack",
+                "enableFailed": "无法启用 Slack。请重试。",
+                "advancedSettings": "高级设置"
             },
             "discord": {
                 "name": "Discord",
-                "description": "The Ever Works app for Discord is on the way.",
-                "comingSoon": "Coming soon"
+                "description": "适用于 Discord 的 Ever Works 应用正在准备中。",
+                "comingSoon": "即将推出"
             },
-            "skipHint": "You can connect these anytime from Settings → Plugins."
+            "skipHint": "您可以随时在 设置 → 插件 中连接这些应用。"
         },
         "profileStep": {
-            "title": "What do you do",
-            "description": "Tell us about your role and team so we can suggest better starting points — pick as many roles as apply. Nothing is hidden based on your answers.",
-            "rolesLabel": "Your roles",
-            "teamSizeLabel": "Team size",
+            "title": "您从事什么工作？",
+            "description": "请告诉我们您的角色和团队情况，以便我们推荐更合适的起点。凡是符合的角色都可以选。我们不会根据您的回答隐藏任何内容。",
+            "rolesLabel": "您的角色",
+            "teamSizeLabel": "团队规模",
             "roles": {
                 "founder-ceo": {
-                    "label": "Founder / CEO",
-                    "description": "I run the company and wear many hats"
+                    "label": "创始人 / CEO",
+                    "description": "我经营公司，身兼数职"
                 },
                 "engineering": {
-                    "label": "Engineering",
-                    "description": "I build and ship software"
+                    "label": "工程研发",
+                    "description": "我开发并交付软件"
                 },
                 "product": {
-                    "label": "Product",
-                    "description": "I define what we build and why"
+                    "label": "产品",
+                    "description": "我决定做什么以及为什么做"
                 },
                 "marketing": {
-                    "label": "Marketing",
-                    "description": "I grow awareness, content, and campaigns"
+                    "label": "市场营销",
+                    "description": "我负责提升知名度，拓展内容和营销活动"
                 },
                 "sales": {
-                    "label": "Sales",
-                    "description": "I find, pitch, and close customers"
+                    "label": "销售",
+                    "description": "我寻找客户、推介方案并促成签约"
                 },
                 "consultant": {
-                    "label": "Consultant",
-                    "description": "I deliver projects and advice for clients"
+                    "label": "顾问",
+                    "description": "我为客户交付项目并提供建议"
                 },
                 "research": {
-                    "label": "Research",
-                    "description": "I investigate, analyze, and synthesize"
+                    "label": "研究",
+                    "description": "我负责调查、分析和归纳"
                 },
                 "operations": {
-                    "label": "Operations",
-                    "description": "I keep the business running smoothly"
+                    "label": "运营",
+                    "description": "我确保业务顺畅运转"
                 },
                 "support": {
-                    "label": "Support",
-                    "description": "I help customers succeed and resolve issues"
+                    "label": "客户支持",
+                    "description": "我帮助客户取得成功并解决问题"
                 },
                 "finance": {
-                    "label": "Finance",
-                    "description": "I manage budgets, billing, and reporting"
+                    "label": "财务",
+                    "description": "我管理预算、账单和报告"
                 },
                 "hr": {
-                    "label": "HR",
-                    "description": "I hire, onboard, and support our people"
+                    "label": "人力资源",
+                    "description": "我负责招聘、入职和员工支持"
                 },
                 "legal": {
-                    "label": "Legal",
-                    "description": "I handle contracts, compliance, and policy"
+                    "label": "法务",
+                    "description": "我负责合同、合规和政策事务"
                 },
                 "education": {
-                    "label": "Education",
-                    "description": "I teach, train, or create learning content"
+                    "label": "教育",
+                    "description": "我从事教学、培训或学习内容制作"
                 },
                 "other": {
-                    "label": "Other",
-                    "description": "Something else — tell us more later"
+                    "label": "其他",
+                    "description": "其他工作，以后再告诉我们详情"
                 }
             },
             "teamSizes": {
-                "solo": "Solo",
-                "small-2-10": "Small (2–10)",
-                "mid-11-50": "Mid (11–50)",
-                "large-51-200": "Large (51–200)",
-                "enterprise-200-plus": "Enterprise (200+)"
+                "solo": "仅自己",
+                "small-2-10": "小型（2–10 人）",
+                "mid-11-50": "中型（11–50 人）",
+                "large-51-200": "大型（51–200 人）",
+                "enterprise-200-plus": "企业级（200 人以上）"
             },
             "suggestions": {
-                "title": "Suggested agents for you",
-                "description": "Based on your roles — create one now, customize it later from Agents.",
-                "create": "Create agent",
-                "creating": "Creating…",
-                "created": "Created",
-                "createdToast": "Agent created — find it under Agents.",
-                "createFailed": "Failed to create the agent. Try again.",
-                "skillsTitle": "Skills that pair with these",
-                "seedAll": "Set up my starter agents",
-                "seeding": "Setting up…",
-                "seedDone": "Set up {count} starter agents — find them under Agents.",
-                "seedAlreadyDone": "Your starter agents are already set up.",
-                "seedPartial": "Set up {created} agents; {failed} could not be created.",
-                "seedFailed": "Could not set up your starter agents. Try again."
+                "title": "为您推荐的代理",
+                "description": "根据您的角色推荐。现在就创建一个，以后可在“代理”中自定义。",
+                "create": "创建代理",
+                "creating": "创建中…",
+                "created": "已创建",
+                "createdToast": "代理已创建，可在“代理”中找到。",
+                "createFailed": "无法创建代理。请重试。",
+                "skillsTitle": "适合搭配使用的技能",
+                "seedAll": "设置我的初始代理",
+                "seeding": "正在设置…",
+                "seedDone": "已设置 {count} 个初始代理，可在“代理”中找到。",
+                "seedAlreadyDone": "您的初始代理已经设置好了。",
+                "seedPartial": "已设置 {created} 个代理；{failed} 个无法创建。",
+                "seedFailed": "无法设置您的初始代理。请重试。"
             },
-            "skipHint": "Optional — skip if you'd rather not say. Your answers only improve suggestions and can be changed later."
+            "skipHint": "选填。如果不想透露，可以跳过。您的回答只用于改进推荐，以后可以更改。"
         }
     },
     "dashboard": {
