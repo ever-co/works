@@ -377,6 +377,7 @@ describe('Hosted Work SI', () => {
         const excerpt = 'Timer helps people record working hours. It works offline.';
         post.mockResolvedValueOnce(
             Response.json({
+                model: WORK_SI_MODEL,
                 choices: [
                     {
                         message: {
@@ -461,6 +462,25 @@ describe('Hosted Work SI', () => {
         expect((await runtime.status(work)).revision).toBe(0);
     });
 
+    it.each([
+        ['missing model', { choices: ai().choices }],
+        ['null model', { ...ai(), model: null }],
+        ['empty model', { ...ai(), model: '' }],
+        ['wrong model', { ...ai(), model: 'other' }],
+        ['invalid model type', { ...ai(), model: false }],
+        ['missing choices', { model: WORK_SI_MODEL }],
+        ['indexed object', { ...ai(), choices: { 0: ai().choices[0] } }],
+        ['multiple choices', { ...ai(), choices: [...ai().choices, ...ai().choices] }],
+        ['missing message', { ...ai(), choices: [{}] }],
+        ['invalid content', { ...ai(), choices: [{ message: { content: 42 } }] }],
+    ])('refuses a completion with %s without a second dispatch', async (_label, response) => {
+        await activate();
+        post.mockClear();
+        post.mockResolvedValueOnce(Response.json(response));
+        await expect(runtime.visitor(origin, query)).rejects.toThrow('unavailable');
+        expect(post).toHaveBeenCalledTimes(1);
+    });
+
     it('enforces compare-and-swap and never serves a modified release', async () => {
         const results = await Promise.allSettled([activate(), activate()]);
         expect(results.filter((x) => x.status === 'fulfilled')).toHaveLength(1);
@@ -477,6 +497,7 @@ describe('Hosted Work SI', () => {
         await activate();
         post.mockResolvedValueOnce(
             Response.json({
+                model: WORK_SI_MODEL,
                 choices: [{ message: { content: '{"answer":"ok","sources":["secret"]}' } }],
             }),
         );
