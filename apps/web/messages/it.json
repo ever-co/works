@@ -14655,10 +14655,10 @@
             "rootRequired": {
                 "title": "{name} ha bisogno della tua password per questo",
                 "body": "Ever Works non la chiede mai. Esegui questo su {name}:",
-                "help": "Oppure consenti all’utente del nodo di eseguirlo senza password: vedi \"Root actions\" nella documentazione di Fleet.",
+                "help": "Oppure consenti all’utente del nodo di eseguirlo senza password. Vedi \"Root actions\" nella documentazione di Fleet.",
                 "windowsTitle": "{name} ha bisogno dei diritti di amministratore per questo",
                 "windowsBody": "Esegui questo su {name} in una PowerShell con diritti elevati:",
-                "windowsHelp": "Oppure esegui il nodo come amministratore: vedi \"Root actions\" nella documentazione di Fleet.",
+                "windowsHelp": "Oppure esegui il nodo come amministratore. Vedi \"Root actions\" nella documentazione di Fleet.",
                 "copy": "Copia il comando",
                 "close": "Chiudi"
             },
