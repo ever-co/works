@@ -240,6 +240,40 @@ it.each([
     },
 );
 
+it('retains the historical summary proof only for well-formed KB input', () => {
+    const prefix = 'x'.repeat(599);
+    const description = prefix + '🌐';
+    const summaries = publicSummaries(binding, [{ ...row, description }]);
+    expect(summaries).toEqual([{ slug: 'clock', text: description.slice(0, 600), version: 1 }]);
+    const source = { slug: 'clock', title: 'Clock', description: 'Base' };
+    expect(withSummaries([source], summaries)).toEqual([
+        { ...source, description: 'Base · ' + prefix },
+    ]);
+    for (const unit of ['\ud800', '\udfff']) {
+        expect(publicSummaries(binding, [{ ...row, description: prefix + unit }])).toEqual([]);
+    }
+});
+
+it('withholds malformed corrections without reviving the original listing', () => {
+    const knowledge = [{ ...grant, correctedAt: 200, expiresAt: 400 }];
+    const source = { slug: 'clock', title: 'Clock', description: 'Superseded' };
+    const project = (description: string) => {
+        const summaries = publicSummaries(
+            { ...binding, knowledge },
+            [{ ...row, description }],
+            300000,
+        );
+        return withSummaries([source], summaries, knowledge);
+    };
+    const exact = 'x'.repeat(598) + '🌐';
+    expect(project(exact)).toEqual([{ ...source, description: exact }]);
+    expect(project('x'.repeat(599) + '🌐')).toEqual([]);
+    for (const unit of ['\ud800', '\udfff']) {
+        expect(project('x'.repeat(599) + unit)).toEqual([]);
+        expect(project('before' + unit + 'after')).toEqual([]);
+    }
+});
+
 it('uses only an active approved correction and never revives the superseded text', () => {
     const corrected = { ...grant, correctedAt: 200, expiresAt: 400 };
     const mode = { ...binding, knowledge: [corrected] };
