@@ -1,5 +1,7 @@
 import { MigrationInterface, QueryRunner, Table } from 'typeorm';
 
+const TABLE = 'ever_si_chat_results';
+
 /** One protected answer and its evidence share a lifetime. Never rewrite historical conversations. */
 export class CreateEverSiChatResults1798510000000 implements MigrationInterface {
     name = 'CreateEverSiChatResults1798510000000';
@@ -11,7 +13,7 @@ export class CreateEverSiChatResults1798510000000 implements MigrationInterface 
         const field = (name: string, length = '64') => ({ name, type: 'varchar', length });
         await runner.createTable(
             new Table({
-                name: 'ever_si_chat_results',
+                name: TABLE,
                 columns: [
                     {
                         name: 'message_id',
@@ -65,7 +67,12 @@ export class CreateEverSiChatResults1798510000000 implements MigrationInterface 
         );
     }
 
-    async down(): Promise<void> {
-        throw new Error('Forward-only migration. Leave the protected history table in place.');
+    async down(runner: QueryRunner): Promise<void> {
+        const exists = await runner.hasTable(TABLE);
+        if (!exists) return;
+        const [stored] = await runner.query(`SELECT 1 FROM ${TABLE} LIMIT 1`);
+        // A dropped row would free its retired message for reuse, so only an unused table goes.
+        if (stored) throw new Error('Keep ever_si_chat_results: it holds protected answers.');
+        await runner.dropTable(TABLE, true);
     }
 }

@@ -4,7 +4,7 @@ This directory contains a server-side storage adapter and a removal job. Nothing
 
 ## Schema rollout
 
-The migration is independent of the runtime switch. Normal API boot with migrations enabled and schema synchronization off discovers the compiled migration, even when chat is off. It creates the result table, its primary key, three indexes and a cascading foreign key. It requires the existing conversation message table and its ID column. Missing either stops migration-enabled startup. The migration does not rewrite existing messages and has no destructive rollback.
+The migration is independent of the runtime switch. Normal API boot with migrations enabled and schema synchronization off discovers the compiled migration, even when chat is off. It creates the result table, its primary key, three indexes and a cascading foreign key. It requires the existing conversation message table and its ID column. Missing either stops migration-enabled startup. The migration does not rewrite existing messages. Reverting it drops the table while it is empty and refuses once it holds a row, so stored answers and removal notices are never lost.
 
 A synchronization-only installation skips this migration. It has no result entity to synchronize. Verify that the table exists and the migration completed before connecting any runtime entry point.
 
