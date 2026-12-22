@@ -15,6 +15,14 @@ export const SHORT_DATE: Intl.DateTimeFormatOptions = {
     day: 'numeric',
 };
 
+/** `Dec 22, 01:01 PM`, for lists of recent things. */
+export const DAY_AND_TIME: Intl.DateTimeFormatOptions = {
+    month: 'short',
+    day: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+};
+
 /** `01:01 PM` */
 export const CLOCK_TIME: Intl.DateTimeFormatOptions = { hour: '2-digit', minute: '2-digit' };
 
