@@ -47,7 +47,7 @@ export function ChatHistory({ onClose }: ChatHistoryProps) {
             today: t('historyToday'),
             yesterday: t('historyYesterday'),
             daysAgo: (days) => t('historyDaysAgo', { days }),
-            onDate: (value) => dateTimeText(value, SHORT_DATE),
+            date: dateTimeText(dateStr, SHORT_DATE),
         });
 
     return (

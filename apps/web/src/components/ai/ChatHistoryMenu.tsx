@@ -72,7 +72,6 @@ export function ChatHistoryMenu({
         today: t('historyToday'),
         yesterday: t('historyYesterday'),
         daysAgo: (days: number) => t('historyDaysAgo', { days }),
-        onDate: (value: string) => dateTimeText(value, SHORT_DATE),
     };
     // Only a stored conversation with messages can be deleted, and not mid-answer.
     const deletableId = hasMessages && !isStreaming ? currentConversationId : null;
@@ -142,10 +141,13 @@ export function ChatHistoryMenu({
                                             {conversation.title || t('historyUntitled')}
                                         </span>
                                         <span className="shrink-0 text-xs tabular-nums text-text-muted dark:text-text-muted-dark">
-                                            {formatConversationDate(
-                                                conversation.updatedAt,
-                                                dateLabels,
-                                            )}
+                                            {formatConversationDate(conversation.updatedAt, {
+                                                ...dateLabels,
+                                                date: dateTimeText(
+                                                    conversation.updatedAt,
+                                                    SHORT_DATE,
+                                                ),
+                                            })}
                                         </span>
                                         <Check
                                             className={cn(
