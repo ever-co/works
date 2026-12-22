@@ -188,7 +188,7 @@ export function DeployProgressPanel({ workId, isDeploying }: DeployProgressPanel
                 <div
                     className={cn(
                         'shrink-0 w-10 h-10 rounded-full flex items-center justify-center',
-                        isReady && 'bg-success/10 dark:bg-success-dark/10',
+                        isReady && 'bg-success/10',
                         isError && 'bg-danger/10',
                         isInFlight && 'bg-primary/10 dark:bg-primary-dark/10',
                         (isCanceled || stateKey === 'UNKNOWN') &&

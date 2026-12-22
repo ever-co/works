@@ -176,12 +176,12 @@ function SubdomainManagementContent({ work }: SubdomainManagementProps) {
                                             </span>
                                         )}
                                         {state.recordOk ? (
-                                            <span className="shrink-0 inline-flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-success/10 dark:bg-success-dark/10 text-success dark:text-success-dark">
+                                            <span className="shrink-0 inline-flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-success/10 text-success">
                                                 <CheckCircle2 className="w-3 h-3" />
                                                 {t('liveBadge')}
                                             </span>
                                         ) : (
-                                            <span className="shrink-0 inline-flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-warning/10 dark:bg-warning-dark/10 text-warning dark:text-warning-dark">
+                                            <span className="shrink-0 inline-flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-warning/10 text-warning">
                                                 <Clock className="w-3 h-3" />
                                                 {t('pendingDnsBadge')}
                                             </span>

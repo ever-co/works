@@ -62,7 +62,7 @@ export function UpdateItemsFields({
                 </div>
 
                 {isRecreate && hasConfig && (
-                    <div className="rounded-md border border-warning/40 bg-warning/10 px-3 py-2 text-sm text-warning dark:text-warning-dark">
+                    <div className="rounded-md border border-warning/40 bg-warning/10 px-3 py-2 text-sm text-warning">
                         <p className="font-medium">{t('recreateInlineTitle')}</p>
                         <p className="text-xs mt-1">{t('recreateInlineDescription')}</p>
                     </div>

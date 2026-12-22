@@ -113,7 +113,7 @@ export function GithubOwnerWidget({ value, onChange }: BaseWidgetProps) {
 
     if (error) {
         return (
-            <div className="text-xs text-warning dark:text-warning-dark">
+            <div className="text-xs text-warning">
                 {t('githubConnectHint')}
             </div>
         );
@@ -212,7 +212,7 @@ export function GithubRepoWidget({ value, onChange, siblings }: BaseWidgetProps)
     }
 
     if (error) {
-        return <div className="text-xs text-warning dark:text-warning-dark">{error}</div>;
+        return <div className="text-xs text-warning">{error}</div>;
     }
 
     return (

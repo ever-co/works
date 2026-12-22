@@ -233,9 +233,9 @@ export function DeployForm({
                         </p>
 
                         {work.website && (
-                            <div className="mb-4 p-4 rounded-lg bg-success/10 dark:bg-success-dark/10 border border-success/20 dark:border-success-dark/20">
+                            <div className="mb-4 p-4 rounded-lg bg-success/10 border border-success/20">
                                 {work.deploymentState === 'READY' && (
-                                    <p className="text-sm text-success dark:text-success-dark mb-2">
+                                    <p className="text-sm text-success mb-2">
                                         {t('form.deployment.successMessage')}
                                     </p>
                                 )}
@@ -293,9 +293,9 @@ export function DeployForm({
             />
 
             {/* Info Section */}
-            <div className="p-6 rounded-lg bg-info/5 dark:bg-info-dark/5 border border-info/20 dark:border-info-dark/20 hidden">
+            <div className="p-6 rounded-lg bg-info/5 border border-info/20 hidden">
                 <div className="flex gap-3">
-                    <Info className="shrink-0 w-5 h-5 text-info dark:text-info-dark mt-0.5" />
+                    <Info className="shrink-0 w-5 h-5 text-info mt-0.5" />
                     <div className="space-y-2 text-sm text-text-secondary dark:text-text-secondary-dark">
                         <p>{t('form.info.deployInfo')}</p>
                         <p>{t('form.info.updateInfo')}</p>
@@ -336,10 +336,10 @@ function UpdateWebsiteRepository({ work }: DeployFormProps) {
                 <div
                     className={cn(
                         'shrink-0 w-10 h-10 rounded-full flex items-center justify-center',
-                        'bg-info/10 dark:bg-info-dark/10',
+                        'bg-info/10',
                     )}
                 >
-                    <RefreshCw className="w-5 h-5 text-info dark:text-info-dark" />
+                    <RefreshCw className="w-5 h-5 text-info" />
                 </div>
                 <div className="flex-1">
                     <h3 className="text-lg font-semibold text-text dark:text-text-dark mb-2">
@@ -562,10 +562,10 @@ function WebsiteTemplateSettings({
                 <div
                     className={cn(
                         'shrink-0 w-10 h-10 rounded-full flex items-center justify-center',
-                        'bg-accent/10 dark:bg-accent-dark/10',
+                        'bg-accent/10',
                     )}
                 >
-                    <Settings2 className="w-5 h-5 text-accent dark:text-accent-dark" />
+                    <Settings2 className="w-5 h-5 text-accent" />
                 </div>
                 <div className="flex-1">
                     <h3 className="text-lg font-semibold text-text dark:text-text-dark mb-2">
