@@ -131,10 +131,48 @@ describe.each(agentTestDatabaseEngines())(
             await expect(repository.tryClaimForManualRun(agent.id)).resolves.toBeNull();
         }
 
+        it('pauses a running Agent, lets its run finish and keeps it paused', async () => {
+            const agent = await dueAgent();
+            const runId = await startHeartbeat(agent);
+
+            const paused = await service.pause(userId, agent.id);
+
+            expect(paused.status).toBe(AgentStatus.PAUSED);
+            const run = await runs.findOneByOrFail({ id: runId });
+            expect(run.status).toBe('running');
+            await finishHeartbeat(agent, runId, inFiveMinutes());
+            await expect(statusOf(agent)).resolves.toBe(AgentStatus.PAUSED);
+            await expectNoSecondRun(agent);
+        });
+
+        it('keeps a running Agent paused when its run fails', async () => {
+            const agent = await dueAgent();
+            const runId = await startHeartbeat(agent);
+            await service.pause(userId, agent.id);
+
+            await repository.incrementErrorCount(agent.id, inFiveMinutes());
+            await runRepository.markFailed(runId, 'the model did not answer');
+
+            await expect(statusOf(agent)).resolves.toBe(AgentStatus.PAUSED);
+        });
+
+        it('pauses again an Agent that was resumed to its run', async () => {
+            const agent = await dueAgent();
+            const runId = await startHeartbeat(agent);
+            await service.pause(userId, agent.id);
+            await service.resume(userId, agent.id);
+
+            const pausedAgain = await service.pause(userId, agent.id);
+
+            expect(pausedAgain.status).toBe(AgentStatus.PAUSED);
+            await finishHeartbeat(agent, runId, inFiveMinutes());
+            await expect(statusOf(agent)).resolves.toBe(AgentStatus.PAUSED);
+        });
+
         it('gives the Agent back to the heartbeat that still works, so no second run starts', async () => {
             const agent = await dueAgent();
             const runId = await startHeartbeat(agent);
-            await repository.transitionStatus(agent.id, AgentStatus.RUNNING, AgentStatus.PAUSED);
+            await service.pause(userId, agent.id);
 
             const resumed = await service.resume(userId, agent.id);
 
@@ -148,7 +186,7 @@ describe.each(agentTestDatabaseEngines())(
             const agent = await dueAgent();
             await expect(repository.tryClaimForManualRun(agent.id)).resolves.not.toBeNull();
             await startRun(agent, 'manual');
-            await repository.transitionStatus(agent.id, AgentStatus.RUNNING, AgentStatus.PAUSED);
+            await service.pause(userId, agent.id);
 
             const resumed = await service.resume(userId, agent.id);
 
@@ -159,7 +197,7 @@ describe.each(agentTestDatabaseEngines())(
         it('resumes to active once the run has ended', async () => {
             const agent = await dueAgent();
             const runId = await startHeartbeat(agent);
-            await repository.transitionStatus(agent.id, AgentStatus.RUNNING, AgentStatus.PAUSED);
+            await service.pause(userId, agent.id);
             await finishHeartbeat(agent, runId, inFiveMinutes());
 
             const resumed = await service.resume(userId, agent.id);
@@ -171,7 +209,7 @@ describe.each(agentTestDatabaseEngines())(
         it('resumes to active when the run ends while the resume is being written', async () => {
             const agent = await dueAgent();
             const runId = await startHeartbeat(agent);
-            await repository.transitionStatus(agent.id, AgentStatus.RUNNING, AgentStatus.PAUSED);
+            await service.pause(userId, agent.id);
             const writeStatus = repository.transitionStatus.bind(repository);
             jest.spyOn(repository, 'transitionStatus').mockImplementationOnce(
                 async (agentId, from, to) => {
@@ -189,7 +227,7 @@ describe.each(agentTestDatabaseEngines())(
         it('resumes to active beside a Task run, which never holds the Agent', async () => {
             const agent = await dueAgent();
             const runId = await startHeartbeat(agent);
-            await repository.transitionStatus(agent.id, AgentStatus.RUNNING, AgentStatus.PAUSED);
+            await service.pause(userId, agent.id);
             await finishHeartbeat(agent, runId, inFiveMinutes());
             await startRun(agent, 'task');
 
@@ -201,7 +239,7 @@ describe.each(agentTestDatabaseEngines())(
         it('resumes to active when the run is older than the stuck timeout, its worker being gone', async () => {
             const agent = await dueAgent();
             await startHeartbeat(agent);
-            await repository.transitionStatus(agent.id, AgentStatus.RUNNING, AgentStatus.PAUSED);
+            await service.pause(userId, agent.id);
             await agents.update(agent.id, {
                 lastRunAt: new Date(Date.now() - 24 * 60 * ONE_MINUTE_MS),
             });

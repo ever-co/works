@@ -211,6 +211,8 @@ export interface UpdateAgentInput {
  * Allowed status transitions (agents/spec.md §3.1 FR-5).
  * draft   → active
  * active ⇄ paused
+ * running ⇄ paused              (the run finishes; back to running only
+ *                                while that run still works)
  * active ⇄ running              (running set by dispatcher CAS-claim)
  * active  → error               (set by dispatcher after threshold)
  * error   → paused
@@ -224,7 +226,7 @@ export interface UpdateAgentInput {
 const USER_TRANSITIONS: Record<AgentStatus, AgentStatus[]> = {
     [AgentStatus.DRAFT]: [AgentStatus.ACTIVE, AgentStatus.ARCHIVED],
     [AgentStatus.ACTIVE]: [AgentStatus.PAUSED, AgentStatus.ARCHIVED],
-    [AgentStatus.RUNNING]: [AgentStatus.ARCHIVED],
+    [AgentStatus.RUNNING]: [AgentStatus.PAUSED, AgentStatus.ARCHIVED],
     [AgentStatus.PAUSED]: [AgentStatus.ACTIVE, AgentStatus.ARCHIVED],
     [AgentStatus.ERROR]: [AgentStatus.PAUSED, AgentStatus.ACTIVE, AgentStatus.ARCHIVED],
     [AgentStatus.ARCHIVED]: [],
