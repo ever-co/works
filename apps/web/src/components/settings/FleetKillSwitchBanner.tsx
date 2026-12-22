@@ -4,26 +4,12 @@ import { useTranslations } from 'next-intl';
 import { AlertTriangle, ShieldAlert } from 'lucide-react';
 import type { FleetKillSwitchState } from '@/lib/api/fleet';
 import { useKillSwitchPolling } from '@/lib/hooks/use-kill-switch-polling';
+import { useDateTimeText } from '@/components/ui/show-datetime';
 
 interface FleetKillSwitchBannerProps {
     /** First paint from the server page; the banner keeps polling afterwards. */
     initial: FleetKillSwitchState | null;
     initialError: string | null;
-}
-
-function formatSince(value: string | null): string {
-    if (!value) return '';
-    try {
-        return new Date(value).toLocaleString(undefined, {
-            year: 'numeric',
-            month: 'short',
-            day: 'numeric',
-            hour: '2-digit',
-            minute: '2-digit',
-        });
-    } catch {
-        return value;
-    }
 }
 
 /**
@@ -47,6 +33,7 @@ function formatSince(value: string | null): string {
  */
 export function FleetKillSwitchBanner({ initial, initialError }: FleetKillSwitchBannerProps) {
     const t = useTranslations('dashboard.settings.fleet.killSwitch');
+    const dateTimeText = useDateTimeText();
     const { state, error } = useKillSwitchPolling(initial, initialError);
 
     if (state?.stopped) {
@@ -79,7 +66,7 @@ export function FleetKillSwitchBanner({ initial, initialError }: FleetKillSwitch
                             className="text-xs text-text-muted dark:text-text-muted-dark"
                             data-testid="fleet-kill-switch-since"
                         >
-                            {t('since', { since: formatSince(state.since) })}
+                            {t('since', { since: dateTimeText(state.since) })}
                         </p>
                     )}
                 </div>
