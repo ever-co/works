@@ -157,7 +157,7 @@ export function SessionHeader({
                     <div data-slot="fl-06-git-line">{gitSlot}</div>
                     <div data-slot="fl-05-attention">{attentionSlot}</div>
                 </div>
-                <div className="flex flex-wrap items-center gap-2">
+                <div className="relative flex flex-wrap items-center gap-2">
                     {live && canDrive && role === 'viewer' && (
                         <Button
                             size="sm"
