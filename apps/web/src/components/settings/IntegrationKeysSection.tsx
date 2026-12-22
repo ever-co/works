@@ -24,6 +24,7 @@ import {
     DialogTitle,
 } from '@/components/ui/dialog';
 import { createIntegrationKey, revokeApiKey, rotateApiKey } from '@/app/actions/api-keys';
+import { SHORT_DATE, useDateTimeText } from '@/components/ui/show-datetime';
 
 /** An organization the key can be pinned to. */
 export interface IntegrationKeyOrganizationOption {
@@ -67,6 +68,7 @@ export function IntegrationKeysSection({
     initialPreset = null,
 }: IntegrationKeysSectionProps) {
     const t = useTranslations('dashboard.settings.apiKeys.integration');
+    const dateTimeText = useDateTimeText();
     const [isPending, startTransition] = useTransition();
     const [keys, setKeys] = useState<IntegrationKeySummary[]>(initialKeys);
 
@@ -103,15 +105,6 @@ export function IntegrationKeysSection({
         () => new Map(organizations.map((org) => [org.id, org])),
         [organizations],
     );
-
-    const formatDate = (iso: string | null) =>
-        iso
-            ? new Date(iso).toLocaleDateString(undefined, {
-                  year: 'numeric',
-                  month: 'short',
-                  day: 'numeric',
-              })
-            : '-';
 
     const choosePreset = (value: string) => {
         const next: PresetChoice = value === 'ever-gauzy' ? 'ever-gauzy' : 'custom';
@@ -315,9 +308,7 @@ export function IntegrationKeysSection({
                                             renderedAt ? (
                                             <div className="text-warning mt-1">
                                                 {t('graceUntil', {
-                                                    date: new Date(
-                                                        key.previousKeyGraceUntil,
-                                                    ).toLocaleString(),
+                                                    date: dateTimeText(key.previousKeyGraceUntil),
                                                 })}
                                             </div>
                                         ) : null}
@@ -349,7 +340,7 @@ export function IntegrationKeysSection({
                                         {t('scopeCount', { count: key.scopes.length })}
                                     </td>
                                     <td className="px-4 py-3 text-xs text-text-muted dark:text-text-muted-dark">
-                                        {formatDate(key.lastUsedAt)}
+                                        {dateTimeText(key.lastUsedAt, SHORT_DATE)}
                                     </td>
                                     <td className="px-4 py-3 text-right whitespace-nowrap">
                                         <Button

@@ -17,6 +17,7 @@ import {
     Upload,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { SHORT_DATE, useDateTimeText } from '@/components/ui/show-datetime';
 import { cn } from '@/lib/utils/cn';
 import { uploadFile, UploadError } from '@/lib/api/uploads';
 import { useUploadErrorMessage } from '@/lib/hooks/use-upload-error-message';
@@ -213,6 +214,7 @@ export function EntityAttachmentsSection<TRow extends EntityAttachmentRow>({
     // workspace rides on the serve URL at render time.
     const workspace = useWorkspaceScope();
     const tComposer = useTranslations('common.promptComposer');
+    const dateTimeText = useDateTimeText();
     // The panel started on the Task page, whose bundle group still holds its labels.
     const tPanel = useTranslations('dashboard.tasksPage.detail');
     const heading = title ?? tPanel('attachments');
@@ -483,7 +485,7 @@ export function EntityAttachmentsSection<TRow extends EntityAttachmentRow>({
                                         </span>
                                         <span className="block truncate text-[10px] text-text-muted dark:text-text-muted-dark">
                                             {size ? `${size} · ` : ''}
-                                            {new Date(r.createdAt).toLocaleDateString()}
+                                            {dateTimeText(r.createdAt, SHORT_DATE)}
                                         </span>
                                     </div>
                                 </div>

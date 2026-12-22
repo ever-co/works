@@ -11,7 +11,7 @@ import { cn } from '@/lib/utils/cn';
 import { useChatContext } from '../ChatProvider';
 import { CompanyParticipant } from './CompanyParticipant';
 import { WorkParticipant } from './WorkParticipant';
-import { formatActivityTime } from './ConversationListPanel';
+import { useActivityTimeText } from './ConversationListPanel';
 
 /** Agent statuses that can answer a message right now. */
 const ADDRESSABLE = new Set(['active', 'running']);
@@ -71,6 +71,7 @@ export function orderSwitcherAgents(
  */
 export function ParticipantSwitcher() {
     const t = useTranslations('dashboard.aiChat');
+    const activityTimeText = useActivityTimeText();
     const { panel, openAssistant, openAgentList, openAgentConversation } = useChatContext();
     const [agents, setAgents] = useState<AgentPickerOption[] | null>(null);
     const [conversations, setConversations] = useState<ConversationSummaryView[]>([]);
@@ -230,7 +231,7 @@ export function ParticipantSwitcher() {
                                 )}
                                 {agent.lastMessageAt && (
                                     <span className="shrink-0 text-[11px] text-text-muted dark:text-text-muted-dark">
-                                        {formatActivityTime(agent.lastMessageAt)}
+                                        {activityTimeText(agent.lastMessageAt)}
                                     </span>
                                 )}
                             </button>

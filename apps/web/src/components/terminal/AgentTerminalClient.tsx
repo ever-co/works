@@ -4,6 +4,7 @@ import { useCallback, useMemo, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { browserApiFetch } from '@/lib/api/browser-api';
 import { TerminalPane } from './TerminalPane';
+import { useDateTimeText } from '@/components/ui/show-datetime';
 
 interface RunRow {
     id: string;
@@ -29,6 +30,7 @@ export function AgentTerminalClient({
     initialRunId: string | null;
 }) {
     const t = useTranslations('dashboard.terminal');
+    const dateTimeText = useDateTimeText();
     const defaultRun = useMemo(() => {
         if (initialRunId && runs.some((r) => r.id === initialRunId)) return initialRunId;
         return runs[0]?.id ?? null;
@@ -93,8 +95,7 @@ export function AgentTerminalClient({
                 >
                     {runs.map((run) => (
                         <option key={run.id} value={run.id}>
-                            {new Date(run.createdAt).toLocaleString()} · {run.triggerKind} ·{' '}
-                            {run.status}
+                            {dateTimeText(run.createdAt)} · {run.triggerKind} · {run.status}
                         </option>
                     ))}
                 </select>

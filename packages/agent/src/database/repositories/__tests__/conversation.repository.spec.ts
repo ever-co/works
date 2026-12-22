@@ -54,6 +54,29 @@ describe('ConversationRepository', () => {
         expect(convRepo.update).not.toHaveBeenCalled();
     });
 
+    it('refuses protected creation and rename fields before any write or transaction', async () => {
+        const handling = 'urn:ever:conversation:display-only:v1';
+        const title = JSON.stringify({ handling, text: 'temporary' });
+        const transaction = jest.fn();
+        Object.assign(convRepo, { manager: { transaction } });
+        await expect(service.create({ userId: 'u1', title })).rejects.toMatchObject({
+            status: 400,
+        });
+        await expect(
+            service.createWithParticipants({ userId: 'u1', title }, []),
+        ).rejects.toMatchObject({ status: 400 });
+        await expect(
+            service.createWithParticipants({ userId: 'u1' }, [
+                { participantType: 'user', participantId: handling },
+            ]),
+        ).rejects.toMatchObject({ status: 400 });
+        await expect(service.setName('c1', 'u1', title)).rejects.toMatchObject({ status: 400 });
+        expect(convRepo.create).not.toHaveBeenCalled();
+        expect(convRepo.save).not.toHaveBeenCalled();
+        expect(transaction).not.toHaveBeenCalled();
+        expect(convRepo.update).not.toHaveBeenCalled();
+    });
+
     describe('create', () => {
         it('creates and saves a conversation with the provided input', async () => {
             const created = {} as Conversation;
@@ -141,7 +164,13 @@ describe('ConversationRepository', () => {
 
             expect(result).toEqual({ conversations: rows, total: 1 });
             expect(convRepo.findAndCount).toHaveBeenCalledWith({
-                where: { userId: 'u1' },
+                where: {
+                    userId: 'u1',
+                    title: expect.objectContaining({ type: 'raw' }),
+                    model: expect.objectContaining({ type: 'raw' }),
+                    providerId: expect.objectContaining({ type: 'raw' }),
+                    metadata: expect.objectContaining({ type: 'raw' }),
+                },
                 order: { updatedAt: 'DESC' },
                 take: 50,
                 skip: 0,
@@ -442,7 +471,17 @@ describe('ConversationRepository — named Conversations', () => {
 
         const options = convRepo.findAndCount.mock.calls[0][0];
         expect(options.where).toEqual([
-            { userId: 'u1', tenantId: 't1', organizationId: 'o1', kind: 'direct', agentId: 'a1' },
+            {
+                userId: 'u1',
+                tenantId: 't1',
+                organizationId: 'o1',
+                kind: 'direct',
+                agentId: 'a1',
+                title: expect.objectContaining({ type: 'raw' }),
+                model: expect.objectContaining({ type: 'raw' }),
+                providerId: expect.objectContaining({ type: 'raw' }),
+                metadata: expect.objectContaining({ type: 'raw' }),
+            },
         ]);
         expect(options.order).toEqual({
             lastMessageAt: { direction: 'DESC', nulls: 'LAST' },

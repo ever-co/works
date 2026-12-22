@@ -175,6 +175,39 @@ export class AgentScheduleDispatcherService {
     }
 
     /**
+     * The slot a refused dispatch gives back to an Agent that was active. A
+     * cadence saved while the claim was held reached the row without a slot,
+     * because only an active Agent gets one there: when the cadence changed
+     * since the claim, the slot comes from the cadence the Agent has now,
+     * otherwise it stays the one from before the claim. A failed read keeps
+     * that slot, as before.
+     */
+    private async slotAfterRefusedClaim(
+        agent: Agent,
+        priorStatus: AgentStatus,
+        claimedSlot: Date | null,
+    ): Promise<Date | null> {
+        if (priorStatus !== AgentStatus.ACTIVE) return claimedSlot;
+        const claimedCadence = agent.heartbeatCadence ?? null;
+        const cadence = await this.currentCadence(agent.id, claimedCadence);
+        if (cadence === claimedCadence) return claimedSlot;
+        return computeNextHeartbeat(cadence);
+    }
+
+    private async currentCadence(
+        agentId: string,
+        claimedCadence: string | null,
+    ): Promise<string | null> {
+        try {
+            const fresh = await this.agentRepository.findById(agentId);
+            if (!fresh) return claimedCadence;
+            return fresh.heartbeatCadence ?? null;
+        } catch {
+            return claimedCadence;
+        }
+    }
+
+    /**
      * Heartbeat admission.
      *
      * Heartbeat runs DEFER instead of parking: `drainForWork` promotes
@@ -417,9 +450,14 @@ export class AgentScheduleDispatcherService {
                 // stuck-recovery sweep.
                 if (originalNext && !enqueueSucceeded) {
                     try {
+                        const releasedSlot = await this.slotAfterRefusedClaim(
+                            agent,
+                            AgentStatus.ACTIVE,
+                            originalNext,
+                        );
                         await this.agentRepository.releaseAfterRun(
                             agent.id,
-                            originalNext,
+                            releasedSlot,
                             'dispatch-failed',
                         );
                     } catch (releaseErr) {
@@ -540,9 +578,14 @@ export class AgentScheduleDispatcherService {
             }
             if (priorClaim && !enqueueSucceeded) {
                 try {
+                    const priorNextHeartbeatAt = await this.slotAfterRefusedClaim(
+                        agent,
+                        priorClaim.priorStatus,
+                        priorClaim.priorNextHeartbeatAt,
+                    );
                     await this.agentRepository.releaseAfterManualRunFailure(
                         agent.id,
-                        priorClaim,
+                        { ...priorClaim, priorNextHeartbeatAt },
                         'dispatch-failed',
                     );
                 } catch (releaseErr) {
@@ -589,11 +632,10 @@ export class AgentScheduleDispatcherService {
         for (const agent of stuck) {
             const cadence = agent.heartbeatCadence;
             const next = computeNextHeartbeat(cadence);
-            await this.agentRepository.updateById(agent.id, {
-                status: AgentStatus.ACTIVE,
-                nextHeartbeatAt: next,
-                lastRunStatus: 'recovered-stuck',
-            });
+            const recovered = await this.agentRepository.recoverStuckRun(agent.id, cutoff, next);
+            if (!recovered) {
+                continue;
+            }
             count += 1;
             const scheduleLost = next === null && isScheduledCadence(cadence);
             if (scheduleLost) {
