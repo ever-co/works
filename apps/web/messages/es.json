@@ -3444,6 +3444,7 @@
             "title": "Plantillas",
             "subtitle": "Puntos de partida preconstruidos para Agentes, Habilidades y Tareas.",
             "empty": "Aún no hay plantillas disponibles.",
+            "all": "Todas ({count, number})",
             "useTemplate": "Usar plantilla",
             "browse": "Explorar plantillas",
             "entity": {

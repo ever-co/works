@@ -3413,6 +3413,7 @@
             "title": "Szablony",
             "subtitle": "Predefiniowane punkty startowe dla Agentów, Umiejętności i Zadań.",
             "empty": "Brak dostępnych szablonów.",
+            "all": "Wszystkie ({count, number})",
             "useTemplate": "Użyj szablonu",
             "browse": "Przeglądaj szablony",
             "entity": {

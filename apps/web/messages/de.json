@@ -3444,6 +3444,7 @@
             "title": "Vorlagen",
             "subtitle": "Vordefinierte Startpunkte für Agenten, Fähigkeiten und Aufgaben.",
             "empty": "Noch keine Vorlagen verfügbar.",
+            "all": "Alle ({count, number})",
             "useTemplate": "Vorlage verwenden",
             "browse": "Vorlagen durchsuchen",
             "entity": {

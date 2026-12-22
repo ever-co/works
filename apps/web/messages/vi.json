@@ -3413,6 +3413,7 @@
             "title": "Templates",
             "subtitle": "Các điểm khởi đầu được xây dựng sẵn cho Agents, Skills, và Tasks.",
             "empty": "Chưa có mẫu nào có sẵn.",
+            "all": "Tất cả ({count, number})",
             "useTemplate": "Sử dụng mẫu",
             "browse": "Duyệt mẫu",
             "entity": {

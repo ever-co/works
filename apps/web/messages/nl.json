@@ -3413,6 +3413,7 @@
             "title": "Sjablonen",
             "subtitle": "Vooraf gebouwde startpunten voor Agenten, Vaardigheden, en Taken.",
             "empty": "Nog geen sjablonen beschikbaar.",
+            "all": "Alle ({count, number})",
             "useTemplate": "Gebruik sjabloon",
             "browse": "Blader door sjablonen",
             "entity": {

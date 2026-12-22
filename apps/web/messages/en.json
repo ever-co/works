@@ -3676,6 +3676,7 @@
             "title": "Templates",
             "subtitle": "Pre-built starting points for Agents, Skills, and Tasks.",
             "empty": "No templates available yet.",
+            "all": "All ({count, number})",
             "useTemplate": "Use template",
             "browse": "Browse templates",
             "entity": {

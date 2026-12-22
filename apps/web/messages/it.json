@@ -3413,6 +3413,7 @@
             "title": "Modelli",
             "subtitle": "Punti di partenza predefiniti per Agenti, Competenze e Task.",
             "empty": "Nessun modello disponibile ancora.",
+            "all": "Tutti ({count, number})",
             "useTemplate": "Usa modello",
             "browse": "Sfoglia modelli",
             "entity": {

@@ -3413,6 +3413,7 @@
             "title": "Şablonlar",
             "subtitle": "Ajanlar, Yetenekler ve Görevler için önceden oluşturulan başlangıç noktaları.",
             "empty": "Henüz hiç şabloon mevcut değil.",
+            "all": "Tümü ({count, number})",
             "useTemplate": "Şablonu kullan",
             "browse": "Şablonları gözat",
             "entity": {

@@ -3413,6 +3413,7 @@
             "title": "Templat",
             "subtitle": "Titik awal yang telah dibangun sebelumnya untuk Agen, Keterampilan, dan Tugas.",
             "empty": "Belum ada templat yang tersedia.",
+            "all": "Semua ({count, number})",
             "useTemplate": "Gunakan templat",
             "browse": "Telusuri templat",
             "entity": {

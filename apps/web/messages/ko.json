@@ -3413,6 +3413,7 @@
             "title": "템플릿",
             "subtitle": "에이전트, 기술 및 작업을 위한 미리 구축된 시작 지점입니다.",
             "empty": "아직 템플릿이 없습니다.",
+            "all": "전체 ({count, number})",
             "useTemplate": "템플릿 사용",
             "browse": "템플릿 찾아보기",
             "entity": {

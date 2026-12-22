@@ -3413,6 +3413,7 @@
             "title": "Modelos",
             "subtitle": "Pontos de partida pré-construídos para Agentes, Habilidades e Tarefas.",
             "empty": "Nenhum modelo disponível ainda.",
+            "all": "Todos ({count, number})",
             "useTemplate": "Usar modelo",
             "browse": "Procurar modelos",
             "entity": {

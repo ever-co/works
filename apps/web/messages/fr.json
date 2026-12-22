@@ -3444,6 +3444,7 @@
             "title": "Modèles",
             "subtitle": "Points de départ pré-construits pour les Agents, les Compétences et les Tâches.",
             "empty": "Aucun modèle disponible pour l'instant.",
+            "all": "Tous ({count, number})",
             "useTemplate": "Utiliser le modèle",
             "browse": "Parcourir les modèles",
             "entity": {
