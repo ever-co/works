@@ -45,7 +45,10 @@ describe('mergeMessages', () => {
 
         it.each(localeNames())('shows the items of %s, each once and in its order', (locale) => {
             const own = listAt(readLocaleBundle(locale), path);
-            const translate = createTranslator({ locale, messages: localeMessages(locale) });
+            const translate = createTranslator({
+                locale,
+                messages: localeMessages(locale),
+            }) as unknown as (key: string) => string;
             const merged = listAt(localeMessages(locale), path);
             const shown = merged.map((_, index) => translate(`${path}.${index}`));
 
