@@ -2020,7 +2020,7 @@
                 "post": "Poster",
                 "draftPlaceholder": "Écrivez un message. Utilisez @agent-slug pour signaler un Agent.",
                 "attachments": "Pièces jointes",
-                "fileCount": "{count, plural, one {1 fichier} other {# fichiers}}",
+                "fileCount": "{count, plural, one {# fichier} other {# fichiers}}",
                 "dropFiles": "Glissez-déposez un fichier ici ou",
                 "browse": "Parcourir",
                 "uploading": "Téléchargement en cours…",

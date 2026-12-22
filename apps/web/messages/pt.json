@@ -1989,7 +1989,7 @@
                 "post": "Publicar",
                 "draftPlaceholder": "Escreva uma mensagem. Use @agent-slug para pingar um Agente.",
                 "attachments": "Anexos",
-                "fileCount": "{count, plural, one {1 arquivo} other {# arquivos}}",
+                "fileCount": "{count, plural, one {# arquivo} other {# arquivos}}",
                 "dropFiles": "Arraste e solte um arquivo aqui ou",
                 "browse": "Procurar",
                 "uploading": "Enviando...",

@@ -1989,7 +1989,7 @@
                 "post": "पोस्ट करें",
                 "draftPlaceholder": "एक संदेश लिखें। किसी एजेंट को पिंग करने के लिए @agent-slug का उपयोग करें।",
                 "attachments": "अनुलग्नक",
-                "fileCount": "{count, plural, one {1 फ़ाइल} other {# फ़ाइलें}}",
+                "fileCount": "{count, plural, one {# फ़ाइल} other {# फ़ाइलें}}",
                 "dropFiles": "यहाँ एक फ़ाइल खींचें और छोड़ें या",
                 "browse": "ब्राउज़ करें",
                 "uploading": "अपलोड हो रहा है…",

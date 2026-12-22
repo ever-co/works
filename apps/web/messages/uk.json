@@ -1989,7 +1989,7 @@
                 "post": "Опублікувати",
                 "draftPlaceholder": "Напишіть повідомлення. Використовуйте @agent-slug, щоб звернутися до Агента.",
                 "attachments": "Вкладення",
-                "fileCount": "{count, plural, one {1 файл} other {# файлів}}",
+                "fileCount": "{count, plural, one {# файл} other {# файлів}}",
                 "dropFiles": "Перетягніть файл сюди або",
                 "browse": "Огляд",
                 "uploading": "Завантаження...",
