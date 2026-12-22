@@ -103,6 +103,7 @@ describe('agentHeartbeatTask — a cadence with no upcoming time', () => {
         agents = {
             findById: vi.fn(),
             releaseAfterRun: vi.fn().mockResolvedValue(undefined),
+            releaseAfterUncountedRun: vi.fn().mockResolvedValue(undefined),
             incrementErrorCount: vi.fn().mockResolvedValue({ paused: false }),
         };
         agentWith(LEAP_DAY);
