@@ -199,7 +199,7 @@ function DomainManagementContent({ work }: DomainManagementProps) {
                             {t('loading')}
                         </div>
                     ) : loadError ? (
-                        <p className="text-sm text-error dark:text-error-dark py-2">{loadError}</p>
+                        <p className="text-sm text-danger py-2">{loadError}</p>
                     ) : visibleDomains.length === 0 ? (
                         <p className="text-sm text-text-secondary dark:text-text-secondary-dark py-2">
                             {t('noDomains')}
@@ -274,7 +274,7 @@ function DomainManagementContent({ work }: DomainManagementProps) {
                                                 <button
                                                     onClick={() => handleRemoveDomain(domain.name)}
                                                     disabled={isPending}
-                                                    className="p-1.5 rounded-md text-text-secondary dark:text-text-secondary-dark hover:text-error dark:hover:text-error-dark hover:bg-error/10 dark:hover:bg-error-dark/10 transition-colors"
+                                                    className="p-1.5 rounded-md text-text-secondary dark:text-text-secondary-dark hover:text-danger hover:bg-danger/10 transition-colors"
                                                     title={t('removeButton')}
                                                 >
                                                     <Trash2 className="w-4 h-4" />

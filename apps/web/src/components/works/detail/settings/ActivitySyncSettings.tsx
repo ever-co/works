@@ -156,7 +156,7 @@ export function ActivitySyncSettings() {
                                     <div>{t('status.lastSuccess', { time: lastSuccess })}</div>
                                 )}
                                 {lastError && (
-                                    <div className="text-error">
+                                    <div className="text-danger">
                                         {t('status.lastError', { error: lastError })}
                                     </div>
                                 )}

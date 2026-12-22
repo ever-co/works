@@ -701,11 +701,11 @@ function WebsiteTemplateSettings({
 
                         {/* Error display */}
                         {hasError && (
-                            <div className="mt-4 p-3 rounded-lg bg-error/10 dark:bg-error-dark/10 border border-error/20 dark:border-error-dark/20">
+                            <div className="mt-4 p-3 rounded-lg bg-danger/10 border border-danger/20">
                                 <div className="flex gap-2 items-start">
-                                    <AlertCircle className="shrink-0 w-4 h-4 text-error dark:text-error-dark mt-0.5" />
+                                    <AlertCircle className="shrink-0 w-4 h-4 text-danger mt-0.5" />
                                     <div>
-                                        <p className="text-sm font-medium text-error dark:text-error-dark">
+                                        <p className="text-sm font-medium text-danger">
                                             {t('form.websiteTemplate.lastError')}
                                         </p>
                                         <p className="text-sm text-text-secondary dark:text-text-secondary-dark mt-1">
