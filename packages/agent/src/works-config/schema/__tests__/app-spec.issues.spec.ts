@@ -1,8 +1,11 @@
 import { APP_SPEC_ISSUE_CODES, type AppSpecIssueCode } from '@ever-works/contracts';
+import { appRules, describeIssue as describeSharedIssue } from '@ever-works/contracts/app-spec';
 import {
+    APP_SPEC_APPENDED_ISSUE_CODES,
     APP_SPEC_DESCRIBED_ISSUE_CODES,
     APP_SPEC_ISSUE_PARAM_NAMES,
     APP_SPEC_SERVER_ONLY_ISSUE_CODES,
+    APP_SPEC_SHARED_ISSUE_CODES,
     APP_SPEC_STRUCTURAL_ISSUE_CODES,
     damerauLevenshtein,
     describeIssue,
@@ -40,11 +43,18 @@ describe('the §23 code catalogue, split the way the validator needs it', () => 
         ]);
     });
 
-    it('places the five server-only codes at the end of the contract tuple', () => {
-        expect(APP_SPEC_ISSUE_CODES.slice(-APP_SPEC_SERVER_ONLY_ISSUE_CODES.length)).toEqual([
-            ...APP_SPEC_SERVER_ONLY_ISSUE_CODES,
-        ]);
+    it('places the five server-only codes at the end of the contract tuple, before the appended ones', () => {
+        const end = APP_SPEC_ISSUE_CODES.length - APP_SPEC_APPENDED_ISSUE_CODES.length;
+        expect(
+            APP_SPEC_ISSUE_CODES.slice(end - APP_SPEC_SERVER_ONLY_ISSUE_CODES.length, end),
+        ).toEqual([...APP_SPEC_SERVER_ONLY_ISSUE_CODES]);
         expect(APP_SPEC_SERVER_ONLY_ISSUE_CODES).toHaveLength(5);
+    });
+
+    it('ends the contract tuple with the codes appended after the server-only ones', () => {
+        expect(APP_SPEC_ISSUE_CODES.slice(-APP_SPEC_APPENDED_ISSUE_CODES.length)).toEqual([
+            ...APP_SPEC_APPENDED_ISSUE_CODES,
+        ]);
     });
 
     it('carries every code of §23 exactly once across the two lists plus the rule codes', () => {
@@ -282,5 +292,80 @@ describe('suggestKey', () => {
         expect(suggestKey('nonsense', COMPONENT_KEYS, 8)).not.toBeNull(); // widened deliberately
         expect(suggestKey('replcia', COMPONENT_KEYS, 1)).toBeNull(); // distance 2, bound 1
         expect(suggestKey('replica', COMPONENT_KEYS, 1)).toBe('replicas');
+    });
+});
+
+// ---------------------------------------------------------------------------
+// The codes of the shared rules (APW-18 T5)
+// ---------------------------------------------------------------------------
+
+describe('the codes of the shared rules (APW-18 T5)', () => {
+    const placeholders = (text: string | undefined) =>
+        [...(text ?? '').matchAll(/\{([A-Za-z]+)\}/g)].map((match) => match[1]);
+    const shared = appRules.filter((rule) =>
+        APP_SPEC_SHARED_ISSUE_CODES.includes(rule.code as AppSpecIssueCode),
+    );
+
+    it('appends every code of the shared catalogue that the version 1 list did not have, in its order', () => {
+        const before = new Set<string>(
+            APP_SPEC_ISSUE_CODES.slice(
+                0,
+                APP_SPEC_ISSUE_CODES.length - APP_SPEC_SHARED_ISSUE_CODES.length,
+            ),
+        );
+        expect(APP_SPEC_SHARED_ISSUE_CODES).toEqual(
+            appRules.map((rule) => rule.code).filter((code) => !before.has(code)),
+        );
+        expect(APP_SPEC_SHARED_ISSUE_CODES).toHaveLength(26);
+    });
+
+    it('reads only names of the closed list in their sentences', () => {
+        const closed = new Set<string>(APP_SPEC_ISSUE_PARAM_NAMES);
+        expect(
+            shared.flatMap((rule) =>
+                [...placeholders(rule.message), ...placeholders(rule.hint)].filter(
+                    (name) => !closed.has(name),
+                ),
+            ),
+        ).toEqual([]);
+    });
+
+    it.each(shared.map((rule) => [rule.code, rule]))(
+        '%s has the sentence of the shared rules',
+        (code, rule) => {
+            const params = Object.fromEntries(
+                [...placeholders(rule.message), ...placeholders(rule.hint)].map((name) => [
+                    name,
+                    `${name}-1`,
+                ]),
+            );
+            const text = describeIssue(code as AppSpecIssueCode, params);
+            const sentence = describeSharedIssue({
+                code: rule.code,
+                level: rule.level,
+                path: '',
+                params,
+            });
+            expect([text.message, text.hint].filter(Boolean).join(' ')).toBe(sentence);
+            // Without parameters the message still reads, and a hint that needs one is left out.
+            const bare = describeIssue(code as AppSpecIssueCode);
+            expect(bare.message.length).toBeGreaterThan(0);
+            expect(bare.message).not.toMatch(/\{[A-Za-z]+\}/);
+            if (placeholders(rule.hint).length > 0) expect(bare.hint).toBeUndefined();
+        },
+    );
+
+    it('never repeats a parameter outside the closed list', () => {
+        const leak = 'ghp_' + 'Z'.repeat(36);
+        for (const code of APP_SPEC_SHARED_ISSUE_CODES) {
+            const text = describeIssue(code, {
+                value: leak,
+                example: leak,
+                body: leak,
+                args: leak,
+                template: leak,
+            });
+            expect(JSON.stringify(text)).not.toContain(leak);
+        }
     });
 });

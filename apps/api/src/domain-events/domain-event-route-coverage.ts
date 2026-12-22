@@ -146,6 +146,9 @@ export const DOMAIN_EVENT_ROUTE_COVERAGE: Readonly<Record<string, RouteCoverage>
     'PUT /api/agents/:id/guardrails': {
         exempt: 'Guardrails are not part of the agent integration DTO.',
     },
+    'PUT /api/agents/:id/budget': {
+        exempt: 'The spending cap (agent_budgets) is not part of the agent integration DTO.',
+    },
     'DELETE /api/agents/:id': { events: ['agent.archived', 'agent.deleted'] },
     'POST /api/agents/:id/pause': { events: ['agent.status_changed'] },
     'POST /api/agents/:id/resume': { events: ['agent.status_changed'] },
@@ -282,6 +285,9 @@ export const DOMAIN_EVENT_ROUTE_COVERAGE: Readonly<Record<string, RouteCoverage>
     'POST /api/me/work-proposals/:id/retry': { events: ['idea.status_changed'] },
     'POST /api/me/work-proposals/:id/rebuild': { events: ['idea.status_changed'] },
     'POST /api/me/work-proposals/:id/accept': { events: ['idea.status_changed'] },
+    // Only when the target Work changes; the type and the plugins are not in the idea DTO.
+    'PUT /api/me/work-proposals/:id/build-choices': { events: ['idea.updated'] },
+    'POST /api/me/work-proposals/:id/improve': { events: ['idea.updated', 'idea.status_changed'] },
     'POST /api/me/work-proposals/:id/attachments': {
         exempt: 'Idea attachments are not part of the idea integration DTO.',
     },

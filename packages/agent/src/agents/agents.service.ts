@@ -37,6 +37,7 @@ import { Environment } from '../entities/environment.entity';
 import { AgentRepository, type ListAgentsFilter } from '../database/repositories/agent.repository';
 import { AgentMembershipRepository } from '../database/repositories/agent-membership.repository';
 import { AgentBudgetRepository } from '../database/repositories/agent-budget.repository';
+import type { AgentBudget, AgentBudgetIntervalUnit } from '../entities/agent-budget.entity';
 import { AgentAttachmentRepository } from '../database/repositories/attachment.repositories';
 import { slugifyText } from '../utils/text.utils';
 import { isUniqueConstraintError } from '../utils/db-error.utils';
@@ -48,6 +49,7 @@ import { validateGuardrails, type AgentGuardrails } from './guardrails';
 // helper (no Nest graph, no DB), so the agents module gains no runtime
 // dependency on the policy module.
 import {
+    AGENT_BUDGET_CAP_CENTS_MAX,
     AGENT_INIT_SCRIPT_MAX_BYTES,
     sanitizeMergePolicyOverride,
     type MergePolicyOverride,
@@ -57,10 +59,13 @@ import {
 // rather than redacted.
 import { assertNoSecrets } from '../utils/secret-scan';
 import {
+    ownershipScopeOf,
     ownershipStamp,
     ownershipWhereWith,
     type OwnershipScope,
 } from '../database/ownership-scope';
+import { ActivityLogService } from '../activity-log/activity-log.service';
+import { ActivityActionType, ActivityStatus } from '../entities/activity-log.types';
 
 // Upload IDs are SHA-256 hex strings (the `id` field returned by
 // POST /api/uploads/file). 64 lowercase hex chars — NOT UUID-shaped
@@ -129,6 +134,12 @@ export interface AgentAttachmentListRow extends AgentAttachment {
      * object key can't provide the served filename.
      */
     url?: string | null;
+}
+
+/** What {@link AgentsService.getBudget} reads: the Agent, and its budget row or `null` when no cap was ever set. */
+export interface AgentBudgetRead {
+    agent: AgentDto;
+    budget: AgentBudget | null;
 }
 
 export interface UpdateAgentInput {
@@ -291,7 +302,46 @@ export class AgentsService {
         // Record visibility (EW-P1-3) — the shared / org tabs and the readable get.
         // Appended LAST + @Optional(): absent means reads stay owner-only.
         @Optional() private readonly accessPolicy?: RecordAccessPolicy,
+        // Activity log: the created / archived / deleted rows. Written here
+        // rather than in the controller because every create path (the
+        // routes, templates, roster seeding, company import, the agent tool)
+        // converges on this service. Appended LAST + @Optional(): absent,
+        // nothing is written.
+        @Optional() private readonly activityLog?: ActivityLogService,
     ) {}
+
+    /**
+     * One lifecycle row for the person who acted, in the shape the
+     * controller's pause / resume rows have, so `GET /agents/:id/events`
+     * lists it. The Agent's own tenant / organization are written, nulls
+     * included, so a create made outside a request lands in the same scope
+     * as the Agent. The name is captured because a deleted Agent can no
+     * longer be looked up. Best-effort: a failed write never fails the action.
+     */
+    private async logLifecycle(
+        userId: string,
+        agent: Agent,
+        actionType: ActivityActionType,
+        details: Record<string, unknown>,
+    ): Promise<void> {
+        if (!this.activityLog) return;
+        const scope = ownershipScopeOf(agent);
+        try {
+            await this.activityLog.log({
+                userId,
+                tenantId: scope.tenantId,
+                organizationId: scope.organizationId,
+                action: actionType,
+                actionType,
+                status: ActivityStatus.COMPLETED,
+                summary: `agent ${agent.id} — ${actionType}`,
+                actorLabel: agent.name,
+                details: { ...details, resourceType: 'agent', resourceId: agent.id },
+            });
+        } catch (err) {
+            this.logger.warn(`Could not log ${actionType} for agent ${agent.id}: ${err}`);
+        }
+    }
 
     /**
      * Record an `agent.*` event in its own transaction after the write
@@ -605,6 +655,10 @@ export class AgentsService {
         }
 
         await this.recordAgentEvent(created.id, 'agent.created');
+        await this.logLifecycle(userId, created, ActivityActionType.AGENT_CREATED, {
+            status: created.status,
+            scope: created.scope,
+        });
         return toAgentDto(created);
     }
 
@@ -1081,6 +1135,45 @@ export class AgentsService {
         return toAgentDto(refreshed);
     }
 
+    /** The Agent's budget row, or `null` when no cap was ever set. Same owner gate as {@link getOne}. */
+    async getBudget(
+        userId: string,
+        id: string,
+        ownershipScope?: OwnershipScope,
+    ): Promise<AgentBudgetRead> {
+        const agent = await this.requireOwned(userId, id, ownershipScope);
+        const budget = await this.budgets.findByAgentId(id);
+        return { agent: toAgentDto(agent), budget };
+    }
+
+    /**
+     * Set the Agent's spending cap, or remove it with `null`. The row keeps
+     * its interval, currency and overage flag; a first cap (or one replacing
+     * an `unlimited` row, which the run precheck never enforces) is monthly
+     * in USD, like the Work caps.
+     */
+    async setBudgetCap(
+        userId: string,
+        id: string,
+        capCents: number | null,
+        ownershipScope?: OwnershipScope,
+    ): Promise<AgentBudget | null> {
+        const agent = await this.requireOwned(userId, id, ownershipScope);
+        if (capCents === null) {
+            await this.budgets.deleteByAgentId(id);
+            return null;
+        }
+        assertValidBudgetCap(capCents);
+        const existing = await this.budgets.findByAgentId(id);
+        return this.budgets.upsert(id, {
+            capCents,
+            intervalUnit: enforcedIntervalUnit(existing),
+            currency: existing?.currency ?? 'usd',
+            tenantId: agent.tenantId ?? null,
+            organizationId: agent.organizationId ?? null,
+        });
+    }
+
     async transition(
         userId: string,
         id: string,
@@ -1100,6 +1193,11 @@ export class AgentsService {
             changedFields: ['status'],
             previous: { status: agent.status },
         });
+        // A resumed Agent starts a new failure streak: left at the count that
+        // stopped it, its next failed run stopped it again at once.
+        if (to === AgentStatus.ACTIVE) {
+            await this.agents.updateById(id, { errorCount: 0 });
+        }
         // Activating from draft schedules first heartbeat.
         // Review-fix I17: compute the FIRST cadence slot via
         // `computeNextHeartbeat` instead of setting it to `now`. The
@@ -1245,6 +1343,15 @@ export class AgentsService {
             changedFields: ['status'],
             previous: { status: agent.status },
         });
+        // Archiving an Agent that is already archived changes nothing, so it
+        // writes no second row (the same rule as a repeated pause).
+        const wasArchived = agent.status === AgentStatus.ARCHIVED;
+        if (!wasArchived) {
+            await this.logLifecycle(userId, agent, ActivityActionType.AGENT_ARCHIVED, {
+                status: AgentStatus.ARCHIVED,
+                previousStatus: agent.status,
+            });
+        }
         return { archived: true };
     }
 
@@ -1253,7 +1360,7 @@ export class AgentsService {
         id: string,
         ownershipScope?: OwnershipScope,
     ): Promise<{ deleted: true }> {
-        await this.requireOwned(userId, id, ownershipScope);
+        const agent = await this.requireOwned(userId, id, ownershipScope);
         const publisher = this.domainEvents;
         const tombstone = publisher
             ? await publisher
@@ -1270,6 +1377,10 @@ export class AgentsService {
                     this.logger.warn(`Could not record agent.deleted for ${id}: ${err}`),
                 );
         }
+        await this.logLifecycle(userId, agent, ActivityActionType.AGENT_DELETED, {
+            previousStatus: agent.status,
+            contentHash: agent.contentHash ?? null,
+        });
         return { deleted: true };
     }
 
@@ -1660,4 +1771,23 @@ function agentDtoFieldsOf(patch: object): string[] {
                 .filter((field): field is string => Boolean(field)),
         ),
     ];
+}
+
+/** Defense in depth for non-HTTP callers: the API DTO already refuses these. */
+function assertValidBudgetCap(capCents: number): void {
+    const isWholeCents = Number.isInteger(capCents);
+    const isInRange = capCents >= 0 && capCents <= AGENT_BUDGET_CAP_CENTS_MAX;
+    if (!isWholeCents || !isInRange) {
+        throw new BadRequestException(
+            `capCents must be a whole number of cents between 0 and ${AGENT_BUDGET_CAP_CENTS_MAX}.`,
+        );
+    }
+}
+
+/** The interval a cap is enforced over: the row's own, unless it is `unlimited` or new. */
+function enforcedIntervalUnit(existing: AgentBudget | null): AgentBudgetIntervalUnit {
+    if (!existing || existing.intervalUnit === 'unlimited') {
+        return 'month';
+    }
+    return existing.intervalUnit;
 }

@@ -42,22 +42,26 @@ const {
     contextHolder: { current: undefined as unknown, module: undefined as unknown },
 }));
 
-vi.mock('@trigger.dev/sdk', () => ({
-    task: vi.fn((params: unknown) => params),
-    schedules: {
-        task: (params: Record<string, unknown>) => {
-            recorded.push(params);
-            return schedulesTaskMock(params);
+// The logger is a double whose methods need `this`, as the SDK logger's do: a
+// method taken off it and called bare throws, which a plain `vi.fn()` would let
+// through (see `helpers/this-bound-logger.ts`).
+vi.mock('@trigger.dev/sdk', async () => {
+    const { createThisBoundLogger } = await import('./helpers/this-bound-logger');
+    return {
+        task: vi.fn((params: unknown) => params),
+        schedules: {
+            task: (params: Record<string, unknown>) => {
+                recorded.push(params);
+                return schedulesTaskMock(params);
+            },
         },
-    },
-    logger: {
-        info: loggerInfoMock,
-        warn: loggerWarnMock,
-        error: loggerErrorMock,
-        debug: vi.fn(),
-        log: vi.fn(),
-    },
-}));
+        logger: createThisBoundLogger({
+            info: loggerInfoMock,
+            warn: loggerWarnMock,
+            error: loggerErrorMock,
+        }),
+    };
+});
 
 // Mocked only so the worker module's factory can be called with a fake client
 // and the provider NAME it forwards to can be read. The real proxy is covered by
@@ -213,6 +217,48 @@ describe('app-build-sweep (APW-05 T21)', () => {
             });
         },
     );
+
+    /**
+     * The closing log line is written by a method called ON the logger. The task
+     * used to take the method off it (`const log = … ? logger.info : …; log(…)`),
+     * which throws on a real worker AFTER the sweep ran, and the task's own
+     * `catch` then reported every tick as `failed: sweepFailed` (seen on the
+     * staging worker, 2026-12-12). One case per level the line can take.
+     */
+    it.each([
+        { name: 'a swept tick at info', answer: SWEPT, status: 'swept', level: 'info' },
+        {
+            name: 'a skipped tick at warn',
+            answer: { ...SWEPT, skipped: 'locked' },
+            status: 'skipped',
+            level: 'warn',
+        },
+        {
+            name: 'an unreadable answer at error',
+            answer: { ok: true },
+            status: 'failed',
+            level: 'error',
+        },
+    ])('logs $name, on the logger itself, and reports the tick as it was', async (testCase) => {
+        runSweep.mockResolvedValue(testCase.answer);
+
+        const result = await runAppBuildSweepTask();
+
+        // `sweepFailed` is the catch's reason: it would mean the log call threw.
+        expect(result.status).toBe(testCase.status);
+        expect(result.reason).not.toBe('sweepFailed');
+        const sinks = { info: loggerInfoMock, warn: loggerWarnMock, error: loggerErrorMock };
+        for (const [level, sink] of Object.entries(sinks)) {
+            const finished = sink.mock.calls.filter(
+                ([message]) => message === 'app-build-sweep finished',
+            );
+            expect(finished).toHaveLength(level === testCase.level ? 1 : 0);
+        }
+        expect(sinks[testCase.level as keyof typeof sinks]).toHaveBeenCalledWith(
+            'app-build-sweep finished',
+            expect.objectContaining({ status: testCase.status }),
+        );
+    });
 
     it('returns a rejected RPC as failed rather than throwing it — the next tick is the retry', async () => {
         runSweep.mockRejectedValue(new Error('Unknown remote target: AppBuildSweepService'));

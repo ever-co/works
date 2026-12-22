@@ -180,7 +180,7 @@ export const HELP_ARTICLES = [
             },
             { id: 'the-nine-stat-tiles', text: 'The nine stat tiles', level: 3 },
             { id: 'needs-attention', text: 'Needs attention', level: 3 },
-            { id: 'coming-up', text: 'Coming up', level: 3 },
+            { id: 'coming-up', text: 'Today', level: 3 },
             { id: 'action-approvals', text: 'Action approvals', level: 3 },
             { id: 'missions', text: 'Missions', level: 3 },
             { id: 'ideas', text: 'Ideas', level: 3 },
@@ -189,7 +189,7 @@ export const HELP_ARTICLES = [
             { id: 'agents', text: 'Agents', level: 3 },
             { id: 'the-sidebar', text: 'The sidebar', level: 2 },
             { id: 'organization-switcher', text: 'Organization switcher', level: 3 },
-            { id: '-new', text: '+ New', level: 3 },
+            { id: '-new', text: 'Search and +', level: 3 },
             { id: 'navigation', text: 'Navigation', level: 3 },
             { id: 'collapse-toggle', text: 'Collapse toggle', level: 3 },
             { id: 'runner-status', text: 'Runner status', level: 3 },
@@ -298,6 +298,7 @@ export const HELP_ARTICLES = [
         headings: [
             { id: 'idea-lifecycle', text: 'Idea lifecycle', level: 2 },
             { id: 'build-vs-accept', text: 'Build vs Accept', level: 2 },
+            { id: 'the-build-dialog', text: 'The Build dialog', level: 2 },
             { id: 'refreshing-ideas', text: 'Refreshing Ideas', level: 2 },
             { id: 'failed-ideas', text: 'Failed Ideas', level: 2 },
             { id: 'mission-spawned-ideas', text: 'Mission-spawned Ideas', level: 2 },
@@ -694,7 +695,7 @@ export const HELP_ARTICLES = [
             { id: 'tasks-skills-and-email', text: 'Tasks, skills, and email', level: 2 },
             { id: 'budgets--guardrails', text: 'Budgets & guardrails', level: 2 },
             { id: 'the-agents-workbench', text: 'The Agents workbench', level: 2 },
-            { id: 'the-ten-tabs', text: 'The ten tabs', level: 3 },
+            { id: 'the-ten-tabs', text: 'The tabs', level: 3 },
             { id: 'creating-an-agent', text: 'Creating an Agent', level: 2 },
             { id: 'see-also', text: 'See also', level: 2 },
         ],
@@ -943,6 +944,7 @@ export const HELP_ARTICLES = [
         docsUrl: 'https://docs.ever.works/features/organizations',
         headings: [
             { id: 'the-workspace-switcher', text: 'The workspace switcher', level: 2 },
+            { id: 'your-choice-sticks', text: 'Your choice sticks', level: 3 },
             {
                 id: 'how-to-create-an-organization',
                 text: 'How to create an Organization',
@@ -967,7 +969,7 @@ export const HELP_ARTICLES = [
                 text: 'Invitation rules worth knowing',
                 level: 3,
             },
-            { id: 'roles-exactly-one-today', text: 'Roles: exactly one, today', level: 3 },
+            { id: 'roles-exactly-one-today', text: 'Roles: admin and member', level: 3 },
             { id: 'tenant-vs-organization', text: 'Tenant vs. Organization', level: 2 },
             { id: 'register-a-company', text: 'Register a Company', level: 2 },
             { id: 'how-to-register-one', text: 'How to register one', level: 3 },
@@ -1131,6 +1133,11 @@ export const HELP_ARTICLES = [
                 level: 2,
             },
             {
+                id: 'email-the-built-in-target',
+                text: 'Email: the built-in target',
+                level: 2,
+            },
+            {
                 id: 'event-subscriptions-which-event-goes-where',
                 text: 'Event subscriptions: which event goes where',
                 level: 2,
@@ -1180,12 +1187,8 @@ export const HELP_ARTICLES = [
         docsUrl: 'https://docs.ever.works/features/settings-map',
         headings: [
             { id: 'account-and-platform', text: 'Account and platform', level: 2 },
-            {
-                id: 'email-addresses-is-a-v0-shell',
-                text: 'Email Addresses is a v0 shell',
-                level: 3,
-            },
-            { id: 'the-plugins-section', text: 'The PLUGINS section', level: 2 },
+            { id: 'adding-an-email-address', text: 'Adding an email address', level: 3 },
+            { id: 'the-plugins-section', text: 'The Plugins section', level: 2 },
             { id: 'usage--credits', text: 'Usage & Credits', level: 2 },
             { id: 'the-costs-tab', text: 'The Costs tab', level: 3 },
             {

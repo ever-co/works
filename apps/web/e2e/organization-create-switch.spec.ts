@@ -26,7 +26,8 @@ import {
  *    organization.service.ts (query-builder placeholders); without it this
  *    flow is impossible on the e2e stack.
  *  - The visible `/org/{slug}` URL is the per-tab workspace authority; the
- *    persisted selection is only a future-login default.
+ *    persisted selection decides where an unprefixed entry (sign-in, new
+ *    tab, bookmark) opens — see org-switcher-sticky.spec.ts.
  *  - Runs as a FRESH, isolated user (its own empty-storageState context) rather
  *    than the shared seeded storageState user. The header WorkspaceSwitcher
  *    lists EVERY org the current user owns in a single `overflow-hidden`,

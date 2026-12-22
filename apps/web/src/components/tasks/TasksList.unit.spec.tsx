@@ -20,7 +20,6 @@ const replace = vi.fn();
 let search = '';
 
 vi.mock('next/navigation', () => ({
-    useRouter: () => ({ replace, push: vi.fn(), refresh: vi.fn() }),
     usePathname: () => '/en/tasks',
     useSearchParams: () => new URLSearchParams(search),
 }));
@@ -28,7 +27,7 @@ vi.mock('next/navigation', () => ({
 vi.mock('@/i18n/navigation', () => ({
     Link: ({ children, href, ...rest }: { children: React.ReactNode; href: string }) =>
         React.createElement('a', { href, ...rest }, children),
-    useRouter: () => ({ refresh: vi.fn(), push: vi.fn(), replace: vi.fn() }),
+    useRouter: () => ({ refresh: vi.fn(), push: vi.fn(), replace }),
 }));
 
 vi.mock('@/app/actions/tasks', () => ({

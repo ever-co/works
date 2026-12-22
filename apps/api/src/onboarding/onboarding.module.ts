@@ -6,6 +6,7 @@ import {
     ONBOARDING_WORK_CREATOR,
     OnboardingRequestRepository,
     FetchWebhookHttpClient,
+    StateMarkerService,
     WebhookDeliveryService,
     WebhookSubscriptionRepository,
     WEBHOOK_HTTP_CLIENT,
@@ -14,6 +15,7 @@ import {
 import { FacadesModule, GitFacadeService } from '@ever-works/agent/facades';
 import { DatabaseModule } from '@ever-works/agent/database';
 import { WorkModule } from '@ever-works/agent/services';
+import { ActivityLogModule } from '@ever-works/agent/activity-log';
 // A55 — the role-seeding service lives with the agent templates it
 // activates; importing the agent-side module (Nest resolves it once for
 // the whole app) is what gives this module the provider without
@@ -24,6 +26,9 @@ import { OrgInviteController } from './org-invite.controller';
 import { OnboardingController } from './onboarding.controller';
 import { OnboardingService } from './onboarding.service';
 import { OnboardingTerminalService } from './onboarding-terminal.service';
+import { OnboardingMarkerFileWriter } from './onboarding-marker-file.writer';
+import { OnboardingTerminalListener } from './onboarding-terminal.listener';
+import { WebhookSecretService } from '../webhooks/webhook-secret.service';
 import { OnboardingAccountAdapter } from './onboarding-account.adapter';
 import { OnboardingWorkAdapter } from './onboarding-work.adapter';
 import { WellKnownController } from './well-known.controller';
@@ -47,6 +52,8 @@ import { UsersModule } from '../users/users.module';
         HttpModule.register({ timeout: 10_000 }),
         DatabaseModule,
         WorkModule,
+        // The claim's owner hand-over writes an activity row, as a member role change does.
+        ActivityLogModule,
         AuthModule,
         UsersModule,
         AgentDomainAgentsModule,
@@ -78,11 +85,14 @@ import { UsersModule } from '../users/users.module';
     providers: [
         OnboardingService,
         OnboardingTerminalService,
+        OnboardingTerminalListener,
         OnboardingAccountAdapter,
         OnboardingWorkAdapter,
         WorksManifestService,
         FetchWebhookHttpClient,
         WebhookDeliveryService,
+        // Dependency-free, so provided here rather than importing the whole webhooks module.
+        WebhookSecretService,
         OnboardingRequestRepository,
         WebhookSubscriptionRepository,
         OnboardingStateService,
@@ -103,10 +113,14 @@ import { UsersModule } from '../users/users.module';
             provide: ONBOARDING_WORK_CREATOR,
             useExisting: OnboardingWorkAdapter,
         },
-        // StateMarkerService needs a MarkerFileWriter implementation that holds
-        // the per-work GitHub credential. That wiring lands with T9d. For now
-        // OnboardingTerminalService declares the dep as @Optional() and skips
-        // the marker step when the binding is absent.
+        // The state marker an onboarding ends with is committed to the repository the Work
+        // was registered from.
+        OnboardingMarkerFileWriter,
+        {
+            provide: StateMarkerService,
+            useFactory: (writer: OnboardingMarkerFileWriter) => new StateMarkerService(writer),
+            inject: [OnboardingMarkerFileWriter],
+        },
     ],
     exports: [OnboardingService, OnboardingTerminalService, OnboardingStateService],
 })

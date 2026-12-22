@@ -27,18 +27,19 @@ Memory is **additive**: it removes and renames nothing. The per-Work workbench a
 
 ## Finding it
 
-**Sidebar → Memory**, below Agents. The retired `/meetings` index redirects to `/memory#meetings`, filters and all.
+**Sidebar → Memory**, below Teams (and below Fleet when Fleet is on). The retired `/meetings` index redirects to `/memory#meetings`, filters and all.
 
 The page is a single column of blocks, in this order:
 
-1. **Header** — the title, and the **Consolidate** action.
-2. **Awaiting review** — proposed documents needing a human. Absent when the queue is empty.
-3. **Files** — every file you can see, in folders.
-4. **Originals** — upload files into org-wide Memory.
-5. **Agent Memory** — what the agents remember from their runs.
-6. **Meetings** (`#meetings`) — the meetings catalog.
-7. **Search, counts, facet chips and the document list.**
-8. **Scheduled consolidation** — the settings form, deliberately last: you came here to read documents, not to meet a form.
+1. **Header** — the title, the **Overview** / **Library** view switch, and the **Consolidate** action.
+2. **Facts**: short facts kept for the workspace, which you can search, edit and forget one at a time.
+3. **Awaiting review** — proposed documents needing a human. Absent when the queue is empty.
+4. **Files** — every file you can see, in folders.
+5. **Originals** — upload files into org-wide Memory.
+6. **Agent Memory** — what the agents remember from their runs.
+7. **Meetings** (`#meetings`) — the meetings catalog.
+8. **Search, counts, facet chips and the document list.**
+9. **Scheduled consolidation** — the settings form, deliberately last: you came here to read documents, not to meet a form.
 
 ## Searching and filtering
 
@@ -301,15 +302,15 @@ Neither touches the write path: sessions still open, save and close, so turning 
 
 The per-Work Knowledge Base — the substrate Memory aggregates — is available over the [MCP server](./mcp-server.md) and the CLI, so an external session or a script can read and write it under the same access controls.
 
-| Operation      | MCP tool    | CLI                                                                |
-| -------------- | ----------- | ------------------------------------------------------------------ |
-| List documents | `kb.list`   | `ever works kb list <workId> [--class --tag --q --limit --offset]` |
-| Read one       | `kb.get`    | `ever works kb get <workId> <idOrPath> [--json]`                   |
-| Create         | `kb.create` | —                                                                  |
-| Update         | `kb.update` | —                                                                  |
-| Upload a file  | —           | `ever works kb upload <workId> <filePath> [--title --class]`       |
-| Lock           | `kb.lock`   | `ever works kb lock <workId> <idOrPath> --mode <full\|content>`    |
-| Unlock         | —           | `ever works kb unlock <workId> <idOrPath>`                         |
+| Operation      | MCP tool    | CLI                                                                    |
+| -------------- | ----------- | ---------------------------------------------------------------------- |
+| List documents | `kb.list`   | `ever-works kb list <workId> [--class --tag --q --limit --offset]`     |
+| Read one       | `kb.get`    | `ever-works kb get <workId> <idOrPath> [--json]`                       |
+| Create         | `kb.create` | —                                                                      |
+| Update         | `kb.update` | —                                                                      |
+| Upload a file  | —           | `ever-works kb upload <workId> <filePath> [--title --class]`           |
+| Lock           | `kb.lock`   | `ever-works kb lock <workId> <idOrPath> --mode <full\|additions-only>` |
+| Unlock         | —           | `ever-works kb unlock <workId> <idOrPath>`                             |
 
 The org-wide surfaces — the aggregation, the review queue, consolidation and Files — are REST-only today. Full argument reference: [KB over MCP & CLI](../kb/mcp-cli-reference.md).
 
@@ -355,6 +356,18 @@ Everything else on this page is shipped and reachable today.
 | `POST`  | `/api/works/:id/kb/documents/:docId/unarchive` | Restore an archived Work document (the inverse of `/archive`)                    |
 | `GET`   | `/api/organizations/:orgId/kb/documents`       | List organization-level documents                                                |
 | `POST`  | `/api/organizations/:orgId/kb/documents`       | Create an organization-level document                                            |
+| `GET`   | `/api/memory/facts`                            | List or search your facts: `q`, `status`, `scope`, `agentId`, `pinnedOnly`       |
+| `GET`   | `/api/memory/facts/stats`                      | Counts per status, the caps, and whether search by meaning is available          |
+| `POST`  | `/api/memory/facts`                            | Remember a fact (`body`, 1 to 500 characters); it is active at once              |
+| `POST`  | `/api/memory/facts/forget-all`                 | Forget every active and proposed fact; needs `{"confirm": "FORGET ALL"}`         |
+| `GET`   | `/api/memory/facts/:id`                        | Read one fact                                                                    |
+| `PATCH` | `/api/memory/facts/:id`                        | Edit the text, pin or unpin it, or limit it to one agent (`scope`, `agentId`)    |
+| `POST`  | `/api/memory/facts/:id/forget`                 | Forget one fact; it can be restored for 30 days                                  |
+| `POST`  | `/api/memory/facts/:id/restore`                | Restore a forgotten fact                                                         |
+| `POST`  | `/api/memory/facts/:id/accept`                 | Accept a proposed fact so agents use it                                          |
+| `POST`  | `/api/memory/facts/:id/discard`                | Discard a proposed fact                                                          |
+
+The `/api/memory/facts` routes work on your own facts in the active workspace. The list is newest first, up to 50 a page (`limit`, `cursor`). A fact from another workspace answers `404`. You can keep at most 2,000 active facts in a workspace, 200 proposed and 20 pinned: past a cap, or for a fact you already have, the answer is `409`. A fact forgotten more than 30 days ago answers `410` to a restore. Forget all leaves documents, uploads, meetings, context files and agent files alone.
 
 ## Related
 

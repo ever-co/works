@@ -10,7 +10,7 @@ the managed target does, what the operator has to set, and the RBAC its credenti
 ## How it works
 
 - **Plugin.** A builtin plugin, `k8s-apps-tier` (`packages/plugins/k8s-apps-tier`), declares the
-  `deployment` and `apps-tier` capabilities.
+  `deployment`, `apps-tier` and `app-dependency` capabilities.
     - It reuses the Kubernetes plugin's App renderer, deployer, lifecycle and status reader, and serves
       the `ever-works-apps` target only.
     - It is hidden from the deploy-provider lists and refuses website deploys.
@@ -29,6 +29,7 @@ the managed target does, what the operator has to set, and the RBAC its credenti
         - `ew-allow-same-namespace`;
         - `ew-allow-egress`, which allows DNS and the internet but no cluster-internal ranges;
         - `ew-allow-ingress`, which admits traffic **only from the ingress controller's namespace**;
+        - `ew-allow-deps`, which lets the App's pods reach its dependencies and its own published address;
     - the workloads themselves. Every pod runs as non-root, drops all capabilities, uses the
       `RuntimeDefault` seccomp profile and runs in the tier's `runtimeClassName`.
 - **Host.** The app is published at `<label>.<EVER_WORKS_APPS_MANAGED_DOMAIN>`, through an Ingress of
@@ -45,14 +46,15 @@ the managed target does, what the operator has to set, and the RBAC its credenti
 - **Web.** The Deploy tab's target card enables **Ever Works (managed)** when `GET
 /api/works/:id/app-target` reports `eligibility.managed.eligible: true`.
 
-## Dependencies (Postgres, Redis, object storage)
+## Dependencies (Postgres, Redis, object storage, mail) {#dependencies-postgres-redis-object-storage}
 
 An App spec's `dependencies` are provisioned **inside the App's own `ewapp-*` namespace** by the
 same in-cluster providers the Kubernetes plugin uses on Your cluster:
 
 - the inline Postgres, or a CloudNativePG `Cluster` when the operator's CRD is served;
 - Redis;
-- an S3-compatible object store.
+- an S3-compatible object store;
+- mail (SMTP): a mail sink in the namespace that keeps every message and sends nothing on, or your own SMTP server when you enter its details.
 
 The `k8s-apps-tier` plugin publishes these providers for the `ever-works-apps` target only (labelled
 **On Ever Works**). The dependency job runs in the isolated worker and dials them with the platform
@@ -62,7 +64,7 @@ credential, through the same runtime facade as deploys. As a result:
 - the namespace's NetworkPolicies make them reachable from the App's own pods only;
 - they are **deleted with the namespace** when the App is removed.
 
-The quota defaults below are sized for an App plus all three dependencies at their default sizes:
+The quota defaults below are sized for an App plus the three dependencies that keep a volume, at their default sizes (the mail sink keeps none):
 Postgres 10Gi, Redis 1Gi, object storage 20Gi.
 
 **Cluster prerequisite — a StorageClass that can actually provision.** The Postgres, Redis and
@@ -126,10 +128,13 @@ shell environment.
 
 | Variable group                                                                                                                 | Set it on                                                                                                                                                                                                                              |
 | ------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `EVER_WORKS_APP_WORKS_ENABLED`                                                                                                 | The Trigger.dev env stores **and** the API (inline `env`, as below), plus the web deployment when it has no PostHog key. The worker reads its own copy; see the note under this table.                                                 |
 | `EVER_WORKS_APPS_MANAGED_KUBECONFIG` (secret)                                                                                  | The Trigger.dev **staging / prod** env stores of the project above. Nowhere else.                                                                                                                                                      |
 | `EVER_WORKS_APPS_MANAGED_ENABLED`, `…_DOMAIN`, `…_SCOPE`                                                                       | The Trigger.dev env stores **and** the API. The API is `ever-works-app-{dev,stage,prod}`; set them on the inline `env` of its Deployment in `ever-co/k8s-gitops`. They are not secrets, so they do not go in `ever-works-app-secrets`. |
 | `EVER_WORKS_APPS_MAX_PER_USER`, `EVER_WORKS_APPS_MAX_PER_PAID_USER`, `EVER_WORKS_APPS_MANAGED_REQUIRE_PAID_PLAN`               | The API (inline `env`, as above). The worker's re-check asks the API, so the worker needs none of them.                                                                                                                                |
 | `…_RUNTIME_CLASS`, `…_INGRESS_CLASS`, `…_INGRESS_NAMESPACE`, `…_SERVICE_ACCOUNT`, `…_NAMESPACE_ROLE`, `…_QUOTA_*`, `…_LIMIT_*` | The Trigger.dev env stores. Only the worker renders and applies objects.                                                                                                                                                               |
+
+**`EVER_WORKS_APP_WORKS_ENABLED` is easy to miss in the env stores**, because the API has it and nothing fails loudly without it. Two scheduled tasks check it in the worker before they do anything: `app-health-poll` (every minute) and `app-build-sweep` (every two minutes). With the variable missing from an environment's store, both runs still show as completed, and their output says why nothing happened: `status: skipped` with `reason: app_works_disabled` (the health poll) or `reason: appWorksDisabled` (the sweep). Until it is set, no App Work in that environment is health-checked, expired cache rows are not swept, and a requested Build that nothing dispatched is neither retried nor marked lost. A store change applies to the next run; no worker deploy is needed.
 
 ## Who may run an App on the tier
 

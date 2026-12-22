@@ -89,7 +89,10 @@ import {
     type FleetTaskWorkspaceSpec,
     type TaskAcceptanceCheck,
 } from '@ever-works/contracts';
-import { agentTaskRequiredCapabilities } from './fleet-agent-task-capabilities';
+import {
+    agentTaskRequiredCapabilities,
+    legacyAgentTaskRunsShellCommands,
+} from './fleet-agent-task-capabilities';
 import { FleetPushCredentialService } from './fleet-push-credential.service';
 import {
     describeDelegationScopeNarrowing,
@@ -217,11 +220,6 @@ const RESERVED_NAME_LINE_END = `${SPACE}*(?:\\(|:|$)`;
 /** `# OWNER ANSWER`, `> ## Workspace (fleet node)` — ATX headings naming a reserved section. */
 const RESERVED_SECTION_HEADING = new RegExp(
     `^([\\p{Zs}\\t>]*)(#{1,6})(?=${SPACE}*(?:${RESERVED_SECTION_NAMES})${RESERVED_NAME_LINE_END})`,
-    'gimu',
-);
-/** `OWNER ANSWER` underlined with `===` / `---` — the setext spelling of the same heading. */
-const RESERVED_SETEXT_HEADING = new RegExp(
-    `^([\\p{Zs}\\t>]*(?:${RESERVED_SECTION_NAMES})${SPACE}*\\r?\\n[\\p{Zs}\\t>]*)([=\\-]{2,})`,
     'gimu',
 );
 /** `BEGIN`/`END` naming one of THIS planner's fences, anywhere on a line, whatever dashes surround it. */
@@ -711,15 +709,22 @@ export class FleetAgentTaskPlannerService implements FleetAgentTaskPlanner {
      * router can count only the nodes that could lease it. Mirrors what
      * {@link plan} + `enqueueAgentTask` produce through the ONE shared
      * `agentTaskRequiredCapabilities`: the provider tag in `model-cli`
-     * mode, the operator's config tags otherwise.
+     * mode, the operator's config tags otherwise. In the legacy `command`
+     * mode the operator's command step adds `shell-commands` (control 18);
+     * a `model-cli` plan's setup and checks are only known once it is built,
+     * so the dispatcher routes such a plan again.
      */
     async requirements(
         payload: AgentTaskExecuteDispatchPayload,
     ): Promise<FleetAgentTaskRequirements> {
         const settings = await this.resolveSettings(payload.userId);
+        const modelCli = settings.mode === 'model-cli';
         return {
             requiredCapabilities: agentTaskRequiredCapabilities(
-                settings.mode === 'model-cli' ? settings.provider : null,
+                modelCli ? settings.provider : null,
+                {
+                    shellCommands: !modelCli && legacyAgentTaskRunsShellCommands(),
+                },
             ),
         };
     }
@@ -2756,7 +2761,8 @@ const REFUSAL_AGENT_NAME_MAX_CODE_POINTS = 64;
  * None of them is visible, and an override would reverse the rest of the
  * message for every member who reads the run.
  */
-const INVISIBLE_FORMAT_CONTROLS = /[؜​-‏‪-‮⁠-⁤⁦-⁩﻿]/g;
+const INVISIBLE_FORMAT_CONTROLS =
+    /[\u061c\u200b-\u200f\u202a-\u202e\u2060-\u2064\u2066-\u2069\ufeff]/g;
 
 /**
  * The owner-chosen Agent name as a push-scope refusal quotes it.

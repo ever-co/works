@@ -12,10 +12,16 @@ onlyBuiltDependencies:
   - '@swc/core'
   - '@tailwindcss/oxide'
   - bcrypt
-  - better-sqlite3
   - core-js
   - esbuild
   - msgpackr-extract
   - protobufjs
   - sharp
   - sqlite3
+
+# better-sqlite3 13 loads the N-API binary it ships in prebuilds/ (glibc, musl, macOS and Windows, x64 and arm64) and
+# needs no install step. Allowed to build, pnpm would compile it from its binding.gyp, which needs Python and a C++
+# toolchain that node:26-alpine images do not have. The root package.json overrides TypeORM's peer range to 13, so
+# no 12.x copy (which did need its install script) is left.
+ignoredBuiltDependencies:
+  - better-sqlite3

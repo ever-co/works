@@ -81,6 +81,12 @@ const UNSCOPED_BFF_CALL =
 const UNSCOPED_XHR =
     'XMLHttpRequest cannot carry the x-ever-workspace selector unless you set it explicitly. Prefer browserApiFetch; if you need XHR for upload progress, call applyBrowserWorkspaceScope and setRequestHeader for each entry, and say so in a comment.';
 
+// next/link and next/navigation's router send `/works/1` as written, dropping
+// the tab's `/org/<slug>` prefix: inside an Organization that was a jump to the
+// personal workspace, which the switcher showed as "some other organization".
+const WORKSPACE_UNAWARE_NAVIGATION =
+    "Use Link / useRouter from '@/i18n/navigation': they keep the tab's /org/<slug> workspace prefix on in-app links.";
+
 /**
  * Turning the lint gate ON at today's level.
  *
@@ -167,6 +173,31 @@ const eslintConfig = [
                 {
                     selector: 'NewExpression[callee.name="XMLHttpRequest"]',
                     message: UNSCOPED_XHR,
+                },
+            ],
+        },
+    },
+    {
+        files: ['src/**/*.{ts,tsx}'],
+        ignores: [
+            // The wrappers themselves are built on these imports.
+            'src/i18n/**',
+            // Specs mock the modules by name.
+            'src/**/*.spec.ts',
+            'src/**/*.spec.tsx',
+        ],
+        rules: {
+            'no-restricted-imports': [
+                'error',
+                {
+                    paths: [
+                        { name: 'next/link', message: WORKSPACE_UNAWARE_NAVIGATION },
+                        {
+                            name: 'next/navigation',
+                            importNames: ['useRouter'],
+                            message: WORKSPACE_UNAWARE_NAVIGATION,
+                        },
+                    ],
                 },
             ],
         },

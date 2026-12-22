@@ -1,5 +1,5 @@
+import { Link } from '@/i18n/navigation';
 import { getTranslations } from 'next-intl/server';
-import Link from 'next/link';
 import { kbAPI } from '@/lib/api/kb';
 import { ApiResponseError } from '@/lib/api/server-api';
 import { cn } from '@/lib/utils/cn';

@@ -77,11 +77,14 @@ import {
     type AppSpecIssueCode,
     type AppSpecSeverity,
     type AppSpecSourceRelation,
+    type AppSpecV2Issue,
+    type AppSpecV2Reading,
     type AppSpecValidationMode,
     type AppSpecValidationStatus,
 } from '@ever-works/contracts';
+import { appSpecVersionOf, newestAppSpecVersion } from '@ever-works/contracts/app-spec';
 import { z } from 'zod/v4';
-import { isAlias, isMap, isScalar, isSeq, LineCounter, parseDocument } from 'yaml';
+import { isAlias, isMap, isScalar, isSeq, LineCounter, parseDocument, type Document } from 'yaml';
 import { assertNoRecursiveAlias } from '../works-yaml';
 import { scanForSecrets } from '../../utils/secret-scan';
 import { describeIssue, suggestKey, type AppSpecIssueParams } from './app-spec.issues';
@@ -99,6 +102,23 @@ import {
 } from './app-spec.rules';
 import { APP_SPEC_ISSUE_ROOT } from './app-spec.refs';
 import { appSpecSchema, stripExtensionKeys } from './app-spec.schema';
+import {
+    appSpecV2FactsOf,
+    productIssuesOf,
+    readAppSpecV2,
+    readAppSpecV2Switch,
+} from './v2/app-spec-v2.read';
+import {
+    appSpecV2YamlRefusalOf,
+    appSpecV2YamlValueOf,
+    appSpecVersionBlockInDocument,
+} from './v2/app-spec-v2.yaml-step';
+import {
+    APP_SPEC_TEXT_NOT_UTF8,
+    appSpecTextOfBytes,
+    type AppSpecTextNotUtf8,
+    type AppSpecTextOfBytes,
+} from './v2/app-spec-v2.text-bytes';
 
 // ---------------------------------------------------------------------------
 // Versions, modes and the context
@@ -215,6 +235,19 @@ export interface AppSpecValidationResult {
      * which"). Empty when nothing was suppressed.
      */
     readonly suppressedRules: readonly string[];
+    /**
+     * APW-18 T4: the `appSpecVersion` the file declares, present only when the version 2 reader read it. A version 1
+     * result has neither this nor {@link AppSpecValidationResult.appSpecV2}, so it stays as it was (FR-2).
+     */
+    readonly appSpecVersion?: number;
+    /** APW-18 T4: the version 2 reading — every problem as the shared rules give it, and the typed document. */
+    readonly appSpecV2?: AppSpecV2Reading;
+    /**
+     * APW-18 T6 (FR-6): present, and `true`, only when {@link AppSpecValidationOptions.acceptNewer} applied: the file
+     * declares a version newer than the version 2 reader knows, a manager accepted it, and its one
+     * `newer_version_not_effective` was left out.
+     */
+    readonly newerAccepted?: true;
 }
 
 /** What {@link validateAppSpecDocument} and {@link validateAppSpecObject} accept. */
@@ -232,6 +265,21 @@ export interface AppSpecValidationOptions {
      * the comparison is skipped, exactly as an unknown context field is.
      */
     readonly rootKind?: string | null;
+    /**
+     * APW-18 T4: read a file that declares a newer `appSpecVersion` with the version 2 reader. Absent or `null`: the
+     * switch `EVER_WORKS_APP_SPEC_V2_ENABLED`, read now (off by default).
+     */
+    readonly appSpecV2?: boolean | null;
+    /**
+     * APW-18 T6 (FR-6): a manager accepted this exact file as it is read (its hash is the state's
+     * `acceptedNewerHash`). Only the version 2 reader honours it, for a file newer than it knows: the one
+     * `newer_version_not_effective` is left out, the rest is checked, and every unknown block stays listed as
+     * `unknown_field_newer_version`. Under T7 option (b) the reading still never comes into force by itself.
+     *
+     * The version 1 pipeline ignores it: with the switch off a newer file is never accepted (an ignored `access`,
+     * network or policy block could make an App less restricted than its author wrote).
+     */
+    readonly acceptNewer?: boolean;
 }
 
 // ---------------------------------------------------------------------------
@@ -1638,6 +1686,23 @@ function runPipeline(
         ...(input.envelope === null || input.envelope === undefined ? [] : [input.envelope]),
         ...input.leading,
     ];
+    // APW-18 FR-6, FR-65: a document that declares a newer version than this
+    // reader knows never comes into force by itself. Read as version 1 it would
+    // lose every block this reader does not know (a version 2 file's `access`
+    // among them), so the one error below keeps the last effective version, while
+    // its unknown keys stay warnings and the rest is still checked, for a person
+    // to read.
+    if (mapping.newerVersion !== null) {
+        structural.push({
+            code: 'newer_version_not_effective',
+            severity: 'error',
+            pointer: pointerOf(['appSpecVersion']),
+            params: {
+                appSpecVersion: mapping.newerVersion,
+                supported: APP_SPEC_SUPPORTED_VERSION,
+            },
+        });
+    }
     const parsed = appSpecSchema.safeParse(stripped);
     if (!parsed.success) {
         for (const issue of parsed.error.issues) {
@@ -1755,6 +1820,168 @@ function positionFor(
 }
 
 // ---------------------------------------------------------------------------
+// Version 2 (APW-18 T4)
+// ---------------------------------------------------------------------------
+
+/**
+ * The version a block is read by when the version 2 reader takes it, the switch on: the number it declares when that is
+ * above {@link APP_SPEC_SUPPORTED_VERSION} (exactly the files that are `newer_version_not_effective` with the switch
+ * off), or the newest version when it states one that is not a version (a text, a boolean, a fraction, `null`, a block),
+ * as the shared rules read it (S1 §1; decided by the lead on 2026-12-20). `null` sends the file to the version 1
+ * pipeline, unchanged: also a block without `appSpecVersion`, which is version 1.
+ */
+function version2Of(specBlock: unknown, options: AppSpecValidationOptions): number | null {
+    if (!isPlainObject(specBlock)) return null;
+    const on = options.appSpecV2 ?? readAppSpecV2Switch();
+    if (!on) return null;
+    const declared = versionOf(specBlock);
+    if (declared !== null && declared > APP_SPEC_SUPPORTED_VERSION) return declared;
+    const statesNoVersion =
+        Object.prototype.hasOwnProperty.call(specBlock, 'appSpecVersion') &&
+        appSpecVersionOf({ spec: specBlock }) === undefined;
+    return statesNoVersion ? newestAppSpecVersion : null;
+}
+
+/**
+ * The version a parsed `.works/works.yml` is read by when the version 2 reader takes it — the gate of S1 §1 as
+ * {@link validateAppSpecDocument} applies it — or `null` (version 1, or the switch off). The writer holds a file of
+ * version 2 and newer to the stricter round trip by it (APW-18, decided by the lead on 2026-12-20).
+ */
+export function appSpecVersion2OfDocument(
+    document: Document,
+    options: Pick<AppSpecValidationOptions, 'appSpecV2'> = {},
+): number | null {
+    let raw: unknown;
+    try {
+        raw = document.toJS({ maxAliasCount: APP_SPEC_YAML_MAX_ALIASES });
+    } catch {
+        return version2Of(appSpecVersionBlockInDocument(document), options);
+    }
+    return isPlainObject(raw) ? version2Of(raw['spec'], options) : null;
+}
+
+/**
+ * The result of a version 2 file. Counts and status cover every problem of the reading; `spec` stays `null`, so the
+ * evaluation keeps the last effective version until it knows version 2 (T7).
+ */
+function version2Result(
+    document: Readonly<Record<string, unknown>>,
+    declaredVersion: number,
+    lookup: AppSpecRulePositionLookup | null,
+    leading: readonly StructuralFinding[],
+    options: AppSpecValidationOptions,
+): AppSpecValidationResult {
+    const { reading, errorCount, warningCount, truncated, newerAccepted } = readAppSpecV2({
+        document,
+        declaredVersion,
+        acceptNewer: options.acceptNewer === true,
+        facts: appSpecV2FactsOf(options.context, normaliseMode(options.mode)),
+        positionOf: (pointer) => positionFor(pointer, lookup),
+        fileProblems: leading.map((item) => ({
+            code: item.code,
+            pointer: item.pointer,
+            ...describeIssue(item.code, item.params ?? {}),
+            ...(item.params === undefined ? {} : { params: item.params }),
+        })),
+    });
+    return {
+        status: errorCount > 0 ? 'invalid' : warningCount > 0 ? 'valid_with_warnings' : 'valid',
+        issues: productIssuesOf(reading),
+        errorCount,
+        warningCount,
+        truncated,
+        spec: null,
+        rulesRan: true,
+        suppressedRules: [],
+        appSpecVersion: declaredVersion,
+        appSpecV2: reading,
+        ...(newerAccepted ? { newerAccepted: true as const } : {}),
+    };
+}
+
+/**
+ * A file of version 2 or newer, read through the YAML step of S1 §1 (APW-18, decided by the lead on 2026-12-20).
+ *
+ * `document` is the one today's reading composed; the step only adds its refusals. A refused file is refused whole:
+ * the rules do not run (as for today's four fatal inputs), and the result still says which version the file declares,
+ * with the one problem in its reading. A file the step accepts is read by the version 2 reader.
+ *
+ * `notUtf8` is the first byte of the file that is not UTF-8, when the reader had the bytes
+ * ({@link validateAppSpecBytes}): a document is UTF-8 (S1 §1), so that byte refuses the file before anything else.
+ */
+function strictVersion2Result(
+    text: string,
+    document: ReturnType<typeof parseDocument>,
+    counter: LineCounter,
+    lookup: AppSpecRulePositionLookup,
+    declaredVersion: number,
+    rootKind: string | null,
+    options: AppSpecValidationOptions,
+    notUtf8: AppSpecTextNotUtf8 | null,
+): AppSpecValidationResult {
+    const refusal =
+        notUtf8 === null
+            ? appSpecV2YamlRefusalOf(text, document)
+            : {
+                  code: 'yaml_syntax' as const,
+                  pointer: DOCUMENT_POINTER,
+                  offset: notUtf8.offset,
+                  params: { reason: APP_SPEC_TEXT_NOT_UTF8 },
+              };
+    if (refusal === null) {
+        let value: unknown = null;
+        try {
+            value = appSpecV2YamlValueOf(document);
+        } catch {
+            // FR-8: never expected (the step bounded the aliases); a file whose value cannot be made is refused whole.
+        }
+        if (isPlainObject(value)) {
+            return version2Result(value, declaredVersion, lookup, [], options);
+        }
+    }
+    const position =
+        refusal !== null && refusal.code === 'yaml_syntax'
+            ? positionOfYamlError({ pos: [refusal.offset] }, counter)
+            : null;
+    const fatal: StructuralFinding =
+        refusal === null
+            ? { code: 'yaml_syntax', severity: 'error', pointer: DOCUMENT_POINTER }
+            : {
+                  code: refusal.code,
+                  severity: 'error',
+                  pointer: refusal.pointer,
+                  params: {
+                      ...(refusal.params ?? {}),
+                      ...(position === null
+                          ? {}
+                          : { line: position.line, column: position.column }),
+                  },
+              };
+    const result = runPipeline({ specBlock: null, lookup, rootKind, fatal, leading: [] }, options);
+    return {
+        ...result,
+        appSpecVersion: declaredVersion,
+        appSpecV2: {
+            appSpecVersion: declaredVersion,
+            document: null,
+            issues: result.issues.map((issue): AppSpecV2Issue => ({ ...issue })),
+        },
+    };
+}
+
+/**
+ * Every problem of a result: the version 2 reading's own list when there is one, else `issues`. Since T5 every code
+ * of the shared rules is in `APP_SPEC_ISSUE_CODES`, so for a version 2 result the two lists agree on the errors and
+ * warnings; the reading's own list adds the notes (`info`) and each problem's `rule` and `fix`, which is why a caller
+ * that shows problems still uses this.
+ */
+export function appSpecProblemsOf(
+    result: AppSpecValidationResult,
+): readonly (AppSpecIssue | AppSpecV2Issue)[] {
+    return result.appSpecV2?.issues ?? result.issues;
+}
+
+// ---------------------------------------------------------------------------
 // The two entry points
 // ---------------------------------------------------------------------------
 
@@ -1775,6 +2002,42 @@ export function validateAppSpecDocument(
     text: unknown,
     options: AppSpecValidationOptions = {},
 ): AppSpecValidationResult {
+    return validateText(text, options, null);
+}
+
+/**
+ * Validate `.works/works.yml` from its **bytes**, for a reader that has them (APW-18; S1 §1: a document is UTF-8).
+ *
+ * A file that is UTF-8 is validated exactly as its text is by {@link validateAppSpecDocument}. For one that is not, the
+ * size is the bytes', and a file of version 2 or newer (the switch on) is refused whole with `yaml_syntax` at its first
+ * byte that is not UTF-8: `reason` `NOT_UTF8`, with that place's line and column. A version 1 file reads as today, each
+ * such byte a U+FFFD. Never throws.
+ *
+ * `bytes` is `null` for a file the reader did not download because its `size` is above
+ * {@link APP_SPEC_FILE_MAX_BYTES} (`getFileBytes` with that limit): it is refused with `file_too_large` and
+ * `params.bytes` = `size` by the same check that measures a file read whole, before anything else.
+ */
+export function validateAppSpecBytes(
+    bytes: Uint8Array | null,
+    options: AppSpecValidationOptions = {},
+    size?: number,
+): AppSpecValidationResult {
+    if (bytes === null) {
+        return validateText('', options, { text: '', bytes: size ?? 0, notUtf8: null });
+    }
+    if (!(bytes instanceof Uint8Array)) {
+        return validateText(bytes, options, null);
+    }
+    const read = appSpecTextOfBytes(bytes);
+    return validateText(read.text, options, read);
+}
+
+/** Both entry points: `read` is the bytes' reading when the caller had them, `null` for a text. */
+function validateText(
+    text: unknown,
+    options: AppSpecValidationOptions,
+    read: AppSpecTextOfBytes | null,
+): AppSpecValidationResult {
     const rootKind = options.rootKind ?? null;
 
     // ── 256 KiB (§2.5:78, FR-7) ────────────────────────────────────────────
@@ -1791,7 +2054,7 @@ export function validateAppSpecDocument(
         );
     }
 
-    const bytes = Buffer.byteLength(text, 'utf8');
+    const bytes = read?.bytes ?? Buffer.byteLength(text, 'utf8');
     if (bytes > APP_SPEC_FILE_MAX_BYTES) {
         return runPipeline(
             {
@@ -1869,9 +2132,28 @@ export function validateAppSpecDocument(
     // An alias that points into its own anchor builds a value that contains
     // itself (as a merge source, `toJS` expands it forever): refused as a YAML
     // problem before anything is expanded.
+    // A file of version 2 that today's reading cannot turn into a value (an alias inside its own anchor or naming no
+    // anchor, more aliases than today's limit) is still read by the strict step, which names the place.
+    const strictFromTree = (): AppSpecValidationResult | null => {
+        const version2 = version2Of(appSpecVersionBlockInDocument(document), options);
+        return version2 === null
+            ? null
+            : strictVersion2Result(
+                  text,
+                  document,
+                  counter,
+                  lookup,
+                  version2,
+                  rootKind,
+                  options,
+                  read?.notUtf8 ?? null,
+              );
+    };
     try {
         assertNoRecursiveAlias(document, '.works/works.yml');
     } catch (error) {
+        const strict = strictFromTree();
+        if (strict !== null) return strict;
         return runPipeline(
             { specBlock: null, lookup, rootKind, fatal: yamlSyntaxFinding(error), leading: [] },
             options,
@@ -1888,6 +2170,10 @@ export function validateAppSpecDocument(
         // is 100 expansions and accepted, and one with 101 is refused.
         raw = document.toJS({ maxAliasCount: APP_SPEC_YAML_MAX_ALIASES });
     } catch (error) {
+        // APW-18: the alias limit of a version 2 file is higher than today's, and an alias that names no anchor has a
+        // place in it, so its version is read from the document as today's reading composed it.
+        const strict = strictFromTree();
+        if (strict !== null) return strict;
         if (isAliasExpansionError(error)) {
             const pointer = firstAliasPointer(document.contents) ?? DOCUMENT_POINTER;
             return runPipeline(
@@ -1910,6 +2196,26 @@ export function validateAppSpecDocument(
             { specBlock: null, lookup, rootKind, fatal: yamlSyntaxFinding(error), leading: [] },
             options,
         );
+    }
+
+    // ── version 2 and newer: the YAML step of S1 §1 (APW-18) ───────────────
+    // Today's reading decides whether a file is of version 2: it declares 2 or more, or states a version that is not
+    // one (S1 §1). The switch on, such a file is read by the strict step instead of the rest of today's (decided by
+    // the lead on 2026-12-20). A version 1 file, one without `appSpecVersion` too, goes on below, unchanged.
+    if (isPlainObject(raw) && isPlainObject(raw['spec'])) {
+        const version2 = version2Of(raw['spec'], options);
+        if (version2 !== null) {
+            return strictVersion2Result(
+                text,
+                document,
+                counter,
+                lookup,
+                version2,
+                rootKind,
+                options,
+                read?.notUtf8 ?? null,
+            );
+        }
     }
 
     // ── depth (§2.5:78, FR-7) ──────────────────────────────────────────────
@@ -2019,7 +2325,8 @@ export function validateAppSpecDocument(
  *
  * Either way the issues carry no `line`/`column`: there is no file to point into,
  * and a consumer renders the `displayPath` without a link. The depth limit of
- * §2.5 still applies, measured on what was handed over.
+ * §2.5 still applies to a version 1 block, measured on what was handed over; for
+ * version 2 and newer depth is the shared rules' (APW-18).
  */
 export function validateAppSpecObject(
     obj: unknown,
@@ -2030,6 +2337,14 @@ export function validateAppSpecObject(
         Object.prototype.hasOwnProperty.call(obj, 'spec') &&
         isPlainObject(obj['spec']);
     const specBlock = asDocument ? (obj as Record<string, unknown>)['spec'] : obj;
+
+    // Version 2 and newer: depth is the shared rules' (one issue at the first place too deep, as in the text path;
+    // decided by the lead on 2026-12-20). Version 1 keeps the check below.
+    const version2 = version2Of(specBlock, options);
+    if (version2 !== null) {
+        const document = asDocument ? (obj as Record<string, unknown>) : { spec: specBlock };
+        return version2Result(document, version2, null, [], options);
+    }
 
     const deepest = deepestDepth(specBlock);
     if (deepest.depth > APP_SPEC_MAX_DEPTH) {

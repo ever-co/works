@@ -1,5 +1,6 @@
 'use client';
 
+import { useRouter } from '@/i18n/navigation';
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { useTranslations } from 'next-intl';
 import { cn } from '@/lib/utils/cn';
@@ -12,7 +13,6 @@ import {
     markAllNotificationsAsRead,
     dismissNotification,
 } from '@/app/actions/notifications';
-import { useRouter } from 'next/navigation';
 import { toast } from 'sonner';
 import { formatDistanceToNow } from 'date-fns';
 import { Bell, X } from 'lucide-react';

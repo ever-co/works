@@ -1,4 +1,6 @@
 import type { RuntimeLayoutSummary, ServiceId } from '../shared/ipc-contract';
+import type { LocalPorts } from './local-ports';
+import { serviceListenEnv } from './local-ports';
 import { resolveServiceCommand } from './process-manager';
 
 /**
@@ -201,6 +203,8 @@ export interface ServiceLaunch {
 	cwd: string;
 	/** Extra env for this process (merged over the generated env file entries). */
 	env?: Record<string, string>;
+	/** Whether to start it through a shell; unset means the supervisor's platform default. */
+	shell?: boolean;
 }
 
 export interface ServiceLaunchOptions {
@@ -210,6 +214,8 @@ export interface ServiceLaunchOptions {
 	 * which is why a bundled install needs no Node.js on the host.
 	 */
 	nodeExecPath: string;
+	/** The ports this start uses (`pickLocalPorts`): each service gets its own listen port and loopback address. */
+	ports: LocalPorts;
 }
 
 /**
@@ -222,6 +228,8 @@ export function resolveServiceLaunch(
 	io: LayoutIo,
 	options: ServiceLaunchOptions
 ): ServiceLaunch | undefined {
+	const listenEnv = serviceListenEnv(id, options.ports);
+
 	if (layout.kind === 'bundled' && layout.bundleRoot && layout.manifest) {
 		const entry = id === 'api' ? layout.manifest.api : layout.manifest.web;
 		if (!entry) {
@@ -232,12 +240,15 @@ export function resolveServiceLaunch(
 			args: [io.join(layout.bundleRoot, entry.entry)],
 			cwd: io.join(layout.bundleRoot, entry.cwd),
 			// Runs the Electron binary as a plain Node.js runtime.
-			env: { ELECTRON_RUN_AS_NODE: '1' }
+			env: { ELECTRON_RUN_AS_NODE: '1', ...listenEnv },
+			// An executable path, not a shim: no shell, which would split `Ever Works Desktop.exe` (and an install
+			// under `C:\Program Files`) at the spaces.
+			shell: false
 		};
 	}
 
 	if (layout.kind === 'repo' && layout.repoRoot) {
-		return resolveServiceCommand(id, layout.repoRoot, io.exists, io.join);
+		return { ...resolveServiceCommand(id, layout.repoRoot, io.exists, io.join), env: listenEnv };
 	}
 
 	return undefined;

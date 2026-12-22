@@ -2,6 +2,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('@/lib/auth/cookies', () => ({
     getAuthAccessCookie: vi.fn(),
+    hostOnlyCookieName: (name: string) => name,
+    isPublicUrlHttps: () => false,
 }));
 
 vi.mock('@/lib/constants', () => ({
@@ -88,25 +90,70 @@ describe('/api/users/me/scope BFF', () => {
         });
     });
 
-    it('accepts an explicit Organization selector without Referer and overwrites spoofing', async () => {
-        const response = await POST(
-            makeRequest(JSON.stringify({ organizationSlug: 'ever' }), 'org:ever'),
-        );
+    // The selection belongs to the account, not to the tab: it is asked in the
+    // personal scope from any tab, so a tab on a deleted Organization (whose
+    // slug the API can no longer resolve) can still switch away.
+    it.each([
+        ['an Organization tab', 'org:ever', undefined],
+        ['a tab without a selector', null, undefined],
+        ['a stale selector', 'org:ever', 'http://web.example/org/yo/dashboard'],
+    ])(
+        'switches from %s, in the personal scope, overwriting spoofing',
+        async (_, selector, referer) => {
+            const response = await POST(
+                makeRequest(JSON.stringify({ organizationSlug: 'ever' }), selector, referer),
+            );
 
-        expect(response.status).toBe(200);
-        const init = fetchMock.mock.calls[0][1] as RequestInit;
-        expect((init.headers as Headers).get('x-scope-slug')).toBe('ever');
+            expect(response.status).toBe(200);
+            const init = fetchMock.mock.calls[0][1] as RequestInit;
+            expect((init.headers as Headers).get('x-scope-slug')).toBe('@personal');
+            expect((init.headers as Headers).get('x-ever-workspace')).toBeNull();
+        },
+    );
+
+    it('copies a confirmed Organization selection into the browser selection cookie', async () => {
+        const response = await POST(makeRequest(JSON.stringify({ organizationSlug: 'ever' })));
+
+        const cookie = response.headers.get('set-cookie') ?? '';
+        // `:` travels URL-encoded; `request.cookies` decodes it on the way back in.
+        expect(cookie).toMatch(/^everworks_workspace=[0-9a-f]{32}\.org%3Aever;/);
+        expect(cookie).toMatch(/HttpOnly/i);
+        expect(cookie).toMatch(/SameSite=lax/i);
+        expect(cookie).toMatch(/Path=\//);
+        expect(response.headers.get('cache-control')).toBe('no-store');
     });
 
-    it('fails closed on a missing or stale browser selector', async () => {
-        const missing = await POST(makeRequest('{}', null));
-        expect(missing.status).toBe(400);
-
-        const stale = await POST(
-            makeRequest('{}', 'org:ever', 'http://web.example/org/yo/dashboard'),
+    it('copies a confirmed personal selection, and the GET answer too', async () => {
+        fetchMock.mockResolvedValueOnce(
+            new Response(
+                JSON.stringify({
+                    tenantId: 'tenant-1',
+                    organizationId: null,
+                    organizationSlug: null,
+                }),
+                { status: 200, headers: { 'content-type': 'application/json' } },
+            ),
         );
-        expect(stale.status).toBe(400);
-        expect(fetchMock).not.toHaveBeenCalled();
+
+        const response = await GET(makeRequest());
+
+        expect(response.headers.get('set-cookie')).toMatch(
+            /^everworks_workspace=[0-9a-f]{32}\.personal;/,
+        );
+    });
+
+    it('never writes the selection cookie from a refused switch', async () => {
+        fetchMock.mockResolvedValueOnce(
+            new Response(JSON.stringify({ message: 'Organization not found' }), {
+                status: 404,
+                headers: { 'content-type': 'application/json' },
+            }),
+        );
+
+        const response = await POST(makeRequest(JSON.stringify({ organizationSlug: 'foreign' })));
+
+        expect(response.status).toBe(404);
+        expect(response.headers.get('set-cookie')).toBeNull();
     });
 
     it('returns 401 without making an upstream request when the auth cookie is absent', async () => {

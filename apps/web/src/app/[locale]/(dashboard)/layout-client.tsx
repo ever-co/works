@@ -7,6 +7,11 @@ import { useTranslations } from 'next-intl';
 import DashboardToasts from './toasts';
 import { DashboardSidebar } from '@/components/dashboard/DashboardSidebar';
 import { DashboardHeader } from '@/components/dashboard/DashboardHeader';
+import {
+    screenIsDesktop,
+    toggledSidebarOpen,
+    type SidebarOpenState,
+} from '@/components/dashboard/sidebar-open';
 import { Footer } from '@/components/footer';
 import { HelpDrawer, type HelpDrawerTab } from '@/components/dashboard/HelpDrawer';
 import { HelpCenterProvider } from '@/components/help/HelpCenterProvider';
@@ -62,6 +67,7 @@ import { ChatRetentionContext, type ChatRetention } from '@/lib/ai/chat-disclosu
 import { DemoStrip, type DemoStripProps } from '@/components/demo/DemoStrip';
 import { SaveAccountStrip } from '@/components/anonymous/SaveAccountStrip';
 import { AnonymousAccountContext } from '@/lib/anonymous/anonymous-account-context';
+import { AccountRequiredToaster } from '@/components/anonymous/AccountRequiredToaster';
 import type { SaveAccountStripProps } from '@/lib/anonymous/types';
 import { JobRuntimeDegradedBanner } from '@/components/dashboard/JobRuntimeDegradedBanner';
 import { LicenceMembersNotice } from '@/components/dashboard/LicenceMembersNotice';
@@ -194,7 +200,7 @@ export function DashboardLayoutClient({
     // loses its conversations with it.
     const chatRetention: ChatRetention =
         demoStrip !== null || saveAccountStrip !== null ? 'temporary' : 'kept';
-    const [sidebarOpen, setSidebarOpen] = useState(true);
+    const [sidebarOpen, setSidebarOpen] = useState<SidebarOpenState>(null);
     const [helpOpen, setHelpOpen] = useState(false);
     // Tab the Help drawer opens on when a palette command asks for one.
     const [helpTab, setHelpTab] = useState<HelpDrawerTab | undefined>(undefined);
@@ -223,6 +229,10 @@ export function DashboardLayoutClient({
     const showsAppLauncherRail = useShowsAppLauncherRail(appLauncherEnabled);
     // The palette's "Open App Launcher" opens the drawer first when the mark is in it.
     const revealSidebar = useCallback(() => setSidebarOpen(true), []);
+    const toggleSidebar = useCallback(() => {
+        const isDesktop = screenIsDesktop();
+        setSidebarOpen((state) => toggledSidebarOpen(state, isDesktop));
+    }, []);
 
     // Server-authoritative onboarding state; mutated optimistically by the
     // wizard's own server-action calls and by close/dismiss handlers below.
@@ -581,7 +591,7 @@ export function DashboardLayoutClient({
                                 <DashboardSidebar
                                     user={user}
                                     isOpen={sidebarOpen}
-                                    onToggle={() => setSidebarOpen(!sidebarOpen)}
+                                    onToggle={toggleSidebar}
                                     isCollapsed={sidebarCollapsed}
                                     onCollapsedChange={handleSidebarCollapsedChange}
                                     onOpenHelp={openHelpFromSidebar}
@@ -720,10 +730,15 @@ export function DashboardLayoutClient({
                                             <DemoStrip {...demoStrip} />
                                         </>
                                     )}
-                                    {saveAccountStrip && <SaveAccountStrip {...saveAccountStrip} />}
+                                    {saveAccountStrip && (
+                                        <>
+                                            <AccountRequiredToaster />
+                                            <SaveAccountStrip {...saveAccountStrip} />
+                                        </>
+                                    )}
                                     <DashboardHeader
                                         user={user}
-                                        onMenuClick={() => setSidebarOpen(!sidebarOpen)}
+                                        onMenuClick={toggleSidebar}
                                         isSidebarOpen={sidebarOpen}
                                         onHelpClick={openHelpFromHeader}
                                         appLauncherEnabled={appLauncherEnabled}

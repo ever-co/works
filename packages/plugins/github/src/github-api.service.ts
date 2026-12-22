@@ -1,6 +1,7 @@
 import * as fs from 'node:fs';
 import { Octokit, RequestError } from 'octokit';
 import type {
+	GitFileBytes,
 	GitProviderRequestOptions,
 	GitRepository,
 	GitUser,
@@ -2081,6 +2082,32 @@ export class GitHubApiService {
 	}
 
 	/**
+	 * The commit sha a ref names (a tag, a branch or a sha), through
+	 * `repos.getCommit` — which peels an annotated tag to its commit, unlike
+	 * `git.getRef`. `per_page: 1` because only the commit's own `sha` is read, never
+	 * its file list. A 404 (no such repository or ref) and a 422 (GitHub's "No commit
+	 * found for SHA" for a ref it cannot resolve) are `null`; anything else throws.
+	 */
+	async getCommitShaForRef(
+		owner: string,
+		repo: string,
+		ref: string,
+		token: string,
+		baseUrl?: string
+	): Promise<string | null> {
+		const octokit = this.createOctokit(token, baseUrl);
+		try {
+			const { data } = await octokit.rest.repos.getCommit({ owner, repo, ref, per_page: 1 });
+			return typeof data?.sha === 'string' && /^[0-9a-f]{40}$/i.test(data.sha) ? data.sha.toLowerCase() : null;
+		} catch (err) {
+			if (err instanceof RequestError && (err.status === 404 || err.status === 422)) {
+				return null;
+			}
+			throw err;
+		}
+	}
+
+	/**
 	 * Open a pull request (APW-09 T1 — cross-repository head).
 	 *
 	 * Three additive options ride this call and NOTHING else changes about it:
@@ -3076,6 +3103,60 @@ export class GitHubApiService {
 			if ('content' in data && data.type === 'file') {
 				const content = Buffer.from(data.content, 'base64').toString('utf-8');
 				return { content, encoding: 'utf-8' };
+			}
+
+			return null;
+		} catch (err) {
+			if (err instanceof RequestError && err.status === 404) {
+				return null;
+			}
+			throw err;
+		}
+	}
+
+	/**
+	 * APW-18 — the same read as {@link getFileContent}, but the file's bytes as GitHub sent them (base64 undone, nothing
+	 * decoded), so a byte that is not UTF-8 reaches the caller unchanged. `null` for no such file or a path that is not
+	 * a file.
+	 *
+	 * The contents answer carries the file's `size` either way, so a file larger than `maxBytes` is answered with its
+	 * size and `bytes: null`, and nothing more is downloaded. Over 1 MB the contents API sends no content
+	 * (`encoding: 'none'`, `content: ''`); a file that size within `maxBytes` (or with none given) is then read through
+	 * the blob API by its `sha` (up to 100 MB), so it never reads as an empty file.
+	 */
+	async getFileBytes(
+		owner: string,
+		repo: string,
+		path: string,
+		token: string,
+		ref?: string,
+		baseUrl?: string,
+		maxBytes?: number
+	): Promise<GitFileBytes | null> {
+		const octokit = this.createOctokit(token, baseUrl);
+
+		try {
+			const { data } = await octokit.rest.repos.getContent({
+				owner,
+				repo,
+				path,
+				ref
+			});
+
+			if ('content' in data && data.type === 'file') {
+				const size = data.size;
+				if (maxBytes !== undefined && size > maxBytes) {
+					return { size, bytes: null };
+				}
+				if ((data.encoding === 'none' || data.content === '') && size > 0) {
+					const { data: blob } = await octokit.rest.git.getBlob({ owner, repo, file_sha: data.sha });
+					const bytes = new Uint8Array(
+						Buffer.from(blob.content, blob.encoding === 'base64' ? 'base64' : 'utf8')
+					);
+					return { size: bytes.length, bytes };
+				}
+				const bytes = new Uint8Array(Buffer.from(data.content, 'base64'));
+				return { size: bytes.length, bytes };
 			}
 
 			return null;

@@ -15,18 +15,24 @@ NestJS processes requests through a well-defined pipeline. Here is the order for
 
 ```
 Incoming Request
+  --> Express body-parser (1 MB default limit)
   --> Helmet Middleware (security headers)
   --> CORS Middleware
-  --> Express body-parser (10MB limit)
   --> Global Guards
-      ├── JwtAuthGuard (authentication)
-      └── ThrottlerGuard (rate limiting)
+      ├── AuthSessionGuard (authentication)
+      ├── SessionScopeGuard (Organization and Tenant scope)
+      ├── FleetRunOrgPinGuard (fleet-run token Organization pin)
+      ├── IntegrationPrincipalGuard (integration keys)
+      ├── ScopeOwnershipGuard (scope ownership)
+      ├── AccountRequiredGuard (saved account)
+      └── UserAwareThrottlerGuard (rate limiting)
   --> Route-specific Guards
-      └── CrmSyncGuard, LocalAuthGuard, etc.
+      └── CrmSyncGuard, SessionOnlyGuard, etc.
   --> Global Interceptors
       ├── LoggingInterceptor
       ├── SentryInterceptor
-      └── PostHogInterceptor
+      ├── PostHogInterceptor
+      └── IntegrationAuditInterceptor
   --> Global Pipes
       └── ValidationPipe
   --> Controller Method
@@ -35,57 +41,82 @@ Incoming Request
 
 ## Global Guards
 
-Global guards are registered in `ApiModule` using the `APP_GUARD` token:
+Global guards are registered in `ApiModule` using the `APP_GUARD` token, and run in this order:
 
 ```typescript
 @Module({
 	providers: [
-		{ provide: APP_GUARD, useClass: JwtAuthGuard },
-		{ provide: APP_GUARD, useClass: ThrottlerGuard }
+		{ provide: APP_GUARD, useClass: AuthSessionGuard },
+		// SessionScopeGuard, FleetRunOrgPinGuard, IntegrationPrincipalGuard, ScopeOwnershipGuard, AccountRequiredGuard
+		{ provide: APP_GUARD, useClass: UserAwareThrottlerGuard }
 	]
 })
 export class ApiModule {}
 ```
 
-### JwtAuthGuard
+### AuthSessionGuard
 
-**Source:** `apps/api/src/auth/guards/jwt-auth.guard.ts`
+**Source:** `apps/api/src/auth/guards/auth-session.guard.ts`
 
-The primary authentication guard, applied globally to all routes. It extends Passport's `AuthGuard('jwt')` and adds support for the `@Public()` decorator.
+The primary authentication guard, applied globally to all routes. It supports the `@Public()` decorator.
 
 ```typescript
 @Injectable()
-export class JwtAuthGuard extends AuthGuard('jwt') {
-	constructor(private reflector: Reflector) {
-		super();
-	}
-
-	canActivate(context: ExecutionContext) {
-		const isPublic = this.reflector.getAllAndOverride<boolean>(IS_PUBLIC_KEY, [
-			context.getHandler(),
-			context.getClass()
-		]);
-		if (isPublic) {
-			return true;
-		}
-		return super.canActivate(context);
+export class AuthSessionGuard {
+	async canActivate(context: ExecutionContext): Promise<boolean> {
+		// 1. Routes marked @Public() pass
+		// 2. A machine credential (ew_live_, ew_run_, ew_int_) is checked against its own store
+		// 3. A relay token (ew_rly_) is checked by its signature
+		// 4. On @DelegatedRead / @DelegatedWrite routes, an Ever ID access token is verified
+		// 5. Anything else is a session: bearer token or session cookie, looked up in the database
 	}
 }
 ```
 
 **Behavior:**
 
-| Scenario                                    | Result                                       |
-| ------------------------------------------- | -------------------------------------------- |
-| Valid JWT in `Authorization: Bearer` header | Request proceeds; `request.user` populated   |
-| Missing or invalid JWT                      | `401 Unauthorized`                           |
-| Route decorated with `@Public()`            | Guard skipped; request proceeds without auth |
+| Scenario                                                            | Result                                       |
+| ------------------------------------------------------------------- | -------------------------------------------- |
+| Valid session token in `Authorization: Bearer`, or a session cookie | Request proceeds; `request.user` populated   |
+| Valid API key in `Authorization: Bearer` or `x-api-key`             | Request proceeds as the owner of the key     |
+| Missing or invalid credential                                       | `401 Unauthorized`                           |
+| Route decorated with `@Public()`                                    | Guard skipped; request proceeds without auth |
 
 **Key Feature:** The guard checks both the handler method and the controller class for the `IS_PUBLIC_KEY` metadata using `getAllAndOverride`, meaning `@Public()` can be applied at either level.
 
-### ThrottlerGuard
+### SessionScopeGuard
 
-The global rate limiter from `@nestjs/throttler`, configured with three tiers:
+**Source:** `apps/api/src/scope/session-scope.guard.ts`
+
+Runs after `AuthSessionGuard`. It loads the signed-in user's Tenant onto `request.user`. On a route where no slug resolved a scope, it seeds the user's Tenant with no Organization. A resolved Organization that is missing from the user's Tenant answers `404 Organization not found`. A fleet-run token (`ew_run_`) is held to the Organization it was minted for: a slug that names another Organization answers `403`.
+
+### FleetRunOrgPinGuard
+
+**Source:** `apps/api/src/auth/guards/fleet-run-org-pin.guard.ts`
+
+For a fleet-run token only, `/api/works/{id}…` and `/api/deploy/works/{id}…` answer `404 Work not found` unless the Work belongs to the token's Organization. Sessions, personal API keys and integration keys pass untouched, and so does every request when `FLEET_RUN_TOKEN_ORG_PIN_ENFORCED=false`.
+
+### IntegrationPrincipalGuard
+
+**Source:** `apps/api/src/auth/integration/integration-principal.guard.ts`
+
+For an integration key (`ew_int_`) only. The route must carry `@RequireScopes(...)` and the key must hold every listed scope (else `403 scope_missing`). The request must name a pinned Organization in `X-Scope-Slug` or `X-Organization-Id` (else `403 org_not_pinned`), unless the route is marked `@IntegrationOrgOptional()`. On writes, `X-Act-As-User` must name an active user of the key's Tenant (else `403 act_as_forbidden`).
+
+### ScopeOwnershipGuard
+
+**Source:** `apps/api/src/scope/scope-ownership.guard.ts`
+
+When a scope was resolved, the signed-in user's Tenant must match it. A mismatch answers `403 Scope does not belong to authenticated user`.
+
+### AccountRequiredGuard
+
+**Source:** `apps/api/src/auth/account-required/account-required.guard.ts`
+
+Refuses the routes listed in `ACCOUNT_REQUIRED_ROUTES` to a temporary account with `403 { code: 'ACCOUNT_REQUIRED', action }`. The `action` is one of `publish`, `share`, `payment`, `domain`, `apiKey` or `schedule`. Demo sandboxes pass.
+
+### UserAwareThrottlerGuard
+
+The global rate limiter, built on `@nestjs/throttler`, configured with three tiers:
 
 | Tier     | Time Window | Max Requests |
 | -------- | ----------- | ------------ |
@@ -97,23 +128,14 @@ When any tier limit is exceeded, the guard returns `429 Too Many Requests`.
 
 ## Route-Specific Guards
 
-### LocalAuthGuard
+### SessionOnlyGuard
 
-**Source:** `apps/api/src/auth/guards/local-auth.guard.ts`
+**Source:** `apps/api/src/auth/guards/session-only.guard.ts`
 
-Used on the login endpoint to authenticate with username/password credentials via Passport's local strategy.
-
-```typescript
-@Injectable()
-export class LocalAuthGuard extends AuthGuard('local') {}
-```
-
-Applied only to the login route:
+Refuses API keys on routes that only a signed-in person may use, such as linking an account.
 
 ```typescript
-@UseGuards(LocalAuthGuard)
-@Post('login')
-async login(@Request() req) { ... }
+@UseGuards(SessionOnlyGuard)
 ```
 
 ### CrmSyncGuard
@@ -160,6 +182,7 @@ Registered in `ApiModule` using the `APP_INTERCEPTOR` token:
         { provide: APP_INTERCEPTOR, useClass: LoggingInterceptor },
         { provide: APP_INTERCEPTOR, useClass: SentryInterceptor },
         { provide: APP_INTERCEPTOR, useClass: PostHogInterceptor },
+        { provide: APP_INTERCEPTOR, useClass: IntegrationAuditInterceptor },
     ],
 })
 ```
@@ -238,13 +261,19 @@ MonitoringModule.forRoot({
 });
 ```
 
+### IntegrationAuditInterceptor
+
+**Source:** `apps/api/src/auth/integration/integration-audit.interceptor.ts`
+
+Writes one `integration_write` activity row (`actorKind: 'external'`) for each successful write made with an integration key. It does nothing for other credentials, for reads and for failed requests. A failed insert is logged and the caller still gets its response.
+
 ## Custom Decorators
 
 ### @Public()
 
 **Source:** `apps/api/src/auth/decorators/public.decorator.ts`
 
-Marks a route or controller as publicly accessible, bypassing JWT authentication.
+Marks a route or controller as publicly accessible, bypassing authentication.
 
 ```typescript
 export const IS_PUBLIC_KEY = 'isPublic';
@@ -283,7 +312,7 @@ async deploy(@CurrentUser() auth: AuthenticatedUser) {
 }
 ```
 
-The returned `AuthenticatedUser` object contains at minimum `userId` and other JWT claims.
+The returned `AuthenticatedUser` object contains at minimum `userId`, `email`, `username`, `emailVerified` and `isActive`.
 
 ### @CrmSync()
 
@@ -324,22 +353,30 @@ helmet();
 Cross-Origin Resource Sharing configured for the web frontend:
 
 ```typescript
-app.enableCors({
-	origin: process.env.ALLOWED_ORIGINS?.split(',') || ['http://localhost:3000'],
-	credentials: true,
+// ALLOWED_ORIGINS, comma-separated; ['http://localhost:3000'] when unset
+app.enableCors(applicationCors(effectiveOrigins, (origin) => Boolean(workSiSites.workForOrigin(origin))));
+
+// What applicationCors answers on every route except the Work SI visitor and evidence routes
+{
+	origin: allowed, // the request's Origin is in effectiveOrigins
+	credentials: allowed,
 	methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH', 'OPTIONS'],
 	allowedHeaders: ['Content-Type', 'Authorization']
-});
+}
 ```
+
+In production the API refuses to start when `ALLOWED_ORIGINS` is empty.
 
 ### Body Parser
 
-Increased payload limits for large requests:
+Payload limits:
 
 ```typescript
-app.use(json({ limit: '10mb' }));
-app.use(urlencoded({ limit: '10mb', extended: true }));
+app.use(json({ limit: bodyLimit, verify: captureRawBody }));
+app.use(urlencoded({ limit: bodyLimit, extended: true, verify: captureRawBody }));
 ```
+
+`bodyLimit` is `1mb` unless `BODY_LIMIT` sets another value. A value that does not parse, or one above 10 MB, falls back to `1mb`. The inbound email webhook (`/api/email/inbound`) and the two account import routes get their own 25 MB parsers (`INBOUND_EMAIL_BODY_LIMIT`, `ACCOUNT_IMPORT_BODY_LIMIT`), mounted before these.
 
 ## Guard Application Patterns
 
@@ -347,30 +384,30 @@ app.use(urlencoded({ limit: '10mb', extended: true }));
 
 ```typescript
 @Controller('api/twenty-crm/companies')
-@UseGuards(JwtAuthGuard)
+@UseGuards(AuthSessionGuard, CrmSyncGuard)
 export class CompaniesController { ... }
 ```
 
 ### Method-Level Guard
 
 ```typescript
-@UseGuards(LocalAuthGuard)
-@Post('login')
-async login() { ... }
+@UseGuards(SessionOnlyGuard)
+@Get('export')
+async export() { ... }
 ```
 
 ### Global Guard (all routes)
 
 ```typescript
-{ provide: APP_GUARD, useClass: JwtAuthGuard }
+{ provide: APP_GUARD, useClass: AuthSessionGuard }
 ```
 
 ## Source Files
 
 | File                                                                    | Purpose                               |
 | ----------------------------------------------------------------------- | ------------------------------------- |
-| `apps/api/src/auth/guards/jwt-auth.guard.ts`                            | JWT authentication guard              |
-| `apps/api/src/auth/guards/local-auth.guard.ts`                          | Username/password auth guard          |
+| `apps/api/src/auth/guards/auth-session.guard.ts`                        | Global authentication guard           |
+| `apps/api/src/auth/guards/session-only.guard.ts`                        | Refuses API keys on chosen routes     |
 | `apps/api/src/auth/decorators/public.decorator.ts`                      | `@Public()` decorator                 |
 | `apps/api/src/auth/decorators/user.decorator.ts`                        | `@CurrentUser()` decorator            |
 | `apps/api/src/logging.interceptor.ts`                                   | HTTP logging interceptor              |

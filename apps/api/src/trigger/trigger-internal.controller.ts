@@ -86,6 +86,7 @@ import {
     FleetAiCompletionService,
 } from '@ever-works/agent/fleet';
 import { fleetAiCompletionRemoteFacade } from '../fleet/fleet-ai-completion.remote';
+import { cacheManagerRemoteTarget } from './cache-manager.remote';
 import { ModelAccountHealthService } from '@ever-works/agent/model-routing';
 import { DesktopRecordingService } from '@ever-works/agent/computer';
 import { AgentRepository, AgentRunRepository } from '@ever-works/agent/database';
@@ -103,11 +104,12 @@ import {
 import { EventIngestService, EventSourcePullService } from '@ever-works/agent/ingest';
 import { DigestService } from '@ever-works/agent/digest';
 import {
+    GenerationAdvancedPromptsService,
     MemoryConsolidationScheduleService,
     MemoryFactEmbedService,
     MemoryFactSweepService,
 } from '@ever-works/agent/services';
-import { SkillReadinessService } from '@ever-works/agent/skills';
+import { GeneratorSkillsService, SkillReadinessService } from '@ever-works/agent/skills';
 import { WorkspaceBackupRunner, WorkspaceBackupService } from '@ever-works/agent/account-transfer';
 import { WorkspaceBackupRepository } from '@ever-works/agent/database';
 import {
@@ -843,6 +845,20 @@ export class TriggerInternalController implements OnModuleInit {
         // `FleetModule`. Appended LAST + `@Optional()` per the arity rule above.
         @Optional()
         private readonly fleetAiCompletionService?: FleetAiCompletionService,
+        // Skills feature: a Work generation the Trigger.dev worker runs reads
+        // the skills bound for the generator through `resolveForGeneration()`,
+        // the service's only method, over the internal RPC channel. Provided
+        // and exported by the agent `SkillsModule`. Appended LAST + `@Optional()`
+        // per the arity rule above.
+        @Optional()
+        private readonly generatorSkillsService?: GeneratorSkillsService,
+        // Advanced prompts feature: a Work generation the Trigger.dev worker
+        // runs reads the Work's saved custom prompts through
+        // `resolveForGeneration()` over the internal RPC channel. Provided and
+        // exported by the agent `GenerationAdvancedPromptsModule`. Appended
+        // LAST + `@Optional()` per the arity rule above.
+        @Optional()
+        private readonly generationAdvancedPromptsService?: GenerationAdvancedPromptsService,
     ) {}
 
     onModuleInit() {
@@ -858,7 +874,10 @@ export class TriggerInternalController implements OnModuleInit {
             TemplateCustomizationRepository: this.templateCustomizationRepository,
             UserTemplatePreferenceRepository: this.userTemplatePreferenceRepository,
             UserRepository: this.userRepository,
-            CacheManager: this.cacheManager,
+            // The cache manager plus `cleanExpired()`, which lives on the store behind
+            // it and which `app-health-poll` calls every minute (APW-06 plan §9.2).
+            // See `cache-manager.remote.ts`.
+            CacheManager: cacheManagerRemoteTarget(this.cacheManager),
             WorkScheduleDispatcherService: this.scheduleDispatcher,
             WorkScheduleService: this.workScheduleService,
             // EW-628 G7 — exposed for the data-repo-sync dispatcher cron.
@@ -1058,6 +1077,21 @@ export class TriggerInternalController implements OnModuleInit {
             // Skills shelf — `skill-readiness-sweep` calls `sweepStale()`
             // here (allow-list auto-derived).
             SkillReadinessService: this.skillReadinessService,
+            // Skills feature: a worker-hosted Work generation calls
+            // `resolveForGeneration()` here (allow-list auto-derived).
+            GeneratorSkillsService: this.generatorSkillsService,
+            // Advanced prompts feature: a worker-hosted Work generation calls
+            // `resolveForGeneration(workId)` here, and only that: a one-member
+            // facade, so a method added to the service later is not exposed.
+            // The lookup checks no access; the worker passes the id of the
+            // Work it generates. `undefined` (a loud "Unknown remote target")
+            // when the service is not bound.
+            GenerationAdvancedPromptsService: this.generationAdvancedPromptsService
+                ? {
+                      resolveForGeneration: (workId: string) =>
+                          this.generationAdvancedPromptsService!.resolveForGeneration(workId),
+                  }
+                : undefined,
             // APW-02 T28 — the App upstream trio. `AppUpstreamStateService` backs
             // the `app-fork-readiness` / `app-upstream-sync` jobs' claim and
             // probes, `AppUpstreamSyncDispatcherService` backs the

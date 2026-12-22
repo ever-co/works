@@ -14,6 +14,9 @@ implementation. Community plugins (Linear / Jira / GitHub Issues)
 drop in by implementing the same `ITaskTrackerPlugin` contract.
 
 All routes are `@CurrentUser()`-scoped. Cross-user reads return 404.
+Two reads also return other people's Tasks that the caller may see in
+the active Organization: `GET /api/tasks/:id`, and `GET /api/tasks` with
+`view=shared` or `view=organization`.
 
 ## CRUD
 
@@ -36,7 +39,7 @@ in_progress → in_review / blocked / done / cancelled
 in_review → in_progress / blocked / done / cancelled
 blocked   → todo / in_progress / cancelled
 done      → in_progress  (reopen)
-cancelled → (terminal)
+cancelled → backlog / todo  (reopen)
 ```
 
 `→ done` requires:
@@ -112,8 +115,15 @@ the column + index).
   `T-<n>`.
 - Activity-log rows: `TASK_CREATED / UPDATED / DELETED /
 TRANSITIONED / ASSIGNEE_ADDED / ASSIGNEE_REMOVED / BLOCKER_ADDED /
-BLOCKER_REMOVED / ASSIGNED / COMMENTED / COMPLETED /
+BLOCKER_REMOVED / COMMENTED / MERGED / MERGE_REFUSED /
 RECURRENCE_FIRED`.
+- Assigning someone writes `ASSIGNEE_ADDED`. A person or an agent moving
+  a Task to `done` writes `TRANSITIONED` with `details.to = 'done'`.
+  `TASK_ASSIGNED` and `TASK_COMPLETED` are defined but not written, so
+  one action never shows twice.
+- `RECURRENCE_FIRED` is written on the template for each scheduled fire
+  of a recurring Task, with the new instance in `details`. Run now writes
+  `SCHEDULE_EXECUTED` instead.
 - `→ in_progress` with any Agent assignee fan-outs to the
   `agent-task-execute` Trigger.dev runs (Phase 15.3). `@<agent-slug>`
   mentions in chat fan-out to `agent-chat-reply` (Phase 15.4). Both

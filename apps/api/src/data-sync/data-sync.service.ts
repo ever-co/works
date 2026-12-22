@@ -32,6 +32,18 @@ import type {
 import { DataRepositoryChangedEvent } from './data-repository-changed.event';
 
 /**
+ * How long a data repository's size over the clone limit is remembered for a
+ * poll on which the git provider does not report the size. Every poll that
+ * reads the size over the limit again renews it.
+ */
+const OVERSIZED_MEMORY_MS = 7 * 24 * 60 * 60 * 1000;
+
+/** Cache key of the remembered size, in KiB, of a data repository over the limit. */
+function oversizedKey(workId: string): string {
+    return `data-sync:too-large:${workId}`;
+}
+
+/**
  * Owns the per-Work sync run lifecycle for EW-628 (data-repo instant-sync).
  *
  * Spec: `docs/specs/features/data-repo-instant-sync/spec.md` §5.4 and §5.5.
@@ -52,9 +64,13 @@ import { DataRepositoryChangedEvent } from './data-repository-changed.event';
  *        long generation run does not drown the activity feed.
  *     3. Render gate — reads the data-repo HEAD; on a poll whose HEAD
  *        equals `lastSyncedDataRepoSha` it skips with `no-changes` (one
- *        row per `skipNoiseWindowMs`). Otherwise calls
+ *        row per `skipNoiseWindowMs`), and skips a data repository over the
+ *        clone size limit with `data-repo-too-large`. Otherwise calls
  *        {@link MarkdownGeneratorService.syncFromDataRepo} (Phase 2 entry),
- *        then UPDATEs `lastSyncedDataRepoSha`, clears
+ *        which skips a data repository without a `data/` directory
+ *        (`no-data-dir` when the git provider reports it before the clone,
+ *        `data-repo-empty` when the clone shows it; either records the HEAD
+ *        as synced), then UPDATEs `lastSyncedDataRepoSha`, clears
  *        `pendingSyncRequestedAt`, stamps `lastPolledAt`, and writes a
  *        `data_sync_success` activity row.
  *
@@ -131,7 +147,7 @@ export class DataSyncService {
      *
      * Never throws — caller gets one of:
      *   - `{ status: 'success', stats }`
-     *   - `{ status: 'skipped', reason }` (5 documented reasons)
+     *   - `{ status: 'skipped', reason }` (one of the `SyncReason` values)
      *   - `{ status: 'failed', errorClass, errorTail }`
      */
     async runDataSync(workId: string, source: SyncSource): Promise<DataSyncOutcome> {
@@ -234,14 +250,8 @@ export class DataSyncService {
         // `relations: ['user']` in `WorkRepository.findById`).
         const startedAt = Date.now();
         try {
-            const headSha = await this.readDataRepoHead(work);
-            // The data moved since the last sync (a data pull request merged, the
-            // member committed, a generation pushed): announce it whatever the
-            // markdown render below does, so a site that builds from the data
-            // repository can be rebuilt.
-            if (headSha && headSha !== work.lastSyncedDataRepoSha) {
-                this.announceDataRepositoryChanged(work.id, headSha);
-            }
+            const head = await this.readDataRepoHead(work);
+            const headSha = head.sha;
             // A poll whose data-repo HEAD has not moved since the last sync
             // has nothing to render (spec §5.2): skip the clone, render and
             // push. Manual and webhook syncs always render — a manual sync is
@@ -250,16 +260,67 @@ export class DataSyncService {
                 return this.skipUntilNextPoll(work.id, source, 'no-changes');
             }
 
+            // The render clones the data repository inside this process, so a
+            // repository far bigger than any data repository (prod 2026-12-09:
+            // the 228 MB Works monorepo recorded as a Work's data repository)
+            // runs the pod out of memory on every attempt. Skip it before the
+            // clone, whatever the source; it stays skipped until the repository
+            // shrinks or `DATA_SYNC_MAX_DATA_REPO_SIZE_MB` is raised. It is not
+            // announced either: such a Work is out of service until then, and
+            // its every new commit would otherwise ask for a site rebuild.
+            const oversized = await this.oversizedDataRepo(work.id, head.sizeKb);
+            if (oversized) {
+                return this.skipUntilNextPoll(
+                    work.id,
+                    source,
+                    'data-repo-too-large',
+                    `Data sync skipped for work=${workId} (source=${source}): the data repository is ` +
+                        `${Math.ceil(oversized.sizeKb / 1024)} MB${oversized.remembered ? ' (last size seen; the provider did not report it now)' : ''}, ` +
+                        `over the ${Math.floor(oversized.maxSizeKb / 1024)} MB limit (DATA_SYNC_MAX_DATA_REPO_SIZE_MB); not cloned`,
+                );
+            }
+
+            // The data moved since the last sync (a data pull request merged, the
+            // member committed, a generation pushed): announce it whatever the
+            // markdown render below does, so a site that builds from the data
+            // repository can be rebuilt.
+            if (headSha && headSha !== work.lastSyncedDataRepoSha) {
+                this.announceDataRepositoryChanged(work.id, headSha);
+            }
+
             const stats = await this.markdownGenerator.syncFromDataRepo(work, work.user, {
                 expectedSourceSha: headSha,
             });
             if (stats.skipped) {
                 // The data repository holds no items yet (no `data/`
                 // directory) — typical of a managed single-repo Work whose
-                // generation never wrote one. Nothing was rendered or pushed;
+                // generation never wrote one, or of a repository that is no
+                // data repository at all. Nothing was rendered or pushed;
                 // that is not a failure, and retrying will not change it
-                // until items arrive.
-                return this.skipUntilNextPoll(work.id, source, 'data-repo-empty');
+                // until items arrive. `no-data-dir`: the git provider said so
+                // before anything was cloned; `data-repo-empty`: the clone
+                // showed it.
+                //
+                // The HEAD read before is recorded as synced: there is
+                // nothing at it to render, so the next poll that reads the
+                // same HEAD stops at `no-changes`, on whichever pod it runs,
+                // instead of checking (or cloning) the repository again. A
+                // commit that adds `data/` moves HEAD and syncs as usual.
+                return stats.skipped === 'no-data-dir'
+                    ? this.skipUntilNextPoll(
+                          work.id,
+                          source,
+                          'no-data-dir',
+                          `Data sync skipped for work=${workId} (source=${source}): the data repository has no data/ directory at ${headSha}; not cloned`,
+                          headSha,
+                      )
+                    : this.skipUntilNextPoll(
+                          work.id,
+                          source,
+                          'data-repo-empty',
+                          undefined,
+                          headSha,
+                      );
             }
             const successStats: DataSyncSuccessStats = {
                 beforeSha: stats.beforeSha,
@@ -284,16 +345,14 @@ export class DataSyncService {
             if (isMissingGitCredentials(err)) {
                 // The owner has no connected account for the Work's git
                 // provider (and the platform has no token to use instead), so
-                // the sync cannot run until they connect one. Logged, and one
-                // skip row per noise window rather than a failure row on
+                // the sync cannot run until they connect one. One warning and
+                // one skip row per noise window rather than a failure row on
                 // every poll.
-                this.logger.warn(
-                    `Data sync skipped for work=${workId} (source=${source}): ${extractErrorMessage(err)}`,
-                );
                 return this.skipUntilNextPoll(
                     workId,
                     source,
                     'app-not-installed-and-no-credentials',
+                    `Data sync skipped for work=${workId} (source=${source}): ${extractErrorMessage(err)}`,
                 );
             }
 
@@ -331,18 +390,68 @@ export class DataSyncService {
      * exception is a missing git account, which the render would hit too:
      * rethrow it so the caller skips without attempting the render.
      */
-    private async readDataRepoHead(work: Work): Promise<string | undefined> {
+    private async readDataRepoHead(work: Work): Promise<{ sha?: string; sizeKb?: number }> {
+        let head: { sha?: string; sizeKb?: number; commitError?: unknown };
         try {
-            return await this.markdownGenerator.readDataRepoHeadSha(work);
+            head = await this.markdownGenerator.readDataRepoHead(work);
         } catch (err) {
-            if (isMissingGitCredentials(err)) {
-                throw err;
-            }
-            this.logger.debug(
-                `Could not read the data-repo HEAD of work=${work.id}; rendering without the pre-check: ${extractErrorMessage(err)}`,
-            );
+            this.headReadFailed(work, err);
+            return {};
+        }
+        // The repository read answered (its size included) but the latest
+        // commit did not: keep the size, so the size gate still holds.
+        if (head.commitError !== undefined) {
+            this.headReadFailed(work, head.commitError);
+            return { sizeKb: head.sizeKb };
+        }
+        return { sha: head.sha, sizeKb: head.sizeKb };
+    }
+
+    /**
+     * The data repository's size when it is over the clone limit
+     * (`DATA_SYNC_MAX_DATA_REPO_SIZE_MB`; `0` turns the gate off), else
+     * `undefined`.
+     *
+     * A size over the limit is remembered on `data-sync:too-large:<workId>`
+     * (shared by every pod, {@link OVERSIZED_MEMORY_MS}). When the provider
+     * does not report the size (its API failed), the remembered size decides:
+     * the sync fails closed for a Work last seen over the limit, so an outage of
+     * the provider's API cannot let a poll clone it and run the pod out of
+     * memory. A Work never seen over the limit still fails open, as before, and
+     * the first read under the limit forgets the remembered size.
+     */
+    private async oversizedDataRepo(
+        workId: string,
+        sizeKb: number | undefined,
+    ): Promise<{ sizeKb: number; maxSizeKb: number; remembered: boolean } | undefined> {
+        const maxSizeKb = config.subscriptions.dataSync.getMaxDataRepoSizeKb();
+        if (maxSizeKb <= 0) {
             return undefined;
         }
+        if (sizeKb === undefined) {
+            const remembered = Number(await this.cache.get<string>(oversizedKey(workId)));
+            return remembered > maxSizeKb
+                ? { sizeKb: remembered, maxSizeKb, remembered: true }
+                : undefined;
+        }
+        if (sizeKb <= maxSizeKb) {
+            // Reached only past the poll's `no-changes` skip, so this costs one
+            // delete per sync attempt, not one per poll.
+            await this.cache.del(oversizedKey(workId));
+            return undefined;
+        }
+        await this.cache.set(oversizedKey(workId), String(sizeKb), OVERSIZED_MEMORY_MS);
+        return { sizeKb, maxSizeKb, remembered: false };
+    }
+
+    /** Rethrows a missing git account; any other failure is only logged. */
+    private headReadFailed(work: Work, err: unknown): void {
+        if (isMissingGitCredentials(err)) {
+            throw err;
+        }
+        this.logger.debug(
+            `Could not read the data-repo HEAD of work=${work.id}; rendering without the pre-check: ${extractErrorMessage(err)}`,
+        );
     }
 
     /** Never throws: a listener's failure must not fail the sync. */
@@ -366,16 +475,28 @@ export class DataSyncService {
      * dispatcher path picks the Work up again before its next regular poll,
      * and write at most one skip row per `skipNoiseWindowMs` (1 h by default)
      * instead of a row every poll.
+     *
+     * `warning`, when given, goes with the skip row: logged as a warning when
+     * the row is written and at debug level in between, so a Work stuck on the
+     * same skip (an oversized data repository, a missing git account) logs one
+     * warning per window, not one per poll.
+     *
+     * `syncedSha`, when given, is recorded as `lastSyncedDataRepoSha`: the
+     * data-repo HEAD there is nothing to render at (no `data/` directory), so
+     * a poll that reads it again skips as `no-changes` before any other check.
      */
     private async skipUntilNextPoll(
         workId: string,
         source: SyncSource,
         reason: SyncReason,
+        warning?: string,
+        syncedSha?: string,
     ): Promise<DataSyncOutcome> {
         // Never throws (runGates' contract): a bookkeeping failure costs at
         // most an extra skip row or an earlier retry.
         try {
             await this.workRepository.update(workId, {
+                ...(syncedSha ? { lastSyncedDataRepoSha: syncedSha } : {}),
                 pendingSyncRequestedAt: null,
                 lastPolledAt: new Date(),
             });
@@ -390,6 +511,9 @@ export class DataSyncService {
         const noiseKey = `data-sync:skip-noise:${reason}:${workId}`;
         try {
             if (await this.cache.get<string>(noiseKey)) {
+                if (warning) {
+                    this.logger.debug(warning);
+                }
                 return { status: 'skipped', reason };
             }
             await this.cache.set(
@@ -401,6 +525,9 @@ export class DataSyncService {
             this.logger.warn(
                 `Skip-noise window unavailable for work=${workId} (${reason}): ${(err as Error)?.message ?? err}`,
             );
+        }
+        if (warning) {
+            this.logger.warn(warning);
         }
         await this.emitSkipped(workId, source, reason);
         return { status: 'skipped', reason };

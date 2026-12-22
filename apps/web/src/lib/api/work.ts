@@ -28,6 +28,8 @@ import {
     type WorkLastRunDto,
 } from '@ever-works/contracts/api';
 import type {
+    DirectoryChatConfig,
+    DirectoryChatEditor,
     AppUpstreamStateResponse,
     MergePolicyOverride,
     TaskAcceptanceCheck,
@@ -172,9 +174,12 @@ export interface UpdateWorkDto {
     websiteTemplateId?: string | null;
     readmeConfig?: MarkdownReadmeConfig;
     websiteTemplateAutoUpdate?: boolean;
+    websiteTemplateAutoRedeploy?: boolean;
     websiteTemplateUseBeta?: boolean;
     communityPrEnabled?: boolean;
     communityPrAutoClose?: boolean;
+    /** Whether the comparison scheduler writes the next comparison on its own. */
+    comparisonsEnabled?: boolean;
     committerName?: string | null;
     committerEmail?: string | null;
     /** EW-120 Activity Feed sync transport. */
@@ -424,6 +429,7 @@ export interface Work {
     // Website template auto-update settings
     websiteTemplateId?: string;
     websiteTemplateAutoUpdate?: boolean;
+    websiteTemplateAutoRedeploy?: boolean;
     websiteTemplateUseBeta?: boolean;
     websiteTemplateLastCommit?: string | null;
     websiteTemplateLastError?: string | null;
@@ -433,6 +439,8 @@ export interface Work {
     // Community PR Processing
     communityPrEnabled?: boolean;
     communityPrAutoClose?: boolean;
+    // Scheduled comparison generation (off by default)
+    comparisonsEnabled?: boolean;
     // Import Source FIELDS
     sourceRepository?: SourceRepository;
     repoVisibility?: RepoVisibility;
@@ -650,6 +658,7 @@ export interface WebsiteSettings {
 }
 
 export interface WebsiteSettingsResponse {
+    directoryChat?: DirectoryChatEditor | null;
     company_name: string;
     company_website: string;
     settings: WebsiteSettings;
@@ -660,6 +669,7 @@ export interface WebsiteSettingsResponse {
 }
 
 export interface UpdateWebsiteSettingsDto {
+    aiChat?: DirectoryChatConfig;
     company_name?: string;
     company_website?: string;
     categories_enabled?: boolean;

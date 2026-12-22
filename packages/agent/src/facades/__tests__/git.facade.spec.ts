@@ -15,6 +15,7 @@ import { PluginSettingsService } from '../../plugins/services/plugin-settings.se
 import { AuthAccountRepository } from '../../database/repositories/auth-account.repository';
 import { WorkRepository } from '../../database/repositories/work.repository';
 import { GitHubAppInstallationRepository } from '../../database/repositories/github-app-installation.repository';
+import { ServiceGitHubAppTokenService } from '../../ever-works-providers/service-github-app-token.service';
 import type { ResolvedSettings } from '@ever-works/plugin';
 import type {
     IGitProviderPlugin,
@@ -1191,6 +1192,206 @@ describe('GitFacadeService', () => {
         });
     });
 
+    describe('service GitHub App: the platform token of each organization', () => {
+        const PLATFORM_PAT = 'github_pat_test_platform_value';
+        const MANAGED_WORK = { providerId: 'github', userId: 'user-1', workId: 'work-1' };
+        const ENV_KEYS = [
+            'STORAGE_EVER_WORKS_GIT_ENABLED',
+            'EVER_WORKS_CUSTOMERS_GITHUB_PAT',
+            'EVER_WORKS_CUSTOMERS_GITHUB_ORG',
+            'EVER_WORKS_SERVICE_GITHUB_APP_ADMIN_WORK_ORGS',
+        ] as const;
+        const savedEnv = ENV_KEYS.map((key) => [key, process.env[key]] as const);
+        let tokenFor: jest.Mock;
+        let gitPlugin: ReturnType<typeof createMockGitPlugin>;
+
+        beforeEach(() => {
+            process.env.STORAGE_EVER_WORKS_GIT_ENABLED = 'true';
+            process.env.EVER_WORKS_CUSTOMERS_GITHUB_PAT = PLATFORM_PAT;
+            process.env.EVER_WORKS_CUSTOMERS_GITHUB_ORG = 'ever-works-cloud';
+            delete process.env.EVER_WORKS_SERVICE_GITHUB_APP_ADMIN_WORK_ORGS;
+
+            gitPlugin = createMockGitPlugin('github', 'GitHub');
+            const registered = createRegisteredPlugin(gitPlugin, {
+                capabilities: [PLUGIN_CAPABILITIES.GIT_PROVIDER],
+            });
+            registry.get.mockReturnValue(registered);
+            registry.getByCapability.mockReturnValue([registered]);
+            workRepository.findById.mockResolvedValue({
+                id: 'work-1',
+                storageProvider: 'ever-works-git',
+            } as never);
+
+            tokenFor = jest.fn(async (owner: string | null) => (owner ? `ghs_${owner}` : null));
+            service = new GitFacadeService(
+                registry,
+                authAccountRepository,
+                settingsService,
+                workRepository,
+                gitHubAppInstallationRepository,
+                undefined,
+                undefined,
+                undefined,
+                { tokenFor } as unknown as ServiceGitHubAppTokenService,
+            );
+        });
+
+        afterEach(() => {
+            for (const [key, value] of savedEnv) {
+                if (value === undefined) delete process.env[key];
+                else process.env[key] = value;
+            }
+        });
+
+        it('uses the token of the organization the repository is in', async () => {
+            await service.getRepository('ever-works-cloud', 'list', MANAGED_WORK);
+            await service.getRepository('ever-works', 'template', MANAGED_WORK);
+
+            expect(gitPlugin.getRepository).toHaveBeenNthCalledWith(
+                1,
+                'ever-works-cloud',
+                'list',
+                'ghs_ever-works-cloud',
+            );
+            expect(gitPlugin.getRepository).toHaveBeenNthCalledWith(
+                2,
+                'ever-works',
+                'template',
+                'ghs_ever-works',
+            );
+        });
+
+        it('uses the PAT when the App gives no token for that organization', async () => {
+            tokenFor.mockResolvedValue(null);
+
+            await service.getRepository('ever-works-cloud', 'list', MANAGED_WORK);
+
+            expect(gitPlugin.getRepository).toHaveBeenCalledWith(
+                'ever-works-cloud',
+                'list',
+                PLATFORM_PAT,
+            );
+        });
+
+        it('keeps the PAT for calls that act as a user', async () => {
+            await service.getUser(MANAGED_WORK);
+            await service.getOrganizations(MANAGED_WORK);
+            await service.createRepository({ name: 'list' }, MANAGED_WORK);
+
+            expect(gitPlugin.getUser).toHaveBeenCalledWith(PLATFORM_PAT);
+            expect(gitPlugin.getOrganizations).toHaveBeenCalledWith(PLATFORM_PAT);
+            expect(gitPlugin.createRepository).toHaveBeenCalledWith({ name: 'list' }, PLATFORM_PAT);
+        });
+
+        it('keeps the PAT for a call that spans two organizations', async () => {
+            const target = { name: 'list', organization: 'ever-works-cloud' };
+
+            await service.createRepositoryFromTemplate(
+                'ever-works',
+                'template',
+                target,
+                MANAGED_WORK,
+            );
+            await service.createRepositoryFromTemplate(
+                'Ever-Works-Cloud',
+                'template',
+                target,
+                MANAGED_WORK,
+            );
+
+            const tokens = (gitPlugin.createRepositoryFromTemplate as jest.Mock).mock.calls.map(
+                (call) => call[3],
+            );
+            expect(tokens).toEqual([PLATFORM_PAT, 'ghs_Ever-Works-Cloud']);
+        });
+
+        it('leaves a Work kept on a customer account on the customer connection', async () => {
+            workRepository.findById.mockResolvedValue({
+                id: 'work-1',
+                storageProvider: 'user-github',
+            } as never);
+            authAccountRepository.findConnectedProviderAccount.mockResolvedValue(
+                createMockProviderAccount({ accessToken: 'user-oauth-token' }),
+            );
+
+            await service.getRepository('acme', 'list', MANAGED_WORK);
+
+            expect(gitPlugin.getRepository).toHaveBeenCalledWith(
+                'acme',
+                'list',
+                'user-oauth-token',
+            );
+            expect(tokenFor).not.toHaveBeenCalled();
+        });
+
+        describe('Works of platform administrators', () => {
+            const ownedBy = (user: { id: string; isPlatformAdmin: boolean }) =>
+                workRepository.findById.mockResolvedValue({
+                    id: 'work-1',
+                    storageProvider: 'user-github',
+                    user,
+                } as never);
+            const tokenUsedFor = async (owner: string) => {
+                await service.getRepository(owner, 'list', MANAGED_WORK);
+                return (gitPlugin.getRepository as jest.Mock).mock.calls[0][2];
+            };
+
+            beforeEach(() => {
+                process.env.EVER_WORKS_SERVICE_GITHUB_APP_ADMIN_WORK_ORGS = 'other, Ever-Works';
+                ownedBy({ id: 'user-1', isPlatformAdmin: true });
+                authAccountRepository.findConnectedProviderAccount.mockResolvedValue(
+                    createMockProviderAccount({ accessToken: 'user-oauth-token' }),
+                );
+            });
+
+            it('use the App in an organization the operator named', async () => {
+                await expect(tokenUsedFor('ever-works')).resolves.toBe('ghs_ever-works');
+            });
+
+            it('stay on the connection while no organization is named', async () => {
+                delete process.env.EVER_WORKS_SERVICE_GITHUB_APP_ADMIN_WORK_ORGS;
+
+                await expect(tokenUsedFor('ever-works')).resolves.toBe('user-oauth-token');
+                expect(tokenFor).not.toHaveBeenCalled();
+            });
+
+            it('stay on the connection in any other organization', async () => {
+                await expect(tokenUsedFor('acme')).resolves.toBe('user-oauth-token');
+            });
+
+            it('stay on the connection when the App gives no token', async () => {
+                tokenFor.mockResolvedValue(null);
+
+                await expect(tokenUsedFor('ever-works')).resolves.toBe('user-oauth-token');
+            });
+
+            it('never lend the App to somebody else', async () => {
+                ownedBy({ id: 'admin-2', isPlatformAdmin: true });
+                await expect(tokenUsedFor('ever-works')).resolves.toBe('user-oauth-token');
+
+                ownedBy({ id: 'user-1', isPlatformAdmin: false });
+                await expect(tokenUsedFor('ever-works')).resolves.toBe('user-oauth-token');
+                expect(tokenFor).not.toHaveBeenCalled();
+            });
+        });
+
+        it('answers the catalogue readers before the customer-facing App is asked', async () => {
+            const findInstallation = jest.fn().mockResolvedValue(null);
+            Object.assign(gitHubAppInstallationRepository, {
+                findActiveByAccountLogin: findInstallation,
+            });
+
+            await expect(service.getInstallationTokenForOwner('ever-works')).resolves.toBe(
+                'ghs_ever-works',
+            );
+            expect(findInstallation).not.toHaveBeenCalled();
+
+            tokenFor.mockResolvedValue(null);
+            await expect(service.getInstallationTokenForOwner('ever-works')).resolves.toBeNull();
+            expect(findInstallation).toHaveBeenCalledWith('ever-works');
+        });
+    });
+
     describe('deleteRepository', () => {
         it('should call plugin.deleteRepository', async () => {
             const gitPlugin = createMockGitPlugin('github', 'GitHub');
@@ -1889,6 +2090,114 @@ describe('GitFacadeService', () => {
                 }),
             );
         });
+
+        // Prod 2026-12-12 — the data sync clones its data repository shallow.
+        // A shallow checkout must never reach a caller that needs history, so a
+        // shallow and a full call for one directory share an operation only when
+        // the full one is already running.
+        describe('shallow (depth) calls', () => {
+            const mountPlugin = () => {
+                const gitPlugin = createMockGitPlugin('github', 'GitHub');
+                const registered = createRegisteredPlugin(gitPlugin, {
+                    capabilities: [PLUGIN_CAPABILITIES.GIT_PROVIDER],
+                });
+                registry.get.mockReturnValue(registered);
+                registry.getByCapability.mockReturnValue([registered]);
+                const releases: Array<(dir: string) => void> = [];
+                gitPlugin.cloneOrPull = jest.fn().mockImplementation(
+                    () =>
+                        new Promise<string>((resolve) => {
+                            releases.push(resolve);
+                        }),
+                );
+                return { gitPlugin, releases };
+            };
+            const call = (depth?: number) =>
+                service.cloneOrPull(
+                    { owner: 'testuser', repo: 'test-repo', ...(depth ? { depth } : {}) },
+                    { providerId: 'github', token: 'test-token' },
+                );
+            // Let every pending call resolve its plugin and token and reach the
+            // in-flight map (a macrotask turn drains all queued microtasks).
+            const settle = () => new Promise<void>((resolve) => setImmediate(resolve));
+
+            it('forwards depth to the plugin', async () => {
+                const gitPlugin = createMockGitPlugin('github', 'GitHub');
+                const registered = createRegisteredPlugin(gitPlugin, {
+                    capabilities: [PLUGIN_CAPABILITIES.GIT_PROVIDER],
+                });
+                registry.get.mockReturnValue(registered);
+                registry.getByCapability.mockReturnValue([registered]);
+
+                await call(1);
+
+                expect(gitPlugin.cloneOrPull).toHaveBeenCalledWith(
+                    expect.objectContaining({ owner: 'testuser', repo: 'test-repo', depth: 1 }),
+                );
+            });
+
+            it('a shallow call joins a full operation already running', async () => {
+                const { gitPlugin, releases } = mountPlugin();
+
+                const full = call();
+                await settle();
+                const shallow = call(1);
+                await settle();
+                releases[0]('/tmp/repo');
+
+                await expect(Promise.all([full, shallow])).resolves.toEqual([
+                    '/tmp/repo',
+                    '/tmp/repo',
+                ]);
+                expect(gitPlugin.cloneOrPull).toHaveBeenCalledTimes(1);
+                expect((gitPlugin.cloneOrPull as jest.Mock).mock.calls[0][0].depth).toBeUndefined();
+            });
+
+            it('a full call never joins a shallow operation: it runs once that one settles, and later calls join it', async () => {
+                const { gitPlugin, releases } = mountPlugin();
+
+                const shallow = call(1);
+                await settle();
+                const full = call();
+                await settle();
+                // The full operation has not started while the shallow one runs.
+                expect(gitPlugin.cloneOrPull).toHaveBeenCalledTimes(1);
+                const laterShallow = call(1);
+                const laterFull = call();
+                await settle();
+
+                releases[0]('/tmp/repo');
+                await expect(shallow).resolves.toBe('/tmp/repo');
+                await settle();
+                expect(gitPlugin.cloneOrPull).toHaveBeenCalledTimes(2);
+                expect((gitPlugin.cloneOrPull as jest.Mock).mock.calls[1][0].depth).toBeUndefined();
+
+                releases[1]('/tmp/repo');
+                await expect(Promise.all([full, laterShallow, laterFull])).resolves.toEqual([
+                    '/tmp/repo',
+                    '/tmp/repo',
+                    '/tmp/repo',
+                ]);
+                expect(gitPlugin.cloneOrPull).toHaveBeenCalledTimes(2);
+            });
+
+            it('a full call queued behind a failed shallow operation still runs, and the map is cleared after', async () => {
+                const { gitPlugin } = mountPlugin();
+                (gitPlugin.cloneOrPull as jest.Mock)
+                    .mockRejectedValueOnce(new Error('shallow clone failed'))
+                    .mockResolvedValueOnce('/tmp/repo')
+                    .mockResolvedValueOnce('/tmp/repo-again');
+
+                const shallow = call(1);
+                const full = call();
+
+                await expect(shallow).rejects.toThrow('shallow clone failed');
+                await expect(full).resolves.toBe('/tmp/repo');
+                // Settled: a new call starts a new operation.
+                await expect(call(1)).resolves.toBe('/tmp/repo-again');
+                expect(gitPlugin.cloneOrPull).toHaveBeenCalledTimes(3);
+            });
+        });
     });
 
     describe('add', () => {
@@ -1906,7 +2215,7 @@ describe('GitFacadeService', () => {
     });
 
     describe('addAll', () => {
-        it('should call plugin.addAll synchronously', async () => {
+        it('forwards checkout replacement options only when requested', async () => {
             const gitPlugin = createMockGitPlugin('github', 'GitHub');
             const registered = createRegisteredPlugin(gitPlugin, {
                 capabilities: [PLUGIN_CAPABILITIES.GIT_PROVIDER],
@@ -1916,6 +2225,11 @@ describe('GitFacadeService', () => {
             await service.addAll('github', '/tmp/repo');
 
             expect(gitPlugin.addAll).toHaveBeenCalledWith('/tmp/repo');
+
+            await service.addAll('github', '/tmp/repo', { rereadTrackedFiles: true });
+            expect(gitPlugin.addAll).toHaveBeenLastCalledWith('/tmp/repo', {
+                rereadTrackedFiles: true,
+            });
         });
     });
 

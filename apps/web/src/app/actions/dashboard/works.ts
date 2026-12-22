@@ -1,5 +1,7 @@
 'use server';
 
+import type { DirectoryChatConfig } from '@ever-works/contracts';
+
 import { z } from 'zod';
 import { ZOD3_ERROR_MESSAGES } from '@ever-works/plugin/helpers';
 import {
@@ -64,6 +66,7 @@ import { revalidatePath } from 'next/cache';
 import { ROUTES } from '@/lib/constants';
 import { redirect } from 'next/navigation';
 import { sanitizeName, sanitizeDescription, sanitizePrompt } from '@/lib/utils/sanitize';
+import { targetKeywordsFor } from '@/lib/works/target-keywords.shared';
 import {
     TYPED_WORK_SLUG_MAX_LENGTH,
     isValidWorkSlug,
@@ -209,11 +212,11 @@ const getCreateWorkSchema = async () => {
     // the round-trip; the API's validation pipe says the same thing.
     return createWorkSchema
         .superRefine((data, ctx) => {
-            // The API's slug rule has no length cap, so a slug over 92 characters
-            // was accepted and the create failed late, at repository creation
-            // (`<slug>-website` past GitHub's 100). Only for the kinds whose new
-            // repositories are named after the slug: a Repository or App Work
-            // keeps the name of the repository it registers or forks.
+            // The API refuses a slug over 92 characters (`<slug>-website` has to
+            // fit GitHub's 100); said here in the person's own language. Only for
+            // the kinds whose new repositories are named after the slug: a
+            // Repository or App Work keeps the name of the repository it
+            // registers or forks.
             if (workKindNamesRepositoriesAfterSlug(data.kind) && isWorkSlugTooLong(data.slug)) {
                 ctx.addIssue({
                     code: 'custom',
@@ -775,10 +778,10 @@ export async function createWorkWithAI(request: AIWorkOptions) {
                 providers: request.providers || undefined,
                 pluginConfig: {
                     ...(request.pluginConfig || {}),
-                    // Security: server-authoritative key listed AFTER the
-                    // user-supplied spread so a malicious caller cannot override
-                    // the generation target keywords via pluginConfig.
-                    target_keywords: workDetails.keywords,
+                    target_keywords: targetKeywordsFor(
+                        request.pluginConfig?.target_keywords,
+                        workDetails.keywords,
+                    ),
                 },
             });
         } catch (generationError) {
@@ -1665,6 +1668,7 @@ export async function getWebsiteSettings(workId: string) {
 export async function updateWebsiteSettings(
     workId: string,
     data: {
+        aiChat?: DirectoryChatConfig;
         company_name?: string;
         company_website?: string;
         categories_enabled?: boolean;

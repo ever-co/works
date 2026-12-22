@@ -1,11 +1,10 @@
 'use client';
 
 import { useRef, useLayoutEffect, useState } from 'react';
-import Link from 'next/link';
 import { cn } from '@/lib/utils/cn';
 import { ROUTES } from '@/lib/constants';
 import { useTranslations } from 'next-intl';
-import { usePathname } from '@/i18n/navigation';
+import { Link, usePathname } from '@/i18n/navigation';
 import { useWorkDetail, useWorkPermissions } from '../WorkDetailContext';
 import { FileCode, Settings, Users, Wallet } from 'lucide-react';
 

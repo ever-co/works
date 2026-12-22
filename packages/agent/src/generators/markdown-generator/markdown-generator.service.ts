@@ -9,6 +9,7 @@ import { DataRepository, PRUpdate } from '../data-generator/data-repository';
 import {
     README_SPLIT_THRESHOLD_BYTES,
     ReadmeBuilder,
+    RenderTimeSlice,
     buildSplitReadme,
     type CategoryPageFile,
     type ReadmeCategorySection,
@@ -22,6 +23,7 @@ import { cloneFreshRepository } from '../../utils/fresh-repository-clone.utils';
 import { assertCreatedRepositoryTarget } from '../../utils/git-repository.utils';
 import { throwIfGenerationCancelled } from '../../utils/generation-cancellation.utils';
 import { redactSecrets } from '../../utils/secret-scan';
+import { redactErrorText } from '../../utils/error-text-redaction';
 import { PullRequestGateService } from '../../policy/pull-request-gate.service';
 
 type InitializeOptions = {
@@ -40,6 +42,23 @@ type InitializeOptions = {
      */
     skipWhenNoData?: boolean;
     /**
+     * With `skipWhenNoData`: the data-repository commit the caller read (the
+     * data sync's HEAD). Before anything is created or cloned, the git provider
+     * is asked whether that commit has a `data/` directory (one tree read); when
+     * it answers no, `initialize` returns `{ skipped: 'no-data-dir' }`. Without
+     * it, or when the provider cannot answer, the data repository is cloned and
+     * checked on disk as before. Prod 2026-12-12: a Work whose data repository
+     * is the 233 MB platform monorepo (no `data/`) cloned it on every poll only
+     * to find no `data/`, and each clone ran the API pod out of memory.
+     */
+    dataRepoRef?: string;
+    /**
+     * Clone the data repository shallow (`depth: 1`): the render reads only
+     * the files at its tip. Only the render-only data sync sets it; generation
+     * and import, which commit to the data repository, keep full history.
+     */
+    shallowDataClone?: boolean;
+    /**
      * Size (UTF-8 bytes) above which the README is split into a category index
      * plus `categories/<category>.md` pages; also the size limit of each of
      * those files. Default {@link README_SPLIT_THRESHOLD_BYTES} (300 KB, kept
@@ -51,6 +70,16 @@ type InitializeOptions = {
 
 /** Section for items whose `category` is missing or empty. */
 const UNCATEGORIZED = 'Uncategorized';
+
+/** The directory at the root of a data repository that holds the items (`DataRepository.dataDir`). */
+const DATA_DIR_NAME = 'data';
+
+/**
+ * Entries read from the root of the data repository when checking it for
+ * {@link DATA_DIR_NAME}. A root bigger than this is cut, and a cut listing
+ * without the directory proves nothing (the repository is then cloned).
+ */
+const DATA_DIR_CHECK_MAX_ENTRIES = 1_000;
 
 /** What {@link MarkdownGeneratorService.generateReadme} produces. */
 type GeneratedReadme = {
@@ -70,6 +99,12 @@ type GenerateReadmeOptions = {
     allowSplit?: boolean;
     /** The directory's website (`Work.website`); falls back to `company_website`. */
     siteUrl?: string;
+    /**
+     * When the render hands the event loop back. Default: a fresh
+     * {@link RenderTimeSlice} (20 ms stretches); a test passes a 0 ms slice to
+     * yield at every check.
+     */
+    timeSlice?: RenderTimeSlice;
 };
 
 /** Anything that can look up a category by id (a `Map` or a {@link TaxonomyResolver}). */
@@ -95,13 +130,18 @@ export type SyncFromDataRepoOptions = {
     signal?: AbortSignal;
 };
 
-/** Why `initialize` / `syncFromDataRepo` returned without rendering. */
-export type MarkdownRenderSkipReason = 'no-data';
+/**
+ * Why `initialize` / `syncFromDataRepo` returned without rendering: the data
+ * repository has no `data/` directory, as the git provider reported it before
+ * anything was cloned (`no-data-dir`), or as found in the clone (`no-data`).
+ */
+export type MarkdownRenderSkipReason = 'no-data' | 'no-data-dir';
 
 export type SyncFromDataRepoResult = {
     /**
-     * Set when nothing was rendered, committed or pushed: `no-data` means the
-     * data repository has no `data/` directory. `afterSha` is then undefined.
+     * Set when nothing was rendered, committed or pushed: the data repository
+     * has no `data/` directory (see {@link MarkdownRenderSkipReason}).
+     * `afterSha` is then undefined.
      */
     skipped?: MarkdownRenderSkipReason;
     /** Data-repo HEAD SHA before this sync's clone/pull. TODO(EW-628): wire when stats helper lands. */
@@ -165,6 +205,18 @@ export class MarkdownGeneratorService {
             return { filesChanged: 0 };
         }
 
+        if (
+            options.skipWhenNoData &&
+            (await this.dataRepoLacksDataDir(work, options.dataRepoRef))
+        ) {
+            this.logger.log(
+                `Work ${work.id}: the data repository has no data/ directory at ${options.dataRepoRef} — ` +
+                    'no items to render yet; nothing cloned, written, committed or pushed.',
+            );
+            return { filesChanged: 0, skipped: 'no-data-dir' };
+        }
+        throwIfGenerationCancelled(options.signal);
+
         const workOwner = getWorkOwner(work);
         const committer = work.resolveCommitter(user);
         const description = work.description;
@@ -213,6 +265,7 @@ export class MarkdownGeneratorService {
                 owner: work.getRepoOwner(),
                 repo: work.getDataRepo(),
                 committer,
+                ...(options.shallowDataClone ? { depth: 1 } : {}),
             },
             {
                 userId: workOwner.id,
@@ -631,6 +684,8 @@ export class MarkdownGeneratorService {
         const { filesChanged, skipped, sharesOneRepo } = await this.initialize(work, user, {
             signal: options.signal,
             skipWhenNoData: true,
+            dataRepoRef: options.expectedSourceSha,
+            shallowDataClone: true,
         });
         if (skipped) {
             return { skipped, beforeSha, filesChanged, durationMs: Date.now() - startedAt };
@@ -667,6 +722,26 @@ export class MarkdownGeneratorService {
      * Work whose HEAD has not moved since `Work.lastSyncedDataRepoSha`.
      */
     async readDataRepoHeadSha(work: Work): Promise<string | undefined> {
+        const head = await this.readDataRepoHead(work);
+        if (head.commitError !== undefined) {
+            throw head.commitError;
+        }
+        return head.sha;
+    }
+
+    /**
+     * {@link readDataRepoHeadSha} plus the data repository's size as the git
+     * provider reports it (KiB; `undefined` when the provider does not report
+     * one), from the same two API calls. The data-sync poller checks the size
+     * before it clones: the clone runs inside the API process.
+     *
+     * Throws when the repository read fails. When only the latest-commit read
+     * fails, answers the size with that failure as `commitError` (and no
+     * `sha`), so the size gate still holds; {@link readDataRepoHeadSha} throws it.
+     */
+    async readDataRepoHead(
+        work: Work,
+    ): Promise<{ sha?: string; sizeKb?: number; commitError?: unknown }> {
         const workOwner = getWorkOwner(work);
         const dataRepoOwner = work.getRepoOwner('data');
         const dataRepoName = work.getDataRepo();
@@ -678,14 +753,77 @@ export class MarkdownGeneratorService {
 
         const repo = await this.gitFacade.getRepository(dataRepoOwner, dataRepoName, facadeOptions);
         const branch = repo?.defaultBranch ?? 'main';
+        const sizeKb = typeof repo?.sizeKb === 'number' ? repo.sizeKb : undefined;
 
-        const commit = await this.gitFacade.getLatestCommit(
-            dataRepoOwner,
-            dataRepoName,
-            branch,
-            facadeOptions,
-        );
-        return commit?.sha;
+        let commit: Awaited<ReturnType<GitFacadeService['getLatestCommit']>>;
+        try {
+            commit = await this.gitFacade.getLatestCommit(
+                dataRepoOwner,
+                dataRepoName,
+                branch,
+                facadeOptions,
+            );
+        } catch (commitError) {
+            // The repository read already answered the size: a caller that
+            // gates on it (the data sync's size gate) must not lose it to a
+            // commit read that failed.
+            return { sizeKb, commitError };
+        }
+        return { sha: commit?.sha, sizeKb };
+    }
+
+    /**
+     * `true` only when the git provider reports nothing named `data` at the
+     * root of the data repository at commit `ref` (one tree read, no clone).
+     *
+     * Anything short of that answers `false`, and the caller clones the
+     * repository and checks on disk as it always did: no `ref`, a provider
+     * without tree reads (or no such commit), a listing cut short, an entry
+     * named `data` of any kind, a failed read. The cases that lead to a clone
+     * this check could have saved are logged as warnings.
+     */
+    private async dataRepoLacksDataDir(work: Work, ref: string | undefined): Promise<boolean> {
+        if (!ref) {
+            this.logger.warn(
+                `Work ${work.id}: no data-repository commit to check for a data/ directory before cloning; cloning it as before.`,
+            );
+            return false;
+        }
+        let tree: Awaited<ReturnType<GitFacadeService['getRepositoryTree']>>;
+        try {
+            tree = await this.gitFacade.getRepositoryTree(
+                work.getRepoOwner('data'),
+                work.getDataRepo(),
+                ref,
+                { recursive: false, maxEntries: DATA_DIR_CHECK_MAX_ENTRIES },
+                { userId: getWorkOwner(work).id, providerId: work.gitProvider, workId: work.id },
+            );
+        } catch (err) {
+            // A provider error can echo the request it failed on (a URL with
+            // credentials, an Authorization header): redacted before logging.
+            this.logger.warn(
+                `Work ${work.id}: could not check the data repository for a data/ directory before cloning; cloning it as before: ${redactErrorText(
+                    err instanceof Error ? err.message : String(err),
+                )}`,
+            );
+            return false;
+        }
+        if (!tree) {
+            this.logger.warn(
+                `Work ${work.id}: the git provider could not list the data repository at ${ref} to check for a data/ directory; cloning it as before.`,
+            );
+            return false;
+        }
+        if (tree.entries.some((entry) => entry.path === DATA_DIR_NAME)) {
+            return false;
+        }
+        if (tree.truncated) {
+            this.logger.warn(
+                `Work ${work.id}: the data repository's root listing at ${ref} was cut short before a data/ directory showed; cloning it as before.`,
+            );
+            return false;
+        }
+        return true;
     }
 
     async removeItemDetail(work: Work, user: User, slug: string, branch?: string) {
@@ -771,6 +909,13 @@ export class MarkdownGeneratorService {
      * threshold (GitHub stops rendering long READMEs part-way), return instead
      * a category index README plus one page per category; otherwise the
      * single file, unchanged, and no pages.
+     *
+     * Formatting every item (twice when the README is split) runs inside the
+     * API process, so the work is cut into short stretches: the render hands
+     * the event loop back whenever `options.timeSlice` expires, checked before
+     * each category and each item. Nothing else touches `groups`, `markdowns`
+     * or the builder in between, so the output is the same as without
+     * yielding.
      */
     private async generateReadme(
         data: DataRepository,
@@ -782,6 +927,7 @@ export class MarkdownGeneratorService {
         const config = await data.getConfig();
         const { header, footer } = await data.readMarkdownTemplate();
         const builder = new ReadmeBuilder(header, footer);
+        const timeSlice = options.timeSlice ?? new RenderTimeSlice();
 
         if (config.content_table) {
             builder.enableToC();
@@ -792,6 +938,9 @@ export class MarkdownGeneratorService {
         const sections: ReadmeCategorySection[] = [];
 
         for (const categoryId of sortedCategoryIds) {
+            if (timeSlice.expired) {
+                await timeSlice.yield();
+            }
             const categoryDetails = categories.get(categoryId);
             const name = categoryDetails?.name ?? categoryId;
             const items = groups[categoryId];
@@ -816,6 +965,9 @@ export class MarkdownGeneratorService {
             });
 
             for (const item of items) {
+                if (timeSlice.expired) {
+                    await timeSlice.yield();
+                }
                 // TODO: consider making featured items bolder inside ReadmeBuilder.addItem
                 builder.addItem(item, { hasDetails: item.slug && markdowns.has(item.slug) });
             }
@@ -844,14 +996,17 @@ export class MarkdownGeneratorService {
             return { readme, categoryPages: [] };
         }
 
-        const split = buildSplitReadme({
-            header,
-            footer,
-            sections,
-            hasDetails: (item) => !!item.slug && markdowns.has(item.slug),
-            thresholdBytes,
-            siteUrl: options.siteUrl || config.company_website || undefined,
-        });
+        const split = await buildSplitReadme(
+            {
+                header,
+                footer,
+                sections,
+                hasDetails: (item) => !!item.slug && markdowns.has(item.slug),
+                thresholdBytes,
+                siteUrl: options.siteUrl || config.company_website || undefined,
+            },
+            timeSlice,
+        );
         this.logger.log(
             `README is ${readmeBytes} bytes (over ${thresholdBytes}): splitting it into a category index ` +
                 `(${Buffer.byteLength(split.readme, 'utf8')} bytes) and ${split.pages.length} ` +

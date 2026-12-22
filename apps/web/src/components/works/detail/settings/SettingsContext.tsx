@@ -1,8 +1,10 @@
+'use client';
+
+import { useRouter } from '@/i18n/navigation';
 import { updateWork } from '@/app/actions/dashboard';
 import { Work, UpdateWorkDto } from '@/lib/api';
 import { AuthUser } from '@/lib/auth';
 import { useTranslations } from 'next-intl';
-import { useRouter } from 'next/navigation';
 import {
     createContext,
     PropsWithChildren,

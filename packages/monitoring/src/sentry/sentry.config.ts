@@ -1,5 +1,4 @@
 import * as Sentry from '@sentry/nestjs';
-import { nodeProfilingIntegration } from '@sentry/profiling-node';
 import { SentryConfig } from '../types';
 import { redactSecretUrl } from '../redaction/secret-url';
 
@@ -113,6 +112,25 @@ export const SENTRY_DATA_COLLECTION = {
     graphQL: { document: false, variables: false },
 };
 
+/**
+ * The CPU profiler is a native module with one binary per Node.js ABI. The desktop app runs the API on Electron's
+ * own Node.js, which none of them fit, and there requiring the module throws: imported at the top of this file it
+ * kept the whole API from starting. It is loaded only when a config is built, and without it Sentry runs without
+ * profiling.
+ */
+export const profilingIntegrations = (
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    load: () => typeof import('@sentry/profiling-node') = () => require('@sentry/profiling-node'),
+): any[] => {
+    try {
+        return [load().nodeProfilingIntegration()];
+    } catch (error) {
+        const reason = String((error as Error)?.message ?? error).split('\n')[0];
+        console.warn(`[monitoring] Sentry CPU profiling is off: ${reason}`);
+        return [];
+    }
+};
+
 export const createSentryConfig = (config?: SentryConfig): any => {
     // Pull out the fields resolved below so an explicit `undefined` in `rest`
     // cannot overwrite the computed value.
@@ -138,7 +156,7 @@ export const createSentryConfig = (config?: SentryConfig): any => {
         // called (SentryService does), so there is nothing left to switch on.
         dataCollection: SENTRY_DATA_COLLECTION,
         integrations: [
-            nodeProfilingIntegration(),
+            ...profilingIntegrations(),
             // v11 streams spans, so `beforeSendTransaction` no longer runs and
             // cannot drop `/auth` traffic. Skip those requests before a span
             // exists instead.

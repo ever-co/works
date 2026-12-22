@@ -345,26 +345,34 @@ jobs:
             if [ -f "$f" ]; then FILES+=("$f"); fi
           done < "$LIST"
           # ESLint: each source file an ESLint config of the repo covers, run from that package.
-          declare -A LINTED=()
+          declare -A COVERED=()
           while IFS= read -r config; do
             dir=$(dirname "$config")
             REL=()
             for f in "${FILES[@]}"; do
               case "$f" in
                 "$dir"/*.ts|"$dir"/*.tsx|"$dir"/*.js|"$dir"/*.jsx|"$dir"/*.mjs|"$dir"/*.cjs)
-                  REL+=("${f#"$dir"/}"); LINTED["$f"]=1 ;;
+                  REL+=("${f#"$dir"/}") ;;
               esac
             done
-            if [ "${#REL[@]}" -gt 0 ]; then
-              echo "ESLint in $dir: ${#REL[@]} file(s)"
-              (cd "$dir" && npx eslint --no-warn-ignored "${REL[@]}" < /dev/null)
+            [ "${#REL[@]}" -gt 0 ] || continue
+            for r in "${REL[@]}"; do COVERED["$dir/$r"]=1; done
+            # A package can carry an ESLint config without installing eslint (apps/internal-cli:
+            # no eslint dependency, no lint script), so nothing lints it anywhere. A push whose
+            # diff reaches it failed here with "eslint: not found" (main 00a5eece, ten rounds of
+            # files): report its files instead.
+            if ! (cd "$dir" && node -e "require.resolve('eslint/package.json')") > /dev/null 2>&1; then
+              echo "ESLint config in $dir, but eslint is not installed there: ${#REL[@]} file(s) not linted"
+              continue
             fi
+            echo "ESLint in $dir: ${#REL[@]} file(s)"
+            (cd "$dir" && npx eslint --no-warn-ignored "${REL[@]}" < /dev/null)
           done < <(git ls-files '*eslint.config.js' '*eslint.config.mjs' '*eslint.config.cjs' '*eslint.config.ts')
           # The other packages (the plugins, contracts, plugin, agent, API) have no ESLint config,
           # so the repo-wide lint never covers them either: Prettier below and the type-checks above do.
           for f in "${FILES[@]}"; do
             case "$f" in
-              *.ts|*.tsx|*.js|*.jsx|*.mjs|*.cjs) [ -n "${LINTED[$f]:-}" ] || echo "No ESLint config covers $f" ;;
+              *.ts|*.tsx|*.js|*.jsx|*.mjs|*.cjs) [ -n "${COVERED[$f]:-}" ] || echo "No ESLint config covers $f" ;;
             esac
           done
           # Prettier: what ci.yml's format:check checks on main and stage (the same extensions,

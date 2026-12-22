@@ -19,7 +19,6 @@ import { ApiResponseError, serverFetch, serverMutation } from './server-api';
 
 export type AgentScope = 'tenant' | 'mission' | 'work' | 'idea';
 export type AgentAvatarMode = 'initials' | 'icon' | 'image';
-export type AgentIdleBehavior = 'propose' | 'sleep' | 'self-improve';
 
 export type AgentFileName = 'SOUL.md' | 'AGENTS.md' | 'HEARTBEAT.md' | 'TOOLS.md' | 'agent.yml';
 
@@ -30,6 +29,9 @@ export type AgentFileName = 'SOUL.md' | 'AGENTS.md' | 'HEARTBEAT.md' | 'TOOLS.md
 // this server-only module into the client bundle. Re-exported here so
 // server-side callers keep one import site.
 export {
+    AGENT_IDLE_BEHAVIORS,
+    isAgentIdleBehavior,
+    type AgentIdleBehavior,
     AGENT_GUARDRAIL_ACTION_TYPES,
     type AgentGuardrailActionType,
     type AgentGuardrailsMode,
@@ -51,6 +53,7 @@ export {
     type SessionDetailQuery,
 } from './agents.shared';
 import type {
+    AgentIdleBehavior,
     AgentGuardrails,
     AgentStatus,
     AgentRunSession,
@@ -744,14 +747,18 @@ export const agentsAPI = {
         return serverFetch(`/agents/${id}/skills`, { method: 'GET' });
     },
 
-    async getBudget(id: string): Promise<{
-        currentSpendCents: number;
-        capCents: number | null;
-        periodStart: string;
-        periodEnd: string;
-        currency: string;
-    }> {
+    async getBudget(id: string): Promise<AgentBudgetSnapshot> {
         return serverFetch(`/agents/${id}/budget`, { method: 'GET' });
+    },
+
+    /** Sets the Agent's spending cap in cents; `null` removes it. Answers the new snapshot. */
+    async setBudget(id: string, capCents: number | null): Promise<AgentBudgetSnapshot> {
+        return serverMutation<AgentBudgetSnapshot>({
+            endpoint: `/agents/${id}/budget`,
+            data: { capCents },
+            method: 'PUT',
+            wrapInData: false,
+        });
     },
 
     async runNow(id: string): Promise<{ outcome: string; runId?: string; reason?: string }> {
@@ -838,6 +845,21 @@ export const agentsAPI = {
         });
     },
 };
+
+/**
+ * `GET` / `PUT /agents/:id/budget`. With a cap, the period and spend are the
+ * ones runs are checked against; without one (`capCents` and `intervalUnit`
+ * null), the last 30 days.
+ */
+export interface AgentBudgetSnapshot {
+    currentSpendCents: number;
+    capCents: number | null;
+    /** Absent from an API that predates the writable cap. */
+    intervalUnit?: 'hour' | 'day' | 'week' | 'month' | null;
+    periodStart: string;
+    periodEnd: string;
+    currency: string;
+}
 
 /** Row shape returned by `/agents/:id/attachments`. */
 export interface AgentAttachmentRow {

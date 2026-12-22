@@ -39,7 +39,9 @@ import { BatchDeployDto, BatchDeployResponseDto } from './dto/batch-deploy.dto';
 import { AddDomainDto } from './dto/domain.dto';
 import { SetRuntimeEnvDto, TestDbConnectionDto, type DatabaseMode } from './dto/runtime-env.dto';
 import { SubdomainResponseDto, UpdateSubdomainDto } from './dto/subdomain.dto';
+import { TemplateRedeployResponseDto } from './dto/template-redeploy.dto';
 import { ManagedSubdomainService } from './managed-subdomain.service';
+import { SiteRebuildService } from './site-rebuild.service';
 import {
     EverWorksDbProvisionService,
     summarizeDbProvisionError,
@@ -91,6 +93,14 @@ function resolveDeployProviderId(providerId: string): string {
         : providerId;
 }
 
+/** A team member deploys a shared Work with its owner's credentials, as `POST /api/deploy/works/:id` does. */
+function deployCredentialsUserId(auth: AuthenticatedUser, work: Work, isCreator: boolean): string {
+    if (isCreator) {
+        return auth.userId;
+    }
+    return work.user.id;
+}
+
 @ApiTags('Deploy')
 @ApiBearerAuth('JWT-auth')
 @Controller('api/deploy')
@@ -109,6 +119,7 @@ export class DeployController {
         private readonly managedSubdomainService: ManagedSubdomainService,
         private readonly userRepository: UserRepository,
         private readonly dbProvisionService: EverWorksDbProvisionService,
+        private readonly siteRebuildService: SiteRebuildService,
     ) {}
 
     /**
@@ -629,7 +640,7 @@ export class DeployController {
         description: 'Get teams from user deployment provider token',
     })
     @ApiResponse({ status: 200, description: 'List of teams' })
-    async getDeploymentTeams(@CurrentUser() auth: AuthenticatedUser) {
+    async getDeploymentTeams(@CurrentUser() _auth: AuthenticatedUser) {
         try {
             return {
                 status: 'success',
@@ -812,7 +823,7 @@ export class DeployController {
 
         for (const deployResult of result.results) {
             if (deployResult.status === 'pending' && deployResult.workId) {
-                const { work } = await this.ownershipService.ensureCanEdit(
+                const { work, isCreator } = await this.ownershipService.ensureCanEdit(
                     deployResult.workId,
                     auth.userId,
                 );
@@ -822,7 +833,7 @@ export class DeployController {
                 if (isAppWorkKind(work.kind)) continue;
                 this.deploymentVerifier.startVerification(
                     work,
-                    auth.userId,
+                    deployCredentialsUserId(auth, work, isCreator),
                     batchDeployDto.teamScope,
                     deployResult.deploymentId,
                 );
@@ -1040,6 +1051,28 @@ export class DeployController {
     }
 
     /**
+     * Whether the Work's "Redeploy after template updates" setting
+     * (`websiteTemplateAutoRedeploy`, changed with `PUT /api/works/:id`) can
+     * have an effect, so a client offers it only then.
+     */
+    @Get('/works/:id/template-redeploy')
+    @ApiOperation({
+        summary: 'Check whether a Work can be redeployed after template updates',
+        description:
+            "Tells whether the Work's websiteTemplateAutoRedeploy setting can have an effect for its site.",
+    })
+    @ApiParam({ name: 'id', description: 'Work ID' })
+    @ApiResponse({ status: 200, type: TemplateRedeployResponseDto })
+    async getTemplateRedeploy(
+        @CurrentUser() auth: AuthenticatedUser,
+        @Param('id', new ParseUUIDPipe()) id: string,
+    ): Promise<TemplateRedeployResponseDto> {
+        const { work } = await this.ownershipService.ensureCanView(id, auth.userId);
+        const available = await this.siteRebuildService.canRedeployAfterTemplateSync(work);
+        return { status: 'success', available };
+    }
+
+    /**
      * EW-739 — read the managed subdomain attached to a Work.
      *
      * Returns the persisted `work.managedSubdomain`, the derived FQDN/URL,
@@ -1206,7 +1239,8 @@ export class DeployController {
                 action: 'deployment.rollback',
                 status: ActivityStatus.IN_PROGRESS,
                 summary: `Rolled back ${work.name} to deployment ${target.id}`,
-                details: { rolledBackFromDeploymentId: target.id },
+                // The deployment this rollback started: its outcome closes this row too.
+                details: { rolledBackFromDeploymentId: target.id, deploymentId },
             })
             .catch(() => {});
 

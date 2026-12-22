@@ -23,10 +23,10 @@ export class BudgetExceededException extends HttpException {
         const scopeLabel =
             details.scope === 'plugin' && details.pluginId
                 ? `plugin '${details.pluginId}'`
-                : 'this directory';
+                : 'this Work';
         const message = `Monthly budget cap reached for ${scopeLabel} (spent ${
             details.currentSpendCents
-        } / ${details.capCents} ${details.currency.toUpperCase()} cents). Raise the cap or enable overage in /settings/budgets-usage.`;
+        } / ${details.capCents} ${details.currency.toUpperCase()} cents). Raise the cap or enable overage in /works/${details.workId}/settings/budgets-usage.`;
 
         super(
             {

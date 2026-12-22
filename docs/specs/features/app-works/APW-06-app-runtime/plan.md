@@ -242,6 +242,8 @@ export interface AppRenderInput {
 		scaleFailedFirstDeployToZero: boolean;
 		requireIsolationEnforced: boolean;
 	};
+	/** §4.6: the target setting `storageClass` (a DNS-1123 subdomain), only when the target names one; Your cluster only. Added by APW-15. */
+	storageClass?: string;
 	preview?: { prNumber: number };
 }
 
@@ -371,7 +373,9 @@ failure?: { code: AppFailureCode; message: string } }` — what `scaleApp('resum
   `create_container_config`, `rollout_timeout`, `job_failed`, `smoke_failed`, `publish_failed`,
   `rollback_failed`, `cluster_unreachable`, `worker_failed`, `isolation_not_enforced`,
   `managed_root_forbidden`, `image_user_unverifiable`, `deadline_exceeded`, `image_not_found`,
-  `image_private_unsupported`, `image_unresolvable`. T1's `APP_FAILURE_CODES` pins exactly this list.
+  `image_private_unsupported`, `image_unresolvable`, then (appended later) the two apply rejections
+  `manifest_invalid` and `apply_forbidden` (2026-10-18) and `volume_shrink` (APW-15, §4.6). T1's
+  `APP_FAILURE_CODES` pins exactly this list, in this order; it is append-only.
 - `AppPrecondition` — unchanged: `{ code, names?, message, fixUrl? }`.
 
 ---
@@ -521,9 +525,28 @@ an absent `cpuLimit` becomes `max(1, 4 × cpu)` so the quota admits the pod.
 ### 4.6 Volumes
 
 `PersistentVolumeClaim { accessModes: [ReadWriteOnce], resources.requests.storage: size, storageClassName:
-<target setting or cluster default> }`, annotation `ever-works.io/backup: "true|false"`. Mounted at `path`.
+<target setting or cluster default> }` (the target setting reaches the renderer as `AppRenderInput.storageClass`, §3; without
+it `storageClassName` is left out and the cluster's default class applies), annotation `ever-works.io/backup: "true|false"`. Mounted at `path`.
+The setting is a DNS-1123 subdomain: `PUT app-target` refuses any other value, and a stored one that is not
+(saved before that check) is dropped by the builder with the warning `storage_class_invalid`.
 SSA only ever raises `storage`; a lower value is refused before apply (`volume_shrink`). `replicas > 1` with
 volumes is refused (`volume_replicas`) — see spec §9.
+
+Added by APW-15: before it renders, the deployer lists the App namespace's claims once (the `list
+persistentvolumeclaims` of §6.3) and hands the renderer each claim's requested size and `storageClassName`.
+A lower size ends the Deployment `failed` in `prepare` with `volume_shrink`, before the first write. A claim
+that exists is rendered with the class the cluster holds (`""` kept, none when it has none), because the
+field cannot change after creation and server-side apply would refuse a different value or a dropped one.
+When the list fails (refused, no answer within 10 s, any other error) the Deployment renders as before, with
+no class and no shrink check, and carries the warning `volume_state_unknown` naming the reason; it does not
+fail and is not downgraded. So the target's class is written only on a claim the read did not find: a claim
+that exists keeps its own class, with the render warning `storage_class_kept` naming the claim and the
+target's class when the two differ. When the list failed and the target names a class, no render is safe:
+server-side apply owns `storageClassName` on a claim this deployer created with that class, and leaving the
+field out (or writing another class) would ask the API server to change an immutable field. So the Deployment
+ends `failed` in `prepare`, before the first write, with `apply_forbidden` (list refused) or
+`cluster_unreachable` (no answer, or any other error), and a retry is safe. Without a class from the target, a
+failed list goes ahead as above.
 
 ### 4.7 Env and pull Secrets
 
@@ -721,7 +744,8 @@ export const APP_ROLLOUT_MIN_S = 300;
 export const APP_ROLLOUT_MAX_S = 2_400;
 export const APP_ROLLOUT_POLL_S = 5;
 export const APP_ROLLOUT_RESTARTS_FAIL = 3;
-export const APP_ROLLOUT_STUCK_POD_S = 180; // ImagePullBackOff / CreateContainerConfigError
+export const APP_ROLLOUT_STUCK_POD_S = 180; // a refused pull / CreateContainerConfigError
+export const APP_ROLLOUT_IMAGE_PULL_S = 900; // a pull still being retried; the deadline's pull allowance
 export const APP_WORKER_STABLE_S = 30;
 export const APP_SMOKE_IN_CLUSTER_WINDOW_S = 120;
 export const APP_SMOKE_RETRY_S = 10;
@@ -768,7 +792,10 @@ export const APP_PREVIEW_IDLE_H = 72;
 
 Component deadline = `clamp(startup.period × startup.failureThreshold + readiness.period ×
 readiness.failureThreshold + 120, 300, 2400)` seconds (web default with the renderer's startup default:
-`10×60 + 10×3 + 120 = 750`).
+`10×60 + 10×3 + 120 = 750`). **Added (2026-12-13):** the deadline measures the app starting, not its image
+arriving. While a pod of the rollout is seen waiting for its image, that time is added to the component's
+deadline, up to `APP_ROLLOUT_IMAGE_PULL_S` (§5.4). The rendered `progressDeadlineSeconds` stays the formula's
+value.
 
 ### 5.4 Rollout predicate and failure classifier — `app-rollout.ts` _(new)_
 
@@ -777,11 +804,32 @@ Component rolled out ⇔ `metadata.generation ≤ status.observedGeneration` **a
 the newest has ready pods, and — for workers without probes — each new pod has `restartCount = 0` for 30 s.
 Early failure from pod status: any container `restartCount ≥ 3` since the Deployment started
 (`crash_loop`, with `lastState.terminated.exitCode` and `reason`), `waiting.reason ∈ {ImagePullBackOff,
-ErrImagePull, CreateContainerConfigError, CreateContainerError, InvalidImageName}` for ≥ 180 s, `OOMKilled`
+ErrImagePull, CreateContainerConfigError, CreateContainerError, InvalidImageName}` for ≥ 180 s (≥ 900 s for a
+pull that is still being retried — see "image pulls" below), `OOMKilled`
 counted as a restart and reported (`oom_killed`), `ProgressDeadlineExceeded` condition (`rollout_timeout`).
 **Added (APW06-G07):** a Deployment whose templates are unchanged is rolled out as soon as the predicate holds
 (generation unchanged, no new ReplicaSet). The worker 30 s stability check and `crash_loop` apply only to pods
 created after the Deployment started; restart counts are measured from that moment.
+
+**Added (2026-12-13) — image pulls.** The first Gauzy deploy on the managed tier failed twice on images of about
+3 GB: one pull error ("network is unreachable") left the container in `ImagePullBackOff` while the kubelet's retry
+downloaded, and the 180 s rule failed the Deployment 2 min 44 s before the image arrived; then a `worker` without
+probes (300 s deadline) was still in `ContainerCreating` at 300 s and its healthy `api` and `web` were removed
+with it. Two rules follow, both bounded by `APP_ROLLOUT_IMAGE_PULL_S` (900 s):
+
+- **Which pull failures are final.** `ErrImagePull` / `ImagePullBackOff` keep the 180 s window only when the pull
+  error is a registry refusal (`not found`, `manifest unknown`, `unauthorized`, `denied`, `forbidden`,
+  `no match for platform`, `invalid reference`). Any other pull error, and a back-off whose cause was never
+  seen, gets 900 s.
+  The error text is read from the waiting message (`ErrImagePull` always carries it; `ImagePullBackOff` does from
+  Kubernetes 1.32) and from the deployer's own record of the last `ErrImagePull` it saw for that container.
+  `InvalidImageName`, `CreateContainerConfigError` and `CreateContainerError` are unchanged. The same rule applies
+  to a Job's pod.
+- **What the component deadline counts.** `app-deployer.ts` adds the time a pod of the current rollout is seen in
+  `ContainerCreating`, `ErrImagePull` or `ImagePullBackOff` to that component's deadline, up to 900 s. Pod status
+  cannot tell a first pull from the pod's volumes being set up (both are `ContainerCreating`), which is why the
+  allowance is capped. Once an allowance is granted the Deployment's own `ProgressDeadlineExceeded` condition is
+  no longer the verdict (the rendered `progressDeadlineSeconds` has no allowance in it); the deployer's clock is.
 
 ### 5.5 Phase machine and rollback — `app-deployer.ts` _(new)_
 
@@ -801,6 +849,15 @@ capture empty (first Deployment) → 'failed'; if policy.scaleFailedFirstDeployT
 platform (`AppPublicSmokeService`, redirects never followed): DNS lookup of the host ≠ ingress address → `dns_not_pointing`; TLS
 handshake/name failure → `tls_not_ready`; connect timeout → `unreachable`; response mismatch while the same check
 passed in-cluster → `check_failed` (health-relevant). Only in-cluster failures and publish failures roll back.
+**Added (2026-12-13):** the ingress address the DNS rule compares with is the one `publish` read off the Ingress;
+`app-deployer.ts` passes it to `hooks.verifyPublic` as `ingressAddress`, and §5.6 hands its IP to
+`AppPublicSmokeService` (it was never passed, so every public check was refused and each first Deployment waited
+out the 600 s window). A run that has no address to compare with is reported after one attempt, not retried for
+the window: nothing in that answer can change between attempts. On `ever-works-apps` (`tls: 'edge'`, §8.3) the
+host resolves to the tier's edge and never to the Ingress address, so §5.6 marks the run `servedThroughEdge`: the
+checks are not dialled, each is reported `dns_not_pointing` at once with a message that says so, and the
+in-cluster checks remain the verdict. Dialling an edge-fronted host without the DNS comparison is not decided
+here.
 
 ### 5.6 `app-deploy` job — `packages/agent/src/app-runtime/app-deploy.orchestrator.ts` _(new)_
 
@@ -1641,7 +1698,10 @@ files. Leaf names camelCase, no `.`. Sub-trees: `targets` (`none` = "None — do
 states incl. `deleting` and `cancelledQuarantined`), `phases.*` (11), `preconditions.*` (one per §5.1 code),
 `ops.*` (one per §9.10 op), `failures.*` (`crashLoop`, `oomKilled`,
 `imagePull`, `imageRunsAsRoot`, `imageUserUnverifiable`, `rolloutTimeout`, `jobFailed`, `smokeFailed`, `publishFailed`,
-`rollbackFailed`, `imageNotPinned`, `imageNotFound`, `imagePrivateUnsupported`, `imageUnresolvable`),
+`rollbackFailed`, `imageNotPinned`, `imageNotFound`, `imagePrivateUnsupported`, `imageUnresolvable`,
+`volumeShrink` — APW-15, the same sentence as `preconditions.volumeShrink`), `warnings.*` (APW-15: one per
+`APP_DEPLOY_WARNING_CODES` entry: `volumeStateUnknown`, `storageClassKept`, `storageClassInvalid`; the older
+deploy warnings have none yet),
 `smoke.{inCluster,public,hairpin,hairpinWarning}`, `jobs.*`, `cron.*`, `history.*`,
 `rollback.{confirm,disclaimer}`, `logs.*`, `lifecycle.{pause,resume,remove,deleteData,typeToConfirm,refusedDuringDeploy}`,
 `deletion.{kept,alsoDeleteStoredData,typeToConfirm,generatedValuesWarning,deleting,mayRemain}`,

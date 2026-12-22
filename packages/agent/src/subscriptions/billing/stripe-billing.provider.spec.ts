@@ -64,6 +64,17 @@ function fakeClient(overrides: Record<string, unknown> = {}) {
         invoicePayments: {
             list: jest.fn().mockResolvedValue({ data: [] }),
         },
+        invoices: {
+            create: jest.fn().mockResolvedValue({ id: 'in_auto', status: 'draft' }),
+            finalizeInvoice: jest.fn().mockResolvedValue({ id: 'in_auto', status: 'open' }),
+            pay: jest.fn().mockResolvedValue({ id: 'in_auto', status: 'paid' }),
+            retrieve: jest.fn().mockResolvedValue({ id: 'in_auto', status: 'open' }),
+            del: jest.fn().mockResolvedValue({ id: 'in_auto', deleted: true }),
+            voidInvoice: jest.fn().mockResolvedValue({ id: 'in_auto', status: 'void' }),
+        },
+        invoiceItems: {
+            create: jest.fn().mockResolvedValue({ id: 'ii_1' }),
+        },
         tax: {
             calculations: {
                 create: jest.fn().mockResolvedValue({ id: 'taxcalc_1', amount_total: 1190 }),
@@ -196,141 +207,276 @@ describe('StripeBillingProvider — checkout', () => {
         expect(params.payment_intent_data).toBeUndefined();
     });
 
-    it('calculates tax and links it to the idempotent off-session PaymentIntent', async () => {
+    it('asks Stripe for an invoice on a credit pack, carrying the session metadata', async () => {
         const { provider, client } = build();
 
-        const result = await provider.chargeOffSession({
-            customerId: 'cus_1',
-            paymentMethodRef: 'pm_1',
+        await provider.createCreditCheckoutSession({
             userId: 'u1',
-            idempotencyKey: 'auto:u1:credits-1000:1',
+            customerId: 'cus_1',
             pack: {
-                id: 'credits-1000',
-                priceCents: 1000,
-                credits: 1000,
+                id: 'credits-5500',
+                priceCents: 5000,
+                credits: 5500,
                 currency: 'usd',
-                label: '1,000 credits',
+                label: '5,500 credits',
             },
+            successUrl: 'https://app.test/ok',
+            cancelUrl: 'https://app.test/no',
+            referenceId: 'u1:credits-5500',
         });
 
-        expect(result).toEqual({ paymentId: 'pi_1', status: 'succeeded' });
-        expect(client.tax.calculations.create).toHaveBeenCalledWith(
-            {
-                currency: 'usd',
-                customer: 'cus_1',
-                line_items: [
-                    {
-                        amount: 1000,
-                        reference: 'credits-1000',
-                        tax_behavior: 'exclusive',
-                        tax_code: 'txcd_10105002',
-                    },
-                ],
-            },
-            { idempotencyKey: 'auto:u1:credits-1000:1:tax' },
-        );
-        const [params, options] = client.paymentIntents.create.mock.calls[0];
-        expect(params.amount).toBe(1190);
-        expect(params.off_session).toBe(true);
-        expect(params.hooks).toEqual({ inputs: { tax: { calculation: 'taxcalc_1' } } });
-        expect(params.metadata[STRIPE_METADATA_KEYS.kind]).toBe(STRIPE_PURCHASE_KINDS.autoRecharge);
-        expect(options).toEqual({ idempotencyKey: 'auto:u1:credits-1000:1' });
+        const params = client.checkout.sessions.create.mock.calls[0][0];
+        // A one-off `mode: 'payment'` session creates no invoice unless it asks for one.
+        expect(params.invoice_creation).toEqual({
+            enabled: true,
+            invoice_data: { metadata: params.metadata },
+        });
+        expect(params.invoice_creation.invoice_data.metadata).toEqual({
+            [STRIPE_METADATA_KEYS.kind]: STRIPE_PURCHASE_KINDS.checkout,
+            [STRIPE_METADATA_KEYS.userId]: 'u1',
+            [STRIPE_METADATA_KEYS.packId]: 'credits-5500',
+            [STRIPE_METADATA_KEYS.referenceId]: 'u1:credits-5500',
+        });
+        // Seller details, tax ID and footer come from the account's invoice defaults.
+        expect(params.invoice_creation.invoice_data.account_tax_ids).toBeUndefined();
+        expect(params.invoice_creation.invoice_data.footer).toBeUndefined();
+    });
+});
+
+describe('StripeBillingProvider — auto-recharge is an invoice, paid off-session', () => {
+    beforeEach(() => {
+        process.env.STRIPE_SECRET_KEY = 'sk_test_x';
     });
 
-    it('releases the recharge slot when tax calculation fails before any payment call', async () => {
-        const client = fakeClient({
-            tax: {
-                calculations: {
-                    create: jest.fn().mockRejectedValue(
-                        Object.assign(new Error('Tax location unavailable'), {
-                            type: 'StripeConnectionError',
-                        }),
-                    ),
-                },
+    const chargeRequest = {
+        customerId: 'cus_1',
+        paymentMethodRef: 'pm_1',
+        userId: 'u1',
+        idempotencyKey: 'auto:u1:credits-1000:1',
+        pack: {
+            id: 'credits-1000',
+            priceCents: 1000,
+            credits: 1000,
+            currency: 'usd',
+            label: '1,000 credits',
+        },
+    };
+
+    function stripeError(type: string, code?: string) {
+        return Object.assign(new Error('Stripe said no'), { type, code });
+    }
+
+    it('creates, fills, finalizes and pays one invoice, each call idempotent', async () => {
+        const { provider, client } = build();
+
+        const result = await provider.chargeOffSession(chargeRequest);
+
+        expect(result).toEqual({ paymentId: 'in_auto', status: 'succeeded' });
+
+        const [invoiceParams, invoiceOptions] = client.invoices.create.mock.calls[0];
+        expect(invoiceParams).toEqual({
+            customer: 'cus_1',
+            currency: 'usd',
+            collection_method: 'charge_automatically',
+            // Never let Stripe finalize, email or collect it on its own schedule.
+            auto_advance: false,
+            automatic_tax: { enabled: true },
+            default_payment_method: 'pm_1',
+            // Never sweep someone else's pending item onto a top-up invoice.
+            pending_invoice_items_behavior: 'exclude',
+            description: 'Automatic credit top-up: 1,000 credits',
+            metadata: {
+                [STRIPE_METADATA_KEYS.kind]: STRIPE_PURCHASE_KINDS.autoRecharge,
+                [STRIPE_METADATA_KEYS.userId]: 'u1',
+                [STRIPE_METADATA_KEYS.packId]: 'credits-1000',
             },
+        });
+        expect(invoiceOptions).toEqual({ idempotencyKey: 'auto:u1:credits-1000:1:invoice' });
+
+        expect(client.invoiceItems.create).toHaveBeenCalledWith(
+            {
+                customer: 'cus_1',
+                invoice: 'in_auto',
+                currency: 'usd',
+                amount: 1000,
+                description: '1,000 credits',
+                tax_behavior: 'exclusive',
+                tax_code: 'txcd_10105002',
+            },
+            { idempotencyKey: 'auto:u1:credits-1000:1:item' },
+        );
+        expect(client.invoices.finalizeInvoice).toHaveBeenCalledWith(
+            'in_auto',
+            { auto_advance: false },
+            { idempotencyKey: 'auto:u1:credits-1000:1:finalize' },
+        );
+        expect(client.invoices.pay).toHaveBeenCalledWith(
+            'in_auto',
+            { off_session: true, payment_method: 'pm_1' },
+            { idempotencyKey: 'auto:u1:credits-1000:1:pay' },
+        );
+
+        // The bare PaymentIntent (no invoice, ever) and its separate tax calculation are gone.
+        expect(client.paymentIntents.create).not.toHaveBeenCalled();
+        expect(client.tax.calculations.create).not.toHaveBeenCalled();
+        expect(client.invoices.voidInvoice).not.toHaveBeenCalled();
+        expect(client.invoices.del).not.toHaveBeenCalled();
+    });
+
+    it('calls Stripe in order: create, item, finalize, pay', async () => {
+        const order: string[] = [];
+        const client = fakeClient();
+        client.invoices.create.mockImplementation(async () => {
+            order.push('create');
+            return { id: 'in_auto', status: 'draft' };
+        });
+        client.invoiceItems.create.mockImplementation(async () => {
+            order.push('item');
+            return { id: 'ii_1' };
+        });
+        client.invoices.finalizeInvoice.mockImplementation(async () => {
+            order.push('finalize');
+            return { id: 'in_auto', status: 'open' };
+        });
+        client.invoices.pay.mockImplementation(async () => {
+            order.push('pay');
+            return { id: 'in_auto', status: 'paid' };
         });
         const { provider } = build(client);
 
-        const result = await provider.chargeOffSession({
-            customerId: 'cus_1',
-            paymentMethodRef: 'pm_1',
-            userId: 'u1',
-            idempotencyKey: 'auto:u1:credits-1000:1',
-            pack: {
-                id: 'credits-1000',
-                priceCents: 1000,
-                credits: 1000,
-                currency: 'usd',
-                label: '1,000 credits',
-            },
-        });
+        await provider.chargeOffSession(chargeRequest);
 
-        expect(result).toEqual({
+        expect(order).toEqual(['create', 'item', 'finalize', 'pay']);
+    });
+
+    it('reports a payment Stripe is still processing as pending', async () => {
+        const client = fakeClient();
+        client.invoices.pay.mockResolvedValue({ id: 'in_auto', status: 'open' });
+        const { provider } = build(client);
+
+        await expect(provider.chargeOffSession(chargeRequest)).resolves.toEqual({
+            paymentId: 'in_auto',
+            status: 'pending',
+        });
+    });
+
+    it('does not pay an invoice that finalization already settled (customer balance)', async () => {
+        const client = fakeClient();
+        client.invoices.finalizeInvoice.mockResolvedValue({ id: 'in_auto', status: 'paid' });
+        const { provider } = build(client);
+
+        await expect(provider.chargeOffSession(chargeRequest)).resolves.toEqual({
+            paymentId: 'in_auto',
+            status: 'succeeded',
+        });
+        expect(client.invoices.pay).not.toHaveBeenCalled();
+    });
+
+    it('fails without charging when Stripe cannot price the invoice, and leaves nothing behind', async () => {
+        const client = fakeClient();
+        client.invoices.create.mockRejectedValue(
+            stripeError('StripeInvalidRequestError', 'customer_tax_location_invalid'),
+        );
+        const { provider } = build(client);
+
+        await expect(provider.chargeOffSession(chargeRequest)).resolves.toEqual({
             paymentId: '',
             status: 'failed',
-            failureCode: 'tax_calculation_failed',
+            failureCode: 'customer_tax_location_invalid',
         });
-        expect(client.paymentIntents.create).not.toHaveBeenCalled();
+        expect(client.invoiceItems.create).not.toHaveBeenCalled();
+        expect(client.invoices.pay).not.toHaveBeenCalled();
+        // No invoice id came back, so there is nothing to discard.
+        expect(client.invoices.retrieve).not.toHaveBeenCalled();
     });
 
-    it('reports a declined charge as failed instead of throwing', async () => {
-        const client = fakeClient({
-            paymentIntents: {
-                create: jest.fn().mockRejectedValue(
-                    Object.assign(new Error('Your card was declined'), {
-                        code: 'card_declined',
-                    }),
-                ),
-            },
-        });
+    it('deletes the unpaid draft when it cannot be finalized, and never pays', async () => {
+        const client = fakeClient();
+        client.invoices.finalizeInvoice.mockRejectedValue(
+            stripeError('StripeInvalidRequestError', 'invoice_no_customer_line_items'),
+        );
+        client.invoices.retrieve.mockResolvedValue({ id: 'in_auto', status: 'draft' });
         const { provider } = build(client);
 
-        const result = await provider.chargeOffSession({
-            customerId: 'cus_1',
-            paymentMethodRef: 'pm_1',
-            userId: 'u1',
-            idempotencyKey: 'k',
-            pack: {
-                id: 'credits-1000',
-                priceCents: 1000,
-                credits: 1000,
-                currency: 'usd',
-                label: 'x',
-            },
+        await expect(provider.chargeOffSession(chargeRequest)).resolves.toEqual({
+            paymentId: '',
+            status: 'failed',
+            failureCode: 'invoice_no_customer_line_items',
         });
+        expect(client.invoices.pay).not.toHaveBeenCalled();
+        expect(client.invoices.del).toHaveBeenCalledWith('in_auto');
+        expect(client.invoices.voidInvoice).not.toHaveBeenCalled();
+    });
 
-        expect(result).toEqual({ paymentId: '', status: 'failed', failureCode: 'card_declined' });
+    it('treats a connection error BEFORE payment as a definite failure: no money call was made', async () => {
+        const client = fakeClient();
+        client.invoiceItems.create.mockRejectedValue(stripeError('StripeConnectionError'));
+        client.invoices.retrieve.mockResolvedValue({ id: 'in_auto', status: 'draft' });
+        const { provider } = build(client);
+
+        await expect(provider.chargeOffSession(chargeRequest)).resolves.toEqual({
+            paymentId: '',
+            status: 'failed',
+            failureCode: 'invoice_not_prepared',
+        });
+        expect(client.invoices.pay).not.toHaveBeenCalled();
+        expect(client.invoices.del).toHaveBeenCalledWith('in_auto');
+    });
+
+    it('voids the open invoice when the card is declined, so no unpaid bill is left behind', async () => {
+        const client = fakeClient();
+        client.invoices.pay.mockRejectedValue(stripeError('StripeCardError', 'card_declined'));
+        const { provider } = build(client);
+
+        await expect(provider.chargeOffSession(chargeRequest)).resolves.toEqual({
+            paymentId: '',
+            status: 'failed',
+            failureCode: 'card_declined',
+        });
+        expect(client.invoices.voidInvoice).toHaveBeenCalledWith('in_auto');
+        expect(client.invoices.del).not.toHaveBeenCalled();
+    });
+
+    it('still reports the decline when the void itself fails', async () => {
+        const client = fakeClient();
+        client.invoices.pay.mockRejectedValue(
+            stripeError('StripeCardError', 'authentication_required'),
+        );
+        client.invoices.voidInvoice.mockRejectedValue(stripeError('StripeConnectionError'));
+        const { provider } = build(client);
+
+        await expect(provider.chargeOffSession(chargeRequest)).resolves.toEqual({
+            paymentId: '',
+            status: 'failed',
+            failureCode: 'authentication_required',
+        });
+    });
+
+    it('leaves a paid invoice alone even when the pay call reported an error', async () => {
+        const client = fakeClient();
+        client.invoices.pay.mockRejectedValue(stripeError('StripeInvalidRequestError'));
+        client.invoices.retrieve.mockResolvedValue({ id: 'in_auto', status: 'paid' });
+        const { provider } = build(client);
+
+        await provider.chargeOffSession(chargeRequest);
+
+        expect(client.invoices.voidInvoice).not.toHaveBeenCalled();
+        expect(client.invoices.del).not.toHaveBeenCalled();
     });
 
     it.each(['StripeConnectionError', 'StripeAPIError'])(
-        'reports %s as pending because Stripe may still have created the payment',
+        'reports %s on the pay call as pending, and keeps the invoice, because Stripe may have charged',
         async (type) => {
-            const client = fakeClient({
-                paymentIntents: {
-                    create: jest
-                        .fn()
-                        .mockRejectedValue(
-                            Object.assign(new Error('Stripe request outcome unknown'), { type }),
-                        ),
-                },
-            });
+            const client = fakeClient();
+            client.invoices.pay.mockRejectedValue(stripeError(type));
             const { provider } = build(client);
 
-            const result = await provider.chargeOffSession({
-                customerId: 'cus_1',
-                paymentMethodRef: 'pm_1',
-                userId: 'u1',
-                idempotencyKey: 'auto:u1:credits-1000:1',
-                pack: {
-                    id: 'credits-1000',
-                    priceCents: 1000,
-                    credits: 1000,
-                    currency: 'usd',
-                    label: '1,000 credits',
-                },
+            await expect(provider.chargeOffSession(chargeRequest)).resolves.toEqual({
+                paymentId: 'in_auto',
+                status: 'pending',
             });
-
-            expect(result).toEqual({ paymentId: '', status: 'pending' });
+            expect(client.invoices.voidInvoice).not.toHaveBeenCalled();
+            expect(client.invoices.del).not.toHaveBeenCalled();
         },
     );
 });
@@ -659,6 +805,178 @@ describe('StripeBillingProvider — event normalization', () => {
                 paymentId: 'pi_auto',
             }),
         );
+    });
+
+    describe('auto-recharge invoices credit exactly once', () => {
+        const autoRechargeInvoice = {
+            id: 'in_auto',
+            customer: 'cus_1',
+            number: 'EW-0007',
+            status: 'paid',
+            currency: 'usd',
+            subtotal: 1000,
+            total: 1190,
+            amount_paid: 1190,
+            created: 1_780_000_000,
+            hosted_invoice_url: 'https://pay.example/in_auto',
+            invoice_pdf: 'https://pay.example/in_auto.pdf',
+            lines: { data: [{ description: '1,000 credits', quantity: 1, amount: 1000 }] },
+            metadata: {
+                [STRIPE_METADATA_KEYS.kind]: STRIPE_PURCHASE_KINDS.autoRecharge,
+                [STRIPE_METADATA_KEYS.userId]: 'u1',
+                [STRIPE_METADATA_KEYS.packId]: 'credits-1000',
+            },
+        };
+
+        function parseWith(client: any, raw: any) {
+            client.webhooks.constructEvent.mockReturnValue(raw);
+            return build(client).provider.verifyAndParseWebhook('{}', 'sig');
+        }
+
+        it('credits a paid auto-recharge invoice, with the intent from the payload and the invoice to mirror', async () => {
+            // The account-default webhook version (2020-08-27) still carries `payment_intent`.
+            const client = fakeClient();
+            const normalized = await parseWith(client, {
+                id: 'evt_inv_paid',
+                type: 'invoice.paid',
+                data: { object: { ...autoRechargeInvoice, payment_intent: 'pi_for_invoice' } },
+            });
+
+            expect(normalized).toEqual(
+                expect.objectContaining({
+                    id: 'evt_inv_paid',
+                    kind: 'credits.purchased',
+                    customerId: 'cus_1',
+                    packId: 'credits-1000',
+                    // What was charged, tax included.
+                    amountCents: 1190,
+                    currency: 'usd',
+                    // The intent, so `charge.refunded` (which names it) can reverse these credits.
+                    paymentId: 'pi_for_invoice',
+                }),
+            );
+            expect(normalized.invoice).toEqual(
+                expect.objectContaining({
+                    providerInvoiceId: 'in_auto',
+                    number: 'EW-0007',
+                    status: 'paid',
+                    totalCents: 1190,
+                    subscriptionId: null,
+                    subscriptionKind: null,
+                }),
+            );
+            expect(client.invoicePayments.list).not.toHaveBeenCalled();
+        });
+
+        it('asks Invoice Payments for the intent when the payload no longer carries it (API basil+)', async () => {
+            const client = fakeClient();
+            client.invoicePayments.list.mockResolvedValue({
+                data: [
+                    { payment: { type: 'charge', charge: 'ch_legacy' } },
+                    { payment: { type: 'payment_intent', payment_intent: 'pi_from_api' } },
+                ],
+            });
+            const normalized = await parseWith(client, {
+                id: 'evt_inv_paid_new',
+                type: 'invoice.paid',
+                data: { object: autoRechargeInvoice },
+            });
+
+            expect(normalized.kind).toBe('credits.purchased');
+            expect(normalized.paymentId).toBe('pi_from_api');
+            expect(client.invoicePayments.list).toHaveBeenCalledWith({
+                invoice: 'in_auto',
+                status: 'paid',
+                limit: 10,
+            });
+        });
+
+        it('credits with no payment id when nothing but an out-of-band payment settled it', async () => {
+            const client = fakeClient();
+            const normalized = await parseWith(client, {
+                id: 'evt_inv_paid_oob',
+                type: 'invoice.paid',
+                data: { object: autoRechargeInvoice },
+            });
+
+            expect(normalized.kind).toBe('credits.purchased');
+            expect(normalized.paymentId).toBeNull();
+        });
+
+        it('lets a failed intent lookup surface, so Stripe redelivers instead of losing the purchase', async () => {
+            const client = fakeClient();
+            client.invoicePayments.list.mockRejectedValue(
+                Object.assign(new Error('boom'), { type: 'StripeAPIError' }),
+            );
+            const pending = parseWith(client, {
+                id: 'evt_inv_paid_retry',
+                type: 'invoice.paid',
+                data: { object: autoRechargeInvoice },
+            });
+
+            await expect(pending).rejects.toThrow('boom');
+            // Not a BillingProviderError: the controller maps that one to 401 "invalid delivery".
+            await expect(pending).rejects.not.toBeInstanceOf(BillingProviderError);
+        });
+
+        it.each(['invoice.finalized', 'invoice.payment_failed', 'invoice.voided'])(
+            'only mirrors %s for an auto-recharge invoice — only invoice.paid credits',
+            async (type) => {
+                const client = fakeClient();
+                const normalized = await parseWith(client, {
+                    id: `evt_${type}`,
+                    type,
+                    data: { object: { ...autoRechargeInvoice, status: 'open' } },
+                });
+
+                expect(normalized.kind).toBe('invoice.updated');
+                expect(client.invoicePayments.list).not.toHaveBeenCalled();
+            },
+        );
+
+        it('only mirrors the paid invoice of a CHECKOUT credit pack — checkout.session.completed credits it', async () => {
+            const client = fakeClient();
+            const normalized = await parseWith(client, {
+                id: 'evt_checkout_invoice_paid',
+                type: 'invoice.paid',
+                data: {
+                    object: {
+                        ...autoRechargeInvoice,
+                        payment_intent: 'pi_checkout',
+                        metadata: {
+                            [STRIPE_METADATA_KEYS.kind]: STRIPE_PURCHASE_KINDS.checkout,
+                            [STRIPE_METADATA_KEYS.packId]: 'credits-5500',
+                        },
+                    },
+                },
+            });
+
+            expect(normalized.kind).toBe('invoice.updated');
+            expect(normalized.invoice?.providerInvoiceId).toBe('in_auto');
+        });
+
+        it('ignores the intent that pays an invoice, even if it ever carried our auto-recharge kind', async () => {
+            const normalized = await parse({
+                id: 'evt_pi_for_invoice',
+                type: 'payment_intent.succeeded',
+                data: {
+                    object: {
+                        id: 'pi_for_invoice',
+                        customer: 'cus_1',
+                        amount: 1190,
+                        amount_received: 1190,
+                        currency: 'usd',
+                        invoice: 'in_auto',
+                        metadata: {
+                            [STRIPE_METADATA_KEYS.kind]: STRIPE_PURCHASE_KINDS.autoRecharge,
+                            [STRIPE_METADATA_KEYS.packId]: 'credits-1000',
+                        },
+                    },
+                },
+            });
+
+            expect(normalized.kind).toBe('ignored');
+        });
     });
 
     it('normalizes a refund and a dispute with an explicit entitlement-reversal posture', async () => {

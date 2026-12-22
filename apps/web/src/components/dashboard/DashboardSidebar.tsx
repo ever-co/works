@@ -70,6 +70,7 @@ import { useWorkDetail } from '../works/detail/WorkDetailContext';
 import { ChatPanelExpandButton } from '@/components/ai/ChatPanel';
 import { CommandPaletteTrigger } from '@/components/command-palette/CommandPaletteTrigger';
 import { SidebarCreateMenu } from './SidebarCreateMenu';
+import { sidebarPositionClasses, type SidebarOpenState } from './sidebar-open';
 import { SidebarActivityIndicator } from './SidebarActivityIndicator';
 import { SidebarInboxBadge } from './SidebarInboxBadge';
 import { RunnerStatusPill } from './RunnerStatusPill';
@@ -79,7 +80,7 @@ import type { HelpDrawerTab } from './HelpDrawer';
 
 interface DashboardSidebarProps {
     user: AuthUser;
-    isOpen: boolean;
+    isOpen: SidebarOpenState;
     onToggle: () => void;
     isCollapsed?: boolean;
     onCollapsedChange?: (v: boolean) => void;
@@ -298,7 +299,7 @@ export function DashboardSidebar({
                 'border-r border-border dark:border-border-dark',
                 'shrink-0',
                 isCollapsed ? 'w-16' : 'w-60',
-                isOpen ? 'left-0' : '-left-80 lg:-ml-80',
+                sidebarPositionClasses(isOpen, isCollapsed),
                 'xl:left-0! xl:ml-0!',
             )}
         >
@@ -349,7 +350,11 @@ export function DashboardSidebar({
                                     isCollapsed ? 'flex justify-center' : 'min-w-0 flex-1',
                                 )}
                             >
-                                <WorkspaceSwitcher config={config} isCollapsed={isCollapsed} />
+                                <WorkspaceSwitcher
+                                    config={config}
+                                    isCollapsed={isCollapsed}
+                                    personalLabel={user.username}
+                                />
                             </div>
                         </div>
                         <div
@@ -407,6 +412,7 @@ export function DashboardSidebar({
                             {!isCollapsed && (
                                 <Button
                                     onClick={onToggle}
+                                    aria-label={t('tooltips.closeSidebar')}
                                     variant="ghost"
                                     size="icon"
                                     className="xl:hidden text-text-muted dark:text-text-muted-dark hover:text-text dark:hover:text-text-dark"

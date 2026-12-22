@@ -1,4 +1,5 @@
 import { Module } from '@nestjs/common';
+import { WorkSiController, WorkSiVisitorController } from './work-si.controller';
 import { DistributedTaskLockService } from '@ever-works/agent/cache';
 import { KnowledgeBaseModule, WorkModule } from '@ever-works/agent/services';
 import { DatabaseModule } from '@ever-works/agent/database';
@@ -52,6 +53,7 @@ import { AppDependenciesModule } from '@ever-works/agent/app-dependencies';
 
 // Controllers
 import { WorksController } from './works.controller';
+import { WorkPromptTopicController } from './work-prompt-topic.controller';
 import { AppSourceController } from './app-source.controller';
 // APW-03 T15 — `GET /api/works/:id/app-spec` and
 // `POST /api/works/:id/app-spec/validate`, the two App-spec routes of plan
@@ -235,6 +237,8 @@ import { WorkScheduleDispatcherCronService } from './tasks/work-schedule-dispatc
         // pick up fresh creds if drain ever bit them.
     ],
     controllers: [
+        WorkSiController,
+        WorkSiVisitorController,
         WorksController,
         // Work pause — two fixed `works/:id/…` segments, no shadowing.
         WorkPauseController,
@@ -290,6 +294,7 @@ import { WorkScheduleDispatcherCronService } from './tasks/work-schedule-dispatc
         WorkCampaignsController,
         WorkProjectsController,
         ExistingWebsiteLinkController,
+        WorkPromptTopicController,
     ],
 })
 export class WorksModule {}

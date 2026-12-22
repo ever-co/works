@@ -58,7 +58,9 @@ export function MatrixSwitch({
                 aria-hidden="true"
                 className={cn(
                     'inline-block h-3.5 w-3.5 transform rounded-full bg-white transition-transform',
-                    checked ? 'translate-x-[19px]' : 'translate-x-[3px]',
+                    checked
+                        ? 'translate-x-[19px] rtl:-translate-x-[19px]'
+                        : 'translate-x-[3px] rtl:-translate-x-[3px]',
                 )}
             />
         </button>

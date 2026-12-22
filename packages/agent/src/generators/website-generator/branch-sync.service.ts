@@ -391,6 +391,27 @@ export class BranchSyncService {
                 };
             }
 
+            // Nothing to do when the target branch already sits on that sha:
+            // skip the clone and the push. Each of them reads the template's
+            // history into the API's memory (pure-JS git), so a sync whose
+            // branches were all in step still cost a full clone per branch.
+            const currentSha = await this.resolveRemoteBranchSha(
+                targetOwner,
+                targetRepo,
+                targetBranch,
+                { userId, providerId },
+            );
+            if (currentSha === expectedSha) {
+                this.logger.log(
+                    `Branch '${targetBranch}' of ${targetOwner}/${targetRepo} is already at ${expectedSha}; nothing to sync`,
+                );
+                return {
+                    branch: branchName,
+                    status: 'skipped',
+                    message: `Branch '${targetBranch}' is already at the template's ${expectedSha.slice(0, 12)}`,
+                };
+            }
+
             // Clone the template branch into a directory of its own.
             // NOT cloneOrPull: that keys its dir on owner+repo only and
             // switches the checkout back to the default branch, so every

@@ -75,11 +75,23 @@ describe('EW-628 data-sync config + metrics (Phase 8)', () => {
             expect(config.subscriptions.dataSync.getGenInProgressNoiseWindowMs()).toBe(900000);
         });
 
+        it('getMaxDataRepoSizeKb() defaults to 50 MB in KiB', () => {
+            expect(config.subscriptions.dataSync.getMaxDataRepoSizeKb()).toBe(50 * 1024);
+        });
+
+        it('getMaxDataRepoSizeKb() keeps the default for a value that is not a number, and 0 turns the gate off', () => {
+            process.env.DATA_SYNC_MAX_DATA_REPO_SIZE_MB = 'lots';
+            expect(config.subscriptions.dataSync.getMaxDataRepoSizeKb()).toBe(50 * 1024);
+            process.env.DATA_SYNC_MAX_DATA_REPO_SIZE_MB = '0';
+            expect(config.subscriptions.dataSync.getMaxDataRepoSizeKb()).toBe(0);
+        });
+
         it.each([
             ['DATA_SYNC_DEBOUNCE_MS', 'getDebounceMs', '5000', 5000],
             ['DATA_SYNC_LOCK_TTL_SECONDS', 'getLockTtlSeconds', '120', 120],
             ['DATA_SYNC_RETRY_BACKOFF_SECONDS', 'getRetryBackoffSeconds', '60', 60],
             ['DATA_SYNC_SKIP_NOISE_WINDOW_MS', 'getSkipNoiseWindowMs', '7200000', 7200000],
+            ['DATA_SYNC_MAX_DATA_REPO_SIZE_MB', 'getMaxDataRepoSizeKb', '100', 102400],
             [
                 'DATA_SYNC_GEN_IN_PROGRESS_NOISE_WINDOW_MS',
                 'getGenInProgressNoiseWindowMs',

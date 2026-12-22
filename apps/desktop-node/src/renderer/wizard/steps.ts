@@ -10,6 +10,7 @@ import {
 	MIN_MEMORY_CEILING_MB,
 	MIN_TOKEN_LENGTH,
 	type ApiHostChoice,
+	type ApiHostOption,
 	type DesktopConsentsView,
 	type EnrollMode,
 	type NodeResourceLimits
@@ -76,9 +77,16 @@ export function computeStepList(_progress: WizardProgress): WizardStepId[] {
  * The API URL implied by the current selection: the preset URL for the
  * local-desktop and cloud choices, the operator's own for self-hosted. Returns
  * null when the selection cannot yet produce a usable URL.
+ *
+ * `hosts` is the list the main process sent (`listApiHosts`), whose local
+ * desktop URL is the one Ever Works Desktop wrote; the static table stands in
+ * until it arrives.
  */
-export function resolveApiUrl(progress: WizardProgress): string | null {
-	const option = API_HOST_OPTIONS.find((candidate) => candidate.id === progress.host);
+export function resolveApiUrl(
+	progress: WizardProgress,
+	hosts: readonly ApiHostOption[] = API_HOST_OPTIONS
+): string | null {
+	const option = hosts.find((candidate) => candidate.id === progress.host);
 	if (!option) {
 		return null;
 	}

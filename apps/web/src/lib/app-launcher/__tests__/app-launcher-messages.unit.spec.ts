@@ -71,6 +71,12 @@ const LAUNCHER_KEYS = [
     'lineTraduora',
     'lineDemand',
     'lineTech',
+    // The apps born in Ever Labs (catalog: stage and develop only).
+    'lineOne',
+    'lineNow',
+    'lineOps',
+    'linePay',
+    'lineFire',
 ] as const;
 
 /** Every locale bundle the app ships (README §7 rule 11: all 21 carry the same keys). */

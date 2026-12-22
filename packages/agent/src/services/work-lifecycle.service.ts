@@ -98,8 +98,11 @@ import {
 import {
     getWorkCapabilities,
     isRepositoryWorkKind,
+    isWorkSlugLimitedForKind,
+    isWorkSlugTooLong,
     normalizeWorkRepoDeclaredCommandPolicy,
     workKindHasRepository,
+    workSlugTooLongMessage,
     type AppSourceRecord,
 } from '@ever-works/contracts';
 import type { OnboardingWizardStateV2 } from '@ever-works/contracts/api';
@@ -116,6 +119,7 @@ import {
     hasRepositoryRole,
     isRepositoryWork,
 } from '@src/works/repository-work-guard';
+import { assertNotAppWork } from '@src/works/app-work-guard';
 import { decideWebsiteRepositoryDeletion } from '@src/works/website-repository-ownership';
 import { ActivityLogService } from '@src/activity-log/activity-log.service';
 import { ActivityActionType, ActivityStatus } from '@src/entities/activity-log.types';
@@ -669,6 +673,15 @@ export class WorkLifecycleService {
             return options
                 ? this.appWorkCreate.create(createWorkDto, user, options)
                 : this.appWorkCreate.create(createWorkDto, user);
+        }
+
+        // Refused before any side effect. The rule is here, not in the DTO: it
+        // depends on the kind, and the internal CLI calls this service directly.
+        if (isWorkSlugLimitedForKind(normalizedKind) && isWorkSlugTooLong(slug)) {
+            throw new BadRequestException({
+                status: 'error',
+                message: workSlugTooLongMessage(slug),
+            });
         }
 
         // Repository Work (self-build slice D, EW-766) — resolve and verify
@@ -2245,6 +2258,10 @@ export class WorkLifecycleService {
                 updateData.websiteTemplateAutoUpdate = updateDto.websiteTemplateAutoUpdate;
             }
 
+            if (updateDto.websiteTemplateAutoRedeploy !== undefined) {
+                updateData.websiteTemplateAutoRedeploy = updateDto.websiteTemplateAutoRedeploy;
+            }
+
             if (updateDto.websiteTemplateUseBeta !== undefined) {
                 updateData.websiteTemplateUseBeta = updateDto.websiteTemplateUseBeta;
                 // Clear last commit when switching branches to force re-check
@@ -2377,6 +2394,16 @@ export class WorkLifecycleService {
             }
             if (updateDto.communityPrAutoClose !== undefined) {
                 updateData.communityPrAutoClose = updateDto.communityPrAutoClose;
+            }
+
+            // Refused where the scheduler's own call would refuse every pass
+            // (`generateNextComparison`); turning it off is always allowed.
+            if (updateDto.comparisonsEnabled !== undefined) {
+                if (updateDto.comparisonsEnabled) {
+                    assertNotRepositoryWork(work, 'scheduled comparison generation');
+                    assertNotAppWork(work, 'scheduled comparison generation');
+                }
+                updateData.comparisonsEnabled = updateDto.comparisonsEnabled;
             }
 
             // Handle committer overrides (allow null to clear them)

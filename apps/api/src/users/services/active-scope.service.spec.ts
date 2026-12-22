@@ -65,13 +65,16 @@ describe('ActiveScopeService', () => {
         expect(users.update).not.toHaveBeenCalled();
     });
 
-    it('returns an opaque 404 for a revoked persisted login default without mutating on GET', async () => {
+    it('reads a revoked persisted selection as the bare Tenant, without mutating on GET', async () => {
         users.findById.mockResolvedValue(user as never);
         membership.ensureMember.mockRejectedValue(new NotFoundException('membership revoked'));
 
-        await expect(service.getActiveScope(user.id)).rejects.toMatchObject({
-            status: 404,
-            message: 'Organization not found',
+        // Not a 404: the selection of a person whose Organization became
+        // inaccessible IS the bare Tenant, and every reader must land there.
+        await expect(service.getActiveScope(user.id)).resolves.toEqual({
+            tenantId: 'tenant-1',
+            organizationId: null,
+            organizationSlug: null,
         });
         expect(membership.ensureMember).toHaveBeenCalledTimes(1);
         expect(membership.ensureMember).toHaveBeenCalledWith(user.lastScopeOrganizationId, user.id);

@@ -2,7 +2,7 @@
 id: bring-your-own-ai-provider
 title: Bring Your Own AI Provider
 sidebar_label: Bring Your Own AI Provider
-description: Point Ever Works at your own model API — one of eleven AI provider plugins, a local Ollama / LM Studio / vLLM server, or a gateway — wire the simple/medium/complex tiers, override it per Work, and see exactly what BYOK does to your credits.
+description: Point Ever Works at your own model API — one of the eleven AI provider plugins that take your own key, a local Ollama / LM Studio / vLLM server, or a gateway — wire the simple/medium/complex tiers, override it per Work, and see exactly what BYOK does to your credits.
 ---
 
 # Bring Your Own AI Provider
@@ -11,7 +11,7 @@ Ever Works never hard-wires a model. Every AI call — generating a Work, writin
 
 This guide takes you from the choice in the setup wizard to a provider configured, tiered, overridden per Work, and visible in your usage reports.
 
-Routes are written without the locale prefix — the address bar shows `/en/settings/plugins/ai-provider`, this guide says `/settings/plugins/ai-provider`.
+Routes are written the way the address bar shows them: the dashboard keeps your language in a cookie, so a path such as `/settings/plugins/ai-provider` has no locale prefix.
 
 ```mermaid
 flowchart LR
@@ -52,14 +52,14 @@ The wizard at `/onboarding` (also reachable as a dialog from the dashboard) make
 5. Finish the wizard. Every choice is written to the server as you go, so closing the tab mid-way leaves a **Setup** badge in the dashboard header rather than losing your progress.
 
 :::note Cards marked "Coming soon" depend on your installation
-The catalog behind these cards is served by `GET /api/onboarding/catalog`, and each card carries an `available` flag driven by the deployment's configuration. A card that is selectable on the hosted platform can appear greyed out on a self-hosted one. Trust the badge in front of you.
+The catalog behind these cards is served by `GET /api/onboarding/catalog`, and each card carries an `available` flag. The six AI cards are always available; on the later Git, database and deployment steps the flag follows the deployment's configuration, so a card that is selectable on the hosted platform can appear greyed out on a self-hosted one. Trust the badge in front of you.
 :::
 
 Nothing here is permanent. **Settings → AI Providers** is where you change it later — which is also where you go if you skipped the wizard entirely.
 
 ## 2. Configure a provider from Settings
 
-`/settings/plugins` has no page of its own: it redirects to `/settings/plugins/ai-provider`, the AI Providers category. That page lists only the AI providers **you have already enabled** — and a category page with an empty list answers _page not found_, so the very first thing to do is enable a plugin.
+`/settings/plugins` has no page of its own: it redirects to `/settings/plugins/ai-provider`, the AI Providers category. That page lists only the AI providers **enabled for you**: OpenRouter, a system plugin that is always on, plus the ones you enabled yourself. A provider you have not enabled does not appear there, so the first thing to do is enable it. (A category page with an empty list answers _page not found_; OpenRouter keeps this one from being empty.)
 
 1. Open `/plugins` and find the provider you want (the search box matches name, description, category and capabilities).
 2. Press **Enable** on its card. A dialog opens carrying one checkbox, **Also enable for all works**, ticked by default. Press **Enable** again in the dialog to commit — the first click only opens it.
@@ -77,7 +77,7 @@ Disabling a plugin at `/plugins` cascades to every Work. Enabling one does **not
 
 Saved secrets come back **partially revealed** — first four characters, a mask, last four (`sk-1••••9f2a`) — rendered read-only. Press **Modify** to replace one; there is no way to read the old value back, so if you lost it, generate a fresh key at the provider.
 
-### The eleven AI provider plugins
+### The eleven AI provider plugins for your own key or server
 
 | Provider              | Plugin ID           | Credential                                                  | Notes                                                                                                                                                                    |
 | --------------------- | ------------------- | ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -98,7 +98,7 @@ Model defaults as of 2026-11-05 — source: each vendor's own model list (linked
 All eleven extend the same `BaseAiProvider` and delegate to the shared `AiOperations` layer, so they support chat completion, structured JSON output, streaming, model listing and a connection test through one code path. Capability differences — vision, embeddings, tool calling, context length — are reported per model; see [AI Provider Plugins](../plugin-system/ai-provider-plugins.md) for the per-provider matrix.
 
 :::note Models without a dedicated plugin
-The eleven above are the plugins that ship. A model family with no plugin of its own — including most reasoning-model releases — reaches you through **OpenRouter** or **Vercel AI Gateway**. That is exactly what those two are for: one key, one plugin, many upstream models.
+Two more ship without a key of yours: `ever-ai` is answered by Ever Platform, and `fleet-local-ai` runs on the model servers of your own Fleet nodes. A model family with no plugin of its own — including most reasoning-model releases — reaches you through **OpenRouter** or **Vercel AI Gateway**. That is exactly what those two are for: one key, one plugin, many upstream models.
 :::
 
 An **env-var fallback** (`x-envVar` on the setting) is the operator's default, not your key. It only fills a field you left blank, and it counts as a platform-supplied credential for billing — which matters in [What BYOK does to your credits](#7-what-byok-does-to-your-credits).
@@ -191,13 +191,13 @@ Some pipelines are CLI agents that authenticate on their own account and never r
 
 The **Claude Code** plugin adds a **Billing Mode** setting worth knowing about, because it decides which account pays:
 
-- `subscription` uses the OAuth token **only**. If the token is missing the run fails, rather than quietly spending API credit.
-- `api-key` uses the API key, falling back to the OAuth token when no key is set — that direction costs plan quota rather than money you did not authorise.
+- **Claude subscription** (`subscription`) uses the OAuth token **only**. If the token is missing the run fails, rather than quietly spending API credit.
+- **Anthropic API key** (`api-key`) uses the API key, falling back to the OAuth token when no key is set. That direction costs plan quota rather than money you did not authorise, but the token can be a subscription token set for the whole installation, so without an API key of your own the installation's plan pays.
 - Left unset, whichever of the two is configured wins, with the OAuth token taking precedence when both are.
 
 **Device authorisation** (Codex, and any plugin declaring `device-auth`) follows the standard device-code shape: the plugin hands the platform a verification URL and a user code, you complete the flow on the provider's own site, and the **Device Authentication** panel on the plugin's page reports the result. In the wizard, press **Refresh** after finishing in the other tab.
 
-At `/settings/plugins/pipeline` you can also nominate a **global default pipeline** and tick enforce — which locks every user on the install to it. Leaving it on **Auto** lets the platform resolve one. That page is the only plugin category page that renders even when its list is empty.
+At `/settings/plugins/pipeline` you can also nominate your **Default Pipeline** and tick **Enforce this default**, which pre-selects it on the generation form even when a Work has its own pipeline configured; you can still switch pipelines in the form. The setting is stored for your account only. Leaving it on **Auto** lets the platform resolve one per Work. That page is the only plugin category page that renders even when its list is empty.
 
 ## 7. What BYOK does to your credits
 
@@ -255,7 +255,7 @@ Device-code flows live under `/api/device-auth` — a status read and a start ca
 
 | Symptom                                                                   | Likely cause                                                                                                               | Fix                                                                                                    |
 | ------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
-| `/settings/plugins` lands on _page not found_                             | It redirects to the AI Providers category, and you have no AI provider enabled yet                                         | Enable one at `/plugins` first, then come back                                                         |
+| A provider is missing from `/settings/plugins/ai-provider`                | The page lists only enabled providers (OpenRouter, a system plugin, is always there)                                       | Enable it at `/plugins` first, then come back                                                          |
 | Save greyed out, _"Enable this plugin first, then save its settings."_    | The plugin is configured but not enabled                                                                                   | Press **Enable** on its card at `/plugins`, confirm in the dialog, then save                           |
 | Key saved, model picker empty                                             | `listModels()` could not authenticate, or the local server is unreachable                                                  | Re-check the key; for local servers fix the Base URL first, then reopen the picker                     |
 | Provider configured, but generation still uses the old one                | Account-level enable does not cascade into Works                                                                           | Tick **Also enable for all works**, or enable it on `/works/:id/plugins`                               |

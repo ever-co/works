@@ -5,6 +5,7 @@
  */
 export * from './types';
 export { EverWorksGitProvider, type EverWorksGitHttpFetch } from './ever-works-git.provider';
+export { ServiceGitHubAppTokenService } from './service-github-app-token.service';
 export {
     EverWorksK8sDeployProvider,
     buildEverWorksTenantNamespace,
@@ -24,6 +25,7 @@ export {
 export {
     DnsRecordConflictError,
     RESERVED_SUBDOMAIN_LABELS,
+    SHARED_ZONE_RESERVED_STEMS,
     isReservedSubdomainLabel,
     sameDnsContent,
 } from './managed-subdomain-guard';

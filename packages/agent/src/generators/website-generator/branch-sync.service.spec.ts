@@ -7,8 +7,10 @@ jest.mock('node:fs/promises', () => ({
 
 const fsMock = jest.requireMock('node:fs/promises') as { rm: jest.Mock };
 
-/** Sha every branch of every repo reports in the default happy-path stub. */
+/** Sha every template branch reports, and a target branch once pushed, in the default stub. */
 const IN_SYNC_SHA = 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa';
+/** Sha a target branch reports in the default stub before anything is pushed to it. */
+const BEHIND_SHA = '0000000000000000000000000000000000000b0b';
 
 describe('BranchSyncService', () => {
     let gitFacade: any;
@@ -26,17 +28,29 @@ describe('BranchSyncService', () => {
     };
 
     /**
-     * Default readback: every branch on every repo is already at
-     * IN_SYNC_SHA, so the post-push verification guard passes. Tests that
-     * care about the guard override this per repo.
+     * Default branch state: every template branch is at IN_SYNC_SHA; a
+     * target branch is at BEHIND_SHA until something is pushed to it, and at
+     * IN_SYNC_SHA afterwards, so the pre-clone check sees work to do and the
+     * post-push verification guard passes. Tests that care about either
+     * override this per repo.
      */
     function stubBranchesInSync() {
-        gitFacade.listBranches.mockImplementation(async () =>
+        gitFacade.listBranches.mockImplementation(async (owner: string) =>
             ['main', 'stage', 'develop', 'next'].map((name) => ({
                 name,
-                commit: IN_SYNC_SHA,
+                commit:
+                    owner === baseTemplate.owner || pushedRefs().includes(name)
+                        ? IN_SYNC_SHA
+                        : BEHIND_SHA,
                 isDefault: name === 'main',
             })),
+        );
+    }
+
+    /** The remote refs pushed so far in this test. */
+    function pushedRefs(): string[] {
+        return gitFacade.push.mock.calls.map(
+            ([options]: [{ remoteRef?: string }]) => options.remoteRef ?? '',
         );
     }
 
@@ -380,6 +394,7 @@ describe('BranchSyncService', () => {
             gitFacade.getCloneUrl.mockReturnValue('url');
             gitFacade.listBranches
                 .mockResolvedValueOnce([{ name: 'main', commit: IN_SYNC_SHA }])
+                .mockResolvedValueOnce([{ name: 'main', commit: BEHIND_SHA }])
                 .mockRejectedValueOnce(new Error('rate limited'));
 
             const result = await service.syncBranch({
@@ -401,10 +416,14 @@ describe('BranchSyncService', () => {
         it('accepts a sha that differs only in case', async () => {
             gitFacade.cloneBranch.mockResolvedValue('/tmp/d');
             gitFacade.getCloneUrl.mockReturnValue('url');
-            stubRepoBranches({
-                template: { main: 'ABCDEF0123456789abcdef0123456789ABCDEF01' },
-                target: { main: 'abcdef0123456789abcdef0123456789abcdef01' },
-            });
+            gitFacade.listBranches
+                .mockResolvedValueOnce([
+                    { name: 'main', commit: 'ABCDEF0123456789abcdef0123456789ABCDEF01' },
+                ])
+                .mockResolvedValueOnce([{ name: 'main', commit: BEHIND_SHA }])
+                .mockResolvedValueOnce([
+                    { name: 'main', commit: 'abcdef0123456789abcdef0123456789abcdef01' },
+                ]);
 
             const result = await service.syncBranch({
                 branchName: 'main',
@@ -415,7 +434,101 @@ describe('BranchSyncService', () => {
                 committer: { name: 'n', email: 'e' },
             });
 
+            expect(gitFacade.push).toHaveBeenCalled();
             expect(result.status).toBe('synced');
+        });
+    });
+
+    describe('syncBranch when the target branch is already in step', () => {
+        it('skips the clone and the push when the target branch is at the template sha', async () => {
+            gitFacade.listBranches.mockImplementation(async (owner: string) => [
+                {
+                    name: 'develop',
+                    // Case differs on purpose: shas compare case-insensitively.
+                    commit: owner === baseTemplate.owner ? IN_SYNC_SHA.toUpperCase() : IN_SYNC_SHA,
+                },
+            ]);
+
+            const result = await service.syncBranch({
+                branchName: 'develop',
+                targetOwner: 'o',
+                targetRepo: 'r',
+                template: baseTemplate,
+                userId: 'u',
+                committer: { name: 'n', email: 'e' },
+            });
+
+            expect(result).toEqual({
+                branch: 'develop',
+                status: 'skipped',
+                message: "Branch 'develop' is already at the template's aaaaaaaaaaaa",
+            });
+            expect(gitFacade.cloneBranch).not.toHaveBeenCalled();
+            expect(gitFacade.push).not.toHaveBeenCalled();
+            expect(fsMock.rm).not.toHaveBeenCalled();
+        });
+
+        it('compares against the MAPPED target branch, not the source branch', async () => {
+            gitFacade.cloneBranch.mockResolvedValue('/tmp/d');
+            gitFacade.getCloneUrl.mockReturnValue('url');
+            gitFacade.listBranches.mockImplementation(async (owner: string) =>
+                owner === baseTemplate.owner
+                    ? [{ name: 'stage', commit: IN_SYNC_SHA }]
+                    : [
+                          // The target's `stage` matches, but `stage` is pushed to `main`, which does not.
+                          { name: 'stage', commit: IN_SYNC_SHA },
+                          {
+                              name: 'main',
+                              commit: pushedRefs().includes('main') ? IN_SYNC_SHA : BEHIND_SHA,
+                          },
+                      ],
+            );
+
+            const result = await service.syncBranch({
+                branchName: 'stage',
+                targetBranch: 'main',
+                targetOwner: 'o',
+                targetRepo: 'r',
+                template: baseTemplate,
+                userId: 'u',
+                committer: { name: 'n', email: 'e' },
+            });
+
+            expect(gitFacade.cloneBranch).toHaveBeenCalled();
+            expect(pushedRefs()).toEqual(['main']);
+            expect(result.status).toBe('synced');
+        });
+
+        it('syncs only the branches that moved and counts the rest as skipped', async () => {
+            let n = 0;
+            gitFacade.cloneBranch.mockImplementation(async () => `/tmp/d-${++n}`);
+            gitFacade.getCloneUrl.mockReturnValue('url');
+            gitFacade.listBranches.mockImplementation(async (owner: string) =>
+                ['main', 'stage', 'develop'].map((name) => ({
+                    name,
+                    commit:
+                        owner === baseTemplate.owner ||
+                        name !== 'develop' ||
+                        pushedRefs().includes('develop')
+                            ? IN_SYNC_SHA
+                            : BEHIND_SHA,
+                })),
+            );
+
+            const promise = service.syncAllBranches({
+                targetOwner: 'o',
+                targetRepo: 'r',
+                template: baseTemplate,
+                userId: 'u',
+                committer: { name: 'n', email: 'e' },
+            });
+            // Branches sync sequentially with a 1000ms delay between batches.
+            await jest.runAllTimersAsync();
+            const summary = await promise;
+
+            expect(gitFacade.cloneBranch).toHaveBeenCalledTimes(1);
+            expect(pushedRefs()).toEqual(['develop']);
+            expect(summary).toMatchObject({ totalBranches: 3, synced: 1, skipped: 2, errors: 0 });
         });
     });
 
@@ -517,9 +630,12 @@ describe('BranchSyncService', () => {
                         { name: 'develop', commit: IN_SYNC_SHA },
                     ];
                 }
-                // Target: main tracked the template, stage/develop froze.
+                // Target: main tracked the template once pushed, stage/develop froze.
                 return [
-                    { name: 'main', commit: IN_SYNC_SHA },
+                    {
+                        name: 'main',
+                        commit: pushedRefs().includes('main') ? IN_SYNC_SHA : BEHIND_SHA,
+                    },
                     { name: 'stage', commit: '7e237a8c7e237a8c7e237a8c7e237a8c7e237a8c' },
                     { name: 'develop', commit: '1eb0424f1eb0424f1eb0424f1eb0424f1eb0424f' },
                 ];

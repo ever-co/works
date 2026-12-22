@@ -52,6 +52,9 @@ describe('canonical Organization workspace proxy', () => {
         ['/org/ever/missions?status=active', '/missions', 'org:ever'],
         ['/org/en/dashboard', '/', 'org:en'],
         ['/missions', '/missions', 'personal'],
+        // The personal dashboard is the home page too; it used to 404.
+        ['/dashboard', '/', 'personal'],
+        ['/dashboard/', '/', 'personal'],
     ])(
         'rewrites %s internally and overwrites the trusted selector',
         async (path, internal, scope) => {

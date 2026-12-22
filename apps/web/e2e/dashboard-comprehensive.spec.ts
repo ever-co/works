@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { workspacePrefixOf } from './helpers/organizations';
 
 /**
  * Comprehensive authenticated-dashboard E2E tests. Runs in the chromium
@@ -12,7 +13,19 @@ import { test, expect } from '@playwright/test';
  *   - URL slugs are /works, /works/new, /settings, /activity, /plugins
  *   - Works list page renders header + search + summary
  *   - Activity log page renders + uses Work-vocabulary subtitle
+ *
+ * `/en` is the app's front door: it opens the account's saved workspace
+ * (#3636), which for TEST_USER is the Organization global-setup creates. The
+ * sidebar checks below therefore expect the links of whichever workspace the
+ * home page opened (`/org/<slug>/works` there, `/works` in personal), read
+ * from the page's address by `workspacePrefixOf`.
  */
+
+/** `prefix` + `path`, optionally under the legacy `/en` locale prefix, as an anchored pattern. */
+function hrefPattern(prefix: string, path: string): RegExp {
+    const escaped = `${prefix}${path}`.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    return new RegExp(`^(?:/en)?${escaped}$`);
+}
 
 const dashboardPages = [
     { path: '/en', name: 'home' },
@@ -60,8 +73,12 @@ test.describe('Dashboard — comprehensive (authenticated)', () => {
 
         // PR #1052 dropped the URL-level locale prefix — match both the
         // canonical `/works` and the legacy `/en/works` so this stays
-        // green across the cutover.
-        const worksLink = page.locator('a[href="/works"], a[href="/en/works"]').first();
+        // green across the cutover. Inside an Organization the link keeps
+        // the page's `/org/<slug>` prefix.
+        const prefix = workspacePrefixOf(page);
+        const worksLink = page
+            .locator(`a[href="${prefix}/works"], a[href="/en${prefix}/works"]`)
+            .first();
         await expect(worksLink, 'sidebar Works link present').toBeVisible({ timeout: 10_000 });
     });
 
@@ -78,7 +95,7 @@ test.describe('Dashboard — comprehensive (authenticated)', () => {
         await create.click();
         await expect(page.getByTestId('sidebar-create-more')).toHaveAttribute(
             'href',
-            /^(?:\/en)?\/new$/,
+            hrefPattern(workspacePrefixOf(page), '/new'),
         );
     });
 
@@ -152,11 +169,22 @@ test.describe('Dashboard — comprehensive (authenticated)', () => {
 
         // PR #1052 dropped the URL-level locale prefix, so sidebar
         // links render as `/works` (not `/en/works`). Match both shapes
-        // so this spec stays green across the cutover.
-        const worksLink = page.locator('a[href="/works"], a[href="/en/works"]').first();
+        // so this spec stays green across the cutover. Inside an
+        // Organization the link, and the page it opens, keep the page's
+        // `/org/<slug>` prefix.
+        const prefix = workspacePrefixOf(page);
+        const worksLink = page
+            .locator(`a[href="${prefix}/works"], a[href="/en${prefix}/works"]`)
+            .first();
         await expect(worksLink).toBeVisible({ timeout: 10_000 });
         await worksLink.click();
-        await page.waitForURL(/(?:\/en)?\/works(\?|$|\/)/, { timeout: 30_000 });
+        await page.waitForURL(
+            (url) => {
+                const path = url.pathname.replace(/^\/en(?=\/)/, '');
+                return path === `${prefix}/works` || path.startsWith(`${prefix}/works/`);
+            },
+            { timeout: 30_000 },
+        );
         expect(page.url()).toMatch(/(?:\/en)?\/works/);
     });
 

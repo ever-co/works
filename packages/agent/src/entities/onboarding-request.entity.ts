@@ -69,6 +69,14 @@ export class OnboardingRequest {
     @Column({ type: 'varchar', length: 512, nullable: true })
     webhookUrl: string | null;
 
+    /**
+     * The secret that signs the webhooks sent to `webhookUrl`, encrypted at rest (same envelope as
+     * `webhook_subscriptions.secretEncrypted`). Null for registrations made without a webhook or
+     * before the secret was issued: those are signed with the server's fallback secret.
+     */
+    @Column({ type: 'text', nullable: true })
+    webhookSecretEncrypted: string | null;
+
     @Column({ type: 'varchar', length: 64, nullable: true })
     subdomain: string | null;
 

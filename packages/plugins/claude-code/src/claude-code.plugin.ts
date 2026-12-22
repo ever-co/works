@@ -26,9 +26,10 @@ import type {
 	FormFieldGroup,
 	ItemData,
 	AiModel,
-	ConnectionValidationResult
+	ConnectionValidationResult,
+	PluginSettings
 } from '@ever-works/plugin';
-import { buildSuccessPipelineResult, substituteVariables } from '@ever-works/plugin';
+import { buildSuccessPipelineResult, labeledChoices, substituteVariables } from '@ever-works/plugin';
 import * as fs from 'fs/promises';
 import * as os from 'os';
 // POSIX path joins keep BASE_TEMP_DIR-derived paths stable across platforms.
@@ -36,6 +37,7 @@ import * as path from 'path/posix';
 import * as https from 'https';
 
 import type { ClaudeCodeStepId } from './types.js';
+import { BILLING_MODE_CHOICES, BILLING_MODE_LABEL } from './utils/billing-mode.js';
 import { CLAUDE_CODE_STEP_IDS, DEFAULT_CLI_VERSION, DEFAULT_MAX_TURNS, DEFAULT_MODEL, BASE_TEMP_DIR } from './types.js';
 import { STEP_DEFINITIONS } from './steps.js';
 import { ensureBinary } from './utils/binary-manager.js';
@@ -60,6 +62,8 @@ import {
 } from './prompt/system-prompt.js';
 import { PROMPT_KEYS } from './prompt-keys.js';
 import { startTaxonomyWatcher } from './utils/taxonomy-watcher.js';
+import { describeRunCredential } from './utils/run-credential.js';
+import type { ClaudeAuthMode } from './utils/subprocess-env.js';
 import { captureScreenshots } from './utils/screenshot-capture.js';
 import {
 	initializeState,
@@ -67,7 +71,9 @@ import {
 	reportProgress,
 	reportItemProgress,
 	resolveSettings,
+	resolveSettingSources,
 	resolveAuthEnv,
+	resolveAuthMode,
 	authModeForEnv,
 	buildMetrics,
 	buildErrorResult,
@@ -196,9 +202,8 @@ export class ClaudeCodePlugin implements IPlugin, IPipelinePlugin, IFormSchemaPr
 			authMode: {
 				type: 'string',
 				title: 'Billing Mode',
-				enum: ['subscription', 'api-key'],
-				description:
-					'Which credential this agent runs on. "subscription" uses the OAuth token from `claude setup-token` and bills your Claude plan; "api-key" bills your Anthropic Console org per token. When set, the agent uses only that credential and fails if it is missing, instead of silently falling back to the other one. Leave unset to keep the legacy behaviour (OAuth token preferred when both are configured).',
+				...labeledChoices(BILLING_MODE_CHOICES),
+				description: `Which credential this agent runs on. "${BILLING_MODE_LABEL.subscription}" uses only the OAuth token from \`claude setup-token\` and bills your Claude plan: without that token the run fails, so it never bills per token by surprise. "${BILLING_MODE_LABEL['api-key']}" uses the API key and bills your Anthropic Console org per token; with no API key set it runs on the OAuth token instead, which costs plan quota and not money. Leave unset to keep the legacy behaviour (OAuth token preferred when both are configured).`,
 				'x-scope': 'user'
 			},
 			oauthToken: {
@@ -213,8 +218,7 @@ export class ClaudeCodePlugin implements IPlugin, IPipelinePlugin, IFormSchemaPr
 			apiKey: {
 				type: 'string',
 				title: 'API Key (Anthropic per-token billing)',
-				description:
-					'Use an Anthropic API key from console.anthropic.com if you do not have a Claude subscription. You pay Anthropic per request. Either OAuth Token or API Key is required — OAuth Token takes precedence when both are provided.',
+				description: `Use an Anthropic API key from console.anthropic.com if you do not have a Claude subscription. You pay Anthropic per request. Either OAuth Token or API Key is required — OAuth Token takes precedence when both are provided, unless Billing Mode is "${BILLING_MODE_LABEL['api-key']}".`,
 				'x-secret': true,
 				'x-scope': 'user'
 			},
@@ -374,7 +378,7 @@ export class ClaudeCodePlugin implements IPlugin, IPipelinePlugin, IFormSchemaPr
 				'',
 				'| Setting        | Description                                                  |',
 				'| -------------- | ------------------------------------------------------------ |',
-				'| `authMode`     | `subscription` or `api-key` — pins which credential is used   |',
+				'| `authMode`     | Claude subscription (`subscription`) or Anthropic API key (`api-key`): pins which credential is used |',
 				'| `oauthToken`   | Claude Code OAuth token (bills your Claude plan)             |',
 				'| `apiKey`       | Anthropic API key (bills your Console org per token)         |',
 				'',
@@ -395,8 +399,8 @@ export class ClaudeCodePlugin implements IPlugin, IPipelinePlugin, IFormSchemaPr
 				'',
 				'`authMode` pins an agent to one credential so you always know which account pays:',
 				'',
-				'- `subscription` uses `oauthToken` only. If it is missing the run fails rather than quietly spending Console credits.',
-				'- `api-key` uses `apiKey`, and falls back to `oauthToken` if no key is configured — that direction costs plan quota rather than money you did not authorize.',
+				'- **Claude subscription** (`subscription`) uses `oauthToken` only. If it is missing the run fails rather than quietly spending Console credits.',
+				'- **Anthropic API key** (`api-key`) uses `apiKey`, and falls back to `oauthToken` if no key is configured — that direction costs plan quota rather than money you did not authorize.',
 				'',
 				'Leave `authMode` unset to keep the original behaviour, where the OAuth token wins when both are configured.',
 				'',
@@ -629,6 +633,8 @@ export class ClaudeCodePlugin implements IPlugin, IPipelinePlugin, IFormSchemaPr
 			const userPrompt = substituteVariables(userTemplate, buildUserPromptVariables(promptOptions));
 
 			const authEnv = resolveAuthEnv(settings);
+			const servedBy = authModeForEnv(authEnv);
+			await this.recordRunCredential(settings, servedBy, { userId, workId: work.id }, onLogEntry);
 			const targetItems = ((request.config || {}).target_items as number) || DEFAULT_TARGET_ITEMS;
 
 			const taxonomyWatcher = startTaxonomyWatcher({
@@ -652,7 +658,7 @@ export class ClaudeCodePlugin implements IPlugin, IPipelinePlugin, IFormSchemaPr
 						...authEnv,
 						CLAUDE_CONFIG_DIR: configDir
 					},
-					authMode: authModeForEnv(authEnv),
+					authMode: servedBy,
 					maxTurns,
 					maxBudgetUsd,
 					model,
@@ -1051,6 +1057,32 @@ export class ClaudeCodePlugin implements IPlugin, IPipelinePlugin, IFormSchemaPr
 			event: 'step_skipped',
 			level: 'info',
 			message: this.truncateLogMessage(message)
+		});
+	}
+
+	/**
+	 * Says in the run log which credential serves this run and where it was
+	 * set (Work, member, admin, environment or Ever Platform), never the
+	 * secret itself.
+	 */
+	private async recordRunCredential(
+		settings: PluginSettings,
+		servedBy: ClaudeAuthMode | undefined,
+		scope: { readonly userId: string; readonly workId: string },
+		onLogEntry?: PipelineExecutionOptions['onLogEntry']
+	): Promise<void> {
+		if (!onLogEntry) {
+			return;
+		}
+
+		const sources = await resolveSettingSources(this.context, scope.userId, scope.workId);
+		const credentialLog = describeRunCredential({ servedBy, billingMode: resolveAuthMode(settings), sources });
+		this.emitClaudeCodeLog({
+			onLogEntry,
+			stepId: 'generate-items',
+			event: 'message',
+			level: credentialLog.level,
+			message: credentialLog.message
 		});
 	}
 

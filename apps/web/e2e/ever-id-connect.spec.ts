@@ -40,6 +40,9 @@ test.use({ storageState: { cookies: [], origins: [] } });
  * navigation never starts (stage rounds 36-37, shard 3). `clickAndExpectUrl`
  * clicks again until the URL changes. That is safe: each button is disabled
  * while its action runs, so a second click never starts a second action.
+ *
+ * Connect itself is clicked by {@link clickConnectUntil} instead, because the
+ * already-connected round trip lands on a page with the same Connect button.
  */
 async function startConnect(
     page: Page,
@@ -51,7 +54,46 @@ async function startConnect(
     await page.goto('/settings/security');
     await expect(page.getByTestId('connected-identities-card')).toBeVisible();
     await expect(page.getByTestId('ever-id-not-connected')).toBeVisible();
-    await clickAndExpectUrl(page, page.getByTestId('ever-id-connect'), landsOn, 90_000);
+    await clickConnectUntil(page, landsOn, 90_000);
+}
+
+/**
+ * Click Connect until the URL matches `landsOn`, never on another page than
+ * the one it was asked from.
+ *
+ * A Playwright click waits up to its timeout for the button to be enabled, and
+ * Connect is disabled while its action runs. When the round trip is slow, a
+ * retry click is still waiting when the browser lands. In the already-connected
+ * case, that landing page (`?everId=subject_linked`) has an enabled Connect
+ * button too, so the waiting click pressed it and started a second round trip.
+ * The error check then caught the page halfway through that second trip, on
+ * the callback (stage rounds 38-40, shard 3, three tries out of three).
+ *
+ * So the click runs in the page, and only while the page is still the one the
+ * retry read and the button is enabled. A click before hydration still does
+ * nothing, and the loop tries again five seconds later.
+ */
+async function clickConnectUntil(page: Page, landsOn: RegExp, timeout: number) {
+    const connect = page.getByTestId('ever-id-connect');
+    await expect(connect).toBeVisible({ timeout: 30_000 });
+
+    await expect(async () => {
+        const from = page.url();
+        if (!landsOn.test(from)) {
+            await connect
+                .evaluate(
+                    (button, askedFrom) => {
+                        if (window.location.href !== askedFrom) return;
+                        if ((button as HTMLButtonElement).disabled) return;
+                        (button as HTMLButtonElement).click();
+                    },
+                    from,
+                    { timeout: 5_000 },
+                )
+                .catch(() => undefined);
+        }
+        await expect(page).toHaveURL(landsOn, { timeout: 5_000 });
+    }).toPass({ timeout });
 }
 
 test.describe('Connect Ever ID from Settings', () => {

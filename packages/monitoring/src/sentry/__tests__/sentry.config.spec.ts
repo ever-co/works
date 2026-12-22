@@ -36,6 +36,7 @@ import {
     initSentry,
     getSentryInstance,
     isAuthPath,
+    profilingIntegrations,
     SENTRY_DATA_COLLECTION,
 } from '../sentry.config';
 
@@ -76,6 +77,20 @@ describe('sentry.config', () => {
             expect(Array.isArray(cfg.integrations)).toBe(true);
             expect(profilingIntegrationMock).toHaveBeenCalledTimes(1);
             expect(httpIntegrationMock).toHaveBeenCalledTimes(1);
+        });
+
+        it('runs without profiling when the profiler binary does not fit the runtime (desktop: Electron Node.js)', () => {
+            const warn = jest.spyOn(console, 'warn').mockImplementation(() => undefined);
+            const integrations = profilingIntegrations(() => {
+                throw new Error(
+                    "Cannot find module '../build/Release/sentry_cpu_profiler.node'\nRequire stack: ...",
+                );
+            });
+            expect(integrations).toEqual([]);
+            expect(warn).toHaveBeenCalledWith(
+                "[monitoring] Sentry CPU profiling is off: Cannot find module '../build/Release/sentry_cpu_profiler.node'",
+            );
+            warn.mockRestore();
         });
 
         it('uses 0.1 sample rates when NODE_ENV=production', () => {

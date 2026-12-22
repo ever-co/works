@@ -2,13 +2,14 @@ import type { StepExecutionContext, MutableItemData, FacadeOptions } from '@ever
 import type { MutableGenerationContext, StandardPipelineMetrics } from '../context/index.js';
 import { BasePipelineStep } from '../base-pipeline-step.js';
 import { slugifyText } from '../utils/text.utils.js';
-import { getErrorStack } from '../utils/error.utils.js';
+import { getErrorStack, sanitizeErrorForUser } from '../utils/error.utils.js';
 import { appendCustomPrompt } from '../utils/prompt.utils.js';
 import { PROMPT_KEYS } from '../prompt-keys.js';
 import { z } from 'zod';
 import {
 	extractedItemsSchema,
 	itemDataSchema,
+	parseGeneratedItem,
 	promptUnderstandingAssessmentSchema
 } from '../schemas/item-extraction.schemas.js';
 
@@ -86,6 +87,11 @@ function sanitizePromptVariable(value: string, maxLength: number): string {
  * This step runs before web search to seed the work with AI-curated items.
  */
 export class AiItemGenerationStep extends BasePipelineStep {
+	/** Approved source mode deliberately skips topic expansion and web discovery. */
+	static async fromApprovedSource(extract: (repair: boolean) => Promise<boolean>): Promise<void> {
+		await extract(false);
+	}
+
 	readonly name = 'AI Item Generation';
 	readonly stepId = 'ai-first-items-generation' as const;
 
@@ -267,18 +273,7 @@ export class AiItemGenerationStep extends BasePipelineStep {
 				logger.debug(`[${workSlug}] AI initially generated ${result.items.length} items.`);
 				for (const generatedItem of result.items) {
 					try {
-						// Convert nulls to undefined for compatibility
-						const itemToValidate: Partial<MutableItemData> = {
-							name: generatedItem.name,
-							description: generatedItem.description,
-							source_url: generatedItem.source_url ?? undefined,
-							featured: generatedItem.featured ?? undefined,
-							brand: generatedItem.brand ?? undefined,
-							brand_logo_url: generatedItem.brand_logo_url ?? undefined,
-							images: generatedItem.images ?? undefined
-						};
-
-						const validatedItem = itemDataSchema.parse(itemToValidate) as MutableItemData;
+						const validatedItem = parseGeneratedItem(itemDataSchema, generatedItem) as MutableItemData;
 						validatedItem.slug = slugifyText(validatedItem.name);
 
 						allGeneratedItems.push(validatedItem);
@@ -291,10 +286,12 @@ export class AiItemGenerationStep extends BasePipelineStep {
 				this.addWarning(context, 'AI did not generate any items for this topic.');
 			}
 		} catch (error) {
+			const errorMessage = this.formatError(error);
 			logger.error(
-				`[${workSlug}] Error generating initial items with AI for topic ${topicName}: ${this.formatError(error)}`,
+				`[${workSlug}] Error generating initial items with AI for topic ${topicName}: ${errorMessage}`,
 				getErrorStack(error)
 			);
+			this.addWarning(context, `AI item generation failed: ${sanitizeErrorForUser(errorMessage)}`);
 		}
 
 		logger.log(`[${workSlug}] AI-First Item Generation - Complete. Validated ${allGeneratedItems.length} items.`);

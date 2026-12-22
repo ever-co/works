@@ -29,7 +29,7 @@ Events arrive two ways:
 - **Pull** — the `event-ingest-tick` cron drives every enabled `event-source` plugin with a resumable per-(plugin, user) cursor and a page budget.
 - **Push** — `POST /api/ingest/events` accepts up to 100 envelopes per call.
 
-Ingest is a **dedupe-insert**, so retries are free: the response reports `{ inserted, duplicates, rejected }`. Events land owner-scoped, and dedupe is per owner — the same source event may legitimately land for two different accounts.
+Ingest is a **dedupe-insert**, so retries are free: the response reports `{ inserted, duplicates, rejected, filtered }`. Events land owner-scoped, and dedupe is per owner — the same source event may legitimately land for two different accounts.
 
 Ingested events fan out to your Activity feed and, where relevant, to memory.
 
@@ -52,6 +52,8 @@ Security: every delivery — events and slash commands alike — is verified wit
 Point a repository webhook at `POST /api/ingest/github/events` and Agents review your pull requests.
 
 On `pull_request` opened/synchronize — and on `@ever-works` mentions in PR comments — the reviewer matches the repository to a Work (across all three repo roles), builds a byte-capped diff, adds Knowledge-Base context and memory recall, makes one structured AI call, and posts the review. The review is keyed on the head SHA, so each pushed revision is reviewed exactly once.
+
+The review is a public comment, so every text the reviewer posts is masked first: anything shaped like a known credential (Google, AWS, GitHub, Stripe and similar keys, JWTs, private-key blocks) is replaced with `[redacted secret]`. The model is also told never to quote one, but a password with no recognisable format can only be caught by that instruction.
 
 A patch shows only a few lines around each change, so the reviewer also reads the **full content of each changed file at the head commit** (in diff order, as a separate section after the diff; one provider read per file, no extra model call). Removed, lock, minified and binary files are left out; a file over 60 KB (or too large for the provider to return), a file past the 200 KB total, a file that turned out not to be text, and a file that could not be read are listed by name as "not included", and a pull request with more than 40 changed files lists the rest. Content is read at the head commit; without one, only a head branch the provider reports as living in the same repository is read by name, and otherwise the section says no content could be read. The reviewer is told to claim only what the content it was shown proves, to phrase anything else as "verify that …", and to say when a file it needed was not included.
 
@@ -177,13 +179,13 @@ The triage filer's issue-level dedup is still separate and stronger: it keeps **
 | Connector   | Direction          | Brings in                                                         |
 | ----------- | ------------------ | ----------------------------------------------------------------- |
 | **Slack**   | inbound + outbound | Channel messages, mentions; posts replies                         |
-| **Discord** | inbound + outbound | Channel messages; posts replies                                   |
+| **Discord** | outbound           | Nothing; posts channel messages                                   |
 | **Linear**  | inbound + outbound | Issue activity; posts comments                                    |
 | **Jira**    | inbound + outbound | Issue activity (poll + Cloud webhooks, see above); posts comments |
 | **Notion**  | inbound + outbound | Page activity; appends comments                                   |
 | **Zoom**    | inbound            | Completed cloud recordings → Meetings                             |
 
-Enable them like any other [plugin](../plugin-system/index.md), under **Settings → Integrations**.
+Enable them like any other [plugin](../plugin-system/index.md), under **Settings → Plugins → Connectors** (`/settings/plugins/connector`). [Connectors](./connectors.md) lists every connector.
 
 ## Meetings
 

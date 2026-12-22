@@ -18,6 +18,8 @@ interface WizardViewProps {
 	onCompleted(): void;
 }
 
+const LICENSE_URL = 'https://github.com/ever-co/works/blob/develop/LICENSE';
+
 const MODE_CHOICES: Array<{ id: DesktopMode; name: string; description: string }> = [
 	{
 		id: 'local-stack',
@@ -190,6 +192,13 @@ export function WizardView({ bridge, onCompleted }: WizardViewProps) {
 							locally — this app supervises the API and web services for you — or connect to an instance
 							that already runs somewhere else and use this window as a native client.
 						</p>
+						<p className="muted">
+							Ever Works Desktop is free software without any warranty:{' '}
+							<a href={LICENSE_URL} target="_blank" rel="noreferrer">
+								read the license
+							</a>
+							.
+						</p>
 					</>
 				)}
 
@@ -323,6 +332,7 @@ export function WizardView({ bridge, onCompleted }: WizardViewProps) {
 								</span>
 								<span>{result.label}</span>
 								<span className="muted">{result.version ?? result.message}</span>
+								{result.warning && <span className="muted">{result.warning}</span>}
 							</div>
 						))}
 						<div className="actions">

@@ -96,6 +96,25 @@ describe('LocalAiMonitor — probing', () => {
 		expect(fetch.calls.filter((call) => call.url.endsWith('/v1/models'))).toHaveLength(2);
 	});
 
+	it('re-probes on a recheck right after a probe, even on a frozen clock', async () => {
+		const { monitor, fetch } = monitorFor(UP, { now: () => 5_000 });
+		await monitor.current();
+		await monitor.recheck('gpu');
+		expect(fetch.calls.filter((call) => call.url.endsWith('/v1/models'))).toHaveLength(2);
+	});
+
+	it('shares a round in flight with a recheck instead of probing twice', async () => {
+		const { monitor, fetch } = monitorFor(UP);
+		await Promise.all([monitor.current(), monitor.recheck('gpu')]);
+		expect(fetch.calls.filter((call) => call.url.endsWith('/v1/models'))).toHaveLength(1);
+	});
+
+	it('ignores a recheck of a provider it does not know', async () => {
+		const { monitor, fetch } = monitorFor(UP);
+		await monitor.recheck('nope');
+		expect(fetch.calls).toHaveLength(0);
+	});
+
 	it('calls a provider that never answers down at the probe timeout, without rejecting', async () => {
 		const { monitor } = monitorFor({ [`${GW}/v1/models`]: { hang: true } }, { timeoutMs: 50 });
 		const [status] = await monitor.refresh();

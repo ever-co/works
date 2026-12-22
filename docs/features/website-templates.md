@@ -37,6 +37,7 @@ the general-purpose `web` template while a **Directory** Work starts from
 | `website`                                          | `web`             | Kind default map                                    |
 | `landing-page` (and the `landing` alias)           | `web`             | Kind default map                                    |
 | `blog`                                             | `web`             | Kind default map                                    |
+| `knowledge-base`                                   | `web`             | Kind default map                                    |
 | `directory`                                        | `classic`         | No kind entry — falls through to the system default |
 | `awesome-repo`                                     | `classic`         | Same                                                |
 | `company`, `campaign`, `default`, anything unknown | `classic`         | Same                                                |
@@ -62,7 +63,7 @@ flowchart TD
     B -- yes --> U[Use it<br/>catalog first, then built-in registry]
     B -- no --> C{Saved default for the website kind?}
     C -- yes --> U
-    C -- no --> D{Work kind is website,<br/>landing-page or blog?}
+    C -- no --> D{Work kind is website,<br/>landing-page, blog<br/>or knowledge-base?}
     D -- yes --> W[Use the web template]
     D -- no --> S[System default<br/>WEBSITE_TEMPLATE_DEFAULT_ID = classic]
 ```
@@ -78,15 +79,15 @@ Each entry is a `WebsiteTemplateConfig`:
 
 ```ts
 interface WebsiteTemplateConfig {
-	id: WebsiteTemplateId; // e.g. 'classic', 'minimal', 'web', 'web-minimal'
-	name: string; // display name
-	description: string;
-	owner: string; // GitHub org/user
-	repo: string; // Concrete repo name
-	branch: string; // Branch to clone from
-	syncBranches: string[]; // Branches kept in sync upstream
-	betaBranch?: string | null; // Optional beta branch
-	customizable?: boolean; // May a fork of it be agent-customized?
+    id: WebsiteTemplateId; // e.g. 'classic', 'minimal', 'web', 'web-minimal'
+    name: string; // display name
+    description: string;
+    owner: string; // GitHub org/user
+    repo: string; // Concrete repo name
+    branch: string; // Branch to clone from
+    syncBranches: string[]; // Branches kept in sync upstream
+    betaBranch?: string | null; // Optional beta branch
+    customizable?: boolean; // May a fork of it be agent-customized?
 }
 ```
 
@@ -117,9 +118,9 @@ Templates the Works platform supports:
   analytics, related items). No auth, no database, no payments by default —
   add as plugins when needed.
 - **Status:** ✅ Available; opt-in by setting the `minimal` template id when
-  creating a Work, or via the website-template selector in Work settings.
-- **Enable in API:** set the `WEBSITE_TEMPLATE_MINIMAL_REPO` env var to
-  `directory-web-minimal-template` to register it in
+  creating a Work, or via the **Work template** selector on the Work's **Deploy** tab.
+- **Enable in API:** registered by default; `WEBSITE_TEMPLATE_MINIMAL_REPO` (default
+  `directory-web-minimal-template`) picks the repository behind it in
   [`website-template.config.ts`](https://github.com/ever-co/works/blob/main/packages/agent/src/generators/website-generator/config/website-template.config.ts).
 
 ### 3. `web` — web-template (Next.js, general-purpose)
@@ -159,6 +160,64 @@ Templates the Works platform supports:
   `EVER_WORKS_SITE_GIT_TOKEN_SECRET` when the broker applies.
 - **Status:** ✅ Available; registered as `WebsiteTemplateId = 'web-minimal'`.
   Agent-customizable via a plain-CSS `apps/web/src/styles/theme.css` surface.
+
+## Directory AI chat
+
+Owners and managers can open **Work → Settings → Directory AI chat** for a Classic or
+Minimal directory. Choose **On**, select the service and placement, then **Save chat
+settings**. Choose **Off** to hide visitor chat and its commands while keeping ordinary
+search available. A Work with no explicit choice keeps its template default. Classic can
+inherit a server-configured provider. Minimal requires explicit activation.
+
+- **Work SI for this Work** uses the public visitor endpoint assigned to this Work.
+  The editor shows the assigned address. If none is available, choose a self-hosted
+  service or ask the operator to provision a public endpoint.
+- **Self-hosted Work SI or custom endpoint** takes a public HTTPS URL or a path on
+  the directory, such as `/api/work-si/ask`. A static site needs a working route or
+  reverse proxy for a local path. Never put secrets in this address.
+- **Classic template provider** keeps the existing server-side provider configuration.
+  Set `AI_CHAT_API_KEY` on the Classic website server. This mode is unavailable on Minimal.
+
+Choose a left or right sidebar, a launcher in either bottom corner, a full chat page
+or a chat page with a canvas. Classic also supports its original floating, sidebar
+and hero layouts. The editor writes top-level `aiChat` in the Work's data repository
+at `.works/works.yml`. Other website settings and template-specific options are preserved.
+The site must use a template revision with these features. Refresh the content or
+redeploy static sites to pick up the change.
+
+### Assign a public Work SI endpoint
+
+Provision a visitor service that serves only published data for the intended Work.
+Operators can set `WORK_SI_PUBLIC_BINDINGS` on the Ever Works API to a JSON array
+of assignments. For example, a single assignment could look like this.
+
+```json
+[
+    {
+        "workId": "work-id",
+        "userId": "work-creator-id",
+        "tenantId": "tenant-id",
+        "organizationId": "organization-id",
+        "endpoint": "https://chat.example.org/time-tracking/ask"
+    }
+]
+```
+
+Use the Work's persisted `userId`. Omit tenant and organization IDs only when those
+fields are null. Missing, invalid or ambiguous assignments cannot enable Work SI.
+The API checks the assignment again on save. Only the public URL and chat choices
+are published. Assigning a URL neither provisions a model nor verifies service health.
+On rotation or transfer, revoke the old public route at the service and save the
+updated site settings. Existing deployments may still contain the former URL.
+
+The browser sends a credentialless JSON POST with `question`, `locale` and an optional
+opaque `cursor`. Return JSON with an `answer` and optionally a new `cursor` and a
+`canvas`. A page canvas can use `{"type":"page","path":"/item/clockify"}`. A list
+canvas has `type` set to `list`, a `title` and `items` with a title and optional
+description and directory path. For a separate origin, allow the directory origin
+and JSON preflight requests in CORS. Enforce site scope, public-only retrieval and
+rate limits at the service. Keep private SI, organization data and provider keys
+behind that boundary.
 
 ## Your default template
 
@@ -265,6 +324,7 @@ improvements reach your website repository on their own.
 | ---------------------------------------------------- | ----------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
 | **Work template**                                    | Selects the template for this Work; the inherited option hands the Work back to your account default. | `websiteTemplateId`                                                                          |
 | **Update automatically**                             | "Check for template updates every hour and apply automatically."                                      | `websiteTemplateAutoUpdate`                                                                  |
+| **Redeploy after template updates**                  | Redeploys the live site after each automatic template update. Off by default.                         | `websiteTemplateAutoRedeploy`                                                                |
 | **Use beta version of template**                     | "Use the stage branch instead of the stable main branch."                                             | `websiteTemplateUseBeta`                                                                     |
 | **Last updated** / **Last checked** / **Last error** | Read-only outcome of the most recent check, shown as relative times.                                  | `websiteTemplateLastUpdatedAt` / `websiteTemplateLastCheckedAt` / `websiteTemplateLastError` |
 
@@ -272,12 +332,36 @@ improvements reach your website repository on their own.
 
 1. Go to `/works/:id/deploy` → **Automatic Template Updates**.
 2. Switch **Update automatically** on. A connected Git provider is required
-   — without one the toggle reverts with "GitHub connection required. Please
-   connect your GitHub account in Settings to enable automatic updates."
+   — without one the toggle reverts with "OAuth connection required. Please
+   connect your github account first."
 3. Optionally switch **Use beta version of template** on to track the
    template's beta branch instead of its stable branch.
 4. Watch **Last checked** and **Last updated** on the same card. A failed run
    leaves its message in **Last error**.
+
+### Redeploy the live site after an update
+
+A template update changes the website repository. What happens to the live
+site depends on who builds it:
+
+- A site on a provider that builds from the repository (Vercel, or your own
+  cluster through a GitHub Actions deploy) rebuilds itself from the update.
+- A site the platform deploys itself (Ever Works hosting, or a shared `k8s`
+  cluster) keeps running its current build until it is deployed again.
+
+For the second kind, the card shows one more switch once **Update
+automatically** is on: **Redeploy after template updates**. It is off by
+default. Whoever may edit the Work can turn it on, or set
+`websiteTemplateAutoRedeploy` with `PUT /api/works/:id`.
+
+With it on, the platform waits until the update is built and then redeploys
+the site. Each of these redeploys makes dozens of GitHub calls, and they count
+toward the hourly limit of the Work owner's GitHub account. While it is off,
+the site gets the new template with its next deploy.
+
+After a template release the sites are redeployed one at a time, at least
+3 minutes apart, so a site can wait several hours for its turn. Turning the
+switch off also cancels a redeploy that is still waiting.
 
 ### What the hourly run does
 
@@ -321,7 +405,7 @@ Only templates that declare a `betaBranch` have a beta channel:
 | Environment variable                   | Default                          | Effect                                                                                               |
 | -------------------------------------- | -------------------------------- | ---------------------------------------------------------------------------------------------------- |
 | `WEBSITE_TEMPLATE_AUTO_UPDATE_ENABLED` | enabled                          | Set to `false` to stop the hourly pass for the whole deployment. Per-Work toggles keep their values. |
-| `SITE_REDEPLOY_AFTER_TEMPLATE_SYNC`    | disabled                         | Set to `true` to redeploy a managed (k8s) site after the hourly pass changed it (once rebuilt).      |
+| `SITE_REDEPLOY_AFTER_TEMPLATE_SYNC`    | disabled                         | `true` redeploys every managed site after an update; otherwise each Work's own switch decides.       |
 | `WEBSITE_TEMPLATE_DEFAULT_ID`          | `classic`                        | The system-wide fallback template id (step 4 of the resolution order).                               |
 | `WEBSITE_TEMPLATE_BETA_BRANCH`         | `stage`                          | The `classic` template's beta branch.                                                                |
 | `WEBSITE_TEMPLATE_CATALOG_ORG`         | `ever-works`                     | GitHub organization the catalog treats as the source of built-in templates.                          |

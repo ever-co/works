@@ -1,10 +1,23 @@
 import type { Metadata } from 'next';
+import { hasLocale } from 'next-intl';
+import { getTranslations } from 'next-intl/server';
 import { claimAPI, type ClaimPreview } from '@/lib/api/claim';
 import { ClaimForm } from '@/components/claim/ClaimForm';
+import { formatClaimExpiry } from '@/components/claim/claim-expiry';
+import { DEFAULT_LOCALE } from '@/lib/constants';
+import { routing } from '@/i18n/routing';
 
-export const metadata: Metadata = { title: 'Claim invitation' };
+export async function generateMetadata(): Promise<Metadata> {
+    const t = await getTranslations('claim');
+    return { title: t('metaTitle') };
+}
 
-type Params = { params: Promise<{ token: string }> };
+interface Params {
+    params: Promise<{ token: string; locale?: string }>;
+}
+
+type PreviewErrorKey =
+    'notFound' | 'revoked' | 'alreadyAccepted' | 'expired' | 'invalidToken' | 'loadFailed';
 
 type LoadOutcome = { ok: true; preview: ClaimPreview } | { ok: false; error: string };
 
@@ -19,8 +32,10 @@ async function loadPreview(token: string): Promise<LoadOutcome> {
 }
 
 export default async function ClaimPage({ params }: Params) {
-    const { token } = await params;
+    const { token, locale } = await params;
+    const pageLocale = supportedLocaleOr(locale);
     const outcome = await loadPreview(token);
+    const t = await getTranslations('claim');
 
     // Security: validate the upstream URL scheme before rendering it as an
     // anchor href (rejects `javascript:`/`data:`/etc.). See safeExternalUrl below.
@@ -30,59 +45,79 @@ export default async function ClaimPage({ params }: Params) {
         return (
             <div className="min-h-screen flex items-center justify-center p-6">
                 <div className="max-w-md w-full rounded-lg border border-border bg-card p-6 text-center">
-                    <h1 className="text-2xl font-semibold mb-2">Invitation unavailable</h1>
-                    <p className="text-sm text-text-secondary">{humanizeError(outcome.error)}</p>
+                    <h1 className="text-2xl font-semibold mb-2">{t('page.unavailableTitle')}</h1>
+                    <p className="text-sm text-text-secondary dark:text-text-secondary-dark">
+                        {t(`errors.${previewErrorKey(outcome.error)}`)}
+                    </p>
                 </div>
             </div>
         );
+    }
+
+    const workName = outcome.preview.workName;
+    let heading = t('page.inviteTitle', { workName });
+    if (outcome.preview.role === 'owner-claim') {
+        heading = t('page.ownerClaimTitle', { workName });
     }
 
     return (
         <div className="min-h-screen flex items-center justify-center p-6">
             <div className="max-w-md w-full rounded-lg border border-border bg-card p-6 space-y-4">
                 <div className="text-center">
-                    <h1 className="text-2xl font-semibold">
-                        {outcome.preview.role === 'owner-claim'
-                            ? `Claim ownership of ${outcome.preview.workName}`
-                            : `You're invited to ${outcome.preview.workName}`}
-                    </h1>
+                    <h1 className="text-2xl font-semibold">{heading}</h1>
                     {outcome.preview.expectedProviderUsername ? (
-                        <p className="text-sm text-text-secondary mt-2">
-                            Sign in with the account linked to{' '}
-                            <span className="font-medium">
-                                @{outcome.preview.expectedProviderUsername}
-                            </span>{' '}
-                            to accept.
+                        <p className="text-sm text-text-secondary dark:text-text-secondary-dark mt-2">
+                            {t.rich('page.signInAs', {
+                                username: outcome.preview.expectedProviderUsername,
+                                account: (chunks) => <span className="font-medium">{chunks}</span>,
+                            })}
                         </p>
                     ) : (
-                        <p className="text-sm text-text-secondary mt-2">
-                            Role on accept:{' '}
-                            <span className="font-medium">{outcome.preview.role}</span>
+                        <p className="text-sm text-text-secondary dark:text-text-secondary-dark mt-2">
+                            {t.rich('page.roleOnAccept', {
+                                role: outcome.preview.role,
+                                value: (chunks) => <span className="font-medium">{chunks}</span>,
+                            })}
                         </p>
                     )}
                     {safeSourceUrl ? (
-                        <p className="text-xs text-text-secondary mt-2">
-                            Upstream:{' '}
-                            <a
-                                href={safeSourceUrl}
-                                target="_blank"
-                                rel="noreferrer"
-                                className="underline"
-                            >
-                                {safeSourceUrl}
-                            </a>
+                        <p className="text-xs text-text-secondary dark:text-text-secondary-dark mt-2">
+                            {t.rich('page.upstream', {
+                                url: safeSourceUrl,
+                                link: (chunks) => (
+                                    <a
+                                        href={safeSourceUrl}
+                                        target="_blank"
+                                        rel="noreferrer"
+                                        className="underline"
+                                    >
+                                        {chunks}
+                                    </a>
+                                ),
+                            })}
                         </p>
                     ) : null}
                 </div>
 
                 <ClaimForm token={token} preview={outcome.preview} />
 
-                <p className="text-xs text-text-secondary text-center">
-                    Expires {new Date(outcome.preview.expiresAt).toLocaleString()}
+                <p className="text-xs text-text-secondary dark:text-text-secondary-dark text-center">
+                    {t('page.expires', {
+                        date: formatClaimExpiry(outcome.preview.expiresAt, pageLocale),
+                    })}
                 </p>
             </div>
         </div>
     );
+}
+
+// The layout already refuses an unknown locale; the expiry still never hands one to Intl,
+// which throws on a malformed tag.
+function supportedLocaleOr(locale: string | undefined): string {
+    if (hasLocale(routing.locales, locale)) {
+        return locale;
+    }
+    return DEFAULT_LOCALE;
 }
 
 // Security: `sourceUrl` originates from a Work DB column surfaced by the
@@ -104,19 +139,19 @@ function safeExternalUrl(raw: string | undefined | null): string | undefined {
     }
 }
 
-function humanizeError(code: string): string {
+function previewErrorKey(code: string): PreviewErrorKey {
     switch (code) {
         case 'invitation_not_found':
-            return 'This invitation link is invalid.';
+            return 'notFound';
         case 'invitation_revoked':
-            return 'This invitation has been revoked.';
+            return 'revoked';
         case 'invitation_already_accepted':
-            return 'This invitation has already been accepted.';
+            return 'alreadyAccepted';
         case 'invitation_expired':
-            return 'This invitation has expired.';
+            return 'expired';
         case 'invalid_token':
-            return 'The token is malformed.';
+            return 'invalidToken';
         default:
-            return 'We could not load this invitation. Try the link again later.';
+            return 'loadFailed';
     }
 }

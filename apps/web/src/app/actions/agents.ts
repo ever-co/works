@@ -6,6 +6,7 @@ import {
     agentsAPI,
     type Agent,
     type AgentAssignCandidate,
+    type AgentBudgetSnapshot,
     type AgentExportEnvelope,
     type AgentPickerOption,
     type AgentGuardrails,
@@ -345,11 +346,44 @@ export async function getAgentBudgetAction(id: string) {
     return agentsAPI.getBudget(id);
 }
 
-export async function runAgentNowAction(id: string) {
+/** Returned as data, not thrown: Next.js redacts Server Action error messages in production. */
+export type SetAgentBudgetCapResult =
+    { ok: true; budget: AgentBudgetSnapshot } | { ok: false; message: string };
+
+/** Sets the Agent's spending cap in cents, or removes it with `null`. */
+export async function setAgentBudgetCapAction(
+    id: string,
+    capCents: number | null,
+): Promise<SetAgentBudgetCapResult> {
     await ensureAuth();
-    const res = await agentsAPI.runNow(id);
-    revalidatePath(`/agents/${id}/activity`);
-    return res;
+    try {
+        const budget = await agentsAPI.setBudget(id, capCents);
+        revalidatePath(`/agents/${id}/budgets`);
+        return { ok: true, budget };
+    } catch (err) {
+        const message = err instanceof Error ? err.message : String(err);
+        return { ok: false, message };
+    }
+}
+
+/**
+ * `POST /agents/:id/run-now`. A refusal (paused, not active, no runtime) is
+ * returned as data, not thrown: Next.js redacts Server Action error messages
+ * in production, and the button shows the API's own reason.
+ */
+export type RunAgentNowResult =
+    { ok: true; outcome: string; runId?: string; reason?: string } | { ok: false; message: string };
+
+export async function runAgentNowAction(id: string): Promise<RunAgentNowResult> {
+    await ensureAuth();
+    try {
+        const res = await agentsAPI.runNow(id);
+        revalidatePath(`/agents/${id}/activity`);
+        return { ok: true, ...res };
+    } catch (err) {
+        const message = err instanceof Error ? err.message : String(err);
+        return { ok: false, message };
+    }
 }
 
 export async function cancelAgentRunAction(id: string, runId: string) {

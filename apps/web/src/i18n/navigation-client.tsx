@@ -1,7 +1,7 @@
 'use client';
 
 import { forwardRef, useMemo, type ComponentProps, type ComponentRef } from 'react';
-import { buildWorkspaceHref, parseWorkspacePath } from '@/lib/workspace-scope';
+import { buildWorkspaceHref, isWorkspaceExitPath, parseWorkspacePath } from '@/lib/workspace-scope';
 import { navigationBase } from './navigation-base';
 
 type LinkProps = ComponentProps<typeof navigationBase.Link>;
@@ -13,24 +13,6 @@ type ObjectHref = {
 };
 
 export type WorkspaceNavigableHref = string | ObjectHref;
-
-const PERSONAL_EXIT_PATHS = [
-    '/auth',
-    '/claim',
-    '/forgot-password',
-    '/login',
-    '/logout',
-    '/org-invite',
-    '/register',
-    '/reset-password',
-    '/verify-email',
-] as const;
-
-function isPersonalExit(pathname: string): boolean {
-    return PERSONAL_EXIT_PATHS.some(
-        (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`),
-    );
-}
 
 /**
  * Keep ordinary in-app navigation in the Organization namespace visible in
@@ -53,7 +35,7 @@ export function withWorkspaceHref<T extends WorkspaceNavigableHref>(
         pathname.startsWith('//') ||
         pathname === '/org' ||
         pathname.startsWith('/org/') ||
-        isPersonalExit(pathname)
+        isWorkspaceExitPath(pathname)
     ) {
         return href;
     }

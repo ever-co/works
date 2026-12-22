@@ -1,9 +1,9 @@
 'use client';
 
+import { Link } from '@/i18n/navigation';
 import { cn } from '@/lib/utils/cn';
 import { useTranslations } from 'next-intl';
 import { Cloud, Check, Settings } from 'lucide-react';
-import Link from 'next/link';
 import { PluginIcon } from '@/components/plugins/PluginIcon';
 import type { PluginIcon as PluginIconType } from '@ever-works/plugin';
 

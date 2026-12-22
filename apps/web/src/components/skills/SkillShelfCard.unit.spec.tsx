@@ -204,4 +204,20 @@ describe('SkillShelfCard', () => {
         render(<SkillShelfCard skill={makeSkill({ boundTargetCount: 0 })} />);
         expect(screen.getByTestId('skill-card-reach').textContent).toBe('reach(0)');
     });
+
+    it('slides the toggle knob leftward when on in a right-to-left page', () => {
+        render(<SkillShelfCard skill={makeSkill()} />);
+        const knob = screen.getByTestId('skill-card-toggle').firstElementChild;
+        expect(knob).toHaveClass('translate-x-4', 'rtl:-translate-x-4');
+    });
+
+    it('keeps the toggle knob inside the track when off in a right-to-left page', () => {
+        render(
+            <SkillShelfCard
+                skill={makeSkill({ cardState: 'disabled', disabledAt: '2026-09-14T00:00:00.000Z' })}
+            />,
+        );
+        const knob = screen.getByTestId('skill-card-toggle').firstElementChild;
+        expect(knob).toHaveClass('translate-x-0.5', 'rtl:-translate-x-0.5');
+    });
 });

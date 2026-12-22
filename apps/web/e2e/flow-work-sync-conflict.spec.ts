@@ -74,6 +74,7 @@ const SKIP_REASONS = [
     'no-changes',
     'app-not-installed-and-no-credentials',
     'data-repo-empty',
+    'data-repo-too-large',
 ] as const;
 
 /** Closed error-class vocabulary from `@ever-works/contracts` SyncEventErrorClass. */

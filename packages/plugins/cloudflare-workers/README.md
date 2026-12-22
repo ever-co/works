@@ -1,6 +1,6 @@
 # @ever-works/cloudflare-workers-plugin
 
-Cloudflare Workers deployment plugin for Ever Works: hosts static directory websites on
+Cloudflare Workers deployment plugin for Ever Works: hosts a Work's static website (directory or website template) on
 [Workers Static Assets](https://developers.cloudflare.com/workers/static-assets/).
 
 ## Plugin metadata

@@ -86,7 +86,7 @@ DELETE /api/fleet/nodes/:id          remove the registration
 ```
 
 The **node drawer** on the Fleet page (the details action on a row) renders the same job history: each job's kind, status, **reconciled outcome and its reason**, attempt count, queued reason, queued / started / completed times and duration, filterable by **All / Failed / Running**. It also shows the node's **worker state** (see [Health signals](#health-signals)). It never renders a job's `payload` — the endpoint sends it as `null` and hands the drawer the task / run / agent ids instead.
-**Every lifecycle write is audited.** Enroll, rotate, revoke, rename, capability edits, cost ceilings, pause, disable, drain, delete, unenroll, execution-preference writes and agent-node affinity writes each record one `fleet_audit` row carrying the actor, the time, the node and a before/after of what changed. The actor is the OWNER for an operator action, `null` for a system one (a cost-ceiling drain is the system's decision, not the sleeping owner's) and `null` for anything the machine did to itself (enroll, self-pause, self-unenroll, self-rotate). Heartbeats are deliberately not audited — one row per node per 30s buries the rows an operator came to read.
+**Every lifecycle write is audited.** Enroll, rotate, revoke, rename, capability edits, cost ceilings, pause, disable, drain, delete, unenroll, execution-preference writes and agent-node affinity writes each record one `fleet_audit` row carrying the actor, the time, the node and a before/after of what changed. The actor is the OWNER for an operator action, `null` for a system one (a cost-ceiling drain is the system's decision, not the sleeping owner's) and `null` for anything the machine did to itself (enroll, self-pause, self-unenroll, self-rotate). Heartbeats are deliberately not audited: one row per node every minute (the default) would bury the rows an operator came to read.
 
 **No audit row ever contains a credential.** The scrub lives in the single writer, not at the call sites: any key naming a secret, token, credential or hash loses its value, and every surviving string goes through the same secret scanner node-reported text does. Act first, then audit — a failed audit row is logged and reported, never a reason to undo the action it was recording.
 
@@ -416,7 +416,7 @@ A fourth switch, `--allow-mcp-bridge` (default **on**, since 0.2.7), decides whe
 
 **Upgrading to 0.2.7 (no new refusals by default):** fleet commit messages never carry a CI-skip directive — a Task title such as `Fix login [skip ci]` commits as `fix: login (skip ci)`, so the PR's GitHub Actions always run; every checkout-type Git command the node runs (provisioning `worktree add`, a read-only mount's reset) runs no repository hook, fsmonitor or filter driver, so **Git LFS files arrive as pointer files** in a fleet worktree (the model can still read the rest of the tree; the node's own commit keeps running the filters you configured, so LFS commits are unaffected); a worktree whose `.git` no longer points at its own Git directory is refused instead of committed from; and the Windows probes start `powershell` / `nvidia-smi` from absolute paths without `cmd.exe`. A Codex run's containment block also names a repository-local `.codex/config.toml` / `.codex/hooks.json` in the checkout (`codex-repository-config`) and a native-Windows run without your `[windows] sandbox` setting in the Codex config (`codex-windows-sandbox`); both are disclosures, not refusals. Trust model controls 20–24.
 
-**Upgrading to 0.2.6:** with the default policy, a job that carries setup, command steps or acceptance checks now fails on this machine with a message naming `--allow-shell-commands`, and `acceptance-checks` jobs stay with nodes that allow them. Works with checks off (the default for repository Works) are unaffected. The desktop app has no policy screen yet: run `ever-works-node policy …` with `EVER_WORKS_NODE_CONFIG` set to the app's `node-config.json`.
+**Upgrading to 0.2.6:** with the default policy, a job that carries setup, command steps or acceptance checks now fails on this machine with a message naming `--allow-shell-commands`, and `acceptance-checks` jobs stay with nodes that allow them. Works with checks off (the default for repository Works) are unaffected. In the desktop app, the status window's **Local execution policy** panel sets shell commands, skip-permissions and restricted mode, and reconnects the node so the change applies at once; the MCP bridge switch stays with `ever-works-node policy …` run with `EVER_WORKS_NODE_CONFIG` set to the app's `node-config.json`.
 
 ```bash
 ever-works-node policy                                  # show
@@ -426,6 +426,8 @@ ever-works-node policy --restricted-mode off             # only if the CLI authe
 ```
 
 Restart the node service after a change. `ever-works-node status` prints the policy on its `policy` line. A refused job fails with a message naming the switch, so the Task shows why it did not run on this machine.
+
+From node 0.2.17 a machine with `--allow-shell-commands` on reports the `shell-commands` tag, and the platform gives a job with setup, command steps or acceptance checks only to a machine that reports it. When none of your connected machines does, the run waits for one or moves to the cloud as your runner preference says, and the notice names `ever-works-node policy --allow-shell-commands on`.
 
 Every Claude Code fleet run is also started with `--setting-sources user --settings <hook-free file>` — the repository's own `.claude/settings.json` (its hooks, `env`, `apiKeyHelper`) never loads and no hook runs — plus `--restricted` when the installed Claude Code supports it. See [fleet session trust model](../specs/security/fleet-session-trust-model.md), controls 17–18.
 
@@ -466,11 +468,13 @@ Every Claude Code fleet run is also started with `--setting-sources user --setti
 
 ### The tags a node reports
 
-Tags are detected at enroll and **re-detected on every heartbeat**, so installing Docker or Git on a running node shows up in Fleet without a restart: `os:<platform>`, `arch:<arch>`, `node:<major>`, `terminal`, `workspace`, plus `docker`, `git`, `git-push`, `display`, `browser`, `gpu` and `gpu:<vendor>` when present. They are normalized with the same rules the server applies, so what the node reports is exactly what Fleet stores.
+Tags are detected at enroll and **re-detected on every heartbeat**, so installing Docker or Git on a running node shows up in Fleet without a restart: `os:<platform>`, `arch:<arch>`, `node:<major>`, `terminal`, `workspace`, plus `docker`, `git`, `git-push`, `display`, `browser`, `claude-code`, `codex`, `gpu` and `gpu:<vendor>` when present. They are normalized with the same rules the server applies, so what the node reports is exactly what Fleet stores.
 
 Two rules govern what may appear. **A tag is a promise the node can keep** — `browser` is emitted only when a browser executable was actually resolved, the same path `browser-check` will spawn. And **detection never fails the beat** — a missing tool is a missing tag, not a missing heartbeat. `EVER_WORKS_NODE_BROWSER` pins the executable explicitly; a pinned path that does not exist disables the tag rather than falling through to some other browser.
 
 `git-push` is the one tag you cannot turn off. It means "this machine's Git can install the platform's per-run push credential" (Git 2.31 or newer), and **every** agent run requires it — a node without it would have to push with the machine's own credential helper, which is exactly the work it must not be handed. It is detected like any other tag, so a machine with no Git, or with a Git too old, simply does not offer it; it is only the operator opt-in that cannot remove it.
+
+`shell-commands` comes from the machine's local execution policy instead of detection: the node reports it while `--allow-shell-commands` is on, and the new value reaches Fleet on the first heartbeat after the restart. Nobody can add or remove it from Fleet, so a pinned set still follows the machine on this one tag.
 
 You can also hand-edit a node's tags under **Settings → Fleet → Capability tags**. Editing them hands you ownership: the set is marked **Pinned** and the node's heartbeats stop overwriting it.
 
@@ -480,13 +484,13 @@ You can also hand-edit a node's tags under **Settings → Fleet → Capability t
 
 The node's own log rotates. Under systemd it goes to the journal (`journalctl -u ever-works-node@<user>`), which journald already bounds. On Windows, `node.log` / `node.err.log` in `%ProgramData%\ever-works-node` rotate past 10 MB: the NSSM service rotates them online and at every start (`AppRotateFiles`, `AppRotateOnline`, `AppRotateBytes`), and since NSSM never deletes a rotated file, the installer also registers a daily `<Name>-LogPrune` task that keeps the newest five rotated generations of each log, and the scheduled-task fallback rotates them each time the task starts — at boot and on every restart — keeping the newest five generations. Re-run the installer on a machine installed before this to pick it up.
 
-:::note Build it yourself for now
-`ever-works-node` is not published to npm yet, and the Fleet handoff panel says as much: "Node app downloads ship in an upcoming release." Build it from a monorepo checkout with `pnpm build:node` — the app is deliberately excluded from the default root build — or build the desktop node shell with `pnpm build:desktop-node`, the Electron packaging of the same shared core, with a setup wizard, a status window, a tray and auto-start.
+:::note Install it from npm or build it yourself
+`ever-works-node` is published on npm (`npm install -g ever-works-node`), though the Fleet handoff panel still says "Node app downloads ship in an upcoming release." You can also build it from a monorepo checkout with `pnpm build:node` — the app is deliberately excluded from the default root build — or build the desktop node shell with `pnpm build:desktop-node`, the Electron packaging of the same shared core, with a setup wizard, a status window, a tray and auto-start.
 :::
 
 ## Keeping nodes current
 
-Upgrading a node is still a manual step per machine — `npm install -g ever-works-node@latest` for a machine installed from the npm package (see `apps/node/README.md`; the package publishes on a release tag), or `git pull` + `pnpm build:node` for a node built from a monorepo checkout — then restart the node service. The platform now tells you which machines need it, and refuses the ones that are too old instead of letting them fail work.
+Upgrading a node is a manual step per machine unless it runs with `--auto-update` (below): `npm install -g ever-works-node@latest` for a machine installed from the npm package (see `apps/node/README.md`; the package publishes on a release tag), or `git pull` + `pnpm build:node` for a node built from a monorepo checkout — then restart the node service. The platform now tells you which machines need it, and refuses the ones that are too old instead of letting them fail work.
 
 ### The daemon version floor
 
@@ -513,7 +517,7 @@ The node now probes the **pinned** model CLI binaries — the exact paths an `ag
 
 `ever-works-node doctor` prints one line for the daemon and one per pinned CLI; `--json` carries the same facts (`daemonVersion`, `minNodeVersion`, `upgradeRequired`, `upgradeCommand`, `modelCli[]`). `doctor` resolves the CLIs the way this shell does; a service started with `--claude-path` / `--codex-path` pins its own and logs its verdict at startup.
 
-There is no self-updater and no canary ring yet: an opt-in, reviewed self-update path is a follow-up. Until then the floor plus `doctor` is the rollout tool — upgrade a canary machine, confirm with `doctor`, upgrade the rest, then raise `FLEET_MIN_NODE_VERSION`.
+There is no canary ring yet: the floor plus `doctor` is the rollout tool — upgrade a canary machine, confirm with `doctor`, upgrade the rest, then raise `FLEET_MIN_NODE_VERSION`.
 
 **Update (FL-02):** the opt-in self-update has shipped — `ever-works-node start --auto-update` lets a machine upgrade itself (npm installs only, never while a job runs, exit `75` for the service manager to restart it), and operators can name a recommended version with `FLEET_RECOMMENDED_NODE_VERSION`. The computer's **Settings** tab in the Fleet hub shows the version, the exact upgrade command for its OS, and what its self-update did last. See [Fleet node link](./fleet-node-link.md#keeping-nodes-current-opt-in-self-update). The canary-first rollout above is still the recommended way to raise the floor.
 
@@ -577,7 +581,7 @@ Which runtime the fleet _is_, and the operator kill switch `FLEET_NODE_RUNTIME_E
 
 Connecting a machine is the same three steps whichever node app you run: mint a one-time token on **Settings → Fleet → Add node**, hand it to the node app on the machine, and watch the row turn **Online** after its first heartbeat. The Add-node dialog shows the token once, together with a ready-to-run `ever-works-node enroll …` command, a QR code of that command and a downloadable handoff file, so nothing has to be retyped on the target machine.
 
-Both node apps live in this repository and are **built from source** today. There is no published npm package and no signed installer yet: `ever-works-node` is still marked `private`, and the desktop packaging is unsigned by design.
+Both node apps live in this repository. The headless node is also published on npm as `ever-works-node`; the desktop node is **built from source** today. There is no signed installer yet, and the desktop packaging is unsigned by design.
 
 ### Desktop node (`apps/desktop-node`)
 
@@ -604,7 +608,7 @@ node apps/node/dist/cli.js enroll --api-url https://api.example.com --token <one
 node apps/node/dist/cli.js start --work
 ```
 
-`start` alone only heartbeats; **`--work`** is the separate consent that lets the machine lease and execute platform jobs. `pause` / `resume` drain and undrain it, `unenroll` retires it, `status` and `capabilities` inspect it. Until the package is published, the binary is `apps/node/dist/cli.js` — the unattended-install scripts (systemd unit, Windows service, container image, in `apps/node/packaging/README.md`) expect a command named `ever-works-node` on `PATH`. The full command reference, the config-file and keychain layout, and the capability tags a node reports are in `apps/node/README.md`.
+`start` alone only heartbeats; **`--work`** is the separate consent that lets the machine lease and execute platform jobs. `pause` / `resume` drain and undrain it, `unenroll` retires it, `status` and `capabilities` inspect it. In a monorepo checkout, the binary is `apps/node/dist/cli.js`; the unattended-install scripts (systemd unit, Windows service, container image, in `apps/node/packaging/README.md`) expect a command named `ever-works-node` on `PATH`. The full command reference, the config-file and keychain layout, and the capability tags a node reports are in `apps/node/README.md`.
 
 A node also looks after its own disk. It refuses to lease (and to provision) while the volume holding its workspace root has less than a **disk floor** free — 2 GiB by default, `--min-free-disk <mib>` (mebibytes) to change it — and shows up as `throttled` with the reason, so a full machine stops taking work before a job fails halfway through a fetch. With `--work` it also runs a **workspace reaper** that removes Task worktrees it can prove are safe to remove (owned, not in use, clean, fully pushed, and with a branch that is gone from the remote or merged) once they are older than `--workspace-max-age` (14 days by default); anything it cannot prove stays. `ever-works-node doctor` prints the free space against the floor and what the reaper would do, `ever-works-node gc [--dry-run]` runs it by hand. Details and the exact rules: `apps/node/README.md`, "Disk floor and workspace GC".
 

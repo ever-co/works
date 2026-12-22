@@ -13,8 +13,9 @@ import { API_BASE, authedHeaders } from './api';
  *     active org's name and address followed by "Switch organization"
  *     (screen-reader only), or just "Switch organization" when collapsed
  *     (#3365/#3368); `getByRole` matches that by substring, case-insensitive.
- *   - Dropdown items: one per org (labelled by displayName; the current row
- *     has aria-current) + an "Add organization" item (it read "Create
+ *   - Dropdown items: the personal workspace first (labelled with the
+ *     username, `workspace-switcher-personal`), one per org (labelled by
+ *     displayName; the current row has aria-current) + an "Add organization" item (it read "Create
  *     Organization" before #3365). A user with NO org gets no menu: the trigger
  *     itself is a "Create organization" button that opens the modal.
  *   - "Add organization" opens CreateOrganizationModal (name input label
@@ -60,6 +61,21 @@ export async function listOrganizationsViaAPI(
 }
 
 /**
+ * The `/org/<slug>` prefix of the page's address, or `''` in the personal
+ * workspace. Links on a page stay in its workspace, so a spec that checks an
+ * in-app href builds the expected value from this.
+ *
+ * The app's front door (`/`, `/dashboard`, and the legacy `/en` that
+ * redirects to `/`) opens the account's saved workspace (#3636). For the
+ * shared TEST_USER that is the Organization global-setup creates for it (the
+ * API makes a user's first Organization their saved workspace), so a spec
+ * entering through the front door lands under that prefix, not in personal.
+ */
+export function workspacePrefixOf(page: Page): string {
+    return /^\/org\/[^/]+/.exec(new URL(page.url()).pathname)?.[0] ?? '';
+}
+
+/**
  * Navigate to a dashboard route with the sidebar expanded (so the
  * WorkspaceSwitcher renders its full trigger) and the chat panel closed (so
  * it doesn't overlap clicks). Cookies are read server-side by the dashboard
@@ -75,8 +91,7 @@ export async function gotoDashboardWithSwitcher(
         { name: 'sidebar-collapsed', value: '0', url: origin },
         { name: 'chat-panel-open', value: '0', url: origin },
     ]);
-    const currentPath = new URL(page.url()).pathname;
-    const organizationPrefix = /^\/org\/[^/]+/.exec(currentPath)?.[0] ?? '';
+    const organizationPrefix = workspacePrefixOf(page);
     const destination =
         organizationPrefix && !route.startsWith('/org/') ? `${organizationPrefix}${route}` : route;
     await page.goto(destination, { waitUntil: 'domcontentloaded' });

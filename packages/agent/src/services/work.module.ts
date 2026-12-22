@@ -1,3 +1,5 @@
+import { WorkSiService } from '../work-si/work-si.service';
+import { ReleaseStore } from '../work-si/store';
 import { Module } from '@nestjs/common';
 import { DomainEventsModule } from '../domain-events/domain-events.module';
 import { DataGeneratorModule } from '../generators/data-generator/data-generator.module';
@@ -13,10 +15,12 @@ import { ComparisonGeneratorModule } from '../comparison-generator/comparison-ge
 import { TemplateCatalogModule } from '../template-catalog/template-catalog.module';
 import { AppWorksModule } from '../app-works/app-works.module';
 import { WorkDetailService } from './work-detail.service';
+import { WorkPromptTopicService } from './work-prompt-topic.service';
 import { WorkOwnershipService } from './work-ownership.service';
 import { WorkQueryService } from './work-query.service';
 import { WorkLifecycleService } from './work-lifecycle.service';
 import { WorkSourceRepositoryRefreshService } from './work-source-repository-refresh.service';
+import { WorkClaimTransferFollowService } from './work-claim-transfer-follow.service';
 import { WorkGenerationService } from './work-generation.service';
 import { WorkMemoryService } from './work-memory.service';
 import { WorkScheduleService } from './work-schedule.service';
@@ -105,14 +109,20 @@ import { AgentRepository } from '@src/database/repositories/agent.repository';
         AppWorksModule,
     ],
     providers: [
+        WorkSiService,
+        ReleaseStore,
         WorkOwnershipService,
         WorkWebsiteRepositoryStateService,
         WorkQueryService,
         WorkLifecycleService,
         WorkSourceRepositoryRefreshService,
+        // Follows the repositories an owner-claim transferred (`WorkQueryService.getWork`).
+        // Internal: not exported.
+        WorkClaimTransferFollowService,
         WorkGenerationService,
         WorkMemoryService,
         WorkDetailService,
+        WorkPromptTopicService,
         WorkScheduleService,
         WorkScheduleDispatcherService,
         AnonymousUserCleanupService,
@@ -183,6 +193,7 @@ import { AgentRepository } from '@src/database/repositories/agent.repository';
         },
     ],
     exports: [
+        WorkSiService,
         WorkOwnershipService,
         WorkWebsiteRepositoryStateService,
         WorkQueryService,
@@ -191,6 +202,7 @@ import { AgentRepository } from '@src/database/repositories/agent.repository';
         WorkGenerationService,
         WorkMemoryService,
         WorkDetailService,
+        WorkPromptTopicService,
         WorkScheduleService,
         WorkScheduleDispatcherService,
         AnonymousUserCleanupService,

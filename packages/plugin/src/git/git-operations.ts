@@ -9,6 +9,7 @@ import * as nodeHttp from 'isomorphic-git/http/node';
 import type {
 	IGitOperations,
 	GitAuth,
+	GitAddAllOptions,
 	GitCommitter,
 	GitCloneOptions,
 	GitCloneBranchOptions,
@@ -37,6 +38,13 @@ import { countCommitRange } from './commit-range.js';
  * realistic ceiling removes the trap. Keep this FINITE - 0 would let a genuinely dead socket hang.
  */
 const GIT_HTTP_TIMEOUT_MS = Number(process.env.GIT_HTTP_TIMEOUT_MS ?? 300_000);
+
+/**
+ * Most paths one `git.add` call in {@link GitOperations.addAll} stages. isomorphic-git reads every
+ * path of one call at once, so this bounds the files open at the same time on a sync that adds a
+ * whole checkout, while a usual sync (a few hundred changed pages) still costs one index write.
+ */
+export const ADD_ALL_BATCH_SIZE = 500;
 
 const gitHttpAgent = new HttpAgent({ keepAlive: true, timeout: GIT_HTTP_TIMEOUT_MS });
 const gitHttpsAgent = new HttpsAgent({ keepAlive: true, timeout: GIT_HTTP_TIMEOUT_MS });
@@ -96,6 +104,32 @@ export async function yieldToEventLoop(): Promise<void> {
 }
 
 const DEFAULT_BRANCHES = ['main', 'master'] as const;
+
+/**
+ * Force-push negotiation: what a force push fetches first so it does not send the whole history.
+ *
+ * isomorphic-git (1.44) learns what the remote already has only from the remote's branch tips, and
+ * from the merge base of the pushed commit and the remote branch's tip when that tip is in the local
+ * object store. When it is not (the remote branch has a commit of its own on top of history the
+ * checkout shares), the push walks every commit back to the root and packs every version of every
+ * file, undeltified and in memory. On 2026-12-09 a website repository's `develop` carried one merge
+ * commit the template did not, and each template sync of that branch packed ~2,200 commits until the
+ * kernel OOM-killed the API container (3Gi limit), several times an hour.
+ *
+ * So before a force push whose remote tip is missing, the checkout fetches the remote's branches with
+ * temporary refs on its own recent ancestors, which isomorphic-git's fetch sends as "have" lines: the
+ * server answers with only the commits the checkout lacks, and the push then finds the merge base and
+ * sends only what is new. The first {@link PUSH_NEGOTIATION_DENSE_HAVES} first-parent ancestors are
+ * offered, then every {@link PUSH_NEGOTIATION_HAVE_STRIDE}th; the fetch is cut at
+ * {@link PUSH_NEGOTIATION_DEPTH} commits, more than the stride, so a branch forked from the shared
+ * history meets an offered commit before the cut, and a branch with no history in common costs at most
+ * that many commits instead of the remote's whole history.
+ */
+const PUSH_NEGOTIATION_DENSE_HAVES = 64;
+const PUSH_NEGOTIATION_HAVE_STRIDE = 16;
+const PUSH_NEGOTIATION_MAX_HAVES = 256;
+const PUSH_NEGOTIATION_MAX_WALK = 8192;
+const PUSH_NEGOTIATION_DEPTH = 48;
 
 function slugifyText(text: string): string {
 	return text
@@ -245,8 +279,12 @@ export class GitOperations implements IGitOperations {
 			autoSwitchToMainBranch = true,
 			branch,
 			checkoutKey,
-			expectExisting
+			expectExisting,
+			depth
 		} = options;
+		if (depth !== undefined && !(Number.isInteger(depth) && depth > 0)) {
+			throw new Error(`Invalid clone depth ${String(depth)}: expected a positive integer`);
+		}
 		const dir = this.getLocalDir(owner, repo, checkoutKey);
 		const url = this.getCloneUrl(owner, repo);
 		const auth = this.getAuth(token);
@@ -267,11 +305,23 @@ export class GitOperations implements IGitOperations {
 				// be reset, the directory is dropped and cloned fresh rather than
 				// pulled from a remote nobody chose.
 				await git.setConfig({ fs, dir, path: 'remote.origin.url', value: url });
-				await this.pullFrom(dir, token, url, committer);
-				return dir;
+				if (!(await this.isShallowCheckout(dir))) {
+					// A full checkout serves a `depth` caller as well: the pull only
+					// brings what changed.
+					await this.pullFrom(dir, token, url, committer);
+					return dir;
+				}
+				if (depth !== undefined) {
+					await this.refreshShallowCheckout(dir, token, url, depth);
+					return dir;
+				}
+				// A shallow checkout (left by a `depth` caller) cannot give this
+				// caller the history it may need: it is dropped below and cloned in
+				// full, exactly as a missing checkout would be.
 			} catch {
-				await this.removeDirSafe(dir);
+				// Dropped below and cloned fresh.
 			}
+			await this.removeDirSafe(dir);
 		}
 
 		await fs.promises.mkdir(dir, { recursive: true });
@@ -286,7 +336,8 @@ export class GitOperations implements IGitOperations {
 				dir,
 				url,
 				ref: branch,
-				singleBranch: true
+				singleBranch: true,
+				...(depth !== undefined ? { depth } : {})
 			});
 		} catch (error: unknown) {
 			if (this.isMissingRemoteError(error)) {
@@ -332,6 +383,55 @@ export class GitOperations implements IGitOperations {
 		});
 	}
 
+	/** Whether `dir` is a shallow checkout: git lists the commits whose parents it lacks in `.git/shallow`. */
+	private async isShallowCheckout(dir: string): Promise<boolean> {
+		try {
+			return (await fs.promises.stat(path.join(dir, '.git', 'shallow'))).isFile();
+		} catch {
+			return false;
+		}
+	}
+
+	/**
+	 * Bring a shallow checkout (see `GitCloneOptions.depth`) to the remote tip of its branch: fetch
+	 * that tip at `depth`, then point the local branch at it and check it out.
+	 *
+	 * Not a `pull`. Fetched without `depth`, the remote would send every commit the shallow list
+	 * hides from it — a merged branch that forked before the cut brings its whole history, the very
+	 * download the shallow clone avoids. Fetched with `depth`, the new tip's parents are missing, so
+	 * there is no merge base to merge on. Moving the branch is what a read-only mirror needs, and the
+	 * objects the checkout already holds are offered as haves, so only what changed is downloaded.
+	 *
+	 * Throws on any failure; the caller then drops the checkout and clones it again.
+	 */
+	private async refreshShallowCheckout(dir: string, token: string, url: string, depth: number): Promise<void> {
+		const branch = await git.currentBranch({ fs, dir });
+		if (!branch) {
+			throw new Error(`No branch is checked out in ${dir}`);
+		}
+		const auth = this.getAuth(token);
+		const { fetchHead } = await git.fetch({
+			onAuth: () => auth,
+			onProgress: yieldToEventLoop,
+			fs,
+			http,
+			dir,
+			// See `remoteUrl`: the checkout's config never chooses where this goes, nor which branch.
+			remote: 'origin',
+			url,
+			ref: branch,
+			remoteRef: branch,
+			singleBranch: true,
+			tags: false,
+			depth,
+			corsProxy: NO_CORS_PROXY
+		});
+		if (!fetchHead) {
+			throw new Error(`The remote has no branch ${branch} to refresh ${dir} from`);
+		}
+		await this.resetBranchTo(dir, branch, fetchHead);
+	}
+
 	/**
 	 * The URL a network operation on `dir` sends the credentials to, read from
 	 * `remote.<remote>.url` ONLY.
@@ -367,15 +467,36 @@ export class GitOperations implements IGitOperations {
 		});
 	}
 
-	async addAll(dir: string): Promise<void> {
-		const statusMatrix = await git.statusMatrix({ fs, dir });
+	/**
+	 * Stage every change in the working tree: deleted files are removed from the index, new and
+	 * modified files are added. After a full checkout replacement, files can have new bytes
+	 * but identical size and timestamps. With rereadTrackedFiles, stage every present path
+	 * from the same scan, keeping ignore rules and the batch limit.
+	 *
+	 * Each isomorphic-git index call reads, parses and rewrites the whole `.git/index`, which on a
+	 * large checkout blocks the event loop for hundreds of milliseconds. So the changed files are
+	 * staged with one `git.add` per {@link ADD_ALL_BATCH_SIZE} paths rather than one per file, and
+	 * every call shares one cache, which keeps the index `statusMatrix` parsed instead of reading
+	 * it again.
+	 */
+	async addAll(dir: string, options?: GitAddAllOptions): Promise<void> {
+		const cache = {};
+		const statusMatrix = await git.statusMatrix({ fs, dir, cache });
+		const changed: string[] = [];
 
 		for (const [filepath, headStatus, workdirStatus, stageStatus] of statusMatrix) {
 			if (headStatus === 1 && workdirStatus === 0) {
-				await git.remove({ fs, dir, filepath });
-			} else if (workdirStatus !== 0 && (headStatus !== workdirStatus || stageStatus !== workdirStatus)) {
-				await git.add({ fs, dir, filepath });
+				await git.remove({ fs, dir, filepath, cache });
+			} else if (
+				workdirStatus !== 0 &&
+				(options?.rereadTrackedFiles || headStatus !== workdirStatus || stageStatus !== workdirStatus)
+			) {
+				changed.push(filepath);
 			}
+		}
+
+		for (let start = 0; start < changed.length; start += ADD_ALL_BATCH_SIZE) {
+			await git.add({ fs, dir, filepath: changed.slice(start, start + ADD_ALL_BATCH_SIZE), cache });
 		}
 	}
 
@@ -436,6 +557,10 @@ export class GitOperations implements IGitOperations {
 		const url = owner && repo ? this.getCloneUrl(owner, repo) : await this.remoteUrl(dir, 'origin');
 		let lastError: Error | null = null;
 
+		if (force) {
+			await this.fetchRemoteTipBeforeForcePush({ dir, url, auth, ref, remoteRef });
+		}
+
 		for (let attempt = 1; attempt <= maxRetries; attempt++) {
 			try {
 				// `ref`/`remoteRef` are forwarded as-is: leaving them undefined
@@ -483,6 +608,148 @@ export class GitOperations implements IGitOperations {
 		}
 
 		throw lastError;
+	}
+
+	/**
+	 * Before a force push, bring the remote branch's tip into the checkout when it is missing, so the
+	 * push sends only what the remote lacks (see {@link PUSH_NEGOTIATION_DENSE_HAVES}).
+	 *
+	 * Best effort: any failure leaves the push exactly as it was before this existed. Everything it
+	 * writes besides the fetched objects is removed again before it returns — the temporary refs, the
+	 * remote-tracking refs and the shallow list — so the push and any later use of the checkout see the
+	 * checkout's own refs only. The shallow list is put back because isomorphic-git's merge-base walk
+	 * treats a shallow commit as one without parents, which would hide the very merge base sought here.
+	 */
+	private async fetchRemoteTipBeforeForcePush(params: {
+		dir: string;
+		url: string;
+		auth: GitAuth;
+		ref?: string;
+		remoteRef?: string;
+	}): Promise<void> {
+		const { dir, url, auth } = params;
+		const suffix = crypto.randomBytes(6).toString('hex');
+		const remote = `ew-push-negotiation-${suffix}`;
+		const havesPrefix = `refs/ew-push-haves-${suffix}`;
+		const shallowFile = path.join(dir, '.git', 'shallow');
+		let shallowBefore: string | null | undefined;
+
+		try {
+			const pushed = await this.forcePushTarget(dir, params.ref, params.remoteRef);
+			if (!pushed || !(await this.remoteTipIsMissing(dir, url, auth, pushed))) return;
+
+			const haves = await this.sampleFirstParentAncestors(dir, pushed.localOid);
+			for (const [index, oid] of haves.entries()) {
+				await git.writeRef({ fs, dir, ref: `${havesPrefix}/${index}`, value: oid, force: true });
+			}
+			shallowBefore = await fs.promises.readFile(shallowFile, 'utf8').catch(() => null);
+			await git.fetch({
+				onAuth: () => auth,
+				onProgress: yieldToEventLoop,
+				fs,
+				http,
+				dir,
+				remote,
+				url,
+				ref: pushed.branch,
+				remoteRef: pushed.branch,
+				singleBranch: false,
+				tags: false,
+				depth: PUSH_NEGOTIATION_DEPTH,
+				corsProxy: NO_CORS_PROXY
+			});
+		} catch (error: unknown) {
+			// The push still runs, as it did before this step existed, and may send the whole history.
+			console.warn(
+				`Force-push negotiation skipped for ${url}: ${(error as Error)?.message ?? String(error)}; ` +
+					'the push may send the whole history'
+			);
+		} finally {
+			await this.removeRefsUnder(dir, havesPrefix);
+			await this.removeRefsUnder(dir, `refs/remotes/${remote}`);
+			await this.restoreFile(shallowFile, shallowBefore);
+		}
+	}
+
+	/** The local commit a force push sends and the remote branch it goes to, or `null` for a non-branch target. */
+	private async forcePushTarget(
+		dir: string,
+		ref: string | undefined,
+		remoteRef: string | undefined
+	): Promise<{ localOid: string; branch: string } | null> {
+		const localRef = ref ?? (await this.getCurrentBranch(dir));
+		if (!localRef) return null;
+		const target = remoteRef ?? localRef;
+		if (target.startsWith('refs/') && !target.startsWith('refs/heads/')) return null;
+		const localOid = await this.resolveRef(dir, localRef);
+		return localOid ? { localOid, branch: target.replace(/^refs\/heads\//, '') } : null;
+	}
+
+	/**
+	 * Whether the remote branch exists, differs from the pushed commit and is missing from the checkout.
+	 * Reads the remote's ref advertisement only (no objects are transferred).
+	 */
+	private async remoteTipIsMissing(
+		dir: string,
+		url: string,
+		auth: GitAuth,
+		pushed: { localOid: string; branch: string }
+	): Promise<boolean> {
+		const serverRefs = await git.listServerRefs({
+			http,
+			url,
+			onAuth: () => auth,
+			forPush: true,
+			protocolVersion: 1,
+			corsProxy: NO_CORS_PROXY
+		});
+		const remoteOid = serverRefs.find((serverRef) => serverRef.ref === `refs/heads/${pushed.branch}`)?.oid;
+		return !!remoteOid && remoteOid !== pushed.localOid && !(await this.hasCommit(dir, remoteOid));
+	}
+
+	/** Put back a file read earlier: `null` = it did not exist, `undefined` = it was never read. */
+	private async restoreFile(file: string, before: string | null | undefined): Promise<void> {
+		if (before === undefined) return;
+		const restored = before === null ? fs.promises.rm(file, { force: true }) : fs.promises.writeFile(file, before);
+		await restored.catch(() => undefined);
+	}
+
+	/**
+	 * The commits a force push's negotiation offers as "have": the first
+	 * {@link PUSH_NEGOTIATION_DENSE_HAVES} first-parent ancestors of `oid` (itself included), then every
+	 * {@link PUSH_NEGOTIATION_HAVE_STRIDE}th, at most {@link PUSH_NEGOTIATION_MAX_HAVES}. Reads commit
+	 * objects only.
+	 */
+	private async sampleFirstParentAncestors(dir: string, oid: string): Promise<string[]> {
+		const cache = {};
+		const sampled: string[] = [];
+		let current: string | undefined = oid;
+		for (let distance = 0; current && distance < PUSH_NEGOTIATION_MAX_WALK; distance++) {
+			if (distance < PUSH_NEGOTIATION_DENSE_HAVES || distance % PUSH_NEGOTIATION_HAVE_STRIDE === 0) {
+				sampled.push(current);
+				if (sampled.length >= PUSH_NEGOTIATION_MAX_HAVES) break;
+			}
+			try {
+				const { commit } = await git.readCommit({ fs, dir, oid: current, cache });
+				current = commit.parent[0];
+			} catch {
+				// A shallow checkout ends its history early: offer what was read so far.
+				break;
+			}
+		}
+		return sampled;
+	}
+
+	/**
+	 * Delete every ref under `prefix` (e.g. `refs/remotes/x`) and the directory that held them, ignoring
+	 * any that cannot be removed.
+	 */
+	private async removeRefsUnder(dir: string, prefix: string): Promise<void> {
+		const names = await git.listRefs({ fs, dir, filepath: prefix }).catch(() => [] as string[]);
+		for (const name of names) {
+			await git.deleteRef({ fs, dir, ref: `${prefix}/${name}` }).catch(() => undefined);
+		}
+		await fs.promises.rm(path.join(dir, '.git', prefix), { recursive: true, force: true }).catch(() => undefined);
 	}
 
 	async getCurrentBranch(dir: string): Promise<string | null> {
@@ -596,9 +863,11 @@ export class GitOperations implements IGitOperations {
 
 		// Security: slugify the attacker-controlled repo/branch before using them in a
 		// filesystem path. Without this, a branch name containing `../` sequences would
-		// escape baseDir via path.join normalization (path traversal). The numeric
-		// Date.now() suffix preserves directory uniqueness for legitimate inputs.
-		const uniqueName = `${slugifyText(`${repo}-${branch}`)}-${Date.now()}`;
+		// escape baseDir via path.join normalization (path traversal). The suffix makes the
+		// directory this call's own: the time alone is the same for two calls in one millisecond,
+		// which then shared a directory, and the caller points its `origin` elsewhere to push.
+		const unique = `${Date.now()}-${crypto.randomBytes(6).toString('hex')}`;
+		const uniqueName = `${slugifyText(`${repo}-${branch}`)}-${unique}`;
 		const dir = path.join(this.baseDir, uniqueName);
 
 		await fs.promises.rm(dir, { recursive: true, force: true }).catch(() => {});

@@ -1,10 +1,13 @@
-import { Injectable, Logger, Optional } from '@nestjs/common';
+import { Inject, Injectable, Logger, Optional } from '@nestjs/common';
+import { ActivityLogService } from '../activity-log/activity-log.service';
 import { config } from '../config';
 import { AgentRepository } from '../database/repositories/agent.repository';
 import { AgentRunRepository } from '../database/repositories/agent-run.repository';
-import { AgentStatus } from '../entities/agent.entity';
+import { ActivityActionType, ActivityStatus } from '../entities/activity-log.types';
+import { AgentHaltReason, AgentIdleBehavior, AgentStatus } from '../entities/agent.entity';
 import type { Agent } from '../entities/agent.entity';
-import { computeNextHeartbeat } from './heartbeat-cron';
+import { AgentHaltService } from './agent-halt.service';
+import { computeNextHeartbeat, isScheduledCadence } from './heartbeat-cron';
 import { RunDispatchGateService } from './run-dispatch-gate.service';
 
 export interface AgentDispatchEntry {
@@ -45,6 +48,36 @@ export interface AgentHeartbeatTrigger {
 
 export const AGENT_HEARTBEAT_TRIGGER = 'AGENT_HEARTBEAT_TRIGGER' as const;
 
+/** The Agent whose cadence produced no next heartbeat, and the run it last finished. */
+export interface UnschedulableCadenceInput {
+    agentId: string;
+    userId: string;
+    cadence: string;
+    runId?: string | null;
+}
+
+/** Longest stretch of a cadence quoted in the error log line. */
+const LOGGED_CADENCE_MAX_CHARS = 100;
+
+/** The summary of a sweep that dispatched nothing. */
+function emptyDispatchSummary(limit: number): AgentDispatchSummary {
+    return {
+        limit,
+        dueCount: 0,
+        dispatched: 0,
+        skipped: 0,
+        failed: 0,
+        recoveredStuck: 0,
+        entries: [],
+    };
+}
+
+function canEnqueue(
+    trigger: AgentHeartbeatTrigger | null | undefined,
+): trigger is AgentHeartbeatTrigger {
+    return typeof trigger?.enqueue === 'function';
+}
+
 /**
  * Agents/Skills/Tasks PR #1017 — Phase 6.2.
  *
@@ -72,7 +105,74 @@ export class AgentScheduleDispatcherService {
         // per the positional-spec arity rule; without it the dispatcher
         // behaves exactly as it did before.
         @Optional() private readonly dispatchGate?: RunDispatchGateService,
+        // Both appended LAST + @Optional() for the same arity rule. Without
+        // them an unschedulable cadence is logged and nothing else changes.
+        @Optional() private readonly halt?: AgentHaltService,
+        @Optional() private readonly activityLog?: ActivityLogService,
+        // Appended LAST + @Optional() for the same arity rule. The API
+        // binds it (the same adapter Run now uses); the scheduled sweep
+        // enqueues through it when the caller's trigger cannot.
+        @Optional()
+        @Inject(AGENT_HEARTBEAT_TRIGGER)
+        private readonly boundTrigger?: AgentHeartbeatTrigger,
     ) {}
+
+    /**
+     * Stop an Agent whose heartbeat cadence has no upcoming time, and say why.
+     *
+     * `computeNextHeartbeat` answers null for a cadence that does not parse
+     * or never matches again inside its lookahead: a 29 February cron after
+     * its last leap day, or a cadence written by a path that does not run
+     * the create/update check (an Agent import). Releasing such an Agent
+     * with a null slot left it `active` with nothing scheduled, and every
+     * surface read it as idle. It is paused through its halt record
+     * instead, so its status states the reason, and an `AGENT_PAUSED` row
+     * lands in its activity. Changing the cadence and resuming starts it
+     * again.
+     *
+     * The caller has already found that the cadence is scheduled and has
+     * no next slot; it is not recomputed here, since a cadence that never
+     * matches walks the whole lookahead. Returns whether the Agent moved
+     * to `paused`.
+     */
+    async pauseForUnschedulableCadence(input: UnschedulableCadenceInput): Promise<boolean> {
+        const quoted = JSON.stringify(input.cadence.slice(0, LOGGED_CADENCE_MAX_CHARS));
+        this.logger.error(
+            `Agent ${input.agentId}: heartbeat cadence ${quoted} has no upcoming time; pausing it`,
+        );
+        if (!this.halt) return false;
+
+        const result = await this.halt.halt(input.agentId, AgentHaltReason.SCHEDULE, {
+            runId: input.runId ?? null,
+        });
+        if (result.written) {
+            await this.logSchedulePause(input);
+        }
+        return result.transitioned;
+    }
+
+    /** Best-effort: the pause stands even when its activity row cannot be written. */
+    private async logSchedulePause(input: UnschedulableCadenceInput): Promise<void> {
+        if (!this.activityLog) return;
+        try {
+            await this.activityLog.log({
+                userId: input.userId,
+                action: ActivityActionType.AGENT_PAUSED,
+                actionType: ActivityActionType.AGENT_PAUSED,
+                status: ActivityStatus.COMPLETED,
+                summary: `agent ${input.agentId} — ${ActivityActionType.AGENT_PAUSED}`,
+                details: {
+                    status: AgentStatus.PAUSED,
+                    reason: AgentHaltReason.SCHEDULE,
+                    runId: input.runId ?? null,
+                    resourceType: 'agent',
+                    resourceId: input.agentId,
+                },
+            });
+        } catch (err) {
+            this.logger.warn(`Failed to log the schedule pause of Agent ${input.agentId}: ${err}`);
+        }
+    }
 
     /**
      * Heartbeat admission.
@@ -110,30 +210,88 @@ export class AgentScheduleDispatcherService {
     }
 
     /**
+     * The idle tick of a `noop` Agent: a scheduled heartbeat with no open
+     * Task assigned to it (agents/spec.md §5.2). Only the scheduled sweep
+     * asks; run-now and Task or chat runs never skip.
+     *
+     * Never throws: when the Tasks cannot be read the heartbeat runs, as it
+     * did before the setting was honoured.
+     */
+    private async isIdleNoopTick(agent: Agent): Promise<boolean> {
+        if (agent.idleBehavior !== AgentIdleBehavior.NOOP) return false;
+        try {
+            const hasWork = await this.agentRepository.hasOpenAssignedTasks(agent.id);
+            return !hasWork;
+        } catch (err) {
+            this.logger.warn(
+                `Open Tasks of Agent ${agent.id} could not be read, running its heartbeat: ${err}`,
+            );
+            return false;
+        }
+    }
+
+    /**
+     * Skip an idle `noop` tick the way the dispatch gate skips a deferred
+     * one (nothing claimed, nothing created), except that the schedule moves
+     * to the next slot: an idle Agent would otherwise be re-offered on every
+     * sweep and its next heartbeat would read as overdue.
+     *
+     * Answers null when the tick is not skipped and dispatches as usual.
+     * A cadence with no next time is one of them: moving the schedule to
+     * nothing would leave the Agent active with no heartbeat, so its tick
+     * runs and the heartbeat worker pauses it with the schedule as reason.
+     */
+    private async skipIdleNoopTick(agent: Agent): Promise<AgentDispatchEntry | null> {
+        if (!(await this.isIdleNoopTick(agent))) return null;
+        const nextSlot = computeNextHeartbeat(agent.heartbeatCadence);
+        if (nextSlot === null) return null;
+        const dueAt = agent.nextHeartbeatAt ?? null;
+        let moved = false;
+        if (dueAt) {
+            moved = await this.agentRepository.skipDueHeartbeat(agent.id, dueAt, nextSlot);
+        }
+        if (!moved) {
+            return this.entry(agent, { outcome: 'skipped', message: 'already claimed' });
+        }
+        this.logger.log(
+            `Agent ${agent.id} has nothing assigned and idles with noop: tick skipped.`,
+        );
+        return this.entry(agent, { outcome: 'skipped', message: 'idle-noop' });
+    }
+
+    /**
      * Caller is the Trigger.dev cron wrapper, which knows how to enqueue
      * downstream `agent-heartbeat` runs. Passing the trigger in keeps
      * this package free of a `@trigger.dev/sdk` runtime dependency.
+     *
+     * The worker reaches this method through its remote proxy, which
+     * serializes every argument: the trigger it passes arrives here as a
+     * plain object without its `enqueue`, so the API's bound trigger is
+     * used instead (see {@link resolveTrigger}).
      */
     async dispatchDue(
-        trigger: AgentHeartbeatTrigger,
+        trigger?: AgentHeartbeatTrigger | null,
         limit = config.agents.getMaxBatch(),
     ): Promise<AgentDispatchSummary> {
         if (!config.agents.dispatcherEnabled()) {
             this.logger.warn(
                 'Agent dispatcher disabled (AGENTS_DISPATCHER_ENABLED=false), skipping',
             );
-            return {
-                limit,
-                dueCount: 0,
-                dispatched: 0,
-                skipped: 0,
-                failed: 0,
-                recoveredStuck: 0,
-                entries: [],
-            };
+            return emptyDispatchSummary(limit);
         }
 
         const recoveredStuck = await this.recoverStuckRunning();
+
+        const heartbeatTrigger = this.resolveTrigger(trigger);
+        if (!heartbeatTrigger) {
+            // Nothing could enqueue the runs: claiming would move each due
+            // Agent's slot and write a failed run for a heartbeat that never
+            // had a chance to start. The Agents stay due for the next sweep.
+            this.logger.warn(
+                'No heartbeat trigger can enqueue runs (none passed, none bound), no Agent claimed this sweep',
+            );
+            return { ...emptyDispatchSummary(limit), recoveredStuck };
+        }
 
         const due = await this.agentRepository.findDueForHeartbeat(limit);
         const summary: AgentDispatchSummary = {
@@ -158,6 +316,15 @@ export class AgentScheduleDispatcherService {
             // did not, leaving the run orphaned in `queued`.
             let createdRun: { id: string } | null = null;
             try {
+                // A `noop` Agent with nothing assigned skips its tick before
+                // anything is claimed or created: no run, no AI call.
+                const idleSkip = await this.skipIdleNoopTick(agent);
+                if (idleSkip) {
+                    summary.entries.push(idleSkip);
+                    summary.skipped += 1;
+                    continue;
+                }
+
                 // Run orchestration — the concurrency valve applies to the
                 // heartbeat cron too. Checked BEFORE the CAS claim so a
                 // refusal costs nothing to undo: the Agent keeps its
@@ -200,7 +367,7 @@ export class AgentScheduleDispatcherService {
                 });
                 createdRun = run ?? null;
 
-                const handle = await trigger.enqueue({
+                const handle = await heartbeatTrigger.enqueue({
                     agentId: agent.id,
                     userId: agent.userId,
                     scheduledFor: originalNext,
@@ -265,6 +432,17 @@ export class AgentScheduleDispatcherService {
         }
 
         return summary;
+    }
+
+    /**
+     * The trigger a sweep enqueues through: the caller's when it can
+     * enqueue (an in-process caller with a real trigger), else the one the
+     * API binds. Null when neither can.
+     */
+    private resolveTrigger(passed?: AgentHeartbeatTrigger | null): AgentHeartbeatTrigger | null {
+        if (canEnqueue(passed)) return passed;
+        if (canEnqueue(this.boundTrigger)) return this.boundTrigger;
+        return null;
     }
 
     /**
@@ -409,13 +587,22 @@ export class AgentScheduleDispatcherService {
         const stuck = await this.agentRepository.findStuckRunning(cutoff);
         let count = 0;
         for (const agent of stuck) {
-            const next = computeNextHeartbeat(agent.heartbeatCadence);
+            const cadence = agent.heartbeatCadence;
+            const next = computeNextHeartbeat(cadence);
             await this.agentRepository.updateById(agent.id, {
                 status: AgentStatus.ACTIVE,
                 nextHeartbeatAt: next,
                 lastRunStatus: 'recovered-stuck',
             });
             count += 1;
+            const scheduleLost = next === null && isScheduledCadence(cadence);
+            if (scheduleLost) {
+                await this.pauseForUnschedulableCadence({
+                    agentId: agent.id,
+                    userId: agent.userId,
+                    cadence,
+                });
+            }
         }
         if (count > 0) {
             this.logger.warn(`Recovered ${count} stuck-running Agent(s)`);

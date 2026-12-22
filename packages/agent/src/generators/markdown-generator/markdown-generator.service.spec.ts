@@ -32,7 +32,7 @@ import { Logger } from '@nestjs/common';
 import { GenerationMethod } from '@ever-works/contracts/api';
 import { MarkdownGeneratorService } from './markdown-generator.service';
 import { CATEGORY_PAGE_MARKER, MarkdownRepository } from './markdown-repository';
-import { ReadmeBuilder } from './readme-builder';
+import { ReadmeBuilder, RenderTimeSlice } from './readme-builder';
 import { TaxonomyResolver, normalizeTaxonomyKey } from './taxonomy-resolver';
 import { DataRepository } from '../data-generator/data-repository';
 import { cloneFreshRepository } from '../../utils/fresh-repository-clone.utils';
@@ -75,6 +75,14 @@ const createGitFacadeMock = (): FacadeMock =>
         // Default to resolved values so non-G5 specs do not have to stub.
         getRepository: jest.fn().mockResolvedValue({ defaultBranch: 'main' }),
         getLatestCommit: jest.fn().mockResolvedValue(null),
+        // The data sync's data/ pre-check: by default the data repository has one.
+        getRepositoryTree: jest.fn().mockResolvedValue({
+            entries: [
+                { path: 'README.md', type: 'blob' },
+                { path: 'data', type: 'tree' },
+            ],
+            truncated: false,
+        }),
     }) as unknown as FacadeMock;
 
 const createWorkOpsMock = (): WorkOpsMock =>
@@ -1588,6 +1596,131 @@ describe('MarkdownGeneratorService', () => {
             expect(xCall![1]).toEqual({ hasDetails: true });
             expect(yCall![1]).toEqual({ hasDetails: false });
         });
+
+        describe('event-loop slicing (large directory)', () => {
+            const CATEGORY_COUNT = 30;
+            const ITEM_COUNT = 4_000;
+
+            // Fresh input per render: generateReadme sorts each group in place.
+            const largeDirectory = () => {
+                const groups: Record<string, any[]> = {};
+                const categories = new Map<string, any>();
+                for (let c = 0; c < CATEGORY_COUNT; c++) {
+                    groups[`cat-${c}`] = [];
+                    categories.set(`cat-${c}`, {
+                        id: `cat-${c}`,
+                        name: `Category ${c} – Ünïcode`,
+                        ...(c % 4 === 0 ? { priority: c } : {}),
+                    });
+                }
+                const markdowns = new Set<string>();
+                for (let n = 0; n < ITEM_COUNT; n++) {
+                    const item = {
+                        slug: `item-${n}`,
+                        name: `Tool ${(n * 7919) % ITEM_COUNT} ${'é'.repeat(n % 4)}`,
+                        description: `Does thing ${n}; \`code\` and [brackets]. ${'x'.repeat(n % 50)}`,
+                        source_url: `https://tool-${n}.example.com`,
+                        featured: n % 53 === 0,
+                        ...(n % 9 === 0 ? { order: n % 5 } : {}),
+                        tags: [{ name: 'ai' }, { name: `tag-${n % 11}` }],
+                    };
+                    // Categories of uneven size; every 10th item is in two.
+                    groups[`cat-${Math.floor(Math.sqrt(n * 7) % CATEGORY_COUNT)}`].push(item);
+                    if (n % 10 === 0) {
+                        groups[`cat-${(n / 10) % CATEGORY_COUNT}`].push(item);
+                    }
+                    if (n % 2 === 0) {
+                        markdowns.add(item.slug);
+                    }
+                }
+                const data = {
+                    getConfig: jest.fn().mockResolvedValue({
+                        content_table: true,
+                        company_website: 'https://site.example.com',
+                    }),
+                    readMarkdownTemplate: jest.fn().mockResolvedValue({
+                        header: '# Big Directory\n\nIntro.',
+                        footer: '## License\n\nMIT',
+                    }),
+                };
+                return { data, markdowns, groups, categories };
+            };
+
+            /** Count event-loop turns (one `setImmediate` per turn) while `run` is in progress. */
+            const turnsDuring = async <T>(
+                run: () => Promise<T>,
+            ): Promise<{ result: T; turns: number }> => {
+                let turns = 0;
+                let handle: NodeJS.Immediate;
+                const tick = () => {
+                    turns += 1;
+                    handle = setImmediate(tick);
+                };
+                handle = setImmediate(tick);
+                try {
+                    const result = await run();
+                    return { result, turns };
+                } finally {
+                    clearImmediate(handle);
+                }
+            };
+
+            const render = (options: Record<string, unknown>) => {
+                const service = new MarkdownGeneratorService(
+                    createGitFacadeMock(),
+                    createWorkOpsMock(),
+                );
+                const { data, markdowns, groups, categories } = largeDirectory();
+                return turnsDuring(
+                    () =>
+                        callPrivate(
+                            service,
+                            'generateReadme',
+                            data,
+                            markdowns,
+                            groups,
+                            categories,
+                            options,
+                        ) as Promise<{
+                            readme: string;
+                            categoryPages: Array<{ fileName: string; content: string }>;
+                        }>,
+                );
+            };
+
+            const cases: Array<[string, { thresholdBytes: number; allowSplit?: boolean }]> = [
+                // 8 KB pages: most categories need several.
+                ['split into category pages', { thresholdBytes: 8 * 1024 }],
+                ['kept as one file', { thresholdBytes: 8 * 1024, allowSplit: false }],
+            ];
+
+            it.each(cases)(
+                'renders the same README (%s) whether it yields at every item or never',
+                async (_label, options) => {
+                    const never = await render({
+                        ...options,
+                        timeSlice: new RenderTimeSlice(Number.POSITIVE_INFINITY),
+                    });
+                    const always = await render({ ...options, timeSlice: new RenderTimeSlice(0) });
+
+                    expect(Buffer.byteLength(never.result.readme, 'utf8')).toBeGreaterThan(0);
+                    expect(always.result.readme).toBe(never.result.readme);
+                    expect(always.result.categoryPages).toEqual(never.result.categoryPages);
+                    if (options.allowSplit === false) {
+                        expect(never.result.categoryPages).toEqual([]);
+                        expect(Buffer.byteLength(never.result.readme, 'utf8')).toBeGreaterThan(
+                            options.thresholdBytes,
+                        );
+                    } else {
+                        expect(never.result.categoryPages.length).toBeGreaterThan(CATEGORY_COUNT);
+                    }
+                    // Unsliced, the whole render is one block; sliced, other
+                    // work ran between items.
+                    expect(never.turns).toBe(0);
+                    expect(always.turns).toBeGreaterThan(ITEM_COUNT);
+                },
+            );
+        });
     });
 
     describe('private — populate (via initialize tags path)', () => {
@@ -1671,6 +1804,7 @@ describe('MarkdownGeneratorService', () => {
             expect(initializeSpy).toHaveBeenCalledWith(work, user, {
                 signal: ac.signal,
                 skipWhenNoData: true,
+                shallowDataClone: true,
             });
             expect(result.durationMs).toBeGreaterThanOrEqual(0);
             expect(result.filesChanged).toBeGreaterThanOrEqual(0);
@@ -1907,6 +2041,29 @@ describe('MarkdownGeneratorService', () => {
                 );
             });
 
+            it('readDataRepoHead answers the HEAD and the provider-reported size from the same reads', async () => {
+                const gitFacade = createGitFacadeMock();
+                (gitFacade.getRepository as jest.Mock).mockResolvedValue({
+                    defaultBranch: 'main',
+                    sizeKb: 233_383,
+                });
+                (gitFacade.getLatestCommit as jest.Mock).mockResolvedValue({ sha: 'sha-head' });
+                const service = new MarkdownGeneratorService(gitFacade, createWorkOpsMock());
+
+                await expect(service.readDataRepoHead(createWork())).resolves.toEqual({
+                    sha: 'sha-head',
+                    sizeKb: 233_383,
+                });
+                expect(gitFacade.getRepository).toHaveBeenCalledTimes(1);
+                expect(gitFacade.cloneOrPull).not.toHaveBeenCalled();
+
+                (gitFacade.getRepository as jest.Mock).mockResolvedValue({ defaultBranch: 'main' });
+                await expect(service.readDataRepoHead(createWork())).resolves.toEqual({
+                    sha: 'sha-head',
+                    sizeKb: undefined,
+                });
+            });
+
             it('propagates provider errors (the caller decides whether they matter)', async () => {
                 const gitFacade = createGitFacadeMock();
                 const noCredentials = Object.assign(new Error('No connected account found'), {
@@ -1918,6 +2075,23 @@ describe('MarkdownGeneratorService', () => {
                 await expect(service.readDataRepoHeadSha(createWork())).rejects.toMatchObject({
                     name: 'NoGitCredentialsError',
                 });
+            });
+
+            it('a failed latest-commit read keeps the size (readDataRepoHead) and still throws (readDataRepoHeadSha)', async () => {
+                const gitFacade = createGitFacadeMock();
+                const boom = new Error('502 Bad Gateway');
+                (gitFacade.getRepository as jest.Mock).mockResolvedValue({
+                    defaultBranch: 'main',
+                    sizeKb: 233_383,
+                });
+                (gitFacade.getLatestCommit as jest.Mock).mockRejectedValue(boom);
+                const service = new MarkdownGeneratorService(gitFacade, createWorkOpsMock());
+
+                await expect(service.readDataRepoHead(createWork())).resolves.toEqual({
+                    sizeKb: 233_383,
+                    commitError: boom,
+                });
+                await expect(service.readDataRepoHeadSha(createWork())).rejects.toBe(boom);
             });
         });
 
@@ -2005,6 +2179,190 @@ describe('MarkdownGeneratorService', () => {
                 await expect(service.syncFromDataRepo(createWork(), createUser())).rejects.toThrow(
                     'EACCES',
                 );
+            });
+        });
+
+        // Prod 2026-12-12: a Work whose data repository is the 233 MB platform
+        // monorepo (no data/ directory) cloned it in full on every poll that
+        // landed on a pod without a checkout, only to skip as `no-data`; each
+        // clone ran the API pod out of memory.
+        describe('data/ pre-check before anything is cloned', () => {
+            const treeOf = (paths: string[], truncated = false) => ({
+                entries: paths.map((entryPath) => ({
+                    path: entryPath,
+                    type: entryPath.includes('.') ? ('blob' as const) : ('tree' as const),
+                })),
+                truncated,
+            });
+
+            it('no data/ at the HEAD the caller read: skipped no-data-dir, nothing created, cloned, written or pushed', async () => {
+                const gitFacade = createGitFacadeMock();
+                (gitFacade.getRepositoryTree as jest.Mock).mockResolvedValue(
+                    treeOf(['README.md', 'apps', 'packages', 'docs', 'package.json']),
+                );
+                const service = new MarkdownGeneratorService(gitFacade, createWorkOpsMock());
+
+                const result = await service.syncFromDataRepo(
+                    createWork({ lastSyncedDataRepoSha: 'sha-old' }),
+                    createUser(),
+                    { expectedSourceSha: 'sha-head' },
+                );
+
+                expect(result).toEqual({
+                    skipped: 'no-data-dir',
+                    beforeSha: 'sha-old',
+                    filesChanged: 0,
+                    durationMs: expect.any(Number),
+                });
+                expect(gitFacade.getRepositoryTree).toHaveBeenCalledTimes(1);
+                expect(gitFacade.getRepositoryTree).toHaveBeenCalledWith(
+                    'acme',
+                    'test-work-data',
+                    'sha-head',
+                    { recursive: false, maxEntries: 1_000 },
+                    { userId: 'user-1', providerId: 'github', workId: 'dir-1' },
+                );
+                expect(gitFacade.createRepository).not.toHaveBeenCalled();
+                expect(cloneFreshRepositoryMock).not.toHaveBeenCalled();
+                expect(gitFacade.cloneOrPull).not.toHaveBeenCalled();
+                expect(writeReadmeSpy).not.toHaveBeenCalled();
+                expect(gitFacade.push).not.toHaveBeenCalled();
+                expect(gitFacade.getLatestCommit).not.toHaveBeenCalled();
+            });
+
+            it('data/ present: renders, cloning the data repository shallow (depth 1)', async () => {
+                const gitFacade = createGitFacadeMock();
+                fsMock.readdir.mockResolvedValueOnce([]);
+                mountDataRepoMock();
+                const service = new MarkdownGeneratorService(gitFacade, createWorkOpsMock());
+
+                const result = await service.syncFromDataRepo(createWork(), createUser(), {
+                    expectedSourceSha: 'sha-head',
+                });
+
+                expect(result.skipped).toBeUndefined();
+                expect(result.afterSha).toBe('sha-head');
+                expect(gitFacade.cloneOrPull).toHaveBeenCalledTimes(1);
+                expect(gitFacade.cloneOrPull.mock.calls[0][0]).toEqual({
+                    owner: 'acme',
+                    repo: 'test-work-data',
+                    committer: COMMITTER,
+                    depth: 1,
+                });
+                expect(gitFacade.push).toHaveBeenCalled();
+            });
+
+            it.each([
+                [
+                    'the tree read fails',
+                    () => Promise.reject(new Error('HTTP 502 from the provider')),
+                    'HTTP 502',
+                ],
+                [
+                    'the provider cannot list the commit',
+                    () => Promise.resolve(null),
+                    'could not list',
+                ],
+                [
+                    'the root listing was cut short before a data/ entry',
+                    () => Promise.resolve(treeOf(['README.md'], true)),
+                    'cut short',
+                ],
+            ])('%s: logs a warning and clones as before', async (_case, answer, logged) => {
+                const warnSpy = jest
+                    .spyOn(Logger.prototype, 'warn')
+                    .mockImplementation(() => undefined);
+                const gitFacade = createGitFacadeMock();
+                (gitFacade.getRepositoryTree as jest.Mock).mockImplementation(answer);
+                fsMock.readdir.mockResolvedValueOnce([]);
+                mountDataRepoMock();
+                const service = new MarkdownGeneratorService(gitFacade, createWorkOpsMock());
+
+                const result = await service.syncFromDataRepo(createWork(), createUser(), {
+                    expectedSourceSha: 'sha-head',
+                });
+
+                expect(result.skipped).toBeUndefined();
+                expect(gitFacade.cloneOrPull).toHaveBeenCalledTimes(1);
+                expect(warnSpy).toHaveBeenCalledWith(expect.stringContaining(logged));
+                expect(warnSpy).toHaveBeenCalledWith(
+                    expect.stringContaining('cloning it as before'),
+                );
+            });
+
+            it('a failed tree read that echoes credentials: the warning carries them redacted', async () => {
+                const warnSpy = jest
+                    .spyOn(Logger.prototype, 'warn')
+                    .mockImplementation(() => undefined);
+                const gitFacade = createGitFacadeMock();
+                const credential = 'ghs_' + 'Ab1Cd2Ef3Gh4Ij5Kl6Mn7Op8Qr9St0Uv1Wx2';
+                (gitFacade.getRepositoryTree as jest.Mock).mockRejectedValue(
+                    new Error(
+                        `GET https://x-access-token:${credential}@api.github.com/repos/acme/test-work-data/git/trees/sha-head failed (Authorization: Bearer ${credential})`,
+                    ),
+                );
+                fsMock.readdir.mockResolvedValueOnce([]);
+                mountDataRepoMock();
+                const service = new MarkdownGeneratorService(gitFacade, createWorkOpsMock());
+
+                await service.syncFromDataRepo(createWork(), createUser(), {
+                    expectedSourceSha: 'sha-head',
+                });
+
+                const warning = warnSpy.mock.calls
+                    .map(([message]) => String(message))
+                    .find((message) => message.includes('could not check the data repository'));
+                expect(warning).toBeDefined();
+                expect(warning).not.toContain(credential);
+                expect(warning).toContain('api.github.com/repos/acme/test-work-data');
+            });
+
+            it('no HEAD from the caller (its read failed): logs a warning, no tree read, clones as before', async () => {
+                const warnSpy = jest
+                    .spyOn(Logger.prototype, 'warn')
+                    .mockImplementation(() => undefined);
+                const gitFacade = createGitFacadeMock();
+                fsMock.readdir.mockResolvedValueOnce([]);
+                mountDataRepoMock();
+                const service = new MarkdownGeneratorService(gitFacade, createWorkOpsMock());
+
+                await service.syncFromDataRepo(createWork(), createUser());
+
+                expect(gitFacade.getRepositoryTree).not.toHaveBeenCalled();
+                expect(gitFacade.cloneOrPull).toHaveBeenCalledTimes(1);
+                expect(warnSpy).toHaveBeenCalledWith(
+                    expect.stringContaining(
+                        'no data-repository commit to check for a data/ directory',
+                    ),
+                );
+            });
+
+            it('a data entry that is not a directory (a file or link) is not ruled out: cloned and checked on disk', async () => {
+                const gitFacade = createGitFacadeMock();
+                (gitFacade.getRepositoryTree as jest.Mock).mockResolvedValue({
+                    entries: [{ path: 'data', type: 'blob' }],
+                    truncated: false,
+                });
+                fsMock.readdir.mockResolvedValueOnce([]);
+                mountDataRepoMock();
+                const service = new MarkdownGeneratorService(gitFacade, createWorkOpsMock());
+
+                await service.syncFromDataRepo(createWork(), createUser(), {
+                    expectedSourceSha: 'sha-head',
+                });
+
+                expect(gitFacade.cloneOrPull).toHaveBeenCalledTimes(1);
+            });
+
+            it('generation (initialize without skipWhenNoData): no tree read, full-history data clone', async () => {
+                const gitFacade = createGitFacadeMock();
+                mountDataRepoMock();
+                const service = new MarkdownGeneratorService(gitFacade, createWorkOpsMock());
+
+                await service.initialize(createWork(), createUser(), { dataRepoRef: 'sha-head' });
+
+                expect(gitFacade.getRepositoryTree).not.toHaveBeenCalled();
+                expect(gitFacade.cloneOrPull.mock.calls[0][0]).not.toHaveProperty('depth');
             });
         });
     });

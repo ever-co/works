@@ -1,8 +1,9 @@
 'use client';
 
+import { useRouter } from '@/i18n/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { usePathname, useRouter, useSearchParams } from 'next/navigation';
+import { usePathname, useSearchParams } from 'next/navigation';
 import { CalendarRange, ListChecks } from 'lucide-react';
 import type { AgentRunSession } from '@/lib/api/agents.shared';
 import { AgentSessionsClient } from '@/components/agents/AgentSessionsClient';

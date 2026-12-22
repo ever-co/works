@@ -35,7 +35,7 @@ pg-boss `IJobRuntimeProvider` plugin for the Ever Works platform.
 4. Wire the operator factories into the plugin:
 
     ```ts
-    import PgBoss from 'pg-boss';
+    import { PgBoss } from 'pg-boss';
     import {
     	PgBossJobRuntimePlugin,
     	PgBossDispatcherFactory,

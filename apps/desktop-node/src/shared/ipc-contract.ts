@@ -35,8 +35,13 @@ export interface ApiHostOption {
 	url?: string;
 }
 
-/** Default API port of a local all-in-one desktop install (`apps/desktop`). */
-export const LOCAL_DESKTOP_API_URL = 'http://localhost:3100';
+/**
+ * Fallback API URL of a local all-in-one desktop install (`apps/desktop`): its default port, on the loopback address
+ * its API listens on. Used only when the desktop has not written its own API URL yet (see
+ * `src/main/local-desktop.ts`): Ever Works Desktop moves its API to another port when 3100 is taken, and writes
+ * the URL it chose to its env file at every start.
+ */
+export const LOCAL_DESKTOP_API_URL = 'http://127.0.0.1:3100';
 export const CLOUD_API_URL = 'https://api.ever.works';
 
 /**
@@ -53,25 +58,34 @@ export const CLOUD_API_URL = 'https://api.ever.works';
 export const MIN_TOKEN_LENGTH = 16;
 export const MAX_TOKEN_LENGTH = 256;
 
-export const API_HOST_OPTIONS: ApiHostOption[] = [
-	{
-		id: 'local-desktop',
-		label: 'Local desktop install',
-		description: 'An Ever Works Desktop all-in-one running on this machine.',
-		url: LOCAL_DESKTOP_API_URL
-	},
-	{
-		id: 'self-hosted',
-		label: 'Self-hosted',
-		description: 'Your own platform API — enter its base URL.'
-	},
-	{
-		id: 'cloud',
-		label: 'Cloud',
-		description: 'The hosted Ever Works platform.',
-		url: CLOUD_API_URL
-	}
-];
+/**
+ * The API host choices, with the local desktop install at `localDesktopApiUrl`: the URL the main process read from
+ * Ever Works Desktop's env file, which moves when the desktop picks another port.
+ */
+export function apiHostOptions(localDesktopApiUrl: string = LOCAL_DESKTOP_API_URL): ApiHostOption[] {
+	return [
+		{
+			id: 'local-desktop',
+			label: 'Local desktop install',
+			description: 'An Ever Works Desktop all-in-one running on this machine.',
+			url: localDesktopApiUrl
+		},
+		{
+			id: 'self-hosted',
+			label: 'Self-hosted',
+			description: 'Your own platform API — enter its base URL.'
+		},
+		{
+			id: 'cloud',
+			label: 'Cloud',
+			description: 'The hosted Ever Works platform.',
+			url: CLOUD_API_URL
+		}
+	];
+}
+
+/** The choices before the desktop's own API URL is known (the local desktop install at its default port). */
+export const API_HOST_OPTIONS: ApiHostOption[] = apiHostOptions();
 
 /**
  * Resource ceilings the wizard collects (PRD §3.2 step 4) and this machine
@@ -211,6 +225,33 @@ export interface DesktopConsentsView {
  */
 export const DEFAULT_DESKTOP_CONSENTS: DesktopConsentsView = { work: true, attend: false, manage: false };
 
+/**
+ * Control 18 — the switches of the machine owner's local execution policy the
+ * status window offers, the same ones `ever-works-node policy` sets. They are
+ * stored in `node-config.json` and decided on this machine only; the platform
+ * cannot change them.
+ */
+export interface DesktopExecutionPolicyView {
+	/** Let a job run the model CLI with its permission checks off. Off by default. */
+	allowSkipPermissions: boolean;
+	/** Let a job make this node run setup, command steps and acceptance checks. Off by default. */
+	allowShellCommands: boolean;
+	/** Start Claude Code in restricted mode when the CLI supports it. On by default. */
+	restrictedMode: boolean;
+}
+
+export type DesktopExecutionPolicySwitch = keyof DesktopExecutionPolicyView;
+
+/** The answer to a change: what is stored now, and what the owner should know about it. */
+export interface DesktopExecutionPolicyOutcome {
+	ok: boolean;
+	policy: DesktopExecutionPolicyView;
+	/** The warnings `ever-works-node policy` prints for what the stored policy allows. */
+	notices: string[];
+	/** Why the change was not saved; the stored policy is unchanged. */
+	error?: string;
+}
+
 export interface EnrollOutcome {
 	ok: boolean;
 	identity?: NodeIdentityView;
@@ -250,6 +291,8 @@ export const IpcChannels = {
 	unenroll: 'node:unenroll',
 	getConsents: 'consents:get',
 	setConsents: 'consents:set',
+	getExecutionPolicy: 'policy:get',
+	setExecutionPolicy: 'policy:set',
 	statusEvent: 'node:status-event',
 	logEvent: 'node:log-event'
 } as const;
@@ -279,6 +322,13 @@ export interface DesktopNodeBridge {
 	getConsents(): Promise<DesktopConsentsView>;
 	/** Change them; the connection restarts so the node reports the new set. */
 	setConsents(next: DesktopConsentsView): Promise<DesktopConsentsView>;
+	/** Control 18 — this machine's local execution policy. */
+	getExecutionPolicy(): Promise<DesktopExecutionPolicyView>;
+	/**
+	 * Change the switches named in `change`; the main process checks the request, saves it the way
+	 * `ever-works-node policy` does and reconnects so a running worker applies it.
+	 */
+	setExecutionPolicy(change: Partial<DesktopExecutionPolicyView>): Promise<DesktopExecutionPolicyOutcome>;
 	onStatus(listener: (status: ConnectionStatusView) => void): () => void;
 	onLog(listener: (entry: LogEntry) => void): () => void;
 }

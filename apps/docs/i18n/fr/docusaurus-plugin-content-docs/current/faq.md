@@ -11,7 +11,7 @@ sidebar_position: 12
 
 ### Qu'est-ce que la Plateforme Ever Works ?
 
-La **Plateforme Ever Works** est l'infrastructure backend qui alimente les sites web d'annuaires générés par IA. Elle comprend une API NestJS, un tableau de bord web Next.js, des outils CLI, des agents IA et un système de plugins — le tout organisé sous forme de monorepo Turborepo + pnpm workspaces.
+La **Plateforme Ever Works** est l'infrastructure backend qui alimente les Works construits par IA : sites web, applications, annuaires, blogs et bien plus encore. Elle comprend une API NestJS, un tableau de bord web Next.js, des outils CLI, des agents IA et un système de plugins — le tout organisé sous forme de monorepo Turborepo + pnpm workspaces.
 
 ### Où puis-je utiliser la version hébergée d’Ever Works ?
 

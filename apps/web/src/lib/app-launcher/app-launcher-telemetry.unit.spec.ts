@@ -41,9 +41,9 @@ describe('captureAppLauncherEvent', () => {
         // that a regression which forwards the whole tile would be visible below.
         const tile = {
             key: 'work:w1',
-            title: 'Cloc — my fork',
-            host: 'cloc-diy-4f2a.app.ever.works',
-            href: 'https://cloc-diy-4f2a.app.ever.works/org/acme/dashboard',
+            title: 'Notes — my fork',
+            host: 'notes-diy-4f2a.app.ever.works',
+            href: 'https://notes-diy-4f2a.app.ever.works/org/acme/dashboard',
             catalogId: 'cal-diy',
         };
 

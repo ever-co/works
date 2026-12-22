@@ -1,7 +1,7 @@
 {
 	"name": "@ever-works/cloudflare-workers-plugin",
 	"version": "1.0.0",
-	"description": "Cloudflare Workers deployment plugin for Ever Works - host static directory websites on Workers Static Assets",
+	"description": "Cloudflare Workers deployment plugin for Ever Works - host a Work's static website on Workers Static Assets",
 	"author": {
 		"name": "Ever Co. LTD",
 		"email": "ever@ever.co",

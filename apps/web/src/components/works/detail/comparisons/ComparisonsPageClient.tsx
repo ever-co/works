@@ -1,7 +1,7 @@
 'use client';
 
+import { Link } from '@/i18n/navigation';
 import { useCallback, useEffect, useMemo, useRef, useState, useTransition } from 'react';
-import Link from 'next/link';
 import {
     AlertTriangle,
     Check,
@@ -50,6 +50,7 @@ import {
     type ComparisonPairItem,
 } from '@/app/actions/dashboard/comparisons';
 import { ComparisonGenerationProgress } from './ComparisonGenerationProgress';
+import { ScheduledComparisonsToggle } from './ScheduledComparisonsToggle';
 
 interface ComparisonsPageClientProps {
     workId: string;
@@ -57,6 +58,8 @@ interface ComparisonsPageClientProps {
     initialComparisons: ComparisonData[];
     availableProviders: ProviderOption[];
     initialAiConfig: { provider: string | null; model: string | null; extendedAnalysis?: boolean };
+    /** The Work's scheduled-generation switch; `null` hides it. */
+    scheduledComparisons?: boolean | null;
 }
 
 export function ComparisonsPageClient({
@@ -65,6 +68,7 @@ export function ComparisonsPageClient({
     initialComparisons,
     availableProviders,
     initialAiConfig,
+    scheduledComparisons = null,
 }: ComparisonsPageClientProps) {
     // Items power the manual pair-selector + the "Generate Next"
     // enable check. They're fetched client-side because the API call
@@ -344,7 +348,7 @@ export function ComparisonsPageClient({
     return (
         <div className="space-y-6">
             {/* Header */}
-            <div className="flex items-center justify-between">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <div>
                     <h2 className="text-2xl font-semibold text-text dark:text-text-dark">
                         {t('title')}
@@ -353,7 +357,7 @@ export function ComparisonsPageClient({
                         {t('subtitle')}
                     </p>
                 </div>
-                <div className="flex gap-2">
+                <div className="flex flex-wrap gap-2">
                     <Button
                         variant="secondary"
                         size="sm"
@@ -375,6 +379,10 @@ export function ComparisonsPageClient({
                     </Button>
                 </div>
             </div>
+
+            {scheduledComparisons !== null && (
+                <ScheduledComparisonsToggle workId={workId} initialEnabled={scheduledComparisons} />
+            )}
 
             {/* AI Model */}
             {availableProviders.length > 0 && (
@@ -475,7 +483,9 @@ export function ComparisonsPageClient({
                                     <span
                                         className={cn(
                                             'pointer-events-none inline-block h-4 w-4 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out',
-                                            extendedAnalysis ? 'translate-x-4' : 'translate-x-0',
+                                            extendedAnalysis
+                                                ? 'translate-x-4 rtl:-translate-x-4'
+                                                : 'translate-x-0',
                                         )}
                                     />
                                 </button>

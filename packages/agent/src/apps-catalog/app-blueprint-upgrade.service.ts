@@ -71,7 +71,10 @@ import {
     type GitFacadeOptions,
 } from '../facades/git.facade';
 import { getOptionalProvider } from '../utils/optional-provider.util';
-import { validateAppSpecDocument } from '../works-config/schema/app-spec.validate';
+import {
+    appSpecProblemsOf,
+    validateAppSpecDocument,
+} from '../works-config/schema/app-spec.validate';
 import {
     APP_BLUEPRINT_APPLY_DISPATCHER,
     APP_BLUEPRINT_APPLY_JOB_ID,
@@ -1045,7 +1048,14 @@ export class AppBlueprintUpgradeService {
             throw new RunFailure(APP_BLUEPRINT_RUN_CODES.blueprintUnparseable);
         }
         if (!isRecord(parsed)) throw new RunFailure(APP_BLUEPRINT_RUN_CODES.blueprintUnparseable);
-        return adaptBlueprintForRelation(parsed, relation).document;
+        const document = adaptBlueprintForRelation(parsed, relation).document;
+        // `catalog.md` §3.1 — `spec.blueprint.sha` is the commit the release was read at,
+        // never the placeholder a Blueprint repository commits before its release stamps it.
+        const spec = isRecord(document.spec) ? document.spec : null;
+        if (release.sha && spec && isRecord(spec.blueprint)) {
+            document.spec = { ...spec, blueprint: { ...spec.blueprint, sha: release.sha } };
+        }
+        return document;
     }
 
     private async readOurs(
@@ -1107,7 +1117,7 @@ export class AppBlueprintUpgradeService {
         if (merged.errorCount > (ours?.errorCount ?? 0)) {
             throw new RunFailure(APP_BLUEPRINT_RUN_CODES.mergedSpecInvalid, {
                 errorCount: merged.errorCount,
-                codes: merged.issues
+                codes: appSpecProblemsOf(merged)
                     .filter((issue) => issue.severity === 'error')
                     .slice(0, 10)
                     .map((issue) => issue.code),

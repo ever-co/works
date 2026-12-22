@@ -51,7 +51,7 @@ curl -X POST http://localhost:3100/api/screenshot/capture \
 
 ## Git Provider API
 
-The Git Provider API provides access to connected git providers (e.g., GitHub) for repository management. All endpoints require JWT authentication.
+The Git Provider API provides access to connected git providers (e.g., GitHub) for repository management. All endpoints require [authentication](./authentication.md).
 
 ### Endpoints
 
@@ -65,7 +65,7 @@ The Git Provider API provides access to connected git providers (e.g., GitHub) f
 
 ## Plugin OAuth
 
-Plugins that require OAuth connections (e.g., GitHub for repository access) use provider-agnostic OAuth endpoints. All endpoints require JWT authentication.
+Plugins that require OAuth connections (e.g., GitHub for repository access) use provider-agnostic OAuth endpoints. All endpoints require [authentication](./authentication.md).
 
 ### Endpoints
 
@@ -85,7 +85,8 @@ Plugins that require OAuth connections (e.g., GitHub for repository access) use 
 curl "http://localhost:3100/api/oauth/github/connect/url?callbackUrl=http://localhost:3000/callback" \
   -H "Authorization: Bearer <token>"
 
-# Returns: { "url": "https://github.com/login/oauth/authorize?..." }
+# Returns: { "url": "https://github.com/login/oauth/authorize?...", "state": "..." }
+# and sets the ew_oauth_state cookie that the callback checks against `state`
 ```
 
 ## Generator Form Schema
@@ -114,9 +115,32 @@ The Subscriptions API manages user plans and billing status.
 
 ```json
 {
-	"code": "pro",
-	"name": "Pro Plan",
-	"allowedCadences": ["daily", "weekly"]
+	"code": "standard",
+	"name": "Pro",
+	"allowedCadences": [
+		{ "cadence": "monthly", "allowed": true, "payPerUse": false },
+		{ "cadence": "weekly", "allowed": true, "payPerUse": false },
+		{ "cadence": "daily", "allowed": true, "payPerUse": false },
+		{ "cadence": "every_12_hours", "allowed": true, "payPerUse": false },
+		{
+			"cadence": "every_8_hours",
+			"allowed": false,
+			"payPerUse": true,
+			"reason": "Upgrade to Unlimited for this cadence"
+		},
+		{
+			"cadence": "every_3_hours",
+			"allowed": false,
+			"payPerUse": true,
+			"reason": "Upgrade to Unlimited for this cadence"
+		},
+		{
+			"cadence": "hourly",
+			"allowed": false,
+			"payPerUse": true,
+			"reason": "Upgrade to Unlimited for this cadence"
+		}
+	]
 }
 ```
 
@@ -151,3 +175,6 @@ You can filter notifications by adding query parameters:
 - `generation`: Work generation status
 - `system`: System-wide announcements
 - `security`: Security alerts (logins, password changes)
+- `agent`: Agent runs, goals and escalations
+- `task`: Tasks and App Work changes
+- `digest`: Scheduled activity digests

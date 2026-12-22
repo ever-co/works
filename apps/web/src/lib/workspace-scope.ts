@@ -28,6 +28,29 @@ const RESERVED_LEGACY_ORGANIZATION_SLUGS = new Set([
 export type WorkspaceScope =
     { readonly kind: 'personal' } | { readonly kind: 'organization'; readonly slug: string };
 
+/**
+ * Pages that are never inside a workspace: sign-in, sign-up and the other
+ * account doors. A link to one keeps its exact href in an Organization tab,
+ * and the proxy never moves a visit to one into the selected Organization.
+ */
+const WORKSPACE_EXIT_PATHS = [
+    '/auth',
+    '/claim',
+    '/forgot-password',
+    '/login',
+    '/logout',
+    '/org-invite',
+    '/register',
+    '/reset-password',
+    '/verify-email',
+] as const;
+
+export function isWorkspaceExitPath(pathname: string): boolean {
+    return WORKSPACE_EXIT_PATHS.some(
+        (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`),
+    );
+}
+
 function splitPathSuffix(value: string): { pathname: string; suffix: string } {
     const suffixIndex = value.search(/[?#]/);
     return suffixIndex === -1
