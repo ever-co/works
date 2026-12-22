@@ -1696,6 +1696,13 @@
                 "resetSuccess": "Przywrócono domyślne bariery"
             },
             "budgets": {
+                "title": "Budżet",
+                "refresh": "Odśwież",
+                "spentThisPeriod": "Wydano w tym okresie",
+                "capOf": "z limitu {cap}",
+                "noCap": "brak limitu dla tego agenta",
+                "percentUsed": "Wykorzystano {percent} limitu",
+                "window": "Okres: {start} → {end}",
                 "capLabel": "{interval, select, hour {Limit godzinowy} day {Limit dzienny} week {Limit tygodniowy} other {Limit miesięczny}} ({currency})",
                 "capHint": "Uruchomienia rozpoczęte po tym, jak wydatki tego agenta osiągną limit, są zatrzymywane do początku następnego okresu.",
                 "saveCap": "Zapisz limit",

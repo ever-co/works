@@ -1696,6 +1696,13 @@
                 "resetSuccess": "Pagar pengaman diatur ulang ke bawaan"
             },
             "budgets": {
+                "title": "Anggaran",
+                "refresh": "Segarkan",
+                "spentThisPeriod": "Terpakai pada periode ini",
+                "capOf": "dari batas {cap}",
+                "noCap": "belum ada batas untuk agen ini",
+                "percentUsed": "{percent} dari batas terpakai",
+                "window": "Periode: {start} → {end}",
                 "capLabel": "{interval, select, hour {Batas per jam} day {Batas harian} week {Batas mingguan} other {Batas bulanan}} ({currency})",
                 "capHint": "Proses yang dimulai setelah pengeluaran agen ini mencapai batas akan dihentikan sampai periode berikutnya dimulai.",
                 "saveCap": "Simpan batas",

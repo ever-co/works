@@ -1696,6 +1696,13 @@
                 "resetSuccess": "Vangrails teruggezet naar standaard"
             },
             "budgets": {
+                "title": "Budget",
+                "refresh": "Vernieuwen",
+                "spentThisPeriod": "Uitgegeven in deze periode",
+                "capOf": "van een limiet van {cap}",
+                "noCap": "geen limiet ingesteld voor deze agent",
+                "percentUsed": "{percent} van de limiet gebruikt",
+                "window": "Periode: {start} → {end}",
                 "capLabel": "{interval, select, hour {Limiet per uur} day {Daglimiet} week {Weeklimiet} other {Maandlimiet}} ({currency})",
                 "capHint": "Runs die starten nadat de uitgaven van deze agent de limiet hebben bereikt, worden gestopt tot de volgende periode begint.",
                 "saveCap": "Limiet opslaan",

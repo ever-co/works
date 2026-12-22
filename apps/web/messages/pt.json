@@ -1696,6 +1696,13 @@
                 "resetSuccess": "Salvaguardas redefinidas para o padrão"
             },
             "budgets": {
+                "title": "Orçamento",
+                "refresh": "Atualizar",
+                "spentThisPeriod": "Gasto neste período",
+                "capOf": "de um limite de {cap}",
+                "noCap": "nenhum limite definido para este agente",
+                "percentUsed": "{percent} do limite usado",
+                "window": "Período: {start} → {end}",
                 "capLabel": "{interval, select, hour {Limite por hora} day {Limite diário} week {Limite semanal} other {Limite mensal}} ({currency})",
                 "capHint": "As execuções que começarem depois de o gasto deste agente atingir o limite são interrompidas até o início do próximo período.",
                 "saveCap": "Salvar limite",

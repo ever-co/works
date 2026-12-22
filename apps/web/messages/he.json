@@ -1751,6 +1751,13 @@
                 "resetSuccess": "מעקות הבטיחות אופסו לברירת מחדל"
             },
             "budgets": {
+                "title": "תקציב",
+                "refresh": "רענן",
+                "spentThisPeriod": "הוצאה בתקופה זו",
+                "capOf": "מתוך מגבלה של {cap}",
+                "noCap": "לא הוגדרה מגבלה לסוכן הזה",
+                "percentUsed": "נוצלו {percent} מהמגבלה",
+                "window": "תקופה: מ-{start} עד {end}",
                 "capLabel": "{interval, select, hour {מגבלה שעתית} day {מגבלה יומית} week {מגבלה שבועית} other {מגבלה חודשית}} ({currency})",
                 "capHint": "הרצות שמתחילות אחרי שההוצאה של הסוכן הזה מגיעה למגבלה נעצרות עד שהתקופה הבאה מתחילה.",
                 "saveCap": "שמור מגבלה",

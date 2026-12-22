@@ -1696,6 +1696,13 @@
                 "resetSuccess": "ガードレールをデフォルトに戻しました"
             },
             "budgets": {
+                "title": "予算",
+                "refresh": "更新",
+                "spentThisPeriod": "今期の支出",
+                "capOf": "上限 {cap} のうち",
+                "noCap": "このエージェントには上限が設定されていません",
+                "percentUsed": "上限の {percent} を使用済み",
+                "window": "期間: {start} → {end}",
                 "capLabel": "{interval, select, hour {1時間あたりの上限} day {1日あたりの上限} week {週あたりの上限} other {月あたりの上限}} ({currency})",
                 "capHint": "このエージェントの支出が上限に達した後に開始された実行は、次の期間が始まるまで停止されます。",
                 "saveCap": "上限を保存",

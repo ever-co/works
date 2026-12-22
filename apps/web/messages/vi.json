@@ -1696,6 +1696,13 @@
                 "resetSuccess": "Đã đặt lại rào chắn về mặc định"
             },
             "budgets": {
+                "title": "Ngân sách",
+                "refresh": "Làm mới",
+                "spentThisPeriod": "Đã chi trong kỳ này",
+                "capOf": "trên hạn mức {cap}",
+                "noCap": "chưa đặt hạn mức cho agent này",
+                "percentUsed": "Đã dùng {percent} hạn mức",
+                "window": "Kỳ: {start} → {end}",
                 "capLabel": "{interval, select, hour {Hạn mức theo giờ} day {Hạn mức theo ngày} week {Hạn mức theo tuần} other {Hạn mức theo tháng}} ({currency})",
                 "capHint": "Các lần chạy bắt đầu sau khi chi tiêu của agent này đạt hạn mức sẽ bị dừng cho đến khi kỳ tiếp theo bắt đầu.",
                 "saveCap": "Lưu hạn mức",
