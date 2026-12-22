@@ -177,27 +177,48 @@ describe('AgentRepository', () => {
     describe('incrementErrorCount', () => {
         it('flags paused=true once errorCount >= pauseAfterFailures', async () => {
             inner.findOne.mockResolvedValueOnce({ id: 'a', errorCount: 3, pauseAfterFailures: 3 });
+            qb.execute.mockResolvedValueOnce({ affected: 1 });
             const result = await repo.incrementErrorCount('a', null);
             expect(result.paused).toBe(true);
-            expect(inner.update).toHaveBeenCalledWith(
-                'a',
-                expect.objectContaining({
-                    status: AgentStatus.ERROR,
-                }),
+            expect(inner.update).toHaveBeenCalledWith('a', {
+                nextHeartbeatAt: null,
+                lastRunStatus: 'failed',
+            });
+            expect(qb.set).toHaveBeenCalledWith(
+                expect.objectContaining({ status: AgentStatus.ERROR }),
             );
+            expect(qb.andWhere).toHaveBeenCalledWith('status IN (:...from)', {
+                from: [AgentStatus.RUNNING],
+            });
         });
 
         it('keeps Agent active when under threshold', async () => {
+            const next = new Date('2026-05-25T10:00:00Z');
             inner.findOne.mockResolvedValueOnce({ id: 'a', errorCount: 1, pauseAfterFailures: 3 });
-            const result = await repo.incrementErrorCount('a', new Date('2026-05-25T10:00:00Z'));
+            qb.execute.mockResolvedValueOnce({ affected: 1 });
+            const result = await repo.incrementErrorCount('a', next);
             expect(result.paused).toBe(false);
-            expect(inner.update).toHaveBeenCalledWith(
-                'a',
-                expect.objectContaining({
-                    status: AgentStatus.ACTIVE,
-                    lastRunStatus: 'failed',
-                }),
+            expect(inner.update).toHaveBeenCalledWith('a', {
+                nextHeartbeatAt: next,
+                lastRunStatus: 'failed',
+            });
+            expect(qb.set).toHaveBeenCalledWith(
+                expect.objectContaining({ status: AgentStatus.ACTIVE }),
             );
+            expect(qb.andWhere).toHaveBeenCalledWith('status IN (:...from)', {
+                from: [AgentStatus.RUNNING],
+            });
+        });
+
+        it('does not report a stop for an Agent that left running during the failed run', async () => {
+            inner.findOne.mockResolvedValueOnce({ id: 'a', errorCount: 3, pauseAfterFailures: 3 });
+            qb.execute.mockResolvedValueOnce({ affected: 0 });
+            const result = await repo.incrementErrorCount('a', null);
+            expect(result.paused).toBe(false);
+            expect(inner.update).toHaveBeenCalledWith('a', {
+                nextHeartbeatAt: null,
+                lastRunStatus: 'failed',
+            });
         });
     });
 
