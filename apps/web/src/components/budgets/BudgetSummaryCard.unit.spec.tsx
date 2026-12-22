@@ -4,6 +4,7 @@ import { render, screen } from '@testing-library/react';
 vi.mock('next-intl', () => ({
     useTranslations: () => (key: string, vars?: Record<string, unknown>) =>
         vars ? `${key}:${JSON.stringify(vars)}` : key,
+    useLocale: () => 'en',
 }));
 
 import { BudgetSummaryCard } from './BudgetSummaryCard';
@@ -28,10 +29,7 @@ function mkSummary(overrides: Partial<OwnerBudgetSummary> = {}): OwnerBudgetSumm
 describe('BudgetSummaryCard (Phase 7 PR V)', () => {
     it('renders the period header derived from periodStart', () => {
         const { container } = render(<BudgetSummaryCard summary={mkSummary()} />);
-        // The component renders the formatted month-year period label
-        // directly via formatPeriod() (toLocaleDateString month:long,
-        // year:numeric) — no i18n key wrapper. Under UTC, periodStart
-        // 2026-05-01 formats as "May 2026".
+        // Under UTC, periodStart 2026-05-01 formats as "May 2026".
         expect(container.textContent).toContain('May 2026');
     });
 

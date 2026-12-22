@@ -3,6 +3,7 @@
 import { History } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
+import { useDateTimeText } from '@/components/ui/show-datetime';
 import { ROUTES } from '@/lib/constants';
 import type { TaskActivityRow } from '@/lib/api/tasks';
 
@@ -28,6 +29,7 @@ export function TaskActivitySection({
     error?: string | null;
 }) {
     const t = useTranslations('dashboard.tasksPage.activity');
+    const dateTimeText = useDateTimeText();
 
     return (
         <section
@@ -76,7 +78,7 @@ export function TaskActivitySection({
                                 className="shrink-0 text-[10px] text-text-muted"
                                 dateTime={row.createdAt}
                             >
-                                {new Date(row.createdAt).toLocaleString()}
+                                {dateTimeText(row.createdAt)}
                             </time>
                         </li>
                     ))}

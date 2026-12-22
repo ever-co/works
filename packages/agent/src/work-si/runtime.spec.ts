@@ -38,9 +38,19 @@ const assignment = {
 const env = {
     WORK_SI_ENABLED: 'true',
     WORK_SI_EVIDENCE_PILOT: 'e'.repeat(40),
+    WORK_SI_EVIDENCE_PREVIOUS: 'r'.repeat(40),
     WORK_SI_GLOBAL_PILOT: 'g'.repeat(40),
     WORK_SI_SIGNING_KEY: 's'.repeat(40),
-    WORK_SI_PUBLIC_BINDINGS: JSON.stringify([assignment]),
+    WORK_SI_PUBLIC_BINDINGS: JSON.stringify([
+        assignment,
+        {
+            ...assignment,
+            userId: 'previous-owner',
+            origin: 'https://previous.example.com',
+            evidenceTokenEnv: 'WORK_SI_EVIDENCE_PREVIOUS',
+            globalTokenEnv: 'WORK_SI_GLOBAL_PREVIOUS',
+        },
+    ]),
     WORK_SI_TOKEN_PILOT: 't'.repeat(40),
 };
 const seed = [
@@ -103,6 +113,7 @@ describe('Hosted Work SI', () => {
             store,
             new HostedModelGateway(registry, post),
             async () => work,
+            async () => work,
         );
         const preview = candidate(runtime.binding(work).scope, seed);
         expect(preview.sources.map((s) => s.slug)).toEqual(['clock', 'second']);
@@ -152,6 +163,7 @@ describe('Hosted Work SI', () => {
             store,
             new HostedModelGateway(hybrid, post),
             async () => work,
+            async () => work,
         );
         expect((await client.status(work)).release).toBeUndefined();
         await expect(runtime.visitor(origin, { ...query, retrieval: 'hybrid' })).rejects.toThrow();
@@ -197,6 +209,7 @@ describe('Hosted Work SI', () => {
             discoverable,
             store,
             new HostedModelGateway(discoverable, post),
+            async () => work,
             async () => work,
         );
         await expect(client.manifest(origin)).rejects.toThrow();
@@ -259,6 +272,7 @@ describe('Hosted Work SI', () => {
             limited,
             store,
             new HostedModelGateway(limited, post),
+            async () => work,
             async () => work,
         );
         const binding = client.binding(work);
@@ -343,6 +357,9 @@ describe('Hosted Work SI', () => {
             runtime.publicEvidence('Bearer ' + env.WORK_SI_TOKEN_PILOT, request),
         ).rejects.toThrow();
         await expect(
+            runtime.publicEvidence('Bearer ' + env.WORK_SI_EVIDENCE_PREVIOUS, request),
+        ).rejects.toMatchObject({ status: 404 });
+        await expect(
             runtime.publicEvidence(auth, { ...request, release: 'stale' }),
         ).rejects.toThrow();
         const proof = await runtime.publicEvidence(auth, request);
@@ -364,7 +381,7 @@ describe('Hosted Work SI', () => {
         await expect(
             runtime.consult(runtime.binding(work), { question: 'Clock' }),
         ).rejects.toThrow();
-        await runtime.revoke(work, { revision: 1 });
+        await runtime.revoke(work, 'manager', { revision: 1 });
         await expect(runtime.publicEvidence(auth, request)).rejects.toThrow();
     });
 
@@ -373,6 +390,7 @@ describe('Hosted Work SI', () => {
         const excerpt = 'Timer helps people record working hours. It works offline.';
         post.mockResolvedValueOnce(
             Response.json({
+                model: WORK_SI_MODEL,
                 choices: [
                     {
                         message: {
@@ -398,7 +416,7 @@ describe('Hosted Work SI', () => {
         expect(JSON.stringify(payload.messages)).not.toMatch(
             /internal|private|Another application|org1|draft/,
         );
-        expect((await runtime.status(work)).release.sourceCount).toBe(1);
+        expect((await runtime.status(work)).release).toMatchObject({ sourceCount: 1 });
         await expect(runtime.draft(runtime.binding(work), input, [draft.item])).rejects.toThrow(
             'already',
         );
@@ -457,6 +475,25 @@ describe('Hosted Work SI', () => {
         expect((await runtime.status(work)).revision).toBe(0);
     });
 
+    it.each([
+        ['missing model', { choices: ai().choices }],
+        ['null model', { ...ai(), model: null }],
+        ['empty model', { ...ai(), model: '' }],
+        ['wrong model', { ...ai(), model: 'other' }],
+        ['invalid model type', { ...ai(), model: false }],
+        ['missing choices', { model: WORK_SI_MODEL }],
+        ['indexed object', { ...ai(), choices: { 0: ai().choices[0] } }],
+        ['multiple choices', { ...ai(), choices: [...ai().choices, ...ai().choices] }],
+        ['missing message', { ...ai(), choices: [{}] }],
+        ['invalid content', { ...ai(), choices: [{ message: { content: 42 } }] }],
+    ])('refuses a completion with %s without a second dispatch', async (_label, response) => {
+        await activate();
+        post.mockClear();
+        post.mockResolvedValueOnce(Response.json(response));
+        await expect(runtime.visitor(origin, query)).rejects.toThrow('unavailable');
+        expect(post).toHaveBeenCalledTimes(1);
+    });
+
     it('enforces compare-and-swap and never serves a modified release', async () => {
         const results = await Promise.allSettled([activate(), activate()]);
         expect(results.filter((x) => x.status === 'fulfilled')).toHaveLength(1);
@@ -469,16 +506,93 @@ describe('Hosted Work SI', () => {
         await expect(runtime.visitor(origin, query)).rejects.toThrow('integrity');
     });
 
+    it.each(['answer', 'catalog', 'evidence'])(
+        'withholds %s when public access changes during the final signed read',
+        async (operation) => {
+            const active = await activate();
+            if (active.status !== 'ready') throw new Error('Missing release');
+            const load = () => {
+                if (operation === 'answer') return runtime.visitor(origin, query);
+                if (operation === 'catalog') return runtime.catalogItem(work, 'clock');
+                return runtime.publicEvidence('Bearer ' + env.WORK_SI_EVIDENCE_PILOT, {
+                    release: active.id,
+                    question: query.question,
+                });
+            };
+            await expect(load()).resolves.toBeDefined();
+            const read = store.read.bind(store);
+            post.mockClear();
+            const reads = jest.spyOn(store, 'read').mockImplementation(async (binding, key) => {
+                const signed = await read(binding, key);
+                if (
+                    operation === 'answer' ? !post.mock.calls.length : reads.mock.calls.length === 1
+                )
+                    return signed;
+                if (operation === 'answer') work.userId = 'new-owner';
+                if (operation === 'catalog') work.configCache.aiChat.enabled = false;
+                if (operation === 'evidence') Object.assign(work, { pausedAt: new Date() });
+                return signed;
+            });
+            await expect(load()).rejects.toMatchObject({ status: 404 });
+            if (operation === 'answer') expect(post).toHaveBeenCalledTimes(1);
+        },
+    );
+
+    it.each(['visitor', 'consultation', 'draft'])(
+        'does not dispatch a %s after a transfer during admission',
+        async (operation) => {
+            await activate();
+            const binding = runtime.binding(work);
+            const reserve = store.reserve.bind(store);
+            const admission = jest
+                .spyOn(store, 'reserve')
+                .mockImplementationOnce(async (site, revision) => {
+                    await reserve(site, revision);
+                    work.userId = 'new-owner';
+                });
+            post.mockClear();
+            const load = () => {
+                if (operation === 'visitor') return runtime.visitor(origin, query);
+                if (operation === 'consultation')
+                    return runtime.consult(binding, { question: query.question });
+                return runtime.draft(
+                    binding,
+                    {
+                        url: 'https://timer.example.com',
+                        excerpt: 'Timer helps people record working hours.',
+                    },
+                    seed,
+                );
+            };
+            await expect(load()).rejects.toMatchObject({ status: 404 });
+            expect(admission).toHaveBeenCalledTimes(1);
+            expect(post).not.toHaveBeenCalled();
+        },
+    );
+
+    it('does not send a retired release when withdrawal overlaps admission', async () => {
+        await activate();
+        const reserve = store.reserve.bind(store);
+        jest.spyOn(store, 'reserve').mockImplementationOnce(async (binding, revision) => {
+            await reserve(binding, revision);
+            await store.publish(binding, registry.signingKey!, revision);
+        });
+        post.mockClear();
+        await expect(runtime.visitor(origin, query)).rejects.toMatchObject({ status: 404 });
+        expect(post).not.toHaveBeenCalled();
+    });
+
     it('fails closed on fabricated item references and suppresses late replies after revocation', async () => {
         await activate();
         post.mockResolvedValueOnce(
             Response.json({
+                model: WORK_SI_MODEL,
                 choices: [{ message: { content: '{"answer":"ok","sources":["secret"]}' } }],
             }),
         );
         await expect(runtime.visitor(origin, query)).rejects.toThrow('evidence');
         post.mockImplementationOnce(async () => {
-            await runtime.revoke(work, { revision: 1 });
+            await runtime.revoke(work, 'manager', { revision: 1 });
             return Response.json(ai());
         });
         await expect(runtime.visitor(origin, query)).rejects.toThrow('unavailable');

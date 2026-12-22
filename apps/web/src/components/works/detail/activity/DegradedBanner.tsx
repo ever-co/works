@@ -1,7 +1,7 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { formatDistanceToNow } from 'date-fns';
+import { useRelativeTimeText } from '@/components/ui/show-datetime';
 import { cn } from '@/lib/utils/cn';
 import type { FeedDegradedReason } from '@/lib/api/works/activity-feed.types';
 
@@ -11,11 +11,12 @@ interface DegradedBannerProps {
 
 export function DegradedBanner({ degraded }: DegradedBannerProps) {
     const t = useTranslations('dashboard.workDetail.activity.degraded');
+    const relativeTimeText = useRelativeTimeText();
 
     const actionLabel = t(`action.${degraded.reason}`);
     const lastSuccessLabel = degraded.lastSuccessAt
         ? t('lastSuccess', {
-              time: formatDistanceToNow(new Date(degraded.lastSuccessAt), { addSuffix: true }),
+              time: relativeTimeText(degraded.lastSuccessAt),
           })
         : t('lastSuccessNever');
 

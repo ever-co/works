@@ -23,6 +23,7 @@ import {
     saveRepoConnectionEnvFiles,
     updateRepoConnection,
 } from '@/app/actions/repo-connections';
+import { SHORT_DATE, useDateTimeText } from '@/components/ui/show-datetime';
 
 interface RepositoriesSettingsProps {
     repos: RepoConnectionDto[];
@@ -91,6 +92,7 @@ export function RepositoriesSettings({
     installations,
 }: RepositoriesSettingsProps) {
     const t = useTranslations('dashboard.settings.repositories');
+    const dateTimeText = useDateTimeText();
     const [repos, setRepos] = useState(initialRepos);
     const [editing, setEditing] = useState<'new' | RepoConnectionDto | null>(null);
     const [tab, setTab] = useState<FormTab>('general');
@@ -321,9 +323,7 @@ export function RepositoriesSettings({
                                         </span>
                                     </td>
                                     <td className="px-4 py-3 text-text-muted dark:text-text-muted-dark">
-                                        {repo.updatedAt
-                                            ? new Date(repo.updatedAt).toLocaleDateString()
-                                            : '—'}
+                                        {dateTimeText(repo.updatedAt, SHORT_DATE)}
                                     </td>
                                     <td className="px-4 py-3">
                                         {!repo.readonly && (

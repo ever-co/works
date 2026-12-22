@@ -5,6 +5,7 @@ import { Loader2, RefreshCw, Trash2, Zap } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { deleteComposioTrigger, listComposioTriggers } from '@/app/actions/plugins';
 import type { ComposioTrigger } from '@/lib/api/plugins-capabilities/composio-triggers';
+import { useDateTimeText } from '@/components/ui/show-datetime';
 
 /**
  * Settings-page panel that lists the caller's Composio trigger subscriptions
@@ -18,6 +19,7 @@ import type { ComposioTrigger } from '@/lib/api/plugins-capabilities/composio-tr
  */
 export function ComposioTriggersPanel() {
     const [items, setItems] = useState<ComposioTrigger[]>([]);
+    const dateTimeText = useDateTimeText();
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
     const [deletingId, setDeletingId] = useState<string | null>(null);
@@ -116,7 +118,7 @@ export function ComposioTriggersPanel() {
                                     Deliveries: {trigger.deliveriesReceived} received,{' '}
                                     {trigger.deliveriesRejected} rejected
                                     {trigger.lastFiredAt
-                                        ? ` · last fired ${new Date(trigger.lastFiredAt).toLocaleString()}`
+                                        ? ` · last fired ${dateTimeText(trigger.lastFiredAt)}`
                                         : ''}
                                 </p>
                             </div>

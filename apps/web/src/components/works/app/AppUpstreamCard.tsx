@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { browserApiFetch } from '@/lib/api/browser-api';
 import { ROUTES } from '@/lib/constants';
 import {
@@ -15,7 +15,7 @@ import type {
     AppUpstreamSyncView,
 } from '@ever-works/contracts';
 import { AppUpstreamWarnings } from './AppUpstreamWarnings';
-import { formatUpstreamAge, UpstreamDivergenceBadge } from './UpstreamDivergenceBadge';
+import { UpstreamDivergenceBadge, useUpstreamAgeText } from './UpstreamDivergenceBadge';
 import { showUpstreamCardOnOverview } from '@/lib/works/app-upstream-visibility';
 import { safeHttpsUrl } from '@/lib/utils/safe-link';
 
@@ -209,13 +209,13 @@ export function upstreamResultLine(sync: AppUpstreamSyncView | null): UpstreamRe
  * schedule is computed (`plan.md:756-762`), and because a relative time for a
  * future instant would drift under the reader's eyes.
  */
-export function formatNextSync(when: string): string {
+export function formatNextSync(when: string, locale: string): string {
     const at = new Date(when);
     if (Number.isNaN(at.getTime())) {
         return when;
     }
 
-    const parts = new Intl.DateTimeFormat('en-GB', {
+    const parts = new Intl.DateTimeFormat(locale, {
         weekday: 'short',
         hour: '2-digit',
         minute: '2-digit',
@@ -224,11 +224,6 @@ export function formatNextSync(when: string): string {
     }).format(at);
 
     return `${parts} UTC`;
-}
-
-/** `{ago}` for `Last synced {ago}` — the same sentence shape as the badge's. */
-export function formatLastSynced(when: string, now: number): string {
-    return formatUpstreamAge(when, now);
 }
 
 /**
@@ -260,6 +255,8 @@ export interface AppUpstreamCardProps {
 
 export function AppUpstreamCard({ workId, variant, initialState }: AppUpstreamCardProps) {
     const t = useTranslations('dashboard.workDetail.appUpstream');
+    const upstreamAgeText = useUpstreamAgeText();
+    const locale = useLocale();
     const [state, setState] = useState(initialState);
     const [pending, setPending] = useState(false);
     const [retrying, setRetrying] = useState(false);
@@ -475,12 +472,14 @@ export function AppUpstreamCard({ workId, variant, initialState }: AppUpstreamCa
                         <p>
                             {sync.lastFinishedAt
                                 ? t('lastSynced', {
-                                      ago: formatLastSynced(sync.lastFinishedAt, now),
+                                      ago: upstreamAgeText(sync.lastFinishedAt, now),
                                   })
                                 : t('notSyncedYet')}
                             {sync.nextRunAt && (
                                 <span className="ml-2">
-                                    {t('nextSync', { when: formatNextSync(sync.nextRunAt) })}
+                                    {t('nextSync', {
+                                        when: formatNextSync(sync.nextRunAt, locale),
+                                    })}
                                 </span>
                             )}
                         </p>
@@ -629,7 +628,7 @@ export function AppUpstreamCard({ workId, variant, initialState }: AppUpstreamCa
                         className="text-xs text-text-muted dark:text-text-muted-dark"
                     >
                         {t('workflowHold.released', {
-                            ago: formatLastSynced(workflowRelease.releasedAt, now),
+                            ago: upstreamAgeText(workflowRelease.releasedAt, now),
                         })}
                     </p>
                 )}
@@ -645,7 +644,7 @@ export function AppUpstreamCard({ workId, variant, initialState }: AppUpstreamCa
                               ? t('alreadyRunning')
                               : failure.code === 'sync_limit_reached'
                                 ? t('syncLimitReached', {
-                                      time: retryAt ? formatNextSync(retryAt) : 'later',
+                                      time: retryAt ? formatNextSync(retryAt, locale) : 'later',
                                   })
                                 : failure.code === 'edit_access_required'
                                   ? t('editAccessRequired')

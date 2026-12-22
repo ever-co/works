@@ -7,6 +7,7 @@ vi.mock('next-intl', () => ({
         if (!vars) return key;
         return `${key} ${Object.values(vars).join(' ')}`;
     },
+    useLocale: () => 'en',
 }));
 
 vi.mock('next/navigation', () => ({
