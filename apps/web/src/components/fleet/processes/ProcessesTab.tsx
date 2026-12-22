@@ -180,9 +180,11 @@ export default function ProcessesTab({ node }: FleetComputerTabProps) {
                                 {parts.memory ? (
                                     <span>
                                         ·{' '}
-                                        {parts.shared
-                                            ? t('gpu.shared', { memory: parts.memory })
-                                            : parts.memory}
+                                        {parts.shared ? (
+                                            t('gpu.shared', { memory: parts.memory })
+                                        ) : (
+                                            <bdi dir="ltr">{parts.memory}</bdi>
+                                        )}
                                     </span>
                                 ) : null}
                                 <span>
