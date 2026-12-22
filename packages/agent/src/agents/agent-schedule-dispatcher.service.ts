@@ -414,10 +414,11 @@ export class AgentScheduleDispatcherService {
                 // Review-fix C11: release the CAS claim so the Agent
                 // returns to ACTIVE immediately. Without this the row
                 // stays in RUNNING with no worker until the next
-                // stuck-recovery sweep.
+                // stuck-recovery sweep. The heartbeat never ran, so the
+                // failures counted before it are kept.
                 if (originalNext && !enqueueSucceeded) {
                     try {
-                        await this.agentRepository.releaseAfterRun(
+                        await this.agentRepository.releaseAfterUncountedRun(
                             agent.id,
                             originalNext,
                             'dispatch-failed',

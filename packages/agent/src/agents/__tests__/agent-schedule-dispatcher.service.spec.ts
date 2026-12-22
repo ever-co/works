@@ -90,7 +90,7 @@ describe('AgentScheduleDispatcherService', () => {
             // Review-fix C11: dispatcher releases the CAS claim on
             // enqueue failure so the Agent doesn't stay stuck in RUNNING
             // until the 30-min recovery sweep.
-            releaseAfterRun: jest.fn().mockResolvedValue(undefined),
+            releaseAfterUncountedRun: jest.fn().mockResolvedValue(undefined),
         };
         runRepo = {
             createQueued: jest.fn().mockResolvedValue({ id: 'run-1' }),
@@ -232,10 +232,10 @@ describe('AgentScheduleDispatcherService', () => {
         // The CAS claim must still be released even if reconciliation threw —
         // otherwise the Agent stays stuck in RUNNING until the 30-min sweep.
         expect(summary.failed).toBe(1);
-        expect(agentRepo.releaseAfterRun).toHaveBeenCalled();
+        expect(agentRepo.releaseAfterUncountedRun).toHaveBeenCalled();
     });
 
-    it('Review-fix C11: releases the CAS claim when enqueue fails after a successful claim', async () => {
+    it('Review-fix C11: releases the CAS claim, keeping earlier failures, when enqueue fails after a successful claim', async () => {
         const agent = makeAgent();
         const originalNext = agent.nextHeartbeatAt;
         agentRepo.findDueForHeartbeat.mockResolvedValueOnce([agent]);
@@ -244,21 +244,21 @@ describe('AgentScheduleDispatcherService', () => {
 
         await svc.dispatchDue(trigger);
 
-        expect(agentRepo.releaseAfterRun).toHaveBeenCalledWith(
+        expect(agentRepo.releaseAfterUncountedRun).toHaveBeenCalledWith(
             agent.id,
             originalNext,
             'dispatch-failed',
         );
     });
 
-    it('Review-fix C11: does NOT call releaseAfterRun when tryClaimForRun returned null (we never claimed)', async () => {
+    it('Review-fix C11: does NOT call releaseAfterUncountedRun when tryClaimForRun returned null (we never claimed)', async () => {
         const agent = makeAgent();
         agentRepo.findDueForHeartbeat.mockResolvedValueOnce([agent]);
         agentRepo.tryClaimForRun.mockResolvedValueOnce(null);
 
         await svc.dispatchDue(trigger);
 
-        expect(agentRepo.releaseAfterRun).not.toHaveBeenCalled();
+        expect(agentRepo.releaseAfterUncountedRun).not.toHaveBeenCalled();
     });
 
     it('recovers stuck-running Agents by resetting status + computing fresh nextHeartbeatAt', async () => {
@@ -323,7 +323,7 @@ describe('AgentScheduleDispatcherService', () => {
             expect(nextSlot.getTime()).toBeLessThanOrEqual(before + 5 * 60_000);
             // The last run stays the last heartbeat that ran: no release,
             // no error count, no stuck recovery.
-            expect(agentRepo.releaseAfterRun).not.toHaveBeenCalled();
+            expect(agentRepo.releaseAfterUncountedRun).not.toHaveBeenCalled();
             expect(agentRepo.updateById).not.toHaveBeenCalled();
         });
 
@@ -593,7 +593,7 @@ describe('AgentScheduleDispatcherService.dispatchDue: which trigger enqueues', (
             tryClaimForRun: jest.fn().mockResolvedValue(agent.nextHeartbeatAt),
             findStuckRunning: jest.fn().mockResolvedValue([]),
             updateById: jest.fn().mockResolvedValue(undefined),
-            releaseAfterRun: jest.fn().mockResolvedValue(undefined),
+            releaseAfterUncountedRun: jest.fn().mockResolvedValue(undefined),
         };
         runRepo = {
             createQueued: jest.fn().mockResolvedValue({ id: 'run-1' }),
@@ -616,7 +616,7 @@ describe('AgentScheduleDispatcherService.dispatchDue: which trigger enqueues', (
             expect.objectContaining({ agentId: 'a1', userId: 'u1', runId: 'run-1' }),
         );
         expect(runRepo.markDispatchFailed).not.toHaveBeenCalled();
-        expect(agentRepo.releaseAfterRun).not.toHaveBeenCalled();
+        expect(agentRepo.releaseAfterUncountedRun).not.toHaveBeenCalled();
     });
 
     it('enqueues through the bound trigger when no trigger is passed', async () => {
@@ -647,7 +647,7 @@ describe('AgentScheduleDispatcherService.dispatchDue: which trigger enqueues', (
         expect(agentRepo.tryClaimForRun).not.toHaveBeenCalled();
         expect(runRepo.createQueued).not.toHaveBeenCalled();
         expect(runRepo.markDispatchFailed).not.toHaveBeenCalled();
-        expect(agentRepo.releaseAfterRun).not.toHaveBeenCalled();
+        expect(agentRepo.releaseAfterUncountedRun).not.toHaveBeenCalled();
     });
 
     it('still recovers stuck Agents when nothing can enqueue', async () => {
