@@ -156,7 +156,10 @@ function ActivePanel({ task }: { task: Task }) {
                 {task.recurrenceMaxOccurrences != null && (
                     <RecurrenceRow label={t('max')}>
                         <span className="text-xs text-text-secondary dark:text-text-secondary-dark">
-                            {task.recurrenceOccurredCount ?? 0} / {task.recurrenceMaxOccurrences}
+                            <bdi dir="ltr">
+                                {task.recurrenceOccurredCount ?? 0} /{' '}
+                                {task.recurrenceMaxOccurrences}
+                            </bdi>
                         </span>
                     </RecurrenceRow>
                 )}

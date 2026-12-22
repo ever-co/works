@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest';
+import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { join, relative, resolve } from 'node:path';
 import type { AbstractIntlMessages } from 'next-intl';
 import { RTL_LOCALES } from '../constants';
 import { readLocaleBundle } from './locale-messages';
@@ -34,6 +36,52 @@ function messagesWithBackwardPairs(node: AbstractIntlMessages, prefix = ''): str
     });
 }
 
+/*
+ * The same holds for two values a component writes with a spaced slash
+ * (`{currentPage} / {totalPages}`): on an Arabic or Hebrew page they swap
+ * unless a `<bdi dir="ltr">` isolates them.
+ */
+// Vitest's root is `apps/web` (see vitest.config.ts).
+const SOURCE_DIR = resolve(process.cwd(), 'src');
+const MARKUP_PAIR = /\{[^{}\n]+\}[ \t]+\/[ \t]+\{[^{}\n]+\}/g;
+const LEFT_TO_RIGHT_OPEN = '<bdi dir="ltr">';
+const LEFT_TO_RIGHT_CLOSE = '</bdi>';
+
+function componentFiles(dir: string): string[] {
+    return readdirSync(dir).flatMap((name) => {
+        const path = join(dir, name);
+        if (statSync(path).isDirectory()) {
+            return componentFiles(path);
+        }
+        const isComponent = path.endsWith('.tsx') && !path.includes('.spec.');
+        if (!isComponent) {
+            return [];
+        }
+        return [path];
+    });
+}
+
+function isInsideLeftToRight(source: string, index: number): boolean {
+    const opened = source.lastIndexOf(LEFT_TO_RIGHT_OPEN, index);
+    if (opened === -1) {
+        return false;
+    }
+    return source.lastIndexOf(LEFT_TO_RIGHT_CLOSE, index) < opened;
+}
+
+function isInComment(source: string, index: number): boolean {
+    const lineStart = source.lastIndexOf('\n', index) + 1;
+    const before = source.slice(lineStart, index).trimStart();
+    return before.startsWith('*') || before.startsWith('//');
+}
+
+function pairsOutsideIsolate(source: string): string[] {
+    return [...source.matchAll(MARKUP_PAIR)]
+        .filter((match) => !isInComment(source, match.index))
+        .filter((match) => !isInsideLeftToRight(source, match.index))
+        .map((match) => match[0]);
+}
+
 describe('number pairs in right-to-left locales', () => {
     it('reads a spaced slash and any dash between two values as backwards', () => {
         expect(pairsReadBackwards('{count} / {max}')).toEqual(['{count} / {max}']);
@@ -52,5 +100,22 @@ describe('number pairs in right-to-left locales', () => {
 
     it.each([...RTL_LOCALES])('%s keeps every pair of values in reading order', (locale) => {
         expect(messagesWithBackwardPairs(readLocaleBundle(locale))).toEqual([]);
+    });
+
+    it('finds a markup pair only outside a left-to-right isolate', () => {
+        expect(pairsOutsideIsolate('<span>{done} / {total}</span>')).toEqual(['{done} / {total}']);
+        expect(pairsOutsideIsolate('<bdi dir="ltr">{done} / {total}</bdi>')).toEqual([]);
+        expect(pairsOutsideIsolate('<span>{owner}/{repo}</span>')).toEqual([]);
+        expect(pairsOutsideIsolate(' * `{count} / {max}` in a comment')).toEqual([]);
+    });
+
+    it('isolates every pair of values a component writes with a spaced slash', () => {
+        const pairs = componentFiles(SOURCE_DIR).flatMap((file) => {
+            const where = relative(SOURCE_DIR, file);
+            return pairsOutsideIsolate(readFileSync(file, 'utf8')).map(
+                (pair) => `${where}: ${pair}`,
+            );
+        });
+        expect(pairs).toEqual([]);
     });
 });
