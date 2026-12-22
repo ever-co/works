@@ -2176,6 +2176,28 @@
                 "removeTitle": "Bağı kaldır",
                 "remove": "Kaldır",
                 "targetAgent": "Ajan"
+            },
+            "instructions": {
+                "conflict": "Aynı anda başka bir düzenleme yapıldı. En son sürümü yüklemek için sayfayı yenileyin, ardından değişikliğinizi tekrar uygulayın.",
+                "saveFailed": "Kaydedilemedi. Metinde parola veya anahtar bulunmadığını, boyutun 64 KB sınırını aşmadığını ve ağ bağlantınızı kontrol edip tekrar deneyin."
+            },
+            "createAgent": {
+                "titlePlaceholder": "Unvan (isteğe bağlı)",
+                "comingSoon": "{description} (yakında)",
+                "scopeWithParent": "Kapsam: <strong>{scope}</strong> · <strong>{parent}</strong>",
+                "managerFailed": "Ajan oluşturuldu ancak yöneticisi ayarlanamadı",
+                "teamFailed": "Ajan oluşturuldu ancak ekibe eklenemedi",
+                "failed": "Ajan oluşturulamadı",
+                "scopeOnly": "Kapsam: <strong>{scope}</strong>"
+            },
+            "scorecardEditor": {
+                "removeMetric": "Kaldır: {label}",
+                "removeUnnamedMetric": "Metriği kaldır"
+            },
+            "templatesPage": {
+                "title": "Ajan şablonları",
+                "back": "Ajanlar",
+                "description": "Tek tıkla oluşturabileceğiniz hazır ajanlar. Yeni ajan oluşturma akışını içeriği önceden doldurulmuş olarak açmak için “Şablonu kullan” düğmesine tıklayın."
             }
         },
         "runsPage": {

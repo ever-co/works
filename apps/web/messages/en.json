@@ -2565,6 +2565,28 @@
                 "removeTitle": "Remove binding",
                 "remove": "Remove",
                 "targetAgent": "Agent"
+            },
+            "instructions": {
+                "conflict": "Another edit happened in parallel. Refresh to load the latest version, then re-apply your change.",
+                "saveFailed": "Save failed. Check your secret-scan, size cap (64 KB), or network and try again."
+            },
+            "createAgent": {
+                "titlePlaceholder": "Title (optional)",
+                "comingSoon": "{description} (coming soon)",
+                "scopeWithParent": "<strong>{scope}</strong> scope: <strong>{parent}</strong>",
+                "managerFailed": "Agent created, but setting its manager failed",
+                "teamFailed": "Agent created, but adding it to the Team failed",
+                "failed": "Failed to create Agent",
+                "scopeOnly": "<strong>{scope}</strong> scope"
+            },
+            "scorecardEditor": {
+                "removeMetric": "Remove {label}",
+                "removeUnnamedMetric": "Remove metric"
+            },
+            "templatesPage": {
+                "title": "Agent templates",
+                "back": "Agents",
+                "description": "Pre-built Agent shapes you can spin up in a click. Click “Use template” to open the New flow with the body pre-filled."
             }
         },
         "runsPage": {

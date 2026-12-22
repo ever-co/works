@@ -2176,6 +2176,28 @@
                 "removeTitle": "นำการผูกออก",
                 "remove": "นำออก",
                 "targetAgent": "เอเจนต์"
+            },
+            "instructions": {
+                "conflict": "มีการแก้ไขอื่นเกิดขึ้นพร้อมกัน รีเฟรชเพื่อโหลดเวอร์ชันล่าสุด แล้วทำการแก้ไขของคุณอีกครั้ง",
+                "saveFailed": "บันทึกไม่สำเร็จ ตรวจสอบการสแกนข้อมูลลับ ขีดจำกัดขนาด (64 KB) หรือเครือข่าย แล้วลองอีกครั้ง"
+            },
+            "createAgent": {
+                "titlePlaceholder": "ตำแหน่ง (ไม่บังคับ)",
+                "comingSoon": "{description} (เร็วๆ นี้)",
+                "scopeWithParent": "ขอบเขต <strong>{scope}</strong>: <strong>{parent}</strong>",
+                "managerFailed": "สร้างเอเจนต์แล้ว แต่กำหนดผู้จัดการไม่สำเร็จ",
+                "teamFailed": "สร้างเอเจนต์แล้ว แต่เพิ่มเข้าทีมไม่สำเร็จ",
+                "failed": "สร้างเอเจนต์ไม่สำเร็จ",
+                "scopeOnly": "ขอบเขต: <strong>{scope}</strong>"
+            },
+            "scorecardEditor": {
+                "removeMetric": "ลบ {label}",
+                "removeUnnamedMetric": "ลบตัวชี้วัด"
+            },
+            "templatesPage": {
+                "title": "เทมเพลตเอเจนต์",
+                "back": "เอเจนต์",
+                "description": "เอเจนต์สำเร็จรูปที่คุณสร้างได้ในคลิกเดียว คลิก “ใช้เทมเพลต” เพื่อเปิดขั้นตอนสร้างใหม่ที่กรอกเนื้อหาไว้ให้แล้ว"
             }
         },
         "runsPage": {

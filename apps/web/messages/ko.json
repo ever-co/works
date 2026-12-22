@@ -2176,6 +2176,28 @@
                 "removeTitle": "연결 제거",
                 "remove": "제거",
                 "targetAgent": "에이전트"
+            },
+            "instructions": {
+                "conflict": "동시에 다른 편집이 이루어졌습니다. 새로 고쳐 최신 버전을 불러온 다음 변경 사항을 다시 적용하세요.",
+                "saveFailed": "저장하지 못했습니다. 비밀 정보 검사, 크기 한도(64KB), 네트워크를 확인하고 다시 시도하세요."
+            },
+            "createAgent": {
+                "titlePlaceholder": "직함(선택 사항)",
+                "comingSoon": "{description}(출시 예정)",
+                "scopeWithParent": "<strong>{scope}</strong> 범위: <strong>{parent}</strong>",
+                "managerFailed": "에이전트를 만들었지만 관리자를 설정하지 못했습니다",
+                "teamFailed": "에이전트를 만들었지만 팀에 추가하지 못했습니다",
+                "failed": "에이전트를 만들지 못했습니다",
+                "scopeOnly": "<strong>{scope}</strong> 범위"
+            },
+            "scorecardEditor": {
+                "removeMetric": "{label} 제거",
+                "removeUnnamedMetric": "지표 제거"
+            },
+            "templatesPage": {
+                "title": "에이전트 템플릿",
+                "back": "에이전트",
+                "description": "클릭 한 번으로 바로 만들 수 있도록 미리 준비된 에이전트 구성입니다. “템플릿 사용”을 클릭하면 내용이 미리 채워진 상태로 새로 만들기 화면이 열립니다."
             }
         },
         "runsPage": {

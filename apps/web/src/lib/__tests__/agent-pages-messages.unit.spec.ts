@@ -17,6 +17,10 @@ describeAreaStrings({
         'activity',
         'agentInbox',
         'skillBindings',
+        'instructions',
+        'createAgent',
+        'scorecardEditor',
+        'templatesPage',
     ],
     sameInEveryLocale: ['agentInbox.recipientsExample'],
     sameAsEnglishIn: {
@@ -40,6 +44,7 @@ describeAreaStrings({
         'settings.form.name': ['de'],
         'settings.form.runtime': ['id', 'nl'],
         'skillBindings.targetAgent': ['de', 'fr', 'nl', 'pl'],
+        'templatesPage.back': ['fr'],
     },
     numericValues: { count: 3, total: 40 },
     requirePluralForms: true,

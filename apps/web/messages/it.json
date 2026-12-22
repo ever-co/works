@@ -2176,6 +2176,28 @@
                 "removeTitle": "Rimuovi associazione",
                 "remove": "Rimuovi",
                 "targetAgent": "Agente"
+            },
+            "instructions": {
+                "conflict": "Nel frattempo è stata fatta un'altra modifica. Aggiorna la pagina per caricare la versione più recente, poi applica di nuovo la tua modifica.",
+                "saveFailed": "Salvataggio non riuscito. Verifica che il testo non contenga segreti (password, chiavi) e non superi i 64 KB, controlla la connessione di rete e riprova."
+            },
+            "createAgent": {
+                "titlePlaceholder": "Ruolo (facoltativo)",
+                "comingSoon": "{description} (prossimamente)",
+                "scopeWithParent": "Ambito <strong>{scope}</strong>: <strong>{parent}</strong>",
+                "managerFailed": "L'agente è stato creato, ma non è stato possibile impostare il suo manager",
+                "teamFailed": "L'agente è stato creato, ma non è stato possibile aggiungerlo al team",
+                "failed": "Impossibile creare l'agente",
+                "scopeOnly": "Ambito: <strong>{scope}</strong>"
+            },
+            "scorecardEditor": {
+                "removeMetric": "Rimuovi {label}",
+                "removeUnnamedMetric": "Rimuovi metrica"
+            },
+            "templatesPage": {
+                "title": "Modelli di agenti",
+                "back": "Agenti",
+                "description": "Agenti già pronti da creare con un clic. Fai clic su «Usa modello» per aprire la creazione di un nuovo agente con il contenuto già compilato."
             }
         },
         "runsPage": {

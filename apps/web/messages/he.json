@@ -2207,6 +2207,28 @@
                 "removeTitle": "הסר שיוך",
                 "remove": "הסר",
                 "targetAgent": "סוכן"
+            },
+            "instructions": {
+                "conflict": "בוצעה עריכה אחרת במקביל. רענן כדי לטעון את הגרסה העדכנית, ואז החל שוב את השינוי שלך.",
+                "saveFailed": "השמירה נכשלה. ודא שאין בטקסט סיסמאות או מפתחות, שהגודל אינו חורג מ-64 KB ושהחיבור לרשת תקין, ונסה שוב."
+            },
+            "createAgent": {
+                "titlePlaceholder": "תפקיד (אופציונלי)",
+                "comingSoon": "{description} (בקרוב)",
+                "scopeWithParent": "היקף: <strong>{scope}</strong> · <strong>{parent}</strong>",
+                "managerFailed": "הסוכן נוצר, אבל הגדרת המנהל שלו נכשלה",
+                "teamFailed": "הסוכן נוצר, אבל הוספתו לצוות נכשלה",
+                "failed": "יצירת הסוכן נכשלה",
+                "scopeOnly": "היקף: <strong>{scope}</strong>"
+            },
+            "scorecardEditor": {
+                "removeMetric": "הסר את {label}",
+                "removeUnnamedMetric": "הסר מדד"
+            },
+            "templatesPage": {
+                "title": "תבניות סוכנים",
+                "back": "סוכנים",
+                "description": "סוכנים מוכנים מראש שאפשר להקים בלחיצה אחת. לחץ על \"השתמש בתבנית\" כדי לפתוח את תהליך יצירת הסוכן כשהתוכן כבר מולא."
             }
         },
         "runsPage": {

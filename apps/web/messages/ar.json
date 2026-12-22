@@ -2207,6 +2207,28 @@
                 "removeTitle": "إزالة الارتباط",
                 "remove": "إزالة",
                 "targetAgent": "الوكيل"
+            },
+            "instructions": {
+                "conflict": "أُجري تعديل آخر في الوقت نفسه. حدّث الصفحة لتحميل أحدث إصدار، ثم أعد تطبيق تغييرك.",
+                "saveFailed": "فشل الحفظ. تأكد من خلو النص من كلمات المرور والمفاتيح، ومن أن حجمه لا يتجاوز 64 كيلوبايت، ومن اتصالك بالشبكة، ثم حاول مرة أخرى."
+            },
+            "createAgent": {
+                "titlePlaceholder": "المسمى الوظيفي (اختياري)",
+                "comingSoon": "{description} (قريبًا)",
+                "scopeWithParent": "النطاق: <strong>{scope}</strong> · <strong>{parent}</strong>",
+                "managerFailed": "تم إنشاء الوكيل، لكن تعذر تعيين مديره",
+                "teamFailed": "تم إنشاء الوكيل، لكن تعذرت إضافته إلى الفريق",
+                "failed": "تعذر إنشاء الوكيل",
+                "scopeOnly": "النطاق: <strong>{scope}</strong>"
+            },
+            "scorecardEditor": {
+                "removeMetric": "إزالة {label}",
+                "removeUnnamedMetric": "إزالة المقياس"
+            },
+            "templatesPage": {
+                "title": "قوالب الوكلاء",
+                "back": "الوكلاء",
+                "description": "وكلاء جاهزون يمكنك إنشاؤهم بنقرة واحدة. انقر على «استخدم القالب» لفتح خطوات إنشاء وكيل جديد بمحتوى معبّأ مسبقًا."
             }
         },
         "runsPage": {

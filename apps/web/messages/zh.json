@@ -2176,6 +2176,28 @@
                 "removeTitle": "移除绑定",
                 "remove": "移除",
                 "targetAgent": "代理"
+            },
+            "instructions": {
+                "conflict": "同时发生了另一次编辑。请刷新以加载最新版本，然后重新应用您的更改。",
+                "saveFailed": "保存失败。请检查密钥扫描结果、大小上限（64 KB）或网络，然后重试。"
+            },
+            "createAgent": {
+                "titlePlaceholder": "职位（可选）",
+                "comingSoon": "{description}（即将推出）",
+                "scopeWithParent": "范围（<strong>{scope}</strong>）：<strong>{parent}</strong>",
+                "managerFailed": "代理已创建，但未能设置其管理者",
+                "teamFailed": "代理已创建，但未能将其添加到团队",
+                "failed": "创建代理失败",
+                "scopeOnly": "范围：<strong>{scope}</strong>"
+            },
+            "scorecardEditor": {
+                "removeMetric": "移除 {label}",
+                "removeUnnamedMetric": "移除指标"
+            },
+            "templatesPage": {
+                "title": "代理模板",
+                "back": "代理",
+                "description": "预先配置好的代理，点击一下即可创建。点击“使用模板”会打开新建流程，内容已预先填好。"
             }
         },
         "runsPage": {

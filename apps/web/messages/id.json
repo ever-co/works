@@ -2176,6 +2176,28 @@
                 "removeTitle": "Hapus ikatan",
                 "remove": "Hapus",
                 "targetAgent": "Agen"
+            },
+            "instructions": {
+                "conflict": "Ada perubahan lain yang dilakukan bersamaan. Muat ulang untuk mengambil versi terbaru, lalu terapkan lagi perubahan Anda.",
+                "saveFailed": "Gagal menyimpan. Pastikan teks tidak memuat kata sandi atau kunci, ukurannya tidak melebihi 64 KB, dan jaringan Anda tersambung, lalu coba lagi."
+            },
+            "createAgent": {
+                "titlePlaceholder": "Jabatan (opsional)",
+                "comingSoon": "{description} (segera hadir)",
+                "scopeWithParent": "Cakupan: <strong>{scope}</strong> · <strong>{parent}</strong>",
+                "managerFailed": "Agen dibuat, tetapi manajernya gagal ditetapkan",
+                "teamFailed": "Agen dibuat, tetapi gagal ditambahkan ke tim",
+                "failed": "Gagal membuat agen",
+                "scopeOnly": "Cakupan: <strong>{scope}</strong>"
+            },
+            "scorecardEditor": {
+                "removeMetric": "Hapus {label}",
+                "removeUnnamedMetric": "Hapus metrik"
+            },
+            "templatesPage": {
+                "title": "Templat agen",
+                "back": "Agen",
+                "description": "Agen siap pakai yang dapat Anda buat dengan sekali klik. Klik “Gunakan templat” untuk membuka alur pembuatan agen baru dengan isi yang sudah terisi."
             }
         },
         "runsPage": {

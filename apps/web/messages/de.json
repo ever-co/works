@@ -2207,6 +2207,28 @@
                 "removeTitle": "Bindung entfernen",
                 "remove": "Entfernen",
                 "targetAgent": "Agent"
+            },
+            "instructions": {
+                "conflict": "Gleichzeitig wurde eine andere Änderung vorgenommen. Aktualisieren Sie die Seite, um die neueste Version zu laden, und nehmen Sie Ihre Änderung dann erneut vor.",
+                "saveFailed": "Speichern fehlgeschlagen. Prüfen Sie den Text auf Geheimnisse (Passwörter, Schlüssel), seine Größe (höchstens 64 KB) und Ihre Netzwerkverbindung und versuchen Sie es dann erneut."
+            },
+            "createAgent": {
+                "titlePlaceholder": "Position (optional)",
+                "comingSoon": "{description} (bald verfügbar)",
+                "scopeWithParent": "Bereich <strong>{scope}</strong>: <strong>{parent}</strong>",
+                "managerFailed": "Der Agent wurde erstellt, aber sein Manager konnte nicht festgelegt werden",
+                "teamFailed": "Der Agent wurde erstellt, konnte aber nicht zum Team hinzugefügt werden",
+                "failed": "Agent konnte nicht erstellt werden",
+                "scopeOnly": "Bereich: <strong>{scope}</strong>"
+            },
+            "scorecardEditor": {
+                "removeMetric": "{label} entfernen",
+                "removeUnnamedMetric": "Kennzahl entfernen"
+            },
+            "templatesPage": {
+                "title": "Agentenvorlagen",
+                "back": "Agenten",
+                "description": "Fertige Agenten, die Sie mit einem Klick einrichten. Klicken Sie auf „Vorlage verwenden“, um die Erstellung eines neuen Agenten mit bereits ausgefülltem Inhalt zu öffnen."
             }
         },
         "runsPage": {

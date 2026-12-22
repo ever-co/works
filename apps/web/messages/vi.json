@@ -2176,6 +2176,28 @@
                 "removeTitle": "Gỡ liên kết",
                 "remove": "Gỡ",
                 "targetAgent": "Tác nhân"
+            },
+            "instructions": {
+                "conflict": "Có một chỉnh sửa khác diễn ra cùng lúc. Hãy làm mới để tải phiên bản mới nhất, rồi áp dụng lại thay đổi của bạn.",
+                "saveFailed": "Lưu thất bại. Hãy kiểm tra kết quả quét thông tin bí mật, giới hạn kích thước (64 KB) hoặc mạng rồi thử lại."
+            },
+            "createAgent": {
+                "titlePlaceholder": "Chức danh (không bắt buộc)",
+                "comingSoon": "{description} (sắp ra mắt)",
+                "scopeWithParent": "Phạm vi <strong>{scope}</strong>: <strong>{parent}</strong>",
+                "managerFailed": "Đã tạo tác nhân, nhưng không thể đặt người quản lý cho tác nhân",
+                "teamFailed": "Đã tạo tác nhân, nhưng không thể thêm tác nhân vào nhóm",
+                "failed": "Không thể tạo tác nhân",
+                "scopeOnly": "Phạm vi: <strong>{scope}</strong>"
+            },
+            "scorecardEditor": {
+                "removeMetric": "Xóa {label}",
+                "removeUnnamedMetric": "Xóa chỉ số"
+            },
+            "templatesPage": {
+                "title": "Mẫu tác nhân",
+                "back": "Tác nhân",
+                "description": "Các tác nhân dựng sẵn mà bạn có thể tạo chỉ với một cú nhấp. Nhấp vào “Sử dụng mẫu” để mở quy trình tạo mới với nội dung đã được điền sẵn."
             }
         },
         "runsPage": {

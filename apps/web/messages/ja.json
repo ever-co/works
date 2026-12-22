@@ -2176,6 +2176,28 @@
                 "removeTitle": "バインドを解除",
                 "remove": "解除",
                 "targetAgent": "エージェント"
+            },
+            "instructions": {
+                "conflict": "同時に別の編集が行われました。ページを更新して最新版を読み込み、変更をもう一度適用してください。",
+                "saveFailed": "保存できませんでした。シークレットスキャン、サイズ上限（64 KB）、ネットワークを確認して、もう一度お試しください。"
+            },
+            "createAgent": {
+                "titlePlaceholder": "役職（任意）",
+                "comingSoon": "{description}（近日公開）",
+                "scopeWithParent": "スコープ（<strong>{scope}</strong>）: <strong>{parent}</strong>",
+                "managerFailed": "エージェントを作成しましたが、マネージャーを設定できませんでした",
+                "teamFailed": "エージェントを作成しましたが、チームに追加できませんでした",
+                "failed": "エージェントを作成できませんでした",
+                "scopeOnly": "スコープ: <strong>{scope}</strong>"
+            },
+            "scorecardEditor": {
+                "removeMetric": "{label} を削除",
+                "removeUnnamedMetric": "指標を削除"
+            },
+            "templatesPage": {
+                "title": "エージェントテンプレート",
+                "back": "エージェント",
+                "description": "ワンクリックで使い始められる、あらかじめ用意されたエージェントのひな形です。「テンプレートを使用」をクリックすると、内容が入力された状態で新規作成画面が開きます。"
             }
         },
         "runsPage": {

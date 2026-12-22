@@ -2176,6 +2176,28 @@
                 "removeTitle": "Usuń przypisanie",
                 "remove": "Usuń",
                 "targetAgent": "Agent"
+            },
+            "instructions": {
+                "conflict": "W tym samym czasie wprowadzono inną zmianę. Odśwież stronę, aby wczytać najnowszą wersję, a potem wprowadź swoją zmianę ponownie.",
+                "saveFailed": "Nie udało się zapisać. Sprawdź, czy tekst nie zawiera haseł ani kluczy (skanowanie sekretów), czy nie przekracza limitu 64 KB i czy działa sieć, a potem spróbuj ponownie."
+            },
+            "createAgent": {
+                "titlePlaceholder": "Stanowisko (opcjonalnie)",
+                "comingSoon": "{description} (wkrótce)",
+                "scopeWithParent": "Zasięg: <strong>{scope}</strong> (<strong>{parent}</strong>)",
+                "managerFailed": "Agent został utworzony, ale nie udało się ustawić jego menedżera",
+                "teamFailed": "Agent został utworzony, ale nie udało się dodać go do zespołu",
+                "failed": "Nie udało się utworzyć agenta",
+                "scopeOnly": "Zasięg: <strong>{scope}</strong>"
+            },
+            "scorecardEditor": {
+                "removeMetric": "Usuń wskaźnik {label}",
+                "removeUnnamedMetric": "Usuń wskaźnik"
+            },
+            "templatesPage": {
+                "title": "Szablony agentów",
+                "back": "Agenci",
+                "description": "Gotowe wzorce agentów, które utworzysz jednym kliknięciem. Kliknij „Użyj szablonu”, aby otworzyć tworzenie nowego agenta z już wypełnioną treścią."
             }
         },
         "runsPage": {

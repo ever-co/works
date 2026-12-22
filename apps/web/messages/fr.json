@@ -2207,6 +2207,28 @@
                 "removeTitle": "Retirer le rattachement",
                 "remove": "Retirer",
                 "targetAgent": "Agent"
+            },
+            "instructions": {
+                "conflict": "Une autre modification a été faite en même temps. Actualisez la page pour charger la dernière version, puis refaites votre modification.",
+                "saveFailed": "L'enregistrement a échoué. Vérifiez que le texte ne contient aucun secret (mot de passe, clé) et ne dépasse pas 64 Ko, vérifiez votre connexion réseau, puis réessayez."
+            },
+            "createAgent": {
+                "titlePlaceholder": "Fonction (facultatif)",
+                "comingSoon": "{description} (bientôt disponible)",
+                "scopeWithParent": "Étendue <strong>{scope}</strong> : <strong>{parent}</strong>",
+                "managerFailed": "L'agent a été créé, mais son manager n'a pas pu être défini",
+                "teamFailed": "L'agent a été créé, mais n'a pas pu être ajouté à l'équipe",
+                "failed": "Impossible de créer l'agent",
+                "scopeOnly": "Étendue : <strong>{scope}</strong>"
+            },
+            "scorecardEditor": {
+                "removeMetric": "Supprimer {label}",
+                "removeUnnamedMetric": "Supprimer l'indicateur"
+            },
+            "templatesPage": {
+                "title": "Modèles d'agents",
+                "back": "Agents",
+                "description": "Des agents prêts à l'emploi, à mettre en place en un clic. Cliquez sur « Utiliser le modèle » pour ouvrir la création d'un agent avec le contenu déjà rempli."
             }
         },
         "runsPage": {

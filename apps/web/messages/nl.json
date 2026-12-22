@@ -2176,6 +2176,28 @@
                 "removeTitle": "Koppeling verwijderen",
                 "remove": "Verwijderen",
                 "targetAgent": "Agent"
+            },
+            "instructions": {
+                "conflict": "Er is tegelijk een andere wijziging gemaakt. Vernieuw de pagina om de nieuwste versie te laden en voer je wijziging daarna opnieuw door.",
+                "saveFailed": "Opslaan mislukt. Controleer de tekst op geheimen (wachtwoorden, sleutels), de grootte (maximaal 64 KB) en je netwerkverbinding, en probeer het opnieuw."
+            },
+            "createAgent": {
+                "titlePlaceholder": "Functie (optioneel)",
+                "comingSoon": "{description} (binnenkort beschikbaar)",
+                "scopeWithParent": "Scope <strong>{scope}</strong>: <strong>{parent}</strong>",
+                "managerFailed": "De agent is aangemaakt, maar de manager kon niet worden ingesteld",
+                "teamFailed": "De agent is aangemaakt, maar kon niet aan het team worden toegevoegd",
+                "failed": "Kon de agent niet aanmaken",
+                "scopeOnly": "Scope: <strong>{scope}</strong>"
+            },
+            "scorecardEditor": {
+                "removeMetric": "{label} verwijderen",
+                "removeUnnamedMetric": "Indicator verwijderen"
+            },
+            "templatesPage": {
+                "title": "Agentsjablonen",
+                "back": "Agenten",
+                "description": "Kant-en-klare agents die je met één klik opzet. Klik op ‘Gebruik sjabloon’ om het aanmaken van een nieuwe agent te openen met de inhoud al ingevuld."
             }
         },
         "runsPage": {

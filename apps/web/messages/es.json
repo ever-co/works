@@ -2207,6 +2207,28 @@
                 "removeTitle": "Quitar vinculación",
                 "remove": "Quitar",
                 "targetAgent": "Agente"
+            },
+            "instructions": {
+                "conflict": "Se hizo otro cambio al mismo tiempo. Actualiza la página para cargar la última versión y vuelve a aplicar tu cambio.",
+                "saveFailed": "No se pudo guardar. Comprueba que el texto no contenga secretos (contraseñas, claves) ni supere los 64 KB, revisa tu conexión de red e inténtalo de nuevo."
+            },
+            "createAgent": {
+                "titlePlaceholder": "Cargo (opcional)",
+                "comingSoon": "{description} (próximamente)",
+                "scopeWithParent": "Ámbito <strong>{scope}</strong>: <strong>{parent}</strong>",
+                "managerFailed": "El agente se creó, pero no se pudo definir su responsable",
+                "teamFailed": "El agente se creó, pero no se pudo añadir al equipo",
+                "failed": "No se pudo crear el agente",
+                "scopeOnly": "Ámbito: <strong>{scope}</strong>"
+            },
+            "scorecardEditor": {
+                "removeMetric": "Quitar {label}",
+                "removeUnnamedMetric": "Quitar métrica"
+            },
+            "templatesPage": {
+                "title": "Plantillas de agentes",
+                "back": "Agentes",
+                "description": "Agentes ya preparados que puedes poner en marcha con un clic. Haz clic en «Usar plantilla» para abrir la creación de un agente con el contenido ya rellenado."
             }
         },
         "runsPage": {
