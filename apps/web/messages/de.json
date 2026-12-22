@@ -1305,7 +1305,8 @@
                 "capSaveFailed": "Das Ausgabenlimit konnte nicht gespeichert werden. Versuche es erneut.",
                 "readError": {
                     "title": "Das Budget dieses Agenten konnte nicht geladen werden.",
-                    "retry": "Erneut versuchen"
+                    "retry": "Erneut versuchen",
+                    "ownerOnly": "Nur der Eigentümer dieses Agenten kann sein Budget sehen."
                 }
             },
             "scorecard": {

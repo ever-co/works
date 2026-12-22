@@ -1250,7 +1250,8 @@
                 "capSaveFailed": "Não foi possível salvar o limite de gastos. Tente novamente.",
                 "readError": {
                     "title": "Não foi possível carregar o orçamento deste agente.",
-                    "retry": "Tentar novamente"
+                    "retry": "Tentar novamente",
+                    "ownerOnly": "Somente o proprietário deste agente pode ver o orçamento dele."
                 }
             },
             "scorecard": {

@@ -1250,7 +1250,8 @@
                 "capSaveFailed": "Tidak dapat menyimpan batas pengeluaran. Coba lagi.",
                 "readError": {
                     "title": "Tidak dapat memuat anggaran agen ini.",
-                    "retry": "Coba lagi"
+                    "retry": "Coba lagi",
+                    "ownerOnly": "Hanya pemilik agen ini yang dapat melihat anggarannya."
                 }
             },
             "scorecard": {

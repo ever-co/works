@@ -1250,7 +1250,8 @@
                 "capSaveFailed": "Impossibile salvare il limite di spesa. Riprova.",
                 "readError": {
                     "title": "Impossibile caricare il budget di questo agente.",
-                    "retry": "Riprova"
+                    "retry": "Riprova",
+                    "ownerOnly": "Solo il proprietario di questo agente può vederne il budget."
                 }
             },
             "scorecard": {

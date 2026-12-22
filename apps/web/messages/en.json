@@ -2121,7 +2121,8 @@
                 "capSaveFailed": "Couldn't save the spending cap. Try again.",
                 "readError": {
                     "title": "Couldn't load this Agent's budget.",
-                    "retry": "Try again"
+                    "retry": "Try again",
+                    "ownerOnly": "Only this Agent's owner can see its budget."
                 }
             },
             "pageTabs": {

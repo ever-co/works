@@ -1250,7 +1250,8 @@
                 "capSaveFailed": "Nie udało się zapisać limitu wydatków. Spróbuj ponownie.",
                 "readError": {
                     "title": "Nie udało się wczytać budżetu tego agenta.",
-                    "retry": "Spróbuj ponownie"
+                    "retry": "Spróbuj ponownie",
+                    "ownerOnly": "Budżet tego agenta widzi tylko jego właściciel."
                 }
             },
             "scorecard": {

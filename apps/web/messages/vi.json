@@ -1250,7 +1250,8 @@
                 "capSaveFailed": "Không thể lưu hạn mức chi tiêu. Hãy thử lại.",
                 "readError": {
                     "title": "Không thể tải ngân sách của agent này.",
-                    "retry": "Thử lại"
+                    "retry": "Thử lại",
+                    "ownerOnly": "Chỉ chủ sở hữu của agent này mới xem được ngân sách của nó."
                 }
             },
             "scorecard": {

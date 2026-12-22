@@ -1250,7 +1250,8 @@
                 "capSaveFailed": "无法保存支出上限，请重试。",
                 "readError": {
                     "title": "无法加载此代理的预算。",
-                    "retry": "重试"
+                    "retry": "重试",
+                    "ownerOnly": "只有此代理的所有者可以查看其预算。"
                 }
             },
             "scorecard": {

@@ -1250,7 +1250,8 @@
                 "capSaveFailed": "Kon de uitgavenlimiet niet opslaan. Probeer het opnieuw.",
                 "readError": {
                     "title": "Kon het budget van deze agent niet laden.",
-                    "retry": "Opnieuw proberen"
+                    "retry": "Opnieuw proberen",
+                    "ownerOnly": "Alleen de eigenaar van deze agent kan het budget zien."
                 }
             },
             "scorecard": {

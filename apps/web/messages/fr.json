@@ -1305,7 +1305,8 @@
                 "capSaveFailed": "Impossible d'enregistrer le plafond de dépenses. Réessayez.",
                 "readError": {
                     "title": "Impossible de charger le budget de cet agent.",
-                    "retry": "Réessayer"
+                    "retry": "Réessayer",
+                    "ownerOnly": "Seul le propriétaire de cet agent peut voir son budget."
                 }
             },
             "scorecard": {

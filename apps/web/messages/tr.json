@@ -1250,7 +1250,8 @@
                 "capSaveFailed": "Harcama limiti kaydedilemedi. Tekrar deneyin.",
                 "readError": {
                     "title": "Bu ajanın bütçesi yüklenemedi.",
-                    "retry": "Tekrar dene"
+                    "retry": "Tekrar dene",
+                    "ownerOnly": "Bu ajanın bütçesini yalnızca sahibi görebilir."
                 }
             },
             "scorecard": {
