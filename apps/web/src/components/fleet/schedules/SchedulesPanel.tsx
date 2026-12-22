@@ -366,7 +366,7 @@ export function SchedulesPanel({
                                 <div className="flex flex-wrap items-center gap-2 px-3 py-2 text-sm">
                                     <button
                                         type="button"
-                                        className="flex min-w-0 flex-1 items-center gap-2 text-left"
+                                        className="flex min-w-0 flex-[1_1_14rem] items-center gap-2 text-start"
                                         aria-expanded={expanded === schedule.id}
                                         onClick={() =>
                                             setExpanded(
@@ -380,7 +380,9 @@ export function SchedulesPanel({
                                         >
                                             {SCHEDULE_GLYPHS[glyph]}
                                         </span>
-                                        <span className="font-medium">{schedule.name}</span>
+                                        <span className="min-w-0 break-words font-medium">
+                                            {schedule.name}
+                                        </span>
                                         <span className="truncate font-mono text-xs text-text-muted dark:text-text-muted-dark">
                                             {schedule.command}
                                         </span>

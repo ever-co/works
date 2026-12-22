@@ -108,6 +108,7 @@ vi.mock('../schedules/schedules.client', () => ({
 }));
 
 import { ComputerHeader } from '../computer/ComputerHeader';
+import { SchedulesPanel } from '../schedules/SchedulesPanel';
 import { SessionCard } from '../sessions/SessionCard';
 import { SessionHeader } from '../sessions/SessionHeader';
 
@@ -171,5 +172,12 @@ describe('Fleet rows with long labels', () => {
         const title = screen.getByTestId('fleet-session-title');
         expect(title.closest('h1')).toHaveClass('flex-wrap');
         expect(title).toHaveAttribute('title', session.title);
+    });
+
+    it('keeps room for the name of a schedule beside its time', async () => {
+        render(<SchedulesPanel node={node} nodes={[node]} />);
+
+        const name = await screen.findByText('Nightly backup of the garden guides');
+        expect(name.closest('button')).toHaveClass('flex-[1_1_14rem]');
     });
 });
