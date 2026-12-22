@@ -13200,6 +13200,127 @@
                 "failed": "No se pudo eliminar."
             }
         },
+        "palette": {
+            "goToComputer": "Ir a la computadora {name}",
+            "servicesOn": "Servicios en {name}",
+            "dockerOn": "Docker en {name}",
+            "processesOn": "Procesos en {name}",
+            "portsOn": "Puertos en {name}",
+            "filesOn": "Archivos en {name}"
+        },
+        "nav": {
+            "label": "Fleet"
+        },
+        "placeholder": {
+            "tracker": "Seguimiento del programa",
+            "sessions": {
+                "title": "Las sesiones llegan con {epic}.",
+                "body": "Sesiones en tus computadoras: inicia un agente o una shell y vuelve a ellos desde cualquier lugar.",
+                "switchedOff": "Las sesiones están desactivadas en esta implementación."
+            },
+            "checkouts": {
+                "title": "Los checkouts llegan con {epic}.",
+                "body": "Los clones y worktrees de tus computadoras, qué cambió en cada uno y cuáles puedes limpiar.",
+                "switchedOff": "Los checkouts están desactivados en esta implementación."
+            },
+            "commands": {
+                "title": "Los comandos llegan con {epic}.",
+                "body": "Ejecuta un comando en una o varias computadoras y lee la salida de todas en paralelo.",
+                "switchedOff": "Los comandos están desactivados en esta implementación."
+            },
+            "usage": {
+                "title": "El uso llega con {epic}.",
+                "body": "Aquí se mostrará lo que gastan tus computadoras: tokens y costo por sesión y por computadora. El hub de Fleet no gasta tokens ni créditos.",
+                "switchedOff": "El uso está desactivado en esta implementación."
+            },
+            "session": {
+                "title": "Las páginas de sesión llegan con {epic}.",
+                "body": "Una sesión en una computadora, en directo: su terminal, su estado y lo que necesita de ti."
+            }
+        },
+        "overview": {
+            "needsALook": {
+                "heading": "Por revisar",
+                "regionLabel": "Por revisar: {count, plural, =0 {nada} one {# elemento} other {# elementos}}",
+                "regionLabelPartial": "Por revisar: {count, plural, =0 {no se encontró nada} one {# elemento encontrado} other {# elementos encontrados}}, pero algunas comprobaciones no se pudieron ejecutar",
+                "commandFailed": "No funcionó. Vuelve a intentarlo en un momento.",
+                "empty": "No hay nada por revisar.",
+                "failed": "No se pudieron cargar los elementos por revisar.",
+                "tryAgain": "Reintentar",
+                "partial": "Algunas comprobaciones no se pudieron ejecutar, así que esta lista puede estar incompleta.",
+                "unknownComputer": "Una computadora",
+                "severities": {
+                    "critical": "Crítico",
+                    "warn": "Advertencia",
+                    "info": "Nota"
+                },
+                "since": "desde {time}"
+            },
+            "computers": {
+                "heading": "Computadoras",
+                "count": "{total, plural, one {# computadora} other {# computadoras}} · {online} en línea",
+                "spendsNothing": "No gasta tokens ni créditos",
+                "checked": "comprobada {time}",
+                "lastSeen": "última actividad {time}",
+                "neverChecked": "nunca se ha comunicado",
+                "nestedVm": "VM en {host}",
+                "nestedContainer": "Contenedor en {host}",
+                "cpu": "cpu",
+                "memory": "mem",
+                "disk": "disco",
+                "noValue": "—",
+                "healthUnavailable": "Aún no hay mediciones del estado de salud",
+                "staleHealth": "Medición ({time}): anterior a la última comprobación",
+                "sharedWithYou": "Compartida contigo",
+                "favourite": "Favorita",
+                "listLabel": "Computadoras",
+                "loadFailed": "No se pudieron cargar tus computadoras."
+            },
+            "blockLoading": "Cargando…",
+            "blockFailed": "No se pudo mostrar esta parte de la página."
+        },
+        "empty": {
+            "title": "Aún no hay computadoras",
+            "body": "Inscribe una computadora y Ever Works podrá ejecutar agentes en ella, mostrarte su pantalla y vigilar su estado de salud.",
+            "add": "Agregar computadora",
+            "howItWorks": "Cómo funciona"
+        },
+        "states": {
+            "online": "En línea",
+            "busy": "Ocupada",
+            "offline": "Sin conexión",
+            "offlineSince": "Sin conexión · última actividad {time}",
+            "enrolling": "Inscribiéndose",
+            "paused": "En pausa",
+            "disabled": "Deshabilitada",
+            "draining": "Vaciándose",
+            "quarantined": "En cuarentena",
+            "throttled": "Ralentizada",
+            "limited": "Límite alcanzado",
+            "upgradeRequired": "Actualización necesaria",
+            "unknown": "Desconocido"
+        },
+        "stateSentences": {
+            "online": "En línea",
+            "busy": "Ocupada · {jobs, plural, one {# job} other {# jobs}}",
+            "busyNoCount": "Ocupada",
+            "offline": "Sin conexión · última actividad {lastSeen}",
+            "offlineNever": "Sin conexión",
+            "enrolling": "Esperando la primera comunicación",
+            "paused": "Pausada por ti",
+            "disabled": "Deshabilitada",
+            "draining": "Termina sus jobs y no acepta nuevos",
+            "quarantined": "Se detuvo por sí sola: {reason}",
+            "quarantinedNoReason": "Se detuvo por sí sola",
+            "throttledCpu": "Trabajo nuevo en pausa: CPU por encima del tope ({value}% de {limit}%)",
+            "throttledMemory": "Trabajo nuevo en pausa: memoria por encima del tope ({value} MB de {limit} MB)",
+            "throttledDisk": "Trabajo nuevo en pausa: espacio libre en disco por debajo del mínimo ({value} de {limit})",
+            "throttled": "Trabajo nuevo en pausa: {reason}",
+            "throttledNoReason": "Trabajo nuevo en pausa",
+            "limited": "Esperando a que se restablezca el límite de {cli}: {time}",
+            "limitedMany": "Esperando a que se restablezcan los límites de los modelos: primero {cli}, {time}",
+            "upgradeRequired": "Actualización necesaria: no acepta trabajo hasta que se actualice"
+        },
         "history": {
             "heading": "Historial",
             "regionLabel": "Historial del estado de salud de {name}",
@@ -13653,6 +13774,35 @@
             "palette": {
                 "needsYou": "Te espera",
                 "recent": "Sesiones recientes"
+            }
+        },
+        "actions": {
+            "cancel": "Cancelar",
+            "anyway": "{action} de todos modos",
+            "typeNameToConfirm": "Escribe {name} para confirmar:",
+            "rootRequired": {
+                "title": "{name} necesita tu contraseña para esto",
+                "body": "Ever Works nunca la pide. Ejecuta esto en {name}:",
+                "help": "O permite que el usuario del nodo lo ejecute sin contraseña: consulta «Root actions» en la documentación de Fleet.",
+                "windowsTitle": "{name} necesita permisos de administrador para esto",
+                "windowsBody": "Ejecuta esto en {name}, en un PowerShell con permisos elevados:",
+                "windowsHelp": "O ejecuta el nodo como administrador: consulta «Root actions» en la documentación de Fleet.",
+                "copy": "Copiar el comando",
+                "close": "Cerrar"
+            },
+            "states": {
+                "asking": "Consultando a {name}…",
+                "slow": "{name} aún no ha respondido. Puede que la computadora esté ocupada.",
+                "offline": "{name} está sin conexión. Vuelve a intentarlo cuando la computadora esté de vuelta.",
+                "consentMissing": "La gestión de la máquina está desactivada en {name}, así que esto no se puede mostrar: {family}. Ejecuta esto allí:",
+                "permissionDenied": "Solo el propietario de {name} puede ver o cambiar esto: {family}.",
+                "killSwitch": "Todas las computadoras están detenidas. Las acciones en directo están en pausa hasta que se levante la parada en Configuración → Fleet.",
+                "killSwitchLastKnown": "Todas las computadoras están detenidas. Se muestra la última respuesta. Las acciones están en pausa.",
+                "lastKnown": "{name} no respondió a la última actualización. Se muestra la última respuesta.",
+                "unsupported": "{name} aún no puede hacer esto.",
+                "notFound": "Esta computadora ya no está aquí.",
+                "failed": "No se pudo leer esto en {name}: {family}.",
+                "tryAgain": "Reintentar"
             }
         },
         "logs": {

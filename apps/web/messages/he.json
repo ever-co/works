@@ -13200,6 +13200,127 @@
                 "failed": "לא ניתן היה למחוק."
             }
         },
+        "palette": {
+            "goToComputer": "מעבר למחשב {name}",
+            "servicesOn": "שירותים ב-{name}",
+            "dockerOn": "Docker ב-{name}",
+            "processesOn": "תהליכים ב-{name}",
+            "portsOn": "פורטים ב-{name}",
+            "filesOn": "קבצים ב-{name}"
+        },
+        "nav": {
+            "label": "Fleet"
+        },
+        "placeholder": {
+            "tracker": "מעקב אחר התוכנית",
+            "sessions": {
+                "title": "ההפעלות יגיעו עם {epic}.",
+                "body": "הפעלות במחשבים שלכם: התחילו סוכן או shell וחזרו אליו מכל מקום.",
+                "switchedOff": "ההפעלות כבויות בהתקנה הזו."
+            },
+            "checkouts": {
+                "title": "עותקי העבודה יגיעו עם {epic}.",
+                "body": "השכפולים וה-worktrees במחשבים שלכם, מה השתנה בכל אחד ואילו מהם אפשר לסדר.",
+                "switchedOff": "עותקי העבודה כבויים בהתקנה הזו."
+            },
+            "commands": {
+                "title": "הפקודות יגיעו עם {epic}.",
+                "body": "הריצו פקודה אחת במחשב אחד או בכמה מחשבים, וקראו את הפלט של כולם זה לצד זה.",
+                "switchedOff": "הפקודות כבויות בהתקנה הזו."
+            },
+            "usage": {
+                "title": "השימוש יגיע עם {epic}.",
+                "body": "כאן יוצג מה המחשבים שלכם צורכים: אסימונים ועלות לכל הפעלה ולכל מחשב. מרכז ה-Fleet עצמו לא צורך אסימונים או קרדיטים.",
+                "switchedOff": "השימוש כבוי בהתקנה הזו."
+            },
+            "session": {
+                "title": "דפי ההפעלות יגיעו עם {epic}.",
+                "body": "הפעלה אחת במחשב אחד, בשידור חי: המסוף שלה, המצב שלה ומה היא צריכה מכם."
+            }
+        },
+        "overview": {
+            "needsALook": {
+                "heading": "כדאי לבדוק",
+                "regionLabel": "כדאי לבדוק: {count, plural, =0 {אין פריטים} one {פריט אחד} two {שני פריטים} other {# פריטים}}",
+                "regionLabelPartial": "כדאי לבדוק: {count, plural, =0 {לא נמצאו פריטים} one {נמצא פריט אחד} two {נמצאו שני פריטים} other {נמצאו # פריטים}}, אבל חלק מהבדיקות לא רצו",
+                "commandFailed": "זה לא הצליח. נסו שוב בעוד רגע.",
+                "empty": "אין מה לבדוק כרגע.",
+                "failed": "לא ניתן היה לטעון את מה שכדאי לבדוק.",
+                "tryAgain": "נסה שוב",
+                "partial": "חלק מהבדיקות לא רצו, ולכן ייתכן שהרשימה חלקית.",
+                "unknownComputer": "מחשב",
+                "severities": {
+                    "critical": "קריטי",
+                    "warn": "אזהרה",
+                    "info": "הערה"
+                },
+                "since": "התחיל {time}"
+            },
+            "computers": {
+                "heading": "מחשבים",
+                "count": "{total, plural, one {מחשב אחד} two {שני מחשבים} other {# מחשבים}} · {online} מחוברים",
+                "spendsNothing": "לא צורך אסימונים או קרדיטים",
+                "checked": "נבדק {time}",
+                "lastSeen": "נראה לאחרונה {time}",
+                "neverChecked": "עוד לא דיווח",
+                "nestedVm": "מחשב וירטואלי ב-{host}",
+                "nestedContainer": "קונטיינר ב-{host}",
+                "cpu": "cpu",
+                "memory": "זיכרון",
+                "disk": "דיסק",
+                "noValue": "—",
+                "healthUnavailable": "אין עדיין מדידת תקינות",
+                "staleHealth": "זמן המדידה: {time}, לפני הבדיקה האחרונה",
+                "sharedWithYou": "משותף איתכם",
+                "favourite": "מועדף",
+                "listLabel": "מחשבים",
+                "loadFailed": "לא ניתן היה לטעון את המחשבים שלכם."
+            },
+            "blockLoading": "טוען…",
+            "blockFailed": "לא ניתן היה להציג את החלק הזה של הדף."
+        },
+        "empty": {
+            "title": "אין עדיין מחשבים",
+            "body": "רשמו מחשב, ו-Ever Works תוכל להריץ בו סוכנים, להציג לכם את המסך שלו ולעקוב אחרי התקינות שלו.",
+            "add": "הוספת מחשב",
+            "howItWorks": "איך זה עובד"
+        },
+        "states": {
+            "online": "מחובר",
+            "busy": "עסוק",
+            "offline": "מנותק",
+            "offlineSince": "מנותק · נראה לאחרונה {time}",
+            "enrolling": "בהרשמה",
+            "paused": "מושהה",
+            "disabled": "מושבת",
+            "draining": "בריקון",
+            "quarantined": "בהסגר",
+            "throttled": "מואט",
+            "limited": "המגבלה נוצלה",
+            "upgradeRequired": "נדרש עדכון",
+            "unknown": "לא ידוע"
+        },
+        "stateSentences": {
+            "online": "מחובר",
+            "busy": "עסוק · {jobs, plural, one {Job אחד} two {שני Jobs} other {# Jobs}}",
+            "busyNoCount": "עסוק",
+            "offline": "מנותק · נראה לאחרונה {lastSeen}",
+            "offlineNever": "מנותק",
+            "enrolling": "ממתין לדיווח הראשון",
+            "paused": "הושהה על ידכם",
+            "disabled": "מושבת",
+            "draining": "מסיים את ה-Jobs שלו ולא מקבל חדשים",
+            "quarantined": "עצר את עצמו: {reason}",
+            "quarantinedNoReason": "עצר את עצמו",
+            "throttledCpu": "עבודה חדשה מושהית: ה-CPU מעל התקרה שלו ({value}% מתוך {limit}%)",
+            "throttledMemory": "עבודה חדשה מושהית: הזיכרון מעל התקרה שלו ({value} MB מתוך {limit} MB)",
+            "throttledDisk": "עבודה חדשה מושהית: השטח הפנוי בדיסק מתחת לסף המינימום ({value} מתוך {limit})",
+            "throttled": "עבודה חדשה מושהית: {reason}",
+            "throttledNoReason": "עבודה חדשה מושהית",
+            "limited": "ממתין לאיפוס המגבלה של {cli}: {time}",
+            "limitedMany": "ממתין לאיפוס מגבלות המודלים: הראשונה {cli}, {time}",
+            "upgradeRequired": "נדרש עדכון: לא מקבל עבודה עד שיעודכן"
+        },
         "history": {
             "heading": "היסטוריה",
             "regionLabel": "היסטוריית התקינות של {name}",
@@ -13655,6 +13776,35 @@
                 "recent": "הפעלות אחרונות"
             }
         },
+        "actions": {
+            "cancel": "ביטול",
+            "anyway": "{action} בכל זאת",
+            "typeNameToConfirm": "הקלידו {name} לאישור:",
+            "rootRequired": {
+                "title": "{name} צריך את הסיסמה שלכם כדי לעשות את זה",
+                "body": "Ever Works אף פעם לא מבקשת אותה. הריצו את זה ב-{name}:",
+                "help": "אפשר גם להרשות למשתמש של הצומת להריץ את זה ללא סיסמה: ראו \"Root actions\" בתיעוד של Fleet.",
+                "windowsTitle": "{name} צריך הרשאות של מנהל מערכת כדי לעשות את זה",
+                "windowsBody": "הריצו ב-PowerShell עם הרשאות מנהל מערכת ב-{name}:",
+                "windowsHelp": "אפשר גם להפעיל את הצומת כמנהל מערכת: ראו \"Root actions\" בתיעוד של Fleet.",
+                "copy": "העתקת הפקודה",
+                "close": "סגירה"
+            },
+            "states": {
+                "asking": "פונה אל {name}…",
+                "slow": "{name} עוד לא ענה. ייתכן שהוא עסוק.",
+                "offline": "{name} מנותק. נסו שוב כשיחזור.",
+                "consentMissing": "ניהול המכונה כבוי ב-{name}, ולכן אי אפשר להציג {family}. הריצו שם את זה:",
+                "permissionDenied": "רק הבעלים של {name} יכולים לראות או לשנות בו {family}.",
+                "killSwitch": "כל המחשבים נעצרו. פעולות חיות מושהות עד לביטול העצירה תחת הגדרות → Fleet.",
+                "killSwitchLastKnown": "כל המחשבים נעצרו: מוצגת התשובה האחרונה. הפעולות מושהות.",
+                "lastKnown": "{name} לא ענה לרענון האחרון: מוצגת התשובה האחרונה.",
+                "unsupported": "{name} עוד לא יכול לעשות את זה.",
+                "notFound": "המחשב הזה כבר לא כאן.",
+                "failed": "לא ניתן היה לקרוא {family} ב-{name}.",
+                "tryAgain": "נסה שוב"
+            }
+        },
         "logs": {
             "palette": "יומנים ב-{name}",
             "groups": {
@@ -13937,7 +14087,7 @@
                     "d90": "90 ימים"
                 },
                 "totals": "{cost} לפי מחירון · {tokens} אסימונים · {requests} בקשות",
-                "topModel": "המודל המוביל: {model}",
+                "topModel": "המודל העיקרי: {model}",
                 "tokensOnly": "אסימונים בלבד",
                 "unknownModels": "לא כולל {count} בקשות למודלים לא מוכרים ({models}): אסימונים בלבד",
                 "excludedNodes": "לא מוצגים: מחשבים שאין לכם הרשאה לראות ({count})",

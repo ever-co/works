@@ -13144,6 +13144,127 @@
                 "failed": "无法删除。"
             }
         },
+        "palette": {
+            "goToComputer": "前往计算机 {name}",
+            "servicesOn": "{name} 上的服务",
+            "dockerOn": "{name} 上的 Docker",
+            "processesOn": "{name} 上的进程",
+            "portsOn": "{name} 上的端口",
+            "filesOn": "{name} 上的文件"
+        },
+        "nav": {
+            "label": "Fleet"
+        },
+        "placeholder": {
+            "tracker": "项目进度跟踪",
+            "sessions": {
+                "title": "会话将随 {epic} 推出。",
+                "body": "您计算机上的会话：启动代理或 Shell，随时随地都能回到其中。",
+                "switchedOff": "此部署已关闭会话。"
+            },
+            "checkouts": {
+                "title": "工作副本将随 {epic} 推出。",
+                "body": "您计算机上的克隆和工作树、各自的更改，以及可以清理的项目。",
+                "switchedOff": "此部署已关闭工作副本。"
+            },
+            "commands": {
+                "title": "命令将随 {epic} 推出。",
+                "body": "在一台或多台计算机上运行同一条命令，并排查看每台计算机的输出。",
+                "switchedOff": "此部署已关闭命令。"
+            },
+            "usage": {
+                "title": "用量将随 {epic} 推出。",
+                "body": "您的计算机的消耗（按会话和按计算机统计的 token 与费用）将显示在这里。Fleet 中心本身不消耗 token 或积分。",
+                "switchedOff": "此部署已关闭用量。"
+            },
+            "session": {
+                "title": "会话页面将随 {epic} 推出。",
+                "body": "实时查看一台计算机上的一个会话：它的终端、状态以及需要您处理的事项。"
+            }
+        },
+        "overview": {
+            "needsALook": {
+                "heading": "需要关注",
+                "regionLabel": "需要关注：{count, plural, =0 {无} other {# 项}}",
+                "regionLabelPartial": "需要关注：{count, plural, =0 {未发现任何项} other {发现 # 项}}，但部分检查无法运行",
+                "commandFailed": "操作未成功。请稍后重试。",
+                "empty": "没有需要关注的事项。",
+                "failed": "无法加载需要关注的事项。",
+                "tryAgain": "重试",
+                "partial": "部分检查无法运行，因此此列表可能不完整。",
+                "unknownComputer": "计算机",
+                "severities": {
+                    "critical": "严重",
+                    "warn": "警告",
+                    "info": "提示"
+                },
+                "since": "{time}开始"
+            },
+            "computers": {
+                "heading": "计算机",
+                "count": "{total, plural, other {# 台计算机}} · {online} 台在线",
+                "spendsNothing": "不消耗 token 或积分",
+                "checked": "检查于 {time}",
+                "lastSeen": "最后在线 {time}",
+                "neverChecked": "从未签到",
+                "nestedVm": "{host} 上的虚拟机",
+                "nestedContainer": "{host} 上的容器",
+                "cpu": "CPU",
+                "memory": "内存",
+                "disk": "磁盘",
+                "noValue": "—",
+                "healthUnavailable": "还没有运行状况数据",
+                "staleHealth": "{time}的数据：早于最近一次检查",
+                "sharedWithYou": "已与您共享",
+                "favourite": "收藏",
+                "listLabel": "计算机",
+                "loadFailed": "无法加载您的计算机。"
+            },
+            "blockLoading": "正在加载…",
+            "blockFailed": "无法显示页面的这一部分。"
+        },
+        "empty": {
+            "title": "还没有计算机",
+            "body": "注册一台计算机后，Ever Works 就可以在上面运行代理、向您显示它的屏幕，并留意它的运行状况。",
+            "add": "添加计算机",
+            "howItWorks": "工作原理"
+        },
+        "states": {
+            "online": "在线",
+            "busy": "忙碌",
+            "offline": "离线",
+            "offlineSince": "离线 · 最后在线 {time}",
+            "enrolling": "注册中",
+            "paused": "已暂停",
+            "disabled": "已禁用",
+            "draining": "正在排空",
+            "quarantined": "已隔离",
+            "throttled": "已限流",
+            "limited": "已达限额",
+            "upgradeRequired": "需要升级",
+            "unknown": "未知"
+        },
+        "stateSentences": {
+            "online": "在线",
+            "busy": "忙碌 · {jobs, plural, other {# 个作业}}",
+            "busyNoCount": "忙碌",
+            "offline": "离线 · 最后在线 {lastSeen}",
+            "offlineNever": "离线",
+            "enrolling": "正在等待首次签到",
+            "paused": "已由您暂停",
+            "disabled": "已禁用",
+            "draining": "正在完成现有作业，不接受新作业",
+            "quarantined": "已自行停止：{reason}",
+            "quarantinedNoReason": "已自行停止",
+            "throttledCpu": "暂停接受新工作：CPU 超过上限（{value}% / {limit}%）",
+            "throttledMemory": "暂停接受新工作：内存超过上限（{value} MB / {limit} MB）",
+            "throttledDisk": "暂停接受新工作：可用磁盘空间低于下限（{value} / {limit}）",
+            "throttled": "暂停接受新工作：{reason}",
+            "throttledNoReason": "暂停接受新工作",
+            "limited": "正在等待 {cli} 的限额于 {time} 重置",
+            "limitedMany": "正在等待模型限额重置：最先重置的是 {cli}，时间为 {time}",
+            "upgradeRequired": "需要升级：更新之前不接受工作"
+        },
         "history": {
             "heading": "历史记录",
             "regionLabel": "{name} 的运行状况历史记录",
@@ -13597,6 +13718,35 @@
             "palette": {
                 "needsYou": "需要您处理",
                 "recent": "最近的会话"
+            }
+        },
+        "actions": {
+            "cancel": "取消",
+            "anyway": "仍要{action}",
+            "typeNameToConfirm": "输入 {name} 以确认：",
+            "rootRequired": {
+                "title": "在 {name} 上执行此操作需要您的密码",
+                "body": "Ever Works 从不索要密码。在 {name} 上运行以下命令：",
+                "help": "或者允许节点的用户无需密码即可运行，请参阅 Fleet 文档中的“Root actions”。",
+                "windowsTitle": "在 {name} 上执行此操作需要管理员权限",
+                "windowsBody": "在 {name} 上以管理员身份打开的 PowerShell 中运行：",
+                "windowsHelp": "或者以管理员身份运行节点，请参阅 Fleet 文档中的“Root actions”。",
+                "copy": "复制命令",
+                "close": "关闭"
+            },
+            "states": {
+                "asking": "正在询问 {name}…",
+                "slow": "{name} 尚未响应，可能正忙。",
+                "offline": "{name} 已离线。请在它恢复在线后重试。",
+                "consentMissing": "{name} 上的机器管理已关闭，因此无法显示其{family}。请在该计算机上运行以下命令：",
+                "permissionDenied": "只有 {name} 的所有者才能查看或更改其{family}。",
+                "killSwitch": "所有计算机均已停止。在 设置 → Fleet 中解除停止之前，实时操作将暂停。",
+                "killSwitchLastKnown": "所有计算机均已停止，正在显示上次的响应。操作已暂停。",
+                "lastKnown": "{name} 未响应上次刷新，正在显示上次的响应。",
+                "unsupported": "{name} 尚不支持此操作。",
+                "notFound": "此计算机已不在这里。",
+                "failed": "无法读取 {name} 上的{family}。",
+                "tryAgain": "重试"
             }
         },
         "logs": {

@@ -13144,6 +13144,127 @@
                 "failed": "削除できませんでした。"
             }
         },
+        "palette": {
+            "goToComputer": "コンピューター {name} に移動",
+            "servicesOn": "{name} のサービス",
+            "dockerOn": "{name} の Docker",
+            "processesOn": "{name} のプロセス",
+            "portsOn": "{name} のポート",
+            "filesOn": "{name} のファイル"
+        },
+        "nav": {
+            "label": "Fleet"
+        },
+        "placeholder": {
+            "tracker": "プログラムの進捗トラッカー",
+            "sessions": {
+                "title": "セッションは {epic} で利用できるようになります。",
+                "body": "コンピューター上のセッションです。エージェントやシェルを開始し、どこからでも戻ってこられます。",
+                "switchedOff": "このデプロイではセッションがオフになっています。"
+            },
+            "checkouts": {
+                "title": "チェックアウトは {epic} で利用できるようになります。",
+                "body": "コンピューター上のクローンとワークツリー、それぞれの変更内容、整理できるものを表示します。",
+                "switchedOff": "このデプロイではチェックアウトがオフになっています。"
+            },
+            "commands": {
+                "title": "コマンドは {epic} で利用できるようになります。",
+                "body": "1 つのコマンドを 1 台または複数のコンピューターで実行し、すべてのコンピューターの出力を並べて確認できます。",
+                "switchedOff": "このデプロイではコマンドがオフになっています。"
+            },
+            "usage": {
+                "title": "使用量は {epic} で利用できるようになります。",
+                "body": "コンピューターの消費内容（セッション別、コンピューター別のトークンとコスト）がここに表示されます。Fleet ハブ自体はトークンもクレジットも消費しません。",
+                "switchedOff": "このデプロイでは使用量がオフになっています。"
+            },
+            "session": {
+                "title": "セッションページは {epic} で利用できるようになります。",
+                "body": "1 台のコンピューター上の 1 つのセッションをライブで表示します。ターミナル、状態、あなたの対応が必要なことを確認できます。"
+            }
+        },
+        "overview": {
+            "needsALook": {
+                "heading": "要確認",
+                "regionLabel": "要確認: {count, plural, =0 {なし} other {# 件}}",
+                "regionLabelPartial": "要確認: {count, plural, =0 {見つかりませんでした} other {# 件見つかりました}}。ただし、一部のチェックを実行できませんでした",
+                "commandFailed": "うまくいきませんでした。しばらくしてからもう一度お試しください。",
+                "empty": "確認が必要なものはありません。",
+                "failed": "確認が必要なものを読み込めませんでした。",
+                "tryAgain": "再試行",
+                "partial": "一部のチェックを実行できなかったため、このリストは不完全な可能性があります。",
+                "unknownComputer": "コンピューター",
+                "severities": {
+                    "critical": "重大",
+                    "warn": "警告",
+                    "info": "参考"
+                },
+                "since": "{time}から"
+            },
+            "computers": {
+                "heading": "コンピューター",
+                "count": "コンピューター {total, plural, other {# 台}} · オンライン {online} 台",
+                "spendsNothing": "トークンもクレジットも消費しません",
+                "checked": "確認 {time}",
+                "lastSeen": "最終確認 {time}",
+                "neverChecked": "チェックインなし",
+                "nestedVm": "{host} 上の VM",
+                "nestedContainer": "{host} 上のコンテナ",
+                "cpu": "CPU",
+                "memory": "メモリ",
+                "disk": "ディスク",
+                "noValue": "—",
+                "healthUnavailable": "ヘルスの測定値はまだありません",
+                "staleHealth": "{time}の測定値: 最新の確認より古いデータです",
+                "sharedWithYou": "あなたと共有",
+                "favourite": "お気に入り",
+                "listLabel": "コンピューター",
+                "loadFailed": "コンピューターを読み込めませんでした。"
+            },
+            "blockLoading": "読み込み中…",
+            "blockFailed": "ページのこの部分を表示できませんでした。"
+        },
+        "empty": {
+            "title": "コンピューターはまだありません",
+            "body": "コンピューターを登録すると、Ever Works がそこでエージェントを実行し、画面を表示し、ヘルスを見守ることができます。",
+            "add": "コンピューターを追加",
+            "howItWorks": "仕組み"
+        },
+        "states": {
+            "online": "オンライン",
+            "busy": "ビジー",
+            "offline": "オフライン",
+            "offlineSince": "オフライン · 最終確認 {time}",
+            "enrolling": "登録中",
+            "paused": "一時停止中",
+            "disabled": "無効",
+            "draining": "ドレイン中",
+            "quarantined": "隔離中",
+            "throttled": "制限中",
+            "limited": "上限に到達",
+            "upgradeRequired": "アップグレードが必要です",
+            "unknown": "不明"
+        },
+        "stateSentences": {
+            "online": "オンライン",
+            "busy": "ビジー · {jobs, plural, other {ジョブ # 件}}",
+            "busyNoCount": "ビジー",
+            "offline": "オフライン · 最終確認 {lastSeen}",
+            "offlineNever": "オフライン",
+            "enrolling": "最初のチェックインを待っています",
+            "paused": "あなたが一時停止しました",
+            "disabled": "無効",
+            "draining": "現在のジョブを完了中、新しいジョブは受け付けません",
+            "quarantined": "自ら停止しました: {reason}",
+            "quarantinedNoReason": "自ら停止しました",
+            "throttledCpu": "新しい作業を一時停止中: CPU が上限を超えています（{value}% / {limit}%）",
+            "throttledMemory": "新しい作業を一時停止中: メモリが上限を超えています（{value} MB / {limit} MB）",
+            "throttledDisk": "新しい作業を一時停止中: ディスクの空き容量が下限を下回っています（{value} / {limit}）",
+            "throttled": "新しい作業を一時停止中: {reason}",
+            "throttledNoReason": "新しい作業を一時停止中",
+            "limited": "{cli} の上限が {time} にリセットされるのを待っています",
+            "limitedMany": "モデルの上限のリセットを待っています: 最初は {cli}、{time}",
+            "upgradeRequired": "アップグレードが必要です: 更新するまで作業を受け付けません"
+        },
         "history": {
             "heading": "履歴",
             "regionLabel": "{name} のヘルス履歴",
@@ -13597,6 +13718,35 @@
             "palette": {
                 "needsYou": "要対応",
                 "recent": "最近のセッション"
+            }
+        },
+        "actions": {
+            "cancel": "キャンセル",
+            "anyway": "それでも{action}",
+            "typeNameToConfirm": "確認のため {name} と入力してください:",
+            "rootRequired": {
+                "title": "{name} でこの操作を行うにはパスワードが必要です",
+                "body": "Ever Works がパスワードを尋ねることはありません。{name} で次のコマンドを実行してください:",
+                "help": "または、ノードのユーザーがパスワードなしで実行できるように許可してください。Fleet ドキュメントの「Root actions」を参照してください。",
+                "windowsTitle": "{name} でこの操作を行うには管理者権限が必要です",
+                "windowsBody": "{name} で管理者として開いた PowerShell で実行してください:",
+                "windowsHelp": "または、ノードを管理者として実行してください。Fleet ドキュメントの「Root actions」を参照してください。",
+                "copy": "コマンドをコピー",
+                "close": "閉じる"
+            },
+            "states": {
+                "asking": "{name} に問い合わせ中…",
+                "slow": "{name} からまだ応答がありません。ビジー状態の可能性があります。",
+                "offline": "{name} はオフラインです。オンラインに戻ったらもう一度お試しください。",
+                "consentMissing": "{name} のマシン管理はオフになっているため、{family}を表示できません。そのコンピューターで次のコマンドを実行してください:",
+                "permissionDenied": "{name} の{family}を表示または変更できるのは所有者のみです。",
+                "killSwitch": "すべてのコンピューターが停止されています。設定 → Fleet で停止が解除されるまで、ライブ操作は一時停止されます。",
+                "killSwitchLastKnown": "すべてのコンピューターが停止されています。最後の応答を表示しています。操作は一時停止中です。",
+                "lastKnown": "{name} が前回の更新に応答しなかったため、最後の応答を表示しています。",
+                "unsupported": "{name} ではまだこの操作を行えません。",
+                "notFound": "このコンピューターはもうここにはありません。",
+                "failed": "{name} の{family}を読み取れませんでした。",
+                "tryAgain": "再試行"
             }
         },
         "logs": {

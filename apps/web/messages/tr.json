@@ -13144,6 +13144,127 @@
                 "failed": "Silinemedi."
             }
         },
+        "palette": {
+            "goToComputer": "{name} bilgisayarına git",
+            "servicesOn": "{name} üzerindeki hizmetler",
+            "dockerOn": "{name} üzerinde Docker",
+            "processesOn": "{name} üzerindeki süreçler",
+            "portsOn": "{name} üzerindeki portlar",
+            "filesOn": "{name} üzerindeki dosyalar"
+        },
+        "nav": {
+            "label": "Fleet"
+        },
+        "placeholder": {
+            "tracker": "Program takibi",
+            "sessions": {
+                "title": "Oturumlar {epic} ile geliyor.",
+                "body": "Bilgisayarlarınızdaki oturumlar: bir ajan veya kabuk başlatın, her yerden geri dönün.",
+                "switchedOff": "Oturumlar bu dağıtımda kapalı."
+            },
+            "checkouts": {
+                "title": "Çalışma kopyaları {epic} ile geliyor.",
+                "body": "Bilgisayarlarınızdaki klonlar ve worktree’ler, her birinde nelerin değiştiği ve toparlayabilecekleriniz.",
+                "switchedOff": "Çalışma kopyaları bu dağıtımda kapalı."
+            },
+            "commands": {
+                "title": "Komutlar {epic} ile geliyor.",
+                "body": "Bir komutu bir veya birçok bilgisayarda çalıştırın ve tüm bilgisayarların çıktısını yan yana okuyun.",
+                "switchedOff": "Komutlar bu dağıtımda kapalı."
+            },
+            "usage": {
+                "title": "Kullanım {epic} ile geliyor.",
+                "body": "Bilgisayarlarınızın harcadıkları burada gösterilecek: oturum ve bilgisayar başına jeton ve maliyet. Fleet merkezinin kendisi jeton veya kredi harcamaz.",
+                "switchedOff": "Kullanım bu dağıtımda kapalı."
+            },
+            "session": {
+                "title": "Oturum sayfaları {epic} ile geliyor.",
+                "body": "Bir bilgisayardaki bir oturum, canlı olarak: terminali, durumu ve sizden ne istediği."
+            }
+        },
+        "overview": {
+            "needsALook": {
+                "heading": "Göz atmanız gerekenler",
+                "regionLabel": "Göz atmanız gerekenler: {count, plural, =0 {hiçbir şey} one {# öğe} other {# öğe}}",
+                "regionLabelPartial": "Göz atmanız gerekenler: {count, plural, =0 {hiçbir şey bulunmadı} one {# öğe bulundu} other {# öğe bulundu}}, ancak bazı kontroller yapılamadı",
+                "commandFailed": "Bu işe yaramadı. Birazdan yeniden deneyin.",
+                "empty": "Göz atmanız gereken bir şey yok.",
+                "failed": "Göz atmanız gerekenler yüklenemedi.",
+                "tryAgain": "Yeniden dene",
+                "partial": "Bazı kontroller yapılamadı, bu yüzden liste eksik olabilir.",
+                "unknownComputer": "Bir bilgisayar",
+                "severities": {
+                    "critical": "Kritik",
+                    "warn": "Uyarı",
+                    "info": "Not"
+                },
+                "since": "{time} başladı"
+            },
+            "computers": {
+                "heading": "Bilgisayarlar",
+                "count": "{total, plural, one {# bilgisayar} other {# bilgisayar}} · {online} çevrimiçi",
+                "spendsNothing": "Jeton veya kredi harcamaz",
+                "checked": "{time} kontrol edildi",
+                "lastSeen": "son görülme {time}",
+                "neverChecked": "hiç bildirim göndermedi",
+                "nestedVm": "{host} üzerinde sanal bilgisayar",
+                "nestedContainer": "{host} üzerinde container",
+                "cpu": "cpu",
+                "memory": "bellek",
+                "disk": "disk",
+                "noValue": "—",
+                "healthUnavailable": "Henüz sağlık ölçümü yok",
+                "staleHealth": "Ölçüm zamanı: {time}; son kontrolden eski",
+                "sharedWithYou": "Sizinle paylaşıldı",
+                "favourite": "Favori",
+                "listLabel": "Bilgisayarlar",
+                "loadFailed": "Bilgisayarlarınız yüklenemedi."
+            },
+            "blockLoading": "Yükleniyor…",
+            "blockFailed": "Sayfanın bu bölümü gösterilemedi."
+        },
+        "empty": {
+            "title": "Henüz bilgisayar yok",
+            "body": "Bir bilgisayar kaydedin; Ever Works üzerinde ajan çalıştırabilir, ekranını size gösterebilir ve sağlığını izleyebilir.",
+            "add": "Bilgisayar ekle",
+            "howItWorks": "Nasıl çalışır"
+        },
+        "states": {
+            "online": "Çevrimiçi",
+            "busy": "Meşgul",
+            "offline": "Çevrimdışı",
+            "offlineSince": "Çevrimdışı · son görülme {time}",
+            "enrolling": "Kaydediliyor",
+            "paused": "Duraklatıldı",
+            "disabled": "Devre dışı",
+            "draining": "Boşaltılıyor",
+            "quarantined": "Karantinada",
+            "throttled": "Yavaşlatıldı",
+            "limited": "Sınıra ulaşıldı",
+            "upgradeRequired": "Güncelleme gerekli",
+            "unknown": "Bilinmiyor"
+        },
+        "stateSentences": {
+            "online": "Çevrimiçi",
+            "busy": "Meşgul · {jobs, plural, one {# iş} other {# iş}}",
+            "busyNoCount": "Meşgul",
+            "offline": "Çevrimdışı · son görülme {lastSeen}",
+            "offlineNever": "Çevrimdışı",
+            "enrolling": "İlk bildirim bekleniyor",
+            "paused": "Siz duraklattınız",
+            "disabled": "Devre dışı",
+            "draining": "İşlerini bitiriyor, yenilerini almıyor",
+            "quarantined": "Kendini durdurdu: {reason}",
+            "quarantinedNoReason": "Kendini durdurdu",
+            "throttledCpu": "Yeni işler bekletiliyor: CPU üst sınırını aştı (%{value} / %{limit})",
+            "throttledMemory": "Yeni işler bekletiliyor: bellek üst sınırını aştı ({value} MB / {limit} MB)",
+            "throttledDisk": "Yeni işler bekletiliyor: boş disk alanı alt sınırın altında ({value} / {limit})",
+            "throttled": "Yeni işler bekletiliyor: {reason}",
+            "throttledNoReason": "Yeni işler bekletiliyor",
+            "limited": "{cli} sınırının sıfırlanması bekleniyor: {time}",
+            "limitedMany": "Model sınırlarının sıfırlanması bekleniyor: ilki {cli}, {time}",
+            "upgradeRequired": "Güncelleme gerekli: güncellenene kadar iş almaz"
+        },
         "history": {
             "heading": "Geçmiş",
             "regionLabel": "{name} sağlık geçmişi",
@@ -13599,6 +13720,35 @@
                 "recent": "Son oturumlar"
             }
         },
+        "actions": {
+            "cancel": "İptal",
+            "anyway": "Yine de {action}",
+            "typeNameToConfirm": "Onaylamak için {name} yazın:",
+            "rootRequired": {
+                "title": "{name} bunun için parolanıza ihtiyaç duyuyor",
+                "body": "Ever Works parolanızı asla istemez. Bunu {name} üzerinde çalıştırın:",
+                "help": "Ya da düğümün kullanıcısının bunu parolasız çalıştırmasına izin verin: Fleet belgelerinde \"Root actions\" bölümüne bakın.",
+                "windowsTitle": "{name} bunun için yönetici haklarına ihtiyaç duyuyor",
+                "windowsBody": "{name} üzerinde, yönetici olarak açılmış bir PowerShell’de çalıştırın:",
+                "windowsHelp": "Ya da düğümü yönetici olarak çalıştırın: Fleet belgelerinde \"Root actions\" bölümüne bakın.",
+                "copy": "Komutu kopyala",
+                "close": "Kapat"
+            },
+            "states": {
+                "asking": "{name} bilgisayarına soruluyor…",
+                "slow": "{name} henüz yanıt vermedi. Meşgul olabilir.",
+                "offline": "{name} çevrimdışı. Geri geldiğinde yeniden deneyin.",
+                "consentMissing": "{name} üzerinde makine yönetimi kapalı, bu yüzden {family} gösterilemiyor. Orada şunu çalıştırın:",
+                "permissionDenied": "{name} üzerinde {family} yalnızca bilgisayarın sahibi tarafından görülebilir veya değiştirilebilir.",
+                "killSwitch": "Tüm bilgisayarlar durduruldu. Ayarlar → Fleet altında durdurma kaldırılana kadar canlı eylemler duraklatıldı.",
+                "killSwitchLastKnown": "Tüm bilgisayarlar durduruldu: son yanıt gösteriliyor. Eylemler duraklatıldı.",
+                "lastKnown": "{name} son yenilemeye yanıt vermedi: son yanıt gösteriliyor.",
+                "unsupported": "{name} bunu henüz yapamıyor.",
+                "notFound": "Bu bilgisayar artık burada değil.",
+                "failed": "{name} üzerinde {family} okunamadı.",
+                "tryAgain": "Yeniden dene"
+            }
+        },
         "logs": {
             "palette": "{name} üzerindeki günlükler",
             "groups": {
@@ -13881,7 +14031,7 @@
                     "d90": "90 gün"
                 },
                 "totals": "liste fiyatıyla {cost} · {tokens} jeton · {requests} istek",
-                "topModel": "en çok kullanılan model: {model}",
+                "topModel": "ana model: {model}",
                 "tokensOnly": "yalnızca jeton",
                 "unknownModels": "bilinmeyen modellerdeki {count} istek hariç ({models}): yalnızca jeton",
                 "excludedNodes": "Gösterilmiyor: görme izniniz olmayan {count} bilgisayar",

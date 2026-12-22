@@ -13144,6 +13144,127 @@
                 "failed": "Verwijderen is niet gelukt."
             }
         },
+        "palette": {
+            "goToComputer": "Naar computer {name}",
+            "servicesOn": "Services op {name}",
+            "dockerOn": "Docker op {name}",
+            "processesOn": "Processen op {name}",
+            "portsOn": "Poorten op {name}",
+            "filesOn": "Bestanden op {name}"
+        },
+        "nav": {
+            "label": "Fleet"
+        },
+        "placeholder": {
+            "tracker": "Programmaoverzicht",
+            "sessions": {
+                "title": "Sessies komen met {epic}.",
+                "body": "Sessies op je computers: start een agent of een shell en ga er overal vandaan weer naar terug.",
+                "switchedOff": "Sessies zijn uitgeschakeld op deze omgeving."
+            },
+            "checkouts": {
+                "title": "Checkouts komen met {epic}.",
+                "body": "De klonen en worktrees op je computers, wat er in elk is gewijzigd en welke je kunt opruimen.",
+                "switchedOff": "Checkouts zijn uitgeschakeld op deze omgeving."
+            },
+            "commands": {
+                "title": "Opdrachten komen met {epic}.",
+                "body": "Voer één opdracht uit op één of meer computers en lees de uitvoer van alle computers naast elkaar.",
+                "switchedOff": "Opdrachten zijn uitgeschakeld op deze omgeving."
+            },
+            "usage": {
+                "title": "Gebruik komt met {epic}.",
+                "body": "Wat je computers verbruiken, tokens en kosten per sessie en per computer, komt hier te staan. De Fleet-hub zelf kost geen tokens of credits.",
+                "switchedOff": "Gebruik is uitgeschakeld op deze omgeving."
+            },
+            "session": {
+                "title": "Sessiepagina’s komen met {epic}.",
+                "body": "Eén sessie op één computer, live: de terminal, de status en wat de sessie van je nodig heeft."
+            }
+        },
+        "overview": {
+            "needsALook": {
+                "heading": "Te bekijken",
+                "regionLabel": "Te bekijken: {count, plural, =0 {niets} one {# item} other {# items}}",
+                "regionLabelPartial": "Te bekijken: {count, plural, =0 {niets gevonden} one {# item gevonden} other {# items gevonden}}, maar sommige controles konden niet worden uitgevoerd",
+                "commandFailed": "Dat is niet gelukt. Probeer het zo opnieuw.",
+                "empty": "Er is niets te bekijken.",
+                "failed": "De te bekijken items konden niet worden geladen.",
+                "tryAgain": "Opnieuw",
+                "partial": "Sommige controles konden niet worden uitgevoerd, dus deze lijst is mogelijk onvolledig.",
+                "unknownComputer": "Een computer",
+                "severities": {
+                    "critical": "Kritiek",
+                    "warn": "Waarschuwing",
+                    "info": "Opmerking"
+                },
+                "since": "begonnen {time}"
+            },
+            "computers": {
+                "heading": "Computers",
+                "count": "{total, plural, one {# computer} other {# computers}} · {online} online",
+                "spendsNothing": "Kost geen tokens of credits",
+                "checked": "gecontroleerd {time}",
+                "lastSeen": "laatst gezien {time}",
+                "neverChecked": "heeft zich nog nooit gemeld",
+                "nestedVm": "VM op {host}",
+                "nestedContainer": "Container op {host}",
+                "cpu": "cpu",
+                "memory": "ram",
+                "disk": "schijf",
+                "noValue": "—",
+                "healthUnavailable": "Nog geen gezondheidsmeting",
+                "staleHealth": "Meting ({time}): ouder dan de laatste controle",
+                "sharedWithYou": "Met jou gedeeld",
+                "favourite": "Favoriet",
+                "listLabel": "Computers",
+                "loadFailed": "Je computers konden niet worden geladen."
+            },
+            "blockLoading": "Laden…",
+            "blockFailed": "Dit deel van de pagina kon niet worden getoond."
+        },
+        "empty": {
+            "title": "Nog geen computers",
+            "body": "Registreer een computer en Ever Works kan er agents op uitvoeren, je het scherm tonen en de gezondheid in de gaten houden.",
+            "add": "Computer toevoegen",
+            "howItWorks": "Hoe dit werkt"
+        },
+        "states": {
+            "online": "Online",
+            "busy": "Bezet",
+            "offline": "Offline",
+            "offlineSince": "Offline · laatst gezien {time}",
+            "enrolling": "Wordt geregistreerd",
+            "paused": "Gepauzeerd",
+            "disabled": "Uitgeschakeld",
+            "draining": "Wordt leeggemaakt",
+            "quarantined": "In quarantaine",
+            "throttled": "Afgeremd",
+            "limited": "Limiet bereikt",
+            "upgradeRequired": "Upgrade vereist",
+            "unknown": "Onbekend"
+        },
+        "stateSentences": {
+            "online": "Online",
+            "busy": "Bezet · {jobs, plural, one {# job} other {# jobs}}",
+            "busyNoCount": "Bezet",
+            "offline": "Offline · laatst gezien {lastSeen}",
+            "offlineNever": "Offline",
+            "enrolling": "Wacht op de eerste melding",
+            "paused": "Door jou gepauzeerd",
+            "disabled": "Uitgeschakeld",
+            "draining": "Rondt zijn jobs af en neemt geen nieuwe aan",
+            "quarantined": "Heeft zichzelf gestopt: {reason}",
+            "quarantinedNoReason": "Heeft zichzelf gestopt",
+            "throttledCpu": "Nieuw werk gepauzeerd: CPU boven het plafond ({value}% van {limit}%)",
+            "throttledMemory": "Nieuw werk gepauzeerd: geheugen boven het plafond ({value} MB van {limit} MB)",
+            "throttledDisk": "Nieuw werk gepauzeerd: vrije schijfruimte onder de ondergrens ({value} van {limit})",
+            "throttled": "Nieuw werk gepauzeerd: {reason}",
+            "throttledNoReason": "Nieuw werk gepauzeerd",
+            "limited": "Wacht op de reset van de limiet van {cli}: {time}",
+            "limitedMany": "Wacht op de reset van modellimieten: eerst {cli}, {time}",
+            "upgradeRequired": "Upgrade vereist: neemt geen werk aan tot de computer is bijgewerkt"
+        },
         "history": {
             "heading": "Geschiedenis",
             "regionLabel": "Gezondheidsgeschiedenis van {name}",
@@ -13597,6 +13718,35 @@
             "palette": {
                 "needsYou": "Wacht op jou",
                 "recent": "Recente sessies"
+            }
+        },
+        "actions": {
+            "cancel": "Annuleren",
+            "anyway": "Toch: {action}",
+            "typeNameToConfirm": "Typ {name} om te bevestigen:",
+            "rootRequired": {
+                "title": "{name} heeft hiervoor je wachtwoord nodig",
+                "body": "Ever Works vraagt er nooit om. Voer dit uit op {name}:",
+                "help": "Of sta de gebruiker van de node toe het zonder wachtwoord uit te voeren: zie \"Root actions\" in de Fleet-documentatie.",
+                "windowsTitle": "{name} heeft hiervoor beheerdersrechten nodig",
+                "windowsBody": "Voer dit op {name} uit in een PowerShell met verhoogde rechten:",
+                "windowsHelp": "Of voer de node uit als beheerder: zie \"Root actions\" in de Fleet-documentatie.",
+                "copy": "Opdracht kopiëren",
+                "close": "Sluiten"
+            },
+            "states": {
+                "asking": "Opvragen bij {name}…",
+                "slow": "{name} heeft nog niet geantwoord. Misschien is de computer bezet.",
+                "offline": "{name} is offline. Probeer het opnieuw wanneer de computer terug is.",
+                "consentMissing": "Machinebeheer is uitgeschakeld op {name}, dus dit kan niet worden getoond: {family}. Voer dit daar uit:",
+                "permissionDenied": "Alleen de eigenaar van {name} kan dit zien of wijzigen: {family}.",
+                "killSwitch": "Alle computers zijn gestopt. Live-acties zijn gepauzeerd tot de stop is opgeheven onder Instellingen → Fleet.",
+                "killSwitchLastKnown": "Alle computers zijn gestopt. Je ziet het laatste antwoord. Acties zijn gepauzeerd.",
+                "lastKnown": "{name} heeft niet geantwoord op de laatste vernieuwing. Je ziet het laatste antwoord.",
+                "unsupported": "{name} kan dit nog niet.",
+                "notFound": "Deze computer is er niet meer.",
+                "failed": "Op {name} kon dit niet worden gelezen: {family}.",
+                "tryAgain": "Opnieuw"
             }
         },
         "logs": {

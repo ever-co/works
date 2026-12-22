@@ -13200,6 +13200,127 @@
                 "failed": "تعذّر الحذف."
             }
         },
+        "palette": {
+            "goToComputer": "الانتقال إلى الحاسوب {name}",
+            "servicesOn": "الخدمات على {name}",
+            "dockerOn": "Docker على {name}",
+            "processesOn": "العمليات على {name}",
+            "portsOn": "المنافذ على {name}",
+            "filesOn": "الملفات على {name}"
+        },
+        "nav": {
+            "label": "Fleet"
+        },
+        "placeholder": {
+            "tracker": "متتبّع البرنامج",
+            "sessions": {
+                "title": "تصل الجلسات مع {epic}.",
+                "body": "جلسات على حواسيبك: ابدأ وكيلًا أو shell وعُد إليه من أي مكان.",
+                "switchedOff": "الجلسات غير مفعّلة في هذا التثبيت."
+            },
+            "checkouts": {
+                "title": "تصل نسخ العمل مع {epic}.",
+                "body": "النسخ المستنسخة وworktrees على حواسيبك، وما تغيّر في كل منها، وما يمكنك ترتيبه منها.",
+                "switchedOff": "نسخ العمل غير مفعّلة في هذا التثبيت."
+            },
+            "commands": {
+                "title": "تصل الأوامر مع {epic}.",
+                "body": "شغّل أمرًا واحدًا على حاسوب واحد أو أكثر، واقرأ ناتج كل الحواسيب جنبًا إلى جنب.",
+                "switchedOff": "الأوامر غير مفعّلة في هذا التثبيت."
+            },
+            "usage": {
+                "title": "يصل الاستخدام مع {epic}.",
+                "body": "سيظهر هنا ما تنفقه حواسيبك: الرموز والتكلفة لكل جلسة ولكل حاسوب. مركز Fleet نفسه لا يستهلك رموزًا ولا أرصدة.",
+                "switchedOff": "الاستخدام غير مفعّل في هذا التثبيت."
+            },
+            "session": {
+                "title": "تصل صفحات الجلسات مع {epic}.",
+                "body": "جلسة واحدة على حاسوب واحد، مباشرةً: الطرفية وحالتها وما تحتاجه منك."
+            }
+        },
+        "overview": {
+            "needsALook": {
+                "heading": "بحاجة إلى نظرة",
+                "regionLabel": "بحاجة إلى نظرة: {count, plural, =0 {لا شيء} zero {لا شيء} one {عنصر واحد} two {عنصران} few {# عناصر} many {# عنصرًا} other {# عنصر}}",
+                "regionLabelPartial": "بحاجة إلى نظرة: {count, plural, =0 {لم يُعثر على شيء} zero {لم يُعثر على شيء} one {عُثر على عنصر واحد} two {عُثر على عنصرين} few {عُثر على # عناصر} many {عُثر على # عنصرًا} other {عُثر على # عنصر}}، لكن تعذّر إجراء بعض الفحوص",
+                "commandFailed": "لم ينجح ذلك. حاول مرة أخرى بعد قليل.",
+                "empty": "لا شيء بحاجة إلى نظرة.",
+                "failed": "تعذّر تحميل ما هو بحاجة إلى نظرة.",
+                "tryAgain": "إعادة المحاولة",
+                "partial": "تعذّر إجراء بعض الفحوص، لذا قد تكون هذه القائمة غير مكتملة.",
+                "unknownComputer": "حاسوب",
+                "severities": {
+                    "critical": "حرج",
+                    "warn": "تحذير",
+                    "info": "ملاحظة"
+                },
+                "since": "بدأ {time}"
+            },
+            "computers": {
+                "heading": "الحواسيب",
+                "count": "{total, plural, zero {لا حواسيب} one {حاسوب واحد} two {حاسوبان} few {# حواسيب} many {# حاسوبًا} other {# حاسوب}} · المتصلة: {online}",
+                "spendsNothing": "لا يستهلك رموزًا ولا أرصدة",
+                "checked": "آخر تحقق {time}",
+                "lastSeen": "آخر ظهور {time}",
+                "neverChecked": "لم يتصل من قبل",
+                "nestedVm": "حاسوب افتراضي على {host}",
+                "nestedContainer": "حاوية على {host}",
+                "cpu": "cpu",
+                "memory": "الذاكرة",
+                "disk": "القرص",
+                "noValue": "—",
+                "healthUnavailable": "لا توجد قراءة للسلامة بعد",
+                "staleHealth": "وقت القراءة: {time}، وهي أقدم من آخر تحقق",
+                "sharedWithYou": "مُشارَك معك",
+                "favourite": "مفضّل",
+                "listLabel": "الحواسيب",
+                "loadFailed": "تعذّر تحميل حواسيبك."
+            },
+            "blockLoading": "جارٍ التحميل…",
+            "blockFailed": "تعذّر عرض هذا الجزء من الصفحة."
+        },
+        "empty": {
+            "title": "لا توجد حواسيب بعد",
+            "body": "سجّل حاسوبًا ليتمكن Ever Works من تشغيل الوكلاء عليه وعرض شاشته لك ومراقبة سلامته.",
+            "add": "إضافة حاسوب",
+            "howItWorks": "كيف يعمل هذا"
+        },
+        "states": {
+            "online": "متصل",
+            "busy": "مشغول",
+            "offline": "غير متصل",
+            "offlineSince": "غير متصل · آخر ظهور {time}",
+            "enrolling": "قيد التسجيل",
+            "paused": "متوقف مؤقتًا",
+            "disabled": "معطّل",
+            "draining": "قيد التفريغ",
+            "quarantined": "معزول",
+            "throttled": "مُبطَّأ",
+            "limited": "تم بلوغ الحد",
+            "upgradeRequired": "التحديث مطلوب",
+            "unknown": "غير معروف"
+        },
+        "stateSentences": {
+            "online": "متصل",
+            "busy": "مشغول · {jobs, plural, zero {لا وظائف} one {وظيفة واحدة} two {وظيفتان} few {# وظائف} many {# وظيفة} other {# وظيفة}}",
+            "busyNoCount": "مشغول",
+            "offline": "غير متصل · آخر ظهور {lastSeen}",
+            "offlineNever": "غير متصل",
+            "enrolling": "بانتظار أول اتصال من الحاسوب",
+            "paused": "متوقف مؤقتًا بطلب منك",
+            "disabled": "معطّل",
+            "draining": "ينهي وظائفه ولا يستقبل وظائف جديدة",
+            "quarantined": "أوقف نفسه: {reason}",
+            "quarantinedNoReason": "أوقف نفسه",
+            "throttledCpu": "العمل الجديد متوقف مؤقتًا: استخدام CPU فوق حده الأقصى ({value}% من {limit}%)",
+            "throttledMemory": "العمل الجديد متوقف مؤقتًا: استخدام الذاكرة فوق حده الأقصى ({value} MB من {limit} MB)",
+            "throttledDisk": "العمل الجديد متوقف مؤقتًا: المساحة الحرة على القرص تحت حدها الأدنى ({value} من {limit})",
+            "throttled": "العمل الجديد متوقف مؤقتًا: {reason}",
+            "throttledNoReason": "العمل الجديد متوقف مؤقتًا",
+            "limited": "بانتظار تجدد حد {cli}: {time}",
+            "limitedMany": "بانتظار تجدد حدود النماذج: الأول {cli}، {time}",
+            "upgradeRequired": "التحديث مطلوب: لا يستقبل أي عمل حتى يُحدَّث"
+        },
         "history": {
             "heading": "السجل الزمني",
             "regionLabel": "السجل الزمني لسلامة {name}",
@@ -13655,6 +13776,35 @@
                 "recent": "الجلسات الأخيرة"
             }
         },
+        "actions": {
+            "cancel": "إلغاء",
+            "anyway": "{action} رغم ذلك",
+            "typeNameToConfirm": "اكتب {name} للتأكيد:",
+            "rootRequired": {
+                "title": "يحتاج {name} إلى كلمة مرورك لهذا الإجراء",
+                "body": "لا يطلبها Ever Works أبدًا. شغّل هذا الأمر على {name}:",
+                "help": "أو اسمح لمستخدم العقدة بتشغيله بلا كلمة مرور: راجع «Root actions» في وثائق Fleet.",
+                "windowsTitle": "يحتاج {name} إلى صلاحيات المسؤول لهذا الإجراء",
+                "windowsBody": "شغّل هذا في PowerShell بصلاحيات المسؤول على {name}:",
+                "windowsHelp": "أو شغّل العقدة بصلاحيات المسؤول: راجع «Root actions» في وثائق Fleet.",
+                "copy": "نسخ الأمر",
+                "close": "إغلاق"
+            },
+            "states": {
+                "asking": "جارٍ سؤال {name}…",
+                "slow": "لم يستجب {name} بعد. قد يكون مشغولًا.",
+                "offline": "{name} غير متصل. حاول مرة أخرى عندما يعود.",
+                "consentMissing": "إدارة الجهاز غير مفعّلة على {name}، لذا لا يمكن عرض {family}. شغّل هذا الأمر هناك:",
+                "permissionDenied": "وحده مالك {name} يمكنه عرض {family} أو تغييرها.",
+                "killSwitch": "كل الحواسيب متوقفة. الإجراءات المباشرة متوقفة مؤقتًا حتى يُلغى الإيقاف من الإعدادات → Fleet.",
+                "killSwitchLastKnown": "كل الحواسيب متوقفة: يُعرض آخر رد. الإجراءات متوقفة مؤقتًا.",
+                "lastKnown": "لم يستجب {name} لآخر تحديث: يُعرض آخر رد.",
+                "unsupported": "لا يمكن لـ {name} فعل ذلك بعد.",
+                "notFound": "لم يعد هذا الحاسوب موجودًا هنا.",
+                "failed": "تعذّرت قراءة {family} على {name}.",
+                "tryAgain": "إعادة المحاولة"
+            }
+        },
         "logs": {
             "palette": "السجلات على {name}",
             "groups": {
@@ -13937,7 +14087,7 @@
                     "d90": "90 يومًا"
                 },
                 "totals": "{cost} بسعر القائمة · الرموز: {tokens} · الطلبات: {requests}",
-                "topModel": "النموذج الأكثر استخدامًا: {model}",
+                "topModel": "النموذج الرئيسي: {model}",
                 "tokensOnly": "الرموز فقط",
                 "unknownModels": "لا يشمل الطلبات على نماذج غير معروفة ({models})، وعددها {count}: الرموز فقط",
                 "excludedNodes": "غير معروضة: حواسيب لا يحق لك رؤيتها ({count})",

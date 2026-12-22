@@ -13144,6 +13144,127 @@
                 "failed": "삭제할 수 없습니다."
             }
         },
+        "palette": {
+            "goToComputer": "컴퓨터 {name}(으)로 이동",
+            "servicesOn": "{name}의 서비스",
+            "dockerOn": "{name}의 Docker",
+            "processesOn": "{name}의 프로세스",
+            "portsOn": "{name}의 포트",
+            "filesOn": "{name}의 파일"
+        },
+        "nav": {
+            "label": "Fleet"
+        },
+        "placeholder": {
+            "tracker": "프로그램 진행 상황 추적",
+            "sessions": {
+                "title": "세션은 {epic}에서 제공될 예정입니다.",
+                "body": "내 컴퓨터의 세션입니다. 에이전트나 셸을 시작하고 어디서든 다시 돌아올 수 있습니다.",
+                "switchedOff": "이 배포에서는 세션이 꺼져 있습니다."
+            },
+            "checkouts": {
+                "title": "체크아웃은 {epic}에서 제공될 예정입니다.",
+                "body": "내 컴퓨터의 클론과 워크트리, 각각의 변경 내용, 정리할 수 있는 항목을 보여 줍니다.",
+                "switchedOff": "이 배포에서는 체크아웃이 꺼져 있습니다."
+            },
+            "commands": {
+                "title": "명령은 {epic}에서 제공될 예정입니다.",
+                "body": "하나의 명령을 한 대 또는 여러 대의 컴퓨터에서 실행하고, 모든 컴퓨터의 출력을 나란히 확인하세요.",
+                "switchedOff": "이 배포에서는 명령이 꺼져 있습니다."
+            },
+            "usage": {
+                "title": "사용량은 {epic}에서 제공될 예정입니다.",
+                "body": "내 컴퓨터가 사용한 내용(세션별, 컴퓨터별 토큰과 비용)이 여기에 표시됩니다. Fleet 허브 자체는 토큰이나 크레딧을 사용하지 않습니다.",
+                "switchedOff": "이 배포에서는 사용량이 꺼져 있습니다."
+            },
+            "session": {
+                "title": "세션 페이지는 {epic}에서 제공될 예정입니다.",
+                "body": "한 컴퓨터의 한 세션을 실시간으로 보여 줍니다. 터미널, 상태, 그리고 내가 처리해야 할 일을 확인할 수 있습니다."
+            }
+        },
+        "overview": {
+            "needsALook": {
+                "heading": "확인 필요",
+                "regionLabel": "확인 필요: {count, plural, =0 {없음} other {항목 #개}}",
+                "regionLabelPartial": "확인 필요: {count, plural, =0 {발견된 항목 없음} other {항목 #개 발견}}, 단 일부 검사를 실행할 수 없었습니다",
+                "commandFailed": "작동하지 않았습니다. 잠시 후 다시 시도하세요.",
+                "empty": "확인이 필요한 항목이 없습니다.",
+                "failed": "확인이 필요한 항목을 불러올 수 없습니다.",
+                "tryAgain": "다시 시도",
+                "partial": "일부 검사를 실행할 수 없어 이 목록이 완전하지 않을 수 있습니다.",
+                "unknownComputer": "컴퓨터",
+                "severities": {
+                    "critical": "심각",
+                    "warn": "경고",
+                    "info": "참고"
+                },
+                "since": "{time}부터"
+            },
+            "computers": {
+                "heading": "컴퓨터",
+                "count": "컴퓨터 {total, plural, other {#대}} · 온라인 {online}대",
+                "spendsNothing": "토큰이나 크레딧을 사용하지 않음",
+                "checked": "확인 {time}",
+                "lastSeen": "마지막 확인 {time}",
+                "neverChecked": "체크인한 적 없음",
+                "nestedVm": "{host}의 VM",
+                "nestedContainer": "{host}의 컨테이너",
+                "cpu": "CPU",
+                "memory": "메모리",
+                "disk": "디스크",
+                "noValue": "—",
+                "healthUnavailable": "아직 상태 측정값이 없습니다",
+                "staleHealth": "{time} 측정값: 마지막 확인보다 오래됨",
+                "sharedWithYou": "나와 공유됨",
+                "favourite": "즐겨찾기",
+                "listLabel": "컴퓨터",
+                "loadFailed": "컴퓨터를 불러올 수 없습니다."
+            },
+            "blockLoading": "불러오는 중…",
+            "blockFailed": "페이지의 이 부분을 표시할 수 없습니다."
+        },
+        "empty": {
+            "title": "아직 컴퓨터가 없습니다",
+            "body": "컴퓨터를 등록하면 Ever Works가 그 컴퓨터에서 에이전트를 실행하고, 화면을 보여 주고, 상태를 지켜볼 수 있습니다.",
+            "add": "컴퓨터 추가",
+            "howItWorks": "작동 방식"
+        },
+        "states": {
+            "online": "온라인",
+            "busy": "사용 중",
+            "offline": "오프라인",
+            "offlineSince": "오프라인 · 마지막 확인 {time}",
+            "enrolling": "등록 중",
+            "paused": "일시 중지됨",
+            "disabled": "비활성화됨",
+            "draining": "드레인 중",
+            "quarantined": "격리됨",
+            "throttled": "제한됨",
+            "limited": "한도 도달",
+            "upgradeRequired": "업그레이드 필요",
+            "unknown": "알 수 없음"
+        },
+        "stateSentences": {
+            "online": "온라인",
+            "busy": "사용 중 · {jobs, plural, other {작업 #개}}",
+            "busyNoCount": "사용 중",
+            "offline": "오프라인 · 마지막 확인 {lastSeen}",
+            "offlineNever": "오프라인",
+            "enrolling": "첫 체크인을 기다리는 중",
+            "paused": "내가 일시 중지함",
+            "disabled": "비활성화됨",
+            "draining": "진행 중인 작업을 마무리하는 중이며 새 작업은 받지 않음",
+            "quarantined": "스스로 중지함: {reason}",
+            "quarantinedNoReason": "스스로 중지함",
+            "throttledCpu": "새 작업 일시 중지 중: CPU가 상한을 초과했습니다({value}% / {limit}%)",
+            "throttledMemory": "새 작업 일시 중지 중: 메모리가 상한을 초과했습니다({value} MB / {limit} MB)",
+            "throttledDisk": "새 작업 일시 중지 중: 디스크 여유 공간이 하한보다 적습니다({value} / {limit})",
+            "throttled": "새 작업 일시 중지 중: {reason}",
+            "throttledNoReason": "새 작업 일시 중지 중",
+            "limited": "{cli}의 한도가 {time}에 초기화되기를 기다리는 중",
+            "limitedMany": "모델 한도가 초기화되기를 기다리는 중: 첫 번째는 {cli}, {time}",
+            "upgradeRequired": "업그레이드 필요: 업데이트할 때까지 작업을 받지 않음"
+        },
         "history": {
             "heading": "기록",
             "regionLabel": "{name}의 상태 기록",
@@ -13597,6 +13718,35 @@
             "palette": {
                 "needsYou": "조치 필요",
                 "recent": "최근 세션"
+            }
+        },
+        "actions": {
+            "cancel": "취소",
+            "anyway": "그래도 {action}",
+            "typeNameToConfirm": "확인하려면 {name}을(를) 입력하세요:",
+            "rootRequired": {
+                "title": "{name}에서 이 작업을 하려면 비밀번호가 필요합니다",
+                "body": "Ever Works는 비밀번호를 절대 묻지 않습니다. {name}에서 다음 명령을 실행하세요:",
+                "help": "또는 노드의 사용자가 비밀번호 없이 실행할 수 있도록 허용하세요. Fleet 문서의 \"Root actions\"를 참조하세요.",
+                "windowsTitle": "{name}에서 이 작업을 하려면 관리자 권한이 필요합니다",
+                "windowsBody": "{name}에서 관리자 권한으로 연 PowerShell에 실행하세요:",
+                "windowsHelp": "또는 노드를 관리자 권한으로 실행하세요. Fleet 문서의 \"Root actions\"를 참조하세요.",
+                "copy": "명령 복사",
+                "close": "닫기"
+            },
+            "states": {
+                "asking": "{name}에 요청하는 중…",
+                "slow": "{name}이(가) 아직 응답하지 않았습니다. 사용 중일 수 있습니다.",
+                "offline": "{name}은(는) 오프라인입니다. 다시 연결되면 다시 시도하세요.",
+                "consentMissing": "{name}의 머신 관리가 꺼져 있어 다음을 표시할 수 없습니다: {family}. 해당 컴퓨터에서 다음 명령을 실행하세요:",
+                "permissionDenied": "{name}의 소유자만 다음을 보거나 변경할 수 있습니다: {family}.",
+                "killSwitch": "모든 컴퓨터가 중지되었습니다. 설정 → Fleet에서 중지가 해제될 때까지 실시간 작업이 일시 중지됩니다.",
+                "killSwitchLastKnown": "모든 컴퓨터가 중지되었습니다. 마지막 응답을 표시하고 있으며, 작업은 일시 중지되었습니다.",
+                "lastKnown": "{name}이(가) 마지막 새로 고침에 응답하지 않아 마지막 응답을 표시합니다.",
+                "unsupported": "{name}은(는) 아직 이 작업을 할 수 없습니다.",
+                "notFound": "이 컴퓨터는 더 이상 여기에 없습니다.",
+                "failed": "{name}에서 다음을 읽을 수 없습니다: {family}.",
+                "tryAgain": "다시 시도"
             }
         },
         "logs": {

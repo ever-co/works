@@ -13144,6 +13144,127 @@
                 "failed": "Tidak dapat dihapus."
             }
         },
+        "palette": {
+            "goToComputer": "Buka komputer {name}",
+            "servicesOn": "Layanan di {name}",
+            "dockerOn": "Docker di {name}",
+            "processesOn": "Proses di {name}",
+            "portsOn": "Port di {name}",
+            "filesOn": "File di {name}"
+        },
+        "nav": {
+            "label": "Fleet"
+        },
+        "placeholder": {
+            "tracker": "Pelacak program",
+            "sessions": {
+                "title": "Sesi hadir bersama {epic}.",
+                "body": "Sesi di komputer Anda: mulai agen atau shell, lalu kembali ke sana dari mana saja.",
+                "switchedOff": "Sesi dinonaktifkan di penerapan ini."
+            },
+            "checkouts": {
+                "title": "Checkout hadir bersama {epic}.",
+                "body": "Klon dan worktree di komputer Anda, apa yang berubah di masing-masing, dan yang dapat Anda rapikan.",
+                "switchedOff": "Checkout dinonaktifkan di penerapan ini."
+            },
+            "commands": {
+                "title": "Perintah hadir bersama {epic}.",
+                "body": "Jalankan satu perintah di satu atau banyak komputer, dan baca keluaran setiap komputer secara berdampingan.",
+                "switchedOff": "Perintah dinonaktifkan di penerapan ini."
+            },
+            "usage": {
+                "title": "Penggunaan hadir bersama {epic}.",
+                "body": "Apa yang dipakai komputer Anda (token dan biaya per sesi dan per komputer) akan ditampilkan di sini. Hub Fleet sendiri tidak memakai token atau kredit.",
+                "switchedOff": "Penggunaan dinonaktifkan di penerapan ini."
+            },
+            "session": {
+                "title": "Halaman sesi hadir bersama {epic}.",
+                "body": "Satu sesi di satu komputer, secara langsung: terminalnya, statusnya, dan apa yang dibutuhkannya dari Anda."
+            }
+        },
+        "overview": {
+            "needsALook": {
+                "heading": "Perlu diperiksa",
+                "regionLabel": "Perlu diperiksa: {count, plural, =0 {tidak ada} other {# item}}",
+                "regionLabelPartial": "Perlu diperiksa: {count, plural, =0 {tidak ada yang ditemukan} other {# item ditemukan}}, tetapi beberapa pemeriksaan tidak dapat dijalankan",
+                "commandFailed": "Itu tidak berhasil. Coba lagi sebentar lagi.",
+                "empty": "Tidak ada yang perlu diperiksa.",
+                "failed": "Tidak dapat memuat apa yang perlu diperiksa.",
+                "tryAgain": "Coba lagi",
+                "partial": "Beberapa pemeriksaan tidak dapat dijalankan, jadi daftar ini mungkin tidak lengkap.",
+                "unknownComputer": "Sebuah komputer",
+                "severities": {
+                    "critical": "Kritis",
+                    "warn": "Peringatan",
+                    "info": "Catatan"
+                },
+                "since": "sejak {time}"
+            },
+            "computers": {
+                "heading": "Komputer",
+                "count": "{total, plural, other {# komputer}} · {online} terhubung",
+                "spendsNothing": "Tidak memakai token atau kredit",
+                "checked": "diperiksa {time}",
+                "lastSeen": "terakhir terlihat {time}",
+                "neverChecked": "belum pernah melapor",
+                "nestedVm": "VM di {host}",
+                "nestedContainer": "Kontainer di {host}",
+                "cpu": "cpu",
+                "memory": "memori",
+                "disk": "disk",
+                "noValue": "—",
+                "healthUnavailable": "Belum ada data kesehatan",
+                "staleHealth": "Data dari {time}: lebih lama dari pemeriksaan terakhir",
+                "sharedWithYou": "Dibagikan dengan Anda",
+                "favourite": "Favorit",
+                "listLabel": "Komputer",
+                "loadFailed": "Tidak dapat memuat komputer Anda."
+            },
+            "blockLoading": "Memuat…",
+            "blockFailed": "Bagian halaman ini tidak dapat ditampilkan."
+        },
+        "empty": {
+            "title": "Belum ada komputer",
+            "body": "Daftarkan komputer agar Ever Works dapat menjalankan agen di sana, menampilkan layarnya kepada Anda, dan memantau kesehatannya.",
+            "add": "Tambahkan komputer",
+            "howItWorks": "Cara kerjanya"
+        },
+        "states": {
+            "online": "Terhubung",
+            "busy": "Sibuk",
+            "offline": "Terputus",
+            "offlineSince": "Terputus · terakhir terlihat {time}",
+            "enrolling": "Mendaftar",
+            "paused": "Dijeda",
+            "disabled": "Dinonaktifkan",
+            "draining": "Sedang dikosongkan",
+            "quarantined": "Dikarantina",
+            "throttled": "Dibatasi",
+            "limited": "Batas tercapai",
+            "upgradeRequired": "Perlu pembaruan",
+            "unknown": "Tidak diketahui"
+        },
+        "stateSentences": {
+            "online": "Terhubung",
+            "busy": "Sibuk · {jobs, plural, other {# job}}",
+            "busyNoCount": "Sibuk",
+            "offline": "Terputus · terakhir terlihat {lastSeen}",
+            "offlineNever": "Terputus",
+            "enrolling": "Menunggu laporan pertama",
+            "paused": "Dijeda oleh Anda",
+            "disabled": "Dinonaktifkan",
+            "draining": "Menyelesaikan job yang ada, tidak menerima yang baru",
+            "quarantined": "Berhenti sendiri: {reason}",
+            "quarantinedNoReason": "Berhenti sendiri",
+            "throttledCpu": "Menjeda pekerjaan baru: CPU melebihi batas atas ({value}% / {limit}%)",
+            "throttledMemory": "Menjeda pekerjaan baru: memori melebihi batas atas ({value} MB / {limit} MB)",
+            "throttledDisk": "Menjeda pekerjaan baru: ruang disk kosong di bawah batas bawah ({value} / {limit})",
+            "throttled": "Menjeda pekerjaan baru: {reason}",
+            "throttledNoReason": "Menjeda pekerjaan baru",
+            "limited": "Menunggu batas {cli} direset pada {time}",
+            "limitedMany": "Menunggu batas model direset: yang pertama {cli}, pada {time}",
+            "upgradeRequired": "Perlu pembaruan: tidak menerima pekerjaan sampai diperbarui"
+        },
         "history": {
             "heading": "Riwayat",
             "regionLabel": "Riwayat kesehatan {name}",
@@ -13597,6 +13718,35 @@
             "palette": {
                 "needsYou": "Perlu tindakan",
                 "recent": "Sesi terbaru"
+            }
+        },
+        "actions": {
+            "cancel": "Batal",
+            "anyway": "Tetap {action}",
+            "typeNameToConfirm": "Ketik {name} untuk mengonfirmasi:",
+            "rootRequired": {
+                "title": "{name} memerlukan kata sandi Anda untuk ini",
+                "body": "Ever Works tidak pernah memintanya. Jalankan ini di {name}:",
+                "help": "Atau izinkan pengguna node menjalankannya tanpa kata sandi: lihat “Root actions” di dokumentasi Fleet.",
+                "windowsTitle": "{name} memerlukan hak administrator untuk ini",
+                "windowsBody": "Jalankan di PowerShell sebagai administrator di {name}:",
+                "windowsHelp": "Atau jalankan node sebagai administrator: lihat “Root actions” di dokumentasi Fleet.",
+                "copy": "Salin perintah",
+                "close": "Tutup"
+            },
+            "states": {
+                "asking": "Menanyakan ke {name}…",
+                "slow": "{name} belum menjawab. Mungkin sedang sibuk.",
+                "offline": "{name} terputus. Coba lagi saat sudah terhubung kembali.",
+                "consentMissing": "Pengelolaan mesin dinonaktifkan di {name}, jadi {family} di dalamnya tidak dapat ditampilkan. Jalankan ini di sana:",
+                "permissionDenied": "Hanya pemilik {name} yang dapat melihat atau mengubah {family} di dalamnya.",
+                "killSwitch": "Semua komputer dihentikan. Tindakan langsung dijeda sampai penghentian dicabut di Pengaturan → Fleet.",
+                "killSwitchLastKnown": "Semua komputer dihentikan, menampilkan jawaban terakhir. Tindakan dijeda.",
+                "lastKnown": "{name} tidak menjawab penyegaran terakhir, menampilkan jawaban terakhir.",
+                "unsupported": "{name} belum dapat melakukan ini.",
+                "notFound": "Komputer ini sudah tidak ada di sini.",
+                "failed": "Tidak dapat membaca {family} di {name}.",
+                "tryAgain": "Coba lagi"
             }
         },
         "logs": {

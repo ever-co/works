@@ -13144,6 +13144,127 @@
                 "failed": "Nie udało się usunąć."
             }
         },
+        "palette": {
+            "goToComputer": "Przejdź do komputera {name}",
+            "servicesOn": "Usługi na {name}",
+            "dockerOn": "Docker na {name}",
+            "processesOn": "Procesy na {name}",
+            "portsOn": "Porty na {name}",
+            "filesOn": "Pliki na {name}"
+        },
+        "nav": {
+            "label": "Fleet"
+        },
+        "placeholder": {
+            "tracker": "Postęp programu",
+            "sessions": {
+                "title": "Sesje pojawią się wraz z {epic}.",
+                "body": "Sesje na Twoich komputerach: uruchom agenta lub powłokę i wracaj do nich z dowolnego miejsca.",
+                "switchedOff": "Sesje są wyłączone w tym wdrożeniu."
+            },
+            "checkouts": {
+                "title": "Checkouty pojawią się wraz z {epic}.",
+                "body": "Klony i worktree na Twoich komputerach, zmiany w każdym z nich oraz te, które można posprzątać.",
+                "switchedOff": "Checkouty są wyłączone w tym wdrożeniu."
+            },
+            "commands": {
+                "title": "Polecenia pojawią się wraz z {epic}.",
+                "body": "Uruchom jedno polecenie na jednym lub wielu komputerach i porównaj dane wyjściowe każdego z nich obok siebie.",
+                "switchedOff": "Polecenia są wyłączone w tym wdrożeniu."
+            },
+            "usage": {
+                "title": "Użycie pojawi się wraz z {epic}.",
+                "body": "Tutaj zobaczysz, ile zużywają Twoje komputery: tokeny i koszt na sesję i na komputer. Sama strona Fleet nie zużywa tokenów ani kredytów.",
+                "switchedOff": "Użycie jest wyłączone w tym wdrożeniu."
+            },
+            "session": {
+                "title": "Strony sesji pojawią się wraz z {epic}.",
+                "body": "Jedna sesja na jednym komputerze, na żywo: jej terminal, stan i to, czego od Ciebie potrzebuje."
+            }
+        },
+        "overview": {
+            "needsALook": {
+                "heading": "Wymaga uwagi",
+                "regionLabel": "Wymaga uwagi: {count, plural, =0 {nic} one {# element} few {# elementy} many {# elementów} other {# elementu}}",
+                "regionLabelPartial": "Wymaga uwagi: {count, plural, =0 {nic nie znaleziono} one {znaleziono # element} few {znaleziono # elementy} many {znaleziono # elementów} other {znaleziono # elementu}}, ale niektórych sprawdzeń nie udało się wykonać",
+                "commandFailed": "To się nie udało. Spróbuj ponownie za chwilę.",
+                "empty": "Nic nie wymaga uwagi.",
+                "failed": "Nie udało się wczytać listy tego, co wymaga uwagi.",
+                "tryAgain": "Spróbuj ponownie",
+                "partial": "Niektórych sprawdzeń nie udało się wykonać, więc ta lista może być niepełna.",
+                "unknownComputer": "Komputer",
+                "severities": {
+                    "critical": "Krytyczne",
+                    "warn": "Ostrzeżenie",
+                    "info": "Uwaga"
+                },
+                "since": "zaczęło się {time}"
+            },
+            "computers": {
+                "heading": "Komputery",
+                "count": "{total, plural, one {# komputer} few {# komputery} many {# komputerów} other {# komputera}} · połączone: {online}",
+                "spendsNothing": "Nie zużywa tokenów ani kredytów",
+                "checked": "sprawdzony {time}",
+                "lastSeen": "ostatnio widziany {time}",
+                "neverChecked": "jeszcze się nie zgłosił",
+                "nestedVm": "Maszyna wirtualna na {host}",
+                "nestedContainer": "Kontener na {host}",
+                "cpu": "cpu",
+                "memory": "pam.",
+                "disk": "dysk",
+                "noValue": "—",
+                "healthUnavailable": "Nie ma jeszcze odczytu kondycji",
+                "staleHealth": "Odczyt: {time}, starszy niż ostatnie sprawdzenie",
+                "sharedWithYou": "Udostępniony Tobie",
+                "favourite": "Ulubiony",
+                "listLabel": "Komputery",
+                "loadFailed": "Nie udało się wczytać Twoich komputerów."
+            },
+            "blockLoading": "Wczytywanie…",
+            "blockFailed": "Nie udało się pokazać tej części strony."
+        },
+        "empty": {
+            "title": "Nie ma jeszcze komputerów",
+            "body": "Zarejestruj komputer, a Ever Works będzie mógł uruchamiać na nim agentów, pokazywać jego ekran i pilnować jego kondycji.",
+            "add": "Dodaj komputer",
+            "howItWorks": "Jak to działa"
+        },
+        "states": {
+            "online": "Połączony",
+            "busy": "Zajęty",
+            "offline": "Rozłączony",
+            "offlineSince": "Rozłączony · ostatnio widziany {time}",
+            "enrolling": "Rejestruje się",
+            "paused": "Wstrzymany",
+            "disabled": "Wyłączony",
+            "draining": "Opróżniany",
+            "quarantined": "W kwarantannie",
+            "throttled": "Spowolniony",
+            "limited": "Limit osiągnięty",
+            "upgradeRequired": "Wymaga aktualizacji",
+            "unknown": "Nieznany"
+        },
+        "stateSentences": {
+            "online": "Połączony",
+            "busy": "Zajęty · {jobs, plural, one {# zlecenie} few {# zlecenia} many {# zleceń} other {# zlecenia}}",
+            "busyNoCount": "Zajęty",
+            "offline": "Rozłączony · ostatnio widziany {lastSeen}",
+            "offlineNever": "Rozłączony",
+            "enrolling": "Czeka na pierwsze zgłoszenie",
+            "paused": "Wstrzymany przez Ciebie",
+            "disabled": "Wyłączony",
+            "draining": "Kończy swoje zlecenia, nie przyjmuje nowych",
+            "quarantined": "Zatrzymał się sam: {reason}",
+            "quarantinedNoReason": "Zatrzymał się sam",
+            "throttledCpu": "Wstrzymuje nowe zlecenia: CPU powyżej górnego limitu ({value}% z {limit}%)",
+            "throttledMemory": "Wstrzymuje nowe zlecenia: pamięć powyżej górnego limitu ({value} MB z {limit} MB)",
+            "throttledDisk": "Wstrzymuje nowe zlecenia: wolne miejsce na dysku poniżej dolnego limitu ({value} z {limit})",
+            "throttled": "Wstrzymuje nowe zlecenia: {reason}",
+            "throttledNoReason": "Wstrzymuje nowe zlecenia",
+            "limited": "Czeka na odnowienie limitu {cli} ({time})",
+            "limitedMany": "Czeka na odnowienie limitów modeli, najpierw {cli} ({time})",
+            "upgradeRequired": "Wymaga aktualizacji: do tego czasu nie przyjmuje zleceń"
+        },
         "history": {
             "heading": "Historia",
             "regionLabel": "Historia kondycji {name}",
@@ -13597,6 +13718,35 @@
             "palette": {
                 "needsYou": "Czeka na Ciebie",
                 "recent": "Ostatnie sesje"
+            }
+        },
+        "actions": {
+            "cancel": "Anuluj",
+            "anyway": "{action} mimo to",
+            "typeNameToConfirm": "Wpisz {name}, aby potwierdzić:",
+            "rootRequired": {
+                "title": "{name} wymaga do tego Twojego hasła",
+                "body": "Ever Works nigdy o nie nie prosi. Uruchom to na {name}:",
+                "help": "Możesz też zezwolić użytkownikowi węzła na uruchamianie tego bez hasła: zobacz „Root actions” w dokumentacji Fleet.",
+                "windowsTitle": "{name} wymaga do tego uprawnień administratora",
+                "windowsBody": "Uruchom w PowerShell jako administrator na {name}:",
+                "windowsHelp": "Możesz też uruchomić węzeł jako administrator: zobacz „Root actions” w dokumentacji Fleet.",
+                "copy": "Kopiuj polecenie",
+                "close": "Zamknij"
+            },
+            "states": {
+                "asking": "Wysyłanie zapytania do {name}…",
+                "slow": "{name} jeszcze nie odpowiada. Może być zajęty.",
+                "offline": "{name} jest rozłączony. Spróbuj ponownie, gdy wróci.",
+                "consentMissing": "Zarządzanie jest wyłączone na {name}, więc nie można pokazać: {family}. Uruchom tam to polecenie:",
+                "permissionDenied": "Tylko właściciel {name} może to zobaczyć lub zmienić: {family}.",
+                "killSwitch": "Wszystkie komputery są zatrzymane. Działania na żywo są wstrzymane, dopóki zatrzymanie nie zostanie odwołane w Ustawienia → Fleet.",
+                "killSwitchLastKnown": "Wszystkie komputery są zatrzymane: pokazano ostatnią odpowiedź. Działania są wstrzymane.",
+                "lastKnown": "{name} nie odpowiedział na ostatnie odświeżenie: pokazano ostatnią odpowiedź.",
+                "unsupported": "{name} jeszcze tego nie potrafi.",
+                "notFound": "Tego komputera już tu nie ma.",
+                "failed": "Nie udało się odczytać na {name}: {family}.",
+                "tryAgain": "Spróbuj ponownie"
             }
         },
         "logs": {

@@ -13143,6 +13143,127 @@
                 "failed": "Suppression impossible."
             }
         },
+        "palette": {
+            "goToComputer": "Aller à l’ordinateur {name}",
+            "servicesOn": "Services sur {name}",
+            "dockerOn": "Docker sur {name}",
+            "processesOn": "Processus sur {name}",
+            "portsOn": "Ports sur {name}",
+            "filesOn": "Fichiers sur {name}"
+        },
+        "nav": {
+            "label": "Fleet"
+        },
+        "placeholder": {
+            "tracker": "Suivi du programme",
+            "sessions": {
+                "title": "Les sessions arrivent avec {epic}.",
+                "body": "Des sessions sur vos ordinateurs : démarrez un agent ou un shell et retrouvez-le de n’importe où.",
+                "switchedOff": "Les sessions sont désactivées sur ce déploiement."
+            },
+            "checkouts": {
+                "title": "Les checkouts arrivent avec {epic}.",
+                "body": "Les clones et worktrees sur vos ordinateurs, ce qui a changé dans chacun et ceux que vous pouvez nettoyer.",
+                "switchedOff": "Les checkouts sont désactivés sur ce déploiement."
+            },
+            "commands": {
+                "title": "Les commandes arrivent avec {epic}.",
+                "body": "Exécutez une commande sur un ou plusieurs ordinateurs et lisez la sortie de chacun côte à côte.",
+                "switchedOff": "Les commandes sont désactivées sur ce déploiement."
+            },
+            "usage": {
+                "title": "L’utilisation arrive avec {epic}.",
+                "body": "Ce que consomment vos ordinateurs (jetons et coût par session et par ordinateur) s’affichera ici. Le hub Fleet lui-même ne consomme ni jetons ni crédits.",
+                "switchedOff": "L’utilisation est désactivée sur ce déploiement."
+            },
+            "session": {
+                "title": "Les pages de session arrivent avec {epic}.",
+                "body": "Une session sur un ordinateur, en direct : son terminal, son état et ce qu’elle attend de vous."
+            }
+        },
+        "overview": {
+            "needsALook": {
+                "heading": "À vérifier",
+                "regionLabel": "À vérifier : {count, plural, =0 {rien} one {# élément} other {# éléments}}",
+                "regionLabelPartial": "À vérifier : {count, plural, =0 {rien trouvé} one {# élément trouvé} other {# éléments trouvés}}, mais certaines vérifications n’ont pas pu être effectuées",
+                "commandFailed": "Cela n’a pas fonctionné. Réessayez dans un instant.",
+                "empty": "Rien à vérifier.",
+                "failed": "Impossible de charger les éléments à vérifier.",
+                "tryAgain": "Réessayer",
+                "partial": "Certaines vérifications n’ont pas pu être effectuées, cette liste est donc peut-être incomplète.",
+                "unknownComputer": "Un ordinateur",
+                "severities": {
+                    "critical": "Critique",
+                    "warn": "Avertissement",
+                    "info": "Remarque"
+                },
+                "since": "apparu {time}"
+            },
+            "computers": {
+                "heading": "Ordinateurs",
+                "count": "{total, plural, one {# ordinateur} other {# ordinateurs}} · {online} en ligne",
+                "spendsNothing": "Ne consomme ni jetons ni crédits",
+                "checked": "vérifié {time}",
+                "lastSeen": "dernière activité {time}",
+                "neverChecked": "ne s’est jamais manifesté",
+                "nestedVm": "VM sur {host}",
+                "nestedContainer": "Conteneur sur {host}",
+                "cpu": "cpu",
+                "memory": "mém",
+                "disk": "disque",
+                "noValue": "—",
+                "healthUnavailable": "Aucune mesure de l’état de santé pour le moment",
+                "staleHealth": "Mesure ({time}) : plus ancienne que la dernière vérification",
+                "sharedWithYou": "Partagé avec vous",
+                "favourite": "Favori",
+                "listLabel": "Ordinateurs",
+                "loadFailed": "Impossible de charger vos ordinateurs."
+            },
+            "blockLoading": "Chargement…",
+            "blockFailed": "Impossible d’afficher cette partie de la page."
+        },
+        "empty": {
+            "title": "Aucun ordinateur pour le moment",
+            "body": "Inscrivez un ordinateur et Ever Works pourra y exécuter des agents, vous montrer son écran et surveiller son état de santé.",
+            "add": "Ajouter un ordinateur",
+            "howItWorks": "Comment ça marche"
+        },
+        "states": {
+            "online": "En ligne",
+            "busy": "Occupé",
+            "offline": "Hors ligne",
+            "offlineSince": "Hors ligne · dernière activité {time}",
+            "enrolling": "Inscription en cours",
+            "paused": "En pause",
+            "disabled": "Désactivé",
+            "draining": "Vidage en cours",
+            "quarantined": "En quarantaine",
+            "throttled": "Ralenti",
+            "limited": "Limite atteinte",
+            "upgradeRequired": "Mise à niveau requise",
+            "unknown": "Inconnu"
+        },
+        "stateSentences": {
+            "online": "En ligne",
+            "busy": "Occupé · {jobs, plural, one {# job} other {# jobs}}",
+            "busyNoCount": "Occupé",
+            "offline": "Hors ligne · dernière activité {lastSeen}",
+            "offlineNever": "Hors ligne",
+            "enrolling": "En attente du premier signal",
+            "paused": "Mis en pause par vous",
+            "disabled": "Désactivé",
+            "draining": "Termine ses jobs et n’en accepte pas de nouveaux",
+            "quarantined": "S’est arrêté de lui-même : {reason}",
+            "quarantinedNoReason": "S’est arrêté de lui-même",
+            "throttledCpu": "Nouveau travail en pause : CPU au-dessus du plafond ({value} % sur {limit} %)",
+            "throttledMemory": "Nouveau travail en pause : mémoire au-dessus du plafond ({value} Mo sur {limit} Mo)",
+            "throttledDisk": "Nouveau travail en pause : espace disque libre sous le minimum ({value} sur {limit})",
+            "throttled": "Nouveau travail en pause : {reason}",
+            "throttledNoReason": "Nouveau travail en pause",
+            "limited": "En attente de la réinitialisation de la limite de {cli} : {time}",
+            "limitedMany": "En attente de la réinitialisation des limites de modèle : d’abord {cli}, {time}",
+            "upgradeRequired": "Mise à niveau requise : n’accepte aucun travail avant la mise à jour"
+        },
         "history": {
             "heading": "Historique",
             "regionLabel": "Historique de l’état de santé de {name}",
@@ -13596,6 +13717,35 @@
             "palette": {
                 "needsYou": "Vous attend",
                 "recent": "Sessions récentes"
+            }
+        },
+        "actions": {
+            "cancel": "Annuler",
+            "anyway": "{action} quand même",
+            "typeNameToConfirm": "Saisissez {name} pour confirmer :",
+            "rootRequired": {
+                "title": "{name} a besoin de votre mot de passe pour cela",
+                "body": "Ever Works ne le demande jamais. Exécutez ceci sur {name} :",
+                "help": "Ou autorisez l’utilisateur du nœud à l’exécuter sans mot de passe : voir « Root actions » dans la documentation de Fleet.",
+                "windowsTitle": "{name} a besoin des droits d’administrateur pour cela",
+                "windowsBody": "Exécutez ceci sur {name} dans un PowerShell avec des droits élevés :",
+                "windowsHelp": "Ou exécutez le nœud en tant qu’administrateur : voir « Root actions » dans la documentation de Fleet.",
+                "copy": "Copier la commande",
+                "close": "Fermer"
+            },
+            "states": {
+                "asking": "Interrogation de {name}…",
+                "slow": "{name} n’a pas encore répondu. L’ordinateur est peut-être occupé.",
+                "offline": "{name} est hors ligne. Réessayez quand l’ordinateur sera de retour.",
+                "consentMissing": "La gestion de la machine est désactivée sur {name}, ceci ne peut donc pas être affiché : {family}. Exécutez ceci sur cet ordinateur :",
+                "permissionDenied": "Seul le propriétaire de {name} peut voir ou modifier ceci : {family}.",
+                "killSwitch": "Tous les ordinateurs sont arrêtés. Les actions en direct sont en pause jusqu’à ce que l’arrêt soit levé dans Paramètres → Fleet.",
+                "killSwitchLastKnown": "Tous les ordinateurs sont arrêtés. La dernière réponse est affichée. Les actions sont en pause.",
+                "lastKnown": "{name} n’a pas répondu à la dernière actualisation. La dernière réponse est affichée.",
+                "unsupported": "{name} ne peut pas encore faire cela.",
+                "notFound": "Cet ordinateur n’existe plus.",
+                "failed": "Impossible de lire ceci sur {name} : {family}.",
+                "tryAgain": "Réessayer"
             }
         },
         "logs": {

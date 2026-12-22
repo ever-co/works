@@ -13144,6 +13144,127 @@
                 "failed": "Không thể xóa."
             }
         },
+        "palette": {
+            "goToComputer": "Đi tới máy tính {name}",
+            "servicesOn": "Dịch vụ trên {name}",
+            "dockerOn": "Docker trên {name}",
+            "processesOn": "Tiến trình trên {name}",
+            "portsOn": "Cổng trên {name}",
+            "filesOn": "Tệp trên {name}"
+        },
+        "nav": {
+            "label": "Fleet"
+        },
+        "placeholder": {
+            "tracker": "Bảng theo dõi chương trình",
+            "sessions": {
+                "title": "Phiên sẽ có cùng với {epic}.",
+                "body": "Các phiên trên máy tính của bạn: bắt đầu một Agent hoặc một shell rồi quay lại từ bất cứ đâu.",
+                "switchedOff": "Phiên đang tắt trên bản triển khai này."
+            },
+            "checkouts": {
+                "title": "Checkout sẽ có cùng với {epic}.",
+                "body": "Các bản clone và worktree trên máy tính của bạn, những gì đã thay đổi trong từng mục và những mục bạn có thể dọn dẹp.",
+                "switchedOff": "Checkout đang tắt trên bản triển khai này."
+            },
+            "commands": {
+                "title": "Lệnh sẽ có cùng với {epic}.",
+                "body": "Chạy một lệnh trên một hoặc nhiều máy tính và đọc đầu ra của từng máy cạnh nhau.",
+                "switchedOff": "Lệnh đang tắt trên bản triển khai này."
+            },
+            "usage": {
+                "title": "Mức sử dụng sẽ có cùng với {epic}.",
+                "body": "Những gì máy tính của bạn tiêu tốn (token và chi phí theo từng phiên và từng máy tính) sẽ hiển thị ở đây. Bản thân trung tâm Fleet không tốn token hay tín dụng.",
+                "switchedOff": "Mức sử dụng đang tắt trên bản triển khai này."
+            },
+            "session": {
+                "title": "Trang phiên sẽ có cùng với {epic}.",
+                "body": "Một phiên trên một máy tính, theo thời gian thực: terminal, trạng thái và những gì phiên cần ở bạn."
+            }
+        },
+        "overview": {
+            "needsALook": {
+                "heading": "Cần xem xét",
+                "regionLabel": "Cần xem xét: {count, plural, =0 {không có gì} other {# mục}}",
+                "regionLabelPartial": "Cần xem xét: {count, plural, =0 {không tìm thấy gì} other {tìm thấy # mục}}, nhưng một số kiểm tra không chạy được",
+                "commandFailed": "Không thực hiện được. Hãy thử lại sau giây lát.",
+                "empty": "Không có gì cần xem xét.",
+                "failed": "Không thể tải những mục cần xem xét.",
+                "tryAgain": "Thử lại",
+                "partial": "Một số kiểm tra không chạy được nên danh sách này có thể chưa đầy đủ.",
+                "unknownComputer": "Một máy tính",
+                "severities": {
+                    "critical": "Nghiêm trọng",
+                    "warn": "Cảnh báo",
+                    "info": "Lưu ý"
+                },
+                "since": "từ {time}"
+            },
+            "computers": {
+                "heading": "Máy tính",
+                "count": "{total, plural, other {# máy tính}} · {online} trực tuyến",
+                "spendsNothing": "Không tốn token hay tín dụng",
+                "checked": "đã kiểm tra {time}",
+                "lastSeen": "hoạt động lần cuối {time}",
+                "neverChecked": "chưa từng báo về",
+                "nestedVm": "VM trên {host}",
+                "nestedContainer": "Container trên {host}",
+                "cpu": "cpu",
+                "memory": "bộ nhớ",
+                "disk": "ổ đĩa",
+                "noValue": "—",
+                "healthUnavailable": "Chưa có số liệu tình trạng hoạt động",
+                "staleHealth": "Số liệu từ {time}: cũ hơn lần kiểm tra gần nhất",
+                "sharedWithYou": "Đã chia sẻ với bạn",
+                "favourite": "Yêu thích",
+                "listLabel": "Máy tính",
+                "loadFailed": "Không thể tải các máy tính của bạn."
+            },
+            "blockLoading": "Đang tải…",
+            "blockFailed": "Không thể hiển thị phần này của trang."
+        },
+        "empty": {
+            "title": "Chưa có máy tính nào",
+            "body": "Đăng ký một máy tính để Ever Works có thể chạy Agent trên đó, cho bạn xem màn hình và theo dõi tình trạng hoạt động của máy.",
+            "add": "Thêm máy tính",
+            "howItWorks": "Cách hoạt động"
+        },
+        "states": {
+            "online": "Trực tuyến",
+            "busy": "Bận",
+            "offline": "Ngoại tuyến",
+            "offlineSince": "Ngoại tuyến · hoạt động lần cuối {time}",
+            "enrolling": "Đang đăng ký",
+            "paused": "Đã tạm dừng",
+            "disabled": "Đã tắt",
+            "draining": "Đang rút việc",
+            "quarantined": "Đã cách ly",
+            "throttled": "Bị giới hạn",
+            "limited": "Đã đạt giới hạn",
+            "upgradeRequired": "Cần nâng cấp",
+            "unknown": "Không xác định"
+        },
+        "stateSentences": {
+            "online": "Trực tuyến",
+            "busy": "Bận · {jobs, plural, other {# tác vụ}}",
+            "busyNoCount": "Bận",
+            "offline": "Ngoại tuyến · hoạt động lần cuối {lastSeen}",
+            "offlineNever": "Ngoại tuyến",
+            "enrolling": "Đang chờ lần báo về đầu tiên",
+            "paused": "Do bạn tạm dừng",
+            "disabled": "Đã tắt",
+            "draining": "Đang hoàn tất các tác vụ hiện có, không nhận tác vụ mới",
+            "quarantined": "Đã tự dừng: {reason}",
+            "quarantinedNoReason": "Đã tự dừng",
+            "throttledCpu": "Tạm ngừng nhận việc mới: CPU vượt mức trần ({value}% / {limit}%)",
+            "throttledMemory": "Tạm ngừng nhận việc mới: bộ nhớ vượt mức trần ({value} MB / {limit} MB)",
+            "throttledDisk": "Tạm ngừng nhận việc mới: dung lượng đĩa trống dưới mức sàn ({value} / {limit})",
+            "throttled": "Tạm ngừng nhận việc mới: {reason}",
+            "throttledNoReason": "Tạm ngừng nhận việc mới",
+            "limited": "Đang chờ giới hạn của {cli} được đặt lại lúc {time}",
+            "limitedMany": "Đang chờ các giới hạn mô hình được đặt lại: đầu tiên là {cli}, lúc {time}",
+            "upgradeRequired": "Cần nâng cấp: không nhận việc cho đến khi được cập nhật"
+        },
         "history": {
             "heading": "Lịch sử",
             "regionLabel": "Lịch sử tình trạng hoạt động của {name}",
@@ -13597,6 +13718,35 @@
             "palette": {
                 "needsYou": "Cần bạn xử lý",
                 "recent": "Phiên gần đây"
+            }
+        },
+        "actions": {
+            "cancel": "Hủy",
+            "anyway": "Vẫn {action}",
+            "typeNameToConfirm": "Nhập {name} để xác nhận:",
+            "rootRequired": {
+                "title": "{name} cần mật khẩu của bạn cho thao tác này",
+                "body": "Ever Works không bao giờ hỏi mật khẩu. Chạy lệnh này trên {name}:",
+                "help": "Hoặc cho phép người dùng của node chạy lệnh mà không cần mật khẩu: xem “Root actions” trong tài liệu Fleet.",
+                "windowsTitle": "{name} cần quyền quản trị viên cho thao tác này",
+                "windowsBody": "Chạy trong PowerShell có quyền quản trị viên trên {name}:",
+                "windowsHelp": "Hoặc chạy node với quyền quản trị viên: xem “Root actions” trong tài liệu Fleet.",
+                "copy": "Sao chép lệnh",
+                "close": "Đóng"
+            },
+            "states": {
+                "asking": "Đang hỏi {name}…",
+                "slow": "{name} chưa trả lời. Máy có thể đang bận.",
+                "offline": "{name} đang ngoại tuyến. Hãy thử lại khi máy hoạt động trở lại.",
+                "consentMissing": "Quản lý máy đang tắt trên {name} nên không thể hiển thị {family} của máy này. Chạy lệnh này trên máy đó:",
+                "permissionDenied": "Chỉ chủ sở hữu của {name} mới xem hoặc thay đổi được {family} của máy này.",
+                "killSwitch": "Mọi máy tính đã bị dừng. Các thao tác trực tiếp tạm dừng cho đến khi lệnh dừng được gỡ bỏ trong Cài đặt → Fleet.",
+                "killSwitchLastKnown": "Mọi máy tính đã bị dừng, đang hiển thị câu trả lời gần nhất. Các thao tác đã tạm dừng.",
+                "lastKnown": "{name} không trả lời lần làm mới gần nhất, đang hiển thị câu trả lời trước đó.",
+                "unsupported": "{name} chưa làm được việc này.",
+                "notFound": "Máy tính này không còn ở đây nữa.",
+                "failed": "Không thể đọc {family} trên {name}.",
+                "tryAgain": "Thử lại"
             }
         },
         "logs": {
