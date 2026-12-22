@@ -175,7 +175,7 @@ export function SessionCard({
                     <SessionStateGlyph glyph={glyph} />
                     <span>{stateText}</span>
                     <span className="hidden sm:inline">· {providerName}</span>
-                    {menu}
+                    {menu && <div className="shrink-0">{menu}</div>}
                 </span>
             </header>
 
