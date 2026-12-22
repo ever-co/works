@@ -74,10 +74,10 @@ describe('the times on the computer cards', () => {
 
     it('leaves the time out of the server render, which has another time zone', () => {
         const banner = <ComputerStoppedBanner reason={null} since={SINCE} />;
-        const html = renderToString(inLocale('en', banner));
-        expect(html).toContain('All computers are stopped');
-        expect(html).not.toContain(shownIn('en'));
-        expect(html).not.toContain(SINCE);
+        const serverRender = renderToString(inLocale('en', banner));
+        expect(serverRender).toContain('All computers are stopped');
+        expect(serverRender).not.toContain(shownIn('en'));
+        expect(serverRender).not.toContain(SINCE);
     });
 });
 
