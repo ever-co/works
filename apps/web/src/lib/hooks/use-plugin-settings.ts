@@ -15,6 +15,7 @@ import {
     validateRequiredSettings,
     sanitizeSettingsForSave,
 } from '@ever-works/plugin/api';
+import { choiceLabel } from '@/components/plugins/form/utils';
 
 interface UsePluginSettingsOptions {
     schema: PluginSettingsSchema | undefined;
@@ -154,7 +155,10 @@ export function usePluginSettings({
 
     const validateConstraints = useCallback((): string[] => {
         const allValues = { ...settings, ...secretSettings };
-        return validateSettingsConstraints(allValues, visibleProperties).map((e) => e.message);
+        const errors = validateSettingsConstraints(allValues, visibleProperties, {
+            nameChoice: choiceLabel,
+        });
+        return errors.map((e) => e.message);
     }, [settings, secretSettings, visibleProperties]);
 
     const handleSave = useCallback(async () => {
