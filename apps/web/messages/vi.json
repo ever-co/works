@@ -2183,7 +2183,7 @@
             "list": {
                 "newTask": "+ Task mới",
                 "noDescription": "Chưa có mô tả",
-                "kanban": "Kanban",
+                "kanban": "Bảng Kanban",
                 "list": "Danh sách",
                 "filter": {
                     "status": "Trạng thái",
@@ -2203,7 +2203,7 @@
                     "previous": "Trước",
                     "next": "Tiếp theo"
                 },
-                "browseTemplates": "Browse templates"
+                "browseTemplates": "Duyệt mẫu"
             },
             "newDialog": {
                 "title": "Tạo Task mới",

@@ -2203,7 +2203,7 @@
                     "previous": "이전",
                     "next": "다음"
                 },
-                "browseTemplates": "Browse templates"
+                "browseTemplates": "템플릿 둘러보기"
             },
             "newDialog": {
                 "title": "새 작업 생성",

@@ -2203,7 +2203,7 @@
                     "previous": "前へ",
                     "next": "次へ"
                 },
-                "browseTemplates": "Browse templates"
+                "browseTemplates": "テンプレートを見る"
             },
             "newDialog": {
                 "title": "新しいタスクを作成",

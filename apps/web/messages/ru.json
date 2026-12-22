@@ -2203,7 +2203,7 @@
                     "previous": "Назад",
                     "next": "Вперёд"
                 },
-                "browseTemplates": "Browse templates"
+                "browseTemplates": "Просмотреть шаблоны"
             },
             "newDialog": {
                 "title": "Создать новую задачу",

@@ -2196,14 +2196,14 @@
                     "anyPriority": "Semua prioritas",
                     "labelPlaceholder": "label",
                     "apply": "Terapkan",
-                    "reset": "Reset"
+                    "reset": "Atur ulang"
                 },
                 "pagination": {
                     "showing": "Menampilkan {from}-{to} dari {total}",
                     "previous": "Sebelumnya",
                     "next": "Berikutnya"
                 },
-                "browseTemplates": "Browse templates"
+                "browseTemplates": "Telusuri templat"
             },
             "newDialog": {
                 "title": "Buat Tugas baru",
