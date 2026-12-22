@@ -4,7 +4,7 @@ import { describeAreaStrings } from './area-strings';
 describeAreaStrings({
     name: 'Platform usage',
     root: 'dashboard.adminUsage',
-    sameInEveryLocale: ['periodLabel'],
+    sameInEveryLocale: ['periodLabel', 'columnWork'],
     sameAsEnglishIn: {
         columnEmail: ['id', 'it', 'vi'],
     },

@@ -1139,7 +1139,7 @@
             "scope": {
                 "tenant": "סביבת עבודה",
                 "mission": "משימה",
-                "work": "עבודה",
+                "work": "Work",
                 "idea": "רעיון"
             },
             "cadence": "כל {cadence}"
@@ -6910,7 +6910,7 @@
             "empty": "לא נרשם שימוש בתקופה זו.",
             "columnUser": "משתמש",
             "columnEmail": "דואר אלקטרוני",
-            "columnWork": "עבודה",
+            "columnWork": "Work",
             "columnUnits": "יחידות",
             "columnCost": "עלות",
             "loadFailed": "לא ניתן לטעון את נתוני השימוש של המנהל. ייתכן שאין לך הרשאות מנהל פלטפורמה."

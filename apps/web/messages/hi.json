@@ -6670,7 +6670,7 @@
             "empty": "इस अवधि में कोई उपयोग दर्ज नहीं हुआ।",
             "columnUser": "उपयोगकर्ता",
             "columnEmail": "ईमेल",
-            "columnWork": "कार्य",
+            "columnWork": "Work",
             "columnUnits": "यूनिट",
             "columnCost": "लागत",
             "loadFailed": "Could not load admin usage. You may not have platform-admin access."

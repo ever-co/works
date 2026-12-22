@@ -1303,7 +1303,7 @@
             "worksCovered": "{count, plural, =0 {немає Works} one {# Work} few {# Works} many {# Works} other {# Works}}",
             "filters": {
                 "type": "Тип",
-                "work": "Робота",
+                "work": "Work",
                 "source": "Джерело",
                 "status": "Статус",
                 "clearAll": "Очистити все"
@@ -6670,7 +6670,7 @@
             "empty": "За цей період використання не зафіксовано.",
             "columnUser": "Користувач",
             "columnEmail": "Ел. пошта",
-            "columnWork": "Робота",
+            "columnWork": "Work",
             "columnUnits": "Одиниці",
             "columnCost": "Вартість",
             "loadFailed": "Could not load admin usage. You may not have platform-admin access."
@@ -12643,9 +12643,9 @@
                 "addResourceSubmit": "Прикріпити",
                 "attaching": "Прикріплюємо…",
                 "removeResource": "Видалити",
-                "resourceTypeWork": "Робота",
+                "resourceTypeWork": "Work",
                 "resourceTypeAgent": "Агент",
-                "resourceGroupWork": "Роботи",
+                "resourceGroupWork": "Works",
                 "resourceGroupAgent": "Агенти",
                 "resourceGroupMission": "Місії",
                 "resourceGroupIdea": "Ідеї",
@@ -13312,7 +13312,7 @@
             "scope": {
                 "tenant": "Робочий простір",
                 "mission": "Місія",
-                "work": "Робота",
+                "work": "Work",
                 "idea": "Ідея"
             },
             "cadence": "інтервал: {cadence}"

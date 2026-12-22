@@ -6670,7 +6670,7 @@
             "empty": "이 기간에 기록된 사용량이 없습니다.",
             "columnUser": "사용자",
             "columnEmail": "이메일",
-            "columnWork": "워크",
+            "columnWork": "Work",
             "columnUnits": "단위",
             "columnCost": "비용",
             "loadFailed": "Could not load admin usage. You may not have platform-admin access."

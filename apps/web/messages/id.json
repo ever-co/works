@@ -6670,7 +6670,7 @@
             "empty": "Tidak ada penggunaan yang tercatat pada periode ini.",
             "columnUser": "Pengguna",
             "columnEmail": "Email",
-            "columnWork": "Karya",
+            "columnWork": "Work",
             "columnUnits": "Unit",
             "columnCost": "Biaya",
             "loadFailed": "Could not load admin usage. You may not have platform-admin access."

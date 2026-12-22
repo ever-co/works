@@ -73,10 +73,10 @@ describeAreaStrings({
 describeAreaStrings({
     name: 'Agents block',
     root: 'dashboard.agentsPreview',
+    sameInEveryLocale: ['scope.work'],
     sameAsEnglishIn: {
         title: ['fr'],
         'scope.mission': ['de', 'fr'],
-        'scope.work': ['hi', 'id', 'it', 'ja', 'ko', 'nl', 'th', 'tr', 'vi', 'zh'],
         'scope.idea': ['es', 'it'],
     },
     leafCount: 11,

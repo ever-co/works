@@ -6670,7 +6670,7 @@
             "empty": "Bu dönemde kayıtlı kullanım yok.",
             "columnUser": "Kullanıcı",
             "columnEmail": "E-posta",
-            "columnWork": "İş",
+            "columnWork": "Work",
             "columnUnits": "Birim",
             "columnCost": "Maliyet",
             "loadFailed": "Could not load admin usage. You may not have platform-admin access."

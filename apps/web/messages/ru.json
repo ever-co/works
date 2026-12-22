@@ -1303,7 +1303,7 @@
             "worksCovered": "{count, plural, =0 {нет Works} one {# Work} few {# Works} many {# Works} other {# Works}}",
             "filters": {
                 "type": "Тип",
-                "work": "Работа",
+                "work": "Work",
                 "source": "Источник",
                 "status": "Статус",
                 "clearAll": "Очистить всё"
@@ -6670,7 +6670,7 @@
             "empty": "За этот период использование не зарегистрировано.",
             "columnUser": "Пользователь",
             "columnEmail": "Эл. почта",
-            "columnWork": "Работа",
+            "columnWork": "Work",
             "columnUnits": "Единицы",
             "columnCost": "Стоимость",
             "loadFailed": "Could not load admin usage. You may not have platform-admin access."
@@ -12643,9 +12643,9 @@
                 "addResourceSubmit": "Прикрепить",
                 "attaching": "Прикрепляем…",
                 "removeResource": "Удалить",
-                "resourceTypeWork": "Работа",
+                "resourceTypeWork": "Work",
                 "resourceTypeAgent": "Агент",
-                "resourceGroupWork": "Работы",
+                "resourceGroupWork": "Works",
                 "resourceGroupAgent": "Агенты",
                 "resourceGroupMission": "Миссии",
                 "resourceGroupIdea": "Идеи",
@@ -13312,7 +13312,7 @@
             "scope": {
                 "tenant": "Рабочее пространство",
                 "mission": "Миссия",
-                "work": "Работа",
+                "work": "Work",
                 "idea": "Идея"
             },
             "cadence": "интервал: {cadence}"

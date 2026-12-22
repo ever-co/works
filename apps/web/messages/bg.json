@@ -1139,7 +1139,7 @@
             "scope": {
                 "tenant": "Работно пространство",
                 "mission": "Мисия",
-                "work": "Работа",
+                "work": "Work",
                 "idea": "Идея"
             },
             "cadence": "всяка {cadence}"
@@ -1334,7 +1334,7 @@
             "worksCovered": "{count, plural, =0 {няма Works} one {# Work} other {# Works}}",
             "filters": {
                 "type": "Тип",
-                "work": "Работа",
+                "work": "Work",
                 "source": "Източник",
                 "status": "Статус",
                 "clearAll": "Изчисти всичко"
@@ -6910,7 +6910,7 @@
             "empty": "Няма записано използване през този период.",
             "columnUser": "Потребител",
             "columnEmail": "Имейл",
-            "columnWork": "Работа",
+            "columnWork": "Work",
             "columnUnits": "Единици",
             "columnCost": "Цена",
             "loadFailed": "Неуспешно зареждане на административното използване. Може да нямате достъп като администратор на платформата."
@@ -12878,9 +12878,9 @@
                 "addResourceSubmit": "Прикачване",
                 "attaching": "Прикачване…",
                 "removeResource": "Премахване",
-                "resourceTypeWork": "Работа",
+                "resourceTypeWork": "Work",
                 "resourceTypeAgent": "Агент",
-                "resourceGroupWork": "Работи",
+                "resourceGroupWork": "Works",
                 "resourceGroupAgent": "Агенти",
                 "resourceGroupMission": "Мисии",
                 "resourceGroupIdea": "Идеи",

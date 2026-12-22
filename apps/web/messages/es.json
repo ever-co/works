@@ -1139,7 +1139,7 @@
             "scope": {
                 "tenant": "Espacio de trabajo",
                 "mission": "Misión",
-                "work": "Trabajo",
+                "work": "Work",
                 "idea": "Idea"
             },
             "cadence": "cada {cadence}"
@@ -6910,7 +6910,7 @@
             "empty": "No se registró uso en este período.",
             "columnUser": "Usuario",
             "columnEmail": "Correo electrónico",
-            "columnWork": "Trabajo",
+            "columnWork": "Work",
             "columnUnits": "Unidades",
             "columnCost": "Costo",
             "loadFailed": "No se pudo cargar el uso administrativo. Es posible que no tengas acceso de administrador de plataforma."

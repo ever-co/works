@@ -1139,7 +1139,7 @@
             "scope": {
                 "tenant": "Espace de travail",
                 "mission": "Mission",
-                "work": "Travail",
+                "work": "Work",
                 "idea": "Idée"
             },
             "cadence": "chaque {cadence}"
@@ -6910,7 +6910,7 @@
             "empty": "Aucune utilisation enregistrée pour cette période.",
             "columnUser": "Utilisateur",
             "columnEmail": "E-mail",
-            "columnWork": "Travail",
+            "columnWork": "Work",
             "columnUnits": "Unités",
             "columnCost": "Coût",
             "loadFailed": "Impossible de charger l'utilisation administrateur. Vous n'avez peut-être pas accès aux droits d'administrateur de la plateforme."

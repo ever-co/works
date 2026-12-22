@@ -1303,7 +1303,7 @@
             "worksCovered": "{count, plural, =0 {brak Works} one {# Work} few {# Works} many {# Works} other {# Works}}",
             "filters": {
                 "type": "Typ",
-                "work": "Praca",
+                "work": "Work",
                 "source": "Źródło",
                 "status": "Status",
                 "clearAll": "Wyczyść wszystko"
@@ -6670,7 +6670,7 @@
             "empty": "Brak zarejestrowanego użycia w tym okresie.",
             "columnUser": "Użytkownik",
             "columnEmail": "E-mail",
-            "columnWork": "Praca",
+            "columnWork": "Work",
             "columnUnits": "Jednostki",
             "columnCost": "Koszt",
             "loadFailed": "Could not load admin usage. You may not have platform-admin access."
@@ -12643,9 +12643,9 @@
                 "addResourceSubmit": "Dołącz",
                 "attaching": "Dołączanie…",
                 "removeResource": "Usuń",
-                "resourceTypeWork": "Praca",
+                "resourceTypeWork": "Work",
                 "resourceTypeAgent": "Agent",
-                "resourceGroupWork": "Prace",
+                "resourceGroupWork": "Works",
                 "resourceGroupAgent": "Agenci",
                 "resourceGroupMission": "Misje",
                 "resourceGroupIdea": "Pomysły",
@@ -13312,7 +13312,7 @@
             "scope": {
                 "tenant": "Obszar roboczy",
                 "mission": "Misja",
-                "work": "Praca",
+                "work": "Work",
                 "idea": "Pomysł"
             },
             "cadence": "co {cadence}"

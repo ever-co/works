@@ -6670,7 +6670,7 @@
             "empty": "Geen gebruik geregistreerd in deze periode.",
             "columnUser": "Gebruiker",
             "columnEmail": "E-mail",
-            "columnWork": "Werk",
+            "columnWork": "Work",
             "columnUnits": "Eenheden",
             "columnCost": "Kosten",
             "loadFailed": "Could not load admin usage. You may not have platform-admin access."

@@ -6670,7 +6670,7 @@
             "empty": "この期間の使用記録はありません。",
             "columnUser": "ユーザー",
             "columnEmail": "メール",
-            "columnWork": "ワーク",
+            "columnWork": "Work",
             "columnUnits": "ユニット数",
             "columnCost": "コスト",
             "loadFailed": "Could not load admin usage. You may not have platform-admin access."

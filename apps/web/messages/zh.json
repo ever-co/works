@@ -6670,7 +6670,7 @@
             "empty": "本周期内没有用量记录。",
             "columnUser": "用户",
             "columnEmail": "电子邮件",
-            "columnWork": "作品",
+            "columnWork": "Work",
             "columnUnits": "单位数",
             "columnCost": "费用",
             "loadFailed": "Could not load admin usage. You may not have platform-admin access."

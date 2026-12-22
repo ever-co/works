@@ -1139,7 +1139,7 @@
             "scope": {
                 "tenant": "Arbeitsbereich",
                 "mission": "Mission",
-                "work": "Arbeit",
+                "work": "Work",
                 "idea": "Idee"
             },
             "cadence": "alle {cadence}"
@@ -6910,7 +6910,7 @@
             "empty": "Keine Nutzung für diesen Zeitraum erfasst.",
             "columnUser": "Benutzer",
             "columnEmail": "E-Mail",
-            "columnWork": "Werk",
+            "columnWork": "Work",
             "columnUnits": "Einheiten",
             "columnCost": "Kosten",
             "loadFailed": "Admin-Nutzung konnte nicht geladen werden. Möglicherweise haben Sie keine Administratorzugriffsberechtigungen für die Plattform."

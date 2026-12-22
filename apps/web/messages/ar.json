@@ -1139,7 +1139,7 @@
             "scope": {
                 "tenant": "مساحة العمل",
                 "mission": "المهمة",
-                "work": "العمل",
+                "work": "Work",
                 "idea": "الفكرة"
             },
             "cadence": "كل {cadence}"
@@ -1334,7 +1334,7 @@
             "worksCovered": "{count, plural, =0 {لا توجد Works} one {Work واحد} two {# Works} few {# Works} many {# Works} other {# Works}}",
             "filters": {
                 "type": "النوع",
-                "work": "العمل",
+                "work": "Work",
                 "source": "المصدر",
                 "status": "الحالة",
                 "clearAll": "مسح الكل"
@@ -6910,7 +6910,7 @@
             "empty": "لم يتم تسجيل أي استخدام خلال هذه الفترة.",
             "columnUser": "المستخدم",
             "columnEmail": "البريد الإلكتروني",
-            "columnWork": "العمل",
+            "columnWork": "Work",
             "columnUnits": "الوحدات",
             "columnCost": "التكلفة",
             "loadFailed": "تعذر تحميل استخدام المشرف. قد لا يكون لديك صلاحية مشرف المنصة."
@@ -12869,8 +12869,8 @@
                 "roleMember": "عضو",
                 "emptyRoster": "لا يوجد أعضاء بعد — أضف وكلاء أو زملاء إلى هذا الفريق.",
                 "resourcesTitle": "الموارد",
-                "resourcesSubtitle": "الأعمال والوكلاء وغير ذلك مما يخص هذا الفريق.",
-                "emptyResources": "لا توجد موارد مرفقة بعد. أرفق الأعمال أو الوكلاء الذين يملكهم هذا الفريق.",
+                "resourcesSubtitle": "Works والوكلاء وغير ذلك مما يخص هذا الفريق.",
+                "emptyResources": "لا توجد موارد مرفقة بعد. أرفق Works أو الوكلاء الذين يملكهم هذا الفريق.",
                 "addResourceCta": "إرفاق مورد",
                 "addResourceTypeLabel": "النوع",
                 "addResourceSelectLabel": "المورد",
@@ -12878,9 +12878,9 @@
                 "addResourceSubmit": "إرفاق",
                 "attaching": "جارٍ الإرفاق…",
                 "removeResource": "إزالة",
-                "resourceTypeWork": "عمل",
+                "resourceTypeWork": "Work",
                 "resourceTypeAgent": "وكيل",
-                "resourceGroupWork": "الأعمال",
+                "resourceGroupWork": "Works",
                 "resourceGroupAgent": "الوكلاء",
                 "resourceGroupMission": "المبادرات",
                 "resourceGroupIdea": "الأفكار",

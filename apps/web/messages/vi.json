@@ -6670,7 +6670,7 @@
             "empty": "Không có mức sử dụng nào được ghi nhận trong kỳ này.",
             "columnUser": "Người dùng",
             "columnEmail": "Email",
-            "columnWork": "Công việc",
+            "columnWork": "Work",
             "columnUnits": "Đơn vị",
             "columnCost": "Chi phí",
             "loadFailed": "Could not load admin usage. You may not have platform-admin access."

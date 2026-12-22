@@ -6670,7 +6670,7 @@
             "empty": "Nessun utilizzo registrato in questo periodo.",
             "columnUser": "Utente",
             "columnEmail": "Email",
-            "columnWork": "Lavoro",
+            "columnWork": "Work",
             "columnUnits": "Unità",
             "columnCost": "Costo",
             "loadFailed": "Could not load admin usage. You may not have platform-admin access."

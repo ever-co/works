@@ -1303,7 +1303,7 @@
             "worksCovered": "{count, plural, =0 {nenhum Work} one {# Work} other {# Works}}",
             "filters": {
                 "type": "Tipo",
-                "work": "Trabalho",
+                "work": "Work",
                 "source": "Origem",
                 "status": "Estado",
                 "clearAll": "Limpar tudo"
@@ -6670,7 +6670,7 @@
             "empty": "Nenhum uso registrado neste período.",
             "columnUser": "Usuário",
             "columnEmail": "E-mail",
-            "columnWork": "Trabalho",
+            "columnWork": "Work",
             "columnUnits": "Unidades",
             "columnCost": "Custo",
             "loadFailed": "Could not load admin usage. You may not have platform-admin access."
@@ -12643,9 +12643,9 @@
                 "addResourceSubmit": "Anexar",
                 "attaching": "Anexando…",
                 "removeResource": "Remover",
-                "resourceTypeWork": "Trabalho",
+                "resourceTypeWork": "Work",
                 "resourceTypeAgent": "Agente",
-                "resourceGroupWork": "Trabalhos",
+                "resourceGroupWork": "Works",
                 "resourceGroupAgent": "Agentes",
                 "resourceGroupMission": "Missões",
                 "resourceGroupIdea": "Ideias",
@@ -13312,7 +13312,7 @@
             "scope": {
                 "tenant": "Espaço de trabalho",
                 "mission": "Missão",
-                "work": "Trabalho",
+                "work": "Work",
                 "idea": "Ideia"
             },
             "cadence": "a cada {cadence}"

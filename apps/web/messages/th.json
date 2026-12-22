@@ -6670,7 +6670,7 @@
             "empty": "ไม่มีการใช้งานที่บันทึกไว้ในช่วงนี้",
             "columnUser": "ผู้ใช้",
             "columnEmail": "อีเมล",
-            "columnWork": "งาน",
+            "columnWork": "Work",
             "columnUnits": "หน่วย",
             "columnCost": "ค่าใช้จ่าย",
             "loadFailed": "Could not load admin usage. You may not have platform-admin access."
