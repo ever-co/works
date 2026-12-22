@@ -59,7 +59,7 @@ function BudgetReadError({ pending, onRetry }: ReadErrorProps) {
             <div className="flex-1 space-y-3">
                 <p className="text-sm text-text dark:text-text-dark">{t('readError.title')}</p>
                 <Button
-                    variant="outline"
+                    variant="secondary"
                     size="sm"
                     onClick={onRetry}
                     disabled={pending}
