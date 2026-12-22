@@ -8,8 +8,21 @@ import { describeAreaStrings } from './area-strings';
 describeAreaStrings({
     name: 'Agent pages',
     root: 'dashboard.agentsPage',
-    groups: ['overview', 'permissions', 'settings.form', 'settings.cadence', 'settings.toast'],
+    groups: [
+        'overview',
+        'permissions',
+        'settings.form',
+        'settings.cadence',
+        'settings.toast',
+        'activity',
+    ],
     sameAsEnglishIn: {
+        'activity.error': ['es'],
+        'activity.metadata': ['id', 'nl'],
+        'activity.run': ['nl'],
+        'activity.status': ['de', 'id', 'nl', 'pl', 'pt'],
+        'activity.task': ['it', 'vi'],
+        'activity.type': ['fr', 'nl'],
         'overview.heartbeat': ['it', 'pt'],
         'overview.manual': ['es', 'id', 'pt'],
         'settings.cadence.manual': ['es', 'id', 'pt'],

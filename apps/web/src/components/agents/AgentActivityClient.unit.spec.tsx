@@ -1,6 +1,9 @@
+import type { ReactElement } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { NextIntlClientProvider } from 'next-intl';
+import { localeMessages } from '@/lib/__tests__/locale-messages';
 import { AgentActivityClient } from './AgentActivityClient';
 
 const listAgentRunsAction = vi.fn();
@@ -39,10 +42,23 @@ function makeDetail(index: number) {
     return { ...makeRun(index), chatMessageId: null, memorySessionId: null, logs: [] };
 }
 
+function renderIn(locale: string, feed: ReactElement) {
+    return render(
+        <NextIntlClientProvider
+            locale={locale}
+            messages={localeMessages(locale)}
+            timeZone="Etc/UTC"
+        >
+            {feed}
+        </NextIntlClientProvider>,
+    );
+}
+
 /** `total` runs exist; the server-rendered page holds the newest 25. */
 function renderFeed(total: number, focusRunId: string | null) {
     const all = Array.from({ length: total }, (_, i) => makeRun(i));
-    return render(
+    return renderIn(
+        'en',
         <AgentActivityClient
             agentId={AGENT_ID}
             initial={{
