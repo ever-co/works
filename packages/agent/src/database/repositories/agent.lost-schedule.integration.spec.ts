@@ -2,6 +2,7 @@ import { DataSource, type Repository } from 'typeorm';
 import { agentTestDatabaseEngines } from '../__tests__/agent-database-engines.test-helpers';
 import { AgentHaltReason, Agent, AgentScope, AgentStatus } from '../../entities/agent.entity';
 import { User } from '../../entities/user.entity';
+import { AgentHaltService } from '../../agents/agent-halt.service';
 import { AgentScheduleDispatcherService } from '../../agents/agent-schedule-dispatcher.service';
 import { computeNextHeartbeat } from '../../agents/heartbeat-cron';
 import { AgentRepository } from './agent.repository';
@@ -20,6 +21,10 @@ describe.each(agentTestDatabaseEngines())('lost heartbeat schedules ($name)', ({
     let slugSeq = 0;
 
     const HOURLY = '0 * * * *';
+    const NEVER = '0 0 30 2 *';
+    const FIRST_ID = '00000000-0000-4000-8000-00000000000a';
+    const SECOND_ID = '00000000-0000-4000-8000-00000000000b';
+    const LAST_ID = '00000000-0000-4000-8000-00000000000c';
 
     beforeAll(async () => {
         dataSource = new DataSource(options);
@@ -132,7 +137,12 @@ describe.each(agentTestDatabaseEngines())('lost heartbeat schedules ($name)', ({
 
     describe('through the dispatcher sweep', () => {
         function dispatcher(): AgentScheduleDispatcherService {
-            return new AgentScheduleDispatcherService(repository, {} as AgentRunRepository);
+            return new AgentScheduleDispatcherService(
+                repository,
+                {} as AgentRunRepository,
+                undefined,
+                new AgentHaltService(repository),
+            );
         }
 
         it('gives the Agent its slot one full interval from now, never the next one', async () => {
@@ -163,14 +173,31 @@ describe.each(agentTestDatabaseEngines())('lost heartbeat schedules ($name)', ({
             expect(row.status).toBe(AgentStatus.ACTIVE);
         });
 
-        it('leaves an Agent whose cadence has no upcoming time as it is', async () => {
-            const agent = await agentWith({ heartbeatCadence: '0 0 30 2 *' });
+        it('pauses an Agent whose schedule has no upcoming time, with that reason', async () => {
+            const agent = await agentWith({ heartbeatCadence: NEVER });
 
             await dispatcher().dispatchDue(null);
 
             const row = await agents.findOneByOrFail({ id: agent.id });
-            expect(row.status).toBe(AgentStatus.ACTIVE);
+            expect(row.status).toBe(AgentStatus.PAUSED);
+            expect(row.haltReason).toBe(AgentHaltReason.SCHEDULE);
             expect(row.nextHeartbeatAt).toBeNull();
+            await expect(repository.findScheduledWithoutSlot(25)).resolves.toEqual([]);
+        });
+
+        it('still gives a slot to an Agent listed after ones whose schedule never comes', async () => {
+            const first = await agentWith({ id: FIRST_ID, heartbeatCadence: NEVER });
+            const second = await agentWith({ id: SECOND_ID, heartbeatCadence: NEVER });
+            const healthy = await agentWith({ id: LAST_ID });
+
+            await dispatcher().dispatchDue(null, 2);
+            await dispatcher().dispatchDue(null, 2);
+
+            await expect(slotOf(healthy)).resolves.toBeInstanceOf(Date);
+            for (const lost of [first, second]) {
+                const row = await agents.findOneByOrFail({ id: lost.id });
+                expect(row.status).toBe(AgentStatus.PAUSED);
+            }
         });
     });
 });

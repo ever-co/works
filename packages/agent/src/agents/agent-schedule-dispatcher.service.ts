@@ -80,7 +80,8 @@ function emptyDispatchSummary(limit: number): AgentDispatchSummary {
 function slotOneIntervalAway(cadence: string, now: Date): Date | null {
     const nextSlot = computeNextHeartbeat(cadence, now);
     if (!nextSlot) return null;
-    return computeNextHeartbeat(cadence, nextSlot);
+    const secondSlot = computeNextHeartbeat(cadence, nextSlot);
+    return secondSlot ?? nextSlot;
 }
 
 function canEnqueue(
@@ -624,8 +625,9 @@ export class AgentScheduleDispatcherService {
     /**
      * Give a slot back to active, scheduled Agents that have none (see
      * `AgentRepository.findScheduledWithoutSlot`), one full interval from
-     * now. A cadence with no upcoming time is left as it is. Never throws: a
-     * failure here must not stop the dispatch.
+     * now. An Agent whose cadence has no upcoming time is paused with that
+     * reason, as the stuck sweep and the release do, so it leaves the list.
+     * Never throws: a failure here must not stop the dispatch.
      */
     private async restoreLostSchedules(limit: number): Promise<number> {
         let lost: Agent[];
@@ -653,12 +655,27 @@ export class AgentScheduleDispatcherService {
         const cadence = agent.heartbeatCadence ?? null;
         if (!isScheduledCadence(cadence)) return false;
         const slot = slotOneIntervalAway(cadence, now);
-        if (!slot) return false;
+        if (!slot) {
+            await this.pauseLostSchedule(agent, cadence);
+            return false;
+        }
         try {
             return await this.agentRepository.restoreLostSlot(agent.id, cadence, slot);
         } catch (err) {
             this.logger.warn(`Could not give Agent ${agent.id} its next heartbeat back: ${err}`);
             return false;
+        }
+    }
+
+    private async pauseLostSchedule(agent: Agent, cadence: string): Promise<void> {
+        try {
+            await this.pauseForUnschedulableCadence({
+                agentId: agent.id,
+                userId: agent.userId,
+                cadence,
+            });
+        } catch (err) {
+            this.logger.warn(`Could not pause Agent ${agent.id} for its schedule: ${err}`);
         }
     }
 
