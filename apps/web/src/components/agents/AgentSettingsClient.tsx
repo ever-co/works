@@ -236,8 +236,8 @@ export function AgentSettingsClient({
             }
             toast.success(tToast('organizationSaved'));
             router.refresh();
-        } catch (error) {
-            toast.error(error instanceof Error ? error.message : tToast('organizationSaveFailed'));
+        } catch {
+            toast.error(tToast('organizationSaveFailed'));
         } finally {
             setIsOrgSaving(false);
         }
@@ -268,8 +268,8 @@ export function AgentSettingsClient({
                 setAgent(updated);
                 toast.success(tToast('saved'));
                 router.refresh();
-            } catch (error) {
-                toast.error(error instanceof Error ? error.message : tToast('saveFailed'));
+            } catch {
+                toast.error(tToast('saveFailed'));
             }
         });
     };
@@ -286,14 +286,16 @@ export function AgentSettingsClient({
             const updated = await updateAgentAction(agent.id, { mergePolicy: next });
             setAgent(updated);
             return { success: true };
-        } catch (error) {
+        } catch {
             return {
                 success: false,
-                error: error instanceof Error ? error.message : tToast('mergePolicySaveFailed'),
+                error: tToast('mergePolicySaveFailed'),
             };
         }
     };
 
+    // A production build hides the message of a refused server action, so the
+    // refusals on this page are said in the words of the page.
     const changeStatus = (action: 'pause' | 'resume') => {
         startChangingStatus(async () => {
             try {
@@ -304,8 +306,8 @@ export function AgentSettingsClient({
                 setAgent(updated);
                 toast.success(tToast(statusToastKey(action, agent.status)));
                 router.refresh();
-            } catch (error) {
-                toast.error(error instanceof Error ? error.message : tToast('statusFailed'));
+            } catch {
+                toast.error(tToast('statusFailed'));
             }
         });
     };
@@ -322,8 +324,8 @@ export function AgentSettingsClient({
                 setAgent(updated);
                 toast.success(tArchived('unarchiveSuccess', { name: updated.name }));
                 router.refresh();
-            } catch (error) {
-                toast.error(error instanceof Error ? error.message : tArchived('unarchiveError'));
+            } catch {
+                toast.error(tArchived('unarchiveError'));
             }
         });
     };

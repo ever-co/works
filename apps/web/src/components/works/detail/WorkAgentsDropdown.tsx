@@ -158,10 +158,8 @@ export function WorkAgentsDropdown({
                     toast.success(tDropdown('activatedToast'));
                 }
                 router.refresh();
-            } catch (error) {
-                toast.error(
-                    error instanceof Error ? error.message : tDropdown('statusUpdateFailed'),
-                );
+            } catch {
+                toast.error(tDropdown('statusUpdateFailed'));
             } finally {
                 setPending(null);
             }
@@ -175,8 +173,8 @@ export function WorkAgentsDropdown({
                 await unassignAgentFromWorkAction(agent.id, workId);
                 toast.success(tDropdown('unassignedToast', { name: agent.name }));
                 router.refresh();
-            } catch (error) {
-                toast.error(error instanceof Error ? error.message : tDropdown('unassignFailed'));
+            } catch {
+                toast.error(tDropdown('unassignFailed'));
             } finally {
                 setPending(null);
             }

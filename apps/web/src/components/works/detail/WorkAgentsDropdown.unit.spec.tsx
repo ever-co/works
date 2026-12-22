@@ -8,8 +8,12 @@ vi.mock('next-intl', () => ({
 }));
 
 const toastSuccess = vi.fn();
+const toastError = vi.fn();
 vi.mock('sonner', () => ({
-    toast: { success: (...args: unknown[]) => toastSuccess(...args), error: vi.fn() },
+    toast: {
+        success: (...args: unknown[]) => toastSuccess(...args),
+        error: (...args: unknown[]) => toastError(...args),
+    },
 }));
 
 vi.mock('@/i18n/navigation', () => ({
@@ -77,5 +81,15 @@ describe('WorkAgentsDropdown pause and resume', () => {
 
         await waitFor(() => expect(resumeAgentAction).toHaveBeenCalledWith('agent-1'));
         expect(pauseAgentAction).not.toHaveBeenCalled();
+    });
+
+    it('says in its own words that a pause was refused', async () => {
+        pauseAgentAction.mockRejectedValue(new Error('Minified React error #441'));
+        const user = renderDropdown('active');
+
+        await user.click(screen.getByRole('button', { name: 'pause' }));
+
+        await waitFor(() => expect(toastError).toHaveBeenCalledWith('statusUpdateFailed'));
+        expect(toastSuccess).not.toHaveBeenCalled();
     });
 });

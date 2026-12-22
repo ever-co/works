@@ -1,5 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
-import { render, screen, within } from '@testing-library/react';
+import { render, screen, waitFor, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { toast } from 'sonner';
 import type { Agent } from '@/lib/api/agents';
 
 /**
@@ -45,6 +47,7 @@ vi.mock('@/components/anonymous/AccountRequiredNote', () => ({
 vi.mock('@/components/ui/searchable-select', () => ({ SearchableSelect: () => null }));
 vi.mock('@/components/ui/select', () => ({ Select: () => null }));
 
+import { pauseAgentAction } from '@/app/actions/agents';
 import { AgentSettingsClient } from './AgentSettingsClient';
 
 function agent(status: Agent['status']): Agent {
@@ -132,5 +135,19 @@ describe('AgentSettingsClient — Run now', () => {
         expect(screen.getByTestId('agent-run-now')).toBeDisabled();
         expect(screen.getByTestId('agent-run-now-reason')).toHaveTextContent('runReasonArchived');
         expect(actionsRow().getByTestId('agent-settings-restore')).toBeInTheDocument();
+    });
+});
+
+describe('AgentSettingsClient, a refused pause', () => {
+    it('says so in the words of the page and keeps the Agent as it was', async () => {
+        vi.mocked(pauseAgentAction).mockRejectedValue(new Error('Minified React error #441'));
+        const user = userEvent.setup();
+        render(<AgentSettingsClient agent={agent('running')} />);
+
+        await user.click(actionsRow().getByText('pause'));
+
+        await waitFor(() => expect(toast.error).toHaveBeenCalledWith('statusFailed'));
+        expect(toast.success).not.toHaveBeenCalled();
+        expect(actionsRow().getByText('pause')).toBeInTheDocument();
     });
 });
