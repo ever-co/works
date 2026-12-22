@@ -29,7 +29,7 @@ import type {
 	ConnectionValidationResult,
 	PluginSettings
 } from '@ever-works/plugin';
-import { buildSuccessPipelineResult, substituteVariables } from '@ever-works/plugin';
+import { buildSuccessPipelineResult, labeledChoices, substituteVariables } from '@ever-works/plugin';
 import * as fs from 'fs/promises';
 import * as os from 'os';
 // POSIX path joins keep BASE_TEMP_DIR-derived paths stable across platforms.
@@ -37,6 +37,7 @@ import * as path from 'path/posix';
 import * as https from 'https';
 
 import type { ClaudeCodeStepId } from './types.js';
+import { BILLING_MODE_CHOICES, BILLING_MODE_LABEL } from './utils/billing-mode.js';
 import { CLAUDE_CODE_STEP_IDS, DEFAULT_CLI_VERSION, DEFAULT_MAX_TURNS, DEFAULT_MODEL, BASE_TEMP_DIR } from './types.js';
 import { STEP_DEFINITIONS } from './steps.js';
 import { ensureBinary } from './utils/binary-manager.js';
@@ -201,9 +202,8 @@ export class ClaudeCodePlugin implements IPlugin, IPipelinePlugin, IFormSchemaPr
 			authMode: {
 				type: 'string',
 				title: 'Billing Mode',
-				enum: ['subscription', 'api-key'],
-				description:
-					'Which credential this agent runs on. "subscription" uses only the OAuth token from `claude setup-token` and bills your Claude plan: without that token the run fails, so it never bills per token by surprise. "api-key" uses the API key and bills your Anthropic Console org per token; with no API key set it runs on the OAuth token instead, which costs plan quota and not money. Leave unset to keep the legacy behaviour (OAuth token preferred when both are configured).',
+				...labeledChoices(BILLING_MODE_CHOICES),
+				description: `Which credential this agent runs on. "${BILLING_MODE_LABEL.subscription}" uses only the OAuth token from \`claude setup-token\` and bills your Claude plan: without that token the run fails, so it never bills per token by surprise. "${BILLING_MODE_LABEL['api-key']}" uses the API key and bills your Anthropic Console org per token; with no API key set it runs on the OAuth token instead, which costs plan quota and not money. Leave unset to keep the legacy behaviour (OAuth token preferred when both are configured).`,
 				'x-scope': 'user'
 			},
 			oauthToken: {
@@ -218,8 +218,7 @@ export class ClaudeCodePlugin implements IPlugin, IPipelinePlugin, IFormSchemaPr
 			apiKey: {
 				type: 'string',
 				title: 'API Key (Anthropic per-token billing)',
-				description:
-					'Use an Anthropic API key from console.anthropic.com if you do not have a Claude subscription. You pay Anthropic per request. Either OAuth Token or API Key is required — OAuth Token takes precedence when both are provided, unless Billing Mode is "api-key".',
+				description: `Use an Anthropic API key from console.anthropic.com if you do not have a Claude subscription. You pay Anthropic per request. Either OAuth Token or API Key is required — OAuth Token takes precedence when both are provided, unless Billing Mode is "${BILLING_MODE_LABEL['api-key']}".`,
 				'x-secret': true,
 				'x-scope': 'user'
 			},
