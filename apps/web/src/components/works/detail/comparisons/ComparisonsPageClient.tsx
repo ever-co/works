@@ -483,7 +483,9 @@ export function ComparisonsPageClient({
                                     <span
                                         className={cn(
                                             'pointer-events-none inline-block h-4 w-4 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out',
-                                            extendedAnalysis ? 'translate-x-4' : 'translate-x-0',
+                                            extendedAnalysis
+                                                ? 'translate-x-4 rtl:-translate-x-4'
+                                                : 'translate-x-0',
                                         )}
                                     />
                                 </button>

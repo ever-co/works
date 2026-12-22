@@ -696,74 +696,180 @@
             }
         },
         "inbox": {
-            "title": "Inbox",
-            "subtitle": "Questions, approvals and notices your agents and works sent you.",
-            "unreadCount": "{count} unread",
+            "title": "Kotak masuk",
+            "subtitle": "Pertanyaan, persetujuan, dan pemberitahuan yang dikirim agen dan Work Anda.",
+            "unreadCount": "{count} belum dibaca",
             "unreadDot": "Belum dibaca",
             "tabs": {
-                "active": "Active",
-                "archived": "Archived"
+                "active": "Aktif",
+                "archived": "Diarsipkan",
+                "decisions": "Keputusan Saya"
             },
             "sourceFilter": {
-                "label": "Show",
-                "all": "All messages",
-                "fleet": "From your fleet",
-                "empty": "No messages from your fleet here."
+                "label": "Tampilkan",
+                "all": "Semua pesan",
+                "fleet": "Dari Fleet Anda",
+                "empty": "Tidak ada pesan dari Fleet Anda di sini."
             },
             "kind": {
-                "question": "Question",
-                "approval": "Approval",
-                "escalation": "Escalation",
-                "notice": "Notice"
+                "question": "Pertanyaan",
+                "approval": "Persetujuan",
+                "escalation": "Eskalasi",
+                "notice": "Pemberitahuan",
+                "mention": "Sebutan",
+                "assignment": "Penugasan",
+                "email": "Email",
+                "other": "Pesan"
             },
             "empty": {
-                "active": "Nothing is waiting on you.",
-                "archived": "No archived messages."
+                "active": "Tidak ada yang menunggu Anda.",
+                "archived": "Tidak ada pesan yang diarsipkan."
+            },
+            "integrationSource": {
+                "fallbackLabel": "Integrasi",
+                "open": "Buka di {source}",
+                "occurredAt": "Terjadi",
+                "email": {
+                    "from": "Dari",
+                    "to": "Kepada",
+                    "subject": "Subjek",
+                    "received": "Diterima"
+                }
             },
             "rowMenu": {
-                "label": "Message actions",
-                "markRead": "Mark as read",
-                "markUnread": "Mark as unread",
-                "archive": "Archive",
-                "unarchive": "Move to Active",
-                "delete": "Delete"
+                "label": "Tindakan pesan",
+                "markRead": "Tandai sudah dibaca",
+                "markUnread": "Tandai belum dibaca",
+                "archive": "Arsipkan",
+                "unarchive": "Pindahkan ke Aktif",
+                "delete": "Hapus"
             },
             "fleet": {
-                "badge": "From your fleet",
+                "badge": "Dari Fleet Anda",
                 "node": "Node",
-                "task": "Task",
-                "branch": "Branch",
+                "task": "Tugas",
+                "branch": "Cabang",
                 "pullRequest": "Pull request"
             },
             "detail": {
-                "none": "Select a message to read it.",
-                "waitingBanner": "The agent is waiting for your reply. Its run is paused until you answer.",
-                "yourReply": "Your reply",
-                "noReplyText": "No reply text was recorded."
+                "none": "Pilih pesan untuk membacanya.",
+                "waitingBanner": "Agen menunggu balasan Anda. Eksekusinya dijeda sampai Anda menjawab.",
+                "yourReply": "Balasan Anda",
+                "noReplyText": "Tidak ada teks balasan yang tercatat.",
+                "openInDecisions": "Buka di Keputusan Saya"
             },
             "reply": {
-                "chooseOption": "Choose an answer",
-                "other": "Other (write your own)",
-                "recommended": "Recommended",
-                "placeholder": "Write your reply…",
-                "send": "Send Reply",
-                "hint": "Your reply goes straight back to the agent.",
-                "needsAnswer": "Pick an option or write a reply first."
+                "chooseOption": "Pilih jawaban",
+                "other": "Lainnya (tulis sendiri)",
+                "recommended": "Direkomendasikan",
+                "placeholder": "Tulis balasan Anda…",
+                "send": "Kirim balasan",
+                "hint": "Balasan Anda langsung dikirim kembali ke agen.",
+                "hintIntegration": "Balasan Anda dikirim kembali ke {source}.",
+                "needsAnswer": "Pilih opsi atau tulis balasan terlebih dahulu.",
+                "reasonRequired": "Mengapa? (wajib)",
+                "reasonOptional": "Mengapa? (opsional)",
+                "reasonHelper": "Satu kalimat sudah cukup. Dari sinilah agen belajar.",
+                "reasonMissing": "Tambahkan satu kalimat yang menjelaskan alasannya."
             },
             "routed": {
-                "steered": "Reply delivered — the running agent picked it up.",
-                "resumed": "Reply delivered — a new run is answering it.",
-                "approved": "Approved.",
-                "rejected": "Rejected.",
-                "escalationResolved": "Escalation resolved.",
-                "alreadyDecided": "This was already decided elsewhere.",
-                "recorded": "Reply recorded."
+                "steered": "Balasan terkirim: agen yang sedang berjalan menerimanya.",
+                "resumed": "Balasan terkirim: eksekusi baru sedang menanggapinya.",
+                "approved": "Disetujui.",
+                "rejected": "Ditolak.",
+                "escalationResolved": "Eskalasi diselesaikan.",
+                "alreadyDecided": "Ini sudah diputuskan di tempat lain.",
+                "recorded": "Balasan dicatat.",
+                "sessionAnswered": "Jawaban dikirim ke sesi."
             },
             "toast": {
-                "archived": "Message archived.",
-                "unarchived": "Message moved back to Active.",
-                "deleted": "Message deleted.",
-                "error": "Something went wrong. Please try again."
+                "archived": "Pesan diarsipkan.",
+                "unarchived": "Pesan dipindahkan kembali ke Aktif.",
+                "deleted": "Pesan dihapus.",
+                "error": "Terjadi kesalahan. Silakan coba lagi."
+            },
+            "decisions": {
+                "title": "Keputusan Saya",
+                "subtitle": "Semua yang menunggu Anda, dan tidak ada yang lain.",
+                "counts": {
+                    "open": "{count} terbuka",
+                    "blocking": "{count} memblokir"
+                },
+                "tabs": {
+                    "open": "Terbuka",
+                    "answered": "Terjawab",
+                    "archived": "Diarsipkan"
+                },
+                "filters": {
+                    "label": "Filter keputusan",
+                    "kind": "Tipe",
+                    "allKinds": "Semua tipe",
+                    "search": "Cari keputusan",
+                    "clear": "Hapus filter",
+                    "remove": "hapus filter",
+                    "agentId": "Agen",
+                    "taskId": "Tugas",
+                    "missionId": "Misi"
+                },
+                "card": {
+                    "blocking": "Memblokir",
+                    "blockingRunParked": "Eksekusi dijeda",
+                    "blockingTaskBlocked": "Tugas diblokir",
+                    "dormant": "Terbuka 30+ hari",
+                    "confidence": "{percent}% yakin",
+                    "notScored": "belum dinilai"
+                },
+                "detail": {
+                    "none": "Pilih keputusan untuk menjawabnya.",
+                    "whatHappened": "Apa yang terjadi",
+                    "whatItTried": "Apa yang sudah dicoba",
+                    "risks": "Risiko",
+                    "positionWalker": "{index} / {total}",
+                    "nextDecision": "Keputusan berikutnya",
+                    "previousDecision": "Keputusan sebelumnya",
+                    "openTask": "Buka Tugas",
+                    "openMission": "Buka Misi",
+                    "openAgent": "Buka Agen",
+                    "pendingOne": "Jawab ini dan {agent} akan melanjutkan dari titik berhentinya.",
+                    "pendingOneUnnamed": "Jawab ini dan agen akan melanjutkan dari titik berhentinya.",
+                    "archivedNote": "Keputusan ini telah diarsipkan. Pindahkan kembali ke Aktif dari tab Diarsipkan untuk menjawabnya.",
+                    "keyboardHint": "Tekan j atau k untuk berpindah antar keputusan."
+                },
+                "resolution": {
+                    "resumed": "{agent} melanjutkan pekerjaannya kembali.",
+                    "resumedUnnamed": "Agen melanjutkan pekerjaannya kembali.",
+                    "injected": "Dikirim ke eksekusi yang sedang berjalan.",
+                    "none": "Terjawab. Tidak ada pekerjaan yang dijeda untuk dimulai ulang.",
+                    "queued": "Dalam antrean: menunggu slot kosong.",
+                    "failed": "Terjawab, tetapi agen tidak dapat dimulai ulang secara otomatis.",
+                    "alreadyDecided": "Ini sudah diputuskan di tempat lain.",
+                    "runNow": "Buka Tugas untuk menjalankannya sekarang"
+                },
+                "empty": {
+                    "quietTitle": "Saat ini tidak ada yang membutuhkan Anda.",
+                    "quietBody": "Ini bisa jadi kabar yang sangat baik, atau agen Anda memutuskan hal-hal yang seharusnya mereka tanyakan kepada Anda.",
+                    "quietFootnote": "Tidak ada yang membutuhkan Anda selama {days} hari.",
+                    "firstRunTitle": "Belum ada keputusan.",
+                    "firstRunBody": "Saat agen menghadapi sesuatu yang tidak boleh diputuskannya sendiri, seperti membelanjakan uang, menghubungi pelanggan, atau memilih di antara dua arah yang nyata, agen akan berhenti dan bertanya kepada Anda di sini.",
+                    "firstRunHint": "Beri tahu agen kapan harus bertanya dengan menuliskannya di instruksinya.",
+                    "openAgents": "Buka Agen",
+                    "reviewActivity": "Tinjau aktivitas terbaru",
+                    "filteredTitle": "Tidak ada keputusan yang cocok dengan filter ini.",
+                    "answeredTitle": "Belum ada yang dijawab.",
+                    "archivedTitle": "Tidak ada yang diarsipkan."
+                },
+                "error": {
+                    "title": "Tidak dapat memuat keputusan Anda.",
+                    "body": "Kami tidak menampilkan antrean kosong karena kami tidak dapat memastikan apakah antrean itu memang kosong.",
+                    "retry": "Coba lagi",
+                    "lastKnown": "Terakhir diketahui: {count} terbuka."
+                },
+                "loadMore": "Muat {count} lagi",
+                "loadMoreError": "Tidak dapat memuat keputusan lainnya."
+            },
+            "sessionSource": {
+                "badge": "Dari sesi",
+                "open": "Buka sesi"
             }
         },
         "title": "Dasbor",
@@ -804,8 +910,8 @@
         },
         "proposals": {
             "header": {
-                "title": "Ideas",
-                "titleWithName": "Ideas"
+                "title": "Ide",
+                "titleWithName": "Ide"
             },
             "actions": {
                 "accept": "Build",
@@ -840,40 +946,40 @@
             }
         },
         "missionsPreview": {
-            "title": "Missions",
-            "viewAll": "View all ({n}) →",
+            "title": "Misi",
+            "viewAll": "Lihat semua ({n}) →",
             "empty": {
-                "title": "No Missions yet.",
-                "subtitleRich": "<link>Start one</link> to give the agent a persistent Goal that keeps generating Ideas for you."
+                "title": "Belum ada Misi.",
+                "subtitleRich": "<link>Buat Misi</link> untuk memberi agen Sasaran tetap yang terus menghasilkan Ide untuk Anda."
             },
             "badges": {
-                "scheduled": "Scheduled"
+                "scheduled": "Terjadwal"
             },
             "counters": {
-                "ideas": "Ideas",
+                "ideas": "Ide",
                 "works": "Works",
-                "sites": "Sites"
+                "sites": "Situs"
             }
         },
         "missionsPage": {
-            "title": "Missions",
-            "subtitle": "Long-running Goals that keep generating Ideas (and Works) for you. Open one to tune its cadence, cap, or auto-build behavior.",
+            "title": "Misi",
+            "subtitle": "Sasaran jangka panjang yang terus menghasilkan Ide (dan Works) untuk Anda. Buka salah satunya untuk mengatur frekuensi, batas, atau perilaku bangun otomatisnya.",
             "newMission": "+ New Mission",
             "empty": {
-                "title": "No Missions yet.",
-                "subtitle": "Start one to give the agent a persistent Goal. Each Mission generates Ideas on a schedule (or one-shot), with its own outstanding-Ideas cap and auto-build setting.",
-                "openNew": "Open the unified creator"
+                "title": "Belum ada Misi.",
+                "subtitle": "Buat Misi untuk memberi agen Sasaran tetap. Setiap Misi menghasilkan Ide sesuai jadwal (atau sekali jalan), dengan batas Ide terbuka dan pengaturan bangun otomatisnya sendiri.",
+                "openNew": "Buka pembuat terpadu"
             },
             "card": {
-                "scheduled": "Scheduled",
-                "oneShot": "One-shot",
+                "scheduled": "Terjadwal",
+                "oneShot": "Sekali jalan",
                 "schedulePrefix": "Cron:",
-                "autoBuildOn": "Auto-build on",
-                "autoBuildOff": "Auto-build off",
-                "capInherit": "Inherit user default",
-                "capUnlimited": "Unlimited",
-                "capPrefix": "Outstanding cap:",
-                "clonedFromPrefix": "Cloned from another Mission"
+                "autoBuildOn": "Bangun otomatis aktif",
+                "autoBuildOff": "Bangun otomatis nonaktif",
+                "capInherit": "Mewarisi default pengguna",
+                "capUnlimited": "Tanpa batas",
+                "capPrefix": "Batas Ide terbuka:",
+                "clonedFromPrefix": "Dikloning dari Misi lain"
             },
             "newPage": {
                 "link": "Buat manual",
@@ -918,10 +1024,13 @@
                 "templateUnreadable": "Template tidak dapat dibaca, jadi hanya nilai yang Anda masukkan yang digunakan.",
                 "templatePartial": "Misi telah dibuat, tetapi sebagian templatenya tidak dapat diterapkan."
             },
+            "menu": {
+                "chat": "Bahas di obrolan"
+            },
             "quickAdd": {
-                "label": "Start a new Mission",
-                "submitTitle": "Create Mission",
-                "minLength": "Description must be at least 10 characters.",
+                "label": "Mulai Misi baru",
+                "submitTitle": "Buat Misi",
+                "minLength": "Deskripsi harus minimal 10 karakter.",
                 "uploading": "Tunggu hingga lampiran selesai diunggah sebelum memulai obrolan.",
                 "uploadFailed": "Hapus lampiran yang gagal diunggah sebelum memulai obrolan.",
                 "startInChat": "Mulai di obrolan",
@@ -933,15 +1042,15 @@
                     "eslintRules": "mis. \"Jaga awesome list aturan ESLint untuk TypeScript tetap sesuai dengan rilis terbaru\"",
                     "tailwindLibraries": "mis. \"Buat direktori khusus pustaka komponen Tailwind dan perbarui metadatanya\""
                 },
-                "created": "Mission created",
-                "error": "Couldn't create Mission. Please try again."
+                "created": "Misi dibuat",
+                "error": "Tidak dapat membuat Misi. Silakan coba lagi."
             },
             "filterBar": {
-                "search": "Search",
-                "searchPlaceholder": "Title or description",
-                "anyStatus": "Any status",
-                "apply": "Apply",
-                "reset": "Reset",
+                "search": "Cari",
+                "searchPlaceholder": "Judul atau deskripsi",
+                "anyStatus": "Semua status",
+                "apply": "Terapkan",
+                "reset": "Atur ulang",
                 "status": "Status"
             }
         },
@@ -1021,14 +1130,14 @@
                 "badgeSuperseded": "Digantikan"
             },
             "title": "Memory",
-            "subtitle": "Semua yang diketahui organisasi Anda, dalam satu tempat — dikumpulkan dari Knowledge Base setiap Karya.",
+            "subtitle": "Semua yang diketahui organisasi Anda, dalam satu tempat: dikumpulkan dari Knowledge Base setiap Work.",
             "searchPlaceholder": "Cari di semua yang diketahui organisasi…",
             "newDocument": "Baru",
             "documentsIndexed": "{count, plural, =0 {Tidak ada dokumen terindeks} other {# dokumen terindeks}}",
-            "worksCovered": "{count, plural, =0 {tidak ada Karya} other {# Karya}}",
+            "worksCovered": "{count, plural, =0 {tidak ada Work} other {# Work}}",
             "filters": {
                 "type": "Tipe",
-                "work": "Karya",
+                "work": "Work",
                 "source": "Sumber",
                 "status": "Status",
                 "clearAll": "Hapus semua"
@@ -1043,12 +1152,12 @@
             },
             "empty": {
                 "title": "Belum ada apa pun di Memory.",
-                "subtitle": "Saat Karya Anda membangun Knowledge Base mereka — dokumen merek, persona, riset, panduan gaya — semuanya muncul di sini, dapat dicari di seluruh organisasi.",
-                "noOrg": "Pilih atau buat Organisasi untuk melihat Memory gabungannya. Memory mencakup setiap Karya di Organisasi aktif.",
+                "subtitle": "Saat Works Anda membangun Knowledge Base mereka (dokumen merek, persona, riset, panduan gaya), semuanya muncul di sini, dapat dicari di seluruh organisasi.",
+                "noOrg": "Pilih atau buat Organisasi untuk melihat Memory gabungannya. Memory mencakup setiap Work di Organisasi aktif.",
                 "noResults": "Tidak ada dokumen yang cocok dengan pencarian dan filter Anda."
             },
             "orgScoped": "Organisasi",
-            "openInWork": "Buka di Karya",
+            "openInWork": "Buka di Work",
             "uploads": {
                 "action": "Unggah berkas",
                 "dropHint": "Lepaskan berkas untuk diunggah",
@@ -2293,77 +2402,77 @@
                 }
             },
             "delivery": {
-                "sectionTitle": "Delivery",
-                "loading": "Loading delivery…",
-                "unavailable": "Delivery could not be read.",
-                "merged": "Pull request #{number} merged into {branch}",
-                "mergedNoBranch": "Pull request #{number} merged",
-                "build": "Build #{number} of {shortSha}",
-                "buildUnnumbered": "Build of {shortSha}",
-                "buildLogs": "Build logs",
-                "deployment": "Deployment #{number}",
-                "deploymentUnnumbered": "Deployment",
+                "sectionTitle": "Pengiriman",
+                "loading": "Memuat pengiriman…",
+                "unavailable": "Data pengiriman tidak dapat dibaca.",
+                "merged": "Pull request #{number} digabungkan ke {branch}",
+                "mergedNoBranch": "Pull request #{number} digabungkan",
+                "build": "Build #{number} dari {shortSha}",
+                "buildUnnumbered": "Build dari {shortSha}",
+                "buildLogs": "Log build",
+                "deployment": "Penerapan #{number}",
+                "deploymentUnnumbered": "Penerapan",
                 "openBuilds": "Build",
                 "openDeployments": "Penerapan",
-                "liveAt": "Live at {url}",
-                "chipMerged": "Merged ✓ · Waiting for a build",
+                "liveAt": "Aktif di {url}",
+                "chipMerged": "Digabungkan ✓ · Menunggu build",
                 "chipBuilding": "Build ⟳",
-                "chipBuildFailed": "Build failed ✗",
-                "chipBuilt": "Built ✓ · Waiting for a deployment",
-                "chipDeploying": "Deploying ⟳",
-                "chipDeployFailed": "Deploy failed ✗ ({outcome})",
-                "chipDeployFailedPlain": "Deploy failed ✗",
-                "chipLive": "Live ✓",
-                "chipLiveWarnings": "Live ✓ (with warnings)",
-                "chipCarried": "Live ✓ (with a later change)",
-                "chipClosed": "Closed without deploying",
+                "chipBuildFailed": "Build gagal ✗",
+                "chipBuilt": "Build selesai ✓ · Menunggu penerapan",
+                "chipDeploying": "Menerapkan ⟳",
+                "chipDeployFailed": "Penerapan gagal ✗ ({outcome})",
+                "chipDeployFailedPlain": "Penerapan gagal ✗",
+                "chipLive": "Aktif ✓",
+                "chipLiveWarnings": "Aktif ✓ (dengan peringatan)",
+                "chipCarried": "Aktif ✓ (dengan perubahan berikutnya)",
+                "chipClosed": "Ditutup tanpa penerapan",
                 "outcome": {
-                    "failed": "failed",
-                    "rolledBack": "rolled back",
-                    "rollbackFailed": "rollback failed",
-                    "liveWithWarnings": "live with warnings"
+                    "failed": "gagal",
+                    "rolledBack": "dikembalikan",
+                    "rollbackFailed": "pengembalian gagal",
+                    "liveWithWarnings": "aktif dengan peringatan"
                 },
-                "warnings": "The deployment reported warnings. Check the live app.",
-                "notDeployedBranch": "Merged into {branch} — not deployed by this app",
-                "deployNow": "Deploy now",
-                "closeWithoutDeploying": "Close without deploying",
-                "closeAnyway": "Close anyway",
-                "closeConfirm": "Close this Task even though its change isn't live? The failure stays on record.",
-                "keepOpen": "Keep open",
-                "closing": "Closing…",
-                "createFixTask": "Create a fix Task",
-                "followUp": "Follow-up: {slug} {title} ({status})",
-                "followUpRow": "Follow-up: {slug} ({status})",
-                "followUpCancelled": "No longer needed — a later deployment containing this change is live.",
-                "tryOnceMore": "Try once more",
-                "tryOnceMoreHint": "The automatic follow-ups for this change are used up. Open one more follow-up Task?",
-                "followUpOpened": "A follow-up Task was opened.",
-                "pollingStopped": "Stopped checking for updates. Reload the page to check again.",
-                "ariaBuildSucceeded": "Build succeeded",
-                "ariaDeployFailed": "Deployment failed, {outcome}",
-                "filterLabel": "Delivery",
-                "filterAny": "Any",
-                "filterWaiting": "Waiting to merge",
-                "filterBuilding": "Building",
-                "filterDeploying": "Deploying",
-                "filterLive": "Live",
-                "filterFailed": "Failed",
-                "filterClosed": "Closed without deploying",
-                "filterApply": "Apply",
+                "warnings": "Penerapan melaporkan peringatan. Periksa aplikasi yang aktif.",
+                "notDeployedBranch": "Digabungkan ke {branch}: aplikasi ini tidak menerapkan cabang ini",
+                "deployNow": "Terapkan sekarang",
+                "closeWithoutDeploying": "Tutup tanpa penerapan",
+                "closeAnyway": "Tetap tutup",
+                "closeConfirm": "Tutup Tugas ini meskipun perubahannya belum aktif? Kegagalan ini tetap tercatat.",
+                "keepOpen": "Biarkan terbuka",
+                "closing": "Menutup…",
+                "createFixTask": "Buat Tugas perbaikan",
+                "followUp": "Tindak lanjut: {slug} {title} ({status})",
+                "followUpRow": "Tindak lanjut: {slug} ({status})",
+                "followUpCancelled": "Tidak diperlukan lagi: penerapan berikutnya yang memuat perubahan ini sudah aktif.",
+                "tryOnceMore": "Coba sekali lagi",
+                "tryOnceMoreHint": "Tindak lanjut otomatis untuk perubahan ini sudah habis. Buka satu Tugas tindak lanjut lagi?",
+                "followUpOpened": "Tugas tindak lanjut telah dibuka.",
+                "pollingStopped": "Pemeriksaan pembaruan dihentikan. Muat ulang halaman untuk memeriksa lagi.",
+                "ariaBuildSucceeded": "Build berhasil",
+                "ariaDeployFailed": "Penerapan gagal, {outcome}",
+                "filterLabel": "Pengiriman",
+                "filterAny": "Semua",
+                "filterWaiting": "Menunggu digabungkan",
+                "filterBuilding": "Sedang dibangun",
+                "filterDeploying": "Sedang diterapkan",
+                "filterLive": "Aktif",
+                "filterFailed": "Gagal",
+                "filterClosed": "Ditutup tanpa penerapan",
+                "filterApply": "Terapkan",
                 "errors": {
-                    "notClosable": "This change can't be closed in its current state.",
-                    "followUpLimit": "No more follow-ups can be opened for this change.",
-                    "generic": "That didn't work. Try again.",
-                    "fixTaskUnavailable": "A fix Task can't be created for this change right now."
+                    "notClosable": "Perubahan ini tidak dapat ditutup dalam kondisinya saat ini.",
+                    "followUpLimit": "Tidak ada lagi tindak lanjut yang dapat dibuka untuk perubahan ini.",
+                    "generic": "Tidak berhasil. Coba lagi.",
+                    "fixTaskUnavailable": "Tugas perbaikan tidak dapat dibuat untuk perubahan ini saat ini."
                 },
-                "deployNowHint": "Auto-deploy is off for this app, so this build waits for you to deploy it.",
-                "createFixTaskConfirm": "Create a Task to fix this failure? When this change has an Agent, Ever Works tries to start it on the fix right away (a paused agent or a spend limit can hold it); its run is billed to your workspace.",
-                "cancel": "Cancel",
-                "creatingFixTask": "Creating…",
-                "fixTaskCreated": "Fix Task {slug} was created.",
-                "fixTaskCreatedUnnamed": "A fix Task was created.",
-                "fixTaskExists": "A fix Task for this failure already exists: {slug}.",
-                "openFixTask": "Open the fix Task"
+                "deployNowHint": "Penerapan otomatis nonaktif untuk aplikasi ini, jadi build ini menunggu Anda menerapkannya.",
+                "createFixTaskConfirm": "Buat Tugas untuk memperbaiki kegagalan ini? Jika perubahan ini memiliki Agen, Ever Works langsung mencoba menjalankannya untuk perbaikan (agen yang dijeda atau batas pengeluaran dapat menahannya); eksekusinya ditagihkan ke ruang kerja Anda.",
+                "cancel": "Batal",
+                "creatingFixTask": "Membuat…",
+                "fixTaskCreated": "Tugas perbaikan {slug} telah dibuat.",
+                "fixTaskCreatedUnnamed": "Tugas perbaikan telah dibuat.",
+                "fixTaskExists": "Tugas perbaikan untuk kegagalan ini sudah ada: {slug}.",
+                "openFixTask": "Buka Tugas perbaikan"
             },
             "cost": {
                 "sectionTitle": "Biaya",
@@ -2380,24 +2489,24 @@
                 "receipt": "Tanda terima",
                 "runsTruncated": "Menampilkan {count} pelaksanaan terbaru.",
                 "containment": {
-                    "title": "Containment",
-                    "lastRun": "Latest Fleet run on {node}",
-                    "nextRun": "Won't receive this Task's runs until you allow it: {node}",
-                    "nodesUnreadable": "Your machines could not be read, so this Task's next Fleet run is held. Try again in a moment.",
-                    "unknownMachine": "an unknown machine",
-                    "pathHardened": "Hardened executor",
-                    "pathOrdinary": "Ordinary command runner",
-                    "isolatedHomeApplied": "Isolated home applied to the model step",
-                    "isolatedHomeNotApplied": "Isolated home not applied to the model step",
-                    "notReported": "This machine hasn't reported its containment yet.",
-                    "downgrades": "Downgrades the machine declared",
-                    "noDowngrades": "No downgrades declared.",
-                    "allowed": "You allowed this machine's downgrade for this app.",
-                    "acceptedDowngrade": "Accepted: {reason}",
-                    "withdraw": "Withdraw",
-                    "saving": "Saving…",
-                    "saveFailed": "Couldn't save the allowance. Try again.",
-                    "realHome": "Setup steps and app checks on your machines run with the machine's real home and toolchain; the checks you admit are what control them."
+                    "title": "Isolasi",
+                    "lastRun": "Eksekusi Fleet terakhir di {node}",
+                    "nextRun": "Tidak akan menerima eksekusi Tugas ini sampai Anda mengizinkannya: {node}",
+                    "nodesUnreadable": "Mesin Anda tidak dapat dibaca, jadi eksekusi Fleet berikutnya untuk Tugas ini ditahan. Coba lagi sebentar lagi.",
+                    "unknownMachine": "mesin yang tidak dikenal",
+                    "pathHardened": "Eksekutor yang diperkuat",
+                    "pathOrdinary": "Penjalan perintah biasa",
+                    "isolatedHomeApplied": "Direktori home terisolasi diterapkan ke langkah model",
+                    "isolatedHomeNotApplied": "Direktori home terisolasi tidak diterapkan ke langkah model",
+                    "notReported": "Mesin ini belum melaporkan isolasinya.",
+                    "downgrades": "Pelonggaran yang dinyatakan oleh mesin",
+                    "noDowngrades": "Tidak ada pelonggaran yang dinyatakan.",
+                    "allowed": "Anda mengizinkan pelonggaran mesin ini untuk aplikasi ini.",
+                    "acceptedDowngrade": "Diterima: {reason}",
+                    "withdraw": "Tarik kembali",
+                    "saving": "Menyimpan…",
+                    "saveFailed": "Izin tidak dapat disimpan. Coba lagi.",
+                    "realHome": "Langkah penyiapan dan pemeriksaan aplikasi di mesin Anda berjalan dengan direktori home dan toolchain asli mesin; pemeriksaan yang Anda izinkan itulah yang mengendalikannya."
                 }
             },
             "appRules": {
@@ -3052,13 +3161,13 @@
             }
         },
         "ideasPage": {
-            "title": "Ideas",
-            "subtitle": "Everything the platform has drafted for you, plus anything you've typed in. Build the ones worth building.",
+            "title": "Ide",
+            "subtitle": "Semua yang telah disiapkan platform untuk Anda, ditambah apa pun yang Anda ketik sendiri. Bangun yang layak dibangun.",
             "quickAdd": {
-                "label": "Add a new Idea",
-                "placeholder": "Describe an Idea — e.g. \"A curated list of the best AI coding agents released this year\"",
-                "submit": "Add",
-                "minLength": "Description must be at least 10 characters.",
+                "label": "Tambahkan Ide baru",
+                "placeholder": "Jelaskan sebuah Ide, mis. \"Daftar pilihan agen coding AI terbaik yang dirilis tahun ini\"",
+                "submit": "Tambah",
+                "minLength": "Deskripsi harus minimal 10 karakter.",
                 "uploading": "Tunggu hingga lampiran selesai diunggah sebelum memulai obrolan.",
                 "uploadFailed": "Hapus lampiran yang gagal diunggah sebelum memulai obrolan.",
                 "startInChat": "Mulai di obrolan",
@@ -3070,11 +3179,11 @@
                     "sdkKnowledgeBase": "mis. \"Basis pengetahuan untuk SDK open source kami dengan pencarian dan versi\"",
                     "indieGameBlog": "mis. \"Blog tentang pengembangan game indie dengan kategori untuk postmortem dan tooling\""
                 },
-                "submitTitle": "Add Idea"
+                "submitTitle": "Tambah Ide"
             },
             "toggles": {
-                "showAccepted": "Show accepted",
-                "showDismissed": "Show dismissed"
+                "showAccepted": "Tampilkan yang diterima",
+                "showDismissed": "Tampilkan yang ditolak"
             },
             "filters": {
                 "actionable": "Perlu tindakan",
@@ -3089,32 +3198,32 @@
                 "doneTooltip": "Ide yang sudah menjadi Works. Klik kartu untuk membuka Work-nya."
             },
             "gears": {
-                "menuLabel": "Settings",
-                "autoGenerate": "Auto-generate Ideas…",
-                "autoBuild": "Auto-build Works…",
-                "autoRetry": "Auto-retry policy…",
-                "accountBudgets": "Account-wide budgets…"
+                "menuLabel": "Pengaturan",
+                "autoGenerate": "Hasilkan Ide otomatis…",
+                "autoBuild": "Bangun Works otomatis…",
+                "autoRetry": "Kebijakan percobaan ulang otomatis…",
+                "accountBudgets": "Anggaran untuk seluruh akun…"
             },
             "toasts": {
-                "ideaCreated": "Idea added",
-                "ideaCreateError": "Couldn't add idea. Please try again.",
-                "ideaQueued": "Build queued",
-                "ideaQueueError": "Couldn't queue build. Please try again.",
+                "ideaCreated": "Ide ditambahkan",
+                "ideaCreateError": "Tidak dapat menambahkan Ide. Silakan coba lagi.",
+                "ideaQueued": "Build diantrekan",
+                "ideaQueueError": "Tidak dapat mengantrekan build. Silakan coba lagi.",
                 "ideaGone": "Ide ini sudah tidak tersedia lagi.",
                 "ideaDismissError": "Tidak dapat menolak ide."
             },
             "empty": {
-                "title": "No Ideas match these filters.",
-                "subtitle": "Toggle accepted / dismissed, or add one with the field above."
+                "title": "Tidak ada Ide yang cocok dengan filter ini.",
+                "subtitle": "Tampilkan yang diterima / ditolak, atau tambahkan satu lewat kolom di atas."
             },
-            "viewAll": "View all ({n}) →",
+            "viewAll": "Lihat semua ({n}) →",
             "filterBar": {
                 "search": "Cari",
                 "searchPlaceholder": "Judul atau deskripsi",
                 "status": "Status",
                 "anyStatus": "Semua status",
                 "apply": "Terapkan",
-                "reset": "Reset"
+                "reset": "Atur ulang"
             },
             "newPage": {
                 "link": "Buat manual",
@@ -5405,252 +5514,308 @@
                 }
             },
             "everPlatform": {
+                "licence": {
+                    "title": "Lisensi",
+                    "description": "Ever Works gratis di bawah AGPL. Tidak ada apa pun di instalasi ini yang bergantung pada lisensi atau koneksi ke Ever Platform, berapa pun jumlah anggotanya. Hanya pemilik dan administratornya yang melihat bagian ini.",
+                    "connection": "Ever Platform",
+                    "connected": "Terhubung",
+                    "notConnected": "Tidak terhubung",
+                    "licence": "Lisensi",
+                    "noLicence": "Tidak ada lisensi",
+                    "subscription": "Langganan",
+                    "plan": "Paket",
+                    "members": "Anggota",
+                    "membersOf": "{used, number} dari {covered, number} anggota",
+                    "membersOnly": "{used, plural, other {# anggota}}",
+                    "membersCounted": "Orang dan agen aktif di ruang kerja Anda",
+                    "addMembers": "Tambah anggota",
+                    "seeLicences": "Lihat lisensi",
+                    "open": "Buka",
+                    "openAddress": "Buka {address} di tab baru",
+                    "copyAddress": "Salin alamat {address}",
+                    "addressCopied": "Alamat disalin",
+                    "addressNotCopied": "Tidak dapat menyalin. Pilih alamatnya untuk menyalinnya.",
+                    "licenceHint": "Menjalankannya untuk bisnis Anda? Satu lisensi mencakup {included, number} anggota, dan ${price, number} per anggota tambahan per bulan.",
+                    "connect": "Hubungkan ke Ever Platform",
+                    "enableModule": "Koneksi dinonaktifkan di instalasi ini. Operatornya menetapkan <code>EVER_CONNECT_ENABLED=true</code> untuk API lalu memulai ulang API. Setelah itu, formulir untuk kode koneksi muncul di halaman ini.",
+                    "askAdmin": "Admin platform instalasi ini yang menghubungkannya ke Ever Platform, di halaman ini.",
+                    "everAi": "Ever AI",
+                    "everAiCredits": "{credits, number} kredit per bulan dengan paket Anda",
+                    "everAiCreditsUnknown": "Termasuk dalam paket Anda (kredit bulanan ditampilkan setelah instalasi ini membaca paketnya)",
+                    "everAiBalance": "Sisa {balance, number} kredit",
+                    "everAiAvailable": "Tersedia. Untuk menggunakannya, admin instalasi ini mengaktifkan penyedia Ever AI di antara penyedia AI. Permintaan yang tidak dapat dilayani Ever AI diteruskan ke kunci AI Anda sendiri jika penyedia AI lain diaktifkan.",
+                    "everAiOwnKeys": "Kunci AI Anda sendiri yang digunakan sebagai gantinya.",
+                    "everAiLastOwnKeys": "Permintaan terakhir yang tidak dijawab Ever AI: {at} UTC. Ever Platform tidak memotong apa pun untuknya. Kunci AI Anda sendiri menjawabnya jika penyedia AI lain bisa; jika tidak, permintaan itu gagal.",
+                    "everAiLastFailed": "Permintaan terakhir yang tidak dapat diselesaikan Ever AI: {at} UTC. Ever Platform menagih apa yang digunakan panggilan tersebut, jadi permintaan itu tidak juga dikirim ke kunci AI Anda sendiri.",
+                    "everAiLastFailedCredits": "Permintaan terakhir yang tidak dapat diselesaikan Ever AI: {at} UTC. Ever Platform memotong {credits, number} kredit untuknya, jadi permintaan itu tidak juga dikirim ke kunci AI Anda sendiri.",
+                    "everAiLastCreditsHeld": "Permintaan terakhir yang tidak dapat diterima Ever AI: {at} UTC. Panggilan Ever AI organisasi yang sedang berjalan menahan kredit yang dibutuhkannya; permintaan itu dikirim ulang beberapa kali, lalu tidak dikirim ke kunci AI Anda sendiri. Tidak ada yang dipotong, dan tidak perlu menambah kredit: coba lagi.",
+                    "everAiLastFailedNothingDebited": "Permintaan terakhir yang tidak dapat diselesaikan Ever AI: {at} UTC. Tidak ada yang dipotong; sebagian jawabannya sudah tiba, jadi permintaan itu tidak dikirim ke kunci AI Anda sendiri.",
+                    "everAiFreeDailyLimitAt": "{scope, select, person {Kredit Ever AI gratis hari ini yang dibagikan oleh organisasi-organisasi milik orang yang membuat organisasi ini di Ever Platform sudah habis} platform {Kredit Ever AI gratis Ever Platform untuk hari ini sudah habis} other {Kredit Ever AI gratis organisasi untuk hari ini sudah habis}}; kredit tersebut kembali pada pukul {time} UTC. Membeli kredit di Ever Platform menghapus batas harian ini.",
+                    "everAiFreeCreditsOff": "{scope, select, person {Kredit gratis milik orang yang membuat organisasi ini di Ever Platform} platform {Kredit gratis} other {Kredit gratis organisasi}} tidak membayar Ever AI di Ever Platform. Membeli kredit di Ever Platform memungkinkan Ever AI menjawab.",
+                    "everAiUnavailable": {
+                        "switched_off": "Ever AI dinonaktifkan di instalasi ini.",
+                        "not_connected": "Instalasi ini tidak terhubung ke Ever Platform.",
+                        "not_offered": "Ever Platform saat ini tidak menawarkan Ever AI.",
+                        "not_consented": "Organisasi yang menghubungkan instalasi ini belum mengaktifkan penyelesaian chat yang di-hosting untuknya di Ever Platform. Pemilik atau admin organisasi tersebut mengaktifkannya untuk tautannya di app.ever.co; persetujuan itu mencakup setiap permintaan AI yang dikirim instalasi ini, apa pun organisasi atau pengguna di sini yang mengirimnya.",
+                        "no_payer_link": "Tidak ada Organisasi di instalasi ini yang tertaut ke organisasi yang menghubungkannya di Ever Platform, jadi tidak ada tautan untuk mengaktifkan penyelesaian chat yang di-hosting. Tautkan sebuah Organisasi di sini ke organisasi tersebut (Pengaturan → Ever Platform → Tautan organisasi, dengan kode tautan dari app.ever.co); lalu pemilik atau admin organisasi tersebut mengaktifkan penyelesaian chat yang di-hosting untuk tautan itu.",
+                        "credits_exhausted": "Kredit Ever Platform organisasi sudah habis untuk saat ini.",
+                        "free_daily_limit": "Jatah harian kredit Ever AI gratis sudah habis; jatah dimulai lagi pada tengah malam UTC. Membeli kredit di Ever Platform menghapus batas harian ini.",
+                        "cooling_down": "Ever Platform meminta instalasi ini menunggu sebelum mengirim lebih banyak permintaan AI (terlalu banyak permintaan, atau permintaan terakhir gagal). Ever AI dicoba lagi dalam beberapa menit.",
+                        "busy": "Ever Platform sedang sibuk dan tidak dapat menjawab permintaan AI saat ini. Ever AI dicoba lagi dalam beberapa menit.",
+                        "credential_refused": "Ever Platform tidak menerima kredensial instalasi ini, bahkan dengan token baru. Ever AI dicoba lagi dalam 10 menit; jika ini berlanjut, hubungkan ulang instalasi di Pengaturan → Ever Platform.",
+                        "refused": "Ever Platform menolak permintaan tersebut.",
+                        "unreachable": "Ever Platform tidak dapat dijangkau.",
+                        "credits_held": "Panggilan Ever AI organisasi yang sedang berjalan menahan kredit yang dibutuhkan permintaan ini. Permintaan ini dikirim ulang dalam beberapa detik; tidak perlu menambah kredit.",
+                        "unbilled_daily_limit": "Hari ini, jawaban Ever AI utuh (tidak di-stream) milik organisasi yang kehabisan waktu tanpa ditagih telah mencapai batas harian Ever Platform. Ever AI digunakan lagi pada tengah malam UTC.",
+                        "misconfigured": "Ever AI tidak tersedia: penyelesaian chat yang di-hosting Ever Platform saat ini tidak dikonfigurasi dengan benar. Ever AI dicoba lagi dalam 15 menit."
+                    }
+                },
                 "installRequests": {
-                    "title": "Install requests",
-                    "description": "An organization owner can pick a plugin on apps.ever.co and ask for it to be installed into this installation. Nothing is installed until a platform admin approves the request here.",
-                    "docsLink": "How install requests work",
-                    "unavailable": "The install requests could not be read right now.",
-                    "integrationOff": "Install requests from apps.ever.co are not enabled for this installation. An organization owner enables them on Ever Platform.",
-                    "installerDisabled": "Dynamic plugin installs are turned off on this installation, so a request cannot be approved here. You can still decline it.",
-                    "installerDocs": "About plugin installs",
-                    "empty": "No install requests yet.",
-                    "integrity": "Integrity",
-                    "integrityNotDeclared": "Not declared",
-                    "copyIntegrity": "Copy the integrity",
-                    "integrityCopied": "Integrity copied",
-                    "edition": "Edition",
-                    "noEdition": "None",
-                    "received": "Received",
-                    "installedAs": "Installed as the plugin {plugin} {version}",
-                    "removalRequested": "apps.ever.co asked to remove this plugin. Nothing is removed unless a platform admin uninstalls it in Plugins.",
-                    "allowlistCheckbox": "Add {package} to the plugin allow-list",
-                    "allowlistNote": "Ever Platform never changes this list; only you do.",
-                    "approve": "Approve and install",
-                    "decline": "Decline",
-                    "working": "Working…",
-                    "toastApproved": "Install request answered",
-                    "toastDeclined": "Install request declined",
+                    "title": "Permintaan pemasangan",
+                    "description": "Pemilik organisasi dapat memilih plugin di apps.ever.co dan meminta agar plugin itu dipasang ke instalasi ini. Tidak ada yang dipasang sampai admin platform menyetujui permintaan di sini.",
+                    "docsLink": "Cara kerja permintaan pemasangan",
+                    "unavailable": "Permintaan pemasangan tidak dapat dibaca saat ini.",
+                    "integrationOff": "Permintaan pemasangan dari apps.ever.co tidak diaktifkan untuk instalasi ini. Pemilik organisasi mengaktifkannya di Ever Platform.",
+                    "installerDisabled": "Pemasangan plugin dinamis dinonaktifkan di instalasi ini, jadi permintaan tidak dapat disetujui di sini. Anda tetap dapat menolaknya.",
+                    "installerDocs": "Tentang pemasangan plugin",
+                    "empty": "Belum ada permintaan pemasangan.",
+                    "integrity": "Integritas",
+                    "integrityNotDeclared": "Tidak dideklarasikan",
+                    "copyIntegrity": "Salin nilai integritas",
+                    "integrityCopied": "Nilai integritas disalin",
+                    "edition": "Edisi",
+                    "noEdition": "Tidak ada",
+                    "received": "Diterima",
+                    "installedAs": "Dipasang sebagai plugin {plugin} {version}",
+                    "removalRequested": "apps.ever.co meminta plugin ini dihapus. Tidak ada yang dihapus kecuali admin platform mencopot pemasangannya di Plugin.",
+                    "allowlistCheckbox": "Tambahkan {package} ke daftar izin plugin",
+                    "allowlistNote": "Ever Platform tidak pernah mengubah daftar ini; hanya Anda yang mengubahnya.",
+                    "approve": "Setujui dan pasang",
+                    "decline": "Tolak",
+                    "working": "Memproses…",
+                    "toastApproved": "Permintaan pemasangan dijawab",
+                    "toastDeclined": "Permintaan pemasangan ditolak",
                     "states": {
-                        "requested": "Requested",
-                        "installing": "Installing",
-                        "installed": "Installed",
-                        "failed": "Failed",
-                        "declined": "Declined",
-                        "withdrawn": "Withdrawn",
-                        "removed": "Removed"
+                        "requested": "Diminta",
+                        "installing": "Memasang",
+                        "installed": "Terpasang",
+                        "failed": "Gagal",
+                        "declined": "Ditolak",
+                        "withdrawn": "Ditarik",
+                        "removed": "Dihapus"
                     },
                     "details": {
-                        "checksumMismatch": "The package did not match the integrity apps.ever.co declared, so it was not installed.",
-                        "incompatibleVersion": "The package is not a plugin this installation can run.",
-                        "installerDisabled": "Dynamic plugin installs are turned off on this installation.",
-                        "permissionDenied": "Not installed: declined here, or refused by the plugin allow-list.",
-                        "unknown": "The install did not complete. The API logs say why."
+                        "checksumMismatch": "Paket tidak cocok dengan integritas yang dideklarasikan apps.ever.co, jadi paket tidak dipasang.",
+                        "incompatibleVersion": "Paket ini bukan plugin yang dapat dijalankan instalasi ini.",
+                        "installerDisabled": "Pemasangan plugin dinamis dinonaktifkan di instalasi ini.",
+                        "permissionDenied": "Tidak dipasang: ditolak di sini, atau ditolak oleh daftar izin plugin.",
+                        "unknown": "Pemasangan tidak selesai. Log API menyebutkan penyebabnya."
                     },
                     "notInstallable": {
-                        "sourceNotSupported": "This installation installs plugins from npm only, so this request cannot be installed here.",
-                        "pluginUnknown": "No plugin of this installation is published as this package, so this request cannot be installed here."
+                        "sourceNotSupported": "Instalasi ini hanya memasang plugin dari npm, jadi permintaan ini tidak dapat dipasang di sini.",
+                        "pluginUnknown": "Tidak ada plugin di instalasi ini yang diterbitkan sebagai paket ini, jadi permintaan ini tidak dapat dipasang di sini."
                     },
                     "errors": {
-                        "packageNotAllowlisted": "This package is not on the plugin allow-list. Tick the box to add it, or decline the request.",
-                        "packageAllowlistDisabled": "This package is turned off on the plugin allow-list. Turn it on there first, or decline the request.",
-                        "installerDisabled": "Dynamic plugin installs are turned off on this installation.",
-                        "notInstallable": "This request cannot be installed on this installation.",
-                        "notOpen": "This request was already answered or withdrawn. Reload the page.",
-                        "integrationNotEnabled": "Install requests from apps.ever.co are no longer enabled for this installation.",
-                        "forbidden": "Only a platform admin, signed in, can answer install requests.",
-                        "rateLimited": "Too many answers at once. Try again in a minute.",
-                        "unavailable": "This request is not available.",
-                        "failed": "The answer could not be sent. Try again."
+                        "packageNotAllowlisted": "Paket ini tidak ada di daftar izin plugin. Centang kotaknya untuk menambahkannya, atau tolak permintaan.",
+                        "packageAllowlistDisabled": "Paket ini dinonaktifkan di daftar izin plugin. Aktifkan dulu di sana, atau tolak permintaan.",
+                        "installerDisabled": "Pemasangan plugin dinamis dinonaktifkan di instalasi ini.",
+                        "notInstallable": "Permintaan ini tidak dapat dipasang di instalasi ini.",
+                        "notOpen": "Permintaan ini sudah dijawab atau ditarik. Muat ulang halaman.",
+                        "integrationNotEnabled": "Permintaan pemasangan dari apps.ever.co tidak lagi diaktifkan untuk instalasi ini.",
+                        "forbidden": "Hanya admin platform yang sudah masuk yang dapat menjawab permintaan pemasangan.",
+                        "rateLimited": "Terlalu banyak jawaban sekaligus. Coba lagi dalam satu menit.",
+                        "unavailable": "Permintaan ini tidak tersedia.",
+                        "failed": "Jawaban tidak dapat dikirim. Coba lagi."
                     }
                 },
                 "title": "Ever Platform",
                 "statistics": {
-                    "title": "Anonymous usage statistics",
-                    "description": "Once a day this installation can send Ever Platform one small, signed report with counts (for example how many Works, agents and deployments it has), which features are switched on, its version and how it was installed. It never contains anything that identifies a person or an organization.",
-                    "unavailable": "The anonymous usage statistics status could not be read right now.",
-                    "memberOn": "Anonymous usage statistics are on for this installation.",
-                    "memberOff": "Anonymous usage statistics are off for this installation.",
-                    "managedByOperator": "They are managed by the instance operator.",
-                    "managedByCloud": "They are managed by Ever Cloud.",
-                    "notScheduled": "Not scheduled",
-                    "docsLink": "What is sent, and how to verify it",
-                    "keyUnencrypted": "The statistics key of this installation is stored unencrypted. Set PLUGIN_SECRET_ENCRYPTION_KEY in the API's environment: the key is encrypted at the next restart.",
+                    "title": "Statistik penggunaan anonim",
+                    "description": "Sekali sehari, instalasi ini dapat mengirim satu laporan kecil bertanda tangan ke Ever Platform berisi hitungan (misalnya berapa banyak Works, agen, dan penerapan yang dimilikinya), fitur yang diaktifkan, versinya, dan cara instalasinya. Laporan ini tidak pernah berisi apa pun yang mengidentifikasi orang atau organisasi.",
+                    "unavailable": "Status statistik penggunaan anonim tidak dapat dibaca saat ini.",
+                    "memberOn": "Statistik penggunaan anonim aktif untuk instalasi ini.",
+                    "memberOff": "Statistik penggunaan anonim nonaktif untuk instalasi ini.",
+                    "managedByOperator": "Statistik ini dikelola oleh operator instans.",
+                    "managedByCloud": "Statistik ini dikelola oleh Ever Cloud.",
+                    "notScheduled": "Tidak dijadwalkan",
+                    "docsLink": "Apa yang dikirim, dan cara memverifikasinya",
+                    "keyUnencrypted": "Kunci statistik instalasi ini disimpan tanpa enkripsi. Tetapkan PLUGIN_SECRET_ENCRYPTION_KEY di lingkungan API: kunci akan dienkripsi pada mulai ulang berikutnya.",
                     "toggle": {
-                        "label": "Send anonymous usage statistics",
-                        "helper": "Off: this installation makes no statistics request at all.",
-                        "turnedOn": "Anonymous usage statistics turned on",
-                        "turnedOff": "Anonymous usage statistics turned off"
+                        "label": "Kirim statistik penggunaan anonim",
+                        "helper": "Nonaktif: instalasi ini sama sekali tidak membuat permintaan statistik.",
+                        "turnedOn": "Statistik penggunaan anonim diaktifkan",
+                        "turnedOff": "Statistik penggunaan anonim dinonaktifkan"
                     },
                     "facts": {
-                        "state": "State",
-                        "nextSend": "Next report",
-                        "installSource": "Install source",
-                        "country": "Country",
-                        "endpoint": "Sent to",
-                        "instanceId": "Instance identifier"
+                        "state": "Status",
+                        "nextSend": "Laporan berikutnya",
+                        "installSource": "Sumber instalasi",
+                        "country": "Negara",
+                        "endpoint": "Dikirim ke",
+                        "instanceId": "Pengenal instans"
                     },
                     "reasons": {
-                        "on": "On",
-                        "env": "Off (switched off by the configuration)",
-                        "ui": "Off (switched off here)",
-                        "cloud-managed": "On — managed by Ever Cloud",
-                        "key_unreadable": "On, but the statistics key cannot be read (the encryption key it was stored with is missing or changed): nothing can be sent. Restore PLUGIN_SECRET_ENCRYPTION_KEY, or reset the instance identity.",
-                        "sink_unavailable": "On, but the sender plugin is not available: nothing can be sent"
+                        "on": "Aktif",
+                        "env": "Nonaktif (dinonaktifkan oleh konfigurasi)",
+                        "ui": "Nonaktif (dinonaktifkan di sini)",
+                        "cloud-managed": "Aktif: dikelola oleh Ever Cloud",
+                        "key_unreadable": "Aktif, tetapi kunci statistik tidak dapat dibaca (kunci enkripsi yang digunakan saat menyimpannya hilang atau berubah): tidak ada yang dapat dikirim. Pulihkan PLUGIN_SECRET_ENCRYPTION_KEY, atau atur ulang identitas instans.",
+                        "sink_unavailable": "Aktif, tetapi plugin pengirim tidak tersedia: tidak ada yang dapat dikirim"
                     },
                     "sendNow": {
-                        "button": "Send now",
-                        "sent": "Report sent",
-                        "notSent": "The report was not delivered ({status}). See the last payload below.",
-                        "disabledOff": "Send now is unavailable while anonymous usage statistics are off."
+                        "button": "Kirim sekarang",
+                        "sent": "Laporan terkirim",
+                        "notSent": "Laporan tidak terkirim ({status}). Lihat data terakhir yang dikirim di bawah.",
+                        "disabledOff": "“Kirim sekarang” tidak tersedia selama statistik penggunaan anonim nonaktif."
                     },
                     "preview": {
-                        "button": "Show what would be sent",
-                        "title": "What is sent",
-                        "hint": "Built now from the current numbers. Nothing is sent by showing it."
+                        "button": "Tampilkan apa yang akan dikirim",
+                        "title": "Apa yang dikirim",
+                        "hint": "Dibuat sekarang dari angka saat ini. Menampilkannya tidak mengirim apa pun."
                     },
                     "last": {
-                        "title": "Last payload",
-                        "none": "Nothing has been sent yet.",
-                        "summary": "{when} · {status} · HTTP {http} · {bytes} bytes",
-                        "error": "Reason: {code}.",
-                        "refusedFields": "Fields the receiver refused",
+                        "title": "Data terakhir yang dikirim",
+                        "none": "Belum ada yang dikirim.",
+                        "summary": "{when} · {status} · HTTP {http} · {bytes} byte",
+                        "error": "Alasan: {code}.",
+                        "refusedFields": "Bidang yang ditolak penerima",
                         "status": {
-                            "sent": "sent",
-                            "rejected": "refused by the receiver",
-                            "failed": "not delivered"
+                            "sent": "terkirim",
+                            "rejected": "ditolak penerima",
+                            "failed": "tidak terkirim"
                         }
                     },
                     "reset": {
-                        "button": "Reset instance identity",
-                        "confirmTitle": "Reset the instance identity?",
-                        "confirmBody": "This installation gets a new random identifier and a new statistics key, so future reports cannot be linked to past ones. Nothing else changes.",
-                        "cancel": "Cancel",
-                        "confirm": "Reset identity",
-                        "done": "Instance identity reset"
+                        "button": "Atur ulang identitas instans",
+                        "confirmTitle": "Atur ulang identitas instans?",
+                        "confirmBody": "Instalasi ini mendapat pengenal acak baru dan kunci statistik baru, sehingga laporan berikutnya tidak dapat dikaitkan dengan laporan sebelumnya. Tidak ada hal lain yang berubah.",
+                        "cancel": "Batal",
+                        "confirm": "Atur ulang identitas",
+                        "done": "Identitas instans diatur ulang"
                     },
                     "neverIncluded": {
-                        "title": "Never included",
+                        "title": "Tidak pernah disertakan",
                         "items": {
-                            "names": "Names of people or companies",
-                            "emails": "E-mail addresses",
-                            "addresses": "Postal addresses, IP addresses or host names",
-                            "identifiers": "Account, tenant, organization or Work identifiers",
-                            "content": "Contents of Works, documents, prompts or messages",
-                            "amounts": "Individual records or amounts",
-                            "text": "Any free text or URL",
-                            "location": "Precise location (only the country you declare, if any)"
+                            "names": "Nama orang atau perusahaan",
+                            "emails": "Alamat email",
+                            "addresses": "Alamat pos, alamat IP, atau nama host",
+                            "identifiers": "Pengenal akun, tenant, organisasi, atau Work",
+                            "content": "Isi Works, dokumen, prompt, atau pesan",
+                            "amounts": "Catatan atau jumlah individual",
+                            "text": "Teks bebas atau URL apa pun",
+                            "location": "Lokasi persis (hanya negara yang Anda nyatakan, jika ada)"
                         }
                     },
                     "errors": {
-                        "stats_disabled": "Anonymous usage statistics are switched off.",
-                        "rate_limited": "Send now can be used once every 10 minutes.",
-                        "send_in_progress": "A report is being sent right now. Try again in a moment.",
-                        "forbidden": "Only the platform administrator can do this.",
-                        "unavailable": "Anonymous usage statistics are switched off for this installation.",
-                        "failed": "Something went wrong. Please try again."
+                        "stats_disabled": "Statistik penggunaan anonim dinonaktifkan.",
+                        "rate_limited": "“Kirim sekarang” dapat digunakan sekali setiap 10 menit.",
+                        "send_in_progress": "Laporan sedang dikirim. Coba lagi sebentar lagi.",
+                        "forbidden": "Hanya administrator platform yang dapat melakukan ini.",
+                        "unavailable": "Statistik penggunaan anonim dinonaktifkan untuk instalasi ini.",
+                        "failed": "Terjadi kesalahan. Silakan coba lagi."
                     }
                 },
                 "connection": {
-                    "title": "Connection",
-                    "description": "Connect this installation to Ever Platform (app.ever.co). An organization there can then turn on integrations for it. Nothing is sent until you connect.",
-                    "docsLink": "How the connection works",
-                    "unavailable": "The connection could not be read. Try again in a moment.",
-                    "stateLabel": "State",
+                    "title": "Koneksi",
+                    "description": "Hubungkan instalasi ini ke Ever Platform (app.ever.co). Setelah itu, organisasi di sana dapat mengaktifkan integrasi untuknya. Tidak ada yang dikirim sampai Anda terhubung.",
+                    "docsLink": "Cara kerja koneksi",
+                    "unavailable": "Koneksi tidak dapat dibaca. Coba lagi sebentar lagi.",
+                    "stateLabel": "Status",
                     "states": {
-                        "disconnected": "Not connected",
-                        "pendingApproval": "Waiting for approval",
-                        "active": "Connected",
-                        "revoked": "Revoked by Ever Platform"
+                        "disconnected": "Tidak terhubung",
+                        "pendingApproval": "Menunggu persetujuan",
+                        "active": "Terhubung",
+                        "revoked": "Dicabut oleh Ever Platform"
                     },
-                    "instanceIdLabel": "Installation ID",
-                    "connectedAtLabel": "Connected",
-                    "heartbeatLabel": "Last heartbeat",
-                    "heartbeatNever": "Not sent yet",
-                    "pendingApprovalHint": "An owner of the organization on Ever Platform must approve this installation in app.ever.co before integrations can be turned on.",
-                    "revokedHint": "Ever Platform ended this connection. Connect again with a new connect code to use it.",
-                    "lastError": "The last attempt failed ({code}).",
-                    "codeLabel": "Connect code",
-                    "codeHelp": "Create a connect code for Ever Works in your organization on",
-                    "connect": "Connect",
-                    "connecting": "Connecting…",
-                    "connected": "This installation is connected to Ever Platform.",
-                    "whatIsSent": "Connecting sends the code, the product name and version, how this installation is hosted, and the public half of a new key made for the connection. No name, e-mail address or content is sent.",
-                    "disconnect": "Disconnect",
-                    "disconnectConfirm": "Disconnecting ends every integration here, removes the stored Ever ID sign-in client and the links of your organizations, and discards the connection key. You can connect again with a new code.",
-                    "disconnectYes": "Disconnect",
-                    "disconnecting": "Disconnecting…",
-                    "disconnected": "This installation is disconnected from Ever Platform.",
-                    "cancel": "Cancel",
+                    "instanceIdLabel": "ID instalasi",
+                    "connectedAtLabel": "Terhubung sejak",
+                    "heartbeatLabel": "Sinyal aktif terakhir",
+                    "heartbeatNever": "Belum dikirim",
+                    "pendingApprovalHint": "Pemilik organisasi di Ever Platform harus menyetujui instalasi ini di app.ever.co sebelum integrasi dapat diaktifkan.",
+                    "revokedHint": "Ever Platform mengakhiri koneksi ini. Hubungkan lagi dengan kode koneksi baru untuk menggunakannya.",
+                    "lastError": "Percobaan terakhir gagal ({code}).",
+                    "codeLabel": "Kode koneksi",
+                    "codeHelp": "Buat kode koneksi untuk Ever Works di organisasi Anda di",
+                    "connect": "Hubungkan",
+                    "connecting": "Menghubungkan…",
+                    "connected": "Instalasi ini terhubung ke Ever Platform.",
+                    "whatIsSent": "Saat menghubungkan, yang dikirim adalah kode, nama dan versi produk, cara instalasi ini di-hosting, serta bagian publik dari kunci baru yang dibuat untuk koneksi. Tidak ada nama, alamat email, atau konten yang dikirim.",
+                    "disconnect": "Putuskan",
+                    "disconnectConfirm": "Memutuskan koneksi mengakhiri setiap integrasi di sini, menghapus klien masuk Ever ID yang tersimpan dan tautan organisasi Anda, serta membuang kunci koneksi. Anda dapat terhubung lagi dengan kode baru.",
+                    "disconnectYes": "Putuskan",
+                    "disconnecting": "Memutuskan…",
+                    "disconnected": "Instalasi ini terputus dari Ever Platform.",
+                    "cancel": "Batal",
                     "errors": {
-                        "codeInvalid": "That code was not accepted. Check it, or create a new one in app.ever.co.",
-                        "codeExpired": "That code has expired. Create a new one in app.ever.co.",
-                        "alreadyConnected": "This installation is already connected.",
-                        "notConnected": "This installation is not connected to Ever Platform. A platform admin must connect it first.",
-                        "alreadyLinked": "This organization, or that organization on Ever Platform, is already linked.",
-                        "tenantAlreadyLinked": "Another organization of this account is already linked. Only one can be linked.",
-                        "notLinked": "This organization is not linked.",
-                        "productMismatch": "That code was created for another product. Create one for Ever Works in app.ever.co.",
-                        "platformUnreachable": "Ever Platform could not be reached. Nothing was changed. Try again.",
-                        "sessionRequired": "Sign in to the app to do this. An API key cannot change the connection.",
-                        "forbidden": "You are not allowed to do this.",
-                        "rateLimited": "Too many attempts. Try again later.",
-                        "unavailable": "This is not available on this installation.",
-                        "failed": "That did not work. Try again in a moment."
+                        "codeInvalid": "Kode itu tidak diterima. Periksa kodenya, atau buat yang baru di app.ever.co.",
+                        "codeExpired": "Kode itu sudah kedaluwarsa. Buat yang baru di app.ever.co.",
+                        "alreadyConnected": "Instalasi ini sudah terhubung.",
+                        "notConnected": "Instalasi ini tidak terhubung ke Ever Platform. Admin platform harus menghubungkannya terlebih dahulu.",
+                        "alreadyLinked": "Organisasi ini, atau organisasi tersebut di Ever Platform, sudah tertaut.",
+                        "tenantAlreadyLinked": "Organisasi lain dari akun ini sudah tertaut. Hanya satu yang dapat ditautkan.",
+                        "notLinked": "Organisasi ini tidak tertaut.",
+                        "productMismatch": "Kode itu dibuat untuk produk lain. Buat kode untuk Ever Works di app.ever.co.",
+                        "platformUnreachable": "Ever Platform tidak dapat dijangkau. Tidak ada yang diubah. Coba lagi.",
+                        "sessionRequired": "Masuk ke aplikasi untuk melakukan ini. Kunci API tidak dapat mengubah koneksi.",
+                        "forbidden": "Anda tidak diizinkan melakukan ini.",
+                        "rateLimited": "Terlalu banyak percobaan. Coba lagi nanti.",
+                        "unavailable": "Ini tidak tersedia di instalasi ini.",
+                        "failed": "Itu tidak berhasil. Coba lagi sebentar lagi."
                     },
                     "entitlement": {
-                        "title": "Entitlement",
-                        "description": "What Ever Platform says this account has: the plan and the Ever Platform features that are on. It is read from a signed document and checked before it is kept. Ever Works itself does not depend on it.",
-                        "none": "No document has been read yet.",
+                        "title": "Hak akses",
+                        "description": "Apa yang dimiliki akun ini menurut Ever Platform: paket dan fitur Ever Platform yang aktif. Data ini dibaca dari dokumen bertanda tangan dan diverifikasi sebelum disimpan. Ever Works sendiri tidak bergantung padanya.",
+                        "none": "Belum ada dokumen yang dibaca.",
                         "status": "Status",
-                        "statusValid": "Valid",
-                        "statusGrace": "Expired, still in the grace period",
-                        "statusPaused": "Not valid: Ever Platform features are paused",
-                        "plan": "Plan",
-                        "features": "Features",
-                        "expiresAt": "Valid until",
-                        "fetchedAt": "Last read",
-                        "lastError": "Last read failed"
+                        "statusValid": "Berlaku",
+                        "statusGrace": "Kedaluwarsa, masih dalam masa tenggang",
+                        "statusPaused": "Tidak berlaku: fitur Ever Platform dijeda",
+                        "plan": "Paket",
+                        "features": "Fitur",
+                        "expiresAt": "Berlaku hingga",
+                        "fetchedAt": "Terakhir dibaca",
+                        "lastError": "Pembacaan terakhir gagal"
                     },
                     "appSync": {
-                        "title": "Apps on Ever Platform",
-                        "description": "For an organization that enabled it in app.ever.co, the names, kinds and status of its Works and where they are deployed are listed on its Apps page there. Work content, repositories, agents, budgets and secrets are never sent.",
-                        "linksEnabled": "Organizations with it enabled",
-                        "pending": "Works waiting to be sent",
-                        "failed": "Works that were refused",
-                        "reconciledAt": "Full list last sent",
-                        "never": "Not yet"
+                        "title": "Aplikasi di Ever Platform",
+                        "description": "Untuk organisasi yang mengaktifkannya di app.ever.co, nama, jenis, dan status Works-nya serta tempat Works itu diterapkan ditampilkan di halaman Aplikasi di sana. Konten Work, repositori, agen, anggaran, dan rahasia tidak pernah dikirim.",
+                        "linksEnabled": "Organisasi yang mengaktifkannya",
+                        "pending": "Works yang menunggu dikirim",
+                        "failed": "Works yang ditolak",
+                        "reconciledAt": "Daftar lengkap terakhir dikirim",
+                        "never": "Belum"
                     }
                 },
                 "organizationLink": {
-                    "title": "Organization link",
-                    "description": "Link an organization here to your organization on Ever Platform, so that both are known as the same organization. You need a link code from app.ever.co.",
-                    "docsLink": "How linking works",
-                    "stateUnknown": "Unknown",
-                    "stateLinked": "Linked",
-                    "stateNotLinked": "Not linked",
-                    "unavailable": "The link could not be read. Try again in a moment.",
-                    "everOrganization": "Organization on Ever Platform",
-                    "linkedAt": "Linked",
-                    "createdVia": "How it was linked",
-                    "viaProvisioning": "Created from Ever Platform",
-                    "viaLinkCode": "With a link code",
-                    "appSync": "Apps on Ever Platform",
-                    "appSyncOn": "On: its Works are listed on the Apps page of app.ever.co",
-                    "appSyncOff": "Off",
-                    "unlink": "Remove link",
-                    "unlinkConfirm": "Removing the link tells Ever Platform that this organization is no longer the same as the one there. Integrations turned on for it stop, and its apps are no longer listed on Ever Platform. Nothing in Ever Works is deleted.",
-                    "unlinkYes": "Remove link",
-                    "unlinking": "Removing…",
-                    "unlinked": "The link was removed.",
-                    "cancel": "Cancel",
-                    "notConnected": "This installation is not connected to Ever Platform yet. A platform admin must connect it before an organization can be linked.",
-                    "adminOnly": "Only an administrator of this organization can link it or remove its link: the owner of the account, or a member with the admin or owner role in this organization.",
-                    "codeLabel": "Link code",
-                    "codeHelp": "Paste a link code created for Ever Works in your organization on",
-                    "link": "Link",
-                    "linking": "Linking…",
-                    "linked": "The organization is linked.",
-                    "whatIsSent": "Linking sends the code, this account's ID and the organization's short name (its slug). No other name, e-mail address or content is sent."
+                    "title": "Tautan organisasi",
+                    "description": "Tautkan organisasi di sini ke organisasi Anda di Ever Platform, sehingga keduanya dikenal sebagai organisasi yang sama. Anda memerlukan kode tautan dari app.ever.co.",
+                    "docsLink": "Cara kerja penautan",
+                    "stateUnknown": "Tidak diketahui",
+                    "stateLinked": "Tertaut",
+                    "stateNotLinked": "Tidak tertaut",
+                    "unavailable": "Tautan tidak dapat dibaca. Coba lagi sebentar lagi.",
+                    "everOrganization": "Organisasi di Ever Platform",
+                    "linkedAt": "Ditautkan pada",
+                    "createdVia": "Cara ditautkan",
+                    "viaProvisioning": "Dibuat dari Ever Platform",
+                    "viaLinkCode": "Dengan kode tautan",
+                    "appSync": "Aplikasi di Ever Platform",
+                    "appSyncOn": "Aktif: Works-nya ditampilkan di halaman Aplikasi app.ever.co",
+                    "appSyncOff": "Nonaktif",
+                    "unlink": "Hapus tautan",
+                    "unlinkConfirm": "Menghapus tautan memberi tahu Ever Platform bahwa organisasi ini tidak lagi sama dengan organisasi di sana. Integrasi yang diaktifkan untuknya berhenti, dan aplikasinya tidak lagi ditampilkan di Ever Platform. Tidak ada yang dihapus di Ever Works.",
+                    "unlinkYes": "Hapus tautan",
+                    "unlinking": "Menghapus…",
+                    "unlinked": "Tautan telah dihapus.",
+                    "cancel": "Batal",
+                    "notConnected": "Instalasi ini belum terhubung ke Ever Platform. Admin platform harus menghubungkannya sebelum organisasi dapat ditautkan.",
+                    "adminOnly": "Hanya administrator organisasi ini yang dapat menautkannya atau menghapus tautannya: pemilik akun, atau anggota dengan peran admin atau pemilik di organisasi ini.",
+                    "codeLabel": "Kode tautan",
+                    "codeHelp": "Tempel kode tautan yang dibuat untuk Ever Works di organisasi Anda di",
+                    "link": "Tautkan",
+                    "linking": "Menautkan…",
+                    "linked": "Organisasi telah ditautkan.",
+                    "whatIsSent": "Saat menautkan, yang dikirim adalah kode, ID akun ini, dan nama pendek organisasi (slug-nya). Tidak ada nama lain, alamat email, atau konten yang dikirim."
                 }
             },
             "preferences": {
@@ -10857,11 +11022,12 @@
             "inboxUnread": "{count} unread messages",
             "navigation": {
                 "dashboard": "Dasbor",
-                "inbox": "Inbox",
+                "inbox": "Kotak masuk",
                 "activity": "Aktivitas",
-                "missions": "Missions",
-                "goals": "Goals",
-                "ideas": "Ideas",
+                "runs": "Eksekusi",
+                "missions": "Misi",
+                "goals": "Sasaran",
+                "ideas": "Ide",
                 "works": "Karya",
                 "tasks": "Tugas",
                 "agents": "Agen",
@@ -10869,9 +11035,11 @@
                 "plugins": "Plugin",
                 "skills": "Keterampilan",
                 "templates": "Template",
+                "catalog": "Katalog",
                 "settings": "Pengaturan",
                 "teams": "Tim",
-                "meetings": "Meetings"
+                "schedules": "Jadwal",
+                "meetings": "Rapat"
             },
             "tooltips": {
                 "expandSidebar": "Lebarkan bilah sisi",
@@ -11742,7 +11910,7 @@
         },
         "schedules": {
             "title": "Jadwal",
-            "subtitle": "Semua yang dijadwalkan untuk berjalan di seluruh karya, agen, Missions, dan tugas Anda",
+            "subtitle": "Semua yang dijadwalkan untuk berjalan di seluruh Works, agen, misi, dan tugas Anda",
             "fetchFailed": "Gagal memuat jadwal",
             "retry": "Coba lagi",
             "columns": {
@@ -11776,8 +11944,8 @@
             "sourceTypes": {
                 "recurringTask": "Tugas berulang",
                 "agentHeartbeat": "Heartbeat agen",
-                "workSchedule": "Jadwal karya",
-                "missionTick": "Tick Mission",
+                "workSchedule": "Jadwal Work",
+                "missionTick": "Tick misi",
                 "sourceValidation": "Validasi sumber",
                 "dataSync": "Sinkronisasi data",
                 "inboundTrigger": "Pemicu masuk",
@@ -11793,7 +11961,7 @@
             },
             "empty": {
                 "title": "Belum ada yang dijadwalkan",
-                "description": "Tugas berulang, heartbeat agen, jadwal karya, tick Mission, validasi sumber, dan sinkronisasi data akan muncul di sini setelah Anda mengaturnya.",
+                "description": "Tugas berulang, heartbeat agen, jadwal Work, tick misi, validasi sumber, dan sinkronisasi data akan muncul di sini setelah Anda mengaturnya.",
                 "noResults": "Tidak ada jadwal yang cocok dengan filter saat ini."
             },
             "pageSubtitle": "Semua yang berjalan tanpa Anda",
@@ -12443,10 +12611,10 @@
                 "notInstalled": "Not installed"
             },
             "relative": {
-                "second": "{value}s ago",
-                "minute": "{value}m ago",
-                "hour": "{value}h ago",
-                "day": "{value}d ago"
+                "second": "{value} dtk lalu",
+                "minute": "{value} mnt lalu",
+                "hour": "{value} jam lalu",
+                "day": "{value} hari lalu"
             }
         },
         "computer": {
@@ -12562,8 +12730,8 @@
                 "capabilitiesTerminal": "Terminal"
             },
             "overLimit": {
-                "title": "{node} sudah memiliki {count} tampilan langsung",
-                "titleOrganization": "Ruang kerja ini sudah memiliki {count} tampilan langsung",
+                "title": "{node} sudah memiliki {count, plural, other {# tampilan langsung}}",
+                "titleOrganization": "Ruang kerja ini sudah memiliki {count, plural, other {# tampilan langsung}}",
                 "body": "Tutup salah satu untuk membuka yang lain.",
                 "rowWatching": "Memantau sejak {time}",
                 "pickAnother": "Pilih komputer lain"

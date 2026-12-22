@@ -696,74 +696,180 @@
             }
         },
         "inbox": {
-            "title": "Inbox",
-            "subtitle": "Questions, approvals and notices your agents and works sent you.",
-            "unreadCount": "{count} unread",
+            "title": "Gelen kutusu",
+            "subtitle": "Ajanlarınızın ve Work’lerinizin size gönderdiği sorular, onaylar ve bildirimler.",
+            "unreadCount": "{count} okunmamış",
             "unreadDot": "Okunmadı",
             "tabs": {
-                "active": "Active",
-                "archived": "Archived"
+                "active": "Etkin",
+                "archived": "Arşivlenen",
+                "decisions": "Kararlarım"
             },
             "sourceFilter": {
-                "label": "Show",
-                "all": "All messages",
-                "fleet": "From your fleet",
-                "empty": "No messages from your fleet here."
+                "label": "Göster",
+                "all": "Tüm mesajlar",
+                "fleet": "Fleet’inizden",
+                "empty": "Burada Fleet’inizden gelen mesaj yok."
             },
             "kind": {
-                "question": "Question",
-                "approval": "Approval",
-                "escalation": "Escalation",
-                "notice": "Notice"
+                "question": "Soru",
+                "approval": "Onay",
+                "escalation": "Eskalasyon",
+                "notice": "Bildirim",
+                "mention": "Bahsetme",
+                "assignment": "Atama",
+                "email": "E-posta",
+                "other": "Mesaj"
             },
             "empty": {
-                "active": "Nothing is waiting on you.",
-                "archived": "No archived messages."
+                "active": "Sizi bekleyen bir şey yok.",
+                "archived": "Arşivlenmiş mesaj yok."
+            },
+            "integrationSource": {
+                "fallbackLabel": "Entegrasyon",
+                "open": "{source} içinde aç",
+                "occurredAt": "Gerçekleşme",
+                "email": {
+                    "from": "Kimden",
+                    "to": "Kime",
+                    "subject": "Konu",
+                    "received": "Alınma"
+                }
             },
             "rowMenu": {
-                "label": "Message actions",
-                "markRead": "Mark as read",
-                "markUnread": "Mark as unread",
-                "archive": "Archive",
-                "unarchive": "Move to Active",
-                "delete": "Delete"
+                "label": "Mesaj işlemleri",
+                "markRead": "Okundu olarak işaretle",
+                "markUnread": "Okunmadı olarak işaretle",
+                "archive": "Arşivle",
+                "unarchive": "Etkin sekmesine taşı",
+                "delete": "Sil"
             },
             "fleet": {
-                "badge": "From your fleet",
-                "node": "Node",
-                "task": "Task",
-                "branch": "Branch",
+                "badge": "Fleet’inizden",
+                "node": "Düğüm",
+                "task": "Görev",
+                "branch": "Dal",
                 "pullRequest": "Pull request"
             },
             "detail": {
-                "none": "Select a message to read it.",
-                "waitingBanner": "The agent is waiting for your reply. Its run is paused until you answer.",
-                "yourReply": "Your reply",
-                "noReplyText": "No reply text was recorded."
+                "none": "Okumak için bir mesaj seçin.",
+                "waitingBanner": "Ajan yanıtınızı bekliyor. Siz yanıtlayana kadar çalıştırması duraklatıldı.",
+                "yourReply": "Yanıtınız",
+                "noReplyText": "Yanıt metni kaydedilmedi.",
+                "openInDecisions": "Kararlarım’da aç"
             },
             "reply": {
-                "chooseOption": "Choose an answer",
-                "other": "Other (write your own)",
-                "recommended": "Recommended",
-                "placeholder": "Write your reply…",
-                "send": "Send Reply",
-                "hint": "Your reply goes straight back to the agent.",
-                "needsAnswer": "Pick an option or write a reply first."
+                "chooseOption": "Bir yanıt seçin",
+                "other": "Diğer (kendiniz yazın)",
+                "recommended": "Önerilen",
+                "placeholder": "Yanıtınızı yazın…",
+                "send": "Yanıtı gönder",
+                "hint": "Yanıtınız doğrudan ajana gider.",
+                "hintIntegration": "Yanıtınız şuraya geri gönderilir: {source}.",
+                "needsAnswer": "Önce bir seçenek belirleyin veya bir yanıt yazın.",
+                "reasonRequired": "Neden? (zorunlu)",
+                "reasonOptional": "Neden? (isteğe bağlı)",
+                "reasonHelper": "Tek bir cümle yeterli. Ajan bundan öğrenir.",
+                "reasonMissing": "Nedenini açıklayan bir cümle ekleyin."
             },
             "routed": {
-                "steered": "Reply delivered — the running agent picked it up.",
-                "resumed": "Reply delivered — a new run is answering it.",
-                "approved": "Approved.",
-                "rejected": "Rejected.",
-                "escalationResolved": "Escalation resolved.",
-                "alreadyDecided": "This was already decided elsewhere.",
-                "recorded": "Reply recorded."
+                "steered": "Yanıt iletildi: çalışan ajan onu aldı.",
+                "resumed": "Yanıt iletildi: yeni bir çalıştırma onu yanıtlıyor.",
+                "approved": "Onaylandı.",
+                "rejected": "Reddedildi.",
+                "escalationResolved": "Eskalasyon çözüldü.",
+                "alreadyDecided": "Bu zaten başka bir yerde karara bağlandı.",
+                "recorded": "Yanıt kaydedildi.",
+                "sessionAnswered": "Yanıt oturuma gönderildi."
             },
             "toast": {
-                "archived": "Message archived.",
-                "unarchived": "Message moved back to Active.",
-                "deleted": "Message deleted.",
-                "error": "Something went wrong. Please try again."
+                "archived": "Mesaj arşivlendi.",
+                "unarchived": "Mesaj Etkin sekmesine geri taşındı.",
+                "deleted": "Mesaj silindi.",
+                "error": "Bir şeyler ters gitti. Lütfen tekrar deneyin."
+            },
+            "decisions": {
+                "title": "Kararlarım",
+                "subtitle": "Sizi bekleyen her şey, fazlası değil.",
+                "counts": {
+                    "open": "{count} açık",
+                    "blocking": "{count} engelleyen"
+                },
+                "tabs": {
+                    "open": "Açık",
+                    "answered": "Yanıtlanan",
+                    "archived": "Arşivlenen"
+                },
+                "filters": {
+                    "label": "Kararları filtrele",
+                    "kind": "Tür",
+                    "allKinds": "Tüm türler",
+                    "search": "Kararlarda ara",
+                    "clear": "Filtreleri temizle",
+                    "remove": "filtreyi kaldır",
+                    "agentId": "Ajan",
+                    "taskId": "Görev",
+                    "missionId": "Misyon"
+                },
+                "card": {
+                    "blocking": "Engelliyor",
+                    "blockingRunParked": "Çalıştırma duraklatıldı",
+                    "blockingTaskBlocked": "Görev engellendi",
+                    "dormant": "30+ gündür açık",
+                    "confidence": "%{percent} emin",
+                    "notScored": "puanlanmadı"
+                },
+                "detail": {
+                    "none": "Yanıtlamak için bir karar seçin.",
+                    "whatHappened": "Ne oldu",
+                    "whatItTried": "Neler denendi",
+                    "risks": "Riskler",
+                    "positionWalker": "{index} / {total}",
+                    "nextDecision": "Sonraki karar",
+                    "previousDecision": "Önceki karar",
+                    "openTask": "Görevi aç",
+                    "openMission": "Misyonu aç",
+                    "openAgent": "Ajanı aç",
+                    "pendingOne": "Bunu yanıtladığınızda {agent} kaldığı yerden devam eder.",
+                    "pendingOneUnnamed": "Bunu yanıtladığınızda ajan kaldığı yerden devam eder.",
+                    "archivedNote": "Bu karar arşivlendi. Yanıtlamak için Arşivlenen sekmesinden Etkin’e geri taşıyın.",
+                    "keyboardHint": "Kararlar arasında geçiş yapmak için j veya k tuşuna basın."
+                },
+                "resolution": {
+                    "resumed": "{agent} işe kaldığı yerden devam ediyor.",
+                    "resumedUnnamed": "Ajan işe kaldığı yerden devam ediyor.",
+                    "injected": "Zaten süren çalıştırmaya gönderildi.",
+                    "none": "Yanıtlandı. Yeniden başlatılacak duraklatılmış bir iş kalmamıştı.",
+                    "queued": "Sırada: boş bir yer bekleniyor.",
+                    "failed": "Yanıtlandı, ancak ajan otomatik olarak yeniden başlatılamadı.",
+                    "alreadyDecided": "Bu zaten başka bir yerde karara bağlandı.",
+                    "runNow": "Şimdi çalıştırmak için Görevi açın"
+                },
+                "empty": {
+                    "quietTitle": "Şu anda size ihtiyaç duyan bir şey yok.",
+                    "quietBody": "Bu ya çok iyi bir haber ya da ajanlarınız size sormaları gereken konularda kendileri karar veriyor.",
+                    "quietFootnote": "{days} gündür hiçbir şey size ihtiyaç duymadı.",
+                    "firstRunTitle": "Henüz karar yok.",
+                    "firstRunBody": "Bir ajan tek başına karar vermemesi gereken bir şeyle, örneğin para harcamak, bir müşteriye ulaşmak ya da iki gerçek yön arasında seçim yapmakla karşılaştığında durur ve size burada sorar.",
+                    "firstRunHint": "Bir ajana ne zaman sorması gerektiğini talimatlarına yazarak söyleyin.",
+                    "openAgents": "Ajanları aç",
+                    "reviewActivity": "Son etkinliği incele",
+                    "filteredTitle": "Bu filtrelerle eşleşen karar yok.",
+                    "answeredTitle": "Henüz yanıtlanan bir şey yok.",
+                    "archivedTitle": "Arşivlenen bir şey yok."
+                },
+                "error": {
+                    "title": "Kararlarınız yüklenemedi.",
+                    "body": "Boş olup olmadığını bilemediğimiz için boş bir kuyruk göstermedik.",
+                    "retry": "Tekrar dene",
+                    "lastKnown": "Bilinen son durum: {count} açık."
+                },
+                "loadMore": "{count} tane daha yükle",
+                "loadMoreError": "Daha fazla karar yüklenemedi."
+            },
+            "sessionSource": {
+                "badge": "Bir oturumdan",
+                "open": "Oturumu aç"
             }
         },
         "title": "Pano",
@@ -804,8 +910,8 @@
         },
         "proposals": {
             "header": {
-                "title": "Ideas",
-                "titleWithName": "Ideas"
+                "title": "Fikirler",
+                "titleWithName": "Fikirler"
             },
             "actions": {
                 "accept": "Build",
@@ -840,40 +946,40 @@
             }
         },
         "missionsPreview": {
-            "title": "Missions",
-            "viewAll": "View all ({n}) →",
+            "title": "Misyonlar",
+            "viewAll": "Tümünü görüntüle ({n}) →",
             "empty": {
-                "title": "No Missions yet.",
-                "subtitleRich": "<link>Start one</link> to give the agent a persistent Goal that keeps generating Ideas for you."
+                "title": "Henüz Misyon yok.",
+                "subtitleRich": "Ajana sizin için sürekli Fikir üreten kalıcı bir Hedef vermek için <link>bir Misyon başlatın</link>."
             },
             "badges": {
-                "scheduled": "Scheduled"
+                "scheduled": "Zamanlanmış"
             },
             "counters": {
-                "ideas": "Ideas",
+                "ideas": "Fikirler",
                 "works": "Works",
-                "sites": "Sites"
+                "sites": "Siteler"
             }
         },
         "missionsPage": {
-            "title": "Missions",
-            "subtitle": "Long-running Goals that keep generating Ideas (and Works) for you. Open one to tune its cadence, cap, or auto-build behavior.",
+            "title": "Misyonlar",
+            "subtitle": "Sizin için sürekli Fikirler (ve Works) üreten uzun soluklu Hedefler. Sıklığını, sınırını veya otomatik yapım davranışını ayarlamak için birini açın.",
             "newMission": "+ New Mission",
             "empty": {
-                "title": "No Missions yet.",
-                "subtitle": "Start one to give the agent a persistent Goal. Each Mission generates Ideas on a schedule (or one-shot), with its own outstanding-Ideas cap and auto-build setting.",
-                "openNew": "Open the unified creator"
+                "title": "Henüz Misyon yok.",
+                "subtitle": "Ajana kalıcı bir Hedef vermek için bir Misyon başlatın. Her Misyon, kendi açık Fikir sınırı ve otomatik yapım ayarıyla, Fikirleri bir zamanlamaya göre (ya da tek seferlik) üretir.",
+                "openNew": "Birleşik oluşturucuyu aç"
             },
             "card": {
-                "scheduled": "Scheduled",
-                "oneShot": "One-shot",
+                "scheduled": "Zamanlanmış",
+                "oneShot": "Tek seferlik",
                 "schedulePrefix": "Cron:",
-                "autoBuildOn": "Auto-build on",
-                "autoBuildOff": "Auto-build off",
-                "capInherit": "Inherit user default",
-                "capUnlimited": "Unlimited",
-                "capPrefix": "Outstanding cap:",
-                "clonedFromPrefix": "Cloned from another Mission"
+                "autoBuildOn": "Otomatik yapım açık",
+                "autoBuildOff": "Otomatik yapım kapalı",
+                "capInherit": "Kullanıcı varsayılanını devralır",
+                "capUnlimited": "Sınırsız",
+                "capPrefix": "Açık Fikir sınırı:",
+                "clonedFromPrefix": "Başka bir Misyondan klonlandı"
             },
             "newPage": {
                 "link": "Manuel oluştur",
@@ -918,10 +1024,13 @@
                 "templateUnreadable": "Şablon okunamadı; yalnızca girdiğiniz değerler kullanıldı.",
                 "templatePartial": "Görev oluşturuldu ancak şablonunun bir kısmı uygulanamadı."
             },
+            "menu": {
+                "chat": "Sohbette konuş"
+            },
             "quickAdd": {
-                "label": "Start a new Mission",
-                "submitTitle": "Create Mission",
-                "minLength": "Description must be at least 10 characters.",
+                "label": "Yeni bir Misyon başlat",
+                "submitTitle": "Misyon oluştur",
+                "minLength": "Açıklama en az 10 karakter olmalıdır.",
                 "uploading": "Sohbeti başlatmadan önce eklerin yüklenmesinin bitmesini bekleyin.",
                 "uploadFailed": "Sohbeti başlatmadan önce yüklenemeyen ekleri kaldırın.",
                 "startInChat": "Sohbette başlat",
@@ -933,16 +1042,16 @@
                     "eslintRules": "örn. “TypeScript ESLint kurallarından oluşan bir awesome listesini en son sürümlerle güncel tut”",
                     "tailwindLibraries": "örn. “Tailwind bileşen kütüphaneleri için niş bir dizin kur ve meta verilerini güncelle”"
                 },
-                "created": "Mission created",
-                "error": "Couldn't create Mission. Please try again."
+                "created": "Misyon oluşturuldu",
+                "error": "Misyon oluşturulamadı. Lütfen tekrar deneyin."
             },
             "filterBar": {
-                "search": "Search",
-                "searchPlaceholder": "Title or description",
-                "anyStatus": "Any status",
-                "apply": "Apply",
-                "reset": "Reset",
-                "status": "Status"
+                "search": "Ara",
+                "searchPlaceholder": "Başlık veya açıklama",
+                "anyStatus": "Herhangi bir durum",
+                "apply": "Uygula",
+                "reset": "Sıfırla",
+                "status": "Durum"
             }
         },
         "memoryPage": {
@@ -1021,14 +1130,14 @@
                 "badgeSuperseded": "Değiştirildi"
             },
             "title": "Memory",
-            "subtitle": "Kuruluşunuzun bildiği her şey tek bir yerde — her İşin Knowledge Base'inden bir araya getirildi.",
+            "subtitle": "Kuruluşunuzun bildiği her şey tek bir yerde: her Work’ün Knowledge Base’inden bir araya getirildi.",
             "searchPlaceholder": "Kuruluşun bildiği her şeyde arayın…",
             "newDocument": "Yeni",
             "documentsIndexed": "{count, plural, =0 {Dizine eklenmiş belge yok} one {# belge dizine eklendi} other {# belge dizine eklendi}}",
-            "worksCovered": "{count, plural, =0 {İş yok} one {# İş} other {# İş}}",
+            "worksCovered": "{count, plural, =0 {Work yok} one {# Work} other {# Work}}",
             "filters": {
                 "type": "Tür",
-                "work": "İş",
+                "work": "Work",
                 "source": "Kaynak",
                 "status": "Durum",
                 "clearAll": "Tümünü temizle"
@@ -1043,12 +1152,12 @@
             },
             "empty": {
                 "title": "Memory'de henüz hiçbir şey yok.",
-                "subtitle": "İşleriniz Knowledge Base'lerini oluşturdukça — marka belgeleri, kişiler, araştırmalar, stil kılavuzları — her şey burada görünür ve kuruluşun tamamında aranabilir.",
-                "noOrg": "Toplu Memory'sini görmek için bir Kuruluş seçin veya oluşturun. Memory, etkin Kuruluştaki her İşi kapsar.",
+                "subtitle": "Work’leriniz Knowledge Base’lerini oluşturdukça (marka belgeleri, kişiler, araştırmalar, stil kılavuzları) her şey burada görünür ve kuruluşun tamamında aranabilir.",
+                "noOrg": "Toplu Memory'sini görmek için bir Kuruluş seçin veya oluşturun. Memory, etkin Kuruluştaki her Work’ü kapsar.",
                 "noResults": "Aramanız ve filtrelerinizle eşleşen belge yok."
             },
             "orgScoped": "Kuruluş",
-            "openInWork": "İşte aç",
+            "openInWork": "Work’te aç",
             "uploads": {
                 "action": "Dosya yükle",
                 "dropHint": "Yüklemek için dosyaları bırakın",
@@ -2293,77 +2402,77 @@
                 }
             },
             "delivery": {
-                "sectionTitle": "Delivery",
-                "loading": "Loading delivery…",
-                "unavailable": "Delivery could not be read.",
-                "merged": "Pull request #{number} merged into {branch}",
-                "mergedNoBranch": "Pull request #{number} merged",
-                "build": "Build #{number} of {shortSha}",
-                "buildUnnumbered": "Build of {shortSha}",
-                "buildLogs": "Build logs",
-                "deployment": "Deployment #{number}",
-                "deploymentUnnumbered": "Deployment",
+                "sectionTitle": "Teslimat",
+                "loading": "Teslimat yükleniyor…",
+                "unavailable": "Teslimat bilgisi okunamadı.",
+                "merged": "Pull request #{number}, {branch} dalına birleştirildi",
+                "mergedNoBranch": "Pull request #{number} birleştirildi",
+                "build": "{shortSha} için derleme #{number}",
+                "buildUnnumbered": "{shortSha} için derleme",
+                "buildLogs": "Derleme günlükleri",
+                "deployment": "Dağıtım #{number}",
+                "deploymentUnnumbered": "Dağıtım",
                 "openBuilds": "Derlemeler",
                 "openDeployments": "Dağıtımlar",
-                "liveAt": "Live at {url}",
-                "chipMerged": "Merged ✓ · Waiting for a build",
-                "chipBuilding": "Build ⟳",
-                "chipBuildFailed": "Build failed ✗",
-                "chipBuilt": "Built ✓ · Waiting for a deployment",
-                "chipDeploying": "Deploying ⟳",
-                "chipDeployFailed": "Deploy failed ✗ ({outcome})",
-                "chipDeployFailedPlain": "Deploy failed ✗",
-                "chipLive": "Live ✓",
-                "chipLiveWarnings": "Live ✓ (with warnings)",
-                "chipCarried": "Live ✓ (with a later change)",
-                "chipClosed": "Closed without deploying",
+                "liveAt": "{url} adresinde canlı",
+                "chipMerged": "Birleştirildi ✓ · Derleme bekleniyor",
+                "chipBuilding": "Derleme ⟳",
+                "chipBuildFailed": "Derleme başarısız ✗",
+                "chipBuilt": "Derlendi ✓ · Dağıtım bekleniyor",
+                "chipDeploying": "Dağıtılıyor ⟳",
+                "chipDeployFailed": "Dağıtım başarısız ✗ ({outcome})",
+                "chipDeployFailedPlain": "Dağıtım başarısız ✗",
+                "chipLive": "Canlı ✓",
+                "chipLiveWarnings": "Canlı ✓ (uyarılarla)",
+                "chipCarried": "Canlı ✓ (sonraki bir değişiklikle)",
+                "chipClosed": "Dağıtılmadan kapatıldı",
                 "outcome": {
-                    "failed": "failed",
-                    "rolledBack": "rolled back",
-                    "rollbackFailed": "rollback failed",
-                    "liveWithWarnings": "live with warnings"
+                    "failed": "başarısız",
+                    "rolledBack": "geri alındı",
+                    "rollbackFailed": "geri alma başarısız",
+                    "liveWithWarnings": "uyarılarla canlı"
                 },
-                "warnings": "The deployment reported warnings. Check the live app.",
-                "notDeployedBranch": "Merged into {branch} — not deployed by this app",
-                "deployNow": "Deploy now",
-                "closeWithoutDeploying": "Close without deploying",
-                "closeAnyway": "Close anyway",
-                "closeConfirm": "Close this Task even though its change isn't live? The failure stays on record.",
-                "keepOpen": "Keep open",
-                "closing": "Closing…",
-                "createFixTask": "Create a fix Task",
-                "followUp": "Follow-up: {slug} {title} ({status})",
-                "followUpRow": "Follow-up: {slug} ({status})",
-                "followUpCancelled": "No longer needed — a later deployment containing this change is live.",
-                "tryOnceMore": "Try once more",
-                "tryOnceMoreHint": "The automatic follow-ups for this change are used up. Open one more follow-up Task?",
-                "followUpOpened": "A follow-up Task was opened.",
-                "pollingStopped": "Stopped checking for updates. Reload the page to check again.",
-                "ariaBuildSucceeded": "Build succeeded",
-                "ariaDeployFailed": "Deployment failed, {outcome}",
-                "filterLabel": "Delivery",
-                "filterAny": "Any",
-                "filterWaiting": "Waiting to merge",
-                "filterBuilding": "Building",
-                "filterDeploying": "Deploying",
-                "filterLive": "Live",
-                "filterFailed": "Failed",
-                "filterClosed": "Closed without deploying",
-                "filterApply": "Apply",
+                "warnings": "Dağıtım uyarılar bildirdi. Canlı uygulamayı kontrol edin.",
+                "notDeployedBranch": "{branch} dalına birleştirildi: bu uygulama bu dalı dağıtmıyor",
+                "deployNow": "Şimdi dağıt",
+                "closeWithoutDeploying": "Dağıtmadan kapat",
+                "closeAnyway": "Yine de kapat",
+                "closeConfirm": "Bu Görev, değişikliği canlıda olmasa da kapatılsın mı? Hata kayıtlarda kalır.",
+                "keepOpen": "Açık bırak",
+                "closing": "Kapatılıyor…",
+                "createFixTask": "Düzeltme Görevi oluştur",
+                "followUp": "Takip görevi: {slug} {title} ({status})",
+                "followUpRow": "Takip görevi: {slug} ({status})",
+                "followUpCancelled": "Artık gerekmiyor: bu değişikliği içeren daha sonraki bir dağıtım canlıda.",
+                "tryOnceMore": "Bir kez daha dene",
+                "tryOnceMoreHint": "Bu değişiklik için otomatik takip görevleri tükendi. Bir takip Görevi daha açılsın mı?",
+                "followUpOpened": "Bir takip Görevi açıldı.",
+                "pollingStopped": "Güncelleme kontrolü durduruldu. Tekrar kontrol etmek için sayfayı yeniden yükleyin.",
+                "ariaBuildSucceeded": "Derleme başarılı",
+                "ariaDeployFailed": "Dağıtım başarısız, {outcome}",
+                "filterLabel": "Teslimat",
+                "filterAny": "Tümü",
+                "filterWaiting": "Birleştirme bekliyor",
+                "filterBuilding": "Derleniyor",
+                "filterDeploying": "Dağıtılıyor",
+                "filterLive": "Canlı",
+                "filterFailed": "Başarısız",
+                "filterClosed": "Dağıtılmadan kapatıldı",
+                "filterApply": "Uygula",
                 "errors": {
-                    "notClosable": "This change can't be closed in its current state.",
-                    "followUpLimit": "No more follow-ups can be opened for this change.",
-                    "generic": "That didn't work. Try again.",
-                    "fixTaskUnavailable": "A fix Task can't be created for this change right now."
+                    "notClosable": "Bu değişiklik mevcut durumunda kapatılamaz.",
+                    "followUpLimit": "Bu değişiklik için daha fazla takip görevi açılamaz.",
+                    "generic": "İşlem başarısız oldu. Tekrar deneyin.",
+                    "fixTaskUnavailable": "Şu anda bu değişiklik için bir düzeltme Görevi oluşturulamıyor."
                 },
-                "deployNowHint": "Auto-deploy is off for this app, so this build waits for you to deploy it.",
-                "createFixTaskConfirm": "Create a Task to fix this failure? When this change has an Agent, Ever Works tries to start it on the fix right away (a paused agent or a spend limit can hold it); its run is billed to your workspace.",
-                "cancel": "Cancel",
-                "creatingFixTask": "Creating…",
-                "fixTaskCreated": "Fix Task {slug} was created.",
-                "fixTaskCreatedUnnamed": "A fix Task was created.",
-                "fixTaskExists": "A fix Task for this failure already exists: {slug}.",
-                "openFixTask": "Open the fix Task"
+                "deployNowHint": "Bu uygulama için otomatik dağıtım kapalı, bu yüzden bu derleme sizin dağıtmanızı bekliyor.",
+                "createFixTaskConfirm": "Bu hatayı düzeltmek için bir Görev oluşturulsun mu? Bu değişikliğin bir Ajanı varsa Ever Works onu hemen düzeltme üzerinde başlatmaya çalışır (duraklatılmış bir ajan veya bir harcama sınırı bunu bekletebilir); çalıştırması çalışma alanınıza faturalandırılır.",
+                "cancel": "İptal",
+                "creatingFixTask": "Oluşturuluyor…",
+                "fixTaskCreated": "Düzeltme Görevi {slug} oluşturuldu.",
+                "fixTaskCreatedUnnamed": "Bir düzeltme Görevi oluşturuldu.",
+                "fixTaskExists": "Bu hata için bir düzeltme Görevi zaten var: {slug}.",
+                "openFixTask": "Düzeltme Görevini aç"
             },
             "cost": {
                 "sectionTitle": "Maliyet",
@@ -2380,24 +2489,24 @@
                 "receipt": "Fiş",
                 "runsTruncated": "En yeni {count} çalıştırma gösteriliyor.",
                 "containment": {
-                    "title": "Containment",
-                    "lastRun": "Latest Fleet run on {node}",
-                    "nextRun": "Won't receive this Task's runs until you allow it: {node}",
-                    "nodesUnreadable": "Your machines could not be read, so this Task's next Fleet run is held. Try again in a moment.",
-                    "unknownMachine": "an unknown machine",
-                    "pathHardened": "Hardened executor",
-                    "pathOrdinary": "Ordinary command runner",
-                    "isolatedHomeApplied": "Isolated home applied to the model step",
-                    "isolatedHomeNotApplied": "Isolated home not applied to the model step",
-                    "notReported": "This machine hasn't reported its containment yet.",
-                    "downgrades": "Downgrades the machine declared",
-                    "noDowngrades": "No downgrades declared.",
-                    "allowed": "You allowed this machine's downgrade for this app.",
-                    "acceptedDowngrade": "Accepted: {reason}",
-                    "withdraw": "Withdraw",
-                    "saving": "Saving…",
-                    "saveFailed": "Couldn't save the allowance. Try again.",
-                    "realHome": "Setup steps and app checks on your machines run with the machine's real home and toolchain; the checks you admit are what control them."
+                    "title": "Yalıtım",
+                    "lastRun": "{node} üzerindeki son Fleet çalıştırması",
+                    "nextRun": "Siz izin verene kadar bu Görevin çalıştırmalarını almayacak: {node}",
+                    "nodesUnreadable": "Makineleriniz okunamadı, bu yüzden bu Görevin bir sonraki Fleet çalıştırması bekletiliyor. Biraz sonra tekrar deneyin.",
+                    "unknownMachine": "bilinmeyen bir makine",
+                    "pathHardened": "Güçlendirilmiş yürütücü",
+                    "pathOrdinary": "Standart komut çalıştırıcı",
+                    "isolatedHomeApplied": "Yalıtılmış ana dizin model adımına uygulandı",
+                    "isolatedHomeNotApplied": "Yalıtılmış ana dizin model adımına uygulanmadı",
+                    "notReported": "Bu makine yalıtım durumunu henüz bildirmedi.",
+                    "downgrades": "Makinenin bildirdiği zayıflatmalar",
+                    "noDowngrades": "Bildirilen zayıflatma yok.",
+                    "allowed": "Bu makinenin zayıflatmasına bu uygulama için izin verdiniz.",
+                    "acceptedDowngrade": "Kabul edildi: {reason}",
+                    "withdraw": "Geri çek",
+                    "saving": "Kaydediliyor…",
+                    "saveFailed": "İzin kaydedilemedi. Tekrar deneyin.",
+                    "realHome": "Makinelerinizdeki kurulum adımları ve uygulama kontrolleri, makinenin gerçek ana dizini ve araç zinciriyle çalışır; onları denetleyen, kabul ettiğiniz kontrollerdir."
                 }
             },
             "appRules": {
@@ -3052,13 +3161,13 @@
             }
         },
         "ideasPage": {
-            "title": "Ideas",
-            "subtitle": "Everything the platform has drafted for you, plus anything you've typed in. Build the ones worth building.",
+            "title": "Fikirler",
+            "subtitle": "Platformun sizin için hazırladığı her şey ve sizin yazdığınız her şey. Yapmaya değer olanları yapın.",
             "quickAdd": {
-                "label": "Add a new Idea",
-                "placeholder": "Describe an Idea — e.g. \"A curated list of the best AI coding agents released this year\"",
-                "submit": "Add",
-                "minLength": "Description must be at least 10 characters.",
+                "label": "Yeni bir Fikir ekle",
+                "placeholder": "Bir Fikir tanımlayın, ör. \"Bu yıl çıkan en iyi yapay zekâ kodlama ajanlarından bir seçki\"",
+                "submit": "Ekle",
+                "minLength": "Açıklama en az 10 karakter olmalıdır.",
                 "uploading": "Sohbeti başlatmadan önce eklerin yüklenmesinin bitmesini bekleyin.",
                 "uploadFailed": "Sohbeti başlatmadan önce yüklenemeyen ekleri kaldırın.",
                 "startInChat": "Sohbette başlat",
@@ -3070,11 +3179,11 @@
                     "sdkKnowledgeBase": "örn. “Açık kaynak SDK’mız için arama ve sürümleme içeren bir bilgi bankası”",
                     "indieGameBlog": "örn. “Bağımsız oyun geliştirme üzerine, postmortem ve araç kategorileri olan bir blog”"
                 },
-                "submitTitle": "Add Idea"
+                "submitTitle": "Fikir ekle"
             },
             "toggles": {
-                "showAccepted": "Show accepted",
-                "showDismissed": "Show dismissed"
+                "showAccepted": "Kabul edilenleri göster",
+                "showDismissed": "Reddedilenleri göster"
             },
             "filters": {
                 "actionable": "İşlem bekleyen",
@@ -3089,25 +3198,25 @@
                 "doneTooltip": "Works'e dönüşen fikirler. Work'ünü açmak için bir karta tıklayın."
             },
             "gears": {
-                "menuLabel": "Settings",
-                "autoGenerate": "Auto-generate Ideas…",
-                "autoBuild": "Auto-build Works…",
-                "autoRetry": "Auto-retry policy…",
-                "accountBudgets": "Account-wide budgets…"
+                "menuLabel": "Ayarlar",
+                "autoGenerate": "Otomatik Fikir üretimi…",
+                "autoBuild": "Otomatik Works yapımı…",
+                "autoRetry": "Otomatik yeniden deneme politikası…",
+                "accountBudgets": "Hesap genelinde bütçeler…"
             },
             "toasts": {
-                "ideaCreated": "Idea added",
-                "ideaCreateError": "Couldn't add idea. Please try again.",
-                "ideaQueued": "Build queued",
-                "ideaQueueError": "Couldn't queue build. Please try again.",
+                "ideaCreated": "Fikir eklendi",
+                "ideaCreateError": "Fikir eklenemedi. Lütfen tekrar deneyin.",
+                "ideaQueued": "Yapım sıraya alındı",
+                "ideaQueueError": "Yapım sıraya alınamadı. Lütfen tekrar deneyin.",
                 "ideaGone": "Bu fikir artık kullanılamıyor.",
                 "ideaDismissError": "Fikir reddedilemedi."
             },
             "empty": {
-                "title": "No Ideas match these filters.",
-                "subtitle": "Toggle accepted / dismissed, or add one with the field above."
+                "title": "Bu filtrelerle eşleşen Fikir yok.",
+                "subtitle": "Kabul edilenleri / reddedilenleri gösterin ya da yukarıdaki alandan yeni bir tane ekleyin."
             },
-            "viewAll": "View all ({n}) →",
+            "viewAll": "Tümünü görüntüle ({n}) →",
             "filterBar": {
                 "search": "Ara",
                 "searchPlaceholder": "Başlık veya açıklama",
@@ -5405,252 +5514,308 @@
                 }
             },
             "everPlatform": {
+                "licence": {
+                    "title": "Lisans",
+                    "description": "Ever Works, AGPL kapsamında ücretsizdir. Bu kurulumda hiçbir şey, üye sayısı ne olursa olsun, bir lisansa veya Ever Platform bağlantısına bağlı değildir. Bu bölümü yalnızca kurulumun sahipleri ve yöneticileri görür.",
+                    "connection": "Ever Platform",
+                    "connected": "Bağlı",
+                    "notConnected": "Bağlı değil",
+                    "licence": "Lisans",
+                    "noLicence": "Lisans yok",
+                    "subscription": "Abonelik",
+                    "plan": "Plan",
+                    "members": "Üyeler",
+                    "membersOf": "{used, number} / {covered, number} üye",
+                    "membersOnly": "{used, plural, one {# üye} other {# üye}}",
+                    "membersCounted": "Çalışma alanınızdaki kişiler ve etkin ajanlar",
+                    "addMembers": "Üye ekle",
+                    "seeLicences": "Lisansları görüntüle",
+                    "open": "Aç",
+                    "openAddress": "{address} adresini yeni sekmede aç",
+                    "copyAddress": "{address} adresini kopyala",
+                    "addressCopied": "Adres kopyalandı",
+                    "addressNotCopied": "Kopyalanamadı. Kopyalamak için adresi seçin.",
+                    "licenceHint": "İşletmeniz için mi kullanıyorsunuz? Bir lisans {included, number} üyeyi kapsar; her ek üye için aylık ${price, number} ödenir.",
+                    "connect": "Ever Platform’a bağlan",
+                    "enableModule": "Bu kurulumda bağlanma kapalı. Kurulumun operatörü API için <code>EVER_CONNECT_ENABLED=true</code> değerini ayarlar ve API’yi yeniden başlatır. Ardından bu sayfada bağlantı kodu formu görünür.",
+                    "askAdmin": "Bu kurulumun bir platform yöneticisi, kurulumu bu sayfadan Ever Platform’a bağlar.",
+                    "everAi": "Ever AI",
+                    "everAiCredits": "Planınızla ayda {credits, number} kredi",
+                    "everAiCreditsUnknown": "Planınıza dahil (aylık krediler, bu kurulum planını okuduğunda gösterilir)",
+                    "everAiBalance": "{balance, number} kredi kaldı",
+                    "everAiAvailable": "Kullanılabilir. Kullanmak için bu kurulumun bir yöneticisi, AI sağlayıcıları arasında Ever AI sağlayıcısını etkinleştirir. Ever AI’ın karşılayamadığı bir istek, başka bir AI sağlayıcı etkinse kendi AI anahtarlarınıza gider.",
+                    "everAiOwnKeys": "Bunun yerine kendi AI anahtarlarınız kullanılıyor.",
+                    "everAiLastOwnKeys": "Ever AI’ın yanıtlamadığı son istek: {at} UTC. Ever Platform bunun için hiçbir şey tahsil etmedi. Başka bir AI sağlayıcı yanıtlayabildiyse isteği kendi AI anahtarlarınız yanıtladı; aksi hâlde istek başarısız oldu.",
+                    "everAiLastFailed": "Ever AI’ın tamamlayamadığı son istek: {at} UTC. Ever Platform çağrının kullandığını ücretlendirdiği için istek ayrıca kendi AI anahtarlarınıza gönderilmedi.",
+                    "everAiLastFailedCredits": "Ever AI’ın tamamlayamadığı son istek: {at} UTC. Ever Platform bunun için {credits, number} kredi düştü, bu yüzden istek ayrıca kendi AI anahtarlarınıza gönderilmedi.",
+                    "everAiLastCreditsHeld": "Ever AI’ın kabul edemediği son istek: {at} UTC. Kuruluşun süren Ever AI çağrıları, isteğin ihtiyaç duyduğu kredileri tutuyordu; istek birkaç kez yeniden gönderildi, ardından kendi AI anahtarlarınıza gönderilmedi. Hiçbir şey düşülmedi ve kredi eklemeniz gerekmiyor: yeniden deneyin.",
+                    "everAiLastFailedNothingDebited": "Ever AI’ın tamamlayamadığı son istek: {at} UTC. Hiçbir şey düşülmedi; yanıtın bir kısmı zaten gelmişti, bu yüzden istek kendi AI anahtarlarınıza gönderilmedi.",
+                    "everAiFreeDailyLimitAt": "{scope, select, person {Bu kuruluşu Ever Platform’da oluşturan kişinin kuruluşlarının paylaştığı bugünkü ücretsiz Ever AI kredileri tükendi} platform {Ever Platform’un bugünkü ücretsiz Ever AI kredileri tükendi} other {Kuruluşun bugünkü ücretsiz Ever AI kredileri tükendi}}; krediler {time} UTC’de yenilenir. Ever Platform’da kredi satın almak bu günlük sınırı kaldırır.",
+                    "everAiFreeCreditsOff": "{scope, select, person {Bu kuruluşu Ever Platform’da oluşturan kişinin ücretsiz kredileri} platform {Ücretsiz krediler} other {Kuruluşun ücretsiz kredileri}} Ever Platform’da Ever AI için ödeme yapmaz. Ever Platform’da kredi satın almak Ever AI’ın yanıt vermesini sağlar.",
+                    "everAiUnavailable": {
+                        "switched_off": "Ever AI bu kurulumda kapalı.",
+                        "not_connected": "Bu kurulum Ever Platform’a bağlı değil.",
+                        "not_offered": "Ever Platform şu anda Ever AI sunmuyor.",
+                        "not_consented": "Bu kurulumu bağlayan kuruluş, Ever Platform’da bu kurulum için barındırılan sohbet tamamlamalarını etkinleştirmedi. Bu kuruluşun bir sahibi veya yöneticisi, bunları app.ever.co’da kuruluşun eşleştirmesi için etkinleştirir; bu onay, isteği buradaki hangi kuruluş veya kullanıcı gönderirse göndersin, bu kurulumun gönderdiği her AI isteğini kapsar.",
+                        "no_payer_link": "Bu kurulumun hiçbir Kuruluşu, kurulumu Ever Platform’da bağlayan kuruluşla eşleştirilmemiş; bu yüzden barındırılan sohbet tamamlamalarının etkinleştirilebileceği bir eşleştirme yok. Burada bir Kuruluşu o kuruluşla eşleştirin (Ayarlar → Ever Platform → Kuruluş eşleştirmesi, app.ever.co’dan alınan bir eşleştirme koduyla); ardından o kuruluşun bir sahibi veya yöneticisi eşleştirme için barındırılan sohbet tamamlamalarını etkinleştirir.",
+                        "credits_exhausted": "Kuruluşun Ever Platform kredileri şimdilik tükendi.",
+                        "free_daily_limit": "Günlük ücretsiz Ever AI kredisi hakkı tükendi; UTC gece yarısında yeniden başlar. Ever Platform’da kredi satın almak bu günlük sınırı kaldırır.",
+                        "cooling_down": "Ever Platform, bu kurulumdan daha fazla AI isteği göndermeden önce beklemesini istedi (çok fazla istek vardı veya son istekler başarısız oldu). Ever AI birkaç dakika içinde yeniden denenir.",
+                        "busy": "Ever Platform meşgul ve şu anda AI isteklerini yanıtlayamıyor. Ever AI birkaç dakika içinde yeniden denenir.",
+                        "credential_refused": "Ever Platform, yeni bir jetonla bile bu kurulumun kimlik bilgisini kabul etmedi. Ever AI 10 dakika içinde yeniden denenir; bu sürerse kurulumu Ayarlar → Ever Platform bölümünden yeniden bağlayın.",
+                        "refused": "Ever Platform isteği reddetti.",
+                        "unreachable": "Ever Platform’a ulaşılamadı.",
+                        "credits_held": "Kuruluşun süren Ever AI çağrıları, bu isteğin ihtiyaç duyduğu kredileri tutuyor. İstek birkaç saniye içinde yeniden gönderilir; kredi eklemeniz gerekmiyor.",
+                        "unbilled_daily_limit": "Bugün kuruluşun süresi dolan ve ücretlendirilmeyen bütün (akışsız) Ever AI yanıtları, Ever Platform’un günlük sınırına ulaştı. Ever AI, UTC gece yarısında yeniden kullanılır.",
+                        "misconfigured": "Ever AI kullanılamıyor: Ever Platform’un barındırılan sohbet tamamlamaları şu anda doğru yapılandırılmamış. Ever AI 15 dakika içinde yeniden denenir."
+                    }
+                },
                 "installRequests": {
-                    "title": "Install requests",
-                    "description": "An organization owner can pick a plugin on apps.ever.co and ask for it to be installed into this installation. Nothing is installed until a platform admin approves the request here.",
-                    "docsLink": "How install requests work",
-                    "unavailable": "The install requests could not be read right now.",
-                    "integrationOff": "Install requests from apps.ever.co are not enabled for this installation. An organization owner enables them on Ever Platform.",
-                    "installerDisabled": "Dynamic plugin installs are turned off on this installation, so a request cannot be approved here. You can still decline it.",
-                    "installerDocs": "About plugin installs",
-                    "empty": "No install requests yet.",
-                    "integrity": "Integrity",
-                    "integrityNotDeclared": "Not declared",
-                    "copyIntegrity": "Copy the integrity",
-                    "integrityCopied": "Integrity copied",
-                    "edition": "Edition",
-                    "noEdition": "None",
-                    "received": "Received",
-                    "installedAs": "Installed as the plugin {plugin} {version}",
-                    "removalRequested": "apps.ever.co asked to remove this plugin. Nothing is removed unless a platform admin uninstalls it in Plugins.",
-                    "allowlistCheckbox": "Add {package} to the plugin allow-list",
-                    "allowlistNote": "Ever Platform never changes this list; only you do.",
-                    "approve": "Approve and install",
-                    "decline": "Decline",
-                    "working": "Working…",
-                    "toastApproved": "Install request answered",
-                    "toastDeclined": "Install request declined",
+                    "title": "Yükleme istekleri",
+                    "description": "Bir kuruluş sahibi apps.ever.co’da bir eklenti seçip bu kuruluma yüklenmesini isteyebilir. Bir platform yöneticisi isteği burada onaylayana kadar hiçbir şey yüklenmez.",
+                    "docsLink": "Yükleme istekleri nasıl çalışır",
+                    "unavailable": "Yükleme istekleri şu anda okunamadı.",
+                    "integrationOff": "apps.ever.co’dan gelen yükleme istekleri bu kurulum için etkin değil. Bunları bir kuruluş sahibi Ever Platform’da etkinleştirir.",
+                    "installerDisabled": "Bu kurulumda dinamik eklenti yüklemeleri kapalı, bu yüzden bir istek burada onaylanamaz. Yine de isteği reddedebilirsiniz.",
+                    "installerDocs": "Eklenti yüklemeleri hakkında",
+                    "empty": "Henüz yükleme isteği yok.",
+                    "integrity": "Bütünlük",
+                    "integrityNotDeclared": "Bildirilmedi",
+                    "copyIntegrity": "Bütünlük değerini kopyala",
+                    "integrityCopied": "Bütünlük değeri kopyalandı",
+                    "edition": "Edisyon",
+                    "noEdition": "Yok",
+                    "received": "Alınma tarihi",
+                    "installedAs": "{plugin} {version} eklentisi olarak yüklendi",
+                    "removalRequested": "apps.ever.co bu eklentinin kaldırılmasını istedi. Bir platform yöneticisi eklentiyi Eklentiler bölümünden kaldırmadıkça hiçbir şey kaldırılmaz.",
+                    "allowlistCheckbox": "{package} paketini eklenti izin listesine ekle",
+                    "allowlistNote": "Ever Platform bu listeyi asla değiştirmez; yalnızca siz değiştirirsiniz.",
+                    "approve": "Onayla ve yükle",
+                    "decline": "Reddet",
+                    "working": "İşleniyor…",
+                    "toastApproved": "Yükleme isteği yanıtlandı",
+                    "toastDeclined": "Yükleme isteği reddedildi",
                     "states": {
-                        "requested": "Requested",
-                        "installing": "Installing",
-                        "installed": "Installed",
-                        "failed": "Failed",
-                        "declined": "Declined",
-                        "withdrawn": "Withdrawn",
-                        "removed": "Removed"
+                        "requested": "İstendi",
+                        "installing": "Yükleniyor",
+                        "installed": "Yüklendi",
+                        "failed": "Başarısız",
+                        "declined": "Reddedildi",
+                        "withdrawn": "Geri çekildi",
+                        "removed": "Kaldırıldı"
                     },
                     "details": {
-                        "checksumMismatch": "The package did not match the integrity apps.ever.co declared, so it was not installed.",
-                        "incompatibleVersion": "The package is not a plugin this installation can run.",
-                        "installerDisabled": "Dynamic plugin installs are turned off on this installation.",
-                        "permissionDenied": "Not installed: declined here, or refused by the plugin allow-list.",
-                        "unknown": "The install did not complete. The API logs say why."
+                        "checksumMismatch": "Paket, apps.ever.co’nun bildirdiği bütünlük değeriyle eşleşmedi, bu yüzden yüklenmedi.",
+                        "incompatibleVersion": "Paket, bu kurulumun çalıştırabileceği bir eklenti değil.",
+                        "installerDisabled": "Bu kurulumda dinamik eklenti yüklemeleri kapalı.",
+                        "permissionDenied": "Yüklenmedi: burada reddedildi veya eklenti izin listesi tarafından engellendi.",
+                        "unknown": "Yükleme tamamlanmadı. Nedeni API günlüklerinde yazıyor."
                     },
                     "notInstallable": {
-                        "sourceNotSupported": "This installation installs plugins from npm only, so this request cannot be installed here.",
-                        "pluginUnknown": "No plugin of this installation is published as this package, so this request cannot be installed here."
+                        "sourceNotSupported": "Bu kurulum eklentileri yalnızca npm’den yükler, bu yüzden bu istek burada yüklenemez.",
+                        "pluginUnknown": "Bu kurulumun hiçbir eklentisi bu paket adıyla yayımlanmamış, bu yüzden bu istek burada yüklenemez."
                     },
                     "errors": {
-                        "packageNotAllowlisted": "This package is not on the plugin allow-list. Tick the box to add it, or decline the request.",
-                        "packageAllowlistDisabled": "This package is turned off on the plugin allow-list. Turn it on there first, or decline the request.",
-                        "installerDisabled": "Dynamic plugin installs are turned off on this installation.",
-                        "notInstallable": "This request cannot be installed on this installation.",
-                        "notOpen": "This request was already answered or withdrawn. Reload the page.",
-                        "integrationNotEnabled": "Install requests from apps.ever.co are no longer enabled for this installation.",
-                        "forbidden": "Only a platform admin, signed in, can answer install requests.",
-                        "rateLimited": "Too many answers at once. Try again in a minute.",
-                        "unavailable": "This request is not available.",
-                        "failed": "The answer could not be sent. Try again."
+                        "packageNotAllowlisted": "Bu paket eklenti izin listesinde değil. Eklemek için kutuyu işaretleyin veya isteği reddedin.",
+                        "packageAllowlistDisabled": "Bu paket eklenti izin listesinde kapalı. Önce orada açın veya isteği reddedin.",
+                        "installerDisabled": "Bu kurulumda dinamik eklenti yüklemeleri kapalı.",
+                        "notInstallable": "Bu istek bu kuruluma yüklenemez.",
+                        "notOpen": "Bu istek zaten yanıtlandı veya geri çekildi. Sayfayı yeniden yükleyin.",
+                        "integrationNotEnabled": "apps.ever.co’dan gelen yükleme istekleri artık bu kurulum için etkin değil.",
+                        "forbidden": "Yükleme isteklerini yalnızca oturum açmış bir platform yöneticisi yanıtlayabilir.",
+                        "rateLimited": "Aynı anda çok fazla yanıt. Bir dakika sonra tekrar deneyin.",
+                        "unavailable": "Bu istek kullanılamıyor.",
+                        "failed": "Yanıt gönderilemedi. Tekrar deneyin."
                     }
                 },
                 "title": "Ever Platform",
                 "statistics": {
-                    "title": "Anonymous usage statistics",
-                    "description": "Once a day this installation can send Ever Platform one small, signed report with counts (for example how many Works, agents and deployments it has), which features are switched on, its version and how it was installed. It never contains anything that identifies a person or an organization.",
-                    "unavailable": "The anonymous usage statistics status could not be read right now.",
-                    "memberOn": "Anonymous usage statistics are on for this installation.",
-                    "memberOff": "Anonymous usage statistics are off for this installation.",
-                    "managedByOperator": "They are managed by the instance operator.",
-                    "managedByCloud": "They are managed by Ever Cloud.",
-                    "notScheduled": "Not scheduled",
-                    "docsLink": "What is sent, and how to verify it",
-                    "keyUnencrypted": "The statistics key of this installation is stored unencrypted. Set PLUGIN_SECRET_ENCRYPTION_KEY in the API's environment: the key is encrypted at the next restart.",
+                    "title": "Anonim kullanım istatistikleri",
+                    "description": "Bu kurulum günde bir kez Ever Platform’a sayılar (örneğin kaç Work, ajan ve dağıtım olduğu), hangi özelliklerin açık olduğu, sürümü ve nasıl kurulduğunu içeren küçük, imzalı bir rapor gönderebilir. Rapor hiçbir zaman bir kişiyi veya kuruluşu tanımlayan bir şey içermez.",
+                    "unavailable": "Anonim kullanım istatistiklerinin durumu şu anda okunamadı.",
+                    "memberOn": "Anonim kullanım istatistikleri bu kurulum için açık.",
+                    "memberOff": "Anonim kullanım istatistikleri bu kurulum için kapalı.",
+                    "managedByOperator": "Bunları örnek operatörü yönetir.",
+                    "managedByCloud": "Bunları Ever Cloud yönetir.",
+                    "notScheduled": "Planlanmadı",
+                    "docsLink": "Neler gönderilir ve nasıl doğrulanır",
+                    "keyUnencrypted": "Bu kurulumun istatistik anahtarı şifrelenmeden saklanıyor. API’nin ortamında PLUGIN_SECRET_ENCRYPTION_KEY değişkenini ayarlayın: anahtar bir sonraki yeniden başlatmada şifrelenir.",
                     "toggle": {
-                        "label": "Send anonymous usage statistics",
-                        "helper": "Off: this installation makes no statistics request at all.",
-                        "turnedOn": "Anonymous usage statistics turned on",
-                        "turnedOff": "Anonymous usage statistics turned off"
+                        "label": "Anonim kullanım istatistiklerini gönder",
+                        "helper": "Kapalı: bu kurulum hiçbir istatistik isteği yapmaz.",
+                        "turnedOn": "Anonim kullanım istatistikleri açıldı",
+                        "turnedOff": "Anonim kullanım istatistikleri kapatıldı"
                     },
                     "facts": {
-                        "state": "State",
-                        "nextSend": "Next report",
-                        "installSource": "Install source",
-                        "country": "Country",
-                        "endpoint": "Sent to",
-                        "instanceId": "Instance identifier"
+                        "state": "Durum",
+                        "nextSend": "Sonraki rapor",
+                        "installSource": "Kurulum kaynağı",
+                        "country": "Ülke",
+                        "endpoint": "Gönderildiği yer",
+                        "instanceId": "Örnek tanımlayıcısı"
                     },
                     "reasons": {
-                        "on": "On",
-                        "env": "Off (switched off by the configuration)",
-                        "ui": "Off (switched off here)",
-                        "cloud-managed": "On — managed by Ever Cloud",
-                        "key_unreadable": "On, but the statistics key cannot be read (the encryption key it was stored with is missing or changed): nothing can be sent. Restore PLUGIN_SECRET_ENCRYPTION_KEY, or reset the instance identity.",
-                        "sink_unavailable": "On, but the sender plugin is not available: nothing can be sent"
+                        "on": "Açık",
+                        "env": "Kapalı (yapılandırma tarafından kapatıldı)",
+                        "ui": "Kapalı (buradan kapatıldı)",
+                        "cloud-managed": "Açık: Ever Cloud tarafından yönetiliyor",
+                        "key_unreadable": "Açık, ancak istatistik anahtarı okunamıyor (saklandığı şifreleme anahtarı eksik veya değişmiş): hiçbir şey gönderilemez. PLUGIN_SECRET_ENCRYPTION_KEY değerini geri yükleyin veya örnek kimliğini sıfırlayın.",
+                        "sink_unavailable": "Açık, ancak gönderici eklenti kullanılamıyor: hiçbir şey gönderilemez"
                     },
                     "sendNow": {
-                        "button": "Send now",
-                        "sent": "Report sent",
-                        "notSent": "The report was not delivered ({status}). See the last payload below.",
-                        "disabledOff": "Send now is unavailable while anonymous usage statistics are off."
+                        "button": "Şimdi gönder",
+                        "sent": "Rapor gönderildi",
+                        "notSent": "Rapor teslim edilmedi ({status}). Aşağıdaki son gönderilen verilere bakın.",
+                        "disabledOff": "Anonim kullanım istatistikleri kapalıyken “Şimdi gönder” kullanılamaz."
                     },
                     "preview": {
-                        "button": "Show what would be sent",
-                        "title": "What is sent",
-                        "hint": "Built now from the current numbers. Nothing is sent by showing it."
+                        "button": "Neyin gönderileceğini göster",
+                        "title": "Neler gönderilir",
+                        "hint": "Şu anki sayılardan şimdi oluşturuldu. Göstermek hiçbir şey göndermez."
                     },
                     "last": {
-                        "title": "Last payload",
-                        "none": "Nothing has been sent yet.",
-                        "summary": "{when} · {status} · HTTP {http} · {bytes} bytes",
-                        "error": "Reason: {code}.",
-                        "refusedFields": "Fields the receiver refused",
+                        "title": "Son gönderilen veriler",
+                        "none": "Henüz hiçbir şey gönderilmedi.",
+                        "summary": "{when} · {status} · HTTP {http} · {bytes} bayt",
+                        "error": "Neden: {code}.",
+                        "refusedFields": "Alıcının reddettiği alanlar",
                         "status": {
-                            "sent": "sent",
-                            "rejected": "refused by the receiver",
-                            "failed": "not delivered"
+                            "sent": "gönderildi",
+                            "rejected": "alıcı tarafından reddedildi",
+                            "failed": "teslim edilmedi"
                         }
                     },
                     "reset": {
-                        "button": "Reset instance identity",
-                        "confirmTitle": "Reset the instance identity?",
-                        "confirmBody": "This installation gets a new random identifier and a new statistics key, so future reports cannot be linked to past ones. Nothing else changes.",
-                        "cancel": "Cancel",
-                        "confirm": "Reset identity",
-                        "done": "Instance identity reset"
+                        "button": "Örnek kimliğini sıfırla",
+                        "confirmTitle": "Örnek kimliği sıfırlansın mı?",
+                        "confirmBody": "Bu kurulum yeni bir rastgele tanımlayıcı ve yeni bir istatistik anahtarı alır; böylece gelecekteki raporlar öncekilerle ilişkilendirilemez. Başka hiçbir şey değişmez.",
+                        "cancel": "İptal",
+                        "confirm": "Kimliği sıfırla",
+                        "done": "Örnek kimliği sıfırlandı"
                     },
                     "neverIncluded": {
-                        "title": "Never included",
+                        "title": "Asla dahil edilmez",
                         "items": {
-                            "names": "Names of people or companies",
-                            "emails": "E-mail addresses",
-                            "addresses": "Postal addresses, IP addresses or host names",
-                            "identifiers": "Account, tenant, organization or Work identifiers",
-                            "content": "Contents of Works, documents, prompts or messages",
-                            "amounts": "Individual records or amounts",
-                            "text": "Any free text or URL",
-                            "location": "Precise location (only the country you declare, if any)"
+                            "names": "Kişi veya şirket adları",
+                            "emails": "E-posta adresleri",
+                            "addresses": "Posta adresleri, IP adresleri veya ana bilgisayar adları",
+                            "identifiers": "Hesap, kiracı, kuruluş veya Work tanımlayıcıları",
+                            "content": "Work, belge, istem veya mesaj içerikleri",
+                            "amounts": "Tek tek kayıtlar veya tutarlar",
+                            "text": "Herhangi bir serbest metin veya URL",
+                            "location": "Kesin konum (varsa yalnızca bildirdiğiniz ülke)"
                         }
                     },
                     "errors": {
-                        "stats_disabled": "Anonymous usage statistics are switched off.",
-                        "rate_limited": "Send now can be used once every 10 minutes.",
-                        "send_in_progress": "A report is being sent right now. Try again in a moment.",
-                        "forbidden": "Only the platform administrator can do this.",
-                        "unavailable": "Anonymous usage statistics are switched off for this installation.",
-                        "failed": "Something went wrong. Please try again."
+                        "stats_disabled": "Anonim kullanım istatistikleri kapalı.",
+                        "rate_limited": "“Şimdi gönder” 10 dakikada bir kullanılabilir.",
+                        "send_in_progress": "Şu anda bir rapor gönderiliyor. Birazdan tekrar deneyin.",
+                        "forbidden": "Bunu yalnızca platform yöneticisi yapabilir.",
+                        "unavailable": "Anonim kullanım istatistikleri bu kurulum için kapalı.",
+                        "failed": "Bir şeyler ters gitti. Lütfen tekrar deneyin."
                     }
                 },
                 "connection": {
-                    "title": "Connection",
-                    "description": "Connect this installation to Ever Platform (app.ever.co). An organization there can then turn on integrations for it. Nothing is sent until you connect.",
-                    "docsLink": "How the connection works",
-                    "unavailable": "The connection could not be read. Try again in a moment.",
-                    "stateLabel": "State",
+                    "title": "Bağlantı",
+                    "description": "Bu kurulumu Ever Platform’a (app.ever.co) bağlayın. Ardından oradaki bir kuruluş, kurulum için entegrasyonları açabilir. Siz bağlanana kadar hiçbir şey gönderilmez.",
+                    "docsLink": "Bağlantı nasıl çalışır",
+                    "unavailable": "Bağlantı okunamadı. Birazdan tekrar deneyin.",
+                    "stateLabel": "Durum",
                     "states": {
-                        "disconnected": "Not connected",
-                        "pendingApproval": "Waiting for approval",
-                        "active": "Connected",
-                        "revoked": "Revoked by Ever Platform"
+                        "disconnected": "Bağlı değil",
+                        "pendingApproval": "Onay bekliyor",
+                        "active": "Bağlı",
+                        "revoked": "Ever Platform tarafından iptal edildi"
                     },
-                    "instanceIdLabel": "Installation ID",
-                    "connectedAtLabel": "Connected",
-                    "heartbeatLabel": "Last heartbeat",
-                    "heartbeatNever": "Not sent yet",
-                    "pendingApprovalHint": "An owner of the organization on Ever Platform must approve this installation in app.ever.co before integrations can be turned on.",
-                    "revokedHint": "Ever Platform ended this connection. Connect again with a new connect code to use it.",
-                    "lastError": "The last attempt failed ({code}).",
-                    "codeLabel": "Connect code",
-                    "codeHelp": "Create a connect code for Ever Works in your organization on",
-                    "connect": "Connect",
-                    "connecting": "Connecting…",
-                    "connected": "This installation is connected to Ever Platform.",
-                    "whatIsSent": "Connecting sends the code, the product name and version, how this installation is hosted, and the public half of a new key made for the connection. No name, e-mail address or content is sent.",
-                    "disconnect": "Disconnect",
-                    "disconnectConfirm": "Disconnecting ends every integration here, removes the stored Ever ID sign-in client and the links of your organizations, and discards the connection key. You can connect again with a new code.",
-                    "disconnectYes": "Disconnect",
-                    "disconnecting": "Disconnecting…",
-                    "disconnected": "This installation is disconnected from Ever Platform.",
-                    "cancel": "Cancel",
+                    "instanceIdLabel": "Kurulum kimliği",
+                    "connectedAtLabel": "Bağlanma tarihi",
+                    "heartbeatLabel": "Son yaşam sinyali",
+                    "heartbeatNever": "Henüz gönderilmedi",
+                    "pendingApprovalHint": "Entegrasyonların açılabilmesi için Ever Platform’daki kuruluşun bir sahibinin bu kurulumu app.ever.co’da onaylaması gerekir.",
+                    "revokedHint": "Ever Platform bu bağlantıyı sonlandırdı. Kullanmak için yeni bir bağlantı koduyla yeniden bağlanın.",
+                    "lastError": "Son deneme başarısız oldu ({code}).",
+                    "codeLabel": "Bağlantı kodu",
+                    "codeHelp": "Kuruluşunuzda Ever Works için bir bağlantı kodu oluşturmak üzere şu adresi açın:",
+                    "connect": "Bağlan",
+                    "connecting": "Bağlanıyor…",
+                    "connected": "Bu kurulum Ever Platform’a bağlı.",
+                    "whatIsSent": "Bağlanırken kod, ürün adı ve sürümü, bu kurulumun nasıl barındırıldığı ve bağlantı için oluşturulan yeni bir anahtarın açık kısmı gönderilir. Hiçbir ad, e-posta adresi veya içerik gönderilmez.",
+                    "disconnect": "Bağlantıyı kes",
+                    "disconnectConfirm": "Bağlantıyı kesmek buradaki tüm entegrasyonları sonlandırır, kayıtlı Ever ID oturum açma istemcisini ve kuruluşlarınızın eşleştirmelerini kaldırır ve bağlantı anahtarını siler. Yeni bir kodla yeniden bağlanabilirsiniz.",
+                    "disconnectYes": "Bağlantıyı kes",
+                    "disconnecting": "Bağlantı kesiliyor…",
+                    "disconnected": "Bu kurulumun Ever Platform ile bağlantısı kesildi.",
+                    "cancel": "İptal",
                     "errors": {
-                        "codeInvalid": "That code was not accepted. Check it, or create a new one in app.ever.co.",
-                        "codeExpired": "That code has expired. Create a new one in app.ever.co.",
-                        "alreadyConnected": "This installation is already connected.",
-                        "notConnected": "This installation is not connected to Ever Platform. A platform admin must connect it first.",
-                        "alreadyLinked": "This organization, or that organization on Ever Platform, is already linked.",
-                        "tenantAlreadyLinked": "Another organization of this account is already linked. Only one can be linked.",
-                        "notLinked": "This organization is not linked.",
-                        "productMismatch": "That code was created for another product. Create one for Ever Works in app.ever.co.",
-                        "platformUnreachable": "Ever Platform could not be reached. Nothing was changed. Try again.",
-                        "sessionRequired": "Sign in to the app to do this. An API key cannot change the connection.",
-                        "forbidden": "You are not allowed to do this.",
-                        "rateLimited": "Too many attempts. Try again later.",
-                        "unavailable": "This is not available on this installation.",
-                        "failed": "That did not work. Try again in a moment."
+                        "codeInvalid": "Bu kod kabul edilmedi. Kontrol edin veya app.ever.co’da yeni bir kod oluşturun.",
+                        "codeExpired": "Bu kodun süresi doldu. app.ever.co’da yeni bir kod oluşturun.",
+                        "alreadyConnected": "Bu kurulum zaten bağlı.",
+                        "notConnected": "Bu kurulum Ever Platform’a bağlı değil. Önce bir platform yöneticisinin kurulumu bağlaması gerekir.",
+                        "alreadyLinked": "Bu kuruluş veya Ever Platform’daki o kuruluş zaten eşleştirilmiş.",
+                        "tenantAlreadyLinked": "Bu hesabın başka bir kuruluşu zaten eşleştirilmiş. Yalnızca bir kuruluş eşleştirilebilir.",
+                        "notLinked": "Bu kuruluş eşleştirilmemiş.",
+                        "productMismatch": "Bu kod başka bir ürün için oluşturulmuş. app.ever.co’da Ever Works için bir kod oluşturun.",
+                        "platformUnreachable": "Ever Platform’a ulaşılamadı. Hiçbir şey değiştirilmedi. Tekrar deneyin.",
+                        "sessionRequired": "Bunu yapmak için uygulamada oturum açın. Bir API anahtarı bağlantıyı değiştiremez.",
+                        "forbidden": "Bunu yapma izniniz yok.",
+                        "rateLimited": "Çok fazla deneme yapıldı. Daha sonra tekrar deneyin.",
+                        "unavailable": "Bu, bu kurulumda kullanılamıyor.",
+                        "failed": "Bu işe yaramadı. Birazdan tekrar deneyin."
                     },
                     "entitlement": {
-                        "title": "Entitlement",
-                        "description": "What Ever Platform says this account has: the plan and the Ever Platform features that are on. It is read from a signed document and checked before it is kept. Ever Works itself does not depend on it.",
-                        "none": "No document has been read yet.",
-                        "status": "Status",
-                        "statusValid": "Valid",
-                        "statusGrace": "Expired, still in the grace period",
-                        "statusPaused": "Not valid: Ever Platform features are paused",
+                        "title": "Haklar",
+                        "description": "Ever Platform’a göre bu hesabın sahip olduğu: plan ve açık olan Ever Platform özellikleri. İmzalı bir belgeden okunur ve saklanmadan önce doğrulanır. Ever Works’ün kendisi buna bağlı değildir.",
+                        "none": "Henüz hiçbir belge okunmadı.",
+                        "status": "Durum",
+                        "statusValid": "Geçerli",
+                        "statusGrace": "Süresi doldu, hâlâ ek süre içinde",
+                        "statusPaused": "Geçersiz: Ever Platform özellikleri duraklatıldı",
                         "plan": "Plan",
-                        "features": "Features",
-                        "expiresAt": "Valid until",
-                        "fetchedAt": "Last read",
-                        "lastError": "Last read failed"
+                        "features": "Özellikler",
+                        "expiresAt": "Geçerlilik sonu",
+                        "fetchedAt": "Son okuma",
+                        "lastError": "Son okuma başarısız oldu"
                     },
                     "appSync": {
-                        "title": "Apps on Ever Platform",
-                        "description": "For an organization that enabled it in app.ever.co, the names, kinds and status of its Works and where they are deployed are listed on its Apps page there. Work content, repositories, agents, budgets and secrets are never sent.",
-                        "linksEnabled": "Organizations with it enabled",
-                        "pending": "Works waiting to be sent",
-                        "failed": "Works that were refused",
-                        "reconciledAt": "Full list last sent",
-                        "never": "Not yet"
+                        "title": "Ever Platform’daki uygulamalar",
+                        "description": "Bunu app.ever.co’da etkinleştiren bir kuruluş için Work’lerinin adları, türleri, durumları ve nerede dağıtıldıkları oradaki Uygulamalar sayfasında listelenir. Work içerikleri, depolar, ajanlar, bütçeler ve gizli bilgiler asla gönderilmez.",
+                        "linksEnabled": "Bunu etkinleştiren kuruluşlar",
+                        "pending": "Gönderilmeyi bekleyen Work’ler",
+                        "failed": "Reddedilen Work’ler",
+                        "reconciledAt": "Tam listenin son gönderimi",
+                        "never": "Henüz değil"
                     }
                 },
                 "organizationLink": {
-                    "title": "Organization link",
-                    "description": "Link an organization here to your organization on Ever Platform, so that both are known as the same organization. You need a link code from app.ever.co.",
-                    "docsLink": "How linking works",
-                    "stateUnknown": "Unknown",
-                    "stateLinked": "Linked",
-                    "stateNotLinked": "Not linked",
-                    "unavailable": "The link could not be read. Try again in a moment.",
-                    "everOrganization": "Organization on Ever Platform",
-                    "linkedAt": "Linked",
-                    "createdVia": "How it was linked",
-                    "viaProvisioning": "Created from Ever Platform",
-                    "viaLinkCode": "With a link code",
-                    "appSync": "Apps on Ever Platform",
-                    "appSyncOn": "On: its Works are listed on the Apps page of app.ever.co",
-                    "appSyncOff": "Off",
-                    "unlink": "Remove link",
-                    "unlinkConfirm": "Removing the link tells Ever Platform that this organization is no longer the same as the one there. Integrations turned on for it stop, and its apps are no longer listed on Ever Platform. Nothing in Ever Works is deleted.",
-                    "unlinkYes": "Remove link",
-                    "unlinking": "Removing…",
-                    "unlinked": "The link was removed.",
-                    "cancel": "Cancel",
-                    "notConnected": "This installation is not connected to Ever Platform yet. A platform admin must connect it before an organization can be linked.",
-                    "adminOnly": "Only an administrator of this organization can link it or remove its link: the owner of the account, or a member with the admin or owner role in this organization.",
-                    "codeLabel": "Link code",
-                    "codeHelp": "Paste a link code created for Ever Works in your organization on",
-                    "link": "Link",
-                    "linking": "Linking…",
-                    "linked": "The organization is linked.",
-                    "whatIsSent": "Linking sends the code, this account's ID and the organization's short name (its slug). No other name, e-mail address or content is sent."
+                    "title": "Kuruluş eşleştirmesi",
+                    "description": "Buradaki bir kuruluşu Ever Platform’daki kuruluşunuzla eşleştirin; böylece ikisi aynı kuruluş olarak tanınır. app.ever.co’dan alınan bir eşleştirme koduna ihtiyacınız var.",
+                    "docsLink": "Eşleştirme nasıl çalışır",
+                    "stateUnknown": "Bilinmiyor",
+                    "stateLinked": "Eşleştirildi",
+                    "stateNotLinked": "Eşleştirilmedi",
+                    "unavailable": "Eşleştirme okunamadı. Birazdan tekrar deneyin.",
+                    "everOrganization": "Ever Platform’daki kuruluş",
+                    "linkedAt": "Eşleştirme tarihi",
+                    "createdVia": "Nasıl eşleştirildi",
+                    "viaProvisioning": "Ever Platform’dan oluşturuldu",
+                    "viaLinkCode": "Eşleştirme koduyla",
+                    "appSync": "Ever Platform’daki uygulamalar",
+                    "appSyncOn": "Açık: Work’leri app.ever.co’nun Uygulamalar sayfasında listeleniyor",
+                    "appSyncOff": "Kapalı",
+                    "unlink": "Eşleştirmeyi kaldır",
+                    "unlinkConfirm": "Eşleştirmeyi kaldırmak, Ever Platform’a bu kuruluşun artık oradakiyle aynı olmadığını bildirir. Kuruluş için açılan entegrasyonlar durur ve uygulamaları artık Ever Platform’da listelenmez. Ever Works’te hiçbir şey silinmez.",
+                    "unlinkYes": "Eşleştirmeyi kaldır",
+                    "unlinking": "Kaldırılıyor…",
+                    "unlinked": "Eşleştirme kaldırıldı.",
+                    "cancel": "İptal",
+                    "notConnected": "Bu kurulum henüz Ever Platform’a bağlı değil. Bir kuruluşun eşleştirilebilmesi için önce bir platform yöneticisinin kurulumu bağlaması gerekir.",
+                    "adminOnly": "Bu kuruluşu yalnızca kuruluşun bir yöneticisi eşleştirebilir veya eşleştirmesini kaldırabilir: hesabın sahibi ya da bu kuruluşta yönetici veya sahip rolüne sahip bir üye.",
+                    "codeLabel": "Eşleştirme kodu",
+                    "codeHelp": "Kuruluşunuzda Ever Works için oluşturulmuş bir eşleştirme kodunu yapıştırın. Kodun oluşturulduğu adres:",
+                    "link": "Eşleştir",
+                    "linking": "Eşleştiriliyor…",
+                    "linked": "Kuruluş eşleştirildi.",
+                    "whatIsSent": "Eşleştirirken kod, bu hesabın kimliği ve kuruluşun kısa adı (slug’ı) gönderilir. Başka hiçbir ad, e-posta adresi veya içerik gönderilmez."
                 }
             },
             "preferences": {
@@ -10857,11 +11022,12 @@
             "inboxUnread": "{count} unread messages",
             "navigation": {
                 "dashboard": "Pano",
-                "inbox": "Inbox",
+                "inbox": "Gelen kutusu",
                 "activity": "Etkinlik",
-                "missions": "Missions",
-                "goals": "Goals",
-                "ideas": "Ideas",
+                "runs": "Çalıştırmalar",
+                "missions": "Misyonlar",
+                "goals": "Hedefler",
+                "ideas": "Fikirler",
                 "works": "İşler",
                 "tasks": "Görevler",
                 "agents": "Ajanlar",
@@ -10869,9 +11035,11 @@
                 "plugins": "Eklentiler",
                 "skills": "Yetenekler",
                 "templates": "Şablonlar",
+                "catalog": "Katalog",
                 "settings": "Ayarlar",
                 "teams": "Ekipler",
-                "meetings": "Meetings"
+                "schedules": "Zamanlamalar",
+                "meetings": "Toplantılar"
             },
             "tooltips": {
                 "expandSidebar": "Kenar çubuğunu genişlet",
@@ -11742,7 +11910,7 @@
         },
         "schedules": {
             "title": "Zamanlamalar",
-            "subtitle": "İşlerinizde, ajanlarınızda, Missions ve görevlerinizde çalışması planlanan her şey",
+            "subtitle": "Work’lerinizde, ajanlarınızda, misyonlarınızda ve görevlerinizde çalışması planlanan her şey",
             "fetchFailed": "Zamanlamalar yüklenemedi",
             "retry": "Yeniden dene",
             "columns": {
@@ -11776,8 +11944,8 @@
             "sourceTypes": {
                 "recurringTask": "Yinelenen görev",
                 "agentHeartbeat": "Ajan sinyali",
-                "workSchedule": "İş zamanlaması",
-                "missionTick": "Mission tik'i",
+                "workSchedule": "Work zamanlaması",
+                "missionTick": "Misyon tik’i",
                 "sourceValidation": "Kaynak doğrulama",
                 "dataSync": "Veri senkronizasyonu",
                 "inboundTrigger": "Gelen tetikleyici",
@@ -11793,7 +11961,7 @@
             },
             "empty": {
                 "title": "Henüz hiçbir şey zamanlanmadı",
-                "description": "Yinelenen görevler, ajan sinyalleri, iş zamanlamaları, Mission tik'leri, kaynak doğrulama ve veri senkronizasyonu, bunları ayarladığınızda burada görünecek.",
+                "description": "Yinelenen görevler, ajan sinyalleri, Work zamanlamaları, misyon tik’leri, kaynak doğrulama ve veri senkronizasyonu, bunları ayarladığınızda burada görünecek.",
                 "noResults": "Geçerli filtreyle eşleşen zamanlama yok."
             },
             "pageSubtitle": "Siz olmadan çalışan her şey",
@@ -12443,10 +12611,10 @@
                 "notInstalled": "Not installed"
             },
             "relative": {
-                "second": "{value}s ago",
-                "minute": "{value}m ago",
-                "hour": "{value}h ago",
-                "day": "{value}d ago"
+                "second": "{value} sn önce",
+                "minute": "{value} dk önce",
+                "hour": "{value} sa önce",
+                "day": "{value} gün önce"
             }
         },
         "computer": {
@@ -12562,8 +12730,8 @@
                 "capabilitiesTerminal": "Terminal"
             },
             "overLimit": {
-                "title": "{node} bilgisayarında zaten {count} canlı görünüm açık",
-                "titleOrganization": "Bu çalışma alanında zaten {count} canlı görünüm açık",
+                "title": "{node} bilgisayarında zaten {count, plural, one {# canlı görünüm} other {# canlı görünüm}} açık",
+                "titleOrganization": "Bu çalışma alanında zaten {count, plural, one {# canlı görünüm} other {# canlı görünüm}} açık",
                 "body": "Yenisini açmak için birini kapatın.",
                 "rowWatching": "{time} itibarıyla izleniyor",
                 "pickAnother": "Başka bir bilgisayar seç"

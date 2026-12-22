@@ -1,14 +1,20 @@
 import type { Metadata } from 'next';
+import { hasLocale } from 'next-intl';
 import { getTranslations } from 'next-intl/server';
 import { claimAPI, type ClaimPreview } from '@/lib/api/claim';
 import { ClaimForm } from '@/components/claim/ClaimForm';
+import { formatClaimExpiry } from '@/components/claim/claim-expiry';
+import { DEFAULT_LOCALE } from '@/lib/constants';
+import { routing } from '@/i18n/routing';
 
 export async function generateMetadata(): Promise<Metadata> {
     const t = await getTranslations('claim');
     return { title: t('metaTitle') };
 }
 
-type Params = { params: Promise<{ token: string }> };
+interface Params {
+    params: Promise<{ token: string; locale?: string }>;
+}
 
 type PreviewErrorKey =
     'notFound' | 'revoked' | 'alreadyAccepted' | 'expired' | 'invalidToken' | 'loadFailed';
@@ -26,7 +32,8 @@ async function loadPreview(token: string): Promise<LoadOutcome> {
 }
 
 export default async function ClaimPage({ params }: Params) {
-    const { token } = await params;
+    const { token, locale } = await params;
+    const pageLocale = supportedLocaleOr(locale);
     const outcome = await loadPreview(token);
     const t = await getTranslations('claim');
 
@@ -96,12 +103,21 @@ export default async function ClaimPage({ params }: Params) {
 
                 <p className="text-xs text-text-secondary dark:text-text-secondary-dark text-center">
                     {t('page.expires', {
-                        date: new Date(outcome.preview.expiresAt).toLocaleString(),
+                        date: formatClaimExpiry(outcome.preview.expiresAt, pageLocale),
                     })}
                 </p>
             </div>
         </div>
     );
+}
+
+// The layout already refuses an unknown locale; the expiry still never hands one to Intl,
+// which throws on a malformed tag.
+function supportedLocaleOr(locale: string | undefined): string {
+    if (hasLocale(routing.locales, locale)) {
+        return locale;
+    }
+    return DEFAULT_LOCALE;
 }
 
 // Security: `sourceUrl` originates from a Work DB column surfaced by the

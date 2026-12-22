@@ -21,6 +21,22 @@ function formatDate(value: string | undefined | null, locale: string) {
     return formatter.format(new Date(value));
 }
 
+/**
+ * The text `ShowDateTime` shows, for a message that takes the time as a placeholder. Empty until
+ * mounted: the server does not know the visitor's time zone.
+ */
+export function useDateTimeText() {
+    const locale = useLocale();
+    const mounted = useMounted();
+
+    return (value: string | null | undefined): string => {
+        if (!mounted) {
+            return '';
+        }
+        return formatDate(value, locale);
+    };
+}
+
 export function ShowDateTime({
     value,
     default: defaultValue,

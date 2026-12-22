@@ -27,6 +27,7 @@ import { MemoryConsolidationSettings } from './MemoryConsolidationSettings';
 import { MemoryMeetingsPanel, type MemoryMeetingsData } from './MemoryMeetingsPanel';
 import { FactsPanel } from './FactsPanel';
 import type { MemoryFactListDto } from '@/lib/api/memory-facts-types';
+import { useKbValueLabel } from '@/components/kb/use-kb-value-label';
 import { LibraryPanel } from '@/components/knowledge/LibraryPanel';
 import type { KnowledgeLibraryInitialData } from '@/lib/api/knowledge-library-types';
 import {
@@ -80,11 +81,6 @@ type FacetKind = 'type' | 'work' | 'status' | 'source';
 
 const DEFAULT_LIMIT = 200;
 
-function titleCase(value: string): string {
-    if (!value) return value;
-    return value.charAt(0).toUpperCase() + value.slice(1);
-}
-
 function formatDate(iso: string): string {
     const d = new Date(iso);
     if (Number.isNaN(d.getTime())) return '';
@@ -114,6 +110,7 @@ export function MemoryShell({
     library,
 }: MemoryShellProps) {
     const t = useTranslations('dashboard.memoryPage');
+    const valueLabel = useKbValueLabel();
 
     // Overview | Library. The server passes the URL's `?view=` so the first
     // render already shows the right view (no hydration mismatch, no flash).
@@ -514,7 +511,7 @@ export function MemoryShell({
                             facets={facets.types}
                             selected={filters.type}
                             onToggle={toggleFacet}
-                            renderLabel={titleCase}
+                            renderLabel={(value) => valueLabel('type', value)}
                         />
                         <FacetRow
                             kind="work"
@@ -529,7 +526,7 @@ export function MemoryShell({
                             facets={facets.sources}
                             selected={filters.source}
                             onToggle={toggleFacet}
-                            renderLabel={titleCase}
+                            renderLabel={(value) => valueLabel('source', value)}
                         />
                         <FacetRow
                             kind="status"
@@ -537,7 +534,7 @@ export function MemoryShell({
                             facets={facets.statuses}
                             selected={filters.status}
                             onToggle={toggleFacet}
-                            renderLabel={titleCase}
+                            renderLabel={(value) => valueLabel('status', value)}
                         />
                         {hasActiveFilters && (
                             <button

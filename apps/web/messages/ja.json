@@ -696,74 +696,180 @@
             }
         },
         "inbox": {
-            "title": "Inbox",
-            "subtitle": "Questions, approvals and notices your agents and works sent you.",
-            "unreadCount": "{count} unread",
+            "title": "受信トレイ",
+            "subtitle": "エージェントや Work から届いた質問、承認依頼、お知らせです。",
+            "unreadCount": "未読 {count} 件",
             "unreadDot": "未読",
             "tabs": {
-                "active": "Active",
-                "archived": "Archived"
+                "active": "アクティブ",
+                "archived": "アーカイブ済み",
+                "decisions": "あなたの判断"
             },
             "sourceFilter": {
-                "label": "Show",
-                "all": "All messages",
-                "fleet": "From your fleet",
-                "empty": "No messages from your fleet here."
+                "label": "表示",
+                "all": "すべてのメッセージ",
+                "fleet": "Fleet から",
+                "empty": "ここには Fleet からのメッセージはありません。"
             },
             "kind": {
-                "question": "Question",
-                "approval": "Approval",
-                "escalation": "Escalation",
-                "notice": "Notice"
+                "question": "質問",
+                "approval": "承認",
+                "escalation": "エスカレーション",
+                "notice": "お知らせ",
+                "mention": "メンション",
+                "assignment": "割り当て",
+                "email": "メール",
+                "other": "メッセージ"
             },
             "empty": {
-                "active": "Nothing is waiting on you.",
-                "archived": "No archived messages."
+                "active": "あなたの対応を待っているものはありません。",
+                "archived": "アーカイブ済みのメッセージはありません。"
+            },
+            "integrationSource": {
+                "fallbackLabel": "連携",
+                "open": "{source} で開く",
+                "occurredAt": "発生日時",
+                "email": {
+                    "from": "差出人",
+                    "to": "宛先",
+                    "subject": "件名",
+                    "received": "受信日時"
+                }
             },
             "rowMenu": {
-                "label": "Message actions",
-                "markRead": "Mark as read",
-                "markUnread": "Mark as unread",
-                "archive": "Archive",
-                "unarchive": "Move to Active",
-                "delete": "Delete"
+                "label": "メッセージの操作",
+                "markRead": "既読にする",
+                "markUnread": "未読にする",
+                "archive": "アーカイブ",
+                "unarchive": "アクティブに戻す",
+                "delete": "削除"
             },
             "fleet": {
-                "badge": "From your fleet",
-                "node": "Node",
-                "task": "Task",
-                "branch": "Branch",
-                "pullRequest": "Pull request"
+                "badge": "Fleet から",
+                "node": "ノード",
+                "task": "タスク",
+                "branch": "ブランチ",
+                "pullRequest": "プルリクエスト"
             },
             "detail": {
-                "none": "Select a message to read it.",
-                "waitingBanner": "The agent is waiting for your reply. Its run is paused until you answer.",
-                "yourReply": "Your reply",
-                "noReplyText": "No reply text was recorded."
+                "none": "メッセージを選択すると内容が表示されます。",
+                "waitingBanner": "エージェントがあなたの返信を待っています。回答するまで実行は一時停止されます。",
+                "yourReply": "あなたの返信",
+                "noReplyText": "返信のテキストは記録されていません。",
+                "openInDecisions": "「あなたの判断」で開く"
             },
             "reply": {
-                "chooseOption": "Choose an answer",
-                "other": "Other (write your own)",
-                "recommended": "Recommended",
-                "placeholder": "Write your reply…",
-                "send": "Send Reply",
-                "hint": "Your reply goes straight back to the agent.",
-                "needsAnswer": "Pick an option or write a reply first."
+                "chooseOption": "回答を選択",
+                "other": "その他（自分で入力）",
+                "recommended": "おすすめ",
+                "placeholder": "返信を入力…",
+                "send": "返信を送信",
+                "hint": "返信はそのままエージェントに届きます。",
+                "hintIntegration": "返信は {source} に送り返されます。",
+                "needsAnswer": "先に選択肢を選ぶか、返信を入力してください。",
+                "reasonRequired": "理由（必須）",
+                "reasonOptional": "理由（任意）",
+                "reasonHelper": "1 文で十分です。エージェントはこれをもとに学習します。",
+                "reasonMissing": "理由を 1 文で追加してください。"
             },
             "routed": {
-                "steered": "Reply delivered — the running agent picked it up.",
-                "resumed": "Reply delivered — a new run is answering it.",
-                "approved": "Approved.",
-                "rejected": "Rejected.",
-                "escalationResolved": "Escalation resolved.",
-                "alreadyDecided": "This was already decided elsewhere.",
-                "recorded": "Reply recorded."
+                "steered": "返信を届けました。実行中のエージェントが受け取りました。",
+                "resumed": "返信を届けました。新しい実行が回答に対応しています。",
+                "approved": "承認しました。",
+                "rejected": "却下しました。",
+                "escalationResolved": "エスカレーションを解決しました。",
+                "alreadyDecided": "これはすでに別の場所で決定されています。",
+                "recorded": "返信を記録しました。",
+                "sessionAnswered": "セッションに回答を送信しました。"
             },
             "toast": {
-                "archived": "Message archived.",
-                "unarchived": "Message moved back to Active.",
-                "deleted": "Message deleted.",
-                "error": "Something went wrong. Please try again."
+                "archived": "メッセージをアーカイブしました。",
+                "unarchived": "メッセージをアクティブに戻しました。",
+                "deleted": "メッセージを削除しました。",
+                "error": "問題が発生しました。もう一度お試しください。"
+            },
+            "decisions": {
+                "title": "あなたの判断",
+                "subtitle": "あなたの対応を待っているものだけを、すべて表示します。",
+                "counts": {
+                    "open": "未対応 {count} 件",
+                    "blocking": "ブロック中 {count} 件"
+                },
+                "tabs": {
+                    "open": "未対応",
+                    "answered": "回答済み",
+                    "archived": "アーカイブ済み"
+                },
+                "filters": {
+                    "label": "判断を絞り込む",
+                    "kind": "種類",
+                    "allKinds": "すべての種類",
+                    "search": "判断を検索",
+                    "clear": "フィルターをクリア",
+                    "remove": "フィルターを削除",
+                    "agentId": "エージェント",
+                    "taskId": "タスク",
+                    "missionId": "ミッション"
+                },
+                "card": {
+                    "blocking": "ブロック中",
+                    "blockingRunParked": "実行を一時停止中",
+                    "blockingTaskBlocked": "タスクがブロック中",
+                    "dormant": "30 日以上未対応",
+                    "confidence": "確信度 {percent}%",
+                    "notScored": "未評価"
+                },
+                "detail": {
+                    "none": "判断を選択すると回答できます。",
+                    "whatHappened": "起きたこと",
+                    "whatItTried": "試したこと",
+                    "risks": "リスク",
+                    "positionWalker": "{index} / {total}",
+                    "nextDecision": "次の判断",
+                    "previousDecision": "前の判断",
+                    "openTask": "タスクを開く",
+                    "openMission": "ミッションを開く",
+                    "openAgent": "エージェントを開く",
+                    "pendingOne": "回答すると、{agent} が止まったところから再開します。",
+                    "pendingOneUnnamed": "回答すると、エージェントが止まったところから再開します。",
+                    "archivedNote": "この判断はアーカイブされています。回答するには、「アーカイブ済み」タブからアクティブに戻してください。",
+                    "keyboardHint": "j または k キーで判断を切り替えられます。"
+                },
+                "resolution": {
+                    "resumed": "{agent} が作業を再開しています。",
+                    "resumedUnnamed": "エージェントが作業を再開しています。",
+                    "injected": "すでに進行中の実行に送信しました。",
+                    "none": "回答しました。再開する一時停止中の作業はありませんでした。",
+                    "queued": "キューに追加しました。空きスロットを待っています。",
+                    "failed": "回答しましたが、エージェントを自動で再開できませんでした。",
+                    "alreadyDecided": "これはすでに別の場所で決定されています。",
+                    "runNow": "タスクを開いて今すぐ実行"
+                },
+                "empty": {
+                    "quietTitle": "今あなたが対応すべきものはありません。",
+                    "quietBody": "とても良い知らせか、エージェントがあなたに尋ねるべきことを自分で決めているかのどちらかです。",
+                    "quietFootnote": "{days} 日間、あなたの対応が必要なものはありませんでした。",
+                    "firstRunTitle": "まだ判断はありません。",
+                    "firstRunBody": "お金を使う、顧客に連絡する、現実的な 2 つの方向から選ぶなど、単独で決めるべきでないことに直面すると、エージェントは止まってここであなたに尋ねます。",
+                    "firstRunHint": "いつ尋ねるべきかは、エージェントの指示に書いて伝えてください。",
+                    "openAgents": "エージェント一覧を開く",
+                    "reviewActivity": "最近のアクティビティを確認",
+                    "filteredTitle": "このフィルターに一致する判断はありません。",
+                    "answeredTitle": "まだ回答したものはありません。",
+                    "archivedTitle": "アーカイブしたものはありません。"
+                },
+                "error": {
+                    "title": "判断を読み込めませんでした。",
+                    "body": "キューが空かどうか判断できないため、空のキューは表示していません。",
+                    "retry": "もう一度試す",
+                    "lastKnown": "最後に確認した時点: 未対応 {count} 件。"
+                },
+                "loadMore": "さらに {count} 件読み込む",
+                "loadMoreError": "続きの判断を読み込めませんでした。"
+            },
+            "sessionSource": {
+                "badge": "セッションから",
+                "open": "セッションを開く"
             }
         },
         "title": "ダッシュボード",
@@ -804,8 +910,8 @@
         },
         "proposals": {
             "header": {
-                "title": "Ideas",
-                "titleWithName": "Ideas"
+                "title": "アイデア",
+                "titleWithName": "アイデア"
             },
             "actions": {
                 "accept": "Build",
@@ -840,40 +946,40 @@
             }
         },
         "missionsPreview": {
-            "title": "Missions",
-            "viewAll": "View all ({n}) →",
+            "title": "ミッション",
+            "viewAll": "すべて表示 ({n}) →",
             "empty": {
-                "title": "No Missions yet.",
-                "subtitleRich": "<link>Start one</link> to give the agent a persistent Goal that keeps generating Ideas for you."
+                "title": "ミッションはまだありません。",
+                "subtitleRich": "<link>ミッションを開始</link>すると、あなたのためにアイデアを生み出し続ける継続的なゴールをエージェントに与えられます。"
             },
             "badges": {
-                "scheduled": "Scheduled"
+                "scheduled": "スケジュール実行"
             },
             "counters": {
-                "ideas": "Ideas",
+                "ideas": "アイデア",
                 "works": "Works",
-                "sites": "Sites"
+                "sites": "サイト"
             }
         },
         "missionsPage": {
-            "title": "Missions",
-            "subtitle": "Long-running Goals that keep generating Ideas (and Works) for you. Open one to tune its cadence, cap, or auto-build behavior.",
+            "title": "ミッション",
+            "subtitle": "あなたのためにアイデア（と Works）を生み出し続ける長期的なゴールです。ミッションを開くと、間隔、上限、自動ビルドの動作を調整できます。",
             "newMission": "+ New Mission",
             "empty": {
-                "title": "No Missions yet.",
-                "subtitle": "Start one to give the agent a persistent Goal. Each Mission generates Ideas on a schedule (or one-shot), with its own outstanding-Ideas cap and auto-build setting.",
-                "openNew": "Open the unified creator"
+                "title": "ミッションはまだありません。",
+                "subtitle": "ミッションを開始すると、エージェントに継続的なゴールを与えられます。各ミッションはスケジュールに沿って（または単発で）アイデアを生成し、未処理アイデアの上限と自動ビルドの設定をそれぞれ持ちます。",
+                "openNew": "統合作成画面を開く"
             },
             "card": {
-                "scheduled": "Scheduled",
-                "oneShot": "One-shot",
+                "scheduled": "スケジュール実行",
+                "oneShot": "単発",
                 "schedulePrefix": "Cron:",
-                "autoBuildOn": "Auto-build on",
-                "autoBuildOff": "Auto-build off",
-                "capInherit": "Inherit user default",
-                "capUnlimited": "Unlimited",
-                "capPrefix": "Outstanding cap:",
-                "clonedFromPrefix": "Cloned from another Mission"
+                "autoBuildOn": "自動ビルド: オン",
+                "autoBuildOff": "自動ビルド: オフ",
+                "capInherit": "ユーザーのデフォルトを継承",
+                "capUnlimited": "無制限",
+                "capPrefix": "未処理アイデアの上限:",
+                "clonedFromPrefix": "別のミッションから複製"
             },
             "filterBar": {
                 "search": "検索",
@@ -926,10 +1032,13 @@
                 "templateUnreadable": "テンプレートを読み込めなかったため、入力した値のみを使用しました。",
                 "templatePartial": "ミッションは作成されましたが、テンプレートの一部を適用できませんでした。"
             },
+            "menu": {
+                "chat": "これについてチャット"
+            },
             "quickAdd": {
-                "label": "Start a new Mission",
-                "submitTitle": "Create Mission",
-                "minLength": "Description must be at least 10 characters.",
+                "label": "新しいミッションを開始",
+                "submitTitle": "ミッションを作成",
+                "minLength": "説明は 10 文字以上で入力してください。",
                 "uploading": "チャットを開始する前に、添付ファイルのアップロードが完了するまでお待ちください。",
                 "uploadFailed": "チャットを開始する前に、アップロードに失敗した添付ファイルを削除してください。",
                 "startInChat": "チャットで開始",
@@ -941,8 +1050,8 @@
                     "eslintRules": "例: 「TypeScript向けESLintルールのawesomeリストを最新リリースに合わせて更新し続ける」",
                     "tailwindLibraries": "例: 「Tailwindコンポーネントライブラリの専門ディレクトリを立ち上げ、メタデータを更新する」"
                 },
-                "created": "Mission created",
-                "error": "Couldn't create Mission. Please try again."
+                "created": "ミッションを作成しました",
+                "error": "ミッションを作成できませんでした。もう一度お試しください。"
             }
         },
         "memoryPage": {
@@ -1021,14 +1130,14 @@
                 "badgeSuperseded": "置き換え"
             },
             "title": "Memory",
-            "subtitle": "組織が知るすべてを一か所に — すべてのワークの Knowledge Base から集約されます。",
+            "subtitle": "組織が知るすべてを一か所に。すべての Work の Knowledge Base から集約されます。",
             "searchPlaceholder": "組織が知るすべてを検索…",
             "newDocument": "新規",
             "documentsIndexed": "{count, plural, =0 {インデックスされたドキュメントはありません} other {# 件のドキュメントをインデックス済み}}",
-            "worksCovered": "{count, plural, =0 {ワークなし} other {# 件のワーク}}",
+            "worksCovered": "{count, plural, =0 {Work なし} other {# 件の Work}}",
             "filters": {
                 "type": "タイプ",
-                "work": "ワーク",
+                "work": "Work",
                 "source": "ソース",
                 "status": "ステータス",
                 "clearAll": "すべてクリア"
@@ -1043,12 +1152,12 @@
             },
             "empty": {
                 "title": "Memory にはまだ何もありません。",
-                "subtitle": "ワークが Knowledge Base（ブランド資料、ペルソナ、リサーチ、スタイルガイド）を構築するにつれて、すべてがここに表示され、組織全体で検索できます。",
-                "noOrg": "集約された Memory を表示するには、組織を選択または作成してください。Memory はアクティブな組織のすべてのワークにまたがります。",
+                "subtitle": "Work が Knowledge Base（ブランド資料、ペルソナ、リサーチ、スタイルガイド）を構築するにつれて、すべてがここに表示され、組織全体で検索できます。",
+                "noOrg": "集約された Memory を表示するには、組織を選択または作成してください。Memory はアクティブな組織のすべての Work にまたがります。",
                 "noResults": "検索とフィルターに一致するドキュメントはありません。"
             },
             "orgScoped": "組織",
-            "openInWork": "ワークで開く",
+            "openInWork": "Work で開く",
             "uploads": {
                 "action": "ファイルをアップロード",
                 "dropHint": "ファイルをここにドロップ",
@@ -2293,77 +2402,77 @@
                 }
             },
             "delivery": {
-                "sectionTitle": "Delivery",
-                "loading": "Loading delivery…",
-                "unavailable": "Delivery could not be read.",
-                "merged": "Pull request #{number} merged into {branch}",
-                "mergedNoBranch": "Pull request #{number} merged",
-                "build": "Build #{number} of {shortSha}",
-                "buildUnnumbered": "Build of {shortSha}",
-                "buildLogs": "Build logs",
-                "deployment": "Deployment #{number}",
-                "deploymentUnnumbered": "Deployment",
+                "sectionTitle": "デリバリー",
+                "loading": "デリバリー情報を読み込み中…",
+                "unavailable": "デリバリー情報を読み取れませんでした。",
+                "merged": "プルリクエスト #{number} を {branch} にマージしました",
+                "mergedNoBranch": "プルリクエスト #{number} をマージしました",
+                "build": "{shortSha} のビルド #{number}",
+                "buildUnnumbered": "{shortSha} のビルド",
+                "buildLogs": "ビルドログ",
+                "deployment": "デプロイ #{number}",
+                "deploymentUnnumbered": "デプロイ",
                 "openBuilds": "ビルド",
                 "openDeployments": "デプロイ",
-                "liveAt": "Live at {url}",
-                "chipMerged": "Merged ✓ · Waiting for a build",
-                "chipBuilding": "Build ⟳",
-                "chipBuildFailed": "Build failed ✗",
-                "chipBuilt": "Built ✓ · Waiting for a deployment",
-                "chipDeploying": "Deploying ⟳",
-                "chipDeployFailed": "Deploy failed ✗ ({outcome})",
-                "chipDeployFailedPlain": "Deploy failed ✗",
-                "chipLive": "Live ✓",
-                "chipLiveWarnings": "Live ✓ (with warnings)",
-                "chipCarried": "Live ✓ (with a later change)",
-                "chipClosed": "Closed without deploying",
+                "liveAt": "{url} で公開中",
+                "chipMerged": "マージ済み ✓ · ビルド待ち",
+                "chipBuilding": "ビルド中 ⟳",
+                "chipBuildFailed": "ビルド失敗 ✗",
+                "chipBuilt": "ビルド済み ✓ · デプロイ待ち",
+                "chipDeploying": "デプロイ中 ⟳",
+                "chipDeployFailed": "デプロイ失敗 ✗（{outcome}）",
+                "chipDeployFailedPlain": "デプロイ失敗 ✗",
+                "chipLive": "公開中 ✓",
+                "chipLiveWarnings": "公開中 ✓（警告あり）",
+                "chipCarried": "公開中 ✓（後の変更とともに）",
+                "chipClosed": "デプロイせずに終了",
                 "outcome": {
-                    "failed": "failed",
-                    "rolledBack": "rolled back",
-                    "rollbackFailed": "rollback failed",
-                    "liveWithWarnings": "live with warnings"
+                    "failed": "失敗",
+                    "rolledBack": "ロールバック済み",
+                    "rollbackFailed": "ロールバック失敗",
+                    "liveWithWarnings": "警告付きで公開中"
                 },
-                "warnings": "The deployment reported warnings. Check the live app.",
-                "notDeployedBranch": "Merged into {branch} — not deployed by this app",
-                "deployNow": "Deploy now",
-                "closeWithoutDeploying": "Close without deploying",
-                "closeAnyway": "Close anyway",
-                "closeConfirm": "Close this Task even though its change isn't live? The failure stays on record.",
-                "keepOpen": "Keep open",
-                "closing": "Closing…",
-                "createFixTask": "Create a fix Task",
-                "followUp": "Follow-up: {slug} {title} ({status})",
-                "followUpRow": "Follow-up: {slug} ({status})",
-                "followUpCancelled": "No longer needed — a later deployment containing this change is live.",
-                "tryOnceMore": "Try once more",
-                "tryOnceMoreHint": "The automatic follow-ups for this change are used up. Open one more follow-up Task?",
-                "followUpOpened": "A follow-up Task was opened.",
-                "pollingStopped": "Stopped checking for updates. Reload the page to check again.",
-                "ariaBuildSucceeded": "Build succeeded",
-                "ariaDeployFailed": "Deployment failed, {outcome}",
-                "filterLabel": "Delivery",
-                "filterAny": "Any",
-                "filterWaiting": "Waiting to merge",
-                "filterBuilding": "Building",
-                "filterDeploying": "Deploying",
-                "filterLive": "Live",
-                "filterFailed": "Failed",
-                "filterClosed": "Closed without deploying",
-                "filterApply": "Apply",
+                "warnings": "デプロイで警告が報告されました。公開中のアプリを確認してください。",
+                "notDeployedBranch": "{branch} にマージ済み（このアプリではデプロイされません）",
+                "deployNow": "今すぐデプロイ",
+                "closeWithoutDeploying": "デプロイせずに閉じる",
+                "closeAnyway": "それでも閉じる",
+                "closeConfirm": "変更が公開されていませんが、このタスクを閉じますか？失敗の記録は残ります。",
+                "keepOpen": "開いたままにする",
+                "closing": "閉じています…",
+                "createFixTask": "修正タスクを作成",
+                "followUp": "フォローアップ: {slug} {title}（{status}）",
+                "followUpRow": "フォローアップ: {slug}（{status}）",
+                "followUpCancelled": "不要になりました。この変更を含む後のデプロイが公開されています。",
+                "tryOnceMore": "もう一度試す",
+                "tryOnceMoreHint": "この変更の自動フォローアップは使い切りました。フォローアップタスクをもう 1 つ作成しますか？",
+                "followUpOpened": "フォローアップタスクを作成しました。",
+                "pollingStopped": "更新の確認を停止しました。もう一度確認するにはページを再読み込みしてください。",
+                "ariaBuildSucceeded": "ビルド成功",
+                "ariaDeployFailed": "デプロイ失敗、{outcome}",
+                "filterLabel": "デリバリー",
+                "filterAny": "すべて",
+                "filterWaiting": "マージ待ち",
+                "filterBuilding": "ビルド中",
+                "filterDeploying": "デプロイ中",
+                "filterLive": "公開中",
+                "filterFailed": "失敗",
+                "filterClosed": "デプロイせずに終了",
+                "filterApply": "適用",
                 "errors": {
-                    "notClosable": "This change can't be closed in its current state.",
-                    "followUpLimit": "No more follow-ups can be opened for this change.",
-                    "generic": "That didn't work. Try again.",
-                    "fixTaskUnavailable": "A fix Task can't be created for this change right now."
+                    "notClosable": "この変更は現在の状態では閉じられません。",
+                    "followUpLimit": "この変更にはこれ以上フォローアップを作成できません。",
+                    "generic": "うまくいきませんでした。もう一度お試しください。",
+                    "fixTaskUnavailable": "現在、この変更の修正タスクは作成できません。"
                 },
-                "deployNowHint": "Auto-deploy is off for this app, so this build waits for you to deploy it.",
-                "createFixTaskConfirm": "Create a Task to fix this failure? When this change has an Agent, Ever Works tries to start it on the fix right away (a paused agent or a spend limit can hold it); its run is billed to your workspace.",
-                "cancel": "Cancel",
-                "creatingFixTask": "Creating…",
-                "fixTaskCreated": "Fix Task {slug} was created.",
-                "fixTaskCreatedUnnamed": "A fix Task was created.",
-                "fixTaskExists": "A fix Task for this failure already exists: {slug}.",
-                "openFixTask": "Open the fix Task"
+                "deployNowHint": "このアプリは自動デプロイがオフのため、このビルドはあなたがデプロイするまで待機します。",
+                "createFixTaskConfirm": "この失敗を修正するタスクを作成しますか？この変更にエージェントがある場合、Ever Works はすぐにそのエージェントで修正を開始しようとします（エージェントの一時停止や支出上限によって保留されることがあります）。その実行はワークスペースに請求されます。",
+                "cancel": "キャンセル",
+                "creatingFixTask": "作成中…",
+                "fixTaskCreated": "修正タスク {slug} を作成しました。",
+                "fixTaskCreatedUnnamed": "修正タスクを作成しました。",
+                "fixTaskExists": "この失敗の修正タスクはすでにあります: {slug}。",
+                "openFixTask": "修正タスクを開く"
             },
             "cost": {
                 "sectionTitle": "コスト",
@@ -2380,24 +2489,24 @@
                 "receipt": "レシート",
                 "runsTruncated": "最新の {count} 件の実行を表示しています。",
                 "containment": {
-                    "title": "Containment",
-                    "lastRun": "Latest Fleet run on {node}",
-                    "nextRun": "Won't receive this Task's runs until you allow it: {node}",
-                    "nodesUnreadable": "Your machines could not be read, so this Task's next Fleet run is held. Try again in a moment.",
-                    "unknownMachine": "an unknown machine",
-                    "pathHardened": "Hardened executor",
-                    "pathOrdinary": "Ordinary command runner",
-                    "isolatedHomeApplied": "Isolated home applied to the model step",
-                    "isolatedHomeNotApplied": "Isolated home not applied to the model step",
-                    "notReported": "This machine hasn't reported its containment yet.",
-                    "downgrades": "Downgrades the machine declared",
-                    "noDowngrades": "No downgrades declared.",
-                    "allowed": "You allowed this machine's downgrade for this app.",
-                    "acceptedDowngrade": "Accepted: {reason}",
-                    "withdraw": "Withdraw",
-                    "saving": "Saving…",
-                    "saveFailed": "Couldn't save the allowance. Try again.",
-                    "realHome": "Setup steps and app checks on your machines run with the machine's real home and toolchain; the checks you admit are what control them."
+                    "title": "隔離",
+                    "lastRun": "{node} での最新の Fleet 実行",
+                    "nextRun": "許可するまで、このタスクの実行を受け取りません: {node}",
+                    "nodesUnreadable": "マシンを読み取れなかったため、このタスクの次の Fleet 実行は保留されています。しばらくしてからもう一度お試しください。",
+                    "unknownMachine": "不明なマシン",
+                    "pathHardened": "強化された実行環境",
+                    "pathOrdinary": "通常のコマンドランナー",
+                    "isolatedHomeApplied": "モデルステップに分離されたホームディレクトリを適用済み",
+                    "isolatedHomeNotApplied": "モデルステップに分離されたホームディレクトリは未適用",
+                    "notReported": "このマシンはまだ隔離状態を報告していません。",
+                    "downgrades": "マシンが申告したダウングレード",
+                    "noDowngrades": "申告されたダウングレードはありません。",
+                    "allowed": "このアプリについて、このマシンのダウングレードを許可しています。",
+                    "acceptedDowngrade": "承認済み: {reason}",
+                    "withdraw": "取り消す",
+                    "saving": "保存中…",
+                    "saveFailed": "許可を保存できませんでした。もう一度お試しください。",
+                    "realHome": "マシン上のセットアップ手順とアプリのチェックは、そのマシンの実際のホームディレクトリとツールチェーンで実行されます。それらを制御するのは、あなたが承認したチェックです。"
                 }
             },
             "appRules": {
@@ -3052,13 +3161,13 @@
             }
         },
         "ideasPage": {
-            "title": "Ideas",
-            "subtitle": "Everything the platform has drafted for you, plus anything you've typed in. Build the ones worth building.",
+            "title": "アイデア",
+            "subtitle": "プラットフォームがあなたのために下書きしたものと、あなたが入力したものがすべてここにあります。ビルドする価値のあるものをビルドしましょう。",
             "quickAdd": {
-                "label": "Add a new Idea",
-                "placeholder": "Describe an Idea — e.g. \"A curated list of the best AI coding agents released this year\"",
-                "submit": "Add",
-                "minLength": "Description must be at least 10 characters.",
+                "label": "新しいアイデアを追加",
+                "placeholder": "アイデアを説明してください。例: 「今年リリースされた最高のAIコーディングエージェントを厳選したリスト」",
+                "submit": "追加",
+                "minLength": "説明は 10 文字以上で入力してください。",
                 "uploading": "チャットを開始する前に、添付ファイルのアップロードが完了するまでお待ちください。",
                 "uploadFailed": "チャットを開始する前に、アップロードに失敗した添付ファイルを削除してください。",
                 "startInChat": "チャットで開始",
@@ -3070,11 +3179,11 @@
                     "sdkKnowledgeBase": "例: 「検索とバージョン管理を備えた、オープンソースSDKのナレッジベース」",
                     "indieGameBlog": "例: 「ポストモーテムとツールのカテゴリを設けたインディーゲーム開発のブログ」"
                 },
-                "submitTitle": "Add Idea"
+                "submitTitle": "アイデアを追加"
             },
             "toggles": {
-                "showAccepted": "Show accepted",
-                "showDismissed": "Show dismissed"
+                "showAccepted": "承認済みを表示",
+                "showDismissed": "却下済みを表示"
             },
             "filters": {
                 "actionable": "対応が必要",
@@ -3089,25 +3198,25 @@
                 "doneTooltip": "Works になったアイデア。カードをクリックするとその Work が開きます。"
             },
             "gears": {
-                "menuLabel": "Settings",
-                "autoGenerate": "Auto-generate Ideas…",
-                "autoBuild": "Auto-build Works…",
-                "autoRetry": "Auto-retry policy…",
-                "accountBudgets": "Account-wide budgets…"
+                "menuLabel": "設定",
+                "autoGenerate": "アイデアの自動生成…",
+                "autoBuild": "Works の自動ビルド…",
+                "autoRetry": "自動再試行ポリシー…",
+                "accountBudgets": "アカウント全体の予算…"
             },
             "toasts": {
-                "ideaCreated": "Idea added",
-                "ideaCreateError": "Couldn't add idea. Please try again.",
-                "ideaQueued": "Build queued",
-                "ideaQueueError": "Couldn't queue build. Please try again.",
+                "ideaCreated": "アイデアを追加しました",
+                "ideaCreateError": "アイデアを追加できませんでした。もう一度お試しください。",
+                "ideaQueued": "ビルドをキューに追加しました",
+                "ideaQueueError": "ビルドをキューに追加できませんでした。もう一度お試しください。",
                 "ideaGone": "このアイデアは利用できなくなりました。",
                 "ideaDismissError": "アイデアを却下できませんでした。"
             },
             "empty": {
-                "title": "No Ideas match these filters.",
-                "subtitle": "Toggle accepted / dismissed, or add one with the field above."
+                "title": "このフィルターに一致するアイデアはありません。",
+                "subtitle": "承認済み / 却下済みの表示を切り替えるか、上の入力欄から追加してください。"
             },
-            "viewAll": "View all ({n}) →",
+            "viewAll": "すべて表示 ({n}) →",
             "filterBar": {
                 "search": "検索",
                 "searchPlaceholder": "タイトルまたは説明",
@@ -5405,252 +5514,308 @@
                 }
             },
             "everPlatform": {
+                "licence": {
+                    "title": "ライセンス",
+                    "description": "Ever Works は AGPL のもとで無料です。メンバー数にかかわらず、このインストールのどの機能もライセンスや Ever Platform への接続を必要としません。このセクションはオーナーと管理者にのみ表示されます。",
+                    "connection": "Ever Platform",
+                    "connected": "接続済み",
+                    "notConnected": "未接続",
+                    "licence": "ライセンス",
+                    "noLicence": "ライセンスなし",
+                    "subscription": "サブスクリプション",
+                    "plan": "プラン",
+                    "members": "メンバー",
+                    "membersOf": "メンバー {used, number} 人 / {covered, number} 人",
+                    "membersOnly": "{used, plural, other {メンバー # 人}}",
+                    "membersCounted": "ワークスペース内の人とアクティブなエージェント",
+                    "addMembers": "メンバーを追加",
+                    "seeLicences": "ライセンスを確認",
+                    "open": "開く",
+                    "openAddress": "{address} を新しいタブで開く",
+                    "copyAddress": "アドレス {address} をコピー",
+                    "addressCopied": "アドレスをコピーしました",
+                    "addressNotCopied": "コピーできませんでした。アドレスを選択してコピーしてください。",
+                    "licenceHint": "業務で運用していますか？ライセンスにはメンバー {included, number} 人分が含まれ、追加メンバー 1 人あたり月額 ${price, number} です。",
+                    "connect": "Ever Platform に接続",
+                    "enableModule": "このインストールでは接続がオフになっています。運用者が API に <code>EVER_CONNECT_ENABLED=true</code> を設定して API を再起動します。その後、接続コードの入力フォームがこのページに表示されます。",
+                    "askAdmin": "このインストールのプラットフォーム管理者が、このページから Ever Platform に接続します。",
+                    "everAi": "Ever AI",
+                    "everAiCredits": "プランで毎月 {credits, number} クレジット",
+                    "everAiCreditsUnknown": "プランに含まれます（毎月のクレジット数は、このインストールがプランを読み込むと表示されます）",
+                    "everAiBalance": "残り {balance, number} クレジット",
+                    "everAiAvailable": "利用可能です。このインストールの管理者が AI プロバイダーの中で Ever AI プロバイダーを有効にすると使用できます。Ever AI が処理できないリクエストは、別の AI プロバイダーが有効な場合、独自の AI キーに送られます。",
+                    "everAiOwnKeys": "代わりに独自の AI キーが使用されます。",
+                    "everAiLastOwnKeys": "Ever AI が応答しなかった最後のリクエスト: {at} UTC。Ever Platform はこのリクエストに対して何も差し引いていません。別の AI プロバイダーが対応できた場合は独自の AI キーが応答し、そうでない場合は失敗しました。",
+                    "everAiLastFailed": "Ever AI が完了できなかった最後のリクエスト: {at} UTC。Ever Platform は呼び出しで使用した分を課金するため、このリクエストは独自の AI キーには重ねて送信されませんでした。",
+                    "everAiLastFailedCredits": "Ever AI が完了できなかった最後のリクエスト: {at} UTC。Ever Platform はこのリクエストに対して {credits, number} クレジットを差し引いたため、独自の AI キーには重ねて送信されませんでした。",
+                    "everAiLastCreditsHeld": "Ever AI が受け付けられなかった最後のリクエスト: {at} UTC。組織の処理中の Ever AI 呼び出しが必要なクレジットを確保していたため、数回再送された後、独自の AI キーには送信されませんでした。何も差し引かれておらず、クレジットを追加する必要もありません。もう一度お試しください。",
+                    "everAiLastFailedNothingDebited": "Ever AI が完了できなかった最後のリクエスト: {at} UTC。何も差し引かれていません。回答の一部がすでに届いていたため、独自の AI キーには送信されませんでした。",
+                    "everAiFreeDailyLimitAt": "{scope, select, person {Ever Platform でこの組織を作成した人の組織が共有する本日の無料 Ever AI クレジットを使い切りました} platform {Ever Platform の本日の無料 Ever AI クレジットを使い切りました} other {組織の本日の無料 Ever AI クレジットを使い切りました}}。{time} UTC に回復します。Ever Platform でクレジットを購入すると、この 1 日の上限はなくなります。",
+                    "everAiFreeCreditsOff": "{scope, select, person {Ever Platform でこの組織を作成した人の無料クレジット} platform {無料クレジット} other {組織の無料クレジット}}では、Ever Platform の Ever AI の料金を支払えません。Ever Platform でクレジットを購入すると、Ever AI が応答できるようになります。",
+                    "everAiUnavailable": {
+                        "switched_off": "このインストールでは Ever AI がオフになっています。",
+                        "not_connected": "このインストールは Ever Platform に接続されていません。",
+                        "not_offered": "Ever Platform は現在 Ever AI を提供していません。",
+                        "not_consented": "このインストールを接続した組織が、Ever Platform でこのインストール向けのホスト型チャット補完を有効にしていません。その組織のオーナーまたは管理者が、app.ever.co でそのリンクに対して有効にします。この同意は、ここでどの組織やユーザーが送信したかにかかわらず、このインストールが送信するすべての AI リクエストに適用されます。",
+                        "no_payer_link": "このインストールの組織のうち、Ever Platform でこのインストールを接続した組織にリンクされているものがないため、ホスト型チャット補完を有効にするリンクがありません。ここで組織をその組織にリンクしてください（設定 → Ever Platform → 組織リンク、app.ever.co で取得したリンクコードを使用）。その後、その組織のオーナーまたは管理者がそのリンクでホスト型チャット補完を有効にします。",
+                        "credits_exhausted": "組織の Ever Platform クレジットは現在使い切られています。",
+                        "free_daily_limit": "無料 Ever AI クレジットの 1 日の割り当てを使い切りました。UTC の午前 0 時に再開します。Ever Platform でクレジットを購入すると、この 1 日の上限はなくなります。",
+                        "cooling_down": "Ever Platform から、AI リクエストをさらに送信する前に待機するよう求められました（リクエストが多すぎるか、直近のリクエストが失敗しました）。数分後に Ever AI を再試行します。",
+                        "busy": "Ever Platform が混み合っているため、現在 AI リクエストに応答できません。数分後に Ever AI を再試行します。",
+                        "credential_refused": "Ever Platform は、新しいトークンを使ってもこのインストールの認証情報を受け付けませんでした。10 分後に Ever AI を再試行します。この状態が続く場合は、設定 → Ever Platform でインストールを再接続してください。",
+                        "refused": "Ever Platform がリクエストを拒否しました。",
+                        "unreachable": "Ever Platform に接続できませんでした。",
+                        "credits_held": "組織の処理中の Ever AI 呼び出しが、このリクエストに必要なクレジットを確保しています。数秒後に再送信されます。クレジットを追加する必要はありません。",
+                        "unbilled_daily_limit": "本日、組織の（ストリーミングでない）Ever AI の完全な応答のうち、時間切れで課金されなかったものが Ever Platform の 1 日の上限に達しました。Ever AI は UTC の午前 0 時に再び使用されます。",
+                        "misconfigured": "Ever AI を利用できません。Ever Platform のホスト型チャット補完が現在正しく構成されていません。15 分後に Ever AI を再試行します。"
+                    }
+                },
                 "installRequests": {
-                    "title": "Install requests",
-                    "description": "An organization owner can pick a plugin on apps.ever.co and ask for it to be installed into this installation. Nothing is installed until a platform admin approves the request here.",
-                    "docsLink": "How install requests work",
-                    "unavailable": "The install requests could not be read right now.",
-                    "integrationOff": "Install requests from apps.ever.co are not enabled for this installation. An organization owner enables them on Ever Platform.",
-                    "installerDisabled": "Dynamic plugin installs are turned off on this installation, so a request cannot be approved here. You can still decline it.",
-                    "installerDocs": "About plugin installs",
-                    "empty": "No install requests yet.",
-                    "integrity": "Integrity",
-                    "integrityNotDeclared": "Not declared",
-                    "copyIntegrity": "Copy the integrity",
-                    "integrityCopied": "Integrity copied",
-                    "edition": "Edition",
-                    "noEdition": "None",
-                    "received": "Received",
-                    "installedAs": "Installed as the plugin {plugin} {version}",
-                    "removalRequested": "apps.ever.co asked to remove this plugin. Nothing is removed unless a platform admin uninstalls it in Plugins.",
-                    "allowlistCheckbox": "Add {package} to the plugin allow-list",
-                    "allowlistNote": "Ever Platform never changes this list; only you do.",
-                    "approve": "Approve and install",
-                    "decline": "Decline",
-                    "working": "Working…",
-                    "toastApproved": "Install request answered",
-                    "toastDeclined": "Install request declined",
+                    "title": "インストールリクエスト",
+                    "description": "組織のオーナーは apps.ever.co でプラグインを選び、このインストールへのインストールを依頼できます。プラットフォーム管理者がここでリクエストを承認するまで、何もインストールされません。",
+                    "docsLink": "インストールリクエストの仕組み",
+                    "unavailable": "現在、インストールリクエストを読み込めませんでした。",
+                    "integrationOff": "このインストールでは apps.ever.co からのインストールリクエストが有効になっていません。組織のオーナーが Ever Platform で有効にします。",
+                    "installerDisabled": "このインストールでは動的プラグインインストールがオフになっているため、ここでリクエストを承認できません。却下は引き続き可能です。",
+                    "installerDocs": "プラグインのインストールについて",
+                    "empty": "インストールリクエストはまだありません。",
+                    "integrity": "整合性",
+                    "integrityNotDeclared": "未宣言",
+                    "copyIntegrity": "整合性の値をコピー",
+                    "integrityCopied": "整合性の値をコピーしました",
+                    "edition": "エディション",
+                    "noEdition": "なし",
+                    "received": "受信日時",
+                    "installedAs": "プラグイン {plugin} {version} としてインストール済み",
+                    "removalRequested": "apps.ever.co からこのプラグインの削除が要求されました。プラットフォーム管理者が「プラグイン」でアンインストールしない限り、何も削除されません。",
+                    "allowlistCheckbox": "{package} をプラグイン許可リストに追加",
+                    "allowlistNote": "Ever Platform がこのリストを変更することはありません。変更できるのはあなただけです。",
+                    "approve": "承認してインストール",
+                    "decline": "却下",
+                    "working": "処理中…",
+                    "toastApproved": "インストールリクエストに回答しました",
+                    "toastDeclined": "インストールリクエストを却下しました",
                     "states": {
-                        "requested": "Requested",
-                        "installing": "Installing",
-                        "installed": "Installed",
-                        "failed": "Failed",
-                        "declined": "Declined",
-                        "withdrawn": "Withdrawn",
-                        "removed": "Removed"
+                        "requested": "リクエスト済み",
+                        "installing": "インストール中",
+                        "installed": "インストール済み",
+                        "failed": "失敗",
+                        "declined": "却下済み",
+                        "withdrawn": "取り下げ済み",
+                        "removed": "削除済み"
                     },
                     "details": {
-                        "checksumMismatch": "The package did not match the integrity apps.ever.co declared, so it was not installed.",
-                        "incompatibleVersion": "The package is not a plugin this installation can run.",
-                        "installerDisabled": "Dynamic plugin installs are turned off on this installation.",
-                        "permissionDenied": "Not installed: declined here, or refused by the plugin allow-list.",
-                        "unknown": "The install did not complete. The API logs say why."
+                        "checksumMismatch": "パッケージが apps.ever.co で宣言された整合性と一致しなかったため、インストールされませんでした。",
+                        "incompatibleVersion": "このパッケージは、このインストールで実行できるプラグインではありません。",
+                        "installerDisabled": "このインストールでは動的プラグインインストールがオフになっています。",
+                        "permissionDenied": "インストールされていません: ここで却下されたか、プラグイン許可リストで拒否されました。",
+                        "unknown": "インストールが完了しませんでした。原因は API のログで確認できます。"
                     },
                     "notInstallable": {
-                        "sourceNotSupported": "This installation installs plugins from npm only, so this request cannot be installed here.",
-                        "pluginUnknown": "No plugin of this installation is published as this package, so this request cannot be installed here."
+                        "sourceNotSupported": "このインストールは npm からのみプラグインをインストールするため、このリクエストはここではインストールできません。",
+                        "pluginUnknown": "このパッケージとして公開されているプラグインがこのインストールにないため、このリクエストはここではインストールできません。"
                     },
                     "errors": {
-                        "packageNotAllowlisted": "This package is not on the plugin allow-list. Tick the box to add it, or decline the request.",
-                        "packageAllowlistDisabled": "This package is turned off on the plugin allow-list. Turn it on there first, or decline the request.",
-                        "installerDisabled": "Dynamic plugin installs are turned off on this installation.",
-                        "notInstallable": "This request cannot be installed on this installation.",
-                        "notOpen": "This request was already answered or withdrawn. Reload the page.",
-                        "integrationNotEnabled": "Install requests from apps.ever.co are no longer enabled for this installation.",
-                        "forbidden": "Only a platform admin, signed in, can answer install requests.",
-                        "rateLimited": "Too many answers at once. Try again in a minute.",
-                        "unavailable": "This request is not available.",
-                        "failed": "The answer could not be sent. Try again."
+                        "packageNotAllowlisted": "このパッケージはプラグイン許可リストにありません。チェックボックスをオンにして追加するか、リクエストを却下してください。",
+                        "packageAllowlistDisabled": "このパッケージはプラグイン許可リストでオフになっています。先にそこでオンにするか、リクエストを却下してください。",
+                        "installerDisabled": "このインストールでは動的プラグインインストールがオフになっています。",
+                        "notInstallable": "このリクエストはこのインストールにはインストールできません。",
+                        "notOpen": "このリクエストはすでに回答済みか、取り下げられています。ページを再読み込みしてください。",
+                        "integrationNotEnabled": "このインストールでは、apps.ever.co からのインストールリクエストが有効ではなくなりました。",
+                        "forbidden": "インストールリクエストに回答できるのは、サインインしたプラットフォーム管理者のみです。",
+                        "rateLimited": "一度に送信された回答が多すぎます。1 分後にもう一度お試しください。",
+                        "unavailable": "このリクエストは利用できません。",
+                        "failed": "回答を送信できませんでした。もう一度お試しください。"
                     }
                 },
                 "title": "Ever Platform",
                 "statistics": {
-                    "title": "Anonymous usage statistics",
-                    "description": "Once a day this installation can send Ever Platform one small, signed report with counts (for example how many Works, agents and deployments it has), which features are switched on, its version and how it was installed. It never contains anything that identifies a person or an organization.",
-                    "unavailable": "The anonymous usage statistics status could not be read right now.",
-                    "memberOn": "Anonymous usage statistics are on for this installation.",
-                    "memberOff": "Anonymous usage statistics are off for this installation.",
-                    "managedByOperator": "They are managed by the instance operator.",
-                    "managedByCloud": "They are managed by Ever Cloud.",
-                    "notScheduled": "Not scheduled",
-                    "docsLink": "What is sent, and how to verify it",
-                    "keyUnencrypted": "The statistics key of this installation is stored unencrypted. Set PLUGIN_SECRET_ENCRYPTION_KEY in the API's environment: the key is encrypted at the next restart.",
+                    "title": "匿名の利用統計",
+                    "description": "このインストールは 1 日に 1 回、件数（たとえば Work、エージェント、デプロイの数）、オンになっている機能、バージョン、インストール方法を含む小さな署名付きレポートを Ever Platform に送信できます。個人や組織を特定する情報は一切含まれません。",
+                    "unavailable": "現在、匿名の利用統計の状態を読み込めませんでした。",
+                    "memberOn": "このインストールでは匿名の利用統計がオンになっています。",
+                    "memberOff": "このインストールでは匿名の利用統計がオフになっています。",
+                    "managedByOperator": "インスタンスの運用者が管理しています。",
+                    "managedByCloud": "Ever Cloud が管理しています。",
+                    "notScheduled": "予定なし",
+                    "docsLink": "送信される内容と確認方法",
+                    "keyUnencrypted": "このインストールの統計キーは暗号化されずに保存されています。API の環境に PLUGIN_SECRET_ENCRYPTION_KEY を設定してください。次回の再起動時にキーが暗号化されます。",
                     "toggle": {
-                        "label": "Send anonymous usage statistics",
-                        "helper": "Off: this installation makes no statistics request at all.",
-                        "turnedOn": "Anonymous usage statistics turned on",
-                        "turnedOff": "Anonymous usage statistics turned off"
+                        "label": "匿名の利用統計を送信",
+                        "helper": "オフ: このインストールは統計に関するリクエストを一切行いません。",
+                        "turnedOn": "匿名の利用統計をオンにしました",
+                        "turnedOff": "匿名の利用統計をオフにしました"
                     },
                     "facts": {
-                        "state": "State",
-                        "nextSend": "Next report",
-                        "installSource": "Install source",
-                        "country": "Country",
-                        "endpoint": "Sent to",
-                        "instanceId": "Instance identifier"
+                        "state": "状態",
+                        "nextSend": "次回のレポート",
+                        "installSource": "インストール元",
+                        "country": "国",
+                        "endpoint": "送信先",
+                        "instanceId": "インスタンス識別子"
                     },
                     "reasons": {
-                        "on": "On",
-                        "env": "Off (switched off by the configuration)",
-                        "ui": "Off (switched off here)",
-                        "cloud-managed": "On — managed by Ever Cloud",
-                        "key_unreadable": "On, but the statistics key cannot be read (the encryption key it was stored with is missing or changed): nothing can be sent. Restore PLUGIN_SECRET_ENCRYPTION_KEY, or reset the instance identity.",
-                        "sink_unavailable": "On, but the sender plugin is not available: nothing can be sent"
+                        "on": "オン",
+                        "env": "オフ（設定でオフ）",
+                        "ui": "オフ（ここでオフ）",
+                        "cloud-managed": "オン: Ever Cloud が管理",
+                        "key_unreadable": "オンですが、統計キーを読み取れません（保存時の暗号化キーがないか、変更されています）。何も送信できません。PLUGIN_SECRET_ENCRYPTION_KEY を元に戻すか、インスタンスの識別情報をリセットしてください。",
+                        "sink_unavailable": "オンですが、送信プラグインを利用できません。何も送信できません"
                     },
                     "sendNow": {
-                        "button": "Send now",
-                        "sent": "Report sent",
-                        "notSent": "The report was not delivered ({status}). See the last payload below.",
-                        "disabledOff": "Send now is unavailable while anonymous usage statistics are off."
+                        "button": "今すぐ送信",
+                        "sent": "レポートを送信しました",
+                        "notSent": "レポートは配信されませんでした（{status}）。下の最後のペイロードを確認してください。",
+                        "disabledOff": "匿名の利用統計がオフの間は「今すぐ送信」を使用できません。"
                     },
                     "preview": {
-                        "button": "Show what would be sent",
-                        "title": "What is sent",
-                        "hint": "Built now from the current numbers. Nothing is sent by showing it."
+                        "button": "送信される内容を表示",
+                        "title": "送信される内容",
+                        "hint": "現在の数値からいま作成したものです。表示しても何も送信されません。"
                     },
                     "last": {
-                        "title": "Last payload",
-                        "none": "Nothing has been sent yet.",
-                        "summary": "{when} · {status} · HTTP {http} · {bytes} bytes",
-                        "error": "Reason: {code}.",
-                        "refusedFields": "Fields the receiver refused",
+                        "title": "最後のペイロード",
+                        "none": "まだ何も送信されていません。",
+                        "summary": "{when} · {status} · HTTP {http} · {bytes} バイト",
+                        "error": "理由: {code}。",
+                        "refusedFields": "受信側が拒否したフィールド",
                         "status": {
-                            "sent": "sent",
-                            "rejected": "refused by the receiver",
-                            "failed": "not delivered"
+                            "sent": "送信済み",
+                            "rejected": "受信側が拒否",
+                            "failed": "未配信"
                         }
                     },
                     "reset": {
-                        "button": "Reset instance identity",
-                        "confirmTitle": "Reset the instance identity?",
-                        "confirmBody": "This installation gets a new random identifier and a new statistics key, so future reports cannot be linked to past ones. Nothing else changes.",
-                        "cancel": "Cancel",
-                        "confirm": "Reset identity",
-                        "done": "Instance identity reset"
+                        "button": "インスタンスの識別情報をリセット",
+                        "confirmTitle": "インスタンスの識別情報をリセットしますか？",
+                        "confirmBody": "このインストールには新しいランダムな識別子と新しい統計キーが割り当てられるため、今後のレポートを過去のレポートと関連付けることはできなくなります。それ以外は何も変わりません。",
+                        "cancel": "キャンセル",
+                        "confirm": "識別情報をリセット",
+                        "done": "インスタンスの識別情報をリセットしました"
                     },
                     "neverIncluded": {
-                        "title": "Never included",
+                        "title": "含まれない情報",
                         "items": {
-                            "names": "Names of people or companies",
-                            "emails": "E-mail addresses",
-                            "addresses": "Postal addresses, IP addresses or host names",
-                            "identifiers": "Account, tenant, organization or Work identifiers",
-                            "content": "Contents of Works, documents, prompts or messages",
-                            "amounts": "Individual records or amounts",
-                            "text": "Any free text or URL",
-                            "location": "Precise location (only the country you declare, if any)"
+                            "names": "個人名や会社名",
+                            "emails": "メールアドレス",
+                            "addresses": "住所、IP アドレス、ホスト名",
+                            "identifiers": "アカウント、テナント、組織、Work の識別子",
+                            "content": "Work、ドキュメント、プロンプト、メッセージの内容",
+                            "amounts": "個々のレコードや金額",
+                            "text": "自由記述のテキストや URL",
+                            "location": "正確な位置情報（申告した場合は国のみ）"
                         }
                     },
                     "errors": {
-                        "stats_disabled": "Anonymous usage statistics are switched off.",
-                        "rate_limited": "Send now can be used once every 10 minutes.",
-                        "send_in_progress": "A report is being sent right now. Try again in a moment.",
-                        "forbidden": "Only the platform administrator can do this.",
-                        "unavailable": "Anonymous usage statistics are switched off for this installation.",
-                        "failed": "Something went wrong. Please try again."
+                        "stats_disabled": "匿名の利用統計はオフになっています。",
+                        "rate_limited": "「今すぐ送信」は 10 分に 1 回使用できます。",
+                        "send_in_progress": "現在レポートを送信中です。しばらくしてからもう一度お試しください。",
+                        "forbidden": "この操作はプラットフォーム管理者のみが行えます。",
+                        "unavailable": "このインストールでは匿名の利用統計がオフになっています。",
+                        "failed": "問題が発生しました。もう一度お試しください。"
                     }
                 },
                 "connection": {
-                    "title": "Connection",
-                    "description": "Connect this installation to Ever Platform (app.ever.co). An organization there can then turn on integrations for it. Nothing is sent until you connect.",
-                    "docsLink": "How the connection works",
-                    "unavailable": "The connection could not be read. Try again in a moment.",
-                    "stateLabel": "State",
+                    "title": "接続",
+                    "description": "このインストールを Ever Platform（app.ever.co）に接続します。接続すると、そこにある組織がこのインストールの連携をオンにできます。接続するまで何も送信されません。",
+                    "docsLink": "接続の仕組み",
+                    "unavailable": "接続を読み込めませんでした。しばらくしてからもう一度お試しください。",
+                    "stateLabel": "状態",
                     "states": {
-                        "disconnected": "Not connected",
-                        "pendingApproval": "Waiting for approval",
-                        "active": "Connected",
-                        "revoked": "Revoked by Ever Platform"
+                        "disconnected": "未接続",
+                        "pendingApproval": "承認待ち",
+                        "active": "接続済み",
+                        "revoked": "Ever Platform により取り消し済み"
                     },
-                    "instanceIdLabel": "Installation ID",
-                    "connectedAtLabel": "Connected",
-                    "heartbeatLabel": "Last heartbeat",
-                    "heartbeatNever": "Not sent yet",
-                    "pendingApprovalHint": "An owner of the organization on Ever Platform must approve this installation in app.ever.co before integrations can be turned on.",
-                    "revokedHint": "Ever Platform ended this connection. Connect again with a new connect code to use it.",
-                    "lastError": "The last attempt failed ({code}).",
-                    "codeLabel": "Connect code",
-                    "codeHelp": "Create a connect code for Ever Works in your organization on",
-                    "connect": "Connect",
-                    "connecting": "Connecting…",
-                    "connected": "This installation is connected to Ever Platform.",
-                    "whatIsSent": "Connecting sends the code, the product name and version, how this installation is hosted, and the public half of a new key made for the connection. No name, e-mail address or content is sent.",
-                    "disconnect": "Disconnect",
-                    "disconnectConfirm": "Disconnecting ends every integration here, removes the stored Ever ID sign-in client and the links of your organizations, and discards the connection key. You can connect again with a new code.",
-                    "disconnectYes": "Disconnect",
-                    "disconnecting": "Disconnecting…",
-                    "disconnected": "This installation is disconnected from Ever Platform.",
-                    "cancel": "Cancel",
+                    "instanceIdLabel": "インストール ID",
+                    "connectedAtLabel": "接続日時",
+                    "heartbeatLabel": "最後のハートビート",
+                    "heartbeatNever": "未送信",
+                    "pendingApprovalHint": "連携をオンにする前に、Ever Platform 上の組織のオーナーが app.ever.co でこのインストールを承認する必要があります。",
+                    "revokedHint": "Ever Platform がこの接続を終了しました。使用するには、新しい接続コードで再接続してください。",
+                    "lastError": "前回の試行は失敗しました（{code}）。",
+                    "codeLabel": "接続コード",
+                    "codeHelp": "次のサイトで、組織の Ever Works 用接続コードを作成してください:",
+                    "connect": "接続",
+                    "connecting": "接続中…",
+                    "connected": "このインストールは Ever Platform に接続されています。",
+                    "whatIsSent": "接続時には、コード、製品名とバージョン、このインストールのホスティング方法、接続用に作成された新しいキーの公開鍵部分が送信されます。名前、メールアドレス、コンテンツは送信されません。",
+                    "disconnect": "接続を解除",
+                    "disconnectConfirm": "接続を解除すると、ここでのすべての連携が終了し、保存されている Ever ID サインインクライアントと組織のリンクが削除され、接続キーが破棄されます。新しいコードで再接続できます。",
+                    "disconnectYes": "接続を解除",
+                    "disconnecting": "接続を解除中…",
+                    "disconnected": "このインストールと Ever Platform の接続を解除しました。",
+                    "cancel": "キャンセル",
                     "errors": {
-                        "codeInvalid": "That code was not accepted. Check it, or create a new one in app.ever.co.",
-                        "codeExpired": "That code has expired. Create a new one in app.ever.co.",
-                        "alreadyConnected": "This installation is already connected.",
-                        "notConnected": "This installation is not connected to Ever Platform. A platform admin must connect it first.",
-                        "alreadyLinked": "This organization, or that organization on Ever Platform, is already linked.",
-                        "tenantAlreadyLinked": "Another organization of this account is already linked. Only one can be linked.",
-                        "notLinked": "This organization is not linked.",
-                        "productMismatch": "That code was created for another product. Create one for Ever Works in app.ever.co.",
-                        "platformUnreachable": "Ever Platform could not be reached. Nothing was changed. Try again.",
-                        "sessionRequired": "Sign in to the app to do this. An API key cannot change the connection.",
-                        "forbidden": "You are not allowed to do this.",
-                        "rateLimited": "Too many attempts. Try again later.",
-                        "unavailable": "This is not available on this installation.",
-                        "failed": "That did not work. Try again in a moment."
+                        "codeInvalid": "そのコードは受け付けられませんでした。コードを確認するか、app.ever.co で新しいコードを作成してください。",
+                        "codeExpired": "そのコードは有効期限が切れています。app.ever.co で新しいコードを作成してください。",
+                        "alreadyConnected": "このインストールはすでに接続されています。",
+                        "notConnected": "このインストールは Ever Platform に接続されていません。先にプラットフォーム管理者が接続する必要があります。",
+                        "alreadyLinked": "この組織、または Ever Platform 上の該当組織は、すでにリンクされています。",
+                        "tenantAlreadyLinked": "このアカウントの別の組織がすでにリンクされています。リンクできる組織は 1 つだけです。",
+                        "notLinked": "この組織はリンクされていません。",
+                        "productMismatch": "そのコードは別の製品用に作成されたものです。app.ever.co で Ever Works 用のコードを作成してください。",
+                        "platformUnreachable": "Ever Platform に接続できませんでした。何も変更されていません。もう一度お試しください。",
+                        "sessionRequired": "この操作を行うにはアプリにサインインしてください。API キーでは接続を変更できません。",
+                        "forbidden": "この操作を行う権限がありません。",
+                        "rateLimited": "試行回数が多すぎます。しばらくしてからもう一度お試しください。",
+                        "unavailable": "このインストールでは利用できません。",
+                        "failed": "うまくいきませんでした。しばらくしてからもう一度お試しください。"
                     },
                     "entitlement": {
-                        "title": "Entitlement",
-                        "description": "What Ever Platform says this account has: the plan and the Ever Platform features that are on. It is read from a signed document and checked before it is kept. Ever Works itself does not depend on it.",
-                        "none": "No document has been read yet.",
-                        "status": "Status",
-                        "statusValid": "Valid",
-                        "statusGrace": "Expired, still in the grace period",
-                        "statusPaused": "Not valid: Ever Platform features are paused",
-                        "plan": "Plan",
-                        "features": "Features",
-                        "expiresAt": "Valid until",
-                        "fetchedAt": "Last read",
-                        "lastError": "Last read failed"
+                        "title": "利用資格",
+                        "description": "Ever Platform が示す、このアカウントの利用資格です: プランと、オンになっている Ever Platform の機能。署名付きドキュメントから読み込まれ、保存前に検証されます。Ever Works 自体はこれに依存しません。",
+                        "none": "まだドキュメントが読み込まれていません。",
+                        "status": "ステータス",
+                        "statusValid": "有効",
+                        "statusGrace": "期限切れ（猶予期間中）",
+                        "statusPaused": "無効: Ever Platform の機能は一時停止中です",
+                        "plan": "プラン",
+                        "features": "機能",
+                        "expiresAt": "有効期限",
+                        "fetchedAt": "最終読み込み",
+                        "lastError": "前回の読み込みエラー"
                     },
                     "appSync": {
-                        "title": "Apps on Ever Platform",
-                        "description": "For an organization that enabled it in app.ever.co, the names, kinds and status of its Works and where they are deployed are listed on its Apps page there. Work content, repositories, agents, budgets and secrets are never sent.",
-                        "linksEnabled": "Organizations with it enabled",
-                        "pending": "Works waiting to be sent",
-                        "failed": "Works that were refused",
-                        "reconciledAt": "Full list last sent",
-                        "never": "Not yet"
+                        "title": "Ever Platform のアプリ",
+                        "description": "app.ever.co でこの機能を有効にした組織については、その Work の名前、種類、ステータス、デプロイ先が、そこの「アプリ」ページに一覧表示されます。Work のコンテンツ、リポジトリ、エージェント、予算、シークレットは送信されません。",
+                        "linksEnabled": "有効にしている組織",
+                        "pending": "送信待ちの Work",
+                        "failed": "拒否された Work",
+                        "reconciledAt": "全リストの最終送信",
+                        "never": "未送信"
                     }
                 },
                 "organizationLink": {
-                    "title": "Organization link",
-                    "description": "Link an organization here to your organization on Ever Platform, so that both are known as the same organization. You need a link code from app.ever.co.",
-                    "docsLink": "How linking works",
-                    "stateUnknown": "Unknown",
-                    "stateLinked": "Linked",
-                    "stateNotLinked": "Not linked",
-                    "unavailable": "The link could not be read. Try again in a moment.",
-                    "everOrganization": "Organization on Ever Platform",
-                    "linkedAt": "Linked",
-                    "createdVia": "How it was linked",
-                    "viaProvisioning": "Created from Ever Platform",
-                    "viaLinkCode": "With a link code",
-                    "appSync": "Apps on Ever Platform",
-                    "appSyncOn": "On: its Works are listed on the Apps page of app.ever.co",
-                    "appSyncOff": "Off",
-                    "unlink": "Remove link",
-                    "unlinkConfirm": "Removing the link tells Ever Platform that this organization is no longer the same as the one there. Integrations turned on for it stop, and its apps are no longer listed on Ever Platform. Nothing in Ever Works is deleted.",
-                    "unlinkYes": "Remove link",
-                    "unlinking": "Removing…",
-                    "unlinked": "The link was removed.",
-                    "cancel": "Cancel",
-                    "notConnected": "This installation is not connected to Ever Platform yet. A platform admin must connect it before an organization can be linked.",
-                    "adminOnly": "Only an administrator of this organization can link it or remove its link: the owner of the account, or a member with the admin or owner role in this organization.",
-                    "codeLabel": "Link code",
-                    "codeHelp": "Paste a link code created for Ever Works in your organization on",
-                    "link": "Link",
-                    "linking": "Linking…",
-                    "linked": "The organization is linked.",
-                    "whatIsSent": "Linking sends the code, this account's ID and the organization's short name (its slug). No other name, e-mail address or content is sent."
+                    "title": "組織リンク",
+                    "description": "ここにある組織を Ever Platform 上のあなたの組織にリンクし、両者を同じ組織として扱えるようにします。app.ever.co で取得したリンクコードが必要です。",
+                    "docsLink": "リンクの仕組み",
+                    "stateUnknown": "不明",
+                    "stateLinked": "リンク済み",
+                    "stateNotLinked": "未リンク",
+                    "unavailable": "リンクを読み込めませんでした。しばらくしてからもう一度お試しください。",
+                    "everOrganization": "Ever Platform 上の組織",
+                    "linkedAt": "リンク日時",
+                    "createdVia": "リンク方法",
+                    "viaProvisioning": "Ever Platform から作成",
+                    "viaLinkCode": "リンクコードを使用",
+                    "appSync": "Ever Platform のアプリ",
+                    "appSyncOn": "オン: この組織の Work は app.ever.co の「アプリ」ページに一覧表示されます",
+                    "appSyncOff": "オフ",
+                    "unlink": "リンクを解除",
+                    "unlinkConfirm": "リンクを解除すると、この組織が Ever Platform 上の組織と同じではなくなったことが Ever Platform に通知されます。この組織でオンにした連携は停止し、そのアプリは Ever Platform に表示されなくなります。Ever Works 内のものは何も削除されません。",
+                    "unlinkYes": "リンクを解除",
+                    "unlinking": "解除中…",
+                    "unlinked": "リンクを解除しました。",
+                    "cancel": "キャンセル",
+                    "notConnected": "このインストールはまだ Ever Platform に接続されていません。組織をリンクする前に、プラットフォーム管理者が接続する必要があります。",
+                    "adminOnly": "この組織をリンクしたりリンクを解除したりできるのは、この組織の管理者のみです: アカウントのオーナー、またはこの組織で管理者かオーナーのロールを持つメンバーです。",
+                    "codeLabel": "リンクコード",
+                    "codeHelp": "次のサイトの組織で Ever Works 用に作成したリンクコードを貼り付けてください:",
+                    "link": "リンク",
+                    "linking": "リンク中…",
+                    "linked": "組織をリンクしました。",
+                    "whatIsSent": "リンク時には、コード、このアカウントの ID、組織の短い名前（スラッグ）が送信されます。それ以外の名前、メールアドレス、コンテンツは送信されません。"
                 }
             },
             "preferences": {
@@ -10857,11 +11022,12 @@
             "inboxUnread": "{count} unread messages",
             "navigation": {
                 "dashboard": "ダッシュボード",
-                "inbox": "Inbox",
+                "inbox": "受信トレイ",
                 "activity": "アクティビティ",
-                "missions": "Missions",
-                "goals": "Goals",
-                "ideas": "Ideas",
+                "runs": "実行履歴",
+                "missions": "ミッション",
+                "goals": "ゴール",
+                "ideas": "アイデア",
                 "works": "ワーク",
                 "tasks": "タスク",
                 "agents": "エージェント",
@@ -10869,9 +11035,11 @@
                 "plugins": "プラグイン",
                 "skills": "スキル",
                 "templates": "テンプレート",
+                "catalog": "カタログ",
                 "settings": "設定",
                 "teams": "チーム",
-                "meetings": "Meetings"
+                "schedules": "スケジュール",
+                "meetings": "ミーティング"
             },
             "tooltips": {
                 "expandSidebar": "サイドバーを展開",
@@ -11742,7 +11910,7 @@
         },
         "schedules": {
             "title": "スケジュール",
-            "subtitle": "ワーク、エージェント、Missions、タスク全体で実行が予定されているすべて",
+            "subtitle": "Work、エージェント、ミッション、タスク全体で実行が予定されているすべて",
             "fetchFailed": "スケジュールの読み込みに失敗しました",
             "retry": "再試行",
             "columns": {
@@ -11776,8 +11944,8 @@
             "sourceTypes": {
                 "recurringTask": "定期タスク",
                 "agentHeartbeat": "エージェントのハートビート",
-                "workSchedule": "ワークのスケジュール",
-                "missionTick": "Mission のティック",
+                "workSchedule": "Work のスケジュール",
+                "missionTick": "ミッションのティック",
                 "sourceValidation": "ソースの検証",
                 "dataSync": "データ同期",
                 "inboundTrigger": "受信トリガー",
@@ -11793,7 +11961,7 @@
             },
             "empty": {
                 "title": "まだ何も予定されていません",
-                "description": "定期タスク、エージェントのハートビート、ワークのスケジュール、Mission のティック、ソースの検証、データ同期を設定すると、ここに表示されます。",
+                "description": "定期タスク、エージェントのハートビート、Work のスケジュール、ミッションのティック、ソースの検証、データ同期を設定すると、ここに表示されます。",
                 "noResults": "現在のフィルターに一致するスケジュールはありません。"
             },
             "pageSubtitle": "あなたが操作しなくても実行されるすべて",
@@ -12443,10 +12611,10 @@
                 "notInstalled": "Not installed"
             },
             "relative": {
-                "second": "{value}s ago",
-                "minute": "{value}m ago",
-                "hour": "{value}h ago",
-                "day": "{value}d ago"
+                "second": "{value}秒前",
+                "minute": "{value}分前",
+                "hour": "{value}時間前",
+                "day": "{value}日前"
             }
         },
         "computer": {
@@ -12562,8 +12730,8 @@
                 "capabilitiesTerminal": "ターミナル"
             },
             "overLimit": {
-                "title": "{node} ではすでに {count} 件のライブビューが開いています",
-                "titleOrganization": "このワークスペースではすでに {count} 件のライブビューが開いています",
+                "title": "{node} ではすでに {count, plural, other {# 件}}のライブビューが開いています",
+                "titleOrganization": "このワークスペースではすでに {count, plural, other {# 件}}のライブビューが開いています",
                 "body": "別のビューを開くには、どれか 1 つを閉じてください。",
                 "rowWatching": "{time} から閲覧中",
                 "pickAnother": "別のコンピューターを選ぶ"

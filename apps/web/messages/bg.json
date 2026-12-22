@@ -696,74 +696,180 @@
             }
         },
         "inbox": {
-            "title": "Inbox",
-            "subtitle": "Questions, approvals and notices your agents and works sent you.",
-            "unreadCount": "{count} unread",
+            "title": "Входящи",
+            "subtitle": "Въпроси, одобрения и известия, които агентите и Works ви изпратиха.",
+            "unreadCount": "Непрочетени: {count}",
             "unreadDot": "Непрочетено",
             "tabs": {
-                "active": "Active",
-                "archived": "Archived"
+                "active": "Активни",
+                "archived": "Архивирани",
+                "decisions": "Моите решения"
             },
             "sourceFilter": {
-                "label": "Show",
-                "all": "All messages",
-                "fleet": "From your fleet",
-                "empty": "No messages from your fleet here."
+                "label": "Покажи",
+                "all": "Всички съобщения",
+                "fleet": "От вашия Fleet",
+                "empty": "Тук няма съобщения от вашия Fleet."
             },
             "kind": {
-                "question": "Question",
-                "approval": "Approval",
-                "escalation": "Escalation",
-                "notice": "Notice"
+                "question": "Въпрос",
+                "approval": "Одобрение",
+                "escalation": "Ескалация",
+                "notice": "Известие",
+                "mention": "Споменаване",
+                "assignment": "Възлагане",
+                "email": "Имейл",
+                "other": "Съобщение"
             },
             "empty": {
-                "active": "Nothing is waiting on you.",
-                "archived": "No archived messages."
+                "active": "Нищо не ви чака.",
+                "archived": "Няма архивирани съобщения."
+            },
+            "integrationSource": {
+                "fallbackLabel": "Интеграция",
+                "open": "Отвори в {source}",
+                "occurredAt": "Случило се",
+                "email": {
+                    "from": "От",
+                    "to": "До",
+                    "subject": "Тема",
+                    "received": "Получено"
+                }
             },
             "rowMenu": {
-                "label": "Message actions",
-                "markRead": "Mark as read",
-                "markUnread": "Mark as unread",
-                "archive": "Archive",
-                "unarchive": "Move to Active",
-                "delete": "Delete"
+                "label": "Действия със съобщението",
+                "markRead": "Маркирай като прочетено",
+                "markUnread": "Маркирай като непрочетено",
+                "archive": "Архивирай",
+                "unarchive": "Премести в активни",
+                "delete": "Изтрий"
             },
             "fleet": {
-                "badge": "From your fleet",
-                "node": "Node",
-                "task": "Task",
-                "branch": "Branch",
-                "pullRequest": "Pull request"
+                "badge": "От вашия Fleet",
+                "node": "Възел",
+                "task": "Задача",
+                "branch": "Клон",
+                "pullRequest": "Заявка за сливане"
             },
             "detail": {
-                "none": "Select a message to read it.",
-                "waitingBanner": "The agent is waiting for your reply. Its run is paused until you answer.",
-                "yourReply": "Your reply",
-                "noReplyText": "No reply text was recorded."
+                "none": "Изберете съобщение, за да го прочетете.",
+                "waitingBanner": "Агентът чака вашия отговор. Изпълнението му е на пауза, докато не отговорите.",
+                "yourReply": "Вашият отговор",
+                "noReplyText": "Не е записан текст на отговора.",
+                "openInDecisions": "Отвори в „Моите решения“"
             },
             "reply": {
-                "chooseOption": "Choose an answer",
-                "other": "Other (write your own)",
-                "recommended": "Recommended",
-                "placeholder": "Write your reply…",
-                "send": "Send Reply",
-                "hint": "Your reply goes straight back to the agent.",
-                "needsAnswer": "Pick an option or write a reply first."
+                "chooseOption": "Изберете отговор",
+                "other": "Друго (напишете свой отговор)",
+                "recommended": "Препоръчително",
+                "placeholder": "Напишете отговор…",
+                "send": "Изпрати отговор",
+                "hint": "Отговорът ви отива директно при агента.",
+                "hintIntegration": "Отговорът ви се изпраща обратно към {source}.",
+                "needsAnswer": "Първо изберете опция или напишете отговор.",
+                "reasonRequired": "Защо? (задължително)",
+                "reasonOptional": "Защо? (по избор)",
+                "reasonHelper": "Едно изречение е достатъчно. От това се учи агентът.",
+                "reasonMissing": "Добавете едно изречение, което обяснява защо."
             },
             "routed": {
-                "steered": "Reply delivered — the running agent picked it up.",
-                "resumed": "Reply delivered — a new run is answering it.",
-                "approved": "Approved.",
-                "rejected": "Rejected.",
-                "escalationResolved": "Escalation resolved.",
-                "alreadyDecided": "This was already decided elsewhere.",
-                "recorded": "Reply recorded."
+                "steered": "Отговорът е доставен: работещият агент го пое.",
+                "resumed": "Отговорът е доставен: ново изпълнение го обработва.",
+                "approved": "Одобрено.",
+                "rejected": "Отхвърлено.",
+                "escalationResolved": "Ескалацията е разрешена.",
+                "alreadyDecided": "Това вече е решено другаде.",
+                "recorded": "Отговорът е записан.",
+                "sessionAnswered": "Отговорът е изпратен в сесията."
             },
             "toast": {
-                "archived": "Message archived.",
-                "unarchived": "Message moved back to Active.",
-                "deleted": "Message deleted.",
-                "error": "Something went wrong. Please try again."
+                "archived": "Съобщението е архивирано.",
+                "unarchived": "Съобщението е върнато в активни.",
+                "deleted": "Съобщението е изтрито.",
+                "error": "Нещо се обърка. Моля, опитайте отново."
+            },
+            "decisions": {
+                "title": "Моите решения",
+                "subtitle": "Всичко, което ви чака, и нищо друго.",
+                "counts": {
+                    "open": "Отворени: {count}",
+                    "blocking": "Блокиращи: {count}"
+                },
+                "tabs": {
+                    "open": "Отворени",
+                    "answered": "С отговор",
+                    "archived": "Архивирани"
+                },
+                "filters": {
+                    "label": "Филтриране на решенията",
+                    "kind": "Тип",
+                    "allKinds": "Всички типове",
+                    "search": "Търсене в решенията",
+                    "clear": "Изчисти филтрите",
+                    "remove": "премахни филтъра",
+                    "agentId": "Агент",
+                    "taskId": "Задача",
+                    "missionId": "Мисия"
+                },
+                "card": {
+                    "blocking": "Блокира",
+                    "blockingRunParked": "Изпълнението е на пауза",
+                    "blockingTaskBlocked": "Задачата е блокирана",
+                    "dormant": "Отворено над 30 дни",
+                    "confidence": "Сигурност {percent}%",
+                    "notScored": "без оценка"
+                },
+                "detail": {
+                    "none": "Изберете решение, за да отговорите.",
+                    "whatHappened": "Какво се случи",
+                    "whatItTried": "Какво е опитано",
+                    "risks": "Рискове",
+                    "positionWalker": "{index} / {total}",
+                    "nextDecision": "Следващо решение",
+                    "previousDecision": "Предишно решение",
+                    "openTask": "Отвори Задачата",
+                    "openMission": "Отвори мисията",
+                    "openAgent": "Отвори агента",
+                    "pendingOne": "Отговорете и {agent} ще продължи оттам, където е спрял.",
+                    "pendingOneUnnamed": "Отговорете и агентът ще продължи оттам, където е спрял.",
+                    "archivedNote": "Това решение е архивирано. За да отговорите, го върнете в активните от раздела „Архивирани“.",
+                    "keyboardHint": "Натиснете j или k, за да преминавате между решенията."
+                },
+                "resolution": {
+                    "resumed": "{agent} подновява работата.",
+                    "resumedUnnamed": "Агентът подновява работата.",
+                    "injected": "Изпратено към изпълнението, което вече тече.",
+                    "none": "Отговорено. Нямаше спряна работа за рестартиране.",
+                    "queued": "В опашка: чака свободно място.",
+                    "failed": "Отговорено, но агентът не можа да бъде рестартиран автоматично.",
+                    "alreadyDecided": "Това вече е решено другаде.",
+                    "runNow": "Отворете Задачата, за да я стартирате сега"
+                },
+                "empty": {
+                    "quietTitle": "В момента нищо не изисква намесата ви.",
+                    "quietBody": "Това е или много добра новина, или агентите ви решават неща, за които би трябвало да ви питат.",
+                    "quietFootnote": "От {days} дни нищо не е изисквало намесата ви.",
+                    "firstRunTitle": "Все още няма решения.",
+                    "firstRunBody": "Когато агент стигне до нещо, което не бива да решава сам, като харчене на пари, свързване с клиент или избор между две реални посоки, той спира и ви пита тук.",
+                    "firstRunHint": "Кажете на агента кога да пита, като го впишете в инструкциите му.",
+                    "openAgents": "Отвори агентите",
+                    "reviewActivity": "Преглед на последната активност",
+                    "filteredTitle": "Няма решения, които отговарят на тези филтри.",
+                    "answeredTitle": "Все още няма отговорени.",
+                    "archivedTitle": "Няма архивирани."
+                },
+                "error": {
+                    "title": "Решенията ви не можаха да бъдат заредени.",
+                    "body": "Не показахме празна опашка, защото не можем да кажем дали наистина е празна.",
+                    "retry": "Опитай отново",
+                    "lastKnown": "Последен известен брой отворени: {count}."
+                },
+                "loadMore": "Зареди още {count}",
+                "loadMoreError": "Не можаха да се заредят още решения."
+            },
+            "sessionSource": {
+                "badge": "От сесия",
+                "open": "Отвори сесията"
             }
         },
         "title": "Табло",
@@ -804,8 +910,8 @@
         },
         "proposals": {
             "header": {
-                "title": "Ideas",
-                "titleWithName": "Ideas"
+                "title": "Идеи",
+                "titleWithName": "Идеи"
             },
             "actions": {
                 "accept": "Build",
@@ -840,19 +946,19 @@
             }
         },
         "missionsPreview": {
-            "title": "Missions",
-            "viewAll": "View all ({n}) →",
+            "title": "Мисии",
+            "viewAll": "Виж всички ({n}) →",
             "empty": {
-                "title": "No Missions yet.",
-                "subtitleRich": "<link>Start one</link> to give the agent a persistent Goal that keeps generating Ideas for you."
+                "title": "Все още няма Мисии.",
+                "subtitleRich": "<link>Създайте Мисия</link>, за да дадете на агента постоянна Цел, която непрекъснато генерира Идеи за вас."
             },
             "badges": {
-                "scheduled": "Scheduled"
+                "scheduled": "По график"
             },
             "counters": {
-                "ideas": "Ideas",
+                "ideas": "Идеи",
                 "works": "Works",
-                "sites": "Sites"
+                "sites": "Сайтове"
             }
         },
         "agentsPreview": {
@@ -887,8 +993,8 @@
             }
         },
         "missionsPage": {
-            "title": "Missions",
-            "subtitle": "Long-running Goals that keep generating Ideas (and Works) for you. Open one to tune its cadence, cap, or auto-build behavior.",
+            "title": "Мисии",
+            "subtitle": "Дългосрочни Цели, които постоянно генерират Идеи (и Works) за вас. Отворете Мисия, за да настроите интервала, лимита или автоматичното изграждане.",
             "newMission": "+ New Mission",
             "quickAdd": {
                 "label": "Започни нова мисия",
@@ -909,20 +1015,20 @@
                 "error": "Не можа да се създаде мисия. Моля, опитай отново."
             },
             "empty": {
-                "title": "No Missions yet.",
-                "subtitle": "Start one to give the agent a persistent Goal. Each Mission generates Ideas on a schedule (or one-shot), with its own outstanding-Ideas cap and auto-build setting.",
+                "title": "Все още няма Мисии.",
+                "subtitle": "Създайте Мисия, за да дадете на агента постоянна Цел. Всяка Мисия генерира Идеи по график (или еднократно), със собствен лимит на отворени Идеи и собствена настройка за автоматично изграждане.",
                 "openNew": "Отвори обединения създател"
             },
             "card": {
-                "scheduled": "Scheduled",
-                "oneShot": "One-shot",
+                "scheduled": "По график",
+                "oneShot": "Еднократна",
                 "schedulePrefix": "Cron:",
-                "autoBuildOn": "Auto-build on",
-                "autoBuildOff": "Auto-build off",
-                "capInherit": "Inherit user default",
-                "capUnlimited": "Unlimited",
-                "capPrefix": "Outstanding cap:",
-                "clonedFromPrefix": "Cloned from another Mission"
+                "autoBuildOn": "Автоматичното изграждане е включено",
+                "autoBuildOff": "Автоматичното изграждане е изключено",
+                "capInherit": "Наследява стойността по подразбиране на потребителя",
+                "capUnlimited": "Без лимит",
+                "capPrefix": "Лимит на отворени Идеи:",
+                "clonedFromPrefix": "Клонирана от друга Мисия"
             },
             "filterBar": {
                 "search": "Търсене",
@@ -974,6 +1080,9 @@
                 "create": "Създай мисия",
                 "templateUnreadable": "Шаблонът не можа да бъде прочетен, затова са използвани само въведените от вас стойности.",
                 "templatePartial": "Мисията е създадена, но част от шаблона ѝ не можа да бъде приложена."
+            },
+            "menu": {
+                "chat": "Обсъди в чата"
             }
         },
         "memoryPage": {
@@ -1052,14 +1161,14 @@
                 "badgeSuperseded": "Заменен"
             },
             "title": "Memory",
-            "subtitle": "Всичко, което вашата организация знае, на едно място — агрегирано от Knowledge Base на всяка Работа.",
+            "subtitle": "Всичко, което вашата организация знае, на едно място: агрегирано от Knowledge Base на всеки Work.",
             "searchPlaceholder": "Търсене във всичко, което организацията знае…",
             "newDocument": "Ново",
             "documentsIndexed": "{count, plural, =0 {Няма индексирани документи} one {# индексиран документ} other {# индексирани документа}}",
-            "worksCovered": "{count, plural, =0 {няма Работи} one {# Работа} other {# Работи}}",
+            "worksCovered": "{count, plural, =0 {няма Works} one {# Work} other {# Works}}",
             "filters": {
                 "type": "Тип",
-                "work": "Работа",
+                "work": "Work",
                 "source": "Източник",
                 "status": "Статус",
                 "clearAll": "Изчисти всичко"
@@ -1074,12 +1183,12 @@
             },
             "empty": {
                 "title": "Все още няма нищо в Memory.",
-                "subtitle": "Докато вашите Работи изграждат своята Knowledge Base — документи за марката, персони, проучвания, ръководства за стил — всичко се появява тук и може да се търси в цялата организация.",
-                "noOrg": "Изберете или създайте Организация, за да видите агрегираната ѝ Memory. Memory обхваща всяка Работа в активната Организация.",
+                "subtitle": "Докато вашите Works изграждат своята Knowledge Base (документи за марката, персони, проучвания, ръководства за стил), всичко се появява тук и може да се търси в цялата организация.",
+                "noOrg": "Изберете или създайте Организация, за да видите агрегираната ѝ Memory. Memory обхваща всеки Work в активната Организация.",
                 "noResults": "Няма документи, съответстващи на вашето търсене и филтри."
             },
             "orgScoped": "Организация",
-            "openInWork": "Отвори в Работа",
+            "openInWork": "Отвори в Work",
             "uploads": {
                 "action": "Качване на файлове",
                 "dropHint": "Пуснете файловете тук",
@@ -2324,77 +2433,77 @@
                 }
             },
             "delivery": {
-                "sectionTitle": "Delivery",
-                "loading": "Loading delivery…",
-                "unavailable": "Delivery could not be read.",
-                "merged": "Pull request #{number} merged into {branch}",
-                "mergedNoBranch": "Pull request #{number} merged",
-                "build": "Build #{number} of {shortSha}",
-                "buildUnnumbered": "Build of {shortSha}",
-                "buildLogs": "Build logs",
-                "deployment": "Deployment #{number}",
-                "deploymentUnnumbered": "Deployment",
+                "sectionTitle": "Доставка",
+                "loading": "Зареждане на доставката…",
+                "unavailable": "Данните за доставката не можаха да бъдат прочетени.",
+                "merged": "Заявката за сливане #{number} е слята в {branch}",
+                "mergedNoBranch": "Заявката за сливане #{number} е слята",
+                "build": "Билд #{number} на {shortSha}",
+                "buildUnnumbered": "Билд на {shortSha}",
+                "buildLogs": "Логове на билда",
+                "deployment": "Разполагане #{number}",
+                "deploymentUnnumbered": "Разполагане",
                 "openBuilds": "Билдове",
                 "openDeployments": "Разполагания",
-                "liveAt": "Live at {url}",
-                "chipMerged": "Merged ✓ · Waiting for a build",
-                "chipBuilding": "Build ⟳",
-                "chipBuildFailed": "Build failed ✗",
-                "chipBuilt": "Built ✓ · Waiting for a deployment",
-                "chipDeploying": "Deploying ⟳",
-                "chipDeployFailed": "Deploy failed ✗ ({outcome})",
-                "chipDeployFailedPlain": "Deploy failed ✗",
-                "chipLive": "Live ✓",
-                "chipLiveWarnings": "Live ✓ (with warnings)",
-                "chipCarried": "Live ✓ (with a later change)",
-                "chipClosed": "Closed without deploying",
+                "liveAt": "Активно на {url}",
+                "chipMerged": "Слято ✓ · Чака билд",
+                "chipBuilding": "Билд ⟳",
+                "chipBuildFailed": "Неуспешен билд ✗",
+                "chipBuilt": "Билдът е готов ✓ · Чака разполагане",
+                "chipDeploying": "Разполагане ⟳",
+                "chipDeployFailed": "Неуспешно разполагане ✗ ({outcome})",
+                "chipDeployFailedPlain": "Неуспешно разполагане ✗",
+                "chipLive": "Активно ✓",
+                "chipLiveWarnings": "Активно ✓ (с предупреждения)",
+                "chipCarried": "Активно ✓ (с по-късна промяна)",
+                "chipClosed": "Затворено без разполагане",
                 "outcome": {
-                    "failed": "failed",
-                    "rolledBack": "rolled back",
-                    "rollbackFailed": "rollback failed",
-                    "liveWithWarnings": "live with warnings"
+                    "failed": "неуспех",
+                    "rolledBack": "върнато",
+                    "rollbackFailed": "неуспешно връщане",
+                    "liveWithWarnings": "активно с предупреждения"
                 },
-                "warnings": "The deployment reported warnings. Check the live app.",
-                "notDeployedBranch": "Merged into {branch} — not deployed by this app",
-                "deployNow": "Deploy now",
-                "closeWithoutDeploying": "Close without deploying",
-                "closeAnyway": "Close anyway",
-                "closeConfirm": "Close this Task even though its change isn't live? The failure stays on record.",
-                "keepOpen": "Keep open",
-                "closing": "Closing…",
-                "createFixTask": "Create a fix Task",
-                "followUp": "Follow-up: {slug} {title} ({status})",
-                "followUpRow": "Follow-up: {slug} ({status})",
-                "followUpCancelled": "No longer needed — a later deployment containing this change is live.",
-                "tryOnceMore": "Try once more",
-                "tryOnceMoreHint": "The automatic follow-ups for this change are used up. Open one more follow-up Task?",
-                "followUpOpened": "A follow-up Task was opened.",
-                "pollingStopped": "Stopped checking for updates. Reload the page to check again.",
-                "ariaBuildSucceeded": "Build succeeded",
-                "ariaDeployFailed": "Deployment failed, {outcome}",
-                "filterLabel": "Delivery",
-                "filterAny": "Any",
-                "filterWaiting": "Waiting to merge",
-                "filterBuilding": "Building",
-                "filterDeploying": "Deploying",
-                "filterLive": "Live",
-                "filterFailed": "Failed",
-                "filterClosed": "Closed without deploying",
-                "filterApply": "Apply",
+                "warnings": "Разполагането отчете предупреждения. Проверете работещото приложение.",
+                "notDeployedBranch": "Слято в {branch}: това приложение не разполага този клон",
+                "deployNow": "Разположи сега",
+                "closeWithoutDeploying": "Затвори без разполагане",
+                "closeAnyway": "Затвори въпреки това",
+                "closeConfirm": "Да се затвори ли тази Задача, въпреки че промяната ѝ не е активна? Неуспехът остава в историята.",
+                "keepOpen": "Остави отворена",
+                "closing": "Затваряне…",
+                "createFixTask": "Създай Задача за поправка",
+                "followUp": "Последваща задача: {slug} {title} ({status})",
+                "followUpRow": "Последваща задача: {slug} ({status})",
+                "followUpCancelled": "Вече не е нужна: по-късно разполагане, което съдържа тази промяна, е активно.",
+                "tryOnceMore": "Опитай още веднъж",
+                "tryOnceMoreHint": "Автоматичните последващи задачи за тази промяна са изчерпани. Да се отвори ли още една последваща Задача?",
+                "followUpOpened": "Отворена е последваща Задача.",
+                "pollingStopped": "Проверката за обновления е спряна. Презаредете страницата, за да проверите отново.",
+                "ariaBuildSucceeded": "Успешен билд",
+                "ariaDeployFailed": "Неуспешно разполагане, {outcome}",
+                "filterLabel": "Доставка",
+                "filterAny": "Всички",
+                "filterWaiting": "Чака сливане",
+                "filterBuilding": "Изгражда се",
+                "filterDeploying": "Разполага се",
+                "filterLive": "Активно",
+                "filterFailed": "Неуспешно",
+                "filterClosed": "Затворено без разполагане",
+                "filterApply": "Приложи",
                 "errors": {
-                    "notClosable": "This change can't be closed in its current state.",
-                    "followUpLimit": "No more follow-ups can be opened for this change.",
-                    "generic": "That didn't work. Try again.",
-                    "fixTaskUnavailable": "A fix Task can't be created for this change right now."
+                    "notClosable": "Тази промяна не може да бъде затворена в текущото си състояние.",
+                    "followUpLimit": "За тази промяна не могат да се отварят повече последващи задачи.",
+                    "generic": "Не се получи. Опитайте отново.",
+                    "fixTaskUnavailable": "В момента не може да се създаде Задача за поправка за тази промяна."
                 },
-                "deployNowHint": "Auto-deploy is off for this app, so this build waits for you to deploy it.",
-                "createFixTaskConfirm": "Create a Task to fix this failure? When this change has an Agent, Ever Works tries to start it on the fix right away (a paused agent or a spend limit can hold it); its run is billed to your workspace.",
-                "cancel": "Cancel",
-                "creatingFixTask": "Creating…",
-                "fixTaskCreated": "Fix Task {slug} was created.",
-                "fixTaskCreatedUnnamed": "A fix Task was created.",
-                "fixTaskExists": "A fix Task for this failure already exists: {slug}.",
-                "openFixTask": "Open the fix Task"
+                "deployNowHint": "Автоматичното разполагане е изключено за това приложение, затова този билд чака вие да го разположите.",
+                "createFixTaskConfirm": "Да се създаде ли Задача за поправка на този неуспех? Когато тази промяна има агент, Ever Works се опитва веднага да го стартира по поправката (агент на пауза или лимит на разходите може да го задържи); изпълнението му се таксува към вашето работно пространство.",
+                "cancel": "Отказ",
+                "creatingFixTask": "Създаване…",
+                "fixTaskCreated": "Задачата за поправка {slug} е създадена.",
+                "fixTaskCreatedUnnamed": "Създадена е Задача за поправка.",
+                "fixTaskExists": "Задача за поправка на този неуспех вече съществува: {slug}.",
+                "openFixTask": "Отвори Задачата за поправка"
             },
             "cost": {
                 "sectionTitle": "Разходи",
@@ -2411,24 +2520,24 @@
                 "receipt": "Разписка",
                 "runsTruncated": "Показани са последните изпълнения: {count}.",
                 "containment": {
-                    "title": "Containment",
-                    "lastRun": "Latest Fleet run on {node}",
-                    "nextRun": "Won't receive this Task's runs until you allow it: {node}",
-                    "nodesUnreadable": "Your machines could not be read, so this Task's next Fleet run is held. Try again in a moment.",
-                    "unknownMachine": "an unknown machine",
-                    "pathHardened": "Hardened executor",
-                    "pathOrdinary": "Ordinary command runner",
-                    "isolatedHomeApplied": "Isolated home applied to the model step",
-                    "isolatedHomeNotApplied": "Isolated home not applied to the model step",
-                    "notReported": "This machine hasn't reported its containment yet.",
-                    "downgrades": "Downgrades the machine declared",
-                    "noDowngrades": "No downgrades declared.",
-                    "allowed": "You allowed this machine's downgrade for this app.",
-                    "acceptedDowngrade": "Accepted: {reason}",
-                    "withdraw": "Withdraw",
-                    "saving": "Saving…",
-                    "saveFailed": "Couldn't save the allowance. Try again.",
-                    "realHome": "Setup steps and app checks on your machines run with the machine's real home and toolchain; the checks you admit are what control them."
+                    "title": "Изолация",
+                    "lastRun": "Последно изпълнение във Fleet на {node}",
+                    "nextRun": "Няма да получава изпълнения на тази Задача, докато не я разрешите: {node}",
+                    "nodesUnreadable": "Машините ви не можаха да бъдат прочетени, затова следващото изпълнение на тази Задача във Fleet е задържано. Опитайте отново след малко.",
+                    "unknownMachine": "неизвестна машина",
+                    "pathHardened": "Защитен изпълнител",
+                    "pathOrdinary": "Обикновен изпълнител на команди",
+                    "isolatedHomeApplied": "Изолирана домашна директория е приложена към стъпката на модела",
+                    "isolatedHomeNotApplied": "Изолирана домашна директория не е приложена към стъпката на модела",
+                    "notReported": "Тази машина още не е съобщила за изолацията си.",
+                    "downgrades": "Отслабвания, декларирани от машината",
+                    "noDowngrades": "Няма декларирани отслабвания.",
+                    "allowed": "Разрешихте отслабването на тази машина за това приложение.",
+                    "acceptedDowngrade": "Прието: {reason}",
+                    "withdraw": "Оттегли",
+                    "saving": "Запазване…",
+                    "saveFailed": "Разрешението не можа да бъде запазено. Опитайте отново.",
+                    "realHome": "Стъпките за настройка и проверките на приложението на вашите машини се изпълняват с реалната домашна директория и инструментариум на машината; контролират ги проверките, които допуснете."
                 }
             },
             "appRules": {
@@ -3083,14 +3192,14 @@
             }
         },
         "ideasPage": {
-            "title": "Ideas",
-            "subtitle": "Everything the platform has drafted for you, plus anything you've typed in. Build the ones worth building.",
+            "title": "Идеи",
+            "subtitle": "Всичко, което платформата е подготвила за вас, плюс всичко, което сте въвели сами. Изградете тези, които си заслужават.",
             "quickAdd": {
-                "label": "Add a new Idea",
-                "placeholder": "Describe an Idea — e.g. \"A curated list of the best AI coding agents released this year\"",
-                "submit": "Add",
+                "label": "Добави нова Идея",
+                "placeholder": "Опишете Идея, напр. „Подбран списък с най-добрите ИИ агенти за програмиране, излезли тази година“",
+                "submit": "Добави",
                 "submitTitle": "Добави идея",
-                "minLength": "Description must be at least 10 characters.",
+                "minLength": "Описанието трябва да е поне 10 знака.",
                 "uploading": "Изчакайте прикачените файлове да се качат, преди да започнете чата.",
                 "uploadFailed": "Премахнете прикачените файлове, които не успяха да се качат, преди да започнете чата.",
                 "startInChat": "Започни в чата",
@@ -3104,8 +3213,8 @@
                 }
             },
             "toggles": {
-                "showAccepted": "Show accepted",
-                "showDismissed": "Show dismissed"
+                "showAccepted": "Покажи приетите",
+                "showDismissed": "Покажи отхвърлените"
             },
             "filters": {
                 "actionable": "За действие",
@@ -3120,25 +3229,25 @@
                 "doneTooltip": "Идеи, станали Works. Щракни върху карта, за да отвориш нейния Work."
             },
             "gears": {
-                "menuLabel": "Settings",
-                "autoGenerate": "Auto-generate Ideas…",
-                "autoBuild": "Auto-build Works…",
-                "autoRetry": "Auto-retry policy…",
-                "accountBudgets": "Account-wide budgets…"
+                "menuLabel": "Настройки",
+                "autoGenerate": "Автоматично генериране на Идеи…",
+                "autoBuild": "Автоматично изграждане на Works…",
+                "autoRetry": "Правила за автоматичен повторен опит…",
+                "accountBudgets": "Бюджети за целия акаунт…"
             },
             "toasts": {
-                "ideaCreated": "Idea added",
-                "ideaCreateError": "Couldn't add idea. Please try again.",
-                "ideaQueued": "Build queued",
-                "ideaQueueError": "Couldn't queue build. Please try again.",
+                "ideaCreated": "Идеята е добавена",
+                "ideaCreateError": "Идеята не можа да бъде добавена. Опитайте отново.",
+                "ideaQueued": "Изграждането е в опашка",
+                "ideaQueueError": "Изграждането не можа да бъде поставено в опашка. Опитайте отново.",
                 "ideaGone": "Тази идея вече не е налична.",
                 "ideaDismissError": "Идеята не можа да бъде отхвърлена."
             },
             "empty": {
-                "title": "No Ideas match these filters.",
-                "subtitle": "Toggle accepted / dismissed, or add one with the field above."
+                "title": "Няма Идеи, които отговарят на тези филтри.",
+                "subtitle": "Покажете приетите / отхвърлените или добавете нова чрез полето по-горе."
             },
-            "viewAll": "View all ({n}) →",
+            "viewAll": "Виж всички ({n}) →",
             "filterBar": {
                 "search": "Търсене",
                 "searchPlaceholder": "Заглавие или описание",
@@ -3273,7 +3382,7 @@
                 },
                 "meta": {
                     "source": "Източник",
-                    "slug": "Slug",
+                    "slug": "Слаг",
                     "fields": "Полета",
                     "categories": "Предложени категории"
                 },
@@ -3390,7 +3499,7 @@
         },
         "schedules": {
             "title": "Графици",
-            "subtitle": "Всичко, планирано за изпълнение във вашите работи, агенти, Missions и задачи",
+            "subtitle": "Всичко, планирано за изпълнение във вашите Works, агенти, мисии и задачи",
             "fetchFailed": "Неуспешно зареждане на графиците",
             "retry": "Повторен опит",
             "columns": {
@@ -3424,8 +3533,8 @@
             "sourceTypes": {
                 "recurringTask": "Повтаряща се задача",
                 "agentHeartbeat": "Пулс на агент",
-                "workSchedule": "График на работа",
-                "missionTick": "Такт на Mission",
+                "workSchedule": "График на Work",
+                "missionTick": "Такт на мисия",
                 "sourceValidation": "Валидиране на източник",
                 "dataSync": "Синхронизиране на данни",
                 "inboundTrigger": "Входящ тригер",
@@ -3441,7 +3550,7 @@
             },
             "empty": {
                 "title": "Все още няма нищо планирано",
-                "description": "Повтарящите се задачи, пулсовете на агенти, графиците на работа, тактовете на Mission, валидирането на източници и синхронизирането на данни ще се появят тук, след като ги настроите.",
+                "description": "Повтарящите се задачи, пулсовете на агенти, графиците на Works, тактовете на мисиите, валидирането на източници и синхронизирането на данни ще се появят тук, след като ги настроите.",
                 "noResults": "Няма графици, отговарящи на текущия филтър."
             },
             "pageSubtitle": "Всичко, което се изпълнява без вас",
@@ -5631,252 +5740,308 @@
                 }
             },
             "everPlatform": {
+                "licence": {
+                    "title": "Лиценз",
+                    "description": "Ever Works е безплатен под лиценза AGPL. Нищо в тази инсталация не зависи от лиценз или от връзка с Ever Platform, независимо от броя на членовете. Само собствениците и администраторите ѝ виждат този раздел.",
+                    "connection": "Ever Platform",
+                    "connected": "Свързано",
+                    "notConnected": "Не е свързано",
+                    "licence": "Лиценз",
+                    "noLicence": "Няма лиценз",
+                    "subscription": "Абонамент",
+                    "plan": "План",
+                    "members": "Членове",
+                    "membersOf": "{used, number} от {covered, number} членове",
+                    "membersOnly": "{used, plural, one {# член} other {# членове}}",
+                    "membersCounted": "Хората и активните агенти във вашето работно пространство",
+                    "addMembers": "Добавяне на членове",
+                    "seeLicences": "Преглед на лицензите",
+                    "open": "Отвори",
+                    "openAddress": "Отваряне на {address} в нов раздел",
+                    "copyAddress": "Копиране на адреса {address}",
+                    "addressCopied": "Адресът е копиран",
+                    "addressNotCopied": "Копирането не успя. Маркирайте адреса, за да го копирате.",
+                    "licenceHint": "Използвате го за бизнеса си? Един лиценз покрива {included, number} членове, а всеки допълнителен член струва ${price, number} на месец.",
+                    "connect": "Свързване с Ever Platform",
+                    "enableModule": "Свързването е изключено в тази инсталация. Нейният оператор задава <code>EVER_CONNECT_ENABLED=true</code> за API и го рестартира. След това на тази страница се показва формата за код за свързване.",
+                    "askAdmin": "Администратор на платформата на тази инсталация я свързва с Ever Platform от тази страница.",
+                    "everAi": "Ever AI",
+                    "everAiCredits": "Кредити на месец с вашия план: {credits, number}",
+                    "everAiCreditsUnknown": "Включено във вашия план (месечните кредити се показват, след като тази инсталация прочете своя план)",
+                    "everAiBalance": "Оставащи кредити: {balance, number}",
+                    "everAiAvailable": "Налично. За да го използвате, администратор на тази инсталация включва доставчика Ever AI сред AI доставчиците. Заявка, която Ever AI не може да обслужи, отива към вашите собствени AI ключове, когато е включен друг AI доставчик.",
+                    "everAiOwnKeys": "Вместо това се използват вашите собствени AI ключове.",
+                    "everAiLastOwnKeys": "Последна заявка, на която Ever AI не отговори: {at} UTC. Ever Platform не удържа нищо за нея. Вашите собствени AI ключове отговориха на нея, ако друг AI доставчик можеше; иначе тя се провали.",
+                    "everAiLastFailed": "Последна заявка, която Ever AI не успя да завърши: {at} UTC. Ever Platform таксува това, което е използвало извикването, затова тя не беше изпратена и към вашите собствени AI ключове.",
+                    "everAiLastFailedCredits": "Последна заявка, която Ever AI не успя да завърши: {at} UTC. Ever Platform удържа за нея кредити ({credits, number}), затова тя не беше изпратена и към вашите собствени AI ключове.",
+                    "everAiLastCreditsHeld": "Последна заявка, която Ever AI не успя да приеме: {at} UTC. Текущите извиквания на Ever AI на организацията държаха нужните ѝ кредити; тя беше изпратена отново няколко пъти, след което не беше изпратена към вашите собствени AI ключове. Нищо не беше удържано и не е нужно да добавяте кредити: опитайте отново.",
+                    "everAiLastFailedNothingDebited": "Последна заявка, която Ever AI не успя да завърши: {at} UTC. Нищо не беше удържано; част от отговора вече беше пристигнала, затова тя не беше изпратена към вашите собствени AI ключове.",
+                    "everAiFreeDailyLimitAt": "{scope, select, person {Днешните безплатни кредити за Ever AI, споделени от организациите на човека, създал тази организация в Ever Platform, са изчерпани} platform {Днешните безплатни кредити за Ever AI на Ever Platform са изчерпани} other {Днешните безплатни кредити за Ever AI на организацията са изчерпани}}; те се възстановяват в {time} UTC. Купуването на кредити в Ever Platform премахва този дневен лимит.",
+                    "everAiFreeCreditsOff": "{scope, select, person {Безплатните кредити на човека, създал тази организация в Ever Platform,} platform {Безплатните кредити} other {Безплатните кредити на организацията}} не плащат за Ever AI в Ever Platform. Купуването на кредити в Ever Platform позволява на Ever AI да отговаря.",
+                    "everAiUnavailable": {
+                        "switched_off": "Ever AI е изключен в тази инсталация.",
+                        "not_connected": "Тази инсталация не е свързана с Ever Platform.",
+                        "not_offered": "В момента Ever Platform не предлага Ever AI.",
+                        "not_consented": "Организацията, която свърза тази инсталация, не е включила за нея хостваните завършвания на чат в Ever Platform. Собственик или администратор на тази организация ги включва за нейното обвързване в app.ever.co; това съгласие обхваща всяка AI заявка, която тази инсталация изпраща, независимо коя организация или кой потребител тук я изпраща.",
+                        "no_payer_link": "Нито една Организация на тази инсталация не е обвързана с организацията, която я свърза в Ever Platform, така че няма обвързване, за което да се включат хостваните завършвания на чат. Обвържете тук Организация с тази организация (Настройки → Ever Platform → Обвързване на организацията, с код за обвързване от app.ever.co); след това собственик или администратор на тази организация включва хостваните завършвания на чат за обвързването.",
+                        "credits_exhausted": "Кредитите на организацията в Ever Platform засега са изчерпани.",
+                        "free_daily_limit": "Дневният лимит безплатни кредити за Ever AI е изчерпан; той започва отначало в полунощ UTC. Купуването на кредити в Ever Platform премахва този дневен лимит.",
+                        "cooling_down": "Ever Platform поиска от тази инсталация да изчака, преди да изпраща още AI заявки (твърде много заявки или последните бяха неуспешни). Ever AI ще бъде опитан отново след няколко минути.",
+                        "busy": "Ever Platform е претоварена и в момента не може да отговаря на AI заявки. Ever AI ще бъде опитан отново след няколко минути.",
+                        "credential_refused": "Ever Platform не прие идентификационните данни на тази инсталация дори с нов токен. Ever AI ще бъде опитан отново след 10 минути; ако това продължава, свържете отново инсталацията от Настройки → Ever Platform.",
+                        "refused": "Ever Platform отказа заявката.",
+                        "unreachable": "Не успяхме да се свържем с Ever Platform.",
+                        "credits_held": "Текущите извиквания на Ever AI на организацията държат кредитите, нужни за тази заявка. Тя ще бъде изпратена отново след няколко секунди; не е нужно да добавяте кредити.",
+                        "unbilled_daily_limit": "Днес цялостните (не поточни) отговори на Ever AI за организацията, които не успяха навреме и не бяха таксувани, достигнаха дневния лимит на Ever Platform. Ever AI ще се използва отново в полунощ UTC.",
+                        "misconfigured": "Ever AI не е наличен: хостваните завършвания на чат на Ever Platform в момента не са конфигурирани правилно. Ever AI ще бъде опитан отново след 15 минути."
+                    }
+                },
                 "installRequests": {
-                    "title": "Install requests",
-                    "description": "An organization owner can pick a plugin on apps.ever.co and ask for it to be installed into this installation. Nothing is installed until a platform admin approves the request here.",
-                    "docsLink": "How install requests work",
-                    "unavailable": "The install requests could not be read right now.",
-                    "integrationOff": "Install requests from apps.ever.co are not enabled for this installation. An organization owner enables them on Ever Platform.",
-                    "installerDisabled": "Dynamic plugin installs are turned off on this installation, so a request cannot be approved here. You can still decline it.",
-                    "installerDocs": "About plugin installs",
-                    "empty": "No install requests yet.",
-                    "integrity": "Integrity",
-                    "integrityNotDeclared": "Not declared",
-                    "copyIntegrity": "Copy the integrity",
-                    "integrityCopied": "Integrity copied",
-                    "edition": "Edition",
-                    "noEdition": "None",
-                    "received": "Received",
-                    "installedAs": "Installed as the plugin {plugin} {version}",
-                    "removalRequested": "apps.ever.co asked to remove this plugin. Nothing is removed unless a platform admin uninstalls it in Plugins.",
-                    "allowlistCheckbox": "Add {package} to the plugin allow-list",
-                    "allowlistNote": "Ever Platform never changes this list; only you do.",
-                    "approve": "Approve and install",
-                    "decline": "Decline",
-                    "working": "Working…",
-                    "toastApproved": "Install request answered",
-                    "toastDeclined": "Install request declined",
+                    "title": "Заявки за инсталиране",
+                    "description": "Собственик на организация може да избере плъгин в apps.ever.co и да поиска той да бъде инсталиран в тази инсталация. Нищо не се инсталира, докато администратор на платформата не одобри заявката тук.",
+                    "docsLink": "Как работят заявките за инсталиране",
+                    "unavailable": "В момента заявките за инсталиране не могат да бъдат прочетени.",
+                    "integrationOff": "Заявките за инсталиране от apps.ever.co не са включени за тази инсталация. Собственик на организация ги включва в Ever Platform.",
+                    "installerDisabled": "Динамичното инсталиране на плъгини е изключено в тази инсталация, затова заявка не може да бъде одобрена тук. Все пак можете да я отхвърлите.",
+                    "installerDocs": "За инсталирането на плъгини",
+                    "empty": "Все още няма заявки за инсталиране.",
+                    "integrity": "Цялост",
+                    "integrityNotDeclared": "Не е декларирана",
+                    "copyIntegrity": "Копиране на стойността за цялост",
+                    "integrityCopied": "Стойността за цялост е копирана",
+                    "edition": "Издание",
+                    "noEdition": "Няма",
+                    "received": "Получена",
+                    "installedAs": "Инсталиран като плъгина {plugin} {version}",
+                    "removalRequested": "apps.ever.co поиска този плъгин да бъде премахнат. Нищо не се премахва, освен ако администратор на платформата не го деинсталира в Плъгини.",
+                    "allowlistCheckbox": "Добавяне на {package} в списъка с разрешени плъгини",
+                    "allowlistNote": "Ever Platform никога не променя този списък; само вие го правите.",
+                    "approve": "Одобри и инсталирай",
+                    "decline": "Отхвърли",
+                    "working": "Обработва се…",
+                    "toastApproved": "Отговорът на заявката за инсталиране е изпратен",
+                    "toastDeclined": "Заявката за инсталиране е отхвърлена",
                     "states": {
-                        "requested": "Requested",
-                        "installing": "Installing",
-                        "installed": "Installed",
-                        "failed": "Failed",
-                        "declined": "Declined",
-                        "withdrawn": "Withdrawn",
-                        "removed": "Removed"
+                        "requested": "Заявена",
+                        "installing": "Инсталира се",
+                        "installed": "Инсталирана",
+                        "failed": "Неуспешна",
+                        "declined": "Отхвърлена",
+                        "withdrawn": "Оттеглена",
+                        "removed": "Премахната"
                     },
                     "details": {
-                        "checksumMismatch": "The package did not match the integrity apps.ever.co declared, so it was not installed.",
-                        "incompatibleVersion": "The package is not a plugin this installation can run.",
-                        "installerDisabled": "Dynamic plugin installs are turned off on this installation.",
-                        "permissionDenied": "Not installed: declined here, or refused by the plugin allow-list.",
-                        "unknown": "The install did not complete. The API logs say why."
+                        "checksumMismatch": "Пакетът не съответстваше на целостта, декларирана от apps.ever.co, затова не беше инсталиран.",
+                        "incompatibleVersion": "Пакетът не е плъгин, който тази инсталация може да изпълнява.",
+                        "installerDisabled": "Динамичното инсталиране на плъгини е изключено в тази инсталация.",
+                        "permissionDenied": "Не е инсталиран: отхвърлен тук или отказан от списъка с разрешени плъгини.",
+                        "unknown": "Инсталирането не завърши. Причината е в дневниците на API."
                     },
                     "notInstallable": {
-                        "sourceNotSupported": "This installation installs plugins from npm only, so this request cannot be installed here.",
-                        "pluginUnknown": "No plugin of this installation is published as this package, so this request cannot be installed here."
+                        "sourceNotSupported": "Тази инсталация инсталира плъгини само от npm, затова тази заявка не може да бъде инсталирана тук.",
+                        "pluginUnknown": "Нито един плъгин на тази инсталация не е публикуван като този пакет, затова тази заявка не може да бъде инсталирана тук."
                     },
                     "errors": {
-                        "packageNotAllowlisted": "This package is not on the plugin allow-list. Tick the box to add it, or decline the request.",
-                        "packageAllowlistDisabled": "This package is turned off on the plugin allow-list. Turn it on there first, or decline the request.",
-                        "installerDisabled": "Dynamic plugin installs are turned off on this installation.",
-                        "notInstallable": "This request cannot be installed on this installation.",
-                        "notOpen": "This request was already answered or withdrawn. Reload the page.",
-                        "integrationNotEnabled": "Install requests from apps.ever.co are no longer enabled for this installation.",
-                        "forbidden": "Only a platform admin, signed in, can answer install requests.",
-                        "rateLimited": "Too many answers at once. Try again in a minute.",
-                        "unavailable": "This request is not available.",
-                        "failed": "The answer could not be sent. Try again."
+                        "packageNotAllowlisted": "Този пакет не е в списъка с разрешени плъгини. Отметнете полето, за да го добавите, или отхвърлете заявката.",
+                        "packageAllowlistDisabled": "Този пакет е изключен в списъка с разрешени плъгини. Първо го включете там или отхвърлете заявката.",
+                        "installerDisabled": "Динамичното инсталиране на плъгини е изключено в тази инсталация.",
+                        "notInstallable": "Тази заявка не може да бъде инсталирана в тази инсталация.",
+                        "notOpen": "На тази заявка вече е отговорено или тя е оттеглена. Презаредете страницата.",
+                        "integrationNotEnabled": "Заявките за инсталиране от apps.ever.co вече не са включени за тази инсталация.",
+                        "forbidden": "Само влязъл администратор на платформата може да отговаря на заявки за инсталиране.",
+                        "rateLimited": "Твърде много отговори наведнъж. Опитайте отново след минута.",
+                        "unavailable": "Тази заявка не е налична.",
+                        "failed": "Отговорът не можа да бъде изпратен. Опитайте отново."
                     }
                 },
                 "title": "Ever Platform",
                 "statistics": {
-                    "title": "Anonymous usage statistics",
-                    "description": "Once a day this installation can send Ever Platform one small, signed report with counts (for example how many Works, agents and deployments it has), which features are switched on, its version and how it was installed. It never contains anything that identifies a person or an organization.",
-                    "unavailable": "The anonymous usage statistics status could not be read right now.",
-                    "memberOn": "Anonymous usage statistics are on for this installation.",
-                    "memberOff": "Anonymous usage statistics are off for this installation.",
-                    "managedByOperator": "They are managed by the instance operator.",
-                    "managedByCloud": "They are managed by Ever Cloud.",
-                    "notScheduled": "Not scheduled",
-                    "docsLink": "What is sent, and how to verify it",
-                    "keyUnencrypted": "The statistics key of this installation is stored unencrypted. Set PLUGIN_SECRET_ENCRYPTION_KEY in the API's environment: the key is encrypted at the next restart.",
+                    "title": "Анонимна статистика за използването",
+                    "description": "Веднъж дневно тази инсталация може да изпраща до Ever Platform един малък подписан отчет с броячи (например колко Works, агенти и внедрявания има), кои функции са включени, нейната версия и как е инсталирана. Той никога не съдържа нищо, което идентифицира човек или организация.",
+                    "unavailable": "В момента състоянието на анонимната статистика за използването не може да бъде прочетено.",
+                    "memberOn": "Анонимната статистика за използването е включена за тази инсталация.",
+                    "memberOff": "Анонимната статистика за използването е изключена за тази инсталация.",
+                    "managedByOperator": "Тя се управлява от оператора на инстанцията.",
+                    "managedByCloud": "Тя се управлява от Ever Cloud.",
+                    "notScheduled": "Не е насрочено",
+                    "docsLink": "Какво се изпраща и как да го проверите",
+                    "keyUnencrypted": "Ключът за статистика на тази инсталация се съхранява некриптиран. Задайте PLUGIN_SECRET_ENCRYPTION_KEY в средата на API: ключът се криптира при следващото рестартиране.",
                     "toggle": {
-                        "label": "Send anonymous usage statistics",
-                        "helper": "Off: this installation makes no statistics request at all.",
-                        "turnedOn": "Anonymous usage statistics turned on",
-                        "turnedOff": "Anonymous usage statistics turned off"
+                        "label": "Изпращане на анонимна статистика за използването",
+                        "helper": "Изключено: тази инсталация не прави никакви заявки за статистика.",
+                        "turnedOn": "Анонимната статистика за използването е включена",
+                        "turnedOff": "Анонимната статистика за използването е изключена"
                     },
                     "facts": {
-                        "state": "State",
-                        "nextSend": "Next report",
-                        "installSource": "Install source",
-                        "country": "Country",
-                        "endpoint": "Sent to",
-                        "instanceId": "Instance identifier"
+                        "state": "Състояние",
+                        "nextSend": "Следващ отчет",
+                        "installSource": "Източник на инсталацията",
+                        "country": "Държава",
+                        "endpoint": "Изпраща се до",
+                        "instanceId": "Идентификатор на инстанцията"
                     },
                     "reasons": {
-                        "on": "On",
-                        "env": "Off (switched off by the configuration)",
-                        "ui": "Off (switched off here)",
-                        "cloud-managed": "On — managed by Ever Cloud",
-                        "key_unreadable": "On, but the statistics key cannot be read (the encryption key it was stored with is missing or changed): nothing can be sent. Restore PLUGIN_SECRET_ENCRYPTION_KEY, or reset the instance identity.",
-                        "sink_unavailable": "On, but the sender plugin is not available: nothing can be sent"
+                        "on": "Включено",
+                        "env": "Изключено (изключено от конфигурацията)",
+                        "ui": "Изключено (изключено тук)",
+                        "cloud-managed": "Включено: управлява се от Ever Cloud",
+                        "key_unreadable": "Включено, но ключът за статистика не може да бъде прочетен (ключът за криптиране, с който е съхранен, липсва или е променен): нищо не може да бъде изпратено. Възстановете PLUGIN_SECRET_ENCRYPTION_KEY или нулирайте самоличността на инстанцията.",
+                        "sink_unavailable": "Включено, но плъгинът за изпращане не е наличен: нищо не може да бъде изпратено"
                     },
                     "sendNow": {
-                        "button": "Send now",
-                        "sent": "Report sent",
-                        "notSent": "The report was not delivered ({status}). See the last payload below.",
-                        "disabledOff": "Send now is unavailable while anonymous usage statistics are off."
+                        "button": "Изпрати сега",
+                        "sent": "Отчетът е изпратен",
+                        "notSent": "Отчетът не беше доставен ({status}). Вижте последните изпратени данни по-долу.",
+                        "disabledOff": "„Изпрати сега“ не е налично, докато анонимната статистика за използването е изключена."
                     },
                     "preview": {
-                        "button": "Show what would be sent",
-                        "title": "What is sent",
-                        "hint": "Built now from the current numbers. Nothing is sent by showing it."
+                        "button": "Покажи какво ще бъде изпратено",
+                        "title": "Какво се изпраща",
+                        "hint": "Съставено сега от текущите стойности. Показването не изпраща нищо."
                     },
                     "last": {
-                        "title": "Last payload",
-                        "none": "Nothing has been sent yet.",
-                        "summary": "{when} · {status} · HTTP {http} · {bytes} bytes",
-                        "error": "Reason: {code}.",
-                        "refusedFields": "Fields the receiver refused",
+                        "title": "Последни изпратени данни",
+                        "none": "Все още нищо не е изпратено.",
+                        "summary": "{when} · {status} · HTTP {http} · {bytes} байта",
+                        "error": "Причина: {code}.",
+                        "refusedFields": "Полета, отказани от получателя",
                         "status": {
-                            "sent": "sent",
-                            "rejected": "refused by the receiver",
-                            "failed": "not delivered"
+                            "sent": "изпратен",
+                            "rejected": "отказан от получателя",
+                            "failed": "недоставен"
                         }
                     },
                     "reset": {
-                        "button": "Reset instance identity",
-                        "confirmTitle": "Reset the instance identity?",
-                        "confirmBody": "This installation gets a new random identifier and a new statistics key, so future reports cannot be linked to past ones. Nothing else changes.",
-                        "cancel": "Cancel",
-                        "confirm": "Reset identity",
-                        "done": "Instance identity reset"
+                        "button": "Нулиране на самоличността на инстанцията",
+                        "confirmTitle": "Да се нулира ли самоличността на инстанцията?",
+                        "confirmBody": "Тази инсталация получава нов случаен идентификатор и нов ключ за статистика, така че бъдещите отчети не могат да бъдат свързани с предишните. Нищо друго не се променя.",
+                        "cancel": "Отказ",
+                        "confirm": "Нулирай самоличността",
+                        "done": "Самоличността на инстанцията е нулирана"
                     },
                     "neverIncluded": {
-                        "title": "Never included",
+                        "title": "Никога не се включва",
                         "items": {
-                            "names": "Names of people or companies",
-                            "emails": "E-mail addresses",
-                            "addresses": "Postal addresses, IP addresses or host names",
-                            "identifiers": "Account, tenant, organization or Work identifiers",
-                            "content": "Contents of Works, documents, prompts or messages",
-                            "amounts": "Individual records or amounts",
-                            "text": "Any free text or URL",
-                            "location": "Precise location (only the country you declare, if any)"
+                            "names": "Имена на хора или фирми",
+                            "emails": "Имейл адреси",
+                            "addresses": "Пощенски адреси, IP адреси или имена на хостове",
+                            "identifiers": "Идентификатори на акаунти, наематели, организации или Works",
+                            "content": "Съдържание на Works, документи, подсказки или съобщения",
+                            "amounts": "Отделни записи или суми",
+                            "text": "Какъвто и да е свободен текст или URL",
+                            "location": "Точно местоположение (само държавата, която посочите, ако има такава)"
                         }
                     },
                     "errors": {
-                        "stats_disabled": "Anonymous usage statistics are switched off.",
-                        "rate_limited": "Send now can be used once every 10 minutes.",
-                        "send_in_progress": "A report is being sent right now. Try again in a moment.",
-                        "forbidden": "Only the platform administrator can do this.",
-                        "unavailable": "Anonymous usage statistics are switched off for this installation.",
-                        "failed": "Something went wrong. Please try again."
+                        "stats_disabled": "Анонимната статистика за използването е изключена.",
+                        "rate_limited": "„Изпрати сега“ може да се използва веднъж на 10 минути.",
+                        "send_in_progress": "В момента се изпраща отчет. Опитайте отново след малко.",
+                        "forbidden": "Само администраторът на платформата може да направи това.",
+                        "unavailable": "Анонимната статистика за използването е изключена за тази инсталация.",
+                        "failed": "Нещо се обърка. Моля, опитайте отново."
                     }
                 },
                 "connection": {
-                    "title": "Connection",
-                    "description": "Connect this installation to Ever Platform (app.ever.co). An organization there can then turn on integrations for it. Nothing is sent until you connect.",
-                    "docsLink": "How the connection works",
-                    "unavailable": "The connection could not be read. Try again in a moment.",
-                    "stateLabel": "State",
+                    "title": "Свързване",
+                    "description": "Свържете тази инсталация с Ever Platform (app.ever.co). След това организация там може да включва интеграции за нея. Нищо не се изпраща, докато не се свържете.",
+                    "docsLink": "Как работи свързването",
+                    "unavailable": "Връзката не можа да бъде прочетена. Опитайте отново след малко.",
+                    "stateLabel": "Състояние",
                     "states": {
-                        "disconnected": "Not connected",
-                        "pendingApproval": "Waiting for approval",
-                        "active": "Connected",
-                        "revoked": "Revoked by Ever Platform"
+                        "disconnected": "Не е свързано",
+                        "pendingApproval": "Чака одобрение",
+                        "active": "Свързано",
+                        "revoked": "Отменено от Ever Platform"
                     },
-                    "instanceIdLabel": "Installation ID",
-                    "connectedAtLabel": "Connected",
-                    "heartbeatLabel": "Last heartbeat",
-                    "heartbeatNever": "Not sent yet",
-                    "pendingApprovalHint": "An owner of the organization on Ever Platform must approve this installation in app.ever.co before integrations can be turned on.",
-                    "revokedHint": "Ever Platform ended this connection. Connect again with a new connect code to use it.",
-                    "lastError": "The last attempt failed ({code}).",
-                    "codeLabel": "Connect code",
-                    "codeHelp": "Create a connect code for Ever Works in your organization on",
-                    "connect": "Connect",
-                    "connecting": "Connecting…",
-                    "connected": "This installation is connected to Ever Platform.",
-                    "whatIsSent": "Connecting sends the code, the product name and version, how this installation is hosted, and the public half of a new key made for the connection. No name, e-mail address or content is sent.",
-                    "disconnect": "Disconnect",
-                    "disconnectConfirm": "Disconnecting ends every integration here, removes the stored Ever ID sign-in client and the links of your organizations, and discards the connection key. You can connect again with a new code.",
-                    "disconnectYes": "Disconnect",
-                    "disconnecting": "Disconnecting…",
-                    "disconnected": "This installation is disconnected from Ever Platform.",
-                    "cancel": "Cancel",
+                    "instanceIdLabel": "ID на инсталацията",
+                    "connectedAtLabel": "Свързано",
+                    "heartbeatLabel": "Последен сигнал за активност",
+                    "heartbeatNever": "Все още не е изпратен",
+                    "pendingApprovalHint": "Собственик на организацията в Ever Platform трябва да одобри тази инсталация в app.ever.co, преди да могат да се включват интеграции.",
+                    "revokedHint": "Ever Platform прекрати тази връзка. Свържете се отново с нов код за свързване, за да я използвате.",
+                    "lastError": "Последният опит беше неуспешен ({code}).",
+                    "codeLabel": "Код за свързване",
+                    "codeHelp": "Създайте код за свързване за Ever Works във вашата организация в",
+                    "connect": "Свържи",
+                    "connecting": "Свързване…",
+                    "connected": "Тази инсталация е свързана с Ever Platform.",
+                    "whatIsSent": "При свързване се изпращат кодът, името и версията на продукта, начинът, по който е хоствана тази инсталация, и публичната част на нов ключ, създаден за връзката. Не се изпращат имена, имейл адреси или съдържание.",
+                    "disconnect": "Прекъсни връзката",
+                    "disconnectConfirm": "Прекъсването на връзката спира всяка интеграция тук, премахва съхранения клиент за вход с Ever ID и обвързванията на вашите организации и унищожава ключа на връзката. Можете да се свържете отново с нов код.",
+                    "disconnectYes": "Прекъсни връзката",
+                    "disconnecting": "Прекъсване…",
+                    "disconnected": "Връзката на тази инсталация с Ever Platform е прекъсната.",
+                    "cancel": "Отказ",
                     "errors": {
-                        "codeInvalid": "That code was not accepted. Check it, or create a new one in app.ever.co.",
-                        "codeExpired": "That code has expired. Create a new one in app.ever.co.",
-                        "alreadyConnected": "This installation is already connected.",
-                        "notConnected": "This installation is not connected to Ever Platform. A platform admin must connect it first.",
-                        "alreadyLinked": "This organization, or that organization on Ever Platform, is already linked.",
-                        "tenantAlreadyLinked": "Another organization of this account is already linked. Only one can be linked.",
-                        "notLinked": "This organization is not linked.",
-                        "productMismatch": "That code was created for another product. Create one for Ever Works in app.ever.co.",
-                        "platformUnreachable": "Ever Platform could not be reached. Nothing was changed. Try again.",
-                        "sessionRequired": "Sign in to the app to do this. An API key cannot change the connection.",
-                        "forbidden": "You are not allowed to do this.",
-                        "rateLimited": "Too many attempts. Try again later.",
-                        "unavailable": "This is not available on this installation.",
-                        "failed": "That did not work. Try again in a moment."
+                        "codeInvalid": "Този код не беше приет. Проверете го или създайте нов в app.ever.co.",
+                        "codeExpired": "Този код е изтекъл. Създайте нов в app.ever.co.",
+                        "alreadyConnected": "Тази инсталация вече е свързана.",
+                        "notConnected": "Тази инсталация не е свързана с Ever Platform. Първо администратор на платформата трябва да я свърже.",
+                        "alreadyLinked": "Тази организация или онази организация в Ever Platform вече е обвързана.",
+                        "tenantAlreadyLinked": "Друга организация от този акаунт вече е обвързана. Може да бъде обвързана само една.",
+                        "notLinked": "Тази организация не е обвързана.",
+                        "productMismatch": "Този код е създаден за друг продукт. Създайте код за Ever Works в app.ever.co.",
+                        "platformUnreachable": "Не успяхме да се свържем с Ever Platform. Нищо не е променено. Опитайте отново.",
+                        "sessionRequired": "Влезте в приложението, за да направите това. API ключ не може да променя връзката.",
+                        "forbidden": "Нямате разрешение да направите това.",
+                        "rateLimited": "Твърде много опити. Опитайте отново по-късно.",
+                        "unavailable": "Това не е налично в тази инсталация.",
+                        "failed": "Не се получи. Опитайте отново след малко."
                     },
                     "entitlement": {
-                        "title": "Entitlement",
-                        "description": "What Ever Platform says this account has: the plan and the Ever Platform features that are on. It is read from a signed document and checked before it is kept. Ever Works itself does not depend on it.",
-                        "none": "No document has been read yet.",
-                        "status": "Status",
-                        "statusValid": "Valid",
-                        "statusGrace": "Expired, still in the grace period",
-                        "statusPaused": "Not valid: Ever Platform features are paused",
-                        "plan": "Plan",
-                        "features": "Features",
-                        "expiresAt": "Valid until",
-                        "fetchedAt": "Last read",
-                        "lastError": "Last read failed"
+                        "title": "Права",
+                        "description": "Какво според Ever Platform има този акаунт: планът и включените функции на Ever Platform. Чете се от подписан документ и се проверява, преди да бъде запазено. Самият Ever Works не зависи от него.",
+                        "none": "Все още не е прочетен документ.",
+                        "status": "Статус",
+                        "statusValid": "Валиден",
+                        "statusGrace": "Изтекъл, все още в гратисния период",
+                        "statusPaused": "Невалиден: функциите на Ever Platform са спрени",
+                        "plan": "План",
+                        "features": "Функции",
+                        "expiresAt": "Валиден до",
+                        "fetchedAt": "Последно прочитане",
+                        "lastError": "Последното прочитане е неуспешно"
                     },
                     "appSync": {
-                        "title": "Apps on Ever Platform",
-                        "description": "For an organization that enabled it in app.ever.co, the names, kinds and status of its Works and where they are deployed are listed on its Apps page there. Work content, repositories, agents, budgets and secrets are never sent.",
-                        "linksEnabled": "Organizations with it enabled",
-                        "pending": "Works waiting to be sent",
-                        "failed": "Works that were refused",
-                        "reconciledAt": "Full list last sent",
-                        "never": "Not yet"
+                        "title": "Приложения в Ever Platform",
+                        "description": "За организация, която го е включила в app.ever.co, имената, видовете и статусът на нейните Works и къде са внедрени се показват на страницата ѝ „Приложения“ там. Съдържанието на Works, хранилищата, агентите, бюджетите и тайните никога не се изпращат.",
+                        "linksEnabled": "Организации, които са го включили",
+                        "pending": "Works, чакащи изпращане",
+                        "failed": "Отказани Works",
+                        "reconciledAt": "Пълният списък е изпратен последно",
+                        "never": "Все още не"
                     }
                 },
                 "organizationLink": {
-                    "title": "Organization link",
-                    "description": "Link an organization here to your organization on Ever Platform, so that both are known as the same organization. You need a link code from app.ever.co.",
-                    "docsLink": "How linking works",
-                    "stateUnknown": "Unknown",
-                    "stateLinked": "Linked",
-                    "stateNotLinked": "Not linked",
-                    "unavailable": "The link could not be read. Try again in a moment.",
-                    "everOrganization": "Organization on Ever Platform",
-                    "linkedAt": "Linked",
-                    "createdVia": "How it was linked",
-                    "viaProvisioning": "Created from Ever Platform",
-                    "viaLinkCode": "With a link code",
-                    "appSync": "Apps on Ever Platform",
-                    "appSyncOn": "On: its Works are listed on the Apps page of app.ever.co",
-                    "appSyncOff": "Off",
-                    "unlink": "Remove link",
-                    "unlinkConfirm": "Removing the link tells Ever Platform that this organization is no longer the same as the one there. Integrations turned on for it stop, and its apps are no longer listed on Ever Platform. Nothing in Ever Works is deleted.",
-                    "unlinkYes": "Remove link",
-                    "unlinking": "Removing…",
-                    "unlinked": "The link was removed.",
-                    "cancel": "Cancel",
-                    "notConnected": "This installation is not connected to Ever Platform yet. A platform admin must connect it before an organization can be linked.",
-                    "adminOnly": "Only an administrator of this organization can link it or remove its link: the owner of the account, or a member with the admin or owner role in this organization.",
-                    "codeLabel": "Link code",
-                    "codeHelp": "Paste a link code created for Ever Works in your organization on",
-                    "link": "Link",
-                    "linking": "Linking…",
-                    "linked": "The organization is linked.",
-                    "whatIsSent": "Linking sends the code, this account's ID and the organization's short name (its slug). No other name, e-mail address or content is sent."
+                    "title": "Обвързване на организацията",
+                    "description": "Обвържете организация тук с вашата организация в Ever Platform, така че двете да се разпознават като една и съща организация. Нужен ви е код за обвързване от app.ever.co.",
+                    "docsLink": "Как работи обвързването",
+                    "stateUnknown": "Неизвестно",
+                    "stateLinked": "Обвързана",
+                    "stateNotLinked": "Не е обвързана",
+                    "unavailable": "Обвързването не можа да бъде прочетено. Опитайте отново след малко.",
+                    "everOrganization": "Организация в Ever Platform",
+                    "linkedAt": "Обвързана",
+                    "createdVia": "Как е обвързана",
+                    "viaProvisioning": "Създадена от Ever Platform",
+                    "viaLinkCode": "С код за обвързване",
+                    "appSync": "Приложения в Ever Platform",
+                    "appSyncOn": "Включено: нейните Works се показват на страницата „Приложения“ в app.ever.co",
+                    "appSyncOff": "Изключено",
+                    "unlink": "Премахни обвързването",
+                    "unlinkConfirm": "Премахването на обвързването съобщава на Ever Platform, че тази организация вече не е същата като онази там. Интеграциите, включени за нея, спират, а нейните приложения вече не се показват в Ever Platform. Нищо в Ever Works не се изтрива.",
+                    "unlinkYes": "Премахни обвързването",
+                    "unlinking": "Премахване…",
+                    "unlinked": "Обвързването е премахнато.",
+                    "cancel": "Отказ",
+                    "notConnected": "Тази инсталация все още не е свързана с Ever Platform. Администратор на платформата трябва да я свърже, преди да може да се обвърже организация.",
+                    "adminOnly": "Само администратор на тази организация може да я обвърже или да премахне обвързването ѝ: собственикът на акаунта или член с роля администратор или собственик в тази организация.",
+                    "codeLabel": "Код за обвързване",
+                    "codeHelp": "Поставете код за обвързване, създаден за Ever Works във вашата организация в",
+                    "link": "Обвържи",
+                    "linking": "Обвързване…",
+                    "linked": "Организацията е обвързана.",
+                    "whatIsSent": "При обвързване се изпращат кодът, ID на този акаунт и краткото име на организацията (нейният slug). Не се изпращат други имена, имейл адреси или съдържание."
                 }
             },
             "preferences": {
@@ -11082,11 +11247,12 @@
             "inboxUnread": "{count} unread messages",
             "navigation": {
                 "dashboard": "Табло",
-                "inbox": "Inbox",
+                "inbox": "Входящи",
                 "activity": "Активност",
-                "missions": "Missions",
-                "goals": "Goals",
-                "ideas": "Ideas",
+                "runs": "Изпълнения",
+                "missions": "Мисии",
+                "goals": "Цели",
+                "ideas": "Идеи",
                 "works": "Работи",
                 "tasks": "Задачи",
                 "agents": "Агенти",
@@ -11094,9 +11260,11 @@
                 "plugins": "Добавки",
                 "skills": "Умения",
                 "templates": "Шаблони",
+                "catalog": "Каталог",
                 "settings": "Настройки",
                 "teams": "Екипи",
-                "meetings": "Meetings"
+                "schedules": "Графици",
+                "meetings": "Срещи"
             },
             "tooltips": {
                 "expandSidebar": "Разшири страничното меню",
@@ -12442,10 +12610,10 @@
                 "notInstalled": "Not installed"
             },
             "relative": {
-                "second": "{value}s ago",
-                "minute": "{value}m ago",
-                "hour": "{value}h ago",
-                "day": "{value}d ago"
+                "second": "преди {value} сек",
+                "minute": "преди {value} мин",
+                "hour": "преди {value} ч",
+                "day": "преди {value} д"
             }
         },
         "computer": {
@@ -12561,8 +12729,8 @@
                 "capabilitiesTerminal": "Терминал"
             },
             "overLimit": {
-                "title": "На компютъра {node} вече има отворени прегледи на живо: {count}",
-                "titleOrganization": "В това работно пространство вече има отворени прегледи на живо: {count}",
+                "title": "На компютъра {node} вече има {count, plural, one {# отворен преглед на живо} other {# отворени прегледа на живо}}",
+                "titleOrganization": "В това работно пространство вече има {count, plural, one {# отворен преглед на живо} other {# отворени прегледа на живо}}",
                 "body": "Затворете един, за да отворите друг.",
                 "rowWatching": "Гледане от {time}",
                 "pickAnother": "Избери друг компютър"
