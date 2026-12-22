@@ -8,6 +8,7 @@ import { TASK_BOARD_TERMINAL_WINDOW_ALL, type TaskBoardSort } from '@ever-works/
 import { Link, useRouter } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
 import { cn } from '@/lib/utils/cn';
+import { isolateLeftToRight } from '@/lib/utils/bidi';
 import type {
     Task,
     TaskBoardQuery,
@@ -328,7 +329,7 @@ export function TasksList({
                         ? boardGrandTotal
                         : view === 'board' || !enableStatusFilter
                           ? tasks.length
-                          : `${filtered.length} / ${tasks.length}`}
+                          : isolateLeftToRight(`${filtered.length} / ${tasks.length}`)}
                 </span>
             </div>
 

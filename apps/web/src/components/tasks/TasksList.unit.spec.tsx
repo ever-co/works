@@ -359,3 +359,13 @@ describe('TasksList — board order on a scoped Mission / Work / Idea list', () 
         expect(screen.queryByTestId('task-board-done-window')).toBeNull();
     });
 });
+
+describe('TasksList — filtered count', () => {
+    it('keeps the shown and total counts in reading order on a right-to-left page', () => {
+        render(wrap(<TasksList tasks={[task(), task(), task()]} />));
+        const count = screen.getByText(
+            (_, element) => element?.textContent === '\u20663 / 3\u2069',
+        );
+        expect(count.tagName).toBe('SPAN');
+    });
+});
