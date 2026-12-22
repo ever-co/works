@@ -124,6 +124,7 @@ describe('plural messages', () => {
         ['ru', 21, '21 файл'],
         ['uk', 21, '21 файл'],
         ['ru', 1, '1 файл'],
+        ['he', 1, 'קובץ 1'],
     ])('counts the files of a task in %s: %i reads %s', (locale, count, expected) => {
         const t = createTranslator({
             locale,
