@@ -26,9 +26,6 @@ export interface AreaStrings {
     requirePluralForms?: boolean;
 }
 
-/** They select every plural form the supported languages use for whole numbers below one million. */
-const PLURAL_SAMPLES = [0, 1, 2, 3, 5, 11, 21, 100];
-
 function at(root: Tree, path: string): string | Tree | undefined {
     let node: string | Tree | undefined = root;
     for (const key of path.split('.')) {
@@ -93,6 +90,9 @@ function optionNames(message: string, from: number): string[] {
     }
     return names;
 }
+
+/** They select every plural form the supported languages use for whole numbers below one million. */
+const PLURAL_SAMPLES = [0, 1, 2, 3, 5, 11, 21, 100];
 
 /** The plural forms `locale` uses that a plural of the message leaves out. */
 function missingPluralForms(message: string, locale: string): string[] {
