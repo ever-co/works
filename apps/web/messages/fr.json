@@ -4179,20 +4179,20 @@
                         "description": "Instructions de l'agent de Travail en attente, en cours et terminées."
                     },
                     "autoGenerateIdeas": {
-                        "title": "Auto-generate Ideas",
-                        "description": "How often the platform suggests new Ideas across your account, and how many it suggests per cycle. Applies to both standalone Ideas and Ideas spawned by your Missions."
+                        "title": "Générer des Idées automatiquement",
+                        "description": "La fréquence à laquelle la plateforme suggère de nouvelles Idées dans tout votre compte, et combien elle en suggère par cycle. S’applique aussi bien aux Idées autonomes qu’aux Idées générées par vos Missions."
                     },
                     "autoBuildWorks": {
-                        "title": "Auto-build Works",
-                        "description": "How aggressively the platform builds Works from your Ideas without asking. Daily throttle caps how many Works the auto-builder may create in a 24h window; the Mission cap limits how many outstanding Ideas each Mission may queue at once."
+                        "title": "Construire des Works automatiquement",
+                        "description": "Avec quelle intensité la plateforme construit des Works à partir de vos Idées sans vous demander. La limitation quotidienne plafonne le nombre de Works que la construction automatique peut créer sur 24 h ; le plafond par Mission limite le nombre d’Idées en attente que chaque Mission peut mettre en file d’attente à la fois."
                     },
                     "autoRetry": {
-                        "title": "Auto-retry policy",
-                        "description": "When an Idea build fails on a transient error (network blip, rate limit, upstream 5xx), the platform will retry automatically up to the cap with exponential backoff. Permanent failures (invalid input, unknown) never retry."
+                        "title": "Politique de nouvelles tentatives automatiques",
+                        "description": "Lorsque la construction d’une Idée échoue sur une erreur passagère (brève coupure réseau, limite de débit, 5xx en amont), la plateforme réessaie automatiquement jusqu’au plafond, avec un délai d’attente exponentiel. Les échecs permanents (entrée invalide, inconnu) ne sont jamais retentés."
                     },
                     "accountBudgets": {
-                        "title": "Account-wide budgets",
-                        "description": "Optional ceiling on total spend across every Work, Idea, and Mission in your account each calendar month. When enabled and reached, the platform pauses Idea generation + auto-build until the next cycle (or overage if allowed)."
+                        "title": "Budgets à l’échelle du compte",
+                        "description": "Plafond facultatif des dépenses totales de tous les Works, Idées et Missions de votre compte, par mois civil. Lorsqu’il est activé et atteint, la plateforme suspend la génération d’Idées et la construction automatique jusqu’au cycle suivant (ou passe en dépassement, si c’est autorisé)."
                     }
                 },
                 "fields": {
@@ -4207,23 +4207,23 @@
                     "confirmBeforeCreate": "Confirmer avant de créer des Travaux",
                     "confirmBeforeDelete": "Confirmer avant de supprimer des éléments",
                     "dryRunThisGoal": "Essai à blanc pour cette demande de build",
-                    "autoGenerateCadenceMinutes": "Run every N minutes",
-                    "autoGenerateBatchSize": "Ideas per cycle",
-                    "autoBuildThrottlePerDay": "Daily auto-build cap",
-                    "missionDefaultOutstandingCap": "Default outstanding-Ideas cap per Mission (-1 = unlimited)",
-                    "maxAutoRetries": "Max retries (0–5)",
-                    "backoffSeconds": "Initial backoff (seconds, 10–3600)",
-                    "exponentialBackoffFactor": "Backoff factor (1.0–4.0)",
-                    "accountWideCapEnabled": "Set a monthly cap",
-                    "accountWideMonthlyCap": "Monthly spend cap (USD)",
-                    "accountWideAllowOverage": "Allow overage past the cap (with warning)"
+                    "autoGenerateCadenceMinutes": "Exécuter toutes les N minutes",
+                    "autoGenerateBatchSize": "Idées par cycle",
+                    "autoBuildThrottlePerDay": "Plafond quotidien de construction automatique",
+                    "missionDefaultOutstandingCap": "Plafond par défaut d’Idées en attente par Mission (-1 = illimité)",
+                    "maxAutoRetries": "Nombre max. de nouvelles tentatives (0–5)",
+                    "backoffSeconds": "Délai d’attente initial (secondes, 10–3600)",
+                    "exponentialBackoffFactor": "Facteur du délai d’attente (1.0–4.0)",
+                    "accountWideCapEnabled": "Définir un plafond mensuel",
+                    "accountWideMonthlyCap": "Plafond de dépenses mensuel (USD)",
+                    "accountWideAllowOverage": "Autoriser le dépassement du plafond (avec avertissement)"
                 },
                 "actions": {
                     "saveSettings": "Enregistrer les paramètres",
-                    "saveSection": "Save",
-                    "useDefault": "Use default",
+                    "saveSection": "Enregistrer",
+                    "useDefault": "Utiliser la valeur par défaut",
                     "queueGoal": "Mettre la demande de build en file d'attente",
-                    "preparePlan": "Prepare plan",
+                    "preparePlan": "Préparer le plan",
                     "stop": "Arrêter"
                 },
                 "queue": {
