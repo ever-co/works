@@ -1312,16 +1312,16 @@
                 "noTitle": "(कोई शीर्षक नहीं)",
                 "noCadence": "कोई हार्टबीट नहीं",
                 "cadencePrefix": "हार्टबीट:",
-                "runsOnSchedule": "Runs on schedule",
-                "runsOnScheduleNext": "Runs on schedule · next {time}",
-                "runsWhenAssigned": "Runs when assigned",
-                "lastRun": "Last run {time} · {status}",
-                "lastRunCompleted": "completed",
-                "lastRunFailed": "failed",
-                "lastRunCancelled": "cancelled",
-                "lastRunDispatchFailed": "could not start",
-                "lastRunRecoveredStuck": "recovered after getting stuck",
-                "lastRunUnknown": "unknown"
+                "runsOnSchedule": "शेड्यूल पर चलता है",
+                "runsOnScheduleNext": "शेड्यूल पर चलता है · अगला {time}",
+                "runsWhenAssigned": "असाइन किए जाने पर चलता है",
+                "lastRun": "पिछला रन {time} · {status}",
+                "lastRunCompleted": "पूरा हुआ",
+                "lastRunFailed": "विफल",
+                "lastRunCancelled": "रद्द किया गया",
+                "lastRunDispatchFailed": "शुरू नहीं हो सका",
+                "lastRunRecoveredStuck": "अटकने के बाद बहाल किया गया",
+                "lastRunUnknown": "अज्ञात"
             },
             "tabs": {
                 "dashboard": "डैशबोर्ड",
@@ -1336,6 +1336,103 @@
                 "capabilities": "क्षमताएँ",
                 "computer": "कंप्यूटर",
                 "inbox": "इनबॉक्स"
+            },
+            "email": {
+                "policy": {
+                    "title": "भेजने की नीति",
+                    "description": "इस एजेंट का ईमेल आपकी प्रतीक्षा करता है या नहीं, और यह कितना भेज सकता है। सीमाएँ संदेश भेजते समय जाँची जाती हैं: एजेंट का लिखा कुछ भी उन्हें बढ़ा नहीं सकता।",
+                    "modeLabel": "स्वीकृति",
+                    "modeDraftReview": "समीक्षा के लिए ड्राफ्ट: जब तक आप स्वीकृत नहीं करते, कुछ नहीं भेजा जाता",
+                    "modeAutoSend": "स्वचालित भेजना: एजेंट नीचे दी गई सीमाओं के भीतर अपने आप भेजता है",
+                    "modeSource": {
+                        "platform": "अभी: प्लेटफ़ॉर्म का डिफ़ॉल्ट",
+                        "organization": "अभी: आपके संगठन का डिफ़ॉल्ट",
+                        "inbox": "इस एजेंट के लिए सेट किया गया"
+                    },
+                    "autoSendConfirm": "स्वीकृति का चरण बंद करें? यह एजेंट आपको पहले दिखाए बिना ईमेल भेजेगा। भेजने की सीमाएँ फिर भी लागू रहेंगी।",
+                    "keepGate": "स्वीकृति का चरण चालू रखें",
+                    "turnItOff": "चरण बंद करें",
+                    "limitsTitle": "भेजने की सीमाएँ",
+                    "limitsHint": "मान विरासत में लेने के लिए फ़ील्ड खाली छोड़ें। इस एजेंट की अपनी सेटिंग्स होने के बाद, जो सीमा कहीं और तय नहीं है, उसके लिए अनुशंसित संख्या लागू होती है। 0 का मतलब है इस एजेंट के लिए कोई सीमा नहीं।",
+                    "enforcedOff": "इस तैनाती के लिए भेजने की सीमाएँ बंद हैं।",
+                    "pausedUntil": "रोका गया: दैनिक सीमा पूरी हो गई है। भेजना {time} पर अपने आप फिर शुरू होगा।",
+                    "usage": "{cap} में से {used}",
+                    "usageUnlimited": "{used} · कोई सीमा नहीं",
+                    "sourceLabel": "स्रोत: {source}",
+                    "source": {
+                        "platform": "प्लेटफ़ॉर्म",
+                        "organization": "आपका संगठन",
+                        "inbox": "यह एजेंट",
+                        "recommended": "अनुशंसित सीमाएँ",
+                        "unconfigured": "कुछ भी कॉन्फ़िगर नहीं है"
+                    },
+                    "noLimitsTitle": "इस एजेंट के लिए भेजने की कोई सीमा कॉन्फ़िगर नहीं है",
+                    "noLimitsConfigured": "इस एजेंट के लिए कहीं भी कोई सीमा तय नहीं है: न इसकी अपनी सेटिंग्स में, न इसके संगठन में, न इस तैनाती में। इसलिए यह ठीक पहले की तरह भेजता रहता है, अपनी किसी सीमा के बिना। इसकी सुरक्षा के लिए अनुशंसित सीमाएँ लागू करें। हर 24 घंटे में ईमेल: {daily}, प्रति मिनट ईमेल: {perMinute}, हर 5 मिनट में प्राप्तकर्ता: {recipients}, प्रति संदेश प्राप्तकर्ता: {perMessage}।",
+                    "applyRecommended": "अनुशंसित सीमाएँ लागू करें",
+                    "recommendedApplied": "अनुशंसित सीमाएँ लागू की गईं",
+                    "notConfigured": "कोई सीमा नहीं: कॉन्फ़िगर नहीं है",
+                    "usageNotConfigured": "{used} · कोई सीमा नहीं: कॉन्फ़िगर नहीं है",
+                    "windows": {
+                        "recipientsPerMessage": "प्रति संदेश प्राप्तकर्ता",
+                        "inboxBurst": "पिछले एक मिनट में भेजे गए ईमेल",
+                        "inboxRecipients": "पिछले 5 मिनट के प्राप्तकर्ता",
+                        "inboxDaily": "पिछले 24 घंटों में भेजे गए ईमेल",
+                        "workspaceDaily": "पिछले 24 घंटों में खाते से भेजे गए ईमेल",
+                        "workspaceMonthly": "पिछले 30 दिनों में खाते से भेजे गए ईमेल"
+                    },
+                    "fields": {
+                        "dailySendCap": "हर 24 घंटे में ईमेल",
+                        "burstSendCap": "प्रति मिनट ईमेल",
+                        "recipientBurstCap": "हर 5 मिनट में प्राप्तकर्ता",
+                        "recipientsPerMessageCap": "प्रति संदेश प्राप्तकर्ता"
+                    },
+                    "inheritPlaceholder": "विरासत में लें",
+                    "invalidNumber": "0 या उससे अधिक की पूर्ण संख्या दर्ज करें, या खाली छोड़ें।",
+                    "save": "सहेजें",
+                    "saving": "सहेजा जा रहा है…",
+                    "saved": "भेजने की नीति सहेजी गई",
+                    "saveFailed": "भेजने की नीति सहेजी नहीं जा सकी।"
+                },
+                "addresses": {
+                    "title": "पते",
+                    "description": "यह एजेंट आपके किन ईमेल पतों से भेजता है और किन पर प्राप्त करता है।",
+                    "empty": "इस एजेंट को अभी तक कोई पता असाइन नहीं किया गया है।",
+                    "noAddresses": "आपके पास अभी तक कोई ईमेल पता नहीं है।",
+                    "manage": "ईमेल पते प्रबंधित करें",
+                    "usedFor": "उपयोग",
+                    "sending": "भेजना",
+                    "receiving": "प्राप्त करना",
+                    "choose": "कोई पता चुनें",
+                    "add": "असाइन करें",
+                    "remove": "हटाएँ",
+                    "duplicate": "यह पता इस उपयोग के लिए पहले से असाइन है।",
+                    "failed": "इस एजेंट के पते अपडेट नहीं किए जा सके।"
+                },
+                "drafts": {
+                    "status": {
+                        "received": "प्राप्त हुआ",
+                        "draft": "ड्राफ्ट",
+                        "revising": "संशोधन जारी",
+                        "scheduled": "निर्धारित",
+                        "sending": "भेजा जा रहा है",
+                        "sent": "भेजा गया",
+                        "failed": "विफल",
+                        "escalated": "एस्केलेट किया गया",
+                        "discarded": "खारिज किया गया",
+                        "blocked": "अवरुद्ध"
+                    },
+                    "waiting": "{count, plural, one {# ड्राफ्ट आपकी स्वीकृति की प्रतीक्षा में है।} other {# ड्राफ्ट आपकी स्वीकृति की प्रतीक्षा में हैं।}}",
+                    "approve": "स्वीकृत करें और भेजें",
+                    "discard": "खारिज करें",
+                    "approved": "स्वीकृत: संदेश भेज दिया गया।",
+                    "discarded": "ड्राफ्ट खारिज किया गया। कुछ भी नहीं भेजा गया।",
+                    "alreadyDecided": "इस ड्राफ्ट पर पहले ही निर्णय लिया जा चुका है।",
+                    "sendLimit": "नहीं भेजा गया: {cap} में से {used} ({limit})। लगभग {minutes} मिनट में फिर जगह उपलब्ध होगी।",
+                    "sendLimitRecipients": "नहीं भेजा गया: इस संदेश के प्राप्तकर्ताओं की संख्या {used} है और सीमा {cap} है।",
+                    "approvalRequired": "इस संदेश को भेजने से पहले किसी व्यक्ति की स्वीकृति ज़रूरी है।",
+                    "kept": "ड्राफ्ट सुरक्षित रखा गया है।",
+                    "failed": "यह ड्राफ्ट भेजा नहीं जा सका।"
+                }
             },
             "newDialog": {
                 "title": "नए एजेंट",
@@ -1355,16 +1452,16 @@
                 "teamNone": "कोई टीम नहीं",
                 "reportsToLabel": "किसे रिपोर्ट करता है",
                 "reportsToNone": "कोई प्रबंधक नहीं",
-                "parentLabel": "Pick a {scope}",
-                "parentPlaceholder": "Select…",
-                "parentRequired": "Pick a parent to continue.",
-                "noMissions": "You don't have any Missions yet — create one to scope an Agent here.",
-                "noWorks": "You don't have any Works yet — create one to scope an Agent here.",
-                "noIdeas": "You don't have any Ideas yet — add one to scope an Agent here.",
-                "templateStepTitle": "Start from a template (optional)",
-                "startFromScratch": "Start from scratch",
-                "pickParentHint": "Pick a {scope} above to continue, or choose Workspace scope.",
-                "nextDisabledReason": "Pick a parent or choose Workspace scope to continue."
+                "parentLabel": "चुनें: {scope}",
+                "parentPlaceholder": "चुनें…",
+                "parentRequired": "आगे बढ़ने के लिए वह मिशन, Work या विचार चुनें जिससे यह एजेंट जुड़ा होगा।",
+                "noMissions": "आपके पास अभी तक कोई मिशन नहीं है। किसी एजेंट को उस तक सीमित करने के लिए एक बनाएँ।",
+                "noWorks": "आपके पास अभी तक कोई Work नहीं है। किसी एजेंट को उस तक सीमित करने के लिए एक बनाएँ।",
+                "noIdeas": "आपके पास अभी तक कोई विचार नहीं है। किसी एजेंट को उस तक सीमित करने के लिए एक जोड़ें।",
+                "templateStepTitle": "टेम्पलेट से शुरू करें (वैकल्पिक)",
+                "startFromScratch": "शुरू से बनाएँ",
+                "pickParentHint": "आगे बढ़ने के लिए ऊपर चुनें: {scope}। या “वर्कस्पेस” स्कोप चुनें।",
+                "nextDisabledReason": "आगे बढ़ने के लिए वह मिशन, Work या विचार चुनें जिससे यह एजेंट जुड़ा होगा, या “वर्कस्पेस” स्कोप चुनें।"
             },
             "settings": {
                 "identity": {
@@ -1441,44 +1538,44 @@
                 }
             },
             "scorecard": {
-                "title": "Scorecard",
-                "empty": "No metrics yet. Add quantified goals so this Agent's output is measurable.",
-                "addMetric": "Add metric",
-                "edit": "Edit",
-                "cancel": "Cancel",
-                "save": "Save scorecard",
+                "title": "स्कोरकार्ड",
+                "empty": "अभी तक कोई मेट्रिक नहीं है। संख्याओं वाले लक्ष्य जोड़ें ताकि इस एजेंट का आउटपुट मापा जा सके।",
+                "addMetric": "मेट्रिक जोड़ें",
+                "edit": "संपादित करें",
+                "cancel": "रद्द करें",
+                "save": "स्कोरकार्ड सहेजें",
                 "statuses": {
-                    "exceeded": "Exceeded",
-                    "onTrack": "On track",
-                    "behind": "Behind",
-                    "critical": "Critical"
+                    "exceeded": "लक्ष्य से आगे",
+                    "onTrack": "सही राह पर",
+                    "behind": "लक्ष्य से पीछे",
+                    "critical": "गंभीर"
                 },
                 "fields": {
-                    "label": "Metric",
-                    "target": "Target",
-                    "current": "Current",
-                    "floor": "Floor",
-                    "stretch": "Stretch",
-                    "period": "Period"
+                    "label": "मेट्रिक",
+                    "target": "लक्ष्य",
+                    "current": "मौजूदा",
+                    "floor": "न्यूनतम सीमा",
+                    "stretch": "महत्वाकांक्षी लक्ष्य",
+                    "period": "अवधि"
                 },
                 "periods": {
-                    "weekly": "Weekly",
-                    "monthly": "Monthly",
-                    "quarterly": "Quarterly"
+                    "weekly": "साप्ताहिक",
+                    "monthly": "मासिक",
+                    "quarterly": "त्रैमासिक"
                 },
-                "saved": "Scorecard saved",
+                "saved": "स्कोरकार्ड सहेजा गया",
                 "errors": {
-                    "labelRequired": "Every metric needs a label",
-                    "numbersRequired": "Targets and values must be numbers",
-                    "saveFailed": "Could not save scorecard"
+                    "labelRequired": "हर मेट्रिक का नाम होना ज़रूरी है",
+                    "numbersRequired": "लक्ष्य और मान संख्याएँ होने चाहिए",
+                    "saveFailed": "स्कोरकार्ड सहेजा नहीं जा सका"
                 }
             },
-            "orDivider": "Or",
-            "createManually": "Create Agent Manually",
+            "orDivider": "या",
+            "createManually": "एजेंट मैन्युअल रूप से बनाएँ",
             "prompt": {
-                "label": "Describe the Agent you want",
-                "minLength": "Describe your Agent in a few more words.",
-                "submitTitle": "Build this Agent",
+                "label": "बताएँ कि आपको कैसा एजेंट चाहिए",
+                "minLength": "अपने एजेंट के बारे में कुछ और शब्दों में बताएँ।",
+                "submitTitle": "यह एजेंट बनाएँ",
                 "examples": {
                     "researchAssistant": "उदा. \"रिसर्च असिस्टेंट जो AI सुरक्षा पर पेपर इकट्ठा करे और हर हफ़्ते उनका सारांश दे\"",
                     "contentEditor": "उदा. \"कंटेंट एडिटर जो हमारी डायरेक्टरी के विवरण एक जैसी शैली में दोबारा लिखे\"",
@@ -1487,77 +1584,83 @@
                 }
             },
             "chips": {
-                "viewAll": "View All",
-                "ariaLabel": "Pick an Agent template"
+                "viewAll": "सभी देखें",
+                "ariaLabel": "एजेंट टेम्पलेट चुनें"
             },
             "catalog": {
-                "allTemplates": "All templates",
-                "yourTemplates": "Your templates",
-                "yourTemplatesEmpty": "Agents you create will appear here as reusable templates.",
-                "openInWizard": "Open in wizard",
-                "browsePage": "Open the full template browser"
+                "allTemplates": "सभी टेम्पलेट",
+                "yourTemplates": "आपके टेम्पलेट",
+                "yourTemplatesEmpty": "आपके बनाए एजेंट यहाँ दोबारा उपयोग करने योग्य टेम्पलेट के रूप में दिखेंगे।",
+                "openInWizard": "विज़ार्ड में खोलें",
+                "browsePage": "पूरा टेम्पलेट ब्राउज़र खोलें"
             },
             "pageTabs": {
-                "agents": "Agents",
-                "sessions": "Sessions",
+                "agents": "एजेंट",
+                "sessions": "सत्र",
                 "archived": "संग्रहीत",
-                "teams": "Teams"
+                "teams": "टीमें"
             },
             "sessions": {
-                "title": "Sessions",
-                "subtitle": "Every agent run across your Agents and Works — live activity, tokens, cost and quality gates in one place.",
+                "title": "सत्र",
+                "subtitle": "आपके सभी एजेंट और Works में एजेंट का हर रन: लाइव गतिविधि, टोकन, लागत और क्वालिटी गेट एक ही जगह।",
+                "openInRuns": "रन में खोलें",
                 "status": {
-                    "queued": "Queued",
-                    "running": "Running",
-                    "completed": "Completed",
-                    "failed": "Failed",
-                    "cancelled": "Cancelled"
+                    "queued": "कतार में",
+                    "running": "चल रहा है",
+                    "completed": "पूर्ण",
+                    "failed": "विफल",
+                    "cancelled": "रद्द किया गया"
                 },
-                "awaitingInput": "Awaiting input",
-                "queuedConcurrency": "Waiting for a concurrency slot",
-                "tokens": "{count} tokens",
-                "attach": "Attach",
-                "notStarted": "Not started",
-                "filterStatusAll": "All statuses",
-                "filterWorkAll": "All Works",
-                "groupByWork": "Group by Work",
-                "noWork": "No Work",
-                "emptyTitle": "No sessions yet",
-                "emptyBody": "Runs appear here as soon as an agent starts working. Queued sessions are waiting for a free concurrency slot, running sessions are actively working, and sessions awaiting input need a reply before they continue.",
+                "awaitingInput": "इनपुट की प्रतीक्षा में",
+                "queuedConcurrency": "साथ चलने वाले रन के बीच खाली स्लॉट की प्रतीक्षा में",
+                "tokens": "टोकन: {count}",
+                "attach": "टर्मिनल से जुड़ें",
+                "notStarted": "शुरू नहीं हुआ",
+                "filterStatusAll": "सभी स्थितियाँ",
+                "filterWorkAll": "सभी Works",
+                "groupByWork": "Work के अनुसार समूह बनाएँ",
+                "noWork": "कोई Work नहीं",
+                "emptyTitle": "अभी तक कोई सत्र नहीं",
+                "emptyBody": "जैसे ही कोई एजेंट काम शुरू करता है, रन यहाँ दिखने लगते हैं। कतार वाले सत्र साथ चलने वाले रन के बीच खाली स्लॉट की प्रतीक्षा में हैं, चल रहे सत्र अभी काम कर रहे हैं, और इनपुट की प्रतीक्षा वाले सत्रों को आगे बढ़ने से पहले जवाब चाहिए।",
                 "detail": {
-                    "title": "Session detail",
-                    "backToSessions": "Back to sessions",
-                    "refresh": "Refresh",
-                    "openTerminal": "Open terminal",
-                    "viewTask": "View task",
-                    "viewTaskNamed": "Task: {title}",
-                    "messagesChip": "{count} messages",
-                    "toolCallsChip": "{count} tool calls",
-                    "filesChip": "{count} files",
-                    "filesTouched": "Files touched",
-                    "filesCountOnly": "{count} files changed (paths were not recorded for this run)",
-                    "timeline": "Timeline",
-                    "emptyTimeline": "No timeline entries were captured for this run yet.",
-                    "loadMore": "Load more entries",
-                    "captureTruncated": "Older entries were omitted — the capture cap for this run was reached.",
-                    "roleUser": "You",
-                    "roleAgent": "Agent",
-                    "unknownTool": "tool",
-                    "toolError": "error",
-                    "toolArgs": "Arguments",
-                    "toolResult": "Result",
-                    "noPreview": "No preview was captured for this call.",
-                    "previewTruncated": "Preview truncated",
-                    "callId": "Call ID",
-                    "chatMessage": "Chat message",
-                    "memorySession": "Memory session",
-                    "steerPlaceholder": "Send a message to this run…",
-                    "steerSend": "Send",
-                    "steerQueued": "Message queued — it will be injected into the live run.",
-                    "steerNewRun": "This run already finished — start a new run to continue.",
-                    "interrupt": "Interrupt",
-                    "cancel": "Cancel",
-                    "runBy": "Run by {agent}"
+                    "title": "सत्र का विवरण",
+                    "backToSessions": "सत्रों पर वापस जाएँ",
+                    "refresh": "रीफ़्रेश करें",
+                    "openTerminal": "टर्मिनल खोलें",
+                    "viewTask": "टास्क देखें",
+                    "viewTaskNamed": "टास्क: {title}",
+                    "messagesChip": "संदेश: {count}",
+                    "toolCallsChip": "टूल कॉल: {count}",
+                    "filesChip": "फ़ाइलें: {count}",
+                    "filesTouched": "जिन फ़ाइलों पर काम हुआ",
+                    "filesCountOnly": "बदली गई फ़ाइलें: {count} (इस रन के लिए पथ दर्ज नहीं किए गए)",
+                    "timeline": "टाइमलाइन",
+                    "emptyTimeline": "इस रन की टाइमलाइन में अभी तक कोई प्रविष्टि दर्ज नहीं हुई है।",
+                    "loadMore": "और प्रविष्टियाँ लोड करें",
+                    "captureTruncated": "पुरानी प्रविष्टियाँ छोड़ दी गई हैं: यह रन अपनी रिकॉर्डिंग सीमा तक पहुँच गया।",
+                    "roleUser": "आप",
+                    "roleAgent": "एजेंट",
+                    "unknownTool": "टूल",
+                    "toolError": "त्रुटि",
+                    "toolArgs": "आर्ग्युमेंट",
+                    "toolResult": "परिणाम",
+                    "noPreview": "इस कॉल का कोई पूर्वावलोकन दर्ज नहीं हुआ।",
+                    "previewTruncated": "पूर्वावलोकन छोटा किया गया है",
+                    "callId": "कॉल आईडी",
+                    "chatMessage": "चैट संदेश",
+                    "memorySession": "Memory सत्र",
+                    "steerPlaceholder": "इस रन को संदेश भेजें…",
+                    "steerSend": "भेजें",
+                    "steerQueued": "संदेश कतार में है: इसे चल रहे रन में जोड़ दिया जाएगा।",
+                    "steerNewRun": "यह रन पहले ही समाप्त हो चुका है। जारी रखने के लिए नया रन शुरू करें।",
+                    "interrupt": "बीच में रोकें",
+                    "cancel": "रद्द करें",
+                    "runBy": "चलाने वाला एजेंट: {agent}",
+                    "receiptHeading": "रसीद"
+                },
+                "viewToggle": {
+                    "sessions": "सत्र",
+                    "ledger": "लेजर"
                 }
             },
             "archived": {
@@ -1593,24 +1696,24 @@
                 "error": "एजेंट को हटाया नहीं जा सका"
             },
             "collaborators": {
-                "title": "Collaborator Agents",
-                "description": "Select which agents this agent can spawn as collaborators for subtasks. Delegations to agents that are not enabled here are refused.",
-                "empty": "No other agents yet. Create another agent to enable it as a collaborator.",
-                "enabledCount": "{count} enabled",
-                "noTitle": "No role set",
-                "toggleFailed": "Could not update collaborator",
-                "reset": "Clear rule",
-                "legacyNote": "With no collaborators enabled, this agent can only delegate subtasks to itself."
+                "title": "सहयोगी एजेंट",
+                "description": "चुनें कि यह एजेंट उप-टास्क के लिए किन एजेंट को सहयोगी के रूप में शुरू कर सकता है। जो एजेंट यहाँ सक्षम नहीं हैं, उन्हें काम सौंपना अस्वीकार कर दिया जाता है।",
+                "empty": "अभी तक कोई दूसरा एजेंट नहीं है। सहयोगी के रूप में सक्षम करने के लिए एक और एजेंट बनाएँ।",
+                "enabledCount": "सक्षम: {count}",
+                "noTitle": "कोई भूमिका तय नहीं है",
+                "toggleFailed": "सहयोगी को अपडेट नहीं किया जा सका",
+                "reset": "नियम हटाएँ",
+                "legacyNote": "कोई सहयोगी सक्षम न होने पर यह एजेंट उप-टास्क केवल खुद को ही सौंप सकता है।"
             },
             "mcpServers": {
-                "title": "MCP Servers",
-                "subtitle": "Choose which MCP connections this agent can use. Tenant-wide connections are inherited unless overridden here.",
-                "activeCount": "{count} active",
-                "empty": "No MCP connections configured. Add one under Settings → Connections.",
-                "inherited": "Inherited",
-                "overridden": "Override",
-                "connectionDisabled": "Connection disabled",
-                "revert": "Revert"
+                "title": "MCP सर्वर",
+                "subtitle": "चुनें कि यह एजेंट किन MCP कनेक्शन का उपयोग कर सकता है। पूरे टेनेंट के कनेक्शन विरासत में मिलते हैं, जब तक उन्हें यहाँ ओवरराइड न किया जाए।",
+                "activeCount": "सक्रिय: {count}",
+                "empty": "कोई MCP कनेक्शन कॉन्फ़िगर नहीं है। सेटिंग्स → Connections में एक जोड़ें।",
+                "inherited": "विरासत में मिला",
+                "overridden": "ओवरराइड",
+                "connectionDisabled": "कनेक्शन अक्षम है",
+                "revert": "वापस लाएँ"
             },
             "capabilities": {
                 "title": "क्षमताएँ",
@@ -1642,32 +1745,32 @@
                     "empty": "अभी तक कोई कौशल नहीं जोड़ा गया।"
                 },
                 "mcp": {
-                    "title": "MCP Connections",
-                    "description": "Which MCP connections this agent can use. Tenant-wide connections are inherited unless this agent overrides them.",
-                    "inherited": "Inherited from tenant",
-                    "overridden": "Override",
-                    "connectionDisabled": "Connection disabled",
-                    "revert": "Reset to inherited",
-                    "manage": "Manage MCP servers",
-                    "empty": "No MCP connections configured. Add one under Settings → Connections."
+                    "title": "MCP कनेक्शन",
+                    "description": "यह एजेंट किन MCP कनेक्शन का उपयोग कर सकता है। पूरे टेनेंट के कनेक्शन विरासत में मिलते हैं, जब तक यह एजेंट उन्हें ओवरराइड न करे।",
+                    "inherited": "टेनेंट से विरासत में मिला",
+                    "overridden": "ओवरराइड",
+                    "connectionDisabled": "कनेक्शन अक्षम है",
+                    "revert": "विरासत में मिली सेटिंग पर रीसेट करें",
+                    "manage": "MCP सर्वर प्रबंधित करें",
+                    "empty": "कोई MCP कनेक्शन कॉन्फ़िगर नहीं है। सेटिंग्स → Connections में एक जोड़ें।"
                 },
                 "repositories": {
-                    "title": "Repositories",
-                    "description": "Repositories from your registry this agent can work in. Repositories derived from a Work are managed with that Work and shown read-only here.",
-                    "source": "From {source}",
-                    "attached": "Attached",
-                    "notAttached": "Not attached",
-                    "manage": "Manage repositories",
-                    "empty": "No repositories in your registry yet.",
-                    "toggleError": "Failed to update repository attachment"
+                    "title": "रिपॉज़िटरी",
+                    "description": "आपकी रजिस्ट्री की वे रिपॉज़िटरी जिनमें यह एजेंट काम कर सकता है। किसी Work से आई रिपॉज़िटरी उसी Work के साथ प्रबंधित होती हैं और यहाँ केवल पढ़ने के लिए दिखाई जाती हैं।",
+                    "source": "स्रोत: {source}",
+                    "attached": "जुड़ी हुई",
+                    "notAttached": "जुड़ी नहीं है",
+                    "manage": "रिपॉज़िटरी प्रबंधित करें",
+                    "empty": "आपकी रजिस्ट्री में अभी तक कोई रिपॉज़िटरी नहीं है।",
+                    "toggleError": "रिपॉज़िटरी का जुड़ाव अपडेट करने में विफल"
                 },
                 "environment": {
-                    "title": "Environment",
-                    "description": "The runtime recipe this agent runs in. Only published environments can be assigned.",
-                    "none": "None (default)",
-                    "manage": "Manage environments",
-                    "empty": "No published environments yet. Create one under Settings → Environments.",
-                    "saved": "Environment updated"
+                    "title": "एनवायरनमेंट",
+                    "description": "वह रनटाइम रेसिपी जिसमें यह एजेंट चलता है। केवल प्रकाशित एनवायरनमेंट ही असाइन किए जा सकते हैं।",
+                    "none": "कोई नहीं (डिफ़ॉल्ट)",
+                    "manage": "एनवायरनमेंट प्रबंधित करें",
+                    "empty": "अभी तक कोई प्रकाशित एनवायरनमेंट नहीं है। सेटिंग्स → Environments में एक बनाएँ।",
+                    "saved": "एनवायरनमेंट अपडेट किया गया"
                 },
                 "initScript": {
                     "title": "आरंभिक स्क्रिप्ट",
@@ -1679,34 +1782,64 @@
                     "tooLong": "आरंभिक स्क्रिप्ट 16 KB से अधिक है।"
                 },
                 "fleet": {
-                    "title": "Execution",
-                    "description": "Where this agent's work runs when machines are enrolled in your Fleet: pin the agent to one of your nodes, and see the routing rule in force for your account.",
-                    "manage": "Manage fleet",
-                    "nodeLabel": "Preferred node",
-                    "nodeHelper": "With a node chosen, this agent's jobs are leased only by that machine — pick the one that holds the checkout, the credentials or the hardware the work needs. Any node lets whichever of your machines is free take them.",
-                    "anyNode": "Any node",
-                    "missingNode": "A node that is no longer enrolled",
-                    "hintOffline": "{name} is offline. Jobs for this agent will wait until it reports in again.",
-                    "hintDraining": "{name} is drained (paused or disabled). Jobs for this agent will wait until it returns to service.",
-                    "hintMissing": "The preferred node was removed from your fleet. Jobs for this agent would wait for a machine that no longer exists — pick another node, or Any node.",
-                    "noNodes": "No machines are enrolled in your Fleet yet, so there is nothing to pin this agent to.",
-                    "noNodesLink": "Enroll a machine in Settings → Fleet",
-                    "affinityPersonalScope": "A preferred node can be set for Organization agents only. Switch to an Organization workspace to pin this agent to a machine.",
-                    "affinityUnavailable": "The preferred node could not be loaded right now. Reload the page to try again.",
-                    "saved": "Preferred node saved",
-                    "cleared": "Preferred node cleared — any of your nodes can take this agent's work",
-                    "routingLabel": "Execution routing",
-                    "routingAccountDefault": "Your account default.",
-                    "routingPlatformDefault": "Platform default — nothing is configured for your account yet.",
-                    "routingOverrides": "{count, plural, one {# Work or Goal override takes} other {# Work or Goal overrides take}} precedence for runs in their own scope.",
-                    "routingUnavailable": "Execution routing could not be loaded right now.",
-                    "routingChange": "Change in Settings → Fleet"
+                    "title": "निष्पादन की जगह",
+                    "description": "जब आपके Fleet में मशीनें एनरोल हों, तो इस एजेंट का काम कहाँ चलता है: एजेंट को अपने किसी नोड पर पिन करें, और अपने खाते पर लागू रूटिंग नियम देखें।",
+                    "manage": "Fleet प्रबंधित करें",
+                    "nodeLabel": "पसंदीदा नोड",
+                    "nodeHelper": "नोड चुनने पर इस एजेंट के जॉब केवल उसी मशीन को लीज़ किए जाते हैं: वह मशीन चुनें जिसमें काम के लिए ज़रूरी चेकआउट, क्रेडेंशियल या हार्डवेयर है। “कोई भी नोड” चुनने पर आपकी जो भी मशीन खाली हो, वह उन्हें ले सकती है।",
+                    "anyNode": "कोई भी नोड",
+                    "missingNode": "ऐसा नोड जो अब एनरोल नहीं है",
+                    "hintOffline": "{name} ऑफ़लाइन है। इस एजेंट के जॉब तब तक प्रतीक्षा करेंगे जब तक वह फिर से रिपोर्ट नहीं करता।",
+                    "hintDraining": "{name} ड्रेन किया गया है (रोका गया या अक्षम)। इस एजेंट के जॉब उसके फिर से सेवा में लौटने तक प्रतीक्षा करेंगे।",
+                    "hintMissing": "पसंदीदा नोड आपके Fleet से हटा दिया गया। इस एजेंट के जॉब ऐसी मशीन की प्रतीक्षा करते रहेंगे जो अब मौजूद नहीं है: कोई दूसरा नोड चुनें, या “कोई भी नोड”।",
+                    "noNodes": "आपके Fleet में अभी तक कोई मशीन एनरोल नहीं है, इसलिए ऐसा कुछ नहीं है जिस पर इस एजेंट को पिन किया जा सके।",
+                    "noNodesLink": "सेटिंग्स → Fleet में मशीन एनरोल करें",
+                    "affinityPersonalScope": "पसंदीदा नोड केवल संगठन के एजेंट के लिए सेट किया जा सकता है। इस एजेंट को किसी मशीन पर पिन करने के लिए संगठन के वर्कस्पेस पर जाएँ।",
+                    "affinityUnavailable": "पसंदीदा नोड अभी लोड नहीं हो सका। फिर से कोशिश करने के लिए पेज को फिर से लोड करें।",
+                    "saved": "पसंदीदा नोड सहेजा गया",
+                    "cleared": "पसंदीदा नोड का चयन हटाया गया: आपका कोई भी नोड इस एजेंट का काम ले सकता है",
+                    "routingLabel": "निष्पादन रूटिंग",
+                    "routingAccountDefault": "आपके खाते का डिफ़ॉल्ट।",
+                    "routingPlatformDefault": "प्लेटफ़ॉर्म का डिफ़ॉल्ट: आपके खाते के लिए अभी तक कुछ भी कॉन्फ़िगर नहीं है।",
+                    "routingOverrides": "{count, plural, one {# Work या लक्ष्य ओवरराइड को अपने स्कोप के रन में प्राथमिकता मिलती है।} other {# Work या लक्ष्य ओवरराइड को अपने-अपने स्कोप के रन में प्राथमिकता मिलती है।}}",
+                    "routingUnavailable": "निष्पादन रूटिंग अभी लोड नहीं हो सकी।",
+                    "routingChange": "सेटिंग्स → Fleet में बदलें"
+                },
+                "accessLevels": {
+                    "title": "पहुँच स्तर",
+                    "description": "चुनें कि यह एजेंट हर उस प्रदाता के ज़रिए क्या कर सकता है जो पहुँच स्तर देता है। सीमित पहुँच से शुरू करें: आप इसे बाद में दोबारा कनेक्ट किए बिना बढ़ा सकते हैं।",
+                    "pickerLabel": "{provider} के लिए पहुँच स्तर",
+                    "levels": {
+                        "read": "केवल पढ़ना",
+                        "write": "पढ़ना और लिखना"
+                    },
+                    "levelHints": {
+                        "read": "जानकारी देखता है। कभी कुछ नहीं बदलता।",
+                        "write": "जानकारी देखता है और बदलाव करता है।"
+                    },
+                    "narrowed": "लागू स्तर: {level}। इसे सीमित करने वाली सेटिंग का स्कोप: {scope}।",
+                    "none": "कोई पहुँच नहीं",
+                    "scopes": {
+                        "default": "प्लेटफ़ॉर्म",
+                        "tenant": "टेनेंट",
+                        "organization": "संगठन",
+                        "work": "Work",
+                        "agent": "एजेंट"
+                    },
+                    "unavailable": "मौजूदा पहुँच स्तर लोड नहीं हो सका।",
+                    "reapproval": "{provider} के लिए एक और स्वीकृति ज़रूरी है, उसके बाद ही एजेंट इसके ज़रिए बदलाव कर सकेंगे।",
+                    "reapprovalLink": "इसे प्लगइन में फिर से कनेक्ट करें",
+                    "saved": "{provider} के लिए पहुँच स्तर सहेजा गया",
+                    "appliesNext": "बदलाव इस एजेंट की अगली टूल कॉल से लागू होते हैं। कुछ भी रीस्टार्ट नहीं होता।",
+                    "blockedByExistingRule": "मौजूदा नियम ने इसे अवरुद्ध किया है: {rules}। पहुँच स्तर इस एजेंट पर जोड़ा गया नियम कभी नहीं हटाते। इस स्तर का उपयोग करने के लिए टूल को फिर से चालू करें।"
                 }
             },
-            "agentsChartCta": "Agents Chart",
+            "messageAgent": "{agent} को संदेश भेजें",
+            "subTabsLabel": "एजेंट अनुभाग",
+            "agentsChartCta": "एजेंट चार्ट",
             "skillsBlock": {
-                "title": "Skills",
-                "subtitle": "Skills your Agents can use — installed, available in the catalog, and custom ones you wrote."
+                "title": "कौशल",
+                "subtitle": "वे कौशल जिनका उपयोग आपके एजेंट कर सकते हैं: इंस्टॉल किए गए, कैटलॉग में उपलब्ध, और आपके लिखे कस्टम कौशल।"
             }
         },
         "runsPage": {
@@ -12743,10 +12876,10 @@
             "startFailed": "Could not start a terminal session for this run."
         },
         "jobRuntimeBanner": {
-            "title": "Background job runtime is not configured.",
-            "message": "Agent runs cannot execute on this install until a job runtime (e.g. Trigger.dev credentials) is set up.",
-            "docsLink": "Setup guide",
-            "dismiss": "Dismiss"
+            "title": "बैकग्राउंड जॉब रनटाइम कॉन्फ़िगर नहीं है।",
+            "message": "जब तक कोई जॉब रनटाइम (जैसे Trigger.dev क्रेडेंशियल) सेट अप नहीं किया जाता, इस इंस्टॉलेशन पर एजेंट के रन नहीं चल सकते।",
+            "docsLink": "सेटअप गाइड",
+            "dismiss": "बंद करें"
         },
         "runner": {
             "label": "Runner",
@@ -13118,11 +13251,11 @@
             }
         },
         "agentsChartPage": {
-            "title": "Agents Chart",
-            "subtitle": "How your Agents are organized — teams and reporting lines, without human members.",
-            "backToAgents": "Back to Agents",
-            "empty": "No Agents yet. Create an Agent and it will appear here.",
-            "noOrg": "Create an Organization first — the Agents Chart is drawn per Organization."
+            "title": "एजेंट चार्ट",
+            "subtitle": "आपके एजेंट किस तरह संगठित हैं: टीमें और कौन किसे रिपोर्ट करता है, मानव सदस्यों के बिना।",
+            "backToAgents": "एजेंट पर वापस जाएँ",
+            "empty": "अभी तक कोई एजेंट नहीं। एक एजेंट बनाएँ और वह यहाँ दिखाई देगा।",
+            "noOrg": "पहले एक संगठन बनाएँ: एजेंट चार्ट हर संगठन के लिए अलग बनता है।"
         },
         "appLauncher": {
             "controlLabel": "ऐप लॉन्चर",

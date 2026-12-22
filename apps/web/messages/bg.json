@@ -1343,16 +1343,16 @@
                 "noTitle": "(без заглавие)",
                 "noCadence": "Няма пулс",
                 "cadencePrefix": "Пулс:",
-                "runsOnSchedule": "Runs on schedule",
-                "runsOnScheduleNext": "Runs on schedule · next {time}",
-                "runsWhenAssigned": "Runs when assigned",
-                "lastRun": "Last run {time} · {status}",
-                "lastRunCompleted": "completed",
-                "lastRunFailed": "failed",
-                "lastRunCancelled": "cancelled",
-                "lastRunDispatchFailed": "could not start",
-                "lastRunRecoveredStuck": "recovered after getting stuck",
-                "lastRunUnknown": "unknown"
+                "runsOnSchedule": "Изпълнява се по график",
+                "runsOnScheduleNext": "Изпълнява се по график · следващо изпълнение {time}",
+                "runsWhenAssigned": "Изпълнява се, когато му се възложи работа",
+                "lastRun": "Последно изпълнение {time} · {status}",
+                "lastRunCompleted": "завършено",
+                "lastRunFailed": "неуспешно",
+                "lastRunCancelled": "отменено",
+                "lastRunDispatchFailed": "не можа да започне",
+                "lastRunRecoveredStuck": "възстановено след забиване",
+                "lastRunUnknown": "неизвестен резултат"
             },
             "tabs": {
                 "dashboard": "Табло",
@@ -1367,6 +1367,103 @@
                 "capabilities": "Възможности",
                 "computer": "Компютър",
                 "inbox": "Входящи"
+            },
+            "email": {
+                "policy": {
+                    "title": "Правила за изпращане",
+                    "description": "Дали имейлите на този агент чакат вашето решение и колко може да изпраща той. Лимитите се проверяват при изпращането на всяко съобщение: нищо, което агентът напише, не може да ги увеличи.",
+                    "modeLabel": "Одобрение",
+                    "modeDraftReview": "Чернова за преглед: нищо не се изпраща, докато не го одобрите",
+                    "modeAutoSend": "Автоматично изпращане: агентът изпраща сам, в рамките на лимитите по-долу",
+                    "modeSource": {
+                        "platform": "В момента важи настройката по подразбиране на платформата",
+                        "organization": "В момента важи настройката по подразбиране на вашата организация",
+                        "inbox": "Зададено за този агент"
+                    },
+                    "autoSendConfirm": "Да се изключи ли етапът на одобрение? Този агент ще изпраща имейли, без първо да ви ги показва. Лимитите за изпращане остават в сила.",
+                    "keepGate": "Остави етапа",
+                    "turnItOff": "Изключи",
+                    "limitsTitle": "Лимити за изпращане",
+                    "limitsHint": "Оставете полето празно, за да наследи стойността. Когато този агент има собствени настройки, лимит, който не е зададен никъде другаде, използва препоръчителното число. 0 означава, че няма лимит за този агент.",
+                    "enforcedOff": "Лимитите за изпращане са изключени в тази инсталация.",
+                    "pausedUntil": "На пауза: дневният лимит е достигнат. Изпращането ще се възобнови автоматично в {time}.",
+                    "usage": "{used} от {cap}",
+                    "usageUnlimited": "{used} · без лимит",
+                    "sourceLabel": "източник: {source}",
+                    "source": {
+                        "platform": "платформата",
+                        "organization": "вашата организация",
+                        "inbox": "този агент",
+                        "recommended": "препоръчителните лимити",
+                        "unconfigured": "нищо не е настроено"
+                    },
+                    "noLimitsTitle": "За този агент не са настроени лимити за изпращане",
+                    "noLimitsConfigured": "Никъде не е зададен лимит за този агент: нито в собствените му настройки, нито в организацията му, нито в тази инсталация. Затова той продължава да изпраща точно както досега, без собствен лимит. Приложете препоръчителните лимити, за да го защитите. Изпращания за 24 часа: {daily}; изпращания в минута: {perMinute}; получатели за 5 минути: {recipients}; получатели на съобщение: {perMessage}.",
+                    "applyRecommended": "Приложи препоръчителните лимити",
+                    "recommendedApplied": "Препоръчителните лимити са приложени",
+                    "notConfigured": "Без лимит: не е настроено",
+                    "usageNotConfigured": "{used} · без лимит: не е настроено",
+                    "windows": {
+                        "recipientsPerMessage": "Получатели на съобщение",
+                        "inboxBurst": "Изпращания през последната минута",
+                        "inboxRecipients": "Получатели през последните 5 минути",
+                        "inboxDaily": "Изпращания през последните 24 часа",
+                        "workspaceDaily": "Изпращания от акаунта през последните 24 часа",
+                        "workspaceMonthly": "Изпращания от акаунта през последните 30 дни"
+                    },
+                    "fields": {
+                        "dailySendCap": "Изпращания за 24 часа",
+                        "burstSendCap": "Изпращания в минута",
+                        "recipientBurstCap": "Получатели за 5 минути",
+                        "recipientsPerMessageCap": "Получатели на съобщение"
+                    },
+                    "inheritPlaceholder": "Наследяване",
+                    "invalidNumber": "Въведете цяло число 0 или повече или оставете полето празно.",
+                    "save": "Запазване",
+                    "saving": "Запазване…",
+                    "saved": "Правилата за изпращане са запазени",
+                    "saveFailed": "Правилата за изпращане не можаха да бъдат запазени."
+                },
+                "addresses": {
+                    "title": "Адреси",
+                    "description": "От кои ваши имейл адреси изпраща този агент и на кои получава.",
+                    "empty": "На този агент все още не е присвоен адрес.",
+                    "noAddresses": "Все още нямате имейл адреси.",
+                    "manage": "Управление на имейл адресите",
+                    "usedFor": "Използва се за",
+                    "sending": "Изпращане",
+                    "receiving": "Получаване",
+                    "choose": "Изберете адрес",
+                    "add": "Присвои",
+                    "remove": "Премахни",
+                    "duplicate": "Този адрес вече е присвоен за тази употреба.",
+                    "failed": "Адресите на този агент не можаха да бъдат обновени."
+                },
+                "drafts": {
+                    "status": {
+                        "received": "Получен",
+                        "draft": "Чернова",
+                        "revising": "Преработва се",
+                        "scheduled": "Планиран",
+                        "sending": "Изпраща се",
+                        "sent": "Изпратен",
+                        "failed": "Неуспешен",
+                        "escalated": "Предаден на човек",
+                        "discarded": "Отхвърлен",
+                        "blocked": "Блокиран"
+                    },
+                    "waiting": "{count, plural, one {# чернова чака} other {# чернови чакат}} вашето одобрение.",
+                    "approve": "Одобри и изпрати",
+                    "discard": "Отхвърли",
+                    "approved": "Одобрено: съобщението е изпратено.",
+                    "discarded": "Черновата е отхвърлена. Нищо не е изпратено.",
+                    "alreadyDecided": "За тази чернова вече е взето решение.",
+                    "sendLimit": "Не е изпратено: {used} от {cap} ({limit}). Капацитетът ще се освободи след около {minutes} мин.",
+                    "sendLimitRecipients": "Не е изпратено: броят на получателите на това съобщение е {used}, а лимитът е {cap}.",
+                    "approvalRequired": "Това съобщение трябва да бъде одобрено от човек, преди да може да се изпрати.",
+                    "kept": "Черновата е запазена.",
+                    "failed": "Тази чернова не можа да бъде изпратена."
+                }
             },
             "newDialog": {
                 "title": "Нов Агент",
@@ -1419,7 +1516,7 @@
                 "yourTemplates": "Твоите шаблони",
                 "yourTemplatesEmpty": "Агентите, които създадеш, ще се появят тук като шаблони за многократна употреба.",
                 "openInWizard": "Отвори в помощник",
-                "browsePage": "Open the full template browser"
+                "browsePage": "Отвори пълния преглед на шаблоните"
             },
             "settings": {
                 "identity": {
@@ -1496,99 +1593,105 @@
                 }
             },
             "scorecard": {
-                "title": "Scorecard",
-                "empty": "No metrics yet. Add quantified goals so this Agent's output is measurable.",
-                "addMetric": "Add metric",
-                "edit": "Edit",
-                "cancel": "Cancel",
-                "save": "Save scorecard",
+                "title": "Карта с показатели",
+                "empty": "Все още няма показатели. Добавете цели, изразени в числа, за да е измерим резултатът на този агент.",
+                "addMetric": "Добави показател",
+                "edit": "Редактирай",
+                "cancel": "Отказ",
+                "save": "Запази картата с показатели",
                 "statuses": {
-                    "exceeded": "Exceeded",
-                    "onTrack": "On track",
-                    "behind": "Behind",
-                    "critical": "Critical"
+                    "exceeded": "Преизпълнено",
+                    "onTrack": "По план",
+                    "behind": "Изостава",
+                    "critical": "Критично"
                 },
                 "fields": {
-                    "label": "Metric",
-                    "target": "Target",
-                    "current": "Current",
-                    "floor": "Floor",
-                    "stretch": "Stretch",
-                    "period": "Period"
+                    "label": "Показател",
+                    "target": "Цел",
+                    "current": "Текущо",
+                    "floor": "Минимум",
+                    "stretch": "Амбициозна цел",
+                    "period": "Период"
                 },
                 "periods": {
-                    "weekly": "Weekly",
-                    "monthly": "Monthly",
-                    "quarterly": "Quarterly"
+                    "weekly": "Седмичен",
+                    "monthly": "Месечен",
+                    "quarterly": "Тримесечен"
                 },
-                "saved": "Scorecard saved",
+                "saved": "Картата с показатели е запазена",
                 "errors": {
-                    "labelRequired": "Every metric needs a label",
-                    "numbersRequired": "Targets and values must be numbers",
-                    "saveFailed": "Could not save scorecard"
+                    "labelRequired": "Всеки показател трябва да има име",
+                    "numbersRequired": "Целите и стойностите трябва да са числа",
+                    "saveFailed": "Картата с показатели не можа да бъде запазена"
                 }
             },
             "pageTabs": {
-                "agents": "Agents",
-                "sessions": "Sessions",
+                "agents": "Агенти",
+                "sessions": "Сесии",
                 "archived": "Архивирани",
-                "teams": "Teams"
+                "teams": "Екипи"
             },
             "sessions": {
-                "title": "Sessions",
-                "subtitle": "Every agent run across your Agents and Works — live activity, tokens, cost and quality gates in one place.",
+                "title": "Сесии",
+                "subtitle": "Всички изпълнения на вашите агенти и Works: активност на живо, токени, разходи и контролни точки за качество на едно място.",
+                "openInRuns": "Отвори в „Изпълнения“",
                 "status": {
-                    "queued": "Queued",
-                    "running": "Running",
-                    "completed": "Completed",
-                    "failed": "Failed",
-                    "cancelled": "Cancelled"
+                    "queued": "В опашката",
+                    "running": "Изпълнява се",
+                    "completed": "Завършена",
+                    "failed": "Неуспешна",
+                    "cancelled": "Отменена"
                 },
-                "awaitingInput": "Awaiting input",
-                "queuedConcurrency": "Waiting for a concurrency slot",
-                "tokens": "{count} tokens",
-                "attach": "Attach",
-                "notStarted": "Not started",
-                "filterStatusAll": "All statuses",
-                "filterWorkAll": "All Works",
-                "groupByWork": "Group by Work",
-                "noWork": "No Work",
-                "emptyTitle": "No sessions yet",
-                "emptyBody": "Runs appear here as soon as an agent starts working. Queued sessions are waiting for a free concurrency slot, running sessions are actively working, and sessions awaiting input need a reply before they continue.",
+                "awaitingInput": "Чака отговор",
+                "queuedConcurrency": "Чака свободно място сред едновременните изпълнения",
+                "tokens": "Токени: {count}",
+                "attach": "Включи се в терминала",
+                "notStarted": "Не е започнала",
+                "filterStatusAll": "Всички статуси",
+                "filterWorkAll": "Всички Works",
+                "groupByWork": "Групирай по Work",
+                "noWork": "Без Work",
+                "emptyTitle": "Все още няма сесии",
+                "emptyBody": "Изпълненията се появяват тук, щом агент започне работа. Сесиите в опашката чакат свободно място сред едновременните изпълнения, изпълняваните сесии работят активно, а сесиите, които чакат отговор, се нуждаят от него, преди да продължат.",
                 "detail": {
-                    "title": "Session detail",
-                    "backToSessions": "Back to sessions",
-                    "refresh": "Refresh",
-                    "openTerminal": "Open terminal",
-                    "viewTask": "View task",
-                    "viewTaskNamed": "Task: {title}",
-                    "messagesChip": "{count} messages",
-                    "toolCallsChip": "{count} tool calls",
-                    "filesChip": "{count} files",
-                    "filesTouched": "Files touched",
-                    "filesCountOnly": "{count} files changed (paths were not recorded for this run)",
-                    "timeline": "Timeline",
-                    "emptyTimeline": "No timeline entries were captured for this run yet.",
-                    "loadMore": "Load more entries",
-                    "captureTruncated": "Older entries were omitted — the capture cap for this run was reached.",
-                    "roleUser": "You",
-                    "roleAgent": "Agent",
-                    "unknownTool": "tool",
-                    "toolError": "error",
-                    "toolArgs": "Arguments",
-                    "toolResult": "Result",
-                    "noPreview": "No preview was captured for this call.",
-                    "previewTruncated": "Preview truncated",
-                    "callId": "Call ID",
-                    "chatMessage": "Chat message",
-                    "memorySession": "Memory session",
-                    "steerPlaceholder": "Send a message to this run…",
-                    "steerSend": "Send",
-                    "steerQueued": "Message queued — it will be injected into the live run.",
-                    "steerNewRun": "This run already finished — start a new run to continue.",
-                    "interrupt": "Interrupt",
-                    "cancel": "Cancel",
-                    "runBy": "Run by {agent}"
+                    "title": "Подробности за сесията",
+                    "backToSessions": "Назад към сесиите",
+                    "refresh": "Опресни",
+                    "openTerminal": "Отвори терминала",
+                    "viewTask": "Преглед на задачата",
+                    "viewTaskNamed": "Задача: {title}",
+                    "messagesChip": "Съобщения: {count}",
+                    "toolCallsChip": "Извиквания на инструменти: {count}",
+                    "filesChip": "Файлове: {count}",
+                    "filesTouched": "Засегнати файлове",
+                    "filesCountOnly": "Променени файлове: {count} (пътищата не са записани за това изпълнение)",
+                    "timeline": "Хронология",
+                    "emptyTimeline": "За това изпълнение все още няма записи в хронологията.",
+                    "loadMore": "Зареди още записи",
+                    "captureTruncated": "По-старите записи са пропуснати: изпълнението достигна лимита за записване.",
+                    "roleUser": "Вие",
+                    "roleAgent": "Агент",
+                    "unknownTool": "инструмент",
+                    "toolError": "грешка",
+                    "toolArgs": "Аргументи",
+                    "toolResult": "Резултат",
+                    "noPreview": "За това извикване няма запазен предварителен преглед.",
+                    "previewTruncated": "Предварителният преглед е съкратен",
+                    "callId": "ID на извикването",
+                    "chatMessage": "Съобщение в чата",
+                    "memorySession": "Сесия на паметта",
+                    "steerPlaceholder": "Изпратете съобщение до това изпълнение…",
+                    "steerSend": "Изпрати",
+                    "steerQueued": "Съобщението е в опашката: ще бъде вмъкнато в текущото изпълнение.",
+                    "steerNewRun": "Това изпълнение вече приключи: започнете ново, за да продължите.",
+                    "interrupt": "Прекъсни",
+                    "cancel": "Отмени",
+                    "runBy": "Изпълнение от {agent}",
+                    "receiptHeading": "Разписка"
+                },
+                "viewToggle": {
+                    "sessions": "Сесии",
+                    "ledger": "Регистър"
                 }
             },
             "archived": {
@@ -1624,24 +1727,24 @@
                 "error": "Агентът не можа да бъде изтрит"
             },
             "collaborators": {
-                "title": "Collaborator Agents",
-                "description": "Select which agents this agent can spawn as collaborators for subtasks. Delegations to agents that are not enabled here are refused.",
-                "empty": "No other agents yet. Create another agent to enable it as a collaborator.",
-                "enabledCount": "{count} enabled",
-                "noTitle": "No role set",
-                "toggleFailed": "Could not update collaborator",
-                "reset": "Clear rule",
-                "legacyNote": "With no collaborators enabled, this agent can only delegate subtasks to itself."
+                "title": "Агенти сътрудници",
+                "description": "Изберете кои агенти може да стартира този агент като сътрудници за подзадачи. Делегирането към агенти, които не са включени тук, се отказва.",
+                "empty": "Все още няма други агенти. Създайте друг агент, за да го включите като сътрудник.",
+                "enabledCount": "Включени: {count}",
+                "noTitle": "Няма зададена роля",
+                "toggleFailed": "Сътрудникът не можа да бъде обновен",
+                "reset": "Изчисти правилото",
+                "legacyNote": "Ако няма включени сътрудници, този агент може да делегира подзадачи само на себе си."
             },
             "mcpServers": {
-                "title": "MCP Servers",
-                "subtitle": "Choose which MCP connections this agent can use. Tenant-wide connections are inherited unless overridden here.",
-                "activeCount": "{count} active",
-                "empty": "No MCP connections configured. Add one under Settings → Connections.",
-                "inherited": "Inherited",
-                "overridden": "Override",
-                "connectionDisabled": "Connection disabled",
-                "revert": "Revert"
+                "title": "MCP сървъри",
+                "subtitle": "Изберете кои MCP връзки може да използва този агент. Връзките за целия акаунт се наследяват, освен ако не са заместени тук.",
+                "activeCount": "Активни: {count}",
+                "empty": "Няма настроени MCP връзки. Добавете връзка от Настройки → Connections.",
+                "inherited": "Наследено",
+                "overridden": "Заместено",
+                "connectionDisabled": "Връзката е изключена",
+                "revert": "Върни"
             },
             "capabilities": {
                 "title": "Възможности",
@@ -1673,32 +1776,32 @@
                     "empty": "Все още няма свързани умения."
                 },
                 "mcp": {
-                    "title": "MCP Connections",
-                    "description": "Which MCP connections this agent can use. Tenant-wide connections are inherited unless this agent overrides them.",
-                    "inherited": "Inherited from tenant",
-                    "overridden": "Override",
-                    "connectionDisabled": "Connection disabled",
-                    "revert": "Reset to inherited",
-                    "manage": "Manage MCP servers",
-                    "empty": "No MCP connections configured. Add one under Settings → Connections."
+                    "title": "MCP връзки",
+                    "description": "Кои MCP връзки може да използва този агент. Връзките за целия акаунт се наследяват, освен ако този агент не ги замества.",
+                    "inherited": "Наследено от акаунта",
+                    "overridden": "Заместено",
+                    "connectionDisabled": "Връзката е изключена",
+                    "revert": "Връщане към наследеното",
+                    "manage": "Управление на MCP сървърите",
+                    "empty": "Няма настроени MCP връзки. Добавете връзка от Настройки → Connections."
                 },
                 "repositories": {
-                    "title": "Repositories",
-                    "description": "Repositories from your registry this agent can work in. Repositories derived from a Work are managed with that Work and shown read-only here.",
-                    "source": "From {source}",
-                    "attached": "Attached",
-                    "notAttached": "Not attached",
-                    "manage": "Manage repositories",
-                    "empty": "No repositories in your registry yet.",
-                    "toggleError": "Failed to update repository attachment"
+                    "title": "Хранилища",
+                    "description": "Хранилища от вашия регистър, в които този агент може да работи. Хранилищата, произлизащи от Work, се управляват заедно с този Work и тук са показани само за четене.",
+                    "source": "Източник: {source}",
+                    "attached": "Прикачено",
+                    "notAttached": "Не е прикачено",
+                    "manage": "Управление на хранилищата",
+                    "empty": "Все още няма хранилища във вашия регистър.",
+                    "toggleError": "Прикачването на хранилището не можа да бъде обновено"
                 },
                 "environment": {
-                    "title": "Environment",
-                    "description": "The runtime recipe this agent runs in. Only published environments can be assigned.",
-                    "none": "None (default)",
-                    "manage": "Manage environments",
-                    "empty": "No published environments yet. Create one under Settings → Environments.",
-                    "saved": "Environment updated"
+                    "title": "Среда",
+                    "description": "Рецептата за средата, в която се изпълнява този агент. Могат да се присвояват само публикувани среди.",
+                    "none": "Няма (по подразбиране)",
+                    "manage": "Управление на средите",
+                    "empty": "Все още няма публикувани среди. Създайте среда от Настройки → Environments.",
+                    "saved": "Средата е обновена"
                 },
                 "initScript": {
                     "title": "Стартиращ скрипт",
@@ -1710,34 +1813,64 @@
                     "tooLong": "Стартиращият скрипт надхвърля 16 КБ."
                 },
                 "fleet": {
-                    "title": "Execution",
-                    "description": "Where this agent's work runs when machines are enrolled in your Fleet: pin the agent to one of your nodes, and see the routing rule in force for your account.",
-                    "manage": "Manage fleet",
-                    "nodeLabel": "Preferred node",
-                    "nodeHelper": "With a node chosen, this agent's jobs are leased only by that machine — pick the one that holds the checkout, the credentials or the hardware the work needs. Any node lets whichever of your machines is free take them.",
-                    "anyNode": "Any node",
-                    "missingNode": "A node that is no longer enrolled",
-                    "hintOffline": "{name} is offline. Jobs for this agent will wait until it reports in again.",
-                    "hintDraining": "{name} is drained (paused or disabled). Jobs for this agent will wait until it returns to service.",
-                    "hintMissing": "The preferred node was removed from your fleet. Jobs for this agent would wait for a machine that no longer exists — pick another node, or Any node.",
-                    "noNodes": "No machines are enrolled in your Fleet yet, so there is nothing to pin this agent to.",
-                    "noNodesLink": "Enroll a machine in Settings → Fleet",
-                    "affinityPersonalScope": "A preferred node can be set for Organization agents only. Switch to an Organization workspace to pin this agent to a machine.",
-                    "affinityUnavailable": "The preferred node could not be loaded right now. Reload the page to try again.",
-                    "saved": "Preferred node saved",
-                    "cleared": "Preferred node cleared — any of your nodes can take this agent's work",
-                    "routingLabel": "Execution routing",
-                    "routingAccountDefault": "Your account default.",
-                    "routingPlatformDefault": "Platform default — nothing is configured for your account yet.",
-                    "routingOverrides": "{count, plural, one {# Work or Goal override takes} other {# Work or Goal overrides take}} precedence for runs in their own scope.",
-                    "routingUnavailable": "Execution routing could not be loaded right now.",
-                    "routingChange": "Change in Settings → Fleet"
+                    "title": "Изпълнение",
+                    "description": "Къде се изпълнява работата на този агент, когато във вашия флот има регистрирани машини: закрепете агента към един от възлите си и вижте кое правило за маршрутизиране е в сила за вашия акаунт.",
+                    "manage": "Управление на флота",
+                    "nodeLabel": "Предпочитан възел",
+                    "nodeHelper": "Когато е избран възел, заданията на този агент се дават само на тази машина: изберете тази, на която са работното копие, удостоверенията или хардуерът, нужни за работата. С „Който и да е възел“ ги поема всяка от машините ви, която е свободна.",
+                    "anyNode": "Който и да е възел",
+                    "missingNode": "Възел, който вече не е регистриран",
+                    "hintOffline": "{name} е офлайн. Заданията на този агент ще чакат, докато възелът отново се обади.",
+                    "hintDraining": "{name} е изпразнен (на пауза или деактивиран). Заданията на този агент ще чакат, докато възелът се върне в работа.",
+                    "hintMissing": "Предпочитаният възел е премахнат от вашия флот. Заданията на този агент биха чакали машина, която вече не съществува: изберете друг възел или „Който и да е възел“.",
+                    "noNodes": "Във вашия флот все още няма регистрирани машини, затова няма към какво да се закрепи този агент.",
+                    "noNodesLink": "Регистрирай машина от Настройки → Fleet",
+                    "affinityPersonalScope": "Предпочитан възел може да се зададе само за агенти на организация. Превключете към работно пространство на организация, за да закрепите този агент към машина.",
+                    "affinityUnavailable": "Предпочитаният възел не можа да се зареди в момента. Презаредете страницата, за да опитате отново.",
+                    "saved": "Предпочитаният възел е запазен",
+                    "cleared": "Предпочитаният възел е изчистен: всеки от възлите ви може да поеме работата на този агент",
+                    "routingLabel": "Маршрутизиране на изпълнението",
+                    "routingAccountDefault": "Настройка по подразбиране за вашия акаунт.",
+                    "routingPlatformDefault": "Настройка по подразбиране на платформата: за вашия акаунт все още не е настроено нищо.",
+                    "routingOverrides": "{count, plural, one {# заместване за Work или цел има} other {# замествания за Work или цел имат}} предимство за изпълненията в собствения си обхват.",
+                    "routingUnavailable": "Маршрутизирането на изпълнението не можа да се зареди в момента.",
+                    "routingChange": "Промени от Настройки → Fleet"
+                },
+                "accessLevels": {
+                    "title": "Нива на достъп",
+                    "description": "Изберете какво може да прави този агент чрез всеки доставчик, който предлага нива на достъп. Започнете с по-тесен достъп: по-късно можете да го разширите без повторно свързване.",
+                    "pickerLabel": "Ниво на достъп за {provider}",
+                    "levels": {
+                        "read": "Само четене",
+                        "write": "Четене и запис"
+                    },
+                    "levelHints": {
+                        "read": "Прави справки. Никога не променя нищо.",
+                        "write": "Прави справки и внася промени."
+                    },
+                    "narrowed": "В сила: {level} (стеснено от настройката на това ниво: {scope}).",
+                    "none": "Няма достъп",
+                    "scopes": {
+                        "default": "платформа",
+                        "tenant": "акаунт",
+                        "organization": "организация",
+                        "work": "Work",
+                        "agent": "агент"
+                    },
+                    "unavailable": "Текущото ниво на достъп не можа да се зареди.",
+                    "reapproval": "За {provider} е нужно още едно одобрение, преди агентите да могат да правят промени чрез него.",
+                    "reapprovalLink": "Свържете го отново в „Плъгини“",
+                    "saved": "Нивото на достъп за {provider} е запазено",
+                    "appliesNext": "Промените влизат в сила при следващото извикване на инструмент от този агент. Нищо не се рестартира.",
+                    "blockedByExistingRule": "Блокирано от съществуващо правило: {rules}. Нивата на достъп никога не премахват правило, добавено за този агент. Включете инструмента отново, за да използвате това ниво."
                 }
             },
-            "agentsChartCta": "Agents Chart",
+            "messageAgent": "Изпрати съобщение до {agent}",
+            "subTabsLabel": "Раздели на агентите",
+            "agentsChartCta": "Организационна схема на агентите",
             "skillsBlock": {
-                "title": "Skills",
-                "subtitle": "Skills your Agents can use — installed, available in the catalog, and custom ones you wrote."
+                "title": "Умения",
+                "subtitle": "Умения, които агентите ви могат да използват: инсталирани, налични в каталога и персонализирани, написани от вас."
             }
         },
         "runsPage": {
@@ -12742,10 +12875,10 @@
             "startFailed": "Could not start a terminal session for this run."
         },
         "jobRuntimeBanner": {
-            "title": "Background job runtime is not configured.",
-            "message": "Agent runs cannot execute on this install until a job runtime (e.g. Trigger.dev credentials) is set up.",
-            "docsLink": "Setup guide",
-            "dismiss": "Dismiss"
+            "title": "Средата за изпълнение на фонови задачи не е настроена.",
+            "message": "Агентите не могат да се изпълняват в тази инсталация, докато не бъде настроена среда за изпълнение на задачи (например удостоверения за Trigger.dev).",
+            "docsLink": "Ръководство за настройка",
+            "dismiss": "Затвори"
         },
         "runner": {
             "label": "Runner",
@@ -13117,11 +13250,11 @@
             }
         },
         "agentsChartPage": {
-            "title": "Agents Chart",
-            "subtitle": "How your Agents are organized — teams and reporting lines, without human members.",
-            "backToAgents": "Back to Agents",
-            "empty": "No Agents yet. Create an Agent and it will appear here.",
-            "noOrg": "Create an Organization first — the Agents Chart is drawn per Organization."
+            "title": "Организационна схема на агентите",
+            "subtitle": "Как са организирани агентите ви: екипи и кой на кого докладва, без членовете хора.",
+            "backToAgents": "Назад към агентите",
+            "empty": "Все още няма агенти. Създайте агент и той ще се появи тук.",
+            "noOrg": "Първо създайте организация: организационната схема на агентите се съставя отделно за всяка организация."
         },
         "appLauncher": {
             "controlLabel": "Стартиране на приложения",

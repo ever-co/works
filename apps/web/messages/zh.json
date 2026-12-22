@@ -1312,16 +1312,16 @@
                 "noTitle": "(无标题)",
                 "noCadence": "无心跳",
                 "cadencePrefix": "心跳：",
-                "runsOnSchedule": "Runs on schedule",
-                "runsOnScheduleNext": "Runs on schedule · next {time}",
-                "runsWhenAssigned": "Runs when assigned",
-                "lastRun": "Last run {time} · {status}",
-                "lastRunCompleted": "completed",
-                "lastRunFailed": "failed",
-                "lastRunCancelled": "cancelled",
-                "lastRunDispatchFailed": "could not start",
-                "lastRunRecoveredStuck": "recovered after getting stuck",
-                "lastRunUnknown": "unknown"
+                "runsOnSchedule": "按计划运行",
+                "runsOnScheduleNext": "按计划运行 · 下次 {time}",
+                "runsWhenAssigned": "被分配时运行",
+                "lastRun": "上次运行 {time} · {status}",
+                "lastRunCompleted": "已完成",
+                "lastRunFailed": "失败",
+                "lastRunCancelled": "已取消",
+                "lastRunDispatchFailed": "无法启动",
+                "lastRunRecoveredStuck": "卡住后已恢复",
+                "lastRunUnknown": "未知"
             },
             "tabs": {
                 "dashboard": "仪表盘",
@@ -1336,6 +1336,103 @@
                 "capabilities": "能力",
                 "computer": "计算机",
                 "inbox": "收件箱"
+            },
+            "email": {
+                "policy": {
+                    "title": "发送策略",
+                    "description": "此代理的电子邮件是否需要等待您批准，以及它可以发送多少。限额在发送邮件时检查，代理写什么都无法提高限额。",
+                    "modeLabel": "审批",
+                    "modeDraftReview": "先存为草稿供审核：在您批准之前不会发送任何内容",
+                    "modeAutoSend": "自动发送：代理在以下限额内自行发送",
+                    "modeSource": {
+                        "platform": "当前为平台默认设置",
+                        "organization": "当前为您组织的默认设置",
+                        "inbox": "已为此代理单独设置"
+                    },
+                    "autoSendConfirm": "关闭审批关卡？此代理发送电子邮件前将不再先给您查看。发送限额仍然适用。",
+                    "keepGate": "保留关卡",
+                    "turnItOff": "关闭关卡",
+                    "limitsTitle": "发送限额",
+                    "limitsHint": "字段留空即表示继承。此代理一旦有了自己的设置，未在其他任何地方设置的限额将使用推荐值。0 表示此代理没有限额。",
+                    "enforcedOff": "此部署已关闭发送限额。",
+                    "pausedUntil": "已暂停：已达到每日限额。发送将于 {time} 自动恢复。",
+                    "usage": "{used} / {cap}",
+                    "usageUnlimited": "{used} · 无限额",
+                    "sourceLabel": "来源：{source}",
+                    "source": {
+                        "platform": "平台",
+                        "organization": "您的组织",
+                        "inbox": "此代理",
+                        "recommended": "推荐限额",
+                        "unconfigured": "未配置"
+                    },
+                    "noLimitsTitle": "此代理未配置任何发送限额",
+                    "noLimitsConfigured": "没有任何地方为此代理设置限额：它自己的设置、所属组织和此部署都没有。因此它会像以前一样继续发送，没有自己的限额。请应用推荐限额来保护它：每 24 小时发送 {daily} 封，每分钟发送 {perMinute} 封，每 5 分钟 {recipients} 个收件人，每封邮件 {perMessage} 个收件人。",
+                    "applyRecommended": "应用推荐限额",
+                    "recommendedApplied": "已应用推荐限额",
+                    "notConfigured": "无限额：未配置",
+                    "usageNotConfigured": "{used} · 无限额：未配置",
+                    "windows": {
+                        "recipientsPerMessage": "每封邮件的收件人数",
+                        "inboxBurst": "过去 1 分钟的发送数",
+                        "inboxRecipients": "过去 5 分钟的收件人数",
+                        "inboxDaily": "过去 24 小时的发送数",
+                        "workspaceDaily": "过去 24 小时的账户发送数",
+                        "workspaceMonthly": "过去 30 天的账户发送数"
+                    },
+                    "fields": {
+                        "dailySendCap": "每 24 小时的发送数",
+                        "burstSendCap": "每分钟的发送数",
+                        "recipientBurstCap": "每 5 分钟的收件人数",
+                        "recipientsPerMessageCap": "每封邮件的收件人数"
+                    },
+                    "inheritPlaceholder": "继承",
+                    "invalidNumber": "请输入 0 或更大的整数，或留空。",
+                    "save": "保存",
+                    "saving": "保存中…",
+                    "saved": "发送策略已保存",
+                    "saveFailed": "无法保存发送策略。"
+                },
+                "addresses": {
+                    "title": "地址",
+                    "description": "此代理使用您的哪些电子邮件地址来发送和接收邮件。",
+                    "empty": "尚未为此代理分配地址。",
+                    "noAddresses": "您还没有电子邮件地址。",
+                    "manage": "管理电子邮件地址",
+                    "usedFor": "用途",
+                    "sending": "发送",
+                    "receiving": "接收",
+                    "choose": "选择地址",
+                    "add": "分配",
+                    "remove": "移除",
+                    "duplicate": "该地址已分配用于此用途。",
+                    "failed": "无法更新此代理的地址。"
+                },
+                "drafts": {
+                    "status": {
+                        "received": "已接收",
+                        "draft": "草稿",
+                        "revising": "修改中",
+                        "scheduled": "已计划",
+                        "sending": "正在发送",
+                        "sent": "已发送",
+                        "failed": "失败",
+                        "escalated": "已上报",
+                        "discarded": "已舍弃",
+                        "blocked": "已阻止"
+                    },
+                    "waiting": "{count, plural, other {有 # 封草稿正在等待您批准。}}",
+                    "approve": "批准并发送",
+                    "discard": "舍弃",
+                    "approved": "已批准，邮件已发送。",
+                    "discarded": "草稿已舍弃，未发送任何内容。",
+                    "alreadyDecided": "此草稿已有处理决定。",
+                    "sendLimit": "未发送：{used} / {cap}（{limit}）。约 {minutes} 分钟后可再次发送。",
+                    "sendLimitRecipients": "未发送：此邮件有 {used} 个收件人，而限额为 {cap} 个。",
+                    "approvalRequired": "此邮件必须先由人工批准才能发送。",
+                    "kept": "草稿已保留。",
+                    "failed": "无法发送此草稿。"
+                }
             },
             "newDialog": {
                 "title": "新代理",
@@ -1355,16 +1452,16 @@
                 "teamNone": "无团队",
                 "reportsToLabel": "汇报对象",
                 "reportsToNone": "无管理者",
-                "parentLabel": "Pick a {scope}",
-                "parentPlaceholder": "Select…",
-                "parentRequired": "Pick a parent to continue.",
-                "noMissions": "You don't have any Missions yet — create one to scope an Agent here.",
-                "noWorks": "You don't have any Works yet — create one to scope an Agent here.",
-                "noIdeas": "You don't have any Ideas yet — add one to scope an Agent here.",
-                "templateStepTitle": "Start from a template (optional)",
-                "startFromScratch": "Start from scratch",
-                "pickParentHint": "Pick a {scope} above to continue, or choose Workspace scope.",
-                "nextDisabledReason": "Pick a parent or choose Workspace scope to continue."
+                "parentLabel": "选择：{scope}",
+                "parentPlaceholder": "选择…",
+                "parentRequired": "要继续，请选择代理所属的对象。",
+                "noMissions": "您还没有使命。创建一个后，即可在此处将代理的范围限定于它。",
+                "noWorks": "您还没有 Work。创建一个后，即可在此处将代理的范围限定于它。",
+                "noIdeas": "您还没有想法。添加一个后，即可在此处将代理的范围限定于它。",
+                "templateStepTitle": "从模板开始（可选）",
+                "startFromScratch": "从头开始",
+                "pickParentHint": "要继续，请在上方选择一个 {scope}，或选择“租户”范围。",
+                "nextDisabledReason": "要继续，请选择代理所属的对象，或选择“租户”范围。"
             },
             "settings": {
                 "identity": {
@@ -1441,44 +1538,44 @@
                 }
             },
             "scorecard": {
-                "title": "Scorecard",
-                "empty": "No metrics yet. Add quantified goals so this Agent's output is measurable.",
-                "addMetric": "Add metric",
-                "edit": "Edit",
-                "cancel": "Cancel",
-                "save": "Save scorecard",
+                "title": "记分卡",
+                "empty": "还没有指标。添加量化目标，即可衡量此代理的产出。",
+                "addMetric": "添加指标",
+                "edit": "编辑",
+                "cancel": "取消",
+                "save": "保存记分卡",
                 "statuses": {
-                    "exceeded": "Exceeded",
-                    "onTrack": "On track",
-                    "behind": "Behind",
-                    "critical": "Critical"
+                    "exceeded": "超额完成",
+                    "onTrack": "进展顺利",
+                    "behind": "落后于目标",
+                    "critical": "严重"
                 },
                 "fields": {
-                    "label": "Metric",
-                    "target": "Target",
-                    "current": "Current",
-                    "floor": "Floor",
-                    "stretch": "Stretch",
-                    "period": "Period"
+                    "label": "指标",
+                    "target": "目标",
+                    "current": "当前",
+                    "floor": "下限",
+                    "stretch": "挑战目标",
+                    "period": "周期"
                 },
                 "periods": {
-                    "weekly": "Weekly",
-                    "monthly": "Monthly",
-                    "quarterly": "Quarterly"
+                    "weekly": "每周",
+                    "monthly": "每月",
+                    "quarterly": "每季度"
                 },
-                "saved": "Scorecard saved",
+                "saved": "记分卡已保存",
                 "errors": {
-                    "labelRequired": "Every metric needs a label",
-                    "numbersRequired": "Targets and values must be numbers",
-                    "saveFailed": "Could not save scorecard"
+                    "labelRequired": "每个指标都需要名称",
+                    "numbersRequired": "目标和数值必须是数字",
+                    "saveFailed": "无法保存记分卡"
                 }
             },
-            "orDivider": "Or",
-            "createManually": "Create Agent Manually",
+            "orDivider": "或",
+            "createManually": "手动创建代理",
             "prompt": {
-                "label": "Describe the Agent you want",
-                "minLength": "Describe your Agent in a few more words.",
-                "submitTitle": "Build this Agent",
+                "label": "描述您想要的代理",
+                "minLength": "请再多写几个字来描述您的代理。",
+                "submitTitle": "构建此代理",
                 "examples": {
                     "researchAssistant": "例如“收集 AI 安全论文并每周进行总结的研究助手”",
                     "contentEditor": "例如“用统一语气改写我们目录描述的内容编辑”",
@@ -1487,77 +1584,83 @@
                 }
             },
             "chips": {
-                "viewAll": "View All",
-                "ariaLabel": "Pick an Agent template"
+                "viewAll": "查看全部",
+                "ariaLabel": "选择代理模板"
             },
             "catalog": {
-                "allTemplates": "All templates",
-                "yourTemplates": "Your templates",
-                "yourTemplatesEmpty": "Agents you create will appear here as reusable templates.",
-                "openInWizard": "Open in wizard",
-                "browsePage": "Open the full template browser"
+                "allTemplates": "所有模板",
+                "yourTemplates": "您的模板",
+                "yourTemplatesEmpty": "您创建的代理会作为可重复使用的模板显示在这里。",
+                "openInWizard": "在向导中打开",
+                "browsePage": "打开完整的模板浏览页面"
             },
             "pageTabs": {
-                "agents": "Agents",
+                "agents": "代理",
                 "sessions": "会话",
                 "archived": "已归档",
-                "teams": "Teams"
+                "teams": "团队"
             },
             "sessions": {
-                "title": "Sessions",
-                "subtitle": "Every agent run across your Agents and Works — live activity, tokens, cost and quality gates in one place.",
+                "title": "会话",
+                "subtitle": "您的代理和 Work 中的每次代理运行：实时活动、令牌、费用和质量门禁，尽在一处。",
+                "openInRuns": "在运行记录中打开",
                 "status": {
-                    "queued": "Queued",
-                    "running": "Running",
-                    "completed": "Completed",
-                    "failed": "Failed",
-                    "cancelled": "Cancelled"
+                    "queued": "排队中",
+                    "running": "运行中",
+                    "completed": "已完成",
+                    "failed": "失败",
+                    "cancelled": "已取消"
                 },
-                "awaitingInput": "Awaiting input",
-                "queuedConcurrency": "Waiting for a concurrency slot",
-                "tokens": "{count} tokens",
-                "attach": "Attach",
-                "notStarted": "Not started",
-                "filterStatusAll": "All statuses",
-                "filterWorkAll": "All Works",
-                "groupByWork": "Group by Work",
-                "noWork": "No Work",
-                "emptyTitle": "No sessions yet",
-                "emptyBody": "Runs appear here as soon as an agent starts working. Queued sessions are waiting for a free concurrency slot, running sessions are actively working, and sessions awaiting input need a reply before they continue.",
+                "awaitingInput": "等待输入",
+                "queuedConcurrency": "正在等待并发槽位",
+                "tokens": "{count} 个令牌",
+                "attach": "接入终端",
+                "notStarted": "未开始",
+                "filterStatusAll": "所有状态",
+                "filterWorkAll": "所有 Work",
+                "groupByWork": "按 Work 分组",
+                "noWork": "无 Work",
+                "emptyTitle": "还没有会话",
+                "emptyBody": "代理一开始工作，运行就会显示在这里。排队中的会话正在等待空闲的并发槽位，运行中的会话正在工作，等待输入的会话需要得到回复后才会继续。",
                 "detail": {
-                    "title": "Session detail",
-                    "backToSessions": "Back to sessions",
-                    "refresh": "Refresh",
-                    "openTerminal": "Open terminal",
-                    "viewTask": "View task",
-                    "viewTaskNamed": "Task: {title}",
-                    "messagesChip": "{count} messages",
-                    "toolCallsChip": "{count} tool calls",
-                    "filesChip": "{count} files",
-                    "filesTouched": "Files touched",
-                    "filesCountOnly": "{count} files changed (paths were not recorded for this run)",
-                    "timeline": "Timeline",
-                    "emptyTimeline": "No timeline entries were captured for this run yet.",
-                    "loadMore": "Load more entries",
-                    "captureTruncated": "Older entries were omitted — the capture cap for this run was reached.",
-                    "roleUser": "You",
-                    "roleAgent": "Agent",
-                    "unknownTool": "tool",
-                    "toolError": "error",
-                    "toolArgs": "Arguments",
-                    "toolResult": "Result",
-                    "noPreview": "No preview was captured for this call.",
-                    "previewTruncated": "Preview truncated",
-                    "callId": "Call ID",
-                    "chatMessage": "Chat message",
-                    "memorySession": "Memory session",
-                    "steerPlaceholder": "Send a message to this run…",
-                    "steerSend": "Send",
-                    "steerQueued": "Message queued — it will be injected into the live run.",
-                    "steerNewRun": "This run already finished — start a new run to continue.",
-                    "interrupt": "Interrupt",
-                    "cancel": "Cancel",
-                    "runBy": "Run by {agent}"
+                    "title": "会话详情",
+                    "backToSessions": "返回会话",
+                    "refresh": "刷新",
+                    "openTerminal": "打开终端",
+                    "viewTask": "查看任务",
+                    "viewTaskNamed": "任务：{title}",
+                    "messagesChip": "{count} 条消息",
+                    "toolCallsChip": "{count} 次工具调用",
+                    "filesChip": "{count} 个文件",
+                    "filesTouched": "涉及的文件",
+                    "filesCountOnly": "更改了 {count} 个文件（此次运行未记录路径）",
+                    "timeline": "时间线",
+                    "emptyTimeline": "尚未记录此次运行的时间线条目。",
+                    "loadMore": "加载更多条目",
+                    "captureTruncated": "较早的条目已省略：已达到此次运行的记录上限。",
+                    "roleUser": "您",
+                    "roleAgent": "代理",
+                    "unknownTool": "工具",
+                    "toolError": "错误",
+                    "toolArgs": "参数",
+                    "toolResult": "结果",
+                    "noPreview": "未记录此次调用的预览。",
+                    "previewTruncated": "预览已截断",
+                    "callId": "调用 ID",
+                    "chatMessage": "聊天消息",
+                    "memorySession": "记忆会话",
+                    "steerPlaceholder": "向此次运行发送消息…",
+                    "steerSend": "发送",
+                    "steerQueued": "消息已排队，将传入正在进行的运行。",
+                    "steerNewRun": "此次运行已结束。请开始新的运行以继续。",
+                    "interrupt": "中断",
+                    "cancel": "取消",
+                    "runBy": "由 {agent} 运行",
+                    "receiptHeading": "运行明细"
+                },
+                "viewToggle": {
+                    "sessions": "会话",
+                    "ledger": "台账"
                 }
             },
             "archived": {
@@ -1593,24 +1696,24 @@
                 "error": "无法删除该代理"
             },
             "collaborators": {
-                "title": "Collaborator Agents",
-                "description": "Select which agents this agent can spawn as collaborators for subtasks. Delegations to agents that are not enabled here are refused.",
-                "empty": "No other agents yet. Create another agent to enable it as a collaborator.",
-                "enabledCount": "{count} enabled",
-                "noTitle": "No role set",
-                "toggleFailed": "Could not update collaborator",
-                "reset": "Clear rule",
-                "legacyNote": "With no collaborators enabled, this agent can only delegate subtasks to itself."
+                "title": "协作代理",
+                "description": "选择此代理可以生成哪些代理作为子任务的协作者。向未在此处启用的代理进行的委派会被拒绝。",
+                "empty": "还没有其他代理。请再创建一个代理，以便将其启用为协作者。",
+                "enabledCount": "已启用 {count} 个",
+                "noTitle": "未设置角色",
+                "toggleFailed": "无法更新协作者",
+                "reset": "清除规则",
+                "legacyNote": "未启用任何协作者时，此代理只能将子任务委派给自己。"
             },
             "mcpServers": {
-                "title": "MCP Servers",
-                "subtitle": "Choose which MCP connections this agent can use. Tenant-wide connections are inherited unless overridden here.",
-                "activeCount": "{count} active",
-                "empty": "No MCP connections configured. Add one under Settings → Connections.",
-                "inherited": "Inherited",
-                "overridden": "Override",
-                "connectionDisabled": "Connection disabled",
-                "revert": "Revert"
+                "title": "MCP 服务器",
+                "subtitle": "选择此代理可以使用哪些 MCP 连接。除非在此处覆盖，否则会继承整个租户的连接。",
+                "activeCount": "{count} 个有效",
+                "empty": "尚未配置 MCP 连接。请在 设置 → 连接 中添加。",
+                "inherited": "继承",
+                "overridden": "已覆盖",
+                "connectionDisabled": "连接已禁用",
+                "revert": "还原"
             },
             "capabilities": {
                 "title": "能力",
@@ -1642,32 +1745,32 @@
                     "empty": "尚未绑定任何技能。"
                 },
                 "mcp": {
-                    "title": "MCP Connections",
-                    "description": "Which MCP connections this agent can use. Tenant-wide connections are inherited unless this agent overrides them.",
-                    "inherited": "Inherited from tenant",
-                    "overridden": "Override",
-                    "connectionDisabled": "Connection disabled",
-                    "revert": "Reset to inherited",
-                    "manage": "Manage MCP servers",
-                    "empty": "No MCP connections configured. Add one under Settings → Connections."
+                    "title": "MCP 连接",
+                    "description": "此代理可以使用哪些 MCP 连接。除非此代理进行覆盖，否则会继承整个租户的连接。",
+                    "inherited": "继承自租户",
+                    "overridden": "已覆盖",
+                    "connectionDisabled": "连接已禁用",
+                    "revert": "重置为继承",
+                    "manage": "管理 MCP 服务器",
+                    "empty": "尚未配置 MCP 连接。请在 设置 → 连接 中添加。"
                 },
                 "repositories": {
-                    "title": "Repositories",
-                    "description": "Repositories from your registry this agent can work in. Repositories derived from a Work are managed with that Work and shown read-only here.",
-                    "source": "From {source}",
-                    "attached": "Attached",
-                    "notAttached": "Not attached",
-                    "manage": "Manage repositories",
-                    "empty": "No repositories in your registry yet.",
-                    "toggleError": "Failed to update repository attachment"
+                    "title": "仓库",
+                    "description": "您已登记的仓库中，此代理可以在其中工作的仓库。来自某个 Work 的仓库随该 Work 一起管理，在此处仅以只读方式显示。",
+                    "source": "来源：{source}",
+                    "attached": "已附加",
+                    "notAttached": "未附加",
+                    "manage": "管理仓库",
+                    "empty": "您还没有已登记的仓库。",
+                    "toggleError": "更新仓库附加状态失败"
                 },
                 "environment": {
-                    "title": "Environment",
-                    "description": "The runtime recipe this agent runs in. Only published environments can be assigned.",
-                    "none": "None (default)",
-                    "manage": "Manage environments",
-                    "empty": "No published environments yet. Create one under Settings → Environments.",
-                    "saved": "Environment updated"
+                    "title": "环境",
+                    "description": "此代理运行时所用的运行时配方。只能分配已发布的环境。",
+                    "none": "无（默认）",
+                    "manage": "管理环境",
+                    "empty": "还没有已发布的环境。请在 设置 → 环境 中创建。",
+                    "saved": "环境已更新"
                 },
                 "initScript": {
                     "title": "初始化脚本",
@@ -1679,34 +1782,64 @@
                     "tooLong": "初始化脚本超过 16 KB。"
                 },
                 "fleet": {
-                    "title": "Execution",
-                    "description": "Where this agent's work runs when machines are enrolled in your Fleet: pin the agent to one of your nodes, and see the routing rule in force for your account.",
-                    "manage": "Manage fleet",
-                    "nodeLabel": "Preferred node",
-                    "nodeHelper": "With a node chosen, this agent's jobs are leased only by that machine — pick the one that holds the checkout, the credentials or the hardware the work needs. Any node lets whichever of your machines is free take them.",
-                    "anyNode": "Any node",
-                    "missingNode": "A node that is no longer enrolled",
-                    "hintOffline": "{name} is offline. Jobs for this agent will wait until it reports in again.",
-                    "hintDraining": "{name} is drained (paused or disabled). Jobs for this agent will wait until it returns to service.",
-                    "hintMissing": "The preferred node was removed from your fleet. Jobs for this agent would wait for a machine that no longer exists — pick another node, or Any node.",
-                    "noNodes": "No machines are enrolled in your Fleet yet, so there is nothing to pin this agent to.",
-                    "noNodesLink": "Enroll a machine in Settings → Fleet",
-                    "affinityPersonalScope": "A preferred node can be set for Organization agents only. Switch to an Organization workspace to pin this agent to a machine.",
-                    "affinityUnavailable": "The preferred node could not be loaded right now. Reload the page to try again.",
-                    "saved": "Preferred node saved",
-                    "cleared": "Preferred node cleared — any of your nodes can take this agent's work",
-                    "routingLabel": "Execution routing",
-                    "routingAccountDefault": "Your account default.",
-                    "routingPlatformDefault": "Platform default — nothing is configured for your account yet.",
-                    "routingOverrides": "{count, plural, one {# Work or Goal override takes} other {# Work or Goal overrides take}} precedence for runs in their own scope.",
-                    "routingUnavailable": "Execution routing could not be loaded right now.",
-                    "routingChange": "Change in Settings → Fleet"
+                    "title": "执行位置",
+                    "description": "当您的 Fleet 中有已注册的机器时，此代理的工作在哪里运行：将代理固定到您的某个节点，并查看对您的账户生效的路由规则。",
+                    "manage": "管理 Fleet",
+                    "nodeLabel": "首选节点",
+                    "nodeHelper": "选择节点后，此代理的作业只会分配给该机器。请选择拥有这项工作所需的工作副本、凭据或硬件的机器。选择“任意节点”时，您的任何一台空闲机器都可以接手作业。",
+                    "anyNode": "任意节点",
+                    "missingNode": "已不再注册的节点",
+                    "hintOffline": "{name} 处于离线状态。此代理的作业将一直等待，直到它重新签到。",
+                    "hintDraining": "{name} 已排空（已暂停或已禁用）。此代理的作业将一直等待，直到它恢复服务。",
+                    "hintMissing": "首选节点已从您的 Fleet 中移除。此代理的作业会等待一台已不存在的机器。请选择其他节点或“任意节点”。",
+                    "noNodes": "您的 Fleet 中尚未注册任何机器，因此没有可供固定此代理的机器。",
+                    "noNodesLink": "在 设置 → Fleet 中注册机器",
+                    "affinityPersonalScope": "只能为组织的代理设置首选节点。要将此代理固定到某台机器，请切换到组织工作区。",
+                    "affinityUnavailable": "目前无法加载首选节点。请重新加载页面后重试。",
+                    "saved": "首选节点已保存",
+                    "cleared": "首选节点已清除，您的任何节点都可以接手此代理的工作",
+                    "routingLabel": "执行路由",
+                    "routingAccountDefault": "您账户的默认设置。",
+                    "routingPlatformDefault": "平台默认设置，您的账户尚未配置任何内容。",
+                    "routingOverrides": "{count, plural, other {有 # 项 Work 或目标覆盖设置，在各自范围内的运行中优先生效。}}",
+                    "routingUnavailable": "目前无法加载执行路由。",
+                    "routingChange": "在 设置 → Fleet 中更改"
+                },
+                "accessLevels": {
+                    "title": "访问级别",
+                    "description": "对于每个提供访问级别的提供商，选择此代理可以通过它做什么。建议从较小的范围开始，之后无需重新连接即可放宽。",
+                    "pickerLabel": "{provider} 的访问级别",
+                    "levels": {
+                        "read": "只读",
+                        "write": "读取和写入"
+                    },
+                    "levelHints": {
+                        "read": "查询信息，从不更改任何内容。",
+                        "write": "查询信息并进行更改。"
+                    },
+                    "narrowed": "实际生效：{level}（被以下级别的设置收窄：{scope}）",
+                    "none": "无访问权限",
+                    "scopes": {
+                        "default": "平台",
+                        "tenant": "租户",
+                        "organization": "组织",
+                        "work": "Work",
+                        "agent": "代理"
+                    },
+                    "unavailable": "无法加载当前的访问级别。",
+                    "reapproval": "代理要通过 {provider} 进行更改，还需要再批准一次。",
+                    "reapprovalLink": "在“插件”中重新连接",
+                    "saved": "{provider} 的访问级别已保存",
+                    "appliesNext": "更改将在此代理下次调用工具时生效，不会重启任何内容。",
+                    "blockedByExistingRule": "被现有规则阻止：{rules}。访问级别绝不会移除在此代理上添加的规则。要使用此级别，请重新开启该工具。"
                 }
             },
-            "agentsChartCta": "Agents Chart",
+            "messageAgent": "给 {agent} 发消息",
+            "subTabsLabel": "代理分区",
+            "agentsChartCta": "代理组织架构图",
             "skillsBlock": {
-                "title": "Skills",
-                "subtitle": "Skills your Agents can use — installed, available in the catalog, and custom ones you wrote."
+                "title": "技能",
+                "subtitle": "您的代理可以使用的技能：已安装的、目录中提供的，以及您自己编写的自定义技能。"
             }
         },
         "runsPage": {
@@ -12743,10 +12876,10 @@
             "startFailed": "Could not start a terminal session for this run."
         },
         "jobRuntimeBanner": {
-            "title": "Background job runtime is not configured.",
-            "message": "Agent runs cannot execute on this install until a job runtime (e.g. Trigger.dev credentials) is set up.",
-            "docsLink": "Setup guide",
-            "dismiss": "Dismiss"
+            "title": "未配置后台作业运行时。",
+            "message": "在设置好作业运行时（例如 Trigger.dev 凭据）之前，此安装环境无法执行代理运行。",
+            "docsLink": "设置指南",
+            "dismiss": "关闭"
         },
         "runner": {
             "label": "Runner",
@@ -13118,11 +13251,11 @@
             }
         },
         "agentsChartPage": {
-            "title": "Agents Chart",
-            "subtitle": "How your Agents are organized — teams and reporting lines, without human members.",
-            "backToAgents": "Back to Agents",
-            "empty": "No Agents yet. Create an Agent and it will appear here.",
-            "noOrg": "Create an Organization first — the Agents Chart is drawn per Organization."
+            "title": "代理组织架构图",
+            "subtitle": "您的代理如何组织：团队和汇报关系，不含人类成员。",
+            "backToAgents": "返回代理",
+            "empty": "还没有代理。创建代理后，它会显示在这里。",
+            "noOrg": "请先创建一个组织。代理组织架构图按组织绘制。"
         },
         "appLauncher": {
             "controlLabel": "应用启动器",

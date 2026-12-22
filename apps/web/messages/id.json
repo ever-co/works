@@ -1312,16 +1312,16 @@
                 "noTitle": "(tanpa judul)",
                 "noCadence": "Tidak ada detak jantung",
                 "cadencePrefix": "Detak jantung:",
-                "runsOnSchedule": "Runs on schedule",
-                "runsOnScheduleNext": "Runs on schedule · next {time}",
-                "runsWhenAssigned": "Runs when assigned",
-                "lastRun": "Last run {time} · {status}",
-                "lastRunCompleted": "completed",
-                "lastRunFailed": "failed",
-                "lastRunCancelled": "cancelled",
-                "lastRunDispatchFailed": "could not start",
-                "lastRunRecoveredStuck": "recovered after getting stuck",
-                "lastRunUnknown": "unknown"
+                "runsOnSchedule": "Berjalan sesuai jadwal",
+                "runsOnScheduleNext": "Berjalan sesuai jadwal · berikutnya {time}",
+                "runsWhenAssigned": "Berjalan saat ditugaskan",
+                "lastRun": "Eksekusi terakhir {time} · {status}",
+                "lastRunCompleted": "selesai",
+                "lastRunFailed": "gagal",
+                "lastRunCancelled": "dibatalkan",
+                "lastRunDispatchFailed": "tidak dapat dimulai",
+                "lastRunRecoveredStuck": "dipulihkan setelah macet",
+                "lastRunUnknown": "tidak diketahui"
             },
             "tabs": {
                 "dashboard": "Dasbor",
@@ -1336,6 +1336,103 @@
                 "capabilities": "Kemampuan",
                 "computer": "Komputer",
                 "inbox": "Kotak masuk"
+            },
+            "email": {
+                "policy": {
+                    "title": "Kebijakan pengiriman",
+                    "description": "Apakah email agen ini menunggu Anda, dan berapa banyak yang boleh dikirimnya. Batas diperiksa saat pesan dikirim: apa pun yang ditulis agen tidak dapat menaikkannya.",
+                    "modeLabel": "Persetujuan",
+                    "modeDraftReview": "Draf untuk ditinjau: tidak ada yang dikirim sampai Anda menyetujuinya",
+                    "modeAutoSend": "Kirim otomatis: agen mengirim sendiri, dalam batas di bawah",
+                    "modeSource": {
+                        "platform": "Saat ini: default platform",
+                        "organization": "Saat ini: default organisasi Anda",
+                        "inbox": "Diatur untuk agen ini"
+                    },
+                    "autoSendConfirm": "Matikan langkah persetujuan? Agen ini akan mengirim email tanpa menunjukkannya kepada Anda terlebih dahulu. Batas pengiriman tetap berlaku.",
+                    "keepGate": "Pertahankan langkah persetujuan",
+                    "turnItOff": "Matikan langkah ini",
+                    "limitsTitle": "Batas pengiriman",
+                    "limitsHint": "Kosongkan kolom untuk mewarisi nilainya. Setelah agen ini memiliki pengaturan sendiri, batas yang tidak ditetapkan di tempat lain memakai angka yang direkomendasikan. 0 berarti tanpa batas untuk agen ini.",
+                    "enforcedOff": "Batas pengiriman dimatikan untuk penerapan ini.",
+                    "pausedUntil": "Dijeda: batas harian tercapai. Pengiriman berlanjut dengan sendirinya pada pukul {time}.",
+                    "usage": "{used} dari {cap}",
+                    "usageUnlimited": "{used} · tanpa batas",
+                    "sourceLabel": "sumber: {source}",
+                    "source": {
+                        "platform": "platform",
+                        "organization": "organisasi Anda",
+                        "inbox": "agen ini",
+                        "recommended": "batas yang direkomendasikan",
+                        "unconfigured": "belum ada yang dikonfigurasi"
+                    },
+                    "noLimitsTitle": "Tidak ada batas pengiriman yang dikonfigurasi untuk agen ini",
+                    "noLimitsConfigured": "Tidak ada yang menetapkan batas untuk agen ini: tidak pengaturannya sendiri, organisasinya, maupun penerapan ini. Jadi, agen ini terus mengirim persis seperti sebelumnya, tanpa batas sendiri. Terapkan batas yang direkomendasikan untuk melindunginya: {daily} pengiriman per 24 jam, {perMinute} per menit, {recipients} penerima per 5 menit, dan {perMessage} penerima per pesan.",
+                    "applyRecommended": "Terapkan batas yang direkomendasikan",
+                    "recommendedApplied": "Batas yang direkomendasikan telah diterapkan",
+                    "notConfigured": "Tanpa batas: belum dikonfigurasi",
+                    "usageNotConfigured": "{used} · tanpa batas: belum dikonfigurasi",
+                    "windows": {
+                        "recipientsPerMessage": "Penerima per pesan",
+                        "inboxBurst": "Pengiriman dalam satu menit terakhir",
+                        "inboxRecipients": "Penerima dalam 5 menit terakhir",
+                        "inboxDaily": "Pengiriman dalam 24 jam terakhir",
+                        "workspaceDaily": "Pengiriman akun dalam 24 jam terakhir",
+                        "workspaceMonthly": "Pengiriman akun dalam 30 hari terakhir"
+                    },
+                    "fields": {
+                        "dailySendCap": "Pengiriman per 24 jam",
+                        "burstSendCap": "Pengiriman per menit",
+                        "recipientBurstCap": "Penerima per 5 menit",
+                        "recipientsPerMessageCap": "Penerima per pesan"
+                    },
+                    "inheritPlaceholder": "Warisi",
+                    "invalidNumber": "Masukkan bilangan bulat 0 atau lebih, atau biarkan kosong.",
+                    "save": "Simpan",
+                    "saving": "Menyimpan…",
+                    "saved": "Kebijakan pengiriman disimpan",
+                    "saveFailed": "Tidak dapat menyimpan kebijakan pengiriman."
+                },
+                "addresses": {
+                    "title": "Alamat",
+                    "description": "Alamat email Anda yang dipakai agen ini untuk mengirim dan untuk menerima.",
+                    "empty": "Belum ada alamat yang ditetapkan untuk agen ini.",
+                    "noAddresses": "Anda belum memiliki alamat email.",
+                    "manage": "Kelola alamat email",
+                    "usedFor": "Digunakan untuk",
+                    "sending": "Mengirim",
+                    "receiving": "Menerima",
+                    "choose": "Pilih alamat",
+                    "add": "Tetapkan",
+                    "remove": "Hapus",
+                    "duplicate": "Alamat itu sudah ditetapkan untuk penggunaan tersebut.",
+                    "failed": "Tidak dapat memperbarui alamat agen ini."
+                },
+                "drafts": {
+                    "status": {
+                        "received": "Diterima",
+                        "draft": "Draf",
+                        "revising": "Sedang direvisi",
+                        "scheduled": "Terjadwal",
+                        "sending": "Sedang dikirim",
+                        "sent": "Terkirim",
+                        "failed": "Gagal",
+                        "escalated": "Dieskalasi",
+                        "discarded": "Dibuang",
+                        "blocked": "Diblokir"
+                    },
+                    "waiting": "{count, plural, other {# draf menunggu}} persetujuan Anda.",
+                    "approve": "Setujui & kirim",
+                    "discard": "Buang",
+                    "approved": "Disetujui: pesan telah dikirim.",
+                    "discarded": "Draf dibuang. Tidak ada yang dikirim.",
+                    "alreadyDecided": "Keputusan untuk draf ini sudah diambil.",
+                    "sendLimit": "Tidak dikirim: {used} dari {cap} ({limit}). Kapasitas tersedia lagi dalam sekitar {minutes} mnt.",
+                    "sendLimitRecipients": "Tidak dikirim: pesan ini memiliki {used} penerima dan batasnya {cap}.",
+                    "approvalRequired": "Pesan ini harus disetujui oleh seseorang sebelum dapat dikirim.",
+                    "kept": "Draf tetap disimpan.",
+                    "failed": "Tidak dapat mengirim draf ini."
+                }
             },
             "newDialog": {
                 "title": "Agen Baru",
@@ -1355,16 +1452,16 @@
                 "teamNone": "Tanpa tim",
                 "reportsToLabel": "Melapor kepada",
                 "reportsToNone": "Tanpa manajer",
-                "parentLabel": "Pick a {scope}",
-                "parentPlaceholder": "Select…",
-                "parentRequired": "Pick a parent to continue.",
-                "noMissions": "You don't have any Missions yet — create one to scope an Agent here.",
-                "noWorks": "You don't have any Works yet — create one to scope an Agent here.",
-                "noIdeas": "You don't have any Ideas yet — add one to scope an Agent here.",
-                "templateStepTitle": "Start from a template (optional)",
-                "startFromScratch": "Start from scratch",
-                "pickParentHint": "Pick a {scope} above to continue, or choose Workspace scope.",
-                "nextDisabledReason": "Pick a parent or choose Workspace scope to continue."
+                "parentLabel": "Pilih: {scope}",
+                "parentPlaceholder": "Pilih…",
+                "parentRequired": "Untuk melanjutkan, pilih misi, Work, atau ide yang menaungi agen ini.",
+                "noMissions": "Anda belum memiliki misi. Buat satu untuk membatasi cakupan agen pada misi itu.",
+                "noWorks": "Anda belum memiliki Work. Buat satu untuk membatasi cakupan agen pada Work itu.",
+                "noIdeas": "Anda belum memiliki ide. Tambahkan satu untuk membatasi cakupan agen pada ide itu.",
+                "templateStepTitle": "Mulai dari templat (opsional)",
+                "startFromScratch": "Mulai dari nol",
+                "pickParentHint": "Untuk melanjutkan, pilih di atas: {scope}. Atau pilih cakupan “Ruang kerja”.",
+                "nextDisabledReason": "Untuk melanjutkan, pilih misi, Work, atau ide yang menaungi agen ini, atau pilih cakupan “Ruang kerja”."
             },
             "settings": {
                 "identity": {
@@ -1441,44 +1538,44 @@
                 }
             },
             "scorecard": {
-                "title": "Scorecard",
-                "empty": "No metrics yet. Add quantified goals so this Agent's output is measurable.",
-                "addMetric": "Add metric",
-                "edit": "Edit",
-                "cancel": "Cancel",
-                "save": "Save scorecard",
+                "title": "Kartu skor",
+                "empty": "Belum ada metrik. Tambahkan sasaran berupa angka agar hasil kerja agen ini dapat diukur.",
+                "addMetric": "Tambah metrik",
+                "edit": "Ubah",
+                "cancel": "Batal",
+                "save": "Simpan kartu skor",
                 "statuses": {
-                    "exceeded": "Exceeded",
-                    "onTrack": "On track",
-                    "behind": "Behind",
-                    "critical": "Critical"
+                    "exceeded": "Melampaui target",
+                    "onTrack": "Sesuai jalur",
+                    "behind": "Tertinggal dari target",
+                    "critical": "Kritis"
                 },
                 "fields": {
-                    "label": "Metric",
+                    "label": "Metrik",
                     "target": "Target",
-                    "current": "Current",
-                    "floor": "Floor",
-                    "stretch": "Stretch",
-                    "period": "Period"
+                    "current": "Saat ini",
+                    "floor": "Batas minimum",
+                    "stretch": "Target ambisius",
+                    "period": "Periode"
                 },
                 "periods": {
-                    "weekly": "Weekly",
-                    "monthly": "Monthly",
-                    "quarterly": "Quarterly"
+                    "weekly": "Mingguan",
+                    "monthly": "Bulanan",
+                    "quarterly": "Triwulanan"
                 },
-                "saved": "Scorecard saved",
+                "saved": "Kartu skor disimpan",
                 "errors": {
-                    "labelRequired": "Every metric needs a label",
-                    "numbersRequired": "Targets and values must be numbers",
-                    "saveFailed": "Could not save scorecard"
+                    "labelRequired": "Setiap metrik harus memiliki nama",
+                    "numbersRequired": "Target dan nilai harus berupa angka",
+                    "saveFailed": "Tidak dapat menyimpan kartu skor"
                 }
             },
-            "orDivider": "Or",
-            "createManually": "Create Agent Manually",
+            "orDivider": "Atau",
+            "createManually": "Buat Agen Secara Manual",
             "prompt": {
-                "label": "Describe the Agent you want",
-                "minLength": "Describe your Agent in a few more words.",
-                "submitTitle": "Build this Agent",
+                "label": "Jelaskan agen yang Anda inginkan",
+                "minLength": "Jelaskan agen Anda dengan beberapa kata lagi.",
+                "submitTitle": "Buat agen ini",
                 "examples": {
                     "researchAssistant": "mis. \"Asisten riset yang mengumpulkan makalah keamanan AI dan merangkumnya setiap minggu\"",
                     "contentEditor": "mis. \"Editor konten yang menulis ulang deskripsi direktori kami dengan gaya yang konsisten\"",
@@ -1487,77 +1584,83 @@
                 }
             },
             "chips": {
-                "viewAll": "View All",
-                "ariaLabel": "Pick an Agent template"
+                "viewAll": "Lihat semua",
+                "ariaLabel": "Pilih templat agen"
             },
             "catalog": {
-                "allTemplates": "All templates",
-                "yourTemplates": "Your templates",
-                "yourTemplatesEmpty": "Agents you create will appear here as reusable templates.",
-                "openInWizard": "Open in wizard",
-                "browsePage": "Open the full template browser"
+                "allTemplates": "Semua templat",
+                "yourTemplates": "Templat Anda",
+                "yourTemplatesEmpty": "Agen yang Anda buat akan muncul di sini sebagai templat yang dapat digunakan kembali.",
+                "openInWizard": "Buka di wizard",
+                "browsePage": "Buka penjelajah templat lengkap"
             },
             "pageTabs": {
-                "agents": "Agents",
-                "sessions": "Sessions",
+                "agents": "Agen",
+                "sessions": "Sesi",
                 "archived": "Diarsipkan",
-                "teams": "Teams"
+                "teams": "Tim"
             },
             "sessions": {
-                "title": "Sessions",
-                "subtitle": "Every agent run across your Agents and Works — live activity, tokens, cost and quality gates in one place.",
+                "title": "Sesi",
+                "subtitle": "Setiap eksekusi agen di seluruh agen dan Works Anda: aktivitas langsung, token, biaya, dan gerbang kualitas di satu tempat.",
+                "openInRuns": "Buka di Eksekusi",
                 "status": {
-                    "queued": "Queued",
-                    "running": "Running",
-                    "completed": "Completed",
-                    "failed": "Failed",
-                    "cancelled": "Cancelled"
+                    "queued": "Dalam antrean",
+                    "running": "Berjalan",
+                    "completed": "Selesai",
+                    "failed": "Gagal",
+                    "cancelled": "Dibatalkan"
                 },
-                "awaitingInput": "Awaiting input",
-                "queuedConcurrency": "Waiting for a concurrency slot",
-                "tokens": "{count} tokens",
-                "attach": "Attach",
-                "notStarted": "Not started",
-                "filterStatusAll": "All statuses",
-                "filterWorkAll": "All Works",
-                "groupByWork": "Group by Work",
-                "noWork": "No Work",
-                "emptyTitle": "No sessions yet",
-                "emptyBody": "Runs appear here as soon as an agent starts working. Queued sessions are waiting for a free concurrency slot, running sessions are actively working, and sessions awaiting input need a reply before they continue.",
+                "awaitingInput": "Menunggu masukan",
+                "queuedConcurrency": "Menunggu slot eksekusi bersamaan",
+                "tokens": "Token: {count}",
+                "attach": "Gabung ke terminal",
+                "notStarted": "Belum dimulai",
+                "filterStatusAll": "Semua status",
+                "filterWorkAll": "Semua Works",
+                "groupByWork": "Kelompokkan menurut Work",
+                "noWork": "Tanpa Work",
+                "emptyTitle": "Belum ada sesi",
+                "emptyBody": "Eksekusi muncul di sini begitu agen mulai bekerja. Sesi dalam antrean menunggu slot eksekusi bersamaan yang kosong, sesi yang berjalan sedang aktif bekerja, dan sesi yang menunggu masukan memerlukan balasan sebelum berlanjut.",
                 "detail": {
-                    "title": "Session detail",
-                    "backToSessions": "Back to sessions",
-                    "refresh": "Refresh",
-                    "openTerminal": "Open terminal",
-                    "viewTask": "View task",
-                    "viewTaskNamed": "Task: {title}",
-                    "messagesChip": "{count} messages",
-                    "toolCallsChip": "{count} tool calls",
-                    "filesChip": "{count} files",
-                    "filesTouched": "Files touched",
-                    "filesCountOnly": "{count} files changed (paths were not recorded for this run)",
-                    "timeline": "Timeline",
-                    "emptyTimeline": "No timeline entries were captured for this run yet.",
-                    "loadMore": "Load more entries",
-                    "captureTruncated": "Older entries were omitted — the capture cap for this run was reached.",
-                    "roleUser": "You",
-                    "roleAgent": "Agent",
-                    "unknownTool": "tool",
-                    "toolError": "error",
-                    "toolArgs": "Arguments",
-                    "toolResult": "Result",
-                    "noPreview": "No preview was captured for this call.",
-                    "previewTruncated": "Preview truncated",
-                    "callId": "Call ID",
-                    "chatMessage": "Chat message",
-                    "memorySession": "Memory session",
-                    "steerPlaceholder": "Send a message to this run…",
-                    "steerSend": "Send",
-                    "steerQueued": "Message queued — it will be injected into the live run.",
-                    "steerNewRun": "This run already finished — start a new run to continue.",
-                    "interrupt": "Interrupt",
-                    "cancel": "Cancel",
-                    "runBy": "Run by {agent}"
+                    "title": "Detail sesi",
+                    "backToSessions": "Kembali ke sesi",
+                    "refresh": "Segarkan",
+                    "openTerminal": "Buka terminal",
+                    "viewTask": "Lihat tugas",
+                    "viewTaskNamed": "Tugas: {title}",
+                    "messagesChip": "Pesan: {count}",
+                    "toolCallsChip": "Panggilan alat: {count}",
+                    "filesChip": "Berkas: {count}",
+                    "filesTouched": "Berkas yang disentuh",
+                    "filesCountOnly": "Berkas yang berubah: {count} (jalurnya tidak dicatat untuk eksekusi ini)",
+                    "timeline": "Lini masa",
+                    "emptyTimeline": "Belum ada entri lini masa yang dicatat untuk eksekusi ini.",
+                    "loadMore": "Muat lebih banyak entri",
+                    "captureTruncated": "Entri lama tidak disertakan: eksekusi ini mencapai batas pencatatannya.",
+                    "roleUser": "Anda",
+                    "roleAgent": "Agen",
+                    "unknownTool": "alat",
+                    "toolError": "kesalahan",
+                    "toolArgs": "Argumen",
+                    "toolResult": "Hasil",
+                    "noPreview": "Tidak ada pratinjau yang dicatat untuk panggilan ini.",
+                    "previewTruncated": "Pratinjau dipotong",
+                    "callId": "ID panggilan",
+                    "chatMessage": "Pesan chat",
+                    "memorySession": "Sesi Memory",
+                    "steerPlaceholder": "Kirim pesan ke eksekusi ini…",
+                    "steerSend": "Kirim",
+                    "steerQueued": "Pesan masuk antrean: pesan akan dimasukkan ke eksekusi yang sedang berjalan.",
+                    "steerNewRun": "Eksekusi ini sudah selesai. Mulai eksekusi baru untuk melanjutkan.",
+                    "interrupt": "Interupsi",
+                    "cancel": "Batalkan",
+                    "runBy": "Dijalankan oleh {agent}",
+                    "receiptHeading": "Tanda terima"
+                },
+                "viewToggle": {
+                    "sessions": "Sesi",
+                    "ledger": "Buku besar"
                 }
             },
             "archived": {
@@ -1593,24 +1696,24 @@
                 "error": "Tidak dapat menghapus agen"
             },
             "collaborators": {
-                "title": "Collaborator Agents",
-                "description": "Select which agents this agent can spawn as collaborators for subtasks. Delegations to agents that are not enabled here are refused.",
-                "empty": "No other agents yet. Create another agent to enable it as a collaborator.",
-                "enabledCount": "{count} enabled",
-                "noTitle": "No role set",
-                "toggleFailed": "Could not update collaborator",
-                "reset": "Clear rule",
-                "legacyNote": "With no collaborators enabled, this agent can only delegate subtasks to itself."
+                "title": "Agen kolaborator",
+                "description": "Pilih agen mana yang dapat dijalankan agen ini sebagai kolaborator untuk subtugas. Pendelegasian ke agen yang tidak diaktifkan di sini ditolak.",
+                "empty": "Belum ada agen lain. Buat agen lain untuk mengaktifkannya sebagai kolaborator.",
+                "enabledCount": "{count} diaktifkan",
+                "noTitle": "Peran belum ditetapkan",
+                "toggleFailed": "Tidak dapat memperbarui kolaborator",
+                "reset": "Hapus aturan",
+                "legacyNote": "Jika tidak ada kolaborator yang diaktifkan, agen ini hanya dapat mendelegasikan subtugas kepada dirinya sendiri."
             },
             "mcpServers": {
-                "title": "MCP Servers",
-                "subtitle": "Choose which MCP connections this agent can use. Tenant-wide connections are inherited unless overridden here.",
-                "activeCount": "{count} active",
-                "empty": "No MCP connections configured. Add one under Settings → Connections.",
-                "inherited": "Inherited",
-                "overridden": "Override",
-                "connectionDisabled": "Connection disabled",
-                "revert": "Revert"
+                "title": "Server MCP",
+                "subtitle": "Pilih koneksi MCP mana yang dapat digunakan agen ini. Koneksi untuk seluruh tenant diwarisi kecuali ditimpa di sini.",
+                "activeCount": "{count} aktif",
+                "empty": "Belum ada koneksi MCP yang dikonfigurasi. Tambahkan di Pengaturan → Connections.",
+                "inherited": "Warisan",
+                "overridden": "Penimpaan",
+                "connectionDisabled": "Koneksi dinonaktifkan",
+                "revert": "Kembalikan"
             },
             "capabilities": {
                 "title": "Kemampuan",
@@ -1642,32 +1745,32 @@
                     "empty": "Belum ada keterampilan yang terikat."
                 },
                 "mcp": {
-                    "title": "MCP Connections",
-                    "description": "Which MCP connections this agent can use. Tenant-wide connections are inherited unless this agent overrides them.",
-                    "inherited": "Inherited from tenant",
-                    "overridden": "Override",
-                    "connectionDisabled": "Connection disabled",
-                    "revert": "Reset to inherited",
-                    "manage": "Manage MCP servers",
-                    "empty": "No MCP connections configured. Add one under Settings → Connections."
+                    "title": "Koneksi MCP",
+                    "description": "Koneksi MCP yang dapat digunakan agen ini. Koneksi untuk seluruh tenant diwarisi kecuali agen ini menimpanya.",
+                    "inherited": "Diwarisi dari tenant",
+                    "overridden": "Penimpaan",
+                    "connectionDisabled": "Koneksi dinonaktifkan",
+                    "revert": "Setel ulang ke warisan",
+                    "manage": "Kelola server MCP",
+                    "empty": "Belum ada koneksi MCP yang dikonfigurasi. Tambahkan di Pengaturan → Connections."
                 },
                 "repositories": {
-                    "title": "Repositories",
-                    "description": "Repositories from your registry this agent can work in. Repositories derived from a Work are managed with that Work and shown read-only here.",
-                    "source": "From {source}",
-                    "attached": "Attached",
-                    "notAttached": "Not attached",
-                    "manage": "Manage repositories",
-                    "empty": "No repositories in your registry yet.",
-                    "toggleError": "Failed to update repository attachment"
+                    "title": "Repositori",
+                    "description": "Repositori dari registri Anda tempat agen ini dapat bekerja. Repositori yang berasal dari sebuah Work dikelola bersama Work tersebut dan di sini hanya ditampilkan untuk dibaca.",
+                    "source": "Sumber: {source}",
+                    "attached": "Terlampir",
+                    "notAttached": "Tidak terlampir",
+                    "manage": "Kelola repositori",
+                    "empty": "Belum ada repositori di registri Anda.",
+                    "toggleError": "Gagal memperbarui lampiran repositori"
                 },
                 "environment": {
-                    "title": "Environment",
-                    "description": "The runtime recipe this agent runs in. Only published environments can be assigned.",
-                    "none": "None (default)",
-                    "manage": "Manage environments",
-                    "empty": "No published environments yet. Create one under Settings → Environments.",
-                    "saved": "Environment updated"
+                    "title": "Lingkungan",
+                    "description": "Resep runtime tempat agen ini berjalan. Hanya lingkungan yang telah dipublikasikan yang dapat ditetapkan.",
+                    "none": "Tidak ada (default)",
+                    "manage": "Kelola lingkungan",
+                    "empty": "Belum ada lingkungan yang dipublikasikan. Buat satu di Pengaturan → Environments.",
+                    "saved": "Lingkungan diperbarui"
                 },
                 "initScript": {
                     "title": "Skrip Init",
@@ -1679,34 +1782,64 @@
                     "tooLong": "Skrip init melebihi 16 KB."
                 },
                 "fleet": {
-                    "title": "Execution",
-                    "description": "Where this agent's work runs when machines are enrolled in your Fleet: pin the agent to one of your nodes, and see the routing rule in force for your account.",
-                    "manage": "Manage fleet",
-                    "nodeLabel": "Preferred node",
-                    "nodeHelper": "With a node chosen, this agent's jobs are leased only by that machine — pick the one that holds the checkout, the credentials or the hardware the work needs. Any node lets whichever of your machines is free take them.",
-                    "anyNode": "Any node",
-                    "missingNode": "A node that is no longer enrolled",
-                    "hintOffline": "{name} is offline. Jobs for this agent will wait until it reports in again.",
-                    "hintDraining": "{name} is drained (paused or disabled). Jobs for this agent will wait until it returns to service.",
-                    "hintMissing": "The preferred node was removed from your fleet. Jobs for this agent would wait for a machine that no longer exists — pick another node, or Any node.",
-                    "noNodes": "No machines are enrolled in your Fleet yet, so there is nothing to pin this agent to.",
-                    "noNodesLink": "Enroll a machine in Settings → Fleet",
-                    "affinityPersonalScope": "A preferred node can be set for Organization agents only. Switch to an Organization workspace to pin this agent to a machine.",
-                    "affinityUnavailable": "The preferred node could not be loaded right now. Reload the page to try again.",
-                    "saved": "Preferred node saved",
-                    "cleared": "Preferred node cleared — any of your nodes can take this agent's work",
-                    "routingLabel": "Execution routing",
-                    "routingAccountDefault": "Your account default.",
-                    "routingPlatformDefault": "Platform default — nothing is configured for your account yet.",
-                    "routingOverrides": "{count, plural, one {# Work or Goal override takes} other {# Work or Goal overrides take}} precedence for runs in their own scope.",
-                    "routingUnavailable": "Execution routing could not be loaded right now.",
-                    "routingChange": "Change in Settings → Fleet"
+                    "title": "Tempat eksekusi",
+                    "description": "Tempat pekerjaan agen ini berjalan saat ada mesin yang terdaftar di Fleet Anda: sematkan agen ke salah satu node Anda, dan lihat aturan perutean yang berlaku untuk akun Anda.",
+                    "manage": "Kelola fleet",
+                    "nodeLabel": "Node pilihan",
+                    "nodeHelper": "Jika sebuah node dipilih, job agen ini hanya diberikan ke mesin tersebut: pilih mesin yang menyimpan checkout, kredensial, atau perangkat keras yang dibutuhkan pekerjaan itu. “Node mana pun” memungkinkan mesin Anda yang sedang kosong mengambilnya.",
+                    "anyNode": "Node mana pun",
+                    "missingNode": "Node yang tidak lagi terdaftar",
+                    "hintOffline": "{name} terputus. Job untuk agen ini akan menunggu sampai node itu melapor lagi.",
+                    "hintDraining": "{name} dikosongkan (dijeda atau dinonaktifkan). Job untuk agen ini akan menunggu sampai node itu kembali beroperasi.",
+                    "hintMissing": "Node pilihan telah dihapus dari fleet Anda. Job untuk agen ini akan menunggu mesin yang sudah tidak ada: pilih node lain, atau “Node mana pun”.",
+                    "noNodes": "Belum ada mesin yang terdaftar di Fleet Anda, jadi belum ada tempat untuk menyematkan agen ini.",
+                    "noNodesLink": "Daftarkan mesin di Pengaturan → Fleet",
+                    "affinityPersonalScope": "Node pilihan hanya dapat diatur untuk agen organisasi. Beralihlah ke ruang kerja organisasi untuk menyematkan agen ini ke sebuah mesin.",
+                    "affinityUnavailable": "Node pilihan tidak dapat dimuat saat ini. Muat ulang halaman untuk mencoba lagi.",
+                    "saved": "Node pilihan disimpan",
+                    "cleared": "Pilihan node dikosongkan: node Anda yang mana pun dapat mengambil pekerjaan agen ini",
+                    "routingLabel": "Perutean eksekusi",
+                    "routingAccountDefault": "Default akun Anda.",
+                    "routingPlatformDefault": "Default platform: belum ada yang dikonfigurasi untuk akun Anda.",
+                    "routingOverrides": "{count, plural, other {# penimpaan Work atau sasaran lebih diutamakan}} untuk eksekusi dalam cakupannya sendiri.",
+                    "routingUnavailable": "Perutean eksekusi tidak dapat dimuat saat ini.",
+                    "routingChange": "Ubah di Pengaturan → Fleet"
+                },
+                "accessLevels": {
+                    "title": "Tingkat akses",
+                    "description": "Pilih apa yang boleh dilakukan agen ini melalui setiap penyedia yang menawarkan tingkat akses. Mulai dari akses yang sempit: Anda dapat memperluasnya nanti tanpa menghubungkan ulang.",
+                    "pickerLabel": "Tingkat akses untuk {provider}",
+                    "levels": {
+                        "read": "Hanya baca",
+                        "write": "Baca dan tulis"
+                    },
+                    "levelHints": {
+                        "read": "Melihat informasi. Tidak pernah mengubah apa pun.",
+                        "write": "Melihat informasi dan membuat perubahan."
+                    },
+                    "narrowed": "Yang berlaku: {level}. Dipersempit oleh pengaturan dengan cakupan: {scope}.",
+                    "none": "Tanpa akses",
+                    "scopes": {
+                        "default": "platform",
+                        "tenant": "tenant",
+                        "organization": "organisasi",
+                        "work": "Work",
+                        "agent": "agen"
+                    },
+                    "unavailable": "Tingkat akses saat ini tidak dapat dimuat.",
+                    "reapproval": "{provider} memerlukan satu persetujuan lagi sebelum agen dapat membuat perubahan dengannya.",
+                    "reapprovalLink": "Hubungkan ulang di Plugin",
+                    "saved": "Tingkat akses untuk {provider} disimpan",
+                    "appliesNext": "Perubahan berlaku pada panggilan alat berikutnya oleh agen ini. Tidak ada yang dimulai ulang.",
+                    "blockedByExistingRule": "Diblokir oleh aturan yang sudah ada: {rules}. Tingkat akses tidak pernah menghapus aturan yang ditambahkan pada agen ini. Hidupkan kembali alat tersebut untuk memakai tingkat ini."
                 }
             },
-            "agentsChartCta": "Agents Chart",
+            "messageAgent": "Kirim pesan ke {agent}",
+            "subTabsLabel": "Bagian Agen",
+            "agentsChartCta": "Bagan Agen",
             "skillsBlock": {
-                "title": "Skills",
-                "subtitle": "Skills your Agents can use — installed, available in the catalog, and custom ones you wrote."
+                "title": "Keterampilan",
+                "subtitle": "Keterampilan yang dapat digunakan agen Anda: yang terpasang, yang tersedia di katalog, dan yang kustom buatan Anda sendiri."
             }
         },
         "runsPage": {
@@ -12743,10 +12876,10 @@
             "startFailed": "Could not start a terminal session for this run."
         },
         "jobRuntimeBanner": {
-            "title": "Background job runtime is not configured.",
-            "message": "Agent runs cannot execute on this install until a job runtime (e.g. Trigger.dev credentials) is set up.",
-            "docsLink": "Setup guide",
-            "dismiss": "Dismiss"
+            "title": "Runtime job latar belakang belum dikonfigurasi.",
+            "message": "Eksekusi agen tidak dapat berjalan di instalasi ini sampai runtime job (mis. kredensial Trigger.dev) disiapkan.",
+            "docsLink": "Panduan penyiapan",
+            "dismiss": "Tutup"
         },
         "runner": {
             "label": "Runner",
@@ -13118,11 +13251,11 @@
             }
         },
         "agentsChartPage": {
-            "title": "Agents Chart",
-            "subtitle": "How your Agents are organized — teams and reporting lines, without human members.",
-            "backToAgents": "Back to Agents",
-            "empty": "No Agents yet. Create an Agent and it will appear here.",
-            "noOrg": "Create an Organization first — the Agents Chart is drawn per Organization."
+            "title": "Bagan Agen",
+            "subtitle": "Bagaimana agen Anda diatur: tim dan jalur pelaporan, tanpa anggota manusia.",
+            "backToAgents": "Kembali ke Agen",
+            "empty": "Belum ada agen. Buat agen, lalu agen itu akan muncul di sini.",
+            "noOrg": "Buat organisasi terlebih dahulu: Bagan Agen digambar per organisasi."
         },
         "appLauncher": {
             "controlLabel": "Peluncur Aplikasi",
