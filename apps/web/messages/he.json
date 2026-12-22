@@ -13562,10 +13562,10 @@
                 "error": "לא ניתן היה לקרוא את הרשאות ה-Fleet של {agent}.",
                 "retry": "נסה שוב",
                 "empty": "אין לכם עדיין מחשבים.",
-                "addComputer": "הוספת מחשב",
+                "addComputer": "הוסף מחשב",
                 "stopped": "כל המחשבים נעצרו: כל פעולה נדחית עד לביטול העצירה תחת הגדרות → Fleet. הקריאה ממשיכה לעבוד.",
                 "comingSoon": "בקרוב",
-                "change": "שינוי",
+                "change": "שנה",
                 "computerRefuses": "המחשב הזה מסרב",
                 "yes": "כן",
                 "no": "לא",
@@ -13642,7 +13642,7 @@
         "gitIdentity": {
             "card": {
                 "title": "Git ב-{node}",
-                "refresh": "קריאה מחדש",
+                "refresh": "קרא מחדש",
                 "loading": "קורא את הגדרות git…",
                 "name": "שם",
                 "email": "אימייל",
@@ -13652,7 +13652,7 @@
                 "none": "אין",
                 "canPushYes": "Ever Works יכולה לדחוף עבור סוכנים: כן, {repositories}",
                 "canPushNo": "Ever Works יכולה לדחוף עבור סוכנים: לא, {reason}",
-                "useMine": "שימוש בזהות שלי ב-Ever Works",
+                "useMine": "השתמש בזהות שלי ב-Ever Works",
                 "fixHint": "מגדיר שם ואימייל בהגדרות Git הגלובליות של המחשב הזה. שום דבר אחר לא משתנה.",
                 "fixHintIncomplete": "השם או האימייל לא מוגדרים. הפעולה מגדירה את שניהם בהגדרות Git הגלובליות של המחשב הזה, ושום דבר אחר לא משתנה."
             },
@@ -13661,7 +13661,7 @@
                 "email": "אימייל",
                 "nothingElse": "רק user.name ו-user.email משתנים. לא נכתבים פרטי גישה, אסימון או כלי עזר.",
                 "cancel": "ביטול",
-                "set": "הגדרת הזהות"
+                "set": "הגדר את הזהות"
             },
             "warnings": {
                 "accountEmail": "האימייל של החשבון שלכם יופיע בקומיטים ציבוריים."
@@ -13679,7 +13679,7 @@
             }
         },
         "taskHandoff": {
-            "button": "תיקון עם סוכן במחשב הזה",
+            "button": "תקן עם סוכן במחשב הזה",
             "dialog": {
                 "title": "תיקון עם סוכן במחשב הזה",
                 "subtitle": "{slug} · {title}",
@@ -13702,15 +13702,15 @@
                 "checkoutNotReady": "מצב עותק העבודה: {state}, והוא לא מוכן. אפשר לראות אותו בלשונית \"עותקי עבודה\" של המחשב.",
                 "waiting": "ממתין ש-{node} יתחיל את ההפעלה…",
                 "notStartedYet": "{node} עוד לא התחיל את ההפעלה.",
-                "keepWaiting": "להמשיך להמתין",
-                "openSession": "פתיחת ההפעלה",
+                "keepWaiting": "המשך להמתין",
+                "openSession": "פתח את ההפעלה",
                 "started": "{agent} עובד ב-{node}.",
                 "busy": "{agent} כבר עובד על המשימה הזו.",
                 "alreadyWorking": "{agent} כבר עובד על המשימה הזו בהפעלה.",
                 "failed": "לא ניתן היה להתחיל את ההפעלה.",
-                "close": "סגירה",
+                "close": "סגור",
                 "cancel": "ביטול",
-                "start": "התחלת הפעלה",
+                "start": "התחל הפעלה",
                 "starting": "מתחיל…"
             },
             "sources": {
@@ -13746,8 +13746,8 @@
                 "unknownAgent": "סוכן",
                 "endedAgo": "הסתיימה לפני {ago}",
                 "ended": "הסתיימה",
-                "open": "פתיחה",
-                "end": "סיום",
+                "open": "פתח",
+                "end": "סיים",
                 "offlineAgo": "{node} מנותק, נראה לאחרונה לפני {ago}",
                 "offline": "{node} מנותק",
                 "noPr": "אין עדיין PR"
@@ -13777,17 +13777,17 @@
                 "default": "ברירת מחדל",
                 "unknownPlaceholders": "לא יוזן ערך במקום {names}, והטקסט יוקלד כמו שהוא",
                 "placeholders": "הערכים של {branch}, {base}, {pull} ו-{task} מוזנים כשהפעולה נשלחת.",
-                "save": "שמירת פעולות Fleet",
+                "save": "שמור את פעולות Fleet",
                 "saving": "שומר…",
                 "saved": "נשמר ב-agent.yml",
                 "failed": "לא ניתן היה לשמור"
             },
             "cleanUp": {
-                "button": "ניקוי",
+                "button": "נקה",
                 "title": "הסרת ה-worktree הזה אחרי שבקשת המשיכה שלו הסתיימה. הענף {branch} נשמר",
                 "confirm": "להסיר את ה-worktree של {branch} ב-{node}? הענף נשמר.",
                 "typeName": "הקלידו {name} לאישור",
-                "remove": "הסרת ה-worktree",
+                "remove": "הסר את ה-worktree",
                 "cancel": "ביטול",
                 "done": "ה-worktree הוסר · הענף {branch} נשמר"
             },
@@ -13810,13 +13810,13 @@
             },
             "detail": {
                 "changes": "שינויים",
-                "refreshTitle": "קריאה מחדש של מצב ה-git במחשב עכשיו",
+                "refreshTitle": "קרא מחדש את מצב ה-git במחשב עכשיו",
                 "offline": "{node} מנותק (נראה לאחרונה {age})"
             },
             "changes": {
                 "title": "שינויים",
-                "refresh": "רענון",
-                "close": "סגירה",
+                "refresh": "רענן",
+                "close": "סגור",
                 "loading": "קורא את השינויים במחשב…",
                 "clean": "אין שינויים ללא קומיט.",
                 "summary": "{files, plural, one {קובץ אחד עם שינויים} two {שני קבצים עם שינויים} other {# קבצים עם שינויים}}, עדיין ללא קומיט",
@@ -13878,21 +13878,21 @@
                 "button": "פעולות",
                 "loading": "בודק מה אפשר לעשות בהפעלה הזו…",
                 "theAgent": "הסוכן",
-                "shellNote": "בהפעלת shell אין סוכן שאפשר לתת לו הנחיה: השתמשו ב\"שינויים\" וב\"ניקוי\".",
+                "shellNote": "בהפעלת shell אין סוכן שאפשר לתת לו הנחיה: השתמשו ב\"שינויים\" וב\"נקה\".",
                 "notInCheckout": "ההפעלה הזו לא בעותק עבודה",
                 "none": "אין כרגע פעולות להציע.",
                 "unresolved": "{count, plural, one {הערה אחת שלא נפתרה} two {שתי הערות שלא נפתרו} other {# הערות שלא נפתרו}}",
                 "protectedShort": "דוחף לענף מוגן",
                 "hidden": "\"{action}\" לא זמין: {reason}",
                 "labels": {
-                    "commit": "ביצוע קומיט",
-                    "commitPush": "קומיט ודחיפה",
-                    "pullRequest": "פתיחת בקשת משיכה",
-                    "update": "עדכון בקשת המשיכה #{number}",
-                    "review": "סקירת השינויים",
-                    "fixComments": "טיפול בהערות הסקירה",
-                    "resolveConflicts": "פתרון קונפליקטים",
-                    "recap": "כתיבת סיכום"
+                    "commit": "בצע קומיט",
+                    "commitPush": "בצע קומיט ודחוף",
+                    "pullRequest": "פתח בקשת משיכה",
+                    "update": "עדכן את בקשת המשיכה #{number}",
+                    "review": "סקור את השינויים",
+                    "fixComments": "טפל בהערות הסקירה",
+                    "resolveConflicts": "פתור קונפליקטים",
+                    "recap": "כתוב סיכום"
                 },
                 "reasons": {
                     "shellSession": "בהפעלת shell אין סוכן שאפשר לתת לו הנחיה",
@@ -13920,7 +13920,7 @@
                 "pushesProtected": "הפעולה דוחפת ישירות אל {branch}.",
                 "readAsAnswer": "{who} בהמתנה לתשובה: הפעולה שלכם תיקרא כתשובה.",
                 "cancel": "ביטול",
-                "send": "שליחה",
+                "send": "שלח",
                 "sending": "שולח…",
                 "sent": "נשלח: {action}",
                 "notDelivered": "לא נמסר: לא התקבל אישור מ-{node}. שלחו שוב מתוך \"פעולות עד כה\"."
@@ -13935,8 +13935,8 @@
                 "draft": "טיוטה",
                 "byPlatform": "נפתחת על ידי Ever Works בשמכם דרך ה-GitHub App.",
                 "cancel": "ביטול",
-                "submitOpen": "פתיחת בקשת המשיכה",
-                "submitUpdate": "עדכון",
+                "submitOpen": "פתח את בקשת המשיכה",
+                "submitUpdate": "עדכן",
                 "working": "בביצוע…",
                 "opened": "בקשת המשיכה #{number} נפתחה",
                 "updated": "בקשת המשיכה #{number} עודכנה"
@@ -13948,7 +13948,7 @@
                 "cost": "≈ {tokens} אסימונים · {cost}",
                 "notDelivered": "לא נמסר",
                 "pending": "שולח…",
-                "resend": "שליחה מחדש",
+                "resend": "שלח שוב",
                 "stillNotDelivered": "עדיין לא נמסר: לא התקבל אישור מהמחשב."
             }
         },
@@ -13962,22 +13962,22 @@
                 "title": "עותקי עבודה במחשב הזה"
             },
             "actions": {
-                "scan": "סריקה עכשיו",
-                "scanAll": "סריקת מחשבים",
+                "scan": "סרוק עכשיו",
+                "scanAll": "סרוק מחשבים",
                 "scanning": "סורק…",
-                "fetch": "אחזור",
-                "refresh": "רענון",
-                "archive": "העברה לארכיון",
-                "restore": "שחזור",
-                "archiveConfirm": "העברה לסל",
+                "fetch": "אחזר",
+                "refresh": "רענן",
+                "archive": "העבר לארכיון",
+                "restore": "שחזר",
+                "archiveConfirm": "העבר לסל",
                 "cancel": "ביטול",
                 "new": "עותק עבודה חדש",
-                "pull": "משיכה",
-                "push": "דחיפה",
-                "delete": "מחיקה",
-                "forget": "הסרה מהרשימה",
-                "pullConfirm": "משיכה",
-                "pushConfirm": "דחיפה"
+                "pull": "משוך",
+                "push": "דחוף",
+                "delete": "מחק",
+                "forget": "הסר מהרשימה",
+                "pullConfirm": "משוך",
+                "pushConfirm": "דחוף"
             },
             "bin": {
                 "toggle": "סל ({count})",
@@ -14108,7 +14108,7 @@
                 "cost": "תופס מקום בדיסק של {name}. ללא אסימונים או קרדיטים.",
                 "costWithSize": "תופס מקום בדיסק של {name} (כ-{size}). ללא אסימונים או קרדיטים.",
                 "cancel": "ביטול",
-                "create": "יצירה",
+                "create": "צור",
                 "creating": "יוצר…",
                 "failed": "לא ניתן היה ליצור את עותק העבודה."
             },
@@ -14123,13 +14123,13 @@
                 "forgetSummary": "להסיר את {path} מהרשימה? התיקייה עצמה לא תשתנה.",
                 "typeName": "הקלידו {name} לאישור.",
                 "cancel": "ביטול",
-                "delete": "מחיקה",
-                "forget": "הסרה מהרשימה",
+                "delete": "מחק",
+                "forget": "הסר מהרשימה",
                 "failed": "לא ניתן היה למחוק."
             }
         },
         "palette": {
-            "goToComputer": "מעבר למחשב {name}",
+            "goToComputer": "עבור למחשב {name}",
             "servicesOn": "שירותים ב-{name}",
             "dockerOn": "Docker ב-{name}",
             "processesOn": "תהליכים ב-{name}",
@@ -14210,7 +14210,7 @@
         "empty": {
             "title": "אין עדיין מחשבים",
             "body": "רשמו מחשב, ו-Ever Works תוכל להריץ בו סוכנים, להציג לכם את המסך שלו ולעקוב אחרי התקינות שלו.",
-            "add": "הוספת מחשב",
+            "add": "הוסף מחשב",
             "howItWorks": "איך זה עובד"
         },
         "states": {
@@ -14287,7 +14287,7 @@
             "title": "הרצת פקודה",
             "sandbox": "אלה מכונות אמיתיות, לא סביבת ניסוי. הפקודה רצה בשמכם, ב-shell ההתחברות שלכם.",
             "costNote": "הרצת פקודה לא צורכת אסימונים של המודל ולא קרדיטים.",
-            "stop": "עצירה",
+            "stop": "עצור",
             "composer": {
                 "label": "פקודה",
                 "placeholder": "git -C ~/code/api status --short",
@@ -14295,9 +14295,9 @@
                 "timeoutMinutes": "{minutes} דק׳",
                 "folder": "תיקייה",
                 "folderPlaceholder": "תיקיית הבית (~)",
-                "run": "הרצה במחשבים ({count})",
-                "runNone": "הרצה",
-                "scheduleThis": "תזמון הפקודה…"
+                "run": "הרץ במחשבים ({count})",
+                "runNone": "הרץ",
+                "scheduleThis": "תזמן את הפקודה…"
             },
             "picker": {
                 "label": "היכן",
@@ -14324,7 +14324,7 @@
                 "timeout": "מגבלת זמן {minutes} דק׳ · אי אפשר להזין קלט (שאלות אישור ייכשלו: הוסיפו -y)",
                 "nothingRunnable": "אף אחד מהמחשבים האלה לא יכול להריץ אותה.",
                 "cancel": "ביטול",
-                "run": "הרצה במחשבים ({count})",
+                "run": "הרץ במחשבים ({count})",
                 "running": "מתחיל…"
             },
             "card": {
@@ -14345,11 +14345,11 @@
                 "capped": "הפלט הוגבל ל-10 MiB",
                 "noOutput": "אין פלט",
                 "removed": "מחשב שהוסר",
-                "expand": "הרחבה",
-                "collapse": "צמצום",
-                "copy": "העתקה",
+                "expand": "הרחב",
+                "collapse": "צמצם",
+                "copy": "העתק",
                 "copied": "הועתק",
-                "fullOutput": "פתיחת הפלט המלא",
+                "fullOutput": "פתח את הפלט המלא",
                 "fullOutputOffline": "הפלט המלא נמצא ב-{name}, והוא מנותק",
                 "fullOutputNone": "המחשב לא שמר את הפלט המלא של ההרצה הזו",
                 "fullOutputLoading": "קורא…",
@@ -14375,7 +14375,7 @@
                 "network": "לא ניתן היה להגיע אל Ever Works. נסו שוב."
             },
             "menu": {
-                "runCommand": "הרצת פקודה…",
+                "runCommand": "הרץ פקודה…",
                 "notAllowed": "הבעלים של {name} לא הרשו לכם להריץ בו פקודות"
             },
             "last": {
@@ -14384,8 +14384,8 @@
                 "open": "פקודות"
             },
             "rerun": {
-                "action": "הרצה חוזרת",
-                "label": "הרצה חוזרת של {command}",
+                "action": "הרץ שוב",
+                "label": "הרץ שוב את {command}",
                 "redacted": "חלק מהפקודה השמורה הוסתר: הקלידו אותה שוב כדי להריץ.",
                 "none": "אף אחד מהמחשבים האלה לא יכול לקבל פקודה כרגע."
             }
@@ -14417,7 +14417,7 @@
                 "offline": "{node} מנותק, נראה לאחרונה {relative}. ההפעלות שהיו בו מופיעות למטה עם המסך האחרון של כל אחת.",
                 "offlineNever": "{node} מנותק. ההפעלות שהיו בו מופיעות למטה עם המסך האחרון של כל אחת.",
                 "retry": "נסה שוב",
-                "copy": "העתקה",
+                "copy": "העתק",
                 "copied": "הועתק",
                 "withQualifier": "{state} · {qualifier}",
                 "reasonPermission": "הרשאה",
@@ -14462,7 +14462,7 @@
                 "firstMessageHint": "תוקלד ב-{provider} כשהוא יעלה. לא חובה בהפעלות שלכם.",
                 "sessionTitle": "כותרת",
                 "sessionTitlePlaceholder": "אם יישאר ריק, ייקבע לפי שם התיקייה",
-                "submit": "התחלת הפעלה",
+                "submit": "התחל הפעלה",
                 "starting": "מתחיל…",
                 "cancel": "ביטול",
                 "costOwner": "ההפעלה הזו משתמשת בהתחברות שלכם ל-{provider} ב-{node}. Ever Works לא מחייבת עליה אסימונים.",
@@ -14486,13 +14486,13 @@
                 "nobodyDriving": "אף אחד לא שולט",
                 "watchers": "{count, plural, =0 {אין כאן אף אחד אחר} one {עוד אדם אחד כאן} two {עוד שני אנשים כאן} other {עוד # אנשים כאן}}",
                 "isolated": "מבודדת: ההגדרות של {agent} ב-{node}",
-                "takeKeyboard": "לקיחת המקלדת",
+                "takeKeyboard": "קח את המקלדת",
                 "watchOnly": "צפייה בלבד",
                 "starting": "מתחבר אל {node}…",
                 "reconnecting": "מתחבר מחדש אל {node}…",
                 "heldInput": "הקלדתם {count, plural, one {שורה אחת} two {שתי שורות} other {# שורות}} בזמן הניתוק.",
-                "sendHeld": "שליחת מה שהוקלד",
-                "discardHeld": "מחיקה",
+                "sendHeld": "שלח את מה שהוקלד",
+                "discardHeld": "מחק",
                 "endedExit": "סיום: {time} · קוד יציאה {code}",
                 "endedUser": "סיום: {time} · אדם סיים אותה",
                 "endedAgent": "סיום: {time} · הסוכן סיים אותה",
@@ -14506,8 +14506,8 @@
                 "drainWarning": "ההפעלה הזו תסתיים בעוד {countdown} (ריקון ה-Fleet)",
                 "slowViewer": "הלשונית הזו לא עמדה בקצב וחוברה מחדש.",
                 "notRecording": "לא מקליט: האחסון לא זמין",
-                "sendTo": "שליחה אל {who}",
-                "send": "שליחה",
+                "sendTo": "שלח אל {who}",
+                "send": "שלח",
                 "composerPlaceholder": "הודעה אל {provider}…",
                 "size": "{cols}×{rows}",
                 "bandwidth": "{rate}/s",
@@ -14522,19 +14522,19 @@
                 "runningFor": "רצה כבר {elapsed}",
                 "ranFor": "רצה במשך {elapsed}",
                 "releaseKeyboard": "הקישו Esc פעמיים כדי לצאת מהמסוף.",
-                "reconnect": "התחברות מחדש",
-                "rename": "שינוי שם",
-                "end": "סיום…",
-                "restart": "התחלה מחדש",
-                "copyLink": "העתקת קישור",
+                "reconnect": "התחבר מחדש",
+                "rename": "שנה שם",
+                "end": "סיים…",
+                "restart": "התחל מחדש",
+                "copyLink": "העתק קישור",
                 "shortcuts": "קיצורי מקלדת",
                 "waiting": "ממתין למקום פנוי ב-{node}…",
-                "openRun": "פתיחת ההרצה",
+                "openRun": "פתח את ההרצה",
                 "recording": "מקליט",
-                "recordOn": "התחלת הקלטה",
-                "recordOff": "עצירת ההקלטה",
+                "recordOn": "התחל הקלטה",
+                "recordOff": "עצור את ההקלטה",
                 "notRecordingNow": "לא מקליט",
-                "rewatch": "צפייה חוזרת"
+                "rewatch": "צפה שוב"
             },
             "shortcuts": {
                 "title": "קיצורי דרך של ההפעלה",
@@ -14545,19 +14545,19 @@
                 "newSession": "הפעלה חדשה במחשב הזה",
                 "help": "הצגת הרשימה הזו",
                 "release": "יציאה מהמסוף: המקשים היחידים ששמורים לדף בזמן שהשליטה אצלכם",
-                "close": "סגירה"
+                "close": "סגור"
             },
             "actions": {
                 "menu": "פעולות להפעלה",
-                "open": "פתיחה",
-                "rename": "שינוי שם",
-                "copyLink": "העתקת קישור",
+                "open": "פתח",
+                "rename": "שנה שם",
+                "copyLink": "העתק קישור",
                 "linkCopied": "הקישור הועתק",
-                "end": "סיום…",
-                "restart": "התחלה מחדש",
+                "end": "סיים…",
+                "restart": "התחל מחדש",
                 "renameTitle": "שינוי שם ההפעלה",
                 "renameLabel": "כותרת",
-                "save": "שמירה",
+                "save": "שמור",
                 "cancel": "ביטול",
                 "restarted": "ההפעלה התחילה מחדש",
                 "renamed": "השם שונה",
@@ -14569,7 +14569,7 @@
                 "endTitle": "לסיים את \"{title}\" ב-{node}?",
                 "endBody": "התהליך ייעצר. המסך שלו יישמר ותוכלו להתחיל אותו מחדש מאוחר יותר.",
                 "endRun": "ההרצה של {agent} תסתיים יחד איתה.",
-                "end": "סיום",
+                "end": "סיים",
                 "ending": "מסיים…",
                 "cancel": "ביטול"
             },
@@ -14595,8 +14595,8 @@
                 "driverSpan": "{name} שלט מ-{from} עד {to}",
                 "someone": "מישהו",
                 "anAgent": "הסוכן",
-                "play": "ניגון",
-                "pause": "השהיה",
+                "play": "נגן",
+                "pause": "השהה",
                 "restart": "מההתחלה",
                 "back10": "10 שניות אחורה",
                 "forward10": "10 שניות קדימה",
@@ -14618,7 +14618,7 @@
                 "endedAgo": "הסתיימה לפני {span}",
                 "startingFor": "מתחילה {span}",
                 "fromScreen": "מהמסך",
-                "openRun": "פתיחת ההרצה"
+                "openRun": "פתח את ההרצה"
             },
             "statusSource": {
                 "hooks": "הסטטוס מגיע מה-hooks של {provider}",
@@ -14640,7 +14640,7 @@
                 "escDeny": "Esc = דחייה",
                 "escKeep": "Esc משאיר את השאלה פתוחה",
                 "orType": "או הקלידו תשובה",
-                "send": "שליחה",
+                "send": "שלח",
                 "killSwitch": "מושהית עקב עצירת ה-Fleet: תשובות לא נשלחות",
                 "alreadyAnswered": "כבר נענתה במסוף",
                 "unreachable": "אין גישה אל {node}: התשובה לא תישלח",
@@ -14658,7 +14658,7 @@
                 "emptyDone": "שום דבר לא הושלם היום",
                 "emptyIdle": "אין הפעלות לא פעילות",
                 "empty": "עדיין אין הפעלות. התחילו הפעלה במחשב והיא תופיע כאן עם מה שהיא צריכה מכם.",
-                "newSession": "התחלת הפעלה במחשב",
+                "newSession": "התחל הפעלה במחשב",
                 "toggleBoard": "לוח",
                 "toggleList": "רשימה",
                 "filterAgent": "סוכן",
@@ -14680,7 +14680,7 @@
                 "anAgent": "סוכן",
                 "dayHeading": "{period} · {who} ({count})",
                 "weekHeading": "שבוע {period} · {who} ({count})",
-                "answer": "מענה",
+                "answer": "ענה",
                 "reasons": {
                     "exit": "קוד יציאה {code}",
                     "user": "אדם סיים אותה",
@@ -14715,8 +14715,8 @@
                 "windowsTitle": "{name} צריך הרשאות של מנהל מערכת כדי לעשות את זה",
                 "windowsBody": "הריצו ב-PowerShell עם הרשאות מנהל מערכת ב-{name}:",
                 "windowsHelp": "אפשר גם להפעיל את הצומת כמנהל מערכת: ראו \"Root actions\" בתיעוד של Fleet.",
-                "copy": "העתקת הפקודה",
-                "close": "סגירה"
+                "copy": "העתק את הפקודה",
+                "close": "סגור"
             },
             "states": {
                 "asking": "פונה אל {name}…",
@@ -14751,15 +14751,15 @@
             },
             "sources": {
                 "title": "מקורות",
-                "refresh": "רענון רשימת היומנים",
+                "refresh": "רענן את רשימת היומנים",
                 "every": "{seconds} שנ׳",
                 "loading": "מבקש את היומנים מ-{node}…",
                 "rootOnly": "root בלבד",
                 "needsAdmin": "דורש מנהל מערכת",
                 "gone": "כבר לא קיים",
                 "failed": "נכשל",
-                "openFile": "פתיחת קובץ…",
-                "openFilePlaceholder": "פתיחת קובץ… למשל /var/log/nginx/error.log",
+                "openFile": "פתח קובץ…",
+                "openFilePlaceholder": "פתח קובץ… למשל /var/log/nginx/error.log",
                 "openFileNotAbsolute": "הקלידו נתיב מלא שמתחיל ב-/ או באות כונן."
             },
             "viewer": {
@@ -14767,19 +14767,19 @@
                 "pick": "בחרו יומן מהרשימה כדי לקרוא אותו.",
                 "live": "● שידור חי",
                 "reconnecting": "○ מתחבר מחדש",
-                "pause": "השהיה",
+                "pause": "השהה",
                 "resume": "המשך",
-                "follow": "מעקב",
+                "follow": "עקוב",
                 "following": "במעקב",
                 "notFollowing": "המעקב מופסק: גללו לתחתית כדי לחדש אותו.",
                 "filterPlaceholder": "סינון…",
-                "copySelection": "העתקת הבחירה",
-                "copyAllShown": "העתקת כל המוצג",
+                "copySelection": "העתק את הבחירה",
+                "copyAllShown": "העתק את כל המוצג",
                 "copied": "הועתק",
-                "download": "הורדת השורות המוצגות",
+                "download": "הורד את השורות המוצגות",
                 "jumpToLatest": "↓ שורות חדשות: {count}, מעבר לאחרונות",
-                "reopen": "פתיחה מחדש",
-                "loadEarlier": "טעינת 500 שורות קודמות",
+                "reopen": "פתח מחדש",
+                "loadEarlier": "טען 500 שורות קודמות",
                 "loadingEarlier": "טוען שורות קודמות…",
                 "noEarlier": "אין שורות קודמות",
                 "noEarlierContainer": "אין כאן שורות קודמות ליומני קונטיינרים: מנהל ההתקן של יומני Docker מגביל אותן",
@@ -14842,7 +14842,7 @@
                 "top": "הרמה העליונה של {root}"
             },
             "hidden": "קבצים מוסתרים",
-            "refresh": "רענון",
+            "refresh": "רענן",
             "loading": "קורא את התוכן של {folder}…",
             "grid": {
                 "label": "קבצים ב-{folder}",
@@ -14850,12 +14850,12 @@
                 "size": "גודל",
                 "modified": "שונה",
                 "kind": "סוג",
-                "select": "בחירת {name}",
-                "selectAll": "בחירת הכול",
+                "select": "בחר את {name}",
+                "selectAll": "בחר הכול",
                 "parent": "תיקייה אחת למעלה",
                 "empty": "התיקייה הזו ריקה.",
                 "truncated": "מוצגים {shown} הפריטים הראשונים מתוך {total}. בחרו פחות מ-5,000 פריטים בכל פעם.",
-                "open": "פתיחת {name}",
+                "open": "פתח את {name}",
                 "kinds": {
                     "file": "קובץ",
                     "folder": "תיקייה",
@@ -14872,11 +14872,11 @@
             },
             "actions": {
                 "selected": "{count, plural, one {פריט אחד נבחר} two {שני פריטים נבחרו} other {# פריטים נבחרו}} · {size}",
-                "download": "הורדה",
-                "upload": "העלאת קבצים",
-                "uploadFolder": "העלאת תיקייה",
-                "copy": "העתקה למחשב אחר…",
-                "delete": "מחיקה",
+                "download": "הורד",
+                "upload": "העלה קבצים",
+                "uploadFolder": "העלה תיקייה",
+                "copy": "העתק למחשב אחר…",
+                "delete": "מחק",
                 "tooMany": "בחרו פחות מ-5,000 פריטים",
                 "checking": "בודק…",
                 "dropHint": "גררו קבצים לכאן כדי להעלות אותם אל {folder}"
@@ -14884,14 +14884,14 @@
             "conflicts": {
                 "title": "{count} מתוך {total} פריטים כבר קיימים ב-{folder}",
                 "line": "{size} · שונה {when} ב-{node}",
-                "replace": "החלפה",
-                "skip": "דילוג",
+                "replace": "החלף",
+                "skip": "דלג",
                 "others": "{count, plural, =0 {} one {הפריט הנוסף חדש.} two {שני הפריטים האחרים חדשים.} other {# הפריטים האחרים חדשים.}}",
                 "cancel": "ביטול",
-                "skipAll": "דילוג על הכול",
-                "replaceAll": "החלפת הכול",
-                "upload": "העלאה",
-                "tooManyChoices": "יותר מדי בחירות נפרדות: השתמשו ב\"החלפת הכול\" או ב\"דילוג על הכול\"."
+                "skipAll": "דלג על הכול",
+                "replaceAll": "החלף הכול",
+                "upload": "העלה",
+                "tooManyChoices": "יותר מדי בחירות נפרדות: השתמשו ב\"החלף הכול\" או ב\"דלג על הכול\"."
             },
             "delete": {
                 "titleOne": "למחוק את {name} מ-{node}?",
@@ -14900,7 +14900,7 @@
                 "typeOne": "הקלידו את השם לאישור:",
                 "typeMany": "הקלידו את שם התיקייה ({name}) לאישור:",
                 "cancel": "ביטול",
-                "confirm": "מחיקה",
+                "confirm": "מחק",
                 "working": "מוחק…",
                 "done": "{count, plural, one {פריט אחד נמחק.} two {שני פריטים נמחקו.} other {# פריטים נמחקו.}}"
             },
@@ -14909,7 +14909,7 @@
                 "titleMany": "{count, plural, one {קובץ אחד נראה כמו קובץ פרטי גישה} two {שני קבצים נראים כמו קובצי פרטי גישה} other {# קבצים נראים כמו קובצי פרטי גישה}} ({name}…). להוריד בכל זאת?",
                 "body": "הוא נשלח רק לדפדפן שלכם.",
                 "cancel": "ביטול",
-                "confirm": "הורדה",
+                "confirm": "הורד",
                 "titleCopy": "נראה שזה קובץ פרטי גישה ({name}). להעתיק אותו בכל זאת?"
             },
             "operations": {
@@ -14976,7 +14976,7 @@
                 "badFolder": "הנתיב הזה יוצא מתיקיית השורש שלו",
                 "browse": "תיקיות",
                 "cancel": "ביטול",
-                "submit": "בדיקה והעתקה",
+                "submit": "בדוק והעתק",
                 "unreachable": "לא ניתן היה להגיע אל המחשב הזה",
                 "started": "מעתיק {count, plural, one {פריט אחד} two {שני פריטים} other {# פריטים}} אל {node}…"
             }
@@ -15001,7 +15001,7 @@
                 "tokensOnly": "אסימונים בלבד",
                 "offline": "מנותק",
                 "catchingUp": "משלים פערים · נסרקו {pct}%",
-                "open": "פתיחת השימוש",
+                "open": "פתח את דף השימוש",
                 "off": "סריקת השימוש כבויה: הריצו `ever-works-node start --usage-scan` ב-{computer}",
                 "unsupported": "עדכנו את הצומת ב-{computer} כדי לקבל נתוני שימוש",
                 "error": "לא ניתן היה לטעון את השימוש: {hint}"
@@ -15032,7 +15032,7 @@
                 "scannedAgo": "נסרק לפני {age}",
                 "noScanYet": "עוד לא נסרק",
                 "scanOff": "סריקת השימוש כבויה",
-                "rescan": "סריקה עכשיו",
+                "rescan": "סרוק עכשיו",
                 "rescanQueued": "הסריקה התבקשה",
                 "busiestCheckouts": "עותקי העבודה הפעילים ביותר",
                 "otherFolders": "תיקיות אחרות",
@@ -15045,14 +15045,14 @@
                 "otherNotShown": "אחרות: לא מוצגות",
                 "filterComputer": "מחשב: {computer}",
                 "filterModel": "מודל: {model}",
-                "clearFilter": "ניקוי הסינון",
+                "clearFilter": "נקה את הסינון",
                 "failed": "לא ניתן היה לטעון את השימוש",
                 "empty": {
                     "title": "עוד אין מחשב שמדווח על שימוש",
                     "command": "הפעילו את הסריקה במחשב:",
                     "promise": "מה הסריקה קוראת: {sentence}."
                 },
-                "exportCsv": "ייצוא CSV"
+                "exportCsv": "ייצא CSV"
             },
             "agent": {
                 "title": "עבודה ב-Fleet לפי מחשב: 30 הימים האחרונים, לפי מחירון",
