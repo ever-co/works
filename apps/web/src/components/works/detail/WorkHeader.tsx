@@ -1,6 +1,7 @@
 'use client';
 
 import { Work } from '@/lib/api/types-only';
+import { SHORT_DATE, useDateTimeText } from '@/components/ui/show-datetime';
 import { cn } from '@/lib/utils/cn';
 import { getGenerationStatusConfig } from '@/lib/utils/generation-status';
 import { useTranslations } from 'next-intl';
@@ -40,6 +41,7 @@ export function WorkHeader({
     appSource = null,
 }: WorkHeaderProps) {
     const t = useTranslations('dashboard.workDetail');
+    const dateTimeText = useDateTimeText();
     const { repoLinks } = useWorkDetail();
     const { role, canEdit } = useWorkPermissions();
     // Work pause — set while nothing new starts for this Work.
@@ -191,7 +193,7 @@ export function WorkHeader({
 
                             <div className="flex items-center gap-1 text-[11px] text-text-secondary dark:text-text-secondary-dark">
                                 <Clock className="w-3.5 h-3.5 opacity-60" />
-                                <span>{new Date(work.createdAt).toLocaleDateString()}</span>
+                                <span>{dateTimeText(work.createdAt, SHORT_DATE)}</span>
                             </div>
                         </div>
                     </div>

@@ -441,12 +441,13 @@ export function ChatInput({
                                     />
                                 )}
                                 {/* The panel is user-resizable, so this hint is the
-                                one thing here that must give way: truncating it
-                                keeps the controls and the send button in place
-                                at any width instead of crowding them out. */}
+                                one thing here that must give way: it only takes
+                                the room the controls leave, and truncating it
+                                keeps them and the send button in place at any
+                                width instead of crowding them out. */}
                                 <span
                                     title={t('sendHint')}
-                                    className="min-w-0 truncate text-[10px] text-text-muted dark:text-white/20 select-none"
+                                    className="min-w-0 flex-1 truncate text-[10px] text-text-muted dark:text-white/20 select-none"
                                 >
                                     {t('sendHint')}
                                 </span>

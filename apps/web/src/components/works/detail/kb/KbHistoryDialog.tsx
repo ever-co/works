@@ -6,7 +6,7 @@ import { useCallback, useEffect, useState, useTransition } from 'react';
 // keep the active locale prefix on catch-all KB routes.
 import { useRouter } from '@/i18n/navigation';
 import { useTranslations } from 'next-intl';
-import { formatDistanceToNow } from 'date-fns';
+import { useRelativeTimeText } from '@/components/ui/show-datetime';
 import { cn } from '@/lib/utils/cn';
 import { Button } from '@/components/ui/button';
 import {
@@ -50,6 +50,7 @@ type FetchState =
  */
 export function KbHistoryDialog({ workId, docId, path, open, onClose }: KbHistoryDialogProps) {
     const t = useTranslations('dashboard.workDetail.kb.history');
+    const relativeTimeText = useRelativeTimeText();
     const router = useRouter();
     const [state, setState] = useState<FetchState>({ status: 'idle' });
     const [activeSha, setActiveSha] = useState<string | null>(null);
@@ -103,14 +104,6 @@ export function KbHistoryDialog({ workId, docId, path, open, onClose }: KbHistor
     }, [activeSha, workId, docId, path, router, onClose]);
 
     if (!open) return null;
-
-    const formatRelative = (iso: string) => {
-        try {
-            return formatDistanceToNow(new Date(iso), { addSuffix: true });
-        } catch {
-            return iso;
-        }
-    };
 
     return (
         <div
@@ -211,7 +204,7 @@ export function KbHistoryDialog({ workId, docId, path, open, onClose }: KbHistor
                                             <div className="flex items-center gap-2 text-[11px] text-text-muted dark:text-text-muted-dark/60">
                                                 <span>{commit.authorName}</span>
                                                 <span>·</span>
-                                                <span>{formatRelative(commit.authoredAt)}</span>
+                                                <span>{relativeTimeText(commit.authoredAt)}</span>
                                             </div>
                                         </button>
                                     </li>

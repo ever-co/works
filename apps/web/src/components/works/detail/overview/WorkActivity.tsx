@@ -2,8 +2,8 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { formatDistanceToNow } from 'date-fns';
 import { Link } from '@/i18n/navigation';
+import { useRelativeTimeText } from '@/components/ui/show-datetime';
 import { ROUTES } from '@/lib/constants';
 import { cn } from '@/lib/utils/cn';
 import { getActivityFeed } from '@/app/actions/dashboard/activity-feed';
@@ -26,6 +26,7 @@ const POLL_INTERVAL = 5000;
  */
 export function WorkActivity({ workId }: WorkActivityProps) {
     const t = useTranslations('dashboard.workDetail.activity');
+    const relativeTimeText = useRelativeTimeText();
 
     const [entries, setEntries] = useState<FeedEntry[] | null>(null);
     const requestIdRef = useRef(0);
@@ -146,9 +147,7 @@ export function WorkActivity({ workId }: WorkActivityProps) {
                                     {entry.summary}
                                 </p>
                                 <p className="text-xs text-text-muted dark:text-text-muted-dark mt-0.5">
-                                    {formatDistanceToNow(new Date(entry.timestamp), {
-                                        addSuffix: true,
-                                    })}
+                                    {relativeTimeText(entry.timestamp)}
                                 </p>
                             </div>
                         </li>
