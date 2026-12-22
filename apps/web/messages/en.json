@@ -2111,6 +2111,13 @@
                 "resetSuccess": "Guardrails reset to default"
             },
             "budgets": {
+                "title": "Budget",
+                "refresh": "Refresh",
+                "spentThisPeriod": "Spent this period",
+                "capOf": "of {cap} cap",
+                "noCap": "no cap configured for this Agent",
+                "percentUsed": "{percent} of cap used",
+                "window": "Window: {start} → {end}",
                 "capLabel": "{interval, select, hour {Hourly cap} day {Daily cap} week {Weekly cap} other {Monthly cap}} ({currency})",
                 "capHint": "Runs that start after this Agent's spend reaches the cap are stopped until the next period begins.",
                 "saveCap": "Save cap",
