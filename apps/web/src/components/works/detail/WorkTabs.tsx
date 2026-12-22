@@ -1,5 +1,6 @@
 'use client';
 
+import { useEffect, useRef } from 'react';
 import { cn } from '@/lib/utils/cn';
 import { ROUTES } from '@/lib/constants';
 import { useTranslations } from 'next-intl';
@@ -26,6 +27,49 @@ interface WorkTabsProps {
      * "not read" — a non-`app` Work is never asked — and withholds the tab.
      */
     appRelation?: AppRepositoryMode | null;
+}
+
+interface HorizontalBounds {
+    left: number;
+    right: number;
+}
+
+/**
+ * How far the strip has to scroll sideways for `tab` to sit fully inside it:
+ * negative toward the left edge, positive toward the right, 0 when it fits.
+ */
+function tabRevealOffset(strip: HorizontalBounds, tab: HorizontalBounds): number {
+    if (tab.left < strip.left) {
+        return tab.left - strip.left;
+    }
+    if (tab.right > strip.right) {
+        return tab.right - strip.right;
+    }
+    return 0;
+}
+
+function revealActiveTab(strip: HTMLElement) {
+    const activeTab = strip.querySelector('[aria-current="page"]');
+    if (!activeTab) {
+        return;
+    }
+    const offset = tabRevealOffset(
+        strip.getBoundingClientRect(),
+        activeTab.getBoundingClientRect(),
+    );
+    if (offset === 0) {
+        return;
+    }
+    // Physical pixels: the same sign moves the view the same way in a
+    // right-to-left page, where `scrollLeft` counts down from 0.
+    strip.scrollLeft += offset;
+}
+
+function currentPageMarker(isActive: boolean): 'page' | undefined {
+    if (isActive) {
+        return 'page';
+    }
+    return undefined;
 }
 
 export function WorkTabs({ work, appRelation }: WorkTabsProps) {
@@ -335,15 +379,43 @@ export function WorkTabs({ work, appRelation }: WorkTabsProps) {
         },
     ].filter((tab) => tab.visible !== false);
 
+    const stripRef = useRef<HTMLDivElement>(null);
+    const activeHref = tabs.find((tab) => tab.isActive)?.href;
+
+    // The strip scrolls sideways with its scrollbar hidden, so a tab past its
+    // edge shows only what fits: a long label, a narrow window or the docked
+    // chat panel can leave the active tab as a bare icon at the end. Keep the
+    // active tab inside the visible part on every route change and whenever
+    // the strip or the row of tabs changes width (a tab shown later, a font
+    // that finishes loading).
+    useEffect(() => {
+        const strip = stripRef.current;
+        if (!strip) {
+            return undefined;
+        }
+        revealActiveTab(strip);
+        if (typeof ResizeObserver === 'undefined') {
+            return undefined;
+        }
+        const observer = new ResizeObserver(() => revealActiveTab(strip));
+        observer.observe(strip);
+        const row = strip.firstElementChild;
+        if (row) {
+            observer.observe(row);
+        }
+        return () => observer.disconnect();
+    }, [activeHref]);
+
     return (
         <nav className="border-b border-border dark:border-border-dark">
-            <div className="-mb-px flex overflow-x-auto scrollbar-none">
+            <div ref={stripRef} className="-mb-px flex overflow-x-auto scrollbar-none">
                 <div className="flex min-w-full @sm/main:min-w-0 gap-0.5 @sm/main:gap-1 @2xl/main:gap-2 @3xl/main:gap-3 px-1">
                     {tabs.map((tab) => (
                         <Link
                             key={tab.name}
                             href={tab.href}
                             title={tab.tooltip}
+                            aria-current={currentPageMarker(tab.isActive)}
                             aria-label={tab.tooltip ? `${tab.name} — ${tab.tooltip}` : tab.name}
                             className={cn(
                                 'flex items-center gap-1 @sm/main:gap-1.5 py-3 px-2 @2xl/main:px-2.5 border-b-2 font-medium text-sm whitespace-nowrap transition-colors',
