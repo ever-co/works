@@ -12632,24 +12632,94 @@
             }
         },
         "preferences": {
-            "title": "Notification Preferences",
+            "title": "Preferenze di notifica",
             "subtitle": "Pick which channels deliver each event. In-app delivery is always on.",
             "empty": "No event types registered yet. Producers will populate the registry on first emission.",
             "columns": {
-                "event": "Event",
-                "inApp": "In-app"
+                "event": "Evento",
+                "inApp": "Nell'app",
+                "email": "Email",
+                "overflow": "+{count} altri",
+                "emailUnverified": "Non verificata",
+                "verifyEmail": "Verifica ora →",
+                "emailNotConfigured": "Non configurata in questo spazio di lavoro",
+                "channelDisabled": "Disattivato: gli invii vengono saltati"
             },
             "quietHours": {
                 "title": "Quiet hours",
-                "start": "Start",
-                "end": "End",
-                "timezone": "Timezone"
+                "start": "Inizio",
+                "end": "Fine",
+                "timezone": "Timezone",
+                "empty": "Ore di silenzio: non impostate",
+                "preset": "Imposta 22:00 – 07:00",
+                "set": "Ore di silenzio: {start} – {end} ({timezone})",
+                "change": "Modifica",
+                "clear": "Cancella",
+                "save": "Salva",
+                "cancel": "Annulla",
+                "urgentBypass": "Lascia passare tutti gli eventi urgenti durante le ore di silenzio",
+                "urgentBypassHint": "Disattivato: passano solo gli avvisi che sono sempre passati durante le ore di silenzio. Tutte le altre email e gli altri messaggi di chat attendono la fine delle ore di silenzio."
             },
             "mute": {
                 "title": "Mute category",
                 "until": "Mute until",
-                "muted": "Muted",
-                "unmute": "Unmute"
+                "muted": "Silenziato",
+                "unmute": "Riattiva"
+            },
+            "intro": "Ti interrompiamo solo per ciò che non può andare avanti senza di te. Tutto il resto rimane visibile nel Feed live e nel tuo riepilogo.",
+            "retry": "Riprova",
+            "switchLabel": "{event} → {column}",
+            "groups": {
+                "needsYou": "Richiede il tuo intervento",
+                "needsYouHint": "per questi eventi ti interrompiamo",
+                "signals": "Segnali",
+                "signalsHint": "utile da sapere, ma non merita un'interruzione via email",
+                "routine": "Ordinaria amministrazione",
+                "routineHint": "già visibile altrove nel prodotto",
+                "digest": "Riepilogo"
+            },
+            "rowState": {
+                "saving": "Salvataggio…",
+                "saved": "Salvato",
+                "failed": "Impossibile salvare",
+                "retry": "Riprova",
+                "locked": "Sempre visibile nell'app",
+                "emailProfile": "Le email di avviso sul budget seguono l'impostazione del tuo profilo",
+                "muted": "Silenziato fino al {time}"
+            },
+            "alternativeSurface": {
+                "liveFeedRunsHome": "Visibile nel Feed live, in Esecuzioni e nella Home.",
+                "liveFeedWorkActivity": "Visibile nel Feed live e nell'attività del Work."
+            },
+            "reset": {
+                "button": "Ripristina le impostazioni consigliate",
+                "dialogTitle": "Ripristinare le impostazioni consigliate?",
+                "dialogBody": "L'impostazione consigliata verrà ripristinata in {count} delle {total} righe. Le ore di silenzio e i canali connessi non sono interessati.",
+                "confirm": "Ripristina",
+                "cancel": "Annulla"
+            },
+            "overflow": {
+                "title": "Altri canali per {event}",
+                "used": "{used} di {max} destinazioni usate",
+                "done": "Fatto"
+            },
+            "links": {
+                "connectChannel": "Vuoi anche un canale di chat? Collegane uno →",
+                "changeCadence": "Modifica la frequenza →"
+            },
+            "errors": {
+                "load": "Impossibile caricare le impostazioni di notifica. Non è cambiato nulla.",
+                "tooManyTargets": "Un evento può essere inviato a un massimo di {max} destinazioni. Prima disattivane una.",
+                "channelRemoved": "Un canale non esiste più. La sua colonna è stata rimossa. Le altre scelte sono rimaste invariate."
+            },
+            "emptyState": {
+                "title": "Ancora nulla da configurare",
+                "body": "In questo spazio di lavoro non sono registrati eventi, quindi non c'è nulla da inoltrare. Tutto ciò che fanno i tuoi agenti si trova comunque nel Feed live.",
+                "openFeed": "Apri il Feed live →"
+            },
+            "announce": {
+                "saved": "Salvato",
+                "failed": "Impossibile salvare {event}"
             }
         },
         "inbox": {

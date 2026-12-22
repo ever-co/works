@@ -12537,7 +12537,7 @@
             },
             "columns": {
                 "address": "Adresse",
-                "direction": "Direction",
+                "direction": "Sens",
                 "provider": "Fournisseur",
                 "verified": "Vérifié"
             },
@@ -12636,19 +12636,89 @@
             "empty": "Aucun type d'événement enregistré pour le moment. Les producteurs rempliront le registre lors de la première émission.",
             "columns": {
                 "event": "Événement",
-                "inApp": "Dans l'application"
+                "inApp": "Dans l'application",
+                "email": "E-mail",
+                "overflow": "+{count} de plus",
+                "emailUnverified": "Non vérifiée",
+                "verifyEmail": "Vérifier maintenant →",
+                "emailNotConfigured": "Non configuré dans cet espace de travail",
+                "channelDisabled": "Désactivé : les envois sont ignorés"
             },
             "quietHours": {
                 "title": "Heures de calme",
                 "start": "Début",
                 "end": "Fin",
-                "timezone": "Fuseau horaire"
+                "timezone": "Fuseau horaire",
+                "empty": "Heures calmes : non définies",
+                "preset": "Définir 22:00 – 07:00",
+                "set": "Heures calmes : {start} – {end} ({timezone})",
+                "change": "Modifier",
+                "clear": "Effacer",
+                "save": "Enregistrer",
+                "cancel": "Annuler",
+                "urgentBypass": "Laisser passer tous les événements urgents pendant les heures calmes",
+                "urgentBypassHint": "Désactivé : seules passent les alertes qui sont toujours passées pendant les heures calmes. Tous les autres e-mails et messages de chat attendent la fin des heures calmes."
             },
             "mute": {
                 "title": "Mettre en sourdine la catégorie",
                 "until": "Mettre en sourdine jusqu'à",
                 "muted": "Mis en sourdine",
                 "unmute": "Réactiver"
+            },
+            "intro": "Nous vous interrompons uniquement pour ce qui ne peut pas avancer sans vous. Tout le reste demeure visible dans le Fil en direct et dans votre résumé.",
+            "retry": "Réessayer",
+            "switchLabel": "{event} → {column}",
+            "groups": {
+                "needsYou": "Votre intervention est requise",
+                "needsYouHint": "nous vous interrompons pour cela",
+                "signals": "Signaux",
+                "signalsHint": "bon à savoir, mais sans justifier une interruption par e-mail",
+                "routine": "Activité courante",
+                "routineHint": "déjà visible ailleurs dans le produit",
+                "digest": "Résumé"
+            },
+            "rowState": {
+                "saving": "Enregistrement…",
+                "saved": "Enregistré",
+                "failed": "Impossible d'enregistrer",
+                "retry": "Réessayer",
+                "locked": "Toujours affiché dans l'application",
+                "emailProfile": "Les alertes par e-mail sur le budget suivent le réglage de votre profil",
+                "muted": "En sourdine jusqu'au {time}"
+            },
+            "alternativeSurface": {
+                "liveFeedRunsHome": "Visible dans le Fil en direct, dans Exécutions et sur la page d'accueil.",
+                "liveFeedWorkActivity": "Visible dans le Fil en direct et dans l'activité du Work."
+            },
+            "reset": {
+                "button": "Rétablir les réglages recommandés",
+                "dialogTitle": "Rétablir les réglages recommandés ?",
+                "dialogBody": "Le réglage recommandé sera rétabli pour {count} des {total} lignes. Vos heures calmes et vos canaux connectés ne sont pas concernés.",
+                "confirm": "Rétablir",
+                "cancel": "Annuler"
+            },
+            "overflow": {
+                "title": "Autres canaux pour {event}",
+                "used": "Destinations utilisées : {used} sur {max}",
+                "done": "Terminé"
+            },
+            "links": {
+                "connectChannel": "Vous voulez aussi un canal de chat ? Connectez-en un →",
+                "changeCadence": "Modifier la fréquence →"
+            },
+            "errors": {
+                "load": "Impossible de charger vos paramètres de notification. Rien n'a changé.",
+                "tooManyTargets": "Un événement peut être envoyé à {max} destinations au maximum. Désactivez-en d'abord une.",
+                "channelRemoved": "Un canal n'existe plus. Sa colonne a été supprimée. Vos autres choix restent inchangés."
+            },
+            "emptyState": {
+                "title": "Rien à configurer pour l'instant",
+                "body": "Aucun événement n'est enregistré dans cet espace de travail, il n'y a donc rien à acheminer. Tout ce que font vos agents se trouve toujours dans le Fil en direct.",
+                "openFeed": "Ouvrir le Fil en direct →"
+            },
+            "announce": {
+                "saved": "Enregistré",
+                "failed": "Impossible d'enregistrer {event}"
             }
         },
         "inbox": {

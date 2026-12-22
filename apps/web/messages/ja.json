@@ -12632,24 +12632,94 @@
             }
         },
         "preferences": {
-            "title": "Notification Preferences",
+            "title": "通知設定",
             "subtitle": "Pick which channels deliver each event. In-app delivery is always on.",
             "empty": "No event types registered yet. Producers will populate the registry on first emission.",
             "columns": {
-                "event": "Event",
-                "inApp": "In-app"
+                "event": "イベント",
+                "inApp": "アプリ内",
+                "email": "メール",
+                "overflow": "他 {count} 件",
+                "emailUnverified": "未確認",
+                "verifyEmail": "今すぐ確認 →",
+                "emailNotConfigured": "このワークスペースでは未設定",
+                "channelDisabled": "無効：配信はスキップされます"
             },
             "quietHours": {
                 "title": "Quiet hours",
-                "start": "Start",
-                "end": "End",
-                "timezone": "Timezone"
+                "start": "開始",
+                "end": "終了",
+                "timezone": "Timezone",
+                "empty": "通知オフの時間帯：未設定",
+                "preset": "22:00 – 07:00 に設定",
+                "set": "通知オフの時間帯：{start} – {end} ({timezone})",
+                "change": "変更",
+                "clear": "解除",
+                "save": "保存",
+                "cancel": "キャンセル",
+                "urgentBypass": "通知オフの時間帯でも緊急のイベントはすべて通知する",
+                "urgentBypassHint": "オフの場合：通知オフの時間帯に届くのは、これまでも常に届いていたアラートだけです。その他のメールとチャットメッセージはすべて、時間帯が終わるまで保留されます。"
             },
             "mute": {
                 "title": "Mute category",
                 "until": "Mute until",
-                "muted": "Muted",
-                "unmute": "Unmute"
+                "muted": "ミュート中",
+                "unmute": "ミュート解除"
+            },
+            "intro": "通知でお知らせするのは、あなたにしか進められない用件だけです。それ以外はすべて、引き続きライブフィードとダイジェストで確認できます。",
+            "retry": "再試行",
+            "switchLabel": "{event} → {column}",
+            "groups": {
+                "needsYou": "対応が必要",
+                "needsYouHint": "作業中でもお知らせします",
+                "signals": "シグナル",
+                "signalsHint": "知っておきたいが、メールで割り込むほどではないもの",
+                "routine": "ルーティン",
+                "routineHint": "製品内の別の場所ですでに確認できるもの",
+                "digest": "ダイジェスト"
+            },
+            "rowState": {
+                "saving": "保存中…",
+                "saved": "保存しました",
+                "failed": "保存できませんでした",
+                "retry": "再試行",
+                "locked": "アプリには常に表示されます",
+                "emailProfile": "予算アラートのメールはプロフィールの設定に従います",
+                "muted": "{time} までミュート中"
+            },
+            "alternativeSurface": {
+                "liveFeedRunsHome": "ライブフィード、実行ページ、ホームで確認できます。",
+                "liveFeedWorkActivity": "ライブフィードと Work のアクティビティで確認できます。"
+            },
+            "reset": {
+                "button": "推奨設定に戻す",
+                "dialogTitle": "推奨設定に戻しますか？",
+                "dialogBody": "{total} 行中 {count} 行が推奨設定に戻ります。通知オフの時間帯と接続済みのチャンネルには影響しません。",
+                "confirm": "リセット",
+                "cancel": "キャンセル"
+            },
+            "overflow": {
+                "title": "{event} の他のチャンネル",
+                "used": "送信先 {max} 件中 {used} 件を使用中",
+                "done": "完了"
+            },
+            "links": {
+                "connectChannel": "チャットチャンネルでも受け取りますか？ 接続する →",
+                "changeCadence": "配信頻度を変更 →"
+            },
+            "errors": {
+                "load": "通知設定を読み込めませんでした。何も変更されていません。",
+                "tooManyTargets": "1 つのイベントの送信先は最大 {max} か所です。先にどれか 1 つをオフにしてください。",
+                "channelRemoved": "存在しなくなったチャンネルがあります。その列は削除されました。他の選択内容は変わっていません。"
+            },
+            "emptyState": {
+                "title": "まだ設定する項目はありません",
+                "body": "このワークスペースにはイベントが登録されていないため、振り分ける通知がありません。エージェントの活動は引き続きすべてライブフィードで確認できます。",
+                "openFeed": "ライブフィードを開く →"
+            },
+            "announce": {
+                "saved": "保存しました",
+                "failed": "{event} を保存できませんでした"
             }
         },
         "inbox": {

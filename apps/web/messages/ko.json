@@ -12632,24 +12632,94 @@
             }
         },
         "preferences": {
-            "title": "Notification Preferences",
+            "title": "알림 환경설정",
             "subtitle": "Pick which channels deliver each event. In-app delivery is always on.",
             "empty": "No event types registered yet. Producers will populate the registry on first emission.",
             "columns": {
-                "event": "Event",
-                "inApp": "In-app"
+                "event": "이벤트",
+                "inApp": "앱 내",
+                "email": "이메일",
+                "overflow": "외 {count}개",
+                "emailUnverified": "확인되지 않음",
+                "verifyEmail": "지금 확인하기 →",
+                "emailNotConfigured": "이 워크스페이스에 설정되지 않음",
+                "channelDisabled": "비활성화됨: 전송을 건너뜁니다"
             },
             "quietHours": {
                 "title": "Quiet hours",
-                "start": "Start",
-                "end": "End",
-                "timezone": "Timezone"
+                "start": "시작",
+                "end": "종료",
+                "timezone": "Timezone",
+                "empty": "방해 금지 시간: 설정 안 됨",
+                "preset": "22:00 – 07:00로 설정",
+                "set": "방해 금지 시간: {start} – {end} ({timezone})",
+                "change": "변경",
+                "clear": "지우기",
+                "save": "저장",
+                "cancel": "취소",
+                "urgentBypass": "방해 금지 시간에도 긴급 이벤트는 모두 알림 받기",
+                "urgentBypassHint": "끄면: 방해 금지 시간에도 항상 전달되던 알림만 전달됩니다. 그 밖의 모든 이메일과 채팅 메시지는 방해 금지 시간이 끝날 때까지 대기합니다."
             },
             "mute": {
                 "title": "Mute category",
                 "until": "Mute until",
-                "muted": "Muted",
-                "unmute": "Unmute"
+                "muted": "음소거됨",
+                "unmute": "음소거 해제"
+            },
+            "intro": "직접 처리해야만 진행되는 일이 있을 때만 알림을 보냅니다. 나머지는 모두 실시간 피드와 요약에서 계속 볼 수 있습니다.",
+            "retry": "다시 시도",
+            "switchLabel": "{event} → {column}",
+            "groups": {
+                "needsYou": "조치 필요",
+                "needsYouHint": "작업 중이어도 알려 드립니다",
+                "signals": "신호",
+                "signalsHint": "알아 두면 좋지만 이메일로 방해할 정도는 아닌 것",
+                "routine": "일상",
+                "routineHint": "제품의 다른 곳에서 이미 볼 수 있는 것",
+                "digest": "요약"
+            },
+            "rowState": {
+                "saving": "저장 중…",
+                "saved": "저장됨",
+                "failed": "저장하지 못했습니다",
+                "retry": "다시 시도",
+                "locked": "앱에는 항상 표시됩니다",
+                "emailProfile": "예산 알림 이메일은 프로필 설정을 따릅니다",
+                "muted": "{time}까지 음소거됨"
+            },
+            "alternativeSurface": {
+                "liveFeedRunsHome": "실시간 피드, 실행 페이지, 홈에서 볼 수 있습니다.",
+                "liveFeedWorkActivity": "실시간 피드와 Work의 활동에서 볼 수 있습니다."
+            },
+            "reset": {
+                "button": "권장 설정으로 재설정",
+                "dialogTitle": "권장 설정으로 재설정할까요?",
+                "dialogBody": "{total}개 행 중 {count}개가 권장 설정으로 돌아갑니다. 방해 금지 시간과 연결된 채널에는 영향이 없습니다.",
+                "confirm": "재설정",
+                "cancel": "취소"
+            },
+            "overflow": {
+                "title": "{event}의 다른 채널",
+                "used": "전송 대상 {max}개 중 {used}개 사용 중",
+                "done": "완료"
+            },
+            "links": {
+                "connectChannel": "채팅 채널로도 받고 싶으신가요? 채널 연결하기 →",
+                "changeCadence": "발송 주기 변경 →"
+            },
+            "errors": {
+                "load": "알림 설정을 불러오지 못했습니다. 변경된 내용은 없습니다.",
+                "tooManyTargets": "이벤트 하나는 최대 {max}곳으로만 보낼 수 있습니다. 먼저 하나를 끄세요.",
+                "channelRemoved": "더 이상 존재하지 않는 채널이 있습니다. 해당 열은 제거되었습니다. 다른 선택 사항은 그대로입니다."
+            },
+            "emptyState": {
+                "title": "아직 설정할 항목이 없습니다",
+                "body": "이 워크스페이스에 등록된 이벤트가 없어 보낼 알림이 없습니다. 에이전트가 하는 모든 일은 계속 실시간 피드에서 볼 수 있습니다.",
+                "openFeed": "실시간 피드 열기 →"
+            },
+            "announce": {
+                "saved": "저장됨",
+                "failed": "{event} 설정을 저장하지 못했습니다"
             }
         },
         "inbox": {

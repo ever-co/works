@@ -12632,24 +12632,94 @@
             }
         },
         "preferences": {
-            "title": "Notification Preferences",
+            "title": "सूचना प्राथमिकताएँ",
             "subtitle": "Pick which channels deliver each event. In-app delivery is always on.",
             "empty": "No event types registered yet. Producers will populate the registry on first emission.",
             "columns": {
-                "event": "Event",
-                "inApp": "In-app"
+                "event": "इवेंट",
+                "inApp": "ऐप में",
+                "email": "ईमेल",
+                "overflow": "+{count} और",
+                "emailUnverified": "सत्यापित नहीं",
+                "verifyEmail": "अभी सत्यापित करें →",
+                "emailNotConfigured": "इस वर्कस्पेस पर कॉन्फ़िगर नहीं है",
+                "channelDisabled": "अक्षम: इस पर सूचनाएँ नहीं भेजी जातीं"
             },
             "quietHours": {
                 "title": "Quiet hours",
-                "start": "Start",
-                "end": "End",
-                "timezone": "Timezone"
+                "start": "शुरू",
+                "end": "समाप्त",
+                "timezone": "Timezone",
+                "empty": "शांत समय: सेट नहीं है",
+                "preset": "22:00 – 07:00 सेट करें",
+                "set": "शांत समय: {start} – {end} ({timezone})",
+                "change": "बदलें",
+                "clear": "साफ़ करें",
+                "save": "सहेजें",
+                "cancel": "रद्द करें",
+                "urgentBypass": "शांत समय में भी हर अत्यावश्यक इवेंट की सूचना आने दें",
+                "urgentBypassHint": "बंद होने पर: शांत समय में केवल वही अलर्ट आते हैं जो इस दौरान हमेशा आते रहे हैं। बाकी सभी ईमेल और चैट संदेश शांत समय खत्म होने तक रुके रहते हैं।"
             },
             "mute": {
                 "title": "Mute category",
                 "until": "Mute until",
-                "muted": "Muted",
-                "unmute": "Unmute"
+                "muted": "म्यूट किया गया",
+                "unmute": "अनम्यूट करें"
+            },
+            "intro": "आपको केवल उन्हीं कामों के लिए टोका जाता है जो सिर्फ़ आपकी वजह से रुके हैं। बाकी सब कुछ लाइव फ़ीड और आपके सारांश में दिखता रहता है।",
+            "retry": "पुनः प्रयास करें",
+            "switchLabel": "{event} → {column}",
+            "groups": {
+                "needsYou": "आपकी ज़रूरत है",
+                "needsYouHint": "इनके लिए हम आपको टोकते हैं",
+                "signals": "संकेत",
+                "signalsHint": "जानने लायक, पर ईमेल भेजकर टोकने लायक नहीं",
+                "routine": "नियमित",
+                "routineHint": "प्रोडक्ट में कहीं और पहले से दिखता है",
+                "digest": "सारांश"
+            },
+            "rowState": {
+                "saving": "सहेजा जा रहा है…",
+                "saved": "सहेजा गया",
+                "failed": "सहेजा नहीं जा सका",
+                "retry": "पुनः प्रयास करें",
+                "locked": "ऐप में हमेशा दिखाया जाता है",
+                "emailProfile": "बजट अलर्ट के ईमेल आपकी प्रोफ़ाइल सेटिंग के अनुसार भेजे जाते हैं",
+                "muted": "{time} तक म्यूट"
+            },
+            "alternativeSurface": {
+                "liveFeedRunsHome": "लाइव फ़ीड, रन और होम पर दिखता है।",
+                "liveFeedWorkActivity": "लाइव फ़ीड में और Work की गतिविधि में दिखता है।"
+            },
+            "reset": {
+                "button": "अनुशंसित सेटिंग पर रीसेट करें",
+                "dialogTitle": "अनुशंसित सेटिंग पर रीसेट करें?",
+                "dialogBody": "{total} में से {count} पंक्तियाँ वापस अनुशंसित सेटिंग पर आ जाएँगी। आपके शांत समय और कनेक्ट किए गए चैनलों पर कोई असर नहीं पड़ेगा।",
+                "confirm": "रीसेट करें",
+                "cancel": "रद्द करें"
+            },
+            "overflow": {
+                "title": "{event} के लिए अन्य चैनल",
+                "used": "{max} में से {used} गंतव्य उपयोग में",
+                "done": "हो गया"
+            },
+            "links": {
+                "connectChannel": "चैट चैनल भी चाहिए? एक कनेक्ट करें →",
+                "changeCadence": "भेजने की आवृत्ति बदलें →"
+            },
+            "errors": {
+                "load": "आपकी सूचना सेटिंग लोड नहीं हो सकीं। कुछ भी नहीं बदला है।",
+                "tooManyTargets": "एक इवेंट ज़्यादा से ज़्यादा {max} जगहों पर भेजा जा सकता है। पहले उनमें से एक को बंद करें।",
+                "channelRemoved": "एक चैनल अब मौजूद नहीं है। उसका कॉलम हटा दिया गया है। आपके बाकी विकल्प जैसे थे वैसे ही हैं।"
+            },
+            "emptyState": {
+                "title": "अभी कॉन्फ़िगर करने के लिए कुछ नहीं है",
+                "body": "इस वर्कस्पेस पर कोई इवेंट पंजीकृत नहीं है, इसलिए कहीं भेजने के लिए कुछ नहीं है। आपके एजेंट जो कुछ भी करते हैं, वह अब भी लाइव फ़ीड में दिखता है।",
+                "openFeed": "लाइव फ़ीड खोलें →"
+            },
+            "announce": {
+                "saved": "सहेजा गया",
+                "failed": "{event} को सहेजा नहीं जा सका"
             }
         },
         "inbox": {

@@ -12632,24 +12632,94 @@
             }
         },
         "preferences": {
-            "title": "Notification Preferences",
+            "title": "Bildirim Tercihleri",
             "subtitle": "Pick which channels deliver each event. In-app delivery is always on.",
             "empty": "No event types registered yet. Producers will populate the registry on first emission.",
             "columns": {
-                "event": "Event",
-                "inApp": "In-app"
+                "event": "Olay",
+                "inApp": "Uygulama içi",
+                "email": "E-posta",
+                "overflow": "+{count} tane daha",
+                "emailUnverified": "Doğrulanmadı",
+                "verifyEmail": "Şimdi doğrula →",
+                "emailNotConfigured": "Bu çalışma alanında yapılandırılmamış",
+                "channelDisabled": "Devre dışı: gönderimler atlanıyor"
             },
             "quietHours": {
                 "title": "Quiet hours",
-                "start": "Start",
-                "end": "End",
-                "timezone": "Timezone"
+                "start": "Başlangıç",
+                "end": "Bitiş",
+                "timezone": "Timezone",
+                "empty": "Sessiz saatler: ayarlanmadı",
+                "preset": "22:00 – 07:00 olarak ayarla",
+                "set": "Sessiz saatler: {start} – {end} ({timezone})",
+                "change": "Değiştir",
+                "clear": "Temizle",
+                "save": "Kaydet",
+                "cancel": "İptal",
+                "urgentBypass": "Sessiz saatlerde tüm acil olayların geçmesine izin ver",
+                "urgentBypassHint": "Kapalıyken: sessiz saatlerde yalnızca bu saatlerde her zaman iletilen uyarılar gelir. Diğer tüm e-postalar ve sohbet mesajları sessiz saatler bitene kadar bekler."
             },
             "mute": {
                 "title": "Mute category",
                 "until": "Mute until",
-                "muted": "Muted",
-                "unmute": "Unmute"
+                "muted": "Sessize alındı",
+                "unmute": "Sesini aç"
+            },
+            "intro": "İşinizi yalnızca, önünü bir tek sizin açabileceğiniz konular için böleriz. Diğer her şey Canlı Akış'ta ve özetinizde görünmeye devam eder.",
+            "retry": "Yeniden dene",
+            "switchLabel": "{event} → {column}",
+            "groups": {
+                "needsYou": "Müdahaleniz gerekiyor",
+                "needsYouHint": "bunlar için işinizi böleriz",
+                "signals": "Sinyaller",
+                "signalsHint": "bilmeye değer, ama e-postayla işinizi bölmeye değmez",
+                "routine": "Rutin",
+                "routineHint": "üründe zaten başka bir yerde görünüyor",
+                "digest": "Özet"
+            },
+            "rowState": {
+                "saving": "Kaydediliyor…",
+                "saved": "Kaydedildi",
+                "failed": "Kaydedilemedi",
+                "retry": "Tekrar dene",
+                "locked": "Uygulamada her zaman gösterilir",
+                "emailProfile": "Bütçe uyarısı e-postaları profil ayarınıza göre gönderilir",
+                "muted": "{time} tarihine kadar sessizde"
+            },
+            "alternativeSurface": {
+                "liveFeedRunsHome": "Canlı Akış'ta, Çalıştırmalar'da ve Ana Sayfa'da görünür.",
+                "liveFeedWorkActivity": "Canlı Akış'ta ve Work'ün etkinliğinde görünür."
+            },
+            "reset": {
+                "button": "Önerilen ayarlara sıfırla",
+                "dialogTitle": "Önerilen ayarlara sıfırlansın mı?",
+                "dialogBody": "{total} satırın {count} tanesi önerilen ayara geri dönecek. Sessiz saatleriniz ve bağlı kanallarınız etkilenmez.",
+                "confirm": "Sıfırla",
+                "cancel": "İptal"
+            },
+            "overflow": {
+                "title": "{event} için diğer kanallar",
+                "used": "{max} gönderim hedefinden {used} tanesi kullanılıyor",
+                "done": "Tamam"
+            },
+            "links": {
+                "connectChannel": "Bir sohbet kanalı da ister misiniz? Bağlayın →",
+                "changeCadence": "Gönderim sıklığını değiştir →"
+            },
+            "errors": {
+                "load": "Bildirim ayarlarınız yüklenemedi. Hiçbir şey değişmedi.",
+                "tooManyTargets": "Bir olay en fazla {max} yere gönderilebilir. Önce birini kapatın.",
+                "channelRemoved": "Bir kanal artık mevcut değil. Sütunu kaldırıldı. Diğer seçimleriniz değişmedi."
+            },
+            "emptyState": {
+                "title": "Henüz yapılandırılacak bir şey yok",
+                "body": "Bu çalışma alanında kayıtlı olay yok, bu yüzden yönlendirilecek bir şey de yok. Ajanlarınızın yaptığı her şey yine Canlı Akış'ta.",
+                "openFeed": "Canlı Akış'ı aç →"
+            },
+            "announce": {
+                "saved": "Kaydedildi",
+                "failed": "{event} kaydedilemedi"
             }
         },
         "inbox": {

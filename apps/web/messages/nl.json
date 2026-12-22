@@ -12632,24 +12632,94 @@
             }
         },
         "preferences": {
-            "title": "Notification Preferences",
+            "title": "Meldingsvoorkeuren",
             "subtitle": "Pick which channels deliver each event. In-app delivery is always on.",
             "empty": "No event types registered yet. Producers will populate the registry on first emission.",
             "columns": {
-                "event": "Event",
-                "inApp": "In-app"
+                "event": "Gebeurtenis",
+                "inApp": "In de app",
+                "email": "E-mail",
+                "overflow": "+{count} meer",
+                "emailUnverified": "Niet geverifieerd",
+                "verifyEmail": "Nu verifiëren →",
+                "emailNotConfigured": "Niet ingesteld in deze werkruimte",
+                "channelDisabled": "Uitgeschakeld: bezorging wordt overgeslagen"
             },
             "quietHours": {
                 "title": "Quiet hours",
-                "start": "Start",
-                "end": "End",
-                "timezone": "Timezone"
+                "start": "Begin",
+                "end": "Einde",
+                "timezone": "Timezone",
+                "empty": "Stille uren: niet ingesteld",
+                "preset": "22:00 – 07:00 instellen",
+                "set": "Stille uren: {start} – {end} ({timezone})",
+                "change": "Wijzigen",
+                "clear": "Wissen",
+                "save": "Opslaan",
+                "cancel": "Annuleren",
+                "urgentBypass": "Elke dringende gebeurtenis doorlaten tijdens stille uren",
+                "urgentBypassHint": "Uit: alleen de meldingen die tijdens stille uren altijd al doorkwamen, komen door. Alle andere e-mails en chatberichten wachten tot de stille uren voorbij zijn."
             },
             "mute": {
                 "title": "Mute category",
                 "until": "Mute until",
-                "muted": "Muted",
-                "unmute": "Unmute"
+                "muted": "Gedempt",
+                "unmute": "Dempen opheffen"
+            },
+            "intro": "We onderbreken je alleen voor zaken die zonder jou niet verder kunnen. Al het andere blijft zichtbaar in de Livefeed en in je samenvatting.",
+            "retry": "Opnieuw proberen",
+            "switchLabel": "{event} → {column}",
+            "groups": {
+                "needsYou": "Jij bent aan zet",
+                "needsYouHint": "hiervoor onderbreken we je",
+                "signals": "Signalen",
+                "signalsHint": "goed om te weten, maar geen onderbreking per e-mail waard",
+                "routine": "Routinemeldingen",
+                "routineHint": "elders in het product al zichtbaar",
+                "digest": "Samenvatting"
+            },
+            "rowState": {
+                "saving": "Opslaan…",
+                "saved": "Opgeslagen",
+                "failed": "Opslaan mislukt",
+                "retry": "Opnieuw proberen",
+                "locked": "Wordt altijd in de app getoond",
+                "emailProfile": "E-mails met budgetmeldingen volgen je profielinstelling",
+                "muted": "Gedempt tot {time}"
+            },
+            "alternativeSurface": {
+                "liveFeedRunsHome": "Zichtbaar in de Livefeed, bij Uitvoeringen en op de startpagina.",
+                "liveFeedWorkActivity": "Zichtbaar in de Livefeed en in de activiteit van het Work."
+            },
+            "reset": {
+                "button": "Aanbevolen instellingen herstellen",
+                "dialogTitle": "Aanbevolen instellingen herstellen?",
+                "dialogBody": "In {count} van de {total} rijen wordt de aanbevolen instelling hersteld. Dit heeft geen invloed op je stille uren en verbonden kanalen.",
+                "confirm": "Herstellen",
+                "cancel": "Annuleren"
+            },
+            "overflow": {
+                "title": "Andere kanalen voor {event}",
+                "used": "{used} van {max} bestemmingen gebruikt",
+                "done": "Klaar"
+            },
+            "links": {
+                "connectChannel": "Ook een chatkanaal? Koppel er een →",
+                "changeCadence": "Frequentie wijzigen →"
+            },
+            "errors": {
+                "load": "Je meldingsinstellingen konden niet worden geladen. Er is niets gewijzigd.",
+                "tooManyTargets": "Een gebeurtenis kan naar maximaal {max} bestemmingen worden gestuurd. Zet er eerst een uit.",
+                "channelRemoved": "Een kanaal bestaat niet meer. De kolom ervan is verwijderd. Je andere keuzes zijn ongewijzigd."
+            },
+            "emptyState": {
+                "title": "Nog niets om in te stellen",
+                "body": "In deze werkruimte zijn geen gebeurtenissen geregistreerd, dus er valt niets door te sturen. Alles wat je agents doen, staat nog steeds in de Livefeed.",
+                "openFeed": "Livefeed openen →"
+            },
+            "announce": {
+                "saved": "Opgeslagen",
+                "failed": "{event} kon niet worden opgeslagen"
             }
         },
         "inbox": {

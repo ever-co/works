@@ -12636,19 +12636,89 @@
             "empty": "Noch keine Ereignistypen registriert. Anbieter werden das Verzeichnis bei der ersten Ausgabe füllen.",
             "columns": {
                 "event": "Ereignis",
-                "inApp": "In-App"
+                "inApp": "In-App",
+                "email": "E-Mail",
+                "overflow": "+{count} weitere",
+                "emailUnverified": "Nicht verifiziert",
+                "verifyEmail": "Jetzt verifizieren →",
+                "emailNotConfigured": "In diesem Arbeitsbereich nicht eingerichtet",
+                "channelDisabled": "Deaktiviert: Zustellungen werden übersprungen"
             },
             "quietHours": {
                 "title": "Stille Stunden",
-                "start": "Start",
+                "start": "Beginn",
                 "end": "Ende",
-                "timezone": "Zeitzone"
+                "timezone": "Zeitzone",
+                "empty": "Ruhezeiten: nicht festgelegt",
+                "preset": "22:00 – 07:00 festlegen",
+                "set": "Ruhezeiten: {start} – {end} ({timezone})",
+                "change": "Ändern",
+                "clear": "Löschen",
+                "save": "Speichern",
+                "cancel": "Abbrechen",
+                "urgentBypass": "Während der Ruhezeiten alle dringenden Ereignisse durchlassen",
+                "urgentBypassHint": "Aus: Nur die Benachrichtigungen, die während der Ruhezeiten schon immer durchkamen, kommen durch. Alle anderen E-Mails und Chatnachrichten warten bis zum Ende der Ruhezeiten."
             },
             "mute": {
                 "title": "Kategorie stumm schalten",
                 "until": "Bis stumm schalten",
                 "muted": "Stumm",
                 "unmute": "Laut schalten"
+            },
+            "intro": "Sie werden nur unterbrochen, wenn etwas ohne Sie nicht weitergeht. Alles andere bleibt im Live-Feed und in Ihrer Zusammenfassung sichtbar.",
+            "retry": "Erneut versuchen",
+            "switchLabel": "{event} → {column}",
+            "groups": {
+                "needsYou": "Sie sind gefragt",
+                "needsYouHint": "dafür unterbrechen wir Sie",
+                "signals": "Signale",
+                "signalsHint": "gut zu wissen, aber keine Unterbrechung per E-Mail wert",
+                "routine": "Routinemeldungen",
+                "routineHint": "an anderer Stelle im Produkt bereits zu sehen",
+                "digest": "Zusammenfassung"
+            },
+            "rowState": {
+                "saving": "Wird gespeichert…",
+                "saved": "Gespeichert",
+                "failed": "Speichern fehlgeschlagen",
+                "retry": "Erneut versuchen",
+                "locked": "Wird immer in der App angezeigt",
+                "emailProfile": "E-Mail-Benachrichtigungen für Budgets richten sich nach Ihrer Profileinstellung",
+                "muted": "Stummgeschaltet bis {time}"
+            },
+            "alternativeSurface": {
+                "liveFeedRunsHome": "Sichtbar im Live-Feed, unter Ausführungen und auf der Startseite.",
+                "liveFeedWorkActivity": "Sichtbar im Live-Feed und in der Aktivität des Works."
+            },
+            "reset": {
+                "button": "Auf empfohlene Einstellungen zurücksetzen",
+                "dialogTitle": "Auf empfohlene Einstellungen zurücksetzen?",
+                "dialogBody": "In {count} von {total} Zeilen wird die empfohlene Einstellung wiederhergestellt. Ihre Ruhezeiten und verbundenen Kanäle sind davon nicht betroffen.",
+                "confirm": "Zurücksetzen",
+                "cancel": "Abbrechen"
+            },
+            "overflow": {
+                "title": "Weitere Kanäle für {event}",
+                "used": "{used} von {max} Zustellzielen verwendet",
+                "done": "Fertig"
+            },
+            "links": {
+                "connectChannel": "Auch einen Chatkanal nutzen? Jetzt verbinden →",
+                "changeCadence": "Häufigkeit ändern →"
+            },
+            "errors": {
+                "load": "Ihre Benachrichtigungseinstellungen konnten nicht geladen werden. Es wurde nichts geändert.",
+                "tooManyTargets": "Ein Ereignis kann an höchstens {max} Ziele gesendet werden. Schalten Sie zuerst eines aus.",
+                "channelRemoved": "Ein Kanal existiert nicht mehr. Seine Spalte wurde entfernt. Ihre übrigen Einstellungen sind unverändert."
+            },
+            "emptyState": {
+                "title": "Noch nichts zu konfigurieren",
+                "body": "In diesem Arbeitsbereich sind keine Ereignisse registriert, daher gibt es nichts weiterzuleiten. Alles, was Ihre Agenten tun, finden Sie weiterhin im Live-Feed.",
+                "openFeed": "Live-Feed öffnen →"
+            },
+            "announce": {
+                "saved": "Gespeichert",
+                "failed": "{event} konnte nicht gespeichert werden"
             }
         },
         "inbox": {

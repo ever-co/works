@@ -12632,24 +12632,94 @@
             }
         },
         "preferences": {
-            "title": "Notification Preferences",
+            "title": "Preferencje powiadomień",
             "subtitle": "Pick which channels deliver each event. In-app delivery is always on.",
             "empty": "No event types registered yet. Producers will populate the registry on first emission.",
             "columns": {
-                "event": "Event",
-                "inApp": "In-app"
+                "event": "Zdarzenie",
+                "inApp": "W aplikacji",
+                "email": "E-mail",
+                "overflow": "+{count} więcej",
+                "emailUnverified": "Niezweryfikowany",
+                "verifyEmail": "Zweryfikuj teraz →",
+                "emailNotConfigured": "Nieskonfigurowany w tym obszarze roboczym",
+                "channelDisabled": "Wyłączony: dostarczanie jest pomijane"
             },
             "quietHours": {
                 "title": "Quiet hours",
-                "start": "Start",
-                "end": "End",
-                "timezone": "Timezone"
+                "start": "Początek",
+                "end": "Koniec",
+                "timezone": "Timezone",
+                "empty": "Godziny ciszy: nie ustawiono",
+                "preset": "Ustaw 22:00 – 07:00",
+                "set": "Godziny ciszy: {start} – {end} ({timezone})",
+                "change": "Zmień",
+                "clear": "Wyczyść",
+                "save": "Zapisz",
+                "cancel": "Anuluj",
+                "urgentBypass": "Dostarczaj wszystkie pilne zdarzenia także w godzinach ciszy",
+                "urgentBypassHint": "Wyłączone: w godzinach ciszy docierają tylko te alerty, które docierały zawsze. Wszystkie inne e-maile i wiadomości na czacie czekają do końca godzin ciszy."
             },
             "mute": {
                 "title": "Mute category",
                 "until": "Mute until",
-                "muted": "Muted",
-                "unmute": "Unmute"
+                "muted": "Wyciszone",
+                "unmute": "Wyłącz wyciszenie"
+            },
+            "intro": "Przerywamy Ci tylko w sprawach, które bez Ciebie nie ruszą dalej. Cała reszta pozostaje widoczna w Strumieniu na żywo i w Twoim podsumowaniu.",
+            "retry": "Ponów",
+            "switchLabel": "{event} → {column}",
+            "groups": {
+                "needsYou": "Czeka na Ciebie",
+                "needsYouHint": "w tych sprawach Ci przerywamy",
+                "signals": "Sygnały",
+                "signalsHint": "warto wiedzieć, ale nie warto przerywać Ci e-mailem",
+                "routine": "Rutynowe",
+                "routineHint": "widoczne już w innych miejscach produktu",
+                "digest": "Podsumowanie"
+            },
+            "rowState": {
+                "saving": "Zapisywanie…",
+                "saved": "Zapisano",
+                "failed": "Nie udało się zapisać",
+                "retry": "Spróbuj ponownie",
+                "locked": "Zawsze widoczne w aplikacji",
+                "emailProfile": "E-maile z alertami budżetowymi zależą od ustawienia w Twoim profilu",
+                "muted": "Wyciszone do {time}"
+            },
+            "alternativeSurface": {
+                "liveFeedRunsHome": "Widoczne w Strumieniu na żywo, w Uruchomieniach i na stronie głównej.",
+                "liveFeedWorkActivity": "Widoczne w Strumieniu na żywo i w aktywności tego Work."
+            },
+            "reset": {
+                "button": "Przywróć zalecane",
+                "dialogTitle": "Przywrócić zalecane ustawienia?",
+                "dialogBody": "Do zalecanego ustawienia wrócą wiersze: {count} z {total}. Nie wpłynie to na Twoje godziny ciszy ani połączone kanały.",
+                "confirm": "Przywróć",
+                "cancel": "Anuluj"
+            },
+            "overflow": {
+                "title": "Inne kanały: {event}",
+                "used": "Wykorzystane miejsca docelowe: {used} z {max}",
+                "done": "Gotowe"
+            },
+            "links": {
+                "connectChannel": "Chcesz też kanał na czacie? Połącz go →",
+                "changeCadence": "Zmień częstotliwość →"
+            },
+            "errors": {
+                "load": "Nie udało się wczytać ustawień powiadomień. Nic się nie zmieniło.",
+                "tooManyTargets": "Jedno zdarzenie można wysyłać do najwyżej {max} miejsc. Najpierw wyłącz jedno z nich.",
+                "channelRemoved": "Jeden z kanałów już nie istnieje. Jego kolumna została usunięta. Pozostałe Twoje wybory się nie zmieniły."
+            },
+            "emptyState": {
+                "title": "Na razie nie ma czego konfigurować",
+                "body": "W tym obszarze roboczym nie zarejestrowano żadnych zdarzeń, więc nie ma czego kierować do kanałów. Wszystko, co robią Twoi agenci, nadal znajdziesz w Strumieniu na żywo.",
+                "openFeed": "Otwórz Strumień na żywo →"
+            },
+            "announce": {
+                "saved": "Zapisano",
+                "failed": "Nie udało się zapisać: {event}"
             }
         },
         "inbox": {

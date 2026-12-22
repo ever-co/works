@@ -12636,19 +12636,89 @@
             "empty": "Aún no hay tipos de eventos registrados. Los productores poblarán el registro en la primera emisión.",
             "columns": {
                 "event": "Evento",
-                "inApp": "En la aplicación"
+                "inApp": "En la aplicación",
+                "email": "Correo electrónico",
+                "overflow": "+{count} más",
+                "emailUnverified": "Sin verificar",
+                "verifyEmail": "Verificar ahora →",
+                "emailNotConfigured": "No configurado en este espacio de trabajo",
+                "channelDisabled": "Desactivado: se omiten los envíos"
             },
             "quietHours": {
                 "title": "Horas de silencio",
                 "start": "Inicio",
                 "end": "Fin",
-                "timezone": "Zona horaria"
+                "timezone": "Zona horaria",
+                "empty": "Horas de silencio: sin definir",
+                "preset": "Establecer 22:00 – 07:00",
+                "set": "Horas de silencio: {start} – {end} ({timezone})",
+                "change": "Cambiar",
+                "clear": "Borrar",
+                "save": "Guardar",
+                "cancel": "Cancelar",
+                "urgentBypass": "Dejar pasar todos los eventos urgentes durante las horas de silencio",
+                "urgentBypassHint": "Desactivado: solo pasan las alertas que siempre han pasado durante las horas de silencio. Todos los demás correos y mensajes de chat esperan a que terminen las horas de silencio."
             },
             "mute": {
                 "title": "Silenciar categoría",
                 "until": "Silenciar hasta",
                 "muted": "Silenciado",
                 "unmute": "Desilenciar"
+            },
+            "intro": "Solo te interrumpimos por lo que no puede avanzar sin ti. Todo lo demás sigue visible en el Feed en vivo y en tu resumen.",
+            "retry": "Reintentar",
+            "switchLabel": "{event} → {column}",
+            "groups": {
+                "needsYou": "Requiere tu intervención",
+                "needsYouHint": "por esto sí te interrumpimos",
+                "signals": "Señales",
+                "signalsHint": "conviene saberlo, pero no merece una interrupción por correo",
+                "routine": "Rutina",
+                "routineHint": "ya visible en otra parte del producto",
+                "digest": "Resumen"
+            },
+            "rowState": {
+                "saving": "Guardando…",
+                "saved": "Guardado",
+                "failed": "No se pudo guardar",
+                "retry": "Intentar de nuevo",
+                "locked": "Siempre se muestra en la aplicación",
+                "emailProfile": "Las alertas de presupuesto por correo electrónico siguen la configuración de tu perfil",
+                "muted": "Silenciado hasta el {time}"
+            },
+            "alternativeSurface": {
+                "liveFeedRunsHome": "Visible en el Feed en vivo, en Ejecuciones y en Inicio.",
+                "liveFeedWorkActivity": "Visible en el Feed en vivo y en la actividad del Work."
+            },
+            "reset": {
+                "button": "Restablecer la configuración recomendada",
+                "dialogTitle": "¿Restablecer la configuración recomendada?",
+                "dialogBody": "La configuración recomendada se restablecerá en {count} de las {total} filas. Tus horas de silencio y los canales conectados no se ven afectados.",
+                "confirm": "Restablecer",
+                "cancel": "Cancelar"
+            },
+            "overflow": {
+                "title": "Otros canales para {event}",
+                "used": "{used} de {max} destinos usados",
+                "done": "Listo"
+            },
+            "links": {
+                "connectChannel": "¿Quieres también un canal de chat? Conecta uno →",
+                "changeCadence": "Cambiar la frecuencia →"
+            },
+            "errors": {
+                "load": "No se pudo cargar tu configuración de notificaciones. No ha cambiado nada.",
+                "tooManyTargets": "Un evento se puede enviar a un máximo de {max} destinos. Desactiva uno primero.",
+                "channelRemoved": "Un canal ya no existe. Su columna se ha eliminado. Tus demás opciones no han cambiado."
+            },
+            "emptyState": {
+                "title": "Aún no hay nada que configurar",
+                "body": "No hay eventos registrados en este espacio de trabajo, así que no hay nada que enviar. Todo lo que hacen tus agentes sigue en el Feed en vivo.",
+                "openFeed": "Abrir el Feed en vivo →"
+            },
+            "announce": {
+                "saved": "Guardado",
+                "failed": "No se pudo guardar {event}"
             }
         },
         "inbox": {

@@ -12632,24 +12632,94 @@
             }
         },
         "preferences": {
-            "title": "Notification Preferences",
+            "title": "การตั้งค่าการแจ้งเตือน",
             "subtitle": "Pick which channels deliver each event. In-app delivery is always on.",
             "empty": "No event types registered yet. Producers will populate the registry on first emission.",
             "columns": {
-                "event": "Event",
-                "inApp": "In-app"
+                "event": "เหตุการณ์",
+                "inApp": "ในแอป",
+                "email": "อีเมล",
+                "overflow": "อีก {count} ช่อง",
+                "emailUnverified": "ยังไม่ยืนยัน",
+                "verifyEmail": "ยืนยันเลย →",
+                "emailNotConfigured": "ยังไม่ได้ตั้งค่าในพื้นที่ทำงานนี้",
+                "channelDisabled": "ปิดใช้งานอยู่: ระบบจะข้ามการส่ง"
             },
             "quietHours": {
                 "title": "Quiet hours",
-                "start": "Start",
-                "end": "End",
-                "timezone": "Timezone"
+                "start": "เริ่ม",
+                "end": "สิ้นสุด",
+                "timezone": "Timezone",
+                "empty": "ช่วงเวลาห้ามรบกวน: ยังไม่ได้ตั้ง",
+                "preset": "ตั้งเป็น 22:00 – 07:00",
+                "set": "ช่วงเวลาห้ามรบกวน: {start} – {end} ({timezone})",
+                "change": "เปลี่ยน",
+                "clear": "ล้าง",
+                "save": "บันทึก",
+                "cancel": "ยกเลิก",
+                "urgentBypass": "ให้เหตุการณ์เร่งด่วนทั้งหมดแจ้งเตือนได้ในช่วงเวลาห้ามรบกวน",
+                "urgentBypassHint": "เมื่อปิด: ในช่วงเวลาห้ามรบกวน จะมีเฉพาะการแจ้งเตือนที่ส่งถึงคุณได้เสมออยู่แล้วเท่านั้นที่ยังส่งถึงคุณ ส่วนอีเมลและข้อความแชทอื่นๆ ทั้งหมดจะรอจนกว่าช่วงเวลาห้ามรบกวนจะสิ้นสุด"
             },
             "mute": {
                 "title": "Mute category",
                 "until": "Mute until",
-                "muted": "Muted",
-                "unmute": "Unmute"
+                "muted": "ปิดเสียงอยู่",
+                "unmute": "เปิดเสียง"
+            },
+            "intro": "เราจะรบกวนคุณเฉพาะเรื่องที่มีแต่คุณเท่านั้นที่ปลดล็อกได้ เรื่องอื่นทั้งหมดยังดูได้ในฟีดสดและในสรุปของคุณ",
+            "retry": "ลองอีกครั้ง",
+            "switchLabel": "{event} → {column}",
+            "groups": {
+                "needsYou": "รอคุณดำเนินการ",
+                "needsYouHint": "เราจะรบกวนคุณด้วยเรื่องเหล่านี้",
+                "signals": "สัญญาณ",
+                "signalsHint": "น่ารู้ แต่ไม่ถึงกับต้องส่งอีเมลมารบกวน",
+                "routine": "เรื่องประจำ",
+                "routineHint": "ดูได้อยู่แล้วในส่วนอื่นของผลิตภัณฑ์",
+                "digest": "สรุป"
+            },
+            "rowState": {
+                "saving": "กำลังบันทึก…",
+                "saved": "บันทึกแล้ว",
+                "failed": "บันทึกไม่สำเร็จ",
+                "retry": "ลองอีกครั้ง",
+                "locked": "แสดงในแอปเสมอ",
+                "emailProfile": "อีเมลแจ้งเตือนงบประมาณเป็นไปตามการตั้งค่าในโปรไฟล์ของคุณ",
+                "muted": "ปิดเสียงถึง {time}"
+            },
+            "alternativeSurface": {
+                "liveFeedRunsHome": "ดูได้ในฟีดสด หน้าการรัน และหน้าหลัก",
+                "liveFeedWorkActivity": "ดูได้ในฟีดสดและในกิจกรรมของ Work"
+            },
+            "reset": {
+                "button": "รีเซ็ตเป็นค่าที่แนะนำ",
+                "dialogTitle": "รีเซ็ตเป็นค่าที่แนะนำหรือไม่",
+                "dialogBody": "{count} จาก {total} แถวจะเปลี่ยนกลับเป็นค่าที่แนะนำ ช่วงเวลาห้ามรบกวนและช่องที่คุณเชื่อมต่อไว้จะไม่ได้รับผลกระทบ",
+                "confirm": "รีเซ็ต",
+                "cancel": "ยกเลิก"
+            },
+            "overflow": {
+                "title": "ช่องอื่นๆ สำหรับ {event}",
+                "used": "ใช้แล้ว {used} จาก {max} ปลายทาง",
+                "done": "เสร็จสิ้น"
+            },
+            "links": {
+                "connectChannel": "อยากรับทางช่องแชทด้วยไหม เชื่อมต่อช่อง →",
+                "changeCadence": "เปลี่ยนความถี่ในการส่ง →"
+            },
+            "errors": {
+                "load": "โหลดการตั้งค่าการแจ้งเตือนของคุณไม่สำเร็จ ยังไม่มีอะไรเปลี่ยนแปลง",
+                "tooManyTargets": "เหตุการณ์หนึ่งส่งได้สูงสุด {max} ที่ ปิดสักที่หนึ่งก่อน",
+                "channelRemoved": "มีช่องหนึ่งที่ไม่มีอยู่แล้ว คอลัมน์ของช่องนั้นถูกนำออกแล้ว ตัวเลือกอื่นของคุณยังเหมือนเดิม"
+            },
+            "emptyState": {
+                "title": "ยังไม่มีอะไรให้ตั้งค่า",
+                "body": "พื้นที่ทำงานนี้ไม่มีเหตุการณ์ที่ลงทะเบียนไว้ จึงไม่มีอะไรให้ส่งต่อ ทุกสิ่งที่เอเจนต์ของคุณทำยังคงอยู่ในฟีดสด",
+                "openFeed": "เปิดฟีดสด →"
+            },
+            "announce": {
+                "saved": "บันทึกแล้ว",
+                "failed": "บันทึก {event} ไม่สำเร็จ"
             }
         },
         "inbox": {

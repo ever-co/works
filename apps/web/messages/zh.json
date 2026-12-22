@@ -12632,24 +12632,94 @@
             }
         },
         "preferences": {
-            "title": "Notification Preferences",
+            "title": "通知偏好设置",
             "subtitle": "Pick which channels deliver each event. In-app delivery is always on.",
             "empty": "No event types registered yet. Producers will populate the registry on first emission.",
             "columns": {
-                "event": "Event",
-                "inApp": "In-app"
+                "event": "事件",
+                "inApp": "应用内",
+                "email": "电子邮件",
+                "overflow": "另有 {count} 个",
+                "emailUnverified": "未验证",
+                "verifyEmail": "立即验证 →",
+                "emailNotConfigured": "此工作区未配置",
+                "channelDisabled": "已禁用：将跳过发送"
             },
             "quietHours": {
                 "title": "Quiet hours",
-                "start": "Start",
-                "end": "End",
-                "timezone": "Timezone"
+                "start": "开始",
+                "end": "结束",
+                "timezone": "Timezone",
+                "empty": "免打扰时段：未设置",
+                "preset": "设为 22:00 – 07:00",
+                "set": "免打扰时段：{start} – {end}（{timezone}）",
+                "change": "更改",
+                "clear": "清除",
+                "save": "保存",
+                "cancel": "取消",
+                "urgentBypass": "免打扰时段内仍接收所有紧急事件通知",
+                "urgentBypassHint": "关闭时：免打扰时段内，只有一直都会送达的提醒仍会送达。其他所有电子邮件和聊天消息都会等到免打扰时段结束后再发送。"
             },
             "mute": {
                 "title": "Mute category",
                 "until": "Mute until",
-                "muted": "Muted",
-                "unmute": "Unmute"
+                "muted": "已静音",
+                "unmute": "取消静音"
+            },
+            "intro": "只有非您处理不可的事情，我们才会打扰您。其他一切仍可在实时动态和您的摘要中查看。",
+            "retry": "重试",
+            "switchLabel": "{event} → {column}",
+            "groups": {
+                "needsYou": "需要您处理",
+                "needsYouHint": "遇到这些事，我们会打扰您",
+                "signals": "信号",
+                "signalsHint": "值得了解，但不值得用电子邮件打扰您",
+                "routine": "日常",
+                "routineHint": "在产品的其他地方已经可以看到",
+                "digest": "摘要"
+            },
+            "rowState": {
+                "saving": "保存中…",
+                "saved": "已保存",
+                "failed": "无法保存",
+                "retry": "重试",
+                "locked": "始终在应用内显示",
+                "emailProfile": "预算提醒邮件遵循您的个人资料设置",
+                "muted": "静音至 {time}"
+            },
+            "alternativeSurface": {
+                "liveFeedRunsHome": "可在实时动态、运行页面和首页中查看。",
+                "liveFeedWorkActivity": "可在实时动态和 Work 的活动中查看。"
+            },
+            "reset": {
+                "button": "恢复推荐设置",
+                "dialogTitle": "要恢复推荐设置吗？",
+                "dialogBody": "{total} 行中有 {count} 行将恢复为推荐设置。您的免打扰时段和已连接的频道不受影响。",
+                "confirm": "恢复",
+                "cancel": "取消"
+            },
+            "overflow": {
+                "title": "{event} 的其他频道",
+                "used": "已使用 {used} 个发送目标，上限 {max} 个",
+                "done": "完成"
+            },
+            "links": {
+                "connectChannel": "也想通过聊天频道接收？连接一个 →",
+                "changeCadence": "更改发送频率 →"
+            },
+            "errors": {
+                "load": "无法加载您的通知设置。未作任何更改。",
+                "tooManyTargets": "每个事件最多可发送到 {max} 个位置。请先关闭其中一个。",
+                "channelRemoved": "有一个频道已不存在，对应的列已移除。您的其他选择保持不变。"
+            },
+            "emptyState": {
+                "title": "暂无可配置的内容",
+                "body": "此工作区没有注册任何事件，因此没有需要分发的通知。您的代理所做的一切仍会显示在实时动态中。",
+                "openFeed": "打开实时动态 →"
+            },
+            "announce": {
+                "saved": "已保存",
+                "failed": "无法保存 {event}"
             }
         },
         "inbox": {

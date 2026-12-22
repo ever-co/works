@@ -12632,24 +12632,94 @@
             }
         },
         "preferences": {
-            "title": "Notification Preferences",
+            "title": "Настройки уведомлений",
             "subtitle": "Pick which channels deliver each event. In-app delivery is always on.",
             "empty": "No event types registered yet. Producers will populate the registry on first emission.",
             "columns": {
-                "event": "Event",
-                "inApp": "In-app"
+                "event": "Событие",
+                "inApp": "В приложении",
+                "email": "Эл. почта",
+                "overflow": "Ещё +{count}",
+                "emailUnverified": "Адрес не подтверждён",
+                "verifyEmail": "Подтвердить сейчас →",
+                "emailNotConfigured": "Не настроено в этом рабочем пространстве",
+                "channelDisabled": "Отключён: доставка пропускается"
             },
             "quietHours": {
                 "title": "Quiet hours",
-                "start": "Start",
-                "end": "End",
-                "timezone": "Timezone"
+                "start": "Начало",
+                "end": "Конец",
+                "timezone": "Timezone",
+                "empty": "Тихие часы: не заданы",
+                "preset": "Задать 22:00 – 07:00",
+                "set": "Тихие часы: {start} – {end} ({timezone})",
+                "change": "Изменить",
+                "clear": "Очистить",
+                "save": "Сохранить",
+                "cancel": "Отмена",
+                "urgentBypass": "Доставлять все срочные события и в тихие часы",
+                "urgentBypassHint": "Если выключено, в тихие часы приходят только те оповещения, которые приходили всегда. Все остальные письма и сообщения в чатах ждут окончания тихих часов."
             },
             "mute": {
                 "title": "Mute category",
                 "until": "Mute until",
-                "muted": "Muted",
-                "unmute": "Unmute"
+                "muted": "Заглушено",
+                "unmute": "Включить снова"
+            },
+            "intro": "Мы отвлекаем вас только ради того, что без вас не сдвинется с места. Всё остальное видно в «Живой ленте» и в вашем дайджесте.",
+            "retry": "Повторить",
+            "switchLabel": "{event} → {column}",
+            "groups": {
+                "needsYou": "Ждёт вас",
+                "needsYouHint": "ради этого мы вас отвлекаем",
+                "signals": "Сигналы",
+                "signalsHint": "стоит знать, но не стоит отвлекать вас письмом",
+                "routine": "Рутинные",
+                "routineHint": "и так видны в других местах продукта",
+                "digest": "Дайджест"
+            },
+            "rowState": {
+                "saving": "Сохранение…",
+                "saved": "Сохранено",
+                "failed": "Не удалось сохранить",
+                "retry": "Повторить",
+                "locked": "Всегда показывается в приложении",
+                "emailProfile": "Отправка писем с оповещениями о бюджете зависит от настройки в вашем профиле",
+                "muted": "Заглушено до {time}"
+            },
+            "alternativeSurface": {
+                "liveFeedRunsHome": "Видно в «Живой ленте», в разделе «Запуски» и на главной.",
+                "liveFeedWorkActivity": "Видно в «Живой ленте» и в активности Work."
+            },
+            "reset": {
+                "button": "Сбросить до рекомендуемых",
+                "dialogTitle": "Сбросить до рекомендуемых настроек?",
+                "dialogBody": "К рекомендуемой настройке вернутся строки: {count} из {total}. Тихие часы и подключённые каналы останутся без изменений.",
+                "confirm": "Сбросить",
+                "cancel": "Отмена"
+            },
+            "overflow": {
+                "title": "Другие каналы: {event}",
+                "used": "Использовано мест назначения: {used} из {max}",
+                "done": "Готово"
+            },
+            "links": {
+                "connectChannel": "Нужен ещё и канал в чате? Подключите его →",
+                "changeCadence": "Изменить частоту →"
+            },
+            "errors": {
+                "load": "Не удалось загрузить настройки уведомлений. Ничего не изменилось.",
+                "tooManyTargets": "Одно событие можно отправлять не более чем в {max} мест. Сначала отключите одно из них.",
+                "channelRemoved": "Один из каналов больше не существует. Его столбец удалён. Остальные ваши настройки не изменились."
+            },
+            "emptyState": {
+                "title": "Пока нечего настраивать",
+                "body": "В этом рабочем пространстве не зарегистрировано ни одного события, поэтому распределять по каналам нечего. Всё, что делают ваши агенты, по-прежнему видно в «Живой ленте».",
+                "openFeed": "Открыть «Живую ленту» →"
+            },
+            "announce": {
+                "saved": "Сохранено",
+                "failed": "Не удалось сохранить: {event}"
             }
         },
         "inbox": {

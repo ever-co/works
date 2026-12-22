@@ -12632,24 +12632,94 @@
             }
         },
         "preferences": {
-            "title": "Notification Preferences",
+            "title": "Preferensi Pemberitahuan",
             "subtitle": "Pick which channels deliver each event. In-app delivery is always on.",
             "empty": "No event types registered yet. Producers will populate the registry on first emission.",
             "columns": {
-                "event": "Event",
-                "inApp": "In-app"
+                "event": "Peristiwa",
+                "inApp": "Dalam aplikasi",
+                "email": "Email",
+                "overflow": "+{count} lainnya",
+                "emailUnverified": "Belum diverifikasi",
+                "verifyEmail": "Verifikasi sekarang →",
+                "emailNotConfigured": "Belum dikonfigurasi di ruang kerja ini",
+                "channelDisabled": "Dinonaktifkan: pengiriman dilewati"
             },
             "quietHours": {
                 "title": "Quiet hours",
-                "start": "Start",
-                "end": "End",
-                "timezone": "Timezone"
+                "start": "Mulai",
+                "end": "Selesai",
+                "timezone": "Timezone",
+                "empty": "Jam tenang: belum diatur",
+                "preset": "Atur ke 22:00 – 07:00",
+                "set": "Jam tenang: {start} – {end} ({timezone})",
+                "change": "Ubah",
+                "clear": "Bersihkan",
+                "save": "Simpan",
+                "cancel": "Batal",
+                "urgentBypass": "Loloskan semua peristiwa mendesak selama jam tenang",
+                "urgentBypassHint": "Nonaktif: hanya peringatan yang memang selalu masuk selama jam tenang yang tetap masuk. Semua email dan pesan chat lainnya menunggu hingga jam tenang berakhir."
             },
             "mute": {
                 "title": "Mute category",
                 "until": "Mute until",
-                "muted": "Muted",
-                "unmute": "Unmute"
+                "muted": "Dibisukan",
+                "unmute": "Bunyikan"
+            },
+            "intro": "Anda hanya disela untuk hal-hal yang cuma bisa dilanjutkan oleh Anda. Selebihnya tetap terlihat di Feed Langsung dan ringkasan Anda.",
+            "retry": "Coba lagi",
+            "switchLabel": "{event} → {column}",
+            "groups": {
+                "needsYou": "Perlu tindakan Anda",
+                "needsYouHint": "untuk ini kami akan menyela Anda",
+                "signals": "Sinyal",
+                "signalsHint": "layak diketahui, tetapi tidak sampai perlu menyela Anda lewat email",
+                "routine": "Rutin",
+                "routineHint": "sudah terlihat di bagian lain produk",
+                "digest": "Ringkasan"
+            },
+            "rowState": {
+                "saving": "Menyimpan…",
+                "saved": "Tersimpan",
+                "failed": "Tidak dapat disimpan",
+                "retry": "Coba lagi",
+                "locked": "Selalu ditampilkan di aplikasi",
+                "emailProfile": "Email peringatan anggaran mengikuti pengaturan profil Anda",
+                "muted": "Dibisukan hingga {time}"
+            },
+            "alternativeSurface": {
+                "liveFeedRunsHome": "Terlihat di Feed Langsung, di Eksekusi, dan di Beranda.",
+                "liveFeedWorkActivity": "Terlihat di Feed Langsung dan di aktivitas Work."
+            },
+            "reset": {
+                "button": "Atur ulang ke rekomendasi",
+                "dialogTitle": "Atur ulang ke rekomendasi?",
+                "dialogBody": "{count} dari {total} baris akan kembali ke pengaturan yang direkomendasikan. Jam tenang dan saluran Anda yang terhubung tidak terpengaruh.",
+                "confirm": "Atur ulang",
+                "cancel": "Batal"
+            },
+            "overflow": {
+                "title": "Saluran lain untuk {event}",
+                "used": "{used} dari {max} tujuan terpakai",
+                "done": "Selesai"
+            },
+            "links": {
+                "connectChannel": "Ingin saluran chat juga? Hubungkan →",
+                "changeCadence": "Ubah frekuensi pengiriman →"
+            },
+            "errors": {
+                "load": "Pengaturan pemberitahuan Anda tidak dapat dimuat. Tidak ada yang berubah.",
+                "tooManyTargets": "Satu peristiwa dapat dikirim ke paling banyak {max} tempat. Nonaktifkan salah satunya dulu.",
+                "channelRemoved": "Sebuah saluran sudah tidak ada. Kolomnya telah dihapus. Pilihan Anda yang lain tidak berubah."
+            },
+            "emptyState": {
+                "title": "Belum ada yang perlu dikonfigurasi",
+                "body": "Tidak ada peristiwa yang terdaftar di ruang kerja ini, jadi tidak ada yang perlu dirutekan. Semua yang dilakukan agen Anda tetap ada di Feed Langsung.",
+                "openFeed": "Buka Feed Langsung →"
+            },
+            "announce": {
+                "saved": "Tersimpan",
+                "failed": "{event} tidak dapat disimpan"
             }
         },
         "inbox": {

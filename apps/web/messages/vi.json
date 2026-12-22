@@ -12632,24 +12632,94 @@
             }
         },
         "preferences": {
-            "title": "Notification Preferences",
+            "title": "Tùy chọn thông báo",
             "subtitle": "Pick which channels deliver each event. In-app delivery is always on.",
             "empty": "No event types registered yet. Producers will populate the registry on first emission.",
             "columns": {
-                "event": "Event",
-                "inApp": "In-app"
+                "event": "Sự kiện",
+                "inApp": "Trong ứng dụng",
+                "email": "Email",
+                "overflow": "+{count} kênh khác",
+                "emailUnverified": "Chưa xác minh",
+                "verifyEmail": "Xác minh ngay →",
+                "emailNotConfigured": "Chưa được cấu hình trong không gian làm việc này",
+                "channelDisabled": "Đã tắt: các lượt gửi bị bỏ qua"
             },
             "quietHours": {
                 "title": "Quiet hours",
-                "start": "Start",
-                "end": "End",
-                "timezone": "Timezone"
+                "start": "Bắt đầu",
+                "end": "Kết thúc",
+                "timezone": "Timezone",
+                "empty": "Giờ yên tĩnh: chưa đặt",
+                "preset": "Đặt 22:00 – 07:00",
+                "set": "Giờ yên tĩnh: {start} – {end} ({timezone})",
+                "change": "Thay đổi",
+                "clear": "Xóa",
+                "save": "Lưu",
+                "cancel": "Hủy",
+                "urgentBypass": "Cho phép mọi sự kiện khẩn cấp báo cho bạn trong giờ yên tĩnh",
+                "urgentBypassHint": "Khi tắt: trong giờ yên tĩnh, chỉ những cảnh báo vốn luôn được gửi mới đến với bạn. Mọi email và tin nhắn trò chuyện khác sẽ chờ đến khi giờ yên tĩnh kết thúc."
             },
             "mute": {
                 "title": "Mute category",
                 "until": "Mute until",
-                "muted": "Muted",
-                "unmute": "Unmute"
+                "muted": "Đã tắt tiếng",
+                "unmute": "Bật tiếng"
+            },
+            "intro": "Chúng tôi chỉ làm phiền bạn khi có việc mà chỉ bạn mới tháo gỡ được. Mọi thứ khác vẫn hiển thị trong Bảng tin trực tiếp và bản tóm tắt của bạn.",
+            "retry": "Thử lại",
+            "switchLabel": "{event} → {column}",
+            "groups": {
+                "needsYou": "Cần bạn xử lý",
+                "needsYouHint": "chúng tôi sẽ làm phiền bạn vì những việc này",
+                "signals": "Tín hiệu",
+                "signalsHint": "đáng biết, nhưng không đáng để gửi email làm phiền bạn",
+                "routine": "Thường lệ",
+                "routineHint": "đã hiển thị ở nơi khác trong sản phẩm",
+                "digest": "Bản tóm tắt"
+            },
+            "rowState": {
+                "saving": "Đang lưu…",
+                "saved": "Đã lưu",
+                "failed": "Không lưu được",
+                "retry": "Thử lại",
+                "locked": "Luôn hiển thị trong ứng dụng",
+                "emailProfile": "Email cảnh báo ngân sách tuân theo cài đặt trong hồ sơ của bạn",
+                "muted": "Đã tắt tiếng đến {time}"
+            },
+            "alternativeSurface": {
+                "liveFeedRunsHome": "Hiển thị trong Bảng tin trực tiếp, trang Lượt chạy và Trang chủ.",
+                "liveFeedWorkActivity": "Hiển thị trong Bảng tin trực tiếp và trong hoạt động của Work."
+            },
+            "reset": {
+                "button": "Đặt lại về khuyến nghị",
+                "dialogTitle": "Đặt lại về cài đặt khuyến nghị?",
+                "dialogBody": "{count} trong số {total} hàng sẽ trở về cài đặt khuyến nghị. Giờ yên tĩnh và các kênh đã kết nối của bạn không bị ảnh hưởng.",
+                "confirm": "Đặt lại",
+                "cancel": "Hủy"
+            },
+            "overflow": {
+                "title": "Các kênh khác cho {event}",
+                "used": "Đã dùng {used}/{max} đích gửi",
+                "done": "Xong"
+            },
+            "links": {
+                "connectChannel": "Muốn nhận cả qua kênh trò chuyện? Kết nối một kênh →",
+                "changeCadence": "Đổi tần suất gửi →"
+            },
+            "errors": {
+                "load": "Không tải được cài đặt thông báo của bạn. Chưa có gì thay đổi.",
+                "tooManyTargets": "Mỗi sự kiện chỉ có thể gửi đến tối đa {max} nơi. Hãy tắt một nơi trước.",
+                "channelRemoved": "Một kênh không còn tồn tại. Cột của kênh đó đã được gỡ. Các lựa chọn khác của bạn không thay đổi."
+            },
+            "emptyState": {
+                "title": "Chưa có gì để cấu hình",
+                "body": "Không có sự kiện nào được đăng ký trong không gian làm việc này nên không có gì để chuyển đi. Mọi việc tác nhân của bạn làm vẫn có trong Bảng tin trực tiếp.",
+                "openFeed": "Mở Bảng tin trực tiếp →"
+            },
+            "announce": {
+                "saved": "Đã lưu",
+                "failed": "Không lưu được {event}"
             }
         },
         "inbox": {
