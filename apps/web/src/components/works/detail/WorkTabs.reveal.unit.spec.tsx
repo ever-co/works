@@ -67,14 +67,18 @@ const layoutBox: (this: Element) => DOMRect = function () {
 };
 
 let resizeCallbacks: (() => void)[] = [];
+let observedElements: Element[] = [];
 
 class CapturingResizeObserver {
-    observe = vi.fn();
     unobserve = vi.fn();
     disconnect = vi.fn();
 
     constructor(callback: () => void) {
         resizeCallbacks.push(callback);
+    }
+
+    observe(element: Element) {
+        observedElements.push(element);
     }
 }
 
@@ -86,14 +90,15 @@ function findStrip(): Element {
     return strip;
 }
 
-function makeWork(): Work {
-    return { id: 'w1', name: 'Platform', kind: 'default' } as unknown as Work;
+function makeWork(kind = 'default'): Work {
+    return { id: 'w1', name: 'Platform', kind } as unknown as Work;
 }
 
 beforeEach(() => {
     pathname = '/works/w1/settings';
     layout.strip = { left: 0, right: 600 };
     resizeCallbacks = [];
+    observedElements = [];
     vi.stubGlobal('ResizeObserver', CapturingResizeObserver);
     vi.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(layoutBox);
 });
@@ -149,6 +154,28 @@ describe('WorkTabs keeps the active tab readable in a strip that overflows', () 
         });
 
         expect(findStrip().scrollLeft).toBe(190);
+    });
+
+    it('reveals the active tab again when a tab shows up before it', () => {
+        layout.activeTab = { left: 450, right: 590 };
+        const { rerender } = render(<WorkTabs work={makeWork('app')} />);
+        expect(findStrip().scrollLeft).toBe(0);
+
+        // The Upstream tab appears once the relation is known and pushes
+        // Settings past the end of the strip.
+        layout.activeTab = { left: 560, right: 700 };
+        rerender(<WorkTabs work={makeWork('app')} appRelation="fork" />);
+
+        expect(findStrip().scrollLeft).toBe(100);
+    });
+
+    it('watches the active tab, whose width changes when a late font loads', () => {
+        layout.activeTab = { left: 100, right: 220 };
+
+        render(<WorkTabs work={makeWork()} />);
+
+        const activeTab = screen.getByText(SETTINGS_LABEL).closest('a');
+        expect(observedElements).toContain(activeTab);
     });
 
     it('marks only the active tab as the current page', () => {

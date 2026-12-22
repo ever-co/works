@@ -380,19 +380,19 @@ export function WorkTabs({ work, appRelation }: WorkTabsProps) {
     ].filter((tab) => tab.visible !== false);
 
     const stripRef = useRef<HTMLDivElement>(null);
-    const rowRef = useRef<HTMLDivElement>(null);
     const activeHref = tabs.find((tab) => tab.isActive)?.href;
+    const visibleTabsKey = tabs.map((tab) => tab.href).join(' ');
 
     // The strip scrolls sideways with its scrollbar hidden, so a tab past its
     // edge shows only what fits: a long label, a narrow window or the docked
     // chat panel can leave the active tab as a bare icon at the end. Keep the
-    // active tab inside the visible part on every route change and whenever
-    // the strip or the row of tabs changes width (a tab shown later, a font
-    // that finishes loading).
+    // active tab inside the visible part on every route change, when a tab
+    // comes or goes, and whenever the strip or the active tab changes width
+    // (the chat panel docking, a font that finishes loading). The row itself
+    // shrinks to the strip, so its own width says nothing about the tabs.
     useEffect(() => {
         const strip = stripRef.current;
-        const row = rowRef.current;
-        if (!strip || !row) {
+        if (!strip) {
             return undefined;
         }
         revealActiveTab(strip);
@@ -403,19 +403,19 @@ export function WorkTabs({ work, appRelation }: WorkTabsProps) {
             revealActiveTab(strip);
         });
         observer.observe(strip);
-        observer.observe(row);
+        const activeTab = strip.querySelector('[aria-current="page"]');
+        if (activeTab) {
+            observer.observe(activeTab);
+        }
         return () => {
             observer.disconnect();
         };
-    }, [activeHref]);
+    }, [activeHref, visibleTabsKey]);
 
     return (
         <nav className="border-b border-border dark:border-border-dark">
             <div ref={stripRef} className="-mb-px flex overflow-x-auto scrollbar-none">
-                <div
-                    ref={rowRef}
-                    className="flex min-w-full @sm/main:min-w-0 gap-0.5 @sm/main:gap-1 @2xl/main:gap-2 @3xl/main:gap-3 px-1"
-                >
+                <div className="flex min-w-full @sm/main:min-w-0 gap-0.5 @sm/main:gap-1 @2xl/main:gap-2 @3xl/main:gap-3 px-1">
                     {tabs.map((tab) => (
                         <Link
                             key={tab.name}
