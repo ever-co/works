@@ -824,7 +824,7 @@
                     "whatHappened": "ما الذي حدث",
                     "whatItTried": "ما الذي جرّبه",
                     "risks": "المخاطر",
-                    "positionWalker": "{index} / {total}",
+                    "positionWalker": "{index}/{total}",
                     "nextDecision": "القرار التالي",
                     "previousDecision": "القرار السابق",
                     "openTask": "فتح المهمة",
@@ -1290,7 +1290,7 @@
                 "literalMatch": "تحتوي على كلماتك",
                 "bodyLabel": "المعلومة",
                 "composerPlaceholder": "اكتب معلومة واحدة، مثلًا: لا نَعِد أبدًا بموعد تسليم يقل عن عشرة أيام عمل.",
-                "bodyCounter": "{count} / {max}",
+                "bodyCounter": "{count}/{max}",
                 "bodyTooLong": "عدد الأحرف: {count}. الحد الأقصى للمعلومة الواحدة هو {max}.",
                 "save": "حفظ",
                 "saving": "جارٍ الحفظ…",
@@ -1815,7 +1815,7 @@
                     "placeholder": "#!/bin/sh\n# الأوامر التي تُنفَّذ عند بدء الجلسة…",
                     "save": "حفظ",
                     "saved": "تم حفظ برنامج التهيئة",
-                    "bytes": "{used} / {max} كيلوبايت",
+                    "bytes": "{used}/{max} كيلوبايت",
                     "tooLong": "برنامج التهيئة يتجاوز 16 كيلوبايت."
                 },
                 "fleet": {
@@ -2062,7 +2062,7 @@
                     "reset": "إعادة تعيين"
                 },
                 "pagination": {
-                    "showing": "عرض {from}-{to} من {total}",
+                    "showing": "عرض {from} إلى {to} من {total}",
                     "previous": "السابق",
                     "next": "التالي"
                 },
@@ -2622,7 +2622,7 @@
                 "fromCatalog": "من الكتالوج"
             },
             "pagination": {
-                "showing": "عرض {start}-{end} من {total}",
+                "showing": "عرض {start} إلى {end} من {total}",
                 "emptyPage": "لا توجد نتائج في هذه الصفحة",
                 "previous": "السابق",
                 "next": "التالي"
@@ -6573,7 +6573,7 @@
                     "noItems": "لم يتم العثور على عناصر"
                 },
                 "progress": {
-                    "generating": "جاري توليد المقارنات: {completed} / {total} مكتمل",
+                    "generating": "جاري توليد المقارنات: {completed}/{total} مكتمل",
                     "error": "{count, plural, one {# خطأ} other {# أخطاء}}",
                     "stopped": "تم الإيقاف. تم توليد {count, plural, one {# comparison} other {# comparisons}} مع {errors, plural, one {# خطأ} other {# أخطاء}}.",
                     "done": "انتهى! تم توليد {count, plural, one {# comparison} other {# comparisons}}.",
@@ -6586,7 +6586,7 @@
                     }
                 },
                 "pagination": {
-                    "showing": "عرض {from}–{to} من {total}"
+                    "showing": "عرض {from} إلى {to} من {total}"
                 },
                 "empty": {
                     "title": "لا توجد مقارنات بعد",
@@ -6695,7 +6695,7 @@
                     "community_pr": "طلب سحب مجتمعي"
                 },
                 "pagination": {
-                    "showing": "عرض {from}-{to} من {total}"
+                    "showing": "عرض {from} إلى {to} من {total}"
                 }
             },
             "info": {
@@ -9123,7 +9123,7 @@
                 "viewerDisabled": "تحتاج إلى صلاحية التعديل للقيام بذلك.",
                 "deployable": "قابل للنشر",
                 "notDeployableLine": "غير قابل للنشر — {reason}",
-                "pagination": "عرض {start}–{end} من {total}",
+                "pagination": "عرض {start} إلى {end} من {total}",
                 "listLabel": "عمليات بناء عمل App هذا",
                 "openDetails": "فتح البناء رقم {number}",
                 "status": {
@@ -10870,7 +10870,7 @@
                 "subtitle": "Create a Goal to track a business metric toward a target — income, signups, churn, error rate — evaluated automatically on a schedule."
             },
             "pagination": {
-                "showing": "Showing {from}-{to}",
+                "showing": "عرض {from} إلى {to}",
                 "noResults": "No results on this page",
                 "previous": "Previous",
                 "next": "Next"
@@ -11479,7 +11479,7 @@
                 "nameHint": "عند مسح الاسم تظهر الرسالة الأولى بدلًا منه.",
                 "nameTooLong": "لا يتجاوز الاسم {max} حرفًا. هذا الاسم {count}.",
                 "nameLabel": "اسم المحادثة",
-                "nameCount": "{count} / {max}",
+                "nameCount": "{count}/{max}",
                 "nameFailed": "تعذّر حفظ الاسم. حاول مرة أخرى.",
                 "save": "حفظ",
                 "cancel": "إلغاء",
@@ -12386,7 +12386,7 @@
                 "subtitle": "Capture a meeting by hand and paste its transcript, or enable a meetings connector so recordings sync on their own."
             },
             "pagination": {
-                "showing": "Showing {from}-{to}",
+                "showing": "عرض {from} إلى {to}",
                 "noResults": "No results on this page",
                 "previous": "Previous",
                 "next": "Next"
@@ -13210,7 +13210,7 @@
             "showMore": "Show more",
             "showLess": "Show less",
             "hint": "Markdown: **bold**, _italic_, lists, `code`, tables and links.",
-            "counter": "{count} / {max}",
+            "counter": "{count}/{max}",
             "modeLabel": "{field}: المحرر",
             "modeRich": "نص منسّق",
             "modeMarkdown": "Markdown",
