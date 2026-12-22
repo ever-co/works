@@ -2541,10 +2541,10 @@
                 "approvalCount": "{approved} of {total} approvers signed off"
             },
             "activity": {
-                "section": "Activity",
-                "empty": "No activity recorded for this Task yet.",
-                "viewRuns": "View runs",
-                "truncated": "Showing {shown} of {total} entries"
+                "section": "アクティビティ",
+                "empty": "このタスクにはまだアクティビティが記録されていません。",
+                "viewRuns": "実行履歴を見る",
+                "truncated": "{total} 件中 {shown} 件を表示"
             },
             "templates": {
                 "workflowsSection": "My workflows",

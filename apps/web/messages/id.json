@@ -2541,10 +2541,10 @@
                 "approvalCount": "{approved} of {total} approvers signed off"
             },
             "activity": {
-                "section": "Activity",
-                "empty": "No activity recorded for this Task yet.",
-                "viewRuns": "View runs",
-                "truncated": "Showing {shown} of {total} entries"
+                "section": "Aktivitas",
+                "empty": "Belum ada aktivitas yang tercatat untuk Tugas ini.",
+                "viewRuns": "Lihat eksekusi",
+                "truncated": "Menampilkan {shown} dari {total} entri"
             },
             "templates": {
                 "workflowsSection": "My workflows",

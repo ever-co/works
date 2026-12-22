@@ -2541,10 +2541,10 @@
                 "approvalCount": "{approved} of {total} approvers signed off"
             },
             "activity": {
-                "section": "Activity",
-                "empty": "No activity recorded for this Task yet.",
-                "viewRuns": "View runs",
-                "truncated": "Showing {shown} of {total} entries"
+                "section": "활동",
+                "empty": "이 작업에 기록된 활동이 아직 없습니다.",
+                "viewRuns": "실행 기록 보기",
+                "truncated": "{total}개 항목 중 {shown}개 표시"
             },
             "templates": {
                 "workflowsSection": "My workflows",

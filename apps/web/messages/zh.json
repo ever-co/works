@@ -2541,10 +2541,10 @@
                 "approvalCount": "{approved} of {total} approvers signed off"
             },
             "activity": {
-                "section": "Activity",
-                "empty": "No activity recorded for this Task yet.",
-                "viewRuns": "View runs",
-                "truncated": "Showing {shown} of {total} entries"
+                "section": "活动",
+                "empty": "此任务尚无活动记录。",
+                "viewRuns": "查看运行记录",
+                "truncated": "显示 {shown} 条，共 {total} 条"
             },
             "templates": {
                 "workflowsSection": "My workflows",

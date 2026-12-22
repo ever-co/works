@@ -2572,10 +2572,10 @@
                 "approvalCount": "{approved} of {total} approvers signed off"
             },
             "activity": {
-                "section": "Activity",
-                "empty": "No activity recorded for this Task yet.",
-                "viewRuns": "View runs",
-                "truncated": "Showing {shown} of {total} entries"
+                "section": "פעילות",
+                "empty": "עדיין לא תועדה פעילות למשימה הזו.",
+                "viewRuns": "הצג הרצות",
+                "truncated": "מוצגות {shown} מתוך {total} רשומות"
             },
             "templates": {
                 "workflowsSection": "My workflows",

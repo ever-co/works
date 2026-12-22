@@ -2572,10 +2572,10 @@
                 "approvalCount": "{approved} of {total} approvers signed off"
             },
             "activity": {
-                "section": "Activity",
-                "empty": "No activity recorded for this Task yet.",
-                "viewRuns": "View runs",
-                "truncated": "Showing {shown} of {total} entries"
+                "section": "Aktivität",
+                "empty": "Für diese Aufgabe wurde noch keine Aktivität erfasst.",
+                "viewRuns": "Ausführungen anzeigen",
+                "truncated": "{shown} von {total} Einträgen angezeigt"
             },
             "templates": {
                 "workflowsSection": "My workflows",

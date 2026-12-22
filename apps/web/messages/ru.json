@@ -2541,10 +2541,10 @@
                 "approvalCount": "{approved} of {total} approvers signed off"
             },
             "activity": {
-                "section": "Activity",
-                "empty": "No activity recorded for this Task yet.",
-                "viewRuns": "View runs",
-                "truncated": "Showing {shown} of {total} entries"
+                "section": "Активность",
+                "empty": "Для этой Задачи пока не зафиксировано активности.",
+                "viewRuns": "Посмотреть запуски",
+                "truncated": "Показано записей: {shown} из {total}"
             },
             "templates": {
                 "workflowsSection": "My workflows",

@@ -2541,10 +2541,10 @@
                 "approvalCount": "{approved} of {total} approvers signed off"
             },
             "activity": {
-                "section": "Activity",
-                "empty": "No activity recorded for this Task yet.",
-                "viewRuns": "View runs",
-                "truncated": "Showing {shown} of {total} entries"
+                "section": "गतिविधि",
+                "empty": "इस कार्य के लिए अभी तक कोई गतिविधि दर्ज नहीं हुई।",
+                "viewRuns": "रन देखें",
+                "truncated": "{total} में से {shown} प्रविष्टियाँ दिखाई जा रही हैं"
             },
             "templates": {
                 "workflowsSection": "My workflows",
