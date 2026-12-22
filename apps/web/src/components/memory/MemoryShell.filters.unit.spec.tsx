@@ -1,0 +1,113 @@
+// MemoryShell — the filter chips read in the page's language and keep sending the stored values.
+
+import React, { type ReactNode } from 'react';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { NextIntlClientProvider } from 'next-intl';
+import {
+    KB_DOCUMENT_CLASSES,
+    KB_DOCUMENT_SOURCES,
+    KB_DOCUMENT_STATUSES,
+} from '@ever-works/contracts';
+import { localeMessages, localeNames } from '@/lib/__tests__/locale-messages';
+import type { MemoryFacet, MemoryResponse } from '@/lib/api/memory-types';
+
+const { browserApiFetch } = vi.hoisted(() => ({ browserApiFetch: vi.fn() }));
+
+vi.mock('@/lib/api/browser-api', () => ({ browserApiFetch }));
+vi.mock('@/i18n/navigation', () => ({
+    Link: ({ children, href }: { children: ReactNode; href: string }) => (
+        <a href={href}>{children}</a>
+    ),
+}));
+vi.mock('@/components/help/HelpLink', () => ({ HelpLink: () => null }));
+vi.mock('./MemoryReviewPanel', () => ({ MemoryReviewPanel: () => null }));
+vi.mock('./MemoryFilesPanel', () => ({ MemoryFilesPanel: () => null }));
+vi.mock('./MemoryUploadsPanel', () => ({ MemoryUploadsPanel: () => null }));
+vi.mock('./AgentMemoryPanel', () => ({ AgentMemoryPanel: () => null }));
+vi.mock('./MemoryConsolidationSettings', () => ({ MemoryConsolidationSettings: () => null }));
+vi.mock('@/components/knowledge/LibraryPanel', () => ({ LibraryPanel: () => null }));
+
+import { MemoryShell } from './MemoryShell';
+
+function facet(value: string): MemoryFacet {
+    return { value, label: value, count: 1 };
+}
+
+function memoryWith(facets: Partial<MemoryResponse['facets']>): MemoryResponse {
+    return {
+        documents: [],
+        counts: { documents: 0, indexed: 0 },
+        facets: { types: [], works: [], sources: [], statuses: [], ...facets },
+    };
+}
+
+const everyValue = memoryWith({
+    types: KB_DOCUMENT_CLASSES.map(facet),
+    sources: KB_DOCUMENT_SOURCES.map(facet),
+    statuses: KB_DOCUMENT_STATUSES.map(facet),
+});
+
+function renderShell(locale: string, initial: MemoryResponse, onError = vi.fn()) {
+    render(
+        <NextIntlClientProvider locale={locale} messages={localeMessages(locale)} onError={onError}>
+            <MemoryShell initial={initial} />
+        </NextIntlClientProvider>,
+    );
+    return onError;
+}
+
+function chipLabel(chip: string): string | null {
+    const button = screen.getByTestId(`memory-filter-chip-${chip}`);
+    return button.firstElementChild?.textContent ?? null;
+}
+
+describe('MemoryShell — filter labels', () => {
+    beforeEach(() => {
+        window.localStorage.clear();
+        browserApiFetch.mockReset();
+    });
+
+    it.each([
+        ['en', { type: 'Brand', source: 'User', status: 'Active' }],
+        ['de', { type: 'Marke', source: 'Benutzer', status: 'Aktiv' }],
+        ['ar', { type: 'العلامة التجارية', source: 'المستخدم', status: 'نشط' }],
+    ])('shows the type, source and status in %s', (locale, expected) => {
+        renderShell(locale, everyValue);
+        expect(chipLabel('type:brand')).toBe(expected.type);
+        expect(chipLabel('source:user')).toBe(expected.source);
+        expect(chipLabel('status:active')).toBe(expected.status);
+    });
+
+    it.each(localeNames())('has a label for every value the API sends in %s', (locale) => {
+        const onError = renderShell(locale, everyValue);
+        const chips = [
+            ...KB_DOCUMENT_CLASSES.map((value) => ['type', value]),
+            ...KB_DOCUMENT_SOURCES.map((value) => ['source', value]),
+            ...KB_DOCUMENT_STATUSES.map((value) => ['status', value]),
+        ];
+        for (const [kind, value] of chips) {
+            expect(chipLabel(`${kind}:${value}`), `${kind} ${value}`).not.toBe(value);
+        }
+        expect(onError).not.toHaveBeenCalled();
+    });
+
+    it('shows a value it has no label for as it comes', () => {
+        const onError = renderShell('de', memoryWith({ types: [facet('playbook')] }));
+        expect(chipLabel('type:playbook')).toBe('playbook');
+        expect(onError).not.toHaveBeenCalled();
+    });
+
+    it('filters by the stored value', async () => {
+        browserApiFetch.mockResolvedValue(
+            new Response(JSON.stringify(everyValue), {
+                headers: { 'Content-Type': 'application/json' },
+            }),
+        );
+        renderShell('de', everyValue);
+        const chip = screen.getByTestId('memory-filter-chip-type:brand');
+        fireEvent.click(within(chip).getByText('Marke'));
+        await waitFor(() => expect(browserApiFetch).toHaveBeenCalled());
+        expect(String(browserApiFetch.mock.calls[0][0])).toContain('type=brand');
+    });
+});
