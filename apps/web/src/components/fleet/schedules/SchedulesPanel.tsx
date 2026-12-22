@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState, type KeyboardEvent } from 'react';
 import { useSearchParams } from 'next/navigation';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import {
     fleetNodeScheduleRowId,
     type FleetNodeView,
@@ -12,6 +12,7 @@ import {
 import { getFleetUsageTaskCostsAction } from '@/app/actions/fleet/usage';
 import { pauseSchedule, resumeSchedule, runScheduleNow } from '@/app/actions/dashboard/schedules';
 import { runScheduleNowAskingPastLimit } from '@/components/schedules/run-schedule-now';
+import { useCadenceText } from '@/components/schedules/use-cadence-text';
 import { Button } from '@/components/ui/button';
 import { NewNodeScheduleDialog } from './NewNodeScheduleDialog';
 import { ScheduleRunHistory } from './ScheduleRunHistory';
@@ -25,6 +26,7 @@ import {
     viewerTimeZone,
     type AgentSessionScheduleRow,
 } from './schedules.shared';
+import { useNodeCadenceText } from './use-node-cadence-text';
 
 /** How often the list is read again while something runs or waits to sync; otherwise. */
 const FAST_POLL_MS = 10_000;
@@ -56,6 +58,9 @@ export function SchedulesPanel({
     const t = useTranslations('fleet.schedules');
     // The Schedules workspace's own wording for a recurring Task at its open-instance limit.
     const tSchedules = useTranslations('dashboard.schedules');
+    const locale = useLocale();
+    const cadenceText = useCadenceText();
+    const nodeCadenceText = useNodeCadenceText();
     const search = useSearchParams();
     const [rows, setRows] = useState<FleetScheduleView[] | null>(null);
     // FL-13 P2 — Agent-session schedules (pinned recurring Tasks) and the breaker's Undo.
@@ -359,6 +364,7 @@ export function SchedulesPanel({
                             schedule.nextRunAt,
                             schedule.nodeTimeZone,
                             viewerZone,
+                            locale,
                         );
                         const disabled = busyId === schedule.id;
                         return (
@@ -385,7 +391,9 @@ export function SchedulesPanel({
                                             {schedule.command}
                                         </span>
                                     </button>
-                                    <span className="text-xs">{schedule.cadenceHuman}</span>
+                                    <span className="text-xs">
+                                        {nodeCadenceText(schedule.cadence, schedule.cadenceHuman)}
+                                    </span>
                                     <span className="text-xs text-text-muted dark:text-text-muted-dark">
                                         {schedule.neverRuns
                                             ? schedule.neverRuns.hint
@@ -520,6 +528,7 @@ export function SchedulesPanel({
                                 row.nextRunAt,
                                 node.timeZone ?? null,
                                 viewerZone,
+                                locale,
                             );
                             const disabled = busyId === row.id;
                             return (
@@ -536,7 +545,10 @@ export function SchedulesPanel({
                                     <span className="text-xs text-text-muted dark:text-text-muted-dark">
                                         {t('agentSessions.row', {
                                             agent: row.agentName ?? '—',
-                                            cadence: row.cadenceHuman,
+                                            cadence: cadenceText({
+                                                ...row,
+                                                sourceType: 'recurring_task',
+                                            }),
                                         })}
                                     </span>
                                     <span className="text-xs text-text-muted dark:text-text-muted-dark">
