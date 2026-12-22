@@ -253,10 +253,12 @@ ever-works work register \
 1. Resolves the GitHub token from `--github-token` or `$GITHUB_TOKEN` and exits `2` if there is none.
 2. Validates the resolved API URL: the token is never sent over cleartext `http://` to anything but a loopback host, and such a URL exits `2`.
 3. Sends `POST <api-url>/api/register-work` with the token in the `X-GitHub-Token` header and `repo`, `email`, `agentId`, `webhookUrl` and `subdomain` in the body.
-4. On success prints **Onboarding ID**, **Work ID**, **Status**, **Subdomain** and **Status URL**, plus any warnings, and exits `0`.
+4. On success prints **Onboarding ID**, **Work ID**, **Status**, **Subdomain** and **Status URL**, plus any warnings, and exits `0`. A registration created with `--webhook-url` also prints its **Webhook secret**, once.
 5. On rejection prints the server's `code`, `message` and any per-field errors, and exits `1`.
 
 Poll the printed status URL (`GET /api/register-work/:id`, same `X-GitHub-Token` header) to follow the build, or pass `--webhook-url` and let the platform call you.
+
+The webhook secret is the key you check each webhook's signature with (see [Webhook callbacks](../agent-services/zero-friction-onboarding.md#webhook-callbacks)). The API returns it only in the response that created the registration, so the command prints it this one time and never writes it to a file or a log: store it before you close the terminal. A repeat registration of the same repository prints no secret.
 
 A failure at the transport layer (DNS, TLS, a refused connection) never reaches step 5: the command prints `Network error` plus the underlying message and exits `1`. See [Exit Codes](#exit-codes).
 
