@@ -380,6 +380,7 @@ export function WorkTabs({ work, appRelation }: WorkTabsProps) {
     ].filter((tab) => tab.visible !== false);
 
     const stripRef = useRef<HTMLDivElement>(null);
+    const rowRef = useRef<HTMLDivElement>(null);
     const activeHref = tabs.find((tab) => tab.isActive)?.href;
 
     // The strip scrolls sideways with its scrollbar hidden, so a tab past its
@@ -390,7 +391,8 @@ export function WorkTabs({ work, appRelation }: WorkTabsProps) {
     // that finishes loading).
     useEffect(() => {
         const strip = stripRef.current;
-        if (!strip) {
+        const row = rowRef.current;
+        if (!strip || !row) {
             return undefined;
         }
         revealActiveTab(strip);
@@ -399,17 +401,17 @@ export function WorkTabs({ work, appRelation }: WorkTabsProps) {
         }
         const observer = new ResizeObserver(() => revealActiveTab(strip));
         observer.observe(strip);
-        const row = strip.firstElementChild;
-        if (row) {
-            observer.observe(row);
-        }
+        observer.observe(row);
         return () => observer.disconnect();
     }, [activeHref]);
 
     return (
         <nav className="border-b border-border dark:border-border-dark">
             <div ref={stripRef} className="-mb-px flex overflow-x-auto scrollbar-none">
-                <div className="flex min-w-full @sm/main:min-w-0 gap-0.5 @sm/main:gap-1 @2xl/main:gap-2 @3xl/main:gap-3 px-1">
+                <div
+                    ref={rowRef}
+                    className="flex min-w-full @sm/main:min-w-0 gap-0.5 @sm/main:gap-1 @2xl/main:gap-2 @3xl/main:gap-3 px-1"
+                >
                     {tabs.map((tab) => (
                         <Link
                             key={tab.name}
