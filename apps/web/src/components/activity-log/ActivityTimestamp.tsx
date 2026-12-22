@@ -1,7 +1,7 @@
 'use client';
 
 import { useLocale } from 'next-intl';
-import { formatDistanceToNow } from 'date-fns';
+import { useRelativeTimeText } from '@/components/ui/show-datetime';
 import { useMounted } from '@/lib/hooks/use-mounted';
 
 const dateTimeFormatterCache = new Map<string, Intl.DateTimeFormat>();
@@ -63,6 +63,7 @@ export function ActivityTimestamp({
 }) {
     const locale = useLocale();
     const mounted = useMounted();
+    const relativeTimeText = useRelativeTimeText();
 
     const date = new Date(value);
     if (!mounted || Number.isNaN(date.getTime())) {
@@ -80,7 +81,7 @@ export function ActivityTimestamp({
             className={className}
         >
             {variant === 'relative' ? (
-                formatDistanceToNow(date, { addSuffix: true })
+                relativeTimeText(value)
             ) : variant === 'stacked' ? (
                 <span className="inline-flex flex-col leading-4 whitespace-nowrap">
                     <span>{dateValue}</span>

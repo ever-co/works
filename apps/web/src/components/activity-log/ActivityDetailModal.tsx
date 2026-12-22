@@ -2,8 +2,8 @@
 
 import { useEffect, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
-import { formatDistanceToNow } from 'date-fns';
 import { Dialog, DialogContent, DialogClose, DialogTitle } from '@/components/ui/dialog';
+import { useRelativeTimeText } from '@/components/ui/show-datetime';
 import type { ActivityLogEntry } from '@/lib/api/activity-log';
 import type { GenerationStepLog } from '@/lib/api/types-only';
 import { ActivityStatusBadge } from './ActivityStatusBadge';
@@ -33,9 +33,10 @@ function formatAbsolute(value: string, locale: string) {
 function ActivityTimestamp({ value, className }: { value: string; className?: string }) {
     const locale = useLocale();
     const mounted = useMounted();
+    const relativeTimeText = useRelativeTimeText();
     if (!mounted) return <time dateTime={value} className={className} />;
     const absolute = formatAbsolute(value, locale);
-    const relative = formatDistanceToNow(new Date(value), { addSuffix: true });
+    const relative = relativeTimeText(value);
     return (
         <time dateTime={value} title={relative} className={className}>
             {absolute}
