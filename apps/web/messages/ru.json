@@ -5952,23 +5952,129 @@
             "createButton": "Создать работу"
         },
         "workDetail": {
+            "pause": {
+                "badge": "Приостановлен",
+                "badgeTooltip": "Приостановлен: в этом Work ничего нового не начнётся, пока его не возобновят",
+                "pause": "Приостановить",
+                "resume": "Возобновить",
+                "dialogTitle": "Приостановить {name}",
+                "dialogDescription": "Всё, что уже выполняется, завершится. Для этого Work ничего нового не начнётся (обновления по расписанию, синхронизации, проверки, запуски агентов для его задач), пока вы его не возобновите.",
+                "reasonLabel": "Заметка (необязательно)",
+                "reasonPlaceholder": "Почему он приостановлен",
+                "cancel": "Отмена",
+                "confirm": "Приостановить Work",
+                "pausedToast": "{name}: приостановлено",
+                "resumedToast": "{name} снова работает",
+                "resumedToastReleased": "{name} снова работает, {count, plural, one {снят с удержания # запуск} few {снято с удержания # запуска} many {снято с удержания # запусков} other {снято с удержания # запуска}}",
+                "pauseError": "Не удалось приостановить Work",
+                "resumeError": "Не удалось возобновить Work"
+            },
             "appCost": {
-                "unknown": "Unknown",
-                "tasksTitle": "This month's costliest changes",
-                "tasksHint": "What each change cost, with its runs and receipts, is on its Task's Cost section.",
-                "untitledTask": "Untitled Task",
-                "openTaskCost": "Open the Cost section of {title}"
+                "title": "Расходы за этот месяц",
+                "loading": "Загрузка расходов…",
+                "unavailable": "Не удалось получить расходы.",
+                "spend": "Потрачено",
+                "cap": "Месячный бюджет",
+                "remaining": "Осталось",
+                "noBudget": "Для этого Work не задан месячный бюджет.",
+                "unknown": "Неизвестно",
+                "tasksTitle": "Самые дорогие изменения этого месяца",
+                "tasksHint": "Сколько стоило каждое изменение, с его запусками и квитанциями, указано в разделе «Стоимость» его задачи.",
+                "untitledTask": "Задача без названия",
+                "openTaskCost": "Открыть раздел «Стоимость» задачи {title}",
+                "alert": {
+                    "75": "Использовано 75% бюджета",
+                    "90": "Использовано 90% бюджета",
+                    "100": "Бюджет исчерпан",
+                    "none": "В пределах бюджета",
+                    "overage": "Сверх бюджета (превышение разрешено)"
+                }
+            },
+            "appProvisioning": {
+                "title": "Подготовка",
+                "headline": {
+                    "notStarted": "Подготовка ещё не выполнялась. Она изучает репозиторий и записывает спецификацию приложения (.works/works.yml) через pull request.",
+                    "blueprintSpec": "Не требуется: спецификация этого приложения взята из его Blueprint.",
+                    "autoProvisionOff": "Не начата: автоматическая подготовка была отключена при создании этого App Work.",
+                    "awaitingOwner": "Ожидается, когда владелец Work её запустит.",
+                    "queued": "В очереди: ожидается запуск агента.",
+                    "running": "Подготовка выполняется.",
+                    "inReview": "Pull request со спецификацией приложения готов к проверке.",
+                    "blocked": "Подготовка заблокирована: нужен ваш ответ в задаче.",
+                    "succeeded": "Подготовка завершена.",
+                    "cancelled": "Последняя подготовка была отменена."
+                },
+                "trigger": {
+                    "autoCreate": "Запущена при создании App Work.",
+                    "manual": "Запущена участником.",
+                    "smokeFailed": "Запущена, потому что smoke-тесты не прошли после синхронизации с исходным репозиторием.",
+                    "targetUpdated": "Запущена, потому что изменилась цель развёртывания.",
+                    "buildFailed": "Запущена, потому что со слитой спецификацией приложение не собралось или не запустилось."
+                },
+                "status": {
+                    "backlog": "Бэклог",
+                    "todo": "К выполнению",
+                    "inProgress": "В процессе",
+                    "inReview": "На проверке",
+                    "blocked": "Заблокировано",
+                    "done": "Выполнено",
+                    "cancelled": "Отменено",
+                    "unknown": "Неизвестно"
+                },
+                "banner": {
+                    "upstreamBroke": "После последней синхронизации с исходным репозиторием smoke-тесты этого приложения перестали проходить. Задача повторной подготовки выясняет, что изменилось в исходном репозитории."
+                },
+                "awaitingOwnerNote": "При старте запускается агент владельца с учётными данными владельца, поэтому нажать «Запустить» в задаче может только владелец.",
+                "openTask": "Открыть задачу {slug}",
+                "openPullRequest": "Открыть pull request",
+                "actions": {
+                    "provision": "Подготовить",
+                    "reprovision": "Подготовить повторно",
+                    "restart": "Начать заново",
+                    "cancel": "Отменить"
+                },
+                "dialog": {
+                    "back": "Назад",
+                    "start": {
+                        "title": "Подготовить этот App Work?",
+                        "description": "Агент изучает репозиторий и открывает pull request, который записывает только .works/works.yml и .works/overlay/. Больше ничего в репозитории не меняется, и без вас ничего не сливается.",
+                        "confirm": "Подготовить"
+                    },
+                    "restart": {
+                        "title": "Начать подготовку заново?",
+                        "description": "Задача подготовки уже открыта. Если начать заново, будет создана новая задача подготовки; открытая останется как есть, поэтому отмените её, если она больше не нужна.",
+                        "confirm": "Начать заново"
+                    },
+                    "cancel": {
+                        "title": "Отменить подготовку?",
+                        "description": "Выполняющаяся подготовка будет остановлена, а её задача отменена. Всё, что уже отправлено, останется в её ветке; ни один pull request не будет слит.",
+                        "confirm": "Отменить подготовку"
+                    }
+                },
+                "toasts": {
+                    "start": "Подготовка запущена.",
+                    "restart": "Подготовка начата заново.",
+                    "cancel": "Подготовка отменена."
+                },
+                "errors": {
+                    "alreadyProvisioning": "Задача подготовки уже открыта.",
+                    "nothingToCancel": "Ни одна подготовка не выполняется.",
+                    "cancelRefused": "Не удалось отменить задачу подготовки. Откройте задачу, чтобы узнать причину.",
+                    "notAppWork": "Подготовить можно только App Work.",
+                    "notFound": "Не удалось найти этот Work.",
+                    "failed": "Не получилось. Попробуйте ещё раз чуть позже."
+                }
             },
             "missions": {
-                "title": "Missions",
-                "subtitle": "Your Missions that relate to this Work. Missions never own Works — these are references.",
+                "title": "Миссии",
+                "subtitle": "Ваши миссии, связанные с этим Work. Миссии никогда не владеют Works: это лишь ссылки.",
                 "relations": {
-                    "created": "Created",
-                    "improves": "Improves",
-                    "operates": "Operates",
-                    "markets": "Markets",
-                    "researches": "Researches",
-                    "retires": "Retires"
+                    "created": "Создание",
+                    "improves": "Улучшение",
+                    "operates": "Эксплуатация",
+                    "markets": "Продвижение",
+                    "researches": "Исследование",
+                    "retires": "Вывод из эксплуатации"
                 }
             },
             "agentsDropdown": {
@@ -6024,7 +6130,7 @@
                 "overview": "Обзор",
                 "activity": "Активность",
                 "items": "Элементы",
-                "generator": "Worker",
+                "generator": "Исполнитель",
                 "schedule": "Расписание",
                 "history": "История",
                 "comparisons": "Сравнения",
@@ -6536,60 +6642,60 @@
                 "dataRepository": "Репозиторий данных"
             },
             "activity": {
-                "title": "Activity Feed",
+                "title": "Лента активности",
                 "subtitle": "Всё, что происходит с этой работой",
                 "noActivity": "Активности пока нет",
                 "created": "Работа создана",
                 "workCreated": "Работа успешно создана",
                 "justNow": "Только что",
                 "empty": {
-                    "title": "No activity yet",
-                    "body": "Run a generation, add an item, or wait for visitors to see events here."
+                    "title": "Активности пока нет",
+                    "body": "Запустите генерацию, добавьте элемент или дождитесь посетителей, чтобы увидеть здесь события."
                 },
                 "actions": {
-                    "refresh": "Refresh",
+                    "refresh": "Обновить",
                     "viewAll": "View all",
                     "loadMore": "Load More",
                     "loadingMore": "Loading…"
                 },
                 "filters": {
-                    "label": "Filter by category",
-                    "all": "All",
-                    "generation": "Generation",
-                    "items": "Items",
-                    "deployment": "Deployment",
-                    "settings": "Settings",
-                    "comparisons": "Comparisons",
-                    "communityPr": "Community PR",
-                    "users": "Users",
-                    "submissions": "Submissions",
-                    "reports": "Reports",
-                    "sync": "Sync"
+                    "label": "Фильтр по категории",
+                    "all": "Все",
+                    "generation": "Генерация",
+                    "items": "Элементы",
+                    "deployment": "Развертывание",
+                    "settings": "Настройки",
+                    "comparisons": "Сравнения",
+                    "communityPr": "PR сообщества",
+                    "users": "Пользователи",
+                    "submissions": "Отправка элементов",
+                    "reports": "Жалобы",
+                    "sync": "Синхронизация"
                 },
                 "degraded": {
                     "title": {
-                        "not_provisioned": "Deployed-site events not yet available",
-                        "disabled": "Deployed-site sync is turned off in Settings",
-                        "timeout": "Deployed-site events temporarily unavailable",
-                        "unauthorized": "Deployed-site rejected the request",
-                        "upstream_5xx": "Deployed-site is currently unreachable",
-                        "network": "Network error reaching the deployed site",
-                        "parse_error": "Unexpected response from the deployed site"
+                        "not_provisioned": "События развёрнутого сайта пока недоступны",
+                        "disabled": "Синхронизация с развёрнутым сайтом отключена в Настройках",
+                        "timeout": "События развёрнутого сайта временно недоступны",
+                        "unauthorized": "Развёрнутый сайт отклонил запрос",
+                        "upstream_5xx": "Развёрнутый сайт сейчас недоступен",
+                        "network": "Ошибка сети при обращении к развёрнутому сайту",
+                        "parse_error": "Неожиданный ответ развёрнутого сайта"
                     },
-                    "lastSuccess": "Last successful sync: {time}",
-                    "lastSuccessNever": "Never synced. Will retry on next deploy.",
+                    "lastSuccess": "Последняя успешная синхронизация: {time}",
+                    "lastSuccessNever": "Синхронизации ещё не было. Попытка повторится при следующем развёртывании.",
                     "action": {
-                        "not_provisioned": "Redeploy the directory site with the latest activity feed endpoint.",
-                        "disabled": "Turn on activity sync in Settings to collect website events.",
-                        "timeout": "Retry refresh or check the deployed site if this keeps happening.",
-                        "unauthorized": "Rotate the activity sync secret, then redeploy the directory site.",
-                        "upstream_5xx": "Check the deployed site logs and retry after it recovers.",
-                        "network": "Check the deployed site URL and network reachability.",
-                        "parse_error": "Redeploy the directory site so it returns the expected activity payload."
+                        "not_provisioned": "Разверните сайт каталога повторно с последней версией конечной точки ленты активности.",
+                        "disabled": "Включите синхронизацию активности в Настройках, чтобы собирать события сайта.",
+                        "timeout": "Обновите ещё раз или проверьте развёрнутый сайт, если это повторяется.",
+                        "unauthorized": "Смените секрет синхронизации активности, затем повторно разверните сайт каталога.",
+                        "upstream_5xx": "Проверьте логи развёрнутого сайта и повторите попытку, когда он восстановится.",
+                        "network": "Проверьте URL развёрнутого сайта и его доступность по сети.",
+                        "parse_error": "Повторно разверните сайт каталога, чтобы он возвращал ожидаемые данные активности."
                     }
                 },
                 "entry": {
-                    "itemsSummary": "{added, plural, =0 {} other {# added}} {updated, plural, =0 {} other {# updated}}"
+                    "itemsSummary": "{added, plural, =0 {} one {# добавлен} few {# добавлены} many {# добавлено} other {# добавлено}} {updated, plural, =0 {} one {# обновлён} few {# обновлены} many {# обновлено} other {# обновлено}}"
                 }
             },
             "items": {
@@ -6601,7 +6707,7 @@
                 "searchPlaceholder": "Поиск элементов...",
                 "allCategories": "Все категории",
                 "showing": "Показаны {current} из {total} элементов",
-                "loadingFromRepo": "Please wait, we are loading your items from the data repository of this Work…",
+                "loadingFromRepo": "Подождите, мы загружаем ваши элементы из репозитория данных этого Work…",
                 "noMatch": "Нет элементов, соответствующих критериям поиска",
                 "source": "Источник",
                 "viewOnWebsite": "Просмотреть на сайте",
@@ -6660,9 +6766,9 @@
                     "screenshotError": "Произошла ошибка при захвате скриншота",
                     "featured": "Рекомендуемый элемент",
                     "featuredHelp": "Отметьте этот элемент как рекомендуемый в работе",
-                    "markdown": "Content (Markdown, optional)",
-                    "markdownPlaceholder": "# Heading\n\nLong-form description. Supports GitHub-Flavoured Markdown.",
-                    "markdownHelp": "Long-form body for the item detail page. When empty, a stub built from name + description + source URL is used. Supports GitHub-Flavoured Markdown.",
+                    "markdown": "Содержимое (Markdown, необязательно)",
+                    "markdownPlaceholder": "# Заголовок\n\nПодробное описание. Поддерживается GitHub-Flavoured Markdown.",
+                    "markdownHelp": "Подробный текст для страницы элемента. Если он пуст, используется заготовка из названия + описания + URL источника. Поддерживается GitHub-Flavoured Markdown.",
                     "updateWithPR": "Создать Pull Request",
                     "updateWithPRHelp": "Отправьте изменения как pull request вместо прямого коммита",
                     "cancel": "Отмена",
@@ -6681,11 +6787,11 @@
                 },
                 "editDisplay": "Редактировать отображение",
                 "editDisplayDescription": "Переключите статус рекомендуемого и установите порядок отображения.",
-                "editContent": "Edit content",
-                "editContentDescription": "Edit the long-form markdown body for this item. Written to '<'slug'>'.md in the data repository.",
-                "editContentSuccess": "Item content updated.",
-                "editContentFailed": "Failed to update item content.",
-                "editContentError": "An error occurred while updating item content.",
+                "editContent": "Изменить содержимое",
+                "editContentDescription": "Измените подробный текст этого элемента в формате markdown. Он записывается в '<'slug'>'.md в репозитории данных.",
+                "editContentSuccess": "Содержимое элемента обновлено.",
+                "editContentFailed": "Не удалось обновить содержимое элемента.",
+                "editContentError": "При обновлении содержимого элемента произошла ошибка.",
                 "orderLabel": "Порядок отображения (необязательно)",
                 "orderHelp": "Меньшие числа отображаются раньше в группах рекомендуемых/не рекомендуемых.",
                 "orderInvalid": "Порядок отображения должен быть целым числом не меньше 0.",
@@ -7067,60 +7173,60 @@
             "upstream": {
                 "tabName": "Исходный репозиторий",
                 "refusals": {
-                    "archived": "{upstream} is archived and no longer accepts pull requests.",
-                    "collaboratorsOnly": "{upstream} only accepts pull requests from collaborators right now.",
-                    "blocked": "GitHub refused: your account can't open pull requests on {upstream}.",
-                    "networkMismatch": "This fork is no longer connected to {upstream} on GitHub.",
-                    "aiNotAccepted": "{upstream} asks contributors not to submit AI-generated changes.",
-                    "dcoRequired": "{upstream} requires you to sign off each commit yourself. Ever Works never adds a sign-off for you.",
-                    "tooLarge": "This change is too large to propose upstream ({lines} changed lines; limit {limit}). Split it into smaller Tasks first.",
-                    "rateLimited": "You can open {count, plural, one {# pull request} other {# pull requests}} on {upstream} per day. Next one available at {time}.",
-                    "doesNotPort": "This change depends on customisations in your fork that {upstream} doesn't have.",
-                    "checksRed": "A check {upstream} documents failed: {command}.",
-                    "tooManyExtraFiles": "The prepared change touches more files than the original change.",
-                    "connectionScope": "Your GitHub connection needs permission to open pull requests. Reconnect GitHub.",
-                    "notForkPusher": "Only someone whose GitHub account can push to {fork} can propose upstream.",
-                    "notFork": "Only a fork can propose changes upstream. This App Work links to {upstream} instead of forking it.",
+                    "archived": "{upstream}: репозиторий в архиве и больше не принимает пул-реквесты.",
+                    "collaboratorsOnly": "{upstream} сейчас принимает пул-реквесты только от соавторов.",
+                    "blocked": "{upstream}: GitHub отказал, ваш аккаунт не может открывать пул-реквесты в этом проекте.",
+                    "networkMismatch": "{upstream}: этот форк больше не связан с этим проектом на GitHub.",
+                    "aiNotAccepted": "{upstream} просит контрибьюторов не присылать изменения, созданные ИИ.",
+                    "dcoRequired": "{upstream} требует, чтобы вы сами подписывали каждый коммит (строка Signed-off-by). Ever Works никогда не добавляет эту подпись за вас.",
+                    "tooLarge": "Это изменение слишком велико, чтобы предложить его в исходный репозиторий (изменено строк: {lines}; лимит: {limit}). Сначала разбейте его на задачи поменьше.",
+                    "rateLimited": "{upstream}: в этом проекте вы можете открыть {count, plural, one {# пул-реквест} few {# пул-реквеста} many {# пул-реквестов} other {# пул-реквеста}} в день. Следующий будет доступен: {time}.",
+                    "doesNotPort": "{upstream} не содержит доработок вашего форка, от которых зависит это изменение.",
+                    "checksRed": "Не пройдена проверка, которую {upstream} описывает в документации: {command}.",
+                    "tooManyExtraFiles": "Подготовленное изменение затрагивает больше файлов, чем исходное изменение.",
+                    "connectionScope": "Вашему подключению к GitHub нужно разрешение на открытие пул-реквестов. Подключите GitHub заново.",
+                    "notForkPusher": "Предлагать изменения в исходный репозиторий может только тот, чей аккаунт GitHub может отправлять изменения (push) в {fork}.",
+                    "notFork": "Предлагать изменения в исходный репозиторий может только форк. Этот App Work не форк, он лишь ссылается на {upstream}.",
                     "disabled": "Пул-реквесты в исходный репозиторий отключены для этого рабочего пространства. Администратор может их включить.",
-                    "sourceNotMerged": "This change has to be merged into your fork before it can be proposed upstream.",
-                    "excludedPath": "This change touches {path}, which {upstream} asks contributors not to change.",
-                    "secretDetected": "Something in this change looks like a secret. Remove it before proposing it upstream.",
-                    "notSingleCommit": "Proposing upstream needs a single commit; this change has {count, plural, one {# commit} other {# commits}}.",
-                    "fingerprintMismatch": "The change is no longer the one that was approved. Review it and approve it again.",
-                    "approvalExpired": "The approval expired before the pull request was opened. Approve it again.",
-                    "timedOut": "Preparation took too long.",
-                    "providerUnsupported": "{upstream}'s host does not support opening pull requests from Ever Works yet.",
-                    "publishingOff": "Publishing is switched off in your autonomy settings, so Ever Works didn't open this pull request. Turn publishing on, then propose it again.",
-                    "pullRequestsDisabled": "{upstream} has switched pull requests off, so nothing can be opened there right now.",
-                    "outsideContributorCap": "{upstream} limits how many pull requests people outside the project can have open at once, and you've reached it. Close or merge one of yours there, then try again.",
-                    "platformCapReached": "Ever Works has opened its daily limit of {count, plural, one {# pull request} other {# pull requests}} on {upstream}. Next one available at {time}.",
-                    "maintainerOptOut": "{upstream} asks not to receive automated contributions, so Ever Works won't open a pull request there.",
-                    "deniedUpstream": "Ever Works has been asked not to open pull requests on {upstream}.",
-                    "reportInvalid": "The preparation run didn't report what it found, so nothing was proposed. Try again."
+                    "sourceNotMerged": "Это изменение нужно слить в ваш форк, прежде чем его можно будет предложить в исходный репозиторий.",
+                    "excludedPath": "Это изменение затрагивает {path}, а {upstream} просит контрибьюторов это не менять.",
+                    "secretDetected": "Что-то в этом изменении похоже на секрет. Удалите это, прежде чем предлагать изменение в исходный репозиторий.",
+                    "notSingleCommit": "Для предложения в исходный репозиторий нужен один коммит; в этом изменении {count, plural, one {# коммит} few {# коммита} many {# коммитов} other {# коммита}}.",
+                    "fingerprintMismatch": "Это уже не то изменение, которое было утверждено. Просмотрите его и утвердите снова.",
+                    "approvalExpired": "Срок утверждения истёк до того, как пул-реквест был открыт. Утвердите его снова.",
+                    "timedOut": "Подготовка заняла слишком много времени.",
+                    "providerUnsupported": "{upstream}: хостинг этого проекта пока не поддерживает открытие пул-реквестов из Ever Works.",
+                    "publishingOff": "Публикация отключена в ваших настройках автономности, поэтому Ever Works не открыл этот пул-реквест. Включите публикацию, затем предложите его снова.",
+                    "pullRequestsDisabled": "{upstream}: пул-реквесты там отключены, поэтому сейчас там ничего нельзя открыть.",
+                    "outsideContributorCap": "{upstream} ограничивает число пул-реквестов, которые люди вне проекта могут держать открытыми одновременно, и вы достигли этого предела. Закройте или слейте там один из своих и попробуйте снова.",
+                    "platformCapReached": "{upstream}: Ever Works исчерпал в этом проекте свой дневной лимит: {count, plural, one {# пул-реквест} few {# пул-реквеста} many {# пул-реквестов} other {# пул-реквеста}}. Следующий будет доступен: {time}.",
+                    "maintainerOptOut": "{upstream} просит не присылать автоматические изменения, поэтому Ever Works не откроет там пул-реквест.",
+                    "deniedUpstream": "{upstream}: Ever Works попросили не открывать пул-реквесты в этом проекте.",
+                    "reportInvalid": "Подготовительный запуск не сообщил, что он нашёл, поэтому ничего не было предложено. Попробуйте снова."
                 },
                 "pullRequests": {
-                    "title": "Upstream pull requests",
-                    "description": "Changes from this App Work offered to the upstream project, with their state there.",
-                    "theUpstream": "the upstream project",
-                    "empty": "No upstream pull requests yet.",
-                    "loadFailed": "Upstream pull requests couldn't be loaded. Reload the page to try again.",
-                    "privateCopy": "A private copy isn't connected to {upstream} on GitHub, so it can't propose pull requests there. Use a fork to contribute.",
-                    "draft": "Draft",
-                    "openedDirectly": "Opened directly",
-                    "opensInNewTab": "(opens in a new tab)",
-                    "head": "From {head}",
+                    "title": "Пул-реквесты в исходный репозиторий",
+                    "description": "Изменения из этого App Work, предложенные исходному проекту, и их состояние там.",
+                    "theUpstream": "исходный проект",
+                    "empty": "Пул-реквестов в исходный репозиторий пока нет.",
+                    "loadFailed": "Не удалось загрузить пул-реквесты в исходный репозиторий. Перезагрузите страницу, чтобы попробовать снова.",
+                    "privateCopy": "{upstream}: приватная копия не связана с этим проектом на GitHub, поэтому не может предлагать там пул-реквесты. Чтобы участвовать в разработке, используйте форк.",
+                    "draft": "Черновик",
+                    "openedDirectly": "Открыт напрямую",
+                    "opensInNewTab": "(откроется в новой вкладке)",
+                    "head": "Из {head}",
                     "states": {
-                        "preparing": "Preparing",
-                        "needs_signature": "Needs your signature",
-                        "awaiting_approval": "Awaiting your approval",
-                        "opening": "Opening",
-                        "open": "Open",
-                        "merged": "Merged",
-                        "closed": "Closed",
-                        "refused": "Refused",
-                        "failed": "Failed",
-                        "expired": "Expired",
-                        "withdrawn": "Withdrawn"
+                        "preparing": "Подготовка",
+                        "needs_signature": "Нужна ваша подпись",
+                        "awaiting_approval": "Ждёт вашего утверждения",
+                        "opening": "Открывается",
+                        "open": "Открыт",
+                        "merged": "Слит",
+                        "closed": "Закрыт",
+                        "refused": "Отклонён",
+                        "failed": "Ошибка",
+                        "expired": "Срок истёк",
+                        "withdrawn": "Отозван"
                     }
                 }
             },
@@ -7182,21 +7288,21 @@
                     "enableBuildWorkflow": "Включить рабочий процесс сборки"
                 },
                 "editAccessRequired": "Чтобы сделать это, нужен доступ на редактирование этой App Work.",
-                "resultPullRequestMerged": "{count, plural, =1 {Sync pull request merged (1 commit)} other {Sync pull request merged (# commits)}}",
+                "resultPullRequestMerged": "{count, plural, =1 {Pull request синхронизации слит (1 коммит)} one {Pull request синхронизации слит (# коммит)} few {Pull request синхронизации слит (# коммита)} many {Pull request синхронизации слит (# коммитов)} other {Pull request синхронизации слит (# коммита)}}",
                 "workflowHold": {
-                    "title": "Upstream changed {count, plural, =1 {1 workflow file} other {# workflow files}}. Nothing was synced.",
-                    "incomplete": "Upstream's changes are too large to check every file for workflow changes. Nothing was synced.",
-                    "explain": "Syncing lets these workflows run in this repository with its secrets. Review the changes first.",
-                    "review": "Review the changes",
-                    "syncAnyway": "Sync anyway",
-                    "confirm": "Sync anyway? These workflows can run with this repository's secrets.",
-                    "confirmYes": "Yes, sync anyway",
-                    "cancel": "Cancel",
+                    "title": "Исходный репозиторий изменил {count, plural, =1 {1 файл рабочих процессов} one {# файл рабочих процессов} few {# файла рабочих процессов} many {# файлов рабочих процессов} other {# файла рабочих процессов}}. Ничего не синхронизировано.",
+                    "incomplete": "Изменения в исходном репозитории слишком велики, чтобы проверить каждый файл на изменения рабочих процессов. Ничего не синхронизировано.",
+                    "explain": "Синхронизация позволит этим рабочим процессам запускаться в этом репозитории с его секретами. Сначала просмотрите изменения.",
+                    "review": "Просмотреть изменения",
+                    "syncAnyway": "Всё равно синхронизировать",
+                    "confirm": "Всё равно синхронизировать? Эти рабочие процессы смогут запускаться с секретами этого репозитория.",
+                    "confirmYes": "Да, всё равно синхронизировать",
+                    "cancel": "Отмена",
                     "ownerOnly": "Принять изменения рабочих процессов из исходного репозитория может только владелец Work или владелец его организации.",
                     "released": "Эти изменения рабочих процессов из исходного репозитория были приняты {ago}.",
                     "confirmationRequired": "Исходный репозиторий изменил файлы рабочих процессов. Владелец Work или владелец его организации должен просмотреть их, прежде чем этот App Work сможет синхронизироваться.",
-                    "changed": "Upstream moved since you reviewed it. Review the new changes first.",
-                    "noHold": "No upstream workflow change is waiting for review.",
+                    "changed": "Исходный репозиторий изменился после вашего просмотра. Сначала просмотрите новые изменения.",
+                    "noHold": "Нет изменений рабочих процессов исходного репозитория, которые ждут проверки.",
                     "ownerRequired": "Принять изменения рабочих процессов из исходного репозитория может только владелец Work или владелец его организации."
                 }
             },
@@ -8045,8 +8151,8 @@
             },
             "deploy": {
                 "progress": {
-                    "loadingStatus": "Loading deploy status...",
-                    "openWebsite": "Open website"
+                    "loadingStatus": "Загрузка статуса развёртывания...",
+                    "openWebsite": "Открыть сайт"
                 },
                 "noProviderAlert": {
                     "title": "Нет провайдера развертывания",
@@ -8195,42 +8301,42 @@
                     "copyButton": "Копировать"
                 },
                 "subdomain": {
-                    "title": "Site URL / Subdomain",
-                    "description": "Your default, managed address on ever.works. Custom domains can be added below.",
-                    "loading": "Loading subdomain…",
-                    "loadFailed": "Failed to load subdomain",
-                    "loadFailedHint": "Current subdomain unavailable — retry to view or change it.",
-                    "notAllocated": "No managed subdomain yet — it will be allocated on the next deploy.",
-                    "currentLabel": "Current address",
-                    "openLink": "Open {url}",
-                    "pendingDnsBadge": "DNS propagating",
-                    "liveBadge": "Live",
-                    "editLabel": "Change subdomain",
+                    "title": "URL сайта / Поддомен",
+                    "description": "Ваш стандартный управляемый адрес на ever.works. Пользовательские домены можно добавить ниже.",
+                    "loading": "Загрузка поддомена…",
+                    "loadFailed": "Не удалось загрузить поддомен",
+                    "loadFailedHint": "Текущий поддомен недоступен: повторите попытку, чтобы увидеть или изменить его.",
+                    "notAllocated": "Управляемого поддомена пока нет: он будет выделен при следующем развёртывании.",
+                    "currentLabel": "Текущий адрес",
+                    "openLink": "Открыть {url}",
+                    "pendingDnsBadge": "DNS распространяется",
+                    "liveBadge": "Работает",
+                    "editLabel": "Изменить поддомен",
                     "placeholder": "my-site",
-                    "saveButton": "Save",
-                    "saveSuccess": "Subdomain updated.",
-                    "saveFailed": "Failed to update subdomain",
-                    "invalidFormat": "Use 3-63 lowercase letters, digits, or hyphens (cannot start or end with a hyphen).",
+                    "saveButton": "Сохранить",
+                    "saveSuccess": "Поддомен обновлён.",
+                    "saveFailed": "Не удалось обновить поддомен",
+                    "invalidFormat": "Используйте от 3 до 63 строчных букв, цифр или дефисов (дефис не может стоять в начале или в конце).",
                     "helperSuffix": ".ever.works",
-                    "readonlyHint": "Managed subdomain is read-only for this Work."
+                    "readonlyHint": "Управляемый поддомен этого Work доступен только для чтения."
                 },
                 "runtimeEnvVars": {
-                    "title": "Environment variables",
-                    "description": "Per-site settings the deployed directory reads at runtime (e.g. Stripe payment keys). Only the keys listed here can be set.",
-                    "placeholderSet": "Enter a new value to replace the current one",
-                    "placeholderUnset": "Enter a value",
-                    "saveButton": "Save",
-                    "removeButton": "Remove",
-                    "saveAria": "Save {key}",
-                    "removeAria": "Remove {key}",
-                    "saveSuccess": "Environment variable saved — redeploy to apply it to the live site.",
-                    "saveFailed": "Failed to save environment variable",
-                    "removeSuccess": "Environment variable removed — redeploy to apply it to the live site.",
-                    "removeFailed": "Failed to remove environment variable",
-                    "currentSecret": "Set (value hidden)",
-                    "currentValue": "Set: {masked}",
-                    "notSet": "Not set",
-                    "hint": "Applied on the next deploy. Stored encrypted; values are never shown back in full."
+                    "title": "Переменные окружения",
+                    "description": "Настройки отдельного сайта, которые развёрнутый каталог читает во время работы (например, платёжные ключи Stripe). Задать можно только перечисленные здесь ключи.",
+                    "placeholderSet": "Введите новое значение, чтобы заменить текущее",
+                    "placeholderUnset": "Введите значение",
+                    "saveButton": "Сохранить",
+                    "removeButton": "Удалить",
+                    "saveAria": "Сохранить {key}",
+                    "removeAria": "Удалить {key}",
+                    "saveSuccess": "Переменная окружения сохранена: выполните повторное развёртывание, чтобы применить её на работающем сайте.",
+                    "saveFailed": "Не удалось сохранить переменную окружения",
+                    "removeSuccess": "Переменная окружения удалена: выполните повторное развёртывание, чтобы применить это на работающем сайте.",
+                    "removeFailed": "Не удалось удалить переменную окружения",
+                    "currentSecret": "Задано (значение скрыто)",
+                    "currentValue": "Задано: {masked}",
+                    "notSet": "Не задано",
+                    "hint": "Применяются при следующем развёртывании. Хранятся в зашифрованном виде; значения больше никогда не показываются целиком."
                 }
             },
             "kb": {
@@ -8738,71 +8844,71 @@
                 }
             },
             "runsSummary": {
-                "running": "running",
-                "queued": "queued",
-                "awaiting": "awaiting input",
-                "failedLast24h": "failed (24h)"
+                "running": "в работе",
+                "queued": "в очереди",
+                "awaiting": "в ожидании ответа",
+                "failedLast24h": "с ошибкой (24 ч)"
             },
             "pullRequests": {
-                "title": "Pull requests",
-                "subtitle": "{count} open across this Work’s repositories",
-                "loading": "Loading pull requests…",
-                "noOpen": "No open pull requests in this repository.",
-                "repoError": "Could not list pull requests: {message}",
-                "openExternal": "Open pull request #{number} on the git provider",
+                "title": "Пул-реквесты",
+                "subtitle": "Открыто в репозиториях этого Work: {count}",
+                "loading": "Загрузка пул-реквестов…",
+                "noOpen": "В этом репозитории нет открытых пул-реквестов.",
+                "repoError": "Не удалось получить список пул-реквестов: {message}",
+                "openExternal": "Открыть пул-реквест #{number} у провайдера Git",
                 "empty": {
-                    "title": "No open pull requests",
-                    "body": "Pull requests opened on this Work’s repositories show up here, together with the agent’s review."
+                    "title": "Нет открытых пул-реквестов",
+                    "body": "Здесь появляются пул-реквесты, открытые в репозиториях этого Work, вместе с ревью агента."
                 },
                 "roles": {
-                    "work": "main repo",
-                    "website": "website repo",
-                    "data": "data repo"
+                    "work": "основной репозиторий",
+                    "website": "репозиторий сайта",
+                    "data": "репозиторий данных"
                 },
                 "states": {
-                    "open": "Open",
-                    "merged": "Merged",
-                    "closed": "Closed"
+                    "open": "Открыт",
+                    "merged": "Слит",
+                    "closed": "Закрыт"
                 },
                 "pills": {
-                    "reviewed": "Reviewed ({count})",
-                    "notReviewed": "Not reviewed"
+                    "reviewed": "Ревью проведено ({count})",
+                    "notReviewed": "Ревью не проведено"
                 },
                 "detail": {
-                    "loading": "Loading the diff…",
-                    "refresh": "Refresh",
-                    "requestReview": "Request agent review",
-                    "reviews": "Agent reviews",
-                    "noReviews": "No agent review recorded for this pull request yet.",
-                    "fileNotes": "{count} file notes",
-                    "notPosted": "not posted to the pull request",
-                    "diff": "Diff",
-                    "noDiff": "No file changes to show.",
-                    "truncated": "Diff truncated",
-                    "fileTruncated": "truncated"
+                    "loading": "Загрузка изменений…",
+                    "refresh": "Обновить",
+                    "requestReview": "Запросить ревью агента",
+                    "reviews": "Ревью агента",
+                    "noReviews": "Для этого пул-реквеста ревью агента пока не записано.",
+                    "fileNotes": "Замечания к файлам: {count}",
+                    "notPosted": "не опубликовано в пул-реквесте",
+                    "diff": "Изменения",
+                    "noDiff": "Нет изменений в файлах для показа.",
+                    "truncated": "Изменения обрезаны",
+                    "fileTruncated": "обрезано"
                 },
                 "errors": {
-                    "list": "Failed to load pull requests",
-                    "diff": "Failed to load the diff",
-                    "review": "Failed to run the agent review"
+                    "list": "Не удалось загрузить пул-реквесты",
+                    "diff": "Не удалось загрузить изменения",
+                    "review": "Не удалось провести ревью агента"
                 }
             },
             "externalEvents": {
-                "title": "External activity",
-                "subtitle": "Events ingested from the connectors for this Work — repos, trackers, docs, chat and meetings.",
-                "loading": "Loading external activity…",
-                "empty": "No external events for this Work yet. Connect a connector and claim its channel, repository or project on this Work.",
-                "emptyFiltered": "No external events from {source} for this Work.",
-                "error": "Failed to load external events",
-                "untitled": "Untitled event",
-                "openSource": "Open the original in the source system",
+                "title": "Внешняя активность",
+                "subtitle": "События, полученные из коннекторов этого Work: репозитории, трекеры задач, документы, чат и встречи.",
+                "loading": "Загрузка внешней активности…",
+                "empty": "Внешних событий для этого Work пока нет. Подключите коннектор и закрепите его канал, репозиторий или проект за этим Work.",
+                "emptyFiltered": "Для этого Work нет внешних событий из {source}.",
+                "error": "Не удалось загрузить внешние события",
+                "untitled": "Событие без названия",
+                "openSource": "Открыть оригинал в исходной системе",
                 "filters": {
-                    "all": "All sources"
+                    "all": "Все источники"
                 }
             },
             "appSource": {
                 "relation": {
-                    "upstream": "Upstream: {fullName}",
+                    "upstream": "Исходный репозиторий: {fullName}",
                     "fork": "Форк: {fullName}",
                     "private-copy": "Приватная копия: {fullName}",
                     "link": "Привязан: {fullName}"
@@ -8843,7 +8949,7 @@
                     "changesPaused": "Изменения в приложениях приостановлены оператором.",
                     "title": "Приложение",
                     "repository": "Репозиторий Work",
-                    "upstream": "Upstream",
+                    "upstream": "Исходный репозиторий",
                     "relationLabel": "Связь",
                     "readinessLabel": "Готовность",
                     "readiness": {
@@ -8874,7 +8980,7 @@
                     "unavailable": "Сейчас не удалось загрузить сведения о приложении.",
                     "builds": "Сборки",
                     "deploy": "Развертывание",
-                    "upstreamTab": "Upstream",
+                    "upstreamTab": "Исходный репозиторий",
                     "blueprintLabel": "Blueprint"
                 },
                 "chat": {
@@ -8883,6 +8989,30 @@
                     "button": "Обсудить это приложение"
                 },
                 "editAccessRequired": "Чтобы попробовать ещё раз, нужен доступ на редактирование этой App Work."
+            },
+            "appChange": {
+                "button": "Запросить изменение",
+                "title": "Запросить изменение в этом приложении",
+                "description": "Опишите изменение своими словами. Агент внесёт его в ветке и откроет pull request на вашу проверку; в работающее приложение ничего не попадёт, пока этот pull request не будет слит.",
+                "label": "Что нужно изменить?",
+                "placeholder": "Например: добавьте переключатель тёмной темы на страницу настроек.",
+                "counter": "Символов: {count} / {max}",
+                "cancel": "Отмена",
+                "submit": "Запросить это изменение",
+                "close": "Закрыть",
+                "filed": "Изменение зарегистрировано как {slug}.",
+                "openTask": "Открыть задачу",
+                "awaitingOwner": "Оно зарегистрировано для владельца этого App Work, который решает, когда его начать.",
+                "cloudPushOff": "Опубликовать это изменение может только запуск на одном из ваших компьютеров; запуск в облаке оставляет его у себя и не публикует.",
+                "errors": {
+                    "agentRequired": "Для изменения этого App Work ещё не настроен ни один агент. Создайте агента (например, по шаблону App Engineer) или назначьте его, затем попробуйте ещё раз.",
+                    "switchOff": "Изменения в приложениях приостановлены оператором. Ваши задачи и история сохранены; попробуйте ещё раз позже.",
+                    "appSpecMissing": "У этого App Work ещё нет спецификации приложения. Выполните слияние его pull request настройки, затем попробуйте ещё раз.",
+                    "agentNotEligible": "Этот агент не может изменять App Work.",
+                    "notAppWork": "Этот Work не является App Work.",
+                    "invalid": "Опишите изменение, используя от 1 до 4000 символов.",
+                    "generic": "Не удалось запросить изменение. Попробуйте ещё раз."
+                }
             },
             "builds": {
                 "title": "Сборки",
@@ -8943,7 +9073,7 @@
                     "buildValueNameReserved": "Имя {name} зарезервировано Ever Works и не может передаваться в сборку. Переименуйте запись окружения.",
                     "buildServicePortRequired": "Сервису сборки {service} нужен порт: Ever Works не знает, какой порт слушает «{image}».",
                     "verificationDependencyUnsupported": "Проверка пока не может запустить {kind}. Вместо этого проверка выполняется в кластере.",
-                    "workflowPermissionMissing": "Your GitHub connection can't write workflow files, so Ever Works can't add its build workflow. Reconnect GitHub and allow the \"workflow\" permission."
+                    "workflowPermissionMissing": "Ваше подключение к GitHub не может записывать файлы workflow, поэтому Ever Works не может добавить свой workflow сборки. Подключите GitHub заново и выдайте разрешение «workflow»."
                 },
                 "blockedAction": {
                     "reviewPullRequest": "Просмотреть pull request",
@@ -9109,48 +9239,51 @@
                     "open": "Открыть сборки"
                 },
                 "settings": {
-                    "open": "Build settings",
-                    "title": "Build settings",
-                    "description": "How this App is built. Changes apply to the next Build.",
-                    "loading": "Loading the Build settings…",
-                    "loadFailed": "The Build settings could not be loaded. Close this dialog and try again.",
+                    "open": "Настройки сборки",
+                    "title": "Настройки сборки",
+                    "description": "Как собирается это приложение. Изменения применятся к следующей сборке.",
+                    "loading": "Загрузка настроек сборки…",
+                    "loadFailed": "Не удалось загрузить настройки сборки. Закройте это окно и попробуйте ещё раз.",
                     "largerRunner": {
-                        "title": "Larger runner",
-                        "help": "Private repositories only. Use a larger runner when the build needs more memory than the standard one. Leave the label blank to use the standard runner.",
-                        "label": "Runner label",
-                        "memory": "Memory (GiB)",
-                        "vcpu": "vCPU (optional)"
+                        "title": "Раннер побольше",
+                        "help": "Только для приватных репозиториев. Используйте раннер побольше, если сборке нужно больше памяти, чем есть у стандартного. Оставьте метку пустой, чтобы использовать стандартный раннер.",
+                        "label": "Метка раннера",
+                        "memory": "Память (ГиБ)",
+                        "vcpu": "vCPU (необязательно)"
                     },
-                    "reclaimDisk": "Reclaim runner disk before building",
-                    "reclaimDiskHelp": "Removes preinstalled tools the build does not need, so a large image fits on the runner.",
-                    "attestations": "Publish build provenance attestations",
-                    "attestationsHelp": "Public repositories only. Anyone can check where the image was built.",
-                    "allowBuildValuesOnPullRequests": "Send stored build values to pull requests",
-                    "allowBuildValuesOnPullRequestsHelp": "Off by default. Pull requests from this repository then build without the stored values.",
-                    "allowBuildValuesOnPullRequestsWarning": "Any code in a pull request can read these values while it builds. Turn this on only if a pull request build cannot work without a stored value.",
-                    "verificationPromptedValuesRequireApproval": "Require approval before a verification uses prompted values",
-                    "verificationPromptedValuesRequireApprovalHelp": "A verification gets your prompted values only when the change touches no build file, or after you approve it.",
+                    "reclaimDisk": "Освободить диск раннера перед сборкой",
+                    "reclaimDiskHelp": "Удаляет предустановленные инструменты, которые не нужны сборке, чтобы большой образ поместился на раннере.",
+                    "attestations": "Публиковать подписанные подтверждения происхождения сборки",
+                    "attestationsHelp": "Только для публичных репозиториев. Любой может проверить, где был собран образ.",
+                    "allowBuildValuesOnPullRequests": "Передавать сохранённые значения сборки в pull request",
+                    "allowBuildValuesOnPullRequestsHelp": "По умолчанию выключено. Тогда pull request из этого репозитория собираются без сохранённых значений.",
+                    "allowBuildValuesOnPullRequestsWarning": "Любой код в pull request может прочитать эти значения во время сборки. Включайте это, только если сборка pull request не может работать без сохранённого значения.",
+                    "verificationPromptedValuesRequireApproval": "Требовать одобрения, прежде чем проверка использует введённые вами значения",
+                    "verificationPromptedValuesRequireApprovalHelp": "Проверка получает введённые вами значения, только если изменение не затрагивает ни одного файла сборки, или после вашего одобрения.",
                     "errors": {
-                        "labelInvalid": "Use 1 to 64 letters, digits, dots, underscores or hyphens.",
-                        "memoryRequired": "Enter the runner memory. The memory check needs it when a label is set.",
-                        "memoryRange": "Enter a whole number from {min} to {max}.",
-                        "vcpuRange": "Enter a whole number from {min} to {max}, or leave it blank."
+                        "labelInvalid": "Используйте от 1 до 64 букв, цифр, точек, подчёркиваний или дефисов.",
+                        "memoryRequired": "Введите объём памяти раннера. Он нужен для проверки памяти, когда задана метка.",
+                        "memoryRange": "Введите целое число от {min} до {max}.",
+                        "vcpuRange": "Введите целое число от {min} до {max} или оставьте поле пустым."
                     },
-                    "save": "Save",
-                    "cancel": "Cancel",
-                    "saved": "Build settings saved. They apply to the next Build.",
-                    "saveFailed": "The Build settings could not be saved. Try again.",
-                    "viewerDisabled": "Only members who can edit this App can change its Build settings."
+                    "save": "Сохранить",
+                    "cancel": "Отмена",
+                    "saved": "Настройки сборки сохранены. Они применятся к следующей сборке.",
+                    "saveFailed": "Не удалось сохранить настройки сборки. Попробуйте ещё раз.",
+                    "viewerDisabled": "Менять настройки сборки могут только участники, которым разрешено редактировать это приложение."
                 }
             },
             "appsTierEligibility": {
                 "reasons": {
-                    "emailUnverified": "Verify the email address of your account first.",
-                    "planRequired": "Ever Works Apps needs a paid plan.",
-                    "ownerQuarantined": "An App of this account is quarantined.",
-                    "capReached": "This account already runs as many Apps on Ever Works Apps as it may.",
-                    "eligibilityUnavailable": "Eligibility could not be checked right now; try again in a few minutes.",
-                    "unknown": "Not eligible ({reason})."
+                    "emailUnverified": "Сначала подтвердите адрес электронной почты своего аккаунта.",
+                    "planRequired": "Для Ever Works Apps нужен платный тариф.",
+                    "ownerQuarantined": "Одно из приложений этого аккаунта находится на карантине.",
+                    "capReached": "Этот аккаунт уже запускает в Ever Works Apps столько приложений, сколько ему разрешено.",
+                    "eligibilityUnavailable": "Сейчас не удалось проверить, выполнены ли условия; попробуйте ещё раз через несколько минут.",
+                    "unknown": "Условия не выполнены ({reason})."
+                },
+                "hints": {
+                    "capReachedPaidPlan": "Платный тариф позволяет запускать больше приложений в Ever Works Apps. Повысьте тариф, чтобы увеличить этот лимит."
                 }
             },
             "appDeploy": {

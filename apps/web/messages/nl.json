@@ -5952,23 +5952,129 @@
             "createButton": "Werk aanmaken"
         },
         "workDetail": {
+            "pause": {
+                "badge": "Gepauzeerd",
+                "badgeTooltip": "Gepauzeerd: er start niets nieuws voor deze Work totdat die wordt hervat",
+                "pause": "Pauzeren",
+                "resume": "Hervatten",
+                "dialogTitle": "{name} pauzeren",
+                "dialogDescription": "Alles wat al loopt, wordt afgemaakt. Er start niets nieuws voor deze Work (geplande updates, synchronisaties, controles, agentruns voor de taken ervan) totdat je die hervat.",
+                "reasonLabel": "Notitie (optioneel)",
+                "reasonPlaceholder": "Waarom deze is gepauzeerd",
+                "cancel": "Annuleren",
+                "confirm": "Work pauzeren",
+                "pausedToast": "{name} is gepauzeerd",
+                "resumedToast": "{name} loopt weer",
+                "resumedToastReleased": "{name} loopt weer, {count, plural, one {# vastgehouden run} other {# vastgehouden runs}} vrijgegeven",
+                "pauseError": "Kon de Work niet pauzeren",
+                "resumeError": "Kon de Work niet hervatten"
+            },
             "appCost": {
-                "unknown": "Unknown",
-                "tasksTitle": "This month's costliest changes",
-                "tasksHint": "What each change cost, with its runs and receipts, is on its Task's Cost section.",
-                "untitledTask": "Untitled Task",
-                "openTaskCost": "Open the Cost section of {title}"
+                "title": "Uitgaven deze maand",
+                "loading": "Uitgaven laden…",
+                "unavailable": "De uitgaven konden niet worden gelezen.",
+                "spend": "Uitgegeven",
+                "cap": "Maandbudget",
+                "remaining": "Resterend",
+                "noBudget": "Er is geen maandbudget ingesteld voor deze Work.",
+                "unknown": "Onbekend",
+                "tasksTitle": "De duurste wijzigingen van deze maand",
+                "tasksHint": "Wat elke wijziging heeft gekost, met de runs en bonnen, staat in de sectie Kosten van de taak.",
+                "untitledTask": "Naamloze taak",
+                "openTaskCost": "De sectie Kosten van {title} openen",
+                "alert": {
+                    "75": "75% van het budget gebruikt",
+                    "90": "90% van het budget gebruikt",
+                    "100": "Budget bereikt",
+                    "none": "Binnen het budget",
+                    "overage": "Boven het budget (overschrijding is toegestaan)"
+                }
+            },
+            "appProvisioning": {
+                "title": "Provisioning",
+                "headline": {
+                    "notStarted": "Nog niet geprovisioned. Provisioning onderzoekt de repository en schrijft de App-spec ervan (.works/works.yml) via een pull request.",
+                    "blueprintSpec": "Niet nodig: de App-spec van deze app komt uit de Blueprint.",
+                    "autoProvisionOff": "Niet gestart: automatische provisioning stond uit toen deze App Work werd aangemaakt.",
+                    "awaitingOwner": "Wacht tot de eigenaar van de Work de provisioning start.",
+                    "queued": "In wachtrij: wacht tot de agent start.",
+                    "running": "Provisioning is bezig.",
+                    "inReview": "Een pull request met de App-spec staat klaar voor beoordeling.",
+                    "blocked": "Provisioning is geblokkeerd en heeft je invoer nodig in de taak.",
+                    "succeeded": "Geprovisioned.",
+                    "cancelled": "De laatste provisioning is geannuleerd."
+                },
+                "trigger": {
+                    "autoCreate": "Gestart toen de App Work werd aangemaakt.",
+                    "manual": "Gestart door een lid.",
+                    "smokeFailed": "Gestart omdat de smoketests mislukten na een upstreamsynchronisatie.",
+                    "targetUpdated": "Gestart omdat het deploydoel is gewijzigd.",
+                    "buildFailed": "Gestart omdat de app met de samengevoegde App-spec niet kon worden gebouwd of opgestart."
+                },
+                "status": {
+                    "backlog": "Backlog",
+                    "todo": "Te doen",
+                    "inProgress": "In uitvoering",
+                    "inReview": "In review",
+                    "blocked": "Geblokkeerd",
+                    "done": "Klaar",
+                    "cancelled": "Geannuleerd",
+                    "unknown": "Onbekend"
+                },
+                "banner": {
+                    "upstreamBroke": "Sinds de laatste upstreamsynchronisatie mislukken de smoketests van deze app. Een taak voor nieuwe provisioning onderzoekt wat er upstream is veranderd."
+                },
+                "awaitingOwnerNote": "Bij het starten draait de agent van de eigenaar met de inloggegevens van de eigenaar. Daarom kan alleen de eigenaar in de taak op Uitvoeren drukken.",
+                "openTask": "Taak {slug} openen",
+                "openPullRequest": "Pull request openen",
+                "actions": {
+                    "provision": "Provisionen",
+                    "reprovision": "Opnieuw provisionen",
+                    "restart": "Opnieuw beginnen",
+                    "cancel": "Annuleren"
+                },
+                "dialog": {
+                    "back": "Terug",
+                    "start": {
+                        "title": "Deze App Work provisionen?",
+                        "description": "Een agent onderzoekt de repository en opent een pull request die alleen .works/works.yml en .works/overlay/ schrijft. Verder verandert er niets in de repository, en er wordt niets samengevoegd zonder jou.",
+                        "confirm": "Provisionen"
+                    },
+                    "restart": {
+                        "title": "Provisioning opnieuw beginnen?",
+                        "description": "Er staat al een provisioningtaak open. Als je opnieuw begint, wordt er een nieuwe provisioningtaak aangemaakt; de openstaande blijft zoals die is, dus annuleer die als je hem niet meer nodig hebt.",
+                        "confirm": "Opnieuw beginnen"
+                    },
+                    "cancel": {
+                        "title": "Provisioning annuleren?",
+                        "description": "De lopende provisioning wordt gestopt en de taak ervan wordt geannuleerd. Wat al is gepusht, blijft op de branch staan; er wordt geen pull request samengevoegd.",
+                        "confirm": "Provisioning annuleren"
+                    }
+                },
+                "toasts": {
+                    "start": "Provisioning gestart.",
+                    "restart": "Provisioning opnieuw begonnen.",
+                    "cancel": "Provisioning geannuleerd."
+                },
+                "errors": {
+                    "alreadyProvisioning": "Er staat al een provisioningtaak open.",
+                    "nothingToCancel": "Er is geen provisioning bezig.",
+                    "cancelRefused": "De provisioningtaak kon niet worden geannuleerd. Open de taak om te zien waarom.",
+                    "notAppWork": "Alleen App Works kunnen worden geprovisioned.",
+                    "notFound": "Deze Work kon niet worden gevonden.",
+                    "failed": "Dat is niet gelukt. Probeer het zo opnieuw."
+                }
             },
             "missions": {
-                "title": "Missions",
-                "subtitle": "Your Missions that relate to this Work. Missions never own Works — these are references.",
+                "title": "Missies",
+                "subtitle": "Jouw missies die met deze Work te maken hebben. Missies zijn nooit eigenaar van Works: dit zijn verwijzingen.",
                 "relations": {
-                    "created": "Created",
-                    "improves": "Improves",
-                    "operates": "Operates",
-                    "markets": "Markets",
-                    "researches": "Researches",
-                    "retires": "Retires"
+                    "created": "Aanmaak",
+                    "improves": "Verbetering",
+                    "operates": "Beheer",
+                    "markets": "Promotie",
+                    "researches": "Onderzoek",
+                    "retires": "Uitfasering"
                 }
             },
             "agentsDropdown": {
@@ -6434,7 +6540,7 @@
                     "category_change": "Categorie gewijzigd",
                     "tag_change": "Tag gewijzigd",
                     "collection_change": "Verzameling gewijzigd",
-                    "community_pr_merged": "Community PR"
+                    "community_pr_merged": "Community-PR"
                 },
                 "generationInfo": {
                     "label": "Generatiedetails",
@@ -6466,7 +6572,7 @@
                     "items": "Items",
                     "comparisons": "Vergelijkingen",
                     "taxonomy": "Taxonomie",
-                    "community_pr": "Community PR"
+                    "community_pr": "Community-PR"
                 },
                 "pagination": {
                     "showing": "Weergeven {from}-{to} van {total}"
@@ -6536,60 +6642,60 @@
                 "dataRepository": "Data-repository"
             },
             "activity": {
-                "title": "Activity Feed",
+                "title": "Activiteitenfeed",
                 "subtitle": "Alles wat er gebeurt in dit werk",
                 "noActivity": "Nog geen activiteit",
                 "created": "Werk aangemaakt",
                 "workCreated": "Werk is succesvol aangemaakt",
                 "justNow": "Zojuist",
                 "empty": {
-                    "title": "No activity yet",
-                    "body": "Run a generation, add an item, or wait for visitors to see events here."
+                    "title": "Nog geen activiteit",
+                    "body": "Start een generatie, voeg een item toe of wacht op bezoekers om hier gebeurtenissen te zien."
                 },
                 "actions": {
-                    "refresh": "Refresh",
+                    "refresh": "Vernieuwen",
                     "viewAll": "View all",
                     "loadMore": "Load More",
                     "loadingMore": "Loading…"
                 },
                 "filters": {
-                    "label": "Filter by category",
-                    "all": "All",
-                    "generation": "Generation",
+                    "label": "Filteren op categorie",
+                    "all": "Alles",
+                    "generation": "Generatie",
                     "items": "Items",
-                    "deployment": "Deployment",
-                    "settings": "Settings",
-                    "comparisons": "Comparisons",
-                    "communityPr": "Community PR",
-                    "users": "Users",
-                    "submissions": "Submissions",
-                    "reports": "Reports",
-                    "sync": "Sync"
+                    "deployment": "Implementatie",
+                    "settings": "Instellingen",
+                    "comparisons": "Vergelijkingen",
+                    "communityPr": "Community-PR",
+                    "users": "Gebruikers",
+                    "submissions": "Inzendingen",
+                    "reports": "Meldingen",
+                    "sync": "Synchronisatie"
                 },
                 "degraded": {
                     "title": {
-                        "not_provisioned": "Deployed-site events not yet available",
-                        "disabled": "Deployed-site sync is turned off in Settings",
-                        "timeout": "Deployed-site events temporarily unavailable",
-                        "unauthorized": "Deployed-site rejected the request",
-                        "upstream_5xx": "Deployed-site is currently unreachable",
-                        "network": "Network error reaching the deployed site",
-                        "parse_error": "Unexpected response from the deployed site"
+                        "not_provisioned": "Gebeurtenissen van de uitgerolde site nog niet beschikbaar",
+                        "disabled": "Synchronisatie met de uitgerolde site staat uit in Instellingen",
+                        "timeout": "Gebeurtenissen van de uitgerolde site tijdelijk niet beschikbaar",
+                        "unauthorized": "De uitgerolde site heeft het verzoek geweigerd",
+                        "upstream_5xx": "De uitgerolde site is momenteel onbereikbaar",
+                        "network": "Netwerkfout bij het bereiken van de uitgerolde site",
+                        "parse_error": "Onverwacht antwoord van de uitgerolde site"
                     },
-                    "lastSuccess": "Last successful sync: {time}",
-                    "lastSuccessNever": "Never synced. Will retry on next deploy.",
+                    "lastSuccess": "Laatste geslaagde synchronisatie: {time}",
+                    "lastSuccessNever": "Nooit gesynchroniseerd. Nieuwe poging bij de volgende uitrol.",
                     "action": {
-                        "not_provisioned": "Redeploy the directory site with the latest activity feed endpoint.",
-                        "disabled": "Turn on activity sync in Settings to collect website events.",
-                        "timeout": "Retry refresh or check the deployed site if this keeps happening.",
-                        "unauthorized": "Rotate the activity sync secret, then redeploy the directory site.",
-                        "upstream_5xx": "Check the deployed site logs and retry after it recovers.",
-                        "network": "Check the deployed site URL and network reachability.",
-                        "parse_error": "Redeploy the directory site so it returns the expected activity payload."
+                        "not_provisioned": "Rol de site van de directory opnieuw uit met het nieuwste endpoint voor de activiteitenfeed.",
+                        "disabled": "Zet activiteitssynchronisatie aan in Instellingen om gebeurtenissen van de website te verzamelen.",
+                        "timeout": "Vernieuw opnieuw of controleer de uitgerolde site als dit blijft gebeuren.",
+                        "unauthorized": "Roteer het geheim voor activiteitssynchronisatie en rol de site van de directory daarna opnieuw uit.",
+                        "upstream_5xx": "Controleer de logs van de uitgerolde site en probeer het opnieuw zodra die is hersteld.",
+                        "network": "Controleer de URL van de uitgerolde site en of die via het netwerk bereikbaar is.",
+                        "parse_error": "Rol de site van de directory opnieuw uit, zodat die de verwachte activiteitsgegevens teruggeeft."
                     }
                 },
                 "entry": {
-                    "itemsSummary": "{added, plural, =0 {} other {# added}} {updated, plural, =0 {} other {# updated}}"
+                    "itemsSummary": "{added, plural, =0 {} one {# toegevoegd} other {# toegevoegd}} {updated, plural, =0 {} one {# bijgewerkt} other {# bijgewerkt}}"
                 }
             },
             "items": {
@@ -6601,7 +6707,7 @@
                 "searchPlaceholder": "Zoek items…",
                 "allCategories": "Alle categorieën",
                 "showing": "Weergeven {current} van {total} items",
-                "loadingFromRepo": "Please wait, we are loading your items from the data repository of this Work…",
+                "loadingFromRepo": "Even geduld, je items worden geladen uit de data-repository van deze Work…",
                 "noMatch": "Geen items die overeenkomen met je zoekcriteria",
                 "source": "Bron",
                 "viewOnWebsite": "Bekijk op website",
@@ -6660,9 +6766,9 @@
                     "screenshotError": "Er is een fout opgetreden bij het vastleggen van de screenshot",
                     "featured": "Uitgelicht item",
                     "featuredHelp": "Markeer dit item als uitgelicht in dit werk",
-                    "markdown": "Content (Markdown, optional)",
-                    "markdownPlaceholder": "# Heading\n\nLong-form description. Supports GitHub-Flavoured Markdown.",
-                    "markdownHelp": "Long-form body for the item detail page. When empty, a stub built from name + description + source URL is used. Supports GitHub-Flavoured Markdown.",
+                    "markdown": "Inhoud (Markdown, optioneel)",
+                    "markdownPlaceholder": "# Kop\n\nUitgebreide beschrijving. Ondersteunt GitHub-Flavored Markdown.",
+                    "markdownHelp": "Uitgebreide tekst voor de detailpagina van het item. Als dit leeg is, wordt een korte standaardtekst uit naam, beschrijving en bron-URL gebruikt. Ondersteunt GitHub-Flavored Markdown.",
                     "updateWithPR": "Pull request maken",
                     "updateWithPRHelp": "Dien wijzigingen in als pull request in plaats van directe vastlegging",
                     "cancel": "Annuleren",
@@ -6681,11 +6787,11 @@
                 },
                 "editDisplay": "Weergave bewerken",
                 "editDisplayDescription": "Schakel uitgelichte status in/uit en stel weergavevolgorde in.",
-                "editContent": "Edit content",
-                "editContentDescription": "Edit the long-form markdown body for this item. Written to '<'slug'>'.md in the data repository.",
-                "editContentSuccess": "Item content updated.",
-                "editContentFailed": "Failed to update item content.",
-                "editContentError": "An error occurred while updating item content.",
+                "editContent": "Inhoud bewerken",
+                "editContentDescription": "Bewerk de uitgebreide Markdown-tekst van dit item. Wordt geschreven naar '<'slug'>'.md in de data-repository.",
+                "editContentSuccess": "Inhoud van het item bijgewerkt.",
+                "editContentFailed": "Kon de inhoud van het item niet bijwerken.",
+                "editContentError": "Er is een fout opgetreden bij het bijwerken van de inhoud van het item.",
                 "orderLabel": "Weergavevolgorde (optioneel)",
                 "orderHelp": "Lagere nummers worden eerder weergegeven binnen uitgelichte/niet-uitgelichte groepen.",
                 "orderInvalid": "De weergavevolgorde moet een geheel getal van 0 of hoger zijn.",
@@ -7067,60 +7173,60 @@
             "upstream": {
                 "tabName": "Upstream",
                 "refusals": {
-                    "archived": "{upstream} is archived and no longer accepts pull requests.",
-                    "collaboratorsOnly": "{upstream} only accepts pull requests from collaborators right now.",
-                    "blocked": "GitHub refused: your account can't open pull requests on {upstream}.",
-                    "networkMismatch": "This fork is no longer connected to {upstream} on GitHub.",
-                    "aiNotAccepted": "{upstream} asks contributors not to submit AI-generated changes.",
-                    "dcoRequired": "{upstream} requires you to sign off each commit yourself. Ever Works never adds a sign-off for you.",
-                    "tooLarge": "This change is too large to propose upstream ({lines} changed lines; limit {limit}). Split it into smaller Tasks first.",
-                    "rateLimited": "You can open {count, plural, one {# pull request} other {# pull requests}} on {upstream} per day. Next one available at {time}.",
-                    "doesNotPort": "This change depends on customisations in your fork that {upstream} doesn't have.",
-                    "checksRed": "A check {upstream} documents failed: {command}.",
-                    "tooManyExtraFiles": "The prepared change touches more files than the original change.",
-                    "connectionScope": "Your GitHub connection needs permission to open pull requests. Reconnect GitHub.",
-                    "notForkPusher": "Only someone whose GitHub account can push to {fork} can propose upstream.",
-                    "notFork": "Only a fork can propose changes upstream. This App Work links to {upstream} instead of forking it.",
+                    "archived": "Dit project is gearchiveerd en accepteert geen pull requests meer: {upstream}.",
+                    "collaboratorsOnly": "Dit project accepteert op dit moment alleen pull requests van medewerkers: {upstream}.",
+                    "blocked": "GitHub weigerde: je account kan geen pull requests openen op {upstream}.",
+                    "networkMismatch": "Deze fork is op GitHub niet meer gekoppeld aan {upstream}.",
+                    "aiNotAccepted": "Dit project vraagt bijdragers om geen door AI gegenereerde wijzigingen in te dienen: {upstream}.",
+                    "dcoRequired": "Voor {upstream} moet je elke commit zelf ondertekenen met een Signed-off-by-regel. Ever Works voegt die regel nooit voor je toe.",
+                    "tooLarge": "Deze wijziging is te groot om upstream voor te stellen ({lines} gewijzigde regels; limiet {limit}). Splits die eerst op in kleinere taken.",
+                    "rateLimited": "Je kunt per dag {count, plural, one {# pull request} other {# pull requests}} openen op {upstream}. De volgende kan vanaf {time}.",
+                    "doesNotPort": "Deze wijziging hangt af van aanpassingen in je fork die {upstream} niet heeft.",
+                    "checksRed": "Een controle uit de documentatie van het project ({upstream}) is mislukt: {command}.",
+                    "tooManyExtraFiles": "De voorbereide wijziging raakt meer bestanden dan de oorspronkelijke wijziging.",
+                    "connectionScope": "Je GitHub-koppeling heeft de machtiging nodig om pull requests te openen. Koppel GitHub opnieuw.",
+                    "notForkPusher": "Alleen iemand van wie het GitHub-account naar {fork} kan pushen, kan upstream voorstellen doen.",
+                    "notFork": "Alleen een fork kan wijzigingen upstream voorstellen. Deze App Work is gekoppeld aan {upstream} in plaats van er een fork van te zijn.",
                     "disabled": "Pull requests naar upstream staan uit voor deze workspace. Een beheerder kan ze inschakelen.",
-                    "sourceNotMerged": "This change has to be merged into your fork before it can be proposed upstream.",
-                    "excludedPath": "This change touches {path}, which {upstream} asks contributors not to change.",
-                    "secretDetected": "Something in this change looks like a secret. Remove it before proposing it upstream.",
-                    "notSingleCommit": "Proposing upstream needs a single commit; this change has {count, plural, one {# commit} other {# commits}}.",
-                    "fingerprintMismatch": "The change is no longer the one that was approved. Review it and approve it again.",
-                    "approvalExpired": "The approval expired before the pull request was opened. Approve it again.",
-                    "timedOut": "Preparation took too long.",
-                    "providerUnsupported": "{upstream}'s host does not support opening pull requests from Ever Works yet.",
-                    "publishingOff": "Publishing is switched off in your autonomy settings, so Ever Works didn't open this pull request. Turn publishing on, then propose it again.",
-                    "pullRequestsDisabled": "{upstream} has switched pull requests off, so nothing can be opened there right now.",
-                    "outsideContributorCap": "{upstream} limits how many pull requests people outside the project can have open at once, and you've reached it. Close or merge one of yours there, then try again.",
-                    "platformCapReached": "Ever Works has opened its daily limit of {count, plural, one {# pull request} other {# pull requests}} on {upstream}. Next one available at {time}.",
-                    "maintainerOptOut": "{upstream} asks not to receive automated contributions, so Ever Works won't open a pull request there.",
-                    "deniedUpstream": "Ever Works has been asked not to open pull requests on {upstream}.",
-                    "reportInvalid": "The preparation run didn't report what it found, so nothing was proposed. Try again."
+                    "sourceNotMerged": "Deze wijziging moet in je fork zijn samengevoegd voordat je die upstream kunt voorstellen.",
+                    "excludedPath": "Deze wijziging raakt {path}. Dit project vraagt bijdragers om dat niet te wijzigen: {upstream}.",
+                    "secretDetected": "Iets in deze wijziging lijkt op een geheim. Verwijder het voordat je de wijziging upstream voorstelt.",
+                    "notSingleCommit": "Voor een upstream-voorstel is precies één commit nodig; deze wijziging heeft {count, plural, one {# commit} other {# commits}}.",
+                    "fingerprintMismatch": "De wijziging is niet meer de wijziging die is goedgekeurd. Beoordeel die en keur die opnieuw goed.",
+                    "approvalExpired": "De goedkeuring is verlopen voordat de pull request werd geopend. Geef opnieuw goedkeuring.",
+                    "timedOut": "De voorbereiding duurde te lang.",
+                    "providerUnsupported": "De host van dit project ondersteunt het openen van pull requests vanuit Ever Works nog niet: {upstream}.",
+                    "publishingOff": "Publiceren staat uit in je autonomie-instellingen, dus Ever Works heeft deze pull request niet geopend. Zet publiceren aan en stel de wijziging daarna opnieuw voor.",
+                    "pullRequestsDisabled": "Dit project heeft pull requests uitgeschakeld, dus er kan daar nu niets worden geopend: {upstream}.",
+                    "outsideContributorCap": "Dit project beperkt hoeveel pull requests mensen van buiten het project tegelijk open kunnen hebben, en je hebt die limiet bereikt: {upstream}. Sluit daar een van jouw pull requests of voeg er een samen en probeer het daarna opnieuw.",
+                    "platformCapReached": "Ever Works heeft zijn daglimiet van {count, plural, one {# pull request} other {# pull requests}} op {upstream} bereikt. De volgende kan vanaf {time}.",
+                    "maintainerOptOut": "Dit project vraagt om geen geautomatiseerde bijdragen te ontvangen, dus Ever Works opent daar geen pull request: {upstream}.",
+                    "deniedUpstream": "Ever Works is gevraagd om geen pull requests te openen op {upstream}.",
+                    "reportInvalid": "De voorbereidingsrun heeft niet gemeld wat er is gevonden, dus er is niets voorgesteld. Probeer het opnieuw."
                 },
                 "pullRequests": {
-                    "title": "Upstream pull requests",
-                    "description": "Changes from this App Work offered to the upstream project, with their state there.",
-                    "theUpstream": "the upstream project",
-                    "empty": "No upstream pull requests yet.",
-                    "loadFailed": "Upstream pull requests couldn't be loaded. Reload the page to try again.",
-                    "privateCopy": "A private copy isn't connected to {upstream} on GitHub, so it can't propose pull requests there. Use a fork to contribute.",
-                    "draft": "Draft",
-                    "openedDirectly": "Opened directly",
-                    "opensInNewTab": "(opens in a new tab)",
-                    "head": "From {head}",
+                    "title": "Pull requests naar upstream",
+                    "description": "Wijzigingen uit deze App Work die aan het upstreamproject zijn aangeboden, met hun status daar.",
+                    "theUpstream": "het upstreamproject",
+                    "empty": "Nog geen pull requests naar upstream.",
+                    "loadFailed": "De pull requests naar upstream konden niet worden geladen. Laad de pagina opnieuw om het nog eens te proberen.",
+                    "privateCopy": "Een privékopie is op GitHub niet gekoppeld aan {upstream}, dus er kunnen daar geen pull requests mee worden voorgesteld. Gebruik een fork om bij te dragen.",
+                    "draft": "Concept",
+                    "openedDirectly": "Direct geopend",
+                    "opensInNewTab": "(opent in een nieuw tabblad)",
+                    "head": "Van {head}",
                     "states": {
-                        "preparing": "Preparing",
-                        "needs_signature": "Needs your signature",
-                        "awaiting_approval": "Awaiting your approval",
-                        "opening": "Opening",
+                        "preparing": "Wordt voorbereid",
+                        "needs_signature": "Heeft je handtekening nodig",
+                        "awaiting_approval": "Wacht op je goedkeuring",
+                        "opening": "Wordt geopend",
                         "open": "Open",
-                        "merged": "Merged",
-                        "closed": "Closed",
-                        "refused": "Refused",
-                        "failed": "Failed",
-                        "expired": "Expired",
-                        "withdrawn": "Withdrawn"
+                        "merged": "Samengevoegd",
+                        "closed": "Gesloten",
+                        "refused": "Geweigerd",
+                        "failed": "Mislukt",
+                        "expired": "Verlopen",
+                        "withdrawn": "Ingetrokken"
                     }
                 }
             },
@@ -7182,21 +7288,21 @@
                     "enableBuildWorkflow": "Build-workflow inschakelen"
                 },
                 "editAccessRequired": "Je hebt bewerkrechten voor deze App Work nodig om dat te doen.",
-                "resultPullRequestMerged": "{count, plural, =1 {Sync pull request merged (1 commit)} other {Sync pull request merged (# commits)}}",
+                "resultPullRequestMerged": "{count, plural, =1 {Synchronisatie-pull-request samengevoegd (1 commit)} one {Synchronisatie-pull-request samengevoegd (# commit)} other {Synchronisatie-pull-request samengevoegd (# commits)}}",
                 "workflowHold": {
-                    "title": "Upstream changed {count, plural, =1 {1 workflow file} other {# workflow files}}. Nothing was synced.",
-                    "incomplete": "Upstream's changes are too large to check every file for workflow changes. Nothing was synced.",
-                    "explain": "Syncing lets these workflows run in this repository with its secrets. Review the changes first.",
-                    "review": "Review the changes",
-                    "syncAnyway": "Sync anyway",
-                    "confirm": "Sync anyway? These workflows can run with this repository's secrets.",
-                    "confirmYes": "Yes, sync anyway",
-                    "cancel": "Cancel",
+                    "title": "Upstream heeft {count, plural, =1 {1 workflowbestand} one {# workflowbestand} other {# workflowbestanden}} gewijzigd. Er is niets gesynchroniseerd.",
+                    "incomplete": "De wijzigingen van upstream zijn te groot om elk bestand op workflowwijzigingen te controleren. Er is niets gesynchroniseerd.",
+                    "explain": "Door te synchroniseren kunnen deze workflows in deze repository draaien met de geheimen ervan. Controleer eerst de wijzigingen.",
+                    "review": "Wijzigingen controleren",
+                    "syncAnyway": "Toch synchroniseren",
+                    "confirm": "Toch synchroniseren? Deze workflows kunnen draaien met de geheimen van deze repository.",
+                    "confirmYes": "Ja, toch synchroniseren",
+                    "cancel": "Annuleren",
                     "ownerOnly": "Alleen de eigenaar van de Work of een eigenaar van de organisatie ervan kan workflowwijzigingen van upstream accepteren.",
                     "released": "Deze workflowwijzigingen van upstream zijn {ago} geaccepteerd.",
                     "confirmationRequired": "Upstream heeft workflowbestanden gewijzigd. De eigenaar van de Work of een eigenaar van de organisatie ervan moet ze controleren voordat deze App Work kan synchroniseren.",
-                    "changed": "Upstream moved since you reviewed it. Review the new changes first.",
-                    "noHold": "No upstream workflow change is waiting for review.",
+                    "changed": "Upstream is veranderd sinds je controle. Controleer eerst de nieuwe wijzigingen.",
+                    "noHold": "Er wacht geen workflowwijziging van upstream op controle.",
                     "ownerRequired": "Alleen de eigenaar van de Work of een eigenaar van de organisatie ervan kan workflowwijzigingen van upstream accepteren."
                 }
             },
@@ -8045,8 +8151,8 @@
             },
             "deploy": {
                 "progress": {
-                    "loadingStatus": "Loading deploy status...",
-                    "openWebsite": "Open website"
+                    "loadingStatus": "Uitrolstatus laden...",
+                    "openWebsite": "Website openen"
                 },
                 "noProviderAlert": {
                     "title": "Geen uitrolprovider",
@@ -8139,7 +8245,7 @@
                         "inheritedState": "Dit werk erft je huidige standaardtemplate.",
                         "explicitState": "Dit werk is vastgezet op een expliciete template‑selectie.",
                         "originStandard": "Standaard",
-                        "originForked": "Forked",
+                        "originForked": "Geforkt",
                         "originCustomUrl": "Aangepaste URL",
                         "updateSuccess": "Instellingen succesvol bijgewerkt",
                         "updateFailed": "Instellingen bijwerken mislukt",
@@ -8195,42 +8301,42 @@
                     "copyButton": "Kopiëren"
                 },
                 "subdomain": {
-                    "title": "Site URL / Subdomain",
-                    "description": "Your default, managed address on ever.works. Custom domains can be added below.",
-                    "loading": "Loading subdomain…",
-                    "loadFailed": "Failed to load subdomain",
-                    "loadFailedHint": "Current subdomain unavailable — retry to view or change it.",
-                    "notAllocated": "No managed subdomain yet — it will be allocated on the next deploy.",
-                    "currentLabel": "Current address",
-                    "openLink": "Open {url}",
-                    "pendingDnsBadge": "DNS propagating",
+                    "title": "Site-URL / subdomein",
+                    "description": "Je beheerde standaardadres op ever.works. Aangepaste domeinen kun je hieronder toevoegen.",
+                    "loading": "Subdomein laden…",
+                    "loadFailed": "Subdomein laden mislukt",
+                    "loadFailedHint": "Het huidige subdomein is niet beschikbaar. Probeer het opnieuw om het te bekijken of te wijzigen.",
+                    "notAllocated": "Nog geen beheerd subdomein: het wordt bij de volgende uitrol toegewezen.",
+                    "currentLabel": "Huidig adres",
+                    "openLink": "{url} openen",
+                    "pendingDnsBadge": "DNS wordt verspreid",
                     "liveBadge": "Live",
-                    "editLabel": "Change subdomain",
+                    "editLabel": "Subdomein wijzigen",
                     "placeholder": "my-site",
-                    "saveButton": "Save",
-                    "saveSuccess": "Subdomain updated.",
-                    "saveFailed": "Failed to update subdomain",
-                    "invalidFormat": "Use 3-63 lowercase letters, digits, or hyphens (cannot start or end with a hyphen).",
+                    "saveButton": "Opslaan",
+                    "saveSuccess": "Subdomein bijgewerkt.",
+                    "saveFailed": "Subdomein bijwerken mislukt",
+                    "invalidFormat": "Gebruik 3 tot en met 63 kleine letters, cijfers of koppeltekens (geen koppelteken aan het begin of einde).",
                     "helperSuffix": ".ever.works",
-                    "readonlyHint": "Managed subdomain is read-only for this Work."
+                    "readonlyHint": "Het beheerde subdomein is alleen-lezen voor deze Work."
                 },
                 "runtimeEnvVars": {
-                    "title": "Environment variables",
-                    "description": "Per-site settings the deployed directory reads at runtime (e.g. Stripe payment keys). Only the keys listed here can be set.",
-                    "placeholderSet": "Enter a new value to replace the current one",
-                    "placeholderUnset": "Enter a value",
-                    "saveButton": "Save",
-                    "removeButton": "Remove",
-                    "saveAria": "Save {key}",
-                    "removeAria": "Remove {key}",
-                    "saveSuccess": "Environment variable saved — redeploy to apply it to the live site.",
-                    "saveFailed": "Failed to save environment variable",
-                    "removeSuccess": "Environment variable removed — redeploy to apply it to the live site.",
-                    "removeFailed": "Failed to remove environment variable",
-                    "currentSecret": "Set (value hidden)",
-                    "currentValue": "Set: {masked}",
-                    "notSet": "Not set",
-                    "hint": "Applied on the next deploy. Stored encrypted; values are never shown back in full."
+                    "title": "Omgevingsvariabelen",
+                    "description": "Instellingen per site die de uitgerolde gids tijdens het draaien leest (bijv. Stripe-betaalsleutels). Alleen de sleutels die hier staan kunnen worden ingesteld.",
+                    "placeholderSet": "Voer een nieuwe waarde in om de huidige te vervangen",
+                    "placeholderUnset": "Voer een waarde in",
+                    "saveButton": "Opslaan",
+                    "removeButton": "Verwijderen",
+                    "saveAria": "{key} opslaan",
+                    "removeAria": "{key} verwijderen",
+                    "saveSuccess": "Omgevingsvariabele opgeslagen. Rol opnieuw uit om de wijziging op de live site toe te passen.",
+                    "saveFailed": "Omgevingsvariabele opslaan mislukt",
+                    "removeSuccess": "Omgevingsvariabele verwijderd. Rol opnieuw uit om de wijziging op de live site toe te passen.",
+                    "removeFailed": "Omgevingsvariabele verwijderen mislukt",
+                    "currentSecret": "Ingesteld (waarde verborgen)",
+                    "currentValue": "Ingesteld: {masked}",
+                    "notSet": "Niet ingesteld",
+                    "hint": "Wordt bij de volgende uitrol toegepast. Versleuteld opgeslagen; waarden worden nooit meer volledig getoond."
                 }
             },
             "kb": {
@@ -8738,66 +8844,66 @@
                 }
             },
             "runsSummary": {
-                "running": "running",
-                "queued": "queued",
-                "awaiting": "awaiting input",
-                "failedLast24h": "failed (24h)"
+                "running": "bezig",
+                "queued": "in wachtrij",
+                "awaiting": "wachtend op invoer",
+                "failedLast24h": "mislukt (24 u)"
             },
             "pullRequests": {
                 "title": "Pull requests",
-                "subtitle": "{count} open across this Work’s repositories",
-                "loading": "Loading pull requests…",
-                "noOpen": "No open pull requests in this repository.",
-                "repoError": "Could not list pull requests: {message}",
-                "openExternal": "Open pull request #{number} on the git provider",
+                "subtitle": "Open in de repositories van deze Work: {count}",
+                "loading": "Pull requests laden…",
+                "noOpen": "Geen openstaande pull requests in deze repository.",
+                "repoError": "Kon de pull requests niet ophalen: {message}",
+                "openExternal": "Pull request #{number} openen bij de Git-provider",
                 "empty": {
-                    "title": "No open pull requests",
-                    "body": "Pull requests opened on this Work’s repositories show up here, together with the agent’s review."
+                    "title": "Geen openstaande pull requests",
+                    "body": "Pull requests die in de repositories van deze Work worden geopend, verschijnen hier, samen met de review van de agent."
                 },
                 "roles": {
-                    "work": "main repo",
-                    "website": "website repo",
-                    "data": "data repo"
+                    "work": "hoofdrepository",
+                    "website": "websiterepository",
+                    "data": "data-repository"
                 },
                 "states": {
                     "open": "Open",
-                    "merged": "Merged",
-                    "closed": "Closed"
+                    "merged": "Samengevoegd",
+                    "closed": "Gesloten"
                 },
                 "pills": {
-                    "reviewed": "Reviewed ({count})",
-                    "notReviewed": "Not reviewed"
+                    "reviewed": "Gereviewd ({count})",
+                    "notReviewed": "Niet gereviewd"
                 },
                 "detail": {
-                    "loading": "Loading the diff…",
-                    "refresh": "Refresh",
-                    "requestReview": "Request agent review",
-                    "reviews": "Agent reviews",
-                    "noReviews": "No agent review recorded for this pull request yet.",
-                    "fileNotes": "{count} file notes",
-                    "notPosted": "not posted to the pull request",
+                    "loading": "Diff laden…",
+                    "refresh": "Vernieuwen",
+                    "requestReview": "Review door agent aanvragen",
+                    "reviews": "Reviews door agents",
+                    "noReviews": "Voor deze pull request is nog geen review door een agent vastgelegd.",
+                    "fileNotes": "Opmerkingen bij bestanden: {count}",
+                    "notPosted": "niet geplaatst bij de pull request",
                     "diff": "Diff",
-                    "noDiff": "No file changes to show.",
-                    "truncated": "Diff truncated",
-                    "fileTruncated": "truncated"
+                    "noDiff": "Geen bestandswijzigingen om te tonen.",
+                    "truncated": "Diff ingekort",
+                    "fileTruncated": "ingekort"
                 },
                 "errors": {
-                    "list": "Failed to load pull requests",
-                    "diff": "Failed to load the diff",
-                    "review": "Failed to run the agent review"
+                    "list": "Kon de pull requests niet laden",
+                    "diff": "Kon de diff niet laden",
+                    "review": "Kon de review door de agent niet uitvoeren"
                 }
             },
             "externalEvents": {
-                "title": "External activity",
-                "subtitle": "Events ingested from the connectors for this Work — repos, trackers, docs, chat and meetings.",
-                "loading": "Loading external activity…",
-                "empty": "No external events for this Work yet. Connect a connector and claim its channel, repository or project on this Work.",
-                "emptyFiltered": "No external events from {source} for this Work.",
-                "error": "Failed to load external events",
-                "untitled": "Untitled event",
-                "openSource": "Open the original in the source system",
+                "title": "Externe activiteit",
+                "subtitle": "Gebeurtenissen die via de koppelingen voor deze Work binnenkomen: repositories, trackers, documenten, chat en vergaderingen.",
+                "loading": "Externe activiteit laden…",
+                "empty": "Nog geen externe gebeurtenissen voor deze Work. Verbind een koppeling en claim het kanaal, de repository of het project ervan voor deze Work.",
+                "emptyFiltered": "Geen externe gebeurtenissen van {source} voor deze Work.",
+                "error": "Externe gebeurtenissen laden mislukt",
+                "untitled": "Naamloze gebeurtenis",
+                "openSource": "Het origineel in het bronsysteem openen",
                 "filters": {
-                    "all": "All sources"
+                    "all": "Alle bronnen"
                 }
             },
             "appSource": {
@@ -8884,6 +8990,30 @@
                 },
                 "editAccessRequired": "Je hebt bewerkrechten voor deze App Work nodig om het opnieuw te proberen."
             },
+            "appChange": {
+                "button": "Wijziging aanvragen",
+                "title": "Een wijziging aan deze app aanvragen",
+                "description": "Beschrijf de wijziging in je eigen woorden. Een agent voert die door op een branch en opent een pull request die jij controleert; er verandert niets aan de draaiende app totdat die pull request is samengevoegd.",
+                "label": "Wat moet er veranderen?",
+                "placeholder": "Bijvoorbeeld: voeg een schakelaar voor de donkere modus toe aan de instellingenpagina.",
+                "counter": "{count} / {max} tekens",
+                "cancel": "Annuleren",
+                "submit": "De wijziging aanvragen",
+                "close": "Sluiten",
+                "filed": "Wijziging aangemaakt als {slug}.",
+                "openTask": "Taak openen",
+                "awaitingOwner": "De wijziging is aangemaakt voor de eigenaar van de App Work, die beslist wanneer ze start.",
+                "cloudPushOff": "Alleen een run op een van je computers kan deze wijziging publiceren; bij een run in de cloud blijft ze alleen daar staan.",
+                "errors": {
+                    "agentRequired": "Er is nog geen agent ingesteld om deze App Work te wijzigen. Maak er een aan (bijvoorbeeld met de sjabloon \"App Engineer\") of wijs er een toe en probeer het opnieuw.",
+                    "switchOff": "Wijzigingen aan apps zijn gepauzeerd door de beheerder. Je taken en geschiedenis blijven bewaard; probeer het later opnieuw.",
+                    "appSpecMissing": "Deze App Work heeft nog geen App-spec. Voeg de installatie-pull-request ervan samen en probeer het opnieuw.",
+                    "agentNotEligible": "Die agent kan geen App Work wijzigen.",
+                    "notAppWork": "Deze Work is geen App Work.",
+                    "invalid": "Beschrijf de wijziging in 1 tot en met 4.000 tekens.",
+                    "generic": "De wijziging kon niet worden aangevraagd. Probeer het opnieuw."
+                }
+            },
             "builds": {
                 "title": "Builds",
                 "subtitle": "Gebouwd op door GitHub gehoste runners in {repository} · image {imageRepository}",
@@ -8943,7 +9073,7 @@
                     "buildValueNameReserved": "{name} is gereserveerd door Ever Works en kan niet aan een build worden doorgegeven. Wijzig de naam van de omgevingsvariabele.",
                     "buildServicePortRequired": "De buildservice {service} heeft een poort nodig: Ever Works weet niet op welke poort \"{image}\" luistert.",
                     "verificationDependencyUnsupported": "Een verificatie kan {kind} nog niet starten. De controle draait in plaats daarvan op het cluster.",
-                    "workflowPermissionMissing": "Your GitHub connection can't write workflow files, so Ever Works can't add its build workflow. Reconnect GitHub and allow the \"workflow\" permission."
+                    "workflowPermissionMissing": "Je GitHub-verbinding mag geen workflowbestanden schrijven, dus Ever Works kan zijn buildworkflow niet toevoegen. Koppel GitHub opnieuw en sta de machtiging \"workflow\" toe."
                 },
                 "blockedAction": {
                     "reviewPullRequest": "Pull request beoordelen",
@@ -9109,48 +9239,51 @@
                     "open": "Builds openen"
                 },
                 "settings": {
-                    "open": "Build settings",
-                    "title": "Build settings",
-                    "description": "How this App is built. Changes apply to the next Build.",
-                    "loading": "Loading the Build settings…",
-                    "loadFailed": "The Build settings could not be loaded. Close this dialog and try again.",
+                    "open": "Buildinstellingen",
+                    "title": "Buildinstellingen",
+                    "description": "Hoe deze app wordt gebouwd. Wijzigingen gelden vanaf de volgende build.",
+                    "loading": "Buildinstellingen laden…",
+                    "loadFailed": "De buildinstellingen konden niet worden geladen. Sluit dit venster en probeer het opnieuw.",
                     "largerRunner": {
-                        "title": "Larger runner",
-                        "help": "Private repositories only. Use a larger runner when the build needs more memory than the standard one. Leave the label blank to use the standard runner.",
-                        "label": "Runner label",
-                        "memory": "Memory (GiB)",
-                        "vcpu": "vCPU (optional)"
+                        "title": "Grotere runner",
+                        "help": "Alleen voor privérepositories. Gebruik een grotere runner als de build meer geheugen nodig heeft dan de standaardrunner heeft. Laat het label leeg om de standaardrunner te gebruiken.",
+                        "label": "Runnerlabel",
+                        "memory": "Geheugen (GiB)",
+                        "vcpu": "vCPU (optioneel)"
                     },
-                    "reclaimDisk": "Reclaim runner disk before building",
-                    "reclaimDiskHelp": "Removes preinstalled tools the build does not need, so a large image fits on the runner.",
-                    "attestations": "Publish build provenance attestations",
-                    "attestationsHelp": "Public repositories only. Anyone can check where the image was built.",
-                    "allowBuildValuesOnPullRequests": "Send stored build values to pull requests",
-                    "allowBuildValuesOnPullRequestsHelp": "Off by default. Pull requests from this repository then build without the stored values.",
-                    "allowBuildValuesOnPullRequestsWarning": "Any code in a pull request can read these values while it builds. Turn this on only if a pull request build cannot work without a stored value.",
-                    "verificationPromptedValuesRequireApproval": "Require approval before a verification uses prompted values",
-                    "verificationPromptedValuesRequireApprovalHelp": "A verification gets your prompted values only when the change touches no build file, or after you approve it.",
+                    "reclaimDisk": "Runnerschijf vrijmaken vóór het bouwen",
+                    "reclaimDiskHelp": "Verwijdert voorgeïnstalleerde tools die de build niet nodig heeft, zodat een grote image op de runner past.",
+                    "attestations": "Attestaties over de herkomst van de build publiceren",
+                    "attestationsHelp": "Alleen voor openbare repositories. Iedereen kan controleren waar de image is gebouwd.",
+                    "allowBuildValuesOnPullRequests": "Opgeslagen buildwaarden naar pull requests sturen",
+                    "allowBuildValuesOnPullRequestsHelp": "Standaard uit. Pull requests uit deze repository worden dan gebouwd zonder de opgeslagen waarden.",
+                    "allowBuildValuesOnPullRequestsWarning": "Alle code in een pull request kan deze waarden lezen tijdens het bouwen. Zet dit alleen aan als de build van een pull request niet kan werken zonder een opgeslagen waarde.",
+                    "verificationPromptedValuesRequireApproval": "Goedkeuring vereisen voordat een verificatie ingevoerde waarden gebruikt",
+                    "verificationPromptedValuesRequireApprovalHelp": "Een verificatie krijgt de waarden die je hebt ingevoerd alleen als de wijziging geen buildbestand raakt, of nadat je haar hebt goedgekeurd.",
                     "errors": {
-                        "labelInvalid": "Use 1 to 64 letters, digits, dots, underscores or hyphens.",
-                        "memoryRequired": "Enter the runner memory. The memory check needs it when a label is set.",
-                        "memoryRange": "Enter a whole number from {min} to {max}.",
-                        "vcpuRange": "Enter a whole number from {min} to {max}, or leave it blank."
+                        "labelInvalid": "Gebruik 1 tot en met 64 letters, cijfers, punten, underscores of koppeltekens.",
+                        "memoryRequired": "Voer het geheugen van de runner in. De geheugencontrole heeft dat nodig als er een label is ingesteld.",
+                        "memoryRange": "Voer een geheel getal van {min} tot en met {max} in.",
+                        "vcpuRange": "Voer een geheel getal van {min} tot en met {max} in, of laat het veld leeg."
                     },
-                    "save": "Save",
-                    "cancel": "Cancel",
-                    "saved": "Build settings saved. They apply to the next Build.",
-                    "saveFailed": "The Build settings could not be saved. Try again.",
-                    "viewerDisabled": "Only members who can edit this App can change its Build settings."
+                    "save": "Opslaan",
+                    "cancel": "Annuleren",
+                    "saved": "Buildinstellingen opgeslagen. Ze gelden vanaf de volgende build.",
+                    "saveFailed": "De buildinstellingen konden niet worden opgeslagen. Probeer het opnieuw.",
+                    "viewerDisabled": "Alleen leden die deze app kunnen bewerken, kunnen de buildinstellingen ervan wijzigen."
                 }
             },
             "appsTierEligibility": {
                 "reasons": {
-                    "emailUnverified": "Verify the email address of your account first.",
-                    "planRequired": "Ever Works Apps needs a paid plan.",
-                    "ownerQuarantined": "An App of this account is quarantined.",
-                    "capReached": "This account already runs as many Apps on Ever Works Apps as it may.",
-                    "eligibilityUnavailable": "Eligibility could not be checked right now; try again in a few minutes.",
-                    "unknown": "Not eligible ({reason})."
+                    "emailUnverified": "Verifieer eerst het e-mailadres van je account.",
+                    "planRequired": "Voor Ever Works Apps is een betaald abonnement nodig.",
+                    "ownerQuarantined": "Een app van dit account staat in quarantaine.",
+                    "capReached": "Dit account draait op Ever Works Apps al het maximale aantal apps dat het mag draaien.",
+                    "eligibilityUnavailable": "Er kon nu niet worden gecontroleerd of je in aanmerking komt; probeer het over een paar minuten opnieuw.",
+                    "unknown": "Komt niet in aanmerking ({reason})."
+                },
+                "hints": {
+                    "capReachedPaidPlan": "Met een betaald abonnement zijn meer apps op Ever Works Apps mogelijk. Upgrade je abonnement om deze limiet te verhogen."
                 }
             },
             "appDeploy": {

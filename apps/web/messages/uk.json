@@ -5952,23 +5952,129 @@
             "createButton": "Створити роботу"
         },
         "workDetail": {
+            "pause": {
+                "badge": "Призупинено",
+                "badgeTooltip": "Призупинено: у цьому Work нічого нового не розпочнеться, доки його не відновлять",
+                "pause": "Призупинити",
+                "resume": "Відновити",
+                "dialogTitle": "Призупинити {name}",
+                "dialogDescription": "Усе, що вже виконується, завершиться. Для цього Work нічого нового не розпочнеться (оновлення за розкладом, синхронізації, перевірки, запуски агентів для його завдань), доки ви його не відновите.",
+                "reasonLabel": "Нотатка (необов’язково)",
+                "reasonPlaceholder": "Чому його призупинено",
+                "cancel": "Скасувати",
+                "confirm": "Призупинити Work",
+                "pausedToast": "{name}: призупинено",
+                "resumedToast": "{name} знову працює",
+                "resumedToastReleased": "{name} знову працює, {count, plural, one {відпущено # затриманий запуск} few {відпущено # затримані запуски} many {відпущено # затриманих запусків} other {відпущено # затриманого запуску}}",
+                "pauseError": "Не вдалося призупинити Work",
+                "resumeError": "Не вдалося відновити Work"
+            },
             "appCost": {
-                "unknown": "Unknown",
-                "tasksTitle": "This month's costliest changes",
-                "tasksHint": "What each change cost, with its runs and receipts, is on its Task's Cost section.",
-                "untitledTask": "Untitled Task",
-                "openTaskCost": "Open the Cost section of {title}"
+                "title": "Витрати за цей місяць",
+                "loading": "Завантаження витрат…",
+                "unavailable": "Не вдалося отримати витрати.",
+                "spend": "Витрачено",
+                "cap": "Місячний бюджет",
+                "remaining": "Залишилося",
+                "noBudget": "Для цього Work не задано місячний бюджет.",
+                "unknown": "Невідомо",
+                "tasksTitle": "Найдорожчі зміни цього місяця",
+                "tasksHint": "Скільки коштувала кожна зміна, з її запусками та квитанціями, вказано в розділі «Вартість» її завдання.",
+                "untitledTask": "Завдання без назви",
+                "openTaskCost": "Відкрити розділ «Вартість» завдання {title}",
+                "alert": {
+                    "75": "Використано 75% бюджету",
+                    "90": "Використано 90% бюджету",
+                    "100": "Бюджет вичерпано",
+                    "none": "У межах бюджету",
+                    "overage": "Понад бюджет (перевищення дозволено)"
+                }
+            },
+            "appProvisioning": {
+                "title": "Підготовка",
+                "headline": {
+                    "notStarted": "Підготовку ще не виконано. Вона вивчає репозиторій і записує Spec застосунку (.works/works.yml) через пул-реквест.",
+                    "blueprintSpec": "Не потрібно: Spec цього застосунку береться з його Blueprint.",
+                    "autoProvisionOff": "Не розпочато: автоматичну підготовку було вимкнено під час створення цього App Work.",
+                    "awaitingOwner": "Очікуємо, доки власник Work її запустить.",
+                    "queued": "У черзі: очікуємо запуску агента.",
+                    "running": "Підготовка виконується.",
+                    "inReview": "Пул-реквест зі Spec застосунку готовий до перегляду.",
+                    "blocked": "Підготовку заблоковано: потрібна ваша відповідь у завданні.",
+                    "succeeded": "Підготовку завершено.",
+                    "cancelled": "Останню підготовку було скасовано."
+                },
+                "trigger": {
+                    "autoCreate": "Запущено під час створення App Work.",
+                    "manual": "Запущено учасником.",
+                    "smokeFailed": "Запущено, бо smoke-тести не пройшли після синхронізації з вихідним репозиторієм.",
+                    "targetUpdated": "Запущено, бо змінилася ціль розгортання.",
+                    "buildFailed": "Запущено, бо зі злитим Spec застосунок не зібрався або не запустився."
+                },
+                "status": {
+                    "backlog": "Чернетки",
+                    "todo": "До виконання",
+                    "inProgress": "Виконується",
+                    "inReview": "На розгляді",
+                    "blocked": "Заблоковано",
+                    "done": "Виконано",
+                    "cancelled": "Скасовано",
+                    "unknown": "Невідомо"
+                },
+                "banner": {
+                    "upstreamBroke": "Після останньої синхронізації з вихідним репозиторієм smoke-тести цього застосунку перестали проходити. Завдання повторної підготовки з’ясовує, що змінилося у вихідному репозиторії."
+                },
+                "awaitingOwnerNote": "Під час старту запускається агент власника з обліковими даними власника, тому натиснути «Запустити» в завданні може лише власник.",
+                "openTask": "Відкрити завдання {slug}",
+                "openPullRequest": "Відкрити пул-реквест",
+                "actions": {
+                    "provision": "Підготувати",
+                    "reprovision": "Підготувати повторно",
+                    "restart": "Почати заново",
+                    "cancel": "Скасувати"
+                },
+                "dialog": {
+                    "back": "Назад",
+                    "start": {
+                        "title": "Підготувати цей App Work?",
+                        "description": "Агент вивчає репозиторій і відкриває пул-реквест, який записує лише .works/works.yml і .works/overlay/. Більше нічого в репозиторії не змінюється, і без вас нічого не зливається.",
+                        "confirm": "Підготувати"
+                    },
+                    "restart": {
+                        "title": "Почати підготовку заново?",
+                        "description": "Завдання підготовки вже відкрите. Якщо почати заново, буде створено нове завдання підготовки; відкрите залишиться як є, тож скасуйте його, якщо воно більше не потрібне.",
+                        "confirm": "Почати заново"
+                    },
+                    "cancel": {
+                        "title": "Скасувати підготовку?",
+                        "description": "Підготовку, що виконується, буде зупинено, а її завдання скасовано. Усе, що вже надіслано, залишиться в її гілці; жоден пул-реквест не буде злито.",
+                        "confirm": "Скасувати підготовку"
+                    }
+                },
+                "toasts": {
+                    "start": "Підготовку запущено.",
+                    "restart": "Підготовку розпочато заново.",
+                    "cancel": "Підготовку скасовано."
+                },
+                "errors": {
+                    "alreadyProvisioning": "Завдання підготовки вже відкрите.",
+                    "nothingToCancel": "Жодна підготовка не виконується.",
+                    "cancelRefused": "Не вдалося скасувати завдання підготовки. Відкрийте завдання, щоб дізнатися причину.",
+                    "notAppWork": "Підготувати можна лише App Work.",
+                    "notFound": "Не вдалося знайти цей Work.",
+                    "failed": "Не вдалося. Спробуйте ще раз за мить."
+                }
             },
             "missions": {
-                "title": "Missions",
-                "subtitle": "Your Missions that relate to this Work. Missions never own Works — these are references.",
+                "title": "Місії",
+                "subtitle": "Ваші місії, пов’язані з цим Work. Місії ніколи не володіють Works: це лише посилання.",
                 "relations": {
-                    "created": "Created",
-                    "improves": "Improves",
-                    "operates": "Operates",
-                    "markets": "Markets",
-                    "researches": "Researches",
-                    "retires": "Retires"
+                    "created": "Створення",
+                    "improves": "Покращення",
+                    "operates": "Експлуатація",
+                    "markets": "Просування",
+                    "researches": "Дослідження",
+                    "retires": "Виведення з експлуатації"
                 }
             },
             "agentsDropdown": {
@@ -6024,7 +6130,7 @@
                 "overview": "Огляд",
                 "activity": "Активність",
                 "items": "Елементи",
-                "generator": "Worker",
+                "generator": "Виконавець",
                 "schedule": "Розклад",
                 "history": "Історія",
                 "comparisons": "Порівняння",
@@ -6536,60 +6642,60 @@
                 "dataRepository": "Репозиторій даних"
             },
             "activity": {
-                "title": "Activity Feed",
+                "title": "Стрічка активності",
                 "subtitle": "Усе, що відбувається з цією роботою",
                 "noActivity": "Активності ще немає",
                 "created": "Роботу створено",
                 "workCreated": "Роботу успішно створено",
                 "justNow": "Щойно",
                 "empty": {
-                    "title": "No activity yet",
-                    "body": "Run a generation, add an item, or wait for visitors to see events here."
+                    "title": "Активності ще немає",
+                    "body": "Запустіть генерацію, додайте елемент або дочекайтеся відвідувачів, щоб побачити тут події."
                 },
                 "actions": {
-                    "refresh": "Refresh",
+                    "refresh": "Оновити",
                     "viewAll": "View all",
                     "loadMore": "Load More",
                     "loadingMore": "Loading…"
                 },
                 "filters": {
-                    "label": "Filter by category",
-                    "all": "All",
-                    "generation": "Generation",
-                    "items": "Items",
-                    "deployment": "Deployment",
-                    "settings": "Settings",
-                    "comparisons": "Comparisons",
-                    "communityPr": "Community PR",
-                    "users": "Users",
-                    "submissions": "Submissions",
-                    "reports": "Reports",
-                    "sync": "Sync"
+                    "label": "Фільтр за категорією",
+                    "all": "Усі",
+                    "generation": "Генерація",
+                    "items": "Елементи",
+                    "deployment": "Розгортання",
+                    "settings": "Налаштування",
+                    "comparisons": "Порівняння",
+                    "communityPr": "Спільнотний PR",
+                    "users": "Користувачі",
+                    "submissions": "Подання елементів",
+                    "reports": "Скарги",
+                    "sync": "Синхронізація"
                 },
                 "degraded": {
                     "title": {
-                        "not_provisioned": "Deployed-site events not yet available",
-                        "disabled": "Deployed-site sync is turned off in Settings",
-                        "timeout": "Deployed-site events temporarily unavailable",
-                        "unauthorized": "Deployed-site rejected the request",
-                        "upstream_5xx": "Deployed-site is currently unreachable",
-                        "network": "Network error reaching the deployed site",
-                        "parse_error": "Unexpected response from the deployed site"
+                        "not_provisioned": "Події розгорнутого сайту ще недоступні",
+                        "disabled": "Синхронізацію з розгорнутим сайтом вимкнено в Налаштуваннях",
+                        "timeout": "Події розгорнутого сайту тимчасово недоступні",
+                        "unauthorized": "Розгорнутий сайт відхилив запит",
+                        "upstream_5xx": "Розгорнутий сайт зараз недоступний",
+                        "network": "Помилка мережі під час звернення до розгорнутого сайту",
+                        "parse_error": "Неочікувана відповідь розгорнутого сайту"
                     },
-                    "lastSuccess": "Last successful sync: {time}",
-                    "lastSuccessNever": "Never synced. Will retry on next deploy.",
+                    "lastSuccess": "Остання успішна синхронізація: {time}",
+                    "lastSuccessNever": "Синхронізації ще не було. Спроба повториться під час наступного розгортання.",
                     "action": {
-                        "not_provisioned": "Redeploy the directory site with the latest activity feed endpoint.",
-                        "disabled": "Turn on activity sync in Settings to collect website events.",
-                        "timeout": "Retry refresh or check the deployed site if this keeps happening.",
-                        "unauthorized": "Rotate the activity sync secret, then redeploy the directory site.",
-                        "upstream_5xx": "Check the deployed site logs and retry after it recovers.",
-                        "network": "Check the deployed site URL and network reachability.",
-                        "parse_error": "Redeploy the directory site so it returns the expected activity payload."
+                        "not_provisioned": "Повторно розгорніть сайт каталогу з останньою версією кінцевої точки стрічки активності.",
+                        "disabled": "Увімкніть синхронізацію активності в Налаштуваннях, щоб збирати події сайту.",
+                        "timeout": "Оновіть ще раз або перевірте розгорнутий сайт, якщо це повторюється.",
+                        "unauthorized": "Змініть секрет синхронізації активності, а потім повторно розгорніть сайт каталогу.",
+                        "upstream_5xx": "Перевірте журнали розгорнутого сайту й спробуйте ще раз, коли він відновиться.",
+                        "network": "Перевірте URL розгорнутого сайту та його доступність у мережі.",
+                        "parse_error": "Повторно розгорніть сайт каталогу, щоб він повертав очікувані дані активності."
                     }
                 },
                 "entry": {
-                    "itemsSummary": "{added, plural, =0 {} other {# added}} {updated, plural, =0 {} other {# updated}}"
+                    "itemsSummary": "{added, plural, =0 {} one {# додано} few {# додано} many {# додано} other {# додано}} {updated, plural, =0 {} one {# оновлено} few {# оновлено} many {# оновлено} other {# оновлено}}"
                 }
             },
             "items": {
@@ -6601,7 +6707,7 @@
                 "searchPlaceholder": "Пошук елементів...",
                 "allCategories": "Усі категорії",
                 "showing": "Показую {current} з {total} елементів",
-                "loadingFromRepo": "Please wait, we are loading your items from the data repository of this Work…",
+                "loadingFromRepo": "Зачекайте, ми завантажуємо ваші елементи з репозиторію даних цього Work…",
                 "noMatch": "Жоден елемент не відповідає критеріям пошуку",
                 "source": "Джерело",
                 "viewOnWebsite": "Переглянути на сайті",
@@ -6660,9 +6766,9 @@
                     "screenshotError": "Виникла помилка під час створення скріншота",
                     "featured": "Рекомендований елемент",
                     "featuredHelp": "Позначте цей елемент як рекомендований у роботі",
-                    "markdown": "Content (Markdown, optional)",
-                    "markdownPlaceholder": "# Heading\n\nLong-form description. Supports GitHub-Flavoured Markdown.",
-                    "markdownHelp": "Long-form body for the item detail page. When empty, a stub built from name + description + source URL is used. Supports GitHub-Flavoured Markdown.",
+                    "markdown": "Вміст (Markdown, необов’язково)",
+                    "markdownPlaceholder": "# Заголовок\n\nДокладний опис. Підтримується GitHub-Flavoured Markdown.",
+                    "markdownHelp": "Докладний текст для сторінки елемента. Якщо він порожній, використовується заготовка з назви + опису + URL джерела. Підтримується GitHub-Flavoured Markdown.",
                     "updateWithPR": "Створити Pull Request",
                     "updateWithPRHelp": "Надішліть зміни як pull request замість прямого коміту",
                     "cancel": "Скасувати",
@@ -6681,11 +6787,11 @@
                 },
                 "editDisplay": "Редагувати відображення",
                 "editDisplayDescription": "Перемкніть статус рекомендованого та встановіть порядок відображення.",
-                "editContent": "Edit content",
-                "editContentDescription": "Edit the long-form markdown body for this item. Written to '<'slug'>'.md in the data repository.",
-                "editContentSuccess": "Item content updated.",
-                "editContentFailed": "Failed to update item content.",
-                "editContentError": "An error occurred while updating item content.",
+                "editContent": "Редагувати вміст",
+                "editContentDescription": "Відредагуйте докладний текст цього елемента у форматі markdown. Він записується в '<'slug'>'.md у репозиторії даних.",
+                "editContentSuccess": "Вміст елемента оновлено.",
+                "editContentFailed": "Не вдалося оновити вміст елемента.",
+                "editContentError": "Під час оновлення вмісту елемента сталася помилка.",
                 "orderLabel": "Порядок відображення (необов’язково)",
                 "orderHelp": "Менші номери відображаються раніше в групах рекомендованих/нерекомендованих.",
                 "orderInvalid": "Порядок відображення має бути цілим числом, не меншим за 0.",
@@ -7067,60 +7173,60 @@
             "upstream": {
                 "tabName": "Вихідний репозиторій",
                 "refusals": {
-                    "archived": "{upstream} is archived and no longer accepts pull requests.",
-                    "collaboratorsOnly": "{upstream} only accepts pull requests from collaborators right now.",
-                    "blocked": "GitHub refused: your account can't open pull requests on {upstream}.",
-                    "networkMismatch": "This fork is no longer connected to {upstream} on GitHub.",
-                    "aiNotAccepted": "{upstream} asks contributors not to submit AI-generated changes.",
-                    "dcoRequired": "{upstream} requires you to sign off each commit yourself. Ever Works never adds a sign-off for you.",
-                    "tooLarge": "This change is too large to propose upstream ({lines} changed lines; limit {limit}). Split it into smaller Tasks first.",
-                    "rateLimited": "You can open {count, plural, one {# pull request} other {# pull requests}} on {upstream} per day. Next one available at {time}.",
-                    "doesNotPort": "This change depends on customisations in your fork that {upstream} doesn't have.",
-                    "checksRed": "A check {upstream} documents failed: {command}.",
-                    "tooManyExtraFiles": "The prepared change touches more files than the original change.",
-                    "connectionScope": "Your GitHub connection needs permission to open pull requests. Reconnect GitHub.",
-                    "notForkPusher": "Only someone whose GitHub account can push to {fork} can propose upstream.",
-                    "notFork": "Only a fork can propose changes upstream. This App Work links to {upstream} instead of forking it.",
+                    "archived": "{upstream}: репозиторій в архіві й більше не приймає пул-реквести.",
+                    "collaboratorsOnly": "{upstream} зараз приймає пул-реквести лише від співпрацівників.",
+                    "blocked": "{upstream}: GitHub відмовив, ваш обліковий запис не може відкривати пул-реквести в цьому проєкті.",
+                    "networkMismatch": "{upstream}: цей форк більше не пов’язаний із цим проєктом на GitHub.",
+                    "aiNotAccepted": "{upstream} просить контриб’юторів не надсилати зміни, створені ШІ.",
+                    "dcoRequired": "{upstream} вимагає, щоб ви самі підписували кожен коміт (рядок Signed-off-by). Ever Works ніколи не додає цей підпис за вас.",
+                    "tooLarge": "Ця зміна завелика, щоб запропонувати її у вихідний репозиторій (змінено рядків: {lines}; ліміт: {limit}). Спершу розбийте її на менші завдання.",
+                    "rateLimited": "{upstream}: у цьому проєкті ви можете відкрити {count, plural, one {# пул-реквест} few {# пул-реквести} many {# пул-реквестів} other {# пул-реквесту}} на день. Наступний буде доступний: {time}.",
+                    "doesNotPort": "{upstream} не містить доробок вашого форку, від яких залежить ця зміна.",
+                    "checksRed": "Не пройдено перевірку, яку {upstream} описує в документації: {command}.",
+                    "tooManyExtraFiles": "Підготовлена зміна зачіпає більше файлів, ніж початкова зміна.",
+                    "connectionScope": "Вашому підключенню до GitHub потрібен дозвіл на відкриття пул-реквестів. Підключіть GitHub знову.",
+                    "notForkPusher": "Пропонувати зміни у вихідний репозиторій може лише той, чий обліковий запис GitHub може надсилати зміни (push) у {fork}.",
+                    "notFork": "Пропонувати зміни у вихідний репозиторій може лише форк. Цей App Work не форк, він лише посилається на {upstream}.",
                     "disabled": "Пул-реквести у вихідний репозиторій вимкнено для цього робочого простору. Адміністратор може їх увімкнути.",
-                    "sourceNotMerged": "This change has to be merged into your fork before it can be proposed upstream.",
-                    "excludedPath": "This change touches {path}, which {upstream} asks contributors not to change.",
-                    "secretDetected": "Something in this change looks like a secret. Remove it before proposing it upstream.",
-                    "notSingleCommit": "Proposing upstream needs a single commit; this change has {count, plural, one {# commit} other {# commits}}.",
-                    "fingerprintMismatch": "The change is no longer the one that was approved. Review it and approve it again.",
-                    "approvalExpired": "The approval expired before the pull request was opened. Approve it again.",
-                    "timedOut": "Preparation took too long.",
-                    "providerUnsupported": "{upstream}'s host does not support opening pull requests from Ever Works yet.",
-                    "publishingOff": "Publishing is switched off in your autonomy settings, so Ever Works didn't open this pull request. Turn publishing on, then propose it again.",
-                    "pullRequestsDisabled": "{upstream} has switched pull requests off, so nothing can be opened there right now.",
-                    "outsideContributorCap": "{upstream} limits how many pull requests people outside the project can have open at once, and you've reached it. Close or merge one of yours there, then try again.",
-                    "platformCapReached": "Ever Works has opened its daily limit of {count, plural, one {# pull request} other {# pull requests}} on {upstream}. Next one available at {time}.",
-                    "maintainerOptOut": "{upstream} asks not to receive automated contributions, so Ever Works won't open a pull request there.",
-                    "deniedUpstream": "Ever Works has been asked not to open pull requests on {upstream}.",
-                    "reportInvalid": "The preparation run didn't report what it found, so nothing was proposed. Try again."
+                    "sourceNotMerged": "Цю зміну потрібно злити у ваш форк, перш ніж її можна буде запропонувати у вихідний репозиторій.",
+                    "excludedPath": "Ця зміна зачіпає {path}, а {upstream} просить контриб’юторів цього не змінювати.",
+                    "secretDetected": "Щось у цій зміні схоже на секрет. Видаліть це, перш ніж пропонувати зміну у вихідний репозиторій.",
+                    "notSingleCommit": "Для пропозиції у вихідний репозиторій потрібен один коміт; у цій зміні {count, plural, one {# коміт} few {# коміти} many {# комітів} other {# коміту}}.",
+                    "fingerprintMismatch": "Це вже не та зміна, яку було затверджено. Перегляньте її та затвердьте знову.",
+                    "approvalExpired": "Термін затвердження минув до того, як пул-реквест було відкрито. Затвердьте його знову.",
+                    "timedOut": "Підготовка тривала надто довго.",
+                    "providerUnsupported": "{upstream}: хостинг цього проєкту поки не підтримує відкриття пул-реквестів з Ever Works.",
+                    "publishingOff": "Публікацію вимкнено у ваших налаштуваннях автономності, тому Ever Works не відкрив цей пул-реквест. Увімкніть публікацію, а потім запропонуйте його знову.",
+                    "pullRequestsDisabled": "{upstream}: пул-реквести там вимкнено, тож зараз там нічого не можна відкрити.",
+                    "outsideContributorCap": "{upstream} обмежує кількість пул-реквестів, які люди поза проєктом можуть тримати відкритими одночасно, і ви досягли цієї межі. Закрийте або злийте там один зі своїх і спробуйте ще раз.",
+                    "platformCapReached": "{upstream}: Ever Works вичерпав у цьому проєкті свій денний ліміт: {count, plural, one {# пул-реквест} few {# пул-реквести} many {# пул-реквестів} other {# пул-реквесту}}. Наступний буде доступний: {time}.",
+                    "maintainerOptOut": "{upstream} просить не надсилати автоматичні зміни, тому Ever Works не відкриє там пул-реквест.",
+                    "deniedUpstream": "{upstream}: Ever Works попросили не відкривати пул-реквести в цьому проєкті.",
+                    "reportInvalid": "Підготовчий запуск не повідомив, що він знайшов, тому нічого не було запропоновано. Спробуйте ще раз."
                 },
                 "pullRequests": {
-                    "title": "Upstream pull requests",
-                    "description": "Changes from this App Work offered to the upstream project, with their state there.",
-                    "theUpstream": "the upstream project",
-                    "empty": "No upstream pull requests yet.",
-                    "loadFailed": "Upstream pull requests couldn't be loaded. Reload the page to try again.",
-                    "privateCopy": "A private copy isn't connected to {upstream} on GitHub, so it can't propose pull requests there. Use a fork to contribute.",
-                    "draft": "Draft",
-                    "openedDirectly": "Opened directly",
-                    "opensInNewTab": "(opens in a new tab)",
-                    "head": "From {head}",
+                    "title": "Пул-реквести у вихідний репозиторій",
+                    "description": "Зміни з цього App Work, запропоновані вихідному проєкту, та їхній стан там.",
+                    "theUpstream": "вихідний проєкт",
+                    "empty": "Пул-реквестів у вихідний репозиторій ще немає.",
+                    "loadFailed": "Не вдалося завантажити пул-реквести у вихідний репозиторій. Перезавантажте сторінку, щоб спробувати ще раз.",
+                    "privateCopy": "{upstream}: приватна копія не пов’язана з цим проєктом на GitHub, тому не може пропонувати там пул-реквести. Щоб долучитися до розробки, використовуйте форк.",
+                    "draft": "Чернетка",
+                    "openedDirectly": "Відкрито напряму",
+                    "opensInNewTab": "(відкриється в новій вкладці)",
+                    "head": "З {head}",
                     "states": {
-                        "preparing": "Preparing",
-                        "needs_signature": "Needs your signature",
-                        "awaiting_approval": "Awaiting your approval",
-                        "opening": "Opening",
-                        "open": "Open",
-                        "merged": "Merged",
-                        "closed": "Closed",
-                        "refused": "Refused",
-                        "failed": "Failed",
-                        "expired": "Expired",
-                        "withdrawn": "Withdrawn"
+                        "preparing": "Підготовка",
+                        "needs_signature": "Потрібен ваш підпис",
+                        "awaiting_approval": "Чекає на ваше затвердження",
+                        "opening": "Відкривається",
+                        "open": "Відкрито",
+                        "merged": "Злито",
+                        "closed": "Закрито",
+                        "refused": "Відхилено",
+                        "failed": "Помилка",
+                        "expired": "Термін минув",
+                        "withdrawn": "Відкликано"
                     }
                 }
             },
@@ -7182,21 +7288,21 @@
                     "enableBuildWorkflow": "Увімкнути робочий процес збірки"
                 },
                 "editAccessRequired": "Щоб зробити це, потрібен доступ на редагування цієї App Work.",
-                "resultPullRequestMerged": "{count, plural, =1 {Sync pull request merged (1 commit)} other {Sync pull request merged (# commits)}}",
+                "resultPullRequestMerged": "{count, plural, =1 {Pull request синхронізації злито (1 коміт)} one {Pull request синхронізації злито (# коміт)} few {Pull request синхронізації злито (# коміти)} many {Pull request синхронізації злито (# комітів)} other {Pull request синхронізації злито (# коміту)}}",
                 "workflowHold": {
-                    "title": "Upstream changed {count, plural, =1 {1 workflow file} other {# workflow files}}. Nothing was synced.",
-                    "incomplete": "Upstream's changes are too large to check every file for workflow changes. Nothing was synced.",
-                    "explain": "Syncing lets these workflows run in this repository with its secrets. Review the changes first.",
-                    "review": "Review the changes",
-                    "syncAnyway": "Sync anyway",
-                    "confirm": "Sync anyway? These workflows can run with this repository's secrets.",
-                    "confirmYes": "Yes, sync anyway",
-                    "cancel": "Cancel",
+                    "title": "Вихідний репозиторій змінив {count, plural, =1 {1 файл робочих процесів} one {# файл робочих процесів} few {# файли робочих процесів} many {# файлів робочих процесів} other {# файлу робочих процесів}}. Нічого не синхронізовано.",
+                    "incomplete": "Зміни у вихідному репозиторії завеликі, щоб перевірити кожен файл на зміни робочих процесів. Нічого не синхронізовано.",
+                    "explain": "Синхронізація дозволить цим робочим процесам запускатися в цьому репозиторії з його секретами. Спершу перегляньте зміни.",
+                    "review": "Переглянути зміни",
+                    "syncAnyway": "Усе одно синхронізувати",
+                    "confirm": "Усе одно синхронізувати? Ці робочі процеси зможуть запускатися із секретами цього репозиторію.",
+                    "confirmYes": "Так, усе одно синхронізувати",
+                    "cancel": "Скасувати",
                     "ownerOnly": "Прийняти зміни робочих процесів із вихідного репозиторію може лише власник Work або власник його організації.",
                     "released": "Ці зміни робочих процесів із вихідного репозиторію було прийнято {ago}.",
                     "confirmationRequired": "Вихідний репозиторій змінив файли робочих процесів. Власник Work або власник його організації має переглянути їх, перш ніж цей App Work зможе синхронізуватися.",
-                    "changed": "Upstream moved since you reviewed it. Review the new changes first.",
-                    "noHold": "No upstream workflow change is waiting for review.",
+                    "changed": "Вихідний репозиторій змінився після вашого перегляду. Спершу перегляньте нові зміни.",
+                    "noHold": "Немає змін робочих процесів вихідного репозиторію, які чекають на перевірку.",
                     "ownerRequired": "Прийняти зміни робочих процесів із вихідного репозиторію може лише власник Work або власник його організації."
                 }
             },
@@ -8045,8 +8151,8 @@
             },
             "deploy": {
                 "progress": {
-                    "loadingStatus": "Loading deploy status...",
-                    "openWebsite": "Open website"
+                    "loadingStatus": "Завантаження статусу розгортання...",
+                    "openWebsite": "Відкрити сайт"
                 },
                 "noProviderAlert": {
                     "title": "Немає провайдера розгортання",
@@ -8195,42 +8301,42 @@
                     "copyButton": "Копіювати"
                 },
                 "subdomain": {
-                    "title": "Site URL / Subdomain",
-                    "description": "Your default, managed address on ever.works. Custom domains can be added below.",
-                    "loading": "Loading subdomain…",
-                    "loadFailed": "Failed to load subdomain",
-                    "loadFailedHint": "Current subdomain unavailable — retry to view or change it.",
-                    "notAllocated": "No managed subdomain yet — it will be allocated on the next deploy.",
-                    "currentLabel": "Current address",
-                    "openLink": "Open {url}",
-                    "pendingDnsBadge": "DNS propagating",
-                    "liveBadge": "Live",
-                    "editLabel": "Change subdomain",
+                    "title": "URL сайту / Піддомен",
+                    "description": "Ваша стандартна керована адреса на ever.works. Користувацькі домени можна додати нижче.",
+                    "loading": "Завантаження піддомену…",
+                    "loadFailed": "Не вдалося завантажити піддомен",
+                    "loadFailedHint": "Поточний піддомен недоступний: спробуйте ще раз, щоб переглянути або змінити його.",
+                    "notAllocated": "Керованого піддомену ще немає: його буде виділено під час наступного розгортання.",
+                    "currentLabel": "Поточна адреса",
+                    "openLink": "Відкрити {url}",
+                    "pendingDnsBadge": "DNS поширюється",
+                    "liveBadge": "Працює",
+                    "editLabel": "Змінити піддомен",
                     "placeholder": "my-site",
-                    "saveButton": "Save",
-                    "saveSuccess": "Subdomain updated.",
-                    "saveFailed": "Failed to update subdomain",
-                    "invalidFormat": "Use 3-63 lowercase letters, digits, or hyphens (cannot start or end with a hyphen).",
+                    "saveButton": "Зберегти",
+                    "saveSuccess": "Піддомен оновлено.",
+                    "saveFailed": "Не вдалося оновити піддомен",
+                    "invalidFormat": "Використовуйте від 3 до 63 малих літер, цифр або дефісів (дефіс не може стояти на початку або в кінці).",
                     "helperSuffix": ".ever.works",
-                    "readonlyHint": "Managed subdomain is read-only for this Work."
+                    "readonlyHint": "Керований піддомен цього Work доступний лише для читання."
                 },
                 "runtimeEnvVars": {
-                    "title": "Environment variables",
-                    "description": "Per-site settings the deployed directory reads at runtime (e.g. Stripe payment keys). Only the keys listed here can be set.",
-                    "placeholderSet": "Enter a new value to replace the current one",
-                    "placeholderUnset": "Enter a value",
-                    "saveButton": "Save",
-                    "removeButton": "Remove",
-                    "saveAria": "Save {key}",
-                    "removeAria": "Remove {key}",
-                    "saveSuccess": "Environment variable saved — redeploy to apply it to the live site.",
-                    "saveFailed": "Failed to save environment variable",
-                    "removeSuccess": "Environment variable removed — redeploy to apply it to the live site.",
-                    "removeFailed": "Failed to remove environment variable",
-                    "currentSecret": "Set (value hidden)",
-                    "currentValue": "Set: {masked}",
-                    "notSet": "Not set",
-                    "hint": "Applied on the next deploy. Stored encrypted; values are never shown back in full."
+                    "title": "Змінні середовища",
+                    "description": "Налаштування окремого сайту, які розгорнутий каталог читає під час роботи (наприклад, платіжні ключі Stripe). Задати можна лише перелічені тут ключі.",
+                    "placeholderSet": "Введіть нове значення, щоб замінити поточне",
+                    "placeholderUnset": "Введіть значення",
+                    "saveButton": "Зберегти",
+                    "removeButton": "Видалити",
+                    "saveAria": "Зберегти {key}",
+                    "removeAria": "Видалити {key}",
+                    "saveSuccess": "Змінну середовища збережено: виконайте повторне розгортання, щоб застосувати її на діючому сайті.",
+                    "saveFailed": "Не вдалося зберегти змінну середовища",
+                    "removeSuccess": "Змінну середовища видалено: виконайте повторне розгортання, щоб застосувати це на діючому сайті.",
+                    "removeFailed": "Не вдалося видалити змінну середовища",
+                    "currentSecret": "Задано (значення приховано)",
+                    "currentValue": "Задано: {masked}",
+                    "notSet": "Не задано",
+                    "hint": "Застосовуються під час наступного розгортання. Зберігаються в зашифрованому вигляді; значення більше ніколи не показуються повністю."
                 }
             },
             "kb": {
@@ -8738,66 +8844,66 @@
                 }
             },
             "runsSummary": {
-                "running": "running",
-                "queued": "queued",
-                "awaiting": "awaiting input",
-                "failedLast24h": "failed (24h)"
+                "running": "у роботі",
+                "queued": "у черзі",
+                "awaiting": "в очікуванні відповіді",
+                "failedLast24h": "з помилкою (24 год)"
             },
             "pullRequests": {
-                "title": "Pull requests",
-                "subtitle": "{count} open across this Work’s repositories",
-                "loading": "Loading pull requests…",
-                "noOpen": "No open pull requests in this repository.",
-                "repoError": "Could not list pull requests: {message}",
-                "openExternal": "Open pull request #{number} on the git provider",
+                "title": "Пул-реквести",
+                "subtitle": "Відкрито в репозиторіях цього Work: {count}",
+                "loading": "Завантаження пул-реквестів…",
+                "noOpen": "У цьому репозиторії немає відкритих пул-реквестів.",
+                "repoError": "Не вдалося отримати список пул-реквестів: {message}",
+                "openExternal": "Відкрити пул-реквест #{number} у постачальника Git",
                 "empty": {
-                    "title": "No open pull requests",
-                    "body": "Pull requests opened on this Work’s repositories show up here, together with the agent’s review."
+                    "title": "Немає відкритих пул-реквестів",
+                    "body": "Тут з’являються пул-реквести, відкриті в репозиторіях цього Work, разом із рев’ю агента."
                 },
                 "roles": {
-                    "work": "main repo",
-                    "website": "website repo",
-                    "data": "data repo"
+                    "work": "основний репозиторій",
+                    "website": "репозиторій сайту",
+                    "data": "репозиторій даних"
                 },
                 "states": {
-                    "open": "Open",
-                    "merged": "Merged",
-                    "closed": "Closed"
+                    "open": "Відкрито",
+                    "merged": "Злито",
+                    "closed": "Закрито"
                 },
                 "pills": {
-                    "reviewed": "Reviewed ({count})",
-                    "notReviewed": "Not reviewed"
+                    "reviewed": "Рев’ю проведено ({count})",
+                    "notReviewed": "Рев’ю не проведено"
                 },
                 "detail": {
-                    "loading": "Loading the diff…",
-                    "refresh": "Refresh",
-                    "requestReview": "Request agent review",
-                    "reviews": "Agent reviews",
-                    "noReviews": "No agent review recorded for this pull request yet.",
-                    "fileNotes": "{count} file notes",
-                    "notPosted": "not posted to the pull request",
-                    "diff": "Diff",
-                    "noDiff": "No file changes to show.",
-                    "truncated": "Diff truncated",
-                    "fileTruncated": "truncated"
+                    "loading": "Завантаження змін…",
+                    "refresh": "Оновити",
+                    "requestReview": "Запросити рев’ю агента",
+                    "reviews": "Рев’ю агента",
+                    "noReviews": "Для цього пул-реквесту рев’ю агента ще не записано.",
+                    "fileNotes": "Зауваження до файлів: {count}",
+                    "notPosted": "не опубліковано в пул-реквесті",
+                    "diff": "Зміни",
+                    "noDiff": "Немає змін у файлах для показу.",
+                    "truncated": "Зміни обрізано",
+                    "fileTruncated": "обрізано"
                 },
                 "errors": {
-                    "list": "Failed to load pull requests",
-                    "diff": "Failed to load the diff",
-                    "review": "Failed to run the agent review"
+                    "list": "Не вдалося завантажити пул-реквести",
+                    "diff": "Не вдалося завантажити зміни",
+                    "review": "Не вдалося провести рев’ю агента"
                 }
             },
             "externalEvents": {
-                "title": "External activity",
-                "subtitle": "Events ingested from the connectors for this Work — repos, trackers, docs, chat and meetings.",
-                "loading": "Loading external activity…",
-                "empty": "No external events for this Work yet. Connect a connector and claim its channel, repository or project on this Work.",
-                "emptyFiltered": "No external events from {source} for this Work.",
-                "error": "Failed to load external events",
-                "untitled": "Untitled event",
-                "openSource": "Open the original in the source system",
+                "title": "Зовнішня активність",
+                "subtitle": "Події, отримані з конекторів цього Work: репозиторії, трекери завдань, документи, чат і зустрічі.",
+                "loading": "Завантаження зовнішньої активності…",
+                "empty": "Зовнішніх подій для цього Work ще немає. Підключіть конектор і закріпіть його канал, репозиторій або проєкт за цим Work.",
+                "emptyFiltered": "Для цього Work немає зовнішніх подій із {source}.",
+                "error": "Не вдалося завантажити зовнішні події",
+                "untitled": "Подія без назви",
+                "openSource": "Відкрити оригінал у вихідній системі",
                 "filters": {
-                    "all": "All sources"
+                    "all": "Усі джерела"
                 }
             },
             "appSource": {
@@ -8841,7 +8947,7 @@
                 },
                 "overview": {
                     "changesPaused": "Зміни в застосунках призупинено оператором.",
-                    "title": "App",
+                    "title": "Застосунок",
                     "repository": "Репозиторій Work",
                     "upstream": "Вихідний репозиторій",
                     "relationLabel": "Зв’язок",
@@ -8883,6 +8989,30 @@
                     "button": "Обговорити цей App"
                 },
                 "editAccessRequired": "Щоб спробувати ще раз, потрібен доступ на редагування цієї App Work."
+            },
+            "appChange": {
+                "button": "Подати запит на зміну",
+                "title": "Подати запит на зміну в цьому застосунку",
+                "description": "Опишіть зміну своїми словами. Агент внесе її в гілці та відкриє пул-реквест, щоб ви його переглянули; до застосунку, що працює, нічого не потрапить, доки цей пул-реквест не буде злито.",
+                "label": "Що потрібно змінити?",
+                "placeholder": "Наприклад: додайте перемикач темної теми на сторінку налаштувань.",
+                "counter": "Символів: {count} / {max}",
+                "cancel": "Скасувати",
+                "submit": "Надіслати запит на зміну",
+                "close": "Закрити",
+                "filed": "Зміну зареєстровано як {slug}.",
+                "openTask": "Відкрити завдання",
+                "awaitingOwner": "Її зареєстровано для власника цього App Work, який вирішує, коли вона почнеться.",
+                "cloudPushOff": "Опублікувати цю зміну може лише запуск на одному з ваших комп’ютерів; запуск у хмарі залишає її в себе й не публікує.",
+                "errors": {
+                    "agentRequired": "Для зміни цього App Work ще не налаштовано жодного агента. Створіть агента (наприклад, за шаблоном App Engineer) або призначте його, а потім спробуйте ще раз.",
+                    "switchOff": "Зміни в застосунках призупинено оператором. Ваші завдання та історію збережено; спробуйте ще раз пізніше.",
+                    "appSpecMissing": "Цей App Work ще не має Spec застосунку. Злийте його пул-реквест налаштування, а потім спробуйте ще раз.",
+                    "agentNotEligible": "Цей агент не може змінювати App Work.",
+                    "notAppWork": "Цей Work не є App Work.",
+                    "invalid": "Опишіть зміну, використовуючи від 1 до 4000 символів.",
+                    "generic": "Не вдалося подати запит на зміну. Спробуйте ще раз."
+                }
             },
             "builds": {
                 "title": "Збірки",
@@ -8943,7 +9073,7 @@
                     "buildValueNameReserved": "{name} зарезервовано Ever Works, і його не можна передати в збірку. Перейменуйте запис середовища.",
                     "buildServicePortRequired": "Службі збірки {service} потрібен порт: Ever Works не знає, який порт слухає «{image}».",
                     "verificationDependencyUnsupported": "Перевірка поки не може запустити {kind}. Натомість перевірка виконується в кластері.",
-                    "workflowPermissionMissing": "Your GitHub connection can't write workflow files, so Ever Works can't add its build workflow. Reconnect GitHub and allow the \"workflow\" permission."
+                    "workflowPermissionMissing": "Ваше підключення до GitHub не може записувати файли workflow, тому Ever Works не може додати свій workflow збірки. Підключіть GitHub знову й надайте дозвіл «workflow»."
                 },
                 "blockedAction": {
                     "reviewPullRequest": "Переглянути пул-реквест",
@@ -9109,48 +9239,51 @@
                     "open": "Відкрити збірки"
                 },
                 "settings": {
-                    "open": "Build settings",
-                    "title": "Build settings",
-                    "description": "How this App is built. Changes apply to the next Build.",
-                    "loading": "Loading the Build settings…",
-                    "loadFailed": "The Build settings could not be loaded. Close this dialog and try again.",
+                    "open": "Налаштування збірки",
+                    "title": "Налаштування збірки",
+                    "description": "Як збирається цей застосунок. Зміни застосуються до наступної збірки.",
+                    "loading": "Завантаження налаштувань збірки…",
+                    "loadFailed": "Не вдалося завантажити налаштування збірки. Закрийте це вікно та спробуйте ще раз.",
                     "largerRunner": {
-                        "title": "Larger runner",
-                        "help": "Private repositories only. Use a larger runner when the build needs more memory than the standard one. Leave the label blank to use the standard runner.",
-                        "label": "Runner label",
-                        "memory": "Memory (GiB)",
-                        "vcpu": "vCPU (optional)"
+                        "title": "Більший раннер",
+                        "help": "Лише для приватних репозиторіїв. Використовуйте більший раннер, якщо збірці потрібно більше пам’яті, ніж має стандартний. Залиште мітку порожньою, щоб використовувати стандартний раннер.",
+                        "label": "Мітка раннера",
+                        "memory": "Пам’ять (ГіБ)",
+                        "vcpu": "vCPU (необов’язково)"
                     },
-                    "reclaimDisk": "Reclaim runner disk before building",
-                    "reclaimDiskHelp": "Removes preinstalled tools the build does not need, so a large image fits on the runner.",
-                    "attestations": "Publish build provenance attestations",
-                    "attestationsHelp": "Public repositories only. Anyone can check where the image was built.",
-                    "allowBuildValuesOnPullRequests": "Send stored build values to pull requests",
-                    "allowBuildValuesOnPullRequestsHelp": "Off by default. Pull requests from this repository then build without the stored values.",
-                    "allowBuildValuesOnPullRequestsWarning": "Any code in a pull request can read these values while it builds. Turn this on only if a pull request build cannot work without a stored value.",
-                    "verificationPromptedValuesRequireApproval": "Require approval before a verification uses prompted values",
-                    "verificationPromptedValuesRequireApprovalHelp": "A verification gets your prompted values only when the change touches no build file, or after you approve it.",
+                    "reclaimDisk": "Звільнити диск раннера перед збіркою",
+                    "reclaimDiskHelp": "Видаляє попередньо встановлені інструменти, які не потрібні збірці, щоб великий образ помістився на раннері.",
+                    "attestations": "Публікувати підписані підтвердження походження збірки",
+                    "attestationsHelp": "Лише для публічних репозиторіїв. Будь-хто може перевірити, де було зібрано образ.",
+                    "allowBuildValuesOnPullRequests": "Передавати збережені значення збірки до пул-реквестів",
+                    "allowBuildValuesOnPullRequestsHelp": "За замовчуванням вимкнено. Тоді пул-реквести з цього репозиторію збираються без збережених значень.",
+                    "allowBuildValuesOnPullRequestsWarning": "Будь-який код у пул-реквесті може прочитати ці значення під час збірки. Вмикайте це, лише якщо збірка пул-реквесту не може працювати без збереженого значення.",
+                    "verificationPromptedValuesRequireApproval": "Вимагати схвалення, перш ніж перевірка використає введені вами значення",
+                    "verificationPromptedValuesRequireApprovalHelp": "Перевірка отримує введені вами значення, лише якщо зміна не зачіпає жодного файлу збірки, або після вашого схвалення.",
                     "errors": {
-                        "labelInvalid": "Use 1 to 64 letters, digits, dots, underscores or hyphens.",
-                        "memoryRequired": "Enter the runner memory. The memory check needs it when a label is set.",
-                        "memoryRange": "Enter a whole number from {min} to {max}.",
-                        "vcpuRange": "Enter a whole number from {min} to {max}, or leave it blank."
+                        "labelInvalid": "Використовуйте від 1 до 64 літер, цифр, крапок, підкреслень або дефісів.",
+                        "memoryRequired": "Введіть обсяг пам’яті раннера. Він потрібен для перевірки пам’яті, коли задано мітку.",
+                        "memoryRange": "Введіть ціле число від {min} до {max}.",
+                        "vcpuRange": "Введіть ціле число від {min} до {max} або залиште поле порожнім."
                     },
-                    "save": "Save",
-                    "cancel": "Cancel",
-                    "saved": "Build settings saved. They apply to the next Build.",
-                    "saveFailed": "The Build settings could not be saved. Try again.",
-                    "viewerDisabled": "Only members who can edit this App can change its Build settings."
+                    "save": "Зберегти",
+                    "cancel": "Скасувати",
+                    "saved": "Налаштування збірки збережено. Вони застосуються до наступної збірки.",
+                    "saveFailed": "Не вдалося зберегти налаштування збірки. Спробуйте ще раз.",
+                    "viewerDisabled": "Змінювати налаштування збірки можуть лише учасники, яким дозволено редагувати цей застосунок."
                 }
             },
             "appsTierEligibility": {
                 "reasons": {
-                    "emailUnverified": "Verify the email address of your account first.",
-                    "planRequired": "Ever Works Apps needs a paid plan.",
-                    "ownerQuarantined": "An App of this account is quarantined.",
-                    "capReached": "This account already runs as many Apps on Ever Works Apps as it may.",
-                    "eligibilityUnavailable": "Eligibility could not be checked right now; try again in a few minutes.",
-                    "unknown": "Not eligible ({reason})."
+                    "emailUnverified": "Спочатку підтвердьте адресу електронної пошти свого облікового запису.",
+                    "planRequired": "Для Ever Works Apps потрібен платний план.",
+                    "ownerQuarantined": "Один із застосунків цього облікового запису перебуває на карантині.",
+                    "capReached": "Цей обліковий запис уже запускає в Ever Works Apps стільки застосунків, скільки йому дозволено.",
+                    "eligibilityUnavailable": "Зараз не вдалося перевірити, чи виконано умови; спробуйте ще раз за кілька хвилин.",
+                    "unknown": "Умови не виконано ({reason})."
+                },
+                "hints": {
+                    "capReachedPaidPlan": "Платний план дозволяє більше застосунків у Ever Works Apps. Покращте свій план, щоб підняти цей ліміт."
                 }
             },
             "appDeploy": {

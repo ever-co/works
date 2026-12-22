@@ -6178,23 +6178,129 @@
             "createButton": "إنشاء عمل"
         },
         "workDetail": {
+            "pause": {
+                "badge": "متوقف مؤقتًا",
+                "badgeTooltip": "متوقف مؤقتًا: لن يبدأ أي شيء جديد لهذا الـ Work حتى يُستأنف",
+                "pause": "إيقاف مؤقت",
+                "resume": "استئناف",
+                "dialogTitle": "إيقاف {name} مؤقتًا",
+                "dialogDescription": "كل ما هو قيد التشغيل بالفعل سيكتمل. ولن يبدأ أي شيء جديد لهذا الـ Work (التحديثات المجدولة وعمليات المزامنة والفحوصات وتشغيلات الوكلاء لمهامه) حتى تستأنفه.",
+                "reasonLabel": "ملاحظة (اختياري)",
+                "reasonPlaceholder": "سبب الإيقاف المؤقت",
+                "cancel": "إلغاء",
+                "confirm": "إيقاف الـ Work مؤقتًا",
+                "pausedToast": "تم إيقاف {name} مؤقتًا",
+                "resumedToast": "عاد {name} إلى العمل",
+                "resumedToastReleased": "عاد {name} إلى العمل، {count, plural, zero {ولم يكن هناك أي تشغيل معلّق} one {وأُطلق تشغيل معلّق واحد} two {وأُطلق تشغيلان معلّقان} few {وأُطلقت # تشغيلات معلّقة} many {وأُطلق # تشغيلًا معلّقًا} other {وأُطلق # تشغيل معلّق}}",
+                "pauseError": "تعذّر إيقاف الـ Work مؤقتًا",
+                "resumeError": "تعذّر استئناف الـ Work"
+            },
             "appCost": {
-                "unknown": "Unknown",
-                "tasksTitle": "This month's costliest changes",
-                "tasksHint": "What each change cost, with its runs and receipts, is on its Task's Cost section.",
-                "untitledTask": "Untitled Task",
-                "openTaskCost": "Open the Cost section of {title}"
+                "title": "الإنفاق هذا الشهر",
+                "loading": "جارٍ تحميل الإنفاق…",
+                "unavailable": "تعذّرت قراءة الإنفاق.",
+                "spend": "المُنفَق",
+                "cap": "الميزانية الشهرية",
+                "remaining": "المتبقي",
+                "noBudget": "لم تُحدَّد ميزانية شهرية لهذا الـ Work.",
+                "unknown": "غير معروف",
+                "tasksTitle": "أعلى التغييرات تكلفةً هذا الشهر",
+                "tasksHint": "تجد تكلفة كل تغيير، مع عمليات تشغيله وإيصالاته، في قسم التكلفة في مهمته.",
+                "untitledTask": "مهمة بدون عنوان",
+                "openTaskCost": "فتح قسم التكلفة في {title}",
+                "alert": {
+                    "75": "تم استخدام 75% من الميزانية",
+                    "90": "تم استخدام 90% من الميزانية",
+                    "100": "تم بلوغ الميزانية",
+                    "none": "ضمن الميزانية",
+                    "overage": "تم تجاوز الميزانية (التجاوز مسموح به)"
+                }
+            },
+            "appProvisioning": {
+                "title": "التجهيز",
+                "headline": {
+                    "notStarted": "لم يُجهَّز بعد. يفحص التجهيز المستودع ويكتب مواصفات التطبيق الخاصة به (.works/works.yml) عبر طلب سحب.",
+                    "blueprintSpec": "غير مطلوب: تأتي مواصفات هذا التطبيق من الـ Blueprint الخاص به.",
+                    "autoProvisionOff": "لم يبدأ: كان التجهيز التلقائي متوقفًا عند إنشاء هذا الـ App Work.",
+                    "awaitingOwner": "بانتظار أن يبدأه مالك الـ Work.",
+                    "queued": "في قائمة الانتظار: بانتظار أن يبدأ وكيله.",
+                    "running": "التجهيز قيد التشغيل.",
+                    "inReview": "طلب سحب يتضمن مواصفات التطبيق جاهز للمراجعة.",
+                    "blocked": "التجهيز مُعطَّل ويحتاج إلى ردّك في المهمة.",
+                    "succeeded": "تم التجهيز.",
+                    "cancelled": "أُلغي آخر تجهيز."
+                },
+                "trigger": {
+                    "autoCreate": "بدأ عند إنشاء الـ App Work.",
+                    "manual": "بدأه أحد الأعضاء.",
+                    "smokeFailed": "بدأ لأن اختبارات الدخان (smoke tests) فشلت بعد المزامنة مع المصدر الأصلي.",
+                    "targetUpdated": "بدأ لأن وجهة النشر تغيّرت.",
+                    "buildFailed": "بدأ لأن بناء مواصفات التطبيق المدمجة أو إقلاعها فشل."
+                },
+                "status": {
+                    "backlog": "قائمة الانتظار",
+                    "todo": "المهام",
+                    "inProgress": "قيد التنفيذ",
+                    "inReview": "قيد المراجعة",
+                    "blocked": "مُعطَّل",
+                    "done": "مكتمل",
+                    "cancelled": "ملغى",
+                    "unknown": "غير معروف"
+                },
+                "banner": {
+                    "upstreamBroke": "تسببت آخر مزامنة مع المصدر الأصلي في فشل اختبارات الدخان (smoke tests) لهذا التطبيق. تفحص مهمة إعادة تجهيز ما تغيّر في المصدر الأصلي."
+                },
+                "awaitingOwnerNote": "يؤدي البدء إلى تشغيل وكيل المالك ببيانات اعتماد المالك، ولذلك لا يمكن إلا للمالك الضغط على «تشغيل» في المهمة.",
+                "openTask": "فتح المهمة {slug}",
+                "openPullRequest": "فتح طلب السحب",
+                "actions": {
+                    "provision": "تجهيز",
+                    "reprovision": "إعادة التجهيز",
+                    "restart": "البدء من جديد",
+                    "cancel": "إلغاء"
+                },
+                "dialog": {
+                    "back": "رجوع",
+                    "start": {
+                        "title": "هل تريد تجهيز هذا الـ App Work؟",
+                        "description": "يفحص وكيل المستودع ويفتح طلب سحب لا يكتب سوى .works/works.yml و.works/overlay/. لا يتغير أي شيء آخر في المستودع، ولا يُدمج أي شيء من دونك.",
+                        "confirm": "تجهيز"
+                    },
+                    "restart": {
+                        "title": "هل تريد بدء التجهيز من جديد؟",
+                        "description": "توجد مهمة تجهيز مفتوحة بالفعل. يؤدي البدء من جديد إلى إنشاء مهمة تجهيز جديدة؛ وتبقى المهمة المفتوحة كما هي، لذا ألغها إن لم تعد بحاجة إليها.",
+                        "confirm": "البدء من جديد"
+                    },
+                    "cancel": {
+                        "title": "هل تريد إلغاء التجهيز؟",
+                        "description": "يتوقف التجهيز الجاري وتُلغى مهمته. يبقى كل ما دفعه بالفعل على فرعه؛ ولا يُدمج أي طلب سحب.",
+                        "confirm": "إلغاء التجهيز"
+                    }
+                },
+                "toasts": {
+                    "start": "بدأ التجهيز.",
+                    "restart": "بدأ التجهيز من جديد.",
+                    "cancel": "أُلغي التجهيز."
+                },
+                "errors": {
+                    "alreadyProvisioning": "توجد مهمة تجهيز مفتوحة بالفعل.",
+                    "nothingToCancel": "لا يوجد تجهيز قيد التشغيل.",
+                    "cancelRefused": "تعذّر إلغاء مهمة التجهيز. افتح المهمة لمعرفة السبب.",
+                    "notAppWork": "لا يمكن تجهيز إلا الـ App Works.",
+                    "notFound": "تعذّر العثور على هذا الـ Work.",
+                    "failed": "لم ينجح ذلك. أعد المحاولة بعد لحظات."
+                }
             },
             "missions": {
-                "title": "Missions",
-                "subtitle": "Your Missions that relate to this Work. Missions never own Works — these are references.",
+                "title": "المبادرات",
+                "subtitle": "مبادراتك المرتبطة بهذا الـ Work. المبادرات لا تملك Works أبدًا: هذه مجرد إشارات إليها.",
                 "relations": {
-                    "created": "Created",
-                    "improves": "Improves",
-                    "operates": "Operates",
-                    "markets": "Markets",
-                    "researches": "Researches",
-                    "retires": "Retires"
+                    "created": "إنشاء",
+                    "improves": "تحسين",
+                    "operates": "تشغيل",
+                    "markets": "تسويق",
+                    "researches": "دراسة",
+                    "retires": "إخراج من الخدمة"
                 }
             },
             "agentsDropdown": {
@@ -6762,48 +6868,48 @@
                 "dataRepository": "مستودع البيانات"
             },
             "activity": {
-                "title": "Activity Feed",
+                "title": "موجز النشاط",
                 "subtitle": "كل ما يحدث في هذا العمل",
                 "noActivity": "لا يوجد نشاط بعد",
                 "created": "تم إنشاء العمل",
                 "workCreated": "تم إنشاء العمل بنجاح",
                 "justNow": "الآن",
                 "empty": {
-                    "title": "No activity yet",
-                    "body": "Run a generation, add an item, or wait for visitors to see events here."
+                    "title": "لا يوجد نشاط بعد",
+                    "body": "شغّل عملية توليد، أو أضف عنصرًا، أو انتظر الزوار حتى تظهر الأحداث هنا."
                 },
                 "actions": {
-                    "refresh": "Refresh",
+                    "refresh": "تحديث",
                     "viewAll": "View all",
                     "loadMore": "تحميل المزيد",
                     "loadingMore": "جاري التحميل..."
                 },
                 "filters": {
-                    "label": "Filter by category",
-                    "all": "All",
-                    "generation": "Generation",
-                    "items": "Items",
-                    "deployment": "Deployment",
-                    "settings": "Settings",
-                    "comparisons": "Comparisons",
-                    "communityPr": "Community PR",
-                    "users": "Users",
-                    "submissions": "Submissions",
-                    "reports": "Reports",
-                    "sync": "Sync"
+                    "label": "تصفية حسب الفئة",
+                    "all": "الكل",
+                    "generation": "التوليد",
+                    "items": "العناصر",
+                    "deployment": "النشر",
+                    "settings": "الإعدادات",
+                    "comparisons": "المقارنات",
+                    "communityPr": "طلب سحب مجتمعي",
+                    "users": "المستخدمون",
+                    "submissions": "العناصر المُرسلة",
+                    "reports": "البلاغات",
+                    "sync": "المزامنة"
                 },
                 "degraded": {
                     "title": {
-                        "not_provisioned": "Deployed-site events not yet available",
-                        "disabled": "Deployed-site sync is turned off in Settings",
-                        "timeout": "Deployed-site events temporarily unavailable",
-                        "unauthorized": "Deployed-site rejected the request",
-                        "upstream_5xx": "Deployed-site is currently unreachable",
-                        "network": "Network error reaching the deployed site",
-                        "parse_error": "Unexpected response from the deployed site"
+                        "not_provisioned": "أحداث الموقع المنشور غير متاحة بعد",
+                        "disabled": "مزامنة الموقع المنشور متوقفة في الإعدادات",
+                        "timeout": "أحداث الموقع المنشور غير متاحة مؤقتًا",
+                        "unauthorized": "رفض الموقع المنشور الطلب",
+                        "upstream_5xx": "لا يمكن الوصول إلى الموقع المنشور حاليًا",
+                        "network": "خطأ في الشبكة عند الوصول إلى الموقع المنشور",
+                        "parse_error": "استجابة غير متوقعة من الموقع المنشور"
                     },
-                    "lastSuccess": "Last successful sync: {time}",
-                    "lastSuccessNever": "Never synced. Will retry on next deploy.",
+                    "lastSuccess": "آخر مزامنة ناجحة: {time}",
+                    "lastSuccessNever": "لم تتم المزامنة قط. ستُعاد المحاولة عند النشر التالي.",
                     "action": {
                         "not_provisioned": "أعد نشر موقع الدليل باستخدام نقطة نهاية موجز النشاط الأحدث.",
                         "disabled": "قم بتشغيل مزامنة النشاط في الإعدادات لجمع أحداث الموقع.",
@@ -6815,7 +6921,7 @@
                     }
                 },
                 "entry": {
-                    "itemsSummary": "{added, plural, =0 {} other {# added}} {updated, plural, =0 {} other {# updated}}"
+                    "itemsSummary": "{added, plural, =0 {} one {أُضيف عنصر واحد} two {أُضيف عنصران} few {أُضيفت # عناصر} many {أُضيف # عنصرًا} other {أُضيف # عنصر}} {updated, plural, =0 {} one {حُدّث عنصر واحد} two {حُدّث عنصران} few {حُدّثت # عناصر} many {حُدّث # عنصرًا} other {حُدّث # عنصر}}"
                 }
             },
             "items": {
@@ -6827,7 +6933,7 @@
                 "searchPlaceholder": "البحث عن عناصر...",
                 "allCategories": "جميع الفئات",
                 "showing": "عرض {current} من {total} عنصر",
-                "loadingFromRepo": "Please wait, we are loading your items from the data repository of this Work…",
+                "loadingFromRepo": "يُرجى الانتظار، جارٍ تحميل عناصرك من مستودع البيانات الخاص بهذا الـ Work…",
                 "noMatch": "لا توجد عناصر تطابق معايير البحث الخاصة بك",
                 "source": "المصدر",
                 "viewOnWebsite": "عرض على الموقع",
@@ -7293,60 +7399,60 @@
             "upstream": {
                 "tabName": "المصدر الأصلي",
                 "refusals": {
-                    "archived": "{upstream} is archived and no longer accepts pull requests.",
-                    "collaboratorsOnly": "{upstream} only accepts pull requests from collaborators right now.",
-                    "blocked": "GitHub refused: your account can't open pull requests on {upstream}.",
-                    "networkMismatch": "This fork is no longer connected to {upstream} on GitHub.",
-                    "aiNotAccepted": "{upstream} asks contributors not to submit AI-generated changes.",
-                    "dcoRequired": "{upstream} requires you to sign off each commit yourself. Ever Works never adds a sign-off for you.",
-                    "tooLarge": "This change is too large to propose upstream ({lines} changed lines; limit {limit}). Split it into smaller Tasks first.",
-                    "rateLimited": "You can open {count, plural, one {# pull request} other {# pull requests}} on {upstream} per day. Next one available at {time}.",
-                    "doesNotPort": "This change depends on customisations in your fork that {upstream} doesn't have.",
-                    "checksRed": "A check {upstream} documents failed: {command}.",
-                    "tooManyExtraFiles": "The prepared change touches more files than the original change.",
-                    "connectionScope": "Your GitHub connection needs permission to open pull requests. Reconnect GitHub.",
-                    "notForkPusher": "Only someone whose GitHub account can push to {fork} can propose upstream.",
-                    "notFork": "Only a fork can propose changes upstream. This App Work links to {upstream} instead of forking it.",
+                    "archived": "{upstream} مؤرشف ولم يعد يقبل طلبات السحب.",
+                    "collaboratorsOnly": "{upstream} لا يقبل حاليًا طلبات السحب إلا من المتعاونين.",
+                    "blocked": "رفض GitHub: لا يمكن لحسابك فتح طلبات سحب على {upstream}.",
+                    "networkMismatch": "لم تعد هذه النسخة المتفرعة متصلة على GitHub مع {upstream}.",
+                    "aiNotAccepted": "{upstream} يطلب من المساهمين عدم إرسال تغييرات مولّدة بالذكاء الاصطناعي.",
+                    "dcoRequired": "{upstream} يشترط أن توقّع بنفسك (sign-off) كل commit. لا يضيف Ever Works هذا التوقيع نيابةً عنك أبدًا.",
+                    "tooLarge": "هذا التغيير أكبر من أن يُقترح على المصدر الأصلي (الأسطر المتغيّرة: {lines}، الحد: {limit}). قسّمه أولًا إلى مهام أصغر.",
+                    "rateLimited": "يمكنك فتح {count, plural, zero {# طلب سحب} one {طلب سحب واحد} two {طلبَي سحب} few {# طلبات سحب} many {# طلب سحب} other {# طلب سحب}} يوميًا على {upstream}. الطلب التالي متاح في {time}.",
+                    "doesNotPort": "يعتمد هذا التغيير على تخصيصات في نسختك المتفرعة لا توجد في {upstream}.",
+                    "checksRed": "فشل أحد الفحوصات التي يوثّقها {upstream}: {command}.",
+                    "tooManyExtraFiles": "يمسّ التغيير المُحضَّر ملفات أكثر مما يمسّه التغيير الأصلي.",
+                    "connectionScope": "يحتاج اتصالك مع GitHub إلى إذن لفتح طلبات السحب. أعد ربط GitHub.",
+                    "notForkPusher": "لا يمكن الاقتراح على المصدر الأصلي إلا لمن يستطيع حسابه على GitHub الدفع (push) إلى {fork}.",
+                    "notFork": "لا يمكن اقتراح التغييرات على المصدر الأصلي إلا من نسخة متفرعة. هذا الـ App Work مرتبط مع {upstream} وليس نسخة متفرعة منه.",
                     "disabled": "طلبات السحب إلى المصدر الأصلي معطّلة في مساحة العمل هذه. يمكن للمسؤول تفعيلها.",
-                    "sourceNotMerged": "This change has to be merged into your fork before it can be proposed upstream.",
-                    "excludedPath": "This change touches {path}, which {upstream} asks contributors not to change.",
-                    "secretDetected": "Something in this change looks like a secret. Remove it before proposing it upstream.",
-                    "notSingleCommit": "Proposing upstream needs a single commit; this change has {count, plural, one {# commit} other {# commits}}.",
-                    "fingerprintMismatch": "The change is no longer the one that was approved. Review it and approve it again.",
-                    "approvalExpired": "The approval expired before the pull request was opened. Approve it again.",
-                    "timedOut": "Preparation took too long.",
-                    "providerUnsupported": "{upstream}'s host does not support opening pull requests from Ever Works yet.",
-                    "publishingOff": "Publishing is switched off in your autonomy settings, so Ever Works didn't open this pull request. Turn publishing on, then propose it again.",
-                    "pullRequestsDisabled": "{upstream} has switched pull requests off, so nothing can be opened there right now.",
-                    "outsideContributorCap": "{upstream} limits how many pull requests people outside the project can have open at once, and you've reached it. Close or merge one of yours there, then try again.",
-                    "platformCapReached": "Ever Works has opened its daily limit of {count, plural, one {# pull request} other {# pull requests}} on {upstream}. Next one available at {time}.",
-                    "maintainerOptOut": "{upstream} asks not to receive automated contributions, so Ever Works won't open a pull request there.",
-                    "deniedUpstream": "Ever Works has been asked not to open pull requests on {upstream}.",
-                    "reportInvalid": "The preparation run didn't report what it found, so nothing was proposed. Try again."
+                    "sourceNotMerged": "يجب دمج هذا التغيير في نسختك المتفرعة قبل أن يمكن اقتراحه على المصدر الأصلي.",
+                    "excludedPath": "يمسّ هذا التغيير {path}، وهو ما يطلب {upstream} من المساهمين عدم تغييره.",
+                    "secretDetected": "يبدو أن في هذا التغيير سرًّا. أزِله قبل اقتراح التغيير على المصدر الأصلي.",
+                    "notSingleCommit": "يتطلب الاقتراح على المصدر الأصلي commit واحدًا فقط، وفي هذا التغيير: {count, plural, zero {# commit} one {# commit} two {# commits} few {# commits} many {# commit} other {# commit}}.",
+                    "fingerprintMismatch": "لم يعد هذا هو التغيير الذي تمت الموافقة عليه. راجعه ووافق عليه من جديد.",
+                    "approvalExpired": "انتهت صلاحية الموافقة قبل فتح طلب السحب. وافق عليه من جديد.",
+                    "timedOut": "استغرق التحضير وقتًا أطول مما ينبغي.",
+                    "providerUnsupported": "المنصة التي تستضيف {upstream} لا تدعم بعد فتح طلبات السحب من Ever Works.",
+                    "publishingOff": "النشر متوقف في إعدادات الاستقلالية لديك، لذا لم يفتح Ever Works طلب السحب هذا. فعّل النشر ثم اقترحه من جديد.",
+                    "pullRequestsDisabled": "أوقف {upstream} طلبات السحب، لذا لا يمكن فتح أي شيء هناك حاليًا.",
+                    "outsideContributorCap": "يحدّ {upstream} من عدد طلبات السحب التي يمكن أن تكون مفتوحة في الوقت نفسه لمن هم خارج المشروع، وقد بلغت هذا الحد. أغلق أحد طلباتك هناك أو ادمجه، ثم حاول مرة أخرى.",
+                    "platformCapReached": "بلغ Ever Works حدّه اليومي على {upstream}، وهو {count, plural, zero {# طلب سحب} one {طلب سحب واحد} two {طلبا سحب} few {# طلبات سحب} many {# طلب سحب} other {# طلب سحب}}. الطلب التالي متاح في {time}.",
+                    "maintainerOptOut": "{upstream} يطلب عدم تلقي مساهمات آلية، لذا لن يفتح Ever Works طلب سحب هناك.",
+                    "deniedUpstream": "طُلب من Ever Works عدم فتح طلبات سحب على {upstream}.",
+                    "reportInvalid": "لم يُبلغ تشغيل التحضير عمّا وجده، لذا لم يُقترح أي شيء. حاول مرة أخرى."
                 },
                 "pullRequests": {
-                    "title": "Upstream pull requests",
-                    "description": "Changes from this App Work offered to the upstream project, with their state there.",
-                    "theUpstream": "the upstream project",
-                    "empty": "No upstream pull requests yet.",
-                    "loadFailed": "Upstream pull requests couldn't be loaded. Reload the page to try again.",
-                    "privateCopy": "A private copy isn't connected to {upstream} on GitHub, so it can't propose pull requests there. Use a fork to contribute.",
-                    "draft": "Draft",
-                    "openedDirectly": "Opened directly",
-                    "opensInNewTab": "(opens in a new tab)",
-                    "head": "From {head}",
+                    "title": "طلبات السحب إلى المصدر الأصلي",
+                    "description": "تغييرات من هذا الـ App Work عُرضت على المصدر الأصلي، مع حالتها هناك.",
+                    "theUpstream": "المصدر الأصلي",
+                    "empty": "لا توجد طلبات سحب إلى المصدر الأصلي بعد.",
+                    "loadFailed": "تعذّر تحميل طلبات السحب إلى المصدر الأصلي. أعد تحميل الصفحة للمحاولة مرة أخرى.",
+                    "privateCopy": "النسخة الخاصة غير متصلة على GitHub مع {upstream}، لذا لا يمكنها اقتراح طلبات سحب هناك. استخدم نسخة متفرعة للمساهمة.",
+                    "draft": "مسودة",
+                    "openedDirectly": "فُتح مباشرةً",
+                    "opensInNewTab": "(يُفتح في علامة تبويب جديدة)",
+                    "head": "من {head}",
                     "states": {
-                        "preparing": "Preparing",
-                        "needs_signature": "Needs your signature",
-                        "awaiting_approval": "Awaiting your approval",
-                        "opening": "Opening",
-                        "open": "Open",
-                        "merged": "Merged",
-                        "closed": "Closed",
-                        "refused": "Refused",
-                        "failed": "Failed",
-                        "expired": "Expired",
-                        "withdrawn": "Withdrawn"
+                        "preparing": "قيد التحضير",
+                        "needs_signature": "يحتاج إلى توقيعك",
+                        "awaiting_approval": "بانتظار موافقتك",
+                        "opening": "جارٍ الفتح",
+                        "open": "مفتوح",
+                        "merged": "مدموج",
+                        "closed": "مغلق",
+                        "refused": "مرفوض",
+                        "failed": "فشل",
+                        "expired": "منتهي الصلاحية",
+                        "withdrawn": "تم سحبه"
                     }
                 }
             },
@@ -7408,21 +7514,21 @@
                     "enableBuildWorkflow": "فعّل سير عمل البناء"
                 },
                 "editAccessRequired": "تحتاج إلى صلاحية التعديل على عمل App هذا للقيام بذلك.",
-                "resultPullRequestMerged": "{count, plural, =1 {Sync pull request merged (1 commit)} other {Sync pull request merged (# commits)}}",
+                "resultPullRequestMerged": "{count, plural, =1 {تم دمج طلب السحب الخاص بالمزامنة (تغيير واحد)} two {تم دمج طلب السحب الخاص بالمزامنة (تغييران)} few {تم دمج طلب السحب الخاص بالمزامنة (# تغييرات)} many {تم دمج طلب السحب الخاص بالمزامنة (# تغييرًا)} other {تم دمج طلب السحب الخاص بالمزامنة (# تغيير)}}",
                 "workflowHold": {
-                    "title": "Upstream changed {count, plural, =1 {1 workflow file} other {# workflow files}}. Nothing was synced.",
-                    "incomplete": "Upstream's changes are too large to check every file for workflow changes. Nothing was synced.",
-                    "explain": "Syncing lets these workflows run in this repository with its secrets. Review the changes first.",
-                    "review": "Review the changes",
-                    "syncAnyway": "Sync anyway",
-                    "confirm": "Sync anyway? These workflows can run with this repository's secrets.",
-                    "confirmYes": "Yes, sync anyway",
-                    "cancel": "Cancel",
+                    "title": "غيّر المصدر الأصلي {count, plural, =1 {ملف سير عمل واحدًا} two {ملفَّي سير عمل} few {# ملفات سير عمل} many {# ملف سير عمل} other {# ملف سير عمل}}. لم تتم مزامنة أي شيء.",
+                    "incomplete": "تغييرات المصدر الأصلي أكبر من أن يُفحص كل ملف فيها بحثًا عن تغييرات في سير العمل. لم تتم مزامنة أي شيء.",
+                    "explain": "تتيح المزامنة تشغيل ملفات سير العمل هذه في هذا المستودع باستخدام أسراره. راجع التغييرات أولًا.",
+                    "review": "مراجعة التغييرات",
+                    "syncAnyway": "المزامنة على أي حال",
+                    "confirm": "هل تريد المزامنة على أي حال؟ يمكن تشغيل ملفات سير العمل هذه باستخدام أسرار هذا المستودع.",
+                    "confirmYes": "نعم، المزامنة على أي حال",
+                    "cancel": "إلغاء",
                     "ownerOnly": "لا يمكن قبول تغييرات سير العمل من المصدر الأصلي إلا لمالك الـ Work أو لأحد مالكي منظمته.",
                     "released": "تم قبول تغييرات سير العمل هذه من المصدر الأصلي {ago}.",
                     "confirmationRequired": "غيّر المصدر الأصلي ملفات سير عمل. يجب أن يراجعها مالك الـ Work أو أحد مالكي منظمته قبل أن تصبح مزامنة هذا الـ App Work ممكنة.",
-                    "changed": "Upstream moved since you reviewed it. Review the new changes first.",
-                    "noHold": "No upstream workflow change is waiting for review.",
+                    "changed": "تغيّر المصدر الأصلي منذ أن راجعته. راجع التغييرات الجديدة أولًا.",
+                    "noHold": "لا يوجد تغيير في سير العمل من المصدر الأصلي بانتظار المراجعة.",
                     "ownerRequired": "لا يمكن قبول تغييرات سير العمل من المصدر الأصلي إلا لمالك الـ Work أو لأحد مالكي منظمته."
                 }
             },
@@ -8421,42 +8527,42 @@
                     "copyButton": "نسخ"
                 },
                 "subdomain": {
-                    "title": "Site URL / Subdomain",
-                    "description": "Your default, managed address on ever.works. Custom domains can be added below.",
-                    "loading": "Loading subdomain…",
-                    "loadFailed": "Failed to load subdomain",
-                    "loadFailedHint": "Current subdomain unavailable — retry to view or change it.",
-                    "notAllocated": "No managed subdomain yet — it will be allocated on the next deploy.",
-                    "currentLabel": "Current address",
-                    "openLink": "Open {url}",
-                    "pendingDnsBadge": "DNS propagating",
-                    "liveBadge": "Live",
-                    "editLabel": "Change subdomain",
+                    "title": "عنوان URL للموقع / النطاق الفرعي",
+                    "description": "عنوانك الافتراضي المُدار على ever.works. يمكن إضافة النطاقات المخصصة أدناه.",
+                    "loading": "جارٍ تحميل النطاق الفرعي…",
+                    "loadFailed": "فشل تحميل النطاق الفرعي",
+                    "loadFailedHint": "النطاق الفرعي الحالي غير متاح: أعد المحاولة لعرضه أو تغييره.",
+                    "notAllocated": "لا يوجد نطاق فرعي مُدار بعد: سيُخصَّص عند النشر التالي.",
+                    "currentLabel": "العنوان الحالي",
+                    "openLink": "فتح {url}",
+                    "pendingDnsBadge": "سجلات DNS قيد الانتشار",
+                    "liveBadge": "مباشر",
+                    "editLabel": "تغيير النطاق الفرعي",
                     "placeholder": "my-site",
-                    "saveButton": "Save",
-                    "saveSuccess": "Subdomain updated.",
-                    "saveFailed": "Failed to update subdomain",
-                    "invalidFormat": "Use 3-63 lowercase letters, digits, or hyphens (cannot start or end with a hyphen).",
+                    "saveButton": "حفظ",
+                    "saveSuccess": "تم تحديث النطاق الفرعي.",
+                    "saveFailed": "فشل تحديث النطاق الفرعي",
+                    "invalidFormat": "استخدم من 3 إلى 63 من الأحرف الصغيرة أو الأرقام أو الواصلات (لا يمكن البدء أو الانتهاء بواصلة).",
                     "helperSuffix": ".ever.works",
-                    "readonlyHint": "Managed subdomain is read-only for this Work."
+                    "readonlyHint": "النطاق الفرعي المُدار للقراءة فقط لهذا الـ Work."
                 },
                 "runtimeEnvVars": {
-                    "title": "Environment variables",
-                    "description": "Per-site settings the deployed directory reads at runtime (e.g. Stripe payment keys). Only the keys listed here can be set.",
-                    "placeholderSet": "Enter a new value to replace the current one",
-                    "placeholderUnset": "Enter a value",
-                    "saveButton": "Save",
-                    "removeButton": "Remove",
-                    "saveAria": "Save {key}",
-                    "removeAria": "Remove {key}",
-                    "saveSuccess": "Environment variable saved — redeploy to apply it to the live site.",
-                    "saveFailed": "Failed to save environment variable",
-                    "removeSuccess": "Environment variable removed — redeploy to apply it to the live site.",
-                    "removeFailed": "Failed to remove environment variable",
-                    "currentSecret": "Set (value hidden)",
-                    "currentValue": "Set: {masked}",
-                    "notSet": "Not set",
-                    "hint": "Applied on the next deploy. Stored encrypted; values are never shown back in full."
+                    "title": "متغيرات البيئة",
+                    "description": "إعدادات خاصة بكل موقع يقرؤها الدليل المنشور أثناء التشغيل (مثل مفاتيح الدفع الخاصة بـ Stripe). لا يمكن تعيين سوى المفاتيح المدرجة هنا.",
+                    "placeholderSet": "أدخل قيمة جديدة لاستبدال القيمة الحالية",
+                    "placeholderUnset": "أدخل قيمة",
+                    "saveButton": "حفظ",
+                    "removeButton": "إزالة",
+                    "saveAria": "حفظ {key}",
+                    "removeAria": "إزالة {key}",
+                    "saveSuccess": "تم حفظ متغير البيئة: أعد النشر لتطبيقه على الموقع المباشر.",
+                    "saveFailed": "فشل حفظ متغير البيئة",
+                    "removeSuccess": "تمت إزالة متغير البيئة: أعد النشر لتطبيق ذلك على الموقع المباشر.",
+                    "removeFailed": "فشلت إزالة متغير البيئة",
+                    "currentSecret": "مُعيّن (القيمة مخفية)",
+                    "currentValue": "مُعيّن: {masked}",
+                    "notSet": "غير مُعيّن",
+                    "hint": "يُطبَّق عند النشر التالي. تُخزَّن القيم مشفّرة، ولا تُعرض كاملةً مرة أخرى أبدًا."
                 }
             },
             "kb": {
@@ -8964,66 +9070,66 @@
                 }
             },
             "runsSummary": {
-                "running": "running",
-                "queued": "queued",
-                "awaiting": "awaiting input",
-                "failedLast24h": "failed (24h)"
+                "running": "قيد التشغيل",
+                "queued": "في قائمة الانتظار",
+                "awaiting": "بانتظار مدخلات",
+                "failedLast24h": "فشل (24 ساعة)"
             },
             "pullRequests": {
-                "title": "Pull requests",
-                "subtitle": "{count} open across this Work’s repositories",
-                "loading": "Loading pull requests…",
-                "noOpen": "No open pull requests in this repository.",
-                "repoError": "Could not list pull requests: {message}",
-                "openExternal": "Open pull request #{number} on the git provider",
+                "title": "طلبات السحب",
+                "subtitle": "المفتوحة في مستودعات هذا الـ Work: {count}",
+                "loading": "جارٍ تحميل طلبات السحب…",
+                "noOpen": "لا توجد طلبات سحب مفتوحة في هذا المستودع.",
+                "repoError": "تعذّر سرد طلبات السحب: {message}",
+                "openExternal": "فتح طلب السحب #{number} لدى مزود Git",
                 "empty": {
-                    "title": "No open pull requests",
-                    "body": "Pull requests opened on this Work’s repositories show up here, together with the agent’s review."
+                    "title": "لا توجد طلبات سحب مفتوحة",
+                    "body": "تظهر هنا طلبات السحب المفتوحة على مستودعات هذا الـ Work، مع مراجعة الوكيل."
                 },
                 "roles": {
-                    "work": "main repo",
-                    "website": "website repo",
-                    "data": "data repo"
+                    "work": "المستودع الرئيسي",
+                    "website": "مستودع الموقع",
+                    "data": "مستودع البيانات"
                 },
                 "states": {
-                    "open": "Open",
-                    "merged": "Merged",
-                    "closed": "Closed"
+                    "open": "مفتوح",
+                    "merged": "مدموج",
+                    "closed": "مغلق"
                 },
                 "pills": {
-                    "reviewed": "Reviewed ({count})",
-                    "notReviewed": "Not reviewed"
+                    "reviewed": "تمت المراجعة ({count})",
+                    "notReviewed": "لم تتم المراجعة"
                 },
                 "detail": {
-                    "loading": "Loading the diff…",
-                    "refresh": "Refresh",
-                    "requestReview": "Request agent review",
-                    "reviews": "Agent reviews",
-                    "noReviews": "No agent review recorded for this pull request yet.",
-                    "fileNotes": "{count} file notes",
-                    "notPosted": "not posted to the pull request",
-                    "diff": "Diff",
-                    "noDiff": "No file changes to show.",
-                    "truncated": "Diff truncated",
-                    "fileTruncated": "truncated"
+                    "loading": "جارٍ تحميل الفروقات…",
+                    "refresh": "تحديث",
+                    "requestReview": "طلب مراجعة من الوكيل",
+                    "reviews": "مراجعات الوكيل",
+                    "noReviews": "لم تُسجَّل بعد أي مراجعة من الوكيل لطلب السحب هذا.",
+                    "fileNotes": "الملاحظات على الملفات: {count}",
+                    "notPosted": "لم تُنشر في طلب السحب",
+                    "diff": "الفروقات",
+                    "noDiff": "لا توجد تغييرات في الملفات لعرضها.",
+                    "truncated": "الفروقات مقتطعة",
+                    "fileTruncated": "مقتطع"
                 },
                 "errors": {
-                    "list": "Failed to load pull requests",
-                    "diff": "Failed to load the diff",
-                    "review": "Failed to run the agent review"
+                    "list": "فشل تحميل طلبات السحب",
+                    "diff": "فشل تحميل الفروقات",
+                    "review": "فشل تشغيل مراجعة الوكيل"
                 }
             },
             "externalEvents": {
-                "title": "External activity",
-                "subtitle": "Events ingested from the connectors for this Work — repos, trackers, docs, chat and meetings.",
-                "loading": "Loading external activity…",
-                "empty": "No external events for this Work yet. Connect a connector and claim its channel, repository or project on this Work.",
-                "emptyFiltered": "No external events from {source} for this Work.",
-                "error": "Failed to load external events",
-                "untitled": "Untitled event",
-                "openSource": "Open the original in the source system",
+                "title": "النشاط الخارجي",
+                "subtitle": "الأحداث الواردة من الموصلات لهذا الـ Work: المستودعات وأدوات التتبع والمستندات والمحادثات والاجتماعات.",
+                "loading": "جارٍ تحميل النشاط الخارجي…",
+                "empty": "لا توجد أحداث خارجية لهذا الـ Work بعد. اربط موصلًا وخصّص قناته أو مستودعه أو مشروعه لهذا الـ Work.",
+                "emptyFiltered": "لا توجد أحداث خارجية من {source} لهذا الـ Work.",
+                "error": "فشل تحميل الأحداث الخارجية",
+                "untitled": "حدث بدون عنوان",
+                "openSource": "فتح الأصل في النظام المصدر",
                 "filters": {
-                    "all": "All sources"
+                    "all": "كل المصادر"
                 }
             },
             "appSource": {
@@ -9110,6 +9216,30 @@
                 },
                 "editAccessRequired": "تحتاج إلى صلاحية التعديل على عمل App هذا لإعادة المحاولة."
             },
+            "appChange": {
+                "button": "طلب تغيير",
+                "title": "طلب تغيير على هذا التطبيق",
+                "description": "صِف التغيير بكلماتك الخاصة. ينفّذه وكيل على فرع ويفتح طلب سحب لتراجعه؛ ولا يصل أي شيء إلى التطبيق قيد التشغيل حتى يُدمج طلب السحب هذا.",
+                "label": "ما الذي ينبغي تغييره؟",
+                "placeholder": "على سبيل المثال: أضف مفتاح تبديل للوضع الداكن إلى صفحة الإعدادات.",
+                "counter": "الأحرف: {count} / {max}",
+                "cancel": "إلغاء",
+                "submit": "طلب التغيير",
+                "close": "إغلاق",
+                "filed": "سُجّل التغيير بالرمز {slug}.",
+                "openTask": "فتح المهمة",
+                "awaitingOwner": "سُجّل لمالك الـ App Work، وهو من يقرر متى يبدأ.",
+                "cloudPushOff": "لا يمكن نشر هذا التغيير إلا بتشغيل على أحد حواسيبك؛ أما التشغيل السحابي فيبقيه محليًا.",
+                "errors": {
+                    "agentRequired": "لم يُضبط أي وكيل لتغيير هذا الـ App Work بعد. أنشئ وكيلًا (من قالب App Engineer مثلًا) أو عيّن واحدًا، ثم أعد المحاولة.",
+                    "switchOff": "أوقف المشغّل التغييرات على التطبيقات مؤقتًا. مهامك وسجلّك محفوظة؛ أعد المحاولة لاحقًا.",
+                    "appSpecMissing": "لا توجد مواصفات تطبيق لهذا الـ App Work بعد. ادمج طلب سحب الإعداد الخاص به، ثم أعد المحاولة.",
+                    "agentNotEligible": "لا يمكن لهذا الوكيل تغيير App Work.",
+                    "notAppWork": "هذا الـ Work ليس App Work.",
+                    "invalid": "صِف التغيير بما يتراوح بين 1 و4,000 حرف.",
+                    "generic": "تعذّر طلب التغيير. أعد المحاولة."
+                }
+            },
             "builds": {
                 "title": "عمليات البناء",
                 "subtitle": "يُبنى على مشغّلات مستضافة لدى GitHub في {repository} · الصورة {imageRepository}",
@@ -9169,7 +9299,7 @@
                     "buildValueNameReserved": "{name} محجوز من قِبل Ever Works ولا يمكن تمريره إلى عملية بناء. أعد تسمية إدخال البيئة.",
                     "buildServicePortRequired": "تحتاج خدمة البناء {service} إلى منفذ: لا يعرف Ever Works المنفذ الذي تستمع عليه «{image}».",
                     "verificationDependencyUnsupported": "لا يمكن لعملية التحقق تشغيل {kind} بعد. يُجرى الفحص على المجموعة (cluster) بدلًا من ذلك.",
-                    "workflowPermissionMissing": "Your GitHub connection can't write workflow files, so Ever Works can't add its build workflow. Reconnect GitHub and allow the \"workflow\" permission."
+                    "workflowPermissionMissing": "لا يستطيع اتصال GitHub الخاص بك كتابة ملفات سير العمل، لذلك لا يستطيع Ever Works إضافة سير عمل البناء الخاص به. أعد ربط GitHub واسمح بإذن «workflow»."
                 },
                 "blockedAction": {
                     "reviewPullRequest": "مراجعة طلب السحب",
@@ -9335,48 +9465,51 @@
                     "open": "فتح عمليات البناء"
                 },
                 "settings": {
-                    "open": "Build settings",
-                    "title": "Build settings",
-                    "description": "How this App is built. Changes apply to the next Build.",
-                    "loading": "Loading the Build settings…",
-                    "loadFailed": "The Build settings could not be loaded. Close this dialog and try again.",
+                    "open": "إعدادات البناء",
+                    "title": "إعدادات البناء",
+                    "description": "كيفية بناء هذا التطبيق. تسري التغييرات على عملية البناء التالية.",
+                    "loading": "جارٍ تحميل إعدادات البناء…",
+                    "loadFailed": "تعذّر تحميل إعدادات البناء. أغلق مربع الحوار هذا وأعد المحاولة.",
                     "largerRunner": {
-                        "title": "Larger runner",
-                        "help": "Private repositories only. Use a larger runner when the build needs more memory than the standard one. Leave the label blank to use the standard runner.",
-                        "label": "Runner label",
-                        "memory": "Memory (GiB)",
-                        "vcpu": "vCPU (optional)"
+                        "title": "مشغّل أكبر",
+                        "help": "للمستودعات الخاصة فقط. استخدم مشغّلًا أكبر عندما يحتاج البناء إلى ذاكرة أكثر مما يوفره المشغّل القياسي. اترك التسمية فارغة لاستخدام المشغّل القياسي.",
+                        "label": "تسمية المشغّل",
+                        "memory": "الذاكرة (GiB)",
+                        "vcpu": "vCPU (اختياري)"
                     },
-                    "reclaimDisk": "Reclaim runner disk before building",
-                    "reclaimDiskHelp": "Removes preinstalled tools the build does not need, so a large image fits on the runner.",
-                    "attestations": "Publish build provenance attestations",
-                    "attestationsHelp": "Public repositories only. Anyone can check where the image was built.",
-                    "allowBuildValuesOnPullRequests": "Send stored build values to pull requests",
-                    "allowBuildValuesOnPullRequestsHelp": "Off by default. Pull requests from this repository then build without the stored values.",
-                    "allowBuildValuesOnPullRequestsWarning": "Any code in a pull request can read these values while it builds. Turn this on only if a pull request build cannot work without a stored value.",
-                    "verificationPromptedValuesRequireApproval": "Require approval before a verification uses prompted values",
-                    "verificationPromptedValuesRequireApprovalHelp": "A verification gets your prompted values only when the change touches no build file, or after you approve it.",
+                    "reclaimDisk": "استعادة قرص المشغّل قبل البناء",
+                    "reclaimDiskHelp": "يزيل الأدوات المثبّتة مسبقًا التي لا يحتاجها البناء، لكي تتسع مساحة المشغّل لصورة كبيرة.",
+                    "attestations": "نشر إثباتات موقّعة لمصدر البناء (attestations)",
+                    "attestationsHelp": "للمستودعات العامة فقط. يمكن لأي شخص التحقق من مكان بناء الصورة.",
+                    "allowBuildValuesOnPullRequests": "إرسال قيم البناء المخزّنة إلى طلبات السحب",
+                    "allowBuildValuesOnPullRequestsHelp": "متوقف افتراضيًا. عندئذٍ تُبنى طلبات السحب من هذا المستودع بدون القيم المخزّنة.",
+                    "allowBuildValuesOnPullRequestsWarning": "يمكن لأي كود في طلب سحب قراءة هذه القيم أثناء بنائه. لا تفعّل هذا إلا إذا كان بناء طلب السحب لا يمكن أن يعمل بدون قيمة مخزّنة.",
+                    "verificationPromptedValuesRequireApproval": "طلب الموافقة قبل أن يستخدم التحقق القيم المُدخلة عند الطلب",
+                    "verificationPromptedValuesRequireApprovalHelp": "لا يحصل التحقق على القيم التي أدخلتها عند الطلب إلا عندما لا يمسّ التغيير أي ملف بناء، أو بعد موافقتك عليه.",
                     "errors": {
-                        "labelInvalid": "Use 1 to 64 letters, digits, dots, underscores or hyphens.",
-                        "memoryRequired": "Enter the runner memory. The memory check needs it when a label is set.",
-                        "memoryRange": "Enter a whole number from {min} to {max}.",
-                        "vcpuRange": "Enter a whole number from {min} to {max}, or leave it blank."
+                        "labelInvalid": "استخدم من 1 إلى 64 من الأحرف أو الأرقام أو النقاط أو الشرطات السفلية أو الواصلات.",
+                        "memoryRequired": "أدخل ذاكرة المشغّل. يحتاج إليها فحص الذاكرة عند تعيين تسمية.",
+                        "memoryRange": "أدخل عددًا صحيحًا من {min} إلى {max}.",
+                        "vcpuRange": "أدخل عددًا صحيحًا من {min} إلى {max}، أو اتركه فارغًا."
                     },
-                    "save": "Save",
-                    "cancel": "Cancel",
-                    "saved": "Build settings saved. They apply to the next Build.",
-                    "saveFailed": "The Build settings could not be saved. Try again.",
-                    "viewerDisabled": "Only members who can edit this App can change its Build settings."
+                    "save": "حفظ",
+                    "cancel": "إلغاء",
+                    "saved": "تم حفظ إعدادات البناء. تسري على عملية البناء التالية.",
+                    "saveFailed": "تعذّر حفظ إعدادات البناء. أعد المحاولة.",
+                    "viewerDisabled": "لا يمكن تغيير إعدادات البناء لهذا التطبيق إلا للأعضاء الذين يمكنهم تعديله."
                 }
             },
             "appsTierEligibility": {
                 "reasons": {
-                    "emailUnverified": "Verify the email address of your account first.",
-                    "planRequired": "Ever Works Apps needs a paid plan.",
-                    "ownerQuarantined": "An App of this account is quarantined.",
-                    "capReached": "This account already runs as many Apps on Ever Works Apps as it may.",
-                    "eligibilityUnavailable": "Eligibility could not be checked right now; try again in a few minutes.",
-                    "unknown": "Not eligible ({reason})."
+                    "emailUnverified": "تحقق أولًا من عنوان البريد الإلكتروني لحسابك.",
+                    "planRequired": "يتطلب Ever Works Apps خطة مدفوعة.",
+                    "ownerQuarantined": "أحد تطبيقات هذا الحساب معزول.",
+                    "capReached": "يشغّل هذا الحساب بالفعل أكبر عدد مسموح له به من التطبيقات على Ever Works Apps.",
+                    "eligibilityUnavailable": "تعذّر التحقق من الأهلية الآن؛ أعد المحاولة بعد بضع دقائق.",
+                    "unknown": "غير مؤهل ({reason})."
+                },
+                "hints": {
+                    "capReachedPaidPlan": "تتيح الخطة المدفوعة عددًا أكبر من التطبيقات على Ever Works Apps. رقِّ خطتك لرفع هذا الحد."
                 }
             },
             "appDeploy": {

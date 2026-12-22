@@ -6178,23 +6178,129 @@
             "createButton": "Werk erstellen"
         },
         "workDetail": {
+            "pause": {
+                "badge": "Pausiert",
+                "badgeTooltip": "Pausiert: Für dieses Work startet nichts Neues, bis es fortgesetzt wird",
+                "pause": "Pausieren",
+                "resume": "Fortsetzen",
+                "dialogTitle": "{name} pausieren",
+                "dialogDescription": "Alles, was bereits läuft, wird zu Ende geführt. Für dieses Work startet nichts Neues (geplante Updates, Synchronisierungen, Prüfungen, Agentenausführungen für seine Aufgaben), bis Sie es fortsetzen.",
+                "reasonLabel": "Notiz (optional)",
+                "reasonPlaceholder": "Warum es pausiert ist",
+                "cancel": "Abbrechen",
+                "confirm": "Work pausieren",
+                "pausedToast": "{name} ist pausiert",
+                "resumedToast": "{name} läuft wieder",
+                "resumedToastReleased": "{name} läuft wieder, {count, plural, one {# zurückgehaltene Ausführung} other {# zurückgehaltene Ausführungen}} freigegeben",
+                "pauseError": "Das Work konnte nicht pausiert werden",
+                "resumeError": "Das Work konnte nicht fortgesetzt werden"
+            },
             "appCost": {
-                "unknown": "Unknown",
-                "tasksTitle": "This month's costliest changes",
-                "tasksHint": "What each change cost, with its runs and receipts, is on its Task's Cost section.",
-                "untitledTask": "Untitled Task",
-                "openTaskCost": "Open the Cost section of {title}"
+                "title": "Ausgaben in diesem Monat",
+                "loading": "Ausgaben werden geladen…",
+                "unavailable": "Die Ausgaben konnten nicht gelesen werden.",
+                "spend": "Ausgegeben",
+                "cap": "Monatsbudget",
+                "remaining": "Verbleibend",
+                "noBudget": "Für dieses Work ist kein Monatsbudget festgelegt.",
+                "unknown": "Unbekannt",
+                "tasksTitle": "Die teuersten Änderungen dieses Monats",
+                "tasksHint": "Was jede Änderung gekostet hat, steht mit ihren Ausführungen und Belegen im Abschnitt „Kosten“ ihrer Aufgabe.",
+                "untitledTask": "Aufgabe ohne Titel",
+                "openTaskCost": "Abschnitt „Kosten“ von {title} öffnen",
+                "alert": {
+                    "75": "75 % des Budgets verbraucht",
+                    "90": "90 % des Budgets verbraucht",
+                    "100": "Budget erreicht",
+                    "none": "Im Rahmen des Budgets",
+                    "overage": "Über dem Budget (Überziehung ist erlaubt)"
+                }
+            },
+            "appProvisioning": {
+                "title": "Provisionierung",
+                "headline": {
+                    "notStarted": "Noch nicht provisioniert. Die Provisionierung untersucht das Repository und schreibt dessen App-Spec (.works/works.yml) über einen Pull Request.",
+                    "blueprintSpec": "Nicht nötig: Die App-Spec dieser App stammt aus ihrem Blueprint.",
+                    "autoProvisionOff": "Nicht gestartet: Die automatische Provisionierung wurde beim Erstellen dieses App Works deaktiviert.",
+                    "awaitingOwner": "Wartet darauf, dass der Eigentümer des Works sie startet.",
+                    "queued": "In der Warteschlange: Wartet darauf, dass der Agent startet.",
+                    "running": "Die Provisionierung läuft.",
+                    "inReview": "Ein Pull Request mit der App-Spec ist bereit zur Prüfung.",
+                    "blocked": "Die Provisionierung ist blockiert und benötigt Ihre Eingabe in der Aufgabe.",
+                    "succeeded": "Provisioniert.",
+                    "cancelled": "Die letzte Provisionierung wurde abgebrochen."
+                },
+                "trigger": {
+                    "autoCreate": "Beim Erstellen des App Works gestartet.",
+                    "manual": "Von einem Mitglied gestartet.",
+                    "smokeFailed": "Gestartet, weil die Smoke-Tests nach einer Upstream-Synchronisierung fehlgeschlagen sind.",
+                    "targetUpdated": "Gestartet, weil sich das Bereitstellungsziel geändert hat.",
+                    "buildFailed": "Gestartet, weil die App mit der zusammengeführten App-Spec nicht gebaut oder nicht gestartet werden konnte."
+                },
+                "status": {
+                    "backlog": "Backlog",
+                    "todo": "Zu tun",
+                    "inProgress": "In Bearbeitung",
+                    "inReview": "In Prüfung",
+                    "blocked": "Blockiert",
+                    "done": "Erledigt",
+                    "cancelled": "Abgebrochen",
+                    "unknown": "Unbekannt"
+                },
+                "banner": {
+                    "upstreamBroke": "Seit der letzten Upstream-Synchronisierung schlagen die Smoke-Tests dieser App fehl. Eine Aufgabe zur erneuten Provisionierung untersucht, was sich im Upstream geändert hat."
+                },
+                "awaitingOwnerNote": "Beim Start läuft der Agent des Eigentümers mit dessen Anmeldedaten. Deshalb kann nur der Eigentümer in der Aufgabe auf „Ausführen“ klicken.",
+                "openTask": "Aufgabe {slug} öffnen",
+                "openPullRequest": "Pull Request öffnen",
+                "actions": {
+                    "provision": "Provisionieren",
+                    "reprovision": "Erneut provisionieren",
+                    "restart": "Von vorn beginnen",
+                    "cancel": "Abbrechen"
+                },
+                "dialog": {
+                    "back": "Zurück",
+                    "start": {
+                        "title": "Dieses App Work provisionieren?",
+                        "description": "Ein Agent untersucht das Repository und öffnet einen Pull Request, der nur .works/works.yml und .works/overlay/ schreibt. Sonst ändert sich im Repository nichts, und ohne Sie wird nichts zusammengeführt.",
+                        "confirm": "Provisionieren"
+                    },
+                    "restart": {
+                        "title": "Provisionierung von vorn beginnen?",
+                        "description": "Es ist bereits eine Provisionierungsaufgabe offen. Wenn Sie von vorn beginnen, wird eine neue Provisionierungsaufgabe angelegt; die offene bleibt, wie sie ist. Brechen Sie sie ab, wenn Sie sie nicht mehr benötigen.",
+                        "confirm": "Von vorn beginnen"
+                    },
+                    "cancel": {
+                        "title": "Provisionierung abbrechen?",
+                        "description": "Die laufende Provisionierung wird gestoppt und ihre Aufgabe abgebrochen. Was bereits gepusht wurde, bleibt in ihrem Branch; es wird kein Pull Request zusammengeführt.",
+                        "confirm": "Provisionierung abbrechen"
+                    }
+                },
+                "toasts": {
+                    "start": "Provisionierung gestartet.",
+                    "restart": "Provisionierung von vorn begonnen.",
+                    "cancel": "Provisionierung abgebrochen."
+                },
+                "errors": {
+                    "alreadyProvisioning": "Es ist bereits eine Provisionierungsaufgabe offen.",
+                    "nothingToCancel": "Es läuft keine Provisionierung.",
+                    "cancelRefused": "Die Provisionierungsaufgabe konnte nicht abgebrochen werden. Öffnen Sie die Aufgabe, um den Grund zu sehen.",
+                    "notAppWork": "Nur App Works können provisioniert werden.",
+                    "notFound": "Dieses Work wurde nicht gefunden.",
+                    "failed": "Das hat nicht funktioniert. Versuchen Sie es gleich noch einmal."
+                }
             },
             "missions": {
-                "title": "Missions",
-                "subtitle": "Your Missions that relate to this Work. Missions never own Works — these are references.",
+                "title": "Missionen",
+                "subtitle": "Ihre Missionen, die sich auf dieses Work beziehen. Missionen besitzen niemals Works: Dies sind Verweise.",
                 "relations": {
-                    "created": "Created",
-                    "improves": "Improves",
-                    "operates": "Operates",
-                    "markets": "Markets",
-                    "researches": "Researches",
-                    "retires": "Retires"
+                    "created": "Erstellung",
+                    "improves": "Verbesserung",
+                    "operates": "Betrieb",
+                    "markets": "Vermarktung",
+                    "researches": "Recherche",
+                    "retires": "Stilllegung"
                 }
             },
             "agentsDropdown": {
@@ -6524,7 +6630,7 @@
                 "worksOwned": "Werke",
                 "pageViews": "Seitenaufrufe",
                 "sessions": "Sitzungen",
-                "conversions": "Conversions",
+                "conversions": "Konversionen",
                 "states": {
                     "live": "Live",
                     "notConfigured": "Analytics verbinden, um dies zu sehen",
@@ -6660,7 +6766,7 @@
                     "category_change": "Kategoriewechsel",
                     "tag_change": "Tagänderung",
                     "collection_change": "Sammlungsänderung",
-                    "community_pr_merged": "Community PR"
+                    "community_pr_merged": "Community-PR"
                 },
                 "generationInfo": {
                     "label": "Generierungsdetails",
@@ -6692,7 +6798,7 @@
                     "items": "Elemente",
                     "comparisons": "Vergleiche",
                     "taxonomy": "Taxonomie",
-                    "community_pr": "Community PR"
+                    "community_pr": "Community-PR"
                 },
                 "pagination": {
                     "showing": "Zeige {from}-{to} von {total}"
@@ -6708,7 +6814,7 @@
                     "viewer": "Betrachter"
                 },
                 "slug": "Slug",
-                "repositories": "Repositories",
+                "repositories": "Repositorys",
                 "dataRepo": "Datenspeicher",
                 "websiteRepo": "Werk-Repository",
                 "mainRepo": "{provider}-Repository",
@@ -6762,48 +6868,48 @@
                 "dataRepository": "Datenspeicher"
             },
             "activity": {
-                "title": "Activity Feed",
+                "title": "Aktivitäts-Feed",
                 "subtitle": "Alles, was in diesem Werk passiert",
                 "noActivity": "Noch keine Aktivität",
                 "created": "Werk erstellt",
                 "workCreated": "Werk erfolgreich erstellt",
                 "justNow": "Gerade eben",
                 "empty": {
-                    "title": "No activity yet",
-                    "body": "Run a generation, add an item, or wait for visitors to see events here."
+                    "title": "Noch keine Aktivität",
+                    "body": "Starten Sie eine Generierung, fügen Sie ein Element hinzu oder warten Sie auf Besucher, um hier Ereignisse zu sehen."
                 },
                 "actions": {
-                    "refresh": "Refresh",
+                    "refresh": "Aktualisieren",
                     "viewAll": "View all",
                     "loadMore": "Mehr laden",
                     "loadingMore": "Laden..."
                 },
                 "filters": {
-                    "label": "Filter by category",
-                    "all": "All",
-                    "generation": "Generation",
-                    "items": "Items",
-                    "deployment": "Deployment",
-                    "settings": "Settings",
-                    "comparisons": "Comparisons",
-                    "communityPr": "Community PR",
-                    "users": "Users",
-                    "submissions": "Submissions",
-                    "reports": "Reports",
-                    "sync": "Sync"
+                    "label": "Nach Kategorie filtern",
+                    "all": "Alle",
+                    "generation": "Generierung",
+                    "items": "Elemente",
+                    "deployment": "Bereitstellung",
+                    "settings": "Einstellungen",
+                    "comparisons": "Vergleiche",
+                    "communityPr": "Community-PR",
+                    "users": "Nutzer",
+                    "submissions": "Einreichungen",
+                    "reports": "Meldungen",
+                    "sync": "Synchronisierung"
                 },
                 "degraded": {
                     "title": {
-                        "not_provisioned": "Deployed-site events not yet available",
-                        "disabled": "Deployed-site sync is turned off in Settings",
-                        "timeout": "Deployed-site events temporarily unavailable",
-                        "unauthorized": "Deployed-site rejected the request",
-                        "upstream_5xx": "Deployed-site is currently unreachable",
-                        "network": "Network error reaching the deployed site",
-                        "parse_error": "Unexpected response from the deployed site"
+                        "not_provisioned": "Ereignisse der bereitgestellten Website noch nicht verfügbar",
+                        "disabled": "Synchronisierung mit der bereitgestellten Website ist in den Einstellungen ausgeschaltet",
+                        "timeout": "Ereignisse der bereitgestellten Website vorübergehend nicht verfügbar",
+                        "unauthorized": "Die bereitgestellte Website hat die Anfrage abgelehnt",
+                        "upstream_5xx": "Die bereitgestellte Website ist derzeit nicht erreichbar",
+                        "network": "Netzwerkfehler beim Erreichen der bereitgestellten Website",
+                        "parse_error": "Unerwartete Antwort der bereitgestellten Website"
                     },
-                    "lastSuccess": "Last successful sync: {time}",
-                    "lastSuccessNever": "Never synced. Will retry on next deploy.",
+                    "lastSuccess": "Letzte erfolgreiche Synchronisierung: {time}",
+                    "lastSuccessNever": "Nie synchronisiert. Neuer Versuch bei der nächsten Bereitstellung.",
                     "action": {
                         "not_provisioned": "Die Verzeichnis-Website mit dem neuesten Activity-Feed-Endpunkt erneut bereitstellen.",
                         "disabled": "Aktivieren Sie die Aktivitätssynchronisierung in den Einstellungen, um Website-Ereignisse zu sammeln.",
@@ -6815,7 +6921,7 @@
                     }
                 },
                 "entry": {
-                    "itemsSummary": "{added, plural, =0 {} other {# added}} {updated, plural, =0 {} other {# updated}}"
+                    "itemsSummary": "{added, plural, =0 {} one {# hinzugefügt} other {# hinzugefügt}} {updated, plural, =0 {} one {# aktualisiert} other {# aktualisiert}}"
                 }
             },
             "items": {
@@ -6827,7 +6933,7 @@
                 "searchPlaceholder": "Einträge suchen…",
                 "allCategories": "Alle Kategorien",
                 "showing": "Zeige {current} von {total} Einträgen",
-                "loadingFromRepo": "Please wait, we are loading your items from the data repository of this Work…",
+                "loadingFromRepo": "Bitte warten, Ihre Elemente werden aus dem Daten-Repository dieses Works geladen…",
                 "noMatch": "Keine Einträge entsprechen Ihren Suchkriterien",
                 "source": "Quelle",
                 "viewOnWebsite": "Auf Website ansehen",
@@ -7293,60 +7399,60 @@
             "upstream": {
                 "tabName": "Upstream",
                 "refusals": {
-                    "archived": "{upstream} is archived and no longer accepts pull requests.",
-                    "collaboratorsOnly": "{upstream} only accepts pull requests from collaborators right now.",
-                    "blocked": "GitHub refused: your account can't open pull requests on {upstream}.",
-                    "networkMismatch": "This fork is no longer connected to {upstream} on GitHub.",
-                    "aiNotAccepted": "{upstream} asks contributors not to submit AI-generated changes.",
-                    "dcoRequired": "{upstream} requires you to sign off each commit yourself. Ever Works never adds a sign-off for you.",
-                    "tooLarge": "This change is too large to propose upstream ({lines} changed lines; limit {limit}). Split it into smaller Tasks first.",
-                    "rateLimited": "You can open {count, plural, one {# pull request} other {# pull requests}} on {upstream} per day. Next one available at {time}.",
-                    "doesNotPort": "This change depends on customisations in your fork that {upstream} doesn't have.",
-                    "checksRed": "A check {upstream} documents failed: {command}.",
-                    "tooManyExtraFiles": "The prepared change touches more files than the original change.",
-                    "connectionScope": "Your GitHub connection needs permission to open pull requests. Reconnect GitHub.",
-                    "notForkPusher": "Only someone whose GitHub account can push to {fork} can propose upstream.",
-                    "notFork": "Only a fork can propose changes upstream. This App Work links to {upstream} instead of forking it.",
+                    "archived": "Dieses Projekt ist archiviert und nimmt keine Pull Requests mehr an: {upstream}.",
+                    "collaboratorsOnly": "Dieses Projekt nimmt derzeit nur Pull Requests von Projektmitarbeitern an: {upstream}.",
+                    "blocked": "GitHub hat abgelehnt: Ihr Konto kann für {upstream} keine Pull Requests öffnen.",
+                    "networkMismatch": "Dieser Fork ist auf GitHub nicht mehr mit seinem Original verbunden: {upstream}.",
+                    "aiNotAccepted": "Dieses Projekt bittet Mitwirkende, keine KI-generierten Änderungen einzureichen: {upstream}.",
+                    "dcoRequired": "Für {upstream} müssen Sie jeden Commit selbst mit einer Signed-off-by-Zeile abzeichnen. Ever Works fügt diese Zeile niemals für Sie hinzu.",
+                    "tooLarge": "Diese Änderung ist zu groß, um sie dem Upstream-Projekt vorzuschlagen ({lines} geänderte Zeilen; Limit {limit}). Teilen Sie sie zuerst in kleinere Aufgaben auf.",
+                    "rateLimited": "Sie können pro Tag {count, plural, one {# Pull Request} other {# Pull Requests}} für {upstream} öffnen. Der nächste ist ab {time} möglich.",
+                    "doesNotPort": "Diese Änderung hängt von Anpassungen in Ihrem Fork ab, die es im Original nicht gibt: {upstream}.",
+                    "checksRed": "Eine Prüfung aus der Dokumentation des Projekts ({upstream}) ist fehlgeschlagen: {command}.",
+                    "tooManyExtraFiles": "Die vorbereitete Änderung betrifft mehr Dateien als die ursprüngliche Änderung.",
+                    "connectionScope": "Ihre GitHub-Verbindung benötigt die Berechtigung, Pull Requests zu öffnen. Verbinden Sie GitHub erneut.",
+                    "notForkPusher": "Nur wer mit seinem GitHub-Konto in den Fork pushen darf ({fork}), kann dem Upstream-Projekt Änderungen vorschlagen.",
+                    "notFork": "Nur ein Fork kann dem Upstream-Projekt Änderungen vorschlagen. Dieses App Work verknüpft {upstream}, statt davon einen Fork zu erstellen.",
                     "disabled": "Upstream-Pull-Requests sind für diesen Arbeitsbereich ausgeschaltet. Ein Administrator kann sie aktivieren.",
-                    "sourceNotMerged": "This change has to be merged into your fork before it can be proposed upstream.",
-                    "excludedPath": "This change touches {path}, which {upstream} asks contributors not to change.",
-                    "secretDetected": "Something in this change looks like a secret. Remove it before proposing it upstream.",
-                    "notSingleCommit": "Proposing upstream needs a single commit; this change has {count, plural, one {# commit} other {# commits}}.",
-                    "fingerprintMismatch": "The change is no longer the one that was approved. Review it and approve it again.",
-                    "approvalExpired": "The approval expired before the pull request was opened. Approve it again.",
-                    "timedOut": "Preparation took too long.",
-                    "providerUnsupported": "{upstream}'s host does not support opening pull requests from Ever Works yet.",
-                    "publishingOff": "Publishing is switched off in your autonomy settings, so Ever Works didn't open this pull request. Turn publishing on, then propose it again.",
-                    "pullRequestsDisabled": "{upstream} has switched pull requests off, so nothing can be opened there right now.",
-                    "outsideContributorCap": "{upstream} limits how many pull requests people outside the project can have open at once, and you've reached it. Close or merge one of yours there, then try again.",
-                    "platformCapReached": "Ever Works has opened its daily limit of {count, plural, one {# pull request} other {# pull requests}} on {upstream}. Next one available at {time}.",
-                    "maintainerOptOut": "{upstream} asks not to receive automated contributions, so Ever Works won't open a pull request there.",
-                    "deniedUpstream": "Ever Works has been asked not to open pull requests on {upstream}.",
-                    "reportInvalid": "The preparation run didn't report what it found, so nothing was proposed. Try again."
+                    "sourceNotMerged": "Diese Änderung muss in Ihren Fork zusammengeführt sein, bevor sie dem Upstream-Projekt vorgeschlagen werden kann.",
+                    "excludedPath": "Diese Änderung betrifft {path}. Dieses Projekt bittet Mitwirkende, daran nichts zu ändern: {upstream}.",
+                    "secretDetected": "Etwas in dieser Änderung sieht wie ein Geheimnis aus. Entfernen Sie es, bevor Sie die Änderung dem Upstream-Projekt vorschlagen.",
+                    "notSingleCommit": "Ein Vorschlag an das Upstream-Projekt braucht genau einen Commit; diese Änderung hat {count, plural, one {# Commit} other {# Commits}}.",
+                    "fingerprintMismatch": "Die Änderung ist nicht mehr die, die genehmigt wurde. Prüfen Sie sie und genehmigen Sie sie erneut.",
+                    "approvalExpired": "Die Genehmigung ist abgelaufen, bevor der Pull Request geöffnet wurde. Erteilen Sie die Genehmigung erneut.",
+                    "timedOut": "Die Vorbereitung hat zu lange gedauert.",
+                    "providerUnsupported": "Der Host dieses Projekts unterstützt es noch nicht, Pull Requests aus Ever Works zu öffnen: {upstream}.",
+                    "publishingOff": "Das Veröffentlichen ist in Ihren Autonomie-Einstellungen ausgeschaltet, daher hat Ever Works diesen Pull Request nicht geöffnet. Schalten Sie das Veröffentlichen ein und schlagen Sie die Änderung dann erneut vor.",
+                    "pullRequestsDisabled": "Dieses Projekt hat Pull Requests ausgeschaltet, daher kann dort derzeit nichts geöffnet werden: {upstream}.",
+                    "outsideContributorCap": "Dieses Projekt begrenzt, wie viele Pull Requests Personen außerhalb des Projekts gleichzeitig offen haben können, und Sie haben diese Grenze erreicht: {upstream}. Schließen Sie dort einen Ihrer Pull Requests oder führen Sie ihn zusammen und versuchen Sie es dann erneut.",
+                    "platformCapReached": "Ever Works hat sein Tageslimit von {count, plural, one {# Pull Request} other {# Pull Requests}} für {upstream} ausgeschöpft. Der nächste ist ab {time} möglich.",
+                    "maintainerOptOut": "Dieses Projekt bittet darum, keine automatisierten Beiträge zu erhalten, daher öffnet Ever Works dort keinen Pull Request: {upstream}.",
+                    "deniedUpstream": "Ever Works wurde gebeten, für {upstream} keine Pull Requests zu öffnen.",
+                    "reportInvalid": "Der Vorbereitungslauf hat nicht gemeldet, was er gefunden hat, daher wurde nichts vorgeschlagen. Versuchen Sie es erneut."
                 },
                 "pullRequests": {
-                    "title": "Upstream pull requests",
-                    "description": "Changes from this App Work offered to the upstream project, with their state there.",
-                    "theUpstream": "the upstream project",
-                    "empty": "No upstream pull requests yet.",
-                    "loadFailed": "Upstream pull requests couldn't be loaded. Reload the page to try again.",
-                    "privateCopy": "A private copy isn't connected to {upstream} on GitHub, so it can't propose pull requests there. Use a fork to contribute.",
-                    "draft": "Draft",
-                    "openedDirectly": "Opened directly",
-                    "opensInNewTab": "(opens in a new tab)",
-                    "head": "From {head}",
+                    "title": "Upstream-Pull-Requests",
+                    "description": "Änderungen aus diesem App Work, die dem Upstream-Projekt angeboten wurden, mit ihrem Status dort.",
+                    "theUpstream": "das Upstream-Projekt",
+                    "empty": "Noch keine Upstream-Pull-Requests.",
+                    "loadFailed": "Die Upstream-Pull-Requests konnten nicht geladen werden. Laden Sie die Seite neu, um es erneut zu versuchen.",
+                    "privateCopy": "Eine private Kopie ist auf GitHub nicht mit dem Original ({upstream}) verbunden und kann dort daher keine Pull Requests vorschlagen. Verwenden Sie einen Fork, um beizutragen.",
+                    "draft": "Entwurf",
+                    "openedDirectly": "Direkt geöffnet",
+                    "opensInNewTab": "(wird in einem neuen Tab geöffnet)",
+                    "head": "Von {head}",
                     "states": {
-                        "preparing": "Preparing",
-                        "needs_signature": "Needs your signature",
-                        "awaiting_approval": "Awaiting your approval",
-                        "opening": "Opening",
-                        "open": "Open",
-                        "merged": "Merged",
-                        "closed": "Closed",
-                        "refused": "Refused",
-                        "failed": "Failed",
-                        "expired": "Expired",
-                        "withdrawn": "Withdrawn"
+                        "preparing": "Wird vorbereitet",
+                        "needs_signature": "Benötigt Ihre Signatur",
+                        "awaiting_approval": "Wartet auf Ihre Genehmigung",
+                        "opening": "Wird geöffnet",
+                        "open": "Offen",
+                        "merged": "Zusammengeführt",
+                        "closed": "Geschlossen",
+                        "refused": "Abgelehnt",
+                        "failed": "Fehlgeschlagen",
+                        "expired": "Abgelaufen",
+                        "withdrawn": "Zurückgezogen"
                     }
                 }
             },
@@ -7408,21 +7514,21 @@
                     "enableBuildWorkflow": "Build-Workflow aktivieren"
                 },
                 "editAccessRequired": "Sie benötigen Bearbeitungszugriff auf dieses App-Werk, um das zu tun.",
-                "resultPullRequestMerged": "{count, plural, =1 {Sync pull request merged (1 commit)} other {Sync pull request merged (# commits)}}",
+                "resultPullRequestMerged": "{count, plural, =1 {Synchronisierungs-Pull-Request zusammengeführt (1 Commit)} one {Synchronisierungs-Pull-Request zusammengeführt (# Commit)} other {Synchronisierungs-Pull-Request zusammengeführt (# Commits)}}",
                 "workflowHold": {
-                    "title": "Upstream changed {count, plural, =1 {1 workflow file} other {# workflow files}}. Nothing was synced.",
-                    "incomplete": "Upstream's changes are too large to check every file for workflow changes. Nothing was synced.",
-                    "explain": "Syncing lets these workflows run in this repository with its secrets. Review the changes first.",
-                    "review": "Review the changes",
-                    "syncAnyway": "Sync anyway",
-                    "confirm": "Sync anyway? These workflows can run with this repository's secrets.",
-                    "confirmYes": "Yes, sync anyway",
-                    "cancel": "Cancel",
+                    "title": "Upstream hat {count, plural, =1 {1 Workflow-Datei} one {# Workflow-Datei} other {# Workflow-Dateien}} geändert. Es wurde nichts synchronisiert.",
+                    "incomplete": "Die Änderungen von Upstream sind zu umfangreich, um jede Datei auf Workflow-Änderungen zu prüfen. Es wurde nichts synchronisiert.",
+                    "explain": "Durch das Synchronisieren können diese Workflows in diesem Repository mit dessen Geheimnissen laufen. Prüfen Sie zuerst die Änderungen.",
+                    "review": "Änderungen prüfen",
+                    "syncAnyway": "Trotzdem synchronisieren",
+                    "confirm": "Trotzdem synchronisieren? Diese Workflows können mit den Geheimnissen dieses Repositorys laufen.",
+                    "confirmYes": "Ja, trotzdem synchronisieren",
+                    "cancel": "Abbrechen",
                     "ownerOnly": "Nur der Eigentümer des Works oder ein Eigentümer seiner Organisation kann Workflow-Änderungen von Upstream akzeptieren.",
                     "released": "Diese Workflow-Änderungen von Upstream wurden {ago} akzeptiert.",
                     "confirmationRequired": "Upstream hat Workflow-Dateien geändert. Der Eigentümer des Works oder ein Eigentümer seiner Organisation muss sie prüfen, bevor dieses App Work synchronisiert werden kann.",
-                    "changed": "Upstream moved since you reviewed it. Review the new changes first.",
-                    "noHold": "No upstream workflow change is waiting for review.",
+                    "changed": "Upstream hat sich seit Ihrer Prüfung geändert. Prüfen Sie zuerst die neuen Änderungen.",
+                    "noHold": "Keine Workflow-Änderung von Upstream wartet auf eine Prüfung.",
                     "ownerRequired": "Nur der Eigentümer des Works oder ein Eigentümer seiner Organisation kann Workflow-Änderungen von Upstream akzeptieren."
                 }
             },
@@ -8421,42 +8527,42 @@
                     "copyButton": "Kopieren"
                 },
                 "subdomain": {
-                    "title": "Site URL / Subdomain",
-                    "description": "Your default, managed address on ever.works. Custom domains can be added below.",
-                    "loading": "Loading subdomain…",
-                    "loadFailed": "Failed to load subdomain",
-                    "loadFailedHint": "Current subdomain unavailable — retry to view or change it.",
-                    "notAllocated": "No managed subdomain yet — it will be allocated on the next deploy.",
-                    "currentLabel": "Current address",
-                    "openLink": "Open {url}",
-                    "pendingDnsBadge": "DNS propagating",
+                    "title": "Website-URL / Subdomain",
+                    "description": "Ihre verwaltete Standardadresse auf ever.works. Eigene Domains können Sie unten hinzufügen.",
+                    "loading": "Subdomain wird geladen…",
+                    "loadFailed": "Subdomain konnte nicht geladen werden",
+                    "loadFailedHint": "Die aktuelle Subdomain ist nicht verfügbar. Versuchen Sie es erneut, um sie anzuzeigen oder zu ändern.",
+                    "notAllocated": "Noch keine verwaltete Subdomain: Sie wird bei der nächsten Bereitstellung zugewiesen.",
+                    "currentLabel": "Aktuelle Adresse",
+                    "openLink": "{url} öffnen",
+                    "pendingDnsBadge": "DNS-Verbreitung läuft",
                     "liveBadge": "Live",
-                    "editLabel": "Change subdomain",
+                    "editLabel": "Subdomain ändern",
                     "placeholder": "my-site",
-                    "saveButton": "Save",
-                    "saveSuccess": "Subdomain updated.",
-                    "saveFailed": "Failed to update subdomain",
-                    "invalidFormat": "Use 3-63 lowercase letters, digits, or hyphens (cannot start or end with a hyphen).",
+                    "saveButton": "Speichern",
+                    "saveSuccess": "Subdomain aktualisiert.",
+                    "saveFailed": "Subdomain konnte nicht aktualisiert werden",
+                    "invalidFormat": "Verwenden Sie 3 bis 63 Kleinbuchstaben, Ziffern oder Bindestriche (kein Bindestrich am Anfang oder Ende).",
                     "helperSuffix": ".ever.works",
-                    "readonlyHint": "Managed subdomain is read-only for this Work."
+                    "readonlyHint": "Die verwaltete Subdomain ist für dieses Work schreibgeschützt."
                 },
                 "runtimeEnvVars": {
-                    "title": "Environment variables",
-                    "description": "Per-site settings the deployed directory reads at runtime (e.g. Stripe payment keys). Only the keys listed here can be set.",
-                    "placeholderSet": "Enter a new value to replace the current one",
-                    "placeholderUnset": "Enter a value",
-                    "saveButton": "Save",
-                    "removeButton": "Remove",
-                    "saveAria": "Save {key}",
-                    "removeAria": "Remove {key}",
-                    "saveSuccess": "Environment variable saved — redeploy to apply it to the live site.",
-                    "saveFailed": "Failed to save environment variable",
-                    "removeSuccess": "Environment variable removed — redeploy to apply it to the live site.",
-                    "removeFailed": "Failed to remove environment variable",
-                    "currentSecret": "Set (value hidden)",
-                    "currentValue": "Set: {masked}",
-                    "notSet": "Not set",
-                    "hint": "Applied on the next deploy. Stored encrypted; values are never shown back in full."
+                    "title": "Umgebungsvariablen",
+                    "description": "Einstellungen pro Website, die das bereitgestellte Verzeichnis zur Laufzeit liest (z. B. Stripe-Zahlungsschlüssel). Nur die hier aufgeführten Schlüssel können festgelegt werden.",
+                    "placeholderSet": "Neuen Wert eingeben, um den aktuellen zu ersetzen",
+                    "placeholderUnset": "Wert eingeben",
+                    "saveButton": "Speichern",
+                    "removeButton": "Entfernen",
+                    "saveAria": "{key} speichern",
+                    "removeAria": "{key} entfernen",
+                    "saveSuccess": "Umgebungsvariable gespeichert. Stellen Sie die Website neu bereit, damit die Änderung live wirksam wird.",
+                    "saveFailed": "Umgebungsvariable konnte nicht gespeichert werden",
+                    "removeSuccess": "Umgebungsvariable entfernt. Stellen Sie die Website neu bereit, damit die Änderung live wirksam wird.",
+                    "removeFailed": "Umgebungsvariable konnte nicht entfernt werden",
+                    "currentSecret": "Festgelegt (Wert ausgeblendet)",
+                    "currentValue": "Festgelegt: {masked}",
+                    "notSet": "Nicht festgelegt",
+                    "hint": "Wird bei der nächsten Bereitstellung angewendet. Verschlüsselt gespeichert; Werte werden nie wieder vollständig angezeigt."
                 }
             },
             "kb": {
@@ -8964,66 +9070,66 @@
                 }
             },
             "runsSummary": {
-                "running": "running",
-                "queued": "queued",
-                "awaiting": "awaiting input",
-                "failedLast24h": "failed (24h)"
+                "running": "laufend",
+                "queued": "in Warteschlange",
+                "awaiting": "auf Eingabe wartend",
+                "failedLast24h": "fehlgeschlagen (24 Std.)"
             },
             "pullRequests": {
-                "title": "Pull requests",
-                "subtitle": "{count} open across this Work’s repositories",
-                "loading": "Loading pull requests…",
-                "noOpen": "No open pull requests in this repository.",
-                "repoError": "Could not list pull requests: {message}",
-                "openExternal": "Open pull request #{number} on the git provider",
+                "title": "Pull Requests",
+                "subtitle": "Offen in den Repositorys dieses Works: {count}",
+                "loading": "Pull Requests werden geladen…",
+                "noOpen": "Keine offenen Pull Requests in diesem Repository.",
+                "repoError": "Pull Requests konnten nicht aufgelistet werden: {message}",
+                "openExternal": "Pull Request #{number} beim Git-Anbieter öffnen",
                 "empty": {
-                    "title": "No open pull requests",
-                    "body": "Pull requests opened on this Work’s repositories show up here, together with the agent’s review."
+                    "title": "Keine offenen Pull Requests",
+                    "body": "Pull Requests, die in den Repositorys dieses Works geöffnet werden, erscheinen hier zusammen mit der Prüfung durch den Agenten."
                 },
                 "roles": {
-                    "work": "main repo",
-                    "website": "website repo",
-                    "data": "data repo"
+                    "work": "Haupt-Repository",
+                    "website": "Website-Repository",
+                    "data": "Daten-Repository"
                 },
                 "states": {
-                    "open": "Open",
-                    "merged": "Merged",
-                    "closed": "Closed"
+                    "open": "Offen",
+                    "merged": "Zusammengeführt",
+                    "closed": "Geschlossen"
                 },
                 "pills": {
-                    "reviewed": "Reviewed ({count})",
-                    "notReviewed": "Not reviewed"
+                    "reviewed": "Geprüft ({count})",
+                    "notReviewed": "Nicht geprüft"
                 },
                 "detail": {
-                    "loading": "Loading the diff…",
-                    "refresh": "Refresh",
-                    "requestReview": "Request agent review",
-                    "reviews": "Agent reviews",
-                    "noReviews": "No agent review recorded for this pull request yet.",
-                    "fileNotes": "{count} file notes",
-                    "notPosted": "not posted to the pull request",
+                    "loading": "Diff wird geladen…",
+                    "refresh": "Aktualisieren",
+                    "requestReview": "Prüfung durch Agenten anfordern",
+                    "reviews": "Prüfungen durch Agenten",
+                    "noReviews": "Für diesen Pull Request ist noch keine Prüfung durch einen Agenten erfasst.",
+                    "fileNotes": "Anmerkungen zu Dateien: {count}",
+                    "notPosted": "nicht im Pull Request veröffentlicht",
                     "diff": "Diff",
-                    "noDiff": "No file changes to show.",
-                    "truncated": "Diff truncated",
-                    "fileTruncated": "truncated"
+                    "noDiff": "Keine Dateiänderungen zum Anzeigen.",
+                    "truncated": "Diff gekürzt",
+                    "fileTruncated": "gekürzt"
                 },
                 "errors": {
-                    "list": "Failed to load pull requests",
-                    "diff": "Failed to load the diff",
-                    "review": "Failed to run the agent review"
+                    "list": "Pull Requests konnten nicht geladen werden",
+                    "diff": "Der Diff konnte nicht geladen werden",
+                    "review": "Die Prüfung durch den Agenten konnte nicht ausgeführt werden"
                 }
             },
             "externalEvents": {
-                "title": "External activity",
-                "subtitle": "Events ingested from the connectors for this Work — repos, trackers, docs, chat and meetings.",
-                "loading": "Loading external activity…",
-                "empty": "No external events for this Work yet. Connect a connector and claim its channel, repository or project on this Work.",
-                "emptyFiltered": "No external events from {source} for this Work.",
-                "error": "Failed to load external events",
-                "untitled": "Untitled event",
-                "openSource": "Open the original in the source system",
+                "title": "Externe Aktivität",
+                "subtitle": "Ereignisse, die über die Konnektoren für dieses Work eingehen: Repositorys, Tracker, Dokumente, Chat und Meetings.",
+                "loading": "Externe Aktivität wird geladen…",
+                "empty": "Noch keine externen Ereignisse für dieses Work. Verbinden Sie einen Konnektor und ordnen Sie diesem Work dessen Kanal, Repository oder Projekt zu.",
+                "emptyFiltered": "Keine externen Ereignisse von {source} für dieses Work.",
+                "error": "Externe Ereignisse konnten nicht geladen werden",
+                "untitled": "Ereignis ohne Titel",
+                "openSource": "Original im Quellsystem öffnen",
                 "filters": {
-                    "all": "All sources"
+                    "all": "Alle Quellen"
                 }
             },
             "appSource": {
@@ -9110,6 +9216,30 @@
                 },
                 "editAccessRequired": "Sie benötigen Bearbeitungszugriff auf dieses App-Werk, um es erneut zu versuchen."
             },
+            "appChange": {
+                "button": "Änderung anfordern",
+                "title": "Änderung an dieser App anfordern",
+                "description": "Beschreiben Sie die Änderung in eigenen Worten. Ein Agent nimmt sie in einem Branch vor und öffnet einen Pull Request, den Sie prüfen; in der laufenden App ändert sich nichts, bis dieser Pull Request zusammengeführt ist.",
+                "label": "Was soll sich ändern?",
+                "placeholder": "Zum Beispiel: Auf der Einstellungsseite einen Schalter für den Dunkelmodus hinzufügen.",
+                "counter": "{count} / {max} Zeichen",
+                "cancel": "Abbrechen",
+                "submit": "Die Änderung anfordern",
+                "close": "Schließen",
+                "filed": "Änderung als {slug} angelegt.",
+                "openTask": "Aufgabe öffnen",
+                "awaitingOwner": "Sie wurde für den Eigentümer des App Works angelegt, der entscheidet, wann sie startet.",
+                "cloudPushOff": "Nur eine Ausführung auf einem Ihrer Computer kann diese Änderung veröffentlichen; bei einer Ausführung in der Cloud bleibt sie nur dort.",
+                "errors": {
+                    "agentRequired": "Es ist noch kein Agent eingerichtet, der dieses App Work ändern kann. Erstellen Sie einen (zum Beispiel aus der Vorlage „App Engineer“) oder weisen Sie einen zu und versuchen Sie es dann erneut.",
+                    "switchOff": "Änderungen an Apps wurden vom Betreiber pausiert. Ihre Aufgaben und der Verlauf bleiben erhalten; versuchen Sie es später erneut.",
+                    "appSpecMissing": "Dieses App Work hat noch keine App-Spec. Führen Sie seinen Einrichtungs-Pull-Request zusammen und versuchen Sie es dann erneut.",
+                    "agentNotEligible": "Dieser Agent kann kein App Work ändern.",
+                    "notAppWork": "Dieses Work ist kein App Work.",
+                    "invalid": "Beschreiben Sie die Änderung mit 1 bis 4.000 Zeichen.",
+                    "generic": "Die Änderung konnte nicht angefordert werden. Versuchen Sie es erneut."
+                }
+            },
             "builds": {
                 "title": "Builds",
                 "subtitle": "Gebaut auf GitHub-gehosteten Runnern in {repository} · Image {imageRepository}",
@@ -9169,7 +9299,7 @@
                     "buildValueNameReserved": "{name} ist von Ever Works reserviert und kann nicht an einen Build übergeben werden. Benennen Sie den Umgebungseintrag um.",
                     "buildServicePortRequired": "Der Build-Service {service} benötigt einen Port: Ever Works weiß nicht, auf welchem Port „{image}“ lauscht.",
                     "verificationDependencyUnsupported": "Eine Verifizierung kann {kind} noch nicht starten. Die Prüfung läuft stattdessen im Cluster.",
-                    "workflowPermissionMissing": "Your GitHub connection can't write workflow files, so Ever Works can't add its build workflow. Reconnect GitHub and allow the \"workflow\" permission."
+                    "workflowPermissionMissing": "Ihre GitHub-Verbindung darf keine Workflow-Dateien schreiben, daher kann Ever Works seinen Build-Workflow nicht hinzufügen. Verbinden Sie GitHub erneut und erlauben Sie die Berechtigung „workflow“."
                 },
                 "blockedAction": {
                     "reviewPullRequest": "Pull Request prüfen",
@@ -9335,48 +9465,51 @@
                     "open": "Builds öffnen"
                 },
                 "settings": {
-                    "open": "Build settings",
-                    "title": "Build settings",
-                    "description": "How this App is built. Changes apply to the next Build.",
-                    "loading": "Loading the Build settings…",
-                    "loadFailed": "The Build settings could not be loaded. Close this dialog and try again.",
+                    "open": "Build-Einstellungen",
+                    "title": "Build-Einstellungen",
+                    "description": "Wie diese App gebaut wird. Änderungen gelten ab dem nächsten Build.",
+                    "loading": "Build-Einstellungen werden geladen…",
+                    "loadFailed": "Die Build-Einstellungen konnten nicht geladen werden. Schließen Sie diesen Dialog und versuchen Sie es erneut.",
                     "largerRunner": {
-                        "title": "Larger runner",
-                        "help": "Private repositories only. Use a larger runner when the build needs more memory than the standard one. Leave the label blank to use the standard runner.",
-                        "label": "Runner label",
-                        "memory": "Memory (GiB)",
+                        "title": "Größerer Runner",
+                        "help": "Nur für private Repositorys. Verwenden Sie einen größeren Runner, wenn der Build mehr Arbeitsspeicher benötigt, als der Standard-Runner hat. Lassen Sie das Label leer, um den Standard-Runner zu verwenden.",
+                        "label": "Runner-Label",
+                        "memory": "Arbeitsspeicher (GiB)",
                         "vcpu": "vCPU (optional)"
                     },
-                    "reclaimDisk": "Reclaim runner disk before building",
-                    "reclaimDiskHelp": "Removes preinstalled tools the build does not need, so a large image fits on the runner.",
-                    "attestations": "Publish build provenance attestations",
-                    "attestationsHelp": "Public repositories only. Anyone can check where the image was built.",
-                    "allowBuildValuesOnPullRequests": "Send stored build values to pull requests",
-                    "allowBuildValuesOnPullRequestsHelp": "Off by default. Pull requests from this repository then build without the stored values.",
-                    "allowBuildValuesOnPullRequestsWarning": "Any code in a pull request can read these values while it builds. Turn this on only if a pull request build cannot work without a stored value.",
-                    "verificationPromptedValuesRequireApproval": "Require approval before a verification uses prompted values",
-                    "verificationPromptedValuesRequireApprovalHelp": "A verification gets your prompted values only when the change touches no build file, or after you approve it.",
+                    "reclaimDisk": "Runner-Speicher vor dem Build freigeben",
+                    "reclaimDiskHelp": "Entfernt vorinstallierte Tools, die der Build nicht benötigt, damit ein großes Image auf den Runner passt.",
+                    "attestations": "Attestierungen zur Build-Herkunft veröffentlichen",
+                    "attestationsHelp": "Nur für öffentliche Repositorys. Jeder kann prüfen, wo das Image gebaut wurde.",
+                    "allowBuildValuesOnPullRequests": "Gespeicherte Build-Werte an Pull Requests senden",
+                    "allowBuildValuesOnPullRequestsHelp": "Standardmäßig deaktiviert. Pull Requests aus diesem Repository werden dann ohne die gespeicherten Werte gebaut.",
+                    "allowBuildValuesOnPullRequestsWarning": "Jeder Code in einem Pull Request kann diese Werte während des Builds lesen. Aktivieren Sie dies nur, wenn der Build eines Pull Requests ohne einen gespeicherten Wert nicht funktionieren kann.",
+                    "verificationPromptedValuesRequireApproval": "Genehmigung verlangen, bevor eine Verifizierung eingegebene Werte verwendet",
+                    "verificationPromptedValuesRequireApprovalHelp": "Eine Verifizierung erhält die von Ihnen eingegebenen Werte nur, wenn die Änderung keine Build-Datei berührt oder nachdem Sie sie genehmigt haben.",
                     "errors": {
-                        "labelInvalid": "Use 1 to 64 letters, digits, dots, underscores or hyphens.",
-                        "memoryRequired": "Enter the runner memory. The memory check needs it when a label is set.",
-                        "memoryRange": "Enter a whole number from {min} to {max}.",
-                        "vcpuRange": "Enter a whole number from {min} to {max}, or leave it blank."
+                        "labelInvalid": "Verwenden Sie 1 bis 64 Buchstaben, Ziffern, Punkte, Unterstriche oder Bindestriche.",
+                        "memoryRequired": "Geben Sie den Arbeitsspeicher des Runners ein. Die Speicherprüfung benötigt ihn, wenn ein Label festgelegt ist.",
+                        "memoryRange": "Geben Sie eine ganze Zahl von {min} bis {max} ein.",
+                        "vcpuRange": "Geben Sie eine ganze Zahl von {min} bis {max} ein oder lassen Sie das Feld leer."
                     },
-                    "save": "Save",
-                    "cancel": "Cancel",
-                    "saved": "Build settings saved. They apply to the next Build.",
-                    "saveFailed": "The Build settings could not be saved. Try again.",
-                    "viewerDisabled": "Only members who can edit this App can change its Build settings."
+                    "save": "Speichern",
+                    "cancel": "Abbrechen",
+                    "saved": "Build-Einstellungen gespeichert. Sie gelten ab dem nächsten Build.",
+                    "saveFailed": "Die Build-Einstellungen konnten nicht gespeichert werden. Versuchen Sie es erneut.",
+                    "viewerDisabled": "Nur Mitglieder, die diese App bearbeiten dürfen, können ihre Build-Einstellungen ändern."
                 }
             },
             "appsTierEligibility": {
                 "reasons": {
-                    "emailUnverified": "Verify the email address of your account first.",
-                    "planRequired": "Ever Works Apps needs a paid plan.",
-                    "ownerQuarantined": "An App of this account is quarantined.",
-                    "capReached": "This account already runs as many Apps on Ever Works Apps as it may.",
-                    "eligibilityUnavailable": "Eligibility could not be checked right now; try again in a few minutes.",
-                    "unknown": "Not eligible ({reason})."
+                    "emailUnverified": "Verifizieren Sie zuerst die E-Mail-Adresse Ihres Kontos.",
+                    "planRequired": "Ever Works Apps erfordert einen kostenpflichtigen Plan.",
+                    "ownerQuarantined": "Eine App dieses Kontos befindet sich in Quarantäne.",
+                    "capReached": "Dieses Konto betreibt auf Ever Works Apps bereits so viele Apps, wie es darf.",
+                    "eligibilityUnavailable": "Die Berechtigung konnte gerade nicht geprüft werden; versuchen Sie es in einigen Minuten erneut.",
+                    "unknown": "Nicht berechtigt ({reason})."
+                },
+                "hints": {
+                    "capReachedPaidPlan": "Mit einem kostenpflichtigen Plan sind mehr Apps auf Ever Works Apps möglich. Führen Sie ein Upgrade Ihres Plans durch, um dieses Limit anzuheben."
                 }
             },
             "appDeploy": {

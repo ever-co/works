@@ -5952,23 +5952,129 @@
             "createButton": "कार्य बनाएँ"
         },
         "workDetail": {
+            "pause": {
+                "badge": "रोका गया",
+                "badgeTooltip": "रोका गया: फिर शुरू किए जाने तक इस Work के लिए कुछ भी नया शुरू नहीं होगा",
+                "pause": "रोकें",
+                "resume": "फिर शुरू करें",
+                "dialogTitle": "{name} को रोकें",
+                "dialogDescription": "जो पहले से चल रहा है, वह पूरा होगा। जब तक आप इसे फिर शुरू नहीं करते, इस Work के लिए कुछ भी नया शुरू नहीं होगा (शेड्यूल किए गए अपडेट, सिंक, जाँचें, इसके टास्क के लिए एजेंट के रन)।",
+                "reasonLabel": "नोट (वैकल्पिक)",
+                "reasonPlaceholder": "इसे क्यों रोका गया है",
+                "cancel": "रद्द करें",
+                "confirm": "Work को रोकें",
+                "pausedToast": "{name} को रोक दिया गया है",
+                "resumedToast": "{name} फिर से चल रहा है",
+                "resumedToastReleased": "{name} फिर से चल रहा है, {count, plural, one {रुका हुआ # रन छोड़ा गया} other {रुके हुए # रन छोड़े गए}}",
+                "pauseError": "Work को रोका नहीं जा सका",
+                "resumeError": "Work को फिर शुरू नहीं किया जा सका"
+            },
             "appCost": {
-                "unknown": "Unknown",
-                "tasksTitle": "This month's costliest changes",
-                "tasksHint": "What each change cost, with its runs and receipts, is on its Task's Cost section.",
-                "untitledTask": "Untitled Task",
-                "openTaskCost": "Open the Cost section of {title}"
+                "title": "इस महीने का खर्च",
+                "loading": "खर्च लोड हो रहा है…",
+                "unavailable": "खर्च पढ़ा नहीं जा सका।",
+                "spend": "खर्च हुआ",
+                "cap": "मासिक बजट",
+                "remaining": "शेष",
+                "noBudget": "इस Work के लिए कोई मासिक बजट सेट नहीं है।",
+                "unknown": "अज्ञात",
+                "tasksTitle": "इस महीने के सबसे महँगे बदलाव",
+                "tasksHint": "हर बदलाव की लागत, उसके रन और रसीदों के साथ, उसके टास्क के लागत सेक्शन में है।",
+                "untitledTask": "बिना शीर्षक टास्क",
+                "openTaskCost": "{title} का लागत सेक्शन खोलें",
+                "alert": {
+                    "75": "बजट का 75% इस्तेमाल हुआ",
+                    "90": "बजट का 90% इस्तेमाल हुआ",
+                    "100": "बजट पूरा हो गया",
+                    "none": "बजट के भीतर",
+                    "overage": "बजट से ज़्यादा (अतिरिक्त खर्च की अनुमति है)"
+                }
+            },
+            "appProvisioning": {
+                "title": "प्रोविज़निंग",
+                "headline": {
+                    "notStarted": "अभी तक प्रोविज़न नहीं किया गया। प्रोविज़निंग रिपॉज़िटरी की जाँच करती है और पुल रिक्वेस्ट के ज़रिए उसका App स्पेक (.works/works.yml) लिखती है।",
+                    "blueprintSpec": "ज़रूरी नहीं: इस ऐप का स्पेक इसके Blueprint से आता है।",
+                    "autoProvisionOff": "शुरू नहीं हुई: इस App Work को बनाते समय अपने आप होने वाली प्रोविज़निंग बंद थी।",
+                    "awaitingOwner": "Work के मालिक द्वारा इसे शुरू किए जाने की प्रतीक्षा है।",
+                    "queued": "कतार में: इसके एजेंट के शुरू होने की प्रतीक्षा है।",
+                    "running": "प्रोविज़निंग चल रही है।",
+                    "inReview": "App स्पेक वाली एक पुल रिक्वेस्ट समीक्षा के लिए तैयार है।",
+                    "blocked": "प्रोविज़निंग रुकी हुई है और टास्क पर आपके इनपुट की ज़रूरत है।",
+                    "succeeded": "प्रोविज़न हो गया।",
+                    "cancelled": "पिछली प्रोविज़निंग रद्द कर दी गई।"
+                },
+                "trigger": {
+                    "autoCreate": "App Work बनने पर शुरू हुई।",
+                    "manual": "किसी सदस्य ने शुरू की।",
+                    "smokeFailed": "इसलिए शुरू हुई क्योंकि स्रोत रिपॉज़िटरी से सिंक के बाद स्मोक टेस्ट विफल हुए।",
+                    "targetUpdated": "इसलिए शुरू हुई क्योंकि डिप्लॉय टारगेट बदल गया।",
+                    "buildFailed": "इसलिए शुरू हुई क्योंकि मर्ज किया गया App स्पेक बिल्ड या बूट नहीं हो सका।"
+                },
+                "status": {
+                    "backlog": "बैकलॉग",
+                    "todo": "करने के लिए",
+                    "inProgress": "प्रगति में",
+                    "inReview": "समीक्षा में",
+                    "blocked": "रोका गया",
+                    "done": "पूर्ण",
+                    "cancelled": "रद्द",
+                    "unknown": "अज्ञात"
+                },
+                "banner": {
+                    "upstreamBroke": "स्रोत रिपॉज़िटरी से हुए पिछले सिंक ने इस ऐप के स्मोक टेस्ट तोड़ दिए। दोबारा प्रोविज़निंग का एक टास्क देख रहा है कि स्रोत रिपॉज़िटरी में क्या बदला।"
+                },
+                "awaitingOwnerNote": "इसे शुरू करने पर मालिक का एजेंट मालिक के क्रेडेंशियल्स के साथ चलता है, इसलिए टास्क पर “चलाएँ” केवल मालिक ही दबा सकते हैं।",
+                "openTask": "टास्क {slug} खोलें",
+                "openPullRequest": "पुल रिक्वेस्ट खोलें",
+                "actions": {
+                    "provision": "प्रोविज़न करें",
+                    "reprovision": "दोबारा प्रोविज़न करें",
+                    "restart": "नए सिरे से शुरू करें",
+                    "cancel": "रद्द करें"
+                },
+                "dialog": {
+                    "back": "वापस",
+                    "start": {
+                        "title": "इस App Work को प्रोविज़न करें?",
+                        "description": "एक एजेंट रिपॉज़िटरी की जाँच करता है और ऐसी पुल रिक्वेस्ट खोलता है जो केवल .works/works.yml और .works/overlay/ लिखती है। रिपॉज़िटरी में और कुछ नहीं बदलता, और आपके बिना कुछ भी मर्ज नहीं होता।",
+                        "confirm": "प्रोविज़न करें"
+                    },
+                    "restart": {
+                        "title": "प्रोविज़निंग नए सिरे से शुरू करें?",
+                        "description": "प्रोविज़निंग का एक टास्क पहले से खुला है। नए सिरे से शुरू करने पर प्रोविज़निंग का एक नया टास्क दर्ज होता है; खुला टास्क जैसा है वैसा ही रहता है, इसलिए अगर उसकी अब ज़रूरत नहीं है तो उसे रद्द करें।",
+                        "confirm": "नए सिरे से शुरू करें"
+                    },
+                    "cancel": {
+                        "title": "प्रोविज़निंग रद्द करें?",
+                        "description": "चल रही प्रोविज़निंग रोक दी जाती है और उसका टास्क रद्द कर दिया जाता है। जो कुछ वह पहले ही पुश कर चुकी है, वह उसकी ब्रांच पर रहता है; कोई पुल रिक्वेस्ट मर्ज नहीं होती।",
+                        "confirm": "प्रोविज़निंग रद्द करें"
+                    }
+                },
+                "toasts": {
+                    "start": "प्रोविज़निंग शुरू हुई।",
+                    "restart": "प्रोविज़निंग नए सिरे से शुरू हुई।",
+                    "cancel": "प्रोविज़निंग रद्द की गई।"
+                },
+                "errors": {
+                    "alreadyProvisioning": "प्रोविज़निंग का एक टास्क पहले से खुला है।",
+                    "nothingToCancel": "कोई प्रोविज़निंग नहीं चल रही है।",
+                    "cancelRefused": "प्रोविज़निंग का टास्क रद्द नहीं किया जा सका। कारण देखने के लिए टास्क खोलें।",
+                    "notAppWork": "केवल App Works को प्रोविज़न किया जा सकता है।",
+                    "notFound": "यह Work नहीं मिला।",
+                    "failed": "यह काम नहीं हुआ। थोड़ी देर में फिर से कोशिश करें।"
+                }
             },
             "missions": {
-                "title": "Missions",
-                "subtitle": "Your Missions that relate to this Work. Missions never own Works — these are references.",
+                "title": "मिशन",
+                "subtitle": "आपके वे मिशन जो इस Work से जुड़े हैं। मिशन कभी भी Works के मालिक नहीं होते: ये केवल संदर्भ हैं।",
                 "relations": {
-                    "created": "Created",
-                    "improves": "Improves",
-                    "operates": "Operates",
-                    "markets": "Markets",
-                    "researches": "Researches",
-                    "retires": "Retires"
+                    "created": "निर्माण",
+                    "improves": "सुधार",
+                    "operates": "संचालन",
+                    "markets": "मार्केटिंग",
+                    "researches": "शोध",
+                    "retires": "सेवा से हटाना"
                 }
             },
             "agentsDropdown": {
@@ -6536,60 +6642,60 @@
                 "dataRepository": "डेटा रिपॉजिटरी"
             },
             "activity": {
-                "title": "Activity Feed",
+                "title": "गतिविधि फ़ीड",
                 "subtitle": "इस कार्य में जो कुछ भी हो रहा है",
                 "noActivity": "अभी तक कोई गतिविधि नहीं",
                 "created": "कार्य बनाया गया",
                 "workCreated": "कार्य सफलतापूर्वक बनाया गया",
                 "justNow": "अभी",
                 "empty": {
-                    "title": "No activity yet",
-                    "body": "Run a generation, add an item, or wait for visitors to see events here."
+                    "title": "अभी तक कोई गतिविधि नहीं",
+                    "body": "यहाँ इवेंट देखने के लिए जनरेशन चलाएँ, कोई आइटम जोड़ें या विज़िटर आने का इंतज़ार करें।"
                 },
                 "actions": {
-                    "refresh": "Refresh",
+                    "refresh": "रीफ़्रेश करें",
                     "viewAll": "View all",
                     "loadMore": "Load More",
                     "loadingMore": "Loading…"
                 },
                 "filters": {
-                    "label": "Filter by category",
-                    "all": "All",
-                    "generation": "Generation",
-                    "items": "Items",
-                    "deployment": "Deployment",
-                    "settings": "Settings",
-                    "comparisons": "Comparisons",
-                    "communityPr": "Community PR",
-                    "users": "Users",
-                    "submissions": "Submissions",
-                    "reports": "Reports",
-                    "sync": "Sync"
+                    "label": "श्रेणी के अनुसार फ़िल्टर करें",
+                    "all": "सभी",
+                    "generation": "जनरेशन",
+                    "items": "आइटम",
+                    "deployment": "तैनाती",
+                    "settings": "सेटिंग्स",
+                    "comparisons": "तुलनाएँ",
+                    "communityPr": "समुदाय पीआर",
+                    "users": "उपयोगकर्ता",
+                    "submissions": "सबमिशन",
+                    "reports": "रिपोर्ट",
+                    "sync": "सिंक"
                 },
                 "degraded": {
                     "title": {
-                        "not_provisioned": "Deployed-site events not yet available",
-                        "disabled": "Deployed-site sync is turned off in Settings",
-                        "timeout": "Deployed-site events temporarily unavailable",
-                        "unauthorized": "Deployed-site rejected the request",
-                        "upstream_5xx": "Deployed-site is currently unreachable",
-                        "network": "Network error reaching the deployed site",
-                        "parse_error": "Unexpected response from the deployed site"
+                        "not_provisioned": "तैनात साइट के इवेंट अभी उपलब्ध नहीं हैं",
+                        "disabled": "तैनात साइट का सिंक सेटिंग्स में बंद है",
+                        "timeout": "तैनात साइट के इवेंट अस्थायी रूप से उपलब्ध नहीं हैं",
+                        "unauthorized": "तैनात साइट ने अनुरोध अस्वीकार कर दिया",
+                        "upstream_5xx": "तैनात साइट तक फ़िलहाल पहुँचा नहीं जा सकता",
+                        "network": "तैनात साइट तक पहुँचने में नेटवर्क त्रुटि",
+                        "parse_error": "तैनात साइट से अप्रत्याशित जवाब"
                     },
-                    "lastSuccess": "Last successful sync: {time}",
-                    "lastSuccessNever": "Never synced. Will retry on next deploy.",
+                    "lastSuccess": "पिछला सफल सिंक: {time}",
+                    "lastSuccessNever": "कभी सिंक नहीं हुआ। अगली तैनाती पर फिर कोशिश की जाएगी।",
                     "action": {
-                        "not_provisioned": "Redeploy the directory site with the latest activity feed endpoint.",
-                        "disabled": "Turn on activity sync in Settings to collect website events.",
-                        "timeout": "Retry refresh or check the deployed site if this keeps happening.",
-                        "unauthorized": "Rotate the activity sync secret, then redeploy the directory site.",
-                        "upstream_5xx": "Check the deployed site logs and retry after it recovers.",
-                        "network": "Check the deployed site URL and network reachability.",
-                        "parse_error": "Redeploy the directory site so it returns the expected activity payload."
+                        "not_provisioned": "डायरेक्टरी साइट को नवीनतम गतिविधि फ़ीड एंडपॉइंट के साथ फिर से तैनात करें।",
+                        "disabled": "वेबसाइट के इवेंट इकट्ठा करने के लिए सेटिंग्स में गतिविधि सिंक चालू करें।",
+                        "timeout": "फिर से रीफ़्रेश करके देखें, या ऐसा होता रहे तो तैनात साइट जाँचें।",
+                        "unauthorized": "गतिविधि सिंक सीक्रेट बदलें, फिर डायरेक्टरी साइट को फिर से तैनात करें।",
+                        "upstream_5xx": "तैनात साइट के लॉग जाँचें और साइट के ठीक होने पर फिर कोशिश करें।",
+                        "network": "तैनात साइट का URL और नेटवर्क पहुँच जाँचें।",
+                        "parse_error": "डायरेक्टरी साइट को फिर से तैनात करें ताकि वह अपेक्षित गतिविधि डेटा लौटाए।"
                     }
                 },
                 "entry": {
-                    "itemsSummary": "{added, plural, =0 {} other {# added}} {updated, plural, =0 {} other {# updated}}"
+                    "itemsSummary": "{added, plural, =0 {} one {# आइटम जोड़ा गया} other {# आइटम जोड़े गए}} {updated, plural, =0 {} one {# आइटम अपडेट किया गया} other {# आइटम अपडेट किए गए}}"
                 }
             },
             "items": {
@@ -6601,7 +6707,7 @@
                 "searchPlaceholder": "आइटम खोजें...",
                 "allCategories": "सभी श्रेणियाँ",
                 "showing": "{total} में से {current} आइटम दिखा रहे हैं",
-                "loadingFromRepo": "Please wait, we are loading your items from the data repository of this Work…",
+                "loadingFromRepo": "कृपया प्रतीक्षा करें, इस Work की डेटा रिपॉज़िटरी से आपके आइटम लोड किए जा रहे हैं…",
                 "noMatch": "आपके खोज मानदंड से मेल खाने वाले कोई आइटम नहीं",
                 "source": "स्रोत",
                 "viewOnWebsite": "वेबसाइट पर देखें",
@@ -6660,9 +6766,9 @@
                     "screenshotError": "स्क्रीनशॉट कैप्चर करते समय त्रुटि हुई",
                     "featured": "विशेष आइटम",
                     "featuredHelp": "कार्य में इस आइटम को विशेष के रूप में चिह्नित करें",
-                    "markdown": "Content (Markdown, optional)",
-                    "markdownPlaceholder": "# Heading\n\nLong-form description. Supports GitHub-Flavoured Markdown.",
-                    "markdownHelp": "Long-form body for the item detail page. When empty, a stub built from name + description + source URL is used. Supports GitHub-Flavoured Markdown.",
+                    "markdown": "सामग्री (Markdown, वैकल्पिक)",
+                    "markdownPlaceholder": "# शीर्षक\n\nविस्तृत विवरण। GitHub-Flavoured Markdown समर्थित है।",
+                    "markdownHelp": "आइटम के विवरण पेज का विस्तृत टेक्स्ट। खाली होने पर नाम + विवरण + स्रोत URL से बना एक संक्षिप्त टेक्स्ट इस्तेमाल होता है। GitHub-Flavoured Markdown समर्थित है।",
                     "updateWithPR": "पुल रिक्वेस्ट बनाएँ",
                     "updateWithPRHelp": "प्रत्यक्ष कमिट के बजाय पुल रिक्वेस्ट के रूप में परिवर्तन सबमिट करें",
                     "cancel": "रद्द करें",
@@ -6681,11 +6787,11 @@
                 },
                 "editDisplay": "डिस्प्ले संपादित करें",
                 "editDisplayDescription": "विशेष स्थिति टॉगल करें और डिस्प्ले क्रम सेट करें।",
-                "editContent": "Edit content",
-                "editContentDescription": "Edit the long-form markdown body for this item. Written to '<'slug'>'.md in the data repository.",
-                "editContentSuccess": "Item content updated.",
-                "editContentFailed": "Failed to update item content.",
-                "editContentError": "An error occurred while updating item content.",
+                "editContent": "सामग्री संपादित करें",
+                "editContentDescription": "इस आइटम का विस्तृत Markdown टेक्स्ट संपादित करें। यह डेटा रिपॉज़िटरी में '<'slug'>'.md में लिखा जाता है।",
+                "editContentSuccess": "आइटम की सामग्री अपडेट की गई।",
+                "editContentFailed": "आइटम की सामग्री अपडेट करने में विफल।",
+                "editContentError": "आइटम की सामग्री अपडेट करते समय त्रुटि हुई।",
                 "orderLabel": "डिस्प्ले क्रम (वैकल्पिक)",
                 "orderHelp": "विशेष/गैर-विशेष समूहों में कम नंबर पहले दिखते हैं।",
                 "orderInvalid": "डिस्प्ले क्रम 0 या उससे बड़ी पूर्ण संख्या होना चाहिए।",
@@ -7067,60 +7173,60 @@
             "upstream": {
                 "tabName": "स्रोत रिपॉज़िटरी",
                 "refusals": {
-                    "archived": "{upstream} is archived and no longer accepts pull requests.",
-                    "collaboratorsOnly": "{upstream} only accepts pull requests from collaborators right now.",
-                    "blocked": "GitHub refused: your account can't open pull requests on {upstream}.",
-                    "networkMismatch": "This fork is no longer connected to {upstream} on GitHub.",
-                    "aiNotAccepted": "{upstream} asks contributors not to submit AI-generated changes.",
-                    "dcoRequired": "{upstream} requires you to sign off each commit yourself. Ever Works never adds a sign-off for you.",
-                    "tooLarge": "This change is too large to propose upstream ({lines} changed lines; limit {limit}). Split it into smaller Tasks first.",
-                    "rateLimited": "You can open {count, plural, one {# pull request} other {# pull requests}} on {upstream} per day. Next one available at {time}.",
-                    "doesNotPort": "This change depends on customisations in your fork that {upstream} doesn't have.",
-                    "checksRed": "A check {upstream} documents failed: {command}.",
-                    "tooManyExtraFiles": "The prepared change touches more files than the original change.",
-                    "connectionScope": "Your GitHub connection needs permission to open pull requests. Reconnect GitHub.",
-                    "notForkPusher": "Only someone whose GitHub account can push to {fork} can propose upstream.",
-                    "notFork": "Only a fork can propose changes upstream. This App Work links to {upstream} instead of forking it.",
+                    "archived": "{upstream} संग्रहीत है और वहाँ अब पुल रिक्वेस्ट स्वीकार नहीं की जातीं।",
+                    "collaboratorsOnly": "{upstream} पर फ़िलहाल केवल सहयोगियों की पुल रिक्वेस्ट स्वीकार की जाती हैं।",
+                    "blocked": "GitHub ने मना कर दिया: आपका खाता {upstream} पर पुल रिक्वेस्ट नहीं खोल सकता।",
+                    "networkMismatch": "यह फ़ोर्क अब GitHub पर {upstream} से जुड़ा नहीं है।",
+                    "aiNotAccepted": "{upstream} की ओर से योगदानकर्ताओं से कहा गया है कि वे AI से बनाए गए बदलाव सबमिट न करें।",
+                    "dcoRequired": "{upstream} पर ज़रूरी है कि हर कमिट पर आप खुद साइन-ऑफ़ करें। Ever Works आपकी ओर से कभी साइन-ऑफ़ नहीं जोड़ता।",
+                    "tooLarge": "यह बदलाव स्रोत रिपॉज़िटरी को प्रस्तावित करने के लिए बहुत बड़ा है (बदली गई पंक्तियाँ: {lines}; सीमा: {limit})। पहले इसे छोटे टास्क में बाँटें।",
+                    "rateLimited": "आप {upstream} पर प्रतिदिन {count, plural, one {# पुल रिक्वेस्ट} other {# पुल रिक्वेस्ट}} खोल सकते हैं। अगली {time} पर उपलब्ध होगी।",
+                    "doesNotPort": "यह बदलाव आपके फ़ोर्क के ऐसे कस्टमाइज़ेशन पर निर्भर है जो {upstream} में नहीं हैं।",
+                    "checksRed": "{upstream} में बताई गई एक जाँच विफल हुई: {command}।",
+                    "tooManyExtraFiles": "तैयार किया गया बदलाव मूल बदलाव से ज़्यादा फ़ाइलों को छूता है।",
+                    "connectionScope": "आपके GitHub कनेक्शन को पुल रिक्वेस्ट खोलने की अनुमति चाहिए। GitHub को फिर से कनेक्ट करें।",
+                    "notForkPusher": "स्रोत रिपॉज़िटरी को प्रस्ताव केवल वही दे सकता है जिसका GitHub खाता {fork} पर पुश कर सकता है।",
+                    "notFork": "केवल कोई फ़ोर्क ही स्रोत रिपॉज़िटरी को बदलाव प्रस्तावित कर सकता है। यह App Work {upstream} से केवल लिंक है, उसका फ़ोर्क नहीं है।",
                     "disabled": "इस वर्कस्पेस के लिए स्रोत रिपॉज़िटरी को पुल रिक्वेस्ट बंद हैं। कोई एडमिन उन्हें चालू कर सकता है।",
-                    "sourceNotMerged": "This change has to be merged into your fork before it can be proposed upstream.",
-                    "excludedPath": "This change touches {path}, which {upstream} asks contributors not to change.",
-                    "secretDetected": "Something in this change looks like a secret. Remove it before proposing it upstream.",
-                    "notSingleCommit": "Proposing upstream needs a single commit; this change has {count, plural, one {# commit} other {# commits}}.",
-                    "fingerprintMismatch": "The change is no longer the one that was approved. Review it and approve it again.",
-                    "approvalExpired": "The approval expired before the pull request was opened. Approve it again.",
-                    "timedOut": "Preparation took too long.",
-                    "providerUnsupported": "{upstream}'s host does not support opening pull requests from Ever Works yet.",
-                    "publishingOff": "Publishing is switched off in your autonomy settings, so Ever Works didn't open this pull request. Turn publishing on, then propose it again.",
-                    "pullRequestsDisabled": "{upstream} has switched pull requests off, so nothing can be opened there right now.",
-                    "outsideContributorCap": "{upstream} limits how many pull requests people outside the project can have open at once, and you've reached it. Close or merge one of yours there, then try again.",
-                    "platformCapReached": "Ever Works has opened its daily limit of {count, plural, one {# pull request} other {# pull requests}} on {upstream}. Next one available at {time}.",
-                    "maintainerOptOut": "{upstream} asks not to receive automated contributions, so Ever Works won't open a pull request there.",
-                    "deniedUpstream": "Ever Works has been asked not to open pull requests on {upstream}.",
-                    "reportInvalid": "The preparation run didn't report what it found, so nothing was proposed. Try again."
+                    "sourceNotMerged": "स्रोत रिपॉज़िटरी को प्रस्तावित करने से पहले इस बदलाव को आपके फ़ोर्क में मर्ज करना होगा।",
+                    "excludedPath": "यह बदलाव {path} को छूता है। {upstream} की ओर से योगदानकर्ताओं से इसे न बदलने को कहा गया है।",
+                    "secretDetected": "इस बदलाव में कुछ ऐसा है जो सीक्रेट जैसा दिखता है। स्रोत रिपॉज़िटरी को प्रस्तावित करने से पहले उसे हटाएँ।",
+                    "notSingleCommit": "स्रोत रिपॉज़िटरी को प्रस्तावित करने के लिए एक ही कमिट होना चाहिए; इस बदलाव में {count, plural, one {# कमिट है} other {# कमिट हैं}}।",
+                    "fingerprintMismatch": "यह बदलाव अब वह नहीं है जिसे स्वीकृत किया गया था। इसकी समीक्षा करें और इसे फिर से स्वीकृत करें।",
+                    "approvalExpired": "पुल रिक्वेस्ट खुलने से पहले ही स्वीकृति की अवधि समाप्त हो गई। इसे फिर से स्वीकृत करें।",
+                    "timedOut": "तैयारी में बहुत ज़्यादा समय लगा।",
+                    "providerUnsupported": "{upstream} का होस्ट अभी Ever Works से पुल रिक्वेस्ट खोलने की सुविधा नहीं देता।",
+                    "publishingOff": "आपकी स्वायत्तता सेटिंग्स में प्रकाशन बंद है, इसलिए Ever Works ने यह पुल रिक्वेस्ट नहीं खोली। प्रकाशन चालू करें, फिर इसे दोबारा प्रस्तावित करें।",
+                    "pullRequestsDisabled": "{upstream} पर पुल रिक्वेस्ट बंद कर दी गई हैं, इसलिए फ़िलहाल वहाँ कुछ भी नहीं खोला जा सकता।",
+                    "outsideContributorCap": "{upstream} पर यह सीमा तय है कि प्रोजेक्ट के बाहर के लोग एक साथ कितनी पुल रिक्वेस्ट खुली रख सकते हैं, और आप उस सीमा तक पहुँच चुके हैं। वहाँ अपनी कोई पुल रिक्वेस्ट बंद या मर्ज करें, फिर दोबारा कोशिश करें।",
+                    "platformCapReached": "Ever Works {upstream} पर {count, plural, one {# पुल रिक्वेस्ट} other {# पुल रिक्वेस्ट}} की अपनी दैनिक सीमा तक पहुँच चुका है। अगली {time} पर उपलब्ध होगी।",
+                    "maintainerOptOut": "{upstream} की ओर से स्वचालित योगदान न भेजने को कहा गया है, इसलिए Ever Works वहाँ पुल रिक्वेस्ट नहीं खोलेगा।",
+                    "deniedUpstream": "Ever Works से {upstream} पर पुल रिक्वेस्ट न खोलने को कहा गया है।",
+                    "reportInvalid": "तैयारी वाले रन ने यह नहीं बताया कि उसे क्या मिला, इसलिए कुछ भी प्रस्तावित नहीं किया गया। फिर से कोशिश करें।"
                 },
                 "pullRequests": {
-                    "title": "Upstream pull requests",
-                    "description": "Changes from this App Work offered to the upstream project, with their state there.",
-                    "theUpstream": "the upstream project",
-                    "empty": "No upstream pull requests yet.",
-                    "loadFailed": "Upstream pull requests couldn't be loaded. Reload the page to try again.",
-                    "privateCopy": "A private copy isn't connected to {upstream} on GitHub, so it can't propose pull requests there. Use a fork to contribute.",
-                    "draft": "Draft",
-                    "openedDirectly": "Opened directly",
-                    "opensInNewTab": "(opens in a new tab)",
-                    "head": "From {head}",
+                    "title": "स्रोत रिपॉज़िटरी को पुल रिक्वेस्ट",
+                    "description": "इस App Work के वे बदलाव जो स्रोत रिपॉज़िटरी को प्रस्तावित किए गए, और वहाँ उनकी स्थिति।",
+                    "theUpstream": "स्रोत रिपॉज़िटरी",
+                    "empty": "स्रोत रिपॉज़िटरी को अभी तक कोई पुल रिक्वेस्ट नहीं।",
+                    "loadFailed": "स्रोत रिपॉज़िटरी की पुल रिक्वेस्ट लोड नहीं हो सकीं। फिर से कोशिश करने के लिए पेज रीलोड करें।",
+                    "privateCopy": "निजी प्रति GitHub पर {upstream} से जुड़ी नहीं होती, इसलिए वह वहाँ पुल रिक्वेस्ट प्रस्तावित नहीं कर सकती। योगदान देने के लिए फ़ोर्क का उपयोग करें।",
+                    "draft": "ड्राफ्ट",
+                    "openedDirectly": "सीधे खोली गई",
+                    "opensInNewTab": "(नए टैब में खुलता है)",
+                    "head": "{head} से",
                     "states": {
-                        "preparing": "Preparing",
-                        "needs_signature": "Needs your signature",
-                        "awaiting_approval": "Awaiting your approval",
-                        "opening": "Opening",
-                        "open": "Open",
-                        "merged": "Merged",
-                        "closed": "Closed",
-                        "refused": "Refused",
-                        "failed": "Failed",
-                        "expired": "Expired",
-                        "withdrawn": "Withdrawn"
+                        "preparing": "तैयार हो रही है",
+                        "needs_signature": "आपके हस्ताक्षर चाहिए",
+                        "awaiting_approval": "आपकी स्वीकृति की प्रतीक्षा में",
+                        "opening": "खुल रही है",
+                        "open": "खुली",
+                        "merged": "मर्ज की गई",
+                        "closed": "बंद",
+                        "refused": "अस्वीकृत",
+                        "failed": "विफल",
+                        "expired": "अवधि समाप्त",
+                        "withdrawn": "वापस ली गई"
                     }
                 }
             },
@@ -7182,21 +7288,21 @@
                     "enableBuildWorkflow": "बिल्ड वर्कफ़्लो चालू करें"
                 },
                 "editAccessRequired": "ऐसा करने के लिए आपको इस App कार्य पर संपादन पहुँच चाहिए।",
-                "resultPullRequestMerged": "{count, plural, =1 {Sync pull request merged (1 commit)} other {Sync pull request merged (# commits)}}",
+                "resultPullRequestMerged": "{count, plural, =1 {सिंक पुल रिक्वेस्ट मर्ज की गई (1 कमिट)} other {सिंक पुल रिक्वेस्ट मर्ज की गई (# कमिट)}}",
                 "workflowHold": {
-                    "title": "Upstream changed {count, plural, =1 {1 workflow file} other {# workflow files}}. Nothing was synced.",
-                    "incomplete": "Upstream's changes are too large to check every file for workflow changes. Nothing was synced.",
-                    "explain": "Syncing lets these workflows run in this repository with its secrets. Review the changes first.",
-                    "review": "Review the changes",
-                    "syncAnyway": "Sync anyway",
-                    "confirm": "Sync anyway? These workflows can run with this repository's secrets.",
-                    "confirmYes": "Yes, sync anyway",
-                    "cancel": "Cancel",
+                    "title": "{count, plural, =1 {स्रोत रिपॉज़िटरी ने 1 वर्कफ़्लो फ़ाइल बदली।} other {स्रोत रिपॉज़िटरी ने # वर्कफ़्लो फ़ाइलें बदलीं।}} कुछ भी सिंक नहीं किया गया।",
+                    "incomplete": "स्रोत रिपॉज़िटरी के बदलाव इतने बड़े हैं कि वर्कफ़्लो बदलावों के लिए हर फ़ाइल की जाँच नहीं की जा सकती। कुछ भी सिंक नहीं किया गया।",
+                    "explain": "सिंक करने से ये वर्कफ़्लो इस रिपॉज़िटरी में इसके सीक्रेट के साथ चल सकेंगे। पहले बदलावों की समीक्षा करें।",
+                    "review": "बदलावों की समीक्षा करें",
+                    "syncAnyway": "फिर भी सिंक करें",
+                    "confirm": "फिर भी सिंक करें? ये वर्कफ़्लो इस रिपॉज़िटरी के सीक्रेट के साथ चल सकते हैं।",
+                    "confirmYes": "हाँ, फिर भी सिंक करें",
+                    "cancel": "रद्द करें",
                     "ownerOnly": "केवल Work का मालिक या उसके संगठन का कोई मालिक ही स्रोत रिपॉज़िटरी के वर्कफ़्लो बदलाव स्वीकार कर सकता है।",
                     "released": "स्रोत रिपॉज़िटरी के ये वर्कफ़्लो बदलाव स्वीकार किए गए: {ago}।",
                     "confirmationRequired": "स्रोत रिपॉज़िटरी ने वर्कफ़्लो फ़ाइलें बदलीं। इस App Work के सिंक हो सकने से पहले Work के मालिक या उसके संगठन के किसी मालिक को उनकी समीक्षा करनी होगी।",
-                    "changed": "Upstream moved since you reviewed it. Review the new changes first.",
-                    "noHold": "No upstream workflow change is waiting for review.",
+                    "changed": "आपकी समीक्षा के बाद स्रोत रिपॉज़िटरी बदल गई है। पहले नए बदलावों की समीक्षा करें।",
+                    "noHold": "स्रोत रिपॉज़िटरी का कोई वर्कफ़्लो बदलाव समीक्षा की प्रतीक्षा में नहीं है।",
                     "ownerRequired": "केवल Work का मालिक या उसके संगठन का कोई मालिक ही स्रोत रिपॉज़िटरी के वर्कफ़्लो बदलाव स्वीकार कर सकता है।"
                 }
             },
@@ -8045,8 +8151,8 @@
             },
             "deploy": {
                 "progress": {
-                    "loadingStatus": "Loading deploy status...",
-                    "openWebsite": "Open website"
+                    "loadingStatus": "तैनाती की स्थिति लोड हो रही है...",
+                    "openWebsite": "वेबसाइट खोलें"
                 },
                 "noProviderAlert": {
                     "title": "कोई तैनाती प्रदाता नहीं",
@@ -8195,42 +8301,42 @@
                     "copyButton": "कॉपी करें"
                 },
                 "subdomain": {
-                    "title": "Site URL / Subdomain",
-                    "description": "Your default, managed address on ever.works. Custom domains can be added below.",
-                    "loading": "Loading subdomain…",
-                    "loadFailed": "Failed to load subdomain",
-                    "loadFailedHint": "Current subdomain unavailable — retry to view or change it.",
-                    "notAllocated": "No managed subdomain yet — it will be allocated on the next deploy.",
-                    "currentLabel": "Current address",
-                    "openLink": "Open {url}",
-                    "pendingDnsBadge": "DNS propagating",
-                    "liveBadge": "Live",
-                    "editLabel": "Change subdomain",
+                    "title": "साइट URL / सबडोमेन",
+                    "description": "ever.works पर आपका डिफ़ॉल्ट, प्रबंधित पता। कस्टम डोमेन नीचे जोड़े जा सकते हैं।",
+                    "loading": "सबडोमेन लोड हो रहा है…",
+                    "loadFailed": "सबडोमेन लोड करने में विफल",
+                    "loadFailedHint": "मौजूदा सबडोमेन उपलब्ध नहीं है: इसे देखने या बदलने के लिए फिर से कोशिश करें।",
+                    "notAllocated": "अभी तक कोई प्रबंधित सबडोमेन नहीं है: यह अगली तैनाती पर आवंटित किया जाएगा।",
+                    "currentLabel": "मौजूदा पता",
+                    "openLink": "{url} खोलें",
+                    "pendingDnsBadge": "DNS प्रसारित हो रहा है",
+                    "liveBadge": "लाइव",
+                    "editLabel": "सबडोमेन बदलें",
                     "placeholder": "my-site",
-                    "saveButton": "Save",
-                    "saveSuccess": "Subdomain updated.",
-                    "saveFailed": "Failed to update subdomain",
-                    "invalidFormat": "Use 3-63 lowercase letters, digits, or hyphens (cannot start or end with a hyphen).",
+                    "saveButton": "सहेजें",
+                    "saveSuccess": "सबडोमेन अपडेट किया गया।",
+                    "saveFailed": "सबडोमेन अपडेट करने में विफल",
+                    "invalidFormat": "3-63 छोटे अक्षर, अंक या हाइफ़न इस्तेमाल करें (शुरुआत या अंत हाइफ़न से नहीं हो सकता)।",
                     "helperSuffix": ".ever.works",
-                    "readonlyHint": "Managed subdomain is read-only for this Work."
+                    "readonlyHint": "इस Work के लिए प्रबंधित सबडोमेन केवल पढ़ने के लिए है।"
                 },
                 "runtimeEnvVars": {
-                    "title": "Environment variables",
-                    "description": "Per-site settings the deployed directory reads at runtime (e.g. Stripe payment keys). Only the keys listed here can be set.",
-                    "placeholderSet": "Enter a new value to replace the current one",
-                    "placeholderUnset": "Enter a value",
-                    "saveButton": "Save",
-                    "removeButton": "Remove",
-                    "saveAria": "Save {key}",
-                    "removeAria": "Remove {key}",
-                    "saveSuccess": "Environment variable saved — redeploy to apply it to the live site.",
-                    "saveFailed": "Failed to save environment variable",
-                    "removeSuccess": "Environment variable removed — redeploy to apply it to the live site.",
-                    "removeFailed": "Failed to remove environment variable",
-                    "currentSecret": "Set (value hidden)",
-                    "currentValue": "Set: {masked}",
-                    "notSet": "Not set",
-                    "hint": "Applied on the next deploy. Stored encrypted; values are never shown back in full."
+                    "title": "एनवायरनमेंट वेरिएबल",
+                    "description": "हर साइट की अपनी सेटिंग्स, जिन्हें तैनात डायरेक्टरी रनटाइम पर पढ़ती है (जैसे Stripe भुगतान कुंजियाँ)। केवल यहाँ दी गई कुंजियाँ ही सेट की जा सकती हैं।",
+                    "placeholderSet": "मौजूदा मान को बदलने के लिए नया मान दर्ज करें",
+                    "placeholderUnset": "कोई मान दर्ज करें",
+                    "saveButton": "सहेजें",
+                    "removeButton": "हटाएँ",
+                    "saveAria": "{key} सहेजें",
+                    "removeAria": "{key} हटाएँ",
+                    "saveSuccess": "एनवायरनमेंट वेरिएबल सहेजा गया: इसे लाइव साइट पर लागू करने के लिए फिर से तैनात करें।",
+                    "saveFailed": "एनवायरनमेंट वेरिएबल सहेजने में विफल",
+                    "removeSuccess": "एनवायरनमेंट वेरिएबल हटाया गया: इसे लाइव साइट पर लागू करने के लिए फिर से तैनात करें।",
+                    "removeFailed": "एनवायरनमेंट वेरिएबल हटाने में विफल",
+                    "currentSecret": "सेट है (मान छिपा हुआ है)",
+                    "currentValue": "सेट है: {masked}",
+                    "notSet": "सेट नहीं है",
+                    "hint": "अगली तैनाती पर लागू होता है। एन्क्रिप्ट करके सहेजा जाता है; मान कभी भी दोबारा पूरे नहीं दिखाए जाते।"
                 }
             },
             "kb": {
@@ -8738,66 +8844,66 @@
                 }
             },
             "runsSummary": {
-                "running": "running",
-                "queued": "queued",
-                "awaiting": "awaiting input",
-                "failedLast24h": "failed (24h)"
+                "running": "चालू",
+                "queued": "कतार में",
+                "awaiting": "इनपुट की प्रतीक्षा में",
+                "failedLast24h": "विफल (24 घंटे)"
             },
             "pullRequests": {
-                "title": "Pull requests",
-                "subtitle": "{count} open across this Work’s repositories",
-                "loading": "Loading pull requests…",
-                "noOpen": "No open pull requests in this repository.",
-                "repoError": "Could not list pull requests: {message}",
-                "openExternal": "Open pull request #{number} on the git provider",
+                "title": "पुल रिक्वेस्ट",
+                "subtitle": "इस Work की रिपॉज़िटरी में खुली: {count}",
+                "loading": "पुल रिक्वेस्ट लोड हो रही हैं…",
+                "noOpen": "इस रिपॉज़िटरी में कोई खुली पुल रिक्वेस्ट नहीं है।",
+                "repoError": "पुल रिक्वेस्ट की सूची नहीं मिल सकी: {message}",
+                "openExternal": "Git प्रदाता पर पुल रिक्वेस्ट #{number} खोलें",
                 "empty": {
-                    "title": "No open pull requests",
-                    "body": "Pull requests opened on this Work’s repositories show up here, together with the agent’s review."
+                    "title": "कोई खुली पुल रिक्वेस्ट नहीं",
+                    "body": "इस Work की रिपॉज़िटरी पर खोली गई पुल रिक्वेस्ट, एजेंट की समीक्षा के साथ, यहाँ दिखती हैं।"
                 },
                 "roles": {
-                    "work": "main repo",
-                    "website": "website repo",
-                    "data": "data repo"
+                    "work": "मुख्य रिपॉज़िटरी",
+                    "website": "वेबसाइट रिपॉज़िटरी",
+                    "data": "डेटा रिपॉज़िटरी"
                 },
                 "states": {
-                    "open": "Open",
-                    "merged": "Merged",
-                    "closed": "Closed"
+                    "open": "खुली",
+                    "merged": "मर्ज की गई",
+                    "closed": "बंद"
                 },
                 "pills": {
-                    "reviewed": "Reviewed ({count})",
-                    "notReviewed": "Not reviewed"
+                    "reviewed": "समीक्षा हुई ({count})",
+                    "notReviewed": "समीक्षा नहीं हुई"
                 },
                 "detail": {
-                    "loading": "Loading the diff…",
-                    "refresh": "Refresh",
-                    "requestReview": "Request agent review",
-                    "reviews": "Agent reviews",
-                    "noReviews": "No agent review recorded for this pull request yet.",
-                    "fileNotes": "{count} file notes",
-                    "notPosted": "not posted to the pull request",
-                    "diff": "Diff",
-                    "noDiff": "No file changes to show.",
-                    "truncated": "Diff truncated",
-                    "fileTruncated": "truncated"
+                    "loading": "डिफ़ लोड हो रहा है…",
+                    "refresh": "रीफ़्रेश करें",
+                    "requestReview": "एजेंट से समीक्षा का अनुरोध करें",
+                    "reviews": "एजेंट की समीक्षाएँ",
+                    "noReviews": "इस पुल रिक्वेस्ट के लिए अभी तक एजेंट की कोई समीक्षा दर्ज नहीं हुई है।",
+                    "fileNotes": "फ़ाइलों पर नोट: {count}",
+                    "notPosted": "पुल रिक्वेस्ट पर पोस्ट नहीं की गई",
+                    "diff": "डिफ़",
+                    "noDiff": "दिखाने के लिए फ़ाइलों में कोई बदलाव नहीं है।",
+                    "truncated": "डिफ़ काट दिया गया",
+                    "fileTruncated": "काट दिया गया"
                 },
                 "errors": {
-                    "list": "Failed to load pull requests",
-                    "diff": "Failed to load the diff",
-                    "review": "Failed to run the agent review"
+                    "list": "पुल रिक्वेस्ट लोड करने में विफल",
+                    "diff": "डिफ़ लोड करने में विफल",
+                    "review": "एजेंट की समीक्षा चलाने में विफल"
                 }
             },
             "externalEvents": {
-                "title": "External activity",
-                "subtitle": "Events ingested from the connectors for this Work — repos, trackers, docs, chat and meetings.",
-                "loading": "Loading external activity…",
-                "empty": "No external events for this Work yet. Connect a connector and claim its channel, repository or project on this Work.",
-                "emptyFiltered": "No external events from {source} for this Work.",
-                "error": "Failed to load external events",
-                "untitled": "Untitled event",
-                "openSource": "Open the original in the source system",
+                "title": "बाहरी गतिविधि",
+                "subtitle": "इस Work के लिए कनेक्टर से लिए गए इवेंट: रिपॉज़िटरी, ट्रैकर, दस्तावेज़, चैट और मीटिंग।",
+                "loading": "बाहरी गतिविधि लोड हो रही है…",
+                "empty": "इस Work के लिए अभी तक कोई बाहरी इवेंट नहीं है। कोई कनेक्टर कनेक्ट करें और उसका चैनल, रिपॉज़िटरी या प्रोजेक्ट इस Work से जोड़ें।",
+                "emptyFiltered": "इस Work के लिए {source} से कोई बाहरी इवेंट नहीं है।",
+                "error": "बाहरी इवेंट लोड करने में विफल",
+                "untitled": "बिना शीर्षक इवेंट",
+                "openSource": "मूल को स्रोत सिस्टम में खोलें",
                 "filters": {
-                    "all": "All sources"
+                    "all": "सभी स्रोत"
                 }
             },
             "appSource": {
@@ -8841,7 +8947,7 @@
                 },
                 "overview": {
                     "changesPaused": "ऑपरेटर ने ऐप्स में बदलाव रोक दिए हैं।",
-                    "title": "App",
+                    "title": "ऐप",
                     "repository": "कार्य रिपॉज़िटरी",
                     "upstream": "अपस्ट्रीम",
                     "relationLabel": "संबंध",
@@ -8883,6 +8989,30 @@
                     "button": "इस App के बारे में चैट करें"
                 },
                 "editAccessRequired": "फिर से प्रयास करने के लिए आपको इस App कार्य पर संपादन पहुँच चाहिए।"
+            },
+            "appChange": {
+                "button": "बदलाव का अनुरोध करें",
+                "title": "इस ऐप में बदलाव का अनुरोध करें",
+                "description": "बदलाव को अपने शब्दों में बताएँ। एक एजेंट उसे एक ब्रांच पर करता है और आपकी समीक्षा के लिए पुल रिक्वेस्ट खोलता है; उस पुल रिक्वेस्ट के मर्ज होने तक चल रहे ऐप तक कुछ नहीं पहुँचता।",
+                "label": "क्या बदलना चाहिए?",
+                "placeholder": "उदाहरण के लिए: सेटिंग्स पेज पर डार्क मोड का टॉगल जोड़ें।",
+                "counter": "{count} / {max} वर्ण",
+                "cancel": "रद्द करें",
+                "submit": "बदलाव का अनुरोध भेजें",
+                "close": "बंद करें",
+                "filed": "बदलाव {slug} के रूप में दर्ज किया गया।",
+                "openTask": "टास्क खोलें",
+                "awaitingOwner": "इसे App Work के मालिक के लिए दर्ज किया गया, जो तय करते हैं कि यह कब शुरू होगा।",
+                "cloudPushOff": "केवल आपके किसी कंप्यूटर पर चला रन ही इस बदलाव को प्रकाशित कर सकता है; क्लाउड रन इसे स्थानीय ही रखता है।",
+                "errors": {
+                    "agentRequired": "इस App Work को बदलने के लिए अभी कोई एजेंट सेट नहीं है। एक एजेंट बनाएँ (जैसे App Engineer टेम्पलेट से) या कोई एजेंट असाइन करें, फिर दोबारा कोशिश करें।",
+                    "switchOff": "ऑपरेटर ने ऐप्स में बदलाव रोक दिए हैं। आपके टास्क और इतिहास सुरक्षित हैं; बाद में फिर से कोशिश करें।",
+                    "appSpecMissing": "इस App Work में अभी तक कोई App स्पेक नहीं है। इसकी सेटअप पुल रिक्वेस्ट मर्ज करें, फिर दोबारा कोशिश करें।",
+                    "agentNotEligible": "वह एजेंट किसी App Work को नहीं बदल सकता।",
+                    "notAppWork": "यह Work कोई App Work नहीं है।",
+                    "invalid": "बदलाव को 1 से 4,000 वर्णों में बताएँ।",
+                    "generic": "बदलाव का अनुरोध नहीं किया जा सका। फिर से कोशिश करें।"
+                }
             },
             "builds": {
                 "title": "बिल्ड",
@@ -8943,7 +9073,7 @@
                     "buildValueNameReserved": "{name} Ever Works द्वारा आरक्षित है और बिल्ड में नहीं भेजा जा सकता। एनवायरनमेंट प्रविष्टि का नाम बदलें।",
                     "buildServicePortRequired": "बिल्ड सेवा {service} को एक पोर्ट चाहिए: Ever Works नहीं जानता कि \"{image}\" किस पोर्ट पर सुनता है।",
                     "verificationDependencyUnsupported": "सत्यापन अभी {kind} शुरू नहीं कर सकता। इसके बजाय जाँच क्लस्टर पर चलती है।",
-                    "workflowPermissionMissing": "Your GitHub connection can't write workflow files, so Ever Works can't add its build workflow. Reconnect GitHub and allow the \"workflow\" permission."
+                    "workflowPermissionMissing": "आपका GitHub कनेक्शन वर्कफ़्लो फ़ाइलें नहीं लिख सकता, इसलिए Ever Works अपना बिल्ड वर्कफ़्लो नहीं जोड़ सकता। GitHub को फिर से कनेक्ट करें और “workflow” अनुमति दें।"
                 },
                 "blockedAction": {
                     "reviewPullRequest": "पुल रिक्वेस्ट की समीक्षा करें",
@@ -9109,48 +9239,51 @@
                     "open": "बिल्ड खोलें"
                 },
                 "settings": {
-                    "open": "Build settings",
-                    "title": "Build settings",
-                    "description": "How this App is built. Changes apply to the next Build.",
-                    "loading": "Loading the Build settings…",
-                    "loadFailed": "The Build settings could not be loaded. Close this dialog and try again.",
+                    "open": "बिल्ड सेटिंग्स",
+                    "title": "बिल्ड सेटिंग्स",
+                    "description": "यह ऐप कैसे बिल्ड होता है। बदलाव अगले बिल्ड पर लागू होते हैं।",
+                    "loading": "बिल्ड सेटिंग्स लोड हो रही हैं…",
+                    "loadFailed": "बिल्ड सेटिंग्स लोड नहीं हो सकीं। यह डायलॉग बंद करें और फिर से कोशिश करें।",
                     "largerRunner": {
-                        "title": "Larger runner",
-                        "help": "Private repositories only. Use a larger runner when the build needs more memory than the standard one. Leave the label blank to use the standard runner.",
-                        "label": "Runner label",
-                        "memory": "Memory (GiB)",
-                        "vcpu": "vCPU (optional)"
+                        "title": "बड़ा रनर",
+                        "help": "केवल निजी रिपॉज़िटरी के लिए। जब बिल्ड को मानक रनर से ज़्यादा मेमोरी चाहिए, तब बड़ा रनर इस्तेमाल करें। मानक रनर इस्तेमाल करने के लिए लेबल खाली छोड़ें।",
+                        "label": "रनर लेबल",
+                        "memory": "मेमोरी (GiB)",
+                        "vcpu": "vCPU (वैकल्पिक)"
                     },
-                    "reclaimDisk": "Reclaim runner disk before building",
-                    "reclaimDiskHelp": "Removes preinstalled tools the build does not need, so a large image fits on the runner.",
-                    "attestations": "Publish build provenance attestations",
-                    "attestationsHelp": "Public repositories only. Anyone can check where the image was built.",
-                    "allowBuildValuesOnPullRequests": "Send stored build values to pull requests",
-                    "allowBuildValuesOnPullRequestsHelp": "Off by default. Pull requests from this repository then build without the stored values.",
-                    "allowBuildValuesOnPullRequestsWarning": "Any code in a pull request can read these values while it builds. Turn this on only if a pull request build cannot work without a stored value.",
-                    "verificationPromptedValuesRequireApproval": "Require approval before a verification uses prompted values",
-                    "verificationPromptedValuesRequireApprovalHelp": "A verification gets your prompted values only when the change touches no build file, or after you approve it.",
+                    "reclaimDisk": "बिल्ड से पहले रनर की डिस्क खाली करें",
+                    "reclaimDiskHelp": "पहले से इंस्टॉल किए गए वे टूल हटाता है जिनकी बिल्ड को ज़रूरत नहीं है, ताकि बड़ी इमेज रनर पर समा सके।",
+                    "attestations": "बिल्ड के स्रोत के हस्ताक्षरित प्रमाण (attestations) प्रकाशित करें",
+                    "attestationsHelp": "केवल सार्वजनिक रिपॉज़िटरी के लिए। कोई भी जाँच सकता है कि इमेज कहाँ बिल्ड हुई।",
+                    "allowBuildValuesOnPullRequests": "सहेजे गए बिल्ड मान पुल रिक्वेस्ट को भेजें",
+                    "allowBuildValuesOnPullRequestsHelp": "डिफ़ॉल्ट रूप से बंद। तब इस रिपॉज़िटरी की पुल रिक्वेस्ट सहेजे गए मानों के बिना बिल्ड होती हैं।",
+                    "allowBuildValuesOnPullRequestsWarning": "पुल रिक्वेस्ट का कोई भी कोड बिल्ड होते समय इन मानों को पढ़ सकता है। इसे तभी चालू करें जब पुल रिक्वेस्ट का बिल्ड किसी सहेजे गए मान के बिना काम न कर सके।",
+                    "verificationPromptedValuesRequireApproval": "सत्यापन में पूछकर लिए गए मान इस्तेमाल होने से पहले स्वीकृति ज़रूरी करें",
+                    "verificationPromptedValuesRequireApprovalHelp": "सत्यापन को पूछकर लिए गए आपके मान तभी मिलते हैं जब बदलाव किसी बिल्ड फ़ाइल को नहीं छूता, या जब आप उसे स्वीकृत कर देते हैं।",
                     "errors": {
-                        "labelInvalid": "Use 1 to 64 letters, digits, dots, underscores or hyphens.",
-                        "memoryRequired": "Enter the runner memory. The memory check needs it when a label is set.",
-                        "memoryRange": "Enter a whole number from {min} to {max}.",
-                        "vcpuRange": "Enter a whole number from {min} to {max}, or leave it blank."
+                        "labelInvalid": "1 से 64 अक्षर, अंक, डॉट, अंडरस्कोर या हाइफ़न इस्तेमाल करें।",
+                        "memoryRequired": "रनर की मेमोरी दर्ज करें। लेबल सेट होने पर मेमोरी जाँच को इसकी ज़रूरत होती है।",
+                        "memoryRange": "{min} से {max} तक कोई पूर्ण संख्या दर्ज करें।",
+                        "vcpuRange": "{min} से {max} तक कोई पूर्ण संख्या दर्ज करें, या इसे खाली छोड़ें।"
                     },
-                    "save": "Save",
-                    "cancel": "Cancel",
-                    "saved": "Build settings saved. They apply to the next Build.",
-                    "saveFailed": "The Build settings could not be saved. Try again.",
-                    "viewerDisabled": "Only members who can edit this App can change its Build settings."
+                    "save": "सहेजें",
+                    "cancel": "रद्द करें",
+                    "saved": "बिल्ड सेटिंग्स सहेजी गईं। वे अगले बिल्ड पर लागू होंगी।",
+                    "saveFailed": "बिल्ड सेटिंग्स सहेजी नहीं जा सकीं। फिर से कोशिश करें।",
+                    "viewerDisabled": "केवल वे सदस्य इस ऐप की बिल्ड सेटिंग्स बदल सकते हैं जो इस ऐप को संपादित कर सकते हैं।"
                 }
             },
             "appsTierEligibility": {
                 "reasons": {
-                    "emailUnverified": "Verify the email address of your account first.",
-                    "planRequired": "Ever Works Apps needs a paid plan.",
-                    "ownerQuarantined": "An App of this account is quarantined.",
-                    "capReached": "This account already runs as many Apps on Ever Works Apps as it may.",
-                    "eligibilityUnavailable": "Eligibility could not be checked right now; try again in a few minutes.",
-                    "unknown": "Not eligible ({reason})."
+                    "emailUnverified": "पहले अपने खाते का ईमेल पता सत्यापित करें।",
+                    "planRequired": "Ever Works Apps के लिए सशुल्क प्लान ज़रूरी है।",
+                    "ownerQuarantined": "इस खाते का एक ऐप क्वारंटीन में है।",
+                    "capReached": "यह खाता Ever Works Apps पर पहले से ही उतने ऐप्स चला रहा है जितने की इसे अनुमति है।",
+                    "eligibilityUnavailable": "पात्रता की जाँच अभी नहीं हो सकी; कुछ मिनट बाद फिर से कोशिश करें।",
+                    "unknown": "पात्र नहीं ({reason})।"
+                },
+                "hints": {
+                    "capReachedPaidPlan": "सशुल्क प्लान में Ever Works Apps पर ज़्यादा ऐप्स की अनुमति है। यह सीमा हटाने के लिए अपना प्लान अपग्रेड करें।"
                 }
             },
             "appDeploy": {
