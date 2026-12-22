@@ -1591,7 +1591,9 @@
                 "lastRunCancelled": "cancelled",
                 "lastRunDispatchFailed": "could not start",
                 "lastRunRecoveredStuck": "recovered after getting stuck",
-                "lastRunUnknown": "unknown"
+                "lastRunUnknown": "unknown",
+                "lastRunBudgetBlocked": "बजट के कारण रोका गया",
+                "lastRunInterrupted": "बीच में रोका गया"
             },
             "tabs": {
                 "dashboard": "डैशबोर्ड",

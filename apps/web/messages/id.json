@@ -1591,7 +1591,9 @@
                 "lastRunCancelled": "cancelled",
                 "lastRunDispatchFailed": "could not start",
                 "lastRunRecoveredStuck": "recovered after getting stuck",
-                "lastRunUnknown": "unknown"
+                "lastRunUnknown": "unknown",
+                "lastRunBudgetBlocked": "dihentikan karena anggaran",
+                "lastRunInterrupted": "dihentikan di tengah jalan"
             },
             "tabs": {
                 "dashboard": "Dasbor",

@@ -1622,7 +1622,9 @@
                 "lastRunCancelled": "cancelled",
                 "lastRunDispatchFailed": "could not start",
                 "lastRunRecoveredStuck": "recovered after getting stuck",
-                "lastRunUnknown": "unknown"
+                "lastRunUnknown": "unknown",
+                "lastRunBudgetBlocked": "נעצרה בגלל התקציב",
+                "lastRunInterrupted": "הופסקה"
             },
             "tabs": {
                 "dashboard": "לוח בקרה",

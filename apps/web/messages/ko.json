@@ -1591,7 +1591,9 @@
                 "lastRunCancelled": "cancelled",
                 "lastRunDispatchFailed": "could not start",
                 "lastRunRecoveredStuck": "recovered after getting stuck",
-                "lastRunUnknown": "unknown"
+                "lastRunUnknown": "unknown",
+                "lastRunBudgetBlocked": "예산 한도로 중지됨",
+                "lastRunInterrupted": "중단됨"
             },
             "tabs": {
                 "dashboard": "대시보드",

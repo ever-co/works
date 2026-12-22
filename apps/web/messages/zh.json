@@ -1591,7 +1591,9 @@
                 "lastRunCancelled": "cancelled",
                 "lastRunDispatchFailed": "could not start",
                 "lastRunRecoveredStuck": "recovered after getting stuck",
-                "lastRunUnknown": "unknown"
+                "lastRunUnknown": "unknown",
+                "lastRunBudgetBlocked": "因预算限制而停止",
+                "lastRunInterrupted": "已中断"
             },
             "tabs": {
                 "dashboard": "仪表盘",

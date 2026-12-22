@@ -1591,7 +1591,9 @@
                 "lastRunCancelled": "cancelled",
                 "lastRunDispatchFailed": "could not start",
                 "lastRunRecoveredStuck": "recovered after getting stuck",
-                "lastRunUnknown": "unknown"
+                "lastRunUnknown": "unknown",
+                "lastRunBudgetBlocked": "bị dừng do ngân sách",
+                "lastRunInterrupted": "bị ngắt"
             },
             "tabs": {
                 "dashboard": "Bảng điều khiển",

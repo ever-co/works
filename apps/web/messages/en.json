@@ -1885,7 +1885,9 @@
                 "lastRunCancelled": "cancelled",
                 "lastRunDispatchFailed": "could not start",
                 "lastRunRecoveredStuck": "recovered after getting stuck",
-                "lastRunUnknown": "unknown"
+                "lastRunUnknown": "unknown",
+                "lastRunBudgetBlocked": "stopped by the budget",
+                "lastRunInterrupted": "interrupted"
             },
             "tabs": {
                 "dashboard": "Dashboard",

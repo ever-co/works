@@ -1591,7 +1591,9 @@
                 "lastRunCancelled": "cancelled",
                 "lastRunDispatchFailed": "could not start",
                 "lastRunRecoveredStuck": "recovered after getting stuck",
-                "lastRunUnknown": "unknown"
+                "lastRunUnknown": "unknown",
+                "lastRunBudgetBlocked": "zatrzymane przez budżet",
+                "lastRunInterrupted": "przerwane"
             },
             "tabs": {
                 "dashboard": "Pulpit",

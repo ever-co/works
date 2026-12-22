@@ -16,6 +16,24 @@ export function hasHeartbeatCadence(cadence: string | null | undefined): cadence
     return trimmed.length > 0 && trimmed.toLowerCase() !== 'manual';
 }
 
+/** The `dashboard.agentsPage.card` key of each status. */
+export const AGENT_STATUS_KEY = {
+    draft: 'statusDraft',
+    active: 'statusActive',
+    paused: 'statusPaused',
+    running: 'statusRunning',
+    error: 'statusError',
+    archived: 'statusArchived',
+} as const satisfies Record<Agent['status'], string>;
+
+/** The `dashboard.agentsPage.card` key of each scope. */
+export const AGENT_SCOPE_KEY = {
+    tenant: 'scopeTenant',
+    mission: 'scopeMission',
+    work: 'scopeWork',
+    idea: 'scopeIdea',
+} as const satisfies Record<Agent['scope'], string>;
+
 /** What runs an Agent, as its card says it. */
 export type AgentDrive =
     | { kind: 'heartbeat'; cadence: string }
@@ -48,15 +66,19 @@ export function agentDriveOf(
 /**
  * The `dashboard.agentsPage.card` key for a stored `lastRunStatus`, or `null`
  * for a value with no copy (the caller shows the raw value). The values are
- * the run statuses (`completed`, `failed`, `cancelled`) plus the two the
- * heartbeat release writes on its own (`dispatch-failed`, `recovered-stuck`).
+ * the run statuses (`completed`, `failed`, `cancelled`) plus the ones the
+ * heartbeat release writes on its own: `dispatch-failed`, `recovered-stuck`,
+ * `budget-blocked` (the spending cap refused the run) and `interrupted` (a
+ * person stopped it).
  */
 export type AgentLastRunStatusKey =
     | 'lastRunCompleted'
     | 'lastRunFailed'
     | 'lastRunCancelled'
     | 'lastRunDispatchFailed'
-    | 'lastRunRecoveredStuck';
+    | 'lastRunRecoveredStuck'
+    | 'lastRunBudgetBlocked'
+    | 'lastRunInterrupted';
 
 export function agentLastRunStatusKey(
     status: string | null | undefined,
@@ -72,6 +94,10 @@ export function agentLastRunStatusKey(
             return 'lastRunDispatchFailed';
         case 'recovered-stuck':
             return 'lastRunRecoveredStuck';
+        case 'budget-blocked':
+            return 'lastRunBudgetBlocked';
+        case 'interrupted':
+            return 'lastRunInterrupted';
         default:
             return null;
     }

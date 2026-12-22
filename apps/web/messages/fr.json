@@ -1622,7 +1622,9 @@
                 "lastRunCancelled": "cancelled",
                 "lastRunDispatchFailed": "could not start",
                 "lastRunRecoveredStuck": "recovered after getting stuck",
-                "lastRunUnknown": "unknown"
+                "lastRunUnknown": "unknown",
+                "lastRunBudgetBlocked": "arrêtée par le budget",
+                "lastRunInterrupted": "interrompue"
             },
             "tabs": {
                 "dashboard": "Tableau de bord",

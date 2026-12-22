@@ -1622,7 +1622,9 @@
                 "lastRunCancelled": "cancelled",
                 "lastRunDispatchFailed": "could not start",
                 "lastRunRecoveredStuck": "recovered after getting stuck",
-                "lastRunUnknown": "unknown"
+                "lastRunUnknown": "unknown",
+                "lastRunBudgetBlocked": "أوقفته الميزانية",
+                "lastRunInterrupted": "تمت مقاطعته"
             },
             "tabs": {
                 "dashboard": "لوحة التحكم",
