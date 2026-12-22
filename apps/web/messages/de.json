@@ -2179,7 +2179,7 @@
                     "none": "Kein Zugriff",
                     "scopes": {
                         "default": "Plattform",
-                        "tenant": "Mandant",
+                        "tenant": "Arbeitsbereich",
                         "organization": "Organisation",
                         "work": "Work",
                         "agent": "Agent"

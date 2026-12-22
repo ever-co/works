@@ -53,7 +53,6 @@ describeAreaStrings({
         'sessions.viewToggle.sessions': ['fr'],
         'capabilities.repositories.title': ['nl'],
         'capabilities.accessLevels.scopes.default': ['id', 'nl', 'tr'],
-        'capabilities.accessLevels.scopes.tenant': ['id', 'it', 'nl', 'vi'],
         'capabilities.accessLevels.scopes.agent': ['fr', 'nl', 'pl'],
         'capabilities.initScript.bytes': [
             'de',

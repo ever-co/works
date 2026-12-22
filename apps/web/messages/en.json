@@ -2400,7 +2400,7 @@
                     "none": "No access",
                     "scopes": {
                         "default": "platform",
-                        "tenant": "tenant",
+                        "tenant": "workspace",
                         "organization": "organization",
                         "work": "Work",
                         "agent": "agent"

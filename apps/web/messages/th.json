@@ -2148,7 +2148,7 @@
                     "none": "ไม่มีสิทธิ์เข้าถึง",
                     "scopes": {
                         "default": "แพลตฟอร์ม",
-                        "tenant": "ผู้เช่า",
+                        "tenant": "พื้นที่ทำงาน",
                         "organization": "องค์กร",
                         "work": "Work",
                         "agent": "เอเจนต์"

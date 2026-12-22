@@ -2179,7 +2179,7 @@
                     "none": "لا وصول",
                     "scopes": {
                         "default": "المنصة",
-                        "tenant": "المستأجر",
+                        "tenant": "مساحة العمل",
                         "organization": "المؤسسة",
                         "work": "Work",
                         "agent": "الوكيل"

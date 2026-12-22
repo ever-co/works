@@ -2148,7 +2148,7 @@
                     "none": "アクセスなし",
                     "scopes": {
                         "default": "プラットフォーム",
-                        "tenant": "テナント",
+                        "tenant": "ワークスペース",
                         "organization": "組織",
                         "work": "Work",
                         "agent": "エージェント"

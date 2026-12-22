@@ -2148,7 +2148,7 @@
                     "none": "Sem acesso",
                     "scopes": {
                         "default": "plataforma",
-                        "tenant": "conta",
+                        "tenant": "espaço de trabalho",
                         "organization": "organização",
                         "work": "Work",
                         "agent": "agente"

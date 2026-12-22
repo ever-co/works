@@ -2148,7 +2148,7 @@
                     "none": "कोई पहुँच नहीं",
                     "scopes": {
                         "default": "प्लेटफ़ॉर्म",
-                        "tenant": "टेनेंट",
+                        "tenant": "वर्कस्पेस",
                         "organization": "संगठन",
                         "work": "Work",
                         "agent": "एजेंट"

@@ -2148,7 +2148,7 @@
                     "none": "无访问权限",
                     "scopes": {
                         "default": "平台",
-                        "tenant": "租户",
+                        "tenant": "工作区",
                         "organization": "组织",
                         "work": "Work",
                         "agent": "代理"

@@ -2148,7 +2148,7 @@
                     "none": "Tanpa akses",
                     "scopes": {
                         "default": "platform",
-                        "tenant": "tenant",
+                        "tenant": "ruang kerja",
                         "organization": "organisasi",
                         "work": "Work",
                         "agent": "agen"

@@ -2148,7 +2148,7 @@
                     "none": "Erişim yok",
                     "scopes": {
                         "default": "platform",
-                        "tenant": "kiracı",
+                        "tenant": "çalışma alanı",
                         "organization": "kuruluş",
                         "work": "Work",
                         "agent": "ajan"

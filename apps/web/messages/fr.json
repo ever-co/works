@@ -2179,7 +2179,7 @@
                     "none": "Aucun accès",
                     "scopes": {
                         "default": "plateforme",
-                        "tenant": "locataire",
+                        "tenant": "espace de travail",
                         "organization": "organisation",
                         "work": "Work",
                         "agent": "agent"

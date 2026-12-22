@@ -2179,7 +2179,7 @@
                     "none": "אין גישה",
                     "scopes": {
                         "default": "פלטפורמה",
-                        "tenant": "דייר",
+                        "tenant": "סביבת עבודה",
                         "organization": "ארגון",
                         "work": "Work",
                         "agent": "סוכן"

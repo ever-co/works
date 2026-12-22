@@ -2148,7 +2148,7 @@
                     "none": "Geen toegang",
                     "scopes": {
                         "default": "platform",
-                        "tenant": "tenant",
+                        "tenant": "werkruimte",
                         "organization": "organisatie",
                         "work": "Work",
                         "agent": "agent"

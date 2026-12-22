@@ -2148,7 +2148,7 @@
                     "none": "Không có quyền truy cập",
                     "scopes": {
                         "default": "nền tảng",
-                        "tenant": "tenant",
+                        "tenant": "không gian làm việc",
                         "organization": "tổ chức",
                         "work": "Work",
                         "agent": "tác nhân"

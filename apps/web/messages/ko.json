@@ -2148,7 +2148,7 @@
                     "none": "액세스 없음",
                     "scopes": {
                         "default": "플랫폼",
-                        "tenant": "테넌트",
+                        "tenant": "워크스페이스",
                         "organization": "조직",
                         "work": "Work",
                         "agent": "에이전트"
