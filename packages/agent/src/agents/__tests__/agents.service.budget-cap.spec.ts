@@ -49,6 +49,7 @@ function makeBudget(overrides: Partial<AgentBudget> = {}): AgentBudget {
 function makeService(agent: Agent | null, existing: AgentBudget | null = null) {
     const repo = {
         findByIdAndUser: jest.fn().mockResolvedValue(agent),
+        resumeBudgetRefusedHeartbeat: jest.fn().mockResolvedValue(true),
     };
     const budgets = {
         findByAgentId: jest.fn().mockResolvedValue(existing),
@@ -150,6 +151,77 @@ describe('AgentsService.setBudgetCap', () => {
         expect(repo.findByIdAndUser).toHaveBeenCalledWith('a1', 'u2', SCOPE);
         expect(budgets.upsert).not.toHaveBeenCalled();
         expect(budgets.deleteByAgentId).not.toHaveBeenCalled();
+    });
+});
+
+describe('AgentsService.setBudgetCap on an Agent its budget refused', () => {
+    const FIVE_MINUTES = '*/5 * * * *';
+
+    function expectNextFiveMinuteSlot(slot: unknown): void {
+        expect(slot).toBeInstanceOf(Date);
+        const millisAhead = (slot as Date).getTime() - Date.now();
+        expect(millisAhead).toBeGreaterThan(0);
+        expect(millisAhead).toBeLessThanOrEqual(6 * 60_000);
+    }
+
+    it('brings a scheduled Agent back to its next slot when the cap is raised', async () => {
+        const { service, repo } = makeService(
+            makeAgent({ heartbeatCadence: FIVE_MINUTES }),
+            makeBudget(),
+        );
+
+        await service.setBudgetCap('u1', 'a1', 9000);
+
+        expect(repo.resumeBudgetRefusedHeartbeat).toHaveBeenCalledTimes(1);
+        const [agentId, slot] = repo.resumeBudgetRefusedHeartbeat.mock.calls[0];
+        expect(agentId).toBe('a1');
+        expectNextFiveMinuteSlot(slot);
+    });
+
+    it('brings it back when the cap is removed', async () => {
+        const { service, repo } = makeService(
+            makeAgent({ heartbeatCadence: FIVE_MINUTES }),
+            makeBudget(),
+        );
+
+        await service.setBudgetCap('u1', 'a1', null);
+
+        expect(repo.resumeBudgetRefusedHeartbeat).toHaveBeenCalledTimes(1);
+        expectNextFiveMinuteSlot(repo.resumeBudgetRefusedHeartbeat.mock.calls[0][1]);
+    });
+
+    it('moves nothing for an Agent without a schedule', async () => {
+        const { service, repo } = makeService(
+            makeAgent({ heartbeatCadence: 'manual' }),
+            makeBudget(),
+        );
+
+        await service.setBudgetCap('u1', 'a1', 9000);
+
+        expect(repo.resumeBudgetRefusedHeartbeat).not.toHaveBeenCalled();
+    });
+
+    it('keeps the saved cap when the Agent cannot be moved', async () => {
+        const { service, repo } = makeService(
+            makeAgent({ heartbeatCadence: FIVE_MINUTES }),
+            makeBudget(),
+        );
+        repo.resumeBudgetRefusedHeartbeat.mockRejectedValue(new Error('database down'));
+
+        const row = await service.setBudgetCap('u1', 'a1', 9000);
+
+        expect(row?.capCents).toBe(9000);
+    });
+
+    it('moves nothing when the cap is refused', async () => {
+        const { service, repo } = makeService(
+            makeAgent({ heartbeatCadence: FIVE_MINUTES }),
+            makeBudget(),
+        );
+
+        await expect(service.setBudgetCap('u1', 'a1', -1)).rejects.toThrow(BadRequestException);
+
+        expect(repo.resumeBudgetRefusedHeartbeat).not.toHaveBeenCalled();
     });
 });
 
