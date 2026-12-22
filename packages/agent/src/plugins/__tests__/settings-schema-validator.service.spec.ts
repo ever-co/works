@@ -708,6 +708,49 @@ describe('SettingsSchemaValidatorService', () => {
             expect(errors.at(-1)).toBe('…and 5 more errors');
         });
 
+        it('answers the same, and as fast, when the setting has a long name', () => {
+            const choices = labeledChoices(
+                Array.from({ length: 10 }, (_, index) => ({
+                    value: `size-${index}`,
+                    label: `Size ${index}`,
+                })),
+            );
+            const sizesByName: JsonSchema = {
+                type: 'object',
+                additionalProperties: { type: 'array', items: { type: 'string', ...choices } },
+            };
+            const wrongSizes = Array.from({ length: 1000 }, (_, index) => `wrong-${index}`);
+            const longName = 'n'.repeat(20_000);
+
+            const forShortName = errorsFor({ choice: { shirts: wrongSizes } }, sizesByName);
+            const startedAt = performance.now();
+            const forLongName = errorsFor({ choice: { [longName]: wrongSizes } }, sizesByName);
+            const elapsedMs = performance.now() - startedAt;
+
+            expect(forShortName).toHaveLength(21);
+            expect(forShortName.at(-1)).toBe('…and 980 more errors');
+            const renamed = forLongName.map((error) => error.replace(longName, 'shirts'));
+            expect(renamed).toEqual(forShortName);
+            expect(elapsedMs).toBeLessThan(2000);
+        });
+
+        it('keeps the oneOf error of a value that the enum allows but no label names', () => {
+            const errors = errorsFor(
+                { choice: ['none', 'shared'] },
+                {
+                    type: 'array',
+                    items: { ...databaseChoices, enum: ['managed', 'custom', 'shared'] },
+                },
+            );
+
+            expect(errors).toEqual([
+                expect.stringMatching(/^\/choice\/0: .*Allowed values: managed, custom, shared$/),
+                '/choice/1: must be equal to constant',
+                '/choice/1: must be equal to constant',
+                '/choice/1: must match exactly one schema in oneOf',
+            ]);
+        });
+
         it('keeps every error of a oneOf whose branches are rules of their own', () => {
             const errors = errorsFor(
                 { choice: { kind: 'unknown' } },

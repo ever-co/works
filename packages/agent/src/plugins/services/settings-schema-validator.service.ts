@@ -19,9 +19,23 @@ function hasLabelledChoices(error: ErrorObject): boolean {
     return setting.oneOf.every(isLabelledChoice);
 }
 
-/** Names one place of a schema for one value: an array checks each item against the same place. */
-function errorKey(instancePath: string, schemaPath: string): string {
-    return `${instancePath} ${schemaPath}`;
+/** A value that is none of the choices, and the place of the `oneOf` that lists them. */
+interface WrongChoice {
+    readonly value: unknown;
+    readonly listPath: string;
+}
+
+function readWrongChoice(enumError: ErrorObject): WrongChoice | null {
+    if (!hasLabelledChoices(enumError)) return null;
+    const settingPath = enumError.schemaPath.slice(0, -'/enum'.length);
+    return { value: enumError.data, listPath: `${settingPath}/oneOf` };
+}
+
+/** Whether the error only says again, through the list of labels, that the choice is wrong. */
+function repeatsWrongChoice(error: ErrorObject, wrongChoice: WrongChoice): boolean {
+    const listPath = error.schemaPath.replace(/\/oneOf\/\d+\/const$/, '/oneOf');
+    const isSameList = listPath === wrongChoice.listPath;
+    return isSameList && error.data === wrongChoice.value;
 }
 
 /**
@@ -452,18 +466,15 @@ export class SettingsSchemaValidatorService {
      * values, so it is the one that stays.
      */
     private withoutRepeatedChoiceErrors(errors: ErrorObject[]): ErrorObject[] {
-        const repeatedLists = new Set<string>();
+        const kept: ErrorObject[] = [];
+        // The errors of one value come in a row, its `enum` error first.
+        let wrongChoice: WrongChoice | null = null;
         for (const error of errors) {
-            const isWrongChoice = error.keyword === 'enum' && hasLabelledChoices(error);
-            if (!isWrongChoice) continue;
-            const settingPath = error.schemaPath.slice(0, -'/enum'.length);
-            repeatedLists.add(errorKey(error.instancePath, `${settingPath}/oneOf`));
+            if (error.keyword === 'enum') wrongChoice = readWrongChoice(error);
+            if (wrongChoice && repeatsWrongChoice(error, wrongChoice)) continue;
+            kept.push(error);
         }
-        if (repeatedLists.size === 0) return errors;
-        return errors.filter((error) => {
-            const listPath = error.schemaPath.replace(/\/oneOf\/\d+\/const$/, '/oneOf');
-            return !repeatedLists.has(errorKey(error.instancePath, listPath));
-        });
+        return kept;
     }
 
     /**
