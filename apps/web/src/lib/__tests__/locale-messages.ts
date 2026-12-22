@@ -1,8 +1,8 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { join, resolve } from 'node:path';
-import deepmerge from 'deepmerge';
 import type { AbstractIntlMessages } from 'next-intl';
 import type en from '../../../messages/en.json';
+import { mergeMessages } from '../../i18n/merge-messages';
 
 const MESSAGES_DIR = resolve(process.cwd(), 'messages');
 
@@ -28,5 +28,5 @@ export function readLocaleBundle(locale: string): AbstractIntlMessages {
 export function localeMessages(locale: string): Messages {
     const english = readJson('en') as Messages;
     const own = readJson(locale) as Partial<Messages>;
-    return deepmerge<Messages>(english, own);
+    return mergeMessages<Messages>(english, own);
 }

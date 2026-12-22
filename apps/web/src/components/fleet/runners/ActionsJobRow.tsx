@@ -17,7 +17,7 @@ const LINK = 'inline-flex items-center gap-1 text-xs text-primary hover:underlin
  * ```
  * ◐ acme/api   CI · test · ubuntu   #4821   build-01-2 · running 4 min
  * ◷ acme/api   CI · e2e · windows   #4822   queued 6 min
- *              ⚠ no runner can take it — no runner has the label windows   [Cancel workflow run…]
+ *              ⚠ no runner can take it · no runner has the label windows   [Cancel workflow run…]
  * ◷ acme/api   CI · lint            #4823   queued 2 min · waiting for build-01-1
  * ```
  *
@@ -115,7 +115,7 @@ export function ActionsJobRow({
                     {diagnosis.problem ? (
                         <>
                             <AlertTriangle className="h-3 w-3 shrink-0" aria-hidden />
-                            {`${t('noRunner')} — `}
+                            {`${t('noRunner')} · `}
                         </>
                     ) : null}
                     {tDiagnosis(diagnosis.key, diagnosis.values)}
