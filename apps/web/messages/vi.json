@@ -2759,7 +2759,7 @@
                 "privateCopy": "A private copy isn't connected to {upstream} on GitHub, so it can't propose pull requests there. Use a fork to contribute.",
                 "activeProposal": "This Task already has a proposal. Open it instead of starting another.",
                 "limits": {
-                    "openPerUpstream": "You already have {count, plural, one {# open pull request} other {# open pull requests}} on {upstream}.",
+                    "openPerUpstream": "Bạn đã có {count, plural, other {# pull request đang mở}} trên {upstream}.",
                     "window": "You've reached this limit for now (limit: {count} per 24 hours). Next one available at {time}."
                 }
             },
@@ -3035,7 +3035,7 @@
                 "installFailed": "Cài đặt thất bại"
             },
             "custom": {
-                "summary": "{count, plural, =0 {Chưa có Skill nào tự viết.} =1 {1 Skill tự viết.} other {# Skill tự viết.}}",
+                "summary": "{count, plural, =0 {Chưa có kỹ năng nào tự viết.} other {# kỹ năng tự viết.}}",
                 "new": "Skill mới",
                 "formTitle": "New custom Skill",
                 "title": "Title",
@@ -5437,7 +5437,7 @@
                     "expiresAt": "Hết hạn",
                     "expired": "Đã hết hạn",
                     "revoke": "Thu hồi",
-                    "rotated": "Credential rotated. The replacement token is shown once — copy it now.",
+                    "rotated": "Đã xoay vòng",
                     "revoked": "Đã thu hồi token đăng ký.",
                     "revokeTitle": "Thu hồi token đăng ký này?",
                     "revokeDescription": "Token sẽ ngừng hoạt động ngay lập tức. Máy được cấp token này sẽ không thể đăng ký cho đến khi bạn cấp token mới.",
@@ -7363,7 +7363,7 @@
                     }
                 },
                 "entry": {
-                    "itemsSummary": "{added, plural, =0 {} other {# added}} {updated, plural, =0 {} other {# updated}}"
+                    "itemsSummary": "{added, plural, =0 {} other {đã thêm #}} {updated, plural, =0 {} other {đã cập nhật #}}"
                 }
             },
             "items": {
@@ -7848,7 +7848,7 @@
                     "aiNotAccepted": "{upstream} asks contributors not to submit AI-generated changes.",
                     "dcoRequired": "{upstream} requires you to sign off each commit yourself. Ever Works never adds a sign-off for you.",
                     "tooLarge": "This change is too large to propose upstream ({lines} changed lines; limit {limit}). Split it into smaller Tasks first.",
-                    "rateLimited": "You can open {count, plural, one {# pull request} other {# pull requests}} on {upstream} per day. Next one available at {time}.",
+                    "rateLimited": "Bạn có thể mở {count, plural, other {# pull request}} mỗi ngày trên {upstream}. Lần tiếp theo có thể mở lúc {time}.",
                     "doesNotPort": "This change depends on customisations in your fork that {upstream} doesn't have.",
                     "checksRed": "A check {upstream} documents failed: {command}.",
                     "tooManyExtraFiles": "The prepared change touches more files than the original change.",
@@ -7859,7 +7859,7 @@
                     "sourceNotMerged": "This change has to be merged into your fork before it can be proposed upstream.",
                     "excludedPath": "This change touches {path}, which {upstream} asks contributors not to change.",
                     "secretDetected": "Something in this change looks like a secret. Remove it before proposing it upstream.",
-                    "notSingleCommit": "Proposing upstream needs a single commit; this change has {count, plural, one {# commit} other {# commits}}.",
+                    "notSingleCommit": "Đề xuất lên kho nguồn cần đúng một commit; thay đổi này có {count, plural, other {# commit}}.",
                     "fingerprintMismatch": "The change is no longer the one that was approved. Review it and approve it again.",
                     "approvalExpired": "The approval expired before the pull request was opened. Approve it again.",
                     "timedOut": "Preparation took too long.",
@@ -7867,7 +7867,7 @@
                     "publishingOff": "Publishing is switched off in your autonomy settings, so Ever Works didn't open this pull request. Turn publishing on, then propose it again.",
                     "pullRequestsDisabled": "{upstream} has switched pull requests off, so nothing can be opened there right now.",
                     "outsideContributorCap": "{upstream} limits how many pull requests people outside the project can have open at once, and you've reached it. Close or merge one of yours there, then try again.",
-                    "platformCapReached": "Ever Works has opened its daily limit of {count, plural, one {# pull request} other {# pull requests}} on {upstream}. Next one available at {time}.",
+                    "platformCapReached": "Ever Works đã đạt giới hạn {count, plural, other {# pull request}} mỗi ngày trên {upstream}. Lần tiếp theo có thể mở lúc {time}.",
                     "maintainerOptOut": "{upstream} asks not to receive automated contributions, so Ever Works won't open a pull request there.",
                     "deniedUpstream": "Ever Works has been asked not to open pull requests on {upstream}.",
                     "reportInvalid": "The preparation run didn't report what it found, so nothing was proposed. Try again."
@@ -7956,9 +7956,9 @@
                     "enableBuildWorkflow": "Bật quy trình làm việc build"
                 },
                 "editAccessRequired": "Bạn cần quyền chỉnh sửa App Work này để làm việc đó.",
-                "resultPullRequestMerged": "{count, plural, =1 {Sync pull request merged (1 commit)} other {Sync pull request merged (# commits)}}",
+                "resultPullRequestMerged": "Đã hợp nhất pull request đồng bộ ({count, plural, other {# commit}})",
                 "workflowHold": {
-                    "title": "Upstream changed {count, plural, =1 {1 workflow file} other {# workflow files}}. Nothing was synced.",
+                    "title": "Kho nguồn đã thay đổi {count, plural, other {# tệp quy trình làm việc}}. Chưa đồng bộ gì.",
                     "incomplete": "Upstream's changes are too large to check every file for workflow changes. Nothing was synced.",
                     "explain": "Syncing lets these workflows run in this repository with its secrets. Review the changes first.",
                     "review": "Review the changes",
@@ -8136,7 +8136,7 @@
                         "proposalUpgrade": "Pull request #{number} upgrades to version {version}",
                         "proposalApply": "Pull request #{number} applies version {version}",
                         "baseUnknown": "The version you applied could not be read, so every difference was treated as a conflict and your values were kept.",
-                        "conflicts": "{count, plural, =1 {1 conflict: your value was kept.} other {# conflicts: your values were kept.}}",
+                        "conflicts": "{count, plural, other {# xung đột: đã giữ giá trị của bạn.}}",
                         "noConflicts": "No conflicts: nothing you changed is touched.",
                         "proposed": "the Blueprint proposes {value}",
                         "unchanged": "Your App spec already matches the latest Blueprint version.",
@@ -10224,9 +10224,9 @@
                         "pasteLabel": "Contents",
                         "fileLabel": "Or pick a file:",
                         "preview": "Preview changes",
-                        "import": "{count, plural, =0 {Nothing to import} one {Import # change} other {Import # changes}}",
+                        "import": "{count, plural, =0 {Không có gì để nhập} other {Nhập # thay đổi}}",
                         "cancel": "Cancel",
-                        "imported": "{count, plural, =0 {Nothing changed} one {# value imported} other {# values imported}}",
+                        "imported": "{count, plural, =0 {Không có gì thay đổi} other {Đã nhập # giá trị}}",
                         "failed": "Couldn't import: {reason}",
                         "summary": "{add} new · {replace} replaced · {remove} removed · {refused} refused",
                         "undeclared": "The App spec doesn't declare {names}. Remove those lines to import the rest.",

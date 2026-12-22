@@ -8086,7 +8086,7 @@
                     }
                 },
                 "entry": {
-                    "itemsSummary": "{added, plural, =0 {} other {# added}} {updated, plural, =0 {} other {# updated}}"
+                    "itemsSummary": "{added, plural, =0 {} one {# added} other {# added}} {updated, plural, =0 {} one {# updated} other {# updated}}"
                 }
             },
             "items": {

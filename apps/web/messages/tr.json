@@ -2759,7 +2759,7 @@
                 "privateCopy": "A private copy isn't connected to {upstream} on GitHub, so it can't propose pull requests there. Use a fork to contribute.",
                 "activeProposal": "This Task already has a proposal. Open it instead of starting another.",
                 "limits": {
-                    "openPerUpstream": "You already have {count, plural, one {# open pull request} other {# open pull requests}} on {upstream}.",
+                    "openPerUpstream": "{upstream} üzerinde zaten {count, plural, one {# açık pull request} other {# açık pull request}} var.",
                     "window": "You've reached this limit for now (limit: {count} per 24 hours). Next one available at {time}."
                 }
             },
@@ -3035,7 +3035,7 @@
                 "installFailed": "Yükleme başarısız"
             },
             "custom": {
-                "summary": "{count, plural, =0 {Henüz elle yazılmış Yetenek yok.} =1 {Elle yazılmış 1 Yetenek.} other {Elle yazılmış # Yetenek.}}",
+                "summary": "{count, plural, =0 {Henüz elle yazılmış yetenek yok.} one {# elle yazılmış yetenek.} other {# elle yazılmış yetenek.}}",
                 "new": "Yeni Yetenek",
                 "formTitle": "New custom Skill",
                 "title": "Title",
@@ -5437,7 +5437,7 @@
                     "expiresAt": "Sona erme",
                     "expired": "Süresi doldu",
                     "revoke": "İptal et",
-                    "rotated": "Credential rotated. The replacement token is shown once — copy it now.",
+                    "rotated": "Yenilendi",
                     "revoked": "Kayıt jetonu iptal edildi.",
                     "revokeTitle": "Bu kayıt jetonu iptal edilsin mi?",
                     "revokeDescription": "Jeton hemen çalışmayı durdurur. Oluşturulduğu makine, siz yenisini oluşturana kadar kaydolamaz.",
@@ -7363,7 +7363,7 @@
                     }
                 },
                 "entry": {
-                    "itemsSummary": "{added, plural, =0 {} other {# added}} {updated, plural, =0 {} other {# updated}}"
+                    "itemsSummary": "{added, plural, =0 {} one {# eklendi} other {# eklendi}} {updated, plural, =0 {} one {# güncellendi} other {# güncellendi}}"
                 }
             },
             "items": {
@@ -7828,7 +7828,7 @@
                     "processing": "İşleniyor..."
                 },
                 "progress": "İlerleme",
-                "itemsGenerated": "{count, plural, other {# öğe oluşturuldu}}",
+                "itemsGenerated": "{count, plural, one {# öğe oluşturuldu} other {# öğe oluşturuldu}}",
                 "closeNote": "Bu birkaç dakika sürebilir. Bu sayfayı kapatıp daha sonra geri dönebilirsiniz.",
                 "showLogs": "Adım günlüklerini göster",
                 "hideLogs": "Adım günlüklerini gizle",
@@ -7848,7 +7848,7 @@
                     "aiNotAccepted": "{upstream} asks contributors not to submit AI-generated changes.",
                     "dcoRequired": "{upstream} requires you to sign off each commit yourself. Ever Works never adds a sign-off for you.",
                     "tooLarge": "This change is too large to propose upstream ({lines} changed lines; limit {limit}). Split it into smaller Tasks first.",
-                    "rateLimited": "You can open {count, plural, one {# pull request} other {# pull requests}} on {upstream} per day. Next one available at {time}.",
+                    "rateLimited": "{upstream} üzerinde günde {count, plural, one {# pull request} other {# pull request}} açabilirsiniz. Sonraki için en erken zaman: {time}.",
                     "doesNotPort": "This change depends on customisations in your fork that {upstream} doesn't have.",
                     "checksRed": "A check {upstream} documents failed: {command}.",
                     "tooManyExtraFiles": "The prepared change touches more files than the original change.",
@@ -7859,7 +7859,7 @@
                     "sourceNotMerged": "This change has to be merged into your fork before it can be proposed upstream.",
                     "excludedPath": "This change touches {path}, which {upstream} asks contributors not to change.",
                     "secretDetected": "Something in this change looks like a secret. Remove it before proposing it upstream.",
-                    "notSingleCommit": "Proposing upstream needs a single commit; this change has {count, plural, one {# commit} other {# commits}}.",
+                    "notSingleCommit": "Kaynak depoya öneri için tek bir commit gerekir; bu değişiklikte {count, plural, one {# commit} other {# commit}} var.",
                     "fingerprintMismatch": "The change is no longer the one that was approved. Review it and approve it again.",
                     "approvalExpired": "The approval expired before the pull request was opened. Approve it again.",
                     "timedOut": "Preparation took too long.",
@@ -7867,7 +7867,7 @@
                     "publishingOff": "Publishing is switched off in your autonomy settings, so Ever Works didn't open this pull request. Turn publishing on, then propose it again.",
                     "pullRequestsDisabled": "{upstream} has switched pull requests off, so nothing can be opened there right now.",
                     "outsideContributorCap": "{upstream} limits how many pull requests people outside the project can have open at once, and you've reached it. Close or merge one of yours there, then try again.",
-                    "platformCapReached": "Ever Works has opened its daily limit of {count, plural, one {# pull request} other {# pull requests}} on {upstream}. Next one available at {time}.",
+                    "platformCapReached": "Ever Works, {upstream} üzerindeki günlük {count, plural, one {# pull request} other {# pull request}} sınırına ulaştı. Sonraki için en erken zaman: {time}.",
                     "maintainerOptOut": "{upstream} asks not to receive automated contributions, so Ever Works won't open a pull request there.",
                     "deniedUpstream": "Ever Works has been asked not to open pull requests on {upstream}.",
                     "reportInvalid": "The preparation run didn't report what it found, so nothing was proposed. Try again."
@@ -7956,9 +7956,9 @@
                     "enableBuildWorkflow": "Derleme iş akışını etkinleştir"
                 },
                 "editAccessRequired": "Bunu yapmak için bu App Work üzerinde düzenleme erişimine ihtiyacınız var.",
-                "resultPullRequestMerged": "{count, plural, =1 {Sync pull request merged (1 commit)} other {Sync pull request merged (# commits)}}",
+                "resultPullRequestMerged": "Senkronizasyon pull request'i birleştirildi ({count, plural, one {# commit} other {# commit}})",
                 "workflowHold": {
-                    "title": "Upstream changed {count, plural, =1 {1 workflow file} other {# workflow files}}. Nothing was synced.",
+                    "title": "Kaynak depo {count, plural, one {# iş akışı dosyasını} other {# iş akışı dosyasını}} değiştirdi. Hiçbir şey senkronize edilmedi.",
                     "incomplete": "Upstream's changes are too large to check every file for workflow changes. Nothing was synced.",
                     "explain": "Syncing lets these workflows run in this repository with its secrets. Review the changes first.",
                     "review": "Review the changes",
@@ -8136,7 +8136,7 @@
                         "proposalUpgrade": "Pull request #{number} upgrades to version {version}",
                         "proposalApply": "Pull request #{number} applies version {version}",
                         "baseUnknown": "The version you applied could not be read, so every difference was treated as a conflict and your values were kept.",
-                        "conflicts": "{count, plural, =1 {1 conflict: your value was kept.} other {# conflicts: your values were kept.}}",
+                        "conflicts": "{count, plural, one {# çakışma: değeriniz korundu.} other {# çakışma: değerleriniz korundu.}}",
                         "noConflicts": "No conflicts: nothing you changed is touched.",
                         "proposed": "the Blueprint proposes {value}",
                         "unchanged": "Your App spec already matches the latest Blueprint version.",
@@ -9390,7 +9390,7 @@
                         "renameLinkedFromLocked": "Kilitli belgeler bu belgeye bağlantı veriyor. Bağlantılarının güncellenebilmesi için önce onların kilidini açın.",
                         "renameOrgDocumentPath": "Bu yol, bu Work’ün kuruluşundan devraldığı bir belgeye ait. Bu yola veya bu yoldan yeniden adlandırma desteklenmiyor.",
                         "renamePathNesting": "Bir belge başka bir belgenin yolunun içinde saklanamaz (kendi yolunun altında başka belgeler de tutamaz).",
-                        "renameLinksSkipped": "Yeniden adlandırıldı. {count, plural, other {# belge}} hâlâ eski yola bağlantı veriyor: {paths}",
+                        "renameLinksSkipped": "Yeniden adlandırıldı. {count, plural, one {# belge} other {# belge}} hâlâ eski yola bağlantı veriyor: {paths}",
                         "renameForbidden": "Bu belgeyi yeniden adlandıramazsınız: belge kilitli ya da bu Work’ü düzenleyemiyorsunuz.",
                         "renameNotFound": "Bu belge artık yok. Sayfayı yeniden yükleyin.",
                         "renameFailed": "Belge yeniden adlandırılamadı. Tekrar deneyin.",
@@ -10224,9 +10224,9 @@
                         "pasteLabel": "Contents",
                         "fileLabel": "Or pick a file:",
                         "preview": "Preview changes",
-                        "import": "{count, plural, =0 {Nothing to import} one {Import # change} other {Import # changes}}",
+                        "import": "{count, plural, =0 {İçe aktarılacak bir şey yok} one {# değişikliği içe aktar} other {# değişikliği içe aktar}}",
                         "cancel": "Cancel",
-                        "imported": "{count, plural, =0 {Nothing changed} one {# value imported} other {# values imported}}",
+                        "imported": "{count, plural, =0 {Hiçbir şey değişmedi} one {# değer içe aktarıldı} other {# değer içe aktarıldı}}",
                         "failed": "Couldn't import: {reason}",
                         "summary": "{add} new · {replace} replaced · {remove} removed · {refused} refused",
                         "undeclared": "The App spec doesn't declare {names}. Remove those lines to import the rest.",
@@ -11979,7 +11979,7 @@
                 "unavailable": "Arama kullanılamıyor",
                 "configure": "Arama sağlayıcısını yapılandır",
                 "noResults": "Sonuç bulunamadı",
-                "moreResults": "{count, plural, other {+# sonuç daha}}"
+                "moreResults": "{count, plural, one {+# sonuç daha} other {+# sonuç daha}}"
             },
             "inCanvas": "tuvalde",
             "stats": {
@@ -14248,9 +14248,9 @@
         },
         "promptComposer": {
             "status": {
-                "uploading": "{count, plural, other {# dosya yükleniyor}}",
-                "failed": "{count, plural, other {# yükleme başarısız oldu}}",
-                "attached": "{count, plural, other {# dosya eklendi}}"
+                "uploading": "{count, plural, one {# dosya yükleniyor} other {# dosya yükleniyor}}",
+                "failed": "{count, plural, one {# yükleme başarısız oldu} other {# yükleme başarısız oldu}}",
+                "attached": "{count, plural, one {# dosya eklendi} other {# dosya eklendi}}"
             },
             "uploadingPercent": "Yükleniyor: yüzde {progress}",
             "uploadFailed": "Yükleme başarısız oldu",
@@ -14307,8 +14307,8 @@
                 "collapseTitle": "{name}: daraltmak için tıklayın",
                 "remove": "{name} klasörünü kaldır",
                 "failed": "Başarısız: {failed} / {count}",
-                "uploading": "%{progress} · {count, plural, other {# dosya}}",
-                "ready": "{count, plural, other {# dosya}} · {size}"
+                "uploading": "%{progress} · {count, plural, one {# dosya} other {# dosya}}",
+                "ready": "{count, plural, one {# dosya} other {# dosya}} · {size}"
             },
             "preview": {
                 "dialog": "Ek önizlemesi: {name}",

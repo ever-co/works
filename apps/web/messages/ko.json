@@ -2759,7 +2759,7 @@
                 "privateCopy": "A private copy isn't connected to {upstream} on GitHub, so it can't propose pull requests there. Use a fork to contribute.",
                 "activeProposal": "This Task already has a proposal. Open it instead of starting another.",
                 "limits": {
-                    "openPerUpstream": "You already have {count, plural, one {# open pull request} other {# open pull requests}} on {upstream}.",
+                    "openPerUpstream": "{upstream}에 이미 열려 있는 풀 리퀘스트가 {count, plural, other {#개}} 있습니다.",
                     "window": "You've reached this limit for now (limit: {count} per 24 hours). Next one available at {time}."
                 }
             },
@@ -3035,7 +3035,7 @@
                 "installFailed": "설치 실패"
             },
             "custom": {
-                "summary": "{count, plural, =0 {직접 작성한 기술이 아직 없습니다.} =1 {직접 작성한 기술이 1개 있습니다.} other {직접 작성한 기술이 #개 있습니다.}}",
+                "summary": "{count, plural, =0 {직접 작성한 기술이 아직 없습니다.} other {직접 작성한 기술 #개.}}",
                 "new": "새 기술",
                 "formTitle": "New custom Skill",
                 "title": "Title",
@@ -5437,7 +5437,7 @@
                     "expiresAt": "만료",
                     "expired": "만료됨",
                     "revoke": "취소",
-                    "rotated": "Credential rotated. The replacement token is shown once — copy it now.",
+                    "rotated": "교체됨",
                     "revoked": "등록 토큰이 취소되었습니다.",
                     "revokeTitle": "이 등록 토큰을 취소할까요?",
                     "revokeDescription": "토큰이 즉시 무효화됩니다. 이 토큰이 발급된 머신은 새 토큰을 발급할 때까지 등록할 수 없습니다.",
@@ -7363,7 +7363,7 @@
                     }
                 },
                 "entry": {
-                    "itemsSummary": "{added, plural, =0 {} other {# added}} {updated, plural, =0 {} other {# updated}}"
+                    "itemsSummary": "{added, plural, =0 {} other {#개 추가됨}} {updated, plural, =0 {} other {#개 업데이트됨}}"
                 }
             },
             "items": {
@@ -7848,7 +7848,7 @@
                     "aiNotAccepted": "{upstream} asks contributors not to submit AI-generated changes.",
                     "dcoRequired": "{upstream} requires you to sign off each commit yourself. Ever Works never adds a sign-off for you.",
                     "tooLarge": "This change is too large to propose upstream ({lines} changed lines; limit {limit}). Split it into smaller Tasks first.",
-                    "rateLimited": "You can open {count, plural, one {# pull request} other {# pull requests}} on {upstream} per day. Next one available at {time}.",
+                    "rateLimited": "{upstream}에는 하루에 풀 리퀘스트를 {count, plural, other {#개}}까지 열 수 있습니다. 다음 가능 시간: {time}.",
                     "doesNotPort": "This change depends on customisations in your fork that {upstream} doesn't have.",
                     "checksRed": "A check {upstream} documents failed: {command}.",
                     "tooManyExtraFiles": "The prepared change touches more files than the original change.",
@@ -7859,7 +7859,7 @@
                     "sourceNotMerged": "This change has to be merged into your fork before it can be proposed upstream.",
                     "excludedPath": "This change touches {path}, which {upstream} asks contributors not to change.",
                     "secretDetected": "Something in this change looks like a secret. Remove it before proposing it upstream.",
-                    "notSingleCommit": "Proposing upstream needs a single commit; this change has {count, plural, one {# commit} other {# commits}}.",
+                    "notSingleCommit": "업스트림에 제안하려면 커밋이 하나여야 합니다. 이 변경에는 커밋이 {count, plural, other {#개}} 있습니다.",
                     "fingerprintMismatch": "The change is no longer the one that was approved. Review it and approve it again.",
                     "approvalExpired": "The approval expired before the pull request was opened. Approve it again.",
                     "timedOut": "Preparation took too long.",
@@ -7867,7 +7867,7 @@
                     "publishingOff": "Publishing is switched off in your autonomy settings, so Ever Works didn't open this pull request. Turn publishing on, then propose it again.",
                     "pullRequestsDisabled": "{upstream} has switched pull requests off, so nothing can be opened there right now.",
                     "outsideContributorCap": "{upstream} limits how many pull requests people outside the project can have open at once, and you've reached it. Close or merge one of yours there, then try again.",
-                    "platformCapReached": "Ever Works has opened its daily limit of {count, plural, one {# pull request} other {# pull requests}} on {upstream}. Next one available at {time}.",
+                    "platformCapReached": "Ever Works가 {upstream}에 하루에 열 수 있는 풀 리퀘스트 한도({count, plural, other {#개}})에 도달했습니다. 다음 가능 시간: {time}.",
                     "maintainerOptOut": "{upstream} asks not to receive automated contributions, so Ever Works won't open a pull request there.",
                     "deniedUpstream": "Ever Works has been asked not to open pull requests on {upstream}.",
                     "reportInvalid": "The preparation run didn't report what it found, so nothing was proposed. Try again."
@@ -7956,9 +7956,9 @@
                     "enableBuildWorkflow": "빌드 워크플로 사용 설정"
                 },
                 "editAccessRequired": "이 작업을 하려면 이 App Work에 대한 편집 권한이 필요합니다.",
-                "resultPullRequestMerged": "{count, plural, =1 {Sync pull request merged (1 commit)} other {Sync pull request merged (# commits)}}",
+                "resultPullRequestMerged": "동기화 풀 리퀘스트를 병합했습니다({count, plural, other {커밋 #개}})",
                 "workflowHold": {
-                    "title": "Upstream changed {count, plural, =1 {1 workflow file} other {# workflow files}}. Nothing was synced.",
+                    "title": "업스트림에서 워크플로 파일 {count, plural, other {#개}}가 변경되었습니다. 아무것도 동기화하지 않았습니다.",
                     "incomplete": "Upstream's changes are too large to check every file for workflow changes. Nothing was synced.",
                     "explain": "Syncing lets these workflows run in this repository with its secrets. Review the changes first.",
                     "review": "Review the changes",
@@ -8136,7 +8136,7 @@
                         "proposalUpgrade": "Pull request #{number} upgrades to version {version}",
                         "proposalApply": "Pull request #{number} applies version {version}",
                         "baseUnknown": "The version you applied could not be read, so every difference was treated as a conflict and your values were kept.",
-                        "conflicts": "{count, plural, =1 {1 conflict: your value was kept.} other {# conflicts: your values were kept.}}",
+                        "conflicts": "{count, plural, other {충돌 #개: 사용자의 값을 유지했습니다.}}",
                         "noConflicts": "No conflicts: nothing you changed is touched.",
                         "proposed": "the Blueprint proposes {value}",
                         "unchanged": "Your App spec already matches the latest Blueprint version.",
@@ -10224,9 +10224,9 @@
                         "pasteLabel": "Contents",
                         "fileLabel": "Or pick a file:",
                         "preview": "Preview changes",
-                        "import": "{count, plural, =0 {Nothing to import} one {Import # change} other {Import # changes}}",
+                        "import": "{count, plural, =0 {가져올 항목 없음} other {변경 사항 #개 가져오기}}",
                         "cancel": "Cancel",
-                        "imported": "{count, plural, =0 {Nothing changed} one {# value imported} other {# values imported}}",
+                        "imported": "{count, plural, =0 {변경된 항목 없음} other {값 #개를 가져왔습니다}}",
                         "failed": "Couldn't import: {reason}",
                         "summary": "{add} new · {replace} replaced · {remove} removed · {refused} refused",
                         "undeclared": "The App spec doesn't declare {names}. Remove those lines to import the rest.",

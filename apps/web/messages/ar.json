@@ -389,11 +389,11 @@
                 "organizations": "المؤسسات: {names}",
                 "outcome": {
                     "workspaceDeleted": "أنت العضو الوحيد فيها: تُحذف مساحة العمل ومؤسساتها وكل محتوياتها.",
-                    "workspaceTransferred": "{count, plural, one {يعمل هنا شخص آخر واحد} two {يعمل هنا شخصان آخران} few {يعمل هنا # أشخاص آخرين} many {يعمل هنا # شخصًا آخر} other {يعمل هنا # شخص آخر}}. تبقى مساحة العمل ومحتواها، وتنتقل ملكيتها إلى {newOwner}. لا يُحذف سوى حسابك أنت وبياناتك الشخصية.",
+                    "workspaceTransferred": "{count, plural, zero {يعمل هنا # شخص آخر} one {يعمل هنا شخص آخر واحد} two {يعمل هنا شخصان آخران} few {يعمل هنا # أشخاص آخرين} many {يعمل هنا # شخصًا آخر} other {يعمل هنا # شخص آخر}}. تبقى مساحة العمل ومحتواها، وتنتقل ملكيتها إلى {newOwner}. لا يُحذف سوى حسابك أنت وبياناتك الشخصية.",
                     "accountRemoved": "ستغادر مساحة العمل هذه. ما أنشأته فيها يبقى معها ويُسلَّم إلى مالكها، وتُحذف عضويتك وبياناتك الشخصية."
                 },
                 "soleOwnerWarning": "أنت المالك الوحيد. تنتقل الملكية، ومعها التحكم في الفوترة والأعضاء، إلى {newOwner}. إذا كنت تفضّل اختيار شخص آخر، فافعل ذلك أولًا.",
-                "worksKept": "يبقى في مساحة عمل لن تُحذف {count, plural, one {Work واحد أنشأته} two {اثنان من الـ Works التي أنشأتها} few {# من الـ Works التي أنشأتها} many {# من الـ Works التي أنشأتها} other {# من الـ Works التي أنشأتها}}.",
+                "worksKept": "يبقى في مساحة عمل لن تُحذف {count, plural, zero {# من الـ Works التي أنشأتها} one {Work واحد أنشأته} two {اثنان من الـ Works التي أنشأتها} few {# من الـ Works التي أنشأتها} many {# من الـ Works التي أنشأتها} other {# من الـ Works التي أنشأتها}}.",
                 "keptTitle": "يُحتفظ به",
                 "kept": {
                     "invoices": "الفواتير وسجلات الدفع، ويحتفظ بها مزود الدفع الذي نتعامل معه وفقًا لما يقتضيه القانون",
@@ -2435,7 +2435,7 @@
                 "post": "نشر",
                 "draftPlaceholder": "اكتب رسالة. استخدم @agent-slug لإخطار وكيل.",
                 "attachments": "المرفقات",
-                "fileCount": "{count, plural, one {1 ملف} other {# ملفات}}",
+                "fileCount": "{count, plural, zero {# ملف} one {ملف واحد} two {ملفان} few {# ملفات} many {# ملفًا} other {# ملف}}",
                 "dropFiles": "اسحب وأفلت ملفًا هنا أو",
                 "browse": "تصفح",
                 "uploading": "جاري الرفع...",
@@ -2790,7 +2790,7 @@
                 "privateCopy": "A private copy isn't connected to {upstream} on GitHub, so it can't propose pull requests there. Use a fork to contribute.",
                 "activeProposal": "This Task already has a proposal. Open it instead of starting another.",
                 "limits": {
-                    "openPerUpstream": "You already have {count, plural, one {# open pull request} other {# open pull requests}} on {upstream}.",
+                    "openPerUpstream": "لديك بالفعل {count, plural, zero {# طلب سحب مفتوح} one {طلب سحب مفتوح واحد} two {طلبا سحب مفتوحان} few {# طلبات سحب مفتوحة} many {# طلب سحب مفتوحًا} other {# طلب سحب مفتوح}} على {upstream}.",
                     "window": "You've reached this limit for now (limit: {count} per 24 hours). Next one available at {time}."
                 }
             },
@@ -2987,7 +2987,7 @@
                 "installFailed": "فشل التثبيت"
             },
             "custom": {
-                "summary": "{count, plural, =0 {لا توجد مهارات مكتوبة بخط اليد بعد.} =1 {1 مهارة مكتوبة بخط اليد.} other {# مهارات مكتوبة بخط اليد.}}",
+                "summary": "{count, plural, =0 {لا توجد مهارات مكتوبة يدويًا بعد.} one {مهارة واحدة مكتوبة يدويًا.} two {مهارتان مكتوبتان يدويًا.} few {# مهارات مكتوبة يدويًا.} many {# مهارة مكتوبة يدويًا.} other {# مهارة مكتوبة يدويًا.}}",
                 "new": "مهارة جديدة",
                 "formTitle": "مهارة مخصصة جديدة",
                 "title": "العنوان",
@@ -3883,7 +3883,7 @@
                         "build-in-flight": "لا يمكن الحذف أثناء البناء. انتظر حتى ينتهي.",
                         "unknown": "لا يمكن حذف هذه الفكرة الآن."
                     },
-                    "unlinksWorks": "{count, plural, one {هذه الفكرة مرتبطة بـ Work واحد. سيتم الاحتفاظ به — تتم إزالة الرابط فقط.} two {هذه الفكرة مرتبطة بـ Work اثنين. سيتم الاحتفاظ بهما — تتم إزالة الرابط فقط.} few {هذه الفكرة مرتبطة بـ # من Works. سيتم الاحتفاظ بها — تتم إزالة الرابط فقط.} many {هذه الفكرة مرتبطة بـ # من Works. سيتم الاحتفاظ بها — تتم إزالة الرابط فقط.} other {هذه الفكرة مرتبطة بـ # من Works. سيتم الاحتفاظ بها — تتم إزالة الرابط فقط.}}"
+                    "unlinksWorks": "{count, plural, zero {هذه الفكرة مرتبطة بـ # من Works. سيتم الاحتفاظ بها — تتم إزالة الرابط فقط.} one {هذه الفكرة مرتبطة بـ Work واحد. سيتم الاحتفاظ به — تتم إزالة الرابط فقط.} two {هذه الفكرة مرتبطة بـ Work اثنين. سيتم الاحتفاظ بهما — تتم إزالة الرابط فقط.} few {هذه الفكرة مرتبطة بـ # من Works. سيتم الاحتفاظ بها — تتم إزالة الرابط فقط.} many {هذه الفكرة مرتبطة بـ # من Works. سيتم الاحتفاظ بها — تتم إزالة الرابط فقط.} other {هذه الفكرة مرتبطة بـ # من Works. سيتم الاحتفاظ بها — تتم إزالة الرابط فقط.}}"
                 },
                 "toasts": {
                     "built": "تم بناء Work من هذه الفكرة",
@@ -5677,7 +5677,7 @@
                     "expiresAt": "تاريخ الانتهاء",
                     "expired": "منتهي الصلاحية",
                     "revoke": "إبطال",
-                    "rotated": "Credential rotated. The replacement token is shown once — copy it now.",
+                    "rotated": "تم التدوير",
                     "revoked": "تم إبطال رمز التسجيل.",
                     "revokeTitle": "هل تريد إبطال رمز التسجيل هذا؟",
                     "revokeDescription": "يتوقف الرمز عن العمل فورًا. لن تتمكن الآلة التي أُنشئ لها من التسجيل حتى تصدر رمزًا جديدًا.",
@@ -6319,7 +6319,7 @@
                 "none": "لا شيء",
                 "rejected": "مرفوضة",
                 "rejectedHelp": "تعذّر تحميل هذه الحزمة، لذا فهي لا تضيف شيئاً. وهي مدرجة لأن أحدهم أضافها عمداً.",
-                "rejectedHeading": "{count, plural, one {حزمة مرفوضة واحدة} two {حزمتان مرفوضتان} few {# حزم مرفوضة} many {# حزمة مرفوضة} other {# حزمة مرفوضة}}",
+                "rejectedHeading": "{count, plural, zero {# حزمة مرفوضة} one {حزمة مرفوضة واحدة} two {حزمتان مرفوضتان} few {# حزم مرفوضة} many {# حزمة مرفوضة} other {# حزمة مرفوضة}}",
                 "shadowedHeading": "حزم محجوبة",
                 "shadowedHelp": "تعلن هذه الحزم اسماً وفّره دليل سابق بالفعل، لذا يُستخدم الأول فقط.",
                 "severity": {
@@ -7362,9 +7362,9 @@
                 },
                 "progress": {
                     "generating": "جاري توليد المقارنات: {completed} / {total} مكتمل",
-                    "error": "{count, plural, one {# خطأ} other {# أخطاء}}",
-                    "stopped": "تم الإيقاف. تم توليد {count, plural, one {# comparison} other {# comparisons}} مع {errors, plural, one {# خطأ} other {# أخطاء}}.",
-                    "done": "انتهى! تم توليد {count, plural, one {# comparison} other {# comparisons}}.",
+                    "error": "{count, plural, zero {# خطأ} one {خطأ واحد} two {خطآن} few {# أخطاء} many {# خطأً} other {# خطأ}}",
+                    "stopped": "تم الإيقاف. تم توليد {count, plural, zero {# مقارنة} one {مقارنة واحدة} two {مقارنتين} few {# مقارنات} many {# مقارنة} other {# مقارنة}} مع {errors, plural, zero {# خطأ} one {خطأ واحد} two {خطأين} few {# أخطاء} many {# خطأً} other {# خطأ}}.",
+                    "done": "انتهى! تم توليد {count, plural, zero {# مقارنة} one {مقارنة واحدة} two {مقارنتين} few {# مقارنات} many {# مقارنة} other {# مقارنة}}.",
                     "stages": {
                         "researching": "البحث في {itemA} مقابل {itemB}...",
                         "analyzing": "تحليل بيانات المقارنة...",
@@ -7386,7 +7386,7 @@
                 },
                 "generateAllDialog": {
                     "title": "توليد جميع المقارنات",
-                    "confirmation": "توليد {count} متبقي {count, plural, one {comparison} other {comparisons}}؟ قد يستغرق هذا عدة دقائق. يمكنك التوقف في أي وقت."
+                    "confirmation": "هل تريد توليد {count, plural, zero {# مقارنة متبقية} one {المقارنة المتبقية} two {المقارنتين المتبقيتين} few {# مقارنات متبقية} many {# مقارنة متبقية} other {# مقارنة متبقية}}؟ قد يستغرق هذا عدة دقائق. يمكنك التوقف في أي وقت."
                 },
                 "toast": {
                     "selectTwo": "يرجى اختيار عنصرين للمقارنة",
@@ -7603,7 +7603,7 @@
                     }
                 },
                 "entry": {
-                    "itemsSummary": "{added, plural, =0 {} other {# added}} {updated, plural, =0 {} other {# updated}}"
+                    "itemsSummary": "{added, plural, =0 {} one {أُضيف عنصر واحد} two {أُضيف عنصران} few {أُضيفت # عناصر} many {أُضيف # عنصرًا} other {أُضيف # عنصر}} {updated, plural, =0 {} one {حُدّث عنصر واحد} two {حُدّث عنصران} few {حُدّثت # عناصر} many {حُدّث # عنصرًا} other {حُدّث # عنصر}}"
                 }
             },
             "items": {
@@ -8068,7 +8068,7 @@
                     "processing": "معالجة..."
                 },
                 "progress": "التقدم",
-                "itemsGenerated": "{count, plural, one {تم إنشاء عنصر واحد} two {تم إنشاء عنصرين} few {تم إنشاء # عناصر} many {تم إنشاء # عنصرًا} other {تم إنشاء # عنصر}}",
+                "itemsGenerated": "{count, plural, zero {تم إنشاء # عنصر} one {تم إنشاء عنصر واحد} two {تم إنشاء عنصرين} few {تم إنشاء # عناصر} many {تم إنشاء # عنصرًا} other {تم إنشاء # عنصر}}",
                 "closeNote": "قد يستغرق هذا بضع دقائق. يمكنك إغلاق هذه الصفحة والعودة لاحقًا.",
                 "showLogs": "إظهار سجلات الخطوات",
                 "hideLogs": "إخفاء سجلات الخطوات",
@@ -8088,7 +8088,7 @@
                     "aiNotAccepted": "{upstream} asks contributors not to submit AI-generated changes.",
                     "dcoRequired": "{upstream} requires you to sign off each commit yourself. Ever Works never adds a sign-off for you.",
                     "tooLarge": "This change is too large to propose upstream ({lines} changed lines; limit {limit}). Split it into smaller Tasks first.",
-                    "rateLimited": "You can open {count, plural, one {# pull request} other {# pull requests}} on {upstream} per day. Next one available at {time}.",
+                    "rateLimited": "يمكنك فتح {count, plural, zero {# طلب سحب} one {طلب سحب واحد} two {طلبي سحب} few {# طلبات سحب} many {# طلب سحب} other {# طلب سحب}} يوميًا على {upstream}. يمكن فتح الطلب التالي في {time}.",
                     "doesNotPort": "This change depends on customisations in your fork that {upstream} doesn't have.",
                     "checksRed": "A check {upstream} documents failed: {command}.",
                     "tooManyExtraFiles": "The prepared change touches more files than the original change.",
@@ -8099,7 +8099,7 @@
                     "sourceNotMerged": "This change has to be merged into your fork before it can be proposed upstream.",
                     "excludedPath": "This change touches {path}, which {upstream} asks contributors not to change.",
                     "secretDetected": "Something in this change looks like a secret. Remove it before proposing it upstream.",
-                    "notSingleCommit": "Proposing upstream needs a single commit; this change has {count, plural, one {# commit} other {# commits}}.",
+                    "notSingleCommit": "يتطلب الاقتراح على المصدر الأصلي commit واحدًا فقط، وهذا التغيير يحتوي على {count, plural, zero {# commit} one {commit واحد} two {اثنين من الـcommits} few {# commits} many {# commit} other {# commit}}.",
                     "fingerprintMismatch": "The change is no longer the one that was approved. Review it and approve it again.",
                     "approvalExpired": "The approval expired before the pull request was opened. Approve it again.",
                     "timedOut": "Preparation took too long.",
@@ -8107,7 +8107,7 @@
                     "publishingOff": "Publishing is switched off in your autonomy settings, so Ever Works didn't open this pull request. Turn publishing on, then propose it again.",
                     "pullRequestsDisabled": "{upstream} has switched pull requests off, so nothing can be opened there right now.",
                     "outsideContributorCap": "{upstream} limits how many pull requests people outside the project can have open at once, and you've reached it. Close or merge one of yours there, then try again.",
-                    "platformCapReached": "Ever Works has opened its daily limit of {count, plural, one {# pull request} other {# pull requests}} on {upstream}. Next one available at {time}.",
+                    "platformCapReached": "بلغ Ever Works حده اليومي وهو {count, plural, zero {# طلب سحب} one {طلب سحب واحد} two {طلبا سحب} few {# طلبات سحب} many {# طلب سحب} other {# طلب سحب}} على {upstream}. يمكن فتح الطلب التالي في {time}.",
                     "maintainerOptOut": "{upstream} asks not to receive automated contributions, so Ever Works won't open a pull request there.",
                     "deniedUpstream": "Ever Works has been asked not to open pull requests on {upstream}.",
                     "reportInvalid": "The preparation run didn't report what it found, so nothing was proposed. Try again."
@@ -8147,16 +8147,16 @@
                 "syncLimitReached": "لقد زامنت 6 مرات هذه الساعة. حاول مرة أخرى في {time}.",
                 "alreadyRunning": "هناك مزامنة قيد التشغيل بالفعل.",
                 "upToDate": "محدَّث مع المصدر الأصلي",
-                "behind": "{count, plural, =1 {تغيير واحد متأخر عن المصدر الأصلي} other {# تغيير متأخر عن المصدر الأصلي}}",
+                "behind": "{count, plural, zero {# تغيير متأخر عن المصدر الأصلي} one {تغيير واحد متأخر عن المصدر الأصلي} two {تغييران متأخران عن المصدر الأصلي} few {# تغييرات متأخرة عن المصدر الأصلي} many {# تغييرًا متأخرًا عن المصدر الأصلي} other {# تغيير متأخر عن المصدر الأصلي}}",
                 "aheadAndBehind": "{ahead} متقدم، {behind} متأخر عن المصدر الأصلي",
-                "ahead": "{count, plural, =1 {تغيير واحد متقدم على المصدر الأصلي} other {# تغيير متقدم على المصدر الأصلي}}",
+                "ahead": "{count, plural, zero {# تغيير متقدم على المصدر الأصلي} one {تغيير واحد متقدم على المصدر الأصلي} two {تغييران متقدمان على المصدر الأصلي} few {# تغييرات متقدمة على المصدر الأصلي} many {# تغييرًا متقدمًا على المصدر الأصلي} other {# تغيير متقدم على المصدر الأصلي}}",
                 "unknown": "التباعد غير معروف",
                 "checkedAgo": "فُحص {ago}",
                 "lastSynced": "آخر مزامنة {ago}",
                 "notSyncedYet": "لم تتم المزامنة بعد",
                 "nextSync": "المزامنة التالية {when}",
                 "resultUpToDate": "محدَّث بالفعل",
-                "resultFastForwarded": "{count, plural, =1 {تمت مزامنة تغيير واحد من المصدر الأصلي} other {تمت مزامنة # تغيير من المصدر الأصلي}}",
+                "resultFastForwarded": "{count, plural, zero {تمت مزامنة # تغيير من المصدر الأصلي} one {تمت مزامنة تغيير واحد من المصدر الأصلي} two {تمت مزامنة تغييرين من المصدر الأصلي} few {تمت مزامنة # تغييرات من المصدر الأصلي} many {تمت مزامنة # تغييرًا من المصدر الأصلي} other {تمت مزامنة # تغيير من المصدر الأصلي}}",
                 "resultPullRequestOpened": "تم فتح طلب سحب لمزامنة {count} تغيير",
                 "resultPullRequestUpdated": "تم تحديث طلب السحب الخاص بالمزامنة ({count} تغيير)",
                 "resultLicenseChanged": "غيّر المصدر الأصلي رخصته إلى {spdx}. راجع طلب السحب قبل الدمج.",
@@ -8165,7 +8165,7 @@
                 "openTheTask": "افتح المهمة",
                 "resultFailed": "فشلت المزامنة: {reason}",
                 "openPullRequest": "افتح طلب السحب",
-                "workflowsDisabled": "{count, plural, =1 {تم تعطيل سير عمل موروث واحد} other {تم تعطيل # سير عمل موروث}}",
+                "workflowsDisabled": "{count, plural, zero {تم تعطيل # من سير العمل الموروثة} one {تم تعطيل سير عمل موروث واحد} two {تم تعطيل اثنين من سير العمل الموروثة} few {تم تعطيل # من سير العمل الموروثة} many {تم تعطيل # من سير العمل الموروثة} other {تم تعطيل # من سير العمل الموروثة}}",
                 "workflowsShow": "عرض",
                 "workflowsHide": "إخفاء",
                 "workflowsNote": "سير العمل المضاف لاحقًا — عبر مزامنة من المصدر الأصلي أو طلب سحب — يُوقف بعد كل مزامنة. لا تفعّل أيًّا منها في GitHub إلا إذا كنت تثق به.",
@@ -8196,9 +8196,9 @@
                     "enableBuildWorkflow": "فعّل سير عمل البناء"
                 },
                 "editAccessRequired": "تحتاج إلى صلاحية التعديل على عمل App هذا للقيام بذلك.",
-                "resultPullRequestMerged": "{count, plural, =1 {Sync pull request merged (1 commit)} other {Sync pull request merged (# commits)}}",
+                "resultPullRequestMerged": "تم دمج طلب السحب الخاص بالمزامنة ({count, plural, zero {# تغيير} one {تغيير واحد} two {تغييران} few {# تغييرات} many {# تغييرًا} other {# تغيير}})",
                 "workflowHold": {
-                    "title": "Upstream changed {count, plural, =1 {1 workflow file} other {# workflow files}}. Nothing was synced.",
+                    "title": "غيّر المصدر الأصلي {count, plural, zero {# ملف سير عمل} one {ملف سير عمل واحدًا} two {ملفي سير عمل} few {# ملفات سير عمل} many {# ملف سير عمل} other {# ملف سير عمل}}. لم تتم مزامنة أي شيء.",
                     "incomplete": "Upstream's changes are too large to check every file for workflow changes. Nothing was synced.",
                     "explain": "Syncing lets these workflows run in this repository with its secrets. Review the changes first.",
                     "review": "Review the changes",
@@ -8225,8 +8225,8 @@
                 "appSpec": {
                     "statusValid": "مواصفات التطبيق صالحة.",
                     "statusMeta": "التزام {sha} · تم التحقق {ago}",
-                    "statusWarnings": "مواصفات التطبيق صالحة، مع {count, plural, =1 {تحذير واحد} other {# تحذيرات}}.",
-                    "statusInvalid": "تحتوي مواصفات التطبيق على {branch} على {count, plural, =1 {خطأ واحد} other {# أخطاء}}.",
+                    "statusWarnings": "مواصفات التطبيق صالحة، مع {count, plural, zero {# تحذير} one {تحذير واحد} two {تحذيرين} few {# تحذيرات} many {# تحذيرًا} other {# تحذير}}.",
+                    "statusInvalid": "تحتوي مواصفات التطبيق على {branch} على {count, plural, zero {# خطأ} one {خطأ واحد} two {خطأين} few {# أخطاء} many {# خطأً} other {# خطأ}}.",
                     "statusInvalidRunning": "لا يزال يتم تشغيل آخر مواصفات صالحة من التزام {sha}. لن يتم بناء أو نشر أي شيء جديد حتى يتم إصلاح الأخطاء.",
                     "statusInvalidNothing": "لا يمكن بناء أو نشر أي شيء حتى يتم إصلاح الأخطاء.",
                     "statusMissing": "لا توجد مواصفات تطبيق بعد.",
@@ -8376,7 +8376,7 @@
                         "proposalUpgrade": "Pull request #{number} upgrades to version {version}",
                         "proposalApply": "Pull request #{number} applies version {version}",
                         "baseUnknown": "The version you applied could not be read, so every difference was treated as a conflict and your values were kept.",
-                        "conflicts": "{count, plural, =1 {1 conflict: your value was kept.} other {# conflicts: your values were kept.}}",
+                        "conflicts": "{count, plural, zero {# تعارض: تم الاحتفاظ بقيمك.} one {تعارض واحد: تم الاحتفاظ بقيمتك.} two {تعارضان: تم الاحتفاظ بقيمتيك.} few {# تعارضات: تم الاحتفاظ بقيمك.} many {# تعارضًا: تم الاحتفاظ بقيمك.} other {# تعارض: تم الاحتفاظ بقيمك.}}",
                         "noConflicts": "No conflicts: nothing you changed is touched.",
                         "proposed": "the Blueprint proposes {value}",
                         "unchanged": "Your App spec already matches the latest Blueprint version.",
@@ -9630,7 +9630,7 @@
                         "renameLinkedFromLocked": "توجد مستندات مقفلة ترتبط بهذا المستند. ألغِ قفلها أولًا حتى يمكن تحديث روابطها.",
                         "renameOrgDocumentPath": "هذا المسار يخص مستندًا يرثه هذا الـ Work من منظمته. إعادة التسمية إليه أو منه غير مدعومة.",
                         "renamePathNesting": "لا يمكن تخزين مستند داخل مسار مستند آخر (ولا أن يحتوي مستندات أخرى تحت مساره).",
-                        "renameLinksSkipped": "تمت إعادة التسمية. {count, plural, one {مستند واحد ما زال يرتبط} two {مستندان ما زالا يرتبطان} few {# مستندات ما زالت ترتبط} many {# مستندًا ما زال يرتبط} other {# مستند ما زال يرتبط}} بالمسار القديم: {paths}",
+                        "renameLinksSkipped": "تمت إعادة التسمية. {count, plural, zero {# مستند ما زال يرتبط} one {مستند واحد ما زال يرتبط} two {مستندان ما زالا يرتبطان} few {# مستندات ما زالت ترتبط} many {# مستندًا ما زال يرتبط} other {# مستند ما زال يرتبط}} بالمسار القديم: {paths}",
                         "renameForbidden": "لا يمكنك إعادة تسمية هذا المستند: إما أنه مقفل، أو أنه لا يمكنك تحرير هذا الـ Work.",
                         "renameNotFound": "لم يعد هذا المستند موجودًا. أعد تحميل الصفحة.",
                         "renameFailed": "تعذّرت إعادة تسمية المستند. حاول مرة أخرى.",
@@ -9944,7 +9944,7 @@
                     "workflowEditedByHand": "عُدّل سير عمل البناء يدويًا.",
                     "workflowWriteFailed": "تعذّر على Ever Works كتابة سير عمل البناء في المستودع. توجد قاعدة في هذا المستودع ترفض التغيير.",
                     "actionsDisabled": "GitHub Actions متوقف لهذا المستودع.",
-                    "missingBuildValues": "بانتظار {count, plural, =1 {قيمة بناء واحدة} two {قيمتي بناء} few {# قيم بناء} many {# قيمة بناء} other {# قيمة بناء}}: {names}",
+                    "missingBuildValues": "بانتظار {count, plural, zero {# قيمة بناء} =1 {قيمة بناء واحدة} two {قيمتي بناء} few {# قيم بناء} many {# قيمة بناء} other {# قيمة بناء}}: {names}",
                     "runnerTooSmall": "يحتاج هذا البناء إلى {needed} لكن المشغّل الخاص بالمستودعات {visibility} يسمح بـ{max}.",
                     "tooManyBuildValues": "يستخدم هذا البناء {count} من قيم البناء؛ والحد الأقصى المسموح به 50.",
                     "buildValueTooLarge": "{name} كبير جدًا لتمريره إلى عملية بناء (الحد الأقصى 48 KB).",
@@ -10049,7 +10049,7 @@
                     "deployable": "قابل للنشر",
                     "yes": "نعم",
                     "buildValues": "قيم البناء",
-                    "buildValuesValue": "{count, plural, =1 {قيمة واحدة متزامنة} two {قيمتان متزامنتان} few {# قيم متزامنة} many {# قيمة متزامنة} other {# قيمة متزامنة}}: {names}",
+                    "buildValuesValue": "{count, plural, zero {# قيمة متزامنة} =1 {قيمة واحدة متزامنة} two {قيمتان متزامنتان} few {# قيم متزامنة} many {# قيمة متزامنة} other {# قيمة متزامنة}}: {names}",
                     "noBuildValues": "لا شيء",
                     "receipt": "الإيصال",
                     "verification": "التحقق",
@@ -10080,7 +10080,7 @@
                 },
                 "errors": {
                     "loadFailed": "تعذّر تحميل عمليات البناء. جرّب تحديث الصفحة.",
-                    "rebuildRateLimited": "بدأت عددًا كبيرًا جدًا من عمليات البناء خلال هذه الساعة. حاول مرة أخرى بعد {minutes, plural, =1 {دقيقة واحدة} two {دقيقتين} few {# دقائق} many {# دقيقة} other {# دقيقة}}.",
+                    "rebuildRateLimited": "بدأت عددًا كبيرًا جدًا من عمليات البناء خلال هذه الساعة. حاول مرة أخرى بعد {minutes, plural, zero {# دقيقة} =1 {دقيقة واحدة} two {دقيقتين} few {# دقائق} many {# دقيقة} other {# دقيقة}}.",
                     "commitNotReachable": "هذا الـcommit غير موجود في الفرع المتتبَّع.",
                     "nothingToBuild": "يشغّل عمل App هذا صورة منشورة، لذا لا يوجد ما يُبنى.",
                     "notCancellable": "انتهى هذا البناء بالفعل، لذا لا يمكن إلغاؤه.",
@@ -10175,7 +10175,7 @@
                 "source": "المصدر",
                 "buildsLink": "عرض عمليات البناء",
                 "buildsHint": "تستمر عمليات البناء أيًّا كانت الوجهة.",
-                "stale": "آخر فحص قبل {minutes, plural, =1 {دقيقة واحدة} two {دقيقتين} few {# دقائق} many {# دقيقة} other {# دقيقة}}",
+                "stale": "آخر فحص قبل {minutes, plural, zero {# دقيقة} =1 {دقيقة واحدة} two {دقيقتين} few {# دقائق} many {# دقيقة} other {# دقيقة}}",
                 "status": {
                     "notDeployed": "غير منشور",
                     "live": "يعمل",
@@ -10405,7 +10405,7 @@
                     "title": "البيئة",
                     "description": "القيم التي يعمل بها هذا التطبيق. لا تُعرض القيم السرية أبدًا — فقط ما إذا كانت معيّنة.",
                     "summary": "تم تعيين {set} من {total}",
-                    "missingRequired": "{count, plural, one {قيمة مطلوبة واحدة مفقودة} two {قيمتان مطلوبتان مفقودتان} few {# قيم مطلوبة مفقودة} many {# قيمة مطلوبة مفقودة} other {# قيمة مطلوبة مفقودة}}",
+                    "missingRequired": "{count, plural, zero {# قيمة مطلوبة مفقودة} one {قيمة مطلوبة واحدة مفقودة} two {قيمتان مطلوبتان مفقودتان} few {# قيم مطلوبة مفقودة} many {# قيمة مطلوبة مفقودة} other {# قيمة مطلوبة مفقودة}}",
                     "loading": "جارٍ قراءة البيئة…",
                     "unavailable": "لا يمكن تعديل قيم البيئة على هذا المثيل بعد.",
                     "error": "تعذّرت قراءة البيئة. أعد تحميل الصفحة للمحاولة مجددًا.",
@@ -10464,9 +10464,9 @@
                         "pasteLabel": "Contents",
                         "fileLabel": "Or pick a file:",
                         "preview": "Preview changes",
-                        "import": "{count, plural, =0 {Nothing to import} one {Import # change} other {Import # changes}}",
+                        "import": "{count, plural, =0 {لا شيء للاستيراد} one {استيراد تغيير واحد} two {استيراد تغييرين} few {استيراد # تغييرات} many {استيراد # تغييرًا} other {استيراد # تغيير}}",
                         "cancel": "Cancel",
-                        "imported": "{count, plural, =0 {Nothing changed} one {# value imported} other {# values imported}}",
+                        "imported": "{count, plural, =0 {لم يتغير شيء} one {تم استيراد قيمة واحدة} two {تم استيراد قيمتين} few {تم استيراد # قيم} many {تم استيراد # قيمة} other {تم استيراد # قيمة}}",
                         "failed": "Couldn't import: {reason}",
                         "summary": "{add} new · {replace} replaced · {remove} removed · {refused} refused",
                         "undeclared": "The App spec doesn't declare {names}. Remove those lines to import the rest.",
@@ -10519,7 +10519,7 @@
                     "empty": "لا تُعلن مواصفات هذا التطبيق عن أي تبعيات.",
                     "provider": "المزوّد: {label}",
                     "size": "{size} GiB",
-                    "attempts": "{count, plural, one {محاولة واحدة} two {محاولتان} few {# محاولات} many {# محاولة} other {# محاولة}}",
+                    "attempts": "{count, plural, zero {# محاولة} one {محاولة واحدة} two {محاولتان} few {# محاولات} many {# محاولة} other {# محاولة}}",
                     "noReason": "لم يُسجَّل أي سبب.",
                     "deployRetries": "يعيد النشر من جديد المحاولة تلقائيًا — أو اضغط «إعادة المحاولة» الآن.",
                     "retry": "إعادة المحاولة",
@@ -12218,7 +12218,7 @@
                 "unavailable": "البحث غير متاح",
                 "configure": "تكوين مزود البحث",
                 "noResults": "لم يتم العثور على نتائج",
-                "moreResults": "{count, plural, one {+# نتيجة أخرى} two {+# نتيجتان أخريان} few {+# نتائج أخرى} many {+# نتيجة أخرى} other {+# نتيجة أخرى}}"
+                "moreResults": "{count, plural, zero {+# نتيجة أخرى} one {+# نتيجة أخرى} two {+# نتيجتان أخريان} few {+# نتائج أخرى} many {+# نتيجة أخرى} other {+# نتيجة أخرى}}"
             },
             "inCanvas": "في اللوحة",
             "stats": {
@@ -14247,9 +14247,9 @@
         },
         "promptComposer": {
             "status": {
-                "uploading": "{count, plural, one {جارٍ رفع ملف واحد} two {جارٍ رفع ملفين} few {جارٍ رفع # ملفات} many {جارٍ رفع # ملفًا} other {جارٍ رفع # ملف}}",
-                "failed": "{count, plural, one {فشل رفع ملف واحد} two {فشل رفع ملفين} few {فشل رفع # ملفات} many {فشل رفع # ملفًا} other {فشل رفع # ملف}}",
-                "attached": "{count, plural, one {تم إرفاق ملف واحد} two {تم إرفاق ملفين} few {تم إرفاق # ملفات} many {تم إرفاق # ملفًا} other {تم إرفاق # ملف}}"
+                "uploading": "{count, plural, zero {جارٍ رفع # ملف} one {جارٍ رفع ملف واحد} two {جارٍ رفع ملفين} few {جارٍ رفع # ملفات} many {جارٍ رفع # ملفًا} other {جارٍ رفع # ملف}}",
+                "failed": "{count, plural, zero {فشل رفع # ملف} one {فشل رفع ملف واحد} two {فشل رفع ملفين} few {فشل رفع # ملفات} many {فشل رفع # ملفًا} other {فشل رفع # ملف}}",
+                "attached": "{count, plural, zero {تم إرفاق # ملف} one {تم إرفاق ملف واحد} two {تم إرفاق ملفين} few {تم إرفاق # ملفات} many {تم إرفاق # ملفًا} other {تم إرفاق # ملف}}"
             },
             "uploadingPercent": "جارٍ الرفع: {progress} بالمئة",
             "uploadFailed": "فشل الرفع",
@@ -14306,8 +14306,8 @@
                 "collapseTitle": "{name} — انقر للطي",
                 "remove": "إزالة المجلد {name}",
                 "failed": "فشل {failed} من {count}",
-                "uploading": "{progress}% · {count, plural, one {ملف واحد} two {ملفان} few {# ملفات} many {# ملفًا} other {# ملف}}",
-                "ready": "{count, plural, one {ملف واحد} two {ملفان} few {# ملفات} many {# ملفًا} other {# ملف}} · {size}"
+                "uploading": "{progress}% · {count, plural, zero {# ملف} one {ملف واحد} two {ملفان} few {# ملفات} many {# ملفًا} other {# ملف}}",
+                "ready": "{count, plural, zero {# ملف} one {ملف واحد} two {ملفان} few {# ملفات} many {# ملفًا} other {# ملف}} · {size}"
             },
             "preview": {
                 "dialog": "معاينة المرفق: {name}",
@@ -18280,7 +18280,7 @@
             "transferCompleted": "اكتمل نقل المستودع.",
             "transferFailed": "فشلت محاولة نقل المستودع. الدعوة مسجّلة: تواصل مع الشخص الذي دعاك لإعادة المحاولة.",
             "accessGranted": "أصبح لديك الآن وصول إلى <link>{workName}</link>.",
-            "keptRepositories": "{count, plural, one {لم يُنقل هذا المستودع وسيبقى في مكانه:} two {لم يُنقل هذان المستودعان وسيبقيان في مكانهما:} few {لم تُنقل هذه المستودعات وستبقى في أماكنها:} many {لم تُنقل هذه المستودعات وستبقى في أماكنها:} other {لم تُنقل هذه المستودعات وستبقى في أماكنها:}}",
+            "keptRepositories": "{count, plural, zero {لم تُنقل هذه المستودعات وستبقى في أماكنها:} one {لم يُنقل هذا المستودع وسيبقى في مكانه:} two {لم يُنقل هذان المستودعان وسيبقيان في مكانهما:} few {لم تُنقل هذه المستودعات وستبقى في أماكنها:} many {لم تُنقل هذه المستودعات وستبقى في أماكنها:} other {لم تُنقل هذه المستودعات وستبقى في أماكنها:}}",
             "noReason": "لم يُذكر أي سبب.",
             "goToWork": "الانتقال إلى {workName} →",
             "accepting": "جارٍ القبول…",
