@@ -10,6 +10,7 @@ import { SOURCE_META, STATUS_STYLES } from './SchedulesList';
 import { ScheduleCountdown } from './ScheduleCountdown';
 import { ScheduleHealthBadge } from './ScheduleHealthBadge';
 import { ScheduleRowMenu } from './ScheduleRowMenu';
+import { useCadenceText } from './use-cadence-text';
 
 /** Sources that record when they last fired; the others never populate it. */
 const TRACKS_LAST_RUN: ReadonlySet<ScheduleSourceType> = new Set([
@@ -45,6 +46,7 @@ export function ScheduleWorkspaceRow({
     const t = useTranslations('dashboard.schedules');
     const locale = useLocale();
     const mounted = useMounted();
+    const cadenceText = useCadenceText();
     const meta = SOURCE_META[schedule.sourceType];
     const Icon = meta.icon;
     const statusStyle = STATUS_STYLES[schedule.status] ?? STATUS_STYLES.disabled;
@@ -95,7 +97,7 @@ export function ScheduleWorkspaceRow({
                 <span className="mr-1 text-xs text-text-muted dark:text-text-muted-dark @3xl/main:hidden">
                     {t('columns.cadence')}:
                 </span>
-                {schedule.cadenceHuman || schedule.cadenceRaw || '—'}
+                {cadenceText(schedule)}
                 {localTime && (
                     <p className="text-[11px] text-text-muted dark:text-text-muted-dark">
                         {t('timezoneNote', { local: localTime })}
