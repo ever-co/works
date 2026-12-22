@@ -44,7 +44,8 @@ function ChangedFileRow({ file }: { file: FleetCheckoutChangedFile }) {
                 )}
             >
                 <span
-                    className="flex-1 truncate text-[11px] font-mono text-text dark:text-text-dark"
+                    dir="ltr"
+                    className="flex-1 truncate text-[11px] font-mono text-text dark:text-text-dark rtl:text-right"
                     title={file.path}
                 >
                     {file.previousPath ? `${file.previousPath} → ${file.path}` : file.path}
@@ -57,7 +58,10 @@ function ChangedFileRow({ file }: { file: FleetCheckoutChangedFile }) {
                         {t('binary')}
                     </span>
                 ) : counts ? (
-                    <span className="shrink-0 text-[10px] font-mono text-text-muted dark:text-text-muted-dark">
+                    <span
+                        dir="ltr"
+                        className="shrink-0 text-[10px] font-mono text-text-muted dark:text-text-muted-dark"
+                    >
                         {counts}
                     </span>
                 ) : null}

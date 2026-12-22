@@ -460,6 +460,7 @@ export function LogViewer({
                         tabIndex={0}
                         onScroll={onScroll}
                         onKeyDown={onListKey}
+                        dir="ltr"
                         className="h-[60vh] min-h-[16rem] overflow-auto font-mono text-xs focus:outline-none"
                         data-testid="fleet-logs-lines"
                     >

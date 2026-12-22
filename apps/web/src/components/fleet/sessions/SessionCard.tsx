@@ -290,7 +290,7 @@ export function SessionCard({
                 <span>{startedBy}</span>
                 <span className="inline-flex items-center gap-1 min-w-0">
                     <Folder className="w-3 h-3 shrink-0" aria-hidden="true" />
-                    <span className="truncate font-mono" title={session.cwd}>
+                    <span dir="ltr" className="truncate font-mono" title={session.cwd}>
                         {session.cwd}
                     </span>
                 </span>

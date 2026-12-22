@@ -226,6 +226,7 @@ export function FilesCopyDialog({
                             value={path}
                             onChange={(event) => setPath(event.target.value)}
                             placeholder="/"
+                            dir="ltr"
                             className="w-full rounded-md border border-border dark:border-border-dark bg-transparent px-2 py-1 font-mono"
                             data-testid="fleet-files-copy-path"
                         />

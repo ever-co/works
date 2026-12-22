@@ -141,13 +141,14 @@ export function TaskFleetBlock({
                         {checkout ? (
                             <Link
                                 href={ROUTES.DASHBOARD_FLEET_COMPUTER(checkout.nodeId, 'checkouts')}
+                                dir="ltr"
                                 className="truncate font-mono hover:underline"
                                 title={checkout.path}
                             >
                                 {checkout.path}
                             </Link>
                         ) : (
-                            <span className="truncate font-mono" title={current.cwd}>
+                            <span dir="ltr" className="truncate font-mono" title={current.cwd}>
                                 {current.cwd}
                             </span>
                         )}

@@ -477,11 +477,13 @@ function ServiceTable({
                             >
                                 <td className="px-2 py-1 font-medium">{service.name}</td>
                                 <td className="px-2 py-1 font-mono text-xs">
-                                    {service.image ?? '—'}
+                                    <bdi dir="ltr">{service.image ?? '—'}</bdi>
                                 </td>
                                 <td className="px-2 py-1">{service.state}</td>
                                 <td className="px-2 py-1">{service.health ?? '—'}</td>
-                                <td className="px-2 py-1 text-xs">{portsText(service.ports)}</td>
+                                <td className="px-2 py-1 text-xs">
+                                    <bdi dir="ltr">{portsText(service.ports)}</bdi>
+                                </td>
                                 <td className="px-2 py-1 text-xs">
                                     {service.volumes.join(', ') || '—'}
                                 </td>

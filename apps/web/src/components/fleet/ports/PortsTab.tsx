@@ -274,7 +274,10 @@ export default function PortsTab({ node }: FleetComputerTabProps) {
                                     <ChevronRight className="h-4 w-4 rtl:rotate-180" aria-hidden />
                                 )}
                                 <span>{t('otherPorts', { count: groups.other.length })}</span>
-                                <span className="truncate text-text-muted dark:text-text-muted-dark">
+                                <span
+                                    dir="ltr"
+                                    className="truncate text-text-muted dark:text-text-muted-dark"
+                                >
                                     {otherPortsLine(groups.other)}
                                 </span>
                             </button>

@@ -277,6 +277,7 @@ export function UsageBusiestCheckouts({ view }: { view: FleetUsageView }) {
                     {line.path ? (
                         <Link
                             href={ROUTES.DASHBOARD_FLEET_COMPUTER(line.nodeId, 'checkouts')}
+                            dir="ltr"
                             className="font-mono text-xs hover:underline"
                         >
                             {line.path}

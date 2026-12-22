@@ -107,7 +107,9 @@ export function LogSourceTree({
                             : 'text-text dark:text-text-dark hover:bg-surface-hover dark:hover:bg-surface-hover-dark'
                     }`}
                 >
-                    <span className="truncate font-mono">{source.label}</span>
+                    <span dir="ltr" className="truncate font-mono">
+                        {source.label}
+                    </span>
                     <span
                         className={`shrink-0 ${
                             source.failed
@@ -172,7 +174,10 @@ export function LogSourceTree({
                 <div className="space-y-2">
                     {groups.files.map((root) => (
                         <div key={root.root} className="space-y-0.5">
-                            <p className="px-2 text-[11px] text-text-muted dark:text-text-muted-dark truncate font-mono">
+                            <p
+                                dir="ltr"
+                                className="px-2 text-[11px] text-text-muted dark:text-text-muted-dark truncate font-mono rtl:text-right"
+                            >
                                 {root.root}
                             </p>
                             <ul className="space-y-0.5">{root.sources.map(item)}</ul>

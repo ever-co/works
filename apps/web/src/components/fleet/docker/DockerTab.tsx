@@ -372,7 +372,7 @@ export default function DockerTab({ node }: FleetComputerTabProps) {
                                                 </span>
                                             </td>
                                             <td className="px-3 py-1.5 font-mono text-xs">
-                                                {container.image}
+                                                <bdi dir="ltr">{container.image}</bdi>
                                             </td>
                                             <td className="px-3 py-1.5">
                                                 {busy
@@ -380,7 +380,7 @@ export default function DockerTab({ node }: FleetComputerTabProps) {
                                                     : container.status || container.state}
                                             </td>
                                             <td className="px-3 py-1.5 text-xs">
-                                                {portsText(container.ports)}
+                                                <bdi dir="ltr">{portsText(container.ports)}</bdi>
                                             </td>
                                             <td className="px-3 py-1.5 text-right tabular-nums">
                                                 {formatPercent(container.cpuPercent)}
@@ -517,7 +517,7 @@ export default function DockerTab({ node }: FleetComputerTabProps) {
                                             data-testid="fleet-docker-image"
                                         >
                                             <td className="px-3 py-1.5 font-mono text-xs">
-                                                {imageName(image)}
+                                                <bdi dir="ltr">{imageName(image)}</bdi>
                                             </td>
                                             <td className="px-3 py-1.5 font-mono text-xs">
                                                 {image.id}

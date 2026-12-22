@@ -427,6 +427,7 @@ export function SessionStartDialog({
                                             key={folder}
                                             type="button"
                                             onClick={() => setCwd(folder)}
+                                            dir="ltr"
                                             className="rounded-full border border-border dark:border-border-dark px-2 py-0.5 font-mono text-xs hover:bg-card-hover dark:hover:bg-card-hover-dark"
                                         >
                                             {folder}

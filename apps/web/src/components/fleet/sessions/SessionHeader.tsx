@@ -127,7 +127,7 @@ export function SessionHeader({
                         <span>{t(`providers.${providerKey(session.provider)}`)}</span>
                         <span className="inline-flex items-center gap-1 min-w-0">
                             <Folder className="w-3 h-3" aria-hidden="true" />
-                            <span className="truncate font-mono" title={session.cwd}>
+                            <span dir="ltr" className="truncate font-mono" title={session.cwd}>
                                 {session.cwd}
                             </span>
                         </span>

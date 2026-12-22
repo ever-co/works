@@ -497,7 +497,10 @@ export function CheckoutsPanel({ mode, nodes, initial }: CheckoutsPanelProps) {
                                       : group.label}
                             </span>
                             {group.kind === 'work' && group.repository ? (
-                                <span className="font-mono text-xs text-text-muted dark:text-text-muted-dark">
+                                <span
+                                    dir="ltr"
+                                    className="font-mono text-xs text-text-muted dark:text-text-muted-dark"
+                                >
                                     {group.repository}
                                 </span>
                             ) : null}
@@ -725,7 +728,7 @@ function CodeFolders({
                 </span>
             </div>
             {folders && folders.length > 0 ? (
-                <ul className="space-y-0.5 font-mono text-xs">
+                <ul dir="ltr" className="space-y-0.5 font-mono text-xs rtl:text-right">
                     {folders.map((folder) => (
                         <li key={folder} title={folder}>
                             {homeRelativePath(folder)}
@@ -825,7 +828,11 @@ function CheckoutRow({
                     {node?.name ?? t('row.unknownComputer')}
                 </span>
             ) : null}
-            <span className="min-w-[10rem] font-mono text-xs" title={row.path}>
+            <span
+                dir="ltr"
+                className="min-w-[10rem] font-mono text-xs rtl:text-right"
+                title={row.path}
+            >
                 {homeRelativePath(row.path)}
             </span>
             <GitLine line={row.gitLine} branch={row.branch} />
