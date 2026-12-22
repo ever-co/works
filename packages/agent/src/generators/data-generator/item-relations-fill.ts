@@ -139,7 +139,7 @@ export function toFencedPageContent(value: string): string {
 }
 
 function breakFenceTag(tag: string): string {
-    return `${tag[0]}​${tag.slice(1)}`;
+    return `${tag[0]}\u200B${tag.slice(1)}`;
 }
 
 /** The variables of {@link RELATIONS_FILL_PROMPT} for one item and its page. */
