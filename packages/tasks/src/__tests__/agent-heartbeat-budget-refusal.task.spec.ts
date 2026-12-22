@@ -141,7 +141,12 @@ describe('agentHeartbeatTask: a heartbeat its budget refused', () => {
         });
     });
 
-    const payload = { agentId: AGENT_ID, userId: OWNER, runId: RUN_ID, scheduledFor: SCHEDULED_FOR };
+    const payload = {
+        agentId: AGENT_ID,
+        userId: OWNER,
+        runId: RUN_ID,
+        scheduledFor: SCHEDULED_FOR,
+    };
     const params = { ctx: { run: { id: 'run_abc' } } };
 
     it('releases a refused scheduled heartbeat to the retry slot, keeping the count', async () => {
@@ -208,7 +213,7 @@ describe('agentHeartbeatTask: a heartbeat its budget refused', () => {
     });
 
     it('waits the hour without a period end when the refusal carries none', async () => {
-        runner.execute.mockResolvedValueOnce(refusedByBudget(undefined));
+        runner.execute.mockResolvedValueOnce({ runId: RUN_ID, status: 'budget-blocked' });
 
         await registeredConfig.run(payload, params);
 
