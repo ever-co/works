@@ -1401,16 +1401,16 @@
         },
         "agentsPage": {
             "title": "Агенты",
-            "subtitle": "Ваши коллеги ИИ. Каждый из них несет душу (кто они такие), инструкции и бюджет — и действует в рамках Миссий, Работ или вашего всего арендатора.",
+            "subtitle": "Ваши ИИ-коллеги. У каждого есть душа (кто он такой), инструкции и бюджет; каждый работает с миссиями, Works или со всем вашим рабочим пространством.",
             "newAgent": "+ Новый агент",
             "empty": {
                 "title": "Пока нет агентов.",
-                "subtitle": "Создайте своего первого агента для делегации повторяющейся работы. Агенты с областью действия на уровне арендатора действуют по всему вашему аккаунту; те, что ограничены миссией или работой, остаются сфокусированными на одной цели."
+                "subtitle": "Создайте первого агента, чтобы делегировать повторяющуюся работу. Агенты с областью действия «Рабочее пространство» действуют во всём вашем аккаунте, а ограниченные миссией или Work сосредоточены на одном объекте."
             },
             "card": {
-                "scopeTenant": "Арендатор",
+                "scopeTenant": "Рабочее пространство",
                 "scopeMission": "Миссия",
-                "scopeWork": "Работа",
+                "scopeWork": "Work",
                 "scopeIdea": "Идея",
                 "statusDraft": "Черновик",
                 "statusActive": "Активный",
@@ -1452,10 +1452,10 @@
                 "step2Title": "Назовите своего агента",
                 "nameLabel": "Имя",
                 "namePlaceholder": "например: CEO, Рецензент, Создатель контента",
-                "scopeTenantDesc": "Действует по всему вашему арендатору",
+                "scopeTenantDesc": "Действует во всём вашем рабочем пространстве",
                 "scopeMissionDesc": "Ограничен одной миссией",
-                "scopeWorkDesc": "Ограничен одной работой",
-                "scopeIdeaDesc": "Ограничена одной идеей",
+                "scopeWorkDesc": "Ограничен одним Work",
+                "scopeIdeaDesc": "Ограничен одной идеей",
                 "cancel": "Отмена",
                 "back": "Назад",
                 "next": "Далее",
@@ -1464,16 +1464,16 @@
                 "teamNone": "Без команды",
                 "reportsToLabel": "Подчиняется",
                 "reportsToNone": "Без менеджера",
-                "parentLabel": "Pick a {scope}",
+                "parentLabel": "Выберите: {scope}",
                 "parentPlaceholder": "Select…",
-                "parentRequired": "Pick a parent to continue.",
-                "noMissions": "You don't have any Missions yet — create one to scope an Agent here.",
-                "noWorks": "You don't have any Works yet — create one to scope an Agent here.",
-                "noIdeas": "You don't have any Ideas yet — add one to scope an Agent here.",
+                "parentRequired": "Чтобы продолжить, выберите миссию, Work или идею, к которой относится агент.",
+                "noMissions": "У вас пока нет миссий: создайте миссию, чтобы ограничить ею агента.",
+                "noWorks": "У вас пока нет Works: создайте Work, чтобы ограничить им агента.",
+                "noIdeas": "У вас пока нет идей: добавьте идею, чтобы ограничить ею агента.",
                 "templateStepTitle": "Start from a template (optional)",
                 "startFromScratch": "Start from scratch",
-                "pickParentHint": "Pick a {scope} above to continue, or choose Workspace scope.",
-                "nextDisabledReason": "Pick a parent or choose Workspace scope to continue."
+                "pickParentHint": "Чтобы продолжить, выберите выше объект типа {scope} или область действия «Рабочее пространство».",
+                "nextDisabledReason": "Чтобы продолжить, выберите миссию, Work или идею, к которой относится агент, или область действия «Рабочее пространство»."
             },
             "settings": {
                 "identity": {

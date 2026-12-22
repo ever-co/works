@@ -1401,16 +1401,16 @@
         },
         "agentsPage": {
             "title": "Agenci",
-            "subtitle": "Twoi koledzy AI. Każdy z nich ma duszę (kim jest), instrukcje i budżet — i działa w Misjach, Pracach lub na całej przestrzeni Twojej organizacji.",
+            "subtitle": "Twoi współpracownicy AI. Każdy z nich ma duszę (kim jest), instrukcje oraz budżet i działa w misjach, Works lub w całym Twoim obszarze roboczym.",
             "newAgent": "+ Nowy Agent",
             "empty": {
                 "title": "Brak Agentów.",
-                "subtitle": "Utwórz swojego pierwszego Agenta, aby delegować cykliczne zadania. Agenci o zasięgu całej organizacji działają na całym koncie; ci o zasięgu Misji lub Pracy skupiają się na jednym celu."
+                "subtitle": "Utwórz pierwszego agenta, aby delegować powtarzającą się pracę. Agenci o zasięgu obszaru roboczego działają na całym koncie, a agenci ograniczeni do misji lub Work skupiają się na jednym obiekcie."
             },
             "card": {
-                "scopeTenant": "Organizacja",
+                "scopeTenant": "Obszar roboczy",
                 "scopeMission": "Misja",
-                "scopeWork": "Praca",
+                "scopeWork": "Work",
                 "scopeIdea": "Pomysł",
                 "statusDraft": "Szkic",
                 "statusActive": "Aktywny",
@@ -1452,10 +1452,10 @@
                 "step2Title": "Nazwij swojego Agenta",
                 "nameLabel": "Nazwa",
                 "namePlaceholder": "np. CEO, Recenzent, Redaktor treści",
-                "scopeTenantDesc": "Działa na całej organizacji",
-                "scopeMissionDesc": "Ograniczony do jednej Misji",
-                "scopeWorkDesc": "Ograniczony do jednej Pracy",
-                "scopeIdeaDesc": "Ograniczony do jednego Pomysłu",
+                "scopeTenantDesc": "Działa w całym Twoim obszarze roboczym",
+                "scopeMissionDesc": "Ograniczony do jednej misji",
+                "scopeWorkDesc": "Ograniczony do jednego Work",
+                "scopeIdeaDesc": "Ograniczony do jednego pomysłu",
                 "cancel": "Anuluj",
                 "back": "Wstecz",
                 "next": "Dalej",
@@ -1464,16 +1464,16 @@
                 "teamNone": "Brak zespołu",
                 "reportsToLabel": "Podlega",
                 "reportsToNone": "Brak menedżera",
-                "parentLabel": "Pick a {scope}",
+                "parentLabel": "Wybierz: {scope}",
                 "parentPlaceholder": "Select…",
-                "parentRequired": "Pick a parent to continue.",
-                "noMissions": "You don't have any Missions yet — create one to scope an Agent here.",
-                "noWorks": "You don't have any Works yet — create one to scope an Agent here.",
-                "noIdeas": "You don't have any Ideas yet — add one to scope an Agent here.",
+                "parentRequired": "Aby kontynuować, wybierz misję, Work lub pomysł, do którego należy agent.",
+                "noMissions": "Nie masz jeszcze żadnych misji: utwórz misję, aby ograniczyć do niej agenta.",
+                "noWorks": "Nie masz jeszcze żadnych Works: utwórz Work, aby ograniczyć do niego agenta.",
+                "noIdeas": "Nie masz jeszcze żadnych pomysłów: dodaj pomysł, aby ograniczyć do niego agenta.",
                 "templateStepTitle": "Start from a template (optional)",
                 "startFromScratch": "Start from scratch",
-                "pickParentHint": "Pick a {scope} above to continue, or choose Workspace scope.",
-                "nextDisabledReason": "Pick a parent or choose Workspace scope to continue."
+                "pickParentHint": "Aby kontynuować, wybierz powyżej obiekt typu {scope} albo zasięg „Obszar roboczy”.",
+                "nextDisabledReason": "Aby kontynuować, wybierz misję, Work lub pomysł, do którego należy agent, albo zasięg „Obszar roboczy”."
             },
             "settings": {
                 "identity": {

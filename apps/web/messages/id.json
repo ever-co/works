@@ -1401,16 +1401,16 @@
         },
         "agentsPage": {
             "title": "Agen",
-            "subtitle": "Rekan AI Anda. Setiap agen membawa jiwa (identitas mereka), petunjuk, dan anggaran - dan bertindak pada Misi, Karya, atau seluruh penyewa Anda.",
+            "subtitle": "Rekan tim AI Anda. Setiap agen memiliki jiwa (siapa dirinya), petunjuk, dan anggaran, serta bekerja pada misi, Work, atau seluruh ruang kerja Anda.",
             "newAgent": "+ Agen Baru",
             "empty": {
                 "title": "Belum ada Agen.",
-                "subtitle": "Buat Agen pertama Anda untuk mendelegasikan pekerjaan berulang. Agen dengan cakupan Penyewa bertindak di seluruh akun Anda; Agen dengan cakupan Misi atau Karya tetap fokus pada satu target."
+                "subtitle": "Buat agen pertama Anda untuk mendelegasikan pekerjaan berulang. Agen dengan cakupan ruang kerja bertindak di seluruh akun Anda; agen dengan cakupan misi atau Work tetap fokus pada satu target."
             },
             "card": {
-                "scopeTenant": "Penyewa",
+                "scopeTenant": "Ruang kerja",
                 "scopeMission": "Misi",
-                "scopeWork": "Karya",
+                "scopeWork": "Work",
                 "scopeIdea": "Ide",
                 "statusDraft": "Draf",
                 "statusActive": "Aktif",
@@ -1452,10 +1452,10 @@
                 "step2Title": "Berikan nama pada Agen Anda",
                 "nameLabel": "Nama",
                 "namePlaceholder": "misalnya CEO, Pemeriksa, Penulis Konten",
-                "scopeTenantDesc": "Bertindak di seluruh penyewa Anda",
-                "scopeMissionDesc": "Terkunci pada satu Misi",
-                "scopeWorkDesc": "Terkunci pada satu Karya",
-                "scopeIdeaDesc": "Terkunci pada satu Ide",
+                "scopeTenantDesc": "Bertindak di seluruh ruang kerja Anda",
+                "scopeMissionDesc": "Terkunci pada satu misi",
+                "scopeWorkDesc": "Terkunci pada satu Work",
+                "scopeIdeaDesc": "Terkunci pada satu ide",
                 "cancel": "Batal",
                 "back": "Kembali",
                 "next": "Lanjut",
@@ -1464,16 +1464,16 @@
                 "teamNone": "Tanpa tim",
                 "reportsToLabel": "Melapor kepada",
                 "reportsToNone": "Tanpa manajer",
-                "parentLabel": "Pick a {scope}",
+                "parentLabel": "Pilih: {scope}",
                 "parentPlaceholder": "Select…",
-                "parentRequired": "Pick a parent to continue.",
-                "noMissions": "You don't have any Missions yet — create one to scope an Agent here.",
-                "noWorks": "You don't have any Works yet — create one to scope an Agent here.",
-                "noIdeas": "You don't have any Ideas yet — add one to scope an Agent here.",
+                "parentRequired": "Untuk melanjutkan, pilih misi, Work, atau ide yang menaungi agen ini.",
+                "noMissions": "Anda belum memiliki misi. Buat satu untuk membatasi cakupan agen pada misi itu.",
+                "noWorks": "Anda belum memiliki Work. Buat satu untuk membatasi cakupan agen pada Work itu.",
+                "noIdeas": "Anda belum memiliki ide. Tambahkan satu untuk membatasi cakupan agen pada ide itu.",
                 "templateStepTitle": "Start from a template (optional)",
                 "startFromScratch": "Start from scratch",
-                "pickParentHint": "Pick a {scope} above to continue, or choose Workspace scope.",
-                "nextDisabledReason": "Pick a parent or choose Workspace scope to continue."
+                "pickParentHint": "Untuk melanjutkan, pilih di atas: {scope}. Atau pilih cakupan “Ruang kerja”.",
+                "nextDisabledReason": "Untuk melanjutkan, pilih misi, Work, atau ide yang menaungi agen ini, atau pilih cakupan “Ruang kerja”."
             },
             "settings": {
                 "identity": {

@@ -1401,16 +1401,16 @@
         },
         "agentsPage": {
             "title": "एजेंट",
-            "subtitle": "आपके AI टीम सदस्य। प्रत्येक एक आत्मा (वे कौन हैं), निर्देश, और बजट लेकर आता है — और मिशन, काम, या आपके पूरे टेनेंट पर कार्य करता है।",
+            "subtitle": "आपके AI टीम सदस्य। हर एक की अपनी आत्मा (वह कौन है), निर्देश और बजट होता है, और वह मिशन, Works या आपके पूरे वर्कस्पेस पर काम करता है।",
             "newAgent": "+ नए एजेंट",
             "empty": {
                 "title": "अभी तक कोई एजेंट नहीं।",
-                "subtitle": "पुनरावर्ती कार्य अधिकृत करने के लिए अपना पहला एजेंट बनाएं। टेनेंट-स्कोप एजेंट आपके पूरे खाते पर कार्य करते हैं; मिशन या काम-स्कोप वाले एक एकल लक्ष्य पर केंद्रित रहते हैं।"
+                "subtitle": "बार-बार होने वाला काम सौंपने के लिए अपना पहला एजेंट बनाएँ। वर्कस्पेस स्कोप वाले एजेंट आपके पूरे खाते में काम करते हैं; मिशन या Work स्कोप वाले एजेंट एक ही लक्ष्य पर केंद्रित रहते हैं।"
             },
             "card": {
-                "scopeTenant": "टेनेंट",
+                "scopeTenant": "वर्कस्पेस",
                 "scopeMission": "मिशन",
-                "scopeWork": "काम",
+                "scopeWork": "Work",
                 "scopeIdea": "विचार",
                 "statusDraft": "ड्राफ्ट",
                 "statusActive": "सक्रिय",
@@ -1452,10 +1452,10 @@
                 "step2Title": "अपने एजेंट का नाम रखें",
                 "nameLabel": "नाम",
                 "namePlaceholder": "जैसे CEO, समीक्षक, सामग्री ड्राफ्टर",
-                "scopeTenantDesc": "आपके पूरे टेनेंट पर कार्य करता है",
-                "scopeMissionDesc": "एक मिशन से लॉक किया गया",
-                "scopeWorkDesc": "एक काम से लॉक किया गया",
-                "scopeIdeaDesc": "एक विचार से लॉक किया गया",
+                "scopeTenantDesc": "आपके पूरे वर्कस्पेस पर काम करता है",
+                "scopeMissionDesc": "सिर्फ़ एक मिशन तक सीमित",
+                "scopeWorkDesc": "सिर्फ़ एक Work तक सीमित",
+                "scopeIdeaDesc": "सिर्फ़ एक विचार तक सीमित",
                 "cancel": "रद्द करें",
                 "back": "पीछे",
                 "next": "अगला",
@@ -1464,16 +1464,16 @@
                 "teamNone": "कोई टीम नहीं",
                 "reportsToLabel": "किसे रिपोर्ट करता है",
                 "reportsToNone": "कोई प्रबंधक नहीं",
-                "parentLabel": "Pick a {scope}",
+                "parentLabel": "चुनें: {scope}",
                 "parentPlaceholder": "Select…",
-                "parentRequired": "Pick a parent to continue.",
-                "noMissions": "You don't have any Missions yet — create one to scope an Agent here.",
-                "noWorks": "You don't have any Works yet — create one to scope an Agent here.",
-                "noIdeas": "You don't have any Ideas yet — add one to scope an Agent here.",
+                "parentRequired": "आगे बढ़ने के लिए वह मिशन, Work या विचार चुनें जिससे यह एजेंट जुड़ा होगा।",
+                "noMissions": "आपके पास अभी तक कोई मिशन नहीं है। किसी एजेंट को उस तक सीमित करने के लिए एक बनाएँ।",
+                "noWorks": "आपके पास अभी तक कोई Work नहीं है। किसी एजेंट को उस तक सीमित करने के लिए एक बनाएँ।",
+                "noIdeas": "आपके पास अभी तक कोई विचार नहीं है। किसी एजेंट को उस तक सीमित करने के लिए एक जोड़ें।",
                 "templateStepTitle": "Start from a template (optional)",
                 "startFromScratch": "Start from scratch",
-                "pickParentHint": "Pick a {scope} above to continue, or choose Workspace scope.",
-                "nextDisabledReason": "Pick a parent or choose Workspace scope to continue."
+                "pickParentHint": "आगे बढ़ने के लिए ऊपर चुनें: {scope}। या “वर्कस्पेस” स्कोप चुनें।",
+                "nextDisabledReason": "आगे बढ़ने के लिए वह मिशन, Work या विचार चुनें जिससे यह एजेंट जुड़ा होगा, या “वर्कस्पेस” स्कोप चुनें।"
             },
             "settings": {
                 "identity": {

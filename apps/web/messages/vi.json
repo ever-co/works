@@ -1401,16 +1401,16 @@
         },
         "agentsPage": {
             "title": "Agents",
-            "subtitle": "Đội ngũ AI của bạn. Mỗi Agent mang một linh hồn (bản sắc), hướng dẫn và ngân sách - và hành động trên các Nhiệm vụ, Công việc, hoặc toàn bộ tenant của bạn.",
+            "subtitle": "Những đồng đội AI của bạn. Mỗi tác nhân có một linh hồn (tác nhân là ai), hướng dẫn và ngân sách, đồng thời hoạt động trên các sứ mệnh, Work hoặc toàn bộ không gian làm việc của bạn.",
             "newAgent": "+ Agent mới",
             "empty": {
                 "title": "Chưa có Agent nào.",
-                "subtitle": "Tạo Agent đầu tiên của bạn để ủy quyền công việc lặp lại. Agent phạm vi tenant hoạt động trên toàn bộ tài khoản; Agent phạm vi Nhiệm vụ hoặc Công việc chỉ tập trung vào một mục tiêu duy nhất."
+                "subtitle": "Hãy tạo tác nhân đầu tiên để giao những công việc lặp lại. Tác nhân có phạm vi Không gian làm việc hoạt động trên toàn bộ tài khoản của bạn; tác nhân có phạm vi sứ mệnh hoặc Work chỉ tập trung vào một mục tiêu duy nhất."
             },
             "card": {
-                "scopeTenant": "Tenant",
-                "scopeMission": "Nhiệm vụ",
-                "scopeWork": "Công việc",
+                "scopeTenant": "Không gian làm việc",
+                "scopeMission": "Sứ mệnh",
+                "scopeWork": "Work",
                 "scopeIdea": "Ý tưởng",
                 "statusDraft": "Bản nháp",
                 "statusActive": "Hoạt động",
@@ -1452,10 +1452,10 @@
                 "step2Title": "Đặt tên Agent",
                 "nameLabel": "Tên",
                 "namePlaceholder": "ví dụ: CEO, Người kiểm duyệt, Người soạn thảo nội dung",
-                "scopeTenantDesc": "Hành động trên toàn bộ tenant của bạn",
-                "scopeMissionDesc": "Được khóa vào một Nhiệm vụ",
-                "scopeWorkDesc": "Được khóa vào một Công việc",
-                "scopeIdeaDesc": "Được khóa vào một Ý tưởng",
+                "scopeTenantDesc": "Hoạt động trên toàn bộ không gian làm việc của bạn",
+                "scopeMissionDesc": "Giới hạn trong một sứ mệnh",
+                "scopeWorkDesc": "Giới hạn trong một Work",
+                "scopeIdeaDesc": "Giới hạn trong một ý tưởng",
                 "cancel": "Hủy",
                 "back": "Trước",
                 "next": "Tiếp",
@@ -1464,16 +1464,16 @@
                 "teamNone": "Không có nhóm",
                 "reportsToLabel": "Báo cáo cho",
                 "reportsToNone": "Không có quản lý",
-                "parentLabel": "Pick a {scope}",
+                "parentLabel": "Chọn: {scope}",
                 "parentPlaceholder": "Select…",
-                "parentRequired": "Pick a parent to continue.",
-                "noMissions": "You don't have any Missions yet — create one to scope an Agent here.",
-                "noWorks": "You don't have any Works yet — create one to scope an Agent here.",
-                "noIdeas": "You don't have any Ideas yet — add one to scope an Agent here.",
+                "parentRequired": "Hãy chọn đối tượng mà tác nhân trực thuộc để tiếp tục.",
+                "noMissions": "Bạn chưa có sứ mệnh nào. Hãy tạo một sứ mệnh để giới hạn phạm vi tác nhân tại đây.",
+                "noWorks": "Bạn chưa có Work nào. Hãy tạo một Work để giới hạn phạm vi tác nhân tại đây.",
+                "noIdeas": "Bạn chưa có ý tưởng nào. Hãy thêm một ý tưởng để giới hạn phạm vi tác nhân tại đây.",
                 "templateStepTitle": "Start from a template (optional)",
                 "startFromScratch": "Start from scratch",
-                "pickParentHint": "Pick a {scope} above to continue, or choose Workspace scope.",
-                "nextDisabledReason": "Pick a parent or choose Workspace scope to continue."
+                "pickParentHint": "Chọn một {scope} ở trên để tiếp tục, hoặc chọn phạm vi Không gian làm việc.",
+                "nextDisabledReason": "Hãy chọn đối tượng mà tác nhân trực thuộc hoặc chọn phạm vi Không gian làm việc để tiếp tục."
             },
             "settings": {
                 "identity": {

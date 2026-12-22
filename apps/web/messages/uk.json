@@ -1401,16 +1401,16 @@
         },
         "agentsPage": {
             "title": "Агенти",
-            "subtitle": "Ваші ІК-колеги. Кожен з них має душу (хто вони), інструкції та бюджет — і діє в межах Місій, Робіт або всього вашого тенанта.",
+            "subtitle": "Ваші ШІ-колеги. Кожен має душу (хто він такий), інструкції та бюджет і працює з місіями, Works або з усім вашим робочим простором.",
             "newAgent": "+ Новий Агент",
             "empty": {
                 "title": "Ще немає агентів.",
-                "subtitle": "Створіть першого агента для делегування періодичної роботи. Агенти з обсягом дій на рівні тенанта діють по всьому вашому обліковому запису; ті, що на рівні Місії чи Роботи, зосереджуються на одній цілі."
+                "subtitle": "Створіть першого агента, щоб делегувати повторювану роботу. Агенти з обсягом дій «Робочий простір» діють у всьому вашому обліковому записі, а обмежені місією або Work зосереджені на одному об’єкті."
             },
             "card": {
-                "scopeTenant": "Тенант",
+                "scopeTenant": "Робочий простір",
                 "scopeMission": "Місія",
-                "scopeWork": "Робота",
+                "scopeWork": "Work",
                 "scopeIdea": "Ідея",
                 "statusDraft": "Чернетка",
                 "statusActive": "Активний",
@@ -1452,10 +1452,10 @@
                 "step2Title": "Назвіть Агента",
                 "nameLabel": "Назва",
                 "namePlaceholder": "напр. CEO, Рецензент, Автор контенту",
-                "scopeTenantDesc": "Діє на всьому вашому тенанті",
-                "scopeMissionDesc": "Заблоковано на одній Місії",
-                "scopeWorkDesc": "Заблоковано на одній Роботі",
-                "scopeIdeaDesc": "Заблоковано на одній Ідеї",
+                "scopeTenantDesc": "Діє в усьому вашому робочому просторі",
+                "scopeMissionDesc": "Обмежений однією місією",
+                "scopeWorkDesc": "Обмежений одним Work",
+                "scopeIdeaDesc": "Обмежений однією ідеєю",
                 "cancel": "Скасувати",
                 "back": "Назад",
                 "next": "Далі",
@@ -1464,16 +1464,16 @@
                 "teamNone": "Без команди",
                 "reportsToLabel": "Підпорядковується",
                 "reportsToNone": "Без менеджера",
-                "parentLabel": "Pick a {scope}",
+                "parentLabel": "Виберіть: {scope}",
                 "parentPlaceholder": "Select…",
-                "parentRequired": "Pick a parent to continue.",
-                "noMissions": "You don't have any Missions yet — create one to scope an Agent here.",
-                "noWorks": "You don't have any Works yet — create one to scope an Agent here.",
-                "noIdeas": "You don't have any Ideas yet — add one to scope an Agent here.",
+                "parentRequired": "Щоб продовжити, виберіть місію, Work або ідею, до якої належить агент.",
+                "noMissions": "У вас ще немає місій: створіть місію, щоб обмежити нею агента.",
+                "noWorks": "У вас ще немає Works: створіть Work, щоб обмежити ним агента.",
+                "noIdeas": "У вас ще немає ідей: додайте ідею, щоб обмежити нею агента.",
                 "templateStepTitle": "Start from a template (optional)",
                 "startFromScratch": "Start from scratch",
-                "pickParentHint": "Pick a {scope} above to continue, or choose Workspace scope.",
-                "nextDisabledReason": "Pick a parent or choose Workspace scope to continue."
+                "pickParentHint": "Щоб продовжити, виберіть вище об’єкт типу {scope} або обсяг дій «Робочий простір».",
+                "nextDisabledReason": "Щоб продовжити, виберіть місію, Work або ідею, до якої належить агент, або обсяг дій «Робочий простір»."
             },
             "settings": {
                 "identity": {

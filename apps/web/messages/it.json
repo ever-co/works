@@ -1401,16 +1401,16 @@
         },
         "agentsPage": {
             "title": "Agenti",
-            "subtitle": "I tuoi compagni di squadra IA. Ogni agente porta con sé un'anima (chi è), istruzioni e un budget — e agisce su Missioni, Lavori o l'intero tenant.",
+            "subtitle": "I tuoi compagni di squadra IA. Ogni agente ha un'anima (chi è), istruzioni e un budget, e agisce su missioni, Works o sull'intero spazio di lavoro.",
             "newAgent": "+ Nuovo Agente",
             "empty": {
                 "title": "Nessun Agente ancora.",
-                "subtitle": "Crea il tuo primo Agente per delegare lavoro ricorrente. Gli Agenti con ambito Tenant agiscono su tutto il tuo account; quelli con ambito Missione o Lavoro rimangono concentrati su un singolo obiettivo."
+                "subtitle": "Crea il tuo primo agente per delegare il lavoro ricorrente. Gli agenti con ambito Spazio di lavoro agiscono su tutto il tuo account; quelli con ambito Missione o Work restano concentrati su un singolo obiettivo."
             },
             "card": {
-                "scopeTenant": "Tenant",
+                "scopeTenant": "Spazio di lavoro",
                 "scopeMission": "Missione",
-                "scopeWork": "Lavoro",
+                "scopeWork": "Work",
                 "scopeIdea": "Idea",
                 "statusDraft": "Bozza",
                 "statusActive": "Attivo",
@@ -1451,11 +1451,11 @@
                 "step1Title": "Scegli un ambito",
                 "step2Title": "Nomea il tuo Agente",
                 "nameLabel": "Nome",
-                "namePlaceholder": "es. CEO, Revisore, Stesoore di contenuti",
-                "scopeTenantDesc": "Agisce su tutto il tenant",
-                "scopeMissionDesc": "Bloccato su una Missione",
-                "scopeWorkDesc": "Bloccato su un Lavoro",
-                "scopeIdeaDesc": "Bloccato su un'Idea",
+                "namePlaceholder": "es. CEO, Revisore, Redattore di contenuti",
+                "scopeTenantDesc": "Agisce su tutto il tuo spazio di lavoro",
+                "scopeMissionDesc": "Limitato a una missione",
+                "scopeWorkDesc": "Limitato a un Work",
+                "scopeIdeaDesc": "Limitato a un'idea",
                 "cancel": "Annulla",
                 "back": "Indietro",
                 "next": "Avanti",
@@ -1464,16 +1464,16 @@
                 "teamNone": "Nessun team",
                 "reportsToLabel": "Riporta a",
                 "reportsToNone": "Nessun manager",
-                "parentLabel": "Pick a {scope}",
+                "parentLabel": "Scegli: {scope}",
                 "parentPlaceholder": "Select…",
-                "parentRequired": "Pick a parent to continue.",
-                "noMissions": "You don't have any Missions yet — create one to scope an Agent here.",
-                "noWorks": "You don't have any Works yet — create one to scope an Agent here.",
-                "noIdeas": "You don't have any Ideas yet — add one to scope an Agent here.",
+                "parentRequired": "Scegli a che cosa appartiene l'agente per continuare.",
+                "noMissions": "Non hai ancora missioni: creane una per collegarvi un agente.",
+                "noWorks": "Non hai ancora Works: creane uno per collegarvi un agente.",
+                "noIdeas": "Non hai ancora idee: aggiungine una per collegarvi un agente.",
                 "templateStepTitle": "Start from a template (optional)",
                 "startFromScratch": "Start from scratch",
-                "pickParentHint": "Pick a {scope} above to continue, or choose Workspace scope.",
-                "nextDisabledReason": "Pick a parent or choose Workspace scope to continue."
+                "pickParentHint": "Fai una scelta qui sopra per continuare ({scope}), oppure scegli l'ambito Spazio di lavoro.",
+                "nextDisabledReason": "Scegli a che cosa appartiene l'agente oppure scegli l'ambito Spazio di lavoro per continuare."
             },
             "settings": {
                 "identity": {

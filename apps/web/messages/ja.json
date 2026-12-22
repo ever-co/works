@@ -1401,16 +1401,16 @@
         },
         "agentsPage": {
             "title": "エージェント",
-            "subtitle": "あなたのAIチームメンバー。各々は魂（彼らの存在）、指示、予算を持ち、ミッション、作業、またはあなたの全テナントで行動します。",
+            "subtitle": "あなたの AI チームメイトです。それぞれがソウル（自分が何者か）、指示、予算を持ち、ミッション、Work、またはワークスペース全体に対して動作します。",
             "newAgent": "+ 新しいエージェント",
             "empty": {
                 "title": "まだエージェントがありません。",
-                "subtitle": "定期的な作業を委譲するために最初のエージェントを作成してください。テナントスコープのエージェントはアカウ全体で動作し、ミッションまたは作業スコープのものは単一の対象に集中します。"
+                "subtitle": "最初のエージェントを作成して、繰り返し発生する作業を任せましょう。ワークスペーススコープのエージェントはアカウント全体で動作し、ミッションまたは Work スコープのエージェントは 1 つの対象に集中します。"
             },
             "card": {
-                "scopeTenant": "テナント",
+                "scopeTenant": "ワークスペース",
                 "scopeMission": "ミッション",
-                "scopeWork": "作業",
+                "scopeWork": "Work",
                 "scopeIdea": "アイデア",
                 "statusDraft": "ドラフト",
                 "statusActive": "アクティブ",
@@ -1452,10 +1452,10 @@
                 "step2Title": "エージェントに名前を付ける",
                 "nameLabel": "名前",
                 "namePlaceholder": "例: CEO、レビューア、コンテンツドラフター",
-                "scopeTenantDesc": "あなたの全テナントで動作",
-                "scopeMissionDesc": "1つのミッションにロック",
-                "scopeWorkDesc": "1つの作業にロック",
-                "scopeIdeaDesc": "1つのアイデアにロック",
+                "scopeTenantDesc": "ワークスペース全体で動作",
+                "scopeMissionDesc": "1 つのミッションに限定",
+                "scopeWorkDesc": "1 つの Work に限定",
+                "scopeIdeaDesc": "1 つのアイデアに限定",
                 "cancel": "キャンセル",
                 "back": "戻る",
                 "next": "次へ",
@@ -1464,16 +1464,16 @@
                 "teamNone": "チームなし",
                 "reportsToLabel": "報告先",
                 "reportsToNone": "マネージャーなし",
-                "parentLabel": "Pick a {scope}",
+                "parentLabel": "選択: {scope}",
                 "parentPlaceholder": "Select…",
-                "parentRequired": "Pick a parent to continue.",
-                "noMissions": "You don't have any Missions yet — create one to scope an Agent here.",
-                "noWorks": "You don't have any Works yet — create one to scope an Agent here.",
-                "noIdeas": "You don't have any Ideas yet — add one to scope an Agent here.",
+                "parentRequired": "続けるには、所属先を選択してください。",
+                "noMissions": "ミッションはまだありません。作成すると、ここでエージェントのスコープに指定できます。",
+                "noWorks": "Work はまだありません。作成すると、ここでエージェントのスコープに指定できます。",
+                "noIdeas": "アイデアはまだありません。追加すると、ここでエージェントのスコープに指定できます。",
                 "templateStepTitle": "Start from a template (optional)",
                 "startFromScratch": "Start from scratch",
-                "pickParentHint": "Pick a {scope} above to continue, or choose Workspace scope.",
-                "nextDisabledReason": "Pick a parent or choose Workspace scope to continue."
+                "pickParentHint": "続けるには、上で {scope} を選択するか、スコープに「ワークスペース」を選んでください。",
+                "nextDisabledReason": "続けるには、所属先を選択するか、スコープに「ワークスペース」を選んでください。"
             },
             "settings": {
                 "identity": {

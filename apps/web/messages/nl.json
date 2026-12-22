@@ -1401,14 +1401,14 @@
         },
         "agentsPage": {
             "title": "Agenten",
-            "subtitle": "Je AI-collega's. Elke agent heeft een ziel (wie ze zijn), instructies, en een budget — en handelt op Missies, Works, of je hele tenant.",
+            "subtitle": "Je AI-collega's. Elke agent heeft een ziel (wie hij is), instructies en een budget, en handelt voor missies, Works of je hele werkruimte.",
             "newAgent": "+ Nieuwe Agent",
             "empty": {
                 "title": "Nog geen Agenten.",
-                "subtitle": "Maak je eerste Agent aan om terugkerend werk te delegeren. Tenant-scope Agenten handelen over je hele account; Mission- of Work-scoped Agenten blijven gefocust op één doel."
+                "subtitle": "Maak je eerste agent aan om terugkerend werk te delegeren. Agents met de scope Werkruimte handelen in je hele account; agents met de scope Missie of Work blijven gericht op één doel."
             },
             "card": {
-                "scopeTenant": "Tenant",
+                "scopeTenant": "Werkruimte",
                 "scopeMission": "Missie",
                 "scopeWork": "Work",
                 "scopeIdea": "Idee",
@@ -1452,10 +1452,10 @@
                 "step2Title": "Geef je Agent een naam",
                 "nameLabel": "Naam",
                 "namePlaceholder": "bijv. CEO, Reviewer, Contentontwerper",
-                "scopeTenantDesc": "Handelt over je hele tenant",
-                "scopeMissionDesc": "Vergrendeld op één Missie",
-                "scopeWorkDesc": "Vergrendeld op één Work",
-                "scopeIdeaDesc": "Vergrendeld op één Idee",
+                "scopeTenantDesc": "Handelt in je hele werkruimte",
+                "scopeMissionDesc": "Beperkt tot één missie",
+                "scopeWorkDesc": "Beperkt tot één Work",
+                "scopeIdeaDesc": "Beperkt tot één idee",
                 "cancel": "Annuleren",
                 "back": "Terug",
                 "next": "Volgende",
@@ -1464,16 +1464,16 @@
                 "teamNone": "Geen team",
                 "reportsToLabel": "Rapporteert aan",
                 "reportsToNone": "Geen manager",
-                "parentLabel": "Pick a {scope}",
+                "parentLabel": "Kies: {scope}",
                 "parentPlaceholder": "Select…",
-                "parentRequired": "Pick a parent to continue.",
-                "noMissions": "You don't have any Missions yet — create one to scope an Agent here.",
-                "noWorks": "You don't have any Works yet — create one to scope an Agent here.",
-                "noIdeas": "You don't have any Ideas yet — add one to scope an Agent here.",
+                "parentRequired": "Kies waar de agent bij hoort om door te gaan.",
+                "noMissions": "Je hebt nog geen missies: maak er een aan om er een agent aan te koppelen.",
+                "noWorks": "Je hebt nog geen Works: maak er een aan om er een agent aan te koppelen.",
+                "noIdeas": "Je hebt nog geen ideeën: voeg er een toe om er een agent aan te koppelen.",
                 "templateStepTitle": "Start from a template (optional)",
                 "startFromScratch": "Start from scratch",
-                "pickParentHint": "Pick a {scope} above to continue, or choose Workspace scope.",
-                "nextDisabledReason": "Pick a parent or choose Workspace scope to continue."
+                "pickParentHint": "Maak hierboven een keuze om door te gaan ({scope}), of kies de scope Werkruimte.",
+                "nextDisabledReason": "Kies waar de agent bij hoort of kies de scope Werkruimte om door te gaan."
             },
             "settings": {
                 "identity": {

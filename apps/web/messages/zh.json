@@ -1401,16 +1401,16 @@
         },
         "agentsPage": {
             "title": "代理",
-            "subtitle": "您的AI队友。每个代理都有一个灵魂（他们的身份）、指令和预算——可以在任务、工作或整个租户上执行。",
+            "subtitle": "您的 AI 队友。每个代理都有自己的灵魂（它是谁）、指令和预算，并在使命、Work 或您的整个工作区中执行操作。",
             "newAgent": "+ 新代理",
             "empty": {
                 "title": "还没有代理。",
-                "subtitle": "创建您的第一个代理来委托重复性工作。租户范围的代理在整个账户上运行；任务或工作范围的代理则专注于单个目标。"
+                "subtitle": "创建您的第一个代理，把重复性工作交给它。工作区范围的代理在您的整个账户中运行；使命或 Work 范围的代理则专注于单个目标。"
             },
             "card": {
-                "scopeTenant": "租户",
-                "scopeMission": "任务",
-                "scopeWork": "工作",
+                "scopeTenant": "工作区",
+                "scopeMission": "使命",
+                "scopeWork": "Work",
                 "scopeIdea": "想法",
                 "statusDraft": "草稿",
                 "statusActive": "活跃",
@@ -1452,10 +1452,10 @@
                 "step2Title": "为您的代理命名",
                 "nameLabel": "名称",
                 "namePlaceholder": "例如：CEO，审核者，内容起草者",
-                "scopeTenantDesc": "在整个租户上执行",
-                "scopeMissionDesc": "锁定到一个任务",
-                "scopeWorkDesc": "锁定到一个工作",
-                "scopeIdeaDesc": "锁定到一个想法",
+                "scopeTenantDesc": "在您的整个工作区中运行",
+                "scopeMissionDesc": "限定于一个使命",
+                "scopeWorkDesc": "限定于一个 Work",
+                "scopeIdeaDesc": "限定于一个想法",
                 "cancel": "取消",
                 "back": "返回",
                 "next": "下一步",
@@ -1464,16 +1464,16 @@
                 "teamNone": "无团队",
                 "reportsToLabel": "汇报对象",
                 "reportsToNone": "无管理者",
-                "parentLabel": "Pick a {scope}",
+                "parentLabel": "选择：{scope}",
                 "parentPlaceholder": "Select…",
-                "parentRequired": "Pick a parent to continue.",
-                "noMissions": "You don't have any Missions yet — create one to scope an Agent here.",
-                "noWorks": "You don't have any Works yet — create one to scope an Agent here.",
-                "noIdeas": "You don't have any Ideas yet — add one to scope an Agent here.",
+                "parentRequired": "要继续，请选择代理所属的对象。",
+                "noMissions": "您还没有使命。创建一个后，即可在此处将代理的范围限定于它。",
+                "noWorks": "您还没有 Work。创建一个后，即可在此处将代理的范围限定于它。",
+                "noIdeas": "您还没有想法。添加一个后，即可在此处将代理的范围限定于它。",
                 "templateStepTitle": "Start from a template (optional)",
                 "startFromScratch": "Start from scratch",
-                "pickParentHint": "Pick a {scope} above to continue, or choose Workspace scope.",
-                "nextDisabledReason": "Pick a parent or choose Workspace scope to continue."
+                "pickParentHint": "要继续，请在上方选择一个 {scope}，或选择“工作区”范围。",
+                "nextDisabledReason": "要继续，请选择代理所属的对象，或选择“工作区”范围。"
             },
             "settings": {
                 "identity": {

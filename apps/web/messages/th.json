@@ -1401,17 +1401,17 @@
         },
         "agentsPage": {
             "title": "เอเจนต์",
-            "subtitle": "พวกคุณเป็นเพื่อนที่ทำงานร่วมกับ AI แต่ละตัวมีจิตใจ (ที่พวกเขาคือใคร) คำแนะนำ และงบประมาณ — และทำงานบนภารกิจ งาน หรือบริษัททั้งหมดของคุณ",
+            "subtitle": "เพื่อนร่วมทีม AI ของคุณ แต่ละเอเจนต์มีตัวตน (เอเจนต์คือใคร) คำแนะนำ และงบประมาณของตัวเอง และทำงานกับภารกิจ Work หรือพื้นที่ทำงานทั้งหมดของคุณ",
             "newAgent": "+ เอเจนต์ใหม่",
             "empty": {
                 "title": "ยังไม่มีเอเจนต์",
-                "subtitle": "สร้างเอเจนต์แรกของคุณเพื่อมอบหมายงานที่ทำซ้ำได้ เอเจนต์ของเจ้าของบริษัททำงานบนบัญชีทั้งหมดของคุณ เอเจนต์ของภารกิจหรืองานจะมุ่งเน้นไปที่เป้าหมายเดียว"
+                "subtitle": "สร้างเอเจนต์แรกของคุณเพื่อมอบหมายงานที่ต้องทำซ้ำเป็นประจำ เอเจนต์ที่มีขอบเขตเป็นพื้นที่ทำงานจะทำงานกับทั้งบัญชีของคุณ ส่วนเอเจนต์ที่มีขอบเขตเป็นภารกิจหรือ Work จะมุ่งเน้นไปที่เป้าหมายเดียว"
             },
             "card": {
-                "scopeTenant": "เจ้าของบริษัท",
+                "scopeTenant": "พื้นที่ทำงาน",
                 "scopeMission": "ภารกิจ",
-                "scopeWork": "งาน",
-                "scopeIdea": "ความคิด",
+                "scopeWork": "Work",
+                "scopeIdea": "ไอเดีย",
                 "statusDraft": "ร่าง",
                 "statusActive": "ใช้งานอยู่",
                 "statusPaused": "หยุดชั่วคราว",
@@ -1452,10 +1452,10 @@
                 "step2Title": "ตั้งชื่อเอเจนต์ของคุณ",
                 "nameLabel": "ชื่อ",
                 "namePlaceholder": "เช่น ซีอีโอ, ผู้ตรวจสอบ, นักเขียนเนื้อหา",
-                "scopeTenantDesc": "ทำงานบนบริษัททั้งหมดของคุณ",
+                "scopeTenantDesc": "ทำงานกับพื้นที่ทำงานทั้งหมดของคุณ",
                 "scopeMissionDesc": "จำกัดไว้กับภารกิจเดียว",
-                "scopeWorkDesc": "จำกัดไว้กับงานเดียว",
-                "scopeIdeaDesc": "จำกัดไว้กับความคิดเดียว",
+                "scopeWorkDesc": "จำกัดไว้กับ Work เดียว",
+                "scopeIdeaDesc": "จำกัดไว้กับไอเดียเดียว",
                 "cancel": "ยกเลิก",
                 "back": "ย้อนกลับ",
                 "next": "ถัดไป",
@@ -1464,16 +1464,16 @@
                 "teamNone": "ไม่มีทีม",
                 "reportsToLabel": "รายงานต่อ",
                 "reportsToNone": "ไม่มีผู้จัดการ",
-                "parentLabel": "Pick a {scope}",
+                "parentLabel": "เลือก: {scope}",
                 "parentPlaceholder": "Select…",
-                "parentRequired": "Pick a parent to continue.",
-                "noMissions": "You don't have any Missions yet — create one to scope an Agent here.",
-                "noWorks": "You don't have any Works yet — create one to scope an Agent here.",
-                "noIdeas": "You don't have any Ideas yet — add one to scope an Agent here.",
+                "parentRequired": "เลือกต้นสังกัดของเอเจนต์เพื่อดำเนินการต่อ",
+                "noMissions": "คุณยังไม่มีภารกิจ สร้างภารกิจก่อนเพื่อกำหนดเป็นขอบเขตของเอเจนต์ที่นี่",
+                "noWorks": "คุณยังไม่มี Work สร้าง Work ก่อนเพื่อกำหนดเป็นขอบเขตของเอเจนต์ที่นี่",
+                "noIdeas": "คุณยังไม่มีไอเดีย เพิ่มไอเดียก่อนเพื่อกำหนดเป็นขอบเขตของเอเจนต์ที่นี่",
                 "templateStepTitle": "Start from a template (optional)",
                 "startFromScratch": "Start from scratch",
-                "pickParentHint": "Pick a {scope} above to continue, or choose Workspace scope.",
-                "nextDisabledReason": "Pick a parent or choose Workspace scope to continue."
+                "pickParentHint": "เลือก {scope} ด้านบนเพื่อดำเนินการต่อ หรือเลือกขอบเขตพื้นที่ทำงาน",
+                "nextDisabledReason": "เลือกต้นสังกัดของเอเจนต์หรือเลือกขอบเขตพื้นที่ทำงานเพื่อดำเนินการต่อ"
             },
             "settings": {
                 "identity": {

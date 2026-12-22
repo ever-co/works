@@ -1401,16 +1401,16 @@
         },
         "agentsPage": {
             "title": "Ajanlar",
-            "subtitle": "Yapay zeka arkadaşlarınız. Her biri bir ruh (kim oldukları), talimatlar ve bir bütçe taşır ve Görevler, İşler veya tüm kiracınız üzerinde hareket eder.",
+            "subtitle": "Yapay zekâ ekip arkadaşlarınız. Her birinin bir ruhu (kim olduğu), talimatları ve bir bütçesi vardır; misyonlar, Work’ler veya çalışma alanınızın tamamı üzerinde çalışır.",
             "newAgent": "+ Yeni Ajan",
             "empty": {
                 "title": "Henüz hiç Ajan yok.",
-                "subtitle": "Tekrarlayan işleri devretmek için ilk Ajnızı oluşturun. Kiracı kapsamındaki Ajanlar tüm hesabınızda çalışır; Görev veya İş kapsamlı olanlar tek bir hedefe odaklanır."
+                "subtitle": "Tekrarlayan işleri devretmek için ilk ajanınızı oluşturun. Çalışma alanı kapsamındaki ajanlar tüm hesabınızda çalışır; misyon veya Work kapsamındakiler tek bir hedefe odaklanır."
             },
             "card": {
-                "scopeTenant": "Kiracı",
-                "scopeMission": "Görev",
-                "scopeWork": "İş",
+                "scopeTenant": "Çalışma alanı",
+                "scopeMission": "Misyon",
+                "scopeWork": "Work",
                 "scopeIdea": "Fikir",
                 "statusDraft": "Taslak",
                 "statusActive": "Aktif",
@@ -1452,10 +1452,10 @@
                 "step2Title": "Ajnızı adlandırın",
                 "nameLabel": "Ad",
                 "namePlaceholder": "örneğin CEO, İnceleyici, İçerik Hazırlayıcı",
-                "scopeTenantDesc": "Tüm kiracınız üzerinde çalışır",
-                "scopeMissionDesc": "Bir Göreve kilitlidir",
-                "scopeWorkDesc": "Bir İşe kilitlidir",
-                "scopeIdeaDesc": "Bir Fikre kilitlidir",
+                "scopeTenantDesc": "Çalışma alanınızın tamamı üzerinde çalışır",
+                "scopeMissionDesc": "Tek bir misyona kilitli",
+                "scopeWorkDesc": "Tek bir Work’e kilitli",
+                "scopeIdeaDesc": "Tek bir fikre kilitli",
                 "cancel": "İptal",
                 "back": "Geri",
                 "next": "İleri",
@@ -1464,16 +1464,16 @@
                 "teamNone": "Ekip yok",
                 "reportsToLabel": "Bağlı olduğu yönetici",
                 "reportsToNone": "Yönetici yok",
-                "parentLabel": "Pick a {scope}",
+                "parentLabel": "Seçin: {scope}",
                 "parentPlaceholder": "Select…",
-                "parentRequired": "Pick a parent to continue.",
-                "noMissions": "You don't have any Missions yet — create one to scope an Agent here.",
-                "noWorks": "You don't have any Works yet — create one to scope an Agent here.",
-                "noIdeas": "You don't have any Ideas yet — add one to scope an Agent here.",
+                "parentRequired": "Devam etmek için ajanın ait olacağı misyonu, Work’ü veya fikri seçin.",
+                "noMissions": "Henüz misyonunuz yok. Bir ajanın kapsamını onunla sınırlamak için bir tane oluşturun.",
+                "noWorks": "Henüz Work’ünüz yok. Bir ajanın kapsamını onunla sınırlamak için bir tane oluşturun.",
+                "noIdeas": "Henüz fikriniz yok. Bir ajanın kapsamını onunla sınırlamak için bir tane ekleyin.",
                 "templateStepTitle": "Start from a template (optional)",
                 "startFromScratch": "Start from scratch",
-                "pickParentHint": "Pick a {scope} above to continue, or choose Workspace scope.",
-                "nextDisabledReason": "Pick a parent or choose Workspace scope to continue."
+                "pickParentHint": "Devam etmek için yukarıdan şunu seçin: {scope}. Ya da “Çalışma alanı” kapsamını seçin.",
+                "nextDisabledReason": "Devam etmek için ajanın ait olacağı misyonu, Work’ü veya fikri ya da “Çalışma alanı” kapsamını seçin."
             },
             "settings": {
                 "identity": {
