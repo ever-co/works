@@ -4,6 +4,10 @@ Both integrations start disabled. They require an operator to approve the model 
 
 ## Work SI
 
+For a multi-replica deployment, set `THROTTLER_REDIS_URL` to the same shared counter service on every API replica. Leaving it unset keeps the existing single-process limits. The per-release request allowance is separate.
+
+When the configured counter cannot initialize, the API returns 503 for visitor requests, training material, public evidence, member and global questions, draft generation, release provisioning and feedback submission. These routes also return 503 on a counter read or write failure. A reached limit still returns 429. Initialization failures leave other routes, including revocation, on their existing local counters. Restore the shared service and restart replicas whose storage failed to initialize.
+
 The source preview compares each currently eligible listing with the active release. Operators can see how many listings their selection adds, updates, keeps or removes. An unchecked listing leaves the model release when it is replaced. Its directory record is unaffected. Retired listings contribute only to the count. The comparison never contains their old text or identifiers. A changed release requires another review.
 
 The Works API owns directory access, public data selection and the current release. The model service owns compute selection, model health, metering and model credentials. Works never asks a visitor to provide a model address or a Work ID.
