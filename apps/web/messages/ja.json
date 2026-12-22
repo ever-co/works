@@ -3466,6 +3466,98 @@
                 }
             }
         },
+        "whatsNew": {
+            "title": "新着情報",
+            "controlLabel": "新着情報",
+            "controlLabelUnread": "新着情報: 未読 {count} 件",
+            "close": "新着情報を閉じる",
+            "subtitleUnread": "未読のアップデートが {count} 件あります",
+            "subtitleUnreadOne": "未読のアップデートが 1 件あります",
+            "subtitleCaughtUp": "すべて既読です",
+            "markAllRead": "すべて既読にする",
+            "markedAllRead": "すべて既読です",
+            "unread": "未読",
+            "pinned": "ピン留め",
+            "filters": {
+                "label": "アップデートを分野で絞り込む",
+                "all": "すべて",
+                "agents": "エージェントとミッション",
+                "decisions": "判断と安全性",
+                "knowledge": "ナレッジと Memory",
+                "connections": "接続とコンピューター",
+                "costs": "実行とコスト",
+                "platform": "プラットフォーム",
+                "emptyTooltip": "この分野のアップデートはまだありません"
+            },
+            "kinds": {
+                "new": "新機能",
+                "improved": "改善",
+                "fixed": "修正",
+                "security": "セキュリティ"
+            },
+            "empty": {
+                "title": "アップデートはまだありません",
+                "description": "新しいリリースはここに表示されます。"
+            },
+            "emptyFiltered": {
+                "title": "まだ何もありません",
+                "description": "「{category}」のアップデートはありません。",
+                "action": "すべてのアップデートを表示"
+            },
+            "error": {
+                "title": "アップデートを読み込めませんでした。",
+                "retry": "再試行"
+            }
+        },
+        "helpCenter": {
+            "title": "ヘルプ",
+            "tabLabel": "マニュアル",
+            "openTooltip": "ヘルプ: ? キーを押す",
+            "close": "ヘルプを閉じる",
+            "searchLabel": "マニュアルを検索",
+            "searchPlaceholder": "マニュアルを検索…",
+            "clearSearch": "検索をクリア",
+            "onThisScreen": "この画面について",
+            "browse": "一覧から探す",
+            "articleCount": "{count, plural, other {記事 # 件}}",
+            "resultCount": "{count, plural, other {結果 # 件}}",
+            "noResults": "「{query}」に一致する結果はありません。",
+            "back": "ヘルプに戻る",
+            "reviewedOn": "確認日: {date}",
+            "onThisPage": "このページの内容",
+            "related": "関連記事",
+            "openScreen": "「{screen}」を開く",
+            "buildStamp": "ビルド {version} · {commit} のマニュアル",
+            "openFullPage": "ページ全体で開く",
+            "pageSubtitle": "現在実行中のビルドのマニュアルです。",
+            "englishOnly": "この記事は英語でのみ提供されています。",
+            "headingMoved": "そのセクションは移動しました。記事全体を表示しています。",
+            "dismiss": "閉じる",
+            "externalLink": "アプリの外で開きます",
+            "loadingArticle": "記事を読み込み中…",
+            "bodyUnavailable": "現在、この記事の全文は利用できません。",
+            "readOnDocsSite": "ドキュメントサイトで読む",
+            "retry": "再試行",
+            "sections": {
+                "startHere": "ここから始める",
+                "runningTheLoop": "作業サイクルを回す",
+                "yourAgents": "あなたのエージェント",
+                "setupAndConnections": "セットアップと接続",
+                "moneyAndLimits": "費用と上限",
+                "whenSomethingGoesWrong": "問題が起きたとき"
+            },
+            "notInBuild": {
+                "title": "その記事はこのビルドに含まれていません。",
+                "body": "このデプロイで実行中のバージョンは {version} です。リンク先の記事は、後から追加されたか、削除された可能性があります。",
+                "bodyUnknownVersion": "リンク先の記事は、後から追加されたか、削除された可能性があります。",
+                "suggestions": "お探しの記事はこちらですか？",
+                "browseAll": "すべての記事を見る"
+            },
+            "link": {
+                "howThisWorks": "仕組みを見る",
+                "whyAmISeeingThis": "これが表示される理由"
+            }
+        },
         "activity": {
             "title": "アクティビティログ",
             "subtitle": "ワーク全体のすべての操作を追跡",
@@ -5883,10 +5975,26 @@
             "title": "近日予定",
             "more": "他 {n} 件",
             "source": {
-                "work": "ワーク",
-                "mission": "Mission",
-                "appUpstreamSync": "upstream sync"
-            }
+                "work": "Work",
+                "mission": "ミッション",
+                "recurringTask": "定期タスク",
+                "agentHeartbeat": "ハートビート",
+                "workSchedule": "Work のスケジュール",
+                "missionTick": "ミッションのティック",
+                "sourceValidation": "ソースのチェック",
+                "dataSync": "データ同期",
+                "inboundTrigger": "トリガー",
+                "nodeSchedule": "コンピューターのスケジュール",
+                "appUpstreamSync": "上流リポジトリの同期"
+            },
+            "todayTitle": "今日",
+            "ranAt": "{time} に実行済み",
+            "emptyTitle": "今日は何も予定されていません。",
+            "emptyAction": "スケジュールを設定",
+            "nothingElse": "今日はほかに何も予定されていません。",
+            "statusPaused": "一時停止",
+            "statusError": "エラー",
+            "ranLabel": "今日すでに実行済み"
         },
         "adminUsage": {
             "title": "Platform usage",
@@ -12907,6 +13015,61 @@
             "alsoSignOutEverId": "Ever ID からもサインアウトする",
             "cancel": "キャンセル",
             "confirm": "サインアウト"
+        },
+        "about": {
+            "title": "概要",
+            "product": {
+                "description": "AI のための工房: 事業全体の調査、リリース、保守を 24/7 で行う、オープンソースで拡張可能なエージェント型ランタイムです。",
+                "license": "オープンソース、<license>AGPL-3.0</license> の下で公開"
+            },
+            "version": {
+                "title": "バージョンの詳細",
+                "web": "ウェブアプリ",
+                "api": "API",
+                "inSync": "ビルドが一致",
+                "different": "ビルドが不一致",
+                "apiUnavailable": "API からバージョンが報告されませんでした。",
+                "viewCommit": "GitHub でコミット {sha} を表示",
+                "ref": "ビルド元: {ref}",
+                "builtAt": "ビルド日時: {time}"
+            },
+            "environment": {
+                "title": "環境",
+                "build": "ビルド",
+                "name": "環境",
+                "apiAddress": "API アドレス",
+                "copyApiAddress": "API アドレスをコピー",
+                "copied": "コピーしました",
+                "copyFailed": "コピーできませんでした。アドレスを選択してコピーしてください。",
+                "notAvailable": "情報なし",
+                "builds": {
+                    "development": "開発",
+                    "production": "本番"
+                },
+                "names": {
+                    "local": "ローカル",
+                    "dev": "開発 (dev)",
+                    "stage": "ステージング (stage)",
+                    "prod": "本番 (prod)"
+                }
+            },
+            "learnMore": {
+                "title": "詳細を見る",
+                "website": "ever.works",
+                "docs": "docs.ever.works",
+                "company": "Ever Co. LTD"
+            },
+            "github": {
+                "title": "GitHub で見る",
+                "description": "Ever Works はオープンに開発されています。リリースをフォローしたり、問題を報告したり、開発に貢献したりできます。",
+                "repository": "リポジトリ",
+                "releases": "リリース",
+                "issues": "問題の報告",
+                "pullRequests": "プルリクエスト",
+                "contributors": "コントリビューター",
+                "contributingGuide": "コントリビューションガイド"
+            },
+            "opensInNewTab": "（新しいタブで開きます）"
         },
         "commandPalette": {
             "commands": {

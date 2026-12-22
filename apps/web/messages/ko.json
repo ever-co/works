@@ -3466,6 +3466,98 @@
                 }
             }
         },
+        "whatsNew": {
+            "title": "새로운 소식",
+            "controlLabel": "새로운 소식",
+            "controlLabelUnread": "새로운 소식: 읽지 않은 항목 {count}개",
+            "close": "새로운 소식 닫기",
+            "subtitleUnread": "읽지 않은 업데이트 {count}개",
+            "subtitleUnreadOne": "읽지 않은 업데이트 1개",
+            "subtitleCaughtUp": "모두 읽었습니다",
+            "markAllRead": "모두 읽음으로 표시",
+            "markedAllRead": "모두 읽었습니다",
+            "unread": "읽지 않음",
+            "pinned": "고정됨",
+            "filters": {
+                "label": "영역별로 업데이트 필터링",
+                "all": "전체",
+                "agents": "에이전트 및 미션",
+                "decisions": "결정 및 안전",
+                "knowledge": "지식 및 Memory",
+                "connections": "연결 및 컴퓨터",
+                "costs": "실행 및 비용",
+                "platform": "플랫폼",
+                "emptyTooltip": "이 영역에는 아직 업데이트가 없습니다"
+            },
+            "kinds": {
+                "new": "신규",
+                "improved": "개선",
+                "fixed": "수정",
+                "security": "보안"
+            },
+            "empty": {
+                "title": "아직 업데이트가 없습니다",
+                "description": "새 릴리스가 여기에 표시됩니다."
+            },
+            "emptyFiltered": {
+                "title": "아직 아무것도 없습니다",
+                "description": "“{category}” 영역에 업데이트가 없습니다.",
+                "action": "모든 업데이트 표시"
+            },
+            "error": {
+                "title": "업데이트를 불러오지 못했습니다.",
+                "retry": "다시 시도"
+            }
+        },
+        "helpCenter": {
+            "title": "도움말",
+            "tabLabel": "설명서",
+            "openTooltip": "도움말: ? 키 누르기",
+            "close": "도움말 닫기",
+            "searchLabel": "설명서 검색",
+            "searchPlaceholder": "설명서 검색…",
+            "clearSearch": "검색 지우기",
+            "onThisScreen": "이 화면 관련 문서",
+            "browse": "둘러보기",
+            "articleCount": "{count, plural, other {문서 #개}}",
+            "resultCount": "{count, plural, other {결과 #개}}",
+            "noResults": "“{query}”에 대한 결과가 없습니다.",
+            "back": "도움말로 돌아가기",
+            "reviewedOn": "검토일: {date}",
+            "onThisPage": "이 페이지의 내용",
+            "related": "관련 문서",
+            "openScreen": "“{screen}” 열기",
+            "buildStamp": "빌드 {version} · {commit} 설명서",
+            "openFullPage": "전체 페이지로 열기",
+            "pageSubtitle": "현재 실행 중인 빌드의 설명서입니다.",
+            "englishOnly": "이 문서는 영어로만 제공됩니다.",
+            "headingMoved": "해당 섹션이 이동되었습니다. 전체 문서를 표시합니다.",
+            "dismiss": "닫기",
+            "externalLink": "앱 외부에서 열림",
+            "loadingArticle": "문서를 불러오는 중…",
+            "bodyUnavailable": "지금은 이 문서의 전체 내용을 볼 수 없습니다.",
+            "readOnDocsSite": "문서 사이트에서 읽기",
+            "retry": "다시 시도",
+            "sections": {
+                "startHere": "여기서 시작하기",
+                "runningTheLoop": "업무 사이클 운영하기",
+                "yourAgents": "내 에이전트",
+                "setupAndConnections": "설정 및 연결",
+                "moneyAndLimits": "비용 및 한도",
+                "whenSomethingGoesWrong": "문제가 생겼을 때"
+            },
+            "notInBuild": {
+                "title": "해당 문서는 이 빌드에 없습니다.",
+                "body": "이 배포에서 실행 중인 버전은 {version}입니다. 링크로 연결된 문서는 나중에 추가되었거나 삭제되었을 수 있습니다.",
+                "bodyUnknownVersion": "링크로 연결된 문서는 나중에 추가되었거나 삭제되었을 수 있습니다.",
+                "suggestions": "이 문서를 찾으셨나요?",
+                "browseAll": "모든 문서 둘러보기"
+            },
+            "link": {
+                "howThisWorks": "작동 방식",
+                "whyAmISeeingThis": "이 내용이 표시되는 이유"
+            }
+        },
         "activity": {
             "title": "활동 로그",
             "subtitle": "워크 전반의 모든 작업 추적",
@@ -5883,10 +5975,26 @@
             "title": "예정됨",
             "more": "외 {n}개",
             "source": {
-                "work": "워크",
-                "mission": "Mission",
-                "appUpstreamSync": "upstream sync"
-            }
+                "work": "Work",
+                "mission": "미션",
+                "recurringTask": "반복 작업",
+                "agentHeartbeat": "하트비트",
+                "workSchedule": "Work 일정",
+                "missionTick": "미션 틱",
+                "sourceValidation": "소스 확인",
+                "dataSync": "데이터 동기화",
+                "inboundTrigger": "트리거",
+                "nodeSchedule": "컴퓨터 일정",
+                "appUpstreamSync": "업스트림 동기화"
+            },
+            "todayTitle": "오늘",
+            "ranAt": "{time}에 실행됨",
+            "emptyTitle": "오늘 예약된 항목이 없습니다.",
+            "emptyAction": "일정 설정",
+            "nothingElse": "오늘 예약된 다른 항목이 없습니다.",
+            "statusPaused": "일시중지",
+            "statusError": "오류",
+            "ranLabel": "오늘 이미 실행됨"
         },
         "adminUsage": {
             "title": "Platform usage",
@@ -12907,6 +13015,61 @@
             "alsoSignOutEverId": "Ever ID에서도 로그아웃",
             "cancel": "취소",
             "confirm": "로그아웃"
+        },
+        "about": {
+            "title": "정보",
+            "product": {
+                "description": "AI를 위한 작업장: 비즈니스 전체를 24/7 조사하고 출시하고 유지 관리하는, 확장 가능한 오픈소스 에이전트형 런타임입니다.",
+                "license": "오픈소스, <license>AGPL-3.0</license>에 따라 공개"
+            },
+            "version": {
+                "title": "버전 세부 정보",
+                "web": "웹 앱",
+                "api": "API",
+                "inSync": "빌드 일치",
+                "different": "빌드 불일치",
+                "apiUnavailable": "API가 버전을 보고하지 않았습니다.",
+                "viewCommit": "GitHub에서 커밋 {sha} 보기",
+                "ref": "빌드 출처: {ref}",
+                "builtAt": "빌드 시각: {time}"
+            },
+            "environment": {
+                "title": "환경",
+                "build": "빌드",
+                "name": "환경",
+                "apiAddress": "API 주소",
+                "copyApiAddress": "API 주소 복사",
+                "copied": "복사됨",
+                "copyFailed": "복사할 수 없습니다. 주소를 선택하여 복사하세요.",
+                "notAvailable": "정보 없음",
+                "builds": {
+                    "development": "개발",
+                    "production": "프로덕션"
+                },
+                "names": {
+                    "local": "로컬",
+                    "dev": "개발(dev)",
+                    "stage": "스테이징(stage)",
+                    "prod": "프로덕션(prod)"
+                }
+            },
+            "learnMore": {
+                "title": "자세히 보기",
+                "website": "ever.works",
+                "docs": "docs.ever.works",
+                "company": "Ever Co. LTD"
+            },
+            "github": {
+                "title": "GitHub에서 보기",
+                "description": "Ever Works는 공개적으로 개발됩니다. 릴리스를 팔로우하거나, 이슈를 보고하거나, 기여할 수 있습니다.",
+                "repository": "리포지토리",
+                "releases": "릴리스",
+                "issues": "이슈",
+                "pullRequests": "풀 리퀘스트",
+                "contributors": "기여자",
+                "contributingGuide": "기여 가이드"
+            },
+            "opensInNewTab": "(새 탭에서 열림)"
         },
         "commandPalette": {
             "commands": {

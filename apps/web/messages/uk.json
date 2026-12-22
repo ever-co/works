@@ -3466,6 +3466,98 @@
                 }
             }
         },
+        "whatsNew": {
+            "title": "Що нового",
+            "controlLabel": "Що нового",
+            "controlLabelUnread": "Що нового, непрочитаних: {count}",
+            "close": "Закрити «Що нового»",
+            "subtitleUnread": "Непрочитаних оновлень: {count}",
+            "subtitleUnreadOne": "1 непрочитане оновлення",
+            "subtitleCaughtUp": "Усе прочитано",
+            "markAllRead": "Позначити всі як прочитані",
+            "markedAllRead": "Усе прочитано",
+            "unread": "Не прочитано",
+            "pinned": "Закріплено",
+            "filters": {
+                "label": "Фільтр оновлень за розділами",
+                "all": "Усі",
+                "agents": "Агенти та місії",
+                "decisions": "Рішення та безпека",
+                "knowledge": "Знання та Memory",
+                "connections": "Підключення та комп’ютери",
+                "costs": "Запуски та витрати",
+                "platform": "Платформа",
+                "emptyTooltip": "У цьому розділі поки немає оновлень"
+            },
+            "kinds": {
+                "new": "Нове",
+                "improved": "Покращено",
+                "fixed": "Виправлено",
+                "security": "Безпека"
+            },
+            "empty": {
+                "title": "Оновлень поки немає",
+                "description": "Нові релізи з’являться тут."
+            },
+            "emptyFiltered": {
+                "title": "Тут поки нічого немає",
+                "description": "У розділі «{category}» немає оновлень.",
+                "action": "Показати всі оновлення"
+            },
+            "error": {
+                "title": "Не вдалося завантажити оновлення.",
+                "retry": "Спробувати ще раз"
+            }
+        },
+        "helpCenter": {
+            "title": "Допомога",
+            "tabLabel": "Посібник",
+            "openTooltip": "Допомога: натисніть ?",
+            "close": "Закрити допомогу",
+            "searchLabel": "Пошук у посібнику",
+            "searchPlaceholder": "Пошук у посібнику…",
+            "clearSearch": "Очистити пошук",
+            "onThisScreen": "На цьому екрані",
+            "browse": "Огляд",
+            "articleCount": "{count, plural, one {# стаття} few {# статті} many {# статей} other {# статті}}",
+            "resultCount": "{count, plural, one {# результат} few {# результати} many {# результатів} other {# результату}}",
+            "noResults": "За запитом «{query}» нічого не знайдено.",
+            "back": "Назад до допомоги",
+            "reviewedOn": "Перевірено: {date}",
+            "onThisPage": "На цій сторінці",
+            "related": "Пов’язані статті",
+            "openScreen": "Відкрити «{screen}»",
+            "buildStamp": "Посібник для збірки {version} · {commit}",
+            "openFullPage": "Відкрити повну сторінку",
+            "pageSubtitle": "Посібник для збірки, якою ви користуєтеся.",
+            "englishOnly": "Ця стаття доступна лише англійською мовою.",
+            "headingMoved": "Цей розділ переміщено. Ось уся стаття.",
+            "dismiss": "Закрити",
+            "externalLink": "Відкриється поза застосунком",
+            "loadingArticle": "Завантаження статті…",
+            "bodyUnavailable": "Повний текст цієї статті зараз недоступний.",
+            "readOnDocsSite": "Прочитати на сайті документації",
+            "retry": "Спробувати ще раз",
+            "sections": {
+                "startHere": "Почніть звідси",
+                "runningTheLoop": "Щоденний робочий цикл",
+                "yourAgents": "Ваші агенти",
+                "setupAndConnections": "Налаштування та підключення",
+                "moneyAndLimits": "Гроші та ліміти",
+                "whenSomethingGoesWrong": "Коли щось іде не так"
+            },
+            "notInBuild": {
+                "title": "У цій збірці такої статті немає.",
+                "body": "Це розгортання працює на версії {version}. Статтю, на яку вело посилання, могли додати пізніше або видалити.",
+                "bodyUnknownVersion": "Статтю, на яку вело посилання, могли додати пізніше або видалити.",
+                "suggestions": "Можливо, ви шукали:",
+                "browseAll": "Переглянути всі статті"
+            },
+            "link": {
+                "howThisWorks": "Як це працює",
+                "whyAmISeeingThis": "Чому я це бачу?"
+            }
+        },
         "activity": {
             "title": "Журнал активності",
             "subtitle": "Відстежуйте всі операції у ваших роботах",
@@ -5883,10 +5975,26 @@
             "title": "Незабаром",
             "more": "+{n} ще",
             "source": {
-                "work": "Робота",
-                "mission": "Mission",
-                "appUpstreamSync": "upstream sync"
-            }
+                "work": "Work",
+                "mission": "Місія",
+                "recurringTask": "повторюване завдання",
+                "agentHeartbeat": "пульс",
+                "workSchedule": "розклад Work",
+                "missionTick": "цикл місії",
+                "sourceValidation": "перевірка джерел",
+                "dataSync": "синхронізація даних",
+                "inboundTrigger": "тригер",
+                "nodeSchedule": "розклад комп’ютера",
+                "appUpstreamSync": "синхронізація з оригіналом"
+            },
+            "todayTitle": "Сьогодні",
+            "ranAt": "виконано о {time}",
+            "emptyTitle": "На сьогодні нічого не заплановано.",
+            "emptyAction": "Запланувати щось",
+            "nothingElse": "На сьогодні більше нічого не заплановано.",
+            "statusPaused": "призупинено",
+            "statusError": "помилка",
+            "ranLabel": "Уже виконано сьогодні"
         },
         "adminUsage": {
             "title": "Platform usage",
@@ -12907,6 +13015,61 @@
             "alsoSignOutEverId": "Також вийти з Ever ID",
             "cancel": "Скасувати",
             "confirm": "Вийти"
+        },
+        "about": {
+            "title": "Про застосунок",
+            "product": {
+                "description": "Майстерня для ШІ: розширюване агентне середовище виконання з відкритим кодом, яке досліджує, запускає та підтримує цілі компанії, 24/7.",
+                "license": "Відкритий код, випускається за ліцензією <license>AGPL-3.0</license>"
+            },
+            "version": {
+                "title": "Відомості про версію",
+                "web": "Вебзастосунок",
+                "api": "API",
+                "inSync": "Збірки збігаються",
+                "different": "Різні збірки",
+                "apiUnavailable": "API не повідомив свою версію.",
+                "viewCommit": "Переглянути коміт {sha} на GitHub",
+                "ref": "З {ref}",
+                "builtAt": "Зібрано: {time}"
+            },
+            "environment": {
+                "title": "Середовище",
+                "build": "Збірка",
+                "name": "Середовище",
+                "apiAddress": "Адреса API",
+                "copyApiAddress": "Копіювати адресу API",
+                "copied": "Скопійовано",
+                "copyFailed": "Не вдалося скопіювати. Виділіть адресу, щоб скопіювати її.",
+                "notAvailable": "Недоступно",
+                "builds": {
+                    "development": "Розробка",
+                    "production": "Продакшен"
+                },
+                "names": {
+                    "local": "Локальне",
+                    "dev": "Розробка (dev)",
+                    "stage": "Передпродакшен (stage)",
+                    "prod": "Продакшен (prod)"
+                }
+            },
+            "learnMore": {
+                "title": "Дізнатися більше",
+                "website": "ever.works",
+                "docs": "docs.ever.works",
+                "company": "Ever Co. LTD"
+            },
+            "github": {
+                "title": "На GitHub",
+                "description": "Ever Works розробляється відкрито: стежте за релізами, повідомляйте про проблеми або долучайтеся до розробки.",
+                "repository": "Репозиторій",
+                "releases": "Релізи",
+                "issues": "Проблеми",
+                "pullRequests": "Пул-реквести",
+                "contributors": "Контриб’ютори",
+                "contributingGuide": "Посібник для контриб’юторів"
+            },
+            "opensInNewTab": "(відкриється в новій вкладці)"
         },
         "commandPalette": {
             "commands": {

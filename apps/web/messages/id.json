@@ -3466,6 +3466,98 @@
                 }
             }
         },
+        "whatsNew": {
+            "title": "Yang baru",
+            "controlLabel": "Yang baru",
+            "controlLabelUnread": "Yang baru, belum dibaca: {count}",
+            "close": "Tutup “Yang baru”",
+            "subtitleUnread": "{count} pembaruan yang belum Anda baca",
+            "subtitleUnreadOne": "1 pembaruan yang belum Anda baca",
+            "subtitleCaughtUp": "Semua sudah dibaca",
+            "markAllRead": "Tandai semua sudah dibaca",
+            "markedAllRead": "Semua sudah dibaca",
+            "unread": "Belum dibaca",
+            "pinned": "Disematkan",
+            "filters": {
+                "label": "Filter pembaruan menurut bidang",
+                "all": "Semua",
+                "agents": "Agen & Misi",
+                "decisions": "Keputusan & Keamanan",
+                "knowledge": "Pengetahuan & Memory",
+                "connections": "Koneksi & Komputer",
+                "costs": "Eksekusi & Biaya",
+                "platform": "Platform",
+                "emptyTooltip": "Belum ada pembaruan di bidang ini"
+            },
+            "kinds": {
+                "new": "Baru",
+                "improved": "Ditingkatkan",
+                "fixed": "Diperbaiki",
+                "security": "Keamanan"
+            },
+            "empty": {
+                "title": "Belum ada pembaruan",
+                "description": "Rilis baru akan muncul di sini."
+            },
+            "emptyFiltered": {
+                "title": "Belum ada apa pun di sini",
+                "description": "Tidak ada pembaruan di “{category}”.",
+                "action": "Tampilkan semua pembaruan"
+            },
+            "error": {
+                "title": "Tidak dapat memuat pembaruan.",
+                "retry": "Coba lagi"
+            }
+        },
+        "helpCenter": {
+            "title": "Bantuan",
+            "tabLabel": "Panduan",
+            "openTooltip": "Bantuan: tekan ?",
+            "close": "Tutup bantuan",
+            "searchLabel": "Cari di panduan",
+            "searchPlaceholder": "Cari di panduan…",
+            "clearSearch": "Bersihkan pencarian",
+            "onThisScreen": "Di layar ini",
+            "browse": "Jelajahi",
+            "articleCount": "{count, plural, other {# artikel}}",
+            "resultCount": "{count, plural, other {# hasil}}",
+            "noResults": "Tidak ada hasil untuk “{query}”.",
+            "back": "Kembali ke Bantuan",
+            "reviewedOn": "Ditinjau pada {date}",
+            "onThisPage": "Di halaman ini",
+            "related": "Artikel terkait",
+            "openScreen": "Buka “{screen}”",
+            "buildStamp": "Panduan untuk build {version} · {commit}",
+            "openFullPage": "Buka halaman penuh",
+            "pageSubtitle": "Panduan untuk build yang sedang Anda jalankan.",
+            "englishOnly": "Artikel ini hanya tersedia dalam bahasa Inggris.",
+            "headingMoved": "Bagian itu sudah dipindahkan. Ini artikel lengkapnya.",
+            "dismiss": "Tutup",
+            "externalLink": "Terbuka di luar aplikasi",
+            "loadingArticle": "Memuat artikel…",
+            "bodyUnavailable": "Teks lengkap artikel ini sedang tidak tersedia.",
+            "readOnDocsSite": "Baca di situs dokumentasi",
+            "retry": "Coba lagi",
+            "sections": {
+                "startHere": "Mulai di sini",
+                "runningTheLoop": "Menjalankan siklus harian",
+                "yourAgents": "Agen Anda",
+                "setupAndConnections": "Penyiapan dan koneksi",
+                "moneyAndLimits": "Uang dan batas",
+                "whenSomethingGoesWrong": "Saat terjadi masalah"
+            },
+            "notInBuild": {
+                "title": "Artikel itu tidak ada di build ini.",
+                "body": "Penerapan ini menjalankan versi {version}. Artikel yang tautannya Anda ikuti mungkin ditambahkan belakangan, atau sudah dihapus.",
+                "bodyUnknownVersion": "Artikel yang tautannya Anda ikuti mungkin ditambahkan belakangan, atau sudah dihapus.",
+                "suggestions": "Mungkin maksud Anda?",
+                "browseAll": "Jelajahi semua artikel"
+            },
+            "link": {
+                "howThisWorks": "Cara kerjanya",
+                "whyAmISeeingThis": "Mengapa saya melihat ini?"
+            }
+        },
         "activity": {
             "title": "Log Aktivitas",
             "subtitle": "Lacak semua operasi di seluruh karya Anda",
@@ -5883,10 +5975,26 @@
             "title": "Segera hadir",
             "more": "+{n} lainnya",
             "source": {
-                "work": "Karya",
-                "mission": "Mission",
-                "appUpstreamSync": "upstream sync"
-            }
+                "work": "Work",
+                "mission": "Misi",
+                "recurringTask": "tugas berulang",
+                "agentHeartbeat": "heartbeat",
+                "workSchedule": "jadwal Work",
+                "missionTick": "siklus misi",
+                "sourceValidation": "pemeriksaan sumber",
+                "dataSync": "sinkronisasi data",
+                "inboundTrigger": "pemicu",
+                "nodeSchedule": "jadwal komputer",
+                "appUpstreamSync": "sinkronisasi repositori sumber"
+            },
+            "todayTitle": "Hari ini",
+            "ranAt": "dijalankan pukul {time}",
+            "emptyTitle": "Tidak ada yang dijadwalkan hari ini.",
+            "emptyAction": "Jadwalkan sesuatu",
+            "nothingElse": "Tidak ada lagi yang dijadwalkan hari ini.",
+            "statusPaused": "dijeda",
+            "statusError": "kesalahan",
+            "ranLabel": "Sudah berjalan hari ini"
         },
         "adminUsage": {
             "title": "Platform usage",
@@ -12907,6 +13015,61 @@
             "alsoSignOutEverId": "Keluar juga dari Ever ID",
             "cancel": "Batal",
             "confirm": "Keluar"
+        },
+        "about": {
+            "title": "Tentang",
+            "product": {
+                "description": "Bengkel untuk AI: runtime agen sumber terbuka yang dapat diperluas, yang meriset, meluncurkan, dan memelihara seluruh bisnis, 24/7.",
+                "license": "Sumber terbuka, dirilis dengan lisensi <license>AGPL-3.0</license>"
+            },
+            "version": {
+                "title": "Detail versi",
+                "web": "Aplikasi web",
+                "api": "API",
+                "inSync": "Sinkron",
+                "different": "Build berbeda",
+                "apiUnavailable": "API tidak melaporkan versinya.",
+                "viewCommit": "Lihat commit {sha} di GitHub",
+                "ref": "Dari {ref}",
+                "builtAt": "Waktu build: {time}"
+            },
+            "environment": {
+                "title": "Lingkungan",
+                "build": "Build",
+                "name": "Lingkungan",
+                "apiAddress": "Alamat API",
+                "copyApiAddress": "Salin alamat API",
+                "copied": "Disalin",
+                "copyFailed": "Tidak dapat menyalin. Pilih alamatnya untuk menyalinnya.",
+                "notAvailable": "Tidak tersedia",
+                "builds": {
+                    "development": "Pengembangan",
+                    "production": "Produksi"
+                },
+                "names": {
+                    "local": "Lokal",
+                    "dev": "Pengembangan (dev)",
+                    "stage": "Pra-produksi (stage)",
+                    "prod": "Produksi (prod)"
+                }
+            },
+            "learnMore": {
+                "title": "Pelajari selengkapnya",
+                "website": "ever.works",
+                "docs": "docs.ever.works",
+                "company": "Ever Co. LTD"
+            },
+            "github": {
+                "title": "Di GitHub",
+                "description": "Ever Works dikembangkan secara terbuka: ikuti rilisnya, laporkan masalah, atau berkontribusi.",
+                "repository": "Repositori",
+                "releases": "Rilis",
+                "issues": "Masalah",
+                "pullRequests": "Pull request",
+                "contributors": "Kontributor",
+                "contributingGuide": "Panduan kontribusi"
+            },
+            "opensInNewTab": "(terbuka di tab baru)"
         },
         "commandPalette": {
             "commands": {

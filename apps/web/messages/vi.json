@@ -3466,6 +3466,98 @@
                 }
             }
         },
+        "whatsNew": {
+            "title": "Có gì mới",
+            "controlLabel": "Có gì mới",
+            "controlLabelUnread": "Có gì mới: {count} mục chưa đọc",
+            "close": "Đóng “Có gì mới”",
+            "subtitleUnread": "{count} bản cập nhật bạn chưa đọc",
+            "subtitleUnreadOne": "1 bản cập nhật bạn chưa đọc",
+            "subtitleCaughtUp": "Bạn đã đọc hết",
+            "markAllRead": "Đánh dấu tất cả là đã đọc",
+            "markedAllRead": "Bạn đã đọc hết",
+            "unread": "Chưa đọc",
+            "pinned": "Đã ghim",
+            "filters": {
+                "label": "Lọc bản cập nhật theo mảng",
+                "all": "Tất cả",
+                "agents": "Tác nhân và sứ mệnh",
+                "decisions": "Quyết định và an toàn",
+                "knowledge": "Tri thức và Memory",
+                "connections": "Kết nối và máy tính",
+                "costs": "Lượt chạy và chi phí",
+                "platform": "Nền tảng",
+                "emptyTooltip": "Chưa có bản cập nhật nào trong mảng này"
+            },
+            "kinds": {
+                "new": "Mới",
+                "improved": "Cải tiến",
+                "fixed": "Đã sửa",
+                "security": "Bảo mật"
+            },
+            "empty": {
+                "title": "Chưa có bản cập nhật nào",
+                "description": "Các bản phát hành mới sẽ hiển thị ở đây."
+            },
+            "emptyFiltered": {
+                "title": "Chưa có gì ở đây",
+                "description": "Không có bản cập nhật nào trong “{category}”.",
+                "action": "Hiển thị tất cả bản cập nhật"
+            },
+            "error": {
+                "title": "Không thể tải các bản cập nhật.",
+                "retry": "Thử lại"
+            }
+        },
+        "helpCenter": {
+            "title": "Trợ giúp",
+            "tabLabel": "Hướng dẫn sử dụng",
+            "openTooltip": "Trợ giúp: nhấn ?",
+            "close": "Đóng trợ giúp",
+            "searchLabel": "Tìm trong hướng dẫn sử dụng",
+            "searchPlaceholder": "Tìm trong hướng dẫn sử dụng…",
+            "clearSearch": "Xóa tìm kiếm",
+            "onThisScreen": "Về trang này",
+            "browse": "Duyệt",
+            "articleCount": "{count, plural, other {# bài viết}}",
+            "resultCount": "{count, plural, other {# kết quả}}",
+            "noResults": "Không có kết quả nào cho “{query}”.",
+            "back": "Quay lại Trợ giúp",
+            "reviewedOn": "Ngày rà soát: {date}",
+            "onThisPage": "Nội dung trang này",
+            "related": "Bài viết liên quan",
+            "openScreen": "Mở “{screen}”",
+            "buildStamp": "Hướng dẫn sử dụng cho bản dựng {version} · {commit}",
+            "openFullPage": "Mở toàn trang",
+            "pageSubtitle": "Hướng dẫn sử dụng cho bản dựng bạn đang chạy.",
+            "englishOnly": "Bài viết này chỉ có bằng tiếng Anh.",
+            "headingMoved": "Mục đó đã được chuyển đi. Đây là toàn bộ bài viết.",
+            "dismiss": "Đóng",
+            "externalLink": "Mở bên ngoài ứng dụng",
+            "loadingArticle": "Đang tải bài viết…",
+            "bodyUnavailable": "Toàn văn bài viết này hiện không khả dụng.",
+            "readOnDocsSite": "Đọc trên trang tài liệu",
+            "retry": "Thử lại",
+            "sections": {
+                "startHere": "Bắt đầu tại đây",
+                "runningTheLoop": "Vận hành chu trình làm việc",
+                "yourAgents": "Tác nhân của bạn",
+                "setupAndConnections": "Thiết lập và kết nối",
+                "moneyAndLimits": "Chi phí và giới hạn",
+                "whenSomethingGoesWrong": "Khi có sự cố"
+            },
+            "notInBuild": {
+                "title": "Bài viết đó không có trong bản dựng này.",
+                "body": "Bản triển khai này đang chạy {version}. Bài viết mà liên kết dẫn tới có thể được thêm vào sau, hoặc đã bị gỡ.",
+                "bodyUnknownVersion": "Bài viết mà liên kết dẫn tới có thể được thêm vào sau, hoặc đã bị gỡ.",
+                "suggestions": "Có phải ý bạn là những bài này?",
+                "browseAll": "Duyệt tất cả bài viết"
+            },
+            "link": {
+                "howThisWorks": "Cách hoạt động",
+                "whyAmISeeingThis": "Vì sao tôi thấy nội dung này?"
+            }
+        },
         "activity": {
             "title": "Nhật ký Hoạt động",
             "subtitle": "Theo dõi tất cả các hoạt động trên các công việc của bạn",
@@ -5883,10 +5975,26 @@
             "title": "Sắp tới",
             "more": "+{n} khác",
             "source": {
-                "work": "Công việc",
-                "mission": "Mission",
-                "appUpstreamSync": "upstream sync"
-            }
+                "work": "Work",
+                "mission": "Sứ mệnh",
+                "recurringTask": "nhiệm vụ định kỳ",
+                "agentHeartbeat": "nhịp đập",
+                "workSchedule": "lịch của Work",
+                "missionTick": "lượt sứ mệnh",
+                "sourceValidation": "kiểm tra nguồn",
+                "dataSync": "đồng bộ dữ liệu",
+                "inboundTrigger": "trình kích hoạt",
+                "nodeSchedule": "lịch của máy tính",
+                "appUpstreamSync": "đồng bộ kho nguồn"
+            },
+            "todayTitle": "Hôm nay",
+            "ranAt": "đã chạy lúc {time}",
+            "emptyTitle": "Hôm nay không có gì được lên lịch.",
+            "emptyAction": "Thiết lập lịch trình",
+            "nothingElse": "Hôm nay không còn gì khác được lên lịch.",
+            "statusPaused": "tạm dừng",
+            "statusError": "lỗi",
+            "ranLabel": "Đã chạy hôm nay"
         },
         "adminUsage": {
             "title": "Platform usage",
@@ -12907,6 +13015,61 @@
             "alsoSignOutEverId": "Đăng xuất cả khỏi Ever ID",
             "cancel": "Hủy",
             "confirm": "Đăng xuất"
+        },
+        "about": {
+            "title": "Giới thiệu",
+            "product": {
+                "description": "Xưởng làm việc cho AI: một runtime dạng tác nhân, mã nguồn mở và có thể mở rộng, chuyên nghiên cứu, ra mắt và duy trì toàn bộ doanh nghiệp, 24/7.",
+                "license": "Mã nguồn mở, phát hành theo <license>AGPL-3.0</license>"
+            },
+            "version": {
+                "title": "Chi tiết phiên bản",
+                "web": "Ứng dụng web",
+                "api": "API",
+                "inSync": "Cùng bản dựng",
+                "different": "Khác bản dựng",
+                "apiUnavailable": "API không báo cáo phiên bản của mình.",
+                "viewCommit": "Xem commit {sha} trên GitHub",
+                "ref": "Từ {ref}",
+                "builtAt": "Dựng lúc {time}"
+            },
+            "environment": {
+                "title": "Môi trường",
+                "build": "Bản dựng",
+                "name": "Môi trường",
+                "apiAddress": "Địa chỉ API",
+                "copyApiAddress": "Sao chép địa chỉ API",
+                "copied": "Đã sao chép",
+                "copyFailed": "Không thể sao chép. Hãy chọn địa chỉ để sao chép.",
+                "notAvailable": "Không có thông tin",
+                "builds": {
+                    "development": "Phát triển",
+                    "production": "Production"
+                },
+                "names": {
+                    "local": "Cục bộ",
+                    "dev": "Phát triển (dev)",
+                    "stage": "Tiền phát hành (stage)",
+                    "prod": "Production (prod)"
+                }
+            },
+            "learnMore": {
+                "title": "Tìm hiểu thêm",
+                "website": "ever.works",
+                "docs": "docs.ever.works",
+                "company": "Ever Co. LTD"
+            },
+            "github": {
+                "title": "Trên GitHub",
+                "description": "Ever Works được phát triển công khai: theo dõi các bản phát hành, báo cáo vấn đề hoặc đóng góp.",
+                "repository": "Kho mã",
+                "releases": "Bản phát hành",
+                "issues": "Vấn đề",
+                "pullRequests": "Pull request",
+                "contributors": "Người đóng góp",
+                "contributingGuide": "Hướng dẫn đóng góp"
+            },
+            "opensInNewTab": "(mở trong thẻ mới)"
         },
         "commandPalette": {
             "commands": {

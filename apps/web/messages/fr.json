@@ -3497,6 +3497,98 @@
                 }
             }
         },
+        "whatsNew": {
+            "title": "Nouveautés",
+            "controlLabel": "Nouveautés",
+            "controlLabelUnread": "Nouveautés non lues : {count}",
+            "close": "Fermer les nouveautés",
+            "subtitleUnread": "{count} nouveautés non lues",
+            "subtitleUnreadOne": "1 nouveauté non lue",
+            "subtitleCaughtUp": "Tout est lu",
+            "markAllRead": "Tout marquer comme lu",
+            "markedAllRead": "Tout est lu",
+            "unread": "Non lu",
+            "pinned": "Épinglé",
+            "filters": {
+                "label": "Filtrer les nouveautés par domaine",
+                "all": "Toutes",
+                "agents": "Agents et missions",
+                "decisions": "Décisions et sécurité",
+                "knowledge": "Connaissances et Memory",
+                "connections": "Connexions et ordinateurs",
+                "costs": "Exécutions et coûts",
+                "platform": "Plateforme",
+                "emptyTooltip": "Aucune nouveauté dans ce domaine pour l'instant"
+            },
+            "kinds": {
+                "new": "Nouveau",
+                "improved": "Amélioré",
+                "fixed": "Corrigé",
+                "security": "Sécurité"
+            },
+            "empty": {
+                "title": "Aucune nouveauté pour l'instant",
+                "description": "Les nouvelles versions apparaîtront ici."
+            },
+            "emptyFiltered": {
+                "title": "Rien ici pour l'instant",
+                "description": "Aucune nouveauté dans « {category} ».",
+                "action": "Afficher toutes les nouveautés"
+            },
+            "error": {
+                "title": "Impossible de charger les nouveautés.",
+                "retry": "Réessayer"
+            }
+        },
+        "helpCenter": {
+            "title": "Aide",
+            "tabLabel": "Manuel",
+            "openTooltip": "Aide : appuyez sur ?",
+            "close": "Fermer l'aide",
+            "searchLabel": "Rechercher dans le manuel",
+            "searchPlaceholder": "Rechercher dans le manuel…",
+            "clearSearch": "Effacer la recherche",
+            "onThisScreen": "Sur cet écran",
+            "browse": "Parcourir",
+            "articleCount": "{count, plural, one {# article} other {# articles}}",
+            "resultCount": "{count, plural, one {# résultat} other {# résultats}}",
+            "noResults": "Aucun résultat pour « {query} ».",
+            "back": "Retour à l'aide",
+            "reviewedOn": "Relu le {date}",
+            "onThisPage": "Sur cette page",
+            "related": "Articles liés",
+            "openScreen": "Ouvrir « {screen} »",
+            "buildStamp": "Manuel du build {version} · {commit}",
+            "openFullPage": "Ouvrir la page complète",
+            "pageSubtitle": "Le manuel du build que vous utilisez.",
+            "englishOnly": "Cet article n'est disponible qu'en anglais.",
+            "headingMoved": "Cette section a été déplacée. Voici l'article entier.",
+            "dismiss": "Masquer",
+            "externalLink": "S'ouvre en dehors de l'application",
+            "loadingArticle": "Chargement de l'article…",
+            "bodyUnavailable": "Le texte complet de cet article n'est pas disponible pour le moment.",
+            "readOnDocsSite": "Le lire sur le site de documentation",
+            "retry": "Réessayer",
+            "sections": {
+                "startHere": "Commencer ici",
+                "runningTheLoop": "Piloter le cycle quotidien",
+                "yourAgents": "Vos agents",
+                "setupAndConnections": "Configuration et connexions",
+                "moneyAndLimits": "Argent et limites",
+                "whenSomethingGoesWrong": "En cas de problème"
+            },
+            "notInBuild": {
+                "title": "Cet article n'est pas dans ce build.",
+                "body": "Ce déploiement exécute {version}. L'article que vous cherchiez à ouvrir a peut-être été ajouté plus tard, ou supprimé.",
+                "bodyUnknownVersion": "L'article que vous cherchiez à ouvrir a peut-être été ajouté plus tard, ou supprimé.",
+                "suggestions": "Vouliez-vous dire ?",
+                "browseAll": "Parcourir tous les articles"
+            },
+            "link": {
+                "howThisWorks": "Comment ça marche",
+                "whyAmISeeingThis": "Pourquoi est-ce que je vois ceci ?"
+            }
+        },
         "schedules": {
             "title": "Planifications",
             "subtitle": "Tout ce qui est planifié pour s’exécuter dans vos Works, agents, missions et tâches",
@@ -6109,10 +6201,26 @@
             "title": "À venir",
             "more": "+{n} de plus",
             "source": {
-                "work": "Travail",
+                "work": "Work",
                 "mission": "Mission",
-                "appUpstreamSync": "upstream sync"
-            }
+                "recurringTask": "tâche récurrente",
+                "agentHeartbeat": "heartbeat",
+                "workSchedule": "planification de Work",
+                "missionTick": "cycle de mission",
+                "sourceValidation": "vérification des sources",
+                "dataSync": "synchronisation des données",
+                "inboundTrigger": "déclencheur",
+                "nodeSchedule": "planification d'ordinateur",
+                "appUpstreamSync": "synchronisation avec l'amont"
+            },
+            "todayTitle": "Aujourd'hui",
+            "ranAt": "exécuté à {time}",
+            "emptyTitle": "Rien de planifié aujourd'hui.",
+            "emptyAction": "Configurer quelque chose",
+            "nothingElse": "Rien d'autre de planifié aujourd'hui.",
+            "statusPaused": "en pause",
+            "statusError": "erreur",
+            "ranLabel": "Déjà exécuté aujourd'hui"
         },
         "adminUsage": {
             "title": "Utilisation de la plateforme",
@@ -12906,6 +13014,61 @@
             "alsoSignOutEverId": "Se déconnecter aussi d'Ever ID",
             "cancel": "Annuler",
             "confirm": "Se déconnecter"
+        },
+        "about": {
+            "title": "À propos",
+            "product": {
+                "description": "L'atelier de l'IA : un environnement d'exécution agentique, open source et extensible, qui étudie, lance et maintient des entreprises entières, 24/7.",
+                "license": "Open source, publié sous licence <license>AGPL-3.0</license>"
+            },
+            "version": {
+                "title": "Détails de la version",
+                "web": "Application web",
+                "api": "API",
+                "inSync": "Même build",
+                "different": "Builds différents",
+                "apiUnavailable": "L'API n'a pas indiqué sa version.",
+                "viewCommit": "Voir le commit {sha} sur GitHub",
+                "ref": "Depuis {ref}",
+                "builtAt": "Date du build : {time}"
+            },
+            "environment": {
+                "title": "Environnement",
+                "build": "Build",
+                "name": "Environnement",
+                "apiAddress": "Adresse de l'API",
+                "copyApiAddress": "Copier l'adresse de l'API",
+                "copied": "Copié",
+                "copyFailed": "Copie impossible. Sélectionnez l'adresse pour la copier.",
+                "notAvailable": "Indisponible",
+                "builds": {
+                    "development": "Développement",
+                    "production": "Production"
+                },
+                "names": {
+                    "local": "Local",
+                    "dev": "Développement (dev)",
+                    "stage": "Préproduction (stage)",
+                    "prod": "Production (prod)"
+                }
+            },
+            "learnMore": {
+                "title": "En savoir plus",
+                "website": "ever.works",
+                "docs": "docs.ever.works",
+                "company": "Ever Co. LTD"
+            },
+            "github": {
+                "title": "Sur GitHub",
+                "description": "Ever Works est développé de façon ouverte : suivez les versions, signalez un problème ou contribuez.",
+                "repository": "Dépôt",
+                "releases": "Versions",
+                "issues": "Issues",
+                "pullRequests": "Pull requests",
+                "contributors": "Contributeurs",
+                "contributingGuide": "Guide de contribution"
+            },
+            "opensInNewTab": "(s'ouvre dans un nouvel onglet)"
         },
         "commandPalette": {
             "commands": {
