@@ -151,21 +151,23 @@ export function SessionCard({
                 node: nodeName,
             })}
         >
-            <header className="flex items-center gap-2 min-w-0">
-                <KindIcon
-                    className="w-3.5 h-3.5 shrink-0 text-text-muted dark:text-text-muted-dark"
-                    aria-hidden="true"
-                />
-                <Link
-                    href={ROUTES.DASHBOARD_FLEET_SESSION(session.id)}
-                    className={cn(
-                        'min-w-0 truncate text-sm text-text dark:text-text-dark hover:underline',
-                        unread ? 'font-semibold' : 'font-medium',
-                    )}
-                    data-testid="fleet-session-card-title"
-                >
-                    {session.title}
-                </Link>
+            <header className="flex flex-wrap items-center gap-x-2 gap-y-1 min-w-0">
+                <div className="flex min-w-0 flex-[1_1_10rem] items-center gap-2">
+                    <KindIcon
+                        className="w-3.5 h-3.5 shrink-0 text-text-muted dark:text-text-muted-dark"
+                        aria-hidden="true"
+                    />
+                    <Link
+                        href={ROUTES.DASHBOARD_FLEET_SESSION(session.id)}
+                        className={cn(
+                            'min-w-0 truncate text-sm text-text dark:text-text-dark hover:underline',
+                            unread ? 'font-semibold' : 'font-medium',
+                        )}
+                        data-testid="fleet-session-card-title"
+                    >
+                        {session.title}
+                    </Link>
+                </div>
                 <span
                     className="ml-auto flex items-center gap-1.5 shrink-0 text-xs text-text-muted dark:text-text-muted-dark"
                     data-testid="fleet-session-card-state"

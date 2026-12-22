@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
-import type { FleetNodeView } from '@ever-works/contracts';
+import type { FleetNodeView, FleetSessionView } from '@ever-works/contracts';
 
 /**
  * Labels are longer in German and in Russian than in English. These rows keep
@@ -108,6 +108,7 @@ vi.mock('../schedules/schedules.client', () => ({
 }));
 
 import { ComputerHeader } from '../computer/ComputerHeader';
+import { SessionCard } from '../sessions/SessionCard';
 
 const node = {
     id: 'node-1',
@@ -120,10 +121,29 @@ const node = {
     timeZone: 'UTC',
 } as unknown as FleetNodeView;
 
+const session = {
+    id: 'session-1',
+    title: 'Which photos should the spring catalogue use?',
+    kind: 'shell',
+    provider: 'shell',
+    state: 'idle',
+    startedBy: 'user:1',
+    userId: '1',
+    cwd: '/srv/garden',
+} as unknown as FleetSessionView;
+
 describe('Fleet rows with long labels', () => {
     it('lets the actions of a computer take a second line', () => {
         render(<ComputerHeader node={node} />);
 
         expect(screen.getByTestId('fleet-computer-actions')).toHaveClass('flex-wrap');
+    });
+
+    it('moves the state of a session to a second line before it hides the title', () => {
+        render(<SessionCard session={session} nodeName="Studio desk" now={new Date()} />);
+
+        const title = screen.getByTestId('fleet-session-card-title');
+        expect(title.parentElement).toHaveClass('flex-[1_1_10rem]');
+        expect(title.closest('header')).toHaveClass('flex-wrap');
     });
 });
