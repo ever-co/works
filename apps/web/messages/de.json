@@ -6973,13 +6973,13 @@
                     "lastSuccess": "Last successful sync: {time}",
                     "lastSuccessNever": "Never synced. Will retry on next deploy.",
                     "action": {
-                        "not_provisioned": "Das Verzeichnissite mit dem neuesten Activity-Feed-Endpunkt erneut bereitstellen.",
+                        "not_provisioned": "Die Verzeichnis-Website mit dem neuesten Activity-Feed-Endpunkt erneut bereitstellen.",
                         "disabled": "Aktivieren Sie die Aktivitätssynchronisierung in den Einstellungen, um Website-Ereignisse zu sammeln.",
                         "timeout": "Erneut versuchen zu aktualisieren oder die bereitgestellte Site prüfen, wenn dies weiterhin auftritt.",
-                        "unauthorized": "Das Aktivitätssynchronisierungsgeheimnis rotieren, dann das Verzeichnissite erneut bereitstellen.",
+                        "unauthorized": "Das Geheimnis für die Aktivitätssynchronisierung rotieren, dann die Verzeichnis-Website erneut bereitstellen.",
                         "upstream_5xx": "Die Protokolle der bereitgestellten Site prüfen und erneut versuchen, nachdem sie wiederhergestellt wurde.",
                         "network": "Die URL der bereitgestellten Site und die Netzwerkverfügbarkeit prüfen.",
-                        "parse_error": "Das Verzeichnissite erneut bereitstellen, damit es die erwartete Aktivitätsnutzlast zurückgibt."
+                        "parse_error": "Die Verzeichnis-Website erneut bereitstellen, damit sie die erwarteten Aktivitätsdaten zurückgibt."
                     }
                 },
                 "entry": {
@@ -7586,12 +7586,12 @@
                     "confirm": "Sync anyway? These workflows can run with this repository's secrets.",
                     "confirmYes": "Yes, sync anyway",
                     "cancel": "Cancel",
-                    "ownerOnly": "Only the Work owner can accept upstream workflow changes.",
-                    "released": "The Work owner accepted these upstream workflow changes {ago}.",
-                    "confirmationRequired": "Upstream changed workflow files. The Work owner must review them before this App Work can sync.",
+                    "ownerOnly": "Nur der Eigentümer des Works oder ein Eigentümer seiner Organisation kann Workflow-Änderungen von Upstream akzeptieren.",
+                    "released": "Diese Workflow-Änderungen von Upstream wurden {ago} akzeptiert.",
+                    "confirmationRequired": "Upstream hat Workflow-Dateien geändert. Der Eigentümer des Works oder ein Eigentümer seiner Organisation muss sie prüfen, bevor dieses App Work synchronisiert werden kann.",
                     "changed": "Upstream moved since you reviewed it. Review the new changes first.",
                     "noHold": "No upstream workflow change is waiting for review.",
-                    "ownerRequired": "Only the Work owner can accept upstream workflow changes."
+                    "ownerRequired": "Nur der Eigentümer des Works oder ein Eigentümer seiner Organisation kann Workflow-Änderungen von Upstream akzeptieren."
                 }
             },
             "settings": {
@@ -9356,7 +9356,7 @@
                     },
                     "diskFull": {
                         "title": "Speicherplatz erschöpft",
-                        "suggestion": "Aktivieren Sie „Runner-Speicher freigeben“ in den Build-Einstellungen oder verkleinern Sie den Build-Kontext mit einer .dockerignore-Datei."
+                        "suggestion": "Aktivieren Sie „Runner-Speicher vor dem Build freigeben“ in den Build-Einstellungen oder verkleinern Sie den Build-Kontext mit einer .dockerignore-Datei."
                     },
                     "dockerfileError": {
                         "title": "Das Dockerfile ist bei Schritt {step} von {total} fehlgeschlagen",

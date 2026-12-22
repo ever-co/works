@@ -7360,12 +7360,12 @@
                     "confirm": "Sync anyway? These workflows can run with this repository's secrets.",
                     "confirmYes": "Yes, sync anyway",
                     "cancel": "Cancel",
-                    "ownerOnly": "Only the Work owner can accept upstream workflow changes.",
-                    "released": "The Work owner accepted these upstream workflow changes {ago}.",
-                    "confirmationRequired": "Upstream changed workflow files. The Work owner must review them before this App Work can sync.",
+                    "ownerOnly": "Прийняти зміни робочих процесів із вихідного репозиторію може лише власник Work або власник його організації.",
+                    "released": "Ці зміни робочих процесів із вихідного репозиторію було прийнято {ago}.",
+                    "confirmationRequired": "Вихідний репозиторій змінив файли робочих процесів. Власник Work або власник його організації має переглянути їх, перш ніж цей App Work зможе синхронізуватися.",
                     "changed": "Upstream moved since you reviewed it. Review the new changes first.",
                     "noHold": "No upstream workflow change is waiting for review.",
-                    "ownerRequired": "Only the Work owner can accept upstream workflow changes."
+                    "ownerRequired": "Прийняти зміни робочих процесів із вихідного репозиторію може лише власник Work або власник його організації."
                 }
             },
             "settings": {
@@ -9130,7 +9130,7 @@
                     },
                     "diskFull": {
                         "title": "Закінчилося місце на диску",
-                        "suggestion": "Увімкніть «Звільнити диск раннера» в налаштуваннях збірки або зменште контекст збірки за допомогою файлу .dockerignore."
+                        "suggestion": "Увімкніть «Звільнити диск раннера перед збіркою» в налаштуваннях збірки або зменште контекст збірки за допомогою файлу .dockerignore."
                     },
                     "dockerfileError": {
                         "title": "Dockerfile завершився помилкою на кроці {step} з {total}",

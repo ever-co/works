@@ -7360,12 +7360,12 @@
                     "confirm": "Sync anyway? These workflows can run with this repository's secrets.",
                     "confirmYes": "Yes, sync anyway",
                     "cancel": "Cancel",
-                    "ownerOnly": "Only the Work owner can accept upstream workflow changes.",
-                    "released": "The Work owner accepted these upstream workflow changes {ago}.",
-                    "confirmationRequired": "Upstream changed workflow files. The Work owner must review them before this App Work can sync.",
+                    "ownerOnly": "只有 Work 所有者或其组织的所有者才能接受上游工作流更改。",
+                    "released": "这些上游工作流更改已被接受（{ago}）。",
+                    "confirmationRequired": "上游仓库更改了工作流文件。必须先由 Work 所有者或其组织的所有者查看这些文件，此 App Work 才能同步。",
                     "changed": "Upstream moved since you reviewed it. Review the new changes first.",
                     "noHold": "No upstream workflow change is waiting for review.",
-                    "ownerRequired": "Only the Work owner can accept upstream workflow changes."
+                    "ownerRequired": "只有 Work 所有者或其组织的所有者才能接受上游工作流更改。"
                 }
             },
             "settings": {
@@ -9130,7 +9130,7 @@
                     },
                     "diskFull": {
                         "title": "磁盘空间不足",
-                        "suggestion": "在构建设置中开启“回收运行器磁盘”，或使用 .dockerignore 文件缩小构建上下文。"
+                        "suggestion": "在构建设置中开启“构建前回收运行器磁盘”，或使用 .dockerignore 文件缩小构建上下文。"
                     },
                     "dockerfileError": {
                         "title": "Dockerfile 在第 {step} 步（共 {total} 步）失败",

@@ -6598,7 +6598,7 @@
                         "premium": "Unlimited",
                         "unmetered": "Illimité"
                     },
-                    "usageRequired": "Passez à à l'usage pour utiliser cette cadence.",
+                    "usageRequired": "Passez à la facturation à l'usage pour utiliser cette cadence.",
                     "cadenceAllowed": "Cadence autorisée sur votre plan.",
                     "actions": {
                         "save": "Enregistrer les modifications",
@@ -7586,12 +7586,12 @@
                     "confirm": "Sync anyway? These workflows can run with this repository's secrets.",
                     "confirmYes": "Yes, sync anyway",
                     "cancel": "Cancel",
-                    "ownerOnly": "Only the Work owner can accept upstream workflow changes.",
-                    "released": "The Work owner accepted these upstream workflow changes {ago}.",
-                    "confirmationRequired": "Upstream changed workflow files. The Work owner must review them before this App Work can sync.",
+                    "ownerOnly": "Seul le propriétaire du Work ou un propriétaire de son organisation peut accepter les modifications de workflow du dépôt d'origine.",
+                    "released": "Ces modifications de workflow du dépôt d'origine ont été acceptées {ago}.",
+                    "confirmationRequired": "Le dépôt d'origine a modifié des fichiers de workflow. Le propriétaire du Work ou un propriétaire de son organisation doit les examiner avant que cet App Work puisse être synchronisé.",
                     "changed": "Upstream moved since you reviewed it. Review the new changes first.",
                     "noHold": "No upstream workflow change is waiting for review.",
-                    "ownerRequired": "Only the Work owner can accept upstream workflow changes."
+                    "ownerRequired": "Seul le propriétaire du Work ou un propriétaire de son organisation peut accepter les modifications de workflow du dépôt d'origine."
                 }
             },
             "settings": {
@@ -9356,7 +9356,7 @@
                     },
                     "diskFull": {
                         "title": "Espace disque insuffisant",
-                        "suggestion": "Activez « Libérer le disque du runner » dans les paramètres de build, ou réduisez le contexte de build avec un fichier .dockerignore."
+                        "suggestion": "Activez « Libérer le disque du runner avant le build » dans les paramètres de build, ou réduisez le contexte de build avec un fichier .dockerignore."
                     },
                     "dockerfileError": {
                         "title": "Le Dockerfile a échoué à l'étape {step} sur {total}",

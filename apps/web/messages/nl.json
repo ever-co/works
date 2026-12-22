@@ -6651,7 +6651,7 @@
                 },
                 "slug": "Slug",
                 "repositories": "Repositories",
-                "dataRepo": "Dat-repository",
+                "dataRepo": "Data-repository",
                 "websiteRepo": "Work-repository",
                 "mainRepo": "{provider}-repository",
                 "gitProvider": "Git-aanbieder",
@@ -6701,7 +6701,7 @@
                 "branch": "Branch",
                 "prTitle": "PR-titel",
                 "mainRepository": "{provider}-repository",
-                "dataRepository": "Dat-repository"
+                "dataRepository": "Data-repository"
             },
             "activity": {
                 "title": "Activity Feed",
@@ -7360,12 +7360,12 @@
                     "confirm": "Sync anyway? These workflows can run with this repository's secrets.",
                     "confirmYes": "Yes, sync anyway",
                     "cancel": "Cancel",
-                    "ownerOnly": "Only the Work owner can accept upstream workflow changes.",
-                    "released": "The Work owner accepted these upstream workflow changes {ago}.",
-                    "confirmationRequired": "Upstream changed workflow files. The Work owner must review them before this App Work can sync.",
+                    "ownerOnly": "Alleen de eigenaar van de Work of een eigenaar van de organisatie ervan kan workflowwijzigingen van upstream accepteren.",
+                    "released": "Deze workflowwijzigingen van upstream zijn {ago} geaccepteerd.",
+                    "confirmationRequired": "Upstream heeft workflowbestanden gewijzigd. De eigenaar van de Work of een eigenaar van de organisatie ervan moet ze controleren voordat deze App Work kan synchroniseren.",
                     "changed": "Upstream moved since you reviewed it. Review the new changes first.",
                     "noHold": "No upstream workflow change is waiting for review.",
-                    "ownerRequired": "Only the Work owner can accept upstream workflow changes."
+                    "ownerRequired": "Alleen de eigenaar van de Work of een eigenaar van de organisatie ervan kan workflowwijzigingen van upstream accepteren."
                 }
             },
             "settings": {
@@ -9130,7 +9130,7 @@
                     },
                     "diskFull": {
                         "title": "Schijfruimte vol",
-                        "suggestion": "Schakel \"Runnerschijf vrijmaken\" in bij de buildinstellingen, of verklein de buildcontext met een .dockerignore-bestand."
+                        "suggestion": "Schakel \"Runnerschijf vrijmaken vóór het bouwen\" in bij de buildinstellingen, of verklein de buildcontext met een .dockerignore-bestand."
                     },
                     "dockerfileError": {
                         "title": "De Dockerfile is mislukt bij stap {step} van {total}",

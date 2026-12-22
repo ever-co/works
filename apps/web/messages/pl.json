@@ -7360,12 +7360,12 @@
                     "confirm": "Sync anyway? These workflows can run with this repository's secrets.",
                     "confirmYes": "Yes, sync anyway",
                     "cancel": "Cancel",
-                    "ownerOnly": "Only the Work owner can accept upstream workflow changes.",
-                    "released": "The Work owner accepted these upstream workflow changes {ago}.",
-                    "confirmationRequired": "Upstream changed workflow files. The Work owner must review them before this App Work can sync.",
+                    "ownerOnly": "Tylko właściciel Work lub właściciel jego organizacji może zaakceptować zmiany w przepływach pracy z repozytorium źródłowego.",
+                    "released": "Te zmiany w przepływach pracy z repozytorium źródłowego zostały zaakceptowane {ago}.",
+                    "confirmationRequired": "Repozytorium źródłowe zmieniło pliki przepływów pracy. Właściciel Work lub właściciel jego organizacji musi je przejrzeć, zanim ten App Work będzie mógł się zsynchronizować.",
                     "changed": "Upstream moved since you reviewed it. Review the new changes first.",
                     "noHold": "No upstream workflow change is waiting for review.",
-                    "ownerRequired": "Only the Work owner can accept upstream workflow changes."
+                    "ownerRequired": "Tylko właściciel Work lub właściciel jego organizacji może zaakceptować zmiany w przepływach pracy z repozytorium źródłowego."
                 }
             },
             "settings": {
@@ -9130,7 +9130,7 @@
                     },
                     "diskFull": {
                         "title": "Zabrakło miejsca na dysku",
-                        "suggestion": "Włącz „Reclaim runner disk” w ustawieniach kompilacji albo zmniejsz kontekst kompilacji za pomocą pliku .dockerignore."
+                        "suggestion": "Włącz „Zwolnij miejsce na dysku runnera przed kompilacją” w ustawieniach kompilacji albo zmniejsz kontekst kompilacji za pomocą pliku .dockerignore."
                     },
                     "dockerfileError": {
                         "title": "Dockerfile nie powiódł się w kroku {step} z {total}",
