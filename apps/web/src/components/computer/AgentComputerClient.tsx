@@ -11,6 +11,7 @@ import type {
     NodeAgentProfileView,
 } from '@ever-works/contracts';
 import { Link, useRouter } from '@/i18n/navigation';
+import { CLOCK_TIME, useDateTimeText } from '@/components/ui/show-datetime';
 import { ROUTES } from '@/lib/constants';
 import { ComputerBriefOverlay, type ComputerWorkingBrief } from './ComputerBriefOverlay';
 import { ComputerControls } from './ComputerControls';
@@ -43,7 +44,6 @@ import {
     closeReasonKey,
     computerStallAgeMs,
     controlRefusalKey,
-    formatClockTime,
     formatCountdown,
     idleWarningMs,
     msUntil,
@@ -118,6 +118,7 @@ export function AgentComputerClient({
     stageSeams,
 }: AgentComputerClientProps) {
     const t = useTranslations('dashboard.computer');
+    const dateTimeText = useDateTimeText();
     const router = useRouter();
     const [selectedNodeId, setSelectedNodeId] = useState<string | null>(
         () => selectInitialNode(nodes ?? [], initialNodeId)?.id ?? null,
@@ -697,7 +698,7 @@ export function AgentComputerClient({
                                 nodeName={current.name}
                                 agentName={agentName}
                                 msLeft={idleMs}
-                                waitingSince={formatClockTime(holder?.since)}
+                                waitingSince={dateTimeText(holder?.since, CLOCK_TIME)}
                                 busy={control.busy}
                                 onKeepControl={() => void keepControl()}
                                 onGiveBack={() => void giveBack()}
@@ -706,7 +707,7 @@ export function AgentComputerClient({
                             <ComputerHeldElsewherePrompt
                                 nodeName={current.name}
                                 holderIsYou={heldElsewhere.you}
-                                since={formatClockTime(heldElsewhere.since)}
+                                since={dateTimeText(heldElsewhere.since, CLOCK_TIME)}
                                 requestMsLeft={
                                     myRequestPending
                                         ? Math.max(0, msUntil(request?.expiresAt, now, offset) ?? 0)

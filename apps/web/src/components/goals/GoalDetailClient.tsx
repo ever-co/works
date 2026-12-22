@@ -25,6 +25,7 @@ import { Link, useRouter } from '@/i18n/navigation';
 import { StatusPill } from '@/components/work-agent';
 import { Select } from '@/components/ui/select';
 import { Button } from '@/components/ui/button';
+import { DAY_AND_TIME, useDateTimeText } from '@/components/ui/show-datetime';
 import { cn } from '@/lib/utils/cn';
 import { CollapsibleMarkdown } from '@/components/markdown/CollapsibleMarkdown';
 // Runtime value from the client-safe module — see GoalLimitsDialog.tsx.
@@ -36,13 +37,7 @@ import {
     type GoalOutcome,
     type GoalSession,
 } from '@/lib/api/goals';
-import {
-    COMPARATOR_GLYPH,
-    GoalKindBadge,
-    OutcomeBadge,
-    formatDateTime,
-    formatMetricValue,
-} from './goal-ui';
+import { COMPARATOR_GLYPH, GoalKindBadge, OutcomeBadge, formatMetricValue } from './goal-ui';
 import { DodProgressBar, DodRollup, LoopStatusBadge, formatCents } from './goal-loop-ui';
 import { Sparkline } from './Sparkline';
 import { GoalDodPanel } from './GoalDodPanel';
@@ -157,6 +152,7 @@ export function GoalDetailClient({
     canEdit = true,
 }: GoalDetailClientProps) {
     const t = useTranslations('dashboard.goalDetail');
+    const dateTimeText = useDateTimeText();
     const router = useRouter();
 
     const [goal, setGoalState] = useState<Goal>(initial);
@@ -695,11 +691,8 @@ export function GoalDetailClient({
                                     {goal.nextCheckAt ? (
                                         <span className="inline-flex items-center gap-1">
                                             <Clock className="w-3 h-3 shrink-0" />
-                                            <time
-                                                dateTime={goal.nextCheckAt}
-                                                suppressHydrationWarning
-                                            >
-                                                {formatDateTime(goal.nextCheckAt)}
+                                            <time dateTime={goal.nextCheckAt}>
+                                                {dateTimeText(goal.nextCheckAt, DAY_AND_TIME)}
                                             </time>
                                         </span>
                                     ) : (
@@ -708,8 +701,8 @@ export function GoalDetailClient({
                                 </DetailRow>
                                 <DetailRow label={t('details.deadline')}>
                                     {goal.deadline ? (
-                                        <time dateTime={goal.deadline} suppressHydrationWarning>
-                                            {formatDateTime(goal.deadline)}
+                                        <time dateTime={goal.deadline}>
+                                            {dateTimeText(goal.deadline, DAY_AND_TIME)}
                                         </time>
                                     ) : (
                                         t('details.noDeadline')
@@ -717,11 +710,8 @@ export function GoalDetailClient({
                                 </DetailRow>
                                 <DetailRow label={t('details.lastObserved')}>
                                     {goal.currentValueAt ? (
-                                        <time
-                                            dateTime={goal.currentValueAt}
-                                            suppressHydrationWarning
-                                        >
-                                            {formatDateTime(goal.currentValueAt)}
+                                        <time dateTime={goal.currentValueAt}>
+                                            {dateTimeText(goal.currentValueAt, DAY_AND_TIME)}
                                         </time>
                                     ) : (
                                         '—'

@@ -47,24 +47,6 @@ export function sourceIconMap(sources: readonly string[]): Record<string, ReactN
 }
 
 /**
- * Format an ISO timestamp for display. Locale/timezone formatting
- * differs between the server and client render, so callers wrap the
- * output in an element with `suppressHydrationWarning`.
- */
-export function formatDateTime(iso: string | null | undefined): string {
-    if (!iso) return '—';
-    const ms = Date.parse(iso);
-    if (!Number.isFinite(ms)) return '—';
-    return new Date(ms).toLocaleString(undefined, {
-        year: 'numeric',
-        month: 'short',
-        day: 'numeric',
-        hour: 'numeric',
-        minute: '2-digit',
-    });
-}
-
-/**
  * Meeting length in whole minutes, or `null` when the meeting has no
  * end (still running / never closed) or the pair does not parse.
  */

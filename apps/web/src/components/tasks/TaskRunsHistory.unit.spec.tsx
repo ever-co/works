@@ -12,6 +12,7 @@ import type { AgentRunSession } from '@/lib/api/agents.shared';
 
 vi.mock('next-intl', () => ({
     useTranslations: (ns: string) => (key: string) => `${ns}.${key}`,
+    useLocale: () => 'en',
 }));
 
 vi.mock('@/i18n/navigation', () => ({

@@ -1562,16 +1562,16 @@
         },
         "agentsPage": {
             "title": "Агенти",
-            "subtitle": "Ваші ІК-колеги. Кожен з них має душу (хто вони), інструкції та бюджет — і діє в межах Місій, Робіт або всього вашого тенанта.",
+            "subtitle": "Ваші ШІ-колеги. Кожен має душу (хто він такий), інструкції та бюджет і працює з місіями, Works або з усім вашим робочим простором.",
             "newAgent": "+ Новий Агент",
             "empty": {
                 "title": "Ще немає агентів.",
-                "subtitle": "Створіть першого агента для делегування періодичної роботи. Агенти з обсягом дій на рівні тенанта діють по всьому вашому обліковому запису; ті, що на рівні Місії чи Роботи, зосереджуються на одній цілі."
+                "subtitle": "Створіть першого агента, щоб делегувати повторювану роботу. Агенти з обсягом дій «Робочий простір» діють у всьому вашому обліковому записі, а обмежені місією або Work зосереджені на одному об’єкті."
             },
             "card": {
-                "scopeTenant": "Тенант",
+                "scopeTenant": "Робочий простір",
                 "scopeMission": "Місія",
-                "scopeWork": "Робота",
+                "scopeWork": "Work",
                 "scopeIdea": "Ідея",
                 "statusDraft": "Чернетка",
                 "statusActive": "Активний",
@@ -1582,16 +1582,16 @@
                 "noTitle": "(без назви)",
                 "noCadence": "Немає пульсу",
                 "cadencePrefix": "Пульс:",
-                "runsOnSchedule": "Runs on schedule",
-                "runsOnScheduleNext": "Runs on schedule · next {time}",
-                "runsWhenAssigned": "Runs when assigned",
-                "lastRun": "Last run {time} · {status}",
-                "lastRunCompleted": "completed",
-                "lastRunFailed": "failed",
-                "lastRunCancelled": "cancelled",
-                "lastRunDispatchFailed": "could not start",
-                "lastRunRecoveredStuck": "recovered after getting stuck",
-                "lastRunUnknown": "unknown"
+                "runsOnSchedule": "Запускається за розкладом",
+                "runsOnScheduleNext": "Запускається за розкладом · наступний запуск {time}",
+                "runsWhenAssigned": "Запускається, коли отримує роботу",
+                "lastRun": "Останній запуск {time} · {status}",
+                "lastRunCompleted": "завершено",
+                "lastRunFailed": "помилка",
+                "lastRunCancelled": "скасовано",
+                "lastRunDispatchFailed": "не вдалося розпочати",
+                "lastRunRecoveredStuck": "відновлено після зависання",
+                "lastRunUnknown": "результат невідомий"
             },
             "tabs": {
                 "dashboard": "Панель керування",
@@ -1607,16 +1607,113 @@
                 "computer": "Комп'ютер",
                 "inbox": "Вхідні"
             },
+            "email": {
+                "policy": {
+                    "title": "Правила надсилання",
+                    "description": "Чи чекають листи цього агента на ваше рішення і скільки він може надсилати. Ліміти перевіряються в момент надсилання листа: ніщо з написаного агентом не може їх підвищити.",
+                    "modeLabel": "Схвалення",
+                    "modeDraftReview": "Чернетка на перевірку: нічого не надсилається, доки ви не схвалите",
+                    "modeAutoSend": "Автонадсилання: агент надсилає листи сам, у межах лімітів нижче",
+                    "modeSource": {
+                        "platform": "Зараз діє значення платформи за замовчуванням",
+                        "organization": "Зараз діє значення вашої організації за замовчуванням",
+                        "inbox": "Задано для цього агента"
+                    },
+                    "autoSendConfirm": "Вимкнути етап схвалення? Цей агент надсилатиме листи, не показуючи їх спершу вам. Ліміти надсилання й далі діятимуть.",
+                    "keepGate": "Залишити етап",
+                    "turnItOff": "Вимкнути",
+                    "limitsTitle": "Ліміти надсилання",
+                    "limitsHint": "Залиште поле порожнім, щоб успадкувати значення. Коли цей агент має власні налаштування, ліміт, який більше ніде не задано, дорівнює рекомендованому числу. 0 означає, що для цього агента ліміту немає.",
+                    "enforcedOff": "Ліміти надсилання вимкнено в цьому встановленні.",
+                    "pausedUntil": "Призупинено: досягнуто денного ліміту. Надсилання відновиться автоматично о {time}.",
+                    "usage": "{used} з {cap}",
+                    "usageUnlimited": "{used} · без ліміту",
+                    "sourceLabel": "джерело: {source}",
+                    "source": {
+                        "platform": "платформа",
+                        "organization": "ваша організація",
+                        "inbox": "цей агент",
+                        "recommended": "рекомендовані ліміти",
+                        "unconfigured": "нічого не налаштовано"
+                    },
+                    "noLimitsTitle": "Для цього агента не налаштовано лімітів надсилання",
+                    "noLimitsConfigured": "Ліміт для цього агента ніде не задано: ні в його власних налаштуваннях, ні в його організації, ні в цьому встановленні. Тому він надсилає листи точно так само, як раніше, без власного ліміту. Застосуйте рекомендовані ліміти, щоб захистити його. Надсилань за 24 години: {daily}; надсилань за хвилину: {perMinute}; отримувачів за 5 хвилин: {recipients}; отримувачів в одному листі: {perMessage}.",
+                    "applyRecommended": "Застосувати рекомендовані ліміти",
+                    "recommendedApplied": "Рекомендовані ліміти застосовано",
+                    "notConfigured": "Без ліміту: не налаштовано",
+                    "usageNotConfigured": "{used} · без ліміту: не налаштовано",
+                    "windows": {
+                        "recipientsPerMessage": "Отримувачі в одному листі",
+                        "inboxBurst": "Надсилання за останню хвилину",
+                        "inboxRecipients": "Отримувачі за останні 5 хвилин",
+                        "inboxDaily": "Надсилання за останні 24 години",
+                        "workspaceDaily": "Надсилання облікового запису за останні 24 години",
+                        "workspaceMonthly": "Надсилання облікового запису за останні 30 днів"
+                    },
+                    "fields": {
+                        "dailySendCap": "Надсилання за 24 години",
+                        "burstSendCap": "Надсилання за хвилину",
+                        "recipientBurstCap": "Отримувачі за 5 хвилин",
+                        "recipientsPerMessageCap": "Отримувачі в одному листі"
+                    },
+                    "inheritPlaceholder": "Успадкувати",
+                    "invalidNumber": "Введіть ціле число від 0 або залиште поле порожнім.",
+                    "save": "Зберегти",
+                    "saving": "Збереження…",
+                    "saved": "Правила надсилання збережено",
+                    "saveFailed": "Не вдалося зберегти правила надсилання."
+                },
+                "addresses": {
+                    "title": "Адреси",
+                    "description": "З яких ваших адрес електронної пошти цей агент надсилає листи і на які отримує.",
+                    "empty": "Цьому агенту ще не призначено жодної адреси.",
+                    "noAddresses": "У вас ще немає адрес електронної пошти.",
+                    "manage": "Керувати адресами електронної пошти",
+                    "usedFor": "Призначення",
+                    "sending": "Надсилання",
+                    "receiving": "Отримання",
+                    "choose": "Виберіть адресу",
+                    "add": "Призначити",
+                    "remove": "Прибрати",
+                    "duplicate": "Цю адресу вже призначено для цієї мети.",
+                    "failed": "Не вдалося оновити адреси цього агента."
+                },
+                "drafts": {
+                    "status": {
+                        "received": "Отримано",
+                        "draft": "Чернетка",
+                        "revising": "Доопрацьовується",
+                        "scheduled": "Заплановано",
+                        "sending": "Надсилається",
+                        "sent": "Надіслано",
+                        "failed": "Помилка",
+                        "escalated": "Передано людині",
+                        "discarded": "Відхилено",
+                        "blocked": "Заблоковано"
+                    },
+                    "waiting": "{count, plural, one {# чернетка чекає} few {# чернетки чекають} many {# чернеток чекають} other {# чернетки чекають}} на ваше схвалення.",
+                    "approve": "Схвалити й надіслати",
+                    "discard": "Відхилити",
+                    "approved": "Схвалено: лист надіслано.",
+                    "discarded": "Чернетку відхилено. Нічого не надіслано.",
+                    "alreadyDecided": "Щодо цієї чернетки вже ухвалено рішення.",
+                    "sendLimit": "Не надіслано: {used} з {cap} ({limit}). Місце в ліміті звільниться приблизно через {minutes} хв.",
+                    "sendLimitRecipients": "Не надіслано: кількість отримувачів цього листа: {used}, а ліміт: {cap}.",
+                    "approvalRequired": "Перш ніж цей лист можна буде надіслати, його має схвалити людина.",
+                    "kept": "Чернетку збережено.",
+                    "failed": "Не вдалося надіслати цю чернетку."
+                }
+            },
             "newDialog": {
                 "title": "Новий Агент",
                 "step1Title": "Виберіть обсяг дій",
                 "step2Title": "Назвіть Агента",
                 "nameLabel": "Назва",
                 "namePlaceholder": "напр. CEO, Рецензент, Автор контенту",
-                "scopeTenantDesc": "Діє на всьому вашому тенанті",
-                "scopeMissionDesc": "Заблоковано на одній Місії",
-                "scopeWorkDesc": "Заблоковано на одній Роботі",
-                "scopeIdeaDesc": "Заблоковано на одній Ідеї",
+                "scopeTenantDesc": "Діє в усьому вашому робочому просторі",
+                "scopeMissionDesc": "Обмежений однією місією",
+                "scopeWorkDesc": "Обмежений одним Work",
+                "scopeIdeaDesc": "Обмежений однією ідеєю",
                 "cancel": "Скасувати",
                 "back": "Назад",
                 "next": "Далі",
@@ -1625,16 +1722,16 @@
                 "teamNone": "Без команди",
                 "reportsToLabel": "Підпорядковується",
                 "reportsToNone": "Без менеджера",
-                "parentLabel": "Pick a {scope}",
-                "parentPlaceholder": "Select…",
-                "parentRequired": "Pick a parent to continue.",
-                "noMissions": "You don't have any Missions yet — create one to scope an Agent here.",
-                "noWorks": "You don't have any Works yet — create one to scope an Agent here.",
-                "noIdeas": "You don't have any Ideas yet — add one to scope an Agent here.",
-                "templateStepTitle": "Start from a template (optional)",
-                "startFromScratch": "Start from scratch",
-                "pickParentHint": "Pick a {scope} above to continue, or choose Workspace scope.",
-                "nextDisabledReason": "Pick a parent or choose Workspace scope to continue."
+                "parentLabel": "Виберіть: {scope}",
+                "parentPlaceholder": "Виберіть…",
+                "parentRequired": "Щоб продовжити, виберіть місію, Work або ідею, до якої належить агент.",
+                "noMissions": "У вас ще немає місій: створіть місію, щоб обмежити нею агента.",
+                "noWorks": "У вас ще немає Works: створіть Work, щоб обмежити ним агента.",
+                "noIdeas": "У вас ще немає ідей: додайте ідею, щоб обмежити нею агента.",
+                "templateStepTitle": "Почніть із шаблону (необов’язково)",
+                "startFromScratch": "Почати з нуля",
+                "pickParentHint": "Щоб продовжити, виберіть вище об’єкт типу {scope} або обсяг дій «Тенант».",
+                "nextDisabledReason": "Щоб продовжити, виберіть місію, Work або ідею, до якої належить агент, або обсяг дій «Тенант»."
             },
             "settings": {
                 "identity": {
@@ -1718,44 +1815,44 @@
                 }
             },
             "scorecard": {
-                "title": "Scorecard",
-                "empty": "No metrics yet. Add quantified goals so this Agent's output is measurable.",
-                "addMetric": "Add metric",
-                "edit": "Edit",
-                "cancel": "Cancel",
-                "save": "Save scorecard",
+                "title": "Карта показників",
+                "empty": "Показників ще немає. Додайте цілі в цифрах, щоб результати цього агента можна було виміряти.",
+                "addMetric": "Додати показник",
+                "edit": "Редагувати",
+                "cancel": "Скасувати",
+                "save": "Зберегти карту показників",
                 "statuses": {
-                    "exceeded": "Exceeded",
-                    "onTrack": "On track",
-                    "behind": "Behind",
-                    "critical": "Critical"
+                    "exceeded": "Перевиконано",
+                    "onTrack": "За планом",
+                    "behind": "Відстає",
+                    "critical": "Критично"
                 },
                 "fields": {
-                    "label": "Metric",
-                    "target": "Target",
-                    "current": "Current",
-                    "floor": "Floor",
-                    "stretch": "Stretch",
-                    "period": "Period"
+                    "label": "Показник",
+                    "target": "Ціль",
+                    "current": "Поточне",
+                    "floor": "Мінімум",
+                    "stretch": "Амбітна ціль",
+                    "period": "Період"
                 },
                 "periods": {
-                    "weekly": "Weekly",
-                    "monthly": "Monthly",
-                    "quarterly": "Quarterly"
+                    "weekly": "Щотижня",
+                    "monthly": "Щомісяця",
+                    "quarterly": "Щокварталу"
                 },
-                "saved": "Scorecard saved",
+                "saved": "Карту показників збережено",
                 "errors": {
-                    "labelRequired": "Every metric needs a label",
-                    "numbersRequired": "Targets and values must be numbers",
-                    "saveFailed": "Could not save scorecard"
+                    "labelRequired": "Кожен показник повинен мати назву",
+                    "numbersRequired": "Цілі та значення мають бути числами",
+                    "saveFailed": "Не вдалося зберегти карту показників"
                 }
             },
-            "orDivider": "Or",
-            "createManually": "Create Agent Manually",
+            "orDivider": "Або",
+            "createManually": "Створити агента вручну",
             "prompt": {
-                "label": "Describe the Agent you want",
-                "minLength": "Describe your Agent in a few more words.",
-                "submitTitle": "Build this Agent",
+                "label": "Опишіть агента, який вам потрібен",
+                "minLength": "Опишіть агента ще кількома словами.",
+                "submitTitle": "Створити цього агента",
                 "examples": {
                     "researchAssistant": "напр. «Асистент-дослідник, який збирає статті про безпеку ШІ й щотижня робить їх огляд»",
                     "contentEditor": "напр. «Редактор, який переписує описи в нашому каталозі в єдиному стилі»",
@@ -1764,77 +1861,83 @@
                 }
             },
             "chips": {
-                "viewAll": "View All",
-                "ariaLabel": "Pick an Agent template"
+                "viewAll": "Показати всі",
+                "ariaLabel": "Виберіть шаблон агента"
             },
             "catalog": {
-                "allTemplates": "All templates",
-                "yourTemplates": "Your templates",
-                "yourTemplatesEmpty": "Agents you create will appear here as reusable templates.",
-                "openInWizard": "Open in wizard",
-                "browsePage": "Open the full template browser"
+                "allTemplates": "Усі шаблони",
+                "yourTemplates": "Ваші шаблони",
+                "yourTemplatesEmpty": "Створені вами агенти з’являться тут як шаблони для повторного використання.",
+                "openInWizard": "Відкрити в майстрі",
+                "browsePage": "Відкрити повний перегляд шаблонів"
             },
             "pageTabs": {
-                "agents": "Agents",
-                "sessions": "Sessions",
+                "agents": "Агенти",
+                "sessions": "Сеанси",
                 "archived": "Архів",
-                "teams": "Teams"
+                "teams": "Команди"
             },
             "sessions": {
-                "title": "Sessions",
-                "subtitle": "Every agent run across your Agents and Works — live activity, tokens, cost and quality gates in one place.",
+                "title": "Сеанси",
+                "subtitle": "Усі запуски ваших агентів і Works: активність наживо, токени, вартість і шлюзи якості в одному місці.",
+                "openInRuns": "Відкрити в розділі «Запуски»",
                 "status": {
-                    "queued": "Queued",
-                    "running": "Running",
-                    "completed": "Completed",
-                    "failed": "Failed",
-                    "cancelled": "Cancelled"
+                    "queued": "У черзі",
+                    "running": "Виконується",
+                    "completed": "Завершено",
+                    "failed": "Помилка",
+                    "cancelled": "Скасовано"
                 },
-                "awaitingInput": "Awaiting input",
-                "queuedConcurrency": "Waiting for a concurrency slot",
-                "tokens": "{count} tokens",
-                "attach": "Attach",
-                "notStarted": "Not started",
-                "filterStatusAll": "All statuses",
-                "filterWorkAll": "All Works",
-                "groupByWork": "Group by Work",
-                "noWork": "No Work",
-                "emptyTitle": "No sessions yet",
-                "emptyBody": "Runs appear here as soon as an agent starts working. Queued sessions are waiting for a free concurrency slot, running sessions are actively working, and sessions awaiting input need a reply before they continue.",
+                "awaitingInput": "Чекає на відповідь",
+                "queuedConcurrency": "Чекає на вільний слот для одночасних запусків",
+                "tokens": "Токени: {count}",
+                "attach": "Підключитися до термінала",
+                "notStarted": "Не розпочато",
+                "filterStatusAll": "Всі стани",
+                "filterWorkAll": "Усі Works",
+                "groupByWork": "Групувати за Work",
+                "noWork": "Без Work",
+                "emptyTitle": "Сеансів ще немає",
+                "emptyBody": "Запуски з’являються тут, щойно агент починає працювати. Сеанси в черзі чекають на вільний слот для одночасних запусків, сеанси, що виконуються, активно працюють, а сеансам, які чекають на відповідь, потрібна відповідь, щоб продовжити.",
                 "detail": {
-                    "title": "Session detail",
-                    "backToSessions": "Back to sessions",
-                    "refresh": "Refresh",
-                    "openTerminal": "Open terminal",
-                    "viewTask": "View task",
-                    "viewTaskNamed": "Task: {title}",
-                    "messagesChip": "{count} messages",
-                    "toolCallsChip": "{count} tool calls",
-                    "filesChip": "{count} files",
-                    "filesTouched": "Files touched",
-                    "filesCountOnly": "{count} files changed (paths were not recorded for this run)",
-                    "timeline": "Timeline",
-                    "emptyTimeline": "No timeline entries were captured for this run yet.",
-                    "loadMore": "Load more entries",
-                    "captureTruncated": "Older entries were omitted — the capture cap for this run was reached.",
-                    "roleUser": "You",
-                    "roleAgent": "Agent",
-                    "unknownTool": "tool",
-                    "toolError": "error",
-                    "toolArgs": "Arguments",
-                    "toolResult": "Result",
-                    "noPreview": "No preview was captured for this call.",
-                    "previewTruncated": "Preview truncated",
-                    "callId": "Call ID",
-                    "chatMessage": "Chat message",
-                    "memorySession": "Memory session",
-                    "steerPlaceholder": "Send a message to this run…",
-                    "steerSend": "Send",
-                    "steerQueued": "Message queued — it will be injected into the live run.",
-                    "steerNewRun": "This run already finished — start a new run to continue.",
-                    "interrupt": "Interrupt",
-                    "cancel": "Cancel",
-                    "runBy": "Run by {agent}"
+                    "title": "Відомості про сеанс",
+                    "backToSessions": "Назад до сеансів",
+                    "refresh": "Оновити",
+                    "openTerminal": "Відкрити термінал",
+                    "viewTask": "Відкрити завдання",
+                    "viewTaskNamed": "Завдання: {title}",
+                    "messagesChip": "Повідомлення: {count}",
+                    "toolCallsChip": "Виклики інструментів: {count}",
+                    "filesChip": "Файли: {count}",
+                    "filesTouched": "Зачеплені файли",
+                    "filesCountOnly": "Змінено файлів: {count} (шляхи для цього запуску не записано)",
+                    "timeline": "Хронологія",
+                    "emptyTimeline": "У хронології цього запуску ще немає записів.",
+                    "loadMore": "Завантажити більше записів",
+                    "captureTruncated": "Давніші записи пропущено: запуск досяг ліміту записів.",
+                    "roleUser": "Ви",
+                    "roleAgent": "Агент",
+                    "unknownTool": "інструмент",
+                    "toolError": "помилка",
+                    "toolArgs": "Аргументи",
+                    "toolResult": "Результат",
+                    "noPreview": "Для цього виклику попередній перегляд не збережено.",
+                    "previewTruncated": "Попередній перегляд скорочено",
+                    "callId": "ID виклику",
+                    "chatMessage": "Повідомлення чату",
+                    "memorySession": "Сеанс пам’яті",
+                    "steerPlaceholder": "Надішліть повідомлення в цей запуск…",
+                    "steerSend": "Надіслати",
+                    "steerQueued": "Повідомлення в черзі: його буде вставлено в запуск, що виконується.",
+                    "steerNewRun": "Цей запуск уже завершено: розпочніть новий, щоб продовжити.",
+                    "interrupt": "Перервати",
+                    "cancel": "Скасувати",
+                    "runBy": "Запуск агента {agent}",
+                    "receiptHeading": "Квитанція"
+                },
+                "viewToggle": {
+                    "sessions": "Сеанси",
+                    "ledger": "Журнал"
                 }
             },
             "archived": {
@@ -1870,24 +1973,24 @@
                 "error": "Не вдалося видалити агента"
             },
             "collaborators": {
-                "title": "Collaborator Agents",
-                "description": "Select which agents this agent can spawn as collaborators for subtasks. Delegations to agents that are not enabled here are refused.",
-                "empty": "No other agents yet. Create another agent to enable it as a collaborator.",
-                "enabledCount": "{count} enabled",
-                "noTitle": "No role set",
-                "toggleFailed": "Could not update collaborator",
-                "reset": "Clear rule",
-                "legacyNote": "With no collaborators enabled, this agent can only delegate subtasks to itself."
+                "title": "Агенти-співпрацівники",
+                "description": "Виберіть, яких агентів цей агент може запускати як співпрацівників для підзавдань. Делегування агентам, яких тут не увімкнено, відхиляється.",
+                "empty": "Інших агентів ще немає. Створіть ще одного агента, щоб увімкнути його як співпрацівника.",
+                "enabledCount": "Увімкнено: {count}",
+                "noTitle": "Роль не вказано",
+                "toggleFailed": "Не вдалося оновити співпрацівника",
+                "reset": "Скинути правило",
+                "legacyNote": "Якщо не ввімкнено жодного співпрацівника, цей агент може делегувати підзавдання лише самому собі."
             },
             "mcpServers": {
-                "title": "MCP Servers",
-                "subtitle": "Choose which MCP connections this agent can use. Tenant-wide connections are inherited unless overridden here.",
-                "activeCount": "{count} active",
-                "empty": "No MCP connections configured. Add one under Settings → Connections.",
-                "inherited": "Inherited",
-                "overridden": "Override",
-                "connectionDisabled": "Connection disabled",
-                "revert": "Revert"
+                "title": "MCP-сервери",
+                "subtitle": "Виберіть, які підключення MCP може використовувати цей агент. Підключення всього облікового запису успадковуються, якщо їх не перевизначено тут.",
+                "activeCount": "Активних: {count}",
+                "empty": "Підключення MCP не налаштовано. Додайте підключення в розділі Налаштування → Connections.",
+                "inherited": "Успадковано",
+                "overridden": "Перевизначено",
+                "connectionDisabled": "Підключення вимкнено",
+                "revert": "Повернути"
             },
             "capabilities": {
                 "title": "Можливості",
@@ -1919,32 +2022,32 @@
                     "empty": "Навички ще не прив'язані."
                 },
                 "mcp": {
-                    "title": "MCP Connections",
-                    "description": "Which MCP connections this agent can use. Tenant-wide connections are inherited unless this agent overrides them.",
-                    "inherited": "Inherited from tenant",
-                    "overridden": "Override",
-                    "connectionDisabled": "Connection disabled",
-                    "revert": "Reset to inherited",
-                    "manage": "Manage MCP servers",
-                    "empty": "No MCP connections configured. Add one under Settings → Connections."
+                    "title": "Підключення MCP",
+                    "description": "Які підключення MCP може використовувати цей агент. Підключення всього облікового запису успадковуються, якщо цей агент їх не перевизначає.",
+                    "inherited": "Успадковано від облікового запису",
+                    "overridden": "Перевизначено",
+                    "connectionDisabled": "Підключення вимкнено",
+                    "revert": "Скинути до успадкованого",
+                    "manage": "Керувати MCP-серверами",
+                    "empty": "Підключення MCP не налаштовано. Додайте підключення в розділі Налаштування → Connections."
                 },
                 "repositories": {
-                    "title": "Repositories",
-                    "description": "Repositories from your registry this agent can work in. Repositories derived from a Work are managed with that Work and shown read-only here.",
-                    "source": "From {source}",
-                    "attached": "Attached",
-                    "notAttached": "Not attached",
-                    "manage": "Manage repositories",
-                    "empty": "No repositories in your registry yet.",
-                    "toggleError": "Failed to update repository attachment"
+                    "title": "Репозиторії",
+                    "description": "Репозиторії з вашого реєстру, у яких може працювати цей агент. Репозиторіями, отриманими з Work, керують разом із цим Work, тут їх показано лише для читання.",
+                    "source": "Джерело: {source}",
+                    "attached": "Прив’язано",
+                    "notAttached": "Не прив’язано",
+                    "manage": "Керувати репозиторіями",
+                    "empty": "У вашому реєстрі ще немає репозиторіїв.",
+                    "toggleError": "Не вдалося оновити прив’язку репозиторію"
                 },
                 "environment": {
-                    "title": "Environment",
-                    "description": "The runtime recipe this agent runs in. Only published environments can be assigned.",
-                    "none": "None (default)",
-                    "manage": "Manage environments",
-                    "empty": "No published environments yet. Create one under Settings → Environments.",
-                    "saved": "Environment updated"
+                    "title": "Середовище",
+                    "description": "Рецепт середовища виконання, у якому працює цей агент. Призначити можна лише опубліковані середовища.",
+                    "none": "Немає (за замовчуванням)",
+                    "manage": "Керувати середовищами",
+                    "empty": "Опублікованих середовищ ще немає. Створіть середовище в розділі Налаштування → Environments.",
+                    "saved": "Середовище оновлено"
                 },
                 "initScript": {
                     "title": "Стартовий скрипт",
@@ -1956,34 +2059,64 @@
                     "tooLong": "Стартовий скрипт перевищує 16 КБ."
                 },
                 "fleet": {
-                    "title": "Execution",
-                    "description": "Where this agent's work runs when machines are enrolled in your Fleet: pin the agent to one of your nodes, and see the routing rule in force for your account.",
-                    "manage": "Manage fleet",
-                    "nodeLabel": "Preferred node",
-                    "nodeHelper": "With a node chosen, this agent's jobs are leased only by that machine — pick the one that holds the checkout, the credentials or the hardware the work needs. Any node lets whichever of your machines is free take them.",
-                    "anyNode": "Any node",
-                    "missingNode": "A node that is no longer enrolled",
-                    "hintOffline": "{name} is offline. Jobs for this agent will wait until it reports in again.",
-                    "hintDraining": "{name} is drained (paused or disabled). Jobs for this agent will wait until it returns to service.",
-                    "hintMissing": "The preferred node was removed from your fleet. Jobs for this agent would wait for a machine that no longer exists — pick another node, or Any node.",
-                    "noNodes": "No machines are enrolled in your Fleet yet, so there is nothing to pin this agent to.",
-                    "noNodesLink": "Enroll a machine in Settings → Fleet",
-                    "affinityPersonalScope": "A preferred node can be set for Organization agents only. Switch to an Organization workspace to pin this agent to a machine.",
-                    "affinityUnavailable": "The preferred node could not be loaded right now. Reload the page to try again.",
-                    "saved": "Preferred node saved",
-                    "cleared": "Preferred node cleared — any of your nodes can take this agent's work",
-                    "routingLabel": "Execution routing",
-                    "routingAccountDefault": "Your account default.",
-                    "routingPlatformDefault": "Platform default — nothing is configured for your account yet.",
-                    "routingOverrides": "{count, plural, one {# Work or Goal override takes} other {# Work or Goal overrides take}} precedence for runs in their own scope.",
-                    "routingUnavailable": "Execution routing could not be loaded right now.",
-                    "routingChange": "Change in Settings → Fleet"
+                    "title": "Виконання",
+                    "description": "Де виконується робота цього агента, коли у вашому флоті зареєстровано машини: закріпіть агента за одним зі своїх вузлів і перегляньте, яке правило маршрутизації діє для вашого облікового запису.",
+                    "manage": "Керувати флотом",
+                    "nodeLabel": "Бажаний вузол",
+                    "nodeHelper": "Якщо вузол вибрано, задачі цього агента видаються лише цій машині: виберіть ту, на якій є робоча копія, облікові дані або обладнання, потрібні для роботи. З варіантом «Будь-який вузол» їх бере будь-яка ваша вільна машина.",
+                    "anyNode": "Будь-який вузол",
+                    "missingNode": "Вузол, який більше не зареєстровано",
+                    "hintOffline": "{name} офлайн. Задачі цього агента чекатимуть, доки вузол знову не вийде на зв’язок.",
+                    "hintDraining": "{name} розвантажено (призупинено або вимкнено). Задачі цього агента чекатимуть, доки вузол не повернеться до роботи.",
+                    "hintMissing": "Бажаний вузол видалено з вашого флоту. Задачі цього агента чекали б на машину, якої більше немає: виберіть інший вузол або «Будь-який вузол».",
+                    "noNodes": "У вашому флоті ще немає зареєстрованих машин, тому немає вузла, за яким можна закріпити цього агента.",
+                    "noNodesLink": "Зареєструвати машину в розділі Налаштування → Fleet",
+                    "affinityPersonalScope": "Бажаний вузол можна задати лише для агентів організації. Перейдіть до робочого простору організації, щоб закріпити цього агента за машиною.",
+                    "affinityUnavailable": "Зараз не вдалося завантажити бажаний вузол. Оновіть сторінку, щоб спробувати ще раз.",
+                    "saved": "Бажаний вузол збережено",
+                    "cleared": "Бажаний вузол скинуто: роботу цього агента може взяти будь-який із ваших вузлів",
+                    "routingLabel": "Маршрутизація виконання",
+                    "routingAccountDefault": "Значення за замовчуванням для вашого облікового запису.",
+                    "routingPlatformDefault": "Значення платформи за замовчуванням: для вашого облікового запису ще нічого не налаштовано.",
+                    "routingOverrides": "{count, plural, one {# перевизначення для Work або цілі має} few {# перевизначення для Work або цілі мають} many {# перевизначень для Work або цілі мають} other {# перевизначення для Work або цілі мають}} пріоритет для запусків у своєму обсязі дій.",
+                    "routingUnavailable": "Зараз не вдалося завантажити маршрутизацію виконання.",
+                    "routingChange": "Змінити в розділі Налаштування → Fleet"
+                },
+                "accessLevels": {
+                    "title": "Рівні доступу",
+                    "description": "Виберіть, що цей агент може робити через кожного постачальника, який підтримує рівні доступу. Почніть із вузького доступу: згодом його можна розширити без повторного підключення.",
+                    "pickerLabel": "Рівень доступу для {provider}",
+                    "levels": {
+                        "read": "Лише читання",
+                        "write": "Читання та запис"
+                    },
+                    "levelHints": {
+                        "read": "Переглядає дані. Ніколи нічого не змінює.",
+                        "write": "Переглядає дані та вносить зміни."
+                    },
+                    "narrowed": "Діє: {level} (обмежено налаштуванням на цьому рівні: {scope}).",
+                    "none": "Немає доступу",
+                    "scopes": {
+                        "default": "платформа",
+                        "tenant": "обліковий запис",
+                        "organization": "організація",
+                        "work": "Work",
+                        "agent": "агент"
+                    },
+                    "unavailable": "Не вдалося завантажити поточний рівень доступу.",
+                    "reapproval": "Для {provider} потрібне ще одне схвалення, перш ніж агенти зможуть вносити зміни з його допомогою.",
+                    "reapprovalLink": "Підключіть його знову в розділі «Плагіни»",
+                    "saved": "Рівень доступу для {provider} збережено",
+                    "appliesNext": "Зміни набудуть чинності під час наступного виклику інструмента цим агентом. Нічого не перезапускається.",
+                    "blockedByExistingRule": "Заблоковано наявним правилом: {rules}. Рівні доступу ніколи не видаляють правило, додане для цього агента. Увімкніть інструмент знову, щоб використовувати цей рівень."
                 }
             },
-            "agentsChartCta": "Agents Chart",
+            "messageAgent": "Написати {agent}",
+            "subTabsLabel": "Розділи агентів",
+            "agentsChartCta": "Оргструктура агентів",
             "skillsBlock": {
-                "title": "Skills",
-                "subtitle": "Skills your Agents can use — installed, available in the catalog, and custom ones you wrote."
+                "title": "Навички",
+                "subtitle": "Навички, які можуть використовувати ваші агенти: встановлені, доступні в каталозі та власні, написані вами."
             }
         },
         "runsPage": {
@@ -2404,6 +2537,48 @@
                 "p3": "Звичайний",
                 "p4": "Низький"
             },
+            "board": {
+                "viewCards": "Картки",
+                "viewTable": "Таблиця",
+                "columnLabel": "{column}, {count, plural, one {# завдання} few {# завдання} many {# завдань} other {# завдання}}",
+                "sortTooltip": "{sort, select, updated {Спочатку нещодавно оновлені.} other {Спочатку термінові, потім найстаріші.}}",
+                "sortLabel": "Сортування",
+                "sortPriority": "Пріоритет",
+                "sortUpdated": "Нещодавно оновлені",
+                "terminalWindow": "{days, plural, one {Останній # день} few {Останні # дні} many {Останні # днів} other {Останні # дня}}",
+                "terminalWindowAll": "За весь час",
+                "doneWindowLabel": "Завершені",
+                "doneWindowDays": "{days, plural, one {# день} few {# дні} many {# днів} other {# дня}}",
+                "moveTo": "Перемістити →",
+                "runAll": "Запустити всі",
+                "runAllTitle": "Запустити {count, plural, one {# завдання} few {# завдання} many {# завдань} other {# завдання}} з колонки «{column}»",
+                "runAllSummary": "Запущено {started}/{total}",
+                "showMore": "Показати ще {count}",
+                "showingOf": "Показано {shown} з {total}",
+                "loadMoreFailed": "Не вдалося завантажити більше. Спробуйте ще раз.",
+                "diffTooltip": "Переглянути зміни в гілці цього завдання",
+                "diffFiles": "± {count, plural, one {# файл} few {# файли} many {# файлів} other {# файлу}}",
+                "diffUnknown": "± зміни",
+                "priorityTooltip": "Пріоритет: {label}",
+                "emptyBoardTitle": "Ще немає завдань.",
+                "emptyBoardBody": "Завдання описує роботу, яку ви доручаєте агенту або берете на себе. Створіть завдання, і воно потрапить у колонку «Чернетки», готове до запуску.",
+                "emptyBacklog": "Чернеток немає.",
+                "emptyTodo": "У черзі нічого немає.",
+                "emptyInProgress": "Нічого не виконується.",
+                "emptyInReview": "Перевіряти нічого.",
+                "emptyBlocked": "Нічого не заблоковано.",
+                "emptyDone": "За {days, plural, one {останній # день} few {останні # дні} many {останні # днів} other {останні # дня}} нічого не завершено.",
+                "emptyCancelled": "За {days, plural, one {останній # день} few {останні # дні} many {останні # днів} other {останні # дня}} нічого не скасовано.",
+                "emptyDoneAll": "Нічого не завершено.",
+                "emptyCancelledAll": "Нічого не скасовано.",
+                "errorTitle": "Не вдалося завантажити дошку.",
+                "errorBody": "З вашими завданнями все гаразд: це проблема відображення.",
+                "errorRetry": "Спробувати ще раз",
+                "errorOpenTable": "Відкрити замість дошки таблицю",
+                "columnErrorTitle": "Не вдалося завантажити цю колонку.",
+                "transitionFailed": "Не вдалося перемістити це завдання.",
+                "dropRefusedCancelled": "Скасоване завдання можна відкрити знову лише в колонці «Чернетки» або «До виконання»."
+            },
             "runChip": {
                 "queued": "Queued",
                 "running": "Running",
@@ -2503,6 +2678,20 @@
                     "typecheck": "Type check",
                     "custom": "Custom"
                 }
+            },
+            "planning": {
+                "section": "Планування",
+                "hint": "На коли потрібне завдання і скільки часу воно має зайняти. Це лише план: у вказаний час нічого не запускається.",
+                "dueAt": "Термін",
+                "startAt": "Початок",
+                "estimateMinutes": "Оцінка (у хвилинах)",
+                "save": "Зберегти",
+                "saved": "План збережено",
+                "saveError": "Не вдалося зберегти план",
+                "errorStartAfterDue": "Дата початку не може бути пізнішою за термін.",
+                "errorEstimate": "Оцінка має бути цілим числом хвилин від 0 до 525600.",
+                "due": "Термін: {date}",
+                "overdue": "Прострочено · {date}"
             },
             "schedule": {
                 "section": "Schedule",
@@ -2681,6 +2870,26 @@
                 "containmentDowngrade": "This machine runs app changes without an isolated home. Allow it once, or run this Task in an isolated sandbox.",
                 "allowOnThisMachine": "Allow on this machine"
             },
+            "runMenu": {
+                "run": "Запустити",
+                "runLabel": "Запустити це завдання",
+                "runTitle": "Запустити це завдання (r)",
+                "pickerLabel": "Виберіть агента, який виконає це завдання",
+                "runWith": "Запустити з агентом",
+                "loading": "Завантаження…",
+                "noAgentAvailable": "Немає доступних агентів. Спочатку призначте агента цьому завданню (або його Work).",
+                "sourceAssignee": "Призначено",
+                "sourceTask": "Агент завдання",
+                "sourceWorkDefault": "За замовчуванням у Work",
+                "runStarted": "Запуск розпочато.",
+                "queued": "У черзі: очікування вільних ресурсів ({reason}).",
+                "queuedDefaultReason": "у черзі",
+                "noAgentAssigned": "Цьому завданню не призначено агента, а його Work не має агента за замовчуванням.",
+                "pickAgent": "Виберіть, який агент має виконати це завдання.",
+                "alreadyInFlight": "Для цього агента вже триває запуск.",
+                "runFailed": "Запуск завершився помилкою.",
+                "refusedFallback": "Запуск не розпочався."
+            },
             "deliveryPosts": {
                 "runStarted": "Run started.",
                 "prOpened": "Opened pull request #{number}.",
@@ -2715,7 +2924,7 @@
             "subtitle": "Повторно використовувані, версійовані інструкції, які Агенти можуть використовувати під час виконання, коли це доречно.",
             "empty": {
                 "title": "Ще немає Навичок.",
-                "subtitle": "Навички будуть доступні на пізнішому етапі впровадження Агентів/Навичок/Завдань. Сторінка зарезервована для вирішення маршруту навігації бічної панелі."
+                "subtitle": "Встановіть навичку з каталогу або створіть власну для свого робочого простору."
             },
             "list": {
                 "newSkill": "Нова Навичка",
@@ -2723,12 +2932,12 @@
                     "scope": "Обсяг дій",
                     "all": "Усі"
                 },
-                "browseTemplates": "Browse templates"
+                "browseTemplates": "Переглянути шаблони"
             },
             "detail": {
                 "instructions": "Інструкції",
                 "bindings": "Прив'язки",
-                "bindingHelper": "Прив'яжіть цю Навичку до Агента, Місії, Ідеї чи Роботи. Пріоритет 1 = найвищий.",
+                "bindingHelper": "Прив’яжіть цю навичку до агента, місії, ідеї або Work. Пріоритет 1 = найвищий.",
                 "addBinding": "+ Додати прив'язку",
                 "removeBinding": "Видалити",
                 "targetType": "Прив'язати до",
@@ -2736,89 +2945,89 @@
                 "agent": "Агент",
                 "mission": "Місія",
                 "idea": "Ідея",
-                "work": "Робота",
-                "tenant": "Тенант",
-                "backToSkills": "Back to Skills",
+                "work": "Work",
+                "tenant": "Робочий простір",
+                "backToSkills": "Назад до навичок",
                 "body": {
-                    "write": "Write",
-                    "preview": "Preview",
-                    "saving": "Saving…",
-                    "saved": "Saved",
-                    "saveFailed": "Save failed",
-                    "placeholder": "# What this Skill does\n\nDescribe the steps, conventions, and examples the Agent should follow when this Skill is pulled into a run.",
-                    "emptyPreview": "Nothing to preview yet — click here to start writing.",
-                    "clickToEdit": "Click to edit",
-                    "markdownHint": "Markdown supported, including tables and task lists (GFM).",
-                    "words": "{count, plural, =1 {1 word} other {# words}}",
-                    "characters": "{count, plural, =1 {1 character} other {# characters}}"
+                    "write": "Редагування",
+                    "preview": "Попередній перегляд",
+                    "saving": "Збереження…",
+                    "saved": "Збережено",
+                    "saveFailed": "Не вдалося зберегти",
+                    "placeholder": "# Що робить ця навичка\n\nОпишіть кроки, правила та приклади, яких агент має дотримуватися, коли цю навичку використано в запуску.",
+                    "emptyPreview": "Поки немає що показувати: натисніть тут, щоб почати писати.",
+                    "clickToEdit": "Натисніть, щоб редагувати",
+                    "markdownHint": "Підтримується Markdown, зокрема таблиці та списки завдань (GFM).",
+                    "words": "{count, plural, one {# слово} few {# слова} many {# слів} other {# слова}}",
+                    "characters": "{count, plural, one {# символ} few {# символи} many {# символів} other {# символу}}"
                 },
-                "addBindingTitle": "Add binding",
-                "noBindings": "No bindings yet — attach this Skill to a target below.",
-                "target": "Target",
+                "addBindingTitle": "Додати прив’язку",
+                "noBindings": "Прив’язок поки немає: прив’яжіть цю навичку до об’єкта нижче.",
+                "target": "Об’єкт",
                 "picker": {
-                    "searchPlaceholder": "Search by name…",
-                    "workspaceWide": "Applies to the entire workspace",
-                    "pasteUuid": "Options unavailable — paste a UUID",
-                    "noOptionsPasteUuid": "Nothing to pick yet — paste a UUID",
-                    "loading": "Loading…",
-                    "noMatches": "No matches"
+                    "searchPlaceholder": "Пошук за назвою…",
+                    "workspaceWide": "Діє в усьому робочому просторі",
+                    "pasteUuid": "Варіанти недоступні: вставте UUID",
+                    "noOptionsPasteUuid": "Поки немає з чого вибирати: вставте UUID",
+                    "loading": "Завантаження…",
+                    "noMatches": "Нічого не знайдено"
                 },
-                "agentOff": "Agent: off",
-                "generatorOn": "Generator: on",
-                "add": "Add",
-                "adding": "Adding…",
+                "agentOff": "Агент: вимк.",
+                "generatorOn": "Генератор: увімк.",
+                "add": "Додати",
+                "adding": "Додавання…",
                 "invocation": {
-                    "title": "Invocation Slug",
-                    "helper": "Give this skill a slash command. Typing it at the start of a chat message injects the skill's full instructions into that turn.",
+                    "title": "Слаг виклику",
+                    "helper": "Задайте цій навичці слеш-команду. Якщо ввести її на початку повідомлення чату, повні інструкції навички додадуться до цього ходу розмови.",
                     "placeholder": "plan",
-                    "save": "Save",
-                    "saving": "Saving…",
-                    "savedNote": "Saved",
-                    "saveFailed": "Save failed"
+                    "save": "Зберегти",
+                    "saving": "Збереження…",
+                    "savedNote": "Збережено",
+                    "saveFailed": "Не вдалося зберегти"
                 },
                 "files": {
-                    "title": "Files",
-                    "helper": "Companion files the model can read on demand — scripts, reference docs, and configs. Scripts are read-only: they are never executed.",
-                    "empty": "No files yet — upload scripts, references, or configs below.",
-                    "upload": "Upload file",
-                    "uploading": "Uploading…",
-                    "uploadFailed": "Upload failed",
-                    "deleteFailed": "Remove failed",
-                    "remove": "Remove file",
-                    "kindLabel": "Kind",
-                    "kindAuto": "Auto (by extension)",
-                    "limits": "Max 2 MB per file, 20 files per skill",
+                    "title": "Файли",
+                    "helper": "Супровідні файли, які модель може читати за потреби: скрипти, довідкові документи та конфігурації. Скрипти доступні лише для читання: вони ніколи не виконуються.",
+                    "empty": "Файлів поки немає: завантажте нижче скрипти, довідкові матеріали або конфігурації.",
+                    "upload": "Завантажити файл",
+                    "uploading": "Завантаження…",
+                    "uploadFailed": "Не вдалося завантажити",
+                    "deleteFailed": "Не вдалося видалити",
+                    "remove": "Видалити файл",
+                    "kindLabel": "Тип",
+                    "kindAuto": "Автоматично (за розширенням)",
+                    "limits": "Щонайбільше 2 МБ на файл, 20 файлів на навичку",
                     "kind": {
-                        "script": "Script",
-                        "reference": "Reference",
-                        "config": "Config",
-                        "asset": "Asset"
+                        "script": "Скрипт",
+                        "reference": "Довідковий матеріал",
+                        "config": "Конфігурація",
+                        "asset": "Ресурс"
                     }
                 }
             },
             "tabs": {
-                "label": "Skill sections",
-                "installed": "Installed",
-                "available": "Available",
-                "custom": "Custom"
+                "label": "Розділи навичок",
+                "installed": "Встановлені",
+                "available": "Доступні",
+                "custom": "Власні"
             },
             "search": {
-                "label": "Search skills",
-                "placeholder": "Search skills by title, slug, or description",
-                "submit": "Search",
-                "clear": "Clear"
+                "label": "Пошук навичок",
+                "placeholder": "Пошук навичок за назвою, слагом або описом",
+                "submit": "Знайти",
+                "clear": "Очистити"
             },
             "errors": {
-                "installed": "Installed skills could not be loaded. Try refreshing the page.",
-                "catalog": "The skills catalog could not be loaded. Installed and custom skills are still available."
+                "installed": "Не вдалося завантажити встановлені навички. Спробуйте оновити сторінку.",
+                "catalog": "Не вдалося завантажити каталог навичок. Встановлені та власні навички й далі доступні."
             },
             "catalog": {
-                "emptyTitle": "No catalog Skills available.",
-                "emptySubtitle": "Enable a skills-provider plugin or adjust the search.",
-                "install": "Install",
-                "installing": "Installing...",
-                "installed": "Installed",
-                "installFailed": "Install failed"
+                "emptyTitle": "У каталозі немає доступних навичок.",
+                "emptySubtitle": "Увімкніть плагін постачальника навичок або змініть пошук.",
+                "install": "Встановити",
+                "installing": "Встановлення...",
+                "installed": "Встановлено",
+                "installFailed": "Не вдалося встановити"
             },
             "custom": {
                 "summary": "{count, plural, =0 {No hand-authored Skills yet.} =1 {1 hand-authored Skill.} other {# hand-authored Skills.}}",
@@ -2835,53 +3044,155 @@
                 "createFailed": "Failed to create Skill"
             },
             "card": {
-                "fromCatalog": "from catalog"
+                "fromCatalog": "з каталогу"
             },
             "pagination": {
-                "showing": "Showing {start}-{end} of {total}",
-                "emptyPage": "No results on this page",
-                "previous": "Previous",
-                "next": "Next"
+                "showing": "Показано {start}-{end} з {total}",
+                "emptyPage": "На цій сторінці немає результатів",
+                "previous": "Назад",
+                "next": "Вперед"
             },
             "newPage": {
-                "title": "New Skill",
-                "templateStepTitle": "Start from a template (optional)",
-                "startFromScratch": "Start from scratch",
-                "scopeStepTitle": "Where should this Skill live?",
-                "scopeTenantLabel": "Workspace",
-                "scopeTenantDesc": "Available across your whole workspace.",
-                "scopeMissionDesc": "Scoped to a single Mission.",
-                "scopeWorkDesc": "Scoped to a single Work.",
-                "scopeIdeaDesc": "Scoped to a single Idea.",
-                "scopeAgentDesc": "Owned by a single Agent.",
-                "noMissions": "No Missions yet — create one first, or pick another scope.",
-                "noWorks": "No Works yet — create one first, or pick another scope.",
-                "noIdeas": "No Ideas yet — create one first, or pick another scope.",
-                "noAgents": "No Agents yet — create one first, or pick another scope.",
-                "parentLabel": "Which {scope}?",
-                "parentPlaceholder": "Select…",
-                "pickParentHint": "Pick a {scope} to continue, or choose Workspace scope.",
-                "nextDisabledReason": "Select a parent to continue",
-                "scopeSuffix": "scope —",
-                "detailsStepTitle": "Describe the Skill",
-                "titleLabel": "Title",
-                "titlePlaceholder": "e.g. Code review checklist",
-                "descriptionLabel": "Description (optional)",
-                "descriptionPlaceholder": "One-line summary Agents see when deciding to load this Skill.",
-                "instructionsLabel": "Instructions (Markdown, optional)",
-                "instructionsPlaceholder": "# My Skill\n\nWhat should the Agent know or do?",
-                "instructionsHint": "You can refine the body later on the Skill detail page.",
-                "back": "Back",
-                "next": "Next",
-                "cancel": "Cancel",
-                "create": "Create Skill",
-                "creating": "Creating...",
-                "titleRequired": "Title is required.",
-                "parentRequired": "Pick a parent for this scope.",
-                "createFailed": "Failed to create Skill",
-                "invocationLabel": "Invocation Slug (optional)",
+                "title": "Нова навичка",
+                "templateStepTitle": "Почніть із шаблону (необов’язково)",
+                "startFromScratch": "Почати з нуля",
+                "scopeStepTitle": "Де має бути ця навичка?",
+                "scopeTenantLabel": "Робочий простір",
+                "scopeTenantDesc": "Доступна в усьому вашому робочому просторі.",
+                "scopeMissionDesc": "Обмежена однією місією.",
+                "scopeWorkDesc": "Обмежена одним Work.",
+                "scopeIdeaDesc": "Обмежена однією ідеєю.",
+                "scopeAgentDesc": "Належить одному агенту.",
+                "noMissions": "Місій поки немає: спершу створіть місію або виберіть інший обсяг дій.",
+                "noWorks": "Works поки немає: спершу створіть Work або виберіть інший обсяг дій.",
+                "noIdeas": "Ідей поки немає: спершу створіть ідею або виберіть інший обсяг дій.",
+                "noAgents": "Агентів поки немає: спершу створіть агента або виберіть інший обсяг дій.",
+                "parentLabel": "Виберіть: {scope}",
+                "parentPlaceholder": "Виберіть…",
+                "pickParentHint": "Щоб продовжити, виберіть об’єкт типу {scope} або обсяг дій «Робочий простір».",
+                "nextDisabledReason": "Виберіть батьківський об’єкт, щоб продовжити",
+                "scopeSuffix": "обсяг дій:",
+                "detailsStepTitle": "Опишіть навичку",
+                "titleLabel": "Назва",
+                "titlePlaceholder": "напр. Чекліст перевірки коду",
+                "descriptionLabel": "Опис (необов’язково)",
+                "descriptionPlaceholder": "Стислий опис в один рядок: його бачать агенти, коли вирішують, чи завантажувати цю навичку.",
+                "instructionsLabel": "Інструкції (Markdown, необов’язково)",
+                "instructionsPlaceholder": "# Моя навичка\n\nЩо агент має знати або робити?",
+                "instructionsHint": "Текст можна доопрацювати пізніше на сторінці навички.",
+                "back": "Назад",
+                "next": "Далі",
+                "cancel": "Скасувати",
+                "create": "Створити навичку",
+                "creating": "Створення...",
+                "titleRequired": "Назва обов’язкова.",
+                "parentRequired": "Виберіть батьківський об’єкт для цього обсягу дій.",
+                "createFailed": "Не вдалося створити навичку",
+                "invocationLabel": "Слаг виклику (необов’язково)",
                 "invocationPlaceholder": "plan",
-                "invocationHint": "A slash command like /plan that injects this skill into a chat message."
+                "invocationHint": "Слеш-команда, наприклад /plan, яка додає цю навичку до повідомлення чату."
+            },
+            "shelf": {
+                "filtersLabel": "Фільтр навичок",
+                "sortLabel": "Сортування",
+                "sortUpdated": "Нещодавно оновлені",
+                "sortName": "Назва (А–Я)",
+                "sortAttention": "Спершу ті, що потребують уваги",
+                "readinessLabel": "Стан",
+                "readinessAny": "Будь-який стан",
+                "tagsLabel": "Теги:",
+                "tagsMore": "+{count} ще",
+                "tagsSearchPlaceholder": "Знайти тег",
+                "tagsSearchLabel": "Знайти тег",
+                "tagsNoMatch": "Відповідних тегів немає.",
+                "tagsLimitTooltip": "В одному фільтрі може бути щонайбільше шість тегів.",
+                "tagsClear": "Очистити",
+                "tagCount": "{tag}, {count, plural, one {# навичка} few {# навички} many {# навичок} other {# навички}}",
+                "attentionSummary": "Навички, які чекають на вас: {count} з {total}.",
+                "attentionAllReady": "Усі навички готові: {total}.",
+                "attentionNoneNotChecked": "Від вас нічого не потрібно. {count, plural, one {Ще не перевірено # навичку з {total}} few {Ще не перевірено # навички з {total}} many {Ще не перевірено # навичок з {total}} other {Ще не перевірено # навички з {total}}}.",
+                "attentionNoneSwitchedOff": "Від вас нічого не потрібно. {count, plural, one {Вимкнено # навичку з {total}} few {Вимкнено # навички з {total}} many {Вимкнено # навичок з {total}} other {Вимкнено # навички з {total}}}.",
+                "attentionFilterOn": "Показати лише їх",
+                "attentionFilterOff": "Показати всі",
+                "reach": "{count, plural, =0 {Ні до чого не прив’язано} one {Прив’язано до # місця} few {Прив’язано до # місць} many {Прив’язано до # місць} other {Прив’язано до # місця}}",
+                "toggleLabel": "Використовувати «{title}»",
+                "toggleHint": "Набуде чинності під час наступного запуску.",
+                "toggleFailed": "Зміну не збережено. Спробуйте ще раз.",
+                "emptyTitle": "Ще немає навичок.",
+                "emptyBody": "Навички перетворюють один вдалий запуск на те, що ваші агенти можуть повторювати. Встановіть навичку з каталогу, напишіть свою або завершіть запуск і збережіть його.",
+                "emptyBrowse": "Переглянути каталог",
+                "emptyNew": "Нова навичка",
+                "emptyFromRun": "Зберегти із запуску",
+                "emptyFromRunTooltip": "Стане доступно, коли завершиться запуск.",
+                "noResultsTagged": "У «{tags}» немає навичок за запитом «{query}».",
+                "noResultsTagsOnly": "Немає навичок, які мають усі теги з «{tags}».",
+                "noResultsPlain": "Немає навичок за запитом «{query}».",
+                "noResultsFilters": "Немає навичок, що відповідають цим фільтрам.",
+                "clearFilters": "Очистити фільтри",
+                "activeFiltersLabel": "Також діють фільтри:",
+                "filterProvenance": "Джерело: {source}",
+                "filterEnabledOn": "Увімкнені",
+                "filterEnabledOff": "Вимкнені",
+                "removeFilter": "Прибрати фільтр: {filter}",
+                "pastEnd": "На цій сторінці немає результатів.",
+                "backToFirstPage": "Повернутися на першу сторінку"
+            },
+            "readiness": {
+                "checkedAgo": "Перевірено {ago}",
+                "neverChecked": "Ще не перевірено",
+                "recheck": "Перевірити ще раз",
+                "rechecking": "Перевірка…",
+                "recheckFailed": "Повторну перевірку виконати не вдалося. Спробуйте ще раз.",
+                "staleNote": "Перевірка тривала надто довго. Показано останній результат.",
+                "panelTitle": "Готовність",
+                "requirementsTitle": "Вимоги",
+                "requirementsEmpty": "Ця навичка не оголошує ні інструментів, ні облікових даних.",
+                "provenanceTitle": "Звідки ця навичка",
+                "readyTitle": "Готова",
+                "readyBody": "Її буде використано під час наступного відповідного запуску.",
+                "needsSetupTitle": "Не доходить до жодного агента",
+                "needsSetupBody": "До неї нічого не прив’язано, тому жоден запуск її не використає.",
+                "needsSetupMuted": "Усі її прив’язки вимкнено для запусків агентів.",
+                "missingTitle": "{count, plural, one {Не виконано # вимогу} few {Не виконано # вимоги} many {Не виконано # вимог} other {Не виконано # вимоги}}",
+                "missingBody": "Ця навичка не зможе довести роботу до кінця, доки не буде підключено те, чого бракує.",
+                "blockedTitle": "Заблоковано вашими правилами доступу",
+                "blockedBody": "Усі інструменти, які використовує ця навичка, заборонено для агентів, до яких вона доходить.",
+                "reviewTitle": "Потрібна ваша перевірка",
+                "reviewBody": "Чернетку створено на основі запуску. Її не буде використано, доки ви її не приймете.",
+                "disabledTitle": "Вимкнено",
+                "disabledBody": "Вимкнено. Більше нічого не змінилося: увімкнути її знову можна будь-коли.",
+                "unknownTitle": "Не вдалося перевірити",
+                "unknownBody": "Нам не вдалося визначити, чи вона готова.",
+                "notCheckedTitle": "Ще не перевірено",
+                "notCheckedBody": "Цю навичку ще не перевіряли. Перевірка невдовзі відбудеться сама, або ви можете перевірити її ще раз зараз.",
+                "kindTool": "Інструмент",
+                "kindCredential": "Облікові дані",
+                "kindConnection": "Підключення",
+                "kindPluginSetting": "Налаштування плагіна",
+                "columnKind": "Тип",
+                "columnName": "Назва",
+                "columnStatus": "Статус",
+                "statusMet": "доступно",
+                "statusMissing": "відсутнє",
+                "statusNotSet": "не задано",
+                "statusNotConnected": "не підключено",
+                "statusDisabled": "вимкнено",
+                "statusRefused": "заборонено вашими правилами доступу",
+                "statusUnknown": "не вдалося перевірити",
+                "truncated": "…і ще {count}",
+                "fixAttach": "Прив’язати",
+                "fixSwitchOn": "Увімкнути знову",
+                "fixConnect": "Підключити",
+                "fixReviewAccess": "Перевірити доступ",
+                "fixCredentialHint": "Ці облікові дані для робочого простору задає оператор.",
+                "provenanceFirstParty": "Від Ever Works",
+                "provenancePlugin": "З плагіна",
+                "provenancePackage": "З пакета",
+                "provenanceAuthored": "Ваша",
+                "provenanceAuthoredLong": "Написано в цьому робочому просторі.",
+                "provenanceCatalogLong": "Встановлено з каталогу як «{slug}», версія {version}.",
+                "provenanceCapturedLong": "Чернетку створено на основі запуску.",
+                "openRun": "Відкрити цей запуск"
             }
         },
         "templatesPage": {
@@ -3637,6 +3948,13 @@
         "activity": {
             "title": "Журнал активності",
             "subtitle": "Відстежуйте всі операції у ваших роботах",
+            "viewToggle": {
+                "log": "Журнал",
+                "schedules": "Розклади",
+                "feed": "Жива стрічка",
+                "runs": "Запуски",
+                "sessions": "Сеанси"
+            },
             "loading": "Завантаження...",
             "fetchFailed": "Не вдалося завантажити активності",
             "exportFailed": "Не вдалося експортувати журнал активності",
@@ -3942,19 +4260,149 @@
                     "cancelled": "Скасовано"
                 }
             },
-            "viewToggle": {
-                "log": "Журнал",
-                "schedules": "Розклади"
+            "shortcuts": {
+                "switchView": "Перемкнути вигляд"
+            },
+            "logHeading": {
+                "title": "Журнал активності",
+                "subtitle": "Усе, що зафіксувала платформа, від найновішого."
             }
         },
         "feed": {
+            "title": "Жива стрічка",
+            "subtitle": "Усе, що роблять ваші агенти, у реальному часі.",
+            "refreshNote": "Оновлюється кожні 10 секунд",
+            "listLabel": "Записи «Живої стрічки»",
+            "loadOlder": "Завантажити старіші",
+            "loadingOlder": "Завантаження старішої активності…",
+            "loadOlderFailed": "Не вдалося завантажити старішу активність.",
+            "retryOlder": "Спробувати ще раз",
+            "filters": {
+                "agentsLabel": "Агенти:",
+                "kindsLabel": "Типи:",
+                "allAgents": "Усі",
+                "moreAgents": "Ще +{count}",
+                "onlyFailed": "Лише з помилкою",
+                "failedInView": "{count, plural, one {# помилка} few {# помилки} many {# помилок} other {# помилки}} серед завантажених записів",
+                "clearFilters": "Очистити фільтри",
+                "agentLimit": "Одночасно можна стежити щонайбільше за 20 агентами. Зніміть вибір з одного, щоб додати іншого.",
+                "agentsGroup": "Фільтр за агентом",
+                "kindsGroup": "Фільтр за типом"
+            },
+            "agentPicker": {
+                "title": "Стежити за агентами",
+                "search": "Пошук агентів",
+                "selectedCount": "Вибрано {selected} із 20",
+                "clearAll": "Очистити все",
+                "done": "Готово",
+                "noMatches": "Немає агентів, що відповідають запиту.",
+                "entryCount": "{count, plural, one {# запис} few {# записи} many {# записів} other {# запису}}"
+            },
+            "kinds": {
+                "work": "робота",
+                "decision": "рішення",
+                "delivery": "доставка",
+                "problem": "проблема",
+                "system": "система"
+            },
+            "actors": {
+                "you": "Ви",
+                "unknownAgent": "Видалений агент",
+                "external": "Зовнішнє джерело",
+                "system": "Ever Works"
+            },
+            "empty": {
+                "title": "Поки нічого не сталося",
+                "body": "Коли ваші агенти візьмуться до роботи, завершать запуск, опублікують документ або їм знадобиться ваше рішення, це з’явиться тут у реальному часі.",
+                "createAgent": "Створити агента",
+                "startMission": "Розпочати місію"
+            },
+            "emptyFiltered": {
+                "title": "Немає активності вибраних агентів",
+                "titleGeneric": "Ніщо не відповідає цим фільтрам",
+                "body": "За останні 90 днів збігів немає. Нова активність і далі з’являтиметься тут у реальному часі."
+            },
+            "error": {
+                "title": "Не вдалося завантажити стрічку",
+                "body": "Нічого не втрачено: усі записи й далі є у вашому журналі активності.",
+                "retry": "Спробувати ще раз",
+                "openActivityLog": "Відкрити журнал активності"
+            },
+            "end": {
+                "title": "Це все за останні 90 днів",
+                "pageCapTitle": "Під час цього відвідування список сягає лише сюди",
+                "body": "Старіші записи зберігаються у вашому журналі активності.",
+                "openActivityLog": "Відкрити журнал активності"
+            },
+            "time": {
+                "justNow": "щойно",
+                "minutesAgo": "{count} хв тому",
+                "hoursAgo": "{count} год тому",
+                "yesterdayAt": "Вчора {time}",
+                "withinWeek": "{weekday} {time}",
+                "absolute": "{date}"
+            },
             "narration": {
-                "agentArchived": "<b>{actor}</b> · архівовано",
-                "agentDeleted": "<b>{actor}</b> · видалено",
-                "missionNothingToFile": "<b>{actor}</b> сьогодні не знайшов нічого нового для створення в App Works або Repository Works місії",
-                "taskBlockerAdded": "<b>{actor}</b> · додано блокування завдання",
-                "taskBlockerRemoved": "<b>{actor}</b> · знято блокування завдання",
-                "appSpecNewerAccepted": "<b>{actor}</b> прийняв {hasVersion, select, yes {файл App spec версії {version}} other {новіший файл App spec}} у тому вигляді, у якому він читається{hasWork, select, yes { для «{work}»} other {}}"
+                "fallback": "<b>{actor}</b> · {action}",
+                "agentRunStarted": "<b>{actor}</b>: запуск розпочато",
+                "agentRunCompleted": "<b>{actor}</b>: запуск завершено",
+                "agentRunFailed": "<b>{actor}</b>: запуск не вдався",
+                "agentRunCancelled": "<b>{actor}</b>: запуск скасовано",
+                "agentRunTriggered": "<b>{actor}</b>: запитано негайний запуск",
+                "agentHeartbeatStarted": "<b>{actor}</b>: запуск за пульсом розпочато",
+                "agentHeartbeatCompleted": "<b>{actor}</b>: запуск за пульсом завершено",
+                "agentHeartbeatFailed": "<b>{actor}</b>: запуск за пульсом не вдався",
+                "agentCreated": "<b>{actor}</b>: агента створено",
+                "agentArchived": "<b>{actor}</b>: агента архівовано",
+                "agentDeleted": "<b>{actor}</b>: агента видалено",
+                "agentPaused": "<b>{actor}</b>: агента призупинено",
+                "agentResumed": "<b>{actor}</b>: агента відновлено",
+                "agentBudgetExceeded": "<b>{actor}</b>: досягнуто ліміту бюджету",
+                "agentFileEdited": "<b>{actor}</b>: відредаговано {hasSubject, select, yes {файл агента «{subject}»} other {файл агента}}",
+                "agentFileEditRejected": "<b>{actor}</b>: не вдалося зберегти {hasSubject, select, yes {файл агента «{subject}»} other {файл агента}}, бо його змінено в іншому місці",
+                "agentTaskAssigned": "<b>{actor}</b>: отримано завдання",
+                "missionCreated": "<b>{actor}</b>: створено {hasSubject, select, yes {місію «{subject}»} other {місію}}",
+                "missionCompleted": "<b>{actor}</b>: завершено {hasSubject, select, yes {місію «{subject}»} other {місію}}",
+                "missionFailed": "<b>{actor}</b>: не вдалося виконати місію",
+                "missionPaused": "<b>{actor}</b>: призупинено {hasSubject, select, yes {місію «{subject}»} other {місію}}",
+                "missionResumed": "<b>{actor}</b>: відновлено {hasSubject, select, yes {місію «{subject}»} other {місію}}",
+                "missionTick": "<b>{actor}</b>: виконано цикл місії{hasCount, select, yes { і {count, plural, =0 {не створено жодної ідеї} one {створено # ідею} few {створено # ідеї} many {створено # ідей} other {створено # ідеї}}} other {}}",
+                "missionTickCapped": "<b>{actor}</b>: цикл місії затримано: досягнуто ліміту",
+                "missionNothingToFile": "<b>{actor}</b>: сьогодні не знайдено нічого нового для створення в App Works або Repository Works місії",
+                "taskCreated": "<b>{actor}</b>: створено {hasSubject, select, yes {завдання «{subject}»} other {завдання}}",
+                "taskAssigned": "<b>{actor}</b>: завдання призначено",
+                "taskBlockerAdded": "<b>{actor}</b>: додано блокування завдання",
+                "taskBlockerRemoved": "<b>{actor}</b>: знято блокування завдання",
+                "taskTransitioned": "<b>{actor}</b>: статус завдання змінено на {to, select, backlog {«Чернетки»} todo {«До виконання»} in_progress {«Виконується»} in_review {«На розгляді»} blocked {«Заблоковано»} done {«Виконано»} cancelled {«Скасовано»} other {новий}}",
+                "taskCommented": "<b>{actor}</b>: додано коментар до завдання",
+                "taskCompleted": "<b>{actor}</b>: завдання завершено",
+                "taskMerged": "<b>{actor}</b>: злито {hasPrNumber, select, yes {пул-реквест #{prNumber}} other {пул-реквест}} для завдання",
+                "taskMergeRefused": "<b>{actor}</b>: злиття {hasPrNumber, select, yes {пул-реквесту #{prNumber}} other {пул-реквесту}} не дозволено",
+                "taskRecurrenceFired": "<b>{actor}</b>: створено наступний екземпляр повторюваного завдання",
+                "goalLoopStarted": "<b>{actor}</b>: розпочато роботу над ціллю",
+                "goalLoopCompleted": "<b>{actor}</b>: ціль досягнуто",
+                "goalIterationDispatched": "<b>{actor}</b>: розпочато {hasIteration, select, yes {ітерацію {iteration}} other {наступну ітерацію}} цілі",
+                "goalLimitTripped": "<b>{actor}</b>: ціль зупинено: досягнуто ліміту",
+                "ideaGenerated": "<b>{actor}</b>: {hasCount, select, yes {{count, plural, =0 {не згенеровано жодної ідеї} one {згенеровано # ідею} few {згенеровано # ідеї} many {згенеровано # ідей} other {згенеровано # ідеї}}} other {згенеровано нові ідеї}}",
+                "ideaAccepted": "<b>{actor}</b>: ідею прийнято",
+                "ideaFailed": "<b>{actor}</b>: не вдалося зібрати ідею",
+                "skillInvoked": "<b>{actor}</b>: використано {hasSubject, select, yes {навичку «{subject}»} other {навичку}}",
+                "skillInstalled": "<b>{actor}</b>: навичку встановлено",
+                "skillAttachedToAgent": "<b>{actor}</b>: навичку надано агенту",
+                "inboxItemCreated": "<b>{actor}</b>: потрібне ваше рішення",
+                "inboxItemAnswered": "<b>{actor}</b>: рішення надано",
+                "kbDocumentCreated": "<b>{actor}</b>: до бази знань додано {hasSubject, select, yes {«{subject}»} other {документ}}",
+                "kbDocumentUpdated": "<b>{actor}</b>: у базі знань оновлено {hasSubject, select, yes {«{subject}»} other {документ}}",
+                "kbReembedCompleted": "<b>{actor}</b>: пошуковий індекс бази знань оновлено",
+                "gitPushed": "<b>{actor}</b>: виконано push до {hasSubject, select, yes {{subject}} other {репозиторію}}",
+                "gitCommitted": "<b>{actor}</b>: зроблено коміт до {hasSubject, select, yes {{subject}} other {репозиторію}}",
+                "gitMerged": "<b>{actor}</b>: злито пул-реквест у {hasSubject, select, yes {{subject}} other {репозиторії}}",
+                "externalEventIngested": "<b>{actor}</b>: надіслано {hasSubject, select, yes {подію «{subject}»} other {подію}}",
+                "scheduleExecuted": "<b>{actor}</b>: виконано заплановане оновлення{hasWork, select, yes { для «{work}»} other {}}",
+                "deploymentCompleted": "<b>{actor}</b>: {status, select, pending {поставлено в чергу розгортання} in_progress {розпочато розгортання} failed {не вдалося виконати розгортання} cancelled {зупинено розгортання} other {завершено розгортання}} {hasWork, select, yes {«{work}»} other {Work}}",
+                "generationCompleted": "<b>{actor}</b>: {status, select, pending {поставлено в чергу генерацію} in_progress {розпочато генерацію} failed {не вдалася генерація} cancelled {зупинено генерацію} other {завершено генерацію}} {hasWork, select, yes {«{work}»} other {Work}}",
+                "memoryFolderSynced": "<b>{actor}</b>: синхронізовано {hasSubject, select, yes {папку Memory «{subject}»} other {папку Memory}}",
+                "appSpecNewerAccepted": "<b>{actor}</b>: прийнято {hasVersion, select, yes {файл App spec версії {version}} other {новіший файл App spec}} у тому вигляді, у якому він читається{hasWork, select, yes { для «{work}»} other {}}"
             }
         },
         "works": {
@@ -4020,7 +4468,7 @@
             "tabs": {
                 "profile": "Профіль",
                 "preferences": "Уподобання",
-                "organization": "Organization",
+                "organization": "Організація",
                 "security": "Безпека",
                 "apiKeys": "Ключі API",
                 "data": "Дані",
@@ -4028,19 +4476,20 @@
                 "workAgent": "Work Agent",
                 "gitProviders": "Постачальники Git",
                 "dangerZone": "Небезпечна зона",
-                "billing": "Billing",
-                "usageCredits": "Usage & Credits",
+                "billing": "Оплата",
+                "usageCredits": "Використання й кредити",
                 "fleet": "Fleet",
-                "jobRuntime": "Job Runtime",
-                "digest": "Digest",
-                "notifications": "Notifications",
+                "jobRuntime": "Середовище виконання завдань",
+                "digest": "Дайджест",
+                "notifications": "Сповіщення",
                 "appLauncher": "Запуск застосунків",
-                "channels": "Channels",
-                "emails": "Email Addresses",
+                "channels": "Канали",
+                "emails": "Адреси електронної пошти",
                 "webhooks": "Вебхуки",
-                "environments": "Environments",
-                "connections": "Connections",
-                "repositories": "Repositories",
+                "everGauzy": "Ever Gauzy",
+                "environments": "Середовища",
+                "connections": "Підключення",
+                "repositories": "Репозиторії",
                 "agentPlugins": "Плагіни агента",
                 "everPlatform": "Ever Platform"
             },
@@ -4101,96 +4550,96 @@
             "workAgent": {
                 "sections": {
                     "agent": {
-                        "title": "Work agent planning",
-                        "description": "Prepare approval-ready Work plans from high-level build requests. Live execution stays blocked until an executor is connected."
+                        "title": "Планування Work Agent",
+                        "description": "Готуйте плани Work, готові до схвалення, на основі загальних запитів на збірку. Реальне виконання залишається заблокованим, доки не підключено виконавця."
                     },
                     "guardrails": {
-                        "title": "Guardrails",
-                        "description": "Set hard limits that future live execution must follow before creating Works, adding items, or spending budget."
+                        "title": "Обмежувачі",
+                        "description": "Задайте жорсткі ліміти, яких майбутнє реальне виконання має дотримуватися, перш ніж створювати Works, додавати елементи або витрачати бюджет."
                     },
                     "queue": {
-                        "title": "Queue a build request",
-                        "description": "Give the agent a broad instruction. It creates an approval-ready plan inside your guardrails."
+                        "title": "Поставити запит на збірку в чергу",
+                        "description": "Дайте агенту загальну інструкцію. Він створить план, готовий до схвалення, у межах ваших обмежувачів."
                     },
                     "liveRun": {
-                        "title": "Live run",
-                        "description": "Current state and recent agent activity."
+                        "title": "Поточний запуск",
+                        "description": "Поточний стан і нещодавня активність агента."
                     },
                     "recentGoals": {
-                        "title": "Recent build requests",
-                        "description": "Pending, running, and completed Work agent instructions."
+                        "title": "Нещодавні запити на збірку",
+                        "description": "Очікувані, виконувані та завершені інструкції для Work Agent."
                     },
                     "autoGenerateIdeas": {
-                        "title": "Auto-generate Ideas",
-                        "description": "How often the platform suggests new Ideas across your account, and how many it suggests per cycle. Applies to both standalone Ideas and Ideas spawned by your Missions."
+                        "title": "Автоматичне створення Ідей",
+                        "description": "Як часто платформа пропонує нові Ідеї в межах вашого облікового запису і скільки Ідей вона пропонує за цикл. Стосується як окремих Ідей, так і Ідей, створених вашими Місіями."
                     },
                     "autoBuildWorks": {
-                        "title": "Auto-build Works",
-                        "description": "How aggressively the platform builds Works from your Ideas without asking. Daily throttle caps how many Works the auto-builder may create in a 24h window; the Mission cap limits how many outstanding Ideas each Mission may queue at once."
+                        "title": "Автоматична збірка Works",
+                        "description": "Наскільки активно платформа збирає Works з ваших Ідей, не питаючи вас. Денний ліміт визначає, скільки Works автоматична збірка може створити за 24 години; ліміт Місії визначає, скільки відкритих Ідей кожна Місія може одночасно тримати в черзі."
                     },
                     "autoRetry": {
-                        "title": "Auto-retry policy",
-                        "description": "When an Idea build fails on a transient error (network blip, rate limit, upstream 5xx), the platform will retry automatically up to the cap with exponential backoff. Permanent failures (invalid input, unknown) never retry."
+                        "title": "Політика автоматичних повторів",
+                        "description": "Якщо збірка Ідеї завершується тимчасовою помилкою (збій мережі, ліміт частоти запитів, помилка 5xx на боці зовнішнього сервісу), платформа автоматично повторює спробу до досягнення ліміту з експоненційно зростаючою затримкою. Постійні помилки (неприпустимі вхідні дані, невідома помилка) ніколи не повторюються."
                     },
                     "accountBudgets": {
-                        "title": "Account-wide budgets",
-                        "description": "Optional ceiling on total spend across every Work, Idea, and Mission in your account each calendar month. When enabled and reached, the platform pauses Idea generation + auto-build until the next cycle (or overage if allowed)."
+                        "title": "Бюджети для всього облікового запису",
+                        "description": "Необов’язкова межа загальних витрат на всі Works, Ідеї та Місії у вашому обліковому записі за кожен календарний місяць. Якщо її ввімкнено й досягнуто, платформа призупиняє створення Ідей і автоматичну збірку до наступного циклу (або переходить у перевищення, якщо його дозволено)."
                     }
                 },
                 "fields": {
-                    "enabled": "Enable Work agent",
-                    "autoApproveLowImpact": "Auto-approve low-impact changes",
-                    "dailySuggestions": "Daily suggestions",
-                    "dryRunByDefault": "Dry run by default",
-                    "maxWorksPerRun": "Max Works per run",
-                    "maxItemsPerWork": "Max items per Work",
-                    "maxBudgetPerRun": "Max budget per run",
-                    "approvalThreshold": "Approval threshold",
-                    "confirmBeforeCreate": "Confirm before creating Works",
-                    "confirmBeforeDelete": "Confirm before deleting items",
-                    "dryRunThisGoal": "Dry run this build request",
-                    "autoGenerateCadenceMinutes": "Run every N minutes",
-                    "autoGenerateBatchSize": "Ideas per cycle",
-                    "autoBuildThrottlePerDay": "Daily auto-build cap",
-                    "missionDefaultOutstandingCap": "Default outstanding-Ideas cap per Mission (-1 = unlimited)",
-                    "maxAutoRetries": "Max retries (0–5)",
-                    "backoffSeconds": "Initial backoff (seconds, 10–3600)",
-                    "exponentialBackoffFactor": "Backoff factor (1.0–4.0)",
-                    "accountWideCapEnabled": "Set a monthly cap",
-                    "accountWideMonthlyCap": "Monthly spend cap (USD)",
-                    "accountWideAllowOverage": "Allow overage past the cap (with warning)"
+                    "enabled": "Увімкнути Work Agent",
+                    "autoApproveLowImpact": "Автоматично схвалювати зміни з низьким впливом",
+                    "dailySuggestions": "Щоденні пропозиції",
+                    "dryRunByDefault": "Пробний запуск за замовчуванням",
+                    "maxWorksPerRun": "Макс. Works за запуск",
+                    "maxItemsPerWork": "Макс. елементів на Work",
+                    "maxBudgetPerRun": "Макс. бюджет на запуск",
+                    "approvalThreshold": "Поріг схвалення",
+                    "confirmBeforeCreate": "Підтверджувати перед створенням Works",
+                    "confirmBeforeDelete": "Підтверджувати перед видаленням елементів",
+                    "dryRunThisGoal": "Пробний запуск цього запиту на збірку",
+                    "autoGenerateCadenceMinutes": "Запускати кожні N хвилин",
+                    "autoGenerateBatchSize": "Ідей за цикл",
+                    "autoBuildThrottlePerDay": "Денний ліміт автоматичної збірки",
+                    "missionDefaultOutstandingCap": "Типовий ліміт відкритих Ідей на Місію (-1 = без обмежень)",
+                    "maxAutoRetries": "Макс. повторів (0–5)",
+                    "backoffSeconds": "Початкова затримка (секунди, 10–3600)",
+                    "exponentialBackoffFactor": "Множник затримки (1.0–4.0)",
+                    "accountWideCapEnabled": "Встановити місячний ліміт",
+                    "accountWideMonthlyCap": "Місячний ліміт витрат (USD)",
+                    "accountWideAllowOverage": "Дозволити перевищення ліміту (з попередженням)"
                 },
                 "actions": {
-                    "saveSettings": "Save settings",
-                    "saveSection": "Save",
-                    "useDefault": "Use default",
-                    "queueGoal": "Queue build request",
-                    "preparePlan": "Prepare plan",
-                    "stop": "Stop"
+                    "saveSettings": "Зберегти налаштування",
+                    "saveSection": "Зберегти",
+                    "useDefault": "Використовувати за замовчуванням",
+                    "queueGoal": "Поставити запит на збірку в чергу",
+                    "preparePlan": "Підготувати план",
+                    "stop": "Зупинити"
                 },
                 "queue": {
-                    "placeholder": "Create a Work of the top 50 AI startups in healthcare"
+                    "placeholder": "Створіть Work про 50 найкращих ШІ-стартапів у сфері охорони здоров’я"
                 },
                 "metrics": {
                     "works": "Works",
-                    "items": "Items"
+                    "items": "Елементи"
                 },
                 "labels": {
-                    "dryRun": "Dry run",
-                    "liveRun": "Live run"
+                    "dryRun": "Пробний запуск",
+                    "liveRun": "Реальний запуск"
                 },
                 "empty": {
-                    "noActiveRun": "No active Work agent run.",
-                    "noGoals": "No Work agent build requests yet.",
-                    "waitingForUpdate": "Waiting for the first run update."
+                    "noActiveRun": "Немає активного запуску Work Agent.",
+                    "noGoals": "Ще немає запитів на збірку для Work Agent.",
+                    "waitingForUpdate": "Очікування першого оновлення запуску."
                 },
                 "toasts": {
-                    "settingsSaved": "Work agent settings saved",
-                    "settingsError": "Failed to save settings",
-                    "goalQueued": "Work agent plan prepared",
-                    "goalError": "Failed to queue build request",
-                    "goalCanceled": "Work agent build request canceled",
-                    "cancelError": "Failed to cancel build request"
+                    "settingsSaved": "Налаштування Work Agent збережено",
+                    "settingsError": "Не вдалося зберегти налаштування",
+                    "goalQueued": "План Work Agent підготовлено",
+                    "goalError": "Не вдалося поставити запит на збірку в чергу",
+                    "goalCanceled": "Запит на збірку Work Agent скасовано",
+                    "cancelError": "Не вдалося скасувати запит на збірку"
                 }
             },
             "data": {
@@ -4319,9 +4768,9 @@
                 "title": "Налаштування профілю",
                 "subtitle": "Оновіть інформацію профілю та аватар",
                 "budgetAlerts": {
-                    "title": "Budget alert emails",
+                    "title": "Листи зі сповіщеннями про бюджет",
                     "description": "Отримуйте лист, коли місячні витрати роботи перевищують 75%, 90%, 100% або виходять за ліміт. Сповіщення в застосунку надсилається завжди, незалежно від цього налаштування.",
-                    "toggleLabel": "Email me budget alerts"
+                    "toggleLabel": "Надсилати мені сповіщення про бюджет електронною поштою"
                 },
                 "fields": {
                     "name": "Ім'я",
@@ -4354,6 +4803,15 @@
                     "description": "Перевизначте ім'я та електронну пошту, що використовуються в комітах git. Залиште порожнім, щоб використовувати ім'я ({defaultName}) та електронну пошту ({defaultEmail}) облікового запису.",
                     "nameLabel": "Ім'я автора",
                     "emailLabel": "Електронна пошта автора"
+                },
+                "timeZone": {
+                    "title": "Часовий пояс",
+                    "description": "Часовий пояс, у якому показується час: на Панелі керування, у журналі запусків і для годин вашого періоду тиші. Виберіть місцевий час або UTC, щоб час ніколи не зсувався.",
+                    "local": "Мій місцевий час",
+                    "utc": "UTC",
+                    "current": "Час показується в часовому поясі {zone}.",
+                    "unset": "Часовий пояс ще не вибрано: час показується в UTC.",
+                    "saveFailed": "Не вдалося зберегти часовий пояс."
                 }
             },
             "security": {
@@ -4568,6 +5026,43 @@
                         "revokeError": "Не вдалося відкликати ключ інтеграції",
                         "copyError": "Не вдалося скопіювати в буфер обміну"
                     }
+                }
+            },
+            "everGauzy": {
+                "title": "Ever Gauzy",
+                "subtitle": "Підключіть цей робочий простір до Ever Gauzy, щоб завдання, команди, цілі та інше синхронізувалися в обох напрямках.",
+                "howTitle": "Як підключити",
+                "steps": {
+                    "one": "Створіть ключ інтеграції з пресетом Ever Gauzy і прив’яжіть його до організацій, які потрібно синхронізувати.",
+                    "two": "Скопіюйте ключ. Він починається з ew_int_ і показується один раз.",
+                    "three": "В Ever Gauzy відкрийте Інтеграції → Ever Works → Підключити й вставте ключ разом із цим URL API."
+                },
+                "apiUrlLabel": "URL API Ever Works",
+                "apiUrlMissing": "не опубліковано цією інсталяцією. Попросіть її оператора задати в NEXT_PUBLIC_API_URL публічну адресу API.",
+                "createKey": "Створити ключ Ever Gauzy",
+                "keysTitle": "Активні ключі Ever Gauzy",
+                "noKeys": "Ключа Ever Gauzy ще немає. Ever Gauzy не підключено.",
+                "manageKeys": "Керувати ключами",
+                "revoke": "Відкликати",
+                "revokeHint": "Відкликання ключа одразу від’єднує Ever Gauzy.",
+                "lastUsed": "Останнє використання: {date}",
+                "neverUsed": "Не використовувався",
+                "revokeSuccess": "Ключ Ever Gauzy відкликано",
+                "revokeError": "Не вдалося відкликати ключ",
+                "revokeHintWithWebhooks": "Відкликання ключа одразу від’єднує Ever Gauzy і вимикає {count, plural, =1 {належну йому підписку на вебхуки} one {# належну йому підписку на вебхуки} few {# належні йому підписки на вебхуки} many {# належних йому підписок на вебхуки} other {# належної йому підписки на вебхуки}}.",
+                "revokeSuccessWithWebhooks": "Ключ Ever Gauzy відкликано; {count, plural, =1 {його підписку на вебхуки вимкнено} one {його # підписку на вебхуки вимкнено} few {його # підписки на вебхуки вимкнено} many {його # підписок на вебхуки вимкнено} other {його # підписки на вебхуки вимкнено}}",
+                "webhooksTitle": "{count, plural, =1 {Підписка на вебхуки} one {# підписка на вебхуки} few {# підписки на вебхуки} many {# підписок на вебхуки} other {# підписки на вебхуки}}",
+                "manageWebhooks": "Керувати вебхуками",
+                "noWebhooks": "Підписок на вебхуки ще немає. Ever Gauzy створить власну після підключення.",
+                "webhooksUnavailable": "Не вдалося завантажити підписки на вебхуки.",
+                "webhookEvents": "{count, plural, one {# фільтр подій} few {# фільтри подій} many {# фільтрів подій} other {# фільтра подій}}",
+                "webhookLastDelivery": "остання доставка {date}",
+                "webhookNoDelivery": "доставок ще не було",
+                "webhookStatus": {
+                    "active": "Активна",
+                    "paused": "Призупинена",
+                    "failed": "Збої",
+                    "disabled": "Вимкнена"
                 }
             },
             "billing": {
@@ -4786,47 +5281,47 @@
                 }
             },
             "usage": {
-                "title": "Usage & Credits",
-                "subtitle": "Where your credits and spend went — by day, model, agent, and Work.",
-                "loadError": "Some usage data could not be loaded. Refresh the page to try again.",
+                "title": "Використання й кредити",
+                "subtitle": "На що пішли ваші кредити й витрати: за днями, моделями, агентами й Works.",
+                "loadError": "Не вдалося завантажити частину даних про використання. Оновіть сторінку, щоб спробувати знову.",
                 "tiles": {
-                    "balance": "Credits balance",
-                    "consumed": "Credits used",
-                    "added": "Credits added",
-                    "spend": "Month spend",
-                    "tasksCompleted": "Tasks completed",
-                    "worksActive": "Works active",
-                    "agentRuns": "Agent runs",
-                    "periodNote": "Showing period {period}",
-                    "expired": "Credits expired",
-                    "pricingNote": "{perDollar} credits = $1 of platform-billed usage.",
-                    "pricingNoteWithMargin": "{perDollar} credits = $1 of platform-billed usage. The platform rate includes a {margin}% service margin over provider list prices."
+                    "balance": "Баланс кредитів",
+                    "consumed": "Використано кредитів",
+                    "added": "Нараховано кредитів",
+                    "spend": "Витрати за місяць",
+                    "tasksCompleted": "Виконано завдань",
+                    "worksActive": "Активні Works",
+                    "agentRuns": "Запуски агентів",
+                    "periodNote": "Показано період {period}",
+                    "expired": "Згоріло кредитів",
+                    "pricingNote": "{perDollar} кредитів = $1 використання, що оплачується через платформу.",
+                    "pricingNoteWithMargin": "{perDollar} кредитів = $1 використання, що оплачується через платформу. Тариф платформи містить сервісну націнку {margin}% до прейскурантних цін постачальників."
                 },
                 "charts": {
-                    "byDay": "Usage per day",
-                    "byModel": "Usage by model",
-                    "byAgent": "Usage by agent",
-                    "byWork": "Usage by Work",
-                    "range7d": "7d",
-                    "range30d": "30d",
-                    "empty": "No usage in this period.",
-                    "loading": "Loading…",
-                    "error": "Failed to load chart data.",
-                    "unattributed": "Unattributed"
+                    "byDay": "Використання за днями",
+                    "byModel": "Використання за моделями",
+                    "byAgent": "Використання за агентами",
+                    "byWork": "Використання за Works",
+                    "range7d": "7 дн.",
+                    "range30d": "30 дн.",
+                    "empty": "За цей період використання немає.",
+                    "loading": "Завантаження…",
+                    "error": "Не вдалося завантажити дані графіка.",
+                    "unattributed": "Без прив’язки"
                 },
                 "period": {
-                    "label": "Reporting period",
-                    "monthLabel": "Calendar month",
-                    "monthPlaceholder": "Pick a month"
+                    "label": "Звітний період",
+                    "monthLabel": "Календарний місяць",
+                    "monthPlaceholder": "Виберіть місяць"
                 },
                 "export": {
-                    "csv": "Export CSV",
-                    "csvHint": "Download every usage event in {period} as a CSV file"
+                    "csv": "Експорт CSV",
+                    "csvHint": "Завантажити всі події використання за {period} як CSV-файл"
                 },
                 "tabs": {
-                    "label": "Usage views",
-                    "overview": "Overview",
-                    "costs": "Costs"
+                    "label": "Розділи використання",
+                    "overview": "Огляд",
+                    "costs": "Витрати"
                 }
             },
             "fleet": {
@@ -5186,352 +5681,377 @@
                 }
             },
             "jobRuntime": {
-                "title": "Job Runtime",
-                "subtitle": "Override the platform-default job-runtime provider with your own credentials. Inherit falls back to the platform default; BYO keeps the same provider with tenant credentials; Override switches both provider and credentials.",
+                "title": "Середовище виконання завдань",
+                "subtitle": "Замініть типового провайдера середовища виконання завдань платформи та використовуйте власні облікові дані. Успадкування використовує типові налаштування платформи; BYO зберігає того самого провайдера з обліковими даними орендаря; Перевизначення змінює і провайдера, і облікові дані.",
                 "mode": {
-                    "inherit": "Inherit (platform default)",
-                    "byo": "Bring your own credentials",
-                    "override": "Override provider and credentials"
+                    "inherit": "Успадкування (типово для платформи)",
+                    "byo": "Власні облікові дані",
+                    "override": "Перевизначення провайдера та облікових даних"
                 },
                 "readout": {
-                    "mode": "Active mode",
-                    "provider": "Active provider",
-                    "providerNone": "Platform default",
-                    "credentialVersion": "Credential version",
-                    "credentialsRef": "Credential pointer",
-                    "noCredentials": "None",
-                    "noOverlay": "No overlay row",
-                    "updatedAt": "Last updated",
-                    "enabled": "Enabled",
-                    "yes": "Yes",
-                    "no": "No"
+                    "mode": "Поточний режим",
+                    "provider": "Поточний провайдер",
+                    "providerNone": "Типовий для платформи",
+                    "credentialVersion": "Версія облікових даних",
+                    "credentialsRef": "Вказівник облікових даних",
+                    "noCredentials": "Немає",
+                    "noOverlay": "Немає власної конфігурації",
+                    "updatedAt": "Останнє оновлення",
+                    "enabled": "Увімкнено",
+                    "yes": "Так",
+                    "no": "Ні"
                 },
                 "fields": {
-                    "providerLabel": "Provider",
-                    "providerHelper": "Picks the worker runtime used to dispatch background jobs for this tenant.",
-                    "modeLabel": "Mode",
+                    "providerLabel": "Провайдер",
+                    "providerHelper": "Вибирає середовище виконання воркерів, через яке надсилаються фонові завдання цього орендаря.",
+                    "modeLabel": "Режим",
                     "modeHelper": {
-                        "inherit": "Use the platform-default credentials. The dispatcher resolves this tenant to the same runtime as everyone else.",
-                        "byo": "Keep the same provider as the platform default but use your own credentials.",
-                        "override": "Switch to a different provider and supply your own credentials."
+                        "inherit": "Використовувати типові облікові дані платформи. Диспетчер спрямовує цього орендаря до того самого середовища виконання, що й усіх інших.",
+                        "byo": "Залишити того самого провайдера, що й типовий для платформи, але використовувати власні облікові дані.",
+                        "override": "Перейти на іншого провайдера та вказати власні облікові дані."
                     },
-                    "enabledLabel": "Enabled",
-                    "enabledHelper": "Soft-disable without dropping the credential pointer. When off, the dispatcher treats this tenant as inherit so operators can quickly fall back."
+                    "enabledLabel": "Увімкнено",
+                    "enabledHelper": "М’яке вимкнення без видалення вказівника облікових даних. Коли перемикач вимкнено, диспетчер обробляє цього орендаря як у режимі успадкування, щоб оператори могли швидко повернутися до типових налаштувань."
                 },
                 "credentials": {
-                    "title": "Credentials",
-                    "subtitle": "Provide an opaque pointer into the encrypted secrets store. Plaintext credentials never round-trip through this UI — paste the JSON blob to record what was provisioned; the secret pointer is what the dispatcher resolves.",
-                    "secretRefLabel": "Secret pointer",
+                    "title": "Облікові дані",
+                    "subtitle": "Вкажіть непрозорий вказівник на зашифроване сховище секретів. Облікові дані у відкритому вигляді ніколи не проходять через цей інтерфейс. Вставте JSON-блок, щоб зафіксувати, що було підготовлено; диспетчер розв’язує саме вказівник секрету.",
+                    "secretRefLabel": "Вказівник секрету",
                     "secretRefPlaceholder": "tenant-job-runtime:42a1b8de:trigger:v3",
-                    "jsonLabel": "Credentials JSON (reference only)",
+                    "jsonLabel": "JSON облікових даних (лише для довідки)",
                     "jsonPlaceholder": "{\n    \"token\": \"...\"\n}",
-                    "jsonHelper": "Per-provider schema-driven forms land in a follow-up sub-story. For now, paste the JSON shape from providers.md as a free-form reference."
+                    "jsonHelper": "Форми за схемою для кожного провайдера з’являться в одній із наступних підзадач. Поки що вставте структуру JSON із providers.md у довільній формі для довідки."
                 },
                 "trigger": {
                     "banner": {
-                        "inherit": "Using the platform's shared Trigger.dev project. No tenant credentials are required — jobs dispatch through the operator-default project.",
-                        "byo": "Bring your own Trigger.dev account + project. Paste the PAT, project secret key, and project ref from your Trigger.dev dashboard.",
-                        "override": "Override the platform default with your own Trigger.dev project. Same credential shape as BYO — choose this when you're explicitly opting out of the platform default rather than supplementing it."
+                        "inherit": "Використовується спільний проект Trigger.dev платформи. Облікові дані орендаря не потрібні: завдання надсилаються через типовий проект оператора.",
+                        "byo": "Використайте власний обліковий запис і проект Trigger.dev. Вставте PAT, секретний ключ проекту та ref проекту з панелі Trigger.dev.",
+                        "override": "Замініть типовий варіант платформи власним проектом Trigger.dev. Облікові дані такі самі, як у BYO. Виберіть цей режим, якщо ви свідомо відмовляєтеся від типового варіанта платформи, а не доповнюєте його."
                     },
                     "fields": {
-                        "accessTokenLabel": "Personal Access Token (PAT)",
-                        "accessTokenHelper": "Trigger.dev management PAT (tr_pat_…) from your Trigger.dev account. Required for BYO / Override; unused in Inherit mode.",
-                        "secretKeyLabel": "Project Secret Key",
-                        "secretKeyHelper": "Project-scoped server secret (tr_dev_… or tr_prod_…) used by the SDK to authenticate tasks.trigger calls. Required for BYO / Override.",
-                        "projectRefLabel": "Project Ref",
-                        "projectRefHelper": "Trigger.dev project reference (e.g. proj_abc123). Required for BYO / Override.",
-                        "apiUrlLabel": "API URL (self-hosted only)",
-                        "apiUrlHelper": "Override the Trigger.dev API endpoint for a self-hosted instance. Leave blank to use https://api.trigger.dev."
+                        "accessTokenLabel": "Персональний токен доступу (PAT)",
+                        "accessTokenHelper": "Керувальний PAT Trigger.dev (tr_pat_…) з вашого облікового запису Trigger.dev. Обов’язковий для BYO / Перевизначення; у режимі успадкування не використовується.",
+                        "secretKeyLabel": "Секретний ключ проекту",
+                        "secretKeyHelper": "Серверний секрет проекту (tr_dev_… або tr_prod_…), за допомогою якого SDK автентифікує виклики tasks.trigger. Обов’язковий для BYO / Перевизначення.",
+                        "projectRefLabel": "Ref проекту",
+                        "projectRefHelper": "Ідентифікатор проекту Trigger.dev (наприклад, proj_abc123). Обов’язковий для BYO / Перевизначення.",
+                        "apiUrlLabel": "URL API (лише для власного розміщення)",
+                        "apiUrlHelper": "Перевизначте кінцеву точку API Trigger.dev для власного розміщення. Залиште порожнім, щоб використовувати https://api.trigger.dev."
                     }
                 },
                 "actions": {
-                    "save": "Save",
-                    "rotate": "Rotate credential",
-                    "forceInvalidate": "Force invalidate",
-                    "revert": "Revert to inherit"
+                    "save": "Зберегти",
+                    "rotate": "Змінити облікові дані",
+                    "forceInvalidate": "Примусово анулювати",
+                    "revert": "Повернути успадкування"
                 },
                 "forceInvalidate": {
-                    "title": "Force-invalidate credential",
-                    "description": "Bumps the credential version and emits an audit row. Rate-limited to once per minute. In-flight runs keep their captured version and drain gracefully; new enqueues see the bumped version.",
-                    "cancel": "Cancel",
-                    "confirm": "Force invalidate"
+                    "title": "Примусове анулювання облікових даних",
+                    "description": "Підвищує версію облікових даних і створює запис аудиту. Не частіше ніж раз на хвилину. Поточні запуски зберігають свою версію й коректно завершуються; нові завдання в черзі отримують підвищену версію.",
+                    "cancel": "Скасувати",
+                    "confirm": "Примусово анулювати"
                 },
                 "revert": {
-                    "title": "Revert to inherit",
-                    "description": "Clears the credential pointer, bumps the credential version, and routes future jobs through the platform default. Idempotent — a tenant already in inherit mode is unchanged.",
-                    "cancel": "Cancel",
-                    "confirm": "Revert to inherit"
+                    "title": "Повернення до успадкування",
+                    "description": "Очищає вказівник облікових даних, підвищує версію облікових даних і спрямовує майбутні завдання через типовий варіант платформи. Операція ідемпотентна: орендар, який уже в режимі успадкування, не змінюється.",
+                    "cancel": "Скасувати",
+                    "confirm": "Повернути успадкування"
                 },
                 "messages": {
-                    "saveSuccess": "Job-runtime configuration saved",
-                    "saveError": "Failed to save job-runtime configuration",
-                    "rotateSuccess": "Credential rotated (now v{version})",
-                    "rotateError": "Failed to rotate credential",
-                    "invalidateSuccess": "Credential invalidated (now v{version})",
-                    "invalidateError": "Failed to force-invalidate credential",
-                    "revertSuccess": "Reverted to inherit",
-                    "revertError": "Failed to revert to inherit",
-                    "invalidJson": "Credentials JSON is not valid JSON",
-                    "secretRefRequired": "Secret pointer is required when mode is not inherit",
-                    "requiredFieldsMissing": "Required credential fields are empty: {fields}",
-                    "providerNoLongerAllowed": "Provider {provider} is no longer enabled by the operator. Revert to inherit or pick an allowed provider before saving.",
-                    "noProvidersAvailable": "The operator has not enabled any job-runtime providers for tenant overlays. Switch to inherit mode or contact your operator."
+                    "saveSuccess": "Конфігурацію середовища виконання завдань збережено",
+                    "saveError": "Не вдалося зберегти конфігурацію середовища виконання завдань",
+                    "rotateSuccess": "Облікові дані змінено (тепер v{version})",
+                    "rotateError": "Не вдалося змінити облікові дані",
+                    "invalidateSuccess": "Облікові дані анульовано (тепер v{version})",
+                    "invalidateError": "Не вдалося примусово анулювати облікові дані",
+                    "revertSuccess": "Успадкування відновлено",
+                    "revertError": "Не вдалося повернути успадкування",
+                    "invalidJson": "JSON облікових даних містить помилки",
+                    "secretRefRequired": "Вказівник секрету обов’язковий, якщо режим відрізняється від успадкування",
+                    "requiredFieldsMissing": "Обов’язкові поля облікових даних порожні: {fields}",
+                    "providerNoLongerAllowed": "Провайдер {provider} більше не ввімкнений оператором. Перед збереженням поверніть успадкування або виберіть дозволеного провайдера.",
+                    "noProvidersAvailable": "Оператор не ввімкнув жодного провайдера середовища виконання завдань для власних налаштувань орендарів. Перейдіть у режим успадкування або зверніться до свого оператора."
                 }
             },
             "digest": {
-                "title": "Digest",
-                "subtitle": "Scheduled activity briefings: agent runs, task movement, pull requests, connected-source events and goal progress, delivered on the cadence you choose. Your personal digest and your organization’s digest are separate settings — turning one on never changes the other.",
+                "title": "Дайджест",
+                "subtitle": "Регулярні зведення активності: запуски агентів, рух завдань, пул-реквести, події з підключених джерел і прогрес цілей, з вибраною вами періодичністю. Особистий дайджест і дайджест організації налаштовуються окремо: увімкнення одного з них ніколи не змінює іншого.",
                 "scopes": {
-                    "personal": "Personal",
-                    "organization": "Organization"
+                    "personal": "Особисте",
+                    "organization": "Організація"
                 },
                 "cadences": {
-                    "daily": "Daily",
-                    "weekly": "Weekly"
+                    "daily": "Щоденно",
+                    "weekly": "Щотижня"
                 },
                 "fields": {
-                    "scopeLabel": "Scope",
-                    "scopeHelper": "Personal covers only your own activity. Organization covers everything happening across your organization. Both can be on at the same time.",
-                    "orgContext": "Editing the digest for {name}.",
-                    "enabledLabel": "Send me a personal digest",
-                    "enabledHelper": "Delivered in-app and to any notification channel you have connected. Quiet windows are skipped instead of sending an empty briefing.",
-                    "orgEnabledLabel": "Send an organization digest",
-                    "orgEnabledHelper": "One shared briefing covering the whole organization, delivered to the organization owner. Members keep receiving their own personal digests.",
-                    "cadenceLabel": "Cadence",
-                    "cadenceHelper": "Daily covers the last 24 hours; weekly covers the last 7 days.",
-                    "narrativeLabel": "Include an AI summary",
-                    "narrativeHelper": "Adds a short written summary on top of the counts. The counts are always computed exactly; if no AI provider is available the summary is skipped and the digest says so.",
-                    "lastRunAt": "Last sent {when}"
+                    "scopeLabel": "Обсяг дій",
+                    "scopeHelper": "Особистий дайджест охоплює лише вашу власну активність. Дайджест організації охоплює все, що відбувається у вашій організації. Обидва можна ввімкнути одночасно.",
+                    "orgContext": "Редагування дайджесту для {name}.",
+                    "enabledLabel": "Надсилати мені особистий дайджест",
+                    "enabledHelper": "Надходить у застосунку та в усі підключені вами канали сповіщень. Періоди без активності пропускаються, щоб не надсилати порожнє зведення.",
+                    "orgEnabledLabel": "Надсилати дайджест організації",
+                    "orgEnabledHelper": "Одне спільне зведення про всю організацію, яке отримує власник організації. Учасники й далі отримують свої особисті дайджести.",
+                    "cadenceLabel": "Періодичність",
+                    "cadenceHelper": "Щоденний дайджест охоплює останні 24 години, а щотижневий останні 7 днів.",
+                    "narrativeLabel": "Додавати підсумок від ШІ",
+                    "narrativeHelper": "Додає над цифрами короткий текстовий підсумок. Цифри завжди обчислюються точно; якщо постачальник ШІ недоступний, підсумок пропускається, і дайджест про це повідомляє.",
+                    "lastRunAt": "Востаннє надіслано: {when}"
                 },
                 "actions": {
-                    "save": "Save",
-                    "saving": "Saving..."
+                    "save": "Зберегти",
+                    "saving": "Збереження..."
                 },
                 "messages": {
-                    "saveSuccess": "Digest settings saved",
-                    "saveError": "Failed to save the digest settings",
-                    "noOrg": "No active organization for this session, so there is no organization digest to configure. Create or switch to an organization first.",
-                    "noAiProvider": "No AI provider is configured, so digests will arrive without the written summary. Every count is still computed and delivered."
+                    "saveSuccess": "Налаштування дайджесту збережено",
+                    "saveError": "Не вдалося зберегти налаштування дайджесту",
+                    "noOrg": "У цьому сеансі немає активної організації, тому немає дайджесту організації, який можна налаштувати. Спершу створіть організацію або перейдіть до неї.",
+                    "noAiProvider": "Постачальника ШІ не налаштовано, тому дайджести надходитимуть без текстового підсумку. Усі цифри й далі обчислюються та доставляються."
                 }
             },
             "environments": {
-                "title": "Environments",
-                "subtitle": "Named, reusable runtime environments — packages and networking — you can assign to your Agents.",
-                "empty": "No environments yet. Create one to define the packages and networking your Agents run with.",
+                "title": "Середовища",
+                "subtitle": "Іменовані середовища виконання для повторного використання (пакети й мережевий доступ), які можна призначати вашим агентам.",
+                "empty": "Середовищ ще немає. Створіть середовище, щоб задати пакети й мережевий доступ, з якими працюють ваші агенти.",
                 "editor": {
-                    "createTitle": "New environment",
-                    "editTitle": "Edit environment"
+                    "createTitle": "Нове середовище",
+                    "editTitle": "Редагування середовища"
                 },
                 "table": {
-                    "name": "Name",
-                    "networking": "Networking",
-                    "status": "Status",
-                    "updated": "Updated"
+                    "name": "Назва",
+                    "networking": "Мережевий доступ",
+                    "status": "Статус",
+                    "updated": "Оновлено"
                 },
                 "status": {
-                    "draft": "Draft",
-                    "published": "Published"
+                    "draft": "Чернетка",
+                    "published": "Опубліковано"
                 },
                 "networking": {
-                    "unrestricted": "Unrestricted",
-                    "limited": "Limited ({count} hosts)"
+                    "unrestricted": "Без обмежень",
+                    "limited": "Обмежений (хостів: {count})"
                 },
                 "networkingOption": {
-                    "unrestricted": "Unrestricted — the runtime may reach any host",
-                    "limited": "Limited — only the allowed hosts below are reachable"
+                    "unrestricted": "Без обмежень: середовище виконання може звертатися до будь-якого хоста",
+                    "limited": "Обмежений: доступні лише дозволені хости, указані нижче"
                 },
                 "fields": {
-                    "name": "Name",
-                    "description": "Description",
-                    "availableInAllProjects": "Available in all projects",
-                    "availableInAllProjectsHelper": "Offer this environment everywhere Agents are assigned environments.",
-                    "pipPackages": "Python packages (pip)",
-                    "pipPackagesHelper": "One pip requirement specifier per line, e.g. pandas>=2.0,<3.0 (a specifier may itself contain a comma).",
-                    "npmPackages": "Node packages (npm)",
-                    "npmPackagesHelper": "One npm package spec per line, e.g. @scope/pkg@^1.2.0.",
-                    "networking": "Networking",
-                    "allowedHosts": "Allowed hosts",
-                    "allowedHostsHelper": "One host per line (or comma-separated). A single leading *. wildcard is allowed, e.g. *.example.com.",
-                    "allowPackageManagers": "Allow package managers",
-                    "allowPackageManagersHelper": "Keep package-manager registries reachable even with limited networking."
+                    "name": "Назва",
+                    "description": "Опис",
+                    "availableInAllProjects": "Доступне в усіх проектах",
+                    "availableInAllProjectsHelper": "Пропонувати це середовище всюди, де агентам призначаються середовища.",
+                    "pipPackages": "Пакети Python (pip)",
+                    "pipPackagesHelper": "Один специфікатор вимог pip на рядок, наприклад pandas>=2.0,<3.0 (специфікатор може й сам містити кому).",
+                    "npmPackages": "Пакети Node (npm)",
+                    "npmPackagesHelper": "Одна специфікація пакета npm на рядок, наприклад @scope/pkg@^1.2.0.",
+                    "networking": "Мережевий доступ",
+                    "allowedHosts": "Дозволені хости",
+                    "allowedHostsHelper": "Один хост на рядок (або через кому). Дозволено один символ підстановки *. на початку, наприклад *.example.com.",
+                    "allowPackageManagers": "Дозволити менеджери пакетів",
+                    "allowPackageManagersHelper": "Реєстри менеджерів пакетів залишаються доступними навіть за обмеженого мережевого доступу."
                 },
                 "actions": {
-                    "new": "New environment",
-                    "edit": "Edit",
-                    "delete": "Delete",
-                    "save": "Save draft",
-                    "publish": "Publish",
-                    "savePublish": "Save & publish",
-                    "cancel": "Cancel"
+                    "new": "Нове середовище",
+                    "edit": "Редагувати",
+                    "delete": "Видалити",
+                    "save": "Зберегти чернетку",
+                    "publish": "Опублікувати",
+                    "savePublish": "Зберегти й опублікувати",
+                    "cancel": "Скасувати"
                 },
                 "messages": {
-                    "nameRequired": "Give the environment a name first.",
-                    "saveSuccess": "Environment saved",
-                    "publishSuccess": "Environment published",
-                    "deleteSuccess": "Environment deleted",
-                    "error": "Something went wrong. Please try again."
+                    "nameRequired": "Спершу дайте середовищу назву.",
+                    "saveSuccess": "Середовище збережено",
+                    "publishSuccess": "Середовище опубліковано",
+                    "deleteSuccess": "Середовище видалено",
+                    "error": "Щось пішло не так. Спробуйте ще раз."
                 },
                 "delete": {
-                    "title": "Delete environment",
-                    "description": "Delete \"{name}\"? Agents must be unassigned from it first — deletion is refused while any Agent still uses it.",
-                    "cancel": "Cancel",
-                    "confirm": "Delete"
+                    "title": "Видалити середовище",
+                    "description": "Видалити «{name}»? Спершу від’єднайте від нього всіх агентів: видалення відхиляється, доки його використовує хоча б один агент.",
+                    "cancel": "Скасувати",
+                    "confirm": "Видалити"
                 }
             },
             "connections": {
-                "title": "Connections",
-                "subtitle": "External MCP servers your agents can use as tools. Auth header values are encrypted and never shown again.",
-                "addConnection": "Add Connection",
-                "empty": "No connections yet. Add an MCP server URL to give your agents external tools.",
-                "authHeaders": "Auth headers",
-                "lastConnected": "Connected {date}",
-                "test": "Test",
-                "testOk": "OK — {count} tools ({tools})",
-                "testFailed": "Connection test failed.",
-                "delete": "Delete",
+                "title": "Підключення",
+                "subtitle": "Зовнішні MCP-сервери, які ваші агенти можуть використовувати як інструменти. Значення заголовків авторизації шифруються й більше ніколи не показуються.",
+                "addConnection": "Додати підключення",
+                "empty": "Підключень ще немає. Додайте URL MCP-сервера, щоб надати вашим агентам зовнішні інструменти.",
+                "authHeaders": "Заголовки авторизації",
+                "lastConnected": "Підключено {date}",
+                "test": "Перевірити",
+                "testOk": "Успішно. Інструментів: {count} ({tools})",
+                "testFailed": "Перевірка підключення не вдалася.",
+                "delete": "Видалити",
                 "form": {
-                    "name": "Name",
-                    "nameHelp": "Lowercase letters, digits, hyphens. Becomes the mcp__<name>__<tool> prefix.",
-                    "transport": "Transport",
+                    "provider": "Тип підключення",
+                    "accessToken": "Токен доступу",
+                    "customServer": "Власний MCP-сервер",
+                    "ever-pinler": "Ever Pinler",
+                    "external-seo": "Зовнішнє SEO-дослідження",
+                    "providerHelp": "Увімкніть відповідний плагін для вашого Work, потім укажіть кінцеву точку MCP сервера й облікові дані Bearer.",
+                    "name": "Назва",
+                    "nameHelp": "Малі літери, цифри, дефіси. Стане префіксом mcp__'<'name>__'<'tool>.",
+                    "transport": "Транспорт",
                     "streamableHttp": "Streamable HTTP",
-                    "sse": "SSE (legacy)",
-                    "url": "Server URL",
-                    "headerName": "Auth header name",
-                    "headerValue": "Auth header value",
-                    "headerValueHelp": "Stored encrypted. Never shown again.",
-                    "cancel": "Cancel",
-                    "save": "Save"
+                    "sse": "SSE (застарілий)",
+                    "url": "URL сервера",
+                    "headerName": "Назва заголовка авторизації",
+                    "headerValue": "Значення заголовка авторизації",
+                    "headerValueHelp": "Зберігається в зашифрованому вигляді. Більше ніколи не показується.",
+                    "cancel": "Скасувати",
+                    "save": "Зберегти",
+                    "urlHelp": "Використовуйте адресу https://, щоб заголовки авторизації шифрувалися. Посилання на облікові дані працюють лише з https://."
+                },
+                "banner": {
+                    "needsAttention": "{count, plural, one {# підключення потребує уваги.} few {# підключення потребують уваги.} many {# підключень потребують уваги.} other {# підключення потребують уваги.}}",
+                    "insecureTransport": "{count, plural, one {# підключення передає облікові дані без шифрування.} few {# підключення передають облікові дані без шифрування.} many {# підключень передають облікові дані без шифрування.} other {# підключення передають облікові дані без шифрування.}}"
+                },
+                "health": {
+                    "unknown": "Ще не перевірено",
+                    "healthy": "Працює",
+                    "degraded": "Є проблеми",
+                    "expired": "Термін дії минув",
+                    "unreachable": "Недоступне",
+                    "credentialMissingHint": "Це підключення посилається на облікові дані, які недоступні. Зробіть їх доступними або замініть заголовок авторизації, потім перевірте знову.",
+                    "insecureTransportHint": "Змініть URL сервера на https://, щоб їх шифрувати.",
+                    "credentialRejectedHint": "Сервер відхилив ці облікові дані. Замініть заголовок авторизації, потім перевірте знову.",
+                    "insecureTransport": "Без шифрування",
+                    "insecureTransportWarning": "Облікові дані передаються без шифрування через http://.",
+                    "httpsRequiredHint": "Ці облікові дані надсилаються лише на адресу https:// (завжди для посилань на облікові дані й для будь-яких облікових даних, якщо ваша організація вимагає https). Змініть URL сервера на https://."
                 }
             },
             "repositories": {
-                "title": "Repositories",
-                "subtitle": "A global registry of repositories your agents can be granted access to, independent of Works.",
-                "addRepo": "Add Repo",
-                "editRepo": "Edit {name}",
-                "emptyTitle": "No repositories yet",
-                "emptyDescription": "Add a repository manually or import one from a GitHub App installation to make it attachable to your agents.",
+                "title": "Репозиторії",
+                "subtitle": "Глобальний реєстр репозиторіїв, до яких можна надати доступ вашим агентам, незалежно від Works.",
+                "addRepo": "Додати репозиторій",
+                "editRepo": "Редагування {name}",
+                "emptyTitle": "Ще немає репозиторіїв",
+                "emptyDescription": "Додайте репозиторій вручну або імпортуйте його з інсталяції GitHub App, щоб його можна було підключати до ваших агентів.",
                 "columns": {
-                    "name": "Name",
+                    "name": "Назва",
                     "url": "URL",
-                    "credential": "Credential",
-                    "source": "Source",
-                    "updated": "Updated"
+                    "credential": "Облікові дані",
+                    "source": "Джерело",
+                    "updated": "Оновлено"
                 },
                 "source": {
-                    "manual": "Manual",
+                    "manual": "Вручну",
                     "work": "Work",
                     "github-app": "GitHub App"
                 },
                 "credential": {
-                    "inherit": "Inherited",
+                    "inherit": "Успадковано",
                     "github-app": "GitHub App",
-                    "secret-ref": "Secret reference"
+                    "secret-ref": "Посилання на секрет"
                 },
                 "tabs": {
-                    "general": "General",
-                    "environment": "Environment"
+                    "general": "Загальні",
+                    "environment": "Середовище"
                 },
                 "fields": {
-                    "url": "Repository URL",
-                    "name": "Name",
-                    "mountPath": "Mount Path",
-                    "mountPathHint": "Mounted at /workspace/{path}",
-                    "defaultBranch": "Default Branch",
-                    "credentialKey": "Credential Key",
-                    "credentialInstallation": "Select installation",
-                    "description": "Description",
-                    "availableInAllProjects": "Available in all projects",
-                    "availableInAllProjectsHint": "Offer this repository everywhere without an explicit attachment."
+                    "url": "URL репозиторію",
+                    "name": "Назва",
+                    "mountPath": "Шлях монтування",
+                    "mountPathHint": "Монтується в /workspace/{path}",
+                    "defaultBranch": "Типова гілка",
+                    "credentialKey": "Ключ облікових даних",
+                    "credentialInstallation": "Виберіть інсталяцію",
+                    "description": "Опис",
+                    "availableInAllProjects": "Доступний в усіх проєктах",
+                    "availableInAllProjectsHint": "Пропонувати цей репозиторій усюди без явного підключення."
                 },
-                "save": "Save",
-                "cancel": "Cancel",
-                "edit": "Edit",
-                "delete": "Delete",
-                "created": "Repository added",
-                "updated": "Repository updated",
-                "deleted": "Repository deleted",
-                "saveError": "Failed to save repository",
-                "deleteError": "Failed to delete repository",
-                "importTitle": "Import from GitHub App",
-                "importSubtitle": "Repositories available through your GitHub App installations can be imported with one click.",
-                "import": "Import",
-                "imported": "Repository imported",
-                "importError": "Failed to import repository",
+                "save": "Зберегти",
+                "cancel": "Скасувати",
+                "edit": "Редагувати",
+                "delete": "Видалити",
+                "created": "Репозиторій додано",
+                "updated": "Репозиторій оновлено",
+                "deleted": "Репозиторій видалено",
+                "saveError": "Не вдалося зберегти репозиторій",
+                "deleteError": "Не вдалося видалити репозиторій",
+                "importTitle": "Імпорт із GitHub App",
+                "importSubtitle": "Репозиторії, доступні через ваші інсталяції GitHub App, можна імпортувати одним клацанням.",
+                "import": "Імпортувати",
+                "imported": "Репозиторій імпортовано",
+                "importError": "Не вдалося імпортувати репозиторій",
                 "envFiles": {
-                    "masked": "{count} env file(s) stored. Contents are hidden until revealed.",
-                    "reveal": "Reveal",
-                    "revealError": "Failed to load env files",
-                    "add": "Add .env file",
-                    "remove": "Remove file",
-                    "saveAll": "Save All",
-                    "saved": "Env files saved",
-                    "saveError": "Failed to save env files",
-                    "savedWithRepo": "Env files are saved together with the repository."
+                    "masked": "Збережено env-файлів: {count}. Вміст приховано, доки ви його не відкриєте.",
+                    "reveal": "Показати",
+                    "revealError": "Не вдалося завантажити env-файли",
+                    "add": "Додати файл .env",
+                    "remove": "Видалити файл",
+                    "saveAll": "Зберегти все",
+                    "saved": "Env-файли збережено",
+                    "saveError": "Не вдалося зберегти env-файли",
+                    "savedWithRepo": "Env-файли зберігаються разом із репозиторієм."
                 },
                 "agentCard": {
-                    "title": "Repositories",
-                    "subtitle": "Grant this agent access to repositories from your registry.",
-                    "fleetHint": "Attached repositories are mounted next to the Task's repository on fleet runs and get their own pull request when they change.",
-                    "empty": "No repositories in your registry yet.",
-                    "manageLink": "Manage repositories",
-                    "toggleError": "Failed to update repository attachment"
+                    "title": "Репозиторії",
+                    "subtitle": "Надайте цьому агенту доступ до репозиторіїв із вашого реєстру.",
+                    "fleetHint": "Підключені репозиторії монтуються поруч із репозиторієм Завдання під час запусків у Fleet і отримують власний пул-реквест, коли в них з’являються зміни.",
+                    "empty": "У вашому реєстрі ще немає репозиторіїв.",
+                    "manageLink": "Керувати репозиторіями",
+                    "toggleError": "Не вдалося оновити підключення репозиторію"
                 }
             },
             "costs": {
-                "title": "Costs",
-                "subtitle": "Total AI spend for the selected window, and where it went — by day, agent, model and run.",
-                "loadError": "Some cost data could not be loaded. Refresh the page to try again.",
-                "loading": "Loading…",
-                "empty": "No spend in this window.",
-                "cacheHitNote": "Cache-hit rate is not shown: the metering path does not record cached-read tokens yet.",
+                "title": "Витрати",
+                "subtitle": "Загальні витрати на ШІ за вибраний період і на що вони пішли: за днями, агентами, моделями й запусками.",
+                "loadError": "Не вдалося завантажити частину даних про витрати. Оновіть сторінку, щоб спробувати знову.",
+                "loading": "Завантаження…",
+                "empty": "За цей період витрат немає.",
+                "cacheHitNote": "Частка влучань у кеш не показується: облік поки не записує токени, прочитані з кешу.",
                 "window": {
-                    "label": "Reporting window",
-                    "days": "{days}d"
+                    "label": "Звітний період",
+                    "days": "{days} дн."
                 },
                 "tiles": {
-                    "total": "Total spend",
-                    "runs": "Agent runs",
-                    "avgPerRun": "Average per run"
+                    "total": "Загальні витрати",
+                    "runs": "Запуски агентів",
+                    "avgPerRun": "У середньому за запуск"
                 },
                 "panels": {
-                    "daily": "Spend per day, by agent",
-                    "byAgent": "By agent",
-                    "byModel": "By model",
-                    "topRuns": "Most expensive runs"
+                    "daily": "Витрати за днями й агентами",
+                    "byAgent": "За агентами",
+                    "byModel": "За моделями",
+                    "topRuns": "Найдорожчі запуски"
                 },
                 "series": {
-                    "other": "Other agents",
-                    "unattributed": "Unattributed",
-                    "unknownAgent": "Deleted agent",
-                    "noModel": "No model"
+                    "other": "Інші агенти",
+                    "unattributed": "Без прив’язки",
+                    "unknownAgent": "Видалений агент",
+                    "noModel": "Без моделі"
                 },
                 "byAgent": {
-                    "colAgent": "Agent",
-                    "colCost": "Cost",
-                    "colRuns": "Runs",
-                    "colAvg": "Avg / run"
+                    "colAgent": "Агент",
+                    "colCost": "Вартість",
+                    "colRuns": "Запуски",
+                    "colAvg": "Сер. / запуск"
                 },
                 "topRuns": {
-                    "colCost": "Cost",
-                    "colAgent": "Agent",
-                    "colTask": "Task",
-                    "colModel": "Model",
-                    "colStarted": "Started",
-                    "colStatus": "Status",
-                    "noTask": "{trigger} run",
-                    "runHint": "Run {runId}",
-                    "empty": "No runs with settled cost in this window.",
+                    "colCost": "Вартість",
+                    "colAgent": "Агент",
+                    "colTask": "Завдання",
+                    "colModel": "Модель",
+                    "colStarted": "Початок",
+                    "colStatus": "Статус",
+                    "noTask": "Запуск: {trigger}",
+                    "runHint": "Запуск {runId}",
+                    "openReceipt": "Відкрити квитанцію цього запуску",
+                    "empty": "За цей період немає запусків з остаточно розрахованою вартістю.",
                     "status": {
-                        "queued": "Queued",
-                        "running": "Running",
-                        "completed": "Completed",
-                        "failed": "Failed",
-                        "cancelled": "Cancelled"
+                        "queued": "У черзі",
+                        "running": "Виконується",
+                        "completed": "Завершено",
+                        "failed": "Помилка",
+                        "cancelled": "Скасовано"
                     }
                 },
                 "byModel": {
-                    "units": "{units} units",
-                    "total": "{total} across all models in this window"
+                    "units": "{units} од.",
+                    "total": "{total} за всіма моделями за цей період"
                 }
             },
             "agentPlugins": {
@@ -5985,6 +6505,81 @@
                     "linked": "Організацію пов’язано.",
                     "whatIsSent": "Під час зв’язування надсилаються код, ID цього облікового запису та коротка назва організації (її slug). Жодні інші назви, адреси електронної пошти чи вміст не надсилаються."
                 }
+            },
+            "webhooksPage": {
+                "title": "Вебхуки",
+                "intro": "Підписані зворотні виклики через HTTPS. Вебхуки доменних подій (v2) передають конверт події та підписуються заголовком X-Ever-Works-Signature (t=…,v1=…).",
+                "newWebhook": "Новий вебхук",
+                "secretTitle": "Секрет підпису: показується лише один раз",
+                "secretHint": "Збережіть його зараз: прочитати його знову не вийде. Щоб отримати новий, змініть секрет.",
+                "copy": "Копіювати",
+                "done": "Готово",
+                "loadFailed": "Не вдалося завантажити ваші вебхуки. Перезавантажте сторінку, щоб спробувати знову.",
+                "empty": "Вебхуків ще немає.",
+                "colEndpoint": "Кінцева точка",
+                "colEvents": "Події",
+                "colStatus": "Статус",
+                "colActions": "Дії",
+                "legacyEvents": "Work і розгортання (v1)",
+                "failedInARow": "Невдалих поспіль: {count}",
+                "lastDelivery": "Остання доставка: {when}",
+                "neverDelivered": "Доставок ще не було",
+                "status": {
+                    "active": "активний",
+                    "paused": "призупинений",
+                    "failed": "помилка",
+                    "disabled": "вимкнений"
+                },
+                "pause": "Призупинити",
+                "resume": "Відновити",
+                "test": "Перевірити",
+                "rotate": "Змінити секрет",
+                "deliveries": "Доставки",
+                "hideDeliveries": "Сховати доставки",
+                "delete": "Видалити",
+                "resumed": "Відновлено",
+                "pausedNotice": "Призупинено",
+                "updateFailed": "Не вдалося оновити",
+                "testDelivered": "Доставлено: {outcome}",
+                "testFailedOutcome": "Помилка: {outcome}",
+                "httpStatus": "(HTTP {status})",
+                "testFailed": "Перевірка не вдалася",
+                "rotatedV2": "Секрет змінено; попередній і далі підписує протягом пільгового періоду зміни",
+                "rotated": "Секрет змінено",
+                "rotateFailed": "Не вдалося змінити секрет",
+                "deleteFailed": "Не вдалося видалити",
+                "deliveriesLoadFailed": "Не вдалося завантажити доставки",
+                "loading": "Завантаження…",
+                "noDeliveries": "Доставок ще немає.",
+                "dEvent": "Подія",
+                "dStatus": "Статус",
+                "dAttempts": "Спроби",
+                "dResponse": "Відповідь",
+                "dCreated": "Створено",
+                "redeliver": "Доставити повторно",
+                "redelivering": "Надсилання…",
+                "resent": "Надіслано повторно",
+                "redeliverFailed": "Не вдалося доставити повторно: {error}",
+                "dialogTitle": "Новий вебхук",
+                "endpointUrl": "URL кінцевої точки",
+                "description": "Опис",
+                "organizations": "Організації",
+                "noOrganizations": "У вас ще немає організацій.",
+                "events": "Події",
+                "runtimeHint": "(стан PR / CI / запуску: багато подій)",
+                "skipOrigins": "Пропускати події з цих джерел (через кому, необов’язково)",
+                "errUrl": "Введіть URL вашої кінцевої точки, що починається з https://.",
+                "errOrg": "Виберіть принаймні одну організацію.",
+                "errEvents": "Виберіть принаймні одну групу подій.",
+                "createFailed": "Не вдалося створити вебхук",
+                "creating": "Створення…",
+                "create": "Створити",
+                "cancel": "Скасувати",
+                "confirmRotate": "Змінити секрет підпису для {url}?",
+                "confirmRotateV1": "Це підписка v1: попередній секрет одразу перестане працювати, тому негайно оновіть отримувача.",
+                "confirmDelete": "Видалити вебхук для {url}? Цю дію не можна скасувати.",
+                "confirmIntegrationOwned": "Цю підписку створила інтеграція (наприклад, Ever Gauzy): вона перестане отримувати ці події.",
+                "secretFor": "Для {url}"
             },
             "preferences": {
                 "themeTitle": "Тема",
@@ -6850,7 +7445,7 @@
                 "editDisplay": "Редагувати відображення",
                 "editDisplayDescription": "Перемкніть статус рекомендованого та встановіть порядок відображення.",
                 "editContent": "Edit content",
-                "editContentDescription": "Edit the long-form markdown body for this item. Written to <slug>.md in the data repository.",
+                "editContentDescription": "Відредагуйте докладний текст цього елемента у форматі markdown. Він записується в '<slug>'.md у репозиторії даних.",
                 "editContentSuccess": "Item content updated.",
                 "editContentFailed": "Failed to update item content.",
                 "editContentError": "An error occurred while updating item content.",
@@ -12120,6 +12715,20 @@
                 "nodeSchedule": "Комп’ютер",
                 "appUpstreamSync": "Синхронізація з вихідним репозиторієм"
             },
+            "cadence": {
+                "manual": "Вручну",
+                "onEvent": "За подією",
+                "minutes": "{count, plural, =1 {Щохвилини} one {Кожні # хвилину} few {Кожні # хвилини} many {Кожні # хвилин} other {Кожні # хвилини}}",
+                "hours": "{count, plural, =1 {Щогодини} one {Кожні # годину} few {Кожні # години} many {Кожні # годин} other {Кожні # години}}",
+                "days": "{count, plural, =1 {Щодня} one {Кожні # день} few {Кожні # дні} many {Кожні # днів} other {Кожні # дня}}",
+                "weeks": "{count, plural, =1 {Щотижня} one {Кожні # тиждень} few {Кожні # тижні} many {Кожні # тижнів} other {Кожні # тижня}}",
+                "months": "{count, plural, =1 {Щомісяця} one {Кожні # місяць} few {Кожні # місяці} many {Кожні # місяців} other {Кожні # місяця}}",
+                "weekdays": "З понеділка по п’ятницю",
+                "weekday": "{day, select, sun {Щонеділі} mon {Щопонеділка} tue {Щовівторка} wed {Щосереди} thu {Щочетверга} fri {Щоп’ятниці} other {Щосуботи}}",
+                "weeksOn": "{weeks}: {days}",
+                "monthDay": "Щомісяця {day}-го числа",
+                "whenAt": "{when} о {time}"
+            },
             "statuses": {
                 "active": "Активний",
                 "paused": "Призупинено",
@@ -12324,155 +12933,155 @@
             "confirmDelete": "Видалити цей тригер? Його URL вебхука одразу перестане працювати, і це не можна скасувати."
         },
         "taskTriggers": {
-            "title": "Task Triggers",
-            "subtitle": "Rules that fire on webhooks or platform events and create Tasks.",
-            "lead": "Triggers create Tasks automatically when a signed webhook arrives or an ingested platform event matches.",
-            "new": "New Trigger",
-            "empty": "No triggers yet. Create one to spawn Tasks from webhooks or platform events.",
-            "neverFired": "Never",
-            "confirmDelete": "Delete this trigger? Its webhook URL stops working immediately and this can't be undone.",
-            "createTitle": "New Trigger",
-            "createDescription": "Choose what fires the trigger and what Task it creates.",
-            "editTitle": "Edit Trigger",
-            "editDescription": "Update the trigger's rule and the Task it creates.",
+            "title": "Тригери завдань",
+            "subtitle": "Правила, що спрацьовують на вебхуки або події платформи й створюють завдання.",
+            "lead": "Тригери автоматично створюють завдання, коли надходить підписаний вебхук або коли отримана подія платформи відповідає умовам.",
+            "new": "Новий тригер",
+            "empty": "Тригерів ще немає. Створіть тригер, щоб вебхуки або події платформи створювали завдання.",
+            "neverFired": "Ніколи",
+            "confirmDelete": "Видалити цей тригер? Його URL вебхука одразу перестане працювати, і це не можна скасувати.",
+            "createTitle": "Новий тригер",
+            "createDescription": "Виберіть, що запускає тригер і яке завдання він створює.",
+            "editTitle": "Редагувати тригер",
+            "editDescription": "Змініть правило тригера та завдання, яке він створює.",
             "tabs": {
-                "tasks": "Tasks",
-                "triggers": "Triggers"
+                "tasks": "Завдання",
+                "triggers": "Тригери"
             },
             "columns": {
-                "name": "Name",
-                "mode": "Mode",
-                "target": "Target",
-                "status": "Enabled",
-                "lastFired": "Last Fired",
-                "fires": "Fires"
+                "name": "Назва",
+                "mode": "Режим",
+                "target": "Цільове завдання",
+                "status": "Увімкнено",
+                "lastFired": "Останнє спрацювання",
+                "fires": "Спрацювання"
             },
             "mode": {
-                "template": "Template",
-                "task": "Task"
+                "template": "Шаблон",
+                "task": "Завдання"
             },
             "target": {
-                "default": "Default task title"
+                "default": "Заголовок завдання за замовчуванням"
             },
             "source": {
-                "webhook": "Webhook (signed URL)",
-                "event": "Platform event"
+                "webhook": "Вебхук (підписаний URL)",
+                "event": "Подія платформи"
             },
             "form": {
-                "name": "Name",
-                "namePlaceholder": "Deploy notifications",
-                "description": "Description",
-                "descriptionPlaceholder": "What fires this trigger?",
-                "source": "Source",
-                "sourceImmutable": "The source can't be changed after creation.",
-                "webhookHint": "You'll get a signed webhook URL and secret after creating.",
-                "matcherTitle": "Event matcher (at least one field)",
-                "matcherSourcePlaceholder": "Source, e.g. slack-connector or github*",
-                "matcherKindPlaceholder": "Kind, e.g. github.push or github.*",
-                "matcherWorkIdPlaceholder": "Work ID (optional, exact match)",
-                "matcherHint": "source and kind allow a trailing * wildcard; all filled fields must match.",
-                "taskTitle": "Task title template",
-                "taskTitlePlaceholder": "Trigger: {name}",
-                "templateHint": "Placeholders: {{trigger.name}}, {{event.kind}}, {{event.title}}, {{event.payload.<key>}} …",
-                "taskDescription": "Task description template",
-                "taskDescriptionPlaceholder": "Optional. Same placeholders as the title; empty keeps the payload dump.",
-                "templateSlug": "Task template slug",
-                "templateSlugPlaceholder": "e.g. bug-triage (optional)",
-                "templateSlugHint": "Links a task template by slug once templates are available; resolved when the trigger fires.",
-                "agent": "Assign agent",
-                "agentNone": "No agent",
-                "agentUnknown": "This agent is not in your current list — it may have been removed.",
-                "enabled": "Enabled",
-                "enabledHint": "Disabled triggers ignore events and reject webhook calls.",
-                "mode": "Mode",
-                "modeImmutable": "The mode can't be changed after creation.",
-                "agentPrompt": "Agent instructions",
-                "agentPromptPlaceholder": "What should the agent do with each delivery?",
-                "agentPromptHint": "Instructions for the agent. The webhook body is appended in <webhook_body> tags.",
-                "variables": "Expected variables",
-                "variablesPlaceholder": "repo*\nbranch | Branch name",
-                "variablesHint": "One per line: key, or key* when required. A delivery missing a required key is refused. Add a label after |.",
-                "variablesInvalidKey": "A key may use only letters, digits, _ and - (up to 64 characters, no dots or spaces). Fix: {keys}",
-                "variablesDuplicateKey": "Each key may appear only once. Remove the repeated: {keys}",
-                "variablesLabelTooLong": "A label can be at most {max} characters. Shorten the label of: {keys}",
-                "variablesTooMany": "A trigger can declare at most {max} variables.",
-                "autoStart": "First task",
-                "replayWindow": "Replay window (seconds)",
-                "replayWindowHint": "Repeat deliveries inside this window are ignored.",
-                "replayWindowInvalid": "Enter a whole number of seconds from {min} to {max}.",
-                "showOnBoard": "Show on task board",
-                "showOnBoardHint": "The first task of each fire appears on the Kanban board."
+                "name": "Назва",
+                "namePlaceholder": "Сповіщення про розгортання",
+                "description": "Опис",
+                "descriptionPlaceholder": "Що запускає цей тригер?",
+                "source": "Джерело",
+                "sourceImmutable": "Після створення змінити джерело не можна.",
+                "webhookHint": "Після створення ви отримаєте підписаний URL вебхука та секрет.",
+                "matcherTitle": "Умови відбору подій (принаймні одне поле)",
+                "matcherSourcePlaceholder": "Джерело, напр. slack-connector або github*",
+                "matcherKindPlaceholder": "Тип, напр. github.push або github.*",
+                "matcherWorkIdPlaceholder": "ID Work (необов'язково, точний збіг)",
+                "matcherHint": "У полях «Джерело» й «Тип» у кінці можна поставити символ підстановки *; мають збігтися всі заповнені поля.",
+                "taskTitle": "Шаблон заголовка завдання",
+                "taskTitlePlaceholder": "Тригер: '{name}'",
+                "templateHint": "Підстановки: '{{trigger.name}}', '{{event.kind}}', '{{event.title}}', '{{event.payload.<key>}}' …",
+                "taskDescription": "Шаблон опису завдання",
+                "taskDescriptionPlaceholder": "Необов'язково. Ті самі підстановки, що й у заголовку; якщо залишити поле порожнім, завдання покаже весь вміст події.",
+                "templateSlug": "Slug шаблону завдання",
+                "templateSlugPlaceholder": "напр. bug-triage (необов'язково)",
+                "templateSlugHint": "Прив'язує шаблон завдання за slug, коли шаблони стануть доступними; шаблон визначається в момент спрацювання тригера.",
+                "agent": "Призначити агента",
+                "agentNone": "Без агента",
+                "agentUnknown": "Цього агента немає у вашому поточному списку: можливо, його видалено.",
+                "enabled": "Увімкнено",
+                "enabledHint": "Вимкнені тригери ігнорують події та відхиляють виклики вебхука.",
+                "mode": "Режим",
+                "modeImmutable": "Після створення змінити режим не можна.",
+                "agentPrompt": "Інструкції для агента",
+                "agentPromptPlaceholder": "Що агент має робити з кожним отриманим викликом?",
+                "agentPromptHint": "Інструкції для агента. Тіло вебхука додається в кінець у тегах '<webhook_body>'.",
+                "variables": "Очікувані змінні",
+                "variablesPlaceholder": "repo*\nbranch | Назва гілки",
+                "variablesHint": "По одній на рядок: ключ або ключ*, якщо він обов'язковий. Виклик без обов'язкового ключа відхиляється. Підпис додайте після |.",
+                "variablesInvalidKey": "У ключі можна використовувати лише літери, цифри, _ і - (до 64 символів, без крапок і пробілів). Виправте: {keys}",
+                "variablesDuplicateKey": "Кожен ключ може траплятися лише один раз. Видаліть повтори: {keys}",
+                "variablesLabelTooLong": "Підпис може містити не більше ніж {max} символів. Скоротіть підпис для: {keys}",
+                "variablesTooMany": "Тригер може мати не більше ніж {max} змінних.",
+                "autoStart": "Перше завдання",
+                "replayWindow": "Вікно повторів (у секундах)",
+                "replayWindowHint": "Повторні виклики в межах цього вікна ігноруються.",
+                "replayWindowInvalid": "Введіть ціле число секунд від {min} до {max}.",
+                "showOnBoard": "Показувати на дошці завдань",
+                "showOnBoardHint": "Перше завдання кожного спрацювання з'являється на канбан-дошці."
             },
             "actions": {
-                "menu": "Trigger actions",
-                "testFire": "Test fire",
-                "edit": "Edit",
-                "rotate": "Rotate secret",
-                "delete": "Delete",
-                "cancel": "Cancel",
-                "create": "Create",
-                "save": "Save",
-                "fireNow": "Fire now"
+                "menu": "Дії з тригером",
+                "testFire": "Запустити тест",
+                "edit": "Редагувати",
+                "rotate": "Змінити секрет",
+                "delete": "Видалити",
+                "cancel": "Скасувати",
+                "create": "Створити",
+                "save": "Зберегти",
+                "fireNow": "Запустити зараз"
             },
             "reveal": {
-                "title": "Trigger secret",
-                "warning": "Copy the secret now — you won't be able to see it again.",
-                "url": "Webhook URL",
-                "secret": "Signing secret",
-                "copy": "Copy",
-                "copyFailed": "Could not copy to clipboard",
-                "done": "Done"
+                "title": "Секрет тригера",
+                "warning": "Скопіюйте секрет зараз: ви більше не зможете його побачити.",
+                "url": "URL вебхука",
+                "secret": "Секрет підпису",
+                "copy": "Копіювати",
+                "copyFailed": "Не вдалося скопіювати до буфера обміну",
+                "done": "Готово"
             },
             "toast": {
-                "created": "Trigger created",
-                "createFailed": "Could not create the trigger",
-                "updated": "Trigger updated",
-                "updateFailed": "Could not update the trigger",
-                "toggleFailed": "Could not update the trigger",
-                "deleted": "Trigger deleted",
-                "deleteFailed": "Could not delete the trigger",
-                "rotated": "Secret rotated",
-                "rotateFailed": "Could not rotate the secret",
-                "testFired": "Test task created: {title}",
-                "testFireFailed": "Could not test-fire the trigger",
-                "fired": "Trigger fired: {title}",
-                "fireFailed": "Could not fire the trigger"
+                "created": "Тригер створено",
+                "createFailed": "Не вдалося створити тригер",
+                "updated": "Тригер оновлено",
+                "updateFailed": "Не вдалося оновити тригер",
+                "toggleFailed": "Не вдалося оновити тригер",
+                "deleted": "Тригер видалено",
+                "deleteFailed": "Не вдалося видалити тригер",
+                "rotated": "Секрет змінено",
+                "rotateFailed": "Не вдалося змінити секрет",
+                "testFired": "Створено тестове завдання: {title}",
+                "testFireFailed": "Не вдалося виконати тестовий запуск тригера",
+                "fired": "Тригер спрацював: {title}",
+                "fireFailed": "Не вдалося запустити тригер"
             },
             "autoStart": {
-                "always": "Start automatically",
-                "manual": "Leave in backlog"
+                "always": "Запускати автоматично",
+                "manual": "Залишати в чернетках"
             },
             "detail": {
-                "title": "Trigger",
-                "fireNow": "Fire now",
-                "pause": "Pause",
-                "resume": "Resume",
-                "fireSummary": "{count} fires · {mode} mode",
-                "webhookTitle": "Webhook",
-                "webhookUrl": "Webhook URL",
-                "copy": "Copy",
-                "copyFailed": "Could not copy to clipboard",
-                "curlTitle": "Signed curl example",
-                "copyCurl": "Copy example",
-                "curlHint": "The signed timestamp must be within {window} seconds.",
-                "rotate": "Rotate secret",
-                "rotateHint": "The current secret stops working after a 24-hour grace period.",
-                "rotateConfirm": "Rotate the signing secret? The old one keeps working for 24 hours, then stops.",
-                "secretWarning": "Copy the new secret now — you won't be able to see it again.",
-                "recentFires": "Recent fires",
-                "noFires": "This trigger hasn't fired yet.",
+                "title": "Тригер",
+                "fireNow": "Запустити зараз",
+                "pause": "Призупинити",
+                "resume": "Відновити",
+                "fireSummary": "Спрацювання: {count} · Режим: {mode}",
+                "webhookTitle": "Вебхук",
+                "webhookUrl": "URL вебхука",
+                "copy": "Копіювати",
+                "copyFailed": "Не вдалося скопіювати до буфера обміну",
+                "curlTitle": "Приклад підписаного запиту curl",
+                "copyCurl": "Копіювати приклад",
+                "curlHint": "Підписана позначка часу може відрізнятися від поточного часу не більше ніж на {window} с.",
+                "rotate": "Змінити секрет",
+                "rotateHint": "Поточний секрет перестане працювати після перехідного періоду у 24 години.",
+                "rotateConfirm": "Змінити секрет підпису? Старий працюватиме ще 24 години, а потім перестане.",
+                "secretWarning": "Скопіюйте новий секрет зараз: ви більше не зможете його побачити.",
+                "recentFires": "Нещодавні спрацювання",
+                "noFires": "Цей тригер ще не спрацьовував.",
                 "viewTask": "Відкрити завдання",
                 "fireStatus": {
-                    "running": "Running",
-                    "done": "Done",
-                    "failed": "Failed",
-                    "refused": "Refused"
+                    "running": "Виконується",
+                    "done": "Готово",
+                    "failed": "Помилка",
+                    "refused": "Відхилено"
                 },
                 "fireOrigin": {
-                    "webhook": "Webhook",
-                    "event": "Platform event",
-                    "manual": "Manual",
-                    "test": "Test"
+                    "webhook": "Вебхук",
+                    "event": "Подія платформи",
+                    "manual": "Вручну",
+                    "test": "Тест"
                 }
             }
         },
@@ -12493,93 +13102,93 @@
             "default": "Work"
         },
         "meetingsPage": {
-            "title": "Meetings",
-            "subtitle": "Every meeting the platform captured, newest first. Attach a transcript and it is summarized, remembered, and posted to your activity feed.",
-            "newMeeting": "New meeting",
-            "connectHint": "Zoom recordings and Google Meet transcripts sync automatically once their connector is enabled.",
-            "connectHintLink": "Manage connectors",
+            "title": "Зустрічі",
+            "subtitle": "Усі зустрічі, зафіксовані платформою, від найновіших. Прикріпіть транскрипцію, і платформа стисло перекаже її, запам’ятає та опублікує у вашій стрічці активності.",
+            "newMeeting": "Нова зустріч",
+            "connectHint": "Записи Zoom і транскрипції Google Meet синхронізуються автоматично, щойно ввімкнено відповідний конектор.",
+            "connectHintLink": "Керувати конекторами",
             "sources": {
-                "manual": "Manual",
-                "import": "Import",
+                "manual": "Вручну",
+                "import": "Імпорт",
                 "zoom": "Zoom",
                 "google-meet": "Google Meet"
             },
             "badges": {
-                "transcript": "Transcript",
-                "noTranscript": "No transcript"
+                "transcript": "Транскрипція",
+                "noTranscript": "Немає транскрипції"
             },
             "filterBar": {
-                "source": "Source",
-                "anySource": "Any source",
-                "work": "Work",
-                "anyWork": "Any Work",
-                "apply": "Apply",
-                "reset": "Reset"
+                "source": "Джерело",
+                "anySource": "Будь-яке джерело",
+                "work": "Робота",
+                "anyWork": "Будь-яка Робота",
+                "apply": "Застосувати",
+                "reset": "Скинути"
             },
             "loadError": {
-                "title": "Could not load meetings."
+                "title": "Не вдалося завантажити зустрічі."
             },
             "empty": {
-                "title": "No meetings yet.",
-                "subtitle": "Capture a meeting by hand and paste its transcript, or enable a meetings connector so recordings sync on their own."
+                "title": "Зустрічей поки немає.",
+                "subtitle": "Зафіксуйте зустріч вручну та вставте її транскрипцію або ввімкніть конектор зустрічей, щоб записи синхронізувалися самі."
             },
             "pagination": {
-                "showing": "Showing {from}-{to}",
-                "noResults": "No results on this page",
-                "previous": "Previous",
-                "next": "Next"
+                "showing": "Показано {from}–{to}",
+                "noResults": "На цій сторінці немає результатів",
+                "previous": "Попередня",
+                "next": "Наступна"
             },
             "card": {
-                "participants": "{count, plural, =0 {No participants} one {# participant} other {# participants}}",
-                "durationPrefix": "Duration:",
-                "durationUnknown": "Still open"
+                "participants": "{count, plural, =0 {Немає учасників} one {# учасник} few {# учасники} many {# учасників} other {# учасника}}",
+                "durationPrefix": "Тривалість:",
+                "durationUnknown": "Ще триває"
             }
         },
         "meetingNew": {
-            "title": "New meeting",
-            "subtitle": "Capture a meeting the platform did not sync for you. Paste the transcript now and it is summarized, saved to Memory and posted to your activity feed in one step.",
-            "backToMeetings": "Back to Meetings",
-            "created": "Meeting captured",
+            "title": "Нова зустріч",
+            "subtitle": "Зафіксуйте зустріч, яку платформа не синхронізувала за вас. Вставте транскрипцію зараз, і платформа за один крок стисло перекаже її, збереже в Memory та опублікує у вашій стрічці активності.",
+            "backToMeetings": "Назад до зустрічей",
+            "created": "Зустріч зафіксовано",
             "sections": {
-                "provenance": "Where it came from",
-                "transcript": "Transcript",
-                "participants": "Participants"
+                "provenance": "Звідки ця зустріч",
+                "participants": "Учасники",
+                "transcript": "Транскрипція"
             },
             "sources": {
-                "manual": "Manual",
-                "import": "Import",
+                "manual": "Вручну",
+                "import": "Імпорт",
                 "zoom": "Zoom",
                 "google-meet": "Google Meet"
             },
             "fields": {
-                "title": "Title",
-                "titlePlaceholder": "e.g. Weekly roadmap review",
-                "startedAt": "Started at",
-                "startedAtHint": "Leave empty to use the current time.",
-                "endedAt": "Ended at (optional)",
-                "source": "Source",
-                "work": "Work",
-                "workNone": "Org-wide (no Work)",
-                "workHint": "Route the meeting to one Work, or leave it org-wide.",
-                "sourceUrl": "Recording link (optional)",
-                "externalId": "Provider meeting ID (optional)",
-                "externalIdHint": "Used to de-duplicate against a later connector sync of the same meeting.",
-                "participants": "Participants",
-                "transcript": "Transcript (optional)",
-                "transcriptPlaceholder": "Ada: shipping the gate.\nGrace: reviewing the branch.",
-                "transcriptHint": "Adding a transcript runs the summary, Memory and activity pipeline. You can also attach it later from the meeting page."
+                "title": "Назва",
+                "titlePlaceholder": "напр. Щотижневий огляд дорожньої карти",
+                "startedAt": "Початок",
+                "startedAtHint": "Залиште порожнім, щоб використати поточний час.",
+                "endedAt": "Завершення (необов’язково)",
+                "source": "Джерело",
+                "work": "Робота",
+                "workNone": "Уся організація (без Роботи)",
+                "workHint": "Прив’яжіть зустріч до однієї Роботи або залиште її для всієї організації.",
+                "sourceUrl": "Посилання на запис (необов’язково)",
+                "externalId": "ID зустрічі у постачальника (необов’язково)",
+                "externalIdHint": "Допомагає уникнути дубліката, якщо конектор пізніше синхронізує ту саму зустріч.",
+                "participants": "Учасники",
+                "transcript": "Транскрипція (необов’язково)",
+                "transcriptPlaceholder": "Ada: випускаю шлюз.\nGrace: перевіряю гілку.",
+                "transcriptHint": "Після додавання транскрипції створюється стислий виклад, а зустріч потрапляє до Memory та стрічки активності. Транскрипцію можна прикріпити й пізніше, на сторінці зустрічі."
             },
             "errors": {
-                "titleRequired": "Title is required.",
-                "startedAtInvalid": "Start time is not a valid date.",
-                "endedAtInvalid": "End time is not a valid date.",
-                "endedBeforeStarted": "End time cannot be before the start time.",
+                "titleRequired": "Назва обов’язкова.",
+                "startedAtInvalid": "Час початку не є дійсною датою.",
+                "endedAtInvalid": "Час завершення не є дійсною датою.",
+                "endedBeforeStarted": "Час завершення не може бути раніше за час початку.",
                 "participantEmailInvalid": "Введіть коректну адресу ел. пошти або залиште поле порожнім.",
-                "createFailed": "Couldn't capture the meeting. Please try again."
+                "createFailed": "Не вдалося зафіксувати зустріч. Спробуйте ще раз."
             },
             "actions": {
-                "create": "Capture meeting",
-                "cancel": "Cancel"
+                "create": "Зафіксувати зустріч",
+                "cancel": "Скасувати"
             }
         },
         "meetingDetail": {
@@ -12742,10 +13351,10 @@
             "startFailed": "Could not start a terminal session for this run."
         },
         "jobRuntimeBanner": {
-            "title": "Background job runtime is not configured.",
-            "message": "Agent runs cannot execute on this install until a job runtime (e.g. Trigger.dev credentials) is set up.",
-            "docsLink": "Setup guide",
-            "dismiss": "Dismiss"
+            "title": "Середовище виконання фонових завдань не налаштовано.",
+            "message": "Агенти не зможуть запускатися в цьому встановленні, доки не буде налаштовано середовище виконання завдань (наприклад, облікові дані Trigger.dev).",
+            "docsLink": "Інструкція з налаштування",
+            "dismiss": "Закрити"
         },
         "runner": {
             "label": "Runner",
@@ -13018,12 +13627,110 @@
                 }
             }
         },
+        "home": {
+            "composer": {
+                "label": "Доручіть щось своїм агентам",
+                "send": "Надіслати"
+            },
+            "needsYou": {
+                "title": "Чекає на вас",
+                "overdue": "В очікуванні понад 3 дні: {count}",
+                "openAll": "Відкрити всі ({count})",
+                "moreWaiting": "Ще в очікуванні: {count}",
+                "kinds": {
+                    "approval": "Схвалення",
+                    "question": "Питання",
+                    "escalation": "Ескалація"
+                },
+                "waitingMinutes": "чекає {count} хв",
+                "waitingHours": "чекає {count} год",
+                "waitingDays": "чекає {count} дн.",
+                "blocking": "блокує роботу",
+                "open": "Відкрити",
+                "emptyTitle": "Зараз ніщо не чекає на вас.",
+                "emptyBody": "Агенти звернуться до вас з усім, чого не можуть вирішити самі."
+            },
+            "glance": {
+                "needsYou": "потрібна ваша участь",
+                "workingNow": "зараз у роботі",
+                "doneToday": "завершено сьогодні",
+                "failedToday": "з помилкою сьогодні"
+            },
+            "thisWeek": {
+                "title": "Цього тижня",
+                "window": "останні 7 днів · {scope}",
+                "personalScope": "Особисте",
+                "organizationScope": "ця організація",
+                "runs": "{count, plural, one {# запуск} few {# запуски} many {# запусків} other {# запуску}} · у середньому {avg} за запуск",
+                "noAverage": "—",
+                "capBar": "{percent}% ліміту на весь обліковий запис у цьому розрахунковому періоді",
+                "capScopeNote": "Ліміт спільний для всіх ваших організацій.",
+                "manageDescription": "Відкриває витрати всього облікового запису",
+                "blocked": "Нові запуски заблоковано.",
+                "overage": "Перевищення ліміту дозволено.",
+                "noCap": "Ліміт витрат не задано.",
+                "setCap": "Задати ліміт",
+                "manage": "Керувати витратами"
+            },
+            "workingNow": {
+                "title": "Зараз у роботі ({count})",
+                "heading": "Зараз у роботі",
+                "fallback": "Працює…",
+                "elapsedMinutes": "{minutes} хв",
+                "elapsedHours": "{hours} год {minutes} хв",
+                "longRun": "тривалий запуск",
+                "stillGoing": "досі виконується",
+                "seeAll": "Показати всі запуски",
+                "seeAllCount": "Показати всі запуски ({count})",
+                "empty": "Зараз ніхто не працює.",
+                "emptyAction": "Доручити роботу",
+                "unknownAgent": "Агент"
+            },
+            "recentActivity": {
+                "title": "Недавня активність",
+                "openFeed": "Відкрити стрічку",
+                "empty": "Поки нічого не сталося."
+            },
+            "block": {
+                "errorTitle": "Не вдалося завантажити {block}.",
+                "retry": "Повторити",
+                "loading": "Завантаження",
+                "names": {
+                    "needsYou": "те, що чекає на вас",
+                    "glance": "зведення за сьогодні",
+                    "today": "розклад на сьогодні",
+                    "thisWeek": "витрати за цей тиждень",
+                    "workingNow": "список тих, хто зараз працює",
+                    "recentActivity": "недавню активність"
+                }
+            },
+            "summaryError": {
+                "title": "Не вдалося завантажити ваш ранковий звіт.",
+                "body": "Усе й далі працює, просто цей екран зараз цього не бачить.",
+                "action": "Спробувати ще раз"
+            },
+            "firstRun": {
+                "title": "Поки нічого немає.",
+                "body": "Коли ваші агенти почнуть працювати, тут з’явиться ранковий звіт: що чекає на вас, що виконувалося і скільки це коштувало.",
+                "action": "Налаштувати першого агента"
+            },
+            "workspace": {
+                "title": "Ваш робочий простір",
+                "today": "Сьогодні",
+                "all": "Усе"
+            },
+            "more": {
+                "title": "Більше",
+                "show": "Показати більше",
+                "hide": "Показати менше"
+            }
+        },
         "agentsChartPage": {
-            "title": "Agents Chart",
-            "subtitle": "How your Agents are organized — teams and reporting lines, without human members.",
-            "backToAgents": "Back to Agents",
-            "empty": "No Agents yet. Create an Agent and it will appear here.",
-            "noOrg": "Create an Organization first — the Agents Chart is drawn per Organization."
+            "title": "Оргструктура агентів",
+            "subtitle": "Як організовані ваші агенти: команди та хто кому підпорядковується, без учасників-людей.",
+            "backToAgents": "Назад до агентів",
+            "empty": "Агентів ще немає. Створіть агента, і він з’явиться тут.",
+            "noOrg": "Спершу створіть організацію: оргструктура агентів будується окремо для кожної організації."
         },
         "appLauncher": {
             "controlLabel": "Запуск застосунків",
@@ -13077,16 +13784,111 @@
             "confirm": "Вийти"
         },
         "commandPalette": {
+            "trigger": "Пошук…",
+            "triggerHintMac": "⌘K",
+            "triggerHintOther": "Ctrl K",
+            "dialogLabel": "Пошук і дії",
+            "placeholder": "Введіть запит або команду…",
+            "clearQuery": "Очистити пошук",
+            "removeFilter": "Прибрати фільтр «{group}»",
+            "groups": {
+                "recent": "Нещодавні",
+                "suggested": "Рекомендовані",
+                "commands": "Дії",
+                "screens": "Екрани",
+                "missions": "Місії",
+                "tasks": "Завдання",
+                "agents": "Агенти",
+                "works": "Роботи",
+                "ideas": "Ідеї",
+                "skills": "Навички",
+                "teams": "Команди",
+                "knowledge": "Знання",
+                "runs": "Запуски",
+                "decisions": "Мої рішення",
+                "memory": "Memory",
+                "goals": "Цілі",
+                "meetings": "Зустрічі",
+                "computers": "Комп'ютери",
+                "connections": "Підключення"
+            },
+            "showAll": "Показати всі ({count})",
+            "filteredHeader": "{group} · показано {shown} з {total}",
+            "openFullList": "Відкрити екран «{group}», щоб побачити повний список",
+            "loading": "Триває пошук…",
+            "tooShort": "Продовжуйте вводити: потрібно щонайменше 2 символи.",
+            "announceResults": "{count, plural, one {# результат} few {# результати} many {# результатів} other {# результату}}",
             "commands": {
+                "newMission": "Нова місія",
+                "newIdea": "Нова ідея",
+                "newWork": "Нова робота",
+                "newTask": "Нове завдання",
+                "newAgent": "Новий агент",
+                "newTeam": "Нова команда",
+                "newSkill": "Нова навичка",
+                "newGoal": "Нова ціль",
+                "newMeeting": "Нова зустріч",
+                "openHelp": "Відкрити допомогу",
+                "keyboardShortcuts": "Гарячі клавіші",
+                "toggleTheme": "Перемкнути темний режим",
+                "collapseSidebar": "Згорнути бічну панель",
+                "expandSidebar": "Розгорнути бічну панель",
                 "openChat": "Відкрити Ever SI",
-                "closeChat": "Закрити Ever SI"
+                "closeChat": "Закрити Ever SI",
+                "copyPageLink": "Копіювати посилання на цю сторінку",
+                "switchWorkspace": "Перемкнути робочий простір → {name}",
+                "switchWork": "Перемкнути Work → {name}",
+                "signOut": "Вийти",
+                "openAppLauncher": "Запуск застосунків"
             },
             "commandAliases": {
+                "newMission": "створити місію, розпочати місію, додати місію",
+                "newIdea": "створити ідею, додати ідею, запропонувати ідею",
+                "newWork": "створити роботу, додати роботу, зібрати роботу, створити work",
+                "newTask": "створити завдання, додати завдання, призначити завдання",
+                "newAgent": "створити агента, додати агента, найняти агента",
+                "newTeam": "створити команду, додати команду",
+                "newSkill": "створити навичку, додати навичку",
+                "newGoal": "створити ціль, додати ціль, поставити ціль",
+                "newMeeting": "створити зустріч, додати зустріч, запланувати зустріч",
+                "searchWorks": "знайти роботи, список робіт, фільтр робіт, works",
+                "openHelp": "довідка, документація, підтримка, docs, help",
+                "keyboardShortcuts": "сполучення клавіш, шорткати, хоткеї, клавіатура",
+                "toggleTheme": "світлий режим, темна тема, світла тема, нічний режим, dark mode",
+                "collapseSidebar": "сховати бічну панель, прибрати меню, бічне меню, sidebar",
+                "expandSidebar": "показати бічну панель, відкрити бічну панель, бічне меню, sidebar",
                 "openChat": "ever si, si, чат, асистент, chat, assistant, ask ai",
-                "closeChat": "ever si, si, сховати чат, hide chat, chat, assistant"
+                "closeChat": "ever si, si, сховати чат, hide chat, chat, assistant",
+                "copyPageLink": "скопіювати url, поділитися посиланням, скопіювати адресу",
+                "switchWorkspace": "змінити робочий простір, перемкнути організацію, змінити організацію, workspace",
+                "switchWork": "змінити роботу, перейти до роботи, відкрити роботу, відкрити work",
+                "signOut": "вихід, розлогінитися, завершити сеанс, logout",
+                "openAppLauncher": "застосунки, програми, змінити застосунок, лаунчер, launcher"
             },
             "noResults": {
-                "askChat": "Запитати Ever SI про «{query}»"
+                "title": "Немає збігів за запитом «{query}»",
+                "hint": "Спробуйте коротше слово або один із цих варіантів:",
+                "askChat": "Запитати Ever SI про «{query}»",
+                "createTask": "Створити завдання з «{query}»",
+                "openHelp": "Відкрити допомогу"
+            },
+            "banner": {
+                "partial": "Деякі результати не вдалося завантажити. Показуємо те, що є.",
+                "timeout": "Пошук тривав надто довго. Натисніть Enter, щоб спробувати ще раз.",
+                "error": "Пошук зараз недоступний. Натисніть Enter, щоб спробувати ще раз.",
+                "offline": "Ви офлайн. Показано лише нещодавні елементи.",
+                "throttled": "Забагато пошукових запитів. Спробуйте ще раз за мить."
+            },
+            "linkCopied": "Посилання скопійовано",
+            "linkCopyFailed": "Не вдалося скопіювати посилання",
+            "switchWorkspaceFailed": "Не вдалося перемкнути робочий простір. Спробуйте ще раз.",
+            "footer": {
+                "navigate": "Навігація",
+                "open": "Відкрити",
+                "newTab": "Нова вкладка",
+                "filterGroup": "Фільтр за групою",
+                "removeFilter": "Прибрати фільтр",
+                "close": "Закрити"
             }
         }
     },
@@ -17267,41 +18069,41 @@
     },
     "everConnect": {
         "provision": {
-            "title": "Create your company in Ever Works",
-            "confirmPageTitle": "Confirm your company",
-            "checking": "One moment, checking your request…",
+            "title": "Створіть свою компанію в Ever Works",
+            "confirmPageTitle": "Підтвердьте свою компанію",
+            "checking": "Хвилинку, перевіряємо ваш запит…",
             "forHandle": "{name} · ever.co/{handle}",
-            "body": "Sign in with Ever ID to confirm. Nothing is created until you confirm.",
-            "continueEverId": "Continue with Ever ID",
-            "continue": "Continue",
-            "createHere": "Create a company in Ever Works",
-            "confirmTitle": "Create company {name}?",
-            "confirmSubtitle": "For ever.co/{handle}, in Ever Works.",
-            "existsTitle": "Your company is ready",
-            "name": "Company name",
-            "legalName": "Legal name",
-            "staffing": "Starter staff",
-            "staffingNone": "None",
-            "staffingHelp": "Agents arrive paused; you turn them on.",
-            "missionTitle": "First Mission",
-            "missionGoal": "Goal",
-            "create": "Create company",
-            "decline": "Not now",
-            "connectEverId": "Connect Ever ID in Settings",
+            "body": "Увійдіть через Ever ID, щоб підтвердити. Доки ви не підтвердите, нічого не створюється.",
+            "continueEverId": "Продовжити з Ever ID",
+            "continue": "Продовжити",
+            "createHere": "Створити компанію в Ever Works",
+            "confirmTitle": "Створити компанію {name}?",
+            "confirmSubtitle": "Для ever.co/{handle}, в Ever Works.",
+            "existsTitle": "Ваша компанія готова",
+            "name": "Назва компанії",
+            "legalName": "Юридична назва",
+            "staffing": "Стартова команда",
+            "staffingNone": "Немає",
+            "staffingHelp": "Агенти створюються призупиненими: вмикаєте їх ви.",
+            "missionTitle": "Перша місія",
+            "missionGoal": "Ціль",
+            "create": "Створити компанію",
+            "decline": "Не зараз",
+            "connectEverId": "Підключити Ever ID у налаштуваннях",
             "failure": {
-                "incomplete": "This link is not complete. Start again from Ever.",
-                "invalid": "This link is not valid any more. Start again from Ever.",
-                "expired": "This request has expired. Start again from Ever.",
-                "used": "This link was already used. Start again from Ever.",
-                "unavailable": "Creating a company from Ever is not available on this installation.",
-                "rateLimited": "Too many attempts. Wait a minute, then try again.",
-                "mismatch": "Sign in with the same Ever ID you used on app.ever.co.",
-                "tenantLinked": "Your account already has a company linked to Ever.",
-                "organizationLinked": "This Ever organization already has a company here.",
-                "inProgress": "This company is being created. Try again in a moment.",
-                "invalidValue": "One of these values cannot be used. Check them and try again.",
-                "unreachable": "Ever Platform cannot be reached right now. Try again in a minute.",
-                "failed": "The company could not be created. Try again."
+                "incomplete": "Це посилання неповне. Почніть спочатку з Ever.",
+                "invalid": "Це посилання більше не дійсне. Почніть спочатку з Ever.",
+                "expired": "Термін дії цього запиту минув. Почніть спочатку з Ever.",
+                "used": "Це посилання вже використано. Почніть спочатку з Ever.",
+                "unavailable": "Створення компанії з Ever недоступне в цій інсталяції.",
+                "rateLimited": "Забагато спроб. Зачекайте хвилину та спробуйте ще раз.",
+                "mismatch": "Увійдіть із тим самим Ever ID, який ви використовували на app.ever.co.",
+                "tenantLinked": "У вашому обліковому записі вже є компанія, пов'язана з Ever.",
+                "organizationLinked": "Ця організація Ever уже має тут компанію.",
+                "inProgress": "Ця компанія зараз створюється. Спробуйте ще раз трохи згодом.",
+                "invalidValue": "Одне з цих значень не можна використати. Перевірте їх і спробуйте ще раз.",
+                "unreachable": "Зараз не вдається зв'язатися з Ever Platform. Спробуйте ще раз за хвилину.",
+                "failed": "Не вдалося створити компанію. Спробуйте ще раз."
             }
         }
     },

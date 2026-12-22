@@ -23,6 +23,7 @@ export interface Binding {
     retrieval?: RetrievalMode;
     organizationId?: string | null;
     ownerId?: string;
+    ownershipEpoch?: number;
     payer?: WorkPayer;
     tenantId: string | null;
     knowledge?: KnowledgeGrant[];
@@ -109,6 +110,12 @@ function grantName(value: unknown, pattern: RegExp) {
     return typeof value === 'string' && pattern.test(value) ? value : undefined;
 }
 
+// `fetch` trims a header value, so a secret stored with a final line break still authorizes.
+function usableGrant(value: string | undefined) {
+    const grant = value?.trim();
+    if (grant && /^[!-~]{32,}$/.test(grant)) return grant;
+}
+
 function visitorEndpoint(value: unknown): value is string {
     return isDirectoryChatEndpoint(value) && value.endsWith('/api/work-si/ask');
 }
@@ -186,6 +193,7 @@ export class SiteRegistry {
             tenantId: work.tenantId ?? null,
             organizationId: work.organizationId ?? null,
             ownerId: work.userId,
+            ownershipEpoch: epoch,
             payer,
             knowledge,
             origin,
@@ -198,8 +206,9 @@ export class SiteRegistry {
         };
     }
 
-    workForEvidence(authorization: string): string | undefined {
+    private evidenceGrant(authorization: string) {
         if (
+            this.env.WORK_SI_ENABLED !== 'true' ||
             typeof authorization !== 'string' ||
             authorization.length > 512 ||
             !authorization.startsWith('Bearer ')
@@ -211,12 +220,60 @@ export class SiteRegistry {
             const value = this.env[key];
             return value && value.length >= 32 && digest(value) === digest(authorization.slice(7));
         });
-        if (matches.length === 1 && typeof matches[0].workId === 'string') return matches[0].workId;
+        if (matches.length === 1) return matches[0];
+    }
+
+    workForEvidence(authorization: string): string | undefined {
+        const id = this.evidenceGrant(authorization)?.workId;
+        if (typeof id === 'string') return id;
+    }
+
+    allowsEvidence(work: WorkScope, authorization: string) {
+        const entry = this.evidenceGrant(authorization);
+        return Boolean(entry && matchesOwner(entry, work));
     }
 
     token(profile: Profile) {
         const value = this.env[profile.tokenEnv];
         return value && value.length >= 32 ? value : undefined;
+    }
+
+    private uniqueGlobalGrant(workId: string, value: string) {
+        const matches = this.entries.filter((entry) => {
+            const name = grantName(entry.globalTokenEnv, /^WORK_SI_GLOBAL_[A-Z0-9_]+$/);
+            return name && this.env[name]?.trim() === value;
+        });
+        return matches.length === 1 && matches[0].workId === workId;
+    }
+
+    /** Ephemeral comparison only. Never include a grant or its fingerprint in a release or reply. */
+    dispatchGrant(binding: Binding, profile: Profile, delegated: boolean) {
+        const local = this.token(profile);
+        if (!local) return;
+        if (!delegated) return digest(local);
+        if (!binding.globalTokenEnv || !binding.evidenceTokenEnv) return;
+        return this.delegationGrant(
+            binding.workId,
+            local.trim(),
+            binding.globalTokenEnv,
+            binding.evidenceTokenEnv,
+        );
+    }
+
+    private delegationGrant(
+        workId: string,
+        local: string,
+        globalName: string,
+        evidenceName: string,
+    ) {
+        const global = usableGrant(this.env[globalName]);
+        const evidence = usableGrant(this.env[evidenceName]);
+        if (!global || !evidence) return;
+        const grants = [local, global, evidence];
+        if (new Set(grants).size !== grants.length) return;
+        if (!this.uniqueGlobalGrant(workId, global)) return;
+        if (this.workForEvidence('Bearer ' + evidence) !== workId) return;
+        return digest(grants);
     }
 }
 

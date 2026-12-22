@@ -74,13 +74,11 @@ function decodeStdout(frames: TerminalFrame[]): string {
 
 const NODE = process.execPath;
 /**
- * The child's environment. Empty, except on Windows: once the real PTY loads
- * there (0.15 does on Node 26), ConPTY refuses an empty environment block
- * (exit 87), where the pipe floor never cared. Real callers pass the node's
- * allowlisted env, which carries `SystemRoot`.
+ * The child's environment: empty, as the terminal task passes it when a run
+ * sets none. On Windows the plugin itself adds the system variables ConPTY
+ * needs (exit 87 without them), as Node's spawn does for the pipe floor.
  */
-const ENV: Record<string, string> =
-	process.platform === 'win32' ? { SystemRoot: process.env.SystemRoot ?? 'C:\\Windows' } : {};
+const ENV: Record<string, string> = {};
 
 describe('PtyLocalPlugin', () => {
 	it('streams stdout as sequenced frames and publishes the exit frame BEFORE resolving', async () => {

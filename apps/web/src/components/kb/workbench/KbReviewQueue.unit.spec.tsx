@@ -9,6 +9,7 @@ vi.mock('next-intl', () => ({
         // the values so specs can assert on them without duplicating copy.
         return `${key} ${Object.values(vars).join(' ')}`;
     },
+    useLocale: () => 'en',
 }));
 
 const routerRefreshMock = vi.fn();

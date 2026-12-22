@@ -26,7 +26,8 @@ export function recurrenceEndsAtFor(date: string, timeZone: string): string | un
     return new Date(guess).toISOString();
 }
 
-function validZone(timeZone: string): string | null {
+/** `null` for a zone the browser does not know: Intl throws on it. */
+export function validZone(timeZone: string): string | null {
     if (!timeZone) return null;
     try {
         new Intl.DateTimeFormat('en-US', { timeZone });
