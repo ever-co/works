@@ -93,7 +93,7 @@ export function FleetComputersTable({
 
     return (
         <div className="relative overflow-x-auto rounded-lg border border-border dark:border-border-dark">
-            <table className="w-full text-sm" data-testid="fleet-nodes-table">
+            <table className="w-full text-sm break-keep" data-testid="fleet-nodes-table">
                 <thead>
                     <tr className="border-b border-border dark:border-border-dark bg-surface-secondary/40 dark:bg-surface-secondary-dark/40 text-left">
                         {favorites && (
@@ -151,7 +151,7 @@ export function FleetComputersTable({
                                 {favorites?.renderName ? favorites.renderName(node) : node.name}
                             </td>
                             <td className="px-4 py-3">
-                                <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-xs font-medium bg-surface-secondary dark:bg-surface-secondary-dark text-text dark:text-text-dark">
+                                <span className="inline-flex items-center gap-1.5 whitespace-nowrap px-2 py-0.5 rounded-full text-xs font-medium bg-surface-secondary dark:bg-surface-secondary-dark text-text dark:text-text-dark">
                                     {node.kind === 'desktop-node' ? (
                                         <Laptop className="w-3 h-3" />
                                     ) : (
@@ -162,7 +162,7 @@ export function FleetComputersTable({
                             </td>
                             <td className="px-4 py-3">
                                 <span
-                                    className="inline-flex items-center gap-1.5 text-xs font-medium text-text dark:text-text-dark"
+                                    className="inline-flex items-center gap-1.5 whitespace-nowrap text-xs font-medium text-text dark:text-text-dark"
                                     data-testid={`fleet-node-status-${node.id}`}
                                 >
                                     <span
@@ -270,7 +270,7 @@ export function FleetComputersTable({
                                     );
                                 })()}
                             </td>
-                            <td className="px-4 py-3">
+                            <td className="px-4 py-3 min-w-[18rem]">
                                 <div className="flex flex-wrap gap-1">
                                     {node.capabilities.length === 0 ? (
                                         <span className="text-text-muted dark:text-text-muted-dark">

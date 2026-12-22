@@ -3,7 +3,7 @@ import { join, relative } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 /**
- * Two rules that keep a Fleet page as wide as the phone it is read on. jsdom
+ * Three rules that keep a Fleet page readable on the phone it is read on. jsdom
  * lays nothing out, so they are read from the sources:
  *
  *  - a grid that gets its columns from `md:` upwards still names one column
@@ -11,7 +11,9 @@ import { describe, expect, it } from 'vitest';
  *    cards leave the screen;
  *  - a box that scrolls a table sideways is `relative`. The hidden heading of
  *    the actions column is positioned, so it would sit outside a plain box and
- *    make the whole page scroll.
+ *    make the whole page scroll;
+ *  - a table is `break-keep`. Japanese, Chinese and Korean may break after any
+ *    character, so a narrow column would write its words from top to bottom.
  */
 
 const COMPONENTS = join(__dirname, '..', '..');
@@ -65,5 +67,17 @@ describe('Fleet pages on a narrow screen', () => {
 
         expect(boxes.length).toBeGreaterThan(4);
         expect(boxes.filter(({ classes }) => !classes.includes('relative'))).toEqual([]);
+    });
+
+    it('keeps the words of a table whole in languages without spaces', () => {
+        const tables = sources.flatMap(({ name, text }) =>
+            [...text.matchAll(/<table\s+className="([^"]*)"/g)].map((match) => ({
+                name,
+                classes: match[1].split(/\s+/),
+            })),
+        );
+
+        expect(tables.length).toBeGreaterThan(5);
+        expect(tables.filter(({ classes }) => !classes.includes('break-keep'))).toEqual([]);
     });
 });
