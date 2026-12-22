@@ -5158,6 +5158,43 @@
                     }
                 }
             },
+            "everGauzy": {
+                "title": "Ever Gauzy",
+                "subtitle": "חבר את סביבת העבודה הזו ל-Ever Gauzy כדי שמשימות, צוותים, יעדים ועוד יישארו מסונכרנים בשני הכיוונים.",
+                "howTitle": "איך להתחבר",
+                "steps": {
+                    "one": "צור מפתח אינטגרציה עם ההגדרה הקבועה מראש Ever Gauzy והצמד אותו לארגונים שיש לסנכרן.",
+                    "two": "העתק את המפתח. הוא מתחיל ב-ew_int_ ומוצג פעם אחת בלבד.",
+                    "three": "ב-Ever Gauzy, פתח את שילובים ← Ever Works ← התחבר והדבק את המפתח יחד עם כתובת ה-API הזו."
+                },
+                "apiUrlLabel": "כתובת ה-API של Ever Works",
+                "apiUrlMissing": "לא פורסמה בהתקנה הזו. בקש מהמפעיל שלה להגדיר את NEXT_PUBLIC_API_URL לכתובת הציבורית של ה-API.",
+                "createKey": "צור מפתח Ever Gauzy",
+                "keysTitle": "מפתחות Ever Gauzy פעילים",
+                "noKeys": "אין עדיין מפתח Ever Gauzy. Ever Gauzy אינו מחובר.",
+                "manageKeys": "נהל מפתחות",
+                "revoke": "בטל",
+                "revokeHint": "ביטול מפתח מנתק את Ever Gauzy מיד.",
+                "lastUsed": "שימוש אחרון {date}",
+                "neverUsed": "לא נעשה בו שימוש",
+                "revokeSuccess": "מפתח Ever Gauzy בוטל",
+                "revokeError": "ביטול המפתח נכשל",
+                "revokeHintWithWebhooks": "ביטול מפתח מנתק את Ever Gauzy מיד ומשבית את {count, plural, one {מינוי ה-webhook} two {שני מינויי ה-webhook} other {# מינויי ה-webhook}} שבבעלותו.",
+                "revokeSuccessWithWebhooks": "מפתח Ever Gauzy בוטל; {count, plural, one {מינוי ה-webhook שלו הושבת} two {שני מינויי ה-webhook שלו הושבתו} other {# מינויי ה-webhook שלו הושבתו}}",
+                "webhooksTitle": "{count, plural, one {מינוי webhook} two {# מינויי webhook} other {# מינויי webhook}}",
+                "manageWebhooks": "נהל webhooks",
+                "noWebhooks": "אין עדיין מינוי webhook. Ever Gauzy יוצר מינוי משלו לאחר שהוא מחובר.",
+                "webhooksUnavailable": "לא ניתן היה לטעון את מינויי ה-webhook.",
+                "webhookEvents": "{count, plural, one {מסנן אירועים אחד} two {# מסנני אירועים} other {# מסנני אירועים}}",
+                "webhookLastDelivery": "מסירה אחרונה {date}",
+                "webhookNoDelivery": "אין מסירה עדיין",
+                "webhookStatus": {
+                    "active": "פעיל",
+                    "paused": "מושהה",
+                    "failed": "נכשל",
+                    "disabled": "מושבת"
+                }
+            },
             "billing": {
                 "title": "חיוב",
                 "subtitle": "ניהול התוכנית, הקרדיטים, אמצעי התשלום והחשבוניות שלך.",

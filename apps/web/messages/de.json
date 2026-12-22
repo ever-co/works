@@ -5158,6 +5158,43 @@
                     }
                 }
             },
+            "everGauzy": {
+                "title": "Ever Gauzy",
+                "subtitle": "Verbinden Sie diesen Arbeitsbereich mit Ever Gauzy, damit Aufgaben, Teams, Ziele und mehr in beide Richtungen synchron bleiben.",
+                "howTitle": "So verbinden Sie",
+                "steps": {
+                    "one": "Erstellen Sie einen Integrationsschlüssel mit der Voreinstellung Ever Gauzy und binden Sie ihn an die zu synchronisierenden Organisationen.",
+                    "two": "Kopieren Sie den Schlüssel. Er beginnt mit ew_int_ und wird nur einmal angezeigt.",
+                    "three": "Öffnen Sie in Ever Gauzy Integrationen → Ever Works → Verbinden und fügen Sie den Schlüssel zusammen mit dieser API-URL ein."
+                },
+                "apiUrlLabel": "API-URL von Ever Works",
+                "apiUrlMissing": "wird von dieser Installation nicht veröffentlicht. Bitten Sie den Betreiber, NEXT_PUBLIC_API_URL auf die öffentliche Adresse der API zu setzen.",
+                "createKey": "Schlüssel für Ever Gauzy erstellen",
+                "keysTitle": "Aktive Schlüssel für Ever Gauzy",
+                "noKeys": "Noch kein Schlüssel für Ever Gauzy. Ever Gauzy ist nicht verbunden.",
+                "manageKeys": "Schlüssel verwalten",
+                "revoke": "Widerrufen",
+                "revokeHint": "Wenn Sie einen Schlüssel widerrufen, wird Ever Gauzy sofort getrennt.",
+                "lastUsed": "Zuletzt verwendet: {date}",
+                "neverUsed": "Noch nie verwendet",
+                "revokeSuccess": "Schlüssel für Ever Gauzy widerrufen",
+                "revokeError": "Der Schlüssel konnte nicht widerrufen werden",
+                "revokeHintWithWebhooks": "Wenn Sie einen Schlüssel widerrufen, wird Ever Gauzy sofort getrennt und {count, plural, one {das zugehörige Webhook-Abonnement} other {die # zugehörigen Webhook-Abonnements}} deaktiviert.",
+                "revokeSuccessWithWebhooks": "Schlüssel für Ever Gauzy widerrufen; {count, plural, one {das zugehörige Webhook-Abonnement ist} other {die # zugehörigen Webhook-Abonnements sind}} deaktiviert",
+                "webhooksTitle": "{count, plural, one {Webhook-Abonnement} other {# Webhook-Abonnements}}",
+                "manageWebhooks": "Webhooks verwalten",
+                "noWebhooks": "Noch kein Webhook-Abonnement. Ever Gauzy erstellt sein eigenes, sobald es verbunden ist.",
+                "webhooksUnavailable": "Webhook-Abonnements konnten nicht geladen werden.",
+                "webhookEvents": "{count, plural, one {# Ereignisfilter} other {# Ereignisfilter}}",
+                "webhookLastDelivery": "letzte Zustellung am {date}",
+                "webhookNoDelivery": "noch keine Zustellung",
+                "webhookStatus": {
+                    "active": "Aktiv",
+                    "paused": "Pausiert",
+                    "failed": "Fehlgeschlagen",
+                    "disabled": "Deaktiviert"
+                }
+            },
             "billing": {
                 "title": "Abrechnung",
                 "subtitle": "Verwalten Sie Ihren Plan, Ihre Credits, Ihre Zahlungsmethode und Ihre Rechnungen.",

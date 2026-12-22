@@ -4932,6 +4932,43 @@
                     }
                 }
             },
+            "everGauzy": {
+                "title": "Ever Gauzy",
+                "subtitle": "このワークスペースを Ever Gauzy に接続すると、タスク、チーム、目標などが双方向で同期されます。",
+                "howTitle": "接続方法",
+                "steps": {
+                    "one": "Ever Gauzy プリセットで統合キーを作成し、同期する組織に固定します。",
+                    "two": "キーをコピーします。キーは ew_int_ で始まり、表示されるのは一度だけです。",
+                    "three": "Ever Gauzy で Integrations → Ever Works → Connect を開き、この API URL と一緒にキーを貼り付けます。"
+                },
+                "apiUrlLabel": "Ever Works の API URL",
+                "apiUrlMissing": "このインストールでは公開されていません。運用者に NEXT_PUBLIC_API_URL を API の公開アドレスに設定するよう依頼してください。",
+                "createKey": "Ever Gauzy キーを作成",
+                "keysTitle": "有効な Ever Gauzy キー",
+                "noKeys": "Ever Gauzy キーはまだありません。Ever Gauzy は接続されていません。",
+                "manageKeys": "キーを管理",
+                "revoke": "取り消す",
+                "revokeHint": "キーを取り消すと、Ever Gauzy との接続がただちに解除されます。",
+                "lastUsed": "最終使用: {date}",
+                "neverUsed": "未使用",
+                "revokeSuccess": "Ever Gauzy キーを取り消しました",
+                "revokeError": "キーを取り消せませんでした",
+                "revokeHintWithWebhooks": "キーを取り消すと、Ever Gauzy との接続がただちに解除され、このキーが所有する Webhook サブスクリプション {count, plural, other {# 件}}も無効になります。",
+                "revokeSuccessWithWebhooks": "Ever Gauzy キーを取り消しました。このキーの Webhook サブスクリプション {count, plural, other {# 件}}も無効になりました",
+                "webhooksTitle": "{count, plural, other {Webhook サブスクリプション # 件}}",
+                "manageWebhooks": "Webhook を管理",
+                "noWebhooks": "Webhook サブスクリプションはまだありません。接続されると、Ever Gauzy が自動で作成します。",
+                "webhooksUnavailable": "Webhook サブスクリプションを読み込めませんでした。",
+                "webhookEvents": "{count, plural, other {イベントフィルター # 件}}",
+                "webhookLastDelivery": "最終配信: {date}",
+                "webhookNoDelivery": "未配信",
+                "webhookStatus": {
+                    "active": "有効",
+                    "paused": "一時停止中",
+                    "failed": "失敗中",
+                    "disabled": "無効"
+                }
+            },
             "billing": {
                 "title": "請求",
                 "subtitle": "プラン、クレジット、支払い方法、請求書を管理します。",

@@ -4932,6 +4932,43 @@
                     }
                 }
             },
+            "everGauzy": {
+                "title": "Ever Gauzy",
+                "subtitle": "Conecte este espaço de trabalho ao Ever Gauzy para que tarefas, equipes, metas e muito mais fiquem sincronizados nos dois sentidos.",
+                "howTitle": "Como conectar",
+                "steps": {
+                    "one": "Crie uma chave de integração com a predefinição Ever Gauzy e vincule-a às organizações que serão sincronizadas.",
+                    "two": "Copie a chave. Ela começa com ew_int_ e é exibida apenas uma vez.",
+                    "three": "No Ever Gauzy, abra Integrações → Ever Works → Conectar e cole a chave com esta URL da API."
+                },
+                "apiUrlLabel": "URL da API do Ever Works",
+                "apiUrlMissing": "não publicada por esta instalação. Peça ao operador dela que defina NEXT_PUBLIC_API_URL com o endereço público da API.",
+                "createKey": "Criar uma chave do Ever Gauzy",
+                "keysTitle": "Chaves do Ever Gauzy ativas",
+                "noKeys": "Nenhuma chave do Ever Gauzy ainda. O Ever Gauzy não está conectado.",
+                "manageKeys": "Gerenciar chaves",
+                "revoke": "Revogar",
+                "revokeHint": "Revogar uma chave desconecta o Ever Gauzy imediatamente.",
+                "lastUsed": "Último uso: {date}",
+                "neverUsed": "Nunca usada",
+                "revokeSuccess": "Chave do Ever Gauzy revogada",
+                "revokeError": "Falha ao revogar a chave",
+                "revokeHintWithWebhooks": "Revogar uma chave desconecta o Ever Gauzy imediatamente e desativa {count, plural, one {a inscrição de webhook vinculada} other {as # inscrições de webhook vinculadas}}.",
+                "revokeSuccessWithWebhooks": "Chave do Ever Gauzy revogada; {count, plural, one {sua inscrição de webhook foi desativada} other {suas # inscrições de webhook foram desativadas}}",
+                "webhooksTitle": "{count, plural, one {Inscrição de webhook} other {# inscrições de webhook}}",
+                "manageWebhooks": "Gerenciar webhooks",
+                "noWebhooks": "Nenhuma inscrição de webhook ainda. O Ever Gauzy cria a sua assim que é conectado.",
+                "webhooksUnavailable": "Não foi possível carregar as inscrições de webhook.",
+                "webhookEvents": "{count, plural, one {# filtro de eventos} other {# filtros de eventos}}",
+                "webhookLastDelivery": "última entrega em {date}",
+                "webhookNoDelivery": "nenhuma entrega ainda",
+                "webhookStatus": {
+                    "active": "Ativo",
+                    "paused": "Pausado",
+                    "failed": "Com falha",
+                    "disabled": "Desativado"
+                }
+            },
             "billing": {
                 "title": "Cobrança",
                 "subtitle": "Gerencie seu plano, créditos, forma de pagamento e faturas.",

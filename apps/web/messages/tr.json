@@ -4932,6 +4932,43 @@
                     }
                 }
             },
+            "everGauzy": {
+                "title": "Ever Gauzy",
+                "subtitle": "Görevler, takımlar, hedefler ve daha fazlası iki yönde de senkronize kalsın diye bu çalışma alanını Ever Gauzy'ye bağlayın.",
+                "howTitle": "Nasıl bağlanır",
+                "steps": {
+                    "one": "Ever Gauzy ön ayarıyla bir entegrasyon anahtarı oluşturun ve senkronize edilecek kuruluşlara sabitleyin.",
+                    "two": "Anahtarı kopyalayın. ew_int_ ile başlar ve yalnızca bir kez gösterilir.",
+                    "three": "Ever Gauzy'de Entegrasyonlar → Ever Works → Bağlan'ı açın ve anahtarı bu API URL'siyle birlikte yapıştırın."
+                },
+                "apiUrlLabel": "Ever Works API URL'si",
+                "apiUrlMissing": "bu kurulum tarafından yayınlanmıyor. Kurulumun yöneticisinden NEXT_PUBLIC_API_URL değişkenini API'nin herkese açık adresine ayarlamasını isteyin.",
+                "createKey": "Ever Gauzy anahtarı oluştur",
+                "keysTitle": "Etkin Ever Gauzy anahtarları",
+                "noKeys": "Henüz Ever Gauzy anahtarı yok. Ever Gauzy bağlı değil.",
+                "manageKeys": "Anahtarları yönet",
+                "revoke": "İptal et",
+                "revokeHint": "Bir anahtarı iptal etmek Ever Gauzy bağlantısını hemen keser.",
+                "lastUsed": "Son kullanım {date}",
+                "neverUsed": "Hiç kullanılmadı",
+                "revokeSuccess": "Ever Gauzy anahtarı iptal edildi",
+                "revokeError": "Anahtar iptal edilemedi",
+                "revokeHintWithWebhooks": "Bir anahtarı iptal etmek Ever Gauzy bağlantısını hemen keser ve sahip olduğu {count, plural, one {webhook aboneliğini} other {# webhook aboneliğini}} devre dışı bırakır.",
+                "revokeSuccessWithWebhooks": "Ever Gauzy anahtarı iptal edildi; {count, plural, one {webhook aboneliği devre dışı bırakıldı} other {# webhook aboneliği devre dışı bırakıldı}}",
+                "webhooksTitle": "{count, plural, one {Webhook aboneliği} other {# webhook aboneliği}}",
+                "manageWebhooks": "Webhook'ları yönet",
+                "noWebhooks": "Henüz webhook aboneliği yok. Ever Gauzy bağlandığında kendi aboneliğini oluşturur.",
+                "webhooksUnavailable": "Webhook abonelikleri yüklenemedi.",
+                "webhookEvents": "{count, plural, one {# olay filtresi} other {# olay filtresi}}",
+                "webhookLastDelivery": "son teslimat {date}",
+                "webhookNoDelivery": "henüz teslimat yok",
+                "webhookStatus": {
+                    "active": "Aktif",
+                    "paused": "Duraklatıldı",
+                    "failed": "Başarısız oluyor",
+                    "disabled": "Devre dışı"
+                }
+            },
             "billing": {
                 "title": "Faturalama",
                 "subtitle": "Planınızı, kredilerinizi, ödeme yönteminizi ve faturalarınızı yönetin.",
