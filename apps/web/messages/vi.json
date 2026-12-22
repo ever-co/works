@@ -6120,27 +6120,133 @@
             "createButton": "Tạo công việc"
         },
         "workDetail": {
+            "pause": {
+                "badge": "Đã tạm dừng",
+                "badgeTooltip": "Đã tạm dừng: không có gì mới bắt đầu cho Work này cho đến khi nó được tiếp tục",
+                "pause": "Tạm dừng",
+                "resume": "Tiếp tục",
+                "dialogTitle": "Tạm dừng {name}",
+                "dialogDescription": "Những gì đang chạy sẽ chạy đến khi hoàn tất. Không có gì mới bắt đầu cho Work này (cập nhật theo lịch, đồng bộ, kiểm tra, lượt chạy của tác nhân cho các tác vụ của Work) cho đến khi bạn tiếp tục.",
+                "reasonLabel": "Ghi chú (tùy chọn)",
+                "reasonPlaceholder": "Lý do tạm dừng",
+                "cancel": "Hủy",
+                "confirm": "Tạm dừng Work",
+                "pausedToast": "Đã tạm dừng {name}",
+                "resumedToast": "{name} đã hoạt động trở lại",
+                "resumedToastReleased": "{name} đã hoạt động trở lại, đã giải phóng {count, plural, other {# lượt chạy bị giữ lại}}",
+                "pauseError": "Không thể tạm dừng Work",
+                "resumeError": "Không thể tiếp tục Work"
+            },
             "appCost": {
-                "unknown": "Unknown",
-                "tasksTitle": "This month's costliest changes",
-                "tasksHint": "What each change cost, with its runs and receipts, is on its Task's Cost section.",
-                "untitledTask": "Untitled Task",
-                "openTaskCost": "Open the Cost section of {title}"
+                "title": "Chi tiêu tháng này",
+                "loading": "Đang tải chi tiêu…",
+                "unavailable": "Không thể đọc chi tiêu.",
+                "spend": "Đã chi",
+                "cap": "Ngân sách hàng tháng",
+                "remaining": "Còn lại",
+                "noBudget": "Chưa đặt ngân sách hàng tháng cho Work này.",
+                "unknown": "Không rõ",
+                "tasksTitle": "Các thay đổi tốn kém nhất tháng này",
+                "tasksHint": "Chi phí của từng thay đổi, cùng các lượt chạy và biên nhận, nằm trong phần Chi phí của tác vụ tương ứng.",
+                "untitledTask": "Tác vụ không có tiêu đề",
+                "openTaskCost": "Mở phần Chi phí của {title}",
+                "alert": {
+                    "75": "Đã dùng 75% ngân sách",
+                    "90": "Đã dùng 90% ngân sách",
+                    "100": "Đã đạt ngân sách",
+                    "none": "Trong phạm vi ngân sách",
+                    "overage": "Vượt ngân sách (được phép vượt)"
+                }
+            },
+            "appProvisioning": {
+                "title": "Cấp phát",
+                "headline": {
+                    "notStarted": "Chưa được cấp phát. Quá trình cấp phát kiểm tra kho mã và ghi spec ứng dụng (.works/works.yml) thông qua một pull request.",
+                    "blueprintSpec": "Không cần thiết: spec của ứng dụng này đến từ Blueprint của nó.",
+                    "autoProvisionOff": "Chưa bắt đầu: tính năng tự động cấp phát đã bị tắt khi tạo App Work này.",
+                    "awaitingOwner": "Đang chờ chủ sở hữu Work bắt đầu.",
+                    "queued": "Trong hàng đợi: đang chờ tác nhân bắt đầu.",
+                    "running": "Quá trình cấp phát đang chạy.",
+                    "inReview": "Một pull request có spec ứng dụng đã sẵn sàng để xem lại.",
+                    "blocked": "Quá trình cấp phát bị chặn và cần bạn phản hồi trong tác vụ.",
+                    "succeeded": "Đã cấp phát.",
+                    "cancelled": "Lần cấp phát gần nhất đã bị hủy."
+                },
+                "trigger": {
+                    "autoCreate": "Được bắt đầu khi tạo App Work.",
+                    "manual": "Được một thành viên bắt đầu.",
+                    "smokeFailed": "Được bắt đầu vì kiểm tra khói thất bại sau một lần đồng bộ từ kho nguồn.",
+                    "targetUpdated": "Được bắt đầu vì đích triển khai đã thay đổi.",
+                    "buildFailed": "Được bắt đầu vì spec ứng dụng đã hợp nhất không build hoặc khởi động được."
+                },
+                "status": {
+                    "backlog": "Hàng đợi",
+                    "todo": "Cần làm",
+                    "inProgress": "Đang tiến hành",
+                    "inReview": "Đang xem xét",
+                    "blocked": "Bị chặn",
+                    "done": "Hoàn thành",
+                    "cancelled": "Đã hủy",
+                    "unknown": "Không rõ"
+                },
+                "banner": {
+                    "upstreamBroke": "Lần đồng bộ gần nhất từ kho nguồn đã làm hỏng kiểm tra khói của ứng dụng này. Một tác vụ cấp phát lại đang xem xét những gì đã thay đổi ở kho nguồn."
+                },
+                "awaitingOwnerNote": "Việc bắt đầu sẽ chạy tác nhân của chủ sở hữu bằng thông tin xác thực của chủ sở hữu, vì vậy chỉ chủ sở hữu mới có thể nhấn “Chạy” trên tác vụ.",
+                "openTask": "Mở tác vụ {slug}",
+                "openPullRequest": "Mở pull request",
+                "actions": {
+                    "provision": "Cấp phát",
+                    "reprovision": "Cấp phát lại",
+                    "restart": "Bắt đầu lại từ đầu",
+                    "cancel": "Hủy"
+                },
+                "dialog": {
+                    "back": "Quay lại",
+                    "start": {
+                        "title": "Cấp phát App Work này?",
+                        "description": "Một tác nhân kiểm tra kho mã và mở một pull request chỉ ghi .works/works.yml và .works/overlay/. Không có gì khác trong kho mã thay đổi, và không có gì được hợp nhất mà không có bạn.",
+                        "confirm": "Cấp phát"
+                    },
+                    "restart": {
+                        "title": "Bắt đầu lại quá trình cấp phát từ đầu?",
+                        "description": "Một tác vụ cấp phát đang mở. Bắt đầu lại từ đầu sẽ tạo một tác vụ cấp phát mới; tác vụ đang mở được giữ nguyên, vì vậy hãy hủy nó nếu bạn không còn cần nữa.",
+                        "confirm": "Bắt đầu lại từ đầu"
+                    },
+                    "cancel": {
+                        "title": "Hủy cấp phát?",
+                        "description": "Quá trình cấp phát đang chạy sẽ bị dừng và tác vụ của nó bị hủy. Mọi thứ đã được push vẫn nằm trên nhánh của nó; không có pull request nào được hợp nhất.",
+                        "confirm": "Hủy cấp phát"
+                    }
+                },
+                "toasts": {
+                    "start": "Đã bắt đầu cấp phát.",
+                    "restart": "Đã bắt đầu lại quá trình cấp phát từ đầu.",
+                    "cancel": "Đã hủy cấp phát."
+                },
+                "errors": {
+                    "alreadyProvisioning": "Một tác vụ cấp phát đang mở.",
+                    "nothingToCancel": "Không có quá trình cấp phát nào đang chạy.",
+                    "cancelRefused": "Không thể hủy tác vụ cấp phát. Hãy mở tác vụ để xem lý do.",
+                    "notAppWork": "Chỉ App Work mới có thể được cấp phát.",
+                    "notFound": "Không tìm thấy Work này.",
+                    "failed": "Thao tác không thành công. Hãy thử lại sau giây lát."
+                }
             },
             "missions": {
-                "title": "Missions",
-                "subtitle": "Your Missions that relate to this Work. Missions never own Works — these are references.",
+                "title": "Sứ mệnh",
+                "subtitle": "Các sứ mệnh của bạn có liên quan đến Work này. Sứ mệnh không bao giờ sở hữu Work: đây chỉ là các tham chiếu.",
                 "relations": {
-                    "created": "Created",
-                    "improves": "Improves",
-                    "operates": "Operates",
-                    "markets": "Markets",
-                    "researches": "Researches",
-                    "retires": "Retires"
+                    "created": "Tạo ra",
+                    "improves": "Cải thiện",
+                    "operates": "Vận hành",
+                    "markets": "Quảng bá",
+                    "researches": "Nghiên cứu",
+                    "retires": "Ngừng sử dụng"
                 }
             },
             "agentsDropdown": {
-                "trigger": "Agents",
+                "trigger": "Tác nhân",
                 "heading": "Agents của Công việc này",
                 "emptyTitle": "Chưa có Agent nào",
                 "emptySubtitle": "Tạo một Agent để tự động hóa Công việc này.",
@@ -6200,7 +6306,7 @@
                 "deploy": "Triển khai",
                 "members": "Thành viên",
                 "settings": "Cài đặt",
-                "kb": "Memory",
+                "kb": "Bộ nhớ",
                 "tooltips": {
                     "activity": "Bảng tin hoạt động",
                     "kb": "Cơ sở tri thức",
@@ -6586,7 +6692,7 @@
                     "totalItems": "Tổng",
                     "duration": "Thời lượng",
                     "startedAt": "Bắt đầu",
-                    "tokens": "Tokens",
+                    "tokens": "Token",
                     "cost": "Chi phí"
                 },
                 "loadMore": "Tải thêm",
@@ -6704,60 +6810,60 @@
                 "dataRepository": "Kho dữ liệu"
             },
             "activity": {
-                "title": "Activity Feed",
+                "title": "Bảng tin hoạt động",
                 "subtitle": "Mọi thứ đang diễn ra trong công việc này",
                 "noActivity": "Chưa có hoạt động",
                 "created": "Đã tạo công việc",
                 "workCreated": "Công việc đã được tạo thành công",
                 "justNow": "Vừa xong",
                 "empty": {
-                    "title": "No activity yet",
-                    "body": "Run a generation, add an item, or wait for visitors to see events here."
+                    "title": "Chưa có hoạt động",
+                    "body": "Hãy chạy một lượt tạo, thêm một mục hoặc chờ khách truy cập để thấy các sự kiện tại đây."
                 },
                 "actions": {
-                    "refresh": "Refresh",
+                    "refresh": "Làm mới",
                     "viewAll": "View all",
                     "loadMore": "Load More",
                     "loadingMore": "Loading…"
                 },
                 "filters": {
-                    "label": "Filter by category",
-                    "all": "All",
-                    "generation": "Generation",
-                    "items": "Items",
-                    "deployment": "Deployment",
-                    "settings": "Settings",
-                    "comparisons": "Comparisons",
-                    "communityPr": "Community PR",
-                    "users": "Users",
-                    "submissions": "Submissions",
-                    "reports": "Reports",
-                    "sync": "Sync"
+                    "label": "Lọc theo danh mục",
+                    "all": "Tất cả",
+                    "generation": "Tạo",
+                    "items": "Mục",
+                    "deployment": "Triển khai",
+                    "settings": "Cài đặt",
+                    "comparisons": "So sánh",
+                    "communityPr": "PR cộng đồng",
+                    "users": "Người dùng",
+                    "submissions": "Mục được gửi",
+                    "reports": "Báo cáo",
+                    "sync": "Đồng bộ"
                 },
                 "degraded": {
                     "title": {
-                        "not_provisioned": "Deployed-site events not yet available",
-                        "disabled": "Deployed-site sync is turned off in Settings",
-                        "timeout": "Deployed-site events temporarily unavailable",
-                        "unauthorized": "Deployed-site rejected the request",
-                        "upstream_5xx": "Deployed-site is currently unreachable",
-                        "network": "Network error reaching the deployed site",
-                        "parse_error": "Unexpected response from the deployed site"
+                        "not_provisioned": "Chưa có sự kiện từ trang đã triển khai",
+                        "disabled": "Đồng bộ với trang đã triển khai đang tắt trong Cài đặt",
+                        "timeout": "Sự kiện từ trang đã triển khai tạm thời không khả dụng",
+                        "unauthorized": "Trang đã triển khai đã từ chối yêu cầu",
+                        "upstream_5xx": "Hiện không thể truy cập trang đã triển khai",
+                        "network": "Lỗi mạng khi truy cập trang đã triển khai",
+                        "parse_error": "Phản hồi không mong đợi từ trang đã triển khai"
                     },
-                    "lastSuccess": "Last successful sync: {time}",
-                    "lastSuccessNever": "Never synced. Will retry on next deploy.",
+                    "lastSuccess": "Lần đồng bộ thành công gần nhất: {time}",
+                    "lastSuccessNever": "Chưa từng đồng bộ. Sẽ thử lại trong lần triển khai tiếp theo.",
                     "action": {
-                        "not_provisioned": "Redeploy the directory site with the latest activity feed endpoint.",
-                        "disabled": "Turn on activity sync in Settings to collect website events.",
-                        "timeout": "Retry refresh or check the deployed site if this keeps happening.",
-                        "unauthorized": "Rotate the activity sync secret, then redeploy the directory site.",
-                        "upstream_5xx": "Check the deployed site logs and retry after it recovers.",
-                        "network": "Check the deployed site URL and network reachability.",
-                        "parse_error": "Redeploy the directory site so it returns the expected activity payload."
+                        "not_provisioned": "Hãy triển khai lại trang danh bạ với điểm cuối bảng tin hoạt động mới nhất.",
+                        "disabled": "Bật đồng bộ hoạt động trong Cài đặt để thu thập sự kiện của trang web.",
+                        "timeout": "Hãy thử làm mới lại, hoặc kiểm tra trang đã triển khai nếu tình trạng này tiếp diễn.",
+                        "unauthorized": "Xoay khóa bí mật đồng bộ hoạt động, rồi triển khai lại trang danh bạ.",
+                        "upstream_5xx": "Kiểm tra nhật ký của trang đã triển khai và thử lại sau khi trang phục hồi.",
+                        "network": "Kiểm tra URL của trang đã triển khai và khả năng truy cập qua mạng.",
+                        "parse_error": "Triển khai lại trang danh bạ để trang trả về dữ liệu hoạt động như mong đợi."
                     }
                 },
                 "entry": {
-                    "itemsSummary": "{added, plural, =0 {} other {# added}} {updated, plural, =0 {} other {# updated}}"
+                    "itemsSummary": "{added, plural, =0 {} other {đã thêm #}} {updated, plural, =0 {} other {đã cập nhật #}}"
                 }
             },
             "items": {
@@ -6769,7 +6875,7 @@
                 "searchPlaceholder": "Tìm kiếm mục...",
                 "allCategories": "Tất Cả Danh Mục",
                 "showing": "Đang hiển thị {current} trong {total} mục",
-                "loadingFromRepo": "Please wait, we are loading your items from the data repository of this Work…",
+                "loadingFromRepo": "Vui lòng chờ, chúng tôi đang tải các mục của bạn từ kho dữ liệu của Work này…",
                 "noMatch": "Không có mục nào khớp với tiêu chí tìm kiếm",
                 "source": "Nguồn",
                 "viewOnWebsite": "Xem trên trang web",
@@ -6828,9 +6934,9 @@
                     "screenshotError": "Đã xảy ra lỗi khi chụp ảnh màn hình",
                     "featured": "Mục Nổi Bật",
                     "featuredHelp": "Đánh dấu mục này là nổi bật trong danh mục",
-                    "markdown": "Content (Markdown, optional)",
-                    "markdownPlaceholder": "# Heading\n\nLong-form description. Supports GitHub-Flavoured Markdown.",
-                    "markdownHelp": "Long-form body for the item detail page. When empty, a stub built from name + description + source URL is used. Supports GitHub-Flavoured Markdown.",
+                    "markdown": "Nội dung (Markdown, tùy chọn)",
+                    "markdownPlaceholder": "# Tiêu đề\n\nMô tả chi tiết. Hỗ trợ GitHub Flavored Markdown.",
+                    "markdownHelp": "Nội dung dài cho trang chi tiết của mục. Khi để trống, hệ thống dùng một nội dung ngắn được tạo từ tên + mô tả + URL nguồn. Hỗ trợ GitHub Flavored Markdown.",
                     "updateWithPR": "Tạo Pull Request",
                     "updateWithPRHelp": "Gửi thay đổi dưới dạng pull request thay vì commit trực tiếp",
                     "cancel": "Hủy",
@@ -6849,11 +6955,11 @@
                 },
                 "editDisplay": "Chỉnh Sửa Hiển Thị",
                 "editDisplayDescription": "Chuyển đổi trạng thái nổi bật và đặt thứ tự hiển thị.",
-                "editContent": "Edit content",
+                "editContent": "Chỉnh sửa nội dung",
                 "editContentDescription": "Edit the long-form markdown body for this item. Written to <slug>.md in the data repository.",
-                "editContentSuccess": "Item content updated.",
-                "editContentFailed": "Failed to update item content.",
-                "editContentError": "An error occurred while updating item content.",
+                "editContentSuccess": "Đã cập nhật nội dung của mục.",
+                "editContentFailed": "Không thể cập nhật nội dung của mục.",
+                "editContentError": "Đã xảy ra lỗi khi cập nhật nội dung của mục.",
                 "orderLabel": "Thứ Tự Hiển Thị (tùy chọn)",
                 "orderHelp": "Số nhỏ hơn sẽ hiển thị sớm hơn trong nhóm nổi bật/không nổi bật.",
                 "orderInvalid": "Thứ tự hiển thị phải là số nguyên từ 0 trở lên.",
@@ -7235,60 +7341,60 @@
             "upstream": {
                 "tabName": "Kho nguồn",
                 "refusals": {
-                    "archived": "{upstream} is archived and no longer accepts pull requests.",
-                    "collaboratorsOnly": "{upstream} only accepts pull requests from collaborators right now.",
-                    "blocked": "GitHub refused: your account can't open pull requests on {upstream}.",
-                    "networkMismatch": "This fork is no longer connected to {upstream} on GitHub.",
-                    "aiNotAccepted": "{upstream} asks contributors not to submit AI-generated changes.",
-                    "dcoRequired": "{upstream} requires you to sign off each commit yourself. Ever Works never adds a sign-off for you.",
-                    "tooLarge": "This change is too large to propose upstream ({lines} changed lines; limit {limit}). Split it into smaller Tasks first.",
-                    "rateLimited": "You can open {count, plural, one {# pull request} other {# pull requests}} on {upstream} per day. Next one available at {time}.",
-                    "doesNotPort": "This change depends on customisations in your fork that {upstream} doesn't have.",
-                    "checksRed": "A check {upstream} documents failed: {command}.",
-                    "tooManyExtraFiles": "The prepared change touches more files than the original change.",
-                    "connectionScope": "Your GitHub connection needs permission to open pull requests. Reconnect GitHub.",
-                    "notForkPusher": "Only someone whose GitHub account can push to {fork} can propose upstream.",
-                    "notFork": "Only a fork can propose changes upstream. This App Work links to {upstream} instead of forking it.",
+                    "archived": "Không còn nhận pull request: {upstream} đã được lưu trữ.",
+                    "collaboratorsOnly": "Hiện chỉ pull request từ cộng tác viên mới được chấp nhận trên {upstream}.",
+                    "blocked": "GitHub đã từ chối: tài khoản của bạn không thể mở pull request trên {upstream}.",
+                    "networkMismatch": "Bản fork này không còn được kết nối với {upstream} trên GitHub.",
+                    "aiNotAccepted": "Người đóng góp được {upstream} yêu cầu không gửi các thay đổi do AI tạo ra.",
+                    "dcoRequired": "Bạn phải tự ký xác nhận (Signed-off-by) từng commit theo yêu cầu của {upstream}. Ever Works không bao giờ thêm chữ ký xác nhận thay bạn.",
+                    "tooLarge": "Thay đổi này quá lớn để đề xuất lên nguồn ({lines} dòng thay đổi; giới hạn {limit}). Trước tiên, hãy chia nó thành các tác vụ nhỏ hơn.",
+                    "rateLimited": "Bạn có thể mở {count, plural, other {# pull request}} trên {upstream} mỗi ngày. Lần tiếp theo có thể mở vào {time}.",
+                    "doesNotPort": "Thay đổi này phụ thuộc vào các tùy chỉnh trong bản fork của bạn mà {upstream} không có.",
+                    "checksRed": "Một bước kiểm tra được {upstream} nêu trong tài liệu đã thất bại: {command}.",
+                    "tooManyExtraFiles": "Thay đổi đã chuẩn bị động đến nhiều tệp hơn thay đổi ban đầu.",
+                    "connectionScope": "Kết nối GitHub của bạn cần quyền mở pull request. Hãy kết nối lại GitHub.",
+                    "notForkPusher": "Chỉ người có tài khoản GitHub có thể push lên {fork} mới có thể đề xuất lên nguồn.",
+                    "notFork": "Chỉ bản fork mới có thể đề xuất thay đổi lên nguồn. App Work này liên kết đến {upstream} thay vì fork.",
                     "disabled": "Pull request lên kho nguồn đang tắt cho không gian làm việc này. Quản trị viên có thể bật lại.",
-                    "sourceNotMerged": "This change has to be merged into your fork before it can be proposed upstream.",
-                    "excludedPath": "This change touches {path}, which {upstream} asks contributors not to change.",
-                    "secretDetected": "Something in this change looks like a secret. Remove it before proposing it upstream.",
-                    "notSingleCommit": "Proposing upstream needs a single commit; this change has {count, plural, one {# commit} other {# commits}}.",
-                    "fingerprintMismatch": "The change is no longer the one that was approved. Review it and approve it again.",
-                    "approvalExpired": "The approval expired before the pull request was opened. Approve it again.",
-                    "timedOut": "Preparation took too long.",
-                    "providerUnsupported": "{upstream}'s host does not support opening pull requests from Ever Works yet.",
-                    "publishingOff": "Publishing is switched off in your autonomy settings, so Ever Works didn't open this pull request. Turn publishing on, then propose it again.",
-                    "pullRequestsDisabled": "{upstream} has switched pull requests off, so nothing can be opened there right now.",
-                    "outsideContributorCap": "{upstream} limits how many pull requests people outside the project can have open at once, and you've reached it. Close or merge one of yours there, then try again.",
-                    "platformCapReached": "Ever Works has opened its daily limit of {count, plural, one {# pull request} other {# pull requests}} on {upstream}. Next one available at {time}.",
-                    "maintainerOptOut": "{upstream} asks not to receive automated contributions, so Ever Works won't open a pull request there.",
-                    "deniedUpstream": "Ever Works has been asked not to open pull requests on {upstream}.",
-                    "reportInvalid": "The preparation run didn't report what it found, so nothing was proposed. Try again."
+                    "sourceNotMerged": "Thay đổi này phải được hợp nhất vào bản fork của bạn trước khi có thể đề xuất lên nguồn.",
+                    "excludedPath": "Thay đổi này động đến {path}, phần mà {upstream} yêu cầu người đóng góp không thay đổi.",
+                    "secretDetected": "Có nội dung trong thay đổi này trông giống thông tin bí mật. Hãy xóa nội dung đó trước khi đề xuất lên nguồn.",
+                    "notSingleCommit": "Đề xuất lên nguồn cần đúng một commit; thay đổi này có {count, plural, other {# commit}}.",
+                    "fingerprintMismatch": "Thay đổi này không còn là thay đổi đã được phê duyệt. Hãy xem lại và phê duyệt lần nữa.",
+                    "approvalExpired": "Phê duyệt đã hết hạn trước khi pull request được mở. Hãy phê duyệt lần nữa.",
+                    "timedOut": "Việc chuẩn bị mất quá nhiều thời gian.",
+                    "providerUnsupported": "Nền tảng lưu trữ {upstream} chưa hỗ trợ mở pull request từ Ever Works.",
+                    "publishingOff": "Tính năng xuất bản đang tắt trong cài đặt quyền tự chủ của bạn, nên Ever Works không mở pull request này. Hãy bật xuất bản, rồi đề xuất lại.",
+                    "pullRequestsDisabled": "Pull request đã bị tắt trên {upstream}, nên hiện không thể mở gì ở đó.",
+                    "outsideContributorCap": "Số pull request mà người ngoài dự án có thể mở cùng lúc bị {upstream} giới hạn, và bạn đã đạt giới hạn đó. Hãy đóng hoặc hợp nhất một pull request của bạn ở đó, rồi thử lại.",
+                    "platformCapReached": "Ever Works đã mở hết giới hạn hằng ngày là {count, plural, other {# pull request}} trên {upstream}. Lần tiếp theo có thể mở vào {time}.",
+                    "maintainerOptOut": "Vì {upstream} yêu cầu không nhận đóng góp tự động, Ever Works sẽ không mở pull request ở đó.",
+                    "deniedUpstream": "Ever Works đã được yêu cầu không mở pull request trên {upstream}.",
+                    "reportInvalid": "Lượt chạy chuẩn bị không báo cáo những gì nó tìm thấy, nên không có gì được đề xuất. Hãy thử lại."
                 },
                 "pullRequests": {
-                    "title": "Upstream pull requests",
-                    "description": "Changes from this App Work offered to the upstream project, with their state there.",
-                    "theUpstream": "the upstream project",
-                    "empty": "No upstream pull requests yet.",
-                    "loadFailed": "Upstream pull requests couldn't be loaded. Reload the page to try again.",
-                    "privateCopy": "A private copy isn't connected to {upstream} on GitHub, so it can't propose pull requests there. Use a fork to contribute.",
-                    "draft": "Draft",
-                    "openedDirectly": "Opened directly",
-                    "opensInNewTab": "(opens in a new tab)",
-                    "head": "From {head}",
+                    "title": "Pull request lên nguồn",
+                    "description": "Các thay đổi từ App Work này được đề xuất cho dự án nguồn, cùng trạng thái của chúng ở đó.",
+                    "theUpstream": "dự án nguồn",
+                    "empty": "Chưa có pull request nào lên nguồn.",
+                    "loadFailed": "Không thể tải các pull request lên nguồn. Hãy tải lại trang để thử lại.",
+                    "privateCopy": "Bản sao riêng tư không được kết nối với {upstream} trên GitHub, nên không thể đề xuất pull request ở đó. Hãy dùng bản fork để đóng góp.",
+                    "draft": "Bản nháp",
+                    "openedDirectly": "Được mở trực tiếp",
+                    "opensInNewTab": "(mở trong thẻ mới)",
+                    "head": "Từ {head}",
                     "states": {
-                        "preparing": "Preparing",
-                        "needs_signature": "Needs your signature",
-                        "awaiting_approval": "Awaiting your approval",
-                        "opening": "Opening",
-                        "open": "Open",
-                        "merged": "Merged",
-                        "closed": "Closed",
-                        "refused": "Refused",
-                        "failed": "Failed",
-                        "expired": "Expired",
-                        "withdrawn": "Withdrawn"
+                        "preparing": "Đang chuẩn bị",
+                        "needs_signature": "Cần chữ ký của bạn",
+                        "awaiting_approval": "Đang chờ bạn phê duyệt",
+                        "opening": "Đang tạo",
+                        "open": "Đang mở",
+                        "merged": "Đã hợp nhất",
+                        "closed": "Đã đóng",
+                        "refused": "Bị từ chối",
+                        "failed": "Thất bại",
+                        "expired": "Đã hết hạn",
+                        "withdrawn": "Đã rút lại"
                     }
                 }
             },
@@ -7350,21 +7456,21 @@
                     "enableBuildWorkflow": "Bật quy trình làm việc build"
                 },
                 "editAccessRequired": "Bạn cần quyền chỉnh sửa App Work này để làm việc đó.",
-                "resultPullRequestMerged": "{count, plural, =1 {Sync pull request merged (1 commit)} other {Sync pull request merged (# commits)}}",
+                "resultPullRequestMerged": "{count, plural, =1 {Đã hợp nhất pull request đồng bộ (1 commit)} other {Đã hợp nhất pull request đồng bộ (# commit)}}",
                 "workflowHold": {
-                    "title": "Upstream changed {count, plural, =1 {1 workflow file} other {# workflow files}}. Nothing was synced.",
-                    "incomplete": "Upstream's changes are too large to check every file for workflow changes. Nothing was synced.",
-                    "explain": "Syncing lets these workflows run in this repository with its secrets. Review the changes first.",
-                    "review": "Review the changes",
-                    "syncAnyway": "Sync anyway",
-                    "confirm": "Sync anyway? These workflows can run with this repository's secrets.",
-                    "confirmYes": "Yes, sync anyway",
-                    "cancel": "Cancel",
+                    "title": "Kho nguồn đã thay đổi {count, plural, =1 {1 tệp quy trình làm việc} other {# tệp quy trình làm việc}}. Không có gì được đồng bộ.",
+                    "incomplete": "Các thay đổi của kho nguồn quá lớn để kiểm tra mọi tệp xem có thay đổi quy trình làm việc hay không. Không có gì được đồng bộ.",
+                    "explain": "Việc đồng bộ cho phép các quy trình làm việc này chạy trong kho mã này với thông tin bí mật của kho. Hãy xem lại các thay đổi trước.",
+                    "review": "Xem lại các thay đổi",
+                    "syncAnyway": "Vẫn đồng bộ",
+                    "confirm": "Vẫn đồng bộ? Các quy trình làm việc này có thể chạy với thông tin bí mật của kho mã này.",
+                    "confirmYes": "Có, vẫn đồng bộ",
+                    "cancel": "Hủy",
                     "ownerOnly": "Chỉ chủ sở hữu Work hoặc một Chủ sở hữu của tổ chức chứa Work đó mới có thể chấp nhận các thay đổi quy trình làm việc từ kho nguồn.",
                     "released": "Các thay đổi quy trình làm việc từ kho nguồn này đã được chấp nhận {ago}.",
                     "confirmationRequired": "Kho nguồn đã thay đổi các tệp quy trình làm việc. Chủ sở hữu Work hoặc một Chủ sở hữu của tổ chức chứa Work đó phải xem lại các tệp này trước khi App Work này có thể đồng bộ.",
-                    "changed": "Upstream moved since you reviewed it. Review the new changes first.",
-                    "noHold": "No upstream workflow change is waiting for review.",
+                    "changed": "Kho nguồn đã thay đổi kể từ khi bạn xem lại. Hãy xem lại các thay đổi mới trước.",
+                    "noHold": "Không có thay đổi quy trình làm việc nào từ kho nguồn đang chờ xem lại.",
                     "ownerRequired": "Chỉ chủ sở hữu Work hoặc một Chủ sở hữu của tổ chức chứa Work đó mới có thể chấp nhận các thay đổi quy trình làm việc từ kho nguồn."
                 }
             },
@@ -8213,8 +8319,8 @@
             },
             "deploy": {
                 "progress": {
-                    "loadingStatus": "Loading deploy status...",
-                    "openWebsite": "Open website"
+                    "loadingStatus": "Đang tải trạng thái triển khai...",
+                    "openWebsite": "Mở trang web"
                 },
                 "noProviderAlert": {
                     "title": "Không có Nhà cung cấp Triển khai",
@@ -8363,42 +8469,42 @@
                     "copyButton": "Sao chép"
                 },
                 "subdomain": {
-                    "title": "Site URL / Subdomain",
-                    "description": "Your default, managed address on ever.works. Custom domains can be added below.",
-                    "loading": "Loading subdomain…",
-                    "loadFailed": "Failed to load subdomain",
-                    "loadFailedHint": "Current subdomain unavailable — retry to view or change it.",
-                    "notAllocated": "No managed subdomain yet — it will be allocated on the next deploy.",
-                    "currentLabel": "Current address",
-                    "openLink": "Open {url}",
-                    "pendingDnsBadge": "DNS propagating",
-                    "liveBadge": "Live",
-                    "editLabel": "Change subdomain",
+                    "title": "URL trang / Tên miền phụ",
+                    "description": "Địa chỉ mặc định được quản lý của bạn trên ever.works. Có thể thêm tên miền tùy chỉnh bên dưới.",
+                    "loading": "Đang tải tên miền phụ…",
+                    "loadFailed": "Không thể tải tên miền phụ",
+                    "loadFailedHint": "Tên miền phụ hiện tại không khả dụng. Hãy thử lại để xem hoặc thay đổi.",
+                    "notAllocated": "Chưa có tên miền phụ được quản lý. Tên miền phụ sẽ được cấp trong lần triển khai tiếp theo.",
+                    "currentLabel": "Địa chỉ hiện tại",
+                    "openLink": "Mở {url}",
+                    "pendingDnsBadge": "Đang lan truyền DNS",
+                    "liveBadge": "Đang hoạt động",
+                    "editLabel": "Thay đổi tên miền phụ",
                     "placeholder": "my-site",
-                    "saveButton": "Save",
-                    "saveSuccess": "Subdomain updated.",
-                    "saveFailed": "Failed to update subdomain",
-                    "invalidFormat": "Use 3-63 lowercase letters, digits, or hyphens (cannot start or end with a hyphen).",
+                    "saveButton": "Lưu",
+                    "saveSuccess": "Đã cập nhật tên miền phụ.",
+                    "saveFailed": "Không thể cập nhật tên miền phụ",
+                    "invalidFormat": "Dùng 3-63 chữ cái thường, chữ số hoặc dấu gạch nối (không được bắt đầu hoặc kết thúc bằng dấu gạch nối).",
                     "helperSuffix": ".ever.works",
-                    "readonlyHint": "Managed subdomain is read-only for this Work."
+                    "readonlyHint": "Tên miền phụ được quản lý của Work này ở chế độ chỉ đọc."
                 },
                 "runtimeEnvVars": {
-                    "title": "Environment variables",
-                    "description": "Per-site settings the deployed directory reads at runtime (e.g. Stripe payment keys). Only the keys listed here can be set.",
-                    "placeholderSet": "Enter a new value to replace the current one",
-                    "placeholderUnset": "Enter a value",
-                    "saveButton": "Save",
-                    "removeButton": "Remove",
-                    "saveAria": "Save {key}",
-                    "removeAria": "Remove {key}",
-                    "saveSuccess": "Environment variable saved — redeploy to apply it to the live site.",
-                    "saveFailed": "Failed to save environment variable",
-                    "removeSuccess": "Environment variable removed — redeploy to apply it to the live site.",
-                    "removeFailed": "Failed to remove environment variable",
-                    "currentSecret": "Set (value hidden)",
-                    "currentValue": "Set: {masked}",
-                    "notSet": "Not set",
-                    "hint": "Applied on the next deploy. Stored encrypted; values are never shown back in full."
+                    "title": "Biến môi trường",
+                    "description": "Các cài đặt theo từng trang mà trang danh bạ đã triển khai đọc khi chạy (ví dụ: khóa thanh toán Stripe). Chỉ có thể đặt các khóa được liệt kê ở đây.",
+                    "placeholderSet": "Nhập giá trị mới để thay thế giá trị hiện tại",
+                    "placeholderUnset": "Nhập giá trị",
+                    "saveButton": "Lưu",
+                    "removeButton": "Xóa",
+                    "saveAria": "Lưu {key}",
+                    "removeAria": "Xóa {key}",
+                    "saveSuccess": "Đã lưu biến môi trường. Hãy triển khai lại để áp dụng cho trang đang hoạt động.",
+                    "saveFailed": "Không thể lưu biến môi trường",
+                    "removeSuccess": "Đã xóa biến môi trường. Hãy triển khai lại để áp dụng cho trang đang hoạt động.",
+                    "removeFailed": "Không thể xóa biến môi trường",
+                    "currentSecret": "Đã đặt (giá trị bị ẩn)",
+                    "currentValue": "Đã đặt: {masked}",
+                    "notSet": "Chưa đặt",
+                    "hint": "Được áp dụng trong lần triển khai tiếp theo. Được lưu trữ dưới dạng mã hóa; giá trị không bao giờ được hiển thị lại đầy đủ."
                 }
             },
             "kb": {
@@ -8906,66 +9012,66 @@
                 }
             },
             "runsSummary": {
-                "running": "running",
-                "queued": "queued",
-                "awaiting": "awaiting input",
-                "failedLast24h": "failed (24h)"
+                "running": "đang chạy",
+                "queued": "trong hàng đợi",
+                "awaiting": "đang chờ phản hồi",
+                "failedLast24h": "thất bại (24 giờ)"
             },
             "pullRequests": {
-                "title": "Pull requests",
-                "subtitle": "{count} open across this Work’s repositories",
-                "loading": "Loading pull requests…",
-                "noOpen": "No open pull requests in this repository.",
-                "repoError": "Could not list pull requests: {message}",
-                "openExternal": "Open pull request #{number} on the git provider",
+                "title": "Pull request",
+                "subtitle": "{count} đang mở trên các kho mã của Work này",
+                "loading": "Đang tải các pull request…",
+                "noOpen": "Không có pull request nào đang mở trong kho mã này.",
+                "repoError": "Không thể liệt kê các pull request: {message}",
+                "openExternal": "Mở pull request #{number} trên nhà cung cấp Git",
                 "empty": {
-                    "title": "No open pull requests",
-                    "body": "Pull requests opened on this Work’s repositories show up here, together with the agent’s review."
+                    "title": "Không có pull request nào đang mở",
+                    "body": "Các pull request được mở trên các kho mã của Work này sẽ hiển thị tại đây, kèm đánh giá của tác nhân."
                 },
                 "roles": {
-                    "work": "main repo",
-                    "website": "website repo",
-                    "data": "data repo"
+                    "work": "kho chính",
+                    "website": "kho trang web",
+                    "data": "kho dữ liệu"
                 },
                 "states": {
-                    "open": "Open",
-                    "merged": "Merged",
-                    "closed": "Closed"
+                    "open": "Đang mở",
+                    "merged": "Đã hợp nhất",
+                    "closed": "Đã đóng"
                 },
                 "pills": {
-                    "reviewed": "Reviewed ({count})",
-                    "notReviewed": "Not reviewed"
+                    "reviewed": "Đã đánh giá ({count})",
+                    "notReviewed": "Chưa đánh giá"
                 },
                 "detail": {
-                    "loading": "Loading the diff…",
-                    "refresh": "Refresh",
-                    "requestReview": "Request agent review",
-                    "reviews": "Agent reviews",
-                    "noReviews": "No agent review recorded for this pull request yet.",
-                    "fileNotes": "{count} file notes",
-                    "notPosted": "not posted to the pull request",
-                    "diff": "Diff",
-                    "noDiff": "No file changes to show.",
-                    "truncated": "Diff truncated",
-                    "fileTruncated": "truncated"
+                    "loading": "Đang tải nội dung khác biệt…",
+                    "refresh": "Làm mới",
+                    "requestReview": "Yêu cầu tác nhân đánh giá",
+                    "reviews": "Đánh giá của tác nhân",
+                    "noReviews": "Chưa có đánh giá nào của tác nhân được ghi nhận cho pull request này.",
+                    "fileNotes": "{count} ghi chú trong tệp",
+                    "notPosted": "chưa đăng lên pull request",
+                    "diff": "Khác biệt",
+                    "noDiff": "Không có thay đổi tệp nào để hiển thị.",
+                    "truncated": "Nội dung khác biệt đã bị cắt bớt",
+                    "fileTruncated": "đã bị cắt bớt"
                 },
                 "errors": {
-                    "list": "Failed to load pull requests",
-                    "diff": "Failed to load the diff",
-                    "review": "Failed to run the agent review"
+                    "list": "Không thể tải các pull request",
+                    "diff": "Không thể tải nội dung khác biệt",
+                    "review": "Không thể chạy đánh giá của tác nhân"
                 }
             },
             "externalEvents": {
-                "title": "External activity",
-                "subtitle": "Events ingested from the connectors for this Work — repos, trackers, docs, chat and meetings.",
-                "loading": "Loading external activity…",
-                "empty": "No external events for this Work yet. Connect a connector and claim its channel, repository or project on this Work.",
-                "emptyFiltered": "No external events from {source} for this Work.",
-                "error": "Failed to load external events",
-                "untitled": "Untitled event",
-                "openSource": "Open the original in the source system",
+                "title": "Hoạt động bên ngoài",
+                "subtitle": "Các sự kiện được nhập từ các trình kết nối cho Work này: kho mã, công cụ theo dõi, tài liệu, trò chuyện và cuộc họp.",
+                "loading": "Đang tải hoạt động bên ngoài…",
+                "empty": "Chưa có sự kiện bên ngoài nào cho Work này. Hãy kết nối một trình kết nối và gán kênh, kho mã hoặc dự án của nó cho Work này.",
+                "emptyFiltered": "Không có sự kiện bên ngoài nào từ {source} cho Work này.",
+                "error": "Không thể tải các sự kiện bên ngoài",
+                "untitled": "Sự kiện không có tiêu đề",
+                "openSource": "Mở bản gốc trong hệ thống nguồn",
                 "filters": {
-                    "all": "All sources"
+                    "all": "Tất cả các nguồn"
                 }
             },
             "appSource": {
@@ -9009,7 +9115,7 @@
                 },
                 "overview": {
                     "changesPaused": "Nhà vận hành đã tạm dừng các thay đổi đối với ứng dụng.",
-                    "title": "App",
+                    "title": "Ứng dụng",
                     "repository": "Kho mã Work",
                     "upstream": "Kho nguồn",
                     "relationLabel": "Quan hệ",
@@ -9051,6 +9157,30 @@
                     "button": "Trò chuyện về App này"
                 },
                 "editAccessRequired": "Bạn cần quyền chỉnh sửa App Work này để thử lại."
+            },
+            "appChange": {
+                "button": "Yêu cầu thay đổi",
+                "title": "Yêu cầu thay đổi ứng dụng này",
+                "description": "Hãy mô tả thay đổi bằng lời của bạn. Một tác nhân sẽ thực hiện thay đổi trên một nhánh và mở pull request để bạn xem lại; không có gì đến được ứng dụng đang chạy cho đến khi pull request đó được hợp nhất.",
+                "label": "Cần thay đổi điều gì?",
+                "placeholder": "Ví dụ: thêm nút bật/tắt chế độ tối vào trang cài đặt.",
+                "counter": "{count} / {max} ký tự",
+                "cancel": "Hủy",
+                "submit": "Gửi yêu cầu thay đổi",
+                "close": "Đóng",
+                "filed": "Đã ghi nhận thay đổi là {slug}.",
+                "openTask": "Mở tác vụ",
+                "awaitingOwner": "Thay đổi đã được ghi nhận cho chủ sở hữu của App Work, người quyết định khi nào bắt đầu.",
+                "cloudPushOff": "Chỉ lượt chạy trên một trong các máy tính của bạn mới có thể xuất bản thay đổi này; lượt chạy trên đám mây chỉ giữ thay đổi trong môi trường của nó.",
+                "errors": {
+                    "agentRequired": "Chưa có tác nhân nào được thiết lập để thay đổi App Work này. Hãy tạo một tác nhân (ví dụ: từ mẫu App Engineer) hoặc chỉ định một tác nhân, rồi thử lại.",
+                    "switchOff": "Nhà vận hành đã tạm dừng các thay đổi đối với ứng dụng. Các tác vụ và lịch sử của bạn vẫn được giữ lại; hãy thử lại sau.",
+                    "appSpecMissing": "App Work này chưa có spec ứng dụng. Hãy hợp nhất pull request thiết lập, rồi thử lại.",
+                    "agentNotEligible": "Tác nhân đó không thể thay đổi App Work.",
+                    "notAppWork": "Work này không phải là App Work.",
+                    "invalid": "Hãy mô tả thay đổi trong 1 đến 4.000 ký tự.",
+                    "generic": "Không thể yêu cầu thay đổi. Hãy thử lại."
+                }
             },
             "builds": {
                 "title": "Bản dựng",
@@ -9111,7 +9241,7 @@
                     "buildValueNameReserved": "{name} được Ever Works dành riêng và không thể truyền vào bản dựng. Hãy đổi tên mục môi trường.",
                     "buildServicePortRequired": "Dịch vụ build {service} cần một cổng: Ever Works không biết “{image}” lắng nghe trên cổng nào.",
                     "verificationDependencyUnsupported": "Quá trình xác minh chưa thể khởi động {kind}. Thay vào đó, việc kiểm tra sẽ chạy trên cụm.",
-                    "workflowPermissionMissing": "Your GitHub connection can't write workflow files, so Ever Works can't add its build workflow. Reconnect GitHub and allow the \"workflow\" permission."
+                    "workflowPermissionMissing": "Kết nối GitHub của bạn không thể ghi tệp workflow, vì vậy Ever Works không thể thêm workflow build. Hãy kết nối lại GitHub và cho phép quyền “workflow”."
                 },
                 "blockedAction": {
                     "reviewPullRequest": "Xem xét pull request",
@@ -9277,48 +9407,51 @@
                     "open": "Mở Bản dựng"
                 },
                 "settings": {
-                    "open": "Build settings",
-                    "title": "Build settings",
-                    "description": "How this App is built. Changes apply to the next Build.",
-                    "loading": "Loading the Build settings…",
-                    "loadFailed": "The Build settings could not be loaded. Close this dialog and try again.",
+                    "open": "Cài đặt build",
+                    "title": "Cài đặt build",
+                    "description": "Cách build ứng dụng này. Các thay đổi áp dụng cho bản dựng tiếp theo.",
+                    "loading": "Đang tải cài đặt build…",
+                    "loadFailed": "Không thể tải cài đặt build. Hãy đóng hộp thoại này và thử lại.",
                     "largerRunner": {
-                        "title": "Larger runner",
-                        "help": "Private repositories only. Use a larger runner when the build needs more memory than the standard one. Leave the label blank to use the standard runner.",
-                        "label": "Runner label",
-                        "memory": "Memory (GiB)",
-                        "vcpu": "vCPU (optional)"
+                        "title": "Runner lớn hơn",
+                        "help": "Chỉ dành cho kho mã riêng tư. Hãy dùng runner lớn hơn khi bản dựng cần nhiều bộ nhớ hơn runner tiêu chuẩn. Để trống nhãn để dùng runner tiêu chuẩn.",
+                        "label": "Nhãn runner",
+                        "memory": "Bộ nhớ (GiB)",
+                        "vcpu": "vCPU (tùy chọn)"
                     },
-                    "reclaimDisk": "Reclaim runner disk before building",
-                    "reclaimDiskHelp": "Removes preinstalled tools the build does not need, so a large image fits on the runner.",
-                    "attestations": "Publish build provenance attestations",
-                    "attestationsHelp": "Public repositories only. Anyone can check where the image was built.",
-                    "allowBuildValuesOnPullRequests": "Send stored build values to pull requests",
-                    "allowBuildValuesOnPullRequestsHelp": "Off by default. Pull requests from this repository then build without the stored values.",
-                    "allowBuildValuesOnPullRequestsWarning": "Any code in a pull request can read these values while it builds. Turn this on only if a pull request build cannot work without a stored value.",
-                    "verificationPromptedValuesRequireApproval": "Require approval before a verification uses prompted values",
-                    "verificationPromptedValuesRequireApprovalHelp": "A verification gets your prompted values only when the change touches no build file, or after you approve it.",
+                    "reclaimDisk": "Giải phóng đĩa runner trước khi build",
+                    "reclaimDiskHelp": "Xóa các công cụ cài sẵn mà bản dựng không cần, để image lớn vừa với runner.",
+                    "attestations": "Xuất bản chứng thực nguồn gốc bản dựng (attestation)",
+                    "attestationsHelp": "Chỉ dành cho kho mã công khai. Bất kỳ ai cũng có thể kiểm tra image được build ở đâu.",
+                    "allowBuildValuesOnPullRequests": "Gửi các giá trị build đã lưu đến pull request",
+                    "allowBuildValuesOnPullRequestsHelp": "Tắt theo mặc định. Khi tắt, pull request từ kho mã này được build mà không có các giá trị đã lưu.",
+                    "allowBuildValuesOnPullRequestsWarning": "Mọi mã trong một pull request đều có thể đọc các giá trị này trong khi build. Chỉ bật tùy chọn này nếu bản dựng của pull request không thể hoạt động khi thiếu giá trị đã lưu.",
+                    "verificationPromptedValuesRequireApproval": "Yêu cầu phê duyệt trước khi lượt xác minh dùng các giá trị do người dùng nhập",
+                    "verificationPromptedValuesRequireApprovalHelp": "Lượt xác minh chỉ nhận được các giá trị bạn đã nhập khi thay đổi không động đến tệp build nào, hoặc sau khi bạn phê duyệt.",
                     "errors": {
-                        "labelInvalid": "Use 1 to 64 letters, digits, dots, underscores or hyphens.",
-                        "memoryRequired": "Enter the runner memory. The memory check needs it when a label is set.",
-                        "memoryRange": "Enter a whole number from {min} to {max}.",
-                        "vcpuRange": "Enter a whole number from {min} to {max}, or leave it blank."
+                        "labelInvalid": "Dùng 1 đến 64 chữ cái, chữ số, dấu chấm, dấu gạch dưới hoặc dấu gạch nối.",
+                        "memoryRequired": "Hãy nhập bộ nhớ của runner. Bước kiểm tra bộ nhớ cần giá trị này khi đã đặt nhãn.",
+                        "memoryRange": "Nhập một số nguyên từ {min} đến {max}.",
+                        "vcpuRange": "Nhập một số nguyên từ {min} đến {max}, hoặc để trống."
                     },
-                    "save": "Save",
-                    "cancel": "Cancel",
-                    "saved": "Build settings saved. They apply to the next Build.",
-                    "saveFailed": "The Build settings could not be saved. Try again.",
-                    "viewerDisabled": "Only members who can edit this App can change its Build settings."
+                    "save": "Lưu",
+                    "cancel": "Hủy",
+                    "saved": "Đã lưu cài đặt build. Chúng áp dụng cho bản dựng tiếp theo.",
+                    "saveFailed": "Không thể lưu cài đặt build. Hãy thử lại.",
+                    "viewerDisabled": "Chỉ những thành viên có thể chỉnh sửa ứng dụng này mới có thể thay đổi cài đặt build của nó."
                 }
             },
             "appsTierEligibility": {
                 "reasons": {
-                    "emailUnverified": "Verify the email address of your account first.",
-                    "planRequired": "Ever Works Apps needs a paid plan.",
-                    "ownerQuarantined": "An App of this account is quarantined.",
-                    "capReached": "This account already runs as many Apps on Ever Works Apps as it may.",
-                    "eligibilityUnavailable": "Eligibility could not be checked right now; try again in a few minutes.",
-                    "unknown": "Not eligible ({reason})."
+                    "emailUnverified": "Trước tiên, hãy xác minh địa chỉ email của tài khoản bạn.",
+                    "planRequired": "Ever Works Apps cần có gói trả phí.",
+                    "ownerQuarantined": "Một ứng dụng của tài khoản này đã bị cách ly.",
+                    "capReached": "Tài khoản này đã chạy đủ số ứng dụng được phép trên Ever Works Apps.",
+                    "eligibilityUnavailable": "Hiện không thể kiểm tra điều kiện sử dụng; hãy thử lại sau vài phút.",
+                    "unknown": "Không đủ điều kiện ({reason})."
+                },
+                "hints": {
+                    "capReachedPaidPlan": "Gói trả phí cho phép nhiều ứng dụng hơn trên Ever Works Apps. Hãy nâng cấp gói của bạn để nâng giới hạn này."
                 }
             },
             "appDeploy": {

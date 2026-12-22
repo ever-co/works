@@ -6346,23 +6346,129 @@
             "createButton": "צור עבודה"
         },
         "workDetail": {
+            "pause": {
+                "badge": "מושהה",
+                "badgeTooltip": "מושהה: שום דבר חדש לא יתחיל עבור ה-Work הזה עד שיחודש",
+                "pause": "השהה",
+                "resume": "המשך",
+                "dialogTitle": "השהיית {name}",
+                "dialogDescription": "כל מה שכבר פועל יסתיים. שום דבר חדש לא יתחיל עבור ה-Work הזה (עדכונים מתוזמנים, סנכרונים, בדיקות, הרצות סוכנים עבור המשימות שלו) עד שתחדש אותו.",
+                "reasonLabel": "הערה (אופציונלי)",
+                "reasonPlaceholder": "סיבת ההשהיה",
+                "cancel": "ביטול",
+                "confirm": "השהה את ה-Work",
+                "pausedToast": "{name} מושהה",
+                "resumedToast": "{name} פועל שוב",
+                "resumedToastReleased": "{name} פועל שוב, {count, plural, one {הרצה אחת שהמתינה שוחררה} two {שתי הרצות שהמתינו שוחררו} other {# הרצות שהמתינו שוחררו}}",
+                "pauseError": "לא ניתן היה להשהות את ה-Work",
+                "resumeError": "לא ניתן היה לחדש את ה-Work"
+            },
             "appCost": {
-                "unknown": "Unknown",
-                "tasksTitle": "This month's costliest changes",
-                "tasksHint": "What each change cost, with its runs and receipts, is on its Task's Cost section.",
-                "untitledTask": "Untitled Task",
-                "openTaskCost": "Open the Cost section of {title}"
+                "title": "ההוצאה החודש",
+                "loading": "טוען הוצאות…",
+                "unavailable": "לא ניתן היה לקרוא את ההוצאות.",
+                "spend": "הוצא",
+                "cap": "תקציב חודשי",
+                "remaining": "נותר",
+                "noBudget": "לא הוגדר תקציב חודשי עבור ה-Work הזה.",
+                "unknown": "לא ידוע",
+                "tasksTitle": "השינויים היקרים ביותר החודש",
+                "tasksHint": "העלות של כל שינוי, עם ההרצות והקבלות שלו, מופיעה באזור העלות של המשימה שלו.",
+                "untitledTask": "משימה ללא כותרת",
+                "openTaskCost": "פתח את אזור העלות של {title}",
+                "alert": {
+                    "75": "נוצלו 75% מהתקציב",
+                    "90": "נוצלו 90% מהתקציב",
+                    "100": "התקציב נוצל במלואו",
+                    "none": "במסגרת התקציב",
+                    "overage": "מעל התקציב (חריגה מותרת)"
+                }
+            },
+            "appProvisioning": {
+                "title": "הקצאה",
+                "headline": {
+                    "notStarted": "עדיין לא הוקצה. ההקצאה בודקת את המאגר וכותבת את מפרט ה-App שלו (.works/works.yml) באמצעות בקשת משיכה.",
+                    "blueprintSpec": "לא נדרשת: המפרט של האפליקציה הזאת מגיע מה-Blueprint שלה.",
+                    "autoProvisionOff": "לא התחילה: ההקצאה האוטומטית הייתה כבויה כשה-App Work הזה נוצר.",
+                    "awaitingOwner": "ממתינה שבעל ה-Work יתחיל אותה.",
+                    "queued": "בתור: ממתינה שהסוכן שלה יתחיל.",
+                    "running": "ההקצאה פועלת.",
+                    "inReview": "בקשת משיכה עם מפרט ה-App מוכנה לבדיקה.",
+                    "blocked": "ההקצאה חסומה וזקוקה לתשובתך במשימה.",
+                    "succeeded": "ההקצאה הושלמה.",
+                    "cancelled": "ההקצאה האחרונה בוטלה."
+                },
+                "trigger": {
+                    "autoCreate": "התחילה כשה-App Work נוצר.",
+                    "manual": "הופעלה על ידי חבר.",
+                    "smokeFailed": "התחילה כי בדיקות ה-smoke נכשלו אחרי סנכרון עם מאגר המקור.",
+                    "targetUpdated": "התחילה כי יעד הפריסה השתנה.",
+                    "buildFailed": "התחילה כי הבנייה או האתחול של מפרט ה-App שמוזג נכשלו."
+                },
+                "status": {
+                    "backlog": "תור המתנה",
+                    "todo": "משימות לביצוע",
+                    "inProgress": "בתהליך",
+                    "inReview": "בביקורת",
+                    "blocked": "חסום",
+                    "done": "הושלם",
+                    "cancelled": "בוטל",
+                    "unknown": "לא ידוע"
+                },
+                "banner": {
+                    "upstreamBroke": "הסנכרון האחרון עם מאגר המקור שבר את בדיקות ה-smoke של האפליקציה הזאת. משימת הקצאה מחדש בודקת מה השתנה במאגר המקור."
+                },
+                "awaitingOwnerNote": "ההתחלה מריצה את הסוכן של הבעלים עם האישורים של הבעלים, ולכן רק הבעלים יכולים ללחוץ על \"הרץ\" במשימה.",
+                "openTask": "פתח את המשימה {slug}",
+                "openPullRequest": "פתח את בקשת המשיכה",
+                "actions": {
+                    "provision": "הקצה",
+                    "reprovision": "הקצה מחדש",
+                    "restart": "התחל מההתחלה",
+                    "cancel": "בטל"
+                },
+                "dialog": {
+                    "back": "חזור",
+                    "start": {
+                        "title": "להקצות את ה-App Work הזה?",
+                        "description": "סוכן בודק את המאגר ופותח בקשת משיכה שכותבת רק את .works/works.yml ואת .works/overlay/. שום דבר אחר במאגר לא משתנה, ושום דבר לא ממוזג בלעדיך.",
+                        "confirm": "הקצה"
+                    },
+                    "restart": {
+                        "title": "להתחיל את ההקצאה מההתחלה?",
+                        "description": "משימת הקצאה כבר פתוחה. התחלה מההתחלה פותחת משימת הקצאה חדשה; המשימה הפתוחה נשארת כפי שהיא, לכן בטל אותה אם אינך זקוק לה עוד.",
+                        "confirm": "התחל מההתחלה"
+                    },
+                    "cancel": {
+                        "title": "לבטל את ההקצאה?",
+                        "description": "ההקצאה הפועלת נעצרת והמשימה שלה מבוטלת. כל מה שכבר נדחף נשאר בענף שלה; שום בקשת משיכה לא ממוזגת.",
+                        "confirm": "בטל את ההקצאה"
+                    }
+                },
+                "toasts": {
+                    "start": "ההקצאה התחילה.",
+                    "restart": "ההקצאה התחילה מההתחלה.",
+                    "cancel": "ההקצאה בוטלה."
+                },
+                "errors": {
+                    "alreadyProvisioning": "משימת הקצאה כבר פתוחה.",
+                    "nothingToCancel": "אין הקצאה פועלת.",
+                    "cancelRefused": "לא ניתן היה לבטל את משימת ההקצאה. פתח את המשימה כדי לראות מדוע.",
+                    "notAppWork": "אפשר להקצות רק App Works.",
+                    "notFound": "ה-Work הזה לא נמצא.",
+                    "failed": "זה לא הצליח. נסה שוב בעוד רגע."
+                }
             },
             "missions": {
-                "title": "Missions",
-                "subtitle": "Your Missions that relate to this Work. Missions never own Works — these are references.",
+                "title": "יוזמות",
+                "subtitle": "היוזמות שלך שקשורות ל-Work הזה. יוזמות אף פעם אינן הבעלים של Works: אלה רק הפניות.",
                 "relations": {
-                    "created": "Created",
-                    "improves": "Improves",
-                    "operates": "Operates",
-                    "markets": "Markets",
-                    "researches": "Researches",
-                    "retires": "Retires"
+                    "created": "יצירה",
+                    "improves": "שיפור",
+                    "operates": "תפעול",
+                    "markets": "שיווק",
+                    "researches": "מחקר",
+                    "retires": "הוצאה משימוש"
                 }
             },
             "agentsDropdown": {
@@ -6930,48 +7036,48 @@
                 "dataRepository": "מאגר נתונים"
             },
             "activity": {
-                "title": "Activity Feed",
+                "title": "פיד פעילות",
                 "subtitle": "כל מה שקורה בעבודה זו",
                 "noActivity": "עדיין אין פעילות",
                 "created": "עבודה נוצרה",
                 "workCreated": "העבודה נוצרה בהצלחה",
                 "justNow": "רק עכשיו",
                 "empty": {
-                    "title": "No activity yet",
-                    "body": "Run a generation, add an item, or wait for visitors to see events here."
+                    "title": "עדיין אין פעילות",
+                    "body": "הפעל יצירה, הוסף פריט או המתן למבקרים כדי לראות כאן אירועים."
                 },
                 "actions": {
-                    "refresh": "Refresh",
+                    "refresh": "רענן",
                     "viewAll": "View all",
                     "loadMore": "טען עוד",
                     "loadingMore": "טוען…"
                 },
                 "filters": {
-                    "label": "Filter by category",
-                    "all": "All",
-                    "generation": "Generation",
-                    "items": "Items",
-                    "deployment": "Deployment",
-                    "settings": "Settings",
-                    "comparisons": "Comparisons",
-                    "communityPr": "Community PR",
-                    "users": "Users",
-                    "submissions": "Submissions",
-                    "reports": "Reports",
-                    "sync": "Sync"
+                    "label": "סינון לפי קטגוריה",
+                    "all": "הכל",
+                    "generation": "יצירה",
+                    "items": "פריטים",
+                    "deployment": "פריסה",
+                    "settings": "הגדרות",
+                    "comparisons": "השוואות",
+                    "communityPr": "PR קהילתי",
+                    "users": "משתמשים",
+                    "submissions": "הגשות",
+                    "reports": "דיווחים",
+                    "sync": "סנכרון"
                 },
                 "degraded": {
                     "title": {
-                        "not_provisioned": "Deployed-site events not yet available",
-                        "disabled": "Deployed-site sync is turned off in Settings",
-                        "timeout": "Deployed-site events temporarily unavailable",
-                        "unauthorized": "Deployed-site rejected the request",
-                        "upstream_5xx": "Deployed-site is currently unreachable",
-                        "network": "Network error reaching the deployed site",
-                        "parse_error": "Unexpected response from the deployed site"
+                        "not_provisioned": "אירועי האתר הפרוס עדיין אינם זמינים",
+                        "disabled": "הסנכרון עם האתר הפרוס כבוי בהגדרות",
+                        "timeout": "אירועי האתר הפרוס אינם זמינים זמנית",
+                        "unauthorized": "האתר הפרוס דחה את הבקשה",
+                        "upstream_5xx": "האתר הפרוס אינו נגיש כרגע",
+                        "network": "שגיאת רשת בגישה לאתר הפרוס",
+                        "parse_error": "תגובה לא צפויה מהאתר הפרוס"
                     },
-                    "lastSuccess": "Last successful sync: {time}",
-                    "lastSuccessNever": "Never synced. Will retry on next deploy.",
+                    "lastSuccess": "סנכרון מוצלח אחרון: {time}",
+                    "lastSuccessNever": "מעולם לא סונכרן. ניסיון נוסף יתבצע בפריסה הבאה.",
                     "action": {
                         "not_provisioned": "הפעל מחדש את אתר התיקיה עם נקודת הקצה העדכנית ביותר של זרם הפעילות.",
                         "disabled": "הפעל סנכרון פעילות בהגדרות כדי לאסוף אירועי אתר.",
@@ -6983,7 +7089,7 @@
                     }
                 },
                 "entry": {
-                    "itemsSummary": "{added, plural, =0 {} other {# added}} {updated, plural, =0 {} other {# updated}}"
+                    "itemsSummary": "{added, plural, =0 {} one {נוסף פריט אחד} two {נוספו שני פריטים} other {נוספו # פריטים}} {updated, plural, =0 {} one {עודכן פריט אחד} two {עודכנו שני פריטים} other {עודכנו # פריטים}}"
                 }
             },
             "items": {
@@ -6995,7 +7101,7 @@
                 "searchPlaceholder": "חפש פריטים...",
                 "allCategories": "כל הקטגוריות",
                 "showing": "מציג {current} מתוך {total} פריטים",
-                "loadingFromRepo": "Please wait, we are loading your items from the data repository of this Work…",
+                "loadingFromRepo": "נא להמתין, הפריטים שלך נטענים ממאגר הנתונים של ה-Work הזה…",
                 "noMatch": "אין פריטים התואמים את קריטריוני החיפוש",
                 "source": "מקור",
                 "viewOnWebsite": "הצג באתר",
@@ -7461,60 +7567,60 @@
             "upstream": {
                 "tabName": "מאגר המקור",
                 "refusals": {
-                    "archived": "{upstream} is archived and no longer accepts pull requests.",
-                    "collaboratorsOnly": "{upstream} only accepts pull requests from collaborators right now.",
-                    "blocked": "GitHub refused: your account can't open pull requests on {upstream}.",
-                    "networkMismatch": "This fork is no longer connected to {upstream} on GitHub.",
-                    "aiNotAccepted": "{upstream} asks contributors not to submit AI-generated changes.",
-                    "dcoRequired": "{upstream} requires you to sign off each commit yourself. Ever Works never adds a sign-off for you.",
-                    "tooLarge": "This change is too large to propose upstream ({lines} changed lines; limit {limit}). Split it into smaller Tasks first.",
-                    "rateLimited": "You can open {count, plural, one {# pull request} other {# pull requests}} on {upstream} per day. Next one available at {time}.",
-                    "doesNotPort": "This change depends on customisations in your fork that {upstream} doesn't have.",
-                    "checksRed": "A check {upstream} documents failed: {command}.",
-                    "tooManyExtraFiles": "The prepared change touches more files than the original change.",
-                    "connectionScope": "Your GitHub connection needs permission to open pull requests. Reconnect GitHub.",
-                    "notForkPusher": "Only someone whose GitHub account can push to {fork} can propose upstream.",
-                    "notFork": "Only a fork can propose changes upstream. This App Work links to {upstream} instead of forking it.",
+                    "archived": "{upstream} נמצא בארכיון ואינו מקבל עוד בקשות משיכה.",
+                    "collaboratorsOnly": "{upstream} מקבל כרגע בקשות משיכה רק ממשתפי פעולה.",
+                    "blocked": "GitHub סירב: החשבון שלך אינו יכול לפתוח בקשות משיכה אל {upstream}.",
+                    "networkMismatch": "הפורק הזה כבר אינו מחובר אל {upstream} ב-GitHub.",
+                    "aiNotAccepted": "{upstream} מבקש מתורמים לא להגיש שינויים שנוצרו בידי AI.",
+                    "dcoRequired": "{upstream} דורש שתחתום בעצמך (sign-off) על כל קומיט. Ever Works אף פעם לא מוסיף את החתימה הזו בשמך.",
+                    "tooLarge": "השינוי הזה גדול מכדי להציע אותו למאגר המקור (שורות ששונו: {lines}, המגבלה: {limit}). פצל אותו קודם למשימות קטנות יותר.",
+                    "rateLimited": "אפשר לפתוח {count, plural, one {בקשת משיכה אחת} two {שתי בקשות משיכה} other {# בקשות משיכה}} ביום אל {upstream}. הבאה תהיה זמינה ב-{time}.",
+                    "doesNotPort": "השינוי הזה תלוי בהתאמות אישיות בפורק שלך שאינן קיימות אצל {upstream}.",
+                    "checksRed": "נכשלה בדיקה שמתועדת אצל {upstream}: {command}.",
+                    "tooManyExtraFiles": "השינוי שהוכן נוגע ביותר קבצים מהשינוי המקורי.",
+                    "connectionScope": "החיבור שלך ל-GitHub זקוק להרשאה לפתוח בקשות משיכה. חבר מחדש את GitHub.",
+                    "notForkPusher": "רק מי שחשבון ה-GitHub שלו יכול לדחוף (push) אל {fork} יכול להציע שינויים למאגר המקור.",
+                    "notFork": "רק פורק יכול להציע שינויים למאגר המקור. ה-App Work הזה מקושר אל {upstream} ואינו פורק שלו.",
                     "disabled": "בקשות משיכה למאגר המקור כבויות בסביבת העבודה הזו. מנהל יכול להפעיל אותן.",
-                    "sourceNotMerged": "This change has to be merged into your fork before it can be proposed upstream.",
-                    "excludedPath": "This change touches {path}, which {upstream} asks contributors not to change.",
-                    "secretDetected": "Something in this change looks like a secret. Remove it before proposing it upstream.",
-                    "notSingleCommit": "Proposing upstream needs a single commit; this change has {count, plural, one {# commit} other {# commits}}.",
-                    "fingerprintMismatch": "The change is no longer the one that was approved. Review it and approve it again.",
-                    "approvalExpired": "The approval expired before the pull request was opened. Approve it again.",
-                    "timedOut": "Preparation took too long.",
-                    "providerUnsupported": "{upstream}'s host does not support opening pull requests from Ever Works yet.",
-                    "publishingOff": "Publishing is switched off in your autonomy settings, so Ever Works didn't open this pull request. Turn publishing on, then propose it again.",
-                    "pullRequestsDisabled": "{upstream} has switched pull requests off, so nothing can be opened there right now.",
-                    "outsideContributorCap": "{upstream} limits how many pull requests people outside the project can have open at once, and you've reached it. Close or merge one of yours there, then try again.",
-                    "platformCapReached": "Ever Works has opened its daily limit of {count, plural, one {# pull request} other {# pull requests}} on {upstream}. Next one available at {time}.",
-                    "maintainerOptOut": "{upstream} asks not to receive automated contributions, so Ever Works won't open a pull request there.",
-                    "deniedUpstream": "Ever Works has been asked not to open pull requests on {upstream}.",
-                    "reportInvalid": "The preparation run didn't report what it found, so nothing was proposed. Try again."
+                    "sourceNotMerged": "צריך למזג את השינוי הזה לפורק שלך לפני שאפשר להציע אותו למאגר המקור.",
+                    "excludedPath": "השינוי הזה נוגע בנתיב {path}. {upstream} מבקש מתורמים לא לשנות אותו.",
+                    "secretDetected": "משהו בשינוי הזה נראה כמו סוד. הסר אותו לפני שתציע את השינוי למאגר המקור.",
+                    "notSingleCommit": "הצעה למאגר המקור דורשת קומיט יחיד, ובשינוי הזה יש {count, plural, one {קומיט אחד} two {שני קומיטים} other {# קומיטים}}.",
+                    "fingerprintMismatch": "השינוי כבר אינו זה שאושר. בדוק אותו ואשר אותו שוב.",
+                    "approvalExpired": "תוקף האישור פג לפני שבקשת המשיכה נפתחה. אשר אותה שוב.",
+                    "timedOut": "ההכנה נמשכה זמן רב מדי.",
+                    "providerUnsupported": "השירות שמארח את {upstream} עדיין אינו תומך בפתיחת בקשות משיכה מ-Ever Works.",
+                    "publishingOff": "הפרסום כבוי בהגדרות האוטונומיה שלך, ולכן Ever Works לא פתח את בקשת המשיכה הזו. הפעל את הפרסום ואז הצע אותה שוב.",
+                    "pullRequestsDisabled": "{upstream} כיבה את בקשות המשיכה, ולכן אי אפשר לפתוח שם דבר כרגע.",
+                    "outsideContributorCap": "{upstream} מגביל את מספר בקשות המשיכה שאנשים מחוץ לפרויקט יכולים להחזיק פתוחות בו-זמנית, והגעת למגבלה. סגור או מזג שם אחת מהבקשות שלך ונסה שוב.",
+                    "platformCapReached": "Ever Works הגיע למגבלה היומית שלו אל {upstream}: {count, plural, one {בקשת משיכה אחת} two {שתי בקשות משיכה} other {# בקשות משיכה}}. הבאה תהיה זמינה ב-{time}.",
+                    "maintainerOptOut": "{upstream} מבקש לא לקבל תרומות אוטומטיות, ולכן Ever Works לא יפתח שם בקשת משיכה.",
+                    "deniedUpstream": "Ever Works התבקש לא לפתוח בקשות משיכה אל {upstream}.",
+                    "reportInvalid": "הרצת ההכנה לא דיווחה מה מצאה, ולכן לא הוצע דבר. נסה שוב."
                 },
                 "pullRequests": {
-                    "title": "Upstream pull requests",
-                    "description": "Changes from this App Work offered to the upstream project, with their state there.",
-                    "theUpstream": "the upstream project",
-                    "empty": "No upstream pull requests yet.",
-                    "loadFailed": "Upstream pull requests couldn't be loaded. Reload the page to try again.",
-                    "privateCopy": "A private copy isn't connected to {upstream} on GitHub, so it can't propose pull requests there. Use a fork to contribute.",
-                    "draft": "Draft",
-                    "openedDirectly": "Opened directly",
-                    "opensInNewTab": "(opens in a new tab)",
-                    "head": "From {head}",
+                    "title": "בקשות משיכה למאגר המקור",
+                    "description": "שינויים מה-App Work הזה שהוצעו למאגר המקור, עם המצב שלהם שם.",
+                    "theUpstream": "מאגר המקור",
+                    "empty": "עדיין אין בקשות משיכה למאגר המקור.",
+                    "loadFailed": "לא ניתן היה לטעון את בקשות המשיכה למאגר המקור. טען מחדש את העמוד כדי לנסות שוב.",
+                    "privateCopy": "עותק פרטי אינו מחובר אל {upstream} ב-GitHub, ולכן אינו יכול להציע שם בקשות משיכה. השתמש בפורק כדי לתרום.",
+                    "draft": "טיוטה",
+                    "openedDirectly": "נפתחה ישירות",
+                    "opensInNewTab": "(נפתח בכרטיסייה חדשה)",
+                    "head": "מהענף {head}",
                     "states": {
-                        "preparing": "Preparing",
-                        "needs_signature": "Needs your signature",
-                        "awaiting_approval": "Awaiting your approval",
-                        "opening": "Opening",
-                        "open": "Open",
-                        "merged": "Merged",
-                        "closed": "Closed",
-                        "refused": "Refused",
-                        "failed": "Failed",
-                        "expired": "Expired",
-                        "withdrawn": "Withdrawn"
+                        "preparing": "בהכנה",
+                        "needs_signature": "דורשת את חתימתך",
+                        "awaiting_approval": "ממתינה לאישורך",
+                        "opening": "נפתחת",
+                        "open": "פתוחה",
+                        "merged": "מוזגה",
+                        "closed": "סגורה",
+                        "refused": "נדחתה",
+                        "failed": "נכשלה",
+                        "expired": "פג תוקפה",
+                        "withdrawn": "בוטלה"
                     }
                 }
             },
@@ -7576,21 +7682,21 @@
                     "enableBuildWorkflow": "הפעל את תהליך העבודה של הבנייה"
                 },
                 "editAccessRequired": "דרושה לך הרשאת עריכה לעבודת ה-App הזו כדי לעשות זאת.",
-                "resultPullRequestMerged": "{count, plural, =1 {Sync pull request merged (1 commit)} other {Sync pull request merged (# commits)}}",
+                "resultPullRequestMerged": "{count, plural, =1 {בקשת המשיכה לסנכרון מוזגה (קומיט אחד)} two {בקשת המשיכה לסנכרון מוזגה (שני קומיטים)} other {בקשת המשיכה לסנכרון מוזגה (# קומיטים)}}",
                 "workflowHold": {
-                    "title": "Upstream changed {count, plural, =1 {1 workflow file} other {# workflow files}}. Nothing was synced.",
-                    "incomplete": "Upstream's changes are too large to check every file for workflow changes. Nothing was synced.",
-                    "explain": "Syncing lets these workflows run in this repository with its secrets. Review the changes first.",
-                    "review": "Review the changes",
-                    "syncAnyway": "Sync anyway",
-                    "confirm": "Sync anyway? These workflows can run with this repository's secrets.",
-                    "confirmYes": "Yes, sync anyway",
-                    "cancel": "Cancel",
+                    "title": "מאגר המקור שינה {count, plural, =1 {קובץ תהליך עבודה אחד} two {שני קובצי תהליך עבודה} other {# קובצי תהליך עבודה}}. דבר לא סונכרן.",
+                    "incomplete": "השינויים במאגר המקור גדולים מכדי לבדוק בכל קובץ אם יש שינויים בתהליכי עבודה. דבר לא סונכרן.",
+                    "explain": "הסנכרון מאפשר לתהליכי העבודה האלה לרוץ במאגר הזה עם הסודות שלו. בדוק קודם את השינויים.",
+                    "review": "בדוק את השינויים",
+                    "syncAnyway": "סנכרן בכל זאת",
+                    "confirm": "לסנכרן בכל זאת? תהליכי העבודה האלה יכולים לרוץ עם הסודות של המאגר הזה.",
+                    "confirmYes": "כן, סנכרן בכל זאת",
+                    "cancel": "ביטול",
                     "ownerOnly": "רק הבעלים של ה-Work או אחד הבעלים של הארגון שלו יכולים לקבל שינויים בתהליכי עבודה ממאגר המקור.",
                     "released": "השינויים האלה בתהליכי העבודה ממאגר המקור התקבלו {ago}.",
                     "confirmationRequired": "מאגר המקור שינה קובצי תהליך עבודה. הבעלים של ה-Work או אחד הבעלים של הארגון שלו חייבים לבדוק אותם לפני שאפשר לסנכרן את ה-App Work הזה.",
-                    "changed": "Upstream moved since you reviewed it. Review the new changes first.",
-                    "noHold": "No upstream workflow change is waiting for review.",
+                    "changed": "מאגר המקור השתנה מאז שבדקת אותו. בדוק קודם את השינויים החדשים.",
+                    "noHold": "אין שינוי בתהליכי עבודה ממאגר המקור שממתין לבדיקה.",
                     "ownerRequired": "רק הבעלים של ה-Work או אחד הבעלים של הארגון שלו יכולים לקבל שינויים בתהליכי עבודה ממאגר המקור."
                 }
             },
@@ -8589,42 +8695,42 @@
                     "copyButton": "העתק"
                 },
                 "subdomain": {
-                    "title": "Site URL / Subdomain",
-                    "description": "Your default, managed address on ever.works. Custom domains can be added below.",
-                    "loading": "Loading subdomain…",
-                    "loadFailed": "Failed to load subdomain",
-                    "loadFailedHint": "Current subdomain unavailable — retry to view or change it.",
-                    "notAllocated": "No managed subdomain yet — it will be allocated on the next deploy.",
-                    "currentLabel": "Current address",
-                    "openLink": "Open {url}",
-                    "pendingDnsBadge": "DNS propagating",
-                    "liveBadge": "Live",
-                    "editLabel": "Change subdomain",
+                    "title": "כתובת האתר / תת-דומיין",
+                    "description": "כתובת ברירת המחדל המנוהלת שלך ב-ever.works. אפשר להוסיף דומיינים מותאמים אישית למטה.",
+                    "loading": "טוען תת-דומיין…",
+                    "loadFailed": "טעינת תת-הדומיין נכשלה",
+                    "loadFailedHint": "תת-הדומיין הנוכחי אינו זמין: נסה שוב כדי להציג או לשנות אותו.",
+                    "notAllocated": "אין עדיין תת-דומיין מנוהל: הוא יוקצה בפריסה הבאה.",
+                    "currentLabel": "הכתובת הנוכחית",
+                    "openLink": "פתח את {url}",
+                    "pendingDnsBadge": "DNS בתהליך הפצה",
+                    "liveBadge": "פעיל",
+                    "editLabel": "שנה תת-דומיין",
                     "placeholder": "my-site",
-                    "saveButton": "Save",
-                    "saveSuccess": "Subdomain updated.",
-                    "saveFailed": "Failed to update subdomain",
-                    "invalidFormat": "Use 3-63 lowercase letters, digits, or hyphens (cannot start or end with a hyphen).",
+                    "saveButton": "שמור",
+                    "saveSuccess": "תת-הדומיין עודכן.",
+                    "saveFailed": "עדכון תת-הדומיין נכשל",
+                    "invalidFormat": "השתמש ב-3 עד 63 אותיות קטנות, ספרות או מקפים (אי אפשר להתחיל או לסיים במקף).",
                     "helperSuffix": ".ever.works",
-                    "readonlyHint": "Managed subdomain is read-only for this Work."
+                    "readonlyHint": "תת-הדומיין המנוהל הוא לקריאה בלבד עבור ה-Work הזה."
                 },
                 "runtimeEnvVars": {
-                    "title": "Environment variables",
-                    "description": "Per-site settings the deployed directory reads at runtime (e.g. Stripe payment keys). Only the keys listed here can be set.",
-                    "placeholderSet": "Enter a new value to replace the current one",
-                    "placeholderUnset": "Enter a value",
-                    "saveButton": "Save",
-                    "removeButton": "Remove",
-                    "saveAria": "Save {key}",
-                    "removeAria": "Remove {key}",
-                    "saveSuccess": "Environment variable saved — redeploy to apply it to the live site.",
-                    "saveFailed": "Failed to save environment variable",
-                    "removeSuccess": "Environment variable removed — redeploy to apply it to the live site.",
-                    "removeFailed": "Failed to remove environment variable",
-                    "currentSecret": "Set (value hidden)",
-                    "currentValue": "Set: {masked}",
-                    "notSet": "Not set",
-                    "hint": "Applied on the next deploy. Stored encrypted; values are never shown back in full."
+                    "title": "משתני סביבה",
+                    "description": "הגדרות לכל אתר שהמדריך הפרוס קורא בזמן ריצה (למשל מפתחות תשלום של Stripe). אפשר להגדיר רק את המפתחות המופיעים כאן.",
+                    "placeholderSet": "הזן ערך חדש שיחליף את הנוכחי",
+                    "placeholderUnset": "הזן ערך",
+                    "saveButton": "שמור",
+                    "removeButton": "הסר",
+                    "saveAria": "שמור את {key}",
+                    "removeAria": "הסר את {key}",
+                    "saveSuccess": "משתנה הסביבה נשמר: פרוס מחדש כדי להחיל אותו על האתר הפעיל.",
+                    "saveFailed": "שמירת משתנה הסביבה נכשלה",
+                    "removeSuccess": "משתנה הסביבה הוסר: פרוס מחדש כדי להחיל זאת על האתר הפעיל.",
+                    "removeFailed": "הסרת משתנה הסביבה נכשלה",
+                    "currentSecret": "מוגדר (הערך מוסתר)",
+                    "currentValue": "מוגדר: {masked}",
+                    "notSet": "לא מוגדר",
+                    "hint": "מוחל בפריסה הבאה. נשמר מוצפן; הערכים לעולם אינם מוצגים שוב במלואם."
                 }
             },
             "kb": {
@@ -9132,72 +9238,72 @@
                 }
             },
             "runsSummary": {
-                "running": "running",
-                "queued": "queued",
-                "awaiting": "awaiting input",
-                "failedLast24h": "failed (24h)"
+                "running": "בהרצה",
+                "queued": "בתור",
+                "awaiting": "בהמתנה לקלט",
+                "failedLast24h": "בכשל (24 שעות)"
             },
             "pullRequests": {
-                "title": "Pull requests",
-                "subtitle": "{count} open across this Work’s repositories",
-                "loading": "Loading pull requests…",
-                "noOpen": "No open pull requests in this repository.",
-                "repoError": "Could not list pull requests: {message}",
-                "openExternal": "Open pull request #{number} on the git provider",
+                "title": "בקשות משיכה",
+                "subtitle": "פתוחות במאגרים של ה-Work הזה: {count}",
+                "loading": "טוען בקשות משיכה…",
+                "noOpen": "אין בקשות משיכה פתוחות במאגר הזה.",
+                "repoError": "לא ניתן היה להציג את רשימת בקשות המשיכה: {message}",
+                "openExternal": "פתח את בקשת המשיכה #{number} אצל ספק ה-Git",
                 "empty": {
-                    "title": "No open pull requests",
-                    "body": "Pull requests opened on this Work’s repositories show up here, together with the agent’s review."
+                    "title": "אין בקשות משיכה פתוחות",
+                    "body": "בקשות משיכה שנפתחו במאגרים של ה-Work הזה מופיעות כאן, יחד עם הסקירה של הסוכן."
                 },
                 "roles": {
-                    "work": "main repo",
-                    "website": "website repo",
-                    "data": "data repo"
+                    "work": "מאגר ראשי",
+                    "website": "מאגר האתר",
+                    "data": "מאגר הנתונים"
                 },
                 "states": {
-                    "open": "Open",
-                    "merged": "Merged",
-                    "closed": "Closed"
+                    "open": "פתוחה",
+                    "merged": "מוזגה",
+                    "closed": "סגורה"
                 },
                 "pills": {
-                    "reviewed": "Reviewed ({count})",
-                    "notReviewed": "Not reviewed"
+                    "reviewed": "נסקרה ({count})",
+                    "notReviewed": "לא נסקרה"
                 },
                 "detail": {
-                    "loading": "Loading the diff…",
-                    "refresh": "Refresh",
-                    "requestReview": "Request agent review",
-                    "reviews": "Agent reviews",
-                    "noReviews": "No agent review recorded for this pull request yet.",
-                    "fileNotes": "{count} file notes",
-                    "notPosted": "not posted to the pull request",
-                    "diff": "Diff",
-                    "noDiff": "No file changes to show.",
-                    "truncated": "Diff truncated",
-                    "fileTruncated": "truncated"
+                    "loading": "טוען את ההבדלים…",
+                    "refresh": "רענן",
+                    "requestReview": "בקש סקירה של הסוכן",
+                    "reviews": "סקירות של הסוכן",
+                    "noReviews": "עדיין לא נרשמה סקירה של הסוכן עבור בקשת המשיכה הזו.",
+                    "fileNotes": "הערות על קבצים: {count}",
+                    "notPosted": "לא פורסמה בבקשת המשיכה",
+                    "diff": "הבדלים",
+                    "noDiff": "אין שינויים בקבצים להצגה.",
+                    "truncated": "ההבדלים קוצצו",
+                    "fileTruncated": "קוצץ"
                 },
                 "errors": {
-                    "list": "Failed to load pull requests",
-                    "diff": "Failed to load the diff",
-                    "review": "Failed to run the agent review"
+                    "list": "טעינת בקשות המשיכה נכשלה",
+                    "diff": "טעינת ההבדלים נכשלה",
+                    "review": "הרצת הסקירה של הסוכן נכשלה"
                 }
             },
             "externalEvents": {
-                "title": "External activity",
-                "subtitle": "Events ingested from the connectors for this Work — repos, trackers, docs, chat and meetings.",
-                "loading": "Loading external activity…",
-                "empty": "No external events for this Work yet. Connect a connector and claim its channel, repository or project on this Work.",
-                "emptyFiltered": "No external events from {source} for this Work.",
-                "error": "Failed to load external events",
-                "untitled": "Untitled event",
-                "openSource": "Open the original in the source system",
+                "title": "פעילות חיצונית",
+                "subtitle": "אירועים שנקלטו מהמחברים עבור ה-Work הזה: מאגרים, כלי מעקב, מסמכים, צ'אט ופגישות.",
+                "loading": "טוען פעילות חיצונית…",
+                "empty": "אין עדיין אירועים חיצוניים עבור ה-Work הזה. חבר מחבר ושייך את הערוץ, המאגר או הפרויקט שלו ל-Work הזה.",
+                "emptyFiltered": "אין אירועים חיצוניים מ-{source} עבור ה-Work הזה.",
+                "error": "טעינת האירועים החיצוניים נכשלה",
+                "untitled": "אירוע ללא כותרת",
+                "openSource": "פתח את הפריט המקורי במערכת המקור",
                 "filters": {
-                    "all": "All sources"
+                    "all": "כל המקורות"
                 }
             },
             "appSource": {
                 "relation": {
                     "upstream": "מאגר המקור: {fullName}",
-                    "fork": "Fork: {fullName}",
+                    "fork": "פורק: {fullName}",
                     "private-copy": "עותק פרטי: {fullName}",
                     "link": "מקושר: {fullName}"
                 },
@@ -9235,7 +9341,7 @@
                 },
                 "overview": {
                     "changesPaused": "המפעיל השהה שינויים באפליקציות.",
-                    "title": "App",
+                    "title": "אפליקציה",
                     "repository": "מאגר העבודה",
                     "upstream": "מאגר המקור",
                     "relationLabel": "קשר",
@@ -9249,7 +9355,7 @@
                     },
                     "relations": {
                         "link": "מקושר",
-                        "fork": "Fork",
+                        "fork": "פורק",
                         "private-copy": "עותק פרטי"
                     },
                     "appSpecLabel": "מפרט App",
@@ -9277,6 +9383,30 @@
                     "button": "שוחח על ה-App הזה"
                 },
                 "editAccessRequired": "דרושה לך הרשאת עריכה לעבודת ה-App הזו כדי לנסות שוב."
+            },
+            "appChange": {
+                "button": "בקש שינוי",
+                "title": "בקשת שינוי באפליקציה הזאת",
+                "description": "תאר את השינוי במילים שלך. סוכן מבצע אותו בענף ופותח בקשת משיכה לבדיקתך; שום דבר לא מגיע לאפליקציה הפועלת עד שבקשת המשיכה הזאת ממוזגת.",
+                "label": "מה צריך להשתנות?",
+                "placeholder": "לדוגמה: הוסף מתג למצב כהה בדף ההגדרות.",
+                "counter": "{count} / {max} תווים",
+                "cancel": "ביטול",
+                "submit": "בקש את השינוי",
+                "close": "סגור",
+                "filed": "השינוי נרשם כ-{slug}.",
+                "openTask": "פתח את המשימה",
+                "awaitingOwner": "הוא נרשם עבור הבעלים של ה-App Work, והם מחליטים מתי הוא מתחיל.",
+                "cloudPushOff": "רק הרצה באחד המחשבים שלך יכולה לפרסם את השינוי הזה; הרצה בענן משאירה אותו מקומי.",
+                "errors": {
+                    "agentRequired": "עדיין לא הוגדר סוכן שישנה את ה-App Work הזה. צור סוכן (למשל מהתבנית App Engineer) או הקצה סוכן, ואז נסה שוב.",
+                    "switchOff": "המפעיל השהה שינויים באפליקציות. המשימות וההיסטוריה שלך נשמרו; נסה שוב מאוחר יותר.",
+                    "appSpecMissing": "ל-App Work הזה אין עדיין מפרט App. מזג את בקשת המשיכה של ההגדרה שלו, ואז נסה שוב.",
+                    "agentNotEligible": "הסוכן הזה אינו יכול לשנות App Work.",
+                    "notAppWork": "ה-Work הזה אינו App Work.",
+                    "invalid": "תאר את השינוי ב-1 עד 4,000 תווים.",
+                    "generic": "לא ניתן היה לבקש את השינוי. נסה שוב."
+                }
             },
             "builds": {
                 "title": "בניות",
@@ -9337,7 +9467,7 @@
                     "buildValueNameReserved": "{name} שמור על ידי Ever Works ולא ניתן להעביר אותו לבנייה. שנה את שם רשומת הסביבה.",
                     "buildServicePortRequired": "שירות הבנייה {service} צריך פורט: Ever Works אינו יודע על איזה פורט \"{image}\" מאזין.",
                     "verificationDependencyUnsupported": "אימות עדיין לא יכול להפעיל {kind}. הבדיקה רצה על האשכול במקום זאת.",
-                    "workflowPermissionMissing": "Your GitHub connection can't write workflow files, so Ever Works can't add its build workflow. Reconnect GitHub and allow the \"workflow\" permission."
+                    "workflowPermissionMissing": "החיבור שלך ל-GitHub אינו יכול לכתוב קובצי workflow, ולכן Ever Works אינו יכול להוסיף את ה-workflow של הבנייה שלו. חבר מחדש את GitHub ואשר את ההרשאה \"workflow\"."
                 },
                 "blockedAction": {
                     "reviewPullRequest": "סקור את ה-pull request",
@@ -9503,48 +9633,51 @@
                     "open": "פתח בניות"
                 },
                 "settings": {
-                    "open": "Build settings",
-                    "title": "Build settings",
-                    "description": "How this App is built. Changes apply to the next Build.",
-                    "loading": "Loading the Build settings…",
-                    "loadFailed": "The Build settings could not be loaded. Close this dialog and try again.",
+                    "open": "הגדרות הבנייה",
+                    "title": "הגדרות הבנייה",
+                    "description": "איך האפליקציה הזאת נבנית. השינויים חלים על הבנייה הבאה.",
+                    "loading": "טוען את הגדרות הבנייה…",
+                    "loadFailed": "לא ניתן היה לטעון את הגדרות הבנייה. סגור את תיבת הדו-שיח הזאת ונסה שוב.",
                     "largerRunner": {
-                        "title": "Larger runner",
-                        "help": "Private repositories only. Use a larger runner when the build needs more memory than the standard one. Leave the label blank to use the standard runner.",
-                        "label": "Runner label",
-                        "memory": "Memory (GiB)",
-                        "vcpu": "vCPU (optional)"
+                        "title": "runner גדול יותר",
+                        "help": "למאגרים פרטיים בלבד. השתמש ב-runner גדול יותר כשהבנייה זקוקה ליותר זיכרון מזה של ה-runner הרגיל. השאר את התווית ריקה כדי להשתמש ב-runner הרגיל.",
+                        "label": "תווית ה-runner",
+                        "memory": "זיכרון (GiB)",
+                        "vcpu": "vCPU (לא חובה)"
                     },
-                    "reclaimDisk": "Reclaim runner disk before building",
-                    "reclaimDiskHelp": "Removes preinstalled tools the build does not need, so a large image fits on the runner.",
-                    "attestations": "Publish build provenance attestations",
-                    "attestationsHelp": "Public repositories only. Anyone can check where the image was built.",
-                    "allowBuildValuesOnPullRequests": "Send stored build values to pull requests",
-                    "allowBuildValuesOnPullRequestsHelp": "Off by default. Pull requests from this repository then build without the stored values.",
-                    "allowBuildValuesOnPullRequestsWarning": "Any code in a pull request can read these values while it builds. Turn this on only if a pull request build cannot work without a stored value.",
-                    "verificationPromptedValuesRequireApproval": "Require approval before a verification uses prompted values",
-                    "verificationPromptedValuesRequireApprovalHelp": "A verification gets your prompted values only when the change touches no build file, or after you approve it.",
+                    "reclaimDisk": "פנה את הדיסק של ה-runner לפני הבנייה",
+                    "reclaimDiskHelp": "מסיר כלים מותקנים מראש שהבנייה אינה צריכה, כדי שאימג' גדול ייכנס ב-runner.",
+                    "attestations": "פרסם הוכחות חתומות למקור הבנייה (attestations)",
+                    "attestationsHelp": "למאגרים ציבוריים בלבד. כל אחד יכול לבדוק היכן נבנה האימג'.",
+                    "allowBuildValuesOnPullRequests": "שלח ערכי בנייה שמורים לבקשות משיכה",
+                    "allowBuildValuesOnPullRequestsHelp": "כבוי כברירת מחדל. במצב זה בקשות משיכה מהמאגר הזה נבנות ללא הערכים השמורים.",
+                    "allowBuildValuesOnPullRequestsWarning": "כל קוד בבקשת משיכה יכול לקרוא את הערכים האלה בזמן שהיא נבנית. הפעל זאת רק אם בנייה של בקשת משיכה אינה יכולה לעבוד ללא ערך שמור.",
+                    "verificationPromptedValuesRequireApproval": "דרוש אישור לפני שאימות משתמש בערכים שהוזנו לפי בקשה",
+                    "verificationPromptedValuesRequireApprovalHelp": "אימות מקבל את הערכים שהזנת לפי בקשה רק כשהשינוי אינו נוגע באף קובץ בנייה, או אחרי שאתה מאשר אותו.",
                     "errors": {
-                        "labelInvalid": "Use 1 to 64 letters, digits, dots, underscores or hyphens.",
-                        "memoryRequired": "Enter the runner memory. The memory check needs it when a label is set.",
-                        "memoryRange": "Enter a whole number from {min} to {max}.",
-                        "vcpuRange": "Enter a whole number from {min} to {max}, or leave it blank."
+                        "labelInvalid": "השתמש ב-1 עד 64 אותיות, ספרות, נקודות, קווים תחתונים או מקפים.",
+                        "memoryRequired": "הזן את הזיכרון של ה-runner. בדיקת הזיכרון זקוקה לו כשמוגדרת תווית.",
+                        "memoryRange": "הזן מספר שלם מ-{min} עד {max}.",
+                        "vcpuRange": "הזן מספר שלם מ-{min} עד {max}, או השאר ריק."
                     },
-                    "save": "Save",
-                    "cancel": "Cancel",
-                    "saved": "Build settings saved. They apply to the next Build.",
-                    "saveFailed": "The Build settings could not be saved. Try again.",
-                    "viewerDisabled": "Only members who can edit this App can change its Build settings."
+                    "save": "שמור",
+                    "cancel": "ביטול",
+                    "saved": "הגדרות הבנייה נשמרו. הן חלות על הבנייה הבאה.",
+                    "saveFailed": "לא ניתן היה לשמור את הגדרות הבנייה. נסה שוב.",
+                    "viewerDisabled": "רק חברים שיכולים לערוך את האפליקציה הזאת יכולים לשנות את הגדרות הבנייה שלה."
                 }
             },
             "appsTierEligibility": {
                 "reasons": {
-                    "emailUnverified": "Verify the email address of your account first.",
-                    "planRequired": "Ever Works Apps needs a paid plan.",
-                    "ownerQuarantined": "An App of this account is quarantined.",
-                    "capReached": "This account already runs as many Apps on Ever Works Apps as it may.",
-                    "eligibilityUnavailable": "Eligibility could not be checked right now; try again in a few minutes.",
-                    "unknown": "Not eligible ({reason})."
+                    "emailUnverified": "אמת תחילה את כתובת האימייל של החשבון שלך.",
+                    "planRequired": "Ever Works Apps דורש תוכנית בתשלום.",
+                    "ownerQuarantined": "אפליקציה של החשבון הזה נמצאת בהסגר.",
+                    "capReached": "החשבון הזה כבר מריץ ב-Ever Works Apps את מספר האפליקציות המרבי המותר לו.",
+                    "eligibilityUnavailable": "לא ניתן היה לבדוק את הזכאות כרגע; נסה שוב בעוד כמה דקות.",
+                    "unknown": "לא זכאי ({reason})."
+                },
+                "hints": {
+                    "capReachedPaidPlan": "תוכנית בתשלום מאפשרת יותר אפליקציות ב-Ever Works Apps. שדרג את התוכנית שלך כדי להסיר את המגבלה הזאת."
                 }
             },
             "appDeploy": {
