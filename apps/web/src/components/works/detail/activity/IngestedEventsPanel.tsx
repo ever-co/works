@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslations } from 'next-intl';
+import { useDateTimeText } from '@/components/ui/show-datetime';
 import { cn } from '@/lib/utils/cn';
 import { ExternalLink, Loader2 } from 'lucide-react';
 import { listWorkIngestedEventsAction } from '@/app/actions/works/pull-requests';
@@ -43,17 +44,13 @@ function humanizeKind(kind: string): string {
     return withoutSource.replace(/[._-]/g, ' ');
 }
 
-function formatWhen(value: string): string {
-    const date = new Date(value);
-    return Number.isNaN(date.getTime()) ? value : date.toLocaleString();
-}
-
 export function IngestedEventsPanel({
     workId,
     initialEvents,
     limit = DEFAULT_LIMIT,
 }: IngestedEventsPanelProps) {
     const t = useTranslations('dashboard.workDetail.externalEvents');
+    const dateTimeText = useDateTimeText();
     const [events, setEvents] = useState<IngestedEventView[]>(initialEvents ?? []);
     const [loading, setLoading] = useState(initialEvents === undefined);
     const [error, setError] = useState<string | null>(null);
@@ -195,7 +192,7 @@ export function IngestedEventsPanel({
                                 dateTime={event.occurredAt}
                                 className="text-xs text-text-muted dark:text-text-muted-dark/70"
                             >
-                                {formatWhen(event.occurredAt)}
+                                {dateTimeText(event.occurredAt)}
                             </time>
                             {/*
                              * `sourceUrl` is external content the connector
