@@ -6,6 +6,7 @@ import { AlertTriangle, Lock, RefreshCw, Wallet } from 'lucide-react';
 import { getAgentBudgetAction } from '@/app/actions/agents';
 import { Button } from '@/components/ui/button';
 import type { AgentBudgetSnapshot } from '@/lib/api/agents';
+import { SHORT_DATE, useDateTimeText } from '@/components/ui/show-datetime';
 import { cn } from '@/lib/utils/cn';
 import { AgentBudgetCapForm } from './AgentBudgetCapForm';
 
@@ -16,6 +17,9 @@ interface Props {
     /** True when the read was refused because the viewer does not own the Agent: no retry then. */
     ownerOnly?: boolean;
 }
+
+/** The API counts a budget in whole UTC days, weeks and months. */
+const PERIOD_DATE: Intl.DateTimeFormatOptions = { ...SHORT_DATE, timeZone: 'UTC' };
 
 function formatMoney(cents: number, currency: string, locale: string): string {
     try {
@@ -44,10 +48,6 @@ function formatShare(percent: number, locale: string): string {
         minimumFractionDigits: 1,
         maximumFractionDigits: 1,
     }).format(percent / 100);
-}
-
-function formatDay(isoDate: string, locale: string): string {
-    return new Date(isoDate).toLocaleDateString(locale);
 }
 
 function BudgetHeading() {
@@ -124,6 +124,7 @@ export function AgentBudgetsClient({ agentId, initial, ownerOnly = false }: Prop
     const t = useTranslations('dashboard.agentsPage.budgets');
     const locale = useLocale();
     const [snapshot, setSnapshot] = useState(initial);
+    const dateTimeText = useDateTimeText();
     const [pending, startTransition] = useTransition();
 
     const refresh = () => {
@@ -143,8 +144,8 @@ export function AgentBudgetsClient({ agentId, initial, ownerOnly = false }: Prop
         snapshot.capCents && snapshot.capCents > 0
             ? Math.min(100, (snapshot.currentSpendCents / snapshot.capCents) * 100)
             : null;
-    const periodStart = formatDay(snapshot.periodStart, locale);
-    const periodEnd = formatDay(snapshot.periodEnd, locale);
+    const periodStart = dateTimeText(snapshot.periodStart, PERIOD_DATE);
+    const periodEnd = dateTimeText(snapshot.periodEnd, PERIOD_DATE);
 
     return (
         <div className="p-6 max-w-screen-2xl mx-auto space-y-4">

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
+import { SHORT_DATE, useDateTimeText } from '@/components/ui/show-datetime';
 import { cn } from '@/lib/utils/cn';
 import { useChatContext } from './ChatProvider';
 import { MessageSquare, Trash2, ArrowLeft, Loader2 } from 'lucide-react';
@@ -13,6 +14,7 @@ interface ChatHistoryProps {
 
 export function ChatHistory({ onClose }: ChatHistoryProps) {
     const t = useTranslations('dashboard.aiChat');
+    const dateTimeText = useDateTimeText();
     const {
         conversations,
         conversationsLoading,
@@ -45,6 +47,7 @@ export function ChatHistory({ onClose }: ChatHistoryProps) {
             today: t('historyToday'),
             yesterday: t('historyYesterday'),
             daysAgo: (days) => t('historyDaysAgo', { days }),
+            date: dateTimeText(dateStr, SHORT_DATE),
         });
 
     return (
