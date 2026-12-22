@@ -1986,6 +1986,23 @@
             "skillsBlock": {
                 "title": "Skills",
                 "subtitle": "Skills your Agents can use — installed, available in the catalog, and custom ones you wrote."
+            },
+            "overview": {
+                "noTitle": "कोई पदनाम तय नहीं है",
+                "scope": "स्कोप: {scope}",
+                "defaultModel": "डिफ़ॉल्ट मॉडल",
+                "heartbeat": "हार्टबीट",
+                "manual": "मैन्युअल",
+                "idleBehavior": "निष्क्रिय रहने पर व्यवहार",
+                "lastRun": "पिछला रन",
+                "nextHeartbeat": "अगली हार्टबीट",
+                "healthy": "ठीक चल रहा है",
+                "failing": "हाल के रन विफल हो रहे हैं",
+                "errorCount": "{count, plural, one {# त्रुटि} other {# त्रुटियाँ}}",
+                "pausesAfter": "{count, plural, one {# विफलता के बाद रुकता है} other {लगातार # विफलताओं के बाद रुकता है}}",
+                "lastRunStatus": "पिछला रन: {status}",
+                "capabilities": "क्षमताएँ",
+                "capabilitiesEmpty": "अभी तक कोई क्षमता तय नहीं की गई है।"
             }
         },
         "runsPage": {

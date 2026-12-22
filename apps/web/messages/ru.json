@@ -1986,6 +1986,23 @@
             "skillsBlock": {
                 "title": "Skills",
                 "subtitle": "Skills your Agents can use — installed, available in the catalog, and custom ones you wrote."
+            },
+            "overview": {
+                "noTitle": "Должность не указана",
+                "scope": "Область действия: {scope}",
+                "defaultModel": "модель по умолчанию",
+                "heartbeat": "Сигнал",
+                "manual": "Вручную",
+                "idleBehavior": "Поведение при простое",
+                "lastRun": "Последний запуск",
+                "nextHeartbeat": "Следующий сигнал",
+                "healthy": "Исправен",
+                "failing": "Последние запуски завершаются с ошибкой",
+                "errorCount": "{count, plural, one {# ошибка} few {# ошибки} many {# ошибок} other {# ошибки}}",
+                "pausesAfter": "{count, plural, one {приостанавливается после # сбоя подряд} few {приостанавливается после # сбоев подряд} many {приостанавливается после # сбоев подряд} other {приостанавливается после # сбоя подряд}}",
+                "lastRunStatus": "последний запуск: {status}",
+                "capabilities": "Возможности",
+                "capabilitiesEmpty": "Возможности пока не указаны."
             }
         },
         "runsPage": {

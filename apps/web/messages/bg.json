@@ -2017,6 +2017,23 @@
             "skillsBlock": {
                 "title": "Skills",
                 "subtitle": "Skills your Agents can use — installed, available in the catalog, and custom ones you wrote."
+            },
+            "overview": {
+                "noTitle": "Няма зададена длъжност",
+                "scope": "Обхват: {scope}",
+                "defaultModel": "модел по подразбиране",
+                "heartbeat": "Пулс",
+                "manual": "Ръчно",
+                "idleBehavior": "Поведение при бездействие",
+                "lastRun": "Последно изпълнение",
+                "nextHeartbeat": "Следващ пулс",
+                "healthy": "Изправен",
+                "failing": "Последните изпълнения са неуспешни",
+                "errorCount": "{count, plural, one {# грешка} other {# грешки}}",
+                "pausesAfter": "{count, plural, one {минава на пауза след # пореден неуспех} other {минава на пауза след # поредни неуспеха}}",
+                "lastRunStatus": "последно изпълнение: {status}",
+                "capabilities": "Възможности",
+                "capabilitiesEmpty": "Все още няма зададени възможности."
             }
         },
         "runsPage": {

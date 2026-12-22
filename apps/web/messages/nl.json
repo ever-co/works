@@ -1986,6 +1986,23 @@
             "skillsBlock": {
                 "title": "Skills",
                 "subtitle": "Skills your Agents can use — installed, available in the catalog, and custom ones you wrote."
+            },
+            "overview": {
+                "noTitle": "Geen functie ingesteld",
+                "scope": "Scope: {scope}",
+                "defaultModel": "standaardmodel",
+                "heartbeat": "Hartslag",
+                "manual": "Handmatig",
+                "idleBehavior": "Gedrag bij inactiviteit",
+                "lastRun": "Laatste run",
+                "nextHeartbeat": "Volgende hartslag",
+                "healthy": "Alles in orde",
+                "failing": "Recente runs mislukken",
+                "errorCount": "{count, plural, one {# fout} other {# fouten}}",
+                "pausesAfter": "{count, plural, one {pauzeert na # mislukking} other {pauzeert na # mislukkingen op rij}}",
+                "lastRunStatus": "laatste run: {status}",
+                "capabilities": "Mogelijkheden",
+                "capabilitiesEmpty": "Nog geen mogelijkheden ingesteld."
             }
         },
         "runsPage": {

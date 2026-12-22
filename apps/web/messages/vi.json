@@ -1986,6 +1986,23 @@
             "skillsBlock": {
                 "title": "Skills",
                 "subtitle": "Skills your Agents can use — installed, available in the catalog, and custom ones you wrote."
+            },
+            "overview": {
+                "noTitle": "Chưa đặt chức danh",
+                "scope": "Phạm vi: {scope}",
+                "defaultModel": "mô hình mặc định",
+                "heartbeat": "Nhịp đập",
+                "manual": "Thủ công",
+                "idleBehavior": "Hành vi khi nhàn rỗi",
+                "lastRun": "Chạy lần cuối",
+                "nextHeartbeat": "Nhịp đập tiếp theo",
+                "healthy": "Hoạt động bình thường",
+                "failing": "Các lượt chạy gần đây đang thất bại",
+                "errorCount": "{count, plural, other {# lỗi}}",
+                "pausesAfter": "{count, plural, other {tạm dừng sau # lần thất bại liên tiếp}}",
+                "lastRunStatus": "lượt chạy cuối: {status}",
+                "capabilities": "Khả năng",
+                "capabilitiesEmpty": "Chưa đặt khả năng nào."
             }
         },
         "runsPage": {

@@ -1,5 +1,22 @@
 import { describeAreaStrings } from './area-strings';
 
+/**
+ * The Agent detail page and its Settings, Activity, Inbox, Skills and Instructions tabs wrote their
+ * labels, messages and counts in English in their code, so every translated page showed them in
+ * English and no count of the bundles noticed.
+ */
+describeAreaStrings({
+    name: 'Agent pages',
+    root: 'dashboard.agentsPage',
+    groups: ['overview'],
+    sameAsEnglishIn: {
+        'overview.heartbeat': ['it', 'pt'],
+        'overview.manual': ['es', 'id', 'pt'],
+    },
+    numericValues: { count: 3, total: 40 },
+    requirePluralForms: true,
+});
+
 /** The two ends of a last run that the Agent card and the detail page showed as stored. */
 describeAreaStrings({
     name: 'Agent last run',

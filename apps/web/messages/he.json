@@ -2017,6 +2017,23 @@
             "skillsBlock": {
                 "title": "Skills",
                 "subtitle": "Skills your Agents can use — installed, available in the catalog, and custom ones you wrote."
+            },
+            "overview": {
+                "noTitle": "לא הוגדר תפקיד",
+                "scope": "היקף: {scope}",
+                "defaultModel": "מודל ברירת המחדל",
+                "heartbeat": "פעימת לב",
+                "manual": "ידני",
+                "idleBehavior": "התנהגות בזמן חוסר פעילות",
+                "lastRun": "הרצה אחרונה",
+                "nextHeartbeat": "פעימת הלב הבאה",
+                "healthy": "תקין",
+                "failing": "ההרצות האחרונות נכשלות",
+                "errorCount": "{count, plural, one {שגיאה אחת} two {שתי שגיאות} other {# שגיאות}}",
+                "pausesAfter": "{count, plural, one {מושהה אחרי כשל אחד} two {מושהה אחרי שני כשלים רצופים} other {מושהה אחרי # כשלים רצופים}}",
+                "lastRunStatus": "הרצה אחרונה: {status}",
+                "capabilities": "יכולות",
+                "capabilitiesEmpty": "עדיין לא הוגדרו יכולות."
             }
         },
         "runsPage": {

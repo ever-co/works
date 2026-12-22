@@ -1986,6 +1986,23 @@
             "skillsBlock": {
                 "title": "Skills",
                 "subtitle": "Skills your Agents can use — installed, available in the catalog, and custom ones you wrote."
+            },
+            "overview": {
+                "noTitle": "役職が未設定",
+                "scope": "スコープ: {scope}",
+                "defaultModel": "デフォルトのモデル",
+                "heartbeat": "ハートビート",
+                "manual": "手動",
+                "idleBehavior": "アイドル時の動作",
+                "lastRun": "最終実行",
+                "nextHeartbeat": "次回のハートビート",
+                "healthy": "正常",
+                "failing": "最近の実行が失敗しています",
+                "errorCount": "{count, plural, other {エラー # 件}}",
+                "pausesAfter": "{count, plural, other {# 回連続で失敗すると一時停止}}",
+                "lastRunStatus": "最終実行: {status}",
+                "capabilities": "機能",
+                "capabilitiesEmpty": "機能はまだ設定されていません。"
             }
         },
         "runsPage": {

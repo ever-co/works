@@ -1986,6 +1986,23 @@
             "skillsBlock": {
                 "title": "Skills",
                 "subtitle": "Skills your Agents can use — installed, available in the catalog, and custom ones you wrote."
+            },
+            "overview": {
+                "noTitle": "ยังไม่ได้กำหนดตำแหน่ง",
+                "scope": "ขอบเขต: {scope}",
+                "defaultModel": "โมเดลเริ่มต้น",
+                "heartbeat": "ฮาร์ตบีต",
+                "manual": "ด้วยตนเอง",
+                "idleBehavior": "พฤติกรรมเมื่อว่าง",
+                "lastRun": "รันล่าสุด",
+                "nextHeartbeat": "ฮาร์ตบีตครั้งถัดไป",
+                "healthy": "ปกติ",
+                "failing": "การรันในช่วงนี้ล้มเหลว",
+                "errorCount": "{count, plural, other {ข้อผิดพลาด # รายการ}}",
+                "pausesAfter": "{count, plural, other {หยุดชั่วคราวเมื่อล้มเหลวติดต่อกัน # ครั้ง}}",
+                "lastRunStatus": "รันล่าสุด: {status}",
+                "capabilities": "ความสามารถ",
+                "capabilitiesEmpty": "ยังไม่ได้กำหนดความสามารถ"
             }
         },
         "runsPage": {

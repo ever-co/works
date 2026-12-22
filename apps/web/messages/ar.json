@@ -2017,6 +2017,23 @@
             "skillsBlock": {
                 "title": "Skills",
                 "subtitle": "Skills your Agents can use — installed, available in the catalog, and custom ones you wrote."
+            },
+            "overview": {
+                "noTitle": "لم يُحدَّد المسمى الوظيفي",
+                "scope": "النطاق: {scope}",
+                "defaultModel": "النموذج الافتراضي",
+                "heartbeat": "نبض القلب",
+                "manual": "يدوي",
+                "idleBehavior": "السلوك عند الخمول",
+                "lastRun": "آخر تشغيل",
+                "nextHeartbeat": "نبضة القلب التالية",
+                "healthy": "سليم",
+                "failing": "التشغيلات الأخيرة تفشل",
+                "errorCount": "{count, plural, zero {لا أخطاء} one {خطأ واحد} two {خطآن} few {# أخطاء} many {# خطأً} other {# خطأ}}",
+                "pausesAfter": "{count, plural, zero {يتوقف مؤقتًا بعد # حالة فشل متتالية} one {يتوقف مؤقتًا بعد حالة فشل واحدة} two {يتوقف مؤقتًا بعد حالتي فشل متتاليتين} few {يتوقف مؤقتًا بعد # حالات فشل متتالية} many {يتوقف مؤقتًا بعد # حالة فشل متتالية} other {يتوقف مؤقتًا بعد # حالة فشل متتالية}}",
+                "lastRunStatus": "آخر تشغيل: {status}",
+                "capabilities": "القدرات",
+                "capabilitiesEmpty": "لم تُحدَّد أي قدرات بعد."
             }
         },
         "runsPage": {

@@ -2375,7 +2375,24 @@
                 }
             },
             "messageAgent": "Message {agent}",
-            "subTabsLabel": "Agents sections"
+            "subTabsLabel": "Agents sections",
+            "overview": {
+                "noTitle": "No title set",
+                "scope": "{scope} scope",
+                "defaultModel": "default model",
+                "heartbeat": "Heartbeat",
+                "manual": "Manual",
+                "idleBehavior": "Idle behavior",
+                "lastRun": "Last run",
+                "nextHeartbeat": "Next heartbeat",
+                "healthy": "Healthy",
+                "failing": "Recent runs are failing",
+                "errorCount": "{count, plural, one {# error} other {# errors}}",
+                "pausesAfter": "{count, plural, one {pauses after # consecutive failure} other {pauses after # consecutive failures}}",
+                "lastRunStatus": "last run {status}",
+                "capabilities": "Capabilities",
+                "capabilitiesEmpty": "No capabilities set yet."
+            }
         },
         "runsPage": {
             "title": "Runs",

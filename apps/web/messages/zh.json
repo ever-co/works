@@ -1986,6 +1986,23 @@
             "skillsBlock": {
                 "title": "Skills",
                 "subtitle": "Skills your Agents can use — installed, available in the catalog, and custom ones you wrote."
+            },
+            "overview": {
+                "noTitle": "未设置职位",
+                "scope": "范围：{scope}",
+                "defaultModel": "默认模型",
+                "heartbeat": "心跳",
+                "manual": "手动",
+                "idleBehavior": "空闲时的行为",
+                "lastRun": "上次运行",
+                "nextHeartbeat": "下次心跳",
+                "healthy": "正常",
+                "failing": "最近的运行出现失败",
+                "errorCount": "{count, plural, other {# 个错误}}",
+                "pausesAfter": "{count, plural, other {连续失败 # 次后暂停}}",
+                "lastRunStatus": "上次运行：{status}",
+                "capabilities": "能力",
+                "capabilitiesEmpty": "尚未设置任何能力。"
             }
         },
         "runsPage": {

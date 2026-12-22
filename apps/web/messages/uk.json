@@ -1986,6 +1986,23 @@
             "skillsBlock": {
                 "title": "Skills",
                 "subtitle": "Skills your Agents can use — installed, available in the catalog, and custom ones you wrote."
+            },
+            "overview": {
+                "noTitle": "Посаду не вказано",
+                "scope": "Обсяг дій: {scope}",
+                "defaultModel": "модель за замовчуванням",
+                "heartbeat": "Пульс",
+                "manual": "Вручну",
+                "idleBehavior": "Поведінка під час простою",
+                "lastRun": "Останній запуск",
+                "nextHeartbeat": "Наступний пульс",
+                "healthy": "Справний",
+                "failing": "Останні запуски завершуються з помилкою",
+                "errorCount": "{count, plural, one {# помилка} few {# помилки} many {# помилок} other {# помилки}}",
+                "pausesAfter": "{count, plural, one {призупиняється після # збою поспіль} few {призупиняється після # збоїв поспіль} many {призупиняється після # збоїв поспіль} other {призупиняється після # збою поспіль}}",
+                "lastRunStatus": "останній запуск: {status}",
+                "capabilities": "Можливості",
+                "capabilitiesEmpty": "Можливості ще не вказано."
             }
         },
         "runsPage": {

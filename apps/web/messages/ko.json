@@ -1986,6 +1986,23 @@
             "skillsBlock": {
                 "title": "Skills",
                 "subtitle": "Skills your Agents can use — installed, available in the catalog, and custom ones you wrote."
+            },
+            "overview": {
+                "noTitle": "설정된 직함 없음",
+                "scope": "{scope} 범위",
+                "defaultModel": "기본 모델",
+                "heartbeat": "하트비트",
+                "manual": "수동",
+                "idleBehavior": "유휴 시 동작",
+                "lastRun": "마지막 실행",
+                "nextHeartbeat": "다음 하트비트",
+                "healthy": "정상",
+                "failing": "최근 실행이 실패하고 있습니다",
+                "errorCount": "{count, plural, other {오류 #개}}",
+                "pausesAfter": "{count, plural, other {연속 #회 실패하면 일시중지}}",
+                "lastRunStatus": "마지막 실행: {status}",
+                "capabilities": "기능",
+                "capabilitiesEmpty": "아직 설정된 기능이 없습니다."
             }
         },
         "runsPage": {

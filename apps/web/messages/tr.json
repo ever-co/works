@@ -1986,6 +1986,23 @@
             "skillsBlock": {
                 "title": "Skills",
                 "subtitle": "Skills your Agents can use — installed, available in the catalog, and custom ones you wrote."
+            },
+            "overview": {
+                "noTitle": "Unvan belirtilmedi",
+                "scope": "Kapsam: {scope}",
+                "defaultModel": "varsayılan model",
+                "heartbeat": "Kalp atışı",
+                "manual": "Manuel",
+                "idleBehavior": "Boştayken davranış",
+                "lastRun": "Son çalıştırma",
+                "nextHeartbeat": "Sonraki kalp atışı",
+                "healthy": "Sağlıklı",
+                "failing": "Son çalıştırmalar başarısız oluyor",
+                "errorCount": "{count, plural, one {# hata} other {# hata}}",
+                "pausesAfter": "{count, plural, one {# başarısızlıktan sonra duraklatılır} other {art arda # başarısızlıktan sonra duraklatılır}}",
+                "lastRunStatus": "son çalıştırma: {status}",
+                "capabilities": "Yetkinlikler",
+                "capabilitiesEmpty": "Henüz yetkinlik belirlenmedi."
             }
         },
         "runsPage": {

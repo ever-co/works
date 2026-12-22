@@ -1986,6 +1986,23 @@
             "skillsBlock": {
                 "title": "Skills",
                 "subtitle": "Skills your Agents can use — installed, available in the catalog, and custom ones you wrote."
+            },
+            "overview": {
+                "noTitle": "Jabatan belum ditentukan",
+                "scope": "Cakupan: {scope}",
+                "defaultModel": "model bawaan",
+                "heartbeat": "Detak jantung",
+                "manual": "Manual",
+                "idleBehavior": "Perilaku saat senggang",
+                "lastRun": "Eksekusi terakhir",
+                "nextHeartbeat": "Detak jantung berikutnya",
+                "healthy": "Sehat",
+                "failing": "Eksekusi terbaru gagal",
+                "errorCount": "{count, plural, other {# kesalahan}}",
+                "pausesAfter": "{count, plural, other {dijeda setelah # kegagalan berturut-turut}}",
+                "lastRunStatus": "eksekusi terakhir: {status}",
+                "capabilities": "Kemampuan",
+                "capabilitiesEmpty": "Belum ada kemampuan yang ditetapkan."
             }
         },
         "runsPage": {

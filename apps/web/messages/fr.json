@@ -2017,6 +2017,23 @@
             "skillsBlock": {
                 "title": "Skills",
                 "subtitle": "Skills your Agents can use — installed, available in the catalog, and custom ones you wrote."
+            },
+            "overview": {
+                "noTitle": "Aucune fonction définie",
+                "scope": "Étendue : {scope}",
+                "defaultModel": "modèle par défaut",
+                "heartbeat": "Rythme cardiaque",
+                "manual": "Manuel",
+                "idleBehavior": "Comportement en cas d'inactivité",
+                "lastRun": "Dernière exécution",
+                "nextHeartbeat": "Prochain battement",
+                "healthy": "Tout va bien",
+                "failing": "Les dernières exécutions échouent",
+                "errorCount": "{count, plural, one {# erreur} other {# erreurs}}",
+                "pausesAfter": "{count, plural, one {se met en pause après # échec} other {se met en pause après # échecs consécutifs}}",
+                "lastRunStatus": "dernière exécution : {status}",
+                "capabilities": "Capacités",
+                "capabilitiesEmpty": "Aucune capacité définie pour l'instant."
             }
         },
         "runsPage": {
