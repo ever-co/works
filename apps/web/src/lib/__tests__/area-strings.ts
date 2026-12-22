@@ -18,6 +18,8 @@ export interface AreaStrings {
     sameAsEnglishIn?: Readonly<Record<string, readonly string[]>>;
     /** Leaves no screen shows, left out of the check. */
     notRendered?: readonly string[];
+    /** How many leaves the check reads, so a leaf that moves out of the group fails it. */
+    leafCount?: number;
     /** Values of the placeholders that are formatted as numbers or select a plural form. */
     numericValues?: Readonly<Record<string, number>>;
 }
@@ -135,6 +137,9 @@ export function describeAreaStrings(area: AreaStrings): void {
             const listed = [...sameInEveryLocale, ...Object.keys(sameAsEnglishIn), ...notRendered];
             for (const key of listed) {
                 expect(allPaths, key).toContain(`${area.root}.${key}`);
+            }
+            if (area.leafCount !== undefined) {
+                expect(paths).toHaveLength(area.leafCount);
             }
         });
 
