@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it, vi, type Mock } from 'vitest';
 import { render } from '@testing-library/react';
 
 const { getAgent, getBudget, budgetsClient, FakeApiResponseError } = vi.hoisted(() => {
@@ -13,7 +13,7 @@ const { getAgent, getBudget, budgetsClient, FakeApiResponseError } = vi.hoisted(
     return {
         getAgent: vi.fn(),
         getBudget: vi.fn(),
-        budgetsClient: vi.fn<(props: Record<string, unknown>) => null>(() => null),
+        budgetsClient: vi.fn(() => null) as Mock,
         FakeApiResponseError,
     };
 });
