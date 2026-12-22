@@ -371,7 +371,7 @@ export default function DockerTab({ node }: FleetComputerTabProps) {
                                                     {container.name}
                                                 </span>
                                             </td>
-                                            <td className="px-3 py-1.5 font-mono text-xs">
+                                            <td className="min-w-[9rem] px-3 py-1.5 font-mono text-xs [overflow-wrap:anywhere]">
                                                 <bdi dir="ltr">{container.image}</bdi>
                                             </td>
                                             <td className="px-3 py-1.5">
@@ -394,7 +394,7 @@ export default function DockerTab({ node }: FleetComputerTabProps) {
                                                 {container.composeProject ?? '—'}
                                             </td>
                                             <td className="px-3 py-1.5">
-                                                <div className="flex min-w-[16rem] flex-wrap justify-end gap-1 md:min-w-0">
+                                                <div className="flex min-w-[14rem] flex-wrap justify-end gap-1">
                                                     {container.actions.map((action) => (
                                                         <Button
                                                             key={action}

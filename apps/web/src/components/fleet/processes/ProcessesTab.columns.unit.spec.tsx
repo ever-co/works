@@ -31,7 +31,7 @@ vi.mock('@/app/actions/fleet/machine', () => ({
 
 import ProcessesTab from './ProcessesTab';
 
-it('keeps both actions of a process in reach beside a long command', async () => {
+it('shortens a long command before it pushes the actions out of the table', async () => {
     const node = {
         id: 'node-1',
         name: 'Studio desk',
@@ -43,7 +43,8 @@ it('keeps both actions of a process in reach beside a long command', async () =>
 
     render(<ProcessesTab node={node} flags={{}} />);
 
-    const actions = (await screen.findByTestId('fleet-process-stop')).parentElement;
-    expect(actions).toContainElement(screen.getByTestId('fleet-process-kill'));
-    expect(actions).toHaveClass('flex-wrap', 'min-w-[12rem]', 'md:min-w-0');
+    const command = await screen.findByTitle(/--log-level info$/);
+    expect(command).toHaveClass('truncate', 'w-full', 'max-w-0', 'min-w-[10rem]');
+    expect(screen.getByTestId('fleet-process-stop')).toBeInTheDocument();
+    expect(screen.getByTestId('fleet-process-kill')).toBeInTheDocument();
 });

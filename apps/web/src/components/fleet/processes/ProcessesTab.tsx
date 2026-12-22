@@ -282,7 +282,7 @@ export default function ProcessesTab({ node }: FleetComputerTabProps) {
                                     </td>
                                     <td
                                         dir="ltr"
-                                        className="px-3 py-1.5 max-w-md truncate font-mono text-xs rtl:text-right"
+                                        className="px-3 py-1.5 w-full min-w-[10rem] max-w-0 truncate font-mono text-xs rtl:text-right"
                                         title={process.command}
                                     >
                                         {process.command}
@@ -303,7 +303,7 @@ export default function ProcessesTab({ node }: FleetComputerTabProps) {
                                                     : t('protectedNode')}
                                             </span>
                                         ) : (
-                                            <div className="flex min-w-[12rem] flex-wrap items-center justify-end gap-1 md:min-w-0">
+                                            <div className="flex items-center justify-end gap-1">
                                                 {stopping ? (
                                                     <span className="text-xs text-text-muted dark:text-text-muted-dark">
                                                         {t('stopping')}
