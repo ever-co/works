@@ -14,6 +14,7 @@ import {
 } from '@ever-works/contracts';
 import { listNodeCheckoutsAction } from '@/app/actions/fleet-checkouts';
 import { Button } from '@/components/ui/button';
+import { typedTextDirection } from '../typed-text-direction';
 import { schedulesClient } from './schedules.client';
 import {
     cadenceFromDraft,
@@ -442,6 +443,7 @@ export function NewNodeScheduleDialog({
                             value={cwd}
                             onChange={(event) => setCwd(event.target.value)}
                             placeholder={t('folderPlaceholder')}
+                            dir={typedTextDirection(cwd)}
                             data-testid="fleet-schedule-folder"
                         />
                     </label>

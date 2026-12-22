@@ -15,6 +15,7 @@ import {
 import { listNodeCheckoutsAction } from '@/app/actions/fleet-checkouts';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
+import { typedTextDirection } from '../typed-text-direction';
 import type { FleetHubTabProps } from '../registry';
 import { CommandConfirmDialog } from './CommandConfirmDialog';
 import { CommandRunCard } from './CommandRunCard';
@@ -327,6 +328,7 @@ export default function CommandsPanel({ nodes, flags }: FleetHubTabProps) {
                     autoComplete="off"
                     disabled={selectable.length === 0}
                     className="w-full rounded-md border border-border bg-transparent px-3 py-2 font-mono text-sm text-text outline-none focus:border-primary dark:border-border-dark dark:text-text-dark"
+                    dir={typedTextDirection(command)}
                     data-testid="fleet-command-input"
                 />
 
@@ -397,6 +399,7 @@ export default function CommandsPanel({ nodes, flags }: FleetHubTabProps) {
                             spellCheck={false}
                             list={folders.length > 0 ? 'fleet-command-folders' : undefined}
                             className="mt-1 rounded-md border border-border bg-transparent px-2 py-1 font-mono text-sm text-text dark:border-border-dark dark:text-text-dark"
+                            dir={typedTextDirection(cwd)}
                             data-testid="fleet-command-folder"
                         />
                         {folders.length > 0 && (

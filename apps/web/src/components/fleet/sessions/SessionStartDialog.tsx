@@ -28,6 +28,7 @@ import {
     DialogHeader,
     DialogTitle,
 } from '@/components/ui/dialog';
+import { typedTextDirection } from '../typed-text-direction';
 import { sessionsClient } from './sessions.client';
 import { SessionWhereStep, type SessionWhereChoice } from './SessionWhereStep';
 
@@ -414,6 +415,7 @@ export function SessionStartDialog({
                                             ? 'border-danger'
                                             : 'border-border dark:border-border-dark',
                                     )}
+                                    dir={typedTextDirection(cwd)}
                                     data-testid="fleet-session-start-cwd"
                                 />
                             </label>

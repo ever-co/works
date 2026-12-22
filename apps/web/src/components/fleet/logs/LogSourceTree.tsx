@@ -4,6 +4,7 @@ import { useState, type KeyboardEvent, type ReactNode } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { ChevronDown, ChevronRight, Lock } from 'lucide-react';
 import type { FleetLogSource } from '@ever-works/contracts';
+import { typedTextDirection } from '../typed-text-direction';
 import { relativeTime } from '../fleet-hub.shared';
 import { groupLogSources, typedPathSourceId } from './logs.shared';
 
@@ -203,6 +204,7 @@ export function LogSourceTree({
                                 }}
                                 placeholder={t('sources.openFilePlaceholder')}
                                 className="w-full rounded border border-border dark:border-border-dark bg-transparent px-2 py-1 text-xs font-mono"
+                                dir={typedTextDirection(typed)}
                                 data-testid="fleet-logs-open-path"
                             />
                             {typedError && (
