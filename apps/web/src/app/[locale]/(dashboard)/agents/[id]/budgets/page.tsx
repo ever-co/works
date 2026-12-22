@@ -20,14 +20,7 @@ export default async function AgentBudgetsPage({ params }: { params: Params }) {
     const agent = await agentsAPI.get(id);
     if (!agent) notFound();
 
-    const loadedBudget = await agentsAPI.getBudget(id).catch(() => null);
-    const budget = loadedBudget ?? {
-        currentSpendCents: 0,
-        capCents: null,
-        periodStart: new Date().toISOString(),
-        periodEnd: new Date().toISOString(),
-        currency: 'USD',
-    };
+    const budget = await agentsAPI.getBudget(id).catch(() => null);
 
     // FL-20 P2 (spec FR-14, FR-15): the Agent's fleet work per computer, at list price.
     const fleetUsage =
@@ -36,7 +29,7 @@ export default async function AgentBudgetsPage({ params }: { params: Params }) {
 
     return (
         <>
-            <AgentBudgetsClient agentId={id} initial={budget} canSetCap={loadedBudget !== null} />
+            <AgentBudgetsClient agentId={id} initial={budget} />
             {fleetUsage && (
                 <div className="px-6 pb-6 max-w-screen-2xl mx-auto">
                     <AgentFleetUsageRows agentId={id} />
