@@ -2754,7 +2754,7 @@
                 "privateCopy": "A private copy isn't connected to {upstream} on GitHub, so it can't propose pull requests there. Use a fork to contribute.",
                 "activeProposal": "This Task already has a proposal. Open it instead of starting another.",
                 "limits": {
-                    "openPerUpstream": "You already have {count, plural, one {# open pull request} other {# open pull requests}} on {upstream}.",
+                    "openPerUpstream": "{upstream}에 이미 열려 있는 풀 리퀘스트가 {count, plural, other {#개}} 있습니다.",
                     "window": "You've reached this limit for now (limit: {count} per 24 hours). Next one available at {time}."
                 }
             },
@@ -3030,7 +3030,7 @@
                 "installFailed": "설치 실패"
             },
             "custom": {
-                "summary": "{count, plural, =0 {No hand-authored Skills yet.} =1 {1 hand-authored Skill.} other {# hand-authored Skills.}}",
+                "summary": "{count, plural, =0 {직접 작성한 기술이 아직 없습니다.} other {직접 작성한 기술 #개.}}",
                 "new": "New Skill",
                 "formTitle": "New custom Skill",
                 "title": "Title",
@@ -5427,7 +5427,7 @@
                     "expiresAt": "만료",
                     "expired": "만료됨",
                     "revoke": "취소",
-                    "rotated": "Credential rotated. The replacement token is shown once — copy it now.",
+                    "rotated": "교체됨",
                     "revoked": "등록 토큰이 취소되었습니다.",
                     "revokeTitle": "이 등록 토큰을 취소할까요?",
                     "revokeDescription": "토큰이 즉시 무효화됩니다. 이 토큰이 발급된 머신은 새 토큰을 발급할 때까지 등록할 수 없습니다.",
@@ -8231,7 +8231,7 @@
                         "proposalUpgrade": "Pull request #{number} upgrades to version {version}",
                         "proposalApply": "Pull request #{number} applies version {version}",
                         "baseUnknown": "The version you applied could not be read, so every difference was treated as a conflict and your values were kept.",
-                        "conflicts": "{count, plural, =1 {1 conflict: your value was kept.} other {# conflicts: your values were kept.}}",
+                        "conflicts": "{count, plural, other {충돌 #개: 사용자의 값을 유지했습니다.}}",
                         "noConflicts": "No conflicts: nothing you changed is touched.",
                         "proposed": "the Blueprint proposes {value}",
                         "unchanged": "Your App spec already matches the latest Blueprint version.",
@@ -10346,9 +10346,9 @@
                         "pasteLabel": "Contents",
                         "fileLabel": "Or pick a file:",
                         "preview": "Preview changes",
-                        "import": "{count, plural, =0 {Nothing to import} one {Import # change} other {Import # changes}}",
+                        "import": "{count, plural, =0 {가져올 항목 없음} other {변경 사항 #개 가져오기}}",
                         "cancel": "Cancel",
-                        "imported": "{count, plural, =0 {Nothing changed} one {# value imported} other {# values imported}}",
+                        "imported": "{count, plural, =0 {변경된 항목 없음} other {값 #개를 가져왔습니다}}",
                         "failed": "Couldn't import: {reason}",
                         "summary": "{add} new · {replace} replaced · {remove} removed · {refused} refused",
                         "undeclared": "The App spec doesn't declare {names}. Remove those lines to import the rest.",

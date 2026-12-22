@@ -2754,7 +2754,7 @@
                 "privateCopy": "A private copy isn't connected to {upstream} on GitHub, so it can't propose pull requests there. Use a fork to contribute.",
                 "activeProposal": "This Task already has a proposal. Open it instead of starting another.",
                 "limits": {
-                    "openPerUpstream": "You already have {count, plural, one {# open pull request} other {# open pull requests}} on {upstream}.",
+                    "openPerUpstream": "У вас уже есть {count, plural, one {# открытый пул-реквест} few {# открытых пул-реквеста} many {# открытых пул-реквестов} other {# открытого пул-реквеста}} в {upstream}.",
                     "window": "You've reached this limit for now (limit: {count} per 24 hours). Next one available at {time}."
                 }
             },
@@ -3030,7 +3030,7 @@
                 "installFailed": "Не удалось установить"
             },
             "custom": {
-                "summary": "{count, plural, =0 {No hand-authored Skills yet.} =1 {1 hand-authored Skill.} other {# hand-authored Skills.}}",
+                "summary": "{count, plural, =0 {Пока нет навыков, написанных вручную.} one {# навык, написанный вручную.} few {# навыка, написанных вручную.} many {# навыков, написанных вручную.} other {# навыка, написанного вручную.}}",
                 "new": "New Skill",
                 "formTitle": "New custom Skill",
                 "title": "Title",
@@ -5427,7 +5427,7 @@
                     "expiresAt": "Истекает",
                     "expired": "Истёк",
                     "revoke": "Отозвать",
-                    "rotated": "Credential rotated. The replacement token is shown once — copy it now.",
+                    "rotated": "Сменён",
                     "revoked": "Токен регистрации отозван.",
                     "revokeTitle": "Отозвать этот токен регистрации?",
                     "revokeDescription": "Токен сразу перестанет работать. Машина, для которой он был создан, не сможет зарегистрироваться, пока вы не создадите новый.",
@@ -7217,9 +7217,9 @@
                 },
                 "progress": {
                     "generating": "Генерация сравнений: {completed} / {total} завершено",
-                    "error": "{count, plural, one {# ошибка} other {# ошибок}}",
-                    "stopped": "Остановлено. Сгенерировано {count, plural, one {# сравнение} other {# сравнений}} с {errors, plural, one {# ошибкой} other {# ошибками}}.",
-                    "done": "Готово! Сгенерировано {count, plural, one {# сравнение} other {# сравнений}}.",
+                    "error": "{count, plural, one {# ошибка} few {# ошибки} many {# ошибок} other {# ошибки}}",
+                    "stopped": "Остановлено. Сгенерировано {count, plural, one {# сравнение} few {# сравнения} many {# сравнений} other {# сравнения}} с {errors, plural, one {# ошибкой} few {# ошибками} many {# ошибками} other {# ошибки}}.",
+                    "done": "Готово! Сгенерировано {count, plural, one {# сравнение} few {# сравнения} many {# сравнений} other {# сравнения}}.",
                     "stages": {
                         "researching": "Исследование {itemA} против {itemB}...",
                         "analyzing": "Анализ данных сравнения...",
@@ -7241,7 +7241,7 @@
                 },
                 "generateAllDialog": {
                     "title": "Сгенерировать все сравнения",
-                    "confirmation": "Сгенерировать оставшиеся {count} {count, plural, one {сравнение} other {сравнений}}? Это может занять несколько минут. Вы можете остановить в любой момент."
+                    "confirmation": "Сгенерировать {count, plural, one {# оставшееся сравнение} few {# оставшихся сравнения} many {# оставшихся сравнений} other {# оставшегося сравнения}}? Это может занять несколько минут. Вы можете остановить в любой момент."
                 },
                 "toast": {
                     "selectTwo": "Пожалуйста, выберите два элемента для сравнения",
@@ -8002,16 +8002,16 @@
                 "syncLimitReached": "Вы синхронизировали 6 раз за этот час. Повторите попытку в {time}.",
                 "alreadyRunning": "Синхронизация уже выполняется.",
                 "upToDate": "Актуально относительно исходного репозитория",
-                "behind": "{count, plural, =1 {1 коммит позади исходного репозитория} other {# коммитов позади исходного репозитория}}",
+                "behind": "{count, plural, one {# коммит позади исходного репозитория} few {# коммита позади исходного репозитория} many {# коммитов позади исходного репозитория} other {# коммита позади исходного репозитория}}",
                 "aheadAndBehind": "{ahead} впереди, {behind} позади исходного репозитория",
-                "ahead": "{count, plural, =1 {1 коммит впереди исходного репозитория} other {# коммитов впереди исходного репозитория}}",
+                "ahead": "{count, plural, one {# коммит впереди исходного репозитория} few {# коммита впереди исходного репозитория} many {# коммитов впереди исходного репозитория} other {# коммита впереди исходного репозитория}}",
                 "unknown": "Расхождение неизвестно",
                 "checkedAgo": "Проверено {ago}",
                 "lastSynced": "Последняя синхронизация {ago}",
                 "notSyncedYet": "Ещё не синхронизировано",
                 "nextSync": "Следующая синхронизация {when}",
                 "resultUpToDate": "Уже актуально",
-                "resultFastForwarded": "{count, plural, =1 {Синхронизирован 1 коммит из исходного репозитория} other {Синхронизировано # коммитов из исходного репозитория}}",
+                "resultFastForwarded": "{count, plural, one {Синхронизирован # коммит из исходного репозитория} few {Синхронизировано # коммита из исходного репозитория} many {Синхронизировано # коммитов из исходного репозитория} other {Синхронизировано # коммита из исходного репозитория}}",
                 "resultPullRequestOpened": "Открыт pull request для синхронизации {count} коммитов",
                 "resultPullRequestUpdated": "Pull request синхронизации обновлён ({count} коммитов)",
                 "resultLicenseChanged": "Исходный репозиторий сменил лицензию на {spdx}. Проверьте pull request перед слиянием.",
@@ -8020,7 +8020,7 @@
                 "openTheTask": "Открыть задачу",
                 "resultFailed": "Синхронизация не удалась: {reason}",
                 "openPullRequest": "Открыть pull request",
-                "workflowsDisabled": "{count, plural, =1 {1 унаследованный рабочий процесс отключён} other {# унаследованных рабочих процессов отключено}}",
+                "workflowsDisabled": "{count, plural, one {# унаследованный рабочий процесс отключён} few {# унаследованных рабочих процесса отключено} many {# унаследованных рабочих процессов отключено} other {# унаследованного рабочего процесса отключено}}",
                 "workflowsShow": "Показать",
                 "workflowsHide": "Скрыть",
                 "workflowsNote": "Рабочие процессы, добавленные позже — при синхронизации с исходным репозиторием или через pull request — отключаются после каждой синхронизации. Включайте какой-либо из них в GitHub только если доверяете ему.",
@@ -8080,8 +8080,8 @@
                 "appSpec": {
                     "statusValid": "Спецификация приложения действительна.",
                     "statusMeta": "Коммит {sha} · Проверено {ago}",
-                    "statusWarnings": "Спецификация приложения действительна, с {count, plural, =1 {1 предупреждением} other {# предупреждениями}}.",
-                    "statusInvalid": "Спецификация приложения на {branch} содержит {count, plural, =1 {1 ошибку} other {# ошибок}}.",
+                    "statusWarnings": "Спецификация приложения действительна, с {count, plural, one {# предупреждением} few {# предупреждениями} many {# предупреждениями} other {# предупреждения}}.",
+                    "statusInvalid": "Спецификация приложения на {branch} содержит {count, plural, one {# ошибку} few {# ошибки} many {# ошибок} other {# ошибки}}.",
                     "statusInvalidRunning": "Всё ещё выполняется последняя действительная спецификация из коммита {sha}. Новые сборки или развёртывания не будут производиться, пока ошибки не будут исправлены.",
                     "statusInvalidNothing": "Ничего не может быть собрано или развёрнуто, пока ошибки не будут исправлены.",
                     "statusMissing": "Спецификации приложения пока нет.",
@@ -8231,7 +8231,7 @@
                         "proposalUpgrade": "Pull request #{number} upgrades to version {version}",
                         "proposalApply": "Pull request #{number} applies version {version}",
                         "baseUnknown": "The version you applied could not be read, so every difference was treated as a conflict and your values were kept.",
-                        "conflicts": "{count, plural, =1 {1 conflict: your value was kept.} other {# conflicts: your values were kept.}}",
+                        "conflicts": "{count, plural, =1 {1 конфликт: ваше значение сохранено.} one {# конфликт: ваши значения сохранены.} few {# конфликта: ваши значения сохранены.} many {# конфликтов: ваши значения сохранены.} other {# конфликта: ваши значения сохранены.}}",
                         "noConflicts": "No conflicts: nothing you changed is touched.",
                         "proposed": "the Blueprint proposes {value}",
                         "unchanged": "Your App spec already matches the latest Blueprint version.",
@@ -10346,9 +10346,9 @@
                         "pasteLabel": "Contents",
                         "fileLabel": "Or pick a file:",
                         "preview": "Preview changes",
-                        "import": "{count, plural, =0 {Nothing to import} one {Import # change} other {Import # changes}}",
+                        "import": "{count, plural, =0 {Нечего импортировать} one {Импортировать # изменение} few {Импортировать # изменения} many {Импортировать # изменений} other {Импортировать # изменения}}",
                         "cancel": "Cancel",
-                        "imported": "{count, plural, =0 {Nothing changed} one {# value imported} other {# values imported}}",
+                        "imported": "{count, plural, =0 {Ничего не изменилось} one {Импортировано # значение} few {Импортировано # значения} many {Импортировано # значений} other {Импортировано # значения}}",
                         "failed": "Couldn't import: {reason}",
                         "summary": "{add} new · {replace} replaced · {remove} removed · {refused} refused",
                         "undeclared": "The App spec doesn't declare {names}. Remove those lines to import the rest.",
@@ -11396,7 +11396,7 @@
             "settings": {
                 "title": "Подключения провайдеров Git",
                 "subtitle": "Подключите учетные записи провайдеров git, чтобы импортировать репозитории, создавать работы и управлять проектами.",
-                "connectedCount": "{count, plural, =0 {Ни один провайдер не подключен} =1 {Подключен 1 провайдер} other {Подключено # провайдеров}}",
+                "connectedCount": "{count, plural, =0 {Ни один провайдер не подключен} one {Подключен # провайдер} few {Подключено # провайдера} many {Подключено # провайдеров} other {Подключено # провайдера}}",
                 "noProvidersConnected": "Ни один провайдер не подключен",
                 "canImport": "Вы можете импортировать и управлять репозиториями",
                 "connectToStart": "Подключите провайдера, чтобы начать",

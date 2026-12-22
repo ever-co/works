@@ -2754,7 +2754,7 @@
                 "privateCopy": "A private copy isn't connected to {upstream} on GitHub, so it can't propose pull requests there. Use a fork to contribute.",
                 "activeProposal": "This Task already has a proposal. Open it instead of starting another.",
                 "limits": {
-                    "openPerUpstream": "You already have {count, plural, one {# open pull request} other {# open pull requests}} on {upstream}.",
+                    "openPerUpstream": "您在 {upstream} 上已有 {count, plural, other {# 个未关闭的拉取请求}}。",
                     "window": "You've reached this limit for now (limit: {count} per 24 hours). Next one available at {time}."
                 }
             },
@@ -3030,7 +3030,7 @@
                 "installFailed": "安装失败"
             },
             "custom": {
-                "summary": "{count, plural, =0 {No hand-authored Skills yet.} =1 {1 hand-authored Skill.} other {# hand-authored Skills.}}",
+                "summary": "{count, plural, =0 {还没有手动编写的技能。} other {# 个手动编写的技能。}}",
                 "new": "New Skill",
                 "formTitle": "New custom Skill",
                 "title": "Title",
@@ -5427,7 +5427,7 @@
                     "expiresAt": "过期时间",
                     "expired": "已过期",
                     "revoke": "撤销",
-                    "rotated": "Credential rotated. The replacement token is shown once — copy it now.",
+                    "rotated": "已轮换",
                     "revoked": "注册令牌已撤销。",
                     "revokeTitle": "要撤销此注册令牌吗？",
                     "revokeDescription": "该令牌会立即失效。在您签发新令牌之前，它所对应的机器将无法注册。",
@@ -8231,7 +8231,7 @@
                         "proposalUpgrade": "Pull request #{number} upgrades to version {version}",
                         "proposalApply": "Pull request #{number} applies version {version}",
                         "baseUnknown": "The version you applied could not be read, so every difference was treated as a conflict and your values were kept.",
-                        "conflicts": "{count, plural, =1 {1 conflict: your value was kept.} other {# conflicts: your values were kept.}}",
+                        "conflicts": "{count, plural, other {# 个冲突：已保留您的值。}}",
                         "noConflicts": "No conflicts: nothing you changed is touched.",
                         "proposed": "the Blueprint proposes {value}",
                         "unchanged": "Your App spec already matches the latest Blueprint version.",
@@ -10346,9 +10346,9 @@
                         "pasteLabel": "Contents",
                         "fileLabel": "Or pick a file:",
                         "preview": "Preview changes",
-                        "import": "{count, plural, =0 {Nothing to import} one {Import # change} other {Import # changes}}",
+                        "import": "{count, plural, =0 {没有可导入的内容} other {导入 # 项更改}}",
                         "cancel": "Cancel",
-                        "imported": "{count, plural, =0 {Nothing changed} one {# value imported} other {# values imported}}",
+                        "imported": "{count, plural, =0 {没有更改} other {已导入 # 个值}}",
                         "failed": "Couldn't import: {reason}",
                         "summary": "{add} new · {replace} replaced · {remove} removed · {refused} refused",
                         "undeclared": "The App spec doesn't declare {names}. Remove those lines to import the rest.",

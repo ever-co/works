@@ -2399,7 +2399,7 @@
                 "post": "Опублікувати",
                 "draftPlaceholder": "Напишіть повідомлення. Використовуйте @agent-slug, щоб звернутися до Агента.",
                 "attachments": "Вкладення",
-                "fileCount": "{count, plural, one {# файл} other {# файлів}}",
+                "fileCount": "{count, plural, one {# файл} few {# файли} many {# файлів} other {# файлу}}",
                 "dropFiles": "Перетягніть файл сюди або",
                 "browse": "Огляд",
                 "uploading": "Завантаження...",
@@ -2754,7 +2754,7 @@
                 "privateCopy": "A private copy isn't connected to {upstream} on GitHub, so it can't propose pull requests there. Use a fork to contribute.",
                 "activeProposal": "This Task already has a proposal. Open it instead of starting another.",
                 "limits": {
-                    "openPerUpstream": "You already have {count, plural, one {# open pull request} other {# open pull requests}} on {upstream}.",
+                    "openPerUpstream": "У вас уже є {count, plural, one {# відкритий пул-реквест} few {# відкриті пул-реквести} many {# відкритих пул-реквестів} other {# відкритого пул-реквесту}} у {upstream}.",
                     "window": "You've reached this limit for now (limit: {count} per 24 hours). Next one available at {time}."
                 }
             },
@@ -3030,7 +3030,7 @@
                 "installFailed": "Не вдалося встановити"
             },
             "custom": {
-                "summary": "{count, plural, =0 {No hand-authored Skills yet.} =1 {1 hand-authored Skill.} other {# hand-authored Skills.}}",
+                "summary": "{count, plural, =0 {Поки немає навичок, написаних вручну.} one {# навичка, написана вручну.} few {# навички, написані вручну.} many {# навичок, написаних вручну.} other {# навички, написаної вручну.}}",
                 "new": "New Skill",
                 "formTitle": "New custom Skill",
                 "title": "Title",
@@ -5427,7 +5427,7 @@
                     "expiresAt": "Діє до",
                     "expired": "Термін дії минув",
                     "revoke": "Відкликати",
-                    "rotated": "Credential rotated. The replacement token is shown once — copy it now.",
+                    "rotated": "Замінено",
                     "revoked": "Токен реєстрації відкликано.",
                     "revokeTitle": "Відкликати цей токен реєстрації?",
                     "revokeDescription": "Токен одразу перестане працювати. Машина, для якої його створено, не зможе зареєструватися, доки ви не створите новий.",
@@ -7217,9 +7217,9 @@
                 },
                 "progress": {
                     "generating": "Генерування порівнянь: {completed} / {total} завершено",
-                    "error": "{count, plural, one {# помилка} other {# помилок}}",
-                    "stopped": "Зупинено. Згенеровано {count, plural, one {# порівняння} other {# порівнянь}} з {errors, plural, one {# помилка} other {# помилок}}.",
-                    "done": "Готово! Згенеровано {count, plural, one {# порівняння} other {# порівнянь}}.",
+                    "error": "{count, plural, one {# помилка} few {# помилки} many {# помилок} other {# помилки}}",
+                    "stopped": "Зупинено. Згенеровано {count, plural, one {# порівняння} few {# порівняння} many {# порівнянь} other {# порівняння}} з {errors, plural, one {# помилкою} few {# помилками} many {# помилками} other {# помилки}}.",
+                    "done": "Готово! Згенеровано {count, plural, one {# порівняння} few {# порівняння} many {# порівнянь} other {# порівняння}}.",
                     "stages": {
                         "researching": "Дослідження {itemA} проти {itemB}...",
                         "analyzing": "Аналіз даних порівняння...",
@@ -7241,7 +7241,7 @@
                 },
                 "generateAllDialog": {
                     "title": "Згенерувати всі порівняння",
-                    "confirmation": "Згенерувати {count} решти {count, plural, one {порівняння} other {порівнянь}}? Це може зайняти кілька хвилин. Ви можете зупинити в будь-який час."
+                    "confirmation": "Згенерувати {count, plural, one {# порівняння, що залишилося} few {# порівняння, що залишилися} many {# порівнянь, що залишилися} other {# порівняння, що залишилося}}? Це може зайняти кілька хвилин. Ви можете зупинити в будь-який час."
                 },
                 "toast": {
                     "selectTwo": "Будь ласка, оберіть два елементи для порівняння",
@@ -8002,16 +8002,16 @@
                 "syncLimitReached": "Ви синхронізували 6 разів за цю годину. Спробуйте знову о {time}.",
                 "alreadyRunning": "Синхронізація вже виконується.",
                 "upToDate": "Актуально щодо вихідного репозиторію",
-                "behind": "{count, plural, =1 {1 коміт позаду вихідного репозиторію} other {# комітів позаду вихідного репозиторію}}",
+                "behind": "{count, plural, one {# коміт позаду вихідного репозиторію} few {# коміти позаду вихідного репозиторію} many {# комітів позаду вихідного репозиторію} other {# коміту позаду вихідного репозиторію}}",
                 "aheadAndBehind": "{ahead} попереду, {behind} позаду вихідного репозиторію",
-                "ahead": "{count, plural, =1 {1 коміт попереду вихідного репозиторію} other {# комітів попереду вихідного репозиторію}}",
+                "ahead": "{count, plural, one {# коміт попереду вихідного репозиторію} few {# коміти попереду вихідного репозиторію} many {# комітів попереду вихідного репозиторію} other {# коміту попереду вихідного репозиторію}}",
                 "unknown": "Розбіжність невідома",
                 "checkedAgo": "Перевірено {ago}",
                 "lastSynced": "Остання синхронізація {ago}",
                 "notSyncedYet": "Ще не синхронізовано",
                 "nextSync": "Наступна синхронізація {when}",
                 "resultUpToDate": "Уже актуально",
-                "resultFastForwarded": "{count, plural, =1 {Синхронізовано 1 коміт із вихідного репозиторію} other {Синхронізовано # комітів із вихідного репозиторію}}",
+                "resultFastForwarded": "{count, plural, one {Синхронізовано # коміт із вихідного репозиторію} few {Синхронізовано # коміти з вихідного репозиторію} many {Синхронізовано # комітів із вихідного репозиторію} other {Синхронізовано # коміту з вихідного репозиторію}}",
                 "resultPullRequestOpened": "Відкрито pull request для синхронізації {count} комітів",
                 "resultPullRequestUpdated": "Pull request синхронізації оновлено ({count} комітів)",
                 "resultLicenseChanged": "Вихідний репозиторій змінив ліцензію на {spdx}. Перегляньте pull request перед злиттям.",
@@ -8020,7 +8020,7 @@
                 "openTheTask": "Відкрити задачу",
                 "resultFailed": "Синхронізація не вдалася: {reason}",
                 "openPullRequest": "Відкрити pull request",
-                "workflowsDisabled": "{count, plural, =1 {1 успадкований робочий процес вимкнено} other {# успадкованих робочих процесів вимкнено}}",
+                "workflowsDisabled": "{count, plural, one {# успадкований робочий процес вимкнено} few {# успадковані робочі процеси вимкнено} many {# успадкованих робочих процесів вимкнено} other {# успадкованого робочого процесу вимкнено}}",
                 "workflowsShow": "Показати",
                 "workflowsHide": "Сховати",
                 "workflowsNote": "Робочі процеси, додані пізніше — під час синхронізації з вихідним репозиторієм або через pull request — вимикаються після кожної синхронізації. Вмикайте будь-який із них у GitHub лише якщо довіряєте йому.",
@@ -8080,8 +8080,8 @@
                 "appSpec": {
                     "statusValid": "Spec застосунку дійсний.",
                     "statusMeta": "Коміт {sha} · Перевірено {ago}",
-                    "statusWarnings": "Spec застосунку дійсний, з {count, plural, =1 {1 попередження} other {# попередженнями}}.",
-                    "statusInvalid": "Spec застосунку на {branch} має {count, plural, =1 {1 помилку} other {# помилок}}.",
+                    "statusWarnings": "Spec застосунку дійсний, з {count, plural, one {# попередженням} few {# попередженнями} many {# попередженнями} other {# попередження}}.",
+                    "statusInvalid": "Spec застосунку на {branch} має {count, plural, one {# помилку} few {# помилки} many {# помилок} other {# помилки}}.",
                     "statusInvalidRunning": "Досі виконується останній дійсний spec з коміту {sha}. Нові збірки чи розгортання не почнуться, доки помилки не виправлено.",
                     "statusInvalidNothing": "Нічого не можна зібрати чи розгорнути, доки помилки не виправлено.",
                     "statusMissing": "Spec застосунку ще немає.",
@@ -8231,7 +8231,7 @@
                         "proposalUpgrade": "Pull request #{number} upgrades to version {version}",
                         "proposalApply": "Pull request #{number} applies version {version}",
                         "baseUnknown": "The version you applied could not be read, so every difference was treated as a conflict and your values were kept.",
-                        "conflicts": "{count, plural, =1 {1 conflict: your value was kept.} other {# conflicts: your values were kept.}}",
+                        "conflicts": "{count, plural, =1 {1 конфлікт: ваше значення збережено.} one {# конфлікт: ваші значення збережено.} few {# конфлікти: ваші значення збережено.} many {# конфліктів: ваші значення збережено.} other {# конфлікту: ваші значення збережено.}}",
                         "noConflicts": "No conflicts: nothing you changed is touched.",
                         "proposed": "the Blueprint proposes {value}",
                         "unchanged": "Your App spec already matches the latest Blueprint version.",
@@ -10346,9 +10346,9 @@
                         "pasteLabel": "Contents",
                         "fileLabel": "Or pick a file:",
                         "preview": "Preview changes",
-                        "import": "{count, plural, =0 {Nothing to import} one {Import # change} other {Import # changes}}",
+                        "import": "{count, plural, =0 {Немає що імпортувати} one {Імпортувати # зміну} few {Імпортувати # зміни} many {Імпортувати # змін} other {Імпортувати # зміни}}",
                         "cancel": "Cancel",
-                        "imported": "{count, plural, =0 {Nothing changed} one {# value imported} other {# values imported}}",
+                        "imported": "{count, plural, =0 {Нічого не змінилося} one {Імпортовано # значення} few {Імпортовано # значення} many {Імпортовано # значень} other {Імпортовано # значення}}",
                         "failed": "Couldn't import: {reason}",
                         "summary": "{add} new · {replace} replaced · {remove} removed · {refused} refused",
                         "undeclared": "The App spec doesn't declare {names}. Remove those lines to import the rest.",
@@ -11396,7 +11396,7 @@
             "settings": {
                 "title": "Підключення постачальників Git",
                 "subtitle": "Підключіть облікові записи постачальників git, щоб імпортувати репозиторії, створювати роботи та керувати проектами.",
-                "connectedCount": "{count, plural, =0 {Жодного постачальника не підключено} =1 {Підключено 1 постачальника} other {Підключено # постачальників}}",
+                "connectedCount": "{count, plural, =0 {Жодного постачальника не підключено} one {Підключено # постачальника} few {Підключено # постачальників} many {Підключено # постачальників} other {Підключено # постачальника}}",
                 "noProvidersConnected": "Жодного постачальника не підключено",
                 "canImport": "Ви можете імпортувати та керувати репозиторіями",
                 "connectToStart": "Підключіть постачальника, щоб почати",
