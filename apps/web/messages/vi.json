@@ -12067,16 +12067,21 @@
             "comparisons": "So sánh",
             "plugins": "Plugin",
             "templates": "Mẫu",
+            "catalog": "Danh mục",
+            "catalogWorkflows": "Quy trình làm việc",
             "profile": "Hồ sơ",
             "security": "Bảo mật",
             "apiKeys": "Khóa API",
             "dangerZone": "Vùng Nguy hiểm",
             "pluginSettings": "Cài đặt Plugin",
             "discover": "Discover",
-            "billing": "Billing",
-            "usage": "Usage & Credits",
+            "billing": "Thanh toán",
+            "usage": "Mức sử dụng và tín dụng",
             "jobRuntime": "Job Runtime",
-            "resendVerification": "Resend Verification Email"
+            "resendVerification": "Gửi lại email xác thực",
+            "help": "Trợ giúp",
+            "deleteAccount": "Xóa tài khoản của bạn",
+            "about": "Giới thiệu"
         }
     },
     "api": {

@@ -12067,16 +12067,21 @@
             "comparisons": "Porównania",
             "plugins": "Wtyczki",
             "templates": "Szablony",
+            "catalog": "Katalog",
+            "catalogWorkflows": "Przepływy pracy",
             "profile": "Profil",
             "security": "Bezpieczeństwo",
             "apiKeys": "Klucz API",
             "dangerZone": "Strefa niebezpieczeństwa",
             "pluginSettings": "Ustawienia wtyczek",
             "discover": "Discover",
-            "billing": "Billing",
-            "usage": "Usage & Credits",
+            "billing": "Rozliczenia",
+            "usage": "Użycie i kredyty",
             "jobRuntime": "Job Runtime",
-            "resendVerification": "Resend Verification Email"
+            "resendVerification": "Wyślij ponownie e-mail weryfikacyjny",
+            "help": "Pomoc",
+            "deleteAccount": "Usuń swoje konto",
+            "about": "O aplikacji"
         }
     },
     "api": {

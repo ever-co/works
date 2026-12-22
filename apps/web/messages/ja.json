@@ -12067,16 +12067,21 @@
             "comparisons": "比較",
             "plugins": "プラグイン",
             "templates": "テンプレート",
+            "catalog": "カタログ",
+            "catalogWorkflows": "ワークフロー",
             "profile": "プロフィール",
             "security": "セキュリティ",
             "apiKeys": "APIキー",
             "dangerZone": "危険ゾーン",
             "pluginSettings": "プラグイン設定",
             "discover": "Discover",
-            "billing": "Billing",
-            "usage": "Usage & Credits",
+            "billing": "請求",
+            "usage": "使用量とクレジット",
             "jobRuntime": "Job Runtime",
-            "resendVerification": "Resend Verification Email"
+            "resendVerification": "確認メールを再送信",
+            "help": "ヘルプ",
+            "deleteAccount": "アカウントの削除",
+            "about": "概要"
         }
     },
     "api": {

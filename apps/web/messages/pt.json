@@ -12065,18 +12065,23 @@
             "members": "Membros",
             "history": "Histórico",
             "comparisons": "Comparações",
-            "plugins": "Plugins",
+            "plugins": "Plug-ins",
             "templates": "Modelos",
+            "catalog": "Catálogo",
+            "catalogWorkflows": "Fluxos de trabalho",
             "profile": "Perfil",
             "security": "Segurança",
             "apiKeys": "Chaves de API",
             "dangerZone": "Zona de Perigo",
             "pluginSettings": "Configurações de Plugin",
             "discover": "Discover",
-            "billing": "Billing",
-            "usage": "Usage & Credits",
+            "billing": "Cobrança",
+            "usage": "Uso e créditos",
             "jobRuntime": "Job Runtime",
-            "resendVerification": "Resend Verification Email"
+            "resendVerification": "Reenviar e-mail de verificação",
+            "help": "Ajuda",
+            "deleteAccount": "Excluir sua conta",
+            "about": "Sobre"
         }
     },
     "api": {

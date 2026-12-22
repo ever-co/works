@@ -12067,16 +12067,21 @@
             "comparisons": "비교",
             "plugins": "플러그인",
             "templates": "템플릿",
+            "catalog": "카탈로그",
+            "catalogWorkflows": "워크플로",
             "profile": "프로필",
             "security": "보안",
             "apiKeys": "API 키",
             "dangerZone": "위험 영역",
             "pluginSettings": "플러그인 설정",
             "discover": "Discover",
-            "billing": "Billing",
-            "usage": "Usage & Credits",
+            "billing": "결제",
+            "usage": "사용량 및 크레딧",
             "jobRuntime": "Job Runtime",
-            "resendVerification": "Resend Verification Email"
+            "resendVerification": "확인 이메일 재전송",
+            "help": "도움말",
+            "deleteAccount": "계정 삭제",
+            "about": "정보"
         }
     },
     "api": {

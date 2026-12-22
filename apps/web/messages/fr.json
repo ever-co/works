@@ -12066,16 +12066,21 @@
             "comparisons": "Comparaisons",
             "plugins": "Plugins",
             "templates": "Modèles",
+            "catalog": "Catalogue",
+            "catalogWorkflows": "Workflows",
             "profile": "Profil",
             "security": "Sécurité",
             "apiKeys": "Clés API",
             "dangerZone": "Zone de danger",
             "pluginSettings": "Paramètres des plugins",
             "discover": "Découvrir",
-            "billing": "Billing",
-            "usage": "Usage & Credits",
+            "billing": "Facturation",
+            "usage": "Utilisation et crédits",
             "jobRuntime": "Job Runtime",
-            "resendVerification": "Resend Verification Email"
+            "resendVerification": "Renvoyer l'e-mail de vérification",
+            "help": "Aide",
+            "deleteAccount": "Supprimer votre compte",
+            "about": "À propos"
         }
     },
     "api": {

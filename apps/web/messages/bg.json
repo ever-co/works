@@ -12066,16 +12066,21 @@
             "comparisons": "Сравнения",
             "plugins": "Приставки",
             "templates": "Шаблони",
+            "catalog": "Каталог",
+            "catalogWorkflows": "Работни потоци",
             "profile": "Профил",
             "security": "Сигурност",
             "apiKeys": "API ключове",
             "dangerZone": "Опасна зона",
             "pluginSettings": "Настройки на приставките",
             "discover": "Открийте",
-            "billing": "Billing",
-            "usage": "Usage & Credits",
+            "billing": "Фактуриране",
+            "usage": "Използване и кредити",
             "jobRuntime": "Job Runtime",
-            "resendVerification": "Resend Verification Email"
+            "resendVerification": "Повторно изпращане на имейла за потвърждение",
+            "help": "Помощ",
+            "deleteAccount": "Изтриване на акаунта ви",
+            "about": "Относно"
         }
     },
     "api": {

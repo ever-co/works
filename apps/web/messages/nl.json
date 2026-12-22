@@ -12067,16 +12067,21 @@
             "comparisons": "Vergelijkingen",
             "plugins": "Plug-ins",
             "templates": "Sjablonen",
+            "catalog": "Catalogus",
+            "catalogWorkflows": "Workflows",
             "profile": "Profiel",
             "security": "Beveiliging",
             "apiKeys": "API-sleutels",
             "dangerZone": "Gevarenzone",
             "pluginSettings": "Plug-ininstellingen",
             "discover": "Discover",
-            "billing": "Billing",
-            "usage": "Usage & Credits",
+            "billing": "Facturering",
+            "usage": "Gebruik en credits",
             "jobRuntime": "Job Runtime",
-            "resendVerification": "Resend Verification Email"
+            "resendVerification": "Verificatie-e-mail opnieuw versturen",
+            "help": "Hulp",
+            "deleteAccount": "Je account verwijderen",
+            "about": "Info"
         }
     },
     "api": {

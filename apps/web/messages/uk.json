@@ -12067,16 +12067,21 @@
             "comparisons": "Порівняння",
             "plugins": "Плагіни",
             "templates": "Шаблони",
+            "catalog": "Каталог",
+            "catalogWorkflows": "Робочі процеси",
             "profile": "Профіль",
             "security": "Безпека",
             "apiKeys": "Ключі API",
             "dangerZone": "Небезпечна зона",
             "pluginSettings": "Налаштування плагінів",
             "discover": "Discover",
-            "billing": "Billing",
-            "usage": "Usage & Credits",
+            "billing": "Оплата",
+            "usage": "Використання та кредити",
             "jobRuntime": "Job Runtime",
-            "resendVerification": "Resend Verification Email"
+            "resendVerification": "Повторне надсилання листа для підтвердження",
+            "help": "Допомога",
+            "deleteAccount": "Видалення облікового запису",
+            "about": "Про застосунок"
         }
     },
     "api": {

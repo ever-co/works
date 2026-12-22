@@ -12067,16 +12067,21 @@
             "comparisons": "Perbandingan",
             "plugins": "Plugin",
             "templates": "Template",
+            "catalog": "Katalog",
+            "catalogWorkflows": "Alur Kerja",
             "profile": "Profil",
             "security": "Keamanan",
             "apiKeys": "Kunci API",
             "dangerZone": "Zona Bahaya",
             "pluginSettings": "Pengaturan Plugin",
             "discover": "Discover",
-            "billing": "Billing",
-            "usage": "Usage & Credits",
+            "billing": "Penagihan",
+            "usage": "Penggunaan & Kredit",
             "jobRuntime": "Job Runtime",
-            "resendVerification": "Resend Verification Email"
+            "resendVerification": "Kirim Ulang Email Verifikasi",
+            "help": "Bantuan",
+            "deleteAccount": "Hapus Akun Anda",
+            "about": "Tentang"
         }
     },
     "api": {

@@ -12067,16 +12067,21 @@
             "comparisons": "Сравнения",
             "plugins": "Плагины",
             "templates": "Шаблоны",
+            "catalog": "Каталог",
+            "catalogWorkflows": "Рабочие процессы",
             "profile": "Профиль",
             "security": "Безопасность",
             "apiKeys": "Ключи API",
             "dangerZone": "Зона опасности",
             "pluginSettings": "Настройки плагинов",
             "discover": "Discover",
-            "billing": "Billing",
-            "usage": "Usage & Credits",
+            "billing": "Биллинг",
+            "usage": "Использование и кредиты",
             "jobRuntime": "Job Runtime",
-            "resendVerification": "Resend Verification Email"
+            "resendVerification": "Повторная отправка письма для подтверждения",
+            "help": "Справка",
+            "deleteAccount": "Удаление аккаунта",
+            "about": "О приложении"
         }
     },
     "api": {

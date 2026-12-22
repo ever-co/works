@@ -12067,16 +12067,21 @@
             "comparisons": "Karşılaştırmalar",
             "plugins": "Eklentiler",
             "templates": "Şablonlar",
+            "catalog": "Katalog",
+            "catalogWorkflows": "İş Akışları",
             "profile": "Profil",
             "security": "Güvenlik",
             "apiKeys": "API Anahtarları",
             "dangerZone": "Tehlike Bölgesi",
             "pluginSettings": "Eklenti Ayarları",
             "discover": "Discover",
-            "billing": "Billing",
-            "usage": "Usage & Credits",
+            "billing": "Faturalama",
+            "usage": "Kullanım ve Krediler",
             "jobRuntime": "Job Runtime",
-            "resendVerification": "Resend Verification Email"
+            "resendVerification": "Doğrulama E-postasını Yeniden Gönder",
+            "help": "Yardım",
+            "deleteAccount": "Hesabınızı Silin",
+            "about": "Hakkında"
         }
     },
     "api": {

@@ -12066,16 +12066,21 @@
             "comparisons": "المقارنات",
             "plugins": "الإضافات",
             "templates": "القوالب",
+            "catalog": "الكتالوج",
+            "catalogWorkflows": "سير العمل",
             "profile": "الملف الشخصي",
             "security": "الأمان",
             "apiKeys": "مفاتيح API",
             "dangerZone": "منطقة الخطر",
             "pluginSettings": "إعدادات الإضافة",
             "discover": "اكتشف",
-            "billing": "Billing",
-            "usage": "Usage & Credits",
+            "billing": "الفوترة",
+            "usage": "الاستخدام والأرصدة",
             "jobRuntime": "Job Runtime",
-            "resendVerification": "Resend Verification Email"
+            "resendVerification": "إعادة إرسال بريد التحقق",
+            "help": "المساعدة",
+            "deleteAccount": "حذف حسابك",
+            "about": "حول"
         }
     },
     "api": {

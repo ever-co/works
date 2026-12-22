@@ -12066,16 +12066,21 @@
             "comparisons": "השוואות",
             "plugins": "תוספים",
             "templates": "תבניות",
+            "catalog": "קטלוג",
+            "catalogWorkflows": "תהליכי עבודה",
             "profile": "פרופיל",
             "security": "אבטחה",
             "apiKeys": "מפתחות API",
             "dangerZone": "אזור מסוכן",
             "pluginSettings": "הגדרות תוסף",
             "discover": "גלה",
-            "billing": "Billing",
-            "usage": "Usage & Credits",
+            "billing": "חיוב",
+            "usage": "שימוש וקרדיטים",
             "jobRuntime": "Job Runtime",
-            "resendVerification": "Resend Verification Email"
+            "resendVerification": "שליחה חוזרת של אימייל האימות",
+            "help": "עזרה",
+            "deleteAccount": "מחיקת החשבון שלך",
+            "about": "אודות"
         }
     },
     "api": {

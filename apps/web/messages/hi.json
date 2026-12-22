@@ -12067,16 +12067,21 @@
             "comparisons": "तुलनाएँ",
             "plugins": "प्लगइन्स",
             "templates": "टेम्प्लेट",
+            "catalog": "कैटलॉग",
+            "catalogWorkflows": "वर्कफ़्लो",
             "profile": "प्रोफ़ाइल",
             "security": "सुरक्षा",
             "apiKeys": "API कुंजियाँ",
             "dangerZone": "खतरे का क्षेत्र",
             "pluginSettings": "प्लगइन सेटिंग्स",
             "discover": "Discover",
-            "billing": "Billing",
-            "usage": "Usage & Credits",
+            "billing": "बिलिंग",
+            "usage": "उपयोग और क्रेडिट",
             "jobRuntime": "Job Runtime",
-            "resendVerification": "Resend Verification Email"
+            "resendVerification": "सत्यापन ईमेल पुनः भेजें",
+            "help": "सहायता",
+            "deleteAccount": "अपना खाता हटाएँ",
+            "about": "के बारे में"
         }
     },
     "api": {

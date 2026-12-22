@@ -12067,16 +12067,21 @@
             "comparisons": "การเปรียบเทียบ",
             "plugins": "ปลั๊กอิน",
             "templates": "เทมเพลต",
+            "catalog": "แค็ตตาล็อก",
+            "catalogWorkflows": "เวิร์กโฟลว์",
             "profile": "โปรไฟล์",
             "security": "ความปลอดภัย",
             "apiKeys": "คีย์ API",
             "dangerZone": "เขตอันตราย",
             "pluginSettings": "การตั้งค่าปลั๊กอิน",
             "discover": "Discover",
-            "billing": "Billing",
-            "usage": "Usage & Credits",
+            "billing": "การเรียกเก็บเงิน",
+            "usage": "การใช้งานและเครดิต",
             "jobRuntime": "Job Runtime",
-            "resendVerification": "Resend Verification Email"
+            "resendVerification": "ส่งอีเมลยืนยันอีกครั้ง",
+            "help": "ช่วยเหลือ",
+            "deleteAccount": "ลบบัญชีของคุณ",
+            "about": "เกี่ยวกับ"
         }
     },
     "api": {

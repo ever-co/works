@@ -12067,16 +12067,21 @@
             "comparisons": "比较",
             "plugins": "插件",
             "templates": "模板",
+            "catalog": "目录",
+            "catalogWorkflows": "工作流",
             "profile": "个人资料",
             "security": "安全",
             "apiKeys": "API 密钥",
             "dangerZone": "危险区域",
             "pluginSettings": "插件设置",
             "discover": "Discover",
-            "billing": "Billing",
-            "usage": "Usage & Credits",
+            "billing": "账单",
+            "usage": "用量与积分",
             "jobRuntime": "Job Runtime",
-            "resendVerification": "Resend Verification Email"
+            "resendVerification": "重新发送验证邮件",
+            "help": "帮助",
+            "deleteAccount": "删除您的账户",
+            "about": "关于"
         }
     },
     "api": {
