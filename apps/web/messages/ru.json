@@ -5677,67 +5677,67 @@
                 }
             },
             "environments": {
-                "title": "Environments",
-                "subtitle": "Named, reusable runtime environments — packages and networking — you can assign to your Agents.",
-                "empty": "No environments yet. Create one to define the packages and networking your Agents run with.",
+                "title": "Среды",
+                "subtitle": "Именованные среды выполнения для повторного использования (пакеты и сетевой доступ), которые можно назначать вашим агентам.",
+                "empty": "Сред пока нет. Создайте среду, чтобы задать пакеты и сетевой доступ, с которыми работают ваши агенты.",
                 "editor": {
-                    "createTitle": "New environment",
-                    "editTitle": "Edit environment"
+                    "createTitle": "Новая среда",
+                    "editTitle": "Редактирование среды"
                 },
                 "table": {
-                    "name": "Name",
-                    "networking": "Networking",
-                    "status": "Status",
-                    "updated": "Updated"
+                    "name": "Название",
+                    "networking": "Сетевой доступ",
+                    "status": "Статус",
+                    "updated": "Обновлено"
                 },
                 "status": {
-                    "draft": "Draft",
-                    "published": "Published"
+                    "draft": "Черновик",
+                    "published": "Опубликована"
                 },
                 "networking": {
-                    "unrestricted": "Unrestricted",
-                    "limited": "Limited ({count} hosts)"
+                    "unrestricted": "Без ограничений",
+                    "limited": "Ограниченный (хостов: {count})"
                 },
                 "networkingOption": {
-                    "unrestricted": "Unrestricted — the runtime may reach any host",
-                    "limited": "Limited — only the allowed hosts below are reachable"
+                    "unrestricted": "Без ограничений: среда выполнения может обращаться к любому хосту",
+                    "limited": "Ограниченный: доступны только разрешённые хосты, указанные ниже"
                 },
                 "fields": {
-                    "name": "Name",
-                    "description": "Description",
-                    "availableInAllProjects": "Available in all projects",
-                    "availableInAllProjectsHelper": "Offer this environment everywhere Agents are assigned environments.",
-                    "pipPackages": "Python packages (pip)",
-                    "pipPackagesHelper": "One pip requirement specifier per line, e.g. pandas>=2.0,<3.0 (a specifier may itself contain a comma).",
-                    "npmPackages": "Node packages (npm)",
-                    "npmPackagesHelper": "One npm package spec per line, e.g. @scope/pkg@^1.2.0.",
-                    "networking": "Networking",
-                    "allowedHosts": "Allowed hosts",
-                    "allowedHostsHelper": "One host per line (or comma-separated). A single leading *. wildcard is allowed, e.g. *.example.com.",
-                    "allowPackageManagers": "Allow package managers",
-                    "allowPackageManagersHelper": "Keep package-manager registries reachable even with limited networking."
+                    "name": "Название",
+                    "description": "Описание",
+                    "availableInAllProjects": "Доступна во всех проектах",
+                    "availableInAllProjectsHelper": "Предлагать эту среду везде, где агентам назначаются среды.",
+                    "pipPackages": "Пакеты Python (pip)",
+                    "pipPackagesHelper": "Один спецификатор требований pip на строку, например pandas>=2.0,<3.0 (спецификатор может и сам содержать запятую).",
+                    "npmPackages": "Пакеты Node (npm)",
+                    "npmPackagesHelper": "Одна спецификация пакета npm на строку, например @scope/pkg@^1.2.0.",
+                    "networking": "Сетевой доступ",
+                    "allowedHosts": "Разрешённые хосты",
+                    "allowedHostsHelper": "Один хост на строку (или через запятую). Допускается один подстановочный знак *. в начале, например *.example.com.",
+                    "allowPackageManagers": "Разрешить менеджеры пакетов",
+                    "allowPackageManagersHelper": "Реестры менеджеров пакетов остаются доступными даже при ограниченном сетевом доступе."
                 },
                 "actions": {
-                    "new": "New environment",
-                    "edit": "Edit",
-                    "delete": "Delete",
-                    "save": "Save draft",
-                    "publish": "Publish",
-                    "savePublish": "Save & publish",
-                    "cancel": "Cancel"
+                    "new": "Новая среда",
+                    "edit": "Изменить",
+                    "delete": "Удалить",
+                    "save": "Сохранить черновик",
+                    "publish": "Опубликовать",
+                    "savePublish": "Сохранить и опубликовать",
+                    "cancel": "Отмена"
                 },
                 "messages": {
-                    "nameRequired": "Give the environment a name first.",
-                    "saveSuccess": "Environment saved",
-                    "publishSuccess": "Environment published",
-                    "deleteSuccess": "Environment deleted",
-                    "error": "Something went wrong. Please try again."
+                    "nameRequired": "Сначала задайте название среды.",
+                    "saveSuccess": "Среда сохранена",
+                    "publishSuccess": "Среда опубликована",
+                    "deleteSuccess": "Среда удалена",
+                    "error": "Что-то пошло не так. Попробуйте ещё раз."
                 },
                 "delete": {
-                    "title": "Delete environment",
-                    "description": "Delete \"{name}\"? Agents must be unassigned from it first — deletion is refused while any Agent still uses it.",
-                    "cancel": "Cancel",
-                    "confirm": "Delete"
+                    "title": "Удалить среду",
+                    "description": "Удалить «{name}»? Сначала отвяжите от неё всех агентов: удаление отклоняется, пока её использует хотя бы один агент.",
+                    "cancel": "Отмена",
+                    "confirm": "Удалить"
                 }
             },
             "connections": {

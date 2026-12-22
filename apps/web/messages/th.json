@@ -5677,67 +5677,67 @@
                 }
             },
             "environments": {
-                "title": "Environments",
-                "subtitle": "Named, reusable runtime environments — packages and networking — you can assign to your Agents.",
-                "empty": "No environments yet. Create one to define the packages and networking your Agents run with.",
+                "title": "สภาพแวดล้อม",
+                "subtitle": "สภาพแวดล้อมรันไทม์ที่ตั้งชื่อไว้และนำกลับมาใช้ซ้ำได้ ซึ่งกำหนดแพ็กเกจและเครือข่าย และกำหนดให้เอเจนต์ของคุณได้",
+                "empty": "ยังไม่มีสภาพแวดล้อม สร้างขึ้นเพื่อกำหนดแพ็กเกจและเครือข่ายที่เอเจนต์ของคุณใช้ทำงาน",
                 "editor": {
-                    "createTitle": "New environment",
-                    "editTitle": "Edit environment"
+                    "createTitle": "สภาพแวดล้อมใหม่",
+                    "editTitle": "แก้ไขสภาพแวดล้อม"
                 },
                 "table": {
-                    "name": "Name",
-                    "networking": "Networking",
-                    "status": "Status",
-                    "updated": "Updated"
+                    "name": "ชื่อ",
+                    "networking": "เครือข่าย",
+                    "status": "สถานะ",
+                    "updated": "อัปเดตเมื่อ"
                 },
                 "status": {
-                    "draft": "Draft",
-                    "published": "Published"
+                    "draft": "ร่าง",
+                    "published": "เผยแพร่แล้ว"
                 },
                 "networking": {
-                    "unrestricted": "Unrestricted",
-                    "limited": "Limited ({count} hosts)"
+                    "unrestricted": "ไม่จำกัด",
+                    "limited": "จำกัด ({count} โฮสต์)"
                 },
                 "networkingOption": {
-                    "unrestricted": "Unrestricted — the runtime may reach any host",
-                    "limited": "Limited — only the allowed hosts below are reachable"
+                    "unrestricted": "ไม่จำกัด: รันไทม์เข้าถึงโฮสต์ใดก็ได้",
+                    "limited": "จำกัด: เข้าถึงได้เฉพาะโฮสต์ที่อนุญาตด้านล่าง"
                 },
                 "fields": {
-                    "name": "Name",
-                    "description": "Description",
-                    "availableInAllProjects": "Available in all projects",
-                    "availableInAllProjectsHelper": "Offer this environment everywhere Agents are assigned environments.",
-                    "pipPackages": "Python packages (pip)",
-                    "pipPackagesHelper": "One pip requirement specifier per line, e.g. pandas>=2.0,<3.0 (a specifier may itself contain a comma).",
-                    "npmPackages": "Node packages (npm)",
-                    "npmPackagesHelper": "One npm package spec per line, e.g. @scope/pkg@^1.2.0.",
-                    "networking": "Networking",
-                    "allowedHosts": "Allowed hosts",
-                    "allowedHostsHelper": "One host per line (or comma-separated). A single leading *. wildcard is allowed, e.g. *.example.com.",
-                    "allowPackageManagers": "Allow package managers",
-                    "allowPackageManagersHelper": "Keep package-manager registries reachable even with limited networking."
+                    "name": "ชื่อ",
+                    "description": "คำอธิบาย",
+                    "availableInAllProjects": "ใช้ได้ในทุกโปรเจกต์",
+                    "availableInAllProjectsHelper": "แสดงสภาพแวดล้อมนี้ในทุกที่ที่มีการกำหนดสภาพแวดล้อมให้เอเจนต์",
+                    "pipPackages": "แพ็กเกจ Python (pip)",
+                    "pipPackagesHelper": "ระบุตัวกำหนดความต้องการของ pip บรรทัดละหนึ่งรายการ เช่น pandas>=2.0,<3.0 (ตัวกำหนดหนึ่งรายการอาจมีเครื่องหมายจุลภาคอยู่ด้วย)",
+                    "npmPackages": "แพ็กเกจ Node (npm)",
+                    "npmPackagesHelper": "ระบุแพ็กเกจ npm บรรทัดละหนึ่งรายการ เช่น @scope/pkg@^1.2.0",
+                    "networking": "เครือข่าย",
+                    "allowedHosts": "โฮสต์ที่อนุญาต",
+                    "allowedHostsHelper": "ระบุโฮสต์บรรทัดละหนึ่งรายการ (หรือคั่นด้วยเครื่องหมายจุลภาค) ใช้ไวลด์การ์ด *. นำหน้าได้หนึ่งตัว เช่น *.example.com",
+                    "allowPackageManagers": "อนุญาตตัวจัดการแพ็กเกจ",
+                    "allowPackageManagersHelper": "ให้เข้าถึงรีจิสทรีของตัวจัดการแพ็กเกจได้แม้เครือข่ายจะถูกจำกัด"
                 },
                 "actions": {
-                    "new": "New environment",
-                    "edit": "Edit",
-                    "delete": "Delete",
-                    "save": "Save draft",
-                    "publish": "Publish",
-                    "savePublish": "Save & publish",
-                    "cancel": "Cancel"
+                    "new": "สภาพแวดล้อมใหม่",
+                    "edit": "แก้ไข",
+                    "delete": "ลบ",
+                    "save": "บันทึกร่าง",
+                    "publish": "เผยแพร่",
+                    "savePublish": "บันทึกและเผยแพร่",
+                    "cancel": "ยกเลิก"
                 },
                 "messages": {
-                    "nameRequired": "Give the environment a name first.",
-                    "saveSuccess": "Environment saved",
-                    "publishSuccess": "Environment published",
-                    "deleteSuccess": "Environment deleted",
-                    "error": "Something went wrong. Please try again."
+                    "nameRequired": "ตั้งชื่อสภาพแวดล้อมก่อน",
+                    "saveSuccess": "บันทึกสภาพแวดล้อมแล้ว",
+                    "publishSuccess": "เผยแพร่สภาพแวดล้อมแล้ว",
+                    "deleteSuccess": "ลบสภาพแวดล้อมแล้ว",
+                    "error": "เกิดข้อผิดพลาด โปรดลองอีกครั้ง"
                 },
                 "delete": {
-                    "title": "Delete environment",
-                    "description": "Delete \"{name}\"? Agents must be unassigned from it first — deletion is refused while any Agent still uses it.",
-                    "cancel": "Cancel",
-                    "confirm": "Delete"
+                    "title": "ลบสภาพแวดล้อม",
+                    "description": "ลบ \"{name}\" หรือไม่? ต้องยกเลิกการกำหนดสภาพแวดล้อมนี้ให้เอเจนต์ก่อน ระบบจะไม่ลบหากยังมีเอเจนต์ใช้งานอยู่",
+                    "cancel": "ยกเลิก",
+                    "confirm": "ลบ"
                 }
             },
             "connections": {

@@ -5677,67 +5677,67 @@
                 }
             },
             "environments": {
-                "title": "Environments",
-                "subtitle": "Named, reusable runtime environments — packages and networking — you can assign to your Agents.",
-                "empty": "No environments yet. Create one to define the packages and networking your Agents run with.",
+                "title": "Omgevingen",
+                "subtitle": "Benoemde, herbruikbare runtime-omgevingen (pakketten en netwerktoegang) die je aan je agents kunt toewijzen.",
+                "empty": "Nog geen omgevingen. Maak er een aan om te bepalen met welke pakketten en netwerktoegang je agents draaien.",
                 "editor": {
-                    "createTitle": "New environment",
-                    "editTitle": "Edit environment"
+                    "createTitle": "Nieuwe omgeving",
+                    "editTitle": "Omgeving bewerken"
                 },
                 "table": {
-                    "name": "Name",
-                    "networking": "Networking",
+                    "name": "Naam",
+                    "networking": "Netwerktoegang",
                     "status": "Status",
-                    "updated": "Updated"
+                    "updated": "Bijgewerkt"
                 },
                 "status": {
-                    "draft": "Draft",
-                    "published": "Published"
+                    "draft": "Concept",
+                    "published": "Gepubliceerd"
                 },
                 "networking": {
-                    "unrestricted": "Unrestricted",
-                    "limited": "Limited ({count} hosts)"
+                    "unrestricted": "Onbeperkt",
+                    "limited": "Beperkt ({count} hosts)"
                 },
                 "networkingOption": {
-                    "unrestricted": "Unrestricted — the runtime may reach any host",
-                    "limited": "Limited — only the allowed hosts below are reachable"
+                    "unrestricted": "Onbeperkt: de runtime kan elke host bereiken",
+                    "limited": "Beperkt: alleen de toegestane hosts hieronder zijn bereikbaar"
                 },
                 "fields": {
-                    "name": "Name",
-                    "description": "Description",
-                    "availableInAllProjects": "Available in all projects",
-                    "availableInAllProjectsHelper": "Offer this environment everywhere Agents are assigned environments.",
-                    "pipPackages": "Python packages (pip)",
-                    "pipPackagesHelper": "One pip requirement specifier per line, e.g. pandas>=2.0,<3.0 (a specifier may itself contain a comma).",
-                    "npmPackages": "Node packages (npm)",
-                    "npmPackagesHelper": "One npm package spec per line, e.g. @scope/pkg@^1.2.0.",
-                    "networking": "Networking",
-                    "allowedHosts": "Allowed hosts",
-                    "allowedHostsHelper": "One host per line (or comma-separated). A single leading *. wildcard is allowed, e.g. *.example.com.",
-                    "allowPackageManagers": "Allow package managers",
-                    "allowPackageManagersHelper": "Keep package-manager registries reachable even with limited networking."
+                    "name": "Naam",
+                    "description": "Beschrijving",
+                    "availableInAllProjects": "Beschikbaar in alle projecten",
+                    "availableInAllProjectsHelper": "Bied deze omgeving overal aan waar agents een omgeving toegewezen krijgen.",
+                    "pipPackages": "Python-pakketten (pip)",
+                    "pipPackagesHelper": "Eén pip-requirementspecificatie per regel, bijv. pandas>=2.0,<3.0 (een specificatie kan zelf een komma bevatten).",
+                    "npmPackages": "Node-pakketten (npm)",
+                    "npmPackagesHelper": "Eén npm-pakketspecificatie per regel, bijv. @scope/pkg@^1.2.0.",
+                    "networking": "Netwerktoegang",
+                    "allowedHosts": "Toegestane hosts",
+                    "allowedHostsHelper": "Eén host per regel (of gescheiden door komma's). Eén wildcard *. aan het begin is toegestaan, bijv. *.example.com.",
+                    "allowPackageManagers": "Pakketbeheerders toestaan",
+                    "allowPackageManagersHelper": "Houd de registries van pakketbeheerders bereikbaar, ook bij beperkte netwerktoegang."
                 },
                 "actions": {
-                    "new": "New environment",
-                    "edit": "Edit",
-                    "delete": "Delete",
-                    "save": "Save draft",
-                    "publish": "Publish",
-                    "savePublish": "Save & publish",
-                    "cancel": "Cancel"
+                    "new": "Nieuwe omgeving",
+                    "edit": "Bewerken",
+                    "delete": "Verwijderen",
+                    "save": "Concept opslaan",
+                    "publish": "Publiceren",
+                    "savePublish": "Opslaan en publiceren",
+                    "cancel": "Annuleren"
                 },
                 "messages": {
-                    "nameRequired": "Give the environment a name first.",
-                    "saveSuccess": "Environment saved",
-                    "publishSuccess": "Environment published",
-                    "deleteSuccess": "Environment deleted",
-                    "error": "Something went wrong. Please try again."
+                    "nameRequired": "Geef de omgeving eerst een naam.",
+                    "saveSuccess": "Omgeving opgeslagen",
+                    "publishSuccess": "Omgeving gepubliceerd",
+                    "deleteSuccess": "Omgeving verwijderd",
+                    "error": "Er is iets misgegaan. Probeer het opnieuw."
                 },
                 "delete": {
-                    "title": "Delete environment",
-                    "description": "Delete \"{name}\"? Agents must be unassigned from it first — deletion is refused while any Agent still uses it.",
-                    "cancel": "Cancel",
-                    "confirm": "Delete"
+                    "title": "Omgeving verwijderen",
+                    "description": "\"{name}\" verwijderen? Ontkoppel eerst alle agents van deze omgeving: verwijderen wordt geweigerd zolang een agent er nog gebruik van maakt.",
+                    "cancel": "Annuleren",
+                    "confirm": "Verwijderen"
                 }
             },
             "connections": {

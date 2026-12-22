@@ -5677,67 +5677,67 @@
                 }
             },
             "environments": {
-                "title": "Environments",
-                "subtitle": "Named, reusable runtime environments — packages and networking — you can assign to your Agents.",
-                "empty": "No environments yet. Create one to define the packages and networking your Agents run with.",
+                "title": "एनवायरनमेंट",
+                "subtitle": "नाम वाले, दोबारा इस्तेमाल होने वाले रनटाइम एनवायरनमेंट, जिनमें पैकेज और नेटवर्किंग तय होती है और जिन्हें आप अपने एजेंट को असाइन कर सकते हैं।",
+                "empty": "अभी कोई एनवायरनमेंट नहीं है। आपके एजेंट जिन पैकेज और नेटवर्किंग के साथ चलते हैं, उन्हें तय करने के लिए एक एनवायरनमेंट बनाएँ।",
                 "editor": {
-                    "createTitle": "New environment",
-                    "editTitle": "Edit environment"
+                    "createTitle": "नया एनवायरनमेंट",
+                    "editTitle": "एनवायरनमेंट संपादित करें"
                 },
                 "table": {
-                    "name": "Name",
-                    "networking": "Networking",
-                    "status": "Status",
-                    "updated": "Updated"
+                    "name": "नाम",
+                    "networking": "नेटवर्किंग",
+                    "status": "स्थिति",
+                    "updated": "अपडेट किया गया"
                 },
                 "status": {
-                    "draft": "Draft",
-                    "published": "Published"
+                    "draft": "ड्राफ्ट",
+                    "published": "प्रकाशित"
                 },
                 "networking": {
-                    "unrestricted": "Unrestricted",
-                    "limited": "Limited ({count} hosts)"
+                    "unrestricted": "अप्रतिबंधित",
+                    "limited": "सीमित ({count} होस्ट)"
                 },
                 "networkingOption": {
-                    "unrestricted": "Unrestricted — the runtime may reach any host",
-                    "limited": "Limited — only the allowed hosts below are reachable"
+                    "unrestricted": "अप्रतिबंधित: रनटाइम किसी भी होस्ट तक पहुँच सकता है",
+                    "limited": "सीमित: केवल नीचे दिए गए अनुमत होस्ट तक पहुँचा जा सकता है"
                 },
                 "fields": {
-                    "name": "Name",
-                    "description": "Description",
-                    "availableInAllProjects": "Available in all projects",
-                    "availableInAllProjectsHelper": "Offer this environment everywhere Agents are assigned environments.",
-                    "pipPackages": "Python packages (pip)",
-                    "pipPackagesHelper": "One pip requirement specifier per line, e.g. pandas>=2.0,<3.0 (a specifier may itself contain a comma).",
-                    "npmPackages": "Node packages (npm)",
-                    "npmPackagesHelper": "One npm package spec per line, e.g. @scope/pkg@^1.2.0.",
-                    "networking": "Networking",
-                    "allowedHosts": "Allowed hosts",
-                    "allowedHostsHelper": "One host per line (or comma-separated). A single leading *. wildcard is allowed, e.g. *.example.com.",
-                    "allowPackageManagers": "Allow package managers",
-                    "allowPackageManagersHelper": "Keep package-manager registries reachable even with limited networking."
+                    "name": "नाम",
+                    "description": "विवरण",
+                    "availableInAllProjects": "सभी प्रोजेक्ट में उपलब्ध",
+                    "availableInAllProjectsHelper": "जहाँ भी एजेंट को एनवायरनमेंट असाइन किए जाते हैं, वहाँ यह एनवायरनमेंट उपलब्ध कराएँ।",
+                    "pipPackages": "Python पैकेज (pip)",
+                    "pipPackagesHelper": "हर पंक्ति में एक pip आवश्यकता विनिर्देश, जैसे pandas>=2.0,<3.0 (किसी विनिर्देश में स्वयं भी अल्पविराम हो सकता है)।",
+                    "npmPackages": "Node पैकेज (npm)",
+                    "npmPackagesHelper": "हर पंक्ति में एक npm पैकेज विनिर्देश, जैसे @scope/pkg@^1.2.0।",
+                    "networking": "नेटवर्किंग",
+                    "allowedHosts": "अनुमत होस्ट",
+                    "allowedHostsHelper": "हर पंक्ति में एक होस्ट (या अल्पविराम से अलग)। शुरुआत में एक *. वाइल्डकार्ड की अनुमति है, जैसे *.example.com।",
+                    "allowPackageManagers": "पैकेज मैनेजर की अनुमति दें",
+                    "allowPackageManagersHelper": "सीमित नेटवर्किंग होने पर भी पैकेज मैनेजर की रजिस्ट्री तक पहुँच बनाए रखें।"
                 },
                 "actions": {
-                    "new": "New environment",
-                    "edit": "Edit",
-                    "delete": "Delete",
-                    "save": "Save draft",
-                    "publish": "Publish",
-                    "savePublish": "Save & publish",
-                    "cancel": "Cancel"
+                    "new": "नया एनवायरनमेंट",
+                    "edit": "संपादित करें",
+                    "delete": "हटाएँ",
+                    "save": "ड्राफ्ट सहेजें",
+                    "publish": "प्रकाशित करें",
+                    "savePublish": "सहेजें और प्रकाशित करें",
+                    "cancel": "रद्द करें"
                 },
                 "messages": {
-                    "nameRequired": "Give the environment a name first.",
-                    "saveSuccess": "Environment saved",
-                    "publishSuccess": "Environment published",
-                    "deleteSuccess": "Environment deleted",
-                    "error": "Something went wrong. Please try again."
+                    "nameRequired": "पहले एनवायरनमेंट को एक नाम दें।",
+                    "saveSuccess": "एनवायरनमेंट सहेजा गया",
+                    "publishSuccess": "एनवायरनमेंट प्रकाशित किया गया",
+                    "deleteSuccess": "एनवायरनमेंट हटाया गया",
+                    "error": "कुछ गलत हो गया। कृपया पुनः प्रयास करें।"
                 },
                 "delete": {
-                    "title": "Delete environment",
-                    "description": "Delete \"{name}\"? Agents must be unassigned from it first — deletion is refused while any Agent still uses it.",
-                    "cancel": "Cancel",
-                    "confirm": "Delete"
+                    "title": "एनवायरनमेंट हटाएँ",
+                    "description": "\"{name}\" हटाएँ? पहले एजेंट को इससे अनअसाइन करना होगा: जब तक कोई एजेंट इसका उपयोग कर रहा है, इसे हटाने का अनुरोध अस्वीकार किया जाता है।",
+                    "cancel": "रद्द करें",
+                    "confirm": "हटाएँ"
                 }
             },
             "connections": {
