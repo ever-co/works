@@ -300,7 +300,7 @@ export default function ProcessesTab({ node }: FleetComputerTabProps) {
                                                     : t('protectedNode')}
                                             </span>
                                         ) : (
-                                            <div className="flex items-center justify-end gap-1">
+                                            <div className="flex min-w-[12rem] flex-wrap items-center justify-end gap-1 md:min-w-0">
                                                 {stopping ? (
                                                     <span className="text-xs text-text-muted dark:text-text-muted-dark">
                                                         {t('stopping')}
