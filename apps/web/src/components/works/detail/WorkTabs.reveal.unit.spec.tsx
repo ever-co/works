@@ -59,12 +59,10 @@ function rect(bounds: Bounds): DOMRect {
     };
 }
 
-const layoutBox: (this: Element) => DOMRect = function () {
-    if (this.tagName === 'A') {
-        return rect(layout.activeTab);
-    }
-    return rect(layout.strip);
-};
+/** The shared prototype of every element with this tag. */
+function prototypeOf(tagName: string): Element {
+    return Object.getPrototypeOf(document.createElement(tagName)) as Element;
+}
 
 let resizeCallbacks: (() => void)[] = [];
 let observedElements: Element[] = [];
@@ -100,7 +98,12 @@ beforeEach(() => {
     resizeCallbacks = [];
     observedElements = [];
     vi.stubGlobal('ResizeObserver', CapturingResizeObserver);
-    vi.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(layoutBox);
+    vi.spyOn(prototypeOf('div'), 'getBoundingClientRect').mockImplementation(() =>
+        rect(layout.strip),
+    );
+    vi.spyOn(prototypeOf('a'), 'getBoundingClientRect').mockImplementation(() =>
+        rect(layout.activeTab),
+    );
 });
 
 afterEach(() => {
