@@ -41,6 +41,7 @@ const RETRY_SAFE_REMOTE_METHODS: ReadonlySet<string> = new Set<string>([
     'AgentRunRepository.findById',
     'AgentRunRepository.findInFlightForAgent',
     'AgentRunRepository.findInFlightForTaskAgent',
+    'AgentRunRepository.hasLaterClaim',
     'AgentRunRepository.hasLaterClaimInFlight',
     'AgentRunService.checkBudget',
     'TasksService.getOne',
