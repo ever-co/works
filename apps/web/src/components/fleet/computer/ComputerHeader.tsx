@@ -87,7 +87,7 @@ export function ComputerHeader({
                 className="inline-flex items-center gap-1 text-sm text-text-muted dark:text-text-muted-dark hover:text-text dark:hover:text-text-dark"
                 data-testid="fleet-computer-back"
             >
-                <ArrowLeft className="w-4 h-4" aria-hidden="true" />
+                <ArrowLeft className="w-4 h-4 rtl:rotate-180" aria-hidden="true" />
                 {t('nav.label')}
             </Link>
             <div className="flex flex-wrap items-center justify-between gap-3">

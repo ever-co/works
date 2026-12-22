@@ -271,7 +271,7 @@ export default function PortsTab({ node }: FleetComputerTabProps) {
                                 {showOthers ? (
                                     <ChevronDown className="h-4 w-4" aria-hidden />
                                 ) : (
-                                    <ChevronRight className="h-4 w-4" aria-hidden />
+                                    <ChevronRight className="h-4 w-4 rtl:rotate-180" aria-hidden />
                                 )}
                                 <span>{t('otherPorts', { count: groups.other.length })}</span>
                                 <span className="truncate text-text-muted dark:text-text-muted-dark">
@@ -298,7 +298,7 @@ export default function PortsTab({ node }: FleetComputerTabProps) {
                     {groups.noise.length > 0 && (
                         <li className="px-3 py-2 text-sm">
                             <div className="flex items-center gap-2">
-                                <ChevronRight className="h-4 w-4" aria-hidden />
+                                <ChevronRight className="h-4 w-4 rtl:rotate-180" aria-hidden />
                                 <span>{t('systemPorts', { count: groups.noise.length })}</span>
                                 <Button
                                     className="ml-auto"

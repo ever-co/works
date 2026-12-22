@@ -131,7 +131,7 @@ export function LogSourceTree({
                 className="w-full flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wide text-text-muted dark:text-text-muted-dark"
             >
                 {closed[id] ? (
-                    <ChevronRight className="w-3 h-3" aria-hidden="true" />
+                    <ChevronRight className="w-3 h-3 rtl:rotate-180" aria-hidden="true" />
                 ) : (
                     <ChevronDown className="w-3 h-3" aria-hidden="true" />
                 )}
