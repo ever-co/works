@@ -31,9 +31,9 @@ function DateText({ value, options }: { value: Value; options?: Intl.DateTimeFor
     return <p data-testid="text">{dateTimeText(value, options)}</p>;
 }
 
-function RelativeText({ value }: { value: Value }) {
+function RelativeText({ value, now }: { value: Value; now?: number }) {
     const relativeTimeText = useRelativeTimeText();
-    return <p data-testid="text">{relativeTimeText(value)}</p>;
+    return <p data-testid="text">{relativeTimeText(value, now)}</p>;
 }
 
 function textOf(locale: string, node: ReactElement): string | null {
@@ -83,11 +83,16 @@ describe('useRelativeTimeText', () => {
         ['ar', -2 * HOUR, 'قبل ساعتين'],
         ['de', -DAY, 'vor 1 Tag'],
         ['de', 3 * DAY + HOUR, 'in 3 Tagen'],
-        ['de', -5_000, 'jetzt'],
-        ['en', 30_000, 'now'],
+        ['de', -5_000, 'vor 5 Sekunden'],
+        ['en', 0, 'now'],
     ])('reads right in %s for %i ms', (locale, offset, shown) => {
-        const value = new Date(Date.now() + offset);
-        expect(textOf(locale, <RelativeText value={value} />)).toBe(shown);
+        const now = Date.parse(NOON);
+        expect(textOf(locale, <RelativeText value={now + offset} now={now} />)).toBe(shown);
+    });
+
+    it('counts from the present when no clock is given', () => {
+        const value = new Date(Date.now() - 6 * MINUTE);
+        expect(textOf('de', <RelativeText value={value} />)).toBe('vor 6 Minuten');
     });
 
     it.each([[null], ['not a date']])('shows a dash for %s', (value) => {
