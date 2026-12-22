@@ -12595,7 +12595,7 @@
             "gpu": "GPU",
             "load": "Systemlast",
             "services": "Dienste",
-            "percentValue": "{value}%",
+            "percentValue": "{value} %",
             "memoryUsed": "{used} von {total}",
             "diskFree": "{free} frei",
             "diskFloor": "Minimum des Nodes: {floor}",
@@ -12606,7 +12606,7 @@
             "gpuMore": "+{count} weitere",
             "loadCores": "{count, plural, one {# Kern} other {# Kerne}}",
             "servicesFailed": "{count, plural, =0 {Keine fehlgeschlagen} one {# fehlgeschlagen} other {# fehlgeschlagen}}",
-            "notReported": "-",
+            "notReported": "—",
             "notReportedHint": "Von diesem Computer nicht gemeldet",
             "pendingReboot": "Neustart ausstehend: {answer}",
             "yes": "ja",
@@ -12839,7 +12839,7 @@
                 "copy": "Kopieren",
                 "copied": "Kopiert",
                 "copyCommand": "Befehl kopieren",
-                "tracker": "Programmfortschritt"
+                "tracker": "Programmübersicht"
             },
             "overview": {
                 "facts": {
@@ -12851,7 +12851,7 @@
                     "diskFree": "Freier Speicher",
                     "capabilities": "Funktionen",
                     "enrolled": "Registriert am",
-                    "unknown": "-",
+                    "unknown": "—",
                     "none": "Keine"
                 },
                 "kinds": {

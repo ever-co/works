@@ -12607,7 +12607,7 @@
             "gpuMore": "+{count} altre",
             "loadCores": "{count, plural, one {# core} other {# core}}",
             "servicesFailed": "{count, plural, =0 {Nessuno in errore} one {# in errore} other {# in errore}}",
-            "notReported": "-",
+            "notReported": "—",
             "notReportedHint": "Non segnalato da questo computer",
             "pendingReboot": "Riavvio in sospeso: {answer}",
             "yes": "sì",
@@ -12619,7 +12619,7 @@
             "error": "Impossibile caricare lo stato di salute.",
             "tryAgain": "Riprova",
             "footprint": "La cronologia viene conservata con dettaglio al minuto per 7 giorni e all’ora per 90 giorni: circa 10.000 misurazioni a settimana per computer.",
-            "historyOff": "La cronologia è disattivata in questo deployment.",
+            "historyOff": "La cronologia è disattivata su questo deployment.",
             "refreshNow": "Aggiorna ora",
             "refreshUnavailable": "«Aggiorna ora» arriva con il collegamento del nodo. La prossima verifica automatica è entro un minuto.",
             "refreshOffline": "{name} è offline",
@@ -12704,7 +12704,7 @@
                 "notOpen": "non aperto",
                 "notOpenNoConsent": "non aperto: questo computer segnala solo il suo stato di salute",
                 "refused": "non accettato da questo deployment",
-                "unsupportedKind": "non ancora disponibile per questo tipo di computer"
+                "unsupportedKind": "non ancora disponibile su questo tipo di computer"
             },
             "bytes": "{bytes} su questo collegamento",
             "missing": "disattivato: {flags}",
@@ -12839,7 +12839,7 @@
                 "kindCannot": "Non ancora disponibile per questo tipo di computer.",
                 "copy": "Copia",
                 "copied": "Copiato",
-                "copyCommand": "Copia comando",
+                "copyCommand": "Copia il comando",
                 "tracker": "Avanzamento del programma"
             },
             "overview": {
@@ -12852,7 +12852,7 @@
                     "diskFree": "Disco libero",
                     "capabilities": "Capacità",
                     "enrolled": "Registrato il",
-                    "unknown": "-",
+                    "unknown": "—",
                     "none": "Nessuna"
                 },
                 "kinds": {
@@ -12902,7 +12902,7 @@
                         },
                         "services": {
                             "label": "Servizi",
-                            "hint": "Avviare, arrestare e riavviare i suoi servizi"
+                            "hint": "Avviare, fermare e riavviare i suoi servizi"
                         },
                         "docker": {
                             "label": "Docker",
@@ -13141,15 +13141,15 @@
             "copyName": "Copia nome dell’unità",
             "copied": "{name}: copiato.",
             "copyFailed": "Impossibile copiare.",
-            "thisNodeTooltip": "Questo è proprio il nodo di Ever Works. Ever Works non lo arresterà da qui.",
-            "riskTooltip": "Arrestare questo servizio potrebbe interrompere il collegamento di {name} a Ever Works.",
+            "thisNodeTooltip": "Questo è proprio il nodo di Ever Works. Ever Works non lo fermerà da qui.",
+            "riskTooltip": "Fermare questo servizio potrebbe interrompere il collegamento di {name} a Ever Works.",
             "stillWorking": "{name} sta ancora cambiando stato; l’elenco lo mostrerà al termine.",
             "done": "{action}: lo stato di {name} ora è «{state}».",
             "actionFailed": "Non ha funzionato sul computer.",
             "actionFailedWith": "Non ha funzionato: {hint}",
             "act": {
                 "start": "Avvia",
-                "stop": "Arresta",
+                "stop": "Ferma",
                 "restart": "Riavvia",
                 "enable": "Avvia all’avvio del sistema",
                 "disable": "Non avviare all’avvio del sistema"
@@ -13193,13 +13193,13 @@
             "find": "Cerca un processo…",
             "sortBy": "Ordina per",
             "every5s": "ogni 5 s",
-            "ownerOnly": "Solo il proprietario di {name} può arrestarne i processi.",
-            "stop": "Arresta",
+            "ownerOnly": "Solo il proprietario di {name} può fermarne i processi.",
+            "stop": "Ferma",
             "kill": "Forza arresto",
             "stopping": "arresto in corso…",
             "stillRunning": "ancora in esecuzione: forzare l’arresto?",
-            "stillRunningHint": "Se un processo è ancora in esecuzione {seconds} secondi dopo «Arresta», viene proposto «Forza arresto».",
-            "gone": "{name} ({pid}) si è arrestato.",
+            "stillRunningHint": "Se un processo è ancora in esecuzione {seconds} secondi dopo «Ferma», viene proposto «Forza arresto».",
+            "gone": "{name} ({pid}) si è fermato.",
             "signalFailed": "Impossibile inviare il segnale.",
             "signalFailedWith": "Impossibile inviare il segnale: {hint}",
             "protectedNode": "questo nodo",
@@ -13237,7 +13237,7 @@
             "waiting": "in attesa di un server…",
             "watchLive": "Monitoraggio in corso. La riga diventa attiva quando si avvia un server.",
             "removeWatch": "Non monitorare più :{port}",
-            "stopped": "arrestato",
+            "stopped": "fermato",
             "localOnly": "solo su {name} stesso",
             "noTitle": "(nessun titolo)",
             "https": "https",
@@ -13317,15 +13317,15 @@
                 "openedByAgent": "aperta da un agente per te"
             },
             "watch": "Monitora",
-            "watchStopped": "Il server su :{port} di {name} si è arrestato",
+            "watchStopped": "Il server su :{port} di {name} si è fermato",
             "dismiss": "Nascondi"
         },
         "operations": {
-            "cancelled": "{title}: arrestato",
+            "cancelled": "{title}: fermato",
             "interrupted": "{title}: il computer non era più raggiungibile prima della fine dell’operazione",
             "failed": "{title}: non riuscito. {hint}",
             "reconnecting": "Riconnessione…",
-            "stop": "Arresta",
+            "stop": "Ferma",
             "retry": "Riprova",
             "dismiss": "Nascondi"
         },
@@ -13364,7 +13364,7 @@
             "imageRemoved": "{name} rimossa.",
             "act": {
                 "start": "Avvia",
-                "stop": "Arresta",
+                "stop": "Ferma",
                 "restart": "Riavvia",
                 "remove": "Rimuovi"
             },
@@ -13470,7 +13470,7 @@
                 },
                 "state": {
                     "absent": "non creato",
-                    "stopped": "arrestato"
+                    "stopped": "fermato"
                 },
                 "columns": {
                     "service": "Servizio",
@@ -13556,7 +13556,7 @@
                 "starting": "avvio in corso",
                 "running": "online",
                 "stopping": "arresto in corso",
-                "stopped": "arrestato",
+                "stopped": "fermato",
                 "failed": "in errore",
                 "notEnrolled": "installato ma non registrato",
                 "gone": "non esiste più",
@@ -13575,12 +13575,12 @@
             },
             "power": {
                 "start": "Avvia",
-                "stop": "Arresta",
+                "stop": "Ferma",
                 "starting": "Avvio di {name}",
                 "stopping": "Arresto di {name}",
                 "stoppingVm": "Arresto di {name}: Windows ha a disposizione al massimo 2 minuti",
-                "stopTitle": "Arrestare {name}?",
-                "stopBody": "Il container si arresta entro 10 secondi. Le sessioni in corso al suo interno terminano.",
+                "stopTitle": "Fermare {name}?",
+                "stopBody": "Il container si ferma entro 10 secondi. Le sessioni in corso al suo interno terminano.",
                 "stopBodyVm": "A Windows viene chiesto di arrestarsi e ha a disposizione al massimo 2 minuti. Le sessioni in corso al suo interno terminano.",
                 "retryEnrollment": "Riprova la registrazione",
                 "retrying": "Consegna di un nuovo token di registrazione a {name}",
@@ -13638,7 +13638,7 @@
             "palette": {
                 "newVirtual": "Nuovo computer virtuale",
                 "start": "Avvia {name}",
-                "stop": "Arresta {name}"
+                "stop": "Ferma {name}"
             }
         },
         "desktop": {
@@ -13710,7 +13710,7 @@
                     "body": "L’arresto di Fleet è attivo. Rimuovilo in Impostazioni → Fleet per mostrare di nuovo i desktop."
                 },
                 "kindUnsupported": {
-                    "title": "Non ancora disponibile per questo tipo di computer",
+                    "title": "Non ancora disponibile su questo tipo di computer",
                     "body": "L’app desktop non può ancora mostrare qui il suo schermo."
                 },
                 "offline": {
@@ -13819,7 +13819,7 @@
                 "player": "Registrazione di {name}",
                 "watermark": "EVER WORKS · REGISTRAZIONE · DESKTOP · {name}",
                 "play": "Riproduci",
-                "pause": "Pausa",
+                "pause": "Metti in pausa",
                 "back10": "−10 s",
                 "back1": "−1 s",
                 "forward1": "+1 s",
@@ -13912,7 +13912,7 @@
                 "keepRunning": "Lascia in esecuzione",
                 "keptRunning": "{name} resta in esecuzione; il criterio di inattività attende di nuovo tutte le sue ore.",
                 "poweredOffByPolicy": "Spento dal criterio di inattività {duration} fa, dopo {hours} h di inattività.",
-                "changeIdlePolicy": "Modifica",
+                "changeIdlePolicy": "Cambia",
                 "unclaimed": "Non associato: trovato presso {provider} con i tag di questa istanza di Ever Works {duration} fa; nessun computer qui lo ha creato. Distruggilo per interrompere gli addebiti."
             },
             "power": {
@@ -14016,8 +14016,8 @@
                     "idle": "inattivo",
                     "working": "al lavoro",
                     "offline": "offline",
-                    "stopped": "arrestato",
-                    "stoppedByYou": "arrestato (da te)",
+                    "stopped": "fermato",
+                    "stoppedByYou": "fermato (da te)",
                     "failed": "in errore",
                     "removed": "rimosso",
                     "unknown": "sconosciuto",
@@ -14054,7 +14054,7 @@
             },
             "actions": {
                 "start": "Avvia",
-                "stop": "Arresta",
+                "stop": "Ferma",
                 "restart": "Riavvia",
                 "more": "Altre azioni per {name}",
                 "notAllowed": "Solo le persone autorizzate a modificare il computer {computer} possono controllarne i runner",
@@ -14136,7 +14136,7 @@
                 "watching": "monitora {targets}",
                 "watchingNone": "non monitora ancora nessun repository né alcuna organizzazione",
                 "watchingDefault": "(predefinito: tutti i repository e le organizzazioni per cui sono registrati i tuoi runner)",
-                "change": "Modifica",
+                "change": "Cambia",
                 "unreadable": "Impossibile leggere {target}: {reason}",
                 "grantAccess": "Concedi accesso",
                 "highlightGone": "Quell’esecuzione del workflow non è più in coda né in esecuzione.",

@@ -12607,7 +12607,7 @@
             "gpuMore": "+{count} GPU khác",
             "loadCores": "{count, plural, other {# nhân}}",
             "servicesFailed": "{count, plural, =0 {Không có lỗi} other {# bị lỗi}}",
-            "notReported": "-",
+            "notReported": "—",
             "notReportedHint": "Máy tính này không báo cáo",
             "pendingReboot": "Đang chờ khởi động lại: {answer}",
             "yes": "có",
@@ -12840,7 +12840,7 @@
                 "copy": "Sao chép",
                 "copied": "Đã sao chép",
                 "copyCommand": "Sao chép lệnh",
-                "tracker": "Tiến độ phát triển"
+                "tracker": "Bảng theo dõi chương trình"
             },
             "overview": {
                 "facts": {
@@ -12852,7 +12852,7 @@
                     "diskFree": "Dung lượng đĩa trống",
                     "capabilities": "Khả năng",
                     "enrolled": "Đăng ký lúc",
-                    "unknown": "-",
+                    "unknown": "—",
                     "none": "Không có"
                 },
                 "kinds": {
@@ -12946,7 +12946,7 @@
             }
         },
         "schedules": {
-            "unattendedCredentialNote": "Các lượt chạy diễn ra trên {computer}, dùng đăng nhập Claude Code hoặc Codex, hoặc khóa API, đã được thiết lập trên máy tính đó. Ever Works không giữ bản sao nào. Nếu đăng nhập đó hết hạn, lượt chạy tiếp theo sẽ thất bại và lịch chạy này xuất hiện trong “Cần xem qua” cho đến khi có người đăng nhập lại trên {computer}.",
+            "unattendedCredentialNote": "Các lượt chạy diễn ra trên {computer}, dùng đăng nhập Claude Code hoặc Codex, hoặc khóa API, đã được thiết lập trên máy tính đó. Ever Works không giữ bản sao nào. Nếu đăng nhập đó hết hạn, lượt chạy tiếp theo sẽ thất bại và lịch chạy này xuất hiện trong “Cần xem xét” cho đến khi có người đăng nhập lại trên {computer}.",
             "agentSessions": {
                 "title": "Phiên của Agent",
                 "row": "{agent} · {cadence}",

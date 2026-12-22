@@ -12607,7 +12607,7 @@
             "gpuMore": "+{count} lainnya",
             "loadCores": "{count, plural, other {# inti}}",
             "servicesFailed": "{count, plural, =0 {Tidak ada yang gagal} other {# gagal}}",
-            "notReported": "-",
+            "notReported": "—",
             "notReportedHint": "Tidak dilaporkan oleh komputer ini",
             "pendingReboot": "Menunggu mulai ulang: {answer}",
             "yes": "ya",
@@ -12619,7 +12619,7 @@
             "error": "Tidak dapat memuat kesehatan.",
             "tryAgain": "Coba lagi",
             "footprint": "Riwayat disimpan per menit selama 7 hari dan per jam selama 90 hari, sekitar 10.000 sampel seminggu per komputer.",
-            "historyOff": "Riwayat dinonaktifkan pada penerapan ini.",
+            "historyOff": "Riwayat dinonaktifkan di penerapan ini.",
             "refreshNow": "Segarkan sekarang",
             "refreshUnavailable": "“Segarkan sekarang” akan tersedia bersama koneksi node. Pemeriksaan otomatis berikutnya berlangsung dalam satu menit.",
             "refreshOffline": "{name} terputus",
@@ -12704,7 +12704,7 @@
                 "notOpen": "tidak tersambung",
                 "notOpenNoConsent": "tidak tersambung. Komputer ini hanya melaporkan kesehatan",
                 "refused": "tidak diterima oleh penerapan ini",
-                "unsupportedKind": "belum tersedia untuk jenis komputer ini"
+                "unsupportedKind": "belum tersedia di jenis komputer ini"
             },
             "bytes": "{bytes} pada koneksi ini",
             "missing": "{flags} nonaktif",
@@ -12840,7 +12840,7 @@
                 "copy": "Salin",
                 "copied": "Disalin",
                 "copyCommand": "Salin perintah",
-                "tracker": "Progres pengembangan"
+                "tracker": "Pelacak program"
             },
             "overview": {
                 "facts": {
@@ -12852,7 +12852,7 @@
                     "diskFree": "Sisa disk",
                     "capabilities": "Kemampuan",
                     "enrolled": "Terdaftar pada",
-                    "unknown": "-",
+                    "unknown": "—",
                     "none": "Tidak ada"
                 },
                 "kinds": {
@@ -12946,7 +12946,7 @@
             }
         },
         "schedules": {
-            "unattendedCredentialNote": "Eksekusi berlangsung di {computer} dengan login Claude Code atau Codex, atau kunci API, yang disiapkan di komputer itu. Ever Works tidak menyimpan salinannya. Jika login itu kedaluwarsa, eksekusi berikutnya gagal dan jadwal ini muncul di “Perlu dilihat” sampai seseorang masuk lagi di {computer}.",
+            "unattendedCredentialNote": "Eksekusi berlangsung di {computer} dengan login Claude Code atau Codex, atau kunci API, yang disiapkan di komputer itu. Ever Works tidak menyimpan salinannya. Jika login itu kedaluwarsa, eksekusi berikutnya gagal dan jadwal ini muncul di “Perlu diperiksa” sampai seseorang masuk lagi di {computer}.",
             "agentSessions": {
                 "title": "Sesi agen",
                 "row": "{agent} · {cadence}",
@@ -13710,7 +13710,7 @@
                     "body": "Penghentian seluruh Fleet sedang aktif. Cabut di Pengaturan → Fleet untuk menampilkan desktop lagi."
                 },
                 "kindUnsupported": {
-                    "title": "Belum tersedia untuk jenis komputer ini",
+                    "title": "Belum tersedia di jenis komputer ini",
                     "body": "Aplikasi desktop belum dapat menampilkan layarnya di sini."
                 },
                 "offline": {

@@ -12607,7 +12607,7 @@
             "gpuMore": "외 {count}개",
             "loadCores": "{count, plural, other {코어 #개}}",
             "servicesFailed": "{count, plural, =0 {실패 없음} other {#개 실패}}",
-            "notReported": "-",
+            "notReported": "—",
             "notReportedHint": "이 컴퓨터에서 보고하지 않음",
             "pendingReboot": "재부팅 대기 중: {answer}",
             "yes": "예",
@@ -12840,7 +12840,7 @@
                 "copy": "복사",
                 "copied": "복사됨",
                 "copyCommand": "명령 복사",
-                "tracker": "개발 진행 상황"
+                "tracker": "프로그램 진행 상황 추적"
             },
             "overview": {
                 "facts": {
@@ -12852,7 +12852,7 @@
                     "diskFree": "디스크 여유 공간",
                     "capabilities": "기능",
                     "enrolled": "등록 일시",
-                    "unknown": "-",
+                    "unknown": "—",
                     "none": "없음"
                 },
                 "kinds": {
@@ -14055,7 +14055,7 @@
             "actions": {
                 "start": "시작",
                 "stop": "중지",
-                "restart": "재시작",
+                "restart": "다시 시작",
                 "more": "{name} 추가 작업",
                 "notAllowed": "{computer} 컴퓨터를 변경할 수 있는 사람만 해당 러너를 제어할 수 있습니다",
                 "paused": "모든 컴퓨터가 중지된 동안에는 일시 중지됩니다",

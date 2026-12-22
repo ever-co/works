@@ -12607,7 +12607,7 @@
             "gpuMore": "+{count} meer",
             "loadCores": "{count, plural, one {# kern} other {# kernen}}",
             "servicesFailed": "{count, plural, =0 {Geen mislukt} one {# mislukt} other {# mislukt}}",
-            "notReported": "-",
+            "notReported": "—",
             "notReportedHint": "Niet gemeld door deze computer",
             "pendingReboot": "Herstart nodig: {answer}",
             "yes": "ja",
@@ -12619,7 +12619,7 @@
             "error": "De gezondheid kon niet worden geladen.",
             "tryAgain": "Opnieuw",
             "footprint": "De geschiedenis wordt 7 dagen per minuut en 90 dagen per uur bewaard: ongeveer 10.000 metingen per week per computer.",
-            "historyOff": "De geschiedenis is uitgeschakeld in deze omgeving.",
+            "historyOff": "De geschiedenis is uitgeschakeld op deze omgeving.",
             "refreshNow": "Nu vernieuwen",
             "refreshUnavailable": "“Nu vernieuwen” komt met de nodeverbinding. De volgende automatische controle is binnen een minuut.",
             "refreshOffline": "{name} is offline",
@@ -12704,7 +12704,7 @@
                 "notOpen": "niet open",
                 "notOpenNoConsent": "niet open: deze computer meldt alleen zijn gezondheid",
                 "refused": "niet geaccepteerd door deze omgeving",
-                "unsupportedKind": "nog niet beschikbaar voor dit soort computer"
+                "unsupportedKind": "nog niet beschikbaar op dit soort computer"
             },
             "bytes": "{bytes} via deze verbinding",
             "missing": "{flags} uit",
@@ -12821,7 +12821,7 @@
                 "processes": "Processen",
                 "ports": "Poorten",
                 "files": "Bestanden",
-                "schedules": "Schema's",
+                "schedules": "Schema’s",
                 "checkouts": "Checkouts",
                 "settings": "Instellingen"
             },
@@ -12840,7 +12840,7 @@
                 "copy": "Kopiëren",
                 "copied": "Gekopieerd",
                 "copyCommand": "Opdracht kopiëren",
-                "tracker": "Voortgang van het programma"
+                "tracker": "Programmaoverzicht"
             },
             "overview": {
                 "facts": {
@@ -12852,7 +12852,7 @@
                     "diskFree": "Vrije schijfruimte",
                     "capabilities": "Mogelijkheden",
                     "enrolled": "Geregistreerd op",
-                    "unknown": "-",
+                    "unknown": "—",
                     "none": "Geen"
                 },
                 "kinds": {
@@ -12925,8 +12925,8 @@
                             "hint": "Opdrachten op deze computer uitvoeren"
                         },
                         "schedules": {
-                            "label": "Schema's",
-                            "hint": "Schema's op deze computer maken en uitvoeren"
+                            "label": "Schema’s",
+                            "hint": "Schema’s op deze computer maken en uitvoeren"
                         },
                         "checkouts": {
                             "label": "Checkouts",
@@ -12946,7 +12946,7 @@
             }
         },
         "schedules": {
-            "unattendedCredentialNote": "Uitvoeringen draaien op {computer} met de aanmelding van Claude Code of Codex (of de API-sleutel) die op die computer is ingesteld. Ever Works bewaart er geen kopie van. Als die aanmelding verloopt, mislukt de volgende uitvoering en staat dit schema onder “Te controleren” totdat iemand zich weer aanmeldt op {computer}.",
+            "unattendedCredentialNote": "Uitvoeringen draaien op {computer} met de aanmelding van Claude Code of Codex (of de API-sleutel) die op die computer is ingesteld. Ever Works bewaart er geen kopie van. Als die aanmelding verloopt, mislukt de volgende uitvoering en staat dit schema onder “Te bekijken” totdat iemand zich weer aanmeldt op {computer}.",
             "agentSessions": {
                 "title": "Agentsessies",
                 "row": "{agent} · {cadence}",
@@ -12957,18 +12957,18 @@
             },
             "breaker": {
                 "pauseAll": "Alles pauzeren",
-                "confirm": "{count, plural, one {# schema} other {# schema's}} op {computer} pauzeren? {running, plural, =0 {Er loopt niets.} one {# lopende uitvoering wordt afgemaakt; er start niets nieuws.} other {# lopende uitvoeringen worden afgemaakt; er start niets nieuws.}} Er wordt niets verwijderd.",
-                "done": "{count, plural, one {# schema} other {# schema's}} op {computer} gepauzeerd.",
+                "confirm": "{count, plural, one {# schema} other {# schema’s}} op {computer} pauzeren? {running, plural, =0 {Er loopt niets.} one {# lopende uitvoering wordt afgemaakt; er start niets nieuws.} other {# lopende uitvoeringen worden afgemaakt; er start niets nieuws.}} Er wordt niets verwijderd.",
+                "done": "{count, plural, one {# schema} other {# schema’s}} op {computer} gepauzeerd.",
                 "undo": "Ongedaan maken",
-                "undone": "{count, plural, one {# schema} other {# schema's}} hervat.",
-                "failed": "De schema's op deze computer konden niet worden gepauzeerd."
+                "undone": "{count, plural, one {# schema} other {# schema’s}} hervat.",
+                "failed": "De schema’s op deze computer konden niet worden gepauzeerd."
             },
             "tab": {
                 "zones": "{computer} gebruikt de tijdzone {zone} · jouw tijdzone is {viewerZone}",
                 "zonesUnknown": "{computer} heeft de tijdzone nog niet doorgegeven, dus de tijden staan in UTC · jouw tijdzone is {viewerZone}",
                 "new": "Nieuw schema",
-                "needsManage": "Voor schema's moet machinebeheer zijn ingeschakeld: voer `ever-works-node start --manage` uit op {computer}.",
-                "unsupportedKind": "Schema's zijn nog niet beschikbaar op dit soort node.",
+                "needsManage": "Voor schema’s moet machinebeheer zijn ingeschakeld: voer `ever-works-node start --manage` uit op {computer}.",
+                "unsupportedKind": "Schema’s zijn nog niet beschikbaar op dit soort node.",
                 "emptyTitle": "Er is niets gepland op {computer}",
                 "emptyExample": "Bijvoorbeeld: elke werkdag om 02:00 de tests uitvoeren, of elke 30 minuten elke checkout pullen.",
                 "noCredits": "Een schema met een opdracht draait op je eigen computer: het kost geen modeltokens en geen credits."
@@ -13017,7 +13017,7 @@
             "runStarted": "“{name}” wordt uitgevoerd. De volgende geplande uitvoering verschuift niet.",
             "confirmDelete": "“{name}” verwijderen op {computer}? Het schema stopt op de computer; de {runs, plural, one {# uitvoering ervan blijft} other {# uitvoeringen ervan blijven}} 30 dagen leesbaar.",
             "errors": {
-                "load": "De schema's van deze computer konden niet worden gelezen.",
+                "load": "De schema’s van deze computer konden niet worden gelezen.",
                 "run": "Dit schema kon niet worden uitgevoerd.",
                 "pause": "Dit schema kon niet worden gepauzeerd. Er is niets gewijzigd.",
                 "resume": "Dit schema kon niet worden hervat. Er is niets gewijzigd.",
@@ -13710,7 +13710,7 @@
                     "body": "De Fleet-stop is actief. Hef die op via Instellingen → Fleet om weer bureaubladen te tonen."
                 },
                 "kindUnsupported": {
-                    "title": "Nog niet beschikbaar voor dit soort computer",
+                    "title": "Nog niet beschikbaar op dit soort computer",
                     "body": "De desktop-app kan zijn scherm hier nog niet tonen."
                 },
                 "offline": {

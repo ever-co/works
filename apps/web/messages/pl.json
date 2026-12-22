@@ -12607,7 +12607,7 @@
             "gpuMore": "+{count} więcej",
             "loadCores": "{count, plural, one {# rdzeń} few {# rdzenie} many {# rdzeni} other {# rdzenia}}",
             "servicesFailed": "{count, plural, =0 {Brak błędów} one {# z błędem} few {# z błędem} many {# z błędem} other {# z błędem}}",
-            "notReported": "-",
+            "notReported": "—",
             "notReportedHint": "Ten komputer nie zgłasza tych danych",
             "pendingReboot": "Oczekuje na restart: {answer}",
             "yes": "tak",
@@ -12617,7 +12617,7 @@
             "noSnapshot": "Ta wersja węzła nie zgłasza kondycji. Zaktualizuj ją, aby zobaczyć CPU, pamięć i inne dane.",
             "loading": "Wczytywanie kondycji…",
             "error": "Nie udało się wczytać kondycji.",
-            "tryAgain": "Ponów",
+            "tryAgain": "Spróbuj ponownie",
             "footprint": "Historia jest przechowywana przez 7 dni z dokładnością do minuty i przez 90 dni z dokładnością do godziny: około 10 000 próbek tygodniowo na komputer.",
             "historyOff": "Historia jest wyłączona w tym wdrożeniu.",
             "refreshNow": "Odśwież teraz",
@@ -12643,7 +12643,7 @@
             "refreshing": "Odświeżanie…",
             "refreshDone": "Sprawdzono przed chwilą",
             "refreshFailed": "Nie udało się odświeżyć: {hint}",
-            "refreshTryAgain": "Ponów",
+            "refreshTryAgain": "Spróbuj ponownie",
             "refreshShortcut": "Skrót: R",
             "refreshNoLink": "Odświeżanie wymaga połączenia: uruchom węzeł na komputerze {name} z --work, --attend lub --manage · następne automatyczne sprawdzenie za {seconds} s",
             "refreshNoLinkSoon": "Odświeżanie wymaga połączenia: uruchom węzeł na komputerze {name} z --work, --attend lub --manage · następne automatyczne sprawdzenie lada chwila",
@@ -12663,7 +12663,7 @@
             "back": "Komputer {name} znów jest połączony · sprawdzono przed chwilą",
             "notYet": "Komputer {name} jeszcze nie odpowiedział",
             "noAnswer": "Komputer {name} nie odpowiedział: może być wyłączony lub znajdować się w innej sieci",
-            "tryAgain": "Ponów",
+            "tryAgain": "Spróbuj ponownie",
             "failed": "Nie udało się wysłać sygnału wybudzenia: {hint}",
             "lastAttempt": "Ostatnia próba wybudzenia: {relative}",
             "reasons": {
@@ -12736,7 +12736,7 @@
         },
         "upgrade": {
             "heading": "Wersja węzła",
-            "required": "Wymagana aktualizacja",
+            "required": "Wymaga aktualizacji",
             "runs": "Na komputerze {name} działa ever-works-node {version}.",
             "runsUnknown": "Komputer {name} nie zgłosił wersji swojego węzła.",
             "needs": "To wdrożenie wymaga wersji {floor} lub nowszej.",
@@ -12840,7 +12840,7 @@
                 "copy": "Kopiuj",
                 "copied": "Skopiowano",
                 "copyCommand": "Kopiuj polecenie",
-                "tracker": "Śledzenie prac"
+                "tracker": "Postęp programu"
             },
             "overview": {
                 "facts": {
@@ -12852,7 +12852,7 @@
                     "diskFree": "Wolne na dysku",
                     "capabilities": "Możliwości",
                     "enrolled": "Zarejestrowano",
-                    "unknown": "-",
+                    "unknown": "—",
                     "none": "Brak"
                 },
                 "kinds": {
@@ -13278,7 +13278,7 @@
                 "unsupported": "Komputer {name} nie potrafi jeszcze wyświetlić listy swoich portów",
                 "killSwitch": "Fleet jest zatrzymany: nic nie można otworzyć, dopóki zatrzymanie nie zostanie odwołane",
                 "lastKnown": "Widoczna jest ostatnia odczytana lista.",
-                "tryAgain": "Ponów"
+                "tryAgain": "Spróbuj ponownie"
             },
             "preview": {
                 "title": "Podgląd · {name} · :{port} · profil podglądu",
@@ -13557,7 +13557,7 @@
                 "running": "połączony",
                 "stopping": "zatrzymuje się",
                 "stopped": "zatrzymany",
-                "failed": "błąd",
+                "failed": "niepowodzenie",
                 "notEnrolled": "zainstalowany, ale niezarejestrowany",
                 "gone": "zniknął",
                 "destroying": "niszczenie"
@@ -13566,7 +13566,7 @@
                 "size": "{cpus} CPU · {memory} GB",
                 "sizeWithDisk": "{cpus} CPU · {memory} GB · {disk} GB",
                 "notActivated": "nieaktywowany",
-                "failed": "Błąd: {reason}",
+                "failed": "Niepowodzenie: {reason}",
                 "gone": "Rozłączony: jego kontener zniknął z komputera {host}",
                 "notEnrolled": "Został utworzony, ale nigdy się nie zarejestrował. Ponów rejestrację albo go zniszcz."
             },
@@ -13757,7 +13757,7 @@
                 "browserStill": "Nadal możesz oglądać przeglądarkę agenta na tym komputerze.",
                 "copy": "Kopiuj",
                 "copied": "Skopiowano",
-                "tryAgain": "Ponów",
+                "tryAgain": "Spróbuj ponownie",
                 "never": "nigdy"
             },
             "control": {
@@ -13883,7 +13883,7 @@
                 "installing": "instalowanie",
                 "enrolling": "rejestrowanie",
                 "online": "połączony",
-                "failed": "błąd"
+                "failed": "niepowodzenie"
             },
             "block": {
                 "title": "Chmura",
@@ -13892,7 +13892,7 @@
                 "off": "wyłączony od {duration}",
                 "offBills": "wyłączony od {duration} · opłata za ten rozmiar jest nadal naliczana mimo wyłączenia",
                 "creating": "tworzenie: {phase}",
-                "failed": "błąd: {error}",
+                "failed": "niepowodzenie: {error}",
                 "gone": "zniknął u dostawcy {provider} {duration} temu · opłaty nie są już naliczane",
                 "unenrolled": "wymaga uwagi: utworzony {duration} temu, niepołączony · {rate}/h",
                 "pending": {
@@ -13941,7 +13941,7 @@
             },
             "card": {
                 "line": "Komputer w chmurze · {provider} · {region} · {month}/mies. · {cost}",
-                "failed": "błąd",
+                "failed": "niepowodzenie",
                 "gone": "zniknął u dostawcy {provider}",
                 "unenrolled": "nigdy się nie połączył",
                 "off": "wyłączony"
@@ -14018,7 +14018,7 @@
                     "offline": "rozłączony",
                     "stopped": "zatrzymany",
                     "stoppedByYou": "zatrzymany (przez Ciebie)",
-                    "failed": "błąd",
+                    "failed": "niepowodzenie",
                     "removed": "usunięty",
                     "unknown": "nieznany",
                     "removing": "usuwanie…"
@@ -14104,7 +14104,7 @@
                 "noModes": "Na tym komputerze nie ma możliwości uruchomienia runnera jako usługi.",
                 "assurance": "Runner jest pobierany z GitHuba, a jego suma kontrolna jest weryfikowana. Rejestracja odbywa się przez Twoją aplikację GitHub; nigdy nie masz do czynienia z tokenem. Runnery nic nie kosztują w Ever Works.",
                 "rootRequired": "Zainstalowanie usługi na komputerze {name} wymaga podwyższonych uprawnień dla użytkownika węzła. Uruchom to raz na komputerze {name}:",
-                "copy": "Skopiuj polecenie",
+                "copy": "Kopiuj polecenie",
                 "copied": "Skopiowano",
                 "cancel": "Anuluj",
                 "submit": "{count, plural, one {Zainstaluj # runner} few {Zainstaluj # runnery} many {Zainstaluj # runnerów} other {Zainstaluj # runnera}}",

@@ -12607,7 +12607,7 @@
             "gpuMore": "+{count} daha",
             "loadCores": "{count, plural, one {# çekirdek} other {# çekirdek}}",
             "servicesFailed": "{count, plural, =0 {Başarısız olan yok} one {# başarısız} other {# başarısız}}",
-            "notReported": "-",
+            "notReported": "—",
             "notReportedHint": "Bu bilgisayar tarafından bildirilmedi",
             "pendingReboot": "Bekleyen yeniden başlatma: {answer}",
             "yes": "evet",
@@ -12619,7 +12619,7 @@
             "error": "Sağlık bilgileri yüklenemedi.",
             "tryAgain": "Yeniden dene",
             "footprint": "Geçmiş, dakikalık olarak 7 gün, saatlik olarak 90 gün saklanır: bilgisayar başına haftada yaklaşık 10.000 örnek.",
-            "historyOff": "Bu dağıtımda geçmiş kapalı.",
+            "historyOff": "Geçmiş bu dağıtımda kapalı.",
             "refreshNow": "Şimdi yenile",
             "refreshUnavailable": "“Şimdi yenile”, düğüm bağlantısıyla birlikte gelecek. Bir sonraki otomatik kontrol bir dakika içinde yapılır.",
             "refreshOffline": "{name} çevrimdışı",
@@ -12704,7 +12704,7 @@
                 "notOpen": "açık değil",
                 "notOpenNoConsent": "açık değil: bu bilgisayar yalnızca sağlık durumunu bildiriyor",
                 "refused": "bu dağıtım tarafından kabul edilmiyor",
-                "unsupportedKind": "bu tür bilgisayarlarda henüz kullanılamıyor"
+                "unsupportedKind": "bu bilgisayar türünde henüz kullanılamıyor"
             },
             "bytes": "bu bağlantıda {bytes}",
             "missing": "{flags} kapalı",
@@ -12736,7 +12736,7 @@
         },
         "upgrade": {
             "heading": "Düğüm sürümü",
-            "required": "Yükseltme gerekli",
+            "required": "Güncelleme gerekli",
             "runs": "{name} bilgisayarında ever-works-node {version} çalışıyor.",
             "runsUnknown": "{name} düğüm sürümünü bildirmedi.",
             "needs": "Bu dağıtım için {floor} veya daha yeni bir sürüm gerekiyor.",
@@ -12852,7 +12852,7 @@
                     "diskFree": "Boş disk",
                     "capabilities": "Yetkinlikler",
                     "enrolled": "Kayıt tarihi",
-                    "unknown": "-",
+                    "unknown": "—",
                     "none": "Yok"
                 },
                 "kinds": {
@@ -12946,7 +12946,7 @@
             }
         },
         "schedules": {
-            "unattendedCredentialNote": "Çalıştırmalar {computer} bilgisayarında, o bilgisayarda ayarlanmış Claude Code veya Codex oturumuyla ya da API anahtarıyla yapılır. Ever Works bunun kopyasını saklamaz. Bu oturumun süresi dolarsa bir sonraki çalıştırma başarısız olur ve biri {computer} bilgisayarında yeniden oturum açana kadar bu zamanlama “Göz atılması gerekenler” altında görünür.",
+            "unattendedCredentialNote": "Çalıştırmalar {computer} bilgisayarında, o bilgisayarda ayarlanmış Claude Code veya Codex oturumuyla ya da API anahtarıyla yapılır. Ever Works bunun kopyasını saklamaz. Bu oturumun süresi dolarsa bir sonraki çalıştırma başarısız olur ve biri {computer} bilgisayarında yeniden oturum açana kadar bu zamanlama “Göz atmanız gerekenler” altında görünür.",
             "agentSessions": {
                 "title": "Ajan oturumları",
                 "row": "{agent} · {cadence}",
@@ -13710,7 +13710,7 @@
                     "body": "Fleet durdurması açık. Masaüstlerini yeniden göstermek için Ayarlar → Fleet bölümünden kaldırın."
                 },
                 "kindUnsupported": {
-                    "title": "Bu tür bilgisayarlarda henüz kullanılamıyor",
+                    "title": "Bu bilgisayar türünde henüz kullanılamıyor",
                     "body": "Masaüstü uygulaması ekranını burada henüz gösteremiyor."
                 },
                 "offline": {

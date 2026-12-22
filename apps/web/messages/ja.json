@@ -12607,7 +12607,7 @@
             "gpuMore": "他 {count} 件",
             "loadCores": "{count, plural, other {# コア}}",
             "servicesFailed": "{count, plural, =0 {失敗なし} other {# 件失敗}}",
-            "notReported": "-",
+            "notReported": "—",
             "notReportedHint": "このコンピューターからの報告なし",
             "pendingReboot": "再起動待ち: {answer}",
             "yes": "はい",
@@ -12736,7 +12736,7 @@
         },
         "upgrade": {
             "heading": "ノードのバージョン",
-            "required": "アップグレードが必要",
+            "required": "アップグレードが必要です",
             "runs": "{name} では ever-works-node {version} が動作しています。",
             "runsUnknown": "{name} はノードのバージョンを報告していません。",
             "needs": "このデプロイには {floor} 以降が必要です。",
@@ -12840,7 +12840,7 @@
                 "copy": "コピー",
                 "copied": "コピーしました",
                 "copyCommand": "コマンドをコピー",
-                "tracker": "開発の進捗状況"
+                "tracker": "プログラムの進捗トラッカー"
             },
             "overview": {
                 "facts": {
@@ -12852,7 +12852,7 @@
                     "diskFree": "ディスク空き容量",
                     "capabilities": "機能",
                     "enrolled": "登録日時",
-                    "unknown": "-",
+                    "unknown": "—",
                     "none": "なし"
                 },
                 "kinds": {

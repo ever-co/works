@@ -12607,7 +12607,7 @@
             "gpuMore": "另有 {count} 个",
             "loadCores": "{count, plural, other {# 个核心}}",
             "servicesFailed": "{count, plural, =0 {无失败} other {# 个失败}}",
-            "notReported": "-",
+            "notReported": "—",
             "notReportedHint": "此计算机未上报",
             "pendingReboot": "等待重启：{answer}",
             "yes": "是",
@@ -12704,7 +12704,7 @@
                 "notOpen": "未连接",
                 "notOpenNoConsent": "未连接。此计算机仅上报运行状况",
                 "refused": "未被此部署接受",
-                "unsupportedKind": "暂不支持此类计算机"
+                "unsupportedKind": "此类计算机暂不支持"
             },
             "bytes": "本次连接 {bytes}",
             "missing": "{flags} 已关闭",
@@ -12840,7 +12840,7 @@
                 "copy": "复制",
                 "copied": "已复制",
                 "copyCommand": "复制命令",
-                "tracker": "开发进度"
+                "tracker": "项目进度跟踪"
             },
             "overview": {
                 "facts": {
@@ -12852,7 +12852,7 @@
                     "diskFree": "可用磁盘空间",
                     "capabilities": "能力",
                     "enrolled": "注册时间",
-                    "unknown": "-",
+                    "unknown": "—",
                     "none": "无"
                 },
                 "kinds": {
@@ -12946,7 +12946,7 @@
             }
         },
         "schedules": {
-            "unattendedCredentialNote": "运行在 {computer} 上进行，使用该计算机上设置的 Claude Code 或 Codex 登录，或 API 密钥。Ever Works 不保留其副本。如果该登录过期，下一次运行将失败，此计划会显示在“需要查看”中，直到有人在 {computer} 上重新登录。",
+            "unattendedCredentialNote": "运行在 {computer} 上进行，使用该计算机上设置的 Claude Code 或 Codex 登录，或 API 密钥。Ever Works 不保留其副本。如果该登录过期，下一次运行将失败，此计划会显示在“需要关注”中，直到有人在 {computer} 上重新登录。",
             "agentSessions": {
                 "title": "代理会话",
                 "row": "{agent} · {cadence}",
@@ -13710,7 +13710,7 @@
                     "body": "Fleet 全局停止已开启。请在 设置 → Fleet 中解除，以重新显示桌面。"
                 },
                 "kindUnsupported": {
-                    "title": "暂不支持此类计算机",
+                    "title": "此类计算机暂不支持",
                     "body": "桌面应用目前还无法在此处显示其屏幕。"
                 },
                 "offline": {
@@ -14055,7 +14055,7 @@
             "actions": {
                 "start": "启动",
                 "stop": "停止",
-                "restart": "重启",
+                "restart": "重新启动",
                 "more": "{name} 的更多操作",
                 "notAllowed": "只有获准更改计算机 {computer} 的人员才能控制其运行器",
                 "paused": "所有计算机停止期间暂停使用",

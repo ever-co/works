@@ -12595,7 +12595,7 @@
             "gpu": "GPU",
             "load": "Charge",
             "services": "Services",
-            "percentValue": "{value}%",
+            "percentValue": "{value} %",
             "memoryUsed": "{used} sur {total}",
             "diskFree": "{free} libres",
             "diskFloor": "Seuil du nœud : {floor}",
@@ -12606,7 +12606,7 @@
             "gpuMore": "+{count} de plus",
             "loadCores": "{count, plural, one {# cœur} other {# cœurs}}",
             "servicesFailed": "{count, plural, =0 {Aucun en échec} one {# en échec} other {# en échec}}",
-            "notReported": "-",
+            "notReported": "—",
             "notReportedHint": "Non transmis par cet ordinateur",
             "pendingReboot": "Redémarrage en attente : {answer}",
             "yes": "oui",
@@ -12703,7 +12703,7 @@
                 "notOpen": "non ouverte",
                 "notOpenNoConsent": "non ouverte : cet ordinateur ne transmet que son état de santé",
                 "refused": "non acceptée par ce déploiement",
-                "unsupportedKind": "pas encore disponible sur ce type d’ordinateur"
+                "unsupportedKind": "pas encore disponible pour ce type d’ordinateur"
             },
             "bytes": "{bytes} sur cette liaison",
             "missing": "désactivé : {flags}",
@@ -12851,7 +12851,7 @@
                     "diskFree": "Disque libre",
                     "capabilities": "Capacités",
                     "enrolled": "Inscrit le",
-                    "unknown": "-",
+                    "unknown": "—",
                     "none": "Aucune"
                 },
                 "kinds": {
@@ -13667,7 +13667,7 @@
             "connecting": "Activation de la vue… Demande d’une image à {name}.",
             "stalled": "Flux bloqué, en attente d’une nouvelle image",
             "ended": "Le flux s’est arrêté. L’ordinateur est peut-être occupé ou en veille.",
-            "reconnect": "Reconnecter",
+            "reconnect": "Se reconnecter",
             "refresh": "Actualiser l’image",
             "end": "Fermer la vue",
             "live": "EN DIRECT",
@@ -13709,7 +13709,7 @@
                     "body": "L’arrêt de Fleet est actif. Levez-le dans Paramètres → Fleet pour afficher de nouveau les bureaux."
                 },
                 "kindUnsupported": {
-                    "title": "Pas encore disponible sur ce type d’ordinateur",
+                    "title": "Pas encore disponible pour ce type d’ordinateur",
                     "body": "L’application de bureau ne peut pas encore afficher son écran ici."
                 },
                 "offline": {
@@ -13817,7 +13817,7 @@
                 "loading": "Chargement de l’enregistrement…",
                 "player": "Enregistrement de {name}",
                 "watermark": "EVER WORKS · ENREGISTREMENT · BUREAU · {name}",
-                "play": "Lire",
+                "play": "Lecture",
                 "pause": "Mettre en pause",
                 "back10": "−10 s",
                 "back1": "−1 s",

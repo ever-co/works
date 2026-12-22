@@ -12607,7 +12607,7 @@
             "gpuMore": "+{count} mais",
             "loadCores": "{count, plural, one {# núcleo} other {# núcleos}}",
             "servicesFailed": "{count, plural, =0 {Nenhum com falha} one {# com falha} other {# com falha}}",
-            "notReported": "-",
+            "notReported": "—",
             "notReportedHint": "Não informado por este computador",
             "pendingReboot": "Reinicialização pendente: {answer}",
             "yes": "sim",
@@ -12840,7 +12840,7 @@
                 "copy": "Copiar",
                 "copied": "Copiado",
                 "copyCommand": "Copiar o comando",
-                "tracker": "Acompanhamento do desenvolvimento"
+                "tracker": "Acompanhamento do programa"
             },
             "overview": {
                 "facts": {
@@ -12852,7 +12852,7 @@
                     "diskFree": "Disco livre",
                     "capabilities": "Capacidades",
                     "enrolled": "Registrado em",
-                    "unknown": "-",
+                    "unknown": "—",
                     "none": "Nenhuma"
                 },
                 "kinds": {
@@ -13163,7 +13163,7 @@
             },
             "states": {
                 "running": "em execução",
-                "failed": "com falha",
+                "failed": "falhou",
                 "inactive": "inativo",
                 "activating": "iniciando…",
                 "deactivating": "parando…",
@@ -13557,7 +13557,7 @@
                 "running": "conectado",
                 "stopping": "parando",
                 "stopped": "parado",
-                "failed": "com falha",
+                "failed": "falhou",
                 "notEnrolled": "instalado, mas não registrado",
                 "gone": "desapareceu",
                 "destroying": "destruindo"
@@ -13566,7 +13566,7 @@
                 "size": "{cpus} CPU · {memory} GB",
                 "sizeWithDisk": "{cpus} CPU · {memory} GB · {disk} GB",
                 "notActivated": "não ativado",
-                "failed": "Falha: {reason}",
+                "failed": "Falhou: {reason}",
                 "gone": "Desconectado: o contêiner dele desapareceu do computador {host}",
                 "notEnrolled": "Ele foi criado, mas nunca se registrou. Tente o registro novamente ou destrua-o."
             },
@@ -13883,7 +13883,7 @@
                 "installing": "instalando",
                 "enrolling": "registrando",
                 "online": "conectado",
-                "failed": "com falha"
+                "failed": "falhou"
             },
             "block": {
                 "title": "Nuvem",
@@ -13892,7 +13892,7 @@
                 "off": "desligado há {duration}",
                 "offBills": "desligado há {duration} · este tamanho continua sendo cobrado mesmo desligado",
                 "creating": "criando: {phase}",
-                "failed": "falha: {error}",
+                "failed": "falhou: {error}",
                 "gone": "desapareceu do provedor {provider} há {duration} · não gera mais cobrança",
                 "unenrolled": "requer atenção: criado há {duration}, não conectado · {rate}/h",
                 "pending": {
@@ -13941,7 +13941,7 @@
             },
             "card": {
                 "line": "Computador na nuvem · {provider} · {region} · {month}/mês · {cost}",
-                "failed": "com falha",
+                "failed": "falhou",
                 "gone": "desapareceu do provedor {provider}",
                 "unenrolled": "nunca se conectou",
                 "off": "desligado"
@@ -14018,7 +14018,7 @@
                     "offline": "desconectado",
                     "stopped": "parado",
                     "stoppedByYou": "parado (por você)",
-                    "failed": "com falha",
+                    "failed": "falhou",
                     "removed": "removido",
                     "unknown": "desconhecido",
                     "removing": "removendo…"
