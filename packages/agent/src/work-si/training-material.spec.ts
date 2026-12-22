@@ -179,6 +179,23 @@ describe('Work training material', () => {
         await expect(t.decide('approve')).rejects.toMatchObject({ status: 409 });
     });
 
+    it('lets the same owner approve again when only the ownership epoch advanced', async () => {
+        const t = setup({ userId: 'other' }, 3, 2);
+        t.transfer();
+        await t.publish(0);
+        await t.decide('approve');
+        const key = t.env.WORK_SI_SIGNING_KEY;
+        const receipts = t.store.training;
+        const { decision, revision } = await receipts.latest(original.id, key);
+        if (!decision?.generation) throw new Error('Expected a signed ownership generation');
+        const generation = { ...decision.generation, ownershipEpoch: 2 };
+        await receipts.append(original.id, key, revision, { ...decision, generation });
+        expect((await t.preview()).approval).toBeUndefined();
+        const renewed = (await t.decide('approve')).approval!;
+        const token = t.env.WORK_SI_TRAINING_TOKEN_AFTER;
+        expect((await t.read(token, renewed.consentRef)).examples).toHaveLength(1);
+    });
+
     async function legacy(t: ReturnType<typeof setup>) {
         const old = {
             actor: original.userId,

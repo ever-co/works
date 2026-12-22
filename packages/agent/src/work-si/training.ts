@@ -18,9 +18,9 @@ import {
 const unavailable = () => new NotFoundException('Training approval is unavailable.');
 
 function advances(previous: TrainingGeneration, next: TrainingGeneration) {
-    if (previous.ownershipEpoch === next.ownershipEpoch) {
+    if (previous.ownerScopeDigest === next.ownerScopeDigest) {
         return (
-            previous.ownerScopeDigest === next.ownerScopeDigest &&
+            previous.ownershipEpoch <= next.ownershipEpoch &&
             previous.policyEpoch <= next.policyEpoch
         );
     }
