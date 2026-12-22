@@ -5310,60 +5310,61 @@
                 }
             },
             "costs": {
-                "title": "Costs",
-                "subtitle": "Total AI spend for the selected window, and where it went — by day, agent, model and run.",
-                "loadError": "Some cost data could not be loaded. Refresh the page to try again.",
-                "loading": "Loading…",
-                "empty": "No spend in this window.",
-                "cacheHitNote": "Cache-hit rate is not shown: the metering path does not record cached-read tokens yet.",
+                "title": "费用",
+                "subtitle": "所选时段内的 AI 总支出及其去向：按天、代理、模型和运行细分。",
+                "loadError": "部分费用数据无法加载。请刷新页面重试。",
+                "loading": "加载中…",
+                "empty": "此时段内没有支出。",
+                "cacheHitNote": "未显示缓存命中率：计量流程尚未记录缓存读取 token。",
                 "window": {
-                    "label": "Reporting window",
-                    "days": "{days}d"
+                    "label": "报告时段",
+                    "days": "{days} 天"
                 },
                 "tiles": {
-                    "total": "Total spend",
-                    "runs": "Agent runs",
-                    "avgPerRun": "Average per run"
+                    "total": "总支出",
+                    "runs": "代理运行次数",
+                    "avgPerRun": "每次运行平均费用"
                 },
                 "panels": {
-                    "daily": "Spend per day, by agent",
-                    "byAgent": "By agent",
-                    "byModel": "By model",
-                    "topRuns": "Most expensive runs"
+                    "daily": "每日支出（按代理）",
+                    "byAgent": "按代理",
+                    "byModel": "按模型",
+                    "topRuns": "费用最高的运行"
                 },
                 "series": {
-                    "other": "Other agents",
-                    "unattributed": "Unattributed",
-                    "unknownAgent": "Deleted agent",
-                    "noModel": "No model"
+                    "other": "其他代理",
+                    "unattributed": "未归属",
+                    "unknownAgent": "已删除的代理",
+                    "noModel": "无模型"
                 },
                 "byAgent": {
-                    "colAgent": "Agent",
-                    "colCost": "Cost",
-                    "colRuns": "Runs",
-                    "colAvg": "Avg / run"
+                    "colAgent": "代理",
+                    "colCost": "费用",
+                    "colRuns": "运行次数",
+                    "colAvg": "平均 / 次"
                 },
                 "topRuns": {
-                    "colCost": "Cost",
-                    "colAgent": "Agent",
-                    "colTask": "Task",
-                    "colModel": "Model",
-                    "colStarted": "Started",
-                    "colStatus": "Status",
-                    "noTask": "{trigger} run",
-                    "runHint": "Run {runId}",
-                    "empty": "No runs with settled cost in this window.",
+                    "colCost": "费用",
+                    "colAgent": "代理",
+                    "colTask": "任务",
+                    "colModel": "模型",
+                    "colStarted": "开始时间",
+                    "colStatus": "状态",
+                    "noTask": "{trigger} 运行",
+                    "runHint": "运行 {runId}",
+                    "openReceipt": "打开此次运行的明细",
+                    "empty": "此时段内没有已结算费用的运行。",
                     "status": {
-                        "queued": "Queued",
-                        "running": "Running",
-                        "completed": "Completed",
-                        "failed": "Failed",
-                        "cancelled": "Cancelled"
+                        "queued": "排队中",
+                        "running": "运行中",
+                        "completed": "已完成",
+                        "failed": "失败",
+                        "cancelled": "已取消"
                     }
                 },
                 "byModel": {
-                    "units": "{units} units",
-                    "total": "{total} across all models in this window"
+                    "units": "{units} 单位",
+                    "total": "此时段内所有模型合计 {total}"
                 }
             },
             "agentPlugins": {

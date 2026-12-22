@@ -5310,60 +5310,61 @@
                 }
             },
             "costs": {
-                "title": "Costs",
-                "subtitle": "Total AI spend for the selected window, and where it went — by day, agent, model and run.",
-                "loadError": "Some cost data could not be loaded. Refresh the page to try again.",
-                "loading": "Loading…",
-                "empty": "No spend in this window.",
-                "cacheHitNote": "Cache-hit rate is not shown: the metering path does not record cached-read tokens yet.",
+                "title": "コスト",
+                "subtitle": "選択した期間の AI 支出の合計と、その内訳（日別、エージェント別、モデル別、実行別）です。",
+                "loadError": "一部のコストデータを読み込めませんでした。ページを再読み込みしてもう一度お試しください。",
+                "loading": "読み込み中…",
+                "empty": "この期間の支出はありません。",
+                "cacheHitNote": "キャッシュヒット率は表示されません。計測の仕組みがキャッシュ読み取りトークンをまだ記録していないためです。",
                 "window": {
-                    "label": "Reporting window",
-                    "days": "{days}d"
+                    "label": "集計期間",
+                    "days": "{days}日"
                 },
                 "tiles": {
-                    "total": "Total spend",
-                    "runs": "Agent runs",
-                    "avgPerRun": "Average per run"
+                    "total": "合計支出",
+                    "runs": "エージェントの実行数",
+                    "avgPerRun": "1 回の実行あたりの平均"
                 },
                 "panels": {
-                    "daily": "Spend per day, by agent",
-                    "byAgent": "By agent",
-                    "byModel": "By model",
-                    "topRuns": "Most expensive runs"
+                    "daily": "エージェント別の日次支出",
+                    "byAgent": "エージェント別",
+                    "byModel": "モデル別",
+                    "topRuns": "コストが最も高い実行"
                 },
                 "series": {
-                    "other": "Other agents",
-                    "unattributed": "Unattributed",
-                    "unknownAgent": "Deleted agent",
-                    "noModel": "No model"
+                    "other": "その他のエージェント",
+                    "unattributed": "未割り当て",
+                    "unknownAgent": "削除されたエージェント",
+                    "noModel": "モデルなし"
                 },
                 "byAgent": {
-                    "colAgent": "Agent",
-                    "colCost": "Cost",
-                    "colRuns": "Runs",
-                    "colAvg": "Avg / run"
+                    "colAgent": "エージェント",
+                    "colCost": "コスト",
+                    "colRuns": "実行数",
+                    "colAvg": "平均 / 実行"
                 },
                 "topRuns": {
-                    "colCost": "Cost",
-                    "colAgent": "Agent",
-                    "colTask": "Task",
-                    "colModel": "Model",
-                    "colStarted": "Started",
-                    "colStatus": "Status",
-                    "noTask": "{trigger} run",
-                    "runHint": "Run {runId}",
-                    "empty": "No runs with settled cost in this window.",
+                    "colCost": "コスト",
+                    "colAgent": "エージェント",
+                    "colTask": "タスク",
+                    "colModel": "モデル",
+                    "colStarted": "開始",
+                    "colStatus": "ステータス",
+                    "noTask": "{trigger} による実行",
+                    "runHint": "実行 {runId}",
+                    "openReceipt": "この実行のレシートを開く",
+                    "empty": "この期間にコストが確定した実行はありません。",
                     "status": {
-                        "queued": "Queued",
-                        "running": "Running",
-                        "completed": "Completed",
-                        "failed": "Failed",
-                        "cancelled": "Cancelled"
+                        "queued": "待機中",
+                        "running": "実行中",
+                        "completed": "完了",
+                        "failed": "失敗",
+                        "cancelled": "キャンセル済み"
                     }
                 },
                 "byModel": {
-                    "units": "{units} units",
-                    "total": "{total} across all models in this window"
+                    "units": "{units} ユニット",
+                    "total": "この期間の全モデル合計: {total}"
                 }
             },
             "agentPlugins": {

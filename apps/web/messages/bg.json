@@ -5536,60 +5536,61 @@
                 }
             },
             "costs": {
-                "title": "Costs",
-                "subtitle": "Total AI spend for the selected window, and where it went — by day, agent, model and run.",
-                "loadError": "Some cost data could not be loaded. Refresh the page to try again.",
-                "loading": "Loading…",
-                "empty": "No spend in this window.",
-                "cacheHitNote": "Cache-hit rate is not shown: the metering path does not record cached-read tokens yet.",
+                "title": "Разходи",
+                "subtitle": "Общите разходи за ИИ за избрания период и за какво са отишли: по дни, агенти, модели и изпълнения.",
+                "loadError": "Част от данните за разходите не можаха да бъдат заредени. Презаредете страницата, за да опитате отново.",
+                "loading": "Зареждане…",
+                "empty": "Няма разходи за този период.",
+                "cacheHitNote": "Делът на попаденията в кеша не се показва: измерването все още не записва токените, прочетени от кеша.",
                 "window": {
-                    "label": "Reporting window",
-                    "days": "{days}d"
+                    "label": "Отчетен период",
+                    "days": "{days} д."
                 },
                 "tiles": {
-                    "total": "Total spend",
-                    "runs": "Agent runs",
-                    "avgPerRun": "Average per run"
+                    "total": "Общо разходи",
+                    "runs": "Изпълнения на агенти",
+                    "avgPerRun": "Средно за изпълнение"
                 },
                 "panels": {
-                    "daily": "Spend per day, by agent",
-                    "byAgent": "By agent",
-                    "byModel": "By model",
-                    "topRuns": "Most expensive runs"
+                    "daily": "Разходи по дни и агенти",
+                    "byAgent": "По агенти",
+                    "byModel": "По модели",
+                    "topRuns": "Най-скъпи изпълнения"
                 },
                 "series": {
-                    "other": "Other agents",
-                    "unattributed": "Unattributed",
-                    "unknownAgent": "Deleted agent",
-                    "noModel": "No model"
+                    "other": "Други агенти",
+                    "unattributed": "Неразпределени",
+                    "unknownAgent": "Изтрит агент",
+                    "noModel": "Без модел"
                 },
                 "byAgent": {
-                    "colAgent": "Agent",
-                    "colCost": "Cost",
-                    "colRuns": "Runs",
-                    "colAvg": "Avg / run"
+                    "colAgent": "Агент",
+                    "colCost": "Разходи",
+                    "colRuns": "Изпълнения",
+                    "colAvg": "Ср. / изпълнение"
                 },
                 "topRuns": {
-                    "colCost": "Cost",
-                    "colAgent": "Agent",
-                    "colTask": "Task",
-                    "colModel": "Model",
-                    "colStarted": "Started",
-                    "colStatus": "Status",
-                    "noTask": "{trigger} run",
-                    "runHint": "Run {runId}",
-                    "empty": "No runs with settled cost in this window.",
+                    "colCost": "Разходи",
+                    "colAgent": "Агент",
+                    "colTask": "Задача",
+                    "colModel": "Модел",
+                    "colStarted": "Начало",
+                    "colStatus": "Статус",
+                    "noTask": "Изпълнение: {trigger}",
+                    "runHint": "Изпълнение {runId}",
+                    "openReceipt": "Отвори разписката за това изпълнение",
+                    "empty": "Няма изпълнения с окончателни разходи за този период.",
                     "status": {
-                        "queued": "Queued",
-                        "running": "Running",
-                        "completed": "Completed",
-                        "failed": "Failed",
-                        "cancelled": "Cancelled"
+                        "queued": "В опашка",
+                        "running": "Изпълнява се",
+                        "completed": "Завършено",
+                        "failed": "Неуспешно",
+                        "cancelled": "Отменено"
                     }
                 },
                 "byModel": {
-                    "units": "{units} units",
-                    "total": "{total} across all models in this window"
+                    "units": "{units} ед.",
+                    "total": "{total} общо за всички модели за този период"
                 }
             },
             "agentPlugins": {

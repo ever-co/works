@@ -5310,60 +5310,61 @@
                 }
             },
             "costs": {
-                "title": "Costs",
-                "subtitle": "Total AI spend for the selected window, and where it went — by day, agent, model and run.",
-                "loadError": "Some cost data could not be loaded. Refresh the page to try again.",
-                "loading": "Loading…",
-                "empty": "No spend in this window.",
-                "cacheHitNote": "Cache-hit rate is not shown: the metering path does not record cached-read tokens yet.",
+                "title": "비용",
+                "subtitle": "선택한 기간의 총 AI 지출과 그 내역(일별, 에이전트별, 모델별, 실행별)입니다.",
+                "loadError": "일부 비용 데이터를 불러오지 못했습니다. 페이지를 새로고침하고 다시 시도하세요.",
+                "loading": "불러오는 중…",
+                "empty": "이 기간에는 지출이 없습니다.",
+                "cacheHitNote": "캐시 적중률은 표시되지 않습니다. 계측 경로에서 아직 캐시 읽기 토큰을 기록하지 않기 때문입니다.",
                 "window": {
-                    "label": "Reporting window",
-                    "days": "{days}d"
+                    "label": "보고 기간",
+                    "days": "{days}일"
                 },
                 "tiles": {
-                    "total": "Total spend",
-                    "runs": "Agent runs",
-                    "avgPerRun": "Average per run"
+                    "total": "총 지출",
+                    "runs": "에이전트 실행",
+                    "avgPerRun": "실행당 평균"
                 },
                 "panels": {
-                    "daily": "Spend per day, by agent",
-                    "byAgent": "By agent",
-                    "byModel": "By model",
-                    "topRuns": "Most expensive runs"
+                    "daily": "에이전트별 일일 지출",
+                    "byAgent": "에이전트별",
+                    "byModel": "모델별",
+                    "topRuns": "비용이 가장 많이 든 실행"
                 },
                 "series": {
-                    "other": "Other agents",
-                    "unattributed": "Unattributed",
-                    "unknownAgent": "Deleted agent",
-                    "noModel": "No model"
+                    "other": "기타 에이전트",
+                    "unattributed": "미배정",
+                    "unknownAgent": "삭제된 에이전트",
+                    "noModel": "모델 없음"
                 },
                 "byAgent": {
-                    "colAgent": "Agent",
-                    "colCost": "Cost",
-                    "colRuns": "Runs",
-                    "colAvg": "Avg / run"
+                    "colAgent": "에이전트",
+                    "colCost": "비용",
+                    "colRuns": "실행",
+                    "colAvg": "평균 / 실행"
                 },
                 "topRuns": {
-                    "colCost": "Cost",
-                    "colAgent": "Agent",
-                    "colTask": "Task",
-                    "colModel": "Model",
-                    "colStarted": "Started",
-                    "colStatus": "Status",
-                    "noTask": "{trigger} run",
-                    "runHint": "Run {runId}",
-                    "empty": "No runs with settled cost in this window.",
+                    "colCost": "비용",
+                    "colAgent": "에이전트",
+                    "colTask": "작업",
+                    "colModel": "모델",
+                    "colStarted": "시작",
+                    "colStatus": "상태",
+                    "noTask": "{trigger} 실행",
+                    "runHint": "실행 {runId}",
+                    "openReceipt": "이 실행의 영수증 열기",
+                    "empty": "이 기간에 비용이 확정된 실행이 없습니다.",
                     "status": {
-                        "queued": "Queued",
-                        "running": "Running",
-                        "completed": "Completed",
-                        "failed": "Failed",
-                        "cancelled": "Cancelled"
+                        "queued": "대기 중",
+                        "running": "실행 중",
+                        "completed": "완료",
+                        "failed": "실패",
+                        "cancelled": "취소됨"
                     }
                 },
                 "byModel": {
-                    "units": "{units} units",
-                    "total": "{total} across all models in this window"
+                    "units": "{units} 단위",
+                    "total": "이 기간 전체 모델 합계 {total}"
                 }
             },
             "agentPlugins": {

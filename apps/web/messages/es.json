@@ -5536,60 +5536,61 @@
                 }
             },
             "costs": {
-                "title": "Costs",
-                "subtitle": "Total AI spend for the selected window, and where it went — by day, agent, model and run.",
-                "loadError": "Some cost data could not be loaded. Refresh the page to try again.",
-                "loading": "Loading…",
-                "empty": "No spend in this window.",
-                "cacheHitNote": "Cache-hit rate is not shown: the metering path does not record cached-read tokens yet.",
+                "title": "Costos",
+                "subtitle": "Gasto total en IA durante el periodo seleccionado y en qué se fue: por día, agente, modelo y ejecución.",
+                "loadError": "No se pudieron cargar algunos datos de costos. Recarga la página para intentarlo de nuevo.",
+                "loading": "Cargando…",
+                "empty": "No hay gasto en este periodo.",
+                "cacheHitNote": "No se muestra la tasa de aciertos de caché: la medición aún no registra los tokens leídos de la caché.",
                 "window": {
-                    "label": "Reporting window",
-                    "days": "{days}d"
+                    "label": "Periodo del informe",
+                    "days": "{days} d"
                 },
                 "tiles": {
-                    "total": "Total spend",
-                    "runs": "Agent runs",
-                    "avgPerRun": "Average per run"
+                    "total": "Gasto total",
+                    "runs": "Ejecuciones de agentes",
+                    "avgPerRun": "Promedio por ejecución"
                 },
                 "panels": {
-                    "daily": "Spend per day, by agent",
-                    "byAgent": "By agent",
-                    "byModel": "By model",
-                    "topRuns": "Most expensive runs"
+                    "daily": "Gasto por día, por agente",
+                    "byAgent": "Por agente",
+                    "byModel": "Por modelo",
+                    "topRuns": "Ejecuciones más caras"
                 },
                 "series": {
-                    "other": "Other agents",
-                    "unattributed": "Unattributed",
-                    "unknownAgent": "Deleted agent",
-                    "noModel": "No model"
+                    "other": "Otros agentes",
+                    "unattributed": "Sin atribuir",
+                    "unknownAgent": "Agente eliminado",
+                    "noModel": "Sin modelo"
                 },
                 "byAgent": {
-                    "colAgent": "Agent",
-                    "colCost": "Cost",
-                    "colRuns": "Runs",
-                    "colAvg": "Avg / run"
+                    "colAgent": "Agente",
+                    "colCost": "Costo",
+                    "colRuns": "Ejecuciones",
+                    "colAvg": "Prom. por ejecución"
                 },
                 "topRuns": {
-                    "colCost": "Cost",
-                    "colAgent": "Agent",
-                    "colTask": "Task",
-                    "colModel": "Model",
-                    "colStarted": "Started",
-                    "colStatus": "Status",
-                    "noTask": "{trigger} run",
-                    "runHint": "Run {runId}",
-                    "empty": "No runs with settled cost in this window.",
+                    "colCost": "Costo",
+                    "colAgent": "Agente",
+                    "colTask": "Tarea",
+                    "colModel": "Modelo",
+                    "colStarted": "Inicio",
+                    "colStatus": "Estado",
+                    "noTask": "Ejecución {trigger}",
+                    "runHint": "Ejecución {runId}",
+                    "openReceipt": "Abrir el recibo de esta ejecución",
+                    "empty": "No hay ejecuciones con costo definitivo en este periodo.",
                     "status": {
-                        "queued": "Queued",
-                        "running": "Running",
-                        "completed": "Completed",
-                        "failed": "Failed",
-                        "cancelled": "Cancelled"
+                        "queued": "En cola",
+                        "running": "En ejecución",
+                        "completed": "Completada",
+                        "failed": "Fallida",
+                        "cancelled": "Cancelada"
                     }
                 },
                 "byModel": {
-                    "units": "{units} units",
-                    "total": "{total} across all models in this window"
+                    "units": "{units} unidades",
+                    "total": "{total} entre todos los modelos en este periodo"
                 }
             },
             "agentPlugins": {

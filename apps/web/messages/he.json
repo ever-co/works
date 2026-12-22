@@ -5536,60 +5536,61 @@
                 }
             },
             "costs": {
-                "title": "Costs",
-                "subtitle": "Total AI spend for the selected window, and where it went — by day, agent, model and run.",
-                "loadError": "Some cost data could not be loaded. Refresh the page to try again.",
-                "loading": "Loading…",
-                "empty": "No spend in this window.",
-                "cacheHitNote": "Cache-hit rate is not shown: the metering path does not record cached-read tokens yet.",
+                "title": "עלויות",
+                "subtitle": "סך ההוצאה על AI בתקופה שנבחרה, ולאן היא הלכה: לפי יום, סוכן, מודל והרצה.",
+                "loadError": "לא ניתן היה לטעון חלק מנתוני העלויות. רענן את הדף כדי לנסות שוב.",
+                "loading": "טוען…",
+                "empty": "אין הוצאות בתקופה הזו.",
+                "cacheHitNote": "שיעור הפגיעות במטמון אינו מוצג: מסלול המדידה עדיין לא רושם אסימונים שנקראו מהמטמון.",
                 "window": {
-                    "label": "Reporting window",
-                    "days": "{days}d"
+                    "label": "תקופת הדיווח",
+                    "days": "{days} ימים"
                 },
                 "tiles": {
-                    "total": "Total spend",
-                    "runs": "Agent runs",
-                    "avgPerRun": "Average per run"
+                    "total": "סך ההוצאה",
+                    "runs": "הרצות סוכנים",
+                    "avgPerRun": "ממוצע להרצה"
                 },
                 "panels": {
-                    "daily": "Spend per day, by agent",
-                    "byAgent": "By agent",
-                    "byModel": "By model",
-                    "topRuns": "Most expensive runs"
+                    "daily": "הוצאה ליום, לפי סוכן",
+                    "byAgent": "לפי סוכן",
+                    "byModel": "לפי מודל",
+                    "topRuns": "ההרצות היקרות ביותר"
                 },
                 "series": {
-                    "other": "Other agents",
-                    "unattributed": "Unattributed",
-                    "unknownAgent": "Deleted agent",
-                    "noModel": "No model"
+                    "other": "סוכנים אחרים",
+                    "unattributed": "לא משויך",
+                    "unknownAgent": "סוכן שנמחק",
+                    "noModel": "ללא מודל"
                 },
                 "byAgent": {
-                    "colAgent": "Agent",
-                    "colCost": "Cost",
-                    "colRuns": "Runs",
-                    "colAvg": "Avg / run"
+                    "colAgent": "סוכן",
+                    "colCost": "עלות",
+                    "colRuns": "הרצות",
+                    "colAvg": "ממוצע / הרצה"
                 },
                 "topRuns": {
-                    "colCost": "Cost",
-                    "colAgent": "Agent",
-                    "colTask": "Task",
-                    "colModel": "Model",
-                    "colStarted": "Started",
-                    "colStatus": "Status",
-                    "noTask": "{trigger} run",
-                    "runHint": "Run {runId}",
-                    "empty": "No runs with settled cost in this window.",
+                    "colCost": "עלות",
+                    "colAgent": "סוכן",
+                    "colTask": "משימה",
+                    "colModel": "מודל",
+                    "colStarted": "התחיל",
+                    "colStatus": "סטטוס",
+                    "noTask": "הרצת {trigger}",
+                    "runHint": "הרצה {runId}",
+                    "openReceipt": "פתח את הקבלה על ההרצה הזו",
+                    "empty": "אין הרצות עם עלות סופית בתקופה הזו.",
                     "status": {
-                        "queued": "Queued",
-                        "running": "Running",
-                        "completed": "Completed",
-                        "failed": "Failed",
-                        "cancelled": "Cancelled"
+                        "queued": "בתור",
+                        "running": "בהרצה",
+                        "completed": "הושלם",
+                        "failed": "נכשל",
+                        "cancelled": "בוטל"
                     }
                 },
                 "byModel": {
-                    "units": "{units} units",
-                    "total": "{total} across all models in this window"
+                    "units": "{units} יחידות",
+                    "total": "{total} בכל המודלים בתקופה הזו"
                 }
             },
             "agentPlugins": {
