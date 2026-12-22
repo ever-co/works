@@ -192,15 +192,19 @@ describe('agentHeartbeatTask: a cadence saved while the Agent runs', () => {
         },
     );
 
-    it('uses the cadence from the start when the Agent cannot be read again', async () => {
-        agents.findById
-            .mockResolvedValueOnce(agentWith(DAILY))
-            .mockRejectedValueOnce(new Error('API unavailable'));
+    it.each(RESULTS)(
+        'uses the cadence from the start when the Agent cannot be read again after a %s run',
+        async (status) => {
+            agents.findById
+                .mockResolvedValueOnce(agentWith(DAILY))
+                .mockRejectedValueOnce(new Error('API unavailable'));
+            runner.execute.mockResolvedValueOnce({ status });
 
-        await registeredConfig.run(payload, params);
+            await registeredConfig.run(payload, params);
 
-        expect(agents.releaseAfterRun).toHaveBeenCalledWith(AGENT_ID, DAILY_SLOT, 'completed');
-    });
+            expectReleasedWith(status, DAILY_SLOT);
+        },
+    );
 
     it('reads the cadence again for a run cancelled before the worker started', async () => {
         runs.findById.mockResolvedValueOnce({ id: RUN_ID, agentId: AGENT_ID, status: 'cancelled' });
