@@ -371,7 +371,7 @@ export default function DockerTab({ node }: FleetComputerTabProps) {
                                                     {container.name}
                                                 </span>
                                             </td>
-                                            <td className="min-w-[9rem] px-3 py-1.5 font-mono text-xs [overflow-wrap:anywhere]">
+                                            <td className="min-w-[9rem] max-w-[12rem] px-3 py-1.5 font-mono text-xs [overflow-wrap:anywhere]">
                                                 {container.image}
                                             </td>
                                             <td className="px-3 py-1.5">
@@ -413,11 +413,13 @@ export default function DockerTab({ node }: FleetComputerTabProps) {
                                                         </Button>
                                                     ))}
                                                     {container.state === 'running' ? (
-                                                        <ShellInsideButton
-                                                            nodeId={node.id}
-                                                            container={container.id}
-                                                            disabled={!allowed}
-                                                        />
+                                                        <div className="shrink-0">
+                                                            <ShellInsideButton
+                                                                nodeId={node.id}
+                                                                container={container.id}
+                                                                disabled={!allowed}
+                                                            />
+                                                        </div>
                                                     ) : null}
                                                     <Button
                                                         type="button"
