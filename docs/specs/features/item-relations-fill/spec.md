@@ -3,7 +3,7 @@
 **Feature ID**: `item-relations-fill`
 **Status**: `Implemented`
 **Created**: 2026-12-07
-**Last updated**: 2026-12-07
+**Last updated**: 2026-12-22
 **Owner**: Ever Works Team
 
 ---
@@ -56,6 +56,9 @@ its result.
   extractor or the AI provider is down, or the budget is spent), **when** that
   batch ends, **then** the fill commits what it found and stops, and the
   activity log says it stopped early.
+- **Given** an editor changes Flowpilot's description while the fill reads
+  pages, **when** the batch is written, **then** the new description stays and
+  Flowpilot still gets its relations.
 - **Given** a fill is already running for the Work, or the Work is
   generating, **when** another fill is asked for, **then** it is refused with
   409 and nothing starts.
@@ -91,7 +94,11 @@ its result.
   written.
 - **FR-6** Changed items MUST be committed and pushed after each batch of
   100 items read (`chore: add relations to N items`), with the Work's usual
-  committer, so a long fill keeps what it found.
+  committer, so a long fill keeps what it found. The working copy is brought
+  up to date right before the items are written, and the relations are merged
+  into the item as it is then: an edit made while the pages were read stays,
+  and a removed item stays removed. A push refused because somebody else
+  pushed first is tried again on a fresh clone, three times in all.
 - **FR-7** One fill per Work at a time, across API replicas: the fill holds
   the `item-relations-fill:<workId>` lock in `cache_entries` while it runs.
 - **FR-8** The activity log MUST record the start, the result (relations

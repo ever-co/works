@@ -28,10 +28,12 @@ import {
     buildRelationsFillVariables,
     foundRelationsSchema,
     selectItemsToFill,
+    type FoundRelations,
     type RelationsFillSelection,
 } from '../generators/data-generator/item-relations-fill';
 import { assertNotRepositoryWork } from '../works/repository-work-guard';
 import { assertNotAppWork } from '../works/app-work-guard';
+import { isNonFastForwardPushError } from '../utils/git-push.utils';
 import { WorkOwnershipService } from './work-ownership.service';
 import { normalizeGeneratorError } from './utils/error.utils';
 
@@ -43,6 +45,9 @@ const READ_CONCURRENCY = 4;
  * without pushing (and rebuilding the site) once per item.
  */
 export const RELATIONS_FILL_BATCH_SIZE = 100;
+
+/** How often a batch is written again when somebody else pushed to the repository first. */
+const SAVE_ATTEMPTS = 3;
 
 const RELATIONS_FILL_ACTION = 'relations fill';
 
@@ -64,14 +69,21 @@ export interface ItemRelationsFillStarted {
     readonly message: string;
 }
 
+/** What an item's page states, `null` when the page could not be read or its answer failed. */
 interface ItemFillOutcome {
-    readonly read: boolean;
-    readonly added: number;
+    readonly slug: string;
+    readonly found: FoundRelations['relations'] | null;
+}
+
+interface SavedBatch {
+    readonly changedCount: number;
+    readonly addedCount: number;
+    /** Items whose relations were found but could not be written. */
+    readonly failedCount: number;
 }
 
 interface FillContext {
     readonly work: Work;
-    readonly data: DataRepository;
     readonly targets: RelationTargets;
     readonly facadeOptions: FacadeOptions;
 }
@@ -135,35 +147,21 @@ export class ItemRelationsFillService {
         user: User,
         selection: RelationsFillSelection,
     ): Promise<ItemRelationsFillReport> {
-        const owner = work.getRepoOwner();
-        const repo = work.getDataRepo();
-        const checkoutKey = `work:${work.id}:relations-fill`;
         // A working copy of its own, cloned fresh: a run that stopped midway
         // may have left uncommitted files in the last one.
-        await this.gitFacade.removeLocalDir(work.gitProvider, owner, repo, checkoutKey);
+        await this.dropCheckout(work);
         try {
-            const dir = await this.gitFacade.cloneOrPull(
-                {
-                    owner,
-                    repo,
-                    committer: work.resolveCommitter(user),
-                    checkoutKey,
-                    expectExisting: true,
-                },
-                this.gitOptionsOf(work),
-            );
-            const data = await DataRepository.create(dir);
+            const data = await this.checkOut(work, user);
             const items = await data.getItems();
             const context: FillContext = {
                 work,
-                data,
                 targets: indexRelationTargets(items),
                 facadeOptions: { userId: user.id, workId: work.id },
             };
             const toRead = selectItemsToFill(items, selection);
             return await this.fillItems(context, user, toRead);
         } finally {
-            await this.removeCheckout(work, owner, repo, checkoutKey);
+            await this.removeCheckout(work);
         }
     }
 
@@ -183,16 +181,13 @@ export class ItemRelationsFillService {
             const outcomes = await pMap(batch, (item) => this.fillItem(context, item), {
                 concurrency: READ_CONCURRENCY,
             });
-            const read = outcomes.filter((outcome) => outcome.read);
-            const changed = read.filter((outcome) => outcome.added > 0);
-            readCount += read.length;
-            failedCount += outcomes.length - read.length;
-            changedCount += changed.length;
-            addedCount += changed.reduce((sum, outcome) => sum + outcome.added, 0);
+            const read = outcomes.filter((outcome) => outcome.found !== null);
+            const saved = await this.saveBatch(context, user, read);
+            readCount += read.length - saved.failedCount;
+            failedCount += outcomes.length - read.length + saved.failedCount;
+            changedCount += saved.changedCount;
+            addedCount += saved.addedCount;
 
-            if (changed.length > 0) {
-                await this.commitAndPush(context, user, changed.length);
-            }
             // No page of a whole batch read: the extractor or the AI provider
             // is down, or the budget is spent. Asking the rest would fail too.
             const hasMoreItems = start + RELATIONS_FILL_BATCH_SIZE < toRead.length;
@@ -215,7 +210,7 @@ export class ItemRelationsFillService {
             const pageContent = page?.rawContent?.trim();
             // Never guess: no page, no relations.
             if (!pageContent) {
-                return { read: false, added: 0 };
+                return { slug: item.slug, found: null };
             }
             const { result } = await this.aiFacade.askJson(
                 RELATIONS_FILL_PROMPT,
@@ -227,33 +222,98 @@ export class ItemRelationsFillService {
                 },
                 context.facadeOptions,
             );
-            const outcome = addFoundRelations(item, result.relations, context.targets);
-            if (outcome.added > 0) {
-                await context.data.updateItem(item.slug, { relations: outcome.relations });
-            }
-            return { read: true, added: outcome.added };
+            return { slug: item.slug, found: result.relations };
         } catch (error) {
-            this.logger.warn(
-                `Could not fill relations of item ${item.slug} in work ${context.work.slug}: ${normalizeGeneratorError(error)}`,
-            );
-            return { read: false, added: 0 };
+            this.warnItemNotFilled(context.work, item.slug, error);
+            return { slug: item.slug, found: null };
         }
     }
 
-    private async commitAndPush(
+    /**
+     * Write what a batch found, commit and push it. Reading the pages of a
+     * batch takes minutes, so the checkout is brought up to date first: an item
+     * somebody edited meanwhile keeps the edit, and the push is not refused
+     * because of it.
+     */
+    private async saveBatch(
         context: FillContext,
         user: User,
+        read: readonly ItemFillOutcome[],
+    ): Promise<SavedBatch> {
+        const withRelations = read.filter((outcome) => outcome.found?.length);
+        if (withRelations.length === 0) {
+            return { changedCount: 0, addedCount: 0, failedCount: 0 };
+        }
+        for (let attempt = 1; ; attempt += 1) {
+            const data = await this.checkOut(context.work, user);
+            const saved = await this.writeRelations(context, data, withRelations);
+            if (saved.changedCount === 0) {
+                return saved;
+            }
+            try {
+                await this.commitAndPush(context.work, user, data.dir, saved.changedCount);
+                return saved;
+            } catch (error) {
+                const canTryAgain = attempt < SAVE_ATTEMPTS && isNonFastForwardPushError(error);
+                if (!canTryAgain) {
+                    throw error;
+                }
+                // Somebody pushed between the update and this push. Write the batch
+                // again on a fresh clone, without the commit that was refused.
+                await this.dropCheckout(context.work);
+            }
+        }
+    }
+
+    private async writeRelations(
+        context: FillContext,
+        data: DataRepository,
+        outcomes: readonly ItemFillOutcome[],
+    ): Promise<SavedBatch> {
+        let changedCount = 0;
+        let addedCount = 0;
+        let failedCount = 0;
+        for (const { slug, found } of outcomes) {
+            try {
+                const item = await data.getItem(slug);
+                // Removed since the run started.
+                if (!item) {
+                    continue;
+                }
+                const { relations, added } = addFoundRelations(item, found, context.targets);
+                if (added > 0) {
+                    await data.updateItem(slug, { relations });
+                    changedCount += 1;
+                    addedCount += added;
+                }
+            } catch (error) {
+                this.warnItemNotFilled(context.work, slug, error);
+                failedCount += 1;
+            }
+        }
+        return { changedCount, addedCount, failedCount };
+    }
+
+    private warnItemNotFilled(work: Work, slug: string, error: unknown): void {
+        this.logger.warn(
+            `Could not fill relations of item ${slug} in work ${work.slug}: ${normalizeGeneratorError(error)}`,
+        );
+    }
+
+    private async commitAndPush(
+        work: Work,
+        user: User,
+        dir: string,
         changedCount: number,
     ): Promise<void> {
-        const { work, data } = context;
-        await this.gitFacade.addAll(work.gitProvider, data.dir);
+        await this.gitFacade.addAll(work.gitProvider, dir);
         await this.gitFacade.commit(
             work.gitProvider,
-            data.dir,
+            dir,
             `chore: add relations to ${describeItemCount(changedCount)}`,
             work.resolveCommitter(user),
         );
-        await this.gitFacade.push({ dir: data.dir }, this.gitOptionsOf(work));
+        await this.gitFacade.push({ dir }, this.gitOptionsOf(work));
     }
 
     private async runInBackground(
@@ -352,14 +412,33 @@ export class ItemRelationsFillService {
         }
     }
 
-    private async removeCheckout(
-        work: Work,
-        owner: string,
-        repo: string,
-        checkoutKey: string,
-    ): Promise<void> {
+    /** The fill's own working copy: cloned when it is not there, brought up to date when it is. */
+    private async checkOut(work: Work, user: User): Promise<DataRepository> {
+        const dir = await this.gitFacade.cloneOrPull(
+            {
+                owner: work.getRepoOwner(),
+                repo: work.getDataRepo(),
+                committer: work.resolveCommitter(user),
+                checkoutKey: checkoutKeyOf(work),
+                expectExisting: true,
+            },
+            this.gitOptionsOf(work),
+        );
+        return DataRepository.create(dir);
+    }
+
+    private async dropCheckout(work: Work): Promise<void> {
+        await this.gitFacade.removeLocalDir(
+            work.gitProvider,
+            work.getRepoOwner(),
+            work.getDataRepo(),
+            checkoutKeyOf(work),
+        );
+    }
+
+    private async removeCheckout(work: Work): Promise<void> {
         try {
-            await this.gitFacade.removeLocalDir(work.gitProvider, owner, repo, checkoutKey);
+            await this.dropCheckout(work);
         } catch (error) {
             this.logger.warn(
                 `Could not remove the relations fill checkout of work ${work.slug}: ${normalizeGeneratorError(error)}`,
@@ -374,6 +453,10 @@ export class ItemRelationsFillService {
             workId: work.id,
         };
     }
+}
+
+function checkoutKeyOf(work: Work): string {
+    return `work:${work.id}:relations-fill`;
 }
 
 function describeItemCount(count: number): string {

@@ -1,5 +1,5 @@
 // `data-repository` pulls in `fs-extra` and `isomorphic-git`; the fill only
-// needs `getItems` / `updateItem` / `dir`, so the factory is a double here.
+// needs `getItems` / `getItem` / `updateItem` / `dir`, so the factory is a double here.
 jest.mock('../../generators/data-generator/data-repository', () => ({
     DataRepository: { create: jest.fn() },
 }));
@@ -54,7 +54,12 @@ describe('ItemRelationsFillService', () => {
     let contentExtractorFacade: { extractContent: jest.Mock };
     let taskLock: { isLocked: jest.Mock; runExclusive: jest.Mock };
     let activityLog: { log: jest.Mock };
-    let dataRepo: { dir: string; getItems: jest.Mock; updateItem: jest.Mock };
+    let dataRepo: {
+        dir: string;
+        getItems: jest.Mock;
+        getItem: jest.Mock;
+        updateItem: jest.Mock;
+    };
     let warnSpy: jest.SpyInstance;
     let errorSpy: jest.SpyInstance;
 
@@ -126,6 +131,10 @@ describe('ItemRelationsFillService', () => {
         dataRepo = {
             dir: CHECKOUT_DIR,
             getItems: jest.fn().mockResolvedValue([]),
+            getItem: jest.fn(async (slug: string) => {
+                const items: ItemData[] = await dataRepo.getItems();
+                return items.find((candidate) => candidate.slug === slug) ?? null;
+            }),
             updateItem: jest.fn().mockResolvedValue({}),
         };
         dataRepoCreateMock.mockReset();
@@ -304,6 +313,80 @@ describe('ItemRelationsFillService', () => {
             );
             expect(gitFacade.commit.mock.calls[1][2]).toBe('chore: add relations to 5 items');
             expect(gitFacade.push).toHaveBeenCalledTimes(2);
+        });
+
+        it('writes on an up-to-date checkout, so an item edited during the run keeps the edit', async () => {
+            const asRead = item('flowpilot');
+            const addedByHand: ItemRelation = { type: 'built_on', name: 'Streamkit' };
+            dataRepo.getItems.mockResolvedValue([asRead, item('taskloom')]);
+            // The remote as it is once the pages are read: Flowpilot got a relation by hand,
+            // Taskloom was removed.
+            dataRepo.getItem.mockImplementation(async (slug: string) => {
+                expect(gitFacade.cloneOrPull).toHaveBeenCalledTimes(2);
+                if (slug === 'flowpilot') {
+                    return { ...asRead, relations: [addedByHand] };
+                }
+                return null;
+            });
+            aiFacade.askJson.mockResolvedValue(
+                answer([{ type: 'replaces', name: 'Gridnote', url: null }]),
+            );
+
+            const report = await buildService().run(buildWork(), user, { mode: 'missing' });
+
+            expect(dataRepo.updateItem.mock.calls).toEqual([
+                ['flowpilot', { relations: [addedByHand, { type: 'replaces', name: 'Gridnote' }] }],
+            ]);
+            expect(report).toMatchObject({ readCount: 2, changedCount: 1, addedCount: 1 });
+        });
+
+        it('writes the batch again on a fresh clone when somebody else pushed first', async () => {
+            dataRepo.getItems.mockResolvedValue([item('flowpilot')]);
+            aiFacade.askJson.mockResolvedValue(
+                answer([{ type: 'replaces', name: 'Gridnote', url: null }]),
+            );
+            gitFacade.push.mockRejectedValueOnce(
+                new Error('Push rejected because it was not a simple fast-forward.'),
+            );
+
+            const report = await buildService().run(buildWork(), user, { mode: 'missing' });
+
+            expect(report).toMatchObject({ readCount: 1, changedCount: 1, addedCount: 1 });
+            expect(gitFacade.push).toHaveBeenCalledTimes(2);
+            expect(dataRepo.updateItem).toHaveBeenCalledTimes(2);
+            // Before the run, after the refused push, at the end.
+            expect(gitFacade.removeLocalDir).toHaveBeenCalledTimes(3);
+            // The page is not read, nor the model asked, a second time.
+            expect(aiFacade.askJson).toHaveBeenCalledTimes(1);
+        });
+
+        it.each([
+            ['after three refusals', 'Push rejected because it was not a simple fast-forward.', 3],
+            ['at once for any other failure', 'HTTP Error: 403 Forbidden', 1],
+        ])('gives up on a push %s', async (_when, message, attempts) => {
+            dataRepo.getItems.mockResolvedValue([item('flowpilot')]);
+            aiFacade.askJson.mockResolvedValue(
+                answer([{ type: 'replaces', name: 'Gridnote', url: null }]),
+            );
+            gitFacade.push.mockRejectedValue(new Error(message));
+
+            await expect(
+                buildService().run(buildWork(), user, { mode: 'missing' }),
+            ).rejects.toThrow(message);
+            expect(gitFacade.push).toHaveBeenCalledTimes(attempts);
+        });
+
+        it('counts an item that could not be written as failed and saves the others', async () => {
+            dataRepo.getItems.mockResolvedValue([item('flowpilot'), item('taskloom')]);
+            aiFacade.askJson.mockResolvedValue(
+                answer([{ type: 'replaces', name: 'Gridnote', url: null }]),
+            );
+            dataRepo.updateItem.mockRejectedValueOnce(new Error('disk full'));
+
+            const report = await buildService().run(buildWork(), user, { mode: 'missing' });
+
+            expect(report).toMatchObject({ readCount: 1, changedCount: 1, failedCount: 1 });
+            expect(gitFacade.push).toHaveBeenCalledTimes(1);
         });
 
         it('stops after a whole batch where no page could be read', async () => {
