@@ -1193,6 +1193,11 @@ export class AgentsService {
             changedFields: ['status'],
             previous: { status: agent.status },
         });
+        // A resumed Agent starts a new failure streak: left at the count that
+        // stopped it, its next failed run stopped it again at once.
+        if (to === AgentStatus.ACTIVE) {
+            await this.agents.updateById(id, { errorCount: 0 });
+        }
         // Activating from draft schedules first heartbeat.
         // Review-fix I17: compute the FIRST cadence slot via
         // `computeNextHeartbeat` instead of setting it to `now`. The
