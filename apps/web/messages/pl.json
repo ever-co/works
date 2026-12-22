@@ -6925,7 +6925,7 @@
                 "editDisplay": "Edytuj wyświetlanie",
                 "editDisplayDescription": "Przełącz status polecanego i ustaw kolejność wyświetlania.",
                 "editContent": "Edit content",
-                "editContentDescription": "Edit the long-form markdown body for this item. Written to <slug>.md in the data repository.",
+                "editContentDescription": "Edytuj szczegółową treść markdown tego elementu. Jest zapisywana w pliku '<slug>'.md w repozytorium danych.",
                 "editContentSuccess": "Item content updated.",
                 "editContentFailed": "Failed to update item content.",
                 "editContentError": "An error occurred while updating item content.",

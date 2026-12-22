@@ -7151,7 +7151,7 @@
                 "editDisplay": "تعديل العرض",
                 "editDisplayDescription": "تبديل حالة المميز وتعيين ترتيب العرض.",
                 "editContent": "تعديل المحتوى",
-                "editContentDescription": "تعديل الجسم المفصل لـ Markdown لهذا العنصر. يُكتب إلى <slug>.md في مستودع البيانات.",
+                "editContentDescription": "تعديل الجسم المفصل لـ Markdown لهذا العنصر. يُكتب إلى '<slug>'.md في مستودع البيانات.",
                 "editContentSuccess": "تم تحديث محتوى العنصر.",
                 "editContentFailed": "فشل تحديث محتوى العنصر.",
                 "editContentError": "حدث خطأ أثناء تحديث محتوى العنصر.",

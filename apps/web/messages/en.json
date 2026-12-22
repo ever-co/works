@@ -8165,7 +8165,7 @@
                 "editDisplay": "Edit display",
                 "editDisplayDescription": "Toggle featured status and set display order.",
                 "editContent": "Edit content",
-                "editContentDescription": "Edit the long-form markdown body for this item. Written to <slug>.md in the data repository.",
+                "editContentDescription": "Edit the long-form markdown body for this item. Written to '<slug>'.md in the data repository.",
                 "editContentSuccess": "Item content updated.",
                 "editContentFailed": "Failed to update item content.",
                 "editContentError": "An error occurred while updating item content.",

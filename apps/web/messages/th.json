@@ -6925,7 +6925,7 @@
                 "editDisplay": "แก้ไขการแสดงผล",
                 "editDisplayDescription": "สลับสถานะเด่นและตั้งลำดับการแสดงผล",
                 "editContent": "Edit content",
-                "editContentDescription": "Edit the long-form markdown body for this item. Written to <slug>.md in the data repository.",
+                "editContentDescription": "แก้ไขเนื้อหา Markdown แบบยาวของรายการนี้ โดยจะเขียนลงใน '<slug>'.md ในรีโพซิทอรีข้อมูล",
                 "editContentSuccess": "Item content updated.",
                 "editContentFailed": "Failed to update item content.",
                 "editContentError": "An error occurred while updating item content.",
