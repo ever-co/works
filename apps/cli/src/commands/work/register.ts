@@ -40,6 +40,26 @@ function assertApiUrlSafeForToken(apiUrl: string): URL {
     return parsed;
 }
 
+function readWebhookSecret(response: { webhookSecret?: unknown }): string | undefined {
+    const secret = response.webhookSecret;
+    if (typeof secret !== 'string') return undefined;
+    if (secret.length === 0) return undefined;
+    return secret;
+}
+
+// The API returns the webhook secret once, in the response that created the
+// registration, and keeps only an encrypted copy: this print is the caller's
+// only chance to store it, so it is never written to a file or a log.
+function printWebhookSecret(secret: string): void {
+    console.log(`  ${chalk.bold('Webhook secret')} ${secret}`);
+    console.log();
+    console.log(
+        chalk.yellow(
+            '  This secret is shown only this time. Store it now: you need it to check the signature of every webhook sent to your webhook URL.',
+        ),
+    );
+}
+
 interface RegisterOptions {
     repo: string;
     githubToken?: string;
@@ -142,6 +162,8 @@ export const registerCommand = new Command('register')
                 console.log(`  ${chalk.bold('Status')}         ${parsed.status ?? '—'}`);
                 console.log(`  ${chalk.bold('Subdomain')}      ${parsed.subdomain ?? '—'}`);
                 console.log(`  ${chalk.bold('Status URL')}     ${parsed.statusUrl ?? '—'}`);
+                const webhookSecret = readWebhookSecret(parsed);
+                if (webhookSecret) printWebhookSecret(webhookSecret);
                 if (Array.isArray(parsed.warnings) && parsed.warnings.length) {
                     console.log();
                     console.log(chalk.yellow('Warnings:'));

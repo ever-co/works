@@ -40,7 +40,7 @@ describe('describeRunCredential', () => {
 		expect(log.level).toBe('warn');
 		expect(log.message).toBe(
 			"This run uses the Claude subscription token (OAuth), set in the installation's environment. " +
-				'Billing Mode is "api-key", but no API key is set, so the run is billed to that token\'s Claude plan instead of per token.'
+				'Billing Mode is "Anthropic API key", but no API key is set, so the run is billed to that token\'s Claude plan instead of per token.'
 		);
 	});
 
@@ -60,7 +60,8 @@ describe('describeRunCredential', () => {
 	it('warns when the run has no credential', () => {
 		expect(describeRunCredential({ servedBy: undefined, billingMode: 'subscription', sources: {} })).toEqual({
 			level: 'warn',
-			message: 'Billing Mode is "subscription" and no subscription token is set, so this run has no credential.'
+			message:
+				'Billing Mode is "Claude subscription" and no subscription token is set, so this run has no credential.'
 		});
 		expect(describeRunCredential({ servedBy: undefined, billingMode: undefined, sources: {} })).toEqual({
 			level: 'warn',

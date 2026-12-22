@@ -5,6 +5,7 @@ import { useTranslations } from 'next-intl';
 import { ArrowRight, CheckCircle2, Loader2, ShieldCheck } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { PluginSettingsField } from '@/components/plugins/form/PluginSettingsField';
+import { choiceLabel } from '@/components/plugins/form/utils';
 import { cn } from '@/lib/utils/cn';
 import type { PluginSettingsSchemaProperty, UserPlugin } from '@/lib/api/plugins';
 import type { PluginDeviceAuthStatus } from '@/lib/api/plugins-capabilities/device-auth';
@@ -22,6 +23,14 @@ interface PluginOnboardingWizardProps {
     saveSuccess: boolean;
     validationError: string | null;
     saveMessage: string | null;
+}
+
+/** The badge names the chosen auth mode by the label its schema gives it, else by its value. */
+function authModeBadgeLabel(value: string, schema?: PluginSettingsSchemaProperty): string {
+    if (!schema) {
+        return value;
+    }
+    return choiceLabel(schema, value);
 }
 
 type StepConfig = {
@@ -476,7 +485,7 @@ export function PluginOnboardingWizard({
                 ? tWizard('authModes.deviceAuth.title')
                 : tWizard('authModes.apiKey.title')
         : typeof currentAuthModeValue === 'string' && currentAuthModeValue.length > 0
-          ? currentAuthModeValue
+          ? authModeBadgeLabel(currentAuthModeValue, authModeSchema)
           : tWizard('steps.credentials.title');
 
     return (

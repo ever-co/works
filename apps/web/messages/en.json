@@ -2118,7 +2118,12 @@
                 "capInvalid": "Enter an amount of 0 or more, for example 50.00.",
                 "capSaved": "Spending cap saved",
                 "capRemoved": "Spending cap removed",
-                "capSaveFailed": "Couldn't save the spending cap. Try again."
+                "capSaveFailed": "Couldn't save the spending cap. Try again.",
+                "readError": {
+                    "title": "Couldn't load this Agent's budget.",
+                    "retry": "Try again",
+                    "ownerOnly": "Only this Agent's owner can see its budget."
+                }
             },
             "pageTabs": {
                 "teams": "Teams",
