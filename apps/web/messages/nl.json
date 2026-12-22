@@ -1421,16 +1421,16 @@
                 "noTitle": "(geen titel)",
                 "noCadence": "Geen hartslag",
                 "cadencePrefix": "Hartslag:",
-                "runsOnSchedule": "Runs on schedule",
-                "runsOnScheduleNext": "Runs on schedule · next {time}",
-                "runsWhenAssigned": "Runs when assigned",
-                "lastRun": "Last run {time} · {status}",
-                "lastRunCompleted": "completed",
-                "lastRunFailed": "failed",
-                "lastRunCancelled": "cancelled",
-                "lastRunDispatchFailed": "could not start",
-                "lastRunRecoveredStuck": "recovered after getting stuck",
-                "lastRunUnknown": "unknown"
+                "runsOnSchedule": "Draait volgens schema",
+                "runsOnScheduleNext": "Draait volgens schema · volgende run {time}",
+                "runsWhenAssigned": "Draait bij toewijzing",
+                "lastRun": "Laatste run {time} · {status}",
+                "lastRunCompleted": "voltooid",
+                "lastRunFailed": "mislukt",
+                "lastRunCancelled": "geannuleerd",
+                "lastRunDispatchFailed": "kon niet starten",
+                "lastRunRecoveredStuck": "hersteld na vastlopen",
+                "lastRunUnknown": "onbekend"
             },
             "tabs": {
                 "dashboard": "Dashboard",
@@ -1445,6 +1445,103 @@
                 "capabilities": "Mogelijkheden",
                 "computer": "Computer",
                 "inbox": "Inbox"
+            },
+            "email": {
+                "policy": {
+                    "title": "Verzendbeleid",
+                    "description": "Bepaalt of de e-mail van deze agent op jou wacht en hoeveel hij mag verzenden. De limieten worden gecontroleerd wanneer een bericht wordt verzonden: niets wat de agent schrijft, kan ze verhogen.",
+                    "modeLabel": "Goedkeuring",
+                    "modeDraftReview": "Concept ter beoordeling: er wordt niets verzonden totdat jij het goedkeurt",
+                    "modeAutoSend": "Automatisch verzenden: de agent verzendt zelfstandig, binnen de limieten hieronder",
+                    "modeSource": {
+                        "platform": "Momenteel de standaard van het platform",
+                        "organization": "Momenteel de standaard van je organisatie",
+                        "inbox": "Ingesteld voor deze agent"
+                    },
+                    "autoSendConfirm": "De goedkeuringsstap uitschakelen? Deze agent verzendt dan e-mail zonder die eerst aan jou te laten zien. De verzendlimieten blijven gelden.",
+                    "keepGate": "Goedkeuringsstap behouden",
+                    "turnItOff": "Uitschakelen",
+                    "limitsTitle": "Verzendlimieten",
+                    "limitsHint": "Laat een veld leeg om de waarde over te erven. Zodra deze agent eigen instellingen heeft, geldt voor een limiet die nergens anders is ingesteld het aanbevolen aantal. 0 betekent geen limiet voor deze agent.",
+                    "enforcedOff": "De verzendlimieten zijn uitgeschakeld voor deze installatie.",
+                    "pausedUntil": "Gepauzeerd: de daglimiet is bereikt. Het verzenden wordt om {time} vanzelf hervat.",
+                    "usage": "{used} van {cap}",
+                    "usageUnlimited": "{used} · geen limiet",
+                    "sourceLabel": "Bron: {source}",
+                    "source": {
+                        "platform": "het platform",
+                        "organization": "je organisatie",
+                        "inbox": "deze agent",
+                        "recommended": "de aanbevolen limieten",
+                        "unconfigured": "niets geconfigureerd"
+                    },
+                    "noLimitsTitle": "Er zijn geen verzendlimieten geconfigureerd voor deze agent",
+                    "noLimitsConfigured": "Niets stelt een limiet in voor deze agent: niet zijn eigen instellingen, niet zijn organisatie en niet deze installatie. Hij blijft dus precies zo verzenden als voorheen, zonder eigen limiet. Pas de aanbevolen limieten toe om hem te beschermen. Verzonden e-mails per 24 uur: {daily}, per minuut: {perMinute}; ontvangers per 5 minuten: {recipients}, per bericht: {perMessage}.",
+                    "applyRecommended": "Aanbevolen limieten toepassen",
+                    "recommendedApplied": "Aanbevolen limieten toegepast",
+                    "notConfigured": "Geen limiet: niet geconfigureerd",
+                    "usageNotConfigured": "{used} · geen limiet: niet geconfigureerd",
+                    "windows": {
+                        "recipientsPerMessage": "Ontvangers per bericht",
+                        "inboxBurst": "Verzonden e-mails in de laatste minuut",
+                        "inboxRecipients": "Ontvangers in de laatste 5 minuten",
+                        "inboxDaily": "Verzonden e-mails in de laatste 24 uur",
+                        "workspaceDaily": "Verzonden e-mails van het account in de laatste 24 uur",
+                        "workspaceMonthly": "Verzonden e-mails van het account in de laatste 30 dagen"
+                    },
+                    "fields": {
+                        "dailySendCap": "Verzonden e-mails per 24 uur",
+                        "burstSendCap": "Verzonden e-mails per minuut",
+                        "recipientBurstCap": "Ontvangers per 5 minuten",
+                        "recipientsPerMessageCap": "Ontvangers per bericht"
+                    },
+                    "inheritPlaceholder": "Overgeërfd",
+                    "invalidNumber": "Voer een geheel getal van 0 of meer in, of laat het veld leeg.",
+                    "save": "Opslaan",
+                    "saving": "Opslaan…",
+                    "saved": "Verzendbeleid opgeslagen",
+                    "saveFailed": "Kon het verzendbeleid niet opslaan."
+                },
+                "addresses": {
+                    "title": "Adressen",
+                    "description": "Vanaf welke van je e-mailadressen deze agent verzendt en op welke hij ontvangt.",
+                    "empty": "Er is nog geen adres toegewezen aan deze agent.",
+                    "noAddresses": "Je hebt nog geen e-mailadressen.",
+                    "manage": "E-mailadressen beheren",
+                    "usedFor": "Gebruikt voor",
+                    "sending": "Verzenden",
+                    "receiving": "Ontvangen",
+                    "choose": "Kies een adres",
+                    "add": "Toewijzen",
+                    "remove": "Verwijderen",
+                    "duplicate": "Dat adres is al toegewezen voor dat gebruik.",
+                    "failed": "Kon de adressen van deze agent niet bijwerken."
+                },
+                "drafts": {
+                    "status": {
+                        "received": "Ontvangen",
+                        "draft": "Concept",
+                        "revising": "Wordt herzien",
+                        "scheduled": "Gepland",
+                        "sending": "Wordt verzonden",
+                        "sent": "Verzonden",
+                        "failed": "Mislukt",
+                        "escalated": "Overgedragen aan een persoon",
+                        "discarded": "Verworpen",
+                        "blocked": "Geblokkeerd"
+                    },
+                    "waiting": "{count, plural, one {# concept wacht} other {# concepten wachten}} op je goedkeuring.",
+                    "approve": "Goedkeuren en verzenden",
+                    "discard": "Verwerpen",
+                    "approved": "Goedgekeurd: het bericht is verzonden.",
+                    "discarded": "Concept verworpen. Er is niets verzonden.",
+                    "alreadyDecided": "Over dit concept is al beslist.",
+                    "sendLimit": "Niet verzonden: {used} van {cap} ({limit}). Over ongeveer {minutes} min is er weer ruimte.",
+                    "sendLimitRecipients": "Niet verzonden: dit bericht heeft {used} ontvangers en de limiet is {cap}.",
+                    "approvalRequired": "Dit bericht moet door een persoon worden goedgekeurd voordat het kan worden verzonden.",
+                    "kept": "Het concept blijft bewaard.",
+                    "failed": "Kon dit concept niet verzenden."
+                }
             },
             "newDialog": {
                 "title": "Nieuwe Agent",
@@ -1465,15 +1562,15 @@
                 "reportsToLabel": "Rapporteert aan",
                 "reportsToNone": "Geen manager",
                 "parentLabel": "Kies: {scope}",
-                "parentPlaceholder": "Select…",
+                "parentPlaceholder": "Selecteren…",
                 "parentRequired": "Kies waar de agent bij hoort om door te gaan.",
                 "noMissions": "Je hebt nog geen missies: maak er een aan om er een agent aan te koppelen.",
                 "noWorks": "Je hebt nog geen Works: maak er een aan om er een agent aan te koppelen.",
                 "noIdeas": "Je hebt nog geen ideeën: voeg er een toe om er een agent aan te koppelen.",
-                "templateStepTitle": "Start from a template (optional)",
-                "startFromScratch": "Start from scratch",
-                "pickParentHint": "Maak hierboven een keuze om door te gaan ({scope}), of kies de scope Werkruimte.",
-                "nextDisabledReason": "Kies waar de agent bij hoort of kies de scope Werkruimte om door te gaan."
+                "templateStepTitle": "Begin met een sjabloon (optioneel)",
+                "startFromScratch": "Vanaf nul beginnen",
+                "pickParentHint": "Maak hierboven een keuze om door te gaan ({scope}), of kies de scope Tenant.",
+                "nextDisabledReason": "Kies waar de agent bij hoort of kies de scope Tenant om door te gaan."
             },
             "settings": {
                 "identity": {
@@ -1550,44 +1647,44 @@
                 }
             },
             "scorecard": {
-                "title": "Scorecard",
-                "empty": "No metrics yet. Add quantified goals so this Agent's output is measurable.",
-                "addMetric": "Add metric",
-                "edit": "Edit",
-                "cancel": "Cancel",
-                "save": "Save scorecard",
+                "title": "Scorekaart",
+                "empty": "Nog geen indicatoren. Voeg doelen in cijfers toe, zodat het resultaat van deze agent meetbaar is.",
+                "addMetric": "Indicator toevoegen",
+                "edit": "Bewerken",
+                "cancel": "Annuleren",
+                "save": "Scorekaart opslaan",
                 "statuses": {
-                    "exceeded": "Exceeded",
-                    "onTrack": "On track",
-                    "behind": "Behind",
-                    "critical": "Critical"
+                    "exceeded": "Overtroffen",
+                    "onTrack": "Op schema",
+                    "behind": "Loopt achter",
+                    "critical": "Kritiek"
                 },
                 "fields": {
-                    "label": "Metric",
-                    "target": "Target",
-                    "current": "Current",
-                    "floor": "Floor",
-                    "stretch": "Stretch",
-                    "period": "Period"
+                    "label": "Indicator",
+                    "target": "Streefwaarde",
+                    "current": "Huidig",
+                    "floor": "Ondergrens",
+                    "stretch": "Ambitieus doel",
+                    "period": "Periode"
                 },
                 "periods": {
-                    "weekly": "Weekly",
-                    "monthly": "Monthly",
-                    "quarterly": "Quarterly"
+                    "weekly": "Wekelijks",
+                    "monthly": "Maandelijks",
+                    "quarterly": "Per kwartaal"
                 },
-                "saved": "Scorecard saved",
+                "saved": "Scorekaart opgeslagen",
                 "errors": {
-                    "labelRequired": "Every metric needs a label",
-                    "numbersRequired": "Targets and values must be numbers",
-                    "saveFailed": "Could not save scorecard"
+                    "labelRequired": "Elke indicator heeft een naam nodig",
+                    "numbersRequired": "Streefwaarden en waarden moeten getallen zijn",
+                    "saveFailed": "Kon de scorekaart niet opslaan"
                 }
             },
-            "orDivider": "Or",
-            "createManually": "Create Agent Manually",
+            "orDivider": "Of",
+            "createManually": "Agent handmatig aanmaken",
             "prompt": {
-                "label": "Describe the Agent you want",
-                "minLength": "Describe your Agent in a few more words.",
-                "submitTitle": "Build this Agent",
+                "label": "Beschrijf de agent die je wilt",
+                "minLength": "Beschrijf je agent in een paar woorden meer.",
+                "submitTitle": "Deze agent bouwen",
                 "examples": {
                     "researchAssistant": "bijv. \"Onderzoeksassistent die artikelen over AI-veiligheid verzamelt en elke week samenvat\"",
                     "contentEditor": "bijv. \"Contentredacteur die de beschrijvingen in onze gids in een consistente toon herschrijft\"",
@@ -1596,77 +1693,83 @@
                 }
             },
             "chips": {
-                "viewAll": "View All",
-                "ariaLabel": "Pick an Agent template"
+                "viewAll": "Alles bekijken",
+                "ariaLabel": "Kies een agentsjabloon"
             },
             "catalog": {
-                "allTemplates": "All templates",
-                "yourTemplates": "Your templates",
-                "yourTemplatesEmpty": "Agents you create will appear here as reusable templates.",
-                "openInWizard": "Open in wizard",
-                "browsePage": "Open the full template browser"
+                "allTemplates": "Alle sjablonen",
+                "yourTemplates": "Je sjablonen",
+                "yourTemplatesEmpty": "Agents die je aanmaakt, verschijnen hier als herbruikbare sjablonen.",
+                "openInWizard": "Openen in wizard",
+                "browsePage": "Volledig sjablonenoverzicht openen"
             },
             "pageTabs": {
-                "agents": "Agents",
-                "sessions": "Sessions",
+                "agents": "Agenten",
+                "sessions": "Sessies",
                 "archived": "Gearchiveerd",
                 "teams": "Teams"
             },
             "sessions": {
-                "title": "Sessions",
-                "subtitle": "Every agent run across your Agents and Works — live activity, tokens, cost and quality gates in one place.",
+                "title": "Sessies",
+                "subtitle": "Elke agentrun van al je agents en Works: live activiteit, tokens, kosten en kwaliteitspoorten op één plek.",
+                "openInRuns": "Openen in Runs",
                 "status": {
-                    "queued": "Queued",
-                    "running": "Running",
-                    "completed": "Completed",
-                    "failed": "Failed",
-                    "cancelled": "Cancelled"
+                    "queued": "In wachtrij",
+                    "running": "Bezig",
+                    "completed": "Voltooid",
+                    "failed": "Mislukt",
+                    "cancelled": "Geannuleerd"
                 },
-                "awaitingInput": "Awaiting input",
-                "queuedConcurrency": "Waiting for a concurrency slot",
-                "tokens": "{count} tokens",
-                "attach": "Attach",
-                "notStarted": "Not started",
-                "filterStatusAll": "All statuses",
-                "filterWorkAll": "All Works",
-                "groupByWork": "Group by Work",
-                "noWork": "No Work",
-                "emptyTitle": "No sessions yet",
-                "emptyBody": "Runs appear here as soon as an agent starts working. Queued sessions are waiting for a free concurrency slot, running sessions are actively working, and sessions awaiting input need a reply before they continue.",
+                "awaitingInput": "Wacht op invoer",
+                "queuedConcurrency": "Wacht op een vrije uitvoeringsplek",
+                "tokens": "Tokens: {count}",
+                "attach": "Deelnemen aan terminal",
+                "notStarted": "Niet gestart",
+                "filterStatusAll": "Alle statussen",
+                "filterWorkAll": "Alle Works",
+                "groupByWork": "Groeperen op Work",
+                "noWork": "Geen Work",
+                "emptyTitle": "Nog geen sessies",
+                "emptyBody": "Runs verschijnen hier zodra een agent begint te werken. Sessies in de wachtrij wachten op een vrije uitvoeringsplek, actieve sessies zijn aan het werk en sessies die op invoer wachten, hebben een antwoord nodig voordat ze verdergaan.",
                 "detail": {
-                    "title": "Session detail",
-                    "backToSessions": "Back to sessions",
-                    "refresh": "Refresh",
-                    "openTerminal": "Open terminal",
-                    "viewTask": "View task",
-                    "viewTaskNamed": "Task: {title}",
-                    "messagesChip": "{count} messages",
-                    "toolCallsChip": "{count} tool calls",
-                    "filesChip": "{count} files",
-                    "filesTouched": "Files touched",
-                    "filesCountOnly": "{count} files changed (paths were not recorded for this run)",
-                    "timeline": "Timeline",
-                    "emptyTimeline": "No timeline entries were captured for this run yet.",
-                    "loadMore": "Load more entries",
-                    "captureTruncated": "Older entries were omitted — the capture cap for this run was reached.",
-                    "roleUser": "You",
+                    "title": "Sessiedetails",
+                    "backToSessions": "Terug naar sessies",
+                    "refresh": "Vernieuwen",
+                    "openTerminal": "Terminal openen",
+                    "viewTask": "Taak bekijken",
+                    "viewTaskNamed": "Taak: {title}",
+                    "messagesChip": "Berichten: {count}",
+                    "toolCallsChip": "Toolaanroepen: {count}",
+                    "filesChip": "Bestanden: {count}",
+                    "filesTouched": "Betrokken bestanden",
+                    "filesCountOnly": "Gewijzigde bestanden: {count} (de paden zijn voor deze run niet vastgelegd)",
+                    "timeline": "Tijdlijn",
+                    "emptyTimeline": "Er zijn nog geen tijdlijnitems vastgelegd voor deze run.",
+                    "loadMore": "Meer items laden",
+                    "captureTruncated": "Oudere items zijn weggelaten: de vastleglimiet voor deze run is bereikt.",
+                    "roleUser": "Jij",
                     "roleAgent": "Agent",
                     "unknownTool": "tool",
-                    "toolError": "error",
-                    "toolArgs": "Arguments",
-                    "toolResult": "Result",
-                    "noPreview": "No preview was captured for this call.",
-                    "previewTruncated": "Preview truncated",
-                    "callId": "Call ID",
-                    "chatMessage": "Chat message",
-                    "memorySession": "Memory session",
-                    "steerPlaceholder": "Send a message to this run…",
-                    "steerSend": "Send",
-                    "steerQueued": "Message queued — it will be injected into the live run.",
-                    "steerNewRun": "This run already finished — start a new run to continue.",
-                    "interrupt": "Interrupt",
-                    "cancel": "Cancel",
-                    "runBy": "Run by {agent}"
+                    "toolError": "fout",
+                    "toolArgs": "Argumenten",
+                    "toolResult": "Resultaat",
+                    "noPreview": "Er is geen voorbeeld vastgelegd voor deze aanroep.",
+                    "previewTruncated": "Voorbeeld ingekort",
+                    "callId": "Aanroep-ID",
+                    "chatMessage": "Chatbericht",
+                    "memorySession": "Memory-sessie",
+                    "steerPlaceholder": "Stuur een bericht naar deze run…",
+                    "steerSend": "Verzenden",
+                    "steerQueued": "Bericht in de wachtrij: het wordt in de lopende run ingevoegd.",
+                    "steerNewRun": "Deze run is al afgelopen: start een nieuwe run om door te gaan.",
+                    "interrupt": "Onderbreken",
+                    "cancel": "Annuleren",
+                    "runBy": "Uitgevoerd door {agent}",
+                    "receiptHeading": "Bon"
+                },
+                "viewToggle": {
+                    "sessions": "Sessies",
+                    "ledger": "Register"
                 }
             },
             "archived": {
@@ -1702,24 +1805,24 @@
                 "error": "Kan de agent niet verwijderen"
             },
             "collaborators": {
-                "title": "Collaborator Agents",
-                "description": "Select which agents this agent can spawn as collaborators for subtasks. Delegations to agents that are not enabled here are refused.",
-                "empty": "No other agents yet. Create another agent to enable it as a collaborator.",
-                "enabledCount": "{count} enabled",
-                "noTitle": "No role set",
-                "toggleFailed": "Could not update collaborator",
-                "reset": "Clear rule",
-                "legacyNote": "With no collaborators enabled, this agent can only delegate subtasks to itself."
+                "title": "Agents als medewerkers",
+                "description": "Selecteer welke agents deze agent als medewerkers voor subtaken kan starten. Delegaties aan agents die hier niet zijn ingeschakeld, worden geweigerd.",
+                "empty": "Nog geen andere agents. Maak nog een agent aan om die als medewerker in te schakelen.",
+                "enabledCount": "Ingeschakeld: {count}",
+                "noTitle": "Geen rol ingesteld",
+                "toggleFailed": "Kon medewerker niet bijwerken",
+                "reset": "Regel wissen",
+                "legacyNote": "Zonder ingeschakelde medewerkers kan deze agent subtaken alleen aan zichzelf delegeren."
             },
             "mcpServers": {
-                "title": "MCP Servers",
-                "subtitle": "Choose which MCP connections this agent can use. Tenant-wide connections are inherited unless overridden here.",
-                "activeCount": "{count} active",
-                "empty": "No MCP connections configured. Add one under Settings → Connections.",
-                "inherited": "Inherited",
-                "overridden": "Override",
-                "connectionDisabled": "Connection disabled",
-                "revert": "Revert"
+                "title": "MCP-servers",
+                "subtitle": "Kies welke MCP-verbindingen deze agent kan gebruiken. Tenantbrede verbindingen worden overgeërfd, tenzij je ze hier overschrijft.",
+                "activeCount": "Actief: {count}",
+                "empty": "Geen MCP-verbindingen geconfigureerd. Voeg er een toe via Instellingen → Connections.",
+                "inherited": "Overgeërfd",
+                "overridden": "Overschreven",
+                "connectionDisabled": "Verbinding uitgeschakeld",
+                "revert": "Terugzetten"
             },
             "capabilities": {
                 "title": "Mogelijkheden",
@@ -1751,32 +1854,32 @@
                     "empty": "Nog geen vaardigheden gekoppeld."
                 },
                 "mcp": {
-                    "title": "MCP Connections",
-                    "description": "Which MCP connections this agent can use. Tenant-wide connections are inherited unless this agent overrides them.",
-                    "inherited": "Inherited from tenant",
-                    "overridden": "Override",
-                    "connectionDisabled": "Connection disabled",
-                    "revert": "Reset to inherited",
-                    "manage": "Manage MCP servers",
-                    "empty": "No MCP connections configured. Add one under Settings → Connections."
+                    "title": "MCP-verbindingen",
+                    "description": "Welke MCP-verbindingen deze agent kan gebruiken. Tenantbrede verbindingen worden overgeërfd, tenzij deze agent ze overschrijft.",
+                    "inherited": "Overgeërfd van tenant",
+                    "overridden": "Overschreven",
+                    "connectionDisabled": "Verbinding uitgeschakeld",
+                    "revert": "Terugzetten naar overgeërfd",
+                    "manage": "MCP-servers beheren",
+                    "empty": "Geen MCP-verbindingen geconfigureerd. Voeg er een toe via Instellingen → Connections."
                 },
                 "repositories": {
                     "title": "Repositories",
-                    "description": "Repositories from your registry this agent can work in. Repositories derived from a Work are managed with that Work and shown read-only here.",
-                    "source": "From {source}",
-                    "attached": "Attached",
-                    "notAttached": "Not attached",
-                    "manage": "Manage repositories",
-                    "empty": "No repositories in your registry yet.",
-                    "toggleError": "Failed to update repository attachment"
+                    "description": "Repositories uit je register waarin deze agent kan werken. Repositories die van een Work afkomstig zijn, worden bij dat Work beheerd en hier alleen-lezen getoond.",
+                    "source": "Bron: {source}",
+                    "attached": "Gekoppeld",
+                    "notAttached": "Niet gekoppeld",
+                    "manage": "Repositories beheren",
+                    "empty": "Nog geen repositories in je register.",
+                    "toggleError": "Kon de koppeling van de repository niet bijwerken"
                 },
                 "environment": {
-                    "title": "Environment",
-                    "description": "The runtime recipe this agent runs in. Only published environments can be assigned.",
-                    "none": "None (default)",
-                    "manage": "Manage environments",
-                    "empty": "No published environments yet. Create one under Settings → Environments.",
-                    "saved": "Environment updated"
+                    "title": "Omgeving",
+                    "description": "Het runtimerecept waarmee deze agent draait. Alleen gepubliceerde omgevingen kunnen worden toegewezen.",
+                    "none": "Geen (standaard)",
+                    "manage": "Omgevingen beheren",
+                    "empty": "Nog geen gepubliceerde omgevingen. Maak er een aan via Instellingen → Environments.",
+                    "saved": "Omgeving bijgewerkt"
                 },
                 "initScript": {
                     "title": "Initialisatiescript",
@@ -1788,34 +1891,64 @@
                     "tooLong": "Het initialisatiescript is groter dan 16 KB."
                 },
                 "fleet": {
-                    "title": "Execution",
-                    "description": "Where this agent's work runs when machines are enrolled in your Fleet: pin the agent to one of your nodes, and see the routing rule in force for your account.",
-                    "manage": "Manage fleet",
-                    "nodeLabel": "Preferred node",
-                    "nodeHelper": "With a node chosen, this agent's jobs are leased only by that machine — pick the one that holds the checkout, the credentials or the hardware the work needs. Any node lets whichever of your machines is free take them.",
-                    "anyNode": "Any node",
-                    "missingNode": "A node that is no longer enrolled",
-                    "hintOffline": "{name} is offline. Jobs for this agent will wait until it reports in again.",
-                    "hintDraining": "{name} is drained (paused or disabled). Jobs for this agent will wait until it returns to service.",
-                    "hintMissing": "The preferred node was removed from your fleet. Jobs for this agent would wait for a machine that no longer exists — pick another node, or Any node.",
-                    "noNodes": "No machines are enrolled in your Fleet yet, so there is nothing to pin this agent to.",
-                    "noNodesLink": "Enroll a machine in Settings → Fleet",
-                    "affinityPersonalScope": "A preferred node can be set for Organization agents only. Switch to an Organization workspace to pin this agent to a machine.",
-                    "affinityUnavailable": "The preferred node could not be loaded right now. Reload the page to try again.",
-                    "saved": "Preferred node saved",
-                    "cleared": "Preferred node cleared — any of your nodes can take this agent's work",
-                    "routingLabel": "Execution routing",
-                    "routingAccountDefault": "Your account default.",
-                    "routingPlatformDefault": "Platform default — nothing is configured for your account yet.",
-                    "routingOverrides": "{count, plural, one {# Work or Goal override takes} other {# Work or Goal overrides take}} precedence for runs in their own scope.",
-                    "routingUnavailable": "Execution routing could not be loaded right now.",
-                    "routingChange": "Change in Settings → Fleet"
+                    "title": "Uitvoeringslocatie",
+                    "description": "Waar het werk van deze agent draait als er machines in je Fleet zijn geregistreerd: zet de agent vast op een van je nodes en bekijk welke routeringsregel voor je account geldt.",
+                    "manage": "Fleet beheren",
+                    "nodeLabel": "Voorkeursnode",
+                    "nodeHelper": "Als je een node kiest, pakt alleen die machine de jobs van deze agent op. Kies de machine met de checkout, de inloggegevens of de hardware die het werk nodig heeft. Met ‘Willekeurige node’ kan elke machine van jou die vrij is ze oppakken.",
+                    "anyNode": "Willekeurige node",
+                    "missingNode": "Een node die niet meer is geregistreerd",
+                    "hintOffline": "{name} is offline. Jobs voor deze agent wachten totdat de node zich weer meldt.",
+                    "hintDraining": "{name} is leeggemaakt (gepauzeerd of uitgeschakeld). Jobs voor deze agent wachten totdat de node weer in gebruik is.",
+                    "hintMissing": "De voorkeursnode is uit je Fleet verwijderd. Jobs voor deze agent zouden wachten op een machine die niet meer bestaat. Kies een andere node, of ‘Willekeurige node’.",
+                    "noNodes": "Er zijn nog geen machines geregistreerd in je Fleet, dus er is niets waarop je deze agent kunt vastzetten.",
+                    "noNodesLink": "Een machine registreren via Instellingen → Fleet",
+                    "affinityPersonalScope": "Een voorkeursnode kan alleen worden ingesteld voor agents van een organisatie. Schakel over naar de werkruimte van een organisatie om deze agent op een machine vast te zetten.",
+                    "affinityUnavailable": "De voorkeursnode kon nu niet worden geladen. Laad de pagina opnieuw om het nog eens te proberen.",
+                    "saved": "Voorkeursnode opgeslagen",
+                    "cleared": "Voorkeursnode gewist: elk van je nodes kan het werk van deze agent oppakken",
+                    "routingLabel": "Uitvoeringsroutering",
+                    "routingAccountDefault": "De standaard van je account.",
+                    "routingPlatformDefault": "Standaard van het platform: voor je account is nog niets geconfigureerd.",
+                    "routingOverrides": "{count, plural, one {# overschrijving door een Work of doel heeft} other {# overschrijvingen door Works of doelen hebben}} voorrang voor runs binnen het eigen bereik.",
+                    "routingUnavailable": "De uitvoeringsroutering kon nu niet worden geladen.",
+                    "routingChange": "Wijzigen via Instellingen → Fleet"
+                },
+                "accessLevels": {
+                    "title": "Toegangsniveaus",
+                    "description": "Kies wat deze agent mag doen via elke aanbieder die toegangsniveaus biedt. Begin beperkt: je kunt het later verruimen zonder opnieuw te verbinden.",
+                    "pickerLabel": "Toegangsniveau voor {provider}",
+                    "levels": {
+                        "read": "Alleen lezen",
+                        "write": "Lezen en schrijven"
+                    },
+                    "levelHints": {
+                        "read": "Informatie opzoeken. Wijzigt nooit iets.",
+                        "write": "Informatie opzoeken en wijzigingen aanbrengen."
+                    },
+                    "narrowed": "Van kracht: ‘{level}’, beperkt door de instelling op dit niveau: {scope}.",
+                    "none": "Geen toegang",
+                    "scopes": {
+                        "default": "platform",
+                        "tenant": "tenant",
+                        "organization": "organisatie",
+                        "work": "Work",
+                        "agent": "agent"
+                    },
+                    "unavailable": "Het huidige toegangsniveau kon niet worden geladen.",
+                    "reapproval": "{provider} heeft nog één goedkeuring nodig voordat agents er wijzigingen mee kunnen aanbrengen.",
+                    "reapprovalLink": "Opnieuw verbinden in Plug-ins",
+                    "saved": "Toegangsniveau voor {provider} opgeslagen",
+                    "appliesNext": "Wijzigingen gelden vanaf de volgende toolaanroep van deze agent. Er wordt niets opnieuw gestart.",
+                    "blockedByExistingRule": "Geblokkeerd door een bestaande regel: {rules}. Toegangsniveaus verwijderen nooit een regel die voor deze agent is toegevoegd. Schakel de tool weer in om dit niveau te gebruiken."
                 }
             },
-            "agentsChartCta": "Agents Chart",
+            "messageAgent": "{agent} een bericht sturen",
+            "subTabsLabel": "Onderdelen van Agenten",
+            "agentsChartCta": "Agentenorganogram",
             "skillsBlock": {
-                "title": "Skills",
-                "subtitle": "Skills your Agents can use — installed, available in the catalog, and custom ones you wrote."
+                "title": "Vaardigheden",
+                "subtitle": "Vaardigheden die je agents kunnen gebruiken: geïnstalleerd, beschikbaar in de catalogus en aangepaste die je zelf hebt geschreven."
             }
         },
         "runsPage": {
@@ -12574,10 +12707,10 @@
             "startFailed": "Could not start a terminal session for this run."
         },
         "jobRuntimeBanner": {
-            "title": "Background job runtime is not configured.",
-            "message": "Agent runs cannot execute on this install until a job runtime (e.g. Trigger.dev credentials) is set up.",
-            "docsLink": "Setup guide",
-            "dismiss": "Dismiss"
+            "title": "De job-runtime voor achtergrondjobs is niet geconfigureerd.",
+            "message": "Runs van agents kunnen op deze installatie pas worden uitgevoerd als er een job-runtime is ingesteld (bijv. Trigger.dev-inloggegevens).",
+            "docsLink": "Configuratiehandleiding",
+            "dismiss": "Sluiten"
         },
         "runner": {
             "label": "Runner",
@@ -12851,11 +12984,11 @@
             }
         },
         "agentsChartPage": {
-            "title": "Agents Chart",
-            "subtitle": "How your Agents are organized — teams and reporting lines, without human members.",
-            "backToAgents": "Back to Agents",
-            "empty": "No Agents yet. Create an Agent and it will appear here.",
-            "noOrg": "Create an Organization first — the Agents Chart is drawn per Organization."
+            "title": "Agentenorganogram",
+            "subtitle": "Zo zijn je agents georganiseerd: teams en rapportagelijnen, zonder menselijke leden.",
+            "backToAgents": "Terug naar Agenten",
+            "empty": "Nog geen agents. Maak een agent aan en hij verschijnt hier.",
+            "noOrg": "Maak eerst een organisatie aan: het agentenorganogram wordt per organisatie getekend."
         },
         "appLauncher": {
             "controlLabel": "App-launcher",

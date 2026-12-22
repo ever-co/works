@@ -1421,16 +1421,16 @@
                 "noTitle": "(제목 없음)",
                 "noCadence": "심박 없음",
                 "cadencePrefix": "심박:",
-                "runsOnSchedule": "Runs on schedule",
-                "runsOnScheduleNext": "Runs on schedule · next {time}",
-                "runsWhenAssigned": "Runs when assigned",
-                "lastRun": "Last run {time} · {status}",
-                "lastRunCompleted": "completed",
-                "lastRunFailed": "failed",
-                "lastRunCancelled": "cancelled",
-                "lastRunDispatchFailed": "could not start",
-                "lastRunRecoveredStuck": "recovered after getting stuck",
-                "lastRunUnknown": "unknown"
+                "runsOnSchedule": "일정에 따라 실행",
+                "runsOnScheduleNext": "일정에 따라 실행 · 다음 {time}",
+                "runsWhenAssigned": "할당되면 실행",
+                "lastRun": "마지막 실행 {time} · {status}",
+                "lastRunCompleted": "완료",
+                "lastRunFailed": "실패",
+                "lastRunCancelled": "취소됨",
+                "lastRunDispatchFailed": "시작하지 못함",
+                "lastRunRecoveredStuck": "멈춘 후 복구됨",
+                "lastRunUnknown": "알 수 없음"
             },
             "tabs": {
                 "dashboard": "대시보드",
@@ -1445,6 +1445,103 @@
                 "capabilities": "기능",
                 "computer": "컴퓨터",
                 "inbox": "받은편지함"
+            },
+            "email": {
+                "policy": {
+                    "title": "발송 정책",
+                    "description": "이 에이전트의 이메일이 승인을 기다릴지, 그리고 얼마나 보낼 수 있는지를 정합니다. 한도는 메시지를 보낼 때 확인되며, 에이전트가 무엇을 작성하더라도 한도를 높일 수 없습니다.",
+                    "modeLabel": "승인",
+                    "modeDraftReview": "검토용 초안: 승인할 때까지 아무것도 발송되지 않습니다",
+                    "modeAutoSend": "자동 발송: 아래 한도 내에서 에이전트가 직접 발송합니다",
+                    "modeSource": {
+                        "platform": "현재 플랫폼 기본값입니다",
+                        "organization": "현재 조직의 기본값입니다",
+                        "inbox": "이 에이전트에 설정됨"
+                    },
+                    "autoSendConfirm": "승인 게이트를 끌까요? 이 에이전트가 먼저 보여 주지 않고 이메일을 보내게 됩니다. 발송 한도는 계속 적용됩니다.",
+                    "keepGate": "게이트 유지",
+                    "turnItOff": "끄기",
+                    "limitsTitle": "발송 한도",
+                    "limitsHint": "필드를 비워 두면 값을 상속합니다. 이 에이전트에 자체 설정이 있으면, 다른 어디에서도 설정되지 않은 한도에는 권장값이 사용됩니다. 0은 이 에이전트에 한도가 없음을 뜻합니다.",
+                    "enforcedOff": "이 배포에서는 발송 한도가 꺼져 있습니다.",
+                    "pausedUntil": "일시중지됨: 일일 한도에 도달했습니다. {time}에 발송이 자동으로 재개됩니다.",
+                    "usage": "{used} / {cap}",
+                    "usageUnlimited": "{used} · 한도 없음",
+                    "sourceLabel": "설정 위치: {source}",
+                    "source": {
+                        "platform": "플랫폼",
+                        "organization": "내 조직",
+                        "inbox": "이 에이전트",
+                        "recommended": "권장 한도",
+                        "unconfigured": "구성되지 않음"
+                    },
+                    "noLimitsTitle": "이 에이전트에 구성된 발송 한도가 없습니다",
+                    "noLimitsConfigured": "에이전트 자체 설정, 조직, 이 배포 중 어디에서도 이 에이전트의 한도를 설정하지 않았습니다. 따라서 자체 한도 없이 이전과 똑같이 계속 발송합니다. 에이전트를 보호하려면 권장 한도를 적용하세요. 발송은 24시간당 {daily}건, 분당 {perMinute}건, 수신자는 5분당 {recipients}명, 메시지당 {perMessage}명입니다.",
+                    "applyRecommended": "권장 한도 적용",
+                    "recommendedApplied": "권장 한도가 적용되었습니다",
+                    "notConfigured": "한도 없음: 구성되지 않음",
+                    "usageNotConfigured": "{used} · 한도 없음: 구성되지 않음",
+                    "windows": {
+                        "recipientsPerMessage": "메시지당 수신자 수",
+                        "inboxBurst": "지난 1분간 발송 수",
+                        "inboxRecipients": "지난 5분간 수신자 수",
+                        "inboxDaily": "지난 24시간 발송 수",
+                        "workspaceDaily": "지난 24시간 계정 전체 발송 수",
+                        "workspaceMonthly": "지난 30일 계정 전체 발송 수"
+                    },
+                    "fields": {
+                        "dailySendCap": "24시간당 발송 수",
+                        "burstSendCap": "분당 발송 수",
+                        "recipientBurstCap": "5분당 수신자 수",
+                        "recipientsPerMessageCap": "메시지당 수신자 수"
+                    },
+                    "inheritPlaceholder": "상속",
+                    "invalidNumber": "0 이상의 정수를 입력하거나 비워 두세요.",
+                    "save": "저장",
+                    "saving": "저장 중…",
+                    "saved": "발송 정책이 저장되었습니다",
+                    "saveFailed": "발송 정책을 저장할 수 없습니다."
+                },
+                "addresses": {
+                    "title": "주소",
+                    "description": "내 이메일 주소 중 이 에이전트가 보내고 받을 때 사용하는 주소입니다.",
+                    "empty": "아직 이 에이전트에 할당된 주소가 없습니다.",
+                    "noAddresses": "아직 이메일 주소가 없습니다.",
+                    "manage": "이메일 주소 관리",
+                    "usedFor": "용도",
+                    "sending": "발신",
+                    "receiving": "수신",
+                    "choose": "주소 선택",
+                    "add": "할당",
+                    "remove": "제거",
+                    "duplicate": "이 주소는 해당 용도로 이미 할당되어 있습니다.",
+                    "failed": "이 에이전트의 주소를 업데이트할 수 없습니다."
+                },
+                "drafts": {
+                    "status": {
+                        "received": "수신됨",
+                        "draft": "초안",
+                        "revising": "수정 중",
+                        "scheduled": "예약됨",
+                        "sending": "보내는 중",
+                        "sent": "보냄",
+                        "failed": "실패",
+                        "escalated": "에스컬레이션됨",
+                        "discarded": "버림",
+                        "blocked": "차단됨"
+                    },
+                    "waiting": "{count, plural, other {초안 #개가 승인을 기다리고 있습니다.}}",
+                    "approve": "승인 및 보내기",
+                    "discard": "버리기",
+                    "approved": "승인되었습니다. 메시지가 전송되었습니다.",
+                    "discarded": "초안을 버렸습니다. 아무것도 전송되지 않았습니다.",
+                    "alreadyDecided": "이 초안은 이미 결정되었습니다.",
+                    "sendLimit": "전송되지 않음: {used} / {cap}({limit}). 약 {minutes}분 후 다시 보낼 수 있습니다.",
+                    "sendLimitRecipients": "전송되지 않음: 이 메시지의 수신자는 {used}명이며 한도는 {cap}명입니다.",
+                    "approvalRequired": "이 메시지를 보내려면 먼저 사람이 승인해야 합니다.",
+                    "kept": "초안은 유지됩니다.",
+                    "failed": "이 초안을 보낼 수 없습니다."
+                }
             },
             "newDialog": {
                 "title": "새 에이전트",
@@ -1465,15 +1562,15 @@
                 "reportsToLabel": "보고 대상",
                 "reportsToNone": "관리자 없음",
                 "parentLabel": "선택: {scope}",
-                "parentPlaceholder": "Select…",
+                "parentPlaceholder": "선택…",
                 "parentRequired": "계속하려면 소속 대상을 선택하세요.",
                 "noMissions": "아직 미션이 없습니다. 미션을 만들면 여기에서 에이전트의 범위로 지정할 수 있습니다.",
                 "noWorks": "아직 Work가 없습니다. Work를 만들면 여기에서 에이전트의 범위로 지정할 수 있습니다.",
                 "noIdeas": "아직 아이디어가 없습니다. 아이디어를 추가하면 여기에서 에이전트의 범위로 지정할 수 있습니다.",
-                "templateStepTitle": "Start from a template (optional)",
-                "startFromScratch": "Start from scratch",
-                "pickParentHint": "계속하려면 위에서 {scope} 항목을 선택하거나 워크스페이스 범위를 선택하세요.",
-                "nextDisabledReason": "계속하려면 소속 대상을 선택하거나 워크스페이스 범위를 선택하세요."
+                "templateStepTitle": "템플릿으로 시작하기 (선택 사항)",
+                "startFromScratch": "처음부터 시작하기",
+                "pickParentHint": "계속하려면 위에서 {scope} 항목을 선택하거나 테넌트 범위를 선택하세요.",
+                "nextDisabledReason": "계속하려면 소속 대상을 선택하거나 테넌트 범위를 선택하세요."
             },
             "settings": {
                 "identity": {
@@ -1550,44 +1647,44 @@
                 }
             },
             "scorecard": {
-                "title": "Scorecard",
-                "empty": "No metrics yet. Add quantified goals so this Agent's output is measurable.",
-                "addMetric": "Add metric",
-                "edit": "Edit",
-                "cancel": "Cancel",
-                "save": "Save scorecard",
+                "title": "스코어카드",
+                "empty": "아직 지표가 없습니다. 수치 목표를 추가하면 이 에이전트의 성과를 측정할 수 있습니다.",
+                "addMetric": "지표 추가",
+                "edit": "편집",
+                "cancel": "취소",
+                "save": "스코어카드 저장",
                 "statuses": {
-                    "exceeded": "Exceeded",
-                    "onTrack": "On track",
-                    "behind": "Behind",
-                    "critical": "Critical"
+                    "exceeded": "초과 달성",
+                    "onTrack": "순조로움",
+                    "behind": "목표 미달",
+                    "critical": "심각"
                 },
                 "fields": {
-                    "label": "Metric",
-                    "target": "Target",
-                    "current": "Current",
-                    "floor": "Floor",
-                    "stretch": "Stretch",
-                    "period": "Period"
+                    "label": "지표",
+                    "target": "목표",
+                    "current": "현재",
+                    "floor": "하한",
+                    "stretch": "도전 목표",
+                    "period": "기간"
                 },
                 "periods": {
-                    "weekly": "Weekly",
-                    "monthly": "Monthly",
-                    "quarterly": "Quarterly"
+                    "weekly": "주간",
+                    "monthly": "월간",
+                    "quarterly": "분기"
                 },
-                "saved": "Scorecard saved",
+                "saved": "스코어카드가 저장되었습니다",
                 "errors": {
-                    "labelRequired": "Every metric needs a label",
-                    "numbersRequired": "Targets and values must be numbers",
-                    "saveFailed": "Could not save scorecard"
+                    "labelRequired": "모든 지표에 이름이 필요합니다",
+                    "numbersRequired": "목표와 값은 숫자여야 합니다",
+                    "saveFailed": "스코어카드를 저장할 수 없습니다"
                 }
             },
-            "orDivider": "Or",
-            "createManually": "Create Agent Manually",
+            "orDivider": "또는",
+            "createManually": "에이전트 직접 만들기",
             "prompt": {
-                "label": "Describe the Agent you want",
-                "minLength": "Describe your Agent in a few more words.",
-                "submitTitle": "Build this Agent",
+                "label": "원하는 에이전트를 설명하세요",
+                "minLength": "에이전트를 조금 더 자세히 설명해 주세요.",
+                "submitTitle": "이 에이전트 만들기",
                 "examples": {
                     "researchAssistant": "예: \"AI 안전 논문을 모아 매주 요약하는 리서치 어시스턴트\"",
                     "contentEditor": "예: \"디렉터리 설명을 일관된 어조로 다시 쓰는 콘텐츠 편집자\"",
@@ -1596,77 +1693,83 @@
                 }
             },
             "chips": {
-                "viewAll": "View All",
-                "ariaLabel": "Pick an Agent template"
+                "viewAll": "모두 보기",
+                "ariaLabel": "에이전트 템플릿 선택"
             },
             "catalog": {
-                "allTemplates": "All templates",
-                "yourTemplates": "Your templates",
-                "yourTemplatesEmpty": "Agents you create will appear here as reusable templates.",
-                "openInWizard": "Open in wizard",
-                "browsePage": "Open the full template browser"
+                "allTemplates": "모든 템플릿",
+                "yourTemplates": "내 템플릿",
+                "yourTemplatesEmpty": "만든 에이전트가 재사용할 수 있는 템플릿으로 여기에 표시됩니다.",
+                "openInWizard": "마법사에서 열기",
+                "browsePage": "전체 템플릿 찾아보기 페이지 열기"
             },
             "pageTabs": {
-                "agents": "Agents",
-                "sessions": "Sessions",
+                "agents": "에이전트",
+                "sessions": "세션",
                 "archived": "보관됨",
-                "teams": "Teams"
+                "teams": "팀"
             },
             "sessions": {
-                "title": "Sessions",
-                "subtitle": "Every agent run across your Agents and Works — live activity, tokens, cost and quality gates in one place.",
+                "title": "세션",
+                "subtitle": "내 에이전트와 Work의 모든 에이전트 실행을 실시간 활동, 토큰, 비용, 품질 게이트와 함께 한곳에서 확인할 수 있습니다.",
+                "openInRuns": "실행 기록에서 열기",
                 "status": {
-                    "queued": "Queued",
-                    "running": "Running",
-                    "completed": "Completed",
-                    "failed": "Failed",
-                    "cancelled": "Cancelled"
+                    "queued": "대기 중",
+                    "running": "실행 중",
+                    "completed": "완료",
+                    "failed": "실패",
+                    "cancelled": "취소됨"
                 },
-                "awaitingInput": "Awaiting input",
-                "queuedConcurrency": "Waiting for a concurrency slot",
-                "tokens": "{count} tokens",
-                "attach": "Attach",
-                "notStarted": "Not started",
-                "filterStatusAll": "All statuses",
-                "filterWorkAll": "All Works",
-                "groupByWork": "Group by Work",
-                "noWork": "No Work",
-                "emptyTitle": "No sessions yet",
-                "emptyBody": "Runs appear here as soon as an agent starts working. Queued sessions are waiting for a free concurrency slot, running sessions are actively working, and sessions awaiting input need a reply before they continue.",
+                "awaitingInput": "입력 필요",
+                "queuedConcurrency": "동시 실행 슬롯을 기다리는 중",
+                "tokens": "토큰 {count}개",
+                "attach": "터미널 참여",
+                "notStarted": "시작 안 됨",
+                "filterStatusAll": "모든 상태",
+                "filterWorkAll": "모든 Work",
+                "groupByWork": "Work별로 그룹화",
+                "noWork": "Work 없음",
+                "emptyTitle": "아직 세션이 없습니다",
+                "emptyBody": "에이전트가 작업을 시작하는 즉시 여기에 실행이 표시됩니다. 대기 중인 세션은 빈 동시 실행 슬롯을 기다리고, 실행 중인 세션은 작업을 진행하고 있으며, 입력이 필요한 세션은 답변을 받아야 계속됩니다.",
                 "detail": {
-                    "title": "Session detail",
-                    "backToSessions": "Back to sessions",
-                    "refresh": "Refresh",
-                    "openTerminal": "Open terminal",
-                    "viewTask": "View task",
-                    "viewTaskNamed": "Task: {title}",
-                    "messagesChip": "{count} messages",
-                    "toolCallsChip": "{count} tool calls",
-                    "filesChip": "{count} files",
-                    "filesTouched": "Files touched",
-                    "filesCountOnly": "{count} files changed (paths were not recorded for this run)",
-                    "timeline": "Timeline",
-                    "emptyTimeline": "No timeline entries were captured for this run yet.",
-                    "loadMore": "Load more entries",
-                    "captureTruncated": "Older entries were omitted — the capture cap for this run was reached.",
-                    "roleUser": "You",
-                    "roleAgent": "Agent",
-                    "unknownTool": "tool",
-                    "toolError": "error",
-                    "toolArgs": "Arguments",
-                    "toolResult": "Result",
-                    "noPreview": "No preview was captured for this call.",
-                    "previewTruncated": "Preview truncated",
-                    "callId": "Call ID",
-                    "chatMessage": "Chat message",
-                    "memorySession": "Memory session",
-                    "steerPlaceholder": "Send a message to this run…",
-                    "steerSend": "Send",
-                    "steerQueued": "Message queued — it will be injected into the live run.",
-                    "steerNewRun": "This run already finished — start a new run to continue.",
-                    "interrupt": "Interrupt",
-                    "cancel": "Cancel",
-                    "runBy": "Run by {agent}"
+                    "title": "세션 세부 정보",
+                    "backToSessions": "세션으로 돌아가기",
+                    "refresh": "새로 고침",
+                    "openTerminal": "터미널 열기",
+                    "viewTask": "작업 보기",
+                    "viewTaskNamed": "작업: {title}",
+                    "messagesChip": "메시지 {count}개",
+                    "toolCallsChip": "도구 호출 {count}회",
+                    "filesChip": "파일 {count}개",
+                    "filesTouched": "다룬 파일",
+                    "filesCountOnly": "파일 {count}개 변경됨(이 실행에서는 경로가 기록되지 않음)",
+                    "timeline": "타임라인",
+                    "emptyTimeline": "아직 이 실행의 타임라인 항목이 기록되지 않았습니다.",
+                    "loadMore": "항목 더 불러오기",
+                    "captureTruncated": "이전 항목은 생략되었습니다. 이 실행의 기록 한도에 도달했습니다.",
+                    "roleUser": "나",
+                    "roleAgent": "에이전트",
+                    "unknownTool": "도구",
+                    "toolError": "오류",
+                    "toolArgs": "인수",
+                    "toolResult": "결과",
+                    "noPreview": "이 호출의 미리보기가 기록되지 않았습니다.",
+                    "previewTruncated": "미리보기가 잘렸습니다",
+                    "callId": "호출 ID",
+                    "chatMessage": "채팅 메시지",
+                    "memorySession": "메모리 세션",
+                    "steerPlaceholder": "이 실행에 메시지 보내기…",
+                    "steerSend": "보내기",
+                    "steerQueued": "메시지가 대기열에 추가되었습니다. 진행 중인 실행에 전달됩니다.",
+                    "steerNewRun": "이 실행은 이미 끝났습니다. 계속하려면 새 실행을 시작하세요.",
+                    "interrupt": "중단",
+                    "cancel": "취소",
+                    "runBy": "실행한 에이전트: {agent}",
+                    "receiptHeading": "영수증"
+                },
+                "viewToggle": {
+                    "sessions": "세션",
+                    "ledger": "실행 내역"
                 }
             },
             "archived": {
@@ -1702,24 +1805,24 @@
                 "error": "에이전트를 삭제할 수 없습니다"
             },
             "collaborators": {
-                "title": "Collaborator Agents",
-                "description": "Select which agents this agent can spawn as collaborators for subtasks. Delegations to agents that are not enabled here are refused.",
-                "empty": "No other agents yet. Create another agent to enable it as a collaborator.",
-                "enabledCount": "{count} enabled",
-                "noTitle": "No role set",
-                "toggleFailed": "Could not update collaborator",
-                "reset": "Clear rule",
-                "legacyNote": "With no collaborators enabled, this agent can only delegate subtasks to itself."
+                "title": "협업 에이전트",
+                "description": "이 에이전트가 하위 작업의 협업자로 생성할 수 있는 에이전트를 선택하세요. 여기에서 활성화되지 않은 에이전트에 대한 위임은 거부됩니다.",
+                "empty": "아직 다른 에이전트가 없습니다. 다른 에이전트를 만들면 협업자로 활성화할 수 있습니다.",
+                "enabledCount": "{count}개 활성화됨",
+                "noTitle": "설정된 역할 없음",
+                "toggleFailed": "협업자를 업데이트할 수 없습니다",
+                "reset": "규칙 지우기",
+                "legacyNote": "활성화된 협업자가 없으면 이 에이전트는 하위 작업을 자기 자신에게만 위임할 수 있습니다."
             },
             "mcpServers": {
-                "title": "MCP Servers",
-                "subtitle": "Choose which MCP connections this agent can use. Tenant-wide connections are inherited unless overridden here.",
-                "activeCount": "{count} active",
-                "empty": "No MCP connections configured. Add one under Settings → Connections.",
-                "inherited": "Inherited",
-                "overridden": "Override",
-                "connectionDisabled": "Connection disabled",
-                "revert": "Revert"
+                "title": "MCP 서버",
+                "subtitle": "이 에이전트가 사용할 수 있는 MCP 연결을 선택하세요. 테넌트 전체 연결은 여기에서 재정의하지 않는 한 상속됩니다.",
+                "activeCount": "{count}개 활성",
+                "empty": "구성된 MCP 연결이 없습니다. 설정 → 연결에서 추가하세요.",
+                "inherited": "상속됨",
+                "overridden": "재정의됨",
+                "connectionDisabled": "연결 비활성화됨",
+                "revert": "되돌리기"
             },
             "capabilities": {
                 "title": "기능",
@@ -1751,32 +1854,32 @@
                     "empty": "아직 연결된 기술이 없습니다."
                 },
                 "mcp": {
-                    "title": "MCP Connections",
-                    "description": "Which MCP connections this agent can use. Tenant-wide connections are inherited unless this agent overrides them.",
-                    "inherited": "Inherited from tenant",
-                    "overridden": "Override",
-                    "connectionDisabled": "Connection disabled",
-                    "revert": "Reset to inherited",
-                    "manage": "Manage MCP servers",
-                    "empty": "No MCP connections configured. Add one under Settings → Connections."
+                    "title": "MCP 연결",
+                    "description": "이 에이전트가 사용할 수 있는 MCP 연결입니다. 테넌트 전체 연결은 이 에이전트에서 재정의하지 않는 한 상속됩니다.",
+                    "inherited": "테넌트에서 상속됨",
+                    "overridden": "재정의됨",
+                    "connectionDisabled": "연결 비활성화됨",
+                    "revert": "상속값으로 초기화",
+                    "manage": "MCP 서버 관리",
+                    "empty": "구성된 MCP 연결이 없습니다. 설정 → 연결에서 추가하세요."
                 },
                 "repositories": {
-                    "title": "Repositories",
-                    "description": "Repositories from your registry this agent can work in. Repositories derived from a Work are managed with that Work and shown read-only here.",
-                    "source": "From {source}",
-                    "attached": "Attached",
-                    "notAttached": "Not attached",
-                    "manage": "Manage repositories",
-                    "empty": "No repositories in your registry yet.",
-                    "toggleError": "Failed to update repository attachment"
+                    "title": "리포지토리",
+                    "description": "등록된 리포지토리 중 이 에이전트가 작업할 수 있는 리포지토리입니다. Work에서 가져온 리포지토리는 해당 Work에서 관리되며 여기서는 읽기 전용으로 표시됩니다.",
+                    "source": "출처: {source}",
+                    "attached": "연결됨",
+                    "notAttached": "연결 안 됨",
+                    "manage": "리포지토리 관리",
+                    "empty": "아직 등록된 리포지토리가 없습니다.",
+                    "toggleError": "리포지토리 연결 상태를 업데이트하지 못했습니다"
                 },
                 "environment": {
-                    "title": "Environment",
-                    "description": "The runtime recipe this agent runs in. Only published environments can be assigned.",
-                    "none": "None (default)",
-                    "manage": "Manage environments",
-                    "empty": "No published environments yet. Create one under Settings → Environments.",
-                    "saved": "Environment updated"
+                    "title": "환경",
+                    "description": "이 에이전트가 실행되는 런타임 레시피입니다. 게시된 환경만 할당할 수 있습니다.",
+                    "none": "없음(기본값)",
+                    "manage": "환경 관리",
+                    "empty": "아직 게시된 환경이 없습니다. 설정 → 환경에서 만드세요.",
+                    "saved": "환경이 업데이트되었습니다"
                 },
                 "initScript": {
                     "title": "초기화 스크립트",
@@ -1788,34 +1891,64 @@
                     "tooLong": "초기화 스크립트가 16KB를 초과합니다."
                 },
                 "fleet": {
-                    "title": "Execution",
-                    "description": "Where this agent's work runs when machines are enrolled in your Fleet: pin the agent to one of your nodes, and see the routing rule in force for your account.",
-                    "manage": "Manage fleet",
-                    "nodeLabel": "Preferred node",
-                    "nodeHelper": "With a node chosen, this agent's jobs are leased only by that machine — pick the one that holds the checkout, the credentials or the hardware the work needs. Any node lets whichever of your machines is free take them.",
-                    "anyNode": "Any node",
-                    "missingNode": "A node that is no longer enrolled",
-                    "hintOffline": "{name} is offline. Jobs for this agent will wait until it reports in again.",
-                    "hintDraining": "{name} is drained (paused or disabled). Jobs for this agent will wait until it returns to service.",
-                    "hintMissing": "The preferred node was removed from your fleet. Jobs for this agent would wait for a machine that no longer exists — pick another node, or Any node.",
-                    "noNodes": "No machines are enrolled in your Fleet yet, so there is nothing to pin this agent to.",
-                    "noNodesLink": "Enroll a machine in Settings → Fleet",
-                    "affinityPersonalScope": "A preferred node can be set for Organization agents only. Switch to an Organization workspace to pin this agent to a machine.",
-                    "affinityUnavailable": "The preferred node could not be loaded right now. Reload the page to try again.",
-                    "saved": "Preferred node saved",
-                    "cleared": "Preferred node cleared — any of your nodes can take this agent's work",
-                    "routingLabel": "Execution routing",
-                    "routingAccountDefault": "Your account default.",
-                    "routingPlatformDefault": "Platform default — nothing is configured for your account yet.",
-                    "routingOverrides": "{count, plural, one {# Work or Goal override takes} other {# Work or Goal overrides take}} precedence for runs in their own scope.",
-                    "routingUnavailable": "Execution routing could not be loaded right now.",
-                    "routingChange": "Change in Settings → Fleet"
+                    "title": "실행 위치",
+                    "description": "Fleet에 머신이 등록되어 있을 때 이 에이전트의 작업이 실행되는 위치입니다. 에이전트를 노드 중 하나에 고정하고, 계정에 적용 중인 라우팅 규칙을 확인할 수 있습니다.",
+                    "manage": "Fleet 관리",
+                    "nodeLabel": "우선 노드",
+                    "nodeHelper": "노드를 선택하면 이 에이전트의 작업은 해당 머신에만 할당됩니다. 작업에 필요한 체크아웃, 자격 증명 또는 하드웨어가 있는 머신을 선택하세요. ‘모든 노드’를 선택하면 비어 있는 머신이 작업을 맡습니다.",
+                    "anyNode": "모든 노드",
+                    "missingNode": "더 이상 등록되어 있지 않은 노드",
+                    "hintOffline": "{name}이(가) 오프라인입니다. 이 에이전트의 작업은 노드가 다시 응답할 때까지 대기합니다.",
+                    "hintDraining": "{name}이(가) 드레인되었습니다(일시중지 또는 비활성화). 이 에이전트의 작업은 노드가 다시 운영될 때까지 대기합니다.",
+                    "hintMissing": "우선 노드가 Fleet에서 제거되었습니다. 이대로 두면 이 에이전트의 작업은 더 이상 존재하지 않는 머신을 기다리게 됩니다. 다른 노드나 ‘모든 노드’를 선택하세요.",
+                    "noNodes": "아직 Fleet에 등록된 머신이 없어 이 에이전트를 고정할 곳이 없습니다.",
+                    "noNodesLink": "설정 → Fleet에서 머신 등록",
+                    "affinityPersonalScope": "우선 노드는 조직 에이전트에만 설정할 수 있습니다. 이 에이전트를 머신에 고정하려면 조직 워크스페이스로 전환하세요.",
+                    "affinityUnavailable": "지금은 우선 노드를 불러올 수 없습니다. 페이지를 새로 고쳐 다시 시도하세요.",
+                    "saved": "우선 노드가 저장되었습니다",
+                    "cleared": "우선 노드가 해제되었습니다. 이제 모든 노드가 이 에이전트의 작업을 맡을 수 있습니다",
+                    "routingLabel": "실행 라우팅",
+                    "routingAccountDefault": "내 계정의 기본값입니다.",
+                    "routingPlatformDefault": "플랫폼 기본값입니다. 아직 내 계정에 구성된 것이 없습니다.",
+                    "routingOverrides": "{count, plural, other {Work 또는 목표 재정의 #개가 각자의 범위에 속한 실행에서 우선 적용됩니다.}}",
+                    "routingUnavailable": "지금은 실행 라우팅을 불러올 수 없습니다.",
+                    "routingChange": "설정 → Fleet에서 변경"
+                },
+                "accessLevels": {
+                    "title": "액세스 수준",
+                    "description": "액세스 수준을 제공하는 제공자별로 이 에이전트가 할 수 있는 일을 선택하세요. 좁은 범위로 시작하면 나중에 다시 연결하지 않고도 넓힐 수 있습니다.",
+                    "pickerLabel": "{provider} 액세스 수준",
+                    "levels": {
+                        "read": "읽기 전용",
+                        "write": "읽기 및 쓰기"
+                    },
+                    "levelHints": {
+                        "read": "정보를 조회합니다. 아무것도 변경하지 않습니다.",
+                        "write": "정보를 조회하고 변경도 합니다."
+                    },
+                    "narrowed": "실제 적용: {level}(제한한 설정: {scope})",
+                    "none": "액세스 없음",
+                    "scopes": {
+                        "default": "플랫폼",
+                        "tenant": "테넌트",
+                        "organization": "조직",
+                        "work": "Work",
+                        "agent": "에이전트"
+                    },
+                    "unavailable": "현재 액세스 수준을 불러올 수 없습니다.",
+                    "reapproval": "에이전트가 {provider}에서 변경 작업을 하려면 승인이 한 번 더 필요합니다.",
+                    "reapprovalLink": "플러그인에서 다시 연결",
+                    "saved": "{provider} 액세스 수준이 저장되었습니다",
+                    "appliesNext": "변경 사항은 이 에이전트의 다음 도구 호출부터 적용됩니다. 다시 시작되는 것은 없습니다.",
+                    "blockedByExistingRule": "기존 규칙에 의해 차단됨: {rules}. 액세스 수준은 이 에이전트에 추가된 규칙을 제거하지 않습니다. 이 수준을 사용하려면 도구를 다시 켜세요."
                 }
             },
-            "agentsChartCta": "Agents Chart",
+            "messageAgent": "{agent}에게 메시지 보내기",
+            "subTabsLabel": "에이전트 섹션",
+            "agentsChartCta": "에이전트 조직도",
             "skillsBlock": {
-                "title": "Skills",
-                "subtitle": "Skills your Agents can use — installed, available in the catalog, and custom ones you wrote."
+                "title": "기술",
+                "subtitle": "에이전트가 사용할 수 있는 기술입니다. 설치된 기술, 카탈로그에 있는 기술, 직접 작성한 사용자 지정 기술이 포함됩니다."
             }
         },
         "runsPage": {
@@ -12574,10 +12707,10 @@
             "startFailed": "Could not start a terminal session for this run."
         },
         "jobRuntimeBanner": {
-            "title": "Background job runtime is not configured.",
-            "message": "Agent runs cannot execute on this install until a job runtime (e.g. Trigger.dev credentials) is set up.",
-            "docsLink": "Setup guide",
-            "dismiss": "Dismiss"
+            "title": "백그라운드 작업 런타임이 구성되지 않았습니다.",
+            "message": "작업 런타임(예: Trigger.dev 자격 증명)을 설정할 때까지 이 설치 환경에서는 에이전트를 실행할 수 없습니다.",
+            "docsLink": "설정 가이드",
+            "dismiss": "닫기"
         },
         "runner": {
             "label": "Runner",
@@ -12851,11 +12984,11 @@
             }
         },
         "agentsChartPage": {
-            "title": "Agents Chart",
-            "subtitle": "How your Agents are organized — teams and reporting lines, without human members.",
-            "backToAgents": "Back to Agents",
-            "empty": "No Agents yet. Create an Agent and it will appear here.",
-            "noOrg": "Create an Organization first — the Agents Chart is drawn per Organization."
+            "title": "에이전트 조직도",
+            "subtitle": "에이전트가 어떻게 구성되어 있는지 팀과 보고 체계로 보여 줍니다. 사람 구성원은 포함되지 않습니다.",
+            "backToAgents": "에이전트로 돌아가기",
+            "empty": "아직 에이전트가 없습니다. 에이전트를 만들면 여기에 표시됩니다.",
+            "noOrg": "먼저 조직을 만드세요. 에이전트 조직도는 조직별로 그려집니다."
         },
         "appLauncher": {
             "controlLabel": "앱 런처",

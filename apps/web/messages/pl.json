@@ -1421,16 +1421,16 @@
                 "noTitle": "(brak tytułu)",
                 "noCadence": "Brak rytmu",
                 "cadencePrefix": "Rytm:",
-                "runsOnSchedule": "Runs on schedule",
-                "runsOnScheduleNext": "Runs on schedule · next {time}",
-                "runsWhenAssigned": "Runs when assigned",
-                "lastRun": "Last run {time} · {status}",
-                "lastRunCompleted": "completed",
-                "lastRunFailed": "failed",
-                "lastRunCancelled": "cancelled",
-                "lastRunDispatchFailed": "could not start",
-                "lastRunRecoveredStuck": "recovered after getting stuck",
-                "lastRunUnknown": "unknown"
+                "runsOnSchedule": "Działa według harmonogramu",
+                "runsOnScheduleNext": "Działa według harmonogramu · następne uruchomienie {time}",
+                "runsWhenAssigned": "Działa po przydzieleniu pracy",
+                "lastRun": "Ostatnie uruchomienie {time} · {status}",
+                "lastRunCompleted": "ukończone",
+                "lastRunFailed": "nieudane",
+                "lastRunCancelled": "anulowane",
+                "lastRunDispatchFailed": "nie udało się rozpocząć",
+                "lastRunRecoveredStuck": "odzyskane po zawieszeniu",
+                "lastRunUnknown": "wynik nieznany"
             },
             "tabs": {
                 "dashboard": "Pulpit",
@@ -1445,6 +1445,103 @@
                 "capabilities": "Możliwości",
                 "computer": "Komputer",
                 "inbox": "Skrzynka odbiorcza"
+            },
+            "email": {
+                "policy": {
+                    "title": "Zasady wysyłania",
+                    "description": "Czy e-maile tego agenta czekają na Ciebie i ile może on ich wysyłać. Limity są sprawdzane w chwili wysyłania wiadomości: nic, co napisze agent, nie może ich podnieść.",
+                    "modeLabel": "Zatwierdzanie",
+                    "modeDraftReview": "Szkic do sprawdzenia: nic nie zostanie wysłane, dopóki tego nie zatwierdzisz",
+                    "modeAutoSend": "Wysyłanie automatyczne: agent wysyła samodzielnie, w granicach poniższych limitów",
+                    "modeSource": {
+                        "platform": "Obecnie obowiązuje ustawienie domyślne platformy",
+                        "organization": "Obecnie obowiązuje ustawienie domyślne Twojej organizacji",
+                        "inbox": "Ustawione dla tego agenta"
+                    },
+                    "autoSendConfirm": "Wyłączyć etap zatwierdzania? Ten agent będzie wysyłać e-maile bez wcześniejszego pokazania ich Tobie. Limity wysyłania nadal obowiązują.",
+                    "keepGate": "Zachowaj etap",
+                    "turnItOff": "Wyłącz",
+                    "limitsTitle": "Limity wysyłania",
+                    "limitsHint": "Zostaw pole puste, aby odziedziczyć wartość. Gdy ten agent ma własne ustawienia, limit, którego nic innego nie określa, przyjmuje zalecaną liczbę. 0 oznacza brak limitu dla tego agenta.",
+                    "enforcedOff": "Limity wysyłania są wyłączone w tej instalacji.",
+                    "pausedUntil": "Wstrzymano: osiągnięto dzienny limit. Wysyłanie wznowi się automatycznie o {time}.",
+                    "usage": "{used} z {cap}",
+                    "usageUnlimited": "{used} · bez limitu",
+                    "sourceLabel": "źródło: {source}",
+                    "source": {
+                        "platform": "platforma",
+                        "organization": "Twoja organizacja",
+                        "inbox": "ten agent",
+                        "recommended": "zalecane limity",
+                        "unconfigured": "nic nie skonfigurowano"
+                    },
+                    "noLimitsTitle": "Dla tego agenta nie skonfigurowano żadnych limitów wysyłania",
+                    "noLimitsConfigured": "Nic nie ustala limitu dla tego agenta: ani jego własne ustawienia, ani jego organizacja, ani ta instalacja. Dlatego wysyła on dokładnie tak jak wcześniej, bez własnego limitu. Zastosuj zalecane limity, aby go chronić. Wysłane na 24 godziny: {daily}; wysłane na minutę: {perMinute}; odbiorcy na 5 minut: {recipients}; odbiorcy na wiadomość: {perMessage}.",
+                    "applyRecommended": "Zastosuj zalecane limity",
+                    "recommendedApplied": "Zastosowano zalecane limity",
+                    "notConfigured": "Bez limitu: nie skonfigurowano",
+                    "usageNotConfigured": "{used} · bez limitu: nie skonfigurowano",
+                    "windows": {
+                        "recipientsPerMessage": "Odbiorcy na wiadomość",
+                        "inboxBurst": "Wysłane w ostatniej minucie",
+                        "inboxRecipients": "Odbiorcy w ostatnich 5 minutach",
+                        "inboxDaily": "Wysłane w ostatnich 24 godzinach",
+                        "workspaceDaily": "Wysłane z konta w ostatnich 24 godzinach",
+                        "workspaceMonthly": "Wysłane z konta w ostatnich 30 dniach"
+                    },
+                    "fields": {
+                        "dailySendCap": "Wysłane na 24 godziny",
+                        "burstSendCap": "Wysłane na minutę",
+                        "recipientBurstCap": "Odbiorcy na 5 minut",
+                        "recipientsPerMessageCap": "Odbiorcy na wiadomość"
+                    },
+                    "inheritPlaceholder": "Dziedzicz",
+                    "invalidNumber": "Wpisz liczbę całkowitą równą 0 lub większą albo zostaw puste pole.",
+                    "save": "Zapisz",
+                    "saving": "Zapisywanie…",
+                    "saved": "Zasady wysyłania zapisane",
+                    "saveFailed": "Nie udało się zapisać zasad wysyłania."
+                },
+                "addresses": {
+                    "title": "Adresy",
+                    "description": "Z których Twoich adresów e-mail ten agent wysyła wiadomości i na które je odbiera.",
+                    "empty": "Do tego agenta nie przypisano jeszcze żadnego adresu.",
+                    "noAddresses": "Nie masz jeszcze żadnych adresów e-mail.",
+                    "manage": "Zarządzaj adresami e-mail",
+                    "usedFor": "Przeznaczenie",
+                    "sending": "Wysyłanie",
+                    "receiving": "Odbieranie",
+                    "choose": "Wybierz adres",
+                    "add": "Przypisz",
+                    "remove": "Usuń",
+                    "duplicate": "Ten adres jest już przypisany do tego celu.",
+                    "failed": "Nie udało się zaktualizować adresów tego agenta."
+                },
+                "drafts": {
+                    "status": {
+                        "received": "Odebrany",
+                        "draft": "Szkic",
+                        "revising": "W poprawkach",
+                        "scheduled": "Zaplanowany",
+                        "sending": "W trakcie wysyłania",
+                        "sent": "Wysłany",
+                        "failed": "Nieudany",
+                        "escalated": "Przekazany człowiekowi",
+                        "discarded": "Odrzucony",
+                        "blocked": "Zablokowany"
+                    },
+                    "waiting": "{count, plural, one {# szkic czeka} few {# szkice czekają} many {# szkiców czeka} other {# szkicu czeka}} na Twoje zatwierdzenie.",
+                    "approve": "Zatwierdź i wyślij",
+                    "discard": "Odrzuć",
+                    "approved": "Zatwierdzono: wiadomość została wysłana.",
+                    "discarded": "Szkic odrzucony. Nic nie zostało wysłane.",
+                    "alreadyDecided": "Decyzja w sprawie tego szkicu już zapadła.",
+                    "sendLimit": "Nie wysłano: {used} z {cap} ({limit}). Miejsce w limicie zwolni się za około {minutes} min.",
+                    "sendLimitRecipients": "Nie wysłano: liczba odbiorców tej wiadomości to {used}, a limit wynosi {cap}.",
+                    "approvalRequired": "Zanim ta wiadomość będzie mogła zostać wysłana, musi ją zatwierdzić człowiek.",
+                    "kept": "Szkic został zachowany.",
+                    "failed": "Nie udało się wysłać tego szkicu."
+                }
             },
             "newDialog": {
                 "title": "Nowy Agent",
@@ -1465,15 +1562,15 @@
                 "reportsToLabel": "Podlega",
                 "reportsToNone": "Brak menedżera",
                 "parentLabel": "Wybierz: {scope}",
-                "parentPlaceholder": "Select…",
+                "parentPlaceholder": "Wybierz…",
                 "parentRequired": "Aby kontynuować, wybierz misję, Work lub pomysł, do którego należy agent.",
                 "noMissions": "Nie masz jeszcze żadnych misji: utwórz misję, aby ograniczyć do niej agenta.",
                 "noWorks": "Nie masz jeszcze żadnych Works: utwórz Work, aby ograniczyć do niego agenta.",
                 "noIdeas": "Nie masz jeszcze żadnych pomysłów: dodaj pomysł, aby ograniczyć do niego agenta.",
-                "templateStepTitle": "Start from a template (optional)",
-                "startFromScratch": "Start from scratch",
-                "pickParentHint": "Aby kontynuować, wybierz powyżej obiekt typu {scope} albo zasięg „Obszar roboczy”.",
-                "nextDisabledReason": "Aby kontynuować, wybierz misję, Work lub pomysł, do którego należy agent, albo zasięg „Obszar roboczy”."
+                "templateStepTitle": "Zacznij od szablonu (opcjonalnie)",
+                "startFromScratch": "Zacznij od zera",
+                "pickParentHint": "Aby kontynuować, wybierz powyżej obiekt typu {scope} albo zasięg „Organizacja”.",
+                "nextDisabledReason": "Aby kontynuować, wybierz misję, Work lub pomysł, do którego należy agent, albo zasięg „Organizacja”."
             },
             "settings": {
                 "identity": {
@@ -1550,44 +1647,44 @@
                 }
             },
             "scorecard": {
-                "title": "Scorecard",
-                "empty": "No metrics yet. Add quantified goals so this Agent's output is measurable.",
-                "addMetric": "Add metric",
-                "edit": "Edit",
-                "cancel": "Cancel",
-                "save": "Save scorecard",
+                "title": "Karta wyników",
+                "empty": "Brak wskaźników. Dodaj cele wyrażone liczbami, aby wyniki tego agenta były mierzalne.",
+                "addMetric": "Dodaj wskaźnik",
+                "edit": "Edytuj",
+                "cancel": "Anuluj",
+                "save": "Zapisz kartę wyników",
                 "statuses": {
-                    "exceeded": "Exceeded",
-                    "onTrack": "On track",
-                    "behind": "Behind",
-                    "critical": "Critical"
+                    "exceeded": "Przekroczony",
+                    "onTrack": "Zgodnie z planem",
+                    "behind": "Poniżej celu",
+                    "critical": "Krytyczny"
                 },
                 "fields": {
-                    "label": "Metric",
-                    "target": "Target",
-                    "current": "Current",
-                    "floor": "Floor",
-                    "stretch": "Stretch",
-                    "period": "Period"
+                    "label": "Wskaźnik",
+                    "target": "Cel",
+                    "current": "Obecnie",
+                    "floor": "Minimum",
+                    "stretch": "Cel ambitny",
+                    "period": "Okres"
                 },
                 "periods": {
-                    "weekly": "Weekly",
-                    "monthly": "Monthly",
-                    "quarterly": "Quarterly"
+                    "weekly": "Co tydzień",
+                    "monthly": "Co miesiąc",
+                    "quarterly": "Co kwartał"
                 },
-                "saved": "Scorecard saved",
+                "saved": "Karta wyników zapisana",
                 "errors": {
-                    "labelRequired": "Every metric needs a label",
-                    "numbersRequired": "Targets and values must be numbers",
-                    "saveFailed": "Could not save scorecard"
+                    "labelRequired": "Każdy wskaźnik musi mieć nazwę",
+                    "numbersRequired": "Cele i wartości muszą być liczbami",
+                    "saveFailed": "Nie udało się zapisać karty wyników"
                 }
             },
-            "orDivider": "Or",
-            "createManually": "Create Agent Manually",
+            "orDivider": "Lub",
+            "createManually": "Utwórz agenta ręcznie",
             "prompt": {
-                "label": "Describe the Agent you want",
-                "minLength": "Describe your Agent in a few more words.",
-                "submitTitle": "Build this Agent",
+                "label": "Opisz agenta, którego chcesz",
+                "minLength": "Opisz swojego agenta jeszcze kilkoma słowami.",
+                "submitTitle": "Zbuduj tego agenta",
                 "examples": {
                     "researchAssistant": "np. „Asystent badawczy, który zbiera artykuły o bezpieczeństwie AI i co tydzień je streszcza”",
                     "contentEditor": "np. „Redaktor treści, który przepisuje opisy w naszym katalogu w spójnym tonie”",
@@ -1596,77 +1693,83 @@
                 }
             },
             "chips": {
-                "viewAll": "View All",
-                "ariaLabel": "Pick an Agent template"
+                "viewAll": "Zobacz wszystkie",
+                "ariaLabel": "Wybierz szablon agenta"
             },
             "catalog": {
-                "allTemplates": "All templates",
-                "yourTemplates": "Your templates",
-                "yourTemplatesEmpty": "Agents you create will appear here as reusable templates.",
-                "openInWizard": "Open in wizard",
-                "browsePage": "Open the full template browser"
+                "allTemplates": "Wszystkie szablony",
+                "yourTemplates": "Twoje szablony",
+                "yourTemplatesEmpty": "Agenci, których utworzysz, pojawią się tutaj jako szablony wielokrotnego użytku.",
+                "openInWizard": "Otwórz w kreatorze",
+                "browsePage": "Otwórz pełną przeglądarkę szablonów"
             },
             "pageTabs": {
-                "agents": "Agents",
-                "sessions": "Sessions",
+                "agents": "Agenci",
+                "sessions": "Sesje",
                 "archived": "Zarchiwizowane",
-                "teams": "Teams"
+                "teams": "Zespoły"
             },
             "sessions": {
-                "title": "Sessions",
-                "subtitle": "Every agent run across your Agents and Works — live activity, tokens, cost and quality gates in one place.",
+                "title": "Sesje",
+                "subtitle": "Wszystkie uruchomienia Twoich agentów i Works: aktywność na żywo, tokeny, koszty i bramki jakości w jednym miejscu.",
+                "openInRuns": "Otwórz w Uruchomieniach",
                 "status": {
-                    "queued": "Queued",
-                    "running": "Running",
-                    "completed": "Completed",
-                    "failed": "Failed",
-                    "cancelled": "Cancelled"
+                    "queued": "W kolejce",
+                    "running": "W toku",
+                    "completed": "Ukończona",
+                    "failed": "Nieudana",
+                    "cancelled": "Anulowana"
                 },
-                "awaitingInput": "Awaiting input",
-                "queuedConcurrency": "Waiting for a concurrency slot",
-                "tokens": "{count} tokens",
-                "attach": "Attach",
-                "notStarted": "Not started",
-                "filterStatusAll": "All statuses",
-                "filterWorkAll": "All Works",
-                "groupByWork": "Group by Work",
-                "noWork": "No Work",
-                "emptyTitle": "No sessions yet",
-                "emptyBody": "Runs appear here as soon as an agent starts working. Queued sessions are waiting for a free concurrency slot, running sessions are actively working, and sessions awaiting input need a reply before they continue.",
+                "awaitingInput": "Czeka na odpowiedź",
+                "queuedConcurrency": "Czeka na wolne miejsce wśród równoczesnych uruchomień",
+                "tokens": "Tokeny: {count}",
+                "attach": "Dołącz do terminala",
+                "notStarted": "Nie rozpoczęto",
+                "filterStatusAll": "Wszystkie statusy",
+                "filterWorkAll": "Wszystkie Works",
+                "groupByWork": "Grupuj według Work",
+                "noWork": "Brak Work",
+                "emptyTitle": "Brak sesji",
+                "emptyBody": "Uruchomienia pojawiają się tutaj, gdy tylko agent zaczyna pracę. Sesje w kolejce czekają na wolne miejsce wśród równoczesnych uruchomień, sesje w toku aktywnie pracują, a sesje czekające na odpowiedź potrzebują jej, zanim będą kontynuowane.",
                 "detail": {
-                    "title": "Session detail",
-                    "backToSessions": "Back to sessions",
-                    "refresh": "Refresh",
-                    "openTerminal": "Open terminal",
-                    "viewTask": "View task",
-                    "viewTaskNamed": "Task: {title}",
-                    "messagesChip": "{count} messages",
-                    "toolCallsChip": "{count} tool calls",
-                    "filesChip": "{count} files",
-                    "filesTouched": "Files touched",
-                    "filesCountOnly": "{count} files changed (paths were not recorded for this run)",
-                    "timeline": "Timeline",
-                    "emptyTimeline": "No timeline entries were captured for this run yet.",
-                    "loadMore": "Load more entries",
-                    "captureTruncated": "Older entries were omitted — the capture cap for this run was reached.",
-                    "roleUser": "You",
+                    "title": "Szczegóły sesji",
+                    "backToSessions": "Wróć do sesji",
+                    "refresh": "Odśwież",
+                    "openTerminal": "Otwórz terminal",
+                    "viewTask": "Zobacz zadanie",
+                    "viewTaskNamed": "Zadanie: {title}",
+                    "messagesChip": "Wiadomości: {count}",
+                    "toolCallsChip": "Wywołania narzędzi: {count}",
+                    "filesChip": "Pliki: {count}",
+                    "filesTouched": "Zmienione pliki",
+                    "filesCountOnly": "Zmienione pliki: {count} (ścieżek nie zapisano dla tego uruchomienia)",
+                    "timeline": "Oś czasu",
+                    "emptyTimeline": "Na osi czasu tego uruchomienia nie zapisano jeszcze żadnych wpisów.",
+                    "loadMore": "Załaduj więcej wpisów",
+                    "captureTruncated": "Starsze wpisy pominięto: uruchomienie osiągnęło limit zapisu.",
+                    "roleUser": "Ty",
                     "roleAgent": "Agent",
-                    "unknownTool": "tool",
-                    "toolError": "error",
-                    "toolArgs": "Arguments",
-                    "toolResult": "Result",
-                    "noPreview": "No preview was captured for this call.",
-                    "previewTruncated": "Preview truncated",
-                    "callId": "Call ID",
-                    "chatMessage": "Chat message",
-                    "memorySession": "Memory session",
-                    "steerPlaceholder": "Send a message to this run…",
-                    "steerSend": "Send",
-                    "steerQueued": "Message queued — it will be injected into the live run.",
-                    "steerNewRun": "This run already finished — start a new run to continue.",
-                    "interrupt": "Interrupt",
-                    "cancel": "Cancel",
-                    "runBy": "Run by {agent}"
+                    "unknownTool": "narzędzie",
+                    "toolError": "błąd",
+                    "toolArgs": "Argumenty",
+                    "toolResult": "Wynik",
+                    "noPreview": "Dla tego wywołania nie zapisano podglądu.",
+                    "previewTruncated": "Podgląd skrócony",
+                    "callId": "ID wywołania",
+                    "chatMessage": "Wiadomość z czatu",
+                    "memorySession": "Sesja pamięci",
+                    "steerPlaceholder": "Wyślij wiadomość do tego uruchomienia…",
+                    "steerSend": "Wyślij",
+                    "steerQueued": "Wiadomość w kolejce: zostanie wstawiona do trwającego uruchomienia.",
+                    "steerNewRun": "To uruchomienie już się zakończyło: rozpocznij nowe, aby kontynuować.",
+                    "interrupt": "Przerwij",
+                    "cancel": "Anuluj",
+                    "runBy": "Uruchomienie agenta {agent}",
+                    "receiptHeading": "Potwierdzenie"
+                },
+                "viewToggle": {
+                    "sessions": "Sesje",
+                    "ledger": "Rejestr"
                 }
             },
             "archived": {
@@ -1702,24 +1805,24 @@
                 "error": "Nie udało się usunąć agenta"
             },
             "collaborators": {
-                "title": "Collaborator Agents",
-                "description": "Select which agents this agent can spawn as collaborators for subtasks. Delegations to agents that are not enabled here are refused.",
-                "empty": "No other agents yet. Create another agent to enable it as a collaborator.",
-                "enabledCount": "{count} enabled",
-                "noTitle": "No role set",
-                "toggleFailed": "Could not update collaborator",
-                "reset": "Clear rule",
-                "legacyNote": "With no collaborators enabled, this agent can only delegate subtasks to itself."
+                "title": "Agenci współpracownicy",
+                "description": "Wybierz, których agentów ten agent może uruchamiać jako współpracowników do podzadań. Delegowanie do agentów, którzy nie są tu włączeni, jest odrzucane.",
+                "empty": "Nie ma jeszcze innych agentów. Utwórz kolejnego agenta, aby włączyć go jako współpracownika.",
+                "enabledCount": "Włączeni: {count}",
+                "noTitle": "Nie określono roli",
+                "toggleFailed": "Nie udało się zaktualizować współpracownika",
+                "reset": "Usuń regułę",
+                "legacyNote": "Gdy żaden współpracownik nie jest włączony, ten agent może delegować podzadania tylko sobie."
             },
             "mcpServers": {
-                "title": "MCP Servers",
-                "subtitle": "Choose which MCP connections this agent can use. Tenant-wide connections are inherited unless overridden here.",
-                "activeCount": "{count} active",
-                "empty": "No MCP connections configured. Add one under Settings → Connections.",
-                "inherited": "Inherited",
-                "overridden": "Override",
-                "connectionDisabled": "Connection disabled",
-                "revert": "Revert"
+                "title": "Serwery MCP",
+                "subtitle": "Wybierz, z których połączeń MCP może korzystać ten agent. Połączenia całego konta są dziedziczone, chyba że zostaną tu nadpisane.",
+                "activeCount": "Aktywne: {count}",
+                "empty": "Nie skonfigurowano połączeń MCP. Dodaj połączenie w Ustawienia → Connections.",
+                "inherited": "Dziedziczone",
+                "overridden": "Nadpisane",
+                "connectionDisabled": "Połączenie wyłączone",
+                "revert": "Przywróć"
             },
             "capabilities": {
                 "title": "Możliwości",
@@ -1751,32 +1854,32 @@
                     "empty": "Brak przypisanych umiejętności."
                 },
                 "mcp": {
-                    "title": "MCP Connections",
-                    "description": "Which MCP connections this agent can use. Tenant-wide connections are inherited unless this agent overrides them.",
-                    "inherited": "Inherited from tenant",
-                    "overridden": "Override",
-                    "connectionDisabled": "Connection disabled",
-                    "revert": "Reset to inherited",
-                    "manage": "Manage MCP servers",
-                    "empty": "No MCP connections configured. Add one under Settings → Connections."
+                    "title": "Połączenia MCP",
+                    "description": "Z których połączeń MCP może korzystać ten agent. Połączenia całego konta są dziedziczone, chyba że ten agent je nadpisuje.",
+                    "inherited": "Dziedziczone z konta",
+                    "overridden": "Nadpisane",
+                    "connectionDisabled": "Połączenie wyłączone",
+                    "revert": "Przywróć wartość dziedziczoną",
+                    "manage": "Zarządzaj serwerami MCP",
+                    "empty": "Nie skonfigurowano połączeń MCP. Dodaj połączenie w Ustawienia → Connections."
                 },
                 "repositories": {
-                    "title": "Repositories",
-                    "description": "Repositories from your registry this agent can work in. Repositories derived from a Work are managed with that Work and shown read-only here.",
-                    "source": "From {source}",
-                    "attached": "Attached",
-                    "notAttached": "Not attached",
-                    "manage": "Manage repositories",
-                    "empty": "No repositories in your registry yet.",
-                    "toggleError": "Failed to update repository attachment"
+                    "title": "Repozytoria",
+                    "description": "Repozytoria z Twojego rejestru, w których może pracować ten agent. Repozytoriami pochodzącymi z Work zarządza się razem z tym Work, a tutaj są pokazane tylko do odczytu.",
+                    "source": "Źródło: {source}",
+                    "attached": "Dołączone",
+                    "notAttached": "Niedołączone",
+                    "manage": "Zarządzaj repozytoriami",
+                    "empty": "W Twoim rejestrze nie ma jeszcze repozytoriów.",
+                    "toggleError": "Nie udało się zaktualizować dołączenia repozytorium"
                 },
                 "environment": {
-                    "title": "Environment",
-                    "description": "The runtime recipe this agent runs in. Only published environments can be assigned.",
-                    "none": "None (default)",
-                    "manage": "Manage environments",
-                    "empty": "No published environments yet. Create one under Settings → Environments.",
-                    "saved": "Environment updated"
+                    "title": "Środowisko",
+                    "description": "Przepis na środowisko uruchomieniowe, w którym działa ten agent. Można przypisać tylko opublikowane środowiska.",
+                    "none": "Brak (domyślnie)",
+                    "manage": "Zarządzaj środowiskami",
+                    "empty": "Nie ma jeszcze opublikowanych środowisk. Utwórz środowisko w Ustawienia → Environments.",
+                    "saved": "Środowisko zaktualizowane"
                 },
                 "initScript": {
                     "title": "Skrypt inicjujący",
@@ -1788,34 +1891,64 @@
                     "tooLong": "Skrypt inicjujący przekracza 16 KB."
                 },
                 "fleet": {
-                    "title": "Execution",
-                    "description": "Where this agent's work runs when machines are enrolled in your Fleet: pin the agent to one of your nodes, and see the routing rule in force for your account.",
-                    "manage": "Manage fleet",
-                    "nodeLabel": "Preferred node",
-                    "nodeHelper": "With a node chosen, this agent's jobs are leased only by that machine — pick the one that holds the checkout, the credentials or the hardware the work needs. Any node lets whichever of your machines is free take them.",
-                    "anyNode": "Any node",
-                    "missingNode": "A node that is no longer enrolled",
-                    "hintOffline": "{name} is offline. Jobs for this agent will wait until it reports in again.",
-                    "hintDraining": "{name} is drained (paused or disabled). Jobs for this agent will wait until it returns to service.",
-                    "hintMissing": "The preferred node was removed from your fleet. Jobs for this agent would wait for a machine that no longer exists — pick another node, or Any node.",
-                    "noNodes": "No machines are enrolled in your Fleet yet, so there is nothing to pin this agent to.",
-                    "noNodesLink": "Enroll a machine in Settings → Fleet",
-                    "affinityPersonalScope": "A preferred node can be set for Organization agents only. Switch to an Organization workspace to pin this agent to a machine.",
-                    "affinityUnavailable": "The preferred node could not be loaded right now. Reload the page to try again.",
-                    "saved": "Preferred node saved",
-                    "cleared": "Preferred node cleared — any of your nodes can take this agent's work",
-                    "routingLabel": "Execution routing",
-                    "routingAccountDefault": "Your account default.",
-                    "routingPlatformDefault": "Platform default — nothing is configured for your account yet.",
-                    "routingOverrides": "{count, plural, one {# Work or Goal override takes} other {# Work or Goal overrides take}} precedence for runs in their own scope.",
-                    "routingUnavailable": "Execution routing could not be loaded right now.",
-                    "routingChange": "Change in Settings → Fleet"
+                    "title": "Wykonanie",
+                    "description": "Gdzie wykonywana jest praca tego agenta, gdy w Twoim Fleet są zarejestrowane maszyny: przypnij agenta do jednego ze swoich węzłów i sprawdź regułę kierowania obowiązującą na Twoim koncie.",
+                    "manage": "Zarządzaj Fleet",
+                    "nodeLabel": "Preferowany węzeł",
+                    "nodeHelper": "Gdy wybierzesz węzeł, zlecenia tego agenta są przydzielane tylko tej maszynie: wybierz tę, na której jest checkout, poświadczenia lub sprzęt potrzebny do pracy. Przy opcji „Dowolny węzeł” przejmuje je ta z Twoich maszyn, która jest wolna.",
+                    "anyNode": "Dowolny węzeł",
+                    "missingNode": "Węzeł, który nie jest już zarejestrowany",
+                    "hintOffline": "{name} jest rozłączony. Zlecenia tego agenta będą czekać, aż znów się zgłosi.",
+                    "hintDraining": "{name} jest opróżniony (wstrzymany lub wyłączony). Zlecenia tego agenta będą czekać, aż wróci do pracy.",
+                    "hintMissing": "Preferowany węzeł usunięto z Twojego Fleet. Zlecenia tego agenta czekałyby na maszynę, która już nie istnieje: wybierz inny węzeł lub „Dowolny węzeł”.",
+                    "noNodes": "W Twoim Fleet nie ma jeszcze zarejestrowanych maszyn, więc nie ma do czego przypiąć tego agenta.",
+                    "noNodesLink": "Zarejestruj maszynę w Ustawienia → Fleet",
+                    "affinityPersonalScope": "Preferowany węzeł można ustawić tylko dla agentów organizacji. Przełącz się na obszar roboczy organizacji, aby przypiąć tego agenta do maszyny.",
+                    "affinityUnavailable": "Nie udało się teraz wczytać preferowanego węzła. Odśwież stronę, aby spróbować ponownie.",
+                    "saved": "Preferowany węzeł zapisany",
+                    "cleared": "Usunięto preferowany węzeł: pracę tego agenta może przejąć dowolny z Twoich węzłów",
+                    "routingLabel": "Kierowanie wykonania",
+                    "routingAccountDefault": "Ustawienie domyślne Twojego konta.",
+                    "routingPlatformDefault": "Ustawienie domyślne platformy: dla Twojego konta nic jeszcze nie skonfigurowano.",
+                    "routingOverrides": "{count, plural, one {# nadpisanie dla Work lub Celu ma} few {# nadpisania dla Work lub Celu mają} many {# nadpisań dla Work lub Celu ma} other {# nadpisania dla Work lub Celu ma}} pierwszeństwo dla uruchomień we własnym zasięgu.",
+                    "routingUnavailable": "Nie udało się teraz wczytać kierowania wykonania.",
+                    "routingChange": "Zmień w Ustawienia → Fleet"
+                },
+                "accessLevels": {
+                    "title": "Poziomy dostępu",
+                    "description": "Wybierz, co ten agent może robić za pośrednictwem każdego dostawcy, który oferuje poziomy dostępu. Zacznij od wąskiego dostępu: później możesz go rozszerzyć bez ponownego łączenia.",
+                    "pickerLabel": "Poziom dostępu dla {provider}",
+                    "levels": {
+                        "read": "Tylko odczyt",
+                        "write": "Odczyt i zapis"
+                    },
+                    "levelHints": {
+                        "read": "Wyszukuje informacje. Nigdy niczego nie zmienia.",
+                        "write": "Wyszukuje informacje i wprowadza zmiany."
+                    },
+                    "narrowed": "Obowiązuje: {level} (zawężone przez ustawienie na tym poziomie: {scope}).",
+                    "none": "Brak dostępu",
+                    "scopes": {
+                        "default": "platforma",
+                        "tenant": "konto",
+                        "organization": "organizacja",
+                        "work": "Work",
+                        "agent": "agent"
+                    },
+                    "unavailable": "Nie udało się wczytać bieżącego poziomu dostępu.",
+                    "reapproval": "{provider} wymaga jeszcze jednej zgody, zanim agenci będą mogli wprowadzać za jego pomocą zmiany.",
+                    "reapprovalLink": "Połącz go ponownie w sekcji Wtyczki",
+                    "saved": "Zapisano poziom dostępu dla {provider}",
+                    "appliesNext": "Zmiany obowiązują od następnego wywołania narzędzia przez tego agenta. Nic nie jest uruchamiane ponownie.",
+                    "blockedByExistingRule": "Zablokowane przez istniejącą regułę: {rules}. Poziomy dostępu nigdy nie usuwają reguły dodanej dla tego agenta. Włącz narzędzie ponownie, aby używać tego poziomu."
                 }
             },
-            "agentsChartCta": "Agents Chart",
+            "messageAgent": "Napisz do {agent}",
+            "subTabsLabel": "Sekcje agentów",
+            "agentsChartCta": "Schemat organizacyjny agentów",
             "skillsBlock": {
-                "title": "Skills",
-                "subtitle": "Skills your Agents can use — installed, available in the catalog, and custom ones you wrote."
+                "title": "Umiejętności",
+                "subtitle": "Umiejętności, z których mogą korzystać Twoi agenci: zainstalowane, dostępne w katalogu i własne, napisane przez Ciebie."
             }
         },
         "runsPage": {
@@ -12574,10 +12707,10 @@
             "startFailed": "Could not start a terminal session for this run."
         },
         "jobRuntimeBanner": {
-            "title": "Background job runtime is not configured.",
-            "message": "Agent runs cannot execute on this install until a job runtime (e.g. Trigger.dev credentials) is set up.",
-            "docsLink": "Setup guide",
-            "dismiss": "Dismiss"
+            "title": "Środowisko wykonawcze zadań w tle nie jest skonfigurowane.",
+            "message": "Agenci nie mogą być uruchamiani w tej instalacji, dopóki nie zostanie skonfigurowane środowisko wykonawcze zadań (np. poświadczenia Trigger.dev).",
+            "docsLink": "Instrukcja konfiguracji",
+            "dismiss": "Zamknij"
         },
         "runner": {
             "label": "Runner",
@@ -12851,11 +12984,11 @@
             }
         },
         "agentsChartPage": {
-            "title": "Agents Chart",
-            "subtitle": "How your Agents are organized — teams and reporting lines, without human members.",
-            "backToAgents": "Back to Agents",
-            "empty": "No Agents yet. Create an Agent and it will appear here.",
-            "noOrg": "Create an Organization first — the Agents Chart is drawn per Organization."
+            "title": "Schemat organizacyjny agentów",
+            "subtitle": "Jak są zorganizowani Twoi agenci: zespoły i to, kto komu podlega, bez ludzi.",
+            "backToAgents": "Wróć do agentów",
+            "empty": "Brak agentów. Utwórz agenta, a pojawi się tutaj.",
+            "noOrg": "Najpierw utwórz organizację: schemat organizacyjny agentów powstaje osobno dla każdej organizacji."
         },
         "appLauncher": {
             "controlLabel": "Program uruchamiający aplikacje",
