@@ -1,4 +1,6 @@
+import { expect, it } from 'vitest';
 import { describeAreaStrings } from './area-strings';
+import { readLocaleBundle } from './locale-messages';
 
 /** The pages where a person signs in, signs up, resets a password or confirms an address. */
 describeAreaStrings({
@@ -39,4 +41,8 @@ describeAreaStrings({
     name: 'Sign-in form errors',
     root: 'validation.auth',
     leafCount: 15,
+});
+
+it('has no Chinese characters in the Hindi sign-in pages', () => {
+    expect(JSON.stringify(readLocaleBundle('hi').auth)).not.toMatch(/\p{Script=Han}/u);
 });
