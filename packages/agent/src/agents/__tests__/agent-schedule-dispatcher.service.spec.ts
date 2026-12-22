@@ -86,6 +86,7 @@ describe('AgentScheduleDispatcherService', () => {
             findDueForHeartbeat: jest.fn().mockResolvedValue([]),
             tryClaimForRun: jest.fn(),
             findStuckRunning: jest.fn().mockResolvedValue([]),
+            recoverStuckRun: jest.fn().mockResolvedValue(true),
             updateById: jest.fn().mockResolvedValue(undefined),
             // Review-fix C11: dispatcher releases the CAS claim on
             // enqueue failure so the Agent doesn't stay stuck in RUNNING
@@ -273,12 +274,10 @@ describe('AgentScheduleDispatcherService', () => {
         const summary = await svc.dispatchDue(trigger);
 
         expect(summary.recoveredStuck).toBe(1);
-        expect(agentRepo.updateById).toHaveBeenCalledWith(
+        expect(agentRepo.recoverStuckRun).toHaveBeenCalledWith(
             'a2',
-            expect.objectContaining({
-                status: AgentStatus.ACTIVE,
-                lastRunStatus: 'recovered-stuck',
-            }),
+            expect.any(Date),
+            expect.any(Date),
         );
     });
 
@@ -492,7 +491,7 @@ describe('AgentScheduleDispatcherService.pauseForUnschedulableCadence', () => {
             heartbeatCadence: 'not a cron',
         });
         agentRepo.findStuckRunning = jest.fn().mockResolvedValue([stuck]);
-        agentRepo.updateById = jest.fn().mockResolvedValue(undefined);
+        agentRepo.recoverStuckRun = jest.fn().mockResolvedValue(true);
         agentRepo.findDueForHeartbeat = jest.fn().mockResolvedValue([]);
 
         const summary = await svc.dispatchDue({ enqueue: jest.fn() });
@@ -509,18 +508,32 @@ describe('AgentScheduleDispatcherService.pauseForUnschedulableCadence', () => {
         );
     });
 
+    it('neither counts nor pauses a stuck Agent that left running before its recovery', async () => {
+        const stuck = makeAgent({
+            id: 'a1',
+            status: AgentStatus.RUNNING,
+            heartbeatCadence: 'not a cron',
+        });
+        agentRepo.findStuckRunning = jest.fn().mockResolvedValue([stuck]);
+        agentRepo.recoverStuckRun = jest.fn().mockResolvedValue(false);
+        agentRepo.findDueForHeartbeat = jest.fn().mockResolvedValue([]);
+
+        const summary = await svc.dispatchDue({ enqueue: jest.fn() });
+
+        expect(summary.recoveredStuck).toBe(0);
+        expect(agentRepo.writeHalt).not.toHaveBeenCalled();
+        expect(agentRepo.transitionStatus).not.toHaveBeenCalled();
+    });
+
     it('leaves a recovered stuck manual Agent active', async () => {
         const stuck = makeAgent({ status: AgentStatus.RUNNING, heartbeatCadence: 'manual' });
         agentRepo.findStuckRunning = jest.fn().mockResolvedValue([stuck]);
-        agentRepo.updateById = jest.fn().mockResolvedValue(undefined);
+        agentRepo.recoverStuckRun = jest.fn().mockResolvedValue(true);
         agentRepo.findDueForHeartbeat = jest.fn().mockResolvedValue([]);
 
         await svc.dispatchDue({ enqueue: jest.fn() });
 
-        expect(agentRepo.updateById).toHaveBeenCalledWith(
-            stuck.id,
-            expect.objectContaining({ status: AgentStatus.ACTIVE, nextHeartbeatAt: null }),
-        );
+        expect(agentRepo.recoverStuckRun).toHaveBeenCalledWith(stuck.id, expect.any(Date), null);
         expect(agentRepo.writeHalt).not.toHaveBeenCalled();
         expect(agentRepo.transitionStatus).not.toHaveBeenCalled();
     });
@@ -592,6 +605,7 @@ describe('AgentScheduleDispatcherService.dispatchDue: which trigger enqueues', (
             findDueForHeartbeat: jest.fn().mockResolvedValue([agent]),
             tryClaimForRun: jest.fn().mockResolvedValue(agent.nextHeartbeatAt),
             findStuckRunning: jest.fn().mockResolvedValue([]),
+            recoverStuckRun: jest.fn().mockResolvedValue(true),
             updateById: jest.fn().mockResolvedValue(undefined),
             releaseAfterUncountedRun: jest.fn().mockResolvedValue(undefined),
         };
@@ -657,12 +671,10 @@ describe('AgentScheduleDispatcherService.dispatchDue: which trigger enqueues', (
         const summary = await dispatcherWith(undefined).dispatchDue();
 
         expect(summary.recoveredStuck).toBe(1);
-        expect(agentRepo.updateById).toHaveBeenCalledWith(
+        expect(agentRepo.recoverStuckRun).toHaveBeenCalledWith(
             'a2',
-            expect.objectContaining({
-                status: AgentStatus.ACTIVE,
-                lastRunStatus: 'recovered-stuck',
-            }),
+            expect.any(Date),
+            expect.any(Date),
         );
         expect(agentRepo.tryClaimForRun).not.toHaveBeenCalled();
     });

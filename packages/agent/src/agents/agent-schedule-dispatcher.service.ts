@@ -590,11 +590,10 @@ export class AgentScheduleDispatcherService {
         for (const agent of stuck) {
             const cadence = agent.heartbeatCadence;
             const next = computeNextHeartbeat(cadence);
-            await this.agentRepository.updateById(agent.id, {
-                status: AgentStatus.ACTIVE,
-                nextHeartbeatAt: next,
-                lastRunStatus: 'recovered-stuck',
-            });
+            const recovered = await this.agentRepository.recoverStuckRun(agent.id, cutoff, next);
+            if (!recovered) {
+                continue;
+            }
             count += 1;
             const scheduleLost = next === null && isScheduledCadence(cadence);
             if (scheduleLost) {
