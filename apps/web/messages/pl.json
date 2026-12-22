@@ -5236,77 +5236,77 @@
                 }
             },
             "repositories": {
-                "title": "Repositories",
-                "subtitle": "A global registry of repositories your agents can be granted access to, independent of Works.",
-                "addRepo": "Add Repo",
-                "editRepo": "Edit {name}",
-                "emptyTitle": "No repositories yet",
-                "emptyDescription": "Add a repository manually or import one from a GitHub App installation to make it attachable to your agents.",
+                "title": "Repozytoria",
+                "subtitle": "Globalny rejestr repozytoriów, do których Twoi agenci mogą otrzymać dostęp, niezależnie od Works.",
+                "addRepo": "Dodaj repozytorium",
+                "editRepo": "Edytuj {name}",
+                "emptyTitle": "Brak jeszcze repozytoriów",
+                "emptyDescription": "Dodaj repozytorium ręcznie lub zaimportuj je z instalacji aplikacji GitHub, aby można je było dołączać do Twoich agentów.",
                 "columns": {
-                    "name": "Name",
+                    "name": "Nazwa",
                     "url": "URL",
-                    "credential": "Credential",
-                    "source": "Source",
-                    "updated": "Updated"
+                    "credential": "Poświadczenie",
+                    "source": "Źródło",
+                    "updated": "Zaktualizowano"
                 },
                 "source": {
-                    "manual": "Manual",
+                    "manual": "Ręcznie",
                     "work": "Work",
-                    "github-app": "GitHub App"
+                    "github-app": "Aplikacja GitHub"
                 },
                 "credential": {
-                    "inherit": "Inherited",
-                    "github-app": "GitHub App",
-                    "secret-ref": "Secret reference"
+                    "inherit": "Dziedziczone",
+                    "github-app": "Aplikacja GitHub",
+                    "secret-ref": "Odwołanie do sekretu"
                 },
                 "tabs": {
-                    "general": "General",
-                    "environment": "Environment"
+                    "general": "Ogólne",
+                    "environment": "Środowisko"
                 },
                 "fields": {
-                    "url": "Repository URL",
-                    "name": "Name",
-                    "mountPath": "Mount Path",
-                    "mountPathHint": "Mounted at /workspace/{path}",
-                    "defaultBranch": "Default Branch",
-                    "credentialKey": "Credential Key",
-                    "credentialInstallation": "Select installation",
-                    "description": "Description",
-                    "availableInAllProjects": "Available in all projects",
-                    "availableInAllProjectsHint": "Offer this repository everywhere without an explicit attachment."
+                    "url": "URL repozytorium",
+                    "name": "Nazwa",
+                    "mountPath": "Ścieżka montowania",
+                    "mountPathHint": "Montowane w /workspace/{path}",
+                    "defaultBranch": "Gałąź domyślna",
+                    "credentialKey": "Klucz poświadczenia",
+                    "credentialInstallation": "Wybierz instalację",
+                    "description": "Opis",
+                    "availableInAllProjects": "Dostępne we wszystkich projektach",
+                    "availableInAllProjectsHint": "Oferuj to repozytorium wszędzie bez jawnego dołączania."
                 },
-                "save": "Save",
-                "cancel": "Cancel",
-                "edit": "Edit",
-                "delete": "Delete",
-                "created": "Repository added",
-                "updated": "Repository updated",
-                "deleted": "Repository deleted",
-                "saveError": "Failed to save repository",
-                "deleteError": "Failed to delete repository",
-                "importTitle": "Import from GitHub App",
-                "importSubtitle": "Repositories available through your GitHub App installations can be imported with one click.",
-                "import": "Import",
-                "imported": "Repository imported",
-                "importError": "Failed to import repository",
+                "save": "Zapisz",
+                "cancel": "Anuluj",
+                "edit": "Edytuj",
+                "delete": "Usuń",
+                "created": "Dodano repozytorium",
+                "updated": "Zaktualizowano repozytorium",
+                "deleted": "Usunięto repozytorium",
+                "saveError": "Nie udało się zapisać repozytorium",
+                "deleteError": "Nie udało się usunąć repozytorium",
+                "importTitle": "Importuj z aplikacji GitHub",
+                "importSubtitle": "Repozytoria dostępne przez Twoje instalacje aplikacji GitHub możesz zaimportować jednym kliknięciem.",
+                "import": "Importuj",
+                "imported": "Zaimportowano repozytorium",
+                "importError": "Nie udało się zaimportować repozytorium",
                 "envFiles": {
-                    "masked": "{count} env file(s) stored. Contents are hidden until revealed.",
-                    "reveal": "Reveal",
-                    "revealError": "Failed to load env files",
-                    "add": "Add .env file",
-                    "remove": "Remove file",
-                    "saveAll": "Save All",
-                    "saved": "Env files saved",
-                    "saveError": "Failed to save env files",
-                    "savedWithRepo": "Env files are saved together with the repository."
+                    "masked": "Zapisane pliki env: {count}. Zawartość pozostaje ukryta, dopóki jej nie odsłonisz.",
+                    "reveal": "Pokaż",
+                    "revealError": "Nie udało się wczytać plików env",
+                    "add": "Dodaj plik .env",
+                    "remove": "Usuń plik",
+                    "saveAll": "Zapisz wszystko",
+                    "saved": "Zapisano pliki env",
+                    "saveError": "Nie udało się zapisać plików env",
+                    "savedWithRepo": "Pliki env są zapisywane razem z repozytorium."
                 },
                 "agentCard": {
-                    "title": "Repositories",
-                    "subtitle": "Grant this agent access to repositories from your registry.",
-                    "fleetHint": "Attached repositories are mounted next to the Task's repository on fleet runs and get their own pull request when they change.",
-                    "empty": "No repositories in your registry yet.",
-                    "manageLink": "Manage repositories",
-                    "toggleError": "Failed to update repository attachment"
+                    "title": "Repozytoria",
+                    "subtitle": "Przyznaj temu agentowi dostęp do repozytoriów z Twojego rejestru.",
+                    "fleetHint": "Dołączone repozytoria są montowane obok repozytorium Zadania podczas uruchomień Fleet i dostają własny pull request, gdy się zmienią.",
+                    "empty": "W Twoim rejestrze nie ma jeszcze repozytoriów.",
+                    "manageLink": "Zarządzaj repozytoriami",
+                    "toggleError": "Nie udało się zaktualizować dołączenia repozytorium"
                 }
             },
             "costs": {

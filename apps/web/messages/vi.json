@@ -5236,77 +5236,77 @@
                 }
             },
             "repositories": {
-                "title": "Repositories",
-                "subtitle": "A global registry of repositories your agents can be granted access to, independent of Works.",
-                "addRepo": "Add Repo",
-                "editRepo": "Edit {name}",
-                "emptyTitle": "No repositories yet",
-                "emptyDescription": "Add a repository manually or import one from a GitHub App installation to make it attachable to your agents.",
+                "title": "Kho lưu trữ",
+                "subtitle": "Danh mục chung gồm các kho lưu trữ mà agent của bạn có thể được cấp quyền truy cập, độc lập với Works.",
+                "addRepo": "Thêm kho lưu trữ",
+                "editRepo": "Sửa {name}",
+                "emptyTitle": "Chưa có kho lưu trữ nào",
+                "emptyDescription": "Thêm kho lưu trữ thủ công hoặc nhập từ một bản cài đặt Ứng dụng GitHub để có thể gắn nó cho agent của bạn.",
                 "columns": {
-                    "name": "Name",
+                    "name": "Tên",
                     "url": "URL",
-                    "credential": "Credential",
-                    "source": "Source",
-                    "updated": "Updated"
+                    "credential": "Thông tin xác thực",
+                    "source": "Nguồn",
+                    "updated": "Đã cập nhật"
                 },
                 "source": {
-                    "manual": "Manual",
+                    "manual": "Thủ công",
                     "work": "Work",
-                    "github-app": "GitHub App"
+                    "github-app": "Ứng dụng GitHub"
                 },
                 "credential": {
-                    "inherit": "Inherited",
-                    "github-app": "GitHub App",
-                    "secret-ref": "Secret reference"
+                    "inherit": "Kế thừa",
+                    "github-app": "Ứng dụng GitHub",
+                    "secret-ref": "Tham chiếu khóa bí mật"
                 },
                 "tabs": {
-                    "general": "General",
-                    "environment": "Environment"
+                    "general": "Chung",
+                    "environment": "Môi trường"
                 },
                 "fields": {
-                    "url": "Repository URL",
-                    "name": "Name",
-                    "mountPath": "Mount Path",
-                    "mountPathHint": "Mounted at /workspace/{path}",
-                    "defaultBranch": "Default Branch",
-                    "credentialKey": "Credential Key",
-                    "credentialInstallation": "Select installation",
-                    "description": "Description",
-                    "availableInAllProjects": "Available in all projects",
-                    "availableInAllProjectsHint": "Offer this repository everywhere without an explicit attachment."
+                    "url": "URL kho lưu trữ",
+                    "name": "Tên",
+                    "mountPath": "Đường dẫn mount",
+                    "mountPathHint": "Được mount tại /workspace/{path}",
+                    "defaultBranch": "Nhánh mặc định",
+                    "credentialKey": "Khóa thông tin xác thực",
+                    "credentialInstallation": "Chọn bản cài đặt",
+                    "description": "Mô tả",
+                    "availableInAllProjects": "Dùng được trong mọi dự án",
+                    "availableInAllProjectsHint": "Cung cấp kho lưu trữ này ở mọi nơi mà không cần gắn riêng."
                 },
-                "save": "Save",
-                "cancel": "Cancel",
-                "edit": "Edit",
-                "delete": "Delete",
-                "created": "Repository added",
-                "updated": "Repository updated",
-                "deleted": "Repository deleted",
-                "saveError": "Failed to save repository",
-                "deleteError": "Failed to delete repository",
-                "importTitle": "Import from GitHub App",
-                "importSubtitle": "Repositories available through your GitHub App installations can be imported with one click.",
-                "import": "Import",
-                "imported": "Repository imported",
-                "importError": "Failed to import repository",
+                "save": "Lưu",
+                "cancel": "Hủy",
+                "edit": "Chỉnh sửa",
+                "delete": "Xóa",
+                "created": "Đã thêm kho lưu trữ",
+                "updated": "Đã cập nhật kho lưu trữ",
+                "deleted": "Đã xóa kho lưu trữ",
+                "saveError": "Không thể lưu kho lưu trữ",
+                "deleteError": "Không thể xóa kho lưu trữ",
+                "importTitle": "Nhập từ Ứng dụng GitHub",
+                "importSubtitle": "Có thể nhập các kho lưu trữ khả dụng qua các bản cài đặt Ứng dụng GitHub của bạn chỉ với một cú nhấp.",
+                "import": "Nhập",
+                "imported": "Đã nhập kho lưu trữ",
+                "importError": "Không thể nhập kho lưu trữ",
                 "envFiles": {
-                    "masked": "{count} env file(s) stored. Contents are hidden until revealed.",
-                    "reveal": "Reveal",
-                    "revealError": "Failed to load env files",
-                    "add": "Add .env file",
-                    "remove": "Remove file",
-                    "saveAll": "Save All",
-                    "saved": "Env files saved",
-                    "saveError": "Failed to save env files",
-                    "savedWithRepo": "Env files are saved together with the repository."
+                    "masked": "Đã lưu {count} tệp env. Nội dung được ẩn cho đến khi bạn hiển thị.",
+                    "reveal": "Hiển thị",
+                    "revealError": "Không thể tải tệp env",
+                    "add": "Thêm tệp .env",
+                    "remove": "Xóa tệp",
+                    "saveAll": "Lưu tất cả",
+                    "saved": "Đã lưu tệp env",
+                    "saveError": "Không thể lưu tệp env",
+                    "savedWithRepo": "Tệp env được lưu cùng với kho lưu trữ."
                 },
                 "agentCard": {
-                    "title": "Repositories",
-                    "subtitle": "Grant this agent access to repositories from your registry.",
-                    "fleetHint": "Attached repositories are mounted next to the Task's repository on fleet runs and get their own pull request when they change.",
-                    "empty": "No repositories in your registry yet.",
-                    "manageLink": "Manage repositories",
-                    "toggleError": "Failed to update repository attachment"
+                    "title": "Kho lưu trữ",
+                    "subtitle": "Cấp cho agent này quyền truy cập các kho lưu trữ trong danh mục của bạn.",
+                    "fleetHint": "Các kho lưu trữ đã gắn được mount bên cạnh kho lưu trữ của Task trong các lượt chạy trên Fleet và có pull request riêng khi chúng thay đổi.",
+                    "empty": "Chưa có kho lưu trữ nào trong danh mục của bạn.",
+                    "manageLink": "Quản lý kho lưu trữ",
+                    "toggleError": "Không thể cập nhật việc gắn kho lưu trữ"
                 }
             },
             "costs": {

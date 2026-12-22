@@ -5236,77 +5236,77 @@
                 }
             },
             "repositories": {
-                "title": "Repositories",
-                "subtitle": "A global registry of repositories your agents can be granted access to, independent of Works.",
-                "addRepo": "Add Repo",
-                "editRepo": "Edit {name}",
-                "emptyTitle": "No repositories yet",
-                "emptyDescription": "Add a repository manually or import one from a GitHub App installation to make it attachable to your agents.",
+                "title": "Depolar",
+                "subtitle": "Work’lerden bağımsız olarak, ajanlarınıza erişim verilebilecek depoların genel kayıt defteri.",
+                "addRepo": "Depo ekle",
+                "editRepo": "{name} düzenle",
+                "emptyTitle": "Henüz depo yok",
+                "emptyDescription": "Ajanlarınıza eklenebilmesi için bir depoyu manuel olarak ekleyin veya bir GitHub Uygulaması kurulumundan içe aktarın.",
                 "columns": {
-                    "name": "Name",
+                    "name": "Ad",
                     "url": "URL",
-                    "credential": "Credential",
-                    "source": "Source",
-                    "updated": "Updated"
+                    "credential": "Kimlik bilgisi",
+                    "source": "Kaynak",
+                    "updated": "Güncellenme"
                 },
                 "source": {
-                    "manual": "Manual",
+                    "manual": "Manuel",
                     "work": "Work",
-                    "github-app": "GitHub App"
+                    "github-app": "GitHub Uygulaması"
                 },
                 "credential": {
-                    "inherit": "Inherited",
-                    "github-app": "GitHub App",
-                    "secret-ref": "Secret reference"
+                    "inherit": "Devralınan",
+                    "github-app": "GitHub Uygulaması",
+                    "secret-ref": "Gizli anahtar referansı"
                 },
                 "tabs": {
-                    "general": "General",
-                    "environment": "Environment"
+                    "general": "Genel",
+                    "environment": "Ortam"
                 },
                 "fields": {
-                    "url": "Repository URL",
-                    "name": "Name",
-                    "mountPath": "Mount Path",
-                    "mountPathHint": "Mounted at /workspace/{path}",
-                    "defaultBranch": "Default Branch",
-                    "credentialKey": "Credential Key",
-                    "credentialInstallation": "Select installation",
-                    "description": "Description",
-                    "availableInAllProjects": "Available in all projects",
-                    "availableInAllProjectsHint": "Offer this repository everywhere without an explicit attachment."
+                    "url": "Depo URL’si",
+                    "name": "Ad",
+                    "mountPath": "Bağlama yolu",
+                    "mountPathHint": "/workspace/{path} konumuna bağlanır",
+                    "defaultBranch": "Varsayılan dal",
+                    "credentialKey": "Kimlik bilgisi anahtarı",
+                    "credentialInstallation": "Kurulum seçin",
+                    "description": "Açıklama",
+                    "availableInAllProjects": "Tüm projelerde kullanılabilir",
+                    "availableInAllProjectsHint": "Bu depoyu açıkça eklemeye gerek kalmadan her yerde sunun."
                 },
-                "save": "Save",
-                "cancel": "Cancel",
-                "edit": "Edit",
-                "delete": "Delete",
-                "created": "Repository added",
-                "updated": "Repository updated",
-                "deleted": "Repository deleted",
-                "saveError": "Failed to save repository",
-                "deleteError": "Failed to delete repository",
-                "importTitle": "Import from GitHub App",
-                "importSubtitle": "Repositories available through your GitHub App installations can be imported with one click.",
-                "import": "Import",
-                "imported": "Repository imported",
-                "importError": "Failed to import repository",
+                "save": "Kaydet",
+                "cancel": "İptal",
+                "edit": "Düzenle",
+                "delete": "Sil",
+                "created": "Depo eklendi",
+                "updated": "Depo güncellendi",
+                "deleted": "Depo silindi",
+                "saveError": "Depo kaydedilemedi",
+                "deleteError": "Depo silinemedi",
+                "importTitle": "GitHub Uygulamasından içe aktar",
+                "importSubtitle": "GitHub Uygulaması kurulumlarınız üzerinden erişilebilen depolar tek tıklamayla içe aktarılabilir.",
+                "import": "İçe aktar",
+                "imported": "Depo içe aktarıldı",
+                "importError": "Depo içe aktarılamadı",
                 "envFiles": {
-                    "masked": "{count} env file(s) stored. Contents are hidden until revealed.",
-                    "reveal": "Reveal",
-                    "revealError": "Failed to load env files",
-                    "add": "Add .env file",
-                    "remove": "Remove file",
-                    "saveAll": "Save All",
-                    "saved": "Env files saved",
-                    "saveError": "Failed to save env files",
-                    "savedWithRepo": "Env files are saved together with the repository."
+                    "masked": "{count} env dosyası kayıtlı. İçerikler gösterilene kadar gizlidir.",
+                    "reveal": "Göster",
+                    "revealError": "Env dosyaları yüklenemedi",
+                    "add": ".env dosyası ekle",
+                    "remove": "Dosyayı kaldır",
+                    "saveAll": "Tümünü kaydet",
+                    "saved": "Env dosyaları kaydedildi",
+                    "saveError": "Env dosyaları kaydedilemedi",
+                    "savedWithRepo": "Env dosyaları depoyla birlikte kaydedilir."
                 },
                 "agentCard": {
-                    "title": "Repositories",
-                    "subtitle": "Grant this agent access to repositories from your registry.",
-                    "fleetHint": "Attached repositories are mounted next to the Task's repository on fleet runs and get their own pull request when they change.",
-                    "empty": "No repositories in your registry yet.",
-                    "manageLink": "Manage repositories",
-                    "toggleError": "Failed to update repository attachment"
+                    "title": "Depolar",
+                    "subtitle": "Bu ajana kayıt defterinizdeki depolara erişim verin.",
+                    "fleetHint": "Eklenen depolar, Fleet çalıştırmalarında Görevin deposunun yanına bağlanır ve değiştiklerinde her biri kendi pull request’ini alır.",
+                    "empty": "Kayıt defterinizde henüz depo yok.",
+                    "manageLink": "Depoları yönet",
+                    "toggleError": "Depo ekleme durumu güncellenemedi"
                 }
             },
             "costs": {
