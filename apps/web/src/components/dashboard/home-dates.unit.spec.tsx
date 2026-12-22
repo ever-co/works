@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { NextIntlClientProvider } from 'next-intl';
 import type { ReactElement, ReactNode } from 'react';
@@ -38,8 +38,8 @@ const NOON = '2026-08-01T12:00:00.000Z';
 const BUDGET: OwnerBudgetSummary = {
     ownerType: 'mission',
     ownerId: 'mission-1',
-    periodStart: '2026-10-01T12:00:00.000Z',
-    periodEnd: '2026-11-01T12:00:00.000Z',
+    periodStart: '2026-10-01T00:00:00.000Z',
+    periodEnd: '2026-11-01T00:00:00.000Z',
     currentSpendCents: 1500,
     capCents: 5000,
     currency: 'usd',
@@ -76,7 +76,12 @@ function renderInGerman(node: ReactElement) {
 }
 
 describe('the dates on a German page', () => {
-    it('names the month of a budget', () => {
+    afterEach(() => {
+        vi.unstubAllEnvs();
+    });
+
+    it('names the month of a budget, also west of UTC', () => {
+        vi.stubEnv('TZ', 'America/New_York');
         const { container } = renderInGerman(<BudgetSummaryCard summary={BUDGET} />);
         expect(container).toHaveTextContent('Oktober 2026');
     });

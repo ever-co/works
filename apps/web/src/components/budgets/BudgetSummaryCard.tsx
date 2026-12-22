@@ -22,7 +22,12 @@ function formatMoney(cents: number, currency: string): string {
     }
 }
 
-const MONTH_AND_YEAR: Intl.DateTimeFormatOptions = { month: 'long', year: 'numeric' };
+/** A budget month starts at 00:00 UTC, which is still the month before in America. */
+const MONTH_AND_YEAR: Intl.DateTimeFormatOptions = {
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC',
+};
 
 export function BudgetSummaryCard({ summary }: BudgetSummaryCardProps) {
     const t = useTranslations('dashboard.budgetSummary');
