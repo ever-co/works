@@ -12,7 +12,9 @@ export async function generateMetadata(): Promise<Metadata> {
     return { title: t('metaTitle') };
 }
 
-type Params = { params: Promise<{ token: string; locale?: string }> };
+interface Params {
+    params: Promise<{ token: string; locale?: string }>;
+}
 
 type PreviewErrorKey =
     'notFound' | 'revoked' | 'alreadyAccepted' | 'expired' | 'invalidToken' | 'loadFailed';
