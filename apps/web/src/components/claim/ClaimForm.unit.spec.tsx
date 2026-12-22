@@ -283,4 +283,13 @@ describe('ClaimForm', () => {
             expect(screen.queryByText('Invitation accepted')).toBeNull();
         });
     });
+
+    describe('dark mode', () => {
+        it('gives the transfer note under the button the dark-mode grey, which reads on the dark card', () => {
+            renderForm();
+
+            const note = screen.getByText(/^Accepting will initiate the repository transfer\./);
+            expect(note).toHaveClass('text-text-secondary', 'dark:text-text-secondary-dark');
+        });
+    });
 });

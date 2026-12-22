@@ -39,7 +39,7 @@ export default async function ClaimPage({ params }: Params) {
             <div className="min-h-screen flex items-center justify-center p-6">
                 <div className="max-w-md w-full rounded-lg border border-border bg-card p-6 text-center">
                     <h1 className="text-2xl font-semibold mb-2">{t('page.unavailableTitle')}</h1>
-                    <p className="text-sm text-text-secondary">
+                    <p className="text-sm text-text-secondary dark:text-text-secondary-dark">
                         {t(`errors.${previewErrorKey(outcome.error)}`)}
                     </p>
                 </div>
@@ -59,14 +59,14 @@ export default async function ClaimPage({ params }: Params) {
                 <div className="text-center">
                     <h1 className="text-2xl font-semibold">{heading}</h1>
                     {outcome.preview.expectedProviderUsername ? (
-                        <p className="text-sm text-text-secondary mt-2">
+                        <p className="text-sm text-text-secondary dark:text-text-secondary-dark mt-2">
                             {t.rich('page.signInAs', {
                                 username: outcome.preview.expectedProviderUsername,
                                 account: (chunks) => <span className="font-medium">{chunks}</span>,
                             })}
                         </p>
                     ) : (
-                        <p className="text-sm text-text-secondary mt-2">
+                        <p className="text-sm text-text-secondary dark:text-text-secondary-dark mt-2">
                             {t.rich('page.roleOnAccept', {
                                 role: outcome.preview.role,
                                 value: (chunks) => <span className="font-medium">{chunks}</span>,
@@ -74,7 +74,7 @@ export default async function ClaimPage({ params }: Params) {
                         </p>
                     )}
                     {safeSourceUrl ? (
-                        <p className="text-xs text-text-secondary mt-2">
+                        <p className="text-xs text-text-secondary dark:text-text-secondary-dark mt-2">
                             {t.rich('page.upstream', {
                                 url: safeSourceUrl,
                                 link: (chunks) => (
@@ -94,7 +94,7 @@ export default async function ClaimPage({ params }: Params) {
 
                 <ClaimForm token={token} preview={outcome.preview} />
 
-                <p className="text-xs text-text-secondary text-center">
+                <p className="text-xs text-text-secondary dark:text-text-secondary-dark text-center">
                     {t('page.expires', {
                         date: new Date(outcome.preview.expiresAt).toLocaleString(),
                     })}

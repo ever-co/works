@@ -125,7 +125,9 @@ export function ClaimForm({ token, preview }: ClaimFormProps) {
                 {acceptLabel}
             </Button>
             {isOwnerClaim ? (
-                <p className="text-xs text-text-secondary">{t('form.transferNote')}</p>
+                <p className="text-xs text-text-secondary dark:text-text-secondary-dark">
+                    {t('form.transferNote')}
+                </p>
             ) : null}
         </div>
     );
