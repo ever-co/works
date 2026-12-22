@@ -41,7 +41,7 @@ import {
  * Actions jobs                         3 queued · 2 running · 2 of 3 runners busy
  *   ◐ acme/api   test · ubuntu    #4821   build-01-2 · running 4 min
  *   ◷ acme/api   e2e · windows    #4822   queued 6 min
- *                ⚠ no runner can take it — no runner has the label windows   [Cancel workflow run…]
+ *                ⚠ no runner can take it · no runner has the label windows   [Cancel workflow run…]
  * checked 09:41 · watching acme/api, acme/web  [Change]
  * ```
  *
