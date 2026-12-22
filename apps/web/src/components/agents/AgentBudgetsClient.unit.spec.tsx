@@ -4,6 +4,7 @@ import type { AgentBudgetSnapshot } from '@/lib/api/agents';
 
 vi.mock('next-intl', () => ({
     useTranslations: () => (key: string) => key,
+    useLocale: () => 'en',
 }));
 vi.mock('@/i18n/navigation', () => ({
     Link: ({ children, href }: { children: React.ReactNode; href: string }) => (

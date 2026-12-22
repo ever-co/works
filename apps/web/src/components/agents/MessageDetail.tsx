@@ -1,4 +1,5 @@
 import type { EmailMessageDetail } from '@/lib/api/email-addresses';
+import { ShowDateTime } from '@/components/ui/show-datetime';
 
 interface Props {
     agentId: string;
@@ -28,7 +29,7 @@ export function MessageDetail({ agentId, message }: Props) {
                     >
                         {message.direction === 'inbound' ? '↓ inbound' : '↑ outbound'}
                     </span>{' '}
-                    · {new Date(when).toLocaleString()} · via {message.pluginId}
+                    · <ShowDateTime value={when} /> · via {message.pluginId}
                     {message.deliveryStatus ? ` · ${message.deliveryStatus}` : ''}
                 </div>
                 <div className="text-sm">

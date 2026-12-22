@@ -6,6 +6,7 @@ import { AlertTriangle, Lock, RefreshCw, Wallet } from 'lucide-react';
 import { getAgentBudgetAction } from '@/app/actions/agents';
 import { Button } from '@/components/ui/button';
 import type { AgentBudgetSnapshot } from '@/lib/api/agents';
+import { SHORT_DATE, useDateTimeText } from '@/components/ui/show-datetime';
 import { cn } from '@/lib/utils/cn';
 import { AgentBudgetCapForm } from './AgentBudgetCapForm';
 
@@ -108,6 +109,7 @@ function UnreadBudget({ ownerOnly, pending, onRetry }: UnreadBudgetProps) {
 
 export function AgentBudgetsClient({ agentId, initial, ownerOnly = false }: Props) {
     const [snapshot, setSnapshot] = useState(initial);
+    const dateTimeText = useDateTimeText();
     const [pending, startTransition] = useTransition();
 
     const refresh = () => {
@@ -189,8 +191,8 @@ export function AgentBudgetsClient({ agentId, initial, ownerOnly = false }: Prop
                 )}
 
                 <div className="text-[11px] text-text-muted dark:text-text-muted-dark">
-                    Window: {new Date(snapshot.periodStart).toLocaleDateString()} →{' '}
-                    {new Date(snapshot.periodEnd).toLocaleDateString()}
+                    Window: {dateTimeText(snapshot.periodStart, SHORT_DATE)} →{' '}
+                    {dateTimeText(snapshot.periodEnd, SHORT_DATE)}
                 </div>
 
                 {/* Keyed on the cap so a refreshed or saved value resets the field. */}

@@ -4,6 +4,7 @@ import { useMemo, useState, useTransition } from 'react';
 import { useTranslations } from 'next-intl';
 import type { AgentInboxMode } from '@ever-works/contracts';
 import { Link } from '@/i18n/navigation';
+import { CLOCK_TIME, useDateTimeText } from '@/components/ui/show-datetime';
 import { ROUTES } from '@/lib/constants';
 import {
     AGENT_INBOX_CAP_FIELDS,
@@ -53,6 +54,7 @@ export function AgentEmailSendPolicyPanel({
     addresses,
 }: Props) {
     const t = useTranslations('dashboard.agentsPage.email');
+    const dateTimeText = useDateTimeText();
     const [policy, setPolicy] = useState(initialPolicy);
     const [mode, setMode] = useState<AgentInboxMode>(initialPolicy?.meter.mode ?? 'draft-review');
     const [confirmingAutoSend, setConfirmingAutoSend] = useState(false);
@@ -193,7 +195,7 @@ export function AgentEmailSendPolicyPanel({
                         className="rounded-md border border-amber-300 bg-amber-50 p-2 text-sm text-amber-900"
                     >
                         {t('policy.pausedUntil', {
-                            time: new Date(meter.pausedUntil).toLocaleTimeString(),
+                            time: dateTimeText(meter.pausedUntil, CLOCK_TIME),
                         })}
                     </p>
                 ) : null}
