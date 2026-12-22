@@ -36,8 +36,8 @@ interface Bounds {
 /**
  * jsdom lays nothing out, so the strip and the active tab get the boxes a
  * browser would give them: the strip is the visible part of the row, the
- * active tab is wherever the long label pushed it. The strip is the only
- * `div` and the active tab the only link whose box the row reads.
+ * active tab is wherever the long label pushed it. The strip and the active
+ * tab are the only boxes the row reads.
  */
 const layout: { strip: Bounds; activeTab: Bounds } = {
     strip: { left: 0, right: 600 },
@@ -58,6 +58,13 @@ function rect(bounds: Bounds): DOMRect {
         toJSON: () => ({}),
     };
 }
+
+const layoutBox: (this: Element) => DOMRect = function () {
+    if (this.tagName === 'A') {
+        return rect(layout.activeTab);
+    }
+    return rect(layout.strip);
+};
 
 let resizeCallbacks: (() => void)[] = [];
 
@@ -88,12 +95,7 @@ beforeEach(() => {
     layout.strip = { left: 0, right: 600 };
     resizeCallbacks = [];
     vi.stubGlobal('ResizeObserver', CapturingResizeObserver);
-    vi.spyOn(HTMLDivElement.prototype, 'getBoundingClientRect').mockImplementation(() =>
-        rect(layout.strip),
-    );
-    vi.spyOn(HTMLAnchorElement.prototype, 'getBoundingClientRect').mockImplementation(() =>
-        rect(layout.activeTab),
-    );
+    vi.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(layoutBox);
 });
 
 afterEach(() => {
