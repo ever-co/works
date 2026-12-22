@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useTransition } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { AlertTriangle, Lock, RefreshCw, Wallet } from 'lucide-react';
 import { getAgentBudgetAction } from '@/app/actions/agents';
 import { Button } from '@/components/ui/button';
@@ -17,9 +17,9 @@ interface Props {
     ownerOnly?: boolean;
 }
 
-function formatMoney(cents: number, currency: string): string {
+function formatMoney(cents: number, currency: string, locale: string): string {
     try {
-        return new Intl.NumberFormat(undefined, {
+        return new Intl.NumberFormat(locale, {
             style: 'currency',
             currency,
             currencyDisplay: 'narrowSymbol',
@@ -38,8 +38,16 @@ async function readBudget(agentId: string): Promise<AgentBudgetSnapshot | null> 
     }
 }
 
-function formatShare(percent: number): string {
-    return `${percent.toFixed(1)}%`;
+function formatShare(percent: number, locale: string): string {
+    return new Intl.NumberFormat(locale, {
+        style: 'percent',
+        minimumFractionDigits: 1,
+        maximumFractionDigits: 1,
+    }).format(percent / 100);
+}
+
+function formatDay(isoDate: string, locale: string): string {
+    return new Date(isoDate).toLocaleDateString(locale);
 }
 
 function BudgetHeading() {
@@ -114,6 +122,7 @@ function UnreadBudget({ ownerOnly, pending, onRetry }: UnreadBudgetProps) {
 
 export function AgentBudgetsClient({ agentId, initial, ownerOnly = false }: Props) {
     const t = useTranslations('dashboard.agentsPage.budgets');
+    const locale = useLocale();
     const [snapshot, setSnapshot] = useState(initial);
     const [pending, startTransition] = useTransition();
 
@@ -134,8 +143,8 @@ export function AgentBudgetsClient({ agentId, initial, ownerOnly = false }: Prop
         snapshot.capCents && snapshot.capCents > 0
             ? Math.min(100, (snapshot.currentSpendCents / snapshot.capCents) * 100)
             : null;
-    const periodStart = new Date(snapshot.periodStart).toLocaleDateString();
-    const periodEnd = new Date(snapshot.periodEnd).toLocaleDateString();
+    const periodStart = formatDay(snapshot.periodStart, locale);
+    const periodEnd = formatDay(snapshot.periodEnd, locale);
 
     return (
         <div className="p-6 max-w-screen-2xl mx-auto space-y-4">
@@ -162,12 +171,12 @@ export function AgentBudgetsClient({ agentId, initial, ownerOnly = false }: Prop
                             {t('spentThisPeriod')}
                         </div>
                         <div className="text-2xl font-semibold text-text dark:text-text-dark mt-0.5">
-                            {formatMoney(snapshot.currentSpendCents, snapshot.currency)}
+                            {formatMoney(snapshot.currentSpendCents, snapshot.currency, locale)}
                         </div>
                         {snapshot.capCents != null ? (
                             <div className="text-xs text-text-muted dark:text-text-muted-dark">
                                 {t('capOf', {
-                                    cap: formatMoney(snapshot.capCents, snapshot.currency),
+                                    cap: formatMoney(snapshot.capCents, snapshot.currency, locale),
                                 })}
                             </div>
                         ) : (
@@ -194,7 +203,7 @@ export function AgentBudgetsClient({ agentId, initial, ownerOnly = false }: Prop
                             />
                         </div>
                         <div className="mt-1 text-[11px] text-text-muted dark:text-text-muted-dark">
-                            {t('percentUsed', { percent: formatShare(percent) })}
+                            {t('percentUsed', { percent: formatShare(percent, locale) })}
                         </div>
                     </div>
                 )}

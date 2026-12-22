@@ -2,7 +2,10 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import type { AgentBudgetSnapshot } from '@/lib/api/agents';
 
+const intl = vi.hoisted(() => ({ locale: 'en' }));
+
 vi.mock('next-intl', () => ({
+    useLocale: () => intl.locale,
     useTranslations: () => (key: string, values?: Record<string, string>) => {
         if (values === undefined) {
             return key;
@@ -44,6 +47,7 @@ async function click(name: string) {
 describe('AgentBudgetsClient', () => {
     beforeEach(() => {
         getBudget.mockReset();
+        intl.locale = 'en';
     });
 
     it('offers the cap form when the budget was read', () => {
@@ -64,6 +68,21 @@ describe('AgentBudgetsClient', () => {
         expect(screen.getByText(/^window /)).toBeInTheDocument();
         expect(screen.queryByText('Budget')).toBeNull();
         expect(screen.queryByText(/cap used/)).toBeNull();
+    });
+
+    it('formats the spend, the cap, the share and the period in the page language', () => {
+        intl.locale = 'de';
+        const period = {
+            ...initial,
+            periodStart: '2026-12-15T12:00:00.000Z',
+            periodEnd: '2027-01-14T12:00:00.000Z',
+        };
+        render(<AgentBudgetsClient agentId="agent-1" initial={period} />);
+
+        expect(screen.getByText('12,50 $')).toBeInTheDocument();
+        expect(screen.getByText('capOf 50,00 $')).toBeInTheDocument();
+        expect(screen.getByText('percentUsed 25,0 %')).toBeInTheDocument();
+        expect(screen.getByText('window 15.12.2026 14.1.2027')).toBeInTheDocument();
     });
 
     it('says no cap is set from the budget messages', () => {
