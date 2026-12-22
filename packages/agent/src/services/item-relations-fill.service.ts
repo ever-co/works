@@ -10,6 +10,7 @@ import type { ItemData } from '@ever-works/contracts';
 import type { FacadeOptions } from '@ever-works/plugin';
 import type { Work } from '@src/entities/work.entity';
 import type { User } from '@src/entities/user.entity';
+import type { ActivityLog } from '@src/entities/activity-log.entity';
 import { GenerateStatusType } from '@src/entities/types';
 import { ActivityActionType, ActivityStatus } from '../entities/activity-log.types';
 import { ActivityLogService } from '../activity-log/activity-log.service';
@@ -86,6 +87,13 @@ interface FillContext {
     readonly work: Work;
     readonly targets: RelationTargets;
     readonly facadeOptions: FacadeOptions;
+}
+
+interface FillActivity {
+    readonly action: string;
+    readonly status: ActivityStatus;
+    readonly summary: string;
+    readonly details: Record<string, unknown>;
 }
 
 /** The lock that keeps one fill per Work at a time, across API replicas. */
@@ -321,71 +329,100 @@ export class ItemRelationsFillService {
         user: User,
         selection: RelationsFillSelection,
     ): Promise<void> {
-        await this.recordActivity(work, user, {
-            action: 'items.relations_fill_started',
-            status: ActivityStatus.IN_PROGRESS,
-            summary: 'Started filling item relations',
-            details: { mode: selection.mode, limit: selection.limit ?? null },
-        });
+        const asked = { mode: selection.mode, limit: selection.limit ?? null };
+        const activityId = await this.recordStart(work, user, asked);
         try {
             const outcome = await this.taskLock.runExclusive(relationsFillLockKey(work.id), () =>
                 this.run(work, user, selection),
             );
             if (!outcome.acquired) {
-                await this.recordActivity(work, user, {
+                await this.recordEnd(activityId, work, user, {
                     action: 'items.relations_fill_skipped',
                     status: ActivityStatus.CANCELLED,
                     summary: 'Item relations were already being filled; this run did not start',
-                    details: {},
+                    details: asked,
                 });
                 return;
             }
-            await this.recordActivity(work, user, {
+            await this.recordEnd(activityId, work, user, {
                 action: 'items.relations_filled',
                 status: ActivityStatus.COMPLETED,
                 summary: describeReport(outcome.result),
-                details: { ...outcome.result },
+                details: { ...asked, ...outcome.result },
             });
         } catch (error) {
             const message = normalizeGeneratorError(error);
             this.logger.error(`Filling relations failed for work ${work.slug}: ${message}`);
-            await this.recordActivity(work, user, {
+            await this.recordEnd(activityId, work, user, {
                 action: 'items.relations_fill_failed',
                 status: ActivityStatus.FAILED,
                 summary: 'Filling item relations failed',
-                details: { message },
+                details: { ...asked, message },
             });
         }
     }
 
-    private async recordActivity(
+    /** The id of the entry the end of the run closes, `null` when it could not be recorded. */
+    private async recordStart(
         work: Work,
         user: User,
-        entry: {
-            action: string;
-            status: ActivityStatus;
-            summary: string;
-            details: Record<string, unknown>;
-        },
-    ): Promise<void> {
-        if (!this.activityLog) {
-            return;
-        }
+        details: Record<string, unknown>,
+    ): Promise<string | null> {
         try {
-            await this.activityLog.log({
-                userId: user.id,
-                workId: work.id,
-                actionType: ActivityActionType.ITEM_UPDATED,
+            const activity = await this.logActivity(work, user, {
+                action: 'items.relations_fill_started',
+                status: ActivityStatus.IN_PROGRESS,
+                summary: 'Started filling item relations',
+                details,
+            });
+            return activity?.id ?? null;
+        } catch (error) {
+            this.warnNotRecorded(work, error);
+            return null;
+        }
+    }
+
+    /** Close the entry of the start: a second entry would leave the first "in progress" for good. */
+    private async recordEnd(
+        activityId: string | null,
+        work: Work,
+        user: User,
+        entry: FillActivity,
+    ): Promise<void> {
+        try {
+            if (activityId === null) {
+                await this.logActivity(work, user, entry);
+                return;
+            }
+            await this.activityLog?.updateStatus(activityId, entry.status, entry.details, {
                 action: entry.action,
-                status: entry.status,
                 summary: entry.summary,
-                details: entry.details,
             });
         } catch (error) {
-            this.logger.warn(
-                `Could not record the relations fill of work ${work.slug}: ${normalizeGeneratorError(error)}`,
-            );
+            this.warnNotRecorded(work, error);
         }
+    }
+
+    private async logActivity(
+        work: Work,
+        user: User,
+        entry: FillActivity,
+    ): Promise<ActivityLog | undefined> {
+        return this.activityLog?.log({
+            userId: user.id,
+            workId: work.id,
+            actionType: ActivityActionType.ITEM_UPDATED,
+            action: entry.action,
+            status: entry.status,
+            summary: entry.summary,
+            details: entry.details,
+        });
+    }
+
+    private warnNotRecorded(work: Work, error: unknown): void {
+        this.logger.warn(
+            `Could not record the relations fill of work ${work.slug}: ${normalizeGeneratorError(error)}`,
+        );
     }
 
     private ensureNotGenerating(work: Work): void {

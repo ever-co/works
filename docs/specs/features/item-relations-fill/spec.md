@@ -102,7 +102,8 @@ its result.
 - **FR-7** One fill per Work at a time, across API replicas: the fill holds
   the `item-relations-fill:<workId>` lock in `cache_entries` while it runs.
 - **FR-8** The activity log MUST record the start, the result (relations
-  added, items changed, read and not read, stopped early) or the failure.
+  added, items changed, read and not read, stopped early) or the failure. It
+  is one entry: the end of the run closes the entry of its start.
 
 ## 4. Non-Functional Requirements
 

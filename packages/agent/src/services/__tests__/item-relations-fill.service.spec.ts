@@ -53,7 +53,7 @@ describe('ItemRelationsFillService', () => {
     let aiFacade: { isConfigured: jest.Mock; askJson: jest.Mock };
     let contentExtractorFacade: { extractContent: jest.Mock };
     let taskLock: { isLocked: jest.Mock; runExclusive: jest.Mock };
-    let activityLog: { log: jest.Mock };
+    let activityLog: { log: jest.Mock; updateStatus: jest.Mock };
     let dataRepo: {
         dir: string;
         getItems: jest.Mock;
@@ -83,7 +83,7 @@ describe('ItemRelationsFillService', () => {
     }
 
     function buildService(withActivityLog = true): ItemRelationsFillService {
-        let log: { log: jest.Mock } | undefined;
+        let log: typeof activityLog | undefined;
         if (withActivityLog) {
             log = activityLog;
         }
@@ -127,7 +127,10 @@ describe('ItemRelationsFillService', () => {
                 result: await fn(),
             })),
         };
-        activityLog = { log: jest.fn().mockResolvedValue({}) };
+        activityLog = {
+            log: jest.fn().mockResolvedValue({ id: 'activity-1' }),
+            updateStatus: jest.fn().mockResolvedValue({}),
+        };
         dataRepo = {
             dir: CHECKOUT_DIR,
             getItems: jest.fn().mockResolvedValue([]),
@@ -434,15 +437,40 @@ describe('ItemRelationsFillService', () => {
             expect(taskLock.isLocked).toHaveBeenCalledWith(relationsFillLockKey('work-1'));
             expect(taskLock.runExclusive.mock.calls[0][0]).toBe('item-relations-fill:work-1');
             expect(dataRepo.updateItem).toHaveBeenCalledTimes(1);
-            const entries = activityLog.log.mock.calls.map(([entry]) => entry);
-            expect(entries.map((entry) => [entry.action, entry.status])).toEqual([
-                ['items.relations_fill_started', ActivityStatus.IN_PROGRESS],
-                ['items.relations_filled', ActivityStatus.COMPLETED],
+            expect(activityLog.log).toHaveBeenCalledTimes(1);
+            expect(activityLog.log).toHaveBeenCalledWith(
+                expect.objectContaining({
+                    userId: 'editor-1',
+                    workId: 'work-1',
+                    action: 'items.relations_fill_started',
+                    status: ActivityStatus.IN_PROGRESS,
+                }),
+            );
+            // The same entry ends the run, so none stays "in progress".
+            expect(activityLog.updateStatus.mock.calls).toEqual([
+                [
+                    'activity-1',
+                    ActivityStatus.COMPLETED,
+                    expect.objectContaining({ mode: 'missing', addedCount: 1, readCount: 1 }),
+                    {
+                        action: 'items.relations_filled',
+                        summary: 'Added 1 relation to 1 item; 1 item read',
+                    },
+                ],
             ]);
-            expect(entries[1]).toMatchObject({
-                userId: 'editor-1',
-                workId: 'work-1',
-                summary: 'Added 1 relation to 1 item; 1 item read',
+        });
+
+        it('records the result on its own when the start could not be recorded', async () => {
+            ownershipService.ensureCanEdit.mockResolvedValue({ work: buildWork() });
+            activityLog.log.mockRejectedValueOnce(new Error('database is down'));
+
+            await buildService().start('work-1', user, { mode: 'missing' });
+            await backgroundRun();
+
+            expect(activityLog.updateStatus).not.toHaveBeenCalled();
+            expect(activityLog.log.mock.calls.at(-1)[0]).toMatchObject({
+                action: 'items.relations_filled',
+                status: ActivityStatus.COMPLETED,
             });
         });
 
@@ -453,15 +481,15 @@ describe('ItemRelationsFillService', () => {
             await buildService().start('work-1', user, { mode: 'missing' });
             await backgroundRun();
 
-            const last = activityLog.log.mock.calls.at(-1)[0];
-            expect(last).toMatchObject({
-                action: 'items.relations_fill_failed',
-                status: ActivityStatus.FAILED,
-                details: {
+            expect(activityLog.updateStatus).toHaveBeenCalledWith(
+                'activity-1',
+                ActivityStatus.FAILED,
+                expect.objectContaining({
                     message:
                         'Repository not found. Please verify the repository exists and try again.',
-                },
-            });
+                }),
+                expect.objectContaining({ action: 'items.relations_fill_failed' }),
+            );
         });
 
         it('records a run that lost the lock to another one as skipped', async () => {
@@ -472,10 +500,12 @@ describe('ItemRelationsFillService', () => {
             await backgroundRun();
 
             expect(gitFacade.cloneOrPull).not.toHaveBeenCalled();
-            expect(activityLog.log.mock.calls.at(-1)[0]).toMatchObject({
-                action: 'items.relations_fill_skipped',
-                status: ActivityStatus.CANCELLED,
-            });
+            expect(activityLog.updateStatus).toHaveBeenCalledWith(
+                'activity-1',
+                ActivityStatus.CANCELLED,
+                expect.any(Object),
+                expect.objectContaining({ action: 'items.relations_fill_skipped' }),
+            );
         });
 
         it('runs without an activity log', async () => {
