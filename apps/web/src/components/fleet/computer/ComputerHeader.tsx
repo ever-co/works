@@ -27,17 +27,10 @@ import {
 import { RegisteredComponent } from '../RegisteredComponent';
 import { LinkLine } from '../link/LinkLine';
 import { ComputerStateSentence } from '../health/ComputerStateSentence';
+import { uptimeCopy } from '../health/computer-state.shared';
 
 const ACTION =
     'inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-md font-medium h-8 px-3 text-xs border border-border dark:border-border-dark text-text dark:text-text-dark disabled:opacity-50 disabled:cursor-not-allowed';
-
-/** Seconds of uptime as "3 d" / "5 h" / "12 min", or null when unknown. */
-export function formatUptime(seconds: unknown): string | null {
-    if (typeof seconds !== 'number' || !Number.isFinite(seconds) || seconds < 0) return null;
-    if (seconds >= 86_400) return `${Math.floor(seconds / 86_400)} d`;
-    if (seconds >= 3_600) return `${Math.floor(seconds / 3_600)} h`;
-    return `${Math.max(1, Math.floor(seconds / 60))} min`;
-}
 
 /**
  * Fleet hub (FL-01, FR-16, FR-21, spec §5.8) — one computer's header:
@@ -69,9 +62,7 @@ export function ComputerHeader({
     const state = computerStateKey(node);
     const checked = relativeTime(node.lastHeartbeatAt, now, locale);
     const os = osKeyOf(node.platform);
-    const uptime = formatUptime(
-        (node as FleetNodeView & { health?: { uptimeSec?: unknown } }).health?.uptimeSec,
-    );
+    const uptime = uptimeCopy(node.health?.uptimeSec);
     const shared = node.viewerRole !== undefined && node.viewerRole !== 'owner';
     const stateWord =
         state === 'offline' && checked
@@ -160,7 +151,11 @@ export function ComputerHeader({
                         {uptime && (
                             <>
                                 <span aria-hidden="true">·</span>
-                                <span>{t('computer.header.uptime', { duration: uptime })}</span>
+                                <span>
+                                    {t('computer.header.uptime', {
+                                        duration: t(`health.duration.${uptime.key}`, uptime.values),
+                                    })}
+                                </span>
                             </>
                         )}
                     </p>
