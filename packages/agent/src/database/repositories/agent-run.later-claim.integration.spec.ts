@@ -130,6 +130,15 @@ describe.each(agentTestDatabaseEngines())(
             await expect(runs.hasLaterClaimInFlight(mine.id)).resolves.toBe(false);
         });
 
+        it('never lets two claims created in the same instant skip each other', async () => {
+            const agent = await scheduledAgent();
+            const first = await runOf(agent, CLAIMED_AT, 'heartbeat', 'running');
+            const second = await runOf(agent, CLAIMED_AT, 'manual', 'queued');
+
+            await expect(runs.hasLaterClaimInFlight(first.id)).resolves.toBe(false);
+            await expect(runs.hasLaterClaimInFlight(second.id)).resolves.toBe(false);
+        });
+
         it('answers false for an unknown run', async () => {
             await expect(
                 runs.hasLaterClaimInFlight('00000000-0000-4000-8000-000000000000'),
