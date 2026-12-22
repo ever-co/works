@@ -6682,7 +6682,7 @@
                 "editDisplay": "Редактировать отображение",
                 "editDisplayDescription": "Переключите статус рекомендуемого и установите порядок отображения.",
                 "editContent": "Edit content",
-                "editContentDescription": "Edit the long-form markdown body for this item. Written to <slug>.md in the data repository.",
+                "editContentDescription": "Измените подробный текст этого элемента в формате markdown. Он записывается в '<slug>'.md в репозитории данных.",
                 "editContentSuccess": "Item content updated.",
                 "editContentFailed": "Failed to update item content.",
                 "editContentError": "An error occurred while updating item content.",

@@ -6682,7 +6682,7 @@
                 "editDisplay": "Editar exibição",
                 "editDisplayDescription": "Altere o status em destaque e defina a ordem de exibição.",
                 "editContent": "Edit content",
-                "editContentDescription": "Edit the long-form markdown body for this item. Written to <slug>.md in the data repository.",
+                "editContentDescription": "Edite o texto detalhado em markdown deste item. Ele é gravado em '<slug>'.md no repositório de dados.",
                 "editContentSuccess": "Item content updated.",
                 "editContentFailed": "Failed to update item content.",
                 "editContentError": "An error occurred while updating item content.",

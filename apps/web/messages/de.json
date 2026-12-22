@@ -6908,7 +6908,7 @@
                 "editDisplay": "Anzeige bearbeiten",
                 "editDisplayDescription": "Empfohlener Status umschalten und Anzeigereihenfolge festlegen.",
                 "editContent": "Inhalt bearbeiten",
-                "editContentDescription": "Bearbeiten Sie den ausführlichen Markdown-Hauptinhalt für dieses Element. Wird in <slug>.md im Daten-Repository geschrieben.",
+                "editContentDescription": "Bearbeiten Sie den ausführlichen Markdown-Hauptinhalt für dieses Element. Wird in '<slug>'.md im Daten-Repository geschrieben.",
                 "editContentSuccess": "Elementinhalt aktualisiert.",
                 "editContentFailed": "Elementinhalt konnte nicht aktualisiert werden.",
                 "editContentError": "Beim Aktualisieren des Elementinhalts ist ein Fehler aufgetreten.",
