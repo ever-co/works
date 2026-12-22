@@ -12611,8 +12611,8 @@
         "hub": {
             "title": "Fleet",
             "subtitle": "המחשבים שעליהם אתם מריצים את Ever Works: אילו פועלים ואילו דורשים בדיקה.",
-            "addComputer": "הוספת מחשב",
-            "addComputerMenuLabel": "הוספת מחשב: בחירת סוג",
+            "addComputer": "הוסף מחשב",
+            "addComputerMenuLabel": "הוסף מחשב: בחירת סוג",
             "addKinds": {
                 "node": "מחשב (צומת בשורת הפקודה)",
                 "desktopNode": "אפליקציה שולחנית"
@@ -12636,7 +12636,7 @@
             "cleared": "המגבלה נוקתה: המחשב יקבל שוב את העבודה הזו החל מהדיווח הבא שלו.",
             "clearFailed": "לא ניתן היה לנקות את המגבלה. נסו שוב.",
             "changeLimits": "שנה את המגבלות",
-            "copy": "העתקת הפקודה",
+            "copy": "העתק את הפקודה",
             "copied": "הועתק",
             "copyFailed": "לא ניתן היה להעתיק. בחרו את הפקודה והעתיקו אותה בעצמכם.",
             "clearQuarantine": "ב-{name}, אחרי שבדקתם ששום Job קודם לא רץ שם עדיין, הריצו:",
@@ -12826,7 +12826,7 @@
             },
             "menu": {
                 "label": "פעולות נוספות עבור {name}",
-                "rename": "שינוי שם…",
+                "rename": "שנה שם…",
                 "renameLabel": "שם חדש עבור {name}",
                 "save": "שמור",
                 "cancel": "ביטול",
@@ -12853,7 +12853,7 @@
                 "drained": "{name} רוקן. {count, plural, =0 {לא שוחררו Jobs.} one {Job אחד שוחרר בחזרה לתור.} two {שני Jobs שוחררו בחזרה לתור.} other {# Jobs שוחררו בחזרה לתור.}}",
                 "returned": "{name} חזר ל-Fleet.",
                 "drainFailed": "לא ניתן היה לרוקן את {name}.",
-                "copyLink": "העתקת קישור",
+                "copyLink": "העתק קישור",
                 "linkCopied": "הקישור הועתק.",
                 "linkCopyFailed": "לא ניתן היה להעתיק את הקישור.",
                 "remove": "הסר מ-Fleet…",
@@ -13040,7 +13040,7 @@
                 "nextTwoZones": "הבאה: {computer} ({viewer} אצלכם)",
                 "noNext": "אין הרצה מתוזמנת",
                 "running": "בהרצה",
-                "paused": "הושהה על ידיכם",
+                "paused": "הושהה על ידכם",
                 "pausedFailures": "הושהה אחרי 5 כשלים ברצף",
                 "last": "אחרונה: {status}"
             },
@@ -13167,7 +13167,7 @@
                 "failedReason": "נכשלה ({reason})",
                 "exit": "קוד יציאה {code}",
                 "output": "פלט",
-                "fullOutput": "פתיחת הפלט המלא",
+                "fullOutput": "פתח את הפלט המלא",
                 "truncated": "החלק האמצעי נשמר במחשב"
             }
         },
@@ -13365,7 +13365,7 @@
                 "requests": "{count, plural, one {בקשה אחת} two {שתי בקשות} other {# בקשות}}",
                 "reopen": "פתח",
                 "close": "סגור את התצוגה המקדימה",
-                "copyLink": "העתקת קישור",
+                "copyLink": "העתק קישור",
                 "copied": "הקישור הועתק: הוא נפתח רק בדפדפן הזה",
                 "limit": "כבר יש לכם 4 תצוגות מקדימות פתוחות. סגרו אחת מהן.",
                 "limitRow": "‎:{port} (נותרו {left})",
@@ -13968,7 +13968,7 @@
                 "keepRunning": "השאר פועל",
                 "keptRunning": "{name} ממשיך לפעול; מדיניות אי-הפעילות סופרת שוב את השעות מההתחלה.",
                 "poweredOffByPolicy": "כובה לפי מדיניות אי-הפעילות לפני {duration}, אחרי {hours} שע׳ ללא פעילות.",
-                "changeIdlePolicy": "שינוי",
+                "changeIdlePolicy": "שנה",
                 "unclaimed": "לא משויך: נמצא אצל {provider} לפני {duration} עם התגיות של מופע Ever Works הזה; אף מחשב כאן לא יצר אותו. השמידו אותו כדי לעצור את החיוב."
             },
             "power": {
@@ -14172,7 +14172,7 @@
                 "shareWarning": "אם האפשרות מסומנת, ה-runners האלה יכולים לשלוט בכל קונטיינר ב-{name} ולהריץ שם כל דבר כ-root. השאירו אותה לא מסומנת, אלא אם ה-Jobs שלכם זקוקים לה."
             },
             "palette": {
-                "install": "התקנת runners של Actions ב-{name}",
+                "install": "התקן runners של Actions ב-{name}",
                 "jobs": "Jobs של Actions"
             },
             "jobs": {
@@ -14192,7 +14192,7 @@
                 "watching": "במעקב: {targets}",
                 "watchingNone": "עדיין אין מאגר או ארגון במעקב",
                 "watchingDefault": "(ברירת המחדל: כל מאגר וארגון שה-runners שלכם רשומים אצלם)",
-                "change": "שינוי",
+                "change": "שנה",
                 "unreadable": "לא ניתן היה לקרוא את {target}: {reason}",
                 "grantAccess": "הענק גישה",
                 "highlightGone": "הרצת ה-workflow הזו כבר אינה בתור או בהרצה.",
