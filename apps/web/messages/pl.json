@@ -6183,9 +6183,9 @@
                 },
                 "progress": {
                     "generating": "Generowanie porównań: {completed} / {total} ukończono",
-                    "error": "{count, plural, one {# błąd} other {# błędy}}",
-                    "stopped": "Zatrzymano. Wygenerowano {count, plural, one {# porównanie} other {# porównań}} z {errors, plural, one {# błędem} other {# błędami}}.",
-                    "done": "Gotowe! Wygenerowano {count, plural, one {# porównanie} other {# porównań}}.",
+                    "error": "{count, plural, one {# błąd} few {# błędy} many {# błędów} other {# błędu}}",
+                    "stopped": "Zatrzymano. Wygenerowano {count, plural, one {# porównanie} few {# porównania} many {# porównań} other {# porównania}} z {errors, plural, one {# błędem} few {# błędami} many {# błędami} other {# błędu}}.",
+                    "done": "Gotowe! Wygenerowano {count, plural, one {# porównanie} few {# porównania} many {# porównań} other {# porównania}}.",
                     "stages": {
                         "researching": "Badanie {itemA} vs {itemB}...",
                         "analyzing": "Analizowanie danych porównawczych...",
@@ -6207,7 +6207,7 @@
                 },
                 "generateAllDialog": {
                     "title": "Wygeneruj wszystkie porównania",
-                    "confirmation": "Wygenerować {count} pozostałych {count, plural, one {porównanie} other {porównań}}? Może to zająć kilka minut. Możesz zatrzymać w dowolnym momencie."
+                    "confirmation": "Wygenerować {count, plural, one {# pozostałe porównanie} few {# pozostałe porównania} many {# pozostałych porównań} other {# pozostałego porównania}}? Może to zająć kilka minut. Możesz zatrzymać w dowolnym momencie."
                 },
                 "toast": {
                     "selectTwo": "Wybierz dwa elementy do porównania",
@@ -6968,16 +6968,16 @@
                 "syncLimitReached": "Zsynchronizowano 6 razy w tej godzinie. Spróbuj ponownie o {time}.",
                 "alreadyRunning": "Synchronizacja już trwa.",
                 "upToDate": "Aktualne względem repozytorium źródłowego",
-                "behind": "{count, plural, =1 {1 commit za repozytorium źródłowym} other {# commitów za repozytorium źródłowym}}",
+                "behind": "{count, plural, one {# commit za repozytorium źródłowym} few {# commity za repozytorium źródłowym} many {# commitów za repozytorium źródłowym} other {# commita za repozytorium źródłowym}}",
                 "aheadAndBehind": "{ahead} przed, {behind} za repozytorium źródłowym",
-                "ahead": "{count, plural, =1 {1 commit przed repozytorium źródłowym} other {# commitów przed repozytorium źródłowym}}",
+                "ahead": "{count, plural, one {# commit przed repozytorium źródłowym} few {# commity przed repozytorium źródłowym} many {# commitów przed repozytorium źródłowym} other {# commita przed repozytorium źródłowym}}",
                 "unknown": "Rozbieżność nieznana",
                 "checkedAgo": "Sprawdzono {ago}",
                 "lastSynced": "Ostatnia synchronizacja {ago}",
                 "notSyncedYet": "Jeszcze nie zsynchronizowano",
                 "nextSync": "Następna synchronizacja {when}",
                 "resultUpToDate": "Już aktualne",
-                "resultFastForwarded": "{count, plural, =1 {Zsynchronizowano 1 commit z repozytorium źródłowego} other {Zsynchronizowano # commitów z repozytorium źródłowego}}",
+                "resultFastForwarded": "{count, plural, one {Zsynchronizowano # commit z repozytorium źródłowego} few {Zsynchronizowano # commity z repozytorium źródłowego} many {Zsynchronizowano # commitów z repozytorium źródłowego} other {Zsynchronizowano # commita z repozytorium źródłowego}}",
                 "resultPullRequestOpened": "Otwarto pull request, aby zsynchronizować {count} commitów",
                 "resultPullRequestUpdated": "Zaktualizowano pull request synchronizacji ({count} commitów)",
                 "resultLicenseChanged": "Repozytorium źródłowe zmieniło licencję na {spdx}. Sprawdź pull request przed scaleniem.",
@@ -6986,7 +6986,7 @@
                 "openTheTask": "Otwórz zadanie",
                 "resultFailed": "Synchronizacja nie powiodła się: {reason}",
                 "openPullRequest": "Otwórz pull request",
-                "workflowsDisabled": "{count, plural, =1 {1 odziedziczony przepływ pracy wyłączony} other {# odziedziczonych przepływów pracy wyłączonych}}",
+                "workflowsDisabled": "{count, plural, one {# odziedziczony przepływ pracy wyłączony} few {# odziedziczone przepływy pracy wyłączone} many {# odziedziczonych przepływów pracy wyłączonych} other {# odziedziczonego przepływu pracy wyłączonego}}",
                 "workflowsShow": "Pokaż",
                 "workflowsHide": "Ukryj",
                 "workflowsNote": "Przepływy pracy dodane później — przez synchronizację z repozytorium źródłowego lub pull request — są wyłączane po każdej synchronizacji. Włącz któryś w GitHubie tylko wtedy, gdy mu ufasz.",
@@ -7046,8 +7046,8 @@
                 "appSpec": {
                     "statusValid": "Specyfikacja aplikacji jest prawidłowa.",
                     "statusMeta": "Commit {sha} · Sprawdzono {ago}",
-                    "statusWarnings": "Specyfikacja aplikacji jest prawidłowa, z {count, plural, =1 {1 ostrzeżeniem} other {# ostrzeżeniami}}.",
-                    "statusInvalid": "Specyfikacja aplikacji na {branch} ma {count, plural, =1 {1 błąd} other {# błędów}}.",
+                    "statusWarnings": "Specyfikacja aplikacji jest prawidłowa, z {count, plural, one {# ostrzeżeniem} few {# ostrzeżeniami} many {# ostrzeżeniami} other {# ostrzeżenia}}.",
+                    "statusInvalid": "Specyfikacja aplikacji na {branch} ma {count, plural, one {# błąd} few {# błędy} many {# błędów} other {# błędu}}.",
                     "statusInvalidRunning": "Nadal działa ostatnia prawidłowa specyfikacja z commita {sha}. Nic nowego nie zostanie zbudowane ani wdrożone, dopóki błędy nie zostaną naprawione.",
                     "statusInvalidNothing": "Nic nie można zbudować ani wdrożyć, dopóki błędy nie zostaną naprawione.",
                     "statusMissing": "Brak specyfikacji aplikacji.",
@@ -10335,7 +10335,7 @@
             "settings": {
                 "title": "Połączenia dostawców Git",
                 "subtitle": "Podłącz konta dostawców git, aby importować repozytoria, tworzyć prace i zarządzać projektami.",
-                "connectedCount": "{count, plural, =0 {Brak podłączonych dostawców} =1 {1 podłączony dostawca} other {# podłączonych dostawców}}",
+                "connectedCount": "{count, plural, =0 {Brak podłączonych dostawców} one {# podłączony dostawca} few {# podłączonych dostawców} many {# podłączonych dostawców} other {# podłączonego dostawcy}}",
                 "noProvidersConnected": "Brak podłączonych dostawców",
                 "canImport": "Możesz importować i zarządzać repozytoriami",
                 "connectToStart": "Podłącz dostawcę, aby zacząć",

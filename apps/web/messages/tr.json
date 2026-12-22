@@ -6889,7 +6889,7 @@
                     "processing": "İşleniyor..."
                 },
                 "progress": "İlerleme",
-                "itemsGenerated": "{count, plural, other {# öğe oluşturuldu}}",
+                "itemsGenerated": "{count, plural, one {# öğe oluşturuldu} other {# öğe oluşturuldu}}",
                 "closeNote": "Bu birkaç dakika sürebilir. Bu sayfayı kapatıp daha sonra geri dönebilirsiniz.",
                 "showLogs": "Adım günlüklerini göster",
                 "hideLogs": "Adım günlüklerini gizle",
@@ -8451,7 +8451,7 @@
                         "renameLinkedFromLocked": "Kilitli belgeler bu belgeye bağlantı veriyor. Bağlantılarının güncellenebilmesi için önce onların kilidini açın.",
                         "renameOrgDocumentPath": "Bu yol, bu Work’ün kuruluşundan devraldığı bir belgeye ait. Bu yola veya bu yoldan yeniden adlandırma desteklenmiyor.",
                         "renamePathNesting": "Bir belge başka bir belgenin yolunun içinde saklanamaz (kendi yolunun altında başka belgeler de tutamaz).",
-                        "renameLinksSkipped": "Yeniden adlandırıldı. {count, plural, other {# belge}} hâlâ eski yola bağlantı veriyor: {paths}",
+                        "renameLinksSkipped": "Yeniden adlandırıldı. {count, plural, one {# belge} other {# belge}} hâlâ eski yola bağlantı veriyor: {paths}",
                         "renameForbidden": "Bu belgeyi yeniden adlandıramazsınız: belge kilitli ya da bu Work’ü düzenleyemiyorsunuz.",
                         "renameNotFound": "Bu belge artık yok. Sayfayı yeniden yükleyin.",
                         "renameFailed": "Belge yeniden adlandırılamadı. Tekrar deneyin.",
@@ -11031,7 +11031,7 @@
                 "unavailable": "Arama kullanılamıyor",
                 "configure": "Arama sağlayıcısını yapılandır",
                 "noResults": "Sonuç bulunamadı",
-                "moreResults": "{count, plural, other {+# sonuç daha}}"
+                "moreResults": "{count, plural, one {+# sonuç daha} other {+# sonuç daha}}"
             },
             "inCanvas": "tuvalde",
             "stats": {
@@ -13073,9 +13073,9 @@
         },
         "promptComposer": {
             "status": {
-                "uploading": "{count, plural, other {# dosya yükleniyor}}",
-                "failed": "{count, plural, other {# yükleme başarısız oldu}}",
-                "attached": "{count, plural, other {# dosya eklendi}}"
+                "uploading": "{count, plural, one {# dosya yükleniyor} other {# dosya yükleniyor}}",
+                "failed": "{count, plural, one {# yükleme başarısız oldu} other {# yükleme başarısız oldu}}",
+                "attached": "{count, plural, one {# dosya eklendi} other {# dosya eklendi}}"
             },
             "uploadingPercent": "Yükleniyor: yüzde {progress}",
             "uploadFailed": "Yükleme başarısız oldu",
@@ -13132,8 +13132,8 @@
                 "collapseTitle": "{name}: daraltmak için tıklayın",
                 "remove": "{name} klasörünü kaldır",
                 "failed": "Başarısız: {failed} / {count}",
-                "uploading": "%{progress} · {count, plural, other {# dosya}}",
-                "ready": "{count, plural, other {# dosya}} · {size}"
+                "uploading": "%{progress} · {count, plural, one {# dosya} other {# dosya}}",
+                "ready": "{count, plural, one {# dosya} other {# dosya}} · {size}"
             },
             "preview": {
                 "dialog": "Ek önizlemesi: {name}",
