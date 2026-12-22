@@ -109,8 +109,10 @@ function grantName(value: unknown, pattern: RegExp) {
     return typeof value === 'string' && pattern.test(value) ? value : undefined;
 }
 
-function validGrant(value: unknown): value is string {
-    return typeof value === 'string' && /^[!-~]{32,}$/.test(value);
+// `fetch` trims a header value, so a secret stored with a final line break still authorizes.
+function usableGrant(value: string | undefined) {
+    const grant = value?.trim();
+    if (grant && /^[!-~]{32,}$/.test(grant)) return grant;
 }
 
 function visitorEndpoint(value: unknown): value is string {
@@ -226,7 +228,7 @@ export class SiteRegistry {
     private uniqueGlobalGrant(workId: string, value: string) {
         const matches = this.entries.filter((entry) => {
             const name = grantName(entry.globalTokenEnv, /^WORK_SI_GLOBAL_[A-Z0-9_]+$/);
-            return name && this.env[name] === value;
+            return name && this.env[name]?.trim() === value;
         });
         return matches.length === 1 && matches[0].workId === workId;
     }
@@ -234,12 +236,12 @@ export class SiteRegistry {
     /** Ephemeral comparison only. Never include a grant or its fingerprint in a release or reply. */
     dispatchGrant(binding: Binding, profile: Profile, delegated: boolean) {
         const local = this.token(profile);
-        if (!validGrant(local)) return;
+        if (!local) return;
         if (!delegated) return digest(local);
         if (!binding.globalTokenEnv || !binding.evidenceTokenEnv) return;
         return this.delegationGrant(
             binding.workId,
-            local,
+            local.trim(),
             binding.globalTokenEnv,
             binding.evidenceTokenEnv,
         );
@@ -251,9 +253,9 @@ export class SiteRegistry {
         globalName: string,
         evidenceName: string,
     ) {
-        const global = this.env[globalName];
-        const evidence = this.env[evidenceName];
-        if (!validGrant(global) || !validGrant(evidence)) return;
+        const global = usableGrant(this.env[globalName]);
+        const evidence = usableGrant(this.env[evidenceName]);
+        if (!global || !evidence) return;
         const grants = [local, global, evidence];
         if (new Set(grants).size !== grants.length) return;
         if (!this.uniqueGlobalGrant(workId, global)) return;

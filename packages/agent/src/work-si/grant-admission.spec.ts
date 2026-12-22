@@ -235,6 +235,24 @@ it('denies reused or unusable delegation grants', async () => {
     }
 });
 
+it('accepts profile and question grants stored with a final line break', async () => {
+    await publish();
+    process.env[profileKey] = 't'.repeat(40) + '\n';
+    process.env[globalKey] = 'g'.repeat(40) + '\n';
+    await expect(service.visitor(origin, { question })).resolves.toMatchObject({
+        work_si_release: releaseId,
+    });
+    await expect(member('work')).resolves.toMatchObject({ work_si_release: releaseId });
+    await expect(member('global')).resolves.toMatchObject({ work_si_release: releaseId });
+    expect(await calls()).toBe(3);
+});
+
+it('still treats two copies of one grant as reused when only a line break differs', async () => {
+    await publish();
+    process.env[globalKey] = 't'.repeat(40) + '\n';
+    await expectUnavailable();
+});
+
 it('honors a denied planner decision independently of the configured schemas', async () => {
     await publish();
     deny = 'public-evidence-v1';
