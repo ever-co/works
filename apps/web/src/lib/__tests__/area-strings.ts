@@ -48,6 +48,22 @@ function placeholders(message: string): string[] {
     return [...new Set([...matches].map((match) => match[1]))];
 }
 
+/**
+ * The placeholders a message names. The pattern above also matches the text of a plural or select
+ * option such as `one {run}`, so a match right after an option name is left out.
+ */
+function argumentNames(message: string): string[] {
+    const names: string[] = [];
+    for (const match of message.matchAll(/\{\s*([A-Za-z0-9_]+)\s*[,}]/g)) {
+        const before = message.slice(0, match.index);
+        const isOptionText = /[,}]\s*[^\s{}]+\s*$/.test(before);
+        if (!isOptionText) {
+            names.push(match[1]);
+        }
+    }
+    return [...new Set(names)];
+}
+
 function tags(message: string): string[] {
     const matches = message.matchAll(/<([A-Za-z0-9_]+)>/g);
     return [...new Set([...matches].map((match) => match[1]))];
@@ -161,6 +177,11 @@ export function describeAreaStrings(area: AreaStrings): void {
                 for (const name of icuArguments(english)) {
                     const kept = icuArguments(text);
                     expect(kept, `${locale}: ${path} drops {${name}, ...}`).toContain(name);
+                }
+                for (const name of argumentNames(english)) {
+                    expect(placeholders(text), `${locale}: ${path} drops {${name}}`).toContain(
+                        name,
+                    );
                 }
 
                 const values = sampleValues(english, numericValues);
