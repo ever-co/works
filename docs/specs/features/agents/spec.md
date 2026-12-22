@@ -147,6 +147,7 @@ Numbered, atomic, testable. `MUST` / `SHOULD` / `MUST NOT` per Spec Kit conventi
 - **FR-15** Before any AI call in a heartbeat/task/chat run, the system MUST consult `BudgetGuardService.checkBudget({ownerType:'agent', ownerId:agentId, estimatedCostCents})` and short-circuit on a `block` decision.
 - **FR-16** The system MUST aggregate per-Agent spend over `intervalUnit` (hour/day/week/month/unlimited) by joining `plugin_usage_events` rows where `agentId = <id>`.
 - **FR-17** The Agent's Budgets tab MUST surface current-interval spend, the cap, the remaining headroom, and the next reset timestamp. The user MUST be able to edit cap, interval, and overage-allowance via this tab.
+- **FR-46** A scheduled heartbeat the budget refused MUST be tried again at the first slot at least one hour after the refused one, and no later than the first slot of the next budget period, so a capped Agent records at most one refused run an hour; a cadence of an hour or slower keeps its own slots. Saving the Agent's cap (`PUT /api/agents/:id/budget`, raised, lowered or removed) MUST bring such an Agent back to its next slot. A refused "Run now" keeps the next slot, and a paused heartbeat or a paused, archived or running Agent is left as it is.
 
 ### 3.5 Skills
 
