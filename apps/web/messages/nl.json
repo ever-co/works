@@ -12839,6 +12839,38 @@
             }
         }
     },
+    "recordVisibility": {
+        "tabs": {
+            "label": "Tonen",
+            "mine": "Van mij",
+            "shared": "Met mij gedeeld",
+            "organization": "Organisatie"
+        },
+        "control": {
+            "label": "Zichtbaarheid",
+            "automatic": "Automatisch",
+            "automaticWith": "Automatisch ({value})",
+            "private": "Privé",
+            "team": "Team",
+            "organization": "Organisatie",
+            "automaticHint": "Team zolang er een team aan gekoppeld is, anders de hele organisatie.",
+            "privateHint": "Alleen jij en de mensen die meedoen.",
+            "teamHint": "Ook de leden van de bijbehorende teams en van het bijbehorende Work.",
+            "organizationHint": "Iedereen in de organisatie.",
+            "saving": "Opslaan…",
+            "error": "De zichtbaarheid kon niet worden gewijzigd.",
+            "loadError": "De zichtbaarheid kon niet worden geladen."
+        },
+        "teams": {
+            "label": "Teams",
+            "none": "Deze organisatie heeft nog geen teams.",
+            "noneSet": "Niet in een team.",
+            "count": "In {count, plural, one {# team} other {# teams}}.",
+            "save": "Teams opslaan",
+            "saved": "Teams opgeslagen.",
+            "error": "De teams konden niet worden opgeslagen."
+        }
+    },
     "everConnect": {
         "provision": {
             "title": "Create your company in Ever Works",

@@ -12839,6 +12839,38 @@
             }
         }
     },
+    "recordVisibility": {
+        "tabs": {
+            "label": "Pokaż",
+            "mine": "Moje",
+            "shared": "Udostępnione mi",
+            "organization": "Organizacja"
+        },
+        "control": {
+            "label": "Widoczność",
+            "automatic": "Automatyczna",
+            "automaticWith": "Automatyczna ({value})",
+            "private": "Prywatna",
+            "team": "Zespół",
+            "organization": "Organizacja",
+            "automaticHint": "Zespół, dopóki jest przypisanie do zespołu, w przeciwnym razie cała organizacja.",
+            "privateHint": "Tylko Ty i osoby biorące udział.",
+            "teamHint": "Także członkowie przypisanych zespołów i powiązanego Work.",
+            "organizationHint": "Wszyscy w organizacji.",
+            "saving": "Zapisywanie…",
+            "error": "Nie udało się zmienić widoczności.",
+            "loadError": "Nie udało się wczytać widoczności."
+        },
+        "teams": {
+            "label": "Zespoły",
+            "none": "Ta organizacja nie ma jeszcze zespołów.",
+            "noneSet": "Nie przypisano do żadnego zespołu.",
+            "count": "Przypisano do {count, plural, one {# zespołu} few {# zespołów} many {# zespołów} other {# zespołu}}.",
+            "save": "Zapisz zespoły",
+            "saved": "Zespoły zapisane.",
+            "error": "Nie udało się zapisać zespołów."
+        }
+    },
     "everConnect": {
         "provision": {
             "title": "Create your company in Ever Works",

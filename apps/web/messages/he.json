@@ -12838,6 +12838,38 @@
             }
         }
     },
+    "recordVisibility": {
+        "tabs": {
+            "label": "הצגה",
+            "mine": "שלי",
+            "shared": "משותפים איתי",
+            "organization": "ארגון"
+        },
+        "control": {
+            "label": "נראות",
+            "automatic": "אוטומטי",
+            "automaticWith": "אוטומטי ({value})",
+            "private": "פרטי",
+            "team": "צוות",
+            "organization": "ארגון",
+            "automaticHint": "לצוות כל עוד הפריט משויך לצוות, אחרת לכל הארגון.",
+            "privateHint": "רק לך ולאנשים שמשתתפים בזה.",
+            "teamHint": "וגם לחברי הצוותים שלו ולחברי ה-Work שלו.",
+            "organizationHint": "לכל מי שנמצא בארגון.",
+            "saving": "שומר…",
+            "error": "לא ניתן היה לשנות את הנראות.",
+            "loadError": "לא ניתן היה לטעון את הנראות."
+        },
+        "teams": {
+            "label": "צוותים",
+            "none": "עדיין אין צוותים בארגון הזה.",
+            "noneSet": "לא משויך לצוות.",
+            "count": "{count, plural, one {משויך לצוות אחד} two {משויך לשני צוותים} other {משויך ל-# צוותים}}.",
+            "save": "שמור צוותים",
+            "saved": "הצוותים נשמרו.",
+            "error": "לא ניתן היה לשמור את הצוותים."
+        }
+    },
     "everConnect": {
         "provision": {
             "title": "Create your company in Ever Works",

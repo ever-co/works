@@ -12839,6 +12839,38 @@
             }
         }
     },
+    "recordVisibility": {
+        "tabs": {
+            "label": "Hiển thị",
+            "mine": "Của tôi",
+            "shared": "Được chia sẻ với tôi",
+            "organization": "Tổ chức"
+        },
+        "control": {
+            "label": "Phạm vi hiển thị",
+            "automatic": "Tự động",
+            "automaticWith": "Tự động ({value})",
+            "private": "Riêng tư",
+            "team": "Nhóm",
+            "organization": "Tổ chức",
+            "automaticHint": "Nhóm thấy được khi mục này thuộc một nhóm, nếu không thì toàn bộ tổ chức thấy được.",
+            "privateHint": "Chỉ bạn và những người tham gia.",
+            "teamHint": "Thêm cả thành viên thuộc các nhóm và Work của mục này.",
+            "organizationHint": "Mọi người trong tổ chức.",
+            "saving": "Đang lưu…",
+            "error": "Không thể thay đổi phạm vi hiển thị.",
+            "loadError": "Không thể tải phạm vi hiển thị."
+        },
+        "teams": {
+            "label": "Nhóm",
+            "none": "Tổ chức này chưa có nhóm nào.",
+            "noneSet": "Không thuộc nhóm nào.",
+            "count": "Thuộc {count, plural, other {# nhóm}}.",
+            "save": "Lưu nhóm",
+            "saved": "Đã lưu nhóm.",
+            "error": "Không thể lưu nhóm."
+        }
+    },
     "everConnect": {
         "provision": {
             "title": "Create your company in Ever Works",

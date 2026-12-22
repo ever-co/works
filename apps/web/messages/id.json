@@ -12839,6 +12839,38 @@
             }
         }
     },
+    "recordVisibility": {
+        "tabs": {
+            "label": "Tampilkan",
+            "mine": "Milik saya",
+            "shared": "Dibagikan kepada saya",
+            "organization": "Organisasi"
+        },
+        "control": {
+            "label": "Visibilitas",
+            "automatic": "Otomatis",
+            "automaticWith": "Otomatis ({value})",
+            "private": "Pribadi",
+            "team": "Tim",
+            "organization": "Organisasi",
+            "automaticHint": "Tim selama berada di sebuah Tim, jika tidak, seluruh organisasi.",
+            "privateHint": "Hanya Anda dan orang-orang yang ikut terlibat.",
+            "teamHint": "Juga anggota Tim-nya dan anggota Work-nya.",
+            "organizationHint": "Semua orang di organisasi.",
+            "saving": "Menyimpan…",
+            "error": "Visibilitas tidak dapat diubah.",
+            "loadError": "Visibilitas tidak dapat dimuat."
+        },
+        "teams": {
+            "label": "Tim",
+            "none": "Organisasi ini belum memiliki Tim.",
+            "noneSet": "Tidak berada di Tim mana pun.",
+            "count": "Berada di {count, plural, other {# Tim}}.",
+            "save": "Simpan Tim",
+            "saved": "Tim tersimpan.",
+            "error": "Tim tidak dapat disimpan."
+        }
+    },
     "everConnect": {
         "provision": {
             "title": "Create your company in Ever Works",

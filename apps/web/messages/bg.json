@@ -12838,6 +12838,38 @@
             }
         }
     },
+    "recordVisibility": {
+        "tabs": {
+            "label": "Показване",
+            "mine": "Моите",
+            "shared": "Споделени с мен",
+            "organization": "Организация"
+        },
+        "control": {
+            "label": "Видимост",
+            "automatic": "Автоматична",
+            "automaticWith": "Автоматична ({value})",
+            "private": "Частна",
+            "team": "Екип",
+            "organization": "Организация",
+            "automaticHint": "Екипът, докато е към екип, иначе цялата организация.",
+            "privateHint": "Само вие и хората, които участват.",
+            "teamHint": "Също и членовете на свързаните екипи и Work.",
+            "organizationHint": "Всички в организацията.",
+            "saving": "Запазване…",
+            "error": "Видимостта не можа да бъде променена.",
+            "loadError": "Видимостта не можа да бъде заредена."
+        },
+        "teams": {
+            "label": "Екипи",
+            "none": "Тази организация все още няма екипи.",
+            "noneSet": "Не е към никой екип.",
+            "count": "Към {count, plural, one {# екип} other {# екипа}}.",
+            "save": "Запази екипите",
+            "saved": "Екипите са запазени.",
+            "error": "Екипите не можаха да бъдат запазени."
+        }
+    },
     "everConnect": {
         "provision": {
             "title": "Create your company in Ever Works",

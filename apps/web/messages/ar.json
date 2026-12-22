@@ -12838,6 +12838,38 @@
             }
         }
     },
+    "recordVisibility": {
+        "tabs": {
+            "label": "عرض",
+            "mine": "الخاصة بي",
+            "shared": "المشتركة معي",
+            "organization": "المؤسسة"
+        },
+        "control": {
+            "label": "الرؤية",
+            "automatic": "تلقائي",
+            "automaticWith": "تلقائي ({value})",
+            "private": "خاص",
+            "team": "الفريق",
+            "organization": "المؤسسة",
+            "automaticHint": "للفريق ما دام مدرجًا ضمن فريق، وإلا فللمؤسسة بأكملها.",
+            "privateHint": "لك وللأشخاص المشاركين فقط.",
+            "teamHint": "وأيضًا لأعضاء الفرق المدرج ضمنها وأعضاء الـ Work التابع له.",
+            "organizationHint": "لكل من في المؤسسة.",
+            "saving": "جارٍ الحفظ…",
+            "error": "تعذّر تغيير الرؤية.",
+            "loadError": "تعذّر تحميل الرؤية."
+        },
+        "teams": {
+            "label": "الفرق",
+            "none": "لا توجد فرق في هذه المؤسسة بعد.",
+            "noneSet": "غير مدرج ضمن أي فريق.",
+            "count": "{count, plural, zero {غير مدرج ضمن أي فريق} one {مدرج ضمن فريق واحد} two {مدرج ضمن فريقين} few {مدرج ضمن # فرق} many {مدرج ضمن # فريقًا} other {مدرج ضمن # فريق}}.",
+            "save": "حفظ الفرق",
+            "saved": "تم حفظ الفرق.",
+            "error": "تعذّر حفظ الفرق."
+        }
+    },
     "everConnect": {
         "provision": {
             "title": "Create your company in Ever Works",

@@ -12839,6 +12839,38 @@
             }
         }
     },
+    "recordVisibility": {
+        "tabs": {
+            "label": "Göster",
+            "mine": "Benimkiler",
+            "shared": "Benimle paylaşılanlar",
+            "organization": "Kuruluş"
+        },
+        "control": {
+            "label": "Görünürlük",
+            "automatic": "Otomatik",
+            "automaticWith": "Otomatik ({value})",
+            "private": "Özel",
+            "team": "Ekip",
+            "organization": "Kuruluş",
+            "automaticHint": "Bir ekipte olduğu sürece Ekip, aksi hâlde tüm kuruluş.",
+            "privateHint": "Yalnızca siz ve katılan kişiler.",
+            "teamHint": "Ayrıca ekiplerinin ve Work'ünün üyeleri.",
+            "organizationHint": "Kuruluştaki herkes.",
+            "saving": "Kaydediliyor…",
+            "error": "Görünürlük değiştirilemedi.",
+            "loadError": "Görünürlük yüklenemedi."
+        },
+        "teams": {
+            "label": "Ekipler",
+            "none": "Bu kuruluşta henüz ekip yok.",
+            "noneSet": "Hiçbir ekipte değil.",
+            "count": "{count, plural, one {# ekipte} other {# ekipte}}.",
+            "save": "Ekipleri kaydet",
+            "saved": "Ekipler kaydedildi.",
+            "error": "Ekipler kaydedilemedi."
+        }
+    },
     "everConnect": {
         "provision": {
             "title": "Create your company in Ever Works",

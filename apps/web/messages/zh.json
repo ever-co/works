@@ -12839,6 +12839,38 @@
             }
         }
     },
+    "recordVisibility": {
+        "tabs": {
+            "label": "显示",
+            "mine": "我的",
+            "shared": "与我共享",
+            "organization": "组织"
+        },
+        "control": {
+            "label": "可见范围",
+            "automatic": "自动",
+            "automaticWith": "自动（{value}）",
+            "private": "私有",
+            "team": "团队",
+            "organization": "组织",
+            "automaticHint": "归属于某个团队时对团队可见，否则对整个组织可见。",
+            "privateHint": "仅您和参与者可见。",
+            "teamHint": "其所属团队和 Work 的成员也可见。",
+            "organizationHint": "组织中的所有人可见。",
+            "saving": "保存中…",
+            "error": "无法更改可见范围。",
+            "loadError": "无法加载可见范围。"
+        },
+        "teams": {
+            "label": "团队",
+            "none": "此组织还没有团队。",
+            "noneSet": "未归属任何团队。",
+            "count": "归属于 {count, plural, other {# 个团队}}。",
+            "save": "保存团队",
+            "saved": "团队已保存。",
+            "error": "无法保存团队。"
+        }
+    },
     "everConnect": {
         "provision": {
             "title": "Create your company in Ever Works",

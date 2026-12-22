@@ -12838,6 +12838,38 @@
             }
         }
     },
+    "recordVisibility": {
+        "tabs": {
+            "label": "Mostrar",
+            "mine": "Lo mío",
+            "shared": "Compartido conmigo",
+            "organization": "Organización"
+        },
+        "control": {
+            "label": "Visibilidad",
+            "automatic": "Automático",
+            "automaticWith": "Automático ({value})",
+            "private": "Privado",
+            "team": "Equipo",
+            "organization": "Organización",
+            "automaticHint": "Equipo mientras haya un equipo asignado; si no, toda la organización.",
+            "privateHint": "Solo tú y las personas que participan.",
+            "teamHint": "También los miembros de sus equipos y de su Work.",
+            "organizationHint": "Todas las personas de la organización.",
+            "saving": "Guardando…",
+            "error": "No se pudo cambiar la visibilidad.",
+            "loadError": "No se pudo cargar la visibilidad."
+        },
+        "teams": {
+            "label": "Equipos",
+            "none": "Esta organización aún no tiene equipos.",
+            "noneSet": "En ningún equipo.",
+            "count": "En {count, plural, one {# equipo} other {# equipos}}.",
+            "save": "Guardar equipos",
+            "saved": "Equipos guardados.",
+            "error": "No se pudieron guardar los equipos."
+        }
+    },
     "everConnect": {
         "provision": {
             "title": "Create your company in Ever Works",

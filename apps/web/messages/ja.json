@@ -12839,6 +12839,38 @@
             }
         }
     },
+    "recordVisibility": {
+        "tabs": {
+            "label": "表示",
+            "mine": "自分のもの",
+            "shared": "自分に共有されたもの",
+            "organization": "組織"
+        },
+        "control": {
+            "label": "公開範囲",
+            "automatic": "自動",
+            "automaticWith": "自動 ({value})",
+            "private": "非公開",
+            "team": "チーム",
+            "organization": "組織",
+            "automaticHint": "チームに属している間はチームに、それ以外の場合は組織全体に公開されます。",
+            "privateHint": "あなたと参加者だけが閲覧できます。",
+            "teamHint": "属しているチームと Work のメンバーも閲覧できます。",
+            "organizationHint": "組織の全員が閲覧できます。",
+            "saving": "保存中…",
+            "error": "公開範囲を変更できませんでした。",
+            "loadError": "公開範囲を読み込めませんでした。"
+        },
+        "teams": {
+            "label": "チーム",
+            "none": "この組織にはまだチームがありません。",
+            "noneSet": "どのチームにも属していません。",
+            "count": "{count, plural, other {# チーム}}に属しています。",
+            "save": "チームを保存",
+            "saved": "チームを保存しました。",
+            "error": "チームを保存できませんでした。"
+        }
+    },
     "everConnect": {
         "provision": {
             "title": "Create your company in Ever Works",

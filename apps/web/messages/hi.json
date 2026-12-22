@@ -12839,6 +12839,38 @@
             }
         }
     },
+    "recordVisibility": {
+        "tabs": {
+            "label": "दिखाएँ",
+            "mine": "मेरे",
+            "shared": "मेरे साथ साझा किए गए",
+            "organization": "संगठन"
+        },
+        "control": {
+            "label": "दृश्यता",
+            "automatic": "स्वचालित",
+            "automaticWith": "स्वचालित ({value})",
+            "private": "निजी",
+            "team": "टीम",
+            "organization": "संगठन",
+            "automaticHint": "जब तक यह किसी टीम में है तब तक टीम, नहीं तो पूरा संगठन।",
+            "privateHint": "केवल आप और इसमें भाग लेने वाले लोग।",
+            "teamHint": "साथ ही इसकी टीमों और इसके Work के सदस्य भी।",
+            "organizationHint": "संगठन के सभी लोग।",
+            "saving": "सहेजा जा रहा है…",
+            "error": "दृश्यता नहीं बदली जा सकी।",
+            "loadError": "दृश्यता लोड नहीं हो सकी।"
+        },
+        "teams": {
+            "label": "टीमें",
+            "none": "इस संगठन में अभी कोई टीम नहीं है।",
+            "noneSet": "किसी टीम में नहीं है।",
+            "count": "{count, plural, one {# टीम} other {# टीमों}} में है।",
+            "save": "टीमें सहेजें",
+            "saved": "टीमें सहेजी गईं।",
+            "error": "टीमें सहेजी नहीं जा सकीं।"
+        }
+    },
     "everConnect": {
         "provision": {
             "title": "Create your company in Ever Works",

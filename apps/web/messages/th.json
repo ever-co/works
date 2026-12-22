@@ -12839,6 +12839,38 @@
             }
         }
     },
+    "recordVisibility": {
+        "tabs": {
+            "label": "แสดง",
+            "mine": "ของฉัน",
+            "shared": "แชร์กับฉัน",
+            "organization": "องค์กร"
+        },
+        "control": {
+            "label": "การมองเห็น",
+            "automatic": "อัตโนมัติ",
+            "automaticWith": "อัตโนมัติ ({value})",
+            "private": "ส่วนตัว",
+            "team": "ทีม",
+            "organization": "องค์กร",
+            "automaticHint": "ทีมมองเห็นได้ขณะที่รายการนี้อยู่ในทีม มิฉะนั้นทั้งองค์กรจะมองเห็นได้",
+            "privateHint": "เฉพาะคุณและผู้ที่มีส่วนร่วมเท่านั้น",
+            "teamHint": "รวมถึงสมาชิกของทีมและของ Work ที่รายการนี้สังกัดด้วย",
+            "organizationHint": "ทุกคนในองค์กร",
+            "saving": "กำลังบันทึก…",
+            "error": "เปลี่ยนการมองเห็นไม่สำเร็จ",
+            "loadError": "โหลดการมองเห็นไม่สำเร็จ"
+        },
+        "teams": {
+            "label": "ทีม",
+            "none": "องค์กรนี้ยังไม่มีทีม",
+            "noneSet": "ไม่ได้อยู่ในทีมใด",
+            "count": "อยู่ใน {count, plural, other {# ทีม}}",
+            "save": "บันทึกทีม",
+            "saved": "บันทึกทีมแล้ว",
+            "error": "บันทึกทีมไม่สำเร็จ"
+        }
+    },
     "everConnect": {
         "provision": {
             "title": "Create your company in Ever Works",
