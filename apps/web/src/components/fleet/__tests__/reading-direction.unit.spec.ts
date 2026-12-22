@@ -38,3 +38,24 @@ describe('Reading direction of machine text on the Fleet pages', () => {
         expect(undirected).toEqual([]);
     });
 });
+
+/**
+ * Space, borders and round corners of one side follow the reading direction:
+ * `ms-1` between a word and its count stays between them on a Hebrew page,
+ * `ml-1` does not. A line that names its right-to-left variant is exempt.
+ */
+const ONE_SIDED =
+    /(?<![\w:-])(?:[\w-]+:)*(?:-?m[lr]-|p[lr]-|text-(?:left|right)\b|rounded-[lr]\b|border-[lr]\b)/;
+
+describe('Sides of the Fleet pages', () => {
+    it('names the start or the end instead of the left or the right', () => {
+        const oneSided = sources.flatMap(({ name, text }) =>
+            text
+                .split('\n')
+                .filter((line) => ONE_SIDED.test(line) && !line.includes('rtl:'))
+                .map((line) => `${name}: ${line.trim()}`),
+        );
+
+        expect(oneSided).toEqual([]);
+    });
+});

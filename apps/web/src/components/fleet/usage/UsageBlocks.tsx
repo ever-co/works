@@ -50,7 +50,7 @@ export function UsagePeriodControl({
                     aria-keyshortcuts={String(index + 1)}
                     onClick={() => onChange(period)}
                     className={cn(
-                        'px-3 py-1 text-xs first:rounded-l-md last:rounded-r-md',
+                        'px-3 py-1 text-xs first:rounded-s-md last:rounded-e-md',
                         period === days
                             ? 'bg-primary/10 font-medium text-text dark:text-text-dark'
                             : muted,
@@ -146,7 +146,7 @@ export function UsageByModel({
                         >
                             <button
                                 type="button"
-                                className="min-w-0 truncate text-left font-mono text-xs hover:underline"
+                                className="min-w-0 truncate text-start font-mono text-xs hover:underline"
                                 onClick={() => onModel(line.model)}
                             >
                                 {line.costCents === null

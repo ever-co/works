@@ -354,7 +354,7 @@ export function CheckoutsPanel({ mode, nodes, initial }: CheckoutsPanelProps) {
     return (
         <section className="space-y-4" data-testid={`fleet-checkouts-${mode}`}>
             <header className="flex flex-wrap items-center gap-2">
-                <h2 className="mr-auto text-sm font-semibold">
+                <h2 className="me-auto text-sm font-semibold">
                     {t(mode === 'hub' ? 'hub.title' : 'tab.title')}
                 </h2>
                 {mode === 'hub' && nodes.length > 1 ? (
@@ -383,7 +383,7 @@ export function CheckoutsPanel({ mode, nodes, initial }: CheckoutsPanelProps) {
                     title={canScan ? undefined : t('disabled.scan')}
                     data-testid="fleet-checkouts-scan"
                 >
-                    <ScanSearch className="mr-1 h-4 w-4" aria-hidden />
+                    <ScanSearch className="me-1 h-4 w-4" aria-hidden />
                     {scanning
                         ? t('actions.scanning')
                         : t(mode === 'hub' ? 'actions.scanAll' : 'actions.scan')}
@@ -401,7 +401,7 @@ export function CheckoutsPanel({ mode, nodes, initial }: CheckoutsPanelProps) {
                     title={t('disabled.scan')}
                     data-testid="fleet-checkouts-new"
                 >
-                    <Plus className="mr-1 h-4 w-4" aria-hidden />
+                    <Plus className="me-1 h-4 w-4" aria-hidden />
                     {t('actions.new')}
                 </Button>
                 <Button
@@ -411,7 +411,7 @@ export function CheckoutsPanel({ mode, nodes, initial }: CheckoutsPanelProps) {
                     aria-pressed={showBin}
                     data-testid="fleet-checkouts-bin-toggle"
                 >
-                    <Archive className="mr-1 h-4 w-4" aria-hidden />
+                    <Archive className="me-1 h-4 w-4" aria-hidden />
                     {t('bin.toggle', { count: bin })}
                 </Button>
             </header>
@@ -509,7 +509,7 @@ export function CheckoutsPanel({ mode, nodes, initial }: CheckoutsPanelProps) {
                                     {t('group.noWork')}
                                 </span>
                             ) : null}
-                            <span className="ml-auto text-xs text-text-muted dark:text-text-muted-dark">
+                            <span className="ms-auto text-xs text-text-muted dark:text-text-muted-dark">
                                 {t('group.count', {
                                     count: group.rows.length,
                                     computers: group.computers,
@@ -714,7 +714,7 @@ function CodeFolders({
                         {t('total', { size: total })}
                     </span>
                 ) : null}
-                <span className="ml-auto text-xs text-text-muted dark:text-text-muted-dark">
+                <span className="ms-auto text-xs text-text-muted dark:text-text-muted-dark">
                     {meta?.scannedAt
                         ? t('lastScan', {
                               age: formatAge(
@@ -873,7 +873,7 @@ function CheckoutRow({
                     nodeName={node?.name ?? ''}
                 />
             ) : null}
-            <span className="ml-auto flex flex-wrap items-center justify-end gap-1">
+            <span className="ms-auto flex flex-wrap items-center justify-end gap-1">
                 {confirming ? (
                     <>
                         <span className="text-xs">
@@ -922,7 +922,7 @@ function CheckoutRow({
                                 onClick={() => onAction(action)}
                                 data-testid={`fleet-checkout-${action}`}
                             >
-                                <Icon className="mr-1 h-3.5 w-3.5" aria-hidden />
+                                <Icon className="me-1 h-3.5 w-3.5" aria-hidden />
                                 {t(`actions.${action}`)}
                             </Button>
                         );

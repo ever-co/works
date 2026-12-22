@@ -115,7 +115,7 @@ export function OperationCard({
                 {reconnecting ? (
                     <span className="text-xs text-warning">{t('reconnecting')}</span>
                 ) : null}
-                <span className="ml-auto flex gap-1">
+                <span className="ms-auto flex gap-1">
                     {state === 'running' ? (
                         <Button
                             type="button"

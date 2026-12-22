@@ -601,7 +601,7 @@ export function InstallRunnersDialog({
                             )}
                             {form.mode === 'docker' && modes.includes('docker') ? (
                                 <div
-                                    className="mt-1 flex flex-col gap-1 pl-6"
+                                    className="mt-1 flex flex-col gap-1 ps-6"
                                     data-testid="fleet-runners-install-share"
                                 >
                                     <label className="inline-flex items-center gap-2">

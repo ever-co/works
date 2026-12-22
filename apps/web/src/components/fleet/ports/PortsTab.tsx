@@ -128,7 +128,7 @@ export default function PortsTab({ node }: FleetComputerTabProps) {
                 {t('title', { name: node.name })}
             </h2>
             <form
-                className="ml-auto flex items-center gap-2"
+                className="ms-auto flex items-center gap-2"
                 onSubmit={(event) => {
                     event.preventDefault();
                     submitField();
@@ -208,7 +208,7 @@ export default function PortsTab({ node }: FleetComputerTabProps) {
                 >
                     <span>{t('watchStopped', { port, name: node.name })}</span>
                     <Button
-                        className="ml-auto"
+                        className="ms-auto"
                         size="sm"
                         variant="ghost"
                         onClick={() =>
@@ -264,7 +264,7 @@ export default function PortsTab({ node }: FleetComputerTabProps) {
                         <li className="px-3 py-2 text-sm">
                             <button
                                 type="button"
-                                className="flex w-full items-center gap-2 text-left"
+                                className="flex w-full items-center gap-2 text-start"
                                 aria-expanded={showOthers}
                                 onClick={() => setShowOthers((value) => !value)}
                             >
@@ -304,7 +304,7 @@ export default function PortsTab({ node }: FleetComputerTabProps) {
                                 <ChevronRight className="h-4 w-4 rtl:rotate-180" aria-hidden />
                                 <span>{t('systemPorts', { count: groups.noise.length })}</span>
                                 <Button
-                                    className="ml-auto"
+                                    className="ms-auto"
                                     size="sm"
                                     variant="ghost"
                                     aria-expanded={showSystem}

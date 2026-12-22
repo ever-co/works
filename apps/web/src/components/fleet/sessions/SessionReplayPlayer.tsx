@@ -292,7 +292,7 @@ export function SessionReplayPlayer({
                             {formatPosition(position)} / {formatPosition(duration)}
                         </span>
                         <span
-                            className="ml-auto inline-flex items-center gap-1 text-xs"
+                            className="ms-auto inline-flex items-center gap-1 text-xs"
                             role="group"
                             aria-label={t('speed')}
                         >

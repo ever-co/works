@@ -107,7 +107,7 @@ export function ScheduleRunHistory({
                                     {hasOutput ? (
                                         <button
                                             type="button"
-                                            className="ml-2 underline"
+                                            className="ms-2 underline"
                                             onClick={() => setOpen(open === run.id ? null : run.id)}
                                         >
                                             {t('output')}
@@ -116,7 +116,7 @@ export function ScheduleRunHistory({
                                     {run.hasFullOutput && schedule.linkUp ? (
                                         <button
                                             type="button"
-                                            className="ml-2 underline"
+                                            className="ms-2 underline"
                                             onClick={() => void download(run)}
                                         >
                                             {t('fullOutput')}

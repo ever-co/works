@@ -77,7 +77,7 @@ export default function ServersBlock({ nodes }: FleetOverviewBlockProps) {
                     {t('otherPorts', { count: groups.other.length })}
                 </span>
             )}
-            <Link href={portsTab} className="ml-auto" aria-label={t('open')}>
+            <Link href={portsTab} className="ms-auto" aria-label={t('open')}>
                 <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden />
             </Link>
         </section>

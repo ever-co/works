@@ -108,7 +108,7 @@ export function TaskFleetBlock({
                             {endedAgo ? t('endedAgo', { ago: endedAgo }) : t('ended')}
                         </span>
                     )}
-                    <span className="ml-auto flex items-center gap-2">
+                    <span className="ms-auto flex items-center gap-2">
                         <Link
                             href={ROUTES.DASHBOARD_FLEET_SESSION(current.id)}
                             className="text-xs text-primary hover:underline"

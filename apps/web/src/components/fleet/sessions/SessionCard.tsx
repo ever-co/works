@@ -170,7 +170,7 @@ export function SessionCard({
                     </Link>
                 </div>
                 <span
-                    className="ml-auto flex items-center gap-1.5 shrink-0 text-xs text-text-muted dark:text-text-muted-dark"
+                    className="ms-auto flex items-center gap-1.5 shrink-0 text-xs text-text-muted dark:text-text-muted-dark"
                     data-testid="fleet-session-card-state"
                 >
                     <SessionStateGlyph glyph={glyph} />

@@ -245,7 +245,7 @@ export function SessionStartDialog({
 
     const radio = (selected: boolean, disabled: boolean) =>
         cn(
-            'flex items-center gap-2 rounded-md border px-3 py-2 text-sm text-left',
+            'flex items-center gap-2 rounded-md border px-3 py-2 text-sm text-start',
             selected ? 'border-primary bg-primary/5' : 'border-border dark:border-border-dark',
             disabled && 'opacity-50 cursor-not-allowed',
         );

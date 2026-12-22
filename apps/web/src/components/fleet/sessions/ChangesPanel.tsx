@@ -36,7 +36,7 @@ function ChangedFileRow({ file }: { file: FleetCheckoutChangedFile }) {
                 aria-expanded={open}
                 disabled={!file.patch}
                 className={cn(
-                    'w-full flex items-center gap-2 px-2.5 py-1.5 text-left',
+                    'w-full flex items-center gap-2 px-2.5 py-1.5 text-start',
                     'bg-surface-secondary/60 dark:bg-surface-secondary-dark/40',
                     file.patch
                         ? 'hover:bg-surface-secondary dark:hover:bg-surface-secondary-dark'
@@ -188,7 +188,7 @@ export function ChangesPanel({
                 role="dialog"
                 aria-label={t('title')}
                 onClick={(event) => event.stopPropagation()}
-                className="w-full max-w-2xl h-full overflow-y-auto bg-card dark:bg-card-primary-dark border-l border-border/60 dark:border-border-dark/60 p-4 space-y-3"
+                className="w-full max-w-2xl h-full overflow-y-auto bg-card dark:bg-card-primary-dark border-s border-border/60 dark:border-border-dark/60 p-4 space-y-3"
                 data-testid="fleet-changes-panel"
             >
                 <header className="flex items-center gap-2">

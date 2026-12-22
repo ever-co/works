@@ -83,20 +83,20 @@ export default function CloudUsageBlock(_props: Partial<FleetOverviewBlockProps>
                     })}
                 </p>
             ))}
-            <table className="mt-3 w-full text-left text-xs tabular-nums break-keep">
+            <table className="mt-3 w-full text-start text-xs tabular-nums break-keep">
                 <caption className="sr-only">{t('caption')}</caption>
                 <thead className="text-text-muted dark:text-text-muted-dark">
                     <tr>
-                        <th scope="col" className="py-1 pr-3 font-medium">
+                        <th scope="col" className="py-1 pe-3 font-medium">
                             {t('columns.name')}
                         </th>
-                        <th scope="col" className="py-1 pr-3 font-medium">
+                        <th scope="col" className="py-1 pe-3 font-medium">
                             {t('columns.where')}
                         </th>
-                        <th scope="col" className="py-1 pr-3 font-medium">
+                        <th scope="col" className="py-1 pe-3 font-medium">
                             {t('columns.hourly')}
                         </th>
-                        <th scope="col" className="py-1 pr-3 font-medium">
+                        <th scope="col" className="py-1 pe-3 font-medium">
                             {t('columns.month')}
                         </th>
                         <th scope="col" className="py-1 font-medium">
@@ -110,7 +110,7 @@ export default function CloudUsageBlock(_props: Partial<FleetOverviewBlockProps>
                             key={`${row.nodeId}:${row.destroyedAt ?? ''}`}
                             data-testid="fleet-cloud-usage-row"
                         >
-                            <td className="py-1 pr-3">
+                            <td className="py-1 pe-3">
                                 {row.destroyedAt
                                     ? t('destroyedName', {
                                           name: row.name,
@@ -118,13 +118,13 @@ export default function CloudUsageBlock(_props: Partial<FleetOverviewBlockProps>
                                       })
                                     : row.name}
                             </td>
-                            <td className="py-1 pr-3">
+                            <td className="py-1 pe-3">
                                 {[row.providerName, row.regionId, row.sizeLabel]
                                     .filter(Boolean)
                                     .join(' · ')}
                             </td>
-                            <td className="py-1 pr-3">{hourly(row.hourlyCents, currency)}</td>
-                            <td className="py-1 pr-3">{money(row.monthToDateCents, currency)}</td>
+                            <td className="py-1 pe-3">{hourly(row.hourlyCents, currency)}</td>
+                            <td className="py-1 pe-3">{money(row.monthToDateCents, currency)}</td>
                             <td className="py-1">
                                 {row.destroyedAt
                                     ? t('states.destroyed')

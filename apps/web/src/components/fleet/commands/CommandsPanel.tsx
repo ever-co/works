@@ -535,7 +535,7 @@ export default function CommandsPanel({ nodes, flags }: FleetHubTabProps) {
                                     type="button"
                                     onClick={() => void openRecent(entry.id)}
                                     dir="ltr"
-                                    className="max-w-[18rem] truncate rounded-l border border-border px-2 py-1 font-mono text-xs text-text hover:bg-black/5 dark:border-border-dark dark:text-text-dark dark:hover:bg-white/5"
+                                    className="max-w-[18rem] truncate rounded-l border rtl:rounded-l-none rtl:rounded-r border-border px-2 py-1 font-mono text-xs text-text hover:bg-black/5 dark:border-border-dark dark:text-text-dark dark:hover:bg-white/5"
                                     title={entry.command}
                                     data-testid="fleet-command-recent-item"
                                 >
@@ -545,7 +545,7 @@ export default function CommandsPanel({ nodes, flags }: FleetHubTabProps) {
                                     type="button"
                                     onClick={() => void onRerun(entry)}
                                     disabled={pending}
-                                    className="rounded-r border border-l-0 border-border px-1.5 text-xs text-text-muted hover:bg-black/5 disabled:opacity-50 dark:border-border-dark dark:text-text-muted-dark dark:hover:bg-white/5"
+                                    className="rounded-e border border-s-0 border-border px-1.5 text-xs text-text-muted hover:bg-black/5 disabled:opacity-50 dark:border-border-dark dark:text-text-muted-dark dark:hover:bg-white/5"
                                     aria-label={t('rerun.label', { command: entry.command })}
                                     title={t('rerun.action')}
                                     data-testid="fleet-command-recent-rerun"

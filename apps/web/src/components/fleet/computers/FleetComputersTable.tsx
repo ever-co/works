@@ -95,9 +95,9 @@ export function FleetComputersTable({
         <div className="relative overflow-x-auto rounded-lg border border-border dark:border-border-dark">
             <table className="w-full text-sm break-keep" data-testid="fleet-nodes-table">
                 <thead>
-                    <tr className="border-b border-border dark:border-border-dark bg-surface-secondary/40 dark:bg-surface-secondary-dark/40 text-left">
+                    <tr className="border-b border-border dark:border-border-dark bg-surface-secondary/40 dark:bg-surface-secondary-dark/40 text-start">
                         {favorites && (
-                            <th className="pl-4 pr-0 py-2.5 w-8 font-medium text-text-muted dark:text-text-muted-dark">
+                            <th className="ps-4 pe-0 py-2.5 w-8 font-medium text-text-muted dark:text-text-muted-dark">
                                 <span className="sr-only">{favorites.columnLabel}</span>
                             </th>
                         )}
@@ -145,7 +145,7 @@ export function FleetComputersTable({
                             data-testid={`fleet-node-row-${node.id}`}
                         >
                             {favorites && (
-                                <td className="pl-4 pr-0 py-3">{favorites.renderToggle(node)}</td>
+                                <td className="ps-4 pe-0 py-3">{favorites.renderToggle(node)}</td>
                             )}
                             <td className="px-4 py-3 font-medium text-text dark:text-text-dark">
                                 {favorites?.renderName ? favorites.renderName(node) : node.name}

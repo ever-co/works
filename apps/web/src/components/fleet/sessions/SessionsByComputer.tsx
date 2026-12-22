@@ -127,7 +127,7 @@ export default function SessionsByComputer({ nodes }: FleetHubTabProps) {
                             {online && (consents.manage || consents.work) && (
                                 <Link
                                     href={ROUTES.DASHBOARD_FLEET_COMPUTER(node.id, 'sessions')}
-                                    className="ml-auto text-xs font-medium text-primary hover:underline"
+                                    className="ms-auto text-xs font-medium text-primary hover:underline"
                                 >
                                     {t('byComputer.newSession')}
                                 </Link>

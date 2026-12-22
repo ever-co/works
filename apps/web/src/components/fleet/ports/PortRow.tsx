@@ -75,7 +75,7 @@ export function PortRow({
                     <Button
                         variant="ghost"
                         size="icon"
-                        className="ml-auto"
+                        className="ms-auto"
                         aria-label={t('removeWatch', { port: port.port })}
                         onClick={() => onRemoveWatch(port.port)}
                     >
@@ -156,7 +156,7 @@ export function PortRow({
             )}
             {port.stopped && <span className="text-xs font-medium">{t('stopped')}</span>}
 
-            <span className="ml-auto flex items-center gap-1">
+            <span className="ms-auto flex items-center gap-1">
                 {isWeb && list.tunnel?.available && (
                     <TunnelRowState
                         nodeId={nodeId}

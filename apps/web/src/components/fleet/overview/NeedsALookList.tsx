@@ -130,7 +130,7 @@ export function NeedsALookList({
                     className="text-xs font-semibold uppercase tracking-wide text-text-muted dark:text-text-muted-dark"
                 >
                     {t('heading')}
-                    {!failed && items.length > 0 && <span className="ml-1">({items.length})</span>}
+                    {!failed && items.length > 0 && <span className="ms-1">({items.length})</span>}
                     {/* Never "nothing" for a read that failed or was cut short. */}
                     {!failed && (
                         <span className="sr-only">{`. ${t(

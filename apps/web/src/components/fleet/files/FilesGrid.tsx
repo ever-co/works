@@ -133,7 +133,7 @@ export function FilesGrid({
                     />
                 </div>
                 <div role="columnheader">{t('name')}</div>
-                <div role="columnheader" className="text-right">
+                <div role="columnheader" className="text-end">
                     {t('size')}
                 </div>
                 <div role="columnheader">{t('modified')}</div>
@@ -256,7 +256,7 @@ export function FilesGrid({
                         </div>
                         <div
                             role="gridcell"
-                            className="text-right tabular-nums text-text-muted dark:text-text-muted-dark"
+                            className="text-end tabular-nums text-text-muted dark:text-text-muted-dark"
                         >
                             {entry.kind === 'file' ? formatFileBytes(entry.size) : ''}
                         </div>

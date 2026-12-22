@@ -71,7 +71,7 @@ export default function LastCommandBlock({ nodes }: FleetOverviewBlockProps) {
             </span>
             <Link
                 href={`${ROUTES.DASHBOARD_FLEET_COMMANDS}?node=${encodeURIComponent(node.id)}`}
-                className="ml-auto text-xs text-primary hover:underline"
+                className="ms-auto text-xs text-primary hover:underline"
             >
                 {t('open')}
             </Link>

@@ -21,14 +21,14 @@ export default function RunCommandMenuItem({ node, allowed = true }: FleetComput
         return (
             <DropdownMenuItem disabled>
                 <span
-                    className="flex flex-col items-start text-left"
+                    className="flex flex-col items-start text-start"
                     data-testid="fleet-computer-menu-run-command"
                 >
                     <span className="flex items-center gap-2">
                         <TerminalSquare className="h-4 w-4" aria-hidden="true" />
                         {t('runCommand')}
                     </span>
-                    <span className="pl-6 text-xs text-text-muted dark:text-text-muted-dark">
+                    <span className="ps-6 text-xs text-text-muted dark:text-text-muted-dark">
                         {t('notAllowed', { name: node.name })}
                     </span>
                 </span>

@@ -102,7 +102,7 @@ export function LogSourceTree({
                     data-source={source.id}
                     aria-current={isSelected ? 'true' : undefined}
                     onClick={(event) => onSelect(source.id, event.ctrlKey || event.metaKey)}
-                    className={`w-full flex items-center justify-between gap-2 px-2 py-1 rounded text-left text-xs transition-colors ${
+                    className={`w-full flex items-center justify-between gap-2 px-2 py-1 rounded text-start text-xs transition-colors ${
                         isSelected
                             ? 'bg-primary/10 text-primary dark:text-primary-dark'
                             : 'text-text dark:text-text-dark hover:bg-surface-hover dark:hover:bg-surface-hover-dark'
