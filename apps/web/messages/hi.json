@@ -6682,7 +6682,7 @@
                 "editDisplay": "डिस्प्ले संपादित करें",
                 "editDisplayDescription": "विशेष स्थिति टॉगल करें और डिस्प्ले क्रम सेट करें।",
                 "editContent": "Edit content",
-                "editContentDescription": "Edit the long-form markdown body for this item. Written to <slug>.md in the data repository.",
+                "editContentDescription": "Edit the long-form markdown body for this item. Written to '<'slug'>'.md in the data repository.",
                 "editContentSuccess": "Item content updated.",
                 "editContentFailed": "Failed to update item content.",
                 "editContentError": "An error occurred while updating item content.",

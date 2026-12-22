@@ -6908,7 +6908,7 @@
                 "editDisplay": "ערוך תצוגה",
                 "editDisplayDescription": "שנה סטטוס מומלץ וקבע סדר תצוגה.",
                 "editContent": "עריכת תוכן",
-                "editContentDescription": "ערוך את הגוף המפורט ב-Markdown עבור פריט זה. נכתב ל-<slug>.md במאגר הנתונים.",
+                "editContentDescription": "ערוך את הגוף המפורט ב-Markdown עבור פריט זה. נכתב ל-'<'slug'>'.md במאגר הנתונים.",
                 "editContentSuccess": "התוכן של הפריט עודכן.",
                 "editContentFailed": "עדכון תוכן הפריט נכשל.",
                 "editContentError": "אירעה שגיאה בעת עדכון תוכן הפריט.",

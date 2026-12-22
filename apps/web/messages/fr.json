@@ -6908,7 +6908,7 @@
                 "editDisplay": "Modifier l’affichage",
                 "editDisplayDescription": "Basculer le statut mis en avant et définir l’ordre d’affichage.",
                 "editContent": "Modifier le contenu",
-                "editContentDescription": "Modifier le corps Markdown long pour cet élément. Écrit dans <slug>.md dans le dépôt de données.",
+                "editContentDescription": "Modifier le corps Markdown long pour cet élément. Écrit dans '<'slug'>'.md dans le dépôt de données.",
                 "editContentSuccess": "Contenu de l'élément mis à jour.",
                 "editContentFailed": "Échec de la mise à jour du contenu de l'élément.",
                 "editContentError": "Une erreur s'est produite lors de la mise à jour du contenu de l'élément.",

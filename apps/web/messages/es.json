@@ -6908,7 +6908,7 @@
                 "editDisplay": "Editar visualización",
                 "editDisplayDescription": "Alterna el estado destacado y establece el orden de visualización.",
                 "editContent": "Editar contenido",
-                "editContentDescription": "Edita el cuerpo en formato Markdown para este elemento. Se escribe en <slug>.md en el repositorio de datos.",
+                "editContentDescription": "Edita el cuerpo en formato Markdown para este elemento. Se escribe en '<'slug'>'.md en el repositorio de datos.",
                 "editContentSuccess": "Contenido del elemento actualizado.",
                 "editContentFailed": "Error al actualizar el contenido del elemento.",
                 "editContentError": "Ocurrió un error al actualizar el contenido del elemento.",
