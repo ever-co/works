@@ -10,9 +10,10 @@ import {
     ComboboxOptions,
 } from '@headlessui/react';
 import { toast } from 'sonner';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { cn } from '@/lib/utils/cn';
 import { createBudget, updateBudget, deleteBudget } from '@/app/actions/dashboard/budgets';
+import { formatPeriodMonth } from '@/lib/api/credits.shared';
 import type { UsageSummary, WorkBudget, PerPluginSpend } from '@/lib/api/types-only';
 
 export interface BudgetEligiblePlugin {
@@ -54,6 +55,7 @@ export function BudgetsUsageClient({
     const tPlugin = useTranslations('dashboard.workDetail.settings.budgets.pluginCaps');
     const tBreakdown = useTranslations('dashboard.workDetail.settings.budgets.spendByPlugin');
     const tExport = useTranslations('dashboard.workDetail.settings.budgets.export');
+    const locale = useLocale();
     const [isPending, startTransition] = useTransition();
     const [isExporting, setIsExporting] = useState(false);
 
@@ -68,7 +70,9 @@ export function BudgetsUsageClient({
 
     const currency = globalBudget?.currency ?? initialSummary?.currency ?? 'usd';
     const totalSpendCents = initialSummary?.totalSpendCents ?? 0;
-    const periodLabel = initialSummary?.periodLabel ?? 'this period';
+    const periodLabel = initialSummary
+        ? formatPeriodMonth(initialSummary.periodStart, locale)
+        : 'this period';
     // EW-602 review fix (lint): wrap perPlugin in useMemo so the
     // pluginSpendById useMemo below has stable deps. Otherwise the
     // `?? []` fallback creates a new array reference each render and
