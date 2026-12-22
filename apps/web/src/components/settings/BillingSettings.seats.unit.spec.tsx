@@ -6,6 +6,7 @@ import type { SeatsState } from '@/lib/api/billing.shared';
 vi.mock('next-intl', () => ({
     useTranslations: () => (key: string, vars?: Record<string, unknown>) =>
         vars ? `${key}:${JSON.stringify(vars)}` : key,
+    useLocale: () => 'en',
 }));
 const { toastSuccess, toastError, updateSeats } = vi.hoisted(() => ({
     toastSuccess: vi.fn(),

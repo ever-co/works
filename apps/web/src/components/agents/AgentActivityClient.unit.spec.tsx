@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { NextIntlClientProvider } from 'next-intl';
 import { AgentActivityClient } from './AgentActivityClient';
 
 const listAgentRunsAction = vi.fn();
@@ -43,15 +44,17 @@ function makeDetail(index: number) {
 function renderFeed(total: number, focusRunId: string | null) {
     const all = Array.from({ length: total }, (_, i) => makeRun(i));
     return render(
-        <AgentActivityClient
-            agentId={AGENT_ID}
-            initial={{
-                data: all.slice(0, PAGE_SIZE),
-                meta: { total, limit: PAGE_SIZE, offset: 0 },
-            }}
-            initialEvents={[]}
-            focusRunId={focusRunId}
-        />,
+        <NextIntlClientProvider locale="de" messages={{}}>
+            <AgentActivityClient
+                agentId={AGENT_ID}
+                initial={{
+                    data: all.slice(0, PAGE_SIZE),
+                    meta: { total, limit: PAGE_SIZE, offset: 0 },
+                }}
+                initialEvents={[]}
+                focusRunId={focusRunId}
+            />
+        </NextIntlClientProvider>,
     );
 }
 
@@ -61,6 +64,13 @@ beforeEach(() => {
     vi.clearAllMocks();
     // jsdom implements neither; both are called on deep-link arrival.
     Element.prototype.scrollIntoView = vi.fn();
+});
+
+describe('AgentActivityClient dates', () => {
+    it('shows when a run started in the language of the page', () => {
+        renderFeed(1, null);
+        expect(runRow('run-0')).toHaveTextContent('01.01.2026');
+    });
 });
 
 describe('AgentActivityClient deep links', () => {

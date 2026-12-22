@@ -5,6 +5,7 @@ import { useState, useTransition } from 'react';
 import { useTranslations } from 'next-intl';
 import { CalendarClock, Trash2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { useDateTimeText } from '@/components/ui/show-datetime';
 import { cn } from '@/lib/utils/cn';
 import type { Task } from '@/lib/api/tasks';
 import { scheduleTaskAction, unscheduleTaskAction } from '@/app/actions/tasks';
@@ -109,6 +110,7 @@ export function TaskScheduleSection({ task }: { task: Task }) {
 
 function RunOncePanel({ task }: { task: Task }) {
     const t = useTranslations('dashboard.tasksPage.schedule');
+    const dateTimeText = useDateTimeText();
     const router = useRouter();
     const [pending, startTransition] = useTransition();
     const [error, setError] = useState<string | null>(null);
@@ -136,7 +138,7 @@ function RunOncePanel({ task }: { task: Task }) {
                 <div className="space-y-1">
                     <p className="text-[11px] text-warning">
                         {t('stillScheduled', {
-                            at: new Date(task.scheduledAt).toLocaleString(),
+                            at: dateTimeText(task.scheduledAt),
                         })}
                     </p>
                     <Button
@@ -163,6 +165,7 @@ function RunOncePanel({ task }: { task: Task }) {
 
 function ScheduledPanel({ task }: { task: Task }) {
     const t = useTranslations('dashboard.tasksPage.schedule');
+    const dateTimeText = useDateTimeText();
     const router = useRouter();
     const [runAt, setRunAt] = useState(toLocalInputValue(task.scheduledAt));
     const [pending, startTransition] = useTransition();
@@ -235,8 +238,8 @@ function ScheduledPanel({ task }: { task: Task }) {
             {task.scheduledAt && (
                 <p className="text-[11px] text-text-secondary dark:text-text-secondary-dark">
                     {task.scheduleClaimedAt
-                        ? t('firedAt', { at: new Date(task.scheduleClaimedAt).toLocaleString() })
-                        : t('armedFor', { at: new Date(task.scheduledAt).toLocaleString() })}
+                        ? t('firedAt', { at: dateTimeText(task.scheduleClaimedAt) })
+                        : t('armedFor', { at: dateTimeText(task.scheduledAt) })}
                 </p>
             )}
             <div className="flex items-center gap-2">

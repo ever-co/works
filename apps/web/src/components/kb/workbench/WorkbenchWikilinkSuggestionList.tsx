@@ -3,6 +3,7 @@
 import { useEffect, useImperativeHandle, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { cn } from '@/lib/utils/cn';
+import { useKbValueLabel } from '../use-kb-value-label';
 import type { WikilinkSuggestionItem } from './extensions/wikilink-suggestion';
 
 export interface WorkbenchWikilinkSuggestionListHandle {
@@ -36,6 +37,7 @@ export function WorkbenchWikilinkSuggestionList({
     ref,
 }: WorkbenchWikilinkSuggestionListProps) {
     const t = useTranslations('dashboard.workDetail.kb.workbench');
+    const valueLabel = useKbValueLabel();
     const [activeIndex, setActiveIndex] = useState(0);
 
     useEffect(() => {
@@ -123,7 +125,7 @@ export function WorkbenchWikilinkSuggestionList({
                                 >
                                     <span className="grow truncate">{item.title || item.path}</span>
                                     <span className="shrink-0 rounded-full bg-primary/10 px-2 py-0.5 text-[10px] font-medium uppercase tracking-wide text-primary dark:bg-primary/20">
-                                        {item.class}
+                                        {valueLabel('type', item.class)}
                                     </span>
                                 </button>
                             </li>

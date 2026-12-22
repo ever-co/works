@@ -1,7 +1,6 @@
 'use client';
 
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState, useTransition } from 'react';
-import { formatDistanceToNow } from 'date-fns';
 import {
     CheckCircle2,
     ChevronDown,
@@ -17,8 +16,8 @@ import {
     listAgentEventsAction,
     listAgentRunsAction,
 } from '@/app/actions/agents';
+import { ActivityTimestamp } from '@/components/activity-log/ActivityTimestamp';
 import { cn } from '@/lib/utils/cn';
-import { useMounted } from '@/lib/hooks/use-mounted';
 
 interface AgentRunRow {
     id: string;
@@ -204,11 +203,7 @@ const formatDuration = (ms: number | null): string => {
     return `${(ms / 1000).toFixed(1)}s`;
 };
 
-/**
- * Hydration-safe timestamp, mirroring ActivityTimestamp on /activity:
- * renders an empty <time> until mounted, then the locale-formatted
- * value (`stacked` = date over time, `relative` = "5 minutes ago").
- */
+/** When a run did something, as /activity shows it; a dash while it has not happened. */
 function Timestamp({
     value,
     variant = 'absolute',
@@ -218,31 +213,8 @@ function Timestamp({
     variant?: 'absolute' | 'relative' | 'stacked';
     className?: string;
 }) {
-    const mounted = useMounted();
     if (!value) return <span className={className}>—</span>;
-    if (!mounted) return <time dateTime={value} className={className} />;
-
-    const date = new Date(value);
-    const absolute = date.toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' });
-
-    return (
-        <time
-            dateTime={value}
-            title={variant === 'relative' ? absolute : undefined}
-            className={className}
-        >
-            {variant === 'relative' ? (
-                formatDistanceToNow(date, { addSuffix: true })
-            ) : variant === 'stacked' ? (
-                <span className="inline-flex flex-col leading-4 whitespace-nowrap">
-                    <span>{date.toLocaleDateString()}</span>
-                    <span>{date.toLocaleTimeString()}</span>
-                </span>
-            ) : (
-                absolute
-            )}
-        </time>
-    );
+    return <ActivityTimestamp value={value} variant={variant} className={className} />;
 }
 
 const TH_CLASS =

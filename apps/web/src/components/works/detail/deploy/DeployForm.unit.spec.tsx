@@ -15,7 +15,10 @@ const toast = vi.hoisted(() => ({ success: vi.fn(), error: vi.fn(), info: vi.fn(
 const router = vi.hoisted(() => ({ refresh: vi.fn() }));
 const translate = vi.hoisted(() => vi.fn((key: string) => key));
 
-vi.mock('next-intl', () => ({ useTranslations: () => translate }));
+vi.mock('next-intl', () => ({
+    useTranslations: () => translate,
+    useFormatter: () => ({ relativeTime: () => '2 hours ago' }),
+}));
 vi.mock('sonner', () => ({ toast }));
 vi.mock('@/i18n/navigation', () => ({
     Link: ({ children }: { children: React.ReactNode }) => <span>{children}</span>,
