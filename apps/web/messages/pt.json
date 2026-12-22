@@ -7456,9 +7456,9 @@
                     "enableBuildWorkflow": "Ativar o fluxo de trabalho de build"
                 },
                 "editAccessRequired": "Você precisa de acesso de edição a este App Work para fazer isso.",
-                "resultPullRequestMerged": "{count, plural, =1 {Pull request de sincronização mesclado (1 commit)} other {Pull request de sincronização mesclado (# commits)}}",
+                "resultPullRequestMerged": "{count, plural, one {Pull request de sincronização mesclado (# commit)} other {Pull request de sincronização mesclado (# commits)}}",
                 "workflowHold": {
-                    "title": "O repositório de origem alterou {count, plural, =1 {1 arquivo de fluxo de trabalho} other {# arquivos de fluxo de trabalho}}. Nada foi sincronizado.",
+                    "title": "O repositório de origem alterou {count, plural, one {# arquivo de fluxo de trabalho} other {# arquivos de fluxo de trabalho}}. Nada foi sincronizado.",
                     "incomplete": "As alterações do repositório de origem são grandes demais para verificar cada arquivo em busca de mudanças em fluxos de trabalho. Nada foi sincronizado.",
                     "explain": "A sincronização permite que esses fluxos de trabalho sejam executados neste repositório com os segredos dele. Revise as alterações primeiro.",
                     "review": "Revisar as alterações",
