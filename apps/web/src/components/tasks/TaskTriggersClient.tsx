@@ -631,7 +631,7 @@ export function TaskTriggersClient({
             <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
                 <DialogContent className="max-h-[85vh] overflow-y-auto">
                     <DialogHeader>
-                        <h2 className="text-lg font-semibold text-text-primary dark:text-text-primary-dark">
+                        <h2 className="text-lg font-semibold text-text dark:text-text-dark">
                             {editing ? t('editTitle') : t('createTitle')}
                         </h2>
                         <DialogDescription>
@@ -640,7 +640,7 @@ export function TaskTriggersClient({
                     </DialogHeader>
                     <div className="space-y-4">
                         <div>
-                            <label className="mb-1 block text-sm font-medium text-text-primary dark:text-text-primary-dark">
+                            <label className="mb-1 block text-sm font-medium text-text dark:text-text-dark">
                                 {t('form.name')}
                             </label>
                             <Input
@@ -652,7 +652,7 @@ export function TaskTriggersClient({
                             />
                         </div>
                         <div>
-                            <label className="mb-1 block text-sm font-medium text-text-primary dark:text-text-primary-dark">
+                            <label className="mb-1 block text-sm font-medium text-text dark:text-text-dark">
                                 {t('form.description')}
                             </label>
                             <Textarea
@@ -664,7 +664,7 @@ export function TaskTriggersClient({
                             />
                         </div>
                         <div>
-                            <label className="mb-1 block text-sm font-medium text-text-primary dark:text-text-primary-dark">
+                            <label className="mb-1 block text-sm font-medium text-text dark:text-text-dark">
                                 {t('form.source')}
                             </label>
                             {editing ? (
@@ -765,7 +765,7 @@ export function TaskTriggersClient({
                             </div>
                         ) : null}
                         <div>
-                            <label className="mb-1 block text-sm font-medium text-text-primary dark:text-text-primary-dark">
+                            <label className="mb-1 block text-sm font-medium text-text dark:text-text-dark">
                                 {t('form.mode')}
                             </label>
                             {editing ? (
@@ -788,7 +788,7 @@ export function TaskTriggersClient({
                         </div>
                         {form.mode === 'single-task' ? (
                             <div>
-                                <label className="mb-1 block text-sm font-medium text-text-primary dark:text-text-primary-dark">
+                                <label className="mb-1 block text-sm font-medium text-text dark:text-text-dark">
                                     {t('form.agentPrompt')}
                                 </label>
                                 <Textarea
@@ -805,7 +805,7 @@ export function TaskTriggersClient({
                             </div>
                         ) : null}
                         <div>
-                            <label className="mb-1 block text-sm font-medium text-text-primary dark:text-text-primary-dark">
+                            <label className="mb-1 block text-sm font-medium text-text dark:text-text-dark">
                                 {t('form.taskTitle')}
                             </label>
                             <Input
@@ -819,7 +819,7 @@ export function TaskTriggersClient({
                             </p>
                         </div>
                         <div>
-                            <label className="mb-1 block text-sm font-medium text-text-primary dark:text-text-primary-dark">
+                            <label className="mb-1 block text-sm font-medium text-text dark:text-text-dark">
                                 {t('form.taskDescription')}
                             </label>
                             <Textarea
@@ -831,7 +831,7 @@ export function TaskTriggersClient({
                             />
                         </div>
                         <div>
-                            <label className="mb-1 block text-sm font-medium text-text-primary dark:text-text-primary-dark">
+                            <label className="mb-1 block text-sm font-medium text-text dark:text-text-dark">
                                 {t('form.templateSlug')}
                             </label>
                             <Input
@@ -845,7 +845,7 @@ export function TaskTriggersClient({
                             </p>
                         </div>
                         <div>
-                            <label className="mb-1 block text-sm font-medium text-text-primary dark:text-text-primary-dark">
+                            <label className="mb-1 block text-sm font-medium text-text dark:text-text-dark">
                                 {t('form.agent')}
                             </label>
                             <Select
@@ -868,7 +868,7 @@ export function TaskTriggersClient({
                             ) : null}
                         </div>
                         <div>
-                            <label className="mb-1 block text-sm font-medium text-text-primary dark:text-text-primary-dark">
+                            <label className="mb-1 block text-sm font-medium text-text dark:text-text-dark">
                                 {t('form.variables')}
                             </label>
                             <Textarea
@@ -893,7 +893,7 @@ export function TaskTriggersClient({
                         </div>
                         <div className="grid gap-3 sm:grid-cols-2">
                             <div>
-                                <label className="mb-1 block text-sm font-medium text-text-primary dark:text-text-primary-dark">
+                                <label className="mb-1 block text-sm font-medium text-text dark:text-text-dark">
                                     {t('form.autoStart')}
                                 </label>
                                 <Select
@@ -908,7 +908,7 @@ export function TaskTriggersClient({
                                 </Select>
                             </div>
                             <div>
-                                <label className="mb-1 block text-sm font-medium text-text-primary dark:text-text-primary-dark">
+                                <label className="mb-1 block text-sm font-medium text-text dark:text-text-dark">
                                     {t('form.replayWindow')}
                                 </label>
                                 <Input
@@ -1043,7 +1043,7 @@ function TriggerSecretReveal({ reveal, apiBaseUrl, onClose }: TriggerSecretRevea
         <Dialog open={reveal !== null} onOpenChange={(open) => (!open ? onClose() : undefined)}>
             <DialogContent>
                 <DialogHeader>
-                    <h2 className="text-lg font-semibold text-text-primary dark:text-text-primary-dark">
+                    <h2 className="text-lg font-semibold text-text dark:text-text-dark">
                         {t('title')}
                     </h2>
                     <DialogDescription>{t('warning')}</DialogDescription>

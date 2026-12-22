@@ -156,7 +156,7 @@ export function TriggersManager({ createRef }: { createRef?: RefObject<(() => vo
         <div className="mt-8">
             <div className="mb-4 flex items-center justify-between">
                 <div>
-                    <h3 className="flex items-center gap-2 text-sm font-semibold text-text-primary dark:text-text-primary-dark">
+                    <h3 className="flex items-center gap-2 text-sm font-semibold text-text dark:text-text-dark">
                         <Webhook className="h-4 w-4" />
                         {t('title')}
                     </h3>
@@ -191,7 +191,7 @@ export function TriggersManager({ createRef }: { createRef?: RefObject<(() => vo
                             >
                                 <div className="min-w-0">
                                     <div className="flex items-center gap-2">
-                                        <span className="truncate text-sm font-medium text-text-primary dark:text-text-primary-dark">
+                                        <span className="truncate text-sm font-medium text-text dark:text-text-dark">
                                             {row.name}
                                         </span>
                                         <span
@@ -270,14 +270,14 @@ export function TriggersManager({ createRef }: { createRef?: RefObject<(() => vo
             <Dialog open={createOpen} onOpenChange={setCreateOpen}>
                 <DialogContent>
                     <DialogHeader>
-                        <h2 className="text-lg font-semibold text-text-primary dark:text-text-primary-dark">
+                        <h2 className="text-lg font-semibold text-text dark:text-text-dark">
                             {t('createTitle')}
                         </h2>
                         <DialogDescription>{t('createDescription')}</DialogDescription>
                     </DialogHeader>
                     <div className="space-y-4">
                         <div>
-                            <label className="mb-1 block text-sm font-medium text-text-primary dark:text-text-primary-dark">
+                            <label className="mb-1 block text-sm font-medium text-text dark:text-text-dark">
                                 {t('form.name')}
                             </label>
                             <Input
@@ -288,7 +288,7 @@ export function TriggersManager({ createRef }: { createRef?: RefObject<(() => vo
                             />
                         </div>
                         <div>
-                            <label className="mb-1 block text-sm font-medium text-text-primary dark:text-text-primary-dark">
+                            <label className="mb-1 block text-sm font-medium text-text dark:text-text-dark">
                                 {t('form.description')}
                             </label>
                             <Textarea
@@ -300,7 +300,7 @@ export function TriggersManager({ createRef }: { createRef?: RefObject<(() => vo
                             />
                         </div>
                         <div>
-                            <label className="mb-1 block text-sm font-medium text-text-primary dark:text-text-primary-dark">
+                            <label className="mb-1 block text-sm font-medium text-text dark:text-text-dark">
                                 {t('form.taskTitle')}
                             </label>
                             <Input
@@ -380,7 +380,7 @@ function SecretReveal({ reveal, origin, onClose }: SecretRevealProps) {
         <Dialog open={reveal !== null} onOpenChange={(open) => (!open ? onClose() : undefined)}>
             <DialogContent>
                 <DialogHeader>
-                    <h2 className="text-lg font-semibold text-text-primary dark:text-text-primary-dark">
+                    <h2 className="text-lg font-semibold text-text dark:text-text-dark">
                         {t('reveal.title')}
                     </h2>
                     <DialogDescription>{t('reveal.warning')}</DialogDescription>
