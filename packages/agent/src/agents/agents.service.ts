@@ -33,7 +33,7 @@ import {
     type AgentRunTriggerKind,
 } from '../entities/agent-run.entity';
 import { InjectRepository } from '@nestjs/typeorm';
-import { In, IsNull, Repository } from 'typeorm';
+import { In, Repository } from 'typeorm';
 import { Work } from '../entities/work.entity';
 import { Mission } from '../entities/mission.entity';
 import { WorkProposal } from '../entities/work-proposal.entity';
@@ -42,6 +42,7 @@ import { Environment } from '../entities/environment.entity';
 import { AgentRepository, type ListAgentsFilter } from '../database/repositories/agent.repository';
 import { AgentMembershipRepository } from '../database/repositories/agent-membership.repository';
 import { AgentBudgetRepository } from '../database/repositories/agent-budget.repository';
+import { addInsertionOrderTieBreak } from '../database/insertion-order';
 import type { AgentBudget, AgentBudgetIntervalUnit } from '../entities/agent-budget.entity';
 import { AgentAttachmentRepository } from '../database/repositories/attachment.repositories';
 import { config } from '../config';
@@ -1271,12 +1272,27 @@ export class AgentsService {
         const stuckTimeoutMs = config.agents.getStuckTimeoutMinutes() * 60_000;
         const claimAgeMs = Date.now() - agent.lastRunAt.getTime();
         if (claimAgeMs >= stuckTimeoutMs) return false;
-        return this.agentRunRepo.existsBy({
-            agentId: agent.id,
-            triggerKind: In(CLAIMING_RUN_KINDS),
-            status: In(UNFINISHED_RUN_STATUSES),
-            queuedReason: IsNull(),
+        const latestRun = await this.findLatestClaimingRun(this.agentRunRepo, agent.id);
+        if (!latestRun) return false;
+        const isUnfinished = UNFINISHED_RUN_STATUSES.includes(latestRun.status);
+        const isParked = Boolean(latestRun.queuedReason);
+        return isUnfinished && !isParked;
+    }
+
+    /**
+     * Only the latest claim counts: the row of a run whose worker died stays
+     * unfinished for hours after the stuck sweep gave the Agent back.
+     */
+    private findLatestClaimingRun(
+        runs: Repository<AgentRun>,
+        agentId: string,
+    ): Promise<AgentRun | null> {
+        const newestFirst = runs.createQueryBuilder('run').setFindOptions({
+            where: { agentId, triggerKind: In(CLAIMING_RUN_KINDS) },
+            order: { createdAt: 'DESC' },
+            take: 1,
         });
+        return addInsertionOrderTieBreak(newestFirst, 'DESC').getOne();
     }
 
     /**
