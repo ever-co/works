@@ -83,38 +83,48 @@ function cronStep(field: string, max: number): number | null {
     return numberIn(field.slice(2), 1, max);
 }
 
+/** A schedule that repeats within the day: every so many minutes or hours. */
+function parseCronStep(minuteField: string, hourField: string): Cadence | null {
+    const minute = numberIn(minuteField, 0, 59);
+    if (minute !== null) {
+        const hours = cronStep(hourField, 23);
+        return hours === null ? null : every(hours, 'hours');
+    }
+    const minutes = cronStep(minuteField, 59);
+    const isEveryHour = hourField === '*';
+    return minutes !== null && isEveryHour ? every(minutes, 'minutes') : null;
+}
+
+function parseCronDay(dayField: string, weekdayField: string, at: string): Cadence | null {
+    if (dayField === '*') {
+        const days = cronDays(weekdayField);
+        return days && { kind: 'weekdays', weeks: 1, days, at };
+    }
+    const day = numberIn(dayField, 1, 31);
+    const isAnyWeekday = weekdayField === '*';
+    return day !== null && isAnyWeekday ? { kind: 'monthDay', day, at } : null;
+}
+
+function cronTime(minuteField: string, hourField: string): string | null {
+    const minute = numberIn(minuteField, 0, 59);
+    const hour = numberIn(hourField, 0, 23);
+    if (minute === null || hour === null) {
+        return null;
+    }
+    return timeOfDay(hour, minute);
+}
+
 function parseCron(fields: string[]): Cadence | null {
     const [minuteField, hourField, dayField, monthField, weekdayField] = fields;
     if (monthField !== '*') {
         return null;
     }
     const isEveryDay = dayField === '*' && weekdayField === '*';
-    const minute = numberIn(minuteField, 0, 59);
-    const hour = numberIn(hourField, 0, 23);
-
-    if (minute === null) {
-        const step = cronStep(minuteField, 59);
-        const isEveryHour = hourField === '*' && isEveryDay;
-        return step !== null && isEveryHour ? every(step, 'minutes') : null;
+    const at = cronTime(minuteField, hourField);
+    if (at === null) {
+        return isEveryDay ? parseCronStep(minuteField, hourField) : null;
     }
-    if (hour === null) {
-        const step = cronStep(hourField, 23);
-        return step !== null && isEveryDay ? every(step, 'hours') : null;
-    }
-
-    const at = timeOfDay(hour, minute);
-    if (isEveryDay) {
-        return every(1, 'days', at);
-    }
-    if (dayField === '*') {
-        const days = cronDays(weekdayField);
-        return days && { kind: 'weekdays', weeks: 1, days, at };
-    }
-    const monthDay = numberIn(dayField, 1, 31);
-    if (monthDay === null || weekdayField !== '*') {
-        return null;
-    }
-    return { kind: 'monthDay', day: monthDay, at };
+    return isEveryDay ? every(1, 'days', at) : parseCronDay(dayField, weekdayField, at);
 }
 
 function ruleParts(rule: string): Map<string, string> | null {
@@ -150,33 +160,53 @@ function ruleTime(parts: Map<string, string>): string | null | undefined {
     return timeOfDay(hour, minute);
 }
 
-function parseRule(rule: string): Cadence | null {
-    const parts = ruleParts(rule);
-    const unit = parts && RULE_UNITS[parts.get('FREQ') ?? ''];
-    if (!parts || !unit) {
-        return null;
-    }
+interface RuleBase {
+    unit: CadenceUnit;
+    count: number;
+    at: string | null;
+}
+
+function ruleBase(parts: Map<string, string>): RuleBase | null {
+    const unit = RULE_UNITS[parts.get('FREQ') ?? ''];
     const count = numberIn(parts.get('INTERVAL') ?? '1', 1, 999);
     const at = ruleTime(parts);
-    if (count === null || at === undefined) {
+    if (!unit || count === null || at === undefined) {
         return null;
     }
+    return { unit, count, at };
+}
 
-    const dayField = parts.get('BYDAY');
-    const monthDayField = parts.get('BYMONTHDAY');
-    if (dayField === undefined && monthDayField === undefined) {
-        const isShorterThanADay = unit === 'minutes' || unit === 'hours';
-        return isShorterThanADay && at !== null ? null : every(count, unit, at);
+function weeklyRule(dayField: string, { unit, count, at }: RuleBase): Cadence | null {
+    const days = unit === 'weeks' ? ruleDays(dayField) : null;
+    return days && { kind: 'weekdays', weeks: count, days, at };
+}
+
+function monthlyRule(dayField: string, { unit, count, at }: RuleBase): Cadence | null {
+    const isEveryMonth = unit === 'months' && count === 1;
+    const day = numberIn(dayField, 1, 31);
+    return isEveryMonth && day !== null ? { kind: 'monthDay', day, at } : null;
+}
+
+function plainRule({ unit, count, at }: RuleBase): Cadence | null {
+    const isWithinTheDay = unit === 'minutes' || unit === 'hours';
+    return isWithinTheDay && at !== null ? null : every(count, unit, at);
+}
+
+function parseRule(rule: string): Cadence | null {
+    const parts = ruleParts(rule);
+    const base = parts && ruleBase(parts);
+    if (!base) {
+        return null;
     }
-    if (dayField !== undefined && monthDayField === undefined && unit === 'weeks') {
-        const days = ruleDays(dayField);
-        return days && { kind: 'weekdays', weeks: count, days, at };
+    const weekdays = parts.get('BYDAY');
+    const monthDay = parts.get('BYMONTHDAY');
+    if (weekdays !== undefined && monthDay !== undefined) {
+        return null;
     }
-    if (monthDayField !== undefined && dayField === undefined && unit === 'months' && count === 1) {
-        const day = numberIn(monthDayField, 1, 31);
-        return day === null ? null : { kind: 'monthDay', day, at };
+    if (weekdays !== undefined) {
+        return weeklyRule(weekdays, base);
     }
-    return null;
+    return monthDay === undefined ? plainRule(base) : monthlyRule(monthDay, base);
 }
 
 /** The named intervals of a Work, `90m` of a data sync and `every 30 min` of a computer. */
