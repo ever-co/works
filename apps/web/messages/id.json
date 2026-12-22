@@ -7192,12 +7192,12 @@
                     "confirm": "Sync anyway? These workflows can run with this repository's secrets.",
                     "confirmYes": "Yes, sync anyway",
                     "cancel": "Cancel",
-                    "ownerOnly": "Only the Work owner can accept upstream workflow changes.",
-                    "released": "The Work owner accepted these upstream workflow changes {ago}.",
-                    "confirmationRequired": "Upstream changed workflow files. The Work owner must review them before this App Work can sync.",
+                    "ownerOnly": "Hanya pemilik Work atau salah satu pemilik organisasinya yang dapat menerima perubahan alur kerja dari repositori sumber.",
+                    "released": "Perubahan alur kerja dari repositori sumber ini diterima {ago}.",
+                    "confirmationRequired": "Repositori sumber mengubah file alur kerja. Pemilik Work atau salah satu pemilik organisasinya harus meninjaunya sebelum App Work ini dapat disinkronkan.",
                     "changed": "Upstream moved since you reviewed it. Review the new changes first.",
                     "noHold": "No upstream workflow change is waiting for review.",
-                    "ownerRequired": "Only the Work owner can accept upstream workflow changes."
+                    "ownerRequired": "Hanya pemilik Work atau salah satu pemilik organisasinya yang dapat menerima perubahan alur kerja dari repositori sumber."
                 }
             },
             "settings": {
@@ -8962,7 +8962,7 @@
                     },
                     "diskFull": {
                         "title": "Kehabisan ruang disk",
-                        "suggestion": "Aktifkan \"Reclaim runner disk\" di pengaturan build, atau perkecil konteks build dengan file .dockerignore."
+                        "suggestion": "Aktifkan “Kosongkan disk runner sebelum build” di pengaturan build, atau perkecil konteks build dengan file .dockerignore."
                     },
                     "dockerfileError": {
                         "title": "Dockerfile gagal pada langkah {step} dari {total}",

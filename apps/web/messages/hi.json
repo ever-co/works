@@ -7192,12 +7192,12 @@
                     "confirm": "Sync anyway? These workflows can run with this repository's secrets.",
                     "confirmYes": "Yes, sync anyway",
                     "cancel": "Cancel",
-                    "ownerOnly": "Only the Work owner can accept upstream workflow changes.",
-                    "released": "The Work owner accepted these upstream workflow changes {ago}.",
-                    "confirmationRequired": "Upstream changed workflow files. The Work owner must review them before this App Work can sync.",
+                    "ownerOnly": "केवल Work का मालिक या उसके संगठन का कोई मालिक ही स्रोत रिपॉज़िटरी के वर्कफ़्लो बदलाव स्वीकार कर सकता है।",
+                    "released": "स्रोत रिपॉज़िटरी के ये वर्कफ़्लो बदलाव स्वीकार किए गए: {ago}।",
+                    "confirmationRequired": "स्रोत रिपॉज़िटरी ने वर्कफ़्लो फ़ाइलें बदलीं। इस App Work के सिंक हो सकने से पहले Work के मालिक या उसके संगठन के किसी मालिक को उनकी समीक्षा करनी होगी।",
                     "changed": "Upstream moved since you reviewed it. Review the new changes first.",
                     "noHold": "No upstream workflow change is waiting for review.",
-                    "ownerRequired": "Only the Work owner can accept upstream workflow changes."
+                    "ownerRequired": "केवल Work का मालिक या उसके संगठन का कोई मालिक ही स्रोत रिपॉज़िटरी के वर्कफ़्लो बदलाव स्वीकार कर सकता है।"
                 }
             },
             "settings": {
@@ -8962,7 +8962,7 @@
                     },
                     "diskFull": {
                         "title": "डिस्क स्थान समाप्त हो गया",
-                        "suggestion": "बिल्ड सेटिंग्स में \"Reclaim runner disk\" चालू करें, या .dockerignore फ़ाइल से बिल्ड संदर्भ छोटा करें।"
+                        "suggestion": "बिल्ड सेटिंग्स में “बिल्ड से पहले रनर की डिस्क खाली करें” चालू करें, या .dockerignore फ़ाइल से बिल्ड संदर्भ छोटा करें।"
                     },
                     "dockerfileError": {
                         "title": "Dockerfile {total} में से चरण {step} पर विफल हुई",

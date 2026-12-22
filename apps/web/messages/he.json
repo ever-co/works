@@ -7418,12 +7418,12 @@
                     "confirm": "Sync anyway? These workflows can run with this repository's secrets.",
                     "confirmYes": "Yes, sync anyway",
                     "cancel": "Cancel",
-                    "ownerOnly": "Only the Work owner can accept upstream workflow changes.",
-                    "released": "The Work owner accepted these upstream workflow changes {ago}.",
-                    "confirmationRequired": "Upstream changed workflow files. The Work owner must review them before this App Work can sync.",
+                    "ownerOnly": "רק הבעלים של ה-Work או אחד הבעלים של הארגון שלו יכולים לקבל שינויים בתהליכי עבודה ממאגר המקור.",
+                    "released": "השינויים האלה בתהליכי העבודה ממאגר המקור התקבלו {ago}.",
+                    "confirmationRequired": "מאגר המקור שינה קובצי תהליך עבודה. הבעלים של ה-Work או אחד הבעלים של הארגון שלו חייבים לבדוק אותם לפני שאפשר לסנכרן את ה-App Work הזה.",
                     "changed": "Upstream moved since you reviewed it. Review the new changes first.",
                     "noHold": "No upstream workflow change is waiting for review.",
-                    "ownerRequired": "Only the Work owner can accept upstream workflow changes."
+                    "ownerRequired": "רק הבעלים של ה-Work או אחד הבעלים של הארגון שלו יכולים לקבל שינויים בתהליכי עבודה ממאגר המקור."
                 }
             },
             "settings": {
@@ -9188,7 +9188,7 @@
                     },
                     "diskFull": {
                         "title": "נגמר שטח הדיסק",
-                        "suggestion": "הפעל את \"Reclaim runner disk\" בהגדרות הבנייה, או צמצם את הקשר הבנייה באמצעות קובץ .dockerignore."
+                        "suggestion": "הפעל את \"פנה את הדיסק של ה-runner לפני הבנייה\" בהגדרות הבנייה, או צמצם את הקשר הבנייה באמצעות קובץ .dockerignore."
                     },
                     "dockerfileError": {
                         "title": "ה-Dockerfile נכשל בשלב {step} מתוך {total}",

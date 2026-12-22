@@ -7192,12 +7192,12 @@
                     "confirm": "Sync anyway? These workflows can run with this repository's secrets.",
                     "confirmYes": "Yes, sync anyway",
                     "cancel": "Cancel",
-                    "ownerOnly": "Only the Work owner can accept upstream workflow changes.",
-                    "released": "The Work owner accepted these upstream workflow changes {ago}.",
-                    "confirmationRequired": "Upstream changed workflow files. The Work owner must review them before this App Work can sync.",
+                    "ownerOnly": "Chỉ chủ sở hữu Work hoặc một Chủ sở hữu của tổ chức chứa Work đó mới có thể chấp nhận các thay đổi quy trình làm việc từ kho nguồn.",
+                    "released": "Các thay đổi quy trình làm việc từ kho nguồn này đã được chấp nhận {ago}.",
+                    "confirmationRequired": "Kho nguồn đã thay đổi các tệp quy trình làm việc. Chủ sở hữu Work hoặc một Chủ sở hữu của tổ chức chứa Work đó phải xem lại các tệp này trước khi App Work này có thể đồng bộ.",
                     "changed": "Upstream moved since you reviewed it. Review the new changes first.",
                     "noHold": "No upstream workflow change is waiting for review.",
-                    "ownerRequired": "Only the Work owner can accept upstream workflow changes."
+                    "ownerRequired": "Chỉ chủ sở hữu Work hoặc một Chủ sở hữu của tổ chức chứa Work đó mới có thể chấp nhận các thay đổi quy trình làm việc từ kho nguồn."
                 }
             },
             "settings": {
@@ -8962,7 +8962,7 @@
                     },
                     "diskFull": {
                         "title": "Hết dung lượng đĩa",
-                        "suggestion": "Bật “Giải phóng đĩa runner” trong cài đặt build, hoặc thu nhỏ build context bằng tệp .dockerignore."
+                        "suggestion": "Bật “Giải phóng đĩa runner trước khi build” trong cài đặt build, hoặc thu nhỏ build context bằng tệp .dockerignore."
                     },
                     "dockerfileError": {
                         "title": "Dockerfile thất bại ở bước {step}/{total}",

@@ -7192,12 +7192,12 @@
                     "confirm": "Sync anyway? These workflows can run with this repository's secrets.",
                     "confirmYes": "Yes, sync anyway",
                     "cancel": "Cancel",
-                    "ownerOnly": "Only the Work owner can accept upstream workflow changes.",
-                    "released": "The Work owner accepted these upstream workflow changes {ago}.",
-                    "confirmationRequired": "Upstream changed workflow files. The Work owner must review them before this App Work can sync.",
+                    "ownerOnly": "上流ワークフローの変更を受け入れることができるのは、Work のオーナーまたはその組織のオーナーだけです。",
+                    "released": "これらの上流ワークフローの変更は受け入れ済みです（{ago}）。",
+                    "confirmationRequired": "上流リポジトリでワークフローファイルが変更されました。この App Work を同期するには、先に Work のオーナーまたはその組織のオーナーが変更を確認する必要があります。",
                     "changed": "Upstream moved since you reviewed it. Review the new changes first.",
                     "noHold": "No upstream workflow change is waiting for review.",
-                    "ownerRequired": "Only the Work owner can accept upstream workflow changes."
+                    "ownerRequired": "上流ワークフローの変更を受け入れることができるのは、Work のオーナーまたはその組織のオーナーだけです。"
                 }
             },
             "settings": {
@@ -8962,7 +8962,7 @@
                     },
                     "diskFull": {
                         "title": "ディスク容量不足",
-                        "suggestion": "ビルド設定で「ランナーのディスクを解放」をオンにするか、.dockerignore ファイルでビルドコンテキストを小さくしてください。"
+                        "suggestion": "ビルド設定で「ビルド前にランナーのディスクを解放」をオンにするか、.dockerignore ファイルでビルドコンテキストを小さくしてください。"
                     },
                     "dockerfileError": {
                         "title": "Dockerfile がステップ {step}/{total} で失敗しました",

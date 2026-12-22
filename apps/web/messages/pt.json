@@ -7192,12 +7192,12 @@
                     "confirm": "Sync anyway? These workflows can run with this repository's secrets.",
                     "confirmYes": "Yes, sync anyway",
                     "cancel": "Cancel",
-                    "ownerOnly": "Only the Work owner can accept upstream workflow changes.",
-                    "released": "The Work owner accepted these upstream workflow changes {ago}.",
-                    "confirmationRequired": "Upstream changed workflow files. The Work owner must review them before this App Work can sync.",
+                    "ownerOnly": "Somente o proprietário do Work ou um proprietário da organização dele pode aceitar alterações nos fluxos de trabalho do repositório de origem.",
+                    "released": "Estas alterações nos fluxos de trabalho do repositório de origem foram aceitas {ago}.",
+                    "confirmationRequired": "O repositório de origem alterou arquivos de fluxo de trabalho. O proprietário do Work ou um proprietário da organização dele precisa revisá-los antes que este App Work possa ser sincronizado.",
                     "changed": "Upstream moved since you reviewed it. Review the new changes first.",
                     "noHold": "No upstream workflow change is waiting for review.",
-                    "ownerRequired": "Only the Work owner can accept upstream workflow changes."
+                    "ownerRequired": "Somente o proprietário do Work ou um proprietário da organização dele pode aceitar alterações nos fluxos de trabalho do repositório de origem."
                 }
             },
             "settings": {
@@ -8962,7 +8962,7 @@
                     },
                     "diskFull": {
                         "title": "Espaço em disco esgotado",
-                        "suggestion": "Ative “Reclaim runner disk” nas configurações de build ou reduza o contexto do build com um arquivo .dockerignore."
+                        "suggestion": "Ative “Liberar o disco do runner antes do build” nas configurações de build ou reduza o contexto do build com um arquivo .dockerignore."
                     },
                     "dockerfileError": {
                         "title": "O Dockerfile falhou na etapa {step} de {total}",

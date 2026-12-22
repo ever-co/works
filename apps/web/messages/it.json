@@ -7192,12 +7192,12 @@
                     "confirm": "Sync anyway? These workflows can run with this repository's secrets.",
                     "confirmYes": "Yes, sync anyway",
                     "cancel": "Cancel",
-                    "ownerOnly": "Only the Work owner can accept upstream workflow changes.",
-                    "released": "The Work owner accepted these upstream workflow changes {ago}.",
-                    "confirmationRequired": "Upstream changed workflow files. The Work owner must review them before this App Work can sync.",
+                    "ownerOnly": "Solo il proprietario del Work o un proprietario della sua organizzazione può accettare le modifiche ai workflow del repository di origine.",
+                    "released": "Queste modifiche ai workflow del repository di origine sono state accettate {ago}.",
+                    "confirmationRequired": "Il repository di origine ha modificato alcuni file di workflow. Il proprietario del Work o un proprietario della sua organizzazione deve esaminarli prima che questo App Work possa essere sincronizzato.",
                     "changed": "Upstream moved since you reviewed it. Review the new changes first.",
                     "noHold": "No upstream workflow change is waiting for review.",
-                    "ownerRequired": "Only the Work owner can accept upstream workflow changes."
+                    "ownerRequired": "Solo il proprietario del Work o un proprietario della sua organizzazione può accettare le modifiche ai workflow del repository di origine."
                 }
             },
             "settings": {
@@ -8962,7 +8962,7 @@
                     },
                     "diskFull": {
                         "title": "Spazio su disco esaurito",
-                        "suggestion": "Attiva \"Recupera spazio su disco del runner\" nelle impostazioni di build, oppure riduci il contesto di build con un file .dockerignore."
+                        "suggestion": "Attiva \"Recupera spazio su disco del runner prima della build\" nelle impostazioni di build, oppure riduci il contesto di build con un file .dockerignore."
                     },
                     "dockerfileError": {
                         "title": "Il Dockerfile non è riuscito al passaggio {step} di {total}",

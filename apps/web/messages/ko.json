@@ -7192,12 +7192,12 @@
                     "confirm": "Sync anyway? These workflows can run with this repository's secrets.",
                     "confirmYes": "Yes, sync anyway",
                     "cancel": "Cancel",
-                    "ownerOnly": "Only the Work owner can accept upstream workflow changes.",
-                    "released": "The Work owner accepted these upstream workflow changes {ago}.",
-                    "confirmationRequired": "Upstream changed workflow files. The Work owner must review them before this App Work can sync.",
+                    "ownerOnly": "Work 소유자 또는 해당 조직의 소유자만 업스트림 워크플로 변경을 수락할 수 있습니다.",
+                    "released": "이 업스트림 워크플로 변경은 수락되었습니다({ago}).",
+                    "confirmationRequired": "업스트림 저장소에서 워크플로 파일을 변경했습니다. 이 App Work를 동기화하려면 먼저 Work 소유자 또는 해당 조직의 소유자가 변경된 파일을 검토해야 합니다.",
                     "changed": "Upstream moved since you reviewed it. Review the new changes first.",
                     "noHold": "No upstream workflow change is waiting for review.",
-                    "ownerRequired": "Only the Work owner can accept upstream workflow changes."
+                    "ownerRequired": "Work 소유자 또는 해당 조직의 소유자만 업스트림 워크플로 변경을 수락할 수 있습니다."
                 }
             },
             "settings": {
@@ -8962,7 +8962,7 @@
                     },
                     "diskFull": {
                         "title": "디스크 공간 부족",
-                        "suggestion": "빌드 설정에서 \"러너 디스크 회수\"를 켜거나 .dockerignore 파일로 빌드 컨텍스트를 줄이세요."
+                        "suggestion": "빌드 설정에서 \"빌드 전에 러너 디스크 회수\"를 켜거나 .dockerignore 파일로 빌드 컨텍스트를 줄이세요."
                     },
                     "dockerfileError": {
                         "title": "Dockerfile이 {total}단계 중 {step}단계에서 실패했습니다",

@@ -7192,12 +7192,12 @@
                     "confirm": "Sync anyway? These workflows can run with this repository's secrets.",
                     "confirmYes": "Yes, sync anyway",
                     "cancel": "Cancel",
-                    "ownerOnly": "Only the Work owner can accept upstream workflow changes.",
-                    "released": "The Work owner accepted these upstream workflow changes {ago}.",
-                    "confirmationRequired": "Upstream changed workflow files. The Work owner must review them before this App Work can sync.",
+                    "ownerOnly": "เฉพาะเจ้าของ Work หรือเจ้าขององค์กรของ Work นั้นเท่านั้นที่ยอมรับการเปลี่ยนแปลงเวิร์กโฟลว์จากต้นทางได้",
+                    "released": "การเปลี่ยนแปลงเวิร์กโฟลว์จากต้นทางเหล่านี้ได้รับการยอมรับแล้วเมื่อ {ago}",
+                    "confirmationRequired": "ที่เก็บต้นทางเปลี่ยนแปลงไฟล์เวิร์กโฟลว์ เจ้าของ Work หรือเจ้าขององค์กรของ Work นั้นต้องตรวจสอบไฟล์เหล่านี้ก่อน App Work นี้จึงจะซิงค์ได้",
                     "changed": "Upstream moved since you reviewed it. Review the new changes first.",
                     "noHold": "No upstream workflow change is waiting for review.",
-                    "ownerRequired": "Only the Work owner can accept upstream workflow changes."
+                    "ownerRequired": "เฉพาะเจ้าของ Work หรือเจ้าขององค์กรของ Work นั้นเท่านั้นที่ยอมรับการเปลี่ยนแปลงเวิร์กโฟลว์จากต้นทางได้"
                 }
             },
             "settings": {
@@ -8962,7 +8962,7 @@
                     },
                     "diskFull": {
                         "title": "พื้นที่ดิสก์ไม่พอ",
-                        "suggestion": "เปิด “Reclaim runner disk” ในการตั้งค่าบิลด์ หรือลดขนาด build context ด้วยไฟล์ .dockerignore"
+                        "suggestion": "เปิด “คืนพื้นที่ดิสก์ของรันเนอร์ก่อนบิลด์” ในการตั้งค่าบิลด์ หรือลดขนาด build context ด้วยไฟล์ .dockerignore"
                     },
                     "dockerfileError": {
                         "title": "Dockerfile ล้มเหลวที่ขั้นตอน {step} จาก {total}",

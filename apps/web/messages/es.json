@@ -6807,8 +6807,8 @@
                     "action": {
                         "not_provisioned": "Vuelve a implementar el sitio del directorio con el punto final de actividades más reciente.",
                         "disabled": "Activa la sincronización de actividades en Configuración para recopilar eventos del sitio.",
-                        "timeout": "Vuelve a intenta actualizar o verifica el sitio implementado si esto continúa ocurriendo.",
-                        "unauthorized": "Gira el secreto de sincronización de actividades, luego vuelve a implementar el sitio del directorio.",
+                        "timeout": "Vuelve a intentar actualizar o verifica el sitio desplegado si esto continúa ocurriendo.",
+                        "unauthorized": "Rota el secreto de sincronización de actividades y luego vuelve a desplegar el sitio del directorio.",
                         "upstream_5xx": "Verifica los registros del sitio implementado y vuelve a intentarlo después de que se recupere.",
                         "network": "Verifica la URL del sitio implementado y la accesibilidad de la red.",
                         "parse_error": "Vuelve a implementar el sitio del directorio para que devuelva la carga útil de actividades esperada."
@@ -7418,12 +7418,12 @@
                     "confirm": "Sync anyway? These workflows can run with this repository's secrets.",
                     "confirmYes": "Yes, sync anyway",
                     "cancel": "Cancel",
-                    "ownerOnly": "Only the Work owner can accept upstream workflow changes.",
-                    "released": "The Work owner accepted these upstream workflow changes {ago}.",
-                    "confirmationRequired": "Upstream changed workflow files. The Work owner must review them before this App Work can sync.",
+                    "ownerOnly": "Solo el propietario del Work o un propietario de su organización puede aceptar los cambios de flujo de trabajo del repositorio original.",
+                    "released": "Estos cambios de flujo de trabajo del repositorio original se aceptaron {ago}.",
+                    "confirmationRequired": "El repositorio original cambió archivos de flujo de trabajo. El propietario del Work o un propietario de su organización debe revisarlos antes de que este App Work se pueda sincronizar.",
                     "changed": "Upstream moved since you reviewed it. Review the new changes first.",
                     "noHold": "No upstream workflow change is waiting for review.",
-                    "ownerRequired": "Only the Work owner can accept upstream workflow changes."
+                    "ownerRequired": "Solo el propietario del Work o un propietario de su organización puede aceptar los cambios de flujo de trabajo del repositorio original."
                 }
             },
             "settings": {
@@ -9188,7 +9188,7 @@
                     },
                     "diskFull": {
                         "title": "Se quedó sin espacio en disco",
-                        "suggestion": "Activa «Recuperar disco del runner» en la configuración de compilación, o reduce el contexto de compilación con un archivo .dockerignore."
+                        "suggestion": "Activa «Recuperar disco del runner antes de compilar» en la configuración de compilación, o reduce el contexto de compilación con un archivo .dockerignore."
                     },
                     "dockerfileError": {
                         "title": "El Dockerfile falló en el paso {step} de {total}",
