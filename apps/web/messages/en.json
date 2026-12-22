@@ -4460,6 +4460,20 @@
                 "sourceValidation": "Source validation",
                 "dataSync": "Data sync"
             },
+            "cadence": {
+                "manual": "Manual",
+                "onEvent": "On event",
+                "minutes": "{count, plural, one {Every minute} other {Every # minutes}}",
+                "hours": "{count, plural, one {Every hour} other {Every # hours}}",
+                "days": "{count, plural, one {Every day} other {Every # days}}",
+                "weeks": "{count, plural, one {Every week} other {Every # weeks}}",
+                "months": "{count, plural, one {Every month} other {Every # months}}",
+                "weekdays": "Every weekday",
+                "weekday": "{day, select, sun {Every Sunday} mon {Every Monday} tue {Every Tuesday} wed {Every Wednesday} thu {Every Thursday} fri {Every Friday} other {Every Saturday}}",
+                "weeksOn": "{weeks} on {days}",
+                "monthDay": "Monthly on day {day}",
+                "whenAt": "{when} at {time}"
+            },
             "statuses": {
                 "active": "Active",
                 "paused": "Paused",

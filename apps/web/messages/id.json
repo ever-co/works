@@ -12715,6 +12715,20 @@
                 "nodeSchedule": "Komputer",
                 "appUpstreamSync": "Sinkronisasi repositori sumber"
             },
+            "cadence": {
+                "manual": "Manual",
+                "onEvent": "Saat ada peristiwa",
+                "minutes": "{count, plural, =1 {Setiap menit} other {Setiap # menit}}",
+                "hours": "{count, plural, =1 {Setiap jam} other {Setiap # jam}}",
+                "days": "{count, plural, =1 {Setiap hari} other {Setiap # hari}}",
+                "weeks": "{count, plural, =1 {Setiap minggu} other {Setiap # minggu}}",
+                "months": "{count, plural, =1 {Setiap bulan} other {Setiap # bulan}}",
+                "weekdays": "Senin sampai Jumat",
+                "weekday": "{day, select, sun {Setiap hari Minggu} mon {Setiap hari Senin} tue {Setiap hari Selasa} wed {Setiap hari Rabu} thu {Setiap hari Kamis} fri {Setiap hari Jumat} other {Setiap hari Sabtu}}",
+                "weeksOn": "{weeks}: {days}",
+                "monthDay": "Setiap bulan tanggal {day}",
+                "whenAt": "{when} pukul {time}"
+            },
             "statuses": {
                 "active": "Aktif",
                 "paused": "Dijeda",

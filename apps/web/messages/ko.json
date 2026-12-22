@@ -12715,6 +12715,20 @@
                 "nodeSchedule": "컴퓨터",
                 "appUpstreamSync": "업스트림 동기화"
             },
+            "cadence": {
+                "manual": "수동",
+                "onEvent": "이벤트 발생 시",
+                "minutes": "{count, plural, =1 {매분} other {#분마다}}",
+                "hours": "{count, plural, =1 {매시간} other {#시간마다}}",
+                "days": "{count, plural, =1 {매일} other {#일마다}}",
+                "weeks": "{count, plural, =1 {매주} other {#주마다}}",
+                "months": "{count, plural, =1 {매월} other {#개월마다}}",
+                "weekdays": "월요일부터 금요일까지",
+                "weekday": "{day, select, sun {매주 일요일} mon {매주 월요일} tue {매주 화요일} wed {매주 수요일} thu {매주 목요일} fri {매주 금요일} other {매주 토요일}}",
+                "weeksOn": "{weeks}({days})",
+                "monthDay": "매월 {day}일",
+                "whenAt": "{when} {time}"
+            },
             "statuses": {
                 "active": "활성",
                 "paused": "일시중지",

@@ -12715,6 +12715,20 @@
                 "nodeSchedule": "Computer",
                 "appUpstreamSync": "Upstream-synchronisatie"
             },
+            "cadence": {
+                "manual": "Handmatig",
+                "onEvent": "Bij een gebeurtenis",
+                "minutes": "{count, plural, one {Elke minuut} other {Elke # minuten}}",
+                "hours": "{count, plural, one {Elk uur} other {Elke # uur}}",
+                "days": "{count, plural, one {Elke dag} other {Elke # dagen}}",
+                "weeks": "{count, plural, one {Elke week} other {Elke # weken}}",
+                "months": "{count, plural, one {Elke maand} other {Elke # maanden}}",
+                "weekdays": "Maandag tot en met vrijdag",
+                "weekday": "{day, select, sun {Elke zondag} mon {Elke maandag} tue {Elke dinsdag} wed {Elke woensdag} thu {Elke donderdag} fri {Elke vrijdag} other {Elke zaterdag}}",
+                "weeksOn": "{weeks}: {days}",
+                "monthDay": "Elke maand op dag {day}",
+                "whenAt": "{when} om {time}"
+            },
             "statuses": {
                 "active": "Actief",
                 "paused": "Gepauzeerd",

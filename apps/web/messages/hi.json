@@ -12715,6 +12715,20 @@
                 "nodeSchedule": "कंप्यूटर",
                 "appUpstreamSync": "अपस्ट्रीम सिंक"
             },
+            "cadence": {
+                "manual": "मैन्युअल",
+                "onEvent": "इवेंट होने पर",
+                "minutes": "{count, plural, =1 {हर मिनट} one {हर # मिनट} other {हर # मिनट}}",
+                "hours": "{count, plural, =1 {हर घंटे} one {हर # घंटे} other {हर # घंटे}}",
+                "days": "{count, plural, =1 {हर दिन} one {हर # दिन} other {हर # दिन}}",
+                "weeks": "{count, plural, =1 {हर सप्ताह} one {हर # सप्ताह} other {हर # सप्ताह}}",
+                "months": "{count, plural, =1 {हर महीने} one {हर # महीने} other {हर # महीने}}",
+                "weekdays": "सोमवार से शुक्रवार",
+                "weekday": "{day, select, sun {हर रविवार} mon {हर सोमवार} tue {हर मंगलवार} wed {हर बुधवार} thu {हर गुरुवार} fri {हर शुक्रवार} other {हर शनिवार}}",
+                "weeksOn": "{weeks}: {days}",
+                "monthDay": "हर महीने की {day} तारीख को",
+                "whenAt": "{when} {time} बजे"
+            },
             "statuses": {
                 "active": "सक्रिय",
                 "paused": "रुका हुआ",

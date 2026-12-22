@@ -12715,6 +12715,20 @@
                 "nodeSchedule": "คอมพิวเตอร์",
                 "appUpstreamSync": "การซิงค์ที่เก็บต้นทาง"
             },
+            "cadence": {
+                "manual": "ด้วยตนเอง",
+                "onEvent": "เมื่อเกิดเหตุการณ์",
+                "minutes": "{count, plural, =1 {ทุกนาที} other {ทุก # นาที}}",
+                "hours": "{count, plural, =1 {ทุกชั่วโมง} other {ทุก # ชั่วโมง}}",
+                "days": "{count, plural, =1 {ทุกวัน} other {ทุก # วัน}}",
+                "weeks": "{count, plural, =1 {ทุกสัปดาห์} other {ทุก # สัปดาห์}}",
+                "months": "{count, plural, =1 {ทุกเดือน} other {ทุก # เดือน}}",
+                "weekdays": "วันจันทร์ถึงวันศุกร์",
+                "weekday": "{day, select, sun {ทุกวันอาทิตย์} mon {ทุกวันจันทร์} tue {ทุกวันอังคาร} wed {ทุกวันพุธ} thu {ทุกวันพฤหัสบดี} fri {ทุกวันศุกร์} other {ทุกวันเสาร์}}",
+                "weeksOn": "{weeks}: {days}",
+                "monthDay": "ทุกเดือน วันที่ {day}",
+                "whenAt": "{when} เวลา {time}"
+            },
             "statuses": {
                 "active": "ใช้งานอยู่",
                 "paused": "หยุดชั่วคราว",

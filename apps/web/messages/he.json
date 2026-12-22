@@ -4020,6 +4020,20 @@
                 "nodeSchedule": "מחשב",
                 "appUpstreamSync": "סנכרון עם מאגר המקור"
             },
+            "cadence": {
+                "manual": "ידני",
+                "onEvent": "בעת אירוע",
+                "minutes": "{count, plural, one {כל דקה} two {כל שתי דקות} other {כל # דקות}}",
+                "hours": "{count, plural, one {כל שעה} two {כל שעתיים} other {כל # שעות}}",
+                "days": "{count, plural, one {כל יום} two {כל יומיים} other {כל # ימים}}",
+                "weeks": "{count, plural, one {כל שבוע} two {כל שבועיים} other {כל # שבועות}}",
+                "months": "{count, plural, one {כל חודש} two {כל חודשיים} other {כל # חודשים}}",
+                "weekdays": "מיום שני עד יום שישי",
+                "weekday": "{day, select, sun {כל יום ראשון} mon {כל יום שני} tue {כל יום שלישי} wed {כל יום רביעי} thu {כל יום חמישי} fri {כל יום שישי} other {כל יום שבת}}",
+                "weeksOn": "{weeks}: {days}",
+                "monthDay": "כל חודש ביום {day}",
+                "whenAt": "{when} ב-{time}"
+            },
             "statuses": {
                 "active": "פעיל",
                 "paused": "מושהה",

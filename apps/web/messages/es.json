@@ -4020,6 +4020,20 @@
                 "nodeSchedule": "Computadora",
                 "appUpstreamSync": "Sincronización con upstream"
             },
+            "cadence": {
+                "manual": "Manual",
+                "onEvent": "Al producirse un evento",
+                "minutes": "{count, plural, one {Cada minuto} other {Cada # minutos}}",
+                "hours": "{count, plural, one {Cada hora} other {Cada # horas}}",
+                "days": "{count, plural, one {Todos los días} other {Cada # días}}",
+                "weeks": "{count, plural, one {Todas las semanas} other {Cada # semanas}}",
+                "months": "{count, plural, one {Todos los meses} other {Cada # meses}}",
+                "weekdays": "De lunes a viernes",
+                "weekday": "{day, select, sun {Todos los domingos} mon {Todos los lunes} tue {Todos los martes} wed {Todos los miércoles} thu {Todos los jueves} fri {Todos los viernes} other {Todos los sábados}}",
+                "weeksOn": "{weeks}: {days}",
+                "monthDay": "El día {day} de cada mes",
+                "whenAt": "{when} a las {time}"
+            },
             "statuses": {
                 "active": "Activo",
                 "paused": "Pausado",
