@@ -1,4 +1,5 @@
 import { describe, it, expect, vi, beforeAll, beforeEach } from 'vitest';
+import { Logger } from '@nestjs/common';
 
 /**
  * A heartbeat the dispatcher's stuck sweep gave up on can still reach its
@@ -186,12 +187,15 @@ describe('agentHeartbeatTask: a run whose Agent was claimed again', () => {
         expect(agents.releaseAfterRun).toHaveBeenCalledWith(AGENT_ID, NEXT_SLOT, 'completed');
     });
 
-    it('releases the Agent as before when the API cannot answer', async () => {
+    it('releases the Agent as before when the API cannot answer, and says so', async () => {
+        const warn = vi.spyOn(Logger.prototype, 'warn').mockImplementation(() => undefined);
         runs.hasLaterClaimInFlight.mockRejectedValueOnce(new Error('Unknown remote method'));
 
         await registeredConfig.run(payload, params);
 
         expect(agents.releaseAfterRun).toHaveBeenCalledWith(AGENT_ID, NEXT_SLOT, 'completed');
+        expect(warn).toHaveBeenCalledWith(expect.stringContaining(RUN_ID));
+        warn.mockRestore();
     });
 
     it('ends its own run but counts nothing when the failed worker gave up after a later claim', async () => {

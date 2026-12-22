@@ -1,5 +1,5 @@
 import { task } from '@trigger.dev/sdk';
-import type { INestApplicationContext } from '@nestjs/common';
+import { Logger, type INestApplicationContext } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
 import { config } from '@ever-works/agent/config';
 import { AgentRepository, AgentRunRepository } from '@ever-works/agent/database';
@@ -34,6 +34,8 @@ const UNCOUNTED_HEARTBEAT_RESULTS: ReadonlySet<AgentRunExecuteResult['status']> 
     'budget-blocked',
     'interrupted',
 ]);
+
+const heartbeatLogger = new Logger('AgentHeartbeat');
 
 interface HeartbeatAgent {
     id: string;
@@ -102,7 +104,10 @@ async function claimedAgain(runs: AgentRunRepository, runId: string | undefined)
     if (!runId) return false;
     try {
         return await runs.hasLaterClaimInFlight(runId);
-    } catch {
+    } catch (err) {
+        heartbeatLogger.warn(
+            `Could not tell whether the Agent of run ${runId} was claimed again; going on as before: ${err}`,
+        );
         return false;
     }
 }
