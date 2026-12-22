@@ -9,6 +9,10 @@ vi.mock('next-intl', () => ({
     useLocale: () => 'en-US',
 }));
 
+vi.mock('@/components/kb/use-kb-value-label', () => ({
+    useKbValueLabel: () => (_kind: string, value: string) => value,
+}));
+
 vi.mock('@/i18n/navigation', () => ({
     Link: ({ children, href, ...rest }: { children: React.ReactNode; href: string }) =>
         React.createElement('a', { href, ...rest }, children),

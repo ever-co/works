@@ -1,8 +1,9 @@
 'use client';
 
-import { useCallback, useEffect, useMemo, useState, useTransition } from 'react';
+import { useCallback, useEffect, useState, useTransition } from 'react';
 import { useTranslations } from 'next-intl';
 import { Link, useRouter } from '@/i18n/navigation';
+import { useDateTimeText } from '@/components/ui/show-datetime';
 import { ROUTES } from '@/lib/constants';
 import { cn } from '@/lib/utils/cn';
 import { Archive, Check, ChevronDown, ChevronRight, Loader2, Pencil, Replace } from 'lucide-react';
@@ -199,6 +200,7 @@ interface KbReviewRowProps {
 
 function KbReviewRow({ workId, document: doc, onResolved }: KbReviewRowProps) {
     const t = useTranslations('dashboard.workDetail.kb');
+    const dateTimeText = useDateTimeText();
     const [expanded, setExpanded] = useState(false);
     const [preview, setPreview] = useState<string | null>(null);
     const [previewLoading, setPreviewLoading] = useState(false);
@@ -210,7 +212,7 @@ function KbReviewRow({ workId, document: doc, onResolved }: KbReviewRowProps) {
     const [, startAction] = useTransition();
 
     const isDecision = doc.class === 'decision';
-    const createdAt = useMemo(() => formatTimestamp(doc.createdAt), [doc.createdAt]);
+    const createdAt = dateTimeText(doc.createdAt);
 
     const toggleExpanded = useCallback(() => {
         const next = !expanded;
@@ -468,11 +470,4 @@ export function truncate(text: string, max: number): string {
     const cut = trimmed.slice(0, max);
     const lastSpace = cut.lastIndexOf(' ');
     return `${(lastSpace > max * 0.6 ? cut.slice(0, lastSpace) : cut).trimEnd()}…`;
-}
-
-function formatTimestamp(iso: string): string {
-    const date = new Date(iso);
-    return Number.isNaN(date.getTime())
-        ? '—'
-        : date.toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' });
 }

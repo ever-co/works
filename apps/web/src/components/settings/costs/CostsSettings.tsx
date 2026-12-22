@@ -4,6 +4,7 @@ import { useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { AlertCircle } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
+import { DAY_AND_TIME, useDateTimeText } from '@/components/ui/show-datetime';
 import { cn } from '@/lib/utils/cn';
 import { Button } from '@/components/ui/button';
 import { ROUTES } from '@/lib/constants';
@@ -71,6 +72,7 @@ function Panel({ title, children }: { title: string; children: React.ReactNode }
  */
 export function CostsSettings({ initialWindowDays, initialSnapshot }: CostsSettingsProps) {
     const t = useTranslations('dashboard.settings.costs');
+    const dateTimeText = useDateTimeText();
 
     /**
      * Run statuses that have localized copy. An unrecognized status (a
@@ -392,17 +394,7 @@ export function CostsSettings({ initialWindowDays, initialSnapshot }: CostsSetti
                                             {row.modelId ?? t('series.noModel')}
                                         </td>
                                         <td className="py-2 pr-4 whitespace-nowrap text-text-muted dark:text-text-muted-dark">
-                                            {row.startedAt
-                                                ? new Date(row.startedAt).toLocaleString(
-                                                      undefined,
-                                                      {
-                                                          month: 'short',
-                                                          day: 'numeric',
-                                                          hour: '2-digit',
-                                                          minute: '2-digit',
-                                                      },
-                                                  )
-                                                : '—'}
+                                            {dateTimeText(row.startedAt, DAY_AND_TIME)}
                                         </td>
                                         <td
                                             className={cn(

@@ -11,8 +11,9 @@ import type { Task } from '@/lib/api/tasks';
 import { clearTaskRecurringAction, setTaskRecurringAction } from '@/app/actions/tasks';
 import { MaxOpenInstancesEditor, MaxOpenInstancesField } from './TaskRecurringOverlapControl';
 import { parseMaxOpenInstances } from './recurring-overlap';
-import { recurrenceEndsAtFor } from '@/lib/tasks/recurrence-ends-at.shared';
+import { recurrenceEndsAtFor, validZone } from '@/lib/tasks/recurrence-ends-at.shared';
 import { AccountRequiredNote } from '@/components/anonymous/AccountRequiredNote';
+import { SHORT_DATE, useDateTimeText } from '@/components/ui/show-datetime';
 
 /**
  * Agents/Skills/Tasks PR #1017 — Phase 17.8 UI.
@@ -97,9 +98,12 @@ function Field({
 
 function ActivePanel({ task }: { task: Task }) {
     const t = useTranslations('dashboard.tasksPage.recurring');
+    const dateTimeText = useDateTimeText();
     const router = useRouter();
     const [pending, startTransition] = useTransition();
     const [error, setError] = useState<string | null>(null);
+    // The end is stored as the last moment of a day in the zone of the template.
+    const endsAtZone = validZone(task.recurrenceTimezone ?? '') ?? 'UTC';
 
     const handleStop = () => {
         if (!confirm(t('stopConfirm'))) {
@@ -142,14 +146,17 @@ function ActivePanel({ task }: { task: Task }) {
                 {task.nextOccurrenceAt && (
                     <RecurrenceRow label={t('nextAt')}>
                         <span className="text-xs text-text-secondary dark:text-text-secondary-dark">
-                            {new Date(task.nextOccurrenceAt).toLocaleString()}
+                            {dateTimeText(task.nextOccurrenceAt)}
                         </span>
                     </RecurrenceRow>
                 )}
                 {task.recurrenceEndsAt && (
                     <RecurrenceRow label={t('ends')}>
                         <span className="text-xs text-text-secondary dark:text-text-secondary-dark">
-                            {new Date(task.recurrenceEndsAt).toLocaleDateString()}
+                            {dateTimeText(task.recurrenceEndsAt, {
+                                ...SHORT_DATE,
+                                timeZone: endsAtZone,
+                            })}
                         </span>
                     </RecurrenceRow>
                 )}
@@ -169,7 +176,7 @@ function ActivePanel({ task }: { task: Task }) {
                             className="text-xs text-text-secondary dark:text-text-secondary-dark"
                             data-testid="task-recurring-last-skipped"
                         >
-                            {new Date(task.recurrenceSkippedAt).toLocaleString()}
+                            {dateTimeText(task.recurrenceSkippedAt)}
                         </span>
                     </RecurrenceRow>
                 )}

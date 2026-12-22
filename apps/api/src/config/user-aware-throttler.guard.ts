@@ -1,4 +1,10 @@
-import { ExecutionContext, Injectable } from '@nestjs/common';
+import {
+    ExecutionContext,
+    HttpException,
+    Injectable,
+    ServiceUnavailableException,
+} from '@nestjs/common';
+import { CONFIGURED_THROTTLE } from './throttler.config';
 import {
     ThrottlerGuard,
     type ThrottlerLimitDetail,
@@ -39,6 +45,7 @@ export class UserAwareThrottlerGuard extends ThrottlerGuard {
      * HARD-gated off in production so it can never weaken a real deployment.
      */
     async canActivate(context: ExecutionContext): Promise<boolean> {
+        if (this.requiresSharedStorage(context)) return this.enforceSharedLimit(context);
         if (
             process.env.E2E_DISABLE_AUTH_THROTTLE === 'true' &&
             process.env.NODE_ENV !== 'production'
@@ -68,6 +75,33 @@ export class UserAwareThrottlerGuard extends ThrottlerGuard {
             }
         }
         return super.canActivate(context);
+    }
+
+    private requiresSharedStorage(context: ExecutionContext): boolean {
+        return (
+            'sharedStorageRequested' in this.options &&
+            this.options.sharedStorageRequested === true &&
+            this.reflector.getAllAndOverride<boolean>(CONFIGURED_THROTTLE, [
+                context.getHandler(),
+                context.getClass(),
+            ]) === true
+        );
+    }
+
+    private async enforceSharedLimit(context: ExecutionContext): Promise<boolean> {
+        if (
+            !('storage' in this.options) ||
+            !this.options.storage ||
+            this.options.storage !== this.storageService
+        ) {
+            throw new ServiceUnavailableException('Shared request limits unavailable.');
+        }
+        try {
+            return await super.canActivate(context);
+        } catch (error) {
+            if (error instanceof HttpException && error.getStatus() === 429) throw error;
+            throw new ServiceUnavailableException('Shared request limits unavailable.');
+        }
     }
 
     /**

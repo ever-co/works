@@ -4,6 +4,7 @@ import userEvent from '@testing-library/user-event';
 
 vi.mock('next-intl', () => ({
     useTranslations: (ns: string) => (key: string) => `${ns}.${key}`,
+    useLocale: () => 'en',
 }));
 
 vi.mock('next/navigation', () => ({

@@ -5,6 +5,7 @@ import {
     NotFoundException,
     Optional,
 } from '@nestjs/common';
+import { hasDisplayOnlyContext } from '@ever-works/contracts';
 import { AgentRepository } from '../database/repositories/agent.repository';
 import {
     ConversationRepository,
@@ -90,6 +91,7 @@ export class ConversationService {
         request: CreateConversationRequest,
         scope?: OwnershipScope,
     ): Promise<Conversation> {
+        if (hasDisplayOnlyContext(request)) throw new BadRequestException();
         const kind = request.kind ?? 'direct';
         if (!CREATABLE_KINDS.includes(kind)) {
             throw new BadRequestException(
@@ -234,6 +236,7 @@ export class ConversationService {
         name: string | null,
         scope?: OwnershipScope,
     ): Promise<Conversation> {
+        if (hasDisplayOnlyContext(name)) throw new BadRequestException();
         const conversation = await this.assertParticipant(conversationId, userId, scope);
         if (FIXED_NAME_KINDS.includes(conversation.kind)) {
             throw new ConflictException('This conversation keeps its own name.');

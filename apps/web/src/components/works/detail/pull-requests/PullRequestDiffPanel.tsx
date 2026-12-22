@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState, useTransition } from 'react';
 import { useTranslations } from 'next-intl';
+import { useDateTimeText } from '@/components/ui/show-datetime';
 import { cn } from '@/lib/utils/cn';
 import { Loader2, RefreshCw, Sparkles } from 'lucide-react';
 import {
@@ -103,6 +104,7 @@ export function PullRequestDiffPanel({
     initialDiff,
 }: PullRequestDiffPanelProps) {
     const t = useTranslations('dashboard.workDetail.pullRequests');
+    const dateTimeText = useDateTimeText();
     const [diff, setDiff] = useState<PullRequestDiffView | null>(initialDiff ?? null);
     const [loading, setLoading] = useState(initialDiff === undefined);
     const [error, setError] = useState<string | null>(null);
@@ -239,7 +241,7 @@ export function PullRequestDiffPanel({
                             >
                                 <div className="flex flex-wrap items-center gap-2 text-xs text-text-muted dark:text-text-muted-dark/70">
                                     <time dateTime={review.occurredAt}>
-                                        {new Date(review.occurredAt).toLocaleString()}
+                                        {dateTimeText(review.occurredAt)}
                                     </time>
                                     {review.commentCount != null ? (
                                         <span>

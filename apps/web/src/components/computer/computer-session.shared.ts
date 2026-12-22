@@ -668,15 +668,3 @@ export function controlRefusalKey(
             return 'alreadyExtended';
     }
 }
-
-/** `09:12` in the viewer's locale, for "since …" sentences; empty for an unknown instant. */
-export function formatClockTime(iso: string | null | undefined): string {
-    if (!iso) return '';
-    const date = new Date(iso);
-    if (Number.isNaN(date.getTime())) return '';
-    try {
-        return date.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' });
-    } catch {
-        return date.toISOString().slice(11, 16);
-    }
-}
