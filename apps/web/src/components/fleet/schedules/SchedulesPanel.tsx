@@ -545,7 +545,7 @@ export function SchedulesPanel({
                                             : next
                                               ? t('agentSessions.next', {
                                                     when: next.viewer
-                                                        ? t('row.nextTwoZones', {
+                                                        ? t('dialog.twoZones', {
                                                               computer: next.computer,
                                                               viewer: next.viewer,
                                                           })
