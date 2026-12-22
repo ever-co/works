@@ -13000,6 +13000,44 @@
             "cancel": "Batal"
         }
     },
+    "demo": {
+        "login": {
+            "title": "Coba Ever Works, tanpa perlu mendaftar",
+            "start": "Mulai demo",
+            "starting": "Memulai demo Anda…",
+            "note": "Ruang kerja demo pribadi Anda dihapus setelah {hours} jam. AI berjalan dengan model gratis dan mungkin lebih lambat.",
+            "sample": "Lihat situs yang dibuat oleh Ever Works",
+            "expired": "Ruang kerja demo Anda sudah kedaluwarsa, mulai yang baru",
+            "operatorLogin": "Login operator",
+            "errors": {
+                "full": "Demo sedang penuh. Harap coba lagi dalam beberapa menit.",
+                "throttled": "Terlalu banyak percobaan. Harap coba lagi sebentar lagi.",
+                "captcha": "Kami tidak dapat memverifikasi browser Anda. Harap coba lagi.",
+                "generic": "Demo tidak dapat dimulai. Harap coba lagi."
+            }
+        },
+        "strip": {
+            "message": "Anda sedang menggunakan akun demo. Apakah perangkat lunak kami bermanfaat?",
+            "signUp": "Klik di sini untuk mendaftar",
+            "afterSignUp": "dan mulai gunakan secara gratis!",
+            "expires": "Ruang kerja demo kedaluwarsa dalam {hours} jam",
+            "expiresSoon": "Ruang kerja demo kedaluwarsa dalam waktu kurang dari 1 jam",
+            "quotaExhausted": "Jatah AI langsung untuk hari ini sudah habis: jelajahi contoh yang direkam"
+        },
+        "errors": {
+            "disabled": "Tidak tersedia di demo, daftar untuk menggunakannya",
+            "aiQuota": "Kuota AI gratis demo untuk hari ini sudah habis. Daftar di {signUpHost} untuk melanjutkan",
+            "aiQuotaSandbox": "Ruang kerja demo ini telah memakai semua permintaan AI gratisnya. Daftar di {signUpHost} untuk melanjutkan",
+            "aiBusy": "AI demo sedang sibuk, coba lagi dalam beberapa detik",
+            "modelUnavailable": "Model AI demo untuk sementara tidak tersedia, harap coba lagi nanti"
+        },
+        "register": {
+            "title": "Buat akun",
+            "body": "Akun dibuat di aplikasi utama Ever Works. Anda dapat mencoba demo ini tanpa akun.",
+            "signUp": "Daftar di Ever Works",
+            "orTry": "Atau lihat-lihat saja"
+        }
+    },
     "claim": {
         "metaTitle": "Klaim undangan",
         "page": {

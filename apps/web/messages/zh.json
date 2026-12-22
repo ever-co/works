@@ -13000,6 +13000,44 @@
             "cancel": "取消"
         }
     },
+    "demo": {
+        "login": {
+            "title": "试用 Ever Works，无需注册",
+            "start": "开始演示",
+            "starting": "正在启动演示…",
+            "note": "您的专属演示工作区将在 {hours} 小时后删除。AI 使用免费模型运行，速度可能较慢。",
+            "sample": "查看 Ever Works 生成的网站",
+            "expired": "您的演示工作区已过期，请开始新的演示",
+            "operatorLogin": "运营者登录",
+            "errors": {
+                "full": "演示名额目前已满，请过几分钟再试。",
+                "throttled": "尝试次数过多，请稍后重试。",
+                "captcha": "我们无法验证您的浏览器。请重试。",
+                "generic": "无法启动演示。请重试。"
+            }
+        },
+        "strip": {
+            "message": "您正在使用演示账户。觉得我们的软件有用吗？",
+            "signUp": "点击此处注册",
+            "afterSignUp": "即可开始免费使用！",
+            "expires": "演示工作区将在 {hours} 小时后过期",
+            "expiresSoon": "演示工作区将在不到 1 小时内过期",
+            "quotaExhausted": "今天的实时 AI 额度已用完，请查看已录制的示例"
+        },
+        "errors": {
+            "disabled": "演示中不可用，注册后即可使用",
+            "aiQuota": "今天的免费演示 AI 额度已用完，请在 {signUpHost} 注册以继续使用",
+            "aiQuotaSandbox": "此演示工作区的免费 AI 请求已全部用完，请在 {signUpHost} 注册以继续使用",
+            "aiBusy": "演示 AI 正忙，请几秒后重试",
+            "modelUnavailable": "演示 AI 模型暂时不可用，请稍后重试"
+        },
+        "register": {
+            "title": "创建账户",
+            "body": "账户需在 Ever Works 主应用中创建。您无需账户即可试用此演示。",
+            "signUp": "在 Ever Works 注册",
+            "orTry": "或者先随便看看"
+        }
+    },
     "claim": {
         "metaTitle": "认领邀请",
         "page": {

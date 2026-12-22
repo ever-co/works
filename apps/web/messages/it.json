@@ -13000,6 +13000,44 @@
             "cancel": "Annulla"
         }
     },
+    "demo": {
+        "login": {
+            "title": "Prova Ever Works senza registrarti",
+            "start": "Avvia la demo",
+            "starting": "Avvio della tua demo…",
+            "note": "Il tuo spazio di lavoro demo privato viene eliminato dopo {hours} ore. L'IA utilizza modelli gratuiti e potrebbe essere più lenta.",
+            "sample": "Guarda un sito generato da Ever Works",
+            "expired": "Il tuo spazio di lavoro demo è scaduto. Avviane uno nuovo",
+            "operatorLogin": "Accesso operatore",
+            "errors": {
+                "full": "La demo è al completo in questo momento. Riprova tra qualche minuto.",
+                "throttled": "Troppi tentativi. Riprova tra poco.",
+                "captcha": "Non siamo riusciti a verificare il tuo browser. Riprova.",
+                "generic": "Impossibile avviare la demo. Riprova."
+            }
+        },
+        "strip": {
+            "message": "Stai usando un account demo. Trovi utile il nostro software?",
+            "signUp": "Clicca qui per registrarti",
+            "afterSignUp": "e inizia a usarlo gratis!",
+            "expires": "Lo spazio di lavoro demo scade tra {hours} h",
+            "expiresSoon": "Lo spazio di lavoro demo scade tra meno di 1 h",
+            "quotaExhausted": "La quota di IA dal vivo è esaurita per oggi. Esplora gli esempi registrati"
+        },
+        "errors": {
+            "disabled": "Non disponibile nella demo. Registrati per usarla",
+            "aiQuota": "La quota gratuita di IA della demo è esaurita per oggi. Registrati su {signUpHost} per continuare",
+            "aiQuotaSandbox": "Questo spazio di lavoro demo ha usato tutte le sue richieste IA gratuite. Registrati su {signUpHost} per continuare",
+            "aiBusy": "L'IA della demo è occupata. Riprova tra qualche secondo",
+            "modelUnavailable": "Il modello IA della demo non è temporaneamente disponibile. Riprova più tardi"
+        },
+        "register": {
+            "title": "Crea un account",
+            "body": "Gli account si creano nell'app principale di Ever Works. Puoi provare questa demo anche senza account.",
+            "signUp": "Registrati su Ever Works",
+            "orTry": "Oppure dai solo un'occhiata"
+        }
+    },
     "claim": {
         "metaTitle": "Riscatta l'invito",
         "page": {

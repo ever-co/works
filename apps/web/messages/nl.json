@@ -13000,6 +13000,44 @@
             "cancel": "Annuleren"
         }
     },
+    "demo": {
+        "login": {
+            "title": "Probeer Ever Works zonder je te registreren",
+            "start": "Demo starten",
+            "starting": "Je demo wordt gestart…",
+            "note": "Je privé-demowerkruimte wordt na {hours} uur verwijderd. De AI draait op gratis modellen en kan trager zijn.",
+            "sample": "Bekijk een site die Ever Works heeft gegenereerd",
+            "expired": "Je demowerkruimte is verlopen. Start een nieuwe",
+            "operatorLogin": "Inloggen als operator",
+            "errors": {
+                "full": "De demo zit op dit moment vol. Probeer het over een paar minuten opnieuw.",
+                "throttled": "Te veel pogingen. Probeer het zo meteen opnieuw.",
+                "captcha": "We konden je browser niet verifiëren. Probeer het opnieuw.",
+                "generic": "De demo kon niet worden gestart. Probeer het opnieuw."
+            }
+        },
+        "strip": {
+            "message": "Je gebruikt een demoaccount. Vind je onze software nuttig?",
+            "signUp": "Klik hier om je te registreren",
+            "afterSignUp": "en ga gratis aan de slag!",
+            "expires": "Demowerkruimte verloopt over {hours} u",
+            "expiresSoon": "Demowerkruimte verloopt over minder dan 1 u",
+            "quotaExhausted": "Het live AI-tegoed is voor vandaag op. Bekijk de opgenomen voorbeelden"
+        },
+        "errors": {
+            "disabled": "Niet beschikbaar in de demo. Registreer je om dit te gebruiken",
+            "aiQuota": "Het gratis AI-tegoed van de demo is voor vandaag op. Registreer je op {signUpHost} om verder te gaan",
+            "aiQuotaSandbox": "Deze demowerkruimte heeft alle gratis AI-aanvragen verbruikt. Registreer je op {signUpHost} om verder te gaan",
+            "aiBusy": "De demo-AI is bezet. Probeer het over een paar seconden opnieuw",
+            "modelUnavailable": "Het AI-model van de demo is tijdelijk niet beschikbaar. Probeer het later opnieuw"
+        },
+        "register": {
+            "title": "Account aanmaken",
+            "body": "Accounts worden aangemaakt in de hoofdapp van Ever Works. Deze demo kun je zonder account uitproberen.",
+            "signUp": "Registreren bij Ever Works",
+            "orTry": "Of kijk gewoon even rond"
+        }
+    },
     "claim": {
         "metaTitle": "Uitnodiging inwisselen",
         "page": {

@@ -12999,6 +12999,44 @@
             "cancel": "Abbrechen"
         }
     },
+    "demo": {
+        "login": {
+            "title": "Ever Works ausprobieren, ganz ohne Registrierung",
+            "start": "Demo starten",
+            "starting": "Ihre Demo wird gestartet…",
+            "note": "Ihr privater Demo-Arbeitsbereich wird nach {hours} Stunden gelöscht. Die KI läuft auf kostenlosen Modellen und kann langsamer sein.",
+            "sample": "Eine von Ever Works generierte Website ansehen",
+            "expired": "Ihr Demo-Arbeitsbereich ist abgelaufen. Starten Sie einen neuen",
+            "operatorLogin": "Betreiber-Anmeldung",
+            "errors": {
+                "full": "Die Demo ist gerade ausgelastet. Bitte versuchen Sie es in ein paar Minuten erneut.",
+                "throttled": "Zu viele Versuche. Bitte versuchen Sie es in Kürze erneut.",
+                "captcha": "Wir konnten Ihren Browser nicht überprüfen. Bitte versuchen Sie es erneut.",
+                "generic": "Die Demo konnte nicht gestartet werden. Bitte versuchen Sie es erneut."
+            }
+        },
+        "strip": {
+            "message": "Sie verwenden ein Demo-Konto. Finden Sie unsere Software nützlich?",
+            "signUp": "Registrieren Sie sich hier",
+            "afterSignUp": "und legen Sie kostenlos los!",
+            "expires": "Demo-Arbeitsbereich läuft in {hours} Std. ab",
+            "expiresSoon": "Demo-Arbeitsbereich läuft in weniger als 1 Std. ab",
+            "quotaExhausted": "Das Live-KI-Kontingent ist für heute aufgebraucht. Sehen Sie sich die aufgezeichneten Beispiele an"
+        },
+        "errors": {
+            "disabled": "In der Demo nicht verfügbar. Registrieren Sie sich, um diese Funktion zu nutzen",
+            "aiQuota": "Das kostenlose KI-Kontingent der Demo ist für heute aufgebraucht. Registrieren Sie sich auf {signUpHost}, um weiterzumachen",
+            "aiQuotaSandbox": "Dieser Demo-Arbeitsbereich hat alle kostenlosen KI-Anfragen verbraucht. Registrieren Sie sich auf {signUpHost}, um weiterzumachen",
+            "aiBusy": "Die Demo-KI ist ausgelastet. Versuchen Sie es in ein paar Sekunden erneut",
+            "modelUnavailable": "Das KI-Modell der Demo ist vorübergehend nicht verfügbar. Bitte versuchen Sie es später erneut"
+        },
+        "register": {
+            "title": "Konto erstellen",
+            "body": "Konten werden in der Hauptanwendung von Ever Works erstellt. Diese Demo können Sie auch ohne Konto ausprobieren.",
+            "signUp": "Bei Ever Works registrieren",
+            "orTry": "Oder sehen Sie sich einfach um"
+        }
+    },
     "claim": {
         "metaTitle": "Einladung einlösen",
         "page": {

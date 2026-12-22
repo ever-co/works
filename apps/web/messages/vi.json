@@ -13000,6 +13000,44 @@
             "cancel": "Hủy"
         }
     },
+    "demo": {
+        "login": {
+            "title": "Dùng thử Ever Works, không cần đăng ký",
+            "start": "Bắt đầu bản demo",
+            "starting": "Đang khởi động bản demo của bạn…",
+            "note": "Không gian làm việc demo riêng của bạn sẽ bị xóa sau {hours} giờ. AI chạy trên các mô hình miễn phí và có thể chậm hơn.",
+            "sample": "Xem một trang web do Ever Works tạo ra",
+            "expired": "Không gian làm việc demo của bạn đã hết hạn. Hãy bắt đầu một không gian mới",
+            "operatorLogin": "Đăng nhập dành cho người vận hành",
+            "errors": {
+                "full": "Bản demo hiện đã đầy. Vui lòng thử lại sau vài phút.",
+                "throttled": "Quá nhiều lần thử. Vui lòng thử lại sau giây lát.",
+                "captcha": "Chúng tôi không thể xác minh trình duyệt của bạn. Vui lòng thử lại.",
+                "generic": "Không thể khởi động bản demo. Vui lòng thử lại."
+            }
+        },
+        "strip": {
+            "message": "Bạn đang dùng tài khoản demo. Bạn thấy phần mềm của chúng tôi hữu ích?",
+            "signUp": "Nhấp vào đây để đăng ký",
+            "afterSignUp": "và bắt đầu dùng miễn phí!",
+            "expires": "Không gian làm việc demo hết hạn sau {hours} giờ",
+            "expiresSoon": "Không gian làm việc demo hết hạn sau chưa đầy 1 giờ",
+            "quotaExhausted": "AI trực tiếp của hôm nay đã dùng hết. Hãy xem các ví dụ đã ghi lại"
+        },
+        "errors": {
+            "disabled": "Không có trong bản demo. Hãy đăng ký để sử dụng",
+            "aiQuota": "Hạn mức AI miễn phí của bản demo cho hôm nay đã hết. Hãy đăng ký tại {signUpHost} để tiếp tục",
+            "aiQuotaSandbox": "Không gian làm việc demo này đã dùng hết các yêu cầu AI miễn phí. Hãy đăng ký tại {signUpHost} để tiếp tục",
+            "aiBusy": "AI của bản demo đang bận. Hãy thử lại sau vài giây",
+            "modelUnavailable": "Mô hình AI của bản demo tạm thời không khả dụng. Vui lòng thử lại sau"
+        },
+        "register": {
+            "title": "Tạo tài khoản",
+            "body": "Tài khoản được tạo trên ứng dụng Ever Works chính. Bạn có thể dùng thử bản demo này mà không cần tài khoản.",
+            "signUp": "Đăng ký trên Ever Works",
+            "orTry": "Hoặc cứ xem qua một vòng"
+        }
+    },
     "claim": {
         "metaTitle": "Nhận lời mời",
         "page": {

@@ -13000,6 +13000,44 @@
             "cancel": "Cancelar"
         }
     },
+    "demo": {
+        "login": {
+            "title": "Experimente o Ever Works sem precisar se cadastrar",
+            "start": "Iniciar a demonstração",
+            "starting": "Iniciando sua demonstração…",
+            "note": "Seu espaço de trabalho de demonstração privado é excluído após {hours} horas. A IA usa modelos gratuitos e pode ser mais lenta.",
+            "sample": "Veja um site gerado pelo Ever Works",
+            "expired": "Seu espaço de trabalho de demonstração expirou. Inicie um novo.",
+            "operatorLogin": "Login do operador",
+            "errors": {
+                "full": "A demonstração está lotada no momento. Tente novamente em alguns minutos.",
+                "throttled": "Muitas tentativas. Tente novamente em breve.",
+                "captcha": "Não foi possível verificar seu navegador. Tente novamente.",
+                "generic": "Não foi possível iniciar a demonstração. Tente novamente."
+            }
+        },
+        "strip": {
+            "message": "Você está usando uma conta de demonstração. Está achando nosso software útil?",
+            "signUp": "Clique aqui para se cadastrar",
+            "afterSignUp": "e comece a usar gratuitamente!",
+            "expires": "O espaço de trabalho de demonstração expira em {hours} h",
+            "expiresSoon": "O espaço de trabalho de demonstração expira em menos de 1 h",
+            "quotaExhausted": "A IA ao vivo acabou por hoje. Veja os exemplos gravados."
+        },
+        "errors": {
+            "disabled": "Não disponível na demonstração. Cadastre-se para usar.",
+            "aiQuota": "A cota gratuita de IA da demonstração acabou por hoje. Cadastre-se em {signUpHost} para continuar.",
+            "aiQuotaSandbox": "Este espaço de trabalho de demonstração usou todas as suas solicitações gratuitas de IA. Cadastre-se em {signUpHost} para continuar.",
+            "aiBusy": "A IA da demonstração está ocupada. Tente novamente em alguns segundos.",
+            "modelUnavailable": "O modelo de IA da demonstração está temporariamente indisponível. Tente novamente mais tarde."
+        },
+        "register": {
+            "title": "Criar uma conta",
+            "body": "As contas são criadas no aplicativo principal do Ever Works. Você pode experimentar esta demonstração sem uma conta.",
+            "signUp": "Cadastrar-se no Ever Works",
+            "orTry": "Ou só dê uma olhada"
+        }
+    },
     "claim": {
         "metaTitle": "Resgate de convite",
         "page": {

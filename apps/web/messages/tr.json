@@ -13000,6 +13000,44 @@
             "cancel": "İptal"
         }
     },
+    "demo": {
+        "login": {
+            "title": "Ever Works'ü deneyin, kayıt gerekmez",
+            "start": "Demoyu başlat",
+            "starting": "Demonuz başlatılıyor…",
+            "note": "Size özel demo çalışma alanı {hours} saat sonra silinir. Yapay zekâ ücretsiz modellerle çalışır ve daha yavaş olabilir.",
+            "sample": "Ever Works'ün oluşturduğu bir siteyi görün",
+            "expired": "Demo çalışma alanınızın süresi doldu, yenisini başlatın",
+            "operatorLogin": "Operatör girişi",
+            "errors": {
+                "full": "Demo şu anda dolu. Lütfen birkaç dakika sonra tekrar deneyin.",
+                "throttled": "Çok fazla deneme yapıldı. Lütfen kısa süre sonra tekrar deneyin.",
+                "captcha": "Tarayıcınızı doğrulayamadık. Lütfen tekrar deneyin.",
+                "generic": "Demo başlatılamadı. Lütfen tekrar deneyin."
+            }
+        },
+        "strip": {
+            "message": "Bir demo hesabı kullanıyorsunuz. Yazılımımızı yararlı buldunuz mu?",
+            "signUp": "Kayıt olmak için buraya tıklayın",
+            "afterSignUp": "ve ücretsiz kullanmaya başlayın!",
+            "expires": "Demo çalışma alanının süresi {hours} sa sonra doluyor",
+            "expiresSoon": "Demo çalışma alanının süresi 1 saatten kısa sürede doluyor",
+            "quotaExhausted": "Bugünlük canlı yapay zekâ kullanımı bitti: kayıtlı örneklere göz atın"
+        },
+        "errors": {
+            "disabled": "Demoda kullanılamaz, kullanmak için kayıt olun",
+            "aiQuota": "Demonun bugünkü ücretsiz yapay zekâ kotası doldu. Devam etmek için {signUpHost} adresinden kayıt olun",
+            "aiQuotaSandbox": "Bu demo çalışma alanı tüm ücretsiz yapay zekâ isteklerini kullandı. Devam etmek için {signUpHost} adresinden kayıt olun",
+            "aiBusy": "Demo yapay zekâsı meşgul, birkaç saniye sonra tekrar deneyin",
+            "modelUnavailable": "Demo yapay zekâ modeli geçici olarak kullanılamıyor, lütfen daha sonra tekrar deneyin"
+        },
+        "register": {
+            "title": "Hesap oluşturun",
+            "body": "Hesaplar ana Ever Works uygulamasında oluşturulur. Bu demoyu hesap açmadan deneyebilirsiniz.",
+            "signUp": "Ever Works'e kayıt olun",
+            "orTry": "Ya da sadece göz atın"
+        }
+    },
     "claim": {
         "metaTitle": "Davet kabulü",
         "page": {

@@ -12999,6 +12999,44 @@
             "cancel": "Annuler"
         }
     },
+    "demo": {
+        "login": {
+            "title": "Essayez Ever Works sans vous inscrire",
+            "start": "Démarrer la démo",
+            "starting": "Démarrage de votre démo…",
+            "note": "Votre espace de travail de démo privé est supprimé au bout de {hours} heures. L'IA utilise des modèles gratuits et peut être plus lente.",
+            "sample": "Voir un site généré par Ever Works",
+            "expired": "Votre espace de travail de démo a expiré. Démarrez-en un nouveau",
+            "operatorLogin": "Connexion opérateur",
+            "errors": {
+                "full": "La démo est complète pour le moment. Veuillez réessayer dans quelques minutes.",
+                "throttled": "Trop de tentatives. Veuillez réessayer dans quelques instants.",
+                "captcha": "Nous n'avons pas pu vérifier votre navigateur. Veuillez réessayer.",
+                "generic": "Impossible de démarrer la démo. Veuillez réessayer."
+            }
+        },
+        "strip": {
+            "message": "Vous utilisez un compte de démo. Notre logiciel vous est utile ?",
+            "signUp": "Cliquez ici pour vous inscrire",
+            "afterSignUp": "et commencez à l'utiliser gratuitement !",
+            "expires": "L'espace de travail de démo expire dans {hours} h",
+            "expiresSoon": "L'espace de travail de démo expire dans moins de 1 h",
+            "quotaExhausted": "Le quota d'IA en direct est épuisé pour aujourd'hui. Parcourez les exemples enregistrés"
+        },
+        "errors": {
+            "disabled": "Non disponible dans la démo. Inscrivez-vous pour l'utiliser",
+            "aiQuota": "Le quota d'IA gratuit de la démo est épuisé pour aujourd'hui. Inscrivez-vous sur {signUpHost} pour continuer",
+            "aiQuotaSandbox": "Cet espace de travail de démo a utilisé toutes ses requêtes d'IA gratuites. Inscrivez-vous sur {signUpHost} pour continuer",
+            "aiBusy": "L'IA de la démo est occupée. Réessayez dans quelques secondes",
+            "modelUnavailable": "Le modèle d'IA de la démo est temporairement indisponible. Veuillez réessayer plus tard"
+        },
+        "register": {
+            "title": "Créer un compte",
+            "body": "Les comptes se créent dans l'application principale Ever Works. Vous pouvez essayer cette démo sans compte.",
+            "signUp": "S'inscrire sur Ever Works",
+            "orTry": "Ou jetez simplement un coup d'œil"
+        }
+    },
     "claim": {
         "metaTitle": "Utiliser l'invitation",
         "page": {

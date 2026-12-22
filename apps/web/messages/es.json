@@ -12999,6 +12999,44 @@
             "cancel": "Cancelar"
         }
     },
+    "demo": {
+        "login": {
+            "title": "Prueba Ever Works sin registrarte",
+            "start": "Iniciar la demo",
+            "starting": "Iniciando tu demo…",
+            "note": "Tu espacio de trabajo de demo privado se elimina después de {hours} horas. La IA funciona con modelos gratuitos y puede ser más lenta.",
+            "sample": "Ver un sitio generado por Ever Works",
+            "expired": "Tu espacio de trabajo de demo ha caducado. Inicia uno nuevo",
+            "operatorLogin": "Acceso de operador",
+            "errors": {
+                "full": "La demo está completa en este momento. Inténtalo de nuevo en unos minutos.",
+                "throttled": "Demasiados intentos. Inténtalo de nuevo en breve.",
+                "captcha": "No pudimos verificar tu navegador. Inténtalo de nuevo.",
+                "generic": "No se pudo iniciar la demo. Inténtalo de nuevo."
+            }
+        },
+        "strip": {
+            "message": "Estás usando una cuenta de demo. ¿Te resulta útil nuestro software?",
+            "signUp": "¡Haz clic aquí para registrarte",
+            "afterSignUp": "y empieza a usarlo gratis!",
+            "expires": "El espacio de trabajo de demo caduca en {hours} h",
+            "expiresSoon": "El espacio de trabajo de demo caduca en menos de 1 h",
+            "quotaExhausted": "La cuota de IA en vivo se ha agotado por hoy. Explora los ejemplos grabados"
+        },
+        "errors": {
+            "disabled": "No disponible en la demo. Regístrate para usarlo",
+            "aiQuota": "La cuota gratuita de IA de la demo se ha agotado por hoy. Regístrate en {signUpHost} para continuar",
+            "aiQuotaSandbox": "Este espacio de trabajo de demo ha usado todas sus solicitudes gratuitas de IA. Regístrate en {signUpHost} para continuar",
+            "aiBusy": "La IA de la demo está ocupada. Inténtalo de nuevo en unos segundos",
+            "modelUnavailable": "El modelo de IA de la demo no está disponible temporalmente. Inténtalo de nuevo más tarde"
+        },
+        "register": {
+            "title": "Crear una cuenta",
+            "body": "Las cuentas se crean en la app principal de Ever Works. Puedes probar esta demo sin tener una.",
+            "signUp": "Registrarse en Ever Works",
+            "orTry": "O simplemente echa un vistazo"
+        }
+    },
     "claim": {
         "metaTitle": "Canjear invitación",
         "page": {

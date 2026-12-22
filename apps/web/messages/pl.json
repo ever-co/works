@@ -13000,6 +13000,44 @@
             "cancel": "Anuluj"
         }
     },
+    "demo": {
+        "login": {
+            "title": "Wypróbuj Ever Works bez rejestracji",
+            "start": "Uruchom demo",
+            "starting": "Uruchamianie demo…",
+            "note": "Twój prywatny obszar roboczy demo zostanie usunięty po {hours} godz. AI działa na darmowych modelach i może być wolniejsza.",
+            "sample": "Zobacz stronę wygenerowaną przez Ever Works",
+            "expired": "Twój obszar roboczy demo wygasł. Uruchom nowy.",
+            "operatorLogin": "Logowanie operatora",
+            "errors": {
+                "full": "Demo jest teraz pełne. Spróbuj ponownie za kilka minut.",
+                "throttled": "Zbyt wiele prób. Spróbuj ponownie za chwilę.",
+                "captcha": "Nie udało się zweryfikować Twojej przeglądarki. Spróbuj ponownie.",
+                "generic": "Nie udało się uruchomić demo. Spróbuj ponownie."
+            }
+        },
+        "strip": {
+            "message": "Korzystasz z konta demo. Nasze oprogramowanie Ci się przydaje?",
+            "signUp": "Kliknij tutaj, aby się zarejestrować",
+            "afterSignUp": "i zacznij korzystać za darmo!",
+            "expires": "Obszar roboczy demo wygaśnie za {hours} godz.",
+            "expiresSoon": "Obszar roboczy demo wygaśnie za mniej niż 1 godz.",
+            "quotaExhausted": "Limit AI na żywo na dziś się wyczerpał. Zobacz nagrane przykłady."
+        },
+        "errors": {
+            "disabled": "Niedostępne w demo. Zarejestruj się, aby z tego korzystać.",
+            "aiQuota": "Darmowy limit AI w demo na dziś się wyczerpał. Zarejestruj się na {signUpHost}, aby kontynuować.",
+            "aiQuotaSandbox": "Ten obszar roboczy demo wykorzystał wszystkie darmowe żądania AI. Zarejestruj się na {signUpHost}, aby kontynuować.",
+            "aiBusy": "AI w demo jest teraz zajęta. Spróbuj ponownie za kilka sekund.",
+            "modelUnavailable": "Model AI w demo jest tymczasowo niedostępny. Spróbuj ponownie później."
+        },
+        "register": {
+            "title": "Utwórz konto",
+            "body": "Konta zakłada się w głównej aplikacji Ever Works. To demo możesz wypróbować bez konta.",
+            "signUp": "Zarejestruj się w Ever Works",
+            "orTry": "Albo po prostu się rozejrzyj"
+        }
+    },
     "claim": {
         "metaTitle": "Odbiór zaproszenia",
         "page": {
