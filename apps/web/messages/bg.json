@@ -804,8 +804,8 @@
         },
         "proposals": {
             "header": {
-                "title": "Ideas",
-                "titleWithName": "Ideas"
+                "title": "Идеи",
+                "titleWithName": "Идеи"
             },
             "actions": {
                 "accept": "Build",
@@ -840,19 +840,19 @@
             }
         },
         "missionsPreview": {
-            "title": "Missions",
-            "viewAll": "View all ({n}) →",
+            "title": "Мисии",
+            "viewAll": "Виж всички ({n}) →",
             "empty": {
-                "title": "No Missions yet.",
-                "subtitleRich": "<link>Start one</link> to give the agent a persistent Goal that keeps generating Ideas for you."
+                "title": "Все още няма Мисии.",
+                "subtitleRich": "<link>Създайте Мисия</link>, за да дадете на агента постоянна Цел, която непрекъснато генерира Идеи за вас."
             },
             "badges": {
-                "scheduled": "Scheduled"
+                "scheduled": "По график"
             },
             "counters": {
-                "ideas": "Ideas",
+                "ideas": "Идеи",
                 "works": "Works",
-                "sites": "Sites"
+                "sites": "Сайтове"
             }
         },
         "agentsPreview": {
@@ -887,8 +887,8 @@
             }
         },
         "missionsPage": {
-            "title": "Missions",
-            "subtitle": "Long-running Goals that keep generating Ideas (and Works) for you. Open one to tune its cadence, cap, or auto-build behavior.",
+            "title": "Мисии",
+            "subtitle": "Дългосрочни Цели, които постоянно генерират Идеи (и Works) за вас. Отворете Мисия, за да настроите интервала, лимита или автоматичното изграждане.",
             "newMission": "+ New Mission",
             "quickAdd": {
                 "label": "Започни нова мисия",
@@ -909,20 +909,20 @@
                 "error": "Не можа да се създаде мисия. Моля, опитай отново."
             },
             "empty": {
-                "title": "No Missions yet.",
-                "subtitle": "Start one to give the agent a persistent Goal. Each Mission generates Ideas on a schedule (or one-shot), with its own outstanding-Ideas cap and auto-build setting.",
+                "title": "Все още няма Мисии.",
+                "subtitle": "Създайте Мисия, за да дадете на агента постоянна Цел. Всяка Мисия генерира Идеи по график (или еднократно), със собствен лимит на отворени Идеи и собствена настройка за автоматично изграждане.",
                 "openNew": "Отвори обединения създател"
             },
             "card": {
-                "scheduled": "Scheduled",
-                "oneShot": "One-shot",
+                "scheduled": "По график",
+                "oneShot": "Еднократна",
                 "schedulePrefix": "Cron:",
-                "autoBuildOn": "Auto-build on",
-                "autoBuildOff": "Auto-build off",
-                "capInherit": "Inherit user default",
-                "capUnlimited": "Unlimited",
-                "capPrefix": "Outstanding cap:",
-                "clonedFromPrefix": "Cloned from another Mission"
+                "autoBuildOn": "Автоматичното изграждане е включено",
+                "autoBuildOff": "Автоматичното изграждане е изключено",
+                "capInherit": "Наследява стойността по подразбиране на потребителя",
+                "capUnlimited": "Без лимит",
+                "capPrefix": "Лимит на отворени Идеи:",
+                "clonedFromPrefix": "Клонирана от друга Мисия"
             },
             "filterBar": {
                 "search": "Търсене",
@@ -974,6 +974,9 @@
                 "create": "Създай мисия",
                 "templateUnreadable": "Шаблонът не можа да бъде прочетен, затова са използвани само въведените от вас стойности.",
                 "templatePartial": "Мисията е създадена, но част от шаблона ѝ не можа да бъде приложена."
+            },
+            "menu": {
+                "chat": "Обсъди в чата"
             }
         },
         "memoryPage": {
@@ -2540,14 +2543,14 @@
             }
         },
         "ideasPage": {
-            "title": "Ideas",
-            "subtitle": "Everything the platform has drafted for you, plus anything you've typed in. Build the ones worth building.",
+            "title": "Идеи",
+            "subtitle": "Всичко, което платформата е подготвила за вас, плюс всичко, което сте въвели сами. Изградете тези, които си заслужават.",
             "quickAdd": {
-                "label": "Add a new Idea",
-                "placeholder": "Describe an Idea — e.g. \"A curated list of the best AI coding agents released this year\"",
-                "submit": "Add",
+                "label": "Добави нова Идея",
+                "placeholder": "Опишете Идея, напр. „Подбран списък с най-добрите ИИ агенти за програмиране, излезли тази година“",
+                "submit": "Добави",
                 "submitTitle": "Добави идея",
-                "minLength": "Description must be at least 10 characters.",
+                "minLength": "Описанието трябва да е поне 10 знака.",
                 "uploading": "Изчакайте прикачените файлове да се качат, преди да започнете чата.",
                 "uploadFailed": "Премахнете прикачените файлове, които не успяха да се качат, преди да започнете чата.",
                 "startInChat": "Започни в чата",
@@ -2561,8 +2564,8 @@
                 }
             },
             "toggles": {
-                "showAccepted": "Show accepted",
-                "showDismissed": "Show dismissed"
+                "showAccepted": "Покажи приетите",
+                "showDismissed": "Покажи отхвърлените"
             },
             "filters": {
                 "actionable": "За действие",
@@ -2577,25 +2580,25 @@
                 "doneTooltip": "Идеи, станали Works. Щракни върху карта, за да отвориш нейния Work."
             },
             "gears": {
-                "menuLabel": "Settings",
-                "autoGenerate": "Auto-generate Ideas…",
-                "autoBuild": "Auto-build Works…",
-                "autoRetry": "Auto-retry policy…",
-                "accountBudgets": "Account-wide budgets…"
+                "menuLabel": "Настройки",
+                "autoGenerate": "Автоматично генериране на Идеи…",
+                "autoBuild": "Автоматично изграждане на Works…",
+                "autoRetry": "Правила за автоматичен повторен опит…",
+                "accountBudgets": "Бюджети за целия акаунт…"
             },
             "toasts": {
-                "ideaCreated": "Idea added",
-                "ideaCreateError": "Couldn't add idea. Please try again.",
-                "ideaQueued": "Build queued",
-                "ideaQueueError": "Couldn't queue build. Please try again.",
+                "ideaCreated": "Идеята е добавена",
+                "ideaCreateError": "Идеята не можа да бъде добавена. Опитайте отново.",
+                "ideaQueued": "Изграждането е в опашка",
+                "ideaQueueError": "Изграждането не можа да бъде поставено в опашка. Опитайте отново.",
                 "ideaGone": "Тази идея вече не е налична.",
                 "ideaDismissError": "Идеята не можа да бъде отхвърлена."
             },
             "empty": {
-                "title": "No Ideas match these filters.",
-                "subtitle": "Toggle accepted / dismissed, or add one with the field above."
+                "title": "Няма Идеи, които отговарят на тези филтри.",
+                "subtitle": "Покажете приетите / отхвърлените или добавете нова чрез полето по-горе."
             },
-            "viewAll": "View all ({n}) →",
+            "viewAll": "Виж всички ({n}) →",
             "filterBar": {
                 "search": "Търсене",
                 "searchPlaceholder": "Заглавие или описание",
@@ -2730,7 +2733,7 @@
                 },
                 "meta": {
                     "source": "Източник",
-                    "slug": "Slug",
+                    "slug": "Слаг",
                     "fields": "Полета",
                     "categories": "Предложени категории"
                 },
@@ -10387,11 +10390,12 @@
             "inboxUnread": "{count} unread messages",
             "navigation": {
                 "dashboard": "Табло",
-                "inbox": "Inbox",
+                "inbox": "Входящи",
                 "activity": "Активност",
-                "missions": "Missions",
-                "goals": "Goals",
-                "ideas": "Ideas",
+                "runs": "Изпълнения",
+                "missions": "Мисии",
+                "goals": "Цели",
+                "ideas": "Идеи",
                 "works": "Работи",
                 "tasks": "Задачи",
                 "agents": "Агенти",
@@ -10399,9 +10403,11 @@
                 "plugins": "Добавки",
                 "skills": "Умения",
                 "templates": "Шаблони",
+                "catalog": "Каталог",
                 "settings": "Настройки",
                 "teams": "Екипи",
-                "meetings": "Meetings"
+                "schedules": "Графици",
+                "meetings": "Срещи"
             },
             "tooltips": {
                 "expandSidebar": "Разшири страничното меню",

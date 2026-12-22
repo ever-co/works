@@ -804,8 +804,8 @@
         },
         "proposals": {
             "header": {
-                "title": "Ideas",
-                "titleWithName": "Ideas"
+                "title": "ไอเดีย",
+                "titleWithName": "ไอเดีย"
             },
             "actions": {
                 "accept": "Build",
@@ -840,40 +840,40 @@
             }
         },
         "missionsPreview": {
-            "title": "Missions",
-            "viewAll": "View all ({n}) →",
+            "title": "ภารกิจ",
+            "viewAll": "ดูทั้งหมด ({n}) →",
             "empty": {
-                "title": "No Missions yet.",
-                "subtitleRich": "<link>Start one</link> to give the agent a persistent Goal that keeps generating Ideas for you."
+                "title": "ยังไม่มีภารกิจ",
+                "subtitleRich": "<link>เริ่มภารกิจ</link> เพื่อให้เอเจนต์มีเป้าหมายถาวรที่คอยสร้างไอเดียให้คุณอย่างต่อเนื่อง"
             },
             "badges": {
-                "scheduled": "Scheduled"
+                "scheduled": "ตามกำหนดเวลา"
             },
             "counters": {
-                "ideas": "Ideas",
+                "ideas": "ไอเดีย",
                 "works": "Works",
-                "sites": "Sites"
+                "sites": "เว็บไซต์"
             }
         },
         "missionsPage": {
-            "title": "Missions",
-            "subtitle": "Long-running Goals that keep generating Ideas (and Works) for you. Open one to tune its cadence, cap, or auto-build behavior.",
+            "title": "ภารกิจ",
+            "subtitle": "เป้าหมายระยะยาวที่คอยสร้างไอเดีย (และ Works) ให้คุณอย่างต่อเนื่อง เปิดภารกิจเพื่อปรับรอบการทำงาน ขีดจำกัด หรือลักษณะการสร้างอัตโนมัติ",
             "newMission": "+ New Mission",
             "empty": {
-                "title": "No Missions yet.",
-                "subtitle": "Start one to give the agent a persistent Goal. Each Mission generates Ideas on a schedule (or one-shot), with its own outstanding-Ideas cap and auto-build setting.",
-                "openNew": "Open the unified creator"
+                "title": "ยังไม่มีภารกิจ",
+                "subtitle": "เริ่มภารกิจเพื่อให้เอเจนต์มีเป้าหมายถาวร แต่ละภารกิจจะสร้างไอเดียตามกำหนดเวลา (หรือครั้งเดียว) โดยมีขีดจำกัดไอเดียที่ค้างอยู่และการตั้งค่าการสร้างอัตโนมัติเป็นของตัวเอง",
+                "openNew": "เปิดตัวสร้างแบบรวม"
             },
             "card": {
-                "scheduled": "Scheduled",
-                "oneShot": "One-shot",
-                "schedulePrefix": "Cron:",
-                "autoBuildOn": "Auto-build on",
-                "autoBuildOff": "Auto-build off",
-                "capInherit": "Inherit user default",
-                "capUnlimited": "Unlimited",
-                "capPrefix": "Outstanding cap:",
-                "clonedFromPrefix": "Cloned from another Mission"
+                "scheduled": "ตามกำหนดเวลา",
+                "oneShot": "ครั้งเดียว",
+                "schedulePrefix": "นิพจน์ cron:",
+                "autoBuildOn": "การสร้างอัตโนมัติเปิดอยู่",
+                "autoBuildOff": "การสร้างอัตโนมัติปิดอยู่",
+                "capInherit": "สืบทอดจากค่าเริ่มต้นของผู้ใช้",
+                "capUnlimited": "ไม่จำกัด",
+                "capPrefix": "ขีดจำกัดไอเดียที่ค้างอยู่:",
+                "clonedFromPrefix": "โคลนมาจากภารกิจอื่น"
             },
             "newPage": {
                 "link": "สร้างด้วยตนเอง",
@@ -918,10 +918,13 @@
                 "templateUnreadable": "อ่านเทมเพลตไม่ได้ จึงใช้เฉพาะค่าที่คุณกรอก",
                 "templatePartial": "สร้างภารกิจแล้ว แต่ไม่สามารถใช้บางส่วนของเทมเพลตได้"
             },
+            "menu": {
+                "chat": "แชตเกี่ยวกับสิ่งนี้"
+            },
             "quickAdd": {
-                "label": "Start a new Mission",
-                "submitTitle": "Create Mission",
-                "minLength": "Description must be at least 10 characters.",
+                "label": "เริ่มภารกิจใหม่",
+                "submitTitle": "สร้างภารกิจ",
+                "minLength": "คำอธิบายต้องมีอย่างน้อย 10 ตัวอักษร",
                 "uploading": "รอให้อัปโหลดไฟล์แนบเสร็จก่อนเริ่มแชต",
                 "uploadFailed": "นำไฟล์แนบที่อัปโหลดไม่สำเร็จออกก่อนเริ่มแชต",
                 "startInChat": "เริ่มในแชต",
@@ -933,16 +936,16 @@
                     "eslintRules": "เช่น “ดูแล awesome list ของกฎ ESLint สำหรับ TypeScript ให้ทันรุ่นล่าสุดเสมอ”",
                     "tailwindLibraries": "เช่น “สร้างไดเรกทอรีเฉพาะทางของไลบรารีคอมโพเนนต์ Tailwind และอัปเดตเมทาดาทา”"
                 },
-                "created": "Mission created",
-                "error": "Couldn't create Mission. Please try again."
+                "created": "สร้างภารกิจแล้ว",
+                "error": "ไม่สามารถสร้างภารกิจได้ กรุณาลองอีกครั้ง"
             },
             "filterBar": {
-                "search": "Search",
-                "searchPlaceholder": "Title or description",
-                "anyStatus": "Any status",
-                "apply": "Apply",
-                "reset": "Reset",
-                "status": "Status"
+                "search": "ค้นหา",
+                "searchPlaceholder": "ชื่อหรือคำอธิบาย",
+                "anyStatus": "สถานะใดก็ได้",
+                "apply": "นำไปใช้",
+                "reset": "รีเซ็ต",
+                "status": "สถานะ"
             }
         },
         "memoryPage": {
@@ -2509,13 +2512,13 @@
             }
         },
         "ideasPage": {
-            "title": "Ideas",
-            "subtitle": "Everything the platform has drafted for you, plus anything you've typed in. Build the ones worth building.",
+            "title": "ไอเดีย",
+            "subtitle": "ทุกอย่างที่แพลตฟอร์มร่างไว้ให้คุณ รวมถึงทุกอย่างที่คุณพิมพ์เอง เลือกสร้างเฉพาะไอเดียที่คุ้มค่า",
             "quickAdd": {
-                "label": "Add a new Idea",
-                "placeholder": "Describe an Idea — e.g. \"A curated list of the best AI coding agents released this year\"",
-                "submit": "Add",
-                "minLength": "Description must be at least 10 characters.",
+                "label": "เพิ่มไอเดียใหม่",
+                "placeholder": "อธิบายไอเดีย เช่น “รายการคัดสรรเอเจนต์เขียนโค้ด AI ที่ดีที่สุดที่เปิดตัวในปีนี้”",
+                "submit": "เพิ่ม",
+                "minLength": "คำอธิบายต้องมีอย่างน้อย 10 ตัวอักษร",
                 "uploading": "รอให้อัปโหลดไฟล์แนบเสร็จก่อนเริ่มแชต",
                 "uploadFailed": "นำไฟล์แนบที่อัปโหลดไม่สำเร็จออกก่อนเริ่มแชต",
                 "startInChat": "เริ่มในแชต",
@@ -2527,11 +2530,11 @@
                     "sdkKnowledgeBase": "เช่น “ฐานความรู้สำหรับ SDK โอเพนซอร์สของเรา พร้อมการค้นหาและการจัดการเวอร์ชัน”",
                     "indieGameBlog": "เช่น “บล็อกเกี่ยวกับการพัฒนาเกมอินดี้ มีหมวดหมู่สำหรับบทสรุปหลังโปรเจกต์และเครื่องมือ”"
                 },
-                "submitTitle": "Add Idea"
+                "submitTitle": "เพิ่มไอเดีย"
             },
             "toggles": {
-                "showAccepted": "Show accepted",
-                "showDismissed": "Show dismissed"
+                "showAccepted": "แสดงไอเดียที่ยอมรับแล้ว",
+                "showDismissed": "แสดงไอเดียที่ปฏิเสธแล้ว"
             },
             "filters": {
                 "actionable": "ต้องดำเนินการ",
@@ -2546,25 +2549,25 @@
                 "doneTooltip": "ไอเดียที่กลายเป็น Works แล้ว คลิกการ์ดเพื่อเปิด Work ของไอเดียนั้น"
             },
             "gears": {
-                "menuLabel": "Settings",
-                "autoGenerate": "Auto-generate Ideas…",
-                "autoBuild": "Auto-build Works…",
-                "autoRetry": "Auto-retry policy…",
-                "accountBudgets": "Account-wide budgets…"
+                "menuLabel": "การตั้งค่า",
+                "autoGenerate": "สร้างไอเดียอัตโนมัติ…",
+                "autoBuild": "สร้าง Works อัตโนมัติ…",
+                "autoRetry": "นโยบายการลองใหม่อัตโนมัติ…",
+                "accountBudgets": "งบประมาณระดับบัญชี…"
             },
             "toasts": {
-                "ideaCreated": "Idea added",
-                "ideaCreateError": "Couldn't add idea. Please try again.",
-                "ideaQueued": "Build queued",
-                "ideaQueueError": "Couldn't queue build. Please try again.",
+                "ideaCreated": "เพิ่มไอเดียแล้ว",
+                "ideaCreateError": "ไม่สามารถเพิ่มไอเดียได้ กรุณาลองอีกครั้ง",
+                "ideaQueued": "เข้าคิวการสร้างแล้ว",
+                "ideaQueueError": "ไม่สามารถเข้าคิวการสร้างได้ กรุณาลองอีกครั้ง",
                 "ideaGone": "ไอเดียนี้ไม่พร้อมใช้งานอีกต่อไป",
                 "ideaDismissError": "ไม่สามารถปัดตกไอเดียได้"
             },
             "empty": {
-                "title": "No Ideas match these filters.",
-                "subtitle": "Toggle accepted / dismissed, or add one with the field above."
+                "title": "ไม่มีไอเดียที่ตรงกับตัวกรองเหล่านี้",
+                "subtitle": "แสดงหรือซ่อนไอเดียที่ยอมรับแล้ว / ปฏิเสธแล้ว หรือเพิ่มไอเดียจากช่องด้านบน"
             },
-            "viewAll": "View all ({n}) →",
+            "viewAll": "ดูทั้งหมด ({n}) →",
             "filterBar": {
                 "search": "ค้นหา",
                 "searchPlaceholder": "ชื่อหรือคำอธิบาย",
@@ -10314,11 +10317,12 @@
             "inboxUnread": "{count} unread messages",
             "navigation": {
                 "dashboard": "แดชบอร์ด",
-                "inbox": "Inbox",
+                "inbox": "กล่องจดหมายเข้า",
                 "activity": "กิจกรรม",
-                "missions": "Missions",
-                "goals": "Goals",
-                "ideas": "Ideas",
+                "runs": "การรัน",
+                "missions": "ภารกิจ",
+                "goals": "เป้าหมาย",
+                "ideas": "ไอเดีย",
                 "works": "งาน",
                 "tasks": "งาน",
                 "agents": "เอเจนต์",
@@ -10326,9 +10330,11 @@
                 "plugins": "ปลั๊กอิน",
                 "skills": "ทักษะ",
                 "templates": "เทมเพลต",
+                "catalog": "แคตตาล็อก",
                 "settings": "การตั้งค่า",
                 "teams": "ทีม",
-                "meetings": "Meetings"
+                "schedules": "กำหนดการ",
+                "meetings": "การประชุม"
             },
             "tooltips": {
                 "expandSidebar": "ขยายแถบด้านข้าง",

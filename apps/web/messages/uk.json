@@ -804,8 +804,8 @@
         },
         "proposals": {
             "header": {
-                "title": "Ideas",
-                "titleWithName": "Ideas"
+                "title": "Ідеї",
+                "titleWithName": "Ідеї"
             },
             "actions": {
                 "accept": "Build",
@@ -840,40 +840,40 @@
             }
         },
         "missionsPreview": {
-            "title": "Missions",
-            "viewAll": "View all ({n}) →",
+            "title": "Місії",
+            "viewAll": "Переглянути всі ({n}) →",
             "empty": {
-                "title": "No Missions yet.",
-                "subtitleRich": "<link>Start one</link> to give the agent a persistent Goal that keeps generating Ideas for you."
+                "title": "Ще немає Місій.",
+                "subtitleRich": "<link>Створіть Місію</link>, щоб дати агенту постійну Ціль, яка безперервно створюватиме для вас Ідеї."
             },
             "badges": {
-                "scheduled": "Scheduled"
+                "scheduled": "За розкладом"
             },
             "counters": {
-                "ideas": "Ideas",
+                "ideas": "Ідеї",
                 "works": "Works",
-                "sites": "Sites"
+                "sites": "Сайти"
             }
         },
         "missionsPage": {
-            "title": "Missions",
-            "subtitle": "Long-running Goals that keep generating Ideas (and Works) for you. Open one to tune its cadence, cap, or auto-build behavior.",
+            "title": "Місії",
+            "subtitle": "Довготривалі Цілі, які постійно створюють для вас Ідеї (і Works). Відкрийте Місію, щоб налаштувати її періодичність, ліміт або автоматичну збірку.",
             "newMission": "+ New Mission",
             "empty": {
-                "title": "No Missions yet.",
-                "subtitle": "Start one to give the agent a persistent Goal. Each Mission generates Ideas on a schedule (or one-shot), with its own outstanding-Ideas cap and auto-build setting.",
-                "openNew": "Open the unified creator"
+                "title": "Ще немає Місій.",
+                "subtitle": "Створіть Місію, щоб дати агенту постійну Ціль. Кожна Місія створює Ідеї за розкладом (або одноразово), з власним лімітом відкритих Ідей і власним налаштуванням автоматичної збірки.",
+                "openNew": "Відкрити єдиний конструктор"
             },
             "card": {
-                "scheduled": "Scheduled",
-                "oneShot": "One-shot",
+                "scheduled": "За розкладом",
+                "oneShot": "Разова",
                 "schedulePrefix": "Cron:",
-                "autoBuildOn": "Auto-build on",
-                "autoBuildOff": "Auto-build off",
-                "capInherit": "Inherit user default",
-                "capUnlimited": "Unlimited",
-                "capPrefix": "Outstanding cap:",
-                "clonedFromPrefix": "Cloned from another Mission"
+                "autoBuildOn": "Автоматичну збірку ввімкнено",
+                "autoBuildOff": "Автоматичну збірку вимкнено",
+                "capInherit": "Успадковує налаштування користувача за замовчуванням",
+                "capUnlimited": "Без обмежень",
+                "capPrefix": "Ліміт відкритих Ідей:",
+                "clonedFromPrefix": "Клоновано з іншої Місії"
             },
             "newPage": {
                 "link": "Створити вручну",
@@ -918,10 +918,13 @@
                 "templateUnreadable": "Не вдалося прочитати шаблон, тому використано лише введені вами значення.",
                 "templatePartial": "Місію створено, але частину її шаблону застосувати не вдалося."
             },
+            "menu": {
+                "chat": "Обговорити в чаті"
+            },
             "quickAdd": {
-                "label": "Start a new Mission",
-                "submitTitle": "Create Mission",
-                "minLength": "Description must be at least 10 characters.",
+                "label": "Розпочати нову Місію",
+                "submitTitle": "Створити Місію",
+                "minLength": "Опис має містити щонайменше 10 символів.",
                 "uploading": "Дочекайтеся завершення завантаження вкладень, перш ніж починати чат.",
                 "uploadFailed": "Видаліть вкладення, які не вдалося завантажити, перш ніж починати чат.",
                 "startInChat": "Почати в чаті",
@@ -933,16 +936,16 @@
                     "eslintRules": "напр. «Підтримувати awesome-список правил ESLint для TypeScript в актуальному стані з останніми релізами»",
                     "tailwindLibraries": "напр. «Запустити нішевий каталог бібліотек компонентів Tailwind і оновлювати їхні метадані»"
                 },
-                "created": "Mission created",
-                "error": "Couldn't create Mission. Please try again."
+                "created": "Місію створено",
+                "error": "Не вдалося створити Місію. Спробуйте ще раз."
             },
             "filterBar": {
-                "search": "Search",
-                "searchPlaceholder": "Title or description",
-                "anyStatus": "Any status",
-                "apply": "Apply",
-                "reset": "Reset",
-                "status": "Status"
+                "search": "Пошук",
+                "searchPlaceholder": "Заголовок або опис",
+                "anyStatus": "Будь-який статус",
+                "apply": "Застосувати",
+                "reset": "Скинути",
+                "status": "Статус"
             }
         },
         "memoryPage": {
@@ -2509,13 +2512,13 @@
             }
         },
         "ideasPage": {
-            "title": "Ideas",
-            "subtitle": "Everything the platform has drafted for you, plus anything you've typed in. Build the ones worth building.",
+            "title": "Ідеї",
+            "subtitle": "Усе, що платформа підготувала для вас, а також усе, що ви ввели самі. Зберіть ті, що того варті.",
             "quickAdd": {
-                "label": "Add a new Idea",
-                "placeholder": "Describe an Idea — e.g. \"A curated list of the best AI coding agents released this year\"",
-                "submit": "Add",
-                "minLength": "Description must be at least 10 characters.",
+                "label": "Додати нову Ідею",
+                "placeholder": "Опишіть Ідею, напр. «Добірка найкращих ШІ-агентів для програмування, що вийшли цього року»",
+                "submit": "Додати",
+                "minLength": "Опис має містити щонайменше 10 символів.",
                 "uploading": "Дочекайтеся завершення завантаження вкладень, перш ніж починати чат.",
                 "uploadFailed": "Видаліть вкладення, які не вдалося завантажити, перш ніж починати чат.",
                 "startInChat": "Почати в чаті",
@@ -2527,11 +2530,11 @@
                     "sdkKnowledgeBase": "напр. «База знань для нашого open-source SDK з пошуком і версіями»",
                     "indieGameBlog": "напр. «Блог про розробку інді-ігор із рубриками для постмортемів та інструментів»"
                 },
-                "submitTitle": "Add Idea"
+                "submitTitle": "Додати Ідею"
             },
             "toggles": {
-                "showAccepted": "Show accepted",
-                "showDismissed": "Show dismissed"
+                "showAccepted": "Показати прийняті",
+                "showDismissed": "Показати відхилені"
             },
             "filters": {
                 "actionable": "Потребують дій",
@@ -2546,25 +2549,25 @@
                 "doneTooltip": "Ідеї, що стали Works. Натисніть на картку, щоб відкрити її Work."
             },
             "gears": {
-                "menuLabel": "Settings",
-                "autoGenerate": "Auto-generate Ideas…",
-                "autoBuild": "Auto-build Works…",
-                "autoRetry": "Auto-retry policy…",
-                "accountBudgets": "Account-wide budgets…"
+                "menuLabel": "Налаштування",
+                "autoGenerate": "Автоматично створювати Ідеї…",
+                "autoBuild": "Автоматично збирати Works…",
+                "autoRetry": "Політика автоматичних повторів…",
+                "accountBudgets": "Бюджети для всього облікового запису…"
             },
             "toasts": {
-                "ideaCreated": "Idea added",
-                "ideaCreateError": "Couldn't add idea. Please try again.",
-                "ideaQueued": "Build queued",
-                "ideaQueueError": "Couldn't queue build. Please try again.",
+                "ideaCreated": "Ідею додано",
+                "ideaCreateError": "Не вдалося додати Ідею. Спробуйте ще раз.",
+                "ideaQueued": "Збірку поставлено в чергу",
+                "ideaQueueError": "Не вдалося поставити збірку в чергу. Спробуйте ще раз.",
                 "ideaGone": "Ця ідея більше недоступна.",
                 "ideaDismissError": "Не вдалося відхилити ідею."
             },
             "empty": {
-                "title": "No Ideas match these filters.",
-                "subtitle": "Toggle accepted / dismissed, or add one with the field above."
+                "title": "Жодна Ідея не відповідає цим фільтрам.",
+                "subtitle": "Увімкніть показ прийнятих / відхилених або додайте нову Ідею в полі вище."
             },
-            "viewAll": "View all ({n}) →",
+            "viewAll": "Переглянути всі ({n}) →",
             "filterBar": {
                 "search": "Пошук",
                 "searchPlaceholder": "Заголовок або опис",
@@ -2699,7 +2702,7 @@
                 },
                 "meta": {
                     "source": "Джерело",
-                    "slug": "Slug",
+                    "slug": "Слаг",
                     "fields": "Поля",
                     "categories": "Пропоновані категорії"
                 },
@@ -10314,11 +10317,12 @@
             "inboxUnread": "{count} unread messages",
             "navigation": {
                 "dashboard": "Панель приладів",
-                "inbox": "Inbox",
+                "inbox": "Вхідні",
                 "activity": "Активність",
-                "missions": "Missions",
-                "goals": "Goals",
-                "ideas": "Ideas",
+                "runs": "Запуски",
+                "missions": "Місії",
+                "goals": "Цілі",
+                "ideas": "Ідеї",
                 "works": "Роботи",
                 "tasks": "Завдання",
                 "agents": "Агенти",
@@ -10326,9 +10330,11 @@
                 "plugins": "Плагіни",
                 "skills": "Навички",
                 "templates": "Шаблони",
+                "catalog": "Каталог",
                 "settings": "Налаштування",
                 "teams": "Команди",
-                "meetings": "Meetings"
+                "schedules": "Розклади",
+                "meetings": "Зустрічі"
             },
             "tooltips": {
                 "expandSidebar": "Розгорнути бічну панель",

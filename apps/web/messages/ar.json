@@ -804,8 +804,8 @@
         },
         "proposals": {
             "header": {
-                "title": "Ideas",
-                "titleWithName": "Ideas"
+                "title": "الأفكار",
+                "titleWithName": "الأفكار"
             },
             "actions": {
                 "accept": "Build",
@@ -840,19 +840,19 @@
             }
         },
         "missionsPreview": {
-            "title": "Missions",
-            "viewAll": "View all ({n}) →",
+            "title": "المبادرات",
+            "viewAll": "عرض الكل ({n}) →",
             "empty": {
-                "title": "No Missions yet.",
-                "subtitleRich": "<link>Start one</link> to give the agent a persistent Goal that keeps generating Ideas for you."
+                "title": "لا توجد مبادرات بعد.",
+                "subtitleRich": "<link>ابدأ مبادرة</link> لتمنح الوكيل هدفًا دائمًا يواصل توليد الأفكار من أجلك."
             },
             "badges": {
-                "scheduled": "Scheduled"
+                "scheduled": "مجدولة"
             },
             "counters": {
-                "ideas": "Ideas",
+                "ideas": "أفكار",
                 "works": "Works",
-                "sites": "Sites"
+                "sites": "مواقع"
             }
         },
         "agentsPreview": {
@@ -887,12 +887,12 @@
             }
         },
         "missionsPage": {
-            "title": "Missions",
-            "subtitle": "Long-running Goals that keep generating Ideas (and Works) for you. Open one to tune its cadence, cap, or auto-build behavior.",
+            "title": "المبادرات",
+            "subtitle": "أهداف طويلة الأمد تواصل توليد الأفكار (والـ Works) من أجلك. افتح مبادرة لضبط تكرارها أو حدّها الأقصى أو سلوك البناء التلقائي.",
             "newMission": "+ New Mission",
             "quickAdd": {
-                "label": "ابدأ مهمة جديدة",
-                "submitTitle": "إنشاء مهمة",
+                "label": "ابدأ مبادرة جديدة",
+                "submitTitle": "إنشاء مبادرة",
                 "minLength": "يجب أن تكون الوصف على الأقل 10 أحرف.",
                 "uploading": "انتظر حتى يكتمل رفع المرفقات قبل بدء المحادثة.",
                 "uploadFailed": "أزل المرفقات التي فشل رفعها قبل بدء المحادثة.",
@@ -905,24 +905,24 @@
                     "eslintRules": "مثال: «حافظ على قائمة awesome لقواعد ESLint الخاصة بـ TypeScript متوافقة مع أحدث الإصدارات»",
                     "tailwindLibraries": "مثال: «أنشئ دليلًا متخصصًا لمكتبات مكونات Tailwind وحدّث بياناتها الوصفية»"
                 },
-                "created": "تم إنشاء المهمة",
-                "error": "لم يتمكن من إنشاء المهمة. يرجى المحاولة مرة أخرى."
+                "created": "تم إنشاء المبادرة",
+                "error": "تعذّر إنشاء المبادرة. يرجى المحاولة مرة أخرى."
             },
             "empty": {
-                "title": "No Missions yet.",
-                "subtitle": "Start one to give the agent a persistent Goal. Each Mission generates Ideas on a schedule (or one-shot), with its own outstanding-Ideas cap and auto-build setting.",
+                "title": "لا توجد مبادرات بعد.",
+                "subtitle": "ابدأ مبادرة لتمنح الوكيل هدفًا دائمًا. تولّد كل مبادرة أفكارًا وفق جدول زمني (أو لمرة واحدة)، ولها حدّها الأقصى الخاص للأفكار المعلّقة وإعدادها الخاص للبناء التلقائي.",
                 "openNew": "افتح المنشئ الموحد"
             },
             "card": {
-                "scheduled": "Scheduled",
-                "oneShot": "One-shot",
-                "schedulePrefix": "Cron:",
-                "autoBuildOn": "Auto-build on",
-                "autoBuildOff": "Auto-build off",
-                "capInherit": "Inherit user default",
-                "capUnlimited": "Unlimited",
-                "capPrefix": "Outstanding cap:",
-                "clonedFromPrefix": "Cloned from another Mission"
+                "scheduled": "مجدولة",
+                "oneShot": "لمرة واحدة",
+                "schedulePrefix": "تعبير cron:",
+                "autoBuildOn": "البناء التلقائي مفعّل",
+                "autoBuildOff": "البناء التلقائي معطّل",
+                "capInherit": "موروث من الإعداد الافتراضي للمستخدم",
+                "capUnlimited": "غير محدود",
+                "capPrefix": "حدّ الأفكار المعلّقة:",
+                "clonedFromPrefix": "مستنسخة من مبادرة أخرى"
             },
             "filterBar": {
                 "search": "بحث",
@@ -935,12 +935,12 @@
             "newPage": {
                 "link": "إنشاء يدوي",
                 "or": "أو",
-                "title": "مهمة جديدة",
+                "title": "مبادرة جديدة",
                 "subtitle": "صِف هدفًا مستمرًا. سيولّد الوكيل أفكارًا منه — مرة واحدة أو وفق جدول زمني.",
                 "nameLabel": "العنوان",
                 "namePlaceholder": "اختياري — اتركه فارغًا ليُشتق من الوصف",
                 "descriptionLabel": "الوصف",
-                "descriptionPlaceholder": "صِف ما ينبغي أن تواصل هذه المهمة العمل عليه — مثل «تتبّع أُطر وكلاء الذكاء الاصطناعي مفتوحة المصدر الجديدة وإبقاء دليلنا محدّثًا».",
+                "descriptionPlaceholder": "صِف ما ينبغي أن تواصل هذه المبادرة العمل عليه، مثل «تتبّع أُطر وكلاء الذكاء الاصطناعي مفتوحة المصدر الجديدة وإبقاء دليلنا محدّثًا».",
                 "descriptionHint": "10 أحرف على الأقل.",
                 "typeLabel": "النوع",
                 "typeOneShot": "لمرة واحدة — تشغيل مرة واحدة",
@@ -948,13 +948,13 @@
                 "scheduleLabel": "الجدولة",
                 "schedulePlaceholder": "0 9 * * *",
                 "scheduleHint": "تعبير cron من خمسة حقول. مثال: 0 9 * * * يعمل يوميًا في الساعة 09:00.",
-                "scheduleRequired": "المهمة المجدولة تحتاج إلى تعبير cron.",
+                "scheduleRequired": "المبادرة المجدولة تحتاج إلى تعبير cron.",
                 "cancel": "إلغاء",
-                "create": "إنشاء مهمة",
+                "create": "إنشاء مبادرة",
                 "creating": "جارٍ الإنشاء…",
-                "created": "تم إنشاء المهمة",
+                "created": "تم إنشاء المبادرة",
                 "minLength": "يجب ألا يقل الوصف عن 10 أحرف.",
-                "error": "تعذّر إنشاء المهمة. يرجى المحاولة مرة أخرى.",
+                "error": "تعذّر إنشاء المبادرة. يرجى المحاولة مرة أخرى.",
                 "chatUnavailable": "Ever SI غير متاح حاليًا — استخدم «إنشاء يدويًا» بدلاً من ذلك."
             },
             "buildOnApp": {
@@ -974,6 +974,9 @@
                 "create": "إنشاء مهمة",
                 "templateUnreadable": "تعذرت قراءة القالب، لذا استُخدمت القيم التي أدخلتها فقط.",
                 "templatePartial": "أُنشئت المهمة، لكن تعذر تطبيق جزء من قالبها."
+            },
+            "menu": {
+                "chat": "الدردشة حول ذلك"
             }
         },
         "memoryPage": {
@@ -2540,14 +2543,14 @@
             }
         },
         "ideasPage": {
-            "title": "Ideas",
-            "subtitle": "Everything the platform has drafted for you, plus anything you've typed in. Build the ones worth building.",
+            "title": "الأفكار",
+            "subtitle": "كل ما صاغته المنصة لك، إضافةً إلى كل ما كتبته بنفسك. ابنِ منها ما يستحق البناء.",
             "quickAdd": {
-                "label": "Add a new Idea",
-                "placeholder": "Describe an Idea — e.g. \"A curated list of the best AI coding agents released this year\"",
-                "submit": "Add",
+                "label": "أضف فكرة جديدة",
+                "placeholder": "صف فكرة، مثلًا: «قائمة منتقاة بأفضل وكلاء البرمجة بالذكاء الاصطناعي الصادرة هذا العام»",
+                "submit": "إضافة",
                 "submitTitle": "إضافة فكرة",
-                "minLength": "Description must be at least 10 characters.",
+                "minLength": "يجب ألا يقل الوصف عن 10 أحرف.",
                 "uploading": "انتظر حتى يكتمل رفع المرفقات قبل بدء المحادثة.",
                 "uploadFailed": "أزل المرفقات التي فشل رفعها قبل بدء المحادثة.",
                 "startInChat": "ابدأ في المحادثة",
@@ -2561,8 +2564,8 @@
                 }
             },
             "toggles": {
-                "showAccepted": "Show accepted",
-                "showDismissed": "Show dismissed"
+                "showAccepted": "إظهار الأفكار المقبولة",
+                "showDismissed": "إظهار الأفكار المرفوضة"
             },
             "filters": {
                 "actionable": "تتطلب إجراءً",
@@ -2577,25 +2580,25 @@
                 "doneTooltip": "أفكار أصبحت Works. انقر على بطاقة لفتح الـ Work الخاص بها."
             },
             "gears": {
-                "menuLabel": "Settings",
-                "autoGenerate": "Auto-generate Ideas…",
-                "autoBuild": "Auto-build Works…",
-                "autoRetry": "Auto-retry policy…",
-                "accountBudgets": "Account-wide budgets…"
+                "menuLabel": "الإعدادات",
+                "autoGenerate": "توليد الأفكار تلقائيًا…",
+                "autoBuild": "بناء الـ Works تلقائيًا…",
+                "autoRetry": "سياسة إعادة المحاولة التلقائية…",
+                "accountBudgets": "الميزانيات على مستوى الحساب…"
             },
             "toasts": {
-                "ideaCreated": "Idea added",
-                "ideaCreateError": "Couldn't add idea. Please try again.",
-                "ideaQueued": "Build queued",
-                "ideaQueueError": "Couldn't queue build. Please try again.",
+                "ideaCreated": "تمت إضافة الفكرة",
+                "ideaCreateError": "تعذّرت إضافة الفكرة. يرجى المحاولة مرة أخرى.",
+                "ideaQueued": "تمت جدولة البناء",
+                "ideaQueueError": "تعذّرت إضافة البناء إلى قائمة الانتظار. يرجى المحاولة مرة أخرى.",
                 "ideaGone": "لم تعد هذه الفكرة متاحة.",
                 "ideaDismissError": "تعذّر تجاهل الفكرة."
             },
             "empty": {
-                "title": "No Ideas match these filters.",
-                "subtitle": "Toggle accepted / dismissed, or add one with the field above."
+                "title": "لا توجد أفكار تطابق عوامل التصفية هذه.",
+                "subtitle": "بدّل عرض المقبولة / المرفوضة، أو أضف فكرة من الحقل أعلاه."
             },
-            "viewAll": "View all ({n}) →",
+            "viewAll": "عرض الكل ({n}) →",
             "filterBar": {
                 "search": "بحث",
                 "searchPlaceholder": "العنوان أو الوصف",
@@ -10387,11 +10390,12 @@
             "inboxUnread": "{count} unread messages",
             "navigation": {
                 "dashboard": "لوحة التحكم",
-                "inbox": "Inbox",
+                "inbox": "صندوق الوارد",
                 "activity": "النشاط",
-                "missions": "Missions",
-                "goals": "Goals",
-                "ideas": "Ideas",
+                "runs": "التشغيلات",
+                "missions": "المبادرات",
+                "goals": "الأهداف",
+                "ideas": "الأفكار",
                 "works": "الأعمال",
                 "tasks": "المهام",
                 "agents": "الوكلاء",
@@ -10399,9 +10403,11 @@
                 "plugins": "الإضافات",
                 "skills": "المهارات",
                 "templates": "القوالب",
+                "catalog": "الكتالوج",
                 "settings": "الإعدادات",
                 "teams": "الفرق",
-                "meetings": "Meetings"
+                "schedules": "الجداول الزمنية",
+                "meetings": "الاجتماعات"
             },
             "tooltips": {
                 "expandSidebar": "توسيع الشريط الجانبي",

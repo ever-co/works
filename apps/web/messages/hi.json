@@ -804,8 +804,8 @@
         },
         "proposals": {
             "header": {
-                "title": "Ideas",
-                "titleWithName": "Ideas"
+                "title": "आइडिया",
+                "titleWithName": "आइडिया"
             },
             "actions": {
                 "accept": "Build",
@@ -840,40 +840,40 @@
             }
         },
         "missionsPreview": {
-            "title": "Missions",
-            "viewAll": "View all ({n}) →",
+            "title": "मिशन",
+            "viewAll": "सभी देखें ({n}) →",
             "empty": {
-                "title": "No Missions yet.",
-                "subtitleRich": "<link>Start one</link> to give the agent a persistent Goal that keeps generating Ideas for you."
+                "title": "अभी तक कोई मिशन नहीं।",
+                "subtitleRich": "एजेंट को एक स्थायी लक्ष्य देने के लिए <link>एक मिशन शुरू करें</link>, जो आपके लिए लगातार आइडिया बनाता रहे।"
             },
             "badges": {
-                "scheduled": "Scheduled"
+                "scheduled": "निर्धारित"
             },
             "counters": {
-                "ideas": "Ideas",
+                "ideas": "आइडिया",
                 "works": "Works",
-                "sites": "Sites"
+                "sites": "साइटें"
             }
         },
         "missionsPage": {
-            "title": "Missions",
-            "subtitle": "Long-running Goals that keep generating Ideas (and Works) for you. Open one to tune its cadence, cap, or auto-build behavior.",
+            "title": "मिशन",
+            "subtitle": "लंबे समय तक चलने वाले लक्ष्य, जो आपके लिए लगातार आइडिया (और Works) बनाते रहते हैं। किसी मिशन को खोलकर उसका कैडेंस, सीमा या ऑटो-बिल्ड व्यवहार बदलें।",
             "newMission": "+ New Mission",
             "empty": {
-                "title": "No Missions yet.",
-                "subtitle": "Start one to give the agent a persistent Goal. Each Mission generates Ideas on a schedule (or one-shot), with its own outstanding-Ideas cap and auto-build setting.",
-                "openNew": "Open the unified creator"
+                "title": "अभी तक कोई मिशन नहीं।",
+                "subtitle": "एजेंट को एक स्थायी लक्ष्य देने के लिए एक मिशन शुरू करें। हर मिशन निर्धारित समय पर (या एक बार) आइडिया बनाता है, और हर मिशन की लंबित आइडिया की अपनी सीमा और अपनी ऑटो-बिल्ड सेटिंग होती है।",
+                "openNew": "एकीकृत क्रिएटर खोलें"
             },
             "card": {
-                "scheduled": "Scheduled",
-                "oneShot": "One-shot",
-                "schedulePrefix": "Cron:",
-                "autoBuildOn": "Auto-build on",
-                "autoBuildOff": "Auto-build off",
-                "capInherit": "Inherit user default",
-                "capUnlimited": "Unlimited",
-                "capPrefix": "Outstanding cap:",
-                "clonedFromPrefix": "Cloned from another Mission"
+                "scheduled": "निर्धारित",
+                "oneShot": "एक बार",
+                "schedulePrefix": "cron एक्सप्रेशन:",
+                "autoBuildOn": "ऑटो-बिल्ड चालू",
+                "autoBuildOff": "ऑटो-बिल्ड बंद",
+                "capInherit": "उपयोगकर्ता डिफ़ॉल्ट से विरासत में मिला",
+                "capUnlimited": "असीमित",
+                "capPrefix": "लंबित आइडिया की सीमा:",
+                "clonedFromPrefix": "किसी दूसरे मिशन से क्लोन किया गया"
             },
             "newPage": {
                 "link": "मैन्युअल रूप से बनाएँ",
@@ -918,10 +918,13 @@
                 "templateUnreadable": "टेम्पलेट पढ़ा नहीं जा सका, इसलिए केवल आपके दर्ज किए गए मान इस्तेमाल हुए।",
                 "templatePartial": "मिशन बन गया, लेकिन उसके टेम्पलेट का कुछ हिस्सा लागू नहीं हो सका।"
             },
+            "menu": {
+                "chat": "इसके बारे में चैट करें"
+            },
             "quickAdd": {
-                "label": "Start a new Mission",
-                "submitTitle": "Create Mission",
-                "minLength": "Description must be at least 10 characters.",
+                "label": "नया मिशन शुरू करें",
+                "submitTitle": "मिशन बनाएँ",
+                "minLength": "विवरण कम से कम 10 अक्षरों का होना चाहिए।",
                 "uploading": "चैट शुरू करने से पहले अटैचमेंट का अपलोड पूरा होने तक प्रतीक्षा करें।",
                 "uploadFailed": "चैट शुरू करने से पहले विफल अटैचमेंट हटाएँ।",
                 "startInChat": "चैट में शुरू करें",
@@ -933,16 +936,16 @@
                     "eslintRules": "उदा. \"TypeScript ESLint नियमों की एक awesome-list को नवीनतम रिलीज़ के साथ अपडेट रखें\"",
                     "tailwindLibraries": "उदा. \"Tailwind कंपोनेंट लाइब्रेरी की एक खास डायरेक्टरी शुरू करें और उनका मेटाडेटा अपडेट करें\""
                 },
-                "created": "Mission created",
-                "error": "Couldn't create Mission. Please try again."
+                "created": "मिशन बनाया गया",
+                "error": "मिशन नहीं बनाया जा सका। कृपया पुनः प्रयास करें।"
             },
             "filterBar": {
-                "search": "Search",
-                "searchPlaceholder": "Title or description",
-                "anyStatus": "Any status",
-                "apply": "Apply",
-                "reset": "Reset",
-                "status": "Status"
+                "search": "खोज",
+                "searchPlaceholder": "शीर्षक या विवरण",
+                "anyStatus": "कोई भी स्थिति",
+                "apply": "लागू करें",
+                "reset": "रीसेट करें",
+                "status": "स्थिति"
             }
         },
         "memoryPage": {
@@ -2509,13 +2512,13 @@
             }
         },
         "ideasPage": {
-            "title": "Ideas",
-            "subtitle": "Everything the platform has drafted for you, plus anything you've typed in. Build the ones worth building.",
+            "title": "आइडिया",
+            "subtitle": "प्लेटफ़ॉर्म ने आपके लिए जो कुछ तैयार किया है, और जो कुछ आपने खुद लिखा है, सब यहाँ है। जो बनाने लायक हों, उन्हें बनाएँ।",
             "quickAdd": {
-                "label": "Add a new Idea",
-                "placeholder": "Describe an Idea — e.g. \"A curated list of the best AI coding agents released this year\"",
-                "submit": "Add",
-                "minLength": "Description must be at least 10 characters.",
+                "label": "नया आइडिया जोड़ें",
+                "placeholder": "कोई आइडिया बताएँ, उदा. \"इस साल आए सबसे अच्छे AI कोडिंग एजेंट की चुनी हुई सूची\"",
+                "submit": "जोड़ें",
+                "minLength": "विवरण कम से कम 10 अक्षरों का होना चाहिए।",
                 "uploading": "चैट शुरू करने से पहले अटैचमेंट का अपलोड पूरा होने तक प्रतीक्षा करें।",
                 "uploadFailed": "चैट शुरू करने से पहले विफल अटैचमेंट हटाएँ।",
                 "startInChat": "चैट में शुरू करें",
@@ -2527,11 +2530,11 @@
                     "sdkKnowledgeBase": "उदा. \"हमारे ओपन-सोर्स SDK के लिए सर्च और वर्ज़निंग वाला नॉलेज बेस\"",
                     "indieGameBlog": "उदा. \"इंडी गेम डेवलपमेंट पर ब्लॉग, जिसमें पोस्टमॉर्टम और टूलिंग की श्रेणियाँ हों\""
                 },
-                "submitTitle": "Add Idea"
+                "submitTitle": "आइडिया जोड़ें"
             },
             "toggles": {
-                "showAccepted": "Show accepted",
-                "showDismissed": "Show dismissed"
+                "showAccepted": "स्वीकृत आइडिया दिखाएँ",
+                "showDismissed": "खारिज किए गए आइडिया दिखाएँ"
             },
             "filters": {
                 "actionable": "कार्रवाई योग्य",
@@ -2546,25 +2549,25 @@
                 "doneTooltip": "ऐसे विचार जो Works बन गए। किसी कार्ड पर क्लिक करके उसका Work खोलें।"
             },
             "gears": {
-                "menuLabel": "Settings",
-                "autoGenerate": "Auto-generate Ideas…",
-                "autoBuild": "Auto-build Works…",
-                "autoRetry": "Auto-retry policy…",
-                "accountBudgets": "Account-wide budgets…"
+                "menuLabel": "सेटिंग्स",
+                "autoGenerate": "आइडिया अपने-आप जनरेट करें…",
+                "autoBuild": "Works अपने-आप बनाएँ…",
+                "autoRetry": "अपने-आप पुनः प्रयास की नीति…",
+                "accountBudgets": "पूरे खाते के बजट…"
             },
             "toasts": {
-                "ideaCreated": "Idea added",
-                "ideaCreateError": "Couldn't add idea. Please try again.",
-                "ideaQueued": "Build queued",
-                "ideaQueueError": "Couldn't queue build. Please try again.",
+                "ideaCreated": "आइडिया जोड़ा गया",
+                "ideaCreateError": "आइडिया नहीं जोड़ा जा सका। कृपया पुनः प्रयास करें।",
+                "ideaQueued": "बिल्ड कतार में",
+                "ideaQueueError": "बिल्ड को कतार में नहीं जोड़ा जा सका। कृपया पुनः प्रयास करें।",
                 "ideaGone": "यह आइडिया अब उपलब्ध नहीं है।",
                 "ideaDismissError": "आइडिया को खारिज नहीं किया जा सका।"
             },
             "empty": {
-                "title": "No Ideas match these filters.",
-                "subtitle": "Toggle accepted / dismissed, or add one with the field above."
+                "title": "इन फ़िल्टर से कोई आइडिया मेल नहीं खाता।",
+                "subtitle": "स्वीकृत / खारिज आइडिया दिखाएँ या छिपाएँ, या ऊपर दिए फ़ील्ड से नया आइडिया जोड़ें।"
             },
-            "viewAll": "View all ({n}) →",
+            "viewAll": "सभी देखें ({n}) →",
             "filterBar": {
                 "search": "खोजें",
                 "searchPlaceholder": "शीर्षक या विवरण",
@@ -10314,11 +10317,12 @@
             "inboxUnread": "{count} unread messages",
             "navigation": {
                 "dashboard": "डैशबोर्ड",
-                "inbox": "Inbox",
+                "inbox": "इनबॉक्स",
                 "activity": "गतिविधि",
-                "missions": "Missions",
-                "goals": "Goals",
-                "ideas": "Ideas",
+                "runs": "रन",
+                "missions": "मिशन",
+                "goals": "लक्ष्य",
+                "ideas": "आइडिया",
                 "works": "कार्य",
                 "tasks": "टास्क",
                 "agents": "एजेंट",
@@ -10326,9 +10330,11 @@
                 "plugins": "प्लगइन्स",
                 "skills": "कौशल",
                 "templates": "टेम्प्लेट",
+                "catalog": "कैटलॉग",
                 "settings": "सेटिंग्स",
                 "teams": "टीमें",
-                "meetings": "Meetings"
+                "schedules": "शेड्यूल",
+                "meetings": "मीटिंग"
             },
             "tooltips": {
                 "expandSidebar": "साइडबार विस्तारित करें",

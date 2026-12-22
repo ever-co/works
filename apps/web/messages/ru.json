@@ -804,8 +804,8 @@
         },
         "proposals": {
             "header": {
-                "title": "Ideas",
-                "titleWithName": "Ideas"
+                "title": "Идеи",
+                "titleWithName": "Идеи"
             },
             "actions": {
                 "accept": "Build",
@@ -840,40 +840,40 @@
             }
         },
         "missionsPreview": {
-            "title": "Missions",
-            "viewAll": "View all ({n}) →",
+            "title": "Миссии",
+            "viewAll": "Показать все ({n}) →",
             "empty": {
-                "title": "No Missions yet.",
-                "subtitleRich": "<link>Start one</link> to give the agent a persistent Goal that keeps generating Ideas for you."
+                "title": "Миссий пока нет.",
+                "subtitleRich": "<link>Создайте первую</link>, чтобы дать агенту постоянную Цель, которая будет генерировать для вас Идеи."
             },
             "badges": {
-                "scheduled": "Scheduled"
+                "scheduled": "По расписанию"
             },
             "counters": {
-                "ideas": "Ideas",
+                "ideas": "Идеи",
                 "works": "Works",
-                "sites": "Sites"
+                "sites": "Сайты"
             }
         },
         "missionsPage": {
-            "title": "Missions",
-            "subtitle": "Long-running Goals that keep generating Ideas (and Works) for you. Open one to tune its cadence, cap, or auto-build behavior.",
+            "title": "Миссии",
+            "subtitle": "Долгосрочные Цели, которые постоянно генерируют для вас Идеи (и Works). Откройте любую из них, чтобы настроить периодичность, лимит или автоматическую сборку.",
             "newMission": "+ New Mission",
             "empty": {
-                "title": "No Missions yet.",
-                "subtitle": "Start one to give the agent a persistent Goal. Each Mission generates Ideas on a schedule (or one-shot), with its own outstanding-Ideas cap and auto-build setting.",
-                "openNew": "Open the unified creator"
+                "title": "Миссий пока нет.",
+                "subtitle": "Создайте первую, чтобы дать агенту постоянную Цель. Каждая Миссия генерирует Идеи по расписанию (или однократно), со своим лимитом ожидающих Идей и своей настройкой автоматической сборки.",
+                "openNew": "Открыть единый конструктор"
             },
             "card": {
-                "scheduled": "Scheduled",
-                "oneShot": "One-shot",
+                "scheduled": "По расписанию",
+                "oneShot": "Разовая",
                 "schedulePrefix": "Cron:",
-                "autoBuildOn": "Auto-build on",
-                "autoBuildOff": "Auto-build off",
-                "capInherit": "Inherit user default",
-                "capUnlimited": "Unlimited",
-                "capPrefix": "Outstanding cap:",
-                "clonedFromPrefix": "Cloned from another Mission"
+                "autoBuildOn": "Автоматическая сборка включена",
+                "autoBuildOff": "Автоматическая сборка выключена",
+                "capInherit": "Наследует значение пользователя по умолчанию",
+                "capUnlimited": "Без ограничений",
+                "capPrefix": "Лимит ожидающих Идей:",
+                "clonedFromPrefix": "Клонирована из другой Миссии"
             },
             "newPage": {
                 "link": "Создать вручную",
@@ -918,10 +918,13 @@
                 "templateUnreadable": "Не удалось прочитать шаблон, поэтому использованы только введённые вами значения.",
                 "templatePartial": "Миссия создана, но часть её шаблона применить не удалось."
             },
+            "menu": {
+                "chat": "Обсудить в чате"
+            },
             "quickAdd": {
-                "label": "Start a new Mission",
-                "submitTitle": "Create Mission",
-                "minLength": "Description must be at least 10 characters.",
+                "label": "Начать новую Миссию",
+                "submitTitle": "Создать Миссию",
+                "minLength": "Описание должно содержать не менее 10 символов.",
                 "uploading": "Дождитесь окончания загрузки вложений, прежде чем начинать чат.",
                 "uploadFailed": "Удалите вложения, которые не удалось загрузить, прежде чем начинать чат.",
                 "startInChat": "Начать в чате",
@@ -933,16 +936,16 @@
                     "eslintRules": "например, «Поддерживать awesome-список правил ESLint для TypeScript в актуальном состоянии с последними релизами»",
                     "tailwindLibraries": "например, «Запустить нишевый каталог библиотек компонентов Tailwind и обновлять их метаданные»"
                 },
-                "created": "Mission created",
-                "error": "Couldn't create Mission. Please try again."
+                "created": "Миссия создана",
+                "error": "Не удалось создать Миссию. Попробуйте ещё раз."
             },
             "filterBar": {
-                "search": "Search",
-                "searchPlaceholder": "Title or description",
-                "anyStatus": "Any status",
-                "apply": "Apply",
-                "reset": "Reset",
-                "status": "Status"
+                "search": "Поиск",
+                "searchPlaceholder": "Заголовок или описание",
+                "anyStatus": "Любой статус",
+                "apply": "Применить",
+                "reset": "Сбросить",
+                "status": "Статус"
             }
         },
         "memoryPage": {
@@ -2509,13 +2512,13 @@
             }
         },
         "ideasPage": {
-            "title": "Ideas",
-            "subtitle": "Everything the platform has drafted for you, plus anything you've typed in. Build the ones worth building.",
+            "title": "Идеи",
+            "subtitle": "Всё, что платформа подготовила для вас, а также всё, что вы ввели сами. Собирайте то, что стоит собрать.",
             "quickAdd": {
-                "label": "Add a new Idea",
-                "placeholder": "Describe an Idea — e.g. \"A curated list of the best AI coding agents released this year\"",
-                "submit": "Add",
-                "minLength": "Description must be at least 10 characters.",
+                "label": "Добавить новую Идею",
+                "placeholder": "Опишите Идею, например, «Подборка лучших ИИ-агентов для программирования, вышедших в этом году»",
+                "submit": "Добавить",
+                "minLength": "Описание должно содержать не менее 10 символов.",
                 "uploading": "Дождитесь окончания загрузки вложений, прежде чем начинать чат.",
                 "uploadFailed": "Удалите вложения, которые не удалось загрузить, прежде чем начинать чат.",
                 "startInChat": "Начать в чате",
@@ -2527,11 +2530,11 @@
                     "sdkKnowledgeBase": "например, «База знаний для нашего open-source SDK с поиском и версиями»",
                     "indieGameBlog": "например, «Блог о разработке инди-игр с рубриками для постмортемов и инструментов»"
                 },
-                "submitTitle": "Add Idea"
+                "submitTitle": "Добавить Идею"
             },
             "toggles": {
-                "showAccepted": "Show accepted",
-                "showDismissed": "Show dismissed"
+                "showAccepted": "Показать принятые",
+                "showDismissed": "Показать отклонённые"
             },
             "filters": {
                 "actionable": "Требуют действий",
@@ -2546,25 +2549,25 @@
                 "doneTooltip": "Идеи, ставшие Works. Нажмите на карточку, чтобы открыть её Work."
             },
             "gears": {
-                "menuLabel": "Settings",
-                "autoGenerate": "Auto-generate Ideas…",
-                "autoBuild": "Auto-build Works…",
-                "autoRetry": "Auto-retry policy…",
-                "accountBudgets": "Account-wide budgets…"
+                "menuLabel": "Настройки",
+                "autoGenerate": "Автоматическая генерация Идей…",
+                "autoBuild": "Автоматическая сборка Works…",
+                "autoRetry": "Правила автоматических повторов…",
+                "accountBudgets": "Бюджеты на весь аккаунт…"
             },
             "toasts": {
-                "ideaCreated": "Idea added",
-                "ideaCreateError": "Couldn't add idea. Please try again.",
-                "ideaQueued": "Build queued",
-                "ideaQueueError": "Couldn't queue build. Please try again.",
+                "ideaCreated": "Идея добавлена",
+                "ideaCreateError": "Не удалось добавить идею. Попробуйте ещё раз.",
+                "ideaQueued": "Сборка поставлена в очередь",
+                "ideaQueueError": "Не удалось поставить сборку в очередь. Попробуйте ещё раз.",
                 "ideaGone": "Эта идея больше недоступна.",
                 "ideaDismissError": "Не удалось отклонить идею."
             },
             "empty": {
-                "title": "No Ideas match these filters.",
-                "subtitle": "Toggle accepted / dismissed, or add one with the field above."
+                "title": "Нет Идей, соответствующих этим фильтрам.",
+                "subtitle": "Включите принятые / отклонённые или добавьте Идею в поле выше."
             },
-            "viewAll": "View all ({n}) →",
+            "viewAll": "Показать все ({n}) →",
             "filterBar": {
                 "search": "Поиск",
                 "searchPlaceholder": "Заголовок или описание",
@@ -2699,7 +2702,7 @@
                 },
                 "meta": {
                     "source": "Источник",
-                    "slug": "Slug",
+                    "slug": "Слаг",
                     "fields": "Поля",
                     "categories": "Предлагаемые категории"
                 },
@@ -10314,11 +10317,12 @@
             "inboxUnread": "{count} unread messages",
             "navigation": {
                 "dashboard": "Панель управления",
-                "inbox": "Inbox",
+                "inbox": "Входящие",
                 "activity": "Активность",
-                "missions": "Missions",
-                "goals": "Goals",
-                "ideas": "Ideas",
+                "runs": "Запуски",
+                "missions": "Миссии",
+                "goals": "Цели",
+                "ideas": "Идеи",
                 "works": "Работы",
                 "tasks": "Задачи",
                 "agents": "Агенты",
@@ -10326,9 +10330,11 @@
                 "plugins": "Плагины",
                 "skills": "Навыки",
                 "templates": "Шаблоны",
+                "catalog": "Каталог",
                 "settings": "Настройки",
                 "teams": "Команды",
-                "meetings": "Meetings"
+                "schedules": "Расписания",
+                "meetings": "Встречи"
             },
             "tooltips": {
                 "expandSidebar": "Развернуть боковую панель",

@@ -804,8 +804,8 @@
         },
         "proposals": {
             "header": {
-                "title": "Ideas",
-                "titleWithName": "Ideas"
+                "title": "想法",
+                "titleWithName": "想法"
             },
             "actions": {
                 "accept": "Build",
@@ -840,50 +840,50 @@
             }
         },
         "missionsPreview": {
-            "title": "Missions",
-            "viewAll": "View all ({n}) →",
+            "title": "使命",
+            "viewAll": "查看全部 ({n}) →",
             "empty": {
-                "title": "No Missions yet.",
-                "subtitleRich": "<link>Start one</link> to give the agent a persistent Goal that keeps generating Ideas for you."
+                "title": "还没有使命。",
+                "subtitleRich": "<link>开始一个使命</link>，为代理设定一个持续目标，不断为您生成想法。"
             },
             "badges": {
-                "scheduled": "Scheduled"
+                "scheduled": "定时"
             },
             "counters": {
-                "ideas": "Ideas",
+                "ideas": "想法",
                 "works": "Works",
-                "sites": "Sites"
+                "sites": "网站"
             }
         },
         "missionsPage": {
-            "title": "Missions",
-            "subtitle": "Long-running Goals that keep generating Ideas (and Works) for you. Open one to tune its cadence, cap, or auto-build behavior.",
+            "title": "使命",
+            "subtitle": "为您持续生成想法（以及 Works）的长期目标。打开一个使命即可调整其节奏、上限或自动构建行为。",
             "newMission": "+ New Mission",
             "empty": {
-                "title": "No Missions yet.",
-                "subtitle": "Start one to give the agent a persistent Goal. Each Mission generates Ideas on a schedule (or one-shot), with its own outstanding-Ideas cap and auto-build setting.",
-                "openNew": "Open the unified creator"
+                "title": "还没有使命。",
+                "subtitle": "开始一个使命，为代理设定一个持续目标。每个使命都会按计划（或一次性）生成想法，并拥有各自的未处理想法上限和自动构建设置。",
+                "openNew": "打开统一创建页面"
             },
             "card": {
-                "scheduled": "Scheduled",
-                "oneShot": "One-shot",
-                "schedulePrefix": "Cron:",
-                "autoBuildOn": "Auto-build on",
-                "autoBuildOff": "Auto-build off",
-                "capInherit": "Inherit user default",
-                "capUnlimited": "Unlimited",
-                "capPrefix": "Outstanding cap:",
-                "clonedFromPrefix": "Cloned from another Mission"
+                "scheduled": "定时",
+                "oneShot": "一次性",
+                "schedulePrefix": "Cron：",
+                "autoBuildOn": "自动构建：开启",
+                "autoBuildOff": "自动构建：关闭",
+                "capInherit": "继承用户默认值",
+                "capUnlimited": "无限制",
+                "capPrefix": "未处理想法上限：",
+                "clonedFromPrefix": "复制自另一个使命"
             },
             "newPage": {
                 "link": "手动创建",
                 "or": "或",
-                "title": "新建 Mission",
+                "title": "新建使命",
                 "subtitle": "描述一个持续目标。智能体会据此生成创意——可执行一次，也可按计划重复执行。",
                 "nameLabel": "标题",
                 "namePlaceholder": "可选——留空则根据描述自动生成",
                 "descriptionLabel": "描述",
-                "descriptionPlaceholder": "描述该 Mission 需要持续推进的内容，例如“跟踪新的开源 AI 智能体框架，并保持我们的目录最新”。",
+                "descriptionPlaceholder": "描述该使命需要持续推进的内容，例如“跟踪新的开源 AI 智能体框架，并保持我们的目录最新”。",
                 "descriptionHint": "至少 10 个字符。",
                 "typeLabel": "类型",
                 "typeOneShot": "一次性——运行一次",
@@ -891,13 +891,13 @@
                 "scheduleLabel": "计划",
                 "schedulePlaceholder": "0 9 * * *",
                 "scheduleHint": "五字段 cron 表达式。示例：0 9 * * * 表示每天 09:00 运行。",
-                "scheduleRequired": "定时 Mission 需要 cron 表达式。",
+                "scheduleRequired": "定时使命需要 cron 表达式。",
                 "cancel": "取消",
-                "create": "创建 Mission",
+                "create": "创建使命",
                 "creating": "正在创建…",
-                "created": "Mission 已创建",
+                "created": "使命已创建",
                 "minLength": "描述至少需要 10 个字符。",
-                "error": "无法创建 Mission，请重试。",
+                "error": "无法创建使命，请重试。",
                 "chatUnavailable": "Ever SI 当前不可用——请改用“手动创建”。"
             },
             "buildOnApp": {
@@ -918,10 +918,13 @@
                 "templateUnreadable": "无法读取模板，因此只使用了你输入的值。",
                 "templatePartial": "Mission 已创建，但其模板的部分内容未能应用。"
             },
+            "menu": {
+                "chat": "就此进行对话"
+            },
             "quickAdd": {
-                "label": "Start a new Mission",
-                "submitTitle": "Create Mission",
-                "minLength": "Description must be at least 10 characters.",
+                "label": "开始一个新使命",
+                "submitTitle": "创建使命",
+                "minLength": "描述至少需要 10 个字符。",
                 "uploading": "请等待附件上传完成后再开始聊天。",
                 "uploadFailed": "请先移除上传失败的附件，再开始聊天。",
                 "startInChat": "在聊天中开始",
@@ -933,16 +936,16 @@
                     "eslintRules": "例如“让 TypeScript ESLint 规则的 awesome 列表与最新版本保持同步”",
                     "tailwindLibraries": "例如“搭建一个 Tailwind 组件库的垂直目录，并更新其元数据”"
                 },
-                "created": "Mission created",
-                "error": "Couldn't create Mission. Please try again."
+                "created": "使命已创建",
+                "error": "无法创建使命，请重试。"
             },
             "filterBar": {
-                "search": "Search",
-                "searchPlaceholder": "Title or description",
-                "anyStatus": "Any status",
-                "apply": "Apply",
-                "reset": "Reset",
-                "status": "Status"
+                "search": "搜索",
+                "searchPlaceholder": "标题或描述",
+                "anyStatus": "任意状态",
+                "apply": "应用",
+                "reset": "重置",
+                "status": "状态"
             }
         },
         "memoryPage": {
@@ -2509,13 +2512,13 @@
             }
         },
         "ideasPage": {
-            "title": "Ideas",
-            "subtitle": "Everything the platform has drafted for you, plus anything you've typed in. Build the ones worth building.",
+            "title": "想法",
+            "subtitle": "平台为您起草的所有内容，以及您自己输入的一切。挑出值得构建的想法并构建它们。",
             "quickAdd": {
-                "label": "Add a new Idea",
-                "placeholder": "Describe an Idea — e.g. \"A curated list of the best AI coding agents released this year\"",
-                "submit": "Add",
-                "minLength": "Description must be at least 10 characters.",
+                "label": "添加新想法",
+                "placeholder": "描述一个想法，例如“精选今年发布的最佳 AI 编程代理”",
+                "submit": "添加",
+                "minLength": "描述至少需要 10 个字符。",
                 "uploading": "请等待附件上传完成后再开始聊天。",
                 "uploadFailed": "请先移除上传失败的附件，再开始聊天。",
                 "startInChat": "在聊天中开始",
@@ -2527,11 +2530,11 @@
                     "sdkKnowledgeBase": "例如“为我们的开源 SDK 打造的知识库，支持搜索和版本管理”",
                     "indieGameBlog": "例如“关于独立游戏开发的博客，设有复盘和工具分类”"
                 },
-                "submitTitle": "Add Idea"
+                "submitTitle": "添加想法"
             },
             "toggles": {
-                "showAccepted": "Show accepted",
-                "showDismissed": "Show dismissed"
+                "showAccepted": "显示已接受",
+                "showDismissed": "显示已忽略"
             },
             "filters": {
                 "actionable": "待处理",
@@ -2546,25 +2549,25 @@
                 "doneTooltip": "已成为 Works 的想法。点击卡片打开其 Work。"
             },
             "gears": {
-                "menuLabel": "Settings",
-                "autoGenerate": "Auto-generate Ideas…",
-                "autoBuild": "Auto-build Works…",
-                "autoRetry": "Auto-retry policy…",
-                "accountBudgets": "Account-wide budgets…"
+                "menuLabel": "设置",
+                "autoGenerate": "自动生成想法…",
+                "autoBuild": "自动构建 Works…",
+                "autoRetry": "自动重试策略…",
+                "accountBudgets": "账户级预算…"
             },
             "toasts": {
-                "ideaCreated": "Idea added",
-                "ideaCreateError": "Couldn't add idea. Please try again.",
-                "ideaQueued": "Build queued",
-                "ideaQueueError": "Couldn't queue build. Please try again.",
+                "ideaCreated": "想法已添加",
+                "ideaCreateError": "无法添加想法，请重试。",
+                "ideaQueued": "构建已排队",
+                "ideaQueueError": "无法将构建加入队列，请重试。",
                 "ideaGone": "该创意已不可用。",
                 "ideaDismissError": "无法忽略该创意。"
             },
             "empty": {
-                "title": "No Ideas match these filters.",
-                "subtitle": "Toggle accepted / dismissed, or add one with the field above."
+                "title": "没有符合这些筛选条件的想法。",
+                "subtitle": "切换显示已接受 / 已忽略，或使用上方的输入框添加一个。"
             },
-            "viewAll": "View all ({n}) →",
+            "viewAll": "查看全部 ({n}) →",
             "filterBar": {
                 "search": "搜索",
                 "searchPlaceholder": "标题或描述",
@@ -10314,11 +10317,12 @@
             "inboxUnread": "{count} unread messages",
             "navigation": {
                 "dashboard": "仪表板",
-                "inbox": "Inbox",
+                "inbox": "收件箱",
                 "activity": "活动",
-                "missions": "Missions",
-                "goals": "Goals",
-                "ideas": "Ideas",
+                "runs": "运行记录",
+                "missions": "使命",
+                "goals": "目标",
+                "ideas": "想法",
                 "works": "作品",
                 "tasks": "任务",
                 "agents": "代理",
@@ -10326,9 +10330,11 @@
                 "plugins": "插件",
                 "skills": "技能",
                 "templates": "模板",
+                "catalog": "目录",
                 "settings": "设置",
                 "teams": "团队",
-                "meetings": "Meetings"
+                "schedules": "计划任务",
+                "meetings": "会议"
             },
             "tooltips": {
                 "expandSidebar": "展开侧边栏",

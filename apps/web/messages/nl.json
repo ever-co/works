@@ -804,8 +804,8 @@
         },
         "proposals": {
             "header": {
-                "title": "Ideas",
-                "titleWithName": "Ideas"
+                "title": "Ideeën",
+                "titleWithName": "Ideeën"
             },
             "actions": {
                 "accept": "Build",
@@ -840,40 +840,40 @@
             }
         },
         "missionsPreview": {
-            "title": "Missions",
-            "viewAll": "View all ({n}) →",
+            "title": "Missies",
+            "viewAll": "Alle bekijken ({n}) →",
             "empty": {
-                "title": "No Missions yet.",
-                "subtitleRich": "<link>Start one</link> to give the agent a persistent Goal that keeps generating Ideas for you."
+                "title": "Nog geen Missies.",
+                "subtitleRich": "<link>Start er een</link> om de agent een blijvend Doel te geven dat steeds nieuwe Ideeën voor je genereert."
             },
             "badges": {
-                "scheduled": "Scheduled"
+                "scheduled": "Gepland"
             },
             "counters": {
-                "ideas": "Ideas",
+                "ideas": "Ideeën",
                 "works": "Works",
                 "sites": "Sites"
             }
         },
         "missionsPage": {
-            "title": "Missions",
-            "subtitle": "Long-running Goals that keep generating Ideas (and Works) for you. Open one to tune its cadence, cap, or auto-build behavior.",
+            "title": "Missies",
+            "subtitle": "Langlopende Doelen die steeds nieuwe Ideeën (en Works) voor je genereren. Open er een om de frequentie, de limiet of het automatisch bouwen aan te passen.",
             "newMission": "+ New Mission",
             "empty": {
-                "title": "No Missions yet.",
-                "subtitle": "Start one to give the agent a persistent Goal. Each Mission generates Ideas on a schedule (or one-shot), with its own outstanding-Ideas cap and auto-build setting.",
-                "openNew": "Open the unified creator"
+                "title": "Nog geen Missies.",
+                "subtitle": "Start er een om de agent een blijvend Doel te geven. Elke Missie genereert Ideeën volgens een schema (of eenmalig), met een eigen limiet voor openstaande Ideeën en een eigen instelling voor automatisch bouwen.",
+                "openNew": "Gecombineerde aanmaakpagina openen"
             },
             "card": {
-                "scheduled": "Scheduled",
-                "oneShot": "One-shot",
+                "scheduled": "Gepland",
+                "oneShot": "Eenmalig",
                 "schedulePrefix": "Cron:",
-                "autoBuildOn": "Auto-build on",
-                "autoBuildOff": "Auto-build off",
-                "capInherit": "Inherit user default",
-                "capUnlimited": "Unlimited",
-                "capPrefix": "Outstanding cap:",
-                "clonedFromPrefix": "Cloned from another Mission"
+                "autoBuildOn": "Automatisch bouwen aan",
+                "autoBuildOff": "Automatisch bouwen uit",
+                "capInherit": "Neemt de gebruikersstandaard over",
+                "capUnlimited": "Onbeperkt",
+                "capPrefix": "Limiet openstaande Ideeën:",
+                "clonedFromPrefix": "Gekloond van een andere Missie"
             },
             "filterBar": {
                 "search": "Zoeken",
@@ -926,10 +926,13 @@
                 "templateUnreadable": "De sjabloon kon niet worden gelezen, dus alleen de waarden die je invoerde zijn gebruikt.",
                 "templatePartial": "De missie is aangemaakt, maar een deel van de sjabloon kon niet worden toegepast."
             },
+            "menu": {
+                "chat": "Erover chatten"
+            },
             "quickAdd": {
-                "label": "Start a new Mission",
-                "submitTitle": "Create Mission",
-                "minLength": "Description must be at least 10 characters.",
+                "label": "Een nieuwe Missie starten",
+                "submitTitle": "Missie aanmaken",
+                "minLength": "De beschrijving moet minstens 10 tekens bevatten.",
                 "uploading": "Wacht tot de bijlagen zijn geüpload voordat je de chat start.",
                 "uploadFailed": "Verwijder mislukte bijlagen voordat je de chat start.",
                 "startInChat": "Starten in de chat",
@@ -941,8 +944,8 @@
                     "eslintRules": "bijv. \"Een awesome-lijst met TypeScript-ESLint-regels gelijk houden met de nieuwste releases\"",
                     "tailwindLibraries": "bijv. \"Een nichegids van Tailwind-componentbibliotheken opzetten en de metadata bijwerken\""
                 },
-                "created": "Mission created",
-                "error": "Couldn't create Mission. Please try again."
+                "created": "Missie aangemaakt",
+                "error": "Kon de Missie niet aanmaken. Probeer het opnieuw."
             }
         },
         "memoryPage": {
@@ -2509,13 +2512,13 @@
             }
         },
         "ideasPage": {
-            "title": "Ideas",
-            "subtitle": "Everything the platform has drafted for you, plus anything you've typed in. Build the ones worth building.",
+            "title": "Ideeën",
+            "subtitle": "Alles wat het platform voor je heeft opgesteld, plus alles wat je zelf hebt ingevoerd. Bouw wat het bouwen waard is.",
             "quickAdd": {
-                "label": "Add a new Idea",
-                "placeholder": "Describe an Idea — e.g. \"A curated list of the best AI coding agents released this year\"",
-                "submit": "Add",
-                "minLength": "Description must be at least 10 characters.",
+                "label": "Een nieuw Idee toevoegen",
+                "placeholder": "Beschrijf een Idee, bijv. \"Een selectie van de beste AI-codeeragents die dit jaar zijn verschenen\"",
+                "submit": "Toevoegen",
+                "minLength": "De beschrijving moet minstens 10 tekens bevatten.",
                 "uploading": "Wacht tot de bijlagen zijn geüpload voordat je de chat start.",
                 "uploadFailed": "Verwijder mislukte bijlagen voordat je de chat start.",
                 "startInChat": "Starten in de chat",
@@ -2527,11 +2530,11 @@
                     "sdkKnowledgeBase": "bijv. \"Kennisbank voor onze open-source-SDK met zoeken en versies\"",
                     "indieGameBlog": "bijv. \"Blog over indiegameontwikkeling met categorieën voor postmortems en tools\""
                 },
-                "submitTitle": "Add Idea"
+                "submitTitle": "Idee toevoegen"
             },
             "toggles": {
-                "showAccepted": "Show accepted",
-                "showDismissed": "Show dismissed"
+                "showAccepted": "Geaccepteerde tonen",
+                "showDismissed": "Afgewezen tonen"
             },
             "filters": {
                 "actionable": "Te behandelen",
@@ -2546,25 +2549,25 @@
                 "doneTooltip": "Ideeën die Works zijn geworden. Klik op een kaart om de bijbehorende Work te openen."
             },
             "gears": {
-                "menuLabel": "Settings",
-                "autoGenerate": "Auto-generate Ideas…",
-                "autoBuild": "Auto-build Works…",
-                "autoRetry": "Auto-retry policy…",
-                "accountBudgets": "Account-wide budgets…"
+                "menuLabel": "Instellingen",
+                "autoGenerate": "Ideeën automatisch genereren…",
+                "autoBuild": "Works automatisch bouwen…",
+                "autoRetry": "Beleid voor automatisch opnieuw proberen…",
+                "accountBudgets": "Budgetten voor het hele account…"
             },
             "toasts": {
-                "ideaCreated": "Idea added",
-                "ideaCreateError": "Couldn't add idea. Please try again.",
-                "ideaQueued": "Build queued",
-                "ideaQueueError": "Couldn't queue build. Please try again.",
+                "ideaCreated": "Idee toegevoegd",
+                "ideaCreateError": "Kon het idee niet toevoegen. Probeer het opnieuw.",
+                "ideaQueued": "Build in wachtrij",
+                "ideaQueueError": "Kon de build niet in de wachtrij zetten. Probeer het opnieuw.",
                 "ideaGone": "Dit idee is niet meer beschikbaar.",
                 "ideaDismissError": "Het idee kon niet worden afgewezen."
             },
             "empty": {
-                "title": "No Ideas match these filters.",
-                "subtitle": "Toggle accepted / dismissed, or add one with the field above."
+                "title": "Geen Ideeën die overeenkomen met deze filters.",
+                "subtitle": "Schakel geaccepteerd / afgewezen in, of voeg er een toe via het veld hierboven."
             },
-            "viewAll": "View all ({n}) →",
+            "viewAll": "Alle bekijken ({n}) →",
             "filterBar": {
                 "search": "Zoeken",
                 "searchPlaceholder": "Titel of beschrijving",
@@ -2624,7 +2627,7 @@
                     "more": "Alleen je laatst gewijzigde Works worden getoond."
                 },
                 "plugins": {
-                    "label": "Plugins",
+                    "label": "Plug-ins",
                     "hint": "Alleen voor dit Work ingeschakeld.",
                     "alwaysOn": "Altijd aan",
                     "needs": {
@@ -10316,19 +10319,22 @@
                 "dashboard": "Dashboard",
                 "inbox": "Inbox",
                 "activity": "Activiteit",
-                "missions": "Missions",
-                "goals": "Goals",
-                "ideas": "Ideas",
+                "runs": "Runs",
+                "missions": "Missies",
+                "goals": "Doelen",
+                "ideas": "Ideeën",
                 "works": "Werken",
                 "tasks": "Taken",
                 "agents": "Agenten",
                 "memory": "Memory",
-                "plugins": "Plugins",
+                "plugins": "Plug-ins",
                 "skills": "Vaardigheden",
                 "templates": "Sjablonen",
+                "catalog": "Catalogus",
                 "settings": "Instellingen",
                 "teams": "Teams",
-                "meetings": "Meetings"
+                "schedules": "Planningen",
+                "meetings": "Vergaderingen"
             },
             "tooltips": {
                 "expandSidebar": "Zijbalk uitklappen",

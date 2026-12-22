@@ -804,8 +804,8 @@
         },
         "proposals": {
             "header": {
-                "title": "Ideas",
-                "titleWithName": "Ideas"
+                "title": "アイデア",
+                "titleWithName": "アイデア"
             },
             "actions": {
                 "accept": "Build",
@@ -840,40 +840,40 @@
             }
         },
         "missionsPreview": {
-            "title": "Missions",
-            "viewAll": "View all ({n}) →",
+            "title": "ミッション",
+            "viewAll": "すべて表示 ({n}) →",
             "empty": {
-                "title": "No Missions yet.",
-                "subtitleRich": "<link>Start one</link> to give the agent a persistent Goal that keeps generating Ideas for you."
+                "title": "ミッションはまだありません。",
+                "subtitleRich": "<link>ミッションを開始</link>すると、あなたのためにアイデアを生み出し続ける継続的なゴールをエージェントに与えられます。"
             },
             "badges": {
-                "scheduled": "Scheduled"
+                "scheduled": "スケジュール実行"
             },
             "counters": {
-                "ideas": "Ideas",
+                "ideas": "アイデア",
                 "works": "Works",
-                "sites": "Sites"
+                "sites": "サイト"
             }
         },
         "missionsPage": {
-            "title": "Missions",
-            "subtitle": "Long-running Goals that keep generating Ideas (and Works) for you. Open one to tune its cadence, cap, or auto-build behavior.",
+            "title": "ミッション",
+            "subtitle": "あなたのためにアイデア（と Works）を生み出し続ける長期的なゴールです。ミッションを開くと、間隔、上限、自動ビルドの動作を調整できます。",
             "newMission": "+ New Mission",
             "empty": {
-                "title": "No Missions yet.",
-                "subtitle": "Start one to give the agent a persistent Goal. Each Mission generates Ideas on a schedule (or one-shot), with its own outstanding-Ideas cap and auto-build setting.",
-                "openNew": "Open the unified creator"
+                "title": "ミッションはまだありません。",
+                "subtitle": "ミッションを開始すると、エージェントに継続的なゴールを与えられます。各ミッションはスケジュールに沿って（または単発で）アイデアを生成し、未処理アイデアの上限と自動ビルドの設定をそれぞれ持ちます。",
+                "openNew": "統合作成画面を開く"
             },
             "card": {
-                "scheduled": "Scheduled",
-                "oneShot": "One-shot",
+                "scheduled": "スケジュール実行",
+                "oneShot": "単発",
                 "schedulePrefix": "Cron:",
-                "autoBuildOn": "Auto-build on",
-                "autoBuildOff": "Auto-build off",
-                "capInherit": "Inherit user default",
-                "capUnlimited": "Unlimited",
-                "capPrefix": "Outstanding cap:",
-                "clonedFromPrefix": "Cloned from another Mission"
+                "autoBuildOn": "自動ビルド: オン",
+                "autoBuildOff": "自動ビルド: オフ",
+                "capInherit": "ユーザーのデフォルトを継承",
+                "capUnlimited": "無制限",
+                "capPrefix": "未処理アイデアの上限:",
+                "clonedFromPrefix": "別のミッションから複製"
             },
             "filterBar": {
                 "search": "検索",
@@ -926,10 +926,13 @@
                 "templateUnreadable": "テンプレートを読み込めなかったため、入力した値のみを使用しました。",
                 "templatePartial": "ミッションは作成されましたが、テンプレートの一部を適用できませんでした。"
             },
+            "menu": {
+                "chat": "これについてチャット"
+            },
             "quickAdd": {
-                "label": "Start a new Mission",
-                "submitTitle": "Create Mission",
-                "minLength": "Description must be at least 10 characters.",
+                "label": "新しいミッションを開始",
+                "submitTitle": "ミッションを作成",
+                "minLength": "説明は 10 文字以上で入力してください。",
                 "uploading": "チャットを開始する前に、添付ファイルのアップロードが完了するまでお待ちください。",
                 "uploadFailed": "チャットを開始する前に、アップロードに失敗した添付ファイルを削除してください。",
                 "startInChat": "チャットで開始",
@@ -941,8 +944,8 @@
                     "eslintRules": "例: 「TypeScript向けESLintルールのawesomeリストを最新リリースに合わせて更新し続ける」",
                     "tailwindLibraries": "例: 「Tailwindコンポーネントライブラリの専門ディレクトリを立ち上げ、メタデータを更新する」"
                 },
-                "created": "Mission created",
-                "error": "Couldn't create Mission. Please try again."
+                "created": "ミッションを作成しました",
+                "error": "ミッションを作成できませんでした。もう一度お試しください。"
             }
         },
         "memoryPage": {
@@ -2509,13 +2512,13 @@
             }
         },
         "ideasPage": {
-            "title": "Ideas",
-            "subtitle": "Everything the platform has drafted for you, plus anything you've typed in. Build the ones worth building.",
+            "title": "アイデア",
+            "subtitle": "プラットフォームがあなたのために下書きしたものと、あなたが入力したものがすべてここにあります。ビルドする価値のあるものをビルドしましょう。",
             "quickAdd": {
-                "label": "Add a new Idea",
-                "placeholder": "Describe an Idea — e.g. \"A curated list of the best AI coding agents released this year\"",
-                "submit": "Add",
-                "minLength": "Description must be at least 10 characters.",
+                "label": "新しいアイデアを追加",
+                "placeholder": "アイデアを説明してください。例: 「今年リリースされた最高のAIコーディングエージェントを厳選したリスト」",
+                "submit": "追加",
+                "minLength": "説明は 10 文字以上で入力してください。",
                 "uploading": "チャットを開始する前に、添付ファイルのアップロードが完了するまでお待ちください。",
                 "uploadFailed": "チャットを開始する前に、アップロードに失敗した添付ファイルを削除してください。",
                 "startInChat": "チャットで開始",
@@ -2527,11 +2530,11 @@
                     "sdkKnowledgeBase": "例: 「検索とバージョン管理を備えた、オープンソースSDKのナレッジベース」",
                     "indieGameBlog": "例: 「ポストモーテムとツールのカテゴリを設けたインディーゲーム開発のブログ」"
                 },
-                "submitTitle": "Add Idea"
+                "submitTitle": "アイデアを追加"
             },
             "toggles": {
-                "showAccepted": "Show accepted",
-                "showDismissed": "Show dismissed"
+                "showAccepted": "承認済みを表示",
+                "showDismissed": "却下済みを表示"
             },
             "filters": {
                 "actionable": "対応が必要",
@@ -2546,25 +2549,25 @@
                 "doneTooltip": "Works になったアイデア。カードをクリックするとその Work が開きます。"
             },
             "gears": {
-                "menuLabel": "Settings",
-                "autoGenerate": "Auto-generate Ideas…",
-                "autoBuild": "Auto-build Works…",
-                "autoRetry": "Auto-retry policy…",
-                "accountBudgets": "Account-wide budgets…"
+                "menuLabel": "設定",
+                "autoGenerate": "アイデアの自動生成…",
+                "autoBuild": "Works の自動ビルド…",
+                "autoRetry": "自動再試行ポリシー…",
+                "accountBudgets": "アカウント全体の予算…"
             },
             "toasts": {
-                "ideaCreated": "Idea added",
-                "ideaCreateError": "Couldn't add idea. Please try again.",
-                "ideaQueued": "Build queued",
-                "ideaQueueError": "Couldn't queue build. Please try again.",
+                "ideaCreated": "アイデアを追加しました",
+                "ideaCreateError": "アイデアを追加できませんでした。もう一度お試しください。",
+                "ideaQueued": "ビルドをキューに追加しました",
+                "ideaQueueError": "ビルドをキューに追加できませんでした。もう一度お試しください。",
                 "ideaGone": "このアイデアは利用できなくなりました。",
                 "ideaDismissError": "アイデアを却下できませんでした。"
             },
             "empty": {
-                "title": "No Ideas match these filters.",
-                "subtitle": "Toggle accepted / dismissed, or add one with the field above."
+                "title": "このフィルターに一致するアイデアはありません。",
+                "subtitle": "承認済み / 却下済みの表示を切り替えるか、上の入力欄から追加してください。"
             },
-            "viewAll": "View all ({n}) →",
+            "viewAll": "すべて表示 ({n}) →",
             "filterBar": {
                 "search": "検索",
                 "searchPlaceholder": "タイトルまたは説明",
@@ -10314,11 +10317,12 @@
             "inboxUnread": "{count} unread messages",
             "navigation": {
                 "dashboard": "ダッシュボード",
-                "inbox": "Inbox",
+                "inbox": "受信トレイ",
                 "activity": "アクティビティ",
-                "missions": "Missions",
-                "goals": "Goals",
-                "ideas": "Ideas",
+                "runs": "実行履歴",
+                "missions": "ミッション",
+                "goals": "ゴール",
+                "ideas": "アイデア",
                 "works": "ワーク",
                 "tasks": "タスク",
                 "agents": "エージェント",
@@ -10326,9 +10330,11 @@
                 "plugins": "プラグイン",
                 "skills": "スキル",
                 "templates": "テンプレート",
+                "catalog": "カタログ",
                 "settings": "設定",
                 "teams": "チーム",
-                "meetings": "Meetings"
+                "schedules": "スケジュール",
+                "meetings": "ミーティング"
             },
             "tooltips": {
                 "expandSidebar": "サイドバーを展開",

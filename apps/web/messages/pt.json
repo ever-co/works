@@ -804,8 +804,8 @@
         },
         "proposals": {
             "header": {
-                "title": "Ideas",
-                "titleWithName": "Ideas"
+                "title": "Ideias",
+                "titleWithName": "Ideias"
             },
             "actions": {
                 "accept": "Build",
@@ -840,40 +840,40 @@
             }
         },
         "missionsPreview": {
-            "title": "Missions",
-            "viewAll": "View all ({n}) →",
+            "title": "Missões",
+            "viewAll": "Ver todas ({n}) →",
             "empty": {
-                "title": "No Missions yet.",
-                "subtitleRich": "<link>Start one</link> to give the agent a persistent Goal that keeps generating Ideas for you."
+                "title": "Nenhuma Missão ainda.",
+                "subtitleRich": "<link>Inicie uma</link> para dar ao agente um Objetivo persistente que continua gerando Ideias para você."
             },
             "badges": {
-                "scheduled": "Scheduled"
+                "scheduled": "Agendada"
             },
             "counters": {
-                "ideas": "Ideas",
+                "ideas": "Ideias",
                 "works": "Works",
                 "sites": "Sites"
             }
         },
         "missionsPage": {
-            "title": "Missions",
-            "subtitle": "Long-running Goals that keep generating Ideas (and Works) for you. Open one to tune its cadence, cap, or auto-build behavior.",
+            "title": "Missões",
+            "subtitle": "Objetivos de longa duração que continuam gerando Ideias (e Works) para você. Abra uma para ajustar o ritmo, o limite ou a construção automática.",
             "newMission": "+ New Mission",
             "empty": {
-                "title": "No Missions yet.",
-                "subtitle": "Start one to give the agent a persistent Goal. Each Mission generates Ideas on a schedule (or one-shot), with its own outstanding-Ideas cap and auto-build setting.",
-                "openNew": "Open the unified creator"
+                "title": "Nenhuma Missão ainda.",
+                "subtitle": "Inicie uma para dar ao agente um Objetivo persistente. Cada Missão gera Ideias conforme um agendamento (ou uma única vez), com seu próprio limite de Ideias pendentes e sua própria configuração de construção automática.",
+                "openNew": "Abrir o criador unificado"
             },
             "card": {
-                "scheduled": "Scheduled",
-                "oneShot": "One-shot",
+                "scheduled": "Agendada",
+                "oneShot": "Única",
                 "schedulePrefix": "Cron:",
-                "autoBuildOn": "Auto-build on",
-                "autoBuildOff": "Auto-build off",
-                "capInherit": "Inherit user default",
-                "capUnlimited": "Unlimited",
-                "capPrefix": "Outstanding cap:",
-                "clonedFromPrefix": "Cloned from another Mission"
+                "autoBuildOn": "Construção automática ativada",
+                "autoBuildOff": "Construção automática desativada",
+                "capInherit": "Herda o padrão do usuário",
+                "capUnlimited": "Ilimitado",
+                "capPrefix": "Limite de Ideias pendentes:",
+                "clonedFromPrefix": "Clonada de outra Missão"
             },
             "newPage": {
                 "link": "Criar manualmente",
@@ -918,10 +918,13 @@
                 "templateUnreadable": "Não foi possível ler o modelo, então só os valores que você informou foram usados.",
                 "templatePartial": "A missão foi criada, mas parte do modelo dela não pôde ser aplicada."
             },
+            "menu": {
+                "chat": "Conversar sobre isso"
+            },
             "quickAdd": {
-                "label": "Start a new Mission",
-                "submitTitle": "Create Mission",
-                "minLength": "Description must be at least 10 characters.",
+                "label": "Iniciar uma nova Missão",
+                "submitTitle": "Criar Missão",
+                "minLength": "A descrição deve ter pelo menos 10 caracteres.",
                 "uploading": "Aguarde o fim do envio dos anexos antes de iniciar o chat.",
                 "uploadFailed": "Remova os anexos com falha antes de iniciar o chat.",
                 "startInChat": "Iniciar no chat",
@@ -933,15 +936,15 @@
                     "eslintRules": "ex.: “Manter uma awesome list de regras do ESLint para TypeScript em dia com as versões mais recentes”",
                     "tailwindLibraries": "ex.: “Criar um diretório de nicho de bibliotecas de componentes Tailwind e manter os metadados atualizados”"
                 },
-                "created": "Mission created",
-                "error": "Couldn't create Mission. Please try again."
+                "created": "Missão criada",
+                "error": "Não foi possível criar a Missão. Tente novamente."
             },
             "filterBar": {
-                "search": "Search",
-                "searchPlaceholder": "Title or description",
-                "anyStatus": "Any status",
-                "apply": "Apply",
-                "reset": "Reset",
+                "search": "Buscar",
+                "searchPlaceholder": "Título ou descrição",
+                "anyStatus": "Qualquer status",
+                "apply": "Aplicar",
+                "reset": "Redefinir",
                 "status": "Status"
             }
         },
@@ -2509,13 +2512,13 @@
             }
         },
         "ideasPage": {
-            "title": "Ideas",
-            "subtitle": "Everything the platform has drafted for you, plus anything you've typed in. Build the ones worth building.",
+            "title": "Ideias",
+            "subtitle": "Tudo o que a plataforma rascunhou para você, além de tudo o que você digitou. Construa o que vale a pena construir.",
             "quickAdd": {
-                "label": "Add a new Idea",
-                "placeholder": "Describe an Idea — e.g. \"A curated list of the best AI coding agents released this year\"",
-                "submit": "Add",
-                "minLength": "Description must be at least 10 characters.",
+                "label": "Adicionar uma nova Ideia",
+                "placeholder": "Descreva uma Ideia, por exemplo: “Uma lista selecionada dos melhores agentes de programação com IA lançados este ano”",
+                "submit": "Adicionar",
+                "minLength": "A descrição deve ter pelo menos 10 caracteres.",
                 "uploading": "Aguarde o fim do envio dos anexos antes de iniciar o chat.",
                 "uploadFailed": "Remova os anexos com falha antes de iniciar o chat.",
                 "startInChat": "Iniciar no chat",
@@ -2527,11 +2530,11 @@
                     "sdkKnowledgeBase": "ex.: “Base de conhecimento para o nosso SDK open source, com busca e versionamento”",
                     "indieGameBlog": "ex.: “Blog sobre desenvolvimento de jogos indie com categorias para postmortems e ferramentas”"
                 },
-                "submitTitle": "Add Idea"
+                "submitTitle": "Adicionar Ideia"
             },
             "toggles": {
-                "showAccepted": "Show accepted",
-                "showDismissed": "Show dismissed"
+                "showAccepted": "Mostrar aceitas",
+                "showDismissed": "Mostrar descartadas"
             },
             "filters": {
                 "actionable": "A tratar",
@@ -2546,25 +2549,25 @@
                 "doneTooltip": "Ideias que viraram Works. Clique em um cartão para abrir o Work dela."
             },
             "gears": {
-                "menuLabel": "Settings",
-                "autoGenerate": "Auto-generate Ideas…",
-                "autoBuild": "Auto-build Works…",
-                "autoRetry": "Auto-retry policy…",
-                "accountBudgets": "Account-wide budgets…"
+                "menuLabel": "Configurações",
+                "autoGenerate": "Gerar Ideias automaticamente…",
+                "autoBuild": "Construir Works automaticamente…",
+                "autoRetry": "Política de nova tentativa automática…",
+                "accountBudgets": "Orçamentos de toda a conta…"
             },
             "toasts": {
-                "ideaCreated": "Idea added",
-                "ideaCreateError": "Couldn't add idea. Please try again.",
-                "ideaQueued": "Build queued",
-                "ideaQueueError": "Couldn't queue build. Please try again.",
+                "ideaCreated": "Ideia adicionada",
+                "ideaCreateError": "Não foi possível adicionar a ideia. Tente novamente.",
+                "ideaQueued": "Construção na fila",
+                "ideaQueueError": "Não foi possível colocar a construção na fila. Tente novamente.",
                 "ideaGone": "Esta ideia já não está disponível.",
                 "ideaDismissError": "Não foi possível descartar a ideia."
             },
             "empty": {
-                "title": "No Ideas match these filters.",
-                "subtitle": "Toggle accepted / dismissed, or add one with the field above."
+                "title": "Nenhuma Ideia corresponde a estes filtros.",
+                "subtitle": "Mostre as aceitas / descartadas ou adicione uma no campo acima."
             },
-            "viewAll": "View all ({n}) →",
+            "viewAll": "Ver todas ({n}) →",
             "filterBar": {
                 "search": "Buscar",
                 "searchPlaceholder": "Título ou descrição",
@@ -10314,21 +10317,24 @@
             "inboxUnread": "{count} unread messages",
             "navigation": {
                 "dashboard": "Painel",
-                "inbox": "Inbox",
+                "inbox": "Caixa de entrada",
                 "activity": "Atividade",
-                "missions": "Missions",
-                "goals": "Goals",
-                "ideas": "Ideas",
+                "runs": "Execuções",
+                "missions": "Missões",
+                "goals": "Objetivos",
+                "ideas": "Ideias",
                 "works": "Trabalhos",
                 "tasks": "Tarefas",
                 "agents": "Agentes",
                 "memory": "Memory",
-                "plugins": "Plugins",
+                "plugins": "Plug-ins",
                 "skills": "Habilidades",
                 "templates": "Modelos",
+                "catalog": "Catálogo",
                 "settings": "Configurações",
                 "teams": "Equipes",
-                "meetings": "Meetings"
+                "schedules": "Agendamentos",
+                "meetings": "Reuniões"
             },
             "tooltips": {
                 "expandSidebar": "Expandir barra lateral",

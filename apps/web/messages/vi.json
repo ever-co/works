@@ -804,8 +804,8 @@
         },
         "proposals": {
             "header": {
-                "title": "Ideas",
-                "titleWithName": "Ideas"
+                "title": "Ý tưởng",
+                "titleWithName": "Ý tưởng"
             },
             "actions": {
                 "accept": "Build",
@@ -840,50 +840,50 @@
             }
         },
         "missionsPreview": {
-            "title": "Missions",
-            "viewAll": "View all ({n}) →",
+            "title": "Sứ mệnh",
+            "viewAll": "Xem tất cả ({n}) →",
             "empty": {
-                "title": "No Missions yet.",
-                "subtitleRich": "<link>Start one</link> to give the agent a persistent Goal that keeps generating Ideas for you."
+                "title": "Chưa có Sứ mệnh nào.",
+                "subtitleRich": "<link>Bắt đầu một Sứ mệnh</link> để giao cho tác nhân một Mục tiêu lâu dài, liên tục tạo Ý tưởng cho bạn."
             },
             "badges": {
-                "scheduled": "Scheduled"
+                "scheduled": "Theo lịch"
             },
             "counters": {
-                "ideas": "Ideas",
+                "ideas": "Ý tưởng",
                 "works": "Works",
-                "sites": "Sites"
+                "sites": "Trang web"
             }
         },
         "missionsPage": {
-            "title": "Missions",
-            "subtitle": "Long-running Goals that keep generating Ideas (and Works) for you. Open one to tune its cadence, cap, or auto-build behavior.",
+            "title": "Sứ mệnh",
+            "subtitle": "Các Mục tiêu dài hạn liên tục tạo Ý tưởng (và Works) cho bạn. Mở một Sứ mệnh để điều chỉnh chu kỳ, giới hạn hoặc chế độ tự động dựng.",
             "newMission": "+ New Mission",
             "empty": {
-                "title": "No Missions yet.",
-                "subtitle": "Start one to give the agent a persistent Goal. Each Mission generates Ideas on a schedule (or one-shot), with its own outstanding-Ideas cap and auto-build setting.",
-                "openNew": "Open the unified creator"
+                "title": "Chưa có Sứ mệnh nào.",
+                "subtitle": "Bắt đầu một Sứ mệnh để giao cho tác nhân một Mục tiêu lâu dài. Mỗi Sứ mệnh tạo Ý tưởng theo lịch (hoặc một lần), với giới hạn Ý tưởng chờ xử lý và cài đặt tự động dựng riêng.",
+                "openNew": "Mở trình tạo hợp nhất"
             },
             "card": {
-                "scheduled": "Scheduled",
-                "oneShot": "One-shot",
+                "scheduled": "Theo lịch",
+                "oneShot": "Một lần",
                 "schedulePrefix": "Cron:",
-                "autoBuildOn": "Auto-build on",
-                "autoBuildOff": "Auto-build off",
-                "capInherit": "Inherit user default",
-                "capUnlimited": "Unlimited",
-                "capPrefix": "Outstanding cap:",
-                "clonedFromPrefix": "Cloned from another Mission"
+                "autoBuildOn": "Tự động dựng: Bật",
+                "autoBuildOff": "Tự động dựng: Tắt",
+                "capInherit": "Kế thừa mặc định của người dùng",
+                "capUnlimited": "Không giới hạn",
+                "capPrefix": "Giới hạn Ý tưởng chờ xử lý:",
+                "clonedFromPrefix": "Nhân bản từ một Sứ mệnh khác"
             },
             "newPage": {
                 "link": "Tạo thủ công",
                 "or": "Hoặc",
-                "title": "Nhiệm vụ mới",
+                "title": "Sứ mệnh mới",
                 "subtitle": "Mô tả một mục tiêu liên tục. Tác nhân sẽ tạo Ý tưởng từ đó — một lần hoặc theo lịch.",
                 "nameLabel": "Tiêu đề",
                 "namePlaceholder": "Tùy chọn — để trống để suy ra từ mô tả",
                 "descriptionLabel": "Mô tả",
-                "descriptionPlaceholder": "Mô tả điều nhiệm vụ này cần tiếp tục thực hiện — ví dụ \"Theo dõi các framework tác nhân AI nguồn mở mới và giữ danh bạ của chúng tôi luôn cập nhật.\"",
+                "descriptionPlaceholder": "Mô tả điều Sứ mệnh này cần tiếp tục thực hiện, ví dụ: \"Theo dõi các framework tác nhân AI nguồn mở mới và giữ danh bạ của chúng tôi luôn cập nhật.\"",
                 "descriptionHint": "Ít nhất 10 ký tự.",
                 "typeLabel": "Loại",
                 "typeOneShot": "Một lần — chạy một lần",
@@ -891,13 +891,13 @@
                 "scheduleLabel": "Lịch chạy",
                 "schedulePlaceholder": "0 9 * * *",
                 "scheduleHint": "Biểu thức cron năm trường. Ví dụ: 0 9 * * * chạy mỗi ngày lúc 09:00.",
-                "scheduleRequired": "Nhiệm vụ theo lịch cần một biểu thức cron.",
+                "scheduleRequired": "Sứ mệnh theo lịch cần một biểu thức cron.",
                 "cancel": "Hủy",
-                "create": "Tạo nhiệm vụ",
+                "create": "Tạo Sứ mệnh",
                 "creating": "Đang tạo…",
-                "created": "Đã tạo nhiệm vụ",
+                "created": "Đã tạo Sứ mệnh",
                 "minLength": "Mô tả phải có ít nhất 10 ký tự.",
-                "error": "Không thể tạo nhiệm vụ. Vui lòng thử lại.",
+                "error": "Không thể tạo Sứ mệnh. Vui lòng thử lại.",
                 "chatUnavailable": "Ever SI hiện không khả dụng — hãy dùng \"Tạo thủ công\"."
             },
             "buildOnApp": {
@@ -918,10 +918,13 @@
                 "templateUnreadable": "Không thể đọc mẫu, nên chỉ những giá trị bạn đã nhập được sử dụng.",
                 "templatePartial": "Đã tạo nhiệm vụ, nhưng không thể áp dụng một phần của mẫu."
             },
+            "menu": {
+                "chat": "Trò chuyện về mục này"
+            },
             "quickAdd": {
-                "label": "Start a new Mission",
-                "submitTitle": "Create Mission",
-                "minLength": "Description must be at least 10 characters.",
+                "label": "Bắt đầu một Sứ mệnh mới",
+                "submitTitle": "Tạo Sứ mệnh",
+                "minLength": "Mô tả phải có ít nhất 10 ký tự.",
                 "uploading": "Hãy chờ tệp đính kèm tải lên xong trước khi bắt đầu trò chuyện.",
                 "uploadFailed": "Hãy xóa các tệp đính kèm tải lên thất bại trước khi bắt đầu trò chuyện.",
                 "startInChat": "Bắt đầu trong trò chuyện",
@@ -933,16 +936,16 @@
                     "eslintRules": "vd. “Giữ một danh sách awesome về các quy tắc ESLint cho TypeScript luôn khớp với các bản phát hành mới nhất”",
                     "tailwindLibraries": "vd. “Dựng một danh bạ chuyên biệt về thư viện component Tailwind và cập nhật siêu dữ liệu”"
                 },
-                "created": "Mission created",
-                "error": "Couldn't create Mission. Please try again."
+                "created": "Đã tạo Sứ mệnh",
+                "error": "Không thể tạo Sứ mệnh. Vui lòng thử lại."
             },
             "filterBar": {
-                "search": "Search",
-                "searchPlaceholder": "Title or description",
-                "anyStatus": "Any status",
-                "apply": "Apply",
-                "reset": "Reset",
-                "status": "Status"
+                "search": "Tìm kiếm",
+                "searchPlaceholder": "Tiêu đề hoặc mô tả",
+                "anyStatus": "Bất kỳ trạng thái",
+                "apply": "Áp dụng",
+                "reset": "Đặt lại",
+                "status": "Trạng thái"
             }
         },
         "memoryPage": {
@@ -2509,13 +2512,13 @@
             }
         },
         "ideasPage": {
-            "title": "Ideas",
-            "subtitle": "Everything the platform has drafted for you, plus anything you've typed in. Build the ones worth building.",
+            "title": "Ý tưởng",
+            "subtitle": "Mọi thứ nền tảng đã soạn sẵn cho bạn, cùng mọi thứ bạn tự nhập. Hãy dựng những gì đáng dựng.",
             "quickAdd": {
-                "label": "Add a new Idea",
-                "placeholder": "Describe an Idea — e.g. \"A curated list of the best AI coding agents released this year\"",
-                "submit": "Add",
-                "minLength": "Description must be at least 10 characters.",
+                "label": "Thêm Ý tưởng mới",
+                "placeholder": "Mô tả một Ý tưởng, ví dụ: “Danh sách tuyển chọn những agent lập trình AI tốt nhất ra mắt năm nay”",
+                "submit": "Thêm",
+                "minLength": "Mô tả phải có ít nhất 10 ký tự.",
                 "uploading": "Hãy chờ tệp đính kèm tải lên xong trước khi bắt đầu trò chuyện.",
                 "uploadFailed": "Hãy xóa các tệp đính kèm tải lên thất bại trước khi bắt đầu trò chuyện.",
                 "startInChat": "Bắt đầu trong trò chuyện",
@@ -2527,11 +2530,11 @@
                     "sdkKnowledgeBase": "vd. “Cơ sở tri thức cho SDK mã nguồn mở của chúng tôi, có tìm kiếm và quản lý phiên bản”",
                     "indieGameBlog": "vd. “Blog về phát triển game indie với các chuyên mục về postmortem và công cụ”"
                 },
-                "submitTitle": "Add Idea"
+                "submitTitle": "Thêm Ý tưởng"
             },
             "toggles": {
-                "showAccepted": "Show accepted",
-                "showDismissed": "Show dismissed"
+                "showAccepted": "Hiển thị mục đã chấp nhận",
+                "showDismissed": "Hiển thị mục đã loại bỏ"
             },
             "filters": {
                 "actionable": "Cần xử lý",
@@ -2546,25 +2549,25 @@
                 "doneTooltip": "Các ý tưởng đã trở thành Works. Nhấp vào thẻ để mở Work của nó."
             },
             "gears": {
-                "menuLabel": "Settings",
-                "autoGenerate": "Auto-generate Ideas…",
-                "autoBuild": "Auto-build Works…",
-                "autoRetry": "Auto-retry policy…",
-                "accountBudgets": "Account-wide budgets…"
+                "menuLabel": "Cài đặt",
+                "autoGenerate": "Tự động tạo Ý tưởng…",
+                "autoBuild": "Tự động dựng Works…",
+                "autoRetry": "Chính sách tự động thử lại…",
+                "accountBudgets": "Ngân sách toàn tài khoản…"
             },
             "toasts": {
-                "ideaCreated": "Idea added",
-                "ideaCreateError": "Couldn't add idea. Please try again.",
-                "ideaQueued": "Build queued",
-                "ideaQueueError": "Couldn't queue build. Please try again.",
+                "ideaCreated": "Đã thêm Ý tưởng",
+                "ideaCreateError": "Không thể thêm Ý tưởng. Vui lòng thử lại.",
+                "ideaQueued": "Đã đưa vào hàng đợi dựng",
+                "ideaQueueError": "Không thể đưa bản dựng vào hàng đợi. Vui lòng thử lại.",
                 "ideaGone": "Ý tưởng này không còn khả dụng.",
                 "ideaDismissError": "Không thể bỏ qua ý tưởng."
             },
             "empty": {
-                "title": "No Ideas match these filters.",
-                "subtitle": "Toggle accepted / dismissed, or add one with the field above."
+                "title": "Không có Ý tưởng nào khớp với các bộ lọc này.",
+                "subtitle": "Bật/tắt hiển thị mục đã chấp nhận / đã loại bỏ, hoặc thêm một Ý tưởng bằng ô phía trên."
             },
-            "viewAll": "View all ({n}) →",
+            "viewAll": "Xem tất cả ({n}) →",
             "filterBar": {
                 "search": "Tìm kiếm",
                 "searchPlaceholder": "Tiêu đề hoặc mô tả",
@@ -10314,11 +10317,12 @@
             "inboxUnread": "{count} unread messages",
             "navigation": {
                 "dashboard": "Bảng điều khiển",
-                "inbox": "Inbox",
+                "inbox": "Hộp thư đến",
                 "activity": "Hoạt động",
-                "missions": "Missions",
-                "goals": "Goals",
-                "ideas": "Ideas",
+                "runs": "Lượt chạy",
+                "missions": "Sứ mệnh",
+                "goals": "Mục tiêu",
+                "ideas": "Ý tưởng",
                 "works": "Công việc",
                 "tasks": "Tasks",
                 "agents": "Agents",
@@ -10326,9 +10330,11 @@
                 "plugins": "Plugin",
                 "skills": "Skills",
                 "templates": "Mẫu",
+                "catalog": "Danh mục",
                 "settings": "Cài đặt",
                 "teams": "Nhóm",
-                "meetings": "Meetings"
+                "schedules": "Lịch trình",
+                "meetings": "Cuộc họp"
             },
             "tooltips": {
                 "expandSidebar": "Mở rộng thanh bên",

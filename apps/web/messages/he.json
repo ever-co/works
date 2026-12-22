@@ -804,8 +804,8 @@
         },
         "proposals": {
             "header": {
-                "title": "Ideas",
-                "titleWithName": "Ideas"
+                "title": "רעיונות",
+                "titleWithName": "רעיונות"
             },
             "actions": {
                 "accept": "Build",
@@ -840,19 +840,19 @@
             }
         },
         "missionsPreview": {
-            "title": "Missions",
-            "viewAll": "View all ({n}) →",
+            "title": "יוזמות",
+            "viewAll": "הצג הכל ({n}) →",
             "empty": {
-                "title": "No Missions yet.",
-                "subtitleRich": "<link>Start one</link> to give the agent a persistent Goal that keeps generating Ideas for you."
+                "title": "אין עדיין יוזמות.",
+                "subtitleRich": "<link>התחל יוזמה</link> כדי לתת לסוכן יעד קבוע שממשיך לייצר עבורך רעיונות."
             },
             "badges": {
-                "scheduled": "Scheduled"
+                "scheduled": "מתוזמנת"
             },
             "counters": {
-                "ideas": "Ideas",
+                "ideas": "רעיונות",
                 "works": "Works",
-                "sites": "Sites"
+                "sites": "אתרים"
             }
         },
         "agentsPreview": {
@@ -887,12 +887,12 @@
             }
         },
         "missionsPage": {
-            "title": "Missions",
-            "subtitle": "Long-running Goals that keep generating Ideas (and Works) for you. Open one to tune its cadence, cap, or auto-build behavior.",
+            "title": "יוזמות",
+            "subtitle": "יעדים ארוכי טווח שממשיכים לייצר עבורך רעיונות (ו-Works). פתח יוזמה כדי לכוונן את הקצב שלה, את המכסה או את התנהגות הבנייה האוטומטית.",
             "newMission": "+ New Mission",
             "quickAdd": {
-                "label": "התחל משימה חדשה",
-                "submitTitle": "צור משימה",
+                "label": "התחל יוזמה חדשה",
+                "submitTitle": "צור יוזמה",
                 "minLength": "התיאור חייב להכיל לפחות 10 תווים.",
                 "uploading": "המתינו לסיום העלאת הקבצים המצורפים לפני התחלת הצ'אט.",
                 "uploadFailed": "הסירו קבצים מצורפים שהעלאתם נכשלה לפני התחלת הצ'אט.",
@@ -905,24 +905,24 @@
                     "eslintRules": "לדוגמה \"לשמור רשימת awesome של כללי ESLint ל-TypeScript מעודכנת לגרסאות האחרונות\"",
                     "tailwindLibraries": "לדוגמה \"להקים מדריך נישה של ספריות רכיבים ל-Tailwind ולעדכן את המטא-נתונים שלהן\""
                 },
-                "created": "המשימה נוצרה",
-                "error": "לא ניתן ליצור משימה. אנא נסה שוב."
+                "created": "היוזמה נוצרה",
+                "error": "לא ניתן ליצור יוזמה. אנא נסה שוב."
             },
             "empty": {
-                "title": "No Missions yet.",
-                "subtitle": "Start one to give the agent a persistent Goal. Each Mission generates Ideas on a schedule (or one-shot), with its own outstanding-Ideas cap and auto-build setting.",
+                "title": "אין עדיין יוזמות.",
+                "subtitle": "התחל יוזמה כדי לתת לסוכן יעד קבוע. כל יוזמה מייצרת רעיונות לפי לוח זמנים (או באופן חד-פעמי), עם מכסה משלה של רעיונות ממתינים והגדרת בנייה אוטומטית משלה.",
                 "openNew": "פתח את היוצר המאוחד"
             },
             "card": {
-                "scheduled": "Scheduled",
-                "oneShot": "One-shot",
-                "schedulePrefix": "Cron:",
-                "autoBuildOn": "Auto-build on",
-                "autoBuildOff": "Auto-build off",
-                "capInherit": "Inherit user default",
-                "capUnlimited": "Unlimited",
-                "capPrefix": "Outstanding cap:",
-                "clonedFromPrefix": "Cloned from another Mission"
+                "scheduled": "מתוזמנת",
+                "oneShot": "חד-פעמית",
+                "schedulePrefix": "ביטוי cron:",
+                "autoBuildOn": "בנייה אוטומטית פעילה",
+                "autoBuildOff": "בנייה אוטומטית כבויה",
+                "capInherit": "בירושה מברירת המחדל של המשתמש",
+                "capUnlimited": "ללא הגבלה",
+                "capPrefix": "מכסת רעיונות ממתינים:",
+                "clonedFromPrefix": "שוכפלה מיוזמה אחרת"
             },
             "filterBar": {
                 "search": "חיפוש",
@@ -935,12 +935,12 @@
             "newPage": {
                 "link": "יצירה ידנית",
                 "or": "או",
-                "title": "משימה חדשה",
+                "title": "יוזמה חדשה",
                 "subtitle": "תארו מטרה מתמשכת. הסוכן מייצר ממנה רעיונות — פעם אחת או לפי לוח זמנים.",
                 "nameLabel": "כותרת",
                 "namePlaceholder": "אופציונלי — השאירו ריק כדי לגזור אותו מהתיאור",
                 "descriptionLabel": "תיאור",
-                "descriptionPlaceholder": "תארו על מה המשימה הזו צריכה להמשיך לעבוד — לדוגמה \"לעקוב אחר מסגרות סוכני AI חדשות בקוד פתוח ולשמור על העדכניות של המדריך שלנו.\"",
+                "descriptionPlaceholder": "תארו על מה היוזמה הזו צריכה להמשיך לעבוד, לדוגמה \"לעקוב אחר מסגרות סוכני AI חדשות בקוד פתוח ולשמור על העדכניות של המדריך שלנו.\"",
                 "descriptionHint": "לפחות 10 תווים.",
                 "typeLabel": "סוג",
                 "typeOneShot": "חד-פעמית — הרצה אחת",
@@ -948,13 +948,13 @@
                 "scheduleLabel": "תזמון",
                 "schedulePlaceholder": "0 9 * * *",
                 "scheduleHint": "ביטוי cron בן חמישה שדות. דוגמה: 0 9 * * * רץ כל יום בשעה 09:00.",
-                "scheduleRequired": "משימה מתוזמנת דורשת ביטוי cron.",
+                "scheduleRequired": "יוזמה מתוזמנת דורשת ביטוי cron.",
                 "cancel": "ביטול",
-                "create": "צור משימה",
+                "create": "צור יוזמה",
                 "creating": "יוצר…",
-                "created": "המשימה נוצרה",
+                "created": "היוזמה נוצרה",
                 "minLength": "התיאור חייב להכיל לפחות 10 תווים.",
-                "error": "לא ניתן היה ליצור את המשימה. נסו שוב.",
+                "error": "לא ניתן היה ליצור את היוזמה. נסו שוב.",
                 "chatUnavailable": "Ever SI אינו זמין כרגע — השתמשו ב״יצירה ידנית״."
             },
             "buildOnApp": {
@@ -974,6 +974,9 @@
                 "create": "צור משימה",
                 "templateUnreadable": "לא ניתן היה לקרוא את התבנית, ולכן נעשה שימוש רק בערכים שהזנתם.",
                 "templatePartial": "המשימה נוצרה, אך לא ניתן היה להחיל חלק מהתבנית שלה."
+            },
+            "menu": {
+                "chat": "שוחח על זה"
             }
         },
         "memoryPage": {
@@ -2540,14 +2543,14 @@
             }
         },
         "ideasPage": {
-            "title": "Ideas",
-            "subtitle": "Everything the platform has drafted for you, plus anything you've typed in. Build the ones worth building.",
+            "title": "רעיונות",
+            "subtitle": "כל מה שהפלטפורמה ניסחה עבורך, וגם כל מה שהקלדת בעצמך. בנה את אלה ששווה לבנות.",
             "quickAdd": {
-                "label": "Add a new Idea",
-                "placeholder": "Describe an Idea — e.g. \"A curated list of the best AI coding agents released this year\"",
-                "submit": "Add",
+                "label": "הוסף רעיון חדש",
+                "placeholder": "תאר רעיון, לדוגמה \"רשימה נבחרת של סוכני התכנות הטובים ביותר מבוססי AI שיצאו השנה\"",
+                "submit": "הוסף",
                 "submitTitle": "הוסף רעיון",
-                "minLength": "Description must be at least 10 characters.",
+                "minLength": "התיאור חייב להכיל לפחות 10 תווים.",
                 "uploading": "המתינו לסיום העלאת הקבצים המצורפים לפני התחלת הצ'אט.",
                 "uploadFailed": "הסירו קבצים מצורפים שהעלאתם נכשלה לפני התחלת הצ'אט.",
                 "startInChat": "התחל בצ'אט",
@@ -2561,8 +2564,8 @@
                 }
             },
             "toggles": {
-                "showAccepted": "Show accepted",
-                "showDismissed": "Show dismissed"
+                "showAccepted": "הצג רעיונות שהתקבלו",
+                "showDismissed": "הצג רעיונות שנדחו"
             },
             "filters": {
                 "actionable": "דורשות טיפול",
@@ -2577,25 +2580,25 @@
                 "doneTooltip": "רעיונות שהפכו ל-Works. לחץ על כרטיס כדי לפתוח את ה-Work שלו."
             },
             "gears": {
-                "menuLabel": "Settings",
-                "autoGenerate": "Auto-generate Ideas…",
-                "autoBuild": "Auto-build Works…",
-                "autoRetry": "Auto-retry policy…",
-                "accountBudgets": "Account-wide budgets…"
+                "menuLabel": "הגדרות",
+                "autoGenerate": "יצירת רעיונות אוטומטית…",
+                "autoBuild": "בניית Works אוטומטית…",
+                "autoRetry": "מדיניות ניסיון חוזר אוטומטי…",
+                "accountBudgets": "תקציבים ברמת החשבון…"
             },
             "toasts": {
-                "ideaCreated": "Idea added",
-                "ideaCreateError": "Couldn't add idea. Please try again.",
-                "ideaQueued": "Build queued",
-                "ideaQueueError": "Couldn't queue build. Please try again.",
+                "ideaCreated": "הרעיון נוסף",
+                "ideaCreateError": "לא ניתן להוסיף את הרעיון. נסה שוב.",
+                "ideaQueued": "הבנייה נכנסה לתור",
+                "ideaQueueError": "לא ניתן להכניס את הבנייה לתור. נסה שוב.",
                 "ideaGone": "רעיון זה אינו זמין עוד.",
                 "ideaDismissError": "לא ניתן לדחות את הרעיון."
             },
             "empty": {
-                "title": "No Ideas match these filters.",
-                "subtitle": "Toggle accepted / dismissed, or add one with the field above."
+                "title": "אין רעיונות שתואמים למסננים האלה.",
+                "subtitle": "הצג או הסתר רעיונות שהתקבלו / נדחו, או הוסף רעיון בשדה שלמעלה."
             },
-            "viewAll": "View all ({n}) →",
+            "viewAll": "הצג הכל ({n}) →",
             "filterBar": {
                 "search": "חיפוש",
                 "searchPlaceholder": "כותרת או תיאור",
@@ -10387,11 +10390,12 @@
             "inboxUnread": "{count} unread messages",
             "navigation": {
                 "dashboard": "לוח מחוונים",
-                "inbox": "Inbox",
+                "inbox": "תיבת דואר נכנס",
                 "activity": "פעילות",
-                "missions": "Missions",
-                "goals": "Goals",
-                "ideas": "Ideas",
+                "runs": "הרצות",
+                "missions": "יוזמות",
+                "goals": "יעדים",
+                "ideas": "רעיונות",
                 "works": "עבודות",
                 "tasks": "משימות",
                 "agents": "סוכנים",
@@ -10399,9 +10403,11 @@
                 "plugins": "תוספים",
                 "skills": "מיומנויות",
                 "templates": "תבניות",
+                "catalog": "קטלוג",
                 "settings": "הגדרות",
                 "teams": "צוותים",
-                "meetings": "Meetings"
+                "schedules": "תזמונים",
+                "meetings": "פגישות"
             },
             "tooltips": {
                 "expandSidebar": "הרחב צד",

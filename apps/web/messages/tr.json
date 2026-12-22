@@ -804,8 +804,8 @@
         },
         "proposals": {
             "header": {
-                "title": "Ideas",
-                "titleWithName": "Ideas"
+                "title": "Fikirler",
+                "titleWithName": "Fikirler"
             },
             "actions": {
                 "accept": "Build",
@@ -840,40 +840,40 @@
             }
         },
         "missionsPreview": {
-            "title": "Missions",
-            "viewAll": "View all ({n}) →",
+            "title": "Misyonlar",
+            "viewAll": "Tümünü görüntüle ({n}) →",
             "empty": {
-                "title": "No Missions yet.",
-                "subtitleRich": "<link>Start one</link> to give the agent a persistent Goal that keeps generating Ideas for you."
+                "title": "Henüz Misyon yok.",
+                "subtitleRich": "Ajana sizin için sürekli Fikir üreten kalıcı bir Hedef vermek için <link>bir Misyon başlatın</link>."
             },
             "badges": {
-                "scheduled": "Scheduled"
+                "scheduled": "Zamanlanmış"
             },
             "counters": {
-                "ideas": "Ideas",
+                "ideas": "Fikirler",
                 "works": "Works",
-                "sites": "Sites"
+                "sites": "Siteler"
             }
         },
         "missionsPage": {
-            "title": "Missions",
-            "subtitle": "Long-running Goals that keep generating Ideas (and Works) for you. Open one to tune its cadence, cap, or auto-build behavior.",
+            "title": "Misyonlar",
+            "subtitle": "Sizin için sürekli Fikirler (ve Works) üreten uzun soluklu Hedefler. Sıklığını, sınırını veya otomatik yapım davranışını ayarlamak için birini açın.",
             "newMission": "+ New Mission",
             "empty": {
-                "title": "No Missions yet.",
-                "subtitle": "Start one to give the agent a persistent Goal. Each Mission generates Ideas on a schedule (or one-shot), with its own outstanding-Ideas cap and auto-build setting.",
-                "openNew": "Open the unified creator"
+                "title": "Henüz Misyon yok.",
+                "subtitle": "Ajana kalıcı bir Hedef vermek için bir Misyon başlatın. Her Misyon, kendi açık Fikir sınırı ve otomatik yapım ayarıyla, Fikirleri bir zamanlamaya göre (ya da tek seferlik) üretir.",
+                "openNew": "Birleşik oluşturucuyu aç"
             },
             "card": {
-                "scheduled": "Scheduled",
-                "oneShot": "One-shot",
+                "scheduled": "Zamanlanmış",
+                "oneShot": "Tek seferlik",
                 "schedulePrefix": "Cron:",
-                "autoBuildOn": "Auto-build on",
-                "autoBuildOff": "Auto-build off",
-                "capInherit": "Inherit user default",
-                "capUnlimited": "Unlimited",
-                "capPrefix": "Outstanding cap:",
-                "clonedFromPrefix": "Cloned from another Mission"
+                "autoBuildOn": "Otomatik yapım açık",
+                "autoBuildOff": "Otomatik yapım kapalı",
+                "capInherit": "Kullanıcı varsayılanını devralır",
+                "capUnlimited": "Sınırsız",
+                "capPrefix": "Açık Fikir sınırı:",
+                "clonedFromPrefix": "Başka bir Misyondan klonlandı"
             },
             "newPage": {
                 "link": "Manuel oluştur",
@@ -918,10 +918,13 @@
                 "templateUnreadable": "Şablon okunamadı; yalnızca girdiğiniz değerler kullanıldı.",
                 "templatePartial": "Görev oluşturuldu ancak şablonunun bir kısmı uygulanamadı."
             },
+            "menu": {
+                "chat": "Sohbette konuş"
+            },
             "quickAdd": {
-                "label": "Start a new Mission",
-                "submitTitle": "Create Mission",
-                "minLength": "Description must be at least 10 characters.",
+                "label": "Yeni bir Misyon başlat",
+                "submitTitle": "Misyon oluştur",
+                "minLength": "Açıklama en az 10 karakter olmalıdır.",
                 "uploading": "Sohbeti başlatmadan önce eklerin yüklenmesinin bitmesini bekleyin.",
                 "uploadFailed": "Sohbeti başlatmadan önce yüklenemeyen ekleri kaldırın.",
                 "startInChat": "Sohbette başlat",
@@ -933,16 +936,16 @@
                     "eslintRules": "örn. “TypeScript ESLint kurallarından oluşan bir awesome listesini en son sürümlerle güncel tut”",
                     "tailwindLibraries": "örn. “Tailwind bileşen kütüphaneleri için niş bir dizin kur ve meta verilerini güncelle”"
                 },
-                "created": "Mission created",
-                "error": "Couldn't create Mission. Please try again."
+                "created": "Misyon oluşturuldu",
+                "error": "Misyon oluşturulamadı. Lütfen tekrar deneyin."
             },
             "filterBar": {
-                "search": "Search",
-                "searchPlaceholder": "Title or description",
-                "anyStatus": "Any status",
-                "apply": "Apply",
-                "reset": "Reset",
-                "status": "Status"
+                "search": "Ara",
+                "searchPlaceholder": "Başlık veya açıklama",
+                "anyStatus": "Herhangi bir durum",
+                "apply": "Uygula",
+                "reset": "Sıfırla",
+                "status": "Durum"
             }
         },
         "memoryPage": {
@@ -2509,13 +2512,13 @@
             }
         },
         "ideasPage": {
-            "title": "Ideas",
-            "subtitle": "Everything the platform has drafted for you, plus anything you've typed in. Build the ones worth building.",
+            "title": "Fikirler",
+            "subtitle": "Platformun sizin için hazırladığı her şey ve sizin yazdığınız her şey. Yapmaya değer olanları yapın.",
             "quickAdd": {
-                "label": "Add a new Idea",
-                "placeholder": "Describe an Idea — e.g. \"A curated list of the best AI coding agents released this year\"",
-                "submit": "Add",
-                "minLength": "Description must be at least 10 characters.",
+                "label": "Yeni bir Fikir ekle",
+                "placeholder": "Bir Fikir tanımlayın, ör. \"Bu yıl çıkan en iyi yapay zekâ kodlama ajanlarından bir seçki\"",
+                "submit": "Ekle",
+                "minLength": "Açıklama en az 10 karakter olmalıdır.",
                 "uploading": "Sohbeti başlatmadan önce eklerin yüklenmesinin bitmesini bekleyin.",
                 "uploadFailed": "Sohbeti başlatmadan önce yüklenemeyen ekleri kaldırın.",
                 "startInChat": "Sohbette başlat",
@@ -2527,11 +2530,11 @@
                     "sdkKnowledgeBase": "örn. “Açık kaynak SDK’mız için arama ve sürümleme içeren bir bilgi bankası”",
                     "indieGameBlog": "örn. “Bağımsız oyun geliştirme üzerine, postmortem ve araç kategorileri olan bir blog”"
                 },
-                "submitTitle": "Add Idea"
+                "submitTitle": "Fikir ekle"
             },
             "toggles": {
-                "showAccepted": "Show accepted",
-                "showDismissed": "Show dismissed"
+                "showAccepted": "Kabul edilenleri göster",
+                "showDismissed": "Reddedilenleri göster"
             },
             "filters": {
                 "actionable": "İşlem bekleyen",
@@ -2546,25 +2549,25 @@
                 "doneTooltip": "Works'e dönüşen fikirler. Work'ünü açmak için bir karta tıklayın."
             },
             "gears": {
-                "menuLabel": "Settings",
-                "autoGenerate": "Auto-generate Ideas…",
-                "autoBuild": "Auto-build Works…",
-                "autoRetry": "Auto-retry policy…",
-                "accountBudgets": "Account-wide budgets…"
+                "menuLabel": "Ayarlar",
+                "autoGenerate": "Otomatik Fikir üretimi…",
+                "autoBuild": "Otomatik Works yapımı…",
+                "autoRetry": "Otomatik yeniden deneme politikası…",
+                "accountBudgets": "Hesap genelinde bütçeler…"
             },
             "toasts": {
-                "ideaCreated": "Idea added",
-                "ideaCreateError": "Couldn't add idea. Please try again.",
-                "ideaQueued": "Build queued",
-                "ideaQueueError": "Couldn't queue build. Please try again.",
+                "ideaCreated": "Fikir eklendi",
+                "ideaCreateError": "Fikir eklenemedi. Lütfen tekrar deneyin.",
+                "ideaQueued": "Yapım sıraya alındı",
+                "ideaQueueError": "Yapım sıraya alınamadı. Lütfen tekrar deneyin.",
                 "ideaGone": "Bu fikir artık kullanılamıyor.",
                 "ideaDismissError": "Fikir reddedilemedi."
             },
             "empty": {
-                "title": "No Ideas match these filters.",
-                "subtitle": "Toggle accepted / dismissed, or add one with the field above."
+                "title": "Bu filtrelerle eşleşen Fikir yok.",
+                "subtitle": "Kabul edilenleri / reddedilenleri gösterin ya da yukarıdaki alandan yeni bir tane ekleyin."
             },
-            "viewAll": "View all ({n}) →",
+            "viewAll": "Tümünü görüntüle ({n}) →",
             "filterBar": {
                 "search": "Ara",
                 "searchPlaceholder": "Başlık veya açıklama",
@@ -10314,11 +10317,12 @@
             "inboxUnread": "{count} unread messages",
             "navigation": {
                 "dashboard": "Pano",
-                "inbox": "Inbox",
+                "inbox": "Gelen kutusu",
                 "activity": "Etkinlik",
-                "missions": "Missions",
-                "goals": "Goals",
-                "ideas": "Ideas",
+                "runs": "Çalıştırmalar",
+                "missions": "Misyonlar",
+                "goals": "Hedefler",
+                "ideas": "Fikirler",
                 "works": "İşler",
                 "tasks": "Görevler",
                 "agents": "Ajanlar",
@@ -10326,9 +10330,11 @@
                 "plugins": "Eklentiler",
                 "skills": "Yetenekler",
                 "templates": "Şablonlar",
+                "catalog": "Katalog",
                 "settings": "Ayarlar",
                 "teams": "Ekipler",
-                "meetings": "Meetings"
+                "schedules": "Zamanlamalar",
+                "meetings": "Toplantılar"
             },
             "tooltips": {
                 "expandSidebar": "Kenar çubuğunu genişlet",

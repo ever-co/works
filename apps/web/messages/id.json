@@ -804,8 +804,8 @@
         },
         "proposals": {
             "header": {
-                "title": "Ideas",
-                "titleWithName": "Ideas"
+                "title": "Ide",
+                "titleWithName": "Ide"
             },
             "actions": {
                 "accept": "Build",
@@ -840,40 +840,40 @@
             }
         },
         "missionsPreview": {
-            "title": "Missions",
-            "viewAll": "View all ({n}) →",
+            "title": "Misi",
+            "viewAll": "Lihat semua ({n}) →",
             "empty": {
-                "title": "No Missions yet.",
-                "subtitleRich": "<link>Start one</link> to give the agent a persistent Goal that keeps generating Ideas for you."
+                "title": "Belum ada Misi.",
+                "subtitleRich": "<link>Buat Misi</link> untuk memberi agen Sasaran tetap yang terus menghasilkan Ide untuk Anda."
             },
             "badges": {
-                "scheduled": "Scheduled"
+                "scheduled": "Terjadwal"
             },
             "counters": {
-                "ideas": "Ideas",
+                "ideas": "Ide",
                 "works": "Works",
-                "sites": "Sites"
+                "sites": "Situs"
             }
         },
         "missionsPage": {
-            "title": "Missions",
-            "subtitle": "Long-running Goals that keep generating Ideas (and Works) for you. Open one to tune its cadence, cap, or auto-build behavior.",
+            "title": "Misi",
+            "subtitle": "Sasaran jangka panjang yang terus menghasilkan Ide (dan Works) untuk Anda. Buka salah satunya untuk mengatur frekuensi, batas, atau perilaku bangun otomatisnya.",
             "newMission": "+ New Mission",
             "empty": {
-                "title": "No Missions yet.",
-                "subtitle": "Start one to give the agent a persistent Goal. Each Mission generates Ideas on a schedule (or one-shot), with its own outstanding-Ideas cap and auto-build setting.",
-                "openNew": "Open the unified creator"
+                "title": "Belum ada Misi.",
+                "subtitle": "Buat Misi untuk memberi agen Sasaran tetap. Setiap Misi menghasilkan Ide sesuai jadwal (atau sekali jalan), dengan batas Ide terbuka dan pengaturan bangun otomatisnya sendiri.",
+                "openNew": "Buka pembuat terpadu"
             },
             "card": {
-                "scheduled": "Scheduled",
-                "oneShot": "One-shot",
+                "scheduled": "Terjadwal",
+                "oneShot": "Sekali jalan",
                 "schedulePrefix": "Cron:",
-                "autoBuildOn": "Auto-build on",
-                "autoBuildOff": "Auto-build off",
-                "capInherit": "Inherit user default",
-                "capUnlimited": "Unlimited",
-                "capPrefix": "Outstanding cap:",
-                "clonedFromPrefix": "Cloned from another Mission"
+                "autoBuildOn": "Bangun otomatis aktif",
+                "autoBuildOff": "Bangun otomatis nonaktif",
+                "capInherit": "Mewarisi default pengguna",
+                "capUnlimited": "Tanpa batas",
+                "capPrefix": "Batas Ide terbuka:",
+                "clonedFromPrefix": "Dikloning dari Misi lain"
             },
             "newPage": {
                 "link": "Buat manual",
@@ -918,10 +918,13 @@
                 "templateUnreadable": "Template tidak dapat dibaca, jadi hanya nilai yang Anda masukkan yang digunakan.",
                 "templatePartial": "Misi telah dibuat, tetapi sebagian templatenya tidak dapat diterapkan."
             },
+            "menu": {
+                "chat": "Bahas di obrolan"
+            },
             "quickAdd": {
-                "label": "Start a new Mission",
-                "submitTitle": "Create Mission",
-                "minLength": "Description must be at least 10 characters.",
+                "label": "Mulai Misi baru",
+                "submitTitle": "Buat Misi",
+                "minLength": "Deskripsi harus minimal 10 karakter.",
                 "uploading": "Tunggu hingga lampiran selesai diunggah sebelum memulai obrolan.",
                 "uploadFailed": "Hapus lampiran yang gagal diunggah sebelum memulai obrolan.",
                 "startInChat": "Mulai di obrolan",
@@ -933,15 +936,15 @@
                     "eslintRules": "mis. \"Jaga awesome list aturan ESLint untuk TypeScript tetap sesuai dengan rilis terbaru\"",
                     "tailwindLibraries": "mis. \"Buat direktori khusus pustaka komponen Tailwind dan perbarui metadatanya\""
                 },
-                "created": "Mission created",
-                "error": "Couldn't create Mission. Please try again."
+                "created": "Misi dibuat",
+                "error": "Tidak dapat membuat Misi. Silakan coba lagi."
             },
             "filterBar": {
-                "search": "Search",
-                "searchPlaceholder": "Title or description",
-                "anyStatus": "Any status",
-                "apply": "Apply",
-                "reset": "Reset",
+                "search": "Cari",
+                "searchPlaceholder": "Judul atau deskripsi",
+                "anyStatus": "Semua status",
+                "apply": "Terapkan",
+                "reset": "Atur ulang",
                 "status": "Status"
             }
         },
@@ -2509,13 +2512,13 @@
             }
         },
         "ideasPage": {
-            "title": "Ideas",
-            "subtitle": "Everything the platform has drafted for you, plus anything you've typed in. Build the ones worth building.",
+            "title": "Ide",
+            "subtitle": "Semua yang telah disiapkan platform untuk Anda, ditambah apa pun yang Anda ketik sendiri. Bangun yang layak dibangun.",
             "quickAdd": {
-                "label": "Add a new Idea",
-                "placeholder": "Describe an Idea — e.g. \"A curated list of the best AI coding agents released this year\"",
-                "submit": "Add",
-                "minLength": "Description must be at least 10 characters.",
+                "label": "Tambahkan Ide baru",
+                "placeholder": "Jelaskan sebuah Ide, mis. \"Daftar pilihan agen coding AI terbaik yang dirilis tahun ini\"",
+                "submit": "Tambah",
+                "minLength": "Deskripsi harus minimal 10 karakter.",
                 "uploading": "Tunggu hingga lampiran selesai diunggah sebelum memulai obrolan.",
                 "uploadFailed": "Hapus lampiran yang gagal diunggah sebelum memulai obrolan.",
                 "startInChat": "Mulai di obrolan",
@@ -2527,11 +2530,11 @@
                     "sdkKnowledgeBase": "mis. \"Basis pengetahuan untuk SDK open source kami dengan pencarian dan versi\"",
                     "indieGameBlog": "mis. \"Blog tentang pengembangan game indie dengan kategori untuk postmortem dan tooling\""
                 },
-                "submitTitle": "Add Idea"
+                "submitTitle": "Tambah Ide"
             },
             "toggles": {
-                "showAccepted": "Show accepted",
-                "showDismissed": "Show dismissed"
+                "showAccepted": "Tampilkan yang diterima",
+                "showDismissed": "Tampilkan yang ditolak"
             },
             "filters": {
                 "actionable": "Perlu tindakan",
@@ -2546,32 +2549,32 @@
                 "doneTooltip": "Ide yang sudah menjadi Works. Klik kartu untuk membuka Work-nya."
             },
             "gears": {
-                "menuLabel": "Settings",
-                "autoGenerate": "Auto-generate Ideas…",
-                "autoBuild": "Auto-build Works…",
-                "autoRetry": "Auto-retry policy…",
-                "accountBudgets": "Account-wide budgets…"
+                "menuLabel": "Pengaturan",
+                "autoGenerate": "Hasilkan Ide otomatis…",
+                "autoBuild": "Bangun Works otomatis…",
+                "autoRetry": "Kebijakan percobaan ulang otomatis…",
+                "accountBudgets": "Anggaran untuk seluruh akun…"
             },
             "toasts": {
-                "ideaCreated": "Idea added",
-                "ideaCreateError": "Couldn't add idea. Please try again.",
-                "ideaQueued": "Build queued",
-                "ideaQueueError": "Couldn't queue build. Please try again.",
+                "ideaCreated": "Ide ditambahkan",
+                "ideaCreateError": "Tidak dapat menambahkan Ide. Silakan coba lagi.",
+                "ideaQueued": "Build diantrekan",
+                "ideaQueueError": "Tidak dapat mengantrekan build. Silakan coba lagi.",
                 "ideaGone": "Ide ini sudah tidak tersedia lagi.",
                 "ideaDismissError": "Tidak dapat menolak ide."
             },
             "empty": {
-                "title": "No Ideas match these filters.",
-                "subtitle": "Toggle accepted / dismissed, or add one with the field above."
+                "title": "Tidak ada Ide yang cocok dengan filter ini.",
+                "subtitle": "Tampilkan yang diterima / ditolak, atau tambahkan satu lewat kolom di atas."
             },
-            "viewAll": "View all ({n}) →",
+            "viewAll": "Lihat semua ({n}) →",
             "filterBar": {
                 "search": "Cari",
                 "searchPlaceholder": "Judul atau deskripsi",
                 "status": "Status",
                 "anyStatus": "Semua status",
                 "apply": "Terapkan",
-                "reset": "Reset"
+                "reset": "Atur ulang"
             },
             "newPage": {
                 "link": "Buat manual",
@@ -10314,11 +10317,12 @@
             "inboxUnread": "{count} unread messages",
             "navigation": {
                 "dashboard": "Dasbor",
-                "inbox": "Inbox",
+                "inbox": "Kotak masuk",
                 "activity": "Aktivitas",
-                "missions": "Missions",
-                "goals": "Goals",
-                "ideas": "Ideas",
+                "runs": "Eksekusi",
+                "missions": "Misi",
+                "goals": "Sasaran",
+                "ideas": "Ide",
                 "works": "Karya",
                 "tasks": "Tugas",
                 "agents": "Agen",
@@ -10326,9 +10330,11 @@
                 "plugins": "Plugin",
                 "skills": "Keterampilan",
                 "templates": "Template",
+                "catalog": "Katalog",
                 "settings": "Pengaturan",
                 "teams": "Tim",
-                "meetings": "Meetings"
+                "schedules": "Jadwal",
+                "meetings": "Rapat"
             },
             "tooltips": {
                 "expandSidebar": "Lebarkan bilah sisi",

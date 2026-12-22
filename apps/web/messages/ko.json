@@ -804,8 +804,8 @@
         },
         "proposals": {
             "header": {
-                "title": "Ideas",
-                "titleWithName": "Ideas"
+                "title": "아이디어",
+                "titleWithName": "아이디어"
             },
             "actions": {
                 "accept": "Build",
@@ -840,40 +840,40 @@
             }
         },
         "missionsPreview": {
-            "title": "Missions",
-            "viewAll": "View all ({n}) →",
+            "title": "미션",
+            "viewAll": "모두 보기 ({n}) →",
             "empty": {
-                "title": "No Missions yet.",
-                "subtitleRich": "<link>Start one</link> to give the agent a persistent Goal that keeps generating Ideas for you."
+                "title": "아직 미션이 없습니다.",
+                "subtitleRich": "<link>미션을 시작</link>해 아이디어를 계속 만들어 주는 지속적인 목표를 에이전트에게 부여하세요."
             },
             "badges": {
-                "scheduled": "Scheduled"
+                "scheduled": "예약"
             },
             "counters": {
-                "ideas": "Ideas",
+                "ideas": "아이디어",
                 "works": "Works",
-                "sites": "Sites"
+                "sites": "사이트"
             }
         },
         "missionsPage": {
-            "title": "Missions",
-            "subtitle": "Long-running Goals that keep generating Ideas (and Works) for you. Open one to tune its cadence, cap, or auto-build behavior.",
+            "title": "미션",
+            "subtitle": "아이디어(및 Works)를 계속 만들어 주는 장기 목표입니다. 미션을 열면 주기, 한도, 자동 빌드 동작을 조정할 수 있습니다.",
             "newMission": "+ New Mission",
             "empty": {
-                "title": "No Missions yet.",
-                "subtitle": "Start one to give the agent a persistent Goal. Each Mission generates Ideas on a schedule (or one-shot), with its own outstanding-Ideas cap and auto-build setting.",
-                "openNew": "Open the unified creator"
+                "title": "아직 미션이 없습니다.",
+                "subtitle": "미션을 시작해 에이전트에게 지속적인 목표를 부여하세요. 각 미션은 일정에 따라(또는 일회성으로) 아이디어를 생성하며, 미처리 아이디어 한도와 자동 빌드 설정을 각각 가집니다.",
+                "openNew": "통합 생성 화면 열기"
             },
             "card": {
-                "scheduled": "Scheduled",
-                "oneShot": "One-shot",
+                "scheduled": "예약",
+                "oneShot": "일회성",
                 "schedulePrefix": "Cron:",
-                "autoBuildOn": "Auto-build on",
-                "autoBuildOff": "Auto-build off",
-                "capInherit": "Inherit user default",
-                "capUnlimited": "Unlimited",
-                "capPrefix": "Outstanding cap:",
-                "clonedFromPrefix": "Cloned from another Mission"
+                "autoBuildOn": "자동 빌드 켜짐",
+                "autoBuildOff": "자동 빌드 꺼짐",
+                "capInherit": "사용자 기본값 상속",
+                "capUnlimited": "무제한",
+                "capPrefix": "미처리 아이디어 한도:",
+                "clonedFromPrefix": "다른 미션에서 복제됨"
             },
             "filterBar": {
                 "search": "검색",
@@ -926,10 +926,13 @@
                 "templateUnreadable": "템플릿을 읽을 수 없어 입력한 값만 사용했습니다.",
                 "templatePartial": "미션이 만들어졌지만 템플릿의 일부를 적용하지 못했습니다."
             },
+            "menu": {
+                "chat": "이에 대해 채팅"
+            },
             "quickAdd": {
-                "label": "Start a new Mission",
-                "submitTitle": "Create Mission",
-                "minLength": "Description must be at least 10 characters.",
+                "label": "새 미션 시작",
+                "submitTitle": "미션 만들기",
+                "minLength": "설명은 최소 10자 이상이어야 합니다.",
                 "uploading": "채팅을 시작하기 전에 첨부 파일 업로드가 끝날 때까지 기다려 주세요.",
                 "uploadFailed": "채팅을 시작하기 전에 업로드에 실패한 첨부 파일을 제거하세요.",
                 "startInChat": "채팅에서 시작",
@@ -941,8 +944,8 @@
                     "eslintRules": "예: \"TypeScript ESLint 규칙 awesome 리스트를 최신 릴리스에 맞춰 유지하기\"",
                     "tailwindLibraries": "예: \"Tailwind 컴포넌트 라이브러리 전문 디렉터리를 만들고 메타데이터 업데이트하기\""
                 },
-                "created": "Mission created",
-                "error": "Couldn't create Mission. Please try again."
+                "created": "미션이 생성되었습니다",
+                "error": "미션을 생성하지 못했습니다. 다시 시도해 주세요."
             }
         },
         "memoryPage": {
@@ -2509,13 +2512,13 @@
             }
         },
         "ideasPage": {
-            "title": "Ideas",
-            "subtitle": "Everything the platform has drafted for you, plus anything you've typed in. Build the ones worth building.",
+            "title": "아이디어",
+            "subtitle": "플랫폼이 대신 작성한 초안과 직접 입력한 모든 것이 여기에 있습니다. 만들 가치가 있는 것을 빌드하세요.",
             "quickAdd": {
-                "label": "Add a new Idea",
-                "placeholder": "Describe an Idea — e.g. \"A curated list of the best AI coding agents released this year\"",
-                "submit": "Add",
-                "minLength": "Description must be at least 10 characters.",
+                "label": "새 아이디어 추가",
+                "placeholder": "아이디어를 설명하세요. 예: \"올해 출시된 최고의 AI 코딩 에이전트를 엄선한 목록\"",
+                "submit": "추가",
+                "minLength": "설명은 최소 10자 이상이어야 합니다.",
                 "uploading": "채팅을 시작하기 전에 첨부 파일 업로드가 끝날 때까지 기다려 주세요.",
                 "uploadFailed": "채팅을 시작하기 전에 업로드에 실패한 첨부 파일을 제거하세요.",
                 "startInChat": "채팅에서 시작",
@@ -2527,11 +2530,11 @@
                     "sdkKnowledgeBase": "예: \"검색과 버전 관리를 갖춘 우리 오픈 소스 SDK 지식 베이스\"",
                     "indieGameBlog": "예: \"포스트모템과 도구 카테고리가 있는 인디 게임 개발 블로그\""
                 },
-                "submitTitle": "Add Idea"
+                "submitTitle": "아이디어 추가"
             },
             "toggles": {
-                "showAccepted": "Show accepted",
-                "showDismissed": "Show dismissed"
+                "showAccepted": "수락된 항목 표시",
+                "showDismissed": "거절된 항목 표시"
             },
             "filters": {
                 "actionable": "조치 필요",
@@ -2546,25 +2549,25 @@
                 "doneTooltip": "Works가 된 아이디어입니다. 카드를 클릭하면 해당 Work가 열립니다."
             },
             "gears": {
-                "menuLabel": "Settings",
-                "autoGenerate": "Auto-generate Ideas…",
-                "autoBuild": "Auto-build Works…",
-                "autoRetry": "Auto-retry policy…",
-                "accountBudgets": "Account-wide budgets…"
+                "menuLabel": "설정",
+                "autoGenerate": "아이디어 자동 생성…",
+                "autoBuild": "Works 자동 빌드…",
+                "autoRetry": "자동 재시도 정책…",
+                "accountBudgets": "계정 전체 예산…"
             },
             "toasts": {
-                "ideaCreated": "Idea added",
-                "ideaCreateError": "Couldn't add idea. Please try again.",
-                "ideaQueued": "Build queued",
-                "ideaQueueError": "Couldn't queue build. Please try again.",
+                "ideaCreated": "아이디어를 추가했습니다",
+                "ideaCreateError": "아이디어를 추가하지 못했습니다. 다시 시도해 주세요.",
+                "ideaQueued": "빌드를 대기열에 추가했습니다",
+                "ideaQueueError": "빌드를 대기열에 추가하지 못했습니다. 다시 시도해 주세요.",
                 "ideaGone": "이 아이디어는 더 이상 사용할 수 없습니다.",
                 "ideaDismissError": "아이디어를 무시하지 못했습니다."
             },
             "empty": {
-                "title": "No Ideas match these filters.",
-                "subtitle": "Toggle accepted / dismissed, or add one with the field above."
+                "title": "이 필터와 일치하는 아이디어가 없습니다.",
+                "subtitle": "수락됨 / 거절됨 표시를 전환하거나 위 입력란에서 새로 추가하세요."
             },
-            "viewAll": "View all ({n}) →",
+            "viewAll": "모두 보기 ({n}) →",
             "filterBar": {
                 "search": "검색",
                 "searchPlaceholder": "제목 또는 설명",
@@ -10314,11 +10317,12 @@
             "inboxUnread": "{count} unread messages",
             "navigation": {
                 "dashboard": "대시보드",
-                "inbox": "Inbox",
+                "inbox": "받은편지함",
                 "activity": "활동",
-                "missions": "Missions",
-                "goals": "Goals",
-                "ideas": "Ideas",
+                "runs": "실행 기록",
+                "missions": "미션",
+                "goals": "목표",
+                "ideas": "아이디어",
                 "works": "워크",
                 "tasks": "작업",
                 "agents": "에이전트",
@@ -10326,9 +10330,11 @@
                 "plugins": "플러그인",
                 "skills": "기술",
                 "templates": "템플릿",
+                "catalog": "카탈로그",
                 "settings": "설정",
                 "teams": "팀",
-                "meetings": "Meetings"
+                "schedules": "일정",
+                "meetings": "회의"
             },
             "tooltips": {
                 "expandSidebar": "사이드바 확장",
