@@ -88,7 +88,8 @@ function tokensIn(rendered: string): string[] {
 
 /**
  * Every leaf of the area must exist in each bundle with its own text, keep the English
- * placeholders, plurals and rich-text tags, and format without an error.
+ * placeholders, plurals and rich-text tags, and format without an error, in English as in every
+ * translation.
  */
 export function describeAreaStrings(area: AreaStrings): void {
     const numericValues = area.numericValues ?? { count: 3 };
@@ -119,6 +120,22 @@ export function describeAreaStrings(area: AreaStrings): void {
             for (const key of listed) {
                 expect(allPaths, key).toContain(`${area.root}.${key}`);
             }
+        });
+
+        it('formats every English leaf with the sample values', () => {
+            const errors: string[] = [];
+            const markup = createTranslator({
+                locale: 'en',
+                messages: localeMessages('en'),
+                onError: (error) => errors.push(error.message),
+            }).markup as unknown as Markup;
+
+            for (const path of paths) {
+                const english = at(en, path) as string;
+                markup(path, sampleValues(english, numericValues));
+            }
+
+            expect(errors).toEqual([]);
         });
 
         const translatedLocales = localeNames().filter((locale) => locale !== 'en');
