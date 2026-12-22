@@ -236,6 +236,37 @@ describe.each(agentTestDatabaseEngines())(
             expect(resumed.status).toBe(AgentStatus.ACTIVE);
         });
 
+        it('resumes to active after a later run ended, whatever a lost run left behind', async () => {
+            const agent = await dueAgent();
+            const lostRunId = await startHeartbeat(agent);
+            await agents.update(agent.id, { status: AgentStatus.ACTIVE });
+            await makeDue(agent);
+            const laterRunId = await startHeartbeat(agent);
+            await finishHeartbeat(agent, laterRunId, inFiveMinutes());
+            await service.pause(userId, agent.id);
+
+            const resumed = await service.resume(userId, agent.id);
+
+            const lostRun = await runs.findOneByOrFail({ id: lostRunId });
+            expect(lostRun.status).toBe('running');
+            expect(resumed.status).toBe(AgentStatus.ACTIVE);
+            await makeDue(agent);
+            await expect(repository.tryClaimForRun(agent.id)).resolves.not.toBeNull();
+        });
+
+        it('gives the Agent back to the later run that still works beside a lost one', async () => {
+            const agent = await dueAgent();
+            await startHeartbeat(agent);
+            await agents.update(agent.id, { status: AgentStatus.ACTIVE });
+            await makeDue(agent);
+            await startHeartbeat(agent);
+            await service.pause(userId, agent.id);
+
+            const resumed = await service.resume(userId, agent.id);
+
+            expect(resumed.status).toBe(AgentStatus.RUNNING);
+        });
+
         it('resumes to active when the run is older than the stuck timeout, its worker being gone', async () => {
             const agent = await dueAgent();
             await startHeartbeat(agent);
