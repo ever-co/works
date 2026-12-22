@@ -1,0 +1,217 @@
+import { createTranslator } from 'next-intl';
+import { describe, expect, it } from 'vitest';
+import { localeMessages, localeNames, readLocaleBundle } from './locale-messages';
+
+/**
+ * The Fleet screens (`fleet`) were written in English only: no other bundle had the object at all.
+ * These are the groups a person meets while working on a computer. Every leaf a screen reads must
+ * exist in each bundle with its own text, and keep the English placeholders and format.
+ */
+const ROOT = 'fleet';
+
+/** Leaves of each checked group in `en.json`. */
+const ENGLISH_LEAF_COUNTS = {
+    sessions: 282,
+};
+
+/** Leaves of these groups that nothing in the app reads: the translated bundles leave them out. */
+const NOT_READ = new Set<string>([
+    'sessions.start.computer',
+    'sessions.start.agentLater',
+    'sessions.start.checkouts',
+    'sessions.start.newWorktree',
+    'sessions.start.limit',
+    'sessions.start.fieldCwd',
+    'sessions.start.offline',
+    'sessions.limits.viewers',
+    'sessions.a11y.state',
+    'sessions.a11y.card',
+    'sessions.replay.open',
+    'sessions.replay.storageFailed',
+    'sessions.replay.close',
+    'sessions.attention.peopleOnly',
+]);
+
+/** Product names, code and bare placeholders read the same everywhere. */
+const SAME_IN_EVERY_LOCALE = new Set<string>([
+    'sessions.providers.claudeCode',
+    'sessions.providers.codex',
+    'sessions.states.withQualifier',
+    'sessions.start.folderPlaceholder',
+    'sessions.detail.size',
+    'sessions.detail.bandwidth',
+    'sessions.list.dayHeading',
+]);
+
+/** Locales whose own word is spelled like the English one. */
+const SAME_AS_ENGLISH_IN: Record<string, readonly string[]> = {
+    'sessions.providers.shell': [
+        'ar',
+        'bg',
+        'de',
+        'es',
+        'fr',
+        'he',
+        'id',
+        'it',
+        'nl',
+        'pt',
+        'vi',
+        'zh',
+    ],
+    'sessions.kinds.agent': ['de', 'fr', 'nl', 'pl', 'vi'],
+    'sessions.states.reasonQuestion': ['fr'],
+    'sessions.start.recent': ['nl'],
+    'sessions.start.agentPick': ['de', 'fr', 'nl', 'pl', 'vi'],
+    'sessions.detail.back': ['fr'],
+    'sessions.agentBlock.title': ['fr'],
+    'sessions.card.agent': [
+        'ar',
+        'bg',
+        'de',
+        'es',
+        'he',
+        'hi',
+        'id',
+        'it',
+        'ja',
+        'ko',
+        'nl',
+        'pl',
+        'pt',
+        'ru',
+        'th',
+        'tr',
+        'uk',
+        'vi',
+    ],
+    'sessions.card.agentFallback': ['de', 'fr', 'nl', 'pl', 'vi'],
+    'sessions.board.heading': ['fr'],
+    'sessions.board.toggleBoard': ['de'],
+    'sessions.board.filterAgent': ['de', 'fr', 'nl', 'pl', 'vi'],
+    'sessions.board.filterComputer': ['de', 'it', 'nl'],
+    'sessions.list.week': ['nl'],
+    'sessions.list.shells': ['de', 'es', 'fr', 'nl', 'pt'],
+    'sessions.byComputer.online': ['de', 'it', 'nl'],
+    'sessions.byComputer.offline': ['de', 'it', 'nl'],
+    'sessions.byComputer.sessions': ['fr'],
+};
+
+const SAMPLE_NUMBER = 3;
+
+type Tree = { [key: string]: string | Tree };
+type Values = Record<string, string | number>;
+type Translate = (key: string, values: Values) => string;
+
+function at(root: Tree, path: string): string | Tree | undefined {
+    let node: string | Tree | undefined = root;
+    for (const key of path.split('.')) {
+        if (node === undefined || typeof node === 'string') {
+            return undefined;
+        }
+        node = node[key];
+    }
+    return node;
+}
+
+function leaves(node: string | Tree, path: string): string[] {
+    if (typeof node === 'string') {
+        return [path];
+    }
+    return Object.entries(node).flatMap(([key, value]) => leaves(value, `${path}.${key}`));
+}
+
+function mayMatchEnglish(path: string, locale: string): boolean {
+    if (SAME_IN_EVERY_LOCALE.has(path)) {
+        return true;
+    }
+    return SAME_AS_ENGLISH_IN[path]?.includes(locale) ?? false;
+}
+
+function matchedNames(message: string, pattern: RegExp): string[] {
+    return [...message.matchAll(pattern)].map((match) => match[1]);
+}
+
+/** A number for each placeholder that selects a plural form, a recognizable token for the others. */
+function sampleValues(message: string): Values {
+    const values: Values = {};
+    for (const name of matchedNames(message, /\{\s*([A-Za-z0-9_]+)\s*\}/g)) {
+        values[name] = `[${name}]`;
+    }
+    for (const name of matchedNames(message, /\{\s*([A-Za-z0-9_]+)\s*,/g)) {
+        values[name] = SAMPLE_NUMBER;
+    }
+    return values;
+}
+
+function usesIcuArguments(message: string): boolean {
+    return /\{\s*[A-Za-z0-9_]+\s*,/.test(message);
+}
+
+function withSampleValues(message: string, values: Values): string {
+    return message.replace(/\{\s*([A-Za-z0-9_]+)\s*\}/g, (_, name: string) => String(values[name]));
+}
+
+function tokensIn(rendered: string): string[] {
+    return rendered.match(/\[[A-Za-z0-9_]+\]/g) ?? [];
+}
+
+function translator(locale: string, onError: (message: string) => void): Translate {
+    return createTranslator({
+        locale,
+        messages: localeMessages(locale),
+        onError: (error) => onError(error.message),
+    }) as unknown as Translate;
+}
+
+const en = readLocaleBundle('en') as Tree;
+const groups = Object.keys(ENGLISH_LEAF_COUNTS);
+const englishLeaves = groups.flatMap((group) => leaves(at(en, `${ROOT}.${group}`) as Tree, group));
+const readLeaves = englishLeaves.filter((path) => !NOT_READ.has(path));
+const translatedLocales = localeNames().filter((locale) => locale !== 'en');
+
+describe('Fleet session strings', () => {
+    it('reads the checked groups from en.json', () => {
+        expect(localeNames()).toHaveLength(21);
+        const counts = groups.map((group) => {
+            const root = `${group}.`;
+            const inGroup = englishLeaves.filter((path) => path === group || path.startsWith(root));
+            return [group, inGroup.length];
+        });
+        expect(Object.fromEntries(counts)).toEqual(ENGLISH_LEAF_COUNTS);
+
+        const listed = [...NOT_READ, ...SAME_IN_EVERY_LOCALE, ...Object.keys(SAME_AS_ENGLISH_IN)];
+        for (const path of listed) {
+            expect(englishLeaves, path).toContain(path);
+        }
+    });
+
+    it.each(translatedLocales)('is translated in %s', (locale) => {
+        const bundle = readLocaleBundle(locale) as Tree;
+        const errors: string[] = [];
+        const translate = translator(locale, (message) => errors.push(message));
+        const translateEnglish = translator('en', (message) => errors.push(message));
+
+        for (const path of readLeaves) {
+            const key = `${ROOT}.${path}`;
+            const english = at(en, key) as string;
+            const message = at(bundle, key);
+            expect(typeof message, `${locale}: ${path} is missing`).toBe('string');
+            const text = message as string;
+            if (!mayMatchEnglish(path, locale)) {
+                expect(text, `${locale}: ${path} is the English text`).not.toBe(english);
+            }
+
+            const values = sampleValues(english);
+            const rendered = translate(key, values);
+            for (const token of tokensIn(translateEnglish(key, values))) {
+                expect(rendered, `${locale}: ${path} drops ${token}`).toContain(token);
+            }
+            if (!usesIcuArguments(text)) {
+                expect(rendered, `${locale}: ${path}`).toBe(withSampleValues(text, values));
+            }
+        }
+
+        expect(errors).toEqual([]);
+    });
+});
