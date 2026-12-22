@@ -6,6 +6,7 @@ import { AuthLayout } from '@/components/layout/AuthLayout';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { ThemeToggle } from '@/components/theme-toggle';
+import { CLOCK_TIME, useDateTimeText } from '@/components/ui/show-datetime';
 import { ROUTES } from '@/lib/constants';
 import { accountDeletionClient } from '@/lib/account-deletion-client';
 import type { AccountDeletionPreview } from '@/lib/api/account-deletion';
@@ -45,6 +46,7 @@ function takeTokenFromFragment(): string | null {
  */
 export function DeleteAccountConfirmClient() {
     const t = useTranslations('auth.deleteAccount.confirm');
+    const dateTimeText = useDateTimeText();
     const [state, setState] = useState<State>({ status: 'loading' });
     const [typed, setTyped] = useState('');
     const [error, setError] = useState('');
@@ -173,7 +175,7 @@ export function DeleteAccountConfirmClient() {
 
                 {preview.expiresAt && (
                     <p className="text-xs text-text-secondary dark:text-text-secondary-dark">
-                        {t('expiresAt', { time: new Date(preview.expiresAt).toLocaleTimeString() })}
+                        {t('expiresAt', { time: dateTimeText(preview.expiresAt, CLOCK_TIME) })}
                     </p>
                 )}
 
