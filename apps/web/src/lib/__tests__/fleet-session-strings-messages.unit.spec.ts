@@ -11,6 +11,8 @@ const ROOT = 'fleet';
 
 /** Leaves of each checked group in `en.json`. */
 const ENGLISH_LEAF_COUNTS = {
+    githubTrigger: 9,
+    tools: 66,
     gitIdentity: 27,
     taskHandoff: 67,
     sessionGit: 154,
@@ -20,6 +22,8 @@ const ENGLISH_LEAF_COUNTS = {
     sessions: 282,
     logs: 88,
     files: 121,
+    usage: 78,
+    agents: 69,
 };
 
 /** Leaves of these groups that nothing in the app reads: the translated bundles leave them out. */
@@ -57,6 +61,7 @@ const NOT_READ = new Set<string>([
 
 /** Product names, code and bare placeholders read the same everywhere. */
 const SAME_IN_EVERY_LOCALE = new Set<string>([
+    'tools.capabilities.families.docker',
     'taskHandoff.dialog.subtitle',
     'sessionGit.prPill.label',
     'checkouts.row.reaperNote',
@@ -80,10 +85,22 @@ const SAME_IN_EVERY_LOCALE = new Set<string>([
     'files.operations.copy',
     'files.operations.running',
     'files.operations.runningNoTotal',
+    'usage.tab.agentSessions',
+    'usage.schedule.none',
 ]);
 
 /** Locales whose own word is spelled like the English one. */
 const SAME_AS_ENGLISH_IN: Record<string, readonly string[]> = {
+    'tools.capabilities.no': ['es', 'it'],
+    'tools.capabilities.rungs.auto': ['fr'],
+    'tools.capabilities.families.status': ['de', 'id', 'nl', 'pl', 'pt'],
+    'tools.capabilities.families.nodes': ['nl'],
+    'tools.capabilities.families.sessions': ['fr'],
+    'tools.capabilities.families.desktop': ['de', 'id', 'it'],
+    'tools.capabilities.families.logs': ['nl', 'pt'],
+    'tools.capabilities.families.services': ['fr', 'nl'],
+    'tools.capabilities.families.ports': ['de', 'fr'],
+    'tools.capabilities.families.checkouts': ['de', 'es', 'fr', 'nl', 'pt'],
     'gitIdentity.card.name': ['de'],
     'gitIdentity.card.email': ['id', 'it', 'vi'],
     'gitIdentity.card.helper': ['de', 'id', 'it', 'nl'],
@@ -323,6 +340,15 @@ const SAME_AS_ENGLISH_IN: Record<string, readonly string[]> = {
     'files.states.offlineNever': ['nl'],
     'files.copy.reasons.offline': ['de', 'it', 'nl'],
     'files.copy.folder': ['id', 'pl'],
+    'usage.overview.offline': ['de', 'it', 'nl'],
+    'usage.tab.offline': ['de', 'it', 'nl'],
+    'usage.tab.sessions': ['fr'],
+    'usage.tab.filterComputer': ['de', 'it', 'nl'],
+    'usage.tab.filterModel': ['id', 'nl', 'pl', 'tr'],
+    'usage.prices.model': ['id', 'nl', 'pl', 'tr'],
+    'usage.prices.in': ['it'],
+    'usage.prices.out': ['it'],
+    'agents.title': ['fr', 'nl'],
 };
 
 const SAMPLE_NUMBER = 3;

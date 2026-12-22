@@ -12552,6 +12552,109 @@
         }
     },
     "fleet": {
+        "githubTrigger": {
+            "preset": {
+                "button": "GitHub: beni ilgilendirenler",
+                "created": "Tetikleyici oluşturuldu: inceleme istekleri, atamalar ve Pull Request’leriniz artık \"Yapılacaklar\" listesinde göreve dönüşüyor.",
+                "failed": "GitHub tetikleyicisi oluşturulamadı."
+            },
+            "aboutMe": {
+                "title": "Benimle ilgili",
+                "reviewRequested": "Benden inceleme istendi",
+                "assigned": "Bana atandı",
+                "authored": "Pull Request’lerim",
+                "hint": "Size bağlı GitHub hesabıyla eşleştirilir. Her olayla eşleşmesi için hiçbirini işaretlemeyin."
+            },
+            "badge": "benim için"
+        },
+        "tools": {
+            "palette": {
+                "forThisAgent": "Bu ajanın Fleet araçları"
+            },
+            "capabilities": {
+                "title": "Fleet araçları",
+                "description": "{agent} bilgisayarlarınıza araçlar üzerinden erişebilir. {agent} ajanının neler yapabileceği üç şeye bağlıdır: ona verilen araçlar, güven düzeyi ve her bilgisayarın sahibinin izin verdikleri.",
+                "noCredential": "Araçlar hiçbir zaman kimlik bilgisi taşımaz. {agent} platform üzerinden çalışır; bilgisayardan isteyen platformdur.",
+                "error": "{agent} ajanının Fleet izinleri okunamadı.",
+                "retry": "Yeniden dene",
+                "empty": "Henüz bilgisayarınız yok.",
+                "addComputer": "Bilgisayar ekle",
+                "stopped": "Tüm bilgisayarlar durduruldu: Ayarlar → Fleet altında durdurma kaldırılana kadar her eylem reddedilir. Okuma çalışmaya devam eder.",
+                "comingSoon": "Yakında",
+                "change": "Değiştir",
+                "computerRefuses": "bu bilgisayar reddediyor",
+                "yes": "Evet",
+                "no": "Hayır",
+                "columns": {
+                    "family": "Grup",
+                    "read": "Okuma",
+                    "act": "Eylem",
+                    "whyNot": "Neden olmuyor"
+                },
+                "rungs": {
+                    "auto": "Otomatik",
+                    "ask": "Önce sorar",
+                    "draft": "Taslak"
+                },
+                "gates": {
+                    "killSwitch": "Durduruldu",
+                    "workspacePause": "Çalışma alanı duraklatıldı",
+                    "agentPause": "Ajan duraklatıldı",
+                    "grants": "Reddedildi",
+                    "ladder": "Kapalı",
+                    "caps": "Sınıra ulaşıldı",
+                    "audience": "Sahip",
+                    "consent": "İzin"
+                },
+                "families": {
+                    "status": "Durum",
+                    "nodes": "Bilgisayarlar",
+                    "sessions": "Oturumlar",
+                    "desktop": "Masaüstü",
+                    "logs": "Günlükler",
+                    "services": "Hizmetler",
+                    "processes": "Süreçler",
+                    "docker": "Docker",
+                    "ports": "Portlar",
+                    "files": "Dosyalar",
+                    "commands": "Komutlar",
+                    "schedules": "Zamanlamalar",
+                    "checkouts": "Çalışma kopyaları",
+                    "tasks": "Görevler",
+                    "virtual": "Sanal bilgisayarlar",
+                    "cloud": "Bulut bilgisayarları",
+                    "runners": "Actions çalıştırıcıları",
+                    "usage": "Kullanım",
+                    "operations": "İşlemler"
+                }
+            },
+            "decision": {
+                "expiresIn": "{hours} sa {minutes} dk içinde süresi doluyor",
+                "expired": "24 saatten eski: onaylamak hiçbir şey çalıştırmaz, ajanın yeniden istemesi gerekir.",
+                "details": "Ne çağıracak ({tool})",
+                "rungs": {
+                    "ask": "Önce sorar",
+                    "draft": "Taslak"
+                },
+                "categories": {
+                    "machineAdmin": "Bir bilgisayarda değişiklik yapma",
+                    "machineRun": "Bir bilgisayarda komut çalıştırma",
+                    "writeDestructive": "Bir şeyleri silme",
+                    "writeInternal": "Çalışma alanı içinde değişiklik yapma",
+                    "agentFanout": "Ajan işe alma ve zamanlama ayarlama",
+                    "publishExternal": "Çalışma alanı dışında yayımlama",
+                    "spendMetered": "Kredi harcama",
+                    "other": "Bir bilgisayarda eylem yapma"
+                },
+                "reasons": {
+                    "blastRadius": "Bilgisayar, bunun Ever Works ile bağlantısını kesebileceği konusunda uyardı.",
+                    "kill": "Bir süreci zorla durdurmaya bir insan karar verir.",
+                    "destructive": "Bu işlem bir şeyi kaldırır ve geri alınamaz.",
+                    "run": "Bir container başlatmaya bir insan karar verir.",
+                    "other": "Bir insanın kararını bekliyor."
+                }
+            }
+        },
         "gitIdentity": {
             "card": {
                 "title": "{node} üzerinde Git",
@@ -12642,8 +12745,8 @@
             },
             "checkout": {
                 "label": "Çalışma kopyası",
-                "worktree": "{branch} üzerinde yeni {path} worktree",
-                "worktreeNoBranch": "Yeni {path} worktree",
+                "worktree": "{path} için yeni worktree, dal: {branch}",
+                "worktreeNoBranch": "{path} için yeni worktree",
                 "existing": "Doğrudan {path}",
                 "clone": "Yeni {repository} klonu",
                 "noMatching": "{node} üzerinde henüz {repository} çalışma kopyası yok. Yeni bir klon bunu oluşturur.",
@@ -13743,6 +13846,193 @@
                 "unreachable": "O bilgisayara ulaşılamadı",
                 "started": "{node} bilgisayarına {count, plural, one {# öğe} other {# öğe}} kopyalanıyor…"
             }
+        },
+        "usage": {
+            "payerNote": "Liste fiyatı: kullandıkça öde anahtarıyla bunun tutacağı maliyet. Bedeli makinede açık olan hesapla ödendi; Ever Works hiçbir ücret almadı.",
+            "chip": {
+                "cost": "{cost} · liste fiyatı",
+                "tokensOnly": "yalnızca jeton · {tokens}",
+                "tokensOnlyModel": "yalnızca jeton · {model} · {tokens}"
+            },
+            "receipt": {
+                "line": "{computer} üzerinde model işi · liste fiyatıyla {cost} (v{version}) · {in} girdi · {out} çıktı · {cache} önbellek",
+                "lineTokensOnly": "{computer} üzerinde model işi · yalnızca jeton · {in} girdi · {out} çıktı · {cache} önbellek",
+                "unknownModels": "Fiyat listesinde yok (yalnızca jeton, dolar tutarı yok): {models}"
+            },
+            "overview": {
+                "title": "Kullanım",
+                "loading": "Kullanım yükleniyor…",
+                "line": "7 günlük kullanım · {cost} · tarama açık · son tarama {age} önce",
+                "lineNoScan": "7 günlük kullanım · {cost} · tarama açık · henüz tarama yok",
+                "tokensOnly": "yalnızca jeton",
+                "offline": "çevrimdışı",
+                "catchingUp": "eksik veriler okunuyor · %{pct} tarandı",
+                "open": "Kullanımı aç",
+                "off": "Kullanım taraması kapalı: {computer} üzerinde `ever-works-node start --usage-scan` komutunu çalıştırın",
+                "unsupported": "Kullanımı bildirmesi için {computer} üzerindeki düğümü güncelleyin",
+                "error": "Kullanım yüklenemedi: {hint}"
+            },
+            "tab": {
+                "periodLabel": "Dönem",
+                "periods": {
+                    "today": "Bugün",
+                    "d7": "7 gün",
+                    "d30": "30 gün",
+                    "d90": "90 gün"
+                },
+                "totals": "liste fiyatıyla {cost} · {tokens} jeton · {requests} istek",
+                "topModel": "en çok kullanılan model: {model}",
+                "tokensOnly": "yalnızca jeton",
+                "unknownModels": "bilinmeyen modellerdeki {count} istek hariç ({models}): yalnızca jeton",
+                "excludedNodes": "Gösterilmiyor: görme izniniz olmayan {count} bilgisayar",
+                "otherHidden": "Gösterilmiyor: size ait olmayan bilgisayarlarda Ever Works’ten başlatılmamış oturumlar",
+                "priceList": "Model liste fiyatlarıyla hesaplandı: v{version}.",
+                "priceListMixed": "Model liste fiyatlarıyla hesaplandı: {versions}; v{version} şu tarihten beri geçerli: {since}.",
+                "catchingUp": "eksik veriler okunuyor · {computer} üzerinde %{pct} tarandı",
+                "byModel": "Modele göre",
+                "nothingYet": "Bu dönemde henüz bir şey sayılmadı.",
+                "unknownModel": "(bilinmeyen) {model}",
+                "requests": "{count} istek",
+                "byComputer": "Bilgisayara göre",
+                "offline": "çevrimdışı",
+                "scannedAgo": "{age} önce tarandı",
+                "noScanYet": "henüz tarama yok",
+                "scanOff": "Kullanım taraması kapalı",
+                "rescan": "Şimdi tara",
+                "rescanQueued": "tarama istendi",
+                "busiestCheckouts": "En yoğun çalışma kopyaları",
+                "otherFolders": "diğer klasörler",
+                "onComputer": "{computer} üzerinde",
+                "sessions": "Oturumlar",
+                "agentSessions": "{name} {count}",
+                "unknownAgent": "bir ajan",
+                "ownerSessions": "sahip oturumları: {count}",
+                "otherSessions": "diğer (Ever Works’ten başlatılmamış): {count}",
+                "otherNotShown": "diğer: gösterilmiyor",
+                "filterComputer": "Bilgisayar: {computer}",
+                "filterModel": "Model: {model}",
+                "clearFilter": "Filtreyi temizle",
+                "failed": "Kullanım yüklenemedi",
+                "empty": {
+                    "title": "Henüz kullanım bildiren bir bilgisayar yok",
+                    "command": "Bir bilgisayarda açmak için:",
+                    "promise": "Taramanın okudukları: {sentence}."
+                },
+                "exportCsv": "CSV olarak dışa aktar"
+            },
+            "agent": {
+                "title": "Bilgisayara göre Fleet işi: son 30 gün, liste fiyatıyla",
+                "row": "{cost} · {requests} istek",
+                "tokensOnly": "yalnızca jeton",
+                "none": "Son 30 günde bu ajan için sayılan bir Fleet işi yok.",
+                "error": "Fleet kullanımı yüklenemedi: {hint}"
+            },
+            "schedule": {
+                "cost": "son çalıştırma {last} · 30 gün {month} · liste fiyatı",
+                "none": "—"
+            },
+            "palette": {
+                "usage": "Fleet kullanımı",
+                "usageOn": "{name} üzerindeki kullanım"
+            },
+            "prices": {
+                "title": "Fiyat listesi v{version}: şu tarihten beri geçerli: {since}",
+                "loading": "Fiyat listesi yükleniyor…",
+                "history": "Sürümler: {versions}. Tutarlar, hesaplandıkları sürümde kalır.",
+                "model": "Model",
+                "in": "Girdi",
+                "out": "Çıktı",
+                "cacheRead": "Önbellekten okuma",
+                "cacheWrite": "Önbelleğe yazma",
+                "perMillion": "Milyon jeton başına ABD doları; sağlayıcıların yayımladığı kullandıkça öde fiyatlarıyla."
+            }
+        },
+        "agents": {
+            "title": "Ajanlar",
+            "noneReady": "Çevrimiçi, ancak şu anda hiçbir ajan bu bilgisayarda çalışamıyor.",
+            "noneInstalledOnline": "Çevrimiçi, ancak bu bilgisayarda kurulu bir ajan CLI’si yok.",
+            "noneInstalled": "Bu bilgisayarda kurulu bir ajan CLI’si yok.",
+            "unknown": "Ajan durumu bilinmiyor. Görmek için bu bilgisayardaki düğümü güncelleyin.",
+            "status": {
+                "ready": "Hazır",
+                "not_signed_in": "Oturum açılmamış",
+                "access_denied": "Erişim reddedildi",
+                "limit_reached": "Sınıra ulaşıldı",
+                "not_installed": "Kurulu değil",
+                "unsupported": "Desteklenmiyor",
+                "unknown": "Bilinmiyor"
+            },
+            "authMethod": {
+                "subscription": "Abonelik",
+                "api_key": "API anahtarı",
+                "access_token": "Erişim jetonu",
+                "cloud_provider": "Bulut sağlayıcısı",
+                "none": "Oturum açılmamış",
+                "unknown": "Oturum açma yöntemi bilinmiyor"
+            },
+            "resetsIn": {
+                "soon": "yakında sıfırlanıyor",
+                "minute": "{value} dk içinde sıfırlanıyor",
+                "hour": "{value} sa içinde sıfırlanıyor",
+                "day": "{value} gün içinde sıfırlanıyor"
+            },
+            "window": {
+                "five_hour": "5 saatlik sınır",
+                "weekly": "Haftalık sınır",
+                "weekly_opus": "Haftalık sınır (Opus)",
+                "weekly_sonnet": "Haftalık sınır (Sonnet)",
+                "overage": "Ek kullanım",
+                "primary": "Birincil sınır",
+                "secondary": "İkincil sınır",
+                "usage": "Kullanım sınırı"
+            },
+            "usage": "{window}: %{percent} kullanıldı",
+            "usageLimited": "{window}: doldu",
+            "lastSuccess": "Son başarılı çalıştırma {when}",
+            "lastSuccessNever": "Henüz başarılı bir çalıştırma kaydedilmedi",
+            "ago": {
+                "second": "{value} sn önce",
+                "minute": "{value} dk önce",
+                "hour": "{value} sa önce",
+                "day": "{value} gün önce"
+            },
+            "runs": {
+                "last24h": "Çalıştırmalar, son 24 saat",
+                "last7d": "Çalıştırmalar, son 7 gün",
+                "counts": "{runs} tamamlandı, {failed} başarısız",
+                "cost": "{amount} harcandı",
+                "countsFloor": "{runs}+ tamamlandı, {failed}+ başarısız"
+            },
+            "undetermined": "Bir ajanın bu bilgisayarda çalışıp çalışamayacağı belirlenemedi.",
+            "reason": {
+                "org_access_disabled": "Kuruluş bu CLI için abonelikle erişimi devre dışı bıraktı. Bir API anahtarı kullanın veya bir yöneticiden erişimi açmasını isteyin.",
+                "permission_denied": "API bu hesabı reddetti (403). Bu hesap bu CLI’yi veya modeli kullanamaz.",
+                "not_logged_in": "CLI’de oturum açılmamış. Bu bilgisayarda oturum açın.",
+                "session_expired": "Açık oturumun süresi doldu veya oturum iptal edildi. Bu bilgisayarda yeniden oturum açın.",
+                "invalid_api_key": "API anahtarı reddedildi. Bu bilgisayarda değiştirin.",
+                "unauthorized": "API kimlik bilgisini reddetti (401). Bu bilgisayarda yeniden oturum açın.",
+                "usage_limit": "Sınıra ulaşıldı: {window}.",
+                "out_of_credit": "Kredi bakiyesi veya kota tükendi. Kredi ekleyin veya başka bir koltuk kullanın.",
+                "status_signed_out": "Bu bilgisayarda CLI’de oturum açılmamış.",
+                "status_unconfirmed": "CLI oturum açılmadığını bildiriyor, ancak düğüm bir çalıştırmaya hangi kimlik bilgilerinin verildiğini henüz bilmiyor.",
+                "status_unanswered": "CLI, durum komutuna yanıt vermedi.",
+                "status_unavailable": "Bu CLI sürümü oturum açma durumunu bildiremiyor. CLI’yi güncelleyin.",
+                "probe_timed_out": "Başlangıçta bu CLI aranırken zaman aşımı oldu. Bilgisayar daha az meşgulken düğümü yeniden başlatın.",
+                "cli_too_old": "Bu CLI sürümü bu düğüm için çok eski. CLI’yi güncelleyin.",
+                "no_executor": "Bu düğüm sürümü, ajan işini bu CLI ile çalıştıramaz.",
+                "verdict_stale": "Son çalıştırma reddedildi ve o zamandan beri başka çalıştırma olmadı, bu yüzden güncel durum bilinmiyor."
+            },
+            "limitWindow": {
+                "weekly": "haftalık sınır",
+                "session": "5 saatlik sınır",
+                "daily": "günlük sınır",
+                "rate": "hız sınırı",
+                "usage": "kullanım sınırı"
+            },
+            "lastSeen": "Bir çalıştırmada son görülme {when}",
+            "lastSeenBeforeCheck": "Bir çalıştırmada son görülme {when}, en son oturum açma kontrolünden önce",
+            "lastFailure": "Son reddedilen çalıştırma {when}: {what}",
+            "usageAsOf": "Kullanım verisi {when} alındı"
         }
     },
     "everConnect": {

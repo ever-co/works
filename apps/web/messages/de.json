@@ -12551,6 +12551,109 @@
         }
     },
     "fleet": {
+        "githubTrigger": {
+            "preset": {
+                "button": "GitHub: was mich betrifft",
+                "created": "Trigger erstellt: Review-Anfragen, Zuweisungen und Ihre Pull Requests werden jetzt zu Aufgaben im Backlog.",
+                "failed": "Der GitHub-Trigger konnte nicht erstellt werden."
+            },
+            "aboutMe": {
+                "title": "Betrifft mich",
+                "reviewRequested": "Review von mir angefragt",
+                "assigned": "Mir zugewiesen",
+                "authored": "Meine Pull Requests",
+                "hint": "Wird mit dem GitHub-Konto abgeglichen, das mit Ihnen verknüpft ist. Wählen Sie nichts aus, damit jedes Ereignis zählt."
+            },
+            "badge": "für mich"
+        },
+        "tools": {
+            "palette": {
+                "forThisAgent": "Fleet-Werkzeuge für diesen Agenten"
+            },
+            "capabilities": {
+                "title": "Fleet-Werkzeuge",
+                "description": "{agent} kann Ihre Computer über Werkzeuge erreichen. Was {agent} tun darf, hängt von drei Dingen ab: den gewährten Werkzeugen, der Vertrauensstufe und dem, was der Besitzer des jeweiligen Computers erlaubt.",
+                "noCredential": "Werkzeuge enthalten nie Anmeldedaten. {agent} handelt über die Plattform; die Plattform fragt den Computer.",
+                "error": "Die Fleet-Berechtigungen von {agent} konnten nicht gelesen werden.",
+                "retry": "Erneut versuchen",
+                "empty": "Sie haben noch keine Computer.",
+                "addComputer": "Computer hinzufügen",
+                "stopped": "Alle Computer sind gestoppt: Jede Aktion wird abgelehnt, bis der Stopp unter Einstellungen → Fleet aufgehoben wird. Lesen funktioniert weiterhin.",
+                "comingSoon": "Demnächst verfügbar",
+                "change": "Ändern",
+                "computerRefuses": "dieser Computer lehnt ab",
+                "yes": "Ja",
+                "no": "Nein",
+                "columns": {
+                    "family": "Gruppe",
+                    "read": "Lesen",
+                    "act": "Handeln",
+                    "whyNot": "Warum nicht"
+                },
+                "rungs": {
+                    "auto": "Automatisch",
+                    "ask": "Nachfragen",
+                    "draft": "Entwurf"
+                },
+                "gates": {
+                    "killSwitch": "Gestoppt",
+                    "workspacePause": "Arbeitsbereich pausiert",
+                    "agentPause": "Agent pausiert",
+                    "grants": "Verweigert",
+                    "ladder": "Aus",
+                    "caps": "Limit erreicht",
+                    "audience": "Besitzer",
+                    "consent": "Zustimmung"
+                },
+                "families": {
+                    "status": "Status",
+                    "nodes": "Computer",
+                    "sessions": "Sitzungen",
+                    "desktop": "Desktop",
+                    "logs": "Protokolle",
+                    "services": "Dienste",
+                    "processes": "Prozesse",
+                    "docker": "Docker",
+                    "ports": "Ports",
+                    "files": "Dateien",
+                    "commands": "Befehle",
+                    "schedules": "Zeitpläne",
+                    "checkouts": "Checkouts",
+                    "tasks": "Aufgaben",
+                    "virtual": "Virtuelle Computer",
+                    "cloud": "Cloud-Computer",
+                    "runners": "Actions-Runner",
+                    "usage": "Nutzung",
+                    "operations": "Vorgänge"
+                }
+            },
+            "decision": {
+                "expiresIn": "Läuft in {hours} Std. {minutes} min ab",
+                "expired": "Älter als 24 Stunden: Eine Genehmigung führt nichts mehr aus. Der Agent muss erneut fragen.",
+                "details": "Was aufgerufen würde ({tool})",
+                "rungs": {
+                    "ask": "Nachfragen",
+                    "draft": "Entwurf"
+                },
+                "categories": {
+                    "machineAdmin": "Einen Computer ändern",
+                    "machineRun": "Befehle auf einem Computer ausführen",
+                    "writeDestructive": "Dinge löschen",
+                    "writeInternal": "Dinge im Arbeitsbereich ändern",
+                    "agentFanout": "Agenten einstellen und Zeitpläne festlegen",
+                    "publishExternal": "Außerhalb des Arbeitsbereichs veröffentlichen",
+                    "spendMetered": "Credits ausgeben",
+                    "other": "Auf einem Computer handeln"
+                },
+                "reasons": {
+                    "blastRadius": "Der Computer hat gewarnt, dass ihn dies von Ever Works trennen könnte.",
+                    "kill": "Über das erzwungene Beenden eines Prozesses entscheidet eine Person.",
+                    "destructive": "Dies entfernt etwas und kann nicht rückgängig gemacht werden.",
+                    "run": "Über das Starten eines Containers entscheidet eine Person.",
+                    "other": "Dies wartet auf eine Person."
+                }
+            }
+        },
         "gitIdentity": {
             "card": {
                 "title": "Git auf {node}",
@@ -13742,6 +13845,193 @@
                 "unreachable": "Dieser Computer konnte nicht erreicht werden",
                 "started": "{count, plural, one {# Element wird} other {# Elemente werden}} auf {node} kopiert…"
             }
+        },
+        "usage": {
+            "payerNote": "Listenpreis: So viel würde dies mit einem nutzungsbasiert abgerechneten Schlüssel kosten. Bezahlt wurde es über die eigene Anmeldung des Geräts; Ever Works hat nichts berechnet.",
+            "chip": {
+                "cost": "{cost} · Listenpreis",
+                "tokensOnly": "nur Tokens · {tokens}",
+                "tokensOnlyModel": "nur Tokens · {model} · {tokens}"
+            },
+            "receipt": {
+                "line": "Modellarbeit auf {computer} · {cost} zum Listenpreis (v{version}) · {in} Eingabe · {out} Ausgabe · {cache} Cache",
+                "lineTokensOnly": "Modellarbeit auf {computer} · nur Tokens · {in} Eingabe · {out} Ausgabe · {cache} Cache",
+                "unknownModels": "Nicht in der Preisliste (nur Tokens, kein Dollarbetrag): {models}"
+            },
+            "overview": {
+                "title": "Nutzung",
+                "loading": "Nutzung wird geladen…",
+                "line": "Nutzung 7 Tg. · {cost} · Scan ein · letzter Scan vor {age}",
+                "lineNoScan": "Nutzung 7 Tg. · {cost} · Scan ein · noch kein Scan",
+                "tokensOnly": "nur Tokens",
+                "offline": "offline",
+                "catchingUp": "holt auf · {pct} % gescannt",
+                "open": "Nutzung öffnen",
+                "off": "Der Nutzungsscan ist aus: Führen Sie `ever-works-node start --usage-scan` auf {computer} aus",
+                "unsupported": "Aktualisieren Sie den Node auf {computer}, um die Nutzung zu melden",
+                "error": "Nutzung konnte nicht geladen werden: {hint}"
+            },
+            "tab": {
+                "periodLabel": "Zeitraum",
+                "periods": {
+                    "today": "Heute",
+                    "d7": "7 Tage",
+                    "d30": "30 Tage",
+                    "d90": "90 Tage"
+                },
+                "totals": "{cost} zum Listenpreis · {tokens} Tokens · {requests} Anfragen",
+                "topModel": "Hauptmodell {model}",
+                "tokensOnly": "nur Tokens",
+                "unknownModels": "ohne {count} Anfragen an unbekannte Modelle ({models}): nur Tokens",
+                "excludedNodes": "Nicht angezeigte Computer, die Sie nicht sehen dürfen: {count}",
+                "otherHidden": "Nicht angezeigt: nicht aus Ever Works gestartete Sitzungen auf Computern, die Ihnen nicht gehören",
+                "priceList": "Berechnet zu den Modell-Listenpreisen v{version}.",
+                "priceListMixed": "Berechnet zu den Modell-Listenpreisen {versions}; v{version} gilt seit {since}.",
+                "catchingUp": "holt auf · {pct} % gescannt auf {computer}",
+                "byModel": "Nach Modell",
+                "nothingYet": "In diesem Zeitraum wurde noch nichts gezählt.",
+                "unknownModel": "(unbekannt) {model}",
+                "requests": "{count} Anfr.",
+                "byComputer": "Nach Computer",
+                "offline": "offline",
+                "scannedAgo": "vor {age} gescannt",
+                "noScanYet": "noch kein Scan",
+                "scanOff": "Der Nutzungsscan ist aus",
+                "rescan": "Jetzt scannen",
+                "rescanQueued": "Scan angefordert",
+                "busiestCheckouts": "Aktivste Checkouts",
+                "otherFolders": "andere Ordner",
+                "onComputer": "auf {computer}",
+                "sessions": "Sitzungen",
+                "agentSessions": "{name} {count}",
+                "unknownAgent": "ein Agent",
+                "ownerSessions": "Sitzungen des Besitzers {count}",
+                "otherSessions": "andere (nicht aus Ever Works gestartet) {count}",
+                "otherNotShown": "andere: nicht angezeigt",
+                "filterComputer": "Computer: {computer}",
+                "filterModel": "Modell: {model}",
+                "clearFilter": "Filter löschen",
+                "failed": "Nutzung konnte nicht geladen werden",
+                "empty": {
+                    "title": "Noch meldet kein Computer seine Nutzung",
+                    "command": "Schalten Sie den Scan auf einem Computer ein:",
+                    "promise": "Der Scan liest Folgendes: {sentence}."
+                },
+                "exportCsv": "CSV exportieren"
+            },
+            "agent": {
+                "title": "Fleet-Arbeit nach Computer: letzte 30 Tage, zum Listenpreis",
+                "row": "{cost} · {requests} Anfragen",
+                "tokensOnly": "nur Tokens",
+                "none": "Für diesen Agenten wurde in den letzten 30 Tagen keine Fleet-Arbeit gezählt.",
+                "error": "Fleet-Nutzung konnte nicht geladen werden: {hint}"
+            },
+            "schedule": {
+                "cost": "letzte Ausführung {last} · 30 Tg. {month} · Listenpreis",
+                "none": "—"
+            },
+            "palette": {
+                "usage": "Fleet-Nutzung",
+                "usageOn": "Nutzung auf {name}"
+            },
+            "prices": {
+                "title": "Preisliste v{version}: gültig seit {since}",
+                "loading": "Preisliste wird geladen…",
+                "history": "Versionen: {versions}. Beträge behalten die Version, mit der sie berechnet wurden.",
+                "model": "Modell",
+                "in": "Eingabe",
+                "out": "Ausgabe",
+                "cacheRead": "Cache lesen",
+                "cacheWrite": "Cache schreiben",
+                "perMillion": "US-Dollar pro Million Tokens, zu den veröffentlichten nutzungsbasierten Preisen der Anbieter."
+            }
+        },
+        "agents": {
+            "title": "Agenten",
+            "noneReady": "Online, aber auf diesem Computer kann derzeit kein Agent arbeiten.",
+            "noneInstalledOnline": "Online, aber auf diesem Computer ist keine Agent-CLI installiert.",
+            "noneInstalled": "Auf diesem Computer ist keine Agent-CLI installiert.",
+            "unknown": "Agent-Status unbekannt. Aktualisieren Sie den Node auf diesem Computer, um ihn zu sehen.",
+            "status": {
+                "ready": "Bereit",
+                "not_signed_in": "Nicht angemeldet",
+                "access_denied": "Zugriff verweigert",
+                "limit_reached": "Limit erreicht",
+                "not_installed": "Nicht installiert",
+                "unsupported": "Nicht unterstützt",
+                "unknown": "Unbekannt"
+            },
+            "authMethod": {
+                "subscription": "Abonnement",
+                "api_key": "API-Schlüssel",
+                "access_token": "Zugriffstoken",
+                "cloud_provider": "Cloud-Anbieter",
+                "none": "Nicht angemeldet",
+                "unknown": "Anmeldemethode unbekannt"
+            },
+            "resetsIn": {
+                "soon": "wird bald zurückgesetzt",
+                "minute": "wird in {value} min zurückgesetzt",
+                "hour": "wird in {value} Std. zurückgesetzt",
+                "day": "wird in {value} Tg. zurückgesetzt"
+            },
+            "window": {
+                "five_hour": "5-Stunden-Limit",
+                "weekly": "Wochenlimit",
+                "weekly_opus": "Wochenlimit (Opus)",
+                "weekly_sonnet": "Wochenlimit (Sonnet)",
+                "overage": "Zusätzliche Nutzung",
+                "primary": "Primäres Limit",
+                "secondary": "Sekundäres Limit",
+                "usage": "Nutzungslimit"
+            },
+            "usage": "{window}: {percent} % genutzt",
+            "usageLimited": "{window}: erreicht",
+            "lastSuccess": "Letzte erfolgreiche Ausführung {when}",
+            "lastSuccessNever": "Noch keine erfolgreiche Ausführung erfasst",
+            "ago": {
+                "second": "vor {value} s",
+                "minute": "vor {value} min",
+                "hour": "vor {value} Std.",
+                "day": "vor {value} Tg."
+            },
+            "runs": {
+                "last24h": "Ausführungen, letzte 24 Stunden",
+                "last7d": "Ausführungen, letzte 7 Tage",
+                "counts": "{runs} abgeschlossen, {failed} fehlgeschlagen",
+                "cost": "{amount} ausgegeben",
+                "countsFloor": "{runs}+ abgeschlossen, {failed}+ fehlgeschlagen"
+            },
+            "undetermined": "Es konnte nicht festgestellt werden, ob ein Agent auf diesem Computer arbeiten kann.",
+            "reason": {
+                "org_access_disabled": "Die Organisation hat den Zugriff per Abonnement für diese CLI deaktiviert. Verwenden Sie einen API-Schlüssel oder bitten Sie einen Administrator, den Zugriff zu aktivieren.",
+                "permission_denied": "Die API hat dieses Konto abgelehnt (403). Es darf diese CLI oder dieses Modell nicht verwenden.",
+                "not_logged_in": "Die CLI ist nicht angemeldet. Melden Sie sich auf diesem Computer an.",
+                "session_expired": "Die Anmeldung ist abgelaufen oder wurde widerrufen. Melden Sie sich auf diesem Computer erneut an.",
+                "invalid_api_key": "Der API-Schlüssel wurde abgelehnt. Ersetzen Sie ihn auf diesem Computer.",
+                "unauthorized": "Die API hat die Anmeldedaten abgelehnt (401). Melden Sie sich auf diesem Computer erneut an.",
+                "usage_limit": "Das {window} ist erreicht.",
+                "out_of_credit": "Das Guthaben oder Kontingent ist aufgebraucht. Laden Sie Guthaben auf oder verwenden Sie einen anderen Platz.",
+                "status_signed_out": "Die CLI ist auf diesem Computer nicht angemeldet.",
+                "status_unconfirmed": "Die CLI meldet keine Anmeldung, aber der Node weiß noch nicht, welche Anmeldedaten eine Ausführung erhält.",
+                "status_unanswered": "Die CLI hat nicht auf ihren Statusbefehl geantwortet.",
+                "status_unavailable": "Diese CLI-Version kann ihren Anmeldestatus nicht melden. Aktualisieren Sie die CLI.",
+                "probe_timed_out": "Die Prüfung dieser CLI beim Start hat zu lange gedauert. Starten Sie den Node neu, wenn der Computer weniger beschäftigt ist.",
+                "cli_too_old": "Diese CLI-Version ist zu alt für diesen Node. Aktualisieren Sie die CLI.",
+                "no_executor": "Diese Node-Version kann mit dieser CLI keine Agent-Arbeit ausführen.",
+                "verdict_stale": "Die letzte Ausführung wurde abgelehnt und seitdem gab es keine weitere, daher ist der aktuelle Status nicht bekannt."
+            },
+            "limitWindow": {
+                "weekly": "Wochenlimit",
+                "session": "5-Stunden-Limit",
+                "daily": "Tageslimit",
+                "rate": "Ratenlimit",
+                "usage": "Nutzungslimit"
+            },
+            "lastSeen": "Zuletzt {when} bei einer Ausführung beobachtet",
+            "lastSeenBeforeCheck": "Zuletzt {when} bei einer Ausführung beobachtet, vor der letzten Anmeldeprüfung",
+            "lastFailure": "Letzte abgelehnte Ausführung {when}: {what}",
+            "usageAsOf": "Nutzung erfasst {when}"
         }
     },
     "everConnect": {

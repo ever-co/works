@@ -12552,6 +12552,109 @@
         }
     },
     "fleet": {
+        "githubTrigger": {
+            "preset": {
+                "button": "GitHub: việc của tôi",
+                "created": "Đã tạo trình kích hoạt: yêu cầu review, việc được giao và pull request của bạn giờ sẽ trở thành nhiệm vụ trong Hàng đợi.",
+                "failed": "Không thể tạo trình kích hoạt GitHub."
+            },
+            "aboutMe": {
+                "title": "Liên quan đến tôi",
+                "reviewRequested": "Yêu cầu tôi review",
+                "assigned": "Được giao cho tôi",
+                "authored": "Pull request của tôi",
+                "hint": "Đối chiếu với tài khoản GitHub được liên kết với bạn. Bỏ chọn tất cả để khớp mọi sự kiện."
+            },
+            "badge": "của tôi"
+        },
+        "tools": {
+            "palette": {
+                "forThisAgent": "Công cụ Fleet cho Agent này"
+            },
+            "capabilities": {
+                "title": "Công cụ Fleet",
+                "description": "{agent} có thể tiếp cận máy tính của bạn thông qua công cụ. {agent} được làm gì phụ thuộc vào ba điều: các công cụ được cấp, bậc tin cậy và những gì chủ sở hữu của từng máy tính cho phép.",
+                "noCredential": "Công cụ không bao giờ mang theo thông tin xác thực. {agent} thao tác qua nền tảng; nền tảng gửi yêu cầu đến máy tính.",
+                "error": "Không thể đọc quyền Fleet của {agent}.",
+                "retry": "Thử lại",
+                "empty": "Bạn chưa có máy tính nào.",
+                "addComputer": "Thêm máy tính",
+                "stopped": "Mọi máy tính đã bị dừng: mọi thao tác đều bị từ chối cho đến khi lệnh dừng được gỡ bỏ trong Cài đặt → Fleet. Việc đọc vẫn hoạt động.",
+                "comingSoon": "Sắp ra mắt",
+                "change": "Thay đổi",
+                "computerRefuses": "máy tính này từ chối",
+                "yes": "Có",
+                "no": "Không",
+                "columns": {
+                    "family": "Nhóm",
+                    "read": "Đọc",
+                    "act": "Thao tác",
+                    "whyNot": "Vì sao không"
+                },
+                "rungs": {
+                    "auto": "Tự động",
+                    "ask": "Hỏi",
+                    "draft": "Bản nháp"
+                },
+                "gates": {
+                    "killSwitch": "Đã dừng",
+                    "workspacePause": "Không gian làm việc đã tạm dừng",
+                    "agentPause": "Agent đã tạm dừng",
+                    "grants": "Bị từ chối",
+                    "ladder": "Tắt",
+                    "caps": "Đã đạt giới hạn",
+                    "audience": "Chủ sở hữu",
+                    "consent": "Sự đồng ý"
+                },
+                "families": {
+                    "status": "Trạng thái",
+                    "nodes": "Máy tính",
+                    "sessions": "Phiên",
+                    "desktop": "Màn hình desktop",
+                    "logs": "Nhật ký",
+                    "services": "Dịch vụ",
+                    "processes": "Tiến trình",
+                    "docker": "Docker",
+                    "ports": "Cổng",
+                    "files": "Tệp",
+                    "commands": "Lệnh",
+                    "schedules": "Lịch chạy",
+                    "checkouts": "Checkout",
+                    "tasks": "Nhiệm vụ",
+                    "virtual": "Máy tính ảo",
+                    "cloud": "Máy tính đám mây",
+                    "runners": "Runner Actions",
+                    "usage": "Mức sử dụng",
+                    "operations": "Thao tác"
+                }
+            },
+            "decision": {
+                "expiresIn": "Hết hạn sau {hours} giờ {minutes} phút",
+                "expired": "Đã quá 24 giờ: phê duyệt sẽ không chạy gì cả, Agent phải yêu cầu lại.",
+                "details": "Nội dung sẽ gọi ({tool})",
+                "rungs": {
+                    "ask": "Hỏi",
+                    "draft": "Bản nháp"
+                },
+                "categories": {
+                    "machineAdmin": "Thay đổi một máy tính",
+                    "machineRun": "Chạy lệnh trên một máy tính",
+                    "writeDestructive": "Xóa nội dung",
+                    "writeInternal": "Thay đổi nội dung trong không gian làm việc",
+                    "agentFanout": "Thuê Agent và đặt lịch chạy",
+                    "publishExternal": "Xuất bản ra ngoài không gian làm việc",
+                    "spendMetered": "Tiêu tín dụng",
+                    "other": "Thao tác trên một máy tính"
+                },
+                "reasons": {
+                    "blastRadius": "Máy tính cảnh báo rằng thao tác này có thể ngắt kết nối của máy với Ever Works.",
+                    "kill": "Việc buộc dừng một tiến trình do con người quyết định.",
+                    "destructive": "Thao tác này xóa một thứ gì đó và không thể hoàn tác.",
+                    "run": "Việc khởi động một container do con người quyết định.",
+                    "other": "Thao tác này đang chờ con người quyết định."
+                }
+            }
+        },
         "gitIdentity": {
             "card": {
                 "title": "Git trên {node}",
@@ -13743,6 +13846,193 @@
                 "unreachable": "Không thể kết nối với máy tính đó",
                 "started": "Đang sao chép {count, plural, other {# mục}} sang {node}…"
             }
+        },
+        "usage": {
+            "payerNote": "Giá niêm yết: chi phí nếu dùng khóa trả theo mức sử dụng. Tài khoản đăng nhập của chính máy đã chi trả; Ever Works không tính phí gì.",
+            "chip": {
+                "cost": "{cost} · giá niêm yết",
+                "tokensOnly": "chỉ token · {tokens}",
+                "tokensOnlyModel": "chỉ token · {model} · {tokens}"
+            },
+            "receipt": {
+                "line": "Công việc của mô hình trên {computer} · {cost} theo giá niêm yết (v{version}) · {in} đầu vào · {out} đầu ra · {cache} bộ nhớ đệm",
+                "lineTokensOnly": "Công việc của mô hình trên {computer} · chỉ token · {in} đầu vào · {out} đầu ra · {cache} bộ nhớ đệm",
+                "unknownModels": "Không có trong bảng giá (chỉ token, không có số tiền): {models}"
+            },
+            "overview": {
+                "title": "Mức sử dụng",
+                "loading": "Đang tải mức sử dụng…",
+                "line": "Mức sử dụng 7 ngày · {cost} · đang bật quét · lần quét cuối {age} trước",
+                "lineNoScan": "Mức sử dụng 7 ngày · {cost} · đang bật quét · chưa quét lần nào",
+                "tokensOnly": "chỉ token",
+                "offline": "ngoại tuyến",
+                "catchingUp": "đang quét bù · đã quét {pct}%",
+                "open": "Mở mức sử dụng",
+                "off": "Quét mức sử dụng đang tắt, hãy chạy `ever-works-node start --usage-scan` trên {computer}",
+                "unsupported": "Cập nhật node trên {computer} để báo cáo mức sử dụng",
+                "error": "Không thể tải mức sử dụng: {hint}"
+            },
+            "tab": {
+                "periodLabel": "Khoảng thời gian",
+                "periods": {
+                    "today": "Hôm nay",
+                    "d7": "7 ngày",
+                    "d30": "30 ngày",
+                    "d90": "90 ngày"
+                },
+                "totals": "{cost} theo giá niêm yết · {tokens} token · {requests} yêu cầu",
+                "topModel": "mô hình dùng nhiều nhất {model}",
+                "tokensOnly": "chỉ token",
+                "unknownModels": "không gồm {count} yêu cầu trên các mô hình không xác định ({models}): chỉ token",
+                "excludedNodes": "Không hiển thị: {count} máy tính bạn không được xem",
+                "otherHidden": "Không hiển thị: các phiên không bắt đầu từ Ever Works trên những máy tính không thuộc sở hữu của bạn",
+                "priceList": "Tính theo giá niêm yết của mô hình v{version}.",
+                "priceListMixed": "Tính theo giá niêm yết của mô hình {versions}; v{version} có hiệu lực từ {since}.",
+                "catchingUp": "đang quét bù · đã quét {pct}% trên {computer}",
+                "byModel": "Theo mô hình",
+                "nothingYet": "Chưa ghi nhận gì trong khoảng thời gian này.",
+                "unknownModel": "(không xác định) {model}",
+                "requests": "{count} yêu cầu",
+                "byComputer": "Theo máy tính",
+                "offline": "ngoại tuyến",
+                "scannedAgo": "đã quét {age} trước",
+                "noScanYet": "chưa quét lần nào",
+                "scanOff": "Quét mức sử dụng đang tắt",
+                "rescan": "Quét ngay",
+                "rescanQueued": "đã yêu cầu quét",
+                "busiestCheckouts": "Checkout dùng nhiều nhất",
+                "otherFolders": "các thư mục khác",
+                "onComputer": "trên {computer}",
+                "sessions": "Phiên",
+                "agentSessions": "{name} {count}",
+                "unknownAgent": "một Agent",
+                "ownerSessions": "phiên của chủ sở hữu {count}",
+                "otherSessions": "khác (không bắt đầu từ Ever Works) {count}",
+                "otherNotShown": "khác: không hiển thị",
+                "filterComputer": "Máy tính: {computer}",
+                "filterModel": "Mô hình: {model}",
+                "clearFilter": "Xóa bộ lọc",
+                "failed": "Không thể tải mức sử dụng",
+                "empty": {
+                    "title": "Chưa có máy tính nào báo cáo mức sử dụng",
+                    "command": "Bật trên một máy tính:",
+                    "promise": "Nội dung được quét: {sentence}."
+                },
+                "exportCsv": "Xuất CSV"
+            },
+            "agent": {
+                "title": "Công việc Fleet theo máy tính: 30 ngày qua, theo giá niêm yết",
+                "row": "{cost} · {requests} yêu cầu",
+                "tokensOnly": "chỉ token",
+                "none": "Không ghi nhận công việc Fleet nào của Agent này trong 30 ngày qua.",
+                "error": "Không thể tải mức sử dụng Fleet: {hint}"
+            },
+            "schedule": {
+                "cost": "lượt chạy cuối {last} · 30 ngày {month} · giá niêm yết",
+                "none": "—"
+            },
+            "palette": {
+                "usage": "Mức sử dụng Fleet",
+                "usageOn": "Mức sử dụng trên {name}"
+            },
+            "prices": {
+                "title": "Bảng giá v{version}: có hiệu lực từ {since}",
+                "loading": "Đang tải bảng giá…",
+                "history": "Phiên bản: {versions}. Các số tiền giữ nguyên phiên bản đã dùng để tính giá.",
+                "model": "Mô hình",
+                "in": "Đầu vào",
+                "out": "Đầu ra",
+                "cacheRead": "Đọc bộ nhớ đệm",
+                "cacheWrite": "Ghi bộ nhớ đệm",
+                "perMillion": "Đô la Mỹ cho mỗi triệu token, theo mức giá trả theo mức sử dụng do các nhà cung cấp công bố."
+            }
+        },
+        "agents": {
+            "title": "Agent",
+            "noneReady": "Trực tuyến, nhưng hiện không có Agent nào có thể làm việc trên máy tính này.",
+            "noneInstalledOnline": "Trực tuyến, nhưng chưa có CLI Agent nào được cài đặt trên máy tính này.",
+            "noneInstalled": "Chưa có CLI Agent nào được cài đặt trên máy tính này.",
+            "unknown": "Trạng thái Agent không xác định. Hãy cập nhật node trên máy tính này để xem.",
+            "status": {
+                "ready": "Sẵn sàng",
+                "not_signed_in": "Chưa đăng nhập",
+                "access_denied": "Quyền truy cập bị từ chối",
+                "limit_reached": "Đã đạt giới hạn",
+                "not_installed": "Chưa cài đặt",
+                "unsupported": "Không được hỗ trợ",
+                "unknown": "Không xác định"
+            },
+            "authMethod": {
+                "subscription": "Gói đăng ký",
+                "api_key": "Khóa API",
+                "access_token": "Token truy cập",
+                "cloud_provider": "Nhà cung cấp đám mây",
+                "none": "Chưa đăng nhập",
+                "unknown": "Không xác định được cách đăng nhập"
+            },
+            "resetsIn": {
+                "soon": "sắp được đặt lại",
+                "minute": "đặt lại sau {value} phút",
+                "hour": "đặt lại sau {value} giờ",
+                "day": "đặt lại sau {value} ngày"
+            },
+            "window": {
+                "five_hour": "Giới hạn 5 giờ",
+                "weekly": "Giới hạn hằng tuần",
+                "weekly_opus": "Giới hạn hằng tuần (Opus)",
+                "weekly_sonnet": "Giới hạn hằng tuần (Sonnet)",
+                "overage": "Mức sử dụng thêm",
+                "primary": "Giới hạn chính",
+                "secondary": "Giới hạn phụ",
+                "usage": "Giới hạn sử dụng"
+            },
+            "usage": "{window}: đã dùng {percent}%",
+            "usageLimited": "{window}: đã đạt",
+            "lastSuccess": "Lượt chạy thành công gần nhất: {when}",
+            "lastSuccessNever": "Chưa ghi nhận lượt chạy thành công nào",
+            "ago": {
+                "second": "{value} giây trước",
+                "minute": "{value} phút trước",
+                "hour": "{value} giờ trước",
+                "day": "{value} ngày trước"
+            },
+            "runs": {
+                "last24h": "Lượt chạy, 24 giờ qua",
+                "last7d": "Lượt chạy, 7 ngày qua",
+                "counts": "{runs} hoàn tất, {failed} thất bại",
+                "cost": "đã chi {amount}",
+                "countsFloor": "ít nhất {runs} hoàn tất, ít nhất {failed} thất bại"
+            },
+            "undetermined": "Không thể xác định liệu có Agent nào làm việc được trên máy tính này hay không.",
+            "reason": {
+                "org_access_disabled": "Tổ chức đã tắt quyền truy cập bằng gói đăng ký cho CLI này. Hãy dùng khóa API hoặc nhờ quản trị viên bật quyền truy cập.",
+                "permission_denied": "API đã từ chối tài khoản này (403). Tài khoản có thể không được phép dùng CLI hoặc mô hình này.",
+                "not_logged_in": "CLI chưa đăng nhập. Hãy đăng nhập trên máy tính này.",
+                "session_expired": "Phiên đăng nhập đã hết hạn hoặc bị thu hồi. Hãy đăng nhập lại trên máy tính này.",
+                "invalid_api_key": "Khóa API bị từ chối. Hãy thay khóa trên máy tính này.",
+                "unauthorized": "API đã từ chối thông tin xác thực (401). Hãy đăng nhập lại trên máy tính này.",
+                "usage_limit": "Đã đạt {window}.",
+                "out_of_credit": "Số dư tín dụng hoặc hạn mức đã hết. Hãy thêm tín dụng hoặc dùng chỗ khác.",
+                "status_signed_out": "CLI chưa đăng nhập trên máy tính này.",
+                "status_unconfirmed": "CLI báo chưa đăng nhập, nhưng node chưa biết lượt chạy được cấp thông tin xác thực nào.",
+                "status_unanswered": "CLI không trả lời lệnh trạng thái của nó.",
+                "status_unavailable": "Phiên bản CLI này không thể báo cáo trạng thái đăng nhập. Hãy cập nhật CLI.",
+                "probe_timed_out": "Việc tìm CLI này khi khởi động đã hết thời gian chờ. Hãy khởi động lại node khi máy tính bớt bận.",
+                "cli_too_old": "Phiên bản CLI này quá cũ so với node này. Hãy cập nhật CLI.",
+                "no_executor": "Phiên bản node này không thể chạy công việc của Agent bằng CLI này.",
+                "verdict_stale": "Lượt chạy gần nhất bị từ chối và từ đó chưa có lượt nào khác, nên chưa rõ trạng thái hiện tại."
+            },
+            "limitWindow": {
+                "weekly": "giới hạn hằng tuần",
+                "session": "giới hạn 5 giờ",
+                "daily": "giới hạn hằng ngày",
+                "rate": "giới hạn tốc độ",
+                "usage": "giới hạn sử dụng"
+            },
+            "lastSeen": "Thấy lần cuối trong một lượt chạy: {when}",
+            "lastSeenBeforeCheck": "Thấy lần cuối trong một lượt chạy: {when}, trước lần kiểm tra đăng nhập mới nhất",
+            "lastFailure": "Lượt chạy bị từ chối gần nhất ({when}): {what}",
+            "usageAsOf": "Mức sử dụng tính đến {when}"
         }
     },
     "everConnect": {

@@ -12552,6 +12552,109 @@
         }
     },
     "fleet": {
+        "githubTrigger": {
+            "preset": {
+                "button": "GitHub: untuk saya",
+                "created": "Pemicu dibuat: permintaan tinjauan, penugasan, dan pull request Anda kini menjadi tugas di Daftar tunggu.",
+                "failed": "Pemicu GitHub tidak dapat dibuat."
+            },
+            "aboutMe": {
+                "title": "Tentang saya",
+                "reviewRequested": "Tinjauan diminta dari saya",
+                "assigned": "Ditugaskan kepada saya",
+                "authored": "Pull request saya",
+                "hint": "Dicocokkan dengan akun GitHub yang tertaut ke Anda. Biarkan semua tidak dicentang untuk mencocokkan setiap peristiwa."
+            },
+            "badge": "untuk saya"
+        },
+        "tools": {
+            "palette": {
+                "forThisAgent": "Alat Fleet untuk agen ini"
+            },
+            "capabilities": {
+                "title": "Alat Fleet",
+                "description": "{agent} dapat menjangkau komputer Anda melalui alat. Apa yang boleh dilakukan {agent} bergantung pada tiga hal: alat yang diberikan kepadanya, tingkat kepercayaannya, dan apa yang diizinkan pemilik setiap komputer.",
+                "noCredential": "Alat tidak pernah membawa kredensial. {agent} bertindak melalui platform; platform yang meminta ke komputer.",
+                "error": "Tidak dapat membaca izin Fleet milik {agent}.",
+                "retry": "Coba lagi",
+                "empty": "Anda belum memiliki komputer.",
+                "addComputer": "Tambahkan komputer",
+                "stopped": "Semua komputer dihentikan: setiap tindakan ditolak sampai penghentian dicabut di Pengaturan → Fleet. Pembacaan tetap berfungsi.",
+                "comingSoon": "Segera hadir",
+                "change": "Ubah",
+                "computerRefuses": "komputer ini menolak",
+                "yes": "Ya",
+                "no": "Tidak",
+                "columns": {
+                    "family": "Kelompok",
+                    "read": "Baca",
+                    "act": "Bertindak",
+                    "whyNot": "Alasan tidak"
+                },
+                "rungs": {
+                    "auto": "Otomatis",
+                    "ask": "Tanya",
+                    "draft": "Draf"
+                },
+                "gates": {
+                    "killSwitch": "Dihentikan",
+                    "workspacePause": "Ruang kerja dijeda",
+                    "agentPause": "Agen dijeda",
+                    "grants": "Ditolak",
+                    "ladder": "Nonaktif",
+                    "caps": "Batas tercapai",
+                    "audience": "Pemilik",
+                    "consent": "Persetujuan"
+                },
+                "families": {
+                    "status": "Status",
+                    "nodes": "Komputer",
+                    "sessions": "Sesi",
+                    "desktop": "Desktop",
+                    "logs": "Log",
+                    "services": "Layanan",
+                    "processes": "Proses",
+                    "docker": "Docker",
+                    "ports": "Port",
+                    "files": "File",
+                    "commands": "Perintah",
+                    "schedules": "Jadwal",
+                    "checkouts": "Checkout",
+                    "tasks": "Tugas",
+                    "virtual": "Komputer virtual",
+                    "cloud": "Komputer cloud",
+                    "runners": "Runner Actions",
+                    "usage": "Penggunaan",
+                    "operations": "Operasi"
+                }
+            },
+            "decision": {
+                "expiresIn": "Kedaluwarsa dalam {hours} jam {minutes} menit",
+                "expired": "Sudah lebih dari 24 jam: menyetujuinya tidak menjalankan apa pun, agen harus meminta lagi.",
+                "details": "Yang akan dipanggil ({tool})",
+                "rungs": {
+                    "ask": "Tanya",
+                    "draft": "Draf"
+                },
+                "categories": {
+                    "machineAdmin": "Mengubah komputer",
+                    "machineRun": "Menjalankan perintah di komputer",
+                    "writeDestructive": "Menghapus sesuatu",
+                    "writeInternal": "Mengubah sesuatu di dalam ruang kerja",
+                    "agentFanout": "Merekrut agen dan mengatur jadwal",
+                    "publishExternal": "Menerbitkan ke luar ruang kerja",
+                    "spendMetered": "Memakai kredit",
+                    "other": "Bertindak di komputer"
+                },
+                "reasons": {
+                    "blastRadius": "Komputer memperingatkan bahwa ini dapat memutuskannya dari Ever Works.",
+                    "kill": "Penghentian paksa proses diputuskan oleh manusia.",
+                    "destructive": "Ini menghapus sesuatu dan tidak dapat dibatalkan.",
+                    "run": "Memulai kontainer diputuskan oleh manusia.",
+                    "other": "Ini menunggu keputusan manusia."
+                }
+            }
+        },
         "gitIdentity": {
             "card": {
                 "title": "Git di {node}",
@@ -13743,6 +13846,193 @@
                 "unreachable": "Komputer itu tidak dapat dijangkau",
                 "started": "Menyalin {count, plural, other {# item}} ke {node}…"
             }
+        },
+        "usage": {
+            "payerNote": "Harga resmi: biayanya jika memakai kunci bayar sesuai pemakaian. Akun masuk milik mesin itu sendiri yang membayarnya; Ever Works tidak menagih apa pun.",
+            "chip": {
+                "cost": "{cost} · harga resmi",
+                "tokensOnly": "hanya token · {tokens}",
+                "tokensOnlyModel": "hanya token · {model} · {tokens}"
+            },
+            "receipt": {
+                "line": "Pekerjaan model di {computer} · {cost} dengan harga resmi (v{version}) · {in} masukan · {out} keluaran · {cache} cache",
+                "lineTokensOnly": "Pekerjaan model di {computer} · hanya token · {in} masukan · {out} keluaran · {cache} cache",
+                "unknownModels": "Tidak ada di daftar harga (hanya token, tanpa nilai uang): {models}"
+            },
+            "overview": {
+                "title": "Penggunaan",
+                "loading": "Memuat penggunaan…",
+                "line": "Penggunaan 7 hari · {cost} · pemindaian aktif · pemindaian terakhir {age} lalu",
+                "lineNoScan": "Penggunaan 7 hari · {cost} · pemindaian aktif · belum ada pemindaian",
+                "tokensOnly": "hanya token",
+                "offline": "terputus",
+                "catchingUp": "mengejar ketertinggalan · {pct}% dipindai",
+                "open": "Buka penggunaan",
+                "off": "Pemindaian penggunaan nonaktif, jalankan `ever-works-node start --usage-scan` di {computer}",
+                "unsupported": "Perbarui node di {computer} untuk melaporkan penggunaan",
+                "error": "Tidak dapat memuat penggunaan: {hint}"
+            },
+            "tab": {
+                "periodLabel": "Periode",
+                "periods": {
+                    "today": "Hari ini",
+                    "d7": "7 hari",
+                    "d30": "30 hari",
+                    "d90": "90 hari"
+                },
+                "totals": "{cost} dengan harga resmi · {tokens} token · {requests} permintaan",
+                "topModel": "model teratas {model}",
+                "tokensOnly": "hanya token",
+                "unknownModels": "tidak termasuk {count} permintaan pada model yang tidak diketahui ({models}): hanya token",
+                "excludedNodes": "Tidak ditampilkan: {count} komputer yang tidak boleh Anda lihat",
+                "otherHidden": "Tidak ditampilkan: sesi yang tidak dimulai dari Ever Works di komputer yang bukan milik Anda",
+                "priceList": "Dihitung dengan harga resmi model v{version}.",
+                "priceListMixed": "Dihitung dengan harga resmi model {versions}; v{version} berlaku sejak {since}.",
+                "catchingUp": "mengejar ketertinggalan · {pct}% dipindai di {computer}",
+                "byModel": "Per model",
+                "nothingYet": "Belum ada yang dihitung dalam periode ini.",
+                "unknownModel": "(tidak diketahui) {model}",
+                "requests": "{count} permintaan",
+                "byComputer": "Per komputer",
+                "offline": "terputus",
+                "scannedAgo": "dipindai {age} lalu",
+                "noScanYet": "belum ada pemindaian",
+                "scanOff": "Pemindaian penggunaan nonaktif",
+                "rescan": "Pindai sekarang",
+                "rescanQueued": "pemindaian diminta",
+                "busiestCheckouts": "Checkout tersibuk",
+                "otherFolders": "folder lain",
+                "onComputer": "di {computer}",
+                "sessions": "Sesi",
+                "agentSessions": "{name} {count}",
+                "unknownAgent": "agen",
+                "ownerSessions": "sesi pemilik {count}",
+                "otherSessions": "lainnya (tidak dimulai dari Ever Works) {count}",
+                "otherNotShown": "lainnya: tidak ditampilkan",
+                "filterComputer": "Komputer: {computer}",
+                "filterModel": "Model: {model}",
+                "clearFilter": "Hapus filter",
+                "failed": "Tidak dapat memuat penggunaan",
+                "empty": {
+                    "title": "Belum ada komputer yang melaporkan penggunaan",
+                    "command": "Aktifkan di komputer:",
+                    "promise": "Yang dibaca pemindaian: {sentence}."
+                },
+                "exportCsv": "Ekspor CSV"
+            },
+            "agent": {
+                "title": "Pekerjaan Fleet per komputer: 30 hari terakhir, dengan harga resmi",
+                "row": "{cost} · {requests} permintaan",
+                "tokensOnly": "hanya token",
+                "none": "Tidak ada pekerjaan Fleet yang dihitung untuk agen ini dalam 30 hari terakhir.",
+                "error": "Tidak dapat memuat penggunaan Fleet: {hint}"
+            },
+            "schedule": {
+                "cost": "eksekusi terakhir {last} · 30 hari {month} · harga resmi",
+                "none": "—"
+            },
+            "palette": {
+                "usage": "Penggunaan Fleet",
+                "usageOn": "Penggunaan di {name}"
+            },
+            "prices": {
+                "title": "Daftar harga v{version}: berlaku sejak {since}",
+                "loading": "Memuat daftar harga…",
+                "history": "Versi: {versions}. Setiap angka tetap memakai versi harga saat dihitung.",
+                "model": "Model",
+                "in": "Masukan",
+                "out": "Keluaran",
+                "cacheRead": "Baca cache",
+                "cacheWrite": "Tulis cache",
+                "perMillion": "Dolar AS per satu juta token, dengan tarif bayar sesuai pemakaian yang dipublikasikan penyedia."
+            }
+        },
+        "agents": {
+            "title": "Agen",
+            "noneReady": "Terhubung, tetapi saat ini tidak ada agen yang dapat bekerja di komputer ini.",
+            "noneInstalledOnline": "Terhubung, tetapi tidak ada CLI agen yang terinstal di komputer ini.",
+            "noneInstalled": "Tidak ada CLI agen yang terinstal di komputer ini.",
+            "unknown": "Status agen tidak diketahui. Perbarui node di komputer ini untuk melihatnya.",
+            "status": {
+                "ready": "Siap",
+                "not_signed_in": "Belum masuk",
+                "access_denied": "Akses ditolak",
+                "limit_reached": "Batas tercapai",
+                "not_installed": "Tidak terinstal",
+                "unsupported": "Tidak didukung",
+                "unknown": "Tidak diketahui"
+            },
+            "authMethod": {
+                "subscription": "Langganan",
+                "api_key": "Kunci API",
+                "access_token": "Token akses",
+                "cloud_provider": "Penyedia cloud",
+                "none": "Belum masuk",
+                "unknown": "Metode masuk tidak diketahui"
+            },
+            "resetsIn": {
+                "soon": "segera direset",
+                "minute": "direset dalam {value} menit",
+                "hour": "direset dalam {value} jam",
+                "day": "direset dalam {value} hari"
+            },
+            "window": {
+                "five_hour": "Batas 5 jam",
+                "weekly": "Batas mingguan",
+                "weekly_opus": "Batas mingguan (Opus)",
+                "weekly_sonnet": "Batas mingguan (Sonnet)",
+                "overage": "Penggunaan tambahan",
+                "primary": "Batas utama",
+                "secondary": "Batas sekunder",
+                "usage": "Batas penggunaan"
+            },
+            "usage": "{window}: {percent}% terpakai",
+            "usageLimited": "{window}: tercapai",
+            "lastSuccess": "Eksekusi berhasil terakhir: {when}",
+            "lastSuccessNever": "Belum ada eksekusi berhasil yang tercatat",
+            "ago": {
+                "second": "{value} detik lalu",
+                "minute": "{value} menit lalu",
+                "hour": "{value} jam lalu",
+                "day": "{value} hari lalu"
+            },
+            "runs": {
+                "last24h": "Eksekusi, 24 jam terakhir",
+                "last7d": "Eksekusi, 7 hari terakhir",
+                "counts": "{runs} selesai, {failed} gagal",
+                "cost": "{amount} terpakai",
+                "countsFloor": "setidaknya {runs} selesai, setidaknya {failed} gagal"
+            },
+            "undetermined": "Tidak dapat menentukan apakah agen dapat bekerja di komputer ini.",
+            "reason": {
+                "org_access_disabled": "Organisasi telah menonaktifkan akses langganan untuk CLI ini. Gunakan kunci API, atau minta administrator mengaktifkan akses.",
+                "permission_denied": "API menolak akun ini (403). Akun ini mungkin tidak boleh memakai CLI atau model ini.",
+                "not_logged_in": "CLI belum masuk. Masuklah di komputer ini.",
+                "session_expired": "Sesi masuk kedaluwarsa atau dicabut. Masuk lagi di komputer ini.",
+                "invalid_api_key": "Kunci API ditolak. Ganti kunci itu di komputer ini.",
+                "unauthorized": "API menolak kredensial (401). Masuk lagi di komputer ini.",
+                "usage_limit": "Telah mencapai {window}.",
+                "out_of_credit": "Saldo kredit atau kuota habis. Tambahkan kredit, atau gunakan kursi lain.",
+                "status_signed_out": "CLI belum masuk di komputer ini.",
+                "status_unconfirmed": "CLI melaporkan belum masuk, tetapi node belum mengetahui kredensial mana yang diberikan kepada eksekusi.",
+                "status_unanswered": "CLI tidak menjawab perintah statusnya.",
+                "status_unavailable": "Versi CLI ini tidak dapat melaporkan status masuknya. Perbarui CLI.",
+                "probe_timed_out": "Pencarian CLI ini saat mulai melewati batas waktu. Mulai ulang node saat komputer tidak terlalu sibuk.",
+                "cli_too_old": "Versi CLI ini terlalu lama untuk node ini. Perbarui CLI.",
+                "no_executor": "Versi node ini tidak dapat menjalankan pekerjaan agen dengan CLI ini.",
+                "verdict_stale": "Eksekusi terakhir ditolak dan belum ada eksekusi lagi sejak itu, jadi keadaan saat ini tidak diketahui."
+            },
+            "limitWindow": {
+                "weekly": "batas mingguan",
+                "session": "batas 5 jam",
+                "daily": "batas harian",
+                "rate": "batas laju",
+                "usage": "batas penggunaan"
+            },
+            "lastSeen": "Terakhir terlihat dalam eksekusi: {when}",
+            "lastSeenBeforeCheck": "Terakhir terlihat dalam eksekusi: {when}, sebelum pemeriksaan masuk terbaru",
+            "lastFailure": "Eksekusi terakhir yang ditolak ({when}): {what}",
+            "usageAsOf": "Penggunaan per {when}"
         }
     },
     "everConnect": {

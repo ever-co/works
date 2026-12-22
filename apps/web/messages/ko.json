@@ -12552,6 +12552,109 @@
         }
     },
     "fleet": {
+        "githubTrigger": {
+            "preset": {
+                "button": "GitHub: 나와 관련된 항목",
+                "created": "트리거를 만들었습니다. 이제 검토 요청, 할당, 내 풀 리퀘스트가 대기열의 태스크가 됩니다.",
+                "failed": "GitHub 트리거를 만들 수 없습니다."
+            },
+            "aboutMe": {
+                "title": "나와 관련된 항목",
+                "reviewRequested": "나에게 요청된 검토",
+                "assigned": "나에게 할당됨",
+                "authored": "내 풀 리퀘스트",
+                "hint": "내 계정에 연결된 GitHub 계정과 대조합니다. 모두 선택 해제하면 모든 이벤트가 대상이 됩니다."
+            },
+            "badge": "내 항목"
+        },
+        "tools": {
+            "palette": {
+                "forThisAgent": "이 에이전트의 Fleet 도구"
+            },
+            "capabilities": {
+                "title": "Fleet 도구",
+                "description": "{agent}은(는) 도구를 통해 내 컴퓨터에 접근할 수 있습니다. {agent}이(가) 할 수 있는 일은 부여된 도구, 신뢰 단계, 각 컴퓨터 소유자가 허용한 내용의 세 가지로 결정됩니다.",
+                "noCredential": "도구는 자격 증명을 전달하지 않습니다. {agent}은(는) 플랫폼을 통해 작업하고, 플랫폼이 컴퓨터에 요청합니다.",
+                "error": "{agent}의 Fleet 권한을 읽을 수 없습니다.",
+                "retry": "다시 시도",
+                "empty": "아직 컴퓨터가 없습니다.",
+                "addComputer": "컴퓨터 추가",
+                "stopped": "모든 컴퓨터가 중지되었습니다. 설정 → Fleet에서 중지를 해제할 때까지 모든 실행이 거부됩니다. 읽기는 계속 작동합니다.",
+                "comingSoon": "곧 출시",
+                "change": "변경",
+                "computerRefuses": "이 컴퓨터가 거부함",
+                "yes": "예",
+                "no": "아니오",
+                "columns": {
+                    "family": "분류",
+                    "read": "읽기",
+                    "act": "실행",
+                    "whyNot": "불가 이유"
+                },
+                "rungs": {
+                    "auto": "자동",
+                    "ask": "확인",
+                    "draft": "초안"
+                },
+                "gates": {
+                    "killSwitch": "중지됨",
+                    "workspacePause": "워크스페이스 일시 중지됨",
+                    "agentPause": "에이전트 일시 중지됨",
+                    "grants": "거부됨",
+                    "ladder": "꺼짐",
+                    "caps": "한도 도달",
+                    "audience": "소유자",
+                    "consent": "동의"
+                },
+                "families": {
+                    "status": "상태",
+                    "nodes": "컴퓨터",
+                    "sessions": "세션",
+                    "desktop": "데스크톱",
+                    "logs": "로그",
+                    "services": "서비스",
+                    "processes": "프로세스",
+                    "docker": "Docker",
+                    "ports": "포트",
+                    "files": "파일",
+                    "commands": "명령",
+                    "schedules": "일정",
+                    "checkouts": "체크아웃",
+                    "tasks": "태스크",
+                    "virtual": "가상 컴퓨터",
+                    "cloud": "클라우드 컴퓨터",
+                    "runners": "Actions 러너",
+                    "usage": "사용량",
+                    "operations": "작업"
+                }
+            },
+            "decision": {
+                "expiresIn": "{hours}시간 {minutes}분 후 만료",
+                "expired": "24시간이 지났습니다. 승인해도 아무것도 실행되지 않으며, 에이전트가 다시 요청해야 합니다.",
+                "details": "호출할 내용({tool})",
+                "rungs": {
+                    "ask": "확인",
+                    "draft": "초안"
+                },
+                "categories": {
+                    "machineAdmin": "컴퓨터 변경",
+                    "machineRun": "컴퓨터에서 명령 실행",
+                    "writeDestructive": "항목 삭제",
+                    "writeInternal": "워크스페이스 내부 변경",
+                    "agentFanout": "에이전트 고용 및 일정 설정",
+                    "publishExternal": "워크스페이스 외부에 게시",
+                    "spendMetered": "크레딧 사용",
+                    "other": "컴퓨터에서 실행"
+                },
+                "reasons": {
+                    "blastRadius": "이 작업으로 Ever Works와의 연결이 끊어질 수 있다고 컴퓨터가 경고했습니다.",
+                    "kill": "프로세스 강제 종료는 사람이 결정합니다.",
+                    "destructive": "이 작업은 무언가를 제거하며 되돌릴 수 없습니다.",
+                    "run": "컨테이너 시작은 사람이 결정합니다.",
+                    "other": "사람의 결정을 기다리고 있습니다."
+                }
+            }
+        },
         "gitIdentity": {
             "card": {
                 "title": "{node}의 Git",
@@ -13743,6 +13846,193 @@
                 "unreachable": "해당 컴퓨터에 연결할 수 없습니다",
                 "started": "{node}(으)로 항목 {count, plural, other {#개}} 복사 중…"
             }
+        },
+        "usage": {
+            "payerNote": "정가: 종량제 키로 사용했을 때 드는 비용입니다. 실제 비용은 머신 자체의 로그인으로 지불되었으며, Ever Works는 아무것도 청구하지 않았습니다.",
+            "chip": {
+                "cost": "{cost} · 정가",
+                "tokensOnly": "토큰만 · {tokens}",
+                "tokensOnlyModel": "토큰만 · {model} · {tokens}"
+            },
+            "receipt": {
+                "line": "{computer}에서의 모델 작업 · 정가 {cost}(v{version}) · 입력 {in} · 출력 {out} · 캐시 {cache}",
+                "lineTokensOnly": "{computer}에서의 모델 작업 · 토큰만 · 입력 {in} · 출력 {out} · 캐시 {cache}",
+                "unknownModels": "가격표에 없음(토큰만, 금액 없음): {models}"
+            },
+            "overview": {
+                "title": "사용량",
+                "loading": "사용량을 불러오는 중…",
+                "line": "7일 사용량 · {cost} · 스캔 켜짐 · 마지막 스캔 {age} 전",
+                "lineNoScan": "7일 사용량 · {cost} · 스캔 켜짐 · 아직 스캔 안 됨",
+                "tokensOnly": "토큰만",
+                "offline": "오프라인",
+                "catchingUp": "이전 기록 처리 중 · {pct}% 스캔됨",
+                "open": "사용량 열기",
+                "off": "사용량 스캔이 꺼져 있습니다. {computer}에서 `ever-works-node start --usage-scan`을 실행하세요",
+                "unsupported": "사용량을 보고하려면 {computer}의 노드를 업데이트하세요",
+                "error": "사용량을 불러올 수 없습니다: {hint}"
+            },
+            "tab": {
+                "periodLabel": "기간",
+                "periods": {
+                    "today": "오늘",
+                    "d7": "7일",
+                    "d30": "30일",
+                    "d90": "90일"
+                },
+                "totals": "정가 {cost} · 토큰 {tokens}개 · 요청 {requests}개",
+                "topModel": "최다 사용 모델 {model}",
+                "tokensOnly": "토큰만",
+                "unknownModels": "알 수 없는 모델({models})의 요청 {count}개 제외: 토큰만",
+                "excludedNodes": "표시되지 않음: 볼 권한이 없는 컴퓨터 {count}대",
+                "otherHidden": "표시되지 않음: 내 소유가 아닌 컴퓨터에서 Ever Works 외부로 시작된 세션",
+                "priceList": "모델 정가 v{version} 기준입니다.",
+                "priceListMixed": "모델 정가 {versions} 기준입니다. v{version}은(는) {since}부터 적용됩니다.",
+                "catchingUp": "이전 기록 처리 중 · {computer}에서 {pct}% 스캔됨",
+                "byModel": "모델별",
+                "nothingYet": "이 기간에 집계된 내용이 아직 없습니다.",
+                "unknownModel": "(알 수 없음) {model}",
+                "requests": "요청 {count}개",
+                "byComputer": "컴퓨터별",
+                "offline": "오프라인",
+                "scannedAgo": "{age} 전에 스캔됨",
+                "noScanYet": "아직 스캔 안 됨",
+                "scanOff": "사용량 스캔이 꺼져 있습니다",
+                "rescan": "지금 스캔",
+                "rescanQueued": "스캔 요청됨",
+                "busiestCheckouts": "사용량이 많은 체크아웃",
+                "otherFolders": "기타 폴더",
+                "onComputer": "{computer}에서",
+                "sessions": "세션",
+                "agentSessions": "{name} {count}",
+                "unknownAgent": "에이전트",
+                "ownerSessions": "소유자 세션 {count}",
+                "otherSessions": "기타(Ever Works 외부에서 시작) {count}",
+                "otherNotShown": "기타: 표시되지 않음",
+                "filterComputer": "컴퓨터: {computer}",
+                "filterModel": "모델: {model}",
+                "clearFilter": "필터 지우기",
+                "failed": "사용량을 불러올 수 없습니다",
+                "empty": {
+                    "title": "아직 사용량을 보고하는 컴퓨터가 없습니다",
+                    "command": "컴퓨터에서 다음을 실행해 켜세요:",
+                    "promise": "스캔이 읽는 내용: {sentence}."
+                },
+                "exportCsv": "CSV 내보내기"
+            },
+            "agent": {
+                "title": "컴퓨터별 Fleet 작업: 지난 30일, 정가",
+                "row": "{cost} · 요청 {requests}개",
+                "tokensOnly": "토큰만",
+                "none": "지난 30일 동안 이 에이전트에 대해 집계된 Fleet 작업이 없습니다.",
+                "error": "Fleet 사용량을 불러올 수 없습니다: {hint}"
+            },
+            "schedule": {
+                "cost": "마지막 실행 {last} · 30일 {month} · 정가",
+                "none": "—"
+            },
+            "palette": {
+                "usage": "Fleet 사용량",
+                "usageOn": "{name}의 사용량"
+            },
+            "prices": {
+                "title": "가격표 v{version}: {since}부터 적용",
+                "loading": "가격표를 불러오는 중…",
+                "history": "버전: {versions}. 금액에는 계산 당시 버전의 가격이 그대로 유지됩니다.",
+                "model": "모델",
+                "in": "입력",
+                "out": "출력",
+                "cacheRead": "캐시 읽기",
+                "cacheWrite": "캐시 쓰기",
+                "perMillion": "토큰 100만 개당 미국 달러이며, 제공자가 공개한 종량제 요금 기준입니다."
+            }
+        },
+        "agents": {
+            "title": "에이전트",
+            "noneReady": "온라인이지만 지금 이 컴퓨터에서 작업할 수 있는 에이전트가 없습니다.",
+            "noneInstalledOnline": "온라인이지만 이 컴퓨터에 에이전트 CLI가 설치되어 있지 않습니다.",
+            "noneInstalled": "이 컴퓨터에 에이전트 CLI가 설치되어 있지 않습니다.",
+            "unknown": "에이전트 상태를 알 수 없습니다. 상태를 보려면 이 컴퓨터의 노드를 업데이트하세요.",
+            "status": {
+                "ready": "준비됨",
+                "not_signed_in": "로그인 안 됨",
+                "access_denied": "액세스 거부됨",
+                "limit_reached": "한도 도달",
+                "not_installed": "설치되지 않음",
+                "unsupported": "지원되지 않음",
+                "unknown": "알 수 없음"
+            },
+            "authMethod": {
+                "subscription": "구독",
+                "api_key": "API 키",
+                "access_token": "액세스 토큰",
+                "cloud_provider": "클라우드 제공자",
+                "none": "로그인 안 됨",
+                "unknown": "로그인 방법 알 수 없음"
+            },
+            "resetsIn": {
+                "soon": "곧 초기화됨",
+                "minute": "{value}분 후 초기화",
+                "hour": "{value}시간 후 초기화",
+                "day": "{value}일 후 초기화"
+            },
+            "window": {
+                "five_hour": "5시간 한도",
+                "weekly": "주간 한도",
+                "weekly_opus": "주간 한도(Opus)",
+                "weekly_sonnet": "주간 한도(Sonnet)",
+                "overage": "추가 사용량",
+                "primary": "기본 한도",
+                "secondary": "보조 한도",
+                "usage": "사용 한도"
+            },
+            "usage": "{window}: {percent}% 사용됨",
+            "usageLimited": "{window}: 도달함",
+            "lastSuccess": "마지막으로 성공한 실행: {when}",
+            "lastSuccessNever": "아직 성공한 실행 기록이 없습니다",
+            "ago": {
+                "second": "{value}초 전",
+                "minute": "{value}분 전",
+                "hour": "{value}시간 전",
+                "day": "{value}일 전"
+            },
+            "runs": {
+                "last24h": "실행, 지난 24시간",
+                "last7d": "실행, 지난 7일",
+                "counts": "완료 {runs}개, 실패 {failed}개",
+                "cost": "{amount} 사용",
+                "countsFloor": "완료 {runs}개 이상, 실패 {failed}개 이상"
+            },
+            "undetermined": "에이전트가 이 컴퓨터에서 작업할 수 있는지 확인할 수 없습니다.",
+            "reason": {
+                "org_access_disabled": "조직에서 이 CLI의 구독 액세스를 비활성화했습니다. API 키를 사용하거나 관리자에게 액세스를 활성화해 달라고 요청하세요.",
+                "permission_denied": "API가 이 계정을 거부했습니다(403). 이 CLI 또는 모델을 사용할 권한이 없을 수 있습니다.",
+                "not_logged_in": "CLI가 로그인되어 있지 않습니다. 이 컴퓨터에서 로그인하세요.",
+                "session_expired": "로그인 세션이 만료되었거나 취소되었습니다. 이 컴퓨터에서 다시 로그인하세요.",
+                "invalid_api_key": "API 키가 거부되었습니다. 이 컴퓨터에서 키를 교체하세요.",
+                "unauthorized": "API가 자격 증명을 거부했습니다(401). 이 컴퓨터에서 다시 로그인하세요.",
+                "usage_limit": "{window}에 도달했습니다.",
+                "out_of_credit": "크레딧 잔액 또는 할당량이 모두 소진되었습니다. 크레딧을 추가하거나 다른 좌석을 사용하세요.",
+                "status_signed_out": "이 컴퓨터에서 CLI가 로그인되어 있지 않습니다.",
+                "status_unconfirmed": "CLI는 로그인되지 않았다고 보고하지만, 실행에 어떤 자격 증명이 제공되는지 노드가 아직 알지 못합니다.",
+                "status_unanswered": "CLI가 상태 명령에 응답하지 않았습니다.",
+                "status_unavailable": "이 CLI 버전은 로그인 상태를 보고할 수 없습니다. CLI를 업데이트하세요.",
+                "probe_timed_out": "시작 시 이 CLI를 조회하는 시간이 초과되었습니다. 컴퓨터가 덜 바쁠 때 노드를 다시 시작하세요.",
+                "cli_too_old": "이 CLI 버전은 이 노드에서 사용하기에 너무 오래되었습니다. CLI를 업데이트하세요.",
+                "no_executor": "이 노드 버전은 이 CLI로 에이전트 작업을 실행할 수 없습니다.",
+                "verdict_stale": "마지막 실행이 거부되었고 그 이후 실행이 없어 현재 상태를 알 수 없습니다."
+            },
+            "limitWindow": {
+                "weekly": "주간 한도",
+                "session": "5시간 한도",
+                "daily": "일일 한도",
+                "rate": "요청 한도",
+                "usage": "사용 한도"
+            },
+            "lastSeen": "실행에서 마지막 확인: {when}",
+            "lastSeenBeforeCheck": "실행에서 마지막 확인: {when}(최근 로그인 확인 이전)",
+            "lastFailure": "마지막으로 거부된 실행({when}): {what}",
+            "usageAsOf": "{when} 기준 사용량"
         }
     },
     "everConnect": {

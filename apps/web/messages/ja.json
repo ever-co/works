@@ -12552,6 +12552,109 @@
         }
     },
     "fleet": {
+        "githubTrigger": {
+            "preset": {
+                "button": "GitHub: 自分に関するもの",
+                "created": "トリガーを作成しました。レビュー依頼、割り当て、ご自身のプルリクエストが、バックログのタスクになります。",
+                "failed": "GitHub トリガーを作成できませんでした。"
+            },
+            "aboutMe": {
+                "title": "自分に関するもの",
+                "reviewRequested": "自分へのレビュー依頼",
+                "assigned": "自分に割り当て",
+                "authored": "自分のプルリクエスト",
+                "hint": "連携している GitHub アカウントと照合します。すべてのチェックを外すと、あらゆるイベントが対象になります。"
+            },
+            "badge": "自分向け"
+        },
+        "tools": {
+            "palette": {
+                "forThisAgent": "このエージェントの Fleet ツール"
+            },
+            "capabilities": {
+                "title": "Fleet ツール",
+                "description": "{agent} はツールを使ってあなたのコンピューターにアクセスできます。{agent} が実行できることは、付与されたツール、信頼レベル、各コンピューターの所有者が許可している内容の 3 つで決まります。",
+                "noCredential": "ツールが認証情報を持つことはありません。{agent} はプラットフォームを通じて操作し、プラットフォームがコンピューターに依頼します。",
+                "error": "{agent} の Fleet 権限を読み取れませんでした。",
+                "retry": "再試行",
+                "empty": "コンピューターはまだありません。",
+                "addComputer": "コンピューターを追加",
+                "stopped": "すべてのコンピューターが停止されています。設定 → Fleet で停止を解除するまで、操作はすべて拒否されます。読み取りは引き続き利用できます。",
+                "comingSoon": "近日公開",
+                "change": "変更",
+                "computerRefuses": "このコンピューターが拒否しています",
+                "yes": "はい",
+                "no": "いいえ",
+                "columns": {
+                    "family": "分類",
+                    "read": "読み取り",
+                    "act": "操作",
+                    "whyNot": "できない理由"
+                },
+                "rungs": {
+                    "auto": "自動",
+                    "ask": "確認",
+                    "draft": "ドラフト"
+                },
+                "gates": {
+                    "killSwitch": "停止",
+                    "workspacePause": "ワークスペース一時停止中",
+                    "agentPause": "エージェント一時停止中",
+                    "grants": "拒否",
+                    "ladder": "オフ",
+                    "caps": "上限に到達",
+                    "audience": "所有者",
+                    "consent": "同意"
+                },
+                "families": {
+                    "status": "ステータス",
+                    "nodes": "コンピューター",
+                    "sessions": "セッション",
+                    "desktop": "デスクトップ",
+                    "logs": "ログ",
+                    "services": "サービス",
+                    "processes": "プロセス",
+                    "docker": "Docker",
+                    "ports": "ポート",
+                    "files": "ファイル",
+                    "commands": "コマンド",
+                    "schedules": "スケジュール",
+                    "checkouts": "チェックアウト",
+                    "tasks": "タスク",
+                    "virtual": "仮想コンピューター",
+                    "cloud": "クラウドコンピューター",
+                    "runners": "Actions ランナー",
+                    "usage": "使用量",
+                    "operations": "操作"
+                }
+            },
+            "decision": {
+                "expiresIn": "期限まで {hours} 時間 {minutes} 分",
+                "expired": "24 時間以上経過しています。承認しても何も実行されません。エージェントがもう一度依頼する必要があります。",
+                "details": "呼び出す内容（{tool}）",
+                "rungs": {
+                    "ask": "確認",
+                    "draft": "ドラフト"
+                },
+                "categories": {
+                    "machineAdmin": "コンピューターを変更",
+                    "machineRun": "コンピューターでコマンドを実行",
+                    "writeDestructive": "削除を実行",
+                    "writeInternal": "ワークスペース内を変更",
+                    "agentFanout": "エージェントの雇用とスケジュールの設定",
+                    "publishExternal": "ワークスペースの外部に公開",
+                    "spendMetered": "クレジットを消費",
+                    "other": "コンピューターを操作"
+                },
+                "reasons": {
+                    "blastRadius": "この操作により Ever Works との接続が切れる可能性があると、コンピューターが警告しています。",
+                    "kill": "プロセスの強制終了は人が判断します。",
+                    "destructive": "この操作は何かを削除し、元に戻せません。",
+                    "run": "コンテナの起動は人が判断します。",
+                    "other": "この操作は人の判断を待っています。"
+                }
+            }
+        },
         "gitIdentity": {
             "card": {
                 "title": "{node} の Git",
@@ -13743,6 +13846,193 @@
                 "unreachable": "そのコンピューターに接続できませんでした",
                 "started": "{node} に{count, plural, other { # 件の項目}}をコピー中…"
             }
+        },
+        "usage": {
+            "payerNote": "定価: 従量課金のキーを使った場合にかかる金額です。支払いにはマシン自身のサインインが使われ、Ever Works からの請求はありません。",
+            "chip": {
+                "cost": "{cost} · 定価",
+                "tokensOnly": "トークンのみ · {tokens}",
+                "tokensOnlyModel": "トークンのみ · {model} · {tokens}"
+            },
+            "receipt": {
+                "line": "{computer} でのモデル作業 · 定価で {cost}（v{version}）· 入力 {in} · 出力 {out} · キャッシュ {cache}",
+                "lineTokensOnly": "{computer} でのモデル作業 · トークンのみ · 入力 {in} · 出力 {out} · キャッシュ {cache}",
+                "unknownModels": "価格表にないモデル（トークンのみ、金額なし）: {models}"
+            },
+            "overview": {
+                "title": "使用量",
+                "loading": "使用量を読み込み中…",
+                "line": "使用量 7 日間 · {cost} · スキャンオン · 最終スキャン {age} 前",
+                "lineNoScan": "使用量 7 日間 · {cost} · スキャンオン · 未スキャン",
+                "tokensOnly": "トークンのみ",
+                "offline": "オフライン",
+                "catchingUp": "過去分を処理中 · {pct}% スキャン済み",
+                "open": "使用量を開く",
+                "off": "使用量スキャンはオフです。{computer} で `ever-works-node start --usage-scan` を実行してください",
+                "unsupported": "使用量を報告するには、{computer} のノードを更新してください",
+                "error": "使用量を読み込めませんでした: {hint}"
+            },
+            "tab": {
+                "periodLabel": "期間",
+                "periods": {
+                    "today": "今日",
+                    "d7": "7 日間",
+                    "d30": "30 日間",
+                    "d90": "90 日間"
+                },
+                "totals": "定価で {cost} · {tokens} トークン · {requests} リクエスト",
+                "topModel": "最多使用モデル {model}",
+                "tokensOnly": "トークンのみ",
+                "unknownModels": "不明なモデル（{models}）の {count} リクエストを除く: トークンのみ",
+                "excludedNodes": "非表示: 閲覧権限のないコンピューター {count} 台",
+                "otherHidden": "非表示: 所有していないコンピューター上の、Ever Works 以外で開始されたセッション",
+                "priceList": "モデルの定価 v{version} で計算しています。",
+                "priceListMixed": "モデルの定価 {versions} で計算しています。v{version} は {since} から適用されています。",
+                "catchingUp": "過去分を処理中 · {computer} で {pct}% スキャン済み",
+                "byModel": "モデル別",
+                "nothingYet": "この期間の集計はまだありません。",
+                "unknownModel": "（不明）{model}",
+                "requests": "{count} リクエスト",
+                "byComputer": "コンピューター別",
+                "offline": "オフライン",
+                "scannedAgo": "{age} 前にスキャン",
+                "noScanYet": "未スキャン",
+                "scanOff": "使用量スキャンはオフです",
+                "rescan": "今すぐスキャン",
+                "rescanQueued": "スキャンを依頼済み",
+                "busiestCheckouts": "使用量の多いチェックアウト",
+                "otherFolders": "その他のフォルダー",
+                "onComputer": "{computer} 上",
+                "sessions": "セッション",
+                "agentSessions": "{name} {count}",
+                "unknownAgent": "エージェント",
+                "ownerSessions": "所有者のセッション {count}",
+                "otherSessions": "その他（Ever Works 以外で開始）{count}",
+                "otherNotShown": "その他: 非表示",
+                "filterComputer": "コンピューター: {computer}",
+                "filterModel": "モデル: {model}",
+                "clearFilter": "フィルターをクリア",
+                "failed": "使用量を読み込めませんでした",
+                "empty": {
+                    "title": "使用量を報告しているコンピューターはまだありません",
+                    "command": "コンピューターで次を実行して有効にします:",
+                    "promise": "スキャンで読み取る内容: {sentence}。"
+                },
+                "exportCsv": "CSV をエクスポート"
+            },
+            "agent": {
+                "title": "コンピューター別の Fleet 作業: 過去 30 日間、定価",
+                "row": "{cost} · {requests} リクエスト",
+                "tokensOnly": "トークンのみ",
+                "none": "過去 30 日間に集計された、このエージェントの Fleet 作業はありません。",
+                "error": "Fleet の使用量を読み込めませんでした: {hint}"
+            },
+            "schedule": {
+                "cost": "前回の実行 {last} · 30 日間 {month} · 定価",
+                "none": "—"
+            },
+            "palette": {
+                "usage": "Fleet の使用量",
+                "usageOn": "{name} の使用量"
+            },
+            "prices": {
+                "title": "価格表 v{version}: {since} から適用",
+                "loading": "価格表を読み込み中…",
+                "history": "バージョン: {versions}。金額には、計算時のバージョンの価格がそのまま使われます。",
+                "model": "モデル",
+                "in": "入力",
+                "out": "出力",
+                "cacheRead": "キャッシュ読み取り",
+                "cacheWrite": "キャッシュ書き込み",
+                "perMillion": "100 万トークンあたりの米ドル価格です。各プロバイダーが公開している従量課金の料金に基づきます。"
+            }
+        },
+        "agents": {
+            "title": "エージェント",
+            "noneReady": "オンラインですが、現在このコンピューターで作業できるエージェントはありません。",
+            "noneInstalledOnline": "オンラインですが、このコンピューターにはエージェント CLI がインストールされていません。",
+            "noneInstalled": "このコンピューターにはエージェント CLI がインストールされていません。",
+            "unknown": "エージェントのステータスは不明です。表示するには、このコンピューターのノードを更新してください。",
+            "status": {
+                "ready": "準備完了",
+                "not_signed_in": "未サインイン",
+                "access_denied": "アクセス拒否",
+                "limit_reached": "上限に到達",
+                "not_installed": "未インストール",
+                "unsupported": "非対応",
+                "unknown": "不明"
+            },
+            "authMethod": {
+                "subscription": "サブスクリプション",
+                "api_key": "API キー",
+                "access_token": "アクセストークン",
+                "cloud_provider": "クラウドプロバイダー",
+                "none": "未サインイン",
+                "unknown": "サインイン方法は不明"
+            },
+            "resetsIn": {
+                "soon": "まもなくリセット",
+                "minute": "{value} 分後にリセット",
+                "hour": "{value} 時間後にリセット",
+                "day": "{value} 日後にリセット"
+            },
+            "window": {
+                "five_hour": "5 時間の上限",
+                "weekly": "週間の上限",
+                "weekly_opus": "週間の上限（Opus）",
+                "weekly_sonnet": "週間の上限（Sonnet）",
+                "overage": "追加使用量",
+                "primary": "主要な上限",
+                "secondary": "副次的な上限",
+                "usage": "使用量上限"
+            },
+            "usage": "{window}: {percent}% 使用済み",
+            "usageLimited": "{window}: 到達",
+            "lastSuccess": "最後に成功した実行: {when}",
+            "lastSuccessNever": "成功した実行の記録はまだありません",
+            "ago": {
+                "second": "{value} 秒前",
+                "minute": "{value} 分前",
+                "hour": "{value} 時間前",
+                "day": "{value} 日前"
+            },
+            "runs": {
+                "last24h": "実行、過去 24 時間",
+                "last7d": "実行、過去 7 日間",
+                "counts": "完了 {runs} 件、失敗 {failed} 件",
+                "cost": "コスト {amount}",
+                "countsFloor": "完了 {runs} 件以上、失敗 {failed} 件以上"
+            },
+            "undetermined": "このコンピューターでエージェントが作業できるかどうかを判定できませんでした。",
+            "reason": {
+                "org_access_disabled": "組織がこの CLI のサブスクリプションアクセスを無効にしています。API キーを使用するか、管理者にアクセスの有効化を依頼してください。",
+                "permission_denied": "API がこのアカウントを拒否しました（403）。この CLI またはモデルを使用できない可能性があります。",
+                "not_logged_in": "CLI がサインインしていません。このコンピューターでサインインしてください。",
+                "session_expired": "サインインセッションの有効期限が切れたか、取り消されました。このコンピューターでもう一度サインインしてください。",
+                "invalid_api_key": "API キーが拒否されました。このコンピューターでキーを置き換えてください。",
+                "unauthorized": "API が認証情報を拒否しました（401）。このコンピューターでもう一度サインインしてください。",
+                "usage_limit": "{window}に達しました。",
+                "out_of_credit": "クレジット残高または割り当て量を使い切りました。クレジットを追加するか、別のシートを使用してください。",
+                "status_signed_out": "このコンピューターで CLI がサインインしていません。",
+                "status_unconfirmed": "CLI はサインインなしと報告していますが、実行にどの認証情報が渡されるかをノードはまだ把握していません。",
+                "status_unanswered": "CLI がステータスコマンドに応答しませんでした。",
+                "status_unavailable": "このバージョンの CLI はサインイン状態を報告できません。CLI を更新してください。",
+                "probe_timed_out": "この CLI の起動時の検索がタイムアウトしました。コンピューターの負荷が下がってからノードを再起動してください。",
+                "cli_too_old": "この CLI のバージョンは、このノードには古すぎます。CLI を更新してください。",
+                "no_executor": "このバージョンのノードでは、この CLI でエージェントの作業を実行できません。",
+                "verdict_stale": "最後の実行は拒否され、その後の実行がないため、現在の状態は不明です。"
+            },
+            "limitWindow": {
+                "weekly": "週間の上限",
+                "session": "5 時間の上限",
+                "daily": "1 日の上限",
+                "rate": "レート制限",
+                "usage": "使用量上限"
+            },
+            "lastSeen": "実行での最終確認: {when}",
+            "lastSeenBeforeCheck": "実行での最終確認: {when}（最新のサインイン確認より前）",
+            "lastFailure": "最後に拒否された実行（{when}）: {what}",
+            "usageAsOf": "{when}時点の使用量"
         }
     },
     "everConnect": {

@@ -12552,6 +12552,109 @@
         }
     },
     "fleet": {
+        "githubTrigger": {
+            "preset": {
+                "button": "GitHub：与我相关",
+                "created": "触发器已创建：审查请求、分配给您的事项以及您的拉取请求现在会成为待办中的任务。",
+                "failed": "无法创建 GitHub 触发器。"
+            },
+            "aboutMe": {
+                "title": "与我相关",
+                "reviewRequested": "请求我审查",
+                "assigned": "分配给我",
+                "authored": "我的拉取请求",
+                "hint": "与您关联的 GitHub 账户进行匹配。全部不勾选则匹配所有事件。"
+            },
+            "badge": "与我相关"
+        },
+        "tools": {
+            "palette": {
+                "forThisAgent": "此代理的 Fleet 工具"
+            },
+            "capabilities": {
+                "title": "Fleet 工具",
+                "description": "{agent} 可以通过工具访问您的计算机。{agent} 可以做什么取决于三点：授予它的工具、它的信任等级，以及每台计算机的所有者所允许的操作。",
+                "noCredential": "工具从不携带凭据。{agent} 通过平台执行操作，由平台向计算机发出请求。",
+                "error": "无法读取 {agent} 的 Fleet 权限。",
+                "retry": "重试",
+                "empty": "您还没有计算机。",
+                "addComputer": "添加计算机",
+                "stopped": "所有计算机均已停止：在 设置 → Fleet 中解除停止之前，所有操作都会被拒绝。读取仍可正常使用。",
+                "comingSoon": "即将推出",
+                "change": "更改",
+                "computerRefuses": "此计算机拒绝",
+                "yes": "是",
+                "no": "否",
+                "columns": {
+                    "family": "类别",
+                    "read": "读取",
+                    "act": "操作",
+                    "whyNot": "不可用原因"
+                },
+                "rungs": {
+                    "auto": "自动",
+                    "ask": "询问",
+                    "draft": "草稿"
+                },
+                "gates": {
+                    "killSwitch": "已停止",
+                    "workspacePause": "工作区已暂停",
+                    "agentPause": "代理已暂停",
+                    "grants": "已拒绝",
+                    "ladder": "已关闭",
+                    "caps": "已达限额",
+                    "audience": "所有者",
+                    "consent": "同意"
+                },
+                "families": {
+                    "status": "状态",
+                    "nodes": "计算机",
+                    "sessions": "会话",
+                    "desktop": "桌面",
+                    "logs": "日志",
+                    "services": "服务",
+                    "processes": "进程",
+                    "docker": "Docker",
+                    "ports": "端口",
+                    "files": "文件",
+                    "commands": "命令",
+                    "schedules": "计划",
+                    "checkouts": "工作副本",
+                    "tasks": "任务",
+                    "virtual": "虚拟计算机",
+                    "cloud": "云计算机",
+                    "runners": "Actions 运行器",
+                    "usage": "用量",
+                    "operations": "操作"
+                }
+            },
+            "decision": {
+                "expiresIn": "{hours} 小时 {minutes} 分钟后过期",
+                "expired": "已超过 24 小时：批准后不会运行任何内容，代理必须重新请求。",
+                "details": "将要调用的内容（{tool}）",
+                "rungs": {
+                    "ask": "询问",
+                    "draft": "草稿"
+                },
+                "categories": {
+                    "machineAdmin": "更改计算机",
+                    "machineRun": "在计算机上运行命令",
+                    "writeDestructive": "删除内容",
+                    "writeInternal": "更改工作区内的内容",
+                    "agentFanout": "雇用代理并设置计划",
+                    "publishExternal": "发布到工作区之外",
+                    "spendMetered": "消耗积分",
+                    "other": "在计算机上执行操作"
+                },
+                "reasons": {
+                    "blastRadius": "计算机警告：此操作可能会切断它与 Ever Works 的连接。",
+                    "kill": "强制停止进程须由人来决定。",
+                    "destructive": "此操作会移除某些内容，且无法撤销。",
+                    "run": "启动容器须由人来决定。",
+                    "other": "此操作正在等待人来决定。"
+                }
+            }
+        },
         "gitIdentity": {
             "card": {
                 "title": "{node} 上的 Git",
@@ -13743,6 +13846,193 @@
                 "unreachable": "无法连接到该计算机",
                 "started": "正在将 {count, plural, other {# 个项目}}复制到 {node}…"
             }
+        },
+        "usage": {
+            "payerNote": "标价：使用按量付费密钥时的费用。实际由机器自身的登录账户支付，Ever Works 未收取任何费用。",
+            "chip": {
+                "cost": "{cost} · 标价",
+                "tokensOnly": "仅 token · {tokens}",
+                "tokensOnlyModel": "仅 token · {model} · {tokens}"
+            },
+            "receipt": {
+                "line": "{computer} 上的模型工作 · 按标价 {cost}（v{version}）· 输入 {in} · 输出 {out} · 缓存 {cache}",
+                "lineTokensOnly": "{computer} 上的模型工作 · 仅 token · 输入 {in} · 输出 {out} · 缓存 {cache}",
+                "unknownModels": "不在价目表中（仅 token，无金额）：{models}"
+            },
+            "overview": {
+                "title": "用量",
+                "loading": "正在加载用量…",
+                "line": "7 天用量 · {cost} · 扫描已开启 · 上次扫描 {age} 前",
+                "lineNoScan": "7 天用量 · {cost} · 扫描已开启 · 尚未扫描",
+                "tokensOnly": "仅 token",
+                "offline": "离线",
+                "catchingUp": "正在补扫 · 已扫描 {pct}%",
+                "open": "打开用量",
+                "off": "用量扫描已关闭，请在 {computer} 上运行 `ever-works-node start --usage-scan`",
+                "unsupported": "请更新 {computer} 上的节点以报告用量",
+                "error": "无法加载用量：{hint}"
+            },
+            "tab": {
+                "periodLabel": "时间段",
+                "periods": {
+                    "today": "今天",
+                    "d7": "7 天",
+                    "d30": "30 天",
+                    "d90": "90 天"
+                },
+                "totals": "按标价 {cost} · {tokens} 个 token · {requests} 次请求",
+                "topModel": "使用最多的模型 {model}",
+                "tokensOnly": "仅 token",
+                "unknownModels": "不含未知模型（{models}）的 {count} 次请求：仅 token",
+                "excludedNodes": "未显示：您无权查看的 {count} 台计算机",
+                "otherHidden": "未显示：在不属于您的计算机上、并非从 Ever Works 启动的会话",
+                "priceList": "按模型标价 v{version} 计价。",
+                "priceListMixed": "按模型标价 {versions} 计价；v{version} 自 {since} 起生效。",
+                "catchingUp": "正在补扫 · {computer} 上已扫描 {pct}%",
+                "byModel": "按模型",
+                "nothingYet": "此时间段内还没有统计数据。",
+                "unknownModel": "（未知）{model}",
+                "requests": "{count} 次请求",
+                "byComputer": "按计算机",
+                "offline": "离线",
+                "scannedAgo": "{age} 前扫描",
+                "noScanYet": "尚未扫描",
+                "scanOff": "用量扫描已关闭",
+                "rescan": "立即扫描",
+                "rescanQueued": "已请求扫描",
+                "busiestCheckouts": "用量最高的工作副本",
+                "otherFolders": "其他文件夹",
+                "onComputer": "在 {computer} 上",
+                "sessions": "会话",
+                "agentSessions": "{name} {count}",
+                "unknownAgent": "代理",
+                "ownerSessions": "所有者会话 {count}",
+                "otherSessions": "其他（并非从 Ever Works 启动）{count}",
+                "otherNotShown": "其他：未显示",
+                "filterComputer": "计算机：{computer}",
+                "filterModel": "模型：{model}",
+                "clearFilter": "清除筛选",
+                "failed": "无法加载用量",
+                "empty": {
+                    "title": "还没有计算机报告用量",
+                    "command": "在计算机上开启：",
+                    "promise": "扫描读取的内容：{sentence}。"
+                },
+                "exportCsv": "导出 CSV"
+            },
+            "agent": {
+                "title": "按计算机统计的 Fleet 工作：过去 30 天，按标价",
+                "row": "{cost} · {requests} 次请求",
+                "tokensOnly": "仅 token",
+                "none": "过去 30 天内没有统计到此代理的 Fleet 工作。",
+                "error": "无法加载 Fleet 用量：{hint}"
+            },
+            "schedule": {
+                "cost": "上次运行 {last} · 30 天 {month} · 标价",
+                "none": "—"
+            },
+            "palette": {
+                "usage": "Fleet 用量",
+                "usageOn": "{name} 上的用量"
+            },
+            "prices": {
+                "title": "价目表 v{version}：自 {since} 起生效",
+                "loading": "正在加载价目表…",
+                "history": "版本：{versions}。各项金额保留计价时所用的版本。",
+                "model": "模型",
+                "in": "输入",
+                "out": "输出",
+                "cacheRead": "缓存读取",
+                "cacheWrite": "缓存写入",
+                "perMillion": "每百万 token 的美元价格，按各提供商公布的按量付费费率计算。"
+            }
+        },
+        "agents": {
+            "title": "代理",
+            "noneReady": "在线，但目前没有代理可以在此计算机上工作。",
+            "noneInstalledOnline": "在线，但此计算机上未安装代理 CLI。",
+            "noneInstalled": "此计算机上未安装代理 CLI。",
+            "unknown": "代理状态未知。请更新此计算机上的节点以查看状态。",
+            "status": {
+                "ready": "就绪",
+                "not_signed_in": "未登录",
+                "access_denied": "访问被拒绝",
+                "limit_reached": "已达限额",
+                "not_installed": "未安装",
+                "unsupported": "不支持",
+                "unknown": "未知"
+            },
+            "authMethod": {
+                "subscription": "订阅",
+                "api_key": "API 密钥",
+                "access_token": "访问令牌",
+                "cloud_provider": "云提供商",
+                "none": "未登录",
+                "unknown": "登录方式未知"
+            },
+            "resetsIn": {
+                "soon": "即将重置",
+                "minute": "{value} 分钟后重置",
+                "hour": "{value} 小时后重置",
+                "day": "{value} 天后重置"
+            },
+            "window": {
+                "five_hour": "五小时限额",
+                "weekly": "每周限额",
+                "weekly_opus": "每周限额（Opus）",
+                "weekly_sonnet": "每周限额（Sonnet）",
+                "overage": "额外用量",
+                "primary": "主要限额",
+                "secondary": "次要限额",
+                "usage": "使用限额"
+            },
+            "usage": "{window}：已使用 {percent}%",
+            "usageLimited": "{window}：已达到",
+            "lastSuccess": "上次成功运行：{when}",
+            "lastSuccessNever": "还没有成功运行的记录",
+            "ago": {
+                "second": "{value} 秒前",
+                "minute": "{value} 分钟前",
+                "hour": "{value} 小时前",
+                "day": "{value} 天前"
+            },
+            "runs": {
+                "last24h": "运行，过去 24 小时",
+                "last7d": "运行，过去 7 天",
+                "counts": "完成 {runs} 次，失败 {failed} 次",
+                "cost": "花费 {amount}",
+                "countsFloor": "完成至少 {runs} 次，失败至少 {failed} 次"
+            },
+            "undetermined": "无法确定代理能否在此计算机上工作。",
+            "reason": {
+                "org_access_disabled": "该组织已禁用此 CLI 的订阅访问。请使用 API 密钥，或请管理员启用访问。",
+                "permission_denied": "API 拒绝了此账户（403）。它可能无权使用此 CLI 或模型。",
+                "not_logged_in": "CLI 未登录。请在此计算机上登录。",
+                "session_expired": "登录会话已过期或被撤销。请在此计算机上重新登录。",
+                "invalid_api_key": "API 密钥被拒绝。请在此计算机上更换密钥。",
+                "unauthorized": "API 拒绝了凭据（401）。请在此计算机上重新登录。",
+                "usage_limit": "已达到{window}。",
+                "out_of_credit": "积分余额或配额已用尽。请添加积分，或使用其他席位。",
+                "status_signed_out": "CLI 在此计算机上未登录。",
+                "status_unconfirmed": "CLI 报告未登录，但节点尚不清楚运行时会获得哪些凭据。",
+                "status_unanswered": "CLI 没有响应其状态命令。",
+                "status_unavailable": "此版本的 CLI 无法报告登录状态。请更新 CLI。",
+                "probe_timed_out": "启动时查找此 CLI 超时。请在计算机不太繁忙时重新启动节点。",
+                "cli_too_old": "此 CLI 版本对该节点来说过旧。请更新 CLI。",
+                "no_executor": "此节点版本无法使用此 CLI 运行代理工作。",
+                "verdict_stale": "上次运行被拒绝，此后没有再运行，因此当前状态未知。"
+            },
+            "limitWindow": {
+                "weekly": "每周限额",
+                "session": "五小时限额",
+                "daily": "每日限额",
+                "rate": "速率限制",
+                "usage": "使用限额"
+            },
+            "lastSeen": "上次在运行中出现：{when}",
+            "lastSeenBeforeCheck": "上次在运行中出现：{when}，早于最近一次登录检查",
+            "lastFailure": "上次被拒绝的运行（{when}）：{what}",
+            "usageAsOf": "截至 {when} 的用量"
         }
     },
     "everConnect": {

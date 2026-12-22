@@ -12608,6 +12608,109 @@
         }
     },
     "fleet": {
+        "githubTrigger": {
+            "preset": {
+                "button": "GitHub: מה שנוגע אליי",
+                "created": "הטריגר נוצר: בקשות סקירה, שיוכים ובקשות המשיכה שלכם הופכים מעכשיו למשימות ב\"תור המתנה\".",
+                "failed": "לא ניתן היה ליצור את הטריגר של GitHub."
+            },
+            "aboutMe": {
+                "title": "נוגע אליי",
+                "reviewRequested": "ביקשו ממני סקירה",
+                "assigned": "משויך אליי",
+                "authored": "בקשות המשיכה שלי",
+                "hint": "ההתאמה היא מול חשבון GitHub שמקושר אליכם. השאירו הכול לא מסומן כדי להתאים לכל אירוע."
+            },
+            "badge": "בשבילי"
+        },
+        "tools": {
+            "palette": {
+                "forThisAgent": "כלי Fleet של הסוכן הזה"
+            },
+            "capabilities": {
+                "title": "כלי Fleet",
+                "description": "{agent} יכול להגיע למחשבים שלכם באמצעות כלים. מה ש-{agent} רשאי לעשות תלוי בשלושה דברים: הכלים שניתנו לו, רמת האמון שלו ומה שהבעלים של כל מחשב מרשים.",
+                "noCredential": "כלים אף פעם לא נושאים פרטי גישה. {agent} פועל דרך הפלטפורמה, והפלטפורמה פונה למחשב.",
+                "error": "לא ניתן היה לקרוא את הרשאות ה-Fleet של {agent}.",
+                "retry": "נסה שוב",
+                "empty": "אין לכם עדיין מחשבים.",
+                "addComputer": "הוספת מחשב",
+                "stopped": "כל המחשבים נעצרו: כל פעולה נדחית עד לביטול העצירה תחת הגדרות → Fleet. הקריאה ממשיכה לעבוד.",
+                "comingSoon": "בקרוב",
+                "change": "שינוי",
+                "computerRefuses": "המחשב הזה מסרב",
+                "yes": "כן",
+                "no": "לא",
+                "columns": {
+                    "family": "קבוצה",
+                    "read": "קריאה",
+                    "act": "ביצוע",
+                    "whyNot": "למה לא"
+                },
+                "rungs": {
+                    "auto": "אוטומטי",
+                    "ask": "שואל קודם",
+                    "draft": "טיוטה"
+                },
+                "gates": {
+                    "killSwitch": "נעצר",
+                    "workspacePause": "סביבת העבודה מושהית",
+                    "agentPause": "הסוכן מושהה",
+                    "grants": "נדחה",
+                    "ladder": "כבוי",
+                    "caps": "המגבלה נוצלה",
+                    "audience": "בעלים",
+                    "consent": "הסכמה"
+                },
+                "families": {
+                    "status": "סטטוס",
+                    "nodes": "מחשבים",
+                    "sessions": "הפעלות",
+                    "desktop": "שולחן העבודה",
+                    "logs": "יומנים",
+                    "services": "שירותים",
+                    "processes": "תהליכים",
+                    "docker": "Docker",
+                    "ports": "פורטים",
+                    "files": "קבצים",
+                    "commands": "פקודות",
+                    "schedules": "תזמונים",
+                    "checkouts": "עותקי עבודה",
+                    "tasks": "משימות",
+                    "virtual": "מחשבים וירטואליים",
+                    "cloud": "מחשבי ענן",
+                    "runners": "runners של Actions",
+                    "usage": "שימוש",
+                    "operations": "פעולות"
+                }
+            },
+            "decision": {
+                "expiresIn": "התוקף יפוג בעוד {hours} שע׳ {minutes} דק׳",
+                "expired": "עברו יותר מ-24 שעות: אישור לא יריץ דבר, והסוכן צריך לבקש שוב.",
+                "details": "מה ייקרא ({tool})",
+                "rungs": {
+                    "ask": "שואל קודם",
+                    "draft": "טיוטה"
+                },
+                "categories": {
+                    "machineAdmin": "שינוי במחשב",
+                    "machineRun": "הרצת פקודות במחשב",
+                    "writeDestructive": "מחיקת דברים",
+                    "writeInternal": "שינוי דברים בתוך סביבת העבודה",
+                    "agentFanout": "גיוס סוכנים והגדרת תזמונים",
+                    "publishExternal": "פרסום מחוץ לסביבת העבודה",
+                    "spendMetered": "הוצאת קרדיטים",
+                    "other": "ביצוע פעולה במחשב"
+                },
+                "reasons": {
+                    "blastRadius": "המחשב הזהיר שהפעולה עלולה לנתק אותו מ-Ever Works.",
+                    "kill": "על סגירה בכוח של תהליך מחליט אדם.",
+                    "destructive": "הפעולה מסירה משהו ולא ניתן לבטל אותה.",
+                    "run": "על הפעלת קונטיינר מחליט אדם.",
+                    "other": "ממתין להחלטה של אדם."
+                }
+            }
+        },
         "gitIdentity": {
             "card": {
                 "title": "Git ב-{node}",
@@ -13799,6 +13902,193 @@
                 "unreachable": "לא ניתן היה להגיע אל המחשב הזה",
                 "started": "מעתיק {count, plural, one {פריט אחד} two {שני פריטים} other {# פריטים}} אל {node}…"
             }
+        },
+        "usage": {
+            "payerNote": "מחיר מחירון: כמה זה היה עולה עם מפתח בתשלום לפי שימוש. התשלום היה דרך ההתחברות של המכונה עצמה, ו-Ever Works לא חייבה על כך דבר.",
+            "chip": {
+                "cost": "{cost} · מחירון",
+                "tokensOnly": "אסימונים בלבד · {tokens}",
+                "tokensOnlyModel": "אסימונים בלבד · {model} · {tokens}"
+            },
+            "receipt": {
+                "line": "עבודת מודל ב-{computer} · {cost} לפי מחירון (v{version}) · {in} קלט · {out} פלט · {cache} מטמון",
+                "lineTokensOnly": "עבודת מודל ב-{computer} · אסימונים בלבד · {in} קלט · {out} פלט · {cache} מטמון",
+                "unknownModels": "לא במחירון (אסימונים בלבד, ללא סכום בדולרים): {models}"
+            },
+            "overview": {
+                "title": "שימוש",
+                "loading": "טוען נתוני שימוש…",
+                "line": "שימוש ב-7 ימים · {cost} · הסריקה פועלת · סריקה אחרונה לפני {age}",
+                "lineNoScan": "שימוש ב-7 ימים · {cost} · הסריקה פועלת · עוד לא בוצעה סריקה",
+                "tokensOnly": "אסימונים בלבד",
+                "offline": "מנותק",
+                "catchingUp": "משלים פערים · נסרקו {pct}%",
+                "open": "פתיחת השימוש",
+                "off": "סריקת השימוש כבויה: הריצו `ever-works-node start --usage-scan` ב-{computer}",
+                "unsupported": "עדכנו את הצומת ב-{computer} כדי לקבל נתוני שימוש",
+                "error": "לא ניתן היה לטעון את השימוש: {hint}"
+            },
+            "tab": {
+                "periodLabel": "תקופה",
+                "periods": {
+                    "today": "היום",
+                    "d7": "7 ימים",
+                    "d30": "30 ימים",
+                    "d90": "90 ימים"
+                },
+                "totals": "{cost} לפי מחירון · {tokens} אסימונים · {requests} בקשות",
+                "topModel": "המודל המוביל: {model}",
+                "tokensOnly": "אסימונים בלבד",
+                "unknownModels": "לא כולל {count} בקשות למודלים לא מוכרים ({models}): אסימונים בלבד",
+                "excludedNodes": "לא מוצגים: מחשבים שאין לכם הרשאה לראות ({count})",
+                "otherHidden": "לא מוצגות: הפעלות שלא התחילו מ-Ever Works, במחשבים שאינם שלכם",
+                "priceList": "מתומחר לפי מחירון המודלים v{version}.",
+                "priceListMixed": "מתומחר לפי מחירון המודלים {versions}. גרסה v{version} בתוקף מאז {since}.",
+                "catchingUp": "משלים פערים · נסרקו {pct}% ב-{computer}",
+                "byModel": "לפי מודל",
+                "nothingYet": "עוד לא נספר דבר בתקופה הזו.",
+                "unknownModel": "(לא ידוע) {model}",
+                "requests": "{count} בקשות",
+                "byComputer": "לפי מחשב",
+                "offline": "מנותק",
+                "scannedAgo": "נסרק לפני {age}",
+                "noScanYet": "עוד לא נסרק",
+                "scanOff": "סריקת השימוש כבויה",
+                "rescan": "סריקה עכשיו",
+                "rescanQueued": "הסריקה התבקשה",
+                "busiestCheckouts": "עותקי העבודה הפעילים ביותר",
+                "otherFolders": "תיקיות אחרות",
+                "onComputer": "ב-{computer}",
+                "sessions": "הפעלות",
+                "agentSessions": "{name} {count}",
+                "unknownAgent": "סוכן",
+                "ownerSessions": "הפעלות של הבעלים: {count}",
+                "otherSessions": "אחרות (לא התחילו מ-Ever Works): {count}",
+                "otherNotShown": "אחרות: לא מוצגות",
+                "filterComputer": "מחשב: {computer}",
+                "filterModel": "מודל: {model}",
+                "clearFilter": "ניקוי הסינון",
+                "failed": "לא ניתן היה לטעון את השימוש",
+                "empty": {
+                    "title": "עוד אין מחשב שמדווח על שימוש",
+                    "command": "הפעילו את הסריקה במחשב:",
+                    "promise": "מה הסריקה קוראת: {sentence}."
+                },
+                "exportCsv": "ייצוא CSV"
+            },
+            "agent": {
+                "title": "עבודה ב-Fleet לפי מחשב: 30 הימים האחרונים, לפי מחירון",
+                "row": "{cost} · {requests} בקשות",
+                "tokensOnly": "אסימונים בלבד",
+                "none": "לא נספרה עבודה ב-Fleet עבור הסוכן הזה ב-30 הימים האחרונים.",
+                "error": "לא ניתן היה לטעון את השימוש ב-Fleet: {hint}"
+            },
+            "schedule": {
+                "cost": "הרצה אחרונה {last} · 30 ימים {month} · מחירון",
+                "none": "—"
+            },
+            "palette": {
+                "usage": "שימוש ב-Fleet",
+                "usageOn": "שימוש ב-{name}"
+            },
+            "prices": {
+                "title": "מחירון v{version}: בתוקף מאז {since}",
+                "loading": "טוען את המחירון…",
+                "history": "גרסאות: {versions}. הסכומים נשארים לפי הגרסה שבה תומחרו.",
+                "model": "מודל",
+                "in": "קלט",
+                "out": "פלט",
+                "cacheRead": "קריאה מהמטמון",
+                "cacheWrite": "כתיבה למטמון",
+                "perMillion": "בדולרים אמריקאיים למיליון אסימונים, לפי התעריפים שהספקים מפרסמים לתשלום לפי שימוש."
+            }
+        },
+        "agents": {
+            "title": "סוכנים",
+            "noneReady": "מחובר, אבל אף סוכן לא יכול לעבוד במחשב הזה כרגע.",
+            "noneInstalledOnline": "מחובר, אבל לא מותקן במחשב הזה CLI של סוכן.",
+            "noneInstalled": "לא מותקן במחשב הזה CLI של סוכן.",
+            "unknown": "מצב הסוכנים לא ידוע. עדכנו את הצומת במחשב הזה כדי לראות אותו.",
+            "status": {
+                "ready": "מוכן",
+                "not_signed_in": "לא בוצעה התחברות",
+                "access_denied": "הגישה נדחתה",
+                "limit_reached": "המגבלה נוצלה",
+                "not_installed": "לא מותקן",
+                "unsupported": "לא נתמך",
+                "unknown": "לא ידוע"
+            },
+            "authMethod": {
+                "subscription": "מנוי",
+                "api_key": "מפתח API",
+                "access_token": "אסימון גישה",
+                "cloud_provider": "ספק ענן",
+                "none": "לא בוצעה התחברות",
+                "unknown": "שיטת ההתחברות לא ידועה"
+            },
+            "resetsIn": {
+                "soon": "מתאפס בקרוב",
+                "minute": "מתאפס בעוד {value} דק׳",
+                "hour": "מתאפס בעוד {value} שע׳",
+                "day": "מתאפס בעוד {value} ימים"
+            },
+            "window": {
+                "five_hour": "מגבלת 5 שעות",
+                "weekly": "מגבלה שבועית",
+                "weekly_opus": "מגבלה שבועית (Opus)",
+                "weekly_sonnet": "מגבלה שבועית (Sonnet)",
+                "overage": "שימוש נוסף",
+                "primary": "מגבלה ראשית",
+                "secondary": "מגבלה משנית",
+                "usage": "מגבלת שימוש"
+            },
+            "usage": "{window}: נוצלו {percent}%",
+            "usageLimited": "{window}: ניצול מלא",
+            "lastSuccess": "הרצה מוצלחת אחרונה {when}",
+            "lastSuccessNever": "עוד לא נרשמה הרצה מוצלחת",
+            "ago": {
+                "second": "לפני {value} שנ׳",
+                "minute": "לפני {value} דק׳",
+                "hour": "לפני {value} שע׳",
+                "day": "לפני {value} ימים"
+            },
+            "runs": {
+                "last24h": "הרצות, 24 השעות האחרונות",
+                "last7d": "הרצות, 7 הימים האחרונים",
+                "counts": "{runs} הסתיימו, {failed} נכשלו",
+                "cost": "הוצאו {amount}",
+                "countsFloor": "{runs}+ הסתיימו, {failed}+ נכשלו"
+            },
+            "undetermined": "לא ניתן היה לקבוע אם סוכן יכול לעבוד במחשב הזה.",
+            "reason": {
+                "org_access_disabled": "הארגון השבית את הגישה דרך מנוי ל-CLI הזה. השתמשו במפתח API, או בקשו ממנהל מערכת לאפשר את הגישה.",
+                "permission_denied": "ה-API דחה את החשבון הזה (403). אין לו הרשאה להשתמש ב-CLI או במודל הזה.",
+                "not_logged_in": "לא בוצעה התחברות ב-CLI. התחברו במחשב הזה.",
+                "session_expired": "ההתחברות פגה או בוטלה. התחברו מחדש במחשב הזה.",
+                "invalid_api_key": "מפתח ה-API נדחה. החליפו אותו במחשב הזה.",
+                "unauthorized": "ה-API דחה את פרטי הגישה (401). התחברו מחדש במחשב הזה.",
+                "usage_limit": "{window} נוצלה במלואה.",
+                "out_of_credit": "היתרה או המכסה נגמרה. הוסיפו יתרה, או השתמשו במושב אחר.",
+                "status_signed_out": "לא בוצעה התחברות ב-CLI במחשב הזה.",
+                "status_unconfirmed": "ה-CLI מדווח שלא בוצעה התחברות, אבל הצומת עוד לא יודע אילו פרטי גישה מקבלת הרצה.",
+                "status_unanswered": "ה-CLI לא ענה לפקודת הסטטוס שלו.",
+                "status_unavailable": "הגרסה הזו של ה-CLI לא יכולה לדווח על מצב ההתחברות. עדכנו את ה-CLI.",
+                "probe_timed_out": "חיפוש ה-CLI הזה בעת ההפעלה חרג ממגבלת הזמן. הפעילו מחדש את הצומת כשהמחשב פחות עסוק.",
+                "cli_too_old": "הגרסה הזו של ה-CLI ישנה מדי לצומת הזה. עדכנו את ה-CLI.",
+                "no_executor": "הגרסה הזו של הצומת לא יכולה להריץ עבודת סוכנים עם ה-CLI הזה.",
+                "verdict_stale": "ההרצה האחרונה נדחתה ומאז לא הייתה הרצה נוספת, ולכן המצב הנוכחי לא ידוע."
+            },
+            "limitWindow": {
+                "weekly": "המגבלה השבועית",
+                "session": "מגבלת 5 השעות",
+                "daily": "המגבלה היומית",
+                "rate": "מגבלת הקצב",
+                "usage": "מגבלת השימוש"
+            },
+            "lastSeen": "נראה לאחרונה בהרצה {when}",
+            "lastSeenBeforeCheck": "נראה לאחרונה בהרצה {when}, לפני בדיקת ההתחברות האחרונה",
+            "lastFailure": "הרצה אחרונה שנדחתה {when}: {what}",
+            "usageAsOf": "נתוני השימוש עודכנו {when}"
         }
     },
     "everConnect": {

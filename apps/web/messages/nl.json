@@ -12552,6 +12552,109 @@
         }
     },
     "fleet": {
+        "githubTrigger": {
+            "preset": {
+                "button": "GitHub: wat mij aangaat",
+                "created": "Trigger aangemaakt: reviewverzoeken, toewijzingen en je pull requests worden nu taken in de Backlog.",
+                "failed": "De GitHub-trigger kon niet worden aangemaakt."
+            },
+            "aboutMe": {
+                "title": "Gaat over mij",
+                "reviewRequested": "Review van mij gevraagd",
+                "assigned": "Aan mij toegewezen",
+                "authored": "Mijn pull requests",
+                "hint": "Wordt vergeleken met het GitHub-account dat aan jou is gekoppeld. Vink niets aan om elke gebeurtenis mee te nemen."
+            },
+            "badge": "voor mij"
+        },
+        "tools": {
+            "palette": {
+                "forThisAgent": "Fleet-tools voor deze agent"
+            },
+            "capabilities": {
+                "title": "Fleet-tools",
+                "description": "{agent} kan je computers bereiken via tools. Wat {agent} mag doen, hangt af van drie dingen: de toegekende tools, het vertrouwensniveau en wat de eigenaar van elke computer toestaat.",
+                "noCredential": "Tools bevatten nooit een referentie. {agent} handelt via het platform; het platform vraagt het aan de computer.",
+                "error": "De Fleet-machtigingen van {agent} konden niet worden gelezen.",
+                "retry": "Opnieuw",
+                "empty": "Je hebt nog geen computers.",
+                "addComputer": "Computer toevoegen",
+                "stopped": "Alle computers zijn gestopt: elke actie wordt geweigerd tot de stop is opgeheven onder Instellingen → Fleet. Lezen blijft werken.",
+                "comingSoon": "Binnenkort beschikbaar",
+                "change": "Wijzigen",
+                "computerRefuses": "deze computer weigert",
+                "yes": "Ja",
+                "no": "Nee",
+                "columns": {
+                    "family": "Groep",
+                    "read": "Lezen",
+                    "act": "Handelen",
+                    "whyNot": "Waarom niet"
+                },
+                "rungs": {
+                    "auto": "Automatisch",
+                    "ask": "Vragen",
+                    "draft": "Concept"
+                },
+                "gates": {
+                    "killSwitch": "Gestopt",
+                    "workspacePause": "Werkruimte gepauzeerd",
+                    "agentPause": "Agent gepauzeerd",
+                    "grants": "Geweigerd",
+                    "ladder": "Uit",
+                    "caps": "Limiet bereikt",
+                    "audience": "Eigenaar",
+                    "consent": "Toestemming"
+                },
+                "families": {
+                    "status": "Status",
+                    "nodes": "Computers",
+                    "sessions": "Sessies",
+                    "desktop": "Bureaublad",
+                    "logs": "Logs",
+                    "services": "Services",
+                    "processes": "Processen",
+                    "docker": "Docker",
+                    "ports": "Poorten",
+                    "files": "Bestanden",
+                    "commands": "Opdrachten",
+                    "schedules": "Schema’s",
+                    "checkouts": "Checkouts",
+                    "tasks": "Taken",
+                    "virtual": "Virtuele computers",
+                    "cloud": "Cloudcomputers",
+                    "runners": "Actions-runners",
+                    "usage": "Gebruik",
+                    "operations": "Bewerkingen"
+                }
+            },
+            "decision": {
+                "expiresIn": "Verloopt over {hours} u {minutes} min",
+                "expired": "Ouder dan 24 uur: goedkeuren voert niets meer uit. De agent moet het opnieuw vragen.",
+                "details": "Wat er zou worden aangeroepen ({tool})",
+                "rungs": {
+                    "ask": "Vragen",
+                    "draft": "Concept"
+                },
+                "categories": {
+                    "machineAdmin": "Een computer wijzigen",
+                    "machineRun": "Opdrachten uitvoeren op een computer",
+                    "writeDestructive": "Dingen verwijderen",
+                    "writeInternal": "Dingen in de werkruimte wijzigen",
+                    "agentFanout": "Agents inhuren en schema’s instellen",
+                    "publishExternal": "Publiceren buiten de werkruimte",
+                    "spendMetered": "Credits uitgeven",
+                    "other": "Handelen op een computer"
+                },
+                "reasons": {
+                    "blastRadius": "De computer waarschuwde dat dit hem van Ever Works kan afsnijden.",
+                    "kill": "Over het geforceerd stoppen van een proces beslist een persoon.",
+                    "destructive": "Dit verwijdert iets en kan niet ongedaan worden gemaakt.",
+                    "run": "Over het starten van een container beslist een persoon.",
+                    "other": "Dit wacht op een persoon."
+                }
+            }
+        },
         "gitIdentity": {
             "card": {
                 "title": "Git op {node}",
@@ -13743,6 +13846,193 @@
                 "unreachable": "Die computer kon niet worden bereikt",
                 "started": "{count, plural, one {# item} other {# items}} kopiëren naar {node}…"
             }
+        },
+        "usage": {
+            "payerNote": "Lijstprijs: wat dit zou kosten met een sleutel waarvoor je naar gebruik betaalt. Het is betaald via de eigen aanmelding van de machine; Ever Works heeft niets in rekening gebracht.",
+            "chip": {
+                "cost": "{cost} · lijstprijs",
+                "tokensOnly": "alleen tokens · {tokens}",
+                "tokensOnlyModel": "alleen tokens · {model} · {tokens}"
+            },
+            "receipt": {
+                "line": "Modelwerk op {computer} · {cost} tegen lijstprijs (v{version}) · {in} invoer · {out} uitvoer · {cache} cache",
+                "lineTokensOnly": "Modelwerk op {computer} · alleen tokens · {in} invoer · {out} uitvoer · {cache} cache",
+                "unknownModels": "Niet in de prijslijst (alleen tokens, geen dollarbedrag): {models}"
+            },
+            "overview": {
+                "title": "Gebruik",
+                "loading": "Gebruik laden…",
+                "line": "Gebruik 7 d · {cost} · scan aan · laatste scan {age} geleden",
+                "lineNoScan": "Gebruik 7 d · {cost} · scan aan · nog geen scan",
+                "tokensOnly": "alleen tokens",
+                "offline": "offline",
+                "catchingUp": "loopt achterstand in · {pct}% gescand",
+                "open": "Gebruik openen",
+                "off": "De gebruiksscan staat uit: voer `ever-works-node start --usage-scan` uit op {computer}",
+                "unsupported": "Werk de node op {computer} bij om gebruik te melden",
+                "error": "Gebruik kon niet worden geladen: {hint}"
+            },
+            "tab": {
+                "periodLabel": "Periode",
+                "periods": {
+                    "today": "Vandaag",
+                    "d7": "7 dagen",
+                    "d30": "30 dagen",
+                    "d90": "90 dagen"
+                },
+                "totals": "{cost} tegen lijstprijs · {tokens} tokens · {requests} verzoeken",
+                "topModel": "belangrijkste model {model}",
+                "tokensOnly": "alleen tokens",
+                "unknownModels": "zonder {count} verzoeken aan onbekende modellen ({models}): alleen tokens",
+                "excludedNodes": "Niet getoonde computers die je niet mag zien: {count}",
+                "otherHidden": "Niet getoond: sessies die niet vanuit Ever Works zijn gestart, op computers waarvan je geen eigenaar bent",
+                "priceList": "Berekend tegen de lijstprijzen van de modellen, v{version}.",
+                "priceListMixed": "Berekend tegen de lijstprijzen van de modellen, {versions}; v{version} geldt sinds {since}.",
+                "catchingUp": "loopt achterstand in · {pct}% gescand op {computer}",
+                "byModel": "Per model",
+                "nothingYet": "In deze periode is nog niets geteld.",
+                "unknownModel": "(onbekend) {model}",
+                "requests": "{count} verz.",
+                "byComputer": "Per computer",
+                "offline": "offline",
+                "scannedAgo": "{age} geleden gescand",
+                "noScanYet": "nog geen scan",
+                "scanOff": "De gebruiksscan staat uit",
+                "rescan": "Nu scannen",
+                "rescanQueued": "scan aangevraagd",
+                "busiestCheckouts": "Drukste checkouts",
+                "otherFolders": "andere mappen",
+                "onComputer": "op {computer}",
+                "sessions": "Sessies",
+                "agentSessions": "{name} {count}",
+                "unknownAgent": "een agent",
+                "ownerSessions": "sessies van de eigenaar {count}",
+                "otherSessions": "overige (niet vanuit Ever Works gestart) {count}",
+                "otherNotShown": "overige: niet getoond",
+                "filterComputer": "Computer: {computer}",
+                "filterModel": "Model: {model}",
+                "clearFilter": "Filter wissen",
+                "failed": "Gebruik kon niet worden geladen",
+                "empty": {
+                    "title": "Nog geen computer meldt gebruik",
+                    "command": "Zet de scan aan op een computer:",
+                    "promise": "De scan leest het volgende: {sentence}."
+                },
+                "exportCsv": "CSV exporteren"
+            },
+            "agent": {
+                "title": "Fleet-werk per computer: afgelopen 30 dagen, tegen lijstprijs",
+                "row": "{cost} · {requests} verzoeken",
+                "tokensOnly": "alleen tokens",
+                "none": "Voor deze agent is de afgelopen 30 dagen geen Fleet-werk geteld.",
+                "error": "Fleet-gebruik kon niet worden geladen: {hint}"
+            },
+            "schedule": {
+                "cost": "laatste uitvoering {last} · 30 d {month} · lijstprijs",
+                "none": "—"
+            },
+            "palette": {
+                "usage": "Fleet-gebruik",
+                "usageOn": "Gebruik op {name}"
+            },
+            "prices": {
+                "title": "Prijslijst v{version}: geldig sinds {since}",
+                "loading": "Prijslijst laden…",
+                "history": "Versies: {versions}. Bedragen behouden de versie waarmee ze zijn berekend.",
+                "model": "Model",
+                "in": "Invoer",
+                "out": "Uitvoer",
+                "cacheRead": "Cache lezen",
+                "cacheWrite": "Cache schrijven",
+                "perMillion": "Amerikaanse dollars per miljoen tokens, tegen de gepubliceerde tarieven naar gebruik van de aanbieders."
+            }
+        },
+        "agents": {
+            "title": "Agents",
+            "noneReady": "Online, maar er kan nu geen agent op deze computer werken.",
+            "noneInstalledOnline": "Online, maar er is geen agent-CLI geïnstalleerd op deze computer.",
+            "noneInstalled": "Er is geen agent-CLI geïnstalleerd op deze computer.",
+            "unknown": "Agentstatus onbekend. Werk de node op deze computer bij om die te zien.",
+            "status": {
+                "ready": "Klaar",
+                "not_signed_in": "Niet aangemeld",
+                "access_denied": "Toegang geweigerd",
+                "limit_reached": "Limiet bereikt",
+                "not_installed": "Niet geïnstalleerd",
+                "unsupported": "Niet ondersteund",
+                "unknown": "Onbekend"
+            },
+            "authMethod": {
+                "subscription": "Abonnement",
+                "api_key": "API-sleutel",
+                "access_token": "Toegangstoken",
+                "cloud_provider": "Cloudprovider",
+                "none": "Niet aangemeld",
+                "unknown": "Aanmeldmethode onbekend"
+            },
+            "resetsIn": {
+                "soon": "wordt binnenkort gereset",
+                "minute": "reset over {value} min",
+                "hour": "reset over {value} u",
+                "day": "reset over {value} d"
+            },
+            "window": {
+                "five_hour": "Limiet van 5 uur",
+                "weekly": "Weeklimiet",
+                "weekly_opus": "Weeklimiet (Opus)",
+                "weekly_sonnet": "Weeklimiet (Sonnet)",
+                "overage": "Extra gebruik",
+                "primary": "Primaire limiet",
+                "secondary": "Secundaire limiet",
+                "usage": "Gebruikslimiet"
+            },
+            "usage": "{window}: {percent}% gebruikt",
+            "usageLimited": "{window}: bereikt",
+            "lastSuccess": "Laatste geslaagde uitvoering {when}",
+            "lastSuccessNever": "Nog geen geslaagde uitvoering vastgelegd",
+            "ago": {
+                "second": "{value} s geleden",
+                "minute": "{value} min geleden",
+                "hour": "{value} u geleden",
+                "day": "{value} d geleden"
+            },
+            "runs": {
+                "last24h": "Uitvoeringen, afgelopen 24 uur",
+                "last7d": "Uitvoeringen, afgelopen 7 dagen",
+                "counts": "{runs} voltooid, {failed} mislukt",
+                "cost": "{amount} uitgegeven",
+                "countsFloor": "{runs}+ voltooid, {failed}+ mislukt"
+            },
+            "undetermined": "Er kon niet worden bepaald of een agent op deze computer kan werken.",
+            "reason": {
+                "org_access_disabled": "De organisatie heeft toegang via een abonnement uitgeschakeld voor deze CLI. Gebruik een API-sleutel of vraag een beheerder om de toegang in te schakelen.",
+                "permission_denied": "De API heeft dit account geweigerd (403). Het mag deze CLI of dit model niet gebruiken.",
+                "not_logged_in": "De CLI is niet aangemeld. Meld je aan op deze computer.",
+                "session_expired": "De aanmelding is verlopen of ingetrokken. Meld je opnieuw aan op deze computer.",
+                "invalid_api_key": "De API-sleutel is geweigerd. Vervang hem op deze computer.",
+                "unauthorized": "De API heeft de referentie geweigerd (401). Meld je opnieuw aan op deze computer.",
+                "usage_limit": "De {window} is bereikt.",
+                "out_of_credit": "Het tegoed of quotum is op. Voeg tegoed toe of gebruik een andere plaats.",
+                "status_signed_out": "De CLI is niet aangemeld op deze computer.",
+                "status_unconfirmed": "De CLI meldt geen aanmelding, maar de node weet nog niet welke referenties een uitvoering krijgt.",
+                "status_unanswered": "De CLI heeft niet geantwoord op zijn statusopdracht.",
+                "status_unavailable": "Deze CLI-versie kan zijn aanmeldstatus niet melden. Werk de CLI bij.",
+                "probe_timed_out": "De controle van deze CLI bij het opstarten duurde te lang. Herstart de node wanneer de computer minder bezet is.",
+                "cli_too_old": "Deze CLI-versie is te oud voor deze node. Werk de CLI bij.",
+                "no_executor": "Deze nodeversie kan geen agentwerk uitvoeren met deze CLI.",
+                "verdict_stale": "De laatste uitvoering is geweigerd en daarna is er geen meer geweest, dus de huidige status is niet bekend."
+            },
+            "limitWindow": {
+                "weekly": "weeklimiet",
+                "session": "limiet van 5 uur",
+                "daily": "daglimiet",
+                "rate": "snelheidslimiet",
+                "usage": "gebruikslimiet"
+            },
+            "lastSeen": "Laatst gezien bij een uitvoering {when}",
+            "lastSeenBeforeCheck": "Laatst gezien bij een uitvoering {when}, vóór de laatste aanmeldcontrole",
+            "lastFailure": "Laatste geweigerde uitvoering {when}: {what}",
+            "usageAsOf": "Gebruik gemeten {when}"
         }
     },
     "everConnect": {
