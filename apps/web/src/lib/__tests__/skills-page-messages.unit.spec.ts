@@ -26,7 +26,6 @@ describeAreaStrings({
     },
     notRendered: [
         'title',
-        'custom.summary',
         'custom.formTitle',
         'custom.title',
         'custom.titlePlaceholder',
