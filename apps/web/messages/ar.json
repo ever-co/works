@@ -316,6 +316,92 @@
                 "retry": "حاول مرة أخرى"
             },
             "pendingExpired": "استغرق ذلك وقتاً طويلاً جداً. ابدأ من جديد."
+        },
+        "deleteAccount": {
+            "request": {
+                "title": "حذف حسابك",
+                "subtitle": "سنرسل إليك رابط تأكيد عبر البريد الإلكتروني. لن يُحذف أي شيء حتى تفتح الرابط وتؤكّد الحذف.",
+                "whatHappensTitle": "كيف تتم العملية",
+                "whatHappens": [
+                    "أدخل عنوان البريد الإلكتروني لحسابك.",
+                    "افتح الرابط الذي نرسله إليك. يعمل الرابط مرة واحدة وتنتهي صلاحيته بعد 30 دقيقة.",
+                    "راجع ما سيتم حذفه، ثم أكّد."
+                ],
+                "form": {
+                    "email": {
+                        "label": "عنوان البريد الإلكتروني",
+                        "placeholder": "you@example.com"
+                    },
+                    "submit": "إرسال رابط الحذف إلى بريدي الإلكتروني",
+                    "submitting": "جارٍ الإرسال..."
+                },
+                "signedInHint": "هل سجّلت الدخول؟ يمكنك أيضًا حذف حسابك من الإعدادات ← منطقة الخطر.",
+                "backToLogin": "العودة إلى تسجيل الدخول",
+                "successTitle": "تحقق من صندوق الوارد",
+                "successSubtitle": "افتح الرابط الموجود في رسالة البريد الإلكتروني لإتمام العملية.",
+                "successMessage": "إذا كان هناك حساب مسجّل بالعنوان {email}، فقد أرسلنا إليه رابطًا لحذف الحساب.",
+                "successExpiry": "يعمل الرابط مرة واحدة وتنتهي صلاحيته بعد 30 دقيقة. إذا طلبت رابطًا مرة أخرى، فسيحل الرابط الجديد محل السابق.",
+                "checkSpam": "لم يصلك شيء؟ تحقق من مجلد البريد غير المرغوب فيه، أو اطلب الرابط مرة أخرى بعد بضع دقائق.",
+                "errors": {
+                    "invalidEmail": "أدخل عنوان بريد إلكتروني صالحًا.",
+                    "tooManyRequests": "طلبات كثيرة جدًا. يرجى الانتظار دقيقة ثم المحاولة مرة أخرى.",
+                    "failed": "تعذّر علينا إرسال الطلب. يرجى المحاولة مرة أخرى."
+                }
+            },
+            "confirm": {
+                "title": "حذف حسابك",
+                "subtitle": "الحساب {email}. راجع ما سيتم حذفه، ثم أكّد.",
+                "loading": "جارٍ التحقق من الرابط...",
+                "invalidTitle": "لم يعد من الممكن استخدام هذا الرابط",
+                "invalidSubtitle": "تعمل روابط الحذف مرة واحدة وتنتهي صلاحيتها بعد 30 دقيقة.",
+                "requestNewLink": "طلب رابط جديد",
+                "deletedTitle": "تم حذف حسابك",
+                "deletedSubtitle": "شكرًا لاستخدامك Ever Works.",
+                "deletedMessage": "تم حذف حسابك وبياناته الشخصية، وتم تسجيل الخروج من جميع الجلسات. أرسلنا رسالة تأكيد إلى عنوان بريدك الإلكتروني.",
+                "deletedKept": "لا نحتفظ إلا بما يجب علينا الاحتفاظ به: الفواتير لدى مزود الدفع الذي نتعامل معه، وسجل لعملية الحذف هذه لا يتضمن أي اسم أو عنوان بريد إلكتروني بنص صريح.",
+                "goodbyeLink": "إنشاء حساب جديد",
+                "expiresAt": "تنتهي صلاحية هذا الرابط الساعة {time}.",
+                "typeToConfirm": "اكتب {word} للتأكيد",
+                "confirmButton": "حذف حسابي نهائيًا",
+                "deleting": "جارٍ الحذف...",
+                "keepAccount": "الاحتفاظ بحسابي",
+                "errors": {
+                    "missingToken": "هذا الرابط غير مكتمل. افتح الرابط من رسالة البريد الإلكتروني مرة أخرى، أو اطلب رابطًا جديدًا.",
+                    "linkInvalid": "هذا الرابط غير صالح أو انتهت صلاحيته. اطلب رابطًا جديدًا.",
+                    "tooManyRequests": "محاولات كثيرة جدًا. يرجى الانتظار دقيقة ثم المحاولة مرة أخرى.",
+                    "billingCancelFailed": "تعذّر علينا إلغاء اشتراكك لدى مزود الدفع، ولذلك لم يُحذف أي شيء. يرجى المحاولة مرة أخرى بعد بضع دقائق.",
+                    "failed": "تعذّر حذف الحساب. يرجى المحاولة مرة أخرى أو الاتصال بالدعم."
+                }
+            },
+            "summary": {
+                "deletedTitle": "يُحذف نهائيًا",
+                "profile": "حسابك وملفك الشخصي وطرق تسجيل الدخول والإعدادات",
+                "works": "{count, plural, =0 {لا توجد Works} one {Work واحد وكل ما فيه} two {اثنان من الـ Works وكل ما فيهما} few {# من الـ Works وكل ما فيها} many {# من الـ Works وكل ما فيها} other {# من الـ Works وكل ما فيها}}",
+                "apiKeys": "{count, plural, =0 {لا مفاتيح API} one {مفتاح API واحد} two {مفتاحا API} few {# مفاتيح API} many {# مفتاح API} other {# مفتاح API}}، بالإضافة إلى جميع الجلسات (يتم تسجيل خروجك من كل مكان)",
+                "subscription": "يُلغى اشتراكك، ولن تُحصَّل منك أي رسوم أخرى",
+                "files": "الملفات التي رفعتها والإشعارات والتفضيلات وسجل النشاط",
+                "workspaceTitle": "{name}: أنت {role}",
+                "roles": {
+                    "OWNER": "المالك",
+                    "ADMIN": "أحد المسؤولين",
+                    "MEMBER": "أحد الأعضاء"
+                },
+                "organizations": "المؤسسات: {names}",
+                "outcome": {
+                    "workspaceDeleted": "أنت العضو الوحيد فيها: تُحذف مساحة العمل ومؤسساتها وكل محتوياتها.",
+                    "workspaceTransferred": "{count, plural, one {يعمل هنا شخص آخر واحد} two {يعمل هنا شخصان آخران} few {يعمل هنا # أشخاص آخرين} many {يعمل هنا # شخصًا آخر} other {يعمل هنا # شخص آخر}}. تبقى مساحة العمل ومحتواها، وتنتقل ملكيتها إلى {newOwner}. لا يُحذف سوى حسابك أنت وبياناتك الشخصية.",
+                    "accountRemoved": "ستغادر مساحة العمل هذه. ما أنشأته فيها يبقى معها ويُسلَّم إلى مالكها، وتُحذف عضويتك وبياناتك الشخصية."
+                },
+                "soleOwnerWarning": "أنت المالك الوحيد. تنتقل الملكية، ومعها التحكم في الفوترة والأعضاء، إلى {newOwner}. إذا كنت تفضّل اختيار شخص آخر، فافعل ذلك أولًا.",
+                "worksKept": "يبقى في مساحة عمل لن تُحذف {count, plural, one {Work واحد أنشأته} two {اثنان من الـ Works التي أنشأتها} few {# من الـ Works التي أنشأتها} many {# من الـ Works التي أنشأتها} other {# من الـ Works التي أنشأتها}}.",
+                "keptTitle": "يُحتفظ به",
+                "kept": {
+                    "invoices": "الفواتير وسجلات الدفع، ويحتفظ بها مزود الدفع الذي نتعامل معه وفقًا لما يقتضيه القانون",
+                    "audit": "سجل لعملية الحذف هذه: تجزئة (hash) أحادية الاتجاه لعنوان بريدك الإلكتروني، والتاريخ، وبيانات عددية، دون أي اسم أو عنوان بريد إلكتروني",
+                    "backups": "النسخ الاحتياطية المشفّرة، إلى أن تحل محلها نسخ أحدث",
+                    "repositories": "مستودعات Git في حسابك أنت على GitHub: فهي ملكك، وموجودة على GitHub"
+                }
+            }
         }
     },
     "onboarding": {
@@ -361,7 +447,7 @@
             "noSettings": "لا يتطلب هذا الملحق تكويناً.",
             "getTokenPrompt": "أنشئ رمزاً أولاً، ثم الصقه أدناه واحفظه للتحقق من الاتصال.",
             "loadingStatus": "جاري تحميل حالة الاتصال...",
-            "setupGuide": "Setup guide"
+            "setupGuide": "دليل الإعداد"
         },
         "plugins": {
             "byokDescription": "قم بتوصيل مفتاحك الخاص لفتح التكوين الكامل.",
@@ -551,114 +637,189 @@
                 }
             }
         },
+        "rosterStep": {
+            "title": "وكلاؤك",
+            "subtitle": "بناءً على ما أخبرتنا به، إليك فريقًا تبدأ به. غيّر أي اسم، واستبعد ما لا تحتاج إليه، وأضف ما ينقصك.",
+            "loading": "جارٍ تحديد من تحتاج إليهم…",
+            "loadFailed": "تعذّر علينا تحميل فريق البداية. يمكنك إعداد وكلائك لاحقًا من صفحة الوكلاء.",
+            "coordinatorChip": "منسّق",
+            "addLane": "إضافة مجال",
+            "addLaneFull": "أقصى ما نُعدّه دفعة واحدة هو 8 وكلاء. يمكنك إضافة المزيد في أي وقت من صفحة الوكلاء.",
+            "remove": "إزالة",
+            "guardrailNotice": "كل وكيل من هؤلاء يسألك قبل أن يرسل أي شيء أو ينفق أو ينشر. يمكنك تخفيف ذلك لاحقًا لكل وكيل على حدة.",
+            "primary": "إنشاء وكلائي",
+            "nameRequired": "أدخل اسمًا لهذا الوكيل",
+            "nameTooLong": "يجب ألا يتجاوز الاسم 60 حرفًا",
+            "noRolesNotice": "اخترنا لك نقطة بداية. غيّر ما تشاء.",
+            "readOnlyNotice": "يجب أن يقوم بذلك شخص لديه صلاحية إضافة الوكلاء.",
+            "provisionFailed": "تعذّر علينا بدء إعداد وكلائك. حاول مرة أخرى.",
+            "lanes": {
+                "coordination": "التنسيق",
+                "research": "الأبحاث",
+                "content": "المحتوى",
+                "outreach": "التواصل الخارجي",
+                "visibility": "الظهور في نتائج البحث",
+                "social": "وسائل التواصل الاجتماعي",
+                "marketWatch": "متابعة السوق"
+            },
+            "blurbs": {
+                "coordination": "يتسلّم كل ما تسنده إليه، ويحدد من ينبغي أن ينفّذه، ويسألك عندما لا يكون الأمر واضحًا.",
+                "research": "يتعمّق في الأسئلة ويكتب ما توصّل إليه.",
+                "content": "يكتب مسودات للنصوص التسويقية والمقالات الطويلة. تبقى مسودات دائمًا، ولا تُنشر أبدًا.",
+                "outreach": "يكتب الرسالة الأولى ورسائل المتابعة، لترسلها أنت.",
+                "visibility": "يتحقق من مدى سهولة العثور على صفحاتك ويقترح إصلاحات.",
+                "social": "يخطّط للمنشورات ويكتب مسوداتها وفق تقويم توافق عليه.",
+                "marketWatch": "يراقب السوق وينبّه إلى ما تغيّر."
+            }
+        },
+        "provisioning": {
+            "working": "جارٍ إعداد وكلائك…",
+            "readyTitle": "وكلاؤك جاهزون",
+            "progress": "{done} من {total}",
+            "hint": "يستغرق هذا نحو دقيقة. يمكنك المتابعة، وسنُكمل الإعداد في الخلفية.",
+            "meetThem": "تعرّف على وكلائك",
+            "renamed": "سُمّي {finalName}: كان لديك بالفعل وكيل باسم {requestedName}",
+            "partialTitle": "تم إعداد {done} من الوكلاء من أصل {total}",
+            "partialBody": "عدد الوكلاء الإضافيين الذين تتسع لهم خطتك: {remaining}. الوكلاء الذين أنشأناهم جاهزون للعمل.",
+            "finishNow": "إكمال الإعداد",
+            "failedTitle": "تعذّر علينا إعداد وكلائك",
+            "failedBody": "لم يُنشأ أي شيء، لذا لا يوجد شيء غير مكتمل. حاول مرة أخرى، أو تابع وأعدّهم لاحقًا من صفحة الوكلاء.",
+            "retry": "حاول مرة أخرى",
+            "stalledTitle": "يستغرق هذا وقتًا أطول من المعتاد",
+            "stalledBody": "أعددنا حتى الآن {done} من {total}. لم يُفقد أي شيء: إعادة المحاولة تتابع من حيث توقف الإعداد.",
+            "keepWaiting": "مواصلة الانتظار",
+            "outcomes": {
+                "created": "تم إنشاؤه",
+                "reused": "أُعيد استخدامه: كان هذا الوكيل لديك بالفعل",
+                "skippedNoSeat": "لا توجد مقاعد كافية في خطتك",
+                "pending": "لم تُجرَ محاولة",
+                "working": "جارٍ الإعداد…",
+                "binding": "جارٍ إرفاق المهارات…"
+            },
+            "failures": {
+                "nameUnavailable": "تعذّر العثور على اسم متاح",
+                "noSeat": "لا توجد مقاعد كافية في خطتك",
+                "permissionDenied": "ليست لديك صلاحية إضافة الوكلاء",
+                "timedOut": "استغرق وقتًا أطول من اللازم: حاول مرة أخرى",
+                "unknown": "حدث خطأ ما من جانبنا"
+            }
+        },
+        "introduction": {
+            "title": "تعرّف على وكلائك",
+            "reportsTo": "يتبع {name}",
+            "everyoneReportsTo": "جميع الوكلاء أدناه يتبعون {name}.",
+            "skills": "المهارات: {list}",
+            "guardrailNotice": "لا يتصرف أي منهم من تلقاء نفسه. هم يقترحون وأنت توافق.",
+            "gotIt": "فهمت"
+        },
         "communicationStep": {
-            "title": "Communication",
-            "description": "Connect the chat workspaces your team lives in. Mention the Ever Works bot to chat, build, and follow your Works without leaving the conversation.",
+            "title": "التواصل",
+            "description": "اربط مساحات عمل المحادثة التي يقضي فيها فريقك يومه. أشر إلى روبوت Ever Works للدردشة والبناء ومتابعة الـ Works الخاصة بك من دون مغادرة المحادثة.",
             "slack": {
                 "name": "Slack",
-                "description": "Install the Ever Works app for Slack: mention the bot to chat with the platform, ingest channel activity into Memory and Activities, and get replies in-thread.",
-                "action": "Connect Slack",
-                "close": "Close",
-                "enable": "Enable Slack",
-                "enabled": "Slack is connected",
-                "enabledToast": "Slack connected",
-                "enableFailed": "Could not enable Slack. Please try again.",
-                "advancedSettings": "Advanced settings"
+                "description": "ثبّت تطبيق Ever Works لـ Slack: أشر إلى الروبوت للدردشة مع المنصة، وأدخل نشاط القنوات إلى Memory وصفحة النشاط، واحصل على الردود داخل سلسلة الرسائل نفسها.",
+                "action": "ربط Slack",
+                "close": "إغلاق",
+                "enable": "تفعيل Slack",
+                "enabled": "Slack متصل",
+                "enabledToast": "تم ربط Slack",
+                "enableFailed": "تعذّر تفعيل Slack. يرجى المحاولة مرة أخرى.",
+                "advancedSettings": "إعدادات متقدمة"
             },
             "discord": {
                 "name": "Discord",
-                "description": "The Ever Works app for Discord is on the way.",
-                "comingSoon": "Coming soon"
+                "description": "تطبيق Ever Works لـ Discord في الطريق إليك.",
+                "comingSoon": "قريبًا"
             },
-            "skipHint": "You can connect these anytime from Settings → Plugins."
+            "skipHint": "يمكنك ربطها في أي وقت من الإعدادات ← الإضافات."
         },
         "profileStep": {
-            "title": "What do you do",
-            "description": "Tell us about your role and team so we can suggest better starting points — pick as many roles as apply. Nothing is hidden based on your answers.",
-            "rolesLabel": "Your roles",
-            "teamSizeLabel": "Team size",
+            "title": "ما مجال عملك؟",
+            "description": "أخبرنا عن دورك وفريقك لنقترح عليك نقاط بداية أنسب. اختر كل الأدوار التي تنطبق عليك. لا يُخفى أي شيء بناءً على إجاباتك.",
+            "rolesLabel": "أدوارك",
+            "teamSizeLabel": "حجم الفريق",
             "roles": {
                 "founder-ceo": {
-                    "label": "Founder / CEO",
-                    "description": "I run the company and wear many hats"
+                    "label": "المؤسس / الرئيس التنفيذي",
+                    "description": "أدير الشركة وأتولّى أدوارًا كثيرة"
                 },
                 "engineering": {
-                    "label": "Engineering",
-                    "description": "I build and ship software"
+                    "label": "الهندسة",
+                    "description": "أبني البرمجيات وأطلقها"
                 },
                 "product": {
-                    "label": "Product",
-                    "description": "I define what we build and why"
+                    "label": "المنتج",
+                    "description": "أحدد ما نبنيه ولماذا"
                 },
                 "marketing": {
-                    "label": "Marketing",
-                    "description": "I grow awareness, content, and campaigns"
+                    "label": "التسويق",
+                    "description": "أعمل على زيادة الوعي وتنمية المحتوى والحملات"
                 },
                 "sales": {
-                    "label": "Sales",
-                    "description": "I find, pitch, and close customers"
+                    "label": "المبيعات",
+                    "description": "أبحث عن العملاء وأقدّم لهم العروض وأُتمّ الصفقات"
                 },
                 "consultant": {
-                    "label": "Consultant",
-                    "description": "I deliver projects and advice for clients"
+                    "label": "الاستشارات",
+                    "description": "أنفّذ المشاريع وأقدّم المشورة للعملاء"
                 },
                 "research": {
-                    "label": "Research",
-                    "description": "I investigate, analyze, and synthesize"
+                    "label": "الأبحاث",
+                    "description": "أستقصي وأحلّل وأستخلص النتائج"
                 },
                 "operations": {
-                    "label": "Operations",
-                    "description": "I keep the business running smoothly"
+                    "label": "العمليات",
+                    "description": "أحرص على سير العمل بسلاسة"
                 },
                 "support": {
-                    "label": "Support",
-                    "description": "I help customers succeed and resolve issues"
+                    "label": "الدعم",
+                    "description": "أساعد العملاء على النجاح وأحلّ المشكلات"
                 },
                 "finance": {
-                    "label": "Finance",
-                    "description": "I manage budgets, billing, and reporting"
+                    "label": "المالية",
+                    "description": "أدير الميزانيات والفوترة والتقارير"
                 },
                 "hr": {
-                    "label": "HR",
-                    "description": "I hire, onboard, and support our people"
+                    "label": "الموارد البشرية",
+                    "description": "أتولّى توظيف العاملين لدينا وتهيئتهم ودعمهم"
                 },
                 "legal": {
-                    "label": "Legal",
-                    "description": "I handle contracts, compliance, and policy"
+                    "label": "الشؤون القانونية",
+                    "description": "أتولّى العقود والامتثال والسياسات"
                 },
                 "education": {
-                    "label": "Education",
-                    "description": "I teach, train, or create learning content"
+                    "label": "التعليم",
+                    "description": "أدرّس أو أدرّب أو أُعدّ محتوى تعليميًا"
                 },
                 "other": {
-                    "label": "Other",
-                    "description": "Something else — tell us more later"
+                    "label": "أخرى",
+                    "description": "شيء آخر: أخبرنا بالمزيد لاحقًا"
                 }
             },
             "teamSizes": {
-                "solo": "Solo",
-                "small-2-10": "Small (2–10)",
-                "mid-11-50": "Mid (11–50)",
-                "large-51-200": "Large (51–200)",
-                "enterprise-200-plus": "Enterprise (200+)"
+                "solo": "بمفردي",
+                "small-2-10": "صغير (2–10)",
+                "mid-11-50": "متوسط (11–50)",
+                "large-51-200": "كبير (51–200)",
+                "enterprise-200-plus": "شركة كبرى (200+)"
             },
             "suggestions": {
-                "title": "Suggested agents for you",
-                "description": "Based on your roles — create one now, customize it later from Agents.",
-                "create": "Create agent",
-                "creating": "Creating…",
-                "created": "Created",
-                "createdToast": "Agent created — find it under Agents.",
-                "createFailed": "Failed to create the agent. Try again.",
-                "skillsTitle": "Skills that pair with these",
-                "seedAll": "Set up my starter agents",
-                "seeding": "Setting up…",
-                "seedDone": "Set up {count} starter agents — find them under Agents.",
-                "seedAlreadyDone": "Your starter agents are already set up.",
-                "seedPartial": "Set up {created} agents; {failed} could not be created.",
-                "seedFailed": "Could not set up your starter agents. Try again."
+                "title": "وكلاء مقترحون لك",
+                "description": "بناءً على أدوارك: أنشئ وكيلًا الآن، وخصّصه لاحقًا من صفحة الوكلاء.",
+                "create": "إنشاء وكيل",
+                "creating": "جارٍ الإنشاء…",
+                "created": "تم الإنشاء",
+                "createdToast": "تم إنشاء الوكيل. ستجده في صفحة الوكلاء.",
+                "createFailed": "فشل إنشاء الوكيل. حاول مرة أخرى.",
+                "skillsTitle": "مهارات تناسب هؤلاء الوكلاء",
+                "seedAll": "إعداد وكلاء البداية لي",
+                "seeding": "جارٍ الإعداد…",
+                "seedDone": "تم إعداد {count} من وكلاء البداية. ستجدهم في صفحة الوكلاء.",
+                "seedAlreadyDone": "تم إعداد وكلاء البداية لديك بالفعل.",
+                "seedPartial": "تم إعداد {created} من الوكلاء، وتعذّر إنشاء {failed}.",
+                "seedFailed": "تعذّر إعداد وكلاء البداية. حاول مرة أخرى."
             },
-            "skipHint": "Optional — skip if you'd rather not say. Your answers only improve suggestions and can be changed later."
+            "skipHint": "اختياري: تخطَّ هذه الخطوة إن كنت تفضّل عدم الإجابة. تُستخدم إجاباتك لتحسين الاقتراحات فقط، ويمكن تغييرها لاحقًا."
         }
     },
     "dashboard": {
@@ -13001,16 +13162,21 @@
             "comparisons": "المقارنات",
             "plugins": "الإضافات",
             "templates": "القوالب",
+            "catalog": "الكتالوج",
+            "catalogWorkflows": "سير العمل",
             "profile": "الملف الشخصي",
             "security": "الأمان",
             "apiKeys": "مفاتيح API",
             "dangerZone": "منطقة الخطر",
             "pluginSettings": "إعدادات الإضافة",
             "discover": "اكتشف",
-            "billing": "Billing",
-            "usage": "Usage & Credits",
+            "billing": "الفوترة",
+            "usage": "الاستخدام والأرصدة",
             "jobRuntime": "Job Runtime",
-            "resendVerification": "Resend Verification Email"
+            "resendVerification": "إعادة إرسال بريد التحقق",
+            "help": "المساعدة",
+            "deleteAccount": "حذف حسابك",
+            "about": "حول"
         }
     },
     "api": {
@@ -13059,8 +13225,10 @@
             "updateFailed": "فشل في تحديث العمل",
             "invalidGeneratedData": "فشل في إنشاء بيانات عمل صالحة",
             "aiGenerationStarted": "بدأ إنشاء العمل! الذكاء الاصطناعي يولد المحتوى...",
+            "generationNotStarted": "تم إنشاء الـ Work، لكن توليده لم يبدأ: {reason}. افتحه للمحاولة مرة أخرى.",
             "invalidId": "معرف عمل غير صالح",
             "deleteSuccess": "تم حذف العمل بنجاح",
+            "deletePending": "جارٍ الحذف… تتم إزالة التطبيق من المكان الذي يعمل فيه. سيختفي الـ Work بمجرد اكتمال ذلك.",
             "deleteFailed": "فشل في حذف العمل",
             "fetchFailed": "فشل في جلب الأعمال",
             "organization": {
@@ -13204,12 +13372,13 @@
         "footer": {
             "build": "بناء",
             "web": "ويب",
-            "api": "API"
+            "api": "API",
+            "about": "حول"
         },
         "markdown": {
-            "showMore": "Show more",
-            "showLess": "Show less",
-            "hint": "Markdown: **bold**, _italic_, lists, `code`, tables and links.",
+            "showMore": "عرض المزيد",
+            "showLess": "عرض أقل",
+            "hint": "Markdown: **غامق**، _مائل_، قوائم، `كود`، جداول وروابط.",
             "counter": "{count} / {max}",
             "modeLabel": "{field}: المحرر",
             "modeRich": "نص منسّق",
@@ -13236,7 +13405,7 @@
                 "codeBlock": "كتلة رمز",
                 "link": "رابط"
             },
-            "plainTextFallback": "Shown as plain text: this text is too long or too complex to format safely."
+            "plainTextFallback": "معروض كنص عادي: هذا النص أطول أو أكثر تعقيدًا من أن يُنسَّق بأمان."
         },
         "promptComposer": {
             "status": {
@@ -13328,18 +13497,18 @@
             "empty": "هذا الملف فارغ."
         },
         "recordEdit": {
-            "titleLabel": "Title",
-            "descriptionLabel": "Description",
-            "descriptionPlaceholder": "Describe it in Markdown: ## sections, - lists, `code`, [links](https://…)",
-            "save": "Save changes",
-            "saving": "Saving…",
-            "cancel": "Cancel",
-            "titleRequired": "Enter a title.",
-            "titleTooLong": "Keep the title to {max} characters or fewer.",
-            "descriptionRequired": "Enter a description.",
-            "descriptionTooLong": "Keep the description to {max} characters or fewer.",
-            "saveError": "The changes could not be saved. Try again.",
-            "discardConfirm": "Discard your unsaved changes?"
+            "titleLabel": "العنوان",
+            "descriptionLabel": "الوصف",
+            "descriptionPlaceholder": "اكتب الوصف بتنسيق Markdown: ## أقسام، - قوائم، `كود`، [روابط](https://…)",
+            "save": "حفظ التغييرات",
+            "saving": "جارٍ الحفظ…",
+            "cancel": "إلغاء",
+            "titleRequired": "أدخل عنوانًا.",
+            "titleTooLong": "الحد الأقصى لعدد أحرف العنوان هو {max}.",
+            "descriptionRequired": "أدخل وصفًا.",
+            "descriptionTooLong": "الحد الأقصى لعدد أحرف الوصف هو {max}.",
+            "saveError": "تعذّر حفظ التغييرات. حاول مرة أخرى.",
+            "discardConfirm": "هل تريد تجاهل التغييرات غير المحفوظة؟"
         }
     },
     "organizations": {
@@ -13401,54 +13570,54 @@
                 "askError": "لم تصل إجابة. تحقق من عضويتك في المؤسسة واتصالها بخدمة Company SI.",
                 "managementError": "تعذر تحميل الإعدادات أو تحديثها. يستطيع مسؤول المؤسسة تحديث ملفات التعريف المعتمدة والمحاولة مجددًا."
             },
-            "title": "Organization",
-            "subtitle": "Manage your Organization's shared context.",
-            "loading": "Loading…",
-            "selectLabel": "Organization",
-            "visionLabel": "Vision",
-            "visionPlaceholder": "e.g. Become the go-to platform where small teams launch and grow AI-run businesses.",
-            "visionHelp": "Shared with every AI agent working in this Organization — Idea generation, Mission runs, and agent tasks all receive it as context.",
-            "lastUpdated": "Vision last updated",
-            "save": "Save",
-            "saved": "Saved",
+            "title": "المؤسسة",
+            "subtitle": "إدارة السياق المشترك لمؤسستك.",
+            "loading": "جارٍ التحميل…",
+            "selectLabel": "المؤسسة",
+            "visionLabel": "الرؤية",
+            "visionPlaceholder": "مثال: أن نصبح المنصة الأولى التي تطلق فيها الفرق الصغيرة شركات يديرها الذكاء الاصطناعي وتنمّيها.",
+            "visionHelp": "تُشارَك مع كل وكيل ذكاء اصطناعي يعمل في هذه المؤسسة: إنشاء الأفكار وتشغيلات الـ Missions ومهام الوكلاء تتلقاها كلها كسياق.",
+            "lastUpdated": "آخر تحديث للرؤية",
+            "save": "حفظ",
+            "saved": "تم الحفظ",
             "empty": {
-                "title": "No Organization yet",
-                "description": "Create an Organization from the workspace switcher to set a company vision."
+                "title": "لا توجد مؤسسة بعد",
+                "description": "أنشئ مؤسسة من قائمة تبديل مساحات العمل لتحديد رؤية الشركة."
             },
             "errors": {
-                "generic": "Failed to save. Please try again."
+                "generic": "فشل الحفظ. يرجى المحاولة مرة أخرى."
             },
             "mergePolicy": {
-                "title": "Merge policy",
-                "subtitle": "Whether agents may land the pull requests they open in this Organization. Works and Agents underneath can still override any single field."
+                "title": "سياسة الدمج",
+                "subtitle": "تحدد ما إذا كان يجوز للوكلاء دمج طلبات السحب التي يفتحونها في هذه المؤسسة. ويظل بإمكان الـ Works والوكلاء ضمنها تجاوز أي حقل على حدة."
             },
             "members": {
-                "title": "Members",
-                "subtitle": "Invite people to this organization and manage who has access.",
-                "emailLabel": "Email address",
+                "title": "الأعضاء",
+                "subtitle": "ادعُ أشخاصًا إلى هذه المؤسسة وتحكّم في من يمكنه الوصول إليها.",
+                "emailLabel": "عنوان البريد الإلكتروني",
                 "emailPlaceholder": "colleague@company.com",
-                "inviteCta": "Send invitation",
-                "inviteSent": "Invitation sent to {email}.",
-                "addedDirectly": "{email} already had an account here, so they were added straight away.",
-                "tenantWideNote": "People you invite can see every organization in this workspace, not just this one.",
-                "membersHeading": "Members",
-                "pendingHeading": "Pending invitations",
-                "loading": "Loading…",
-                "noMembers": "No members yet.",
-                "you": "You",
-                "owner": "Owner",
-                "remove": "Remove",
-                "revoke": "Revoke",
-                "memberRemoved": "Member removed.",
-                "invitationRevoked": "Invitation revoked.",
+                "inviteCta": "إرسال الدعوة",
+                "inviteSent": "تم إرسال الدعوة إلى {email}.",
+                "addedDirectly": "كان لدى {email} حساب هنا بالفعل، لذلك تمت الإضافة مباشرةً.",
+                "tenantWideNote": "يمكن للأشخاص الذين تدعوهم رؤية جميع المؤسسات في مساحة العمل هذه، وليس هذه المؤسسة فقط.",
+                "membersHeading": "الأعضاء",
+                "pendingHeading": "الدعوات المعلقة",
+                "loading": "جارٍ التحميل…",
+                "noMembers": "لا يوجد أعضاء بعد.",
+                "you": "أنت",
+                "owner": "مالك",
+                "remove": "إزالة",
+                "revoke": "إبطال",
+                "memberRemoved": "تمت إزالة العضو.",
+                "invitationRevoked": "تم إبطال الدعوة.",
                 "errors": {
-                    "invitation_already_pending": "That address already has a pending invitation. Revoke it first to send a new one.",
-                    "user_already_a_member": "That person is already a member of this organization.",
-                    "invalid_email": "That does not look like a valid email address.",
-                    "organization_has_no_tenant": "This organization is not fully set up yet, so it cannot accept members.",
-                    "unknown": "Could not send the invitation. Please try again.",
-                    "removeFailed": "Could not remove that member. Please try again.",
-                    "revokeFailed": "Could not revoke that invitation. Please try again."
+                    "invitation_already_pending": "توجد بالفعل دعوة معلقة لهذا العنوان. أبطلها أولًا لإرسال دعوة جديدة.",
+                    "user_already_a_member": "هذا الشخص عضو بالفعل في هذه المؤسسة.",
+                    "invalid_email": "لا يبدو أن هذا عنوان بريد إلكتروني صالح.",
+                    "organization_has_no_tenant": "لم يكتمل إعداد هذه المؤسسة بعد، لذلك لا يمكنها قبول أعضاء.",
+                    "unknown": "تعذّر إرسال الدعوة. يرجى المحاولة مرة أخرى.",
+                    "removeFailed": "تعذّرت إزالة هذا العضو. يرجى المحاولة مرة أخرى.",
+                    "revokeFailed": "تعذّر إبطال هذه الدعوة. يرجى المحاولة مرة أخرى."
                 }
             }
         },
@@ -13465,26 +13634,26 @@
             "lostAccess": "لم تعد لديك صلاحية الوصول إلى تلك المؤسسة."
         },
         "create": {
-            "visionToggle": "Add company vision (optional)",
-            "visionLabel": "Vision",
-            "visionPlaceholder": "e.g. Become the go-to platform where small teams launch and grow AI-run businesses.",
-            "visionHelp": "Optional. Guides all agents working in this Organization — Idea generation, Mission runs, and agent tasks receive it as context. You can add or edit it later in Settings.",
-            "title": "Create Organization",
-            "description": "Give your Organization a name. We'll allocate a unique slug for its URL.",
-            "nameLabel": "Name",
+            "visionToggle": "إضافة رؤية الشركة (اختياري)",
+            "visionLabel": "الرؤية",
+            "visionPlaceholder": "مثال: أن نصبح المنصة الأولى التي تطلق فيها الفرق الصغيرة شركات يديرها الذكاء الاصطناعي وتنمّيها.",
+            "visionHelp": "اختياري. توجّه الرؤية جميع الوكلاء العاملين في هذه المؤسسة: إنشاء الأفكار وتشغيلات الـ Missions ومهام الوكلاء تتلقاها كسياق. يمكنك إضافتها أو تعديلها لاحقًا في الإعدادات.",
+            "title": "إنشاء مؤسسة",
+            "description": "امنح مؤسستك اسمًا. سنخصّص معرّفًا مختصرًا (slug) فريدًا لعنوان URL الخاص بها.",
+            "nameLabel": "الاسم",
             "namePlaceholder": "Acme Inc.",
-            "slugPreview": "Slug:",
-            "slugChecking": "Checking availability…",
-            "slugAvailable": "Available",
-            "slugTaken": "Taken, try: {suggestion}",
-            "slugTakenNoSuggestion": "That slug is taken",
-            "slugCheckError": "Couldn't check availability — you can still submit",
-            "submit": "Create",
-            "cancel": "Cancel",
+            "slugPreview": "المعرّف المختصر (slug):",
+            "slugChecking": "جارٍ التحقق من التوفر…",
+            "slugAvailable": "متاح",
+            "slugTaken": "مستخدَم بالفعل، جرّب: {suggestion}",
+            "slugTakenNoSuggestion": "هذا المعرّف المختصر مستخدَم بالفعل",
+            "slugCheckError": "تعذّر التحقق من التوفر، ولا يزال بإمكانك الإرسال",
+            "submit": "إنشاء",
+            "cancel": "إلغاء",
             "errors": {
-                "nameRequired": "Name is required",
-                "nameTooLong": "Name must be 200 characters or fewer",
-                "generic": "Failed to create Organization"
+                "nameRequired": "الاسم مطلوب",
+                "nameTooLong": "يجب ألا يتجاوز الاسم 200 حرف",
+                "generic": "فشل إنشاء المؤسسة"
             },
             "templates": {
                 "label": "البدء من",
@@ -13496,40 +13665,40 @@
             }
         },
         "upgrade": {
-            "title": "Move your existing items?",
-            "description": "You can pull your existing work into this Organization, or start it empty.",
-            "upgradeOption": "Move existing items",
-            "upgradeHelp": "Recommended. Your missions, ideas, and works move into this Organization.",
-            "emptyOption": "Start empty",
-            "emptyHelp": "Keep your existing items in your personal account. This Organization starts fresh.",
-            "confirm": "Continue",
-            "cancel": "Cancel",
+            "title": "هل تريد نقل عناصرك الحالية؟",
+            "description": "يمكنك نقل ما أنجزته حتى الآن إلى هذه المؤسسة، أو البدء بها فارغة.",
+            "upgradeOption": "نقل العناصر الحالية",
+            "upgradeHelp": "موصى به. تنتقل الـ Missions والأفكار والـ Works الخاصة بك إلى هذه المؤسسة.",
+            "emptyOption": "البدء بمؤسسة فارغة",
+            "emptyHelp": "احتفظ بعناصرك الحالية في حسابك الشخصي. تبدأ هذه المؤسسة من الصفر.",
+            "confirm": "متابعة",
+            "cancel": "إلغاء",
             "errors": {
-                "notAvailable": "Move isn't available for this Organization — your existing items will stay in your personal account.",
-                "generic": "Failed to move your existing items"
+                "notAvailable": "النقل غير متاح لهذه المؤسسة. ستبقى عناصرك الحالية في حسابك الشخصي.",
+                "generic": "فشل نقل عناصرك الحالية"
             }
         },
         "registerCompany": {
-            "title": "Register Company",
-            "description": "Register a new legal entity. We'll create an Organization in your account so you can run Missions, Ideas, and Works under it.",
-            "nameLabel": "Company name",
+            "title": "تسجيل شركة",
+            "description": "سجّل كيانًا قانونيًا جديدًا. سننشئ مؤسسة في حسابك لتتمكن من تشغيل الـ Missions والأفكار والـ Works ضمنها.",
+            "nameLabel": "اسم الشركة",
             "namePlaceholder": "Acme Inc.",
-            "countryCodeLabel": "Country (ISO 3166-1)",
+            "countryCodeLabel": "البلد (ISO 3166-1)",
             "countryCodePlaceholder": "US",
-            "helpProviderManual": "Manual registration for v1. Stripe Atlas integration is coming — your Organization will be linked automatically once it ships.",
-            "submit": "Register",
-            "cancel": "Cancel",
+            "helpProviderManual": "التسجيل يدوي في الإصدار v1. التكامل مع Stripe Atlas قادم، وستُربط مؤسستك به تلقائيًا فور إطلاقه.",
+            "submit": "تسجيل",
+            "cancel": "إلغاء",
             "errors": {
-                "nameRequired": "Company name is required",
-                "nameTooLong": "Company name must be 200 characters or fewer",
-                "countryCodeInvalid": "Country code must be a 2-letter ISO 3166-1 code (e.g. US, DE)",
-                "generic": "Failed to register company"
+                "nameRequired": "اسم الشركة مطلوب",
+                "nameTooLong": "يجب ألا يتجاوز اسم الشركة 200 حرف",
+                "countryCodeInvalid": "يجب أن يكون رمز البلد من حرفين وفق معيار ISO 3166-1 (مثل US أو DE)",
+                "generic": "فشل تسجيل الشركة"
             }
         },
         "banner": {
-            "title": "Create your first Organization",
-            "description": "Organize your work, share with teammates, and collaborate as a team.",
-            "cta": "Create Organization"
+            "title": "أنشئ مؤسستك الأولى",
+            "description": "نظّم عملك، وشاركه مع زملائك، وتعاونوا كفريق واحد.",
+            "cta": "إنشاء مؤسسة"
         }
     },
     "notifications-v2": {
@@ -13646,19 +13815,89 @@
             "empty": "لا توجد أنواع أحداث مسجلة بعد. سيقوم المنتجون بملء السجل عند أول انبعاث.",
             "columns": {
                 "event": "الحدث",
-                "inApp": "داخل التطبيق"
+                "inApp": "داخل التطبيق",
+                "email": "البريد الإلكتروني",
+                "overflow": "+{count} أخرى",
+                "emailUnverified": "لم يتم التحقق منه",
+                "verifyEmail": "التحقق الآن ←",
+                "emailNotConfigured": "غير مُعدّ في مساحة العمل هذه",
+                "channelDisabled": "معطّلة: يتم تخطي الإرسال إليها"
             },
             "quietHours": {
                 "title": "ساعات هدوء",
                 "start": "البداية",
                 "end": "النهاية",
-                "timezone": "المنطقة الزمنية"
+                "timezone": "المنطقة الزمنية",
+                "empty": "ساعات الهدوء: غير محددة",
+                "preset": "تعيين 22:00 – 07:00",
+                "set": "ساعات الهدوء: {start} – {end} ({timezone})",
+                "change": "تغيير",
+                "clear": "مسح",
+                "save": "حفظ",
+                "cancel": "إلغاء",
+                "urgentBypass": "السماح بوصول كل حدث عاجل خلال ساعات الهدوء",
+                "urgentBypassHint": "عند الإيقاف: لا تصل خلال ساعات الهدوء إلا التنبيهات التي كانت تصل خلالها دائمًا. وتنتظر كل رسائل البريد الإلكتروني والمحادثة الأخرى حتى انتهاء ساعات الهدوء."
             },
             "mute": {
                 "title": "صامتة الفئة",
                 "until": "صامتة حتى",
                 "muted": "مصمتة",
                 "unmute": "إلغاء الصمت"
+            },
+            "intro": "لا نقاطعك إلا من أجل الأمور المتوقفة عليك وحدك. وكل ما عدا ذلك يبقى ظاهرًا في التحديثات المباشرة وفي ملخصك.",
+            "retry": "إعادة المحاولة",
+            "switchLabel": "{event} → {column}",
+            "groups": {
+                "needsYou": "يتطلب تدخّلك",
+                "needsYouHint": "نقاطعك من أجل هذه الأحداث",
+                "signals": "إشارات",
+                "signalsHint": "تستحق أن تعرفها، لكنها لا تستدعي مقاطعتك برسالة بريد إلكتروني",
+                "routine": "أحداث اعتيادية",
+                "routineHint": "ظاهرة بالفعل في مكان آخر من المنتج",
+                "digest": "الملخص"
+            },
+            "rowState": {
+                "saving": "جارٍ الحفظ…",
+                "saved": "تم الحفظ",
+                "failed": "تعذّر الحفظ",
+                "retry": "حاول مرة أخرى",
+                "locked": "يظهر دائمًا في التطبيق",
+                "emailProfile": "رسائل تنبيهات الميزانية تتبع الإعداد الموجود في ملفك الشخصي",
+                "muted": "صامت حتى {time}"
+            },
+            "alternativeSurface": {
+                "liveFeedRunsHome": "يظهر في التحديثات المباشرة وفي صفحة التشغيلات والصفحة الرئيسية.",
+                "liveFeedWorkActivity": "يظهر في التحديثات المباشرة وفي نشاط الـ Work."
+            },
+            "reset": {
+                "button": "استعادة الإعدادات الموصى بها",
+                "dialogTitle": "هل تريد استعادة الإعدادات الموصى بها؟",
+                "dialogBody": "سيعود {count} من أصل {total} من الصفوف إلى الإعداد الموصى به. ولن تتأثر ساعات الهدوء ولا القنوات المرتبطة لديك.",
+                "confirm": "استعادة",
+                "cancel": "إلغاء"
+            },
+            "overflow": {
+                "title": "قنوات أخرى للحدث: {event}",
+                "used": "الوجهات المستخدمة: {used} من {max}",
+                "done": "تم"
+            },
+            "links": {
+                "connectChannel": "هل تريد قناة محادثة أيضًا؟ اربط واحدة ←",
+                "changeCadence": "تغيير وتيرة الإرسال ←"
+            },
+            "errors": {
+                "load": "تعذّر تحميل إعدادات الإشعارات الخاصة بك. لم يتغيّر أي شيء.",
+                "tooManyTargets": "الحد الأقصى للأماكن التي يمكن إرسال الحدث إليها هو {max}. أوقف أحدها أولًا.",
+                "channelRemoved": "لم تعد إحدى القنوات موجودة، وقد أُزيل عمودها. لم تتغيّر اختياراتك الأخرى."
+            },
+            "emptyState": {
+                "title": "لا يوجد ما يمكن إعداده بعد",
+                "body": "لا توجد أحداث مسجّلة في مساحة العمل هذه، لذا لا يوجد ما يمكن توجيهه. كل ما يفعله وكلاؤك لا يزال ظاهرًا في التحديثات المباشرة.",
+                "openFeed": "فتح التحديثات المباشرة ←"
+            },
+            "announce": {
+                "saved": "تم الحفظ",
+                "failed": "تعذّر حفظ {event}"
             }
         },
         "inbox": {
@@ -13701,6 +13940,38 @@
                 "bodyRequired": "نص الرسالة مطلوب.",
                 "sendFailed": "فشل الإرسال."
             }
+        }
+    },
+    "recordVisibility": {
+        "tabs": {
+            "label": "عرض",
+            "mine": "الخاصة بي",
+            "shared": "المشتركة معي",
+            "organization": "المؤسسة"
+        },
+        "control": {
+            "label": "الرؤية",
+            "automatic": "تلقائي",
+            "automaticWith": "تلقائي ({value})",
+            "private": "خاص",
+            "team": "الفريق",
+            "organization": "المؤسسة",
+            "automaticHint": "للفريق ما دام مدرجًا ضمن فريق، وإلا فللمؤسسة بأكملها.",
+            "privateHint": "لك وللأشخاص المشاركين فقط.",
+            "teamHint": "وأيضًا لأعضاء الفرق المدرج ضمنها وأعضاء الـ Work التابع له.",
+            "organizationHint": "لكل من في المؤسسة.",
+            "saving": "جارٍ الحفظ…",
+            "error": "تعذّر تغيير الرؤية.",
+            "loadError": "تعذّر تحميل الرؤية."
+        },
+        "teams": {
+            "label": "الفرق",
+            "none": "لا توجد فرق في هذه المؤسسة بعد.",
+            "noneSet": "غير مدرج ضمن أي فريق.",
+            "count": "{count, plural, zero {غير مدرج ضمن أي فريق} one {مدرج ضمن فريق واحد} two {مدرج ضمن فريقين} few {مدرج ضمن # فرق} many {مدرج ضمن # فريقًا} other {مدرج ضمن # فريق}}.",
+            "save": "حفظ الفرق",
+            "saved": "تم حفظ الفرق.",
+            "error": "تعذّر حفظ الفرق."
         }
     },
     "fleet": {
@@ -15464,6 +15735,44 @@
             "save": "حفظ حسابي",
             "confirm": "تسجيل الخروج على أي حال",
             "cancel": "إلغاء"
+        }
+    },
+    "demo": {
+        "login": {
+            "title": "جرّب Ever Works من دون إنشاء حساب",
+            "start": "بدء العرض التجريبي",
+            "starting": "جارٍ بدء العرض التجريبي…",
+            "note": "تُحذف مساحة العمل التجريبية الخاصة بك بعد {hours} ساعة. يعمل الذكاء الاصطناعي بنماذج مجانية وقد يكون أبطأ.",
+            "sample": "شاهد موقعًا أنشأه Ever Works",
+            "expired": "انتهت صلاحية مساحة العمل التجريبية. ابدأ مساحة جديدة",
+            "operatorLogin": "دخول المشغّل",
+            "errors": {
+                "full": "العرض التجريبي ممتلئ حاليًا. يرجى المحاولة مرة أخرى بعد بضع دقائق.",
+                "throttled": "محاولات كثيرة جدًا. يرجى المحاولة مرة أخرى بعد قليل.",
+                "captcha": "تعذّر علينا التحقق من متصفحك. يرجى المحاولة مرة أخرى.",
+                "generic": "تعذّر بدء العرض التجريبي. يرجى المحاولة مرة أخرى."
+            }
+        },
+        "strip": {
+            "message": "أنت تستخدم حسابًا تجريبيًا. هل تجد برنامجنا مفيدًا؟",
+            "signUp": "انقر هنا لإنشاء حساب",
+            "afterSignUp": "وابدأ الاستخدام مجانًا!",
+            "expires": "تنتهي مساحة العمل التجريبية خلال {hours} س",
+            "expiresSoon": "تنتهي مساحة العمل التجريبية خلال أقل من ساعة",
+            "quotaExhausted": "استُنفدت حصة الذكاء الاصطناعي المباشر لهذا اليوم: تصفّح الأمثلة المسجّلة"
+        },
+        "errors": {
+            "disabled": "غير متاح في العرض التجريبي. أنشئ حسابًا لاستخدامه",
+            "aiQuota": "استُنفدت حصة الذكاء الاصطناعي المجانية في العرض التجريبي لهذا اليوم. أنشئ حسابًا على {signUpHost} للمتابعة",
+            "aiQuotaSandbox": "استخدمت مساحة العمل التجريبية هذه كل طلبات الذكاء الاصطناعي المجانية المتاحة لها. أنشئ حسابًا على {signUpHost} للمتابعة",
+            "aiBusy": "الذكاء الاصطناعي في العرض التجريبي مشغول. حاول مرة أخرى بعد بضع ثوانٍ",
+            "modelUnavailable": "نموذج الذكاء الاصطناعي في العرض التجريبي غير متاح مؤقتًا. يرجى المحاولة مرة أخرى لاحقًا"
+        },
+        "register": {
+            "title": "إنشاء حساب",
+            "body": "تُنشأ الحسابات في تطبيق Ever Works الرئيسي. يمكنك تجربة هذا العرض من دون حساب.",
+            "signUp": "إنشاء حساب في Ever Works",
+            "orTry": "أو اكتفِ بإلقاء نظرة"
         }
     },
     "claim": {

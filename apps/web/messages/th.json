@@ -316,6 +316,92 @@
                 "retry": "ลองอีกครั้ง"
             },
             "pendingExpired": "ใช้เวลานานเกินไป โปรดเริ่มใหม่"
+        },
+        "deleteAccount": {
+            "request": {
+                "title": "ลบบัญชีของคุณ",
+                "subtitle": "เราจะส่งลิงก์สำหรับยืนยันให้คุณทางอีเมล จะไม่มีการลบสิ่งใดจนกว่าคุณจะเปิดลิงก์และยืนยัน",
+                "whatHappensTitle": "ขั้นตอนการลบ",
+                "whatHappens": [
+                    "ป้อนที่อยู่อีเมลของบัญชีคุณ",
+                    "เปิดลิงก์ที่เราส่งให้คุณ ลิงก์ใช้ได้ครั้งเดียวและจะหมดอายุใน 30 นาที",
+                    "ตรวจสอบสิ่งที่จะถูกลบ แล้วยืนยัน"
+                ],
+                "form": {
+                    "email": {
+                        "label": "ที่อยู่อีเมล",
+                        "placeholder": "you@example.com"
+                    },
+                    "submit": "ส่งลิงก์ลบบัญชีให้ฉันทางอีเมล",
+                    "submitting": "กำลังส่ง..."
+                },
+                "signedInHint": "เข้าสู่ระบบอยู่ใช่ไหม คุณลบบัญชีได้จากการตั้งค่า → โซนอันตรายเช่นกัน",
+                "backToLogin": "กลับไปเข้าสู่ระบบ",
+                "successTitle": "ตรวจสอบกล่องจดหมายของคุณ",
+                "successSubtitle": "เปิดลิงก์ในอีเมลเพื่อดำเนินการให้เสร็จสิ้น",
+                "successMessage": "หากมีบัญชีที่ใช้ {email} เราได้ส่งลิงก์สำหรับลบบัญชีไปยังที่อยู่นั้นแล้ว",
+                "successExpiry": "ลิงก์ใช้ได้ครั้งเดียวและจะหมดอายุใน 30 นาที หากคุณขออีกครั้ง ลิงก์ใหม่จะแทนที่ลิงก์ก่อนหน้า",
+                "checkSpam": "ยังไม่ได้รับอีเมลใช่ไหม โปรดตรวจสอบโฟลเดอร์สแปม หรือขออีกครั้งในอีกไม่กี่นาที",
+                "errors": {
+                    "invalidEmail": "ป้อนที่อยู่อีเมลที่ถูกต้อง",
+                    "tooManyRequests": "มีคำขอมากเกินไป โปรดรอสักหนึ่งนาทีแล้วลองอีกครั้ง",
+                    "failed": "เราส่งคำขอไม่ได้ โปรดลองอีกครั้ง"
+                }
+            },
+            "confirm": {
+                "title": "ลบบัญชีของคุณ",
+                "subtitle": "บัญชี: {email} โปรดตรวจสอบสิ่งที่จะถูกลบ แล้วยืนยัน",
+                "loading": "กำลังตรวจสอบลิงก์ของคุณ...",
+                "invalidTitle": "ลิงก์นี้ใช้ไม่ได้แล้ว",
+                "invalidSubtitle": "ลิงก์ลบบัญชีใช้ได้ครั้งเดียวและจะหมดอายุหลังจาก 30 นาที",
+                "requestNewLink": "ขอลิงก์ใหม่",
+                "deletedTitle": "ลบบัญชีของคุณแล้ว",
+                "deletedSubtitle": "ขอบคุณที่ใช้ Ever Works",
+                "deletedMessage": "บัญชีของคุณและข้อมูลส่วนบุคคลในบัญชีถูกลบแล้ว และทุกเซสชันออกจากระบบแล้ว เราได้ส่งอีเมลยืนยันไปยังที่อยู่อีเมลของคุณ",
+                "deletedKept": "เราเก็บไว้เฉพาะสิ่งที่จำเป็นต้องเก็บ ได้แก่ ใบแจ้งหนี้ที่อยู่กับผู้ให้บริการชำระเงินของเรา และบันทึกการลบครั้งนี้ซึ่งไม่มีชื่อหรือที่อยู่อีเมลในรูปแบบที่อ่านได้",
+                "goodbyeLink": "สร้างบัญชีใหม่",
+                "expiresAt": "ลิงก์นี้จะหมดอายุเวลา {time}",
+                "typeToConfirm": "พิมพ์ {word} เพื่อยืนยัน",
+                "confirmButton": "ลบบัญชีของฉันอย่างถาวร",
+                "deleting": "กำลังลบ...",
+                "keepAccount": "เก็บบัญชีของฉันไว้",
+                "errors": {
+                    "missingToken": "ลิงก์นี้ไม่สมบูรณ์ โปรดเปิดลิงก์จากอีเมลอีกครั้ง หรือขอลิงก์ใหม่",
+                    "linkInvalid": "ลิงก์นี้ไม่ถูกต้องหรือหมดอายุแล้ว โปรดขอลิงก์ใหม่",
+                    "tooManyRequests": "พยายามหลายครั้งเกินไป โปรดรอสักหนึ่งนาทีแล้วลองอีกครั้ง",
+                    "billingCancelFailed": "เรายกเลิกการสมัครสมาชิกของคุณกับผู้ให้บริการชำระเงินไม่ได้ จึงไม่มีการลบสิ่งใด โปรดลองอีกครั้งในอีกไม่กี่นาที",
+                    "failed": "ลบบัญชีไม่ได้ โปรดลองอีกครั้ง หรือติดต่อฝ่ายสนับสนุน"
+                }
+            },
+            "summary": {
+                "deletedTitle": "สิ่งที่จะถูกลบอย่างถาวร",
+                "profile": "บัญชี โปรไฟล์ วิธีเข้าสู่ระบบ และการตั้งค่าของคุณ",
+                "works": "{count, plural, =0 {ไม่มี Work} other {Work # รายการและทุกอย่างที่อยู่ในนั้น}}",
+                "apiKeys": "{count, plural, =0 {ไม่มีคีย์ API} other {คีย์ API # รายการ}} และทุกเซสชัน (คุณจะออกจากระบบในทุกอุปกรณ์)",
+                "subscription": "การสมัครสมาชิกของคุณจะถูกยกเลิก และจะไม่มีการเรียกเก็บเงินอีก",
+                "files": "ไฟล์ที่คุณอัปโหลด การแจ้งเตือน การตั้งค่าส่วนตัว และประวัติกิจกรรม",
+                "workspaceTitle": "{name}: คุณเป็น{role}",
+                "roles": {
+                    "OWNER": "เจ้าของ",
+                    "ADMIN": "ผู้ดูแลระบบ",
+                    "MEMBER": "สมาชิก"
+                },
+                "organizations": "องค์กร: {names}",
+                "outcome": {
+                    "workspaceDeleted": "คุณเป็นสมาชิกเพียงคนเดียว พื้นที่ทำงาน องค์กรในพื้นที่ทำงาน และเนื้อหาทั้งหมดจะถูกลบ",
+                    "workspaceTransferred": "{count, plural, other {มีคนอื่นอีก # คนทำงานอยู่ที่นี่}} พื้นที่ทำงานและเนื้อหาจะยังคงอยู่ และ {newOwner} จะเป็นเจ้าของ มีเพียงบัญชีและข้อมูลส่วนบุคคลของคุณเองเท่านั้นที่จะถูกลบ",
+                    "accountRemoved": "คุณจะออกจากพื้นที่ทำงานนี้ สิ่งที่คุณสร้างไว้ที่นั่นจะยังอยู่กับพื้นที่ทำงานและส่งต่อให้เจ้าของ ส่วนสถานะสมาชิกและข้อมูลส่วนบุคคลของคุณจะถูกลบ"
+                },
+                "soleOwnerWarning": "คุณเป็นเจ้าของเพียงคนเดียว ความเป็นเจ้าของ รวมถึงการควบคุมการเรียกเก็บเงินและสมาชิก จะโอนไปยัง {newOwner} หากคุณต้องการเลือกคนอื่น โปรดเลือกก่อนลบบัญชี",
+                "worksKept": "{count, plural, other {Work # รายการที่คุณสร้าง}}จะยังคงอยู่กับพื้นที่ทำงานที่ไม่ถูกลบ",
+                "keptTitle": "สิ่งที่จะเก็บไว้",
+                "kept": {
+                    "invoices": "ใบแจ้งหนี้และบันทึกการชำระเงิน ซึ่งผู้ให้บริการชำระเงินของเราเก็บไว้ตามที่กฎหมายกำหนด",
+                    "audit": "บันทึกการลบครั้งนี้: แฮชทางเดียวของที่อยู่อีเมลของคุณ วันที่ และจำนวนรายการ โดยไม่มีชื่อและไม่มีที่อยู่อีเมล",
+                    "backups": "ข้อมูลสำรองที่เข้ารหัส จนกว่าจะถูกแทนที่ด้วยชุดใหม่ตามรอบ",
+                    "repositories": "รีโพซิทอรี Git ในบัญชี GitHub ของคุณเอง ซึ่งเป็นของคุณและอยู่บน GitHub"
+                }
+            }
         }
     },
     "onboarding": {
@@ -361,7 +447,7 @@
             "noSettings": "ไม่ต้องตั้งค่าสำหรับปลั๊กอินนี้",
             "getTokenPrompt": "สร้างโทเค็นก่อน จากนั้นวางด้านล่างและบันทึกเพื่อยืนยันการเชื่อมต่อ",
             "loadingStatus": "กำลังโหลดสถานะการเชื่อมต่อ...",
-            "setupGuide": "Setup guide"
+            "setupGuide": "คู่มือการตั้งค่า"
         },
         "plugins": {
             "byokDescription": "เชื่อมต่อคีย์ของคุณเองเพื่อปลดล็อกการตั้งค่าเต็มรูปแบบ",
@@ -551,114 +637,189 @@
                 }
             }
         },
+        "rosterStep": {
+            "title": "เอเจนต์ของคุณ",
+            "subtitle": "จากสิ่งที่คุณบอกเรา นี่คือทีมสำหรับเริ่มต้น เปลี่ยนชื่อได้ทุกตัว นำตัวที่ไม่ต้องการออก และเพิ่มตัวที่ยังขาด",
+            "loading": "กำลังดูว่าคุณต้องการเอเจนต์ตัวใดบ้าง…",
+            "loadFailed": "โหลดรายชื่อทีมเริ่มต้นไม่สำเร็จ คุณตั้งค่าเอเจนต์ภายหลังได้จากหน้าเอเจนต์",
+            "coordinatorChip": "ผู้ประสานงาน",
+            "addLane": "เพิ่มสายงาน",
+            "addLaneFull": "เราตั้งค่าเอเจนต์ให้พร้อมกันได้สูงสุด 8 ตัว คุณเพิ่มได้อีกทุกเมื่อจากหน้าเอเจนต์",
+            "remove": "นำออก",
+            "guardrailNotice": "เอเจนต์ทุกตัวในนี้จะถามคุณก่อนส่ง ใช้จ่าย หรือเผยแพร่สิ่งใดก็ตาม คุณผ่อนปรนข้อนี้ภายหลังได้เป็นรายเอเจนต์",
+            "primary": "สร้างเอเจนต์ของฉัน",
+            "nameRequired": "ตั้งชื่อให้เอเจนต์ตัวนี้",
+            "nameTooLong": "ชื่อยาวได้ไม่เกิน 60 อักขระ",
+            "noRolesNotice": "เราเลือกจุดเริ่มต้นไว้ให้แล้ว เปลี่ยนได้ตามต้องการ",
+            "readOnlyNotice": "ต้องให้ผู้ที่มีสิทธิ์เพิ่มเอเจนต์เป็นคนทำขั้นตอนนี้",
+            "provisionFailed": "เริ่มตั้งค่าเอเจนต์ของคุณไม่สำเร็จ ลองอีกครั้ง",
+            "lanes": {
+                "coordination": "การประสานงาน",
+                "research": "การค้นคว้า",
+                "content": "เนื้อหา",
+                "outreach": "การติดต่อเชิงรุก",
+                "visibility": "การมองเห็นในการค้นหา",
+                "social": "โซเชียลมีเดีย",
+                "marketWatch": "จับตาตลาด"
+            },
+            "blurbs": {
+                "coordination": "รับทุกเรื่องที่คุณมอบหมาย พิจารณาว่าใครควรทำ และถามคุณเมื่อไม่ชัดเจน",
+                "research": "เจาะลึกคำถามและเขียนสรุปสิ่งที่พบ",
+                "content": "ร่างข้อความสั้นและงานเขียนขนาดยาว เป็นฉบับร่างเสมอ ไม่มีการเผยแพร่",
+                "outreach": "เขียนข้อความแรกและข้อความติดตามผลให้คุณเป็นคนส่ง",
+                "visibility": "ตรวจสอบว่าหน้าเว็บของคุณค้นหาเจอง่ายแค่ไหน และเสนอวิธีแก้ไข",
+                "social": "วางแผนและร่างโพสต์ตามปฏิทินที่คุณอนุมัติ",
+                "marketWatch": "คอยจับตาความเป็นไปในวงการและแจ้งสิ่งที่เปลี่ยนไป"
+            }
+        },
+        "provisioning": {
+            "working": "กำลังตั้งค่าเอเจนต์ของคุณ…",
+            "readyTitle": "เอเจนต์ของคุณพร้อมแล้ว",
+            "progress": "{done} จาก {total}",
+            "hint": "ใช้เวลาประมาณหนึ่งนาที คุณทำอย่างอื่นต่อได้ เราจะทำให้เสร็จในเบื้องหลัง",
+            "meetThem": "ทำความรู้จักเอเจนต์ของคุณ",
+            "renamed": "ตั้งชื่อเป็น {finalName} เพราะคุณมี {requestedName} อยู่แล้ว",
+            "partialTitle": "ตั้งค่าเอเจนต์แล้ว {done} จาก {total} ตัว",
+            "partialBody": "แพ็กเกจของคุณรองรับเอเจนต์ได้อีก {remaining} ตัว ตัวที่เราสร้างแล้วพร้อมทำงาน",
+            "finishNow": "ตั้งค่าให้เสร็จ",
+            "failedTitle": "ตั้งค่าเอเจนต์ของคุณไม่สำเร็จ",
+            "failedBody": "ยังไม่มีการสร้างสิ่งใด จึงไม่มีอะไรค้างอยู่ครึ่งๆ กลางๆ ลองอีกครั้ง หรือไปต่อแล้วค่อยตั้งค่าภายหลังจากหน้าเอเจนต์",
+            "retry": "ลองอีกครั้ง",
+            "stalledTitle": "ใช้เวลานานกว่าปกติ",
+            "stalledBody": "ตอนนี้ตั้งค่าไปแล้ว {done} จาก {total} ตัว ไม่มีอะไรสูญหาย หากลองอีกครั้ง ระบบจะทำต่อจากจุดที่ค้างไว้",
+            "keepWaiting": "รอต่อไป",
+            "outcomes": {
+                "created": "สร้างแล้ว",
+                "reused": "ใช้ตัวเดิม: คุณมีตัวนี้อยู่แล้ว",
+                "skippedNoSeat": "ที่นั่งในแพ็กเกจของคุณไม่พอ",
+                "pending": "ยังไม่ได้ลอง",
+                "working": "กำลังตั้งค่า…",
+                "binding": "กำลังแนบทักษะ…"
+            },
+            "failures": {
+                "nameUnavailable": "หาชื่อที่ว่างไม่ได้",
+                "noSeat": "ที่นั่งในแพ็กเกจของคุณไม่พอ",
+                "permissionDenied": "คุณไม่มีสิทธิ์เพิ่มเอเจนต์",
+                "timedOut": "ใช้เวลานานเกินไป ลองอีกครั้ง",
+                "unknown": "เกิดข้อผิดพลาดที่ฝั่งของเรา"
+            }
+        },
+        "introduction": {
+            "title": "ทำความรู้จักเอเจนต์ของคุณ",
+            "reportsTo": "รายงานต่อ {name}",
+            "everyoneReportsTo": "เอเจนต์ทุกตัวด้านล่างรายงานต่อ {name}",
+            "skills": "ทักษะ: {list}",
+            "guardrailNotice": "ไม่มีเอเจนต์ตัวใดลงมือเองโดยพลการ เอเจนต์เสนอ คุณอนุมัติ",
+            "gotIt": "เข้าใจแล้ว"
+        },
         "communicationStep": {
-            "title": "Communication",
-            "description": "Connect the chat workspaces your team lives in. Mention the Ever Works bot to chat, build, and follow your Works without leaving the conversation.",
+            "title": "การสื่อสาร",
+            "description": "เชื่อมต่อพื้นที่ทำงานแชทที่ทีมของคุณใช้เป็นประจำ กล่าวถึงบอต Ever Works เพื่อแชท สร้าง และติดตาม Works ของคุณได้โดยไม่ต้องออกจากการสนทนา",
             "slack": {
                 "name": "Slack",
-                "description": "Install the Ever Works app for Slack: mention the bot to chat with the platform, ingest channel activity into Memory and Activities, and get replies in-thread.",
-                "action": "Connect Slack",
-                "close": "Close",
-                "enable": "Enable Slack",
-                "enabled": "Slack is connected",
-                "enabledToast": "Slack connected",
-                "enableFailed": "Could not enable Slack. Please try again.",
-                "advancedSettings": "Advanced settings"
+                "description": "ติดตั้งแอป Ever Works สำหรับ Slack: กล่าวถึงบอตเพื่อแชทกับแพลตฟอร์ม นำความเคลื่อนไหวในช่องเข้าสู่หน่วยความจำและกิจกรรม และรับคำตอบในเธรด",
+                "action": "เชื่อมต่อ Slack",
+                "close": "ปิด",
+                "enable": "เปิดใช้งาน Slack",
+                "enabled": "เชื่อมต่อ Slack อยู่",
+                "enabledToast": "เชื่อมต่อ Slack แล้ว",
+                "enableFailed": "เปิดใช้งาน Slack ไม่สำเร็จ โปรดลองอีกครั้ง",
+                "advancedSettings": "การตั้งค่าขั้นสูง"
             },
             "discord": {
                 "name": "Discord",
-                "description": "The Ever Works app for Discord is on the way.",
-                "comingSoon": "Coming soon"
+                "description": "แอป Ever Works สำหรับ Discord กำลังจะมา",
+                "comingSoon": "เร็วๆ นี้"
             },
-            "skipHint": "You can connect these anytime from Settings → Plugins."
+            "skipHint": "คุณเชื่อมต่อแอปเหล่านี้ได้ทุกเมื่อจากการตั้งค่า → ปลั๊กอิน"
         },
         "profileStep": {
-            "title": "What do you do",
-            "description": "Tell us about your role and team so we can suggest better starting points — pick as many roles as apply. Nothing is hidden based on your answers.",
-            "rolesLabel": "Your roles",
-            "teamSizeLabel": "Team size",
+            "title": "คุณทำงานอะไร",
+            "description": "บอกเราเกี่ยวกับบทบาทและทีมของคุณ เพื่อให้เราแนะนำจุดเริ่มต้นที่เหมาะกว่าได้ เลือกได้ทุกบทบาทที่ตรงกับคุณ จะไม่มีอะไรถูกซ่อนเพราะคำตอบของคุณ",
+            "rolesLabel": "บทบาทของคุณ",
+            "teamSizeLabel": "ขนาดทีม",
             "roles": {
                 "founder-ceo": {
-                    "label": "Founder / CEO",
-                    "description": "I run the company and wear many hats"
+                    "label": "ผู้ก่อตั้ง / CEO",
+                    "description": "บริหารบริษัทและรับหลายบทบาท"
                 },
                 "engineering": {
-                    "label": "Engineering",
-                    "description": "I build and ship software"
+                    "label": "วิศวกรรม",
+                    "description": "พัฒนาและส่งมอบซอฟต์แวร์"
                 },
                 "product": {
-                    "label": "Product",
-                    "description": "I define what we build and why"
+                    "label": "ผลิตภัณฑ์",
+                    "description": "กำหนดว่าเราจะสร้างอะไรและเพราะอะไร"
                 },
                 "marketing": {
-                    "label": "Marketing",
-                    "description": "I grow awareness, content, and campaigns"
+                    "label": "การตลาด",
+                    "description": "ขยายการรับรู้ เนื้อหา และแคมเปญ"
                 },
                 "sales": {
-                    "label": "Sales",
-                    "description": "I find, pitch, and close customers"
+                    "label": "การขาย",
+                    "description": "หาลูกค้า นำเสนอ และปิดการขาย"
                 },
                 "consultant": {
-                    "label": "Consultant",
-                    "description": "I deliver projects and advice for clients"
+                    "label": "ที่ปรึกษา",
+                    "description": "ส่งมอบโครงการและให้คำปรึกษาแก่ลูกค้า"
                 },
                 "research": {
-                    "label": "Research",
-                    "description": "I investigate, analyze, and synthesize"
+                    "label": "การวิจัย",
+                    "description": "ค้นคว้า วิเคราะห์ และสังเคราะห์"
                 },
                 "operations": {
-                    "label": "Operations",
-                    "description": "I keep the business running smoothly"
+                    "label": "การดำเนินงาน",
+                    "description": "ดูแลให้ธุรกิจดำเนินไปอย่างราบรื่น"
                 },
                 "support": {
-                    "label": "Support",
-                    "description": "I help customers succeed and resolve issues"
+                    "label": "การสนับสนุนลูกค้า",
+                    "description": "ช่วยให้ลูกค้าประสบความสำเร็จและแก้ไขปัญหา"
                 },
                 "finance": {
-                    "label": "Finance",
-                    "description": "I manage budgets, billing, and reporting"
+                    "label": "การเงิน",
+                    "description": "จัดการงบประมาณ การเรียกเก็บเงิน และการรายงาน"
                 },
                 "hr": {
-                    "label": "HR",
-                    "description": "I hire, onboard, and support our people"
+                    "label": "ทรัพยากรบุคคล",
+                    "description": "สรรหา ดูแลพนักงานใหม่ และสนับสนุนคนในองค์กร"
                 },
                 "legal": {
-                    "label": "Legal",
-                    "description": "I handle contracts, compliance, and policy"
+                    "label": "กฎหมาย",
+                    "description": "ดูแลสัญญา การปฏิบัติตามข้อกำหนด และนโยบาย"
                 },
                 "education": {
-                    "label": "Education",
-                    "description": "I teach, train, or create learning content"
+                    "label": "การศึกษา",
+                    "description": "สอน ฝึกอบรม หรือสร้างเนื้อหาการเรียนรู้"
                 },
                 "other": {
-                    "label": "Other",
-                    "description": "Something else — tell us more later"
+                    "label": "อื่นๆ",
+                    "description": "อย่างอื่น ไว้ค่อยเล่าให้เราฟังเพิ่มเติมทีหลัง"
                 }
             },
             "teamSizes": {
-                "solo": "Solo",
-                "small-2-10": "Small (2–10)",
-                "mid-11-50": "Mid (11–50)",
-                "large-51-200": "Large (51–200)",
-                "enterprise-200-plus": "Enterprise (200+)"
+                "solo": "คนเดียว",
+                "small-2-10": "เล็ก (2–10 คน)",
+                "mid-11-50": "กลาง (11–50 คน)",
+                "large-51-200": "ใหญ่ (51–200 คน)",
+                "enterprise-200-plus": "องค์กรขนาดใหญ่ (200+ คน)"
             },
             "suggestions": {
-                "title": "Suggested agents for you",
-                "description": "Based on your roles — create one now, customize it later from Agents.",
-                "create": "Create agent",
-                "creating": "Creating…",
-                "created": "Created",
-                "createdToast": "Agent created — find it under Agents.",
-                "createFailed": "Failed to create the agent. Try again.",
-                "skillsTitle": "Skills that pair with these",
-                "seedAll": "Set up my starter agents",
-                "seeding": "Setting up…",
-                "seedDone": "Set up {count} starter agents — find them under Agents.",
-                "seedAlreadyDone": "Your starter agents are already set up.",
-                "seedPartial": "Set up {created} agents; {failed} could not be created.",
-                "seedFailed": "Could not set up your starter agents. Try again."
+                "title": "เอเจนต์ที่แนะนำสำหรับคุณ",
+                "description": "อิงจากบทบาทของคุณ สร้างตอนนี้ แล้วค่อยปรับแต่งภายหลังได้จากหน้าเอเจนต์",
+                "create": "สร้างเอเจนต์",
+                "creating": "กำลังสร้าง…",
+                "created": "สร้างแล้ว",
+                "createdToast": "สร้างเอเจนต์แล้ว ดูได้ที่หน้าเอเจนต์",
+                "createFailed": "สร้างเอเจนต์ไม่สำเร็จ ลองอีกครั้ง",
+                "skillsTitle": "ทักษะที่เข้ากันกับเอเจนต์เหล่านี้",
+                "seedAll": "ตั้งค่าเอเจนต์ชุดเริ่มต้นของฉัน",
+                "seeding": "กำลังตั้งค่า…",
+                "seedDone": "ตั้งค่าเอเจนต์ชุดเริ่มต้นแล้ว {count} ตัว ดูได้ที่หน้าเอเจนต์",
+                "seedAlreadyDone": "เอเจนต์ชุดเริ่มต้นของคุณตั้งค่าไว้แล้ว",
+                "seedPartial": "ตั้งค่าเอเจนต์แล้ว {created} ตัว และสร้างไม่สำเร็จ {failed} ตัว",
+                "seedFailed": "ตั้งค่าเอเจนต์ชุดเริ่มต้นของคุณไม่สำเร็จ ลองอีกครั้ง"
             },
-            "skipHint": "Optional — skip if you'd rather not say. Your answers only improve suggestions and can be changed later."
+            "skipHint": "ไม่บังคับ ข้ามได้หากไม่อยากบอก คำตอบของคุณใช้ปรับปรุงคำแนะนำเท่านั้น และเปลี่ยนได้ภายหลัง"
         }
     },
     "dashboard": {
@@ -13002,16 +13163,21 @@
             "comparisons": "การเปรียบเทียบ",
             "plugins": "ปลั๊กอิน",
             "templates": "เทมเพลต",
+            "catalog": "แค็ตตาล็อก",
+            "catalogWorkflows": "เวิร์กโฟลว์",
             "profile": "โปรไฟล์",
             "security": "ความปลอดภัย",
             "apiKeys": "คีย์ API",
             "dangerZone": "เขตอันตราย",
             "pluginSettings": "การตั้งค่าปลั๊กอิน",
             "discover": "Discover",
-            "billing": "Billing",
-            "usage": "Usage & Credits",
+            "billing": "การเรียกเก็บเงิน",
+            "usage": "การใช้งานและเครดิต",
             "jobRuntime": "Job Runtime",
-            "resendVerification": "Resend Verification Email"
+            "resendVerification": "ส่งอีเมลยืนยันอีกครั้ง",
+            "help": "ช่วยเหลือ",
+            "deleteAccount": "ลบบัญชีของคุณ",
+            "about": "เกี่ยวกับ"
         }
     },
     "api": {
@@ -13060,8 +13226,10 @@
             "updateFailed": "อัปเดตงานล้มเหลว",
             "invalidGeneratedData": "สร้างข้อมูลงานที่ถูกต้องล้มเหลว",
             "aiGenerationStarted": "เริ่มสร้างงานแล้ว! AI กำลังสร้างเนื้อหา...",
+            "generationNotStarted": "สร้าง Work แล้ว แต่กระบวนการสร้างเนื้อหาไม่ได้เริ่มขึ้น: {reason} เปิด Work เพื่อลองอีกครั้ง",
             "invalidId": "ID งานไม่ถูกต้อง",
             "deleteSuccess": "ลบงานสำเร็จ",
+            "deletePending": "กำลังลบ… กำลังนำแอปออกจากที่ที่แอปทำงานอยู่ เมื่อเสร็จแล้ว Work จะหายไป",
             "deleteFailed": "ลบงานล้มเหลว",
             "fetchFailed": "ดึงงานล้มเหลว",
             "organization": {
@@ -13203,14 +13371,15 @@
             "public": "สาธารณะ"
         },
         "footer": {
-            "build": "Build",
-            "web": "Web",
-            "api": "API"
+            "build": "บิลด์",
+            "web": "เว็บ",
+            "api": "API",
+            "about": "เกี่ยวกับ"
         },
         "markdown": {
-            "showMore": "Show more",
-            "showLess": "Show less",
-            "hint": "Markdown: **bold**, _italic_, lists, `code`, tables and links.",
+            "showMore": "แสดงเพิ่มเติม",
+            "showLess": "แสดงน้อยลง",
+            "hint": "Markdown: **ตัวหนา**, _ตัวเอียง_, รายการ, `โค้ด`, ตาราง และลิงก์",
             "counter": "{count} / {max}",
             "modeLabel": "{field}: ตัวแก้ไข",
             "modeRich": "ข้อความจัดรูปแบบ",
@@ -13237,7 +13406,7 @@
                 "codeBlock": "บล็อกโค้ด",
                 "link": "ลิงก์"
             },
-            "plainTextFallback": "Shown as plain text: this text is too long or too complex to format safely."
+            "plainTextFallback": "แสดงเป็นข้อความธรรมดา: ข้อความนี้ยาวหรือซับซ้อนเกินกว่าจะจัดรูปแบบได้อย่างปลอดภัย"
         },
         "promptComposer": {
             "status": {
@@ -13329,70 +13498,127 @@
             "empty": "ไฟล์นี้ว่างเปล่า"
         },
         "recordEdit": {
-            "titleLabel": "Title",
-            "descriptionLabel": "Description",
-            "descriptionPlaceholder": "Describe it in Markdown: ## sections, - lists, `code`, [links](https://…)",
-            "save": "Save changes",
-            "saving": "Saving…",
-            "cancel": "Cancel",
-            "titleRequired": "Enter a title.",
-            "titleTooLong": "Keep the title to {max} characters or fewer.",
-            "descriptionRequired": "Enter a description.",
-            "descriptionTooLong": "Keep the description to {max} characters or fewer.",
-            "saveError": "The changes could not be saved. Try again.",
-            "discardConfirm": "Discard your unsaved changes?"
+            "titleLabel": "ชื่อ",
+            "descriptionLabel": "คำอธิบาย",
+            "descriptionPlaceholder": "อธิบายด้วย Markdown: ## หัวข้อ, - รายการ, `โค้ด`, [ลิงก์](https://…)",
+            "save": "บันทึกการเปลี่ยนแปลง",
+            "saving": "กำลังบันทึก…",
+            "cancel": "ยกเลิก",
+            "titleRequired": "โปรดป้อนชื่อ",
+            "titleTooLong": "ชื่อต้องยาวไม่เกิน {max} อักขระ",
+            "descriptionRequired": "โปรดป้อนคำอธิบาย",
+            "descriptionTooLong": "คำอธิบายต้องยาวไม่เกิน {max} อักขระ",
+            "saveError": "บันทึกการเปลี่ยนแปลงไม่สำเร็จ ลองอีกครั้ง",
+            "discardConfirm": "ทิ้งการเปลี่ยนแปลงที่ยังไม่ได้บันทึกหรือไม่"
         }
     },
     "organizations": {
         "settings": {
-            "title": "Organization",
-            "subtitle": "Manage your Organization's shared context.",
-            "loading": "Loading…",
-            "selectLabel": "Organization",
-            "visionLabel": "Vision",
-            "visionPlaceholder": "e.g. Become the go-to platform where small teams launch and grow AI-run businesses.",
-            "visionHelp": "Shared with every AI agent working in this Organization — Idea generation, Mission runs, and agent tasks all receive it as context.",
-            "lastUpdated": "Vision last updated",
-            "save": "Save",
-            "saved": "Saved",
+            "title": "องค์กร",
+            "subtitle": "จัดการบริบทที่ใช้ร่วมกันขององค์กรคุณ",
+            "companySi": {
+                "title": "Company SI",
+                "clear": "ล้างคำถามและคำตอบ",
+                "expired": "คำตอบนี้ใช้ไม่ได้แล้ว ถามอีกครั้งเพื่อตรวจสอบสิทธิ์เข้าถึงปัจจุบัน",
+                "connection": {
+                    "title": "การเชื่อมต่อไดเรกทอรี",
+                    "manage": "จัดการสิทธิ์เข้าถึง",
+                    "refresh": "รีเฟรชสถานะ",
+                    "review": "ตรวจสอบรายการและสิทธิ์",
+                    "none": "ไม่มีไดเรกทอรีที่เชื่อมต่อ",
+                    "pending": "กำลังรอ Company SI",
+                    "connected": "ลงทะเบียนการเชื่อมต่อแล้ว",
+                    "read": "อ่านรายการที่อนุมัติแล้วหนึ่งรายการ",
+                    "ideas": "อ่านหนึ่งรายการและเสนอไอเดียให้ตรวจสอบ",
+                    "access": "Company SI อ่านรายการสาธารณะนี้ได้ตราบใดที่รีลีสและสิทธิ์ของรายการยังเป็นปัจจุบัน",
+                    "option": "อนุญาตให้ Company SI เสนอไอเดียที่รอการอนุมัติ ข้อเสนอแต่ละรายการต้องได้รับการอนุมัติแยกกัน",
+                    "create": "สร้างรหัสแบบใช้ครั้งเดียว",
+                    "copy": "คัดลอกรหัสแบบใช้ครั้งเดียว",
+                    "help": "วางรหัสนี้ในการตั้งค่า Company SI ที่เชื่อถือได้ภายใน 15 นาที อย่าใส่รหัสในแชตหรือข้อความ",
+                    "copied": "คัดลอกรหัสแล้ว",
+                    "manual": "เลือกและคัดลอกรหัสแบบใช้ครั้งเดียว",
+                    "expired": "รหัสหมดอายุแล้ว รีเฟรชสถานะเพื่อตรวจสอบการเชื่อมต่อ",
+                    "resume": "รีเฟรชสถานะหลังตั้งค่าเสร็จ หากรหัสหาย ให้ยกเลิกการตั้งค่าเพื่อเริ่มใหม่",
+                    "cancel": "ยกเลิกการตั้งค่า",
+                    "disconnect": "ยกเลิกการเชื่อมต่อไดเรกทอรี",
+                    "confirm": "หยุดการเชื่อมต่อนี้หรือไม่ Company SI จะเข้าถึงรายการนี้ไม่ได้อีก ไอเดียที่มีอยู่จะยังคงอยู่ใน Ever Works",
+                    "keep": "ย้อนกลับ",
+                    "error": "ตรวจสอบสิทธิ์เข้าถึงไม่ได้ โปรดขอให้ผู้ดูแลองค์กรรีเฟรชสถานะ"
+                },
+                "catalog": "หลักฐานจากไดเรกทอรี",
+                "reviewShare": "ตรวจสอบรายการสาธารณะ",
+                "reviewWithdrawal": "ตรวจสอบการถอนรายการ",
+                "record": "รายการ {slug} ใน Work {work}",
+                "audience": "บทบาทที่อนุมัติ · {roles}",
+                "shareHelp": "Company SI ใช้ข้อความนี้ได้หนึ่งชั่วโมง สำเนานี้แยกจากเว็บไซต์ หากต้นฉบับเปลี่ยน ให้ถอนรายการที่นี่",
+                "withdrawHelp": "ถอนรายการนี้ออกจาก Company SI โดยไดเรกทอรีจะไม่เปลี่ยนแปลง",
+                "share": "แชร์เป็นเวลาหนึ่งชั่วโมง",
+                "withdraw": "ถอนออกจาก Company SI",
+                "shared": "แชร์รายการกับ Company SI แล้ว",
+                "withdrawn": "ถอนรายการออกจาก Company SI แล้ว",
+                "feedError": "ตรวจสอบรายการหรือการส่งรายการไม่ได้ โปรดตรวจสอบต้นฉบับปัจจุบันแล้วลองอีกครั้ง",
+                "description": "เฉพาะคำถามนี้เท่านั้นที่ส่งไปยัง Company SI คำตอบจะอยู่ที่นี่ได้นานสูงสุดห้านาที และจะถูกล้างเมื่อคุณออกจากหน้านี้",
+                "question": "คำถามถึงองค์กรนี้",
+                "ask": "ถาม Company SI",
+                "manage": "จัดการโมเดลขององค์กร",
+                "refresh": "รีเฟรชโปรไฟล์โมเดล",
+                "noEvidence": "ยังไม่มีบันทึกที่อนุมัติซึ่งรองรับคำตอบได้",
+                "sources": "แหล่งที่มา",
+                "profile": "Qwen4 35B · โครงสร้างพื้นฐานที่อนุมัติแล้ว",
+                "off": "ยกเลิกการเชื่อมต่อ Ever Works",
+                "approve": "ฉันอนุมัติโปรไฟล์โมเดลนี้สำหรับองค์กร ซึ่งอาจส่งผลต่อแอปอื่นที่เชื่อมต่ออยู่และอาจมีค่าประมวลผล",
+                "disconnect": "ยกเลิกการเชื่อมต่อ Ever Works กับ Company SI โดยแอปอื่นที่เชื่อมต่ออยู่จะยังคงมีสิทธิ์เข้าถึง",
+                "save": "ใช้การเปลี่ยนแปลง",
+                "saved": "บันทึกการตั้งค่าโมเดลขององค์กรแล้ว",
+                "askError": "ไม่ได้รับคำตอบ โปรดตรวจสอบการเป็นสมาชิกองค์กรของคุณและการเชื่อมต่อ Company SI",
+                "managementError": "โหลดหรืออัปเดตการตั้งค่าโมเดลไม่ได้ ผู้ดูแลองค์กรสามารถรีเฟรชโปรไฟล์ที่อนุมัติแล้วและลองอีกครั้งได้"
+            },
+            "loading": "กำลังโหลด…",
+            "selectLabel": "องค์กร",
+            "visionLabel": "วิสัยทัศน์",
+            "visionPlaceholder": "เช่น เป็นแพลตฟอร์มที่ทีมขนาดเล็กเลือกใช้เป็นอันดับแรกในการเปิดตัวและขยายธุรกิจที่ขับเคลื่อนด้วย AI",
+            "visionHelp": "แชร์กับเอเจนต์ AI ทุกตัวที่ทำงานในองค์กรนี้ ทั้งการสร้างไอเดีย การรันภารกิจ และงานของเอเจนต์จะได้รับสิ่งนี้เป็นบริบท",
+            "lastUpdated": "อัปเดตวิสัยทัศน์ล่าสุด",
+            "save": "บันทึก",
+            "saved": "บันทึกแล้ว",
             "empty": {
-                "title": "No Organization yet",
-                "description": "Create an Organization from the workspace switcher to set a company vision."
+                "title": "ยังไม่มีองค์กร",
+                "description": "สร้างองค์กรจากตัวสลับพื้นที่ทำงานเพื่อกำหนดวิสัยทัศน์ของบริษัท"
             },
             "errors": {
-                "generic": "Failed to save. Please try again."
+                "generic": "บันทึกไม่สำเร็จ โปรดลองอีกครั้ง"
             },
             "mergePolicy": {
-                "title": "Merge policy",
-                "subtitle": "Whether agents may land the pull requests they open in this Organization. Works and Agents underneath can still override any single field."
+                "title": "นโยบายการผสาน",
+                "subtitle": "กำหนดว่าเอเจนต์จะผสานพูลรีเควสต์ที่ตนเปิดในองค์กรนี้ได้หรือไม่ Work และเอเจนต์ที่อยู่ภายใต้องค์กรยังแทนที่ค่าแต่ละช่องได้"
             },
             "members": {
-                "title": "Members",
-                "subtitle": "Invite people to this organization and manage who has access.",
-                "emailLabel": "Email address",
+                "title": "สมาชิก",
+                "subtitle": "เชิญผู้คนเข้าร่วมองค์กรนี้และจัดการว่าใครมีสิทธิ์เข้าถึง",
+                "emailLabel": "ที่อยู่อีเมล",
                 "emailPlaceholder": "colleague@company.com",
-                "inviteCta": "Send invitation",
-                "inviteSent": "Invitation sent to {email}.",
-                "addedDirectly": "{email} already had an account here, so they were added straight away.",
-                "tenantWideNote": "People you invite can see every organization in this workspace, not just this one.",
-                "membersHeading": "Members",
-                "pendingHeading": "Pending invitations",
-                "loading": "Loading…",
-                "noMembers": "No members yet.",
-                "you": "You",
-                "owner": "Owner",
-                "remove": "Remove",
-                "revoke": "Revoke",
-                "memberRemoved": "Member removed.",
-                "invitationRevoked": "Invitation revoked.",
+                "inviteCta": "ส่งคำเชิญ",
+                "inviteSent": "ส่งคำเชิญไปยัง {email} แล้ว",
+                "addedDirectly": "{email} มีบัญชีที่นี่อยู่แล้ว จึงเพิ่มเข้ามาทันที",
+                "tenantWideNote": "ผู้ที่คุณเชิญจะเห็นทุกองค์กรในพื้นที่ทำงานนี้ ไม่ใช่แค่องค์กรนี้",
+                "membersHeading": "สมาชิก",
+                "pendingHeading": "คำเชิญที่รอดำเนินการ",
+                "loading": "กำลังโหลด…",
+                "noMembers": "ยังไม่มีสมาชิก",
+                "you": "คุณ",
+                "owner": "เจ้าของ",
+                "remove": "นำออก",
+                "revoke": "เพิกถอน",
+                "memberRemoved": "นำสมาชิกออกแล้ว",
+                "invitationRevoked": "เพิกถอนคำเชิญแล้ว",
                 "errors": {
-                    "invitation_already_pending": "That address already has a pending invitation. Revoke it first to send a new one.",
-                    "user_already_a_member": "That person is already a member of this organization.",
-                    "invalid_email": "That does not look like a valid email address.",
-                    "organization_has_no_tenant": "This organization is not fully set up yet, so it cannot accept members.",
-                    "unknown": "Could not send the invitation. Please try again.",
-                    "removeFailed": "Could not remove that member. Please try again.",
-                    "revokeFailed": "Could not revoke that invitation. Please try again."
+                    "invitation_already_pending": "ที่อยู่นี้มีคำเชิญที่รอดำเนินการอยู่แล้ว โปรดเพิกถอนก่อนส่งคำเชิญใหม่",
+                    "user_already_a_member": "บุคคลนี้เป็นสมาชิกขององค์กรนี้อยู่แล้ว",
+                    "invalid_email": "ดูเหมือนที่อยู่อีเมลนี้จะไม่ถูกต้อง",
+                    "organization_has_no_tenant": "องค์กรนี้ยังตั้งค่าไม่เสร็จสมบูรณ์ จึงยังรับสมาชิกไม่ได้",
+                    "unknown": "ส่งคำเชิญไม่ได้ โปรดลองอีกครั้ง",
+                    "removeFailed": "นำสมาชิกคนนี้ออกไม่ได้ โปรดลองอีกครั้ง",
+                    "revokeFailed": "เพิกถอนคำเชิญนี้ไม่ได้ โปรดลองอีกครั้ง"
                 }
             }
         },
@@ -13409,26 +13635,26 @@
             "lostAccess": "คุณไม่มีสิทธิ์เข้าถึงองค์กรนั้นอีกต่อไป"
         },
         "create": {
-            "visionToggle": "Add company vision (optional)",
-            "visionLabel": "Vision",
-            "visionPlaceholder": "e.g. Become the go-to platform where small teams launch and grow AI-run businesses.",
-            "visionHelp": "Optional. Guides all agents working in this Organization — Idea generation, Mission runs, and agent tasks receive it as context. You can add or edit it later in Settings.",
-            "title": "Create Organization",
-            "description": "Give your Organization a name. We'll allocate a unique slug for its URL.",
-            "nameLabel": "Name",
+            "visionToggle": "เพิ่มวิสัยทัศน์ของบริษัท (ไม่บังคับ)",
+            "visionLabel": "วิสัยทัศน์",
+            "visionPlaceholder": "เช่น เป็นแพลตฟอร์มที่ทีมขนาดเล็กเลือกใช้เป็นอันดับแรกในการเปิดตัวและขยายธุรกิจที่ขับเคลื่อนด้วย AI",
+            "visionHelp": "ไม่บังคับ ใช้เป็นแนวทางให้เอเจนต์ทุกตัวที่ทำงานในองค์กรนี้ ทั้งการสร้างไอเดีย การรันภารกิจ และงานของเอเจนต์จะได้รับสิ่งนี้เป็นบริบท คุณเพิ่มหรือแก้ไขได้ภายหลังในการตั้งค่า",
+            "title": "สร้างองค์กร",
+            "description": "ตั้งชื่อองค์กรของคุณ เราจะจัดสรร slug ที่ไม่ซ้ำกันสำหรับ URL ขององค์กร",
+            "nameLabel": "ชื่อ",
             "namePlaceholder": "Acme Inc.",
             "slugPreview": "Slug:",
-            "slugChecking": "Checking availability…",
-            "slugAvailable": "Available",
-            "slugTaken": "Taken, try: {suggestion}",
-            "slugTakenNoSuggestion": "That slug is taken",
-            "slugCheckError": "Couldn't check availability — you can still submit",
-            "submit": "Create",
-            "cancel": "Cancel",
+            "slugChecking": "กำลังตรวจสอบว่าใช้ได้หรือไม่…",
+            "slugAvailable": "ใช้ได้",
+            "slugTaken": "มีผู้ใช้แล้ว ลองใช้: {suggestion}",
+            "slugTakenNoSuggestion": "slug นี้มีผู้ใช้แล้ว",
+            "slugCheckError": "ตรวจสอบไม่ได้ว่าใช้ได้หรือไม่ แต่คุณยังส่งได้",
+            "submit": "สร้าง",
+            "cancel": "ยกเลิก",
             "errors": {
-                "nameRequired": "Name is required",
-                "nameTooLong": "Name must be 200 characters or fewer",
-                "generic": "Failed to create Organization"
+                "nameRequired": "ต้องระบุชื่อ",
+                "nameTooLong": "ชื่อต้องยาวไม่เกิน 200 อักขระ",
+                "generic": "สร้างองค์กรไม่สำเร็จ"
             },
             "templates": {
                 "label": "เริ่มจาก",
@@ -13440,40 +13666,40 @@
             }
         },
         "upgrade": {
-            "title": "Move your existing items?",
-            "description": "You can pull your existing work into this Organization, or start it empty.",
-            "upgradeOption": "Move existing items",
-            "upgradeHelp": "Recommended. Your missions, ideas, and works move into this Organization.",
-            "emptyOption": "Start empty",
-            "emptyHelp": "Keep your existing items in your personal account. This Organization starts fresh.",
-            "confirm": "Continue",
-            "cancel": "Cancel",
+            "title": "ย้ายรายการที่มีอยู่ของคุณหรือไม่",
+            "description": "คุณย้ายงานที่มีอยู่เข้ามาในองค์กรนี้ หรือเริ่มต้นแบบว่างเปล่าก็ได้",
+            "upgradeOption": "ย้ายรายการที่มีอยู่",
+            "upgradeHelp": "แนะนำ ภารกิจ ไอเดีย และ Work ของคุณจะย้ายเข้ามาในองค์กรนี้",
+            "emptyOption": "เริ่มต้นแบบว่างเปล่า",
+            "emptyHelp": "เก็บรายการที่มีอยู่ไว้ในบัญชีส่วนตัวของคุณ องค์กรนี้จะเริ่มต้นใหม่ทั้งหมด",
+            "confirm": "ดำเนินการต่อ",
+            "cancel": "ยกเลิก",
             "errors": {
-                "notAvailable": "Move isn't available for this Organization — your existing items will stay in your personal account.",
-                "generic": "Failed to move your existing items"
+                "notAvailable": "ย้ายรายการเข้าองค์กรนี้ไม่ได้ รายการที่มีอยู่จะยังคงอยู่ในบัญชีส่วนตัวของคุณ",
+                "generic": "ย้ายรายการที่มีอยู่ของคุณไม่สำเร็จ"
             }
         },
         "registerCompany": {
-            "title": "Register Company",
-            "description": "Register a new legal entity. We'll create an Organization in your account so you can run Missions, Ideas, and Works under it.",
-            "nameLabel": "Company name",
+            "title": "จดทะเบียนบริษัท",
+            "description": "จดทะเบียนนิติบุคคลใหม่ เราจะสร้างองค์กรในบัญชีของคุณเพื่อให้คุณดำเนินภารกิจ ไอเดีย และ Work ภายใต้องค์กรนั้นได้",
+            "nameLabel": "ชื่อบริษัท",
             "namePlaceholder": "Acme Inc.",
-            "countryCodeLabel": "Country (ISO 3166-1)",
+            "countryCodeLabel": "ประเทศ (ISO 3166-1)",
             "countryCodePlaceholder": "US",
-            "helpProviderManual": "Manual registration for v1. Stripe Atlas integration is coming — your Organization will be linked automatically once it ships.",
-            "submit": "Register",
-            "cancel": "Cancel",
+            "helpProviderManual": "v1 เป็นการจดทะเบียนด้วยตนเอง การเชื่อมต่อกับ Stripe Atlas กำลังจะมา องค์กรของคุณจะเชื่อมโยงโดยอัตโนมัติเมื่อเปิดให้ใช้งาน",
+            "submit": "จดทะเบียน",
+            "cancel": "ยกเลิก",
             "errors": {
-                "nameRequired": "Company name is required",
-                "nameTooLong": "Company name must be 200 characters or fewer",
-                "countryCodeInvalid": "Country code must be a 2-letter ISO 3166-1 code (e.g. US, DE)",
-                "generic": "Failed to register company"
+                "nameRequired": "ต้องระบุชื่อบริษัท",
+                "nameTooLong": "ชื่อบริษัทต้องยาวไม่เกิน 200 อักขระ",
+                "countryCodeInvalid": "รหัสประเทศต้องเป็นรหัส ISO 3166-1 แบบ 2 ตัวอักษร (เช่น US, DE)",
+                "generic": "จดทะเบียนบริษัทไม่สำเร็จ"
             }
         },
         "banner": {
-            "title": "Create your first Organization",
-            "description": "Organize your work, share with teammates, and collaborate as a team.",
-            "cta": "Create Organization"
+            "title": "สร้างองค์กรแรกของคุณ",
+            "description": "จัดระเบียบงานของคุณ แชร์กับเพื่อนร่วมทีม และทำงานร่วมกันเป็นทีม",
+            "cta": "สร้างองค์กร"
         }
     },
     "notifications-v2": {
@@ -13585,24 +13811,94 @@
             }
         },
         "preferences": {
-            "title": "Notification Preferences",
+            "title": "การตั้งค่าการแจ้งเตือน",
             "subtitle": "Pick which channels deliver each event. In-app delivery is always on.",
             "empty": "No event types registered yet. Producers will populate the registry on first emission.",
             "columns": {
-                "event": "Event",
-                "inApp": "In-app"
+                "event": "เหตุการณ์",
+                "inApp": "ในแอป",
+                "email": "อีเมล",
+                "overflow": "อีก {count} ช่อง",
+                "emailUnverified": "ยังไม่ยืนยัน",
+                "verifyEmail": "ยืนยันเลย →",
+                "emailNotConfigured": "ยังไม่ได้ตั้งค่าในพื้นที่ทำงานนี้",
+                "channelDisabled": "ปิดใช้งานอยู่: ระบบจะข้ามการส่ง"
             },
             "quietHours": {
                 "title": "Quiet hours",
-                "start": "Start",
-                "end": "End",
-                "timezone": "Timezone"
+                "start": "เริ่ม",
+                "end": "สิ้นสุด",
+                "timezone": "Timezone",
+                "empty": "ช่วงเวลาห้ามรบกวน: ยังไม่ได้ตั้ง",
+                "preset": "ตั้งเป็น 22:00 – 07:00",
+                "set": "ช่วงเวลาห้ามรบกวน: {start} – {end} ({timezone})",
+                "change": "เปลี่ยน",
+                "clear": "ล้าง",
+                "save": "บันทึก",
+                "cancel": "ยกเลิก",
+                "urgentBypass": "ให้เหตุการณ์เร่งด่วนทั้งหมดแจ้งเตือนได้ในช่วงเวลาห้ามรบกวน",
+                "urgentBypassHint": "เมื่อปิด: ในช่วงเวลาห้ามรบกวน จะมีเฉพาะการแจ้งเตือนที่ส่งถึงคุณได้เสมออยู่แล้วเท่านั้นที่ยังส่งถึงคุณ ส่วนอีเมลและข้อความแชทอื่นๆ ทั้งหมดจะรอจนกว่าช่วงเวลาห้ามรบกวนจะสิ้นสุด"
             },
             "mute": {
                 "title": "Mute category",
                 "until": "Mute until",
-                "muted": "Muted",
-                "unmute": "Unmute"
+                "muted": "ปิดเสียงอยู่",
+                "unmute": "เปิดเสียง"
+            },
+            "intro": "เราจะรบกวนคุณเฉพาะเรื่องที่มีแต่คุณเท่านั้นที่ปลดล็อกได้ เรื่องอื่นทั้งหมดยังดูได้ในฟีดสดและในสรุปของคุณ",
+            "retry": "ลองอีกครั้ง",
+            "switchLabel": "{event} → {column}",
+            "groups": {
+                "needsYou": "รอคุณดำเนินการ",
+                "needsYouHint": "เราจะรบกวนคุณด้วยเรื่องเหล่านี้",
+                "signals": "สัญญาณ",
+                "signalsHint": "น่ารู้ แต่ไม่ถึงกับต้องส่งอีเมลมารบกวน",
+                "routine": "เรื่องประจำ",
+                "routineHint": "ดูได้อยู่แล้วในส่วนอื่นของผลิตภัณฑ์",
+                "digest": "สรุป"
+            },
+            "rowState": {
+                "saving": "กำลังบันทึก…",
+                "saved": "บันทึกแล้ว",
+                "failed": "บันทึกไม่สำเร็จ",
+                "retry": "ลองอีกครั้ง",
+                "locked": "แสดงในแอปเสมอ",
+                "emailProfile": "อีเมลแจ้งเตือนงบประมาณเป็นไปตามการตั้งค่าในโปรไฟล์ของคุณ",
+                "muted": "ปิดเสียงถึง {time}"
+            },
+            "alternativeSurface": {
+                "liveFeedRunsHome": "ดูได้ในฟีดสด หน้าการรัน และหน้าหลัก",
+                "liveFeedWorkActivity": "ดูได้ในฟีดสดและในกิจกรรมของ Work"
+            },
+            "reset": {
+                "button": "รีเซ็ตเป็นค่าที่แนะนำ",
+                "dialogTitle": "รีเซ็ตเป็นค่าที่แนะนำหรือไม่",
+                "dialogBody": "{count} จาก {total} แถวจะเปลี่ยนกลับเป็นค่าที่แนะนำ ช่วงเวลาห้ามรบกวนและช่องที่คุณเชื่อมต่อไว้จะไม่ได้รับผลกระทบ",
+                "confirm": "รีเซ็ต",
+                "cancel": "ยกเลิก"
+            },
+            "overflow": {
+                "title": "ช่องอื่นๆ สำหรับ {event}",
+                "used": "ใช้แล้ว {used} จาก {max} ปลายทาง",
+                "done": "เสร็จสิ้น"
+            },
+            "links": {
+                "connectChannel": "อยากรับทางช่องแชทด้วยไหม เชื่อมต่อช่อง →",
+                "changeCadence": "เปลี่ยนความถี่ในการส่ง →"
+            },
+            "errors": {
+                "load": "โหลดการตั้งค่าการแจ้งเตือนของคุณไม่สำเร็จ ยังไม่มีอะไรเปลี่ยนแปลง",
+                "tooManyTargets": "เหตุการณ์หนึ่งส่งได้สูงสุด {max} ที่ ปิดสักที่หนึ่งก่อน",
+                "channelRemoved": "มีช่องหนึ่งที่ไม่มีอยู่แล้ว คอลัมน์ของช่องนั้นถูกนำออกแล้ว ตัวเลือกอื่นของคุณยังเหมือนเดิม"
+            },
+            "emptyState": {
+                "title": "ยังไม่มีอะไรให้ตั้งค่า",
+                "body": "พื้นที่ทำงานนี้ไม่มีเหตุการณ์ที่ลงทะเบียนไว้ จึงไม่มีอะไรให้ส่งต่อ ทุกสิ่งที่เอเจนต์ของคุณทำยังคงอยู่ในฟีดสด",
+                "openFeed": "เปิดฟีดสด →"
+            },
+            "announce": {
+                "saved": "บันทึกแล้ว",
+                "failed": "บันทึก {event} ไม่สำเร็จ"
             }
         },
         "inbox": {
@@ -13645,6 +13941,38 @@
                 "bodyRequired": "Message body is required.",
                 "sendFailed": "Send failed."
             }
+        }
+    },
+    "recordVisibility": {
+        "tabs": {
+            "label": "แสดง",
+            "mine": "ของฉัน",
+            "shared": "แชร์กับฉัน",
+            "organization": "องค์กร"
+        },
+        "control": {
+            "label": "การมองเห็น",
+            "automatic": "อัตโนมัติ",
+            "automaticWith": "อัตโนมัติ ({value})",
+            "private": "ส่วนตัว",
+            "team": "ทีม",
+            "organization": "องค์กร",
+            "automaticHint": "ทีมมองเห็นได้ขณะที่รายการนี้อยู่ในทีม มิฉะนั้นทั้งองค์กรจะมองเห็นได้",
+            "privateHint": "เฉพาะคุณและผู้ที่มีส่วนร่วมเท่านั้น",
+            "teamHint": "รวมถึงสมาชิกของทีมและของ Work ที่รายการนี้สังกัดด้วย",
+            "organizationHint": "ทุกคนในองค์กร",
+            "saving": "กำลังบันทึก…",
+            "error": "เปลี่ยนการมองเห็นไม่สำเร็จ",
+            "loadError": "โหลดการมองเห็นไม่สำเร็จ"
+        },
+        "teams": {
+            "label": "ทีม",
+            "none": "องค์กรนี้ยังไม่มีทีม",
+            "noneSet": "ไม่ได้อยู่ในทีมใด",
+            "count": "อยู่ใน {count, plural, other {# ทีม}}",
+            "save": "บันทึกทีม",
+            "saved": "บันทึกทีมแล้ว",
+            "error": "บันทึกทีมไม่สำเร็จ"
         }
     },
     "fleet": {
@@ -15408,6 +15736,44 @@
             "save": "บันทึกบัญชีของฉัน",
             "confirm": "ออกจากระบบต่อ",
             "cancel": "ยกเลิก"
+        }
+    },
+    "demo": {
+        "login": {
+            "title": "ลองใช้ Ever Works โดยไม่ต้องสมัครสมาชิก",
+            "start": "เริ่มเดโม",
+            "starting": "กำลังเริ่มเดโมของคุณ…",
+            "note": "พื้นที่ทำงานเดโมส่วนตัวของคุณจะถูกลบหลังจาก {hours} ชั่วโมง AI ทำงานบนโมเดลฟรีและอาจช้ากว่าปกติ",
+            "sample": "ดูเว็บไซต์ที่ Ever Works สร้างขึ้น",
+            "expired": "พื้นที่ทำงานเดโมของคุณหมดอายุแล้ว เริ่มพื้นที่ทำงานใหม่ได้เลย",
+            "operatorLogin": "เข้าสู่ระบบสำหรับผู้ดูแลระบบ",
+            "errors": {
+                "full": "ขณะนี้เดโมเต็มแล้ว โปรดลองอีกครั้งในอีกไม่กี่นาที",
+                "throttled": "ลองหลายครั้งเกินไป โปรดลองอีกครั้งในอีกสักครู่",
+                "captcha": "เราตรวจสอบเบราว์เซอร์ของคุณไม่สำเร็จ โปรดลองอีกครั้ง",
+                "generic": "เริ่มเดโมไม่สำเร็จ โปรดลองอีกครั้ง"
+            }
+        },
+        "strip": {
+            "message": "คุณกำลังใช้บัญชีเดโม คิดว่าซอฟต์แวร์ของเรามีประโยชน์ไหม",
+            "signUp": "คลิกที่นี่เพื่อสมัครสมาชิก",
+            "afterSignUp": "แล้วเริ่มใช้งานได้ฟรี!",
+            "expires": "พื้นที่ทำงานเดโมจะหมดอายุใน {hours} ชม.",
+            "expiresSoon": "พื้นที่ทำงานเดโมจะหมดอายุในไม่ถึง 1 ชม.",
+            "quotaExhausted": "AI แบบสดของวันนี้ถูกใช้หมดแล้ว ลองดูตัวอย่างที่บันทึกไว้"
+        },
+        "errors": {
+            "disabled": "ใช้ไม่ได้ในเดโม สมัครสมาชิกเพื่อใช้งาน",
+            "aiQuota": "โควตา AI ฟรีของเดโมสำหรับวันนี้หมดแล้ว สมัครสมาชิกที่ {signUpHost} เพื่อใช้งานต่อ",
+            "aiQuotaSandbox": "พื้นที่ทำงานเดโมนี้ใช้คำขอ AI ฟรีครบแล้ว สมัครสมาชิกที่ {signUpHost} เพื่อใช้งานต่อ",
+            "aiBusy": "AI ของเดโมกำลังไม่ว่าง ลองอีกครั้งในอีกไม่กี่วินาที",
+            "modelUnavailable": "โมเดล AI ของเดโมใช้งานไม่ได้ชั่วคราว โปรดลองอีกครั้งภายหลัง"
+        },
+        "register": {
+            "title": "สร้างบัญชี",
+            "body": "บัญชีสร้างได้ในแอปหลักของ Ever Works คุณลองใช้เดโมนี้ได้โดยไม่ต้องมีบัญชี",
+            "signUp": "สมัครสมาชิกบน Ever Works",
+            "orTry": "หรือแค่ลองดูรอบๆ ก่อน"
         }
     },
     "claim": {

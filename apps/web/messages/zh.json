@@ -316,6 +316,92 @@
                 "retry": "重试"
             },
             "pendingExpired": "耗时过长。请重新开始。"
+        },
+        "deleteAccount": {
+            "request": {
+                "title": "删除您的账户",
+                "subtitle": "我们会通过电子邮件向您发送确认链接。在您打开链接并确认之前，不会删除任何内容。",
+                "whatHappensTitle": "操作流程",
+                "whatHappens": [
+                    "输入您账户的电子邮件地址。",
+                    "打开我们发送给您的链接。该链接只能使用一次，并将在 30 分钟后失效。",
+                    "查看将被删除的内容，然后确认。"
+                ],
+                "form": {
+                    "email": {
+                        "label": "电子邮件地址",
+                        "placeholder": "you@example.com"
+                    },
+                    "submit": "将删除链接发送到我的邮箱",
+                    "submitting": "正在发送..."
+                },
+                "signedInHint": "已经登录？您也可以在设置 → 危险区域中删除账户。",
+                "backToLogin": "返回登录",
+                "successTitle": "请查看您的收件箱",
+                "successSubtitle": "打开邮件中的链接以完成操作。",
+                "successMessage": "如果存在与 {email} 对应的账户，我们已向该地址发送了用于删除账户的链接。",
+                "successExpiry": "该链接只能使用一次，并将在 30 分钟后失效。如果再次请求，新链接将取代之前的链接。",
+                "checkSpam": "没有收到邮件？请检查垃圾邮件文件夹，或在几分钟后再次请求。",
+                "errors": {
+                    "invalidEmail": "请输入有效的电子邮件地址。",
+                    "tooManyRequests": "请求次数过多。请等待一分钟后重试。",
+                    "failed": "无法发送请求。请重试。"
+                }
+            },
+            "confirm": {
+                "title": "删除您的账户",
+                "subtitle": "账户：{email}。请查看将被删除的内容，然后确认。",
+                "loading": "正在检查您的链接...",
+                "invalidTitle": "此链接已无法使用",
+                "invalidSubtitle": "删除链接只能使用一次，并在 30 分钟后失效。",
+                "requestNewLink": "获取新链接",
+                "deletedTitle": "您的账户已删除",
+                "deletedSubtitle": "感谢您使用 Ever Works。",
+                "deletedMessage": "您的账户及其个人数据已删除，所有会话均已退出登录。我们已向您的电子邮件地址发送了确认邮件。",
+                "deletedKept": "我们只保留必须保留的内容：支付服务商处的发票，以及本次删除的记录，该记录不含明文的姓名或电子邮件地址。",
+                "goodbyeLink": "创建新账户",
+                "expiresAt": "此链接将于 {time} 失效。",
+                "typeToConfirm": "输入 {word} 以确认",
+                "confirmButton": "永久删除我的账户",
+                "deleting": "正在删除...",
+                "keepAccount": "保留我的账户",
+                "errors": {
+                    "missingToken": "此链接不完整。请重新打开邮件中的链接，或获取新链接。",
+                    "linkInvalid": "此链接无效或已过期。请获取新链接。",
+                    "tooManyRequests": "尝试次数过多。请等待一分钟后重试。",
+                    "billingCancelFailed": "我们无法在支付服务商处取消您的订阅，因此未删除任何内容。请在几分钟后重试。",
+                    "failed": "无法删除该账户。请重试，或联系支持团队。"
+                }
+            },
+            "summary": {
+                "deletedTitle": "将永久删除",
+                "profile": "您的账户、个人资料、登录方式和设置",
+                "works": "{count, plural, =0 {无 Work} other {# 个 Work 及其中的所有内容}}",
+                "apiKeys": "{count, plural, =0 {无 API 密钥} other {# 个 API 密钥}}，以及所有会话（您将在所有设备上退出登录）",
+                "subscription": "您的订阅将被取消，之后不再收取任何费用",
+                "files": "您上传的文件、通知、偏好设置和活动历史记录",
+                "workspaceTitle": "{name}：您是{role}",
+                "roles": {
+                    "OWNER": "所有者",
+                    "ADMIN": "管理员",
+                    "MEMBER": "成员"
+                },
+                "organizations": "组织：{names}",
+                "outcome": {
+                    "workspaceDeleted": "您是唯一的成员：该工作区、其中的组织及其全部内容都将被删除。",
+                    "workspaceTransferred": "{count, plural, other {还有 # 人在此工作}}。工作区及其内容将会保留，{newOwner} 将成为其所有者。只有您自己的账户和个人数据会被删除。",
+                    "accountRemoved": "您将离开此工作区。您在其中创建的内容会留在工作区，并移交给其所有者；您的成员身份和个人数据将被删除。"
+                },
+                "soleOwnerWarning": "您是唯一的所有者。所有权以及对账单和成员的控制权将转移给 {newOwner}。如果您想另选他人，请在删除账户之前先行更换。",
+                "worksKept": "{count, plural, other {您创建的 # 个 Work}}将随未被删除的工作区一起保留。",
+                "keptTitle": "将会保留",
+                "kept": {
+                    "invoices": "发票和付款记录，由我们的支付服务商依法保存",
+                    "audit": "本次删除的记录：您电子邮件地址的单向哈希值、日期和数量，不含姓名，也不含邮件地址",
+                    "backups": "加密备份，直至被后续备份轮换替代",
+                    "repositories": "您自己的 GitHub 账户中的 Git 仓库：它们归您所有，存放在 GitHub 上"
+                }
+            }
         }
     },
     "onboarding": {
@@ -361,7 +447,7 @@
             "noSettings": "此插件无需配置。",
             "getTokenPrompt": "首先创建令牌，然后粘贴到下方并保存以验证连接。",
             "loadingStatus": "正在加载连接状态...",
-            "setupGuide": "Setup guide"
+            "setupGuide": "设置指南"
         },
         "plugins": {
             "byokDescription": "连接您自己的密钥以解锁完整配置。",
@@ -551,114 +637,189 @@
                 }
             }
         },
+        "rosterStep": {
+            "title": "您的代理",
+            "subtitle": "根据您提供的信息，我们准备了一支可以直接上手的团队。名称可以随意修改，不需要的可以去掉，缺少的可以补上。",
+            "loading": "正在确定您需要哪些代理…",
+            "loadFailed": "无法加载初始团队名单。您可以稍后在“代理”中设置代理。",
+            "coordinatorChip": "协调者",
+            "addLane": "添加工作领域",
+            "addLaneFull": "一次最多设置 8 个代理。您可以随时在“代理”中添加更多。",
+            "remove": "移除",
+            "guardrailNotice": "其中每个代理在发送、支出或发布任何内容之前，都会先征求您的同意。以后您可以逐个代理放宽这一限制。",
+            "primary": "创建我的代理",
+            "nameRequired": "请为这个代理命名",
+            "nameTooLong": "名称最多 60 个字符",
+            "noRolesNotice": "我们为您选了一个起点，您可以随意更改。",
+            "readOnlyNotice": "此操作需要由有权添加代理的人来完成。",
+            "provisionFailed": "无法开始设置您的代理。请重试。",
+            "lanes": {
+                "coordination": "协调",
+                "research": "研究",
+                "content": "内容",
+                "outreach": "外联",
+                "visibility": "搜索可见度",
+                "social": "社交媒体",
+                "marketWatch": "市场观察"
+            },
+            "blurbs": {
+                "coordination": "接下您交办的任何事情，判断该由谁来做，不明确时会询问您。",
+                "research": "深入研究问题，并把发现整理成文。",
+                "content": "撰写文案和长文的草稿。始终只是草稿，从不发布。",
+                "outreach": "撰写首条消息和后续跟进消息，由您来发送。",
+                "visibility": "检查您的页面是否容易被找到，并提出改进建议。",
+                "social": "按照您批准的日历规划并起草帖子。",
+                "marketWatch": "关注行业动态，并指出发生的变化。"
+            }
+        },
+        "provisioning": {
+            "working": "正在设置您的代理…",
+            "readyTitle": "您的代理已准备就绪",
+            "progress": "{done} / {total}",
+            "hint": "大约需要一分钟。您可以继续操作，我们会在后台完成设置。",
+            "meetThem": "认识您的代理",
+            "renamed": "已命名为 {finalName}，因为您已有 {requestedName}",
+            "partialTitle": "已设置 {done} 个代理，共 {total} 个",
+            "partialBody": "您的套餐还可容纳 {remaining} 个代理。已创建的代理可以开始工作了。",
+            "finishNow": "完成设置",
+            "failedTitle": "无法设置您的代理",
+            "failedBody": "没有创建任何内容，因此也没有留下半成品。请重试，或者先继续，稍后在“代理”中设置。",
+            "retry": "重试",
+            "stalledTitle": "所需时间比平时长",
+            "stalledBody": "到目前为止已设置 {done} 个，共 {total} 个。没有丢失任何内容，重试会从中断处继续。",
+            "keepWaiting": "继续等待",
+            "outcomes": {
+                "created": "已创建",
+                "reused": "已复用：您原本就有这个代理",
+                "skippedNoSeat": "您的套餐席位不足",
+                "pending": "未尝试",
+                "working": "正在设置…",
+                "binding": "正在附加技能…"
+            },
+            "failures": {
+                "nameUnavailable": "找不到可用的名称",
+                "noSeat": "您的套餐席位不足",
+                "permissionDenied": "您没有添加代理的权限",
+                "timedOut": "耗时过长，请重试",
+                "unknown": "我们这边出了问题"
+            }
+        },
+        "introduction": {
+            "title": "认识您的代理",
+            "reportsTo": "向 {name} 汇报",
+            "everyoneReportsTo": "以下所有代理都向 {name} 汇报。",
+            "skills": "技能：{list}",
+            "guardrailNotice": "没有任何代理会自行采取行动。它们提出建议，由您批准。",
+            "gotIt": "知道了"
+        },
         "communicationStep": {
-            "title": "Communication",
-            "description": "Connect the chat workspaces your team lives in. Mention the Ever Works bot to chat, build, and follow your Works without leaving the conversation.",
+            "title": "沟通",
+            "description": "连接您团队日常使用的聊天工作区。@提及 Ever Works 机器人，无需离开对话即可聊天、构建并关注您的 Works。",
             "slack": {
                 "name": "Slack",
-                "description": "Install the Ever Works app for Slack: mention the bot to chat with the platform, ingest channel activity into Memory and Activities, and get replies in-thread.",
-                "action": "Connect Slack",
-                "close": "Close",
-                "enable": "Enable Slack",
-                "enabled": "Slack is connected",
-                "enabledToast": "Slack connected",
-                "enableFailed": "Could not enable Slack. Please try again.",
-                "advancedSettings": "Advanced settings"
+                "description": "安装适用于 Slack 的 Ever Works 应用：@提及机器人即可与平台聊天，将频道动态导入记忆和活动，并在消息列中收到回复。",
+                "action": "连接 Slack",
+                "close": "关闭",
+                "enable": "启用 Slack",
+                "enabled": "Slack 已连接",
+                "enabledToast": "已连接 Slack",
+                "enableFailed": "无法启用 Slack。请重试。",
+                "advancedSettings": "高级设置"
             },
             "discord": {
                 "name": "Discord",
-                "description": "The Ever Works app for Discord is on the way.",
-                "comingSoon": "Coming soon"
+                "description": "适用于 Discord 的 Ever Works 应用正在准备中。",
+                "comingSoon": "即将推出"
             },
-            "skipHint": "You can connect these anytime from Settings → Plugins."
+            "skipHint": "您可以随时在 设置 → 插件 中连接这些应用。"
         },
         "profileStep": {
-            "title": "What do you do",
-            "description": "Tell us about your role and team so we can suggest better starting points — pick as many roles as apply. Nothing is hidden based on your answers.",
-            "rolesLabel": "Your roles",
-            "teamSizeLabel": "Team size",
+            "title": "您从事什么工作？",
+            "description": "请告诉我们您的角色和团队情况，以便我们推荐更合适的起点。凡是符合的角色都可以选。我们不会根据您的回答隐藏任何内容。",
+            "rolesLabel": "您的角色",
+            "teamSizeLabel": "团队规模",
             "roles": {
                 "founder-ceo": {
-                    "label": "Founder / CEO",
-                    "description": "I run the company and wear many hats"
+                    "label": "创始人 / CEO",
+                    "description": "我经营公司，身兼数职"
                 },
                 "engineering": {
-                    "label": "Engineering",
-                    "description": "I build and ship software"
+                    "label": "工程研发",
+                    "description": "我开发并交付软件"
                 },
                 "product": {
-                    "label": "Product",
-                    "description": "I define what we build and why"
+                    "label": "产品",
+                    "description": "我决定做什么以及为什么做"
                 },
                 "marketing": {
-                    "label": "Marketing",
-                    "description": "I grow awareness, content, and campaigns"
+                    "label": "市场营销",
+                    "description": "我负责提升知名度，拓展内容和营销活动"
                 },
                 "sales": {
-                    "label": "Sales",
-                    "description": "I find, pitch, and close customers"
+                    "label": "销售",
+                    "description": "我寻找客户、推介方案并促成签约"
                 },
                 "consultant": {
-                    "label": "Consultant",
-                    "description": "I deliver projects and advice for clients"
+                    "label": "顾问",
+                    "description": "我为客户交付项目并提供建议"
                 },
                 "research": {
-                    "label": "Research",
-                    "description": "I investigate, analyze, and synthesize"
+                    "label": "研究",
+                    "description": "我负责调查、分析和归纳"
                 },
                 "operations": {
-                    "label": "Operations",
-                    "description": "I keep the business running smoothly"
+                    "label": "运营",
+                    "description": "我确保业务顺畅运转"
                 },
                 "support": {
-                    "label": "Support",
-                    "description": "I help customers succeed and resolve issues"
+                    "label": "客户支持",
+                    "description": "我帮助客户取得成功并解决问题"
                 },
                 "finance": {
-                    "label": "Finance",
-                    "description": "I manage budgets, billing, and reporting"
+                    "label": "财务",
+                    "description": "我管理预算、账单和报告"
                 },
                 "hr": {
-                    "label": "HR",
-                    "description": "I hire, onboard, and support our people"
+                    "label": "人力资源",
+                    "description": "我负责招聘、入职和员工支持"
                 },
                 "legal": {
-                    "label": "Legal",
-                    "description": "I handle contracts, compliance, and policy"
+                    "label": "法务",
+                    "description": "我负责合同、合规和政策事务"
                 },
                 "education": {
-                    "label": "Education",
-                    "description": "I teach, train, or create learning content"
+                    "label": "教育",
+                    "description": "我从事教学、培训或学习内容制作"
                 },
                 "other": {
-                    "label": "Other",
-                    "description": "Something else — tell us more later"
+                    "label": "其他",
+                    "description": "其他工作，以后再告诉我们详情"
                 }
             },
             "teamSizes": {
-                "solo": "Solo",
-                "small-2-10": "Small (2–10)",
-                "mid-11-50": "Mid (11–50)",
-                "large-51-200": "Large (51–200)",
-                "enterprise-200-plus": "Enterprise (200+)"
+                "solo": "仅自己",
+                "small-2-10": "小型（2–10 人）",
+                "mid-11-50": "中型（11–50 人）",
+                "large-51-200": "大型（51–200 人）",
+                "enterprise-200-plus": "企业级（200 人以上）"
             },
             "suggestions": {
-                "title": "Suggested agents for you",
-                "description": "Based on your roles — create one now, customize it later from Agents.",
-                "create": "Create agent",
-                "creating": "Creating…",
-                "created": "Created",
-                "createdToast": "Agent created — find it under Agents.",
-                "createFailed": "Failed to create the agent. Try again.",
-                "skillsTitle": "Skills that pair with these",
-                "seedAll": "Set up my starter agents",
-                "seeding": "Setting up…",
-                "seedDone": "Set up {count} starter agents — find them under Agents.",
-                "seedAlreadyDone": "Your starter agents are already set up.",
-                "seedPartial": "Set up {created} agents; {failed} could not be created.",
-                "seedFailed": "Could not set up your starter agents. Try again."
+                "title": "为您推荐的代理",
+                "description": "根据您的角色推荐。现在就创建一个，以后可在“代理”中自定义。",
+                "create": "创建代理",
+                "creating": "创建中…",
+                "created": "已创建",
+                "createdToast": "代理已创建，可在“代理”中找到。",
+                "createFailed": "无法创建代理。请重试。",
+                "skillsTitle": "适合搭配使用的技能",
+                "seedAll": "设置我的初始代理",
+                "seeding": "正在设置…",
+                "seedDone": "已设置 {count} 个初始代理，可在“代理”中找到。",
+                "seedAlreadyDone": "您的初始代理已经设置好了。",
+                "seedPartial": "已设置 {created} 个代理；{failed} 个无法创建。",
+                "seedFailed": "无法设置您的初始代理。请重试。"
             },
-            "skipHint": "Optional — skip if you'd rather not say. Your answers only improve suggestions and can be changed later."
+            "skipHint": "选填。如果不想透露，可以跳过。您的回答只用于改进推荐，以后可以更改。"
         }
     },
     "dashboard": {
@@ -13002,16 +13163,21 @@
             "comparisons": "比较",
             "plugins": "插件",
             "templates": "模板",
+            "catalog": "目录",
+            "catalogWorkflows": "工作流",
             "profile": "个人资料",
             "security": "安全",
             "apiKeys": "API 密钥",
             "dangerZone": "危险区域",
             "pluginSettings": "插件设置",
             "discover": "Discover",
-            "billing": "Billing",
-            "usage": "Usage & Credits",
+            "billing": "账单",
+            "usage": "用量与积分",
             "jobRuntime": "Job Runtime",
-            "resendVerification": "Resend Verification Email"
+            "resendVerification": "重新发送验证邮件",
+            "help": "帮助",
+            "deleteAccount": "删除您的账户",
+            "about": "关于"
         }
     },
     "api": {
@@ -13060,8 +13226,10 @@
             "updateFailed": "更新作品失败",
             "invalidGeneratedData": "生成有效作品数据失败",
             "aiGenerationStarted": "作品创建已启动！AI 正在生成内容...",
+            "generationNotStarted": "Work 已创建，但其生成未能启动：{reason}。请打开该 Work 重试。",
             "invalidId": "无效的作品 ID",
             "deleteSuccess": "作品删除成功",
+            "deletePending": "正在删除… 应用正从其运行位置移除。完成后，该 Work 将会消失。",
             "deleteFailed": "删除作品失败",
             "fetchFailed": "获取作品失败",
             "organization": {
@@ -13203,14 +13371,15 @@
             "public": "公开"
         },
         "footer": {
-            "build": "Build",
-            "web": "Web",
-            "api": "API"
+            "build": "构建",
+            "web": "网页端",
+            "api": "API",
+            "about": "关于"
         },
         "markdown": {
-            "showMore": "Show more",
-            "showLess": "Show less",
-            "hint": "Markdown: **bold**, _italic_, lists, `code`, tables and links.",
+            "showMore": "展开更多",
+            "showLess": "收起",
+            "hint": "Markdown：**粗体**、_斜体_、列表、`代码`、表格和链接。",
             "counter": "{count} / {max}",
             "modeLabel": "{field}：编辑器",
             "modeRich": "富文本",
@@ -13237,7 +13406,7 @@
                 "codeBlock": "代码块",
                 "link": "链接"
             },
-            "plainTextFallback": "Shown as plain text: this text is too long or too complex to format safely."
+            "plainTextFallback": "以纯文本显示：此文本过长或过于复杂，无法安全地设置格式。"
         },
         "promptComposer": {
             "status": {
@@ -13329,70 +13498,127 @@
             "empty": "此文件为空。"
         },
         "recordEdit": {
-            "titleLabel": "Title",
-            "descriptionLabel": "Description",
-            "descriptionPlaceholder": "Describe it in Markdown: ## sections, - lists, `code`, [links](https://…)",
-            "save": "Save changes",
-            "saving": "Saving…",
-            "cancel": "Cancel",
-            "titleRequired": "Enter a title.",
-            "titleTooLong": "Keep the title to {max} characters or fewer.",
-            "descriptionRequired": "Enter a description.",
-            "descriptionTooLong": "Keep the description to {max} characters or fewer.",
-            "saveError": "The changes could not be saved. Try again.",
-            "discardConfirm": "Discard your unsaved changes?"
+            "titleLabel": "标题",
+            "descriptionLabel": "描述",
+            "descriptionPlaceholder": "用 Markdown 描述：## 章节、- 列表、`代码`、[链接](https://…)",
+            "save": "保存更改",
+            "saving": "保存中…",
+            "cancel": "取消",
+            "titleRequired": "请输入标题。",
+            "titleTooLong": "标题不得超过 {max} 个字符。",
+            "descriptionRequired": "请输入描述。",
+            "descriptionTooLong": "描述不得超过 {max} 个字符。",
+            "saveError": "无法保存更改。请重试。",
+            "discardConfirm": "要放弃未保存的更改吗？"
         }
     },
     "organizations": {
         "settings": {
-            "title": "Organization",
-            "subtitle": "Manage your Organization's shared context.",
-            "loading": "Loading…",
-            "selectLabel": "Organization",
-            "visionLabel": "Vision",
-            "visionPlaceholder": "e.g. Become the go-to platform where small teams launch and grow AI-run businesses.",
-            "visionHelp": "Shared with every AI agent working in this Organization — Idea generation, Mission runs, and agent tasks all receive it as context.",
-            "lastUpdated": "Vision last updated",
-            "save": "Save",
-            "saved": "Saved",
+            "title": "组织",
+            "subtitle": "管理您组织的共享上下文。",
+            "companySi": {
+                "title": "Company SI",
+                "clear": "清除问题和回答",
+                "expired": "此回答已不可用。请重新提问，以检查当前的访问权限。",
+                "connection": {
+                    "title": "目录连接",
+                    "manage": "管理访问权限",
+                    "refresh": "刷新状态",
+                    "review": "查看条目和权限",
+                    "none": "未连接目录",
+                    "pending": "正在等待 Company SI",
+                    "connected": "连接已登记",
+                    "read": "读取一个已批准的条目",
+                    "ideas": "读取一个条目并提出想法供审核",
+                    "access": "只要此公开条目的版本和权限保持最新，Company SI 就可以读取该条目。",
+                    "option": "允许 Company SI 提出待批准的想法。每项提议都需要单独批准。",
+                    "create": "创建一次性代码",
+                    "copy": "复制一次性代码",
+                    "help": "请在 15 分钟内将此代码粘贴到受信任的 Company SI 设置中。不要将其放入聊天或消息中。",
+                    "copied": "代码已复制",
+                    "manual": "选择并复制一次性代码",
+                    "expired": "代码已过期。请刷新状态以检查连接。",
+                    "resume": "设置完成后请刷新状态。如果代码丢失，请取消设置并重新开始。",
+                    "cancel": "取消设置",
+                    "disconnect": "断开目录连接",
+                    "confirm": "要停止此连接吗？Company SI 将无法再访问该条目。现有的想法会保留在 Ever Works 中。",
+                    "keep": "返回",
+                    "error": "无法验证访问权限。请让组织管理员刷新状态。"
+                },
+                "catalog": "目录证据",
+                "reviewShare": "查看公开条目",
+                "reviewWithdrawal": "查看撤回内容",
+                "record": "Work {work} 中的项目 {slug}",
+                "audience": "已批准的角色 · {roles}",
+                "shareHelp": "Company SI 可以在一小时内使用此文本。此副本独立于网站。如果来源发生变化，请在此处撤回。",
+                "withdrawHelp": "从 Company SI 撤回此条目。目录保持不变。",
+                "share": "共享一小时",
+                "withdraw": "从 Company SI 撤回",
+                "shared": "条目已与 Company SI 共享。",
+                "withdrawn": "条目已从 Company SI 撤回。",
+                "feedError": "无法验证该条目或其传送情况。请查看当前来源后重试。",
+                "description": "只有此问题会发送给 Company SI。回答最多在此保留五分钟，并在您离开此视图时清除。",
+                "question": "向此组织提出的问题",
+                "ask": "询问 Company SI",
+                "manage": "管理组织模型",
+                "refresh": "刷新模型配置文件",
+                "noEvidence": "目前还没有可支持回答的已批准记录。",
+                "sources": "来源",
+                "profile": "Qwen4 35B · 已批准的基础设施",
+                "off": "断开 Ever Works 连接",
+                "approve": "我为该组织批准此模型配置文件。这可能会影响其他已连接的应用，并产生计算费用。",
+                "disconnect": "断开 Ever Works 与 Company SI 的连接。其他已连接的应用将保留其访问权限。",
+                "save": "应用更改",
+                "saved": "组织模型设置已保存。",
+                "askError": "未返回回答。请检查您的组织成员身份和 Company SI 连接。",
+                "managementError": "无法加载或更新模型设置。组织管理员可以刷新已批准的配置文件，然后重试。"
+            },
+            "loading": "加载中…",
+            "selectLabel": "组织",
+            "visionLabel": "愿景",
+            "visionPlaceholder": "例如：成为小型团队创办并发展 AI 运营型企业的首选平台。",
+            "visionHelp": "与在此组织中工作的每个 AI 代理共享。想法生成、Mission 运行和代理任务都会将其作为上下文接收。",
+            "lastUpdated": "愿景上次更新于",
+            "save": "保存",
+            "saved": "已保存",
             "empty": {
-                "title": "No Organization yet",
-                "description": "Create an Organization from the workspace switcher to set a company vision."
+                "title": "还没有组织",
+                "description": "通过工作区切换器创建一个组织，即可设置公司愿景。"
             },
             "errors": {
-                "generic": "Failed to save. Please try again."
+                "generic": "保存失败。请重试。"
             },
             "mergePolicy": {
-                "title": "Merge policy",
-                "subtitle": "Whether agents may land the pull requests they open in this Organization. Works and Agents underneath can still override any single field."
+                "title": "合并策略",
+                "subtitle": "决定代理能否在此组织中合并自己创建的拉取请求。其下的 Work 和代理仍可单独覆盖任意字段。"
             },
             "members": {
-                "title": "Members",
-                "subtitle": "Invite people to this organization and manage who has access.",
-                "emailLabel": "Email address",
+                "title": "成员",
+                "subtitle": "邀请他人加入此组织，并管理谁拥有访问权限。",
+                "emailLabel": "电子邮件地址",
                 "emailPlaceholder": "colleague@company.com",
-                "inviteCta": "Send invitation",
-                "inviteSent": "Invitation sent to {email}.",
-                "addedDirectly": "{email} already had an account here, so they were added straight away.",
-                "tenantWideNote": "People you invite can see every organization in this workspace, not just this one.",
-                "membersHeading": "Members",
-                "pendingHeading": "Pending invitations",
-                "loading": "Loading…",
-                "noMembers": "No members yet.",
-                "you": "You",
-                "owner": "Owner",
-                "remove": "Remove",
-                "revoke": "Revoke",
-                "memberRemoved": "Member removed.",
-                "invitationRevoked": "Invitation revoked.",
+                "inviteCta": "发送邀请",
+                "inviteSent": "邀请已发送至 {email}。",
+                "addedDirectly": "{email} 在此已有账户，因此已直接添加。",
+                "tenantWideNote": "您邀请的人可以看到此工作区中的所有组织，而不仅仅是这一个。",
+                "membersHeading": "成员",
+                "pendingHeading": "待处理的邀请",
+                "loading": "加载中…",
+                "noMembers": "还没有成员。",
+                "you": "您",
+                "owner": "所有者",
+                "remove": "移除",
+                "revoke": "撤销",
+                "memberRemoved": "成员已移除。",
+                "invitationRevoked": "邀请已撤销。",
                 "errors": {
-                    "invitation_already_pending": "That address already has a pending invitation. Revoke it first to send a new one.",
-                    "user_already_a_member": "That person is already a member of this organization.",
-                    "invalid_email": "That does not look like a valid email address.",
-                    "organization_has_no_tenant": "This organization is not fully set up yet, so it cannot accept members.",
-                    "unknown": "Could not send the invitation. Please try again.",
-                    "removeFailed": "Could not remove that member. Please try again.",
-                    "revokeFailed": "Could not revoke that invitation. Please try again."
+                    "invitation_already_pending": "该地址已有一个待处理的邀请。请先撤销它，再发送新的邀请。",
+                    "user_already_a_member": "此人已是该组织的成员。",
+                    "invalid_email": "这看起来不是有效的电子邮件地址。",
+                    "organization_has_no_tenant": "此组织尚未完成设置，因此还不能接受成员。",
+                    "unknown": "无法发送邀请。请重试。",
+                    "removeFailed": "无法移除该成员。请重试。",
+                    "revokeFailed": "无法撤销该邀请。请重试。"
                 }
             }
         },
@@ -13409,26 +13635,26 @@
             "lostAccess": "你已无法访问该组织。"
         },
         "create": {
-            "visionToggle": "Add company vision (optional)",
-            "visionLabel": "Vision",
-            "visionPlaceholder": "e.g. Become the go-to platform where small teams launch and grow AI-run businesses.",
-            "visionHelp": "Optional. Guides all agents working in this Organization — Idea generation, Mission runs, and agent tasks receive it as context. You can add or edit it later in Settings.",
-            "title": "Create Organization",
-            "description": "Give your Organization a name. We'll allocate a unique slug for its URL.",
-            "nameLabel": "Name",
+            "visionToggle": "添加公司愿景（可选）",
+            "visionLabel": "愿景",
+            "visionPlaceholder": "例如：成为小型团队创办并发展 AI 运营型企业的首选平台。",
+            "visionHelp": "可选。为在此组织中工作的所有代理提供指引：想法生成、Mission 运行和代理任务都会将其作为上下文接收。您可以稍后在设置中添加或编辑。",
+            "title": "创建组织",
+            "description": "为您的组织命名。我们会为其 URL 分配一个唯一的 slug。",
+            "nameLabel": "名称",
             "namePlaceholder": "Acme Inc.",
-            "slugPreview": "Slug:",
-            "slugChecking": "Checking availability…",
-            "slugAvailable": "Available",
-            "slugTaken": "Taken, try: {suggestion}",
-            "slugTakenNoSuggestion": "That slug is taken",
-            "slugCheckError": "Couldn't check availability — you can still submit",
-            "submit": "Create",
-            "cancel": "Cancel",
+            "slugPreview": "Slug：",
+            "slugChecking": "正在检查是否可用…",
+            "slugAvailable": "可用",
+            "slugTaken": "已被占用，试试：{suggestion}",
+            "slugTakenNoSuggestion": "该 slug 已被占用",
+            "slugCheckError": "无法检查是否可用，您仍然可以提交",
+            "submit": "创建",
+            "cancel": "取消",
             "errors": {
-                "nameRequired": "Name is required",
-                "nameTooLong": "Name must be 200 characters or fewer",
-                "generic": "Failed to create Organization"
+                "nameRequired": "名称为必填项",
+                "nameTooLong": "名称不得超过 200 个字符",
+                "generic": "无法创建组织"
             },
             "templates": {
                 "label": "开始方式",
@@ -13440,40 +13666,40 @@
             }
         },
         "upgrade": {
-            "title": "Move your existing items?",
-            "description": "You can pull your existing work into this Organization, or start it empty.",
-            "upgradeOption": "Move existing items",
-            "upgradeHelp": "Recommended. Your missions, ideas, and works move into this Organization.",
-            "emptyOption": "Start empty",
-            "emptyHelp": "Keep your existing items in your personal account. This Organization starts fresh.",
-            "confirm": "Continue",
-            "cancel": "Cancel",
+            "title": "要移动您现有的项目吗？",
+            "description": "您可以将现有内容移入此组织，也可以从空白开始。",
+            "upgradeOption": "移动现有项目",
+            "upgradeHelp": "推荐。您的 Mission、想法和 Work 将移入此组织。",
+            "emptyOption": "从空白开始",
+            "emptyHelp": "现有项目保留在您的个人账户中。此组织从零开始。",
+            "confirm": "继续",
+            "cancel": "取消",
             "errors": {
-                "notAvailable": "Move isn't available for this Organization — your existing items will stay in your personal account.",
-                "generic": "Failed to move your existing items"
+                "notAvailable": "此组织无法使用移动功能，您现有的项目将保留在个人账户中。",
+                "generic": "无法移动您现有的项目"
             }
         },
         "registerCompany": {
-            "title": "Register Company",
-            "description": "Register a new legal entity. We'll create an Organization in your account so you can run Missions, Ideas, and Works under it.",
-            "nameLabel": "Company name",
+            "title": "注册公司",
+            "description": "注册一个新的法律实体。我们会在您的账户中创建一个组织，以便您在其下运行 Mission、想法和 Work。",
+            "nameLabel": "公司名称",
             "namePlaceholder": "Acme Inc.",
-            "countryCodeLabel": "Country (ISO 3166-1)",
+            "countryCodeLabel": "国家/地区（ISO 3166-1）",
             "countryCodePlaceholder": "US",
-            "helpProviderManual": "Manual registration for v1. Stripe Atlas integration is coming — your Organization will be linked automatically once it ships.",
-            "submit": "Register",
-            "cancel": "Cancel",
+            "helpProviderManual": "v1 采用手动注册。Stripe Atlas 集成即将推出，上线后您的组织将自动关联。",
+            "submit": "注册",
+            "cancel": "取消",
             "errors": {
-                "nameRequired": "Company name is required",
-                "nameTooLong": "Company name must be 200 characters or fewer",
-                "countryCodeInvalid": "Country code must be a 2-letter ISO 3166-1 code (e.g. US, DE)",
-                "generic": "Failed to register company"
+                "nameRequired": "公司名称为必填项",
+                "nameTooLong": "公司名称不得超过 200 个字符",
+                "countryCodeInvalid": "国家/地区代码必须是 2 个字母的 ISO 3166-1 代码（例如 US、DE）",
+                "generic": "无法注册公司"
             }
         },
         "banner": {
-            "title": "Create your first Organization",
-            "description": "Organize your work, share with teammates, and collaborate as a team.",
-            "cta": "Create Organization"
+            "title": "创建您的第一个组织",
+            "description": "整理您的工作，与队友共享，并以团队形式协作。",
+            "cta": "创建组织"
         }
     },
     "notifications-v2": {
@@ -13585,24 +13811,94 @@
             }
         },
         "preferences": {
-            "title": "Notification Preferences",
+            "title": "通知偏好设置",
             "subtitle": "Pick which channels deliver each event. In-app delivery is always on.",
             "empty": "No event types registered yet. Producers will populate the registry on first emission.",
             "columns": {
-                "event": "Event",
-                "inApp": "In-app"
+                "event": "事件",
+                "inApp": "应用内",
+                "email": "电子邮件",
+                "overflow": "另有 {count} 个",
+                "emailUnverified": "未验证",
+                "verifyEmail": "立即验证 →",
+                "emailNotConfigured": "此工作区未配置",
+                "channelDisabled": "已禁用：将跳过发送"
             },
             "quietHours": {
                 "title": "Quiet hours",
-                "start": "Start",
-                "end": "End",
-                "timezone": "Timezone"
+                "start": "开始",
+                "end": "结束",
+                "timezone": "Timezone",
+                "empty": "免打扰时段：未设置",
+                "preset": "设为 22:00 – 07:00",
+                "set": "免打扰时段：{start} – {end}（{timezone}）",
+                "change": "更改",
+                "clear": "清除",
+                "save": "保存",
+                "cancel": "取消",
+                "urgentBypass": "免打扰时段内仍接收所有紧急事件通知",
+                "urgentBypassHint": "关闭时：免打扰时段内，只有一直都会送达的提醒仍会送达。其他所有电子邮件和聊天消息都会等到免打扰时段结束后再发送。"
             },
             "mute": {
                 "title": "Mute category",
                 "until": "Mute until",
-                "muted": "Muted",
-                "unmute": "Unmute"
+                "muted": "已静音",
+                "unmute": "取消静音"
+            },
+            "intro": "只有非您处理不可的事情，我们才会打扰您。其他一切仍可在实时动态和您的摘要中查看。",
+            "retry": "重试",
+            "switchLabel": "{event} → {column}",
+            "groups": {
+                "needsYou": "需要您处理",
+                "needsYouHint": "遇到这些事，我们会打扰您",
+                "signals": "信号",
+                "signalsHint": "值得了解，但不值得用电子邮件打扰您",
+                "routine": "日常",
+                "routineHint": "在产品的其他地方已经可以看到",
+                "digest": "摘要"
+            },
+            "rowState": {
+                "saving": "保存中…",
+                "saved": "已保存",
+                "failed": "无法保存",
+                "retry": "重试",
+                "locked": "始终在应用内显示",
+                "emailProfile": "预算提醒邮件遵循您的个人资料设置",
+                "muted": "静音至 {time}"
+            },
+            "alternativeSurface": {
+                "liveFeedRunsHome": "可在实时动态、运行页面和首页中查看。",
+                "liveFeedWorkActivity": "可在实时动态和 Work 的活动中查看。"
+            },
+            "reset": {
+                "button": "恢复推荐设置",
+                "dialogTitle": "要恢复推荐设置吗？",
+                "dialogBody": "{total} 行中有 {count} 行将恢复为推荐设置。您的免打扰时段和已连接的频道不受影响。",
+                "confirm": "恢复",
+                "cancel": "取消"
+            },
+            "overflow": {
+                "title": "{event} 的其他频道",
+                "used": "已使用 {used} 个发送目标，上限 {max} 个",
+                "done": "完成"
+            },
+            "links": {
+                "connectChannel": "也想通过聊天频道接收？连接一个 →",
+                "changeCadence": "更改发送频率 →"
+            },
+            "errors": {
+                "load": "无法加载您的通知设置。未作任何更改。",
+                "tooManyTargets": "每个事件最多可发送到 {max} 个位置。请先关闭其中一个。",
+                "channelRemoved": "有一个频道已不存在，对应的列已移除。您的其他选择保持不变。"
+            },
+            "emptyState": {
+                "title": "暂无可配置的内容",
+                "body": "此工作区没有注册任何事件，因此没有需要分发的通知。您的代理所做的一切仍会显示在实时动态中。",
+                "openFeed": "打开实时动态 →"
+            },
+            "announce": {
+                "saved": "已保存",
+                "failed": "无法保存 {event}"
             }
         },
         "inbox": {
@@ -13645,6 +13941,38 @@
                 "bodyRequired": "Message body is required.",
                 "sendFailed": "Send failed."
             }
+        }
+    },
+    "recordVisibility": {
+        "tabs": {
+            "label": "显示",
+            "mine": "我的",
+            "shared": "与我共享",
+            "organization": "组织"
+        },
+        "control": {
+            "label": "可见范围",
+            "automatic": "自动",
+            "automaticWith": "自动（{value}）",
+            "private": "私有",
+            "team": "团队",
+            "organization": "组织",
+            "automaticHint": "归属于某个团队时对团队可见，否则对整个组织可见。",
+            "privateHint": "仅您和参与者可见。",
+            "teamHint": "其所属团队和 Work 的成员也可见。",
+            "organizationHint": "组织中的所有人可见。",
+            "saving": "保存中…",
+            "error": "无法更改可见范围。",
+            "loadError": "无法加载可见范围。"
+        },
+        "teams": {
+            "label": "团队",
+            "none": "此组织还没有团队。",
+            "noneSet": "未归属任何团队。",
+            "count": "归属于 {count, plural, other {# 个团队}}。",
+            "save": "保存团队",
+            "saved": "团队已保存。",
+            "error": "无法保存团队。"
         }
     },
     "fleet": {
@@ -15408,6 +15736,44 @@
             "save": "保存我的账户",
             "confirm": "仍然退出",
             "cancel": "取消"
+        }
+    },
+    "demo": {
+        "login": {
+            "title": "试用 Ever Works，无需注册",
+            "start": "开始演示",
+            "starting": "正在启动演示…",
+            "note": "您的专属演示工作区将在 {hours} 小时后删除。AI 使用免费模型运行，速度可能较慢。",
+            "sample": "查看 Ever Works 生成的网站",
+            "expired": "您的演示工作区已过期，请开始新的演示",
+            "operatorLogin": "运营者登录",
+            "errors": {
+                "full": "演示名额目前已满，请过几分钟再试。",
+                "throttled": "尝试次数过多，请稍后重试。",
+                "captcha": "我们无法验证您的浏览器。请重试。",
+                "generic": "无法启动演示。请重试。"
+            }
+        },
+        "strip": {
+            "message": "您正在使用演示账户。觉得我们的软件有用吗？",
+            "signUp": "点击此处注册",
+            "afterSignUp": "即可开始免费使用！",
+            "expires": "演示工作区将在 {hours} 小时后过期",
+            "expiresSoon": "演示工作区将在不到 1 小时内过期",
+            "quotaExhausted": "今天的实时 AI 额度已用完，请查看已录制的示例"
+        },
+        "errors": {
+            "disabled": "演示中不可用，注册后即可使用",
+            "aiQuota": "今天的免费演示 AI 额度已用完，请在 {signUpHost} 注册以继续使用",
+            "aiQuotaSandbox": "此演示工作区的免费 AI 请求已全部用完，请在 {signUpHost} 注册以继续使用",
+            "aiBusy": "演示 AI 正忙，请几秒后重试",
+            "modelUnavailable": "演示 AI 模型暂时不可用，请稍后重试"
+        },
+        "register": {
+            "title": "创建账户",
+            "body": "账户需在 Ever Works 主应用中创建。您无需账户即可试用此演示。",
+            "signUp": "在 Ever Works 注册",
+            "orTry": "或者先随便看看"
         }
     },
     "claim": {

@@ -316,6 +316,92 @@
                 "retry": "Спробувати ще раз"
             },
             "pendingExpired": "Минуло забагато часу. Почніть спочатку."
+        },
+        "deleteAccount": {
+            "request": {
+                "title": "Видалення облікового запису",
+                "subtitle": "Ми надішлемо вам лист із посиланням для підтвердження. Нічого не буде видалено, доки ви не відкриєте його й не підтвердите видалення.",
+                "whatHappensTitle": "Як це працює",
+                "whatHappens": [
+                    "Введіть адресу електронної пошти свого облікового запису.",
+                    "Відкрийте посилання, яке ми вам надішлемо. Воно спрацює один раз і перестане діяти через 30 хвилин.",
+                    "Перегляньте, що буде видалено, і підтвердьте."
+                ],
+                "form": {
+                    "email": {
+                        "label": "Адреса електронної пошти",
+                        "placeholder": "you@example.com"
+                    },
+                    "submit": "Надіслати посилання для видалення на пошту",
+                    "submitting": "Надсилання..."
+                },
+                "signedInHint": "Уже ввійшли? Обліковий запис також можна видалити в розділі «Налаштування → Небезпечна зона».",
+                "backToLogin": "Повернутися до входу",
+                "successTitle": "Перевірте пошту",
+                "successSubtitle": "Щоб завершити видалення, перейдіть за посиланням у листі.",
+                "successMessage": "Якщо для {email} існує обліковий запис, ми надіслали на цю адресу посилання для його видалення.",
+                "successExpiry": "Посилання спрацює один раз і перестане діяти через 30 хвилин. У разі повторного запиту нове посилання замінить попереднє.",
+                "checkSpam": "Нічого не надійшло? Перевірте папку «Спам» або надішліть запит ще раз за кілька хвилин.",
+                "errors": {
+                    "invalidEmail": "Введіть дійсну адресу електронної пошти.",
+                    "tooManyRequests": "Забагато запитів. Зачекайте хвилину та спробуйте ще раз.",
+                    "failed": "Не вдалося надіслати запит. Спробуйте ще раз."
+                }
+            },
+            "confirm": {
+                "title": "Видалення облікового запису",
+                "subtitle": "Обліковий запис {email}. Перегляньте, що буде видалено, і підтвердьте.",
+                "loading": "Перевіряємо ваше посилання...",
+                "invalidTitle": "Це посилання більше не діє",
+                "invalidSubtitle": "Посилання для видалення спрацьовують один раз і перестають діяти через 30 хвилин.",
+                "requestNewLink": "Запросити нове посилання",
+                "deletedTitle": "Ваш обліковий запис видалено",
+                "deletedSubtitle": "Дякуємо, що користувалися Ever Works.",
+                "deletedMessage": "Ваш обліковий запис і пов’язані з ним персональні дані видалено, усі сесії завершено. Ми надіслали підтвердження на вашу адресу електронної пошти.",
+                "deletedKept": "Ми зберігаємо лише те, що зобов’язані: рахунки в нашого постачальника платіжних послуг і запис про це видалення, у якому немає ні імені, ні адреси електронної пошти у відкритому вигляді.",
+                "goodbyeLink": "Створити новий обліковий запис",
+                "expiresAt": "Термін дії посилання спливає о {time}.",
+                "typeToConfirm": "Введіть {word} для підтвердження",
+                "confirmButton": "Видалити мій обліковий запис назавжди",
+                "deleting": "Видалення...",
+                "keepAccount": "Залишити мій обліковий запис",
+                "errors": {
+                    "missingToken": "Це посилання неповне. Відкрийте посилання з листа ще раз або запросіть нове.",
+                    "linkInvalid": "Посилання недійсне або термін його дії минув. Запросіть нове.",
+                    "tooManyRequests": "Забагато спроб. Зачекайте хвилину та спробуйте ще раз.",
+                    "billingCancelFailed": "Не вдалося скасувати вашу підписку в постачальника платіжних послуг, тому нічого не було видалено. Спробуйте ще раз за кілька хвилин.",
+                    "failed": "Не вдалося видалити обліковий запис. Спробуйте ще раз або зверніться до підтримки."
+                }
+            },
+            "summary": {
+                "deletedTitle": "Видаляється назавжди",
+                "profile": "Ваш обліковий запис, профіль, способи входу та налаштування",
+                "works": "{count, plural, =0 {Немає Works} one {# Work і весь його вміст} few {# Works і весь їхній вміст} many {# Works і весь їхній вміст} other {# Works і весь їхній вміст}}",
+                "apiKeys": "{count, plural, =0 {Немає ключів API} one {# ключ API} few {# ключі API} many {# ключів API} other {# ключа API}}, а також усі сесії (ви вийдете з облікового запису всюди)",
+                "subscription": "Вашу підписку буде скасовано, подальших списань не буде",
+                "files": "Завантажені вами файли, сповіщення, вподобання та історія активності",
+                "workspaceTitle": "{name} (ваша роль: {role})",
+                "roles": {
+                    "OWNER": "власник",
+                    "ADMIN": "адміністратор",
+                    "MEMBER": "учасник"
+                },
+                "organizations": "Організації: {names}",
+                "outcome": {
+                    "workspaceDeleted": "Ви тут єдиний учасник: робочий простір, його організації та весь їхній вміст буде видалено.",
+                    "workspaceTransferred": "{count, plural, one {Тут працює ще # людина} few {Тут працюють ще # людини} many {Тут працюють ще # людей} other {Тут працюють ще # людини}}. Робочий простір і його вміст залишаться; новим власником стане {newOwner}. Буде видалено лише ваш власний обліковий запис і ваші персональні дані.",
+                    "accountRemoved": "Ви вийдете з цього робочого простору. Усе, що ви в ньому створили, залишиться там і перейде до його власника; ваше членство та персональні дані буде видалено."
+                },
+                "soleOwnerWarning": "Ви єдиний власник. Права власника, а разом із ними й контроль над оплатою та учасниками, отримає {newOwner}. Якщо ви хочете обрати когось іншого, зробіть це до видалення облікового запису.",
+                "worksKept": "{count, plural, one {# створений вами Work залишиться} few {# створені вами Works залишаться} many {# створених вами Works залишаться} other {# створених вами Works залишаться}} в робочому просторі, який не видаляється.",
+                "keptTitle": "Зберігається",
+                "kept": {
+                    "invoices": "Рахунки та записи про платежі: їх зберігає наш постачальник платіжних послуг, як того вимагає закон",
+                    "audit": "Запис про це видалення: односторонній хеш вашої адреси електронної пошти, дата й кількісні дані, без імені та без адреси електронної пошти",
+                    "backups": "Зашифровані резервні копії, доки їх не замінять новіші",
+                    "repositories": "Git-репозиторії у вашому власному обліковому записі GitHub: вони належать вам і містяться на GitHub"
+                }
+            }
         }
     },
     "onboarding": {
@@ -361,7 +447,7 @@
             "noSettings": "Для цього плагіна не потрібне налаштування.",
             "getTokenPrompt": "Спочатку створіть токен, потім вставте його нижче та збережіть, щоб перевірити з'єднання.",
             "loadingStatus": "Завантаження статусу з'єднання...",
-            "setupGuide": "Setup guide"
+            "setupGuide": "Інструкція з налаштування"
         },
         "plugins": {
             "byokDescription": "Підключіть свій ключ, щоб розблокувати повне налаштування.",
@@ -551,114 +637,189 @@
                 }
             }
         },
+        "rosterStep": {
+            "title": "Ваші агенти",
+            "subtitle": "Ось команда для початку, дібрана за вашими відповідями. Перейменуйте кого завгодно, приберіть зайвих, додайте тих, кого бракує.",
+            "loading": "Визначаємо, хто вам потрібен…",
+            "loadFailed": "Не вдалося завантажити стартовий склад команди. Налаштувати агентів можна згодом у розділі «Агенти».",
+            "coordinatorChip": "координатор",
+            "addLane": "Додати напрям",
+            "addLaneFull": "За один раз ми налаштовуємо щонайбільше 8 агентів. Додати інших можна будь-коли в розділі «Агенти».",
+            "remove": "Прибрати",
+            "guardrailNotice": "Кожен із цих агентів запитує вас, перш ніж щось надіслати, витратити чи опублікувати. Згодом це правило можна пом’якшити для кожного агента окремо.",
+            "primary": "Створити моїх агентів",
+            "nameRequired": "Дайте цьому агенту ім’я",
+            "nameTooLong": "Ім’я може містити до 60 символів",
+            "noRolesNotice": "Ми вибрали варіант для початку: змінюйте все, що хочете.",
+            "readOnlyNotice": "Це має зробити той, хто має дозвіл додавати агентів.",
+            "provisionFailed": "Не вдалося почати налаштування ваших агентів. Спробуйте ще раз.",
+            "lanes": {
+                "coordination": "Координація",
+                "research": "Дослідження",
+                "content": "Контент",
+                "outreach": "Нові контакти",
+                "visibility": "Видимість у пошуку",
+                "social": "Соцмережі",
+                "marketWatch": "Моніторинг ринку"
+            },
+            "blurbs": {
+                "coordination": "Приймає все, що ви передасте, вирішує, хто має цим зайнятися, і запитує вас, якщо це неочевидно.",
+                "research": "Розбирається в питаннях і описує, що вдалося з’ясувати.",
+                "content": "Готує чернетки рекламних текстів і великих матеріалів. Завжди лише чернетка, без публікації.",
+                "outreach": "Пише перше повідомлення й наступні, а надсилаєте їх ви.",
+                "visibility": "Перевіряє, наскільки легко знайти ваші сторінки, і пропонує виправлення.",
+                "social": "Планує дописи та пише чернетки за календарем, який затверджуєте ви.",
+                "marketWatch": "Стежить за галуззю та повідомляє, що змінилося."
+            }
+        },
+        "provisioning": {
+            "working": "Налаштовуємо ваших агентів…",
+            "readyTitle": "Ваші агенти готові",
+            "progress": "{done} з {total}",
+            "hint": "Це триватиме близько хвилини. Можете продовжувати: ми завершимо у фоновому режимі.",
+            "meetThem": "Познайомитися з агентами",
+            "renamed": "Отримав ім’я {finalName}: {requestedName} у вас уже є",
+            "partialTitle": "Налаштовано агентів: {done} з {total}",
+            "partialBody": "Місць для нових агентів у вашому плані: {remaining}. Ті, кого ми створили, готові до роботи.",
+            "finishNow": "Завершити налаштування",
+            "failedTitle": "Не вдалося налаштувати ваших агентів",
+            "failedBody": "Нічого не створено, тож нічого не залишилося зробленим наполовину. Спробуйте ще раз або продовжуйте й налаштуйте агентів згодом у розділі «Агенти».",
+            "retry": "Спробувати ще раз",
+            "stalledTitle": "Це триває довше, ніж зазвичай",
+            "stalledBody": "Поки що налаштовано {done} з {total}. Нічого не втрачено: нова спроба продовжить із того самого місця.",
+            "keepWaiting": "Чекати далі",
+            "outcomes": {
+                "created": "Створено",
+                "reused": "Використано повторно: такий у вас уже був",
+                "skippedNoSeat": "Недостатньо місць у вашому плані",
+                "pending": "Спроби не було",
+                "working": "Налаштовуємо…",
+                "binding": "Додаємо навички…"
+            },
+            "failures": {
+                "nameUnavailable": "Не вдалося дібрати вільне ім’я",
+                "noSeat": "Недостатньо місць у вашому плані",
+                "permissionDenied": "У вас немає дозволу додавати агентів",
+                "timedOut": "Надто довго: спробуйте ще раз",
+                "unknown": "Щось пішло не так на нашому боці"
+            }
+        },
+        "introduction": {
+            "title": "Познайомтеся з вашими агентами",
+            "reportsTo": "підпорядковується агенту {name}",
+            "everyoneReportsTo": "Усі агенти нижче підпорядковуються агенту {name}.",
+            "skills": "Навички: {list}",
+            "guardrailNotice": "Жоден із них не діє самостійно. Вони пропонують, ви затверджуєте.",
+            "gotIt": "Зрозуміло"
+        },
         "communicationStep": {
-            "title": "Communication",
-            "description": "Connect the chat workspaces your team lives in. Mention the Ever Works bot to chat, build, and follow your Works without leaving the conversation.",
+            "title": "Спілкування",
+            "description": "Підключіть робочі чати, у яких живе ваша команда. Згадуйте бота Ever Works, щоб спілкуватися, створювати свої Works і стежити за ними, не виходячи з розмови.",
             "slack": {
                 "name": "Slack",
-                "description": "Install the Ever Works app for Slack: mention the bot to chat with the platform, ingest channel activity into Memory and Activities, and get replies in-thread.",
-                "action": "Connect Slack",
-                "close": "Close",
-                "enable": "Enable Slack",
-                "enabled": "Slack is connected",
-                "enabledToast": "Slack connected",
-                "enableFailed": "Could not enable Slack. Please try again.",
-                "advancedSettings": "Advanced settings"
+                "description": "Установіть застосунок Ever Works для Slack: згадуйте бота, щоб спілкуватися з платформою, передавайте активність каналів у Memory та «Активність» і отримуйте відповіді просто в гілці.",
+                "action": "Підключити Slack",
+                "close": "Закрити",
+                "enable": "Увімкнути Slack",
+                "enabled": "Slack підключено",
+                "enabledToast": "Slack підключено",
+                "enableFailed": "Не вдалося увімкнути Slack. Спробуйте ще раз.",
+                "advancedSettings": "Додаткові налаштування"
             },
             "discord": {
                 "name": "Discord",
-                "description": "The Ever Works app for Discord is on the way.",
-                "comingSoon": "Coming soon"
+                "description": "Застосунок Ever Works для Discord на підході.",
+                "comingSoon": "Незабаром"
             },
-            "skipHint": "You can connect these anytime from Settings → Plugins."
+            "skipHint": "Їх можна підключити будь-коли в розділі «Налаштування → Плагіни»."
         },
         "profileStep": {
-            "title": "What do you do",
-            "description": "Tell us about your role and team so we can suggest better starting points — pick as many roles as apply. Nothing is hidden based on your answers.",
-            "rolesLabel": "Your roles",
-            "teamSizeLabel": "Team size",
+            "title": "Чим ви займаєтеся?",
+            "description": "Розкажіть про свою роль і команду, щоб ми могли запропонувати кращі варіанти для початку. Виберіть усі ролі, які вам підходять. Через ваші відповіді нічого не приховується.",
+            "rolesLabel": "Ваші ролі",
+            "teamSizeLabel": "Розмір команди",
             "roles": {
                 "founder-ceo": {
-                    "label": "Founder / CEO",
-                    "description": "I run the company and wear many hats"
+                    "label": "Засновник / CEO",
+                    "description": "Керую компанією та поєдную багато ролей"
                 },
                 "engineering": {
-                    "label": "Engineering",
-                    "description": "I build and ship software"
+                    "label": "Розробка",
+                    "description": "Створюю та випускаю програмне забезпечення"
                 },
                 "product": {
-                    "label": "Product",
-                    "description": "I define what we build and why"
+                    "label": "Продукт",
+                    "description": "Визначаю, що ми створюємо й навіщо"
                 },
                 "marketing": {
-                    "label": "Marketing",
-                    "description": "I grow awareness, content, and campaigns"
+                    "label": "Маркетинг",
+                    "description": "Розвиваю впізнаваність, контент і кампанії"
                 },
                 "sales": {
-                    "label": "Sales",
-                    "description": "I find, pitch, and close customers"
+                    "label": "Продажі",
+                    "description": "Знаходжу клієнтів, роблю пропозиції та закриваю угоди"
                 },
                 "consultant": {
-                    "label": "Consultant",
-                    "description": "I deliver projects and advice for clients"
+                    "label": "Консалтинг",
+                    "description": "Веду проєкти та консультую клієнтів"
                 },
                 "research": {
-                    "label": "Research",
-                    "description": "I investigate, analyze, and synthesize"
+                    "label": "Дослідження",
+                    "description": "Досліджую, аналізую та узагальнюю"
                 },
                 "operations": {
-                    "label": "Operations",
-                    "description": "I keep the business running smoothly"
+                    "label": "Операційна діяльність",
+                    "description": "Дбаю, щоб бізнес працював без збоїв"
                 },
                 "support": {
-                    "label": "Support",
-                    "description": "I help customers succeed and resolve issues"
+                    "label": "Підтримка",
+                    "description": "Допомагаю клієнтам досягати результату та розв’язую проблеми"
                 },
                 "finance": {
-                    "label": "Finance",
-                    "description": "I manage budgets, billing, and reporting"
+                    "label": "Фінанси",
+                    "description": "Веду бюджети, розрахунки та звітність"
                 },
                 "hr": {
                     "label": "HR",
-                    "description": "I hire, onboard, and support our people"
+                    "description": "Наймаю людей, допомагаю їм освоїтися та підтримую їх"
                 },
                 "legal": {
-                    "label": "Legal",
-                    "description": "I handle contracts, compliance, and policy"
+                    "label": "Юридичні питання",
+                    "description": "Займаюся договорами, дотриманням вимог і регламентами"
                 },
                 "education": {
-                    "label": "Education",
-                    "description": "I teach, train, or create learning content"
+                    "label": "Освіта",
+                    "description": "Викладаю, навчаю або створюю навчальні матеріали"
                 },
                 "other": {
-                    "label": "Other",
-                    "description": "Something else — tell us more later"
+                    "label": "Інше",
+                    "description": "Щось інше: розкажете докладніше згодом"
                 }
             },
             "teamSizes": {
-                "solo": "Solo",
-                "small-2-10": "Small (2–10)",
-                "mid-11-50": "Mid (11–50)",
-                "large-51-200": "Large (51–200)",
-                "enterprise-200-plus": "Enterprise (200+)"
+                "solo": "Тільки я",
+                "small-2-10": "Невелика (2–10)",
+                "mid-11-50": "Середня (11–50)",
+                "large-51-200": "Велика (51–200)",
+                "enterprise-200-plus": "Велика компанія (200+)"
             },
             "suggestions": {
-                "title": "Suggested agents for you",
-                "description": "Based on your roles — create one now, customize it later from Agents.",
-                "create": "Create agent",
-                "creating": "Creating…",
-                "created": "Created",
-                "createdToast": "Agent created — find it under Agents.",
-                "createFailed": "Failed to create the agent. Try again.",
-                "skillsTitle": "Skills that pair with these",
-                "seedAll": "Set up my starter agents",
-                "seeding": "Setting up…",
-                "seedDone": "Set up {count} starter agents — find them under Agents.",
-                "seedAlreadyDone": "Your starter agents are already set up.",
-                "seedPartial": "Set up {created} agents; {failed} could not be created.",
-                "seedFailed": "Could not set up your starter agents. Try again."
+                "title": "Агенти, які вам підійдуть",
+                "description": "На основі ваших ролей. Створіть агента зараз, а налаштувати його під себе можна згодом у розділі «Агенти».",
+                "create": "Створити агента",
+                "creating": "Створення…",
+                "created": "Створено",
+                "createdToast": "Агента створено. Ви знайдете його в розділі «Агенти».",
+                "createFailed": "Не вдалося створити агента. Спробуйте ще раз.",
+                "skillsTitle": "Навички, що пасують цим агентам",
+                "seedAll": "Налаштувати моїх стартових агентів",
+                "seeding": "Налаштовуємо…",
+                "seedDone": "Налаштовано стартових агентів: {count}. Ви знайдете їх у розділі «Агенти».",
+                "seedAlreadyDone": "Ваших стартових агентів уже налаштовано.",
+                "seedPartial": "Налаштовано агентів: {created}. Не вдалося створити: {failed}.",
+                "seedFailed": "Не вдалося налаштувати стартових агентів. Спробуйте ще раз."
             },
-            "skipHint": "Optional — skip if you'd rather not say. Your answers only improve suggestions and can be changed later."
+            "skipHint": "Необов’язково: пропустіть, якщо не хочете відповідати. Ваші відповіді лише поліпшують рекомендації, і їх можна змінити згодом."
         }
     },
     "dashboard": {
@@ -13002,16 +13163,21 @@
             "comparisons": "Порівняння",
             "plugins": "Плагіни",
             "templates": "Шаблони",
+            "catalog": "Каталог",
+            "catalogWorkflows": "Робочі процеси",
             "profile": "Профіль",
             "security": "Безпека",
             "apiKeys": "Ключі API",
             "dangerZone": "Небезпечна зона",
             "pluginSettings": "Налаштування плагінів",
             "discover": "Discover",
-            "billing": "Billing",
-            "usage": "Usage & Credits",
+            "billing": "Оплата",
+            "usage": "Використання та кредити",
             "jobRuntime": "Job Runtime",
-            "resendVerification": "Resend Verification Email"
+            "resendVerification": "Повторне надсилання листа для підтвердження",
+            "help": "Допомога",
+            "deleteAccount": "Видалення облікового запису",
+            "about": "Про застосунок"
         }
     },
     "api": {
@@ -13060,8 +13226,10 @@
             "updateFailed": "Не вдалося оновити роботу",
             "invalidGeneratedData": "Не вдалося згенерувати дійсні дані роботи",
             "aiGenerationStarted": "Створення роботи розпочато! ШІ генерує контент...",
+            "generationNotStarted": "Work створено, але його генерація не почалася: {reason}. Відкрийте його, щоб спробувати ще раз.",
             "invalidId": "Недійсний ID роботи",
             "deleteSuccess": "Роботу успішно видалено",
+            "deletePending": "Видалення… Застосунок видаляється звідти, де він працює. Work зникне, коли це завершиться.",
             "deleteFailed": "Не вдалося видалити роботу",
             "fetchFailed": "Не вдалося отримати роботи",
             "organization": {
@@ -13203,14 +13371,15 @@
             "public": "Публічний"
         },
         "footer": {
-            "build": "Build",
-            "web": "Web",
-            "api": "API"
+            "build": "Збірка",
+            "web": "Веб",
+            "api": "API",
+            "about": "Про застосунок"
         },
         "markdown": {
-            "showMore": "Show more",
-            "showLess": "Show less",
-            "hint": "Markdown: **bold**, _italic_, lists, `code`, tables and links.",
+            "showMore": "Показати більше",
+            "showLess": "Показати менше",
+            "hint": "Markdown: **жирний**, _курсив_, списки, `код`, таблиці та посилання.",
             "counter": "{count} / {max}",
             "modeLabel": "{field}: редактор",
             "modeRich": "Форматований текст",
@@ -13237,7 +13406,7 @@
                 "codeBlock": "Блок коду",
                 "link": "Посилання"
             },
-            "plainTextFallback": "Shown as plain text: this text is too long or too complex to format safely."
+            "plainTextFallback": "Показано звичайним текстом: цей текст надто довгий або надто складний, щоб безпечно його відформатувати."
         },
         "promptComposer": {
             "status": {
@@ -13329,70 +13498,127 @@
             "empty": "Цей файл порожній."
         },
         "recordEdit": {
-            "titleLabel": "Title",
-            "descriptionLabel": "Description",
-            "descriptionPlaceholder": "Describe it in Markdown: ## sections, - lists, `code`, [links](https://…)",
-            "save": "Save changes",
-            "saving": "Saving…",
-            "cancel": "Cancel",
-            "titleRequired": "Enter a title.",
-            "titleTooLong": "Keep the title to {max} characters or fewer.",
-            "descriptionRequired": "Enter a description.",
-            "descriptionTooLong": "Keep the description to {max} characters or fewer.",
-            "saveError": "The changes could not be saved. Try again.",
-            "discardConfirm": "Discard your unsaved changes?"
+            "titleLabel": "Назва",
+            "descriptionLabel": "Опис",
+            "descriptionPlaceholder": "Опишіть у Markdown: ## розділи, - списки, `код`, [посилання](https://…)",
+            "save": "Зберегти зміни",
+            "saving": "Збереження…",
+            "cancel": "Скасувати",
+            "titleRequired": "Введіть назву.",
+            "titleTooLong": "Назва має містити не більше ніж {max} символів.",
+            "descriptionRequired": "Введіть опис.",
+            "descriptionTooLong": "Опис має містити не більше ніж {max} символів.",
+            "saveError": "Не вдалося зберегти зміни. Спробуйте ще раз.",
+            "discardConfirm": "Відхилити незбережені зміни?"
         }
     },
     "organizations": {
         "settings": {
-            "title": "Organization",
-            "subtitle": "Manage your Organization's shared context.",
-            "loading": "Loading…",
-            "selectLabel": "Organization",
-            "visionLabel": "Vision",
-            "visionPlaceholder": "e.g. Become the go-to platform where small teams launch and grow AI-run businesses.",
-            "visionHelp": "Shared with every AI agent working in this Organization — Idea generation, Mission runs, and agent tasks all receive it as context.",
-            "lastUpdated": "Vision last updated",
-            "save": "Save",
-            "saved": "Saved",
+            "title": "Організація",
+            "subtitle": "Керуйте спільним контекстом вашої організації.",
+            "companySi": {
+                "title": "Company SI",
+                "clear": "Очистити запитання й відповідь",
+                "expired": "Ця відповідь більше недоступна. Запитайте ще раз, щоб перевірити поточний доступ.",
+                "connection": {
+                    "title": "Підключення каталогу",
+                    "manage": "Керувати доступом",
+                    "refresh": "Оновити статус",
+                    "review": "Переглянути запис і дозволи",
+                    "none": "Каталог не підключено",
+                    "pending": "Очікуємо на Company SI",
+                    "connected": "Підключення зареєстровано",
+                    "read": "Читання одного схваленого запису",
+                    "ideas": "Читання одного запису та пропонування ідей на розгляд",
+                    "access": "Company SI може читати цей публічний запис, доки його опублікована версія та дозволи залишаються актуальними.",
+                    "option": "Дозволити Company SI пропонувати ідеї, що очікують на рішення. Кожна пропозиція потребує окремого схвалення.",
+                    "create": "Створити одноразовий код",
+                    "copy": "Копіювати одноразовий код",
+                    "help": "Вставте цей код у довіреному середовищі налаштування Company SI протягом 15 хвилин. Не надсилайте його в чатах і повідомленнях.",
+                    "copied": "Код скопійовано",
+                    "manual": "Виділіть і скопіюйте одноразовий код",
+                    "expired": "Термін дії коду минув. Оновіть статус, щоб перевірити підключення.",
+                    "resume": "Після налаштування оновіть статус. Якщо ви втратили код, скасуйте налаштування, щоб почати спочатку.",
+                    "cancel": "Скасувати налаштування",
+                    "disconnect": "Відключити каталог",
+                    "confirm": "Припинити це підключення? Company SI втратить доступ до запису. Наявні ідеї залишаться в Ever Works.",
+                    "keep": "Повернутися",
+                    "error": "Не вдалося перевірити доступ. Попросіть адміністратора організації оновити статус."
+                },
+                "catalog": "Підтверджувальні дані з каталогу",
+                "reviewShare": "Переглянути публічний запис",
+                "reviewWithdrawal": "Переглянути відкликання",
+                "record": "Елемент {slug} у Work {work}",
+                "audience": "Схвалені ролі · {roles}",
+                "shareHelp": "Company SI може використовувати цей текст протягом однієї години. Ця копія існує окремо від вебсайту. Відкличте її тут, якщо джерело зміниться.",
+                "withdrawHelp": "Відкличте цей запис із Company SI. Каталог залишиться без змін.",
+                "share": "Поділитися на одну годину",
+                "withdraw": "Відкликати з Company SI",
+                "shared": "Запис передано до Company SI.",
+                "withdrawn": "Запис відкликано з Company SI.",
+                "feedError": "Не вдалося перевірити запис або його доставлення. Перегляньте поточне джерело та спробуйте ще раз.",
+                "description": "До Company SI надсилається лише це запитання. Відповідь зберігається тут щонайбільше п’ять хвилин і зникає, коли ви залишаєте цей екран.",
+                "question": "Запитання для цієї організації",
+                "ask": "Запитати Company SI",
+                "manage": "Керувати моделлю організації",
+                "refresh": "Оновити профілі моделей",
+                "noEvidence": "Поки немає схвалених записів, на яких могла б ґрунтуватися відповідь.",
+                "sources": "Джерела",
+                "profile": "Qwen4 35B · схвалена інфраструктура",
+                "off": "Відключити Ever Works",
+                "approve": "Я схвалюю цей профіль моделі для організації. Він може вплинути на інші підключені застосунки та спричинити нарахування плати за обчислення.",
+                "disconnect": "Відключити Ever Works від Company SI. Інші підключені застосунки збережуть доступ.",
+                "save": "Застосувати зміни",
+                "saved": "Налаштування моделі організації збережено.",
+                "askError": "Відповідь не отримано. Перевірте своє членство в організації та підключення до Company SI.",
+                "managementError": "Не вдалося завантажити або оновити налаштування моделі. Адміністратор організації може оновити схвалені профілі та спробувати ще раз."
+            },
+            "loading": "Завантаження…",
+            "selectLabel": "Організація",
+            "visionLabel": "Бачення",
+            "visionPlaceholder": "напр.: Стати головною платформою, на якій невеликі команди запускають і розвивають бізнес під керуванням ШІ.",
+            "visionHelp": "Доступне кожному ШІ-агенту, який працює в цій організації: воно передається як контекст під час генерування ідей, запусків місій і виконання завдань агентів.",
+            "lastUpdated": "Останнє оновлення бачення:",
+            "save": "Зберегти",
+            "saved": "Збережено",
             "empty": {
-                "title": "No Organization yet",
-                "description": "Create an Organization from the workspace switcher to set a company vision."
+                "title": "Організації ще немає",
+                "description": "Створіть організацію в перемикачі робочих просторів, щоб задати бачення компанії."
             },
             "errors": {
-                "generic": "Failed to save. Please try again."
+                "generic": "Не вдалося зберегти. Спробуйте ще раз."
             },
             "mergePolicy": {
-                "title": "Merge policy",
-                "subtitle": "Whether agents may land the pull requests they open in this Organization. Works and Agents underneath can still override any single field."
+                "title": "Політика злиття",
+                "subtitle": "Визначає, чи можуть агенти зливати пул-реквести, які вони відкривають у цій організації. Works та агенти в ній і далі можуть перевизначити будь-яке окреме поле."
             },
             "members": {
-                "title": "Members",
-                "subtitle": "Invite people to this organization and manage who has access.",
-                "emailLabel": "Email address",
+                "title": "Учасники",
+                "subtitle": "Запрошуйте людей до цієї організації та керуйте доступом.",
+                "emailLabel": "Адреса електронної пошти",
                 "emailPlaceholder": "colleague@company.com",
-                "inviteCta": "Send invitation",
-                "inviteSent": "Invitation sent to {email}.",
-                "addedDirectly": "{email} already had an account here, so they were added straight away.",
-                "tenantWideNote": "People you invite can see every organization in this workspace, not just this one.",
-                "membersHeading": "Members",
-                "pendingHeading": "Pending invitations",
-                "loading": "Loading…",
-                "noMembers": "No members yet.",
-                "you": "You",
-                "owner": "Owner",
-                "remove": "Remove",
-                "revoke": "Revoke",
-                "memberRemoved": "Member removed.",
-                "invitationRevoked": "Invitation revoked.",
+                "inviteCta": "Надіслати запрошення",
+                "inviteSent": "Запрошення надіслано на {email}.",
+                "addedDirectly": "Для {email} тут уже був обліковий запис, тому цю людину додано одразу.",
+                "tenantWideNote": "Запрошені вами люди бачать усі організації в цьому робочому просторі, а не лише цю.",
+                "membersHeading": "Учасники",
+                "pendingHeading": "Запрошення, що очікують",
+                "loading": "Завантаження…",
+                "noMembers": "Учасників ще немає.",
+                "you": "Ви",
+                "owner": "Власник",
+                "remove": "Видалити",
+                "revoke": "Відкликати",
+                "memberRemoved": "Учасника видалено.",
+                "invitationRevoked": "Запрошення відкликано.",
                 "errors": {
-                    "invitation_already_pending": "That address already has a pending invitation. Revoke it first to send a new one.",
-                    "user_already_a_member": "That person is already a member of this organization.",
-                    "invalid_email": "That does not look like a valid email address.",
-                    "organization_has_no_tenant": "This organization is not fully set up yet, so it cannot accept members.",
-                    "unknown": "Could not send the invitation. Please try again.",
-                    "removeFailed": "Could not remove that member. Please try again.",
-                    "revokeFailed": "Could not revoke that invitation. Please try again."
+                    "invitation_already_pending": "Для цієї адреси вже є запрошення, що очікує. Спершу відкличте його, щоб надіслати нове.",
+                    "user_already_a_member": "Ця людина вже є учасником цієї організації.",
+                    "invalid_email": "Це не схоже на дійсну адресу електронної пошти.",
+                    "organization_has_no_tenant": "Цю організацію ще не повністю налаштовано, тому до неї не можна додавати учасників.",
+                    "unknown": "Не вдалося надіслати запрошення. Спробуйте ще раз.",
+                    "removeFailed": "Не вдалося видалити цього учасника. Спробуйте ще раз.",
+                    "revokeFailed": "Не вдалося відкликати це запрошення. Спробуйте ще раз."
                 }
             }
         },
@@ -13409,26 +13635,26 @@
             "lostAccess": "Ви більше не маєте доступу до цієї організації."
         },
         "create": {
-            "visionToggle": "Add company vision (optional)",
-            "visionLabel": "Vision",
-            "visionPlaceholder": "e.g. Become the go-to platform where small teams launch and grow AI-run businesses.",
-            "visionHelp": "Optional. Guides all agents working in this Organization — Idea generation, Mission runs, and agent tasks receive it as context. You can add or edit it later in Settings.",
-            "title": "Create Organization",
-            "description": "Give your Organization a name. We'll allocate a unique slug for its URL.",
-            "nameLabel": "Name",
+            "visionToggle": "Додати бачення компанії (необов’язково)",
+            "visionLabel": "Бачення",
+            "visionPlaceholder": "напр.: Стати головною платформою, на якій невеликі команди запускають і розвивають бізнес під керуванням ШІ.",
+            "visionHelp": "Необов’язково. Спрямовує всіх агентів, які працюють у цій організації: передається як контекст під час генерування ідей, запусків місій і виконання завдань агентів. Додати або змінити його можна пізніше в налаштуваннях.",
+            "title": "Створити організацію",
+            "description": "Дайте організації назву. Ми виділимо унікальний slug для її URL.",
+            "nameLabel": "Назва",
             "namePlaceholder": "Acme Inc.",
             "slugPreview": "Slug:",
-            "slugChecking": "Checking availability…",
-            "slugAvailable": "Available",
-            "slugTaken": "Taken, try: {suggestion}",
-            "slugTakenNoSuggestion": "That slug is taken",
-            "slugCheckError": "Couldn't check availability — you can still submit",
-            "submit": "Create",
-            "cancel": "Cancel",
+            "slugChecking": "Перевірка доступності…",
+            "slugAvailable": "Доступний",
+            "slugTaken": "Зайнятий, спробуйте: {suggestion}",
+            "slugTakenNoSuggestion": "Цей slug уже зайнятий",
+            "slugCheckError": "Не вдалося перевірити доступність, але ви все одно можете надіслати форму",
+            "submit": "Створити",
+            "cancel": "Скасувати",
             "errors": {
-                "nameRequired": "Name is required",
-                "nameTooLong": "Name must be 200 characters or fewer",
-                "generic": "Failed to create Organization"
+                "nameRequired": "Назва обов’язкова",
+                "nameTooLong": "Назва має містити не більше ніж 200 символів",
+                "generic": "Не вдалося створити організацію"
             },
             "templates": {
                 "label": "Почати з",
@@ -13440,40 +13666,40 @@
             }
         },
         "upgrade": {
-            "title": "Move your existing items?",
-            "description": "You can pull your existing work into this Organization, or start it empty.",
-            "upgradeOption": "Move existing items",
-            "upgradeHelp": "Recommended. Your missions, ideas, and works move into this Organization.",
-            "emptyOption": "Start empty",
-            "emptyHelp": "Keep your existing items in your personal account. This Organization starts fresh.",
-            "confirm": "Continue",
-            "cancel": "Cancel",
+            "title": "Перенести наявні елементи?",
+            "description": "Ви можете перенести в цю організацію свою поточну роботу або почати з порожньої.",
+            "upgradeOption": "Перенести наявні елементи",
+            "upgradeHelp": "Рекомендовано. Ваші місії, ідеї та Works буде перенесено в цю організацію.",
+            "emptyOption": "Почати з порожньої",
+            "emptyHelp": "Залиште наявні елементи в особистому обліковому записі. Ця організація почне з нуля.",
+            "confirm": "Продовжити",
+            "cancel": "Скасувати",
             "errors": {
-                "notAvailable": "Move isn't available for this Organization — your existing items will stay in your personal account.",
-                "generic": "Failed to move your existing items"
+                "notAvailable": "Перенесення недоступне для цієї організації. Наявні елементи залишаться у вашому особистому обліковому записі.",
+                "generic": "Не вдалося перенести наявні елементи"
             }
         },
         "registerCompany": {
-            "title": "Register Company",
-            "description": "Register a new legal entity. We'll create an Organization in your account so you can run Missions, Ideas, and Works under it.",
-            "nameLabel": "Company name",
+            "title": "Зареєструвати компанію",
+            "description": "Зареєструйте нову юридичну особу. Ми створимо організацію у вашому обліковому записі, щоб ви могли вести в ній місії, ідеї та Works.",
+            "nameLabel": "Назва компанії",
             "namePlaceholder": "Acme Inc.",
-            "countryCodeLabel": "Country (ISO 3166-1)",
+            "countryCodeLabel": "Країна (ISO 3166-1)",
             "countryCodePlaceholder": "US",
-            "helpProviderManual": "Manual registration for v1. Stripe Atlas integration is coming — your Organization will be linked automatically once it ships.",
-            "submit": "Register",
-            "cancel": "Cancel",
+            "helpProviderManual": "У версії v1 реєстрація виконується вручну. Незабаром з’явиться інтеграція зі Stripe Atlas: після її випуску вашу організацію буде пов’язано автоматично.",
+            "submit": "Зареєструвати",
+            "cancel": "Скасувати",
             "errors": {
-                "nameRequired": "Company name is required",
-                "nameTooLong": "Company name must be 200 characters or fewer",
-                "countryCodeInvalid": "Country code must be a 2-letter ISO 3166-1 code (e.g. US, DE)",
-                "generic": "Failed to register company"
+                "nameRequired": "Назва компанії обов’язкова",
+                "nameTooLong": "Назва компанії має містити не більше ніж 200 символів",
+                "countryCodeInvalid": "Код країни має бути дволітерним кодом ISO 3166-1 (напр., US, DE)",
+                "generic": "Не вдалося зареєструвати компанію"
             }
         },
         "banner": {
-            "title": "Create your first Organization",
-            "description": "Organize your work, share with teammates, and collaborate as a team.",
-            "cta": "Create Organization"
+            "title": "Створіть свою першу організацію",
+            "description": "Упорядкуйте свою роботу, діліться нею з колегами та співпрацюйте як команда.",
+            "cta": "Створити організацію"
         }
     },
     "notifications-v2": {
@@ -13585,24 +13811,94 @@
             }
         },
         "preferences": {
-            "title": "Notification Preferences",
+            "title": "Налаштування сповіщень",
             "subtitle": "Pick which channels deliver each event. In-app delivery is always on.",
             "empty": "No event types registered yet. Producers will populate the registry on first emission.",
             "columns": {
-                "event": "Event",
-                "inApp": "In-app"
+                "event": "Подія",
+                "inApp": "У застосунку",
+                "email": "Ел. пошта",
+                "overflow": "Ще +{count}",
+                "emailUnverified": "Адресу не підтверджено",
+                "verifyEmail": "Підтвердити зараз →",
+                "emailNotConfigured": "Не налаштовано в цьому робочому просторі",
+                "channelDisabled": "Вимкнено: доставлення пропускається"
             },
             "quietHours": {
                 "title": "Quiet hours",
-                "start": "Start",
-                "end": "End",
-                "timezone": "Timezone"
+                "start": "Початок",
+                "end": "Кінець",
+                "timezone": "Timezone",
+                "empty": "Тихі години: не задано",
+                "preset": "Задати 22:00 – 07:00",
+                "set": "Тихі години: {start} – {end} ({timezone})",
+                "change": "Змінити",
+                "clear": "Очистити",
+                "save": "Зберегти",
+                "cancel": "Скасувати",
+                "urgentBypass": "Доставляти всі термінові події й у тихі години",
+                "urgentBypassHint": "Якщо вимкнено, у тихі години надходять лише ті сповіщення, що надходили завжди. Усі інші листи й повідомлення в чатах чекають, доки тихі години закінчаться."
             },
             "mute": {
                 "title": "Mute category",
                 "until": "Mute until",
-                "muted": "Muted",
-                "unmute": "Unmute"
+                "muted": "Заглушено",
+                "unmute": "Увімкнути знову"
+            },
+            "intro": "Ми відволікаємо вас лише заради того, що без вас не зрушить з місця. Усе інше видно в «Живій стрічці» та у вашому дайджесті.",
+            "retry": "Повторити",
+            "switchLabel": "{event} → {column}",
+            "groups": {
+                "needsYou": "Чекає на вас",
+                "needsYouHint": "заради цього ми вас відволікаємо",
+                "signals": "Сигнали",
+                "signalsHint": "варто знати, але не варто відволікати вас листом",
+                "routine": "Рутинні",
+                "routineHint": "і так видно в інших місцях продукту",
+                "digest": "Дайджест"
+            },
+            "rowState": {
+                "saving": "Збереження…",
+                "saved": "Збережено",
+                "failed": "Не вдалося зберегти",
+                "retry": "Спробувати ще раз",
+                "locked": "Завжди показується в застосунку",
+                "emailProfile": "Надсилання листів зі сповіщеннями про бюджет залежить від налаштування у вашому профілі",
+                "muted": "Заглушено до {time}"
+            },
+            "alternativeSurface": {
+                "liveFeedRunsHome": "Видно в «Живій стрічці», у розділі «Запуски» та на головній.",
+                "liveFeedWorkActivity": "Видно в «Живій стрічці» та в активності Work."
+            },
+            "reset": {
+                "button": "Скинути до рекомендованих",
+                "dialogTitle": "Скинути до рекомендованих налаштувань?",
+                "dialogBody": "До рекомендованого налаштування повернуться рядки: {count} з {total}. Тихі години та підключені канали залишаться без змін.",
+                "confirm": "Скинути",
+                "cancel": "Скасувати"
+            },
+            "overflow": {
+                "title": "Інші канали: {event}",
+                "used": "Використано місць призначення: {used} з {max}",
+                "done": "Готово"
+            },
+            "links": {
+                "connectChannel": "Потрібен ще й канал у чаті? Підключіть його →",
+                "changeCadence": "Змінити частоту →"
+            },
+            "errors": {
+                "load": "Не вдалося завантажити налаштування сповіщень. Нічого не змінилося.",
+                "tooManyTargets": "Одну подію можна надсилати щонайбільше у {max} місць. Спершу вимкніть одне з них.",
+                "channelRemoved": "Один із каналів більше не існує. Його стовпець видалено. Решта ваших налаштувань не змінилася."
+            },
+            "emptyState": {
+                "title": "Поки нічого налаштовувати",
+                "body": "У цьому робочому просторі не зареєстровано жодної події, тож розподіляти між каналами нічого. Усе, що роблять ваші агенти, як і раніше, видно в «Живій стрічці».",
+                "openFeed": "Відкрити «Живу стрічку» →"
+            },
+            "announce": {
+                "saved": "Збережено",
+                "failed": "Не вдалося зберегти: {event}"
             }
         },
         "inbox": {
@@ -13645,6 +13941,38 @@
                 "bodyRequired": "Message body is required.",
                 "sendFailed": "Send failed."
             }
+        }
+    },
+    "recordVisibility": {
+        "tabs": {
+            "label": "Показати",
+            "mine": "Мої",
+            "shared": "Поділилися зі мною",
+            "organization": "Організація"
+        },
+        "control": {
+            "label": "Видимість",
+            "automatic": "Автоматично",
+            "automaticWith": "Автоматично ({value})",
+            "private": "Приватно",
+            "team": "Команда",
+            "organization": "Організація",
+            "automaticHint": "Команда, поки є прив’язка до команди, інакше вся організація.",
+            "privateHint": "Лише ви та ті, хто бере участь.",
+            "teamHint": "А також учасники пов’язаних команд і Work.",
+            "organizationHint": "Усі в організації.",
+            "saving": "Збереження…",
+            "error": "Не вдалося змінити видимість.",
+            "loadError": "Не вдалося завантажити видимість."
+        },
+        "teams": {
+            "label": "Команди",
+            "none": "У цій організації ще немає команд.",
+            "noneSet": "Не належить до жодної команди.",
+            "count": "Належить до {count, plural, one {# команди} few {# команд} many {# команд} other {# команди}}.",
+            "save": "Зберегти команди",
+            "saved": "Команди збережено.",
+            "error": "Не вдалося зберегти команди."
         }
     },
     "fleet": {
@@ -15408,6 +15736,44 @@
             "save": "Зберегти мій обліковий запис",
             "confirm": "Усе одно вийти",
             "cancel": "Скасувати"
+        }
+    },
+    "demo": {
+        "login": {
+            "title": "Спробуйте Ever Works без реєстрації",
+            "start": "Запустити демо",
+            "starting": "Запускаємо демо…",
+            "note": "Ваш приватний робочий простір у демо видаляється через {hours} год. ШІ працює на безплатних моделях і може відповідати повільніше.",
+            "sample": "Переглянути сайт, створений Ever Works",
+            "expired": "Термін дії вашого робочого простору в демо минув. Запустіть новий.",
+            "operatorLogin": "Вхід для оператора",
+            "errors": {
+                "full": "Зараз у демо немає вільних місць. Спробуйте ще раз за кілька хвилин.",
+                "throttled": "Забагато спроб. Спробуйте ще раз трохи згодом.",
+                "captcha": "Не вдалося перевірити ваш браузер. Спробуйте ще раз.",
+                "generic": "Не вдалося запустити демо. Спробуйте ще раз."
+            }
+        },
+        "strip": {
+            "message": "Ви користуєтеся демо-акаунтом. Наша програма вам корисна?",
+            "signUp": "Натисніть тут для реєстрації",
+            "afterSignUp": "і почніть користуватися безплатно!",
+            "expires": "Робочий простір у демо закінчиться за {hours} год",
+            "expiresSoon": "Робочий простір у демо закінчиться менш ніж за 1 год",
+            "quotaExhausted": "Живий ШІ на сьогодні вичерпано. Перегляньте записані приклади."
+        },
+        "errors": {
+            "disabled": "Недоступно в демо. Зареєструйтеся, щоб цим користуватися.",
+            "aiQuota": "Безплатну квоту ШІ в демо на сьогодні вичерпано. Зареєструйтеся на {signUpHost}, щоб продовжити.",
+            "aiQuotaSandbox": "Цей робочий простір у демо використав усі безплатні запити до ШІ. Зареєструйтеся на {signUpHost}, щоб продовжити.",
+            "aiBusy": "ШІ в демо зайнятий. Спробуйте ще раз за кілька секунд.",
+            "modelUnavailable": "Модель ШІ в демо тимчасово недоступна. Спробуйте ще раз пізніше."
+        },
+        "register": {
+            "title": "Створити обліковий запис",
+            "body": "Облікові записи створюються в основному застосунку Ever Works. Це демо можна спробувати без облікового запису.",
+            "signUp": "Зареєструватися в Ever Works",
+            "orTry": "Або просто роздивіться"
         }
     },
     "claim": {

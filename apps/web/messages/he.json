@@ -316,6 +316,92 @@
                 "retry": "נסה שוב"
             },
             "pendingExpired": "זה לקח יותר מדי זמן. התחל מחדש."
+        },
+        "deleteAccount": {
+            "request": {
+                "title": "מחיקת החשבון שלך",
+                "subtitle": "נשלח לך באימייל קישור לאישור. שום דבר לא יימחק לפני פתיחת הקישור ואישור המחיקה.",
+                "whatHappensTitle": "איך זה עובד",
+                "whatHappens": [
+                    "יש להזין את כתובת האימייל של החשבון שלך.",
+                    "יש לפתוח את הקישור שנשלח אליך. הקישור פועל פעם אחת ותוקפו פג כעבור 30 דקות.",
+                    "יש לעבור על מה שיימחק, ואז לאשר."
+                ],
+                "form": {
+                    "email": {
+                        "label": "כתובת אימייל",
+                        "placeholder": "you@example.com"
+                    },
+                    "submit": "שליחת קישור מחיקה לאימייל שלי",
+                    "submitting": "שולח..."
+                },
+                "signedInHint": "כבר התחברת? אפשר למחוק את החשבון גם דרך הגדרות ← אזור סכנה.",
+                "backToLogin": "חזרה להתחברות",
+                "successTitle": "יש לבדוק את תיבת הדואר הנכנס",
+                "successSubtitle": "כדי לסיים, יש לפתוח את הקישור שבאימייל.",
+                "successMessage": "אם קיים חשבון עבור {email}, שלחנו לכתובת הזו קישור למחיקת החשבון.",
+                "successExpiry": "הקישור פועל פעם אחת ותוקפו פג כעבור 30 דקות. בקשה חוזרת מחליפה את הקישור הקודם.",
+                "checkSpam": "לא הגיע כלום? כדאי לבדוק את תיקיית הספאם, או לבקש שוב בעוד כמה דקות.",
+                "errors": {
+                    "invalidEmail": "יש להזין כתובת אימייל תקינה.",
+                    "tooManyRequests": "יותר מדי בקשות. נא להמתין דקה ולנסות שוב.",
+                    "failed": "לא הצלחנו לשלוח את הבקשה. נא לנסות שוב."
+                }
+            },
+            "confirm": {
+                "title": "מחיקת החשבון שלך",
+                "subtitle": "חשבון {email}. יש לעבור על מה שיימחק, ואז לאשר.",
+                "loading": "הקישור שלך נבדק...",
+                "invalidTitle": "אי אפשר עוד להשתמש בקישור הזה",
+                "invalidSubtitle": "קישורי מחיקה פועלים פעם אחת ותוקפם פג כעבור 30 דקות.",
+                "requestNewLink": "בקשת קישור חדש",
+                "deletedTitle": "החשבון שלך נמחק",
+                "deletedSubtitle": "תודה שהשתמשת ב-Ever Works.",
+                "deletedMessage": "החשבון שלך והנתונים האישיים שבו נמחקו, וכל ההפעלות נותקו. שלחנו אישור לכתובת האימייל שלך.",
+                "deletedKept": "אנחנו שומרים רק את מה שאנחנו חייבים לשמור: חשבוניות אצל ספק התשלומים שלנו ותיעוד של המחיקה הזו, שאינו מכיל שם או כתובת אימייל בטקסט גלוי.",
+                "goodbyeLink": "יצירת חשבון חדש",
+                "expiresAt": "תוקף הקישור הזה יפוג בשעה {time}.",
+                "typeToConfirm": "יש להקליד {word} כדי לאשר",
+                "confirmButton": "מחיקת החשבון שלי לצמיתות",
+                "deleting": "מוחק...",
+                "keepAccount": "להשאיר את החשבון שלי",
+                "errors": {
+                    "missingToken": "הקישור הזה אינו שלם. יש לפתוח שוב את הקישור מהאימייל, או לבקש קישור חדש.",
+                    "linkInvalid": "הקישור הזה אינו תקין או שתוקפו פג. יש לבקש קישור חדש.",
+                    "tooManyRequests": "יותר מדי ניסיונות. נא להמתין דקה ולנסות שוב.",
+                    "billingCancelFailed": "לא הצלחנו לבטל את המנוי שלך אצל ספק התשלומים, ולכן שום דבר לא נמחק. נא לנסות שוב בעוד כמה דקות.",
+                    "failed": "לא ניתן היה למחוק את החשבון. נא לנסות שוב, או לפנות לתמיכה."
+                }
+            },
+            "summary": {
+                "deletedTitle": "נמחק לצמיתות",
+                "profile": "החשבון, הפרופיל, שיטות ההתחברות וההגדרות שלך",
+                "works": "{count, plural, =0 {אין Works} one {Work אחד וכל מה שבו} two {שני Works וכל מה שבהם} other {# Works וכל מה שבהם}}",
+                "apiKeys": "{count, plural, =0 {אין מפתחות API} one {מפתח API אחד} two {שני מפתחות API} other {# מפתחות API}}, וכן כל ההפעלות (החשבון שלך מתנתק בכל מקום)",
+                "subscription": "המנוי שלך מבוטל, ללא חיובים נוספים",
+                "files": "קבצים שהעלית, התראות, העדפות והיסטוריית פעילות",
+                "workspaceTitle": "{name}: התפקיד שלך הוא {role}",
+                "roles": {
+                    "OWNER": "בעלים",
+                    "ADMIN": "אדמין",
+                    "MEMBER": "חבר"
+                },
+                "organizations": "ארגונים: {names}",
+                "outcome": {
+                    "workspaceDeleted": "אין בה חברים מלבדך: סביבת העבודה, הארגונים שלה וכל התוכן שלהם נמחקים.",
+                    "workspaceTransferred": "{count, plural, one {עוד אדם אחד עובד כאן} two {עוד שני אנשים עובדים כאן} other {עוד # אנשים עובדים כאן}}. סביבת העבודה והתוכן שלה נשארים; הבעלות עליה עוברת אל {newOwner}. רק החשבון שלך והנתונים האישיים שלך נמחקים.",
+                    "accountRemoved": "החשבון שלך עוזב את סביבת העבודה הזו. מה שיצרת בה נשאר בה ועובר לידי הבעלים שלה; החברות שלך והנתונים האישיים שלך נמחקים."
+                },
+                "soleOwnerWarning": "אין בעלים נוספים מלבדך. הבעלות, ואיתה השליטה בחיובים ובחברים, עוברת אל {newOwner}. אם ברצונך לבחור במישהו אחר, יש לעשות זאת קודם.",
+                "worksKept": "{count, plural, one {Work אחד שיצרת נשאר} two {שני Works שיצרת נשארים} other {# Works שיצרת נשארים}} בסביבת עבודה שאינה נמחקת.",
+                "keptTitle": "נשמר",
+                "kept": {
+                    "invoices": "חשבוניות ורישומי תשלום, השמורים אצל ספק התשלומים שלנו כנדרש בחוק",
+                    "audit": "תיעוד של המחיקה הזו: גיבוב (hash) חד-כיווני של כתובת האימייל שלך, התאריך ונתונים מספריים, ללא שם וללא כתובת אימייל",
+                    "backups": "גיבויים מוצפנים, עד שגיבויים חדשים יותר מחליפים אותם",
+                    "repositories": "מאגרי Git בחשבון ה-GitHub שלך: הם שלך, ונמצאים ב-GitHub"
+                }
+            }
         }
     },
     "onboarding": {
@@ -361,7 +447,7 @@
             "noSettings": "אין צורך בהגדרה עבור תוסף זה.",
             "getTokenPrompt": "צרו אסימון קודם, הדביקו אותו למטה ושמרו כדי לאמת את החיבור.",
             "loadingStatus": "טוען סטטוס חיבור...",
-            "setupGuide": "Setup guide"
+            "setupGuide": "מדריך הגדרה"
         },
         "plugins": {
             "byokDescription": "חברו את המפתח שלכם כדי לפתוח את ההגדרה המלאה.",
@@ -551,114 +637,189 @@
                 }
             }
         },
+        "rosterStep": {
+            "title": "הסוכנים שלך",
+            "subtitle": "לפי מה שסיפרת לנו, הנה צוות להתחיל איתו. אפשר לשנות כל שם, להוריד את מה שלא צריך ולהוסיף את מה שחסר.",
+            "loading": "בודקים אילו סוכנים דרושים לך…",
+            "loadFailed": "לא הצלחנו לטעון צוות התחלתי. אפשר להגדיר את הסוכנים שלך מאוחר יותר בעמוד הסוכנים.",
+            "coordinatorChip": "מתאם",
+            "addLane": "הוספת תחום",
+            "addLaneFull": "אפשר להגדיר עד 8 סוכנים בבת אחת. אפשר להוסיף עוד בכל עת בעמוד הסוכנים.",
+            "remove": "הסר",
+            "guardrailNotice": "כל אחד מהסוכנים האלה שואל אותך לפני שהוא שולח משהו, מוציא כסף או מפרסם. אפשר להקל בכך בהמשך, לכל סוכן בנפרד.",
+            "primary": "יצירת הסוכנים שלי",
+            "nameRequired": "יש לתת שם לסוכן הזה",
+            "nameTooLong": "השם יכול להכיל 60 תווים לכל היותר",
+            "noRolesNotice": "בחרנו נקודת התחלה. אפשר לשנות כל דבר.",
+            "readOnlyNotice": "את זה צריך לעשות מישהו עם הרשאה להוסיף סוכנים.",
+            "provisionFailed": "לא הצלחנו להתחיל להגדיר את הסוכנים שלך. נא לנסות שוב.",
+            "lanes": {
+                "coordination": "תיאום",
+                "research": "מחקר",
+                "content": "תוכן",
+                "outreach": "פנייה יזומה",
+                "visibility": "נראות בחיפוש",
+                "social": "רשתות חברתיות",
+                "marketWatch": "מעקב שוק"
+            },
+            "blurbs": {
+                "coordination": "לוקח כל מה שמעבירים אליו, מחליט מי צריך לבצע אותו, ושואל אותך כשזה לא ברור.",
+                "research": "מתעמק בשאלות וכותב מה הוא מצא.",
+                "content": "כותב טיוטות של טקסטים שיווקיים ושל תכנים ארוכים. תמיד טיוטה, אף פעם לא פרסום.",
+                "outreach": "כותב את ההודעה הראשונה ואת הודעות המעקב, והשליחה בידיים שלך.",
+                "visibility": "בודק עד כמה קל למצוא את הדפים שלך ומציע תיקונים.",
+                "social": "מתכנן פוסטים וכותב להם טיוטות לפי לוח פרסומים באישורך.",
+                "marketWatch": "עוקב אחרי מה שקורה בענף ומתריע על מה שהשתנה."
+            }
+        },
+        "provisioning": {
+            "working": "מגדירים את הסוכנים שלך…",
+            "readyTitle": "הסוכנים שלך מוכנים",
+            "progress": "{done} מתוך {total}",
+            "hint": "זה לוקח בערך דקה. אפשר להמשיך הלאה, ואנחנו נסיים ברקע.",
+            "meetThem": "היכרות עם הסוכנים שלך",
+            "renamed": "ניתן לו השם {finalName}: כבר היה לך סוכן בשם {requestedName}",
+            "partialTitle": "הוגדרו {done} מתוך {total} סוכנים",
+            "partialBody": "בתוכנית שלך יש מקום לעוד {remaining} סוכנים. הסוכנים שיצרנו מוכנים לעבודה.",
+            "finishNow": "השלמת ההגדרה",
+            "failedTitle": "לא הצלחנו להגדיר את הסוכנים שלך",
+            "failedBody": "שום דבר לא נוצר, ולכן שום דבר לא נשאר חצי גמור. אפשר לנסות שוב, או להמשיך ולהגדיר אותם מאוחר יותר בעמוד הסוכנים.",
+            "retry": "נסה שוב",
+            "stalledTitle": "זה לוקח יותר זמן מהרגיל",
+            "stalledBody": "עד עכשיו הגדרנו {done} מתוך {total}. שום דבר לא אבד: ניסיון נוסף ימשיך מהנקודה שבה זה נעצר.",
+            "keepWaiting": "להמשיך להמתין",
+            "outcomes": {
+                "created": "נוצר",
+                "reused": "נעשה בו שימוש חוזר: הסוכן הזה כבר היה לך",
+                "skippedNoSeat": "אין מספיק מושבים בתוכנית שלך",
+                "pending": "לא נעשה ניסיון",
+                "working": "מגדיר…",
+                "binding": "מצרף מיומנויות…"
+            },
+            "failures": {
+                "nameUnavailable": "לא נמצא שם פנוי",
+                "noSeat": "אין מספיק מושבים בתוכנית שלך",
+                "permissionDenied": "אין לך הרשאה להוסיף סוכנים",
+                "timedOut": "זה לקח יותר מדי זמן. נא לנסות שוב",
+                "unknown": "משהו השתבש אצלנו"
+            }
+        },
+        "introduction": {
+            "title": "היכרות עם הסוכנים שלך",
+            "reportsTo": "כפוף ל-{name}",
+            "everyoneReportsTo": "כל הסוכנים שלמטה כפופים ל-{name}.",
+            "skills": "מיומנויות: {list}",
+            "guardrailNotice": "אף אחד מהם לא פועל על דעת עצמו. הם מציעים, והאישור בידיים שלך.",
+            "gotIt": "הבנתי"
+        },
         "communicationStep": {
-            "title": "Communication",
-            "description": "Connect the chat workspaces your team lives in. Mention the Ever Works bot to chat, build, and follow your Works without leaving the conversation.",
+            "title": "תקשורת",
+            "description": "כאן מחברים את סביבות הצ׳אט שהצוות שלך נמצא בהן כל היום. אזכור של הבוט של Ever Works מאפשר לשוחח, לבנות ולעקוב אחרי ה-Works שלך בלי לצאת מהשיחה.",
             "slack": {
                 "name": "Slack",
-                "description": "Install the Ever Works app for Slack: mention the bot to chat with the platform, ingest channel activity into Memory and Activities, and get replies in-thread.",
-                "action": "Connect Slack",
-                "close": "Close",
-                "enable": "Enable Slack",
-                "enabled": "Slack is connected",
-                "enabledToast": "Slack connected",
-                "enableFailed": "Could not enable Slack. Please try again.",
-                "advancedSettings": "Advanced settings"
+                "description": "עם אפליקציית Ever Works ל-Slack אפשר לאזכר את הבוט כדי לשוחח עם הפלטפורמה, להזין את פעילות הערוצים ל-Memory ולעמוד הפעילות, ולקבל תשובות בתוך השרשור.",
+                "action": "חיבור Slack",
+                "close": "סגור",
+                "enable": "הפעלת Slack",
+                "enabled": "Slack מחובר",
+                "enabledToast": "Slack חובר",
+                "enableFailed": "לא ניתן היה להפעיל את Slack. נא לנסות שוב.",
+                "advancedSettings": "הגדרות מתקדמות"
             },
             "discord": {
                 "name": "Discord",
-                "description": "The Ever Works app for Discord is on the way.",
-                "comingSoon": "Coming soon"
+                "description": "אפליקציית Ever Works ל-Discord בדרך.",
+                "comingSoon": "בקרוב"
             },
-            "skipHint": "You can connect these anytime from Settings → Plugins."
+            "skipHint": "אפשר לחבר אותן בכל עת דרך הגדרות ← תוספים."
         },
         "profileStep": {
-            "title": "What do you do",
-            "description": "Tell us about your role and team so we can suggest better starting points — pick as many roles as apply. Nothing is hidden based on your answers.",
-            "rolesLabel": "Your roles",
-            "teamSizeLabel": "Team size",
+            "title": "מה תחום העיסוק שלך?",
+            "description": "כמה מילים על התפקיד ועל הצוות שלך יעזרו לנו להציע נקודות התחלה מתאימות יותר. אפשר לבחור את כל התפקידים שמתאימים. שום דבר לא מוסתר בעקבות התשובות שלך.",
+            "rolesLabel": "התפקידים שלך",
+            "teamSizeLabel": "גודל הצוות",
             "roles": {
                 "founder-ceo": {
-                    "label": "Founder / CEO",
-                    "description": "I run the company and wear many hats"
+                    "label": "מייסדים / מנכ״לים",
+                    "description": "החברה בניהולי, ויש לי הרבה כובעים"
                 },
                 "engineering": {
-                    "label": "Engineering",
-                    "description": "I build and ship software"
+                    "label": "פיתוח",
+                    "description": "התפקיד שלי: לבנות תוכנה ולהשיק אותה"
                 },
                 "product": {
-                    "label": "Product",
-                    "description": "I define what we build and why"
+                    "label": "מוצר",
+                    "description": "התפקיד שלי: להגדיר מה אנחנו בונים ולמה"
                 },
                 "marketing": {
-                    "label": "Marketing",
-                    "description": "I grow awareness, content, and campaigns"
+                    "label": "שיווק",
+                    "description": "התפקיד שלי: להגביר מודעות ולהצמיח תוכן וקמפיינים"
                 },
                 "sales": {
-                    "label": "Sales",
-                    "description": "I find, pitch, and close customers"
+                    "label": "מכירות",
+                    "description": "התפקיד שלי: לאתר לקוחות, להציג להם ולסגור עסקאות"
                 },
                 "consultant": {
-                    "label": "Consultant",
-                    "description": "I deliver projects and advice for clients"
+                    "label": "ייעוץ",
+                    "description": "התפקיד שלי: לבצע פרויקטים ולייעץ ללקוחות"
                 },
                 "research": {
-                    "label": "Research",
-                    "description": "I investigate, analyze, and synthesize"
+                    "label": "מחקר",
+                    "description": "התפקיד שלי: לחקור, לנתח ולגבש מסקנות"
                 },
                 "operations": {
-                    "label": "Operations",
-                    "description": "I keep the business running smoothly"
+                    "label": "תפעול",
+                    "description": "התפקיד שלי: לדאוג שהעסק יתנהל חלק"
                 },
                 "support": {
-                    "label": "Support",
-                    "description": "I help customers succeed and resolve issues"
+                    "label": "תמיכה",
+                    "description": "התפקיד שלי: לעזור ללקוחות להצליח ולפתור בעיות"
                 },
                 "finance": {
-                    "label": "Finance",
-                    "description": "I manage budgets, billing, and reporting"
+                    "label": "כספים",
+                    "description": "התפקיד שלי: לנהל תקציבים, חיובים ודוחות"
                 },
                 "hr": {
-                    "label": "HR",
-                    "description": "I hire, onboard, and support our people"
+                    "label": "משאבי אנוש",
+                    "description": "התפקיד שלי: לגייס, לקלוט וללוות את האנשים שלנו"
                 },
                 "legal": {
-                    "label": "Legal",
-                    "description": "I handle contracts, compliance, and policy"
+                    "label": "משפטים",
+                    "description": "התפקיד שלי: לטפל בחוזים, בתאימות ובמדיניות"
                 },
                 "education": {
-                    "label": "Education",
-                    "description": "I teach, train, or create learning content"
+                    "label": "חינוך",
+                    "description": "התפקיד שלי: ללמד, להדריך או ליצור תוכן לימודי"
                 },
                 "other": {
-                    "label": "Other",
-                    "description": "Something else — tell us more later"
+                    "label": "אחר",
+                    "description": "משהו אחר: אפשר לספר לנו עוד בהמשך"
                 }
             },
             "teamSizes": {
-                "solo": "Solo",
-                "small-2-10": "Small (2–10)",
-                "mid-11-50": "Mid (11–50)",
-                "large-51-200": "Large (51–200)",
-                "enterprise-200-plus": "Enterprise (200+)"
+                "solo": "רק אני",
+                "small-2-10": "קטן (2–10)",
+                "mid-11-50": "בינוני (11–50)",
+                "large-51-200": "גדול (51–200)",
+                "enterprise-200-plus": "ארגון גדול (200+)"
             },
             "suggestions": {
-                "title": "Suggested agents for you",
-                "description": "Based on your roles — create one now, customize it later from Agents.",
-                "create": "Create agent",
-                "creating": "Creating…",
-                "created": "Created",
-                "createdToast": "Agent created — find it under Agents.",
-                "createFailed": "Failed to create the agent. Try again.",
-                "skillsTitle": "Skills that pair with these",
-                "seedAll": "Set up my starter agents",
-                "seeding": "Setting up…",
-                "seedDone": "Set up {count} starter agents — find them under Agents.",
-                "seedAlreadyDone": "Your starter agents are already set up.",
-                "seedPartial": "Set up {created} agents; {failed} could not be created.",
-                "seedFailed": "Could not set up your starter agents. Try again."
+                "title": "סוכנים מומלצים עבורך",
+                "description": "לפי התפקידים שלך: אפשר ליצור סוכן עכשיו ולהתאים אותו אחר כך בעמוד הסוכנים.",
+                "create": "יצירת סוכן",
+                "creating": "יוצר…",
+                "created": "נוצר",
+                "createdToast": "הסוכן נוצר. אפשר למצוא אותו בעמוד הסוכנים.",
+                "createFailed": "יצירת הסוכן נכשלה. נא לנסות שוב.",
+                "skillsTitle": "מיומנויות שמתאימות לסוכנים האלה",
+                "seedAll": "הגדרת הסוכנים הראשונים שלי",
+                "seeding": "מגדיר…",
+                "seedDone": "הוגדרו {count} סוכנים ראשונים. אפשר למצוא אותם בעמוד הסוכנים.",
+                "seedAlreadyDone": "הסוכנים הראשונים שלך כבר מוגדרים.",
+                "seedPartial": "{created} מהסוכנים הוגדרו, ו-{failed} לא ניתן היה ליצור.",
+                "seedFailed": "לא ניתן היה להגדיר את הסוכנים הראשונים שלך. נא לנסות שוב."
             },
-            "skipHint": "Optional — skip if you'd rather not say. Your answers only improve suggestions and can be changed later."
+            "skipHint": "לא חובה: אפשר לדלג אם לא מתאים לך לענות. התשובות שלך רק משפרות את ההצעות, ואפשר לשנות אותן בהמשך."
         }
     },
     "dashboard": {
@@ -13001,16 +13162,21 @@
             "comparisons": "השוואות",
             "plugins": "תוספים",
             "templates": "תבניות",
+            "catalog": "קטלוג",
+            "catalogWorkflows": "תהליכי עבודה",
             "profile": "פרופיל",
             "security": "אבטחה",
             "apiKeys": "מפתחות API",
             "dangerZone": "אזור מסוכן",
             "pluginSettings": "הגדרות תוסף",
             "discover": "גלה",
-            "billing": "Billing",
-            "usage": "Usage & Credits",
+            "billing": "חיוב",
+            "usage": "שימוש וקרדיטים",
             "jobRuntime": "Job Runtime",
-            "resendVerification": "Resend Verification Email"
+            "resendVerification": "שליחה חוזרת של אימייל האימות",
+            "help": "עזרה",
+            "deleteAccount": "מחיקת החשבון שלך",
+            "about": "אודות"
         }
     },
     "api": {
@@ -13059,8 +13225,10 @@
             "updateFailed": "נכשל בעדכון עבודה",
             "invalidGeneratedData": "נכשל ביצירת נתוני עבודה תקינים",
             "aiGenerationStarted": "יצירת עבודה התחילה! AI מייצר תוכן...",
+            "generationNotStarted": "ה-Work נוצר, אבל תהליך הייצור שלו לא התחיל: {reason}. אפשר לפתוח אותו ולנסות שוב.",
             "invalidId": "מזהה עבודה לא תקין",
             "deleteSuccess": "עבודה נמחקה בהצלחה",
+            "deletePending": "מוחק… האפליקציה מוסרת מהמקום שבו היא פועלת. ה-Work ייעלם כשזה יסתיים.",
             "deleteFailed": "נכשל במחיקת עבודה",
             "fetchFailed": "נכשל בקבלת עבודות",
             "organization": {
@@ -13204,12 +13372,13 @@
         "footer": {
             "build": "בנייה",
             "web": "אינטרנט",
-            "api": "API"
+            "api": "API",
+            "about": "אודות"
         },
         "markdown": {
-            "showMore": "Show more",
-            "showLess": "Show less",
-            "hint": "Markdown: **bold**, _italic_, lists, `code`, tables and links.",
+            "showMore": "הצג עוד",
+            "showLess": "הצג פחות",
+            "hint": "Markdown: **מודגש**, _נטוי_, רשימות, `קוד`, טבלאות וקישורים.",
             "counter": "{count} / {max}",
             "modeLabel": "{field}: עורך",
             "modeRich": "טקסט מעוצב",
@@ -13236,7 +13405,7 @@
                 "codeBlock": "בלוק קוד",
                 "link": "קישור"
             },
-            "plainTextFallback": "Shown as plain text: this text is too long or too complex to format safely."
+            "plainTextFallback": "מוצג כטקסט רגיל: הטקסט הזה ארוך או מורכב מכדי לעצב אותו בבטחה."
         },
         "promptComposer": {
             "status": {
@@ -13328,18 +13497,18 @@
             "empty": "הקובץ ריק."
         },
         "recordEdit": {
-            "titleLabel": "Title",
-            "descriptionLabel": "Description",
-            "descriptionPlaceholder": "Describe it in Markdown: ## sections, - lists, `code`, [links](https://…)",
-            "save": "Save changes",
-            "saving": "Saving…",
-            "cancel": "Cancel",
-            "titleRequired": "Enter a title.",
-            "titleTooLong": "Keep the title to {max} characters or fewer.",
-            "descriptionRequired": "Enter a description.",
-            "descriptionTooLong": "Keep the description to {max} characters or fewer.",
-            "saveError": "The changes could not be saved. Try again.",
-            "discardConfirm": "Discard your unsaved changes?"
+            "titleLabel": "כותרת",
+            "descriptionLabel": "תיאור",
+            "descriptionPlaceholder": "תיאור ב-Markdown: ## סעיפים, - רשימות, `קוד`, [קישורים](https://…)",
+            "save": "שמור שינויים",
+            "saving": "שומר…",
+            "cancel": "ביטול",
+            "titleRequired": "יש להזין כותרת.",
+            "titleTooLong": "הכותרת יכולה להכיל {max} תווים לכל היותר.",
+            "descriptionRequired": "יש להזין תיאור.",
+            "descriptionTooLong": "התיאור יכול להכיל {max} תווים לכל היותר.",
+            "saveError": "לא ניתן היה לשמור את השינויים. נא לנסות שוב.",
+            "discardConfirm": "לבטל את השינויים שלא נשמרו?"
         }
     },
     "organizations": {
@@ -13401,54 +13570,54 @@
                 "askError": "לא התקבלה תשובה. יש לבדוק את החברות בארגון ואת החיבור אל Company SI.",
                 "managementError": "לא ניתן לטעון או לעדכן את ההגדרות. מנהל הארגון יכול לרענן את הפרופילים המאושרים ולנסות שוב."
             },
-            "title": "Organization",
-            "subtitle": "Manage your Organization's shared context.",
-            "loading": "Loading…",
-            "selectLabel": "Organization",
-            "visionLabel": "Vision",
-            "visionPlaceholder": "e.g. Become the go-to platform where small teams launch and grow AI-run businesses.",
-            "visionHelp": "Shared with every AI agent working in this Organization — Idea generation, Mission runs, and agent tasks all receive it as context.",
-            "lastUpdated": "Vision last updated",
-            "save": "Save",
-            "saved": "Saved",
+            "title": "ארגון",
+            "subtitle": "ניהול ההקשר המשותף של הארגון שלך.",
+            "loading": "טוען…",
+            "selectLabel": "ארגון",
+            "visionLabel": "חזון",
+            "visionPlaceholder": "לדוגמה: להיות הפלטפורמה המובילה שבה צוותים קטנים משיקים ומצמיחים עסקים שמנוהלים על ידי AI.",
+            "visionHelp": "משותף לכל סוכן AI שפועל בארגון הזה: יצירת רעיונות, הרצות של Missions ומשימות של סוכנים מקבלות אותו כהקשר.",
+            "lastUpdated": "החזון עודכן לאחרונה",
+            "save": "שמור",
+            "saved": "נשמר",
             "empty": {
-                "title": "No Organization yet",
-                "description": "Create an Organization from the workspace switcher to set a company vision."
+                "title": "עדיין אין ארגון",
+                "description": "כדי להגדיר חזון לחברה, יש ליצור ארגון דרך בורר סביבות העבודה."
             },
             "errors": {
-                "generic": "Failed to save. Please try again."
+                "generic": "השמירה נכשלה. נא לנסות שוב."
             },
             "mergePolicy": {
-                "title": "Merge policy",
-                "subtitle": "Whether agents may land the pull requests they open in this Organization. Works and Agents underneath can still override any single field."
+                "title": "מדיניות מיזוג",
+                "subtitle": "קובעת אם סוכנים רשאים למזג את בקשות המשיכה שהם פותחים בארגון הזה. Works וסוכנים שתחתיו עדיין יכולים לעקוף כל שדה בנפרד."
             },
             "members": {
-                "title": "Members",
-                "subtitle": "Invite people to this organization and manage who has access.",
-                "emailLabel": "Email address",
+                "title": "חברים",
+                "subtitle": "הזמנת אנשים לארגון הזה וקביעה למי יש גישה.",
+                "emailLabel": "כתובת אימייל",
                 "emailPlaceholder": "colleague@company.com",
-                "inviteCta": "Send invitation",
-                "inviteSent": "Invitation sent to {email}.",
-                "addedDirectly": "{email} already had an account here, so they were added straight away.",
-                "tenantWideNote": "People you invite can see every organization in this workspace, not just this one.",
-                "membersHeading": "Members",
-                "pendingHeading": "Pending invitations",
-                "loading": "Loading…",
-                "noMembers": "No members yet.",
-                "you": "You",
-                "owner": "Owner",
-                "remove": "Remove",
-                "revoke": "Revoke",
-                "memberRemoved": "Member removed.",
-                "invitationRevoked": "Invitation revoked.",
+                "inviteCta": "שליחת הזמנה",
+                "inviteSent": "ההזמנה נשלחה אל {email}.",
+                "addedDirectly": "לכתובת {email} כבר היה חשבון כאן, ולכן ההוספה בוצעה מיד.",
+                "tenantWideNote": "מי שמקבל ממך הזמנה יכול לראות את כל הארגונים בסביבת העבודה הזו, לא רק את הארגון הזה.",
+                "membersHeading": "חברים",
+                "pendingHeading": "הזמנות ממתינות",
+                "loading": "טוען…",
+                "noMembers": "עדיין אין חברים.",
+                "you": "אתה",
+                "owner": "בעלים",
+                "remove": "הסר",
+                "revoke": "בטל",
+                "memberRemoved": "החבר הוסר.",
+                "invitationRevoked": "ההזמנה בוטלה.",
                 "errors": {
-                    "invitation_already_pending": "That address already has a pending invitation. Revoke it first to send a new one.",
-                    "user_already_a_member": "That person is already a member of this organization.",
-                    "invalid_email": "That does not look like a valid email address.",
-                    "organization_has_no_tenant": "This organization is not fully set up yet, so it cannot accept members.",
-                    "unknown": "Could not send the invitation. Please try again.",
-                    "removeFailed": "Could not remove that member. Please try again.",
-                    "revokeFailed": "Could not revoke that invitation. Please try again."
+                    "invitation_already_pending": "לכתובת הזו כבר יש הזמנה ממתינה. כדי לשלוח הזמנה חדשה, יש לבטל אותה קודם.",
+                    "user_already_a_member": "האדם הזה כבר חבר בארגון הזה.",
+                    "invalid_email": "זו לא נראית כמו כתובת אימייל תקינה.",
+                    "organization_has_no_tenant": "הגדרת הארגון הזה עדיין לא הושלמה, ולכן אי אפשר לצרף אליו חברים.",
+                    "unknown": "לא ניתן היה לשלוח את ההזמנה. נא לנסות שוב.",
+                    "removeFailed": "לא ניתן היה להסיר את החבר הזה. נא לנסות שוב.",
+                    "revokeFailed": "לא ניתן היה לבטל את ההזמנה הזו. נא לנסות שוב."
                 }
             }
         },
@@ -13465,26 +13634,26 @@
             "lostAccess": "אין לך עוד גישה לארגון הזה."
         },
         "create": {
-            "visionToggle": "Add company vision (optional)",
-            "visionLabel": "Vision",
-            "visionPlaceholder": "e.g. Become the go-to platform where small teams launch and grow AI-run businesses.",
-            "visionHelp": "Optional. Guides all agents working in this Organization — Idea generation, Mission runs, and agent tasks receive it as context. You can add or edit it later in Settings.",
-            "title": "Create Organization",
-            "description": "Give your Organization a name. We'll allocate a unique slug for its URL.",
-            "nameLabel": "Name",
+            "visionToggle": "הוספת חזון החברה (אופציונלי)",
+            "visionLabel": "חזון",
+            "visionPlaceholder": "לדוגמה: להיות הפלטפורמה המובילה שבה צוותים קטנים משיקים ומצמיחים עסקים שמנוהלים על ידי AI.",
+            "visionHelp": "אופציונלי. מנחה את כל הסוכנים שפועלים בארגון הזה: יצירת רעיונות, הרצות של Missions ומשימות של סוכנים מקבלות אותו כהקשר. אפשר להוסיף או לערוך אותו מאוחר יותר בהגדרות.",
+            "title": "יצירת ארגון",
+            "description": "יש לתת שם לארגון שלך. אנחנו נקצה slug ייחודי לכתובת ה-URL שלו.",
+            "nameLabel": "שם",
             "namePlaceholder": "Acme Inc.",
             "slugPreview": "Slug:",
-            "slugChecking": "Checking availability…",
-            "slugAvailable": "Available",
-            "slugTaken": "Taken, try: {suggestion}",
-            "slugTakenNoSuggestion": "That slug is taken",
-            "slugCheckError": "Couldn't check availability — you can still submit",
-            "submit": "Create",
-            "cancel": "Cancel",
+            "slugChecking": "בודק זמינות…",
+            "slugAvailable": "זמין",
+            "slugTaken": "תפוס, אפשר לנסות: {suggestion}",
+            "slugTakenNoSuggestion": "ה-slug הזה תפוס",
+            "slugCheckError": "לא ניתן היה לבדוק זמינות, אבל עדיין אפשר לשלוח",
+            "submit": "צור",
+            "cancel": "ביטול",
             "errors": {
-                "nameRequired": "Name is required",
-                "nameTooLong": "Name must be 200 characters or fewer",
-                "generic": "Failed to create Organization"
+                "nameRequired": "חובה להזין שם",
+                "nameTooLong": "השם יכול להכיל 200 תווים לכל היותר",
+                "generic": "יצירת הארגון נכשלה"
             },
             "templates": {
                 "label": "נקודת התחלה",
@@ -13496,40 +13665,40 @@
             }
         },
         "upgrade": {
-            "title": "Move your existing items?",
-            "description": "You can pull your existing work into this Organization, or start it empty.",
-            "upgradeOption": "Move existing items",
-            "upgradeHelp": "Recommended. Your missions, ideas, and works move into this Organization.",
-            "emptyOption": "Start empty",
-            "emptyHelp": "Keep your existing items in your personal account. This Organization starts fresh.",
-            "confirm": "Continue",
-            "cancel": "Cancel",
+            "title": "להעביר את הפריטים הקיימים שלך?",
+            "description": "אפשר להעביר לארגון הזה את העבודה הקיימת שלך, או להתחיל עם ארגון ריק.",
+            "upgradeOption": "העברת הפריטים הקיימים",
+            "upgradeHelp": "מומלץ. ה-Missions, הרעיונות וה-Works שלך עוברים לארגון הזה.",
+            "emptyOption": "התחלה עם ארגון ריק",
+            "emptyHelp": "הפריטים הקיימים שלך נשארים בחשבון האישי שלך. הארגון הזה מתחיל מאפס.",
+            "confirm": "המשך",
+            "cancel": "ביטול",
             "errors": {
-                "notAvailable": "Move isn't available for this Organization — your existing items will stay in your personal account.",
-                "generic": "Failed to move your existing items"
+                "notAvailable": "ההעברה אינה זמינה לארגון הזה. הפריטים הקיימים שלך יישארו בחשבון האישי שלך.",
+                "generic": "העברת הפריטים הקיימים שלך נכשלה"
             }
         },
         "registerCompany": {
-            "title": "Register Company",
-            "description": "Register a new legal entity. We'll create an Organization in your account so you can run Missions, Ideas, and Works under it.",
-            "nameLabel": "Company name",
+            "title": "רישום חברה",
+            "description": "רישום ישות משפטית חדשה. ניצור ארגון בחשבון שלך, ובו אפשר יהיה להפעיל Missions, רעיונות ו-Works.",
+            "nameLabel": "שם החברה",
             "namePlaceholder": "Acme Inc.",
-            "countryCodeLabel": "Country (ISO 3166-1)",
+            "countryCodeLabel": "מדינה (ISO 3166-1)",
             "countryCodePlaceholder": "US",
-            "helpProviderManual": "Manual registration for v1. Stripe Atlas integration is coming — your Organization will be linked automatically once it ships.",
-            "submit": "Register",
-            "cancel": "Cancel",
+            "helpProviderManual": "בגרסה v1 הרישום ידני. שילוב עם Stripe Atlas נמצא בדרך, והארגון שלך יקושר אליו אוטומטית ברגע שיושק.",
+            "submit": "רישום",
+            "cancel": "ביטול",
             "errors": {
-                "nameRequired": "Company name is required",
-                "nameTooLong": "Company name must be 200 characters or fewer",
-                "countryCodeInvalid": "Country code must be a 2-letter ISO 3166-1 code (e.g. US, DE)",
-                "generic": "Failed to register company"
+                "nameRequired": "חובה להזין את שם החברה",
+                "nameTooLong": "שם החברה יכול להכיל 200 תווים לכל היותר",
+                "countryCodeInvalid": "קוד המדינה חייב להיות קוד ISO 3166-1 בן 2 אותיות (לדוגמה US, DE)",
+                "generic": "רישום החברה נכשל"
             }
         },
         "banner": {
-            "title": "Create your first Organization",
-            "description": "Organize your work, share with teammates, and collaborate as a team.",
-            "cta": "Create Organization"
+            "title": "יצירת הארגון הראשון שלך",
+            "description": "אפשר לארגן את העבודה, לשתף אותה עם חברי הצוות ולעבוד יחד כצוות.",
+            "cta": "צור ארגון"
         }
     },
     "notifications-v2": {
@@ -13646,19 +13815,89 @@
             "empty": "אין עדיין סוגי אירועים רשומים. המפיקים ימלאו את הרשימה עם הפלט הראשון.",
             "columns": {
                 "event": "אירוע",
-                "inApp": "באפליקציה"
+                "inApp": "באפליקציה",
+                "email": "אימייל",
+                "overflow": "+{count} נוספים",
+                "emailUnverified": "לא אומת",
+                "verifyEmail": "אימות עכשיו ←",
+                "emailNotConfigured": "לא מוגדר בסביבת העבודה הזו",
+                "channelDisabled": "מושבת: מדלגים על השליחה אליו"
             },
             "quietHours": {
                 "title": "שעות שקט",
                 "start": "התחלה",
                 "end": "סיום",
-                "timezone": "אזור זמן"
+                "timezone": "אזור זמן",
+                "empty": "שעות שקט: לא הוגדרו",
+                "preset": "הגדרה ל-22:00 – 07:00",
+                "set": "שעות שקט: {start} – {end} ({timezone})",
+                "change": "שינוי",
+                "clear": "ניקוי",
+                "save": "שמור",
+                "cancel": "ביטול",
+                "urgentBypass": "להעביר כל אירוע דחוף גם בשעות השקט",
+                "urgentBypassHint": "כבוי: בשעות השקט עוברות רק ההתראות שתמיד עברו בהן. כל שאר הודעות האימייל והצ׳אט ממתינות עד סוף שעות השקט."
             },
             "mute": {
                 "title": "השתק קטגוריה",
                 "until": "השתק עד",
                 "muted": "מושתק",
                 "unmute": "בטל השתקה"
+            },
+            "intro": "נפריע לך רק כשמשהו תקוע ורק בידיך לשחרר אותו. כל השאר נשאר גלוי בפיד החי ובסיכום שלך.",
+            "retry": "נסה שוב",
+            "switchLabel": "{event} → {column}",
+            "groups": {
+                "needsYou": "דורש את תשומת ליבך",
+                "needsYouHint": "בשביל אלה נפריע לך",
+                "signals": "איתותים",
+                "signalsHint": "כדאי לדעת, אבל לא מצדיק הפרעה באימייל",
+                "routine": "שגרה",
+                "routineHint": "כבר מופיע במקום אחר במוצר",
+                "digest": "סיכום"
+            },
+            "rowState": {
+                "saving": "שומר…",
+                "saved": "נשמר",
+                "failed": "לא ניתן היה לשמור",
+                "retry": "נסה שוב",
+                "locked": "תמיד מוצג באפליקציה",
+                "emailProfile": "אימיילים של התראות תקציב נשלחים לפי ההגדרה בפרופיל שלך",
+                "muted": "מושתק עד {time}"
+            },
+            "alternativeSurface": {
+                "liveFeedRunsHome": "מופיע בפיד החי, בעמוד ההרצות ובדף הבית.",
+                "liveFeedWorkActivity": "מופיע בפיד החי ובפעילות של ה-Work."
+            },
+            "reset": {
+                "button": "איפוס להגדרות המומלצות",
+                "dialogTitle": "לאפס להגדרות המומלצות?",
+                "dialogBody": "{count} מתוך {total} השורות יחזרו להגדרה המומלצת. אין השפעה על שעות השקט ועל הערוצים המחוברים שלך.",
+                "confirm": "איפוס",
+                "cancel": "ביטול"
+            },
+            "overflow": {
+                "title": "ערוצים נוספים עבור {event}",
+                "used": "יעדי שליחה בשימוש: {used} מתוך {max}",
+                "done": "סיום"
+            },
+            "links": {
+                "connectChannel": "רוצה גם ערוץ צ׳אט? אפשר לחבר אחד ←",
+                "changeCadence": "שינוי תדירות השליחה ←"
+            },
+            "errors": {
+                "load": "לא ניתן היה לטעון את הגדרות ההתראות שלך. שום דבר לא השתנה.",
+                "tooManyTargets": "אפשר לשלוח אירוע ל-{max} יעדים לכל היותר. יש לכבות אחד מהם קודם.",
+                "channelRemoved": "אחד הערוצים כבר לא קיים. העמודה שלו הוסרה. שאר הבחירות שלך לא השתנו."
+            },
+            "emptyState": {
+                "title": "אין עדיין מה להגדיר",
+                "body": "אין אירועים רשומים בסביבת העבודה הזו, ולכן אין מה לנתב. כל מה שהסוכנים שלך עושים עדיין מופיע בפיד החי.",
+                "openFeed": "פתיחת הפיד החי ←"
+            },
+            "announce": {
+                "saved": "נשמר",
+                "failed": "לא ניתן היה לשמור את {event}"
             }
         },
         "inbox": {
@@ -13701,6 +13940,38 @@
                 "bodyRequired": "נדרש גוף הודעה.",
                 "sendFailed": "השליחה נכשלה."
             }
+        }
+    },
+    "recordVisibility": {
+        "tabs": {
+            "label": "הצגה",
+            "mine": "שלי",
+            "shared": "משותפים איתי",
+            "organization": "ארגון"
+        },
+        "control": {
+            "label": "נראות",
+            "automatic": "אוטומטי",
+            "automaticWith": "אוטומטי ({value})",
+            "private": "פרטי",
+            "team": "צוות",
+            "organization": "ארגון",
+            "automaticHint": "לצוות כל עוד הפריט משויך לצוות, אחרת לכל הארגון.",
+            "privateHint": "רק לך ולאנשים שמשתתפים בזה.",
+            "teamHint": "וגם לחברי הצוותים שלו ולחברי ה-Work שלו.",
+            "organizationHint": "לכל מי שנמצא בארגון.",
+            "saving": "שומר…",
+            "error": "לא ניתן היה לשנות את הנראות.",
+            "loadError": "לא ניתן היה לטעון את הנראות."
+        },
+        "teams": {
+            "label": "צוותים",
+            "none": "עדיין אין צוותים בארגון הזה.",
+            "noneSet": "לא משויך לצוות.",
+            "count": "{count, plural, one {משויך לצוות אחד} two {משויך לשני צוותים} other {משויך ל-# צוותים}}.",
+            "save": "שמור צוותים",
+            "saved": "הצוותים נשמרו.",
+            "error": "לא ניתן היה לשמור את הצוותים."
         }
     },
     "fleet": {
@@ -15464,6 +15735,44 @@
             "save": "שמירת החשבון שלי",
             "confirm": "להתנתק בכל זאת",
             "cancel": "ביטול"
+        }
+    },
+    "demo": {
+        "login": {
+            "title": "התנסות ב-Ever Works, בלי להירשם",
+            "start": "התחלת ההדגמה",
+            "starting": "ההדגמה שלך מתחילה…",
+            "note": "סביבת העבודה הפרטית שלך להדגמה נמחקת אחרי {hours} שעות. ה-AI פועל על מודלים חינמיים ועשוי להיות איטי יותר.",
+            "sample": "לצפייה באתר שנוצר ב-Ever Works",
+            "expired": "תוקף סביבת ההדגמה שלך פג. אפשר להתחיל חדשה",
+            "operatorLogin": "כניסת מפעיל",
+            "errors": {
+                "full": "ההדגמה מלאה כרגע. נא לנסות שוב בעוד כמה דקות.",
+                "throttled": "יותר מדי ניסיונות. נא לנסות שוב בעוד זמן קצר.",
+                "captcha": "לא הצלחנו לאמת את הדפדפן שלך. נא לנסות שוב.",
+                "generic": "לא ניתן היה להתחיל את ההדגמה. נא לנסות שוב."
+            }
+        },
+        "strip": {
+            "message": "זה חשבון הדגמה. התוכנה שלנו שימושית לך?",
+            "signUp": "אפשר ללחוץ כאן, להירשם",
+            "afterSignUp": "ולהתחיל להשתמש בחינם!",
+            "expires": "סביבת ההדגמה תפוג בעוד {hours} שע׳",
+            "expiresSoon": "סביבת ההדגמה תפוג בעוד פחות משעה",
+            "quotaExhausted": "מכסת ה-AI החי להיום נוצלה: אפשר לעיין בדוגמאות המוקלטות"
+        },
+        "errors": {
+            "disabled": "לא זמין בהדגמה. כדי להשתמש בזה יש להירשם",
+            "aiQuota": "מכסת ה-AI החינמית של ההדגמה להיום נוצלה. כדי להמשיך יש להירשם באתר {signUpHost}",
+            "aiQuotaSandbox": "סביבת ההדגמה הזו ניצלה את כל בקשות ה-AI החינמיות שלה. כדי להמשיך יש להירשם באתר {signUpHost}",
+            "aiBusy": "ה-AI של ההדגמה עמוס. נא לנסות שוב בעוד כמה שניות",
+            "modelUnavailable": "מודל ה-AI של ההדגמה אינו זמין זמנית. נא לנסות שוב מאוחר יותר"
+        },
+        "register": {
+            "title": "יצירת חשבון",
+            "body": "חשבונות נוצרים באפליקציה הראשית של Ever Works. את ההדגמה הזו אפשר לנסות בלי חשבון.",
+            "signUp": "הרשמה ל-Ever Works",
+            "orTry": "או פשוט להסתכל מסביב"
         }
     },
     "claim": {

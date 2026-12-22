@@ -316,6 +316,92 @@
                 "retry": "Thử lại"
             },
             "pendingExpired": "Quá trình này mất quá nhiều thời gian. Hãy bắt đầu lại."
+        },
+        "deleteAccount": {
+            "request": {
+                "title": "Xóa tài khoản của bạn",
+                "subtitle": "Chúng tôi sẽ gửi cho bạn liên kết xác nhận qua email. Không có gì bị xóa cho đến khi bạn mở liên kết và xác nhận.",
+                "whatHappensTitle": "Cách thực hiện",
+                "whatHappens": [
+                    "Nhập địa chỉ email của tài khoản.",
+                    "Mở liên kết chúng tôi gửi cho bạn. Liên kết chỉ dùng được một lần và hết hạn sau 30 phút.",
+                    "Xem lại những gì sẽ bị xóa, rồi xác nhận."
+                ],
+                "form": {
+                    "email": {
+                        "label": "Địa chỉ email",
+                        "placeholder": "you@example.com"
+                    },
+                    "submit": "Gửi liên kết xóa tài khoản qua email cho tôi",
+                    "submitting": "Đang gửi..."
+                },
+                "signedInHint": "Đã đăng nhập? Bạn cũng có thể xóa tài khoản trong Cài đặt → Vùng nguy hiểm.",
+                "backToLogin": "Quay lại đăng nhập",
+                "successTitle": "Kiểm tra hộp thư đến của bạn",
+                "successSubtitle": "Mở liên kết trong email để hoàn tất.",
+                "successMessage": "Nếu tồn tại tài khoản cho {email}, chúng tôi đã gửi đến địa chỉ này một liên kết để xóa tài khoản.",
+                "successExpiry": "Liên kết chỉ dùng được một lần và hết hạn sau 30 phút. Nếu bạn yêu cầu lại, liên kết mới sẽ thay thế liên kết trước đó.",
+                "checkSpam": "Chưa nhận được email? Hãy kiểm tra thư mục spam hoặc yêu cầu lại sau vài phút.",
+                "errors": {
+                    "invalidEmail": "Nhập một địa chỉ email hợp lệ.",
+                    "tooManyRequests": "Quá nhiều yêu cầu. Vui lòng đợi một phút rồi thử lại.",
+                    "failed": "Chúng tôi không thể gửi yêu cầu. Vui lòng thử lại."
+                }
+            },
+            "confirm": {
+                "title": "Xóa tài khoản của bạn",
+                "subtitle": "Tài khoản {email}. Xem lại những gì sẽ bị xóa, rồi xác nhận.",
+                "loading": "Đang kiểm tra liên kết của bạn...",
+                "invalidTitle": "Liên kết này không còn dùng được nữa",
+                "invalidSubtitle": "Liên kết xóa tài khoản chỉ dùng được một lần và hết hạn sau 30 phút.",
+                "requestNewLink": "Yêu cầu liên kết mới",
+                "deletedTitle": "Tài khoản của bạn đã được xóa",
+                "deletedSubtitle": "Cảm ơn bạn đã sử dụng Ever Works.",
+                "deletedMessage": "Tài khoản và dữ liệu cá nhân của tài khoản đã được xóa, mọi phiên đều đã được đăng xuất. Chúng tôi đã gửi email xác nhận đến địa chỉ email của bạn.",
+                "deletedKept": "Chúng tôi chỉ giữ lại những gì bắt buộc phải giữ: hóa đơn tại nhà cung cấp dịch vụ thanh toán và bản ghi về lần xóa này, trong đó không có tên hay địa chỉ email ở dạng văn bản đọc được.",
+                "goodbyeLink": "Tạo tài khoản mới",
+                "expiresAt": "Liên kết này hết hạn lúc {time}.",
+                "typeToConfirm": "Nhập {word} để xác nhận",
+                "confirmButton": "Xóa vĩnh viễn tài khoản của tôi",
+                "deleting": "Đang xóa...",
+                "keepAccount": "Giữ lại tài khoản của tôi",
+                "errors": {
+                    "missingToken": "Liên kết này không đầy đủ. Hãy mở lại liên kết trong email hoặc yêu cầu liên kết mới.",
+                    "linkInvalid": "Liên kết này không hợp lệ hoặc đã hết hạn. Hãy yêu cầu liên kết mới.",
+                    "tooManyRequests": "Quá nhiều lần thử. Vui lòng đợi một phút rồi thử lại.",
+                    "billingCancelFailed": "Chúng tôi không thể hủy gói đăng ký của bạn với nhà cung cấp dịch vụ thanh toán, nên chưa có gì bị xóa. Vui lòng thử lại sau vài phút.",
+                    "failed": "Không thể xóa tài khoản. Vui lòng thử lại hoặc liên hệ bộ phận hỗ trợ."
+                }
+            },
+            "summary": {
+                "deletedTitle": "Sẽ bị xóa vĩnh viễn",
+                "profile": "Tài khoản, hồ sơ, phương thức đăng nhập và cài đặt của bạn",
+                "works": "{count, plural, =0 {Không có Work nào} other {# Work và mọi thứ trong đó}}",
+                "apiKeys": "{count, plural, =0 {Không có khóa API nào} other {# khóa API}}, cùng với mọi phiên (bạn sẽ bị đăng xuất ở mọi nơi)",
+                "subscription": "Gói đăng ký của bạn sẽ bị hủy và bạn sẽ không bị tính thêm khoản phí nào",
+                "files": "Tệp bạn đã tải lên, thông báo, tùy chọn và lịch sử hoạt động",
+                "workspaceTitle": "{name}: bạn là {role}",
+                "roles": {
+                    "OWNER": "chủ sở hữu",
+                    "ADMIN": "quản trị viên",
+                    "MEMBER": "thành viên"
+                },
+                "organizations": "Tổ chức: {names}",
+                "outcome": {
+                    "workspaceDeleted": "Bạn là thành viên duy nhất: không gian làm việc, các tổ chức trong đó và toàn bộ nội dung của chúng sẽ bị xóa.",
+                    "workspaceTransferred": "{count, plural, other {# người khác đang làm việc tại đây}}. Không gian làm việc và nội dung trong đó được giữ nguyên; {newOwner} sẽ trở thành chủ sở hữu. Chỉ tài khoản và dữ liệu cá nhân của riêng bạn sẽ bị xóa.",
+                    "accountRemoved": "Bạn sẽ rời khỏi không gian làm việc này. Những gì bạn đã tạo ở đó vẫn ở lại và được bàn giao cho chủ sở hữu của không gian; tư cách thành viên và dữ liệu cá nhân của bạn sẽ bị xóa."
+                },
+                "soleOwnerWarning": "Bạn là chủ sở hữu duy nhất. Quyền sở hữu, cùng với quyền kiểm soát việc thanh toán và thành viên, sẽ được chuyển cho {newOwner}. Nếu bạn muốn chọn người khác, hãy chọn trước khi xóa tài khoản.",
+                "worksKept": "{count, plural, other {# Work do bạn tạo}} sẽ ở lại với không gian làm việc không bị xóa.",
+                "keptTitle": "Được giữ lại",
+                "kept": {
+                    "invoices": "Hóa đơn và hồ sơ thanh toán, do nhà cung cấp dịch vụ thanh toán của chúng tôi lưu giữ theo yêu cầu của pháp luật",
+                    "audit": "Bản ghi về lần xóa này: mã băm một chiều của địa chỉ email của bạn, ngày xóa và số lượng mục; không có tên, không có địa chỉ email",
+                    "backups": "Các bản sao lưu được mã hóa, cho đến khi được thay thế theo chu kỳ",
+                    "repositories": "Các kho mã Git trong tài khoản GitHub của riêng bạn: chúng thuộc về bạn, trên GitHub"
+                }
+            }
         }
     },
     "onboarding": {
@@ -361,7 +447,7 @@
             "noSettings": "Không yêu cầu cấu hình cho plugin này.",
             "getTokenPrompt": "Tạo một token trước, sau đó dán nó bên dưới và lưu để xác minh kết nối.",
             "loadingStatus": "Đang tải trạng thái kết nối...",
-            "setupGuide": "Setup guide"
+            "setupGuide": "Hướng dẫn thiết lập"
         },
         "plugins": {
             "byokDescription": "Kết nối khóa của riêng bạn để mở khóa cấu hình đầy đủ.",
@@ -551,114 +637,189 @@
                 }
             }
         },
+        "rosterStep": {
+            "title": "Tác nhân của bạn",
+            "subtitle": "Dựa trên những gì bạn đã chia sẻ, đây là đội ngũ để bạn bắt đầu. Đổi tên tùy ý, bỏ những gì bạn không cần và thêm những gì còn thiếu.",
+            "loading": "Đang xác định những tác nhân bạn cần…",
+            "loadFailed": "Không tải được danh sách đội ngũ ban đầu. Bạn có thể thiết lập tác nhân sau trong mục Tác nhân.",
+            "coordinatorChip": "điều phối viên",
+            "addLane": "Thêm mảng công việc",
+            "addLaneFull": "Chúng tôi thiết lập tối đa 8 tác nhân cùng lúc. Bạn có thể thêm nữa bất cứ lúc nào trong mục Tác nhân.",
+            "remove": "Gỡ",
+            "guardrailNotice": "Mọi tác nhân ở đây đều hỏi bạn trước khi gửi, chi tiêu hay xuất bản bất cứ thứ gì. Sau này bạn có thể nới lỏng điều đó cho từng tác nhân.",
+            "primary": "Tạo các tác nhân của tôi",
+            "nameRequired": "Hãy đặt tên cho tác nhân này",
+            "nameTooLong": "Tên có thể dài tối đa 60 ký tự",
+            "noRolesNotice": "Chúng tôi đã chọn sẵn một điểm khởi đầu. Bạn cứ thay đổi tùy ý.",
+            "readOnlyNotice": "Việc này cần do người có quyền thêm tác nhân thực hiện.",
+            "provisionFailed": "Không thể bắt đầu thiết lập các tác nhân của bạn. Hãy thử lại.",
+            "lanes": {
+                "coordination": "Điều phối",
+                "research": "Nghiên cứu",
+                "content": "Nội dung",
+                "outreach": "Tiếp cận",
+                "visibility": "Hiển thị trên tìm kiếm",
+                "social": "Mạng xã hội",
+                "marketWatch": "Theo dõi thị trường"
+            },
+            "blurbs": {
+                "coordination": "Nhận mọi việc bạn giao, xác định ai nên làm và hỏi bạn khi chưa rõ.",
+                "research": "Đào sâu các câu hỏi và viết lại những gì tìm được.",
+                "content": "Soạn nháp nội dung quảng bá và bài viết dài. Luôn là bản nháp, không bao giờ xuất bản.",
+                "outreach": "Viết tin nhắn đầu tiên và các tin nhắn tiếp nối để bạn gửi.",
+                "visibility": "Kiểm tra xem các trang của bạn dễ tìm thấy đến đâu và đề xuất cách khắc phục.",
+                "social": "Lên kế hoạch và soạn nháp bài đăng theo lịch mà bạn phê duyệt.",
+                "marketWatch": "Theo dõi lĩnh vực và báo lại những gì đã thay đổi."
+            }
+        },
+        "provisioning": {
+            "working": "Đang thiết lập các tác nhân của bạn…",
+            "readyTitle": "Các tác nhân của bạn đã sẵn sàng",
+            "progress": "{done}/{total}",
+            "hint": "Quá trình này mất khoảng một phút. Bạn cứ tiếp tục, chúng tôi sẽ hoàn tất trong nền.",
+            "meetThem": "Làm quen với các tác nhân",
+            "renamed": "Đã đặt tên là {finalName} vì bạn đã có {requestedName}",
+            "partialTitle": "Đã thiết lập {done}/{total} tác nhân",
+            "partialBody": "Gói của bạn còn chỗ cho {remaining} tác nhân nữa. Các tác nhân đã tạo đã sẵn sàng làm việc.",
+            "finishNow": "Hoàn tất thiết lập",
+            "failedTitle": "Không thiết lập được các tác nhân của bạn",
+            "failedBody": "Chưa có gì được tạo nên không có gì dang dở. Hãy thử lại, hoặc cứ tiếp tục và thiết lập sau trong mục Tác nhân.",
+            "retry": "Thử lại",
+            "stalledTitle": "Quá trình này lâu hơn bình thường",
+            "stalledBody": "Đến giờ chúng tôi đã thiết lập {done}/{total}. Không có gì bị mất, thử lại sẽ tiếp tục từ chỗ đang dừng.",
+            "keepWaiting": "Tiếp tục chờ",
+            "outcomes": {
+                "created": "Đã tạo",
+                "reused": "Dùng lại: bạn đã có tác nhân này rồi",
+                "skippedNoSeat": "Gói của bạn không đủ chỗ",
+                "pending": "Chưa thử",
+                "working": "Đang thiết lập…",
+                "binding": "Đang gắn kỹ năng…"
+            },
+            "failures": {
+                "nameUnavailable": "Không tìm được tên còn trống",
+                "noSeat": "Gói của bạn không đủ chỗ",
+                "permissionDenied": "Bạn không có quyền thêm tác nhân",
+                "timedOut": "Mất quá nhiều thời gian, hãy thử lại",
+                "unknown": "Đã xảy ra lỗi ở phía chúng tôi"
+            }
+        },
+        "introduction": {
+            "title": "Làm quen với các tác nhân của bạn",
+            "reportsTo": "báo cáo cho {name}",
+            "everyoneReportsTo": "Tất cả tác nhân bên dưới đều báo cáo cho {name}.",
+            "skills": "Kỹ năng: {list}",
+            "guardrailNotice": "Không tác nhân nào tự ý hành động. Tác nhân đề xuất, bạn phê duyệt.",
+            "gotIt": "Đã hiểu"
+        },
         "communicationStep": {
-            "title": "Communication",
-            "description": "Connect the chat workspaces your team lives in. Mention the Ever Works bot to chat, build, and follow your Works without leaving the conversation.",
+            "title": "Giao tiếp",
+            "description": "Kết nối các không gian làm việc trò chuyện mà nhóm bạn vẫn dùng. Nhắc đến bot Ever Works để trò chuyện, xây dựng và theo dõi các Work của bạn mà không cần rời cuộc trò chuyện.",
             "slack": {
                 "name": "Slack",
-                "description": "Install the Ever Works app for Slack: mention the bot to chat with the platform, ingest channel activity into Memory and Activities, and get replies in-thread.",
-                "action": "Connect Slack",
-                "close": "Close",
-                "enable": "Enable Slack",
-                "enabled": "Slack is connected",
-                "enabledToast": "Slack connected",
-                "enableFailed": "Could not enable Slack. Please try again.",
-                "advancedSettings": "Advanced settings"
+                "description": "Cài đặt ứng dụng Ever Works cho Slack: nhắc đến bot để trò chuyện với nền tảng, đưa hoạt động của kênh vào Bộ nhớ và Hoạt động, và nhận câu trả lời trong chuỗi trò chuyện.",
+                "action": "Kết nối Slack",
+                "close": "Đóng",
+                "enable": "Bật Slack",
+                "enabled": "Slack đã được kết nối",
+                "enabledToast": "Đã kết nối Slack",
+                "enableFailed": "Không bật được Slack. Vui lòng thử lại.",
+                "advancedSettings": "Cài đặt nâng cao"
             },
             "discord": {
                 "name": "Discord",
-                "description": "The Ever Works app for Discord is on the way.",
-                "comingSoon": "Coming soon"
+                "description": "Ứng dụng Ever Works cho Discord đang được chuẩn bị.",
+                "comingSoon": "Sắp ra mắt"
             },
-            "skipHint": "You can connect these anytime from Settings → Plugins."
+            "skipHint": "Bạn có thể kết nối các ứng dụng này bất cứ lúc nào trong Cài đặt → Plugin."
         },
         "profileStep": {
-            "title": "What do you do",
-            "description": "Tell us about your role and team so we can suggest better starting points — pick as many roles as apply. Nothing is hidden based on your answers.",
-            "rolesLabel": "Your roles",
-            "teamSizeLabel": "Team size",
+            "title": "Bạn làm công việc gì?",
+            "description": "Hãy cho chúng tôi biết về vai trò và nhóm của bạn để chúng tôi gợi ý điểm khởi đầu phù hợp hơn. Chọn tất cả vai trò đúng với bạn. Không có gì bị ẩn đi vì câu trả lời của bạn.",
+            "rolesLabel": "Vai trò của bạn",
+            "teamSizeLabel": "Quy mô nhóm",
             "roles": {
                 "founder-ceo": {
-                    "label": "Founder / CEO",
-                    "description": "I run the company and wear many hats"
+                    "label": "Nhà sáng lập / CEO",
+                    "description": "Tôi điều hành công ty và kiêm nhiều vai trò"
                 },
                 "engineering": {
-                    "label": "Engineering",
-                    "description": "I build and ship software"
+                    "label": "Kỹ thuật",
+                    "description": "Tôi xây dựng và phát hành phần mềm"
                 },
                 "product": {
-                    "label": "Product",
-                    "description": "I define what we build and why"
+                    "label": "Sản phẩm",
+                    "description": "Tôi xác định chúng tôi xây dựng gì và vì sao"
                 },
                 "marketing": {
-                    "label": "Marketing",
-                    "description": "I grow awareness, content, and campaigns"
+                    "label": "Tiếp thị",
+                    "description": "Tôi phát triển độ nhận biết, nội dung và chiến dịch"
                 },
                 "sales": {
-                    "label": "Sales",
-                    "description": "I find, pitch, and close customers"
+                    "label": "Bán hàng",
+                    "description": "Tôi tìm khách hàng, chào hàng và chốt giao dịch"
                 },
                 "consultant": {
-                    "label": "Consultant",
-                    "description": "I deliver projects and advice for clients"
+                    "label": "Tư vấn",
+                    "description": "Tôi thực hiện dự án và tư vấn cho khách hàng"
                 },
                 "research": {
-                    "label": "Research",
-                    "description": "I investigate, analyze, and synthesize"
+                    "label": "Nghiên cứu",
+                    "description": "Tôi tìm hiểu, phân tích và tổng hợp"
                 },
                 "operations": {
-                    "label": "Operations",
-                    "description": "I keep the business running smoothly"
+                    "label": "Vận hành",
+                    "description": "Tôi giữ cho hoạt động kinh doanh trôi chảy"
                 },
                 "support": {
-                    "label": "Support",
-                    "description": "I help customers succeed and resolve issues"
+                    "label": "Hỗ trợ khách hàng",
+                    "description": "Tôi giúp khách hàng thành công và giải quyết sự cố"
                 },
                 "finance": {
-                    "label": "Finance",
-                    "description": "I manage budgets, billing, and reporting"
+                    "label": "Tài chính",
+                    "description": "Tôi quản lý ngân sách, hóa đơn và báo cáo"
                 },
                 "hr": {
-                    "label": "HR",
-                    "description": "I hire, onboard, and support our people"
+                    "label": "Nhân sự",
+                    "description": "Tôi tuyển dụng, hướng dẫn người mới và hỗ trợ nhân viên"
                 },
                 "legal": {
-                    "label": "Legal",
-                    "description": "I handle contracts, compliance, and policy"
+                    "label": "Pháp lý",
+                    "description": "Tôi phụ trách hợp đồng, tuân thủ và chính sách"
                 },
                 "education": {
-                    "label": "Education",
-                    "description": "I teach, train, or create learning content"
+                    "label": "Giáo dục",
+                    "description": "Tôi giảng dạy, đào tạo hoặc tạo nội dung học tập"
                 },
                 "other": {
-                    "label": "Other",
-                    "description": "Something else — tell us more later"
+                    "label": "Khác",
+                    "description": "Công việc khác, hãy kể thêm cho chúng tôi sau"
                 }
             },
             "teamSizes": {
-                "solo": "Solo",
-                "small-2-10": "Small (2–10)",
-                "mid-11-50": "Mid (11–50)",
-                "large-51-200": "Large (51–200)",
-                "enterprise-200-plus": "Enterprise (200+)"
+                "solo": "Một mình",
+                "small-2-10": "Nhỏ (2–10 người)",
+                "mid-11-50": "Vừa (11–50 người)",
+                "large-51-200": "Lớn (51–200 người)",
+                "enterprise-200-plus": "Doanh nghiệp (200+ người)"
             },
             "suggestions": {
-                "title": "Suggested agents for you",
-                "description": "Based on your roles — create one now, customize it later from Agents.",
-                "create": "Create agent",
-                "creating": "Creating…",
-                "created": "Created",
-                "createdToast": "Agent created — find it under Agents.",
-                "createFailed": "Failed to create the agent. Try again.",
-                "skillsTitle": "Skills that pair with these",
-                "seedAll": "Set up my starter agents",
-                "seeding": "Setting up…",
-                "seedDone": "Set up {count} starter agents — find them under Agents.",
-                "seedAlreadyDone": "Your starter agents are already set up.",
-                "seedPartial": "Set up {created} agents; {failed} could not be created.",
-                "seedFailed": "Could not set up your starter agents. Try again."
+                "title": "Tác nhân gợi ý cho bạn",
+                "description": "Dựa trên vai trò của bạn. Tạo một tác nhân ngay bây giờ và tùy chỉnh sau trong mục Tác nhân.",
+                "create": "Tạo tác nhân",
+                "creating": "Đang tạo…",
+                "created": "Đã tạo",
+                "createdToast": "Đã tạo tác nhân. Bạn có thể tìm thấy trong mục Tác nhân.",
+                "createFailed": "Không tạo được tác nhân. Hãy thử lại.",
+                "skillsTitle": "Kỹ năng phù hợp với các tác nhân này",
+                "seedAll": "Thiết lập các tác nhân khởi đầu của tôi",
+                "seeding": "Đang thiết lập…",
+                "seedDone": "Đã thiết lập {count} tác nhân khởi đầu. Bạn có thể tìm thấy trong mục Tác nhân.",
+                "seedAlreadyDone": "Các tác nhân khởi đầu của bạn đã được thiết lập rồi.",
+                "seedPartial": "Đã thiết lập {created} tác nhân; không tạo được {failed} tác nhân.",
+                "seedFailed": "Không thiết lập được các tác nhân khởi đầu của bạn. Hãy thử lại."
             },
-            "skipHint": "Optional — skip if you'd rather not say. Your answers only improve suggestions and can be changed later."
+            "skipHint": "Không bắt buộc. Hãy bỏ qua nếu bạn không muốn trả lời. Câu trả lời của bạn chỉ giúp cải thiện gợi ý và có thể thay đổi sau."
         }
     },
     "dashboard": {
@@ -13002,16 +13163,21 @@
             "comparisons": "So sánh",
             "plugins": "Plugin",
             "templates": "Mẫu",
+            "catalog": "Danh mục",
+            "catalogWorkflows": "Quy trình làm việc",
             "profile": "Hồ sơ",
             "security": "Bảo mật",
             "apiKeys": "Khóa API",
             "dangerZone": "Vùng Nguy hiểm",
             "pluginSettings": "Cài đặt Plugin",
             "discover": "Discover",
-            "billing": "Billing",
-            "usage": "Usage & Credits",
+            "billing": "Thanh toán",
+            "usage": "Mức sử dụng và tín dụng",
             "jobRuntime": "Job Runtime",
-            "resendVerification": "Resend Verification Email"
+            "resendVerification": "Gửi lại email xác thực",
+            "help": "Trợ giúp",
+            "deleteAccount": "Xóa tài khoản của bạn",
+            "about": "Giới thiệu"
         }
     },
     "api": {
@@ -13060,8 +13226,10 @@
             "updateFailed": "Cập nhật công việc thất bại",
             "invalidGeneratedData": "Tạo dữ liệu công việc hợp lệ thất bại",
             "aiGenerationStarted": "Tạo công việc đã bắt đầu! AI đang tạo nội dung...",
+            "generationNotStarted": "Work đã được tạo, nhưng quá trình tạo nội dung không khởi động: {reason}. Hãy mở Work để thử lại.",
             "invalidId": "ID công việc không hợp lệ",
             "deleteSuccess": "Xóa công việc thành công",
+            "deletePending": "Đang xóa… Ứng dụng đang được gỡ khỏi nơi nó chạy. Work sẽ biến mất khi việc đó hoàn tất.",
             "deleteFailed": "Xóa công việc thất bại",
             "fetchFailed": "Lấy công việc thất bại",
             "organization": {
@@ -13203,14 +13371,15 @@
             "public": "Công khai"
         },
         "footer": {
-            "build": "Build",
+            "build": "Bản dựng",
             "web": "Web",
-            "api": "API"
+            "api": "API",
+            "about": "Giới thiệu"
         },
         "markdown": {
-            "showMore": "Show more",
-            "showLess": "Show less",
-            "hint": "Markdown: **bold**, _italic_, lists, `code`, tables and links.",
+            "showMore": "Hiện thêm",
+            "showLess": "Ẩn bớt",
+            "hint": "Markdown: **đậm**, _nghiêng_, danh sách, `mã`, bảng và liên kết.",
             "counter": "{count} / {max}",
             "modeLabel": "{field}: trình soạn thảo",
             "modeRich": "Văn bản định dạng",
@@ -13237,7 +13406,7 @@
                 "codeBlock": "Khối mã",
                 "link": "Liên kết"
             },
-            "plainTextFallback": "Shown as plain text: this text is too long or too complex to format safely."
+            "plainTextFallback": "Hiển thị dưới dạng văn bản thuần: văn bản này quá dài hoặc quá phức tạp để định dạng một cách an toàn."
         },
         "promptComposer": {
             "status": {
@@ -13329,70 +13498,127 @@
             "empty": "Tệp này trống."
         },
         "recordEdit": {
-            "titleLabel": "Title",
-            "descriptionLabel": "Description",
-            "descriptionPlaceholder": "Describe it in Markdown: ## sections, - lists, `code`, [links](https://…)",
-            "save": "Save changes",
-            "saving": "Saving…",
-            "cancel": "Cancel",
-            "titleRequired": "Enter a title.",
-            "titleTooLong": "Keep the title to {max} characters or fewer.",
-            "descriptionRequired": "Enter a description.",
-            "descriptionTooLong": "Keep the description to {max} characters or fewer.",
-            "saveError": "The changes could not be saved. Try again.",
-            "discardConfirm": "Discard your unsaved changes?"
+            "titleLabel": "Tiêu đề",
+            "descriptionLabel": "Mô tả",
+            "descriptionPlaceholder": "Mô tả bằng Markdown: ## mục, - danh sách, `mã`, [liên kết](https://…)",
+            "save": "Lưu thay đổi",
+            "saving": "Đang lưu…",
+            "cancel": "Hủy",
+            "titleRequired": "Hãy nhập tiêu đề.",
+            "titleTooLong": "Tiêu đề không được dài quá {max} ký tự.",
+            "descriptionRequired": "Hãy nhập mô tả.",
+            "descriptionTooLong": "Mô tả không được dài quá {max} ký tự.",
+            "saveError": "Không thể lưu thay đổi. Hãy thử lại.",
+            "discardConfirm": "Bỏ các thay đổi chưa lưu?"
         }
     },
     "organizations": {
         "settings": {
-            "title": "Organization",
-            "subtitle": "Manage your Organization's shared context.",
-            "loading": "Loading…",
-            "selectLabel": "Organization",
-            "visionLabel": "Vision",
-            "visionPlaceholder": "e.g. Become the go-to platform where small teams launch and grow AI-run businesses.",
-            "visionHelp": "Shared with every AI agent working in this Organization — Idea generation, Mission runs, and agent tasks all receive it as context.",
-            "lastUpdated": "Vision last updated",
-            "save": "Save",
-            "saved": "Saved",
+            "title": "Tổ chức",
+            "subtitle": "Quản lý ngữ cảnh dùng chung của Tổ chức.",
+            "companySi": {
+                "title": "Company SI",
+                "clear": "Xóa câu hỏi và câu trả lời",
+                "expired": "Câu trả lời này không còn khả dụng. Hãy hỏi lại để kiểm tra quyền truy cập hiện tại.",
+                "connection": {
+                    "title": "Kết nối danh bạ",
+                    "manage": "Quản lý quyền truy cập",
+                    "refresh": "Làm mới trạng thái",
+                    "review": "Xem xét mục và quyền",
+                    "none": "Chưa có danh bạ nào được kết nối",
+                    "pending": "Đang chờ Company SI",
+                    "connected": "Đã ghi nhận kết nối",
+                    "read": "Đọc một mục đã được phê duyệt",
+                    "ideas": "Đọc một mục và đề xuất Ý tưởng để xem xét",
+                    "access": "Company SI có thể đọc mục công khai này chừng nào bản phát hành và quyền của mục vẫn còn hiện hành.",
+                    "option": "Cho phép Company SI đề xuất các Ý tưởng đang chờ phê duyệt. Mỗi đề xuất cần được phê duyệt riêng.",
+                    "create": "Tạo mã dùng một lần",
+                    "copy": "Sao chép mã dùng một lần",
+                    "help": "Dán mã này vào phần thiết lập Company SI đáng tin cậy trong vòng 15 phút. Không đưa mã vào cuộc trò chuyện hay tin nhắn.",
+                    "copied": "Đã sao chép mã",
+                    "manual": "Chọn và sao chép mã dùng một lần",
+                    "expired": "Mã đã hết hạn. Hãy làm mới trạng thái để kiểm tra kết nối.",
+                    "resume": "Làm mới trạng thái sau khi thiết lập. Nếu bạn làm mất mã, hãy hủy thiết lập để bắt đầu lại.",
+                    "cancel": "Hủy thiết lập",
+                    "disconnect": "Ngắt kết nối danh bạ",
+                    "confirm": "Dừng kết nối này? Company SI sẽ mất quyền truy cập vào mục này. Các Ý tưởng hiện có vẫn ở lại Ever Works.",
+                    "keep": "Quay lại",
+                    "error": "Không thể xác minh quyền truy cập. Hãy nhờ quản trị viên của tổ chức làm mới trạng thái."
+                },
+                "catalog": "Bằng chứng từ danh bạ",
+                "reviewShare": "Xem xét mục công khai",
+                "reviewWithdrawal": "Xem xét việc rút lại",
+                "record": "Mục {slug} trong Work {work}",
+                "audience": "Các vai trò được phê duyệt · {roles}",
+                "shareHelp": "Company SI có thể dùng văn bản này trong một giờ. Bản sao này tách biệt với trang web. Hãy rút lại tại đây nếu nguồn thay đổi.",
+                "withdrawHelp": "Rút mục này khỏi Company SI. Danh bạ vẫn giữ nguyên.",
+                "share": "Chia sẻ trong một giờ",
+                "withdraw": "Rút khỏi Company SI",
+                "shared": "Đã chia sẻ mục với Company SI.",
+                "withdrawn": "Đã rút mục khỏi Company SI.",
+                "feedError": "Không thể xác minh mục hoặc việc chuyển mục đi. Hãy xem lại nguồn hiện tại và thử lại.",
+                "description": "Chỉ câu hỏi này được gửi đến Company SI. Câu trả lời lưu lại ở đây tối đa năm phút và bị xóa khi bạn rời khỏi màn hình này.",
+                "question": "Câu hỏi dành cho tổ chức này",
+                "ask": "Hỏi Company SI",
+                "manage": "Quản lý mô hình của tổ chức",
+                "refresh": "Làm mới cấu hình mô hình",
+                "noEvidence": "Chưa có bản ghi đã phê duyệt nào hỗ trợ câu trả lời.",
+                "sources": "Nguồn",
+                "profile": "Qwen4 35B · hạ tầng đã được phê duyệt",
+                "off": "Ngắt kết nối Ever Works",
+                "approve": "Tôi phê duyệt cấu hình mô hình này cho tổ chức. Cấu hình này có thể ảnh hưởng đến các ứng dụng được kết nối khác và phát sinh phí tính toán.",
+                "disconnect": "Ngắt kết nối Ever Works khỏi Company SI. Các ứng dụng được kết nối khác vẫn giữ quyền truy cập.",
+                "save": "Áp dụng thay đổi",
+                "saved": "Đã lưu cài đặt mô hình của tổ chức.",
+                "askError": "Không nhận được câu trả lời. Hãy kiểm tra tư cách thành viên tổ chức của bạn và kết nối Company SI.",
+                "managementError": "Không thể tải hoặc cập nhật cài đặt mô hình. Quản trị viên của tổ chức có thể làm mới các cấu hình đã phê duyệt và thử lại."
+            },
+            "loading": "Đang tải…",
+            "selectLabel": "Tổ chức",
+            "visionLabel": "Tầm nhìn",
+            "visionPlaceholder": "Ví dụ: Trở thành nền tảng được lựa chọn hàng đầu để các nhóm nhỏ khởi đầu và phát triển doanh nghiệp do AI vận hành.",
+            "visionHelp": "Được chia sẻ với mọi tác nhân AI làm việc trong Tổ chức này: việc tạo Ý tưởng, các lượt chạy Nhiệm vụ và tác vụ của tác nhân đều nhận nội dung này làm ngữ cảnh.",
+            "lastUpdated": "Tầm nhìn được cập nhật lần cuối",
+            "save": "Lưu",
+            "saved": "Đã lưu",
             "empty": {
-                "title": "No Organization yet",
-                "description": "Create an Organization from the workspace switcher to set a company vision."
+                "title": "Chưa có Tổ chức nào",
+                "description": "Tạo một Tổ chức từ trình chuyển đổi không gian làm việc để đặt tầm nhìn công ty."
             },
             "errors": {
-                "generic": "Failed to save. Please try again."
+                "generic": "Không thể lưu. Vui lòng thử lại."
             },
             "mergePolicy": {
-                "title": "Merge policy",
-                "subtitle": "Whether agents may land the pull requests they open in this Organization. Works and Agents underneath can still override any single field."
+                "title": "Chính sách hợp nhất",
+                "subtitle": "Quy định việc tác nhân có được hợp nhất các pull request do chính chúng mở trong Tổ chức này hay không. Các Work và tác nhân bên dưới vẫn có thể ghi đè từng trường riêng lẻ."
             },
             "members": {
-                "title": "Members",
-                "subtitle": "Invite people to this organization and manage who has access.",
-                "emailLabel": "Email address",
+                "title": "Thành viên",
+                "subtitle": "Mời mọi người vào tổ chức này và quản lý ai có quyền truy cập.",
+                "emailLabel": "Địa chỉ email",
                 "emailPlaceholder": "colleague@company.com",
-                "inviteCta": "Send invitation",
-                "inviteSent": "Invitation sent to {email}.",
-                "addedDirectly": "{email} already had an account here, so they were added straight away.",
-                "tenantWideNote": "People you invite can see every organization in this workspace, not just this one.",
-                "membersHeading": "Members",
-                "pendingHeading": "Pending invitations",
-                "loading": "Loading…",
-                "noMembers": "No members yet.",
-                "you": "You",
-                "owner": "Owner",
-                "remove": "Remove",
-                "revoke": "Revoke",
-                "memberRemoved": "Member removed.",
-                "invitationRevoked": "Invitation revoked.",
+                "inviteCta": "Gửi lời mời",
+                "inviteSent": "Đã gửi lời mời đến {email}.",
+                "addedDirectly": "{email} đã có tài khoản tại đây nên được thêm ngay.",
+                "tenantWideNote": "Những người bạn mời có thể thấy mọi tổ chức trong không gian làm việc này, không chỉ tổ chức này.",
+                "membersHeading": "Thành viên",
+                "pendingHeading": "Lời mời đang chờ",
+                "loading": "Đang tải…",
+                "noMembers": "Chưa có thành viên nào.",
+                "you": "Bạn",
+                "owner": "Chủ sở hữu",
+                "remove": "Gỡ",
+                "revoke": "Thu hồi",
+                "memberRemoved": "Đã gỡ thành viên.",
+                "invitationRevoked": "Đã thu hồi lời mời.",
                 "errors": {
-                    "invitation_already_pending": "That address already has a pending invitation. Revoke it first to send a new one.",
-                    "user_already_a_member": "That person is already a member of this organization.",
-                    "invalid_email": "That does not look like a valid email address.",
-                    "organization_has_no_tenant": "This organization is not fully set up yet, so it cannot accept members.",
-                    "unknown": "Could not send the invitation. Please try again.",
-                    "removeFailed": "Could not remove that member. Please try again.",
-                    "revokeFailed": "Could not revoke that invitation. Please try again."
+                    "invitation_already_pending": "Địa chỉ đó đã có một lời mời đang chờ. Hãy thu hồi lời mời đó trước khi gửi lời mời mới.",
+                    "user_already_a_member": "Người đó đã là thành viên của tổ chức này.",
+                    "invalid_email": "Đó có vẻ không phải là địa chỉ email hợp lệ.",
+                    "organization_has_no_tenant": "Tổ chức này chưa được thiết lập xong nên chưa thể nhận thành viên.",
+                    "unknown": "Không thể gửi lời mời. Vui lòng thử lại.",
+                    "removeFailed": "Không thể gỡ thành viên đó. Vui lòng thử lại.",
+                    "revokeFailed": "Không thể thu hồi lời mời đó. Vui lòng thử lại."
                 }
             }
         },
@@ -13409,26 +13635,26 @@
             "lostAccess": "Bạn không còn quyền truy cập vào tổ chức đó."
         },
         "create": {
-            "visionToggle": "Add company vision (optional)",
-            "visionLabel": "Vision",
-            "visionPlaceholder": "e.g. Become the go-to platform where small teams launch and grow AI-run businesses.",
-            "visionHelp": "Optional. Guides all agents working in this Organization — Idea generation, Mission runs, and agent tasks receive it as context. You can add or edit it later in Settings.",
-            "title": "Create Organization",
-            "description": "Give your Organization a name. We'll allocate a unique slug for its URL.",
-            "nameLabel": "Name",
+            "visionToggle": "Thêm tầm nhìn công ty (không bắt buộc)",
+            "visionLabel": "Tầm nhìn",
+            "visionPlaceholder": "Ví dụ: Trở thành nền tảng được lựa chọn hàng đầu để các nhóm nhỏ khởi đầu và phát triển doanh nghiệp do AI vận hành.",
+            "visionHelp": "Không bắt buộc. Định hướng cho mọi tác nhân làm việc trong Tổ chức này: việc tạo Ý tưởng, các lượt chạy Nhiệm vụ và tác vụ của tác nhân đều nhận nội dung này làm ngữ cảnh. Bạn có thể thêm hoặc chỉnh sửa sau trong Cài đặt.",
+            "title": "Tạo Tổ chức",
+            "description": "Đặt tên cho Tổ chức của bạn. Chúng tôi sẽ cấp một slug duy nhất cho URL của tổ chức.",
+            "nameLabel": "Tên",
             "namePlaceholder": "Acme Inc.",
             "slugPreview": "Slug:",
-            "slugChecking": "Checking availability…",
-            "slugAvailable": "Available",
-            "slugTaken": "Taken, try: {suggestion}",
-            "slugTakenNoSuggestion": "That slug is taken",
-            "slugCheckError": "Couldn't check availability — you can still submit",
-            "submit": "Create",
-            "cancel": "Cancel",
+            "slugChecking": "Đang kiểm tra xem có dùng được không…",
+            "slugAvailable": "Dùng được",
+            "slugTaken": "Đã có người dùng, hãy thử: {suggestion}",
+            "slugTakenNoSuggestion": "Slug đó đã có người dùng",
+            "slugCheckError": "Không thể kiểm tra xem có dùng được không, nhưng bạn vẫn có thể gửi",
+            "submit": "Tạo",
+            "cancel": "Hủy",
             "errors": {
-                "nameRequired": "Name is required",
-                "nameTooLong": "Name must be 200 characters or fewer",
-                "generic": "Failed to create Organization"
+                "nameRequired": "Tên là bắt buộc",
+                "nameTooLong": "Tên không được dài quá 200 ký tự",
+                "generic": "Không thể tạo Tổ chức"
             },
             "templates": {
                 "label": "Bắt đầu từ",
@@ -13440,40 +13666,40 @@
             }
         },
         "upgrade": {
-            "title": "Move your existing items?",
-            "description": "You can pull your existing work into this Organization, or start it empty.",
-            "upgradeOption": "Move existing items",
-            "upgradeHelp": "Recommended. Your missions, ideas, and works move into this Organization.",
-            "emptyOption": "Start empty",
-            "emptyHelp": "Keep your existing items in your personal account. This Organization starts fresh.",
-            "confirm": "Continue",
-            "cancel": "Cancel",
+            "title": "Chuyển các mục hiện có của bạn?",
+            "description": "Bạn có thể đưa những gì đã làm vào Tổ chức này hoặc bắt đầu với một Tổ chức trống.",
+            "upgradeOption": "Chuyển các mục hiện có",
+            "upgradeHelp": "Khuyên dùng. Các Nhiệm vụ, Ý tưởng và Work của bạn sẽ chuyển vào Tổ chức này.",
+            "emptyOption": "Bắt đầu trống",
+            "emptyHelp": "Giữ các mục hiện có trong tài khoản cá nhân của bạn. Tổ chức này bắt đầu từ đầu.",
+            "confirm": "Tiếp tục",
+            "cancel": "Hủy",
             "errors": {
-                "notAvailable": "Move isn't available for this Organization — your existing items will stay in your personal account.",
-                "generic": "Failed to move your existing items"
+                "notAvailable": "Không thể chuyển mục vào Tổ chức này. Các mục hiện có vẫn ở trong tài khoản cá nhân của bạn.",
+                "generic": "Không thể chuyển các mục hiện có của bạn"
             }
         },
         "registerCompany": {
-            "title": "Register Company",
-            "description": "Register a new legal entity. We'll create an Organization in your account so you can run Missions, Ideas, and Works under it.",
-            "nameLabel": "Company name",
+            "title": "Đăng ký công ty",
+            "description": "Đăng ký một pháp nhân mới. Chúng tôi sẽ tạo một Tổ chức trong tài khoản của bạn để bạn vận hành các Nhiệm vụ, Ý tưởng và Work trong đó.",
+            "nameLabel": "Tên công ty",
             "namePlaceholder": "Acme Inc.",
-            "countryCodeLabel": "Country (ISO 3166-1)",
+            "countryCodeLabel": "Quốc gia (ISO 3166-1)",
             "countryCodePlaceholder": "US",
-            "helpProviderManual": "Manual registration for v1. Stripe Atlas integration is coming — your Organization will be linked automatically once it ships.",
-            "submit": "Register",
-            "cancel": "Cancel",
+            "helpProviderManual": "Bản v1 dùng hình thức đăng ký thủ công. Tích hợp Stripe Atlas sắp ra mắt; Tổ chức của bạn sẽ tự động được liên kết khi tích hợp này được phát hành.",
+            "submit": "Đăng ký",
+            "cancel": "Hủy",
             "errors": {
-                "nameRequired": "Company name is required",
-                "nameTooLong": "Company name must be 200 characters or fewer",
-                "countryCodeInvalid": "Country code must be a 2-letter ISO 3166-1 code (e.g. US, DE)",
-                "generic": "Failed to register company"
+                "nameRequired": "Tên công ty là bắt buộc",
+                "nameTooLong": "Tên công ty không được dài quá 200 ký tự",
+                "countryCodeInvalid": "Mã quốc gia phải là mã ISO 3166-1 gồm 2 chữ cái (ví dụ: US, DE)",
+                "generic": "Không thể đăng ký công ty"
             }
         },
         "banner": {
-            "title": "Create your first Organization",
-            "description": "Organize your work, share with teammates, and collaborate as a team.",
-            "cta": "Create Organization"
+            "title": "Tạo Tổ chức đầu tiên của bạn",
+            "description": "Sắp xếp công việc, chia sẻ với đồng đội và cộng tác như một nhóm.",
+            "cta": "Tạo Tổ chức"
         }
     },
     "notifications-v2": {
@@ -13585,24 +13811,94 @@
             }
         },
         "preferences": {
-            "title": "Notification Preferences",
+            "title": "Tùy chọn thông báo",
             "subtitle": "Pick which channels deliver each event. In-app delivery is always on.",
             "empty": "No event types registered yet. Producers will populate the registry on first emission.",
             "columns": {
-                "event": "Event",
-                "inApp": "In-app"
+                "event": "Sự kiện",
+                "inApp": "Trong ứng dụng",
+                "email": "Email",
+                "overflow": "+{count} kênh khác",
+                "emailUnverified": "Chưa xác minh",
+                "verifyEmail": "Xác minh ngay →",
+                "emailNotConfigured": "Chưa được cấu hình trong không gian làm việc này",
+                "channelDisabled": "Đã tắt: các lượt gửi bị bỏ qua"
             },
             "quietHours": {
                 "title": "Quiet hours",
-                "start": "Start",
-                "end": "End",
-                "timezone": "Timezone"
+                "start": "Bắt đầu",
+                "end": "Kết thúc",
+                "timezone": "Timezone",
+                "empty": "Giờ yên tĩnh: chưa đặt",
+                "preset": "Đặt 22:00 – 07:00",
+                "set": "Giờ yên tĩnh: {start} – {end} ({timezone})",
+                "change": "Thay đổi",
+                "clear": "Xóa",
+                "save": "Lưu",
+                "cancel": "Hủy",
+                "urgentBypass": "Cho phép mọi sự kiện khẩn cấp báo cho bạn trong giờ yên tĩnh",
+                "urgentBypassHint": "Khi tắt: trong giờ yên tĩnh, chỉ những cảnh báo vốn luôn được gửi mới đến với bạn. Mọi email và tin nhắn trò chuyện khác sẽ chờ đến khi giờ yên tĩnh kết thúc."
             },
             "mute": {
                 "title": "Mute category",
                 "until": "Mute until",
-                "muted": "Muted",
-                "unmute": "Unmute"
+                "muted": "Đã tắt tiếng",
+                "unmute": "Bật tiếng"
+            },
+            "intro": "Chúng tôi chỉ làm phiền bạn khi có việc mà chỉ bạn mới tháo gỡ được. Mọi thứ khác vẫn hiển thị trong Bảng tin trực tiếp và bản tóm tắt của bạn.",
+            "retry": "Thử lại",
+            "switchLabel": "{event} → {column}",
+            "groups": {
+                "needsYou": "Cần bạn xử lý",
+                "needsYouHint": "chúng tôi sẽ làm phiền bạn vì những việc này",
+                "signals": "Tín hiệu",
+                "signalsHint": "đáng biết, nhưng không đáng để gửi email làm phiền bạn",
+                "routine": "Thường lệ",
+                "routineHint": "đã hiển thị ở nơi khác trong sản phẩm",
+                "digest": "Bản tóm tắt"
+            },
+            "rowState": {
+                "saving": "Đang lưu…",
+                "saved": "Đã lưu",
+                "failed": "Không lưu được",
+                "retry": "Thử lại",
+                "locked": "Luôn hiển thị trong ứng dụng",
+                "emailProfile": "Email cảnh báo ngân sách tuân theo cài đặt trong hồ sơ của bạn",
+                "muted": "Đã tắt tiếng đến {time}"
+            },
+            "alternativeSurface": {
+                "liveFeedRunsHome": "Hiển thị trong Bảng tin trực tiếp, trang Lượt chạy và Trang chủ.",
+                "liveFeedWorkActivity": "Hiển thị trong Bảng tin trực tiếp và trong hoạt động của Work."
+            },
+            "reset": {
+                "button": "Đặt lại về khuyến nghị",
+                "dialogTitle": "Đặt lại về cài đặt khuyến nghị?",
+                "dialogBody": "{count} trong số {total} hàng sẽ trở về cài đặt khuyến nghị. Giờ yên tĩnh và các kênh đã kết nối của bạn không bị ảnh hưởng.",
+                "confirm": "Đặt lại",
+                "cancel": "Hủy"
+            },
+            "overflow": {
+                "title": "Các kênh khác cho {event}",
+                "used": "Đã dùng {used}/{max} đích gửi",
+                "done": "Xong"
+            },
+            "links": {
+                "connectChannel": "Muốn nhận cả qua kênh trò chuyện? Kết nối một kênh →",
+                "changeCadence": "Đổi tần suất gửi →"
+            },
+            "errors": {
+                "load": "Không tải được cài đặt thông báo của bạn. Chưa có gì thay đổi.",
+                "tooManyTargets": "Mỗi sự kiện chỉ có thể gửi đến tối đa {max} nơi. Hãy tắt một nơi trước.",
+                "channelRemoved": "Một kênh không còn tồn tại. Cột của kênh đó đã được gỡ. Các lựa chọn khác của bạn không thay đổi."
+            },
+            "emptyState": {
+                "title": "Chưa có gì để cấu hình",
+                "body": "Không có sự kiện nào được đăng ký trong không gian làm việc này nên không có gì để chuyển đi. Mọi việc tác nhân của bạn làm vẫn có trong Bảng tin trực tiếp.",
+                "openFeed": "Mở Bảng tin trực tiếp →"
+            },
+            "announce": {
+                "saved": "Đã lưu",
+                "failed": "Không lưu được {event}"
             }
         },
         "inbox": {
@@ -13645,6 +13941,38 @@
                 "bodyRequired": "Message body is required.",
                 "sendFailed": "Send failed."
             }
+        }
+    },
+    "recordVisibility": {
+        "tabs": {
+            "label": "Hiển thị",
+            "mine": "Của tôi",
+            "shared": "Được chia sẻ với tôi",
+            "organization": "Tổ chức"
+        },
+        "control": {
+            "label": "Phạm vi hiển thị",
+            "automatic": "Tự động",
+            "automaticWith": "Tự động ({value})",
+            "private": "Riêng tư",
+            "team": "Nhóm",
+            "organization": "Tổ chức",
+            "automaticHint": "Nhóm thấy được khi mục này thuộc một nhóm, nếu không thì toàn bộ tổ chức thấy được.",
+            "privateHint": "Chỉ bạn và những người tham gia.",
+            "teamHint": "Thêm cả thành viên thuộc các nhóm và Work của mục này.",
+            "organizationHint": "Mọi người trong tổ chức.",
+            "saving": "Đang lưu…",
+            "error": "Không thể thay đổi phạm vi hiển thị.",
+            "loadError": "Không thể tải phạm vi hiển thị."
+        },
+        "teams": {
+            "label": "Nhóm",
+            "none": "Tổ chức này chưa có nhóm nào.",
+            "noneSet": "Không thuộc nhóm nào.",
+            "count": "Thuộc {count, plural, other {# nhóm}}.",
+            "save": "Lưu nhóm",
+            "saved": "Đã lưu nhóm.",
+            "error": "Không thể lưu nhóm."
         }
     },
     "fleet": {
@@ -15408,6 +15736,44 @@
             "save": "Lưu tài khoản của tôi",
             "confirm": "Vẫn đăng xuất",
             "cancel": "Hủy"
+        }
+    },
+    "demo": {
+        "login": {
+            "title": "Dùng thử Ever Works, không cần đăng ký",
+            "start": "Bắt đầu bản demo",
+            "starting": "Đang khởi động bản demo của bạn…",
+            "note": "Không gian làm việc demo riêng của bạn sẽ bị xóa sau {hours} giờ. AI chạy trên các mô hình miễn phí và có thể chậm hơn.",
+            "sample": "Xem một trang web do Ever Works tạo ra",
+            "expired": "Không gian làm việc demo của bạn đã hết hạn. Hãy bắt đầu một không gian mới",
+            "operatorLogin": "Đăng nhập dành cho người vận hành",
+            "errors": {
+                "full": "Bản demo hiện đã đầy. Vui lòng thử lại sau vài phút.",
+                "throttled": "Quá nhiều lần thử. Vui lòng thử lại sau giây lát.",
+                "captcha": "Chúng tôi không thể xác minh trình duyệt của bạn. Vui lòng thử lại.",
+                "generic": "Không thể khởi động bản demo. Vui lòng thử lại."
+            }
+        },
+        "strip": {
+            "message": "Bạn đang dùng tài khoản demo. Bạn thấy phần mềm của chúng tôi hữu ích?",
+            "signUp": "Nhấp vào đây để đăng ký",
+            "afterSignUp": "và bắt đầu dùng miễn phí!",
+            "expires": "Không gian làm việc demo hết hạn sau {hours} giờ",
+            "expiresSoon": "Không gian làm việc demo hết hạn sau chưa đầy 1 giờ",
+            "quotaExhausted": "AI trực tiếp của hôm nay đã dùng hết. Hãy xem các ví dụ đã ghi lại"
+        },
+        "errors": {
+            "disabled": "Không có trong bản demo. Hãy đăng ký để sử dụng",
+            "aiQuota": "Hạn mức AI miễn phí của bản demo cho hôm nay đã hết. Hãy đăng ký tại {signUpHost} để tiếp tục",
+            "aiQuotaSandbox": "Không gian làm việc demo này đã dùng hết các yêu cầu AI miễn phí. Hãy đăng ký tại {signUpHost} để tiếp tục",
+            "aiBusy": "AI của bản demo đang bận. Hãy thử lại sau vài giây",
+            "modelUnavailable": "Mô hình AI của bản demo tạm thời không khả dụng. Vui lòng thử lại sau"
+        },
+        "register": {
+            "title": "Tạo tài khoản",
+            "body": "Tài khoản được tạo trên ứng dụng Ever Works chính. Bạn có thể dùng thử bản demo này mà không cần tài khoản.",
+            "signUp": "Đăng ký trên Ever Works",
+            "orTry": "Hoặc cứ xem qua một vòng"
         }
     },
     "claim": {

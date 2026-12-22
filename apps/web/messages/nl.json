@@ -316,6 +316,92 @@
                 "retry": "Opnieuw proberen"
             },
             "pendingExpired": "Dat duurde te lang. Begin opnieuw."
+        },
+        "deleteAccount": {
+            "request": {
+                "title": "Je account verwijderen",
+                "subtitle": "We e-mailen je een link om te bevestigen. Er wordt niets verwijderd totdat je de link opent en bevestigt.",
+                "whatHappensTitle": "Zo werkt het",
+                "whatHappens": [
+                    "Vul het e-mailadres van je account in.",
+                    "Open de link die we je sturen. De link werkt één keer en verloopt na 30 minuten.",
+                    "Controleer wat er wordt verwijderd en bevestig daarna."
+                ],
+                "form": {
+                    "email": {
+                        "label": "E-mailadres",
+                        "placeholder": "you@example.com"
+                    },
+                    "submit": "E-mail mij een verwijderlink",
+                    "submitting": "Bezig met verzenden..."
+                },
+                "signedInHint": "Ben je ingelogd? Je kunt je account ook verwijderen via Instellingen → Gevaarzone.",
+                "backToLogin": "Terug naar inloggen",
+                "successTitle": "Controleer je inbox",
+                "successSubtitle": "Volg de link in de e-mail om het verwijderen af te ronden.",
+                "successMessage": "Als er een account bestaat voor {email}, hebben we daar een link naartoe gestuurd om het account te verwijderen.",
+                "successExpiry": "De link werkt één keer en verloopt na 30 minuten. Als je opnieuw een link aanvraagt, vervangt die de vorige.",
+                "checkSpam": "Niets ontvangen? Controleer je spammap of vraag over een paar minuten opnieuw een link aan.",
+                "errors": {
+                    "invalidEmail": "Voer een geldig e-mailadres in.",
+                    "tooManyRequests": "Te veel aanvragen. Wacht een minuut en probeer het opnieuw.",
+                    "failed": "We konden de aanvraag niet versturen. Probeer het opnieuw."
+                }
+            },
+            "confirm": {
+                "title": "Je account verwijderen",
+                "subtitle": "Account {email}. Controleer wat er wordt verwijderd en bevestig daarna.",
+                "loading": "Je link wordt gecontroleerd...",
+                "invalidTitle": "Deze link kan niet meer worden gebruikt",
+                "invalidSubtitle": "Verwijderlinks werken één keer en verlopen na 30 minuten.",
+                "requestNewLink": "Nieuwe link aanvragen",
+                "deletedTitle": "Je account is verwijderd",
+                "deletedSubtitle": "Bedankt dat je Ever Works hebt gebruikt.",
+                "deletedMessage": "Je account en de bijbehorende persoonsgegevens zijn verwijderd en alle sessies zijn uitgelogd. We hebben een bevestiging naar je e-mailadres gestuurd.",
+                "deletedKept": "We bewaren alleen wat we moeten bewaren: facturen bij onze betaalprovider en een registratie van deze verwijdering, zonder naam of e-mailadres in leesbare tekst.",
+                "goodbyeLink": "Nieuw account aanmaken",
+                "expiresAt": "Deze link verloopt om {time}.",
+                "typeToConfirm": "Typ {word} om te bevestigen",
+                "confirmButton": "Mijn account definitief verwijderen",
+                "deleting": "Bezig met verwijderen...",
+                "keepAccount": "Mijn account behouden",
+                "errors": {
+                    "missingToken": "Deze link is onvolledig. Open de link uit de e-mail opnieuw of vraag een nieuwe aan.",
+                    "linkInvalid": "Deze link is ongeldig of verlopen. Vraag een nieuwe aan.",
+                    "tooManyRequests": "Te veel pogingen. Wacht een minuut en probeer het opnieuw.",
+                    "billingCancelFailed": "We konden je abonnement niet opzeggen bij de betaalprovider, dus er is niets verwijderd. Probeer het over een paar minuten opnieuw.",
+                    "failed": "Het account kon niet worden verwijderd. Probeer het opnieuw of neem contact op met support."
+                }
+            },
+            "summary": {
+                "deletedTitle": "Wordt definitief verwijderd",
+                "profile": "Je account, profiel, inlogmethoden en instellingen",
+                "works": "{count, plural, =0 {Geen Works} one {# Work en alles wat erin staat} other {# Works en alles wat erin staat}}",
+                "apiKeys": "{count, plural, =0 {Geen API-sleutels} one {# API-sleutel} other {# API-sleutels}}, en alle sessies (je wordt overal uitgelogd)",
+                "subscription": "Je abonnement wordt opgezegd: er wordt niets meer in rekening gebracht",
+                "files": "Bestanden die je hebt geüpload, meldingen, voorkeuren en activiteitsgeschiedenis",
+                "workspaceTitle": "{name}: je bent {role}",
+                "roles": {
+                    "OWNER": "de eigenaar",
+                    "ADMIN": "beheerder",
+                    "MEMBER": "lid"
+                },
+                "organizations": "Organisaties: {names}",
+                "outcome": {
+                    "workspaceDeleted": "Je bent het enige lid: de werkruimte, de bijbehorende organisaties en alle inhoud daarvan worden verwijderd.",
+                    "workspaceTransferred": "{count, plural, one {Er werkt hier # andere persoon} other {Er werken hier # andere mensen}}. De werkruimte en de inhoud ervan blijven bestaan; {newOwner} wordt de eigenaar. Alleen je eigen account en persoonsgegevens worden verwijderd.",
+                    "accountRemoved": "Je verlaat deze werkruimte. Wat je daar hebt gemaakt, blijft in de werkruimte en gaat over naar de eigenaar ervan; je lidmaatschap en persoonsgegevens worden verwijderd."
+                },
+                "soleOwnerWarning": "Je bent de enige eigenaar. Het eigenaarschap, en daarmee de controle over facturering en leden, gaat over naar {newOwner}. Wil je liever iemand anders kiezen, doe dat dan eerst.",
+                "worksKept": "{count, plural, one {# Work dat je hebt gemaakt, blijft} other {# Works die je hebt gemaakt, blijven}} bestaan in een werkruimte die niet wordt verwijderd.",
+                "keptTitle": "Blijft bewaard",
+                "kept": {
+                    "invoices": "Facturen en betalingsregistraties, die onze betaalprovider bewaart zoals de wet dat vereist",
+                    "audit": "Een registratie van deze verwijdering: een eenrichtingshash van je e-mailadres, de datum en aantallen; geen naam, geen e-mailadres",
+                    "backups": "Versleutelde back-ups, totdat ze door nieuwere worden vervangen",
+                    "repositories": "Git-repositories in je eigen GitHub-account: die zijn van jou en staan op GitHub"
+                }
+            }
         }
     },
     "onboarding": {
@@ -361,7 +447,7 @@
             "noSettings": "Geen configuratie vereist voor deze plugin.",
             "getTokenPrompt": "Maak eerst een token aan, plak het hieronder en sla op om de verbinding te verifiëren.",
             "loadingStatus": "Verbindingsstatus laden...",
-            "setupGuide": "Setup guide"
+            "setupGuide": "Configuratiehandleiding"
         },
         "plugins": {
             "byokDescription": "Verbind je eigen sleutel om de volledige configuratie te ontgrendelen.",
@@ -551,114 +637,189 @@
                 }
             }
         },
+        "rosterStep": {
+            "title": "Je agents",
+            "subtitle": "Op basis van wat je ons hebt verteld, is dit een team om mee te beginnen. Hernoem wat je wilt, haal weg wat je niet nodig hebt en voeg toe wat ontbreekt.",
+            "loading": "We zoeken uit wie je nodig hebt…",
+            "loadFailed": "We konden geen startteam laden. Je kunt je agents later instellen via Agenten.",
+            "coordinatorChip": "coördinator",
+            "addLane": "Werkgebied toevoegen",
+            "addLaneFull": "We stellen maximaal 8 agents tegelijk in. Je kunt er op elk moment meer toevoegen via Agenten.",
+            "remove": "Verwijderen",
+            "guardrailNotice": "Elk van deze agents vraagt het je voordat er iets wordt verstuurd, geld wordt uitgegeven of iets wordt gepubliceerd. Dat kun je later per agent versoepelen.",
+            "primary": "Mijn agents aanmaken",
+            "nameRequired": "Geef deze agent een naam",
+            "nameTooLong": "Namen mogen maximaal 60 tekens lang zijn",
+            "noRolesNotice": "We hebben een startpunt gekozen. Pas aan wat je wilt.",
+            "readOnlyNotice": "Dit moet worden gedaan door iemand die agents mag toevoegen.",
+            "provisionFailed": "We konden niet beginnen met het instellen van je agents. Probeer het opnieuw.",
+            "lanes": {
+                "coordination": "Coördinatie",
+                "research": "Onderzoek",
+                "content": "Content",
+                "outreach": "Contact leggen",
+                "visibility": "Vindbaarheid in zoekmachines",
+                "social": "Sociale media",
+                "marketWatch": "Marktmonitoring"
+            },
+            "blurbs": {
+                "coordination": "Neemt alles aan wat je doorgeeft, bepaalt wie het moet doen en vraagt het je als dat niet duidelijk is.",
+                "research": "Zoekt vragen grondig uit en zet de bevindingen op papier.",
+                "content": "Schrijft concepten voor teksten en langere stukken. Altijd een concept, nooit gepubliceerd.",
+                "outreach": "Schrijft het eerste bericht en de opvolgberichten, zodat jij ze kunt versturen.",
+                "visibility": "Controleert hoe vindbaar je pagina's zijn en stelt verbeteringen voor.",
+                "social": "Plant berichten en schrijft concepten in een kalender die jij goedkeurt.",
+                "marketWatch": "Houdt het speelveld in de gaten en meldt wat er is veranderd."
+            }
+        },
+        "provisioning": {
+            "working": "Je agents worden ingesteld…",
+            "readyTitle": "Je agents zijn klaar",
+            "progress": "{done} van {total}",
+            "hint": "Dit duurt ongeveer een minuut. Je kunt gewoon doorgaan, wij ronden het op de achtergrond af.",
+            "meetThem": "Maak kennis met je agents",
+            "renamed": "Heet {finalName}: je had al een agent met de naam {requestedName}",
+            "partialTitle": "{done} van de {total} agents ingesteld",
+            "partialBody": "Aantal extra agents waarvoor je abonnement nog ruimte heeft: {remaining}. De agents die we hebben gemaakt, kunnen aan de slag.",
+            "finishNow": "Instellen afronden",
+            "failedTitle": "We konden je agents niet instellen",
+            "failedBody": "Er is niets aangemaakt, dus er is ook niets half af. Probeer het opnieuw, of ga verder en stel ze later in via Agenten.",
+            "retry": "Opnieuw proberen",
+            "stalledTitle": "Dit duurt langer dan normaal",
+            "stalledBody": "Tot nu toe hebben we er {done} van de {total} ingesteld. Er is niets verloren: een nieuwe poging gaat verder waar deze is gebleven.",
+            "keepWaiting": "Blijven wachten",
+            "outcomes": {
+                "created": "Aangemaakt",
+                "reused": "Hergebruikt: deze had je al",
+                "skippedNoSeat": "Niet genoeg plaatsen in je abonnement",
+                "pending": "Niet geprobeerd",
+                "working": "Instellen…",
+                "binding": "Vaardigheden koppelen…"
+            },
+            "failures": {
+                "nameUnavailable": "Geen vrije naam gevonden",
+                "noSeat": "Niet genoeg plaatsen in je abonnement",
+                "permissionDenied": "Je hebt geen rechten om agents toe te voegen",
+                "timedOut": "Duurde te lang. Probeer het opnieuw",
+                "unknown": "Er is bij ons iets misgegaan"
+            }
+        },
+        "introduction": {
+            "title": "Maak kennis met je agents",
+            "reportsTo": "rapporteert aan {name}",
+            "everyoneReportsTo": "Alle agents hieronder rapporteren aan {name}.",
+            "skills": "Vaardigheden: {list}",
+            "guardrailNotice": "Geen van hen handelt op eigen houtje. Zij stellen voor, jij keurt goed.",
+            "gotIt": "Begrepen"
+        },
         "communicationStep": {
-            "title": "Communication",
-            "description": "Connect the chat workspaces your team lives in. Mention the Ever Works bot to chat, build, and follow your Works without leaving the conversation.",
+            "title": "Communicatie",
+            "description": "Verbind de chatwerkruimtes waarin je team de hele dag zit. Vermeld de Ever Works-bot om te chatten en je Works te bouwen en te volgen zonder het gesprek te verlaten.",
             "slack": {
                 "name": "Slack",
-                "description": "Install the Ever Works app for Slack: mention the bot to chat with the platform, ingest channel activity into Memory and Activities, and get replies in-thread.",
-                "action": "Connect Slack",
-                "close": "Close",
-                "enable": "Enable Slack",
-                "enabled": "Slack is connected",
-                "enabledToast": "Slack connected",
-                "enableFailed": "Could not enable Slack. Please try again.",
-                "advancedSettings": "Advanced settings"
+                "description": "Installeer de Ever Works-app voor Slack: vermeld de bot om met het platform te chatten, neem kanaalactiviteit op in Memory en Activiteiten en krijg antwoorden in de thread.",
+                "action": "Slack verbinden",
+                "close": "Sluiten",
+                "enable": "Slack inschakelen",
+                "enabled": "Slack is verbonden",
+                "enabledToast": "Slack verbonden",
+                "enableFailed": "Slack kon niet worden ingeschakeld. Probeer het opnieuw.",
+                "advancedSettings": "Geavanceerde instellingen"
             },
             "discord": {
                 "name": "Discord",
-                "description": "The Ever Works app for Discord is on the way.",
-                "comingSoon": "Coming soon"
+                "description": "De Ever Works-app voor Discord is onderweg.",
+                "comingSoon": "Binnenkort beschikbaar"
             },
-            "skipHint": "You can connect these anytime from Settings → Plugins."
+            "skipHint": "Je kunt deze op elk moment verbinden via Instellingen → Plugins."
         },
         "profileStep": {
-            "title": "What do you do",
-            "description": "Tell us about your role and team so we can suggest better starting points — pick as many roles as apply. Nothing is hidden based on your answers.",
-            "rolesLabel": "Your roles",
-            "teamSizeLabel": "Team size",
+            "title": "Wat voor werk doe je?",
+            "description": "Vertel ons over je rol en je team, zodat we betere startpunten kunnen voorstellen. Kies alle rollen die van toepassing zijn. Op basis van je antwoorden wordt niets verborgen.",
+            "rolesLabel": "Je rollen",
+            "teamSizeLabel": "Teamgrootte",
             "roles": {
                 "founder-ceo": {
-                    "label": "Founder / CEO",
-                    "description": "I run the company and wear many hats"
+                    "label": "Oprichter / CEO",
+                    "description": "Ik leid het bedrijf en heb veel petten op"
                 },
                 "engineering": {
-                    "label": "Engineering",
-                    "description": "I build and ship software"
+                    "label": "Softwareontwikkeling",
+                    "description": "Ik bouw software en breng die uit"
                 },
                 "product": {
-                    "label": "Product",
-                    "description": "I define what we build and why"
+                    "label": "Productmanagement",
+                    "description": "Ik bepaal wat we bouwen en waarom"
                 },
                 "marketing": {
                     "label": "Marketing",
-                    "description": "I grow awareness, content, and campaigns"
+                    "description": "Ik werk aan meer naamsbekendheid, content en campagnes"
                 },
                 "sales": {
-                    "label": "Sales",
-                    "description": "I find, pitch, and close customers"
+                    "label": "Verkoop",
+                    "description": "Ik vind klanten, overtuig ze en sluit deals"
                 },
                 "consultant": {
-                    "label": "Consultant",
-                    "description": "I deliver projects and advice for clients"
+                    "label": "Consultancy",
+                    "description": "Ik voer projecten uit voor klanten en geef ze advies"
                 },
                 "research": {
-                    "label": "Research",
-                    "description": "I investigate, analyze, and synthesize"
+                    "label": "Onderzoek",
+                    "description": "Ik onderzoek, analyseer en breng inzichten samen"
                 },
                 "operations": {
-                    "label": "Operations",
-                    "description": "I keep the business running smoothly"
+                    "label": "Bedrijfsvoering",
+                    "description": "Ik zorg dat het bedrijf soepel draait"
                 },
                 "support": {
-                    "label": "Support",
-                    "description": "I help customers succeed and resolve issues"
+                    "label": "Klantenservice",
+                    "description": "Ik help klanten succesvol te zijn en los problemen op"
                 },
                 "finance": {
-                    "label": "Finance",
-                    "description": "I manage budgets, billing, and reporting"
+                    "label": "Financiën",
+                    "description": "Ik beheer budgetten, facturering en rapportages"
                 },
                 "hr": {
-                    "label": "HR",
-                    "description": "I hire, onboard, and support our people"
+                    "label": "Personeelszaken",
+                    "description": "Ik neem medewerkers aan, werk ze in en ondersteun ze"
                 },
                 "legal": {
-                    "label": "Legal",
-                    "description": "I handle contracts, compliance, and policy"
+                    "label": "Juridische zaken",
+                    "description": "Ik houd me bezig met contracten, compliance en beleid"
                 },
                 "education": {
-                    "label": "Education",
-                    "description": "I teach, train, or create learning content"
+                    "label": "Onderwijs",
+                    "description": "Ik geef les, train mensen of maak leermateriaal"
                 },
                 "other": {
-                    "label": "Other",
-                    "description": "Something else — tell us more later"
+                    "label": "Anders",
+                    "description": "Iets anders: vertel ons later meer"
                 }
             },
             "teamSizes": {
-                "solo": "Solo",
-                "small-2-10": "Small (2–10)",
-                "mid-11-50": "Mid (11–50)",
-                "large-51-200": "Large (51–200)",
-                "enterprise-200-plus": "Enterprise (200+)"
+                "solo": "Alleen ik",
+                "small-2-10": "Klein (2–10)",
+                "mid-11-50": "Middelgroot (11–50)",
+                "large-51-200": "Groot (51–200)",
+                "enterprise-200-plus": "Grote onderneming (200+)"
             },
             "suggestions": {
-                "title": "Suggested agents for you",
-                "description": "Based on your roles — create one now, customize it later from Agents.",
-                "create": "Create agent",
-                "creating": "Creating…",
-                "created": "Created",
-                "createdToast": "Agent created — find it under Agents.",
-                "createFailed": "Failed to create the agent. Try again.",
-                "skillsTitle": "Skills that pair with these",
-                "seedAll": "Set up my starter agents",
-                "seeding": "Setting up…",
-                "seedDone": "Set up {count} starter agents — find them under Agents.",
-                "seedAlreadyDone": "Your starter agents are already set up.",
-                "seedPartial": "Set up {created} agents; {failed} could not be created.",
-                "seedFailed": "Could not set up your starter agents. Try again."
+                "title": "Voorgestelde agents voor jou",
+                "description": "Op basis van je rollen: maak er nu een aan en pas die later aan via Agenten.",
+                "create": "Agent aanmaken",
+                "creating": "Aanmaken…",
+                "created": "Aangemaakt",
+                "createdToast": "Agent aangemaakt. Je vindt de agent onder Agenten.",
+                "createFailed": "De agent kon niet worden aangemaakt. Probeer het opnieuw.",
+                "skillsTitle": "Vaardigheden die hierbij passen",
+                "seedAll": "Mijn startagents instellen",
+                "seeding": "Instellen…",
+                "seedDone": "Ingestelde startagents: {count}. Je vindt ze onder Agenten.",
+                "seedAlreadyDone": "Je startagents zijn al ingesteld.",
+                "seedPartial": "Ingestelde agents: {created}. Konden niet worden aangemaakt: {failed}.",
+                "seedFailed": "Je startagents konden niet worden ingesteld. Probeer het opnieuw."
             },
-            "skipHint": "Optional — skip if you'd rather not say. Your answers only improve suggestions and can be changed later."
+            "skipHint": "Optioneel: sla dit over als je het liever niet zegt. Je antwoorden verbeteren alleen de suggesties en kunnen later worden gewijzigd."
         }
     },
     "dashboard": {
@@ -13002,16 +13163,21 @@
             "comparisons": "Vergelijkingen",
             "plugins": "Plug-ins",
             "templates": "Sjablonen",
+            "catalog": "Catalogus",
+            "catalogWorkflows": "Workflows",
             "profile": "Profiel",
             "security": "Beveiliging",
             "apiKeys": "API-sleutels",
             "dangerZone": "Gevarenzone",
             "pluginSettings": "Plug-ininstellingen",
             "discover": "Discover",
-            "billing": "Billing",
-            "usage": "Usage & Credits",
+            "billing": "Facturering",
+            "usage": "Gebruik en credits",
             "jobRuntime": "Job Runtime",
-            "resendVerification": "Resend Verification Email"
+            "resendVerification": "Verificatie-e-mail opnieuw versturen",
+            "help": "Hulp",
+            "deleteAccount": "Je account verwijderen",
+            "about": "Info"
         }
     },
     "api": {
@@ -13060,8 +13226,10 @@
             "updateFailed": "Werk bijwerken mislukt",
             "invalidGeneratedData": "Genereren van geldige werkgegevens mislukt",
             "aiGenerationStarted": "Werk-aanmaken gestart! AI genereert inhoud...",
+            "generationNotStarted": "Het Work is aangemaakt, maar de generatie is niet gestart: {reason}. Open het om het opnieuw te proberen.",
             "invalidId": "Ongeldige werk-ID",
             "deleteSuccess": "Werk succesvol verwijderd",
+            "deletePending": "Wordt verwijderd… De app wordt weggehaald van de plek waar die draait. Het Work verdwijnt zodra dat klaar is.",
             "deleteFailed": "Werk verwijderen mislukt",
             "fetchFailed": "Werken ophalen mislukt",
             "organization": {
@@ -13205,12 +13373,13 @@
         "footer": {
             "build": "Build",
             "web": "Web",
-            "api": "API"
+            "api": "API",
+            "about": "Info"
         },
         "markdown": {
-            "showMore": "Show more",
-            "showLess": "Show less",
-            "hint": "Markdown: **bold**, _italic_, lists, `code`, tables and links.",
+            "showMore": "Meer tonen",
+            "showLess": "Minder tonen",
+            "hint": "Markdown: **vet**, _cursief_, lijsten, `code`, tabellen en links.",
             "counter": "{count} / {max}",
             "modeLabel": "{field}: editor",
             "modeRich": "Opgemaakte tekst",
@@ -13229,7 +13398,7 @@
                 "bold": "Vet",
                 "italic": "Cursief",
                 "strike": "Doorhalen",
-                "code": "Inline code",
+                "code": "Inlinecode",
                 "heading": "Kop",
                 "bulletList": "Opsomming",
                 "orderedList": "Genummerde lijst",
@@ -13237,7 +13406,7 @@
                 "codeBlock": "Codeblok",
                 "link": "Link"
             },
-            "plainTextFallback": "Shown as plain text: this text is too long or too complex to format safely."
+            "plainTextFallback": "Weergegeven als platte tekst: deze tekst is te lang of te complex om veilig op te maken."
         },
         "promptComposer": {
             "status": {
@@ -13329,70 +13498,127 @@
             "empty": "Dit bestand is leeg."
         },
         "recordEdit": {
-            "titleLabel": "Title",
-            "descriptionLabel": "Description",
-            "descriptionPlaceholder": "Describe it in Markdown: ## sections, - lists, `code`, [links](https://…)",
-            "save": "Save changes",
-            "saving": "Saving…",
-            "cancel": "Cancel",
-            "titleRequired": "Enter a title.",
-            "titleTooLong": "Keep the title to {max} characters or fewer.",
-            "descriptionRequired": "Enter a description.",
-            "descriptionTooLong": "Keep the description to {max} characters or fewer.",
-            "saveError": "The changes could not be saved. Try again.",
-            "discardConfirm": "Discard your unsaved changes?"
+            "titleLabel": "Titel",
+            "descriptionLabel": "Beschrijving",
+            "descriptionPlaceholder": "Beschrijf het in Markdown: ## secties, - lijsten, `code`, [links](https://…)",
+            "save": "Wijzigingen opslaan",
+            "saving": "Opslaan…",
+            "cancel": "Annuleren",
+            "titleRequired": "Voer een titel in.",
+            "titleTooLong": "De titel mag maximaal {max} tekens lang zijn.",
+            "descriptionRequired": "Voer een beschrijving in.",
+            "descriptionTooLong": "De beschrijving mag maximaal {max} tekens lang zijn.",
+            "saveError": "De wijzigingen konden niet worden opgeslagen. Probeer het opnieuw.",
+            "discardConfirm": "Niet-opgeslagen wijzigingen verwerpen?"
         }
     },
     "organizations": {
         "settings": {
-            "title": "Organization",
-            "subtitle": "Manage your Organization's shared context.",
-            "loading": "Loading…",
-            "selectLabel": "Organization",
-            "visionLabel": "Vision",
-            "visionPlaceholder": "e.g. Become the go-to platform where small teams launch and grow AI-run businesses.",
-            "visionHelp": "Shared with every AI agent working in this Organization — Idea generation, Mission runs, and agent tasks all receive it as context.",
-            "lastUpdated": "Vision last updated",
-            "save": "Save",
-            "saved": "Saved",
+            "title": "Organisatie",
+            "subtitle": "Beheer de gedeelde context van je organisatie.",
+            "companySi": {
+                "title": "Company SI",
+                "clear": "Vraag en antwoord wissen",
+                "expired": "Dit antwoord is niet meer beschikbaar. Stel de vraag opnieuw om de huidige toegang te controleren.",
+                "connection": {
+                    "title": "Directoryverbinding",
+                    "manage": "Toegang beheren",
+                    "refresh": "Status vernieuwen",
+                    "review": "Vermelding en machtigingen controleren",
+                    "none": "Geen directory verbonden",
+                    "pending": "Wachten op Company SI",
+                    "connected": "Verbinding geregistreerd",
+                    "read": "Eén goedgekeurde vermelding lezen",
+                    "ideas": "Eén vermelding lezen en ideeën ter beoordeling voorstellen",
+                    "access": "Company SI kan deze openbare vermelding lezen zolang de release en machtigingen ervan actueel zijn.",
+                    "option": "Sta Company SI toe om nog te beoordelen ideeën voor te stellen. Elk voorstel moet apart worden goedgekeurd.",
+                    "create": "Eenmalige code aanmaken",
+                    "copy": "Eenmalige code kopiëren",
+                    "help": "Plak deze code binnen 15 minuten in de vertrouwde configuratie van Company SI. Deel de code niet in chats of berichten.",
+                    "copied": "Code gekopieerd",
+                    "manual": "Selecteer en kopieer de eenmalige code",
+                    "expired": "De code is verlopen. Vernieuw de status om de verbinding te controleren.",
+                    "resume": "Vernieuw de status na de configuratie. Ben je de code kwijt, annuleer dan de configuratie om opnieuw te beginnen.",
+                    "cancel": "Configuratie annuleren",
+                    "disconnect": "Directory ontkoppelen",
+                    "confirm": "Deze verbinding stoppen? Company SI verliest de toegang tot de vermelding. Bestaande ideeën blijven in Ever Works.",
+                    "keep": "Terug",
+                    "error": "De toegang kon niet worden gecontroleerd. Vraag een beheerder van de organisatie om de status te vernieuwen."
+                },
+                "catalog": "Bronnen uit de directory",
+                "reviewShare": "Openbare vermelding controleren",
+                "reviewWithdrawal": "Intrekking controleren",
+                "record": "Vermelding {slug} in Work {work}",
+                "audience": "Goedgekeurde rollen · {roles}",
+                "shareHelp": "Company SI kan deze tekst één uur gebruiken. Deze kopie staat los van de website. Trek de kopie hier in als de bron verandert.",
+                "withdrawHelp": "Trek deze vermelding in bij Company SI. De directory blijft ongewijzigd.",
+                "share": "Eén uur delen",
+                "withdraw": "Intrekken bij Company SI",
+                "shared": "Vermelding gedeeld met Company SI.",
+                "withdrawn": "Vermelding ingetrokken bij Company SI.",
+                "feedError": "De vermelding of de levering ervan kon niet worden gecontroleerd. Controleer de huidige bron en probeer het opnieuw.",
+                "description": "Alleen deze vraag gaat naar Company SI. Het antwoord blijft hier maximaal vijf minuten staan en wordt gewist als je deze weergave verlaat.",
+                "question": "Vraag voor deze organisatie",
+                "ask": "Vraag het Company SI",
+                "manage": "Model van de organisatie beheren",
+                "refresh": "Modelprofielen vernieuwen",
+                "noEvidence": "Er zijn nog geen goedgekeurde gegevens die een antwoord onderbouwen.",
+                "sources": "Bronnen",
+                "profile": "Qwen4 35B · goedgekeurde infrastructuur",
+                "off": "Ever Works ontkoppelen",
+                "approve": "Ik keur dit modelprofiel goed voor de organisatie. Het kan gevolgen hebben voor andere verbonden apps en rekenkosten met zich meebrengen.",
+                "disconnect": "Ontkoppel Ever Works van Company SI. Andere verbonden apps behouden hun toegang.",
+                "save": "Wijzigingen toepassen",
+                "saved": "Modelinstellingen van de organisatie opgeslagen.",
+                "askError": "Er is geen antwoord ontvangen. Controleer je lidmaatschap van de organisatie en de verbinding met Company SI.",
+                "managementError": "De modelinstellingen konden niet worden geladen of bijgewerkt. Een beheerder van de organisatie kan de goedgekeurde profielen vernieuwen en het opnieuw proberen."
+            },
+            "loading": "Laden…",
+            "selectLabel": "Organisatie",
+            "visionLabel": "Visie",
+            "visionPlaceholder": "bijv. Hét platform worden waar kleine teams door AI gerunde bedrijven starten en laten groeien.",
+            "visionHelp": "Gedeeld met elke AI-agent die in deze organisatie werkt: ideeëngeneratie, missie-uitvoeringen en agenttaken krijgen de visie allemaal mee als context.",
+            "lastUpdated": "Visie laatst bijgewerkt",
+            "save": "Opslaan",
+            "saved": "Opgeslagen",
             "empty": {
-                "title": "No Organization yet",
-                "description": "Create an Organization from the workspace switcher to set a company vision."
+                "title": "Nog geen organisatie",
+                "description": "Maak via de werkruimtekiezer een organisatie om een bedrijfsvisie in te stellen."
             },
             "errors": {
-                "generic": "Failed to save. Please try again."
+                "generic": "Opslaan mislukt. Probeer het opnieuw."
             },
             "mergePolicy": {
-                "title": "Merge policy",
-                "subtitle": "Whether agents may land the pull requests they open in this Organization. Works and Agents underneath can still override any single field."
+                "title": "Mergebeleid",
+                "subtitle": "Bepaalt of agents de pull requests die ze in deze organisatie openen, mogen samenvoegen. Onderliggende Works en agents kunnen nog steeds elk afzonderlijk veld overschrijven."
             },
             "members": {
-                "title": "Members",
-                "subtitle": "Invite people to this organization and manage who has access.",
-                "emailLabel": "Email address",
+                "title": "Leden",
+                "subtitle": "Nodig mensen uit voor deze organisatie en beheer wie toegang heeft.",
+                "emailLabel": "E-mailadres",
                 "emailPlaceholder": "colleague@company.com",
-                "inviteCta": "Send invitation",
-                "inviteSent": "Invitation sent to {email}.",
-                "addedDirectly": "{email} already had an account here, so they were added straight away.",
-                "tenantWideNote": "People you invite can see every organization in this workspace, not just this one.",
-                "membersHeading": "Members",
-                "pendingHeading": "Pending invitations",
-                "loading": "Loading…",
-                "noMembers": "No members yet.",
-                "you": "You",
-                "owner": "Owner",
-                "remove": "Remove",
-                "revoke": "Revoke",
-                "memberRemoved": "Member removed.",
-                "invitationRevoked": "Invitation revoked.",
+                "inviteCta": "Uitnodiging versturen",
+                "inviteSent": "Uitnodiging verstuurd naar {email}.",
+                "addedDirectly": "{email} had hier al een account en is daarom meteen toegevoegd.",
+                "tenantWideNote": "Mensen die je uitnodigt, kunnen elke organisatie in deze werkruimte zien, niet alleen deze.",
+                "membersHeading": "Leden",
+                "pendingHeading": "Openstaande uitnodigingen",
+                "loading": "Laden…",
+                "noMembers": "Nog geen leden.",
+                "you": "Jij",
+                "owner": "Eigenaar",
+                "remove": "Verwijderen",
+                "revoke": "Intrekken",
+                "memberRemoved": "Lid verwijderd.",
+                "invitationRevoked": "Uitnodiging ingetrokken.",
                 "errors": {
-                    "invitation_already_pending": "That address already has a pending invitation. Revoke it first to send a new one.",
-                    "user_already_a_member": "That person is already a member of this organization.",
-                    "invalid_email": "That does not look like a valid email address.",
-                    "organization_has_no_tenant": "This organization is not fully set up yet, so it cannot accept members.",
-                    "unknown": "Could not send the invitation. Please try again.",
-                    "removeFailed": "Could not remove that member. Please try again.",
-                    "revokeFailed": "Could not revoke that invitation. Please try again."
+                    "invitation_already_pending": "Voor dat adres staat al een uitnodiging open. Trek die eerst in om een nieuwe te versturen.",
+                    "user_already_a_member": "Die persoon is al lid van deze organisatie.",
+                    "invalid_email": "Dat lijkt geen geldig e-mailadres te zijn.",
+                    "organization_has_no_tenant": "Deze organisatie is nog niet volledig ingesteld en kan daarom nog geen leden opnemen.",
+                    "unknown": "De uitnodiging kon niet worden verstuurd. Probeer het opnieuw.",
+                    "removeFailed": "Het lid kon niet worden verwijderd. Probeer het opnieuw.",
+                    "revokeFailed": "De uitnodiging kon niet worden ingetrokken. Probeer het opnieuw."
                 }
             }
         },
@@ -13409,26 +13635,26 @@
             "lostAccess": "Je hebt geen toegang meer tot die organisatie."
         },
         "create": {
-            "visionToggle": "Add company vision (optional)",
-            "visionLabel": "Vision",
-            "visionPlaceholder": "e.g. Become the go-to platform where small teams launch and grow AI-run businesses.",
-            "visionHelp": "Optional. Guides all agents working in this Organization — Idea generation, Mission runs, and agent tasks receive it as context. You can add or edit it later in Settings.",
-            "title": "Create Organization",
-            "description": "Give your Organization a name. We'll allocate a unique slug for its URL.",
-            "nameLabel": "Name",
+            "visionToggle": "Bedrijfsvisie toevoegen (optioneel)",
+            "visionLabel": "Visie",
+            "visionPlaceholder": "bijv. Hét platform worden waar kleine teams door AI gerunde bedrijven starten en laten groeien.",
+            "visionHelp": "Optioneel. Geeft richting aan alle agents die in deze organisatie werken: ideeëngeneratie, missie-uitvoeringen en agenttaken krijgen de visie mee als context. Je kunt de visie later toevoegen of bewerken in Instellingen.",
+            "title": "Organisatie maken",
+            "description": "Geef je organisatie een naam. Wij wijzen een unieke slug toe voor de URL.",
+            "nameLabel": "Naam",
             "namePlaceholder": "Acme Inc.",
             "slugPreview": "Slug:",
-            "slugChecking": "Checking availability…",
-            "slugAvailable": "Available",
-            "slugTaken": "Taken, try: {suggestion}",
-            "slugTakenNoSuggestion": "That slug is taken",
-            "slugCheckError": "Couldn't check availability — you can still submit",
-            "submit": "Create",
-            "cancel": "Cancel",
+            "slugChecking": "Beschikbaarheid controleren…",
+            "slugAvailable": "Beschikbaar",
+            "slugTaken": "Bezet, probeer: {suggestion}",
+            "slugTakenNoSuggestion": "Die slug is al in gebruik",
+            "slugCheckError": "Beschikbaarheid kon niet worden gecontroleerd. Je kunt het formulier wel versturen",
+            "submit": "Maken",
+            "cancel": "Annuleren",
             "errors": {
-                "nameRequired": "Name is required",
-                "nameTooLong": "Name must be 200 characters or fewer",
-                "generic": "Failed to create Organization"
+                "nameRequired": "Naam is verplicht",
+                "nameTooLong": "De naam mag maximaal 200 tekens lang zijn",
+                "generic": "Organisatie maken mislukt"
             },
             "templates": {
                 "label": "Startpunt",
@@ -13440,40 +13666,40 @@
             }
         },
         "upgrade": {
-            "title": "Move your existing items?",
-            "description": "You can pull your existing work into this Organization, or start it empty.",
-            "upgradeOption": "Move existing items",
-            "upgradeHelp": "Recommended. Your missions, ideas, and works move into this Organization.",
-            "emptyOption": "Start empty",
-            "emptyHelp": "Keep your existing items in your personal account. This Organization starts fresh.",
-            "confirm": "Continue",
-            "cancel": "Cancel",
+            "title": "Je bestaande items verplaatsen?",
+            "description": "Je kunt je bestaande werk naar deze organisatie overbrengen of leeg beginnen.",
+            "upgradeOption": "Bestaande items verplaatsen",
+            "upgradeHelp": "Aanbevolen. Je missies, ideeën en Works worden naar deze organisatie verplaatst.",
+            "emptyOption": "Leeg beginnen",
+            "emptyHelp": "Je bestaande items blijven in je persoonlijke account. Deze organisatie begint leeg.",
+            "confirm": "Doorgaan",
+            "cancel": "Annuleren",
             "errors": {
-                "notAvailable": "Move isn't available for this Organization — your existing items will stay in your personal account.",
-                "generic": "Failed to move your existing items"
+                "notAvailable": "Verplaatsen is niet beschikbaar voor deze organisatie. Je bestaande items blijven in je persoonlijke account.",
+                "generic": "Je bestaande items konden niet worden verplaatst"
             }
         },
         "registerCompany": {
-            "title": "Register Company",
-            "description": "Register a new legal entity. We'll create an Organization in your account so you can run Missions, Ideas, and Works under it.",
-            "nameLabel": "Company name",
+            "title": "Bedrijf registreren",
+            "description": "Registreer een nieuwe rechtspersoon. We maken in je account een organisatie aan, zodat je daaronder missies, ideeën en Works kunt uitvoeren.",
+            "nameLabel": "Bedrijfsnaam",
             "namePlaceholder": "Acme Inc.",
-            "countryCodeLabel": "Country (ISO 3166-1)",
+            "countryCodeLabel": "Land (ISO 3166-1)",
             "countryCodePlaceholder": "US",
-            "helpProviderManual": "Manual registration for v1. Stripe Atlas integration is coming — your Organization will be linked automatically once it ships.",
-            "submit": "Register",
-            "cancel": "Cancel",
+            "helpProviderManual": "In v1 verloopt de registratie handmatig. De integratie met Stripe Atlas komt eraan: zodra die beschikbaar is, wordt je organisatie automatisch gekoppeld.",
+            "submit": "Registreren",
+            "cancel": "Annuleren",
             "errors": {
-                "nameRequired": "Company name is required",
-                "nameTooLong": "Company name must be 200 characters or fewer",
-                "countryCodeInvalid": "Country code must be a 2-letter ISO 3166-1 code (e.g. US, DE)",
-                "generic": "Failed to register company"
+                "nameRequired": "Bedrijfsnaam is verplicht",
+                "nameTooLong": "De bedrijfsnaam mag maximaal 200 tekens lang zijn",
+                "countryCodeInvalid": "De landcode moet een ISO 3166-1-code van 2 letters zijn (bijv. US, DE)",
+                "generic": "Bedrijf registreren mislukt"
             }
         },
         "banner": {
-            "title": "Create your first Organization",
-            "description": "Organize your work, share with teammates, and collaborate as a team.",
-            "cta": "Create Organization"
+            "title": "Maak je eerste organisatie",
+            "description": "Organiseer je werk, deel het met teamgenoten en werk samen als team.",
+            "cta": "Organisatie maken"
         }
     },
     "notifications-v2": {
@@ -13585,24 +13811,94 @@
             }
         },
         "preferences": {
-            "title": "Notification Preferences",
+            "title": "Meldingsvoorkeuren",
             "subtitle": "Pick which channels deliver each event. In-app delivery is always on.",
             "empty": "No event types registered yet. Producers will populate the registry on first emission.",
             "columns": {
-                "event": "Event",
-                "inApp": "In-app"
+                "event": "Gebeurtenis",
+                "inApp": "In de app",
+                "email": "E-mail",
+                "overflow": "+{count} meer",
+                "emailUnverified": "Niet geverifieerd",
+                "verifyEmail": "Nu verifiëren →",
+                "emailNotConfigured": "Niet ingesteld in deze werkruimte",
+                "channelDisabled": "Uitgeschakeld: bezorging wordt overgeslagen"
             },
             "quietHours": {
                 "title": "Quiet hours",
-                "start": "Start",
-                "end": "End",
-                "timezone": "Timezone"
+                "start": "Begin",
+                "end": "Einde",
+                "timezone": "Timezone",
+                "empty": "Stille uren: niet ingesteld",
+                "preset": "22:00 – 07:00 instellen",
+                "set": "Stille uren: {start} – {end} ({timezone})",
+                "change": "Wijzigen",
+                "clear": "Wissen",
+                "save": "Opslaan",
+                "cancel": "Annuleren",
+                "urgentBypass": "Elke dringende gebeurtenis doorlaten tijdens stille uren",
+                "urgentBypassHint": "Uit: alleen de meldingen die tijdens stille uren altijd al doorkwamen, komen door. Alle andere e-mails en chatberichten wachten tot de stille uren voorbij zijn."
             },
             "mute": {
                 "title": "Mute category",
                 "until": "Mute until",
-                "muted": "Muted",
-                "unmute": "Unmute"
+                "muted": "Gedempt",
+                "unmute": "Dempen opheffen"
+            },
+            "intro": "We onderbreken je alleen voor zaken die zonder jou niet verder kunnen. Al het andere blijft zichtbaar in de Livefeed en in je samenvatting.",
+            "retry": "Opnieuw proberen",
+            "switchLabel": "{event} → {column}",
+            "groups": {
+                "needsYou": "Jij bent aan zet",
+                "needsYouHint": "hiervoor onderbreken we je",
+                "signals": "Signalen",
+                "signalsHint": "goed om te weten, maar geen onderbreking per e-mail waard",
+                "routine": "Routinemeldingen",
+                "routineHint": "elders in het product al zichtbaar",
+                "digest": "Samenvatting"
+            },
+            "rowState": {
+                "saving": "Opslaan…",
+                "saved": "Opgeslagen",
+                "failed": "Opslaan mislukt",
+                "retry": "Opnieuw proberen",
+                "locked": "Wordt altijd in de app getoond",
+                "emailProfile": "E-mails met budgetmeldingen volgen je profielinstelling",
+                "muted": "Gedempt tot {time}"
+            },
+            "alternativeSurface": {
+                "liveFeedRunsHome": "Zichtbaar in de Livefeed, bij Uitvoeringen en op de startpagina.",
+                "liveFeedWorkActivity": "Zichtbaar in de Livefeed en in de activiteit van het Work."
+            },
+            "reset": {
+                "button": "Aanbevolen instellingen herstellen",
+                "dialogTitle": "Aanbevolen instellingen herstellen?",
+                "dialogBody": "In {count} van de {total} rijen wordt de aanbevolen instelling hersteld. Dit heeft geen invloed op je stille uren en verbonden kanalen.",
+                "confirm": "Herstellen",
+                "cancel": "Annuleren"
+            },
+            "overflow": {
+                "title": "Andere kanalen voor {event}",
+                "used": "{used} van {max} bestemmingen gebruikt",
+                "done": "Klaar"
+            },
+            "links": {
+                "connectChannel": "Ook een chatkanaal? Koppel er een →",
+                "changeCadence": "Frequentie wijzigen →"
+            },
+            "errors": {
+                "load": "Je meldingsinstellingen konden niet worden geladen. Er is niets gewijzigd.",
+                "tooManyTargets": "Een gebeurtenis kan naar maximaal {max} bestemmingen worden gestuurd. Zet er eerst een uit.",
+                "channelRemoved": "Een kanaal bestaat niet meer. De kolom ervan is verwijderd. Je andere keuzes zijn ongewijzigd."
+            },
+            "emptyState": {
+                "title": "Nog niets om in te stellen",
+                "body": "In deze werkruimte zijn geen gebeurtenissen geregistreerd, dus er valt niets door te sturen. Alles wat je agents doen, staat nog steeds in de Livefeed.",
+                "openFeed": "Livefeed openen →"
+            },
+            "announce": {
+                "saved": "Opgeslagen",
+                "failed": "{event} kon niet worden opgeslagen"
             }
         },
         "inbox": {
@@ -13645,6 +13941,38 @@
                 "bodyRequired": "Message body is required.",
                 "sendFailed": "Send failed."
             }
+        }
+    },
+    "recordVisibility": {
+        "tabs": {
+            "label": "Tonen",
+            "mine": "Van mij",
+            "shared": "Met mij gedeeld",
+            "organization": "Organisatie"
+        },
+        "control": {
+            "label": "Zichtbaarheid",
+            "automatic": "Automatisch",
+            "automaticWith": "Automatisch ({value})",
+            "private": "Privé",
+            "team": "Team",
+            "organization": "Organisatie",
+            "automaticHint": "Team zolang er een team aan gekoppeld is, anders de hele organisatie.",
+            "privateHint": "Alleen jij en de mensen die meedoen.",
+            "teamHint": "Ook de leden van de bijbehorende teams en van het bijbehorende Work.",
+            "organizationHint": "Iedereen in de organisatie.",
+            "saving": "Opslaan…",
+            "error": "De zichtbaarheid kon niet worden gewijzigd.",
+            "loadError": "De zichtbaarheid kon niet worden geladen."
+        },
+        "teams": {
+            "label": "Teams",
+            "none": "Deze organisatie heeft nog geen teams.",
+            "noneSet": "Niet in een team.",
+            "count": "In {count, plural, one {# team} other {# teams}}.",
+            "save": "Teams opslaan",
+            "saved": "Teams opgeslagen.",
+            "error": "De teams konden niet worden opgeslagen."
         }
     },
     "fleet": {
@@ -15408,6 +15736,44 @@
             "save": "Mijn account opslaan",
             "confirm": "Toch afmelden",
             "cancel": "Annuleren"
+        }
+    },
+    "demo": {
+        "login": {
+            "title": "Probeer Ever Works zonder je te registreren",
+            "start": "Demo starten",
+            "starting": "Je demo wordt gestart…",
+            "note": "Je privé-demowerkruimte wordt na {hours} uur verwijderd. De AI draait op gratis modellen en kan trager zijn.",
+            "sample": "Bekijk een site die Ever Works heeft gegenereerd",
+            "expired": "Je demowerkruimte is verlopen. Start een nieuwe",
+            "operatorLogin": "Inloggen als operator",
+            "errors": {
+                "full": "De demo zit op dit moment vol. Probeer het over een paar minuten opnieuw.",
+                "throttled": "Te veel pogingen. Probeer het zo meteen opnieuw.",
+                "captcha": "We konden je browser niet verifiëren. Probeer het opnieuw.",
+                "generic": "De demo kon niet worden gestart. Probeer het opnieuw."
+            }
+        },
+        "strip": {
+            "message": "Je gebruikt een demoaccount. Vind je onze software nuttig?",
+            "signUp": "Klik hier om je te registreren",
+            "afterSignUp": "en ga gratis aan de slag!",
+            "expires": "Demowerkruimte verloopt over {hours} u",
+            "expiresSoon": "Demowerkruimte verloopt over minder dan 1 u",
+            "quotaExhausted": "Het live AI-tegoed is voor vandaag op. Bekijk de opgenomen voorbeelden"
+        },
+        "errors": {
+            "disabled": "Niet beschikbaar in de demo. Registreer je om dit te gebruiken",
+            "aiQuota": "Het gratis AI-tegoed van de demo is voor vandaag op. Registreer je op {signUpHost} om verder te gaan",
+            "aiQuotaSandbox": "Deze demowerkruimte heeft alle gratis AI-aanvragen verbruikt. Registreer je op {signUpHost} om verder te gaan",
+            "aiBusy": "De demo-AI is bezet. Probeer het over een paar seconden opnieuw",
+            "modelUnavailable": "Het AI-model van de demo is tijdelijk niet beschikbaar. Probeer het later opnieuw"
+        },
+        "register": {
+            "title": "Account aanmaken",
+            "body": "Accounts worden aangemaakt in de hoofdapp van Ever Works. Deze demo kun je zonder account uitproberen.",
+            "signUp": "Registreren bij Ever Works",
+            "orTry": "Of kijk gewoon even rond"
         }
     },
     "claim": {

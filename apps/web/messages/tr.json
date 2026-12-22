@@ -316,6 +316,92 @@
                 "retry": "Tekrar dene"
             },
             "pendingExpired": "Bu çok uzun sürdü. Baştan başlayın."
+        },
+        "deleteAccount": {
+            "request": {
+                "title": "Hesabınızı silin",
+                "subtitle": "Onaylamanız için size e-postayla bir bağlantı göndereceğiz. Siz bağlantıyı açıp onaylayana kadar hiçbir şey silinmez.",
+                "whatHappensTitle": "Nasıl çalışır?",
+                "whatHappens": [
+                    "Hesabınızın e-posta adresini girin.",
+                    "Size gönderdiğimiz bağlantıyı açın. Bağlantı yalnızca bir kez çalışır ve süresi 30 dakika sonra dolar.",
+                    "Nelerin silineceğini gözden geçirin, ardından onaylayın."
+                ],
+                "form": {
+                    "email": {
+                        "label": "E-posta adresi",
+                        "placeholder": "you@example.com"
+                    },
+                    "submit": "Silme bağlantısını e-postama gönder",
+                    "submitting": "Gönderiliyor..."
+                },
+                "signedInHint": "Giriş yaptınız mı? Hesabınızı Ayarlar → Tehlike Alanı bölümünden de silebilirsiniz.",
+                "backToLogin": "Girişe dön",
+                "successTitle": "Gelen kutunuzu kontrol edin",
+                "successSubtitle": "İşlemi tamamlamak için e-postadaki bağlantıyı açın.",
+                "successMessage": "{email} için bir hesap varsa bu adrese hesabı silme bağlantısı gönderdik.",
+                "successExpiry": "Bağlantı yalnızca bir kez çalışır ve süresi 30 dakika sonra dolar. Yeniden istediğinizde yeni bağlantı öncekinin yerini alır.",
+                "checkSpam": "Hiçbir şey gelmedi mi? Spam klasörünüzü kontrol edin veya birkaç dakika sonra yeniden isteyin.",
+                "errors": {
+                    "invalidEmail": "Geçerli bir e-posta adresi girin.",
+                    "tooManyRequests": "Çok fazla istek gönderildi. Lütfen bir dakika bekleyip tekrar deneyin.",
+                    "failed": "İsteği gönderemedik. Lütfen tekrar deneyin."
+                }
+            },
+            "confirm": {
+                "title": "Hesabınızı silin",
+                "subtitle": "{email} hesabı. Nelerin silineceğini gözden geçirin, ardından onaylayın.",
+                "loading": "Bağlantınız kontrol ediliyor...",
+                "invalidTitle": "Bu bağlantı artık kullanılamaz",
+                "invalidSubtitle": "Silme bağlantıları yalnızca bir kez çalışır ve süreleri 30 dakika sonra dolar.",
+                "requestNewLink": "Yeni bağlantı iste",
+                "deletedTitle": "Hesabınız silindi",
+                "deletedSubtitle": "Ever Works'ü kullandığınız için teşekkür ederiz.",
+                "deletedMessage": "Hesabınız ve hesaba ait kişisel veriler silindi, tüm oturumlar kapatıldı. E-posta adresinize bir onay gönderdik.",
+                "deletedKept": "Yalnızca saklamak zorunda olduklarımızı saklıyoruz: ödeme sağlayıcımızdaki faturalar ve bu silme işleminin, açık metin olarak ad veya e-posta adresi içermeyen bir kaydı.",
+                "goodbyeLink": "Yeni hesap oluştur",
+                "expiresAt": "Bu bağlantının süresi saat {time} itibarıyla dolar.",
+                "typeToConfirm": "Onaylamak için {word} yazın",
+                "confirmButton": "Hesabımı kalıcı olarak sil",
+                "deleting": "Siliniyor...",
+                "keepAccount": "Hesabımı koru",
+                "errors": {
+                    "missingToken": "Bu bağlantı eksik. E-postadaki bağlantıyı yeniden açın veya yeni bir bağlantı isteyin.",
+                    "linkInvalid": "Bu bağlantı geçersiz veya süresi dolmuş. Yeni bir bağlantı isteyin.",
+                    "tooManyRequests": "Çok fazla deneme yapıldı. Lütfen bir dakika bekleyip tekrar deneyin.",
+                    "billingCancelFailed": "Aboneliğinizi ödeme sağlayıcısında iptal edemedik, bu nedenle hiçbir şey silinmedi. Lütfen birkaç dakika sonra tekrar deneyin.",
+                    "failed": "Hesap silinemedi. Lütfen tekrar deneyin veya destekle iletişime geçin."
+                }
+            },
+            "summary": {
+                "deletedTitle": "Kalıcı olarak silinecekler",
+                "profile": "Hesabınız, profiliniz, giriş yöntemleriniz ve ayarlarınız",
+                "works": "{count, plural, =0 {Work yok} one {# Work ve içindeki her şey} other {# Work ve içlerindeki her şey}}",
+                "apiKeys": "{count, plural, =0 {API anahtarı yok} one {# API anahtarı} other {# API anahtarı}}, ayrıca tüm oturumlar (her yerde oturumunuz kapatılır)",
+                "subscription": "Aboneliğiniz iptal edilir, başka ücret alınmaz",
+                "files": "Yüklediğiniz dosyalar, bildirimler, tercihler ve etkinlik geçmişi",
+                "workspaceTitle": "{name}: bu çalışma alanının {role}",
+                "roles": {
+                    "OWNER": "sahibisiniz",
+                    "ADMIN": "bir yöneticisisiniz",
+                    "MEMBER": "bir üyesisiniz"
+                },
+                "organizations": "Kuruluşlar: {names}",
+                "outcome": {
+                    "workspaceDeleted": "Tek üyesi sizsiniz: çalışma alanı, kuruluşları ve bunların tüm içeriği silinir.",
+                    "workspaceTransferred": "{count, plural, one {Burada # kişi daha çalışıyor} other {Burada # kişi daha çalışıyor}}. Çalışma alanı ve içeriği kalır; yeni sahibi {newOwner} olur. Yalnızca kendi hesabınız ve kişisel verileriniz silinir.",
+                    "accountRemoved": "Bu çalışma alanından ayrılırsınız. Orada oluşturduklarınız çalışma alanında kalır ve sahibine devredilir; üyeliğiniz ve kişisel verileriniz silinir."
+                },
+                "soleOwnerWarning": "Tek sahip sizsiniz. Sahiplik ve onunla birlikte faturalandırma ile üyeler üzerindeki kontrol şu kişiye geçer: {newOwner}. Başka birini seçmek isterseniz önce bunu yapın.",
+                "worksKept": "{count, plural, one {Oluşturduğunuz # Work} other {Oluşturduğunuz # Work}}, silinmeyen bir çalışma alanında kalır.",
+                "keptTitle": "Saklanacaklar",
+                "kept": {
+                    "invoices": "Yasa gereği ödeme sağlayıcımızın sakladığı faturalar ve ödeme kayıtları",
+                    "audit": "Bu silme işleminin kaydı: e-posta adresinizin tek yönlü karması (hash), tarih ve adetler; ad veya e-posta adresi içermez",
+                    "backups": "Şifrelenmiş yedekler, yerlerini yenileri alana kadar",
+                    "repositories": "Kendi GitHub hesabınızdaki Git depoları: bunlar size aittir ve GitHub'dadır"
+                }
+            }
         }
     },
     "onboarding": {
@@ -361,7 +447,7 @@
             "noSettings": "Bu eklenti için yapılandırma gerekmez.",
             "getTokenPrompt": "Önce bir belirteç oluşturun, ardından aşağıya yapıştırın ve bağlantıyı doğrulamak için kaydedin.",
             "loadingStatus": "Bağlantı durumu yükleniyor...",
-            "setupGuide": "Setup guide"
+            "setupGuide": "Kurulum kılavuzu"
         },
         "plugins": {
             "byokDescription": "Tam yapılandırmayı açmak için kendi anahtarınızı bağlayın.",
@@ -551,114 +637,189 @@
                 }
             }
         },
+        "rosterStep": {
+            "title": "Ajanlarınız",
+            "subtitle": "Bize anlattıklarınıza göre, işte başlangıç için bir ekip. İstediğinizin adını değiştirin, gerekmeyeni çıkarın, eksik olanı ekleyin.",
+            "loading": "Kimlere ihtiyacınız olduğu belirleniyor…",
+            "loadFailed": "Başlangıç ekibini yükleyemedik. Ajanlarınızı daha sonra Ajanlar sayfasından kurabilirsiniz.",
+            "coordinatorChip": "koordinatör",
+            "addLane": "İş alanı ekle",
+            "addLaneFull": "Tek seferde en fazla 8 ajan kuruyoruz. Ajanlar sayfasından istediğiniz zaman daha fazlasını ekleyebilirsiniz.",
+            "remove": "Kaldır",
+            "guardrailNotice": "Bunların her biri bir şey göndermeden, harcama yapmadan veya bir şey yayınlamadan önce size sorar. Bunu daha sonra her ajan için ayrı ayrı gevşetebilirsiniz.",
+            "primary": "Ajanlarımı oluştur",
+            "nameRequired": "Buna bir ad verin",
+            "nameTooLong": "Adlar en fazla 60 karakter olabilir",
+            "noRolesNotice": "Bir başlangıç noktası seçtik. Dilediğinizi değiştirin.",
+            "readOnlyNotice": "Bunu ajan ekleme izni olan birinin yapması gerekiyor.",
+            "provisionFailed": "Ajanlarınızı kurmaya başlayamadık. Tekrar deneyin.",
+            "lanes": {
+                "coordination": "Koordinasyon",
+                "research": "Araştırma",
+                "content": "İçerik",
+                "outreach": "Dış iletişim",
+                "visibility": "Arama görünürlüğü",
+                "social": "Sosyal medya",
+                "marketWatch": "Pazar takibi"
+            },
+            "blurbs": {
+                "coordination": "Ona devrettiğiniz her şeyi alır, kimin yapması gerektiğini belirler ve açık olmadığında size sorar.",
+                "research": "Soruları derinlemesine araştırır ve bulduklarını yazıya döker.",
+                "content": "Tanıtım metinleri ve uzun yazılar için taslak hazırlar. Her zaman taslak kalır, asla yayınlanmaz.",
+                "outreach": "İlk mesajı ve takip mesajlarını yazar, siz gönderirsiniz.",
+                "visibility": "Sayfalarınızın ne kadar kolay bulunduğunu kontrol eder ve düzeltmeler önerir.",
+                "social": "Gönderileri sizin onayladığınız bir takvimde planlar ve taslaklarını hazırlar.",
+                "marketWatch": "Sektörü izler ve nelerin değiştiğini bildirir."
+            }
+        },
+        "provisioning": {
+            "working": "Ajanlarınız kuruluyor…",
+            "readyTitle": "Ajanlarınız hazır",
+            "progress": "{done} / {total}",
+            "hint": "Bu yaklaşık bir dakika sürer. Siz devam edebilirsiniz, biz arka planda tamamlarız.",
+            "meetThem": "Ajanlarınızla tanışın",
+            "renamed": "{finalName} adı verildi: zaten {requestedName} adlı bir ajanınız vardı",
+            "partialTitle": "{total} ajandan {done} tanesi kuruldu",
+            "partialBody": "Planınızda {remaining} ajan daha için yer var. Oluşturduklarımız çalışmaya hazır.",
+            "finishNow": "Kurulumu tamamla",
+            "failedTitle": "Ajanlarınızı kuramadık",
+            "failedBody": "Hiçbir şey oluşturulmadı, yani yarım kalan bir şey de yok. Tekrar deneyin ya da devam edip onları daha sonra Ajanlar sayfasından kurun.",
+            "retry": "Tekrar dene",
+            "stalledTitle": "Bu her zamankinden uzun sürüyor",
+            "stalledBody": "Şu ana kadar {total} ajandan {done} tanesini kurduk. Hiçbir şey kaybolmadı: tekrar denediğinizde kaldığı yerden devam eder.",
+            "keepWaiting": "Beklemeye devam et",
+            "outcomes": {
+                "created": "Oluşturuldu",
+                "reused": "Yeniden kullanıldı: bu ajan sizde zaten vardı",
+                "skippedNoSeat": "Planınızda yeterli koltuk yok",
+                "pending": "Denenmedi",
+                "working": "Kuruluyor…",
+                "binding": "Yetenekler ekleniyor…"
+            },
+            "failures": {
+                "nameUnavailable": "Boşta bir ad bulunamadı",
+                "noSeat": "Planınızda yeterli koltuk yok",
+                "permissionDenied": "Ajan ekleme izniniz yok",
+                "timedOut": "Çok uzun sürdü, tekrar deneyin",
+                "unknown": "Bizim tarafımızda bir sorun oluştu"
+            }
+        },
+        "introduction": {
+            "title": "Ajanlarınızla tanışın",
+            "reportsTo": "{name} adlı ajana bağlı",
+            "everyoneReportsTo": "Aşağıdaki ajanların hepsi {name} adlı ajana bağlıdır.",
+            "skills": "Yetenekler: {list}",
+            "guardrailNotice": "Hiçbiri kendi başına hareket etmez. Onlar önerir, siz onaylarsınız.",
+            "gotIt": "Anladım"
+        },
         "communicationStep": {
-            "title": "Communication",
-            "description": "Connect the chat workspaces your team lives in. Mention the Ever Works bot to chat, build, and follow your Works without leaving the conversation.",
+            "title": "İletişim",
+            "description": "Ekibinizin gün boyu kullandığı sohbet çalışma alanlarını bağlayın. Konuşmadan ayrılmadan sohbet etmek, geliştirmek ve Work'lerinizi takip etmek için Ever Works botundan bahsedin.",
             "slack": {
                 "name": "Slack",
-                "description": "Install the Ever Works app for Slack: mention the bot to chat with the platform, ingest channel activity into Memory and Activities, and get replies in-thread.",
-                "action": "Connect Slack",
-                "close": "Close",
-                "enable": "Enable Slack",
-                "enabled": "Slack is connected",
-                "enabledToast": "Slack connected",
-                "enableFailed": "Could not enable Slack. Please try again.",
-                "advancedSettings": "Advanced settings"
+                "description": "Slack için Ever Works uygulamasını yükleyin: platformla sohbet etmek için bottan bahsedin, kanallarda olup bitenleri Memory'ye ve Etkinlik'e aktarın, yanıtları ileti dizisinin içinde alın.",
+                "action": "Slack'i bağla",
+                "close": "Kapat",
+                "enable": "Slack'i etkinleştir",
+                "enabled": "Slack bağlı",
+                "enabledToast": "Slack bağlandı",
+                "enableFailed": "Slack etkinleştirilemedi. Lütfen tekrar deneyin.",
+                "advancedSettings": "Gelişmiş ayarlar"
             },
             "discord": {
                 "name": "Discord",
-                "description": "The Ever Works app for Discord is on the way.",
-                "comingSoon": "Coming soon"
+                "description": "Discord için Ever Works uygulaması yolda.",
+                "comingSoon": "Yakında"
             },
-            "skipHint": "You can connect these anytime from Settings → Plugins."
+            "skipHint": "Bunları istediğiniz zaman Ayarlar → Eklentiler bölümünden bağlayabilirsiniz."
         },
         "profileStep": {
-            "title": "What do you do",
-            "description": "Tell us about your role and team so we can suggest better starting points — pick as many roles as apply. Nothing is hidden based on your answers.",
-            "rolesLabel": "Your roles",
-            "teamSizeLabel": "Team size",
+            "title": "Ne iş yapıyorsunuz?",
+            "description": "Size daha uygun başlangıç noktaları önerebilmemiz için bize rolünüzü ve ekibinizi anlatın. Size uyan tüm rolleri seçin. Yanıtlarınıza göre hiçbir şey gizlenmez.",
+            "rolesLabel": "Rolleriniz",
+            "teamSizeLabel": "Ekip büyüklüğü",
             "roles": {
                 "founder-ceo": {
-                    "label": "Founder / CEO",
-                    "description": "I run the company and wear many hats"
+                    "label": "Kurucu / CEO",
+                    "description": "Şirketi yönetiyorum ve aynı anda birçok rol üstleniyorum"
                 },
                 "engineering": {
-                    "label": "Engineering",
-                    "description": "I build and ship software"
+                    "label": "Mühendislik",
+                    "description": "Yazılım geliştirip yayına alıyorum"
                 },
                 "product": {
-                    "label": "Product",
-                    "description": "I define what we build and why"
+                    "label": "Ürün",
+                    "description": "Ne geliştireceğimizi ve nedenini belirliyorum"
                 },
                 "marketing": {
-                    "label": "Marketing",
-                    "description": "I grow awareness, content, and campaigns"
+                    "label": "Pazarlama",
+                    "description": "Bilinirliği, içeriği ve kampanyaları büyütüyorum"
                 },
                 "sales": {
-                    "label": "Sales",
-                    "description": "I find, pitch, and close customers"
+                    "label": "Satış",
+                    "description": "Müşteri buluyor, sunum yapıyor ve satışı kapatıyorum"
                 },
                 "consultant": {
-                    "label": "Consultant",
-                    "description": "I deliver projects and advice for clients"
+                    "label": "Danışman",
+                    "description": "Müşteriler için projeler yürütüyor ve danışmanlık veriyorum"
                 },
                 "research": {
-                    "label": "Research",
-                    "description": "I investigate, analyze, and synthesize"
+                    "label": "Araştırma",
+                    "description": "Araştırıyor, analiz ediyor ve bulguları bir araya getiriyorum"
                 },
                 "operations": {
-                    "label": "Operations",
-                    "description": "I keep the business running smoothly"
+                    "label": "Operasyon",
+                    "description": "İşlerin sorunsuz yürümesini sağlıyorum"
                 },
                 "support": {
-                    "label": "Support",
-                    "description": "I help customers succeed and resolve issues"
+                    "label": "Destek",
+                    "description": "Müşterilerin başarılı olmasına yardım ediyor ve sorunları çözüyorum"
                 },
                 "finance": {
-                    "label": "Finance",
-                    "description": "I manage budgets, billing, and reporting"
+                    "label": "Finans",
+                    "description": "Bütçeleri, faturalamayı ve raporlamayı yönetiyorum"
                 },
                 "hr": {
-                    "label": "HR",
-                    "description": "I hire, onboard, and support our people"
+                    "label": "İnsan Kaynakları",
+                    "description": "İşe alım ve uyum süreçlerini yürütüyor, çalışanlarımıza destek oluyorum"
                 },
                 "legal": {
-                    "label": "Legal",
-                    "description": "I handle contracts, compliance, and policy"
+                    "label": "Hukuk",
+                    "description": "Sözleşmeler, uyumluluk ve politikalarla ilgileniyorum"
                 },
                 "education": {
-                    "label": "Education",
-                    "description": "I teach, train, or create learning content"
+                    "label": "Eğitim",
+                    "description": "Ders veriyor, eğitim düzenliyor veya öğrenme içeriği hazırlıyorum"
                 },
                 "other": {
-                    "label": "Other",
-                    "description": "Something else — tell us more later"
+                    "label": "Diğer",
+                    "description": "Başka bir şey: ayrıntıları sonra anlatırsınız"
                 }
             },
             "teamSizes": {
-                "solo": "Solo",
-                "small-2-10": "Small (2–10)",
-                "mid-11-50": "Mid (11–50)",
-                "large-51-200": "Large (51–200)",
-                "enterprise-200-plus": "Enterprise (200+)"
+                "solo": "Tek başıma",
+                "small-2-10": "Küçük (2–10)",
+                "mid-11-50": "Orta (11–50)",
+                "large-51-200": "Büyük (51–200)",
+                "enterprise-200-plus": "Kurumsal (200+)"
             },
             "suggestions": {
-                "title": "Suggested agents for you",
-                "description": "Based on your roles — create one now, customize it later from Agents.",
-                "create": "Create agent",
-                "creating": "Creating…",
-                "created": "Created",
-                "createdToast": "Agent created — find it under Agents.",
-                "createFailed": "Failed to create the agent. Try again.",
-                "skillsTitle": "Skills that pair with these",
-                "seedAll": "Set up my starter agents",
-                "seeding": "Setting up…",
-                "seedDone": "Set up {count} starter agents — find them under Agents.",
-                "seedAlreadyDone": "Your starter agents are already set up.",
-                "seedPartial": "Set up {created} agents; {failed} could not be created.",
-                "seedFailed": "Could not set up your starter agents. Try again."
+                "title": "Sizin için önerilen ajanlar",
+                "description": "Rollerinize göre: şimdi bir tane oluşturun, daha sonra Ajanlar sayfasından özelleştirin.",
+                "create": "Ajan oluştur",
+                "creating": "Oluşturuluyor…",
+                "created": "Oluşturuldu",
+                "createdToast": "Ajan oluşturuldu. Ajanlar sayfasında bulabilirsiniz.",
+                "createFailed": "Ajan oluşturulamadı. Tekrar deneyin.",
+                "skillsTitle": "Bu ajanlarla uyumlu yetenekler",
+                "seedAll": "Başlangıç ajanlarımı kur",
+                "seeding": "Kuruluyor…",
+                "seedDone": "{count} başlangıç ajanı kuruldu. Ajanlar sayfasında bulabilirsiniz.",
+                "seedAlreadyDone": "Başlangıç ajanlarınız zaten kurulu.",
+                "seedPartial": "{created} ajan kuruldu; {failed} tanesi oluşturulamadı.",
+                "seedFailed": "Başlangıç ajanlarınız kurulamadı. Tekrar deneyin."
             },
-            "skipHint": "Optional — skip if you'd rather not say. Your answers only improve suggestions and can be changed later."
+            "skipHint": "İsteğe bağlı: belirtmek istemiyorsanız atlayın. Yanıtlarınız yalnızca önerileri iyileştirir ve daha sonra değiştirilebilir."
         }
     },
     "dashboard": {
@@ -13002,16 +13163,21 @@
             "comparisons": "Karşılaştırmalar",
             "plugins": "Eklentiler",
             "templates": "Şablonlar",
+            "catalog": "Katalog",
+            "catalogWorkflows": "İş Akışları",
             "profile": "Profil",
             "security": "Güvenlik",
             "apiKeys": "API Anahtarları",
             "dangerZone": "Tehlike Bölgesi",
             "pluginSettings": "Eklenti Ayarları",
             "discover": "Discover",
-            "billing": "Billing",
-            "usage": "Usage & Credits",
+            "billing": "Faturalama",
+            "usage": "Kullanım ve Krediler",
             "jobRuntime": "Job Runtime",
-            "resendVerification": "Resend Verification Email"
+            "resendVerification": "Doğrulama E-postasını Yeniden Gönder",
+            "help": "Yardım",
+            "deleteAccount": "Hesabınızı Silin",
+            "about": "Hakkında"
         }
     },
     "api": {
@@ -13060,8 +13226,10 @@
             "updateFailed": "İş güncellenemedi",
             "invalidGeneratedData": "Geçerli iş verisi üretilemedi",
             "aiGenerationStarted": "İş oluşturma başladı! AI içerik üretiyor...",
+            "generationNotStarted": "Work oluşturuldu, ancak üretimi başlamadı: {reason}. Tekrar denemek için açın.",
             "invalidId": "Geçersiz iş kimliği",
             "deleteSuccess": "İş başarıyla silindi",
+            "deletePending": "Siliniyor… Uygulama çalıştığı yerden kaldırılıyor. Bu tamamlandığında Work kaybolur.",
             "deleteFailed": "İş silinemedi",
             "fetchFailed": "İşler getirilemedi",
             "organization": {
@@ -13203,14 +13371,15 @@
             "public": "Genel"
         },
         "footer": {
-            "build": "Build",
+            "build": "Derleme",
             "web": "Web",
-            "api": "API"
+            "api": "API",
+            "about": "Hakkında"
         },
         "markdown": {
-            "showMore": "Show more",
-            "showLess": "Show less",
-            "hint": "Markdown: **bold**, _italic_, lists, `code`, tables and links.",
+            "showMore": "Daha fazla göster",
+            "showLess": "Daha az göster",
+            "hint": "Markdown: **kalın**, _italik_, listeler, `kod`, tablolar ve bağlantılar.",
             "counter": "{count} / {max}",
             "modeLabel": "{field}: düzenleyici",
             "modeRich": "Zengin metin",
@@ -13237,7 +13406,7 @@
                 "codeBlock": "Kod bloğu",
                 "link": "Bağlantı"
             },
-            "plainTextFallback": "Shown as plain text: this text is too long or too complex to format safely."
+            "plainTextFallback": "Düz metin olarak gösteriliyor: bu metin güvenle biçimlendirilemeyecek kadar uzun veya karmaşık."
         },
         "promptComposer": {
             "status": {
@@ -13329,70 +13498,127 @@
             "empty": "Bu dosya boş."
         },
         "recordEdit": {
-            "titleLabel": "Title",
-            "descriptionLabel": "Description",
-            "descriptionPlaceholder": "Describe it in Markdown: ## sections, - lists, `code`, [links](https://…)",
-            "save": "Save changes",
-            "saving": "Saving…",
-            "cancel": "Cancel",
-            "titleRequired": "Enter a title.",
-            "titleTooLong": "Keep the title to {max} characters or fewer.",
-            "descriptionRequired": "Enter a description.",
-            "descriptionTooLong": "Keep the description to {max} characters or fewer.",
-            "saveError": "The changes could not be saved. Try again.",
-            "discardConfirm": "Discard your unsaved changes?"
+            "titleLabel": "Başlık",
+            "descriptionLabel": "Açıklama",
+            "descriptionPlaceholder": "Markdown ile açıklayın: ## bölümler, - listeler, `kod`, [bağlantılar](https://…)",
+            "save": "Değişiklikleri kaydet",
+            "saving": "Kaydediliyor…",
+            "cancel": "İptal",
+            "titleRequired": "Bir başlık girin.",
+            "titleTooLong": "Başlık en fazla {max} karakter olabilir.",
+            "descriptionRequired": "Bir açıklama girin.",
+            "descriptionTooLong": "Açıklama en fazla {max} karakter olabilir.",
+            "saveError": "Değişiklikler kaydedilemedi. Tekrar deneyin.",
+            "discardConfirm": "Kaydedilmemiş değişikliklerden vazgeçilsin mi?"
         }
     },
     "organizations": {
         "settings": {
-            "title": "Organization",
-            "subtitle": "Manage your Organization's shared context.",
-            "loading": "Loading…",
-            "selectLabel": "Organization",
-            "visionLabel": "Vision",
-            "visionPlaceholder": "e.g. Become the go-to platform where small teams launch and grow AI-run businesses.",
-            "visionHelp": "Shared with every AI agent working in this Organization — Idea generation, Mission runs, and agent tasks all receive it as context.",
-            "lastUpdated": "Vision last updated",
-            "save": "Save",
-            "saved": "Saved",
+            "title": "Kuruluş",
+            "subtitle": "Kuruluşunuzun paylaşılan bağlamını yönetin.",
+            "companySi": {
+                "title": "Company SI",
+                "clear": "Soruyu ve yanıtı temizle",
+                "expired": "Bu yanıt artık kullanılamıyor. Güncel erişimi denetlemek için yeniden sorun.",
+                "connection": {
+                    "title": "Dizin bağlantısı",
+                    "manage": "Erişimi yönet",
+                    "refresh": "Durumu yenile",
+                    "review": "Kaydı ve izinleri incele",
+                    "none": "Bağlı dizin yok",
+                    "pending": "Company SI bekleniyor",
+                    "connected": "Bağlantı kaydedildi",
+                    "read": "Onaylanmış bir kaydı okuma",
+                    "ideas": "Bir kaydı okuma ve incelenmek üzere Fikir önerme",
+                    "access": "Company SI, sürümü ve izinleri güncel kaldığı sürece herkese açık bu kaydı okuyabilir.",
+                    "option": "Company SI'nin beklemede olan Fikirler önermesine izin ver. Her öneri ayrıca onaylanmalıdır.",
+                    "create": "Tek kullanımlık kod oluştur",
+                    "copy": "Tek kullanımlık kodu kopyala",
+                    "help": "Bu kodu 15 dakika içinde güvenilir Company SI kurulumuna yapıştırın. Sohbetlerde ve mesajlarda paylaşmayın.",
+                    "copied": "Kod kopyalandı",
+                    "manual": "Tek kullanımlık kodu seçip kopyalayın",
+                    "expired": "Kodun süresi doldu. Bağlantıyı denetlemek için durumu yenileyin.",
+                    "resume": "Kurulumdan sonra durumu yenileyin. Kodu kaybettiyseniz baştan başlamak için kurulumu iptal edin.",
+                    "cancel": "Kurulumu iptal et",
+                    "disconnect": "Dizinin bağlantısını kes",
+                    "confirm": "Bu bağlantı durdurulsun mu? Company SI kayda erişimini kaybeder. Mevcut Fikirler Ever Works'te kalır.",
+                    "keep": "Geri dön",
+                    "error": "Erişim doğrulanamadı. Bir kuruluş yöneticisinden durumu yenilemesini isteyin."
+                },
+                "catalog": "Dizin kanıtları",
+                "reviewShare": "Herkese açık kaydı incele",
+                "reviewWithdrawal": "Geri çekmeyi incele",
+                "record": "{work} adlı Work'teki {slug} öğesi",
+                "audience": "Onaylı roller · {roles}",
+                "shareHelp": "Company SI bu metni bir saat boyunca kullanabilir. Bu kopya web sitesinden ayrıdır. Kaynak değişirse kopyayı buradan geri çekin.",
+                "withdrawHelp": "Bu kaydı Company SI'den geri çekin. Dizin değişmeden kalır.",
+                "share": "Bir saatliğine paylaş",
+                "withdraw": "Company SI'den geri çek",
+                "shared": "Kayıt Company SI ile paylaşıldı.",
+                "withdrawn": "Kayıt Company SI'den geri çekildi.",
+                "feedError": "Kayıt veya iletimi doğrulanamadı. Güncel kaynağı inceleyip tekrar deneyin.",
+                "description": "Company SI'ye yalnızca bu soru gönderilir. Yanıtınız burada en fazla beş dakika kalır ve bu görünümden ayrıldığınızda silinir.",
+                "question": "Bu kuruluş için soru",
+                "ask": "Company SI'ye sor",
+                "manage": "Kuruluş modelini yönet",
+                "refresh": "Model profillerini yenile",
+                "noEvidence": "Henüz bir yanıtı destekleyen onaylı kayıt yok.",
+                "sources": "Kaynaklar",
+                "profile": "Qwen4 35B · onaylı altyapı",
+                "off": "Ever Works bağlantısını kes",
+                "approve": "Bu model profilini kuruluş için onaylıyorum. Bağlı diğer uygulamaları etkileyebilir ve işlem ücretlerine yol açabilir.",
+                "disconnect": "Ever Works'ün Company SI bağlantısını kes. Bağlı diğer uygulamalar erişimlerini korur.",
+                "save": "Değişiklikleri uygula",
+                "saved": "Kuruluşun model ayarları kaydedildi.",
+                "askError": "Yanıt alınamadı. Kuruluş üyeliğinizi ve Company SI bağlantısını kontrol edin.",
+                "managementError": "Model ayarları yüklenemedi veya güncellenemedi. Bir kuruluş yöneticisi onaylı profilleri yenileyip tekrar deneyebilir."
+            },
+            "loading": "Yükleniyor…",
+            "selectLabel": "Kuruluş",
+            "visionLabel": "Vizyon",
+            "visionPlaceholder": "örn. Küçük ekiplerin yapay zekâ ile yürütülen işletmeler kurup büyüttüğü, akla ilk gelen platform olmak.",
+            "visionHelp": "Bu kuruluşta çalışan her yapay zekâ ajanıyla paylaşılır: Fikir üretimi, Mission çalıştırmaları ve ajan görevlerinin tümü bunu bağlam olarak alır.",
+            "lastUpdated": "Vizyonun son güncellemesi",
+            "save": "Kaydet",
+            "saved": "Kaydedildi",
             "empty": {
-                "title": "No Organization yet",
-                "description": "Create an Organization from the workspace switcher to set a company vision."
+                "title": "Henüz kuruluş yok",
+                "description": "Şirket vizyonu belirlemek için çalışma alanı seçiciden bir kuruluş oluşturun."
             },
             "errors": {
-                "generic": "Failed to save. Please try again."
+                "generic": "Kaydedilemedi. Lütfen tekrar deneyin."
             },
             "mergePolicy": {
-                "title": "Merge policy",
-                "subtitle": "Whether agents may land the pull requests they open in this Organization. Works and Agents underneath can still override any single field."
+                "title": "Birleştirme politikası",
+                "subtitle": "Ajanların bu kuruluşta açtıkları pull request'leri birleştirip birleştiremeyeceğini belirler. Kuruluşun altındaki Works ve ajanlar yine de her bir alanı ayrı ayrı geçersiz kılabilir."
             },
             "members": {
-                "title": "Members",
-                "subtitle": "Invite people to this organization and manage who has access.",
-                "emailLabel": "Email address",
+                "title": "Üyeler",
+                "subtitle": "Bu kuruluşa kişi davet edin ve erişimi olanları yönetin.",
+                "emailLabel": "E-posta adresi",
                 "emailPlaceholder": "colleague@company.com",
-                "inviteCta": "Send invitation",
-                "inviteSent": "Invitation sent to {email}.",
-                "addedDirectly": "{email} already had an account here, so they were added straight away.",
-                "tenantWideNote": "People you invite can see every organization in this workspace, not just this one.",
-                "membersHeading": "Members",
-                "pendingHeading": "Pending invitations",
-                "loading": "Loading…",
-                "noMembers": "No members yet.",
-                "you": "You",
-                "owner": "Owner",
-                "remove": "Remove",
-                "revoke": "Revoke",
-                "memberRemoved": "Member removed.",
-                "invitationRevoked": "Invitation revoked.",
+                "inviteCta": "Davet gönder",
+                "inviteSent": "Davet {email} adresine gönderildi.",
+                "addedDirectly": "{email} adresinin burada zaten bir hesabı vardı, bu nedenle doğrudan eklendi.",
+                "tenantWideNote": "Davet ettiğiniz kişiler yalnızca bu kuruluşu değil, bu çalışma alanındaki tüm kuruluşları görebilir.",
+                "membersHeading": "Üyeler",
+                "pendingHeading": "Bekleyen davetler",
+                "loading": "Yükleniyor…",
+                "noMembers": "Henüz üye yok.",
+                "you": "Siz",
+                "owner": "Sahip",
+                "remove": "Kaldır",
+                "revoke": "İptal et",
+                "memberRemoved": "Üye kaldırıldı.",
+                "invitationRevoked": "Davet iptal edildi.",
                 "errors": {
-                    "invitation_already_pending": "That address already has a pending invitation. Revoke it first to send a new one.",
-                    "user_already_a_member": "That person is already a member of this organization.",
-                    "invalid_email": "That does not look like a valid email address.",
-                    "organization_has_no_tenant": "This organization is not fully set up yet, so it cannot accept members.",
-                    "unknown": "Could not send the invitation. Please try again.",
-                    "removeFailed": "Could not remove that member. Please try again.",
-                    "revokeFailed": "Could not revoke that invitation. Please try again."
+                    "invitation_already_pending": "Bu adres için zaten bekleyen bir davet var. Yeni bir davet göndermek için önce onu iptal edin.",
+                    "user_already_a_member": "Bu kişi zaten bu kuruluşun üyesi.",
+                    "invalid_email": "Bu, geçerli bir e-posta adresine benzemiyor.",
+                    "organization_has_no_tenant": "Bu kuruluşun kurulumu henüz tamamlanmadı, bu nedenle üye kabul edemez.",
+                    "unknown": "Davet gönderilemedi. Lütfen tekrar deneyin.",
+                    "removeFailed": "Bu üye kaldırılamadı. Lütfen tekrar deneyin.",
+                    "revokeFailed": "Bu davet iptal edilemedi. Lütfen tekrar deneyin."
                 }
             }
         },
@@ -13409,26 +13635,26 @@
             "lostAccess": "Artık o kuruluşa erişiminiz yok."
         },
         "create": {
-            "visionToggle": "Add company vision (optional)",
-            "visionLabel": "Vision",
-            "visionPlaceholder": "e.g. Become the go-to platform where small teams launch and grow AI-run businesses.",
-            "visionHelp": "Optional. Guides all agents working in this Organization — Idea generation, Mission runs, and agent tasks receive it as context. You can add or edit it later in Settings.",
-            "title": "Create Organization",
-            "description": "Give your Organization a name. We'll allocate a unique slug for its URL.",
-            "nameLabel": "Name",
+            "visionToggle": "Şirket vizyonu ekle (isteğe bağlı)",
+            "visionLabel": "Vizyon",
+            "visionPlaceholder": "örn. Küçük ekiplerin yapay zekâ ile yürütülen işletmeler kurup büyüttüğü, akla ilk gelen platform olmak.",
+            "visionHelp": "İsteğe bağlı. Bu kuruluşta çalışan tüm ajanlara yön verir: Fikir üretimi, Mission çalıştırmaları ve ajan görevleri bunu bağlam olarak alır. Daha sonra Ayarlar'dan ekleyebilir veya düzenleyebilirsiniz.",
+            "title": "Kuruluş oluştur",
+            "description": "Kuruluşunuza bir ad verin. URL'si için benzersiz bir slug ayıracağız.",
+            "nameLabel": "Ad",
             "namePlaceholder": "Acme Inc.",
             "slugPreview": "Slug:",
-            "slugChecking": "Checking availability…",
-            "slugAvailable": "Available",
-            "slugTaken": "Taken, try: {suggestion}",
-            "slugTakenNoSuggestion": "That slug is taken",
-            "slugCheckError": "Couldn't check availability — you can still submit",
-            "submit": "Create",
-            "cancel": "Cancel",
+            "slugChecking": "Kullanılabilirlik kontrol ediliyor…",
+            "slugAvailable": "Kullanılabilir",
+            "slugTaken": "Alınmış, şunu deneyin: {suggestion}",
+            "slugTakenNoSuggestion": "Bu slug alınmış",
+            "slugCheckError": "Kullanılabilirlik kontrol edilemedi, yine de gönderebilirsiniz",
+            "submit": "Oluştur",
+            "cancel": "İptal",
             "errors": {
-                "nameRequired": "Name is required",
-                "nameTooLong": "Name must be 200 characters or fewer",
-                "generic": "Failed to create Organization"
+                "nameRequired": "Ad zorunludur",
+                "nameTooLong": "Ad en fazla 200 karakter olabilir",
+                "generic": "Kuruluş oluşturulamadı"
             },
             "templates": {
                 "label": "Başlangıç noktası",
@@ -13440,40 +13666,40 @@
             }
         },
         "upgrade": {
-            "title": "Move your existing items?",
-            "description": "You can pull your existing work into this Organization, or start it empty.",
-            "upgradeOption": "Move existing items",
-            "upgradeHelp": "Recommended. Your missions, ideas, and works move into this Organization.",
-            "emptyOption": "Start empty",
-            "emptyHelp": "Keep your existing items in your personal account. This Organization starts fresh.",
-            "confirm": "Continue",
-            "cancel": "Cancel",
+            "title": "Mevcut öğeleriniz taşınsın mı?",
+            "description": "Mevcut çalışmalarınızı bu kuruluşa aktarabilir veya boş bir kuruluşla başlayabilirsiniz.",
+            "upgradeOption": "Mevcut öğeleri taşı",
+            "upgradeHelp": "Önerilir. Mission, Fikir ve Work öğeleriniz bu kuruluşa taşınır.",
+            "emptyOption": "Boş başla",
+            "emptyHelp": "Mevcut öğeleriniz kişisel hesabınızda kalsın. Bu kuruluş sıfırdan başlar.",
+            "confirm": "Devam Et",
+            "cancel": "İptal",
             "errors": {
-                "notAvailable": "Move isn't available for this Organization — your existing items will stay in your personal account.",
-                "generic": "Failed to move your existing items"
+                "notAvailable": "Taşıma bu kuruluş için kullanılamıyor. Mevcut öğeleriniz kişisel hesabınızda kalacak.",
+                "generic": "Mevcut öğeleriniz taşınamadı"
             }
         },
         "registerCompany": {
-            "title": "Register Company",
-            "description": "Register a new legal entity. We'll create an Organization in your account so you can run Missions, Ideas, and Works under it.",
-            "nameLabel": "Company name",
+            "title": "Şirket tescil et",
+            "description": "Yeni bir tüzel kişiliği tescil edin. Mission, Fikir ve Work öğelerinizi altında yürütebilmeniz için hesabınızda bir kuruluş oluşturacağız.",
+            "nameLabel": "Şirket adı",
             "namePlaceholder": "Acme Inc.",
-            "countryCodeLabel": "Country (ISO 3166-1)",
+            "countryCodeLabel": "Ülke (ISO 3166-1)",
             "countryCodePlaceholder": "US",
-            "helpProviderManual": "Manual registration for v1. Stripe Atlas integration is coming — your Organization will be linked automatically once it ships.",
-            "submit": "Register",
-            "cancel": "Cancel",
+            "helpProviderManual": "v1 sürümünde tescil elle yapılır. Stripe Atlas entegrasyonu yolda; yayınlandığında kuruluşunuz otomatik olarak bağlanacak.",
+            "submit": "Tescil et",
+            "cancel": "İptal",
             "errors": {
-                "nameRequired": "Company name is required",
-                "nameTooLong": "Company name must be 200 characters or fewer",
-                "countryCodeInvalid": "Country code must be a 2-letter ISO 3166-1 code (e.g. US, DE)",
-                "generic": "Failed to register company"
+                "nameRequired": "Şirket adı zorunludur",
+                "nameTooLong": "Şirket adı en fazla 200 karakter olabilir",
+                "countryCodeInvalid": "Ülke kodu 2 harfli bir ISO 3166-1 kodu olmalıdır (örn. US, DE)",
+                "generic": "Şirket tescil edilemedi"
             }
         },
         "banner": {
-            "title": "Create your first Organization",
-            "description": "Organize your work, share with teammates, and collaborate as a team.",
-            "cta": "Create Organization"
+            "title": "İlk kuruluşunuzu oluşturun",
+            "description": "Çalışmalarınızı düzenleyin, ekip arkadaşlarınızla paylaşın ve ekip olarak birlikte çalışın.",
+            "cta": "Kuruluş oluştur"
         }
     },
     "notifications-v2": {
@@ -13585,24 +13811,94 @@
             }
         },
         "preferences": {
-            "title": "Notification Preferences",
+            "title": "Bildirim Tercihleri",
             "subtitle": "Pick which channels deliver each event. In-app delivery is always on.",
             "empty": "No event types registered yet. Producers will populate the registry on first emission.",
             "columns": {
-                "event": "Event",
-                "inApp": "In-app"
+                "event": "Olay",
+                "inApp": "Uygulama içi",
+                "email": "E-posta",
+                "overflow": "+{count} tane daha",
+                "emailUnverified": "Doğrulanmadı",
+                "verifyEmail": "Şimdi doğrula →",
+                "emailNotConfigured": "Bu çalışma alanında yapılandırılmamış",
+                "channelDisabled": "Devre dışı: gönderimler atlanıyor"
             },
             "quietHours": {
                 "title": "Quiet hours",
-                "start": "Start",
-                "end": "End",
-                "timezone": "Timezone"
+                "start": "Başlangıç",
+                "end": "Bitiş",
+                "timezone": "Timezone",
+                "empty": "Sessiz saatler: ayarlanmadı",
+                "preset": "22:00 – 07:00 olarak ayarla",
+                "set": "Sessiz saatler: {start} – {end} ({timezone})",
+                "change": "Değiştir",
+                "clear": "Temizle",
+                "save": "Kaydet",
+                "cancel": "İptal",
+                "urgentBypass": "Sessiz saatlerde tüm acil olayların geçmesine izin ver",
+                "urgentBypassHint": "Kapalıyken: sessiz saatlerde yalnızca bu saatlerde her zaman iletilen uyarılar gelir. Diğer tüm e-postalar ve sohbet mesajları sessiz saatler bitene kadar bekler."
             },
             "mute": {
                 "title": "Mute category",
                 "until": "Mute until",
-                "muted": "Muted",
-                "unmute": "Unmute"
+                "muted": "Sessize alındı",
+                "unmute": "Sesini aç"
+            },
+            "intro": "İşinizi yalnızca, önünü bir tek sizin açabileceğiniz konular için böleriz. Diğer her şey Canlı Akış'ta ve özetinizde görünmeye devam eder.",
+            "retry": "Yeniden dene",
+            "switchLabel": "{event} → {column}",
+            "groups": {
+                "needsYou": "Müdahaleniz gerekiyor",
+                "needsYouHint": "bunlar için işinizi böleriz",
+                "signals": "Sinyaller",
+                "signalsHint": "bilmeye değer, ama e-postayla işinizi bölmeye değmez",
+                "routine": "Rutin",
+                "routineHint": "üründe zaten başka bir yerde görünüyor",
+                "digest": "Özet"
+            },
+            "rowState": {
+                "saving": "Kaydediliyor…",
+                "saved": "Kaydedildi",
+                "failed": "Kaydedilemedi",
+                "retry": "Tekrar dene",
+                "locked": "Uygulamada her zaman gösterilir",
+                "emailProfile": "Bütçe uyarısı e-postaları profil ayarınıza göre gönderilir",
+                "muted": "{time} tarihine kadar sessizde"
+            },
+            "alternativeSurface": {
+                "liveFeedRunsHome": "Canlı Akış'ta, Çalıştırmalar'da ve Ana Sayfa'da görünür.",
+                "liveFeedWorkActivity": "Canlı Akış'ta ve Work'ün etkinliğinde görünür."
+            },
+            "reset": {
+                "button": "Önerilen ayarlara sıfırla",
+                "dialogTitle": "Önerilen ayarlara sıfırlansın mı?",
+                "dialogBody": "{total} satırın {count} tanesi önerilen ayara geri dönecek. Sessiz saatleriniz ve bağlı kanallarınız etkilenmez.",
+                "confirm": "Sıfırla",
+                "cancel": "İptal"
+            },
+            "overflow": {
+                "title": "{event} için diğer kanallar",
+                "used": "{max} gönderim hedefinden {used} tanesi kullanılıyor",
+                "done": "Tamam"
+            },
+            "links": {
+                "connectChannel": "Bir sohbet kanalı da ister misiniz? Bağlayın →",
+                "changeCadence": "Gönderim sıklığını değiştir →"
+            },
+            "errors": {
+                "load": "Bildirim ayarlarınız yüklenemedi. Hiçbir şey değişmedi.",
+                "tooManyTargets": "Bir olay en fazla {max} yere gönderilebilir. Önce birini kapatın.",
+                "channelRemoved": "Bir kanal artık mevcut değil. Sütunu kaldırıldı. Diğer seçimleriniz değişmedi."
+            },
+            "emptyState": {
+                "title": "Henüz yapılandırılacak bir şey yok",
+                "body": "Bu çalışma alanında kayıtlı olay yok, bu yüzden yönlendirilecek bir şey de yok. Ajanlarınızın yaptığı her şey yine Canlı Akış'ta.",
+                "openFeed": "Canlı Akış'ı aç →"
+            },
+            "announce": {
+                "saved": "Kaydedildi",
+                "failed": "{event} kaydedilemedi"
             }
         },
         "inbox": {
@@ -13645,6 +13941,38 @@
                 "bodyRequired": "Message body is required.",
                 "sendFailed": "Send failed."
             }
+        }
+    },
+    "recordVisibility": {
+        "tabs": {
+            "label": "Göster",
+            "mine": "Benimkiler",
+            "shared": "Benimle paylaşılanlar",
+            "organization": "Kuruluş"
+        },
+        "control": {
+            "label": "Görünürlük",
+            "automatic": "Otomatik",
+            "automaticWith": "Otomatik ({value})",
+            "private": "Özel",
+            "team": "Ekip",
+            "organization": "Kuruluş",
+            "automaticHint": "Bir ekipte olduğu sürece Ekip, aksi hâlde tüm kuruluş.",
+            "privateHint": "Yalnızca siz ve katılan kişiler.",
+            "teamHint": "Ayrıca ekiplerinin ve Work'ünün üyeleri.",
+            "organizationHint": "Kuruluştaki herkes.",
+            "saving": "Kaydediliyor…",
+            "error": "Görünürlük değiştirilemedi.",
+            "loadError": "Görünürlük yüklenemedi."
+        },
+        "teams": {
+            "label": "Ekipler",
+            "none": "Bu kuruluşta henüz ekip yok.",
+            "noneSet": "Hiçbir ekipte değil.",
+            "count": "{count, plural, one {# ekipte} other {# ekipte}}.",
+            "save": "Ekipleri kaydet",
+            "saved": "Ekipler kaydedildi.",
+            "error": "Ekipler kaydedilemedi."
         }
     },
     "fleet": {
@@ -15408,6 +15736,44 @@
             "save": "Hesabımı kaydet",
             "confirm": "Yine de oturumu kapat",
             "cancel": "İptal"
+        }
+    },
+    "demo": {
+        "login": {
+            "title": "Ever Works'ü deneyin, kayıt gerekmez",
+            "start": "Demoyu başlat",
+            "starting": "Demonuz başlatılıyor…",
+            "note": "Size özel demo çalışma alanı {hours} saat sonra silinir. Yapay zekâ ücretsiz modellerle çalışır ve daha yavaş olabilir.",
+            "sample": "Ever Works'ün oluşturduğu bir siteyi görün",
+            "expired": "Demo çalışma alanınızın süresi doldu, yenisini başlatın",
+            "operatorLogin": "Operatör girişi",
+            "errors": {
+                "full": "Demo şu anda dolu. Lütfen birkaç dakika sonra tekrar deneyin.",
+                "throttled": "Çok fazla deneme yapıldı. Lütfen kısa süre sonra tekrar deneyin.",
+                "captcha": "Tarayıcınızı doğrulayamadık. Lütfen tekrar deneyin.",
+                "generic": "Demo başlatılamadı. Lütfen tekrar deneyin."
+            }
+        },
+        "strip": {
+            "message": "Bir demo hesabı kullanıyorsunuz. Yazılımımızı yararlı buldunuz mu?",
+            "signUp": "Kayıt olmak için buraya tıklayın",
+            "afterSignUp": "ve ücretsiz kullanmaya başlayın!",
+            "expires": "Demo çalışma alanının süresi {hours} sa sonra doluyor",
+            "expiresSoon": "Demo çalışma alanının süresi 1 saatten kısa sürede doluyor",
+            "quotaExhausted": "Bugünlük canlı yapay zekâ kullanımı bitti: kayıtlı örneklere göz atın"
+        },
+        "errors": {
+            "disabled": "Demoda kullanılamaz, kullanmak için kayıt olun",
+            "aiQuota": "Demonun bugünkü ücretsiz yapay zekâ kotası doldu. Devam etmek için {signUpHost} adresinden kayıt olun",
+            "aiQuotaSandbox": "Bu demo çalışma alanı tüm ücretsiz yapay zekâ isteklerini kullandı. Devam etmek için {signUpHost} adresinden kayıt olun",
+            "aiBusy": "Demo yapay zekâsı meşgul, birkaç saniye sonra tekrar deneyin",
+            "modelUnavailable": "Demo yapay zekâ modeli geçici olarak kullanılamıyor, lütfen daha sonra tekrar deneyin"
+        },
+        "register": {
+            "title": "Hesap oluşturun",
+            "body": "Hesaplar ana Ever Works uygulamasında oluşturulur. Bu demoyu hesap açmadan deneyebilirsiniz.",
+            "signUp": "Ever Works'e kayıt olun",
+            "orTry": "Ya da sadece göz atın"
         }
     },
     "claim": {

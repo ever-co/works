@@ -316,6 +316,92 @@
                 "retry": "Erneut versuchen"
             },
             "pendingExpired": "Das hat zu lange gedauert. Beginnen Sie von vorn."
+        },
+        "deleteAccount": {
+            "request": {
+                "title": "Ihr Konto löschen",
+                "subtitle": "Wir senden Ihnen per E-Mail einen Link zur Bestätigung. Es wird nichts gelöscht, bis Sie den Link öffnen und bestätigen.",
+                "whatHappensTitle": "So funktioniert es",
+                "whatHappens": [
+                    "Geben Sie die E-Mail-Adresse Ihres Kontos ein.",
+                    "Öffnen Sie den Link, den wir Ihnen senden. Er funktioniert einmal und läuft nach 30 Minuten ab.",
+                    "Prüfen Sie, was gelöscht wird, und bestätigen Sie dann."
+                ],
+                "form": {
+                    "email": {
+                        "label": "E-Mail-Adresse",
+                        "placeholder": "you@example.com"
+                    },
+                    "submit": "Löschlink per E-Mail anfordern",
+                    "submitting": "Wird gesendet..."
+                },
+                "signedInHint": "Sie sind angemeldet? Sie können Ihr Konto auch unter Einstellungen → Gefahrenzone löschen.",
+                "backToLogin": "Zurück zur Anmeldung",
+                "successTitle": "Prüfen Sie Ihren Posteingang",
+                "successSubtitle": "Folgen Sie dem Link in der E-Mail, um den Vorgang abzuschließen.",
+                "successMessage": "Falls ein Konto für {email} existiert, haben wir einen Link zum Löschen des Kontos an diese Adresse gesendet.",
+                "successExpiry": "Der Link funktioniert einmal und läuft nach 30 Minuten ab. Wenn Sie erneut einen Link anfordern, ersetzt er den vorherigen.",
+                "checkSpam": "Nichts angekommen? Prüfen Sie Ihren Spam-Ordner oder fordern Sie in einigen Minuten erneut einen Link an.",
+                "errors": {
+                    "invalidEmail": "Geben Sie eine gültige E-Mail-Adresse ein.",
+                    "tooManyRequests": "Zu viele Anfragen. Bitte warten Sie eine Minute und versuchen Sie es erneut.",
+                    "failed": "Wir konnten die Anfrage nicht senden. Bitte versuchen Sie es erneut."
+                }
+            },
+            "confirm": {
+                "title": "Ihr Konto löschen",
+                "subtitle": "Konto {email}. Prüfen Sie, was gelöscht wird, und bestätigen Sie dann.",
+                "loading": "Ihr Link wird geprüft...",
+                "invalidTitle": "Dieser Link kann nicht mehr verwendet werden",
+                "invalidSubtitle": "Löschlinks funktionieren einmal und laufen nach 30 Minuten ab.",
+                "requestNewLink": "Neuen Link anfordern",
+                "deletedTitle": "Ihr Konto wurde gelöscht",
+                "deletedSubtitle": "Vielen Dank, dass Sie Ever Works genutzt haben.",
+                "deletedMessage": "Ihr Konto und die zugehörigen personenbezogenen Daten wurden gelöscht, und alle Sitzungen wurden abgemeldet. Wir haben eine Bestätigung an Ihre E-Mail-Adresse gesendet.",
+                "deletedKept": "Wir bewahren nur auf, was wir aufbewahren müssen: Rechnungen bei unserem Zahlungsdienstleister und einen Nachweis dieser Löschung, der weder Namen noch E-Mail-Adresse im Klartext enthält.",
+                "goodbyeLink": "Neues Konto erstellen",
+                "expiresAt": "Dieser Link läuft um {time} ab.",
+                "typeToConfirm": "Geben Sie zur Bestätigung {word} ein",
+                "confirmButton": "Mein Konto endgültig löschen",
+                "deleting": "Wird gelöscht...",
+                "keepAccount": "Mein Konto behalten",
+                "errors": {
+                    "missingToken": "Dieser Link ist unvollständig. Öffnen Sie den Link aus der E-Mail noch einmal oder fordern Sie einen neuen an.",
+                    "linkInvalid": "Dieser Link ist ungültig oder abgelaufen. Fordern Sie einen neuen an.",
+                    "tooManyRequests": "Zu viele Versuche. Bitte warten Sie eine Minute und versuchen Sie es erneut.",
+                    "billingCancelFailed": "Wir konnten Ihr Abonnement beim Zahlungsdienstleister nicht kündigen, daher wurde nichts gelöscht. Bitte versuchen Sie es in einigen Minuten erneut.",
+                    "failed": "Das Konto konnte nicht gelöscht werden. Bitte versuchen Sie es erneut oder wenden Sie sich an den Support."
+                }
+            },
+            "summary": {
+                "deletedTitle": "Wird endgültig gelöscht",
+                "profile": "Ihr Konto, Ihr Profil, Ihre Anmeldemethoden und Ihre Einstellungen",
+                "works": "{count, plural, =0 {Keine Works} one {# Work mit seinem gesamten Inhalt} other {# Works mit ihrem gesamten Inhalt}}",
+                "apiKeys": "{count, plural, =0 {Keine API-Schlüssel} one {# API-Schlüssel} other {# API-Schlüssel}}, außerdem alle Sitzungen (Sie werden überall abgemeldet)",
+                "subscription": "Ihr Abonnement wird gekündigt: keine weiteren Abbuchungen",
+                "files": "Von Ihnen hochgeladene Dateien, Benachrichtigungen, Präferenzen und Aktivitätsverlauf",
+                "workspaceTitle": "{name}: Sie haben die Rolle {role}",
+                "roles": {
+                    "OWNER": "Eigentümer",
+                    "ADMIN": "Administrator",
+                    "MEMBER": "Mitglied"
+                },
+                "organizations": "Organisationen: {names}",
+                "outcome": {
+                    "workspaceDeleted": "Sie sind das einzige Mitglied: Der Arbeitsbereich, seine Organisationen und alle darin enthaltenen Inhalte werden gelöscht.",
+                    "workspaceTransferred": "{count, plural, one {Hier arbeitet # weitere Person} other {Hier arbeiten # weitere Personen}}. Der Arbeitsbereich und seine Inhalte bleiben bestehen; die Eigentümerrolle geht an {newOwner} über. Nur Ihr eigenes Konto und Ihre personenbezogenen Daten werden gelöscht.",
+                    "accountRemoved": "Sie verlassen diesen Arbeitsbereich. Was Sie dort erstellt haben, bleibt im Arbeitsbereich und geht an dessen Eigentümer über; Ihre Mitgliedschaft und Ihre personenbezogenen Daten werden gelöscht."
+                },
+                "soleOwnerWarning": "Nur Sie haben hier die Eigentümerrolle. Sie geht an {newOwner} über, und mit ihr die Kontrolle über Abrechnung und Mitglieder. Wenn Sie lieber eine andere Person bestimmen möchten, tun Sie das vorher.",
+                "worksKept": "{count, plural, one {# von Ihnen erstelltes Work bleibt} other {# von Ihnen erstellte Works bleiben}} in einem Arbeitsbereich erhalten, der nicht gelöscht wird.",
+                "keptTitle": "Bleibt erhalten",
+                "kept": {
+                    "invoices": "Rechnungen und Zahlungsunterlagen, die unser Zahlungsdienstleister aufbewahrt, wie es das Gesetz verlangt",
+                    "audit": "Ein Nachweis dieser Löschung: ein Einweg-Hash Ihrer E-Mail-Adresse, das Datum und Zählwerte; kein Name, keine E-Mail-Adresse",
+                    "backups": "Verschlüsselte Backups, bis sie turnusmäßig durch neuere ersetzt werden",
+                    "repositories": "Git-Repositorys in Ihrem eigenen GitHub-Konto: Diese gehören Ihnen und liegen auf GitHub"
+                }
+            }
         }
     },
     "onboarding": {
@@ -361,7 +447,7 @@
             "noSettings": "Keine Konfiguration für dieses Plugin erforderlich.",
             "getTokenPrompt": "Erstellen Sie zuerst ein Token, fügen Sie es unten ein und speichern Sie, um die Verbindung zu überprüfen.",
             "loadingStatus": "Verbindungsstatus wird geladen…",
-            "setupGuide": "Setup guide"
+            "setupGuide": "Einrichtungsanleitung"
         },
         "plugins": {
             "byokDescription": "Verbinden Sie Ihren eigenen Schlüssel, um die volle Konfiguration freizuschalten.",
@@ -551,114 +637,189 @@
                 }
             }
         },
+        "rosterStep": {
+            "title": "Ihre Agenten",
+            "subtitle": "Auf Grundlage Ihrer Angaben ist das hier ein Team für den Anfang. Benennen Sie um, was Sie möchten, entfernen Sie, was Sie nicht brauchen, und ergänzen Sie, was fehlt.",
+            "loading": "Wir ermitteln, wen Sie brauchen…",
+            "loadFailed": "Es konnte kein Startteam geladen werden. Sie können Ihre Agenten später unter Agenten einrichten.",
+            "coordinatorChip": "Koordinator",
+            "addLane": "Aufgabenbereich hinzufügen",
+            "addLaneFull": "Wir richten höchstens 8 Agenten auf einmal ein. Weitere können Sie jederzeit unter Agenten hinzufügen.",
+            "remove": "Entfernen",
+            "guardrailNotice": "Jeder dieser Agenten fragt Sie, bevor er etwas sendet, Geld ausgibt oder etwas veröffentlicht. Das können Sie später für jeden Agenten einzeln lockern.",
+            "primary": "Meine Agenten erstellen",
+            "nameRequired": "Geben Sie diesem Agenten einen Namen",
+            "nameTooLong": "Namen dürfen höchstens 60 Zeichen lang sein",
+            "noRolesNotice": "Wir haben einen Ausgangspunkt gewählt. Ändern Sie alles, was Sie möchten.",
+            "readOnlyNotice": "Das muss jemand mit der Berechtigung zum Hinzufügen von Agenten erledigen.",
+            "provisionFailed": "Die Einrichtung Ihrer Agenten konnte nicht gestartet werden. Versuchen Sie es erneut.",
+            "lanes": {
+                "coordination": "Koordination",
+                "research": "Recherche",
+                "content": "Inhalte",
+                "outreach": "Kontaktaufnahme",
+                "visibility": "Sichtbarkeit in Suchmaschinen",
+                "social": "Soziale Medien",
+                "marketWatch": "Marktbeobachtung"
+            },
+            "blurbs": {
+                "coordination": "Nimmt alles entgegen, was Sie übergeben, ermittelt, wer es erledigen soll, und fragt Sie, wenn es nicht eindeutig ist.",
+                "research": "Geht Fragen auf den Grund und hält die Ergebnisse schriftlich fest.",
+                "content": "Entwirft Texte und längere Beiträge. Immer nur als Entwurf, nie veröffentlicht.",
+                "outreach": "Schreibt die erste Nachricht und die Folgenachrichten, die Sie dann versenden.",
+                "visibility": "Prüft, wie gut Ihre Seiten zu finden sind, und schlägt Korrekturen vor.",
+                "social": "Plant und entwirft Beiträge in einem Kalender, den Sie freigeben.",
+                "marketWatch": "Behält das Umfeld im Blick und meldet, was sich geändert hat."
+            }
+        },
+        "provisioning": {
+            "working": "Ihre Agenten werden eingerichtet…",
+            "readyTitle": "Ihre Agenten sind bereit",
+            "progress": "{done} von {total}",
+            "hint": "Das dauert etwa eine Minute. Sie können weitermachen, wir schließen die Einrichtung im Hintergrund ab.",
+            "meetThem": "Ihre Agenten kennenlernen",
+            "renamed": "Heißt {finalName}: Sie hatten bereits einen Agenten namens {requestedName}",
+            "partialTitle": "{done} von {total} Agenten eingerichtet",
+            "partialBody": "Weitere Agenten, für die in Ihrem Plan noch Platz ist: {remaining}. Die bereits erstellten sind einsatzbereit.",
+            "finishNow": "Einrichtung abschließen",
+            "failedTitle": "Ihre Agenten konnten nicht eingerichtet werden",
+            "failedBody": "Es wurde nichts erstellt, also ist auch nichts halb fertig. Versuchen Sie es erneut oder machen Sie weiter und richten Sie die Agenten später unter Agenten ein.",
+            "retry": "Erneut versuchen",
+            "stalledTitle": "Das dauert länger als üblich",
+            "stalledBody": "Bisher haben wir {done} von {total} eingerichtet. Es ist nichts verloren: Ein neuer Versuch macht dort weiter, wo dieser stehen geblieben ist.",
+            "keepWaiting": "Weiter warten",
+            "outcomes": {
+                "created": "Erstellt",
+                "reused": "Wiederverwendet: Diesen Agenten hatten Sie bereits",
+                "skippedNoSeat": "Nicht genügend Plätze in Ihrem Plan",
+                "pending": "Nicht versucht",
+                "working": "Wird eingerichtet…",
+                "binding": "Fähigkeiten werden hinzugefügt…"
+            },
+            "failures": {
+                "nameUnavailable": "Es wurde kein freier Name gefunden",
+                "noSeat": "Nicht genügend Plätze in Ihrem Plan",
+                "permissionDenied": "Sie sind nicht berechtigt, Agenten hinzuzufügen",
+                "timedOut": "Hat zu lange gedauert. Versuchen Sie es erneut",
+                "unknown": "Auf unserer Seite ist etwas schiefgelaufen"
+            }
+        },
+        "introduction": {
+            "title": "Lernen Sie Ihre Agenten kennen",
+            "reportsTo": "berichtet an {name}",
+            "everyoneReportsTo": "Alle unten aufgeführten Agenten berichten an {name}.",
+            "skills": "Fähigkeiten: {list}",
+            "guardrailNotice": "Keiner von ihnen handelt eigenmächtig. Die Agenten schlagen vor, Sie genehmigen.",
+            "gotIt": "Verstanden"
+        },
         "communicationStep": {
-            "title": "Communication",
-            "description": "Connect the chat workspaces your team lives in. Mention the Ever Works bot to chat, build, and follow your Works without leaving the conversation.",
+            "title": "Kommunikation",
+            "description": "Verbinden Sie die Chat-Arbeitsbereiche, in denen Ihr Team zu Hause ist. Erwähnen Sie den Ever Works-Bot, um zu chatten und Ihre Works zu erstellen und zu verfolgen, ohne die Unterhaltung zu verlassen.",
             "slack": {
                 "name": "Slack",
-                "description": "Install the Ever Works app for Slack: mention the bot to chat with the platform, ingest channel activity into Memory and Activities, and get replies in-thread.",
-                "action": "Connect Slack",
-                "close": "Close",
-                "enable": "Enable Slack",
-                "enabled": "Slack is connected",
-                "enabledToast": "Slack connected",
-                "enableFailed": "Could not enable Slack. Please try again.",
-                "advancedSettings": "Advanced settings"
+                "description": "Installieren Sie die Ever Works-App für Slack: Erwähnen Sie den Bot, um mit der Plattform zu chatten, übernehmen Sie Kanalaktivitäten in Memory und Aktivitäten und erhalten Sie Antworten direkt im Thread.",
+                "action": "Slack verbinden",
+                "close": "Schließen",
+                "enable": "Slack aktivieren",
+                "enabled": "Slack ist verbunden",
+                "enabledToast": "Slack verbunden",
+                "enableFailed": "Slack konnte nicht aktiviert werden. Bitte versuchen Sie es erneut.",
+                "advancedSettings": "Erweiterte Einstellungen"
             },
             "discord": {
                 "name": "Discord",
-                "description": "The Ever Works app for Discord is on the way.",
-                "comingSoon": "Coming soon"
+                "description": "Die Ever Works-App für Discord ist unterwegs.",
+                "comingSoon": "Bald verfügbar"
             },
-            "skipHint": "You can connect these anytime from Settings → Plugins."
+            "skipHint": "Sie können diese jederzeit unter Einstellungen → Plugins verbinden."
         },
         "profileStep": {
-            "title": "What do you do",
-            "description": "Tell us about your role and team so we can suggest better starting points — pick as many roles as apply. Nothing is hidden based on your answers.",
-            "rolesLabel": "Your roles",
-            "teamSizeLabel": "Team size",
+            "title": "Was machen Sie beruflich?",
+            "description": "Erzählen Sie uns von Ihrer Rolle und Ihrem Team, damit wir Ihnen passendere Ausgangspunkte vorschlagen können. Wählen Sie alle Rollen aus, die zutreffen. Aufgrund Ihrer Antworten wird nichts ausgeblendet.",
+            "rolesLabel": "Ihre Rollen",
+            "teamSizeLabel": "Teamgröße",
             "roles": {
                 "founder-ceo": {
-                    "label": "Founder / CEO",
-                    "description": "I run the company and wear many hats"
+                    "label": "Gründung / Geschäftsführung",
+                    "description": "Ich leite das Unternehmen und bin für vieles gleichzeitig zuständig"
                 },
                 "engineering": {
-                    "label": "Engineering",
-                    "description": "I build and ship software"
+                    "label": "Softwareentwicklung",
+                    "description": "Ich entwickle Software und liefere sie aus"
                 },
                 "product": {
-                    "label": "Product",
-                    "description": "I define what we build and why"
+                    "label": "Produkt",
+                    "description": "Ich lege fest, was wir bauen und warum"
                 },
                 "marketing": {
                     "label": "Marketing",
-                    "description": "I grow awareness, content, and campaigns"
+                    "description": "Ich baue Bekanntheit, Inhalte und Kampagnen aus"
                 },
                 "sales": {
-                    "label": "Sales",
-                    "description": "I find, pitch, and close customers"
+                    "label": "Vertrieb",
+                    "description": "Ich finde und überzeuge Kunden und bringe Abschlüsse unter Dach und Fach"
                 },
                 "consultant": {
-                    "label": "Consultant",
-                    "description": "I deliver projects and advice for clients"
+                    "label": "Beratung",
+                    "description": "Ich setze Projekte für Kunden um und berate sie"
                 },
                 "research": {
-                    "label": "Research",
-                    "description": "I investigate, analyze, and synthesize"
+                    "label": "Forschung",
+                    "description": "Ich untersuche, analysiere und führe Erkenntnisse zusammen"
                 },
                 "operations": {
-                    "label": "Operations",
-                    "description": "I keep the business running smoothly"
+                    "label": "Operatives Geschäft",
+                    "description": "Ich sorge dafür, dass im Unternehmen alles reibungslos läuft"
                 },
                 "support": {
-                    "label": "Support",
-                    "description": "I help customers succeed and resolve issues"
+                    "label": "Kundensupport",
+                    "description": "Ich helfe Kunden, erfolgreich zu sein, und löse Probleme"
                 },
                 "finance": {
-                    "label": "Finance",
-                    "description": "I manage budgets, billing, and reporting"
+                    "label": "Finanzen",
+                    "description": "Ich kümmere mich um Budgets, Abrechnung und Berichte"
                 },
                 "hr": {
-                    "label": "HR",
-                    "description": "I hire, onboard, and support our people"
+                    "label": "Personalwesen",
+                    "description": "Ich stelle Mitarbeitende ein, begleite ihren Einstieg und unterstütze sie"
                 },
                 "legal": {
-                    "label": "Legal",
-                    "description": "I handle contracts, compliance, and policy"
+                    "label": "Recht",
+                    "description": "Ich kümmere mich um Verträge, Compliance und Richtlinien"
                 },
                 "education": {
-                    "label": "Education",
-                    "description": "I teach, train, or create learning content"
+                    "label": "Bildung",
+                    "description": "Ich unterrichte, schule oder erstelle Lerninhalte"
                 },
                 "other": {
-                    "label": "Other",
-                    "description": "Something else — tell us more later"
+                    "label": "Sonstiges",
+                    "description": "Etwas anderes: Erzählen Sie uns später mehr"
                 }
             },
             "teamSizes": {
-                "solo": "Solo",
-                "small-2-10": "Small (2–10)",
-                "mid-11-50": "Mid (11–50)",
-                "large-51-200": "Large (51–200)",
-                "enterprise-200-plus": "Enterprise (200+)"
+                "solo": "Nur ich",
+                "small-2-10": "Klein (2–10)",
+                "mid-11-50": "Mittel (11–50)",
+                "large-51-200": "Groß (51–200)",
+                "enterprise-200-plus": "Großunternehmen (200+)"
             },
             "suggestions": {
-                "title": "Suggested agents for you",
-                "description": "Based on your roles — create one now, customize it later from Agents.",
-                "create": "Create agent",
-                "creating": "Creating…",
-                "created": "Created",
-                "createdToast": "Agent created — find it under Agents.",
-                "createFailed": "Failed to create the agent. Try again.",
-                "skillsTitle": "Skills that pair with these",
-                "seedAll": "Set up my starter agents",
-                "seeding": "Setting up…",
-                "seedDone": "Set up {count} starter agents — find them under Agents.",
-                "seedAlreadyDone": "Your starter agents are already set up.",
-                "seedPartial": "Set up {created} agents; {failed} could not be created.",
-                "seedFailed": "Could not set up your starter agents. Try again."
+                "title": "Vorgeschlagene Agenten für Sie",
+                "description": "Passend zu Ihren Rollen: Erstellen Sie jetzt einen Agenten und passen Sie ihn später unter Agenten an.",
+                "create": "Agent erstellen",
+                "creating": "Wird erstellt…",
+                "created": "Erstellt",
+                "createdToast": "Agent erstellt. Sie finden ihn unter Agenten.",
+                "createFailed": "Der Agent konnte nicht erstellt werden. Versuchen Sie es erneut.",
+                "skillsTitle": "Fähigkeiten, die dazu passen",
+                "seedAll": "Meine Starter-Agenten einrichten",
+                "seeding": "Wird eingerichtet…",
+                "seedDone": "Eingerichtete Starter-Agenten: {count}. Sie finden sie unter Agenten.",
+                "seedAlreadyDone": "Ihre Starter-Agenten sind bereits eingerichtet.",
+                "seedPartial": "Eingerichtete Agenten: {created}. Konnten nicht erstellt werden: {failed}.",
+                "seedFailed": "Ihre Starter-Agenten konnten nicht eingerichtet werden. Versuchen Sie es erneut."
             },
-            "skipHint": "Optional — skip if you'd rather not say. Your answers only improve suggestions and can be changed later."
+            "skipHint": "Optional: Überspringen Sie diesen Schritt, wenn Sie lieber nichts angeben möchten. Ihre Antworten verbessern nur die Vorschläge und können später geändert werden."
         }
     },
     "dashboard": {
@@ -13001,16 +13162,21 @@
             "comparisons": "Vergleiche",
             "plugins": "Plugins",
             "templates": "Vorlagen",
+            "catalog": "Katalog",
+            "catalogWorkflows": "Workflows",
             "profile": "Profil",
             "security": "Sicherheit",
             "apiKeys": "API-Schlüssel",
             "dangerZone": "Gefahrenzone",
             "pluginSettings": "Plugin-Einstellungen",
             "discover": "Entdecken",
-            "billing": "Billing",
-            "usage": "Usage & Credits",
+            "billing": "Abrechnung",
+            "usage": "Nutzung & Credits",
             "jobRuntime": "Job Runtime",
-            "resendVerification": "Resend Verification Email"
+            "resendVerification": "Verifizierungs-E-Mail erneut senden",
+            "help": "Hilfe",
+            "deleteAccount": "Ihr Konto löschen",
+            "about": "Info"
         }
     },
     "api": {
@@ -13059,8 +13225,10 @@
             "updateFailed": "Werkaktualisierung fehlgeschlagen",
             "invalidGeneratedData": "Gültige Werkdaten konnten nicht generiert werden",
             "aiGenerationStarted": "Werkerstellung gestartet! KI generiert Inhalt...",
+            "generationNotStarted": "Das Work wurde erstellt, aber die Generierung wurde nicht gestartet: {reason}. Öffnen Sie es, um es erneut zu versuchen.",
             "invalidId": "Ungültige Werk-ID",
             "deleteSuccess": "Werk erfolgreich gelöscht",
+            "deletePending": "Wird gelöscht… Die App wird dort entfernt, wo sie läuft. Das Work verschwindet, sobald das abgeschlossen ist.",
             "deleteFailed": "Werk konnte nicht gelöscht werden",
             "fetchFailed": "Werke konnten nicht abgerufen werden",
             "organization": {
@@ -13204,12 +13372,13 @@
         "footer": {
             "build": "Build",
             "web": "Web",
-            "api": "API"
+            "api": "API",
+            "about": "Info"
         },
         "markdown": {
-            "showMore": "Show more",
-            "showLess": "Show less",
-            "hint": "Markdown: **bold**, _italic_, lists, `code`, tables and links.",
+            "showMore": "Mehr anzeigen",
+            "showLess": "Weniger anzeigen",
+            "hint": "Markdown: **fett**, _kursiv_, Listen, `Code`, Tabellen und Links.",
             "counter": "{count} / {max}",
             "modeLabel": "{field}: Editor",
             "modeRich": "Formatiert",
@@ -13236,7 +13405,7 @@
                 "codeBlock": "Codeblock",
                 "link": "Link"
             },
-            "plainTextFallback": "Shown as plain text: this text is too long or too complex to format safely."
+            "plainTextFallback": "Als reiner Text angezeigt: Dieser Text ist zu lang oder zu komplex, um ihn sicher zu formatieren."
         },
         "promptComposer": {
             "status": {
@@ -13328,70 +13497,127 @@
             "empty": "Diese Datei ist leer."
         },
         "recordEdit": {
-            "titleLabel": "Title",
-            "descriptionLabel": "Description",
-            "descriptionPlaceholder": "Describe it in Markdown: ## sections, - lists, `code`, [links](https://…)",
-            "save": "Save changes",
-            "saving": "Saving…",
-            "cancel": "Cancel",
-            "titleRequired": "Enter a title.",
-            "titleTooLong": "Keep the title to {max} characters or fewer.",
-            "descriptionRequired": "Enter a description.",
-            "descriptionTooLong": "Keep the description to {max} characters or fewer.",
-            "saveError": "The changes could not be saved. Try again.",
-            "discardConfirm": "Discard your unsaved changes?"
+            "titleLabel": "Titel",
+            "descriptionLabel": "Beschreibung",
+            "descriptionPlaceholder": "In Markdown beschreiben: ## Abschnitte, - Listen, `Code`, [Links](https://…)",
+            "save": "Änderungen speichern",
+            "saving": "Wird gespeichert…",
+            "cancel": "Abbrechen",
+            "titleRequired": "Geben Sie einen Titel ein.",
+            "titleTooLong": "Der Titel darf höchstens {max} Zeichen lang sein.",
+            "descriptionRequired": "Geben Sie eine Beschreibung ein.",
+            "descriptionTooLong": "Die Beschreibung darf höchstens {max} Zeichen lang sein.",
+            "saveError": "Die Änderungen konnten nicht gespeichert werden. Versuchen Sie es erneut.",
+            "discardConfirm": "Nicht gespeicherte Änderungen verwerfen?"
         }
     },
     "organizations": {
         "settings": {
-            "title": "Organization",
-            "subtitle": "Manage your Organization's shared context.",
-            "loading": "Loading…",
-            "selectLabel": "Organization",
+            "title": "Organisation",
+            "subtitle": "Verwalten Sie den gemeinsamen Kontext Ihrer Organisation.",
+            "companySi": {
+                "title": "Company SI",
+                "clear": "Frage und Antwort löschen",
+                "expired": "Diese Antwort ist nicht mehr verfügbar. Fragen Sie erneut, um den aktuellen Zugriff zu prüfen.",
+                "connection": {
+                    "title": "Verzeichnisverbindung",
+                    "manage": "Zugriff verwalten",
+                    "refresh": "Status aktualisieren",
+                    "review": "Eintrag und Berechtigungen prüfen",
+                    "none": "Kein Verzeichnis verbunden",
+                    "pending": "Warten auf Company SI",
+                    "connected": "Verbindung registriert",
+                    "read": "Einen genehmigten Eintrag lesen",
+                    "ideas": "Einen Eintrag lesen und Ideen zur Prüfung vorschlagen",
+                    "access": "Company SI kann diesen öffentlichen Eintrag lesen, solange dessen Release und Berechtigungen aktuell sind.",
+                    "option": "Company SI erlauben, ausstehende Ideen vorzuschlagen. Jeder Vorschlag muss einzeln genehmigt werden.",
+                    "create": "Einmalcode erstellen",
+                    "copy": "Einmalcode kopieren",
+                    "help": "Fügen Sie diesen Code innerhalb von 15 Minuten in die vertrauenswürdige Einrichtung von Company SI ein. Geben Sie ihn nicht in Chats oder Nachrichten weiter.",
+                    "copied": "Code kopiert",
+                    "manual": "Einmalcode markieren und kopieren",
+                    "expired": "Der Code ist abgelaufen. Aktualisieren Sie den Status, um die Verbindung zu prüfen.",
+                    "resume": "Aktualisieren Sie nach der Einrichtung den Status. Falls Sie den Code verloren haben, brechen Sie die Einrichtung ab und beginnen Sie von vorn.",
+                    "cancel": "Einrichtung abbrechen",
+                    "disconnect": "Verzeichnis trennen",
+                    "confirm": "Diese Verbindung beenden? Company SI verliert den Zugriff auf den Eintrag. Vorhandene Ideen bleiben in Ever Works erhalten.",
+                    "keep": "Zurück",
+                    "error": "Der Zugriff konnte nicht überprüft werden. Bitten Sie einen Administrator der Organisation, den Status zu aktualisieren."
+                },
+                "catalog": "Belege aus dem Verzeichnis",
+                "reviewShare": "Öffentlichen Eintrag prüfen",
+                "reviewWithdrawal": "Rücknahme prüfen",
+                "record": "Eintrag {slug} im Work {work}",
+                "audience": "Genehmigte Rollen · {roles}",
+                "shareHelp": "Company SI kann diesen Text eine Stunde lang verwenden. Diese Kopie ist von der Website getrennt. Ziehen Sie sie hier zurück, wenn sich die Quelle ändert.",
+                "withdrawHelp": "Diesen Eintrag aus Company SI zurückziehen. Das Verzeichnis bleibt unverändert.",
+                "share": "Eine Stunde lang teilen",
+                "withdraw": "Aus Company SI zurückziehen",
+                "shared": "Eintrag mit Company SI geteilt.",
+                "withdrawn": "Eintrag aus Company SI zurückgezogen.",
+                "feedError": "Der Eintrag oder seine Übermittlung konnte nicht überprüft werden. Prüfen Sie die aktuelle Quelle und versuchen Sie es erneut.",
+                "description": "Nur diese Frage wird an Company SI gesendet. Die Antwort bleibt bis zu fünf Minuten hier und wird gelöscht, wenn Sie diese Ansicht verlassen.",
+                "question": "Frage für diese Organisation",
+                "ask": "Company SI fragen",
+                "manage": "Modell der Organisation verwalten",
+                "refresh": "Modellprofile aktualisieren",
+                "noEvidence": "Es gibt noch keine genehmigten Datensätze, die eine Antwort stützen.",
+                "sources": "Quellen",
+                "profile": "Qwen4 35B · genehmigte Infrastruktur",
+                "off": "Ever Works trennen",
+                "approve": "Ich genehmige dieses Modellprofil für die Organisation. Es kann sich auf andere verbundene Apps auswirken und Rechenkosten verursachen.",
+                "disconnect": "Ever Works von Company SI trennen. Andere verbundene Apps behalten ihren Zugriff.",
+                "save": "Änderungen anwenden",
+                "saved": "Modelleinstellungen der Organisation gespeichert.",
+                "askError": "Es wurde keine Antwort zurückgegeben. Prüfen Sie Ihre Mitgliedschaft in der Organisation und die Verbindung zu Company SI.",
+                "managementError": "Die Modelleinstellungen konnten nicht geladen oder aktualisiert werden. Ein Administrator der Organisation kann die genehmigten Profile aktualisieren und es erneut versuchen."
+            },
+            "loading": "Wird geladen…",
+            "selectLabel": "Organisation",
             "visionLabel": "Vision",
-            "visionPlaceholder": "e.g. Become the go-to platform where small teams launch and grow AI-run businesses.",
-            "visionHelp": "Shared with every AI agent working in this Organization — Idea generation, Mission runs, and agent tasks all receive it as context.",
-            "lastUpdated": "Vision last updated",
-            "save": "Save",
-            "saved": "Saved",
+            "visionPlaceholder": "z. B. Die bevorzugte Plattform werden, auf der kleine Teams KI-geführte Unternehmen gründen und ausbauen.",
+            "visionHelp": "Wird mit jedem KI-Agenten geteilt, der in dieser Organisation arbeitet: Ideengenerierung, Missionsausführungen und Agentenaufgaben erhalten die Vision als Kontext.",
+            "lastUpdated": "Vision zuletzt aktualisiert",
+            "save": "Speichern",
+            "saved": "Gespeichert",
             "empty": {
-                "title": "No Organization yet",
-                "description": "Create an Organization from the workspace switcher to set a company vision."
+                "title": "Noch keine Organisation",
+                "description": "Erstellen Sie über die Arbeitsbereichsauswahl eine Organisation, um eine Unternehmensvision festzulegen."
             },
             "errors": {
-                "generic": "Failed to save. Please try again."
+                "generic": "Speichern fehlgeschlagen. Bitte versuchen Sie es erneut."
             },
             "mergePolicy": {
-                "title": "Merge policy",
-                "subtitle": "Whether agents may land the pull requests they open in this Organization. Works and Agents underneath can still override any single field."
+                "title": "Merge-Richtlinie",
+                "subtitle": "Legt fest, ob Agenten die Pull Requests, die sie in dieser Organisation öffnen, zusammenführen dürfen. Untergeordnete Works und Agenten können jedes einzelne Feld weiterhin überschreiben."
             },
             "members": {
-                "title": "Members",
-                "subtitle": "Invite people to this organization and manage who has access.",
-                "emailLabel": "Email address",
+                "title": "Mitglieder",
+                "subtitle": "Laden Sie Personen in diese Organisation ein und verwalten Sie, wer Zugriff hat.",
+                "emailLabel": "E-Mail-Adresse",
                 "emailPlaceholder": "colleague@company.com",
-                "inviteCta": "Send invitation",
-                "inviteSent": "Invitation sent to {email}.",
-                "addedDirectly": "{email} already had an account here, so they were added straight away.",
-                "tenantWideNote": "People you invite can see every organization in this workspace, not just this one.",
-                "membersHeading": "Members",
-                "pendingHeading": "Pending invitations",
-                "loading": "Loading…",
-                "noMembers": "No members yet.",
-                "you": "You",
-                "owner": "Owner",
-                "remove": "Remove",
-                "revoke": "Revoke",
-                "memberRemoved": "Member removed.",
-                "invitationRevoked": "Invitation revoked.",
+                "inviteCta": "Einladung senden",
+                "inviteSent": "Einladung an {email} gesendet.",
+                "addedDirectly": "{email} hatte hier bereits ein Konto und wurde deshalb direkt hinzugefügt.",
+                "tenantWideNote": "Eingeladene Personen können alle Organisationen in diesem Arbeitsbereich sehen, nicht nur diese.",
+                "membersHeading": "Mitglieder",
+                "pendingHeading": "Ausstehende Einladungen",
+                "loading": "Wird geladen…",
+                "noMembers": "Noch keine Mitglieder.",
+                "you": "Sie",
+                "owner": "Eigentümer",
+                "remove": "Entfernen",
+                "revoke": "Widerrufen",
+                "memberRemoved": "Mitglied entfernt.",
+                "invitationRevoked": "Einladung widerrufen.",
                 "errors": {
-                    "invitation_already_pending": "That address already has a pending invitation. Revoke it first to send a new one.",
-                    "user_already_a_member": "That person is already a member of this organization.",
-                    "invalid_email": "That does not look like a valid email address.",
-                    "organization_has_no_tenant": "This organization is not fully set up yet, so it cannot accept members.",
-                    "unknown": "Could not send the invitation. Please try again.",
-                    "removeFailed": "Could not remove that member. Please try again.",
-                    "revokeFailed": "Could not revoke that invitation. Please try again."
+                    "invitation_already_pending": "Für diese Adresse gibt es bereits eine ausstehende Einladung. Widerrufen Sie diese zuerst, um eine neue zu senden.",
+                    "user_already_a_member": "Diese Person ist bereits Mitglied dieser Organisation.",
+                    "invalid_email": "Das sieht nicht nach einer gültigen E-Mail-Adresse aus.",
+                    "organization_has_no_tenant": "Diese Organisation ist noch nicht vollständig eingerichtet und kann daher keine Mitglieder aufnehmen.",
+                    "unknown": "Die Einladung konnte nicht gesendet werden. Bitte versuchen Sie es erneut.",
+                    "removeFailed": "Das Mitglied konnte nicht entfernt werden. Bitte versuchen Sie es erneut.",
+                    "revokeFailed": "Die Einladung konnte nicht widerrufen werden. Bitte versuchen Sie es erneut."
                 }
             }
         },
@@ -13408,26 +13634,26 @@
             "lostAccess": "Sie haben keinen Zugriff mehr auf diese Organisation."
         },
         "create": {
-            "visionToggle": "Add company vision (optional)",
+            "visionToggle": "Unternehmensvision hinzufügen (optional)",
             "visionLabel": "Vision",
-            "visionPlaceholder": "e.g. Become the go-to platform where small teams launch and grow AI-run businesses.",
-            "visionHelp": "Optional. Guides all agents working in this Organization — Idea generation, Mission runs, and agent tasks receive it as context. You can add or edit it later in Settings.",
-            "title": "Create Organization",
-            "description": "Give your Organization a name. We'll allocate a unique slug for its URL.",
+            "visionPlaceholder": "z. B. Die bevorzugte Plattform werden, auf der kleine Teams KI-geführte Unternehmen gründen und ausbauen.",
+            "visionHelp": "Optional. Dient allen Agenten in dieser Organisation als Leitlinie: Ideengenerierung, Missionsausführungen und Agentenaufgaben erhalten die Vision als Kontext. Sie können sie später in den Einstellungen hinzufügen oder bearbeiten.",
+            "title": "Organisation erstellen",
+            "description": "Geben Sie Ihrer Organisation einen Namen. Wir vergeben einen eindeutigen Slug für ihre URL.",
             "nameLabel": "Name",
             "namePlaceholder": "Acme Inc.",
             "slugPreview": "Slug:",
-            "slugChecking": "Checking availability…",
-            "slugAvailable": "Available",
-            "slugTaken": "Taken, try: {suggestion}",
-            "slugTakenNoSuggestion": "That slug is taken",
-            "slugCheckError": "Couldn't check availability — you can still submit",
-            "submit": "Create",
-            "cancel": "Cancel",
+            "slugChecking": "Verfügbarkeit wird geprüft…",
+            "slugAvailable": "Verfügbar",
+            "slugTaken": "Vergeben, Vorschlag: {suggestion}",
+            "slugTakenNoSuggestion": "Dieser Slug ist bereits vergeben",
+            "slugCheckError": "Verfügbarkeit konnte nicht geprüft werden. Sie können trotzdem absenden",
+            "submit": "Erstellen",
+            "cancel": "Abbrechen",
             "errors": {
-                "nameRequired": "Name is required",
-                "nameTooLong": "Name must be 200 characters or fewer",
-                "generic": "Failed to create Organization"
+                "nameRequired": "Name ist erforderlich",
+                "nameTooLong": "Der Name darf höchstens 200 Zeichen lang sein",
+                "generic": "Organisation konnte nicht erstellt werden"
             },
             "templates": {
                 "label": "Ausgangspunkt",
@@ -13439,40 +13665,40 @@
             }
         },
         "upgrade": {
-            "title": "Move your existing items?",
-            "description": "You can pull your existing work into this Organization, or start it empty.",
-            "upgradeOption": "Move existing items",
-            "upgradeHelp": "Recommended. Your missions, ideas, and works move into this Organization.",
-            "emptyOption": "Start empty",
-            "emptyHelp": "Keep your existing items in your personal account. This Organization starts fresh.",
-            "confirm": "Continue",
-            "cancel": "Cancel",
+            "title": "Vorhandene Elemente verschieben?",
+            "description": "Sie können Ihre bisherige Arbeit in diese Organisation übernehmen oder leer beginnen.",
+            "upgradeOption": "Vorhandene Elemente verschieben",
+            "upgradeHelp": "Empfohlen. Ihre Missionen, Ideen und Works werden in diese Organisation verschoben.",
+            "emptyOption": "Leer beginnen",
+            "emptyHelp": "Ihre vorhandenen Elemente bleiben in Ihrem persönlichen Konto. Diese Organisation startet leer.",
+            "confirm": "Fortfahren",
+            "cancel": "Abbrechen",
             "errors": {
-                "notAvailable": "Move isn't available for this Organization — your existing items will stay in your personal account.",
-                "generic": "Failed to move your existing items"
+                "notAvailable": "Das Verschieben ist für diese Organisation nicht verfügbar. Ihre vorhandenen Elemente bleiben in Ihrem persönlichen Konto.",
+                "generic": "Ihre vorhandenen Elemente konnten nicht verschoben werden"
             }
         },
         "registerCompany": {
-            "title": "Register Company",
-            "description": "Register a new legal entity. We'll create an Organization in your account so you can run Missions, Ideas, and Works under it.",
-            "nameLabel": "Company name",
+            "title": "Unternehmen registrieren",
+            "description": "Registrieren Sie eine neue juristische Person. Wir erstellen in Ihrem Konto eine Organisation, unter der Sie Missionen, Ideen und Works ausführen können.",
+            "nameLabel": "Name des Unternehmens",
             "namePlaceholder": "Acme Inc.",
-            "countryCodeLabel": "Country (ISO 3166-1)",
+            "countryCodeLabel": "Land (ISO 3166-1)",
             "countryCodePlaceholder": "US",
-            "helpProviderManual": "Manual registration for v1. Stripe Atlas integration is coming — your Organization will be linked automatically once it ships.",
-            "submit": "Register",
-            "cancel": "Cancel",
+            "helpProviderManual": "In v1 erfolgt die Registrierung manuell. Die Integration von Stripe Atlas ist in Arbeit: Sobald sie verfügbar ist, wird Ihre Organisation automatisch verknüpft.",
+            "submit": "Registrieren",
+            "cancel": "Abbrechen",
             "errors": {
-                "nameRequired": "Company name is required",
-                "nameTooLong": "Company name must be 200 characters or fewer",
-                "countryCodeInvalid": "Country code must be a 2-letter ISO 3166-1 code (e.g. US, DE)",
-                "generic": "Failed to register company"
+                "nameRequired": "Name des Unternehmens ist erforderlich",
+                "nameTooLong": "Der Name des Unternehmens darf höchstens 200 Zeichen lang sein",
+                "countryCodeInvalid": "Der Ländercode muss ein ISO-3166-1-Code aus 2 Buchstaben sein (z. B. US, DE)",
+                "generic": "Unternehmen konnte nicht registriert werden"
             }
         },
         "banner": {
-            "title": "Create your first Organization",
-            "description": "Organize your work, share with teammates, and collaborate as a team.",
-            "cta": "Create Organization"
+            "title": "Erstellen Sie Ihre erste Organisation",
+            "description": "Organisieren Sie Ihre Arbeit, teilen Sie sie mit Teammitgliedern und arbeiten Sie als Team zusammen.",
+            "cta": "Organisation erstellen"
         }
     },
     "notifications-v2": {
@@ -13589,19 +13815,89 @@
             "empty": "Noch keine Ereignistypen registriert. Anbieter werden das Verzeichnis bei der ersten Ausgabe füllen.",
             "columns": {
                 "event": "Ereignis",
-                "inApp": "In-App"
+                "inApp": "In-App",
+                "email": "E-Mail",
+                "overflow": "+{count} weitere",
+                "emailUnverified": "Nicht verifiziert",
+                "verifyEmail": "Jetzt verifizieren →",
+                "emailNotConfigured": "In diesem Arbeitsbereich nicht eingerichtet",
+                "channelDisabled": "Deaktiviert: Zustellungen werden übersprungen"
             },
             "quietHours": {
                 "title": "Stille Stunden",
-                "start": "Start",
+                "start": "Beginn",
                 "end": "Ende",
-                "timezone": "Zeitzone"
+                "timezone": "Zeitzone",
+                "empty": "Ruhezeiten: nicht festgelegt",
+                "preset": "22:00 – 07:00 festlegen",
+                "set": "Ruhezeiten: {start} – {end} ({timezone})",
+                "change": "Ändern",
+                "clear": "Löschen",
+                "save": "Speichern",
+                "cancel": "Abbrechen",
+                "urgentBypass": "Während der Ruhezeiten alle dringenden Ereignisse durchlassen",
+                "urgentBypassHint": "Aus: Nur die Benachrichtigungen, die während der Ruhezeiten schon immer durchkamen, kommen durch. Alle anderen E-Mails und Chatnachrichten warten bis zum Ende der Ruhezeiten."
             },
             "mute": {
                 "title": "Kategorie stumm schalten",
                 "until": "Bis stumm schalten",
                 "muted": "Stumm",
                 "unmute": "Laut schalten"
+            },
+            "intro": "Sie werden nur unterbrochen, wenn etwas ohne Sie nicht weitergeht. Alles andere bleibt im Live-Feed und in Ihrer Zusammenfassung sichtbar.",
+            "retry": "Erneut versuchen",
+            "switchLabel": "{event} → {column}",
+            "groups": {
+                "needsYou": "Sie sind gefragt",
+                "needsYouHint": "dafür unterbrechen wir Sie",
+                "signals": "Signale",
+                "signalsHint": "gut zu wissen, aber keine Unterbrechung per E-Mail wert",
+                "routine": "Routinemeldungen",
+                "routineHint": "an anderer Stelle im Produkt bereits zu sehen",
+                "digest": "Zusammenfassung"
+            },
+            "rowState": {
+                "saving": "Wird gespeichert…",
+                "saved": "Gespeichert",
+                "failed": "Speichern fehlgeschlagen",
+                "retry": "Erneut versuchen",
+                "locked": "Wird immer in der App angezeigt",
+                "emailProfile": "E-Mail-Benachrichtigungen für Budgets richten sich nach Ihrer Profileinstellung",
+                "muted": "Stummgeschaltet bis {time}"
+            },
+            "alternativeSurface": {
+                "liveFeedRunsHome": "Sichtbar im Live-Feed, unter Ausführungen und auf der Startseite.",
+                "liveFeedWorkActivity": "Sichtbar im Live-Feed und in der Aktivität des Works."
+            },
+            "reset": {
+                "button": "Auf empfohlene Einstellungen zurücksetzen",
+                "dialogTitle": "Auf empfohlene Einstellungen zurücksetzen?",
+                "dialogBody": "In {count} von {total} Zeilen wird die empfohlene Einstellung wiederhergestellt. Ihre Ruhezeiten und verbundenen Kanäle sind davon nicht betroffen.",
+                "confirm": "Zurücksetzen",
+                "cancel": "Abbrechen"
+            },
+            "overflow": {
+                "title": "Weitere Kanäle für {event}",
+                "used": "{used} von {max} Zustellzielen verwendet",
+                "done": "Fertig"
+            },
+            "links": {
+                "connectChannel": "Auch einen Chatkanal nutzen? Jetzt verbinden →",
+                "changeCadence": "Häufigkeit ändern →"
+            },
+            "errors": {
+                "load": "Ihre Benachrichtigungseinstellungen konnten nicht geladen werden. Es wurde nichts geändert.",
+                "tooManyTargets": "Ein Ereignis kann an höchstens {max} Ziele gesendet werden. Schalten Sie zuerst eines aus.",
+                "channelRemoved": "Ein Kanal existiert nicht mehr. Seine Spalte wurde entfernt. Ihre übrigen Einstellungen sind unverändert."
+            },
+            "emptyState": {
+                "title": "Noch nichts zu konfigurieren",
+                "body": "In diesem Arbeitsbereich sind keine Ereignisse registriert, daher gibt es nichts weiterzuleiten. Alles, was Ihre Agenten tun, finden Sie weiterhin im Live-Feed.",
+                "openFeed": "Live-Feed öffnen →"
+            },
+            "announce": {
+                "saved": "Gespeichert",
+                "failed": "{event} konnte nicht gespeichert werden"
             }
         },
         "inbox": {
@@ -13644,6 +13940,38 @@
                 "bodyRequired": "Nachrichtentext ist erforderlich.",
                 "sendFailed": "Senden fehlgeschlagen."
             }
+        }
+    },
+    "recordVisibility": {
+        "tabs": {
+            "label": "Anzeigen",
+            "mine": "Meine",
+            "shared": "Mit mir geteilt",
+            "organization": "Organisation"
+        },
+        "control": {
+            "label": "Sichtbarkeit",
+            "automatic": "Automatisch",
+            "automaticWith": "Automatisch ({value})",
+            "private": "Privat",
+            "team": "Team",
+            "organization": "Organisation",
+            "automaticHint": "Team, solange ein Team zugeordnet ist, sonst die gesamte Organisation.",
+            "privateHint": "Nur Sie und die beteiligten Personen.",
+            "teamHint": "Auch die Mitglieder der zugehörigen Teams und des zugehörigen Works.",
+            "organizationHint": "Alle in der Organisation.",
+            "saving": "Wird gespeichert…",
+            "error": "Die Sichtbarkeit konnte nicht geändert werden.",
+            "loadError": "Die Sichtbarkeit konnte nicht geladen werden."
+        },
+        "teams": {
+            "label": "Teams",
+            "none": "Diese Organisation hat noch keine Teams.",
+            "noneSet": "In keinem Team.",
+            "count": "In {count, plural, one {# Team} other {# Teams}}.",
+            "save": "Teams speichern",
+            "saved": "Teams gespeichert.",
+            "error": "Die Teams konnten nicht gespeichert werden."
         }
     },
     "fleet": {
@@ -15407,6 +15735,44 @@
             "save": "Mein Konto speichern",
             "confirm": "Trotzdem abmelden",
             "cancel": "Abbrechen"
+        }
+    },
+    "demo": {
+        "login": {
+            "title": "Ever Works ausprobieren, ganz ohne Registrierung",
+            "start": "Demo starten",
+            "starting": "Ihre Demo wird gestartet…",
+            "note": "Ihr privater Demo-Arbeitsbereich wird nach {hours} Stunden gelöscht. Die KI läuft auf kostenlosen Modellen und kann langsamer sein.",
+            "sample": "Eine von Ever Works generierte Website ansehen",
+            "expired": "Ihr Demo-Arbeitsbereich ist abgelaufen. Starten Sie einen neuen",
+            "operatorLogin": "Betreiber-Anmeldung",
+            "errors": {
+                "full": "Die Demo ist gerade ausgelastet. Bitte versuchen Sie es in ein paar Minuten erneut.",
+                "throttled": "Zu viele Versuche. Bitte versuchen Sie es in Kürze erneut.",
+                "captcha": "Wir konnten Ihren Browser nicht überprüfen. Bitte versuchen Sie es erneut.",
+                "generic": "Die Demo konnte nicht gestartet werden. Bitte versuchen Sie es erneut."
+            }
+        },
+        "strip": {
+            "message": "Sie verwenden ein Demo-Konto. Finden Sie unsere Software nützlich?",
+            "signUp": "Registrieren Sie sich hier",
+            "afterSignUp": "und legen Sie kostenlos los!",
+            "expires": "Demo-Arbeitsbereich läuft in {hours} Std. ab",
+            "expiresSoon": "Demo-Arbeitsbereich läuft in weniger als 1 Std. ab",
+            "quotaExhausted": "Das Live-KI-Kontingent ist für heute aufgebraucht. Sehen Sie sich die aufgezeichneten Beispiele an"
+        },
+        "errors": {
+            "disabled": "In der Demo nicht verfügbar. Registrieren Sie sich, um diese Funktion zu nutzen",
+            "aiQuota": "Das kostenlose KI-Kontingent der Demo ist für heute aufgebraucht. Registrieren Sie sich auf {signUpHost}, um weiterzumachen",
+            "aiQuotaSandbox": "Dieser Demo-Arbeitsbereich hat alle kostenlosen KI-Anfragen verbraucht. Registrieren Sie sich auf {signUpHost}, um weiterzumachen",
+            "aiBusy": "Die Demo-KI ist ausgelastet. Versuchen Sie es in ein paar Sekunden erneut",
+            "modelUnavailable": "Das KI-Modell der Demo ist vorübergehend nicht verfügbar. Bitte versuchen Sie es später erneut"
+        },
+        "register": {
+            "title": "Konto erstellen",
+            "body": "Konten werden in der Hauptanwendung von Ever Works erstellt. Diese Demo können Sie auch ohne Konto ausprobieren.",
+            "signUp": "Bei Ever Works registrieren",
+            "orTry": "Oder sehen Sie sich einfach um"
         }
     },
     "claim": {

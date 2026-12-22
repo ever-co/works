@@ -316,6 +316,92 @@
                 "retry": "Coba lagi"
             },
             "pendingExpired": "Itu terlalu lama. Mulai lagi."
+        },
+        "deleteAccount": {
+            "request": {
+                "title": "Hapus akun Anda",
+                "subtitle": "Kami akan mengirimkan tautan konfirmasi ke email Anda. Tidak ada yang dihapus sampai Anda membukanya dan mengonfirmasi.",
+                "whatHappensTitle": "Cara kerjanya",
+                "whatHappens": [
+                    "Masukkan alamat email akun Anda.",
+                    "Buka tautan yang kami kirimkan. Tautan ini hanya berfungsi satu kali dan kedaluwarsa dalam 30 menit.",
+                    "Tinjau apa saja yang akan dihapus, lalu konfirmasi."
+                ],
+                "form": {
+                    "email": {
+                        "label": "Alamat email",
+                        "placeholder": "you@example.com"
+                    },
+                    "submit": "Kirim tautan penghapusan ke email saya",
+                    "submitting": "Mengirim..."
+                },
+                "signedInHint": "Sudah masuk? Anda juga dapat menghapus akun Anda dari Pengaturan → Zona Berbahaya.",
+                "backToLogin": "Kembali ke halaman masuk",
+                "successTitle": "Periksa kotak masuk Anda",
+                "successSubtitle": "Buka tautan di email tersebut untuk menyelesaikan prosesnya.",
+                "successMessage": "Jika ada akun untuk {email}, kami telah mengirimkan tautan untuk menghapus akun ke alamat tersebut.",
+                "successExpiry": "Tautan hanya berfungsi satu kali dan kedaluwarsa dalam 30 menit. Jika Anda memintanya lagi, tautan sebelumnya akan digantikan.",
+                "checkSpam": "Tidak ada yang masuk? Periksa folder spam Anda, atau minta lagi dalam beberapa menit.",
+                "errors": {
+                    "invalidEmail": "Masukkan alamat email yang valid.",
+                    "tooManyRequests": "Terlalu banyak permintaan. Harap tunggu satu menit, lalu coba lagi.",
+                    "failed": "Kami tidak dapat mengirim permintaan tersebut. Harap coba lagi."
+                }
+            },
+            "confirm": {
+                "title": "Hapus akun Anda",
+                "subtitle": "Akun {email}. Tinjau apa saja yang akan dihapus, lalu konfirmasi.",
+                "loading": "Memeriksa tautan Anda...",
+                "invalidTitle": "Tautan ini tidak dapat digunakan lagi",
+                "invalidSubtitle": "Tautan penghapusan hanya berfungsi satu kali dan kedaluwarsa setelah 30 menit.",
+                "requestNewLink": "Minta tautan baru",
+                "deletedTitle": "Akun Anda telah dihapus",
+                "deletedSubtitle": "Terima kasih telah menggunakan Ever Works.",
+                "deletedMessage": "Akun Anda beserta data pribadinya telah dihapus, dan semua sesi telah dikeluarkan. Kami telah mengirimkan konfirmasi ke alamat email Anda.",
+                "deletedKept": "Kami hanya menyimpan yang wajib kami simpan: faktur di penyedia pembayaran kami dan catatan penghapusan ini, yang tidak memuat nama atau alamat email dalam teks biasa.",
+                "goodbyeLink": "Buat akun baru",
+                "expiresAt": "Tautan ini kedaluwarsa pada pukul {time}.",
+                "typeToConfirm": "Ketik {word} untuk mengonfirmasi",
+                "confirmButton": "Hapus akun saya secara permanen",
+                "deleting": "Menghapus...",
+                "keepAccount": "Pertahankan akun saya",
+                "errors": {
+                    "missingToken": "Tautan ini tidak lengkap. Buka lagi tautan dari email, atau minta tautan baru.",
+                    "linkInvalid": "Tautan ini tidak valid atau sudah kedaluwarsa. Minta tautan baru.",
+                    "tooManyRequests": "Terlalu banyak percobaan. Harap tunggu satu menit, lalu coba lagi.",
+                    "billingCancelFailed": "Kami tidak dapat membatalkan langganan Anda di penyedia pembayaran, jadi tidak ada yang dihapus. Harap coba lagi dalam beberapa menit.",
+                    "failed": "Akun tidak dapat dihapus. Harap coba lagi, atau hubungi dukungan."
+                }
+            },
+            "summary": {
+                "deletedTitle": "Dihapus secara permanen",
+                "profile": "Akun, profil, metode masuk, dan pengaturan Anda",
+                "works": "{count, plural, =0 {Tidak ada Work} other {# Work beserta semua isinya}}",
+                "apiKeys": "{count, plural, =0 {Tidak ada kunci API} other {# kunci API}}, dan semua sesi (Anda dikeluarkan di semua tempat)",
+                "subscription": "Langganan Anda dibatalkan, tidak ada tagihan lagi",
+                "files": "File yang Anda unggah, pemberitahuan, preferensi, dan riwayat aktivitas",
+                "workspaceTitle": "{name}: Anda adalah {role}",
+                "roles": {
+                    "OWNER": "pemilik",
+                    "ADMIN": "admin",
+                    "MEMBER": "anggota"
+                },
+                "organizations": "Organisasi: {names}",
+                "outcome": {
+                    "workspaceDeleted": "Anda satu-satunya anggota di sini: ruang kerja ini, organisasinya, dan semua isinya akan dihapus.",
+                    "workspaceTransferred": "{count, plural, other {Ada # orang lain yang bekerja di sini}}. Ruang kerja dan isinya tetap ada; {newOwner} menjadi pemiliknya. Hanya akun dan data pribadi Anda sendiri yang dihapus.",
+                    "accountRemoved": "Anda keluar dari ruang kerja ini. Semua yang Anda buat di sana tetap berada di ruang kerja tersebut dan diserahkan kepada pemiliknya; keanggotaan dan data pribadi Anda dihapus."
+                },
+                "soleOwnerWarning": "Anda satu-satunya pemilik. Kepemilikan, beserta kendali atas penagihan dan anggota, beralih ke {newOwner}. Jika Anda lebih suka memilih orang lain, lakukan itu terlebih dahulu.",
+                "worksKept": "{count, plural, other {# Work yang Anda buat tetap berada}} di ruang kerja yang tidak dihapus.",
+                "keptTitle": "Tetap disimpan",
+                "kept": {
+                    "invoices": "Faktur dan catatan pembayaran, yang disimpan oleh penyedia pembayaran kami sesuai ketentuan hukum",
+                    "audit": "Catatan penghapusan ini: hash satu arah dari alamat email Anda, tanggal, dan jumlah item; tanpa nama, tanpa alamat email",
+                    "backups": "Cadangan terenkripsi, sampai digantikan oleh cadangan yang lebih baru",
+                    "repositories": "Repositori Git di akun GitHub Anda sendiri: repositori itu milik Anda, di GitHub"
+                }
+            }
         }
     },
     "onboarding": {
@@ -361,7 +447,7 @@
             "noSettings": "Tidak ada konfigurasi yang diperlukan untuk plugin ini.",
             "getTokenPrompt": "Buat token terlebih dahulu, lalu tempelkan di bawah ini dan simpan untuk memverifikasi koneksi.",
             "loadingStatus": "Memuat status koneksi...",
-            "setupGuide": "Setup guide"
+            "setupGuide": "Panduan penyiapan"
         },
         "plugins": {
             "byokDescription": "Hubungkan kunci Anda sendiri untuk membuka konfigurasi lengkap.",
@@ -551,114 +637,189 @@
                 }
             }
         },
+        "rosterStep": {
+            "title": "Agen Anda",
+            "subtitle": "Berdasarkan yang Anda ceritakan, inilah tim untuk memulai. Ganti nama apa pun, buang yang tidak Anda perlukan, tambahkan yang kurang.",
+            "loading": "Mencari tahu siapa yang Anda butuhkan…",
+            "loadFailed": "Kami tidak dapat memuat tim awal. Anda dapat menyiapkan agen nanti dari halaman Agen.",
+            "coordinatorChip": "koordinator",
+            "addLane": "Tambah bidang",
+            "addLaneFull": "Kami menyiapkan paling banyak 8 agen sekaligus. Anda dapat menambah lagi kapan saja dari halaman Agen.",
+            "remove": "Hapus",
+            "guardrailNotice": "Setiap agen ini bertanya kepada Anda sebelum mengirim, membelanjakan, atau menerbitkan apa pun. Anda dapat melonggarkannya nanti, per agen.",
+            "primary": "Buat agen saya",
+            "nameRequired": "Beri nama untuk agen ini",
+            "nameTooLong": "Nama maksimal 60 karakter",
+            "noRolesNotice": "Kami telah memilih titik awal. Ubah apa pun sesuka Anda.",
+            "readOnlyNotice": "Ini harus dilakukan oleh seseorang yang memiliki izin menambahkan agen.",
+            "provisionFailed": "Kami tidak dapat mulai menyiapkan agen Anda. Coba lagi.",
+            "lanes": {
+                "coordination": "Koordinasi",
+                "research": "Riset",
+                "content": "Konten",
+                "outreach": "Penjangkauan",
+                "visibility": "Visibilitas pencarian",
+                "social": "Media sosial",
+                "marketWatch": "Pantauan pasar"
+            },
+            "blurbs": {
+                "coordination": "Menerima apa pun yang Anda serahkan, menentukan siapa yang harus mengerjakannya, dan bertanya kepada Anda jika belum jelas.",
+                "research": "Mendalami pertanyaan dan menuliskan temuannya.",
+                "content": "Menyusun draf teks promosi dan tulisan panjang. Selalu berupa draf, tidak pernah diterbitkan.",
+                "outreach": "Menulis pesan pertama dan pesan tindak lanjut, untuk Anda kirim.",
+                "visibility": "Memeriksa seberapa mudah halaman Anda ditemukan dan mengusulkan perbaikan.",
+                "social": "Merencanakan dan menyusun draf postingan pada kalender yang Anda setujui.",
+                "marketWatch": "Memantau perkembangan pasar dan menandai apa yang berubah."
+            }
+        },
+        "provisioning": {
+            "working": "Menyiapkan agen Anda…",
+            "readyTitle": "Agen Anda sudah siap",
+            "progress": "{done} dari {total}",
+            "hint": "Ini memakan waktu sekitar satu menit. Anda bisa melanjutkan, kami akan menyelesaikannya di latar belakang.",
+            "meetThem": "Kenali agen Anda",
+            "renamed": "Diberi nama {finalName}: Anda sudah punya {requestedName}",
+            "partialTitle": "{done} dari {total} agen telah disiapkan",
+            "partialBody": "Paket Anda masih punya tempat untuk {remaining} agen lagi. Agen yang sudah kami buat siap bekerja.",
+            "finishNow": "Selesaikan penyiapan",
+            "failedTitle": "Kami tidak dapat menyiapkan agen Anda",
+            "failedBody": "Tidak ada yang dibuat, jadi tidak ada yang setengah jadi. Coba lagi, atau lanjutkan dan siapkan nanti dari halaman Agen.",
+            "retry": "Coba lagi",
+            "stalledTitle": "Ini memakan waktu lebih lama dari biasanya",
+            "stalledBody": "Sejauh ini kami telah menyiapkan {done} dari {total}. Tidak ada yang hilang: mencoba lagi akan melanjutkan dari titik terakhir.",
+            "keepWaiting": "Tetap menunggu",
+            "outcomes": {
+                "created": "Dibuat",
+                "reused": "Dipakai kembali: Anda sudah punya agen ini",
+                "skippedNoSeat": "Kursi di paket Anda tidak cukup",
+                "pending": "Belum dicoba",
+                "working": "Menyiapkan…",
+                "binding": "Memasangkan keterampilan…"
+            },
+            "failures": {
+                "nameUnavailable": "Tidak menemukan nama yang tersedia",
+                "noSeat": "Kursi di paket Anda tidak cukup",
+                "permissionDenied": "Anda tidak memiliki izin untuk menambahkan agen",
+                "timedOut": "Terlalu lama, coba lagi",
+                "unknown": "Terjadi masalah di pihak kami"
+            }
+        },
+        "introduction": {
+            "title": "Kenali agen Anda",
+            "reportsTo": "melapor kepada {name}",
+            "everyoneReportsTo": "Semua agen di bawah ini melapor kepada {name}.",
+            "skills": "Keterampilan: {list}",
+            "guardrailNotice": "Tidak satu pun bertindak sendiri. Mereka mengusulkan, Anda yang menyetujui.",
+            "gotIt": "Mengerti"
+        },
         "communicationStep": {
-            "title": "Communication",
-            "description": "Connect the chat workspaces your team lives in. Mention the Ever Works bot to chat, build, and follow your Works without leaving the conversation.",
+            "title": "Komunikasi",
+            "description": "Hubungkan ruang kerja chat tempat tim Anda beraktivitas sehari-hari. Sebut bot Ever Works untuk mengobrol, membangun, dan memantau Works Anda tanpa meninggalkan percakapan.",
             "slack": {
                 "name": "Slack",
-                "description": "Install the Ever Works app for Slack: mention the bot to chat with the platform, ingest channel activity into Memory and Activities, and get replies in-thread.",
-                "action": "Connect Slack",
-                "close": "Close",
-                "enable": "Enable Slack",
-                "enabled": "Slack is connected",
-                "enabledToast": "Slack connected",
-                "enableFailed": "Could not enable Slack. Please try again.",
-                "advancedSettings": "Advanced settings"
+                "description": "Instal aplikasi Ever Works untuk Slack: sebut bot untuk mengobrol dengan platform, masukkan aktivitas saluran ke Memory dan Aktivitas, dan terima balasan langsung di utasnya.",
+                "action": "Hubungkan Slack",
+                "close": "Tutup",
+                "enable": "Aktifkan Slack",
+                "enabled": "Slack terhubung",
+                "enabledToast": "Slack berhasil dihubungkan",
+                "enableFailed": "Slack tidak dapat diaktifkan. Harap coba lagi.",
+                "advancedSettings": "Pengaturan lanjutan"
             },
             "discord": {
                 "name": "Discord",
-                "description": "The Ever Works app for Discord is on the way.",
-                "comingSoon": "Coming soon"
+                "description": "Aplikasi Ever Works untuk Discord sedang disiapkan.",
+                "comingSoon": "Segera hadir"
             },
-            "skipHint": "You can connect these anytime from Settings → Plugins."
+            "skipHint": "Anda dapat menghubungkannya kapan saja dari Pengaturan → Plugin."
         },
         "profileStep": {
-            "title": "What do you do",
-            "description": "Tell us about your role and team so we can suggest better starting points — pick as many roles as apply. Nothing is hidden based on your answers.",
-            "rolesLabel": "Your roles",
-            "teamSizeLabel": "Team size",
+            "title": "Apa pekerjaan Anda?",
+            "description": "Ceritakan peran dan tim Anda agar kami dapat menyarankan titik awal yang lebih tepat. Pilih semua peran yang sesuai. Tidak ada yang disembunyikan berdasarkan jawaban Anda.",
+            "rolesLabel": "Peran Anda",
+            "teamSizeLabel": "Ukuran tim",
             "roles": {
                 "founder-ceo": {
-                    "label": "Founder / CEO",
-                    "description": "I run the company and wear many hats"
+                    "label": "Pendiri / CEO",
+                    "description": "Saya menjalankan perusahaan dan merangkap banyak peran"
                 },
                 "engineering": {
-                    "label": "Engineering",
-                    "description": "I build and ship software"
+                    "label": "Teknik",
+                    "description": "Saya membangun dan merilis perangkat lunak"
                 },
                 "product": {
-                    "label": "Product",
-                    "description": "I define what we build and why"
+                    "label": "Produk",
+                    "description": "Saya menentukan apa yang kami bangun dan alasannya"
                 },
                 "marketing": {
-                    "label": "Marketing",
-                    "description": "I grow awareness, content, and campaigns"
+                    "label": "Pemasaran",
+                    "description": "Saya mengembangkan awareness, konten, dan kampanye"
                 },
                 "sales": {
-                    "label": "Sales",
-                    "description": "I find, pitch, and close customers"
+                    "label": "Penjualan",
+                    "description": "Saya mencari pelanggan, mengajukan penawaran, dan menutup penjualan"
                 },
                 "consultant": {
-                    "label": "Consultant",
-                    "description": "I deliver projects and advice for clients"
+                    "label": "Konsultan",
+                    "description": "Saya mengerjakan proyek dan memberi saran untuk klien"
                 },
                 "research": {
-                    "label": "Research",
-                    "description": "I investigate, analyze, and synthesize"
+                    "label": "Riset",
+                    "description": "Saya menyelidiki, menganalisis, dan menyintesis"
                 },
                 "operations": {
-                    "label": "Operations",
-                    "description": "I keep the business running smoothly"
+                    "label": "Operasional",
+                    "description": "Saya menjaga bisnis tetap berjalan lancar"
                 },
                 "support": {
-                    "label": "Support",
-                    "description": "I help customers succeed and resolve issues"
+                    "label": "Dukungan",
+                    "description": "Saya membantu pelanggan berhasil dan menyelesaikan masalah"
                 },
                 "finance": {
-                    "label": "Finance",
-                    "description": "I manage budgets, billing, and reporting"
+                    "label": "Keuangan",
+                    "description": "Saya mengelola anggaran, penagihan, dan pelaporan"
                 },
                 "hr": {
-                    "label": "HR",
-                    "description": "I hire, onboard, and support our people"
+                    "label": "SDM",
+                    "description": "Saya merekrut, membantu orientasi, dan mendukung orang-orang kami"
                 },
                 "legal": {
-                    "label": "Legal",
-                    "description": "I handle contracts, compliance, and policy"
+                    "label": "Hukum",
+                    "description": "Saya menangani kontrak, kepatuhan, dan kebijakan"
                 },
                 "education": {
-                    "label": "Education",
-                    "description": "I teach, train, or create learning content"
+                    "label": "Pendidikan",
+                    "description": "Saya mengajar, melatih, atau membuat konten pembelajaran"
                 },
                 "other": {
-                    "label": "Other",
-                    "description": "Something else — tell us more later"
+                    "label": "Lainnya",
+                    "description": "Pekerjaan lain: ceritakan lebih lanjut nanti"
                 }
             },
             "teamSizes": {
-                "solo": "Solo",
-                "small-2-10": "Small (2–10)",
-                "mid-11-50": "Mid (11–50)",
-                "large-51-200": "Large (51–200)",
-                "enterprise-200-plus": "Enterprise (200+)"
+                "solo": "Sendiri",
+                "small-2-10": "Kecil (2–10)",
+                "mid-11-50": "Menengah (11–50)",
+                "large-51-200": "Besar (51–200)",
+                "enterprise-200-plus": "Perusahaan besar (200+)"
             },
             "suggestions": {
-                "title": "Suggested agents for you",
-                "description": "Based on your roles — create one now, customize it later from Agents.",
-                "create": "Create agent",
-                "creating": "Creating…",
-                "created": "Created",
-                "createdToast": "Agent created — find it under Agents.",
-                "createFailed": "Failed to create the agent. Try again.",
-                "skillsTitle": "Skills that pair with these",
-                "seedAll": "Set up my starter agents",
-                "seeding": "Setting up…",
-                "seedDone": "Set up {count} starter agents — find them under Agents.",
-                "seedAlreadyDone": "Your starter agents are already set up.",
-                "seedPartial": "Set up {created} agents; {failed} could not be created.",
-                "seedFailed": "Could not set up your starter agents. Try again."
+                "title": "Agen yang disarankan untuk Anda",
+                "description": "Berdasarkan peran Anda: buat satu sekarang, sesuaikan nanti dari halaman Agen.",
+                "create": "Buat agen",
+                "creating": "Membuat…",
+                "created": "Dibuat",
+                "createdToast": "Agen telah dibuat. Temukan di halaman Agen.",
+                "createFailed": "Gagal membuat agen. Coba lagi.",
+                "skillsTitle": "Keterampilan yang cocok dengan agen-agen ini",
+                "seedAll": "Siapkan agen awal saya",
+                "seeding": "Menyiapkan…",
+                "seedDone": "{count} agen awal telah disiapkan. Temukan di halaman Agen.",
+                "seedAlreadyDone": "Agen awal Anda sudah disiapkan.",
+                "seedPartial": "{created} agen telah disiapkan; {failed} tidak dapat dibuat.",
+                "seedFailed": "Agen awal Anda tidak dapat disiapkan. Coba lagi."
             },
-            "skipHint": "Optional — skip if you'd rather not say. Your answers only improve suggestions and can be changed later."
+            "skipHint": "Opsional: lewati jika Anda memilih tidak menjawab. Jawaban Anda hanya menyempurnakan saran dan dapat diubah nanti."
         }
     },
     "dashboard": {
@@ -13002,16 +13163,21 @@
             "comparisons": "Perbandingan",
             "plugins": "Plugin",
             "templates": "Template",
+            "catalog": "Katalog",
+            "catalogWorkflows": "Alur Kerja",
             "profile": "Profil",
             "security": "Keamanan",
             "apiKeys": "Kunci API",
             "dangerZone": "Zona Bahaya",
             "pluginSettings": "Pengaturan Plugin",
             "discover": "Discover",
-            "billing": "Billing",
-            "usage": "Usage & Credits",
+            "billing": "Penagihan",
+            "usage": "Penggunaan & Kredit",
             "jobRuntime": "Job Runtime",
-            "resendVerification": "Resend Verification Email"
+            "resendVerification": "Kirim Ulang Email Verifikasi",
+            "help": "Bantuan",
+            "deleteAccount": "Hapus Akun Anda",
+            "about": "Tentang"
         }
     },
     "api": {
@@ -13060,8 +13226,10 @@
             "updateFailed": "Gagal memperbarui karya",
             "invalidGeneratedData": "Gagal menghasilkan data karya yang valid",
             "aiGenerationStarted": "Pembuatan karya dimulai! AI sedang menghasilkan konten...",
+            "generationNotStarted": "Work telah dibuat, tetapi pembuatan isinya tidak dimulai: {reason}. Buka Work tersebut untuk mencoba lagi.",
             "invalidId": "ID karya tidak valid",
             "deleteSuccess": "Karya berhasil dihapus",
+            "deletePending": "Menghapus… Aplikasi sedang dihapus dari tempatnya berjalan. Work akan hilang setelah proses itu selesai.",
             "deleteFailed": "Gagal menghapus karya",
             "fetchFailed": "Gagal mengambil karya",
             "organization": {
@@ -13205,12 +13373,13 @@
         "footer": {
             "build": "Build",
             "web": "Web",
-            "api": "API"
+            "api": "API",
+            "about": "Tentang"
         },
         "markdown": {
-            "showMore": "Show more",
-            "showLess": "Show less",
-            "hint": "Markdown: **bold**, _italic_, lists, `code`, tables and links.",
+            "showMore": "Tampilkan lebih banyak",
+            "showLess": "Tampilkan lebih sedikit",
+            "hint": "Markdown: **tebal**, _miring_, daftar, `kode`, tabel, dan tautan.",
             "counter": "{count} / {max}",
             "modeLabel": "{field}: editor",
             "modeRich": "Teks kaya",
@@ -13237,7 +13406,7 @@
                 "codeBlock": "Blok kode",
                 "link": "Tautan"
             },
-            "plainTextFallback": "Shown as plain text: this text is too long or too complex to format safely."
+            "plainTextFallback": "Ditampilkan sebagai teks biasa: teks ini terlalu panjang atau terlalu kompleks untuk diformat dengan aman."
         },
         "promptComposer": {
             "status": {
@@ -13329,70 +13498,127 @@
             "empty": "Berkas ini kosong."
         },
         "recordEdit": {
-            "titleLabel": "Title",
-            "descriptionLabel": "Description",
-            "descriptionPlaceholder": "Describe it in Markdown: ## sections, - lists, `code`, [links](https://…)",
-            "save": "Save changes",
-            "saving": "Saving…",
-            "cancel": "Cancel",
-            "titleRequired": "Enter a title.",
-            "titleTooLong": "Keep the title to {max} characters or fewer.",
-            "descriptionRequired": "Enter a description.",
-            "descriptionTooLong": "Keep the description to {max} characters or fewer.",
-            "saveError": "The changes could not be saved. Try again.",
-            "discardConfirm": "Discard your unsaved changes?"
+            "titleLabel": "Judul",
+            "descriptionLabel": "Deskripsi",
+            "descriptionPlaceholder": "Jelaskan dalam Markdown: ## bagian, - daftar, `kode`, [tautan](https://…)",
+            "save": "Simpan perubahan",
+            "saving": "Menyimpan…",
+            "cancel": "Batal",
+            "titleRequired": "Masukkan judul.",
+            "titleTooLong": "Judul maksimal {max} karakter.",
+            "descriptionRequired": "Masukkan deskripsi.",
+            "descriptionTooLong": "Deskripsi maksimal {max} karakter.",
+            "saveError": "Perubahan tidak dapat disimpan. Coba lagi.",
+            "discardConfirm": "Buang perubahan yang belum disimpan?"
         }
     },
     "organizations": {
         "settings": {
-            "title": "Organization",
-            "subtitle": "Manage your Organization's shared context.",
-            "loading": "Loading…",
-            "selectLabel": "Organization",
-            "visionLabel": "Vision",
-            "visionPlaceholder": "e.g. Become the go-to platform where small teams launch and grow AI-run businesses.",
-            "visionHelp": "Shared with every AI agent working in this Organization — Idea generation, Mission runs, and agent tasks all receive it as context.",
-            "lastUpdated": "Vision last updated",
-            "save": "Save",
-            "saved": "Saved",
+            "title": "Organisasi",
+            "subtitle": "Kelola konteks bersama Organisasi Anda.",
+            "companySi": {
+                "title": "Company SI",
+                "clear": "Hapus pertanyaan dan jawaban",
+                "expired": "Jawaban ini tidak lagi tersedia. Ajukan lagi untuk memeriksa akses saat ini.",
+                "connection": {
+                    "title": "Koneksi direktori",
+                    "manage": "Kelola akses",
+                    "refresh": "Segarkan status",
+                    "review": "Tinjau entri dan izin",
+                    "none": "Tidak ada direktori yang terhubung",
+                    "pending": "Menunggu Company SI",
+                    "connected": "Koneksi tercatat",
+                    "read": "Membaca satu entri yang disetujui",
+                    "ideas": "Membaca satu entri dan mengusulkan Ide untuk ditinjau",
+                    "access": "Company SI dapat membaca entri publik ini selama rilis dan izinnya masih berlaku.",
+                    "option": "Izinkan Company SI mengusulkan Ide yang menunggu persetujuan. Setiap usulan memerlukan persetujuan terpisah.",
+                    "create": "Buat kode sekali pakai",
+                    "copy": "Salin kode sekali pakai",
+                    "help": "Tempel kode ini ke penyiapan Company SI yang tepercaya dalam waktu 15 menit. Jangan bagikan di chat atau pesan.",
+                    "copied": "Kode disalin",
+                    "manual": "Pilih dan salin kode sekali pakai",
+                    "expired": "Kode sudah kedaluwarsa. Segarkan status untuk memeriksa koneksi.",
+                    "resume": "Segarkan status setelah penyiapan. Jika kode hilang, batalkan penyiapan untuk memulai lagi.",
+                    "cancel": "Batalkan penyiapan",
+                    "disconnect": "Putuskan direktori",
+                    "confirm": "Hentikan koneksi ini? Company SI akan kehilangan akses ke entri tersebut. Ide yang sudah ada tetap berada di Ever Works.",
+                    "keep": "Kembali",
+                    "error": "Tidak dapat memverifikasi akses. Minta administrator organisasi untuk menyegarkan status."
+                },
+                "catalog": "Bukti dari direktori",
+                "reviewShare": "Tinjau entri publik",
+                "reviewWithdrawal": "Tinjau penarikan",
+                "record": "Item {slug} di Work {work}",
+                "audience": "Peran yang disetujui · {roles}",
+                "shareHelp": "Company SI dapat menggunakan teks ini selama satu jam. Salinan ini terpisah dari situs web. Tarik kembali di sini jika sumbernya berubah.",
+                "withdrawHelp": "Tarik entri ini dari Company SI. Direktori tidak berubah.",
+                "share": "Bagikan selama satu jam",
+                "withdraw": "Tarik dari Company SI",
+                "shared": "Entri dibagikan ke Company SI.",
+                "withdrawn": "Entri ditarik dari Company SI.",
+                "feedError": "Tidak dapat memverifikasi entri atau pengirimannya. Tinjau sumber saat ini, lalu coba lagi.",
+                "description": "Hanya pertanyaan ini yang dikirim ke Company SI. Jawaban Anda tersimpan di sini hingga lima menit dan dihapus saat Anda meninggalkan tampilan ini.",
+                "question": "Pertanyaan untuk organisasi ini",
+                "ask": "Tanya Company SI",
+                "manage": "Kelola model organisasi",
+                "refresh": "Segarkan profil model",
+                "noEvidence": "Belum ada catatan yang disetujui untuk mendukung jawaban.",
+                "sources": "Sumber",
+                "profile": "Qwen4 35B · infrastruktur yang disetujui",
+                "off": "Putuskan Ever Works",
+                "approve": "Saya menyetujui profil model ini untuk organisasi. Hal ini dapat memengaruhi aplikasi lain yang terhubung dan menimbulkan biaya komputasi.",
+                "disconnect": "Putuskan Ever Works dari Company SI. Aplikasi lain yang terhubung akan tetap memiliki akses.",
+                "save": "Terapkan perubahan",
+                "saved": "Pengaturan model organisasi disimpan.",
+                "askError": "Tidak ada jawaban yang diterima. Periksa keanggotaan organisasi Anda dan koneksi Company SI.",
+                "managementError": "Tidak dapat memuat atau memperbarui pengaturan model. Administrator organisasi dapat menyegarkan profil yang disetujui dan mencoba lagi."
+            },
+            "loading": "Memuat…",
+            "selectLabel": "Organisasi",
+            "visionLabel": "Visi",
+            "visionPlaceholder": "mis. Menjadi platform pilihan utama tempat tim kecil meluncurkan dan mengembangkan bisnis yang dijalankan AI.",
+            "visionHelp": "Dibagikan ke setiap agen AI yang bekerja di Organisasi ini: pembuatan Ide, eksekusi Misi, dan tugas agen semuanya menerimanya sebagai konteks.",
+            "lastUpdated": "Visi terakhir diperbarui",
+            "save": "Simpan",
+            "saved": "Tersimpan",
             "empty": {
-                "title": "No Organization yet",
-                "description": "Create an Organization from the workspace switcher to set a company vision."
+                "title": "Belum ada Organisasi",
+                "description": "Buat Organisasi dari pengalih ruang kerja untuk menetapkan visi perusahaan."
             },
             "errors": {
-                "generic": "Failed to save. Please try again."
+                "generic": "Gagal menyimpan. Harap coba lagi."
             },
             "mergePolicy": {
-                "title": "Merge policy",
-                "subtitle": "Whether agents may land the pull requests they open in this Organization. Works and Agents underneath can still override any single field."
+                "title": "Kebijakan merge",
+                "subtitle": "Menentukan apakah agen boleh me-merge pull request yang mereka buka di Organisasi ini. Works dan Agen di bawahnya tetap dapat mengganti nilai kolom mana pun secara terpisah."
             },
             "members": {
-                "title": "Members",
-                "subtitle": "Invite people to this organization and manage who has access.",
-                "emailLabel": "Email address",
+                "title": "Anggota",
+                "subtitle": "Undang orang ke organisasi ini dan kelola siapa saja yang memiliki akses.",
+                "emailLabel": "Alamat email",
                 "emailPlaceholder": "colleague@company.com",
-                "inviteCta": "Send invitation",
-                "inviteSent": "Invitation sent to {email}.",
-                "addedDirectly": "{email} already had an account here, so they were added straight away.",
-                "tenantWideNote": "People you invite can see every organization in this workspace, not just this one.",
-                "membersHeading": "Members",
-                "pendingHeading": "Pending invitations",
-                "loading": "Loading…",
-                "noMembers": "No members yet.",
-                "you": "You",
-                "owner": "Owner",
-                "remove": "Remove",
-                "revoke": "Revoke",
-                "memberRemoved": "Member removed.",
-                "invitationRevoked": "Invitation revoked.",
+                "inviteCta": "Kirim undangan",
+                "inviteSent": "Undangan dikirim ke {email}.",
+                "addedDirectly": "{email} sudah memiliki akun di sini, jadi langsung ditambahkan.",
+                "tenantWideNote": "Orang yang Anda undang dapat melihat semua organisasi di ruang kerja ini, bukan hanya organisasi ini.",
+                "membersHeading": "Anggota",
+                "pendingHeading": "Undangan tertunda",
+                "loading": "Memuat…",
+                "noMembers": "Belum ada anggota.",
+                "you": "Anda",
+                "owner": "Pemilik",
+                "remove": "Keluarkan",
+                "revoke": "Cabut",
+                "memberRemoved": "Anggota dikeluarkan.",
+                "invitationRevoked": "Undangan dicabut.",
                 "errors": {
-                    "invitation_already_pending": "That address already has a pending invitation. Revoke it first to send a new one.",
-                    "user_already_a_member": "That person is already a member of this organization.",
-                    "invalid_email": "That does not look like a valid email address.",
-                    "organization_has_no_tenant": "This organization is not fully set up yet, so it cannot accept members.",
-                    "unknown": "Could not send the invitation. Please try again.",
-                    "removeFailed": "Could not remove that member. Please try again.",
-                    "revokeFailed": "Could not revoke that invitation. Please try again."
+                    "invitation_already_pending": "Alamat tersebut sudah memiliki undangan tertunda. Cabut dulu undangan itu untuk mengirim yang baru.",
+                    "user_already_a_member": "Orang tersebut sudah menjadi anggota organisasi ini.",
+                    "invalid_email": "Sepertinya itu bukan alamat email yang valid.",
+                    "organization_has_no_tenant": "Organisasi ini belum sepenuhnya disiapkan, jadi belum dapat menerima anggota.",
+                    "unknown": "Undangan tidak dapat dikirim. Harap coba lagi.",
+                    "removeFailed": "Anggota tersebut tidak dapat dikeluarkan. Harap coba lagi.",
+                    "revokeFailed": "Undangan tersebut tidak dapat dicabut. Harap coba lagi."
                 }
             }
         },
@@ -13409,26 +13635,26 @@
             "lostAccess": "Anda tidak lagi memiliki akses ke organisasi tersebut."
         },
         "create": {
-            "visionToggle": "Add company vision (optional)",
-            "visionLabel": "Vision",
-            "visionPlaceholder": "e.g. Become the go-to platform where small teams launch and grow AI-run businesses.",
-            "visionHelp": "Optional. Guides all agents working in this Organization — Idea generation, Mission runs, and agent tasks receive it as context. You can add or edit it later in Settings.",
-            "title": "Create Organization",
-            "description": "Give your Organization a name. We'll allocate a unique slug for its URL.",
-            "nameLabel": "Name",
+            "visionToggle": "Tambahkan visi perusahaan (opsional)",
+            "visionLabel": "Visi",
+            "visionPlaceholder": "mis. Menjadi platform pilihan utama tempat tim kecil meluncurkan dan mengembangkan bisnis yang dijalankan AI.",
+            "visionHelp": "Opsional. Memandu semua agen yang bekerja di Organisasi ini: pembuatan Ide, eksekusi Misi, dan tugas agen menerimanya sebagai konteks. Anda dapat menambahkan atau mengubahnya nanti di Pengaturan.",
+            "title": "Buat Organisasi",
+            "description": "Beri nama Organisasi Anda. Kami akan mengalokasikan slug unik untuk URL-nya.",
+            "nameLabel": "Nama",
             "namePlaceholder": "Acme Inc.",
             "slugPreview": "Slug:",
-            "slugChecking": "Checking availability…",
-            "slugAvailable": "Available",
-            "slugTaken": "Taken, try: {suggestion}",
-            "slugTakenNoSuggestion": "That slug is taken",
-            "slugCheckError": "Couldn't check availability — you can still submit",
-            "submit": "Create",
-            "cancel": "Cancel",
+            "slugChecking": "Memeriksa ketersediaan…",
+            "slugAvailable": "Tersedia",
+            "slugTaken": "Sudah dipakai, coba: {suggestion}",
+            "slugTakenNoSuggestion": "Slug tersebut sudah dipakai",
+            "slugCheckError": "Ketersediaan tidak dapat diperiksa, tetapi Anda tetap dapat mengirimkannya",
+            "submit": "Buat",
+            "cancel": "Batal",
             "errors": {
-                "nameRequired": "Name is required",
-                "nameTooLong": "Name must be 200 characters or fewer",
-                "generic": "Failed to create Organization"
+                "nameRequired": "Nama wajib diisi",
+                "nameTooLong": "Nama maksimal 200 karakter",
+                "generic": "Gagal membuat Organisasi"
             },
             "templates": {
                 "label": "Mulai dari",
@@ -13440,40 +13666,40 @@
             }
         },
         "upgrade": {
-            "title": "Move your existing items?",
-            "description": "You can pull your existing work into this Organization, or start it empty.",
-            "upgradeOption": "Move existing items",
-            "upgradeHelp": "Recommended. Your missions, ideas, and works move into this Organization.",
-            "emptyOption": "Start empty",
-            "emptyHelp": "Keep your existing items in your personal account. This Organization starts fresh.",
-            "confirm": "Continue",
-            "cancel": "Cancel",
+            "title": "Pindahkan item Anda yang sudah ada?",
+            "description": "Anda dapat memindahkan pekerjaan yang sudah ada ke Organisasi ini, atau memulainya dalam keadaan kosong.",
+            "upgradeOption": "Pindahkan item yang sudah ada",
+            "upgradeHelp": "Disarankan. Misi, Ide, dan Works Anda pindah ke Organisasi ini.",
+            "emptyOption": "Mulai dari kosong",
+            "emptyHelp": "Biarkan item yang sudah ada di akun pribadi Anda. Organisasi ini dimulai dari awal.",
+            "confirm": "Lanjutkan",
+            "cancel": "Batal",
             "errors": {
-                "notAvailable": "Move isn't available for this Organization — your existing items will stay in your personal account.",
-                "generic": "Failed to move your existing items"
+                "notAvailable": "Pemindahan tidak tersedia untuk Organisasi ini. Item Anda yang sudah ada akan tetap di akun pribadi Anda.",
+                "generic": "Gagal memindahkan item Anda yang sudah ada"
             }
         },
         "registerCompany": {
-            "title": "Register Company",
-            "description": "Register a new legal entity. We'll create an Organization in your account so you can run Missions, Ideas, and Works under it.",
-            "nameLabel": "Company name",
+            "title": "Daftarkan Perusahaan",
+            "description": "Daftarkan badan hukum baru. Kami akan membuat Organisasi di akun Anda agar Anda dapat menjalankan Misi, Ide, dan Works di bawahnya.",
+            "nameLabel": "Nama perusahaan",
             "namePlaceholder": "Acme Inc.",
-            "countryCodeLabel": "Country (ISO 3166-1)",
+            "countryCodeLabel": "Negara (ISO 3166-1)",
             "countryCodePlaceholder": "US",
-            "helpProviderManual": "Manual registration for v1. Stripe Atlas integration is coming — your Organization will be linked automatically once it ships.",
-            "submit": "Register",
-            "cancel": "Cancel",
+            "helpProviderManual": "Pendaftaran manual untuk v1. Integrasi Stripe Atlas akan segera hadir, dan Organisasi Anda akan ditautkan secara otomatis setelah dirilis.",
+            "submit": "Daftarkan",
+            "cancel": "Batal",
             "errors": {
-                "nameRequired": "Company name is required",
-                "nameTooLong": "Company name must be 200 characters or fewer",
-                "countryCodeInvalid": "Country code must be a 2-letter ISO 3166-1 code (e.g. US, DE)",
-                "generic": "Failed to register company"
+                "nameRequired": "Nama perusahaan wajib diisi",
+                "nameTooLong": "Nama perusahaan maksimal 200 karakter",
+                "countryCodeInvalid": "Kode negara harus berupa kode ISO 3166-1 2 huruf (mis. US, DE)",
+                "generic": "Gagal mendaftarkan perusahaan"
             }
         },
         "banner": {
-            "title": "Create your first Organization",
-            "description": "Organize your work, share with teammates, and collaborate as a team.",
-            "cta": "Create Organization"
+            "title": "Buat Organisasi pertama Anda",
+            "description": "Atur pekerjaan Anda, bagikan dengan rekan setim, dan berkolaborasi sebagai tim.",
+            "cta": "Buat Organisasi"
         }
     },
     "notifications-v2": {
@@ -13585,24 +13811,94 @@
             }
         },
         "preferences": {
-            "title": "Notification Preferences",
+            "title": "Preferensi Pemberitahuan",
             "subtitle": "Pick which channels deliver each event. In-app delivery is always on.",
             "empty": "No event types registered yet. Producers will populate the registry on first emission.",
             "columns": {
-                "event": "Event",
-                "inApp": "In-app"
+                "event": "Peristiwa",
+                "inApp": "Dalam aplikasi",
+                "email": "Email",
+                "overflow": "+{count} lainnya",
+                "emailUnverified": "Belum diverifikasi",
+                "verifyEmail": "Verifikasi sekarang →",
+                "emailNotConfigured": "Belum dikonfigurasi di ruang kerja ini",
+                "channelDisabled": "Dinonaktifkan: pengiriman dilewati"
             },
             "quietHours": {
                 "title": "Quiet hours",
-                "start": "Start",
-                "end": "End",
-                "timezone": "Timezone"
+                "start": "Mulai",
+                "end": "Selesai",
+                "timezone": "Timezone",
+                "empty": "Jam tenang: belum diatur",
+                "preset": "Atur ke 22:00 – 07:00",
+                "set": "Jam tenang: {start} – {end} ({timezone})",
+                "change": "Ubah",
+                "clear": "Bersihkan",
+                "save": "Simpan",
+                "cancel": "Batal",
+                "urgentBypass": "Loloskan semua peristiwa mendesak selama jam tenang",
+                "urgentBypassHint": "Nonaktif: hanya peringatan yang memang selalu masuk selama jam tenang yang tetap masuk. Semua email dan pesan chat lainnya menunggu hingga jam tenang berakhir."
             },
             "mute": {
                 "title": "Mute category",
                 "until": "Mute until",
-                "muted": "Muted",
-                "unmute": "Unmute"
+                "muted": "Dibisukan",
+                "unmute": "Bunyikan"
+            },
+            "intro": "Anda hanya disela untuk hal-hal yang cuma bisa dilanjutkan oleh Anda. Selebihnya tetap terlihat di Feed Langsung dan ringkasan Anda.",
+            "retry": "Coba lagi",
+            "switchLabel": "{event} → {column}",
+            "groups": {
+                "needsYou": "Perlu tindakan Anda",
+                "needsYouHint": "untuk ini kami akan menyela Anda",
+                "signals": "Sinyal",
+                "signalsHint": "layak diketahui, tetapi tidak sampai perlu menyela Anda lewat email",
+                "routine": "Rutin",
+                "routineHint": "sudah terlihat di bagian lain produk",
+                "digest": "Ringkasan"
+            },
+            "rowState": {
+                "saving": "Menyimpan…",
+                "saved": "Tersimpan",
+                "failed": "Tidak dapat disimpan",
+                "retry": "Coba lagi",
+                "locked": "Selalu ditampilkan di aplikasi",
+                "emailProfile": "Email peringatan anggaran mengikuti pengaturan profil Anda",
+                "muted": "Dibisukan hingga {time}"
+            },
+            "alternativeSurface": {
+                "liveFeedRunsHome": "Terlihat di Feed Langsung, di Eksekusi, dan di Beranda.",
+                "liveFeedWorkActivity": "Terlihat di Feed Langsung dan di aktivitas Work."
+            },
+            "reset": {
+                "button": "Atur ulang ke rekomendasi",
+                "dialogTitle": "Atur ulang ke rekomendasi?",
+                "dialogBody": "{count} dari {total} baris akan kembali ke pengaturan yang direkomendasikan. Jam tenang dan saluran Anda yang terhubung tidak terpengaruh.",
+                "confirm": "Atur ulang",
+                "cancel": "Batal"
+            },
+            "overflow": {
+                "title": "Saluran lain untuk {event}",
+                "used": "{used} dari {max} tujuan terpakai",
+                "done": "Selesai"
+            },
+            "links": {
+                "connectChannel": "Ingin saluran chat juga? Hubungkan →",
+                "changeCadence": "Ubah frekuensi pengiriman →"
+            },
+            "errors": {
+                "load": "Pengaturan pemberitahuan Anda tidak dapat dimuat. Tidak ada yang berubah.",
+                "tooManyTargets": "Satu peristiwa dapat dikirim ke paling banyak {max} tempat. Nonaktifkan salah satunya dulu.",
+                "channelRemoved": "Sebuah saluran sudah tidak ada. Kolomnya telah dihapus. Pilihan Anda yang lain tidak berubah."
+            },
+            "emptyState": {
+                "title": "Belum ada yang perlu dikonfigurasi",
+                "body": "Tidak ada peristiwa yang terdaftar di ruang kerja ini, jadi tidak ada yang perlu dirutekan. Semua yang dilakukan agen Anda tetap ada di Feed Langsung.",
+                "openFeed": "Buka Feed Langsung →"
+            },
+            "announce": {
+                "saved": "Tersimpan",
+                "failed": "{event} tidak dapat disimpan"
             }
         },
         "inbox": {
@@ -13645,6 +13941,38 @@
                 "bodyRequired": "Message body is required.",
                 "sendFailed": "Send failed."
             }
+        }
+    },
+    "recordVisibility": {
+        "tabs": {
+            "label": "Tampilkan",
+            "mine": "Milik saya",
+            "shared": "Dibagikan kepada saya",
+            "organization": "Organisasi"
+        },
+        "control": {
+            "label": "Visibilitas",
+            "automatic": "Otomatis",
+            "automaticWith": "Otomatis ({value})",
+            "private": "Pribadi",
+            "team": "Tim",
+            "organization": "Organisasi",
+            "automaticHint": "Tim selama berada di sebuah Tim, jika tidak, seluruh organisasi.",
+            "privateHint": "Hanya Anda dan orang-orang yang ikut terlibat.",
+            "teamHint": "Juga anggota Tim-nya dan anggota Work-nya.",
+            "organizationHint": "Semua orang di organisasi.",
+            "saving": "Menyimpan…",
+            "error": "Visibilitas tidak dapat diubah.",
+            "loadError": "Visibilitas tidak dapat dimuat."
+        },
+        "teams": {
+            "label": "Tim",
+            "none": "Organisasi ini belum memiliki Tim.",
+            "noneSet": "Tidak berada di Tim mana pun.",
+            "count": "Berada di {count, plural, other {# Tim}}.",
+            "save": "Simpan Tim",
+            "saved": "Tim tersimpan.",
+            "error": "Tim tidak dapat disimpan."
         }
     },
     "fleet": {
@@ -15408,6 +15736,44 @@
             "save": "Simpan akun saya",
             "confirm": "Tetap keluar",
             "cancel": "Batal"
+        }
+    },
+    "demo": {
+        "login": {
+            "title": "Coba Ever Works, tanpa perlu mendaftar",
+            "start": "Mulai demo",
+            "starting": "Memulai demo Anda…",
+            "note": "Ruang kerja demo pribadi Anda dihapus setelah {hours} jam. AI berjalan dengan model gratis dan mungkin lebih lambat.",
+            "sample": "Lihat situs yang dibuat oleh Ever Works",
+            "expired": "Ruang kerja demo Anda sudah kedaluwarsa, mulai yang baru",
+            "operatorLogin": "Login operator",
+            "errors": {
+                "full": "Demo sedang penuh. Harap coba lagi dalam beberapa menit.",
+                "throttled": "Terlalu banyak percobaan. Harap coba lagi sebentar lagi.",
+                "captcha": "Kami tidak dapat memverifikasi browser Anda. Harap coba lagi.",
+                "generic": "Demo tidak dapat dimulai. Harap coba lagi."
+            }
+        },
+        "strip": {
+            "message": "Anda sedang menggunakan akun demo. Apakah perangkat lunak kami bermanfaat?",
+            "signUp": "Klik di sini untuk mendaftar",
+            "afterSignUp": "dan mulai gunakan secara gratis!",
+            "expires": "Ruang kerja demo kedaluwarsa dalam {hours} jam",
+            "expiresSoon": "Ruang kerja demo kedaluwarsa dalam waktu kurang dari 1 jam",
+            "quotaExhausted": "Jatah AI langsung untuk hari ini sudah habis: jelajahi contoh yang direkam"
+        },
+        "errors": {
+            "disabled": "Tidak tersedia di demo, daftar untuk menggunakannya",
+            "aiQuota": "Kuota AI gratis demo untuk hari ini sudah habis. Daftar di {signUpHost} untuk melanjutkan",
+            "aiQuotaSandbox": "Ruang kerja demo ini telah memakai semua permintaan AI gratisnya. Daftar di {signUpHost} untuk melanjutkan",
+            "aiBusy": "AI demo sedang sibuk, coba lagi dalam beberapa detik",
+            "modelUnavailable": "Model AI demo untuk sementara tidak tersedia, harap coba lagi nanti"
+        },
+        "register": {
+            "title": "Buat akun",
+            "body": "Akun dibuat di aplikasi utama Ever Works. Anda dapat mencoba demo ini tanpa akun.",
+            "signUp": "Daftar di Ever Works",
+            "orTry": "Atau lihat-lihat saja"
         }
     },
     "claim": {

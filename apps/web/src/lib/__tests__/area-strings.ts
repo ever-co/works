@@ -140,7 +140,7 @@ function sampleValues(message: string, numericValues: Readonly<Record<string, nu
     const formatted = icuArguments(message);
     for (const name of placeholders(message)) {
         const isNumeric = formatted.includes(name) && name in numericValues;
-        values[name] = isNumeric ? numericValues[name] : `[${name}]`;
+        values[name] = isNumeric ? numericValues[name] : `⟦${name}⟧`;
     }
     for (const tag of tags(message)) {
         values[tag] = wrapIn(tag);
@@ -152,9 +152,9 @@ function withSampleValues(message: string, values: Values): string {
     return message.replace(/\{\s*([A-Za-z0-9_]+)\s*\}/g, (_, name: string) => String(values[name]));
 }
 
-/** The sample tokens an English render shows. */
+/** The sample tokens an English render shows. No text uses their brackets, unlike the ones of a Markdown link. */
 function tokensIn(rendered: string): string[] {
-    return rendered.match(/\[[A-Za-z0-9_]+\]/g) ?? [];
+    return rendered.match(/⟦[A-Za-z0-9_]+⟧/g) ?? [];
 }
 
 function isLeftOut(key: string, entry: string): boolean {
