@@ -12,6 +12,7 @@ import type {
 } from '@ever-works/contracts';
 import { createWork, inspectAppSourceAction } from '@/app/actions/dashboard/works';
 import type { AppSourceErrorDetails } from '@/app/actions/dashboard/works';
+import { CLOCK_TIME, useDateTimeText } from '@/components/ui/show-datetime';
 import { ROUTES } from '@/lib/constants';
 import { useRouter } from '@/i18n/navigation';
 import { cn } from '@/lib/utils/cn';
@@ -80,14 +81,6 @@ function firstAvailableOwner(preview: AppSourceInspectResponse): string {
     );
 }
 
-/** Format an ISO `retryAfter` as a local time for the `rate_limited` copy. */
-function formatRetryAt(value: string | undefined): string | undefined {
-    if (!value) return undefined;
-    const date = new Date(value);
-    if (Number.isNaN(date.getTime())) return undefined;
-    return date.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' });
-}
-
 /**
  * APW-01 T22 — the create form for an App Work (spec §6.1–§6.3).
  *
@@ -114,6 +107,7 @@ export function AppWorkForm({
     handoff = null,
 }: AppWorkFormProps) {
     const t = useTranslations('dashboard.workCreation.app');
+    const dateTimeText = useDateTimeText();
     const tReason = useTranslations('dashboard.workCreation.app.reasons');
     const router = useRouter();
     const [inspecting, startInspect] = useTransition();
@@ -179,6 +173,13 @@ export function AppWorkForm({
     const selectedOwner = preview?.targetOwners.find((entry) => entry.login === owner) ?? null;
     const ownerNeeded = mode === 'fork' || mode === 'private-copy';
 
+    /** The `{time}` of the `rate_limited` copy; the API does not always say when to retry. */
+    const retryTime = (retryAfter: string | undefined): string | undefined => {
+        if (!retryAfter) return undefined;
+        return dateTimeText(retryAfter, CLOCK_TIME);
+    };
+    const previewRetryTime = retryTime(preview?.retryAfter);
+
     const reasonParams: AppSourceReasonParams = useMemo(
         () =>
             appSourceReasonParams({
@@ -187,9 +188,9 @@ export function AppWorkForm({
                 name: preview?.repository.repo,
                 fullName: preview?.repository.fullName,
                 workName: preview?.existingAppWork?.name,
-                time: formatRetryAt(preview?.retryAfter),
+                time: previewRetryTime,
             }),
-        [preview, owner, ownerNeeded],
+        [preview, owner, ownerNeeded, previewRetryTime],
     );
 
     const refusalParams = (refusal: FormRefusal): AppSourceReasonParams =>
@@ -198,9 +199,7 @@ export function AppWorkForm({
             ...(refusal.details?.owner ? { owner: refusal.details.owner } : {}),
             ...(refusal.details?.fullName ? { fullName: refusal.details.fullName } : {}),
             ...(refusal.details?.workName ? { workName: refusal.details.workName } : {}),
-            ...(refusal.details?.retryAfter
-                ? { time: formatRetryAt(refusal.details.retryAfter) }
-                : {}),
+            ...(refusal.details?.retryAfter ? { time: retryTime(refusal.details.retryAfter) } : {}),
         });
 
     const refusalText = (refusal: FormRefusal | null): string | null => {

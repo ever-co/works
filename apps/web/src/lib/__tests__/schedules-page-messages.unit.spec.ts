@@ -9,6 +9,7 @@ describeAreaStrings({
     name: 'Schedules page',
     root: 'dashboard.schedules',
     sameAsEnglishIn: {
+        'cadence.manual': ['es', 'id', 'pt'],
         'columns.agent': ['de', 'fr', 'nl', 'pl'],
         'columns.cadence': ['fr'],
         'columns.status': ['de', 'id', 'nl', 'pl', 'pt'],

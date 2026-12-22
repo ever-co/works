@@ -2,9 +2,9 @@ import { describe, expect, it } from 'vitest';
 import { cleanup, render, screen } from '@testing-library/react';
 import { NextIntlClientProvider } from 'next-intl';
 import type { AppUpstreamDivergenceView } from '@ever-works/contracts';
+import { localeMessages } from '@/lib/__tests__/locale-messages';
 import messages from '../../../../messages/en.json';
 import {
-    formatUpstreamAge,
     UPSTREAM_DIVERGENCE_MESSAGE_KEYS,
     UpstreamDivergenceBadge,
     upstreamDivergenceMessage,
@@ -43,9 +43,9 @@ function reading(over: Partial<AppUpstreamDivergenceView> = {}): AppUpstreamDive
     };
 }
 
-function renderBadge(divergence: AppUpstreamDivergenceView | null) {
+function renderBadge(divergence: AppUpstreamDivergenceView | null, locale = 'en') {
     return render(
-        <NextIntlClientProvider locale="en" messages={messages} timeZone="UTC">
+        <NextIntlClientProvider locale={locale} messages={localeMessages(locale)} timeZone="UTC">
             <UpstreamDivergenceBadge divergence={divergence} now={NOW} />
         </NextIntlClientProvider>,
     );
@@ -98,12 +98,25 @@ describe('UpstreamDivergenceBadge', () => {
         );
     });
 
-    it('says "Checked {ago}" from the injected clock, never from the wall clock', () => {
-        expect(formatUpstreamAge('2026-09-17T11:59:30.000Z', NOW)).toBe('just now');
-        expect(formatUpstreamAge('2026-09-17T11:59:00.000Z', NOW)).toBe('1 minute ago');
-        expect(formatUpstreamAge('2026-09-17T11:54:00.000Z', NOW)).toBe('6 minutes ago');
-        expect(formatUpstreamAge('2026-09-17T11:00:00.000Z', NOW)).toBe('1 hour ago');
-        expect(formatUpstreamAge('2026-09-14T12:00:00.000Z', NOW)).toBe('3 days ago');
+    it.each([
+        ['2026-09-17T11:59:30.000Z', '30 seconds ago'],
+        ['2026-09-17T11:59:00.000Z', '1 minute ago'],
+        ['2026-09-17T11:54:00.000Z', '6 minutes ago'],
+        ['2026-09-17T11:00:00.000Z', '1 hour ago'],
+        ['2026-09-14T12:00:00.000Z', '3 days ago'],
+    ])('counts a reading of %s from the injected clock, never from the wall clock', (at, ago) => {
+        renderBadge(reading({ computedAt: at }));
+        expect(screen.getByTestId('app-upstream-badge')).toHaveTextContent(`Checked ${ago}`);
+    });
+
+    it('says the age in the language of the page', () => {
+        renderBadge(reading({ computedAt: '2026-09-17T11:54:00.000Z' }), 'de');
+        expect(screen.getByTestId('app-upstream-badge')).toHaveTextContent('vor 6 Minuten');
+    });
+
+    it('does not put a reading newer than the clock in the future', () => {
+        renderBadge(reading({ computedAt: '2026-09-17T12:00:20.000Z' }));
+        expect(screen.getByTestId('app-upstream-badge')).toHaveTextContent('Checked now');
     });
 
     it('does not claim an age when there is no reading', () => {

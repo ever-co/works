@@ -9,6 +9,7 @@ import { Button } from '@/components/ui/button';
 import { CollapsibleCard } from '@/components/ui/collapsible-card';
 import type { GitHubAppInstallationDto } from '@/lib/api/github-app';
 import { onboardGitHubAppRepository, syncGitHubAppInstallation } from '@/app/actions/github-app';
+import { useDateTimeText } from '@/components/ui/show-datetime';
 import { ROUTES } from '@/lib/constants';
 
 interface GitHubAppSettingsProps {
@@ -17,6 +18,7 @@ interface GitHubAppSettingsProps {
 
 export function GitHubAppSettings({ installations: initialInstallations }: GitHubAppSettingsProps) {
     const t = useTranslations('dashboard.settings.githubApp');
+    const dateTimeText = useDateTimeText();
     const router = useRouter();
     const [installations, setInstallations] = useState(initialInstallations);
     const [pendingInstallationId, setPendingInstallationId] = useState<string | null>(null);
@@ -168,7 +170,7 @@ export function GitHubAppSettings({ installations: initialInstallations }: GitHu
                                         {t('updatedAt')}
                                     </p>
                                     <p className="mt-1 text-sm font-semibold text-text dark:text-text-dark">
-                                        {new Date(installation.updatedAt).toLocaleString()}
+                                        {dateTimeText(installation.updatedAt)}
                                     </p>
                                 </div>
                                 <div className="rounded-lg border border-border/60 bg-card/80 p-3 dark:border-border-dark/60 dark:bg-card-primary-dark/60">

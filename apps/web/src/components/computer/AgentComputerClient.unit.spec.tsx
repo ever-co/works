@@ -16,6 +16,7 @@ vi.mock('@/i18n/navigation', () => ({
 }));
 vi.mock('@/components/ui/show-datetime', () => ({
     ShowDateTime: ({ value }: { value?: string | null }) => <span>{value}</span>,
+    CLOCK_TIME: {},
     useDateTimeText: () => (value: string | null | undefined) => value ?? '—',
 }));
 
