@@ -1698,7 +1698,7 @@
                     "routingLabel": "Execution routing",
                     "routingAccountDefault": "Your account default.",
                     "routingPlatformDefault": "Platform default — nothing is configured for your account yet.",
-                    "routingOverrides": "{count, plural, one {# Work or Goal override takes} other {# Work or Goal overrides take}} precedence for runs in their own scope.",
+                    "routingOverrides": "{count, plural, one {# налаштування Work або цілі має} few {# налаштування Work або цілі мають} many {# налаштувань Work або цілі мають} other {# налаштування Work або цілі мають}} пріоритет для запусків у своїй області.",
                     "routingUnavailable": "Execution routing could not be loaded right now.",
                     "routingChange": "Change in Settings → Fleet"
                 }
@@ -2288,7 +2288,7 @@
                 "privateCopy": "A private copy isn't connected to {upstream} on GitHub, so it can't propose pull requests there. Use a fork to contribute.",
                 "activeProposal": "This Task already has a proposal. Open it instead of starting another.",
                 "limits": {
-                    "openPerUpstream": "You already have {count, plural, one {# open pull request} other {# open pull requests}} on {upstream}.",
+                    "openPerUpstream": "У вас уже є {count, plural, one {# відкритий пул-реквест} few {# відкриті пул-реквести} many {# відкритих пул-реквестів} other {# відкритого пул-реквесту}} у {upstream}.",
                     "window": "You've reached this limit for now (limit: {count} per 24 hours). Next one available at {time}."
                 }
             },
@@ -2472,8 +2472,8 @@
                     "emptyPreview": "Nothing to preview yet — click here to start writing.",
                     "clickToEdit": "Click to edit",
                     "markdownHint": "Markdown supported, including tables and task lists (GFM).",
-                    "words": "{count, plural, =1 {1 word} other {# words}}",
-                    "characters": "{count, plural, =1 {1 character} other {# characters}}"
+                    "words": "{count, plural, one {# слово} few {# слова} many {# слів} other {# слова}}",
+                    "characters": "{count, plural, one {# символ} few {# символи} many {# символів} other {# символу}}"
                 },
                 "addBindingTitle": "Add binding",
                 "noBindings": "No bindings yet — attach this Skill to a target below.",
@@ -2544,7 +2544,7 @@
                 "installFailed": "Install failed"
             },
             "custom": {
-                "summary": "{count, plural, =0 {No hand-authored Skills yet.} =1 {1 hand-authored Skill.} other {# hand-authored Skills.}}",
+                "summary": "{count, plural, =0 {Поки немає навичок, написаних вручну.} one {# навичка, написана вручну.} few {# навички, написані вручну.} many {# навичок, написаних вручну.} other {# навички, написаної вручну.}}",
                 "new": "New Skill",
                 "formTitle": "New custom Skill",
                 "title": "Title",
@@ -6424,7 +6424,7 @@
                     }
                 },
                 "entry": {
-                    "itemsSummary": "{added, plural, =0 {} other {# added}} {updated, plural, =0 {} other {# updated}}"
+                    "itemsSummary": "{added, plural, =0 {} one {# додано} few {# додано} many {# додано} other {# додано}} {updated, plural, =0 {} one {# оновлено} few {# оновлено} many {# оновлено} other {# оновлено}}"
                 }
             },
             "items": {
@@ -6909,7 +6909,7 @@
                     "aiNotAccepted": "{upstream} asks contributors not to submit AI-generated changes.",
                     "dcoRequired": "{upstream} requires you to sign off each commit yourself. Ever Works never adds a sign-off for you.",
                     "tooLarge": "This change is too large to propose upstream ({lines} changed lines; limit {limit}). Split it into smaller Tasks first.",
-                    "rateLimited": "You can open {count, plural, one {# pull request} other {# pull requests}} on {upstream} per day. Next one available at {time}.",
+                    "rateLimited": "Ви можете відкривати {count, plural, one {# пул-реквест} few {# пул-реквести} many {# пул-реквестів} other {# пул-реквесту}} на день у {upstream}. Наступний буде доступний: {time}.",
                     "doesNotPort": "This change depends on customisations in your fork that {upstream} doesn't have.",
                     "checksRed": "A check {upstream} documents failed: {command}.",
                     "tooManyExtraFiles": "The prepared change touches more files than the original change.",
@@ -6920,7 +6920,7 @@
                     "sourceNotMerged": "This change has to be merged into your fork before it can be proposed upstream.",
                     "excludedPath": "This change touches {path}, which {upstream} asks contributors not to change.",
                     "secretDetected": "Something in this change looks like a secret. Remove it before proposing it upstream.",
-                    "notSingleCommit": "Proposing upstream needs a single commit; this change has {count, plural, one {# commit} other {# commits}}.",
+                    "notSingleCommit": "Для пропозиції у вихідний репозиторій потрібен один коміт, а в цій зміні {count, plural, one {# коміт} few {# коміти} many {# комітів} other {# коміту}}.",
                     "fingerprintMismatch": "The change is no longer the one that was approved. Review it and approve it again.",
                     "approvalExpired": "The approval expired before the pull request was opened. Approve it again.",
                     "timedOut": "Preparation took too long.",
@@ -6928,7 +6928,7 @@
                     "publishingOff": "Publishing is switched off in your autonomy settings, so Ever Works didn't open this pull request. Turn publishing on, then propose it again.",
                     "pullRequestsDisabled": "{upstream} has switched pull requests off, so nothing can be opened there right now.",
                     "outsideContributorCap": "{upstream} limits how many pull requests people outside the project can have open at once, and you've reached it. Close or merge one of yours there, then try again.",
-                    "platformCapReached": "Ever Works has opened its daily limit of {count, plural, one {# pull request} other {# pull requests}} on {upstream}. Next one available at {time}.",
+                    "platformCapReached": "Ever Works вичерпав денний ліміт у {upstream}: {count, plural, one {# пул-реквест} few {# пул-реквести} many {# пул-реквестів} other {# пул-реквесту}}. Наступний буде доступний: {time}.",
                     "maintainerOptOut": "{upstream} asks not to receive automated contributions, so Ever Works won't open a pull request there.",
                     "deniedUpstream": "Ever Works has been asked not to open pull requests on {upstream}.",
                     "reportInvalid": "The preparation run didn't report what it found, so nothing was proposed. Try again."
@@ -7017,9 +7017,9 @@
                     "enableBuildWorkflow": "Увімкнути робочий процес збірки"
                 },
                 "editAccessRequired": "Щоб зробити це, потрібен доступ на редагування цієї App Work.",
-                "resultPullRequestMerged": "{count, plural, =1 {Sync pull request merged (1 commit)} other {Sync pull request merged (# commits)}}",
+                "resultPullRequestMerged": "Пул-реквест синхронізації злито ({count, plural, one {# коміт} few {# коміти} many {# комітів} other {# коміту}})",
                 "workflowHold": {
-                    "title": "Upstream changed {count, plural, =1 {1 workflow file} other {# workflow files}}. Nothing was synced.",
+                    "title": "У вихідному репозиторії змінено {count, plural, one {# файл робочого процесу} few {# файли робочих процесів} many {# файлів робочих процесів} other {# файлу робочих процесів}}. Нічого не синхронізовано.",
                     "incomplete": "Upstream's changes are too large to check every file for workflow changes. Nothing was synced.",
                     "explain": "Syncing lets these workflows run in this repository with its secrets. Review the changes first.",
                     "review": "Review the changes",
@@ -7197,7 +7197,7 @@
                         "proposalUpgrade": "Pull request #{number} upgrades to version {version}",
                         "proposalApply": "Pull request #{number} applies version {version}",
                         "baseUnknown": "The version you applied could not be read, so every difference was treated as a conflict and your values were kept.",
-                        "conflicts": "{count, plural, =1 {1 conflict: your value was kept.} other {# conflicts: your values were kept.}}",
+                        "conflicts": "{count, plural, =1 {1 конфлікт: ваше значення збережено.} one {# конфлікт: ваші значення збережено.} few {# конфлікти: ваші значення збережено.} many {# конфліктів: ваші значення збережено.} other {# конфлікту: ваші значення збережено.}}",
                         "noConflicts": "No conflicts: nothing you changed is touched.",
                         "proposed": "the Blueprint proposes {value}",
                         "unchanged": "Your App spec already matches the latest Blueprint version.",
@@ -9285,9 +9285,9 @@
                         "pasteLabel": "Contents",
                         "fileLabel": "Or pick a file:",
                         "preview": "Preview changes",
-                        "import": "{count, plural, =0 {Nothing to import} one {Import # change} other {Import # changes}}",
+                        "import": "{count, plural, =0 {Немає що імпортувати} one {Імпортувати # зміну} few {Імпортувати # зміни} many {Імпортувати # змін} other {Імпортувати # зміни}}",
                         "cancel": "Cancel",
-                        "imported": "{count, plural, =0 {Nothing changed} one {# value imported} other {# values imported}}",
+                        "imported": "{count, plural, =0 {Нічого не змінилося} one {Імпортовано # значення} few {Імпортовано # значення} many {Імпортовано # значень} other {Імпортовано # значення}}",
                         "failed": "Couldn't import: {reason}",
                         "summary": "{add} new · {replace} replaced · {remove} removed · {refused} refused",
                         "undeclared": "The App spec doesn't declare {names}. Remove those lines to import the rest.",
@@ -12194,7 +12194,7 @@
                 "next": "Next"
             },
             "card": {
-                "participants": "{count, plural, =0 {No participants} one {# participant} other {# participants}}",
+                "participants": "{count, plural, =0 {Немає учасників} one {# учасник} few {# учасники} many {# учасників} other {# учасника}}",
                 "durationPrefix": "Duration:",
                 "durationUnknown": "Still open"
             }

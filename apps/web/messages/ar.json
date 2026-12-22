@@ -1729,7 +1729,7 @@
                     "routingLabel": "Execution routing",
                     "routingAccountDefault": "Your account default.",
                     "routingPlatformDefault": "Platform default — nothing is configured for your account yet.",
-                    "routingOverrides": "{count, plural, one {# Work or Goal override takes} other {# Work or Goal overrides take}} precedence for runs in their own scope.",
+                    "routingOverrides": "{count, plural, zero {# إعداد خاص بـ Work أو هدف له} one {إعداد واحد خاص بـ Work أو هدف له} two {إعدادان خاصان بـ Work أو هدف لهما} few {# إعدادات خاصة بـ Work أو هدف لها} many {# إعدادًا خاصًا بـ Work أو هدف له} other {# إعداد خاص بـ Work أو هدف له}} الأولوية في عمليات التشغيل ضمن النطاق نفسه.",
                     "routingUnavailable": "Execution routing could not be loaded right now.",
                     "routingChange": "Change in Settings → Fleet"
                 }
@@ -2319,7 +2319,7 @@
                 "privateCopy": "A private copy isn't connected to {upstream} on GitHub, so it can't propose pull requests there. Use a fork to contribute.",
                 "activeProposal": "This Task already has a proposal. Open it instead of starting another.",
                 "limits": {
-                    "openPerUpstream": "You already have {count, plural, one {# open pull request} other {# open pull requests}} on {upstream}.",
+                    "openPerUpstream": "لديك بالفعل {count, plural, zero {# طلب سحب مفتوح} one {طلب سحب مفتوح واحد} two {طلبا سحب مفتوحان} few {# طلبات سحب مفتوحة} many {# طلب سحب مفتوحًا} other {# طلب سحب مفتوح}} على {upstream}.",
                     "window": "You've reached this limit for now (limit: {count} per 24 hours). Next one available at {time}."
                 }
             },
@@ -2550,8 +2550,8 @@
                     "emptyPreview": "Nothing to preview yet — click here to start writing.",
                     "clickToEdit": "Click to edit",
                     "markdownHint": "Markdown supported, including tables and task lists (GFM).",
-                    "words": "{count, plural, =1 {1 word} other {# words}}",
-                    "characters": "{count, plural, =1 {1 character} other {# characters}}"
+                    "words": "{count, plural, zero {# كلمة} one {كلمة واحدة} two {كلمتان} few {# كلمات} many {# كلمة} other {# كلمة}}",
+                    "characters": "{count, plural, zero {# حرف} one {حرف واحد} two {حرفان} few {# أحرف} many {# حرفًا} other {# حرف}}"
                 },
                 "addBindingTitle": "Add binding",
                 "noBindings": "No bindings yet — attach this Skill to a target below.",
@@ -6650,7 +6650,7 @@
                     }
                 },
                 "entry": {
-                    "itemsSummary": "{added, plural, =0 {} other {# added}} {updated, plural, =0 {} other {# updated}}"
+                    "itemsSummary": "{added, plural, =0 {} one {أُضيف عنصر واحد} two {أُضيف عنصران} few {أُضيفت # عناصر} many {أُضيف # عنصرًا} other {أُضيف # عنصر}} {updated, plural, =0 {} one {حُدّث عنصر واحد} two {حُدّث عنصران} few {حُدّثت # عناصر} many {حُدّث # عنصرًا} other {حُدّث # عنصر}}"
                 }
             },
             "items": {
@@ -7135,7 +7135,7 @@
                     "aiNotAccepted": "{upstream} asks contributors not to submit AI-generated changes.",
                     "dcoRequired": "{upstream} requires you to sign off each commit yourself. Ever Works never adds a sign-off for you.",
                     "tooLarge": "This change is too large to propose upstream ({lines} changed lines; limit {limit}). Split it into smaller Tasks first.",
-                    "rateLimited": "You can open {count, plural, one {# pull request} other {# pull requests}} on {upstream} per day. Next one available at {time}.",
+                    "rateLimited": "يمكنك فتح {count, plural, zero {# طلب سحب} one {طلب سحب واحد} two {طلبي سحب} few {# طلبات سحب} many {# طلب سحب} other {# طلب سحب}} يوميًا على {upstream}. يمكن فتح الطلب التالي في {time}.",
                     "doesNotPort": "This change depends on customisations in your fork that {upstream} doesn't have.",
                     "checksRed": "A check {upstream} documents failed: {command}.",
                     "tooManyExtraFiles": "The prepared change touches more files than the original change.",
@@ -7146,7 +7146,7 @@
                     "sourceNotMerged": "This change has to be merged into your fork before it can be proposed upstream.",
                     "excludedPath": "This change touches {path}, which {upstream} asks contributors not to change.",
                     "secretDetected": "Something in this change looks like a secret. Remove it before proposing it upstream.",
-                    "notSingleCommit": "Proposing upstream needs a single commit; this change has {count, plural, one {# commit} other {# commits}}.",
+                    "notSingleCommit": "يتطلب الاقتراح على المصدر الأصلي commit واحدًا فقط، وهذا التغيير يحتوي على {count, plural, zero {# commit} one {commit واحد} two {اثنين من الـcommits} few {# commits} many {# commit} other {# commit}}.",
                     "fingerprintMismatch": "The change is no longer the one that was approved. Review it and approve it again.",
                     "approvalExpired": "The approval expired before the pull request was opened. Approve it again.",
                     "timedOut": "Preparation took too long.",
@@ -7154,7 +7154,7 @@
                     "publishingOff": "Publishing is switched off in your autonomy settings, so Ever Works didn't open this pull request. Turn publishing on, then propose it again.",
                     "pullRequestsDisabled": "{upstream} has switched pull requests off, so nothing can be opened there right now.",
                     "outsideContributorCap": "{upstream} limits how many pull requests people outside the project can have open at once, and you've reached it. Close or merge one of yours there, then try again.",
-                    "platformCapReached": "Ever Works has opened its daily limit of {count, plural, one {# pull request} other {# pull requests}} on {upstream}. Next one available at {time}.",
+                    "platformCapReached": "بلغ Ever Works حده اليومي وهو {count, plural, zero {# طلب سحب} one {طلب سحب واحد} two {طلبا سحب} few {# طلبات سحب} many {# طلب سحب} other {# طلب سحب}} على {upstream}. يمكن فتح الطلب التالي في {time}.",
                     "maintainerOptOut": "{upstream} asks not to receive automated contributions, so Ever Works won't open a pull request there.",
                     "deniedUpstream": "Ever Works has been asked not to open pull requests on {upstream}.",
                     "reportInvalid": "The preparation run didn't report what it found, so nothing was proposed. Try again."
@@ -7243,9 +7243,9 @@
                     "enableBuildWorkflow": "فعّل سير عمل البناء"
                 },
                 "editAccessRequired": "تحتاج إلى صلاحية التعديل على عمل App هذا للقيام بذلك.",
-                "resultPullRequestMerged": "{count, plural, =1 {Sync pull request merged (1 commit)} other {Sync pull request merged (# commits)}}",
+                "resultPullRequestMerged": "تم دمج طلب السحب الخاص بالمزامنة ({count, plural, zero {# تغيير} one {تغيير واحد} two {تغييران} few {# تغييرات} many {# تغييرًا} other {# تغيير}})",
                 "workflowHold": {
-                    "title": "Upstream changed {count, plural, =1 {1 workflow file} other {# workflow files}}. Nothing was synced.",
+                    "title": "غيّر المصدر الأصلي {count, plural, zero {# ملف سير عمل} one {ملف سير عمل واحدًا} two {ملفي سير عمل} few {# ملفات سير عمل} many {# ملف سير عمل} other {# ملف سير عمل}}. لم تتم مزامنة أي شيء.",
                     "incomplete": "Upstream's changes are too large to check every file for workflow changes. Nothing was synced.",
                     "explain": "Syncing lets these workflows run in this repository with its secrets. Review the changes first.",
                     "review": "Review the changes",
@@ -7423,7 +7423,7 @@
                         "proposalUpgrade": "Pull request #{number} upgrades to version {version}",
                         "proposalApply": "Pull request #{number} applies version {version}",
                         "baseUnknown": "The version you applied could not be read, so every difference was treated as a conflict and your values were kept.",
-                        "conflicts": "{count, plural, =1 {1 conflict: your value was kept.} other {# conflicts: your values were kept.}}",
+                        "conflicts": "{count, plural, zero {# تعارض: تم الاحتفاظ بقيمك.} one {تعارض واحد: تم الاحتفاظ بقيمتك.} two {تعارضان: تم الاحتفاظ بقيمتيك.} few {# تعارضات: تم الاحتفاظ بقيمك.} many {# تعارضًا: تم الاحتفاظ بقيمك.} other {# تعارض: تم الاحتفاظ بقيمك.}}",
                         "noConflicts": "No conflicts: nothing you changed is touched.",
                         "proposed": "the Blueprint proposes {value}",
                         "unchanged": "Your App spec already matches the latest Blueprint version.",
@@ -9511,9 +9511,9 @@
                         "pasteLabel": "Contents",
                         "fileLabel": "Or pick a file:",
                         "preview": "Preview changes",
-                        "import": "{count, plural, =0 {Nothing to import} one {Import # change} other {Import # changes}}",
+                        "import": "{count, plural, =0 {لا شيء للاستيراد} one {استيراد تغيير واحد} two {استيراد تغييرين} few {استيراد # تغييرات} many {استيراد # تغييرًا} other {استيراد # تغيير}}",
                         "cancel": "Cancel",
-                        "imported": "{count, plural, =0 {Nothing changed} one {# value imported} other {# values imported}}",
+                        "imported": "{count, plural, =0 {لم يتغير شيء} one {تم استيراد قيمة واحدة} two {تم استيراد قيمتين} few {تم استيراد # قيم} many {تم استيراد # قيمة} other {تم استيراد # قيمة}}",
                         "failed": "Couldn't import: {reason}",
                         "summary": "{add} new · {replace} replaced · {remove} removed · {refused} refused",
                         "undeclared": "The App spec doesn't declare {names}. Remove those lines to import the rest.",
@@ -12224,7 +12224,7 @@
                 "next": "Next"
             },
             "card": {
-                "participants": "{count, plural, =0 {No participants} one {# participant} other {# participants}}",
+                "participants": "{count, plural, =0 {لا يوجد مشاركون} one {مشارك واحد} two {مشاركان} few {# مشاركين} many {# مشاركًا} other {# مشارك}}",
                 "durationPrefix": "Duration:",
                 "durationUnknown": "Still open"
             }
