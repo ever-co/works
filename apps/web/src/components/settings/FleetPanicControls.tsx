@@ -118,7 +118,7 @@ export function FleetPanicControls({ nodes, onNodesDrained }: FleetPanicControls
                 {t('description')}
             </p>
 
-            <div className="grid gap-3 md:grid-cols-2">
+            <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
                 <div className="p-4 rounded-lg border border-border dark:border-border-dark space-y-3">
                     <p className="text-sm font-medium text-text dark:text-text-dark">
                         {t('drainAll.button')}
