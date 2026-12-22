@@ -13356,35 +13356,35 @@
             "dismiss": "إغلاق"
         },
         "runner": {
-            "label": "Runner",
-            "ariaLabel": "Local runners: {online} of {total} online",
-            "count": "{online} of {total} online",
-            "popoverTitle": "Local runners",
-            "refreshNow": "Refresh now",
-            "refreshCaption": "Refreshes every {seconds}s",
-            "manage": "Manage runners",
-            "staleWarning": "Could not refresh — showing the last known status.",
-            "loadUnavailable": "Job activity is temporarily unavailable.",
+            "label": "المشغّل",
+            "ariaLabel": "المشغّلات المحلية: {online} من {total} متصلة",
+            "count": "{online} من {total} متصلة",
+            "popoverTitle": "المشغّلات المحلية",
+            "refreshNow": "تحديث الآن",
+            "refreshCaption": "يُحدَّث كل {seconds} ث",
+            "manage": "إدارة المشغّلات",
+            "staleWarning": "تعذّر التحديث. المعروض هو آخر حالة معروفة.",
+            "loadUnavailable": "نشاط الوظائف غير متاح مؤقتًا.",
             "summary": {
-                "online": "Running",
-                "busy": "Busy",
-                "offline": "Offline",
-                "none": "None"
+                "online": "يعمل",
+                "busy": "مشغول",
+                "offline": "غير متصل",
+                "none": "لا يوجد"
             },
             "nodeState": {
-                "online": "Online",
-                "busy": "Busy",
-                "offline": "Offline",
-                "paused": "Paused",
-                "disabled": "Disabled",
-                "enrolling": "Enrolling"
+                "online": "متصلة",
+                "busy": "مشغولة",
+                "offline": "غير متصلة",
+                "paused": "متوقفة مؤقتًا",
+                "disabled": "معطّلة",
+                "enrolling": "قيد التسجيل"
             },
             "fields": {
-                "lastSeen": "Last heartbeat",
-                "daemonVersion": "Daemon",
-                "cliVersion": "Agent CLI",
-                "diskFree": "Disk free",
-                "notInstalled": "Not installed"
+                "lastSeen": "آخر نبضة",
+                "daemonVersion": "الخدمة الخلفية",
+                "cliVersion": "أداة CLI للوكيل",
+                "diskFree": "المساحة الحرة على القرص",
+                "notInstalled": "غير مثبّتة"
             },
             "relative": {
                 "second": "منذ {value} ث",

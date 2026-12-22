@@ -13357,34 +13357,34 @@
         },
         "runner": {
             "label": "Runner",
-            "ariaLabel": "Local runners: {online} of {total} online",
-            "count": "{online} of {total} online",
-            "popoverTitle": "Local runners",
-            "refreshNow": "Refresh now",
-            "refreshCaption": "Refreshes every {seconds}s",
-            "manage": "Manage runners",
-            "staleWarning": "Could not refresh — showing the last known status.",
-            "loadUnavailable": "Job activity is temporarily unavailable.",
+            "ariaLabel": "Lokale Runner: {online} von {total} online",
+            "count": "{online} von {total} online",
+            "popoverTitle": "Lokale Runner",
+            "refreshNow": "Jetzt aktualisieren",
+            "refreshCaption": "Wird alle {seconds} s aktualisiert",
+            "manage": "Runner verwalten",
+            "staleWarning": "Aktualisierung nicht möglich: Es wird der letzte bekannte Status angezeigt.",
+            "loadUnavailable": "Die Job-Aktivität ist vorübergehend nicht verfügbar.",
             "summary": {
-                "online": "Running",
-                "busy": "Busy",
+                "online": "Läuft",
+                "busy": "Beschäftigt",
                 "offline": "Offline",
-                "none": "None"
+                "none": "Keiner"
             },
             "nodeState": {
                 "online": "Online",
-                "busy": "Busy",
+                "busy": "Beschäftigt",
                 "offline": "Offline",
-                "paused": "Paused",
-                "disabled": "Disabled",
-                "enrolling": "Enrolling"
+                "paused": "Pausiert",
+                "disabled": "Deaktiviert",
+                "enrolling": "Wird registriert"
             },
             "fields": {
-                "lastSeen": "Last heartbeat",
+                "lastSeen": "Letztes Lebenszeichen",
                 "daemonVersion": "Daemon",
-                "cliVersion": "Agent CLI",
-                "diskFree": "Disk free",
-                "notInstalled": "Not installed"
+                "cliVersion": "Agent-CLI",
+                "diskFree": "Freier Speicher",
+                "notInstalled": "Nicht installiert"
             },
             "relative": {
                 "second": "vor {value} s",

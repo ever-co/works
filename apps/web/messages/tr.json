@@ -13300,17 +13300,17 @@
             "cadence": "every {cadence}"
         },
         "recentTasks": {
-            "title": "Tasks",
-            "add": "Add",
-            "viewAll": "View all ({n}) →",
+            "title": "Görevler",
+            "add": "Ekle",
+            "viewAll": "Tümünü görüntüle ({n}) →",
             "empty": {
-                "title": "No Tasks yet.",
-                "subtitle": "Create one to start tracking work."
+                "title": "Henüz hiç Görev yok.",
+                "subtitle": "İşlerinizi takip etmeye başlamak için bir tane oluşturun."
             },
             "view": {
-                "label": "Switch task view",
-                "list": "List view",
-                "cards": "Card view"
+                "label": "Görev görünümünü değiştir",
+                "list": "Liste görünümü",
+                "cards": "Kart görünümü"
             }
         },
         "adminTenantRuntimeAllowlist": {
@@ -13357,35 +13357,35 @@
             "dismiss": "Kapat"
         },
         "runner": {
-            "label": "Runner",
-            "ariaLabel": "Local runners: {online} of {total} online",
-            "count": "{online} of {total} online",
-            "popoverTitle": "Local runners",
-            "refreshNow": "Refresh now",
-            "refreshCaption": "Refreshes every {seconds}s",
-            "manage": "Manage runners",
-            "staleWarning": "Could not refresh — showing the last known status.",
-            "loadUnavailable": "Job activity is temporarily unavailable.",
+            "label": "Çalıştırıcı",
+            "ariaLabel": "Yerel çalıştırıcılar: {online} / {total} çevrimiçi",
+            "count": "{online} / {total} çevrimiçi",
+            "popoverTitle": "Yerel çalıştırıcılar",
+            "refreshNow": "Şimdi yenile",
+            "refreshCaption": "{seconds} saniyede bir yenilenir",
+            "manage": "Çalıştırıcıları yönet",
+            "staleWarning": "Yenilenemedi. Bilinen son durum gösteriliyor.",
+            "loadUnavailable": "İş etkinliği geçici olarak kullanılamıyor.",
             "summary": {
-                "online": "Running",
-                "busy": "Busy",
-                "offline": "Offline",
-                "none": "None"
+                "online": "Çalışıyor",
+                "busy": "Meşgul",
+                "offline": "Çevrimdışı",
+                "none": "Yok"
             },
             "nodeState": {
-                "online": "Online",
-                "busy": "Busy",
-                "offline": "Offline",
-                "paused": "Paused",
-                "disabled": "Disabled",
-                "enrolling": "Enrolling"
+                "online": "Çevrimiçi",
+                "busy": "Meşgul",
+                "offline": "Çevrimdışı",
+                "paused": "Duraklatıldı",
+                "disabled": "Devre dışı",
+                "enrolling": "Kaydediliyor"
             },
             "fields": {
-                "lastSeen": "Last heartbeat",
-                "daemonVersion": "Daemon",
-                "cliVersion": "Agent CLI",
-                "diskFree": "Disk free",
-                "notInstalled": "Not installed"
+                "lastSeen": "Son yaşam sinyali",
+                "daemonVersion": "Arka plan hizmeti",
+                "cliVersion": "Ajan CLI",
+                "diskFree": "Boş disk",
+                "notInstalled": "Yüklü değil"
             },
             "relative": {
                 "second": "{value} sn önce",

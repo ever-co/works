@@ -13300,17 +13300,17 @@
             "cadence": "every {cadence}"
         },
         "recentTasks": {
-            "title": "Tasks",
-            "add": "Add",
-            "viewAll": "View all ({n}) →",
+            "title": "任务",
+            "add": "添加",
+            "viewAll": "查看全部 ({n}) →",
             "empty": {
-                "title": "No Tasks yet.",
-                "subtitle": "Create one to start tracking work."
+                "title": "还没有任务。",
+                "subtitle": "创建一个任务，开始跟踪工作。"
             },
             "view": {
-                "label": "Switch task view",
-                "list": "List view",
-                "cards": "Card view"
+                "label": "切换任务视图",
+                "list": "列表视图",
+                "cards": "卡片视图"
             }
         },
         "adminTenantRuntimeAllowlist": {
@@ -13357,35 +13357,35 @@
             "dismiss": "关闭"
         },
         "runner": {
-            "label": "Runner",
-            "ariaLabel": "Local runners: {online} of {total} online",
-            "count": "{online} of {total} online",
-            "popoverTitle": "Local runners",
-            "refreshNow": "Refresh now",
-            "refreshCaption": "Refreshes every {seconds}s",
-            "manage": "Manage runners",
-            "staleWarning": "Could not refresh — showing the last known status.",
-            "loadUnavailable": "Job activity is temporarily unavailable.",
+            "label": "运行器",
+            "ariaLabel": "本地运行器：{total} 个中有 {online} 个在线",
+            "count": "{total} 个中有 {online} 个在线",
+            "popoverTitle": "本地运行器",
+            "refreshNow": "立即刷新",
+            "refreshCaption": "每 {seconds} 秒刷新一次",
+            "manage": "管理运行器",
+            "staleWarning": "无法刷新，当前显示上次已知的状态。",
+            "loadUnavailable": "作业活动暂时不可用。",
             "summary": {
-                "online": "Running",
-                "busy": "Busy",
-                "offline": "Offline",
-                "none": "None"
+                "online": "运行中",
+                "busy": "忙碌",
+                "offline": "离线",
+                "none": "无"
             },
             "nodeState": {
-                "online": "Online",
-                "busy": "Busy",
-                "offline": "Offline",
-                "paused": "Paused",
-                "disabled": "Disabled",
-                "enrolling": "Enrolling"
+                "online": "在线",
+                "busy": "忙碌",
+                "offline": "离线",
+                "paused": "已暂停",
+                "disabled": "已禁用",
+                "enrolling": "注册中"
             },
             "fields": {
-                "lastSeen": "Last heartbeat",
-                "daemonVersion": "Daemon",
-                "cliVersion": "Agent CLI",
-                "diskFree": "Disk free",
-                "notInstalled": "Not installed"
+                "lastSeen": "上次心跳",
+                "daemonVersion": "守护进程",
+                "cliVersion": "代理 CLI",
+                "diskFree": "可用磁盘空间",
+                "notInstalled": "未安装"
             },
             "relative": {
                 "second": "{value} 秒前",

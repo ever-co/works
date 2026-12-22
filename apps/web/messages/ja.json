@@ -13300,17 +13300,17 @@
             "cadence": "every {cadence}"
         },
         "recentTasks": {
-            "title": "Tasks",
-            "add": "Add",
-            "viewAll": "View all ({n}) →",
+            "title": "タスク",
+            "add": "追加",
+            "viewAll": "すべて表示 ({n}) →",
             "empty": {
-                "title": "No Tasks yet.",
-                "subtitle": "Create one to start tracking work."
+                "title": "まだタスクがありません。",
+                "subtitle": "作成すると、作業の進み具合を追跡できます。"
             },
             "view": {
-                "label": "Switch task view",
-                "list": "List view",
-                "cards": "Card view"
+                "label": "タスクの表示を切り替え",
+                "list": "リスト表示",
+                "cards": "カード表示"
             }
         },
         "adminTenantRuntimeAllowlist": {
@@ -13357,35 +13357,35 @@
             "dismiss": "閉じる"
         },
         "runner": {
-            "label": "Runner",
-            "ariaLabel": "Local runners: {online} of {total} online",
-            "count": "{online} of {total} online",
-            "popoverTitle": "Local runners",
-            "refreshNow": "Refresh now",
-            "refreshCaption": "Refreshes every {seconds}s",
-            "manage": "Manage runners",
-            "staleWarning": "Could not refresh — showing the last known status.",
-            "loadUnavailable": "Job activity is temporarily unavailable.",
+            "label": "ランナー",
+            "ariaLabel": "ローカルランナー: {total} 台中 {online} 台がオンライン",
+            "count": "{total} 台中 {online} 台がオンライン",
+            "popoverTitle": "ローカルランナー",
+            "refreshNow": "今すぐ更新",
+            "refreshCaption": "{seconds} 秒ごとに更新",
+            "manage": "ランナーを管理",
+            "staleWarning": "更新できませんでした。最後に確認された状態を表示しています。",
+            "loadUnavailable": "ジョブの稼働状況は一時的に確認できません。",
             "summary": {
-                "online": "Running",
-                "busy": "Busy",
-                "offline": "Offline",
-                "none": "None"
+                "online": "稼働中",
+                "busy": "ビジー",
+                "offline": "オフライン",
+                "none": "なし"
             },
             "nodeState": {
-                "online": "Online",
-                "busy": "Busy",
-                "offline": "Offline",
-                "paused": "Paused",
-                "disabled": "Disabled",
-                "enrolling": "Enrolling"
+                "online": "オンライン",
+                "busy": "ビジー",
+                "offline": "オフライン",
+                "paused": "一時停止中",
+                "disabled": "無効",
+                "enrolling": "登録中"
             },
             "fields": {
-                "lastSeen": "Last heartbeat",
-                "daemonVersion": "Daemon",
-                "cliVersion": "Agent CLI",
-                "diskFree": "Disk free",
-                "notInstalled": "Not installed"
+                "lastSeen": "最後のハートビート",
+                "daemonVersion": "デーモン",
+                "cliVersion": "エージェント CLI",
+                "diskFree": "ディスク空き容量",
+                "notInstalled": "未インストール"
             },
             "relative": {
                 "second": "{value}秒前",

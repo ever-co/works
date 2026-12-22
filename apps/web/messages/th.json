@@ -13300,17 +13300,17 @@
             "cadence": "every {cadence}"
         },
         "recentTasks": {
-            "title": "Tasks",
-            "add": "Add",
-            "viewAll": "View all ({n}) →",
+            "title": "งาน",
+            "add": "เพิ่ม",
+            "viewAll": "ดูทั้งหมด ({n}) →",
             "empty": {
-                "title": "No Tasks yet.",
-                "subtitle": "Create one to start tracking work."
+                "title": "ยังไม่มีงาน",
+                "subtitle": "สร้างงานเพื่อเริ่มติดตามความคืบหน้า"
             },
             "view": {
-                "label": "Switch task view",
-                "list": "List view",
-                "cards": "Card view"
+                "label": "สลับมุมมองงาน",
+                "list": "มุมมองรายการ",
+                "cards": "มุมมองการ์ด"
             }
         },
         "adminTenantRuntimeAllowlist": {
@@ -13357,35 +13357,35 @@
             "dismiss": "ปิด"
         },
         "runner": {
-            "label": "Runner",
-            "ariaLabel": "Local runners: {online} of {total} online",
-            "count": "{online} of {total} online",
-            "popoverTitle": "Local runners",
-            "refreshNow": "Refresh now",
-            "refreshCaption": "Refreshes every {seconds}s",
-            "manage": "Manage runners",
-            "staleWarning": "Could not refresh — showing the last known status.",
-            "loadUnavailable": "Job activity is temporarily unavailable.",
+            "label": "รันเนอร์",
+            "ariaLabel": "รันเนอร์ในเครื่อง: ออนไลน์ {online} จาก {total}",
+            "count": "ออนไลน์ {online} จาก {total}",
+            "popoverTitle": "รันเนอร์ในเครื่อง",
+            "refreshNow": "รีเฟรชตอนนี้",
+            "refreshCaption": "รีเฟรชทุก {seconds} วินาที",
+            "manage": "จัดการรันเนอร์",
+            "staleWarning": "ไม่สามารถรีเฟรชได้ กำลังแสดงสถานะล่าสุดที่ทราบ",
+            "loadUnavailable": "ข้อมูลกิจกรรมของงานไม่พร้อมใช้งานชั่วคราว",
             "summary": {
-                "online": "Running",
-                "busy": "Busy",
-                "offline": "Offline",
-                "none": "None"
+                "online": "กำลังทำงาน",
+                "busy": "ไม่ว่าง",
+                "offline": "ออฟไลน์",
+                "none": "ไม่มี"
             },
             "nodeState": {
-                "online": "Online",
-                "busy": "Busy",
-                "offline": "Offline",
-                "paused": "Paused",
-                "disabled": "Disabled",
-                "enrolling": "Enrolling"
+                "online": "ออนไลน์",
+                "busy": "ไม่ว่าง",
+                "offline": "ออฟไลน์",
+                "paused": "หยุดชั่วคราว",
+                "disabled": "ปิดใช้งาน",
+                "enrolling": "กำลังลงทะเบียน"
             },
             "fields": {
-                "lastSeen": "Last heartbeat",
-                "daemonVersion": "Daemon",
-                "cliVersion": "Agent CLI",
-                "diskFree": "Disk free",
-                "notInstalled": "Not installed"
+                "lastSeen": "ฮาร์ตบีตล่าสุด",
+                "daemonVersion": "เดมอน",
+                "cliVersion": "CLI ของเอเจนต์",
+                "diskFree": "พื้นที่ดิสก์ว่าง",
+                "notInstalled": "ไม่ได้ติดตั้ง"
             },
             "relative": {
                 "second": "{value} วินาทีที่แล้ว",

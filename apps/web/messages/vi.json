@@ -13300,17 +13300,17 @@
             "cadence": "every {cadence}"
         },
         "recentTasks": {
-            "title": "Tasks",
-            "add": "Add",
-            "viewAll": "View all ({n}) →",
+            "title": "Task",
+            "add": "Thêm",
+            "viewAll": "Xem tất cả ({n}) →",
             "empty": {
-                "title": "No Tasks yet.",
-                "subtitle": "Create one to start tracking work."
+                "title": "Chưa có Task nào.",
+                "subtitle": "Hãy tạo một Task để bắt đầu theo dõi công việc."
             },
             "view": {
-                "label": "Switch task view",
-                "list": "List view",
-                "cards": "Card view"
+                "label": "Chuyển chế độ xem Task",
+                "list": "Dạng danh sách",
+                "cards": "Dạng thẻ"
             }
         },
         "adminTenantRuntimeAllowlist": {
@@ -13358,34 +13358,34 @@
         },
         "runner": {
             "label": "Runner",
-            "ariaLabel": "Local runners: {online} of {total} online",
-            "count": "{online} of {total} online",
-            "popoverTitle": "Local runners",
-            "refreshNow": "Refresh now",
-            "refreshCaption": "Refreshes every {seconds}s",
-            "manage": "Manage runners",
-            "staleWarning": "Could not refresh — showing the last known status.",
-            "loadUnavailable": "Job activity is temporarily unavailable.",
+            "ariaLabel": "Runner cục bộ: {online} trên {total} đang trực tuyến",
+            "count": "{online} trên {total} đang trực tuyến",
+            "popoverTitle": "Runner cục bộ",
+            "refreshNow": "Làm mới ngay",
+            "refreshCaption": "Làm mới mỗi {seconds} giây",
+            "manage": "Quản lý runner",
+            "staleWarning": "Không thể làm mới, đang hiển thị trạng thái đã biết gần nhất.",
+            "loadUnavailable": "Hoạt động của tác vụ nền tạm thời không khả dụng.",
             "summary": {
-                "online": "Running",
-                "busy": "Busy",
-                "offline": "Offline",
-                "none": "None"
+                "online": "Đang hoạt động",
+                "busy": "Bận",
+                "offline": "Ngoại tuyến",
+                "none": "Không có"
             },
             "nodeState": {
-                "online": "Online",
-                "busy": "Busy",
-                "offline": "Offline",
-                "paused": "Paused",
-                "disabled": "Disabled",
-                "enrolling": "Enrolling"
+                "online": "Trực tuyến",
+                "busy": "Bận",
+                "offline": "Ngoại tuyến",
+                "paused": "Đã tạm dừng",
+                "disabled": "Đã tắt",
+                "enrolling": "Đang đăng ký"
             },
             "fields": {
-                "lastSeen": "Last heartbeat",
+                "lastSeen": "Heartbeat gần nhất",
                 "daemonVersion": "Daemon",
-                "cliVersion": "Agent CLI",
-                "diskFree": "Disk free",
-                "notInstalled": "Not installed"
+                "cliVersion": "CLI của Agent",
+                "diskFree": "Dung lượng đĩa trống",
+                "notInstalled": "Chưa cài đặt"
             },
             "relative": {
                 "second": "{value} giây trước",

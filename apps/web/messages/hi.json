@@ -13300,17 +13300,17 @@
             "cadence": "every {cadence}"
         },
         "recentTasks": {
-            "title": "Tasks",
-            "add": "Add",
-            "viewAll": "View all ({n}) →",
+            "title": "टास्क",
+            "add": "जोड़ें",
+            "viewAll": "सभी देखें ({n}) →",
             "empty": {
-                "title": "No Tasks yet.",
-                "subtitle": "Create one to start tracking work."
+                "title": "अभी तक कोई टास्क नहीं।",
+                "subtitle": "काम ट्रैक करना शुरू करने के लिए एक बनाएँ।"
             },
             "view": {
-                "label": "Switch task view",
-                "list": "List view",
-                "cards": "Card view"
+                "label": "टास्क का दृश्य बदलें",
+                "list": "सूची दृश्य",
+                "cards": "कार्ड दृश्य"
             }
         },
         "adminTenantRuntimeAllowlist": {
@@ -13357,35 +13357,35 @@
             "dismiss": "बंद करें"
         },
         "runner": {
-            "label": "Runner",
-            "ariaLabel": "Local runners: {online} of {total} online",
-            "count": "{online} of {total} online",
-            "popoverTitle": "Local runners",
-            "refreshNow": "Refresh now",
-            "refreshCaption": "Refreshes every {seconds}s",
-            "manage": "Manage runners",
-            "staleWarning": "Could not refresh — showing the last known status.",
-            "loadUnavailable": "Job activity is temporarily unavailable.",
+            "label": "रनर",
+            "ariaLabel": "लोकल रनर: {total} में से {online} ऑनलाइन",
+            "count": "{total} में से {online} ऑनलाइन",
+            "popoverTitle": "लोकल रनर",
+            "refreshNow": "अभी रीफ़्रेश करें",
+            "refreshCaption": "हर {seconds} सेकंड में रीफ़्रेश होता है",
+            "manage": "रनर प्रबंधित करें",
+            "staleWarning": "रीफ़्रेश नहीं हो सका। अंतिम ज्ञात स्थिति दिखाई जा रही है।",
+            "loadUnavailable": "जॉब की गतिविधि कुछ समय के लिए उपलब्ध नहीं है।",
             "summary": {
-                "online": "Running",
-                "busy": "Busy",
-                "offline": "Offline",
-                "none": "None"
+                "online": "चल रहा है",
+                "busy": "व्यस्त",
+                "offline": "ऑफ़लाइन",
+                "none": "कोई नहीं"
             },
             "nodeState": {
-                "online": "Online",
-                "busy": "Busy",
-                "offline": "Offline",
-                "paused": "Paused",
-                "disabled": "Disabled",
-                "enrolling": "Enrolling"
+                "online": "ऑनलाइन",
+                "busy": "व्यस्त",
+                "offline": "ऑफ़लाइन",
+                "paused": "रुका हुआ",
+                "disabled": "अक्षम",
+                "enrolling": "एनरोल हो रहा है"
             },
             "fields": {
-                "lastSeen": "Last heartbeat",
-                "daemonVersion": "Daemon",
-                "cliVersion": "Agent CLI",
-                "diskFree": "Disk free",
-                "notInstalled": "Not installed"
+                "lastSeen": "पिछली हार्टबीट",
+                "daemonVersion": "डेमन",
+                "cliVersion": "एजेंट CLI",
+                "diskFree": "खाली डिस्क",
+                "notInstalled": "इंस्टॉल नहीं है"
             },
             "relative": {
                 "second": "{value} से. पहले",

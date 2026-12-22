@@ -13300,17 +13300,17 @@
             "cadence": "every {cadence}"
         },
         "recentTasks": {
-            "title": "Tasks",
-            "add": "Add",
-            "viewAll": "View all ({n}) →",
+            "title": "작업",
+            "add": "추가",
+            "viewAll": "모두 보기 ({n}) →",
             "empty": {
-                "title": "No Tasks yet.",
-                "subtitle": "Create one to start tracking work."
+                "title": "아직 작업이 없습니다.",
+                "subtitle": "작업을 만들어 업무 추적을 시작하세요."
             },
             "view": {
-                "label": "Switch task view",
-                "list": "List view",
-                "cards": "Card view"
+                "label": "작업 보기 전환",
+                "list": "목록 보기",
+                "cards": "카드 보기"
             }
         },
         "adminTenantRuntimeAllowlist": {
@@ -13357,35 +13357,35 @@
             "dismiss": "닫기"
         },
         "runner": {
-            "label": "Runner",
-            "ariaLabel": "Local runners: {online} of {total} online",
-            "count": "{online} of {total} online",
-            "popoverTitle": "Local runners",
-            "refreshNow": "Refresh now",
-            "refreshCaption": "Refreshes every {seconds}s",
-            "manage": "Manage runners",
-            "staleWarning": "Could not refresh — showing the last known status.",
-            "loadUnavailable": "Job activity is temporarily unavailable.",
+            "label": "러너",
+            "ariaLabel": "로컬 러너: {total}대 중 {online}대 온라인",
+            "count": "{total}대 중 {online}대 온라인",
+            "popoverTitle": "로컬 러너",
+            "refreshNow": "지금 새로 고침",
+            "refreshCaption": "{seconds}초마다 새로 고침",
+            "manage": "러너 관리",
+            "staleWarning": "새로 고칠 수 없습니다. 마지막으로 확인된 상태를 표시합니다.",
+            "loadUnavailable": "작업 활동을 일시적으로 확인할 수 없습니다.",
             "summary": {
-                "online": "Running",
-                "busy": "Busy",
-                "offline": "Offline",
-                "none": "None"
+                "online": "작동 중",
+                "busy": "사용 중",
+                "offline": "오프라인",
+                "none": "없음"
             },
             "nodeState": {
-                "online": "Online",
-                "busy": "Busy",
-                "offline": "Offline",
-                "paused": "Paused",
-                "disabled": "Disabled",
-                "enrolling": "Enrolling"
+                "online": "온라인",
+                "busy": "사용 중",
+                "offline": "오프라인",
+                "paused": "일시 중지됨",
+                "disabled": "비활성화됨",
+                "enrolling": "등록 중"
             },
             "fields": {
-                "lastSeen": "Last heartbeat",
-                "daemonVersion": "Daemon",
-                "cliVersion": "Agent CLI",
-                "diskFree": "Disk free",
-                "notInstalled": "Not installed"
+                "lastSeen": "마지막 하트비트",
+                "daemonVersion": "데몬",
+                "cliVersion": "에이전트 CLI",
+                "diskFree": "디스크 여유 공간",
+                "notInstalled": "설치되지 않음"
             },
             "relative": {
                 "second": "{value}초 전",

@@ -13300,17 +13300,17 @@
             "cadence": "every {cadence}"
         },
         "recentTasks": {
-            "title": "Tasks",
-            "add": "Add",
-            "viewAll": "View all ({n}) →",
+            "title": "Завдання",
+            "add": "Додати",
+            "viewAll": "Переглянути всі ({n}) →",
             "empty": {
-                "title": "No Tasks yet.",
-                "subtitle": "Create one to start tracking work."
+                "title": "Ще немає завдань.",
+                "subtitle": "Створіть перше, щоб почати відстежувати роботу."
             },
             "view": {
-                "label": "Switch task view",
-                "list": "List view",
-                "cards": "Card view"
+                "label": "Перемкнути вигляд завдань",
+                "list": "Вигляд списком",
+                "cards": "Вигляд картками"
             }
         },
         "adminTenantRuntimeAllowlist": {
@@ -13357,35 +13357,35 @@
             "dismiss": "Закрити"
         },
         "runner": {
-            "label": "Runner",
-            "ariaLabel": "Local runners: {online} of {total} online",
-            "count": "{online} of {total} online",
-            "popoverTitle": "Local runners",
-            "refreshNow": "Refresh now",
-            "refreshCaption": "Refreshes every {seconds}s",
-            "manage": "Manage runners",
-            "staleWarning": "Could not refresh — showing the last known status.",
-            "loadUnavailable": "Job activity is temporarily unavailable.",
+            "label": "Раннер",
+            "ariaLabel": "Локальні раннери: онлайн {online} з {total}",
+            "count": "Онлайн {online} з {total}",
+            "popoverTitle": "Локальні раннери",
+            "refreshNow": "Оновити зараз",
+            "refreshCaption": "Оновлюється кожні {seconds} с",
+            "manage": "Керувати раннерами",
+            "staleWarning": "Не вдалося оновити. Показано останній відомий стан.",
+            "loadUnavailable": "Дані про активність завдань тимчасово недоступні.",
             "summary": {
-                "online": "Running",
-                "busy": "Busy",
-                "offline": "Offline",
-                "none": "None"
+                "online": "Працює",
+                "busy": "Зайнятий",
+                "offline": "Офлайн",
+                "none": "Немає"
             },
             "nodeState": {
-                "online": "Online",
-                "busy": "Busy",
-                "offline": "Offline",
-                "paused": "Paused",
-                "disabled": "Disabled",
-                "enrolling": "Enrolling"
+                "online": "Онлайн",
+                "busy": "Зайнятий",
+                "offline": "Офлайн",
+                "paused": "Призупинено",
+                "disabled": "Вимкнено",
+                "enrolling": "Реєструється"
             },
             "fields": {
-                "lastSeen": "Last heartbeat",
-                "daemonVersion": "Daemon",
-                "cliVersion": "Agent CLI",
-                "diskFree": "Disk free",
-                "notInstalled": "Not installed"
+                "lastSeen": "Останній сигнал активності",
+                "daemonVersion": "Демон",
+                "cliVersion": "CLI агента",
+                "diskFree": "Вільно на диску",
+                "notInstalled": "Не встановлено"
             },
             "relative": {
                 "second": "{value} с тому",

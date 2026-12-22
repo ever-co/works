@@ -13357,34 +13357,34 @@
         },
         "runner": {
             "label": "Runner",
-            "ariaLabel": "Local runners: {online} of {total} online",
-            "count": "{online} of {total} online",
-            "popoverTitle": "Local runners",
-            "refreshNow": "Refresh now",
-            "refreshCaption": "Refreshes every {seconds}s",
-            "manage": "Manage runners",
-            "staleWarning": "Could not refresh — showing the last known status.",
-            "loadUnavailable": "Job activity is temporarily unavailable.",
+            "ariaLabel": "Локални runner-и: онлайн {online} от {total}",
+            "count": "Онлайн {online} от {total}",
+            "popoverTitle": "Локални runner-и",
+            "refreshNow": "Опресни сега",
+            "refreshCaption": "Опреснява се на всеки {seconds} сек",
+            "manage": "Управление на runner-ите",
+            "staleWarning": "Опресняването не успя. Показва се последното известно състояние.",
+            "loadUnavailable": "Данните за активността на заданията временно не са налични.",
             "summary": {
-                "online": "Running",
-                "busy": "Busy",
-                "offline": "Offline",
-                "none": "None"
+                "online": "Работи",
+                "busy": "Зает",
+                "offline": "Офлайн",
+                "none": "Няма"
             },
             "nodeState": {
-                "online": "Online",
-                "busy": "Busy",
-                "offline": "Offline",
-                "paused": "Paused",
-                "disabled": "Disabled",
-                "enrolling": "Enrolling"
+                "online": "Онлайн",
+                "busy": "Зает",
+                "offline": "Офлайн",
+                "paused": "На пауза",
+                "disabled": "Деактивиран",
+                "enrolling": "Регистрира се"
             },
             "fields": {
-                "lastSeen": "Last heartbeat",
-                "daemonVersion": "Daemon",
-                "cliVersion": "Agent CLI",
-                "diskFree": "Disk free",
-                "notInstalled": "Not installed"
+                "lastSeen": "Последен сигнал за активност",
+                "daemonVersion": "Демон",
+                "cliVersion": "CLI на агента",
+                "diskFree": "Свободно на диска",
+                "notInstalled": "Не е инсталиран"
             },
             "relative": {
                 "second": "преди {value} сек",

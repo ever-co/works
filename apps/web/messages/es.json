@@ -13357,34 +13357,34 @@
         },
         "runner": {
             "label": "Runner",
-            "ariaLabel": "Local runners: {online} of {total} online",
-            "count": "{online} of {total} online",
-            "popoverTitle": "Local runners",
-            "refreshNow": "Refresh now",
-            "refreshCaption": "Refreshes every {seconds}s",
-            "manage": "Manage runners",
-            "staleWarning": "Could not refresh — showing the last known status.",
-            "loadUnavailable": "Job activity is temporarily unavailable.",
+            "ariaLabel": "Runners locales: {online} de {total} en línea",
+            "count": "{online} de {total} en línea",
+            "popoverTitle": "Runners locales",
+            "refreshNow": "Actualizar ahora",
+            "refreshCaption": "Se actualiza cada {seconds} s",
+            "manage": "Gestionar runners",
+            "staleWarning": "No se pudo actualizar: se muestra el último estado conocido.",
+            "loadUnavailable": "La actividad de los jobs no está disponible temporalmente.",
             "summary": {
-                "online": "Running",
-                "busy": "Busy",
-                "offline": "Offline",
-                "none": "None"
+                "online": "En ejecución",
+                "busy": "Ocupado",
+                "offline": "Sin conexión",
+                "none": "Ninguno"
             },
             "nodeState": {
-                "online": "Online",
-                "busy": "Busy",
-                "offline": "Offline",
-                "paused": "Paused",
-                "disabled": "Disabled",
-                "enrolling": "Enrolling"
+                "online": "En línea",
+                "busy": "Ocupado",
+                "offline": "Sin conexión",
+                "paused": "En pausa",
+                "disabled": "Deshabilitado",
+                "enrolling": "Inscribiéndose"
             },
             "fields": {
-                "lastSeen": "Last heartbeat",
+                "lastSeen": "Último pulso",
                 "daemonVersion": "Daemon",
-                "cliVersion": "Agent CLI",
-                "diskFree": "Disk free",
-                "notInstalled": "Not installed"
+                "cliVersion": "CLI de agente",
+                "diskFree": "Disco libre",
+                "notInstalled": "No instalado"
             },
             "relative": {
                 "second": "hace {value} s",

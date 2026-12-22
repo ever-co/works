@@ -13300,17 +13300,17 @@
             "cadence": "every {cadence}"
         },
         "recentTasks": {
-            "title": "Tasks",
-            "add": "Add",
-            "viewAll": "View all ({n}) →",
+            "title": "Tugas",
+            "add": "Tambah",
+            "viewAll": "Lihat semua ({n}) →",
             "empty": {
-                "title": "No Tasks yet.",
-                "subtitle": "Create one to start tracking work."
+                "title": "Belum ada Tugas.",
+                "subtitle": "Buat satu untuk mulai melacak pekerjaan."
             },
             "view": {
-                "label": "Switch task view",
-                "list": "List view",
-                "cards": "Card view"
+                "label": "Ganti tampilan tugas",
+                "list": "Tampilan daftar",
+                "cards": "Tampilan kartu"
             }
         },
         "adminTenantRuntimeAllowlist": {
@@ -13358,34 +13358,34 @@
         },
         "runner": {
             "label": "Runner",
-            "ariaLabel": "Local runners: {online} of {total} online",
-            "count": "{online} of {total} online",
-            "popoverTitle": "Local runners",
-            "refreshNow": "Refresh now",
-            "refreshCaption": "Refreshes every {seconds}s",
-            "manage": "Manage runners",
-            "staleWarning": "Could not refresh — showing the last known status.",
-            "loadUnavailable": "Job activity is temporarily unavailable.",
+            "ariaLabel": "Runner lokal: {online} dari {total} terhubung",
+            "count": "{online} dari {total} terhubung",
+            "popoverTitle": "Runner lokal",
+            "refreshNow": "Segarkan sekarang",
+            "refreshCaption": "Diperbarui setiap {seconds} detik",
+            "manage": "Kelola runner",
+            "staleWarning": "Tidak dapat menyegarkan. Menampilkan status terakhir yang diketahui.",
+            "loadUnavailable": "Aktivitas pekerjaan untuk sementara tidak tersedia.",
             "summary": {
-                "online": "Running",
-                "busy": "Busy",
-                "offline": "Offline",
-                "none": "None"
+                "online": "Berjalan",
+                "busy": "Sibuk",
+                "offline": "Terputus",
+                "none": "Tidak ada"
             },
             "nodeState": {
-                "online": "Online",
-                "busy": "Busy",
-                "offline": "Offline",
-                "paused": "Paused",
-                "disabled": "Disabled",
-                "enrolling": "Enrolling"
+                "online": "Terhubung",
+                "busy": "Sibuk",
+                "offline": "Terputus",
+                "paused": "Dijeda",
+                "disabled": "Dinonaktifkan",
+                "enrolling": "Mendaftar"
             },
             "fields": {
-                "lastSeen": "Last heartbeat",
+                "lastSeen": "Sinyal aktif terakhir",
                 "daemonVersion": "Daemon",
-                "cliVersion": "Agent CLI",
-                "diskFree": "Disk free",
-                "notInstalled": "Not installed"
+                "cliVersion": "CLI agen",
+                "diskFree": "Sisa disk",
+                "notInstalled": "Tidak terinstal"
             },
             "relative": {
                 "second": "{value} dtk lalu",

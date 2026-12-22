@@ -13357,34 +13357,34 @@
         },
         "runner": {
             "label": "Runner",
-            "ariaLabel": "Local runners: {online} of {total} online",
-            "count": "{online} of {total} online",
-            "popoverTitle": "Local runners",
-            "refreshNow": "Refresh now",
-            "refreshCaption": "Refreshes every {seconds}s",
-            "manage": "Manage runners",
-            "staleWarning": "Could not refresh — showing the last known status.",
-            "loadUnavailable": "Job activity is temporarily unavailable.",
+            "ariaLabel": "Runners locaux : {online} sur {total} en ligne",
+            "count": "{online} sur {total} en ligne",
+            "popoverTitle": "Runners locaux",
+            "refreshNow": "Actualiser maintenant",
+            "refreshCaption": "Actualisation toutes les {seconds} s",
+            "manage": "Gérer les runners",
+            "staleWarning": "Actualisation impossible : le dernier état connu est affiché.",
+            "loadUnavailable": "L’activité des jobs est temporairement indisponible.",
             "summary": {
-                "online": "Running",
-                "busy": "Busy",
-                "offline": "Offline",
-                "none": "None"
+                "online": "En cours",
+                "busy": "Occupé",
+                "offline": "Hors ligne",
+                "none": "Aucun"
             },
             "nodeState": {
-                "online": "Online",
-                "busy": "Busy",
-                "offline": "Offline",
-                "paused": "Paused",
-                "disabled": "Disabled",
-                "enrolling": "Enrolling"
+                "online": "En ligne",
+                "busy": "Occupé",
+                "offline": "Hors ligne",
+                "paused": "En pause",
+                "disabled": "Désactivé",
+                "enrolling": "Inscription en cours"
             },
             "fields": {
-                "lastSeen": "Last heartbeat",
+                "lastSeen": "Dernier signal de vie",
                 "daemonVersion": "Daemon",
-                "cliVersion": "Agent CLI",
-                "diskFree": "Disk free",
-                "notInstalled": "Not installed"
+                "cliVersion": "CLI d’agent",
+                "diskFree": "Disque libre",
+                "notInstalled": "Non installé"
             },
             "relative": {
                 "second": "il y a {value} s",

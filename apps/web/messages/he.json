@@ -13357,34 +13357,34 @@
         },
         "runner": {
             "label": "Runner",
-            "ariaLabel": "Local runners: {online} of {total} online",
-            "count": "{online} of {total} online",
-            "popoverTitle": "Local runners",
-            "refreshNow": "Refresh now",
-            "refreshCaption": "Refreshes every {seconds}s",
-            "manage": "Manage runners",
-            "staleWarning": "Could not refresh — showing the last known status.",
-            "loadUnavailable": "Job activity is temporarily unavailable.",
+            "ariaLabel": "runners מקומיים: {online} מתוך {total} מחוברים",
+            "count": "{online} מתוך {total} מחוברים",
+            "popoverTitle": "runners מקומיים",
+            "refreshNow": "רענן עכשיו",
+            "refreshCaption": "מתרענן כל {seconds} שנ׳",
+            "manage": "ניהול runners",
+            "staleWarning": "לא ניתן היה לרענן. מוצג המצב הידוע האחרון.",
+            "loadUnavailable": "פעילות ה-Jobs אינה זמינה כרגע.",
             "summary": {
-                "online": "Running",
-                "busy": "Busy",
-                "offline": "Offline",
-                "none": "None"
+                "online": "פועל",
+                "busy": "עסוק",
+                "offline": "מנותק",
+                "none": "אין"
             },
             "nodeState": {
-                "online": "Online",
-                "busy": "Busy",
-                "offline": "Offline",
-                "paused": "Paused",
-                "disabled": "Disabled",
-                "enrolling": "Enrolling"
+                "online": "מחובר",
+                "busy": "עסוק",
+                "offline": "מנותק",
+                "paused": "מושהה",
+                "disabled": "מושבת",
+                "enrolling": "בהרשמה"
             },
             "fields": {
-                "lastSeen": "Last heartbeat",
+                "lastSeen": "פעימת הלב האחרונה",
                 "daemonVersion": "Daemon",
-                "cliVersion": "Agent CLI",
-                "diskFree": "Disk free",
-                "notInstalled": "Not installed"
+                "cliVersion": "CLI של הסוכן",
+                "diskFree": "מקום פנוי בדיסק",
+                "notInstalled": "לא מותקן"
             },
             "relative": {
                 "second": "לפני {value} שנ׳",

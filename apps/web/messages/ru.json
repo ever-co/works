@@ -13300,17 +13300,17 @@
             "cadence": "every {cadence}"
         },
         "recentTasks": {
-            "title": "Tasks",
-            "add": "Add",
-            "viewAll": "View all ({n}) →",
+            "title": "Задачи",
+            "add": "Добавить",
+            "viewAll": "Показать все ({n}) →",
             "empty": {
-                "title": "No Tasks yet.",
-                "subtitle": "Create one to start tracking work."
+                "title": "Пока нет задач.",
+                "subtitle": "Создайте первую, чтобы начать отслеживать работу."
             },
             "view": {
-                "label": "Switch task view",
-                "list": "List view",
-                "cards": "Card view"
+                "label": "Переключить вид задач",
+                "list": "Вид списком",
+                "cards": "Вид карточками"
             }
         },
         "adminTenantRuntimeAllowlist": {
@@ -13357,35 +13357,35 @@
             "dismiss": "Закрыть"
         },
         "runner": {
-            "label": "Runner",
-            "ariaLabel": "Local runners: {online} of {total} online",
-            "count": "{online} of {total} online",
-            "popoverTitle": "Local runners",
-            "refreshNow": "Refresh now",
-            "refreshCaption": "Refreshes every {seconds}s",
-            "manage": "Manage runners",
-            "staleWarning": "Could not refresh — showing the last known status.",
-            "loadUnavailable": "Job activity is temporarily unavailable.",
+            "label": "Раннер",
+            "ariaLabel": "Локальные раннеры: в сети {online} из {total}",
+            "count": "В сети {online} из {total}",
+            "popoverTitle": "Локальные раннеры",
+            "refreshNow": "Обновить сейчас",
+            "refreshCaption": "Обновляется каждые {seconds} с",
+            "manage": "Управление раннерами",
+            "staleWarning": "Не удалось обновить. Показано последнее известное состояние.",
+            "loadUnavailable": "Данные об активности заданий временно недоступны.",
             "summary": {
-                "online": "Running",
-                "busy": "Busy",
-                "offline": "Offline",
-                "none": "None"
+                "online": "Работает",
+                "busy": "Занят",
+                "offline": "Не в сети",
+                "none": "Нет"
             },
             "nodeState": {
-                "online": "Online",
-                "busy": "Busy",
-                "offline": "Offline",
-                "paused": "Paused",
-                "disabled": "Disabled",
-                "enrolling": "Enrolling"
+                "online": "В сети",
+                "busy": "Занят",
+                "offline": "Не в сети",
+                "paused": "Приостановлен",
+                "disabled": "Отключён",
+                "enrolling": "Регистрация"
             },
             "fields": {
-                "lastSeen": "Last heartbeat",
-                "daemonVersion": "Daemon",
-                "cliVersion": "Agent CLI",
-                "diskFree": "Disk free",
-                "notInstalled": "Not installed"
+                "lastSeen": "Последний сигнал активности",
+                "daemonVersion": "Демон",
+                "cliVersion": "CLI агента",
+                "diskFree": "Свободно на диске",
+                "notInstalled": "Не установлен"
             },
             "relative": {
                 "second": "{value} с назад",

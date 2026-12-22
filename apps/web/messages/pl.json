@@ -13300,17 +13300,17 @@
             "cadence": "every {cadence}"
         },
         "recentTasks": {
-            "title": "Tasks",
-            "add": "Add",
-            "viewAll": "View all ({n}) →",
+            "title": "Zadania",
+            "add": "Dodaj",
+            "viewAll": "Zobacz wszystkie ({n}) →",
             "empty": {
-                "title": "No Tasks yet.",
-                "subtitle": "Create one to start tracking work."
+                "title": "Brak Zadań.",
+                "subtitle": "Utwórz pierwsze, aby zacząć śledzić pracę."
             },
             "view": {
-                "label": "Switch task view",
-                "list": "List view",
-                "cards": "Card view"
+                "label": "Przełącz widok zadań",
+                "list": "Widok listy",
+                "cards": "Widok kart"
             }
         },
         "adminTenantRuntimeAllowlist": {
@@ -13358,34 +13358,34 @@
         },
         "runner": {
             "label": "Runner",
-            "ariaLabel": "Local runners: {online} of {total} online",
-            "count": "{online} of {total} online",
-            "popoverTitle": "Local runners",
-            "refreshNow": "Refresh now",
-            "refreshCaption": "Refreshes every {seconds}s",
-            "manage": "Manage runners",
-            "staleWarning": "Could not refresh — showing the last known status.",
-            "loadUnavailable": "Job activity is temporarily unavailable.",
+            "ariaLabel": "Lokalne runnery: połączone {online} z {total}",
+            "count": "Połączone: {online} z {total}",
+            "popoverTitle": "Lokalne runnery",
+            "refreshNow": "Odśwież teraz",
+            "refreshCaption": "Odświeża się co {seconds} s",
+            "manage": "Zarządzaj runnerami",
+            "staleWarning": "Nie udało się odświeżyć. Wyświetlany jest ostatni znany stan.",
+            "loadUnavailable": "Dane o aktywności zadań są chwilowo niedostępne.",
             "summary": {
-                "online": "Running",
-                "busy": "Busy",
-                "offline": "Offline",
-                "none": "None"
+                "online": "Działa",
+                "busy": "Zajęty",
+                "offline": "Rozłączony",
+                "none": "Brak"
             },
             "nodeState": {
-                "online": "Online",
-                "busy": "Busy",
-                "offline": "Offline",
-                "paused": "Paused",
-                "disabled": "Disabled",
-                "enrolling": "Enrolling"
+                "online": "Połączony",
+                "busy": "Zajęty",
+                "offline": "Rozłączony",
+                "paused": "Wstrzymany",
+                "disabled": "Wyłączony",
+                "enrolling": "Rejestrowanie"
             },
             "fields": {
-                "lastSeen": "Last heartbeat",
-                "daemonVersion": "Daemon",
-                "cliVersion": "Agent CLI",
-                "diskFree": "Disk free",
-                "notInstalled": "Not installed"
+                "lastSeen": "Ostatni sygnał aktywności",
+                "daemonVersion": "Demon",
+                "cliVersion": "CLI agenta",
+                "diskFree": "Wolne miejsce na dysku",
+                "notInstalled": "Nie zainstalowano"
             },
             "relative": {
                 "second": "{value} s temu",
