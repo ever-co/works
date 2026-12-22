@@ -16,6 +16,7 @@
                 "invalidState": "Неверное состояние авторизации. Пожалуйста, попробуйте войти снова.",
                 "unsupportedProvider": "Этот провайдер аутентификации не поддерживается.",
                 "providerConflict": "Аккаунт этого провайдера уже связан с другим пользователем. Пожалуйста, используйте другой аккаунт или обратитесь в поддержку, если это неожиданно.",
+                "existingAccountUnverified": "Аккаунт с этим адресом электронной почты уже существует, но адрес так и не был подтверждён, поэтому мы не можем привязать к нему этот вход. Если аккаунт создали вы, войдите тем же способом, что и тогда. Если нет, обратитесь в службу поддержки.",
                 "callbackFailed": "Не удалось завершить аутентификацию. Пожалуйста, попробуйте снова."
             },
             "resetPassword": {
@@ -101,40 +102,45 @@
                 "canLogin": "Теперь вы можете войти с новым паролем."
             },
             "tabs": {
-                "password": "Password",
-                "magicLink": "Email me a link"
+                "password": "Пароль",
+                "magicLink": "Ссылка на почту"
             },
             "magicLink": {
-                "subtitle": "We'll email you a one-time link to sign in. No password needed.",
-                "worksWhenUnverified": "Opening the link proves you own the address, so this works even if you haven't confirmed your email yet.",
+                "subtitle": "Мы отправим вам на почту одноразовую ссылку для входа. Пароль не нужен.",
+                "worksWhenUnverified": "Открыв ссылку, вы подтверждаете, что адрес принадлежит вам, поэтому этот способ работает, даже если вы ещё не подтвердили свою почту.",
                 "form": {
-                    "submit": "Send magic link",
-                    "submitting": "Sending..."
+                    "submit": "Отправить ссылку для входа",
+                    "submitting": "Отправка..."
                 },
                 "success": {
-                    "title": "Check your inbox",
-                    "message": "If an account exists for {email}, we just sent a sign-in link. It expires in 15 minutes.",
-                    "resend": "Send another link"
+                    "title": "Проверьте почту",
+                    "message": "Если аккаунт для {email} существует, мы только что отправили ссылку для входа. Она действует 15 минут.",
+                    "resend": "Отправить ещё одну ссылку"
                 },
                 "errors": {
-                    "failed": "We couldn't send the magic link. Please try again."
+                    "failed": "Не удалось отправить ссылку для входа. Попробуйте снова."
                 },
                 "redeem": {
-                    "title": "Signing you in",
-                    "loading": "Verifying your magic link...",
-                    "errorTitle": "This link can't be used",
-                    "errorSubtitle": "We couldn't sign you in with that link.",
-                    "errorBody": "Your magic link is invalid or has expired. Magic links can only be used once and stay valid for 15 minutes.",
-                    "requestNewLink": "Send a new link",
-                    "missingToken": "This magic link is missing a token. Request a new one to continue."
+                    "title": "Выполняется вход",
+                    "loading": "Проверка ссылки для входа...",
+                    "errorTitle": "Эту ссылку нельзя использовать",
+                    "errorSubtitle": "Не удалось войти по этой ссылке.",
+                    "errorBody": "Ссылка для входа недействительна, или срок её действия истёк. Каждую ссылку для входа можно использовать только один раз, она действует 15 минут.",
+                    "requestNewLink": "Отправить новую ссылку",
+                    "missingToken": "В этой ссылке для входа отсутствует токен. Запросите новую, чтобы продолжить."
                 }
+            },
+            "accountDeleted": "Ваш аккаунт удалён. Мы отправили подтверждение на ваш адрес электронной почты.",
+            "deleteAccount": {
+                "text": "Хотите удалить свой аккаунт?",
+                "link": "Запросить ссылку для удаления"
             }
         },
         "forgotPassword": {
             "title": "Забыли пароль?",
             "subtitle": "Не волнуйтесь, мы отправим вам инструкции для сброса",
-            "successTitle": "Check your email",
-            "successSubtitle": "If an account exists for that address, password reset instructions are on their way",
+            "successTitle": "Проверьте почту",
+            "successSubtitle": "Если аккаунт с этим адресом существует, инструкции для сброса пароля уже в пути",
             "form": {
                 "email": {
                     "label": "Адрес email",
@@ -144,8 +150,8 @@
                 "submitting": "Отправка..."
             },
             "success": {
-                "title": "Reset instructions sent — if the account exists",
-                "message": "If an account exists for {email}, we have sent password reset instructions there. Nothing arrives if the address is not registered, so double-check it for typos.",
+                "title": "Инструкции для сброса отправлены, если аккаунт существует",
+                "message": "Если аккаунт для {email} существует, мы отправили на этот адрес инструкции для сброса пароля. Если адрес не зарегистрирован, письмо не придёт, поэтому проверьте, нет ли в нём опечаток.",
                 "checkSpam": "Если вы не видите email, проверьте папку спама."
             },
             "errors": {
@@ -195,10 +201,10 @@
                 "invalidLink": "Недействительная ссылка для сброса",
                 "missingTokenMessage": "Ссылка для сброса пароля недействительна или неполна. Пожалуйста, запросите новый сброс пароля.",
                 "requestNewLink": "Запросить новую ссылку для сброса",
-                "expiredToken": "This password reset link has expired. Reset links are valid for one hour — request a new one to continue.",
-                "invalidToken": "This password reset link is no longer valid. It may have already been used, or a newer link may have replaced it. Request a new one to continue.",
-                "rateLimited": "Too many attempts in a short time. Wait about a minute and try again — your reset link has not been used up.",
-                "upstream": "Something went wrong on our end, not with your link. Wait a moment and try again; if your new password already works, sign in with it instead."
+                "expiredToken": "Срок действия этой ссылки для сброса пароля истёк. Ссылки для сброса действуют один час. Запросите новую, чтобы продолжить.",
+                "invalidToken": "Эта ссылка для сброса пароля больше не действует. Возможно, её уже использовали или её заменила более новая ссылка. Запросите новую, чтобы продолжить.",
+                "rateLimited": "Слишком много попыток за короткое время. Подождите около минуты и попробуйте снова: ваша ссылка для сброса ещё не использована.",
+                "upstream": "Ошибка произошла на нашей стороне, с вашей ссылкой всё в порядке. Немного подождите и попробуйте снова. Если новый пароль уже работает, войдите с ним."
             },
             "backToLogin": "Назад к входу"
         },
@@ -208,8 +214,8 @@
             "form": {
                 "name": {
                     "label": "Полное имя",
-                    "placeholder": "John Doe",
-                    "hint": "Must be at least {length} characters"
+                    "placeholder": "Иван Иванов",
+                    "hint": "Минимальное количество символов: {length}"
                 },
                 "email": {
                     "label": "Адрес email",
@@ -229,7 +235,7 @@
                     "termsLink": "Условиями использования",
                     "and": "и",
                     "privacyLink": "Политикой конфиденциальности",
-                    "required": "Please accept the Terms of Service and Privacy Policy first"
+                    "required": "Сначала примите Условия использования и Политику конфиденциальности"
                 },
                 "submit": "Создать аккаунт",
                 "submitting": "Создание аккаунта..."
@@ -247,41 +253,41 @@
                 "passwordsDoNotMatch": "Пароли не совпадают",
                 "passwordTooShort": "Пароль должен содержать минимум 8 символов",
                 "generic": "Произошла ошибка. Пожалуйста, попробуйте снова.",
-                "termsNotAccepted": "Please accept the Terms of Service and Privacy Policy to continue.",
+                "termsNotAccepted": "Чтобы продолжить, примите Условия использования и Политику конфиденциальности.",
                 "termsUnavailable": {
-                    "title": "Terms could not be loaded",
-                    "message": "We could not load the Terms of Service and Privacy Policy you need to accept, so account creation is paused. Please try again in a moment.",
-                    "retry": "Try again"
+                    "title": "Не удалось загрузить условия",
+                    "message": "Не удалось загрузить Условия использования и Политику конфиденциальности, которые нужно принять, поэтому создание аккаунта приостановлено. Попробуйте снова через некоторое время.",
+                    "retry": "Повторить"
                 }
             }
         },
         "resendVerification": {
-            "title": "Resend verification email",
-            "subtitle": "Enter your email address and we'll send a fresh verification link",
+            "title": "Отправить письмо для подтверждения ещё раз",
+            "subtitle": "Введите свой адрес электронной почты, и мы отправим новую ссылку для подтверждения",
             "form": {
                 "email": {
-                    "label": "Email address",
-                    "placeholder": "Enter your email"
+                    "label": "Адрес электронной почты",
+                    "placeholder": "Введите ваш email"
                 },
-                "submit": "Send verification email",
-                "submitting": "Sending..."
+                "submit": "Отправить письмо для подтверждения",
+                "submitting": "Отправка..."
             },
-            "successTitle": "Check your email",
-            "successSubtitle": "If that address still needs verifying, a new link is on its way",
+            "successTitle": "Проверьте почту",
+            "successSubtitle": "Если этот адрес ещё нужно подтвердить, новая ссылка уже в пути",
             "success": {
-                "title": "Verification link sent — if the account needs one",
-                "message": "If an account exists for {email} and is not yet verified, we have sent a new verification link there. Nothing arrives if the address is not registered or is already verified, so double-check it for typos.",
-                "checkSpam": "If you don't see the email, check your spam folder.",
-                "linkExpiry": "Verification links are valid for 24 hours."
+                "title": "Ссылка для подтверждения отправлена, если она нужна аккаунту",
+                "message": "Если аккаунт для {email} существует и ещё не подтверждён, мы отправили на этот адрес новую ссылку для подтверждения. Если адрес не зарегистрирован или уже подтверждён, письмо не придёт, поэтому проверьте, нет ли в нём опечаток.",
+                "checkSpam": "Если вы не видите письмо, проверьте папку спама.",
+                "linkExpiry": "Ссылки для подтверждения действуют 24 часа."
             },
             "errors": {
-                "failed": "Failed to send verification email. Please try again."
+                "failed": "Не удалось отправить письмо для подтверждения. Попробуйте снова."
             },
-            "alreadyVerified": "Already verified?",
-            "backToLogin": "Back to login",
+            "alreadyVerified": "Уже подтвердили адрес?",
+            "backToLogin": "Назад к входу",
             "noAccount": {
-                "text": "Don't have an account?",
-                "link": "Sign up"
+                "text": "Нет аккаунта?",
+                "link": "Зарегистрироваться"
             }
         },
         "everId": {
@@ -297,7 +303,7 @@
                 "signedInAsEmail": "Выполнен вход в Ever ID как {email}",
                 "submit": "Создать аккаунт",
                 "cancel": "Отмена",
-                "linkedTo": "This account will be linked to ever.co/{handle}"
+                "linkedTo": "Этот аккаунт будет привязан к ever.co/{handle}"
             },
             "accountExists": {
                 "title": "У вас уже есть аккаунт Ever Works",
@@ -1048,7 +1054,7 @@
             "emailVerification": {
                 "title": "Подтвердите электронную почту",
                 "description": "Мы отправили ссылку для подтверждения на ваш адрес электронной почты. Проверьте папки «Входящие» и «Спам».",
-                "pendingDescription": "You can keep using your account now, but you'll need to confirm this address before you can sign in again. We've emailed you a link — check your inbox and spam folder, or resend it from Profile settings.",
+                "pendingDescription": "Сейчас вы можете продолжать пользоваться аккаунтом, но перед следующим входом нужно будет подтвердить этот адрес. Мы отправили вам ссылку: проверьте папки «Входящие» и «Спам» или отправьте её ещё раз в настройках профиля.",
                 "action": "Отправить повторно"
             },
             "verified": {
@@ -13201,9 +13207,9 @@
             "providerConnectFailed": "Не удалось подключить провайдер",
             "forgotPasswordFailed": "Не удалось отправить email для сброса пароля",
             "resetPasswordFailed": "Не удалось сбросить пароль",
-            "magicLinkFailed": "Failed to send magic link",
-            "magicLinkInvalid": "Invalid or expired magic link",
-            "resendVerificationFailed": "Failed to send verification email"
+            "magicLinkFailed": "Не удалось отправить ссылку для входа",
+            "magicLinkInvalid": "Ссылка для входа недействительна или просрочена",
+            "resendVerificationFailed": "Не удалось отправить письмо для верификации"
         }
     },
     "actions": {
@@ -13348,13 +13354,13 @@
                 "minLength": "Имя пользователя должно содержать не менее {length} символов"
             },
             "token": {
-                "required": "Token cannot be empty"
+                "required": "Токен не может быть пустым"
             },
             "terms": {
-                "required": "You must accept the Terms of Service and Privacy Policy to create an account."
+                "required": "Чтобы создать аккаунт, нужно принять Условия использования и Политику конфиденциальности."
             },
             "name": {
-                "minLength": "Full name must be at least {length} characters"
+                "minLength": "Минимальное количество символов в полном имени: {length}"
             }
         }
     },

@@ -16,6 +16,7 @@
                 "invalidState": "حالة تفويض غير صالحة. يرجى المحاولة مرة أخرى.",
                 "unsupportedProvider": "مزود المصادقة هذا غير مدعوم.",
                 "providerConflict": "حساب هذا المزود مرتبط بالفعل بحساب مستخدم آخر. يرجى استخدام حساب مختلف أو الاتصال بالدعم إذا كان هذا غير متوقع.",
+                "existingAccountUnverified": "يوجد بالفعل حساب بهذا البريد الإلكتروني، لكن هذا البريد لم يتم التحقق منه قط، لذا لا يمكننا ربط تسجيل الدخول هذا بالحساب. إذا كنت أنت من أنشأه، فسجّل الدخول بالطريقة التي استخدمتها حينها. وإن لم تكن أنت، فتواصل مع الدعم.",
                 "callbackFailed": "فشل في إكمال المصادقة. يرجى المحاولة مرة أخرى."
             },
             "resetPassword": {
@@ -101,40 +102,45 @@
                 "canLogin": "يمكنك الآن تسجيل الدخول بكلمة المرور الجديدة."
             },
             "tabs": {
-                "password": "Password",
-                "magicLink": "Email me a link"
+                "password": "كلمة المرور",
+                "magicLink": "إرسال رابط إلى بريدي"
             },
             "magicLink": {
-                "subtitle": "We'll email you a one-time link to sign in. No password needed.",
-                "worksWhenUnverified": "Opening the link proves you own the address, so this works even if you haven't confirmed your email yet.",
+                "subtitle": "سنرسل إليك عبر البريد الإلكتروني رابطًا لتسجيل الدخول يُستخدم مرة واحدة. لا حاجة إلى كلمة مرور.",
+                "worksWhenUnverified": "فتح الرابط يثبت أن العنوان لك، لذا تنجح هذه الطريقة حتى لو لم تؤكّد بريدك الإلكتروني بعد.",
                 "form": {
-                    "submit": "Send magic link",
-                    "submitting": "Sending..."
+                    "submit": "إرسال رابط تسجيل الدخول",
+                    "submitting": "جاري الإرسال..."
                 },
                 "success": {
-                    "title": "Check your inbox",
-                    "message": "If an account exists for {email}, we just sent a sign-in link. It expires in 15 minutes.",
-                    "resend": "Send another link"
+                    "title": "تحقق من صندوق الوارد",
+                    "message": "إذا كان هناك حساب مرتبط بالعنوان {email}، فقد أرسلنا إليه للتو رابط تسجيل الدخول. تنتهي صلاحيته خلال 15 دقيقة.",
+                    "resend": "إرسال رابط آخر"
                 },
                 "errors": {
-                    "failed": "We couldn't send the magic link. Please try again."
+                    "failed": "تعذّر علينا إرسال رابط تسجيل الدخول. يرجى المحاولة مرة أخرى."
                 },
                 "redeem": {
-                    "title": "Signing you in",
-                    "loading": "Verifying your magic link...",
-                    "errorTitle": "This link can't be used",
-                    "errorSubtitle": "We couldn't sign you in with that link.",
-                    "errorBody": "Your magic link is invalid or has expired. Magic links can only be used once and stay valid for 15 minutes.",
-                    "requestNewLink": "Send a new link",
-                    "missingToken": "This magic link is missing a token. Request a new one to continue."
+                    "title": "جاري تسجيل دخولك",
+                    "loading": "جاري التحقق من رابط تسجيل الدخول...",
+                    "errorTitle": "لا يمكن استخدام هذا الرابط",
+                    "errorSubtitle": "تعذّر علينا تسجيل دخولك بهذا الرابط.",
+                    "errorBody": "رابط تسجيل الدخول غير صالح أو انتهت صلاحيته. لا يمكن استخدام رابط تسجيل الدخول إلا مرة واحدة، ويبقى صالحًا لمدة 15 دقيقة.",
+                    "requestNewLink": "إرسال رابط جديد",
+                    "missingToken": "رابط تسجيل الدخول هذا ينقصه الرمز. اطلب رابطًا جديدًا للمتابعة."
                 }
+            },
+            "accountDeleted": "تم حذف حسابك. أرسلنا تأكيدًا إلى عنوان بريدك الإلكتروني.",
+            "deleteAccount": {
+                "text": "هل تريد حذف حسابك؟",
+                "link": "اطلب رابط الحذف"
             }
         },
         "forgotPassword": {
             "title": "نسيت كلمة مرورك؟",
             "subtitle": "لا تقلق، سنرسل لك تعليمات إعادة التعيين",
-            "successTitle": "Check your email",
-            "successSubtitle": "If an account exists for that address, password reset instructions are on their way",
+            "successTitle": "تحقق من بريدك الإلكتروني",
+            "successSubtitle": "إذا كان هناك حساب بهذا العنوان، فتعليمات إعادة تعيين كلمة المرور في طريقها إليه",
             "form": {
                 "email": {
                     "label": "عنوان البريد الإلكتروني",
@@ -144,8 +150,8 @@
                 "submitting": "جاري الإرسال..."
             },
             "success": {
-                "title": "Reset instructions sent — if the account exists",
-                "message": "If an account exists for {email}, we have sent password reset instructions there. Nothing arrives if the address is not registered, so double-check it for typos.",
+                "title": "تم إرسال تعليمات إعادة التعيين، إن كان الحساب موجودًا",
+                "message": "إذا كان هناك حساب مرتبط بالعنوان {email}، فقد أرسلنا إليه تعليمات إعادة تعيين كلمة المرور. لن يصل شيء إذا كان العنوان غير مسجّل، لذا تأكد من خلوّه من الأخطاء الإملائية.",
                 "checkSpam": "إذا لم ترَ البريد، تحقق من مجلد البريد غير المرغوب فيه."
             },
             "errors": {
@@ -195,10 +201,10 @@
                 "invalidLink": "رابط إعادة تعيين غير صالح",
                 "missingTokenMessage": "رابط إعادة تعيين كلمة المرور غير صالح أو غير كامل. يرجى طلب إعادة تعيين جديدة.",
                 "requestNewLink": "طلب رابط إعادة تعيين جديد",
-                "expiredToken": "This password reset link has expired. Reset links are valid for one hour — request a new one to continue.",
-                "invalidToken": "This password reset link is no longer valid. It may have already been used, or a newer link may have replaced it. Request a new one to continue.",
-                "rateLimited": "Too many attempts in a short time. Wait about a minute and try again — your reset link has not been used up.",
-                "upstream": "Something went wrong on our end, not with your link. Wait a moment and try again; if your new password already works, sign in with it instead."
+                "expiredToken": "انتهت صلاحية رابط إعادة تعيين كلمة المرور هذا. روابط إعادة التعيين صالحة لمدة ساعة واحدة. اطلب رابطًا جديدًا للمتابعة.",
+                "invalidToken": "لم يعد رابط إعادة تعيين كلمة المرور هذا صالحًا. ربما سبق استخدامه، أو حلّ محله رابط أحدث. اطلب رابطًا جديدًا للمتابعة.",
+                "rateLimited": "محاولات كثيرة جدًا خلال وقت قصير. انتظر نحو دقيقة ثم حاول مرة أخرى. رابط إعادة التعيين لم يُستهلك وما زال صالحًا للاستخدام.",
+                "upstream": "حدث خطأ من جانبنا، وليس في رابطك. انتظر لحظة ثم حاول مرة أخرى. وإذا كانت كلمة مرورك الجديدة تعمل بالفعل، فسجّل الدخول بها."
             },
             "backToLogin": "العودة إلى تسجيل الدخول"
         },
@@ -208,8 +214,8 @@
             "form": {
                 "name": {
                     "label": "الاسم الكامل",
-                    "placeholder": "John Doe",
-                    "hint": "Must be at least {length} characters"
+                    "placeholder": "أحمد محمد",
+                    "hint": "يجب ألا يقل عدد الأحرف عن {length}"
                 },
                 "email": {
                     "label": "عنوان البريد الإلكتروني",
@@ -229,7 +235,7 @@
                     "termsLink": "شروط الخدمة",
                     "and": "و",
                     "privacyLink": "سياسة الخصوصية",
-                    "required": "Please accept the Terms of Service and Privacy Policy first"
+                    "required": "يرجى الموافقة أولًا على شروط الخدمة وسياسة الخصوصية"
                 },
                 "submit": "إنشاء الحساب",
                 "submitting": "جاري إنشاء الحساب..."
@@ -247,41 +253,41 @@
                 "passwordsDoNotMatch": "كلمات المرور غير متطابقة",
                 "passwordTooShort": "يجب أن تكون كلمة المرور 8 أحرف على الأقل",
                 "generic": "حدث خطأ. يرجى المحاولة مرة أخرى.",
-                "termsNotAccepted": "Please accept the Terms of Service and Privacy Policy to continue.",
+                "termsNotAccepted": "يرجى الموافقة على شروط الخدمة وسياسة الخصوصية للمتابعة.",
                 "termsUnavailable": {
-                    "title": "Terms could not be loaded",
-                    "message": "We could not load the Terms of Service and Privacy Policy you need to accept, so account creation is paused. Please try again in a moment.",
-                    "retry": "Try again"
+                    "title": "تعذّر تحميل الشروط",
+                    "message": "تعذّر علينا تحميل شروط الخدمة وسياسة الخصوصية اللتين يجب عليك قبولهما، لذا تم إيقاف إنشاء الحسابات مؤقتًا. يرجى المحاولة مرة أخرى بعد قليل.",
+                    "retry": "حاول مرة أخرى"
                 }
             }
         },
         "resendVerification": {
-            "title": "Resend verification email",
-            "subtitle": "Enter your email address and we'll send a fresh verification link",
+            "title": "إعادة إرسال بريد التحقق",
+            "subtitle": "أدخل عنوان بريدك الإلكتروني وسنرسل إليك رابط تحقق جديدًا",
             "form": {
                 "email": {
-                    "label": "Email address",
-                    "placeholder": "Enter your email"
+                    "label": "عنوان البريد الإلكتروني",
+                    "placeholder": "أدخل بريدك الإلكتروني"
                 },
-                "submit": "Send verification email",
-                "submitting": "Sending..."
+                "submit": "إرسال بريد التحقق",
+                "submitting": "جاري الإرسال..."
             },
-            "successTitle": "Check your email",
-            "successSubtitle": "If that address still needs verifying, a new link is on its way",
+            "successTitle": "تحقق من بريدك الإلكتروني",
+            "successSubtitle": "إذا كان هذا العنوان لا يزال بحاجة إلى التحقق، فهناك رابط جديد في طريقه إليه",
             "success": {
-                "title": "Verification link sent — if the account needs one",
-                "message": "If an account exists for {email} and is not yet verified, we have sent a new verification link there. Nothing arrives if the address is not registered or is already verified, so double-check it for typos.",
-                "checkSpam": "If you don't see the email, check your spam folder.",
-                "linkExpiry": "Verification links are valid for 24 hours."
+                "title": "تم إرسال رابط التحقق، إن كان الحساب بحاجة إليه",
+                "message": "إذا كان هناك حساب مرتبط بالعنوان {email} ولم يتم التحقق منه بعد، فقد أرسلنا إليه رابط تحقق جديدًا. لن يصل شيء إذا كان العنوان غير مسجّل أو سبق التحقق منه، لذا تأكد من خلوّه من الأخطاء الإملائية.",
+                "checkSpam": "إذا لم ترَ البريد، تحقق من مجلد البريد غير المرغوب فيه.",
+                "linkExpiry": "روابط التحقق صالحة لمدة 24 ساعة."
             },
             "errors": {
-                "failed": "Failed to send verification email. Please try again."
+                "failed": "فشل في إرسال بريد التحقق. يرجى المحاولة مرة أخرى."
             },
-            "alreadyVerified": "Already verified?",
-            "backToLogin": "Back to login",
+            "alreadyVerified": "هل تم التحقق بالفعل؟",
+            "backToLogin": "العودة إلى تسجيل الدخول",
             "noAccount": {
-                "text": "Don't have an account?",
-                "link": "Sign up"
+                "text": "ليس لديك حساب؟",
+                "link": "إنشاء حساب"
             }
         },
         "everId": {
@@ -297,7 +303,7 @@
                 "signedInAsEmail": "تم تسجيل الدخول إلى Ever ID باسم {email}",
                 "submit": "إنشاء الحساب",
                 "cancel": "إلغاء",
-                "linkedTo": "This account will be linked to ever.co/{handle}"
+                "linkedTo": "سيتم ربط هذا الحساب بالعنوان ever.co/{handle}"
             },
             "accountExists": {
                 "title": "لديك حساب Ever Works بالفعل",
@@ -1048,7 +1054,7 @@
             "emailVerification": {
                 "title": "تحقق من بريدك الإلكتروني",
                 "description": "لقد أرسلنا رابط التحقق إلى عنوان بريدك الإلكتروني. يرجى التحقق من صندوق الوارد ومجلد البريد غير المرغوب فيه.",
-                "pendingDescription": "You can keep using your account now, but you'll need to confirm this address before you can sign in again. We've emailed you a link — check your inbox and spam folder, or resend it from Profile settings.",
+                "pendingDescription": "يمكنك متابعة استخدام حسابك الآن، لكن عليك تأكيد هذا العنوان قبل أن تتمكن من تسجيل الدخول مرة أخرى. أرسلنا إليك رابطًا عبر البريد الإلكتروني: تحقق من صندوق الوارد ومجلد البريد غير المرغوب فيه، أو أعد إرساله من إعدادات الملف الشخصي.",
                 "action": "إعادة إرسال البريد الإلكتروني"
             },
             "verified": {
@@ -13200,9 +13206,9 @@
             "providerConnectFailed": "فشل في ربط المزود",
             "forgotPasswordFailed": "فشل في إرسال بريد إعادة تعيين كلمة المرور",
             "resetPasswordFailed": "فشل في إعادة تعيين كلمة المرور",
-            "magicLinkFailed": "Failed to send magic link",
-            "magicLinkInvalid": "Invalid or expired magic link",
-            "resendVerificationFailed": "Failed to send verification email"
+            "magicLinkFailed": "تعذّر إرسال رابط تسجيل الدخول",
+            "magicLinkInvalid": "رابط تسجيل الدخول غير صالح أو انتهت صلاحيته",
+            "resendVerificationFailed": "تعذّر إرسال بريد التحقق"
         }
     },
     "actions": {
@@ -13347,13 +13353,13 @@
                 "minLength": "يجب أن يحتوي اسم المستخدم على {length} حرفًا على الأقل"
             },
             "token": {
-                "required": "Token cannot be empty"
+                "required": "لا يمكن أن يكون الرمز فارغًا"
             },
             "terms": {
-                "required": "You must accept the Terms of Service and Privacy Policy to create an account."
+                "required": "يجب عليك قبول شروط الخدمة وسياسة الخصوصية لإنشاء حساب."
             },
             "name": {
-                "minLength": "Full name must be at least {length} characters"
+                "minLength": "يجب ألا يقل عدد أحرف الاسم الكامل عن {length}"
             }
         }
     },

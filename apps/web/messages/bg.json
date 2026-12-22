@@ -16,6 +16,7 @@
                 "invalidState": "Невалидно състояние на оторизация. Моля, опитайте вход отново.",
                 "unsupportedProvider": "Този доставчик за автентикация не се поддържа.",
                 "providerConflict": "Този акаунт на доставчика е вече свързан с друг потребител. Моля, използвайте друг акаунт или се свържете с поддръжката, ако това е неочаквано.",
+                "existingAccountUnverified": "Вече съществува акаунт с този имейл, но адресът никога не е бил потвърден, затова не можем да свържем този вход с него. Ако вие сте го създали, влезте по същия начин, както тогава. Ако не сте, свържете се с поддръжката.",
                 "callbackFailed": "Неуспешно завършване на автентикацията. Моля, опитайте отново."
             },
             "resetPassword": {
@@ -101,40 +102,45 @@
                 "canLogin": "Сега можете да влезете с новата си парола."
             },
             "tabs": {
-                "password": "Password",
-                "magicLink": "Email me a link"
+                "password": "Парола",
+                "magicLink": "Връзка по имейл"
             },
             "magicLink": {
-                "subtitle": "We'll email you a one-time link to sign in. No password needed.",
-                "worksWhenUnverified": "Opening the link proves you own the address, so this works even if you haven't confirmed your email yet.",
+                "subtitle": "Ще ви изпратим по имейл еднократна връзка за вход. Не е нужна парола.",
+                "worksWhenUnverified": "С отварянето на връзката доказвате, че адресът е ваш, затова този начин работи дори ако още не сте потвърдили имейла си.",
                 "form": {
-                    "submit": "Send magic link",
-                    "submitting": "Sending..."
+                    "submit": "Изпрати връзка за вход",
+                    "submitting": "Изпращане..."
                 },
                 "success": {
-                    "title": "Check your inbox",
-                    "message": "If an account exists for {email}, we just sent a sign-in link. It expires in 15 minutes.",
-                    "resend": "Send another link"
+                    "title": "Проверете пощата си",
+                    "message": "Ако за {email} съществува акаунт, току-що изпратихме връзка за вход. Тя изтича след 15 минути.",
+                    "resend": "Изпрати друга връзка"
                 },
                 "errors": {
-                    "failed": "We couldn't send the magic link. Please try again."
+                    "failed": "Връзката за вход не можа да бъде изпратена. Моля, опитайте отново."
                 },
                 "redeem": {
-                    "title": "Signing you in",
-                    "loading": "Verifying your magic link...",
-                    "errorTitle": "This link can't be used",
-                    "errorSubtitle": "We couldn't sign you in with that link.",
-                    "errorBody": "Your magic link is invalid or has expired. Magic links can only be used once and stay valid for 15 minutes.",
-                    "requestNewLink": "Send a new link",
-                    "missingToken": "This magic link is missing a token. Request a new one to continue."
+                    "title": "Влизане в акаунта",
+                    "loading": "Проверка на връзката за вход...",
+                    "errorTitle": "Тази връзка не може да се използва",
+                    "errorSubtitle": "Не успяхме да ви впишем с тази връзка.",
+                    "errorBody": "Връзката ви за вход е невалидна или е изтекла. Всяка връзка за вход може да се използва само веднъж и е валидна 15 минути.",
+                    "requestNewLink": "Изпрати нова връзка",
+                    "missingToken": "В тази връзка за вход липсва токен. Поискайте нова, за да продължите."
                 }
+            },
+            "accountDeleted": "Акаунтът ви е изтрит. Изпратихме потвърждение на имейл адреса ви.",
+            "deleteAccount": {
+                "text": "Искате ли да изтриете акаунта си?",
+                "link": "Поискайте връзка за изтриване"
             }
         },
         "forgotPassword": {
             "title": "Забравили сте паролата си?",
             "subtitle": "Без притеснения, ще ви изпратим инструкции за нова парола",
-            "successTitle": "Check your email",
-            "successSubtitle": "If an account exists for that address, password reset instructions are on their way",
+            "successTitle": "Проверете имейла си",
+            "successSubtitle": "Ако за този адрес съществува акаунт, инструкциите за нова парола са на път",
             "form": {
                 "email": {
                     "label": "Имейл адрес",
@@ -144,8 +150,8 @@
                 "submitting": "Изпращане..."
             },
             "success": {
-                "title": "Reset instructions sent — if the account exists",
-                "message": "If an account exists for {email}, we have sent password reset instructions there. Nothing arrives if the address is not registered, so double-check it for typos.",
+                "title": "Инструкциите за нова парола са изпратени, ако акаунтът съществува",
+                "message": "Ако за {email} съществува акаунт, изпратихме там инструкции за нова парола. Ако адресът не е регистриран, няма да пристигне нищо, затова го проверете за грешки.",
                 "checkSpam": "Ако не виждате имейла, проверете папката за спам."
             },
             "errors": {
@@ -195,10 +201,10 @@
                 "invalidLink": "Невалидна връзка за нова парола",
                 "missingTokenMessage": "Връзката за нова парола е невалидна или непълна. Моля, поискайте нова смяна на парола.",
                 "requestNewLink": "Поискайте нова връзка за нова парола",
-                "expiredToken": "This password reset link has expired. Reset links are valid for one hour — request a new one to continue.",
-                "invalidToken": "This password reset link is no longer valid. It may have already been used, or a newer link may have replaced it. Request a new one to continue.",
-                "rateLimited": "Too many attempts in a short time. Wait about a minute and try again — your reset link has not been used up.",
-                "upstream": "Something went wrong on our end, not with your link. Wait a moment and try again; if your new password already works, sign in with it instead."
+                "expiredToken": "Тази връзка за нова парола е изтекла. Връзките за нова парола са валидни един час. Поискайте нова, за да продължите.",
+                "invalidToken": "Тази връзка за нова парола вече не е валидна. Възможно е вече да е използвана или да е заменена с по-нова. Поискайте нова, за да продължите.",
+                "rateLimited": "Твърде много опити за кратко време. Изчакайте около минута и опитайте отново: връзката ви за нова парола не е изразходвана.",
+                "upstream": "Възникна грешка при нас, връзката ви е наред. Изчакайте малко и опитайте отново. Ако новата парола вече работи, влезте с нея."
             },
             "backToLogin": "Назад към вход"
         },
@@ -208,8 +214,8 @@
             "form": {
                 "name": {
                     "label": "Пълно име",
-                    "placeholder": "John Doe",
-                    "hint": "Must be at least {length} characters"
+                    "placeholder": "Иван Иванов",
+                    "hint": "Минимален брой символи: {length}"
                 },
                 "email": {
                     "label": "Имейл адрес",
@@ -229,7 +235,7 @@
                     "termsLink": "Условия за ползване",
                     "and": "и",
                     "privacyLink": "Политика за поверителност",
-                    "required": "Please accept the Terms of Service and Privacy Policy first"
+                    "required": "Първо приемете Условията за ползване и Политиката за поверителност"
                 },
                 "submit": "Създай акаунт",
                 "submitting": "Създаване на акаунт..."
@@ -247,41 +253,41 @@
                 "passwordsDoNotMatch": "Паролите не съвпадат",
                 "passwordTooShort": "Паролата трябва да е поне 8 символа",
                 "generic": "Грешка. Моля, опитайте отново.",
-                "termsNotAccepted": "Please accept the Terms of Service and Privacy Policy to continue.",
+                "termsNotAccepted": "Моля, приемете Условията за ползване и Политиката за поверителност, за да продължите.",
                 "termsUnavailable": {
-                    "title": "Terms could not be loaded",
-                    "message": "We could not load the Terms of Service and Privacy Policy you need to accept, so account creation is paused. Please try again in a moment.",
-                    "retry": "Try again"
+                    "title": "Условията не можаха да бъдат заредени",
+                    "message": "Не успяхме да заредим Условията за ползване и Политиката за поверителност, които трябва да приемете, затова създаването на акаунт е на пауза. Моля, опитайте отново след малко.",
+                    "retry": "Опитайте отново"
                 }
             }
         },
         "resendVerification": {
-            "title": "Resend verification email",
-            "subtitle": "Enter your email address and we'll send a fresh verification link",
+            "title": "Изпратете отново имейла за потвърждение",
+            "subtitle": "Въведете имейл адреса си и ще ви изпратим нова връзка за потвърждение",
             "form": {
                 "email": {
-                    "label": "Email address",
-                    "placeholder": "Enter your email"
+                    "label": "Имейл адрес",
+                    "placeholder": "Въведете имейла си"
                 },
-                "submit": "Send verification email",
-                "submitting": "Sending..."
+                "submit": "Изпрати имейл за потвърждение",
+                "submitting": "Изпращане..."
             },
-            "successTitle": "Check your email",
-            "successSubtitle": "If that address still needs verifying, a new link is on its way",
+            "successTitle": "Проверете имейла си",
+            "successSubtitle": "Ако този адрес още трябва да бъде потвърден, нова връзка е на път",
             "success": {
-                "title": "Verification link sent — if the account needs one",
-                "message": "If an account exists for {email} and is not yet verified, we have sent a new verification link there. Nothing arrives if the address is not registered or is already verified, so double-check it for typos.",
-                "checkSpam": "If you don't see the email, check your spam folder.",
-                "linkExpiry": "Verification links are valid for 24 hours."
+                "title": "Връзката за потвърждение е изпратена, ако акаунтът има нужда от нея",
+                "message": "Ако за {email} съществува акаунт, който още не е потвърден, изпратихме там нова връзка за потвърждение. Ако адресът не е регистриран или вече е потвърден, няма да пристигне нищо, затова го проверете за грешки.",
+                "checkSpam": "Ако не виждате имейла, проверете папката за спам.",
+                "linkExpiry": "Връзките за потвърждение са валидни 24 часа."
             },
             "errors": {
-                "failed": "Failed to send verification email. Please try again."
+                "failed": "Грешка при изпращане на имейла за потвърждение. Опитайте отново."
             },
-            "alreadyVerified": "Already verified?",
-            "backToLogin": "Back to login",
+            "alreadyVerified": "Вече потвърдихте адреса?",
+            "backToLogin": "Назад към вход",
             "noAccount": {
-                "text": "Don't have an account?",
-                "link": "Sign up"
+                "text": "Нямате акаунт?",
+                "link": "Регистрация"
             }
         },
         "everId": {
@@ -297,7 +303,7 @@
                 "signedInAsEmail": "Влезли сте в Ever ID като {email}",
                 "submit": "Създай акаунт",
                 "cancel": "Отказ",
-                "linkedTo": "This account will be linked to ever.co/{handle}"
+                "linkedTo": "Този акаунт ще бъде свързан с ever.co/{handle}"
             },
             "accountExists": {
                 "title": "Вече имате акаунт в Ever Works",
@@ -1048,7 +1054,7 @@
             "emailVerification": {
                 "title": "Потвърдете имейла си",
                 "description": "Изпратихме връзка за потвърждение на имейл адреса ви. Моля, проверете входящите и спам папката.",
-                "pendingDescription": "You can keep using your account now, but you'll need to confirm this address before you can sign in again. We've emailed you a link — check your inbox and spam folder, or resend it from Profile settings.",
+                "pendingDescription": "Засега можете да продължите да използвате акаунта си, но преди следващото влизане ще трябва да потвърдите този адрес. Изпратихме ви връзка по имейл: проверете входящите и папката за спам или я изпратете отново от настройките на профила.",
                 "action": "Изпрати имейл отново"
             },
             "verified": {
@@ -13200,9 +13206,9 @@
             "providerConnectFailed": "Свързването с доставчика неуспешно",
             "forgotPasswordFailed": "Неуспешно изпращане на имейл за нова парола",
             "resetPasswordFailed": "Неуспешно нулиране на парола",
-            "magicLinkFailed": "Failed to send magic link",
-            "magicLinkInvalid": "Invalid or expired magic link",
-            "resendVerificationFailed": "Failed to send verification email"
+            "magicLinkFailed": "Връзката за вход не можа да бъде изпратена",
+            "magicLinkInvalid": "Връзката за вход е невалидна или е изтекла",
+            "resendVerificationFailed": "Неуспешно изпращане на имейл за проверка"
         }
     },
     "actions": {
@@ -13347,13 +13353,13 @@
                 "minLength": "Потребителското име трябва да съдържа поне {length} символа"
             },
             "token": {
-                "required": "Token cannot be empty"
+                "required": "Токенът не може да бъде празен"
             },
             "terms": {
-                "required": "You must accept the Terms of Service and Privacy Policy to create an account."
+                "required": "За да създадете акаунт, трябва да приемете Условията за ползване и Политиката за поверителност."
             },
             "name": {
-                "minLength": "Full name must be at least {length} characters"
+                "minLength": "Минимален брой символи в пълното име: {length}"
             }
         }
     },

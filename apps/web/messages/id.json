@@ -16,6 +16,7 @@
                 "invalidState": "Status otorisasi tidak valid. Harap coba masuk lagi.",
                 "unsupportedProvider": "Penyedia autentikasi ini tidak didukung.",
                 "providerConflict": "Akun penyedia ini sudah terkait dengan pengguna lain. Gunakan akun berbeda atau hubungi dukungan jika ini tidak terduga.",
+                "existingAccountUnverified": "Akun dengan email ini sudah ada, tetapi emailnya belum pernah diverifikasi, jadi kami tidak dapat menautkan cara masuk ini ke akun tersebut. Jika Anda yang membuatnya, masuklah dengan cara yang Anda gunakan saat itu. Jika bukan, hubungi tim dukungan.",
                 "callbackFailed": "Gagal menyelesaikan autentikasi. Harap coba lagi."
             },
             "resetPassword": {
@@ -101,40 +102,45 @@
                 "canLogin": "Sekarang Anda bisa masuk dengan kata sandi baru."
             },
             "tabs": {
-                "password": "Password",
-                "magicLink": "Email me a link"
+                "password": "Kata sandi",
+                "magicLink": "Kirimi saya tautan"
             },
             "magicLink": {
-                "subtitle": "We'll email you a one-time link to sign in. No password needed.",
-                "worksWhenUnverified": "Opening the link proves you own the address, so this works even if you haven't confirmed your email yet.",
+                "subtitle": "Kami akan mengirim tautan sekali pakai ke email Anda untuk masuk. Tidak perlu kata sandi.",
+                "worksWhenUnverified": "Membuka tautan itu membuktikan bahwa alamat tersebut milik Anda, jadi cara ini tetap berfungsi meskipun Anda belum mengonfirmasi email.",
                 "form": {
-                    "submit": "Send magic link",
-                    "submitting": "Sending..."
+                    "submit": "Kirim tautan masuk",
+                    "submitting": "Mengirim..."
                 },
                 "success": {
-                    "title": "Check your inbox",
-                    "message": "If an account exists for {email}, we just sent a sign-in link. It expires in 15 minutes.",
-                    "resend": "Send another link"
+                    "title": "Periksa kotak masuk Anda",
+                    "message": "Jika ada akun untuk {email}, kami baru saja mengirim tautan masuk ke sana. Tautan itu kedaluwarsa dalam 15 menit.",
+                    "resend": "Kirim tautan lagi"
                 },
                 "errors": {
-                    "failed": "We couldn't send the magic link. Please try again."
+                    "failed": "Kami tidak dapat mengirim tautan masuk. Silakan coba lagi."
                 },
                 "redeem": {
-                    "title": "Signing you in",
-                    "loading": "Verifying your magic link...",
-                    "errorTitle": "This link can't be used",
-                    "errorSubtitle": "We couldn't sign you in with that link.",
-                    "errorBody": "Your magic link is invalid or has expired. Magic links can only be used once and stay valid for 15 minutes.",
-                    "requestNewLink": "Send a new link",
-                    "missingToken": "This magic link is missing a token. Request a new one to continue."
+                    "title": "Anda sedang masuk",
+                    "loading": "Memverifikasi tautan masuk Anda...",
+                    "errorTitle": "Tautan ini tidak dapat digunakan",
+                    "errorSubtitle": "Kami tidak dapat memproses masuk Anda dengan tautan itu.",
+                    "errorBody": "Tautan masuk Anda tidak valid atau sudah kedaluwarsa. Tautan masuk hanya dapat digunakan satu kali dan berlaku selama 15 menit.",
+                    "requestNewLink": "Kirim tautan baru",
+                    "missingToken": "Tautan masuk ini tidak memiliki token. Minta tautan baru untuk melanjutkan."
                 }
+            },
+            "accountDeleted": "Akun Anda telah dihapus. Kami mengirim konfirmasi ke alamat email Anda.",
+            "deleteAccount": {
+                "text": "Ingin menghapus akun Anda?",
+                "link": "Minta tautan penghapusan"
             }
         },
         "forgotPassword": {
             "title": "Lupa kata sandi Anda?",
             "subtitle": "Tenang, kami akan kirimkan instruksi reset",
-            "successTitle": "Check your email",
-            "successSubtitle": "If an account exists for that address, password reset instructions are on their way",
+            "successTitle": "Periksa email Anda",
+            "successSubtitle": "Jika ada akun untuk alamat tersebut, petunjuk reset kata sandi sedang dikirim",
             "form": {
                 "email": {
                     "label": "Alamat email",
@@ -144,8 +150,8 @@
                 "submitting": "Mengirim..."
             },
             "success": {
-                "title": "Reset instructions sent — if the account exists",
-                "message": "If an account exists for {email}, we have sent password reset instructions there. Nothing arrives if the address is not registered, so double-check it for typos.",
+                "title": "Petunjuk reset telah dikirim, jika akunnya ada",
+                "message": "Jika ada akun untuk {email}, kami telah mengirim petunjuk reset kata sandi ke sana. Tidak akan ada yang masuk jika alamat tersebut tidak terdaftar, jadi periksa lagi apakah ada salah ketik.",
                 "checkSpam": "Jika Anda tidak melihat email tersebut, periksa folder spam."
             },
             "errors": {
@@ -195,10 +201,10 @@
                 "invalidLink": "Tautan Reset Tidak Valid",
                 "missingTokenMessage": "Tautan reset kata sandi tidak valid atau tidak lengkap. Harap minta reset kata sandi baru.",
                 "requestNewLink": "Minta Tautan Reset Baru",
-                "expiredToken": "This password reset link has expired. Reset links are valid for one hour — request a new one to continue.",
-                "invalidToken": "This password reset link is no longer valid. It may have already been used, or a newer link may have replaced it. Request a new one to continue.",
-                "rateLimited": "Too many attempts in a short time. Wait about a minute and try again — your reset link has not been used up.",
-                "upstream": "Something went wrong on our end, not with your link. Wait a moment and try again; if your new password already works, sign in with it instead."
+                "expiredToken": "Tautan reset kata sandi ini sudah kedaluwarsa. Tautan reset berlaku selama satu jam. Minta tautan baru untuk melanjutkan.",
+                "invalidToken": "Tautan reset kata sandi ini tidak berlaku lagi. Mungkin sudah digunakan, atau sudah digantikan tautan yang lebih baru. Minta tautan baru untuk melanjutkan.",
+                "rateLimited": "Terlalu banyak percobaan dalam waktu singkat. Tunggu sekitar satu menit, lalu coba lagi. Tautan reset Anda belum terpakai dan masih berlaku.",
+                "upstream": "Terjadi masalah di pihak kami, bukan pada tautan Anda. Tunggu sebentar, lalu coba lagi. Jika kata sandi baru Anda sudah berfungsi, masuklah dengan kata sandi itu."
             },
             "backToLogin": "Kembali ke masuk"
         },
@@ -208,8 +214,8 @@
             "form": {
                 "name": {
                     "label": "Nama lengkap",
-                    "placeholder": "John Doe",
-                    "hint": "Must be at least {length} characters"
+                    "placeholder": "Budi Santoso",
+                    "hint": "Minimal {length} karakter"
                 },
                 "email": {
                     "label": "Alamat email",
@@ -229,7 +235,7 @@
                     "termsLink": "Syarat Layanan",
                     "and": "dan",
                     "privacyLink": "Kebijakan Privasi",
-                    "required": "Please accept the Terms of Service and Privacy Policy first"
+                    "required": "Setujui dulu Syarat Layanan dan Kebijakan Privasi"
                 },
                 "submit": "Buat Akun",
                 "submitting": "Membuat akun..."
@@ -247,41 +253,41 @@
                 "passwordsDoNotMatch": "Kata sandi tidak cocok",
                 "passwordTooShort": "Kata sandi harus minimal 8 karakter",
                 "generic": "Terjadi kesalahan. Harap coba lagi.",
-                "termsNotAccepted": "Please accept the Terms of Service and Privacy Policy to continue.",
+                "termsNotAccepted": "Setujui Syarat Layanan dan Kebijakan Privasi untuk melanjutkan.",
                 "termsUnavailable": {
-                    "title": "Terms could not be loaded",
-                    "message": "We could not load the Terms of Service and Privacy Policy you need to accept, so account creation is paused. Please try again in a moment.",
-                    "retry": "Try again"
+                    "title": "Ketentuan tidak dapat dimuat",
+                    "message": "Kami tidak dapat memuat Syarat Layanan dan Kebijakan Privasi yang perlu Anda setujui, jadi pembuatan akun dijeda. Silakan coba lagi sebentar lagi.",
+                    "retry": "Coba lagi"
                 }
             }
         },
         "resendVerification": {
-            "title": "Resend verification email",
-            "subtitle": "Enter your email address and we'll send a fresh verification link",
+            "title": "Kirim ulang email verifikasi",
+            "subtitle": "Masukkan alamat email Anda dan kami akan mengirim tautan verifikasi baru",
             "form": {
                 "email": {
-                    "label": "Email address",
-                    "placeholder": "Enter your email"
+                    "label": "Alamat email",
+                    "placeholder": "Masukkan email Anda"
                 },
-                "submit": "Send verification email",
-                "submitting": "Sending..."
+                "submit": "Kirim email verifikasi",
+                "submitting": "Mengirim..."
             },
-            "successTitle": "Check your email",
-            "successSubtitle": "If that address still needs verifying, a new link is on its way",
+            "successTitle": "Periksa email Anda",
+            "successSubtitle": "Jika alamat tersebut masih perlu diverifikasi, tautan baru sedang dikirim",
             "success": {
-                "title": "Verification link sent — if the account needs one",
-                "message": "If an account exists for {email} and is not yet verified, we have sent a new verification link there. Nothing arrives if the address is not registered or is already verified, so double-check it for typos.",
-                "checkSpam": "If you don't see the email, check your spam folder.",
-                "linkExpiry": "Verification links are valid for 24 hours."
+                "title": "Tautan verifikasi telah dikirim, jika akunnya memerlukan",
+                "message": "Jika ada akun untuk {email} yang belum diverifikasi, kami telah mengirim tautan verifikasi baru ke sana. Tidak akan ada yang masuk jika alamat tersebut tidak terdaftar atau sudah diverifikasi, jadi periksa lagi apakah ada salah ketik.",
+                "checkSpam": "Jika Anda tidak melihat email tersebut, periksa folder spam.",
+                "linkExpiry": "Tautan verifikasi berlaku selama 24 jam."
             },
             "errors": {
-                "failed": "Failed to send verification email. Please try again."
+                "failed": "Gagal mengirim email verifikasi. Coba lagi."
             },
-            "alreadyVerified": "Already verified?",
-            "backToLogin": "Back to login",
+            "alreadyVerified": "Sudah diverifikasi?",
+            "backToLogin": "Kembali ke masuk",
             "noAccount": {
-                "text": "Don't have an account?",
-                "link": "Sign up"
+                "text": "Tidak punya akun?",
+                "link": "Daftar"
             }
         },
         "everId": {
@@ -297,7 +303,7 @@
                 "signedInAsEmail": "Masuk ke Ever ID sebagai {email}",
                 "submit": "Buat akun",
                 "cancel": "Batal",
-                "linkedTo": "This account will be linked to ever.co/{handle}"
+                "linkedTo": "Akun ini akan ditautkan ke ever.co/{handle}"
             },
             "accountExists": {
                 "title": "Anda sudah memiliki akun Ever Works",
@@ -1048,7 +1054,7 @@
             "emailVerification": {
                 "title": "Verifikasi email Anda",
                 "description": "Kami telah mengirimkan tautan verifikasi ke alamat email Anda. Silakan periksa kotak masuk dan folder spam Anda.",
-                "pendingDescription": "You can keep using your account now, but you'll need to confirm this address before you can sign in again. We've emailed you a link — check your inbox and spam folder, or resend it from Profile settings.",
+                "pendingDescription": "Anda dapat terus menggunakan akun Anda sekarang, tetapi Anda perlu mengonfirmasi alamat ini sebelum dapat masuk lagi. Kami telah mengirim tautan ke email Anda: periksa kotak masuk dan folder spam, atau kirim ulang dari Pengaturan Profil.",
                 "action": "Kirim ulang email"
             },
             "verified": {
@@ -13201,9 +13207,9 @@
             "providerConnectFailed": "Gagal menghubungkan penyedia",
             "forgotPasswordFailed": "Gagal mengirim email atur ulang kata sandi",
             "resetPasswordFailed": "Gagal mengatur ulang kata sandi",
-            "magicLinkFailed": "Failed to send magic link",
-            "magicLinkInvalid": "Invalid or expired magic link",
-            "resendVerificationFailed": "Failed to send verification email"
+            "magicLinkFailed": "Gagal mengirim tautan masuk",
+            "magicLinkInvalid": "Tautan masuk tidak valid atau sudah kedaluwarsa",
+            "resendVerificationFailed": "Gagal mengirim email verifikasi"
         }
     },
     "actions": {
@@ -13348,13 +13354,13 @@
                 "minLength": "Nama pengguna harus mengandung setidaknya {length} karakter"
             },
             "token": {
-                "required": "Token cannot be empty"
+                "required": "Token tidak boleh kosong"
             },
             "terms": {
-                "required": "You must accept the Terms of Service and Privacy Policy to create an account."
+                "required": "Anda harus menyetujui Syarat Layanan dan Kebijakan Privasi untuk membuat akun."
             },
             "name": {
-                "minLength": "Full name must be at least {length} characters"
+                "minLength": "Nama lengkap minimal {length} karakter"
             }
         }
     },

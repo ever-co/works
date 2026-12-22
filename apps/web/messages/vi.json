@@ -16,6 +16,7 @@
                 "invalidState": "Trạng thái ủy quyền không hợp lệ. Vui lòng thử đăng nhập lại.",
                 "unsupportedProvider": "Nhà cung cấp xác thực này không được hỗ trợ.",
                 "providerConflict": "Tài khoản nhà cung cấp này đã được liên kết với người dùng khác. Vui lòng sử dụng tài khoản khác hoặc liên hệ hỗ trợ nếu điều này không mong đợi.",
+                "existingAccountUnverified": "Đã có tài khoản dùng email này, nhưng email đó chưa bao giờ được xác thực nên chúng tôi không thể liên kết lượt đăng nhập này với tài khoản đó. Nếu bạn đã tạo tài khoản, hãy đăng nhập theo cách bạn đã dùng khi đó. Nếu không phải bạn, hãy liên hệ hỗ trợ.",
                 "callbackFailed": "Không thể hoàn tất xác thực. Vui lòng thử lại."
             },
             "resetPassword": {
@@ -101,40 +102,45 @@
                 "canLogin": "Bạn giờ có thể đăng nhập với mật khẩu mới."
             },
             "tabs": {
-                "password": "Password",
-                "magicLink": "Email me a link"
+                "password": "Mật khẩu",
+                "magicLink": "Gửi liên kết qua email cho tôi"
             },
             "magicLink": {
-                "subtitle": "We'll email you a one-time link to sign in. No password needed.",
-                "worksWhenUnverified": "Opening the link proves you own the address, so this works even if you haven't confirmed your email yet.",
+                "subtitle": "Chúng tôi sẽ gửi cho bạn liên kết đăng nhập dùng một lần qua email. Không cần mật khẩu.",
+                "worksWhenUnverified": "Việc mở liên kết chứng minh bạn là chủ của địa chỉ này, nên cách này vẫn dùng được ngay cả khi bạn chưa xác thực email.",
                 "form": {
-                    "submit": "Send magic link",
-                    "submitting": "Sending..."
+                    "submit": "Gửi liên kết đăng nhập",
+                    "submitting": "Đang gửi..."
                 },
                 "success": {
-                    "title": "Check your inbox",
-                    "message": "If an account exists for {email}, we just sent a sign-in link. It expires in 15 minutes.",
-                    "resend": "Send another link"
+                    "title": "Kiểm tra hộp thư đến của bạn",
+                    "message": "Nếu tồn tại tài khoản cho {email}, chúng tôi vừa gửi một liên kết đăng nhập đến địa chỉ này. Liên kết hết hạn sau 15 phút.",
+                    "resend": "Gửi liên kết khác"
                 },
                 "errors": {
-                    "failed": "We couldn't send the magic link. Please try again."
+                    "failed": "Không thể gửi liên kết đăng nhập. Vui lòng thử lại."
                 },
                 "redeem": {
-                    "title": "Signing you in",
-                    "loading": "Verifying your magic link...",
-                    "errorTitle": "This link can't be used",
-                    "errorSubtitle": "We couldn't sign you in with that link.",
-                    "errorBody": "Your magic link is invalid or has expired. Magic links can only be used once and stay valid for 15 minutes.",
-                    "requestNewLink": "Send a new link",
-                    "missingToken": "This magic link is missing a token. Request a new one to continue."
+                    "title": "Đang đăng nhập cho bạn",
+                    "loading": "Đang kiểm tra liên kết đăng nhập của bạn...",
+                    "errorTitle": "Không thể dùng liên kết này",
+                    "errorSubtitle": "Chúng tôi không thể đăng nhập cho bạn bằng liên kết đó.",
+                    "errorBody": "Liên kết đăng nhập của bạn không hợp lệ hoặc đã hết hạn. Liên kết đăng nhập chỉ dùng được một lần và có hiệu lực trong 15 phút.",
+                    "requestNewLink": "Gửi liên kết mới",
+                    "missingToken": "Liên kết đăng nhập này thiếu mã token. Hãy yêu cầu một liên kết mới để tiếp tục."
                 }
+            },
+            "accountDeleted": "Tài khoản của bạn đã bị xóa. Chúng tôi đã gửi thư xác nhận đến địa chỉ email của bạn.",
+            "deleteAccount": {
+                "text": "Bạn muốn xóa tài khoản?",
+                "link": "Yêu cầu liên kết xóa tài khoản"
             }
         },
         "forgotPassword": {
             "title": "Quên mật khẩu của bạn?",
             "subtitle": "Đừng lo, chúng tôi sẽ gửi hướng dẫn đặt lại",
-            "successTitle": "Check your email",
-            "successSubtitle": "If an account exists for that address, password reset instructions are on their way",
+            "successTitle": "Kiểm tra email của bạn",
+            "successSubtitle": "Nếu tồn tại tài khoản cho địa chỉ đó, hướng dẫn đặt lại mật khẩu đang được gửi đến",
             "form": {
                 "email": {
                     "label": "Địa chỉ email",
@@ -144,8 +150,8 @@
                 "submitting": "Đang gửi..."
             },
             "success": {
-                "title": "Reset instructions sent — if the account exists",
-                "message": "If an account exists for {email}, we have sent password reset instructions there. Nothing arrives if the address is not registered, so double-check it for typos.",
+                "title": "Đã gửi hướng dẫn đặt lại, nếu tài khoản tồn tại",
+                "message": "Nếu tồn tại tài khoản cho {email}, chúng tôi đã gửi hướng dẫn đặt lại mật khẩu đến đó. Nếu địa chỉ chưa được đăng ký, bạn sẽ không nhận được gì, vì vậy hãy kiểm tra kỹ xem có gõ sai không.",
                 "checkSpam": "Nếu bạn không thấy email, hãy kiểm tra thư mục spam."
             },
             "errors": {
@@ -195,10 +201,10 @@
                 "invalidLink": "Liên kết Đặt lại Không hợp lệ",
                 "missingTokenMessage": "Liên kết đặt lại mật khẩu không hợp lệ hoặc không đầy đủ. Vui lòng yêu cầu đặt lại mật khẩu mới.",
                 "requestNewLink": "Yêu cầu Liên kết Đặt lại Mới",
-                "expiredToken": "This password reset link has expired. Reset links are valid for one hour — request a new one to continue.",
-                "invalidToken": "This password reset link is no longer valid. It may have already been used, or a newer link may have replaced it. Request a new one to continue.",
-                "rateLimited": "Too many attempts in a short time. Wait about a minute and try again — your reset link has not been used up.",
-                "upstream": "Something went wrong on our end, not with your link. Wait a moment and try again; if your new password already works, sign in with it instead."
+                "expiredToken": "Liên kết đặt lại mật khẩu này đã hết hạn. Liên kết đặt lại có hiệu lực trong một giờ. Hãy yêu cầu một liên kết mới để tiếp tục.",
+                "invalidToken": "Liên kết đặt lại mật khẩu này không còn hiệu lực. Có thể liên kết đã được dùng hoặc đã được thay bằng một liên kết mới hơn. Hãy yêu cầu một liên kết mới để tiếp tục.",
+                "rateLimited": "Quá nhiều lần thử trong thời gian ngắn. Hãy đợi khoảng một phút rồi thử lại. Liên kết đặt lại của bạn vẫn dùng được.",
+                "upstream": "Đã xảy ra sự cố ở phía chúng tôi, không phải do liên kết của bạn. Hãy đợi một lát rồi thử lại; nếu mật khẩu mới đã dùng được, hãy đăng nhập bằng mật khẩu đó."
             },
             "backToLogin": "Quay lại đăng nhập"
         },
@@ -208,8 +214,8 @@
             "form": {
                 "name": {
                     "label": "Họ và tên",
-                    "placeholder": "John Doe",
-                    "hint": "Must be at least {length} characters"
+                    "placeholder": "Nguyễn Văn A",
+                    "hint": "Phải có ít nhất {length} ký tự"
                 },
                 "email": {
                     "label": "Địa chỉ email",
@@ -229,7 +235,7 @@
                     "termsLink": "Điều khoản Dịch vụ",
                     "and": "và",
                     "privacyLink": "Chính sách Bảo mật",
-                    "required": "Please accept the Terms of Service and Privacy Policy first"
+                    "required": "Trước tiên, vui lòng chấp nhận Điều khoản Dịch vụ và Chính sách Bảo mật"
                 },
                 "submit": "Tạo tài khoản",
                 "submitting": "Đang tạo tài khoản..."
@@ -247,41 +253,41 @@
                 "passwordsDoNotMatch": "Mật khẩu không khớp",
                 "passwordTooShort": "Mật khẩu phải có ít nhất 8 ký tự",
                 "generic": "Đã xảy ra lỗi. Vui lòng thử lại.",
-                "termsNotAccepted": "Please accept the Terms of Service and Privacy Policy to continue.",
+                "termsNotAccepted": "Vui lòng chấp nhận Điều khoản Dịch vụ và Chính sách Bảo mật để tiếp tục.",
                 "termsUnavailable": {
-                    "title": "Terms could not be loaded",
-                    "message": "We could not load the Terms of Service and Privacy Policy you need to accept, so account creation is paused. Please try again in a moment.",
-                    "retry": "Try again"
+                    "title": "Không thể tải các điều khoản",
+                    "message": "Chúng tôi không thể tải Điều khoản Dịch vụ và Chính sách Bảo mật mà bạn cần chấp nhận, nên việc tạo tài khoản đang tạm dừng. Vui lòng thử lại sau giây lát.",
+                    "retry": "Thử lại"
                 }
             }
         },
         "resendVerification": {
-            "title": "Resend verification email",
-            "subtitle": "Enter your email address and we'll send a fresh verification link",
+            "title": "Gửi lại email xác thực",
+            "subtitle": "Nhập địa chỉ email của bạn, chúng tôi sẽ gửi một liên kết xác thực mới",
             "form": {
                 "email": {
-                    "label": "Email address",
-                    "placeholder": "Enter your email"
+                    "label": "Địa chỉ email",
+                    "placeholder": "Nhập email của bạn"
                 },
-                "submit": "Send verification email",
-                "submitting": "Sending..."
+                "submit": "Gửi email xác thực",
+                "submitting": "Đang gửi..."
             },
-            "successTitle": "Check your email",
-            "successSubtitle": "If that address still needs verifying, a new link is on its way",
+            "successTitle": "Kiểm tra email của bạn",
+            "successSubtitle": "Nếu địa chỉ đó vẫn cần xác thực, một liên kết mới đang được gửi đến",
             "success": {
-                "title": "Verification link sent — if the account needs one",
-                "message": "If an account exists for {email} and is not yet verified, we have sent a new verification link there. Nothing arrives if the address is not registered or is already verified, so double-check it for typos.",
-                "checkSpam": "If you don't see the email, check your spam folder.",
-                "linkExpiry": "Verification links are valid for 24 hours."
+                "title": "Đã gửi liên kết xác thực, nếu tài khoản cần xác thực",
+                "message": "Nếu tồn tại tài khoản cho {email} và tài khoản đó chưa được xác thực, chúng tôi đã gửi một liên kết xác thực mới đến đó. Nếu địa chỉ chưa được đăng ký hoặc đã được xác thực, bạn sẽ không nhận được gì, vì vậy hãy kiểm tra kỹ xem có gõ sai không.",
+                "checkSpam": "Nếu bạn không thấy email, hãy kiểm tra thư mục spam.",
+                "linkExpiry": "Liên kết xác thực có hiệu lực trong 24 giờ."
             },
             "errors": {
-                "failed": "Failed to send verification email. Please try again."
+                "failed": "Không thể gửi email xác thực. Vui lòng thử lại."
             },
-            "alreadyVerified": "Already verified?",
-            "backToLogin": "Back to login",
+            "alreadyVerified": "Đã xác thực?",
+            "backToLogin": "Quay lại đăng nhập",
             "noAccount": {
-                "text": "Don't have an account?",
-                "link": "Sign up"
+                "text": "Chưa có tài khoản?",
+                "link": "Đăng ký"
             }
         },
         "everId": {
@@ -297,7 +303,7 @@
                 "signedInAsEmail": "Đã đăng nhập Ever ID với tư cách {email}",
                 "submit": "Tạo tài khoản",
                 "cancel": "Hủy",
-                "linkedTo": "This account will be linked to ever.co/{handle}"
+                "linkedTo": "Tài khoản này sẽ được liên kết với ever.co/{handle}"
             },
             "accountExists": {
                 "title": "Bạn đã có tài khoản Ever Works",
@@ -1048,7 +1054,7 @@
             "emailVerification": {
                 "title": "Xác minh email của bạn",
                 "description": "Chúng tôi đã gửi liên kết xác minh đến địa chỉ email của bạn. Vui lòng kiểm tra hộp thư đến và thư rác.",
-                "pendingDescription": "You can keep using your account now, but you'll need to confirm this address before you can sign in again. We've emailed you a link — check your inbox and spam folder, or resend it from Profile settings.",
+                "pendingDescription": "Bạn có thể tiếp tục dùng tài khoản ngay bây giờ, nhưng cần xác nhận địa chỉ này trước khi có thể đăng nhập lại. Chúng tôi đã gửi cho bạn một liên kết qua email. Hãy kiểm tra hộp thư đến và thư mục spam, hoặc gửi lại từ Cài đặt hồ sơ.",
                 "action": "Gửi lại email"
             },
             "verified": {
@@ -13201,9 +13207,9 @@
             "providerConnectFailed": "Kết nối nhà cung cấp thất bại",
             "forgotPasswordFailed": "Gửi email đặt lại mật khẩu thất bại",
             "resetPasswordFailed": "Đặt lại mật khẩu thất bại",
-            "magicLinkFailed": "Failed to send magic link",
-            "magicLinkInvalid": "Invalid or expired magic link",
-            "resendVerificationFailed": "Failed to send verification email"
+            "magicLinkFailed": "Không thể gửi liên kết đăng nhập",
+            "magicLinkInvalid": "Liên kết đăng nhập không hợp lệ hoặc đã hết hạn",
+            "resendVerificationFailed": "Không thể gửi email xác thực"
         }
     },
     "actions": {
@@ -13348,13 +13354,13 @@
                 "minLength": "Tên người dùng phải chứa ít nhất {length} ký tự"
             },
             "token": {
-                "required": "Token cannot be empty"
+                "required": "Token không được để trống"
             },
             "terms": {
-                "required": "You must accept the Terms of Service and Privacy Policy to create an account."
+                "required": "Bạn phải chấp nhận Điều khoản Dịch vụ và Chính sách Bảo mật để tạo tài khoản."
             },
             "name": {
-                "minLength": "Full name must be at least {length} characters"
+                "minLength": "Họ và tên phải có ít nhất {length} ký tự"
             }
         }
     },
