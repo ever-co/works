@@ -5678,39 +5678,39 @@
                 }
             },
             "digest": {
-                "title": "Digest",
-                "subtitle": "Scheduled activity briefings: agent runs, task movement, pull requests, connected-source events and goal progress, delivered on the cadence you choose. Your personal digest and your organization’s digest are separate settings — turning one on never changes the other.",
+                "title": "सारांश",
+                "subtitle": "निर्धारित समय पर गतिविधि की जानकारी: एजेंट रन, टास्क की प्रगति, पुल रिक्वेस्ट, कनेक्टेड स्रोतों के इवेंट और लक्ष्यों की प्रगति, आपके चुने हुए अंतराल पर भेजी जाती है। आपका व्यक्तिगत सारांश और आपके संगठन का सारांश अलग-अलग सेटिंग हैं: एक को चालू करने से दूसरा कभी नहीं बदलता।",
                 "scopes": {
-                    "personal": "Personal",
-                    "organization": "Organization"
+                    "personal": "व्यक्तिगत",
+                    "organization": "संगठन"
                 },
                 "cadences": {
-                    "daily": "Daily",
-                    "weekly": "Weekly"
+                    "daily": "दैनिक",
+                    "weekly": "साप्ताहिक"
                 },
                 "fields": {
-                    "scopeLabel": "Scope",
-                    "scopeHelper": "Personal covers only your own activity. Organization covers everything happening across your organization. Both can be on at the same time.",
-                    "orgContext": "Editing the digest for {name}.",
-                    "enabledLabel": "Send me a personal digest",
-                    "enabledHelper": "Delivered in-app and to any notification channel you have connected. Quiet windows are skipped instead of sending an empty briefing.",
-                    "orgEnabledLabel": "Send an organization digest",
-                    "orgEnabledHelper": "One shared briefing covering the whole organization, delivered to the organization owner. Members keep receiving their own personal digests.",
-                    "cadenceLabel": "Cadence",
-                    "cadenceHelper": "Daily covers the last 24 hours; weekly covers the last 7 days.",
-                    "narrativeLabel": "Include an AI summary",
-                    "narrativeHelper": "Adds a short written summary on top of the counts. The counts are always computed exactly; if no AI provider is available the summary is skipped and the digest says so.",
-                    "lastRunAt": "Last sent {when}"
+                    "scopeLabel": "स्कोप",
+                    "scopeHelper": "व्यक्तिगत में केवल आपकी अपनी गतिविधि शामिल होती है। संगठन में आपके पूरे संगठन में होने वाली हर चीज़ शामिल होती है। दोनों एक साथ चालू रह सकते हैं।",
+                    "orgContext": "{name} का सारांश संपादित किया जा रहा है।",
+                    "enabledLabel": "मुझे व्यक्तिगत सारांश भेजें",
+                    "enabledHelper": "ऐप में और आपके कनेक्ट किए गए किसी भी सूचना चैनल पर भेजा जाता है। शांत अवधियों में खाली सारांश भेजने के बजाय उन्हें छोड़ दिया जाता है।",
+                    "orgEnabledLabel": "संगठन का सारांश भेजें",
+                    "orgEnabledHelper": "पूरे संगठन को कवर करने वाला एक साझा सारांश, जो संगठन के मालिक को भेजा जाता है। सदस्यों को उनके अपने व्यक्तिगत सारांश मिलते रहते हैं।",
+                    "cadenceLabel": "कैडेंस",
+                    "cadenceHelper": "दैनिक में पिछले 24 घंटे शामिल होते हैं; साप्ताहिक में पिछले 7 दिन।",
+                    "narrativeLabel": "AI सार शामिल करें",
+                    "narrativeHelper": "गिनती के ऊपर एक छोटा लिखित सार जोड़ता है। गिनती हमेशा सटीक रूप से की जाती है; अगर कोई AI प्रदाता उपलब्ध नहीं है, तो सार छोड़ दिया जाता है और सारांश में यह बताया जाता है।",
+                    "lastRunAt": "पिछली बार {when} को भेजा गया"
                 },
                 "actions": {
-                    "save": "Save",
-                    "saving": "Saving..."
+                    "save": "सहेजें",
+                    "saving": "सहेजा जा रहा है..."
                 },
                 "messages": {
-                    "saveSuccess": "Digest settings saved",
-                    "saveError": "Failed to save the digest settings",
-                    "noOrg": "No active organization for this session, so there is no organization digest to configure. Create or switch to an organization first.",
-                    "noAiProvider": "No AI provider is configured, so digests will arrive without the written summary. Every count is still computed and delivered."
+                    "saveSuccess": "सारांश सेटिंग्स सहेजी गईं",
+                    "saveError": "सारांश सेटिंग्स सहेजने में विफल",
+                    "noOrg": "इस सत्र के लिए कोई सक्रिय संगठन नहीं है, इसलिए कॉन्फ़िगर करने के लिए कोई संगठन सारांश नहीं है। पहले कोई संगठन बनाएँ या उस पर स्विच करें।",
+                    "noAiProvider": "कोई AI प्रदाता कॉन्फ़िगर नहीं है, इसलिए सारांश लिखित सार के बिना आएँगे। हर गिनती फिर भी की जाती है और भेजी जाती है।"
                 }
             },
             "environments": {

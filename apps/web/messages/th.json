@@ -5678,39 +5678,39 @@
                 }
             },
             "digest": {
-                "title": "Digest",
-                "subtitle": "Scheduled activity briefings: agent runs, task movement, pull requests, connected-source events and goal progress, delivered on the cadence you choose. Your personal digest and your organization’s digest are separate settings — turning one on never changes the other.",
+                "title": "สรุปกิจกรรม",
+                "subtitle": "บทสรุปกิจกรรมตามกำหนดเวลา ได้แก่ การรันของเอเจนต์ ความเคลื่อนไหวของงาน พูลรีเควสต์ เหตุการณ์จากแหล่งที่เชื่อมต่อ และความคืบหน้าของเป้าหมาย ส่งตามความถี่ที่คุณเลือก สรุปกิจกรรมส่วนตัวและสรุปกิจกรรมขององค์กรเป็นการตั้งค่าแยกกัน การเปิดอย่างหนึ่งจะไม่เปลี่ยนอีกอย่างหนึ่ง",
                 "scopes": {
-                    "personal": "Personal",
-                    "organization": "Organization"
+                    "personal": "ส่วนตัว",
+                    "organization": "องค์กร"
                 },
                 "cadences": {
-                    "daily": "Daily",
-                    "weekly": "Weekly"
+                    "daily": "ทุกวัน",
+                    "weekly": "ทุกสัปดาห์"
                 },
                 "fields": {
-                    "scopeLabel": "Scope",
-                    "scopeHelper": "Personal covers only your own activity. Organization covers everything happening across your organization. Both can be on at the same time.",
-                    "orgContext": "Editing the digest for {name}.",
-                    "enabledLabel": "Send me a personal digest",
-                    "enabledHelper": "Delivered in-app and to any notification channel you have connected. Quiet windows are skipped instead of sending an empty briefing.",
-                    "orgEnabledLabel": "Send an organization digest",
-                    "orgEnabledHelper": "One shared briefing covering the whole organization, delivered to the organization owner. Members keep receiving their own personal digests.",
-                    "cadenceLabel": "Cadence",
-                    "cadenceHelper": "Daily covers the last 24 hours; weekly covers the last 7 days.",
-                    "narrativeLabel": "Include an AI summary",
-                    "narrativeHelper": "Adds a short written summary on top of the counts. The counts are always computed exactly; if no AI provider is available the summary is skipped and the digest says so.",
-                    "lastRunAt": "Last sent {when}"
+                    "scopeLabel": "ขอบเขต",
+                    "scopeHelper": "ส่วนตัวครอบคลุมเฉพาะกิจกรรมของคุณเอง องค์กรครอบคลุมทุกอย่างที่เกิดขึ้นทั่วทั้งองค์กรของคุณ เปิดทั้งสองแบบพร้อมกันได้",
+                    "orgContext": "กำลังแก้ไขสรุปกิจกรรมของ {name}",
+                    "enabledLabel": "ส่งสรุปกิจกรรมส่วนตัวให้ฉัน",
+                    "enabledHelper": "ส่งในแอปและไปยังทุกช่องทางการแจ้งเตือนที่คุณเชื่อมต่อไว้ ช่วงเวลาที่ไม่มีความเคลื่อนไหวจะถูกข้ามไปแทนการส่งบทสรุปที่ว่างเปล่า",
+                    "orgEnabledLabel": "ส่งสรุปกิจกรรมขององค์กร",
+                    "orgEnabledHelper": "บทสรุปที่ใช้ร่วมกันหนึ่งฉบับซึ่งครอบคลุมทั้งองค์กร ส่งถึงเจ้าขององค์กร สมาชิกยังคงได้รับสรุปกิจกรรมส่วนตัวของตนเองตามเดิม",
+                    "cadenceLabel": "ความถี่",
+                    "cadenceHelper": "ทุกวันครอบคลุม 24 ชั่วโมงล่าสุด ทุกสัปดาห์ครอบคลุม 7 วันล่าสุด",
+                    "narrativeLabel": "รวมบทสรุปจาก AI",
+                    "narrativeHelper": "เพิ่มบทสรุปสั้น ๆ ไว้เหนือตัวเลข ตัวเลขจะคำนวณอย่างแม่นยำเสมอ หากไม่มีผู้ให้บริการ AI ที่ใช้งานได้ ระบบจะข้ามบทสรุปและแจ้งไว้ในสรุปกิจกรรม",
+                    "lastRunAt": "ส่งล่าสุด {when}"
                 },
                 "actions": {
-                    "save": "Save",
-                    "saving": "Saving..."
+                    "save": "บันทึก",
+                    "saving": "กำลังบันทึก..."
                 },
                 "messages": {
-                    "saveSuccess": "Digest settings saved",
-                    "saveError": "Failed to save the digest settings",
-                    "noOrg": "No active organization for this session, so there is no organization digest to configure. Create or switch to an organization first.",
-                    "noAiProvider": "No AI provider is configured, so digests will arrive without the written summary. Every count is still computed and delivered."
+                    "saveSuccess": "บันทึกการตั้งค่าสรุปกิจกรรมแล้ว",
+                    "saveError": "บันทึกการตั้งค่าสรุปกิจกรรมไม่สำเร็จ",
+                    "noOrg": "เซสชันนี้ไม่มีองค์กรที่ใช้งานอยู่ จึงไม่มีสรุปกิจกรรมขององค์กรให้ตั้งค่า สร้างหรือสลับไปยังองค์กรก่อน",
+                    "noAiProvider": "ยังไม่ได้กำหนดค่าผู้ให้บริการ AI สรุปกิจกรรมจึงจะส่งมาโดยไม่มีบทสรุป ตัวเลขทั้งหมดยังคงถูกคำนวณและส่งตามปกติ"
                 }
             },
             "environments": {

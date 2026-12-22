@@ -5678,39 +5678,39 @@
                 }
             },
             "digest": {
-                "title": "Digest",
-                "subtitle": "Scheduled activity briefings: agent runs, task movement, pull requests, connected-source events and goal progress, delivered on the cadence you choose. Your personal digest and your organization’s digest are separate settings — turning one on never changes the other.",
+                "title": "Podsumowanie aktywności",
+                "subtitle": "Zaplanowane podsumowania aktywności: uruchomienia agentów, ruch zadań, pull requesty, zdarzenia z połączonych źródeł i postęp celów, dostarczane w wybranym przez Ciebie interwale. Twoje osobiste podsumowanie i podsumowanie organizacji to osobne ustawienia: włączenie jednego nigdy nie zmienia drugiego.",
                 "scopes": {
-                    "personal": "Personal",
-                    "organization": "Organization"
+                    "personal": "Osobiste",
+                    "organization": "Organizacja"
                 },
                 "cadences": {
-                    "daily": "Daily",
-                    "weekly": "Weekly"
+                    "daily": "Codziennie",
+                    "weekly": "Co tydzień"
                 },
                 "fields": {
-                    "scopeLabel": "Scope",
-                    "scopeHelper": "Personal covers only your own activity. Organization covers everything happening across your organization. Both can be on at the same time.",
-                    "orgContext": "Editing the digest for {name}.",
-                    "enabledLabel": "Send me a personal digest",
-                    "enabledHelper": "Delivered in-app and to any notification channel you have connected. Quiet windows are skipped instead of sending an empty briefing.",
-                    "orgEnabledLabel": "Send an organization digest",
-                    "orgEnabledHelper": "One shared briefing covering the whole organization, delivered to the organization owner. Members keep receiving their own personal digests.",
-                    "cadenceLabel": "Cadence",
-                    "cadenceHelper": "Daily covers the last 24 hours; weekly covers the last 7 days.",
-                    "narrativeLabel": "Include an AI summary",
-                    "narrativeHelper": "Adds a short written summary on top of the counts. The counts are always computed exactly; if no AI provider is available the summary is skipped and the digest says so.",
-                    "lastRunAt": "Last sent {when}"
+                    "scopeLabel": "Zasięg",
+                    "scopeHelper": "Osobiste podsumowanie obejmuje tylko Twoją własną aktywność. Podsumowanie organizacji obejmuje wszystko, co dzieje się w całej Twojej organizacji. Oba mogą być włączone jednocześnie.",
+                    "orgContext": "Edytujesz podsumowanie dla {name}.",
+                    "enabledLabel": "Wysyłaj mi osobiste podsumowanie",
+                    "enabledHelper": "Dostarczane w aplikacji i do każdego połączonego kanału powiadomień. Okresy bez aktywności są pomijane, zamiast wysyłać puste podsumowanie.",
+                    "orgEnabledLabel": "Wysyłaj podsumowanie organizacji",
+                    "orgEnabledHelper": "Jedno wspólne podsumowanie całej organizacji, dostarczane właścicielowi organizacji. Członkowie nadal otrzymują własne osobiste podsumowania.",
+                    "cadenceLabel": "Interwał",
+                    "cadenceHelper": "Codzienne podsumowanie obejmuje ostatnie 24 godziny, a cotygodniowe ostatnie 7 dni.",
+                    "narrativeLabel": "Dołącz streszczenie AI",
+                    "narrativeHelper": "Dodaje krótkie pisemne streszczenie nad liczbami. Liczby są zawsze obliczane dokładnie; jeśli żaden dostawca AI nie jest dostępny, streszczenie jest pomijane, a podsumowanie o tym informuje.",
+                    "lastRunAt": "Ostatnio wysłano {when}"
                 },
                 "actions": {
-                    "save": "Save",
-                    "saving": "Saving..."
+                    "save": "Zapisz",
+                    "saving": "Zapisywanie..."
                 },
                 "messages": {
-                    "saveSuccess": "Digest settings saved",
-                    "saveError": "Failed to save the digest settings",
-                    "noOrg": "No active organization for this session, so there is no organization digest to configure. Create or switch to an organization first.",
-                    "noAiProvider": "No AI provider is configured, so digests will arrive without the written summary. Every count is still computed and delivered."
+                    "saveSuccess": "Zapisano ustawienia podsumowania",
+                    "saveError": "Nie udało się zapisać ustawień podsumowania",
+                    "noOrg": "Ta sesja nie ma aktywnej organizacji, więc nie ma podsumowania organizacji do skonfigurowania. Najpierw utwórz organizację lub przełącz się na nią.",
+                    "noAiProvider": "Nie skonfigurowano dostawcy AI, więc podsumowania będą przychodzić bez pisemnego streszczenia. Wszystkie liczby są nadal obliczane i dostarczane."
                 }
             },
             "environments": {

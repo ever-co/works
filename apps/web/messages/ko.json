@@ -5678,39 +5678,39 @@
                 }
             },
             "digest": {
-                "title": "Digest",
-                "subtitle": "Scheduled activity briefings: agent runs, task movement, pull requests, connected-source events and goal progress, delivered on the cadence you choose. Your personal digest and your organization’s digest are separate settings — turning one on never changes the other.",
+                "title": "다이제스트",
+                "subtitle": "선택한 주기로 전달되는 정기 활동 브리핑입니다. 에이전트 실행, 작업 변동, 풀 리퀘스트, 연결된 소스의 이벤트, 목표 진행 상황을 담습니다. 개인 다이제스트와 조직 다이제스트는 별도의 설정이므로 하나를 켜도 다른 하나는 바뀌지 않습니다.",
                 "scopes": {
-                    "personal": "Personal",
-                    "organization": "Organization"
+                    "personal": "개인",
+                    "organization": "조직"
                 },
                 "cadences": {
-                    "daily": "Daily",
-                    "weekly": "Weekly"
+                    "daily": "매일",
+                    "weekly": "매주"
                 },
                 "fields": {
-                    "scopeLabel": "Scope",
-                    "scopeHelper": "Personal covers only your own activity. Organization covers everything happening across your organization. Both can be on at the same time.",
-                    "orgContext": "Editing the digest for {name}.",
-                    "enabledLabel": "Send me a personal digest",
-                    "enabledHelper": "Delivered in-app and to any notification channel you have connected. Quiet windows are skipped instead of sending an empty briefing.",
-                    "orgEnabledLabel": "Send an organization digest",
-                    "orgEnabledHelper": "One shared briefing covering the whole organization, delivered to the organization owner. Members keep receiving their own personal digests.",
-                    "cadenceLabel": "Cadence",
-                    "cadenceHelper": "Daily covers the last 24 hours; weekly covers the last 7 days.",
-                    "narrativeLabel": "Include an AI summary",
-                    "narrativeHelper": "Adds a short written summary on top of the counts. The counts are always computed exactly; if no AI provider is available the summary is skipped and the digest says so.",
-                    "lastRunAt": "Last sent {when}"
+                    "scopeLabel": "범위",
+                    "scopeHelper": "개인은 본인의 활동만 포함합니다. 조직은 조직 전체에서 일어나는 모든 일을 포함합니다. 둘 다 동시에 켤 수 있습니다.",
+                    "orgContext": "{name}의 다이제스트를 편집하고 있습니다.",
+                    "enabledLabel": "개인 다이제스트 받기",
+                    "enabledHelper": "앱 내 알림과 연결한 모든 알림 채널로 전달됩니다. 활동이 없는 기간에는 빈 브리핑을 보내지 않고 건너뜁니다.",
+                    "orgEnabledLabel": "조직 다이제스트 보내기",
+                    "orgEnabledHelper": "조직 전체를 다루는 공유 브리핑 하나를 조직 소유자에게 전달합니다. 멤버는 계속 각자의 개인 다이제스트를 받습니다.",
+                    "cadenceLabel": "주기",
+                    "cadenceHelper": "매일은 최근 24시간, 매주는 최근 7일을 다룹니다.",
+                    "narrativeLabel": "AI 요약 포함",
+                    "narrativeHelper": "집계 수치 위에 짧은 요약문을 추가합니다. 수치는 항상 정확하게 계산되며, 사용할 수 있는 AI 제공자가 없으면 요약을 건너뛰고 다이제스트에 그 사실을 표시합니다.",
+                    "lastRunAt": "마지막 발송: {when}"
                 },
                 "actions": {
-                    "save": "Save",
-                    "saving": "Saving..."
+                    "save": "저장",
+                    "saving": "저장 중..."
                 },
                 "messages": {
-                    "saveSuccess": "Digest settings saved",
-                    "saveError": "Failed to save the digest settings",
-                    "noOrg": "No active organization for this session, so there is no organization digest to configure. Create or switch to an organization first.",
-                    "noAiProvider": "No AI provider is configured, so digests will arrive without the written summary. Every count is still computed and delivered."
+                    "saveSuccess": "다이제스트 설정이 저장되었습니다",
+                    "saveError": "다이제스트 설정을 저장하지 못했습니다",
+                    "noOrg": "이 세션에 활성 조직이 없어 설정할 조직 다이제스트가 없습니다. 먼저 조직을 만들거나 조직으로 전환하세요.",
+                    "noAiProvider": "AI 제공자가 구성되지 않아 다이제스트가 요약문 없이 전달됩니다. 모든 수치는 그대로 계산되어 전달됩니다."
                 }
             },
             "environments": {

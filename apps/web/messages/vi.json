@@ -5678,39 +5678,39 @@
                 }
             },
             "digest": {
-                "title": "Digest",
-                "subtitle": "Scheduled activity briefings: agent runs, task movement, pull requests, connected-source events and goal progress, delivered on the cadence you choose. Your personal digest and your organization’s digest are separate settings — turning one on never changes the other.",
+                "title": "Bản tin tổng hợp",
+                "subtitle": "Bản tin hoạt động định kỳ: lượt chạy của agent, thay đổi của Task, pull request, sự kiện từ các nguồn đã kết nối và tiến độ mục tiêu, được gửi theo chu kỳ bạn chọn. Bản tin cá nhân và bản tin của tổ chức là hai cài đặt riêng: bật một bản tin không bao giờ thay đổi bản tin còn lại.",
                 "scopes": {
-                    "personal": "Personal",
-                    "organization": "Organization"
+                    "personal": "Cá nhân",
+                    "organization": "Tổ chức"
                 },
                 "cadences": {
-                    "daily": "Daily",
-                    "weekly": "Weekly"
+                    "daily": "Hàng ngày",
+                    "weekly": "Hàng tuần"
                 },
                 "fields": {
-                    "scopeLabel": "Scope",
-                    "scopeHelper": "Personal covers only your own activity. Organization covers everything happening across your organization. Both can be on at the same time.",
-                    "orgContext": "Editing the digest for {name}.",
-                    "enabledLabel": "Send me a personal digest",
-                    "enabledHelper": "Delivered in-app and to any notification channel you have connected. Quiet windows are skipped instead of sending an empty briefing.",
-                    "orgEnabledLabel": "Send an organization digest",
-                    "orgEnabledHelper": "One shared briefing covering the whole organization, delivered to the organization owner. Members keep receiving their own personal digests.",
-                    "cadenceLabel": "Cadence",
-                    "cadenceHelper": "Daily covers the last 24 hours; weekly covers the last 7 days.",
-                    "narrativeLabel": "Include an AI summary",
-                    "narrativeHelper": "Adds a short written summary on top of the counts. The counts are always computed exactly; if no AI provider is available the summary is skipped and the digest says so.",
-                    "lastRunAt": "Last sent {when}"
+                    "scopeLabel": "Phạm vi",
+                    "scopeHelper": "Cá nhân chỉ bao gồm hoạt động của riêng bạn. Tổ chức bao gồm mọi thứ diễn ra trong toàn bộ tổ chức của bạn. Có thể bật cả hai cùng lúc.",
+                    "orgContext": "Đang chỉnh sửa bản tin tổng hợp cho {name}.",
+                    "enabledLabel": "Gửi cho tôi bản tin cá nhân",
+                    "enabledHelper": "Được gửi trong ứng dụng và đến mọi kênh thông báo bạn đã kết nối. Những khoảng thời gian không có hoạt động sẽ được bỏ qua thay vì gửi một bản tin trống.",
+                    "orgEnabledLabel": "Gửi bản tin của tổ chức",
+                    "orgEnabledHelper": "Một bản tin chung bao quát toàn bộ tổ chức, được gửi đến chủ sở hữu tổ chức. Các thành viên vẫn tiếp tục nhận bản tin cá nhân của riêng mình.",
+                    "cadenceLabel": "Chu kỳ",
+                    "cadenceHelper": "Hàng ngày bao gồm 24 giờ qua; hàng tuần bao gồm 7 ngày qua.",
+                    "narrativeLabel": "Kèm phần tóm tắt bằng AI",
+                    "narrativeHelper": "Thêm một đoạn tóm tắt ngắn bên trên các số liệu. Số liệu luôn được tính chính xác; nếu không có nhà cung cấp AI nào khả dụng, phần tóm tắt sẽ được bỏ qua và bản tin sẽ ghi rõ điều đó.",
+                    "lastRunAt": "Gửi lần cuối {when}"
                 },
                 "actions": {
-                    "save": "Save",
-                    "saving": "Saving..."
+                    "save": "Lưu",
+                    "saving": "Đang lưu..."
                 },
                 "messages": {
-                    "saveSuccess": "Digest settings saved",
-                    "saveError": "Failed to save the digest settings",
-                    "noOrg": "No active organization for this session, so there is no organization digest to configure. Create or switch to an organization first.",
-                    "noAiProvider": "No AI provider is configured, so digests will arrive without the written summary. Every count is still computed and delivered."
+                    "saveSuccess": "Đã lưu cài đặt bản tin tổng hợp",
+                    "saveError": "Không thể lưu cài đặt bản tin tổng hợp",
+                    "noOrg": "Phiên này không có tổ chức đang hoạt động, nên không có bản tin tổ chức nào để cấu hình. Hãy tạo hoặc chuyển sang một tổ chức trước.",
+                    "noAiProvider": "Chưa cấu hình nhà cung cấp AI, nên bản tin sẽ đến mà không có phần tóm tắt. Mọi số liệu vẫn được tính và gửi đầy đủ."
                 }
             },
             "environments": {
