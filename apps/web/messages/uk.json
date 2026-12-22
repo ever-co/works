@@ -5111,39 +5111,39 @@
                 }
             },
             "digest": {
-                "title": "Digest",
-                "subtitle": "Scheduled activity briefings: agent runs, task movement, pull requests, connected-source events and goal progress, delivered on the cadence you choose. Your personal digest and your organization’s digest are separate settings — turning one on never changes the other.",
+                "title": "Дайджест",
+                "subtitle": "Регулярні зведення активності: запуски агентів, рух завдань, пул-реквести, події з підключених джерел і прогрес цілей, з вибраною вами періодичністю. Особистий дайджест і дайджест організації налаштовуються окремо: увімкнення одного з них ніколи не змінює іншого.",
                 "scopes": {
-                    "personal": "Personal",
-                    "organization": "Organization"
+                    "personal": "Особисте",
+                    "organization": "Організація"
                 },
                 "cadences": {
-                    "daily": "Daily",
-                    "weekly": "Weekly"
+                    "daily": "Щоденно",
+                    "weekly": "Щотижня"
                 },
                 "fields": {
-                    "scopeLabel": "Scope",
-                    "scopeHelper": "Personal covers only your own activity. Organization covers everything happening across your organization. Both can be on at the same time.",
-                    "orgContext": "Editing the digest for {name}.",
-                    "enabledLabel": "Send me a personal digest",
-                    "enabledHelper": "Delivered in-app and to any notification channel you have connected. Quiet windows are skipped instead of sending an empty briefing.",
-                    "orgEnabledLabel": "Send an organization digest",
-                    "orgEnabledHelper": "One shared briefing covering the whole organization, delivered to the organization owner. Members keep receiving their own personal digests.",
-                    "cadenceLabel": "Cadence",
-                    "cadenceHelper": "Daily covers the last 24 hours; weekly covers the last 7 days.",
-                    "narrativeLabel": "Include an AI summary",
-                    "narrativeHelper": "Adds a short written summary on top of the counts. The counts are always computed exactly; if no AI provider is available the summary is skipped and the digest says so.",
-                    "lastRunAt": "Last sent {when}"
+                    "scopeLabel": "Обсяг дій",
+                    "scopeHelper": "Особистий дайджест охоплює лише вашу власну активність. Дайджест організації охоплює все, що відбувається у вашій організації. Обидва можна ввімкнути одночасно.",
+                    "orgContext": "Редагування дайджесту для {name}.",
+                    "enabledLabel": "Надсилати мені особистий дайджест",
+                    "enabledHelper": "Надходить у застосунку та в усі підключені вами канали сповіщень. Періоди без активності пропускаються, щоб не надсилати порожнє зведення.",
+                    "orgEnabledLabel": "Надсилати дайджест організації",
+                    "orgEnabledHelper": "Одне спільне зведення про всю організацію, яке отримує власник організації. Учасники й далі отримують свої особисті дайджести.",
+                    "cadenceLabel": "Періодичність",
+                    "cadenceHelper": "Щоденний дайджест охоплює останні 24 години, а щотижневий останні 7 днів.",
+                    "narrativeLabel": "Додавати підсумок від ШІ",
+                    "narrativeHelper": "Додає над цифрами короткий текстовий підсумок. Цифри завжди обчислюються точно; якщо постачальник ШІ недоступний, підсумок пропускається, і дайджест про це повідомляє.",
+                    "lastRunAt": "Востаннє надіслано: {when}"
                 },
                 "actions": {
-                    "save": "Save",
-                    "saving": "Saving..."
+                    "save": "Зберегти",
+                    "saving": "Збереження..."
                 },
                 "messages": {
-                    "saveSuccess": "Digest settings saved",
-                    "saveError": "Failed to save the digest settings",
-                    "noOrg": "No active organization for this session, so there is no organization digest to configure. Create or switch to an organization first.",
-                    "noAiProvider": "No AI provider is configured, so digests will arrive without the written summary. Every count is still computed and delivered."
+                    "saveSuccess": "Налаштування дайджесту збережено",
+                    "saveError": "Не вдалося зберегти налаштування дайджесту",
+                    "noOrg": "У цьому сеансі немає активної організації, тому немає дайджесту організації, який можна налаштувати. Спершу створіть організацію або перейдіть до неї.",
+                    "noAiProvider": "Постачальника ШІ не налаштовано, тому дайджести надходитимуть без текстового підсумку. Усі цифри й далі обчислюються та доставляються."
                 }
             },
             "environments": {

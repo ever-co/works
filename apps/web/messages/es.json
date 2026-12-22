@@ -5337,39 +5337,39 @@
                 }
             },
             "digest": {
-                "title": "Digest",
-                "subtitle": "Scheduled activity briefings: agent runs, task movement, pull requests, connected-source events and goal progress, delivered on the cadence you choose. Your personal digest and your organization’s digest are separate settings — turning one on never changes the other.",
+                "title": "Resumen",
+                "subtitle": "Informes de actividad programados: ejecuciones de agentes, movimiento de tareas, pull requests, eventos de fuentes conectadas y progreso de objetivos, enviados con el ritmo que elijas. Tu resumen personal y el resumen de tu organización son ajustes independientes: activar uno nunca cambia el otro.",
                 "scopes": {
                     "personal": "Personal",
-                    "organization": "Organization"
+                    "organization": "Organización"
                 },
                 "cadences": {
-                    "daily": "Daily",
-                    "weekly": "Weekly"
+                    "daily": "Diario",
+                    "weekly": "Semanal"
                 },
                 "fields": {
-                    "scopeLabel": "Scope",
-                    "scopeHelper": "Personal covers only your own activity. Organization covers everything happening across your organization. Both can be on at the same time.",
-                    "orgContext": "Editing the digest for {name}.",
-                    "enabledLabel": "Send me a personal digest",
-                    "enabledHelper": "Delivered in-app and to any notification channel you have connected. Quiet windows are skipped instead of sending an empty briefing.",
-                    "orgEnabledLabel": "Send an organization digest",
-                    "orgEnabledHelper": "One shared briefing covering the whole organization, delivered to the organization owner. Members keep receiving their own personal digests.",
-                    "cadenceLabel": "Cadence",
-                    "cadenceHelper": "Daily covers the last 24 hours; weekly covers the last 7 days.",
-                    "narrativeLabel": "Include an AI summary",
-                    "narrativeHelper": "Adds a short written summary on top of the counts. The counts are always computed exactly; if no AI provider is available the summary is skipped and the digest says so.",
-                    "lastRunAt": "Last sent {when}"
+                    "scopeLabel": "Ámbito",
+                    "scopeHelper": "Personal solo incluye tu propia actividad. Organización incluye todo lo que ocurre en tu organización. Ambos pueden estar activados a la vez.",
+                    "orgContext": "Editando el resumen de {name}.",
+                    "enabledLabel": "Enviarme un resumen personal",
+                    "enabledHelper": "Se entrega en la aplicación y en cualquier canal de notificación que hayas conectado. Los periodos sin actividad se omiten en lugar de enviar un resumen vacío.",
+                    "orgEnabledLabel": "Enviar un resumen de la organización",
+                    "orgEnabledHelper": "Un resumen compartido que abarca toda la organización, enviado al propietario de la organización. Los miembros siguen recibiendo sus propios resúmenes personales.",
+                    "cadenceLabel": "Ritmo",
+                    "cadenceHelper": "Diario abarca las últimas 24 horas; semanal abarca los últimos 7 días.",
+                    "narrativeLabel": "Incluir una síntesis con IA",
+                    "narrativeHelper": "Añade una breve síntesis escrita encima de los recuentos. Los recuentos siempre se calculan con exactitud; si no hay ningún proveedor de IA disponible, se omite la síntesis y el resumen lo indica.",
+                    "lastRunAt": "Último envío el {when}"
                 },
                 "actions": {
-                    "save": "Save",
-                    "saving": "Saving..."
+                    "save": "Guardar",
+                    "saving": "Guardando..."
                 },
                 "messages": {
-                    "saveSuccess": "Digest settings saved",
-                    "saveError": "Failed to save the digest settings",
-                    "noOrg": "No active organization for this session, so there is no organization digest to configure. Create or switch to an organization first.",
-                    "noAiProvider": "No AI provider is configured, so digests will arrive without the written summary. Every count is still computed and delivered."
+                    "saveSuccess": "Configuración del resumen guardada",
+                    "saveError": "Error al guardar la configuración del resumen",
+                    "noOrg": "No hay ninguna organización activa en esta sesión, así que no hay ningún resumen de organización que configurar. Primero crea una organización o cambia a una.",
+                    "noAiProvider": "No hay ningún proveedor de IA configurado, así que los resúmenes llegarán sin la síntesis escrita. Todos los recuentos se siguen calculando y enviando."
                 }
             },
             "environments": {
