@@ -13807,6 +13807,1640 @@
             "error": "Impossibile salvare i team."
         }
     },
+    "fleet": {
+        "githubTrigger": {
+            "preset": {
+                "button": "GitHub: ciò che mi riguarda",
+                "created": "Trigger creato: le richieste di revisione, le assegnazioni e le tue Pull Request ora diventano Task nel Backlog.",
+                "failed": "Impossibile creare il trigger GitHub."
+            },
+            "aboutMe": {
+                "title": "Mi riguarda",
+                "reviewRequested": "Revisione richiesta a me",
+                "assigned": "Assegnato a me",
+                "authored": "Le mie Pull Request",
+                "hint": "Confrontato con l’account GitHub collegato a te. Non selezionare nulla per includere ogni evento."
+            },
+            "badge": "per me"
+        },
+        "tools": {
+            "palette": {
+                "forThisAgent": "Strumenti di Fleet per questo Agente"
+            },
+            "capabilities": {
+                "title": "Strumenti di Fleet",
+                "description": "{agent} può raggiungere i tuoi computer tramite strumenti. Ciò che {agent} può fare dipende da tre cose: gli strumenti concessi, il livello di fiducia e ciò che consente il proprietario di ciascun computer.",
+                "noCredential": "Gli strumenti non contengono mai credenziali. {agent} agisce tramite la piattaforma; la piattaforma interroga il computer.",
+                "error": "Impossibile leggere le autorizzazioni Fleet di {agent}.",
+                "retry": "Riprova",
+                "empty": "Non hai ancora computer.",
+                "addComputer": "Aggiungi computer",
+                "stopped": "Tutti i computer sono fermi: ogni azione viene rifiutata finché l’arresto non viene revocato in Impostazioni → Fleet. La lettura continua a funzionare.",
+                "comingSoon": "Prossimamente",
+                "change": "Cambia",
+                "computerRefuses": "questo computer rifiuta",
+                "yes": "Sì",
+                "no": "No",
+                "columns": {
+                    "family": "Famiglia",
+                    "read": "Leggere",
+                    "act": "Agire",
+                    "whyNot": "Perché no"
+                },
+                "rungs": {
+                    "auto": "Automatico",
+                    "ask": "Chiedi",
+                    "draft": "Bozza"
+                },
+                "gates": {
+                    "killSwitch": "Fermo",
+                    "workspacePause": "Workspace in pausa",
+                    "agentPause": "Agente in pausa",
+                    "grants": "Negato",
+                    "ladder": "Disattivato",
+                    "caps": "Limite raggiunto",
+                    "audience": "Proprietario",
+                    "consent": "Consenso"
+                },
+                "families": {
+                    "status": "Stato",
+                    "nodes": "Computer",
+                    "sessions": "Sessioni",
+                    "desktop": "Desktop",
+                    "logs": "Log",
+                    "services": "Servizi",
+                    "processes": "Processi",
+                    "docker": "Docker",
+                    "ports": "Porte",
+                    "files": "File",
+                    "commands": "Comandi",
+                    "schedules": "Programmazioni",
+                    "checkouts": "Checkout",
+                    "tasks": "Task",
+                    "virtual": "Computer virtuali",
+                    "cloud": "Computer cloud",
+                    "runners": "Runner Actions",
+                    "usage": "Utilizzo",
+                    "operations": "Operazioni"
+                }
+            },
+            "decision": {
+                "expiresIn": "Scade tra {hours} h {minutes} min",
+                "expired": "Più vecchia di 24 ore: approvarla non esegue più nulla. L’Agente deve chiedere di nuovo.",
+                "details": "Cosa verrebbe chiamato ({tool})",
+                "rungs": {
+                    "ask": "Chiedi",
+                    "draft": "Bozza"
+                },
+                "categories": {
+                    "machineAdmin": "Modificare un computer",
+                    "machineRun": "Eseguire comandi su un computer",
+                    "writeDestructive": "Eliminare elementi",
+                    "writeInternal": "Modificare elementi nel workspace",
+                    "agentFanout": "Assumere agenti e impostare programmazioni",
+                    "publishExternal": "Pubblicare fuori dal workspace",
+                    "spendMetered": "Spendere crediti",
+                    "other": "Agire su un computer"
+                },
+                "reasons": {
+                    "blastRadius": "Il computer ha avvisato che questo potrebbe isolarlo da Ever Works.",
+                    "kill": "L’arresto forzato di un processo è deciso da una persona.",
+                    "destructive": "Questa azione rimuove qualcosa e non può essere annullata.",
+                    "run": "L’avvio di un container è deciso da una persona.",
+                    "other": "In attesa di una persona."
+                }
+            }
+        },
+        "gitIdentity": {
+            "card": {
+                "title": "Git su {node}",
+                "refresh": "Leggi di nuovo",
+                "loading": "Lettura delle impostazioni git…",
+                "name": "Nome",
+                "email": "Email",
+                "helper": "Helper",
+                "set": "impostato",
+                "notSet": "non impostato",
+                "none": "nessuno",
+                "canPushYes": "Ever Works può eseguire il push per gli agenti: sì · {repositories}",
+                "canPushNo": "Ever Works può eseguire il push per gli agenti: no · {reason}",
+                "useMine": "Usa la mia identità Ever Works",
+                "fixHint": "Imposta nome ed email nella configurazione Git globale di questo computer. Non cambia altro.",
+                "fixHintIncomplete": "Il nome o l’email non è impostato. Questa azione li imposta entrambi nella configurazione Git globale di questo computer; non cambia altro."
+            },
+            "confirm": {
+                "name": "Nome",
+                "email": "Email",
+                "nothingElse": "Cambiano solo user.name e user.email. Non viene scritta nessuna credenziale, nessun token e nessun helper.",
+                "cancel": "Annulla",
+                "set": "Imposta identità"
+            },
+            "warnings": {
+                "accountEmail": "L’email del tuo account comparirà nei commit pubblici."
+            },
+            "errors": {
+                "failed": "Impossibile impostare l’identità git.",
+                "readFailed": "Impossibile leggere le impostazioni git.",
+                "needsManage": "Avvia il nodo con --manage su {node} per leggerne le impostazioni git."
+            },
+            "line": {
+                "loading": "Lettura di git su {node}…",
+                "needsManage": "Git su {node}: per il controllo serve --manage",
+                "unknown": "Git su {node}: impossibile controllare",
+                "summary": "Git su {node}   nome {name} · email {email} · Ever Works può eseguire il push per gli agenti {push}"
+            }
+        },
+        "taskHandoff": {
+            "button": "Risolvi con un agente su questo computer",
+            "dialog": {
+                "title": "Risolvi con un agente su questo computer",
+                "subtitle": "{slug} · {title}",
+                "killSwitch": "Tutti i computer sono fermi. Revoca l’arresto in Impostazioni → Fleet per avviare sessioni.",
+                "loadFailed": "Impossibile leggere i tuoi computer.",
+                "computer": "Computer",
+                "agent": "Agente",
+                "checkout": "Checkout",
+                "firstMessage": "Primo messaggio",
+                "firstMessageHint": "Modificalo prima dell’avvio: è il messaggio con cui inizia la sessione.",
+                "noComputer": "Nessun computer può eseguire {agent} al momento.",
+                "runWithAgentHint": "Usa \"Esegui con un agente\" per eseguire invece questo Task nel cloud.",
+                "noAgent": "Nessun Agente è assegnato a questo Task e il suo Work non ha un Agente predefinito.",
+                "online": "online",
+                "offlineShort": "offline",
+                "pinned": "fissato",
+                "pinNote": "{agent} è fissato su {node}. Puoi cambiarlo nella scheda Capacità di {agent}.",
+                "creatingCheckout": "Preparazione del checkout su {node}…",
+                "checkoutFailed": "Impossibile creare il checkout.",
+                "checkoutNotReady": "Il checkout non è pronto (stato: {state}). Controllalo nella scheda Checkout del computer.",
+                "waiting": "In attesa che {node} avvii la sessione…",
+                "notStartedYet": "{node} non ha ancora avviato la sessione.",
+                "keepWaiting": "Continua ad attendere",
+                "openSession": "Apri sessione",
+                "started": "{agent} sta lavorando su {node}.",
+                "busy": "{agent} sta già lavorando a questo Task.",
+                "alreadyWorking": "{agent} sta già lavorando a questo Task in una sessione.",
+                "failed": "Impossibile avviare la sessione.",
+                "close": "Chiudi",
+                "cancel": "Annulla",
+                "start": "Avvia sessione",
+                "starting": "Avvio in corso…"
+            },
+            "sources": {
+                "assignee": "Assegnato",
+                "task": "Agente del Task",
+                "workDefault": "Predefinito del Work"
+            },
+            "reasons": {
+                "offline": "Offline",
+                "needsWork": "Richiede --work su {node}",
+                "missingCli": "{agent} richiede {cli}",
+                "noSlot": "Nessuno slot libero per agenti",
+                "notPinned": "{agent} è fissato su un altro computer",
+                "killSwitch": "Tutti i computer sono fermi",
+                "noAccess": "Non è uno dei tuoi computer"
+            },
+            "checkout": {
+                "label": "Checkout",
+                "worktree": "Nuovo worktree di {path} su {branch}",
+                "worktreeNoBranch": "Nuovo worktree di {path}",
+                "existing": "Direttamente {path}",
+                "clone": "Nuovo clone di {repository}",
+                "noMatching": "{node} non ha ancora un checkout di {repository}; un nuovo clone ne crea uno.",
+                "noRepository": "Il Work di questo Task non ha un repository: inizia in un checkout sul computer o nella cartella home.",
+                "none": "Nessuno (cartella home)"
+            },
+            "cost": "Avvia una sessione con il modello di {agent} ({model}) su {node}; il costo compare nella sessione e in {slug}.",
+            "costNoModel": "Avvia una sessione con il modello di {agent} su {node}; il costo compare nella sessione e in {slug}.",
+            "block": {
+                "title": "Computer",
+                "empty": "Ancora nessuna sessione su un computer",
+                "unknownNode": "un computer",
+                "unknownAgent": "un Agente",
+                "endedAgo": "terminata {ago} fa",
+                "ended": "terminata",
+                "open": "Apri",
+                "end": "Termina",
+                "offlineAgo": "{node} è offline, ultima attività {ago} fa",
+                "offline": "{node} è offline",
+                "noPr": "ancora nessuna PR"
+            },
+            "chip": {
+                "title": "Task {slug}: {title}"
+            },
+            "pr": {
+                "head": "Pull Request #{number} · esegue il checkout del suo branch {branch}",
+                "forkReadOnly": "Da un fork: {agent} può revisionare e commentare, ma non eseguire il push"
+            }
+        },
+        "sessionGit": {
+            "gitLine": {
+                "noCheckout": "Non in un checkout",
+                "worktreeOf": "Worktree di {folder}",
+                "folderGone": "la cartella non esiste più",
+                "worktreeRemoved": "Worktree rimosso · branch {branch} conservato"
+            },
+            "instructions": {
+                "title": "Azioni Fleet",
+                "intro": "Come {agent} esegue commit, apre Pull Request e scrive riepiloghi nelle sessioni sui tuoi computer. I campi vuoti usano il valore predefinito di Ever Works.",
+                "blockError": "Impossibile leggere il blocco fleet in agent.yml ({error}). Finché non viene corretto valgono i valori predefiniti.",
+                "prefix": "Prefisso dei branch",
+                "prefixDefault": "Predefinito: {prefix}. I nuovi worktree ricevono branch come {prefix}/fix-login",
+                "usesDefault": "Usa il valore predefinito",
+                "default": "Predefinito",
+                "unknownPlaceholders": "{names} non viene compilato: verrebbe digitato così com’è",
+                "placeholders": "{branch}, {base}, {pull} e {task} vengono compilati all’invio dell’azione.",
+                "save": "Salva azioni Fleet",
+                "saving": "Salvataggio…",
+                "saved": "Salvato in agent.yml",
+                "failed": "Salvataggio non riuscito"
+            },
+            "cleanUp": {
+                "button": "Pulisci",
+                "title": "Rimuovi questo worktree ora che la sua Pull Request è conclusa; il branch {branch} viene conservato",
+                "confirm": "Rimuovere il worktree di {branch} su {node}? Il branch viene conservato.",
+                "typeName": "Digita {name} per confermare",
+                "remove": "Rimuovi il worktree",
+                "cancel": "Annulla",
+                "done": "Worktree rimosso · branch {branch} conservato"
+            },
+            "prPill": {
+                "label": "PR #{number} {state}",
+                "states": {
+                    "open": "aperta",
+                    "draft": "bozza",
+                    "merged": "unita",
+                    "closed": "chiusa"
+                },
+                "checks": {
+                    "passing": "controlli superati",
+                    "failing": "controlli non superati",
+                    "pending": "controlli in corso",
+                    "none": "nessun controllo segnalato"
+                },
+                "unknown": "PR: stato sconosciuto (GitHub non raggiungibile da {minutes} min)",
+                "stale": "GitHub non raggiungibile da {minutes} min"
+            },
+            "detail": {
+                "changes": "Modifiche",
+                "refreshTitle": "Ricalcola ora lo stato git sul computer",
+                "offline": "{node} è offline (ultima attività {age})"
+            },
+            "changes": {
+                "title": "Modifiche",
+                "refresh": "Aggiorna",
+                "close": "Chiudi",
+                "loading": "Lettura delle modifiche sul computer…",
+                "clean": "Nessuna modifica senza commit.",
+                "summary": "{files, plural, one {# file modificato} other {# file modificati}}, ancora senza commit",
+                "binary": "binario",
+                "noPatch": "Nessuna patch mostrata per questo file.",
+                "fileCut": "… troncato a 64 KiB",
+                "refreshesWhile": "Si aggiorna ogni 10 s mentre {who} lavora",
+                "refreshesWhileSession": "Si aggiorna ogni 10 s mentre la sessione lavora",
+                "refreshOnDemand": "Aggiorna con ↻",
+                "omitted": "{files, plural, one {# file omesso} other {# file omessi}} ({size})",
+                "seePullRequest": "vedi la Pull Request",
+                "status": {
+                    "modified": "modificato",
+                    "added": "aggiunto",
+                    "deleted": "eliminato",
+                    "renamed": "rinominato",
+                    "copied": "copiato",
+                    "untracked": "nuovo",
+                    "conflicted": "conflitto",
+                    "typeChanged": "tipo cambiato"
+                }
+            },
+            "where": {
+                "checkoutLabel": "Checkout su {node}",
+                "noCheckout": "Nessuno: usa la cartella qui sotto",
+                "modeLabel": "Dove lavora la sessione",
+                "existing": "Checkout esistente",
+                "worktree": "Nuovo worktree",
+                "clone": "Nuovo clone",
+                "existingNote": "La sessione lavora in questo checkout così com’è.",
+                "existingAgentNote": "L’Agente lavora in questo checkout così com’è: un altro agente nello stesso posto sovrascriverebbe le sue modifiche.",
+                "worktreeNote": "Un nuovo worktree di questo checkout, su un branch proprio: pronto in pochi secondi, con la cronologia condivisa.",
+                "cloneNote": "Un nuovo clone dello stesso repository, su un branch proprio e in una cartella propria."
+            },
+            "branch": {
+                "label": "Branch",
+                "checking": "Controllo del branch…",
+                "neverUsed": "mai usato prima in {repository}",
+                "suffixed": "{base} esiste già, si usa {branch}",
+                "taskBranch": "il branch proprio del Task",
+                "edited": "il tuo branch: viene ricontrollato alla creazione del worktree",
+                "invalid": "git non accetta questo nome di branch",
+                "remoteUnchecked": "non è stato possibile interrogare il remote",
+                "failed": "Impossibile proporre un branch"
+            },
+            "errorTitles": {
+                "notFound": "Non trovato",
+                "invalid": "Non possibile",
+                "unreachable": "Non connesso",
+                "consentMissing": "Non consentito su questo computer",
+                "permissionDenied": "Non consentito",
+                "killSwitch": "Tutti i computer sono fermi",
+                "limitExceeded": "Troppi alla volta",
+                "busy": "Occupato",
+                "operationFailed": "Non completato",
+                "internal": "Qualcosa è andato storto"
+            },
+            "actions": {
+                "button": "Azioni",
+                "loading": "Lettura di ciò che questa sessione può fare…",
+                "theAgent": "l’agente",
+                "shellNote": "Una sessione shell non ha un agente a cui dare istruzioni: usa Modifiche e Pulisci.",
+                "notInCheckout": "Questa sessione non è in un checkout",
+                "none": "Nessuna azione disponibile al momento.",
+                "unresolved": "{count, plural, one {# non risolto} other {# non risolti}}",
+                "protectedShort": "esegue il push su un branch protetto",
+                "hidden": "{action}: non disponibile ({reason})",
+                "labels": {
+                    "commit": "Esegui commit",
+                    "commitPush": "Esegui commit e push",
+                    "pullRequest": "Apri una Pull Request",
+                    "update": "Aggiorna la Pull Request #{number}",
+                    "review": "Rivedi le modifiche",
+                    "fixComments": "Correggi i commenti di revisione",
+                    "resolveConflicts": "Risolvi i conflitti",
+                    "recap": "Scrivi un riepilogo"
+                },
+                "reasons": {
+                    "shellSession": "una sessione shell non ha un agente a cui dare istruzioni",
+                    "ended": "la sessione è terminata, riavviala",
+                    "notInCheckout": "questa sessione non è in un checkout",
+                    "noBranch": "il checkout non è su un branch",
+                    "defaultBranch": "non su {branch}",
+                    "protectedBranch": "{branch} è protetto",
+                    "noOpenPullRequest": "non c’è nessuna Pull Request aperta",
+                    "noUnresolvedComments": "non ci sono commenti di revisione non risolti",
+                    "mergeable": "la Pull Request si unisce senza conflitti"
+                }
+            },
+            "sheet": {
+                "title": "{action}: {who} su {node}",
+                "yourSession": "la tua sessione",
+                "theAgent": "l’agente",
+                "promptLabel": "Il prompt digitato nella sessione",
+                "ownTemplate": "Modello di testo proprio ({who})",
+                "defaultTemplate": "Il modello di testo di Ever Works",
+                "stillAsks": "{who} chiede comunque prima di eseguire qualcosa che non hai consentito.",
+                "stillAsksOwner": "La CLI chiede comunque prima di eseguire qualcosa che non hai consentito.",
+                "costAgent": "{who} usa il proprio modello di IA; l’azione compare con il suo costo in Azioni finora.",
+                "costOwner": "Viene eseguita con il tuo account; il costo totale della sessione è indicato in Azioni finora.",
+                "pushesProtected": "Questa azione esegue il push direttamente su {branch}.",
+                "readAsAnswer": "{who} attende una risposta: la tua azione verrà letta come la risposta.",
+                "cancel": "Annulla",
+                "send": "Invia",
+                "sending": "Invio…",
+                "sent": "Azione inviata: {action}",
+                "notDelivered": "Non consegnato: {node} non ha confermato. Invia di nuovo da Azioni finora."
+            },
+            "pullRequestDialog": {
+                "titleOpen": "Apri una Pull Request",
+                "titleUpdate": "Aggiorna la Pull Request #{number}",
+                "branchLine": "{branch} in {base}",
+                "notPushed": "Il push del branch non è ancora stato eseguito: eseguilo prima, altrimenti la Pull Request non può essere aperta.",
+                "titleLabel": "Titolo",
+                "bodyLabel": "Descrizione",
+                "draft": "Bozza",
+                "byPlatform": "Aperta da Ever Works a tuo nome tramite la GitHub App.",
+                "cancel": "Annulla",
+                "submitOpen": "Apri la Pull Request",
+                "submitUpdate": "Aggiorna",
+                "working": "In corso…",
+                "opened": "Pull Request #{number} aperta",
+                "updated": "Pull Request #{number} aggiornata"
+            },
+            "ledger": {
+                "title": "Azioni finora",
+                "costUnknown": "costo sconosciuto",
+                "sessionTotalOnly": "solo il totale della sessione",
+                "cost": "≈ {tokens} token · {cost}",
+                "notDelivered": "non consegnato",
+                "pending": "invio…",
+                "resend": "Invia di nuovo",
+                "stillNotDelivered": "Ancora non consegnato: il computer non ha confermato."
+            }
+        },
+        "checkouts": {
+            "hub": {
+                "title": "Checkout su tutti i computer",
+                "computerFilter": "Computer",
+                "allComputers": "Tutti i computer"
+            },
+            "tab": {
+                "title": "Checkout su questo computer"
+            },
+            "actions": {
+                "scan": "Scansiona ora",
+                "scanAll": "Scansiona i computer",
+                "scanning": "Scansione…",
+                "fetch": "Fetch",
+                "refresh": "Aggiorna",
+                "archive": "Archivia",
+                "restore": "Ripristina",
+                "archiveConfirm": "Sposta nel cestino",
+                "cancel": "Annulla",
+                "new": "Nuovo checkout",
+                "pull": "Pull",
+                "push": "Push",
+                "delete": "Elimina",
+                "forget": "Dimentica",
+                "pullConfirm": "Pull",
+                "pushConfirm": "Push"
+            },
+            "bin": {
+                "toggle": "Cestino ({count})",
+                "title": "Cestino",
+                "empty": "Il cestino è vuoto."
+            },
+            "errorTitles": {
+                "notFound": "Non trovato",
+                "invalid": "Non possibile",
+                "unreachable": "Non connesso",
+                "consentMissing": "Non consentito su questo computer",
+                "permissionDenied": "Non consentito",
+                "confirmationRequired": "Serve la tua conferma",
+                "killSwitch": "Tutti i computer sono fermi",
+                "limitExceeded": "Troppi alla volta",
+                "unsupportedOnNode": "Questo computer non può ancora farlo",
+                "busy": "Occupato",
+                "operationFailed": "Non completato",
+                "internal": "Qualcosa è andato storto"
+            },
+            "states": {
+                "consentMissing": "La gestione dei checkout richiede --manage su {name}. Esegui questo su {name}:",
+                "offline": "{name} è offline: {count, plural, one {# checkout è mostrato} other {# checkout sono mostrati}} con l’ultimo stato noto ({age}).",
+                "lastKnown": "Ultimo stato noto: {hint}",
+                "empty": "Ancora nessun checkout. Indica una cartella di codice su un computer e scansionala.",
+                "loading": "Caricamento…"
+            },
+            "group": {
+                "unlinked": "Nessun repository",
+                "work": "Work \"{name}\"",
+                "noWork": "nessun Work collegato",
+                "count": "{count, plural, one {# checkout} other {# checkout}} su {computers, plural, one {# computer} other {# computer}}"
+            },
+            "age": {
+                "unknown": "qualche tempo fa",
+                "m": "{value} min fa",
+                "h": "{value} h fa",
+                "d": "{value} g fa"
+            },
+            "codeFolders": {
+                "title": "Cartelle di codice",
+                "total": "I checkout occupano {size} su disco",
+                "lastScan": "Ultima scansione {age}",
+                "neverScanned": "Mai scansionato",
+                "ofCap": "{count} di {cap}",
+                "unknown": "Scansiona {name} per vedere le cartelle indicate lì.",
+                "none": "Su {name} non sono ancora indicate cartelle di codice, quindi sono mostrati solo i worktree dei suoi Task.",
+                "truncated": "{cap} o più: restringi le cartelle di codice su {name}.",
+                "setOnMachine": "Le cartelle di codice si impostano sulla macchina stessa, mai da qui:"
+            },
+            "row": {
+                "missing": "La cartella non esiste più su {name}",
+                "creating": "Creazione in corso…",
+                "folderRemoved": "Cartella rimossa",
+                "archived": "Spostato nel cestino {age}",
+                "taskRunning": "Un’esecuzione di un Task sta lavorando qui",
+                "sessionRunning": "Una sessione sta lavorando qui",
+                "lastKnown": "Ultimo stato noto {age}",
+                "found": "Trovato {age}",
+                "seen": "Visto {age}",
+                "unknownComputer": "Computer sconosciuto",
+                "taskBadge": "Task",
+                "containerBadge": "Container",
+                "credentialStripped": "Il remote conteneva una credenziale incorporata: rimossa",
+                "reaperNote": "{note}"
+            },
+            "confirmArchive": "Spostare {name} nel cestino? La cartella non viene toccata.",
+            "disabled": {
+                "scan": "Per la scansione il computer deve essere online con --manage",
+                "offline": "{name} è offline",
+                "consentMissing": "Richiede --manage su {name}",
+                "notAllowed": "Solo il proprietario di {name} può gestirne i checkout",
+                "killSwitch": "Tutti i computer sono fermi",
+                "missing": "La cartella non esiste più",
+                "archived": "Nel cestino",
+                "creating": "Creazione ancora in corso",
+                "busy": "C’è un lavoro in corso in questo checkout",
+                "folderRemoved": "La cartella è stata rimossa e non può essere ripristinata",
+                "taskWorktree": "I worktree dei Task sono tenuti sincronizzati dalle loro esecuzioni",
+                "discovered": "Un checkout trovato su questo computer viene solo dimenticato, mai eliminato"
+            },
+            "notices": {
+                "running": "In esecuzione sul computer…",
+                "fetchFailed": "Fetch non riuscito (codice di uscita {code}): {line}",
+                "fetched": "Fetch completato",
+                "refreshed": "Aggiornato",
+                "syncFailed": "{op} non riuscito (codice di uscita {code}): {line}",
+                "pulled": "Pull completato",
+                "pushed": "Push completato"
+            },
+            "gitLine": {
+                "detached": "scollegato",
+                "worktree": "worktree",
+                "changes": "+{added} −{removed} · {files, plural, one {# file} other {# file}}",
+                "ahead": "↑{count}",
+                "aheadTitle": "{count, plural, one {# commit} other {# commit}} non ancora sul remote",
+                "behind": "↓{count}",
+                "behindTitle": "{count, plural, one {# commit} other {# commit}} sul remote, ma non qui",
+                "uncommitted": "● {count} senza commit",
+                "clean": "✓ pulito",
+                "pr": "PR #{number} ({state})",
+                "notRead": "stato git non ancora letto"
+            },
+            "confirmPull": "Eseguire il pull di {branch} su {name}? Solo fast-forward.",
+            "confirmPush": "Eseguire il push di {branch} su {remote}?",
+            "newDialog": {
+                "title": "Nuovo checkout",
+                "where": "Computer",
+                "offline": "offline",
+                "needsManage": "richiede --manage",
+                "how": "Come",
+                "clone": "Nuovo clone",
+                "worktree": "Worktree di un checkout di questo computer",
+                "repoUrl": "URL del repository",
+                "credentialNote": "Un repository coperto dalla tua installazione della GitHub App viene clonato con una credenziale di breve durata solo per questa operazione; uno pubblico, senza alcuna.",
+                "parent": "Worktree di",
+                "chooseParent": "Scegli un checkout…",
+                "branch": "Branch",
+                "branchPlaceholder": "proposto per te",
+                "branchNote": "Un nome già presente sul remote o in un altro checkout riceve -2, -3, …",
+                "branchPlaceholderClone": "il branch predefinito del repository",
+                "branchNoteClone": "Lascia vuoto per restare sul branch predefinito del repository.",
+                "container": "Esegui le sessioni in un container (la cartella montata in /workspace)",
+                "containerWindows": "Non disponibile sui computer Windows",
+                "containerNoDocker": "Richiede Docker su {name}",
+                "sharedFolders": "Cartelle condivise (collegate, non copiate)",
+                "sharedFoldersNote": "Cartelle del checkout di origine ignorate da git, ad es. node_modules: vengono collegate nel nuovo worktree.",
+                "cost": "Usa spazio su disco su {name}. Nessun token o credito.",
+                "costWithSize": "Usa spazio su disco su {name} (circa {size}). Nessun token o credito.",
+                "cancel": "Annulla",
+                "create": "Crea",
+                "creating": "Creazione…",
+                "failed": "Impossibile creare il checkout."
+            },
+            "deleteDialog": {
+                "title": "Elimina checkout",
+                "forgetTitle": "Dimentica checkout",
+                "wouldLose": "Andrebbe perso quanto segue: {what}.",
+                "lostFiles": "{count, plural, one {# file senza commit} other {# file senza commit}}",
+                "lostCommits": "{count, plural, one {# commit non presente su alcun remote} other {# commit non presenti su alcun remote}}",
+                "and": " e ",
+                "cleanSummary": "Eliminare {path}? Non andrebbe perso nulla.",
+                "forgetSummary": "Dimenticare {path}? La cartella non viene toccata.",
+                "typeName": "Digita {name} per confermare.",
+                "cancel": "Annulla",
+                "delete": "Elimina",
+                "forget": "Dimentica",
+                "failed": "Impossibile eliminare."
+            }
+        },
+        "palette": {
+            "goToComputer": "Vai al computer {name}",
+            "servicesOn": "Servizi su {name}",
+            "dockerOn": "Docker su {name}",
+            "processesOn": "Processi su {name}",
+            "portsOn": "Porte su {name}",
+            "filesOn": "File su {name}"
+        },
+        "nav": {
+            "label": "Fleet"
+        },
+        "placeholder": {
+            "tracker": "Avanzamento del programma",
+            "sessions": {
+                "title": "Le sessioni arrivano con {epic}.",
+                "body": "Sessioni sui tuoi computer: avvia un agente o una shell e riprendili da qualsiasi luogo.",
+                "switchedOff": "Le sessioni sono disattivate su questo deployment."
+            },
+            "checkouts": {
+                "title": "I checkout arrivano con {epic}.",
+                "body": "I clone e i worktree sui tuoi computer, cosa è cambiato in ciascuno e quali puoi ripulire.",
+                "switchedOff": "I checkout sono disattivati su questo deployment."
+            },
+            "commands": {
+                "title": "I comandi arrivano con {epic}.",
+                "body": "Esegui un comando su uno o più computer e leggi l’output di tutti fianco a fianco.",
+                "switchedOff": "I comandi sono disattivati su questo deployment."
+            },
+            "usage": {
+                "title": "L’utilizzo arriva con {epic}.",
+                "body": "Qui verrà mostrato quanto consumano i tuoi computer: token e costo per sessione e per computer. L’hub Fleet in sé non consuma token né crediti.",
+                "switchedOff": "L’utilizzo è disattivato su questo deployment."
+            },
+            "session": {
+                "title": "Le pagine delle sessioni arrivano con {epic}.",
+                "body": "Una sessione su un computer, in diretta: il suo terminale, il suo stato e ciò che ti chiede."
+            }
+        },
+        "overview": {
+            "needsALook": {
+                "heading": "Da controllare",
+                "regionLabel": "Da controllare: {count, plural, =0 {niente} one {# elemento} other {# elementi}}",
+                "regionLabelPartial": "Da controllare: {count, plural, =0 {niente trovato} one {# elemento trovato} other {# elementi trovati}}, ma non è stato possibile eseguire alcune verifiche",
+                "commandFailed": "Non ha funzionato. Riprova tra un momento.",
+                "empty": "Niente da controllare.",
+                "failed": "Impossibile caricare gli elementi da controllare.",
+                "tryAgain": "Riprova",
+                "partial": "Non è stato possibile eseguire alcune verifiche, quindi questo elenco potrebbe essere incompleto.",
+                "unknownComputer": "Un computer",
+                "severities": {
+                    "critical": "Critico",
+                    "warn": "Avviso",
+                    "info": "Nota"
+                },
+                "since": "iniziato {time}"
+            },
+            "computers": {
+                "heading": "Computer",
+                "count": "{total, plural, one {# computer} other {# computer}} · {online} online",
+                "spendsNothing": "Non consuma token né crediti",
+                "checked": "verificato {time}",
+                "lastSeen": "ultima attività {time}",
+                "neverChecked": "non si è mai fatto sentire",
+                "nestedVm": "VM su {host}",
+                "nestedContainer": "Container su {host}",
+                "cpu": "cpu",
+                "memory": "mem",
+                "disk": "disco",
+                "noValue": "—",
+                "healthUnavailable": "Ancora nessuna misurazione dello stato di salute",
+                "staleHealth": "Misurazione ({time}): precedente all’ultima verifica",
+                "sharedWithYou": "Condiviso con te",
+                "favourite": "Preferito",
+                "listLabel": "Computer",
+                "loadFailed": "Impossibile caricare i tuoi computer."
+            },
+            "blockLoading": "Caricamento…",
+            "blockFailed": "Impossibile mostrare questa parte della pagina."
+        },
+        "empty": {
+            "title": "Ancora nessun computer",
+            "body": "Registra un computer ed Ever Works potrà eseguirvi agenti, mostrarti il suo schermo e tenerne d’occhio lo stato di salute.",
+            "add": "Aggiungi computer",
+            "howItWorks": "Come funziona"
+        },
+        "states": {
+            "online": "Online",
+            "busy": "Occupato",
+            "offline": "Offline",
+            "offlineSince": "Offline · ultima attività {time}",
+            "enrolling": "In registrazione",
+            "paused": "In pausa",
+            "disabled": "Disabilitato",
+            "draining": "In svuotamento",
+            "quarantined": "In quarantena",
+            "throttled": "Rallentato",
+            "limited": "Limite raggiunto",
+            "upgradeRequired": "Aggiornamento richiesto",
+            "unknown": "Sconosciuto"
+        },
+        "stateSentences": {
+            "online": "Online",
+            "busy": "Occupato · {jobs, plural, one {# job} other {# job}}",
+            "busyNoCount": "Occupato",
+            "offline": "Offline · ultima attività {lastSeen}",
+            "offlineNever": "Offline",
+            "enrolling": "In attesa del primo segnale",
+            "paused": "Messo in pausa da te",
+            "disabled": "Disabilitato",
+            "draining": "Completa i suoi job e non ne accetta di nuovi",
+            "quarantined": "Si è fermato da solo: {reason}",
+            "quarantinedNoReason": "Si è fermato da solo",
+            "throttledCpu": "Nuovo lavoro in pausa: CPU oltre il tetto ({value}% di {limit}%)",
+            "throttledMemory": "Nuovo lavoro in pausa: memoria oltre il tetto ({value} MB di {limit} MB)",
+            "throttledDisk": "Nuovo lavoro in pausa: spazio libero su disco sotto il minimo ({value} di {limit})",
+            "throttled": "Nuovo lavoro in pausa: {reason}",
+            "throttledNoReason": "Nuovo lavoro in pausa",
+            "limited": "In attesa del ripristino del limite di {cli}: {time}",
+            "limitedMany": "In attesa del ripristino dei limiti dei modelli: per primo {cli}, {time}",
+            "upgradeRequired": "Aggiornamento richiesto: non accetta lavoro finché non viene aggiornato"
+        },
+        "history": {
+            "heading": "Cronologia",
+            "regionLabel": "Cronologia dello stato di salute di {name}",
+            "rangeLabel": "Periodo",
+            "metricsLabel": "Linee",
+            "ranges": {
+                "1h": "1 h",
+                "24h": "24 h",
+                "7d": "7 g",
+                "90d": "90 g"
+            },
+            "rangeWords": {
+                "1h": "nell’ultima ora",
+                "24h": "nelle ultime 24 ore",
+                "7d": "negli ultimi 7 giorni",
+                "90d": "negli ultimi 90 giorni"
+            },
+            "metrics": {
+                "cpu": "CPU",
+                "mem": "Memoria",
+                "disk": "Disco"
+            },
+            "off": "La cronologia è disattivata su questo deployment.",
+            "empty": "Ancora nessuna misurazione: la prima arriverà la prossima volta che il computer si farà sentire.",
+            "loading": "Caricamento della cronologia…",
+            "error": "Impossibile caricare la cronologia.",
+            "tryAgain": "Riprova",
+            "valuePercent": "{value}%",
+            "summary": "{metric}: {mean}% in media {range}, picco del {peak}% il {time}.",
+            "summaryNoPeak": "{metric}: {mean}% in media {range}.",
+            "summaryNone": "{metric}: nessuna misurazione {range}.",
+            "gapNote": "Le interruzioni di una linea sono momenti in cui il computer non dava notizie.",
+            "sparklineLabel": "CPU nell’ultima ora"
+        },
+        "commands": {
+            "title": "Esegui un comando",
+            "sandbox": "Queste sono macchine reali, non una sandbox. Il comando viene eseguito con il tuo utente, nella tua shell di login.",
+            "costNote": "Eseguire un comando non consuma token del modello né crediti.",
+            "stop": "Ferma",
+            "composer": {
+                "label": "Comando",
+                "placeholder": "git -C ~/code/api status --short",
+                "timeout": "Tempo limite",
+                "timeoutMinutes": "{minutes} min",
+                "folder": "Cartella",
+                "folderPlaceholder": "cartella home (~)",
+                "run": "Esegui su {count}",
+                "runNone": "Esegui",
+                "scheduleThis": "Programma questo comando…"
+            },
+            "picker": {
+                "label": "Su",
+                "none": "Nessun computer può ricevere un comando al momento",
+                "reasons": {
+                    "offline": "offline · ultima attività {time} fa",
+                    "offlineNever": "offline",
+                    "manageOff": "la gestione è disattivata: avvia il nodo con --manage",
+                    "notAllowed": "il proprietario di {name} non ti ha permesso di eseguirvi comandi",
+                    "paused": "in pausa",
+                    "disabled": "disabilitato",
+                    "enrolling": "ancora in registrazione",
+                    "cluster": "un nodo del cluster",
+                    "linkDown": "non connesso al momento"
+                }
+            },
+            "confirm": {
+                "title": "Eseguire su {count} computer?",
+                "titleOne": "Eseguire su {name}?",
+                "description": "Controlla il comando e dove viene eseguito.",
+                "line": "{name} · {os} · {shell} come proprietario della macchina, da {folder}",
+                "lineNoOs": "{name} · {shell} come proprietario della macchina, da {folder}",
+                "refusedLine": "{name}: {hint}",
+                "timeout": "Tempo limite {minutes} min · nessun input possibile (le domande falliscono: usa -y)",
+                "nothingRunnable": "Nessuno di questi computer può eseguirlo.",
+                "cancel": "Annulla",
+                "run": "Esegui su {count}",
+                "running": "Avvio in corso…"
+            },
+            "card": {
+                "running": "In esecuzione · {duration}",
+                "linkDown": "Connessione a {name} persa: il comando potrebbe essere ancora in esecuzione lì",
+                "done": "✓ {duration}",
+                "exit": "Codice di uscita {code} · {duration}",
+                "timedOut": "Tempo scaduto dopo {clock}",
+                "killSwitch": "Interrotto dall’arresto di Fleet",
+                "drain": "Interrotto: svuotamento di Fleet in corso",
+                "linkLost": "Connessione a {name} persa: l’output completo resta sul computer",
+                "nodeRestart": "{name} si è riavviato durante l’esecuzione",
+                "cancelled": "Interrotto",
+                "shellFailed": "Impossibile avviare la shell: {hint}",
+                "refused": "{hint}",
+                "failed": "Non riuscito · {duration}",
+                "truncated": "sono mostrati i primi 64 KiB e gli ultimi 64 KiB",
+                "capped": "Output limitato a 10 MiB",
+                "noOutput": "Nessun output",
+                "removed": "un computer rimosso",
+                "expand": "Espandi",
+                "collapse": "Comprimi",
+                "copy": "Copia",
+                "copied": "Copiato",
+                "fullOutput": "Apri l’output completo",
+                "fullOutputOffline": "L’output completo è su {name}, che è offline",
+                "fullOutputNone": "Il computer non ha conservato l’output completo di questa esecuzione",
+                "fullOutputLoading": "Lettura…",
+                "fullOutputFailed": "Impossibile leggere l’output completo."
+            },
+            "summary": {
+                "running": "{running} su {total} in esecuzione",
+                "allDone": "Tutto completato · {duration}",
+                "someFailed": "{failed} su {total} non riusciti · {duration}"
+            },
+            "recent": {
+                "title": "Recenti",
+                "empty": "Ancora nessun comando",
+                "loading": "Caricamento dei comandi recenti"
+            },
+            "empty": {
+                "title": "Ancora nessun computer",
+                "body": "Aggiungi un computer per eseguirvi comandi."
+            },
+            "errors": {
+                "generic": "Impossibile inviare il comando.",
+                "withHint": "{hint}",
+                "network": "Impossibile raggiungere Ever Works. Riprova."
+            },
+            "menu": {
+                "runCommand": "Esegui un comando…",
+                "notAllowed": "Il proprietario di {name} non ti ha permesso di eseguirvi comandi"
+            },
+            "last": {
+                "label": "Ultimo comando:",
+                "ago": "{time} fa",
+                "open": "Comandi"
+            },
+            "rerun": {
+                "action": "Esegui di nuovo",
+                "label": "Esegui di nuovo {command}",
+                "redacted": "Il comando salvato contiene un segreto nascosto: digitalo di nuovo per eseguirlo.",
+                "none": "Nessuno di questi computer può ricevere un comando al momento."
+            }
+        },
+        "sessions": {
+            "providers": {
+                "shell": "Shell",
+                "claudeCode": "Claude Code",
+                "codex": "Codex",
+                "other": "Altra CLI"
+            },
+            "kinds": {
+                "owner": "Tua",
+                "agent": "Agente"
+            },
+            "states": {
+                "starting": "In avvio",
+                "working": "Al lavoro",
+                "needsYou": "Ti aspetta",
+                "done": "Completata",
+                "idle": "Inattiva",
+                "ended": "Terminata",
+                "consentManage": "Per le tue sessioni la gestione della macchina deve essere attivata su questo computer.",
+                "consentCommand": "Esegui questo su {node}:",
+                "consentWork": "Per gli Agenti il lavoro deve essere attivato su questo computer: ever-works-node start --work",
+                "daemonDown": "Il daemon delle sessioni non è in esecuzione su {node}: {reason}",
+                "daemonDownNoReason": "Il daemon delle sessioni non è in esecuzione su {node}.",
+                "daemonDownBody": "Si avvia da solo mentre il nodo è in esecuzione con --manage o --work. Se continua a non partire, ever-works-node doctor su {node} indica il motivo.",
+                "offline": "{node} è offline, ultima attività {relative}. Le sue sessioni sono elencate qui sotto con l’ultima schermata.",
+                "offlineNever": "{node} è offline. Le sue sessioni sono elencate qui sotto con l’ultima schermata.",
+                "retry": "Riprova",
+                "copy": "Copia",
+                "copied": "Copiato",
+                "withQualifier": "{state} · {qualifier}",
+                "reasonPermission": "autorizzazione",
+                "reasonQuestion": "domanda",
+                "reasonBlocked": "bloccata",
+                "reasonFailed": "non riuscita",
+                "outcomeSuccess": "riuscita",
+                "outcomeFailure": "non riuscita",
+                "outcomeCancelled": "annullata",
+                "outcomeInterrupted": "fermata",
+                "outcomeUnconfirmed": "nessun risultato"
+            },
+            "tab": {
+                "live": "Attive",
+                "ended": "Terminate",
+                "empty": "Ancora nessuna sessione su {node}.",
+                "emptyBody": "Avvia qui una shell o un agente: resta in esecuzione anche quando chiudi la scheda.",
+                "newSession": "Nuova sessione",
+                "loadFailed": "Impossibile caricare le sessioni.",
+                "retry": "Riprova",
+                "startedByYou": "avviata da te",
+                "startedByOther": "avviata da qualcun altro",
+                "startedByAgent": "avviata da un Agente",
+                "noLive": "Al momento non c’è nulla in esecuzione su {node}."
+            },
+            "start": {
+                "title": "Nuova sessione",
+                "who": "Chi",
+                "you": "Tu: eseguita a tuo nome, con il tuo account",
+                "agent": "Agente: isolato, con una propria esecuzione",
+                "what": "Cosa",
+                "where": "Dove",
+                "folderLabel": "Cartella su {node}",
+                "folderPlaceholder": "~/code/app",
+                "recent": "Recenti",
+                "inFolder": "in questa cartella",
+                "worktreeLater": "I nuovi worktree arriveranno con i Checkout",
+                "checkoutNotReady": "Il nuovo checkout non è pronto (stato: {state})",
+                "creatingCheckout": "Creazione del checkout su {node}…",
+                "notInstalled": "non installato su {node}",
+                "firstMessage": "Primo messaggio",
+                "firstMessageHint": "Viene digitato in {provider} all’avvio. Facoltativo per le tue sessioni.",
+                "sessionTitle": "Titolo",
+                "sessionTitlePlaceholder": "Lascia vuoto per usare il nome della cartella",
+                "submit": "Avvia sessione",
+                "starting": "Avvio in corso…",
+                "cancel": "Annulla",
+                "costOwner": "Questa sessione usa il tuo account {provider} su {node}. Ever Works non addebita token per questa sessione.",
+                "costShell": "Una shell su {node}, con il tuo account. Non viene addebitato nulla.",
+                "costAgent": "{agent} viene eseguito in isolamento su {node}: con la propria configurazione, mai la tua. L’esecuzione compare in Attività → Esecuzioni con il suo costo.",
+                "noConsent": "Le tue sessioni richiedono --manage su {node}.",
+                "failed": "Impossibile avviare la sessione.",
+                "agentPick": "Agente",
+                "noAgents": "Non hai ancora Agenti. Creane prima uno in Agenti.",
+                "agentShellNot": "un Agente controlla una CLI, non una shell",
+                "firstMessageRequired": "Obbligatorio per una sessione di un Agente: cosa deve fare l’Agente (da 3 a 4000 caratteri).",
+                "queuedHint": "La sessione si avvia appena {node} ha uno slot libero; fino ad allora attende."
+            },
+            "detail": {
+                "back": "Sessioni",
+                "loading": "Caricamento della sessione…",
+                "notFound": "Questa sessione non c’è più.",
+                "driving": "Hai tu il controllo",
+                "watching": "Stai osservando",
+                "watchingDriven": "Stai osservando · {others, plural, one {qualcun altro ha il controllo} other {# persone hanno il controllo}}",
+                "nobodyDriving": "Nessuno ha il controllo",
+                "watchers": "{count, plural, =0 {Non c’è nessun altro qui} one {# altra persona qui} other {# altre persone qui}}",
+                "isolated": "Isolata: configurazione propria di {agent} su {node}",
+                "takeKeyboard": "Prendi il controllo",
+                "watchOnly": "Osserva soltanto",
+                "starting": "Connessione a {node}…",
+                "reconnecting": "Riconnessione a {node}…",
+                "heldInput": "Hai digitato {count, plural, one {# riga} other {# righe}} mentre eri offline.",
+                "sendHeld": "Invia ora",
+                "discardHeld": "Scarta",
+                "endedExit": "Terminata ({time}) · codice di uscita {code}",
+                "endedUser": "Terminata ({time}) · da una persona",
+                "endedAgent": "Terminata ({time}) · dall’Agente",
+                "endedNodeRestart": "Terminata ({time}) · {node} si è riavviato: la schermata qui sopra è l’ultima conservata",
+                "endedDrain": "Terminata ({time}) · svuotamento di Fleet",
+                "endedKillSwitch": "Terminata ({time}) · arresto di Fleet",
+                "endedLost": "Terminata ({time}) · processo perso, codice di uscita sconosciuto",
+                "endedTimeout": "Terminata ({time}) · l’avvio non è mai stato confermato",
+                "killSwitch": "In pausa per l’arresto di Fleet: {reason}",
+                "killSwitchNoReason": "In pausa per l’arresto di Fleet: l’input è bloccato, la sessione resta in esecuzione.",
+                "drainWarning": "Questa sessione termina tra {countdown} (svuotamento di Fleet)",
+                "slowViewer": "Questa scheda non è riuscita a stare al passo ed è stata riconnessa.",
+                "notRecording": "Nessuna registrazione: l’archiviazione non è disponibile",
+                "sendTo": "Invia a {who}",
+                "send": "Invia",
+                "composerPlaceholder": "Messaggio per {provider}…",
+                "size": "{cols}×{rows}",
+                "bandwidth": "{rate}/s",
+                "lastScreen": "L’ultima schermata conservata da {node}",
+                "noLastScreen": "Nessuna schermata conservata per questa sessione.",
+                "refusedGeneric": "Al momento non puoi collegarti a questa sessione.",
+                "inputRefused": "Non è stato inviato: {hint}",
+                "startedBy": "Avviata da {who}",
+                "startedByYou": "te",
+                "startedByOther": "qualcun altro",
+                "startedByAgent": "un Agente",
+                "runningFor": "in esecuzione da {elapsed}",
+                "ranFor": "è durata {elapsed}",
+                "releaseKeyboard": "Premi Esc due volte per uscire dal terminale.",
+                "reconnect": "Riconnetti",
+                "rename": "Rinomina",
+                "end": "Termina…",
+                "restart": "Riavvia",
+                "copyLink": "Copia link",
+                "shortcuts": "Scorciatoie da tastiera",
+                "waiting": "In attesa di uno slot libero su {node}…",
+                "openRun": "Apri l’esecuzione",
+                "recording": "Registrazione in corso",
+                "recordOn": "Registra",
+                "recordOff": "Ferma la registrazione",
+                "notRecordingNow": "Nessuna registrazione",
+                "rewatch": "Rivedi"
+            },
+            "shortcuts": {
+                "title": "Scorciatoie della sessione",
+                "takeKeyboard": "Prendi il controllo",
+                "watchOnly": "Osserva soltanto",
+                "rename": "Rinomina",
+                "end": "Termina la sessione",
+                "newSession": "Nuova sessione su questo computer",
+                "help": "Mostra questo elenco",
+                "release": "Esci dal terminale: gli unici tasti riservati mentre hai il controllo",
+                "close": "Chiudi"
+            },
+            "actions": {
+                "menu": "Azioni della sessione",
+                "open": "Apri",
+                "rename": "Rinomina",
+                "copyLink": "Copia link",
+                "linkCopied": "Link copiato",
+                "end": "Termina…",
+                "restart": "Riavvia",
+                "renameTitle": "Rinomina sessione",
+                "renameLabel": "Titolo",
+                "save": "Salva",
+                "cancel": "Annulla",
+                "restarted": "Sessione riavviata",
+                "renamed": "Sessione rinominata",
+                "ended": "Sessione terminata",
+                "failed": "Non ha funzionato: {hint}",
+                "failedGeneric": "Non ha funzionato."
+            },
+            "confirm": {
+                "endTitle": "Terminare \"{title}\" su {node}?",
+                "endBody": "Il processo viene fermato. La schermata viene conservata e potrai riavviare la sessione più tardi.",
+                "endRun": "Termina anche l’esecuzione di {agent}.",
+                "end": "Termina",
+                "ending": "Chiusura in corso…",
+                "cancel": "Annulla"
+            },
+            "limits": {
+                "sessions": "{node} ha già {count} sessioni. Terminane una per avviarne un’altra."
+            },
+            "a11y": {
+                "pane": "Terminale di {title} su {node}. {role}.",
+                "newSessionMenu": "Nuova sessione su {node}",
+                "cardFull": "{who}, {title}, {state}, su {node}"
+            },
+            "agentBlock": {
+                "title": "Sessioni",
+                "empty": "{agent} non ha ancora sessioni sui tuoi computer.",
+                "loadFailed": "Impossibile caricare le sessioni."
+            },
+            "replay": {
+                "title": "Rivedi · {title} · {node} · {date}",
+                "loading": "Caricamento della registrazione…",
+                "notRecorded": "Questa sessione non è stata registrata.",
+                "expired": "La registrazione è stata rimossa dopo {days} giorni.",
+                "nothingYet": "Non è stato ancora registrato nulla.",
+                "driverSpan": "{name} ha avuto il controllo {from}–{to}",
+                "someone": "Qualcuno",
+                "anAgent": "L’Agente",
+                "play": "Riproduci",
+                "pause": "Metti in pausa",
+                "restart": "Dall’inizio",
+                "back10": "Indietro di 10 s",
+                "forward10": "Avanti di 10 s",
+                "speed": "Velocità",
+                "position": "Posizione {at} di {total}",
+                "failed": "Impossibile caricare la registrazione."
+            },
+            "card": {
+                "you": "Tu: {text}",
+                "agent": "{who}: {text}",
+                "agentFallback": "Agente",
+                "exited": "uscita con codice {code}",
+                "unconfirmed": "{node} si è riavviato prima della fine",
+                "needsYouNoPrompt": "Ti aspetta: apri la sessione per vedere cosa chiede",
+                "waiting": "in attesa da {span}",
+                "doneAgo": "completata {span} fa",
+                "workingFor": "al lavoro da {span}",
+                "idleFor": "inattiva da {span}",
+                "endedAgo": "terminata {span} fa",
+                "startingFor": "in avvio da {span}",
+                "fromScreen": "letto dallo schermo",
+                "openRun": "Apri l’esecuzione"
+            },
+            "statusSource": {
+                "hooks": "Stato dagli hook di {provider}",
+                "partial": "Stato letto dallo schermo per le richieste di autorizzazione: aggiorna {provider} su {node} per avere lo stato esatto",
+                "codex": "Stato letto dallo schermo: Codex segnala solo la fine di un turno",
+                "screen": "Stato letto dallo schermo",
+                "fromScreen": "letto dallo schermo",
+                "shell": "Shell: nessuno stato dell’agente",
+                "notifyReplaced": "Il tuo comando notify di Codex non viene eseguito in questa sessione",
+                "noTokens": "Lo stato non consuma token del modello"
+            },
+            "hookHealth": {
+                "badToken": "Qualcosa su {node} invia richieste all’endpoint degli hook con un token non valido ({count} nell’ultimo minuto)",
+                "spooled": "{count} eventi degli hook sono in attesa su {node} e verranno applicati quando il nodo sarà attivo"
+            },
+            "attention": {
+                "asks": "Chiede: {prompt}",
+                "fallbackLabel": "In attesa della tua risposta",
+                "escDeny": "Esc = Nega",
+                "escKeep": "Esc lascia aperta la domanda",
+                "orType": "oppure scrivi una risposta",
+                "send": "Invia",
+                "killSwitch": "In pausa per l’arresto di Fleet: le risposte non vengono inviate",
+                "alreadyAnswered": "Risposta già data nel terminale",
+                "unreachable": "{node} non è raggiungibile: la risposta non verrà inviata",
+                "failed": "La risposta non è stata inviata",
+                "retry": "Riprova"
+            },
+            "board": {
+                "heading": "Sessioni",
+                "needsYou": "Ti aspetta",
+                "working": "Al lavoro",
+                "done": "Completata",
+                "idle": "Inattiva",
+                "emptyNeedsYou": "Niente ti aspetta",
+                "emptyWorking": "Nessuna sessione al lavoro",
+                "emptyDone": "Niente di completato oggi",
+                "emptyIdle": "Nessuna sessione inattiva",
+                "empty": "Ancora nessuna sessione. Avviane una su un computer e comparirà qui con quello che le serve da te.",
+                "newSession": "Avvia una sessione su un computer",
+                "toggleBoard": "Bacheca",
+                "toggleList": "Elenco",
+                "filterAgent": "Agente",
+                "filterComputer": "Computer",
+                "filterKind": "Tipo",
+                "filterState": "Stato",
+                "allAgents": "Tutti gli agenti",
+                "allComputers": "Tutti i computer",
+                "allKinds": "Tutti i tipi",
+                "allStates": "Tutti gli stati",
+                "loadFailed": "Impossibile caricare le sessioni.",
+                "moved": "{title} è passata alla colonna {column}."
+            },
+            "list": {
+                "day": "Giorno",
+                "week": "Settimana",
+                "you": "Tu",
+                "shells": "Shell",
+                "anAgent": "Un Agente",
+                "dayHeading": "{period} · {who} ({count})",
+                "weekHeading": "Settimana del {period} · {who} ({count})",
+                "answer": "Rispondi",
+                "reasons": {
+                    "exit": "codice di uscita {code}",
+                    "user": "terminata da una persona",
+                    "agent": "terminata dal suo Agente",
+                    "nodeRestart": "il computer si è riavviato",
+                    "timeout": "tempo scaduto",
+                    "killSwitch": "arresto di Fleet",
+                    "drain": "terminata dallo svuotamento"
+                }
+            },
+            "byComputer": {
+                "online": "online",
+                "offline": "offline",
+                "sessions": "{count, plural, one {# sessione} other {# sessioni}}",
+                "manageOnly": "Per gli Agenti il lavoro deve essere attivato qui",
+                "newSession": "Nuova sessione",
+                "noComputers": "Ancora nessun computer. Aggiungine uno in Fleet → Computer."
+            },
+            "palette": {
+                "needsYou": "Ti aspetta",
+                "recent": "Sessioni recenti"
+            }
+        },
+        "actions": {
+            "cancel": "Annulla",
+            "anyway": "{action} comunque",
+            "typeNameToConfirm": "Digita {name} per confermare:",
+            "rootRequired": {
+                "title": "{name} ha bisogno della tua password per questo",
+                "body": "Ever Works non la chiede mai. Esegui questo su {name}:",
+                "help": "Oppure consenti all’utente del nodo di eseguirlo senza password. Vedi \"Root actions\" nella documentazione di Fleet.",
+                "windowsTitle": "{name} ha bisogno dei diritti di amministratore per questo",
+                "windowsBody": "Esegui questo su {name} in una PowerShell con diritti elevati:",
+                "windowsHelp": "Oppure esegui il nodo come amministratore. Vedi \"Root actions\" nella documentazione di Fleet.",
+                "copy": "Copia il comando",
+                "close": "Chiudi"
+            },
+            "states": {
+                "asking": "Richiesta a {name}…",
+                "slow": "{name} non ha ancora risposto. Il computer potrebbe essere occupato.",
+                "offline": "{name} è offline. Riprova quando il computer sarà di nuovo disponibile.",
+                "consentMissing": "La gestione della macchina è disattivata su {name}, quindi non è possibile mostrare: {family}. Esegui questo lì:",
+                "permissionDenied": "Solo il proprietario di {name} può vedere o modificare: {family}.",
+                "killSwitch": "Tutti i computer sono fermi. Le azioni in diretta sono in pausa finché l’arresto non viene revocato in Impostazioni → Fleet.",
+                "killSwitchLastKnown": "Tutti i computer sono fermi. Viene mostrata l’ultima risposta. Le azioni sono in pausa.",
+                "lastKnown": "{name} non ha risposto all’ultimo aggiornamento. Viene mostrata l’ultima risposta.",
+                "unsupported": "{name} non può ancora farlo.",
+                "notFound": "Questo computer non c’è più.",
+                "failed": "Impossibile leggere su {name}: {family}.",
+                "tryAgain": "Riprova"
+            }
+        },
+        "logs": {
+            "palette": "Log su {name}",
+            "groups": {
+                "system": "Sistema",
+                "files": "File",
+                "containers": "Container",
+                "services": "Servizi",
+                "withCount": "{group} ({count})"
+            },
+            "kinds": {
+                "system": "log di sistema",
+                "file": "file",
+                "container": "container",
+                "service": "servizio",
+                "runner": "Runner Actions"
+            },
+            "sources": {
+                "title": "Fonti",
+                "refresh": "Aggiorna l’elenco dei log",
+                "every": "{seconds} s",
+                "loading": "Richiesta dei log a {node}…",
+                "rootOnly": "solo root",
+                "needsAdmin": "richiede amministratore",
+                "gone": "non esiste più",
+                "failed": "in errore",
+                "openFile": "Apri un file…",
+                "openFilePlaceholder": "Apri un file… ad es. /var/log/nginx/error.log",
+                "openFileNotAbsolute": "Digita un percorso completo che inizi con / o con una lettera di unità."
+            },
+            "viewer": {
+                "title": "{source} · {kind} · {node}",
+                "pick": "Scegli un log a sinistra per leggerlo.",
+                "live": "● IN DIRETTA",
+                "reconnecting": "○ RICONNESSIONE",
+                "pause": "Metti in pausa",
+                "resume": "Riprendi",
+                "follow": "Segui",
+                "following": "Segue",
+                "notFollowing": "Non segue più: scorri fino in fondo per riprendere a seguire.",
+                "filterPlaceholder": "filtra…",
+                "copySelection": "Copia selezione",
+                "copyAllShown": "Copia tutto il testo mostrato",
+                "copied": "Copiato",
+                "download": "Scarica le righe mostrate",
+                "jumpToLatest": "↓ {count} nuove righe: vai alle ultime",
+                "reopen": "Riapri",
+                "loadEarlier": "Carica 500 precedenti",
+                "loadingEarlier": "Caricamento delle righe precedenti…",
+                "noEarlier": "Nessuna riga precedente",
+                "noEarlierContainer": "I log dei container qui non conservano righe precedenti: il driver di log di Docker li limita",
+                "levelError": "✖ errore",
+                "levelWarning": "⚠ avviso",
+                "footerFollowing": "Segue",
+                "footerPaused": "In pausa · {count} nuove righe",
+                "footerFiltered": "{shown} righe mostrate su {held} · filtro: {filter}",
+                "footerHeld": "{count} righe in memoria",
+                "footerBytes": "{bytes} letti",
+                "footerRedactions": "{count, plural, one {# segreto nascosto} other {# segreti nascosti}}",
+                "footerDropped": "{count} righe saltate: il log è più veloce della connessione",
+                "footerDiscarded": "{count} righe più vecchie scartate (al massimo 5.000 in memoria)",
+                "mergedTitle": "{title} · {count} fonti · {node}",
+                "mergedTitleNoName": "{count} log uniti · {node}",
+                "mergedHint": "Fai clic su una fonte con Ctrl o ⌘ per aggiungerla a questa vista (fino a 12)."
+            },
+            "notices": {
+                "groupMembership": "Solo le voci di questo utente. Per vedere tutto il log di sistema, esegui su {node}:",
+                "groupMembershipAfter": "e accedi di nuovo.",
+                "gone": "{source} non esiste più",
+                "stopped": "{source} si è fermato"
+            },
+            "states": {
+                "loading": "Richiesta delle ultime 500 righe a {node}…",
+                "loadingSlow": "{node} non ha ancora risposto. Il computer potrebbe essere occupato.",
+                "loadingAbandoned": "{node} non ha risposto",
+                "error": "Impossibile leggere {source} su {node}",
+                "listError": "Impossibile elencare i log su {node}.",
+                "tryAgain": "Riprova",
+                "empty": "Ancora niente da leggere su {node}",
+                "emptyBody": "Nessun file di log nelle cartelle condivise di questo computer, nessun container, e l’utente del nodo non può leggere il log di sistema. Condividi una cartella con --files-root o installa Docker, poi torna qui.",
+                "offline": "{node} è offline, ultima attività {relative}.",
+                "offlineNever": "{node} è offline.",
+                "unreachable": "{node} non è connesso al momento.",
+                "consentMissing": "Per i log la gestione della macchina deve essere attivata su questo computer.",
+                "consentCommand": "Esegui questo su {node}:",
+                "permissionDenied": "Solo il proprietario di {node} può leggerne i log.",
+                "desktopNode": "Non ancora disponibile su questo tipo di nodo.",
+                "killSwitch": "Il log non viene più seguito: tutti i computer sono fermi.",
+                "killSwitchTab": "Tutti i computer sono fermi. I log si apriranno di nuovo quando l’arresto verrà revocato.",
+                "lost": "Diretta interrotta: riapri il log per continuare."
+            },
+            "a11y": {
+                "sources": "Fonti dei log",
+                "region": "Log: {source}",
+                "following": "Segue",
+                "paused": "In pausa, {count} nuove righe"
+            }
+        },
+        "files": {
+            "roots": {
+                "label": "Cartella radice",
+                "checkout": "{name} (checkout)",
+                "workspace": "Radice del workspace",
+                "loading": "Lettura delle cartelle su {node}…"
+            },
+            "breadcrumb": {
+                "label": "Cartella",
+                "top": "Primo livello di {root}"
+            },
+            "hidden": "File nascosti",
+            "refresh": "Aggiorna",
+            "loading": "Lettura del contenuto di {folder}…",
+            "grid": {
+                "label": "File in {folder}",
+                "name": "Nome",
+                "size": "Dimensione",
+                "modified": "Modificato",
+                "kind": "Tipo",
+                "select": "Seleziona {name}",
+                "selectAll": "Seleziona tutto",
+                "parent": "Sali di una cartella",
+                "empty": "Questa cartella è vuota.",
+                "truncated": "Sono mostrati i primi {shown} elementi su {total}. Seleziona meno di 5.000 elementi alla volta.",
+                "open": "Apri {name}",
+                "kinds": {
+                    "file": "file",
+                    "folder": "cartella",
+                    "link": "collegamento",
+                    "other": "altro"
+                },
+                "flags": {
+                    "credential": "sembra una credenziale",
+                    "linkInside": "collegamento (resta nella cartella radice)",
+                    "linkOutside": "punta fuori dalla cartella radice",
+                    "linkBroken": "collegamento interrotto"
+                },
+                "keyboardHint": "Le frecce spostano, Spazio seleziona, Invio apre, Backspace sale di un livello."
+            },
+            "actions": {
+                "selected": "{count, plural, one {# selezionato} other {# selezionati}} · {size}",
+                "download": "Scarica",
+                "upload": "Carica file",
+                "uploadFolder": "Carica una cartella",
+                "copy": "Copia su un altro computer…",
+                "delete": "Elimina",
+                "tooMany": "Seleziona meno di 5.000 elementi",
+                "checking": "Verifica in corso…",
+                "dropHint": "Trascina qui i file per caricarli in {folder}"
+            },
+            "conflicts": {
+                "title": "{count} elementi su {total} esistono già in {folder}",
+                "line": "{size} · modificato il {when} su {node}",
+                "replace": "Sostituisci",
+                "skip": "Salta",
+                "others": "{count, plural, =0 {} one {L’altro elemento è nuovo.} other {Gli altri # elementi sono nuovi.}}",
+                "cancel": "Annulla",
+                "skipAll": "Salta tutto",
+                "replaceAll": "Sostituisci tutto",
+                "upload": "Carica",
+                "tooManyChoices": "Troppe scelte singole: usa \"Sostituisci tutto\" o \"Salta tutto\"."
+            },
+            "delete": {
+                "titleOne": "Eliminare {name} da {node}?",
+                "titleMany": "Eliminare {count} elementi da {folder} su {node}?",
+                "body": "Questa azione non può essere annullata.",
+                "typeOne": "Digita il nome per confermare:",
+                "typeMany": "Digita il nome della cartella ({name}) per confermare:",
+                "cancel": "Annulla",
+                "confirm": "Elimina",
+                "working": "Eliminazione…",
+                "done": "{count, plural, one {# elemento eliminato.} other {# elementi eliminati.}}"
+            },
+            "credential": {
+                "title": "Questo sembra un file di credenziali ({name}). Scaricarlo comunque?",
+                "titleMany": "{count, plural, one {# file sembra un file di credenziali} other {# file sembrano file di credenziali}} ({name}…). Scaricare comunque?",
+                "body": "Viene inviato solo al tuo browser.",
+                "cancel": "Annulla",
+                "confirm": "Scarica",
+                "titleCopy": "Questo sembra un file di credenziali ({name}). Copiarlo comunque?"
+            },
+            "operations": {
+                "title": "Operazioni",
+                "download": "⬇ {label} → il tuo browser",
+                "upload": "⬆ {label} → {node}",
+                "copy": "⇄ {label} · {from} → {to}",
+                "running": "{percent}% · {speed}/s",
+                "runningNoTotal": "{moved} · {speed}/s",
+                "cancel": "Annulla",
+                "done": "Completato: {size} in {seconds} s",
+                "cancelled": "Annullato: {moved} trasferiti; su {node} non è rimasto nulla di incompleto.",
+                "interrupted": "Interrotto: {node} è andato offline dopo {moved}.",
+                "failed": "Non riuscito: {hint}",
+                "starting": "Avvio in corso…",
+                "uploaded": "{count, plural, one {# elemento caricato} other {# elementi caricati}}: {replaced} sostituiti, {skipped} saltati."
+            },
+            "footer": {
+                "roots": "Su {node} sono visibili solo queste cartelle radice: {list}.",
+                "checkouts": "{count, plural, one {# checkout} other {# checkout}}",
+                "workspace": "la radice del workspace",
+                "howRoots": "Come funzionano le cartelle radice",
+                "cost": "I trasferimenti non consumano crediti; questo ha spostato {current} tramite Ever Works. Oggi: {today}.",
+                "costIdle": "I trasferimenti non consumano crediti. Oggi: {today} tramite Ever Works."
+            },
+            "states": {
+                "offline": "{node} è offline, ultima attività {relative}",
+                "offlineNever": "{node} è offline",
+                "consentMissing": "La gestione della macchina è disattivata su {node}",
+                "consentCommand": "Esegui questo su {node}:",
+                "noRoots": "{node} non ha cartelle che Ever Works possa mostrare",
+                "noRootsCommand": "Aggiungine una su {node}:",
+                "permissionDenied": "Solo il proprietario di {node} può sfogliarne i file",
+                "desktopNode": "Non ancora disponibile su questo tipo di computer",
+                "killSwitch": "Tutti i computer sono fermi",
+                "unreachable": "Impossibile raggiungere {node}",
+                "listError": "{node} non è riuscito a elencare questa cartella",
+                "tryAgain": "Riprova"
+            },
+            "errors": {
+                "entries": "Seleziona meno di 5.000 elementi",
+                "bytes": "Un trasferimento sposta al massimo 2 GB: seleziona meno elementi",
+                "name": "{name} ha un nome che questo computer non accetta",
+                "generic": "Qualcosa è andato storto: {hint}"
+            },
+            "a11y": {
+                "notices": "Avvisi sui file"
+            },
+            "copy": {
+                "title": "Copia {count, plural, one {# elemento} other {# elementi}} ({size}) da {node}",
+                "through": "Passa da Ever Works; {from} e {to} non comunicano mai direttamente tra loro.",
+                "another": "l’altro computer",
+                "computer": "Al computer",
+                "loading": "Lettura dei tuoi computer…",
+                "nodeUnavailable": "{name}: {reason}",
+                "reasons": {
+                    "desktopNode": "non ancora disponibile su questo tipo di computer",
+                    "offline": "offline",
+                    "unmanaged": "gestione disattivata",
+                    "noFolders": "nessuna cartella condivisa"
+                },
+                "root": "Cartella radice",
+                "folder": "Cartella",
+                "badFolder": "Quel percorso esce dalla sua cartella radice",
+                "browse": "Cartelle",
+                "cancel": "Annulla",
+                "submit": "Verifica e copia",
+                "unreachable": "Impossibile raggiungere quel computer",
+                "started": "Copia di {count, plural, one {# elemento} other {# elementi}} su {node}…"
+            }
+        },
+        "usage": {
+            "payerNote": "Prezzo di listino: quanto costerebbe con una chiave a consumo. Ha pagato l’account della macchina; Ever Works non ha addebitato nulla.",
+            "chip": {
+                "cost": "{cost} · prezzo di listino",
+                "tokensOnly": "solo token · {tokens}",
+                "tokensOnlyModel": "solo token · {model} · {tokens}"
+            },
+            "receipt": {
+                "line": "Lavoro del modello su {computer} · {cost} a prezzo di listino (v{version}) · {in} in input · {out} in output · {cache} in cache",
+                "lineTokensOnly": "Lavoro del modello su {computer} · solo token · {in} in input · {out} in output · {cache} in cache",
+                "unknownModels": "Non presenti nel listino prezzi (solo token, nessun importo in dollari): {models}"
+            },
+            "overview": {
+                "title": "Utilizzo",
+                "loading": "Caricamento dell’utilizzo…",
+                "line": "Utilizzo 7 g · {cost} · scansione attiva · ultima scansione {age} fa",
+                "lineNoScan": "Utilizzo 7 g · {cost} · scansione attiva · ancora nessuna scansione",
+                "tokensOnly": "solo token",
+                "offline": "offline",
+                "catchingUp": "recupero in corso · {pct}% scansionato",
+                "open": "Apri utilizzo",
+                "off": "La scansione dell’utilizzo è disattivata: esegui `ever-works-node start --usage-scan` su {computer}",
+                "unsupported": "Aggiorna il nodo su {computer} per segnalare l’utilizzo",
+                "error": "Impossibile caricare l’utilizzo: {hint}"
+            },
+            "tab": {
+                "periodLabel": "Periodo",
+                "periods": {
+                    "today": "Oggi",
+                    "d7": "7 giorni",
+                    "d30": "30 giorni",
+                    "d90": "90 giorni"
+                },
+                "totals": "{cost} a prezzo di listino · {tokens} token · {requests} richieste",
+                "topModel": "modello principale {model}",
+                "tokensOnly": "solo token",
+                "unknownModels": "escluse {count} richieste a modelli sconosciuti ({models}): solo token",
+                "excludedNodes": "Computer non mostrati che non puoi vedere: {count}",
+                "otherHidden": "Non mostrate: sessioni non avviate da Ever Works su computer che non sono tuoi",
+                "priceList": "Calcolato ai prezzi di listino dei modelli, v{version}.",
+                "priceListMixed": "Calcolato ai prezzi di listino dei modelli, {versions}; v{version} in vigore dal {since}.",
+                "catchingUp": "recupero in corso · {pct}% scansionato su {computer}",
+                "byModel": "Per modello",
+                "nothingYet": "In questo periodo non è stato ancora conteggiato nulla.",
+                "unknownModel": "(sconosciuto) {model}",
+                "requests": "{count} rich.",
+                "byComputer": "Per computer",
+                "offline": "offline",
+                "scannedAgo": "scansionato {age} fa",
+                "noScanYet": "ancora nessuna scansione",
+                "scanOff": "La scansione dell’utilizzo è disattivata",
+                "rescan": "Scansiona ora",
+                "rescanQueued": "scansione richiesta",
+                "busiestCheckouts": "Checkout più attivi",
+                "otherFolders": "altre cartelle",
+                "onComputer": "su {computer}",
+                "sessions": "Sessioni",
+                "agentSessions": "{name} {count}",
+                "unknownAgent": "un Agente",
+                "ownerSessions": "sessioni del proprietario {count}",
+                "otherSessions": "altre (non avviate da Ever Works) {count}",
+                "otherNotShown": "altre: non mostrate",
+                "filterComputer": "Computer: {computer}",
+                "filterModel": "Modello: {model}",
+                "clearFilter": "Cancella filtro",
+                "failed": "Impossibile caricare l’utilizzo",
+                "empty": {
+                    "title": "Nessun computer segnala ancora l’utilizzo",
+                    "command": "Attiva la scansione su un computer:",
+                    "promise": "La scansione legge quanto segue: {sentence}."
+                },
+                "exportCsv": "Esporta CSV"
+            },
+            "agent": {
+                "title": "Lavoro di Fleet per computer: ultimi 30 giorni, a prezzo di listino",
+                "row": "{cost} · {requests} richieste",
+                "tokensOnly": "solo token",
+                "none": "Nessun lavoro di Fleet conteggiato per questo Agente negli ultimi 30 giorni.",
+                "error": "Impossibile caricare l’utilizzo di Fleet: {hint}"
+            },
+            "schedule": {
+                "cost": "ultima esecuzione {last} · 30 g {month} · prezzo di listino",
+                "none": "—"
+            },
+            "palette": {
+                "usage": "Utilizzo di Fleet",
+                "usageOn": "Utilizzo su {name}"
+            },
+            "prices": {
+                "title": "Listino prezzi v{version}: in vigore dal {since}",
+                "loading": "Caricamento del listino prezzi…",
+                "history": "Versioni: {versions}. Gli importi mantengono la versione con cui sono stati calcolati.",
+                "model": "Modello",
+                "in": "Input",
+                "out": "Output",
+                "cacheRead": "Lettura cache",
+                "cacheWrite": "Scrittura cache",
+                "perMillion": "Dollari USA per milione di token, alle tariffe a consumo pubblicate dai provider."
+            }
+        },
+        "agents": {
+            "title": "Agenti",
+            "noneReady": "Online, ma al momento nessun agente può lavorare su questo computer.",
+            "noneInstalledOnline": "Online, ma su questo computer non è installata alcuna CLI agente.",
+            "noneInstalled": "Su questo computer non è installata alcuna CLI agente.",
+            "unknown": "Stato degli agenti sconosciuto. Aggiorna il nodo su questo computer per vederlo.",
+            "status": {
+                "ready": "Pronto",
+                "not_signed_in": "Accesso non effettuato",
+                "access_denied": "Accesso negato",
+                "limit_reached": "Limite raggiunto",
+                "not_installed": "Non installato",
+                "unsupported": "Non supportato",
+                "unknown": "Sconosciuto"
+            },
+            "authMethod": {
+                "subscription": "Abbonamento",
+                "api_key": "Chiave API",
+                "access_token": "Token di accesso",
+                "cloud_provider": "Provider cloud",
+                "none": "Accesso non effettuato",
+                "unknown": "Metodo di accesso sconosciuto"
+            },
+            "resetsIn": {
+                "soon": "si ripristina a breve",
+                "minute": "si ripristina tra {value} min",
+                "hour": "si ripristina tra {value} h",
+                "day": "si ripristina tra {value} g"
+            },
+            "window": {
+                "five_hour": "Limite di 5 ore",
+                "weekly": "Limite settimanale",
+                "weekly_opus": "Limite settimanale (Opus)",
+                "weekly_sonnet": "Limite settimanale (Sonnet)",
+                "overage": "Utilizzo extra",
+                "primary": "Limite principale",
+                "secondary": "Limite secondario",
+                "usage": "Limite di utilizzo"
+            },
+            "usage": "{window}: {percent}% usato",
+            "usageLimited": "{window}: raggiunto",
+            "lastSuccess": "Ultima esecuzione riuscita {when}",
+            "lastSuccessNever": "Ancora nessuna esecuzione riuscita registrata",
+            "ago": {
+                "second": "{value} s fa",
+                "minute": "{value} min fa",
+                "hour": "{value} h fa",
+                "day": "{value} g fa"
+            },
+            "runs": {
+                "last24h": "Esecuzioni, ultime 24 ore",
+                "last7d": "Esecuzioni, ultimi 7 giorni",
+                "counts": "completate: {runs}, non riuscite: {failed}",
+                "cost": "{amount} spesi",
+                "countsFloor": "completate: {runs}+, non riuscite: {failed}+"
+            },
+            "undetermined": "Impossibile stabilire se un agente può lavorare su questo computer.",
+            "reason": {
+                "org_access_disabled": "L’organizzazione ha disattivato l’accesso tramite abbonamento per questa CLI. Usa una chiave API o chiedi a un amministratore di attivare l’accesso.",
+                "permission_denied": "L’API ha rifiutato questo account (403). Non può usare questa CLI o questo modello.",
+                "not_logged_in": "La CLI non ha effettuato l’accesso. Accedi su questo computer.",
+                "session_expired": "L’accesso è scaduto o è stato revocato. Accedi di nuovo su questo computer.",
+                "invalid_api_key": "La chiave API è stata rifiutata. Sostituiscila su questo computer.",
+                "unauthorized": "L’API ha rifiutato la credenziale (401). Accedi di nuovo su questo computer.",
+                "usage_limit": "Il {window} è stato raggiunto.",
+                "out_of_credit": "Il credito o la quota sono esauriti. Aggiungi credito o usa un altro posto.",
+                "status_signed_out": "La CLI non ha effettuato l’accesso su questo computer.",
+                "status_unconfirmed": "La CLI non segnala alcun accesso, ma il nodo non sa ancora quali credenziali riceve un’esecuzione.",
+                "status_unanswered": "La CLI non ha risposto al suo comando di stato.",
+                "status_unavailable": "Questa versione della CLI non può segnalare il suo stato di accesso. Aggiorna la CLI.",
+                "probe_timed_out": "La verifica di questa CLI all’avvio ha richiesto troppo tempo. Riavvia il nodo quando il computer è meno occupato.",
+                "cli_too_old": "Questa versione della CLI è troppo vecchia per questo nodo. Aggiorna la CLI.",
+                "no_executor": "Questa versione del nodo non può eseguire lavoro degli agenti con questa CLI.",
+                "verdict_stale": "L’ultima esecuzione è stata rifiutata e da allora non ce ne sono state altre, quindi lo stato attuale non è noto."
+            },
+            "limitWindow": {
+                "weekly": "limite settimanale",
+                "session": "limite di 5 ore",
+                "daily": "limite giornaliero",
+                "rate": "limite di richieste",
+                "usage": "limite di utilizzo"
+            },
+            "lastSeen": "Visto l’ultima volta in un’esecuzione {when}",
+            "lastSeenBeforeCheck": "Visto l’ultima volta in un’esecuzione {when}, prima dell’ultima verifica dell’accesso",
+            "lastFailure": "Ultima esecuzione rifiutata {when}: {what}",
+            "usageAsOf": "Utilizzo rilevato {when}"
+        }
+    },
     "everConnect": {
         "provision": {
             "title": "Create your company in Ever Works",

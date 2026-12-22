@@ -13807,6 +13807,1640 @@
             "error": "Tim tidak dapat disimpan."
         }
     },
+    "fleet": {
+        "githubTrigger": {
+            "preset": {
+                "button": "GitHub: untuk saya",
+                "created": "Pemicu dibuat: permintaan tinjauan, penugasan, dan pull request Anda kini menjadi tugas di Daftar tunggu.",
+                "failed": "Pemicu GitHub tidak dapat dibuat."
+            },
+            "aboutMe": {
+                "title": "Tentang saya",
+                "reviewRequested": "Tinjauan diminta dari saya",
+                "assigned": "Ditugaskan kepada saya",
+                "authored": "Pull request saya",
+                "hint": "Dicocokkan dengan akun GitHub yang tertaut ke Anda. Biarkan semua tidak dicentang untuk mencocokkan setiap peristiwa."
+            },
+            "badge": "untuk saya"
+        },
+        "tools": {
+            "palette": {
+                "forThisAgent": "Alat Fleet untuk agen ini"
+            },
+            "capabilities": {
+                "title": "Alat Fleet",
+                "description": "{agent} dapat menjangkau komputer Anda melalui alat. Apa yang boleh dilakukan {agent} bergantung pada tiga hal: alat yang diberikan kepadanya, tingkat kepercayaannya, dan apa yang diizinkan pemilik setiap komputer.",
+                "noCredential": "Alat tidak pernah membawa kredensial. {agent} bertindak melalui platform; platform yang meminta ke komputer.",
+                "error": "Tidak dapat membaca izin Fleet milik {agent}.",
+                "retry": "Coba lagi",
+                "empty": "Anda belum memiliki komputer.",
+                "addComputer": "Tambahkan komputer",
+                "stopped": "Semua komputer dihentikan: setiap tindakan ditolak sampai penghentian dicabut di Pengaturan → Fleet. Pembacaan tetap berfungsi.",
+                "comingSoon": "Segera hadir",
+                "change": "Ubah",
+                "computerRefuses": "komputer ini menolak",
+                "yes": "Ya",
+                "no": "Tidak",
+                "columns": {
+                    "family": "Kelompok",
+                    "read": "Baca",
+                    "act": "Bertindak",
+                    "whyNot": "Alasan tidak"
+                },
+                "rungs": {
+                    "auto": "Otomatis",
+                    "ask": "Tanya",
+                    "draft": "Draf"
+                },
+                "gates": {
+                    "killSwitch": "Dihentikan",
+                    "workspacePause": "Ruang kerja dijeda",
+                    "agentPause": "Agen dijeda",
+                    "grants": "Ditolak",
+                    "ladder": "Nonaktif",
+                    "caps": "Batas tercapai",
+                    "audience": "Pemilik",
+                    "consent": "Persetujuan"
+                },
+                "families": {
+                    "status": "Status",
+                    "nodes": "Komputer",
+                    "sessions": "Sesi",
+                    "desktop": "Desktop",
+                    "logs": "Log",
+                    "services": "Layanan",
+                    "processes": "Proses",
+                    "docker": "Docker",
+                    "ports": "Port",
+                    "files": "File",
+                    "commands": "Perintah",
+                    "schedules": "Jadwal",
+                    "checkouts": "Checkout",
+                    "tasks": "Tugas",
+                    "virtual": "Komputer virtual",
+                    "cloud": "Komputer cloud",
+                    "runners": "Runner Actions",
+                    "usage": "Penggunaan",
+                    "operations": "Operasi"
+                }
+            },
+            "decision": {
+                "expiresIn": "Kedaluwarsa dalam {hours} jam {minutes} menit",
+                "expired": "Sudah lebih dari 24 jam: menyetujuinya tidak menjalankan apa pun, agen harus meminta lagi.",
+                "details": "Yang akan dipanggil ({tool})",
+                "rungs": {
+                    "ask": "Tanya",
+                    "draft": "Draf"
+                },
+                "categories": {
+                    "machineAdmin": "Mengubah komputer",
+                    "machineRun": "Menjalankan perintah di komputer",
+                    "writeDestructive": "Menghapus sesuatu",
+                    "writeInternal": "Mengubah sesuatu di dalam ruang kerja",
+                    "agentFanout": "Merekrut agen dan mengatur jadwal",
+                    "publishExternal": "Menerbitkan ke luar ruang kerja",
+                    "spendMetered": "Memakai kredit",
+                    "other": "Bertindak di komputer"
+                },
+                "reasons": {
+                    "blastRadius": "Komputer memperingatkan bahwa ini dapat memutuskannya dari Ever Works.",
+                    "kill": "Penghentian paksa proses diputuskan oleh manusia.",
+                    "destructive": "Ini menghapus sesuatu dan tidak dapat dibatalkan.",
+                    "run": "Memulai kontainer diputuskan oleh manusia.",
+                    "other": "Ini menunggu keputusan manusia."
+                }
+            }
+        },
+        "gitIdentity": {
+            "card": {
+                "title": "Git di {node}",
+                "refresh": "Baca lagi",
+                "loading": "Membaca pengaturan git…",
+                "name": "Nama",
+                "email": "Email",
+                "helper": "Helper",
+                "set": "diatur",
+                "notSet": "belum diatur",
+                "none": "tidak ada",
+                "canPushYes": "Ever Works dapat melakukan push untuk agen: ya ({repositories})",
+                "canPushNo": "Ever Works dapat melakukan push untuk agen: tidak ({reason})",
+                "useMine": "Pakai identitas Ever Works saya",
+                "fixHint": "Mengatur nama dan email di konfigurasi Git global komputer ini. Tidak ada hal lain yang berubah.",
+                "fixHintIncomplete": "Nama atau email belum diatur. Ini mengatur keduanya di konfigurasi Git global komputer ini; tidak ada hal lain yang berubah."
+            },
+            "confirm": {
+                "name": "Nama",
+                "email": "Email",
+                "nothingElse": "Hanya user.name dan user.email yang berubah. Tidak ada kredensial, token, atau helper yang ditulis.",
+                "cancel": "Batal",
+                "set": "Atur identitas"
+            },
+            "warnings": {
+                "accountEmail": "Email akun Anda akan muncul di commit publik."
+            },
+            "errors": {
+                "failed": "Identitas git tidak dapat diatur.",
+                "readFailed": "Pengaturan git tidak dapat dibaca.",
+                "needsManage": "Mulai node dengan --manage di {node} untuk membaca pengaturan git-nya."
+            },
+            "line": {
+                "loading": "Membaca git di {node}…",
+                "needsManage": "Git di {node}: perlu --manage untuk memeriksa",
+                "unknown": "Git di {node}: tidak dapat diperiksa",
+                "summary": "Git di {node}   nama {name} · email {email} · Ever Works dapat melakukan push untuk agen {push}"
+            }
+        },
+        "taskHandoff": {
+            "button": "Perbaiki dengan agen di komputer ini",
+            "dialog": {
+                "title": "Perbaiki dengan agen di komputer ini",
+                "subtitle": "{slug} · {title}",
+                "killSwitch": "Semua komputer dihentikan. Cabut penghentian di Pengaturan → Fleet untuk memulai sesi.",
+                "loadFailed": "Komputer Anda tidak dapat dibaca.",
+                "computer": "Komputer",
+                "agent": "Agen",
+                "checkout": "Checkout",
+                "firstMessage": "Pesan pertama",
+                "firstMessageHint": "Edit sebelum sesi dimulai; ini menjadi giliran pertama sesi.",
+                "noComputer": "Saat ini tidak ada komputer yang dapat menjalankan {agent}.",
+                "runWithAgentHint": "Sebagai gantinya, gunakan “Jalankan dengan agen” untuk menjalankan tugas ini di cloud.",
+                "noAgent": "Belum ada agen yang ditetapkan untuk tugas ini dan Work-nya tidak memiliki agen default.",
+                "online": "terhubung",
+                "offlineShort": "terputus",
+                "pinned": "disematkan",
+                "pinNote": "{agent} disematkan ke {node}. Ubah di tab Kemampuan milik {agent}.",
+                "creatingCheckout": "Menyiapkan checkout di {node}…",
+                "checkoutFailed": "Checkout tidak dapat dibuat.",
+                "checkoutNotReady": "Checkout berstatus {state}, belum siap. Lihat di tab Checkout komputer tersebut.",
+                "waiting": "Menunggu {node} memulai sesi…",
+                "notStartedYet": "{node} belum memulai sesi.",
+                "keepWaiting": "Tetap menunggu",
+                "openSession": "Buka sesi",
+                "started": "{agent} sedang bekerja di {node}.",
+                "busy": "{agent} sudah mengerjakan tugas ini.",
+                "alreadyWorking": "{agent} sudah mengerjakan tugas ini dalam sebuah sesi.",
+                "failed": "Sesi tidak dapat dimulai.",
+                "close": "Tutup",
+                "cancel": "Batal",
+                "start": "Mulai sesi",
+                "starting": "Memulai…"
+            },
+            "sources": {
+                "assignee": "Ditetapkan",
+                "task": "Agen tugas",
+                "workDefault": "Default Work"
+            },
+            "reasons": {
+                "offline": "Terputus",
+                "needsWork": "Perlu --work di {node}",
+                "missingCli": "{agent} memerlukan {cli}",
+                "noSlot": "Tidak ada slot agen yang kosong",
+                "notPinned": "Bukan komputer tempat {agent} disematkan",
+                "killSwitch": "Semua komputer dihentikan",
+                "noAccess": "Bukan komputer Anda"
+            },
+            "checkout": {
+                "label": "Checkout",
+                "worktree": "Worktree baru dari {path} di {branch}",
+                "worktreeNoBranch": "Worktree baru dari {path}",
+                "existing": "{path} itu sendiri",
+                "clone": "Klon baru dari {repository}",
+                "noMatching": "{node} belum memiliki checkout {repository}; klon baru akan membuatnya.",
+                "noRepository": "Work dari tugas ini tidak memiliki repositori: mulai di checkout yang ada di komputer, atau di folder beranda.",
+                "none": "Tidak ada (folder beranda)"
+            },
+            "cost": "Memulai sesi dengan model {agent} ({model}) di {node}; biayanya muncul di sesi dan di {slug}.",
+            "costNoModel": "Memulai sesi dengan model {agent} di {node}; biayanya muncul di sesi dan di {slug}.",
+            "block": {
+                "title": "Komputer",
+                "empty": "Belum ada sesi di komputer",
+                "unknownNode": "sebuah komputer",
+                "unknownAgent": "agen",
+                "endedAgo": "berakhir {ago} lalu",
+                "ended": "berakhir",
+                "open": "Buka",
+                "end": "Akhiri",
+                "offlineAgo": "{node} terputus (terakhir terlihat {ago} lalu)",
+                "offline": "{node} terputus",
+                "noPr": "belum ada PR"
+            },
+            "chip": {
+                "title": "Tugas {slug}: {title}"
+            },
+            "pr": {
+                "head": "Pull request #{number} · melakukan checkout cabangnya, {branch}",
+                "forkReadOnly": "Dari sebuah fork: {agent} dapat meninjau dan berkomentar, tetapi tidak dapat melakukan push"
+            }
+        },
+        "sessionGit": {
+            "gitLine": {
+                "noCheckout": "Tidak berada dalam checkout",
+                "worktreeOf": "Worktree dari {folder}",
+                "folderGone": "folder sudah tidak ada",
+                "worktreeRemoved": "Worktree dihapus · cabang {branch} dipertahankan"
+            },
+            "instructions": {
+                "title": "Tindakan Fleet",
+                "intro": "Cara {agent} melakukan commit, membuka pull request, dan menulis ringkasan dalam sesi di komputer Anda. Kolom kosong memakai default Ever Works.",
+                "blockError": "Blok fleet di agent.yml tidak dapat dibaca ({error}); default berlaku sampai blok ini diperbaiki.",
+                "prefix": "Awalan cabang",
+                "prefixDefault": "Default: {prefix}. Worktree baru mendapat cabang seperti {prefix}/fix-login",
+                "usesDefault": "Memakai default",
+                "default": "Default",
+                "unknownPlaceholders": "{names} tidak diisi dan akan diketik apa adanya",
+                "placeholders": "{branch}, {base}, {pull}, dan {task} diisi saat tindakan dikirim.",
+                "save": "Simpan tindakan Fleet",
+                "saving": "Menyimpan…",
+                "saved": "Disimpan ke agent.yml",
+                "failed": "Tidak dapat menyimpan"
+            },
+            "cleanUp": {
+                "button": "Bersihkan",
+                "title": "Hapus worktree ini karena pull request-nya sudah selesai; cabang {branch} dipertahankan",
+                "confirm": "Hapus worktree {branch} di {node}? Cabangnya dipertahankan.",
+                "typeName": "Ketik {name} untuk mengonfirmasi",
+                "remove": "Hapus worktree",
+                "cancel": "Batal",
+                "done": "Worktree dihapus · cabang {branch} dipertahankan"
+            },
+            "prPill": {
+                "label": "PR #{number} {state}",
+                "states": {
+                    "open": "terbuka",
+                    "draft": "draf",
+                    "merged": "digabungkan",
+                    "closed": "ditutup"
+                },
+                "checks": {
+                    "passing": "pemeriksaan lolos",
+                    "failing": "pemeriksaan gagal",
+                    "pending": "pemeriksaan berjalan",
+                    "none": "tidak ada pemeriksaan yang dilaporkan"
+                },
+                "unknown": "PR: tidak diketahui (GitHub tidak dapat dijangkau {minutes} menit)",
+                "stale": "GitHub tidak dapat dijangkau {minutes} menit"
+            },
+            "detail": {
+                "changes": "Perubahan",
+                "refreshTitle": "Baca ulang status git di komputer sekarang",
+                "offline": "{node} terputus (terakhir terlihat {age})"
+            },
+            "changes": {
+                "title": "Perubahan",
+                "refresh": "Segarkan",
+                "close": "Tutup",
+                "loading": "Membaca perubahan di komputer…",
+                "clean": "Tidak ada yang belum di-commit.",
+                "summary": "{files, plural, other {# file berubah}}, belum di-commit",
+                "binary": "biner",
+                "noPatch": "Isi perubahan file ini tidak ditampilkan.",
+                "fileCut": "… dipotong pada 64 KiB",
+                "refreshesWhile": "Disegarkan setiap 10 detik selama {who} bekerja",
+                "refreshesWhileSession": "Disegarkan setiap 10 detik selama sesi bekerja",
+                "refreshOnDemand": "Segarkan dengan ↻",
+                "omitted": "{files, plural, other {# file}} tidak ditampilkan ({size})",
+                "seePullRequest": "lihat pull request",
+                "status": {
+                    "modified": "diubah",
+                    "added": "ditambahkan",
+                    "deleted": "dihapus",
+                    "renamed": "diganti nama",
+                    "copied": "disalin",
+                    "untracked": "baru",
+                    "conflicted": "konflik",
+                    "typeChanged": "jenis diubah"
+                }
+            },
+            "where": {
+                "checkoutLabel": "Checkout di {node}",
+                "noCheckout": "Tidak ada: gunakan folder di bawah",
+                "modeLabel": "Tempat sesi bekerja",
+                "existing": "Checkout yang ada",
+                "worktree": "Worktree baru",
+                "clone": "Klon baru",
+                "existingNote": "Sesi bekerja di checkout ini apa adanya.",
+                "existingAgentNote": "Agen bekerja di checkout ini apa adanya. Agen lain yang bekerja di sana akan menimpa perubahannya.",
+                "worktreeNote": "Worktree baru dari checkout ini, di cabangnya sendiri: siap dalam hitungan detik dan berbagi riwayat dengannya.",
+                "cloneNote": "Klon baru dari repositori yang sama, di cabang dan foldernya sendiri."
+            },
+            "branch": {
+                "label": "Cabang",
+                "checking": "Memeriksa cabang…",
+                "neverUsed": "belum pernah dipakai di {repository}",
+                "suffixed": "{base} sudah ada, memakai {branch}",
+                "taskBranch": "cabang milik tugas ini",
+                "edited": "cabang pilihan Anda, diperiksa lagi saat worktree dibuat",
+                "invalid": "git tidak menerima nama cabang ini",
+                "remoteUnchecked": "remote tidak dapat diperiksa",
+                "failed": "Cabang tidak dapat diusulkan"
+            },
+            "errorTitles": {
+                "notFound": "Tidak ditemukan",
+                "invalid": "Tidak dapat dilakukan",
+                "unreachable": "Tidak terhubung",
+                "consentMissing": "Tidak diizinkan di komputer ini",
+                "permissionDenied": "Tidak diizinkan",
+                "killSwitch": "Semua komputer dihentikan",
+                "limitExceeded": "Terlalu banyak sekaligus",
+                "busy": "Sibuk",
+                "operationFailed": "Tidak selesai",
+                "internal": "Terjadi kesalahan"
+            },
+            "actions": {
+                "button": "Tindakan",
+                "loading": "Membaca apa yang dapat dilakukan sesi ini…",
+                "theAgent": "agen",
+                "shellNote": "Sesi shell tidak memiliki agen untuk diberi perintah. Gunakan Perubahan dan Bersihkan.",
+                "notInCheckout": "Sesi ini tidak berada dalam checkout",
+                "none": "Tidak ada tindakan yang tersedia saat ini.",
+                "unresolved": "{count, plural, other {# belum diselesaikan}}",
+                "protectedShort": "push ke cabang yang dilindungi",
+                "hidden": "“{action}” tidak tersedia: {reason}",
+                "labels": {
+                    "commit": "Commit",
+                    "commitPush": "Commit dan push",
+                    "pullRequest": "Buka pull request baru",
+                    "update": "Perbarui pull request #{number}",
+                    "review": "Tinjau perubahan",
+                    "fixComments": "Perbaiki sesuai komentar tinjauan",
+                    "resolveConflicts": "Selesaikan konflik",
+                    "recap": "Tulis ringkasan"
+                },
+                "reasons": {
+                    "shellSession": "sesi shell tidak memiliki agen untuk diberi perintah",
+                    "ended": "sesi sudah berakhir, mulai ulang sesi ini",
+                    "notInCheckout": "sesi ini tidak berada dalam checkout",
+                    "noBranch": "checkout tidak berada di cabang mana pun",
+                    "defaultBranch": "tidak bisa di {branch}",
+                    "protectedBranch": "{branch} dilindungi",
+                    "noOpenPullRequest": "tidak ada pull request yang terbuka",
+                    "noUnresolvedComments": "tidak ada komentar tinjauan yang belum diselesaikan",
+                    "mergeable": "pull request dapat digabungkan tanpa konflik"
+                }
+            },
+            "sheet": {
+                "title": "{action}: {who} di {node}",
+                "yourSession": "sesi Anda",
+                "theAgent": "agen",
+                "promptLabel": "Prompt yang diketikkan ke sesi",
+                "ownTemplate": "Template milik {who}",
+                "defaultTemplate": "Template Ever Works",
+                "stillAsks": "Sebelum menjalankan apa pun yang belum Anda izinkan, {who} tetap bertanya.",
+                "stillAsksOwner": "Sebelum menjalankan apa pun yang belum Anda izinkan, CLI tetap bertanya.",
+                "costAgent": "Memakai model {who}; ditampilkan di Tindakan sejauh ini beserta biayanya.",
+                "costOwner": "Berjalan dengan login Anda sendiri; total biaya sesi Anda ditampilkan di Tindakan sejauh ini.",
+                "pushesProtected": "Ini melakukan push langsung ke {branch}.",
+                "readAsAnswer": "Jawaban sedang ditunggu oleh {who}: tindakan Anda akan dibaca sebagai jawabannya.",
+                "cancel": "Batal",
+                "send": "Kirim",
+                "sending": "Mengirim…",
+                "sent": "Terkirim: {action}",
+                "notDelivered": "Tidak sampai: {node} tidak mengonfirmasinya. Kirim lagi dari Tindakan sejauh ini."
+            },
+            "pullRequestDialog": {
+                "titleOpen": "Buka pull request baru",
+                "titleUpdate": "Perbarui pull request #{number}",
+                "branchLine": "{branch} ke {base}",
+                "notPushed": "Cabang belum di-push. Lakukan push dahulu, jika tidak pull request tidak dapat dibuka.",
+                "titleLabel": "Judul",
+                "bodyLabel": "Deskripsi",
+                "draft": "Draf",
+                "byPlatform": "Dibuka oleh Ever Works melalui GitHub App atas nama Anda.",
+                "cancel": "Batal",
+                "submitOpen": "Buka pull request",
+                "submitUpdate": "Perbarui",
+                "working": "Memproses…",
+                "opened": "Pull request #{number} dibuka",
+                "updated": "Pull request #{number} diperbarui"
+            },
+            "ledger": {
+                "title": "Tindakan sejauh ini",
+                "costUnknown": "biaya tidak diketahui",
+                "sessionTotalOnly": "hanya total sesi",
+                "cost": "≈ {tokens} token · {cost}",
+                "notDelivered": "tidak sampai",
+                "pending": "mengirim…",
+                "resend": "Kirim lagi",
+                "stillNotDelivered": "Masih tidak sampai: komputer tidak mengonfirmasinya."
+            }
+        },
+        "checkouts": {
+            "hub": {
+                "title": "Checkout di semua komputer",
+                "computerFilter": "Komputer",
+                "allComputers": "Semua komputer"
+            },
+            "tab": {
+                "title": "Checkout di komputer ini"
+            },
+            "actions": {
+                "scan": "Pindai sekarang",
+                "scanAll": "Pindai komputer",
+                "scanning": "Memindai…",
+                "fetch": "Fetch",
+                "refresh": "Segarkan",
+                "archive": "Arsipkan",
+                "restore": "Pulihkan",
+                "archiveConfirm": "Pindahkan ke tempat sampah",
+                "cancel": "Batal",
+                "new": "Checkout baru",
+                "pull": "Pull",
+                "push": "Push",
+                "delete": "Hapus",
+                "forget": "Lupakan",
+                "pullConfirm": "Pull",
+                "pushConfirm": "Push"
+            },
+            "bin": {
+                "toggle": "Tempat sampah ({count})",
+                "title": "Tempat sampah",
+                "empty": "Tempat sampah kosong."
+            },
+            "errorTitles": {
+                "notFound": "Tidak ditemukan",
+                "invalid": "Tidak dapat dilakukan",
+                "unreachable": "Tidak terhubung",
+                "consentMissing": "Tidak diizinkan di komputer ini",
+                "permissionDenied": "Tidak diizinkan",
+                "confirmationRequired": "Perlu konfirmasi Anda",
+                "killSwitch": "Semua komputer dihentikan",
+                "limitExceeded": "Terlalu banyak sekaligus",
+                "unsupportedOnNode": "Komputer ini belum dapat melakukannya",
+                "busy": "Sibuk",
+                "operationFailed": "Tidak selesai",
+                "internal": "Terjadi kesalahan"
+            },
+            "states": {
+                "consentMissing": "Untuk mengelola checkout, diperlukan --manage di {name}. Jalankan ini di {name}:",
+                "offline": "{name} terputus. {count, plural, other {# checkout}} di dalamnya ditampilkan sesuai keadaan terakhir yang diketahui ({age}).",
+                "lastKnown": "Ditampilkan sesuai keadaan terakhir yang diketahui: {hint}",
+                "empty": "Belum ada checkout. Daftarkan folder kode di komputer, lalu pindai komputer itu.",
+                "loading": "Memuat…"
+            },
+            "group": {
+                "unlinked": "Tanpa repositori",
+                "work": "Work “{name}”",
+                "noWork": "tidak ada Work yang tertaut",
+                "count": "{count, plural, other {# checkout}} di {computers, plural, other {# komputer}}"
+            },
+            "age": {
+                "unknown": "beberapa waktu lalu",
+                "m": "{value} menit lalu",
+                "h": "{value} jam lalu",
+                "d": "{value} hari lalu"
+            },
+            "codeFolders": {
+                "title": "Folder kode",
+                "total": "Checkout memakai {size} di disk",
+                "lastScan": "Pemindaian terakhir {age}",
+                "neverScanned": "Belum pernah dipindai",
+                "ofCap": "{count} dari {cap}",
+                "unknown": "Pindai {name} untuk melihat folder yang terdaftar di sana.",
+                "none": "{name} belum mendaftarkan folder kode, jadi hanya worktree tugasnya yang ditampilkan.",
+                "truncated": "Ada {cap} atau lebih. Persempit folder kode di {name}.",
+                "setOnMachine": "Folder kode diatur di mesin itu sendiri, tidak pernah dari sini:"
+            },
+            "row": {
+                "missing": "Folder sudah tidak ada di {name}",
+                "creating": "Sedang dibuat…",
+                "folderRemoved": "Folder dihapus",
+                "archived": "Di tempat sampah sejak {age}",
+                "taskRunning": "Eksekusi tugas sedang bekerja di sini",
+                "sessionRunning": "Sebuah sesi sedang bekerja di sini",
+                "lastKnown": "Terakhir diketahui {age}",
+                "found": "Ditemukan {age}",
+                "seen": "Terlihat {age}",
+                "unknownComputer": "Komputer tidak dikenal",
+                "taskBadge": "Tugas",
+                "containerBadge": "Kontainer",
+                "credentialStripped": "Remote berisi kredensial yang tertanam, sudah dihilangkan",
+                "reaperNote": "{note}"
+            },
+            "confirmArchive": "Pindahkan {name} ke tempat sampah? Foldernya tidak disentuh.",
+            "disabled": {
+                "scan": "Untuk memindai, komputer harus terhubung dengan --manage",
+                "offline": "{name} terputus",
+                "consentMissing": "Perlu --manage di {name}",
+                "notAllowed": "Hanya pemilik {name} yang dapat mengelola checkout di dalamnya",
+                "killSwitch": "Semua komputer dihentikan",
+                "missing": "Folder sudah tidak ada",
+                "archived": "Ada di tempat sampah",
+                "creating": "Masih dibuat",
+                "busy": "Ada yang sedang bekerja di checkout ini",
+                "folderRemoved": "Folder sudah dihapus, jadi tidak dapat dipulihkan",
+                "taskWorktree": "Worktree tugas dijaga tetap sinkron oleh eksekusinya",
+                "discovered": "Checkout yang ditemukan di komputer ini hanya dilupakan, tidak pernah dihapus"
+            },
+            "notices": {
+                "running": "Berjalan di komputer…",
+                "fetchFailed": "Fetch gagal (kode keluar {code}): {line}",
+                "fetched": "Fetch selesai",
+                "refreshed": "Disegarkan",
+                "syncFailed": "{op} gagal (kode keluar {code}): {line}",
+                "pulled": "Pull selesai",
+                "pushed": "Push selesai"
+            },
+            "gitLine": {
+                "detached": "HEAD terpisah",
+                "worktree": "worktree",
+                "changes": "+{added} −{removed} · {files, plural, other {# file}}",
+                "ahead": "↑{count}",
+                "aheadTitle": "{count, plural, other {# commit}} belum ada di remote",
+                "behind": "↓{count}",
+                "behindTitle": "{count, plural, other {# commit}} ada di remote, tidak ada di sini",
+                "uncommitted": "● {count} belum di-commit",
+                "clean": "✓ tidak ada perubahan",
+                "pr": "PR #{number} ({state})",
+                "notRead": "status git belum dibaca"
+            },
+            "confirmPull": "Pull {branch} di {name}? Hanya fast-forward.",
+            "confirmPush": "Push {branch} ke {remote}?",
+            "newDialog": {
+                "title": "Checkout baru",
+                "where": "Komputer",
+                "offline": "terputus",
+                "needsManage": "perlu --manage",
+                "how": "Cara",
+                "clone": "Klon baru",
+                "worktree": "Worktree dari checkout yang ada di sini",
+                "repoUrl": "URL repositori",
+                "credentialNote": "Repositori yang tercakup dalam instalasi GitHub App Anda diklon dengan kredensial berumur pendek khusus untuk operasi ini; repositori publik diklon tanpa kredensial.",
+                "parent": "Worktree dari",
+                "chooseParent": "Pilih checkout…",
+                "branch": "Cabang",
+                "branchPlaceholder": "diusulkan untuk Anda",
+                "branchNote": "Nama yang sudah ada di remote atau di checkout lain mendapat -2, -3, …",
+                "branchPlaceholderClone": "cabang default repositori",
+                "branchNoteClone": "Biarkan kosong untuk tetap di cabang default repositori.",
+                "container": "Jalankan sesi dalam kontainer (folder dipasang di /workspace)",
+                "containerWindows": "Tidak tersedia di komputer Windows",
+                "containerNoDocker": "Perlu Docker di {name}",
+                "sharedFolders": "Folder bersama (ditautkan, tidak disalin)",
+                "sharedFoldersNote": "Folder di checkout induk yang diabaikan git, misalnya node_modules, ditautkan ke worktree baru.",
+                "cost": "Memakai disk di {name}. Tanpa token atau kredit.",
+                "costWithSize": "Memakai disk di {name} (sekitar {size}). Tanpa token atau kredit.",
+                "cancel": "Batal",
+                "create": "Buat",
+                "creating": "Membuat…",
+                "failed": "Checkout tidak dapat dibuat."
+            },
+            "deleteDialog": {
+                "title": "Hapus checkout",
+                "forgetTitle": "Lupakan checkout",
+                "wouldLose": "{what} akan hilang.",
+                "lostFiles": "{count, plural, other {# file yang belum di-commit}}",
+                "lostCommits": "{count, plural, other {# commit yang tidak ada di remote mana pun}}",
+                "and": " dan ",
+                "cleanSummary": "Hapus {path}? Tidak ada yang akan hilang.",
+                "forgetSummary": "Lupakan {path}? Foldernya tidak disentuh.",
+                "typeName": "Ketik {name} untuk mengonfirmasi.",
+                "cancel": "Batal",
+                "delete": "Hapus",
+                "forget": "Lupakan",
+                "failed": "Tidak dapat dihapus."
+            }
+        },
+        "palette": {
+            "goToComputer": "Buka komputer {name}",
+            "servicesOn": "Layanan di {name}",
+            "dockerOn": "Docker di {name}",
+            "processesOn": "Proses di {name}",
+            "portsOn": "Port di {name}",
+            "filesOn": "File di {name}"
+        },
+        "nav": {
+            "label": "Fleet"
+        },
+        "placeholder": {
+            "tracker": "Pelacak program",
+            "sessions": {
+                "title": "Sesi hadir bersama {epic}.",
+                "body": "Sesi di komputer Anda: mulai agen atau shell, lalu kembali ke sana dari mana saja.",
+                "switchedOff": "Sesi dinonaktifkan di penerapan ini."
+            },
+            "checkouts": {
+                "title": "Checkout hadir bersama {epic}.",
+                "body": "Klon dan worktree di komputer Anda, apa yang berubah di masing-masing, dan yang dapat Anda rapikan.",
+                "switchedOff": "Checkout dinonaktifkan di penerapan ini."
+            },
+            "commands": {
+                "title": "Perintah hadir bersama {epic}.",
+                "body": "Jalankan satu perintah di satu atau banyak komputer, dan baca keluaran setiap komputer secara berdampingan.",
+                "switchedOff": "Perintah dinonaktifkan di penerapan ini."
+            },
+            "usage": {
+                "title": "Penggunaan hadir bersama {epic}.",
+                "body": "Apa yang dipakai komputer Anda (token dan biaya per sesi dan per komputer) akan ditampilkan di sini. Hub Fleet sendiri tidak memakai token atau kredit.",
+                "switchedOff": "Penggunaan dinonaktifkan di penerapan ini."
+            },
+            "session": {
+                "title": "Halaman sesi hadir bersama {epic}.",
+                "body": "Satu sesi di satu komputer, secara langsung: terminalnya, statusnya, dan apa yang dibutuhkannya dari Anda."
+            }
+        },
+        "overview": {
+            "needsALook": {
+                "heading": "Perlu diperiksa",
+                "regionLabel": "Perlu diperiksa: {count, plural, =0 {tidak ada} other {# item}}",
+                "regionLabelPartial": "Perlu diperiksa: {count, plural, =0 {tidak ada yang ditemukan} other {# item ditemukan}}, tetapi beberapa pemeriksaan tidak dapat dijalankan",
+                "commandFailed": "Itu tidak berhasil. Coba lagi sebentar lagi.",
+                "empty": "Tidak ada yang perlu diperiksa.",
+                "failed": "Tidak dapat memuat apa yang perlu diperiksa.",
+                "tryAgain": "Coba lagi",
+                "partial": "Beberapa pemeriksaan tidak dapat dijalankan, jadi daftar ini mungkin tidak lengkap.",
+                "unknownComputer": "Sebuah komputer",
+                "severities": {
+                    "critical": "Kritis",
+                    "warn": "Peringatan",
+                    "info": "Catatan"
+                },
+                "since": "sejak {time}"
+            },
+            "computers": {
+                "heading": "Komputer",
+                "count": "{total, plural, other {# komputer}} · {online} terhubung",
+                "spendsNothing": "Tidak memakai token atau kredit",
+                "checked": "diperiksa {time}",
+                "lastSeen": "terakhir terlihat {time}",
+                "neverChecked": "belum pernah melapor",
+                "nestedVm": "VM di {host}",
+                "nestedContainer": "Kontainer di {host}",
+                "cpu": "cpu",
+                "memory": "memori",
+                "disk": "disk",
+                "noValue": "—",
+                "healthUnavailable": "Belum ada data kesehatan",
+                "staleHealth": "Data dari {time}: lebih lama dari pemeriksaan terakhir",
+                "sharedWithYou": "Dibagikan dengan Anda",
+                "favourite": "Favorit",
+                "listLabel": "Komputer",
+                "loadFailed": "Tidak dapat memuat komputer Anda."
+            },
+            "blockLoading": "Memuat…",
+            "blockFailed": "Bagian halaman ini tidak dapat ditampilkan."
+        },
+        "empty": {
+            "title": "Belum ada komputer",
+            "body": "Daftarkan komputer agar Ever Works dapat menjalankan agen di sana, menampilkan layarnya kepada Anda, dan memantau kesehatannya.",
+            "add": "Tambahkan komputer",
+            "howItWorks": "Cara kerjanya"
+        },
+        "states": {
+            "online": "Terhubung",
+            "busy": "Sibuk",
+            "offline": "Terputus",
+            "offlineSince": "Terputus · terakhir terlihat {time}",
+            "enrolling": "Mendaftar",
+            "paused": "Dijeda",
+            "disabled": "Dinonaktifkan",
+            "draining": "Sedang dikosongkan",
+            "quarantined": "Dikarantina",
+            "throttled": "Dibatasi",
+            "limited": "Batas tercapai",
+            "upgradeRequired": "Perlu pembaruan",
+            "unknown": "Tidak diketahui"
+        },
+        "stateSentences": {
+            "online": "Terhubung",
+            "busy": "Sibuk · {jobs, plural, other {# job}}",
+            "busyNoCount": "Sibuk",
+            "offline": "Terputus · terakhir terlihat {lastSeen}",
+            "offlineNever": "Terputus",
+            "enrolling": "Menunggu laporan pertama",
+            "paused": "Dijeda oleh Anda",
+            "disabled": "Dinonaktifkan",
+            "draining": "Menyelesaikan job yang ada, tidak menerima yang baru",
+            "quarantined": "Berhenti sendiri: {reason}",
+            "quarantinedNoReason": "Berhenti sendiri",
+            "throttledCpu": "Menjeda pekerjaan baru: CPU melebihi batas atas ({value}% / {limit}%)",
+            "throttledMemory": "Menjeda pekerjaan baru: memori melebihi batas atas ({value} MB / {limit} MB)",
+            "throttledDisk": "Menjeda pekerjaan baru: ruang disk kosong di bawah batas bawah ({value} / {limit})",
+            "throttled": "Menjeda pekerjaan baru: {reason}",
+            "throttledNoReason": "Menjeda pekerjaan baru",
+            "limited": "Menunggu batas {cli} direset pada {time}",
+            "limitedMany": "Menunggu batas model direset: yang pertama {cli}, pada {time}",
+            "upgradeRequired": "Perlu pembaruan: tidak menerima pekerjaan sampai diperbarui"
+        },
+        "history": {
+            "heading": "Riwayat",
+            "regionLabel": "Riwayat kesehatan {name}",
+            "rangeLabel": "Rentang",
+            "metricsLabel": "Garis",
+            "ranges": {
+                "1h": "1 jam",
+                "24h": "24 jam",
+                "7d": "7 hari",
+                "90d": "90 hari"
+            },
+            "rangeWords": {
+                "1h": "1 jam terakhir",
+                "24h": "24 jam terakhir",
+                "7d": "7 hari terakhir",
+                "90d": "90 hari terakhir"
+            },
+            "metrics": {
+                "cpu": "CPU",
+                "mem": "Memori",
+                "disk": "Disk"
+            },
+            "off": "Riwayat dinonaktifkan di penerapan ini.",
+            "empty": "Belum ada sampel. Yang pertama masuk saat komputer melapor berikutnya.",
+            "loading": "Memuat riwayat…",
+            "error": "Tidak dapat memuat riwayat.",
+            "tryAgain": "Coba lagi",
+            "valuePercent": "{value}%",
+            "summary": "{metric}: rata-rata {mean}% selama {range}, puncak {peak}% pada {time}.",
+            "summaryNoPeak": "{metric}: rata-rata {mean}% selama {range}.",
+            "summaryNone": "{metric}: tidak ada pembacaan selama {range}.",
+            "gapNote": "Garis yang terputus menandai waktu saat komputer tidak melapor.",
+            "sparklineLabel": "CPU selama 1 jam terakhir"
+        },
+        "commands": {
+            "title": "Jalankan perintah",
+            "sandbox": "Ini mesin sungguhan, bukan sandbox. Perintah berjalan sebagai Anda, di shell login Anda.",
+            "costNote": "Menjalankan perintah tidak memakai token model maupun kredit.",
+            "stop": "Hentikan",
+            "composer": {
+                "label": "Perintah",
+                "placeholder": "git -C ~/code/api status --short",
+                "timeout": "Batas waktu",
+                "timeoutMinutes": "{minutes} menit",
+                "folder": "Folder",
+                "folderPlaceholder": "beranda (~)",
+                "run": "Jalankan di {count} komputer",
+                "runNone": "Jalankan",
+                "scheduleThis": "Jadwalkan ini…"
+            },
+            "picker": {
+                "label": "Jalankan di",
+                "none": "Saat ini tidak ada komputer yang dapat menerima perintah",
+                "reasons": {
+                    "offline": "terputus · terakhir terlihat {time} lalu",
+                    "offlineNever": "terputus",
+                    "manageOff": "pengelolaan nonaktif, mulai node dengan --manage",
+                    "notAllowed": "pemilik {name} belum mengizinkan Anda menjalankan perintah di sana",
+                    "paused": "dijeda",
+                    "disabled": "dinonaktifkan",
+                    "enrolling": "masih mendaftar",
+                    "cluster": "node klaster",
+                    "linkDown": "sedang tidak terhubung"
+                }
+            },
+            "confirm": {
+                "title": "Jalankan di {count} komputer?",
+                "titleOne": "Jalankan di {name}?",
+                "description": "Periksa perintah dan tempat menjalankannya.",
+                "line": "{name} · {os} · {shell} sebagai pemilik mesin, dari {folder}",
+                "lineNoOs": "{name} · {shell} sebagai pemilik mesin, dari {folder}",
+                "refusedLine": "{name}: {hint}",
+                "timeout": "Batas waktu {minutes} menit · tidak bisa menerima masukan (perintah yang bertanya akan gagal, tambahkan -y)",
+                "nothingRunnable": "Tidak satu pun komputer ini dapat menjalankannya.",
+                "cancel": "Batal",
+                "run": "Jalankan di {count} komputer",
+                "running": "Memulai…"
+            },
+            "card": {
+                "running": "Berjalan · {duration}",
+                "linkDown": "Koneksi ke {name} terputus. Perintah mungkin masih berjalan di sana",
+                "done": "✓ {duration}",
+                "exit": "Kode keluar {code} · {duration}",
+                "timedOut": "Batas waktu habis setelah {clock}",
+                "killSwitch": "Dihentikan oleh penghentian Fleet",
+                "drain": "Dihentikan: Fleet sedang dikosongkan",
+                "linkLost": "Koneksi ke {name} terputus. Keluaran lengkap tetap ada di komputer",
+                "nodeRestart": "{name} dimulai ulang saat perintah berjalan",
+                "cancelled": "Dihentikan",
+                "shellFailed": "Shell tidak dapat dimulai: {hint}",
+                "refused": "{hint}",
+                "failed": "Gagal · {duration}",
+                "truncated": "64 KiB pertama dan 64 KiB terakhir ditampilkan",
+                "capped": "Keluaran dibatasi hingga 10 MiB",
+                "noOutput": "Tidak ada keluaran",
+                "removed": "komputer yang sudah dihapus",
+                "expand": "Bentangkan",
+                "collapse": "Ciutkan",
+                "copy": "Salin",
+                "copied": "Disalin",
+                "fullOutput": "Buka keluaran lengkap",
+                "fullOutputOffline": "Keluaran lengkap ada di {name}, yang sedang terputus",
+                "fullOutputNone": "Komputer tidak menyimpan keluaran lengkap dari eksekusi ini",
+                "fullOutputLoading": "Membaca…",
+                "fullOutputFailed": "Keluaran lengkap tidak dapat dibaca."
+            },
+            "summary": {
+                "running": "{running} dari {total} berjalan",
+                "allDone": "Semua selesai · {duration}",
+                "someFailed": "{failed} dari {total} gagal · {duration}"
+            },
+            "recent": {
+                "title": "Terbaru",
+                "empty": "Belum ada perintah",
+                "loading": "Memuat perintah terbaru"
+            },
+            "empty": {
+                "title": "Belum ada komputer",
+                "body": "Tambahkan komputer untuk menjalankan perintah di sana."
+            },
+            "errors": {
+                "generic": "Perintah tidak dapat dikirim.",
+                "withHint": "{hint}",
+                "network": "Ever Works tidak dapat dijangkau. Coba lagi."
+            },
+            "menu": {
+                "runCommand": "Jalankan perintah…",
+                "notAllowed": "Pemilik {name} belum mengizinkan Anda menjalankan perintah di sana"
+            },
+            "last": {
+                "label": "Perintah terakhir:",
+                "ago": "{time} lalu",
+                "open": "Perintah"
+            },
+            "rerun": {
+                "action": "Jalankan lagi",
+                "label": "Jalankan {command} lagi",
+                "redacted": "Sebagian perintah yang tersimpan disamarkan. Ketik lagi untuk menjalankannya.",
+                "none": "Saat ini tidak satu pun komputer ini dapat menerima perintah."
+            }
+        },
+        "sessions": {
+            "providers": {
+                "shell": "Shell",
+                "claudeCode": "Claude Code",
+                "codex": "Codex",
+                "other": "CLI lain"
+            },
+            "kinds": {
+                "owner": "Milik Anda",
+                "agent": "Agen"
+            },
+            "states": {
+                "starting": "Memulai",
+                "working": "Bekerja",
+                "needsYou": "Perlu tindakan",
+                "done": "Selesai",
+                "idle": "Senggang",
+                "ended": "Berakhir",
+                "consentManage": "Untuk memakai sesi pemilik, pengelolaan harus diaktifkan di komputer ini.",
+                "consentCommand": "Jalankan ini di {node}:",
+                "consentWork": "Untuk memakai agen, penerimaan pekerjaan harus diaktifkan di komputer ini: ever-works-node start --work",
+                "daemonDown": "Daemon sesi tidak berjalan di {node}: {reason}",
+                "daemonDownNoReason": "Daemon sesi tidak berjalan di {node}.",
+                "daemonDownBody": "Daemon dimulai otomatis selama node berjalan dengan --manage atau --work. Jika terus gagal, jalankan ever-works-node doctor di {node} untuk mengetahui penyebabnya.",
+                "offline": "{node} terputus (terakhir terlihat {relative}). Sesi yang ada di komputer ini tercantum di bawah beserta layar terakhirnya.",
+                "offlineNever": "{node} terputus. Sesi yang ada di komputer ini tercantum di bawah beserta layar terakhirnya.",
+                "retry": "Coba lagi",
+                "copy": "Salin",
+                "copied": "Disalin",
+                "withQualifier": "{state} · {qualifier}",
+                "reasonPermission": "izin",
+                "reasonQuestion": "pertanyaan",
+                "reasonBlocked": "terhambat",
+                "reasonFailed": "gagal",
+                "outcomeSuccess": "berhasil",
+                "outcomeFailure": "gagal",
+                "outcomeCancelled": "dibatalkan",
+                "outcomeInterrupted": "dihentikan",
+                "outcomeUnconfirmed": "tanpa hasil"
+            },
+            "tab": {
+                "live": "Aktif",
+                "ended": "Berakhir",
+                "empty": "Belum ada sesi di {node}.",
+                "emptyBody": "Mulai shell atau agen di sini, dan sesi tetap berjalan saat Anda menutup tab.",
+                "newSession": "Sesi baru",
+                "loadFailed": "Sesi tidak dapat dimuat.",
+                "retry": "Coba lagi",
+                "startedByYou": "dimulai oleh Anda",
+                "startedByOther": "dimulai oleh orang lain",
+                "startedByAgent": "dimulai oleh agen",
+                "noLive": "Tidak ada yang berjalan di {node} saat ini."
+            },
+            "start": {
+                "title": "Sesi baru",
+                "who": "Siapa",
+                "you": "Anda: berjalan sebagai Anda, dengan login Anda",
+                "agent": "Agen: terisolasi, memiliki eksekusi sendiri",
+                "what": "Apa",
+                "where": "Di mana",
+                "folderLabel": "Folder di {node}",
+                "folderPlaceholder": "~/code/app",
+                "recent": "Terbaru",
+                "inFolder": "di folder ini",
+                "worktreeLater": "Worktree baru tersedia lewat Checkout",
+                "checkoutNotReady": "Checkout baru berstatus {state} dan tidak menjadi siap",
+                "creatingCheckout": "Membuat checkout di {node}…",
+                "notInstalled": "tidak terinstal di {node}",
+                "firstMessage": "Pesan pertama",
+                "firstMessageHint": "Diketikkan ke {provider} saat dimulai. Opsional untuk sesi Anda sendiri.",
+                "sessionTitle": "Judul",
+                "sessionTitlePlaceholder": "Memakai nama folder jika kosong",
+                "submit": "Mulai sesi",
+                "starting": "Memulai…",
+                "cancel": "Batal",
+                "costOwner": "Sesi ini memakai login {provider} Anda sendiri di {node}. Ever Works tidak menagih token untuk sesi ini.",
+                "costShell": "Shell di {node}, dengan login Anda sendiri. Tidak ada biaya yang ditagih.",
+                "costAgent": "{agent} berjalan terisolasi di {node} dengan konfigurasinya sendiri, tidak pernah dengan konfigurasi Anda. Eksekusi muncul di Aktivitas → Eksekusi beserta biayanya.",
+                "noConsent": "Sesi pemilik memerlukan --manage di {node}.",
+                "failed": "Sesi tidak dapat dimulai.",
+                "agentPick": "Agen",
+                "noAgents": "Anda belum memiliki agen. Buat dahulu di halaman Agen.",
+                "agentShellNot": "agen mengendalikan CLI, bukan shell",
+                "firstMessageRequired": "Wajib untuk sesi agen: apa yang harus dilakukan agen (3–4.000 karakter).",
+                "queuedHint": "Sesi dimulai segera setelah {node} memiliki slot kosong; sampai saat itu, sesi menunggu."
+            },
+            "detail": {
+                "back": "Sesi",
+                "loading": "Memuat sesi…",
+                "notFound": "Sesi ini sudah tidak ada di sini.",
+                "driving": "Anda memegang kendali",
+                "watching": "Anda sedang menonton",
+                "watchingDriven": "Menonton · {others, plural, other {# orang lain memegang kendali}}",
+                "nobodyDriving": "Tidak ada yang memegang kendali",
+                "watchers": "{count, plural, =0 {Tidak ada orang lain di sini} other {# orang lain di sini}}",
+                "isolated": "Terisolasi: konfigurasi {agent} sendiri di {node}",
+                "takeKeyboard": "Ambil alih keyboard",
+                "watchOnly": "Tonton saja",
+                "starting": "Menghubungkan ke {node}…",
+                "reconnecting": "Menghubungkan ulang ke {node}…",
+                "heldInput": "Anda mengetik {count, plural, other {# baris}} saat terputus.",
+                "sendHeld": "Kirim baris ini",
+                "discardHeld": "Buang",
+                "endedExit": "Berakhir {time} · keluar dengan kode {code}",
+                "endedUser": "Berakhir {time} · diakhiri oleh pengguna",
+                "endedAgent": "Berakhir {time} · diakhiri oleh agen",
+                "endedNodeRestart": "Berakhir {time} · {node} dimulai ulang, layar di atas adalah layar terakhir yang disimpannya",
+                "endedDrain": "Berakhir {time} · pengosongan Fleet",
+                "endedKillSwitch": "Berakhir {time} · penghentian Fleet",
+                "endedLost": "Berakhir {time} · proses hilang, kode keluar tidak diketahui",
+                "endedTimeout": "Berakhir {time} · tidak pernah mengonfirmasi bahwa sesi dimulai",
+                "killSwitch": "Dijeda oleh penghentian Fleet: {reason}",
+                "killSwitchNoReason": "Dijeda oleh penghentian Fleet. Input diblokir, tetapi sesi tetap berjalan.",
+                "drainWarning": "Sesi ini berakhir dalam {countdown} (pengosongan Fleet)",
+                "slowViewer": "Tab ini tertinggal dan telah dihubungkan ulang.",
+                "notRecording": "Tidak merekam: penyimpanan tidak tersedia",
+                "sendTo": "Kirim ke {who}",
+                "send": "Kirim",
+                "composerPlaceholder": "Kirim pesan ke {provider}…",
+                "size": "{cols}×{rows}",
+                "bandwidth": "{rate}/s",
+                "lastScreen": "Layar terakhir yang disimpan {node}",
+                "noLastScreen": "Tidak ada layar yang disimpan untuk sesi ini.",
+                "refusedGeneric": "Anda tidak dapat terhubung ke sesi ini sekarang.",
+                "inputRefused": "Tidak terkirim: {hint}",
+                "startedBy": "Dimulai oleh {who}",
+                "startedByYou": "Anda",
+                "startedByOther": "orang lain",
+                "startedByAgent": "agen",
+                "runningFor": "sudah berjalan {elapsed}",
+                "ranFor": "durasi {elapsed}",
+                "releaseKeyboard": "Tekan Esc dua kali untuk keluar dari terminal.",
+                "reconnect": "Hubungkan ulang",
+                "rename": "Ganti nama",
+                "end": "Akhiri…",
+                "restart": "Mulai ulang",
+                "copyLink": "Salin tautan",
+                "shortcuts": "Pintasan keyboard",
+                "waiting": "Menunggu slot kosong di {node}…",
+                "openRun": "Buka eksekusi",
+                "recording": "Merekam",
+                "recordOn": "Rekam",
+                "recordOff": "Berhenti merekam",
+                "notRecordingNow": "Tidak merekam",
+                "rewatch": "Tonton ulang"
+            },
+            "shortcuts": {
+                "title": "Pintasan sesi",
+                "takeKeyboard": "Ambil alih keyboard",
+                "watchOnly": "Tonton saja",
+                "rename": "Ganti nama",
+                "end": "Akhiri sesi",
+                "newSession": "Sesi baru di komputer ini",
+                "help": "Tampilkan daftar ini",
+                "release": "Keluar dari terminal: satu-satunya tombol yang ditangani halaman ini saat Anda memegang kendali",
+                "close": "Tutup"
+            },
+            "actions": {
+                "menu": "Tindakan sesi",
+                "open": "Buka",
+                "rename": "Ganti nama",
+                "copyLink": "Salin tautan",
+                "linkCopied": "Tautan disalin",
+                "end": "Akhiri…",
+                "restart": "Mulai ulang",
+                "renameTitle": "Ganti nama sesi",
+                "renameLabel": "Judul",
+                "save": "Simpan",
+                "cancel": "Batal",
+                "restarted": "Dimulai ulang",
+                "renamed": "Nama diganti",
+                "ended": "Sesi diakhiri",
+                "failed": "Tidak berhasil: {hint}",
+                "failedGeneric": "Tidak berhasil."
+            },
+            "confirm": {
+                "endTitle": "Akhiri “{title}” di {node}?",
+                "endBody": "Proses dihentikan. Layarnya disimpan dan Anda dapat memulainya ulang nanti.",
+                "endRun": "Eksekusi {agent} ikut berakhir.",
+                "end": "Akhiri",
+                "ending": "Mengakhiri…",
+                "cancel": "Batal"
+            },
+            "limits": {
+                "sessions": "{node} sudah memiliki {count} sesi. Akhiri salah satu untuk memulai yang lain."
+            },
+            "a11y": {
+                "pane": "Terminal {title} di {node}. {role}.",
+                "newSessionMenu": "Sesi baru di {node}",
+                "cardFull": "{who}, {title}, {state}, di {node}"
+            },
+            "agentBlock": {
+                "title": "Sesi",
+                "empty": "{agent} belum memiliki sesi di komputer Anda.",
+                "loadFailed": "Sesi tidak dapat dimuat."
+            },
+            "replay": {
+                "title": "Tonton ulang · {title} · {node} · {date}",
+                "loading": "Memuat rekaman…",
+                "notRecorded": "Sesi ini tidak direkam.",
+                "expired": "Rekaman dihapus setelah {days} hari.",
+                "nothingYet": "Belum ada yang direkam.",
+                "driverSpan": "{name} memegang kendali {from}–{to}",
+                "someone": "Seseorang",
+                "anAgent": "Agen",
+                "play": "Putar",
+                "pause": "Jeda",
+                "restart": "Dari awal",
+                "back10": "Mundur 10 detik",
+                "forward10": "Maju 10 detik",
+                "speed": "Kecepatan",
+                "position": "Posisi {at} dari {total}",
+                "failed": "Rekaman tidak dapat dimuat."
+            },
+            "card": {
+                "you": "Anda: {text}",
+                "agent": "{who}: {text}",
+                "agentFallback": "Agen",
+                "exited": "keluar dengan kode {code}",
+                "unconfirmed": "{node} dimulai ulang sebelum ini selesai",
+                "needsYouNoPrompt": "Menunggu Anda. Buka sesi untuk melihat yang ditanyakan",
+                "waiting": "menunggu {span}",
+                "doneAgo": "selesai {span} lalu",
+                "workingFor": "bekerja {span}",
+                "idleFor": "senggang {span}",
+                "endedAgo": "berakhir {span} lalu",
+                "startingFor": "memulai {span}",
+                "fromScreen": "dari layar",
+                "openRun": "Buka eksekusi"
+            },
+            "statusSource": {
+                "hooks": "Status dari hook {provider}",
+                "partial": "Status permintaan izin dibaca dari layar. Perbarui {provider} di {node} untuk status yang akurat",
+                "codex": "Status dari layar (Codex hanya melapor saat satu giliran berakhir)",
+                "screen": "Status dari layar",
+                "fromScreen": "dari layar",
+                "shell": "Shell: tanpa status agen",
+                "notifyReplaced": "Perintah notify Codex Anda sendiri tidak dijalankan di sesi ini",
+                "noTokens": "Status tidak memakai token model"
+            },
+            "hookHealth": {
+                "badToken": "Ada program di {node} yang mengirim ke endpoint hook dengan token yang salah ({count} dalam satu menit terakhir)",
+                "spooled": "{count} peristiwa hook ditampung di {node} dan akan diterapkan saat node aktif kembali"
+            },
+            "attention": {
+                "asks": "Bertanya: {prompt}",
+                "fallbackLabel": "Menunggu jawaban Anda",
+                "escDeny": "Esc = Tolak",
+                "escKeep": "Esc tidak menutup pertanyaan",
+                "orType": "atau ketik jawaban",
+                "send": "Kirim",
+                "killSwitch": "Dijeda oleh penghentian Fleet, jawaban tidak dikirim",
+                "alreadyAnswered": "Sudah dijawab di terminal",
+                "unreachable": "{node} tidak dapat dijangkau, jawaban tidak akan dikirim",
+                "failed": "Jawaban tidak terkirim",
+                "retry": "Coba lagi"
+            },
+            "board": {
+                "heading": "Sesi",
+                "needsYou": "Perlu tindakan",
+                "working": "Bekerja",
+                "done": "Selesai",
+                "idle": "Senggang",
+                "emptyNeedsYou": "Tidak ada yang perlu tindakan Anda",
+                "emptyWorking": "Tidak ada yang bekerja",
+                "emptyDone": "Tidak ada yang selesai hari ini",
+                "emptyIdle": "Tidak ada yang senggang",
+                "empty": "Belum ada sesi. Mulai sesi di komputer, lalu sesi akan muncul di sini beserta hal yang diperlukan dari Anda.",
+                "newSession": "Mulai sesi di komputer",
+                "toggleBoard": "Papan",
+                "toggleList": "Daftar",
+                "filterAgent": "Agen",
+                "filterComputer": "Komputer",
+                "filterKind": "Jenis",
+                "filterState": "Status",
+                "allAgents": "Semua agen",
+                "allComputers": "Semua komputer",
+                "allKinds": "Semua jenis",
+                "allStates": "Semua status",
+                "loadFailed": "Sesi tidak dapat dimuat.",
+                "moved": "{title} dipindahkan ke {column}."
+            },
+            "list": {
+                "day": "Hari",
+                "week": "Minggu",
+                "you": "Anda",
+                "shells": "Shell",
+                "anAgent": "Agen",
+                "dayHeading": "{period} · {who} ({count})",
+                "weekHeading": "Minggu {period} · {who} ({count})",
+                "answer": "Jawab",
+                "reasons": {
+                    "exit": "kode keluar {code}",
+                    "user": "diakhiri oleh pengguna",
+                    "agent": "diakhiri oleh agennya",
+                    "nodeRestart": "komputer dimulai ulang",
+                    "timeout": "waktu habis",
+                    "killSwitch": "penghentian Fleet",
+                    "drain": "dikosongkan"
+                }
+            },
+            "byComputer": {
+                "online": "terhubung",
+                "offline": "terputus",
+                "sessions": "{count, plural, other {# sesi}}",
+                "manageOnly": "Untuk memakai agen, penerimaan pekerjaan harus diaktifkan di sini",
+                "newSession": "Sesi baru",
+                "noComputers": "Belum ada komputer. Tambahkan di Fleet → Komputer."
+            },
+            "palette": {
+                "needsYou": "Perlu tindakan",
+                "recent": "Sesi terbaru"
+            }
+        },
+        "actions": {
+            "cancel": "Batal",
+            "anyway": "Tetap {action}",
+            "typeNameToConfirm": "Ketik {name} untuk mengonfirmasi:",
+            "rootRequired": {
+                "title": "{name} memerlukan kata sandi Anda untuk ini",
+                "body": "Ever Works tidak pernah memintanya. Jalankan ini di {name}:",
+                "help": "Atau izinkan pengguna node menjalankannya tanpa kata sandi: lihat “Root actions” di dokumentasi Fleet.",
+                "windowsTitle": "{name} memerlukan hak administrator untuk ini",
+                "windowsBody": "Jalankan di PowerShell sebagai administrator di {name}:",
+                "windowsHelp": "Atau jalankan node sebagai administrator: lihat “Root actions” di dokumentasi Fleet.",
+                "copy": "Salin perintah",
+                "close": "Tutup"
+            },
+            "states": {
+                "asking": "Menanyakan ke {name}…",
+                "slow": "{name} belum menjawab. Mungkin sedang sibuk.",
+                "offline": "{name} terputus. Coba lagi saat sudah terhubung kembali.",
+                "consentMissing": "Pengelolaan mesin dinonaktifkan di {name}, jadi {family} di dalamnya tidak dapat ditampilkan. Jalankan ini di sana:",
+                "permissionDenied": "Hanya pemilik {name} yang dapat melihat atau mengubah {family} di dalamnya.",
+                "killSwitch": "Semua komputer dihentikan. Tindakan langsung dijeda sampai penghentian dicabut di Pengaturan → Fleet.",
+                "killSwitchLastKnown": "Semua komputer dihentikan, menampilkan jawaban terakhir. Tindakan dijeda.",
+                "lastKnown": "{name} tidak menjawab penyegaran terakhir, menampilkan jawaban terakhir.",
+                "unsupported": "{name} belum dapat melakukan ini.",
+                "notFound": "Komputer ini sudah tidak ada di sini.",
+                "failed": "Tidak dapat membaca {family} di {name}.",
+                "tryAgain": "Coba lagi"
+            }
+        },
+        "logs": {
+            "palette": "Log di {name}",
+            "groups": {
+                "system": "Sistem",
+                "files": "File",
+                "containers": "Kontainer",
+                "services": "Layanan",
+                "withCount": "{group} ({count})"
+            },
+            "kinds": {
+                "system": "log sistem",
+                "file": "file",
+                "container": "kontainer",
+                "service": "layanan",
+                "runner": "runner Actions"
+            },
+            "sources": {
+                "title": "Sumber",
+                "refresh": "Segarkan daftar log",
+                "every": "{seconds} dtk",
+                "loading": "Meminta daftar log dari {node}…",
+                "rootOnly": "hanya root",
+                "needsAdmin": "perlu administrator",
+                "gone": "sudah tidak ada",
+                "failed": "gagal",
+                "openFile": "Buka file…",
+                "openFilePlaceholder": "Buka file… mis. /var/log/nginx/error.log",
+                "openFileNotAbsolute": "Ketik jalur lengkap, diawali dengan / atau huruf drive."
+            },
+            "viewer": {
+                "title": "{source} · {kind} · {node}",
+                "pick": "Pilih log di sebelah kiri untuk membacanya.",
+                "live": "● LANGSUNG",
+                "reconnecting": "○ MENYAMBUNGKAN ULANG",
+                "pause": "Jeda",
+                "resume": "Lanjutkan",
+                "follow": "Ikuti",
+                "following": "Mengikuti",
+                "notFollowing": "Tidak mengikuti. Gulir ke paling bawah untuk mengikuti lagi.",
+                "filterPlaceholder": "saring…",
+                "copySelection": "Salin pilihan",
+                "copyAllShown": "Salin semua yang ditampilkan",
+                "copied": "Disalin",
+                "download": "Unduh baris yang ditampilkan",
+                "jumpToLatest": "↓ {count} baris baru: lompat ke yang terbaru",
+                "reopen": "Buka lagi",
+                "loadEarlier": "Muat 500 baris sebelumnya",
+                "loadingEarlier": "Memuat baris sebelumnya…",
+                "noEarlier": "Tidak ada baris sebelumnya",
+                "noEarlierContainer": "Log kontainer tidak menyimpan baris sebelumnya di sini; driver log Docker membatasinya",
+                "levelError": "✖ kesalahan",
+                "levelWarning": "⚠ peringatan",
+                "footerFollowing": "Mengikuti",
+                "footerPaused": "Dijeda · {count} baris baru",
+                "footerFiltered": "menampilkan {shown} dari {held} baris · filter: {filter}",
+                "footerHeld": "{count} baris disimpan",
+                "footerBytes": "{bytes} dibaca",
+                "footerRedactions": "{count, plural, other {# bagian disamarkan}}",
+                "footerDropped": "{count} baris dilewati: log lebih cepat daripada koneksi",
+                "footerDiscarded": "{count} baris lama dibuang (maksimal 5.000 disimpan)",
+                "mergedTitle": "{title} · {count} sumber · {node}",
+                "mergedTitleNoName": "{count} log digabungkan · {node}",
+                "mergedHint": "Tahan Ctrl atau ⌘ lalu klik sumber untuk menambahkannya ke tampilan ini (hingga 12)."
+            },
+            "notices": {
+                "groupMembership": "Hanya entri pengguna ini. Untuk melihat seluruh log sistem, jalankan di {node}:",
+                "groupMembershipAfter": "lalu masuk lagi.",
+                "gone": "{source} sudah tidak ada",
+                "stopped": "{source} berhenti"
+            },
+            "states": {
+                "loading": "Meminta 500 baris terakhir dari {node}…",
+                "loadingSlow": "{node} belum menjawab. Mungkin sedang sibuk.",
+                "loadingAbandoned": "{node} tidak menjawab",
+                "error": "Tidak dapat membaca {source} di {node}",
+                "listError": "Tidak dapat menampilkan daftar log di {node}.",
+                "tryAgain": "Coba lagi",
+                "empty": "Belum ada yang bisa dibaca di {node}",
+                "emptyBody": "Tidak ada file log di folder yang dibagikan komputer ini, tidak ada kontainer, dan log sistem tidak dapat dibaca oleh pengguna node. Bagikan folder dengan --files-root, atau instal Docker, lalu kembali ke sini.",
+                "offline": "{node} terputus (terakhir terlihat {relative}).",
+                "offlineNever": "{node} terputus.",
+                "unreachable": "{node} sedang tidak terhubung.",
+                "consentMissing": "Untuk melihat log, pengelolaan mesin harus diaktifkan untuk komputer ini.",
+                "consentCommand": "Jalankan ini di {node}:",
+                "permissionDenied": "Hanya pemilik {node} yang dapat membaca log-nya.",
+                "desktopNode": "Belum tersedia di jenis node ini.",
+                "killSwitch": "Berhenti mengikuti: semua komputer dihentikan.",
+                "killSwitchTab": "Semua komputer dihentikan. Log dapat dibuka lagi setelah penghentian dicabut.",
+                "lost": "Aliran langsung terputus. Buka lagi untuk melanjutkan."
+            },
+            "a11y": {
+                "sources": "Sumber log",
+                "region": "Log: {source}",
+                "following": "Mengikuti",
+                "paused": "Dijeda, {count} baris baru"
+            }
+        },
+        "files": {
+            "roots": {
+                "label": "Folder akar",
+                "checkout": "{name} (checkout)",
+                "workspace": "Akar ruang kerja",
+                "loading": "Membaca folder di {node}…"
+            },
+            "breadcrumb": {
+                "label": "Folder",
+                "top": "Tingkat teratas {root}"
+            },
+            "hidden": "File tersembunyi",
+            "refresh": "Segarkan",
+            "loading": "Membuat daftar isi {folder}…",
+            "grid": {
+                "label": "File di {folder}",
+                "name": "Nama",
+                "size": "Ukuran",
+                "modified": "Tanggal diubah",
+                "kind": "Jenis",
+                "select": "Pilih {name}",
+                "selectAll": "Pilih semua",
+                "parent": "Naik satu folder",
+                "empty": "Folder ini kosong.",
+                "truncated": "Menampilkan {shown} item pertama dari {total}. Pilih kurang dari 5.000 item sekaligus.",
+                "open": "Buka {name}",
+                "kinds": {
+                    "file": "file",
+                    "folder": "folder",
+                    "link": "tautan",
+                    "other": "lainnya"
+                },
+                "flags": {
+                    "credential": "mirip kredensial",
+                    "linkInside": "tautan (tetap di dalam folder akar)",
+                    "linkOutside": "mengarah ke luar folder akar",
+                    "linkBroken": "tautan rusak"
+                },
+                "keyboardHint": "Tombol panah untuk berpindah, Space untuk memilih, Enter untuk membuka, Backspace untuk naik."
+            },
+            "actions": {
+                "selected": "{count, plural, other {# dipilih}} · {size}",
+                "download": "Unduh",
+                "upload": "Unggah file",
+                "uploadFolder": "Unggah folder",
+                "copy": "Salin ke komputer lain…",
+                "delete": "Hapus",
+                "tooMany": "Pilih kurang dari 5.000 item",
+                "checking": "Memeriksa…",
+                "dropHint": "Letakkan file di sini untuk mengunggahnya ke {folder}"
+            },
+            "conflicts": {
+                "title": "{count} dari {total} item sudah ada di {folder}",
+                "line": "{size} · diubah {when} di {node}",
+                "replace": "Ganti",
+                "skip": "Lewati",
+                "others": "{count, plural, =0 {} other {# item lainnya baru.}}",
+                "cancel": "Batal",
+                "skipAll": "Lewati semua",
+                "replaceAll": "Ganti semua",
+                "upload": "Unggah",
+                "tooManyChoices": "Terlalu banyak pilihan satu per satu. Gunakan Ganti semua atau Lewati semua."
+            },
+            "delete": {
+                "titleOne": "Hapus {name} dari {node}?",
+                "titleMany": "Hapus {count} item dari {folder} di {node}?",
+                "body": "Tindakan ini tidak dapat dibatalkan.",
+                "typeOne": "Ketik namanya untuk mengonfirmasi:",
+                "typeMany": "Ketik nama folder ({name}) untuk mengonfirmasi:",
+                "cancel": "Batal",
+                "confirm": "Hapus",
+                "working": "Menghapus…",
+                "done": "{count, plural, other {# item dihapus.}}"
+            },
+            "credential": {
+                "title": "Ini tampaknya file kredensial ({name}). Tetap unduh?",
+                "titleMany": "{count, plural, other {# file tampaknya file kredensial}} ({name}…). Tetap unduh?",
+                "body": "Hanya dikirim ke browser Anda.",
+                "cancel": "Batal",
+                "confirm": "Unduh",
+                "titleCopy": "Ini tampaknya file kredensial ({name}). Tetap salin?"
+            },
+            "operations": {
+                "title": "Operasi",
+                "download": "⬇ {label} → browser Anda",
+                "upload": "⬆ {label} → {node}",
+                "copy": "⇄ {label} · {from} → {to}",
+                "running": "{percent}% · {speed}/s",
+                "runningNoTotal": "{moved} · {speed}/s",
+                "cancel": "Batal",
+                "done": "Selesai: {size} dalam {seconds} dtk",
+                "cancelled": "Dibatalkan: {moved} dipindahkan; tidak ada file setengah jadi yang tertinggal di {node}.",
+                "interrupted": "Terhenti: {node} terputus setelah {moved}.",
+                "failed": "Gagal: {hint}",
+                "starting": "Memulai…",
+                "uploaded": "{count, plural, other {# item diunggah}}: {replaced} diganti, {skipped} dilewati."
+            },
+            "footer": {
+                "roots": "Hanya folder akar ini yang terlihat di {node}: {list}.",
+                "checkouts": "{count, plural, other {# checkout}}",
+                "workspace": "akar ruang kerja",
+                "howRoots": "Cara kerja folder akar",
+                "cost": "Transfer tidak memakai kredit; transfer ini telah memindahkan {current} melalui Ever Works. Hari ini: {today}.",
+                "costIdle": "Transfer tidak memakai kredit. Hari ini: {today} melalui Ever Works."
+            },
+            "states": {
+                "offline": "{node} terputus (terakhir terlihat {relative})",
+                "offlineNever": "{node} terputus",
+                "consentMissing": "Pengelolaan mesin dinonaktifkan di {node}",
+                "consentCommand": "Jalankan ini di {node}:",
+                "noRoots": "{node} tidak memiliki folder yang boleh ditampilkan Ever Works",
+                "noRootsCommand": "Tambahkan satu di {node}:",
+                "permissionDenied": "Hanya pemilik {node} yang dapat menelusuri file di dalamnya",
+                "desktopNode": "Belum tersedia di jenis komputer ini",
+                "killSwitch": "Semua komputer dihentikan",
+                "unreachable": "{node} tidak dapat dijangkau",
+                "listError": "{node} tidak dapat menampilkan isi folder ini",
+                "tryAgain": "Coba lagi"
+            },
+            "errors": {
+                "entries": "Pilih kurang dari 5.000 item",
+                "bytes": "Satu transfer memindahkan maksimal 2 GB. Kurangi pilihan Anda",
+                "name": "Nama {name} tidak dapat digunakan di komputer ini",
+                "generic": "Terjadi kesalahan: {hint}"
+            },
+            "a11y": {
+                "notices": "Pemberitahuan file"
+            },
+            "copy": {
+                "title": "Salin {count, plural, other {# item}} ({size}) dari {node}",
+                "through": "Melalui Ever Works; {from} dan {to} tidak pernah berkomunikasi langsung.",
+                "another": "komputer lainnya",
+                "computer": "Ke komputer",
+                "loading": "Membaca komputer Anda…",
+                "nodeUnavailable": "{name}: {reason}",
+                "reasons": {
+                    "desktopNode": "belum tersedia di jenis komputer ini",
+                    "offline": "terputus",
+                    "unmanaged": "pengelolaan nonaktif",
+                    "noFolders": "tidak ada folder yang dibagikan"
+                },
+                "root": "Folder akar",
+                "folder": "Folder",
+                "badFolder": "Jalur itu keluar dari folder akarnya",
+                "browse": "Folder",
+                "cancel": "Batal",
+                "submit": "Periksa dan salin",
+                "unreachable": "Komputer itu tidak dapat dijangkau",
+                "started": "Menyalin {count, plural, other {# item}} ke {node}…"
+            }
+        },
+        "usage": {
+            "payerNote": "Harga resmi: biayanya jika memakai kunci bayar sesuai pemakaian. Akun masuk milik mesin itu sendiri yang membayarnya; Ever Works tidak menagih apa pun.",
+            "chip": {
+                "cost": "{cost} · harga resmi",
+                "tokensOnly": "hanya token · {tokens}",
+                "tokensOnlyModel": "hanya token · {model} · {tokens}"
+            },
+            "receipt": {
+                "line": "Pekerjaan model di {computer} · {cost} dengan harga resmi (v{version}) · {in} masukan · {out} keluaran · {cache} cache",
+                "lineTokensOnly": "Pekerjaan model di {computer} · hanya token · {in} masukan · {out} keluaran · {cache} cache",
+                "unknownModels": "Tidak ada di daftar harga (hanya token, tanpa nilai uang): {models}"
+            },
+            "overview": {
+                "title": "Penggunaan",
+                "loading": "Memuat penggunaan…",
+                "line": "Penggunaan 7 hari · {cost} · pemindaian aktif · pemindaian terakhir {age} lalu",
+                "lineNoScan": "Penggunaan 7 hari · {cost} · pemindaian aktif · belum ada pemindaian",
+                "tokensOnly": "hanya token",
+                "offline": "terputus",
+                "catchingUp": "mengejar ketertinggalan · {pct}% dipindai",
+                "open": "Buka penggunaan",
+                "off": "Pemindaian penggunaan nonaktif, jalankan `ever-works-node start --usage-scan` di {computer}",
+                "unsupported": "Perbarui node di {computer} untuk melaporkan penggunaan",
+                "error": "Tidak dapat memuat penggunaan: {hint}"
+            },
+            "tab": {
+                "periodLabel": "Periode",
+                "periods": {
+                    "today": "Hari ini",
+                    "d7": "7 hari",
+                    "d30": "30 hari",
+                    "d90": "90 hari"
+                },
+                "totals": "{cost} dengan harga resmi · {tokens} token · {requests} permintaan",
+                "topModel": "model teratas {model}",
+                "tokensOnly": "hanya token",
+                "unknownModels": "tidak termasuk {count} permintaan pada model yang tidak diketahui ({models}): hanya token",
+                "excludedNodes": "Tidak ditampilkan: {count} komputer yang tidak boleh Anda lihat",
+                "otherHidden": "Tidak ditampilkan: sesi yang tidak dimulai dari Ever Works di komputer yang bukan milik Anda",
+                "priceList": "Dihitung dengan harga resmi model v{version}.",
+                "priceListMixed": "Dihitung dengan harga resmi model {versions}; v{version} berlaku sejak {since}.",
+                "catchingUp": "mengejar ketertinggalan · {pct}% dipindai di {computer}",
+                "byModel": "Per model",
+                "nothingYet": "Belum ada yang dihitung dalam periode ini.",
+                "unknownModel": "(tidak diketahui) {model}",
+                "requests": "{count} permintaan",
+                "byComputer": "Per komputer",
+                "offline": "terputus",
+                "scannedAgo": "dipindai {age} lalu",
+                "noScanYet": "belum ada pemindaian",
+                "scanOff": "Pemindaian penggunaan nonaktif",
+                "rescan": "Pindai sekarang",
+                "rescanQueued": "pemindaian diminta",
+                "busiestCheckouts": "Checkout tersibuk",
+                "otherFolders": "folder lain",
+                "onComputer": "di {computer}",
+                "sessions": "Sesi",
+                "agentSessions": "{name} {count}",
+                "unknownAgent": "agen",
+                "ownerSessions": "sesi pemilik {count}",
+                "otherSessions": "lainnya (tidak dimulai dari Ever Works) {count}",
+                "otherNotShown": "lainnya: tidak ditampilkan",
+                "filterComputer": "Komputer: {computer}",
+                "filterModel": "Model: {model}",
+                "clearFilter": "Hapus filter",
+                "failed": "Tidak dapat memuat penggunaan",
+                "empty": {
+                    "title": "Belum ada komputer yang melaporkan penggunaan",
+                    "command": "Aktifkan di komputer:",
+                    "promise": "Yang dibaca pemindaian: {sentence}."
+                },
+                "exportCsv": "Ekspor CSV"
+            },
+            "agent": {
+                "title": "Pekerjaan Fleet per komputer: 30 hari terakhir, dengan harga resmi",
+                "row": "{cost} · {requests} permintaan",
+                "tokensOnly": "hanya token",
+                "none": "Tidak ada pekerjaan Fleet yang dihitung untuk agen ini dalam 30 hari terakhir.",
+                "error": "Tidak dapat memuat penggunaan Fleet: {hint}"
+            },
+            "schedule": {
+                "cost": "eksekusi terakhir {last} · 30 hari {month} · harga resmi",
+                "none": "—"
+            },
+            "palette": {
+                "usage": "Penggunaan Fleet",
+                "usageOn": "Penggunaan di {name}"
+            },
+            "prices": {
+                "title": "Daftar harga v{version}: berlaku sejak {since}",
+                "loading": "Memuat daftar harga…",
+                "history": "Versi: {versions}. Setiap angka tetap memakai versi harga saat dihitung.",
+                "model": "Model",
+                "in": "Masukan",
+                "out": "Keluaran",
+                "cacheRead": "Baca cache",
+                "cacheWrite": "Tulis cache",
+                "perMillion": "Dolar AS per satu juta token, dengan tarif bayar sesuai pemakaian yang dipublikasikan penyedia."
+            }
+        },
+        "agents": {
+            "title": "Agen",
+            "noneReady": "Terhubung, tetapi saat ini tidak ada agen yang dapat bekerja di komputer ini.",
+            "noneInstalledOnline": "Terhubung, tetapi tidak ada CLI agen yang terinstal di komputer ini.",
+            "noneInstalled": "Tidak ada CLI agen yang terinstal di komputer ini.",
+            "unknown": "Status agen tidak diketahui. Perbarui node di komputer ini untuk melihatnya.",
+            "status": {
+                "ready": "Siap",
+                "not_signed_in": "Belum masuk",
+                "access_denied": "Akses ditolak",
+                "limit_reached": "Batas tercapai",
+                "not_installed": "Tidak terinstal",
+                "unsupported": "Tidak didukung",
+                "unknown": "Tidak diketahui"
+            },
+            "authMethod": {
+                "subscription": "Langganan",
+                "api_key": "Kunci API",
+                "access_token": "Token akses",
+                "cloud_provider": "Penyedia cloud",
+                "none": "Belum masuk",
+                "unknown": "Metode masuk tidak diketahui"
+            },
+            "resetsIn": {
+                "soon": "segera direset",
+                "minute": "direset dalam {value} menit",
+                "hour": "direset dalam {value} jam",
+                "day": "direset dalam {value} hari"
+            },
+            "window": {
+                "five_hour": "Batas 5 jam",
+                "weekly": "Batas mingguan",
+                "weekly_opus": "Batas mingguan (Opus)",
+                "weekly_sonnet": "Batas mingguan (Sonnet)",
+                "overage": "Penggunaan tambahan",
+                "primary": "Batas utama",
+                "secondary": "Batas sekunder",
+                "usage": "Batas penggunaan"
+            },
+            "usage": "{window}: {percent}% terpakai",
+            "usageLimited": "{window}: tercapai",
+            "lastSuccess": "Eksekusi berhasil terakhir: {when}",
+            "lastSuccessNever": "Belum ada eksekusi berhasil yang tercatat",
+            "ago": {
+                "second": "{value} detik lalu",
+                "minute": "{value} menit lalu",
+                "hour": "{value} jam lalu",
+                "day": "{value} hari lalu"
+            },
+            "runs": {
+                "last24h": "Eksekusi, 24 jam terakhir",
+                "last7d": "Eksekusi, 7 hari terakhir",
+                "counts": "{runs} selesai, {failed} gagal",
+                "cost": "{amount} terpakai",
+                "countsFloor": "setidaknya {runs} selesai, setidaknya {failed} gagal"
+            },
+            "undetermined": "Tidak dapat menentukan apakah agen dapat bekerja di komputer ini.",
+            "reason": {
+                "org_access_disabled": "Organisasi telah menonaktifkan akses langganan untuk CLI ini. Gunakan kunci API, atau minta administrator mengaktifkan akses.",
+                "permission_denied": "API menolak akun ini (403). Akun ini mungkin tidak boleh memakai CLI atau model ini.",
+                "not_logged_in": "CLI belum masuk. Masuklah di komputer ini.",
+                "session_expired": "Sesi masuk kedaluwarsa atau dicabut. Masuk lagi di komputer ini.",
+                "invalid_api_key": "Kunci API ditolak. Ganti kunci itu di komputer ini.",
+                "unauthorized": "API menolak kredensial (401). Masuk lagi di komputer ini.",
+                "usage_limit": "Telah mencapai {window}.",
+                "out_of_credit": "Saldo kredit atau kuota habis. Tambahkan kredit, atau gunakan kursi lain.",
+                "status_signed_out": "CLI belum masuk di komputer ini.",
+                "status_unconfirmed": "CLI melaporkan belum masuk, tetapi node belum mengetahui kredensial mana yang diberikan kepada eksekusi.",
+                "status_unanswered": "CLI tidak menjawab perintah statusnya.",
+                "status_unavailable": "Versi CLI ini tidak dapat melaporkan status masuknya. Perbarui CLI.",
+                "probe_timed_out": "Pencarian CLI ini saat mulai melewati batas waktu. Mulai ulang node saat komputer tidak terlalu sibuk.",
+                "cli_too_old": "Versi CLI ini terlalu lama untuk node ini. Perbarui CLI.",
+                "no_executor": "Versi node ini tidak dapat menjalankan pekerjaan agen dengan CLI ini.",
+                "verdict_stale": "Eksekusi terakhir ditolak dan belum ada eksekusi lagi sejak itu, jadi keadaan saat ini tidak diketahui."
+            },
+            "limitWindow": {
+                "weekly": "batas mingguan",
+                "session": "batas 5 jam",
+                "daily": "batas harian",
+                "rate": "batas laju",
+                "usage": "batas penggunaan"
+            },
+            "lastSeen": "Terakhir terlihat dalam eksekusi: {when}",
+            "lastSeenBeforeCheck": "Terakhir terlihat dalam eksekusi: {when}, sebelum pemeriksaan masuk terbaru",
+            "lastFailure": "Eksekusi terakhir yang ditolak ({when}): {what}",
+            "usageAsOf": "Penggunaan per {when}"
+        }
+    },
     "everConnect": {
         "provision": {
             "title": "Create your company in Ever Works",
