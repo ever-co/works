@@ -61,12 +61,12 @@ function tagNames(message: string): string[] {
     return [...new Set([...matches].map((match) => match[1]))].sort();
 }
 
-/** A recognizable token for each text placeholder, the numbers for the numeric ones. */
+/** A token no text contains for each text placeholder, the numbers for the numeric ones. */
 function sampleValues(message: string, numericValues: Readonly<Record<string, number>>): Values {
     const values: Values = { ...numericValues };
     for (const name of placeholderNames(message)) {
         if (!(name in numericValues)) {
-            values[name] = `[${name}]`;
+            values[name] = `⟦${name}⟧`;
         }
     }
     return values;
@@ -77,7 +77,7 @@ function sampleValues(message: string, numericValues: Readonly<Record<string, nu
  * placeholder to the pattern above, but it renders as plain text, so no token is expected for it.
  */
 function tokensIn(rendered: string): string[] {
-    const tokens = rendered.match(/\[[A-Za-z0-9_]+\]/g) ?? [];
+    const tokens = rendered.match(/⟦[A-Za-z0-9_]+⟧/g) ?? [];
     return [...new Set(tokens)].sort();
 }
 

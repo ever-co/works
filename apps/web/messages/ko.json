@@ -12130,8 +12130,10 @@
             "updateFailed": "워크 업데이트 실패",
             "invalidGeneratedData": "유효한 워크 데이터 생성 실패",
             "aiGenerationStarted": "워크 생성이 시작되었습니다! AI가 콘텐츠를 생성 중입니다...",
+            "generationNotStarted": "Work를 만들었지만 생성 작업이 시작되지 않았습니다: {reason}. Work를 열어 다시 시도하세요.",
             "invalidId": "잘못된 워크 ID",
             "deleteSuccess": "워크가 성공적으로 삭제되었습니다",
+            "deletePending": "삭제 중… 앱을 실행 중인 위치에서 제거하고 있습니다. 완료되면 Work가 사라집니다.",
             "deleteFailed": "워크 삭제 실패",
             "fetchFailed": "워크 가져오기 실패",
             "organization": {
@@ -12273,14 +12275,15 @@
             "public": "공개"
         },
         "footer": {
-            "build": "Build",
-            "web": "Web",
-            "api": "API"
+            "build": "빌드",
+            "web": "웹",
+            "api": "API",
+            "about": "정보"
         },
         "markdown": {
-            "showMore": "Show more",
-            "showLess": "Show less",
-            "hint": "Markdown: **bold**, _italic_, lists, `code`, tables and links.",
+            "showMore": "더 보기",
+            "showLess": "간단히 보기",
+            "hint": "Markdown: **굵게**, _기울임꼴_, 목록, `코드`, 표, 링크.",
             "counter": "{count} / {max}",
             "modeLabel": "{field}: 편집기",
             "modeRich": "서식 있는 텍스트",
@@ -12307,7 +12310,7 @@
                 "codeBlock": "코드 블록",
                 "link": "링크"
             },
-            "plainTextFallback": "Shown as plain text: this text is too long or too complex to format safely."
+            "plainTextFallback": "일반 텍스트로 표시됨: 이 텍스트는 너무 길거나 복잡해서 안전하게 서식을 적용할 수 없습니다."
         },
         "promptComposer": {
             "status": {
@@ -12399,18 +12402,18 @@
             "empty": "빈 파일입니다."
         },
         "recordEdit": {
-            "titleLabel": "Title",
-            "descriptionLabel": "Description",
-            "descriptionPlaceholder": "Describe it in Markdown: ## sections, - lists, `code`, [links](https://…)",
-            "save": "Save changes",
-            "saving": "Saving…",
-            "cancel": "Cancel",
-            "titleRequired": "Enter a title.",
-            "titleTooLong": "Keep the title to {max} characters or fewer.",
-            "descriptionRequired": "Enter a description.",
-            "descriptionTooLong": "Keep the description to {max} characters or fewer.",
-            "saveError": "The changes could not be saved. Try again.",
-            "discardConfirm": "Discard your unsaved changes?"
+            "titleLabel": "제목",
+            "descriptionLabel": "설명",
+            "descriptionPlaceholder": "Markdown으로 설명하세요: ## 섹션, - 목록, `코드`, [링크](https://…)",
+            "save": "변경 사항 저장",
+            "saving": "저장 중…",
+            "cancel": "취소",
+            "titleRequired": "제목을 입력하세요.",
+            "titleTooLong": "제목은 {max}자 이하로 입력하세요.",
+            "descriptionRequired": "설명을 입력하세요.",
+            "descriptionTooLong": "설명은 {max}자 이하로 입력하세요.",
+            "saveError": "변경 사항을 저장하지 못했습니다. 다시 시도하세요.",
+            "discardConfirm": "저장하지 않은 변경 사항을 버릴까요?"
         }
     },
     "organizations": {

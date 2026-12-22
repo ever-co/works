@@ -12130,8 +12130,10 @@
             "updateFailed": "Werk bijwerken mislukt",
             "invalidGeneratedData": "Genereren van geldige werkgegevens mislukt",
             "aiGenerationStarted": "Werk-aanmaken gestart! AI genereert inhoud...",
+            "generationNotStarted": "Het Work is aangemaakt, maar de generatie is niet gestart: {reason}. Open het om het opnieuw te proberen.",
             "invalidId": "Ongeldige werk-ID",
             "deleteSuccess": "Werk succesvol verwijderd",
+            "deletePending": "Wordt verwijderd… De app wordt weggehaald van de plek waar die draait. Het Work verdwijnt zodra dat klaar is.",
             "deleteFailed": "Werk verwijderen mislukt",
             "fetchFailed": "Werken ophalen mislukt",
             "organization": {
@@ -12275,12 +12277,13 @@
         "footer": {
             "build": "Build",
             "web": "Web",
-            "api": "API"
+            "api": "API",
+            "about": "Info"
         },
         "markdown": {
-            "showMore": "Show more",
-            "showLess": "Show less",
-            "hint": "Markdown: **bold**, _italic_, lists, `code`, tables and links.",
+            "showMore": "Meer tonen",
+            "showLess": "Minder tonen",
+            "hint": "Markdown: **vet**, _cursief_, lijsten, `code`, tabellen en links.",
             "counter": "{count} / {max}",
             "modeLabel": "{field}: editor",
             "modeRich": "Opgemaakte tekst",
@@ -12299,7 +12302,7 @@
                 "bold": "Vet",
                 "italic": "Cursief",
                 "strike": "Doorhalen",
-                "code": "Inline code",
+                "code": "Inlinecode",
                 "heading": "Kop",
                 "bulletList": "Opsomming",
                 "orderedList": "Genummerde lijst",
@@ -12307,7 +12310,7 @@
                 "codeBlock": "Codeblok",
                 "link": "Link"
             },
-            "plainTextFallback": "Shown as plain text: this text is too long or too complex to format safely."
+            "plainTextFallback": "Weergegeven als platte tekst: deze tekst is te lang of te complex om veilig op te maken."
         },
         "promptComposer": {
             "status": {
@@ -12399,18 +12402,18 @@
             "empty": "Dit bestand is leeg."
         },
         "recordEdit": {
-            "titleLabel": "Title",
-            "descriptionLabel": "Description",
-            "descriptionPlaceholder": "Describe it in Markdown: ## sections, - lists, `code`, [links](https://…)",
-            "save": "Save changes",
-            "saving": "Saving…",
-            "cancel": "Cancel",
-            "titleRequired": "Enter a title.",
-            "titleTooLong": "Keep the title to {max} characters or fewer.",
-            "descriptionRequired": "Enter a description.",
-            "descriptionTooLong": "Keep the description to {max} characters or fewer.",
-            "saveError": "The changes could not be saved. Try again.",
-            "discardConfirm": "Discard your unsaved changes?"
+            "titleLabel": "Titel",
+            "descriptionLabel": "Beschrijving",
+            "descriptionPlaceholder": "Beschrijf het in Markdown: ## secties, - lijsten, `code`, [links](https://…)",
+            "save": "Wijzigingen opslaan",
+            "saving": "Opslaan…",
+            "cancel": "Annuleren",
+            "titleRequired": "Voer een titel in.",
+            "titleTooLong": "De titel mag maximaal {max} tekens lang zijn.",
+            "descriptionRequired": "Voer een beschrijving in.",
+            "descriptionTooLong": "De beschrijving mag maximaal {max} tekens lang zijn.",
+            "saveError": "De wijzigingen konden niet worden opgeslagen. Probeer het opnieuw.",
+            "discardConfirm": "Niet-opgeslagen wijzigingen verwerpen?"
         }
     },
     "organizations": {

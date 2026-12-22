@@ -12130,8 +12130,10 @@
             "updateFailed": "Не вдалося оновити роботу",
             "invalidGeneratedData": "Не вдалося згенерувати дійсні дані роботи",
             "aiGenerationStarted": "Створення роботи розпочато! ШІ генерує контент...",
+            "generationNotStarted": "Work створено, але його генерація не почалася: {reason}. Відкрийте його, щоб спробувати ще раз.",
             "invalidId": "Недійсний ID роботи",
             "deleteSuccess": "Роботу успішно видалено",
+            "deletePending": "Видалення… Застосунок видаляється звідти, де він працює. Work зникне, коли це завершиться.",
             "deleteFailed": "Не вдалося видалити роботу",
             "fetchFailed": "Не вдалося отримати роботи",
             "organization": {
@@ -12273,14 +12275,15 @@
             "public": "Публічний"
         },
         "footer": {
-            "build": "Build",
-            "web": "Web",
-            "api": "API"
+            "build": "Збірка",
+            "web": "Веб",
+            "api": "API",
+            "about": "Про застосунок"
         },
         "markdown": {
-            "showMore": "Show more",
-            "showLess": "Show less",
-            "hint": "Markdown: **bold**, _italic_, lists, `code`, tables and links.",
+            "showMore": "Показати більше",
+            "showLess": "Показати менше",
+            "hint": "Markdown: **жирний**, _курсив_, списки, `код`, таблиці та посилання.",
             "counter": "{count} / {max}",
             "modeLabel": "{field}: редактор",
             "modeRich": "Форматований текст",
@@ -12307,7 +12310,7 @@
                 "codeBlock": "Блок коду",
                 "link": "Посилання"
             },
-            "plainTextFallback": "Shown as plain text: this text is too long or too complex to format safely."
+            "plainTextFallback": "Показано звичайним текстом: цей текст надто довгий або надто складний, щоб безпечно його відформатувати."
         },
         "promptComposer": {
             "status": {
@@ -12399,18 +12402,18 @@
             "empty": "Цей файл порожній."
         },
         "recordEdit": {
-            "titleLabel": "Title",
-            "descriptionLabel": "Description",
-            "descriptionPlaceholder": "Describe it in Markdown: ## sections, - lists, `code`, [links](https://…)",
-            "save": "Save changes",
-            "saving": "Saving…",
-            "cancel": "Cancel",
-            "titleRequired": "Enter a title.",
-            "titleTooLong": "Keep the title to {max} characters or fewer.",
-            "descriptionRequired": "Enter a description.",
-            "descriptionTooLong": "Keep the description to {max} characters or fewer.",
-            "saveError": "The changes could not be saved. Try again.",
-            "discardConfirm": "Discard your unsaved changes?"
+            "titleLabel": "Назва",
+            "descriptionLabel": "Опис",
+            "descriptionPlaceholder": "Опишіть у Markdown: ## розділи, - списки, `код`, [посилання](https://…)",
+            "save": "Зберегти зміни",
+            "saving": "Збереження…",
+            "cancel": "Скасувати",
+            "titleRequired": "Введіть назву.",
+            "titleTooLong": "Назва має містити не більше ніж {max} символів.",
+            "descriptionRequired": "Введіть опис.",
+            "descriptionTooLong": "Опис має містити не більше ніж {max} символів.",
+            "saveError": "Не вдалося зберегти зміни. Спробуйте ще раз.",
+            "discardConfirm": "Відхилити незбережені зміни?"
         }
     },
     "organizations": {

@@ -12129,8 +12129,10 @@
             "updateFailed": "נכשל בעדכון עבודה",
             "invalidGeneratedData": "נכשל ביצירת נתוני עבודה תקינים",
             "aiGenerationStarted": "יצירת עבודה התחילה! AI מייצר תוכן...",
+            "generationNotStarted": "ה-Work נוצר, אבל תהליך הייצור שלו לא התחיל: {reason}. אפשר לפתוח אותו ולנסות שוב.",
             "invalidId": "מזהה עבודה לא תקין",
             "deleteSuccess": "עבודה נמחקה בהצלחה",
+            "deletePending": "מוחק… האפליקציה מוסרת מהמקום שבו היא פועלת. ה-Work ייעלם כשזה יסתיים.",
             "deleteFailed": "נכשל במחיקת עבודה",
             "fetchFailed": "נכשל בקבלת עבודות",
             "organization": {
@@ -12274,12 +12276,13 @@
         "footer": {
             "build": "בנייה",
             "web": "אינטרנט",
-            "api": "API"
+            "api": "API",
+            "about": "אודות"
         },
         "markdown": {
-            "showMore": "Show more",
-            "showLess": "Show less",
-            "hint": "Markdown: **bold**, _italic_, lists, `code`, tables and links.",
+            "showMore": "הצג עוד",
+            "showLess": "הצג פחות",
+            "hint": "Markdown: **מודגש**, _נטוי_, רשימות, `קוד`, טבלאות וקישורים.",
             "counter": "{count} / {max}",
             "modeLabel": "{field}: עורך",
             "modeRich": "טקסט מעוצב",
@@ -12306,7 +12309,7 @@
                 "codeBlock": "בלוק קוד",
                 "link": "קישור"
             },
-            "plainTextFallback": "Shown as plain text: this text is too long or too complex to format safely."
+            "plainTextFallback": "מוצג כטקסט רגיל: הטקסט הזה ארוך או מורכב מכדי לעצב אותו בבטחה."
         },
         "promptComposer": {
             "status": {
@@ -12398,18 +12401,18 @@
             "empty": "הקובץ ריק."
         },
         "recordEdit": {
-            "titleLabel": "Title",
-            "descriptionLabel": "Description",
-            "descriptionPlaceholder": "Describe it in Markdown: ## sections, - lists, `code`, [links](https://…)",
-            "save": "Save changes",
-            "saving": "Saving…",
-            "cancel": "Cancel",
-            "titleRequired": "Enter a title.",
-            "titleTooLong": "Keep the title to {max} characters or fewer.",
-            "descriptionRequired": "Enter a description.",
-            "descriptionTooLong": "Keep the description to {max} characters or fewer.",
-            "saveError": "The changes could not be saved. Try again.",
-            "discardConfirm": "Discard your unsaved changes?"
+            "titleLabel": "כותרת",
+            "descriptionLabel": "תיאור",
+            "descriptionPlaceholder": "תיאור ב-Markdown: ## סעיפים, - רשימות, `קוד`, [קישורים](https://…)",
+            "save": "שמור שינויים",
+            "saving": "שומר…",
+            "cancel": "ביטול",
+            "titleRequired": "יש להזין כותרת.",
+            "titleTooLong": "הכותרת יכולה להכיל {max} תווים לכל היותר.",
+            "descriptionRequired": "יש להזין תיאור.",
+            "descriptionTooLong": "התיאור יכול להכיל {max} תווים לכל היותר.",
+            "saveError": "לא ניתן היה לשמור את השינויים. נא לנסות שוב.",
+            "discardConfirm": "לבטל את השינויים שלא נשמרו?"
         }
     },
     "organizations": {

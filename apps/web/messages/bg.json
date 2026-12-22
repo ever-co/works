@@ -12129,8 +12129,10 @@
             "updateFailed": "Неуспешно актуализиране на работа",
             "invalidGeneratedData": "Неуспешно генериране на валидни данни за работа",
             "aiGenerationStarted": "Създаването на работа започна! AI генерира съдържание...",
+            "generationNotStarted": "Work е създаден, но генерирането му не започна: {reason}. Отворете го, за да опитате отново.",
             "invalidId": "Невалиден ID на работа",
             "deleteSuccess": "Работата изтрита успешно",
+            "deletePending": "Изтриване… Приложението се премахва от мястото, на което работи. Work ще изчезне, когато това приключи.",
             "deleteFailed": "Неуспешно изтриване на работа",
             "fetchFailed": "Неуспешно зареждане на работи",
             "organization": {
@@ -12274,12 +12276,13 @@
         "footer": {
             "build": "Изграждане",
             "web": "Уеб",
-            "api": "API"
+            "api": "API",
+            "about": "Относно"
         },
         "markdown": {
-            "showMore": "Show more",
-            "showLess": "Show less",
-            "hint": "Markdown: **bold**, _italic_, lists, `code`, tables and links.",
+            "showMore": "Покажи повече",
+            "showLess": "Покажи по-малко",
+            "hint": "Markdown: **получер**, _курсив_, списъци, `код`, таблици и връзки.",
             "counter": "{count} / {max}",
             "modeLabel": "{field}: редактор",
             "modeRich": "Форматиран текст",
@@ -12306,7 +12309,7 @@
                 "codeBlock": "Блок с код",
                 "link": "Връзка"
             },
-            "plainTextFallback": "Shown as plain text: this text is too long or too complex to format safely."
+            "plainTextFallback": "Показва се като обикновен текст: този текст е твърде дълъг или твърде сложен, за да се форматира безопасно."
         },
         "promptComposer": {
             "status": {
@@ -12398,18 +12401,18 @@
             "empty": "Този файл е празен."
         },
         "recordEdit": {
-            "titleLabel": "Title",
-            "descriptionLabel": "Description",
-            "descriptionPlaceholder": "Describe it in Markdown: ## sections, - lists, `code`, [links](https://…)",
-            "save": "Save changes",
-            "saving": "Saving…",
-            "cancel": "Cancel",
-            "titleRequired": "Enter a title.",
-            "titleTooLong": "Keep the title to {max} characters or fewer.",
-            "descriptionRequired": "Enter a description.",
-            "descriptionTooLong": "Keep the description to {max} characters or fewer.",
-            "saveError": "The changes could not be saved. Try again.",
-            "discardConfirm": "Discard your unsaved changes?"
+            "titleLabel": "Заглавие",
+            "descriptionLabel": "Описание",
+            "descriptionPlaceholder": "Опишете го в Markdown: ## раздели, - списъци, `код`, [връзки](https://…)",
+            "save": "Запази промените",
+            "saving": "Запазване…",
+            "cancel": "Отказ",
+            "titleRequired": "Въведете заглавие.",
+            "titleTooLong": "Заглавието трябва да е най-много {max} знака.",
+            "descriptionRequired": "Въведете описание.",
+            "descriptionTooLong": "Описанието трябва да е най-много {max} знака.",
+            "saveError": "Промените не можаха да бъдат запазени. Опитайте отново.",
+            "discardConfirm": "Да се отхвърлят ли незапазените промени?"
         }
     },
     "organizations": {

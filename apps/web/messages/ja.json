@@ -12130,8 +12130,10 @@
             "updateFailed": "ワークの更新に失敗しました",
             "invalidGeneratedData": "有効なワークデータを生成できませんでした",
             "aiGenerationStarted": "ワークの作成が開始されました！AIがコンテンツを生成中です...",
+            "generationNotStarted": "Work は作成されましたが、生成は開始されませんでした：{reason}。Work を開いてもう一度お試しください。",
             "invalidId": "無効なワークIDです",
             "deleteSuccess": "ワークが正常に削除されました",
+            "deletePending": "削除しています… アプリを実行環境から取り除いています。完了すると、この Work は表示されなくなります。",
             "deleteFailed": "ワークの削除に失敗しました",
             "fetchFailed": "ワークの取得に失敗しました",
             "organization": {
@@ -12273,14 +12275,15 @@
             "public": "公開"
         },
         "footer": {
-            "build": "Build",
-            "web": "Web",
-            "api": "API"
+            "build": "ビルド",
+            "web": "ウェブ",
+            "api": "API",
+            "about": "概要"
         },
         "markdown": {
-            "showMore": "Show more",
-            "showLess": "Show less",
-            "hint": "Markdown: **bold**, _italic_, lists, `code`, tables and links.",
+            "showMore": "もっと見る",
+            "showLess": "表示を減らす",
+            "hint": "Markdown: **太字**、_斜体_、リスト、`コード`、表、リンク。",
             "counter": "{count} / {max}",
             "modeLabel": "{field}: エディター",
             "modeRich": "リッチテキスト",
@@ -12307,7 +12310,7 @@
                 "codeBlock": "コードブロック",
                 "link": "リンク"
             },
-            "plainTextFallback": "Shown as plain text: this text is too long or too complex to format safely."
+            "plainTextFallback": "プレーンテキストで表示しています: このテキストは長すぎるか複雑すぎるため、安全に書式を適用できません。"
         },
         "promptComposer": {
             "status": {
@@ -12399,18 +12402,18 @@
             "empty": "このファイルは空です。"
         },
         "recordEdit": {
-            "titleLabel": "Title",
-            "descriptionLabel": "Description",
-            "descriptionPlaceholder": "Describe it in Markdown: ## sections, - lists, `code`, [links](https://…)",
-            "save": "Save changes",
-            "saving": "Saving…",
-            "cancel": "Cancel",
-            "titleRequired": "Enter a title.",
-            "titleTooLong": "Keep the title to {max} characters or fewer.",
-            "descriptionRequired": "Enter a description.",
-            "descriptionTooLong": "Keep the description to {max} characters or fewer.",
-            "saveError": "The changes could not be saved. Try again.",
-            "discardConfirm": "Discard your unsaved changes?"
+            "titleLabel": "タイトル",
+            "descriptionLabel": "説明",
+            "descriptionPlaceholder": "Markdown で説明を入力: ## セクション、- リスト、`コード`、[リンク](https://…)",
+            "save": "変更を保存",
+            "saving": "保存中…",
+            "cancel": "キャンセル",
+            "titleRequired": "タイトルを入力してください。",
+            "titleTooLong": "タイトルは {max} 文字以内で入力してください。",
+            "descriptionRequired": "説明を入力してください。",
+            "descriptionTooLong": "説明は {max} 文字以内で入力してください。",
+            "saveError": "変更を保存できませんでした。もう一度お試しください。",
+            "discardConfirm": "保存されていない変更を破棄しますか？"
         }
     },
     "organizations": {

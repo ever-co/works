@@ -12130,8 +12130,10 @@
             "updateFailed": "Cập nhật công việc thất bại",
             "invalidGeneratedData": "Tạo dữ liệu công việc hợp lệ thất bại",
             "aiGenerationStarted": "Tạo công việc đã bắt đầu! AI đang tạo nội dung...",
+            "generationNotStarted": "Work đã được tạo, nhưng quá trình tạo nội dung không khởi động: {reason}. Hãy mở Work để thử lại.",
             "invalidId": "ID công việc không hợp lệ",
             "deleteSuccess": "Xóa công việc thành công",
+            "deletePending": "Đang xóa… Ứng dụng đang được gỡ khỏi nơi nó chạy. Work sẽ biến mất khi việc đó hoàn tất.",
             "deleteFailed": "Xóa công việc thất bại",
             "fetchFailed": "Lấy công việc thất bại",
             "organization": {
@@ -12273,14 +12275,15 @@
             "public": "Công khai"
         },
         "footer": {
-            "build": "Build",
+            "build": "Bản dựng",
             "web": "Web",
-            "api": "API"
+            "api": "API",
+            "about": "Giới thiệu"
         },
         "markdown": {
-            "showMore": "Show more",
-            "showLess": "Show less",
-            "hint": "Markdown: **bold**, _italic_, lists, `code`, tables and links.",
+            "showMore": "Hiện thêm",
+            "showLess": "Ẩn bớt",
+            "hint": "Markdown: **đậm**, _nghiêng_, danh sách, `mã`, bảng và liên kết.",
             "counter": "{count} / {max}",
             "modeLabel": "{field}: trình soạn thảo",
             "modeRich": "Văn bản định dạng",
@@ -12307,7 +12310,7 @@
                 "codeBlock": "Khối mã",
                 "link": "Liên kết"
             },
-            "plainTextFallback": "Shown as plain text: this text is too long or too complex to format safely."
+            "plainTextFallback": "Hiển thị dưới dạng văn bản thuần: văn bản này quá dài hoặc quá phức tạp để định dạng một cách an toàn."
         },
         "promptComposer": {
             "status": {
@@ -12399,18 +12402,18 @@
             "empty": "Tệp này trống."
         },
         "recordEdit": {
-            "titleLabel": "Title",
-            "descriptionLabel": "Description",
-            "descriptionPlaceholder": "Describe it in Markdown: ## sections, - lists, `code`, [links](https://…)",
-            "save": "Save changes",
-            "saving": "Saving…",
-            "cancel": "Cancel",
-            "titleRequired": "Enter a title.",
-            "titleTooLong": "Keep the title to {max} characters or fewer.",
-            "descriptionRequired": "Enter a description.",
-            "descriptionTooLong": "Keep the description to {max} characters or fewer.",
-            "saveError": "The changes could not be saved. Try again.",
-            "discardConfirm": "Discard your unsaved changes?"
+            "titleLabel": "Tiêu đề",
+            "descriptionLabel": "Mô tả",
+            "descriptionPlaceholder": "Mô tả bằng Markdown: ## mục, - danh sách, `mã`, [liên kết](https://…)",
+            "save": "Lưu thay đổi",
+            "saving": "Đang lưu…",
+            "cancel": "Hủy",
+            "titleRequired": "Hãy nhập tiêu đề.",
+            "titleTooLong": "Tiêu đề không được dài quá {max} ký tự.",
+            "descriptionRequired": "Hãy nhập mô tả.",
+            "descriptionTooLong": "Mô tả không được dài quá {max} ký tự.",
+            "saveError": "Không thể lưu thay đổi. Hãy thử lại.",
+            "discardConfirm": "Bỏ các thay đổi chưa lưu?"
         }
     },
     "organizations": {

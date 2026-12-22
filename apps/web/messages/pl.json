@@ -12130,8 +12130,10 @@
             "updateFailed": "Nie udało się zaktualizować pracy",
             "invalidGeneratedData": "Nie udało się wygenerować poprawnych danych pracy",
             "aiGenerationStarted": "Rozpoczęto tworzenie pracy! AI generuje treści...",
+            "generationNotStarted": "Work został utworzony, ale jego generowanie się nie rozpoczęło: {reason}. Otwórz go, aby spróbować ponownie.",
             "invalidId": "Nieprawidłowe ID pracy",
             "deleteSuccess": "Praca usunięta pomyślnie",
+            "deletePending": "Usuwanie… Aplikacja jest usuwana z miejsca, w którym działa. Work zniknie, gdy to się zakończy.",
             "deleteFailed": "Nie udało się usunąć pracy",
             "fetchFailed": "Nie udało się pobrać prac",
             "organization": {
@@ -12273,14 +12275,15 @@
             "public": "Publiczny"
         },
         "footer": {
-            "build": "Build",
+            "build": "Kompilacja",
             "web": "Web",
-            "api": "API"
+            "api": "API",
+            "about": "O aplikacji"
         },
         "markdown": {
-            "showMore": "Show more",
-            "showLess": "Show less",
-            "hint": "Markdown: **bold**, _italic_, lists, `code`, tables and links.",
+            "showMore": "Pokaż więcej",
+            "showLess": "Pokaż mniej",
+            "hint": "Markdown: **pogrubienie**, _kursywa_, listy, `kod`, tabele i linki.",
             "counter": "{count} / {max}",
             "modeLabel": "{field}: edytor",
             "modeRich": "Tekst sformatowany",
@@ -12307,7 +12310,7 @@
                 "codeBlock": "Blok kodu",
                 "link": "Link"
             },
-            "plainTextFallback": "Shown as plain text: this text is too long or too complex to format safely."
+            "plainTextFallback": "Wyświetlono jako zwykły tekst: ten tekst jest zbyt długi lub zbyt złożony, aby bezpiecznie go sformatować."
         },
         "promptComposer": {
             "status": {
@@ -12399,18 +12402,18 @@
             "empty": "Ten plik jest pusty."
         },
         "recordEdit": {
-            "titleLabel": "Title",
-            "descriptionLabel": "Description",
-            "descriptionPlaceholder": "Describe it in Markdown: ## sections, - lists, `code`, [links](https://…)",
-            "save": "Save changes",
-            "saving": "Saving…",
-            "cancel": "Cancel",
-            "titleRequired": "Enter a title.",
-            "titleTooLong": "Keep the title to {max} characters or fewer.",
-            "descriptionRequired": "Enter a description.",
-            "descriptionTooLong": "Keep the description to {max} characters or fewer.",
-            "saveError": "The changes could not be saved. Try again.",
-            "discardConfirm": "Discard your unsaved changes?"
+            "titleLabel": "Tytuł",
+            "descriptionLabel": "Opis",
+            "descriptionPlaceholder": "Opisz to w Markdownie: ## sekcje, - listy, `kod`, [linki](https://…)",
+            "save": "Zapisz zmiany",
+            "saving": "Zapisywanie…",
+            "cancel": "Anuluj",
+            "titleRequired": "Wpisz tytuł.",
+            "titleTooLong": "Tytuł może mieć najwyżej {max} znaków.",
+            "descriptionRequired": "Wpisz opis.",
+            "descriptionTooLong": "Opis może mieć najwyżej {max} znaków.",
+            "saveError": "Nie udało się zapisać zmian. Spróbuj ponownie.",
+            "discardConfirm": "Odrzucić niezapisane zmiany?"
         }
     },
     "organizations": {

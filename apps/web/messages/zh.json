@@ -12130,8 +12130,10 @@
             "updateFailed": "更新作品失败",
             "invalidGeneratedData": "生成有效作品数据失败",
             "aiGenerationStarted": "作品创建已启动！AI 正在生成内容...",
+            "generationNotStarted": "Work 已创建，但其生成未能启动：{reason}。请打开该 Work 重试。",
             "invalidId": "无效的作品 ID",
             "deleteSuccess": "作品删除成功",
+            "deletePending": "正在删除… 应用正从其运行位置移除。完成后，该 Work 将会消失。",
             "deleteFailed": "删除作品失败",
             "fetchFailed": "获取作品失败",
             "organization": {
@@ -12273,14 +12275,15 @@
             "public": "公开"
         },
         "footer": {
-            "build": "Build",
-            "web": "Web",
-            "api": "API"
+            "build": "构建",
+            "web": "网页端",
+            "api": "API",
+            "about": "关于"
         },
         "markdown": {
-            "showMore": "Show more",
-            "showLess": "Show less",
-            "hint": "Markdown: **bold**, _italic_, lists, `code`, tables and links.",
+            "showMore": "展开更多",
+            "showLess": "收起",
+            "hint": "Markdown：**粗体**、_斜体_、列表、`代码`、表格和链接。",
             "counter": "{count} / {max}",
             "modeLabel": "{field}：编辑器",
             "modeRich": "富文本",
@@ -12307,7 +12310,7 @@
                 "codeBlock": "代码块",
                 "link": "链接"
             },
-            "plainTextFallback": "Shown as plain text: this text is too long or too complex to format safely."
+            "plainTextFallback": "以纯文本显示：此文本过长或过于复杂，无法安全地设置格式。"
         },
         "promptComposer": {
             "status": {
@@ -12399,18 +12402,18 @@
             "empty": "此文件为空。"
         },
         "recordEdit": {
-            "titleLabel": "Title",
-            "descriptionLabel": "Description",
-            "descriptionPlaceholder": "Describe it in Markdown: ## sections, - lists, `code`, [links](https://…)",
-            "save": "Save changes",
-            "saving": "Saving…",
-            "cancel": "Cancel",
-            "titleRequired": "Enter a title.",
-            "titleTooLong": "Keep the title to {max} characters or fewer.",
-            "descriptionRequired": "Enter a description.",
-            "descriptionTooLong": "Keep the description to {max} characters or fewer.",
-            "saveError": "The changes could not be saved. Try again.",
-            "discardConfirm": "Discard your unsaved changes?"
+            "titleLabel": "标题",
+            "descriptionLabel": "描述",
+            "descriptionPlaceholder": "用 Markdown 描述：## 章节、- 列表、`代码`、[链接](https://…)",
+            "save": "保存更改",
+            "saving": "保存中…",
+            "cancel": "取消",
+            "titleRequired": "请输入标题。",
+            "titleTooLong": "标题不得超过 {max} 个字符。",
+            "descriptionRequired": "请输入描述。",
+            "descriptionTooLong": "描述不得超过 {max} 个字符。",
+            "saveError": "无法保存更改。请重试。",
+            "discardConfirm": "要放弃未保存的更改吗？"
         }
     },
     "organizations": {

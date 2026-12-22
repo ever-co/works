@@ -12130,8 +12130,10 @@
             "updateFailed": "อัปเดตงานล้มเหลว",
             "invalidGeneratedData": "สร้างข้อมูลงานที่ถูกต้องล้มเหลว",
             "aiGenerationStarted": "เริ่มสร้างงานแล้ว! AI กำลังสร้างเนื้อหา...",
+            "generationNotStarted": "สร้าง Work แล้ว แต่กระบวนการสร้างเนื้อหาไม่ได้เริ่มขึ้น: {reason} เปิด Work เพื่อลองอีกครั้ง",
             "invalidId": "ID งานไม่ถูกต้อง",
             "deleteSuccess": "ลบงานสำเร็จ",
+            "deletePending": "กำลังลบ… กำลังนำแอปออกจากที่ที่แอปทำงานอยู่ เมื่อเสร็จแล้ว Work จะหายไป",
             "deleteFailed": "ลบงานล้มเหลว",
             "fetchFailed": "ดึงงานล้มเหลว",
             "organization": {
@@ -12273,14 +12275,15 @@
             "public": "สาธารณะ"
         },
         "footer": {
-            "build": "Build",
-            "web": "Web",
-            "api": "API"
+            "build": "บิลด์",
+            "web": "เว็บ",
+            "api": "API",
+            "about": "เกี่ยวกับ"
         },
         "markdown": {
-            "showMore": "Show more",
-            "showLess": "Show less",
-            "hint": "Markdown: **bold**, _italic_, lists, `code`, tables and links.",
+            "showMore": "แสดงเพิ่มเติม",
+            "showLess": "แสดงน้อยลง",
+            "hint": "Markdown: **ตัวหนา**, _ตัวเอียง_, รายการ, `โค้ด`, ตาราง และลิงก์",
             "counter": "{count} / {max}",
             "modeLabel": "{field}: ตัวแก้ไข",
             "modeRich": "ข้อความจัดรูปแบบ",
@@ -12307,7 +12310,7 @@
                 "codeBlock": "บล็อกโค้ด",
                 "link": "ลิงก์"
             },
-            "plainTextFallback": "Shown as plain text: this text is too long or too complex to format safely."
+            "plainTextFallback": "แสดงเป็นข้อความธรรมดา: ข้อความนี้ยาวหรือซับซ้อนเกินกว่าจะจัดรูปแบบได้อย่างปลอดภัย"
         },
         "promptComposer": {
             "status": {
@@ -12399,18 +12402,18 @@
             "empty": "ไฟล์นี้ว่างเปล่า"
         },
         "recordEdit": {
-            "titleLabel": "Title",
-            "descriptionLabel": "Description",
-            "descriptionPlaceholder": "Describe it in Markdown: ## sections, - lists, `code`, [links](https://…)",
-            "save": "Save changes",
-            "saving": "Saving…",
-            "cancel": "Cancel",
-            "titleRequired": "Enter a title.",
-            "titleTooLong": "Keep the title to {max} characters or fewer.",
-            "descriptionRequired": "Enter a description.",
-            "descriptionTooLong": "Keep the description to {max} characters or fewer.",
-            "saveError": "The changes could not be saved. Try again.",
-            "discardConfirm": "Discard your unsaved changes?"
+            "titleLabel": "ชื่อ",
+            "descriptionLabel": "คำอธิบาย",
+            "descriptionPlaceholder": "อธิบายด้วย Markdown: ## หัวข้อ, - รายการ, `โค้ด`, [ลิงก์](https://…)",
+            "save": "บันทึกการเปลี่ยนแปลง",
+            "saving": "กำลังบันทึก…",
+            "cancel": "ยกเลิก",
+            "titleRequired": "โปรดป้อนชื่อ",
+            "titleTooLong": "ชื่อต้องยาวไม่เกิน {max} อักขระ",
+            "descriptionRequired": "โปรดป้อนคำอธิบาย",
+            "descriptionTooLong": "คำอธิบายต้องยาวไม่เกิน {max} อักขระ",
+            "saveError": "บันทึกการเปลี่ยนแปลงไม่สำเร็จ ลองอีกครั้ง",
+            "discardConfirm": "ทิ้งการเปลี่ยนแปลงที่ยังไม่ได้บันทึกหรือไม่"
         }
     },
     "organizations": {

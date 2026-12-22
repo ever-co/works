@@ -12130,8 +12130,10 @@
             "updateFailed": "Impossibile aggiornare lavori",
             "invalidGeneratedData": "Impossibile generare dati lavori validi",
             "aiGenerationStarted": "Creazione lavori iniziata! L'IA sta generando contenuto...",
+            "generationNotStarted": "Il Work è stato creato, ma la generazione non è partita: {reason}. Aprilo per riprovare.",
             "invalidId": "ID lavori non valido",
             "deleteSuccess": "Lavoro eliminato con successo",
+            "deletePending": "Eliminazione in corso… L'App viene rimossa da dove è in esecuzione. Il Work scomparirà al termine.",
             "deleteFailed": "Impossibile eliminare lavori",
             "fetchFailed": "Impossibile recuperare lavori",
             "organization": {
@@ -12275,12 +12277,13 @@
         "footer": {
             "build": "Build",
             "web": "Web",
-            "api": "API"
+            "api": "API",
+            "about": "Informazioni"
         },
         "markdown": {
-            "showMore": "Show more",
-            "showLess": "Show less",
-            "hint": "Markdown: **bold**, _italic_, lists, `code`, tables and links.",
+            "showMore": "Mostra altro",
+            "showLess": "Mostra meno",
+            "hint": "Markdown: **grassetto**, _corsivo_, elenchi, `codice`, tabelle e link.",
             "counter": "{count} / {max}",
             "modeLabel": "{field}: editor",
             "modeRich": "Testo formattato",
@@ -12307,7 +12310,7 @@
                 "codeBlock": "Blocco di codice",
                 "link": "Link"
             },
-            "plainTextFallback": "Shown as plain text: this text is too long or too complex to format safely."
+            "plainTextFallback": "Mostrato come testo semplice: questo testo è troppo lungo o troppo complesso per essere formattato in sicurezza."
         },
         "promptComposer": {
             "status": {
@@ -12399,18 +12402,18 @@
             "empty": "Questo file è vuoto."
         },
         "recordEdit": {
-            "titleLabel": "Title",
-            "descriptionLabel": "Description",
-            "descriptionPlaceholder": "Describe it in Markdown: ## sections, - lists, `code`, [links](https://…)",
-            "save": "Save changes",
-            "saving": "Saving…",
-            "cancel": "Cancel",
-            "titleRequired": "Enter a title.",
-            "titleTooLong": "Keep the title to {max} characters or fewer.",
-            "descriptionRequired": "Enter a description.",
-            "descriptionTooLong": "Keep the description to {max} characters or fewer.",
-            "saveError": "The changes could not be saved. Try again.",
-            "discardConfirm": "Discard your unsaved changes?"
+            "titleLabel": "Titolo",
+            "descriptionLabel": "Descrizione",
+            "descriptionPlaceholder": "Descrivilo in Markdown: ## sezioni, - elenchi, `codice`, [link](https://…)",
+            "save": "Salva modifiche",
+            "saving": "Salvataggio…",
+            "cancel": "Annulla",
+            "titleRequired": "Inserisci un titolo.",
+            "titleTooLong": "Il titolo può contenere al massimo {max} caratteri.",
+            "descriptionRequired": "Inserisci una descrizione.",
+            "descriptionTooLong": "La descrizione può contenere al massimo {max} caratteri.",
+            "saveError": "Impossibile salvare le modifiche. Riprova.",
+            "discardConfirm": "Scartare le modifiche non salvate?"
         }
     },
     "organizations": {

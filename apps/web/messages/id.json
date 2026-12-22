@@ -12130,8 +12130,10 @@
             "updateFailed": "Gagal memperbarui karya",
             "invalidGeneratedData": "Gagal menghasilkan data karya yang valid",
             "aiGenerationStarted": "Pembuatan karya dimulai! AI sedang menghasilkan konten...",
+            "generationNotStarted": "Work telah dibuat, tetapi pembuatan isinya tidak dimulai: {reason}. Buka Work tersebut untuk mencoba lagi.",
             "invalidId": "ID karya tidak valid",
             "deleteSuccess": "Karya berhasil dihapus",
+            "deletePending": "Menghapus… Aplikasi sedang dihapus dari tempatnya berjalan. Work akan hilang setelah proses itu selesai.",
             "deleteFailed": "Gagal menghapus karya",
             "fetchFailed": "Gagal mengambil karya",
             "organization": {
@@ -12275,12 +12277,13 @@
         "footer": {
             "build": "Build",
             "web": "Web",
-            "api": "API"
+            "api": "API",
+            "about": "Tentang"
         },
         "markdown": {
-            "showMore": "Show more",
-            "showLess": "Show less",
-            "hint": "Markdown: **bold**, _italic_, lists, `code`, tables and links.",
+            "showMore": "Tampilkan lebih banyak",
+            "showLess": "Tampilkan lebih sedikit",
+            "hint": "Markdown: **tebal**, _miring_, daftar, `kode`, tabel, dan tautan.",
             "counter": "{count} / {max}",
             "modeLabel": "{field}: editor",
             "modeRich": "Teks kaya",
@@ -12307,7 +12310,7 @@
                 "codeBlock": "Blok kode",
                 "link": "Tautan"
             },
-            "plainTextFallback": "Shown as plain text: this text is too long or too complex to format safely."
+            "plainTextFallback": "Ditampilkan sebagai teks biasa: teks ini terlalu panjang atau terlalu kompleks untuk diformat dengan aman."
         },
         "promptComposer": {
             "status": {
@@ -12399,18 +12402,18 @@
             "empty": "Berkas ini kosong."
         },
         "recordEdit": {
-            "titleLabel": "Title",
-            "descriptionLabel": "Description",
-            "descriptionPlaceholder": "Describe it in Markdown: ## sections, - lists, `code`, [links](https://…)",
-            "save": "Save changes",
-            "saving": "Saving…",
-            "cancel": "Cancel",
-            "titleRequired": "Enter a title.",
-            "titleTooLong": "Keep the title to {max} characters or fewer.",
-            "descriptionRequired": "Enter a description.",
-            "descriptionTooLong": "Keep the description to {max} characters or fewer.",
-            "saveError": "The changes could not be saved. Try again.",
-            "discardConfirm": "Discard your unsaved changes?"
+            "titleLabel": "Judul",
+            "descriptionLabel": "Deskripsi",
+            "descriptionPlaceholder": "Jelaskan dalam Markdown: ## bagian, - daftar, `kode`, [tautan](https://…)",
+            "save": "Simpan perubahan",
+            "saving": "Menyimpan…",
+            "cancel": "Batal",
+            "titleRequired": "Masukkan judul.",
+            "titleTooLong": "Judul maksimal {max} karakter.",
+            "descriptionRequired": "Masukkan deskripsi.",
+            "descriptionTooLong": "Deskripsi maksimal {max} karakter.",
+            "saveError": "Perubahan tidak dapat disimpan. Coba lagi.",
+            "discardConfirm": "Buang perubahan yang belum disimpan?"
         }
     },
     "organizations": {

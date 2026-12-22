@@ -12130,8 +12130,10 @@
             "updateFailed": "İş güncellenemedi",
             "invalidGeneratedData": "Geçerli iş verisi üretilemedi",
             "aiGenerationStarted": "İş oluşturma başladı! AI içerik üretiyor...",
+            "generationNotStarted": "Work oluşturuldu, ancak üretimi başlamadı: {reason}. Tekrar denemek için açın.",
             "invalidId": "Geçersiz iş kimliği",
             "deleteSuccess": "İş başarıyla silindi",
+            "deletePending": "Siliniyor… Uygulama çalıştığı yerden kaldırılıyor. Bu tamamlandığında Work kaybolur.",
             "deleteFailed": "İş silinemedi",
             "fetchFailed": "İşler getirilemedi",
             "organization": {
@@ -12273,14 +12275,15 @@
             "public": "Genel"
         },
         "footer": {
-            "build": "Build",
+            "build": "Derleme",
             "web": "Web",
-            "api": "API"
+            "api": "API",
+            "about": "Hakkında"
         },
         "markdown": {
-            "showMore": "Show more",
-            "showLess": "Show less",
-            "hint": "Markdown: **bold**, _italic_, lists, `code`, tables and links.",
+            "showMore": "Daha fazla göster",
+            "showLess": "Daha az göster",
+            "hint": "Markdown: **kalın**, _italik_, listeler, `kod`, tablolar ve bağlantılar.",
             "counter": "{count} / {max}",
             "modeLabel": "{field}: düzenleyici",
             "modeRich": "Zengin metin",
@@ -12307,7 +12310,7 @@
                 "codeBlock": "Kod bloğu",
                 "link": "Bağlantı"
             },
-            "plainTextFallback": "Shown as plain text: this text is too long or too complex to format safely."
+            "plainTextFallback": "Düz metin olarak gösteriliyor: bu metin güvenle biçimlendirilemeyecek kadar uzun veya karmaşık."
         },
         "promptComposer": {
             "status": {
@@ -12399,18 +12402,18 @@
             "empty": "Bu dosya boş."
         },
         "recordEdit": {
-            "titleLabel": "Title",
-            "descriptionLabel": "Description",
-            "descriptionPlaceholder": "Describe it in Markdown: ## sections, - lists, `code`, [links](https://…)",
-            "save": "Save changes",
-            "saving": "Saving…",
-            "cancel": "Cancel",
-            "titleRequired": "Enter a title.",
-            "titleTooLong": "Keep the title to {max} characters or fewer.",
-            "descriptionRequired": "Enter a description.",
-            "descriptionTooLong": "Keep the description to {max} characters or fewer.",
-            "saveError": "The changes could not be saved. Try again.",
-            "discardConfirm": "Discard your unsaved changes?"
+            "titleLabel": "Başlık",
+            "descriptionLabel": "Açıklama",
+            "descriptionPlaceholder": "Markdown ile açıklayın: ## bölümler, - listeler, `kod`, [bağlantılar](https://…)",
+            "save": "Değişiklikleri kaydet",
+            "saving": "Kaydediliyor…",
+            "cancel": "İptal",
+            "titleRequired": "Bir başlık girin.",
+            "titleTooLong": "Başlık en fazla {max} karakter olabilir.",
+            "descriptionRequired": "Bir açıklama girin.",
+            "descriptionTooLong": "Açıklama en fazla {max} karakter olabilir.",
+            "saveError": "Değişiklikler kaydedilemedi. Tekrar deneyin.",
+            "discardConfirm": "Kaydedilmemiş değişikliklerden vazgeçilsin mi?"
         }
     },
     "organizations": {
