@@ -2555,6 +2555,16 @@
                     "bodyRequired": "Message body is required.",
                     "sendFailed": "Send failed. Please try again."
                 }
+            },
+            "skillBindings": {
+                "title": "Skills",
+                "count": "{count, plural, one {# active binding} other {# active bindings}}",
+                "empty": "No skills bound yet. Bind a Skill to this Agent from the Skills detail page.",
+                "priority": "priority {priority}",
+                "binding": "{target} binding",
+                "removeTitle": "Remove binding",
+                "remove": "Remove",
+                "targetAgent": "Agent"
             }
         },
         "runsPage": {

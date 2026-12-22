@@ -2197,6 +2197,16 @@
                     "bodyRequired": "יש להזין את תוכן ההודעה.",
                     "sendFailed": "השליחה נכשלה. נסה שוב."
                 }
+            },
+            "skillBindings": {
+                "title": "מיומנויות",
+                "count": "{count, plural, one {שיוך פעיל אחד} two {שני שיוכים פעילים} other {# שיוכים פעילים}}",
+                "empty": "עדיין לא שויכו מיומנויות. שייך מיומנות לסוכן הזה מדף הפרטים של המיומנות.",
+                "priority": "עדיפות {priority}",
+                "binding": "שיוך: {target}",
+                "removeTitle": "הסר שיוך",
+                "remove": "הסר",
+                "targetAgent": "סוכן"
             }
         },
         "runsPage": {

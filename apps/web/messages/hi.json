@@ -2166,6 +2166,16 @@
                     "bodyRequired": "संदेश की सामग्री आवश्यक है।",
                     "sendFailed": "भेजा नहीं जा सका। फिर से कोशिश करें।"
                 }
+            },
+            "skillBindings": {
+                "title": "कौशल",
+                "count": "{count, plural, one {# सक्रिय बाइंडिंग} other {# सक्रिय बाइंडिंग}}",
+                "empty": "अभी तक कोई कौशल नहीं जोड़ा गया। कौशल के विवरण पेज से इस एजेंट में कोई कौशल जोड़ें।",
+                "priority": "प्राथमिकता {priority}",
+                "binding": "बाइंडिंग: {target}",
+                "removeTitle": "बाइंडिंग हटाएँ",
+                "remove": "हटाएँ",
+                "targetAgent": "एजेंट"
             }
         },
         "runsPage": {

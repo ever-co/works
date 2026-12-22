@@ -2166,6 +2166,16 @@
                     "bodyRequired": "O corpo da mensagem é obrigatório.",
                     "sendFailed": "Não foi possível enviar. Tente novamente."
                 }
+            },
+            "skillBindings": {
+                "title": "Habilidades",
+                "count": "{count, plural, one {# vínculo ativo} other {# vínculos ativos}}",
+                "empty": "Nenhuma habilidade vinculada ainda. Vincule uma habilidade a este agente na página de detalhes da habilidade.",
+                "priority": "prioridade: {priority}",
+                "binding": "vínculo: {target}",
+                "removeTitle": "Remover vínculo",
+                "remove": "Remover",
+                "targetAgent": "Agente"
             }
         },
         "runsPage": {

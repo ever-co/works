@@ -2166,6 +2166,16 @@
                     "bodyRequired": "Treść wiadomości jest wymagana.",
                     "sendFailed": "Nie udało się wysłać wiadomości. Spróbuj ponownie."
                 }
+            },
+            "skillBindings": {
+                "title": "Umiejętności",
+                "count": "{count, plural, one {# aktywne przypisanie} few {# aktywne przypisania} many {# aktywnych przypisań} other {# aktywnego przypisania}}",
+                "empty": "Brak przypisanych umiejętności. Przypisz umiejętność temu agentowi na stronie szczegółów umiejętności.",
+                "priority": "priorytet: {priority}",
+                "binding": "przypisanie: {target}",
+                "removeTitle": "Usuń przypisanie",
+                "remove": "Usuń",
+                "targetAgent": "Agent"
             }
         },
         "runsPage": {

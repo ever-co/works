@@ -2166,6 +2166,16 @@
                     "bodyRequired": "ต้องระบุเนื้อหาข้อความ",
                     "sendFailed": "ส่งไม่สำเร็จ โปรดลองอีกครั้ง"
                 }
+            },
+            "skillBindings": {
+                "title": "ทักษะ",
+                "count": "{count, plural, other {การผูกที่ใช้งานอยู่ # รายการ}}",
+                "empty": "ยังไม่มีทักษะที่ผูกไว้ ผูกทักษะกับเอเจนต์นี้ได้จากหน้ารายละเอียดทักษะ",
+                "priority": "ความสำคัญ {priority}",
+                "binding": "ผูกกับ: {target}",
+                "removeTitle": "นำการผูกออก",
+                "remove": "นำออก",
+                "targetAgent": "เอเจนต์"
             }
         },
         "runsPage": {

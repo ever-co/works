@@ -2166,6 +2166,16 @@
                     "bodyRequired": "请填写邮件正文。",
                     "sendFailed": "发送失败，请重试。"
                 }
+            },
+            "skillBindings": {
+                "title": "技能",
+                "count": "{count, plural, other {# 个有效绑定}}",
+                "empty": "尚未绑定任何技能。请在技能详情页面将技能绑定到此代理。",
+                "priority": "优先级 {priority}",
+                "binding": "绑定到：{target}",
+                "removeTitle": "移除绑定",
+                "remove": "移除",
+                "targetAgent": "代理"
             }
         },
         "runsPage": {

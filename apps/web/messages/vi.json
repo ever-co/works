@@ -2166,6 +2166,16 @@
                     "bodyRequired": "Cần nhập nội dung thư.",
                     "sendFailed": "Gửi thất bại. Vui lòng thử lại."
                 }
+            },
+            "skillBindings": {
+                "title": "Kỹ năng",
+                "count": "{count, plural, other {# liên kết đang hoạt động}}",
+                "empty": "Chưa có kỹ năng nào được gắn. Hãy gắn một kỹ năng vào tác nhân này từ trang chi tiết kỹ năng.",
+                "priority": "ưu tiên {priority}",
+                "binding": "gắn với: {target}",
+                "removeTitle": "Gỡ liên kết",
+                "remove": "Gỡ",
+                "targetAgent": "Tác nhân"
             }
         },
         "runsPage": {

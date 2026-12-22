@@ -16,6 +16,7 @@ describeAreaStrings({
         'settings.toast',
         'activity',
         'agentInbox',
+        'skillBindings',
     ],
     sameInEveryLocale: ['agentInbox.recipientsExample'],
     sameAsEnglishIn: {
@@ -38,6 +39,7 @@ describeAreaStrings({
         'settings.form.model': ['id', 'nl', 'pl', 'tr'],
         'settings.form.name': ['de'],
         'settings.form.runtime': ['id', 'nl'],
+        'skillBindings.targetAgent': ['de', 'fr', 'nl', 'pl'],
     },
     numericValues: { count: 3, total: 40 },
     requirePluralForms: true,

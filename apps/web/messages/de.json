@@ -2197,6 +2197,16 @@
                     "bodyRequired": "Ein Nachrichtentext ist erforderlich.",
                     "sendFailed": "Senden fehlgeschlagen. Bitte versuchen Sie es erneut."
                 }
+            },
+            "skillBindings": {
+                "title": "Fähigkeiten",
+                "count": "{count, plural, one {# aktive Bindung} other {# aktive Bindungen}}",
+                "empty": "Noch keine Fähigkeiten gebunden. Binden Sie eine Fähigkeit auf ihrer Detailseite an diesen Agenten.",
+                "priority": "Priorität {priority}",
+                "binding": "Bindung: {target}",
+                "removeTitle": "Bindung entfernen",
+                "remove": "Entfernen",
+                "targetAgent": "Agent"
             }
         },
         "runsPage": {

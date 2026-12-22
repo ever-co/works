@@ -2166,6 +2166,16 @@
                     "bodyRequired": "Een berichttekst is verplicht.",
                     "sendFailed": "Verzenden mislukt. Probeer het opnieuw."
                 }
+            },
+            "skillBindings": {
+                "title": "Vaardigheden",
+                "count": "{count, plural, one {# actieve koppeling} other {# actieve koppelingen}}",
+                "empty": "Nog geen vaardigheden gekoppeld. Koppel een vaardigheid aan deze agent via de detailpagina van die vaardigheid.",
+                "priority": "prioriteit {priority}",
+                "binding": "koppeling: {target}",
+                "removeTitle": "Koppeling verwijderen",
+                "remove": "Verwijderen",
+                "targetAgent": "Agent"
             }
         },
         "runsPage": {

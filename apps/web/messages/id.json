@@ -2166,6 +2166,16 @@
                     "bodyRequired": "Isi pesan wajib diisi.",
                     "sendFailed": "Gagal mengirim. Coba lagi."
                 }
+            },
+            "skillBindings": {
+                "title": "Keterampilan",
+                "count": "{count, plural, other {# ikatan aktif}}",
+                "empty": "Belum ada keterampilan yang terikat. Ikat keterampilan ke agen ini dari halaman detail keterampilan.",
+                "priority": "prioritas {priority}",
+                "binding": "ikatan: {target}",
+                "removeTitle": "Hapus ikatan",
+                "remove": "Hapus",
+                "targetAgent": "Agen"
             }
         },
         "runsPage": {

@@ -2166,6 +2166,16 @@
                     "bodyRequired": "Mesaj metni gerekli.",
                     "sendFailed": "Gönderilemedi. Tekrar deneyin."
                 }
+            },
+            "skillBindings": {
+                "title": "Yetenekler",
+                "count": "{count, plural, one {# etkin bağ} other {# etkin bağ}}",
+                "empty": "Henüz bağlı yetenek yok. Yeteneğin ayrıntı sayfasından bu ajana bir yetenek bağlayın.",
+                "priority": "öncelik {priority}",
+                "binding": "bağ: {target}",
+                "removeTitle": "Bağı kaldır",
+                "remove": "Kaldır",
+                "targetAgent": "Ajan"
             }
         },
         "runsPage": {

@@ -2166,6 +2166,16 @@
                     "bodyRequired": "Il testo del messaggio è obbligatorio.",
                     "sendFailed": "Invio non riuscito. Riprova."
                 }
+            },
+            "skillBindings": {
+                "title": "Competenze",
+                "count": "{count, plural, one {# associazione attiva} other {# associazioni attive}}",
+                "empty": "Nessuna competenza ancora associata. Associa una competenza a questo agente dalla pagina dei dettagli della competenza.",
+                "priority": "priorità {priority}",
+                "binding": "associazione: {target}",
+                "removeTitle": "Rimuovi associazione",
+                "remove": "Rimuovi",
+                "targetAgent": "Agente"
             }
         },
         "runsPage": {

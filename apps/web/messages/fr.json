@@ -2197,6 +2197,16 @@
                     "bodyRequired": "Le corps du message est obligatoire.",
                     "sendFailed": "L'envoi a échoué. Veuillez réessayer."
                 }
+            },
+            "skillBindings": {
+                "title": "Compétences",
+                "count": "{count, plural, one {# rattachement actif} other {# rattachements actifs}}",
+                "empty": "Aucune compétence rattachée pour l'instant. Rattachez une compétence à cet agent depuis la page de détail de la compétence.",
+                "priority": "priorité {priority}",
+                "binding": "rattachement : {target}",
+                "removeTitle": "Retirer le rattachement",
+                "remove": "Retirer",
+                "targetAgent": "Agent"
             }
         },
         "runsPage": {

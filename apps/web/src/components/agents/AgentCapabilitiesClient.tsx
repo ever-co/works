@@ -25,7 +25,7 @@ import { ROUTES } from '@/lib/constants';
 // 'use client' module takes a VALUE from one. Types are erased, so these
 // three imports are safe; the runtime calls all go through the Server
 // Actions imported below.
-import type { Agent, AgentPermissions } from '@/lib/api/agents';
+import type { Agent } from '@/lib/api/agents';
 import type { AgentMcpServerState } from '@/lib/api/mcp-connections';
 import type { AgentRepoDto } from '@/lib/api/repo-connections';
 import { listAgentSkillsAction, updateAgentAction } from '@/app/actions/agents';
@@ -45,6 +45,7 @@ import type { AgentFleetData } from './agent-fleet.shared';
 import { AgentFleetToolsSection } from './AgentFleetToolsSection';
 import type { AgentFleetToolsData } from './agent-fleet-tools.shared';
 import { AgentAccessLevelsSection } from './AgentAccessLevelsSection';
+import { AGENT_PERMISSION_KEYS } from './agent-permissions.shared';
 import type { AgentAccessLevelRow } from './agent-access-levels.shared';
 import {
     bindSkillToAgentAction,
@@ -152,18 +153,6 @@ interface Props {
     fleetTools?: AgentFleetToolsData;
 }
 
-/** Same labels the Settings tab uses for the 8 flags. */
-const permissionLabels: Array<{ key: keyof AgentPermissions; label: string }> = [
-    { key: 'canCreateAgents', label: 'Create agents' },
-    { key: 'canAssignTasks', label: 'Assign tasks' },
-    { key: 'canEditSkills', label: 'Edit skills' },
-    { key: 'canEditAgentFiles', label: 'Edit instructions' },
-    { key: 'canSpend', label: 'Spend budget' },
-    { key: 'canCommitToRepo', label: 'Commit to repo' },
-    { key: 'canOpenPullRequests', label: 'Open pull requests' },
-    { key: 'canCallExternalTools', label: 'Call external tools' },
-];
-
 const INIT_SCRIPT_MAX_BYTES = 16 * 1024;
 
 function byteLength(value: string): number {
@@ -187,6 +176,8 @@ export function AgentCapabilitiesClient({
     fleetTools = null,
 }: Props) {
     const t = useTranslations('dashboard.agentsPage.capabilities');
+    const tPermissions = useTranslations('dashboard.agentsPage.permissions');
+    const tSkills = useTranslations('dashboard.agentsPage.skillBindings');
     const router = useRouter();
     const [caps, setCaps] = useState(initialCapabilities);
     const [boundSkills, setBoundSkills] = useState(initialBoundSkills);
@@ -620,12 +611,12 @@ export function AgentCapabilitiesClient({
                     </Link>
                 </div>
                 <div className="p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-1">
-                    {permissionLabels.map(({ key, label }) => (
+                    {AGENT_PERMISSION_KEYS.map((key) => (
                         <Switch
                             key={key}
                             checked={Boolean(caps.permissions[key])}
                             disabled
-                            label={label}
+                            label={tPermissions(key)}
                             data-testid={`capabilities-permission-${key}`}
                         />
                     ))}
@@ -676,7 +667,7 @@ export function AgentCapabilitiesClient({
                                     </span>
                                 </div>
                                 <div className="mt-0.5 text-[11px] text-text-muted dark:text-text-muted-dark">
-                                    priority {row.priority}
+                                    {tSkills('priority', { priority: row.priority })}
                                 </div>
                             </div>
                             <Switch
@@ -702,7 +693,7 @@ export function AgentCapabilitiesClient({
                                     </span>
                                 </div>
                                 <div className="mt-0.5 text-[11px] text-text-muted dark:text-text-muted-dark">
-                                    priority {row.priority}
+                                    {tSkills('priority', { priority: row.priority })}
                                 </div>
                             </div>
                             <span className="inline-flex items-center rounded-full bg-primary/10 text-primary px-2 py-0.5 text-[11px] shrink-0">

@@ -2166,6 +2166,16 @@
                     "bodyRequired": "메시지 본문을 입력하세요.",
                     "sendFailed": "보내지 못했습니다. 다시 시도하세요."
                 }
+            },
+            "skillBindings": {
+                "title": "기술",
+                "count": "{count, plural, other {활성 연결 #개}}",
+                "empty": "아직 연결된 기술이 없습니다. 기술 세부 정보 페이지에서 이 에이전트에 기술을 연결하세요.",
+                "priority": "우선순위 {priority}",
+                "binding": "연결 대상: {target}",
+                "removeTitle": "연결 제거",
+                "remove": "제거",
+                "targetAgent": "에이전트"
             }
         },
         "runsPage": {

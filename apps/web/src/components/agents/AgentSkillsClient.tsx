@@ -1,10 +1,12 @@
 'use client';
 
 import { useState, useTransition } from 'react';
+import { useTranslations } from 'next-intl';
 import { Sparkles, Trash2 } from 'lucide-react';
 import { listAgentSkillsAction } from '@/app/actions/agents';
 import { deleteBindingAction } from '@/app/actions/skills';
 import { Button } from '@/components/ui/button';
+import { AGENT_SCOPE_KEY } from './agent-card.shared';
 
 interface BoundSkill {
     bindingId: string;
@@ -18,7 +20,13 @@ interface Props {
     initial: { data: BoundSkill[] };
 }
 
+function isScope(targetType: string): targetType is keyof typeof AGENT_SCOPE_KEY {
+    return Object.hasOwn(AGENT_SCOPE_KEY, targetType);
+}
+
 export function AgentSkillsClient({ agentId, initial }: Props) {
+    const t = useTranslations('dashboard.agentsPage.skillBindings');
+    const tCard = useTranslations('dashboard.agentsPage.card');
     const [rows, setRows] = useState(initial.data);
     const [pending, startTransition] = useTransition();
     const [removingId, setRemovingId] = useState<string | null>(null);
@@ -38,18 +46,24 @@ export function AgentSkillsClient({ agentId, initial }: Props) {
         });
     };
 
+    const targetLabel = (targetType: string): string => {
+        if (targetType === 'agent') return t('targetAgent');
+        if (isScope(targetType)) return tCard(AGENT_SCOPE_KEY[targetType]);
+        return targetType;
+    };
+
     return (
         <div className="p-6 max-w-screen-2xl mx-auto space-y-4">
             <header className="flex items-center justify-between">
-                <h2 className="text-sm font-medium text-text dark:text-text-dark">Skills</h2>
+                <h2 className="text-sm font-medium text-text dark:text-text-dark">{t('title')}</h2>
                 <p className="text-xs text-text-muted dark:text-text-muted-dark">
-                    {rows.length} active binding{rows.length === 1 ? '' : 's'}
+                    {t('count', { count: rows.length })}
                 </p>
             </header>
             <section className="rounded-xl border border-border/60 dark:border-border-dark/60 bg-card dark:bg-card-primary-dark divide-y divide-border/40 dark:divide-border-dark/40">
                 {rows.length === 0 ? (
                     <div className="p-6 text-center text-xs text-text-muted dark:text-text-muted-dark">
-                        No skills bound yet. Bind a Skill to this Agent from the Skills detail page.
+                        {t('empty')}
                     </div>
                 ) : (
                     rows.map((r) => (
@@ -63,8 +77,10 @@ export function AgentSkillsClient({ agentId, initial }: Props) {
                                     </span>
                                 </div>
                                 <div className="mt-0.5 flex items-center gap-3 text-[11px] text-text-muted dark:text-text-muted-dark">
-                                    <span>priority {r.priority}</span>
-                                    <span>· {r.targetType} binding</span>
+                                    <span>{t('priority', { priority: r.priority })}</span>
+                                    <span>
+                                        · {t('binding', { target: targetLabel(r.targetType) })}
+                                    </span>
                                 </div>
                             </div>
                             <Button
@@ -73,10 +89,10 @@ export function AgentSkillsClient({ agentId, initial }: Props) {
                                 onClick={() => removeBinding(r.bindingId)}
                                 disabled={pending && removingId === r.bindingId}
                                 className="text-danger hover:text-danger gap-1.5"
-                                title="Remove binding"
+                                title={t('removeTitle')}
                             >
                                 <Trash2 className="w-3.5 h-3.5" />
-                                {pending && removingId === r.bindingId ? '…' : 'Remove'}
+                                {pending && removingId === r.bindingId ? '…' : t('remove')}
                             </Button>
                         </article>
                     ))

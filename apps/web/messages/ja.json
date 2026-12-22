@@ -2166,6 +2166,16 @@
                     "bodyRequired": "メッセージ本文を入力してください。",
                     "sendFailed": "送信に失敗しました。もう一度お試しください。"
                 }
+            },
+            "skillBindings": {
+                "title": "スキル",
+                "count": "{count, plural, other {有効なバインド # 件}}",
+                "empty": "バインドされたスキルはまだありません。スキルの詳細ページから、このエージェントにスキルをバインドしてください。",
+                "priority": "優先度 {priority}",
+                "binding": "バインド先: {target}",
+                "removeTitle": "バインドを解除",
+                "remove": "解除",
+                "targetAgent": "エージェント"
             }
         },
         "runsPage": {
