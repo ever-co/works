@@ -141,18 +141,14 @@ describe('AgentScheduleDispatcherService: a cadence saved while a refused claim 
             );
         });
 
-        it('gives an Agent its failures had stopped no slot, whatever its cadence became', async () => {
-            agentRepo.findById
-                .mockResolvedValueOnce(
-                    agentWith({
-                        status: AgentStatus.ERROR,
-                        heartbeatCadence: 'manual',
-                        nextHeartbeatAt: null,
-                    }),
-                )
-                .mockResolvedValueOnce(
-                    agentWith({ status: AgentStatus.RUNNING, heartbeatCadence: DAILY }),
-                );
+        it('gives an Agent its failures had stopped no slot, without reading it again', async () => {
+            agentRepo.findById.mockResolvedValue(
+                agentWith({
+                    status: AgentStatus.ERROR,
+                    heartbeatCadence: 'manual',
+                    nextHeartbeatAt: null,
+                }),
+            );
             agentRepo.tryClaimForManualRun.mockResolvedValue({
                 priorStatus: AgentStatus.ERROR,
                 priorNextHeartbeatAt: null,
@@ -165,6 +161,7 @@ describe('AgentScheduleDispatcherService: a cadence saved while a refused claim 
                 { priorStatus: AgentStatus.ERROR, priorNextHeartbeatAt: null },
                 'dispatch-failed',
             );
+            expect(agentRepo.findById).toHaveBeenCalledTimes(1);
         });
     });
 });
