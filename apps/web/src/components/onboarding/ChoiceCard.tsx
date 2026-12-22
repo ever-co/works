@@ -25,7 +25,7 @@ const BADGE_CLASSES: Record<OnboardingCardBadge, string> = {
         'bg-primary/10 text-primary dark:bg-primary/20 dark:text-primary-foreground border-primary/30',
     byok: 'bg-surface-secondary dark:bg-surface-secondary-dark text-text-secondary dark:text-text-secondary-dark border-border dark:border-border-dark',
     planned:
-        'bg-warning/10 text-warning border-warning/30 dark:bg-warning/20 dark:text-warning-foreground',
+        'bg-warning/10 text-warning border-warning/30 dark:bg-warning/20',
 };
 
 /**
