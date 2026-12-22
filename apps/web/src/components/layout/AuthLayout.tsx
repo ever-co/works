@@ -83,7 +83,7 @@ function BenefitCarousel({ items }: { items: BenefitItem[] }) {
                 }}
             >
                 <div
-                    className={`w-10 h-10 absolute rounded-xl top-1.5 right-1.5 flex items-center justify-center border mb-4 ${c.icon}`}
+                    className={`w-10 h-10 absolute rounded-xl top-1.5 end-1.5 flex items-center justify-center border mb-4 ${c.icon}`}
                 >
                     {React.createElement(item.icon, { size: 20, strokeWidth: 1.5 })}
                 </div>
@@ -236,7 +236,7 @@ export function AuthLayout({
     subtitle,
     formWidth = 'lg:w-1/2',
     innerMaxWidth = 'max-w-md',
-    mLeft = 'lg:ml-10',
+    mLeft = 'lg:ms-10',
 }: AuthLayoutProps) {
     const t = useTranslations('layout.auth');
 
@@ -263,7 +263,7 @@ export function AuthLayout({
 
                 {/* ── Right side – animated work showcase ── */}
                 <div
-                    className={`hidden lg:flex lg:fixed lg:top-0 lg:right-0 lg:h-screen lg:w-1/2 overflow-hidden items-center justify-center px-10`}
+                    className={`hidden lg:flex lg:fixed lg:top-0 lg:end-0 lg:h-screen lg:w-1/2 overflow-hidden items-center justify-center px-10`}
                 >
                     {/* solid background */}
                     <div className="absolute inset-0 bg-auth-bg dark:bg-auth-bg/90" />
