@@ -74,9 +74,9 @@
     --color-card-hover-dark: #334155;
     --color-card-border-dark: #232f43;
 
-    /* Primary for links and icons on dark surfaces: #2563eb is 2.8:1 to 3.8:1 there,
-       #7094ef is 5.0:1 to 6.8:1. Fills under white text keep `primary`. */
-    --color-primary-dark: var(--color-primary-400);
+    /* `primary` already turns lighter in dark mode (`.dark` sets `--primary`), so the dark
+       half of a `text-primary dark:text-primary-dark` pair is the same colour. */
+    --color-primary-dark: var(--color-primary);
 
     --color-text-dark: #e2e8f0;
     --color-text-secondary-dark: #9ca3af;
