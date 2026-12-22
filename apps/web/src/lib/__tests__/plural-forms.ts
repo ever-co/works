@@ -31,6 +31,10 @@ export function missingPluralForms(message: string, locale: string): string[] {
     const missing = new Set<string>();
     for (const start of message.matchAll(/\{\s*[A-Za-z0-9_]+\s*,\s*plural\s*,/g)) {
         const names = optionNames(message, start.index + start[0].length);
+        // Every plural needs "other", which Polish, Russian and Ukrainian use for fractions only.
+        if (!names.includes('other')) {
+            missing.add('other');
+        }
         for (const sample of PLURAL_SAMPLES) {
             const form = rules.select(sample);
             const isWritten = names.includes(form) || names.includes(`=${sample}`);

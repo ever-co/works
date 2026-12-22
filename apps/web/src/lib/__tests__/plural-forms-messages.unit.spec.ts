@@ -30,7 +30,10 @@ describe('plural forms', () => {
 
     it.each([
         ['ru', '{count, plural, one {# файл} other {# файлов}}', ['many', 'few']],
+        ['pl', '{count, plural, one {# plik} few {# pliki} many {# plików}}', ['other']],
+        // French counts zero as "one", so only the first text lacks a form.
         ['fr', '{count, plural, =1 {1 fichier} other {# fichiers}}', ['one']],
+        ['fr', '{count, plural, =0 {Aucun} =1 {1 fichier} other {# fichiers}}', []],
         ['en', '{count, plural, =0 {No files} =1 {1 file} other {# files}}', []],
         ['ja', '{count, plural, other {# 件}}', []],
     ])('finds the forms a %s text lacks', (locale, message, expected) => {
