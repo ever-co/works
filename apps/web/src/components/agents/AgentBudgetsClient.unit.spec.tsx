@@ -30,10 +30,10 @@ const initial: AgentBudgetSnapshot = {
 
 const getBudget = vi.mocked(getAgentBudgetAction);
 
+/** Clicks, then lets the read the click started settle before the test looks. */
 async function click(name: string) {
-    await act(async () => {
-        fireEvent.click(screen.getByRole('button', { name }));
-    });
+    fireEvent.click(screen.getByRole('button', { name }));
+    await act(() => Promise.resolve());
 }
 
 describe('AgentBudgetsClient', () => {

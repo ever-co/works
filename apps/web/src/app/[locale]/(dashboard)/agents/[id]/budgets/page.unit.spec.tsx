@@ -3,17 +3,17 @@ import { render } from '@testing-library/react';
 
 const { getAgent, getBudget, budgetsClient, FakeApiResponseError } = vi.hoisted(() => {
     class FakeApiResponseError extends Error {
-        constructor(
-            message: string,
-            public readonly statusCode: number,
-        ) {
+        readonly statusCode: number;
+
+        constructor(message: string, statusCode: number) {
             super(message);
+            this.statusCode = statusCode;
         }
     }
     return {
         getAgent: vi.fn(),
         getBudget: vi.fn(),
-        budgetsClient: vi.fn((_props: Record<string, unknown>) => null),
+        budgetsClient: vi.fn<(props: Record<string, unknown>) => null>(() => null),
         FakeApiResponseError,
     };
 });
