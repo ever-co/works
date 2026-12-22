@@ -3637,6 +3637,13 @@
         "activity": {
             "title": "Registro Attività",
             "subtitle": "Monitora tutte le operazioni nei tuoi lavori",
+            "viewToggle": {
+                "log": "Registro",
+                "schedules": "Pianificazioni",
+                "feed": "Feed live",
+                "runs": "Esecuzioni",
+                "sessions": "Sessioni"
+            },
             "loading": "Caricamento...",
             "fetchFailed": "Impossibile caricare le attività",
             "exportFailed": "Impossibile esportare il registro attività",
@@ -3942,9 +3949,12 @@
                     "cancelled": "Annullato"
                 }
             },
-            "viewToggle": {
-                "log": "Log",
-                "schedules": "Pianificazioni"
+            "shortcuts": {
+                "switchView": "Cambia vista"
+            },
+            "logHeading": {
+                "title": "Registro attività",
+                "subtitle": "Tutto ciò che la piattaforma ha registrato, dal più recente."
             }
         },
         "feed": {

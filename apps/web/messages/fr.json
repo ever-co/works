@@ -3861,12 +3861,15 @@
             }
         },
         "activity": {
-            "viewToggle": {
-                "log": "Journal",
-                "schedules": "Planifications"
-            },
             "title": "Activité",
             "subtitle": "Suivez toutes les opérations sur vos travaux",
+            "viewToggle": {
+                "log": "Journal",
+                "schedules": "Planifications",
+                "feed": "Fil en direct",
+                "runs": "Exécutions",
+                "sessions": "Sessions"
+            },
             "loading": "Chargement...",
             "fetchFailed": "Échec du chargement des activités",
             "exportFailed": "Échec de l'exportation du journal d'activité",
@@ -4171,6 +4174,13 @@
                     "failed": "Échoué",
                     "cancelled": "Annulé"
                 }
+            },
+            "shortcuts": {
+                "switchView": "Changer de vue"
+            },
+            "logHeading": {
+                "title": "Journal d’activité",
+                "subtitle": "Tout ce que la plateforme a enregistré, du plus récent au plus ancien."
             }
         },
         "feed": {

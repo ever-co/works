@@ -3637,6 +3637,13 @@
         "activity": {
             "title": "Nhật ký Hoạt động",
             "subtitle": "Theo dõi tất cả các hoạt động trên các công việc của bạn",
+            "viewToggle": {
+                "log": "Nhật ký",
+                "schedules": "Lịch trình",
+                "feed": "Bảng tin trực tiếp",
+                "runs": "Lượt chạy",
+                "sessions": "Phiên"
+            },
             "loading": "Đang tải...",
             "fetchFailed": "Không tải được hoạt động",
             "exportFailed": "Không xuất được nhật ký hoạt động",
@@ -3942,9 +3949,12 @@
                     "cancelled": "Đã hủy"
                 }
             },
-            "viewToggle": {
-                "log": "Nhật ký",
-                "schedules": "Lịch trình"
+            "shortcuts": {
+                "switchView": "Chuyển chế độ xem"
+            },
+            "logHeading": {
+                "title": "Nhật ký Hoạt động",
+                "subtitle": "Mọi thứ nền tảng đã ghi lại, mới nhất trước."
             }
         },
         "feed": {

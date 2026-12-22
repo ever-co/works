@@ -3637,6 +3637,13 @@
         "activity": {
             "title": "Dziennik aktywności",
             "subtitle": "Śledź wszystkie operacje w swoich pracach",
+            "viewToggle": {
+                "log": "Dziennik",
+                "schedules": "Harmonogramy",
+                "feed": "Strumień na żywo",
+                "runs": "Uruchomienia",
+                "sessions": "Sesje"
+            },
             "loading": "Ładowanie…",
             "fetchFailed": "Nie udało się załadować aktywności",
             "exportFailed": "Nie udało się wyeksportować dziennika aktywności",
@@ -3942,9 +3949,12 @@
                     "cancelled": "Anulowane"
                 }
             },
-            "viewToggle": {
-                "log": "Dziennik",
-                "schedules": "Harmonogramy"
+            "shortcuts": {
+                "switchView": "Przełącz widok"
+            },
+            "logHeading": {
+                "title": "Dziennik aktywności",
+                "subtitle": "Wszystko, co zarejestrowała platforma, od najnowszych."
             }
         },
         "feed": {

@@ -3637,6 +3637,13 @@
         "activity": {
             "title": "Etkinlik Günlüğü",
             "subtitle": "İşlerinizdeki tüm işlemleri izleyin",
+            "viewToggle": {
+                "log": "Günlük",
+                "schedules": "Zamanlamalar",
+                "feed": "Canlı Akış",
+                "runs": "Çalıştırmalar",
+                "sessions": "Oturumlar"
+            },
             "loading": "Yükleniyor...",
             "fetchFailed": "Etkinlikler yüklenemedi",
             "exportFailed": "Etkinlik günlüğü dışa aktarılamadı",
@@ -3942,9 +3949,12 @@
                     "cancelled": "İptal edildi"
                 }
             },
-            "viewToggle": {
-                "log": "Günlük",
-                "schedules": "Zamanlamalar"
+            "shortcuts": {
+                "switchView": "Görünümü değiştir"
+            },
+            "logHeading": {
+                "title": "Etkinlik günlüğü",
+                "subtitle": "Platformun kaydettiği her şey, en yeniden eskiye."
             }
         },
         "feed": {

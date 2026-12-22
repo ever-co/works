@@ -3861,12 +3861,15 @@
             }
         },
         "activity": {
-            "viewToggle": {
-                "log": "السجل",
-                "schedules": "الجداول الزمنية"
-            },
             "title": "النشاط",
             "subtitle": "تتبع جميع العمليات عبر أعمالك",
+            "viewToggle": {
+                "log": "السجل",
+                "schedules": "الجداول الزمنية",
+                "feed": "التحديثات المباشرة",
+                "runs": "التشغيلات",
+                "sessions": "الجلسات"
+            },
             "loading": "جار التحميل...",
             "fetchFailed": "فشل في تحميل الأنشطة",
             "exportFailed": "فشل في تصدير سجل النشاط",
@@ -4171,6 +4174,13 @@
                     "failed": "فشل",
                     "cancelled": "ملغي"
                 }
+            },
+            "shortcuts": {
+                "switchView": "تبديل العرض"
+            },
+            "logHeading": {
+                "title": "سجل النشاط",
+                "subtitle": "كل ما سجّلته المنصة، الأحدث أولًا."
             }
         },
         "feed": {

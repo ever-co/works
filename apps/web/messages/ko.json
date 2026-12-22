@@ -3637,6 +3637,13 @@
         "activity": {
             "title": "활동 로그",
             "subtitle": "워크 전반의 모든 작업 추적",
+            "viewToggle": {
+                "log": "로그",
+                "schedules": "일정",
+                "feed": "실시간 피드",
+                "runs": "실행 기록",
+                "sessions": "세션"
+            },
             "loading": "로딩 중...",
             "fetchFailed": "활동 로드 실패",
             "exportFailed": "활동 로그 내보내기 실패",
@@ -3942,9 +3949,12 @@
                     "cancelled": "취소됨"
                 }
             },
-            "viewToggle": {
-                "log": "로그",
-                "schedules": "일정"
+            "shortcuts": {
+                "switchView": "보기 전환"
+            },
+            "logHeading": {
+                "title": "활동 로그",
+                "subtitle": "플랫폼이 기록한 모든 내용을 최신순으로 표시합니다."
             }
         },
         "feed": {

@@ -3637,6 +3637,13 @@
         "activity": {
             "title": "アクティビティログ",
             "subtitle": "ワーク全体のすべての操作を追跡",
+            "viewToggle": {
+                "log": "ログ",
+                "schedules": "スケジュール",
+                "feed": "ライブフィード",
+                "runs": "実行履歴",
+                "sessions": "セッション"
+            },
             "loading": "読み込み中...",
             "fetchFailed": "アクティビティの読み込みに失敗しました",
             "exportFailed": "アクティビティログのエクスポートに失敗しました",
@@ -3942,9 +3949,12 @@
                     "cancelled": "キャンセル"
                 }
             },
-            "viewToggle": {
-                "log": "ログ",
-                "schedules": "スケジュール"
+            "shortcuts": {
+                "switchView": "表示を切り替え"
+            },
+            "logHeading": {
+                "title": "アクティビティログ",
+                "subtitle": "プラットフォームが記録したすべての内容を新しい順に表示します。"
             }
         },
         "feed": {

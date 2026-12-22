@@ -3637,6 +3637,13 @@
         "activity": {
             "title": "Log Aktivitas",
             "subtitle": "Lacak semua operasi di seluruh karya Anda",
+            "viewToggle": {
+                "log": "Log",
+                "schedules": "Jadwal",
+                "feed": "Feed Langsung",
+                "runs": "Eksekusi",
+                "sessions": "Sesi"
+            },
             "loading": "Memuat...",
             "fetchFailed": "Gagal memuat aktivitas",
             "exportFailed": "Gagal mengekspor log aktivitas",
@@ -3942,9 +3949,12 @@
                     "cancelled": "Dibatalkan"
                 }
             },
-            "viewToggle": {
-                "log": "Log",
-                "schedules": "Jadwal"
+            "shortcuts": {
+                "switchView": "Ganti tampilan"
+            },
+            "logHeading": {
+                "title": "Log aktivitas",
+                "subtitle": "Semua yang dicatat platform, dari yang paling baru."
             }
         },
         "feed": {

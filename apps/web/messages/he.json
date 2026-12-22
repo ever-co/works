@@ -3861,12 +3861,15 @@
             }
         },
         "activity": {
-            "viewToggle": {
-                "log": "יומן",
-                "schedules": "תזמונים"
-            },
             "title": "פעילות",
             "subtitle": "עקוב אחר כל הפעולות בעבודות שלך",
+            "viewToggle": {
+                "log": "יומן",
+                "schedules": "תזמונים",
+                "feed": "פיד חי",
+                "runs": "הרצות",
+                "sessions": "הפעלות"
+            },
             "loading": "טוען...",
             "fetchFailed": "נכשל בטעינת הפעילויות",
             "exportFailed": "נכשל ביצוא יומן הפעילות",
@@ -4171,6 +4174,13 @@
                     "failed": "נכשל",
                     "cancelled": "בוטל"
                 }
+            },
+            "shortcuts": {
+                "switchView": "החלפת תצוגה"
+            },
+            "logHeading": {
+                "title": "יומן פעילות",
+                "subtitle": "כל מה שהפלטפורמה תיעדה, מהחדש לישן."
             }
         },
         "feed": {

@@ -3861,12 +3861,15 @@
             }
         },
         "activity": {
-            "viewToggle": {
-                "log": "Protokoll",
-                "schedules": "Zeitpläne"
-            },
             "title": "Aktivität",
             "subtitle": "Verfolgen Sie alle Vorgänge in Ihren Werken",
+            "viewToggle": {
+                "log": "Protokoll",
+                "schedules": "Zeitpläne",
+                "feed": "Live-Feed",
+                "runs": "Ausführungen",
+                "sessions": "Sitzungen"
+            },
             "loading": "Laden…",
             "fetchFailed": "Aktivitäten konnten nicht geladen werden",
             "exportFailed": "Export des Aktivitätsprotokolls fehlgeschlagen",
@@ -4171,6 +4174,13 @@
                     "failed": "Fehlgeschlagen",
                     "cancelled": "Abgebrochen"
                 }
+            },
+            "shortcuts": {
+                "switchView": "Ansicht wechseln"
+            },
+            "logHeading": {
+                "title": "Aktivitätsprotokoll",
+                "subtitle": "Alles, was die Plattform aufgezeichnet hat, das Neueste zuerst."
             }
         },
         "feed": {

@@ -3861,12 +3861,15 @@
             }
         },
         "activity": {
-            "viewToggle": {
-                "log": "Registro",
-                "schedules": "Programaciones"
-            },
             "title": "Actividad",
             "subtitle": "Sigue todas las operaciones en tus trabajos",
+            "viewToggle": {
+                "log": "Registro",
+                "schedules": "Programaciones",
+                "feed": "Feed en vivo",
+                "runs": "Ejecuciones",
+                "sessions": "Sesiones"
+            },
             "loading": "Cargando...",
             "fetchFailed": "Error al cargar actividades",
             "exportFailed": "Error al exportar registro de actividad",
@@ -4171,6 +4174,13 @@
                     "failed": "Fallido",
                     "cancelled": "Cancelado"
                 }
+            },
+            "shortcuts": {
+                "switchView": "Cambiar de vista"
+            },
+            "logHeading": {
+                "title": "Registro de actividad",
+                "subtitle": "Todo lo que la plataforma ha registrado, de lo más reciente a lo más antiguo."
             }
         },
         "feed": {

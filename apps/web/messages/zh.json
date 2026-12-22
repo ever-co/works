@@ -3637,6 +3637,13 @@
         "activity": {
             "title": "活动日志",
             "subtitle": "跟踪您的作品中的所有操作",
+            "viewToggle": {
+                "log": "日志",
+                "schedules": "计划任务",
+                "feed": "实时动态",
+                "runs": "运行记录",
+                "sessions": "会话"
+            },
             "loading": "加载中...",
             "fetchFailed": "加载活动失败",
             "exportFailed": "导出活动日志失败",
@@ -3942,9 +3949,12 @@
                     "cancelled": "已取消"
                 }
             },
-            "viewToggle": {
-                "log": "日志",
-                "schedules": "计划任务"
+            "shortcuts": {
+                "switchView": "切换视图"
+            },
+            "logHeading": {
+                "title": "活动日志",
+                "subtitle": "平台记录的所有内容，最新的在前。"
             }
         },
         "feed": {

@@ -3637,6 +3637,13 @@
         "activity": {
             "title": "Activiteitenlogboek",
             "subtitle": "Volg alle bewerkingen in je werken",
+            "viewToggle": {
+                "log": "Logboek",
+                "schedules": "Planningen",
+                "feed": "Livefeed",
+                "runs": "Runs",
+                "sessions": "Sessies"
+            },
             "loading": "Laden...",
             "fetchFailed": "Kon activiteiten niet laden",
             "exportFailed": "Kon activiteitenlogboek niet exporteren",
@@ -3942,9 +3949,12 @@
                     "cancelled": "Geannuleerd"
                 }
             },
-            "viewToggle": {
-                "log": "Logboek",
-                "schedules": "Planningen"
+            "shortcuts": {
+                "switchView": "Weergave wisselen"
+            },
+            "logHeading": {
+                "title": "Activiteitenlogboek",
+                "subtitle": "Alles wat het platform heeft vastgelegd, nieuwste eerst."
             }
         },
         "feed": {
