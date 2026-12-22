@@ -647,6 +647,110 @@ describe('SettingsSchemaValidatorService', () => {
     // CodeQL js/resource-exhaustion-from-deep-object-traversal: settings are a
     // request body, and Ajv runs with `allErrors: true`, so it walks the whole
     // value and reports one error per offending element.
+    describe('a wrong choice of a setting with labelled choices', () => {
+        const databaseChoices = labeledChoices([
+            { value: 'managed', label: 'Managed database' },
+            { value: 'custom', label: 'My own database' },
+        ]);
+        const oneOfError = '/choice: must match exactly one schema in oneOf';
+
+        function errorsFor(settings: Record<string, unknown>, property: JsonSchema): string[] {
+            const schema: JsonSchema = { type: 'object', properties: { choice: property } };
+            return service.validateSettings(settings, schema, 'global').errors;
+        }
+
+        it('answers one error, with the allowed values', () => {
+            const property: JsonSchema = { type: 'string', ...databaseChoices };
+
+            const errors = errorsFor({ choice: 'shared' }, property);
+
+            expect(errors).toEqual([
+                '/choice: must be equal to one of the allowed values. Allowed values: managed, custom',
+            ]);
+        });
+
+        it('keeps the other errors of the same setting', () => {
+            const property: JsonSchema = { type: 'string', ...databaseChoices };
+
+            const errors = errorsFor({ choice: 7 }, property);
+
+            expect(errors).toHaveLength(2);
+            expect(errors).toContain('/choice: must be string (expected string)');
+        });
+
+        it('answers one error for each wrong item of a list', () => {
+            const items: JsonSchema = { type: 'string', ...databaseChoices };
+
+            const errors = errorsFor(
+                { choice: ['managed', 'shared', 'none'] },
+                { type: 'array', items },
+            );
+
+            expect(errors).toEqual([
+                expect.stringMatching(/^\/choice\/1: .*Allowed values: managed, custom$/),
+                expect.stringMatching(/^\/choice\/2: .*Allowed values: managed, custom$/),
+            ]);
+        });
+
+        it('counts a wrong setting once among the errors it does not list', () => {
+            const property: JsonSchema = { type: 'string', ...databaseChoices };
+            const names = Array.from({ length: 25 }, (_, index) => `choice${index}`);
+            const properties = Object.fromEntries(names.map((name) => [name, property]));
+            const settings = Object.fromEntries(names.map((name) => [name, 'shared']));
+
+            const { errors } = service.validateSettings(
+                settings,
+                { type: 'object', properties },
+                'global',
+            );
+
+            expect(errors).toHaveLength(21);
+            expect(errors.at(-1)).toBe('…and 5 more errors');
+        });
+
+        it('keeps every error of a oneOf whose branches are rules of their own', () => {
+            const errors = errorsFor(
+                { choice: { kind: 'unknown' } },
+                {
+                    type: 'object',
+                    oneOf: [
+                        { properties: { kind: { const: 'github' } }, required: ['kind'] },
+                        { properties: { kind: { const: 'dockerhub' } }, required: ['kind'] },
+                    ],
+                },
+            );
+
+            expect(errors).toEqual([
+                '/choice/kind: must be equal to constant',
+                '/choice/kind: must be equal to constant',
+                oneOfError,
+            ]);
+        });
+
+        it('keeps the oneOf errors beside an enum when a branch is more than a choice', () => {
+            const errors = errorsFor(
+                { choice: 'c' },
+                {
+                    type: 'string',
+                    enum: ['a', 'b'],
+                    oneOf: [{ const: 'a' }, { const: 'b', minLength: 2 }],
+                },
+            );
+
+            expect(errors).toContain(oneOfError);
+            expect(errors).toContain('/choice: must be equal to constant');
+        });
+
+        it('keeps the oneOf errors of labelled choices without an enum', () => {
+            const errors = errorsFor(
+                { choice: 'shared' },
+                { type: 'string', oneOf: databaseChoices.oneOf },
+            );
+
+            expect(errors).toContain(oneOfError);
+        });
+    });
+
     describe('bounded work on a hostile settings body', () => {
         const schema: JsonSchema = {
             type: 'object',

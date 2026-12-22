@@ -3,6 +3,27 @@ import Ajv, { ErrorObject, ValidateFunction } from 'ajv';
 import addFormats from 'ajv-formats';
 import type { JsonSchema } from '@ever-works/plugin';
 
+/** The keywords of one labelled choice; any other makes the branch a rule of its own. */
+const CHOICE_KEYWORDS = ['const', 'title', 'description'];
+
+function isLabelledChoice(branch: JsonSchema): boolean {
+    const keywords = Object.keys(branch);
+    const isOnlyAChoice = keywords.every((keyword) => CHOICE_KEYWORDS.includes(keyword));
+    return isOnlyAChoice && keywords.includes('const');
+}
+
+/** Whether the setting that raised this error lists its choices with labels in `oneOf`. */
+function hasLabelledChoices(error: ErrorObject): boolean {
+    const setting = error.parentSchema as JsonSchema | undefined;
+    if (!setting?.oneOf) return false;
+    return setting.oneOf.every(isLabelledChoice);
+}
+
+/** Names one place of a schema for one value: an array checks each item against the same place. */
+function errorKey(instancePath: string, schemaPath: string): string {
+    return `${instancePath} ${schemaPath}`;
+}
+
 /**
  * Result of a settings validation
  */
@@ -77,6 +98,8 @@ export class SettingsSchemaValidatorService {
             strict: false,
             useDefaults: false,
             coerceTypes: false,
+            // Gives each error the schema it comes from (see withoutRepeatedChoiceErrors).
+            verbose: true,
         });
         addFormats(this.ajv);
     }
@@ -118,10 +141,11 @@ export class SettingsSchemaValidatorService {
         const valid = validate(scopedSettings);
 
         if (!valid && validate.errors) {
+            const found = this.withoutRepeatedChoiceErrors(validate.errors);
             const errors = this.formatErrors(
-                validate.errors.slice(0, SettingsSchemaValidatorService.MAX_REPORTED_ERRORS),
+                found.slice(0, SettingsSchemaValidatorService.MAX_REPORTED_ERRORS),
             );
-            const unreported = validate.errors.length - errors.length;
+            const unreported = found.length - errors.length;
             if (unreported > 0) {
                 errors.push(`…and ${unreported} more errors`);
             }
@@ -419,6 +443,27 @@ export class SettingsSchemaValidatorService {
 
         this.schemaCache.set(cacheKey, validate);
         return validate;
+    }
+
+    /**
+     * A setting with labelled choices states them twice: `enum` holds the
+     * values, `oneOf` gives each one its label. A wrong value then fails both,
+     * with one more error per choice. Only the `enum` error names the allowed
+     * values, so it is the one that stays.
+     */
+    private withoutRepeatedChoiceErrors(errors: ErrorObject[]): ErrorObject[] {
+        const repeatedLists = new Set<string>();
+        for (const error of errors) {
+            const isWrongChoice = error.keyword === 'enum' && hasLabelledChoices(error);
+            if (!isWrongChoice) continue;
+            const settingPath = error.schemaPath.slice(0, -'/enum'.length);
+            repeatedLists.add(errorKey(error.instancePath, `${settingPath}/oneOf`));
+        }
+        if (repeatedLists.size === 0) return errors;
+        return errors.filter((error) => {
+            const listPath = error.schemaPath.replace(/\/oneOf\/\d+\/const$/, '/oneOf');
+            return !repeatedLists.has(errorKey(error.instancePath, listPath));
+        });
     }
 
     /**
