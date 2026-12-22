@@ -28,3 +28,19 @@ export function capInputToCents(value: string): number | null {
     }
     return Math.round(amount * 100);
 }
+
+/**
+ * The API refuses a negative cap, so the field never takes a sign. Without one the
+ * field holds only digits and a decimal point, which read left to right in every
+ * language; a minus sign shows as "5-" on a right-to-left page.
+ */
+const SIGN_KEYS = new Set(['-', '+']);
+
+export function isSignKey(key: string): boolean {
+    return SIGN_KEYS.has(key);
+}
+
+/** A pasted or dropped amount that starts with a minus sign. */
+export function isNegativeInput(value: string): boolean {
+    return value.trim().startsWith('-');
+}

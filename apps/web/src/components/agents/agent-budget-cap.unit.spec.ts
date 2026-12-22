@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { capCentsToInput, capInputToCents } from './agent-budget-cap';
+import { capCentsToInput, capInputToCents, isNegativeInput, isSignKey } from './agent-budget-cap';
 
 describe('capInputToCents', () => {
     it.each([
@@ -27,5 +27,25 @@ describe('capCentsToInput', () => {
 
     it('leaves the field empty when there is no cap', () => {
         expect(capCentsToInput(null)).toBe('');
+    });
+});
+
+describe('isSignKey', () => {
+    it.each(['-', '+'])('refuses the %p key', (key) => {
+        expect(isSignKey(key)).toBe(true);
+    });
+
+    it.each(['5', '.', 'Backspace', 'ArrowDown', 'Tab'])('lets the %p key through', (key) => {
+        expect(isSignKey(key)).toBe(false);
+    });
+});
+
+describe('isNegativeInput', () => {
+    it.each(['-5', ' -0.01', '-'])('spots %p as negative', (value) => {
+        expect(isNegativeInput(value)).toBe(true);
+    });
+
+    it.each(['', '5', '50.00', '0'])('leaves %p alone', (value) => {
+        expect(isNegativeInput(value)).toBe(false);
     });
 });
