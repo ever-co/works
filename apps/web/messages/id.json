@@ -14579,6 +14579,27 @@
         "nav": {
             "label": "Fleet"
         },
+        "hub": {
+            "title": "Fleet",
+            "subtitle": "Komputer tempat Anda menjalankan Ever Works: mana yang aktif, dan mana yang perlu dilihat.",
+            "addComputer": "Tambahkan komputer",
+            "addComputerMenuLabel": "Tambahkan komputer: pilih jenis",
+            "addKinds": {
+                "node": "Komputer (node baris perintah)",
+                "desktopNode": "Aplikasi desktop"
+            },
+            "settings": "Pengaturan Fleet",
+            "tabsLabel": "Fleet",
+            "tabs": {
+                "overview": "Ringkasan",
+                "computers": "Komputer",
+                "sessions": "Sesi",
+                "checkouts": "Checkout",
+                "commands": "Perintah",
+                "usage": "Penggunaan"
+            },
+            "killSwitchNote": "Mengganti nama, memfavoritkan, menjeda, mengosongkan, dan menghapus komputer tetap bisa dilakukan; tindakan langsung pada komputer ditolak sampai penghentian dicabut."
+        },
         "placeholder": {
             "tracker": "Pelacak program",
             "sessions": {
@@ -14689,6 +14710,107 @@
             "limitedMany": "Menunggu batas model direset: yang pertama {cli}, pada {time}",
             "upgradeRequired": "Perlu pembaruan: tidak menerima pekerjaan sampai diperbarui"
         },
+        "fixCommands": {
+            "clearLimitNow": "Hapus batas sekarang",
+            "clearLimitsNow": "Hapus semua batas sekarang",
+            "clearing": "Menghapus…",
+            "cleared": "Batas dihapus. Komputer akan menerima lagi pekerjaan itu mulai laporan berikutnya.",
+            "clearFailed": "Batas tidak dapat dihapus. Coba lagi.",
+            "changeLimits": "Ubah batas",
+            "copy": "Salin perintah",
+            "copied": "Disalin",
+            "copyFailed": "Tidak dapat menyalin. Pilih perintahnya dan salin sendiri.",
+            "clearQuarantine": "Di {name}, setelah memastikan tidak ada job sebelumnya yang masih berjalan di sana, jalankan:",
+            "upgrade": "Di {name}, jalankan ini untuk memperbarui node:",
+            "startWithConsent": "Di {name}, mulai node dengan persetujuan yang diperlukan, misalnya:",
+            "resetTooltip": "{time} UTC"
+        },
+        "health": {
+            "regionLabel": "Kesehatan {name}",
+            "cpu": "CPU",
+            "memory": "Memori",
+            "disk": "Disk",
+            "gpu": "GPU",
+            "load": "Beban",
+            "services": "Layanan",
+            "percentValue": "{value}%",
+            "memoryUsed": "{used} dari {total}",
+            "diskFree": "{free} kosong",
+            "diskFloor": "Batas bawah node {floor}",
+            "diskNoFloor": "Batas bawah disk belum diatur",
+            "gpuNone": "Tidak ada GPU",
+            "gpuUsage": "{util}% terpakai",
+            "gpuMemory": "{used} dari {total}",
+            "gpuMore": "+{count} lainnya",
+            "loadCores": "{count, plural, other {# inti}}",
+            "servicesFailed": "{count, plural, =0 {Tidak ada yang gagal} other {# gagal}}",
+            "notReported": "—",
+            "notReportedHint": "Tidak dilaporkan oleh komputer ini",
+            "pendingReboot": "Menunggu mulai ulang: {answer}",
+            "yes": "ya",
+            "no": "tidak",
+            "checked": "Diperiksa {time} ({relative})",
+            "stale": "Terakhir diperiksa {relative}. Nilainya sudah usang",
+            "noSnapshot": "Versi node ini tidak melaporkan kesehatan. Perbarui node untuk melihat CPU, memori, dan lainnya.",
+            "loading": "Memuat kesehatan…",
+            "error": "Tidak dapat memuat kesehatan.",
+            "tryAgain": "Coba lagi",
+            "footprint": "Riwayat disimpan per menit selama 7 hari dan per jam selama 90 hari, sekitar 10.000 sampel seminggu per komputer.",
+            "historyOff": "Riwayat dinonaktifkan di penerapan ini.",
+            "refreshNow": "Segarkan sekarang",
+            "refreshUnavailable": "“Segarkan sekarang” akan tersedia bersama koneksi node. Pemeriksaan otomatis berikutnya berlangsung dalam satu menit.",
+            "refreshOffline": "{name} terputus",
+            "uptime": "Aktif selama {duration}",
+            "cellCpu": "cpu {value}",
+            "cellMem": "memori {value}",
+            "cellDisk": "disk {value}",
+            "cellsNotReported": "Kesehatan tidak dilaporkan oleh versi node ini",
+            "relative": {
+                "second": "{value} detik lalu",
+                "minute": "{value} menit lalu",
+                "hour": "{value} jam lalu",
+                "day": "{value, plural, other {# hari}} lalu"
+            },
+            "duration": {
+                "days": "{days} hari {hours} jam",
+                "hours": "{hours} jam {minutes} menit",
+                "minutes": "{minutes} menit"
+            },
+            "checkedAgo": "diperiksa {relative}",
+            "refreshing": "Menyegarkan…",
+            "refreshDone": "Baru saja diperiksa",
+            "refreshFailed": "Tidak dapat menyegarkan: {hint}",
+            "refreshTryAgain": "Coba lagi",
+            "refreshShortcut": "Pintasan: R",
+            "refreshNoLink": "Penyegaran memerlukan koneksi. Mulai node di {name} dengan --work, --attend, atau --manage · pemeriksaan otomatis berikutnya dalam {seconds} detik",
+            "refreshNoLinkSoon": "Penyegaran memerlukan koneksi. Mulai node di {name} dengan --work, --attend, atau --manage · pemeriksaan otomatis berikutnya sebentar lagi",
+            "refreshNotConnected": "{name} sedang tidak terhubung · pemeriksaan otomatis berikutnya dalam {seconds} detik",
+            "refreshNotConnectedSoon": "{name} sedang tidak terhubung · pemeriksaan otomatis berikutnya sebentar lagi",
+            "refreshKillSwitch": "Tindakan langsung dijeda selama semua komputer dihentikan",
+            "refreshLinkDisabled": "Penerapan ini belum menerima koneksi node. Pemeriksaan otomatis berikutnya berlangsung dalam satu menit.",
+            "refreshCommand": "ever-works-node start --work"
+        },
+        "wake": {
+            "regionLabel": "Bangunkan {name}",
+            "button": "Bangunkan",
+            "canWakeFrom": "Dapat dibangunkan dari {via} (jaringan yang sama)",
+            "canWake": "Dapat dibangunkan dari komputer lain di jaringannya",
+            "cardCanWake": "dapat dibangunkan dari {via}",
+            "waking": "Membangunkan… dikirim melalui {via} · menunggu respons {name}",
+            "back": "{name} sudah kembali · baru saja diperiksa",
+            "notYet": "{name} belum merespons",
+            "noAnswer": "{name} tidak merespons. Komputer ini mungkin mati atau berada di jaringan lain",
+            "tryAgain": "Coba lagi",
+            "failed": "Tidak dapat mengirim sinyal bangun: {hint}",
+            "lastAttempt": "Upaya membangunkan terakhir {relative}",
+            "reasons": {
+                "noSibling": "Tidak ada komputer yang terhubung di jaringan {name} yang dapat membangunkannya",
+                "noHardwareAddress": "{name} belum melaporkan alamat perangkat keras. Mulai node di komputer ini sekali dengan --manage",
+                "rateLimited": "Sudah dicoba 3 kali, tunggu satu menit",
+                "notAllowed": "Minta pemilik {name} untuk mengizinkan “Siklus hidup” bagi Anda",
+                "killSwitch": "Tindakan langsung dijeda selama semua komputer dihentikan"
+            }
+        },
         "history": {
             "heading": "Riwayat",
             "regionLabel": "Riwayat kesehatan {name}",
@@ -14722,6 +14844,447 @@
             "summaryNone": "{metric}: tidak ada pembacaan selama {range}.",
             "gapNote": "Garis yang terputus menandai waktu saat komputer tidak melapor.",
             "sparklineLabel": "CPU selama 1 jam terakhir"
+        },
+        "os": {
+            "linux": "Linux",
+            "darwin": "macOS",
+            "win32": "Windows",
+            "other": "{platform}",
+            "unknown": "OS tidak diketahui"
+        },
+        "computers": {
+            "favourite": "Favorit",
+            "addFavourite": "Tambahkan {name} ke favorit",
+            "removeFavourite": "Hapus {name} dari favorit",
+            "favouriteFailed": "Tidak dapat mengubah favorit.",
+            "openPage": "Buka halaman",
+            "openPageFor": "Buka halaman {name}"
+        },
+        "settingsLink": {
+            "title": "Komputer ada di Fleet",
+            "body": "Pendaftaran, daftar mesin, dan halaman setiap komputer telah dipindahkan ke hub Fleet. Kebijakan tetap di sini.",
+            "cta": "Buka Fleet"
+        },
+        "link": {
+            "label": "Koneksi",
+            "regionLabel": "Koneksi ke {name}",
+            "states": {
+                "connected": "tersambung",
+                "reconnecting": "menyambung ulang…",
+                "reconnectingSince": "menyambung ulang… (terakhir tersambung {time})",
+                "notOpen": "tidak tersambung",
+                "notOpenNoConsent": "tidak tersambung. Komputer ini hanya melaporkan kesehatan",
+                "refused": "tidak diterima oleh penerapan ini",
+                "unsupportedKind": "belum tersedia di jenis komputer ini"
+            },
+            "bytes": "{bytes} pada koneksi ini",
+            "missing": "{flags} nonaktif",
+            "missingTooltip": "Untuk mengaktifkannya, jalankan ini di {name}: {command}",
+            "since": "Tersambung sejak {time}"
+        },
+        "consents": {
+            "title": "Yang diizinkan {name} untuk dilakukan Ever Works",
+            "work": "Pelaksanaan pekerjaan",
+            "attend": "Tampilan langsung",
+            "manage": "Pengelolaan",
+            "short": {
+                "work": "pekerjaan",
+                "attend": "tampilan langsung",
+                "manage": "pengelolaan"
+            },
+            "granted": "diizinkan",
+            "notGranted": "tidak diizinkan",
+            "missingHint": "{consent} nonaktif. Jalankan ini di {name} untuk mengaktifkannya:",
+            "missingHintShared": "{consent} nonaktif. Minta pemilik {name} untuk memulai node dengan {flag}.",
+            "allGranted": "Semua yang dapat diizinkan komputer ini sudah aktif.",
+            "inferred": "{name} menjalankan node yang belum melaporkan persetujuannya; persetujuan di sini dibaca dari kemampuan yang diumumkan node. Perbarui node agar melaporkannya.",
+            "kindCannot": "{consent} belum tersedia untuk jenis komputer ini.",
+            "copy": "Salin",
+            "copied": "Disalin",
+            "copyFailed": "Tidak dapat menyalin. Pilih perintahnya dan salin sendiri.",
+            "copyLabel": "Salin perintah untuk mengaktifkan {consent}",
+            "trayHint": "{consent} nonaktif. Aktifkan dari ikon Ever Works Desktop Node di baki sistem pada {name}."
+        },
+        "upgrade": {
+            "heading": "Versi node",
+            "required": "Perlu pembaruan",
+            "runs": "{name} menjalankan ever-works-node {version}.",
+            "runsUnknown": "{name} belum melaporkan versi node-nya.",
+            "needs": "Penerapan ini memerlukan {floor} atau yang lebih baru.",
+            "body": "Node tetap melaporkan kesehatan tetapi tidak menerima pekerjaan sampai diperbarui.",
+            "current": "Node memenuhi versi minimum penerapan ini ({floor}).",
+            "runThis": "Jalankan ini di {name}:",
+            "thenRestart": "Lalu mulai ulang layanan node di {name}.",
+            "copyLabel": "Salin perintah pembaruan",
+            "selfUpdateOff": "Pembaruan otomatis: nonaktif di komputer ini. Mulai node dengan --auto-update agar node memperbarui dirinya sendiri saat platform memintanya.",
+            "selfUpdateOn": "Pembaruan otomatis: aktif. Node memperbarui dirinya sendiri saat platform memintanya.",
+            "selfUpdateUnknown": "Pembaruan otomatis: tidak dilaporkan oleh versi node ini.",
+            "selfUpdateFailed": "Pembaruan otomatis gagal di {name} pada {time}. Jalankan sendiri perintahnya.",
+            "selfUpdateFailedReason": "Alasan: {error}",
+            "updated": "Pembaruan otomatis terakhir: dari {from}, {time}."
+        },
+        "computer": {
+            "tabsLabel": "Komputer",
+            "shortcuts": {
+                "title": "Pintasan keyboard",
+                "description": "Di halaman komputer, kapan pun Anda tidak sedang mengetik di suatu kolom.",
+                "keys": {
+                    "favourite": "Tambahkan ke atau hapus dari favorit",
+                    "tabs": "Berpindah antartab (di bilah tab)",
+                    "firstLastTab": "Tab pertama atau terakhir (di bilah tab)",
+                    "sheet": "Tampilkan pintasan ini"
+                },
+                "kbd": {
+                    "home": "Home",
+                    "end": "End"
+                }
+            },
+            "menu": {
+                "label": "Tindakan lain untuk {name}",
+                "rename": "Ganti nama…",
+                "renameLabel": "Nama baru untuk {name}",
+                "save": "Simpan",
+                "cancel": "Batal",
+                "renamed": "Nama diganti menjadi {name}.",
+                "renameFailed": "Tidak dapat mengganti nama {name}.",
+                "addFavourite": "Tambahkan ke favorit",
+                "removeFavourite": "Hapus dari favorit",
+                "favouriteFailed": "Tidak dapat mengubah favorit.",
+                "favouriteAdded": "{name} ditambahkan ke favorit.",
+                "favouriteRemoved": "{name} dihapus dari favorit.",
+                "pause": "Jeda",
+                "resume": "Lanjutkan",
+                "paused": "{name} dijeda. Pekerjaan baru berhenti; job yang sedang dikerjakan akan diselesaikan.",
+                "resumed": "{name} dilanjutkan.",
+                "pauseFailed": "Tidak dapat mengubah {name}.",
+                "pauseNeedsReturn": "Kembalikan dulu ke Fleet.",
+                "drain": "Kosongkan",
+                "returnToFleet": "Kembalikan ke Fleet",
+                "drainTitle": "Kosongkan {name}?",
+                "drainBody": "{count, plural, =0 {Tidak ada job yang sedang dikerjakan.} other {# job yang sedang dikerjakan akan dilepas kembali ke antrean.}} Komputer tetap terdaftar.",
+                "drainBodyUnknown": "Semua job yang sedang dikerjakan akan dilepas kembali ke antrean. Komputer tetap terdaftar.",
+                "drainCounting": "Menghitung job yang sedang dikerjakan…",
+                "drainConfirm": "Kosongkan",
+                "drained": "{name} dikosongkan. {count, plural, =0 {Tidak ada job yang dilepas.} other {# job dilepas kembali ke antrean.}}",
+                "returned": "{name} sudah kembali ke Fleet.",
+                "drainFailed": "Tidak dapat mengosongkan {name}.",
+                "copyLink": "Salin tautan",
+                "linkCopied": "Tautan disalin.",
+                "linkCopyFailed": "Tidak dapat menyalin tautan.",
+                "remove": "Hapus dari Fleet…",
+                "removeTitle": "Hapus {name} dari Fleet?",
+                "removeBody": "Pendaftarannya dihapus; tidak ada apa pun di mesin yang diubah. Ketik nama komputer untuk mengonfirmasi.",
+                "removeNameLabel": "Nama komputer",
+                "removeConfirm": "Hapus",
+                "removed": "{name} dihapus dari Fleet.",
+                "removeFailed": "Tidak dapat menghapus {name}.",
+                "deniedOwnerOnly": "Hanya pemilik {name} yang dapat melakukan ini.",
+                "deniedAskAdmins": "Minta pemilik {name} untuk mengizinkan “Siklus hidup” bagi admin organisasi.",
+                "deniedAskMembers": "Minta pemilik {name} untuk mengizinkan “Siklus hidup” bagi anggota organisasi."
+            },
+            "tabs": {
+                "overview": "Ringkasan",
+                "sessions": "Sesi",
+                "desktop": "Desktop",
+                "logs": "Log",
+                "services": "Layanan",
+                "docker": "Docker",
+                "processes": "Proses",
+                "ports": "Port",
+                "files": "File",
+                "schedules": "Jadwal",
+                "checkouts": "Checkout",
+                "settings": "Pengaturan"
+            },
+            "header": {
+                "newSession": "Sesi baru",
+                "newSessionArrives": "Sesi baru akan tersedia bersama {epic}",
+                "desktop": "Desktop",
+                "desktopArrives": "Desktop akan tersedia bersama {epic}",
+                "uptime": "aktif selama {duration}"
+            },
+            "placeholder": {
+                "notShipped": "{tabId, select, desktop {{tab} akan tersedia} docker {{tab} akan tersedia} other {{tab} akan tersedia}} bersama {epic}.",
+                "switchedOff": "{tabId, select, desktop {{tab} dinonaktifkan} docker {{tab} dinonaktifkan} other {{tab} dinonaktifkan}} pada penerapan ini.",
+                "consentMissing": "Mulai node dengan {flag} di {node} untuk menggunakan {tab}.",
+                "kindCannot": "Belum tersedia untuk jenis komputer ini.",
+                "copy": "Salin",
+                "copied": "Disalin",
+                "copyCommand": "Salin perintah",
+                "tracker": "Pelacak program"
+            },
+            "overview": {
+                "facts": {
+                    "heading": "Tentang komputer ini",
+                    "kind": "Jenis",
+                    "platform": "Platform",
+                    "version": "Versi node",
+                    "cli": "CLI agen",
+                    "diskFree": "Sisa disk",
+                    "capabilities": "Kemampuan",
+                    "enrolled": "Terdaftar pada",
+                    "unknown": "—",
+                    "none": "Tidak ada"
+                },
+                "kinds": {
+                    "desktopNode": "Aplikasi desktop",
+                    "node": "Node baris perintah",
+                    "k8s": "Node kluster"
+                }
+            },
+            "settings": {
+                "moreSettings": "Tag kemampuan, batas, batas atas biaya, dan rotasi kredensial ada di",
+                "moreSettingsLink": "Komputer → Detail",
+                "machine": {
+                    "title": "Pengaturan mesin",
+                    "body": "Tag kemampuan, batas sumber daya, batas atas biaya harian, siklus hidup node, dan kredensialnya. Panel ini sama dengan Detail di tab Komputer.",
+                    "open": "Buka pengaturan mesin"
+                },
+                "policy": {
+                    "heading": "Siapa yang boleh melakukan apa di {name}",
+                    "intro": "{name} adalah milik Anda. Apa pun yang tidak Anda izinkan di sini tetap hanya untuk Anda sendiri.",
+                    "introShared": "{name} adalah milik orang lain di Organisasi Anda. Hanya pemiliknya yang dapat mengubah siapa yang boleh melakukan apa.",
+                    "agentsNote": "Agen hanya dapat bertindak dalam suatu kelompok jika izin agen itu sendiri membolehkan alatnya dan kelompok tersebut mencakup pemilik agen.",
+                    "save": "Simpan",
+                    "reset": "Buang perubahan",
+                    "saved": "Disimpan.",
+                    "failed": "Tidak dapat mengubah siapa yang boleh melakukan apa.",
+                    "audiences": {
+                        "owner": "Hanya saya",
+                        "orgAdmins": "Admin organisasi",
+                        "orgMembers": "Anggota organisasi"
+                    },
+                    "families": {
+                        "view": {
+                            "label": "Lihat",
+                            "hint": "Melihat komputer ini di hub dan membuka halamannya"
+                        },
+                        "sessions": {
+                            "label": "Sesi",
+                            "hint": "Memulai, melihat, dan mengakhiri sesi di komputer ini"
+                        },
+                        "desktop": {
+                            "label": "Desktop",
+                            "hint": "Melihat dan mengambil kendali atas layarnya"
+                        },
+                        "logs": {
+                            "label": "Log",
+                            "hint": "Membaca log-nya"
+                        },
+                        "services": {
+                            "label": "Layanan",
+                            "hint": "Memulai, menghentikan, dan memulai ulang layanannya"
+                        },
+                        "docker": {
+                            "label": "Docker",
+                            "hint": "Mengelola kontainer, image, dan proyek Compose di komputer ini"
+                        },
+                        "processes": {
+                            "label": "Proses",
+                            "hint": "Melihat prosesnya dan mengirim sinyal ke proses tersebut"
+                        },
+                        "ports": {
+                            "label": "Port",
+                            "hint": "Membuka server web yang dijalankannya"
+                        },
+                        "files": {
+                            "label": "File",
+                            "hint": "Menelusuri dan memindahkan file di folder yang diizinkan"
+                        },
+                        "commands": {
+                            "label": "Perintah",
+                            "hint": "Menjalankan perintah di komputer ini"
+                        },
+                        "schedules": {
+                            "label": "Jadwal",
+                            "hint": "Membuat dan menjalankan jadwal di komputer ini"
+                        },
+                        "checkouts": {
+                            "label": "Checkout",
+                            "hint": "Mengkloning, menyinkronkan, dan membersihkan checkout-nya"
+                        },
+                        "machines": {
+                            "label": "Siklus hidup",
+                            "hint": "Ganti nama, jeda, kosongkan, hapus, bangunkan, VM, komputer cloud, runner Actions"
+                        }
+                    }
+                }
+            },
+            "notFound": {
+                "title": "Komputer ini tidak ada di sini",
+                "body": "Komputer ini telah dihapus dari Fleet, atau tidak dibagikan kepada Anda.",
+                "back": "Kembali ke Fleet"
+            }
+        },
+        "schedules": {
+            "unattendedCredentialNote": "Eksekusi berlangsung di {computer} dengan login Claude Code atau Codex, atau kunci API, yang disiapkan di komputer itu. Ever Works tidak menyimpan salinannya. Jika login itu kedaluwarsa, eksekusi berikutnya gagal dan jadwal ini muncul di “Perlu diperiksa” sampai seseorang masuk lagi di {computer}.",
+            "agentSessions": {
+                "title": "Sesi agen",
+                "row": "{agent} · {cadence}",
+                "next": "berikutnya {when}",
+                "paused": "dijeda",
+                "openTask": "Buka tugas",
+                "costNote": "Setiap eksekusi muncul di Eksekusi beserta biayanya seperti eksekusi lainnya."
+            },
+            "breaker": {
+                "pauseAll": "Jeda semua",
+                "confirm": "Jeda {count, plural, other {# jadwal}} di {computer}? {running, plural, =0 {Tidak ada yang sedang berjalan.} other {# eksekusi yang sedang dikerjakan akan diselesaikan; tidak ada eksekusi baru yang dimulai.}} Tidak ada yang dihapus.",
+                "done": "{count, plural, other {# jadwal}} di {computer} dijeda.",
+                "undo": "Urungkan",
+                "undone": "{count, plural, other {# jadwal}} dilanjutkan.",
+                "failed": "Tidak dapat menjeda jadwal di komputer ini."
+            },
+            "tab": {
+                "zones": "{computer} memakai zona waktu {zone} · Anda berada di {viewerZone}",
+                "zonesUnknown": "{computer} belum melaporkan zona waktunya, jadi waktu ditampilkan dalam UTC · Anda berada di {viewerZone}",
+                "new": "Jadwal baru",
+                "needsManage": "Untuk memakai jadwal, pengelolaan harus diaktifkan. Jalankan `ever-works-node start --manage` di {computer}.",
+                "unsupportedKind": "Jadwal belum tersedia untuk jenis node ini.",
+                "emptyTitle": "Tidak ada yang dijadwalkan di {computer}",
+                "emptyExample": "Contoh: jalankan pengujian setiap hari kerja pukul 02:00, atau lakukan pull pada semua checkout setiap 30 menit.",
+                "noCredits": "Jadwal perintah berjalan di komputer Anda, jadi tidak memakai token model maupun kredit."
+            },
+            "glyphs": {
+                "active": "Aktif",
+                "running": "Berjalan",
+                "paused": "Dijeda",
+                "neverRuns": "Tidak akan pernah berjalan"
+            },
+            "row": {
+                "next": "berikutnya {computer}",
+                "nextTwoZones": "berikutnya {computer} ({viewer} waktu Anda)",
+                "noNext": "tidak ada eksekusi yang dijadwalkan",
+                "running": "berjalan",
+                "paused": "dijeda oleh Anda",
+                "pausedFailures": "Dijeda setelah 5 kegagalan berturut-turut",
+                "last": "terakhir {status}"
+            },
+            "statuses": {
+                "running": "berjalan",
+                "done": "✓",
+                "failed": "✗ gagal",
+                "timeout": "✗ waktu habis",
+                "skippedOverlap": "⊘ dilewati",
+                "skippedOffline": "⊘ dilewati"
+            },
+            "sync": {
+                "synced": "Disinkronkan ke {computer}",
+                "pending": "Akan disinkronkan saat {computer} kembali",
+                "unsupported": "TIDAK AKAN PERNAH BERJALAN · perbarui node di {computer}",
+                "refused": "Komputer menolak jadwal ini"
+            },
+            "reasons": {
+                "offline": "{computer} terputus. “Jalankan sekarang” memerlukan komputer yang terhubung"
+            },
+            "actions": {
+                "runNow": "Jalankan sekarang",
+                "pause": "Jeda",
+                "resume": "Lanjutkan",
+                "edit": "Ubah",
+                "duplicate": "Duplikat",
+                "delete": "Hapus"
+            },
+            "confirmRun": "Jalankan “{name}” di {computer} sekarang? Ini mesin sungguhan, bukan sandbox.",
+            "runStarted": "“{name}” sedang berjalan. Jadwal eksekusi berikutnya tidak berubah.",
+            "confirmDelete": "Hapus “{name}” di {computer}? Jadwal ini berhenti di komputer; {runs, plural, other {# eksekusinya}} tetap dapat dibaca selama 30 hari.",
+            "errors": {
+                "load": "Tidak dapat membaca jadwal komputer ini.",
+                "run": "Tidak dapat menjalankan jadwal ini.",
+                "pause": "Tidak dapat menjeda jadwal ini. Tidak ada yang berubah.",
+                "resume": "Tidak dapat melanjutkan jadwal ini. Tidak ada yang berubah.",
+                "delete": "Tidak dapat menghapus jadwal ini. Tidak ada yang berubah."
+            },
+            "dialog": {
+                "runs": "Yang dijalankan",
+                "kindCommand": "Perintah",
+                "kindAgent": "Sesi agen",
+                "agent": "Agen",
+                "agentReasons": {
+                    "pinnedElsewhere": "disematkan ke komputer lain",
+                    "notPinned": "tidak disematkan ke komputer ini, sematkan di tab Kemampuan milik agen",
+                    "needsOrganization": "penyematan memerlukan organisasi"
+                },
+                "noPinnedAgent": "Tidak ada agen yang disematkan ke {computer}. Sematkan dulu di tab Kemampuan milik agen.",
+                "prompt": "Prompt",
+                "promptPlaceholder": "Pilah issue baru di acme/api dan beri label",
+                "provider": "CLI agen",
+                "checkout": "Checkout",
+                "checkoutHome": "beranda (~)",
+                "credentialTitle": "Login di komputer",
+                "title": "Jadwal baru di {computer}",
+                "editTitle": "Ubah jadwal di {computer}",
+                "copyOf": "{name} (salinan)",
+                "name": "Nama",
+                "namePlaceholder": "Pengujian malam",
+                "computer": "Komputer",
+                "notThisKind": "tidak tersedia untuk jenis node ini",
+                "keepsTime": "memakai zona waktu {zone}",
+                "keepsUtc": "belum melaporkan zona waktunya, waktu ditampilkan dalam UTC",
+                "command": "Perintah",
+                "folder": "Folder",
+                "folderPlaceholder": "beranda (~), checkout, atau path",
+                "when": "Waktu",
+                "next": "Berikutnya:",
+                "twoZones": "{computer} ({viewer} waktu Anda)",
+                "runsAs": "Berjalan sebagai pemilik mesin, di shell login pemilik tersebut. Tidak bisa menerima masukan.",
+                "noCredits": "Tidak memakai token model maupun kredit.",
+                "sandbox": "Ini mesin sungguhan, bukan sandbox.",
+                "cancel": "Batal",
+                "create": "Buat",
+                "save": "Simpan",
+                "back": "Kembali",
+                "createConfirmed": "Buat",
+                "saveConfirmed": "Simpan",
+                "failed": "Tidak dapat menyimpan jadwal ini. Tidak ada yang berubah.",
+                "confirmRunsAs": "Berjalan di {shell} sebagai pemilik mesin, dari {folder}, tanpa masukan.",
+                "confirmWhen": "Waktu: {cadence}, mengikuti jam komputer.",
+                "confirm": {
+                    "create": "Jadwalkan “{name}” di {computer}?",
+                    "update": "Ubah apa yang dijalankan “{name}” di {computer}?",
+                    "move": "Pindahkan “{name}” ke {computer}?",
+                    "delete": "Hapus “{name}” di {computer}?",
+                    "run": "Jalankan “{name}” di {computer} sekarang?"
+                }
+            },
+            "cadence": {
+                "forms": {
+                    "every": "Setiap N menit",
+                    "hourly": "Setiap jam",
+                    "daily": "Harian",
+                    "weekdays": "Hari kerja",
+                    "days": "Hari tertentu",
+                    "cron": "Cron (lanjutan)"
+                },
+                "minutes": "menit",
+                "at": "pukul",
+                "cronLabel": "Ekspresi cron (menit jam tanggal bulan hari)",
+                "daysLabel": "Hari dalam seminggu",
+                "days": {
+                    "sun": "Min",
+                    "mon": "Sen",
+                    "tue": "Sel",
+                    "wed": "Rab",
+                    "thu": "Kam",
+                    "fri": "Jum",
+                    "sat": "Sab"
+                }
+            },
+            "history": {
+                "title": "Eksekusi di {computer}, terbaru lebih dulu (30 terakhir disimpan di sana)",
+                "loading": "Membaca eksekusi…",
+                "empty": "Belum ada eksekusi.",
+                "failed": "Tidak dapat membaca eksekusi.",
+                "removedComputer": "komputer yang sudah dihapus",
+                "twoZones": "{computer} ({viewer} waktu Anda)",
+                "runNow": "Jalankan sekarang",
+                "running": "berjalan",
+                "timeout": "berakhir pada 6 jam (waktu habis)",
+                "failedReason": "gagal ({reason})",
+                "exit": "kode keluar {code}",
+                "output": "keluaran",
+                "fullOutput": "Buka keluaran lengkap",
+                "truncated": "bagian tengah disimpan di komputer"
+            }
         },
         "commands": {
             "title": "Jalankan perintah",
@@ -15173,6 +15736,211 @@
                 "tryAgain": "Coba lagi"
             }
         },
+        "services": {
+            "title": "Layanan",
+            "family": "layanan",
+            "heading": "{count, plural, other {Layanan (#)}}",
+            "find": "Cari layanan…",
+            "order": "yang gagal lebih dulu · sistem + pengguna",
+            "refresh": "Segarkan sekarang",
+            "every30s": "setiap 30 detik",
+            "ownerOnly": "Hanya pemilik {name} yang dapat mengubah layanannya.",
+            "noManager": "{name} tidak memiliki pengelola layanan yang didukung Ever Works. Tab Proses dan Docker tetap berfungsi.",
+            "empty": "Tidak ada layanan di {name} yang dapat ditampilkan Ever Works.",
+            "noMatch": "Tidak ada layanan yang cocok.",
+            "listError": "Tidak dapat menampilkan daftar layanan {manager} di {name}: “{message}”",
+            "userScope": "(pengguna)",
+            "working": "memproses…",
+            "exited": "keluar dengan kode {code}",
+            "atBoot": "saat boot",
+            "atLogin": "saat login",
+            "manual": "manual",
+            "more": "Tindakan lain untuk {name}",
+            "enableAtBoot": "Mulai saat boot",
+            "disableAtBoot": "Jangan mulai saat boot",
+            "log": "Log",
+            "copyName": "Salin nama unit",
+            "copied": "{name} disalin.",
+            "copyFailed": "Tidak dapat menyalin.",
+            "thisNodeTooltip": "Ini adalah node Ever Works itu sendiri. Ever Works tidak akan menghentikannya dari sini.",
+            "riskTooltip": "Menghentikan layanan ini dapat memutus {name} dari Ever Works.",
+            "stillWorking": "{name} masih berubah; daftar akan menampilkan hasilnya setelah selesai.",
+            "done": "{action}: {name} sekarang {state}.",
+            "actionFailed": "Tindakan itu tidak berhasil di komputer.",
+            "actionFailedWith": "Tidak berhasil: {hint}",
+            "act": {
+                "start": "Mulai",
+                "stop": "Hentikan",
+                "restart": "Mulai ulang",
+                "enable": "Mulai saat boot",
+                "disable": "Jangan mulai saat boot"
+            },
+            "risk": {
+                "node": "node ini",
+                "network": "jaringan",
+                "ssh": "akses jarak jauh",
+                "vpn": "jaringan privat",
+                "docker": "Docker"
+            },
+            "states": {
+                "running": "berjalan",
+                "failed": "gagal",
+                "inactive": "tidak aktif",
+                "activating": "memulai…",
+                "deactivating": "menghentikan…",
+                "unknown": "tidak diketahui"
+            },
+            "columns": {
+                "name": "Nama",
+                "state": "Status",
+                "since": "Durasi · boot",
+                "cpu": "CPU",
+                "memory": "Memori",
+                "actions": "Tindakan"
+            },
+            "dialog": {
+                "title": "{action} {name} di {machine}?",
+                "enableTitle": "Mulai {name} saat boot di {machine}?",
+                "disableTitle": "Berhenti memulai {name} saat boot di {machine}?",
+                "restartBody": "{name} tidak akan tersedia untuk sesaat.",
+                "stopBody": "{name} berhenti sampai seseorang memulainya lagi."
+            }
+        },
+        "processes": {
+            "title": "Proses",
+            "family": "proses",
+            "busiest": "Proses · pemakai CPU terbesar dari {count}",
+            "largest": "Proses · pemakai memori terbesar dari {count}",
+            "find": "Cari proses…",
+            "sortBy": "Urutkan menurut",
+            "every5s": "setiap 5 detik",
+            "ownerOnly": "Hanya pemilik {name} yang dapat menghentikan prosesnya.",
+            "stop": "Hentikan",
+            "kill": "Hentikan paksa",
+            "stopping": "menghentikan…",
+            "stillRunning": "masih berjalan, hentikan paksa?",
+            "stillRunningHint": "Proses yang masih berjalan {seconds} detik setelah Hentikan akan menawarkan Hentikan paksa.",
+            "gone": "{name} ({pid}) telah berhenti.",
+            "signalFailed": "Sinyal tidak dapat dikirim.",
+            "signalFailedWith": "Sinyal tidak dapat dikirim: {hint}",
+            "protectedNode": "node ini",
+            "protectedInit": "tidak bisa dari sini",
+            "columns": {
+                "pid": "PID",
+                "name": "Nama",
+                "cpu": "CPU",
+                "memory": "Memori",
+                "owner": "Pemilik",
+                "runtime": "Lama berjalan",
+                "command": "Perintah",
+                "actions": "Tindakan"
+            },
+            "gpu": {
+                "title": "GPU",
+                "label": "GPU",
+                "numbered": "GPU {index}",
+                "shared": "{memory} digunakan bersama",
+                "utilizationUnavailable": "tingkat penggunaan tidak tersedia"
+            },
+            "dialog": {
+                "stopTitle": "Kirim SIGTERM ke {name} ({pid}) di {machine}?",
+                "killTitle": "Kirim SIGKILL ke {name} ({pid}) di {machine}?",
+                "killBody": "Proses itu tidak dapat menyimpan pekerjaannya."
+            }
+        },
+        "ports": {
+            "title": "Server di {name}",
+            "live": "langsung ({seconds} dtk)",
+            "openAPort": "Buka port…",
+            "openAPortLabel": "Port yang akan dipantau",
+            "openAPortAdd": "Pantau",
+            "openAPortInvalid": "Port adalah angka dari 1 sampai 65535.",
+            "waiting": "menunggu server…",
+            "watchLive": "Sedang dipantau. Baris ini menjadi langsung saat server dimulai.",
+            "removeWatch": "Berhenti memantau :{port}",
+            "stopped": "dihentikan",
+            "localOnly": "hanya di {name} itu sendiri",
+            "noTitle": "(tanpa judul)",
+            "https": "https",
+            "noHttpAnswer": "tidak ada respons HTTP",
+            "otherPorts": "{count, plural, other {# port lain}}",
+            "systemPorts": "{count, plural, other {# port sistem (disembunyikan)}}",
+            "show": "tampilkan",
+            "hide": "sembunyikan",
+            "open": "Buka",
+            "openMenu": "Opsi buka untuk :{port}",
+            "rowMenu": "Tindakan lain untuk :{port}",
+            "openOnDesktop": "Buka di desktop",
+            "openInPreview": "Buka di browser pratinjau",
+            "copyAddress": "Salin alamat",
+            "copied": "Alamat disalin",
+            "showInProcesses": "Tampilkan di Proses",
+            "showInDocker": "Tampilkan di Docker",
+            "openedDesktop": "{url} dibuka di browser default pada {name}.",
+            "watchDesktop": "Lihat desktop",
+            "openFailed": "Tidak dapat membuka :{port}",
+            "noOpen": "Hanya pemilik {name} yang dapat membuka servernya",
+            "reasons": {
+                "attendMissing": "tampilan langsung dinonaktifkan, jalankan {command} di sana",
+                "desktopFamily": "Anda tidak boleh mengendalikan desktop {name}",
+                "noDesktop": "{name} tidak memiliki desktop tempat node dapat membuka browser",
+                "previewOff": "Browser pratinjau dinonaktifkan untuk {name}. Aktifkan di Pengaturan",
+                "noBrowser": "Tidak ada browser yang ditemukan di {name}. Instal Chrome, Edge, atau Chromium di sana, atau tunjukkan kepada node browser yang harus digunakan.",
+                "portsFamily": "Hanya pemilik {name} yang dapat membuka servernya"
+            },
+            "states": {
+                "loading": "Menanyakan ke {name} apa saja yang sedang mendengarkan…",
+                "slow": "{name} belum merespons.",
+                "empty": "Tidak ada yang mendengarkan di {name}. Mulai server, atau ketik port untuk memantau munculnya server.",
+                "error": "Tidak dapat menampilkan daftar port di {name}",
+                "offline": "{name} tidak terhubung",
+                "consentMissing": "Untuk melihat port, pengelolaan mesin harus diaktifkan untuk {name}",
+                "permissionDenied": "Anda tidak boleh melihat port {name}",
+                "unsupported": "{name} belum dapat menampilkan daftar portnya",
+                "killSwitch": "Fleet dihentikan, tidak ada yang dapat dibuka sampai penghentian dicabut",
+                "lastKnown": "Menampilkan daftar terakhir yang dibaca.",
+                "tryAgain": "Coba lagi"
+            },
+            "preview": {
+                "title": "Pratinjau · {name} · :{port} · profil pratinjau",
+                "live": "LANGSUNG",
+                "refresh": "Segarkan gambar",
+                "close": "Tutup pratinjau",
+                "connecting": "Memulai browser pratinjau di {name}…",
+                "driving": "Anda memegang kendali atas browser pratinjau di {name}. Browser ini milik Anda, tidak ada agen yang menggunakan profil ini.",
+                "endsIn": "Berakhir saat Anda keluar, atau dalam {time}.",
+                "ended": "Pratinjau ini telah berakhir. Buka lagi dari daftar.",
+                "a11y": "Pratinjau :{port} di {name}"
+            },
+            "servers": {
+                "title": "Server",
+                "otherPorts": "{count, plural, other {# port lain}}",
+                "open": "Buka tab Port"
+            },
+            "settings": {
+                "title": "Browser pratinjau",
+                "body": "Memungkinkan tombol Buka menampilkan halaman di profil browser pada komputer ini yang tidak digunakan agen mana pun.",
+                "saved": "Disimpan.",
+                "failed": "Tidak dapat mengaktifkan atau menonaktifkan browser pratinjau."
+            },
+            "tunnel": {
+                "button": "Pratinjau di browser saya",
+                "previewing": "sedang dipratinjau",
+                "timeLeft": "sisa {time}",
+                "requests": "{count, plural, other {# permintaan}}",
+                "reopen": "Buka",
+                "close": "Tutup pratinjau",
+                "copyLink": "Salin tautan",
+                "copied": "Tautan disalin. Tautan ini hanya dapat dibuka di browser ini",
+                "limit": "Anda sudah membuka 4 pratinjau. Tutup salah satunya.",
+                "limitRow": ":{port} (sisa {left})",
+                "failed": "Tidak dapat membuka pratinjau",
+                "openedByAgent": "dibuka oleh agen untuk Anda"
+            },
+            "watch": "Pantau",
+            "watchStopped": "Server di :{port} pada {name} berhenti",
+            "dismiss": "Tutup"
+        },
         "logs": {
             "palette": "Log di {name}",
             "groups": {
@@ -15268,6 +16036,327 @@
                 "region": "Log: {source}",
                 "following": "Mengikuti",
                 "paused": "Dijeda, {count} baris baru"
+            }
+        },
+        "operations": {
+            "cancelled": "{title}: dihentikan",
+            "interrupted": "{title}: komputer terputus sebelum selesai",
+            "failed": "{title}: gagal. {hint}",
+            "reconnecting": "Menyambung ulang…",
+            "stop": "Hentikan",
+            "retry": "Coba lagi",
+            "dismiss": "Tutup"
+        },
+        "docker": {
+            "title": "Docker",
+            "family": "Docker",
+            "tabs": {
+                "containers": "Kontainer ({count})",
+                "images": "Image ({count})",
+                "compose": "Compose"
+            },
+            "runContainer": "Jalankan kontainer",
+            "run": "Jalankan",
+            "pull": "Tarik",
+            "pullLabel": "Image yang akan ditarik",
+            "removeUnused": "Hapus yang tidak dipakai",
+            "removeUnusedCount": "Hapus yang tidak dipakai ({count} · {size})",
+            "logs": "Log",
+            "working": "memproses…",
+            "ownerOnly": "Hanya pemilik {name} yang dapat mengubah kontainer dan image di dalamnya.",
+            "notInstalled": "Docker belum terinstal di {name}.",
+            "installLink": "Cara menginstal Docker",
+            "daemonDown": "Docker terinstal tetapi tidak berjalan di {name}.",
+            "startDocker": "Mulai Docker dari tab Layanan",
+            "noContainers": "Belum ada kontainer di {name}.",
+            "done": "{action}: {name}.",
+            "actionFailed": "Tindakan itu tidak berhasil di komputer.",
+            "actionFailedWith": "Tidak berhasil: {hint}",
+            "running": "Menjalankan {image} di {name}",
+            "ran": "{image} telah dijalankan",
+            "pulling": "Menarik {ref} di {name}",
+            "pulled": "{ref} telah ditarik",
+            "pruning": "Menghapus image yang tidak dipakai di {name}",
+            "pruned": "Image yang tidak dipakai telah dihapus",
+            "nothingToRemove": "Tidak ada yang perlu dihapus: semua image di {name} sedang dipakai.",
+            "imageRemoved": "{name} telah dihapus.",
+            "act": {
+                "start": "Mulai",
+                "stop": "Hentikan",
+                "restart": "Mulai ulang",
+                "remove": "Hapus"
+            },
+            "columns": {
+                "name": "Nama",
+                "image": "Image",
+                "state": "Status",
+                "ports": "Port",
+                "cpu": "CPU",
+                "memory": "Memori",
+                "project": "Compose",
+                "actions": "Tindakan"
+            },
+            "images": {
+                "empty": "Tidak ada image di {name}.",
+                "usedBy": "dipakai {count} kontainer",
+                "unused": "tidak dipakai",
+                "inUseHint": "Sebuah kontainer menggunakan image ini; hapus kontainer itu terlebih dahulu.",
+                "columns": {
+                    "tag": "Image",
+                    "id": "ID",
+                    "size": "Ukuran",
+                    "age": "Usia",
+                    "used": "Pemakaian"
+                }
+            },
+            "dialog": {
+                "title": "{action} {name} di {machine}?",
+                "removeBody": "Kontainer akan dihapus. Volume anonimnya dipertahankan; volume bernama tidak pernah dihapus dari sini.",
+                "pullTitle": "Tarik {ref} di {machine}?",
+                "removeImageTitle": "Hapus {name} dari {machine}?",
+                "pruneTitle": "Hapus semua image yang tidak dipakai dari {machine}?",
+                "pruneBody": "{count} image yang tidak digunakan kontainer mana pun ({size}) akan dihapus."
+            },
+            "runDialog": {
+                "title": "Jalankan kontainer di {name}",
+                "pullsNote": "Menarik image jika belum ada di {name}.",
+                "image": "Image",
+                "name": "Nama",
+                "ports": "Port (host → kontainer)",
+                "hostPort": "Port host",
+                "containerPort": "Port kontainer",
+                "addPort": "Tambahkan port",
+                "env": "Variabel lingkungan",
+                "envNote": "Nilai tidak pernah disimpan atau ditampilkan lagi.",
+                "envName": "Nama",
+                "envValue": "Nilai",
+                "addEnv": "Tambahkan variabel",
+                "volumes": "Volume",
+                "volumesNote": "Volume bernama, atau folder di dalam folder yang dibagikan {name}.",
+                "volumeSource": "Volume atau folder",
+                "volumeTarget": "Path di dalam kontainer",
+                "readOnly": "hanya-baca",
+                "addVolume": "Tambahkan volume",
+                "restart": "Kebijakan mulai ulang",
+                "command": "Perintah",
+                "preview": "Yang dijalankan",
+                "removeRow": "Hapus baris ini",
+                "cancel": "Batal",
+                "run": "Jalankan"
+            },
+            "compose": {
+                "loading": "Membaca proyek Compose…",
+                "empty": "Tidak ada proyek Compose di {name}.",
+                "projects": "Proyek Compose",
+                "pick": "Pilih proyek untuk melihat layanannya.",
+                "filesMissing": "file tidak ada",
+                "filesMissingHint": "File Compose proyek ini sudah tidak ada; hanya “Hentikan dan hapus” yang dapat dilakukan.",
+                "picture": "Diagram",
+                "list": "Daftar",
+                "logs": "Log",
+                "pictureLabel": "Diagram {count} layanan dan ketergantungan di antara layanan tersebut",
+                "act": {
+                    "up": "Mulai",
+                    "down": "Hentikan dan hapus",
+                    "restart": "Mulai ulang",
+                    "pull": "Tarik"
+                },
+                "dialog": {
+                    "up": "Mulai {name} di {machine}?",
+                    "down": "Hentikan dan hapus {name} di {machine}?",
+                    "restart": "Mulai ulang {name} di {machine}?",
+                    "pull": "Tarik image {name} di {machine}?",
+                    "downKeeps": "{count} kontainer dan jaringannya akan dihapus. Volume bernama ({volumes}) dipertahankan.",
+                    "downKeepsNone": "{count} kontainer dan jaringannya akan dihapus. Volume bernama tidak pernah dihapus dari sini."
+                },
+                "running": {
+                    "up": "Memulai {name} di {machine}",
+                    "down": "Menghentikan dan menghapus {name} di {machine}",
+                    "restart": "Memulai ulang {name} di {machine}",
+                    "pull": "Menarik image {name} di {machine}"
+                },
+                "done": {
+                    "up": "{name} telah dimulai",
+                    "down": "{name} telah dihentikan dan dihapus",
+                    "restart": "{name} telah dimulai ulang",
+                    "pull": "Image {name} telah ditarik"
+                },
+                "edge": {
+                    "grey": "{from} bergantung pada {to}",
+                    "amber": "{from} menunggu {to} menjadi sehat",
+                    "red": "{from} bergantung pada {to}, yang sedang tidak berjalan"
+                },
+                "state": {
+                    "absent": "belum dibuat",
+                    "stopped": "dihentikan"
+                },
+                "columns": {
+                    "service": "Layanan",
+                    "image": "Image",
+                    "state": "Status",
+                    "health": "Kesehatan",
+                    "ports": "Port",
+                    "volumes": "Volume",
+                    "networks": "Jaringan"
+                }
+            },
+            "runsHere": {
+                "title": "Berjalan di sini",
+                "open": "Docker"
+            },
+            "shell": {
+                "label": "Shell di dalam",
+                "failed": "Shell tidak dapat dimulai.",
+                "failedWith": "Shell tidak dapat dimulai: {hint}"
+            }
+        },
+        "virtual": {
+            "menu": {
+                "addItem": "Komputer virtual baru…",
+                "newOnHost": "Komputer virtual baru…",
+                "noHost": "Belum ada komputer di Fleet Anda yang dapat menjadi host komputer virtual. Diperlukan komputer Linux atau macOS dengan Docker, yang dimulai dengan --manage"
+            },
+            "create": {
+                "title": "Komputer virtual baru",
+                "description": "Kontainer berbagi kernel dengan host-nya dan siap dalam waktu sekitar satu menit. Kontainer mendaftarkan dirinya sebagai komputer tersendiri.",
+                "name": "Nama",
+                "nameHint": "2–39 huruf kecil, angka, dan tanda hubung",
+                "system": "Sistem",
+                "groupVm": "VM",
+                "groupContainer": "Kontainer",
+                "host": "Host",
+                "chooseForMe": "Pilihkan untuk saya",
+                "chooseForMeNamed": "Pilihkan untuk saya: {name}",
+                "hostLine": "{name}: memori kosong {memory}, disk kosong {disk}",
+                "cpus": "CPU",
+                "memory": "Memori",
+                "disk": "Disk",
+                "theHost": "host",
+                "noteContainer": "Kontainer berbagi kernel dengan {host} dan tidak memiliki systemd. Kontainer memakai CPU, memori, dan disk milik {host}; tidak ada biaya yang ditagih dan tidak ada kredit yang dipakai. Siap dalam waktu sekitar satu menit. Kontainer akan mendaftarkan dirinya sebagai komputer tersendiri.",
+                "noteVm": "Windows mengunduh sekitar 6 GB dan menginstal dirinya dalam 15–30 menit. Windows tetap belum diaktivasi sampai Anda menambahkan kunci produk di dalam Windows. Kata sandi akun dibuat di {host} dan hanya disimpan di sana.",
+                "cancel": "Batal",
+                "createContainer": "Buat kontainer",
+                "createVm": "Buat VM",
+                "created": "{name} sedang dibuat di {host}",
+                "failed": "Komputer virtual tidak dapat dibuat.",
+                "loadFailed": "Komputer yang dapat menjadi host tidak dapat dibaca."
+            },
+            "reasons": {
+                "offline": "{name} terputus",
+                "consentMissing": "Pengelolaan nonaktif, mulai node dengan --manage di {name}",
+                "noDocker": "Docker tidak ditemukan di {name}",
+                "noKvm": "VM Windows memerlukan /dev/kvm di host Linux x86-64",
+                "windowsHost": "{name} tidak dapat menjadi host komputer virtual",
+                "isVirtual": "{name} tidak dapat menjadi host karena merupakan komputer virtual",
+                "limit": "{name} sudah menjadi host bagi {limit} komputer virtual",
+                "unsupportedArch": "Tidak tersedia untuk prosesor {name}",
+                "desktopNode": "Belum tersedia untuk jenis node ini",
+                "permissionDenied": "Hanya pemilik {name} yang dapat membuat komputer di dalamnya",
+                "notUpgraded": "Perbarui node Ever Works di {name} untuk membuat komputer virtual di dalamnya",
+                "noWindowsImage": "Tidak ada image penginstal Windows yang dikonfigurasi di {name}"
+            },
+            "progress": {
+                "label": "Kemajuan",
+                "queued": "menunggu host",
+                "pullingImage": "menarik image",
+                "downloadingWindows": "mengunduh Windows",
+                "installing": "menginstal",
+                "firstBoot": "boot pertama",
+                "starting": "memulai",
+                "installingRuntime": "menginstal runtime node",
+                "enrolling": "mendaftar",
+                "online": "terhubung"
+            },
+            "state": {
+                "creating": "membuat",
+                "installing": "menginstal",
+                "enrolling": "mendaftar",
+                "starting": "memulai",
+                "running": "terhubung",
+                "stopping": "menghentikan",
+                "stopped": "dihentikan",
+                "failed": "gagal",
+                "notEnrolled": "terinstal tetapi belum terdaftar",
+                "gone": "sudah tidak ada",
+                "destroying": "menghancurkan"
+            },
+            "row": {
+                "size": "{cpus} CPU · {memory} GB",
+                "sizeWithDisk": "{cpus} CPU · {memory} GB · {disk} GB",
+                "notActivated": "belum diaktivasi",
+                "failed": "Gagal: {reason}",
+                "gone": "Terputus. Kontainernya sudah tidak ada di {host}",
+                "notEnrolled": "Komputer ini sudah dibuat tetapi tidak pernah terdaftar. Coba daftarkan lagi, atau hancurkan komputer ini."
+            },
+            "runsHere": {
+                "freeMemory": "Memori kosong {free} ({reserved} dicadangkan oleh komputer virtual)"
+            },
+            "power": {
+                "start": "Mulai",
+                "stop": "Hentikan",
+                "starting": "Memulai {name}",
+                "stopping": "Menghentikan {name}",
+                "stoppingVm": "Menghentikan {name}. Windows memiliki waktu hingga 2 menit",
+                "stopTitle": "Hentikan {name}?",
+                "stopBody": "Kontainer berhenti dalam 10 detik. Sesi di dalamnya berakhir.",
+                "stopBodyVm": "Windows diminta untuk mematikan diri dan diberi waktu hingga 2 menit. Sesi di dalamnya berakhir.",
+                "retryEnrollment": "Coba daftarkan lagi",
+                "retrying": "Memberikan token pendaftaran baru kepada {name}",
+                "failed": "Tidak berhasil.",
+                "notAllowed": "Hanya pemilik {name} yang dapat mengubah komputer di dalamnya"
+            },
+            "destroy": {
+                "button": "Hancurkan…",
+                "title": "Hancurkan {name}?",
+                "body": "Menghapus kontainer dan disk-nya di folder data node milik {host}. Tindakan ini tidak dapat dibatalkan. Riwayat job dipertahankan.",
+                "bodyVm": "Menghapus VM dan disk-nya di folder data node milik {host}. Tindakan ini tidak dapat dibatalkan. Riwayat job dipertahankan.",
+                "confirm": "Hancurkan",
+                "started": "{name} sedang dihancurkan"
+            },
+            "password": {
+                "button": "Salin kata sandi",
+                "title": "Kata sandi untuk {name}",
+                "description": "Dibuat di {host} saat VM dibuat dan hanya disimpan di sana. Penampilan kata sandi dicatat di log audit.",
+                "reveal": "Tampilkan sekali",
+                "show": "Tampilkan",
+                "hide": "Sembunyikan",
+                "copy": "Salin",
+                "copied": "Kata sandi disalin",
+                "copyFailed": "Kata sandi tidak dapat disalin.",
+                "hidesIn": "Disembunyikan dalam {seconds} dtk",
+                "close": "Tutup",
+                "failed": "Kata sandi tidak dapat ditampilkan."
+            },
+            "resize": {
+                "button": "Ubah ukuran…",
+                "title": "Ubah ukuran {name}",
+                "description": "Ukuran baru berlaku saat komputer dimulai berikutnya.",
+                "cpus": "CPU",
+                "memory": "Memori",
+                "cancel": "Batal",
+                "apply": "Ubah ukuran",
+                "started": "Mengubah ukuran {name}",
+                "failed": "Ukuran tidak dapat diubah."
+            },
+            "rebuild": {
+                "button": "Bangun ulang…",
+                "title": "Bangun ulang {name}?",
+                "body": "Membuat ulang kontainer dari image saat ini. Folder beranda dan pendaftaran Fleet-nya dipertahankan; sesi di dalamnya berakhir.",
+                "confirm": "Bangun ulang",
+                "started": "Membangun ulang {name}"
+            },
+            "watch": {
+                "button": "Lihat penginstalan",
+                "opened": "Layar penginstal dibuka di {host}",
+                "failed": "Layar penginstal tidak dapat dibuka."
+            },
+            "activation": {
+                "note": "Windows tetap belum diaktivasi sampai Anda menambahkan kunci produk di dalam Windows. Ever Works tidak menyediakan kunci."
+            },
+            "palette": {
+                "newVirtual": "Komputer virtual baru",
+                "start": "Mulai {name}",
+                "stop": "Hentikan {name}"
             }
         },
         "files": {
@@ -15421,6 +16510,358 @@
                 "started": "Menyalin {count, plural, other {# item}} ke {node}…"
             }
         },
+        "desktop": {
+            "paste": {
+                "allow": "Izinkan penempelan ke desktop ini",
+                "open": "Tempel teks…",
+                "shortcut": "Ctrl/⌘+Shift+V",
+                "takeControlFirst": "Ambil kendali terlebih dahulu",
+                "switchOnFirst": "Aktifkan penempelan untuk desktop ini terlebih dahulu",
+                "pasted": "{size} ditempelkan di {node}.",
+                "title": "Tempel teks ke {node}",
+                "body": "Teks masuk ke bagian yang sedang mendapat fokus di layar {node}. Tidak ada yang dibaca balik dari komputer itu.",
+                "textLabel": "Teks yang akan ditempel",
+                "size": "{size} dari {cap}",
+                "reread": "Baca lagi clipboard saya",
+                "secret": "Teks ini tampaknya berisi rahasia. Teks hanya dikirim ke {node} dan tidak pernah disimpan.",
+                "tooLarge": "Sekali tempel memuat paling banyak 256 KB teks",
+                "clipboardDenied": "Browser tidak membagikan clipboard Anda. Tempelkan teks ke dalam kotak sebagai gantinya.",
+                "cancel": "Batal",
+                "paste": "Tempel",
+                "failed": "Penempelan gagal"
+            },
+            "checking": "Memeriksa desktop {name}…",
+            "watch": "Lihat desktop",
+            "opening": "Membuka…",
+            "watchHint": "Menampilkan seluruh layar {name}: setiap jendela, bilah sistem, dan penunjuk. Melihat tidak menjeda apa pun di {name} dan tidak memakai kredit.",
+            "connecting": "Membangunkan tampilan… Meminta gambar dari {name}.",
+            "stalled": "Stream tersendat, menunggu gambar baru",
+            "ended": "Stream berhenti. Komputer mungkin sibuk atau dalam mode tidur.",
+            "reconnect": "Hubungkan ulang",
+            "refresh": "Muat ulang gambar",
+            "end": "Akhiri tampilan",
+            "live": "LANGSUNG",
+            "strip": "{name} · Desktop · Layar {index} dari {count} · {quality}",
+            "noCredits": "Tampilan ini tidak memakai kredit.",
+            "bandwidth": "Bandwidth terpakai: {amount}",
+            "status": {
+                "watching": "Sedang melihat. Tidak ada yang dijeda di {name}."
+            },
+            "quality": {
+                "label": "Kualitas",
+                "sharp": "Tajam",
+                "smooth": "Lancar",
+                "steady": "Stabil"
+            },
+            "displays": {
+                "label": "Layar",
+                "option": "Layar {index} · {name} · {size}",
+                "primary": "utama",
+                "virtual": "virtual",
+                "remembered": "Pilihan Anda untuk {name} diingat.",
+                "fellBack": "Layar yang Anda pilih sudah tidak ada; menampilkan {current}."
+            },
+            "helper": {
+                "reducedTrust": "Tingkat kepercayaan berkurang. Pembantu layar di {name} dikunci dengan hash, tidak ditandatangani.",
+                "fingerprint": "Sidik jari {prefix}…",
+                "unpublished": "Ini adalah build yang disetujui sendiri oleh pemilik komputer.",
+                "signedAvailable": "Tersedia pembantu yang ditandatangani. Di komputer itu, jalankan:"
+            },
+            "stage": {
+                "label": "Desktop {name}, sedang dilihat"
+            },
+            "errors": {
+                "generic": "Desktop tidak dapat ditampilkan. Coba lagi sebentar lagi."
+            },
+            "unavailable": {
+                "killSwitch": {
+                    "title": "Semua komputer dihentikan",
+                    "body": "Penghentian seluruh Fleet sedang aktif. Cabut di Pengaturan → Fleet untuk menampilkan desktop lagi."
+                },
+                "kindUnsupported": {
+                    "title": "Belum tersedia di jenis komputer ini",
+                    "body": "Aplikasi desktop belum dapat menampilkan layarnya di sini."
+                },
+                "offline": {
+                    "title": "{name} terputus",
+                    "body": "Terakhir terlihat: {lastSeen}."
+                },
+                "consentMissing": {
+                    "title": "Tampilan langsung dinonaktifkan di {name}",
+                    "body": "Mulai node dengan --attend di {name}. Jalankan ini di {name}:"
+                },
+                "permissionDenied": {
+                    "title": "Hanya pemilik {name} yang dapat melihat layarnya",
+                    "body": "Minta pemiliknya untuk mengizinkan “Desktop” bagi anggota organisasi."
+                },
+                "waylandUnsupported": {
+                    "title": "{name} menggunakan Wayland",
+                    "body": "Tampilan desktop memerlukan sesi X11; Wayland belum didukung."
+                },
+                "helperMissing": {
+                    "title": "{name} belum dapat menampilkan desktopnya",
+                    "body": "Pembantu layar belum terinstal di komputer ini. Jalankan ini di {name}:"
+                },
+                "helperUnadmitted": {
+                    "title": "Pembantu layar menunggu persetujuan Anda di {name}",
+                    "body": "Setujui langsung di {name}. Jalankan ini di sana:"
+                },
+                "helperUntrusted": {
+                    "title": "Pembantu layar di {name} telah berubah sejak Anda menyetujuinya",
+                    "body": "Tidak ada yang dimulai sampai Anda menyetujuinya lagi. Periksa di {name}:"
+                },
+                "noDisplaySession": {
+                    "title": "Tidak ada yang masuk di {name}",
+                    "body": "Masuk di komputer itu untuk menampilkan desktopnya."
+                },
+                "permissionScreenRecording": {
+                    "title": "{name} belum mengizinkan perekaman layar",
+                    "body": "Izin harus diberikan langsung di {name}. Pembantu yang dikunci dengan hash meminta izin lagi setelah setiap pembaruan."
+                },
+                "linkUnavailable": {
+                    "title": "{name} sedang tidak tersambung",
+                    "body": "Komputer akan tersambung ulang dengan sendirinya; coba lagi sebentar lagi."
+                },
+                "settingsOn": "Di {name}: {path} → izinkan ever-works-screen.",
+                "browserStill": "Anda tetap dapat melihat browser agen di komputer ini.",
+                "copy": "Salin",
+                "copied": "Disalin",
+                "tryAgain": "Coba lagi",
+                "never": "belum pernah"
+            },
+            "control": {
+                "you": "ANDA",
+                "status": {
+                    "watching": "Sedang melihat. Tidak ada yang dijeda di {name}.",
+                    "controlling": "Anda memegang kendali atas {name}.",
+                    "other": "Orang lain memegang kendali atas {name}."
+                },
+                "take": "Ambil kendali",
+                "request": "Minta kendali",
+                "requestWaiting": "Sudah diminta, menunggu {countdown}",
+                "giveBack": "Kembalikan kendali",
+                "extend": "Perpanjang",
+                "keepControl": "Pertahankan kendali",
+                "handOver": "Serahkan",
+                "idleIn": "Kendali dikembalikan dalam {countdown} jika tidak ada input",
+                "idleWarning": "Kendali akan dikembalikan dalam {countdown}: tidak ada yang diketik atau diklik.",
+                "incoming": "Seseorang meminta kendali atas {name}.",
+                "autoDeclines": "Ditolak secara otomatis dalam {countdown}.",
+                "notInAudience": "Anda dapat melihat {name}, tetapi pemiliknya belum mengizinkan Anda mengendalikannya.",
+                "blocked": "Tidak dikirim ke komputer: {list}",
+                "confirm": {
+                    "title": "Ambil kendali atas {name}?",
+                    "body": "Mouse dan keyboard Anda akan mengendalikan {name}. Semua orang yang sedang melihat dapat menyaksikannya, dan {name} menampilkan siapa yang mengendalikannya. Kendali dikembalikan setelah 10 menit tanpa input, atau saat Anda menekan Escape dua kali.",
+                    "yes": "Ambil kendali",
+                    "no": "Batal"
+                },
+                "refused": {
+                    "blockedShortcut": "Pintasan itu tidak pernah dikirim ke komputer.",
+                    "notControlling": "Tampilan ini tidak lagi memegang kendali.",
+                    "controlNotAllowed": "Kendali dinonaktifkan di komputer.",
+                    "permissionAccessibility": "macOS belum mengizinkan pembantu layar menggunakan mouse dan keyboard.",
+                    "inputUnavailable": "Komputer tidak menerima input dalam sesi ini.",
+                    "injectFailed": "Komputer tidak menerima input tersebut."
+                }
+            },
+            "recordings": {
+                "settings": {
+                    "title": "Rekaman desktop",
+                    "body": "Tampilan Desktop komputer ini selalu direkam selama ada yang mengendalikannya.",
+                    "watch": "Rekam sesi melihat",
+                    "watchHint": "Rekam juga tampilan yang hanya melihat. Nonaktif secara default.",
+                    "retention": "Simpan rekaman selama",
+                    "days": "{count, plural, other {# hari}}",
+                    "retentionHint": "Nilai baru berlaku untuk rekaman yang berhenti mulai sekarang.",
+                    "saved": "Disimpan.",
+                    "failed": "Pengaturan rekaman tidak dapat disimpan."
+                },
+                "title": "Rekaman {name}",
+                "none": "Belum ada yang direkam. Tampilan direkam setiap kali ada yang memegang kendali.",
+                "error": "Rekaman tidak dapat dibaca.",
+                "on": "MEREKAM",
+                "failed": "Tampilan ini tidak sedang direkam: rekaman tidak dapat disimpan.",
+                "expires": "Akan dihapus pada {date}",
+                "watch": "Tonton",
+                "close": "Tutup",
+                "loading": "Memuat rekaman…",
+                "player": "Rekaman {name}",
+                "watermark": "EVER WORKS · REKAMAN · DESKTOP · {name}",
+                "play": "Putar",
+                "pause": "Jeda",
+                "back10": "−10 dtk",
+                "back1": "−1 dtk",
+                "forward1": "+1 dtk",
+                "forward10": "+10 dtk",
+                "scrubber": "Posisi dalam rekaman",
+                "facts": "Layar {display} · {quality} · disimpan di {storage} · {size} · tanggal penghapusan: {date}",
+                "primary": "utama",
+                "never": "tidak ada",
+                "spans": "Warna kuning tua menandai rentang waktu saat ada yang memegang kendali.",
+                "delete": "Hapus sekarang",
+                "deleteTitle": "Hapus rekaman {name} ini?",
+                "deleteBody": "Rekaman langsung dihapus dari penyimpanan dan tidak dapat dikembalikan.",
+                "deleteYes": "Hapus",
+                "deleteNo": "Batal"
+            }
+        },
+        "cloud": {
+            "menu": {
+                "addItem": "Komputer cloud baru…"
+            },
+            "create": {
+                "title": "Komputer cloud baru",
+                "description": "Ever Works membuat mesin di penyedia cloud Anda, pada akun Anda. Mesin itu menginstal node dan bergabung ke Fleet Anda dengan sendirinya.",
+                "provider": "Penyedia",
+                "connectedAs": "tersambung sebagai {account}",
+                "name": "Nama",
+                "nameHint": "2–39 huruf kecil, angka, dan tanda hubung, diawali dengan huruf atau angka.",
+                "region": "Wilayah",
+                "size": "Ukuran",
+                "sizeSpec": "{vcpus} CPU · {memory} · {disk} GB",
+                "sizePrice": "{month}/bln ({hour}/jam)",
+                "software": "Perangkat lunak",
+                "softwareNames": {
+                    "docker": "Docker",
+                    "node": "Node.js",
+                    "claudeCode": "Claude Code",
+                    "codex": "Codex",
+                    "overlayVpn": "Klien VPN overlay"
+                },
+                "loading": "Memuat wilayah dan harga…",
+                "loadFailed": "Penyedia tidak dapat dibaca. Periksa tokennya di bagian Plugin.",
+                "empty": "Sambungkan penyedia cloud terlebih dahulu. Aktifkan penyedia di bagian Plugin, lalu simpan tokennya atau masuk.",
+                "openPlugins": "Buka Plugin",
+                "disclaimer": "Perkiraan dari harga resmi {provider}; tagihan Anda mungkin berbeda.",
+                "limit": "{used} dari {max} komputer cloud.",
+                "priceChanged": "Harga berubah, sekarang {price}/bln. Periksa dan buat lagi.",
+                "failed": "Komputer cloud tidak dapat dibuat.",
+                "cancel": "Batal",
+                "create": "Buat",
+                "createWithPrice": "Buat · {price}/bln",
+                "created": "Membuat {name} di {provider}…",
+                "signIn": "Masuk dengan {provider}",
+                "signInFailed": "Proses masuk tidak dapat dimulai; sebagai gantinya, simpan token di pengaturan plugin.",
+                "vpnKey": "Kunci autentikasi VPN overlay (opsional)",
+                "vpnKeyHint": "Dipakai satu kali oleh skrip boot pertama untuk bergabung ke jaringan Anda. Ever Works tidak pernah menyimpan atau menampilkannya lagi."
+            },
+            "progress": {
+                "label": "Kemajuan pembuatan",
+                "askingProvider": "meminta ke {provider}",
+                "booting": "melakukan boot",
+                "installing": "menginstal",
+                "enrolling": "mendaftar",
+                "online": "terhubung",
+                "failed": "gagal"
+            },
+            "block": {
+                "title": "Cloud",
+                "line": "{provider} · {region} · {vcpus} CPU · {memory} · {disk} GB",
+                "running": "berjalan {duration}",
+                "off": "mati {duration}",
+                "offBills": "mati {duration} · tetap ditagih sesuai ukuran ini selama mati",
+                "creating": "membuat: {phase}",
+                "failed": "gagal: {error}",
+                "gone": "sudah tidak ada di {provider} selama {duration} · tidak lagi ditagih",
+                "unenrolled": "perlu dilihat: dibuat {duration} lalu, tidak terhubung · {rate}/jam",
+                "pending": {
+                    "poweringOff": "mematikan…",
+                    "starting": "memulai…",
+                    "destroying": "menghancurkan…"
+                },
+                "costs": "{hour}/jam · bulan ini {month} · sejak dibuat {since} · proyeksi bulan ini {projected}",
+                "providerMtd": "{provider} melaporkan {amount} bulan ini untuk seluruh akun.",
+                "disclaimer": "Perkiraan dari harga resmi {provider}; tagihan Anda mungkin berbeda.",
+                "idlePolicy": "Kebijakan saat senggang: {policy}",
+                "idleNothing": "Tidak melakukan apa pun",
+                "idleTellMe": "Beri tahu saya setelah {hours} jam",
+                "idlePowerOff": "Matikan setelah {hours} jam",
+                "address": "Alamat publik {ip} (Ever Works tidak pernah menyambung masuk; mesin yang menyambung keluar).",
+                "idleFor": "senggang {duration}",
+                "keepRunning": "Biarkan berjalan",
+                "keptRunning": "{name} tetap berjalan; kebijakan saat senggang menunggu jumlah jamnya lagi dari awal.",
+                "poweredOffByPolicy": "Dimatikan oleh kebijakan saat senggang {duration} lalu, setelah {hours} jam senggang.",
+                "changeIdlePolicy": "Ubah",
+                "unclaimed": "Belum diklaim: ditemukan di {provider} dengan tag Ever Works ini {duration} lalu; tidak ada komputer di sini yang membuatnya. Hancurkan untuk menghentikan tagihannya."
+            },
+            "power": {
+                "off": "Matikan",
+                "on": "Nyalakan",
+                "offTitle": "Matikan {name}?",
+                "onTitle": "Nyalakan {name}?",
+                "offBody": "{provider} tetap menagih ukuran ini selama komputer mati. Sesi di dalamnya berakhir.",
+                "offBodyFree": "Sesi di dalamnya berakhir.",
+                "onBody": "Tagihannya sekitar {rate}/jam selama berjalan.",
+                "poweringOff": "Mematikan {name}…",
+                "starting": "Memulai {name}…",
+                "failed": "Perubahan daya gagal.",
+                "notAllowed": "Hanya pemilik {name} yang dapat menyalakan, mematikan, atau menghancurkannya"
+            },
+            "destroy": {
+                "button": "Hancurkan…",
+                "title": "Hancurkan {name}?",
+                "body": "Biayanya sudah {cost} sejak {date}. Mesin dan disk-nya akan dihapus di {provider}. Tindakan ini tidak dapat dibatalkan.",
+                "confirm": "Hancurkan",
+                "done": "{name} telah dihancurkan. Biayanya {cost}.",
+                "failed": "Penghancuran gagal."
+            },
+            "removeUnavailable": {
+                "line": "Komputer cloud dihancurkan, bukan sekadar dihapus dari daftar, sehingga mesin yang Anda bayar tidak pernah tertinggal."
+            },
+            "card": {
+                "line": "Komputer cloud · {provider} · {region} · {month}/bln · {cost}",
+                "failed": "gagal",
+                "gone": "sudah tidak ada di {provider}",
+                "unenrolled": "tidak pernah terhubung",
+                "off": "mati"
+            },
+            "palette": {
+                "newCloud": "Komputer cloud baru",
+                "powerOff": "Matikan {name}",
+                "powerOn": "Nyalakan {name}"
+            },
+            "idlePolicy": {
+                "title": "Kebijakan saat senggang",
+                "modes": {
+                    "nothing": "Tidak melakukan apa pun",
+                    "tellMe": "Beri tahu saya setelah",
+                    "powerOff": "Matikan setelah"
+                },
+                "hours": "jam",
+                "hoursLabel": "Jumlah jam senggang untuk “{mode}”",
+                "range": "Masukkan jumlah jam berupa bilangan bulat dari {min} sampai {max}.",
+                "meaning": "Senggang berarti: tidak ada sesi yang bekerja, tidak ada job yang berjalan, dan CPU di bawah 5% sepanjang waktu itu.",
+                "neverDestroys": "Ever Works tidak pernah menghancurkan komputer cloud dengan sendirinya.",
+                "save": "Simpan",
+                "cancel": "Batal",
+                "saved": "Kebijakan saat senggang untuk {name} disimpan; penghitungan dimulai dari sekarang.",
+                "failed": "Kebijakan saat senggang tidak dapat disimpan."
+            },
+            "usage": {
+                "title": "Komputer cloud",
+                "totals": "sekarang {hour}/jam · bulan ini {month} · proyeksi {projected} (harga resmi)",
+                "providerMtd": "{provider} melaporkan {amount} bulan ini untuk seluruh akun Anda.",
+                "caption": "Biaya setiap komputer cloud bulan ini",
+                "columns": {
+                    "name": "Komputer",
+                    "where": "Penyedia · wilayah · ukuran",
+                    "hourly": "Per jam",
+                    "month": "Bulan ini",
+                    "state": "Status"
+                },
+                "destroyedName": "{name} (dihancurkan {date})",
+                "states": {
+                    "provisioning": "membuat",
+                    "running": "berjalan",
+                    "off": "mati",
+                    "gone": "sudah tidak ada",
+                    "unknown": "tidak diketahui",
+                    "destroyed": "dihancurkan, masih dihitung bulan ini"
+                },
+                "disclaimer": "Perkiraan dari harga resmi penyedia; tagihan Anda mungkin berbeda. Biaya mesin tidak dihitung dalam Anggaran pengeluaran model.",
+                "failed": "Biaya komputer cloud tidak dapat dimuat."
+            }
+        },
         "usage": {
             "payerNote": "Harga resmi: biayanya jika memakai kunci bayar sesuai pemakaian. Akun masuk milik mesin itu sendiri yang membayarnya; Ever Works tidak menagih apa pun.",
             "chip": {
@@ -15519,6 +16960,214 @@
                 "cacheRead": "Baca cache",
                 "cacheWrite": "Tulis cache",
                 "perMillion": "Dolar AS per satu juta token, dengan tarif bayar sesuai pemakaian yang dipublikasikan penyedia."
+            }
+        },
+        "runners": {
+            "block": {
+                "title": "Runner Actions",
+                "titleCount": "Runner Actions ({count})",
+                "listLabel": "Runner Actions di {name}",
+                "loading": "Memuat runner…",
+                "loadFailed": "Runner tidak dapat dibaca.",
+                "lastKnown": "Status terakhir yang diketahui: {reason}",
+                "checked": "diperiksa {time}",
+                "notChecked": "belum diperiksa",
+                "rateLimited": "GitHub sedang membatasi laju; pemeriksaan berikutnya {time}",
+                "rateLimitedWait": "GitHub sedang membatasi laju; pemeriksaan berikutnya menunggu sampai GitHub mengizinkannya",
+                "killSwitch": "Semua komputer dihentikan. Runner tetap berjalan; penginstalan dan pengendaliannya dijeda.",
+                "cannotInstall": "Runner tidak dapat diinstal di {name} saat ini.",
+                "empty": "Tidak ada runner Actions di {name}",
+                "emptyHint": "Instal runner agar {name} dapat menjalankan job GitHub Actions untuk repositori atau organisasi yang dicakup GitHub App Anda. Runner tidak dikenai biaya apa pun di Ever Works."
+            },
+            "row": {
+                "states": {
+                    "installing": "menginstal",
+                    "idle": "senggang",
+                    "working": "bekerja",
+                    "offline": "terputus",
+                    "stopped": "dihentikan",
+                    "stoppedByYou": "dihentikan (oleh Anda)",
+                    "failed": "gagal",
+                    "removed": "dihapus",
+                    "unknown": "tidak diketahui",
+                    "removing": "menghapus…"
+                },
+                "phases": {
+                    "queued": "dalam antrean",
+                    "downloading": "mengunduh",
+                    "verifying": "memverifikasi",
+                    "awaitingToken": "menunggu pendaftaran",
+                    "registering": "mendaftar",
+                    "installingService": "menginstal layanan",
+                    "starting": "memulai",
+                    "done": "selesai",
+                    "removing": "menghapus"
+                },
+                "modes": {
+                    "service": "layanan",
+                    "docker": "terisolasi dalam kontainer"
+                },
+                "sourceGithub": "menurut laporan GitHub",
+                "acceptPermission": "GitHub App Ever Works tidak memiliki izin “{permission}” di sini. Terima izin App yang telah diperbarui di GitHub (pengaturan instalasi → “Review request” → “Accept new permissions”), lalu pilih Instal ulang.",
+                "sourceNode": "menurut laporan {name}",
+                "job": "“{job}”",
+                "jobRun": "“{job}” eksekusi #{run}",
+                "labels": "Label",
+                "version": "runner {version}",
+                "checked": "diperiksa {time}",
+                "logs": "Log",
+                "logsOf": "Log {name}",
+                "openJob": "Buka job di GitHub",
+                "openOnGitHub": "Buka di GitHub",
+                "updateAvailable": "Pembaruan tersedia: {version}"
+            },
+            "actions": {
+                "start": "Mulai",
+                "stop": "Hentikan",
+                "restart": "Mulai ulang",
+                "more": "Tindakan lain untuk {name}",
+                "notAllowed": "Hanya orang yang diizinkan mengubah komputer {computer} yang dapat mengendalikan runner-nya",
+                "paused": "Dijeda selama semua komputer dihentikan",
+                "starting": "Memulai {name}…",
+                "stopping": "Menghentikan {name}…",
+                "restarting": "Memulai ulang {name}…",
+                "failed": "Runner tidak dapat diubah."
+            },
+            "remove": {
+                "button": "Hapus runner…",
+                "confirm": "Hapus",
+                "removing": "Menghapus {name}…",
+                "failed": "Runner tidak dapat dihapus."
+            },
+            "install": {
+                "button": "Instal runner",
+                "title": "Instal runner Actions di {name}",
+                "description": "Komputer ini menjalankan job GitHub Actions untuk repositori atau organisasi yang Anda pilih.",
+                "loading": "Memuat repositori dan organisasi…",
+                "loadFailed": "Opsi instalasi tidak dapat dibaca.",
+                "cannotHost": "Runner tidak dapat diinstal di {name} saat ini.",
+                "noApp": "Instal GitHub App Ever Works di repositori atau organisasi terlebih dahulu.",
+                "noTargets": "GitHub App Anda belum mencakup repositori atau organisasi mana pun.",
+                "openAppSettings": "Buka pengaturan GitHub App",
+                "target": "Daftarkan ke",
+                "targetHint": "Repositori dan organisasi yang dicakup GitHub App Anda",
+                "repositories": "Repositori",
+                "organisations": "Organisasi",
+                "count": "Jumlah",
+                "countHint": "hingga {max}",
+                "names": "Nama",
+                "nameLabel": "Nama runner {n}",
+                "nameInvalid": "Nama terdiri dari maksimal 64 huruf, angka, titik, tanda hubung, atau garis bawah, dan diawali dengan huruf atau angka.",
+                "nameDuplicate": "Setiap runner memerlukan namanya sendiri.",
+                "labels": "Label tambahan",
+                "labelsPlaceholder": "gpu, large",
+                "labelsAdded": "GitHub menambahkan:",
+                "labelInvalid": "“{label}” bukan label yang valid: gunakan huruf, angka, dan . _ : / + - tanpa spasi.",
+                "labelsTooMany": "Maksimal {max} label tambahan.",
+                "mode": "Jalankan sebagai",
+                "modes": {
+                    "service": "Layanan: dimulai saat boot, dimulai ulang jika gagal",
+                    "serviceWindows": "Layanan Windows: satu-satunya mode di Windows",
+                    "docker": "Terisolasi dalam kontainer: setiap runner di kontainernya sendiri"
+                },
+                "noModes": "Komputer ini tidak menyediakan cara untuk menjalankan runner sebagai layanan.",
+                "assurance": "Runner diunduh dari GitHub dan checksum-nya diverifikasi. Pendaftaran dilakukan melalui GitHub App Anda; Anda tidak pernah menangani token. Runner tidak dikenai biaya apa pun di Ever Works.",
+                "rootRequired": "Untuk menginstal layanan di {name}, pengguna node memerlukan hak akses yang lebih tinggi. Jalankan perintah ini sekali di {name}:",
+                "copy": "Salin perintah",
+                "copied": "Disalin",
+                "cancel": "Batal",
+                "submit": "{count, plural, other {Instal # runner}}",
+                "started": "{count, plural, other {Menginstal # runner…}}",
+                "failed": "Runner tidak dapat diinstal.",
+                "choose": "Pilih repositori atau organisasi",
+                "checkingPermission": "Memeriksa izin GitHub App pada {target}…",
+                "repoPermissionHint": "Runner repositori mengharuskan GitHub App Ever Works memiliki izin “Administration: Read and write” pada repositori tersebut. Jika App diinstal sebelum izin itu ada, terima dahulu izin App yang telah diperbarui di GitHub: pengaturan instalasi → “Review request” → “Accept new permissions”.",
+                "shareWarning": "Jika dicentang, runner ini dapat mengendalikan setiap kontainer di {name} dan menjalankan apa pun sebagai root di sana. Biarkan tidak dicentang kecuali job Anda memerlukannya."
+            },
+            "palette": {
+                "install": "Instal runner Actions di {name}",
+                "jobs": "Job Actions"
+            },
+            "jobs": {
+                "title": "Job Actions",
+                "counts": "{queued} dalam antrean · {running} berjalan",
+                "busy": "{busy} dari {total, plural, other {# runner}} sibuk",
+                "listLabel": "Job Actions yang dalam antrean dan berjalan",
+                "loading": "Memuat job Actions…",
+                "loadFailed": "Job Actions tidak dapat dibaca.",
+                "lastKnown": "Job terakhir yang diketahui: {reason}",
+                "checked": "diperiksa {time}",
+                "notChecked": "belum diperiksa",
+                "rateLimited": "GitHub sedang membatasi laju; pemeriksaan berikutnya {time}",
+                "rateLimitedWait": "GitHub sedang membatasi laju; pemeriksaan berikutnya menunggu sampai GitHub mengizinkannya",
+                "killSwitch": "Semua komputer dihentikan. Runner tetap berjalan; penginstalan dan pembatalan dijeda.",
+                "empty": "Tidak ada job dalam antrean atau berjalan di runner Anda",
+                "watching": "memantau {targets}",
+                "watchingNone": "belum memantau repositori atau organisasi mana pun",
+                "watchingDefault": "(bawaan: setiap repositori dan organisasi tempat runner Anda terdaftar)",
+                "change": "Ubah",
+                "unreadable": "Tidak dapat membaca {target}: {reason}",
+                "grantAccess": "Berikan akses",
+                "highlightGone": "Eksekusi alur kerja itu sudah tidak dalam antrean atau berjalan.",
+                "run": "#{number}",
+                "queued": "dalam antrean {duration}",
+                "queuedNow": "dalam antrean",
+                "running": "berjalan {duration}",
+                "runningNow": "berjalan",
+                "noRunner": "tidak ada runner yang dapat mengambilnya",
+                "openJob": "Buka job di GitHub",
+                "cancel": "Batalkan eksekusi alur kerja…",
+                "cancelConfirm": "Batalkan eksekusi alur kerja",
+                "cancelPaused": "Dijeda selama semua komputer dihentikan",
+                "cancelling": "Membatalkan eksekusi alur kerja #{number} dari {repository}…",
+                "cancellingNoNumber": "Membatalkan eksekusi alur kerja dari {repository}…",
+                "cancelFailed": "Eksekusi alur kerja tidak dapat dibatalkan.",
+                "watched": {
+                    "title": "Repositori dan organisasi yang dipantau",
+                    "description": "Panel job Actions mencantumkan job dalam antrean dan berjalan dari repositori dan organisasi ini yang menargetkan runner self-hosted Anda.",
+                    "defaultNote": "Belum ada yang disimpan: panel memantau setiap repositori dan organisasi tempat runner Anda terdaftar.",
+                    "empty": "Tidak ada apa pun dalam daftar.",
+                    "add": "Tambah",
+                    "addLabel": "Tambahkan repositori atau organisasi",
+                    "choose": "Pilih…",
+                    "repository": "repositori",
+                    "organisation": "organisasi",
+                    "remove": "Berhenti memantau {target}",
+                    "limit": "Maksimal {max} repositori dan organisasi.",
+                    "noneAvailable": "GitHub App Anda belum mencakup repositori atau organisasi mana pun.",
+                    "openAppSettings": "Buka pengaturan GitHub App",
+                    "save": "Simpan",
+                    "useDefault": "Gunakan bawaan",
+                    "cancel": "Batal",
+                    "saved": "Daftar pantauan disimpan.",
+                    "failed": "Daftar pantauan tidak dapat disimpan."
+                }
+            },
+            "diagnosis": {
+                "offline": "satu-satunya runner yang cocok sedang terputus",
+                "missingLabel": "tidak ada runner dengan label {label}",
+                "missingLabelUnnamed": "tidak ada runner yang memiliki semua label yang diminta",
+                "wrongScope": "tidak ada runner yang terdaftar ke {target}",
+                "waitingFor": "menunggu {runner}",
+                "waitingForAny": "menunggu runner yang sedang sibuk"
+            },
+            "grantAccess": {
+                "title": "Runner organisasi memerlukan satu izin lagi",
+                "body": "GitHub App Ever Works di {account} memerlukan izin “{permission}”. Berikan izin itu di GitHub, lalu kembali ke sini dan tekan “Periksa lagi”.",
+                "bodyUnnamed": "GitHub App Ever Works di {account} memerlukan satu izin lagi. Berikan izin itu di GitHub, lalu kembali ke sini dan tekan “Periksa lagi”.",
+                "grant": "Berikan akses",
+                "checkAgain": "Periksa lagi",
+                "checking": "Memeriksa…",
+                "useRepository": "Gunakan repositori saja",
+                "accept": "Yang perlu diterima: di pengaturan instalasi GitHub App Ever Works di GitHub, tekan “Review request”, periksa bahwa “{permission}” tercantum, lalu tekan “Accept new permissions”. Tidak ada permintaan di sana? App belum meminta izin itu: pengelola App harus menambahkannya di “Permissions & events” terlebih dahulu.",
+                "acceptUnnamed": "Yang perlu diterima: di pengaturan instalasi GitHub App Ever Works di GitHub, tekan “Review request”, lalu “Accept new permissions”. Tidak ada permintaan di sana? App belum meminta izin itu: pengelola App harus menambahkannya di “Permissions & events” terlebih dahulu."
+            },
+            "reinstall": {
+                "button": "Instal ulang…",
+                "retry": "Coba lagi",
+                "confirm": "Instal ulang",
+                "reinstalling": "Menginstal ulang {name}…",
+                "failed": "Runner tidak dapat diinstal ulang."
             }
         },
         "agents": {

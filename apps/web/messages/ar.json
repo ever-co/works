@@ -14578,6 +14578,27 @@
         "nav": {
             "label": "Fleet"
         },
+        "hub": {
+            "title": "Fleet",
+            "subtitle": "الحواسيب التي تشغّل عليها Ever Works: ما يعمل منها وما يستدعي الاهتمام.",
+            "addComputer": "إضافة حاسوب",
+            "addComputerMenuLabel": "إضافة حاسوب: اختيار النوع",
+            "addKinds": {
+                "node": "حاسوب (عقدة سطر الأوامر)",
+                "desktopNode": "تطبيق سطح المكتب"
+            },
+            "settings": "إعدادات Fleet",
+            "tabsLabel": "Fleet",
+            "tabs": {
+                "overview": "نظرة عامة",
+                "computers": "الحواسيب",
+                "sessions": "الجلسات",
+                "checkouts": "نسخ العمل",
+                "commands": "الأوامر",
+                "usage": "الاستخدام"
+            },
+            "killSwitchNote": "لا تزال إعادة تسمية الحواسيب وإضافتها إلى المفضلة وإيقافها مؤقتًا وتفريغها وإزالتها متاحة؛ أما الإجراءات المباشرة على الحواسيب فتُرفض حتى يُلغى الإيقاف."
+        },
         "placeholder": {
             "tracker": "متتبّع البرنامج",
             "sessions": {
@@ -14688,6 +14709,107 @@
             "limitedMany": "بانتظار تجدد حدود النماذج: الأول {cli}، {time}",
             "upgradeRequired": "التحديث مطلوب: لا يستقبل أي عمل حتى يُحدَّث"
         },
+        "fixCommands": {
+            "clearLimitNow": "إزالة الحد الآن",
+            "clearLimitsNow": "إزالة الحدود الآن",
+            "clearing": "جارٍ الإزالة…",
+            "cleared": "أُزيل الحد: سيستقبل الحاسوب ذلك العمل من جديد ابتداءً من إبلاغه التالي.",
+            "clearFailed": "تعذّرت إزالة الحد. يُرجى إعادة المحاولة.",
+            "changeLimits": "تغيير الحدود",
+            "copy": "نسخ الأمر",
+            "copied": "تم النسخ",
+            "copyFailed": "تعذّر النسخ. يُرجى تحديد الأمر ونسخه يدويًا.",
+            "clearQuarantine": "على {name}، بعد التأكد من عدم وجود وظيفة سابقة ما زالت قيد التشغيل هناك، يُرجى تشغيل:",
+            "upgrade": "على {name}، يُرجى تشغيل هذا الأمر لترقية العقدة:",
+            "startWithConsent": "على {name}، يُرجى بدء العقدة بالإذن الذي تحتاج إليه، مثلًا:",
+            "resetTooltip": "{time} UTC"
+        },
+        "health": {
+            "regionLabel": "سلامة {name}",
+            "cpu": "CPU",
+            "memory": "الذاكرة",
+            "disk": "القرص",
+            "gpu": "GPU",
+            "load": "الحمل",
+            "services": "الخدمات",
+            "percentValue": "{value}%",
+            "memoryUsed": "{used} من {total}",
+            "diskFree": "المساحة الحرة: {free}",
+            "diskFloor": "الحد الأدنى للعقدة: {floor}",
+            "diskNoFloor": "لم يُعيَّن حد أدنى للقرص",
+            "gpuNone": "لا يوجد معالج رسومات",
+            "gpuUsage": "مشغول بنسبة {util}%",
+            "gpuMemory": "{used} من {total}",
+            "gpuMore": "+{count} أخرى",
+            "loadCores": "{count, plural, zero {# نواة} one {نواة واحدة} two {نواتان} few {# أنوية} many {# نواة} other {# نواة}}",
+            "servicesFailed": "{count, plural, =0 {لم تفشل أي خدمة} zero {لم تفشل أي خدمة} one {فشلت خدمة واحدة} two {فشلت خدمتان} few {فشلت # خدمات} many {فشلت # خدمة} other {فشلت # خدمة}}",
+            "notReported": "—",
+            "notReportedHint": "لم يُبلغ هذا الحاسوب عن هذه القيمة",
+            "pendingReboot": "إعادة تشغيل معلّقة: {answer}",
+            "yes": "نعم",
+            "no": "لا",
+            "checked": "آخر فحص {time} ({relative})",
+            "stale": "آخر فحص {relative}، والقيم قديمة",
+            "noSnapshot": "هذا الإصدار من العقدة لا يُبلغ عن السلامة. يُرجى ترقيته لعرض المعالج والذاكرة وغير ذلك.",
+            "loading": "جارٍ تحميل بيانات السلامة…",
+            "error": "تعذّر تحميل بيانات السلامة.",
+            "tryAgain": "إعادة المحاولة",
+            "footprint": "يُحفظ السجل التاريخي لمدة 7 أيام بدقة الدقيقة ولمدة 90 يومًا بدقة الساعة، أي نحو 10,000 عيّنة أسبوعيًا لكل حاسوب.",
+            "historyOff": "السجل الزمني غير مفعّل في هذا التثبيت.",
+            "refreshNow": "تحديث الآن",
+            "refreshUnavailable": "سيتوفر «تحديث الآن» مع اتصال العقدة. الفحص التلقائي التالي خلال دقيقة.",
+            "refreshOffline": "{name} غير متصل",
+            "uptime": "مدة التشغيل: {duration}",
+            "cellCpu": "cpu {value}",
+            "cellMem": "الذاكرة {value}",
+            "cellDisk": "القرص {value}",
+            "cellsNotReported": "لا يُبلغ هذا الإصدار من العقدة عن السلامة",
+            "relative": {
+                "second": "قبل {value} ث",
+                "minute": "قبل {value} د",
+                "hour": "قبل {value} س",
+                "day": "قبل {value, plural, zero {# يوم} one {يوم واحد} two {يومين} few {# أيام} many {# يومًا} other {# يوم}}"
+            },
+            "duration": {
+                "days": "{days} ي {hours} س",
+                "hours": "{hours} س {minutes} د",
+                "minutes": "{minutes} د"
+            },
+            "checkedAgo": "آخر فحص {relative}",
+            "refreshing": "جارٍ التحديث…",
+            "refreshDone": "تم الفحص للتو",
+            "refreshFailed": "تعذّر التحديث: {hint}",
+            "refreshTryAgain": "إعادة المحاولة",
+            "refreshShortcut": "الاختصار: R",
+            "refreshNoLink": "يتطلب التحديث اتصالًا: يُرجى بدء تشغيل {name} بالخيار ‎--work أو ‎--attend أو ‎--manage · الفحص التلقائي التالي بعد {seconds} ث",
+            "refreshNoLinkSoon": "يتطلب التحديث اتصالًا: يُرجى بدء تشغيل {name} بالخيار ‎--work أو ‎--attend أو ‎--manage · الفحص التلقائي التالي في أي لحظة",
+            "refreshNotConnected": "{name} غير متصل حاليًا · الفحص التلقائي التالي بعد {seconds} ث",
+            "refreshNotConnectedSoon": "{name} غير متصل حاليًا · الفحص التلقائي التالي في أي لحظة",
+            "refreshKillSwitch": "الإجراءات المباشرة متوقفة مؤقتًا ما دامت كل الحواسيب متوقفة",
+            "refreshLinkDisabled": "لا يقبل هذا النشر اتصالات العُقد بعد. الفحص التلقائي التالي خلال دقيقة.",
+            "refreshCommand": "ever-works-node start --work"
+        },
+        "wake": {
+            "regionLabel": "إيقاظ {name}",
+            "button": "إيقاظ",
+            "canWakeFrom": "يمكن إيقاظه من {via} (على الشبكة نفسها)",
+            "canWake": "يمكن إيقاظه من حاسوب آخر على شبكته",
+            "cardCanWake": "يمكن إيقاظه من {via}",
+            "waking": "جارٍ الإيقاظ… أُرسلت الإشارة عبر {via} · في انتظار استجابة {name}",
+            "back": "عاد {name} · تم الفحص للتو",
+            "notYet": "لم يستجب {name} بعد",
+            "noAnswer": "لم يستجب {name}: ربما يكون مطفأً أو على شبكة أخرى",
+            "tryAgain": "إعادة المحاولة",
+            "failed": "تعذّر إرسال إشارة الإيقاظ: {hint}",
+            "lastAttempt": "آخر محاولة إيقاظ {relative}",
+            "reasons": {
+                "noSibling": "لا يوجد على شبكة {name} حاسوب متصل يمكنه إيقاظه",
+                "noHardwareAddress": "لم يُبلغ {name} عن عنوان العتاد بعد: يُرجى بدء تشغيله مرة واحدة بالخيار ‎--manage",
+                "rateLimited": "جرت المحاولة 3 مرات بالفعل؛ يُرجى الانتظار دقيقة",
+                "notAllowed": "يُرجى الطلب من مالك {name} السماح لك بـ «دورة الحياة»",
+                "killSwitch": "الإجراءات المباشرة متوقفة مؤقتًا ما دامت كل الحواسيب متوقفة"
+            }
+        },
         "history": {
             "heading": "السجل الزمني",
             "regionLabel": "السجل الزمني لسلامة {name}",
@@ -14721,6 +14843,447 @@
             "summaryNone": "{metric}: لا توجد قراءات خلال {range}.",
             "gapNote": "الانقطاعات في الخط هي أوقات لم يكن الحاسوب يتصل فيها.",
             "sparklineLabel": "استخدام CPU خلال الساعة الأخيرة"
+        },
+        "os": {
+            "linux": "Linux",
+            "darwin": "macOS",
+            "win32": "Windows",
+            "other": "{platform}",
+            "unknown": "نظام تشغيل غير معروف"
+        },
+        "computers": {
+            "favourite": "المفضلة",
+            "addFavourite": "إضافة {name} إلى المفضلة",
+            "removeFavourite": "إزالة {name} من المفضلة",
+            "favouriteFailed": "تعذّر تغيير المفضلة.",
+            "openPage": "فتح الصفحة",
+            "openPageFor": "فتح صفحة {name}"
+        },
+        "settingsLink": {
+            "title": "الحواسيب موجودة ضمن Fleet",
+            "body": "انتقل التسجيل وقائمة الآلات وصفحة كل حاسوب إلى مركز Fleet. تبقى السياسات هنا.",
+            "cta": "فتح Fleet"
+        },
+        "link": {
+            "label": "الاتصال",
+            "regionLabel": "الاتصال بـ {name}",
+            "states": {
+                "connected": "متصل",
+                "reconnecting": "جارٍ إعادة الاتصال…",
+                "reconnectingSince": "جارٍ إعادة الاتصال… (آخر اتصال {time})",
+                "notOpen": "غير مفتوح",
+                "notOpenNoConsent": "غير مفتوح: هذا الحاسوب يُبلغ عن سلامته فقط",
+                "refused": "لا يقبله هذا النشر",
+                "unsupportedKind": "غير متاح لهذا النوع من الحواسيب بعد"
+            },
+            "bytes": "{bytes} عبر هذا الاتصال",
+            "missing": "غير مفعّل: ‎{flags}",
+            "missingTooltip": "للتفعيل، يُرجى تشغيل هذا الأمر على {name}: {command}",
+            "since": "متصل منذ {time}"
+        },
+        "consents": {
+            "title": "ما يسمح {name} لـ Ever Works بفعله",
+            "work": "تنفيذ العمل",
+            "attend": "المشاهدة المباشرة",
+            "manage": "الإدارة",
+            "short": {
+                "work": "العمل",
+                "attend": "المشاهدة",
+                "manage": "الإدارة"
+            },
+            "granted": "مسموح به",
+            "notGranted": "غير مسموح به",
+            "missingHint": "إذن {consent} غير مفعّل. لتفعيله، يُرجى تشغيل هذا الأمر على {name}:",
+            "missingHintShared": "إذن {consent} غير مفعّل. يُرجى الطلب من مالك {name} بدء تشغيله بالخيار ‎{flag}.",
+            "allGranted": "كل ما يمكن لهذا الحاسوب السماح به مفعّل.",
+            "inferred": "يشغّل {name} عقدة لا تُبلغ عن أذوناتها بعد؛ لذلك استُخلصت هذه الأذونات مما تعلن عنه. يُرجى ترقية العقدة كي تُبلغ عنها.",
+            "kindCannot": "إذن {consent} غير متاح على هذا النوع من الحواسيب بعد.",
+            "copy": "نسخ",
+            "copied": "تم النسخ",
+            "copyFailed": "تعذّر النسخ. يُرجى تحديد الأمر ونسخه يدويًا.",
+            "copyLabel": "نسخ الأمر الذي يفعّل إذن {consent}",
+            "trayHint": "إذن {consent} غير مفعّل. يمكن تفعيله من أيقونة Ever Works Desktop Node في علبة النظام على {name}."
+        },
+        "upgrade": {
+            "heading": "إصدار العقدة",
+            "required": "التحديث مطلوب",
+            "runs": "يشغّل {name} الإصدار {version} من ever-works-node.",
+            "runsUnknown": "لم يُبلغ {name} عن إصدار عقدته.",
+            "needs": "يتطلب هذا النشر الإصدار {floor} أو أحدث.",
+            "body": "يستمر في الإبلاغ عن سلامته، لكنه لا يستقبل أي عمل حتى تتم ترقيته.",
+            "current": "يستوفي الحد الأدنى لهذا النشر ({floor}).",
+            "runThis": "يُرجى تشغيل هذا الأمر على {name}:",
+            "thenRestart": "بعد ذلك، يُرجى إعادة تشغيل خدمة العقدة على {name}.",
+            "copyLabel": "نسخ أمر الترقية",
+            "selfUpdateOff": "التحديث الذاتي: غير مفعّل على هذا الحاسوب. يُرجى بدء العقدة بالخيار ‎--auto-update للسماح لها بترقية نفسها عندما تطلب المنصة ذلك.",
+            "selfUpdateOn": "التحديث الذاتي: مفعّل، وتُرقّي العقدة نفسها عندما تطلب المنصة ذلك.",
+            "selfUpdateUnknown": "التحديث الذاتي: لا يُبلغ عنه هذا الإصدار من العقدة.",
+            "selfUpdateFailed": "فشل التحديث الذاتي على {name} في {time}. يُرجى تشغيل الأمر يدويًا.",
+            "selfUpdateFailedReason": "السبب: {error}",
+            "updated": "آخر تحديث ذاتي: من الإصدار {from}، {time}."
+        },
+        "computer": {
+            "tabsLabel": "الحاسوب",
+            "shortcuts": {
+                "title": "اختصارات لوحة المفاتيح",
+                "description": "في صفحة أي حاسوب، ما دمت لا تكتب في حقل.",
+                "keys": {
+                    "favourite": "الإضافة إلى المفضلة أو الإزالة منها",
+                    "tabs": "التنقل بين علامات التبويب (في شريط علامات التبويب)",
+                    "firstLastTab": "علامة التبويب الأولى أو الأخيرة (في شريط علامات التبويب)",
+                    "sheet": "عرض هذه الاختصارات"
+                },
+                "kbd": {
+                    "home": "Home",
+                    "end": "End"
+                }
+            },
+            "menu": {
+                "label": "المزيد من الإجراءات لـ {name}",
+                "rename": "إعادة التسمية…",
+                "renameLabel": "الاسم الجديد لـ {name}",
+                "save": "حفظ",
+                "cancel": "إلغاء",
+                "renamed": "تمت إعادة التسمية إلى {name}.",
+                "renameFailed": "تعذّرت إعادة تسمية {name}.",
+                "addFavourite": "إضافة إلى المفضلة",
+                "removeFavourite": "إزالة من المفضلة",
+                "favouriteFailed": "تعذّر تغيير المفضلة.",
+                "favouriteAdded": "تمت إضافة {name} إلى المفضلة.",
+                "favouriteRemoved": "تمت إزالة {name} من المفضلة.",
+                "pause": "إيقاف مؤقت",
+                "resume": "استئناف",
+                "paused": "تم إيقاف {name} مؤقتًا. يتوقف العمل الجديد، وتكتمل الوظائف قيد التنفيذ.",
+                "resumed": "تم استئناف {name}.",
+                "pauseFailed": "تعذّر تغيير {name}.",
+                "pauseNeedsReturn": "يجب إعادته إلى Fleet أولًا.",
+                "drain": "تفريغ",
+                "returnToFleet": "إعادة إلى Fleet",
+                "drainTitle": "هل تريد تفريغ {name}؟",
+                "drainBody": "{count, plural, =0 {لا توجد وظائف قيد التنفيذ.} zero {لا توجد وظائف قيد التنفيذ.} one {ستُعاد وظيفة واحدة قيد التنفيذ إلى قائمة الانتظار.} two {ستُعاد وظيفتان قيد التنفيذ إلى قائمة الانتظار.} few {ستُعاد # وظائف قيد التنفيذ إلى قائمة الانتظار.} many {ستُعاد # وظيفة قيد التنفيذ إلى قائمة الانتظار.} other {ستُعاد # وظيفة قيد التنفيذ إلى قائمة الانتظار.}} يبقى الحاسوب مسجّلًا.",
+                "drainBodyUnknown": "ستُعاد أي وظائف قيد التنفيذ إلى قائمة الانتظار. يبقى الحاسوب مسجّلًا.",
+                "drainCounting": "جارٍ عدّ الوظائف قيد التنفيذ…",
+                "drainConfirm": "تفريغ",
+                "drained": "تم تفريغ {name}. {count, plural, =0 {لم تُعَد أي وظيفة إلى قائمة الانتظار.} zero {لم تُعَد أي وظيفة إلى قائمة الانتظار.} one {أُعيدت وظيفة واحدة إلى قائمة الانتظار.} two {أُعيدت وظيفتان إلى قائمة الانتظار.} few {أُعيدت # وظائف إلى قائمة الانتظار.} many {أُعيدت # وظيفة إلى قائمة الانتظار.} other {أُعيدت # وظيفة إلى قائمة الانتظار.}}",
+                "returned": "عاد {name} إلى Fleet.",
+                "drainFailed": "تعذّر تفريغ {name}.",
+                "copyLink": "نسخ الرابط",
+                "linkCopied": "تم نسخ الرابط.",
+                "linkCopyFailed": "تعذّر نسخ الرابط.",
+                "remove": "إزالة من Fleet…",
+                "removeTitle": "هل تريد إزالة {name} من Fleet؟",
+                "removeBody": "سيُحذف تسجيله، ولن يُمَس أي شيء على الآلة. للتأكيد، اكتب اسم الحاسوب.",
+                "removeNameLabel": "اسم الحاسوب",
+                "removeConfirm": "إزالة",
+                "removed": "تمت إزالة {name} من Fleet.",
+                "removeFailed": "تعذّرت إزالة {name}.",
+                "deniedOwnerOnly": "مالك {name} وحده يمكنه فعل ذلك.",
+                "deniedAskAdmins": "يُرجى الطلب من مالك {name} السماح لمسؤولي المنظمة بـ «دورة الحياة».",
+                "deniedAskMembers": "يُرجى الطلب من مالك {name} السماح لأعضاء المنظمة بـ «دورة الحياة»."
+            },
+            "tabs": {
+                "overview": "نظرة عامة",
+                "sessions": "الجلسات",
+                "desktop": "سطح المكتب",
+                "logs": "السجلات",
+                "services": "الخدمات",
+                "docker": "Docker",
+                "processes": "العمليات",
+                "ports": "المنافذ",
+                "files": "الملفات",
+                "schedules": "الجداول الزمنية",
+                "checkouts": "نسخ العمل",
+                "settings": "الإعدادات"
+            },
+            "header": {
+                "newSession": "جلسة جديدة",
+                "newSessionArrives": "ستتوفر الجلسة الجديدة مع {epic}",
+                "desktop": "سطح المكتب",
+                "desktopArrives": "سيتوفر سطح المكتب مع {epic}",
+                "uptime": "مدة التشغيل: {duration}"
+            },
+            "placeholder": {
+                "notShipped": "{tabId, select, desktop {سيتوفر {tab}} docker {سيتوفر {tab}} other {ستتوفر {tab}}} مع {epic}.",
+                "switchedOff": "{tabId, select, desktop {{tab} غير مفعّل} docker {{tab} غير مفعّل} other {{tab} غير مفعّلة}} في هذا النشر.",
+                "consentMissing": "لاستخدام {tab}، يلزم بدء العقدة بالخيار ‎{flag} على {node}.",
+                "kindCannot": "غير متاح على هذا النوع من الحواسيب بعد.",
+                "copy": "نسخ",
+                "copied": "تم النسخ",
+                "copyCommand": "نسخ الأمر",
+                "tracker": "متتبّع البرنامج"
+            },
+            "overview": {
+                "facts": {
+                    "heading": "حول هذا الحاسوب",
+                    "kind": "النوع",
+                    "platform": "المنصة",
+                    "version": "إصدار العقدة",
+                    "cli": "أداة CLI للوكيل",
+                    "diskFree": "المساحة الحرة على القرص",
+                    "capabilities": "القدرات",
+                    "enrolled": "تاريخ التسجيل",
+                    "unknown": "—",
+                    "none": "لا يوجد"
+                },
+                "kinds": {
+                    "desktopNode": "تطبيق سطح المكتب",
+                    "node": "عقدة سطر الأوامر",
+                    "k8s": "عقدة عنقود"
+                }
+            },
+            "settings": {
+                "moreSettings": "وسوم القدرات والحدود وسقف التكلفة وتدوير بيانات الاعتماد موجودة ضمن",
+                "moreSettingsLink": "الحواسيب → التفاصيل",
+                "machine": {
+                    "title": "إعدادات الآلة",
+                    "body": "وسوم القدرات وحدود الموارد وسقف التكلفة اليومي ودورة حياة العقدة وبيانات اعتمادها: اللوحة نفسها المتاحة عبر «التفاصيل» في علامة التبويب «الحواسيب».",
+                    "open": "فتح إعدادات الآلة"
+                },
+                "policy": {
+                    "heading": "من يمكنه فعل ماذا على {name}",
+                    "intro": "{name} ملك لك. كل ما لا تسمح به هنا يبقى لك وحدك.",
+                    "introShared": "{name} ملك لشخص في منظمتك. مالكه وحده يمكنه تغيير من يمكنه فعل ماذا.",
+                    "agentsNote": "لا يعمل الوكلاء ضمن أي فئة إلا عندما تسمح صلاحياتهم الخاصة بالأداة وتشمل الفئة مالك الوكيل.",
+                    "save": "حفظ",
+                    "reset": "تجاهل التغييرات",
+                    "saved": "تم الحفظ.",
+                    "failed": "تعذّر تغيير من يمكنه فعل ماذا.",
+                    "audiences": {
+                        "owner": "أنا فقط",
+                        "orgAdmins": "مسؤولو المنظمة",
+                        "orgMembers": "أعضاء المنظمة"
+                    },
+                    "families": {
+                        "view": {
+                            "label": "العرض",
+                            "hint": "رؤية هذا الحاسوب في مركز Fleet وفتح صفحته"
+                        },
+                        "sessions": {
+                            "label": "الجلسات",
+                            "hint": "بدء الجلسات عليه ومشاهدتها وإنهاؤها"
+                        },
+                        "desktop": {
+                            "label": "سطح المكتب",
+                            "hint": "مشاهدة شاشته وتولّي التحكم بها"
+                        },
+                        "logs": {
+                            "label": "السجلات",
+                            "hint": "قراءة سجلاته"
+                        },
+                        "services": {
+                            "label": "الخدمات",
+                            "hint": "بدء خدماته وإيقافها وإعادة تشغيلها"
+                        },
+                        "docker": {
+                            "label": "Docker",
+                            "hint": "إدارة حاوياته وصوره ومشاريع Compose عليه"
+                        },
+                        "processes": {
+                            "label": "العمليات",
+                            "hint": "رؤية عملياته وإرسال إشارات إليها"
+                        },
+                        "ports": {
+                            "label": "المنافذ",
+                            "hint": "فتح خوادم الويب التي يشغّلها"
+                        },
+                        "files": {
+                            "label": "الملفات",
+                            "hint": "تصفح الملفات ونقلها في مجلداته المسموح بها"
+                        },
+                        "commands": {
+                            "label": "الأوامر",
+                            "hint": "تشغيل الأوامر عليه"
+                        },
+                        "schedules": {
+                            "label": "الجداول الزمنية",
+                            "hint": "إنشاء جداول زمنية عليه وتشغيلها"
+                        },
+                        "checkouts": {
+                            "label": "نسخ العمل",
+                            "hint": "استنساخ نسخ العمل عليه ومزامنتها وترتيبها"
+                        },
+                        "machines": {
+                            "label": "دورة الحياة",
+                            "hint": "إعادة التسمية، الإيقاف المؤقت، التفريغ، الإزالة، الإيقاظ، الحواسيب الافتراضية، الحواسيب السحابية، مشغّلات Actions"
+                        }
+                    }
+                }
+            },
+            "notFound": {
+                "title": "هذا الحاسوب غير موجود هنا",
+                "body": "أُزيل من Fleet، أو أنه غير مشارَك معك.",
+                "back": "العودة إلى Fleet"
+            }
+        },
+        "schedules": {
+            "unattendedCredentialNote": "تجري التشغيلات على {computer} باستخدام تسجيل الدخول إلى Claude Code أو Codex، أو مفتاح API، المُعدّ على ذلك الحاسوب. لا يحتفظ Ever Works بأي نسخة منه. إذا انتهت صلاحية تسجيل الدخول هذا، يفشل التشغيل التالي وتظهر هذه الجدولة ضمن «بحاجة إلى نظرة» إلى أن يسجّل شخص ما الدخول على {computer} من جديد.",
+            "agentSessions": {
+                "title": "جلسات الوكلاء",
+                "row": "{agent} · {cadence}",
+                "next": "التشغيل التالي {when}",
+                "paused": "متوقفة مؤقتًا",
+                "openTask": "فتح المهمة",
+                "costNote": "يظهر كل تشغيل في «التشغيلات» مع تكلفته مثل أي تشغيل آخر."
+            },
+            "breaker": {
+                "pauseAll": "إيقاف الكل مؤقتًا",
+                "confirm": "هل تريد إيقاف {count, plural, zero {أي جدولة} one {جدولة واحدة} two {جدولتين} few {# جداول} many {# جدولة} other {# جدولة}} مؤقتًا على {computer}؟ {running, plural, =0 {لا شيء قيد التشغيل.} zero {لا شيء قيد التشغيل.} one {سيكتمل التشغيل الجاري، ولن يبدأ أي تشغيل جديد.} two {سيكتمل التشغيلان الجاريان، ولن يبدأ أي تشغيل جديد.} few {ستكتمل # تشغيلات جارية، ولن يبدأ أي تشغيل جديد.} many {سيكتمل # تشغيلًا جاريًا، ولن يبدأ أي تشغيل جديد.} other {سيكتمل # تشغيل جارٍ، ولن يبدأ أي تشغيل جديد.}} لن يُحذف أي شيء.",
+                "done": "{count, plural, zero {لم تُوقَف أي جدولة} one {تم إيقاف جدولة واحدة} two {تم إيقاف جدولتين} few {تم إيقاف # جداول} many {تم إيقاف # جدولة} other {تم إيقاف # جدولة}} مؤقتًا على {computer}.",
+                "undo": "تراجع",
+                "undone": "{count, plural, zero {لم تُستأنف أي جدولة} one {تم استئناف جدولة واحدة} two {تم استئناف جدولتين} few {تم استئناف # جداول} many {تم استئناف # جدولة} other {تم استئناف # جدولة}}.",
+                "failed": "تعذّر إيقاف الجداول مؤقتًا على هذا الحاسوب."
+            },
+            "tab": {
+                "zones": "يعمل {computer} بتوقيت {zone} · منطقتك الزمنية {viewerZone}",
+                "zonesUnknown": "لم يُبلغ {computer} عن منطقته الزمنية بعد، لذا تظهر أوقاته بتوقيت UTC · منطقتك الزمنية {viewerZone}",
+                "new": "جدولة جديدة",
+                "needsManage": "تتطلب الجداول تفعيل الإدارة: شغّل `ever-works-node start --manage` على {computer}.",
+                "unsupportedKind": "الجداول غير متاحة على هذا النوع من العُقد بعد.",
+                "emptyTitle": "لا يوجد شيء مجدول على {computer}",
+                "emptyExample": "على سبيل المثال: تشغيل الاختبارات من الاثنين إلى الجمعة الساعة 02:00، أو سحب آخر التغييرات إلى كل نسخ العمل كل 30 دقيقة.",
+                "noCredits": "تعمل جدولة الأوامر على حاسوبك، ولا تستهلك رموز النموذج ولا الأرصدة."
+            },
+            "glyphs": {
+                "active": "نشطة",
+                "running": "قيد التشغيل",
+                "paused": "متوقفة مؤقتًا",
+                "neverRuns": "لا تعمل أبدًا"
+            },
+            "row": {
+                "next": "التشغيل التالي {computer}",
+                "nextTwoZones": "التشغيل التالي {computer} ({viewer} بتوقيتك)",
+                "noNext": "لا يوجد تشغيل مجدول",
+                "running": "قيد التشغيل",
+                "paused": "أوقفتها أنت مؤقتًا",
+                "pausedFailures": "متوقفة مؤقتًا بعد 5 حالات فشل متتالية",
+                "last": "آخر تشغيل: {status}"
+            },
+            "statuses": {
+                "running": "قيد التشغيل",
+                "done": "✓",
+                "failed": "✗ فشل",
+                "timeout": "✗ انتهت المهلة",
+                "skippedOverlap": "⊘ تم تخطيه",
+                "skippedOffline": "⊘ تم تخطيه"
+            },
+            "sync": {
+                "synced": "تمت المزامنة مع {computer}",
+                "pending": "ستتم المزامنة عند عودة {computer}",
+                "unsupported": "لا تعمل أبدًا · حدّث العقدة على {computer}",
+                "refused": "رفض الحاسوب هذه الجدولة"
+            },
+            "reasons": {
+                "offline": "{computer} غير متصل: يتطلب «تشغيل الآن» أن يكون متصلًا"
+            },
+            "actions": {
+                "runNow": "تشغيل الآن",
+                "pause": "إيقاف مؤقت",
+                "resume": "استئناف",
+                "edit": "تعديل",
+                "duplicate": "تكرار",
+                "delete": "حذف"
+            },
+            "confirmRun": "هل تريد تشغيل «{name}» على {computer} الآن؟ هذه أجهزة حقيقية وليست بيئة تجريبية.",
+            "runStarted": "«{name}» قيد التشغيل. لا يتغير موعد التشغيل المجدول التالي.",
+            "confirmDelete": "هل تريد حذف «{name}» على {computer}؟ ستتوقف على الحاسوب، وتبقى نتائج {runs, plural, zero {تشغيلاتها} one {تشغيل واحد} two {تشغيلين} few {# تشغيلات} many {# تشغيلًا} other {# تشغيل}} متاحة للقراءة لمدة 30 يومًا.",
+            "errors": {
+                "load": "تعذّرت قراءة جداول هذا الحاسوب.",
+                "run": "تعذّر تشغيل هذه الجدولة.",
+                "pause": "تعذّر إيقاف هذه الجدولة مؤقتًا. لم يتغير أي شيء.",
+                "resume": "تعذّر استئناف هذه الجدولة. لم يتغير أي شيء.",
+                "delete": "تعذّر حذف هذه الجدولة. لم يتغير أي شيء."
+            },
+            "dialog": {
+                "runs": "ما يتم تشغيله",
+                "kindCommand": "أمر",
+                "kindAgent": "جلسة وكيل",
+                "agent": "الوكيل",
+                "agentReasons": {
+                    "pinnedElsewhere": "مثبّت على حاسوب آخر",
+                    "notPinned": "غير مثبّت على هذا الحاسوب: يمكن تثبيته من علامة تبويب «القدرات» الخاصة به",
+                    "needsOrganization": "يتطلب التثبيت منظمة"
+                },
+                "noPinnedAgent": "لا يوجد وكيل مثبّت على {computer}. ثبّت وكيلًا أولًا من علامة تبويب «القدرات» الخاصة به.",
+                "prompt": "الموجّه",
+                "promptPlaceholder": "افرز المشكلات الجديدة في acme/api وأضف إليها العلامات المناسبة",
+                "provider": "أداة CLI للوكيل",
+                "checkout": "نسخة العمل",
+                "checkoutHome": "المجلد الرئيسي (~)",
+                "credentialTitle": "تسجيل الدخول على الحاسوب",
+                "title": "جدولة جديدة على {computer}",
+                "editTitle": "تعديل الجدولة على {computer}",
+                "copyOf": "{name} (نسخة)",
+                "name": "الاسم",
+                "namePlaceholder": "الاختبارات الليلية",
+                "computer": "الحاسوب",
+                "notThisKind": "غير متاح على هذا النوع من العُقد",
+                "keepsTime": "يعمل بتوقيت {zone}",
+                "keepsUtc": "لم يُبلغ عن منطقته الزمنية: تظهر الأوقات بتوقيت UTC",
+                "command": "الأمر",
+                "folder": "المجلد",
+                "folderPlaceholder": "المجلد الرئيسي (~) أو نسخة عمل أو مسار",
+                "when": "الموعد",
+                "next": "المواعيد التالية:",
+                "twoZones": "{computer} ({viewer} بتوقيتك)",
+                "runsAs": "يعمل الأمر باسم مالك الحاسوب، في shell تسجيل الدخول الخاص به. لا يمكن إدخال أي شيء.",
+                "noCredits": "لا يستهلك رموز النموذج ولا الأرصدة.",
+                "sandbox": "هذه أجهزة حقيقية وليست بيئة تجريبية.",
+                "cancel": "إلغاء",
+                "create": "إنشاء",
+                "save": "حفظ",
+                "back": "رجوع",
+                "createConfirmed": "إنشاء الجدولة",
+                "saveConfirmed": "حفظ الجدولة",
+                "failed": "تعذّر حفظ هذه الجدولة. لم يتغير أي شيء.",
+                "confirmRunsAs": "يعمل في {shell} باسم مالك الحاسوب، من {folder}، دون أي إدخال.",
+                "confirmWhen": "الموعد: {cadence}، حسب ساعة الحاسوب.",
+                "confirm": {
+                    "create": "هل تريد جدولة «{name}» على {computer}؟",
+                    "update": "هل تريد تغيير ما تشغّله «{name}» على {computer}؟",
+                    "move": "هل تريد نقل «{name}» إلى {computer}؟",
+                    "delete": "هل تريد حذف «{name}» على {computer}؟",
+                    "run": "هل تريد تشغيل «{name}» على {computer} الآن؟"
+                }
+            },
+            "cadence": {
+                "forms": {
+                    "every": "كل N دقيقة",
+                    "hourly": "كل ساعة",
+                    "daily": "يوميًا",
+                    "weekdays": "من الاثنين إلى الجمعة",
+                    "days": "أيام محددة",
+                    "cron": "Cron (متقدم)"
+                },
+                "minutes": "دقيقة",
+                "at": "الساعة",
+                "cronLabel": "تعبير Cron (الدقيقة، الساعة، اليوم، الشهر، يوم الأسبوع)",
+                "daysLabel": "أيام الأسبوع",
+                "days": {
+                    "sun": "الأحد",
+                    "mon": "الاثنين",
+                    "tue": "الثلاثاء",
+                    "wed": "الأربعاء",
+                    "thu": "الخميس",
+                    "fri": "الجمعة",
+                    "sat": "السبت"
+                }
+            },
+            "history": {
+                "title": "التشغيلات على {computer}، الأحدث أولًا (يُحتفظ هناك بآخر 30 تشغيلًا)",
+                "loading": "جارٍ قراءة التشغيلات…",
+                "empty": "لا توجد تشغيلات بعد.",
+                "failed": "تعذّرت قراءة التشغيلات.",
+                "removedComputer": "حاسوب أُزيل",
+                "twoZones": "{computer} ({viewer} بتوقيتك)",
+                "runNow": "تشغيل الآن",
+                "running": "قيد التشغيل",
+                "timeout": "أُنهي بعد 6 س (انتهت المهلة)",
+                "failedReason": "فشل ({reason})",
+                "exit": "رمز الخروج {code}",
+                "output": "الناتج",
+                "fullOutput": "فتح الناتج الكامل",
+                "truncated": "الجزء الأوسط محفوظ على الحاسوب"
+            }
         },
         "commands": {
             "title": "تشغيل أمر",
@@ -15172,6 +15735,211 @@
                 "tryAgain": "إعادة المحاولة"
             }
         },
+        "services": {
+            "title": "الخدمات",
+            "family": "الخدمات",
+            "heading": "{count, plural, zero {الخدمات (#)} one {خدمة (#)} two {الخدمات (#)} few {الخدمات (#)} many {الخدمات (#)} other {الخدمات (#)}}",
+            "find": "البحث عن خدمة…",
+            "order": "الفاشلة أولًا · النظام + المستخدم",
+            "refresh": "تحديث الآن",
+            "every30s": "كل 30 ث",
+            "ownerOnly": "مالك {name} وحده يمكنه تغيير خدماته.",
+            "noManager": "لا يوجد على {name} مدير خدمات يفهمه Ever Works. لا تزال علامتا تبويب «العمليات» و«Docker» تعملان.",
+            "empty": "لا توجد على {name} خدمات يمكن لـ Ever Works عرضها.",
+            "noMatch": "لا توجد خدمة مطابقة.",
+            "listError": "تعذّر عرض خدمات {manager} على {name}: «{message}»",
+            "userScope": "(المستخدم)",
+            "working": "جارٍ التنفيذ…",
+            "exited": "انتهت بالرمز {code}",
+            "atBoot": "عند الإقلاع",
+            "atLogin": "عند تسجيل الدخول",
+            "manual": "يدوي",
+            "more": "المزيد لـ {name}",
+            "enableAtBoot": "البدء عند الإقلاع",
+            "disableAtBoot": "عدم البدء عند الإقلاع",
+            "log": "السجل",
+            "copyName": "نسخ اسم الوحدة",
+            "copied": "تم نسخ {name}.",
+            "copyFailed": "تعذّر النسخ.",
+            "thisNodeTooltip": "هذه هي عقدة Ever Works نفسها. لن يوقفها Ever Works من هنا.",
+            "riskTooltip": "قد يؤدي إيقاف هذه الخدمة إلى قطع اتصال {name} بـ Ever Works.",
+            "stillWorking": "لا تزال {name} قيد التغيير؛ ستظهر النتيجة في القائمة عند الانتهاء.",
+            "done": "{action}: {name} الآن {state}.",
+            "actionFailed": "لم ينجح ذلك على الحاسوب.",
+            "actionFailedWith": "لم ينجح ذلك: {hint}",
+            "act": {
+                "start": "بدء",
+                "stop": "إيقاف",
+                "restart": "إعادة تشغيل",
+                "enable": "البدء عند الإقلاع",
+                "disable": "عدم البدء عند الإقلاع"
+            },
+            "risk": {
+                "node": "هذه العقدة",
+                "network": "الشبكة",
+                "ssh": "الوصول عن بُعد",
+                "vpn": "شبكة خاصة",
+                "docker": "Docker"
+            },
+            "states": {
+                "running": "قيد التشغيل",
+                "failed": "فاشلة",
+                "inactive": "غير نشطة",
+                "activating": "جارٍ البدء…",
+                "deactivating": "جارٍ الإيقاف…",
+                "unknown": "غير معروفة"
+            },
+            "columns": {
+                "name": "الاسم",
+                "state": "الحالة",
+                "since": "منذ · الإقلاع",
+                "cpu": "CPU",
+                "memory": "الذاكرة",
+                "actions": "الإجراءات"
+            },
+            "dialog": {
+                "title": "هل تريد {action} {name} على {machine}؟",
+                "enableTitle": "هل تريد بدء {name} عند إقلاع {machine}؟",
+                "disableTitle": "هل تريد التوقف عن بدء {name} عند إقلاع {machine}؟",
+                "restartBody": "ستكون {name} غير متاحة للحظات.",
+                "stopBody": "ستبقى {name} متوقفة إلى أن يبدأها شخص ما من جديد."
+            }
+        },
+        "processes": {
+            "title": "العمليات",
+            "family": "العمليات",
+            "busiest": "العمليات · الأكثر استخدامًا للمعالج من أصل {count}",
+            "largest": "العمليات · الأكثر استخدامًا للذاكرة من أصل {count}",
+            "find": "البحث عن عملية…",
+            "sortBy": "ترتيب حسب",
+            "every5s": "كل 5 ث",
+            "ownerOnly": "مالك {name} وحده يمكنه إيقاف عملياته.",
+            "stop": "إيقاف",
+            "kill": "إنهاء قسري",
+            "stopping": "جارٍ الإيقاف…",
+            "stillRunning": "لا تزال قيد التشغيل: إنهاء قسري؟",
+            "stillRunningHint": "إذا ظلت العملية قيد التشغيل بعد «إيقاف» بمقدار {seconds} ث، يظهر خيار «إنهاء قسري».",
+            "gone": "توقفت {name} ({pid}).",
+            "signalFailed": "تعذّر إرسال الإشارة.",
+            "signalFailedWith": "تعذّر إرسال الإشارة: {hint}",
+            "protectedNode": "هذه العقدة",
+            "protectedInit": "ليس من هنا",
+            "columns": {
+                "pid": "PID",
+                "name": "الاسم",
+                "cpu": "CPU",
+                "memory": "الذاكرة",
+                "owner": "المالك",
+                "runtime": "مدة التشغيل",
+                "command": "الأمر",
+                "actions": "الإجراءات"
+            },
+            "gpu": {
+                "title": "وحدات GPU",
+                "label": "GPU",
+                "numbered": "GPU {index}",
+                "shared": "{memory} مشتركة",
+                "utilizationUnavailable": "نسبة الاستخدام غير متاحة"
+            },
+            "dialog": {
+                "stopTitle": "هل تريد إرسال SIGTERM إلى {name} ({pid}) على {machine}؟",
+                "killTitle": "هل تريد إرسال SIGKILL إلى {name} ({pid}) على {machine}؟",
+                "killBody": "لن تتمكن من حفظ عملها."
+            }
+        },
+        "ports": {
+            "title": "الخوادم على {name}",
+            "live": "مباشر ({seconds} ث)",
+            "openAPort": "فتح منفذ…",
+            "openAPortLabel": "منفذ للمتابعة",
+            "openAPortAdd": "متابعة",
+            "openAPortInvalid": "المنفذ رقم من 1 إلى 65535.",
+            "waiting": "بانتظار خادم…",
+            "watchLive": "المتابعة جارية: يصبح الصف مباشرًا عند بدء خادم.",
+            "removeWatch": "إيقاف متابعة ‎:{port}",
+            "stopped": "متوقف",
+            "localOnly": "على {name} نفسه فقط",
+            "noTitle": "(بلا عنوان)",
+            "https": "https",
+            "noHttpAnswer": "لا استجابة HTTP",
+            "otherPorts": "{count, plural, zero {لا منافذ أخرى} one {منفذ واحد آخر} two {منفذان آخران} few {# منافذ أخرى} many {# منفذًا آخر} other {# منفذ آخر}}",
+            "systemPorts": "{count, plural, zero {لا منافذ للنظام (مخفية)} one {منفذ واحد للنظام (مخفي)} two {منفذان للنظام (مخفيان)} few {# منافذ للنظام (مخفية)} many {# منفذًا للنظام (مخفية)} other {# منفذ للنظام (مخفية)}}",
+            "show": "إظهار",
+            "hide": "إخفاء",
+            "open": "فتح",
+            "openMenu": "خيارات فتح ‎:{port}",
+            "rowMenu": "المزيد لـ ‎:{port}",
+            "openOnDesktop": "فتح على سطح المكتب",
+            "openInPreview": "فتح في متصفح المعاينة",
+            "copyAddress": "نسخ العنوان",
+            "copied": "تم نسخ العنوان",
+            "showInProcesses": "عرض في العمليات",
+            "showInDocker": "عرض في Docker",
+            "openedDesktop": "تم فتح {url} في المتصفح الافتراضي على {name}.",
+            "watchDesktop": "مشاهدة سطح المكتب",
+            "openFailed": "تعذّر فتح ‎:{port}",
+            "noOpen": "مالك {name} وحده يمكنه فتح خوادمه",
+            "reasons": {
+                "attendMissing": "المشاهدة المباشرة غير مفعّلة: يُرجى تشغيل ‎{command} هناك",
+                "desktopFamily": "لا يحق لك التحكم بسطح مكتب {name}",
+                "noDesktop": "لا يوجد على {name} سطح مكتب يمكن للعقدة فتح متصفح عليه",
+                "previewOff": "متصفح المعاينة غير مفعّل على {name}: يمكن تفعيله من الإعدادات",
+                "noBrowser": "لم يُعثر على متصفح على {name}. يُرجى تثبيت Chrome أو Edge أو Chromium هناك، أو تحديد متصفح للعقدة.",
+                "portsFamily": "مالك {name} وحده يمكنه فتح خوادمه"
+            },
+            "states": {
+                "loading": "جارٍ سؤال {name} عمّا يستمع على منافذه…",
+                "slow": "لم يستجب {name} بعد.",
+                "empty": "لا شيء يستمع على أي منفذ في {name}. يُرجى بدء خادم، أو كتابة رقم منفذ لمتابعته.",
+                "error": "تعذّر عرض منافذ {name}",
+                "offline": "{name} غير متصل",
+                "consentMissing": "تتطلب المنافذ تفعيل إدارة الجهاز على {name}",
+                "permissionDenied": "لا يحق لك رؤية منافذ {name}",
+                "unsupported": "لا يمكن لـ {name} عرض منافذه بعد",
+                "killSwitch": "تم إيقاف Fleet: لا يمكن فتح أي شيء حتى يُلغى الإيقاف",
+                "lastKnown": "تُعرض آخر قائمة تمت قراءتها.",
+                "tryAgain": "إعادة المحاولة"
+            },
+            "preview": {
+                "title": "معاينة · {name} · ‎:{port} · ملف تعريف المعاينة",
+                "live": "مباشر",
+                "refresh": "تحديث الصورة",
+                "close": "إغلاق المعاينة",
+                "connecting": "جارٍ بدء متصفح المعاينة على {name}…",
+                "driving": "أنت تتحكم بمتصفح المعاينة على {name}. إنه مخصص لك: لا يستخدم أي وكيل ملف التعريف هذا.",
+                "endsIn": "تنتهي عند مغادرتك، أو بعد {time}.",
+                "ended": "انتهت هذه المعاينة. يمكن فتحها من جديد من القائمة.",
+                "a11y": "معاينة ‎:{port} على {name}"
+            },
+            "servers": {
+                "title": "الخوادم",
+                "otherPorts": "{count, plural, zero {لا منافذ أخرى} one {منفذ واحد آخر} two {منفذان آخران} few {# منافذ أخرى} many {# منفذًا آخر} other {# منفذ آخر}}",
+                "open": "فتح علامة تبويب «المنافذ»"
+            },
+            "settings": {
+                "title": "متصفح المعاينة",
+                "body": "يتيح للزر «فتح» عرض صفحة على هذا الحاسوب في ملف تعريف متصفح لا يستخدمه أي وكيل.",
+                "saved": "تم الحفظ.",
+                "failed": "تعذّر تفعيل متصفح المعاينة أو إيقافه."
+            },
+            "tunnel": {
+                "button": "معاينة في متصفحي",
+                "previewing": "قيد المعاينة",
+                "timeLeft": "المتبقي: {time}",
+                "requests": "{count, plural, zero {لا طلبات} one {طلب واحد} two {طلبان} few {# طلبات} many {# طلبًا} other {# طلب}}",
+                "reopen": "فتح",
+                "close": "إغلاق المعاينة",
+                "copyLink": "نسخ الرابط",
+                "copied": "تم نسخ الرابط: يُفتح في هذا المتصفح فقط",
+                "limit": "لديك بالفعل 4 معاينات مفتوحة. يُرجى إغلاق إحداها.",
+                "limitRow": "‎:{port} (المتبقي: {left})",
+                "failed": "تعذّر فتح المعاينة",
+                "openedByAgent": "فتحها وكيل من أجلك"
+            },
+            "watch": "متابعة",
+            "watchStopped": "توقف الخادم على ‎:{port} في {name}",
+            "dismiss": "تجاهل"
+        },
         "logs": {
             "palette": "السجلات على {name}",
             "groups": {
@@ -15267,6 +16035,327 @@
                 "region": "السجل: {source}",
                 "following": "قيد المتابعة",
                 "paused": "متوقف مؤقتًا، أسطر جديدة: {count}"
+            }
+        },
+        "operations": {
+            "cancelled": "{title}: تم الإيقاف",
+            "interrupted": "{title}: انقطع الاتصال بالحاسوب قبل الانتهاء",
+            "failed": "{title}: فشل. {hint}",
+            "reconnecting": "جارٍ إعادة الاتصال…",
+            "stop": "إيقاف",
+            "retry": "إعادة المحاولة",
+            "dismiss": "تجاهل"
+        },
+        "docker": {
+            "title": "Docker",
+            "family": "Docker",
+            "tabs": {
+                "containers": "الحاويات ({count})",
+                "images": "الصور ({count})",
+                "compose": "Compose"
+            },
+            "runContainer": "تشغيل حاوية",
+            "run": "تشغيل",
+            "pull": "سحب",
+            "pullLabel": "الصورة المراد سحبها",
+            "removeUnused": "إزالة غير المستخدمة",
+            "removeUnusedCount": "إزالة غير المستخدمة ({count} · {size})",
+            "logs": "السجلات",
+            "working": "جارٍ التنفيذ…",
+            "ownerOnly": "مالك {name} وحده يمكنه تغيير حاوياته وصوره.",
+            "notInstalled": "Docker غير مثبّت على {name}.",
+            "installLink": "كيفية تثبيت Docker",
+            "daemonDown": "Docker مثبّت على {name} لكنه لا يعمل.",
+            "startDocker": "بدء Docker من علامة تبويب «الخدمات»",
+            "noContainers": "لا توجد حاويات على {name} بعد.",
+            "done": "{action}: {name}.",
+            "actionFailed": "لم ينجح ذلك على الحاسوب.",
+            "actionFailedWith": "لم ينجح ذلك: {hint}",
+            "running": "جارٍ تشغيل {image} على {name}",
+            "ran": "تم تشغيل {image}",
+            "pulling": "جارٍ سحب {ref} على {name}",
+            "pulled": "تم سحب {ref}",
+            "pruning": "جارٍ إزالة الصور غير المستخدمة على {name}",
+            "pruned": "تمت إزالة الصور غير المستخدمة",
+            "nothingToRemove": "لا يوجد ما يمكن إزالته: كل الصور على {name} قيد الاستخدام.",
+            "imageRemoved": "تمت إزالة {name}.",
+            "act": {
+                "start": "بدء",
+                "stop": "إيقاف",
+                "restart": "إعادة تشغيل",
+                "remove": "إزالة"
+            },
+            "columns": {
+                "name": "الاسم",
+                "image": "الصورة",
+                "state": "الحالة",
+                "ports": "المنافذ",
+                "cpu": "CPU",
+                "memory": "الذاكرة",
+                "project": "Compose",
+                "actions": "الإجراءات"
+            },
+            "images": {
+                "empty": "لا توجد صور على {name}.",
+                "usedBy": "مستخدمة في {count}",
+                "unused": "غير مستخدمة",
+                "inUseHint": "تستخدم إحدى الحاويات هذه الصورة؛ يُرجى إزالة الحاوية أولًا.",
+                "columns": {
+                    "tag": "الصورة",
+                    "id": "المعرّف",
+                    "size": "الحجم",
+                    "age": "العمر",
+                    "used": "قيد الاستخدام"
+                }
+            },
+            "dialog": {
+                "title": "هل تريد {action} {name} على {machine}؟",
+                "removeBody": "ستُزال الحاوية. تبقى وحدات التخزين غير المسماة الخاصة بها؛ ولا تُزال وحدات التخزين المسماة من هنا أبدًا.",
+                "pullTitle": "هل تريد سحب {ref} على {machine}؟",
+                "removeImageTitle": "هل تريد إزالة {name} من {machine}؟",
+                "pruneTitle": "هل تريد إزالة كل الصور غير المستخدمة من {machine}؟",
+                "pruneBody": "ستُزال الصور التي لا تستخدمها أي حاوية: {count} ({size})."
+            },
+            "runDialog": {
+                "title": "تشغيل حاوية على {name}",
+                "pullsNote": "تُسحب الصورة إذا لم تكن موجودة على {name} بعد.",
+                "image": "الصورة",
+                "name": "الاسم",
+                "ports": "المنافذ (المضيف → الحاوية)",
+                "hostPort": "منفذ المضيف",
+                "containerPort": "منفذ الحاوية",
+                "addPort": "إضافة منفذ",
+                "env": "متغيرات البيئة",
+                "envNote": "لا تُخزَّن القيم ولا تُعرض مرة أخرى أبدًا.",
+                "envName": "الاسم",
+                "envValue": "القيمة",
+                "addEnv": "إضافة متغير",
+                "volumes": "وحدات التخزين",
+                "volumesNote": "وحدة تخزين مسماة، أو مجلد ضمن المجلدات المشتركة على {name}.",
+                "volumeSource": "وحدة تخزين أو مجلد",
+                "volumeTarget": "المسار في الحاوية",
+                "readOnly": "للقراءة فقط",
+                "addVolume": "إضافة وحدة تخزين",
+                "restart": "سياسة إعادة التشغيل",
+                "command": "الأمر",
+                "preview": "الأمر الذي سيُنفَّذ",
+                "removeRow": "إزالة هذا الصف",
+                "cancel": "إلغاء",
+                "run": "تشغيل"
+            },
+            "compose": {
+                "loading": "جارٍ قراءة مشاريع Compose…",
+                "empty": "لا توجد مشاريع Compose على {name}.",
+                "projects": "مشاريع Compose",
+                "pick": "يُرجى اختيار مشروع لعرض خدماته.",
+                "filesMissing": "الملفات مفقودة",
+                "filesMissingHint": "لم تعد ملفات Compose لهذا المشروع موجودة؛ الإجراء الوحيد الممكن هو «إيقاف التشغيل».",
+                "picture": "مخطط",
+                "list": "قائمة",
+                "logs": "السجلات",
+                "pictureLabel": "مخطط للخدمات ({count}) وكيفية اعتماد بعضها على بعض",
+                "act": {
+                    "up": "تشغيل",
+                    "down": "إيقاف التشغيل",
+                    "restart": "إعادة تشغيل",
+                    "pull": "سحب"
+                },
+                "dialog": {
+                    "up": "هل تريد تشغيل {name} على {machine}؟",
+                    "down": "هل تريد إيقاف تشغيل {name} على {machine}؟",
+                    "restart": "هل تريد إعادة تشغيل {name} على {machine}؟",
+                    "pull": "هل تريد سحب صور {name} على {machine}؟",
+                    "downKeeps": "ستُزال حاوياته ({count}) وشبكته. تبقى وحدات التخزين المسماة ({volumes}).",
+                    "downKeepsNone": "ستُزال حاوياته ({count}) وشبكته. لا تُزال وحدات التخزين المسماة من هنا أبدًا."
+                },
+                "running": {
+                    "up": "جارٍ تشغيل {name} على {machine}",
+                    "down": "جارٍ إيقاف تشغيل {name} على {machine}",
+                    "restart": "جارٍ إعادة تشغيل {name} على {machine}",
+                    "pull": "جارٍ سحب صور {name} على {machine}"
+                },
+                "done": {
+                    "up": "{name} قيد التشغيل",
+                    "down": "تم إيقاف تشغيل {name}",
+                    "restart": "تمت إعادة تشغيل {name}",
+                    "pull": "تم سحب صور {name}"
+                },
+                "edge": {
+                    "grey": "تعتمد {from} على {to}",
+                    "amber": "تنتظر {from} أن تصبح {to} سليمة",
+                    "red": "تعتمد {from} على {to}، وهي متوقفة"
+                },
+                "state": {
+                    "absent": "لم تُنشأ",
+                    "stopped": "متوقفة"
+                },
+                "columns": {
+                    "service": "الخدمة",
+                    "image": "الصورة",
+                    "state": "الحالة",
+                    "health": "السلامة",
+                    "ports": "المنافذ",
+                    "volumes": "وحدات التخزين",
+                    "networks": "الشبكات"
+                }
+            },
+            "runsHere": {
+                "title": "يعمل هنا",
+                "open": "Docker"
+            },
+            "shell": {
+                "label": "shell داخل الحاوية",
+                "failed": "تعذّر بدء shell.",
+                "failedWith": "تعذّر بدء shell: {hint}"
+            }
+        },
+        "virtual": {
+            "menu": {
+                "addItem": "حاسوب افتراضي جديد…",
+                "newOnHost": "حاسوب افتراضي جديد…",
+                "noHost": "لا يمكن بعد لأي حاسوب في Fleet لديك استضافة حواسيب افتراضية: يلزم حاسوب يعمل بنظام Linux أو macOS وعليه Docker، وتكون العقدة مشغّلة عليه مع --manage"
+            },
+            "create": {
+                "title": "حاسوب افتراضي جديد",
+                "description": "تشارك الحاوية نواة مضيفها وتصبح جاهزة خلال دقيقة تقريبًا. وتسجّل نفسها كحاسوب مستقل.",
+                "name": "الاسم",
+                "nameHint": "من 2 إلى 39 خانة من الأحرف الصغيرة والأرقام والواصلات",
+                "system": "النظام",
+                "groupVm": "آلة افتراضية (VM)",
+                "groupContainer": "حاوية",
+                "host": "المضيف",
+                "chooseForMe": "الاختيار نيابةً عني",
+                "chooseForMeNamed": "الاختيار نيابةً عني: {name}",
+                "hostLine": "{name}: ذاكرة حرة {memory}، مساحة حرة على القرص {disk}",
+                "cpus": "المعالجات (CPU)",
+                "memory": "الذاكرة",
+                "disk": "القرص",
+                "theHost": "المضيف",
+                "noteContainer": "تشارك الحاوية نواة {host} ولا تتضمن systemd. وتستخدم المعالج والذاكرة والقرص على {host}؛ لا تُحتسب أي رسوم ولا تُستهلك أي أرصدة. تصبح جاهزة خلال دقيقة تقريبًا. وستسجّل نفسها كحاسوب مستقل.",
+                "noteVm": "يُنزّل Windows نحو 6 GB ويثبّت نفسه خلال 15 إلى 30 دقيقة. ويبقى غير مفعّل حتى تضيف مفتاح منتج داخل Windows. تُنشأ كلمة مرور الحساب على {host} ولا تُحفظ إلا هناك.",
+                "cancel": "إلغاء",
+                "createContainer": "إنشاء حاوية",
+                "createVm": "إنشاء آلة افتراضية",
+                "created": "يجري إنشاء {name} على {host}",
+                "failed": "تعذّر إنشاء الحاسوب الافتراضي.",
+                "loadFailed": "تعذّرت قراءة الحواسيب التي يمكنها استضافته."
+            },
+            "reasons": {
+                "offline": "{name} غير متصل",
+                "consentMissing": "إذن الإدارة غير مفعّل: شغّل العقدة مع --manage على {name}",
+                "noDocker": "لم يُعثر على Docker على {name}",
+                "noKvm": "تتطلب آلات Windows الافتراضية وجود /dev/kvm على مضيف Linux x86-64",
+                "windowsHost": "لا يمكن لـ {name} استضافة حواسيب افتراضية",
+                "isVirtual": "لا يمكن لـ {name} الاستضافة: فهو نفسه حاسوب افتراضي",
+                "limit": "يستضيف {name} بالفعل {limit} من الحواسيب الافتراضية",
+                "unsupportedArch": "غير متاح على معالج {name}",
+                "desktopNode": "غير متاح على هذا النوع من العُقد بعد",
+                "permissionDenied": "وحده مالك {name} يمكنه إنشاء حواسيب عليه",
+                "notUpgraded": "حدّث عقدة Ever Works على {name} لإنشاء حواسيب افتراضية عليه",
+                "noWindowsImage": "لم تُحدَّد صورة لمثبّت Windows على {name}"
+            },
+            "progress": {
+                "label": "التقدم",
+                "queued": "بانتظار المضيف",
+                "pullingImage": "جارٍ سحب الصورة",
+                "downloadingWindows": "جارٍ تنزيل Windows",
+                "installing": "جارٍ التثبيت",
+                "firstBoot": "الإقلاع الأول",
+                "starting": "جارٍ البدء",
+                "installingRuntime": "جارٍ تثبيت بيئة تشغيل العقدة",
+                "enrolling": "قيد التسجيل",
+                "online": "متصل"
+            },
+            "state": {
+                "creating": "قيد الإنشاء",
+                "installing": "جارٍ التثبيت",
+                "enrolling": "قيد التسجيل",
+                "starting": "جارٍ البدء",
+                "running": "متصل",
+                "stopping": "جارٍ الإيقاف",
+                "stopped": "متوقف",
+                "failed": "فشل",
+                "notEnrolled": "مثبّت لكنه غير مسجّل",
+                "gone": "لم يعد موجودًا",
+                "destroying": "جارٍ الإتلاف"
+            },
+            "row": {
+                "size": "{cpus} CPU · {memory} GB",
+                "sizeWithDisk": "{cpus} CPU · {memory} GB · {disk} GB",
+                "notActivated": "غير مفعّل",
+                "failed": "فشل: {reason}",
+                "gone": "غير متصل: لم تعد حاويته موجودة على {host}",
+                "notEnrolled": "اكتمل إنشاؤه لكنه لم يُسجَّل قط. أعد محاولة التسجيل أو أتلفه."
+            },
+            "runsHere": {
+                "freeMemory": "الذاكرة الحرة {free} ({reserved} تحجزها الحواسيب الافتراضية)"
+            },
+            "power": {
+                "start": "بدء",
+                "stop": "إيقاف",
+                "starting": "جارٍ بدء {name}",
+                "stopping": "جارٍ إيقاف {name}",
+                "stoppingVm": "جارٍ إيقاف {name}: لدى Windows مهلة تصل إلى دقيقتين",
+                "stopTitle": "هل تريد إيقاف {name}؟",
+                "stopBody": "تتوقف الحاوية خلال 10 ثوانٍ. وتنتهي الجلسات عليها.",
+                "stopBodyVm": "يُطلب من Windows إيقاف التشغيل ويُمنح مهلة تصل إلى دقيقتين. وتنتهي الجلسات عليه.",
+                "retryEnrollment": "إعادة محاولة التسجيل",
+                "retrying": "جارٍ تسليم {name} رمز تسجيل جديدًا",
+                "failed": "لم ينجح ذلك.",
+                "notAllowed": "وحده مالك {name} يمكنه تغيير الحواسيب الموجودة عليه"
+            },
+            "destroy": {
+                "button": "إتلاف…",
+                "title": "هل تريد إتلاف {name}؟",
+                "body": "تُحذف الحاوية وقرصها من مجلد بيانات العقدة على {host}. لا يمكن التراجع عن هذا الإجراء. يُحتفظ بسجل الوظائف.",
+                "bodyVm": "تُحذف الآلة الافتراضية وقرصها من مجلد بيانات العقدة على {host}. لا يمكن التراجع عن هذا الإجراء. يُحتفظ بسجل الوظائف.",
+                "confirm": "إتلاف",
+                "started": "يجري إتلاف {name}"
+            },
+            "password": {
+                "button": "نسخ كلمة المرور",
+                "title": "كلمة مرور {name}",
+                "description": "أُنشئت على {host} عند إنشاء الآلة الافتراضية ولا تُحفظ إلا هناك. يُدوَّن كشفها في سجل التدقيق.",
+                "reveal": "كشف مرة واحدة",
+                "show": "إظهار",
+                "hide": "إخفاء",
+                "copy": "نسخ",
+                "copied": "تم نسخ كلمة المرور",
+                "copyFailed": "تعذّر نسخ كلمة المرور.",
+                "hidesIn": "تُخفى خلال {seconds} ث",
+                "close": "إغلاق",
+                "failed": "تعذّر كشف كلمة المرور."
+            },
+            "resize": {
+                "button": "تغيير الحجم…",
+                "title": "تغيير حجم {name}",
+                "description": "يستخدم الحجم الجديد اعتبارًا من بدئه التالي.",
+                "cpus": "المعالجات (CPU)",
+                "memory": "الذاكرة",
+                "cancel": "إلغاء",
+                "apply": "تغيير الحجم",
+                "started": "جارٍ تغيير حجم {name}",
+                "failed": "تعذّر تغيير حجمه."
+            },
+            "rebuild": {
+                "button": "إعادة البناء…",
+                "title": "هل تريد إعادة بناء {name}؟",
+                "body": "يُعاد إنشاء الحاوية من الصورة الحالية. يُحتفظ بمجلدها الرئيسي وبتسجيلها في Fleet؛ وتنتهي الجلسات عليها.",
+                "confirm": "إعادة البناء",
+                "started": "جارٍ إعادة بناء {name}"
+            },
+            "watch": {
+                "button": "مشاهدة التثبيت",
+                "opened": "فُتحت شاشة المثبّت على {host}",
+                "failed": "تعذّر فتح شاشة المثبّت."
+            },
+            "activation": {
+                "note": "يبقى Windows غير مفعّل حتى تضيف مفتاح منتج داخل Windows. لا يوفّر Ever Works أي مفتاح."
+            },
+            "palette": {
+                "newVirtual": "حاسوب افتراضي جديد",
+                "start": "بدء {name}",
+                "stop": "إيقاف {name}"
             }
         },
         "files": {
@@ -15420,6 +16509,358 @@
                 "started": "جارٍ نسخ {count, plural, zero {# عنصر} one {عنصر واحد} two {عنصرين} few {# عناصر} many {# عنصرًا} other {# عنصر}} إلى {node}…"
             }
         },
+        "desktop": {
+            "paste": {
+                "allow": "السماح باللصق في سطح المكتب هذا",
+                "open": "لصق نص…",
+                "shortcut": "Ctrl/⌘+Shift+V",
+                "takeControlFirst": "يلزم تولّي التحكم أولًا",
+                "switchOnFirst": "يلزم تفعيل اللصق لسطح المكتب هذا أولًا",
+                "pasted": "تم لصق {size} على {node}.",
+                "title": "لصق نص في {node}",
+                "body": "يُرسَل النص إلى العنصر النشط على شاشة {node}. لا يُقرأ أي شيء من ذلك الحاسوب في المقابل.",
+                "textLabel": "النص المراد لصقه",
+                "size": "{size} من {cap}",
+                "reread": "قراءة حافظتي مرة أخرى",
+                "secret": "يبدو أن النص يحتوي على سرّ. يُرسَل إلى {node} فقط ولا يُخزَّن أبدًا.",
+                "tooLarge": "الحد الأقصى لعملية اللصق الواحدة 256 KB من النص",
+                "clipboardDenied": "لم يشارك المتصفح حافظتك. يُرجى لصق النص في المربع بدلًا من ذلك.",
+                "cancel": "إلغاء",
+                "paste": "لصق",
+                "failed": "فشل اللصق"
+            },
+            "checking": "جارٍ فحص سطح مكتب {name}…",
+            "watch": "مشاهدة سطح المكتب",
+            "opening": "جارٍ الفتح…",
+            "watchHint": "يعرض شاشة {name} كاملةً: كل النوافذ وأشرطة النظام والمؤشر. لا توقف المشاهدة أي شيء مؤقتًا على {name} ولا تستهلك أي أرصدة.",
+            "connecting": "جارٍ تنشيط العرض… جارٍ طلب صورة من {name}.",
+            "stalled": "تعثّر البث: في انتظار صورة جديدة",
+            "ended": "توقف البث. قد يكون الحاسوب مشغولًا أو في وضع السكون.",
+            "reconnect": "إعادة الاتصال",
+            "refresh": "تحديث الصورة",
+            "end": "إنهاء العرض",
+            "live": "مباشر",
+            "strip": "{name} · سطح المكتب · الشاشة {index} من {count} · {quality}",
+            "noCredits": "لا يستهلك هذا العرض أي أرصدة.",
+            "bandwidth": "النطاق الترددي المستخدم: {amount}",
+            "status": {
+                "watching": "وضع المشاهدة: لا شيء متوقف مؤقتًا على {name}."
+            },
+            "quality": {
+                "label": "الجودة",
+                "sharp": "حادة",
+                "smooth": "سلسة",
+                "steady": "مستقرة"
+            },
+            "displays": {
+                "label": "الشاشة",
+                "option": "الشاشة {index} · {name} · {size}",
+                "primary": "رئيسية",
+                "virtual": "افتراضية",
+                "remembered": "يُحفظ هذا الاختيار لك على {name}.",
+                "fellBack": "لم تعد الشاشة التي اخترتها متاحة، وتُعرض الآن {current}."
+            },
+            "helper": {
+                "reducedTrust": "ثقة منخفضة: مساعد الشاشة على {name} مثبَّت على قيمة تجزئة (hash)، وليس موقّعًا.",
+                "fingerprint": "البصمة {prefix}…",
+                "unpublished": "هذه نسخة وافق عليها مالك الحاسوب بنفسه.",
+                "signedAvailable": "يتوفر له مساعد موقّع. على ذلك الحاسوب، يُرجى تشغيل"
+            },
+            "stage": {
+                "label": "سطح مكتب {name}، قيد المشاهدة"
+            },
+            "errors": {
+                "generic": "تعذّر عرض سطح المكتب. يُرجى إعادة المحاولة بعد لحظات."
+            },
+            "unavailable": {
+                "killSwitch": {
+                    "title": "كل الحواسيب متوقفة",
+                    "body": "إيقاف Fleet مفعّل. لعرض أسطح المكتب من جديد، يُرجى إلغاؤه من الإعدادات → Fleet."
+                },
+                "kindUnsupported": {
+                    "title": "غير متاح لهذا النوع من الحواسيب بعد",
+                    "body": "لا يمكن لتطبيق سطح المكتب عرض شاشته هنا بعد."
+                },
+                "offline": {
+                    "title": "{name} غير متصل",
+                    "body": "آخر اتصال منه: {lastSeen}."
+                },
+                "consentMissing": {
+                    "title": "المشاهدة المباشرة غير مفعّلة على {name}",
+                    "body": "يلزم بدء العقدة بالخيار ‎--attend على {name}. يُرجى تشغيل هذا الأمر على {name}:"
+                },
+                "permissionDenied": {
+                    "title": "مالك {name} وحده يمكنه رؤية شاشته",
+                    "body": "يُرجى الطلب من المالك السماح لأعضاء المنظمة بالوصول إلى سطح المكتب."
+                },
+                "waylandUnsupported": {
+                    "title": "يعمل {name} على Wayland",
+                    "body": "يتطلب عرض سطح المكتب جلسة X11؛ ولا يتوفر دعم Wayland بعد."
+                },
+                "helperMissing": {
+                    "title": "لا يمكن لـ {name} عرض سطح مكتبه بعد",
+                    "body": "مساعد الشاشة غير مثبّت عليه. يُرجى تشغيل هذا الأمر على {name}:"
+                },
+                "helperUnadmitted": {
+                    "title": "مساعد الشاشة على {name} في انتظار موافقتك",
+                    "body": "يجب أن تتم الموافقة عليه على {name} نفسه. يُرجى تشغيل هذا الأمر هناك:"
+                },
+                "helperUntrusted": {
+                    "title": "تغيّر مساعد الشاشة على {name} منذ موافقتك عليه",
+                    "body": "لن يبدأ أي شيء حتى توافق عليه مرة أخرى. يُرجى التحقق منه على {name}:"
+                },
+                "noDisplaySession": {
+                    "title": "لم يسجّل أحد الدخول على {name}",
+                    "body": "يُرجى تسجيل الدخول هناك لعرض سطح مكتبه."
+                },
+                "permissionScreenRecording": {
+                    "title": "لم يسمح {name} بتسجيل الشاشة",
+                    "body": "يجب السماح بذلك على {name} نفسه. يطلب المساعد المثبَّت على قيمة تجزئة (hash) الإذن مرة أخرى بعد كل تحديث."
+                },
+                "linkUnavailable": {
+                    "title": "{name} غير متصل حاليًا",
+                    "body": "يعاود الاتصال تلقائيًا؛ يُرجى إعادة المحاولة بعد لحظات."
+                },
+                "settingsOn": "على {name}: {path} → السماح لـ ever-works-screen.",
+                "browserStill": "لا يزال بإمكانك مشاهدة متصفح الوكيل على هذا الحاسوب.",
+                "copy": "نسخ",
+                "copied": "تم النسخ",
+                "tryAgain": "إعادة المحاولة",
+                "never": "لا يوجد"
+            },
+            "control": {
+                "you": "أنت",
+                "status": {
+                    "watching": "وضع المشاهدة: لا شيء متوقف مؤقتًا على {name}.",
+                    "controlling": "أنت تتحكم بـ {name}.",
+                    "other": "شخص آخر يتحكم بـ {name}."
+                },
+                "take": "تولّي التحكم",
+                "request": "طلب التحكم",
+                "requestWaiting": "تم الطلب: في الانتظار {countdown}",
+                "giveBack": "إرجاع التحكم",
+                "extend": "تمديد",
+                "keepControl": "الاحتفاظ بالتحكم",
+                "handOver": "تسليم التحكم",
+                "idleIn": "يُرجَع التحكم خلال {countdown} ما لم يحدث أي إدخال",
+                "idleWarning": "يُرجَع التحكم خلال {countdown}: لم تحدث أي كتابة أو نقر.",
+                "incoming": "يطلب شخص ما التحكم بـ {name}.",
+                "autoDeclines": "يُرفض الطلب تلقائيًا خلال {countdown}.",
+                "notInAudience": "يمكنك مشاهدة {name}، لكن مالكه لم يسمح لك بالتحكم به.",
+                "blocked": "لا يُرسَل إلى الحاسوب: {list}",
+                "confirm": {
+                    "title": "هل تريد تولّي التحكم بـ {name}؟",
+                    "body": "ستتحكم الفأرة ولوحة المفاتيح لديك بـ {name}. يرى ذلك كل من يشاهد، ويُظهر {name} من يتحكم به. يُرجَع التحكم بعد 10 دقائق من دون إدخال، أو عند الضغط على Escape مرتين.",
+                    "yes": "تولّي التحكم",
+                    "no": "إلغاء"
+                },
+                "refused": {
+                    "blockedShortcut": "لا يُرسَل هذا الاختصار إلى الحاسوب أبدًا.",
+                    "notControlling": "لم يعد هذا العرض يملك التحكم.",
+                    "controlNotAllowed": "تم تعطيل التحكم على الحاسوب.",
+                    "permissionAccessibility": "لم يسمح macOS لمساعد الشاشة باستخدام الفأرة ولوحة المفاتيح.",
+                    "inputUnavailable": "لا يقبل الحاسوب الإدخال في هذه الجلسة.",
+                    "injectFailed": "لم يقبل الحاسوب ذلك الإدخال."
+                }
+            },
+            "recordings": {
+                "settings": {
+                    "title": "تسجيلات سطح المكتب",
+                    "body": "يُسجَّل عرض سطح المكتب لهذا الحاسوب دائمًا أثناء تحكم شخص ما به.",
+                    "watch": "تسجيل جلسات المشاهدة",
+                    "watchHint": "تسجيل العروض التي تقتصر على المشاهدة أيضًا. غير مفعّل افتراضيًا.",
+                    "retention": "مدة الاحتفاظ بالتسجيلات",
+                    "days": "{count, plural, zero {# يوم} one {يوم واحد} two {يومان} few {# أيام} many {# يومًا} other {# يوم}}",
+                    "retentionHint": "تُطبَّق القيمة الجديدة على التسجيلات التي تتوقف من الآن فصاعدًا.",
+                    "saved": "تم الحفظ.",
+                    "failed": "تعذّر حفظ إعدادات التسجيل."
+                },
+                "title": "تسجيلات {name}",
+                "none": "لا توجد تسجيلات بعد. يُسجَّل العرض كلما كان التحكم بيد شخص ما.",
+                "error": "تعذّرت قراءة التسجيلات.",
+                "on": "جارٍ التسجيل",
+                "failed": "لا يُسجَّل هذا العرض: تعذّر تخزين التسجيل.",
+                "expires": "يُحذف في {date}",
+                "watch": "مشاهدة",
+                "close": "إغلاق",
+                "loading": "جارٍ تحميل التسجيل…",
+                "player": "تسجيل {name}",
+                "watermark": "EVER WORKS · تسجيل · سطح المكتب · {name}",
+                "play": "تشغيل",
+                "pause": "إيقاف مؤقت",
+                "back10": "‎−10 ث",
+                "back1": "‎−1 ث",
+                "forward1": "‎+1 ث",
+                "forward10": "‎+10 ث",
+                "scrubber": "الموضع في التسجيل",
+                "facts": "الشاشة {display} · {quality} · مخزَّن في {storage} · {size} · موعد الحذف: {date}",
+                "primary": "الرئيسية",
+                "never": "لا يُحذف",
+                "spans": "يشير اللون الكهرماني إلى الفترات التي كان التحكم فيها بيد شخص ما.",
+                "delete": "حذف الآن",
+                "deleteTitle": "هل تريد حذف هذا التسجيل لـ {name}؟",
+                "deleteBody": "يُزال من التخزين فورًا ولا يمكن استعادته.",
+                "deleteYes": "حذف",
+                "deleteNo": "إلغاء"
+            }
+        },
+        "cloud": {
+            "menu": {
+                "addItem": "حاسوب سحابي جديد…"
+            },
+            "create": {
+                "title": "حاسوب سحابي جديد",
+                "description": "ينشئ Ever Works آلة لدى مزود السحابة الخاص بك، على حسابك. وتثبّت الآلة العقدة وتنضم إلى Fleet لديك من تلقاء نفسها.",
+                "provider": "المزود",
+                "connectedAs": "متصل باسم {account}",
+                "name": "الاسم",
+                "nameHint": "من 2 إلى 39 خانة من الأحرف الصغيرة والأرقام والواصلات، تبدأ بحرف أو رقم.",
+                "region": "المنطقة",
+                "size": "الحجم",
+                "sizeSpec": "{vcpus} CPU · {memory} · {disk} GB",
+                "sizePrice": "{month} شهريًا ({hour} في الساعة)",
+                "software": "البرامج",
+                "softwareNames": {
+                    "docker": "Docker",
+                    "node": "Node.js",
+                    "claudeCode": "Claude Code",
+                    "codex": "Codex",
+                    "overlayVpn": "عميل VPN التراكبي"
+                },
+                "loading": "جارٍ تحميل المناطق والأسعار…",
+                "loadFailed": "تعذّرت قراءة بيانات المزود. تحقق من رمزه في «الإضافات».",
+                "empty": "اربط مزود سحابة أولًا. فعّل مزودًا في «الإضافات» واحفظ رمزه أو سجّل الدخول.",
+                "openPlugins": "فتح الإضافات",
+                "disclaimer": "تقديرات وفق أسعار القائمة لدى {provider}؛ وقد تختلف فاتورتك.",
+                "limit": "{used} من أصل {max} من الحواسيب السحابية.",
+                "priceChanged": "تغيّرت الأسعار: السعر الآن {price} شهريًا. تحقق منه ثم أعد الإنشاء.",
+                "failed": "تعذّر إنشاء الحاسوب السحابي.",
+                "cancel": "إلغاء",
+                "create": "إنشاء",
+                "createWithPrice": "إنشاء · {price} شهريًا",
+                "created": "جارٍ إنشاء {name} لدى {provider}…",
+                "signIn": "تسجيل الدخول باستخدام {provider}",
+                "signInFailed": "تعذّر بدء تسجيل الدخول؛ احفظ رمزًا في إعدادات الإضافة بدلًا من ذلك.",
+                "vpnKey": "مفتاح مصادقة VPN التراكبي (اختياري)",
+                "vpnKeyHint": "يستخدمه البرنامج النصي للإقلاع الأول مرة واحدة للانضمام إلى شبكتك. لا يخزّنه Ever Works أبدًا ولا يعرضه مجددًا."
+            },
+            "progress": {
+                "label": "تقدّم الإنشاء",
+                "askingProvider": "جارٍ الطلب من {provider}",
+                "booting": "جارٍ الإقلاع",
+                "installing": "جارٍ التثبيت",
+                "enrolling": "قيد التسجيل",
+                "online": "متصل",
+                "failed": "فشل"
+            },
+            "block": {
+                "title": "السحابة",
+                "line": "{provider} · {region} · {vcpus} CPU · {memory} · {disk} GB",
+                "running": "قيد التشغيل منذ {duration}",
+                "off": "مطفأ منذ {duration}",
+                "offBills": "مطفأ منذ {duration} · لا تزال رسوم هذا الحجم تُحتسب أثناء إطفائه",
+                "creating": "قيد الإنشاء: {phase}",
+                "failed": "فشل: {error}",
+                "gone": "لم يعد موجودًا لدى {provider} منذ {duration} · لم تعد تُحتسب عليه رسوم",
+                "unenrolled": "يستدعي الاهتمام: أُنشئ قبل {duration}، غير متصل · {rate} في الساعة",
+                "pending": {
+                    "poweringOff": "جارٍ الإطفاء…",
+                    "starting": "جارٍ البدء…",
+                    "destroying": "جارٍ الإتلاف…"
+                },
+                "costs": "{hour} في الساعة · هذا الشهر {month} · منذ الإنشاء {since} · المتوقع للشهر {projected}",
+                "providerMtd": "يفيد {provider} بمبلغ {amount} هذا الشهر للحساب بأكمله.",
+                "disclaimer": "تقديرات وفق أسعار القائمة لدى {provider}؛ وقد تختلف فاتورتك.",
+                "idlePolicy": "سياسة الخمول: {policy}",
+                "idleNothing": "لا إجراء",
+                "idleTellMe": "إبلاغي بعد {hours} س",
+                "idlePowerOff": "الإطفاء بعد {hours} س",
+                "address": "العنوان العام {ip} (لا يبادر Ever Works أبدًا بالاتصال بالآلة؛ الآلة هي التي تتصل إلى الخارج).",
+                "idleFor": "خامل منذ {duration}",
+                "keepRunning": "إبقاؤه قيد التشغيل",
+                "keptRunning": "يبقى {name} قيد التشغيل؛ وتبدأ سياسة الخمول عدّ ساعاتها من جديد.",
+                "poweredOffByPolicy": "أُطفئ بموجب سياسة الخمول قبل {duration}، بعد {hours} س من الخمول.",
+                "changeIdlePolicy": "تغيير",
+                "unclaimed": "غير منسوب: عُثر عليه لدى {provider} قبل {duration} بوسوم نسخة Ever Works هذه؛ ولم ينشئه أي حاسوب هنا. أتلفه لإيقاف الرسوم."
+            },
+            "power": {
+                "off": "إطفاء",
+                "on": "تشغيل",
+                "offTitle": "هل تريد إطفاء {name}؟",
+                "onTitle": "هل تريد تشغيل {name}؟",
+                "offBody": "يستمر {provider} في احتساب رسوم هذا الحجم أثناء إطفائه. وتنتهي الجلسات عليه.",
+                "offBodyFree": "تنتهي الجلسات عليه.",
+                "onBody": "تبلغ رسومه نحو {rate} في الساعة أثناء تشغيله.",
+                "poweringOff": "جارٍ إطفاء {name}…",
+                "starting": "جارٍ بدء {name}…",
+                "failed": "فشل تغيير حالة التشغيل.",
+                "notAllowed": "وحده مالك {name} يمكنه تشغيله أو إطفاؤه أو إتلافه"
+            },
+            "destroy": {
+                "button": "إتلاف…",
+                "title": "هل تريد إتلاف {name}؟",
+                "body": "بلغت تكلفته {cost} منذ {date}. ستُحذف الآلة وقرصها لدى {provider}. لا يمكن التراجع عن هذا الإجراء.",
+                "confirm": "إتلاف",
+                "done": "تم إتلاف {name}. بلغت تكلفته {cost}.",
+                "failed": "فشل الإتلاف."
+            },
+            "removeUnavailable": {
+                "line": "الحواسيب السحابية تُتلف ولا تُزال، حتى لا تُترك أبدًا آلة تدفع مقابلها."
+            },
+            "card": {
+                "line": "حاسوب سحابي · {provider} · {region} · {month} شهريًا · {cost}",
+                "failed": "فشل",
+                "gone": "لم يعد موجودًا لدى {provider}",
+                "unenrolled": "لم يتصل قط",
+                "off": "مطفأ"
+            },
+            "palette": {
+                "newCloud": "حاسوب سحابي جديد",
+                "powerOff": "إطفاء {name}",
+                "powerOn": "تشغيل {name}"
+            },
+            "idlePolicy": {
+                "title": "سياسة الخمول",
+                "modes": {
+                    "nothing": "لا إجراء",
+                    "tellMe": "إبلاغي بعد",
+                    "powerOff": "الإطفاء بعد"
+                },
+                "hours": "ساعات",
+                "hoursLabel": "ساعات الخمول لـ «{mode}»",
+                "range": "أدخل عددًا صحيحًا من الساعات من {min} إلى {max}.",
+                "meaning": "الخمول يعني: لا جلسة تعمل، ولا وظيفة قيد التشغيل، واستخدام المعالج أقل من 5 % طوال المدة.",
+                "neverDestroys": "لا يُتلف Ever Works أي حاسوب سحابي من تلقاء نفسه أبدًا.",
+                "save": "حفظ",
+                "cancel": "إلغاء",
+                "saved": "حُفظت سياسة الخمول لـ {name}؛ ويبدأ العدّ من الآن.",
+                "failed": "تعذّر حفظ سياسة الخمول."
+            },
+            "usage": {
+                "title": "الحواسيب السحابية",
+                "totals": "الآن {hour} في الساعة · هذا الشهر {month} · المتوقع {projected} (أسعار القائمة)",
+                "providerMtd": "يفيد {provider} بمبلغ {amount} هذا الشهر لحسابك بأكمله.",
+                "caption": "تكلفة كل حاسوب سحابي هذا الشهر",
+                "columns": {
+                    "name": "الحاسوب",
+                    "where": "المزود · المنطقة · الحجم",
+                    "hourly": "في الساعة",
+                    "month": "هذا الشهر",
+                    "state": "الحالة"
+                },
+                "destroyedName": "{name} (أُتلف في {date})",
+                "states": {
+                    "provisioning": "قيد الإنشاء",
+                    "running": "قيد التشغيل",
+                    "off": "مطفأ",
+                    "gone": "لم يعد موجودًا",
+                    "unknown": "غير معروفة",
+                    "destroyed": "أُتلف: لا يزال محتسبًا هذا الشهر"
+                },
+                "disclaimer": "تقديرات وفق أسعار القائمة لدى المزودين؛ وقد تختلف فاتورتك. لا تُحتسب تكاليف الآلات ضمن ميزانيات إنفاق النماذج.",
+                "failed": "تعذّر تحميل تكاليف الحواسيب السحابية."
+            }
+        },
         "usage": {
             "payerNote": "سعر القائمة: ما كان سيكلّفه هذا بمفتاح يُدفع حسب الاستخدام. دُفع مقابله من خلال تسجيل الدخول الخاص بالجهاز نفسه، ولم تحتسب Ever Works أي مبلغ.",
             "chip": {
@@ -15518,6 +16959,214 @@
                 "cacheRead": "قراءة الذاكرة المؤقتة",
                 "cacheWrite": "كتابة الذاكرة المؤقتة",
                 "perMillion": "بالدولار الأمريكي لكل مليون رمز، وفق أسعار الدفع حسب الاستخدام التي ينشرها المزوّدون."
+            }
+        },
+        "runners": {
+            "block": {
+                "title": "مشغّلات Actions",
+                "titleCount": "مشغّلات Actions ({count})",
+                "listLabel": "مشغّلات Actions على {name}",
+                "loading": "جارٍ تحميل المشغّلات…",
+                "loadFailed": "تعذّرت قراءة المشغّلات.",
+                "lastKnown": "آخر حالة معروفة: {reason}",
+                "checked": "آخر فحص {time}",
+                "notChecked": "لم يُجرَ أي فحص بعد",
+                "rateLimited": "يفرض GitHub حدًا لمعدل الطلبات؛ الفحص التالي {time}",
+                "rateLimitedWait": "يفرض GitHub حدًا لمعدل الطلبات؛ ينتظر الفحص التالي حتى يسمح به GitHub",
+                "killSwitch": "كل الحواسيب متوقفة. تواصل المشغّلات عملها، أما تثبيتها والتحكم بها فمتوقفان مؤقتًا.",
+                "cannotInstall": "لا يمكن تثبيت المشغّلات على {name} حاليًا.",
+                "empty": "لا توجد مشغّلات Actions على {name}",
+                "emptyHint": "تثبيت المشغّلات يتيح لـ {name} تنفيذ وظائف GitHub Actions لمستودع أو منظمة يشملها تطبيق GitHub الخاص بك. المشغّلات لا تكلّف شيئًا في Ever Works."
+            },
+            "row": {
+                "states": {
+                    "installing": "جارٍ التثبيت",
+                    "idle": "خامل",
+                    "working": "يعمل",
+                    "offline": "غير متصل",
+                    "stopped": "متوقف",
+                    "stoppedByYou": "متوقف (بواسطتك)",
+                    "failed": "فشل",
+                    "removed": "تمت إزالته",
+                    "unknown": "غير معروف",
+                    "removing": "جارٍ الإزالة…"
+                },
+                "phases": {
+                    "queued": "في قائمة الانتظار",
+                    "downloading": "جارٍ التنزيل",
+                    "verifying": "جارٍ التحقق",
+                    "awaitingToken": "بانتظار التسجيل",
+                    "registering": "جارٍ التسجيل",
+                    "installingService": "جارٍ تثبيت الخدمة",
+                    "starting": "جارٍ البدء",
+                    "done": "تم",
+                    "removing": "جارٍ الإزالة"
+                },
+                "modes": {
+                    "service": "خدمة",
+                    "docker": "معزول في حاوية"
+                },
+                "sourceGithub": "وفق ما يفيد به GitHub",
+                "acceptPermission": "يفتقر تطبيق GitHub الخاص بـ Ever Works إلى الصلاحية «{permission}» هنا. يُرجى قبول الصلاحيات المحدَّثة للتطبيق على GitHub (إعدادات التثبيت → «Review request» → «Accept new permissions»)، ثم الضغط على «إعادة التثبيت».",
+                "sourceNode": "وفق ما يفيد به {name}",
+                "job": "«{job}»",
+                "jobRun": "«{job}» التشغيل #{run}",
+                "labels": "العلامات",
+                "version": "المشغّل {version}",
+                "checked": "آخر فحص {time}",
+                "logs": "السجلات",
+                "logsOf": "سجلات {name}",
+                "openJob": "فتح الوظيفة على GitHub",
+                "openOnGitHub": "فتح على GitHub",
+                "updateAvailable": "يتوفر تحديث: {version}"
+            },
+            "actions": {
+                "start": "بدء",
+                "stop": "إيقاف",
+                "restart": "إعادة التشغيل",
+                "more": "المزيد لـ {name}",
+                "notAllowed": "لا يمكن التحكم بمشغّلات الحاسوب {computer} إلا لمن يُسمح لهم بإجراء تغييرات عليه",
+                "paused": "متوقف مؤقتًا ما دامت كل الحواسيب متوقفة",
+                "starting": "جارٍ بدء {name}…",
+                "stopping": "جارٍ إيقاف {name}…",
+                "restarting": "جارٍ إعادة تشغيل {name}…",
+                "failed": "تعذّر تغيير المشغّل."
+            },
+            "remove": {
+                "button": "إزالة المشغّل…",
+                "confirm": "إزالة",
+                "removing": "جارٍ إزالة {name}…",
+                "failed": "تعذّرت إزالة المشغّل."
+            },
+            "install": {
+                "button": "تثبيت المشغّلات",
+                "title": "تثبيت مشغّلات Actions على {name}",
+                "description": "ينفّذ الحاسوب وظائف GitHub Actions للمستودع أو المنظمة التي تختارها.",
+                "loading": "جارٍ تحميل المستودعات والمنظمات…",
+                "loadFailed": "تعذّرت قراءة خيارات التثبيت.",
+                "cannotHost": "لا يمكن تثبيت المشغّلات على {name} حاليًا.",
+                "noApp": "يلزم أولًا تثبيت تطبيق GitHub الخاص بـ Ever Works على مستودع أو منظمة.",
+                "noTargets": "لا يشمل تطبيق GitHub الخاص بك أي مستودع أو منظمة بعد.",
+                "openAppSettings": "فتح إعدادات تطبيق GitHub",
+                "target": "التسجيل لدى",
+                "targetHint": "المستودعات والمنظمات التي يشملها تطبيق GitHub الخاص بك",
+                "repositories": "المستودعات",
+                "organisations": "المنظمات",
+                "count": "العدد",
+                "countHint": "حتى {max}",
+                "names": "الأسماء",
+                "nameLabel": "اسم المشغّل {n}",
+                "nameInvalid": "يتكوّن الاسم من 64 خانة كحد أقصى من الأحرف أو الأرقام أو النقاط أو الواصلات أو الشرطات السفلية، ويبدأ بحرف أو رقم.",
+                "nameDuplicate": "يحتاج كل مشغّل إلى اسم خاص به.",
+                "labels": "علامات إضافية",
+                "labelsPlaceholder": "gpu, large",
+                "labelsAdded": "يضيف GitHub:",
+                "labelInvalid": "«{label}» ليست علامة صالحة: يُسمح بالأحرف والأرقام والرموز . _ : / + - دون مسافات.",
+                "labelsTooMany": "{max} من العلامات الإضافية كحد أقصى.",
+                "mode": "طريقة التشغيل",
+                "modes": {
+                    "service": "خدمة: تبدأ عند إقلاع النظام، ويُعاد تشغيلها عند الفشل",
+                    "serviceWindows": "خدمة Windows: الوضع الوحيد على Windows",
+                    "docker": "معزول في حاوية: لكل مشغّل حاويته الخاصة"
+                },
+                "noModes": "لا يوفّر هذا الحاسوب أي طريقة لتشغيل مشغّل كخدمة.",
+                "assurance": "يُنزَّل المشغّل من GitHub ويُتحقَّق من مجموعه الاختباري. يتم التسجيل عبر تطبيق GitHub الخاص بك؛ ولا تتعامل مع أي رمز بنفسك أبدًا. المشغّلات لا تكلّف شيئًا في Ever Works.",
+                "rootRequired": "يحتاج تثبيت خدمة على {name} إلى صلاحيات مرتفعة للمستخدم الذي تعمل العقدة باسمه. يلزم تشغيل هذا الأمر مرة واحدة على {name}:",
+                "copy": "نسخ الأمر",
+                "copied": "تم النسخ",
+                "cancel": "إلغاء",
+                "submit": "{count, plural, zero {تثبيت # مشغّل} one {تثبيت مشغّل واحد} two {تثبيت مشغّلَين} few {تثبيت # مشغّلات} many {تثبيت # مشغّلًا} other {تثبيت # مشغّل}}",
+                "started": "{count, plural, zero {جارٍ تثبيت # مشغّل…} one {جارٍ تثبيت مشغّل واحد…} two {جارٍ تثبيت مشغّلَين…} few {جارٍ تثبيت # مشغّلات…} many {جارٍ تثبيت # مشغّلًا…} other {جارٍ تثبيت # مشغّل…}}",
+                "failed": "تعذّر تثبيت المشغّلات.",
+                "choose": "اختر مستودعًا أو منظمة",
+                "checkingPermission": "جارٍ التحقق من صلاحية تطبيق GitHub على {target}…",
+                "repoPermissionHint": "تتطلب مشغّلات المستودعات أن تكون لتطبيق GitHub الخاص بـ Ever Works الصلاحية «Administration: Read and write» على المستودع. إذا كان تثبيته أقدم من هذه الصلاحية، فيُرجى أولًا قبول الصلاحيات المحدَّثة للتطبيق على GitHub: إعدادات التثبيت → «Review request» → «Accept new permissions».",
+                "shareWarning": "عند تحديد هذا الخيار، يمكن لهذه المشغّلات التحكم بكل حاوية على {name} وتشغيل أي شيء هناك بصلاحيات root. اتركه غير محدَّد ما لم تكن وظائفك بحاجة إليه."
+            },
+            "palette": {
+                "install": "تثبيت مشغّلات Actions على {name}",
+                "jobs": "وظائف Actions"
+            },
+            "jobs": {
+                "title": "وظائف Actions",
+                "counts": "{queued} في قائمة الانتظار · {running} قيد التشغيل",
+                "busy": "{busy} مشغول من {total, plural, zero {# مشغّل} one {مشغّل واحد} two {مشغّلَين} few {# مشغّلات} many {# مشغّلًا} other {# مشغّل}}",
+                "listLabel": "وظائف Actions في قائمة الانتظار وقيد التشغيل",
+                "loading": "جارٍ تحميل وظائف Actions…",
+                "loadFailed": "تعذّرت قراءة وظائف Actions.",
+                "lastKnown": "آخر الوظائف المعروفة: {reason}",
+                "checked": "آخر فحص {time}",
+                "notChecked": "لم يُجرَ أي فحص بعد",
+                "rateLimited": "يفرض GitHub حدًا لمعدل الطلبات؛ الفحص التالي {time}",
+                "rateLimitedWait": "يفرض GitHub حدًا لمعدل الطلبات؛ ينتظر الفحص التالي حتى يسمح به GitHub",
+                "killSwitch": "كل الحواسيب متوقفة. تواصل المشغّلات عملها، أما التثبيت والإلغاء فمتوقفان مؤقتًا.",
+                "empty": "لا توجد وظائف في قائمة الانتظار أو قيد التشغيل على مشغّلاتك",
+                "watching": "قيد المتابعة: {targets}",
+                "watchingNone": "لا يوجد مستودع أو منظمة قيد المتابعة بعد",
+                "watchingDefault": "(الافتراضي: كل المستودعات والمنظمات التي سُجّلت مشغّلاتك لديها)",
+                "change": "تغيير",
+                "unreadable": "تعذّرت قراءة {target}: {reason}",
+                "grantAccess": "منح الوصول",
+                "highlightGone": "لم يعد تشغيل سير العمل هذا في قائمة الانتظار أو قيد التشغيل.",
+                "run": "#{number}",
+                "queued": "في قائمة الانتظار منذ {duration}",
+                "queuedNow": "في قائمة الانتظار",
+                "running": "قيد التشغيل منذ {duration}",
+                "runningNow": "قيد التشغيل",
+                "noRunner": "لا يمكن لأي مشغّل تنفيذها",
+                "openJob": "فتح الوظيفة على GitHub",
+                "cancel": "إلغاء تشغيل سير العمل…",
+                "cancelConfirm": "إلغاء تشغيل سير العمل",
+                "cancelPaused": "متوقف مؤقتًا ما دامت كل الحواسيب متوقفة",
+                "cancelling": "جارٍ إلغاء تشغيل سير العمل #{number} في {repository}…",
+                "cancellingNoNumber": "جارٍ إلغاء تشغيل سير العمل في {repository}…",
+                "cancelFailed": "تعذّر إلغاء تشغيل سير العمل.",
+                "watched": {
+                    "title": "المستودعات والمنظمات قيد المتابعة",
+                    "description": "تعرض لوحة وظائف Actions ما في قائمة الانتظار وما هو قيد التشغيل من وظائف هذه المستودعات والمنظمات الموجَّهة إلى مشغّلاتك المستضافة ذاتيًا.",
+                    "defaultNote": "لم يُحفظ شيء بعد: تتابع اللوحة كل المستودعات والمنظمات التي سُجّلت مشغّلاتك لديها.",
+                    "empty": "لا شيء في القائمة.",
+                    "add": "إضافة",
+                    "addLabel": "إضافة مستودع أو منظمة",
+                    "choose": "اختر…",
+                    "repository": "مستودع",
+                    "organisation": "منظمة",
+                    "remove": "إيقاف متابعة {target}",
+                    "limit": "{max} من المستودعات والمنظمات كحد أقصى.",
+                    "noneAvailable": "لا يشمل تطبيق GitHub الخاص بك أي مستودع أو منظمة بعد.",
+                    "openAppSettings": "فتح إعدادات تطبيق GitHub",
+                    "save": "حفظ",
+                    "useDefault": "استخدام الافتراضي",
+                    "cancel": "إلغاء",
+                    "saved": "تم حفظ قائمة المتابعة.",
+                    "failed": "تعذّر حفظ قائمة المتابعة."
+                }
+            },
+            "diagnosis": {
+                "offline": "المشغّل المطابق الوحيد غير متصل",
+                "missingLabel": "لا يوجد مشغّل يحمل العلامة {label}",
+                "missingLabelUnnamed": "لا يوجد مشغّل يحمل كل العلامات التي تطلبها الوظيفة",
+                "wrongScope": "لا يوجد مشغّل مسجّل لدى {target}",
+                "waitingFor": "بانتظار {runner}",
+                "waitingForAny": "بانتظار مشغّل مشغول"
+            },
+            "grantAccess": {
+                "title": "تحتاج مشغّلات المنظمات إلى صلاحية إضافية واحدة",
+                "body": "يحتاج تطبيق GitHub الخاص بـ Ever Works في {account} إلى الصلاحية «{permission}». يُرجى منحها على GitHub، ثم العودة إلى هنا والضغط على «تحقق مرة أخرى».",
+                "bodyUnnamed": "يحتاج تطبيق GitHub الخاص بـ Ever Works في {account} إلى صلاحية إضافية واحدة. يُرجى منحها على GitHub، ثم العودة إلى هنا والضغط على «تحقق مرة أخرى».",
+                "grant": "منح الوصول",
+                "checkAgain": "تحقق مرة أخرى",
+                "checking": "جارٍ التحقق…",
+                "useRepository": "استخدام مستودع بدلًا من ذلك",
+                "accept": "ما يلزم قبوله: في إعدادات تثبيت تطبيق GitHub الخاص بـ Ever Works على GitHub، اضغط على «Review request»، وتأكد من إدراج «{permission}»، ثم اضغط على «Accept new permissions». لا يوجد طلب هناك؟ التطبيق لا يطلب هذه الصلاحية بعد: على من يدير التطبيق إضافتها أولًا ضمن «Permissions & events».",
+                "acceptUnnamed": "ما يلزم قبوله: في إعدادات تثبيت تطبيق GitHub الخاص بـ Ever Works على GitHub، اضغط على «Review request»، ثم على «Accept new permissions». لا يوجد طلب هناك؟ التطبيق لا يطلب هذه الصلاحية بعد: على من يدير التطبيق إضافتها أولًا ضمن «Permissions & events»."
+            },
+            "reinstall": {
+                "button": "إعادة التثبيت…",
+                "retry": "إعادة المحاولة",
+                "confirm": "إعادة التثبيت",
+                "reinstalling": "جارٍ إعادة تثبيت {name}…",
+                "failed": "تعذّرت إعادة تثبيت المشغّل."
             }
         },
         "agents": {

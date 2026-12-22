@@ -14579,6 +14579,27 @@
         "nav": {
             "label": "Fleet"
         },
+        "hub": {
+            "title": "Fleet",
+            "subtitle": "I computer su cui esegui Ever Works: quali sono attivi e quali sono da controllare.",
+            "addComputer": "Aggiungi computer",
+            "addComputerMenuLabel": "Aggiungi computer: scegli un tipo",
+            "addKinds": {
+                "node": "Computer (nodo da riga di comando)",
+                "desktopNode": "App desktop"
+            },
+            "settings": "Impostazioni di Fleet",
+            "tabsLabel": "Fleet",
+            "tabs": {
+                "overview": "Panoramica",
+                "computers": "Computer",
+                "sessions": "Sessioni",
+                "checkouts": "Checkout",
+                "commands": "Comandi",
+                "usage": "Utilizzo"
+            },
+            "killSwitchNote": "Puoi ancora rinominare i computer, aggiungerli ai preferiti, metterli in pausa, svuotarli e rimuoverli. Le azioni in diretta sui computer vengono rifiutate finché l’arresto non viene revocato."
+        },
         "placeholder": {
             "tracker": "Avanzamento del programma",
             "sessions": {
@@ -14689,6 +14710,107 @@
             "limitedMany": "In attesa del ripristino dei limiti dei modelli: per primo {cli}, {time}",
             "upgradeRequired": "Aggiornamento richiesto: non accetta lavoro finché non viene aggiornato"
         },
+        "fixCommands": {
+            "clearLimitNow": "Rimuovi il limite ora",
+            "clearLimitsNow": "Rimuovi i limiti ora",
+            "clearing": "Rimozione in corso…",
+            "cleared": "Limite rimosso: il computer accetta di nuovo quel lavoro dal suo prossimo segnale.",
+            "clearFailed": "Impossibile rimuovere il limite. Riprova.",
+            "changeLimits": "Modifica i limiti",
+            "copy": "Copia comando",
+            "copied": "Copiato",
+            "copyFailed": "Impossibile copiare. Seleziona il comando e copialo tu.",
+            "clearQuarantine": "Su {name}, dopo aver verificato che nessun job precedente sia ancora in esecuzione, esegui:",
+            "upgrade": "Su {name}, esegui questo comando per aggiornare il nodo:",
+            "startWithConsent": "Su {name}, avvia il nodo con il consenso necessario, ad esempio:",
+            "resetTooltip": "{time} UTC"
+        },
+        "health": {
+            "regionLabel": "Stato di salute di {name}",
+            "cpu": "CPU",
+            "memory": "Memoria",
+            "disk": "Disco",
+            "gpu": "GPU",
+            "load": "Carico",
+            "services": "Servizi",
+            "percentValue": "{value}%",
+            "memoryUsed": "{used} di {total}",
+            "diskFree": "{free} liberi",
+            "diskFloor": "Soglia del nodo: {floor}",
+            "diskNoFloor": "Nessuna soglia di spazio su disco impostata",
+            "gpuNone": "Nessuna GPU",
+            "gpuUsage": "In uso al {util}%",
+            "gpuMemory": "{used} di {total}",
+            "gpuMore": "+{count} altre",
+            "loadCores": "{count, plural, one {# core} other {# core}}",
+            "servicesFailed": "{count, plural, =0 {Nessuno in errore} one {# in errore} other {# in errore}}",
+            "notReported": "—",
+            "notReportedHint": "Non segnalato da questo computer",
+            "pendingReboot": "Riavvio in sospeso: {answer}",
+            "yes": "sì",
+            "no": "no",
+            "checked": "Verificato alle {time} ({relative})",
+            "stale": "Ultima verifica {relative}: i valori non sono aggiornati",
+            "noSnapshot": "Questa versione del nodo non segnala lo stato di salute. Aggiorna il nodo per vedere CPU, memoria e altro.",
+            "loading": "Caricamento dello stato di salute…",
+            "error": "Impossibile caricare lo stato di salute.",
+            "tryAgain": "Riprova",
+            "footprint": "La cronologia viene conservata con dettaglio al minuto per 7 giorni e all’ora per 90 giorni: circa 10.000 misurazioni a settimana per computer.",
+            "historyOff": "La cronologia è disattivata su questo deployment.",
+            "refreshNow": "Aggiorna ora",
+            "refreshUnavailable": "«Aggiorna ora» arriva con il collegamento del nodo. La prossima verifica automatica è entro un minuto.",
+            "refreshOffline": "{name} è offline",
+            "uptime": "Attivo da {duration}",
+            "cellCpu": "CPU {value}",
+            "cellMem": "memoria {value}",
+            "cellDisk": "disco {value}",
+            "cellsNotReported": "Stato di salute non segnalato da questa versione del nodo",
+            "relative": {
+                "second": "{value} s fa",
+                "minute": "{value} min fa",
+                "hour": "{value} h fa",
+                "day": "{value, plural, one {# giorno} other {# giorni}} fa"
+            },
+            "duration": {
+                "days": "{days} g {hours} h",
+                "hours": "{hours} h {minutes} min",
+                "minutes": "{minutes} min"
+            },
+            "checkedAgo": "verificato {relative}",
+            "refreshing": "Aggiornamento in corso…",
+            "refreshDone": "Verificato proprio ora",
+            "refreshFailed": "Impossibile aggiornare: {hint}",
+            "refreshTryAgain": "Riprova",
+            "refreshShortcut": "Scorciatoia: R",
+            "refreshNoLink": "L’aggiornamento richiede un collegamento: avvia il nodo su {name} con --work, --attend o --manage · prossima verifica automatica tra {seconds} s",
+            "refreshNoLinkSoon": "L’aggiornamento richiede un collegamento: avvia il nodo su {name} con --work, --attend o --manage · prossima verifica automatica a momenti",
+            "refreshNotConnected": "{name} non è connesso in questo momento · prossima verifica automatica tra {seconds} s",
+            "refreshNotConnectedSoon": "{name} non è connesso in questo momento · prossima verifica automatica a momenti",
+            "refreshKillSwitch": "Le azioni in diretta sono in pausa finché tutti i computer sono fermi",
+            "refreshLinkDisabled": "Questo deployment non accetta ancora i collegamenti dei nodi. La prossima verifica automatica è entro un minuto.",
+            "refreshCommand": "ever-works-node start --work"
+        },
+        "wake": {
+            "regionLabel": "Riattiva {name}",
+            "button": "Riattiva",
+            "canWakeFrom": "Può essere riattivato da {via} (stessa rete)",
+            "canWake": "Può essere riattivato da un altro computer sulla sua rete",
+            "cardCanWake": "può essere riattivato da {via}",
+            "waking": "Riattivazione in corso… inviata tramite {via} · in attesa di risposta da {name}",
+            "back": "{name} è tornato · verificato proprio ora",
+            "notYet": "{name} non ha ancora risposto",
+            "noAnswer": "{name} non ha risposto: il computer potrebbe essere spento o su un’altra rete",
+            "tryAgain": "Riprova",
+            "failed": "Impossibile inviare il segnale di riattivazione: {hint}",
+            "lastAttempt": "Ultimo tentativo di riattivazione {relative}",
+            "reasons": {
+                "noSibling": "Nessun computer online sulla rete di {name} può riattivarlo",
+                "noHardwareAddress": "{name} non ha ancora segnalato un indirizzo hardware: avvia lì il nodo una volta con --manage",
+                "rateLimited": "Già provato 3 volte; aspetta un minuto",
+                "notAllowed": "Chiedi al proprietario di {name} di consentirti il ciclo di vita",
+                "killSwitch": "Le azioni in diretta sono in pausa finché tutti i computer sono fermi"
+            }
+        },
         "history": {
             "heading": "Cronologia",
             "regionLabel": "Cronologia dello stato di salute di {name}",
@@ -14722,6 +14844,447 @@
             "summaryNone": "{metric}: nessuna misurazione {range}.",
             "gapNote": "Le interruzioni di una linea sono momenti in cui il computer non dava notizie.",
             "sparklineLabel": "CPU nell’ultima ora"
+        },
+        "os": {
+            "linux": "Linux",
+            "darwin": "macOS",
+            "win32": "Windows",
+            "other": "{platform}",
+            "unknown": "Sistema operativo sconosciuto"
+        },
+        "computers": {
+            "favourite": "Preferito",
+            "addFavourite": "Aggiungi {name} ai preferiti",
+            "removeFavourite": "Rimuovi {name} dai preferiti",
+            "favouriteFailed": "Impossibile modificare il preferito.",
+            "openPage": "Apri la pagina",
+            "openPageFor": "Apri la pagina di {name}"
+        },
+        "settingsLink": {
+            "title": "I computer si trovano in Fleet",
+            "body": "La registrazione, l’elenco delle macchine e la pagina di ogni computer sono stati spostati nell’hub Fleet. Le policy restano qui.",
+            "cta": "Apri Fleet"
+        },
+        "link": {
+            "label": "Collegamento",
+            "regionLabel": "Collegamento con {name}",
+            "states": {
+                "connected": "connesso",
+                "reconnecting": "riconnessione…",
+                "reconnectingSince": "riconnessione… (ultima connessione {time})",
+                "notOpen": "non aperto",
+                "notOpenNoConsent": "non aperto: questo computer segnala solo il suo stato di salute",
+                "refused": "non accettato da questo deployment",
+                "unsupportedKind": "non ancora disponibile su questo tipo di computer"
+            },
+            "bytes": "{bytes} su questo collegamento",
+            "missing": "disattivato: {flags}",
+            "missingTooltip": "Per attivarlo, esegui questo comando su {name}: {command}",
+            "since": "Connesso dal {time}"
+        },
+        "consents": {
+            "title": "Cosa {name} consente di fare a Ever Works",
+            "work": "Esecuzione del lavoro",
+            "attend": "Visione in diretta",
+            "manage": "Gestione",
+            "short": {
+                "work": "lavoro",
+                "attend": "visione",
+                "manage": "gestione"
+            },
+            "granted": "consentito",
+            "notGranted": "non consentito",
+            "missingHint": "Consenso disattivato: {consent}. Per attivarlo, esegui questo comando su {name}:",
+            "missingHintShared": "Consenso disattivato: {consent}. Chiedi al proprietario di {name} di avviare il nodo con {flag}.",
+            "allGranted": "Tutto ciò che questo computer può consentire è attivo.",
+            "inferred": "Il nodo di {name} non segnala ancora i suoi consensi; sono ricavati da ciò che dichiara. Aggiorna il nodo perché li segnali.",
+            "kindCannot": "Non ancora disponibile per questo tipo di computer: {consent}.",
+            "copy": "Copia",
+            "copied": "Copiato",
+            "copyFailed": "Impossibile copiare. Seleziona il comando e copialo tu.",
+            "copyLabel": "Copia il comando di attivazione: {consent}",
+            "trayHint": "Consenso disattivato: {consent}. Attivalo dall’icona di Ever Works Desktop Node nell’area di notifica di {name}."
+        },
+        "upgrade": {
+            "heading": "Versione del nodo",
+            "required": "Aggiornamento richiesto",
+            "runs": "{name} esegue ever-works-node {version}.",
+            "runsUnknown": "{name} non ha segnalato la versione del suo nodo.",
+            "needs": "Questo deployment richiede {floor} o una versione più recente.",
+            "body": "Il computer continua a segnalare il suo stato di salute, ma non accetta lavoro finché non viene aggiornato.",
+            "current": "La versione minima di questo deployment ({floor}) è rispettata.",
+            "runThis": "Esegui questo comando su {name}:",
+            "thenRestart": "Poi riavvia il servizio del nodo su {name}.",
+            "copyLabel": "Copia il comando di aggiornamento",
+            "selfUpdateOff": "Aggiornamento automatico: disattivato su questo computer. Avvia il nodo con --auto-update perché si aggiorni da solo quando la piattaforma lo chiede.",
+            "selfUpdateOn": "Aggiornamento automatico: attivo. Il nodo si aggiorna da solo quando la piattaforma lo chiede.",
+            "selfUpdateUnknown": "Aggiornamento automatico: non segnalato da questa versione del nodo.",
+            "selfUpdateFailed": "L’aggiornamento automatico su {name} non è riuscito ({time}). Esegui tu il comando.",
+            "selfUpdateFailedReason": "Motivo: {error}",
+            "updated": "Ultimo aggiornamento automatico: da {from}, {time}."
+        },
+        "computer": {
+            "tabsLabel": "Computer",
+            "shortcuts": {
+                "title": "Scorciatoie da tastiera",
+                "description": "Nella pagina di un computer, quando non stai digitando in un campo.",
+                "keys": {
+                    "favourite": "Aggiungi ai preferiti o rimuovi dai preferiti",
+                    "tabs": "Passa da una scheda all’altra (nella barra delle schede)",
+                    "firstLastTab": "Prima o ultima scheda (nella barra delle schede)",
+                    "sheet": "Mostra queste scorciatoie"
+                },
+                "kbd": {
+                    "home": "Home",
+                    "end": "Fine"
+                }
+            },
+            "menu": {
+                "label": "Altre azioni per {name}",
+                "rename": "Rinomina…",
+                "renameLabel": "Nuovo nome per {name}",
+                "save": "Salva",
+                "cancel": "Annulla",
+                "renamed": "Rinominato in {name}.",
+                "renameFailed": "Impossibile rinominare {name}.",
+                "addFavourite": "Aggiungi ai preferiti",
+                "removeFavourite": "Rimuovi dai preferiti",
+                "favouriteFailed": "Impossibile modificare il preferito.",
+                "favouriteAdded": "{name} aggiunto ai preferiti.",
+                "favouriteRemoved": "{name} rimosso dai preferiti.",
+                "pause": "Metti in pausa",
+                "resume": "Riprendi",
+                "paused": "{name} messo in pausa. Non viene accettato nuovo lavoro; i job in corso vengono completati.",
+                "resumed": "{name} ha ripreso.",
+                "pauseFailed": "Impossibile modificare {name}.",
+                "pauseNeedsReturn": "Riporta prima il computer in Fleet.",
+                "drain": "Svuota",
+                "returnToFleet": "Riporta in Fleet",
+                "drainTitle": "Svuotare {name}?",
+                "drainBody": "{count, plural, =0 {Nessun job in corso.} one {# job in corso tornerà in coda.} other {# job in corso torneranno in coda.}} Il computer resta registrato.",
+                "drainBodyUnknown": "Tutti i job in corso torneranno in coda. Il computer resta registrato.",
+                "drainCounting": "Conteggio dei job in corso…",
+                "drainConfirm": "Svuota",
+                "drained": "{name} svuotato. {count, plural, =0 {Nessun job è tornato in coda.} one {# job è tornato in coda.} other {# job sono tornati in coda.}}",
+                "returned": "{name} è di nuovo in Fleet.",
+                "drainFailed": "Impossibile svuotare {name}.",
+                "copyLink": "Copia link",
+                "linkCopied": "Link copiato.",
+                "linkCopyFailed": "Impossibile copiare il link.",
+                "remove": "Rimuovi da Fleet…",
+                "removeTitle": "Rimuovere {name} da Fleet?",
+                "removeBody": "La sua registrazione viene eliminata; sulla macchina non viene toccato nulla. Digita il nome del computer per confermare.",
+                "removeNameLabel": "Nome del computer",
+                "removeConfirm": "Rimuovi",
+                "removed": "{name} rimosso da Fleet.",
+                "removeFailed": "Impossibile rimuovere {name}.",
+                "deniedOwnerOnly": "Solo il proprietario di {name} può farlo.",
+                "deniedAskAdmins": "Chiedi al proprietario di {name} di consentire il ciclo di vita agli admin dell’organizzazione.",
+                "deniedAskMembers": "Chiedi al proprietario di {name} di consentire il ciclo di vita ai membri dell’organizzazione."
+            },
+            "tabs": {
+                "overview": "Panoramica",
+                "sessions": "Sessioni",
+                "desktop": "Desktop",
+                "logs": "Log",
+                "services": "Servizi",
+                "docker": "Docker",
+                "processes": "Processi",
+                "ports": "Porte",
+                "files": "File",
+                "schedules": "Programmazioni",
+                "checkouts": "Checkout",
+                "settings": "Impostazioni"
+            },
+            "header": {
+                "newSession": "Nuova sessione",
+                "newSessionArrives": "Nuova sessione: disponibile con {epic}",
+                "desktop": "Desktop",
+                "desktopArrives": "Desktop: disponibile con {epic}",
+                "uptime": "attivo da {duration}"
+            },
+            "placeholder": {
+                "notShipped": "{tabId, select, desktop {{tab}: disponibile} docker {{tab}: disponibile} other {{tab}: disponibili}} con {epic}.",
+                "switchedOff": "{tabId, select, desktop {{tab}} docker {{tab}} other {{tab}}}: funzione disattivata in questo deployment.",
+                "consentMissing": "Avvia il nodo con {flag} su {node} per usare la scheda {tab}.",
+                "kindCannot": "Non ancora disponibile per questo tipo di computer.",
+                "copy": "Copia",
+                "copied": "Copiato",
+                "copyCommand": "Copia il comando",
+                "tracker": "Avanzamento del programma"
+            },
+            "overview": {
+                "facts": {
+                    "heading": "Informazioni su questo computer",
+                    "kind": "Tipo",
+                    "platform": "Piattaforma",
+                    "version": "Versione del nodo",
+                    "cli": "CLI agente",
+                    "diskFree": "Disco libero",
+                    "capabilities": "Capacità",
+                    "enrolled": "Registrato il",
+                    "unknown": "—",
+                    "none": "Nessuna"
+                },
+                "kinds": {
+                    "desktopNode": "App desktop",
+                    "node": "Nodo da riga di comando",
+                    "k8s": "Nodo di cluster"
+                }
+            },
+            "settings": {
+                "moreSettings": "I tag di capacità, i limiti, il tetto di costo e la rotazione della credenziale si trovano in",
+                "moreSettingsLink": "Computer → Dettagli",
+                "machine": {
+                    "title": "Impostazioni della macchina",
+                    "body": "Tag di capacità, limiti delle risorse, tetto di costo giornaliero, ciclo di vita del nodo e credenziale: lo stesso pannello di «Dettagli» nella scheda «Computer».",
+                    "open": "Apri le impostazioni della macchina"
+                },
+                "policy": {
+                    "heading": "Chi può fare cosa su {name}",
+                    "intro": "{name} appartiene a te. Tutto ciò che non consenti qui resta riservato solo a te.",
+                    "introShared": "{name} appartiene a una persona della tua organizzazione. Solo il proprietario può modificare chi può fare cosa.",
+                    "agentsNote": "Gli agenti agiscono in una famiglia solo se i loro permessi consentono lo strumento e se la famiglia include il proprietario dell’agente.",
+                    "save": "Salva",
+                    "reset": "Scarta modifiche",
+                    "saved": "Salvato.",
+                    "failed": "Impossibile modificare chi può fare cosa.",
+                    "audiences": {
+                        "owner": "Solo io",
+                        "orgAdmins": "Admin dell’organizzazione",
+                        "orgMembers": "Membri dell’organizzazione"
+                    },
+                    "families": {
+                        "view": {
+                            "label": "Visualizza",
+                            "hint": "Vedere questo computer nell’hub e aprirne la pagina"
+                        },
+                        "sessions": {
+                            "label": "Sessioni",
+                            "hint": "Avviare, guardare e terminare sessioni su questo computer"
+                        },
+                        "desktop": {
+                            "label": "Desktop",
+                            "hint": "Guardare il suo schermo e prenderne il controllo"
+                        },
+                        "logs": {
+                            "label": "Log",
+                            "hint": "Leggere i suoi log"
+                        },
+                        "services": {
+                            "label": "Servizi",
+                            "hint": "Avviare, fermare e riavviare i suoi servizi"
+                        },
+                        "docker": {
+                            "label": "Docker",
+                            "hint": "Gestire i suoi container, immagini e progetti Compose"
+                        },
+                        "processes": {
+                            "label": "Processi",
+                            "hint": "Vedere i suoi processi e inviare loro segnali"
+                        },
+                        "ports": {
+                            "label": "Porte",
+                            "hint": "Aprire i server web che esegue"
+                        },
+                        "files": {
+                            "label": "File",
+                            "hint": "Sfogliare e spostare i file nelle sue cartelle consentite"
+                        },
+                        "commands": {
+                            "label": "Comandi",
+                            "hint": "Eseguire comandi su questo computer"
+                        },
+                        "schedules": {
+                            "label": "Programmazioni",
+                            "hint": "Creare ed eseguire programmazioni su questo computer"
+                        },
+                        "checkouts": {
+                            "label": "Checkout",
+                            "hint": "Clonare, sincronizzare e riordinare i suoi checkout"
+                        },
+                        "machines": {
+                            "label": "Ciclo di vita",
+                            "hint": "Rinominare, mettere in pausa, svuotare, rimuovere, riattivare, VM, computer cloud, runner Actions"
+                        }
+                    }
+                }
+            },
+            "notFound": {
+                "title": "Questo computer non è qui",
+                "body": "È stato rimosso da Fleet o non è condiviso con te.",
+                "back": "Torna a Fleet"
+            }
+        },
+        "schedules": {
+            "unattendedCredentialNote": "Le esecuzioni avvengono su {computer} con l’accesso a Claude Code o Codex (o la chiave API) configurato su quel computer. Ever Works non ne conserva alcuna copia. Se quell’accesso scade, l’esecuzione successiva non riesce e questa programmazione compare in «Da controllare» finché qualcuno non accede di nuovo su {computer}.",
+            "agentSessions": {
+                "title": "Sessioni di agenti",
+                "row": "{agent} · {cadence}",
+                "next": "prossima esecuzione {when}",
+                "paused": "in pausa",
+                "openTask": "Apri il Task",
+                "costNote": "Ogni esecuzione compare in «Esecuzioni» con il suo costo, come tutte le altre."
+            },
+            "breaker": {
+                "pauseAll": "Metti tutto in pausa",
+                "confirm": "Mettere in pausa {count, plural, one {# programmazione} other {# programmazioni}} su {computer}? {running, plural, =0 {Non c’è nulla in esecuzione.} one {# esecuzione in corso viene completata; non parte nulla di nuovo.} other {# esecuzioni in corso vengono completate; non parte nulla di nuovo.}} Non viene eliminato nulla.",
+                "done": "{count, plural, one {# programmazione messa in pausa} other {# programmazioni messe in pausa}} su {computer}.",
+                "undo": "Annulla",
+                "undone": "{count, plural, one {# programmazione ripresa} other {# programmazioni riprese}}.",
+                "failed": "Impossibile mettere in pausa le programmazioni di questo computer."
+            },
+            "tab": {
+                "zones": "{computer} usa il fuso orario {zone} · il tuo è {viewerZone}",
+                "zonesUnknown": "{computer} non ha ancora comunicato il suo fuso orario, quindi i suoi orari sono in UTC · il tuo è {viewerZone}",
+                "new": "Nuova programmazione",
+                "needsManage": "Per le programmazioni la gestione della macchina deve essere attivata: esegui `ever-works-node start --manage` su {computer}.",
+                "unsupportedKind": "Le programmazioni non sono ancora disponibili su questo tipo di nodo.",
+                "emptyTitle": "Non c’è nulla di programmato su {computer}",
+                "emptyExample": "Per esempio: eseguire i test dal lunedì al venerdì alle 02:00, o fare il pull di ogni checkout ogni 30 minuti.",
+                "noCredits": "Una programmazione con un comando viene eseguita sul tuo computer: non consuma token del modello né crediti."
+            },
+            "glyphs": {
+                "active": "Attiva",
+                "running": "In esecuzione",
+                "paused": "In pausa",
+                "neverRuns": "Non viene mai eseguita"
+            },
+            "row": {
+                "next": "prossima esecuzione {computer}",
+                "nextTwoZones": "prossima esecuzione {computer} ({viewer} da te)",
+                "noNext": "nessuna esecuzione prevista",
+                "running": "in esecuzione",
+                "paused": "messa in pausa da te",
+                "pausedFailures": "Messa in pausa dopo 5 errori di fila",
+                "last": "ultima esecuzione: {status}"
+            },
+            "statuses": {
+                "running": "in corso",
+                "done": "✓",
+                "failed": "✗ non riuscita",
+                "timeout": "✗ tempo scaduto",
+                "skippedOverlap": "⊘ saltata",
+                "skippedOffline": "⊘ saltata"
+            },
+            "sync": {
+                "synced": "Sincronizzata con {computer}",
+                "pending": "Verrà sincronizzata quando {computer} sarà di nuovo raggiungibile",
+                "unsupported": "NON VIENE MAI ESEGUITA · aggiorna il nodo su {computer}",
+                "refused": "Il computer ha rifiutato questa programmazione"
+            },
+            "reasons": {
+                "offline": "{computer} è offline: per «Esegui ora» deve essere online"
+            },
+            "actions": {
+                "runNow": "Esegui ora",
+                "pause": "Metti in pausa",
+                "resume": "Riprendi",
+                "edit": "Modifica",
+                "duplicate": "Duplica",
+                "delete": "Elimina"
+            },
+            "confirmRun": "Eseguire «{name}» su {computer} ora? Queste sono macchine reali, non una sandbox.",
+            "runStarted": "«{name}» è in esecuzione. La prossima esecuzione programmata non si sposta.",
+            "confirmDelete": "Eliminare «{name}» su {computer}? La programmazione si ferma sul computer; {runs, plural, one {la sua # esecuzione resta leggibile} other {le sue # esecuzioni restano leggibili}} per 30 giorni.",
+            "errors": {
+                "load": "Impossibile leggere le programmazioni di questo computer.",
+                "run": "Impossibile eseguire questa programmazione.",
+                "pause": "Impossibile mettere in pausa questa programmazione. Non è stato modificato nulla.",
+                "resume": "Impossibile riprendere questa programmazione. Non è stato modificato nulla.",
+                "delete": "Impossibile eliminare questa programmazione. Non è stato modificato nulla."
+            },
+            "dialog": {
+                "runs": "Esegue",
+                "kindCommand": "Un comando",
+                "kindAgent": "Una sessione di un agente",
+                "agent": "Agente",
+                "agentReasons": {
+                    "pinnedElsewhere": "fissato su un altro computer",
+                    "notPinned": "non fissato su questo computer: fissalo nella sua scheda Capacità",
+                    "needsOrganization": "per fissare serve un’organizzazione"
+                },
+                "noPinnedAgent": "Nessun agente è fissato su {computer}. Prima fissane uno nella sua scheda Capacità.",
+                "prompt": "Prompt",
+                "promptPlaceholder": "Smista le nuove issue in acme/api e aggiungi le etichette",
+                "provider": "CLI agente",
+                "checkout": "Checkout",
+                "checkoutHome": "cartella home (~)",
+                "credentialTitle": "Accesso sul computer",
+                "title": "Nuova programmazione su {computer}",
+                "editTitle": "Modifica programmazione su {computer}",
+                "copyOf": "{name} (copia)",
+                "name": "Nome",
+                "namePlaceholder": "Test notturni",
+                "computer": "Computer",
+                "notThisKind": "non disponibile su questo tipo di nodo",
+                "keepsTime": "usa il fuso orario {zone}",
+                "keepsUtc": "non ha comunicato il suo fuso orario: orari in UTC",
+                "command": "Comando",
+                "folder": "Cartella",
+                "folderPlaceholder": "cartella home (~), un checkout o un percorso",
+                "when": "Quando",
+                "next": "Prossime esecuzioni:",
+                "twoZones": "{computer} ({viewer} da te)",
+                "runsAs": "Viene eseguito come proprietario della macchina, nella sua shell di login. Non è possibile alcun input.",
+                "noCredits": "Non consuma token del modello né crediti.",
+                "sandbox": "Queste sono macchine reali, non una sandbox.",
+                "cancel": "Annulla",
+                "create": "Crea",
+                "save": "Salva",
+                "back": "Indietro",
+                "createConfirmed": "Crea programmazione",
+                "saveConfirmed": "Salva programmazione",
+                "failed": "Impossibile salvare questa programmazione. Non è stato modificato nulla.",
+                "confirmRunsAs": "Viene eseguito in {shell} come proprietario della macchina, da {folder}, senza input.",
+                "confirmWhen": "Quando: {cadence}, secondo l’orologio del computer.",
+                "confirm": {
+                    "create": "Programmare «{name}» su {computer}?",
+                    "update": "Modificare ciò che «{name}» esegue su {computer}?",
+                    "move": "Spostare «{name}» su {computer}?",
+                    "delete": "Eliminare «{name}» su {computer}?",
+                    "run": "Eseguire «{name}» su {computer} ora?"
+                }
+            },
+            "cadence": {
+                "forms": {
+                    "every": "Ogni N minuti",
+                    "hourly": "Ogni ora",
+                    "daily": "Ogni giorno",
+                    "weekdays": "Dal lunedì al venerdì",
+                    "days": "Giorni specifici",
+                    "cron": "Cron (avanzato)"
+                },
+                "minutes": "minuti",
+                "at": "alle",
+                "cronLabel": "Espressione cron (minuto ora giorno mese giorno della settimana)",
+                "daysLabel": "Giorni della settimana",
+                "days": {
+                    "sun": "Dom",
+                    "mon": "Lun",
+                    "tue": "Mar",
+                    "wed": "Mer",
+                    "thu": "Gio",
+                    "fri": "Ven",
+                    "sat": "Sab"
+                }
+            },
+            "history": {
+                "title": "Esecuzioni su {computer}, dalla più recente (le ultime 30 sono conservate lì)",
+                "loading": "Lettura delle esecuzioni…",
+                "empty": "Ancora nessuna esecuzione.",
+                "failed": "Impossibile leggere le esecuzioni.",
+                "removedComputer": "un computer rimosso",
+                "twoZones": "{computer} ({viewer} da te)",
+                "runNow": "Esegui ora",
+                "running": "in corso",
+                "timeout": "terminata dopo 6 h (tempo scaduto)",
+                "failedReason": "non riuscita ({reason})",
+                "exit": "codice di uscita {code}",
+                "output": "output",
+                "fullOutput": "Apri l’output completo",
+                "truncated": "la parte centrale è conservata sul computer"
+            }
         },
         "commands": {
             "title": "Esegui un comando",
@@ -15173,6 +15736,211 @@
                 "tryAgain": "Riprova"
             }
         },
+        "services": {
+            "title": "Servizi",
+            "family": "servizi",
+            "heading": "{count, plural, one {Servizio (#)} other {Servizi (#)}}",
+            "find": "Cerca un servizio…",
+            "order": "prima quelli in errore · sistema + utente",
+            "refresh": "Aggiorna ora",
+            "every30s": "ogni 30 s",
+            "ownerOnly": "Solo il proprietario di {name} può modificarne i servizi.",
+            "noManager": "{name} non ha un gestore di servizi che Ever Works riconosca. Le sue schede Processi e Docker funzionano comunque.",
+            "empty": "Nessun servizio che Ever Works possa elencare su {name}.",
+            "noMatch": "Nessun servizio corrisponde a questa ricerca.",
+            "listError": "Impossibile elencare i servizi {manager} su {name}: «{message}»",
+            "userScope": "(utente)",
+            "working": "operazione in corso…",
+            "exited": "codice di uscita {code}",
+            "atBoot": "all’avvio del sistema",
+            "atLogin": "all’accesso",
+            "manual": "manuale",
+            "more": "Altre azioni per {name}",
+            "enableAtBoot": "Avvia all’avvio del sistema",
+            "disableAtBoot": "Non avviare all’avvio del sistema",
+            "log": "Log",
+            "copyName": "Copia nome dell’unità",
+            "copied": "{name}: copiato.",
+            "copyFailed": "Impossibile copiare.",
+            "thisNodeTooltip": "Questo è proprio il nodo di Ever Works. Ever Works non lo fermerà da qui.",
+            "riskTooltip": "Fermare questo servizio potrebbe interrompere il collegamento di {name} a Ever Works.",
+            "stillWorking": "{name} sta ancora cambiando stato; l’elenco lo mostrerà al termine.",
+            "done": "{action}: lo stato di {name} ora è «{state}».",
+            "actionFailed": "Non ha funzionato sul computer.",
+            "actionFailedWith": "Non ha funzionato: {hint}",
+            "act": {
+                "start": "Avvia",
+                "stop": "Ferma",
+                "restart": "Riavvia",
+                "enable": "Avvia all’avvio del sistema",
+                "disable": "Non avviare all’avvio del sistema"
+            },
+            "risk": {
+                "node": "questo nodo",
+                "network": "rete",
+                "ssh": "accesso remoto",
+                "vpn": "rete privata",
+                "docker": "Docker"
+            },
+            "states": {
+                "running": "in esecuzione",
+                "failed": "in errore",
+                "inactive": "inattivo",
+                "activating": "avvio in corso…",
+                "deactivating": "arresto in corso…",
+                "unknown": "sconosciuto"
+            },
+            "columns": {
+                "name": "Nome",
+                "state": "Stato",
+                "since": "Da quando · avvio",
+                "cpu": "CPU",
+                "memory": "Memoria",
+                "actions": "Azioni"
+            },
+            "dialog": {
+                "title": "{action} {name} su {machine}?",
+                "enableTitle": "Avviare {name} all’avvio di {machine}?",
+                "disableTitle": "Non avviare più {name} all’avvio di {machine}?",
+                "restartBody": "{name} non sarà disponibile per un momento.",
+                "stopBody": "{name} resta fermo finché qualcuno non lo avvia di nuovo."
+            }
+        },
+        "processes": {
+            "title": "Processi",
+            "family": "processi",
+            "busiest": "Processi · i più attivi su {count} per CPU",
+            "largest": "Processi · i più grandi su {count} per memoria",
+            "find": "Cerca un processo…",
+            "sortBy": "Ordina per",
+            "every5s": "ogni 5 s",
+            "ownerOnly": "Solo il proprietario di {name} può fermarne i processi.",
+            "stop": "Ferma",
+            "kill": "Forza arresto",
+            "stopping": "arresto in corso…",
+            "stillRunning": "ancora in esecuzione: forzare l’arresto?",
+            "stillRunningHint": "Se un processo è ancora in esecuzione {seconds} secondi dopo «Ferma», viene proposto «Forza arresto».",
+            "gone": "{name} ({pid}) si è fermato.",
+            "signalFailed": "Impossibile inviare il segnale.",
+            "signalFailedWith": "Impossibile inviare il segnale: {hint}",
+            "protectedNode": "questo nodo",
+            "protectedInit": "non da qui",
+            "columns": {
+                "pid": "PID",
+                "name": "Nome",
+                "cpu": "CPU",
+                "memory": "Memoria",
+                "owner": "Proprietario",
+                "runtime": "Tempo di esecuzione",
+                "command": "Comando",
+                "actions": "Azioni"
+            },
+            "gpu": {
+                "title": "GPU",
+                "label": "GPU",
+                "numbered": "GPU {index}",
+                "shared": "{memory} condivisi",
+                "utilizationUnavailable": "utilizzo non disponibile"
+            },
+            "dialog": {
+                "stopTitle": "Inviare SIGTERM a {name} ({pid}) su {machine}?",
+                "killTitle": "Inviare SIGKILL a {name} ({pid}) su {machine}?",
+                "killBody": "Il processo non può salvare il suo lavoro."
+            }
+        },
+        "ports": {
+            "title": "Server su {name}",
+            "live": "in diretta ({seconds} s)",
+            "openAPort": "Apri una porta…",
+            "openAPortLabel": "Porta da monitorare",
+            "openAPortAdd": "Monitora",
+            "openAPortInvalid": "Una porta è un numero da 1 a 65535.",
+            "waiting": "in attesa di un server…",
+            "watchLive": "Monitoraggio in corso. La riga diventa attiva quando si avvia un server.",
+            "removeWatch": "Non monitorare più :{port}",
+            "stopped": "fermato",
+            "localOnly": "solo su {name} stesso",
+            "noTitle": "(nessun titolo)",
+            "https": "https",
+            "noHttpAnswer": "nessuna risposta HTTP",
+            "otherPorts": "{count, plural, one {# altra porta} other {# altre porte}}",
+            "systemPorts": "{count, plural, one {# porta di sistema (nascosta)} other {# porte di sistema (nascoste)}}",
+            "show": "mostra",
+            "hide": "nascondi",
+            "open": "Apri",
+            "openMenu": "Opzioni di apertura per :{port}",
+            "rowMenu": "Altre azioni per :{port}",
+            "openOnDesktop": "Apri sul desktop",
+            "openInPreview": "Apri nel browser di anteprima",
+            "copyAddress": "Copia indirizzo",
+            "copied": "Indirizzo copiato",
+            "showInProcesses": "Mostra in Processi",
+            "showInDocker": "Mostra in Docker",
+            "openedDesktop": "{url} aperto nel browser predefinito su {name}.",
+            "watchDesktop": "Guarda il desktop",
+            "openFailed": "Impossibile aprire :{port}",
+            "noOpen": "Solo il proprietario di {name} può aprirne i server",
+            "reasons": {
+                "attendMissing": "la visione in diretta è disattivata: esegui {command} su quel computer",
+                "desktopFamily": "non hai il permesso di controllare il desktop di {name}",
+                "noDesktop": "{name} non ha un desktop su cui il nodo possa aprire un browser",
+                "previewOff": "Il browser di anteprima è disattivato per {name}: attivalo in Impostazioni",
+                "noBrowser": "Nessun browser trovato su {name}. Installa lì Chrome, Edge o Chromium, oppure indica al nodo quale browser usare.",
+                "portsFamily": "Solo il proprietario di {name} può aprirne i server"
+            },
+            "states": {
+                "loading": "Richiesta delle porte in ascolto a {name}…",
+                "slow": "{name} non ha ancora risposto.",
+                "empty": "Nessuna porta è in ascolto su {name}. Avvia un server o digita una porta da monitorare.",
+                "error": "Impossibile elencare le porte su {name}",
+                "offline": "{name} non è connesso",
+                "consentMissing": "Per le porte la gestione della macchina deve essere attivata su {name}",
+                "permissionDenied": "Non hai il permesso di vedere le porte di {name}",
+                "unsupported": "{name} non può ancora elencare le sue porte",
+                "killSwitch": "Fleet è fermo: non è possibile aprire nulla finché l’arresto non viene revocato",
+                "lastKnown": "Viene mostrato l’ultimo elenco letto.",
+                "tryAgain": "Riprova"
+            },
+            "preview": {
+                "title": "Anteprima · {name} · :{port} · profilo di anteprima",
+                "live": "IN DIRETTA",
+                "refresh": "Aggiorna l’immagine",
+                "close": "Chiudi l’anteprima",
+                "connecting": "Avvio del browser di anteprima su {name}…",
+                "driving": "Stai controllando il browser di anteprima su {name}. È tuo: nessun agente usa questo profilo.",
+                "endsIn": "Termina quando lasci la pagina, o tra {time}.",
+                "ended": "Questa anteprima è terminata. Aprila di nuovo dall’elenco.",
+                "a11y": "Anteprima di :{port} su {name}"
+            },
+            "servers": {
+                "title": "Server",
+                "otherPorts": "{count, plural, one {# altra porta} other {# altre porte}}",
+                "open": "Apri la scheda Porte"
+            },
+            "settings": {
+                "title": "Browser di anteprima",
+                "body": "Consente ad «Apri» di mostrare una pagina in un profilo del browser su questo computer che nessun agente usa.",
+                "saved": "Salvato.",
+                "failed": "Impossibile attivare o disattivare il browser di anteprima."
+            },
+            "tunnel": {
+                "button": "Anteprima nel mio browser",
+                "previewing": "anteprima in corso",
+                "timeLeft": "restano {time}",
+                "requests": "{count, plural, one {# richiesta} other {# richieste}}",
+                "reopen": "Apri",
+                "close": "Chiudi anteprima",
+                "copyLink": "Copia link",
+                "copied": "Link copiato: si apre solo in questo browser",
+                "limit": "Hai già 4 anteprime aperte. Chiudine una.",
+                "limitRow": ":{port} (restano {left})",
+                "failed": "Impossibile aprire l’anteprima",
+                "openedByAgent": "aperta da un agente per te"
+            },
+            "watch": "Monitora",
+            "watchStopped": "Il server su :{port} di {name} si è fermato",
+            "dismiss": "Nascondi"
+        },
         "logs": {
             "palette": "Log su {name}",
             "groups": {
@@ -15268,6 +16036,327 @@
                 "region": "Log: {source}",
                 "following": "Segue",
                 "paused": "In pausa, {count} nuove righe"
+            }
+        },
+        "operations": {
+            "cancelled": "{title}: fermato",
+            "interrupted": "{title}: il computer non era più raggiungibile prima della fine dell’operazione",
+            "failed": "{title}: non riuscito. {hint}",
+            "reconnecting": "Riconnessione…",
+            "stop": "Ferma",
+            "retry": "Riprova",
+            "dismiss": "Nascondi"
+        },
+        "docker": {
+            "title": "Docker",
+            "family": "Docker",
+            "tabs": {
+                "containers": "Container ({count})",
+                "images": "Immagini ({count})",
+                "compose": "Compose"
+            },
+            "runContainer": "Esegui un container",
+            "run": "Esegui",
+            "pull": "Scarica",
+            "pullLabel": "Immagine da scaricare",
+            "removeUnused": "Rimuovi immagini inutilizzate",
+            "removeUnusedCount": "Rimuovi immagini inutilizzate ({count} · {size})",
+            "logs": "Log",
+            "working": "operazione in corso…",
+            "ownerOnly": "Solo il proprietario di {name} può modificarne container e immagini.",
+            "notInstalled": "Docker non è installato su {name}.",
+            "installLink": "Come installare Docker",
+            "daemonDown": "Docker è installato su {name}, ma non è in esecuzione.",
+            "startDocker": "Avvia Docker dalla scheda Servizi",
+            "noContainers": "Ancora nessun container su {name}.",
+            "done": "{action}: {name}.",
+            "actionFailed": "Non ha funzionato sul computer.",
+            "actionFailedWith": "Non ha funzionato: {hint}",
+            "running": "Esecuzione di {image} su {name}",
+            "ran": "{image} eseguita",
+            "pulling": "Download di {ref} su {name}",
+            "pulled": "{ref} scaricata",
+            "pruning": "Rimozione delle immagini inutilizzate su {name}",
+            "pruned": "Immagini inutilizzate rimosse",
+            "nothingToRemove": "Niente da rimuovere: tutte le immagini su {name} sono in uso.",
+            "imageRemoved": "{name} rimossa.",
+            "act": {
+                "start": "Avvia",
+                "stop": "Ferma",
+                "restart": "Riavvia",
+                "remove": "Rimuovi"
+            },
+            "columns": {
+                "name": "Nome",
+                "image": "Immagine",
+                "state": "Stato",
+                "ports": "Porte",
+                "cpu": "CPU",
+                "memory": "Memoria",
+                "project": "Compose",
+                "actions": "Azioni"
+            },
+            "images": {
+                "empty": "Nessuna immagine su {name}.",
+                "usedBy": "usata da {count}",
+                "unused": "inutilizzata",
+                "inUseHint": "Un container usa questa immagine. Rimuovi prima il container.",
+                "columns": {
+                    "tag": "Immagine",
+                    "id": "ID",
+                    "size": "Dimensione",
+                    "age": "Età",
+                    "used": "In uso"
+                }
+            },
+            "dialog": {
+                "title": "{action} {name} su {machine}?",
+                "removeBody": "Il container viene rimosso. I suoi volumi anonimi vengono conservati. I volumi con nome non vengono mai rimossi da qui.",
+                "pullTitle": "Scaricare {ref} su {machine}?",
+                "removeImageTitle": "Rimuovere {name} da {machine}?",
+                "pruneTitle": "Rimuovere tutte le immagini inutilizzate da {machine}?",
+                "pruneBody": "Le immagini che nessun container usa vengono rimosse: {count} ({size})."
+            },
+            "runDialog": {
+                "title": "Esegui un container su {name}",
+                "pullsNote": "Scarica l’immagine se non è ancora su {name}.",
+                "image": "Immagine",
+                "name": "Nome",
+                "ports": "Porte (host → container)",
+                "hostPort": "Porta dell’host",
+                "containerPort": "Porta del container",
+                "addPort": "Aggiungi una porta",
+                "env": "Variabili d’ambiente",
+                "envNote": "I valori non vengono mai salvati né mostrati di nuovo.",
+                "envName": "Nome",
+                "envValue": "Valore",
+                "addEnv": "Aggiungi una variabile",
+                "volumes": "Volumi",
+                "volumesNote": "Un volume con nome, o una cartella all’interno delle cartelle condivise di {name}.",
+                "volumeSource": "Volume o cartella",
+                "volumeTarget": "Percorso nel container",
+                "readOnly": "sola lettura",
+                "addVolume": "Aggiungi un volume",
+                "restart": "Criterio di riavvio",
+                "command": "Comando",
+                "preview": "Comando che verrà eseguito",
+                "removeRow": "Rimuovi questa riga",
+                "cancel": "Annulla",
+                "run": "Esegui"
+            },
+            "compose": {
+                "loading": "Lettura dei progetti Compose…",
+                "empty": "Nessun progetto Compose su {name}.",
+                "projects": "Progetti Compose",
+                "pick": "Scegli un progetto per vederne i servizi.",
+                "filesMissing": "file mancanti",
+                "filesMissingHint": "I file Compose di questo progetto non esistono più. È possibile solo «Disattiva».",
+                "picture": "Schema",
+                "list": "Elenco",
+                "logs": "Log",
+                "pictureLabel": "Schema dei servizi ({count}) e delle loro dipendenze",
+                "act": {
+                    "up": "Attiva",
+                    "down": "Disattiva",
+                    "restart": "Riavvia",
+                    "pull": "Scarica"
+                },
+                "dialog": {
+                    "up": "Attivare {name} su {machine}?",
+                    "down": "Disattivare {name} su {machine}?",
+                    "restart": "Riavviare {name} su {machine}?",
+                    "pull": "Scaricare le immagini di {name} su {machine}?",
+                    "downKeeps": "I container ({count}) e la rete del progetto vengono rimossi. I volumi con nome ({volumes}) vengono conservati.",
+                    "downKeepsNone": "I container ({count}) e la rete del progetto vengono rimossi. I volumi con nome non vengono mai rimossi da qui."
+                },
+                "running": {
+                    "up": "Attivazione di {name} su {machine}",
+                    "down": "Disattivazione di {name} su {machine}",
+                    "restart": "Riavvio di {name} su {machine}",
+                    "pull": "Download delle immagini di {name} su {machine}"
+                },
+                "done": {
+                    "up": "{name} è attivo",
+                    "down": "{name} non è attivo",
+                    "restart": "{name} riavviato",
+                    "pull": "Immagini di {name} scaricate"
+                },
+                "edge": {
+                    "grey": "{from} dipende da {to}",
+                    "amber": "{from} attende che {to} sia in buono stato",
+                    "red": "{from} dipende da {to}, che non è attivo"
+                },
+                "state": {
+                    "absent": "non creato",
+                    "stopped": "fermato"
+                },
+                "columns": {
+                    "service": "Servizio",
+                    "image": "Immagine",
+                    "state": "Stato",
+                    "health": "Stato di salute",
+                    "ports": "Porte",
+                    "volumes": "Volumi",
+                    "networks": "Reti"
+                }
+            },
+            "runsHere": {
+                "title": "In esecuzione qui",
+                "open": "Docker"
+            },
+            "shell": {
+                "label": "Shell nel container",
+                "failed": "Impossibile avviare la shell.",
+                "failedWith": "Impossibile avviare la shell: {hint}"
+            }
+        },
+        "virtual": {
+            "menu": {
+                "addItem": "Nuovo computer virtuale…",
+                "newOnHost": "Nuovo computer virtuale…",
+                "noHost": "Nessun computer della tua Fleet può ancora ospitare computer virtuali: serve un computer Linux o macOS con Docker, avviato con --manage"
+            },
+            "create": {
+                "title": "Nuovo computer virtuale",
+                "description": "Un container condivide il kernel del suo host ed è pronto in circa un minuto. Si registra da solo come computer a sé stante.",
+                "name": "Nome",
+                "nameHint": "2–39 lettere minuscole, cifre e trattini",
+                "system": "Sistema",
+                "groupVm": "VM",
+                "groupContainer": "Container",
+                "host": "Host",
+                "chooseForMe": "Scegli per me",
+                "chooseForMeNamed": "Scegli per me: {name}",
+                "hostLine": "{name}: {memory} di memoria libera, {disk} di disco libero",
+                "cpus": "CPU",
+                "memory": "Memoria",
+                "disk": "Disco",
+                "theHost": "l’host",
+                "noteContainer": "Un container condivide il kernel con {host} e non ha systemd. CPU, memoria e disco li fornisce {host}; non viene addebitato nulla e non si spendono crediti. Pronto in circa un minuto. Si registrerà da solo come computer a sé stante.",
+                "noteVm": "Windows scarica circa 6 GB e si installa da solo in 15–30 minuti. Resta non attivato finché non inserisci un codice Product Key in Windows. La password dell’account viene generata su {host} e conservata solo lì.",
+                "cancel": "Annulla",
+                "createContainer": "Crea container",
+                "createVm": "Crea VM",
+                "created": "{name} è in fase di creazione su {host}",
+                "failed": "Impossibile creare il computer virtuale.",
+                "loadFailed": "Impossibile leggere i computer che potrebbero ospitarlo."
+            },
+            "reasons": {
+                "offline": "{name} è offline",
+                "consentMissing": "La gestione è disattivata: avvia il nodo con --manage su {name}",
+                "noDocker": "Docker non è stato trovato su {name}",
+                "noKvm": "Le VM Windows richiedono /dev/kvm su un host Linux x86-64",
+                "windowsHost": "{name} non può ospitare computer virtuali",
+                "isVirtual": "{name} non può fare da host: è a sua volta un computer virtuale",
+                "limit": "{name} ospita già {limit} computer virtuali",
+                "unsupportedArch": "Non disponibile sul processore di {name}",
+                "desktopNode": "Non ancora disponibile su questo tipo di nodo",
+                "permissionDenied": "Solo il proprietario di {name} può crearvi computer",
+                "notUpgraded": "Aggiorna il nodo Ever Works su {name} per crearvi computer virtuali",
+                "noWindowsImage": "Nessuna immagine di installazione di Windows è configurata su {name}"
+            },
+            "progress": {
+                "label": "Avanzamento",
+                "queued": "in attesa dell’host",
+                "pullingImage": "download dell’immagine",
+                "downloadingWindows": "download di Windows",
+                "installing": "installazione",
+                "firstBoot": "primo avvio",
+                "starting": "avvio",
+                "installingRuntime": "installazione del runtime del nodo",
+                "enrolling": "registrazione",
+                "online": "online"
+            },
+            "state": {
+                "creating": "in creazione",
+                "installing": "in installazione",
+                "enrolling": "in registrazione",
+                "starting": "avvio in corso",
+                "running": "online",
+                "stopping": "arresto in corso",
+                "stopped": "fermato",
+                "failed": "in errore",
+                "notEnrolled": "installato ma non registrato",
+                "gone": "non esiste più",
+                "destroying": "distruzione in corso"
+            },
+            "row": {
+                "size": "{cpus} CPU · {memory} GB",
+                "sizeWithDisk": "{cpus} CPU · {memory} GB · {disk} GB",
+                "notActivated": "non attivato",
+                "failed": "Non riuscito: {reason}",
+                "gone": "Offline: il suo container non esiste più su {host}",
+                "notEnrolled": "Il computer è stato creato ma mai registrato. Riprova la registrazione oppure distruggilo."
+            },
+            "runsHere": {
+                "freeMemory": "Memoria libera: {free} ({reserved} riservati dai computer virtuali)"
+            },
+            "power": {
+                "start": "Avvia",
+                "stop": "Ferma",
+                "starting": "Avvio di {name}",
+                "stopping": "Arresto di {name}",
+                "stoppingVm": "Arresto di {name}: Windows ha a disposizione al massimo 2 minuti",
+                "stopTitle": "Fermare {name}?",
+                "stopBody": "Il container si ferma entro 10 secondi. Le sessioni in corso al suo interno terminano.",
+                "stopBodyVm": "A Windows viene chiesto di arrestarsi e ha a disposizione al massimo 2 minuti. Le sessioni in corso al suo interno terminano.",
+                "retryEnrollment": "Riprova la registrazione",
+                "retrying": "Consegna di un nuovo token di registrazione a {name}",
+                "failed": "Non ha funzionato.",
+                "notAllowed": "Solo chi possiede {name} può modificarne i computer"
+            },
+            "destroy": {
+                "button": "Distruggi…",
+                "title": "Distruggere {name}?",
+                "body": "Elimina il container e il suo disco nella cartella che {host} usa per i dati del nodo. Questa azione non può essere annullata. La cronologia dei job viene conservata.",
+                "bodyVm": "Elimina la VM e il suo disco nella cartella che {host} usa per i dati del nodo. Questa azione non può essere annullata. La cronologia dei job viene conservata.",
+                "confirm": "Distruggi",
+                "started": "{name} è in fase di distruzione"
+            },
+            "password": {
+                "button": "Copia password",
+                "title": "Password di {name}",
+                "description": "L’ha generata {host} alla creazione della VM ed è conservata solo lì. La sua visualizzazione viene registrata nel log di audit.",
+                "reveal": "Mostra una volta",
+                "show": "Mostra",
+                "hide": "Nascondi",
+                "copy": "Copia",
+                "copied": "Password copiata",
+                "copyFailed": "Impossibile copiare la password.",
+                "hidesIn": "Si nasconde tra {seconds} s",
+                "close": "Chiudi",
+                "failed": "Impossibile mostrare la password."
+            },
+            "resize": {
+                "button": "Ridimensiona…",
+                "title": "Ridimensiona {name}",
+                "description": "La nuova dimensione vale dal prossimo avvio.",
+                "cpus": "CPU",
+                "memory": "Memoria",
+                "cancel": "Annulla",
+                "apply": "Ridimensiona",
+                "started": "Ridimensionamento di {name}",
+                "failed": "Impossibile ridimensionarlo."
+            },
+            "rebuild": {
+                "button": "Ricostruisci…",
+                "title": "Ricostruire {name}?",
+                "body": "Ricrea il container dall’immagine attuale. La sua cartella home e la sua registrazione in Fleet vengono conservate; le sessioni in corso al suo interno terminano.",
+                "confirm": "Ricostruisci",
+                "started": "Ricostruzione di {name}"
+            },
+            "watch": {
+                "button": "Guarda l’installazione",
+                "opened": "Ora {host} mostra la schermata del programma di installazione",
+                "failed": "Impossibile aprire la schermata del programma di installazione."
+            },
+            "activation": {
+                "note": "Windows resta non attivato finché non inserisci un codice Product Key in Windows. Ever Works non fornisce alcun codice."
+            },
+            "palette": {
+                "newVirtual": "Nuovo computer virtuale",
+                "start": "Avvia {name}",
+                "stop": "Ferma {name}"
             }
         },
         "files": {
@@ -15421,6 +16510,358 @@
                 "started": "Copia di {count, plural, one {# elemento} other {# elementi}} su {node}…"
             }
         },
+        "desktop": {
+            "paste": {
+                "allow": "Consenti di incollare in questo desktop",
+                "open": "Incolla testo…",
+                "shortcut": "Ctrl/⌘+Maiusc+V",
+                "takeControlFirst": "Prima prendi il controllo",
+                "switchOnFirst": "Prima attiva la funzione Incolla per questo desktop",
+                "pasted": "Incollati {size} su {node}.",
+                "title": "Incolla testo su {node}",
+                "body": "Il testo va all’elemento attivo sullo schermo di {node}. Da quel computer non viene riletto nulla.",
+                "textLabel": "Testo da incollare",
+                "size": "{size} di {cap}",
+                "reread": "Rileggi i miei appunti",
+                "secret": "Il testo sembra contenere un segreto. Viene inviato solo a {node} e non viene mai memorizzato.",
+                "tooLarge": "Puoi incollare al massimo 256 KB di testo alla volta",
+                "clipboardDenied": "Il browser non ha condiviso i tuoi appunti. Incolla invece il testo nel riquadro.",
+                "cancel": "Annulla",
+                "paste": "Incolla",
+                "failed": "Impossibile incollare"
+            },
+            "checking": "Verifica del desktop di {name}…",
+            "watch": "Guarda il desktop",
+            "opening": "Apertura…",
+            "watchHint": "Mostra l’intero schermo di {name}: ogni finestra, le barre di sistema e il puntatore. Guardare non mette in pausa nulla su {name} e non consuma crediti.",
+            "connecting": "Attivazione della vista… Richiesta di un’immagine a {name}.",
+            "stalled": "Flusso bloccato, in attesa di una nuova immagine",
+            "ended": "Il flusso si è interrotto. Il computer potrebbe essere occupato o in sospensione.",
+            "reconnect": "Riconnetti",
+            "refresh": "Aggiorna l’immagine",
+            "end": "Termina la vista",
+            "live": "IN DIRETTA",
+            "strip": "{name} · Desktop · Schermo {index} di {count} · {quality}",
+            "noCredits": "Questa vista non consuma crediti.",
+            "bandwidth": "Banda utilizzata: {amount}",
+            "status": {
+                "watching": "Stai guardando: nulla è in pausa su {name}."
+            },
+            "quality": {
+                "label": "Qualità",
+                "sharp": "Nitida",
+                "smooth": "Fluida",
+                "steady": "Stabile"
+            },
+            "displays": {
+                "label": "Schermo",
+                "option": "Schermo {index} · {name} · {size}",
+                "primary": "principale",
+                "virtual": "virtuale",
+                "remembered": "La tua scelta viene ricordata per {name}.",
+                "fellBack": "Lo schermo scelto non è più disponibile. Ora viene mostrato {current}."
+            },
+            "helper": {
+                "reducedTrust": "Attendibilità ridotta: l’helper dello schermo su {name} è fissato tramite hash, non firmato.",
+                "fingerprint": "Impronta {prefix}…",
+                "unpublished": "È una build che il proprietario ha approvato personalmente.",
+                "signedAvailable": "È disponibile un helper firmato per questo computer. Esegui su quel computer:"
+            },
+            "stage": {
+                "label": "Desktop di {name}, stai guardando"
+            },
+            "errors": {
+                "generic": "Impossibile mostrare il desktop. Riprova tra un momento."
+            },
+            "unavailable": {
+                "killSwitch": {
+                    "title": "Tutti i computer sono fermi",
+                    "body": "L’arresto di Fleet è attivo. Rimuovilo in Impostazioni → Fleet per mostrare di nuovo i desktop."
+                },
+                "kindUnsupported": {
+                    "title": "Non ancora disponibile su questo tipo di computer",
+                    "body": "L’app desktop non può ancora mostrare qui il suo schermo."
+                },
+                "offline": {
+                    "title": "{name} è offline",
+                    "body": "Ultimo segnale: {lastSeen}."
+                },
+                "consentMissing": {
+                    "title": "La visione in diretta è disattivata su {name}",
+                    "body": "Avvia il nodo con --attend su {name}. Esegui questo comando su {name}:"
+                },
+                "permissionDenied": {
+                    "title": "Solo il proprietario di {name} può vederne lo schermo",
+                    "body": "Chiedi al proprietario di consentire il desktop ai membri dell’organizzazione."
+                },
+                "waylandUnsupported": {
+                    "title": "{name} usa Wayland",
+                    "body": "La vista desktop richiede una sessione X11; Wayland non è ancora supportato."
+                },
+                "helperMissing": {
+                    "title": "{name} non può ancora mostrare il suo desktop",
+                    "body": "L’helper dello schermo non è installato. Esegui questo comando su {name}:"
+                },
+                "helperUnadmitted": {
+                    "title": "L’helper dello schermo attende la tua approvazione su {name}",
+                    "body": "Approvalo direttamente su {name}. Esegui lì questo comando:"
+                },
+                "helperUntrusted": {
+                    "title": "L’helper dello schermo su {name} è cambiato da quando l’hai approvato",
+                    "body": "Non si avvia nulla finché non lo approvi di nuovo. Controllalo su {name}:"
+                },
+                "noDisplaySession": {
+                    "title": "Nessuno ha effettuato l’accesso su {name}",
+                    "body": "Accedi da lì per mostrarne il desktop."
+                },
+                "permissionScreenRecording": {
+                    "title": "{name} non ha consentito la registrazione dello schermo",
+                    "body": "Va consentita direttamente su {name}. Un helper fissato tramite hash la richiede di nuovo dopo ogni aggiornamento."
+                },
+                "linkUnavailable": {
+                    "title": "{name} non è connesso in questo momento",
+                    "body": "La connessione si ripristina da sola; riprova tra un momento."
+                },
+                "settingsOn": "Su {name}: {path} → consenti ever-works-screen.",
+                "browserStill": "Puoi comunque guardare il browser dell’agente su questo computer.",
+                "copy": "Copia",
+                "copied": "Copiato",
+                "tryAgain": "Riprova",
+                "never": "mai"
+            },
+            "control": {
+                "you": "TU",
+                "status": {
+                    "watching": "Stai guardando: nulla è in pausa su {name}.",
+                    "controlling": "Hai il controllo di {name}.",
+                    "other": "Qualcun altro ha il controllo di {name}."
+                },
+                "take": "Prendi il controllo",
+                "request": "Richiedi il controllo",
+                "requestWaiting": "Richiesto, ancora {countdown}",
+                "giveBack": "Restituisci il controllo",
+                "extend": "Prolunga",
+                "keepControl": "Mantieni il controllo",
+                "handOver": "Cedi il controllo",
+                "idleIn": "Restituito tra {countdown} senza input",
+                "idleWarning": "Il controllo viene restituito tra {countdown}: non è stato digitato né cliccato nulla.",
+                "incoming": "Qualcuno chiede il controllo di {name}.",
+                "autoDeclines": "Rifiuto automatico tra {countdown}.",
+                "notInAudience": "Puoi guardare {name}, ma il proprietario non ti ha autorizzato a controllarlo.",
+                "blocked": "Non inviate al computer: {list}",
+                "confirm": {
+                    "title": "Prendere il controllo di {name}?",
+                    "body": "Il tuo mouse e la tua tastiera piloteranno {name}. Tutti quelli che guardano lo vedono e {name} mostra chi ha il controllo. Il controllo viene restituito dopo 10 minuti senza input o quando premi due volte Esc.",
+                    "yes": "Prendi il controllo",
+                    "no": "Annulla"
+                },
+                "refused": {
+                    "blockedShortcut": "Quella scorciatoia non viene mai inviata al computer.",
+                    "notControlling": "Questa vista non ha più il controllo.",
+                    "controlNotAllowed": "Il controllo è stato disattivato sul computer.",
+                    "permissionAccessibility": "macOS non ha consentito all’helper dello schermo di usare mouse e tastiera.",
+                    "inputUnavailable": "Il computer non accetta input in questa sessione.",
+                    "injectFailed": "Il computer non ha accettato quell’input."
+                }
+            },
+            "recordings": {
+                "settings": {
+                    "title": "Registrazioni del desktop",
+                    "body": "Una vista desktop di questo computer viene sempre registrata mentre qualcuno lo controlla.",
+                    "watch": "Registra le sessioni di sola visione",
+                    "watchHint": "Registra anche le viste in cui si guarda soltanto. Disattivato per impostazione predefinita.",
+                    "retention": "Conserva le registrazioni per",
+                    "days": "{count, plural, one {# giorno} other {# giorni}}",
+                    "retentionHint": "Un nuovo valore si applica alle registrazioni che terminano da ora in poi.",
+                    "saved": "Salvato.",
+                    "failed": "Impossibile salvare le impostazioni di registrazione."
+                },
+                "title": "Registrazioni di {name}",
+                "none": "Ancora nulla di registrato. Una vista viene registrata ogni volta che qualcuno ha il controllo.",
+                "error": "Impossibile leggere le registrazioni.",
+                "on": "REGISTRAZIONE",
+                "failed": "Questa vista non viene registrata: non è stato possibile memorizzare la registrazione.",
+                "expires": "Eliminazione il {date}",
+                "watch": "Guarda",
+                "close": "Chiudi",
+                "loading": "Caricamento della registrazione…",
+                "player": "Registrazione di {name}",
+                "watermark": "EVER WORKS · REGISTRAZIONE · DESKTOP · {name}",
+                "play": "Riproduci",
+                "pause": "Metti in pausa",
+                "back10": "−10 s",
+                "back1": "−1 s",
+                "forward1": "+1 s",
+                "forward10": "+10 s",
+                "scrubber": "Posizione nella registrazione",
+                "facts": "Schermo {display} · {quality} · memorizzata in {storage} · {size} · eliminazione: {date}",
+                "primary": "principale",
+                "never": "mai",
+                "spans": "In ambra sono evidenziati i tratti in cui qualcuno aveva il controllo.",
+                "delete": "Elimina ora",
+                "deleteTitle": "Eliminare questa registrazione di {name}?",
+                "deleteBody": "Viene rimossa subito dallo spazio di archiviazione e non può essere recuperata.",
+                "deleteYes": "Elimina",
+                "deleteNo": "Annulla"
+            }
+        },
+        "cloud": {
+            "menu": {
+                "addItem": "Nuovo computer cloud…"
+            },
+            "create": {
+                "title": "Nuovo computer cloud",
+                "description": "Ever Works crea una macchina presso il tuo provider cloud, sul tuo account. La macchina installa il nodo ed entra nella tua Fleet da sola.",
+                "provider": "Provider",
+                "connectedAs": "connesso come {account}",
+                "name": "Nome",
+                "nameHint": "2–39 lettere minuscole, cifre e trattini, iniziando con una lettera o una cifra.",
+                "region": "Regione",
+                "size": "Dimensione",
+                "sizeSpec": "{vcpus} CPU · {memory} · {disk} GB",
+                "sizePrice": "{month}/mese ({hour}/h)",
+                "software": "Software",
+                "softwareNames": {
+                    "docker": "Docker",
+                    "node": "Node.js",
+                    "claudeCode": "Claude Code",
+                    "codex": "Codex",
+                    "overlayVpn": "Client VPN overlay"
+                },
+                "loading": "Caricamento di regioni e prezzi…",
+                "loadFailed": "Impossibile leggere il provider. Controlla il suo token in Plugin.",
+                "empty": "Prima collega un provider cloud. Abilita un provider in Plugin e salva il suo token oppure accedi.",
+                "openPlugins": "Apri Plugin",
+                "disclaimer": "Stime basate sui prezzi di listino di {provider}; la tua fattura può essere diversa.",
+                "limit": "{used} di {max} computer cloud.",
+                "priceChanged": "I prezzi sono cambiati: ora {price}/mese. Controlla e crea di nuovo.",
+                "failed": "Impossibile creare il computer cloud.",
+                "cancel": "Annulla",
+                "create": "Crea",
+                "createWithPrice": "Crea · {price}/mese",
+                "created": "Creazione di {name} presso {provider}…",
+                "signIn": "Accedi con {provider}",
+                "signInFailed": "Impossibile avviare l’accesso; salva invece un token nelle impostazioni del plugin.",
+                "vpnKey": "Chiave di autenticazione della VPN overlay (facoltativo)",
+                "vpnKeyHint": "Usata una sola volta dallo script di primo avvio per entrare nella tua rete. Ever Works non la memorizza mai e non la mostra mai più."
+            },
+            "progress": {
+                "label": "Avanzamento della creazione",
+                "askingProvider": "richiesta a {provider}",
+                "booting": "avvio del sistema",
+                "installing": "installazione",
+                "enrolling": "registrazione",
+                "online": "online",
+                "failed": "in errore"
+            },
+            "block": {
+                "title": "Cloud",
+                "line": "{provider} · {region} · {vcpus} CPU · {memory} · {disk} GB",
+                "running": "in esecuzione da {duration}",
+                "off": "spento da {duration}",
+                "offBills": "spento da {duration} · anche da spento viene ancora addebitato per questa dimensione",
+                "creating": "in creazione: {phase}",
+                "failed": "in errore: {error}",
+                "gone": "non esiste più presso {provider} da {duration} · non viene più addebitato",
+                "unenrolled": "da controllare: creato {duration} fa, non online · {rate}/h",
+                "pending": {
+                    "poweringOff": "spegnimento in corso…",
+                    "starting": "avvio in corso…",
+                    "destroying": "distruzione in corso…"
+                },
+                "costs": "{hour}/ora · questo mese {month} · dalla creazione {since} · previsione per il mese {projected}",
+                "providerMtd": "{provider} riporta {amount} questo mese per l’intero account.",
+                "disclaimer": "Stime basate sui prezzi di listino di {provider}; la tua fattura può essere diversa.",
+                "idlePolicy": "Criterio di inattività: {policy}",
+                "idleNothing": "Non fare nulla",
+                "idleTellMe": "Avvisami dopo {hours} h",
+                "idlePowerOff": "Spegni dopo {hours} h",
+                "address": "Indirizzo pubblico {ip} (Ever Works non si connette mai dall’esterno; è la macchina a connettersi verso l’esterno).",
+                "idleFor": "inattivo da {duration}",
+                "keepRunning": "Lascia in esecuzione",
+                "keptRunning": "{name} resta in esecuzione; il criterio di inattività attende di nuovo tutte le sue ore.",
+                "poweredOffByPolicy": "Spento dal criterio di inattività {duration} fa, dopo {hours} h di inattività.",
+                "changeIdlePolicy": "Cambia",
+                "unclaimed": "Non associato: trovato presso {provider} con i tag di questa istanza di Ever Works {duration} fa; nessun computer qui lo ha creato. Distruggilo per interrompere gli addebiti."
+            },
+            "power": {
+                "off": "Spegni",
+                "on": "Accendi",
+                "offTitle": "Spegnere {name}?",
+                "onTitle": "Accendere {name}?",
+                "offBody": "{provider} continua ad addebitare il costo di questa dimensione mentre il computer è spento. Le sessioni in corso al suo interno terminano.",
+                "offBodyFree": "Le sessioni in corso al suo interno terminano.",
+                "onBody": "Mentre è in esecuzione vengono addebitati circa {rate}/ora.",
+                "poweringOff": "Spegnimento di {name}…",
+                "starting": "Avvio di {name}…",
+                "failed": "L’accensione o lo spegnimento non è riuscito.",
+                "notAllowed": "Solo il proprietario di {name} può accenderlo, spegnerlo o distruggerlo"
+            },
+            "destroy": {
+                "button": "Distruggi…",
+                "title": "Distruggere {name}?",
+                "body": "È costato {cost} dal {date}. La macchina e il suo disco vengono eliminati presso {provider}. Questa azione non può essere annullata.",
+                "confirm": "Distruggi",
+                "done": "{name} è stato distrutto. È costato {cost}.",
+                "failed": "La distruzione non è riuscita."
+            },
+            "removeUnavailable": {
+                "line": "I computer cloud vengono distrutti, non rimossi, così non resta mai indietro una macchina che stai pagando."
+            },
+            "card": {
+                "line": "Computer cloud · {provider} · {region} · {month}/mese · {cost}",
+                "failed": "in errore",
+                "gone": "non esiste più presso {provider}",
+                "unenrolled": "mai andato online",
+                "off": "spento"
+            },
+            "palette": {
+                "newCloud": "Nuovo computer cloud",
+                "powerOff": "Spegni {name}",
+                "powerOn": "Accendi {name}"
+            },
+            "idlePolicy": {
+                "title": "Criterio di inattività",
+                "modes": {
+                    "nothing": "Non fare nulla",
+                    "tellMe": "Avvisami dopo",
+                    "powerOff": "Spegni dopo"
+                },
+                "hours": "ore",
+                "hoursLabel": "Ore di inattività per «{mode}»",
+                "range": "Inserisci un numero intero di ore da {min} a {max}.",
+                "meaning": "Inattivo significa: nessuna sessione al lavoro, nessun job in esecuzione, CPU sotto il 5% per tutto il tempo.",
+                "neverDestroys": "Ever Works non distrugge mai un computer cloud di propria iniziativa.",
+                "save": "Salva",
+                "cancel": "Annulla",
+                "saved": "Il criterio di inattività di {name} è salvato; il conteggio parte da ora.",
+                "failed": "Impossibile salvare il criterio di inattività."
+            },
+            "usage": {
+                "title": "Computer cloud",
+                "totals": "ora {hour}/h · questo mese {month} · previsione {projected} (prezzi di listino)",
+                "providerMtd": "{provider} riporta {amount} questo mese per l’intero tuo account.",
+                "caption": "Quanto costa ogni computer cloud questo mese",
+                "columns": {
+                    "name": "Computer",
+                    "where": "Provider · regione · dimensione",
+                    "hourly": "All’ora",
+                    "month": "Questo mese",
+                    "state": "Stato"
+                },
+                "destroyedName": "{name} (distrutto il {date})",
+                "states": {
+                    "provisioning": "in creazione",
+                    "running": "in esecuzione",
+                    "off": "spento",
+                    "gone": "non esiste più",
+                    "unknown": "sconosciuto",
+                    "destroyed": "distrutto, ancora conteggiato questo mese"
+                },
+                "disclaimer": "Stime basate sui prezzi di listino dei provider; la tua fattura può essere diversa. I costi delle macchine non sono conteggiati nei budget di spesa per i modelli.",
+                "failed": "Impossibile caricare i costi dei computer cloud."
+            }
+        },
         "usage": {
             "payerNote": "Prezzo di listino: quanto costerebbe con una chiave a consumo. Ha pagato l’account della macchina; Ever Works non ha addebitato nulla.",
             "chip": {
@@ -15519,6 +16960,214 @@
                 "cacheRead": "Lettura cache",
                 "cacheWrite": "Scrittura cache",
                 "perMillion": "Dollari USA per milione di token, alle tariffe a consumo pubblicate dai provider."
+            }
+        },
+        "runners": {
+            "block": {
+                "title": "Runner Actions",
+                "titleCount": "Runner Actions ({count})",
+                "listLabel": "Runner Actions su {name}",
+                "loading": "Caricamento dei runner…",
+                "loadFailed": "Impossibile leggere i runner.",
+                "lastKnown": "Ultimo stato noto. {reason}",
+                "checked": "verificato alle {time}",
+                "notChecked": "non ancora verificato",
+                "rateLimited": "GitHub sta limitando le richieste; prossima verifica alle {time}",
+                "rateLimitedWait": "GitHub sta limitando le richieste; la prossima verifica attende che GitHub ne consenta una",
+                "killSwitch": "Tutti i computer sono fermi. I runner continuano a funzionare; la loro installazione e il loro controllo sono in pausa.",
+                "cannotInstall": "Al momento non è possibile installare runner su {name}.",
+                "empty": "Nessun runner Actions su {name}",
+                "emptyHint": "Installa dei runner per consentire a {name} di eseguire job GitHub Actions per un repository o un’organizzazione coperti dalla tua app GitHub. I runner non costano nulla in Ever Works."
+            },
+            "row": {
+                "states": {
+                    "installing": "in installazione",
+                    "idle": "inattivo",
+                    "working": "al lavoro",
+                    "offline": "offline",
+                    "stopped": "fermato",
+                    "stoppedByYou": "fermato (da te)",
+                    "failed": "in errore",
+                    "removed": "rimosso",
+                    "unknown": "sconosciuto",
+                    "removing": "rimozione in corso…"
+                },
+                "phases": {
+                    "queued": "in coda",
+                    "downloading": "download in corso",
+                    "verifying": "verifica in corso",
+                    "awaitingToken": "in attesa di registrazione",
+                    "registering": "registrazione in corso",
+                    "installingService": "installazione del servizio",
+                    "starting": "avvio in corso",
+                    "done": "completato",
+                    "removing": "rimozione in corso"
+                },
+                "modes": {
+                    "service": "servizio",
+                    "docker": "isolato in container"
+                },
+                "sourceGithub": "secondo GitHub",
+                "acceptPermission": "All’app GitHub di Ever Works manca «{permission}» qui. Accetta i permessi aggiornati dell’app su GitHub (impostazioni di installazione → «Review request» → «Accept new permissions»), poi scegli «Reinstalla».",
+                "sourceNode": "secondo {name}",
+                "job": "«{job}»",
+                "jobRun": "«{job}», esecuzione #{run}",
+                "labels": "Etichette",
+                "version": "runner {version}",
+                "checked": "verificato alle {time}",
+                "logs": "Log",
+                "logsOf": "Log di {name}",
+                "openJob": "Apri il job su GitHub",
+                "openOnGitHub": "Apri su GitHub",
+                "updateAvailable": "Aggiornamento disponibile: {version}"
+            },
+            "actions": {
+                "start": "Avvia",
+                "stop": "Ferma",
+                "restart": "Riavvia",
+                "more": "Altre azioni per {name}",
+                "notAllowed": "Solo le persone autorizzate a modificare il computer {computer} possono controllarne i runner",
+                "paused": "In pausa finché tutti i computer sono fermi",
+                "starting": "Avvio di {name}…",
+                "stopping": "Arresto di {name}…",
+                "restarting": "Riavvio di {name}…",
+                "failed": "Impossibile modificare il runner."
+            },
+            "remove": {
+                "button": "Rimuovi runner…",
+                "confirm": "Rimuovi",
+                "removing": "Rimozione di {name}…",
+                "failed": "Impossibile rimuovere il runner."
+            },
+            "install": {
+                "button": "Installa runner",
+                "title": "Installa runner Actions su {name}",
+                "description": "Il computer esegue job GitHub Actions per il repository o l’organizzazione che scegli.",
+                "loading": "Caricamento di repository e organizzazioni…",
+                "loadFailed": "Impossibile leggere le opzioni di installazione.",
+                "cannotHost": "Al momento non è possibile installare runner su {name}.",
+                "noApp": "Installa prima l’app GitHub di Ever Works su un repository o un’organizzazione.",
+                "noTargets": "La tua app GitHub non copre ancora nessun repository né alcuna organizzazione.",
+                "openAppSettings": "Apri le impostazioni dell’app GitHub",
+                "target": "Registra presso",
+                "targetHint": "Repository e organizzazioni coperti dalla tua app GitHub",
+                "repositories": "Repository",
+                "organisations": "Organizzazioni",
+                "count": "Quanti",
+                "countHint": "fino a {max}",
+                "names": "Nomi",
+                "nameLabel": "Nome del runner {n}",
+                "nameInvalid": "Un nome contiene al massimo 64 lettere, cifre, punti, trattini o trattini bassi e inizia con una lettera o una cifra.",
+                "nameDuplicate": "Ogni runner deve avere un nome diverso.",
+                "labels": "Etichette aggiuntive",
+                "labelsPlaceholder": "gpu, large",
+                "labelsAdded": "GitHub aggiunge:",
+                "labelInvalid": "«{label}» non è un’etichetta: usa lettere, cifre e . _ : / + - senza spazi.",
+                "labelsTooMany": "Al massimo {max} etichette aggiuntive.",
+                "mode": "Esegui come",
+                "modes": {
+                    "service": "Servizio: parte all’avvio del sistema, si riavvia in caso di errore",
+                    "serviceWindows": "Servizio Windows: l’unica modalità su Windows",
+                    "docker": "Isolato in container: ogni runner nel proprio container"
+                },
+                "noModes": "Questo computer non offre alcun modo per eseguire un runner come servizio.",
+                "assurance": "Il runner viene scaricato da GitHub e il suo checksum verificato. La registrazione avviene tramite la tua app GitHub; non devi mai gestire un token. I runner non costano nulla in Ever Works.",
+                "rootRequired": "Per installare un servizio su {name}, l’utente del nodo ha bisogno di diritti elevati. Esegui questo una volta su {name}:",
+                "copy": "Copia il comando",
+                "copied": "Copiato",
+                "cancel": "Annulla",
+                "submit": "{count, plural, one {Installa # runner} other {Installa # runner}}",
+                "started": "{count, plural, one {Installazione di # runner…} other {Installazione di # runner…}}",
+                "failed": "Impossibile installare i runner.",
+                "choose": "Scegli un repository o un’organizzazione",
+                "checkingPermission": "Verifica del permesso dell’app GitHub su {target}…",
+                "repoPermissionHint": "Per i runner di repository, l’app GitHub di Ever Works deve avere «Administration: Read and write» sul repository. Se la sua installazione è precedente a quel permesso, accetta prima i permessi aggiornati dell’app su GitHub: impostazioni di installazione → «Review request» → «Accept new permissions».",
+                "shareWarning": "Se la casella è selezionata, questi runner possono controllare ogni container su {name} ed eseguirvi qualsiasi cosa come root. Lasciala deselezionata, a meno che i tuoi job non ne abbiano bisogno."
+            },
+            "palette": {
+                "install": "Installa runner Actions su {name}",
+                "jobs": "Job Actions"
+            },
+            "jobs": {
+                "title": "Job Actions",
+                "counts": "{queued} in coda · {running} in esecuzione",
+                "busy": "{busy} su {total, plural, one {# runner occupato} other {# runner occupati}}",
+                "listLabel": "Job Actions in coda e in esecuzione",
+                "loading": "Caricamento dei job Actions…",
+                "loadFailed": "Impossibile leggere i job Actions.",
+                "lastKnown": "Ultimi job noti. {reason}",
+                "checked": "verificato alle {time}",
+                "notChecked": "non ancora verificato",
+                "rateLimited": "GitHub sta limitando le richieste; prossima verifica alle {time}",
+                "rateLimitedWait": "GitHub sta limitando le richieste; la prossima verifica attende che GitHub ne consenta una",
+                "killSwitch": "Tutti i computer sono fermi. I runner continuano a funzionare; l’installazione e l’annullamento sono in pausa.",
+                "empty": "Nessun job in coda o in esecuzione sui tuoi runner",
+                "watching": "monitora {targets}",
+                "watchingNone": "non monitora ancora nessun repository né alcuna organizzazione",
+                "watchingDefault": "(predefinito: tutti i repository e le organizzazioni per cui sono registrati i tuoi runner)",
+                "change": "Cambia",
+                "unreadable": "Impossibile leggere {target}: {reason}",
+                "grantAccess": "Concedi accesso",
+                "highlightGone": "Quell’esecuzione del workflow non è più in coda né in esecuzione.",
+                "run": "#{number}",
+                "queued": "in coda da {duration}",
+                "queuedNow": "in coda",
+                "running": "in esecuzione da {duration}",
+                "runningNow": "in esecuzione",
+                "noRunner": "nessun runner può prenderlo",
+                "openJob": "Apri il job su GitHub",
+                "cancel": "Annulla l’esecuzione del workflow…",
+                "cancelConfirm": "Annulla l’esecuzione del workflow",
+                "cancelPaused": "In pausa finché tutti i computer sono fermi",
+                "cancelling": "Annullamento dell’esecuzione del workflow #{number} di {repository}…",
+                "cancellingNoNumber": "Annullamento dell’esecuzione del workflow di {repository}…",
+                "cancelFailed": "Impossibile annullare l’esecuzione del workflow.",
+                "watched": {
+                    "title": "Repository e organizzazioni monitorati",
+                    "description": "Il pannello Job Actions elenca i job di questi repository e organizzazioni, in coda o in esecuzione, destinati ai tuoi runner self-hosted.",
+                    "defaultNote": "Ancora nulla di salvato: il pannello monitora tutti i repository e le organizzazioni per cui sono registrati i tuoi runner.",
+                    "empty": "Nessun elemento nell’elenco.",
+                    "add": "Aggiungi",
+                    "addLabel": "Aggiungi un repository o un’organizzazione",
+                    "choose": "Scegli…",
+                    "repository": "repository",
+                    "organisation": "organizzazione",
+                    "remove": "Smetti di monitorare {target}",
+                    "limit": "Al massimo {max} repository e organizzazioni.",
+                    "noneAvailable": "La tua app GitHub non copre ancora nessun repository né alcuna organizzazione.",
+                    "openAppSettings": "Apri le impostazioni dell’app GitHub",
+                    "save": "Salva",
+                    "useDefault": "Usa il valore predefinito",
+                    "cancel": "Annulla",
+                    "saved": "Elenco dei monitorati salvato.",
+                    "failed": "Impossibile salvare l’elenco dei monitorati."
+                }
+            },
+            "diagnosis": {
+                "offline": "l’unico runner corrispondente è offline",
+                "missingLabel": "nessun runner ha l’etichetta {label}",
+                "missingLabelUnnamed": "nessun runner ha tutte le etichette richieste dal job",
+                "wrongScope": "nessun runner è registrato presso {target}",
+                "waitingFor": "in attesa di {runner}",
+                "waitingForAny": "in attesa di un runner occupato"
+            },
+            "grantAccess": {
+                "title": "I runner di organizzazione richiedono un altro permesso",
+                "body": "L’app GitHub di Ever Works su {account} ha bisogno di «{permission}». Concedi il permesso su GitHub, poi torna qui e premi «Verifica di nuovo».",
+                "bodyUnnamed": "L’app GitHub di Ever Works su {account} ha bisogno di un altro permesso. Concedilo su GitHub, poi torna qui e premi «Verifica di nuovo».",
+                "grant": "Concedi accesso",
+                "checkAgain": "Verifica di nuovo",
+                "checking": "Verifica in corso…",
+                "useRepository": "Usa invece un repository",
+                "accept": "Che cosa accettare: su GitHub, nelle impostazioni di installazione dell’app GitHub di Ever Works, premi «Review request», controlla che «{permission}» sia nell’elenco, poi premi «Accept new permissions». Non c’è nessuna richiesta? L’app non chiede ancora quel permesso: chi gestisce l’app deve prima aggiungerlo in «Permissions & events».",
+                "acceptUnnamed": "Che cosa accettare: su GitHub, nelle impostazioni di installazione dell’app GitHub di Ever Works, premi «Review request», poi «Accept new permissions». Non c’è nessuna richiesta? L’app non chiede ancora quel permesso: chi gestisce l’app deve prima aggiungerlo in «Permissions & events»."
+            },
+            "reinstall": {
+                "button": "Reinstalla…",
+                "retry": "Riprova",
+                "confirm": "Reinstalla",
+                "reinstalling": "Reinstallazione di {name}…",
+                "failed": "Impossibile reinstallare il runner."
             }
         },
         "agents": {

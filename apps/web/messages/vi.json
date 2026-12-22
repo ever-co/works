@@ -14579,6 +14579,27 @@
         "nav": {
             "label": "Fleet"
         },
+        "hub": {
+            "title": "Fleet",
+            "subtitle": "Các máy tính bạn dùng để chạy Ever Works: máy nào đang hoạt động và máy nào cần xem qua.",
+            "addComputer": "Thêm máy tính",
+            "addComputerMenuLabel": "Thêm máy tính: chọn loại",
+            "addKinds": {
+                "node": "Máy tính (node dòng lệnh)",
+                "desktopNode": "Ứng dụng desktop"
+            },
+            "settings": "Cài đặt Fleet",
+            "tabsLabel": "Fleet",
+            "tabs": {
+                "overview": "Tổng quan",
+                "computers": "Máy tính",
+                "sessions": "Phiên",
+                "checkouts": "Checkout",
+                "commands": "Lệnh",
+                "usage": "Mức sử dụng"
+            },
+            "killSwitchNote": "Bạn vẫn có thể đổi tên, đánh dấu yêu thích, tạm dừng, rút việc và gỡ máy tính; các thao tác trực tiếp trên máy tính bị từ chối cho đến khi lệnh dừng được gỡ bỏ."
+        },
         "placeholder": {
             "tracker": "Bảng theo dõi chương trình",
             "sessions": {
@@ -14689,6 +14710,107 @@
             "limitedMany": "Đang chờ các giới hạn mô hình được đặt lại: đầu tiên là {cli}, lúc {time}",
             "upgradeRequired": "Cần nâng cấp: không nhận việc cho đến khi được cập nhật"
         },
+        "fixCommands": {
+            "clearLimitNow": "Gỡ giới hạn ngay",
+            "clearLimitsNow": "Gỡ tất cả giới hạn ngay",
+            "clearing": "Đang gỡ…",
+            "cleared": "Đã gỡ giới hạn. Máy tính sẽ nhận lại loại việc đó từ lần báo cáo tiếp theo.",
+            "clearFailed": "Không thể gỡ giới hạn. Hãy thử lại.",
+            "changeLimits": "Thay đổi giới hạn",
+            "copy": "Sao chép lệnh",
+            "copied": "Đã sao chép",
+            "copyFailed": "Không thể sao chép. Hãy chọn lệnh và tự sao chép.",
+            "clearQuarantine": "Trên {name}, sau khi kiểm tra rằng không còn tác vụ nào trước đó đang chạy, hãy chạy:",
+            "upgrade": "Trên {name}, hãy chạy lệnh này để nâng cấp node:",
+            "startWithConsent": "Trên {name}, hãy khởi động node với sự cho phép cần thiết, ví dụ:",
+            "resetTooltip": "{time} UTC"
+        },
+        "health": {
+            "regionLabel": "Tình trạng hoạt động của {name}",
+            "cpu": "CPU",
+            "memory": "Bộ nhớ",
+            "disk": "Ổ đĩa",
+            "gpu": "GPU",
+            "load": "Tải",
+            "services": "Dịch vụ",
+            "percentValue": "{value}%",
+            "memoryUsed": "{used} trên {total}",
+            "diskFree": "Trống {free}",
+            "diskFloor": "Mức sàn của node {floor}",
+            "diskNoFloor": "Chưa đặt mức sàn ổ đĩa",
+            "gpuNone": "Không có GPU",
+            "gpuUsage": "Đang dùng {util}%",
+            "gpuMemory": "{used} trên {total}",
+            "gpuMore": "+{count} GPU khác",
+            "loadCores": "{count, plural, other {# nhân}}",
+            "servicesFailed": "{count, plural, =0 {Không có lỗi} other {# bị lỗi}}",
+            "notReported": "—",
+            "notReportedHint": "Máy tính này không báo cáo",
+            "pendingReboot": "Đang chờ khởi động lại: {answer}",
+            "yes": "có",
+            "no": "không",
+            "checked": "Đã kiểm tra lúc {time} ({relative})",
+            "stale": "Kiểm tra lần cuối {relative}. Các giá trị đã cũ",
+            "noSnapshot": "Phiên bản node này không báo cáo tình trạng hoạt động. Hãy nâng cấp node để xem CPU, bộ nhớ và nhiều thông tin khác.",
+            "loading": "Đang tải tình trạng hoạt động…",
+            "error": "Không thể tải tình trạng hoạt động.",
+            "tryAgain": "Thử lại",
+            "footprint": "Lịch sử được lưu theo từng phút trong 7 ngày và theo từng giờ trong 90 ngày, tức khoảng 10.000 mẫu mỗi tuần cho mỗi máy tính.",
+            "historyOff": "Lịch sử đang tắt trên bản triển khai này.",
+            "refreshNow": "Làm mới ngay",
+            "refreshUnavailable": "“Làm mới ngay” sẽ có cùng với kết nối node. Lần kiểm tra tự động tiếp theo diễn ra trong vòng một phút.",
+            "refreshOffline": "{name} đang ngoại tuyến",
+            "uptime": "Đã chạy {duration}",
+            "cellCpu": "cpu {value}",
+            "cellMem": "bộ nhớ {value}",
+            "cellDisk": "ổ đĩa {value}",
+            "cellsNotReported": "Phiên bản node này không báo cáo tình trạng hoạt động",
+            "relative": {
+                "second": "{value} giây trước",
+                "minute": "{value} phút trước",
+                "hour": "{value} giờ trước",
+                "day": "{value, plural, other {# ngày}} trước"
+            },
+            "duration": {
+                "days": "{days} ngày {hours} giờ",
+                "hours": "{hours} giờ {minutes} phút",
+                "minutes": "{minutes} phút"
+            },
+            "checkedAgo": "đã kiểm tra {relative}",
+            "refreshing": "Đang làm mới…",
+            "refreshDone": "Vừa kiểm tra xong",
+            "refreshFailed": "Không thể làm mới: {hint}",
+            "refreshTryAgain": "Thử lại",
+            "refreshShortcut": "Phím tắt: R",
+            "refreshNoLink": "Cần có kết nối để làm mới. Hãy khởi động node trên {name} với --work, --attend hoặc --manage · lần kiểm tra tự động tiếp theo sau {seconds} giây",
+            "refreshNoLinkSoon": "Cần có kết nối để làm mới. Hãy khởi động node trên {name} với --work, --attend hoặc --manage · sắp đến lần kiểm tra tự động tiếp theo",
+            "refreshNotConnected": "{name} hiện chưa kết nối · lần kiểm tra tự động tiếp theo sau {seconds} giây",
+            "refreshNotConnectedSoon": "{name} hiện chưa kết nối · sắp đến lần kiểm tra tự động tiếp theo",
+            "refreshKillSwitch": "Các thao tác trực tiếp tạm dừng trong khi mọi máy tính bị dừng",
+            "refreshLinkDisabled": "Bản triển khai này chưa chấp nhận kết nối node. Lần kiểm tra tự động tiếp theo diễn ra trong vòng một phút.",
+            "refreshCommand": "ever-works-node start --work"
+        },
+        "wake": {
+            "regionLabel": "Đánh thức {name}",
+            "button": "Đánh thức",
+            "canWakeFrom": "Có thể đánh thức từ {via} (cùng mạng)",
+            "canWake": "Có thể đánh thức từ một máy tính khác trong cùng mạng",
+            "cardCanWake": "có thể đánh thức từ {via}",
+            "waking": "Đang đánh thức… đã gửi qua {via} · đang chờ {name} phản hồi",
+            "back": "{name} đã hoạt động trở lại · vừa kiểm tra xong",
+            "notYet": "{name} chưa phản hồi",
+            "noAnswer": "{name} không phản hồi. Máy có thể đã tắt nguồn hoặc đang ở một mạng khác",
+            "tryAgain": "Thử lại",
+            "failed": "Không thể gửi tín hiệu đánh thức: {hint}",
+            "lastAttempt": "Lần thử đánh thức gần nhất: {relative}",
+            "reasons": {
+                "noSibling": "Không có máy tính trực tuyến nào trong mạng của {name} có thể đánh thức máy này",
+                "noHardwareAddress": "{name} chưa báo cáo địa chỉ phần cứng. Hãy khởi động node trên máy này một lần với --manage",
+                "rateLimited": "Đã thử 3 lần, hãy chờ một phút",
+                "notAllowed": "Hãy nhờ chủ sở hữu của {name} mở mục “Vòng đời” cho bạn",
+                "killSwitch": "Các thao tác trực tiếp tạm dừng trong khi mọi máy tính bị dừng"
+            }
+        },
         "history": {
             "heading": "Lịch sử",
             "regionLabel": "Lịch sử tình trạng hoạt động của {name}",
@@ -14722,6 +14844,447 @@
             "summaryNone": "{metric}: không có số đo nào trong {range}.",
             "gapNote": "Những chỗ đứt trên đường là lúc máy tính không báo về.",
             "sparklineLabel": "CPU trong 1 giờ qua"
+        },
+        "os": {
+            "linux": "Linux",
+            "darwin": "macOS",
+            "win32": "Windows",
+            "other": "{platform}",
+            "unknown": "Không rõ hệ điều hành"
+        },
+        "computers": {
+            "favourite": "Yêu thích",
+            "addFavourite": "Thêm {name} vào mục yêu thích",
+            "removeFavourite": "Gỡ {name} khỏi mục yêu thích",
+            "favouriteFailed": "Không thể thay đổi mục yêu thích.",
+            "openPage": "Mở trang",
+            "openPageFor": "Mở trang của {name}"
+        },
+        "settingsLink": {
+            "title": "Máy tính nằm trong Fleet",
+            "body": "Phần đăng ký, danh sách máy và trang của từng máy tính đã chuyển sang trung tâm Fleet. Các chính sách vẫn ở đây.",
+            "cta": "Mở Fleet"
+        },
+        "link": {
+            "label": "Kết nối",
+            "regionLabel": "Kết nối tới {name}",
+            "states": {
+                "connected": "đã kết nối",
+                "reconnecting": "đang kết nối lại…",
+                "reconnectingSince": "đang kết nối lại… (kết nối lần cuối {time})",
+                "notOpen": "chưa kết nối",
+                "notOpenNoConsent": "chưa kết nối. Máy tính này chỉ báo cáo tình trạng hoạt động",
+                "refused": "không được bản triển khai này chấp nhận",
+                "unsupportedKind": "chưa khả dụng trên loại máy tính này"
+            },
+            "bytes": "{bytes} trong kết nối này",
+            "missing": "{flags} đang tắt",
+            "missingTooltip": "Để bật, hãy chạy lệnh này trên {name}: {command}",
+            "since": "Đã kết nối từ {time}"
+        },
+        "consents": {
+            "title": "Những gì {name} cho phép Ever Works làm",
+            "work": "Chạy công việc",
+            "attend": "Xem trực tiếp",
+            "manage": "Quản lý",
+            "short": {
+                "work": "công việc",
+                "attend": "xem trực tiếp",
+                "manage": "quản lý"
+            },
+            "granted": "được phép",
+            "notGranted": "không được phép",
+            "missingHint": "{consent} đang tắt. Hãy chạy lệnh này trên {name} để bật:",
+            "missingHintShared": "{consent} đang tắt. Hãy nhờ chủ sở hữu của {name} khởi động node với {flag}.",
+            "allGranted": "Mọi mục mà máy tính này có thể cho phép đều đã bật.",
+            "inferred": "{name} đang chạy một node chưa báo cáo những gì được cho phép; các mục này được đọc từ những gì node công bố. Hãy nâng cấp node để node báo cáo chúng.",
+            "kindCannot": "{consent} chưa khả dụng trên loại máy tính này.",
+            "copy": "Sao chép",
+            "copied": "Đã sao chép",
+            "copyFailed": "Không thể sao chép. Hãy chọn lệnh và tự sao chép.",
+            "copyLabel": "Sao chép lệnh để bật {consent}",
+            "trayHint": "{consent} đang tắt. Hãy bật từ biểu tượng Ever Works Desktop Node trong khay hệ thống trên {name}."
+        },
+        "upgrade": {
+            "heading": "Phiên bản node",
+            "required": "Cần nâng cấp",
+            "runs": "{name} đang chạy ever-works-node {version}.",
+            "runsUnknown": "{name} chưa báo cáo phiên bản node.",
+            "needs": "Bản triển khai này cần {floor} trở lên.",
+            "body": "Node vẫn báo cáo tình trạng hoạt động nhưng không nhận việc cho đến khi được nâng cấp.",
+            "current": "Node đáp ứng mức tối thiểu của bản triển khai này ({floor}).",
+            "runThis": "Hãy chạy lệnh này trên {name}:",
+            "thenRestart": "Sau đó khởi động lại dịch vụ node trên {name}.",
+            "copyLabel": "Sao chép lệnh nâng cấp",
+            "selfUpdateOff": "Tự động cập nhật: đang tắt trên máy tính này. Hãy khởi động node với --auto-update để node tự nâng cấp khi nền tảng yêu cầu.",
+            "selfUpdateOn": "Tự động cập nhật: đang bật. Node tự nâng cấp khi nền tảng yêu cầu.",
+            "selfUpdateUnknown": "Tự động cập nhật: phiên bản node này không báo cáo.",
+            "selfUpdateFailed": "Tự động cập nhật thất bại trên {name} lúc {time}. Hãy tự chạy lệnh.",
+            "selfUpdateFailedReason": "Lý do: {error}",
+            "updated": "Lần tự động cập nhật gần nhất: từ {from}, {time}."
+        },
+        "computer": {
+            "tabsLabel": "Máy tính",
+            "shortcuts": {
+                "title": "Phím tắt bàn phím",
+                "description": "Dùng được trên trang của một máy tính, bất cứ khi nào bạn không nhập vào ô nào.",
+                "keys": {
+                    "favourite": "Thêm vào hoặc gỡ khỏi mục yêu thích",
+                    "tabs": "Di chuyển giữa các tab (trong thanh tab)",
+                    "firstLastTab": "Tab đầu tiên hoặc cuối cùng (trong thanh tab)",
+                    "sheet": "Hiện các phím tắt này"
+                },
+                "kbd": {
+                    "home": "Home",
+                    "end": "End"
+                }
+            },
+            "menu": {
+                "label": "Thao tác khác cho {name}",
+                "rename": "Đổi tên…",
+                "renameLabel": "Tên mới cho {name}",
+                "save": "Lưu",
+                "cancel": "Hủy",
+                "renamed": "Đã đổi tên thành {name}.",
+                "renameFailed": "Không thể đổi tên {name}.",
+                "addFavourite": "Thêm vào mục yêu thích",
+                "removeFavourite": "Gỡ khỏi mục yêu thích",
+                "favouriteFailed": "Không thể thay đổi mục yêu thích.",
+                "favouriteAdded": "Đã thêm {name} vào mục yêu thích.",
+                "favouriteRemoved": "Đã gỡ {name} khỏi mục yêu thích.",
+                "pause": "Tạm dừng",
+                "resume": "Tiếp tục",
+                "paused": "Đã tạm dừng {name}. Máy không nhận việc mới; các tác vụ đang thực hiện sẽ chạy đến khi hoàn tất.",
+                "resumed": "Đã cho {name} tiếp tục hoạt động.",
+                "pauseFailed": "Không thể thay đổi {name}.",
+                "pauseNeedsReturn": "Hãy đưa máy này trở lại Fleet trước.",
+                "drain": "Rút việc",
+                "returnToFleet": "Đưa trở lại Fleet",
+                "drainTitle": "Rút việc khỏi {name}?",
+                "drainBody": "{count, plural, =0 {Không có tác vụ nào đang thực hiện.} other {# tác vụ đang thực hiện sẽ được trả về hàng đợi.}} Máy tính vẫn được đăng ký.",
+                "drainBodyUnknown": "Mọi tác vụ đang thực hiện sẽ được trả về hàng đợi. Máy tính vẫn được đăng ký.",
+                "drainCounting": "Đang đếm các tác vụ đang thực hiện…",
+                "drainConfirm": "Rút việc",
+                "drained": "Đã rút việc khỏi {name}. {count, plural, =0 {Không có tác vụ nào được trả về.} other {# tác vụ đã được trả về hàng đợi.}}",
+                "returned": "{name} đã trở lại Fleet.",
+                "drainFailed": "Không thể rút việc khỏi {name}.",
+                "copyLink": "Sao chép liên kết",
+                "linkCopied": "Đã sao chép liên kết.",
+                "linkCopyFailed": "Không thể sao chép liên kết.",
+                "remove": "Gỡ khỏi Fleet…",
+                "removeTitle": "Gỡ {name} khỏi Fleet?",
+                "removeBody": "Thông tin đăng ký của máy sẽ bị xóa; không có gì trên máy bị thay đổi. Nhập tên máy tính để xác nhận.",
+                "removeNameLabel": "Tên máy tính",
+                "removeConfirm": "Gỡ",
+                "removed": "Đã gỡ {name} khỏi Fleet.",
+                "removeFailed": "Không thể gỡ {name}.",
+                "deniedOwnerOnly": "Chỉ chủ sở hữu của {name} mới làm được việc này.",
+                "deniedAskAdmins": "Hãy nhờ chủ sở hữu của {name} mở mục “Vòng đời” cho quản trị viên tổ chức.",
+                "deniedAskMembers": "Hãy nhờ chủ sở hữu của {name} mở mục “Vòng đời” cho thành viên tổ chức."
+            },
+            "tabs": {
+                "overview": "Tổng quan",
+                "sessions": "Phiên",
+                "desktop": "Màn hình desktop",
+                "logs": "Nhật ký",
+                "services": "Dịch vụ",
+                "docker": "Docker",
+                "processes": "Tiến trình",
+                "ports": "Cổng",
+                "files": "Tệp",
+                "schedules": "Lịch chạy",
+                "checkouts": "Checkout",
+                "settings": "Cài đặt"
+            },
+            "header": {
+                "newSession": "Phiên mới",
+                "newSessionArrives": "Phiên mới sẽ có cùng với {epic}",
+                "desktop": "Màn hình desktop",
+                "desktopArrives": "Màn hình desktop sẽ có cùng với {epic}",
+                "uptime": "đã chạy {duration}"
+            },
+            "placeholder": {
+                "notShipped": "{tabId, select, desktop {{tab} sẽ có} docker {{tab} sẽ có} other {{tab} sẽ có}} cùng với {epic}.",
+                "switchedOff": "{tabId, select, desktop {{tab} đang tắt} docker {{tab} đang tắt} other {{tab} đang tắt}} trên bản triển khai này.",
+                "consentMissing": "Hãy khởi động node với {flag} trên {node} để dùng {tab}.",
+                "kindCannot": "Chưa khả dụng trên loại máy tính này.",
+                "copy": "Sao chép",
+                "copied": "Đã sao chép",
+                "copyCommand": "Sao chép lệnh",
+                "tracker": "Bảng theo dõi chương trình"
+            },
+            "overview": {
+                "facts": {
+                    "heading": "Thông tin về máy tính này",
+                    "kind": "Loại",
+                    "platform": "Nền tảng",
+                    "version": "Phiên bản node",
+                    "cli": "CLI của Agent",
+                    "diskFree": "Dung lượng đĩa trống",
+                    "capabilities": "Khả năng",
+                    "enrolled": "Đăng ký lúc",
+                    "unknown": "—",
+                    "none": "Không có"
+                },
+                "kinds": {
+                    "desktopNode": "Ứng dụng desktop",
+                    "node": "Node dòng lệnh",
+                    "k8s": "Node cụm"
+                }
+            },
+            "settings": {
+                "moreSettings": "Thẻ khả năng, giới hạn, mức trần chi phí và việc xoay vòng thông tin xác thực nằm trong",
+                "moreSettingsLink": "Máy tính → Chi tiết",
+                "machine": {
+                    "title": "Cài đặt máy",
+                    "body": "Thẻ khả năng, giới hạn tài nguyên, mức trần chi phí hằng ngày, vòng đời của node và thông tin xác thực của node. Đây cũng là bảng Chi tiết trong tab Máy tính.",
+                    "open": "Mở cài đặt máy"
+                },
+                "policy": {
+                    "heading": "Ai được làm gì trên {name}",
+                    "intro": "{name} là máy của bạn. Những gì bạn không cho phép ở đây thì chỉ mình bạn làm được.",
+                    "introShared": "{name} là máy của một người khác trong Tổ chức của bạn. Chỉ chủ sở hữu mới thay đổi được ai được làm gì.",
+                    "agentsNote": "Agent chỉ thực hiện được thao tác trong một nhóm khi quyền của chính Agent cho phép dùng công cụ đó và nhóm đó bao gồm chủ sở hữu của Agent.",
+                    "save": "Lưu",
+                    "reset": "Bỏ các thay đổi",
+                    "saved": "Đã lưu.",
+                    "failed": "Không thể thay đổi ai được làm gì.",
+                    "audiences": {
+                        "owner": "Chỉ mình tôi",
+                        "orgAdmins": "Quản trị viên tổ chức",
+                        "orgMembers": "Thành viên tổ chức"
+                    },
+                    "families": {
+                        "view": {
+                            "label": "Xem",
+                            "hint": "Thấy máy tính này trong trung tâm Fleet và mở trang của máy"
+                        },
+                        "sessions": {
+                            "label": "Phiên",
+                            "hint": "Bắt đầu, xem và kết thúc các phiên trên máy này"
+                        },
+                        "desktop": {
+                            "label": "Màn hình desktop",
+                            "hint": "Xem và lấy quyền điều khiển màn hình của máy"
+                        },
+                        "logs": {
+                            "label": "Nhật ký",
+                            "hint": "Đọc nhật ký của máy"
+                        },
+                        "services": {
+                            "label": "Dịch vụ",
+                            "hint": "Khởi động, dừng và khởi động lại các dịch vụ của máy"
+                        },
+                        "docker": {
+                            "label": "Docker",
+                            "hint": "Quản lý container, image và dự án Compose của máy"
+                        },
+                        "processes": {
+                            "label": "Tiến trình",
+                            "hint": "Xem và gửi tín hiệu đến các tiến trình của máy"
+                        },
+                        "ports": {
+                            "label": "Cổng",
+                            "hint": "Mở các máy chủ web đang chạy trên máy"
+                        },
+                        "files": {
+                            "label": "Tệp",
+                            "hint": "Duyệt và di chuyển tệp trong các thư mục được phép của máy"
+                        },
+                        "commands": {
+                            "label": "Lệnh",
+                            "hint": "Chạy lệnh trên máy này"
+                        },
+                        "schedules": {
+                            "label": "Lịch chạy",
+                            "hint": "Tạo và chạy các lịch chạy trên máy này"
+                        },
+                        "checkouts": {
+                            "label": "Checkout",
+                            "hint": "Clone, đồng bộ và dọn dẹp các checkout của máy"
+                        },
+                        "machines": {
+                            "label": "Vòng đời",
+                            "hint": "Đổi tên, tạm dừng, rút việc, gỡ, đánh thức, máy ảo, máy tính đám mây, runner Actions"
+                        }
+                    }
+                }
+            },
+            "notFound": {
+                "title": "Máy tính này không có ở đây",
+                "body": "Máy đã bị gỡ khỏi Fleet hoặc không được chia sẻ với bạn.",
+                "back": "Quay lại Fleet"
+            }
+        },
+        "schedules": {
+            "unattendedCredentialNote": "Các lượt chạy diễn ra trên {computer}, dùng đăng nhập Claude Code hoặc Codex, hoặc khóa API, đã được thiết lập trên máy tính đó. Ever Works không giữ bản sao nào. Nếu đăng nhập đó hết hạn, lượt chạy tiếp theo sẽ thất bại và lịch chạy này xuất hiện trong “Cần xem xét” cho đến khi có người đăng nhập lại trên {computer}.",
+            "agentSessions": {
+                "title": "Phiên của Agent",
+                "row": "{agent} · {cadence}",
+                "next": "tiếp theo {when}",
+                "paused": "đã tạm dừng",
+                "openTask": "Mở nhiệm vụ",
+                "costNote": "Mỗi lượt chạy xuất hiện trong Lượt chạy kèm chi phí như mọi lượt chạy khác."
+            },
+            "breaker": {
+                "pauseAll": "Tạm dừng tất cả",
+                "confirm": "Tạm dừng {count, plural, other {# lịch chạy}} trên {computer}? {running, plural, =0 {Không có gì đang chạy.} other {# lượt chạy đang thực hiện sẽ chạy đến khi hoàn tất; không có lượt mới nào bắt đầu.}} Không có gì bị xóa.",
+                "done": "Đã tạm dừng {count, plural, other {# lịch chạy}} trên {computer}.",
+                "undo": "Hoàn tác",
+                "undone": "Đã tiếp tục {count, plural, other {# lịch chạy}}.",
+                "failed": "Không thể tạm dừng các lịch chạy trên máy tính này."
+            },
+            "tab": {
+                "zones": "{computer} dùng múi giờ {zone} · bạn đang ở {viewerZone}",
+                "zonesUnknown": "{computer} chưa báo cáo múi giờ của máy, nên thời gian được hiển thị theo UTC · bạn đang ở {viewerZone}",
+                "new": "Lịch chạy mới",
+                "needsManage": "Để dùng lịch chạy, cần bật quản lý. Hãy chạy `ever-works-node start --manage` trên {computer}.",
+                "unsupportedKind": "Lịch chạy chưa khả dụng trên loại node này.",
+                "emptyTitle": "Không có gì được lên lịch trên {computer}",
+                "emptyExample": "Ví dụ: chạy kiểm thử lúc 02:00 từ thứ Hai đến thứ Sáu, hoặc pull mọi checkout mỗi 30 phút.",
+                "noCredits": "Lịch chạy lệnh chạy trên máy tính của bạn nên không tốn token mô hình và không tốn tín dụng."
+            },
+            "glyphs": {
+                "active": "Đang hoạt động",
+                "running": "Đang chạy",
+                "paused": "Đã tạm dừng",
+                "neverRuns": "Không bao giờ chạy"
+            },
+            "row": {
+                "next": "tiếp theo {computer}",
+                "nextTwoZones": "tiếp theo {computer} ({viewer} giờ của bạn)",
+                "noNext": "chưa có lần chạy nào được lên lịch",
+                "running": "đang chạy",
+                "paused": "bạn đã tạm dừng",
+                "pausedFailures": "Đã tạm dừng sau 5 lần thất bại liên tiếp",
+                "last": "gần nhất {status}"
+            },
+            "statuses": {
+                "running": "đang chạy",
+                "done": "✓",
+                "failed": "✗ thất bại",
+                "timeout": "✗ hết thời gian",
+                "skippedOverlap": "⊘ đã bỏ qua",
+                "skippedOffline": "⊘ đã bỏ qua"
+            },
+            "sync": {
+                "synced": "Đã đồng bộ với {computer}",
+                "pending": "Sẽ đồng bộ khi {computer} hoạt động trở lại",
+                "unsupported": "KHÔNG BAO GIỜ CHẠY · hãy cập nhật node trên {computer}",
+                "refused": "Máy tính đã từ chối lịch chạy này"
+            },
+            "reasons": {
+                "offline": "{computer} đang ngoại tuyến. “Chạy ngay” cần máy trực tuyến"
+            },
+            "actions": {
+                "runNow": "Chạy ngay",
+                "pause": "Tạm dừng",
+                "resume": "Tiếp tục",
+                "edit": "Chỉnh sửa",
+                "duplicate": "Nhân bản",
+                "delete": "Xóa"
+            },
+            "confirmRun": "Chạy “{name}” trên {computer} ngay bây giờ? Đây là các máy thật, không phải sandbox.",
+            "runStarted": "“{name}” đang chạy. Lần chạy tiếp theo theo lịch không thay đổi.",
+            "confirmDelete": "Xóa “{name}” trên {computer}? Lịch chạy sẽ dừng trên máy tính; {runs, plural, other {# lượt chạy}} của lịch này vẫn xem được trong 30 ngày.",
+            "errors": {
+                "load": "Không thể đọc các lịch chạy của máy tính này.",
+                "run": "Không thể chạy lịch chạy này.",
+                "pause": "Không thể tạm dừng lịch chạy này. Không có gì bị thay đổi.",
+                "resume": "Không thể tiếp tục lịch chạy này. Không có gì bị thay đổi.",
+                "delete": "Không thể xóa lịch chạy này. Không có gì bị thay đổi."
+            },
+            "dialog": {
+                "runs": "Nội dung chạy",
+                "kindCommand": "Một lệnh",
+                "kindAgent": "Một phiên của Agent",
+                "agent": "Agent",
+                "agentReasons": {
+                    "pinnedElsewhere": "đã ghim vào máy tính khác",
+                    "notPinned": "chưa ghim vào máy tính này, hãy ghim trong tab Khả năng của Agent",
+                    "needsOrganization": "cần có tổ chức để ghim"
+                },
+                "noPinnedAgent": "Chưa có Agent nào được ghim vào {computer}. Trước tiên hãy ghim một Agent trong tab Khả năng của Agent đó.",
+                "prompt": "Prompt",
+                "promptPlaceholder": "Phân loại các issue mới trong acme/api và gắn nhãn cho chúng",
+                "provider": "CLI của Agent",
+                "checkout": "Checkout",
+                "checkoutHome": "thư mục chính (~)",
+                "credentialTitle": "Đăng nhập trên máy tính",
+                "title": "Lịch chạy mới trên {computer}",
+                "editTitle": "Chỉnh sửa lịch chạy trên {computer}",
+                "copyOf": "{name} (bản sao)",
+                "name": "Tên",
+                "namePlaceholder": "Kiểm thử hằng đêm",
+                "computer": "Máy tính",
+                "notThisKind": "không khả dụng trên loại node này",
+                "keepsTime": "dùng múi giờ {zone}",
+                "keepsUtc": "chưa báo cáo múi giờ, thời gian được hiển thị theo UTC",
+                "command": "Lệnh",
+                "folder": "Thư mục",
+                "folderPlaceholder": "thư mục chính (~), một checkout hoặc một đường dẫn",
+                "when": "Thời điểm",
+                "next": "Tiếp theo:",
+                "twoZones": "{computer} ({viewer} giờ của bạn)",
+                "runsAs": "Chạy với tư cách chủ sở hữu máy, trong shell đăng nhập của họ. Không thể nhập gì.",
+                "noCredits": "Không tốn token mô hình và không tốn tín dụng.",
+                "sandbox": "Đây là các máy thật, không phải sandbox.",
+                "cancel": "Hủy",
+                "create": "Tạo",
+                "save": "Lưu",
+                "back": "Quay lại",
+                "createConfirmed": "Tạo",
+                "saveConfirmed": "Lưu",
+                "failed": "Không thể lưu lịch chạy này. Không có gì bị thay đổi.",
+                "confirmRunsAs": "Chạy trong {shell} với tư cách chủ sở hữu máy, từ {folder}, không thể nhập gì.",
+                "confirmWhen": "Thời điểm: {cadence}, theo đồng hồ của máy tính.",
+                "confirm": {
+                    "create": "Lên lịch chạy “{name}” trên {computer}?",
+                    "update": "Thay đổi nội dung mà “{name}” chạy trên {computer}?",
+                    "move": "Chuyển “{name}” sang {computer}?",
+                    "delete": "Xóa “{name}” trên {computer}?",
+                    "run": "Chạy “{name}” trên {computer} ngay bây giờ?"
+                }
+            },
+            "cadence": {
+                "forms": {
+                    "every": "Mỗi N phút",
+                    "hourly": "Hàng giờ",
+                    "daily": "Hàng ngày",
+                    "weekdays": "Thứ Hai đến thứ Sáu",
+                    "days": "Các ngày cụ thể",
+                    "cron": "Cron (nâng cao)"
+                },
+                "minutes": "phút",
+                "at": "lúc",
+                "cronLabel": "Biểu thức cron (phút giờ ngày tháng thứ)",
+                "daysLabel": "Các ngày trong tuần",
+                "days": {
+                    "sun": "CN",
+                    "mon": "T2",
+                    "tue": "T3",
+                    "wed": "T4",
+                    "thu": "T5",
+                    "fri": "T6",
+                    "sat": "T7"
+                }
+            },
+            "history": {
+                "title": "Các lượt chạy trên {computer}, mới nhất trước (30 lượt gần nhất được giữ ở đó)",
+                "loading": "Đang đọc các lượt chạy…",
+                "empty": "Chưa có lượt chạy nào.",
+                "failed": "Không thể đọc các lượt chạy.",
+                "removedComputer": "một máy tính đã gỡ",
+                "twoZones": "{computer} ({viewer} giờ của bạn)",
+                "runNow": "Chạy ngay",
+                "running": "đang chạy",
+                "timeout": "kết thúc ở mốc 6 giờ (hết thời gian)",
+                "failedReason": "thất bại ({reason})",
+                "exit": "mã thoát {code}",
+                "output": "kết quả",
+                "fullOutput": "Mở toàn bộ kết quả",
+                "truncated": "phần giữa được giữ trên máy tính"
+            }
         },
         "commands": {
             "title": "Chạy một lệnh",
@@ -15173,6 +15736,211 @@
                 "tryAgain": "Thử lại"
             }
         },
+        "services": {
+            "title": "Dịch vụ",
+            "family": "dịch vụ",
+            "heading": "{count, plural, other {Dịch vụ (#)}}",
+            "find": "Tìm dịch vụ…",
+            "order": "thất bại trước · hệ thống + người dùng",
+            "refresh": "Làm mới ngay",
+            "every30s": "mỗi 30 giây",
+            "ownerOnly": "Chỉ chủ sở hữu của {name} mới thay đổi được các dịch vụ của máy này.",
+            "noManager": "{name} không có trình quản lý dịch vụ nào mà Ever Works hỗ trợ. Các tab Tiến trình và Docker của máy vẫn hoạt động.",
+            "empty": "Không có dịch vụ nào trên {name} mà Ever Works liệt kê được.",
+            "noMatch": "Không có dịch vụ nào khớp.",
+            "listError": "Không thể liệt kê các dịch vụ {manager} trên {name}: “{message}”",
+            "userScope": "(người dùng)",
+            "working": "đang xử lý…",
+            "exited": "thoát với mã {code}",
+            "atBoot": "cùng máy",
+            "atLogin": "khi đăng nhập",
+            "manual": "thủ công",
+            "more": "Thao tác khác cho {name}",
+            "enableAtBoot": "Khởi động cùng máy",
+            "disableAtBoot": "Không khởi động cùng máy",
+            "log": "Nhật ký",
+            "copyName": "Sao chép tên unit",
+            "copied": "Đã sao chép {name}.",
+            "copyFailed": "Không thể sao chép.",
+            "thisNodeTooltip": "Đây chính là node Ever Works. Ever Works sẽ không dừng node từ đây.",
+            "riskTooltip": "Dừng dịch vụ này có thể làm {name} mất kết nối với Ever Works.",
+            "stillWorking": "{name} vẫn đang thay đổi; danh sách sẽ hiển thị kết quả khi hoàn tất.",
+            "done": "{action}: {name} hiện ở trạng thái {state}.",
+            "actionFailed": "Thao tác đó không thực hiện được trên máy tính.",
+            "actionFailedWith": "Không thực hiện được: {hint}",
+            "act": {
+                "start": "Khởi động",
+                "stop": "Dừng",
+                "restart": "Khởi động lại",
+                "enable": "Khởi động cùng máy",
+                "disable": "Không khởi động cùng máy"
+            },
+            "risk": {
+                "node": "node này",
+                "network": "mạng",
+                "ssh": "truy cập từ xa",
+                "vpn": "mạng riêng",
+                "docker": "Docker"
+            },
+            "states": {
+                "running": "đang chạy",
+                "failed": "thất bại",
+                "inactive": "không hoạt động",
+                "activating": "đang khởi động…",
+                "deactivating": "đang dừng…",
+                "unknown": "không rõ"
+            },
+            "columns": {
+                "name": "Tên",
+                "state": "Trạng thái",
+                "since": "Thời gian · khởi động",
+                "cpu": "CPU",
+                "memory": "Bộ nhớ",
+                "actions": "Thao tác"
+            },
+            "dialog": {
+                "title": "{action} {name} trên {machine}?",
+                "enableTitle": "Cho {name} khởi động cùng máy trên {machine}?",
+                "disableTitle": "Không cho {name} khởi động cùng máy trên {machine} nữa?",
+                "restartBody": "{name} sẽ không khả dụng trong giây lát.",
+                "stopBody": "{name} sẽ dừng cho đến khi có người khởi động lại."
+            }
+        },
+        "processes": {
+            "title": "Tiến trình",
+            "family": "tiến trình",
+            "busiest": "Tiến trình · dùng nhiều CPU nhất trong số {count}",
+            "largest": "Tiến trình · dùng nhiều bộ nhớ nhất trong số {count}",
+            "find": "Tìm tiến trình…",
+            "sortBy": "Sắp xếp theo",
+            "every5s": "mỗi 5 giây",
+            "ownerOnly": "Chỉ chủ sở hữu của {name} mới dừng được các tiến trình của máy này.",
+            "stop": "Dừng",
+            "kill": "Buộc dừng",
+            "stopping": "đang dừng…",
+            "stillRunning": "vẫn đang chạy, buộc dừng?",
+            "stillRunningHint": "Tiến trình vẫn còn chạy {seconds} giây sau khi nhấn Dừng sẽ có lựa chọn Buộc dừng.",
+            "gone": "{name} ({pid}) đã dừng.",
+            "signalFailed": "Không thể gửi tín hiệu.",
+            "signalFailedWith": "Không thể gửi tín hiệu: {hint}",
+            "protectedNode": "node này",
+            "protectedInit": "không thao tác được từ đây",
+            "columns": {
+                "pid": "PID",
+                "name": "Tên",
+                "cpu": "CPU",
+                "memory": "Bộ nhớ",
+                "owner": "Chủ sở hữu",
+                "runtime": "Thời gian chạy",
+                "command": "Lệnh",
+                "actions": "Thao tác"
+            },
+            "gpu": {
+                "title": "GPU",
+                "label": "GPU",
+                "numbered": "GPU {index}",
+                "shared": "{memory} dùng chung",
+                "utilizationUnavailable": "không có mức sử dụng"
+            },
+            "dialog": {
+                "stopTitle": "Gửi SIGTERM đến {name} ({pid}) trên {machine}?",
+                "killTitle": "Gửi SIGKILL đến {name} ({pid}) trên {machine}?",
+                "killBody": "Tiến trình không thể lưu lại công việc của mình."
+            }
+        },
+        "ports": {
+            "title": "Máy chủ trên {name}",
+            "live": "trực tiếp ({seconds} giây)",
+            "openAPort": "Mở một cổng…",
+            "openAPortLabel": "Cổng cần theo dõi",
+            "openAPortAdd": "Theo dõi",
+            "openAPortInvalid": "Cổng là một số từ 1 đến 65535.",
+            "waiting": "đang chờ máy chủ…",
+            "watchLive": "Đang theo dõi. Hàng này sẽ chuyển sang trực tiếp khi có máy chủ khởi động.",
+            "removeWatch": "Ngừng theo dõi :{port}",
+            "stopped": "đã dừng",
+            "localOnly": "chỉ trên chính {name}",
+            "noTitle": "(không có tiêu đề)",
+            "https": "https",
+            "noHttpAnswer": "không có phản hồi HTTP",
+            "otherPorts": "{count, plural, other {# cổng khác}}",
+            "systemPorts": "{count, plural, other {# cổng hệ thống (đang ẩn)}}",
+            "show": "hiện",
+            "hide": "ẩn",
+            "open": "Mở",
+            "openMenu": "Tùy chọn mở cho :{port}",
+            "rowMenu": "Thao tác khác cho :{port}",
+            "openOnDesktop": "Mở trên màn hình desktop",
+            "openInPreview": "Mở trong trình duyệt xem trước",
+            "copyAddress": "Sao chép địa chỉ",
+            "copied": "Đã sao chép địa chỉ",
+            "showInProcesses": "Hiện trong Tiến trình",
+            "showInDocker": "Hiện trong Docker",
+            "openedDesktop": "Đã mở {url} trong trình duyệt mặc định trên {name}.",
+            "watchDesktop": "Xem màn hình desktop",
+            "openFailed": "Không thể mở :{port}",
+            "noOpen": "Chỉ chủ sở hữu của {name} mới mở được các máy chủ của máy này",
+            "reasons": {
+                "attendMissing": "xem trực tiếp đang tắt, hãy chạy {command} trên máy đó",
+                "desktopFamily": "bạn không được điều khiển màn hình desktop của {name}",
+                "noDesktop": "{name} không có màn hình desktop để node mở trình duyệt",
+                "previewOff": "Trình duyệt xem trước đang tắt cho {name}. Hãy bật trong Cài đặt",
+                "noBrowser": "Không tìm thấy trình duyệt nào trên {name}. Hãy cài đặt Chrome, Edge hoặc Chromium trên máy đó, hoặc chỉ cho node trình duyệt cần dùng.",
+                "portsFamily": "Chỉ chủ sở hữu của {name} mới mở được các máy chủ của máy này"
+            },
+            "states": {
+                "loading": "Đang hỏi {name} xem có gì đang lắng nghe…",
+                "slow": "{name} chưa phản hồi.",
+                "empty": "Không có gì đang lắng nghe trên {name}. Hãy khởi động một máy chủ, hoặc nhập một cổng để theo dõi khi có máy chủ.",
+                "error": "Không thể liệt kê các cổng trên {name}",
+                "offline": "{name} chưa kết nối",
+                "consentMissing": "Để xem các cổng, cần bật quản lý máy cho {name}",
+                "permissionDenied": "Bạn không được xem các cổng của {name}",
+                "unsupported": "{name} chưa thể liệt kê các cổng của máy",
+                "killSwitch": "Fleet đã bị dừng, không thể mở gì cho đến khi lệnh dừng được gỡ bỏ",
+                "lastKnown": "Đang hiển thị danh sách đọc được gần nhất.",
+                "tryAgain": "Thử lại"
+            },
+            "preview": {
+                "title": "Xem trước · {name} · :{port} · hồ sơ xem trước",
+                "live": "TRỰC TIẾP",
+                "refresh": "Làm mới hình ảnh",
+                "close": "Đóng bản xem trước",
+                "connecting": "Đang khởi động trình duyệt xem trước trên {name}…",
+                "driving": "Bạn đang điều khiển trình duyệt xem trước trên {name}. Trình duyệt này là của riêng bạn, không Agent nào dùng hồ sơ này.",
+                "endsIn": "Kết thúc khi bạn rời đi, hoặc sau {time}.",
+                "ended": "Bản xem trước này đã kết thúc. Hãy mở lại từ danh sách.",
+                "a11y": "Bản xem trước của :{port} trên {name}"
+            },
+            "servers": {
+                "title": "Máy chủ",
+                "otherPorts": "{count, plural, other {# cổng khác}}",
+                "open": "Mở tab Cổng"
+            },
+            "settings": {
+                "title": "Trình duyệt xem trước",
+                "body": "Cho phép nút Mở hiển thị trang trong một hồ sơ trình duyệt trên máy tính này mà không Agent nào dùng.",
+                "saved": "Đã lưu.",
+                "failed": "Không thể bật hoặc tắt trình duyệt xem trước."
+            },
+            "tunnel": {
+                "button": "Xem trước trong trình duyệt của tôi",
+                "previewing": "đang xem trước",
+                "timeLeft": "còn {time}",
+                "requests": "{count, plural, other {# yêu cầu}}",
+                "reopen": "Mở",
+                "close": "Đóng bản xem trước",
+                "copyLink": "Sao chép liên kết",
+                "copied": "Đã sao chép liên kết. Liên kết chỉ mở được trong trình duyệt này",
+                "limit": "Bạn đang mở 4 bản xem trước. Hãy đóng bớt một bản.",
+                "limitRow": ":{port} (còn {left})",
+                "failed": "Không thể mở bản xem trước",
+                "openedByAgent": "do một Agent mở cho bạn"
+            },
+            "watch": "Theo dõi",
+            "watchStopped": "Máy chủ tại :{port} trên {name} đã dừng",
+            "dismiss": "Đóng"
+        },
         "logs": {
             "palette": "Nhật ký trên {name}",
             "groups": {
@@ -15268,6 +16036,327 @@
                 "region": "Nhật ký: {source}",
                 "following": "Đang theo dõi",
                 "paused": "Đã tạm dừng, {count} dòng mới"
+            }
+        },
+        "operations": {
+            "cancelled": "{title}: đã dừng",
+            "interrupted": "{title}: máy tính mất kết nối trước khi hoàn tất",
+            "failed": "{title}: thất bại. {hint}",
+            "reconnecting": "Đang kết nối lại…",
+            "stop": "Dừng",
+            "retry": "Thử lại",
+            "dismiss": "Đóng"
+        },
+        "docker": {
+            "title": "Docker",
+            "family": "Docker",
+            "tabs": {
+                "containers": "Container ({count})",
+                "images": "Image ({count})",
+                "compose": "Compose"
+            },
+            "runContainer": "Chạy container",
+            "run": "Chạy",
+            "pull": "Kéo về",
+            "pullLabel": "Image cần kéo về",
+            "removeUnused": "Gỡ image không dùng",
+            "removeUnusedCount": "Gỡ image không dùng ({count} · {size})",
+            "logs": "Nhật ký",
+            "working": "đang xử lý…",
+            "ownerOnly": "Chỉ chủ sở hữu của {name} mới thay đổi được container và image của máy này.",
+            "notInstalled": "Docker chưa được cài đặt trên {name}.",
+            "installLink": "Cách cài đặt Docker",
+            "daemonDown": "Docker đã được cài đặt nhưng không chạy trên {name}.",
+            "startDocker": "Khởi động Docker từ tab Dịch vụ",
+            "noContainers": "Chưa có container nào trên {name}.",
+            "done": "{action}: {name}.",
+            "actionFailed": "Thao tác đó không thực hiện được trên máy tính.",
+            "actionFailedWith": "Không thực hiện được: {hint}",
+            "running": "Đang chạy {image} trên {name}",
+            "ran": "Đã chạy {image}",
+            "pulling": "Đang kéo {ref} về {name}",
+            "pulled": "Đã kéo {ref} về",
+            "pruning": "Đang gỡ các image không dùng trên {name}",
+            "pruned": "Đã gỡ các image không dùng",
+            "nothingToRemove": "Không có gì để gỡ: mọi image trên {name} đều đang được dùng.",
+            "imageRemoved": "Đã gỡ {name}.",
+            "act": {
+                "start": "Khởi động",
+                "stop": "Dừng",
+                "restart": "Khởi động lại",
+                "remove": "Gỡ"
+            },
+            "columns": {
+                "name": "Tên",
+                "image": "Image",
+                "state": "Trạng thái",
+                "ports": "Cổng",
+                "cpu": "CPU",
+                "memory": "Bộ nhớ",
+                "project": "Compose",
+                "actions": "Thao tác"
+            },
+            "images": {
+                "empty": "Không có image nào trên {name}.",
+                "usedBy": "{count} container đang dùng",
+                "unused": "không dùng",
+                "inUseHint": "Có container đang dùng image này; hãy gỡ container đó trước.",
+                "columns": {
+                    "tag": "Image",
+                    "id": "ID",
+                    "size": "Kích thước",
+                    "age": "Tuổi",
+                    "used": "Đang dùng"
+                }
+            },
+            "dialog": {
+                "title": "{action} {name} trên {machine}?",
+                "removeBody": "Container sẽ bị gỡ. Các volume ẩn danh của container được giữ lại; các volume có tên không bao giờ bị gỡ từ đây.",
+                "pullTitle": "Kéo {ref} về {machine}?",
+                "removeImageTitle": "Gỡ {name} khỏi {machine}?",
+                "pruneTitle": "Gỡ mọi image không dùng khỏi {machine}?",
+                "pruneBody": "{count} image không được container nào dùng ({size}) sẽ bị gỡ."
+            },
+            "runDialog": {
+                "title": "Chạy container trên {name}",
+                "pullsNote": "Kéo image về nếu {name} chưa có.",
+                "image": "Image",
+                "name": "Tên",
+                "ports": "Cổng (máy host → container)",
+                "hostPort": "Cổng máy host",
+                "containerPort": "Cổng container",
+                "addPort": "Thêm cổng",
+                "env": "Biến môi trường",
+                "envNote": "Giá trị không bao giờ được lưu trữ hay hiển thị lại.",
+                "envName": "Tên",
+                "envValue": "Giá trị",
+                "addEnv": "Thêm biến",
+                "volumes": "Volume",
+                "volumesNote": "Một volume có tên, hoặc một thư mục nằm trong các thư mục được chia sẻ của {name}.",
+                "volumeSource": "Volume hoặc thư mục",
+                "volumeTarget": "Đường dẫn trong container",
+                "readOnly": "chỉ đọc",
+                "addVolume": "Thêm volume",
+                "restart": "Chính sách khởi động lại",
+                "command": "Lệnh",
+                "preview": "Lệnh sẽ chạy",
+                "removeRow": "Gỡ hàng này",
+                "cancel": "Hủy",
+                "run": "Chạy"
+            },
+            "compose": {
+                "loading": "Đang đọc các dự án Compose…",
+                "empty": "Không có dự án Compose nào trên {name}.",
+                "projects": "Dự án Compose",
+                "pick": "Chọn một dự án để xem các dịch vụ của dự án đó.",
+                "filesMissing": "thiếu tệp",
+                "filesMissingHint": "Các tệp Compose của dự án này không còn nữa; chỉ có thể dùng “Dừng và gỡ”.",
+                "picture": "Sơ đồ",
+                "list": "Danh sách",
+                "logs": "Nhật ký",
+                "pictureLabel": "Sơ đồ gồm {count} dịch vụ và cách chúng phụ thuộc lẫn nhau",
+                "act": {
+                    "up": "Khởi động",
+                    "down": "Dừng và gỡ",
+                    "restart": "Khởi động lại",
+                    "pull": "Kéo về"
+                },
+                "dialog": {
+                    "up": "Khởi động {name} trên {machine}?",
+                    "down": "Dừng và gỡ {name} trên {machine}?",
+                    "restart": "Khởi động lại {name} trên {machine}?",
+                    "pull": "Kéo các image của {name} về {machine}?",
+                    "downKeeps": "{count} container và mạng của dự án sẽ bị gỡ. Các volume có tên ({volumes}) được giữ lại.",
+                    "downKeepsNone": "{count} container và mạng của dự án sẽ bị gỡ. Các volume có tên không bao giờ bị gỡ từ đây."
+                },
+                "running": {
+                    "up": "Đang khởi động {name} trên {machine}",
+                    "down": "Đang dừng và gỡ {name} trên {machine}",
+                    "restart": "Đang khởi động lại {name} trên {machine}",
+                    "pull": "Đang kéo các image của {name} về {machine}"
+                },
+                "done": {
+                    "up": "{name} đã khởi động",
+                    "down": "{name} đã dừng và được gỡ",
+                    "restart": "Đã khởi động lại {name}",
+                    "pull": "Đã kéo các image của {name} về"
+                },
+                "edge": {
+                    "grey": "{from} phụ thuộc vào {to}",
+                    "amber": "{from} đang chờ {to} hoạt động bình thường",
+                    "red": "{from} phụ thuộc vào {to}, hiện không chạy"
+                },
+                "state": {
+                    "absent": "chưa được tạo",
+                    "stopped": "đã dừng"
+                },
+                "columns": {
+                    "service": "Dịch vụ",
+                    "image": "Image",
+                    "state": "Trạng thái",
+                    "health": "Tình trạng hoạt động",
+                    "ports": "Cổng",
+                    "volumes": "Volume",
+                    "networks": "Mạng"
+                }
+            },
+            "runsHere": {
+                "title": "Chạy tại đây",
+                "open": "Docker"
+            },
+            "shell": {
+                "label": "Shell bên trong",
+                "failed": "Không thể khởi động shell.",
+                "failedWith": "Không thể khởi động shell: {hint}"
+            }
+        },
+        "virtual": {
+            "menu": {
+                "addItem": "Máy tính ảo mới…",
+                "newOnHost": "Máy tính ảo mới…",
+                "noHost": "Chưa có máy tính nào trong Fleet của bạn có thể làm máy host cho máy tính ảo. Cần một máy tính Linux hoặc macOS có Docker, được khởi động bằng --manage"
+            },
+            "create": {
+                "title": "Máy tính ảo mới",
+                "description": "Container dùng chung kernel với máy host và sẵn sàng sau khoảng một phút. Nó tự đăng ký thành một máy tính riêng.",
+                "name": "Tên",
+                "nameHint": "2–39 chữ cái thường, chữ số và dấu gạch nối",
+                "system": "Hệ thống",
+                "groupVm": "VM",
+                "groupContainer": "Container",
+                "host": "Máy host",
+                "chooseForMe": "Chọn giúp tôi",
+                "chooseForMeNamed": "Chọn giúp tôi: {name}",
+                "hostLine": "{name}: bộ nhớ trống {memory}, ổ đĩa trống {disk}",
+                "cpus": "CPU",
+                "memory": "Bộ nhớ",
+                "disk": "Ổ đĩa",
+                "theHost": "máy host",
+                "noteContainer": "Container dùng chung kernel của {host} và không có systemd. Container dùng CPU, bộ nhớ và ổ đĩa của {host}; không tính phí và không tốn tín dụng. Sẵn sàng sau khoảng một phút. Container sẽ tự đăng ký thành một máy tính riêng.",
+                "noteVm": "Windows tải xuống khoảng 6 GB và tự cài đặt trong 15–30 phút. Windows ở trạng thái chưa kích hoạt cho đến khi bạn thêm khóa sản phẩm trong Windows. Mật khẩu tài khoản được tạo trên {host} và chỉ được giữ ở đó.",
+                "cancel": "Hủy",
+                "createContainer": "Tạo container",
+                "createVm": "Tạo VM",
+                "created": "Đang tạo {name} trên {host}",
+                "failed": "Không thể tạo máy tính ảo.",
+                "loadFailed": "Không thể đọc các máy tính có thể làm máy host."
+            },
+            "reasons": {
+                "offline": "{name} đang ngoại tuyến",
+                "consentMissing": "Quản lý đang tắt, hãy khởi động node bằng --manage trên {name}",
+                "noDocker": "Không tìm thấy Docker trên {name}",
+                "noKvm": "VM Windows cần /dev/kvm trên máy host Linux x86-64",
+                "windowsHost": "{name} không thể làm máy host cho máy tính ảo",
+                "isVirtual": "{name} không thể làm máy host vì bản thân nó là một máy tính ảo",
+                "limit": "{name} đã là máy host của {limit} máy tính ảo",
+                "unsupportedArch": "Không khả dụng trên bộ xử lý của {name}",
+                "desktopNode": "Chưa khả dụng trên loại node này",
+                "permissionDenied": "Chỉ chủ sở hữu của {name} mới tạo được máy tính trên máy này",
+                "notUpgraded": "Cập nhật node Ever Works trên {name} để tạo máy tính ảo trên máy này",
+                "noWindowsImage": "Chưa cấu hình image trình cài đặt Windows trên {name}"
+            },
+            "progress": {
+                "label": "Tiến độ",
+                "queued": "đang chờ máy host",
+                "pullingImage": "đang kéo image",
+                "downloadingWindows": "đang tải xuống Windows",
+                "installing": "đang cài đặt",
+                "firstBoot": "khởi động lần đầu",
+                "starting": "đang khởi động",
+                "installingRuntime": "đang cài đặt môi trường chạy của node",
+                "enrolling": "đang đăng ký",
+                "online": "trực tuyến"
+            },
+            "state": {
+                "creating": "đang tạo",
+                "installing": "đang cài đặt",
+                "enrolling": "đang đăng ký",
+                "starting": "đang khởi động",
+                "running": "trực tuyến",
+                "stopping": "đang dừng",
+                "stopped": "đã dừng",
+                "failed": "thất bại",
+                "notEnrolled": "đã cài đặt nhưng chưa đăng ký",
+                "gone": "không còn nữa",
+                "destroying": "đang xóa vĩnh viễn"
+            },
+            "row": {
+                "size": "{cpus} CPU · {memory} GB",
+                "sizeWithDisk": "{cpus} CPU · {memory} GB · {disk} GB",
+                "notActivated": "chưa kích hoạt",
+                "failed": "Thất bại: {reason}",
+                "gone": "Ngoại tuyến. Container của máy này không còn trên {host}",
+                "notEnrolled": "Máy này đã được dựng nhưng chưa bao giờ đăng ký. Hãy thử đăng ký lại, hoặc xóa vĩnh viễn máy này."
+            },
+            "runsHere": {
+                "freeMemory": "Bộ nhớ trống {free} (máy tính ảo đã giữ trước {reserved})"
+            },
+            "power": {
+                "start": "Khởi động",
+                "stop": "Dừng",
+                "starting": "Đang khởi động {name}",
+                "stopping": "Đang dừng {name}",
+                "stoppingVm": "Đang dừng {name}. Windows có tối đa 2 phút",
+                "stopTitle": "Dừng {name}?",
+                "stopBody": "Container dừng trong vòng 10 giây. Các phiên trên đó sẽ kết thúc.",
+                "stopBodyVm": "Windows được yêu cầu tắt và có tối đa 2 phút. Các phiên trên đó sẽ kết thúc.",
+                "retryEnrollment": "Thử đăng ký lại",
+                "retrying": "Đang cấp token đăng ký mới cho {name}",
+                "failed": "Không thực hiện được.",
+                "notAllowed": "Chỉ chủ sở hữu của {name} mới thay đổi được các máy tính trên máy này"
+            },
+            "destroy": {
+                "button": "Xóa vĩnh viễn…",
+                "title": "Xóa vĩnh viễn {name}?",
+                "body": "Xóa container và ổ đĩa của nó trong thư mục dữ liệu node của {host}. Không thể hoàn tác thao tác này. Lịch sử tác vụ được giữ lại.",
+                "bodyVm": "Xóa VM và ổ đĩa của nó trong thư mục dữ liệu node của {host}. Không thể hoàn tác thao tác này. Lịch sử tác vụ được giữ lại.",
+                "confirm": "Xóa vĩnh viễn",
+                "started": "Đang xóa vĩnh viễn {name}"
+            },
+            "password": {
+                "button": "Sao chép mật khẩu",
+                "title": "Mật khẩu của {name}",
+                "description": "Được tạo trên {host} khi tạo VM và chỉ được giữ ở đó. Việc hiện mật khẩu được ghi vào nhật ký kiểm tra.",
+                "reveal": "Hiện một lần",
+                "show": "Hiện",
+                "hide": "Ẩn",
+                "copy": "Sao chép",
+                "copied": "Đã sao chép mật khẩu",
+                "copyFailed": "Không thể sao chép mật khẩu.",
+                "hidesIn": "Ẩn sau {seconds} giây",
+                "close": "Đóng",
+                "failed": "Không thể hiện mật khẩu."
+            },
+            "resize": {
+                "button": "Đổi kích thước…",
+                "title": "Đổi kích thước {name}",
+                "description": "Kích thước mới được áp dụng từ lần khởi động tiếp theo.",
+                "cpus": "CPU",
+                "memory": "Bộ nhớ",
+                "cancel": "Hủy",
+                "apply": "Đổi kích thước",
+                "started": "Đang đổi kích thước {name}",
+                "failed": "Không thể đổi kích thước."
+            },
+            "rebuild": {
+                "button": "Dựng lại…",
+                "title": "Dựng lại {name}?",
+                "body": "Tạo lại container từ image hiện tại. Thư mục chính và đăng ký Fleet của nó được giữ lại; các phiên trên đó sẽ kết thúc.",
+                "confirm": "Dựng lại",
+                "started": "Đang dựng lại {name}"
+            },
+            "watch": {
+                "button": "Xem quá trình cài đặt",
+                "opened": "Đã mở màn hình của trình cài đặt trên {host}",
+                "failed": "Không thể mở màn hình của trình cài đặt."
+            },
+            "activation": {
+                "note": "Windows ở trạng thái chưa kích hoạt cho đến khi bạn thêm khóa sản phẩm trong Windows. Ever Works không cung cấp khóa nào."
+            },
+            "palette": {
+                "newVirtual": "Máy tính ảo mới",
+                "start": "Khởi động {name}",
+                "stop": "Dừng {name}"
             }
         },
         "files": {
@@ -15421,6 +16510,358 @@
                 "started": "Đang sao chép {count, plural, other {# mục}} sang {node}…"
             }
         },
+        "desktop": {
+            "paste": {
+                "allow": "Cho phép dán vào màn hình desktop này",
+                "open": "Dán văn bản…",
+                "shortcut": "Ctrl/⌘+Shift+V",
+                "takeControlFirst": "Hãy lấy quyền điều khiển trước",
+                "switchOnFirst": "Hãy bật tính năng dán cho màn hình desktop này trước",
+                "pasted": "Đã dán {size} trên {node}.",
+                "title": "Dán văn bản vào {node}",
+                "body": "Văn bản được dán vào vị trí đang có tiêu điểm trên màn hình của {node}. Không có gì được đọc ngược lại từ máy tính đó.",
+                "textLabel": "Văn bản cần dán",
+                "size": "{size} / {cap}",
+                "reread": "Đọc lại bảng tạm của tôi",
+                "secret": "Nội dung này có vẻ chứa thông tin bí mật. Nội dung chỉ được gửi đến {node} và không bao giờ được lưu trữ.",
+                "tooLarge": "Mỗi lần dán được tối đa 256 KB văn bản",
+                "clipboardDenied": "Trình duyệt không chia sẻ bảng tạm của bạn. Thay vào đó, hãy dán văn bản vào ô này.",
+                "cancel": "Hủy",
+                "paste": "Dán",
+                "failed": "Dán không thành công"
+            },
+            "checking": "Đang kiểm tra màn hình desktop của {name}…",
+            "watch": "Xem màn hình desktop",
+            "opening": "Đang mở…",
+            "watchHint": "Hiển thị toàn bộ màn hình của {name}: mọi cửa sổ, các thanh hệ thống và con trỏ. Việc xem không tạm dừng bất cứ thứ gì trên {name} và không tốn tín dụng.",
+            "connecting": "Đang đánh thức chế độ xem… Đang yêu cầu {name} gửi hình ảnh.",
+            "stalled": "Luồng hình ảnh bị đứng, đang chờ hình ảnh mới",
+            "ended": "Luồng hình ảnh đã dừng. Máy tính có thể đang bận hoặc đang ngủ.",
+            "reconnect": "Kết nối lại",
+            "refresh": "Làm mới hình ảnh",
+            "end": "Kết thúc xem",
+            "live": "TRỰC TIẾP",
+            "strip": "{name} · Màn hình desktop · Màn hình {index}/{count} · {quality}",
+            "noCredits": "Lần xem này không tốn tín dụng.",
+            "bandwidth": "Băng thông đã dùng: {amount}",
+            "status": {
+                "watching": "Đang xem. Không có gì trên {name} bị tạm dừng."
+            },
+            "quality": {
+                "label": "Chất lượng",
+                "sharp": "Sắc nét",
+                "smooth": "Mượt mà",
+                "steady": "Ổn định"
+            },
+            "displays": {
+                "label": "Màn hình",
+                "option": "Màn hình {index} · {name} · {size}",
+                "primary": "chính",
+                "virtual": "ảo",
+                "remembered": "Đã ghi nhớ lựa chọn của bạn trên {name}.",
+                "fellBack": "Màn hình bạn chọn không còn nữa; đang hiển thị {current}."
+            },
+            "helper": {
+                "reducedTrust": "Độ tin cậy giảm. Trình trợ giúp màn hình trên {name} chỉ được ghim bằng mã băm, chưa được ký.",
+                "fingerprint": "Dấu vân tay {prefix}…",
+                "unpublished": "Đây là bản dựng do chính chủ sở hữu máy tính phê duyệt.",
+                "signedAvailable": "Có sẵn trình trợ giúp đã ký. Trên máy tính đó, hãy chạy:"
+            },
+            "stage": {
+                "label": "Màn hình desktop của {name}, đang xem"
+            },
+            "errors": {
+                "generic": "Không thể hiển thị màn hình desktop. Hãy thử lại sau giây lát."
+            },
+            "unavailable": {
+                "killSwitch": {
+                    "title": "Mọi máy tính đã bị dừng",
+                    "body": "Lệnh dừng toàn bộ Fleet đang bật. Hãy gỡ lệnh này trong Cài đặt → Fleet để hiển thị lại các màn hình desktop."
+                },
+                "kindUnsupported": {
+                    "title": "Chưa khả dụng trên loại máy tính này",
+                    "body": "Ứng dụng desktop chưa thể hiển thị màn hình của nó ở đây."
+                },
+                "offline": {
+                    "title": "{name} đang ngoại tuyến",
+                    "body": "Hoạt động lần cuối: {lastSeen}."
+                },
+                "consentMissing": {
+                    "title": "Xem trực tiếp đang tắt trên {name}",
+                    "body": "Hãy khởi động node với --attend trên {name}. Chạy lệnh này trên {name}:"
+                },
+                "permissionDenied": {
+                    "title": "Chỉ chủ sở hữu của {name} mới xem được màn hình của máy",
+                    "body": "Hãy nhờ chủ sở hữu mở mục “Màn hình desktop” cho thành viên tổ chức."
+                },
+                "waylandUnsupported": {
+                    "title": "{name} đang dùng Wayland",
+                    "body": "Chế độ xem màn hình desktop cần phiên X11; Wayland chưa được hỗ trợ."
+                },
+                "helperMissing": {
+                    "title": "{name} chưa thể hiển thị màn hình desktop",
+                    "body": "Trình trợ giúp màn hình chưa được cài đặt trên máy này. Hãy chạy lệnh này trên {name}:"
+                },
+                "helperUnadmitted": {
+                    "title": "Trình trợ giúp màn hình đang chờ bạn phê duyệt trên {name}",
+                    "body": "Hãy phê duyệt ngay trên {name}. Chạy lệnh này tại đó:"
+                },
+                "helperUntrusted": {
+                    "title": "Trình trợ giúp màn hình trên {name} đã thay đổi kể từ khi bạn phê duyệt",
+                    "body": "Không có gì khởi động cho đến khi bạn phê duyệt lại. Hãy kiểm tra trên {name}:"
+                },
+                "noDisplaySession": {
+                    "title": "Không có ai đăng nhập trên {name}",
+                    "body": "Hãy đăng nhập tại đó để hiển thị màn hình desktop."
+                },
+                "permissionScreenRecording": {
+                    "title": "{name} chưa cho phép ghi màn hình",
+                    "body": "Phải cho phép ngay trên {name}. Trình trợ giúp được ghim bằng mã băm sẽ hỏi lại sau mỗi lần cập nhật."
+                },
+                "linkUnavailable": {
+                    "title": "{name} hiện chưa kết nối",
+                    "body": "Máy sẽ tự kết nối lại; hãy thử lại sau giây lát."
+                },
+                "settingsOn": "Trên {name}: {path} → cho phép ever-works-screen.",
+                "browserStill": "Bạn vẫn có thể xem trình duyệt của Agent trên máy tính này.",
+                "copy": "Sao chép",
+                "copied": "Đã sao chép",
+                "tryAgain": "Thử lại",
+                "never": "chưa từng"
+            },
+            "control": {
+                "you": "BẠN",
+                "status": {
+                    "watching": "Đang xem. Không có gì trên {name} bị tạm dừng.",
+                    "controlling": "Bạn có quyền điều khiển {name}.",
+                    "other": "Người khác đang có quyền điều khiển {name}."
+                },
+                "take": "Lấy quyền điều khiển",
+                "request": "Yêu cầu quyền điều khiển",
+                "requestWaiting": "Đã yêu cầu, đang chờ {countdown}",
+                "giveBack": "Trả lại quyền điều khiển",
+                "extend": "Gia hạn",
+                "keepControl": "Giữ quyền điều khiển",
+                "handOver": "Chuyển giao",
+                "idleIn": "Trả lại quyền sau {countdown} nếu không có thao tác nhập",
+                "idleWarning": "Quyền điều khiển sẽ được trả lại sau {countdown}: không có thao tác gõ hay nhấp nào.",
+                "incoming": "Có người đang yêu cầu quyền điều khiển {name}.",
+                "autoDeclines": "Tự động từ chối sau {countdown}.",
+                "notInAudience": "Bạn có thể xem {name}, nhưng chủ sở hữu chưa cho phép bạn điều khiển.",
+                "blocked": "Không gửi đến máy tính: {list}",
+                "confirm": {
+                    "title": "Lấy quyền điều khiển {name}?",
+                    "body": "Chuột và bàn phím của bạn sẽ điều khiển {name}. Mọi người đang xem đều thấy điều đó, và {name} hiển thị ai đang điều khiển. Quyền điều khiển được trả lại sau 10 phút không có thao tác nhập, hoặc khi bạn nhấn phím Escape hai lần.",
+                    "yes": "Lấy quyền điều khiển",
+                    "no": "Hủy"
+                },
+                "refused": {
+                    "blockedShortcut": "Phím tắt đó không bao giờ được gửi đến máy tính.",
+                    "notControlling": "Chế độ xem này không còn quyền điều khiển.",
+                    "controlNotAllowed": "Quyền điều khiển đã bị tắt trên máy tính.",
+                    "permissionAccessibility": "macOS chưa cho phép trình trợ giúp màn hình sử dụng chuột và bàn phím.",
+                    "inputUnavailable": "Máy tính không nhận thao tác nhập trong phiên này.",
+                    "injectFailed": "Máy tính đã không nhận thao tác nhập đó."
+                }
+            },
+            "recordings": {
+                "settings": {
+                    "title": "Bản ghi hình màn hình desktop",
+                    "body": "Chế độ xem màn hình desktop của máy tính này luôn được ghi hình khi có người điều khiển.",
+                    "watch": "Ghi hình các phiên xem",
+                    "watchHint": "Ghi hình cả những lượt chỉ xem. Mặc định là tắt.",
+                    "retention": "Giữ bản ghi hình trong",
+                    "days": "{count, plural, other {# ngày}}",
+                    "retentionHint": "Giá trị mới áp dụng cho các bản ghi hình dừng từ bây giờ trở đi.",
+                    "saved": "Đã lưu.",
+                    "failed": "Không thể lưu cài đặt ghi hình."
+                },
+                "title": "Bản ghi hình của {name}",
+                "none": "Chưa có bản ghi hình nào. Lượt xem được ghi hình bất cứ khi nào có người giữ quyền điều khiển.",
+                "error": "Không thể đọc các bản ghi hình.",
+                "on": "ĐANG GHI HÌNH",
+                "failed": "Lượt xem này không được ghi hình: không thể lưu trữ bản ghi hình.",
+                "expires": "Sẽ bị xóa vào {date}",
+                "watch": "Xem",
+                "close": "Đóng",
+                "loading": "Đang tải bản ghi hình…",
+                "player": "Bản ghi hình của {name}",
+                "watermark": "EVER WORKS · BẢN GHI HÌNH · MÀN HÌNH DESKTOP · {name}",
+                "play": "Phát",
+                "pause": "Tạm dừng",
+                "back10": "−10 giây",
+                "back1": "−1 giây",
+                "forward1": "+1 giây",
+                "forward10": "+10 giây",
+                "scrubber": "Vị trí trong bản ghi hình",
+                "facts": "Màn hình {display} · {quality} · lưu trữ tại {storage} · {size} · ngày xóa: {date}",
+                "primary": "chính",
+                "never": "không có",
+                "spans": "Màu hổ phách đánh dấu những đoạn có người giữ quyền điều khiển.",
+                "delete": "Xóa ngay",
+                "deleteTitle": "Xóa bản ghi hình này của {name}?",
+                "deleteBody": "Bản ghi hình bị xóa khỏi bộ lưu trữ ngay lập tức và không thể khôi phục.",
+                "deleteYes": "Xóa",
+                "deleteNo": "Hủy"
+            }
+        },
+        "cloud": {
+            "menu": {
+                "addItem": "Máy tính đám mây mới…"
+            },
+            "create": {
+                "title": "Máy tính đám mây mới",
+                "description": "Ever Works tạo một máy tại nhà cung cấp đám mây của bạn, trên tài khoản của bạn. Máy tự cài đặt node và tự tham gia Fleet của bạn.",
+                "provider": "Nhà cung cấp",
+                "connectedAs": "đã kết nối với tài khoản {account}",
+                "name": "Tên",
+                "nameHint": "2–39 chữ cái thường, chữ số và dấu gạch nối, bắt đầu bằng chữ cái hoặc chữ số.",
+                "region": "Khu vực",
+                "size": "Kích thước",
+                "sizeSpec": "{vcpus} CPU · {memory} · {disk} GB",
+                "sizePrice": "{month}/tháng ({hour}/giờ)",
+                "software": "Phần mềm",
+                "softwareNames": {
+                    "docker": "Docker",
+                    "node": "Node.js",
+                    "claudeCode": "Claude Code",
+                    "codex": "Codex",
+                    "overlayVpn": "Ứng dụng khách VPN lớp phủ"
+                },
+                "loading": "Đang tải khu vực và giá…",
+                "loadFailed": "Không thể đọc nhà cung cấp. Hãy kiểm tra token của nhà cung cấp trong mục Plugin.",
+                "empty": "Trước tiên hãy kết nối một nhà cung cấp đám mây. Bật một nhà cung cấp trong mục Plugin rồi lưu token của họ hoặc đăng nhập.",
+                "openPlugins": "Mở Plugin",
+                "disclaimer": "Ước tính theo giá niêm yết của {provider}; hóa đơn thực tế của bạn có thể khác.",
+                "limit": "{used} trên {max} máy tính đám mây.",
+                "priceChanged": "Giá đã thay đổi, hiện là {price}/tháng. Hãy kiểm tra rồi tạo lại.",
+                "failed": "Không thể tạo máy tính đám mây.",
+                "cancel": "Hủy",
+                "create": "Tạo",
+                "createWithPrice": "Tạo · {price}/tháng",
+                "created": "Đang tạo {name} tại {provider}…",
+                "signIn": "Đăng nhập bằng {provider}",
+                "signInFailed": "Không thể bắt đầu đăng nhập; thay vào đó, hãy lưu token trong cài đặt plugin.",
+                "vpnKey": "Khóa xác thực VPN lớp phủ (tùy chọn)",
+                "vpnKeyHint": "Tập lệnh khởi động lần đầu dùng khóa này một lần để tham gia mạng của bạn. Ever Works không bao giờ lưu trữ hay hiển thị lại khóa."
+            },
+            "progress": {
+                "label": "Tiến độ tạo",
+                "askingProvider": "đang yêu cầu {provider}",
+                "booting": "đang khởi động",
+                "installing": "đang cài đặt",
+                "enrolling": "đang đăng ký",
+                "online": "trực tuyến",
+                "failed": "thất bại"
+            },
+            "block": {
+                "title": "Đám mây",
+                "line": "{provider} · {region} · {vcpus} CPU · {memory} · {disk} GB",
+                "running": "đã chạy {duration}",
+                "off": "đã tắt nguồn {duration}",
+                "offBills": "đã tắt nguồn {duration} · vẫn bị tính phí theo kích thước này khi tắt",
+                "creating": "đang tạo: {phase}",
+                "failed": "thất bại: {error}",
+                "gone": "không còn tại {provider} từ {duration} trước · không còn bị tính phí",
+                "unenrolled": "cần xem qua: đã tạo {duration} trước, không trực tuyến · {rate}/giờ",
+                "pending": {
+                    "poweringOff": "đang tắt nguồn…",
+                    "starting": "đang khởi động…",
+                    "destroying": "đang xóa vĩnh viễn…"
+                },
+                "costs": "{hour}/giờ · tháng này {month} · từ khi tạo {since} · dự kiến cả tháng {projected}",
+                "providerMtd": "{provider} báo cáo {amount} trong tháng này cho toàn bộ tài khoản.",
+                "disclaimer": "Ước tính theo giá niêm yết của {provider}; hóa đơn thực tế của bạn có thể khác.",
+                "idlePolicy": "Chính sách khi nhàn rỗi: {policy}",
+                "idleNothing": "Không làm gì",
+                "idleTellMe": "Báo cho tôi sau {hours} giờ",
+                "idlePowerOff": "Tắt nguồn sau {hours} giờ",
+                "address": "Địa chỉ công khai {ip} (Ever Works không bao giờ kết nối vào; máy tự kết nối ra ngoài).",
+                "idleFor": "nhàn rỗi {duration}",
+                "keepRunning": "Tiếp tục chạy",
+                "keptRunning": "{name} tiếp tục chạy; chính sách khi nhàn rỗi sẽ chờ lại từ đầu đủ số giờ đã đặt.",
+                "poweredOffByPolicy": "Chính sách khi nhàn rỗi đã tắt nguồn {duration} trước, sau {hours} giờ nhàn rỗi.",
+                "changeIdlePolicy": "Thay đổi",
+                "unclaimed": "Chưa có ai nhận: được tìm thấy tại {provider} với thẻ của Ever Works này {duration} trước; không máy tính nào ở đây đã tạo ra nó. Hãy xóa vĩnh viễn máy này để ngừng bị tính phí."
+            },
+            "power": {
+                "off": "Tắt nguồn",
+                "on": "Bật nguồn",
+                "offTitle": "Tắt nguồn {name}?",
+                "onTitle": "Bật nguồn {name}?",
+                "offBody": "{provider} vẫn tính phí theo kích thước này khi máy tắt. Các phiên trên đó sẽ kết thúc.",
+                "offBodyFree": "Các phiên trên đó sẽ kết thúc.",
+                "onBody": "Máy này tốn khoảng {rate}/giờ khi đang chạy.",
+                "poweringOff": "Đang tắt nguồn {name}…",
+                "starting": "Đang khởi động {name}…",
+                "failed": "Không thể thay đổi trạng thái nguồn.",
+                "notAllowed": "Chỉ chủ sở hữu của {name} mới bật, tắt nguồn hoặc xóa vĩnh viễn được máy này"
+            },
+            "destroy": {
+                "button": "Xóa vĩnh viễn…",
+                "title": "Xóa vĩnh viễn {name}?",
+                "body": "Máy này đã tốn {cost} kể từ {date}. Máy và ổ đĩa của máy sẽ bị xóa tại {provider}. Không thể hoàn tác thao tác này.",
+                "confirm": "Xóa vĩnh viễn",
+                "done": "Đã xóa vĩnh viễn {name}. Máy này đã tốn {cost}.",
+                "failed": "Xóa vĩnh viễn thất bại."
+            },
+            "removeUnavailable": {
+                "line": "Máy tính đám mây bị xóa vĩnh viễn chứ không chỉ được gỡ, nên không bao giờ sót lại máy nào mà bạn vẫn phải trả tiền."
+            },
+            "card": {
+                "line": "Máy tính đám mây · {provider} · {region} · {month}/tháng · {cost}",
+                "failed": "thất bại",
+                "gone": "không còn tại {provider}",
+                "unenrolled": "chưa bao giờ trực tuyến",
+                "off": "đã tắt nguồn"
+            },
+            "palette": {
+                "newCloud": "Máy tính đám mây mới",
+                "powerOff": "Tắt nguồn {name}",
+                "powerOn": "Bật nguồn {name}"
+            },
+            "idlePolicy": {
+                "title": "Chính sách khi nhàn rỗi",
+                "modes": {
+                    "nothing": "Không làm gì",
+                    "tellMe": "Báo cho tôi sau",
+                    "powerOff": "Tắt nguồn sau"
+                },
+                "hours": "giờ",
+                "hoursLabel": "Số giờ nhàn rỗi cho “{mode}”",
+                "range": "Nhập một số giờ nguyên từ {min} đến {max}.",
+                "meaning": "Nhàn rỗi nghĩa là: không có phiên nào làm việc, không có tác vụ nào chạy, CPU dưới 5% trong suốt thời gian đó.",
+                "neverDestroys": "Ever Works không bao giờ tự xóa vĩnh viễn một máy tính đám mây.",
+                "save": "Lưu",
+                "cancel": "Hủy",
+                "saved": "Đã lưu chính sách khi nhàn rỗi của {name}; thời gian được tính từ bây giờ.",
+                "failed": "Không thể lưu chính sách khi nhàn rỗi."
+            },
+            "usage": {
+                "title": "Máy tính đám mây",
+                "totals": "hiện tại {hour}/giờ · tháng này {month} · dự kiến {projected} (giá niêm yết)",
+                "providerMtd": "{provider} báo cáo {amount} trong tháng này cho toàn bộ tài khoản của bạn.",
+                "caption": "Chi phí tháng này của từng máy tính đám mây",
+                "columns": {
+                    "name": "Máy tính",
+                    "where": "Nhà cung cấp · khu vực · kích thước",
+                    "hourly": "Mỗi giờ",
+                    "month": "Tháng này",
+                    "state": "Trạng thái"
+                },
+                "destroyedName": "{name} (đã xóa vĩnh viễn {date})",
+                "states": {
+                    "provisioning": "đang tạo",
+                    "running": "đang chạy",
+                    "off": "đã tắt nguồn",
+                    "gone": "không còn nữa",
+                    "unknown": "không rõ",
+                    "destroyed": "đã xóa vĩnh viễn, vẫn tính vào tháng này"
+                },
+                "disclaimer": "Ước tính theo giá niêm yết của các nhà cung cấp; hóa đơn thực tế của bạn có thể khác. Chi phí máy không được tính vào Ngân sách chi tiêu mô hình.",
+                "failed": "Không thể tải chi phí máy tính đám mây."
+            }
+        },
         "usage": {
             "payerNote": "Giá niêm yết: chi phí nếu dùng khóa trả theo mức sử dụng. Tài khoản đăng nhập của chính máy đã chi trả; Ever Works không tính phí gì.",
             "chip": {
@@ -15519,6 +16960,214 @@
                 "cacheRead": "Đọc bộ nhớ đệm",
                 "cacheWrite": "Ghi bộ nhớ đệm",
                 "perMillion": "Đô la Mỹ cho mỗi triệu token, theo mức giá trả theo mức sử dụng do các nhà cung cấp công bố."
+            }
+        },
+        "runners": {
+            "block": {
+                "title": "Runner Actions",
+                "titleCount": "Runner Actions ({count})",
+                "listLabel": "Runner Actions trên {name}",
+                "loading": "Đang tải các runner…",
+                "loadFailed": "Không thể đọc các runner.",
+                "lastKnown": "Trạng thái đã biết gần nhất: {reason}",
+                "checked": "đã kiểm tra lúc {time}",
+                "notChecked": "chưa kiểm tra",
+                "rateLimited": "GitHub đang giới hạn tốc độ; lần kiểm tra tiếp theo lúc {time}",
+                "rateLimitedWait": "GitHub đang giới hạn tốc độ; lần kiểm tra tiếp theo sẽ chờ đến khi GitHub cho phép",
+                "killSwitch": "Mọi máy tính đã bị dừng. Các runner vẫn tiếp tục chạy; việc cài đặt và điều khiển chúng đang tạm dừng.",
+                "cannotInstall": "Hiện không thể cài đặt runner trên {name}.",
+                "empty": "Không có runner Actions nào trên {name}",
+                "emptyHint": "Cài đặt runner để {name} chạy các tác vụ GitHub Actions cho kho mã hoặc tổ chức mà Ứng dụng GitHub của bạn bao quát. Runner không tốn chi phí nào trong Ever Works."
+            },
+            "row": {
+                "states": {
+                    "installing": "đang cài đặt",
+                    "idle": "nhàn rỗi",
+                    "working": "đang làm việc",
+                    "offline": "ngoại tuyến",
+                    "stopped": "đã dừng",
+                    "stoppedByYou": "đã dừng (do bạn)",
+                    "failed": "thất bại",
+                    "removed": "đã gỡ",
+                    "unknown": "không rõ",
+                    "removing": "đang gỡ…"
+                },
+                "phases": {
+                    "queued": "trong hàng đợi",
+                    "downloading": "đang tải xuống",
+                    "verifying": "đang xác minh",
+                    "awaitingToken": "đang chờ đăng ký",
+                    "registering": "đang đăng ký",
+                    "installingService": "đang cài đặt dịch vụ",
+                    "starting": "đang khởi động",
+                    "done": "xong",
+                    "removing": "đang gỡ"
+                },
+                "modes": {
+                    "service": "dịch vụ",
+                    "docker": "cách ly bằng container"
+                },
+                "sourceGithub": "theo báo cáo của GitHub",
+                "acceptPermission": "Ứng dụng GitHub của Ever Works thiếu quyền “{permission}” ở đây. Hãy chấp nhận các quyền đã cập nhật của Ứng dụng trên GitHub (phần cấu hình bản cài đặt → “Review request” → “Accept new permissions”), rồi chọn Cài đặt lại.",
+                "sourceNode": "theo báo cáo của {name}",
+                "job": "“{job}”",
+                "jobRun": "“{job}” lượt chạy #{run}",
+                "labels": "Nhãn",
+                "version": "runner {version}",
+                "checked": "đã kiểm tra lúc {time}",
+                "logs": "Nhật ký",
+                "logsOf": "Nhật ký của {name}",
+                "openJob": "Mở tác vụ trên GitHub",
+                "openOnGitHub": "Mở trên GitHub",
+                "updateAvailable": "Có bản cập nhật: {version}"
+            },
+            "actions": {
+                "start": "Khởi động",
+                "stop": "Dừng",
+                "restart": "Khởi động lại",
+                "more": "Thao tác khác cho {name}",
+                "notAllowed": "Chỉ những người được phép thay đổi máy tính {computer} mới có thể điều khiển các runner của máy này",
+                "paused": "Tạm dừng trong khi mọi máy tính bị dừng",
+                "starting": "Đang khởi động {name}…",
+                "stopping": "Đang dừng {name}…",
+                "restarting": "Đang khởi động lại {name}…",
+                "failed": "Không thể thay đổi runner."
+            },
+            "remove": {
+                "button": "Gỡ runner…",
+                "confirm": "Gỡ",
+                "removing": "Đang gỡ {name}…",
+                "failed": "Không thể gỡ runner."
+            },
+            "install": {
+                "button": "Cài đặt runner",
+                "title": "Cài đặt runner Actions trên {name}",
+                "description": "Máy tính này chạy các tác vụ GitHub Actions cho kho mã hoặc tổ chức mà bạn chọn.",
+                "loading": "Đang tải các kho mã và tổ chức…",
+                "loadFailed": "Không thể đọc các tùy chọn cài đặt.",
+                "cannotHost": "Hiện không thể cài đặt runner trên {name}.",
+                "noApp": "Trước tiên, hãy cài đặt Ứng dụng GitHub của Ever Works trên một kho mã hoặc tổ chức.",
+                "noTargets": "Ứng dụng GitHub của bạn chưa bao quát kho mã hoặc tổ chức nào.",
+                "openAppSettings": "Mở cài đặt Ứng dụng GitHub",
+                "target": "Đăng ký với",
+                "targetHint": "Các kho mã và tổ chức mà Ứng dụng GitHub của bạn bao quát",
+                "repositories": "Kho mã",
+                "organisations": "Tổ chức",
+                "count": "Số lượng",
+                "countHint": "tối đa {max}",
+                "names": "Tên",
+                "nameLabel": "Tên của runner {n}",
+                "nameInvalid": "Tên có tối đa 64 ký tự gồm chữ cái, chữ số, dấu chấm, dấu gạch nối hoặc dấu gạch dưới, bắt đầu bằng chữ cái hoặc chữ số.",
+                "nameDuplicate": "Mỗi runner cần có tên riêng.",
+                "labels": "Nhãn bổ sung",
+                "labelsPlaceholder": "gpu, large",
+                "labelsAdded": "GitHub thêm:",
+                "labelInvalid": "“{label}” không phải là nhãn hợp lệ: hãy dùng chữ cái, chữ số và . _ : / + -, không có khoảng trắng.",
+                "labelsTooMany": "Tối đa {max} nhãn bổ sung.",
+                "mode": "Chạy dưới dạng",
+                "modes": {
+                    "service": "Dịch vụ: khởi động cùng máy, khởi động lại khi gặp lỗi",
+                    "serviceWindows": "Dịch vụ Windows: chế độ duy nhất trên Windows",
+                    "docker": "Cách ly bằng container: mỗi runner chạy trong container riêng"
+                },
+                "noModes": "Máy tính này không có cách nào để chạy runner dưới dạng dịch vụ.",
+                "assurance": "Runner được tải xuống từ GitHub và được xác minh mã kiểm tra (checksum). Việc đăng ký diễn ra qua Ứng dụng GitHub của bạn; bạn không bao giờ phải xử lý token. Runner không tốn chi phí nào trong Ever Works.",
+                "rootRequired": "Để cài đặt dịch vụ trên {name}, người dùng của node cần có quyền nâng cao. Hãy chạy lệnh sau một lần trên {name}:",
+                "copy": "Sao chép lệnh",
+                "copied": "Đã sao chép",
+                "cancel": "Hủy",
+                "submit": "{count, plural, other {Cài đặt # runner}}",
+                "started": "{count, plural, other {Đang cài đặt # runner…}}",
+                "failed": "Không thể cài đặt các runner.",
+                "choose": "Chọn một kho mã hoặc tổ chức",
+                "checkingPermission": "Đang kiểm tra quyền của Ứng dụng GitHub trên {target}…",
+                "repoPermissionHint": "Runner của kho mã yêu cầu Ứng dụng GitHub của Ever Works có quyền “Administration: Read and write” trên kho mã đó. Nếu Ứng dụng được cài đặt trước khi có quyền này, trước tiên hãy chấp nhận các quyền đã cập nhật của Ứng dụng trên GitHub: phần cấu hình bản cài đặt → “Review request” → “Accept new permissions”.",
+                "shareWarning": "Khi được đánh dấu, các runner này có thể kiểm soát mọi container trên {name} và chạy bất cứ thứ gì dưới quyền root trên máy đó. Đừng đánh dấu trừ khi các tác vụ của bạn cần."
+            },
+            "palette": {
+                "install": "Cài đặt runner Actions trên {name}",
+                "jobs": "Tác vụ Actions"
+            },
+            "jobs": {
+                "title": "Tác vụ Actions",
+                "counts": "{queued} trong hàng đợi · {running} đang chạy",
+                "busy": "{busy} trên {total, plural, other {# runner}} đang bận",
+                "listLabel": "Các tác vụ Actions trong hàng đợi và đang chạy",
+                "loading": "Đang tải các tác vụ Actions…",
+                "loadFailed": "Không thể đọc các tác vụ Actions.",
+                "lastKnown": "Các tác vụ đã biết gần nhất: {reason}",
+                "checked": "đã kiểm tra lúc {time}",
+                "notChecked": "chưa kiểm tra",
+                "rateLimited": "GitHub đang giới hạn tốc độ; lần kiểm tra tiếp theo lúc {time}",
+                "rateLimitedWait": "GitHub đang giới hạn tốc độ; lần kiểm tra tiếp theo sẽ chờ đến khi GitHub cho phép",
+                "killSwitch": "Mọi máy tính đã bị dừng. Các runner vẫn tiếp tục chạy; việc cài đặt và hủy đang tạm dừng.",
+                "empty": "Không có tác vụ nào trong hàng đợi hoặc đang chạy trên các runner của bạn",
+                "watching": "đang theo dõi {targets}",
+                "watchingNone": "chưa theo dõi kho mã hoặc tổ chức nào",
+                "watchingDefault": "(mặc định: mọi kho mã và tổ chức mà runner của bạn được đăng ký)",
+                "change": "Thay đổi",
+                "unreadable": "Không thể đọc {target}: {reason}",
+                "grantAccess": "Cấp quyền truy cập",
+                "highlightGone": "Lượt chạy quy trình đó không còn trong hàng đợi hoặc đang chạy nữa.",
+                "run": "#{number}",
+                "queued": "trong hàng đợi {duration}",
+                "queuedNow": "trong hàng đợi",
+                "running": "đang chạy {duration}",
+                "runningNow": "đang chạy",
+                "noRunner": "không có runner nào nhận được",
+                "openJob": "Mở tác vụ trên GitHub",
+                "cancel": "Hủy lượt chạy quy trình…",
+                "cancelConfirm": "Hủy lượt chạy quy trình",
+                "cancelPaused": "Tạm dừng trong khi mọi máy tính bị dừng",
+                "cancelling": "Đang hủy lượt chạy quy trình #{number} của {repository}…",
+                "cancellingNoNumber": "Đang hủy lượt chạy quy trình của {repository}…",
+                "cancelFailed": "Không thể hủy lượt chạy quy trình.",
+                "watched": {
+                    "title": "Kho mã và tổ chức được theo dõi",
+                    "description": "Bảng tác vụ Actions liệt kê các tác vụ trong hàng đợi và đang chạy của những kho mã và tổ chức này nhắm đến các runner tự lưu trữ của bạn.",
+                    "defaultNote": "Chưa lưu gì: bảng theo dõi mọi kho mã và tổ chức mà runner của bạn được đăng ký.",
+                    "empty": "Danh sách không có gì.",
+                    "add": "Thêm",
+                    "addLabel": "Thêm kho mã hoặc tổ chức",
+                    "choose": "Chọn…",
+                    "repository": "kho mã",
+                    "organisation": "tổ chức",
+                    "remove": "Ngừng theo dõi {target}",
+                    "limit": "Tối đa {max} kho mã và tổ chức.",
+                    "noneAvailable": "Ứng dụng GitHub của bạn chưa bao quát kho mã hoặc tổ chức nào.",
+                    "openAppSettings": "Mở cài đặt Ứng dụng GitHub",
+                    "save": "Lưu",
+                    "useDefault": "Dùng mặc định",
+                    "cancel": "Hủy",
+                    "saved": "Đã lưu danh sách theo dõi.",
+                    "failed": "Không thể lưu danh sách theo dõi."
+                }
+            },
+            "diagnosis": {
+                "offline": "runner phù hợp duy nhất đang ngoại tuyến",
+                "missingLabel": "không có runner nào có nhãn {label}",
+                "missingLabelUnnamed": "không có runner nào có đủ các nhãn được yêu cầu",
+                "wrongScope": "không có runner nào được đăng ký với {target}",
+                "waitingFor": "đang chờ {runner}",
+                "waitingForAny": "đang chờ một runner còn bận"
+            },
+            "grantAccess": {
+                "title": "Runner của tổ chức cần thêm một quyền",
+                "body": "Ứng dụng GitHub của Ever Works trên {account} cần quyền “{permission}”. Hãy cấp quyền này trên GitHub, rồi quay lại đây và nhấn “Kiểm tra lại”.",
+                "bodyUnnamed": "Ứng dụng GitHub của Ever Works trên {account} cần thêm một quyền. Hãy cấp quyền này trên GitHub, rồi quay lại đây và nhấn “Kiểm tra lại”.",
+                "grant": "Cấp quyền truy cập",
+                "checkAgain": "Kiểm tra lại",
+                "checking": "Đang kiểm tra…",
+                "useRepository": "Dùng kho mã thay thế",
+                "accept": "Nội dung cần chấp nhận: trong phần cấu hình bản cài đặt của Ứng dụng GitHub của Ever Works trên GitHub, nhấn “Review request”, kiểm tra xem “{permission}” có trong danh sách không, rồi nhấn “Accept new permissions”. Không thấy yêu cầu nào ở đó? Ứng dụng chưa yêu cầu quyền đó: người quản lý Ứng dụng cần thêm quyền này trong “Permissions & events” trước.",
+                "acceptUnnamed": "Nội dung cần chấp nhận: trong phần cấu hình bản cài đặt của Ứng dụng GitHub của Ever Works trên GitHub, nhấn “Review request”, rồi nhấn “Accept new permissions”. Không thấy yêu cầu nào ở đó? Ứng dụng chưa yêu cầu quyền đó: người quản lý Ứng dụng cần thêm quyền này trong “Permissions & events” trước."
+            },
+            "reinstall": {
+                "button": "Cài đặt lại…",
+                "retry": "Thử lại",
+                "confirm": "Cài đặt lại",
+                "reinstalling": "Đang cài đặt lại {name}…",
+                "failed": "Không thể cài đặt lại runner."
             }
         },
         "agents": {

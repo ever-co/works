@@ -14579,6 +14579,27 @@
         "nav": {
             "label": "Fleet"
         },
+        "hub": {
+            "title": "Fleet",
+            "subtitle": "Ever Works'ü çalıştırdığınız bilgisayarlar: hangileri açık, hangilerine göz atılması gerekiyor.",
+            "addComputer": "Bilgisayar ekle",
+            "addComputerMenuLabel": "Bilgisayar ekle: tür seçin",
+            "addKinds": {
+                "node": "Bilgisayar (komut satırı düğümü)",
+                "desktopNode": "Masaüstü uygulaması"
+            },
+            "settings": "Fleet ayarları",
+            "tabsLabel": "Fleet",
+            "tabs": {
+                "overview": "Genel Bakış",
+                "computers": "Bilgisayarlar",
+                "sessions": "Oturumlar",
+                "checkouts": "Çalışma kopyaları",
+                "commands": "Komutlar",
+                "usage": "Kullanım"
+            },
+            "killSwitchNote": "Bilgisayarları yeniden adlandırma, favorilere ekleme, duraklatma, boşaltma ve kaldırma çalışmaya devam eder; bilgisayarlardaki canlı işlemler durdurma kaldırılana kadar reddedilir."
+        },
         "placeholder": {
             "tracker": "Program takibi",
             "sessions": {
@@ -14689,6 +14710,107 @@
             "limitedMany": "Model sınırlarının sıfırlanması bekleniyor: ilki {cli}, {time}",
             "upgradeRequired": "Güncelleme gerekli: güncellenene kadar iş almaz"
         },
+        "fixCommands": {
+            "clearLimitNow": "Sınırı şimdi temizle",
+            "clearLimitsNow": "Sınırları şimdi temizle",
+            "clearing": "Temizleniyor…",
+            "cleared": "Sınır temizlendi: bilgisayar bir sonraki bildiriminden itibaren bu işi yeniden alır.",
+            "clearFailed": "Sınır temizlenemedi. Yeniden deneyin.",
+            "changeLimits": "Sınırları değiştir",
+            "copy": "Komutu kopyala",
+            "copied": "Kopyalandı",
+            "copyFailed": "Kopyalanamadı. Komutu seçip kendiniz kopyalayın.",
+            "clearQuarantine": "{name} bilgisayarında, önceki bir işin hâlâ çalışmadığını kontrol ettikten sonra şunu çalıştırın:",
+            "upgrade": "Düğümü yükseltmek için {name} bilgisayarında şunu çalıştırın:",
+            "startWithConsent": "{name} bilgisayarında düğümü gereken onayla başlatın, örneğin:",
+            "resetTooltip": "{time} UTC"
+        },
+        "health": {
+            "regionLabel": "{name} bilgisayarının sağlığı",
+            "cpu": "CPU",
+            "memory": "Bellek",
+            "disk": "Disk",
+            "gpu": "GPU",
+            "load": "Yük",
+            "services": "Hizmetler",
+            "percentValue": "%{value}",
+            "memoryUsed": "{used} / {total}",
+            "diskFree": "{free} boş",
+            "diskFloor": "Düğüm alt sınırı: {floor}",
+            "diskNoFloor": "Disk için alt sınır ayarlanmadı",
+            "gpuNone": "GPU yok",
+            "gpuUsage": "%{util} meşgul",
+            "gpuMemory": "{used} / {total}",
+            "gpuMore": "+{count} daha",
+            "loadCores": "{count, plural, one {# çekirdek} other {# çekirdek}}",
+            "servicesFailed": "{count, plural, =0 {Başarısız olan yok} one {# başarısız} other {# başarısız}}",
+            "notReported": "—",
+            "notReportedHint": "Bu bilgisayar tarafından bildirilmedi",
+            "pendingReboot": "Bekleyen yeniden başlatma: {answer}",
+            "yes": "evet",
+            "no": "hayır",
+            "checked": "Kontrol edildi: {time} ({relative})",
+            "stale": "Son kontrol {relative}, değerler güncel değil",
+            "noSnapshot": "Bu düğüm sürümü sağlık bilgisi bildirmiyor. CPU, bellek ve daha fazlasını görmek için sürümü yükseltin.",
+            "loading": "Sağlık bilgileri yükleniyor…",
+            "error": "Sağlık bilgileri yüklenemedi.",
+            "tryAgain": "Yeniden dene",
+            "footprint": "Geçmiş, dakikalık olarak 7 gün, saatlik olarak 90 gün saklanır: bilgisayar başına haftada yaklaşık 10.000 örnek.",
+            "historyOff": "Geçmiş bu dağıtımda kapalı.",
+            "refreshNow": "Şimdi yenile",
+            "refreshUnavailable": "“Şimdi yenile”, düğüm bağlantısıyla birlikte gelecek. Bir sonraki otomatik kontrol bir dakika içinde yapılır.",
+            "refreshOffline": "{name} çevrimdışı",
+            "uptime": "{duration} süredir açık",
+            "cellCpu": "CPU {value}",
+            "cellMem": "bellek {value}",
+            "cellDisk": "disk {value}",
+            "cellsNotReported": "Bu düğüm sürümü sağlık bilgisi bildirmiyor",
+            "relative": {
+                "second": "{value} sn önce",
+                "minute": "{value} dk önce",
+                "hour": "{value} sa önce",
+                "day": "{value, plural, one {# gün} other {# gün}} önce"
+            },
+            "duration": {
+                "days": "{days} gün {hours} sa",
+                "hours": "{hours} sa {minutes} dk",
+                "minutes": "{minutes} dk"
+            },
+            "checkedAgo": "{relative} kontrol edildi",
+            "refreshing": "Yenileniyor…",
+            "refreshDone": "Az önce kontrol edildi",
+            "refreshFailed": "Yenilenemedi: {hint}",
+            "refreshTryAgain": "Yeniden dene",
+            "refreshShortcut": "Kısayol: R",
+            "refreshNoLink": "Yenileme için bağlantı gerekir: {name} bilgisayarını --work, --attend veya --manage ile başlatın · bir sonraki otomatik kontrol {seconds} sn sonra",
+            "refreshNoLinkSoon": "Yenileme için bağlantı gerekir: {name} bilgisayarını --work, --attend veya --manage ile başlatın · bir sonraki otomatik kontrol her an olabilir",
+            "refreshNotConnected": "{name} şu anda bağlı değil · bir sonraki otomatik kontrol {seconds} sn sonra",
+            "refreshNotConnectedSoon": "{name} şu anda bağlı değil · bir sonraki otomatik kontrol her an olabilir",
+            "refreshKillSwitch": "Tüm bilgisayarlar durdurulmuşken canlı işlemler duraklatıldı",
+            "refreshLinkDisabled": "Bu dağıtım henüz düğüm bağlantılarını kabul etmiyor. Bir sonraki otomatik kontrol bir dakika içinde yapılır.",
+            "refreshCommand": "ever-works-node start --work"
+        },
+        "wake": {
+            "regionLabel": "{name} bilgisayarını uyandır",
+            "button": "Uyandır",
+            "canWakeFrom": "{via} üzerinden uyandırılabilir (aynı ağ)",
+            "canWake": "Ağındaki başka bir bilgisayardan uyandırılabilir",
+            "cardCanWake": "{via} üzerinden uyandırılabilir",
+            "waking": "Uyandırılıyor… {via} üzerinden gönderildi · {name} bilgisayarından yanıt bekleniyor",
+            "back": "{name} geri döndü · az önce kontrol edildi",
+            "notYet": "{name} henüz yanıt vermedi",
+            "noAnswer": "{name} yanıt vermedi: kapalı veya başka bir ağda olabilir",
+            "tryAgain": "Yeniden dene",
+            "failed": "Uyandırma sinyali gönderilemedi: {hint}",
+            "lastAttempt": "Son uyandırma denemesi {relative}",
+            "reasons": {
+                "noSibling": "{name} bilgisayarının ağında onu uyandırabilecek çevrimiçi bir bilgisayar yok",
+                "noHardwareAddress": "{name} henüz bir donanım adresi bildirmedi: bilgisayarı bir kez --manage ile başlatın",
+                "rateLimited": "Zaten 3 kez denendi; bir dakika bekleyin",
+                "notAllowed": "{name} bilgisayarının sahibinden size “Yaşam döngüsü” için izin vermesini isteyin",
+                "killSwitch": "Tüm bilgisayarlar durdurulmuşken canlı işlemler duraklatıldı"
+            }
+        },
         "history": {
             "heading": "Geçmiş",
             "regionLabel": "{name} sağlık geçmişi",
@@ -14722,6 +14844,447 @@
             "summaryNone": "{metric}: {range} ölçüm yok.",
             "gapNote": "Çizgideki boşluklar, bilgisayarın bildirim göndermediği zamanlardır.",
             "sparklineLabel": "Son bir saatte CPU"
+        },
+        "os": {
+            "linux": "Linux",
+            "darwin": "macOS",
+            "win32": "Windows",
+            "other": "{platform}",
+            "unknown": "Bilinmeyen işletim sistemi"
+        },
+        "computers": {
+            "favourite": "Favori",
+            "addFavourite": "{name} bilgisayarını favorilere ekle",
+            "removeFavourite": "{name} bilgisayarını favorilerden kaldır",
+            "favouriteFailed": "Favori değiştirilemedi.",
+            "openPage": "Sayfayı aç",
+            "openPageFor": "{name} bilgisayarının sayfasını aç"
+        },
+        "settingsLink": {
+            "title": "Bilgisayarlar Fleet altında",
+            "body": "Kayıt, makine listesi ve her bilgisayarın sayfası Fleet merkezine taşındı. Politikalar burada kalıyor.",
+            "cta": "Fleet'i aç"
+        },
+        "link": {
+            "label": "Bağlantı",
+            "regionLabel": "{name} bilgisayarıyla bağlantı",
+            "states": {
+                "connected": "bağlı",
+                "reconnecting": "yeniden bağlanıyor…",
+                "reconnectingSince": "yeniden bağlanıyor… (son bağlantı {time})",
+                "notOpen": "açık değil",
+                "notOpenNoConsent": "açık değil: bu bilgisayar yalnızca sağlık durumunu bildiriyor",
+                "refused": "bu dağıtım tarafından kabul edilmiyor",
+                "unsupportedKind": "bu bilgisayar türünde henüz kullanılamıyor"
+            },
+            "bytes": "bu bağlantıda {bytes}",
+            "missing": "{flags} kapalı",
+            "missingTooltip": "Açmak için {name} bilgisayarında şunu çalıştırın: {command}",
+            "since": "Şu zamandan beri bağlı: {time}"
+        },
+        "consents": {
+            "title": "{name} bilgisayarının Ever Works'e izin verdikleri",
+            "work": "İş çalıştırma",
+            "attend": "Canlı izleme",
+            "manage": "Yönetim",
+            "short": {
+                "work": "iş",
+                "attend": "izleme",
+                "manage": "yönetim"
+            },
+            "granted": "izin verildi",
+            "notGranted": "izin verilmedi",
+            "missingHint": "{consent} kapalı. Açmak için {name} bilgisayarında şunu çalıştırın:",
+            "missingHintShared": "{consent} kapalı. {name} bilgisayarının sahibinden onu {flag} ile başlatmasını isteyin.",
+            "allGranted": "Bu bilgisayarın izin verebileceği her şey açık.",
+            "inferred": "{name} bilgisayarındaki düğüm, onaylarını henüz bildirmiyor; bunlar düğümün duyurduğu bilgilerden okundu. Bildirmesi için düğümü yükseltin.",
+            "kindCannot": "{consent} bu tür bilgisayarlarda henüz kullanılamıyor.",
+            "copy": "Kopyala",
+            "copied": "Kopyalandı",
+            "copyFailed": "Kopyalanamadı. Komutu seçip kendiniz kopyalayın.",
+            "copyLabel": "{consent} seçeneğini açan komutu kopyala",
+            "trayHint": "{consent} kapalı. {name} bilgisayarının sistem tepsisindeki Ever Works Desktop Node simgesinden açın."
+        },
+        "upgrade": {
+            "heading": "Düğüm sürümü",
+            "required": "Güncelleme gerekli",
+            "runs": "{name} bilgisayarında ever-works-node {version} çalışıyor.",
+            "runsUnknown": "{name} düğüm sürümünü bildirmedi.",
+            "needs": "Bu dağıtım için {floor} veya daha yeni bir sürüm gerekiyor.",
+            "body": "Sağlık durumunu bildirmeye devam eder, ancak yükseltilene kadar iş almaz.",
+            "current": "Bu dağıtımın en düşük sürüm gereksinimini ({floor}) karşılıyor.",
+            "runThis": "{name} bilgisayarında şunu çalıştırın:",
+            "thenRestart": "Ardından {name} bilgisayarında düğüm hizmetini yeniden başlatın.",
+            "copyLabel": "Yükseltme komutunu kopyala",
+            "selfUpdateOff": "Kendini güncelleme: bu bilgisayarda kapalı. Platform istediğinde kendini yükseltebilmesi için düğümü --auto-update ile başlatın.",
+            "selfUpdateOn": "Kendini güncelleme: açık. Platform istediğinde düğüm kendini yükseltir.",
+            "selfUpdateUnknown": "Kendini güncelleme: bu düğüm sürümü tarafından bildirilmiyor.",
+            "selfUpdateFailed": "{name} bilgisayarında kendini güncelleme başarısız oldu ({time}). Komutu kendiniz çalıştırın.",
+            "selfUpdateFailedReason": "Neden: {error}",
+            "updated": "Son kendini güncelleme: {from} sürümünden, {time}."
+        },
+        "computer": {
+            "tabsLabel": "Bilgisayar",
+            "shortcuts": {
+                "title": "Klavye kısayolları",
+                "description": "Bir bilgisayarın sayfasında, bir alana yazmadığınız her an.",
+                "keys": {
+                    "favourite": "Favorilere ekle veya favorilerden kaldır",
+                    "tabs": "Sekmeler arasında geçiş yap (sekme şeridinde)",
+                    "firstLastTab": "İlk veya son sekme (sekme şeridinde)",
+                    "sheet": "Bu kısayolları göster"
+                },
+                "kbd": {
+                    "home": "Home",
+                    "end": "End"
+                }
+            },
+            "menu": {
+                "label": "{name} için diğer işlemler",
+                "rename": "Yeniden adlandır…",
+                "renameLabel": "{name} için yeni ad",
+                "save": "Kaydet",
+                "cancel": "İptal",
+                "renamed": "{name} olarak yeniden adlandırıldı.",
+                "renameFailed": "{name} yeniden adlandırılamadı.",
+                "addFavourite": "Favorilere ekle",
+                "removeFavourite": "Favorilerden kaldır",
+                "favouriteFailed": "Favori değiştirilemedi.",
+                "favouriteAdded": "{name} favorilere eklendi.",
+                "favouriteRemoved": "{name} favorilerden kaldırıldı.",
+                "pause": "Duraklat",
+                "resume": "Sürdür",
+                "paused": "{name} duraklatıldı. Yeni iş durur; sürmekte olan işler tamamlanır.",
+                "resumed": "{name} sürdürüldü.",
+                "pauseFailed": "{name} değiştirilemedi.",
+                "pauseNeedsReturn": "Önce Fleet'e geri alın.",
+                "drain": "Boşalt",
+                "returnToFleet": "Fleet'e geri al",
+                "drainTitle": "{name} boşaltılsın mı?",
+                "drainBody": "{count, plural, =0 {Sürmekte olan iş yok.} one {Sürmekte olan # iş kuyruğa geri bırakılacak.} other {Sürmekte olan # iş kuyruğa geri bırakılacak.}} Bilgisayar kayıtlı kalır.",
+                "drainBodyUnknown": "Sürmekte olan tüm işler kuyruğa geri bırakılacak. Bilgisayar kayıtlı kalır.",
+                "drainCounting": "Sürmekte olan işler sayılıyor…",
+                "drainConfirm": "Boşalt",
+                "drained": "{name} boşaltıldı. {count, plural, =0 {Hiçbir iş bırakılmadı.} one {# iş kuyruğa geri bırakıldı.} other {# iş kuyruğa geri bırakıldı.}}",
+                "returned": "{name} yeniden Fleet'te.",
+                "drainFailed": "{name} boşaltılamadı.",
+                "copyLink": "Bağlantıyı kopyala",
+                "linkCopied": "Bağlantı kopyalandı.",
+                "linkCopyFailed": "Bağlantı kopyalanamadı.",
+                "remove": "Fleet'ten kaldır…",
+                "removeTitle": "{name} Fleet'ten kaldırılsın mı?",
+                "removeBody": "Kaydı silinir; makinedeki hiçbir şeye dokunulmaz. Onaylamak için bilgisayarın adını yazın.",
+                "removeNameLabel": "Bilgisayar adı",
+                "removeConfirm": "Kaldır",
+                "removed": "{name} Fleet'ten kaldırıldı.",
+                "removeFailed": "{name} kaldırılamadı.",
+                "deniedOwnerOnly": "Bunu yalnızca {name} bilgisayarının sahibi yapabilir.",
+                "deniedAskAdmins": "{name} bilgisayarının sahibinden kuruluş yöneticilerine “Yaşam döngüsü” için izin vermesini isteyin.",
+                "deniedAskMembers": "{name} bilgisayarının sahibinden kuruluş üyelerine “Yaşam döngüsü” için izin vermesini isteyin."
+            },
+            "tabs": {
+                "overview": "Genel Bakış",
+                "sessions": "Oturumlar",
+                "desktop": "Masaüstü",
+                "logs": "Günlükler",
+                "services": "Hizmetler",
+                "docker": "Docker",
+                "processes": "Süreçler",
+                "ports": "Portlar",
+                "files": "Dosyalar",
+                "schedules": "Zamanlamalar",
+                "checkouts": "Çalışma kopyaları",
+                "settings": "Ayarlar"
+            },
+            "header": {
+                "newSession": "Yeni oturum",
+                "newSessionArrives": "Yeni oturum {epic} ile gelecek",
+                "desktop": "Masaüstü",
+                "desktopArrives": "Masaüstü {epic} ile gelecek",
+                "uptime": "{duration} süredir açık"
+            },
+            "placeholder": {
+                "notShipped": "{tabId, select, desktop {{tab}} docker {{tab}} other {{tab}}} {epic} ile gelecek.",
+                "switchedOff": "{tabId, select, desktop {{tab}} docker {{tab}} other {{tab}}} bu dağıtımda kapalı.",
+                "consentMissing": "{tab} sekmesini kullanmak için {node} bilgisayarında düğümü {flag} ile başlatın.",
+                "kindCannot": "Bu tür bilgisayarlarda henüz kullanılamıyor.",
+                "copy": "Kopyala",
+                "copied": "Kopyalandı",
+                "copyCommand": "Komutu kopyala",
+                "tracker": "Program takibi"
+            },
+            "overview": {
+                "facts": {
+                    "heading": "Bu bilgisayar hakkında",
+                    "kind": "Tür",
+                    "platform": "Platform",
+                    "version": "Düğüm sürümü",
+                    "cli": "Ajan CLI",
+                    "diskFree": "Boş disk",
+                    "capabilities": "Yetkinlikler",
+                    "enrolled": "Kayıt tarihi",
+                    "unknown": "—",
+                    "none": "Yok"
+                },
+                "kinds": {
+                    "desktopNode": "Masaüstü uygulaması",
+                    "node": "Komut satırı düğümü",
+                    "k8s": "Küme düğümü"
+                }
+            },
+            "settings": {
+                "moreSettings": "Yetkinlik etiketleri, sınırlar, maliyet tavanı ve kimlik bilgisi değiştirme şurada:",
+                "moreSettingsLink": "Bilgisayarlar → Ayrıntılar",
+                "machine": {
+                    "title": "Makine ayarları",
+                    "body": "Yetkinlik etiketleri, kaynak sınırları, günlük maliyet tavanı, düğümün yaşam döngüsü ve kimlik bilgisi: “Bilgisayarlar” sekmesindeki “Ayrıntılar” ile aynı panel.",
+                    "open": "Makine ayarlarını aç"
+                },
+                "policy": {
+                    "heading": "{name} bilgisayarında kim ne yapabilir",
+                    "intro": "{name} size ait. Burada izin vermediğiniz her şey yalnızca size ait kalır.",
+                    "introShared": "{name} kuruluşunuzdaki birine ait. Kimin ne yapabileceğini yalnızca sahibi değiştirebilir.",
+                    "agentsNote": "Ajanlar bir kategoride yalnızca kendi izinleri araca izin verdiğinde ve kategori ajanın sahibini kapsadığında işlem yapar.",
+                    "save": "Kaydet",
+                    "reset": "Değişikliklerden vazgeç",
+                    "saved": "Kaydedildi.",
+                    "failed": "Kimin ne yapabileceği değiştirilemedi.",
+                    "audiences": {
+                        "owner": "Yalnızca ben",
+                        "orgAdmins": "Kuruluş yöneticileri",
+                        "orgMembers": "Kuruluş üyeleri"
+                    },
+                    "families": {
+                        "view": {
+                            "label": "Görüntüleme",
+                            "hint": "Bu bilgisayarı Fleet merkezinde görme ve sayfasını açma"
+                        },
+                        "sessions": {
+                            "label": "Oturumlar",
+                            "hint": "Üzerinde oturum başlatma, izleme ve sonlandırma"
+                        },
+                        "desktop": {
+                            "label": "Masaüstü",
+                            "hint": "Ekranını izleme ve kontrolünü alma"
+                        },
+                        "logs": {
+                            "label": "Günlükler",
+                            "hint": "Günlüklerini okuma"
+                        },
+                        "services": {
+                            "label": "Hizmetler",
+                            "hint": "Hizmetlerini başlatma, durdurma ve yeniden başlatma"
+                        },
+                        "docker": {
+                            "label": "Docker",
+                            "hint": "Container'larını, imajlarını ve Compose projelerini yönetme"
+                        },
+                        "processes": {
+                            "label": "Süreçler",
+                            "hint": "Süreçlerini görme ve onlara sinyal gönderme"
+                        },
+                        "ports": {
+                            "label": "Portlar",
+                            "hint": "Üzerinde çalışan web sunucularını açma"
+                        },
+                        "files": {
+                            "label": "Dosyalar",
+                            "hint": "İzin verilen klasörlerindeki dosyalara göz atma ve dosyaları taşıma"
+                        },
+                        "commands": {
+                            "label": "Komutlar",
+                            "hint": "Üzerinde komut çalıştırma"
+                        },
+                        "schedules": {
+                            "label": "Zamanlamalar",
+                            "hint": "Üzerinde zamanlama oluşturma ve çalıştırma"
+                        },
+                        "checkouts": {
+                            "label": "Çalışma kopyaları",
+                            "hint": "Çalışma kopyalarını klonlama, eşitleme ve düzenleme"
+                        },
+                        "machines": {
+                            "label": "Yaşam döngüsü",
+                            "hint": "Yeniden adlandırma, duraklatma, boşaltma, kaldırma, uyandırma, sanal bilgisayarlar, bulut bilgisayarları, Actions çalıştırıcıları"
+                        }
+                    }
+                }
+            },
+            "notFound": {
+                "title": "Bu bilgisayar burada değil",
+                "body": "Fleet'ten kaldırıldı veya sizinle paylaşılmıyor.",
+                "back": "Fleet'e geri dön"
+            }
+        },
+        "schedules": {
+            "unattendedCredentialNote": "Çalıştırmalar {computer} bilgisayarında, o bilgisayarda ayarlanmış Claude Code veya Codex oturumuyla ya da API anahtarıyla yapılır. Ever Works bunun kopyasını saklamaz. Bu oturumun süresi dolarsa bir sonraki çalıştırma başarısız olur ve biri {computer} bilgisayarında yeniden oturum açana kadar bu zamanlama “Göz atmanız gerekenler” altında görünür.",
+            "agentSessions": {
+                "title": "Ajan oturumları",
+                "row": "{agent} · {cadence}",
+                "next": "sonraki: {when}",
+                "paused": "duraklatıldı",
+                "openTask": "Görevi aç",
+                "costNote": "Her çalıştırma, diğer tüm çalıştırmalar gibi maliyetiyle birlikte “Çalıştırmalar” bölümünde görünür."
+            },
+            "breaker": {
+                "pauseAll": "Tümünü duraklat",
+                "confirm": "{computer} bilgisayarındaki {count, plural, one {# zamanlama} other {# zamanlama}} duraklatılsın mı? {running, plural, =0 {Şu anda çalışan bir şey yok.} one {Sürmekte olan # çalıştırma tamamlanır; yeni bir şey başlamaz.} other {Sürmekte olan # çalıştırma tamamlanır; yeni bir şey başlamaz.}} Hiçbir şey silinmez.",
+                "done": "{computer} bilgisayarında {count, plural, one {# zamanlama} other {# zamanlama}} duraklatıldı.",
+                "undo": "Geri al",
+                "undone": "{count, plural, one {# zamanlama} other {# zamanlama}} sürdürüldü.",
+                "failed": "Bu bilgisayardaki zamanlamalar duraklatılamadı."
+            },
+            "tab": {
+                "zones": "{computer} bilgisayarının saat dilimi {zone} · sizinki {viewerZone}",
+                "zonesUnknown": "{computer} saat dilimini henüz bildirmedi, bu yüzden saatleri UTC olarak gösteriliyor · sizinki {viewerZone}",
+                "new": "Yeni zamanlama",
+                "needsManage": "Zamanlamalar için yönetim açık olmalıdır: {computer} bilgisayarında `ever-works-node start --manage` komutunu çalıştırın.",
+                "unsupportedKind": "Zamanlamalar bu tür düğümlerde henüz kullanılamıyor.",
+                "emptyTitle": "{computer} bilgisayarında zamanlanmış bir şey yok",
+                "emptyExample": "Örneğin: testleri hafta içi her gün 02:00'de çalıştırın veya her 30 dakikada bir tüm çalışma kopyalarında pull yapın.",
+                "noCredits": "Komut zamanlaması sizin bilgisayarınızda çalışır: model jetonu veya kredi harcamaz."
+            },
+            "glyphs": {
+                "active": "Etkin",
+                "running": "Çalışıyor",
+                "paused": "Duraklatıldı",
+                "neverRuns": "Hiç çalışmaz"
+            },
+            "row": {
+                "next": "sonraki: {computer}",
+                "nextTwoZones": "sonraki: {computer} (sizin saatinizle {viewer})",
+                "noNext": "zamanlanmış çalıştırma yok",
+                "running": "çalışıyor",
+                "paused": "siz duraklattınız",
+                "pausedFailures": "Art arda 5 başarısızlıktan sonra duraklatıldı",
+                "last": "son: {status}"
+            },
+            "statuses": {
+                "running": "çalışıyor",
+                "done": "✓",
+                "failed": "✗ başarısız",
+                "timeout": "✗ zaman aşımı",
+                "skippedOverlap": "⊘ atlandı",
+                "skippedOffline": "⊘ atlandı"
+            },
+            "sync": {
+                "synced": "{computer} ile eşitlendi",
+                "pending": "{computer} geri geldiğinde eşitlenecek",
+                "unsupported": "HİÇ ÇALIŞMAZ · {computer} bilgisayarındaki düğümü güncelleyin",
+                "refused": "Bilgisayar bu zamanlamayı reddetti"
+            },
+            "reasons": {
+                "offline": "{computer} çevrimdışı: “Şimdi çalıştır” için çevrimiçi olması gerekir"
+            },
+            "actions": {
+                "runNow": "Şimdi çalıştır",
+                "pause": "Duraklat",
+                "resume": "Sürdür",
+                "edit": "Düzenle",
+                "duplicate": "Çoğalt",
+                "delete": "Sil"
+            },
+            "confirmRun": "“{name}” {computer} bilgisayarında şimdi çalıştırılsın mı? Bunlar gerçek makinelerdir, deneme ortamı değil.",
+            "runStarted": "“{name}” çalışıyor. Zamanlanmış bir sonraki çalıştırmanın saati değişmez.",
+            "confirmDelete": "{computer} bilgisayarındaki “{name}” silinsin mi? Bilgisayarda çalışması durur; {runs, plural, one {# çalıştırması} other {# çalıştırması}} 30 gün boyunca okunabilir.",
+            "errors": {
+                "load": "Bu bilgisayarın zamanlamaları okunamadı.",
+                "run": "Bu zamanlama çalıştırılamadı.",
+                "pause": "Bu zamanlama duraklatılamadı. Hiçbir şey değişmedi.",
+                "resume": "Bu zamanlama sürdürülemedi. Hiçbir şey değişmedi.",
+                "delete": "Bu zamanlama silinemedi. Hiçbir şey değişmedi."
+            },
+            "dialog": {
+                "runs": "Ne çalıştırılacak",
+                "kindCommand": "Komut",
+                "kindAgent": "Ajan oturumu",
+                "agent": "Ajan",
+                "agentReasons": {
+                    "pinnedElsewhere": "başka bir bilgisayara sabitlenmiş",
+                    "notPinned": "bu bilgisayara sabitlenmemiş: ajanın “Yetkinlikler” sekmesinden sabitleyin",
+                    "needsOrganization": "sabitlemek için bir kuruluş gerekir"
+                },
+                "noPinnedAgent": "{computer} bilgisayarına sabitlenmiş ajan yok. Önce bir ajanı kendi “Yetkinlikler” sekmesinden sabitleyin.",
+                "prompt": "İstem",
+                "promptPlaceholder": "acme/api içindeki yeni issue'ları önceliklendir ve etiketle",
+                "provider": "Ajan CLI",
+                "checkout": "Çalışma kopyası",
+                "checkoutHome": "Ana klasör (~)",
+                "credentialTitle": "Bilgisayardaki oturum",
+                "title": "{computer} bilgisayarında yeni zamanlama",
+                "editTitle": "{computer} bilgisayarındaki zamanlamayı düzenle",
+                "copyOf": "{name} (kopya)",
+                "name": "Ad",
+                "namePlaceholder": "Gece testleri",
+                "computer": "Bilgisayar",
+                "notThisKind": "bu tür düğümlerde kullanılamıyor",
+                "keepsTime": "saat dilimi: {zone}",
+                "keepsUtc": "saat dilimini bildirmedi: saatler UTC olarak gösteriliyor",
+                "command": "Komut",
+                "folder": "Klasör",
+                "folderPlaceholder": "ana klasör (~), bir çalışma kopyası veya bir yol",
+                "when": "Ne zaman",
+                "next": "Sonraki:",
+                "twoZones": "{computer} (sizin saatinizle {viewer})",
+                "runsAs": "Makinenin sahibi olarak, onun oturum açma kabuğunda çalışır. Hiçbir şey yazılamaz.",
+                "noCredits": "Model jetonu veya kredi harcamaz.",
+                "sandbox": "Bunlar gerçek makinelerdir, deneme ortamı değil.",
+                "cancel": "İptal",
+                "create": "Oluştur",
+                "save": "Kaydet",
+                "back": "Geri",
+                "createConfirmed": "Zamanlamayı oluştur",
+                "saveConfirmed": "Zamanlamayı kaydet",
+                "failed": "Bu zamanlama kaydedilemedi. Hiçbir şey değişmedi.",
+                "confirmRunsAs": "{shell} içinde, makinenin sahibi olarak, {folder} klasöründe, klavye girişi olmadan çalışır.",
+                "confirmWhen": "Ne zaman: {cadence}, bilgisayarın saatine göre.",
+                "confirm": {
+                    "create": "“{name}” {computer} bilgisayarında zamanlansın mı?",
+                    "update": "“{name}” zamanlamasının {computer} bilgisayarında çalıştırdığı şey değiştirilsin mi?",
+                    "move": "“{name}” {computer} bilgisayarına taşınsın mı?",
+                    "delete": "{computer} bilgisayarındaki “{name}” silinsin mi?",
+                    "run": "“{name}” {computer} bilgisayarında şimdi çalıştırılsın mı?"
+                }
+            },
+            "cadence": {
+                "forms": {
+                    "every": "N dakikada bir",
+                    "hourly": "Her saat",
+                    "daily": "Her gün",
+                    "weekdays": "Hafta içi her gün",
+                    "days": "Belirli günler",
+                    "cron": "Cron (gelişmiş)"
+                },
+                "minutes": "dakika",
+                "at": "saat",
+                "cronLabel": "Cron ifadesi (dakika, saat, gün, ay, haftanın günü)",
+                "daysLabel": "Haftanın günleri",
+                "days": {
+                    "sun": "Paz",
+                    "mon": "Pzt",
+                    "tue": "Sal",
+                    "wed": "Çar",
+                    "thu": "Per",
+                    "fri": "Cum",
+                    "sat": "Cmt"
+                }
+            },
+            "history": {
+                "title": "{computer} bilgisayarındaki çalıştırmalar, en yeniden eskiye (son 30 tanesi orada saklanır)",
+                "loading": "Çalıştırmalar okunuyor…",
+                "empty": "Henüz çalıştırma yok.",
+                "failed": "Çalıştırmalar okunamadı.",
+                "removedComputer": "kaldırılan bir bilgisayar",
+                "twoZones": "{computer} (sizin saatinizle {viewer})",
+                "runNow": "Şimdi çalıştır",
+                "running": "çalışıyor",
+                "timeout": "6 saatin sonunda sonlandırıldı (zaman aşımı)",
+                "failedReason": "başarısız ({reason})",
+                "exit": "çıkış kodu {code}",
+                "output": "çıktı",
+                "fullOutput": "Tam çıktıyı aç",
+                "truncated": "orta kısım bilgisayarda saklanıyor"
+            }
         },
         "commands": {
             "title": "Komut çalıştır",
@@ -15173,6 +15736,211 @@
                 "tryAgain": "Yeniden dene"
             }
         },
+        "services": {
+            "title": "Hizmetler",
+            "family": "hizmetler",
+            "heading": "{count, plural, one {Hizmet (#)} other {Hizmetler (#)}}",
+            "find": "Hizmet bul…",
+            "order": "önce başarısız olanlar · sistem + kullanıcı",
+            "refresh": "Şimdi yenile",
+            "every30s": "30 sn'de bir",
+            "ownerOnly": "{name} bilgisayarının hizmetlerini yalnızca sahibi değiştirebilir.",
+            "noManager": "{name} bilgisayarında Ever Works'ün anladığı bir hizmet yöneticisi yok. “Süreçler” ve “Docker” sekmeleri yine de çalışır.",
+            "empty": "{name} bilgisayarında Ever Works'ün listeleyebileceği hizmet yok.",
+            "noMatch": "Eşleşen hizmet yok.",
+            "listError": "{name} bilgisayarındaki {manager} hizmetleri listelenemedi: “{message}”",
+            "userScope": "(kullanıcı)",
+            "working": "işleniyor…",
+            "exited": "{code} koduyla çıktı",
+            "atBoot": "sistem açılışında",
+            "atLogin": "oturum açılışında",
+            "manual": "elle",
+            "more": "{name} için diğer işlemler",
+            "enableAtBoot": "Sistem açılışında başlat",
+            "disableAtBoot": "Sistem açılışında başlamasın",
+            "log": "Günlük",
+            "copyName": "Birim adını kopyala",
+            "copied": "{name} kopyalandı.",
+            "copyFailed": "Kopyalanamadı.",
+            "thisNodeTooltip": "Bu, Ever Works düğümünün kendisidir. Ever Works onu buradan durdurmaz.",
+            "riskTooltip": "Bunu durdurmak {name} bilgisayarının Ever Works bağlantısını kesebilir.",
+            "stillWorking": "{name} hâlâ değişiyor; tamamlandığında listede görünecek.",
+            "done": "{action}: {name} şu anda {state}.",
+            "actionFailed": "Bu işlem bilgisayarda başarısız oldu.",
+            "actionFailedWith": "Bu işlem başarısız oldu: {hint}",
+            "act": {
+                "start": "Başlat",
+                "stop": "Durdur",
+                "restart": "Yeniden başlat",
+                "enable": "Sistem açılışında başlat",
+                "disable": "Sistem açılışında başlamasın"
+            },
+            "risk": {
+                "node": "bu düğüm",
+                "network": "ağ",
+                "ssh": "uzaktan erişim",
+                "vpn": "özel ağ",
+                "docker": "Docker"
+            },
+            "states": {
+                "running": "çalışıyor",
+                "failed": "başarısız",
+                "inactive": "etkin değil",
+                "activating": "başlatılıyor…",
+                "deactivating": "durduruluyor…",
+                "unknown": "bilinmiyor"
+            },
+            "columns": {
+                "name": "Ad",
+                "state": "Durum",
+                "since": "Ne zamandır · açılış",
+                "cpu": "CPU",
+                "memory": "Bellek",
+                "actions": "İşlemler"
+            },
+            "dialog": {
+                "title": "{action}: {machine} bilgisayarındaki {name}?",
+                "enableTitle": "{name}, {machine} bilgisayarı açılırken başlatılsın mı?",
+                "disableTitle": "{name} artık {machine} bilgisayarı açılırken başlatılmasın mı?",
+                "restartBody": "{name} kısa bir süre kullanılamayacak.",
+                "stopBody": "{name}, biri onu tekrar başlatana kadar çalışmaz."
+            }
+        },
+        "processes": {
+            "title": "Süreçler",
+            "family": "süreçler",
+            "busiest": "Süreçler · {count} süreçten CPU kullanımı en yüksek olanlar",
+            "largest": "Süreçler · {count} süreçten bellek kullanımı en yüksek olanlar",
+            "find": "Süreç bul…",
+            "sortBy": "Sıralama ölçütü",
+            "every5s": "5 sn'de bir",
+            "ownerOnly": "{name} bilgisayarının süreçlerini yalnızca sahibi durdurabilir.",
+            "stop": "Durdur",
+            "kill": "Zorla sonlandır",
+            "stopping": "durduruluyor…",
+            "stillRunning": "hâlâ çalışıyor: zorla sonlandırılsın mı?",
+            "stillRunningHint": "“Durdur” komutundan {seconds} saniye sonra hâlâ çalışan süreç için “Zorla sonlandır” seçeneği sunulur.",
+            "gone": "{name} ({pid}) durdu.",
+            "signalFailed": "Sinyal gönderilemedi.",
+            "signalFailedWith": "Sinyal gönderilemedi: {hint}",
+            "protectedNode": "bu düğüm",
+            "protectedInit": "buradan olmaz",
+            "columns": {
+                "pid": "PID",
+                "name": "Ad",
+                "cpu": "CPU",
+                "memory": "Bellek",
+                "owner": "Sahip",
+                "runtime": "Çalışma süresi",
+                "command": "Komut",
+                "actions": "İşlemler"
+            },
+            "gpu": {
+                "title": "GPU'lar",
+                "label": "GPU",
+                "numbered": "GPU {index}",
+                "shared": "{memory} paylaşımlı",
+                "utilizationUnavailable": "kullanım bilgisi yok"
+            },
+            "dialog": {
+                "stopTitle": "{machine} bilgisayarındaki {name} ({pid}) sürecine SIGTERM gönderilsin mi?",
+                "killTitle": "{machine} bilgisayarındaki {name} ({pid}) sürecine SIGKILL gönderilsin mi?",
+                "killBody": "Süreç, çalışmasını kaydedemez."
+            }
+        },
+        "ports": {
+            "title": "{name} üzerindeki sunucular",
+            "live": "canlı ({seconds} sn)",
+            "openAPort": "Port aç…",
+            "openAPortLabel": "İzlenecek port",
+            "openAPortAdd": "İzle",
+            "openAPortInvalid": "Port, 1 ile 65535 arasında bir sayıdır.",
+            "waiting": "sunucu bekleniyor…",
+            "watchLive": "İzleniyor: bir sunucu başladığında satır canlıya döner.",
+            "removeWatch": ":{port} portunu izlemeyi bırak",
+            "stopped": "durdu",
+            "localOnly": "yalnızca {name} bilgisayarının kendisinde",
+            "noTitle": "(başlık yok)",
+            "https": "https",
+            "noHttpAnswer": "HTTP yanıtı yok",
+            "otherPorts": "{count, plural, one {# diğer port} other {# diğer port}}",
+            "systemPorts": "{count, plural, one {# sistem portu (gizli)} other {# sistem portu (gizli)}}",
+            "show": "göster",
+            "hide": "gizle",
+            "open": "Aç",
+            "openMenu": ":{port} için açma seçenekleri",
+            "rowMenu": ":{port} için diğer işlemler",
+            "openOnDesktop": "Masaüstünde aç",
+            "openInPreview": "Önizleme tarayıcısında aç",
+            "copyAddress": "Adresi kopyala",
+            "copied": "Adres kopyalandı",
+            "showInProcesses": "Süreçler'de göster",
+            "showInDocker": "Docker'da göster",
+            "openedDesktop": "{url}, {name} bilgisayarının varsayılan tarayıcısında açıldı.",
+            "watchDesktop": "Masaüstünü izle",
+            "openFailed": ":{port} açılamadı",
+            "noOpen": "{name} bilgisayarının sunucularını yalnızca sahibi açabilir",
+            "reasons": {
+                "attendMissing": "canlı izleme kapalı: orada {command} komutunu çalıştırın",
+                "desktopFamily": "{name} masaüstünü kontrol etme izniniz yok",
+                "noDesktop": "{name} bilgisayarında düğümün tarayıcı açabileceği bir masaüstü yok",
+                "previewOff": "Önizleme tarayıcısı {name} için kapalı: Ayarlar'dan açın",
+                "noBrowser": "{name} bilgisayarında tarayıcı bulunamadı. Oraya Chrome, Edge veya Chromium kurun ya da düğüme hangi tarayıcıyı kullanacağını belirtin.",
+                "portsFamily": "{name} bilgisayarının sunucularını yalnızca sahibi açabilir"
+            },
+            "states": {
+                "loading": "{name} bilgisayarına hangi portların dinlendiği soruluyor…",
+                "slow": "{name} henüz yanıt vermedi.",
+                "empty": "{name} bilgisayarında dinlenen port yok. Bir sunucu başlatın veya izlemek için bir port yazın.",
+                "error": "{name} bilgisayarındaki portlar listelenemedi",
+                "offline": "{name} bağlı değil",
+                "consentMissing": "Portlar için {name} bilgisayarında makine yönetiminin açık olması gerekir",
+                "permissionDenied": "{name} bilgisayarının portlarını görme izniniz yok",
+                "unsupported": "{name} portlarını henüz listeleyemiyor",
+                "killSwitch": "Fleet durduruldu: durdurma kaldırılana kadar hiçbir şey açılamaz",
+                "lastKnown": "Okunan son liste gösteriliyor.",
+                "tryAgain": "Yeniden dene"
+            },
+            "preview": {
+                "title": "Önizleme · {name} · :{port} · önizleme profili",
+                "live": "CANLI",
+                "refresh": "Görüntüyü yenile",
+                "close": "Önizlemeyi kapat",
+                "connecting": "{name} bilgisayarında önizleme tarayıcısı başlatılıyor…",
+                "driving": "{name} bilgisayarındaki önizleme tarayıcısının kontrolü sizde. Bu tarayıcı size ait: hiçbir ajan bu profili kullanmaz.",
+                "endsIn": "Siz ayrıldığınızda veya {time} sonra sona erer.",
+                "ended": "Bu önizleme sona erdi. Listeden yeniden açın.",
+                "a11y": "{name} bilgisayarındaki :{port} önizlemesi"
+            },
+            "servers": {
+                "title": "Sunucular",
+                "otherPorts": "{count, plural, one {# diğer port} other {# diğer port}}",
+                "open": "“Portlar” sekmesini aç"
+            },
+            "settings": {
+                "title": "Önizleme tarayıcısı",
+                "body": "“Aç” düğmesinin, sayfayı bu bilgisayarda hiçbir ajanın kullanmadığı bir tarayıcı profilinde göstermesini sağlar.",
+                "saved": "Kaydedildi.",
+                "failed": "Önizleme tarayıcısı açılamadı veya kapatılamadı."
+            },
+            "tunnel": {
+                "button": "Tarayıcımda önizle",
+                "previewing": "önizleniyor",
+                "timeLeft": "{time} kaldı",
+                "requests": "{count, plural, one {# istek} other {# istek}}",
+                "reopen": "Aç",
+                "close": "Önizlemeyi kapat",
+                "copyLink": "Bağlantıyı kopyala",
+                "copied": "Bağlantı kopyalandı: yalnızca bu tarayıcıda açılır",
+                "limit": "Zaten 4 açık önizlemeniz var. Birini kapatın.",
+                "limitRow": ":{port} ({left} kaldı)",
+                "failed": "Önizleme açılamadı",
+                "openedByAgent": "bir ajan tarafından sizin için açıldı"
+            },
+            "watch": "İzle",
+            "watchStopped": "{name} bilgisayarındaki :{port} sunucusu durdu",
+            "dismiss": "Kapat"
+        },
         "logs": {
             "palette": "{name} üzerindeki günlükler",
             "groups": {
@@ -15268,6 +16036,327 @@
                 "region": "Günlük: {source}",
                 "following": "Takip ediliyor",
                 "paused": "Duraklatıldı, {count} yeni satır"
+            }
+        },
+        "operations": {
+            "cancelled": "{title}: durduruldu",
+            "interrupted": "{title}: tamamlanmadan bilgisayarın bağlantısı koptu",
+            "failed": "{title}: başarısız: {hint}",
+            "reconnecting": "Yeniden bağlanıyor…",
+            "stop": "Durdur",
+            "retry": "Yeniden dene",
+            "dismiss": "Kapat"
+        },
+        "docker": {
+            "title": "Docker",
+            "family": "Docker",
+            "tabs": {
+                "containers": "Container'lar ({count})",
+                "images": "İmajlar ({count})",
+                "compose": "Compose"
+            },
+            "runContainer": "Container çalıştır",
+            "run": "Çalıştır",
+            "pull": "Çek",
+            "pullLabel": "Çekilecek imaj",
+            "removeUnused": "Kullanılmayanları kaldır",
+            "removeUnusedCount": "Kullanılmayanları kaldır ({count} · {size})",
+            "logs": "Günlükler",
+            "working": "işleniyor…",
+            "ownerOnly": "{name} bilgisayarının container'larını ve imajlarını yalnızca sahibi değiştirebilir.",
+            "notInstalled": "{name} bilgisayarında Docker kurulu değil.",
+            "installLink": "Docker nasıl kurulur",
+            "daemonDown": "{name} bilgisayarında Docker kurulu ama çalışmıyor.",
+            "startDocker": "Docker'ı “Hizmetler” sekmesinden başlat",
+            "noContainers": "{name} bilgisayarında henüz container yok.",
+            "done": "{action}: {name}.",
+            "actionFailed": "Bu işlem bilgisayarda başarısız oldu.",
+            "actionFailedWith": "Bu işlem başarısız oldu: {hint}",
+            "running": "{name} bilgisayarında {image} çalıştırılıyor",
+            "ran": "{image} çalıştırıldı",
+            "pulling": "{ref}, {name} bilgisayarına çekiliyor",
+            "pulled": "{ref} çekildi",
+            "pruning": "{name} bilgisayarındaki kullanılmayan imajlar kaldırılıyor",
+            "pruned": "Kullanılmayan imajlar kaldırıldı",
+            "nothingToRemove": "Kaldırılacak bir şey yok: {name} bilgisayarındaki tüm imajlar kullanımda.",
+            "imageRemoved": "{name} kaldırıldı.",
+            "act": {
+                "start": "Başlat",
+                "stop": "Durdur",
+                "restart": "Yeniden başlat",
+                "remove": "Kaldır"
+            },
+            "columns": {
+                "name": "Ad",
+                "image": "İmaj",
+                "state": "Durum",
+                "ports": "Portlar",
+                "cpu": "CPU",
+                "memory": "Bellek",
+                "project": "Compose",
+                "actions": "İşlemler"
+            },
+            "images": {
+                "empty": "{name} bilgisayarında imaj yok.",
+                "usedBy": "kullanan: {count}",
+                "unused": "kullanılmıyor",
+                "inUseHint": "Bu imajı bir container kullanıyor; önce container'ı kaldırın.",
+                "columns": {
+                    "tag": "İmaj",
+                    "id": "Kimlik",
+                    "size": "Boyut",
+                    "age": "Yaş",
+                    "used": "Kullanımda"
+                }
+            },
+            "dialog": {
+                "title": "{action}: {machine} bilgisayarındaki {name}?",
+                "removeBody": "Container kaldırılır. Anonim birimleri korunur; adlandırılmış birimler buradan asla kaldırılmaz.",
+                "pullTitle": "{ref}, {machine} bilgisayarına çekilsin mi?",
+                "removeImageTitle": "{name}, {machine} bilgisayarından kaldırılsın mı?",
+                "pruneTitle": "Kullanılmayan tüm imajlar {machine} bilgisayarından kaldırılsın mı?",
+                "pruneBody": "Hiçbir container'ın kullanmadığı {count} imaj ({size}) kaldırılır."
+            },
+            "runDialog": {
+                "title": "{name} bilgisayarında container çalıştır",
+                "pullsNote": "İmaj henüz {name} bilgisayarında yoksa çekilir.",
+                "image": "İmaj",
+                "name": "Ad",
+                "ports": "Portlar (ana makine → container)",
+                "hostPort": "Ana makine portu",
+                "containerPort": "Container portu",
+                "addPort": "Port ekle",
+                "env": "Ortam değişkenleri",
+                "envNote": "Değerler asla saklanmaz ve bir daha gösterilmez.",
+                "envName": "Ad",
+                "envValue": "Değer",
+                "addEnv": "Değişken ekle",
+                "volumes": "Birimler",
+                "volumesNote": "Adlandırılmış bir birim veya {name} bilgisayarının paylaşılan klasörlerinin altındaki bir klasör.",
+                "volumeSource": "Birim veya klasör",
+                "volumeTarget": "Container içindeki yol",
+                "readOnly": "salt okunur",
+                "addVolume": "Birim ekle",
+                "restart": "Yeniden başlatma politikası",
+                "command": "Komut",
+                "preview": "Çalıştırılacak komut",
+                "removeRow": "Bu satırı kaldır",
+                "cancel": "İptal",
+                "run": "Çalıştır"
+            },
+            "compose": {
+                "loading": "Compose projeleri okunuyor…",
+                "empty": "{name} bilgisayarında Compose projesi yok.",
+                "projects": "Compose projeleri",
+                "pick": "Hizmetlerini görmek için bir proje seçin.",
+                "filesMissing": "dosyalar eksik",
+                "filesMissingHint": "Bu projenin Compose dosyaları artık yok; yalnızca “Kapat” kullanılabilir.",
+                "picture": "Şema",
+                "list": "Liste",
+                "logs": "Günlükler",
+                "pictureLabel": "{count} hizmetin ve aralarındaki bağımlılıkların şeması",
+                "act": {
+                    "up": "Ayağa kaldır",
+                    "down": "Kapat",
+                    "restart": "Yeniden başlat",
+                    "pull": "Çek"
+                },
+                "dialog": {
+                    "up": "{name}, {machine} bilgisayarında ayağa kaldırılsın mı?",
+                    "down": "{name}, {machine} bilgisayarında kapatılsın mı?",
+                    "restart": "{name}, {machine} bilgisayarında yeniden başlatılsın mı?",
+                    "pull": "{name} imajları {machine} bilgisayarına çekilsin mi?",
+                    "downKeeps": "Projenin {count} container'ı ve ağı kaldırılır. Adlandırılmış birimler ({volumes}) korunur.",
+                    "downKeepsNone": "Projenin {count} container'ı ve ağı kaldırılır. Adlandırılmış birimler buradan asla kaldırılmaz."
+                },
+                "running": {
+                    "up": "{name}, {machine} bilgisayarında ayağa kaldırılıyor",
+                    "down": "{name}, {machine} bilgisayarında kapatılıyor",
+                    "restart": "{name}, {machine} bilgisayarında yeniden başlatılıyor",
+                    "pull": "{name} imajları {machine} bilgisayarına çekiliyor"
+                },
+                "done": {
+                    "up": "{name} çalışıyor",
+                    "down": "{name} kapatıldı",
+                    "restart": "{name} yeniden başlatıldı",
+                    "pull": "{name} imajları çekildi"
+                },
+                "edge": {
+                    "grey": "{from}, {to} hizmetine bağımlı",
+                    "amber": "{from}, {to} hizmetinin sağlıklı olmasını bekliyor",
+                    "red": "{from}, çalışmayan {to} hizmetine bağımlı"
+                },
+                "state": {
+                    "absent": "oluşturulmadı",
+                    "stopped": "durdu"
+                },
+                "columns": {
+                    "service": "Hizmet",
+                    "image": "İmaj",
+                    "state": "Durum",
+                    "health": "Sağlık",
+                    "ports": "Portlar",
+                    "volumes": "Birimler",
+                    "networks": "Ağlar"
+                }
+            },
+            "runsHere": {
+                "title": "Burada çalışanlar",
+                "open": "Docker"
+            },
+            "shell": {
+                "label": "İçinde kabuk aç",
+                "failed": "Kabuk başlatılamadı.",
+                "failedWith": "Kabuk başlatılamadı: {hint}"
+            }
+        },
+        "virtual": {
+            "menu": {
+                "addItem": "Yeni sanal bilgisayar…",
+                "newOnHost": "Yeni sanal bilgisayar…",
+                "noHost": "Fleet'inizde henüz sanal bilgisayar barındırabilecek bir bilgisayar yok: Docker bulunan ve düğümü --manage ile başlatılmış bir Linux veya macOS bilgisayarı gerekir"
+            },
+            "create": {
+                "title": "Yeni sanal bilgisayar",
+                "description": "Container, ana makinesinin çekirdeğini paylaşır ve yaklaşık bir dakikada hazır olur. Kendisini ayrı bir bilgisayar olarak kaydeder.",
+                "name": "Ad",
+                "nameHint": "2–39 karakter: küçük harf, rakam ve kısa çizgi",
+                "system": "Sistem",
+                "groupVm": "Sanal makine (VM)",
+                "groupContainer": "Container",
+                "host": "Ana makine",
+                "chooseForMe": "Benim için seç",
+                "chooseForMeNamed": "Benim için seç: {name}",
+                "hostLine": "{name}: {memory} boş bellek, {disk} boş disk alanı",
+                "cpus": "CPU sayısı",
+                "memory": "Bellek",
+                "disk": "Disk",
+                "theHost": "ana makine",
+                "noteContainer": "Container, {host} ile aynı çekirdeği paylaşır ve içinde systemd yoktur. CPU, bellek ve disk için {host} kaynaklarını kullanır; ücret alınmaz ve kredi harcanmaz. Yaklaşık bir dakikada hazır olur. Kendisini ayrı bir bilgisayar olarak kaydedecektir.",
+                "noteVm": "Windows yaklaşık 6 GB indirir ve 15–30 dakikada kendini kurar. Windows içinde bir ürün anahtarı ekleyene kadar etkinleştirilmemiş olarak kalır. Hesap parolası {host} üzerinde oluşturulur ve yalnızca orada saklanır.",
+                "cancel": "İptal",
+                "createContainer": "Container oluştur",
+                "createVm": "Sanal makine oluştur",
+                "created": "{name}, {host} üzerinde oluşturuluyor",
+                "failed": "Sanal bilgisayar oluşturulamadı.",
+                "loadFailed": "Onu barındırabilecek bilgisayarlar okunamadı."
+            },
+            "reasons": {
+                "offline": "{name} çevrimdışı",
+                "consentMissing": "Yönetim kapalı: {name} bilgisayarında düğümü --manage ile başlatın",
+                "noDocker": "{name} bilgisayarında Docker bulunamadı",
+                "noKvm": "Windows sanal makineleri için Linux x86-64 ana makinede /dev/kvm gerekir",
+                "windowsHost": "{name} sanal bilgisayar barındıramaz",
+                "isVirtual": "{name} barındıramaz: kendisi bir sanal bilgisayar",
+                "limit": "{name} zaten {limit} sanal bilgisayar barındırıyor",
+                "unsupportedArch": "{name} bilgisayarının işlemcisinde kullanılamaz",
+                "desktopNode": "Bu tür düğümlerde henüz kullanılamıyor",
+                "permissionDenied": "Yalnızca {name} sahibi, üzerinde bilgisayar oluşturabilir",
+                "notUpgraded": "{name} üzerinde sanal bilgisayar oluşturmak için oradaki Ever Works düğümünü güncelleyin",
+                "noWindowsImage": "{name} bilgisayarında yapılandırılmış bir Windows kurulum imajı yok"
+            },
+            "progress": {
+                "label": "İlerleme",
+                "queued": "ana makine bekleniyor",
+                "pullingImage": "imaj çekiliyor",
+                "downloadingWindows": "Windows indiriliyor",
+                "installing": "kuruluyor",
+                "firstBoot": "ilk açılış",
+                "starting": "başlatılıyor",
+                "installingRuntime": "düğümün çalışma ortamı kuruluyor",
+                "enrolling": "kaydediliyor",
+                "online": "çevrimiçi"
+            },
+            "state": {
+                "creating": "oluşturuluyor",
+                "installing": "kuruluyor",
+                "enrolling": "kaydediliyor",
+                "starting": "başlatılıyor",
+                "running": "çevrimiçi",
+                "stopping": "durduruluyor",
+                "stopped": "durduruldu",
+                "failed": "başarısız",
+                "notEnrolled": "kuruldu ama kaydedilmedi",
+                "gone": "artık yok",
+                "destroying": "yok ediliyor"
+            },
+            "row": {
+                "size": "{cpus} CPU · {memory} GB",
+                "sizeWithDisk": "{cpus} CPU · {memory} GB · {disk} GB",
+                "notActivated": "etkinleştirilmedi",
+                "failed": "Başarısız: {reason}",
+                "gone": "Çevrimdışı: container'ı {host} üzerinde artık yok",
+                "notEnrolled": "Oluşturuldu ama hiç kaydedilmedi. Kaydı yeniden deneyin veya bilgisayarı yok edin."
+            },
+            "runsHere": {
+                "freeMemory": "Boş bellek {free} ({reserved} sanal bilgisayarlara ayrılmış)"
+            },
+            "power": {
+                "start": "Başlat",
+                "stop": "Durdur",
+                "starting": "{name} başlatılıyor",
+                "stopping": "{name} durduruluyor",
+                "stoppingVm": "{name} durduruluyor: Windows'un en fazla 2 dakikası var",
+                "stopTitle": "{name} durdurulsun mu?",
+                "stopBody": "Container 10 saniye içinde durur. Üzerindeki oturumlar sona erer.",
+                "stopBodyVm": "Windows'tan kapanması istenir ve en fazla 2 dakika süre verilir. Üzerindeki oturumlar sona erer.",
+                "retryEnrollment": "Kaydı yeniden dene",
+                "retrying": "{name} için yeni bir kayıt jetonu veriliyor",
+                "failed": "Bu işlem başarısız oldu.",
+                "notAllowed": "Yalnızca {name} sahibi, üzerindeki bilgisayarları değiştirebilir"
+            },
+            "destroy": {
+                "button": "Yok et…",
+                "title": "{name} yok edilsin mi?",
+                "body": "Container ve diski, {host} üzerindeki düğümün veri klasöründen silinir. Bu işlem geri alınamaz. İş geçmişi saklanır.",
+                "bodyVm": "Sanal makine ve diski, {host} üzerindeki düğümün veri klasöründen silinir. Bu işlem geri alınamaz. İş geçmişi saklanır.",
+                "confirm": "Yok et",
+                "started": "{name} yok ediliyor"
+            },
+            "password": {
+                "button": "Parolayı kopyala",
+                "title": "{name} için parola",
+                "description": "Sanal makine oluşturulurken {host} üzerinde üretildi ve yalnızca orada saklanıyor. Parolanın gösterilmesi denetim günlüğüne kaydedilir.",
+                "reveal": "Bir kez göster",
+                "show": "Göster",
+                "hide": "Gizle",
+                "copy": "Kopyala",
+                "copied": "Parola kopyalandı",
+                "copyFailed": "Parola kopyalanamadı.",
+                "hidesIn": "{seconds} sn içinde gizlenecek",
+                "close": "Kapat",
+                "failed": "Parola gösterilemedi."
+            },
+            "resize": {
+                "button": "Yeniden boyutlandır…",
+                "title": "{name} bilgisayarını yeniden boyutlandır",
+                "description": "Yeni boyut, bir sonraki başlatılışında geçerli olur.",
+                "cpus": "CPU sayısı",
+                "memory": "Bellek",
+                "cancel": "İptal",
+                "apply": "Yeniden boyutlandır",
+                "started": "{name} yeniden boyutlandırılıyor",
+                "failed": "Yeniden boyutlandırılamadı."
+            },
+            "rebuild": {
+                "button": "Yeniden oluştur…",
+                "title": "{name} yeniden oluşturulsun mu?",
+                "body": "Container, güncel imajdan yeniden oluşturulur. Ana klasörü ve Fleet kaydı korunur; üzerindeki oturumlar sona erer.",
+                "confirm": "Yeniden oluştur",
+                "started": "{name} yeniden oluşturuluyor"
+            },
+            "watch": {
+                "button": "Kurulumu izle",
+                "opened": "Kurulum programının ekranı {host} üzerinde açıldı",
+                "failed": "Kurulum programının ekranı açılamadı."
+            },
+            "activation": {
+                "note": "Windows içinde bir ürün anahtarı ekleyene kadar Windows etkinleştirilmemiş olarak kalır. Ever Works anahtar sağlamaz."
+            },
+            "palette": {
+                "newVirtual": "Yeni sanal bilgisayar",
+                "start": "{name} bilgisayarını başlat",
+                "stop": "{name} bilgisayarını durdur"
             }
         },
         "files": {
@@ -15421,6 +16510,358 @@
                 "started": "{node} bilgisayarına {count, plural, one {# öğe} other {# öğe}} kopyalanıyor…"
             }
         },
+        "desktop": {
+            "paste": {
+                "allow": "Bu masaüstüne yapıştırmaya izin ver",
+                "open": "Metin yapıştır…",
+                "shortcut": "Ctrl/⌘+Shift+V",
+                "takeControlFirst": "Önce kontrolü alın",
+                "switchOnFirst": "Önce bu masaüstü için yapıştırmayı açın",
+                "pasted": "{node} bilgisayarına {size} yapıştırıldı.",
+                "title": "{node} bilgisayarına metin yapıştır",
+                "body": "Metin, {node} ekranında odak neredeyse oraya gider. O bilgisayardan hiçbir şey geri okunmaz.",
+                "textLabel": "Yapıştırılacak metin",
+                "size": "{size} / {cap}",
+                "reread": "Panomu yeniden oku",
+                "secret": "Bu metin gizli bir bilgi içeriyor gibi görünüyor. Yalnızca {node} bilgisayarına gönderilir ve asla saklanmaz.",
+                "tooLarge": "Tek seferde en fazla 256 KB metin yapıştırılabilir",
+                "clipboardDenied": "Tarayıcı panonuzu paylaşmadı. Bunun yerine metni kutuya yapıştırın.",
+                "cancel": "İptal",
+                "paste": "Yapıştır",
+                "failed": "Yapıştırma başarısız oldu"
+            },
+            "checking": "{name} masaüstüne bakılıyor…",
+            "watch": "Masaüstünü izle",
+            "opening": "Açılıyor…",
+            "watchHint": "{name} bilgisayarının tüm ekranını gösterir: her pencere, sistem çubukları ve işaretçi. İzlemek {name} bilgisayarında hiçbir şeyi duraklatmaz ve kredi harcamaz.",
+            "connecting": "Görünüm uyandırılıyor… {name} bilgisayarından görüntü isteniyor.",
+            "stalled": "Yayın takıldı: yeni bir görüntü bekleniyor",
+            "ended": "Yayın durdu. Bilgisayar meşgul veya uyku modunda olabilir.",
+            "reconnect": "Yeniden bağlan",
+            "refresh": "Görüntüyü yenile",
+            "end": "Görünümü sonlandır",
+            "live": "CANLI",
+            "strip": "{name} · Masaüstü · Ekran {index} / {count} · {quality}",
+            "noCredits": "Bu görünüm kredi harcamaz.",
+            "bandwidth": "Kullanılan bant genişliği: {amount}",
+            "status": {
+                "watching": "İzleniyor: {name} bilgisayarında hiçbir şey duraklatılmadı."
+            },
+            "quality": {
+                "label": "Kalite",
+                "sharp": "Keskin",
+                "smooth": "Akıcı",
+                "steady": "Kararlı"
+            },
+            "displays": {
+                "label": "Ekran",
+                "option": "Ekran {index} · {name} · {size}",
+                "primary": "birincil",
+                "virtual": "sanal",
+                "remembered": "{name} için seçiminiz hatırlanır.",
+                "fellBack": "Seçtiğiniz ekran artık yok: {current} gösteriliyor."
+            },
+            "helper": {
+                "reducedTrust": "Azaltılmış güven: {name} bilgisayarındaki ekran yardımcısı karma değeriyle sabitlenmiş, imzalı değil.",
+                "fingerprint": "Parmak izi {prefix}…",
+                "unpublished": "Bu, bilgisayar sahibinin kendisinin onayladığı bir derleme.",
+                "signedAvailable": "Onun için imzalı bir yardımcı mevcut. O bilgisayarda şunu çalıştırın:"
+            },
+            "stage": {
+                "label": "{name} masaüstü, izleniyor"
+            },
+            "errors": {
+                "generic": "Masaüstü gösterilemedi. Birazdan yeniden deneyin."
+            },
+            "unavailable": {
+                "killSwitch": {
+                    "title": "Tüm bilgisayarlar durduruldu",
+                    "body": "Fleet durdurması açık. Masaüstlerini yeniden göstermek için Ayarlar → Fleet bölümünden kaldırın."
+                },
+                "kindUnsupported": {
+                    "title": "Bu bilgisayar türünde henüz kullanılamıyor",
+                    "body": "Masaüstü uygulaması ekranını burada henüz gösteremiyor."
+                },
+                "offline": {
+                    "title": "{name} çevrimdışı",
+                    "body": "Son iletişim: {lastSeen}."
+                },
+                "consentMissing": {
+                    "title": "{name} bilgisayarında canlı izleme kapalı",
+                    "body": "{name} bilgisayarında düğümü --attend ile başlatın. {name} bilgisayarında şunu çalıştırın:"
+                },
+                "permissionDenied": {
+                    "title": "{name} ekranını yalnızca bilgisayarın sahibi görebilir",
+                    "body": "Sahibinden kuruluş üyelerine masaüstü için izin vermesini isteyin."
+                },
+                "waylandUnsupported": {
+                    "title": "{name} Wayland kullanıyor",
+                    "body": "Masaüstü görünümü için X11 oturumu gerekir; Wayland henüz desteklenmiyor."
+                },
+                "helperMissing": {
+                    "title": "{name} masaüstünü henüz gösteremiyor",
+                    "body": "Ekran yardımcısı bu bilgisayarda kurulu değil. {name} bilgisayarında şunu çalıştırın:"
+                },
+                "helperUnadmitted": {
+                    "title": "Ekran yardımcısı {name} bilgisayarında onayınızı bekliyor",
+                    "body": "Onu doğrudan {name} bilgisayarında onaylayın. Orada şunu çalıştırın:"
+                },
+                "helperUntrusted": {
+                    "title": "{name} bilgisayarındaki ekran yardımcısı, siz onayladıktan sonra değişti",
+                    "body": "Siz yeniden onaylayana kadar hiçbir şey başlamaz. {name} bilgisayarında kontrol edin:"
+                },
+                "noDisplaySession": {
+                    "title": "{name} bilgisayarında kimse oturum açmadı",
+                    "body": "Masaüstünü göstermek için orada oturum açın."
+                },
+                "permissionScreenRecording": {
+                    "title": "{name} ekran kaydına izin vermedi",
+                    "body": "İzin doğrudan {name} bilgisayarında verilmelidir. Karma değeriyle sabitlenmiş bir yardımcı, her güncellemeden sonra yeniden izin ister."
+                },
+                "linkUnavailable": {
+                    "title": "{name} şu anda bağlı değil",
+                    "body": "Kendiliğinden yeniden bağlanır; birazdan yeniden deneyin."
+                },
+                "settingsOn": "{name} bilgisayarında: {path} → ever-works-screen için izin verin.",
+                "browserStill": "Bu bilgisayarda ajanın tarayıcısını izlemeye devam edebilirsiniz.",
+                "copy": "Kopyala",
+                "copied": "Kopyalandı",
+                "tryAgain": "Yeniden dene",
+                "never": "hiçbir zaman"
+            },
+            "control": {
+                "you": "SİZ",
+                "status": {
+                    "watching": "İzleniyor: {name} bilgisayarında hiçbir şey duraklatılmadı.",
+                    "controlling": "{name} bilgisayarının kontrolü sizde.",
+                    "other": "{name} bilgisayarının kontrolü başka birinde."
+                },
+                "take": "Kontrolü al",
+                "request": "Kontrol iste",
+                "requestWaiting": "İstendi: bekleniyor {countdown}",
+                "giveBack": "Kontrolü geri ver",
+                "extend": "Süreyi uzat",
+                "keepControl": "Kontrolü koru",
+                "handOver": "Kontrolü devret",
+                "idleIn": "Giriş olmazsa kontrol {countdown} içinde geri verilir",
+                "idleWarning": "Kontrol {countdown} içinde geri verilecek: hiçbir şey yazılmadı veya tıklanmadı.",
+                "incoming": "Birisi {name} bilgisayarının kontrolünü istiyor.",
+                "autoDeclines": "İstek {countdown} içinde kendiliğinden reddedilir.",
+                "notInAudience": "{name} bilgisayarını izleyebilirsiniz, ancak sahibi onu kontrol etmenize izin vermedi.",
+                "blocked": "Bilgisayara gönderilmez: {list}",
+                "confirm": {
+                    "title": "{name} bilgisayarının kontrolü alınsın mı?",
+                    "body": "Fareniz ve klavyeniz {name} bilgisayarını yönetecek. İzleyen herkes bunu görür ve {name} onu kimin kontrol ettiğini gösterir. 10 dakika boyunca giriş olmazsa veya Escape tuşuna iki kez basarsanız kontrol geri verilir.",
+                    "yes": "Kontrolü al",
+                    "no": "İptal"
+                },
+                "refused": {
+                    "blockedShortcut": "Bu kısayol bilgisayara asla gönderilmez.",
+                    "notControlling": "Kontrol artık bu görünümde değil.",
+                    "controlNotAllowed": "Kontrol, bilgisayarda kapatıldı.",
+                    "permissionAccessibility": "macOS, ekran yardımcısının fareyi ve klavyeyi kullanmasına izin vermedi.",
+                    "inputUnavailable": "Bilgisayar bu oturumda giriş kabul etmiyor.",
+                    "injectFailed": "Bilgisayar bu girişi kabul etmedi."
+                }
+            },
+            "recordings": {
+                "settings": {
+                    "title": "Masaüstü kayıtları",
+                    "body": "Birisi kontrol ettiği sürece bu bilgisayarın masaüstü görünümü her zaman kaydedilir.",
+                    "watch": "İzleme oturumlarını kaydet",
+                    "watchHint": "Yalnızca izlenen görünümleri de kaydeder. Varsayılan olarak kapalıdır.",
+                    "retention": "Kayıtların saklanma süresi",
+                    "days": "{count, plural, one {# gün} other {# gün}}",
+                    "retentionHint": "Yeni değer, bundan sonra duran kayıtlar için geçerlidir.",
+                    "saved": "Kaydedildi.",
+                    "failed": "Kayıt ayarları kaydedilemedi."
+                },
+                "title": "{name} kayıtları",
+                "none": "Henüz hiçbir şey kaydedilmedi. Kontrol birinde olduğu her zaman görünüm kaydedilir.",
+                "error": "Kayıtlar okunamadı.",
+                "on": "KAYDEDİLİYOR",
+                "failed": "Bu görünüm kaydedilmiyor: kayıt depolanamadı.",
+                "expires": "Silinme tarihi: {date}",
+                "watch": "İzle",
+                "close": "Kapat",
+                "loading": "Kayıt yükleniyor…",
+                "player": "{name} kaydı",
+                "watermark": "EVER WORKS · KAYIT · MASAÜSTÜ · {name}",
+                "play": "Oynat",
+                "pause": "Duraklat",
+                "back10": "−10 sn",
+                "back1": "−1 sn",
+                "forward1": "+1 sn",
+                "forward10": "+10 sn",
+                "scrubber": "Kayıttaki konum",
+                "facts": "Ekran {display} · {quality} · depolandığı yer: {storage} · {size} · silinme tarihi: {date}",
+                "primary": "birincil",
+                "never": "hiçbir zaman",
+                "spans": "Kehribar rengi, kontrolün birinde olduğu bölümleri gösterir.",
+                "delete": "Şimdi sil",
+                "deleteTitle": "Bu {name} kaydı silinsin mi?",
+                "deleteBody": "Depolama alanından hemen kaldırılır ve geri getirilemez.",
+                "deleteYes": "Sil",
+                "deleteNo": "İptal"
+            }
+        },
+        "cloud": {
+            "menu": {
+                "addItem": "Yeni bulut bilgisayarı…"
+            },
+            "create": {
+                "title": "Yeni bulut bilgisayarı",
+                "description": "Ever Works, bulut sağlayıcınızda ve sizin hesabınızda bir makine oluşturur. Makine düğümü kurar ve Fleet'inize kendiliğinden katılır.",
+                "provider": "Sağlayıcı",
+                "connectedAs": "{account} olarak bağlı",
+                "name": "Ad",
+                "nameHint": "2–39 karakter: küçük harf, rakam ve kısa çizgi; bir harf veya rakamla başlar.",
+                "region": "Bölge",
+                "size": "Boyut",
+                "sizeSpec": "{vcpus} CPU · {memory} · {disk} GB",
+                "sizePrice": "{month}/ay ({hour}/saat)",
+                "software": "Yazılım",
+                "softwareNames": {
+                    "docker": "Docker",
+                    "node": "Node.js",
+                    "claudeCode": "Claude Code",
+                    "codex": "Codex",
+                    "overlayVpn": "Overlay VPN istemcisi"
+                },
+                "loading": "Bölgeler ve fiyatlar yükleniyor…",
+                "loadFailed": "Sağlayıcı bilgileri okunamadı. “Eklentiler” altında sağlayıcının jetonunu kontrol edin.",
+                "empty": "Önce bir bulut sağlayıcısı bağlayın. “Eklentiler” altında bir sağlayıcıyı etkinleştirin ve jetonunu kaydedin ya da oturum açın.",
+                "openPlugins": "Eklentileri aç",
+                "disclaimer": "{provider} liste fiyatlarına dayalı tahminler; faturanız farklı olabilir.",
+                "limit": "Bulut bilgisayarları: {used} / {max}.",
+                "priceChanged": "Fiyatlar değişti: şimdi {price}/ay. Kontrol edip yeniden oluşturun.",
+                "failed": "Bulut bilgisayarı oluşturulamadı.",
+                "cancel": "İptal",
+                "create": "Oluştur",
+                "createWithPrice": "Oluştur · {price}/ay",
+                "created": "{name}, {provider} üzerinde oluşturuluyor…",
+                "signIn": "{provider} ile oturum aç",
+                "signInFailed": "Oturum açma başlatılamadı; bunun yerine eklenti ayarlarında bir jeton kaydedin.",
+                "vpnKey": "Overlay VPN kimlik doğrulama anahtarı (isteğe bağlı)",
+                "vpnKeyHint": "İlk açılış betiği, ağınıza katılmak için bunu bir kez kullanır. Ever Works bunu asla saklamaz ve bir daha göstermez."
+            },
+            "progress": {
+                "label": "Oluşturma ilerlemesi",
+                "askingProvider": "{provider} sağlayıcısına istek gönderiliyor",
+                "booting": "sistem açılıyor",
+                "installing": "kuruluyor",
+                "enrolling": "kaydediliyor",
+                "online": "çevrimiçi",
+                "failed": "başarısız"
+            },
+            "block": {
+                "title": "Bulut",
+                "line": "{provider} · {region} · {vcpus} CPU · {memory} · {disk} GB",
+                "running": "{duration} süredir çalışıyor",
+                "off": "{duration} süredir kapalı",
+                "offBills": "{duration} süredir kapalı · kapalıyken de bu boyut için ücret alınıyor",
+                "creating": "oluşturuluyor: {phase}",
+                "failed": "başarısız: {error}",
+                "gone": "{duration} süredir {provider} üzerinde yok · artık ücret alınmıyor",
+                "unenrolled": "göz atılması gerekiyor: {duration} önce oluşturuldu, çevrimiçi değil · {rate}/saat",
+                "pending": {
+                    "poweringOff": "kapatılıyor…",
+                    "starting": "başlatılıyor…",
+                    "destroying": "yok ediliyor…"
+                },
+                "costs": "{hour}/saat · bu ay {month} · oluşturulduğundan beri {since} · ayın tamamı için tahmin {projected}",
+                "providerMtd": "{provider}, bu ay hesabın tamamı için {amount} bildiriyor.",
+                "disclaimer": "{provider} liste fiyatlarına dayalı tahminler; faturanız farklı olabilir.",
+                "idlePolicy": "Boşta kalma politikası: {policy}",
+                "idleNothing": "Hiçbir şey yapma",
+                "idleTellMe": "{hours} saat sonra bana haber ver",
+                "idlePowerOff": "{hours} saat sonra gücü kapat",
+                "address": "Genel adres {ip} (Ever Works makineye hiçbir zaman dışarıdan bağlanmaz; makine dışarıya bağlanır).",
+                "idleFor": "{duration} süredir boşta",
+                "keepRunning": "Çalışmaya devam etsin",
+                "keptRunning": "{name} çalışmaya devam ediyor; boşta kalma politikası saatlerini yeniden saymaya başlıyor.",
+                "poweredOffByPolicy": "{hours} saat boşta kaldıktan sonra, {duration} önce boşta kalma politikası tarafından kapatıldı.",
+                "changeIdlePolicy": "Değiştir",
+                "unclaimed": "Sahipsiz: {duration} önce {provider} üzerinde bu Ever Works kurulumunun etiketleriyle bulundu; buradaki hiçbir bilgisayar onu oluşturmadı. Faturayı durdurmak için yok edin."
+            },
+            "power": {
+                "off": "Gücü kapat",
+                "on": "Gücü aç",
+                "offTitle": "{name} bilgisayarının gücü kapatılsın mı?",
+                "onTitle": "{name} bilgisayarının gücü açılsın mı?",
+                "offBody": "{provider}, bilgisayar kapalıyken de bu boyut için ücret alır. Üzerindeki oturumlar sona erer.",
+                "offBodyFree": "Üzerindeki oturumlar sona erer.",
+                "onBody": "Çalıştığı sürece saatte yaklaşık {rate} ücret alınır.",
+                "poweringOff": "{name} kapatılıyor…",
+                "starting": "{name} başlatılıyor…",
+                "failed": "Güç durumu değiştirilemedi.",
+                "notAllowed": "Yalnızca {name} sahibi, bilgisayarın gücünü açıp kapatabilir veya onu yok edebilir"
+            },
+            "destroy": {
+                "button": "Yok et…",
+                "title": "{name} yok edilsin mi?",
+                "body": "{date} tarihinden bu yana maliyeti {cost}. Makine ve diski {provider} üzerinde silinir. Bu işlem geri alınamaz.",
+                "confirm": "Yok et",
+                "done": "{name} yok edildi. Maliyeti {cost} oldu.",
+                "failed": "Yok etme işlemi başarısız oldu."
+            },
+            "removeUnavailable": {
+                "line": "Bulut bilgisayarları kaldırılmaz, yok edilir; böylece ücretini ödediğiniz bir makine asla geride kalmaz."
+            },
+            "card": {
+                "line": "Bulut bilgisayarı · {provider} · {region} · {month}/ay · {cost}",
+                "failed": "başarısız",
+                "gone": "{provider} üzerinde artık yok",
+                "unenrolled": "hiç çevrimiçi olmadı",
+                "off": "kapalı"
+            },
+            "palette": {
+                "newCloud": "Yeni bulut bilgisayarı",
+                "powerOff": "{name} bilgisayarının gücünü kapat",
+                "powerOn": "{name} bilgisayarının gücünü aç"
+            },
+            "idlePolicy": {
+                "title": "Boşta kalma politikası",
+                "modes": {
+                    "nothing": "Hiçbir şey yapma",
+                    "tellMe": "Bana haber ver",
+                    "powerOff": "Gücü kapat"
+                },
+                "hours": "saat sonra",
+                "hoursLabel": "“{mode}” için boşta kalma süresi (saat)",
+                "range": "{min} ile {max} arasında tam sayı olarak saat girin.",
+                "meaning": "Boşta demek: tüm süre boyunca çalışan oturum yok, çalışan iş yok ve CPU %5'in altında.",
+                "neverDestroys": "Ever Works hiçbir zaman kendiliğinden bir bulut bilgisayarını yok etmez.",
+                "save": "Kaydet",
+                "cancel": "İptal",
+                "saved": "{name} için boşta kalma politikası kaydedildi; süre şu andan itibaren sayılıyor.",
+                "failed": "Boşta kalma politikası kaydedilemedi."
+            },
+            "usage": {
+                "title": "Bulut bilgisayarları",
+                "totals": "şimdi {hour}/saat · bu ay {month} · tahmini {projected} (liste fiyatları)",
+                "providerMtd": "{provider}, bu ay hesabınızın tamamı için {amount} bildiriyor.",
+                "caption": "Her bulut bilgisayarının bu ayki maliyeti",
+                "columns": {
+                    "name": "Bilgisayar",
+                    "where": "Sağlayıcı · bölge · boyut",
+                    "hourly": "Saatlik",
+                    "month": "Bu ay",
+                    "state": "Durum"
+                },
+                "destroyedName": "{name} ({date} tarihinde yok edildi)",
+                "states": {
+                    "provisioning": "oluşturuluyor",
+                    "running": "çalışıyor",
+                    "off": "kapalı",
+                    "gone": "artık yok",
+                    "unknown": "bilinmiyor",
+                    "destroyed": "yok edildi: bu ay hâlâ hesaba katılıyor"
+                },
+                "disclaimer": "Sağlayıcıların liste fiyatlarına dayalı tahminler; faturanız farklı olabilir. Makine maliyetleri, model harcaması bütçelerine dahil edilmez.",
+                "failed": "Bulut bilgisayarlarının maliyetleri yüklenemedi."
+            }
+        },
         "usage": {
             "payerNote": "Liste fiyatı: kullandıkça öde anahtarıyla bunun tutacağı maliyet. Bedeli makinede açık olan hesapla ödendi; Ever Works hiçbir ücret almadı.",
             "chip": {
@@ -15519,6 +16960,214 @@
                 "cacheRead": "Önbellekten okuma",
                 "cacheWrite": "Önbelleğe yazma",
                 "perMillion": "Milyon jeton başına ABD doları; sağlayıcıların yayımladığı kullandıkça öde fiyatlarıyla."
+            }
+        },
+        "runners": {
+            "block": {
+                "title": "Actions çalıştırıcıları",
+                "titleCount": "Actions çalıştırıcıları ({count})",
+                "listLabel": "{name} bilgisayarındaki Actions çalıştırıcıları",
+                "loading": "Çalıştırıcılar yükleniyor…",
+                "loadFailed": "Çalıştırıcılar okunamadı.",
+                "lastKnown": "Bilinen son durum: {reason}",
+                "checked": "kontrol edildi: {time}",
+                "notChecked": "henüz kontrol edilmedi",
+                "rateLimited": "GitHub hız sınırı uyguluyor; sonraki kontrol: {time}",
+                "rateLimitedWait": "GitHub hız sınırı uyguluyor; sonraki kontrol, GitHub izin verene kadar bekliyor",
+                "killSwitch": "Tüm bilgisayarlar durduruldu. Çalıştırıcılar çalışmaya devam ediyor; onları kurma ve yönetme duraklatıldı.",
+                "cannotInstall": "{name} bilgisayarına şu anda çalıştırıcı kurulamıyor.",
+                "empty": "{name} bilgisayarında Actions çalıştırıcısı yok",
+                "emptyHint": "{name} bilgisayarının, GitHub uygulamanızın kapsadığı bir depo veya kuruluş için GitHub Actions işlerini çalıştırmasını sağlamak üzere çalıştırıcı kurun. Çalıştırıcılar Ever Works'te ücretsizdir."
+            },
+            "row": {
+                "states": {
+                    "installing": "kuruluyor",
+                    "idle": "boşta",
+                    "working": "çalışıyor",
+                    "offline": "çevrimdışı",
+                    "stopped": "durduruldu",
+                    "stoppedByYou": "durduruldu (sizin tarafınızdan)",
+                    "failed": "başarısız",
+                    "removed": "kaldırıldı",
+                    "unknown": "bilinmiyor",
+                    "removing": "kaldırılıyor…"
+                },
+                "phases": {
+                    "queued": "sırada",
+                    "downloading": "indiriliyor",
+                    "verifying": "doğrulanıyor",
+                    "awaitingToken": "kaydedilmeyi bekliyor",
+                    "registering": "kaydediliyor",
+                    "installingService": "hizmet kuruluyor",
+                    "starting": "başlatılıyor",
+                    "done": "tamamlandı",
+                    "removing": "kaldırılıyor"
+                },
+                "modes": {
+                    "service": "hizmet",
+                    "docker": "container içinde yalıtılmış"
+                },
+                "sourceGithub": "GitHub'ın bildirdiğine göre",
+                "acceptPermission": "Ever Works GitHub uygulamasının burada “{permission}” izni yok. Uygulamanın güncellenen izinlerini GitHub'da kabul edin (kurulum ayarları → “Review request” → “Accept new permissions”), ardından “Yeniden kur” seçeneğini kullanın.",
+                "sourceNode": "{name} bilgisayarının bildirdiğine göre",
+                "job": "“{job}”",
+                "jobRun": "“{job}” çalıştırma #{run}",
+                "labels": "Etiketler",
+                "version": "çalıştırıcı {version}",
+                "checked": "kontrol edildi: {time}",
+                "logs": "Günlükler",
+                "logsOf": "{name} günlükleri",
+                "openJob": "İşi GitHub'da aç",
+                "openOnGitHub": "GitHub'da aç",
+                "updateAvailable": "Güncelleme var: {version}"
+            },
+            "actions": {
+                "start": "Başlat",
+                "stop": "Durdur",
+                "restart": "Yeniden başlat",
+                "more": "{name} için diğer işlemler",
+                "notAllowed": "{computer} bilgisayarının çalıştırıcılarını yalnızca bu bilgisayarda değişiklik yapmasına izin verilen kişiler yönetebilir",
+                "paused": "Tüm bilgisayarlar durdurulmuşken duraklatıldı",
+                "starting": "{name} başlatılıyor…",
+                "stopping": "{name} durduruluyor…",
+                "restarting": "{name} yeniden başlatılıyor…",
+                "failed": "Çalıştırıcı değiştirilemedi."
+            },
+            "remove": {
+                "button": "Çalıştırıcıyı kaldır…",
+                "confirm": "Kaldır",
+                "removing": "{name} kaldırılıyor…",
+                "failed": "Çalıştırıcı kaldırılamadı."
+            },
+            "install": {
+                "button": "Çalıştırıcı kur",
+                "title": "{name} bilgisayarına Actions çalıştırıcısı kur",
+                "description": "Bilgisayar, seçtiğiniz depo veya kuruluş için GitHub Actions işlerini çalıştırır.",
+                "loading": "Depolar ve kuruluşlar yükleniyor…",
+                "loadFailed": "Kurulum seçenekleri okunamadı.",
+                "cannotHost": "{name} bilgisayarına şu anda çalıştırıcı kurulamıyor.",
+                "noApp": "Önce Ever Works GitHub uygulamasını bir depoya veya kuruluşa kurun.",
+                "noTargets": "GitHub uygulamanız henüz bir depoyu veya kuruluşu kapsamıyor.",
+                "openAppSettings": "GitHub uygulaması ayarlarını aç",
+                "target": "Kaydedileceği yer",
+                "targetHint": "GitHub uygulamanızın kapsadığı depolar ve kuruluşlar",
+                "repositories": "Depolar",
+                "organisations": "Kuruluşlar",
+                "count": "Kaç tane",
+                "countHint": "en fazla {max}",
+                "names": "Adlar",
+                "nameLabel": "{n}. çalıştırıcının adı",
+                "nameInvalid": "Bir ad en fazla 64 harf, rakam, nokta, kısa çizgi veya alt çizgiden oluşur ve bir harf ya da rakamla başlar.",
+                "nameDuplicate": "Her çalıştırıcının kendine ait bir adı olmalıdır.",
+                "labels": "Ek etiketler",
+                "labelsPlaceholder": "gpu, large",
+                "labelsAdded": "GitHub şunları ekler:",
+                "labelInvalid": "“{label}” geçerli bir etiket değil: boşluk bırakmadan harf, rakam ve . _ : / + - kullanın.",
+                "labelsTooMany": "En fazla {max} ek etiket.",
+                "mode": "Çalışma biçimi",
+                "modes": {
+                    "service": "Hizmet: sistem açılışında başlar, hata olursa yeniden başlar",
+                    "serviceWindows": "Windows hizmeti: Windows'taki tek mod",
+                    "docker": "Container içinde yalıtılmış: her çalıştırıcı kendi container'ında"
+                },
+                "noModes": "Bu bilgisayar, bir çalıştırıcıyı hizmet olarak çalıştırmanın bir yolunu sunmuyor.",
+                "assurance": "Çalıştırıcı GitHub'dan indirilir ve sağlama toplamı doğrulanır. Kayıt, GitHub uygulamanız üzerinden yapılır; hiçbir zaman bir jetonla uğraşmazsınız. Çalıştırıcılar Ever Works'te ücretsizdir.",
+                "rootRequired": "{name} bilgisayarına hizmet kurmak için düğümün kullanıcısının yükseltilmiş haklara sahip olması gerekir. Bunu {name} bilgisayarında bir kez çalıştırın:",
+                "copy": "Komutu kopyala",
+                "copied": "Kopyalandı",
+                "cancel": "İptal",
+                "submit": "{count, plural, one {# çalıştırıcı kur} other {# çalıştırıcı kur}}",
+                "started": "{count, plural, one {# çalıştırıcı kuruluyor…} other {# çalıştırıcı kuruluyor…}}",
+                "failed": "Çalıştırıcılar kurulamadı.",
+                "choose": "Bir depo veya kuruluş seçin",
+                "checkingPermission": "GitHub uygulamasının {target} üzerindeki izni kontrol ediliyor…",
+                "repoPermissionHint": "Depo çalıştırıcıları için Ever Works GitHub uygulamasının depoda “Administration: Read and write” iznine sahip olması gerekir. Uygulama bu izinden önce kurulduysa, önce uygulamanın güncellenen izinlerini GitHub'da kabul edin: kurulum ayarları → “Review request” → “Accept new permissions”.",
+                "shareWarning": "İşaretlenirse bu çalıştırıcılar {name} bilgisayarındaki her container'ı denetleyebilir ve orada root olarak her şeyi çalıştırabilir. İşleriniz buna ihtiyaç duymuyorsa işaretlemeyin."
+            },
+            "palette": {
+                "install": "{name} bilgisayarına Actions çalıştırıcısı kur",
+                "jobs": "Actions işleri"
+            },
+            "jobs": {
+                "title": "Actions işleri",
+                "counts": "{queued} sırada · {running} çalışıyor",
+                "busy": "{total, plural, one {# çalıştırıcıdan} other {# çalıştırıcıdan}} {busy} tanesi meşgul",
+                "listLabel": "Sıradaki ve çalışan Actions işleri",
+                "loading": "Actions işleri yükleniyor…",
+                "loadFailed": "Actions işleri okunamadı.",
+                "lastKnown": "Bilinen son işler: {reason}",
+                "checked": "kontrol edildi: {time}",
+                "notChecked": "henüz kontrol edilmedi",
+                "rateLimited": "GitHub hız sınırı uyguluyor; sonraki kontrol: {time}",
+                "rateLimitedWait": "GitHub hız sınırı uyguluyor; sonraki kontrol, GitHub izin verene kadar bekliyor",
+                "killSwitch": "Tüm bilgisayarlar durduruldu. Çalıştırıcılar çalışmaya devam ediyor; kurma ve iptal etme duraklatıldı.",
+                "empty": "Çalıştırıcılarınızda sırada veya çalışan iş yok",
+                "watching": "izlenenler: {targets}",
+                "watchingNone": "henüz hiçbir depo veya kuruluş izlenmiyor",
+                "watchingDefault": "(varsayılan: çalıştırıcılarınızın kayıtlı olduğu her depo ve kuruluş)",
+                "change": "Değiştir",
+                "unreadable": "{target} okunamadı: {reason}",
+                "grantAccess": "Erişim ver",
+                "highlightGone": "O iş akışı çalıştırması artık sırada değil ve çalışmıyor.",
+                "run": "#{number}",
+                "queued": "{duration} süredir sırada",
+                "queuedNow": "sırada",
+                "running": "{duration} süredir çalışıyor",
+                "runningNow": "çalışıyor",
+                "noRunner": "hiçbir çalıştırıcı bu işi alamaz",
+                "openJob": "İşi GitHub'da aç",
+                "cancel": "İş akışı çalıştırmasını iptal et…",
+                "cancelConfirm": "İş akışı çalıştırmasını iptal et",
+                "cancelPaused": "Tüm bilgisayarlar durdurulmuşken duraklatıldı",
+                "cancelling": "{repository} deposundaki #{number} numaralı iş akışı çalıştırması iptal ediliyor…",
+                "cancellingNoNumber": "{repository} deposundaki iş akışı çalıştırması iptal ediliyor…",
+                "cancelFailed": "İş akışı çalıştırması iptal edilemedi.",
+                "watched": {
+                    "title": "İzlenen depolar ve kuruluşlar",
+                    "description": "Actions işleri paneli, bunların kendi barındırdığınız çalıştırıcıları hedefleyen sıradaki ve çalışan işlerini listeler.",
+                    "defaultNote": "Henüz bir şey kaydedilmedi: panel, çalıştırıcılarınızın kayıtlı olduğu her depoyu ve kuruluşu izler.",
+                    "empty": "Listede hiçbir şey yok.",
+                    "add": "Ekle",
+                    "addLabel": "Depo veya kuruluş ekle",
+                    "choose": "Seçin…",
+                    "repository": "depo",
+                    "organisation": "kuruluş",
+                    "remove": "{target} izlemesini bırak",
+                    "limit": "En fazla {max} depo ve kuruluş.",
+                    "noneAvailable": "GitHub uygulamanız henüz bir depoyu veya kuruluşu kapsamıyor.",
+                    "openAppSettings": "GitHub uygulaması ayarlarını aç",
+                    "save": "Kaydet",
+                    "useDefault": "Varsayılanı kullan",
+                    "cancel": "İptal",
+                    "saved": "İzleme listesi kaydedildi.",
+                    "failed": "İzleme listesi kaydedilemedi."
+                }
+            },
+            "diagnosis": {
+                "offline": "eşleşen tek çalıştırıcı çevrimdışı",
+                "missingLabel": "hiçbir çalıştırıcıda {label} etiketi yok",
+                "missingLabelUnnamed": "hiçbir çalıştırıcıda bu işin istediği etiketlerin tümü yok",
+                "wrongScope": "{target} için kayıtlı çalıştırıcı yok",
+                "waitingFor": "{runner} bekleniyor",
+                "waitingForAny": "meşgul bir çalıştırıcı bekleniyor"
+            },
+            "grantAccess": {
+                "title": "Kuruluş çalıştırıcıları için bir izin daha gerekiyor",
+                "body": "{account} hesabındaki Ever Works GitHub uygulamasının “{permission}” iznine ihtiyacı var. İzni GitHub'da verin, ardından buraya dönüp “Yeniden kontrol et” düğmesine basın.",
+                "bodyUnnamed": "{account} hesabındaki Ever Works GitHub uygulamasının bir izne daha ihtiyacı var. İzni GitHub'da verin, ardından buraya dönüp “Yeniden kontrol et” düğmesine basın.",
+                "grant": "Erişim ver",
+                "checkAgain": "Yeniden kontrol et",
+                "checking": "Kontrol ediliyor…",
+                "useRepository": "Bunun yerine depo kullan",
+                "accept": "Neyi kabul etmelisiniz: Ever Works GitHub uygulamasının GitHub'daki kurulum ayarlarında “Review request” düğmesine basın, “{permission}” izninin listede olduğunu kontrol edin, ardından “Accept new permissions” düğmesine basın. Orada istek yok mu? Uygulama bu izni henüz istemiyor: önce uygulamayı yöneten kişinin izni “Permissions & events” bölümünde eklemesi gerekir.",
+                "acceptUnnamed": "Neyi kabul etmelisiniz: Ever Works GitHub uygulamasının GitHub'daki kurulum ayarlarında “Review request” düğmesine, ardından “Accept new permissions” düğmesine basın. Orada istek yok mu? Uygulama bu izni henüz istemiyor: önce uygulamayı yöneten kişinin izni “Permissions & events” bölümünde eklemesi gerekir."
+            },
+            "reinstall": {
+                "button": "Yeniden kur…",
+                "retry": "Yeniden dene",
+                "confirm": "Yeniden kur",
+                "reinstalling": "{name} yeniden kuruluyor…",
+                "failed": "Çalıştırıcı yeniden kurulamadı."
             }
         },
         "agents": {

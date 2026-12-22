@@ -14578,6 +14578,27 @@
         "nav": {
             "label": "Fleet"
         },
+        "hub": {
+            "title": "Fleet",
+            "subtitle": "המחשבים שעליהם אתם מריצים את Ever Works: אילו פועלים ואילו דורשים בדיקה.",
+            "addComputer": "הוסף מחשב",
+            "addComputerMenuLabel": "הוסף מחשב: בחירת סוג",
+            "addKinds": {
+                "node": "מחשב (צומת בשורת הפקודה)",
+                "desktopNode": "אפליקציה שולחנית"
+            },
+            "settings": "הגדרות Fleet",
+            "tabsLabel": "Fleet",
+            "tabs": {
+                "overview": "סקירה כללית",
+                "computers": "מחשבים",
+                "sessions": "הפעלות",
+                "checkouts": "עותקי עבודה",
+                "commands": "פקודות",
+                "usage": "שימוש"
+            },
+            "killSwitchNote": "שינוי שם, מועדפים, השהיה, ריקון והסרה של מחשבים עדיין פועלים; פעולות חיות במחשבים נדחות עד לביטול העצירה."
+        },
         "placeholder": {
             "tracker": "מעקב אחר התוכנית",
             "sessions": {
@@ -14688,6 +14709,107 @@
             "limitedMany": "ממתין לאיפוס מגבלות המודלים: הראשונה {cli}, {time}",
             "upgradeRequired": "נדרש עדכון: לא מקבל עבודה עד שיעודכן"
         },
+        "fixCommands": {
+            "clearLimitNow": "נקה את המגבלה עכשיו",
+            "clearLimitsNow": "נקה את המגבלות עכשיו",
+            "clearing": "מנקה…",
+            "cleared": "המגבלה נוקתה: המחשב יקבל שוב את העבודה הזו החל מהדיווח הבא שלו.",
+            "clearFailed": "לא ניתן היה לנקות את המגבלה. נסו שוב.",
+            "changeLimits": "שנה את המגבלות",
+            "copy": "העתק את הפקודה",
+            "copied": "הועתק",
+            "copyFailed": "לא ניתן היה להעתיק. בחרו את הפקודה והעתיקו אותה בעצמכם.",
+            "clearQuarantine": "ב-{name}, אחרי שבדקתם ששום Job קודם לא רץ שם עדיין, הריצו:",
+            "upgrade": "ב-{name}, הריצו את הפקודה הזו כדי לשדרג את הצומת:",
+            "startWithConsent": "ב-{name}, הפעילו את הצומת עם ההסכמה שהוא צריך, לדוגמה:",
+            "resetTooltip": "{time} UTC"
+        },
+        "health": {
+            "regionLabel": "תקינות {name}",
+            "cpu": "CPU",
+            "memory": "זיכרון",
+            "disk": "דיסק",
+            "gpu": "GPU",
+            "load": "עומס",
+            "services": "שירותים",
+            "percentValue": "{value}%",
+            "memoryUsed": "{used} מתוך {total}",
+            "diskFree": "{free} פנויים",
+            "diskFloor": "המינימום של הצומת: {floor}",
+            "diskNoFloor": "לא הוגדר מינימום לדיסק",
+            "gpuNone": "אין GPU",
+            "gpuUsage": "{util}% בשימוש",
+            "gpuMemory": "{used} מתוך {total}",
+            "gpuMore": "+{count} נוספים",
+            "loadCores": "{count, plural, one {ליבה אחת} two {שתי ליבות} other {# ליבות}}",
+            "servicesFailed": "{count, plural, =0 {אף שירות לא נכשל} one {שירות אחד נכשל} two {שני שירותים נכשלו} other {# שירותים נכשלו}}",
+            "notReported": "—",
+            "notReportedHint": "המחשב הזה לא דיווח על הנתון הזה",
+            "pendingReboot": "הפעלה מחדש ממתינה: {answer}",
+            "yes": "כן",
+            "no": "לא",
+            "checked": "נבדק ב-{time} ({relative})",
+            "stale": "נבדק לאחרונה {relative}, הערכים מיושנים",
+            "noSnapshot": "גרסת הצומת הזו אינה מדווחת על תקינות. שדרגו אותה כדי לראות CPU, זיכרון ועוד.",
+            "loading": "טוען נתוני תקינות…",
+            "error": "לא ניתן היה לטעון את נתוני התקינות.",
+            "tryAgain": "נסה שוב",
+            "footprint": "ההיסטוריה נשמרת 7 ימים ברמת הדקה ו-90 יום ברמת השעה: כ-10,000 דגימות בשבוע לכל מחשב.",
+            "historyOff": "ההיסטוריה כבויה בהתקנה הזו.",
+            "refreshNow": "רענן עכשיו",
+            "refreshUnavailable": "האפשרות \"רענן עכשיו\" תגיע עם חיבור הצומת. הבדיקה האוטומטית הבאה תתבצע תוך דקה.",
+            "refreshOffline": "{name} מנותק",
+            "uptime": "פועל כבר {duration}",
+            "cellCpu": "CPU {value}",
+            "cellMem": "זיכרון {value}",
+            "cellDisk": "דיסק {value}",
+            "cellsNotReported": "גרסת הצומת הזו אינה מדווחת על תקינות",
+            "relative": {
+                "second": "לפני {value} שנ׳",
+                "minute": "לפני {value} דק׳",
+                "hour": "לפני {value} שע׳",
+                "day": "לפני {value, plural, one {יום אחד} two {יומיים} other {# ימים}}"
+            },
+            "duration": {
+                "days": "{days} י׳ {hours} שע׳",
+                "hours": "{hours} שע׳ {minutes} דק׳",
+                "minutes": "{minutes} דק׳"
+            },
+            "checkedAgo": "נבדק {relative}",
+            "refreshing": "מרענן…",
+            "refreshDone": "נבדק ממש עכשיו",
+            "refreshFailed": "לא ניתן היה לרענן: {hint}",
+            "refreshTryAgain": "נסה שוב",
+            "refreshShortcut": "קיצור: R",
+            "refreshNoLink": "הרענון דורש חיבור: הפעילו את {name} עם ‎--work או ‎--attend או ‎--manage · הבדיקה האוטומטית הבאה בעוד {seconds} שנ׳",
+            "refreshNoLinkSoon": "הרענון דורש חיבור: הפעילו את {name} עם ‎--work או ‎--attend או ‎--manage · הבדיקה האוטומטית הבאה בכל רגע",
+            "refreshNotConnected": "{name} אינו מחובר כרגע · הבדיקה האוטומטית הבאה בעוד {seconds} שנ׳",
+            "refreshNotConnectedSoon": "{name} אינו מחובר כרגע · הבדיקה האוטומטית הבאה בכל רגע",
+            "refreshKillSwitch": "הפעולות החיות מושהות כל עוד כל המחשבים עצורים",
+            "refreshLinkDisabled": "הפריסה הזו עדיין אינה מקבלת חיבורי צמתים. הבדיקה האוטומטית הבאה תתבצע תוך דקה.",
+            "refreshCommand": "ever-works-node start --work"
+        },
+        "wake": {
+            "regionLabel": "להעיר את {name}",
+            "button": "הער",
+            "canWakeFrom": "אפשר להעיר אותו דרך {via} (באותה רשת)",
+            "canWake": "אפשר להעיר אותו ממחשב אחר ברשת שלו",
+            "cardCanWake": "אפשר להעיר אותו דרך {via}",
+            "waking": "מעיר… נשלח דרך {via} · ממתין לתגובה מ-{name}",
+            "back": "{name} חזר · נבדק ממש עכשיו",
+            "notYet": "{name} עדיין לא הגיב",
+            "noAnswer": "{name} לא הגיב: ייתכן שהוא כבוי או ברשת אחרת",
+            "tryAgain": "נסה שוב",
+            "failed": "לא ניתן היה לשלוח את אות ההתעוררות: {hint}",
+            "lastAttempt": "הניסיון האחרון להעיר אותו: {relative}",
+            "reasons": {
+                "noSibling": "אין ברשת של {name} מחשב מחובר שיכול להעיר אותו",
+                "noHardwareAddress": "{name} עדיין לא דיווח על כתובת חומרה: הפעילו אותו פעם אחת עם ‎--manage",
+                "rateLimited": "כבר בוצעו 3 ניסיונות; המתינו דקה",
+                "notAllowed": "בקשו מהבעלים של {name} לאפשר לכם: מחזור חיים",
+                "killSwitch": "הפעולות החיות מושהות כל עוד כל המחשבים עצורים"
+            }
+        },
         "history": {
             "heading": "היסטוריה",
             "regionLabel": "היסטוריית התקינות של {name}",
@@ -14721,6 +14843,447 @@
             "summaryNone": "{metric}: אין מדידות במשך {range}.",
             "gapNote": "רווחים בקו הם זמנים שבהם המחשב לא דיווח.",
             "sparklineLabel": "CPU במשך השעה האחרונה"
+        },
+        "os": {
+            "linux": "Linux",
+            "darwin": "macOS",
+            "win32": "Windows",
+            "other": "{platform}",
+            "unknown": "מערכת הפעלה לא ידועה"
+        },
+        "computers": {
+            "favourite": "מועדף",
+            "addFavourite": "הוסף את {name} למועדפים",
+            "removeFavourite": "הסר את {name} מהמועדפים",
+            "favouriteFailed": "לא ניתן היה לשנות את המועדף.",
+            "openPage": "פתח את העמוד",
+            "openPageFor": "פתח את העמוד של {name}"
+        },
+        "settingsLink": {
+            "title": "המחשבים נמצאים תחת Fleet",
+            "body": "ההרשמה, רשימת המכונות והעמוד של כל מחשב עברו למרכז Fleet. כללי המדיניות נשארים כאן.",
+            "cta": "פתח את Fleet"
+        },
+        "link": {
+            "label": "חיבור",
+            "regionLabel": "החיבור אל {name}",
+            "states": {
+                "connected": "מחובר",
+                "reconnecting": "מתחבר מחדש…",
+                "reconnectingSince": "מתחבר מחדש… (חיבור אחרון: {time})",
+                "notOpen": "לא פתוח",
+                "notOpenNoConsent": "לא פתוח: המחשב הזה מדווח על תקינות בלבד",
+                "refused": "לא מתקבל בפריסה הזו",
+                "unsupportedKind": "עוד לא זמין לסוג הזה של מחשב"
+            },
+            "bytes": "{bytes} בחיבור הזה",
+            "missing": "כבוי: ‎{flags}",
+            "missingTooltip": "כדי להפעיל, הריצו את הפקודה הזו ב-{name}: {command}",
+            "since": "מחובר מאז {time}"
+        },
+        "consents": {
+            "title": "מה {name} מאפשר ל-Ever Works לעשות",
+            "work": "הרצת עבודה",
+            "attend": "צפייה חיה",
+            "manage": "ניהול",
+            "short": {
+                "work": "עבודה",
+                "attend": "צפייה",
+                "manage": "ניהול"
+            },
+            "granted": "מותר",
+            "notGranted": "לא מותר",
+            "missingHint": "האפשרות {consent} כבויה. כדי להפעיל אותה, הריצו את הפקודה הזו ב-{name}:",
+            "missingHintShared": "האפשרות {consent} כבויה. בקשו מהבעלים של {name} להפעיל אותו עם ‎{flag}.",
+            "allGranted": "כל מה שהמחשב הזה יכול לאפשר מופעל.",
+            "inferred": "ב-{name} רץ צומת שעדיין אינו מדווח על ההסכמות שלו; הן נלמדו ממה שהוא מפרסם. שדרגו את הצומת כדי שידווח עליהן.",
+            "kindCannot": "האפשרות {consent} עדיין לא זמינה בסוג המחשב הזה.",
+            "copy": "העתק",
+            "copied": "הועתק",
+            "copyFailed": "לא ניתן היה להעתיק. בחרו את הפקודה והעתיקו אותה בעצמכם.",
+            "copyLabel": "העתק את הפקודה שמפעילה את האפשרות {consent}",
+            "trayHint": "האפשרות {consent} כבויה. הפעילו אותה מהסמל של Ever Works Desktop Node במגש המערכת ב-{name}."
+        },
+        "upgrade": {
+            "heading": "גרסת הצומת",
+            "required": "נדרש עדכון",
+            "runs": "ב-{name} רץ ever-works-node {version}.",
+            "runsUnknown": "{name} לא דיווח על גרסת הצומת שלו.",
+            "needs": "הפריסה הזו דורשת {floor} ומעלה.",
+            "body": "הוא ממשיך לדווח על תקינות, אבל אינו מקבל עבודה עד שישודרג.",
+            "current": "הוא עומד בדרישת המינימום של הפריסה הזו ({floor}).",
+            "runThis": "הריצו את הפקודה הזו ב-{name}:",
+            "thenRestart": "לאחר מכן הפעילו מחדש את שירות הצומת ב-{name}.",
+            "copyLabel": "העתק את פקודת השדרוג",
+            "selfUpdateOff": "עדכון עצמי: כבוי במחשב הזה. הפעילו את הצומת עם ‎--auto-update כדי לאפשר לו לשדרג את עצמו כשהפלטפורמה מבקשת.",
+            "selfUpdateOn": "עדכון עצמי: מופעל. הצומת משדרג את עצמו כשהפלטפורמה מבקשת.",
+            "selfUpdateUnknown": "עדכון עצמי: גרסת הצומת הזו אינה מדווחת על כך.",
+            "selfUpdateFailed": "העדכון העצמי נכשל ב-{name} ב-{time}. הריצו את הפקודה בעצמכם.",
+            "selfUpdateFailedReason": "סיבה: {error}",
+            "updated": "העדכון העצמי האחרון: מגרסה {from}, {time}."
+        },
+        "computer": {
+            "tabsLabel": "מחשב",
+            "shortcuts": {
+                "title": "קיצורי מקלדת",
+                "description": "בעמוד של מחשב, כל עוד אינכם מקלידים בשדה.",
+                "keys": {
+                    "favourite": "הוספה למועדפים או הסרה מהם",
+                    "tabs": "מעבר בין הלשוניות (ברצועת הלשוניות)",
+                    "firstLastTab": "הלשונית הראשונה או האחרונה (ברצועת הלשוניות)",
+                    "sheet": "הצגת הקיצורים האלה"
+                },
+                "kbd": {
+                    "home": "Home",
+                    "end": "End"
+                }
+            },
+            "menu": {
+                "label": "פעולות נוספות עבור {name}",
+                "rename": "שנה שם…",
+                "renameLabel": "שם חדש עבור {name}",
+                "save": "שמור",
+                "cancel": "ביטול",
+                "renamed": "השם שונה ל-{name}.",
+                "renameFailed": "לא ניתן היה לשנות את השם של {name}.",
+                "addFavourite": "הוסף למועדפים",
+                "removeFavourite": "הסר מהמועדפים",
+                "favouriteFailed": "לא ניתן היה לשנות את המועדף.",
+                "favouriteAdded": "{name} נוסף למועדפים.",
+                "favouriteRemoved": "{name} הוסר מהמועדפים.",
+                "pause": "השהה",
+                "resume": "המשך",
+                "paused": "{name} הושהה. עבודה חדשה נעצרת; Jobs שבביצוע יסתיימו.",
+                "resumed": "{name} חזר לפעול.",
+                "pauseFailed": "לא ניתן היה לשנות את {name}.",
+                "pauseNeedsReturn": "תחילה יש להחזיר אותו ל-Fleet.",
+                "drain": "רוקן",
+                "returnToFleet": "החזר ל-Fleet",
+                "drainTitle": "לרוקן את {name}?",
+                "drainBody": "{count, plural, =0 {אין Jobs בביצוע.} one {Job אחד שבביצוע ישוחרר בחזרה לתור.} two {שני Jobs שבביצוע ישוחררו בחזרה לתור.} other {# Jobs שבביצוע ישוחררו בחזרה לתור.}} המחשב נשאר רשום.",
+                "drainBodyUnknown": "כל ה-Jobs שבביצוע ישוחררו בחזרה לתור. המחשב נשאר רשום.",
+                "drainCounting": "סופר את ה-Jobs שבביצוע…",
+                "drainConfirm": "רוקן",
+                "drained": "{name} רוקן. {count, plural, =0 {לא שוחררו Jobs.} one {Job אחד שוחרר בחזרה לתור.} two {שני Jobs שוחררו בחזרה לתור.} other {# Jobs שוחררו בחזרה לתור.}}",
+                "returned": "{name} חזר ל-Fleet.",
+                "drainFailed": "לא ניתן היה לרוקן את {name}.",
+                "copyLink": "העתק קישור",
+                "linkCopied": "הקישור הועתק.",
+                "linkCopyFailed": "לא ניתן היה להעתיק את הקישור.",
+                "remove": "הסר מ-Fleet…",
+                "removeTitle": "להסיר את {name} מ-Fleet?",
+                "removeBody": "הרישום שלו יימחק; שום דבר במכונה לא ישתנה. הקלידו את שם המחשב כדי לאשר.",
+                "removeNameLabel": "שם המחשב",
+                "removeConfirm": "הסר",
+                "removed": "{name} הוסר מ-Fleet.",
+                "removeFailed": "לא ניתן היה להסיר את {name}.",
+                "deniedOwnerOnly": "רק הבעלים של {name} יכול לעשות זאת.",
+                "deniedAskAdmins": "בקשו מהבעלים של {name} לאפשר למנהלי הארגון: מחזור חיים.",
+                "deniedAskMembers": "בקשו מהבעלים של {name} לאפשר לחברי הארגון: מחזור חיים."
+            },
+            "tabs": {
+                "overview": "סקירה כללית",
+                "sessions": "הפעלות",
+                "desktop": "שולחן העבודה",
+                "logs": "יומנים",
+                "services": "שירותים",
+                "docker": "Docker",
+                "processes": "תהליכים",
+                "ports": "פורטים",
+                "files": "קבצים",
+                "schedules": "תזמונים",
+                "checkouts": "עותקי עבודה",
+                "settings": "הגדרות"
+            },
+            "header": {
+                "newSession": "הפעלה חדשה",
+                "newSessionArrives": "הפעלה חדשה תגיע עם {epic}",
+                "desktop": "שולחן העבודה",
+                "desktopArrives": "שולחן העבודה יגיע עם {epic}",
+                "uptime": "פועל כבר {duration}"
+            },
+            "placeholder": {
+                "notShipped": "{tabId, select, desktop {{tab} יגיע} docker {{tab} יגיע} other {{tab} יגיעו}} עם {epic}.",
+                "switchedOff": "{tabId, select, desktop {הלשונית {tab}} docker {הלשונית {tab}} other {הלשונית {tab}}} כבויה בפריסה הזו.",
+                "consentMissing": "כדי להשתמש בלשונית {tab}, הפעילו את הצומת עם ‎{flag} ב-{node}.",
+                "kindCannot": "עדיין לא זמין בסוג המחשב הזה.",
+                "copy": "העתק",
+                "copied": "הועתק",
+                "copyCommand": "העתק את הפקודה",
+                "tracker": "מעקב אחר התוכנית"
+            },
+            "overview": {
+                "facts": {
+                    "heading": "על המחשב הזה",
+                    "kind": "סוג",
+                    "platform": "פלטפורמה",
+                    "version": "גרסת הצומת",
+                    "cli": "CLI של הסוכן",
+                    "diskFree": "מקום פנוי בדיסק",
+                    "capabilities": "יכולות",
+                    "enrolled": "מועד ההרשמה",
+                    "unknown": "—",
+                    "none": "אין"
+                },
+                "kinds": {
+                    "desktopNode": "אפליקציה שולחנית",
+                    "node": "צומת שורת פקודה",
+                    "k8s": "צומת אשכול"
+                }
+            },
+            "settings": {
+                "moreSettings": "תגיות היכולות, המגבלות, תקרת העלות והחלפת פרטי הגישה נמצאות תחת",
+                "moreSettingsLink": "מחשבים → פרטים",
+                "machine": {
+                    "title": "הגדרות המכונה",
+                    "body": "תגיות היכולות, מגבלות המשאבים, תקרת העלות היומית, מחזור החיים של הצומת ופרטי הגישה שלו: אותה חלונית כמו \"פרטים\" בלשונית \"מחשבים\".",
+                    "open": "פתח את הגדרות המכונה"
+                },
+                "policy": {
+                    "heading": "מי יכול לעשות מה ב-{name}",
+                    "intro": "{name} שייך לכם. כל מה שלא תאפשרו כאן יישאר שלכם בלבד.",
+                    "introShared": "{name} שייך למישהו בארגון שלכם. רק הבעלים שלו יכול לשנות מי יכול לעשות מה.",
+                    "agentsNote": "סוכנים פועלים בקטגוריה רק כאשר ההרשאות שלהם עצמם מתירות את הכלי והקטגוריה כוללת את הבעלים של הסוכן.",
+                    "save": "שמור",
+                    "reset": "בטל שינויים",
+                    "saved": "נשמר.",
+                    "failed": "לא ניתן היה לשנות מי יכול לעשות מה.",
+                    "audiences": {
+                        "owner": "רק אני",
+                        "orgAdmins": "מנהלי הארגון",
+                        "orgMembers": "חברי הארגון"
+                    },
+                    "families": {
+                        "view": {
+                            "label": "צפייה",
+                            "hint": "לראות את המחשב הזה במרכז Fleet ולפתוח את העמוד שלו"
+                        },
+                        "sessions": {
+                            "label": "הפעלות",
+                            "hint": "להתחיל בו הפעלות, לצפות בהן ולסיים אותן"
+                        },
+                        "desktop": {
+                            "label": "שולחן העבודה",
+                            "hint": "לצפות במסך שלו ולקחת בו שליטה"
+                        },
+                        "logs": {
+                            "label": "יומנים",
+                            "hint": "לקרוא את היומנים שלו"
+                        },
+                        "services": {
+                            "label": "שירותים",
+                            "hint": "להפעיל, לעצור ולהפעיל מחדש את השירותים שלו"
+                        },
+                        "docker": {
+                            "label": "Docker",
+                            "hint": "לנהל את הקונטיינרים, האימג׳ים ופרויקטי Compose שלו"
+                        },
+                        "processes": {
+                            "label": "תהליכים",
+                            "hint": "לראות את התהליכים שלו ולשלוח להם אותות"
+                        },
+                        "ports": {
+                            "label": "פורטים",
+                            "hint": "לפתוח את שרתי האינטרנט שפועלים בו"
+                        },
+                        "files": {
+                            "label": "קבצים",
+                            "hint": "לעיין בקבצים ולהעביר אותם בתיקיות המותרות שלו"
+                        },
+                        "commands": {
+                            "label": "פקודות",
+                            "hint": "להריץ בו פקודות"
+                        },
+                        "schedules": {
+                            "label": "תזמונים",
+                            "hint": "ליצור בו תזמונים ולהריץ אותם"
+                        },
+                        "checkouts": {
+                            "label": "עותקי עבודה",
+                            "hint": "לשכפל, לסנכרן ולסדר את עותקי העבודה שלו"
+                        },
+                        "machines": {
+                            "label": "מחזור חיים",
+                            "hint": "שינוי שם, השהיה, ריקון, הסרה, הערה משינה, מחשבים וירטואליים, מחשבי ענן, runners של Actions"
+                        }
+                    }
+                }
+            },
+            "notFound": {
+                "title": "המחשב הזה לא נמצא כאן",
+                "body": "הוא הוסר מ-Fleet, או שהוא לא משותף איתכם.",
+                "back": "חזרה ל-Fleet"
+            }
+        },
+        "schedules": {
+            "unattendedCredentialNote": "ההרצות מתבצעות ב-{computer} באמצעות ההתחברות ל-Claude Code או ל-Codex, או באמצעות מפתח ה-API, שהוגדרו באותו מחשב. Ever Works לא שומר עותק שלהם. אם ההתחברות הזו תפוג, ההרצה הבאה תיכשל והתזמון הזה יופיע תחת “כדאי לבדוק” עד שמישהו יתחבר שוב ב-{computer}.",
+            "agentSessions": {
+                "title": "הפעלות סוכן",
+                "row": "{agent} · {cadence}",
+                "next": "הבאה: {when}",
+                "paused": "מושהה",
+                "openTask": "פתח את המשימה",
+                "costNote": "כל הרצה מופיעה ב“הרצות” עם העלות שלה, כמו כל הרצה אחרת."
+            },
+            "breaker": {
+                "pauseAll": "השהה הכול",
+                "confirm": "להשהות {count, plural, one {תזמון אחד} two {שני תזמונים} other {# תזמונים}} ב-{computer}? {running, plural, =0 {שום דבר לא רץ כרגע.} one {הרצה אחת שבביצוע תסתיים; שום דבר חדש לא יתחיל.} two {שתי הרצות שבביצוע יסתיימו; שום דבר חדש לא יתחיל.} other {# הרצות שבביצוע יסתיימו; שום דבר חדש לא יתחיל.}} שום דבר לא נמחק.",
+                "done": "{count, plural, one {תזמון אחד הושהה} two {שני תזמונים הושהו} other {# תזמונים הושהו}} ב-{computer}.",
+                "undo": "בטל",
+                "undone": "{count, plural, one {תזמון אחד חזר לפעול} two {שני תזמונים חזרו לפעול} other {# תזמונים חזרו לפעול}}.",
+                "failed": "לא ניתן היה להשהות את התזמונים במחשב הזה."
+            },
+            "tab": {
+                "zones": "{computer} פועל לפי אזור הזמן {zone} · אתם ב-{viewerZone}",
+                "zonesUnknown": "{computer} עדיין לא דיווח על אזור הזמן שלו, ולכן השעות שלו מוצגות לפי UTC · אתם ב-{viewerZone}",
+                "new": "תזמון חדש",
+                "needsManage": "תזמונים דורשים שהניהול יהיה מופעל: הריצו `ever-works-node start --manage` ב-{computer}.",
+                "unsupportedKind": "תזמונים עדיין לא זמינים בסוג הצומת הזה.",
+                "emptyTitle": "שום דבר לא מתוזמן ב-{computer}",
+                "emptyExample": "לדוגמה: להריץ את הבדיקות מיום שני עד שישי ב-02:00, או למשוך עדכונים לכל עותקי העבודה כל 30 דקות.",
+                "noCredits": "תזמון של פקודה רץ במחשב שלכם: הוא לא צורך אסימונים של המודל ולא קרדיטים."
+            },
+            "glyphs": {
+                "active": "פעיל",
+                "running": "בהרצה",
+                "paused": "מושהה",
+                "neverRuns": "לעולם לא ירוץ"
+            },
+            "row": {
+                "next": "הבאה: {computer}",
+                "nextTwoZones": "הבאה: {computer} ({viewer} אצלכם)",
+                "noNext": "אין הרצה מתוזמנת",
+                "running": "בהרצה",
+                "paused": "הושהה על ידכם",
+                "pausedFailures": "הושהה אחרי 5 כשלים ברצף",
+                "last": "אחרונה: {status}"
+            },
+            "statuses": {
+                "running": "בהרצה",
+                "done": "✓",
+                "failed": "✗ נכשלה",
+                "timeout": "✗ חרגה ממגבלת הזמן",
+                "skippedOverlap": "⊘ דולגה",
+                "skippedOffline": "⊘ דולגה"
+            },
+            "sync": {
+                "synced": "מסונכרן עם {computer}",
+                "pending": "יסונכרן כש-{computer} יחזור",
+                "unsupported": "לעולם לא ירוץ · עדכנו את הצומת ב-{computer}",
+                "refused": "המחשב דחה את התזמון הזה"
+            },
+            "reasons": {
+                "offline": "{computer} מנותק: “הרץ עכשיו” דורש שהוא יהיה מחובר"
+            },
+            "actions": {
+                "runNow": "הרץ עכשיו",
+                "pause": "השהה",
+                "resume": "המשך",
+                "edit": "ערוך",
+                "duplicate": "שכפל",
+                "delete": "מחק"
+            },
+            "confirmRun": "להריץ את “{name}” ב-{computer} עכשיו? אלה מכונות אמיתיות, לא סביבת ניסוי.",
+            "runStarted": "“{name}” בהרצה. מועד ההרצה המתוזמנת הבאה לא משתנה.",
+            "confirmDelete": "למחוק את “{name}” ב-{computer}? הוא ייעצר במחשב; {runs, plural, one {ההרצה שלו תישאר זמינה} two {שתי ההרצות שלו יישארו זמינות} other {# ההרצות שלו יישארו זמינות}} לקריאה במשך 30 יום.",
+            "errors": {
+                "load": "לא ניתן היה לקרוא את התזמונים של המחשב הזה.",
+                "run": "לא ניתן היה להריץ את התזמון הזה.",
+                "pause": "לא ניתן היה להשהות את התזמון הזה. שום דבר לא השתנה.",
+                "resume": "לא ניתן היה להמשיך את התזמון הזה. שום דבר לא השתנה.",
+                "delete": "לא ניתן היה למחוק את התזמון הזה. שום דבר לא השתנה."
+            },
+            "dialog": {
+                "runs": "מה להריץ",
+                "kindCommand": "פקודה",
+                "kindAgent": "הפעלת סוכן",
+                "agent": "סוכן",
+                "agentReasons": {
+                    "pinnedElsewhere": "נעוץ למחשב אחר",
+                    "notPinned": "לא נעוץ למחשב הזה: אפשר לנעוץ אותו בלשונית “יכולות” שלו",
+                    "needsOrganization": "נעיצה דורשת ארגון"
+                },
+                "noPinnedAgent": "אין סוכן שנעוץ ל-{computer}. נעצו קודם סוכן בלשונית “יכולות” שלו.",
+                "prompt": "הנחיה",
+                "promptPlaceholder": "מיין את ה-issues החדשים ב-acme/api והוסף להם תוויות",
+                "provider": "CLI של הסוכן",
+                "checkout": "עותק עבודה",
+                "checkoutHome": "תיקיית הבית (~)",
+                "credentialTitle": "ההתחברות במחשב",
+                "title": "תזמון חדש ב-{computer}",
+                "editTitle": "עריכת תזמון ב-{computer}",
+                "copyOf": "{name} (עותק)",
+                "name": "שם",
+                "namePlaceholder": "בדיקות ליליות",
+                "computer": "מחשב",
+                "notThisKind": "לא זמין בסוג הצומת הזה",
+                "keepsTime": "פועל לפי אזור הזמן {zone}",
+                "keepsUtc": "לא דיווח על אזור הזמן שלו: השעות מוצגות לפי UTC",
+                "command": "פקודה",
+                "folder": "תיקייה",
+                "folderPlaceholder": "תיקיית הבית (~), עותק עבודה או נתיב",
+                "when": "מתי",
+                "next": "הבאות:",
+                "twoZones": "{computer} ({viewer} אצלכם)",
+                "runsAs": "הפקודה רצה בשם הבעלים של המכונה, ב-shell ההתחברות שלו. אי אפשר להזין קלט.",
+                "noCredits": "היא לא צורכת אסימונים של המודל ולא קרדיטים.",
+                "sandbox": "אלה מכונות אמיתיות, לא סביבת ניסוי.",
+                "cancel": "ביטול",
+                "create": "צור",
+                "save": "שמור",
+                "back": "חזור",
+                "createConfirmed": "צור את התזמון",
+                "saveConfirmed": "שמור את התזמון",
+                "failed": "לא ניתן היה לשמור את התזמון הזה. שום דבר לא השתנה.",
+                "confirmRunsAs": "רץ ב-{shell} בשם הבעלים של המכונה, מתוך {folder}, ללא קלט.",
+                "confirmWhen": "מתי: {cadence}, לפי השעון של המחשב.",
+                "confirm": {
+                    "create": "לתזמן את “{name}” ב-{computer}?",
+                    "update": "לשנות את מה ש“{name}” מריץ ב-{computer}?",
+                    "move": "להעביר את “{name}” אל {computer}?",
+                    "delete": "למחוק את “{name}” ב-{computer}?",
+                    "run": "להריץ את “{name}” ב-{computer} עכשיו?"
+                }
+            },
+            "cadence": {
+                "forms": {
+                    "every": "כל N דקות",
+                    "hourly": "כל שעה",
+                    "daily": "כל יום",
+                    "weekdays": "שני עד שישי",
+                    "days": "ימים מסוימים",
+                    "cron": "Cron (מתקדם)"
+                },
+                "minutes": "דקות",
+                "at": "בשעה",
+                "cronLabel": "ביטוי Cron (דקה, שעה, יום, חודש, יום בשבוע)",
+                "daysLabel": "ימי השבוע",
+                "days": {
+                    "sun": "א׳",
+                    "mon": "ב׳",
+                    "tue": "ג׳",
+                    "wed": "ד׳",
+                    "thu": "ה׳",
+                    "fri": "ו׳",
+                    "sat": "ש׳"
+                }
+            },
+            "history": {
+                "title": "הרצות ב-{computer}, מהחדשה לישנה (30 האחרונות נשמרות שם)",
+                "loading": "קורא את ההרצות…",
+                "empty": "אין עדיין הרצות.",
+                "failed": "לא ניתן היה לקרוא את ההרצות.",
+                "removedComputer": "מחשב שהוסר",
+                "twoZones": "{computer} ({viewer} אצלכם)",
+                "runNow": "הרץ עכשיו",
+                "running": "בהרצה",
+                "timeout": "נעצרה אחרי 6 שע׳ (חריגה ממגבלת הזמן)",
+                "failedReason": "נכשלה ({reason})",
+                "exit": "קוד יציאה {code}",
+                "output": "פלט",
+                "fullOutput": "פתח את הפלט המלא",
+                "truncated": "החלק האמצעי נשמר במחשב"
+            }
         },
         "commands": {
             "title": "הרצת פקודה",
@@ -15172,6 +15735,211 @@
                 "tryAgain": "נסה שוב"
             }
         },
+        "services": {
+            "title": "שירותים",
+            "family": "שירותים",
+            "heading": "{count, plural, one {שירות (#)} two {שירותים (#)} other {שירותים (#)}}",
+            "find": "חיפוש שירות…",
+            "order": "שנכשלו תחילה · מערכת + משתמש",
+            "refresh": "רענן עכשיו",
+            "every30s": "כל 30 שנ׳",
+            "ownerOnly": "רק הבעלים של {name} יכול לשנות את השירותים שלו.",
+            "noManager": "ב-{name} אין מנהל שירותים ש-Ever Works מבין. הלשוניות “תהליכים” ו-“Docker” עדיין עובדות.",
+            "empty": "אין ב-{name} שירותים ש-Ever Works יכול להציג.",
+            "noMatch": "אין שירות תואם.",
+            "listError": "לא ניתן היה להציג את שירותי {manager} ב-{name}: “{message}”",
+            "userScope": "(משתמש)",
+            "working": "בביצוע…",
+            "exited": "יצא עם קוד {code}",
+            "atBoot": "בעליית המערכת",
+            "atLogin": "בהתחברות",
+            "manual": "ידני",
+            "more": "עוד עבור {name}",
+            "enableAtBoot": "הפעל בעליית המערכת",
+            "disableAtBoot": "אל תפעיל בעליית המערכת",
+            "log": "יומן",
+            "copyName": "העתק את שם היחידה",
+            "copied": "{name} הועתק.",
+            "copyFailed": "לא ניתן היה להעתיק.",
+            "thisNodeTooltip": "זה הצומת של Ever Works עצמו. Ever Works לא יעצור אותו מכאן.",
+            "riskTooltip": "עצירת השירות הזה עלולה לנתק את {name} מ-Ever Works.",
+            "stillWorking": "{name} עדיין משתנה; הרשימה תציג את התוצאה כשזה יסתיים.",
+            "done": "{action}: {name} כעת {state}.",
+            "actionFailed": "זה לא הצליח במחשב.",
+            "actionFailedWith": "זה לא הצליח: {hint}",
+            "act": {
+                "start": "הפעל",
+                "stop": "עצור",
+                "restart": "הפעל מחדש",
+                "enable": "הפעל בעליית המערכת",
+                "disable": "אל תפעיל בעליית המערכת"
+            },
+            "risk": {
+                "node": "הצומת הזה",
+                "network": "רשת",
+                "ssh": "גישה מרחוק",
+                "vpn": "רשת פרטית",
+                "docker": "Docker"
+            },
+            "states": {
+                "running": "פועל",
+                "failed": "נכשל",
+                "inactive": "לא פעיל",
+                "activating": "מתחיל…",
+                "deactivating": "נעצר…",
+                "unknown": "לא ידוע"
+            },
+            "columns": {
+                "name": "שם",
+                "state": "מצב",
+                "since": "מאז · עליית המערכת",
+                "cpu": "CPU",
+                "memory": "זיכרון",
+                "actions": "פעולות"
+            },
+            "dialog": {
+                "title": "{action} את {name} ב-{machine}?",
+                "enableTitle": "להפעיל את {name} בעליית המערכת ב-{machine}?",
+                "disableTitle": "להפסיק להפעיל את {name} בעליית המערכת ב-{machine}?",
+                "restartBody": "{name} לא יהיה זמין לרגע.",
+                "stopBody": "{name} ייעצר עד שמישהו יפעיל אותו שוב."
+            }
+        },
+        "processes": {
+            "title": "תהליכים",
+            "family": "תהליכים",
+            "busiest": "תהליכים · העמוסים ביותר מתוך {count} לפי CPU",
+            "largest": "תהליכים · הגדולים ביותר מתוך {count} לפי זיכרון",
+            "find": "חיפוש תהליך…",
+            "sortBy": "מיון לפי",
+            "every5s": "כל 5 שנ׳",
+            "ownerOnly": "רק הבעלים של {name} יכול לעצור את התהליכים שלו.",
+            "stop": "עצור",
+            "kill": "סיים בכוח",
+            "stopping": "נעצר…",
+            "stillRunning": "עדיין פועל: לסיים בכוח?",
+            "stillRunningHint": "אם תהליך עדיין פועל {seconds} שניות אחרי “עצור”, תוצע האפשרות “סיים בכוח”.",
+            "gone": "{name} ({pid}) נעצר.",
+            "signalFailed": "לא ניתן היה לשלוח את האות.",
+            "signalFailedWith": "לא ניתן היה לשלוח את האות: {hint}",
+            "protectedNode": "הצומת הזה",
+            "protectedInit": "לא מכאן",
+            "columns": {
+                "pid": "PID",
+                "name": "שם",
+                "cpu": "CPU",
+                "memory": "זיכרון",
+                "owner": "בעלים",
+                "runtime": "זמן ריצה",
+                "command": "פקודה",
+                "actions": "פעולות"
+            },
+            "gpu": {
+                "title": "מעבדי GPU",
+                "label": "GPU",
+                "numbered": "GPU {index}",
+                "shared": "{memory} משותף",
+                "utilizationUnavailable": "נתוני הניצול לא זמינים"
+            },
+            "dialog": {
+                "stopTitle": "לשלוח SIGTERM אל {name} ({pid}) ב-{machine}?",
+                "killTitle": "לשלוח SIGKILL אל {name} ({pid}) ב-{machine}?",
+                "killBody": "הוא לא יוכל לשמור את העבודה שלו."
+            }
+        },
+        "ports": {
+            "title": "שרתים ב-{name}",
+            "live": "חי ({seconds} שנ׳)",
+            "openAPort": "פתח פורט…",
+            "openAPortLabel": "פורט למעקב",
+            "openAPortAdd": "עקוב",
+            "openAPortInvalid": "פורט הוא מספר בין 1 ל-65535.",
+            "waiting": "ממתין לשרת…",
+            "watchLive": "במעקב: השורה תהפוך לחיה כששרת יופעל.",
+            "removeWatch": "הפסק לעקוב אחרי ‎:{port}",
+            "stopped": "נעצר",
+            "localOnly": "רק ב-{name} עצמו",
+            "noTitle": "(ללא כותרת)",
+            "https": "https",
+            "noHttpAnswer": "אין תשובת HTTP",
+            "otherPorts": "{count, plural, one {פורט אחד נוסף} two {שני פורטים נוספים} other {# פורטים נוספים}}",
+            "systemPorts": "{count, plural, one {פורט מערכת אחד (מוסתר)} two {שני פורטים של המערכת (מוסתרים)} other {# פורטים של המערכת (מוסתרים)}}",
+            "show": "הצג",
+            "hide": "הסתר",
+            "open": "פתח",
+            "openMenu": "אפשרויות פתיחה עבור ‎:{port}",
+            "rowMenu": "עוד עבור ‎:{port}",
+            "openOnDesktop": "פתח בשולחן העבודה",
+            "openInPreview": "פתח בדפדפן התצוגה המקדימה",
+            "copyAddress": "העתק כתובת",
+            "copied": "הכתובת הועתקה",
+            "showInProcesses": "הצג בתהליכים",
+            "showInDocker": "הצג ב-Docker",
+            "openedDesktop": "{url} נפתח בדפדפן ברירת המחדל ב-{name}.",
+            "watchDesktop": "צפה בשולחן העבודה",
+            "openFailed": "לא ניתן היה לפתוח את ‎:{port}",
+            "noOpen": "רק הבעלים של {name} יכול לפתוח את השרתים שלו",
+            "reasons": {
+                "attendMissing": "הצפייה החיה כבויה: הריצו שם ‎{command}",
+                "desktopFamily": "אין לכם הרשאה לשלוט בשולחן העבודה של {name}",
+                "noDesktop": "ב-{name} אין שולחן עבודה שהצומת יכול לפתוח בו דפדפן",
+                "previewOff": "דפדפן התצוגה המקדימה כבוי עבור {name}: הפעילו אותו בהגדרות",
+                "noBrowser": "לא נמצא דפדפן ב-{name}. התקינו שם Chrome, Edge או Chromium, או הגדירו לצומת באיזה דפדפן להשתמש.",
+                "portsFamily": "רק הבעלים של {name} יכול לפתוח את השרתים שלו"
+            },
+            "states": {
+                "loading": "שואל את {name} מה מאזין בפורטים…",
+                "slow": "{name} עוד לא ענה.",
+                "empty": "שום דבר אינו מאזין ב-{name}. הפעילו שרת, או הקלידו פורט כדי לעקוב אחריו.",
+                "error": "לא ניתן היה להציג את הפורטים ב-{name}",
+                "offline": "{name} אינו מחובר",
+                "consentMissing": "הפורטים דורשים שניהול המכונה יופעל עבור {name}",
+                "permissionDenied": "אין לכם הרשאה לראות את הפורטים של {name}",
+                "unsupported": "{name} עדיין אינו יכול להציג את הפורטים שלו",
+                "killSwitch": "ה-Fleet נעצר: אי אפשר לפתוח דבר עד לביטול העצירה",
+                "lastKnown": "מוצגת הרשימה האחרונה שנקראה.",
+                "tryAgain": "נסה שוב"
+            },
+            "preview": {
+                "title": "תצוגה מקדימה · {name} · ‎:{port} · פרופיל התצוגה המקדימה",
+                "live": "שידור חי",
+                "refresh": "רענן את התמונה",
+                "close": "סגור את התצוגה המקדימה",
+                "connecting": "מפעיל את דפדפן התצוגה המקדימה ב-{name}…",
+                "driving": "השליטה בדפדפן התצוגה המקדימה ב-{name} אצלכם. הוא שלכם: אף סוכן אינו משתמש בפרופיל הזה.",
+                "endsIn": "מסתיימת כשתצאו, או בעוד {time}.",
+                "ended": "התצוגה המקדימה הזו הסתיימה. פתחו אותה שוב מהרשימה.",
+                "a11y": "תצוגה מקדימה של ‎:{port} ב-{name}"
+            },
+            "servers": {
+                "title": "שרתים",
+                "otherPorts": "{count, plural, one {פורט אחד נוסף} two {שני פורטים נוספים} other {# פורטים נוספים}}",
+                "open": "פתח את הלשונית “פורטים”"
+            },
+            "settings": {
+                "title": "דפדפן התצוגה המקדימה",
+                "body": "מאפשר לכפתור “פתח” להציג דף במחשב הזה בפרופיל דפדפן שאף סוכן אינו משתמש בו.",
+                "saved": "נשמר.",
+                "failed": "לא ניתן היה להפעיל או לכבות את דפדפן התצוגה המקדימה."
+            },
+            "tunnel": {
+                "button": "תצוגה מקדימה בדפדפן שלי",
+                "previewing": "בתצוגה מקדימה",
+                "timeLeft": "נותרו {time}",
+                "requests": "{count, plural, one {בקשה אחת} two {שתי בקשות} other {# בקשות}}",
+                "reopen": "פתח",
+                "close": "סגור את התצוגה המקדימה",
+                "copyLink": "העתק קישור",
+                "copied": "הקישור הועתק: הוא נפתח רק בדפדפן הזה",
+                "limit": "כבר יש לכם 4 תצוגות מקדימות פתוחות. סגרו אחת מהן.",
+                "limitRow": "‎:{port} (נותרו {left})",
+                "failed": "לא ניתן היה לפתוח את התצוגה המקדימה",
+                "openedByAgent": "נפתחה עבורכם על ידי סוכן"
+            },
+            "watch": "עקוב",
+            "watchStopped": "השרת ב-‎:{port} ב-{name} נעצר",
+            "dismiss": "סגור"
+        },
         "logs": {
             "palette": "יומנים ב-{name}",
             "groups": {
@@ -15267,6 +16035,327 @@
                 "region": "יומן: {source}",
                 "following": "במעקב",
                 "paused": "מושהה, שורות חדשות: {count}"
+            }
+        },
+        "operations": {
+            "cancelled": "{title}: הפעולה נעצרה",
+            "interrupted": "{title}: המחשב התנתק לפני שהפעולה הסתיימה",
+            "failed": "{title}: הפעולה נכשלה. {hint}",
+            "reconnecting": "מתחבר מחדש…",
+            "stop": "עצור",
+            "retry": "נסה שוב",
+            "dismiss": "סגור"
+        },
+        "docker": {
+            "title": "Docker",
+            "family": "Docker",
+            "tabs": {
+                "containers": "קונטיינרים ({count})",
+                "images": "אימג׳ים ({count})",
+                "compose": "Compose"
+            },
+            "runContainer": "הרץ קונטיינר",
+            "run": "הרץ",
+            "pull": "משוך",
+            "pullLabel": "אימג׳ למשיכה",
+            "removeUnused": "הסר אימג׳ים שאינם בשימוש",
+            "removeUnusedCount": "הסר אימג׳ים שאינם בשימוש ({count} · {size})",
+            "logs": "יומנים",
+            "working": "בביצוע…",
+            "ownerOnly": "רק הבעלים של {name} יכול לשנות את הקונטיינרים והאימג׳ים שלו.",
+            "notInstalled": "Docker אינו מותקן ב-{name}.",
+            "installLink": "איך מתקינים את Docker",
+            "daemonDown": "Docker מותקן ב-{name} אבל אינו פועל.",
+            "startDocker": "הפעל את Docker מהלשונית “שירותים”",
+            "noContainers": "אין עדיין קונטיינרים ב-{name}.",
+            "done": "{action}: {name}.",
+            "actionFailed": "זה לא הצליח במחשב.",
+            "actionFailedWith": "זה לא הצליח: {hint}",
+            "running": "מריץ את {image} ב-{name}",
+            "ran": "{image} הורץ",
+            "pulling": "מושך את {ref} ב-{name}",
+            "pulled": "המשיכה של {ref} הושלמה",
+            "pruning": "מסיר אימג׳ים שאינם בשימוש ב-{name}",
+            "pruned": "האימג׳ים שלא היו בשימוש הוסרו",
+            "nothingToRemove": "אין מה להסיר: כל האימג׳ים ב-{name} נמצאים בשימוש.",
+            "imageRemoved": "{name} הוסר.",
+            "act": {
+                "start": "הפעל",
+                "stop": "עצור",
+                "restart": "הפעל מחדש",
+                "remove": "הסר"
+            },
+            "columns": {
+                "name": "שם",
+                "image": "אימג׳",
+                "state": "מצב",
+                "ports": "פורטים",
+                "cpu": "CPU",
+                "memory": "זיכרון",
+                "project": "Compose",
+                "actions": "פעולות"
+            },
+            "images": {
+                "empty": "אין אימג׳ים ב-{name}.",
+                "usedBy": "בשימוש של {count}",
+                "unused": "לא בשימוש",
+                "inUseHint": "קונטיינר משתמש באימג׳ הזה; הסירו קודם את הקונטיינר.",
+                "columns": {
+                    "tag": "אימג׳",
+                    "id": "מזהה",
+                    "size": "גודל",
+                    "age": "גיל",
+                    "used": "בשימוש"
+                }
+            },
+            "dialog": {
+                "title": "{action} את {name} ב-{machine}?",
+                "removeBody": "הקונטיינר יוסר. ה-volumes האנונימיים שלו יישמרו; volumes בעלי שם לעולם אינם מוסרים מכאן.",
+                "pullTitle": "למשוך את {ref} ב-{machine}?",
+                "removeImageTitle": "להסיר את {name} מ-{machine}?",
+                "pruneTitle": "להסיר מ-{machine} את כל האימג׳ים שאינם בשימוש?",
+                "pruneBody": "יוסרו האימג׳ים שאף קונטיינר אינו משתמש בהם: {count} ({size})."
+            },
+            "runDialog": {
+                "title": "הרצת קונטיינר ב-{name}",
+                "pullsNote": "האימג׳ יימשך אם הוא עדיין לא נמצא ב-{name}.",
+                "image": "אימג׳",
+                "name": "שם",
+                "ports": "פורטים (מארח → קונטיינר)",
+                "hostPort": "פורט במארח",
+                "containerPort": "פורט בקונטיינר",
+                "addPort": "הוסף פורט",
+                "env": "משתני סביבה",
+                "envNote": "הערכים לעולם אינם נשמרים או מוצגים שוב.",
+                "envName": "שם",
+                "envValue": "ערך",
+                "addEnv": "הוסף משתנה",
+                "volumes": "Volumes",
+                "volumesNote": "volume בעל שם, או תיקייה בתוך התיקיות המשותפות של {name}.",
+                "volumeSource": "volume או תיקייה",
+                "volumeTarget": "נתיב בקונטיינר",
+                "readOnly": "לקריאה בלבד",
+                "addVolume": "הוסף volume",
+                "restart": "מדיניות הפעלה מחדש",
+                "command": "פקודה",
+                "preview": "הפקודה שתרוץ",
+                "removeRow": "הסר את השורה הזו",
+                "cancel": "ביטול",
+                "run": "הרץ"
+            },
+            "compose": {
+                "loading": "קורא את פרויקטי Compose…",
+                "empty": "אין פרויקטי Compose ב-{name}.",
+                "projects": "פרויקטי Compose",
+                "pick": "בחרו פרויקט כדי לראות את השירותים שלו.",
+                "filesMissing": "קבצים חסרים",
+                "filesMissingHint": "קובצי Compose של הפרויקט הזה כבר לא קיימים; אפשר רק “כבה”.",
+                "picture": "תרשים",
+                "list": "רשימה",
+                "logs": "יומנים",
+                "pictureLabel": "תרשים של השירותים ({count}) ושל התלויות ביניהם",
+                "act": {
+                    "up": "הרם",
+                    "down": "כבה",
+                    "restart": "הפעל מחדש",
+                    "pull": "משוך"
+                },
+                "dialog": {
+                    "up": "להרים את {name} ב-{machine}?",
+                    "down": "לכבות את {name} ב-{machine}?",
+                    "restart": "להפעיל מחדש את {name} ב-{machine}?",
+                    "pull": "למשוך את האימג׳ים של {name} ב-{machine}?",
+                    "downKeeps": "הקונטיינרים שלו ({count}) והרשת שלו יוסרו. volumes בעלי שם ({volumes}) יישמרו.",
+                    "downKeepsNone": "הקונטיינרים שלו ({count}) והרשת שלו יוסרו. volumes בעלי שם לעולם אינם מוסרים מכאן."
+                },
+                "running": {
+                    "up": "מרים את {name} ב-{machine}",
+                    "down": "מכבה את {name} ב-{machine}",
+                    "restart": "מפעיל מחדש את {name} ב-{machine}",
+                    "pull": "מושך את האימג׳ים של {name} ב-{machine}"
+                },
+                "done": {
+                    "up": "{name} פועל",
+                    "down": "{name} כובה",
+                    "restart": "{name} הופעל מחדש",
+                    "pull": "המשיכה של האימג׳ים של {name} הושלמה"
+                },
+                "edge": {
+                    "grey": "{from} תלוי ב-{to}",
+                    "amber": "{from} ממתין עד ש-{to} יהיה תקין",
+                    "red": "{from} תלוי ב-{to}, שאינו פועל"
+                },
+                "state": {
+                    "absent": "לא נוצר",
+                    "stopped": "נעצר"
+                },
+                "columns": {
+                    "service": "שירות",
+                    "image": "אימג׳",
+                    "state": "מצב",
+                    "health": "תקינות",
+                    "ports": "פורטים",
+                    "volumes": "Volumes",
+                    "networks": "רשתות"
+                }
+            },
+            "runsHere": {
+                "title": "פועל כאן",
+                "open": "Docker"
+            },
+            "shell": {
+                "label": "shell בתוך הקונטיינר",
+                "failed": "לא ניתן היה להפעיל את ה-shell.",
+                "failedWith": "לא ניתן היה להפעיל את ה-shell: {hint}"
+            }
+        },
+        "virtual": {
+            "menu": {
+                "addItem": "מחשב וירטואלי חדש…",
+                "newOnHost": "מחשב וירטואלי חדש…",
+                "noHost": "עדיין אין ב-Fleet שלכם מחשב שיכול לארח מחשבים וירטואליים: נדרש מחשב Linux או macOS עם Docker, שהצומת בו הופעל עם --manage"
+            },
+            "create": {
+                "title": "מחשב וירטואלי חדש",
+                "description": "קונטיינר חולק את הליבה של המארח שלו ומוכן תוך כדקה. הוא נרשם בעצמו כמחשב נפרד.",
+                "name": "שם",
+                "nameHint": "2 עד 39 אותיות קטנות, ספרות ומקפים",
+                "system": "מערכת",
+                "groupVm": "מכונה וירטואלית (VM)",
+                "groupContainer": "קונטיינר",
+                "host": "מארח",
+                "chooseForMe": "בחר בשבילי",
+                "chooseForMeNamed": "בחר בשבילי: {name}",
+                "hostLine": "{name}: {memory} זיכרון פנוי, {disk} פנויים בדיסק",
+                "cpus": "מעבדים (CPU)",
+                "memory": "זיכרון",
+                "disk": "דיסק",
+                "theHost": "המארח",
+                "noteContainer": "קונטיינר חולק את הליבה של {host} ואין בו systemd. הוא משתמש ב-CPU, בזיכרון ובדיסק של {host}; אין שום חיוב ולא נצרכים קרדיטים. הוא מוכן תוך כדקה. הוא יירשם בעצמו כמחשב נפרד.",
+                "noteVm": "Windows מוריד כ-6 GB ומתקין את עצמו תוך 15 עד 30 דקות. הרישיון שלו לא מופעל עד שתוסיפו מפתח מוצר בתוך Windows. סיסמת החשבון נוצרת במחשב {host} ונשמרת רק שם.",
+                "cancel": "ביטול",
+                "createContainer": "צור קונטיינר",
+                "createVm": "צור מכונה וירטואלית",
+                "created": "{name} בתהליך יצירה ב-{host}",
+                "failed": "לא ניתן היה ליצור את המחשב הווירטואלי.",
+                "loadFailed": "לא ניתן היה לקרוא את המחשבים שיכולים לארח אותו."
+            },
+            "reasons": {
+                "offline": "{name} מנותק",
+                "consentMissing": "האפשרות ניהול כבויה: הפעילו את הצומת עם --manage ב-{name}",
+                "noDocker": "Docker לא נמצא ב-{name}",
+                "noKvm": "מכונות Windows וירטואליות דורשות /dev/kvm במארח Linux x86-64",
+                "windowsHost": "{name} לא יכול לארח מחשבים וירטואליים",
+                "isVirtual": "{name} לא יכול לארח: הוא עצמו מחשב וירטואלי",
+                "limit": "{name} כבר מארח {limit} מחשבים וירטואליים",
+                "unsupportedArch": "לא זמין במעבד של {name}",
+                "desktopNode": "עדיין לא זמין בסוג הצומת הזה",
+                "permissionDenied": "רק הבעלים של {name} יכולים ליצור בו מחשבים",
+                "notUpgraded": "עדכנו את הצומת של Ever Works ב-{name} כדי ליצור בו מחשבים וירטואליים",
+                "noWindowsImage": "לא הוגדר ב-{name} אימג׳ של תוכנית ההתקנה של Windows"
+            },
+            "progress": {
+                "label": "התקדמות",
+                "queued": "ממתין למארח",
+                "pullingImage": "מושך אימג׳",
+                "downloadingWindows": "מוריד את Windows",
+                "installing": "בהתקנה",
+                "firstBoot": "עליית מערכת ראשונה",
+                "starting": "בהפעלה",
+                "installingRuntime": "מתקין את סביבת הריצה של הצומת",
+                "enrolling": "בהרשמה",
+                "online": "מחובר"
+            },
+            "state": {
+                "creating": "ביצירה",
+                "installing": "בהתקנה",
+                "enrolling": "בהרשמה",
+                "starting": "בהפעלה",
+                "running": "מחובר",
+                "stopping": "בעצירה",
+                "stopped": "נעצר",
+                "failed": "נכשל",
+                "notEnrolled": "מותקן אך לא רשום",
+                "gone": "כבר לא קיים",
+                "destroying": "בהשמדה"
+            },
+            "row": {
+                "size": "{cpus} CPU · {memory} GB",
+                "sizeWithDisk": "{cpus} CPU · {memory} GB · {disk} GB",
+                "notActivated": "הרישיון לא הופעל",
+                "failed": "נכשל: {reason}",
+                "gone": "מנותק: הקונטיינר שלו כבר לא קיים במחשב {host}",
+                "notEnrolled": "הוא נבנה אבל מעולם לא נרשם. נסו שוב את ההרשמה, או השמידו אותו."
+            },
+            "runsHere": {
+                "freeMemory": "זיכרון פנוי {free} ({reserved} שמורים למחשבים וירטואליים)"
+            },
+            "power": {
+                "start": "הפעל",
+                "stop": "עצור",
+                "starting": "מפעיל את {name}",
+                "stopping": "עוצר את {name}",
+                "stoppingVm": "עוצר את {name}: ל-Windows יש עד 2 דקות",
+                "stopTitle": "לעצור את {name}?",
+                "stopBody": "הקונטיינר ייעצר בתוך 10 שניות. ההפעלות בו יסתיימו.",
+                "stopBodyVm": "Windows יתבקש להיכבות ויקבל עד 2 דקות. ההפעלות בו יסתיימו.",
+                "retryEnrollment": "נסה שוב את ההרשמה",
+                "retrying": "מעביר ל-{name} אסימון הרשמה חדש",
+                "failed": "זה לא הצליח.",
+                "notAllowed": "רק הבעלים של {name} יכולים לשנות את המחשבים שבו"
+            },
+            "destroy": {
+                "button": "השמד…",
+                "title": "להשמיד את {name}?",
+                "body": "הפעולה מוחקת את הקונטיינר ואת הדיסק שלו מתיקיית הנתונים של הצומת במחשב {host}. לא ניתן לבטל פעולה זו. היסטוריית ה-Jobs נשמרת.",
+                "bodyVm": "הפעולה מוחקת את המכונה הווירטואלית ואת הדיסק שלה מתיקיית הנתונים של הצומת במחשב {host}. לא ניתן לבטל פעולה זו. היסטוריית ה-Jobs נשמרת.",
+                "confirm": "השמד",
+                "started": "{name} בתהליך השמדה"
+            },
+            "password": {
+                "button": "העתק סיסמה",
+                "title": "הסיסמה של {name}",
+                "description": "נוצרה במחשב {host} בעת יצירת המכונה הווירטואלית ונשמרת רק שם. חשיפת הסיסמה נרשמת ביומן הביקורת.",
+                "reveal": "חשוף פעם אחת",
+                "show": "הצג",
+                "hide": "הסתר",
+                "copy": "העתק",
+                "copied": "הסיסמה הועתקה",
+                "copyFailed": "לא ניתן היה להעתיק את הסיסמה.",
+                "hidesIn": "תוסתר בעוד {seconds} שנ׳",
+                "close": "סגור",
+                "failed": "לא ניתן היה לחשוף את הסיסמה."
+            },
+            "resize": {
+                "button": "שנה גודל…",
+                "title": "שינוי הגודל של {name}",
+                "description": "הגודל החדש ייכנס לשימוש בהפעלה הבאה שלו.",
+                "cpus": "מעבדים (CPU)",
+                "memory": "זיכרון",
+                "cancel": "ביטול",
+                "apply": "שנה גודל",
+                "started": "משנה את הגודל של {name}",
+                "failed": "לא ניתן היה לשנות את הגודל."
+            },
+            "rebuild": {
+                "button": "בנה מחדש…",
+                "title": "לבנות מחדש את {name}?",
+                "body": "הפעולה יוצרת את הקונטיינר מחדש מהאימג׳ הנוכחי. תיקיית הבית שלו והרישום שלו ב-Fleet נשמרים; ההפעלות בו יסתיימו.",
+                "confirm": "בנה מחדש",
+                "started": "בונה מחדש את {name}"
+            },
+            "watch": {
+                "button": "צפה בהתקנה",
+                "opened": "המסך של תוכנית ההתקנה נפתח במחשב {host}",
+                "failed": "לא ניתן היה לפתוח את המסך של תוכנית ההתקנה."
+            },
+            "activation": {
+                "note": "הרישיון של Windows לא מופעל עד שתוסיפו מפתח מוצר בתוך Windows. Ever Works לא מספקת מפתח."
+            },
+            "palette": {
+                "newVirtual": "מחשב וירטואלי חדש",
+                "start": "הפעל את {name}",
+                "stop": "עצור את {name}"
             }
         },
         "files": {
@@ -15420,6 +16509,358 @@
                 "started": "מעתיק {count, plural, one {פריט אחד} two {שני פריטים} other {# פריטים}} אל {node}…"
             }
         },
+        "desktop": {
+            "paste": {
+                "allow": "אפשר הדבקה בשולחן העבודה הזה",
+                "open": "הדבק טקסט…",
+                "shortcut": "Ctrl/⌘+Shift+V",
+                "takeControlFirst": "קחו שליטה תחילה",
+                "switchOnFirst": "הפעילו תחילה את ההדבקה בשולחן העבודה הזה",
+                "pasted": "הודבקו {size} ב-{node}.",
+                "title": "הדבקת טקסט ב-{node}",
+                "body": "הטקסט נשלח למה שנמצא במוקד במסך של {node}. שום דבר לא נקרא בחזרה מאותו מחשב.",
+                "textLabel": "טקסט להדבקה",
+                "size": "{size} מתוך {cap}",
+                "reread": "קרא שוב את הלוח שלי",
+                "secret": "נראה שהטקסט מכיל סוד. הוא נשלח רק אל {node} ולעולם אינו נשמר.",
+                "tooLarge": "הדבקה אחת יכולה להכיל עד 256 KB של טקסט",
+                "clipboardDenied": "הדפדפן לא שיתף את הלוח שלכם. הדביקו את הטקסט בתיבה במקום זאת.",
+                "cancel": "ביטול",
+                "paste": "הדבק",
+                "failed": "ההדבקה נכשלה"
+            },
+            "checking": "בודק את שולחן העבודה של {name}…",
+            "watch": "צפה בשולחן העבודה",
+            "opening": "פותח…",
+            "watchHint": "מציג את כל המסך של {name}: כל החלונות, סרגלי המערכת והמצביע. הצפייה אינה משהה דבר ב-{name} ואינה צורכת קרדיטים.",
+            "connecting": "מעיר את התצוגה… מבקש תמונה מ-{name}.",
+            "stalled": "השידור נתקע: ממתין לתמונה חדשה",
+            "ended": "השידור נעצר. ייתכן שהמחשב עסוק או במצב שינה.",
+            "reconnect": "התחבר מחדש",
+            "refresh": "רענן את התמונה",
+            "end": "סיים צפייה",
+            "live": "שידור חי",
+            "strip": "{name} · שולחן העבודה · צג {index} מתוך {count} · {quality}",
+            "noCredits": "הצפייה הזו אינה צורכת קרדיטים.",
+            "bandwidth": "רוחב פס שנוצל: {amount}",
+            "status": {
+                "watching": "מצב צפייה: שום דבר ב-{name} אינו מושהה."
+            },
+            "quality": {
+                "label": "איכות",
+                "sharp": "חדה",
+                "smooth": "חלקה",
+                "steady": "יציבה"
+            },
+            "displays": {
+                "label": "צג",
+                "option": "צג {index} · {name} · {size}",
+                "primary": "ראשי",
+                "virtual": "וירטואלי",
+                "remembered": "הבחירה נשמרת עבורכם ב-{name}.",
+                "fellBack": "הצג שבחרתם אינו זמין יותר: כעת מוצג {current}."
+            },
+            "helper": {
+                "reducedTrust": "אמון מופחת: כלי העזר למסך ב-{name} מקובע לפי hash ואינו חתום.",
+                "fingerprint": "טביעת אצבע {prefix}…",
+                "unpublished": "זהו build שהבעלים של המחשב אישר בעצמו.",
+                "signedAvailable": "זמין עבורו כלי עזר חתום. באותו מחשב, הריצו"
+            },
+            "stage": {
+                "label": "שולחן העבודה של {name}, בצפייה"
+            },
+            "errors": {
+                "generic": "לא ניתן היה להציג את שולחן העבודה. נסו שוב בעוד רגע."
+            },
+            "unavailable": {
+                "killSwitch": {
+                    "title": "כל המחשבים נעצרו",
+                    "body": "עצירת ה-Fleet מופעלת. בטלו אותה תחת הגדרות → Fleet כדי להציג שוב שולחנות עבודה."
+                },
+                "kindUnsupported": {
+                    "title": "עוד לא זמין לסוג הזה של מחשב",
+                    "body": "אפליקציית שולחן העבודה עדיין אינה יכולה להציג כאן את המסך שלה."
+                },
+                "offline": {
+                    "title": "{name} מנותק",
+                    "body": "קשר אחרון: {lastSeen}."
+                },
+                "consentMissing": {
+                    "title": "הצפייה החיה כבויה ב-{name}",
+                    "body": "הפעילו את הצומת עם ‎--attend ב-{name}. הריצו את הפקודה הזו ב-{name}:"
+                },
+                "permissionDenied": {
+                    "title": "רק הבעלים של {name} יכול לראות את המסך שלו",
+                    "body": "בקשו מהבעלים לאפשר לחברי הארגון גישה לשולחן העבודה."
+                },
+                "waylandUnsupported": {
+                    "title": "{name} משתמש ב-Wayland",
+                    "body": "תצוגת שולחן העבודה דורשת הפעלת X11; אין עדיין תמיכה ב-Wayland."
+                },
+                "helperMissing": {
+                    "title": "{name} עדיין אינו יכול להציג את שולחן העבודה שלו",
+                    "body": "כלי העזר למסך אינו מותקן בו. הריצו את הפקודה הזו ב-{name}:"
+                },
+                "helperUnadmitted": {
+                    "title": "כלי העזר למסך ב-{name} ממתין לאישור שלכם",
+                    "body": "אשרו אותו ב-{name} עצמו. הריצו שם את הפקודה הזו:"
+                },
+                "helperUntrusted": {
+                    "title": "כלי העזר למסך ב-{name} השתנה מאז שאישרתם אותו",
+                    "body": "שום דבר לא יופעל עד שתאשרו אותו שוב. בדקו אותו ב-{name}:"
+                },
+                "noDisplaySession": {
+                    "title": "אף אחד אינו מחובר לחשבון ב-{name}",
+                    "body": "התחברו שם לחשבון כדי להציג את שולחן העבודה שלו."
+                },
+                "permissionScreenRecording": {
+                    "title": "{name} לא אישר הקלטת מסך",
+                    "body": "יש לאשר זאת ב-{name} עצמו. כלי עזר שמקובע לפי hash מבקש אישור מחדש אחרי כל עדכון."
+                },
+                "linkUnavailable": {
+                    "title": "{name} אינו מחובר כרגע",
+                    "body": "הוא מתחבר מחדש בעצמו; נסו שוב בעוד רגע."
+                },
+                "settingsOn": "ב-{name}: {path} → אשרו את ever-works-screen.",
+                "browserStill": "עדיין אפשר לצפות בדפדפן של הסוכן במחשב הזה.",
+                "copy": "העתק",
+                "copied": "הועתק",
+                "tryAgain": "נסה שוב",
+                "never": "מעולם לא"
+            },
+            "control": {
+                "you": "אתם",
+                "status": {
+                    "watching": "מצב צפייה: שום דבר ב-{name} אינו מושהה.",
+                    "controlling": "השליטה ב-{name} אצלכם.",
+                    "other": "השליטה ב-{name} אצל מישהו אחר."
+                },
+                "take": "קח שליטה",
+                "request": "בקש שליטה",
+                "requestWaiting": "הבקשה נשלחה: ממתין {countdown}",
+                "giveBack": "החזר שליטה",
+                "extend": "הארך",
+                "keepControl": "שמור על השליטה",
+                "handOver": "העבר שליטה",
+                "idleIn": "ללא קלט, השליטה תוחזר בעוד {countdown}",
+                "idleWarning": "השליטה תוחזר בעוד {countdown}: לא הייתה שום הקלדה או לחיצה.",
+                "incoming": "מישהו מבקש שליטה ב-{name}.",
+                "autoDeclines": "הבקשה תידחה אוטומטית בעוד {countdown}.",
+                "notInAudience": "אפשר לצפות ב-{name}, אבל הבעלים שלו לא אישר לכם לשלוט בו.",
+                "blocked": "לא נשלח למחשב: {list}",
+                "confirm": {
+                    "title": "לקחת שליטה ב-{name}?",
+                    "body": "העכבר והמקלדת שלכם יפעילו את {name}. כל מי שצופה רואה זאת, ו-{name} מציג מי שולט בו. השליטה מוחזרת אחרי 10 דקות ללא קלט, או כשלוחצים פעמיים על Escape.",
+                    "yes": "קח שליטה",
+                    "no": "ביטול"
+                },
+                "refused": {
+                    "blockedShortcut": "קיצור הדרך הזה לעולם אינו נשלח למחשב.",
+                    "notControlling": "לצפייה הזו כבר אין שליטה.",
+                    "controlNotAllowed": "השליטה כובתה במחשב.",
+                    "permissionAccessibility": "macOS לא אישרה לכלי העזר למסך להשתמש בעכבר ובמקלדת.",
+                    "inputUnavailable": "המחשב אינו מקבל קלט בהפעלה הזו.",
+                    "injectFailed": "המחשב לא קיבל את הקלט הזה."
+                }
+            },
+            "recordings": {
+                "settings": {
+                    "title": "הקלטות של שולחן העבודה",
+                    "body": "צפייה בשולחן העבודה של המחשב הזה מוקלטת תמיד כשמישהו שולט בו.",
+                    "watch": "הקלטת הפעלות צפייה",
+                    "watchHint": "הקלטה גם של צפיות ללא שליטה. כבוי כברירת מחדל.",
+                    "retention": "משך שמירת ההקלטות",
+                    "days": "{count, plural, one {יום אחד} two {יומיים} other {# ימים}}",
+                    "retentionHint": "ערך חדש חל על הקלטות שייעצרו מעכשיו והלאה.",
+                    "saved": "נשמר.",
+                    "failed": "לא ניתן היה לשמור את הגדרות ההקלטה."
+                },
+                "title": "הקלטות של {name}",
+                "none": "עדיין לא הוקלט דבר. צפייה מוקלטת בכל פעם שהשליטה אצל מישהו.",
+                "error": "לא ניתן היה לקרוא את ההקלטות.",
+                "on": "מקליט",
+                "failed": "הצפייה הזו אינה מוקלטת: לא ניתן היה לאחסן את ההקלטה.",
+                "expires": "תימחק ב-{date}",
+                "watch": "צפה",
+                "close": "סגור",
+                "loading": "טוען את ההקלטה…",
+                "player": "הקלטה של {name}",
+                "watermark": "EVER WORKS · הקלטה · שולחן העבודה · {name}",
+                "play": "נגן",
+                "pause": "השהה",
+                "back10": "‎−10 שנ׳",
+                "back1": "‎−1 שנ׳",
+                "forward1": "‎+1 שנ׳",
+                "forward10": "‎+10 שנ׳",
+                "scrubber": "מיקום בהקלטה",
+                "facts": "צג {display} · {quality} · מאוחסנת ב-{storage} · {size} · מועד מחיקה: {date}",
+                "primary": "ראשי",
+                "never": "לעולם לא",
+                "spans": "צבע ענבר מסמן את הקטעים שבהם השליטה הייתה אצל מישהו.",
+                "delete": "מחק עכשיו",
+                "deleteTitle": "למחוק את ההקלטה הזו של {name}?",
+                "deleteBody": "היא מוסרת מהאחסון מיד ולא ניתן לשחזר אותה.",
+                "deleteYes": "מחק",
+                "deleteNo": "ביטול"
+            }
+        },
+        "cloud": {
+            "menu": {
+                "addItem": "מחשב ענן חדש…"
+            },
+            "create": {
+                "title": "מחשב ענן חדש",
+                "description": "Ever Works יוצרת מכונה אצל ספק הענן שלכם, בחשבון שלכם. המכונה מתקינה את הצומת ומצטרפת ל-Fleet שלכם בעצמה.",
+                "provider": "ספק",
+                "connectedAs": "מחובר בתור {account}",
+                "name": "שם",
+                "nameHint": "2 עד 39 אותיות קטנות, ספרות ומקפים, עם אות או ספרה בהתחלה.",
+                "region": "אזור",
+                "size": "גודל",
+                "sizeSpec": "{vcpus} CPU · {memory} · {disk} GB",
+                "sizePrice": "{month} לחודש ({hour} לשעה)",
+                "software": "תוכנות",
+                "softwareNames": {
+                    "docker": "Docker",
+                    "node": "Node.js",
+                    "claudeCode": "Claude Code",
+                    "codex": "Codex",
+                    "overlayVpn": "לקוח Overlay VPN"
+                },
+                "loading": "טוען אזורים ומחירים…",
+                "loadFailed": "לא ניתן היה לקרוא את נתוני הספק. בדקו את האסימון שלו תחת “תוספים”.",
+                "empty": "חברו קודם ספק ענן. הפעילו ספק תחת “תוספים” ושמרו את האסימון שלו או התחברו.",
+                "openPlugins": "פתח את התוספים",
+                "disclaimer": "הערכות לפי המחירון של {provider}; החיוב שלכם בפועל עשוי להיות שונה.",
+                "limit": "{used} מתוך {max} מחשבי ענן.",
+                "priceChanged": "המחירים השתנו: עכשיו {price} לחודש. בדקו וצרו שוב.",
+                "failed": "לא ניתן היה ליצור את מחשב הענן.",
+                "cancel": "ביטול",
+                "create": "צור",
+                "createWithPrice": "צור · {price} לחודש",
+                "created": "יוצר את {name} אצל {provider}…",
+                "signIn": "התחבר עם {provider}",
+                "signInFailed": "לא ניתן היה להתחיל את ההתחברות; שמרו אסימון בהגדרות התוסף במקום זאת.",
+                "vpnKey": "מפתח אימות של Overlay VPN (אופציונלי)",
+                "vpnKeyHint": "משמש פעם אחת את הסקריפט של עליית המערכת הראשונה כדי להצטרף לרשת שלכם. Ever Works לעולם לא שומרת אותו ולא מציגה אותו שוב."
+            },
+            "progress": {
+                "label": "התקדמות היצירה",
+                "askingProvider": "פונה אל {provider}",
+                "booting": "המערכת עולה",
+                "installing": "בהתקנה",
+                "enrolling": "בהרשמה",
+                "online": "מחובר",
+                "failed": "נכשל"
+            },
+            "block": {
+                "title": "ענן",
+                "line": "{provider} · {region} · {vcpus} CPU · {memory} · {disk} GB",
+                "running": "פועל כבר {duration}",
+                "off": "כבוי כבר {duration}",
+                "offBills": "כבוי כבר {duration} · עדיין יש חיוב על הגודל הזה גם כשהוא כבוי",
+                "creating": "ביצירה: {phase}",
+                "failed": "נכשל: {error}",
+                "gone": "לא קיים אצל {provider} כבר {duration} · אין עליו יותר חיוב",
+                "unenrolled": "דורש בדיקה: נוצר לפני {duration}, לא מחובר · {rate} לשעה",
+                "pending": {
+                    "poweringOff": "בכיבוי…",
+                    "starting": "בהפעלה…",
+                    "destroying": "בהשמדה…"
+                },
+                "costs": "{hour} לשעה · החודש {month} · מאז היצירה {since} · צפי לחודש {projected}",
+                "providerMtd": "{provider} מדווח על {amount} החודש עבור החשבון כולו.",
+                "disclaimer": "הערכות לפי המחירון של {provider}; החיוב שלכם בפועל עשוי להיות שונה.",
+                "idlePolicy": "מדיניות אי-פעילות: {policy}",
+                "idleNothing": "לא לעשות דבר",
+                "idleTellMe": "עדכן אותי אחרי {hours} שע׳",
+                "idlePowerOff": "כבה אחרי {hours} שע׳",
+                "address": "כתובת ציבורית {ip} (Ever Works לעולם לא מתחברת אל המכונה מבחוץ; המכונה היא שמתחברת החוצה).",
+                "idleFor": "לא פעיל כבר {duration}",
+                "keepRunning": "השאר פועל",
+                "keptRunning": "{name} ממשיך לפעול; מדיניות אי-הפעילות סופרת שוב את השעות מההתחלה.",
+                "poweredOffByPolicy": "כובה לפי מדיניות אי-הפעילות לפני {duration}, אחרי {hours} שע׳ ללא פעילות.",
+                "changeIdlePolicy": "שנה",
+                "unclaimed": "לא משויך: נמצא אצל {provider} לפני {duration} עם התגיות של מופע Ever Works הזה; אף מחשב כאן לא יצר אותו. השמידו אותו כדי לעצור את החיוב."
+            },
+            "power": {
+                "off": "כבה",
+                "on": "הדלק",
+                "offTitle": "לכבות את {name}?",
+                "onTitle": "להדליק את {name}?",
+                "offBody": "{provider} ממשיך לחייב על הגודל הזה גם כשהמחשב כבוי. ההפעלות בו יסתיימו.",
+                "offBodyFree": "ההפעלות בו יסתיימו.",
+                "onBody": "החיוב הוא כ-{rate} לשעה כל עוד הוא פועל.",
+                "poweringOff": "מכבה את {name}…",
+                "starting": "מפעיל את {name}…",
+                "failed": "שינוי מצב ההפעלה נכשל.",
+                "notAllowed": "רק הבעלים של {name} יכולים להדליק, לכבות או להשמיד אותו"
+            },
+            "destroy": {
+                "button": "השמד…",
+                "title": "להשמיד את {name}?",
+                "body": "העלות שלו מאז {date} היא {cost}. המכונה והדיסק שלה יימחקו אצל {provider}. לא ניתן לבטל פעולה זו.",
+                "confirm": "השמד",
+                "done": "{name} הושמד. העלות שלו הייתה {cost}.",
+                "failed": "ההשמדה נכשלה."
+            },
+            "removeUnavailable": {
+                "line": "מחשבי ענן מושמדים ולא מוסרים, כדי שלעולם לא תישאר מאחור מכונה שאתם משלמים עליה."
+            },
+            "card": {
+                "line": "מחשב ענן · {provider} · {region} · {month} לחודש · {cost}",
+                "failed": "נכשל",
+                "gone": "כבר לא קיים אצל {provider}",
+                "unenrolled": "מעולם לא התחבר",
+                "off": "כבוי"
+            },
+            "palette": {
+                "newCloud": "מחשב ענן חדש",
+                "powerOff": "כבה את {name}",
+                "powerOn": "הדלק את {name}"
+            },
+            "idlePolicy": {
+                "title": "מדיניות אי-פעילות",
+                "modes": {
+                    "nothing": "לא לעשות דבר",
+                    "tellMe": "עדכן אותי אחרי",
+                    "powerOff": "כבה אחרי"
+                },
+                "hours": "שעות",
+                "hoursLabel": "שעות אי-פעילות עבור “{mode}”",
+                "range": "הזינו מספר שלם של שעות, מ-{min} עד {max}.",
+                "meaning": "לא פעיל פירושו: אף הפעלה לא עובדת, אף Job לא רץ, וה-CPU מתחת ל-5 % לאורך כל הזמן.",
+                "neverDestroys": "Ever Works לעולם לא משמידה מחשב ענן מיוזמתה.",
+                "save": "שמור",
+                "cancel": "ביטול",
+                "saved": "מדיניות אי-הפעילות של {name} נשמרה; הספירה מתחילה מעכשיו.",
+                "failed": "לא ניתן היה לשמור את מדיניות אי-הפעילות."
+            },
+            "usage": {
+                "title": "מחשבי ענן",
+                "totals": "עכשיו {hour} לשעה · החודש {month} · צפי {projected} (לפי מחירון)",
+                "providerMtd": "{provider} מדווח על {amount} החודש עבור כל החשבון שלכם.",
+                "caption": "כמה עולה כל מחשב ענן החודש",
+                "columns": {
+                    "name": "מחשב",
+                    "where": "ספק · אזור · גודל",
+                    "hourly": "לשעה",
+                    "month": "החודש",
+                    "state": "מצב"
+                },
+                "destroyedName": "{name} (הושמד ב-{date})",
+                "states": {
+                    "provisioning": "ביצירה",
+                    "running": "פועל",
+                    "off": "כבוי",
+                    "gone": "כבר לא קיים",
+                    "unknown": "לא ידוע",
+                    "destroyed": "הושמד: עדיין נספר החודש"
+                },
+                "disclaimer": "הערכות לפי המחירונים של הספקים; החיוב שלכם בפועל עשוי להיות שונה. עלויות המכונות לא נספרות בתקציבים של הוצאות המודלים.",
+                "failed": "לא ניתן היה לטעון את העלויות של מחשבי הענן."
+            }
+        },
         "usage": {
             "payerNote": "מחיר מחירון: כמה זה היה עולה עם מפתח בתשלום לפי שימוש. התשלום היה דרך ההתחברות של המכונה עצמה, ו-Ever Works לא חייבה על כך דבר.",
             "chip": {
@@ -15518,6 +16959,214 @@
                 "cacheRead": "קריאה מהמטמון",
                 "cacheWrite": "כתיבה למטמון",
                 "perMillion": "בדולרים אמריקאיים למיליון אסימונים, לפי התעריפים שהספקים מפרסמים לתשלום לפי שימוש."
+            }
+        },
+        "runners": {
+            "block": {
+                "title": "runners של Actions",
+                "titleCount": "runners של Actions ({count})",
+                "listLabel": "runners של Actions ב-{name}",
+                "loading": "טוען runners…",
+                "loadFailed": "לא ניתן היה לקרוא את ה-runners.",
+                "lastKnown": "המצב האחרון הידוע: {reason}",
+                "checked": "נבדק ב-{time}",
+                "notChecked": "טרם נבדק",
+                "rateLimited": "GitHub מגביל את קצב הבקשות; הבדיקה הבאה ב-{time}",
+                "rateLimitedWait": "GitHub מגביל את קצב הבקשות; הבדיקה הבאה תמתין עד ש-GitHub יאפשר אותה",
+                "killSwitch": "כל המחשבים נעצרו. ה-runners ממשיכים לפעול; ההתקנה שלהם והשליטה בהם מושהות.",
+                "cannotInstall": "לא ניתן להתקין runners ב-{name} כרגע.",
+                "empty": "אין runners של Actions ב-{name}",
+                "emptyHint": "התקינו runners כדי לאפשר ל-{name} להריץ Jobs של GitHub Actions עבור מאגר או ארגון שאפליקציית GitHub שלכם מכסה. השימוש ב-runners אינו עולה דבר ב-Ever Works."
+            },
+            "row": {
+                "states": {
+                    "installing": "בהתקנה",
+                    "idle": "פנוי",
+                    "working": "עובד",
+                    "offline": "מנותק",
+                    "stopped": "נעצר",
+                    "stoppedByYou": "נעצר (על ידכם)",
+                    "failed": "נכשל",
+                    "removed": "הוסר",
+                    "unknown": "לא ידוע",
+                    "removing": "בהסרה…"
+                },
+                "phases": {
+                    "queued": "בתור",
+                    "downloading": "בהורדה",
+                    "verifying": "באימות",
+                    "awaitingToken": "ממתין לרישום",
+                    "registering": "ברישום",
+                    "installingService": "בהתקנת השירות",
+                    "starting": "בהפעלה",
+                    "done": "הושלם",
+                    "removing": "בהסרה"
+                },
+                "modes": {
+                    "service": "שירות",
+                    "docker": "מבודד בקונטיינר"
+                },
+                "sourceGithub": "לפי הדיווח של GitHub",
+                "acceptPermission": "לאפליקציית GitHub של Ever Works חסרה כאן ההרשאה “{permission}”. אשרו את ההרשאות המעודכנות של האפליקציה ב-GitHub (הגדרות ההתקנה → “Review request” → “Accept new permissions”), ואז לחצו על “התקן מחדש”.",
+                "sourceNode": "לפי הדיווח של {name}",
+                "job": "“{job}”",
+                "jobRun": "“{job}” הרצה #{run}",
+                "labels": "תוויות",
+                "version": "runner בגרסה {version}",
+                "checked": "נבדק ב-{time}",
+                "logs": "יומנים",
+                "logsOf": "היומנים של {name}",
+                "openJob": "פתח את ה-Job ב-GitHub",
+                "openOnGitHub": "פתח ב-GitHub",
+                "updateAvailable": "עדכון זמין: {version}"
+            },
+            "actions": {
+                "start": "הפעל",
+                "stop": "עצור",
+                "restart": "הפעל מחדש",
+                "more": "עוד עבור {name}",
+                "notAllowed": "רק מי שמורשה לבצע שינויים במחשב {computer} יכול לשלוט ב-runners שלו",
+                "paused": "מושהה כל עוד כל המחשבים עצורים",
+                "starting": "מפעיל את {name}…",
+                "stopping": "עוצר את {name}…",
+                "restarting": "מפעיל מחדש את {name}…",
+                "failed": "לא ניתן היה לשנות את ה-runner."
+            },
+            "remove": {
+                "button": "הסר runner…",
+                "confirm": "הסר",
+                "removing": "מסיר את {name}…",
+                "failed": "לא ניתן היה להסיר את ה-runner."
+            },
+            "install": {
+                "button": "התקן runners",
+                "title": "התקנת runners של Actions ב-{name}",
+                "description": "המחשב מריץ Jobs של GitHub Actions עבור המאגר או הארגון שתבחרו.",
+                "loading": "טוען מאגרים וארגונים…",
+                "loadFailed": "לא ניתן היה לקרוא את אפשרויות ההתקנה.",
+                "cannotHost": "לא ניתן להתקין runners ב-{name} כרגע.",
+                "noApp": "התקינו תחילה את אפליקציית GitHub של Ever Works במאגר או בארגון.",
+                "noTargets": "אפליקציית GitHub שלכם עדיין אינה מכסה אף מאגר או ארגון.",
+                "openAppSettings": "פתח את הגדרות אפליקציית GitHub",
+                "target": "רישום אצל",
+                "targetHint": "מאגרים וארגונים שאפליקציית GitHub שלכם מכסה",
+                "repositories": "מאגרים",
+                "organisations": "ארגונים",
+                "count": "כמות",
+                "countHint": "עד {max}",
+                "names": "שמות",
+                "nameLabel": "השם של runner {n}",
+                "nameInvalid": "שם יכול להכיל עד 64 אותיות, ספרות, נקודות, מקפים או קווים תחתונים, והוא מתחיל באות או בספרה.",
+                "nameDuplicate": "לכל runner נדרש שם משלו.",
+                "labels": "תוויות נוספות",
+                "labelsPlaceholder": "gpu, large",
+                "labelsAdded": "GitHub מוסיף:",
+                "labelInvalid": "“{label}” אינה תווית תקינה: השתמשו באותיות, בספרות ובתווים . _ : / + - ללא רווחים.",
+                "labelsTooMany": "לכל היותר {max} תוויות נוספות.",
+                "mode": "אופן ההרצה",
+                "modes": {
+                    "service": "שירות: מופעל עם עליית המערכת ומופעל מחדש לאחר כשל",
+                    "serviceWindows": "שירות Windows: המצב היחיד ב-Windows",
+                    "docker": "מבודד בקונטיינר: כל runner בקונטיינר משלו"
+                },
+                "noModes": "המחשב הזה אינו מציע דרך להריץ runner כשירות.",
+                "assurance": "ה-runner מורד מ-GitHub וסכום הביקורת שלו מאומת. הרישום מתבצע דרך אפליקציית GitHub שלכם; לעולם לא תצטרכו לטפל באסימון. השימוש ב-runners אינו עולה דבר ב-Ever Works.",
+                "rootRequired": "התקנת שירות ב-{name} דורשת הרשאות מוגברות למשתמש של הצומת. הריצו את הפקודה הזו פעם אחת ב-{name}:",
+                "copy": "העתק את הפקודה",
+                "copied": "הועתק",
+                "cancel": "ביטול",
+                "submit": "{count, plural, one {התקן runner אחד} two {התקן שני runners} other {התקן # runners}}",
+                "started": "{count, plural, one {מתקין runner אחד…} two {מתקין שני runners…} other {מתקין # runners…}}",
+                "failed": "לא ניתן היה להתקין את ה-runners.",
+                "choose": "בחרו מאגר או ארגון",
+                "checkingPermission": "בודק את ההרשאה של אפליקציית GitHub ב-{target}…",
+                "repoPermissionHint": "כדי להשתמש ב-runners של מאגר, לאפליקציית GitHub של Ever Works צריכה להיות ההרשאה “Administration: Read and write” במאגר. אם ההתקנה שלה קדמה להרשאה הזו, אשרו תחילה את ההרשאות המעודכנות של האפליקציה ב-GitHub: הגדרות ההתקנה → “Review request” → “Accept new permissions”.",
+                "shareWarning": "אם האפשרות מסומנת, ה-runners האלה יכולים לשלוט בכל קונטיינר ב-{name} ולהריץ שם כל דבר כ-root. השאירו אותה לא מסומנת, אלא אם ה-Jobs שלכם זקוקים לה."
+            },
+            "palette": {
+                "install": "התקן runners של Actions ב-{name}",
+                "jobs": "Jobs של Actions"
+            },
+            "jobs": {
+                "title": "Jobs של Actions",
+                "counts": "{queued} בתור · {running} בהרצה",
+                "busy": "עסוקים: {busy} מתוך {total, plural, one {runner אחד} two {שני runners} other {# runners}}",
+                "listLabel": "Jobs של Actions בתור ובהרצה",
+                "loading": "טוען Jobs של Actions…",
+                "loadFailed": "לא ניתן היה לקרוא את ה-Jobs של Actions.",
+                "lastKnown": "ה-Jobs האחרונים הידועים: {reason}",
+                "checked": "נבדק ב-{time}",
+                "notChecked": "טרם נבדק",
+                "rateLimited": "GitHub מגביל את קצב הבקשות; הבדיקה הבאה ב-{time}",
+                "rateLimitedWait": "GitHub מגביל את קצב הבקשות; הבדיקה הבאה תמתין עד ש-GitHub יאפשר אותה",
+                "killSwitch": "כל המחשבים נעצרו. ה-runners ממשיכים לפעול; ההתקנה והביטול מושהים.",
+                "empty": "אין Jobs בתור או בהרצה ב-runners שלכם",
+                "watching": "במעקב: {targets}",
+                "watchingNone": "עדיין אין מאגר או ארגון במעקב",
+                "watchingDefault": "(ברירת המחדל: כל מאגר וארגון שה-runners שלכם רשומים אצלם)",
+                "change": "שנה",
+                "unreadable": "לא ניתן היה לקרוא את {target}: {reason}",
+                "grantAccess": "הענק גישה",
+                "highlightGone": "הרצת ה-workflow הזו כבר אינה בתור או בהרצה.",
+                "run": "#{number}",
+                "queued": "בתור כבר {duration}",
+                "queuedNow": "בתור",
+                "running": "בהרצה כבר {duration}",
+                "runningNow": "בהרצה",
+                "noRunner": "אף runner לא יכול לקחת אותו",
+                "openJob": "פתח את ה-Job ב-GitHub",
+                "cancel": "בטל את הרצת ה-workflow…",
+                "cancelConfirm": "בטל את הרצת ה-workflow",
+                "cancelPaused": "מושהה כל עוד כל המחשבים עצורים",
+                "cancelling": "מבטל את הרצת ה-workflow #{number} של {repository}…",
+                "cancellingNoNumber": "מבטל את הרצת ה-workflow של {repository}…",
+                "cancelFailed": "לא ניתן היה לבטל את הרצת ה-workflow.",
+                "watched": {
+                    "title": "מאגרים וארגונים במעקב",
+                    "description": "לוח ה-Jobs של Actions מציג את ה-Jobs של המאגרים והארגונים האלה שנמצאים בתור או בהרצה ומיועדים ל-runners באירוח עצמי שלכם.",
+                    "defaultNote": "עדיין לא נשמר דבר: הלוח עוקב אחרי כל מאגר וארגון שה-runners שלכם רשומים אצלם.",
+                    "empty": "הרשימה ריקה.",
+                    "add": "הוסף",
+                    "addLabel": "הוספת מאגר או ארגון",
+                    "choose": "בחרו…",
+                    "repository": "מאגר",
+                    "organisation": "ארגון",
+                    "remove": "הפסק לעקוב אחרי {target}",
+                    "limit": "לכל היותר {max} מאגרים וארגונים.",
+                    "noneAvailable": "אפליקציית GitHub שלכם עדיין אינה מכסה אף מאגר או ארגון.",
+                    "openAppSettings": "פתח את הגדרות אפליקציית GitHub",
+                    "save": "שמור",
+                    "useDefault": "השתמש בברירת המחדל",
+                    "cancel": "ביטול",
+                    "saved": "רשימת המעקב נשמרה.",
+                    "failed": "לא ניתן היה לשמור את רשימת המעקב."
+                }
+            },
+            "diagnosis": {
+                "offline": "ה-runner המתאים היחיד מנותק",
+                "missingLabel": "לאף runner אין התווית {label}",
+                "missingLabelUnnamed": "לאף runner אין את כל התוויות שה-Job מבקש",
+                "wrongScope": "אף runner אינו רשום אצל {target}",
+                "waitingFor": "ממתין ל-{runner}",
+                "waitingForAny": "ממתין ל-runner עסוק"
+            },
+            "grantAccess": {
+                "title": "runners של ארגון דורשים הרשאה אחת נוספת",
+                "body": "אפליקציית GitHub של Ever Works ב-{account} זקוקה להרשאה “{permission}”. העניקו אותה ב-GitHub, ואז חזרו לכאן ולחצו על “בדוק שוב”.",
+                "bodyUnnamed": "אפליקציית GitHub של Ever Works ב-{account} זקוקה להרשאה אחת נוספת. העניקו אותה ב-GitHub, ואז חזרו לכאן ולחצו על “בדוק שוב”.",
+                "grant": "הענק גישה",
+                "checkAgain": "בדוק שוב",
+                "checking": "בודק…",
+                "useRepository": "השתמש במאגר במקום זאת",
+                "accept": "מה לאשר: בהגדרות ההתקנה של אפליקציית GitHub של Ever Works ב-GitHub, לחצו על “Review request”, ודאו ש-“{permission}” מופיעה ברשימה, ואז לחצו על “Accept new permissions”. אין שם בקשה? האפליקציה עדיין אינה מבקשת את ההרשאה הזו: מי שמנהל את האפליקציה צריך קודם להוסיף אותה תחת “Permissions & events”.",
+                "acceptUnnamed": "מה לאשר: בהגדרות ההתקנה של אפליקציית GitHub של Ever Works ב-GitHub, לחצו על “Review request”, ואז על “Accept new permissions”. אין שם בקשה? האפליקציה עדיין אינה מבקשת את ההרשאה הזו: מי שמנהל את האפליקציה צריך קודם להוסיף אותה תחת “Permissions & events”."
+            },
+            "reinstall": {
+                "button": "התקן מחדש…",
+                "retry": "נסה שוב",
+                "confirm": "התקן מחדש",
+                "reinstalling": "מתקין מחדש את {name}…",
+                "failed": "לא ניתן היה להתקין מחדש את ה-runner."
             }
         },
         "agents": {

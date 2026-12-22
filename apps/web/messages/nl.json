@@ -14579,6 +14579,27 @@
         "nav": {
             "label": "Fleet"
         },
+        "hub": {
+            "title": "Fleet",
+            "subtitle": "De computers waarop je Ever Works draait: welke actief zijn en welke je moet controleren.",
+            "addComputer": "Computer toevoegen",
+            "addComputerMenuLabel": "Computer toevoegen: kies een soort",
+            "addKinds": {
+                "node": "Computer (opdrachtregelnode)",
+                "desktopNode": "Desktop-app"
+            },
+            "settings": "Fleet-instellingen",
+            "tabsLabel": "Fleet",
+            "tabs": {
+                "overview": "Overzicht",
+                "computers": "Computers",
+                "sessions": "Sessies",
+                "checkouts": "Checkouts",
+                "commands": "Opdrachten",
+                "usage": "Gebruik"
+            },
+            "killSwitchNote": "Computers hernoemen, als favoriet markeren, pauzeren, leegmaken en verwijderen werkt nog steeds. Live-acties op computers worden geweigerd tot de stop is opgeheven."
+        },
         "placeholder": {
             "tracker": "Programmaoverzicht",
             "sessions": {
@@ -14689,6 +14710,107 @@
             "limitedMany": "Wacht op de reset van modellimieten: eerst {cli}, {time}",
             "upgradeRequired": "Upgrade vereist: neemt geen werk aan tot de computer is bijgewerkt"
         },
+        "fixCommands": {
+            "clearLimitNow": "Limiet nu wissen",
+            "clearLimitsNow": "Limieten nu wissen",
+            "clearing": "Wissen…",
+            "cleared": "Limiet gewist: de computer neemt dat werk weer aan vanaf zijn volgende melding.",
+            "clearFailed": "Kan de limiet niet wissen. Probeer het opnieuw.",
+            "changeLimits": "Limieten wijzigen",
+            "copy": "Opdracht kopiëren",
+            "copied": "Gekopieerd",
+            "copyFailed": "Kopiëren is niet gelukt. Selecteer de opdracht en kopieer die zelf.",
+            "clearQuarantine": "Controleer op {name} of er geen eerdere job meer actief is en voer daar dan uit:",
+            "upgrade": "Voer dit uit op {name} om de node bij te werken:",
+            "startWithConsent": "Start de node op {name} met de toestemming die nodig is, bijvoorbeeld:",
+            "resetTooltip": "{time} UTC"
+        },
+        "health": {
+            "regionLabel": "Gezondheid van {name}",
+            "cpu": "CPU",
+            "memory": "Geheugen",
+            "disk": "Schijf",
+            "gpu": "GPU",
+            "load": "Belasting",
+            "services": "Services",
+            "percentValue": "{value}%",
+            "memoryUsed": "{used} van {total}",
+            "diskFree": "{free} vrij",
+            "diskFloor": "Ondergrens van de node: {floor}",
+            "diskNoFloor": "Geen ondergrens voor vrije schijfruimte ingesteld",
+            "gpuNone": "Geen GPU",
+            "gpuUsage": "{util}% belast",
+            "gpuMemory": "{used} van {total}",
+            "gpuMore": "+{count} meer",
+            "loadCores": "{count, plural, one {# kern} other {# kernen}}",
+            "servicesFailed": "{count, plural, =0 {Geen mislukt} one {# mislukt} other {# mislukt}}",
+            "notReported": "—",
+            "notReportedHint": "Niet gemeld door deze computer",
+            "pendingReboot": "Herstart nodig: {answer}",
+            "yes": "ja",
+            "no": "nee",
+            "checked": "Gecontroleerd om {time} ({relative})",
+            "stale": "Laatst gecontroleerd {relative}: de waarden zijn verouderd",
+            "noSnapshot": "Deze nodeversie meldt geen gezondheid. Werk de node bij om CPU, geheugen en meer te zien.",
+            "loading": "Gezondheid laden…",
+            "error": "De gezondheid kon niet worden geladen.",
+            "tryAgain": "Opnieuw",
+            "footprint": "De geschiedenis wordt 7 dagen per minuut en 90 dagen per uur bewaard: ongeveer 10.000 metingen per week per computer.",
+            "historyOff": "De geschiedenis is uitgeschakeld op deze omgeving.",
+            "refreshNow": "Nu vernieuwen",
+            "refreshUnavailable": "“Nu vernieuwen” komt met de nodeverbinding. De volgende automatische controle is binnen een minuut.",
+            "refreshOffline": "{name} is offline",
+            "uptime": "{duration} actief",
+            "cellCpu": "CPU {value}",
+            "cellMem": "geheugen {value}",
+            "cellDisk": "schijf {value}",
+            "cellsNotReported": "Gezondheid niet gemeld door deze nodeversie",
+            "relative": {
+                "second": "{value} s geleden",
+                "minute": "{value} min geleden",
+                "hour": "{value} u geleden",
+                "day": "{value, plural, one {# dag} other {# dagen}} geleden"
+            },
+            "duration": {
+                "days": "{days} d {hours} u",
+                "hours": "{hours} u {minutes} min",
+                "minutes": "{minutes} min"
+            },
+            "checkedAgo": "gecontroleerd {relative}",
+            "refreshing": "Vernieuwen…",
+            "refreshDone": "Zojuist gecontroleerd",
+            "refreshFailed": "Vernieuwen is niet gelukt: {hint}",
+            "refreshTryAgain": "Opnieuw",
+            "refreshShortcut": "Sneltoets: R",
+            "refreshNoLink": "Voor vernieuwen is een verbinding nodig: start de node op {name} met --work, --attend of --manage · volgende automatische controle over {seconds} s",
+            "refreshNoLinkSoon": "Voor vernieuwen is een verbinding nodig: start de node op {name} met --work, --attend of --manage · volgende automatische controle elk moment",
+            "refreshNotConnected": "{name} is nu niet verbonden · volgende automatische controle over {seconds} s",
+            "refreshNotConnectedSoon": "{name} is nu niet verbonden · volgende automatische controle elk moment",
+            "refreshKillSwitch": "Live-acties zijn gepauzeerd zolang alle computers zijn gestopt",
+            "refreshLinkDisabled": "Deze omgeving accepteert nog geen nodeverbindingen. De volgende automatische controle is binnen een minuut.",
+            "refreshCommand": "ever-works-node start --work"
+        },
+        "wake": {
+            "regionLabel": "{name} wekken",
+            "button": "Wekken",
+            "canWakeFrom": "Kan worden gewekt vanaf {via} (hetzelfde netwerk)",
+            "canWake": "Kan worden gewekt vanaf een andere computer in hetzelfde netwerk",
+            "cardCanWake": "kan worden gewekt vanaf {via}",
+            "waking": "Wekken… verzonden via {via} · wachten op antwoord van {name}",
+            "back": "{name} is terug · zojuist gecontroleerd",
+            "notYet": "{name} heeft nog niet geantwoord",
+            "noAnswer": "{name} heeft niet geantwoord: de computer is mogelijk uitgeschakeld of zit in een ander netwerk",
+            "tryAgain": "Opnieuw",
+            "failed": "Het weksignaal kon niet worden verzonden: {hint}",
+            "lastAttempt": "Laatste wekpoging {relative}",
+            "reasons": {
+                "noSibling": "Er is geen computer online in het netwerk van {name} die hem kan wekken",
+                "noHardwareAddress": "{name} heeft nog geen hardwareadres gemeld: start de node daar één keer met --manage",
+                "rateLimited": "Al 3 keer geprobeerd; wacht een minuut",
+                "notAllowed": "Vraag de eigenaar van {name} om de levenscyclus voor jou toe te staan",
+                "killSwitch": "Live-acties zijn gepauzeerd zolang alle computers zijn gestopt"
+            }
+        },
         "history": {
             "heading": "Geschiedenis",
             "regionLabel": "Gezondheidsgeschiedenis van {name}",
@@ -14722,6 +14844,447 @@
             "summaryNone": "{metric}: geen metingen in {range}.",
             "gapNote": "Onderbrekingen in een lijn zijn momenten waarop de computer zich niet meldde.",
             "sparklineLabel": "CPU in het afgelopen uur"
+        },
+        "os": {
+            "linux": "Linux",
+            "darwin": "macOS",
+            "win32": "Windows",
+            "other": "{platform}",
+            "unknown": "Onbekend besturingssysteem"
+        },
+        "computers": {
+            "favourite": "Favoriet",
+            "addFavourite": "{name} toevoegen aan favorieten",
+            "removeFavourite": "{name} verwijderen uit favorieten",
+            "favouriteFailed": "De favoriet kon niet worden gewijzigd.",
+            "openPage": "Pagina openen",
+            "openPageFor": "De pagina van {name} openen"
+        },
+        "settingsLink": {
+            "title": "Computers vind je onder Fleet",
+            "body": "De registratie, de machinelijst en de pagina van elke computer zijn verhuisd naar de Fleet-hub. Het beleid blijft hier.",
+            "cta": "Fleet openen"
+        },
+        "link": {
+            "label": "Verbinding",
+            "regionLabel": "Verbinding met {name}",
+            "states": {
+                "connected": "verbonden",
+                "reconnecting": "opnieuw verbinden…",
+                "reconnectingSince": "opnieuw verbinden… (laatst verbonden {time})",
+                "notOpen": "niet open",
+                "notOpenNoConsent": "niet open: deze computer meldt alleen zijn gezondheid",
+                "refused": "niet geaccepteerd door deze omgeving",
+                "unsupportedKind": "nog niet beschikbaar op dit soort computer"
+            },
+            "bytes": "{bytes} via deze verbinding",
+            "missing": "{flags} uit",
+            "missingTooltip": "Voer dit uit op {name} om dit in te schakelen: {command}",
+            "since": "Verbonden sinds {time}"
+        },
+        "consents": {
+            "title": "Wat {name} Ever Works laat doen",
+            "work": "Werk uitvoeren",
+            "attend": "Live meekijken",
+            "manage": "Beheer",
+            "short": {
+                "work": "werk",
+                "attend": "meekijken",
+                "manage": "beheer"
+            },
+            "granted": "toegestaan",
+            "notGranted": "niet toegestaan",
+            "missingHint": "{consent} staat uit. Voer dit uit op {name} om het in te schakelen:",
+            "missingHintShared": "{consent} staat uit. Vraag de eigenaar van {name} om de node te starten met {flag}.",
+            "allGranted": "Alles wat deze computer kan toestaan, staat aan.",
+            "inferred": "Op {name} draait een node die zijn toestemmingen nog niet meldt; ze zijn afgeleid uit wat hij aanbiedt. Werk de node bij zodat hij ze meldt.",
+            "kindCannot": "{consent} is nog niet beschikbaar voor dit soort computer.",
+            "copy": "Kopiëren",
+            "copied": "Gekopieerd",
+            "copyFailed": "Kopiëren is niet gelukt. Selecteer de opdracht en kopieer die zelf.",
+            "copyLabel": "Opdracht om in te schakelen kopiëren: {consent}",
+            "trayHint": "{consent} staat uit. Schakel het in via het systeemvakpictogram van Ever Works Desktop Node op {name}."
+        },
+        "upgrade": {
+            "heading": "Nodeversie",
+            "required": "Upgrade vereist",
+            "runs": "Op {name} draait ever-works-node {version}.",
+            "runsUnknown": "{name} heeft zijn nodeversie niet gemeld.",
+            "needs": "Deze omgeving vereist {floor} of nieuwer.",
+            "body": "De computer blijft zijn gezondheid melden, maar neemt geen werk aan tot hij is bijgewerkt.",
+            "current": "Dit voldoet aan de minimumversie van deze omgeving ({floor}).",
+            "runThis": "Voer dit uit op {name}:",
+            "thenRestart": "Start daarna de nodeservice op {name} opnieuw.",
+            "copyLabel": "Upgradeopdracht kopiëren",
+            "selfUpdateOff": "Automatisch bijwerken: uit op deze computer. Start de node met --auto-update zodat hij zichzelf bijwerkt wanneer het platform daarom vraagt.",
+            "selfUpdateOn": "Automatisch bijwerken: aan. De node werkt zichzelf bij wanneer het platform daarom vraagt.",
+            "selfUpdateUnknown": "Automatisch bijwerken: niet gemeld door deze nodeversie.",
+            "selfUpdateFailed": "Automatisch bijwerken is mislukt op {name} ({time}). Voer de opdracht zelf uit.",
+            "selfUpdateFailedReason": "Reden: {error}",
+            "updated": "Laatst automatisch bijgewerkt: vanaf {from}, {time}."
+        },
+        "computer": {
+            "tabsLabel": "Computer",
+            "shortcuts": {
+                "title": "Sneltoetsen",
+                "description": "Op de pagina van een computer, zolang je niet in een veld typt.",
+                "keys": {
+                    "favourite": "Toevoegen aan of verwijderen uit favorieten",
+                    "tabs": "Tussen de tabbladen wisselen (in de tabbalk)",
+                    "firstLastTab": "Eerste of laatste tabblad (in de tabbalk)",
+                    "sheet": "Deze sneltoetsen tonen"
+                },
+                "kbd": {
+                    "home": "Home",
+                    "end": "End"
+                }
+            },
+            "menu": {
+                "label": "Meer acties voor {name}",
+                "rename": "Hernoemen…",
+                "renameLabel": "Nieuwe naam voor {name}",
+                "save": "Opslaan",
+                "cancel": "Annuleren",
+                "renamed": "Hernoemd naar {name}.",
+                "renameFailed": "{name} kon niet worden hernoemd.",
+                "addFavourite": "Toevoegen aan favorieten",
+                "removeFavourite": "Verwijderen uit favorieten",
+                "favouriteFailed": "De favoriet kon niet worden gewijzigd.",
+                "favouriteAdded": "{name} toegevoegd aan favorieten.",
+                "favouriteRemoved": "{name} verwijderd uit favorieten.",
+                "pause": "Pauzeren",
+                "resume": "Hervatten",
+                "paused": "{name} gepauzeerd. Er wordt geen nieuw werk aangenomen; lopende jobs worden afgemaakt.",
+                "resumed": "{name} hervat.",
+                "pauseFailed": "{name} kon niet worden gewijzigd.",
+                "pauseNeedsReturn": "Zet de computer eerst terug in Fleet.",
+                "drain": "Leegmaken",
+                "returnToFleet": "Terugzetten in Fleet",
+                "drainTitle": "{name} leegmaken?",
+                "drainBody": "{count, plural, =0 {Er lopen geen jobs.} one {# lopende job gaat terug naar de wachtrij.} other {# lopende jobs gaan terug naar de wachtrij.}} De computer blijft geregistreerd.",
+                "drainBodyUnknown": "Alle lopende jobs gaan terug naar de wachtrij. De computer blijft geregistreerd.",
+                "drainCounting": "Lopende jobs tellen…",
+                "drainConfirm": "Leegmaken",
+                "drained": "{name} leeggemaakt. {count, plural, =0 {Er zijn geen jobs teruggegaan naar de wachtrij.} one {# job is teruggegaan naar de wachtrij.} other {# jobs zijn teruggegaan naar de wachtrij.}}",
+                "returned": "{name} is terug in Fleet.",
+                "drainFailed": "{name} kon niet worden leeggemaakt.",
+                "copyLink": "Link kopiëren",
+                "linkCopied": "Link gekopieerd.",
+                "linkCopyFailed": "De link kon niet worden gekopieerd.",
+                "remove": "Verwijderen uit Fleet…",
+                "removeTitle": "{name} verwijderen uit Fleet?",
+                "removeBody": "De registratie van de computer wordt verwijderd; op de machine zelf verandert niets. Typ de naam van de computer om te bevestigen.",
+                "removeNameLabel": "Naam van de computer",
+                "removeConfirm": "Verwijderen",
+                "removed": "{name} verwijderd uit Fleet.",
+                "removeFailed": "{name} kon niet worden verwijderd.",
+                "deniedOwnerOnly": "Alleen de eigenaar van {name} kan dit doen.",
+                "deniedAskAdmins": "Vraag de eigenaar van {name} om de levenscyclus toe te staan voor organisatiebeheerders.",
+                "deniedAskMembers": "Vraag de eigenaar van {name} om de levenscyclus toe te staan voor organisatieleden."
+            },
+            "tabs": {
+                "overview": "Overzicht",
+                "sessions": "Sessies",
+                "desktop": "Bureaublad",
+                "logs": "Logs",
+                "services": "Services",
+                "docker": "Docker",
+                "processes": "Processen",
+                "ports": "Poorten",
+                "files": "Bestanden",
+                "schedules": "Schema’s",
+                "checkouts": "Checkouts",
+                "settings": "Instellingen"
+            },
+            "header": {
+                "newSession": "Nieuwe sessie",
+                "newSessionArrives": "Nieuwe sessie komt met {epic}",
+                "desktop": "Bureaublad",
+                "desktopArrives": "Bureaublad komt met {epic}",
+                "uptime": "{duration} actief"
+            },
+            "placeholder": {
+                "notShipped": "{tabId, select, desktop {{tab} komt} docker {{tab} komt} other {{tab} komen}} met {epic}.",
+                "switchedOff": "{tabId, select, desktop {{tab} is} docker {{tab} is} other {{tab} zijn}} uitgeschakeld in deze omgeving.",
+                "consentMissing": "Start de node op {node} met {flag} om het tabblad {tab} te gebruiken.",
+                "kindCannot": "Nog niet beschikbaar voor dit soort computer.",
+                "copy": "Kopiëren",
+                "copied": "Gekopieerd",
+                "copyCommand": "Opdracht kopiëren",
+                "tracker": "Programmaoverzicht"
+            },
+            "overview": {
+                "facts": {
+                    "heading": "Over deze computer",
+                    "kind": "Soort",
+                    "platform": "Platform",
+                    "version": "Nodeversie",
+                    "cli": "Agent-CLI",
+                    "diskFree": "Vrije schijfruimte",
+                    "capabilities": "Mogelijkheden",
+                    "enrolled": "Geregistreerd op",
+                    "unknown": "—",
+                    "none": "Geen"
+                },
+                "kinds": {
+                    "desktopNode": "Desktop-app",
+                    "node": "Opdrachtregelnode",
+                    "k8s": "Clusternode"
+                }
+            },
+            "settings": {
+                "moreSettings": "Mogelijkheidstags, limieten, het kostenplafond en het roteren van de referentie vind je onder",
+                "moreSettingsLink": "Computers → Details",
+                "machine": {
+                    "title": "Machine-instellingen",
+                    "body": "Mogelijkheidstags, resourcelimieten, het dagelijkse kostenplafond, de levenscyclus van de node en de referentie: hetzelfde paneel als “Details” op het tabblad “Computers”.",
+                    "open": "Machine-instellingen openen"
+                },
+                "policy": {
+                    "heading": "Wie mag wat op {name}",
+                    "intro": "{name} is van jou. Alles wat je hier niet toestaat, blijft alleen voor jou.",
+                    "introShared": "{name} is van iemand in je organisatie. Alleen de eigenaar kan wijzigen wie wat mag.",
+                    "agentsNote": "Agents handelen alleen binnen een onderdeel als hun eigen machtigingen de tool toestaan en het onderdeel ook voor de eigenaar van de agent geldt.",
+                    "save": "Opslaan",
+                    "reset": "Wijzigingen verwerpen",
+                    "saved": "Opgeslagen.",
+                    "failed": "Wie wat mag, kon niet worden gewijzigd.",
+                    "audiences": {
+                        "owner": "Alleen ik",
+                        "orgAdmins": "Organisatiebeheerders",
+                        "orgMembers": "Organisatieleden"
+                    },
+                    "families": {
+                        "view": {
+                            "label": "Bekijken",
+                            "hint": "Deze computer in de hub zien en de pagina ervan openen"
+                        },
+                        "sessions": {
+                            "label": "Sessies",
+                            "hint": "Sessies op deze computer starten, bekijken en beëindigen"
+                        },
+                        "desktop": {
+                            "label": "Bureaublad",
+                            "hint": "Het scherm bekijken en de besturing overnemen"
+                        },
+                        "logs": {
+                            "label": "Logs",
+                            "hint": "De logs lezen"
+                        },
+                        "services": {
+                            "label": "Services",
+                            "hint": "De services starten, stoppen en opnieuw starten"
+                        },
+                        "docker": {
+                            "label": "Docker",
+                            "hint": "De containers, images en Compose-projecten beheren"
+                        },
+                        "processes": {
+                            "label": "Processen",
+                            "hint": "De processen zien en er signalen naar sturen"
+                        },
+                        "ports": {
+                            "label": "Poorten",
+                            "hint": "De webservers openen die erop draaien"
+                        },
+                        "files": {
+                            "label": "Bestanden",
+                            "hint": "Door bestanden in de toegestane mappen bladeren en ze verplaatsen"
+                        },
+                        "commands": {
+                            "label": "Opdrachten",
+                            "hint": "Opdrachten op deze computer uitvoeren"
+                        },
+                        "schedules": {
+                            "label": "Schema’s",
+                            "hint": "Schema’s op deze computer maken en uitvoeren"
+                        },
+                        "checkouts": {
+                            "label": "Checkouts",
+                            "hint": "De checkouts klonen, synchroniseren en opruimen"
+                        },
+                        "machines": {
+                            "label": "Levenscyclus",
+                            "hint": "Hernoemen, pauzeren, leegmaken, verwijderen, wekken, VM's, cloudcomputers, Actions-runners"
+                        }
+                    }
+                }
+            },
+            "notFound": {
+                "title": "Deze computer is hier niet",
+                "body": "De computer is uit Fleet verwijderd of is niet met jou gedeeld.",
+                "back": "Terug naar Fleet"
+            }
+        },
+        "schedules": {
+            "unattendedCredentialNote": "Uitvoeringen draaien op {computer} met de aanmelding van Claude Code of Codex (of de API-sleutel) die op die computer is ingesteld. Ever Works bewaart er geen kopie van. Als die aanmelding verloopt, mislukt de volgende uitvoering en staat dit schema onder “Te bekijken” totdat iemand zich weer aanmeldt op {computer}.",
+            "agentSessions": {
+                "title": "Agentsessies",
+                "row": "{agent} · {cadence}",
+                "next": "volgende uitvoering {when}",
+                "paused": "gepauzeerd",
+                "openTask": "Taak openen",
+                "costNote": "Elke uitvoering staat met de kosten onder “Uitvoeringen”, net als elke andere uitvoering."
+            },
+            "breaker": {
+                "pauseAll": "Alles pauzeren",
+                "confirm": "{count, plural, one {# schema} other {# schema’s}} op {computer} pauzeren? {running, plural, =0 {Er loopt niets.} one {# lopende uitvoering wordt afgemaakt; er start niets nieuws.} other {# lopende uitvoeringen worden afgemaakt; er start niets nieuws.}} Er wordt niets verwijderd.",
+                "done": "{count, plural, one {# schema} other {# schema’s}} op {computer} gepauzeerd.",
+                "undo": "Ongedaan maken",
+                "undone": "{count, plural, one {# schema} other {# schema’s}} hervat.",
+                "failed": "De schema’s op deze computer konden niet worden gepauzeerd."
+            },
+            "tab": {
+                "zones": "{computer} gebruikt de tijdzone {zone} · jouw tijdzone is {viewerZone}",
+                "zonesUnknown": "{computer} heeft de tijdzone nog niet doorgegeven, dus de tijden staan in UTC · jouw tijdzone is {viewerZone}",
+                "new": "Nieuw schema",
+                "needsManage": "Voor schema’s moet machinebeheer zijn ingeschakeld: voer `ever-works-node start --manage` uit op {computer}.",
+                "unsupportedKind": "Schema’s zijn nog niet beschikbaar op dit soort node.",
+                "emptyTitle": "Er is niets gepland op {computer}",
+                "emptyExample": "Bijvoorbeeld: elke werkdag om 02:00 de tests uitvoeren, of elke 30 minuten elke checkout pullen.",
+                "noCredits": "Een schema met een opdracht draait op je eigen computer: het kost geen modeltokens en geen credits."
+            },
+            "glyphs": {
+                "active": "Actief",
+                "running": "Bezig",
+                "paused": "Gepauzeerd",
+                "neverRuns": "Wordt nooit uitgevoerd"
+            },
+            "row": {
+                "next": "volgende uitvoering {computer}",
+                "nextTwoZones": "volgende uitvoering {computer} ({viewer} bij jou)",
+                "noNext": "geen uitvoering gepland",
+                "running": "bezig",
+                "paused": "gepauzeerd door jou",
+                "pausedFailures": "Gepauzeerd na 5 mislukte uitvoeringen op rij",
+                "last": "laatste uitvoering: {status}"
+            },
+            "statuses": {
+                "running": "bezig",
+                "done": "✓",
+                "failed": "✗ mislukt",
+                "timeout": "✗ time-out",
+                "skippedOverlap": "⊘ overgeslagen",
+                "skippedOffline": "⊘ overgeslagen"
+            },
+            "sync": {
+                "synced": "Gesynchroniseerd met {computer}",
+                "pending": "Wordt gesynchroniseerd zodra {computer} terug is",
+                "unsupported": "WORDT NOOIT UITGEVOERD · werk de node op {computer} bij",
+                "refused": "De computer heeft dit schema geweigerd"
+            },
+            "reasons": {
+                "offline": "{computer} is offline: voor “Nu uitvoeren” moet de computer online zijn"
+            },
+            "actions": {
+                "runNow": "Nu uitvoeren",
+                "pause": "Pauzeren",
+                "resume": "Hervatten",
+                "edit": "Bewerken",
+                "duplicate": "Dupliceren",
+                "delete": "Verwijderen"
+            },
+            "confirmRun": "“{name}” nu uitvoeren op {computer}? Dit zijn echte machines, geen sandbox.",
+            "runStarted": "“{name}” wordt uitgevoerd. De volgende geplande uitvoering verschuift niet.",
+            "confirmDelete": "“{name}” verwijderen op {computer}? Het schema stopt op de computer; de {runs, plural, one {# uitvoering ervan blijft} other {# uitvoeringen ervan blijven}} 30 dagen leesbaar.",
+            "errors": {
+                "load": "De schema’s van deze computer konden niet worden gelezen.",
+                "run": "Dit schema kon niet worden uitgevoerd.",
+                "pause": "Dit schema kon niet worden gepauzeerd. Er is niets gewijzigd.",
+                "resume": "Dit schema kon niet worden hervat. Er is niets gewijzigd.",
+                "delete": "Dit schema kon niet worden verwijderd. Er is niets gewijzigd."
+            },
+            "dialog": {
+                "runs": "Voert uit",
+                "kindCommand": "Een opdracht",
+                "kindAgent": "Een agentsessie",
+                "agent": "Agent",
+                "agentReasons": {
+                    "pinnedElsewhere": "vastgezet op een andere computer",
+                    "notPinned": "niet vastgezet op deze computer: zet de agent vast op het tabblad Mogelijkheden",
+                    "needsOrganization": "voor vastzetten is een organisatie nodig"
+                },
+                "noPinnedAgent": "Er is geen agent vastgezet op {computer}. Zet er eerst een vast op het tabblad Mogelijkheden van de agent.",
+                "prompt": "Prompt",
+                "promptPlaceholder": "Beoordeel de nieuwe issues in acme/api en geef ze labels",
+                "provider": "Agent-CLI",
+                "checkout": "Checkout",
+                "checkoutHome": "homemap (~)",
+                "credentialTitle": "Aanmelding op de computer",
+                "title": "Nieuw schema op {computer}",
+                "editTitle": "Schema bewerken op {computer}",
+                "copyOf": "{name} (kopie)",
+                "name": "Naam",
+                "namePlaceholder": "Nachtelijke tests",
+                "computer": "Computer",
+                "notThisKind": "niet beschikbaar op dit soort node",
+                "keepsTime": "gebruikt de tijdzone {zone}",
+                "keepsUtc": "heeft de tijdzone niet doorgegeven: tijden staan in UTC",
+                "command": "Opdracht",
+                "folder": "Map",
+                "folderPlaceholder": "homemap (~), een checkout of een pad",
+                "when": "Wanneer",
+                "next": "Volgende uitvoeringen:",
+                "twoZones": "{computer} ({viewer} bij jou)",
+                "runsAs": "Wordt uitgevoerd als de eigenaar van de machine, in diens login-shell. Er is geen invoer mogelijk.",
+                "noCredits": "Het kost geen modeltokens en geen credits.",
+                "sandbox": "Dit zijn echte machines, geen sandbox.",
+                "cancel": "Annuleren",
+                "create": "Aanmaken",
+                "save": "Opslaan",
+                "back": "Terug",
+                "createConfirmed": "Schema aanmaken",
+                "saveConfirmed": "Schema opslaan",
+                "failed": "Dit schema kon niet worden opgeslagen. Er is niets gewijzigd.",
+                "confirmRunsAs": "Wordt uitgevoerd in {shell} als de eigenaar van de machine, vanuit {folder}, zonder invoer.",
+                "confirmWhen": "Wanneer: {cadence}, volgens de klok van de computer.",
+                "confirm": {
+                    "create": "“{name}” inplannen op {computer}?",
+                    "update": "Wijzigen wat “{name}” uitvoert op {computer}?",
+                    "move": "“{name}” verplaatsen naar {computer}?",
+                    "delete": "“{name}” verwijderen op {computer}?",
+                    "run": "“{name}” nu uitvoeren op {computer}?"
+                }
+            },
+            "cadence": {
+                "forms": {
+                    "every": "Elke N minuten",
+                    "hourly": "Elk uur",
+                    "daily": "Dagelijks",
+                    "weekdays": "Werkdagen",
+                    "days": "Bepaalde dagen",
+                    "cron": "Cron (geavanceerd)"
+                },
+                "minutes": "minuten",
+                "at": "om",
+                "cronLabel": "Cron-expressie (minuut uur dag maand weekdag)",
+                "daysLabel": "Dagen van de week",
+                "days": {
+                    "sun": "Zo",
+                    "mon": "Ma",
+                    "tue": "Di",
+                    "wed": "Wo",
+                    "thu": "Do",
+                    "fri": "Vr",
+                    "sat": "Za"
+                }
+            },
+            "history": {
+                "title": "Uitvoeringen op {computer}, nieuwste eerst (de laatste 30 worden daar bewaard)",
+                "loading": "De uitvoeringen lezen…",
+                "empty": "Nog geen uitvoeringen.",
+                "failed": "De uitvoeringen konden niet worden gelezen.",
+                "removedComputer": "een verwijderde computer",
+                "twoZones": "{computer} ({viewer} bij jou)",
+                "runNow": "Nu uitvoeren",
+                "running": "bezig",
+                "timeout": "beëindigd na 6 uur (time-out)",
+                "failedReason": "mislukt ({reason})",
+                "exit": "afsluitcode {code}",
+                "output": "uitvoer",
+                "fullOutput": "Volledige uitvoer openen",
+                "truncated": "het middelste deel staat op de computer"
+            }
         },
         "commands": {
             "title": "Een opdracht uitvoeren",
@@ -15173,6 +15736,211 @@
                 "tryAgain": "Opnieuw"
             }
         },
+        "services": {
+            "title": "Services",
+            "family": "services",
+            "heading": "{count, plural, one {Service (#)} other {Services (#)}}",
+            "find": "Service zoeken…",
+            "order": "mislukte eerst · systeem + gebruiker",
+            "refresh": "Nu vernieuwen",
+            "every30s": "elke 30 s",
+            "ownerOnly": "Alleen de eigenaar van {name} kan de services daar wijzigen.",
+            "noManager": "{name} heeft geen servicebeheer dat Ever Works begrijpt. De tabbladen Processen en Docker werken nog wel.",
+            "empty": "Geen services die Ever Works op {name} kan weergeven.",
+            "noMatch": "Geen service komt overeen met deze zoekopdracht.",
+            "listError": "De {manager}-services op {name} konden niet worden opgehaald: “{message}”",
+            "userScope": "(gebruiker)",
+            "working": "bezig…",
+            "exited": "afsluitcode {code}",
+            "atBoot": "bij het opstarten",
+            "atLogin": "bij het aanmelden",
+            "manual": "handmatig",
+            "more": "Meer acties voor {name}",
+            "enableAtBoot": "Starten bij het opstarten",
+            "disableAtBoot": "Niet starten bij het opstarten",
+            "log": "Log",
+            "copyName": "Unitnaam kopiëren",
+            "copied": "{name} gekopieerd.",
+            "copyFailed": "Kopiëren is niet gelukt.",
+            "thisNodeTooltip": "Dit is de node van Ever Works zelf. Ever Works stopt die niet vanaf hier.",
+            "riskTooltip": "Als je deze service stopt, kan {name} de verbinding met Ever Works verliezen.",
+            "stillWorking": "{name} wordt nog gewijzigd; zodra dat klaar is, staat het in de lijst.",
+            "done": "{action}: de status van {name} is nu “{state}”.",
+            "actionFailed": "Dat is niet gelukt op de computer.",
+            "actionFailedWith": "Dat is niet gelukt: {hint}",
+            "act": {
+                "start": "Starten",
+                "stop": "Stoppen",
+                "restart": "Opnieuw starten",
+                "enable": "Starten bij het opstarten",
+                "disable": "Niet starten bij het opstarten"
+            },
+            "risk": {
+                "node": "deze node",
+                "network": "netwerk",
+                "ssh": "toegang op afstand",
+                "vpn": "privénetwerk",
+                "docker": "Docker"
+            },
+            "states": {
+                "running": "actief",
+                "failed": "mislukt",
+                "inactive": "inactief",
+                "activating": "wordt gestart…",
+                "deactivating": "wordt gestopt…",
+                "unknown": "onbekend"
+            },
+            "columns": {
+                "name": "Naam",
+                "state": "Status",
+                "since": "Sinds · autostart",
+                "cpu": "CPU",
+                "memory": "Geheugen",
+                "actions": "Acties"
+            },
+            "dialog": {
+                "title": "{action}: {name} op {machine}?",
+                "enableTitle": "{name} starten bij het opstarten van {machine}?",
+                "disableTitle": "{name} niet meer starten bij het opstarten van {machine}?",
+                "restartBody": "{name} is even niet beschikbaar.",
+                "stopBody": "{name} blijft gestopt totdat iemand de service weer start."
+            }
+        },
+        "processes": {
+            "title": "Processen",
+            "family": "processen",
+            "busiest": "Processen · de drukste van {count} op basis van CPU",
+            "largest": "Processen · de grootste van {count} op basis van geheugen",
+            "find": "Proces zoeken…",
+            "sortBy": "Sorteren op",
+            "every5s": "elke 5 s",
+            "ownerOnly": "Alleen de eigenaar van {name} kan de processen daar stoppen.",
+            "stop": "Stoppen",
+            "kill": "Geforceerd stoppen",
+            "stopping": "wordt gestopt…",
+            "stillRunning": "nog actief: geforceerd stoppen?",
+            "stillRunningHint": "Als een proces {seconds} seconden na “Stoppen” nog actief is, wordt “Geforceerd stoppen” aangeboden.",
+            "gone": "{name} ({pid}) is gestopt.",
+            "signalFailed": "Het signaal kon niet worden verzonden.",
+            "signalFailedWith": "Het signaal kon niet worden verzonden: {hint}",
+            "protectedNode": "deze node",
+            "protectedInit": "niet vanaf hier",
+            "columns": {
+                "pid": "PID",
+                "name": "Naam",
+                "cpu": "CPU",
+                "memory": "Geheugen",
+                "owner": "Eigenaar",
+                "runtime": "Looptijd",
+                "command": "Opdracht",
+                "actions": "Acties"
+            },
+            "gpu": {
+                "title": "GPU's",
+                "label": "GPU",
+                "numbered": "GPU {index}",
+                "shared": "{memory} gedeeld",
+                "utilizationUnavailable": "belasting niet beschikbaar"
+            },
+            "dialog": {
+                "stopTitle": "SIGTERM naar {name} ({pid}) op {machine} sturen?",
+                "killTitle": "SIGKILL naar {name} ({pid}) op {machine} sturen?",
+                "killBody": "Het proces kan zijn werk niet opslaan."
+            }
+        },
+        "ports": {
+            "title": "Servers op {name}",
+            "live": "live ({seconds} s)",
+            "openAPort": "Poort openen…",
+            "openAPortLabel": "Poort om te volgen",
+            "openAPortAdd": "Volgen",
+            "openAPortInvalid": "Een poort is een getal van 1 tot en met 65535.",
+            "waiting": "wacht op een server…",
+            "watchLive": "Wordt gevolgd. De rij wordt actief zodra er een server start.",
+            "removeWatch": ":{port} niet meer volgen",
+            "stopped": "gestopt",
+            "localOnly": "alleen op {name} zelf",
+            "noTitle": "(geen titel)",
+            "https": "https",
+            "noHttpAnswer": "geen HTTP-antwoord",
+            "otherPorts": "{count, plural, one {# andere poort} other {# andere poorten}}",
+            "systemPorts": "{count, plural, one {# systeempoort (verborgen)} other {# systeempoorten (verborgen)}}",
+            "show": "tonen",
+            "hide": "verbergen",
+            "open": "Openen",
+            "openMenu": "Opties voor het openen van :{port}",
+            "rowMenu": "Meer acties voor :{port}",
+            "openOnDesktop": "Openen op het bureaublad",
+            "openInPreview": "Openen in de previewbrowser",
+            "copyAddress": "Adres kopiëren",
+            "copied": "Adres gekopieerd",
+            "showInProcesses": "Tonen in Processen",
+            "showInDocker": "Tonen in Docker",
+            "openedDesktop": "{url} geopend in de standaardbrowser op {name}.",
+            "watchDesktop": "Bureaublad bekijken",
+            "openFailed": ":{port} kon niet worden geopend",
+            "noOpen": "Alleen de eigenaar van {name} kan de servers daar openen",
+            "reasons": {
+                "attendMissing": "live meekijken staat uit: voer daar {command} uit",
+                "desktopFamily": "je mag het bureaublad van {name} niet besturen",
+                "noDesktop": "{name} heeft geen bureaublad waarop de node een browser kan openen",
+                "previewOff": "De previewbrowser is uitgeschakeld voor {name}: schakel hem in onder Instellingen",
+                "noBrowser": "Geen browser gevonden op {name}. Installeer daar Chrome, Edge of Chromium, of geef in de node aan welke browser hij moet gebruiken.",
+                "portsFamily": "Alleen de eigenaar van {name} kan de servers daar openen"
+            },
+            "states": {
+                "loading": "Open poorten opvragen bij {name}…",
+                "slow": "{name} heeft nog niet geantwoord.",
+                "empty": "Er staat geen poort open op {name}. Start een server of typ een poort om die te volgen.",
+                "error": "Poorten op {name} konden niet worden opgehaald",
+                "offline": "{name} is niet verbonden",
+                "consentMissing": "Voor poorten moet machinebeheer op {name} zijn ingeschakeld",
+                "permissionDenied": "Je mag de poorten van {name} niet bekijken",
+                "unsupported": "{name} kan zijn poorten nog niet weergeven",
+                "killSwitch": "Fleet is gestopt: er kan niets worden geopend tot de stop is opgeheven",
+                "lastKnown": "De laatst gelezen lijst wordt weergegeven.",
+                "tryAgain": "Opnieuw"
+            },
+            "preview": {
+                "title": "Preview · {name} · :{port} · previewprofiel",
+                "live": "LIVE",
+                "refresh": "Beeld vernieuwen",
+                "close": "Preview sluiten",
+                "connecting": "De previewbrowser wordt gestart op {name}…",
+                "driving": "Je bestuurt de previewbrowser op {name}. Hij is van jou: geen enkele agent gebruikt dit profiel.",
+                "endsIn": "Stopt wanneer je de pagina verlaat, of over {time}.",
+                "ended": "Deze preview is beëindigd. Open hem opnieuw vanuit de lijst.",
+                "a11y": "Preview van :{port} op {name}"
+            },
+            "servers": {
+                "title": "Servers",
+                "otherPorts": "{count, plural, one {# andere poort} other {# andere poorten}}",
+                "open": "Het tabblad Poorten openen"
+            },
+            "settings": {
+                "title": "Previewbrowser",
+                "body": "Hiermee kan “Openen” een pagina tonen in een browserprofiel op deze computer dat geen enkele agent gebruikt.",
+                "saved": "Opgeslagen.",
+                "failed": "De previewbrowser kon niet worden in- of uitgeschakeld."
+            },
+            "tunnel": {
+                "button": "Preview in mijn browser",
+                "previewing": "preview actief",
+                "timeLeft": "nog {time}",
+                "requests": "{count, plural, one {# verzoek} other {# verzoeken}}",
+                "reopen": "Openen",
+                "close": "Preview sluiten",
+                "copyLink": "Link kopiëren",
+                "copied": "Link gekopieerd: hij opent alleen in deze browser",
+                "limit": "Je hebt al 4 previews geopend. Sluit er een.",
+                "limitRow": ":{port} (nog {left})",
+                "failed": "De preview kon niet worden geopend",
+                "openedByAgent": "door een agent voor je geopend"
+            },
+            "watch": "Volgen",
+            "watchStopped": "De server op :{port} op {name} is gestopt",
+            "dismiss": "Sluiten"
+        },
         "logs": {
             "palette": "Logs op {name}",
             "groups": {
@@ -15268,6 +16036,327 @@
                 "region": "Log: {source}",
                 "following": "Volgt",
                 "paused": "Gepauzeerd, {count} nieuwe regels"
+            }
+        },
+        "operations": {
+            "cancelled": "{title}: gestopt",
+            "interrupted": "{title}: de computer was niet meer bereikbaar voordat de bewerking klaar was",
+            "failed": "{title}: mislukt. {hint}",
+            "reconnecting": "Opnieuw verbinden…",
+            "stop": "Stoppen",
+            "retry": "Opnieuw",
+            "dismiss": "Sluiten"
+        },
+        "docker": {
+            "title": "Docker",
+            "family": "Docker",
+            "tabs": {
+                "containers": "Containers ({count})",
+                "images": "Images ({count})",
+                "compose": "Compose"
+            },
+            "runContainer": "Container uitvoeren",
+            "run": "Uitvoeren",
+            "pull": "Ophalen",
+            "pullLabel": "Op te halen image",
+            "removeUnused": "Ongebruikte verwijderen",
+            "removeUnusedCount": "Ongebruikte verwijderen ({count} · {size})",
+            "logs": "Logs",
+            "working": "bezig…",
+            "ownerOnly": "Alleen de eigenaar van {name} kan de containers en images daar wijzigen.",
+            "notInstalled": "Docker is niet geïnstalleerd op {name}.",
+            "installLink": "Zo installeer je Docker",
+            "daemonDown": "Docker is geïnstalleerd op {name}, maar is niet actief.",
+            "startDocker": "Docker starten via het tabblad Services",
+            "noContainers": "Nog geen containers op {name}.",
+            "done": "{action}: {name}.",
+            "actionFailed": "Dat is niet gelukt op de computer.",
+            "actionFailedWith": "Dat is niet gelukt: {hint}",
+            "running": "{image} wordt uitgevoerd op {name}",
+            "ran": "{image} uitgevoerd",
+            "pulling": "{ref} wordt opgehaald op {name}",
+            "pulled": "{ref} opgehaald",
+            "pruning": "Ongebruikte images op {name} worden verwijderd",
+            "pruned": "Ongebruikte images verwijderd",
+            "nothingToRemove": "Niets te verwijderen: elke image op {name} is in gebruik.",
+            "imageRemoved": "{name} verwijderd.",
+            "act": {
+                "start": "Starten",
+                "stop": "Stoppen",
+                "restart": "Opnieuw starten",
+                "remove": "Verwijderen"
+            },
+            "columns": {
+                "name": "Naam",
+                "image": "Image",
+                "state": "Status",
+                "ports": "Poorten",
+                "cpu": "CPU",
+                "memory": "Geheugen",
+                "project": "Compose",
+                "actions": "Acties"
+            },
+            "images": {
+                "empty": "Geen images op {name}.",
+                "usedBy": "gebruikt door {count}",
+                "unused": "ongebruikt",
+                "inUseHint": "Een container gebruikt deze image. Verwijder eerst de container.",
+                "columns": {
+                    "tag": "Image",
+                    "id": "ID",
+                    "size": "Grootte",
+                    "age": "Ouderdom",
+                    "used": "In gebruik"
+                }
+            },
+            "dialog": {
+                "title": "{action}: {name} op {machine}?",
+                "removeBody": "De container wordt verwijderd. De anonieme volumes blijven bewaard. Benoemde volumes worden van hieruit nooit verwijderd.",
+                "pullTitle": "{ref} ophalen op {machine}?",
+                "removeImageTitle": "{name} verwijderen van {machine}?",
+                "pruneTitle": "Alle ongebruikte images verwijderen van {machine}?",
+                "pruneBody": "Images die door geen enkele container worden gebruikt, worden verwijderd: {count} ({size})."
+            },
+            "runDialog": {
+                "title": "Container uitvoeren op {name}",
+                "pullsNote": "Haalt de image op als die nog niet op {name} staat.",
+                "image": "Image",
+                "name": "Naam",
+                "ports": "Poorten (host → container)",
+                "hostPort": "Hostpoort",
+                "containerPort": "Containerpoort",
+                "addPort": "Poort toevoegen",
+                "env": "Omgevingsvariabelen",
+                "envNote": "Waarden worden nooit opgeslagen en nooit meer getoond.",
+                "envName": "Naam",
+                "envValue": "Waarde",
+                "addEnv": "Variabele toevoegen",
+                "volumes": "Volumes",
+                "volumesNote": "Een benoemd volume, of een map in de gedeelde mappen van {name}.",
+                "volumeSource": "Volume of map",
+                "volumeTarget": "Pad in de container",
+                "readOnly": "alleen-lezen",
+                "addVolume": "Volume toevoegen",
+                "restart": "Herstartbeleid",
+                "command": "Opdracht",
+                "preview": "Deze opdracht wordt uitgevoerd",
+                "removeRow": "Deze rij verwijderen",
+                "cancel": "Annuleren",
+                "run": "Uitvoeren"
+            },
+            "compose": {
+                "loading": "De Compose-projecten lezen…",
+                "empty": "Geen Compose-projecten op {name}.",
+                "projects": "Compose-projecten",
+                "pick": "Kies een project om de services ervan te zien.",
+                "filesMissing": "bestanden ontbreken",
+                "filesMissingHint": "De Compose-bestanden van dit project zijn er niet meer. Alleen “Neerhalen” is mogelijk.",
+                "picture": "Diagram",
+                "list": "Lijst",
+                "logs": "Logs",
+                "pictureLabel": "Diagram van de services ({count}) en hoe ze van elkaar afhangen",
+                "act": {
+                    "up": "Opstarten",
+                    "down": "Neerhalen",
+                    "restart": "Opnieuw starten",
+                    "pull": "Ophalen"
+                },
+                "dialog": {
+                    "up": "{name} opstarten op {machine}?",
+                    "down": "{name} neerhalen op {machine}?",
+                    "restart": "{name} opnieuw starten op {machine}?",
+                    "pull": "De images van {name} ophalen op {machine}?",
+                    "downKeeps": "De containers ({count}) en het netwerk van het project worden verwijderd. Benoemde volumes ({volumes}) blijven bewaard.",
+                    "downKeepsNone": "De containers ({count}) en het netwerk van het project worden verwijderd. Benoemde volumes worden van hieruit nooit verwijderd."
+                },
+                "running": {
+                    "up": "{name} wordt opgestart op {machine}",
+                    "down": "{name} wordt neergehaald op {machine}",
+                    "restart": "{name} wordt opnieuw gestart op {machine}",
+                    "pull": "De images van {name} worden opgehaald op {machine}"
+                },
+                "done": {
+                    "up": "{name} is opgestart",
+                    "down": "{name} is neergehaald",
+                    "restart": "{name} opnieuw gestart",
+                    "pull": "De images van {name} zijn opgehaald"
+                },
+                "edge": {
+                    "grey": "{from} is afhankelijk van {to}",
+                    "amber": "{from} wacht tot {to} gezond is",
+                    "red": "{from} is afhankelijk van {to}, en die is niet actief"
+                },
+                "state": {
+                    "absent": "niet aangemaakt",
+                    "stopped": "gestopt"
+                },
+                "columns": {
+                    "service": "Service",
+                    "image": "Image",
+                    "state": "Status",
+                    "health": "Gezondheid",
+                    "ports": "Poorten",
+                    "volumes": "Volumes",
+                    "networks": "Netwerken"
+                }
+            },
+            "runsHere": {
+                "title": "Draait hier",
+                "open": "Docker"
+            },
+            "shell": {
+                "label": "Shell in de container",
+                "failed": "De shell kon niet worden gestart.",
+                "failedWith": "De shell kon niet worden gestart: {hint}"
+            }
+        },
+        "virtual": {
+            "menu": {
+                "addItem": "Nieuwe virtuele computer…",
+                "newOnHost": "Nieuwe virtuele computer…",
+                "noHost": "Nog geen enkele computer in je Fleet kan virtuele computers hosten: daarvoor is een Linux- of macOS-computer met Docker nodig, gestart met --manage"
+            },
+            "create": {
+                "title": "Nieuwe virtuele computer",
+                "description": "Een container deelt de kernel van zijn host en is in ongeveer een minuut klaar. Hij registreert zichzelf als een eigen computer.",
+                "name": "Naam",
+                "nameHint": "2–39 kleine letters, cijfers en koppeltekens",
+                "system": "Systeem",
+                "groupVm": "VM",
+                "groupContainer": "Container",
+                "host": "Host",
+                "chooseForMe": "Voor mij kiezen",
+                "chooseForMeNamed": "Voor mij kiezen: {name}",
+                "hostLine": "{name}: {memory} geheugen vrij, {disk} schijfruimte vrij",
+                "cpus": "CPU's",
+                "memory": "Geheugen",
+                "disk": "Schijf",
+                "theHost": "de host",
+                "noteContainer": "Een container deelt de kernel van {host} en heeft geen systemd. Hij gebruikt de CPU, het geheugen en de schijf van {host}; er wordt niets in rekening gebracht en er worden geen credits verbruikt. In ongeveer een minuut klaar. Hij registreert zichzelf als een eigen computer.",
+                "noteVm": "Windows downloadt ongeveer 6 GB en installeert zichzelf in 15–30 minuten. Het blijft niet geactiveerd totdat je in Windows een productcode invoert. Het wachtwoord van het account wordt gegenereerd op {host} en alleen daar bewaard.",
+                "cancel": "Annuleren",
+                "createContainer": "Container aanmaken",
+                "createVm": "VM aanmaken",
+                "created": "{name} wordt aangemaakt op {host}",
+                "failed": "De virtuele computer kon niet worden aangemaakt.",
+                "loadFailed": "De computers die als host kunnen dienen, konden niet worden gelezen."
+            },
+            "reasons": {
+                "offline": "{name} is offline",
+                "consentMissing": "Beheer staat uit: start de node op {name} met --manage",
+                "noDocker": "Docker is niet gevonden op {name}",
+                "noKvm": "Windows-VM's hebben /dev/kvm nodig op een Linux-host met x86-64",
+                "windowsHost": "{name} kan geen virtuele computers hosten",
+                "isVirtual": "{name} kan geen host zijn: het is zelf een virtuele computer",
+                "limit": "{name} host al {limit} virtuele computers",
+                "unsupportedArch": "Niet beschikbaar voor de processor van {name}",
+                "desktopNode": "Nog niet beschikbaar op dit soort node",
+                "permissionDenied": "Alleen de eigenaar van {name} kan daar computers aanmaken",
+                "notUpgraded": "Werk de Ever Works-node op {name} bij om daar virtuele computers aan te maken",
+                "noWindowsImage": "Er is geen Windows-installatie-image ingesteld op {name}"
+            },
+            "progress": {
+                "label": "Voortgang",
+                "queued": "wachten op de host",
+                "pullingImage": "image ophalen",
+                "downloadingWindows": "Windows downloaden",
+                "installing": "installeren",
+                "firstBoot": "eerste keer opstarten",
+                "starting": "starten",
+                "installingRuntime": "noderuntime installeren",
+                "enrolling": "registreren",
+                "online": "online"
+            },
+            "state": {
+                "creating": "wordt aangemaakt",
+                "installing": "wordt geïnstalleerd",
+                "enrolling": "wordt geregistreerd",
+                "starting": "wordt gestart",
+                "running": "online",
+                "stopping": "wordt gestopt",
+                "stopped": "gestopt",
+                "failed": "mislukt",
+                "notEnrolled": "geïnstalleerd maar niet geregistreerd",
+                "gone": "verdwenen",
+                "destroying": "wordt vernietigd"
+            },
+            "row": {
+                "size": "{cpus} CPU · {memory} GB",
+                "sizeWithDisk": "{cpus} CPU · {memory} GB · {disk} GB",
+                "notActivated": "niet geactiveerd",
+                "failed": "Mislukt: {reason}",
+                "gone": "Offline: de container bestaat niet meer op {host}",
+                "notEnrolled": "De computer is aangemaakt maar nooit geregistreerd. Probeer de registratie opnieuw of vernietig de computer."
+            },
+            "runsHere": {
+                "freeMemory": "Vrij geheugen: {free} ({reserved} gereserveerd door virtuele computers)"
+            },
+            "power": {
+                "start": "Starten",
+                "stop": "Stoppen",
+                "starting": "{name} wordt gestart",
+                "stopping": "{name} wordt gestopt",
+                "stoppingVm": "{name} wordt gestopt: Windows heeft daar maximaal 2 minuten voor",
+                "stopTitle": "{name} stoppen?",
+                "stopBody": "De container stopt binnen 10 seconden. Sessies erop worden beëindigd.",
+                "stopBodyVm": "Windows wordt gevraagd om af te sluiten en krijgt daar maximaal 2 minuten voor. Sessies erop worden beëindigd.",
+                "retryEnrollment": "Registratie opnieuw proberen",
+                "retrying": "{name} krijgt een nieuw registratietoken",
+                "failed": "Dat is niet gelukt.",
+                "notAllowed": "Alleen de eigenaar van {name} kan de computers daar wijzigen"
+            },
+            "destroy": {
+                "button": "Vernietigen…",
+                "title": "{name} vernietigen?",
+                "body": "Verwijdert de container en de bijbehorende schijf uit de gegevensmap van de node op {host}. Dit kan niet ongedaan worden gemaakt. De jobgeschiedenis blijft behouden.",
+                "bodyVm": "Verwijdert de VM en de bijbehorende schijf uit de gegevensmap van de node op {host}. Dit kan niet ongedaan worden gemaakt. De jobgeschiedenis blijft behouden.",
+                "confirm": "Vernietigen",
+                "started": "{name} wordt vernietigd"
+            },
+            "password": {
+                "button": "Wachtwoord kopiëren",
+                "title": "Wachtwoord voor {name}",
+                "description": "Gegenereerd op {host} toen de VM werd aangemaakt en alleen daar bewaard. Het tonen ervan wordt vastgelegd in het auditlog.",
+                "reveal": "Eén keer tonen",
+                "show": "Tonen",
+                "hide": "Verbergen",
+                "copy": "Kopiëren",
+                "copied": "Wachtwoord gekopieerd",
+                "copyFailed": "Het wachtwoord kon niet worden gekopieerd.",
+                "hidesIn": "Wordt over {seconds} s verborgen",
+                "close": "Sluiten",
+                "failed": "Het wachtwoord kon niet worden getoond."
+            },
+            "resize": {
+                "button": "Grootte wijzigen…",
+                "title": "Grootte van {name} wijzigen",
+                "description": "De nieuwe grootte geldt vanaf de volgende start.",
+                "cpus": "CPU's",
+                "memory": "Geheugen",
+                "cancel": "Annuleren",
+                "apply": "Grootte wijzigen",
+                "started": "Grootte van {name} wordt gewijzigd",
+                "failed": "De grootte kon niet worden gewijzigd."
+            },
+            "rebuild": {
+                "button": "Opnieuw bouwen…",
+                "title": "{name} opnieuw bouwen?",
+                "body": "Maakt de container opnieuw aan op basis van de huidige image. De thuismap en de registratie in Fleet blijven behouden; sessies erop worden beëindigd.",
+                "confirm": "Opnieuw bouwen",
+                "started": "{name} wordt opnieuw gebouwd"
+            },
+            "watch": {
+                "button": "Installatie bekijken",
+                "opened": "Het scherm van het installatieprogramma is geopend op {host}",
+                "failed": "Het scherm van het installatieprogramma kon niet worden geopend."
+            },
+            "activation": {
+                "note": "Windows blijft niet geactiveerd totdat je in Windows een productcode invoert. Ever Works levert geen code mee."
+            },
+            "palette": {
+                "newVirtual": "Nieuwe virtuele computer",
+                "start": "{name} starten",
+                "stop": "{name} stoppen"
             }
         },
         "files": {
@@ -15421,6 +16510,358 @@
                 "started": "{count, plural, one {# item} other {# items}} kopiëren naar {node}…"
             }
         },
+        "desktop": {
+            "paste": {
+                "allow": "Plakken in dit bureaublad toestaan",
+                "open": "Tekst plakken…",
+                "shortcut": "Ctrl/⌘+Shift+V",
+                "takeControlFirst": "Neem eerst de besturing over",
+                "switchOnFirst": "Schakel eerst plakken in voor dit bureaublad",
+                "pasted": "{size} geplakt op {node}.",
+                "title": "Tekst plakken op {node}",
+                "body": "De tekst gaat naar het element dat de focus heeft op het scherm van {node}. Er wordt niets teruggelezen van die computer.",
+                "textLabel": "Te plakken tekst",
+                "size": "{size} van {cap}",
+                "reread": "Mijn klembord opnieuw lezen",
+                "secret": "Deze tekst lijkt een geheim te bevatten. De tekst wordt alleen naar {node} gestuurd en nooit opgeslagen.",
+                "tooLarge": "Je kunt per keer maximaal 256 KB tekst plakken",
+                "clipboardDenied": "De browser heeft je klembord niet gedeeld. Plak de tekst in plaats daarvan in het vak.",
+                "cancel": "Annuleren",
+                "paste": "Plakken",
+                "failed": "Het plakken is mislukt"
+            },
+            "checking": "Bureaublad van {name} controleren…",
+            "watch": "Bureaublad bekijken",
+            "opening": "Openen…",
+            "watchHint": "Toont het hele scherm van {name}: elk venster, de systeembalken en de aanwijzer. Meekijken pauzeert niets op {name} en kost geen credits.",
+            "connecting": "Weergave activeren… {name} wordt om een beeld gevraagd.",
+            "stalled": "Stream hapert, wachten op een nieuw beeld",
+            "ended": "De stream is gestopt. De computer is mogelijk bezet of in slaapstand.",
+            "reconnect": "Opnieuw verbinden",
+            "refresh": "Beeld vernieuwen",
+            "end": "Weergave beëindigen",
+            "live": "LIVE",
+            "strip": "{name} · Bureaublad · Beeldscherm {index} van {count} · {quality}",
+            "noCredits": "Deze weergave kost geen credits.",
+            "bandwidth": "Gebruikte bandbreedte: {amount}",
+            "status": {
+                "watching": "Je kijkt mee: op {name} is niets gepauzeerd."
+            },
+            "quality": {
+                "label": "Kwaliteit",
+                "sharp": "Scherp",
+                "smooth": "Vloeiend",
+                "steady": "Stabiel"
+            },
+            "displays": {
+                "label": "Beeldscherm",
+                "option": "Beeldscherm {index} · {name} · {size}",
+                "primary": "primair",
+                "virtual": "virtueel",
+                "remembered": "Je keuze wordt onthouden voor {name}.",
+                "fellBack": "Het gekozen beeldscherm is niet meer beschikbaar. Nu wordt {current} getoond."
+            },
+            "helper": {
+                "reducedTrust": "Beperkt vertrouwen: het schermhulpprogramma op {name} is met een hash vastgezet, niet ondertekend.",
+                "fingerprint": "Vingerafdruk {prefix}…",
+                "unpublished": "Het is een build die de eigenaar zelf heeft goedgekeurd.",
+                "signedAvailable": "Er is een ondertekend hulpprogramma voor beschikbaar. Voer op die computer uit:"
+            },
+            "stage": {
+                "label": "Bureaublad van {name}, je kijkt mee"
+            },
+            "errors": {
+                "generic": "Het bureaublad kon niet worden getoond. Probeer het zo meteen opnieuw."
+            },
+            "unavailable": {
+                "killSwitch": {
+                    "title": "Alle computers zijn gestopt",
+                    "body": "De Fleet-stop is actief. Hef die op via Instellingen → Fleet om weer bureaubladen te tonen."
+                },
+                "kindUnsupported": {
+                    "title": "Nog niet beschikbaar op dit soort computer",
+                    "body": "De desktop-app kan zijn scherm hier nog niet tonen."
+                },
+                "offline": {
+                    "title": "{name} is offline",
+                    "body": "Laatste melding: {lastSeen}."
+                },
+                "consentMissing": {
+                    "title": "Live meekijken is uitgeschakeld op {name}",
+                    "body": "Start de node op {name} met --attend. Voer dit uit op {name}:"
+                },
+                "permissionDenied": {
+                    "title": "Alleen de eigenaar van {name} kan het scherm zien",
+                    "body": "Vraag de eigenaar om het bureaublad toe te staan voor organisatieleden."
+                },
+                "waylandUnsupported": {
+                    "title": "{name} gebruikt Wayland",
+                    "body": "De bureaubladweergave vereist een X11-sessie; Wayland wordt nog niet ondersteund."
+                },
+                "helperMissing": {
+                    "title": "{name} kan zijn bureaublad nog niet tonen",
+                    "body": "Het schermhulpprogramma is er niet op geïnstalleerd. Voer dit uit op {name}:"
+                },
+                "helperUnadmitted": {
+                    "title": "Het schermhulpprogramma wacht op je goedkeuring op {name}",
+                    "body": "Keur het goed op {name} zelf. Voer dit daar uit:"
+                },
+                "helperUntrusted": {
+                    "title": "Het schermhulpprogramma op {name} is gewijzigd sinds je het hebt goedgekeurd",
+                    "body": "Er start niets tot je het opnieuw goedkeurt. Controleer het op {name}:"
+                },
+                "noDisplaySession": {
+                    "title": "Er is niemand aangemeld op {name}",
+                    "body": "Meld je daar aan om het bureaublad te tonen."
+                },
+                "permissionScreenRecording": {
+                    "title": "{name} heeft schermopname niet toegestaan",
+                    "body": "Dit moet op {name} zelf worden toegestaan. Een met een hash vastgezet hulpprogramma vraagt het na elke update opnieuw."
+                },
+                "linkUnavailable": {
+                    "title": "{name} is nu niet verbonden",
+                    "body": "De verbinding wordt vanzelf hersteld; probeer het zo meteen opnieuw."
+                },
+                "settingsOn": "Op {name}: {path} → sta ever-works-screen toe.",
+                "browserStill": "Je kunt de browser van de agent op deze computer nog wel bekijken.",
+                "copy": "Kopiëren",
+                "copied": "Gekopieerd",
+                "tryAgain": "Opnieuw",
+                "never": "nooit"
+            },
+            "control": {
+                "you": "JIJ",
+                "status": {
+                    "watching": "Je kijkt mee: op {name} is niets gepauzeerd.",
+                    "controlling": "Je bestuurt {name}.",
+                    "other": "Iemand anders bestuurt {name}."
+                },
+                "take": "Besturing overnemen",
+                "request": "Besturing aanvragen",
+                "requestWaiting": "Aangevraagd, nog {countdown}",
+                "giveBack": "Besturing teruggeven",
+                "extend": "Verlengen",
+                "keepControl": "Besturing houden",
+                "handOver": "Overdragen",
+                "idleIn": "Wordt zonder invoer over {countdown} teruggegeven",
+                "idleWarning": "De besturing wordt over {countdown} teruggegeven: er is niets getypt of aangeklikt.",
+                "incoming": "Iemand vraagt om de besturing van {name}.",
+                "autoDeclines": "Wordt over {countdown} automatisch geweigerd.",
+                "notInAudience": "Je kunt meekijken op {name}, maar de eigenaar heeft je niet toegestaan de computer te besturen.",
+                "blocked": "Niet naar de computer gestuurd: {list}",
+                "confirm": {
+                    "title": "De besturing van {name} overnemen?",
+                    "body": "Je muis en toetsenbord besturen dan {name}. Iedereen die meekijkt, ziet dat, en {name} toont wie de besturing heeft. De besturing wordt teruggegeven na 10 minuten zonder invoer of wanneer je twee keer op Escape drukt.",
+                    "yes": "Besturing overnemen",
+                    "no": "Annuleren"
+                },
+                "refused": {
+                    "blockedShortcut": "Die sneltoets wordt nooit naar de computer gestuurd.",
+                    "notControlling": "Deze weergave heeft de besturing niet meer.",
+                    "controlNotAllowed": "De besturing is op de computer uitgeschakeld.",
+                    "permissionAccessibility": "macOS heeft het schermhulpprogramma niet toegestaan de muis en het toetsenbord te gebruiken.",
+                    "inputUnavailable": "De computer accepteert geen invoer in deze sessie.",
+                    "injectFailed": "De computer heeft die invoer niet geaccepteerd."
+                }
+            },
+            "recordings": {
+                "settings": {
+                    "title": "Bureaubladopnamen",
+                    "body": "Een bureaubladweergave van deze computer wordt altijd opgenomen zolang iemand de computer bestuurt.",
+                    "watch": "Meekijksessies opnemen",
+                    "watchHint": "Neem ook weergaven op waarin alleen wordt meegekeken. Standaard uit.",
+                    "retention": "Opnamen bewaren gedurende",
+                    "days": "{count, plural, one {# dag} other {# dagen}}",
+                    "retentionHint": "Een nieuwe waarde geldt voor opnamen die vanaf nu stoppen.",
+                    "saved": "Opgeslagen.",
+                    "failed": "Kan de opname-instellingen niet opslaan."
+                },
+                "title": "Opnamen van {name}",
+                "none": "Nog niets opgenomen. Een weergave wordt opgenomen zodra iemand de besturing heeft.",
+                "error": "De opnamen konden niet worden gelezen.",
+                "on": "OPNAME",
+                "failed": "Deze weergave wordt niet opgenomen: de opname kon niet worden opgeslagen.",
+                "expires": "Wordt verwijderd op {date}",
+                "watch": "Bekijken",
+                "close": "Sluiten",
+                "loading": "Opname laden…",
+                "player": "Opname van {name}",
+                "watermark": "EVER WORKS · OPNAME · BUREAUBLAD · {name}",
+                "play": "Afspelen",
+                "pause": "Pauzeren",
+                "back10": "−10 s",
+                "back1": "−1 s",
+                "forward1": "+1 s",
+                "forward10": "+10 s",
+                "scrubber": "Positie in de opname",
+                "facts": "Beeldscherm: {display} · {quality} · opgeslagen in {storage} · {size} · verwijdering: {date}",
+                "primary": "primair",
+                "never": "nooit",
+                "spans": "Amberkleurig gemarkeerd zijn de stukken waarin iemand de besturing had.",
+                "delete": "Nu verwijderen",
+                "deleteTitle": "Deze opname van {name} verwijderen?",
+                "deleteBody": "De opname wordt meteen uit de opslag verwijderd en kan niet worden teruggehaald.",
+                "deleteYes": "Verwijderen",
+                "deleteNo": "Annuleren"
+            }
+        },
+        "cloud": {
+            "menu": {
+                "addItem": "Nieuwe cloudcomputer…"
+            },
+            "create": {
+                "title": "Nieuwe cloudcomputer",
+                "description": "Ever Works maakt een machine aan bij je cloudprovider, op jouw account. De machine installeert de node en sluit zich vanzelf aan bij je Fleet.",
+                "provider": "Provider",
+                "connectedAs": "verbonden als {account}",
+                "name": "Naam",
+                "nameHint": "2–39 kleine letters, cijfers en koppeltekens, beginnend met een letter of cijfer.",
+                "region": "Regio",
+                "size": "Grootte",
+                "sizeSpec": "{vcpus} CPU · {memory} · {disk} GB",
+                "sizePrice": "{month}/mnd ({hour}/u)",
+                "software": "Software",
+                "softwareNames": {
+                    "docker": "Docker",
+                    "node": "Node.js",
+                    "claudeCode": "Claude Code",
+                    "codex": "Codex",
+                    "overlayVpn": "Overlay-VPN-client"
+                },
+                "loading": "Regio's en prijzen laden…",
+                "loadFailed": "De provider kon niet worden gelezen. Controleer het token onder Plugins.",
+                "empty": "Koppel eerst een cloudprovider. Schakel onder Plugins een provider in en sla het token op of meld je aan.",
+                "openPlugins": "Plugins openen",
+                "disclaimer": "Schattingen op basis van de lijstprijzen van {provider}; je factuur kan afwijken.",
+                "limit": "{used} van {max} cloudcomputers.",
+                "priceChanged": "De prijzen zijn gewijzigd: nu {price}/mnd. Controleer de prijs en maak de computer opnieuw aan.",
+                "failed": "De cloudcomputer kon niet worden aangemaakt.",
+                "cancel": "Annuleren",
+                "create": "Aanmaken",
+                "createWithPrice": "Aanmaken · {price}/mnd",
+                "created": "{name} wordt aangemaakt bij {provider}…",
+                "signIn": "Aanmelden met {provider}",
+                "signInFailed": "Het aanmelden kon niet worden gestart; sla in plaats daarvan een token op in de plugin-instellingen.",
+                "vpnKey": "Overlay-VPN-authenticatiesleutel (optioneel)",
+                "vpnKeyHint": "Wordt één keer gebruikt door het script voor de eerste start om lid te worden van je netwerk. Ever Works slaat de sleutel nooit op en toont hem nooit meer."
+            },
+            "progress": {
+                "label": "Voortgang van het aanmaken",
+                "askingProvider": "aanvraag bij {provider}",
+                "booting": "opstarten",
+                "installing": "installeren",
+                "enrolling": "registreren",
+                "online": "online",
+                "failed": "mislukt"
+            },
+            "block": {
+                "title": "Cloud",
+                "line": "{provider} · {region} · {vcpus} CPU · {memory} · {disk} GB",
+                "running": "{duration} actief",
+                "off": "al {duration} uitgeschakeld",
+                "offBills": "al {duration} uitgeschakeld · wordt ook uitgeschakeld nog voor deze grootte in rekening gebracht",
+                "creating": "wordt aangemaakt: {phase}",
+                "failed": "mislukt: {error}",
+                "gone": "bestaat al {duration} niet meer bij {provider} · wordt niet meer in rekening gebracht",
+                "unenrolled": "te controleren: {duration} geleden aangemaakt, niet online · {rate}/u",
+                "pending": {
+                    "poweringOff": "wordt uitgeschakeld…",
+                    "starting": "wordt gestart…",
+                    "destroying": "wordt vernietigd…"
+                },
+                "costs": "{hour}/uur · deze maand {month} · sinds het aanmaken {since} · prognose voor de maand {projected}",
+                "providerMtd": "{provider} meldt deze maand {amount} voor het hele account.",
+                "disclaimer": "Schattingen op basis van de lijstprijzen van {provider}; je factuur kan afwijken.",
+                "idlePolicy": "Inactiviteitsbeleid: {policy}",
+                "idleNothing": "Niets doen",
+                "idleTellMe": "Melden na {hours} u",
+                "idlePowerOff": "Uitschakelen na {hours} u",
+                "address": "Openbaar adres {ip} (Ever Works maakt nooit van buitenaf verbinding; de machine maakt zelf verbinding naar buiten).",
+                "idleFor": "al {duration} inactief",
+                "keepRunning": "Laten draaien",
+                "keptRunning": "{name} blijft draaien; het inactiviteitsbeleid wacht de uren opnieuw af.",
+                "poweredOffByPolicy": "{duration} geleden uitgeschakeld door het inactiviteitsbeleid, na {hours} u inactiviteit.",
+                "changeIdlePolicy": "Wijzigen",
+                "unclaimed": "Niet toegewezen: {duration} geleden gevonden bij {provider} met de tags van deze Ever Works-omgeving; geen computer hier heeft de machine aangemaakt. Vernietig de machine om de kosten te stoppen."
+            },
+            "power": {
+                "off": "Uitschakelen",
+                "on": "Inschakelen",
+                "offTitle": "{name} uitschakelen?",
+                "onTitle": "{name} inschakelen?",
+                "offBody": "{provider} blijft deze grootte in rekening brengen terwijl de computer is uitgeschakeld. Sessies erop worden beëindigd.",
+                "offBodyFree": "Sessies erop worden beëindigd.",
+                "onBody": "Zolang de computer draait, wordt ongeveer {rate}/uur in rekening gebracht.",
+                "poweringOff": "{name} wordt uitgeschakeld…",
+                "starting": "{name} wordt gestart…",
+                "failed": "Het in- of uitschakelen is mislukt.",
+                "notAllowed": "Alleen de eigenaar van {name} kan de computer in- en uitschakelen of vernietigen"
+            },
+            "destroy": {
+                "button": "Vernietigen…",
+                "title": "{name} vernietigen?",
+                "body": "Deze computer heeft sinds {date} {cost} gekost. De machine en de bijbehorende schijf worden verwijderd bij {provider}. Dit kan niet ongedaan worden gemaakt.",
+                "confirm": "Vernietigen",
+                "done": "{name} is vernietigd. Kosten: {cost}.",
+                "failed": "Het vernietigen is mislukt."
+            },
+            "removeUnavailable": {
+                "line": "Cloudcomputers worden vernietigd, niet verwijderd, zodat er nooit een machine achterblijft waarvoor je betaalt."
+            },
+            "card": {
+                "line": "Cloudcomputer · {provider} · {region} · {month}/mnd · {cost}",
+                "failed": "mislukt",
+                "gone": "bestaat niet meer bij {provider}",
+                "unenrolled": "nooit online gekomen",
+                "off": "uitgeschakeld"
+            },
+            "palette": {
+                "newCloud": "Nieuwe cloudcomputer",
+                "powerOff": "{name} uitschakelen",
+                "powerOn": "{name} inschakelen"
+            },
+            "idlePolicy": {
+                "title": "Inactiviteitsbeleid",
+                "modes": {
+                    "nothing": "Niets doen",
+                    "tellMe": "Melden na",
+                    "powerOff": "Uitschakelen na"
+                },
+                "hours": "uur",
+                "hoursLabel": "Uren inactiviteit voor “{mode}”",
+                "range": "Voer een geheel aantal uren in van {min} tot en met {max}.",
+                "meaning": "Inactief betekent: geen sessie aan het werk, geen job actief en de CPU de hele tijd onder 5%.",
+                "neverDestroys": "Ever Works vernietigt een cloudcomputer nooit uit zichzelf.",
+                "save": "Opslaan",
+                "cancel": "Annuleren",
+                "saved": "Het inactiviteitsbeleid van {name} is opgeslagen; het telt vanaf nu.",
+                "failed": "Het inactiviteitsbeleid kon niet worden opgeslagen."
+            },
+            "usage": {
+                "title": "Cloudcomputers",
+                "totals": "nu {hour}/u · deze maand {month} · prognose {projected} (lijstprijzen)",
+                "providerMtd": "{provider} meldt deze maand {amount} voor je hele account.",
+                "caption": "Wat elke cloudcomputer deze maand kost",
+                "columns": {
+                    "name": "Computer",
+                    "where": "Provider · regio · grootte",
+                    "hourly": "Per uur",
+                    "month": "Deze maand",
+                    "state": "Status"
+                },
+                "destroyedName": "{name} (vernietigd op {date})",
+                "states": {
+                    "provisioning": "wordt aangemaakt",
+                    "running": "actief",
+                    "off": "uitgeschakeld",
+                    "gone": "verdwenen",
+                    "unknown": "onbekend",
+                    "destroyed": "vernietigd, telt deze maand nog mee"
+                },
+                "disclaimer": "Schattingen op basis van de lijstprijzen van de providers; je factuur kan afwijken. Machinekosten worden niet meegeteld in de budgetten voor modeluitgaven.",
+                "failed": "De kosten van de cloudcomputers konden niet worden geladen."
+            }
+        },
         "usage": {
             "payerNote": "Lijstprijs: wat dit zou kosten met een sleutel waarvoor je naar gebruik betaalt. Het is betaald via de eigen aanmelding van de machine; Ever Works heeft niets in rekening gebracht.",
             "chip": {
@@ -15519,6 +16960,214 @@
                 "cacheRead": "Cache lezen",
                 "cacheWrite": "Cache schrijven",
                 "perMillion": "Amerikaanse dollars per miljoen tokens, tegen de gepubliceerde tarieven naar gebruik van de aanbieders."
+            }
+        },
+        "runners": {
+            "block": {
+                "title": "Actions-runners",
+                "titleCount": "Actions-runners ({count})",
+                "listLabel": "Actions-runners op {name}",
+                "loading": "Runners laden…",
+                "loadFailed": "De runners konden niet worden gelezen.",
+                "lastKnown": "Laatst bekende status. {reason}",
+                "checked": "gecontroleerd om {time}",
+                "notChecked": "nog niet gecontroleerd",
+                "rateLimited": "GitHub beperkt het aantal verzoeken; volgende controle om {time}",
+                "rateLimitedWait": "GitHub beperkt het aantal verzoeken; de volgende controle wacht tot GitHub er weer een toestaat",
+                "killSwitch": "Alle computers zijn gestopt. Runners blijven draaien; ze installeren en bedienen is gepauzeerd.",
+                "cannotInstall": "Op {name} kunnen nu geen runners worden geïnstalleerd.",
+                "empty": "Geen Actions-runners op {name}",
+                "emptyHint": "Installeer runners om {name} GitHub Actions-jobs te laten uitvoeren voor een repository of organisatie die onder je GitHub App valt. Runners kosten niets in Ever Works."
+            },
+            "row": {
+                "states": {
+                    "installing": "wordt geïnstalleerd",
+                    "idle": "inactief",
+                    "working": "aan het werk",
+                    "offline": "offline",
+                    "stopped": "gestopt",
+                    "stoppedByYou": "gestopt (door jou)",
+                    "failed": "mislukt",
+                    "removed": "verwijderd",
+                    "unknown": "onbekend",
+                    "removing": "wordt verwijderd…"
+                },
+                "phases": {
+                    "queued": "in wachtrij",
+                    "downloading": "wordt gedownload",
+                    "verifying": "wordt geverifieerd",
+                    "awaitingToken": "wacht op registratie",
+                    "registering": "wordt geregistreerd",
+                    "installingService": "service wordt geïnstalleerd",
+                    "starting": "wordt gestart",
+                    "done": "klaar",
+                    "removing": "wordt verwijderd"
+                },
+                "modes": {
+                    "service": "service",
+                    "docker": "geïsoleerd in container"
+                },
+                "sourceGithub": "volgens GitHub",
+                "acceptPermission": "De Ever Works GitHub App mist hier “{permission}”. Accepteer de bijgewerkte machtigingen van de app op GitHub (installatie-instellingen → “Review request” → “Accept new permissions”) en kies daarna “Opnieuw installeren”.",
+                "sourceNode": "volgens {name}",
+                "job": "“{job}”",
+                "jobRun": "“{job}”, uitvoering #{run}",
+                "labels": "Labels",
+                "version": "runner {version}",
+                "checked": "gecontroleerd om {time}",
+                "logs": "Logs",
+                "logsOf": "Logs van {name}",
+                "openJob": "Job openen op GitHub",
+                "openOnGitHub": "Openen op GitHub",
+                "updateAvailable": "Update beschikbaar: {version}"
+            },
+            "actions": {
+                "start": "Starten",
+                "stop": "Stoppen",
+                "restart": "Opnieuw starten",
+                "more": "Meer acties voor {name}",
+                "notAllowed": "Alleen personen die wijzigingen aan de computer {computer} mogen aanbrengen, kunnen de runners ervan bedienen",
+                "paused": "Gepauzeerd zolang alle computers zijn gestopt",
+                "starting": "{name} wordt gestart…",
+                "stopping": "{name} wordt gestopt…",
+                "restarting": "{name} wordt opnieuw gestart…",
+                "failed": "De runner kon niet worden gewijzigd."
+            },
+            "remove": {
+                "button": "Runner verwijderen…",
+                "confirm": "Verwijderen",
+                "removing": "{name} wordt verwijderd…",
+                "failed": "De runner kon niet worden verwijderd."
+            },
+            "install": {
+                "button": "Runners installeren",
+                "title": "Actions-runners installeren op {name}",
+                "description": "De computer voert GitHub Actions-jobs uit voor de repository of organisatie die je kiest.",
+                "loading": "Repositories en organisaties laden…",
+                "loadFailed": "De installatieopties konden niet worden gelezen.",
+                "cannotHost": "Op {name} kunnen nu geen runners worden geïnstalleerd.",
+                "noApp": "Installeer eerst de Ever Works GitHub App op een repository of organisatie.",
+                "noTargets": "Er valt nog geen repository of organisatie onder je GitHub App.",
+                "openAppSettings": "Instellingen van GitHub App openen",
+                "target": "Registreren bij",
+                "targetHint": "Repositories en organisaties die onder je GitHub App vallen",
+                "repositories": "Repositories",
+                "organisations": "Organisaties",
+                "count": "Aantal",
+                "countHint": "maximaal {max}",
+                "names": "Namen",
+                "nameLabel": "Naam van runner {n}",
+                "nameInvalid": "Een naam bestaat uit maximaal 64 letters, cijfers, punten, koppeltekens of underscores en begint met een letter of cijfer.",
+                "nameDuplicate": "Elke runner heeft een eigen naam nodig.",
+                "labels": "Extra labels",
+                "labelsPlaceholder": "gpu, large",
+                "labelsAdded": "GitHub voegt toe:",
+                "labelInvalid": "“{label}” is geen label: gebruik letters, cijfers en . _ : / + - zonder spaties.",
+                "labelsTooMany": "Maximaal {max} extra labels.",
+                "mode": "Uitvoeren als",
+                "modes": {
+                    "service": "Service: start bij het opstarten, herstart na een fout",
+                    "serviceWindows": "Windows-service: de enige modus op Windows",
+                    "docker": "Geïsoleerd in container: elke runner in een eigen container"
+                },
+                "noModes": "Deze computer biedt geen manier om een runner als service uit te voeren.",
+                "assurance": "De runner wordt gedownload van GitHub en de controlesom wordt geverifieerd. De registratie verloopt via je GitHub App; je hebt nooit met een token te maken. Runners kosten niets in Ever Works.",
+                "rootRequired": "Om een service op {name} te installeren, heeft de gebruiker van de node verhoogde rechten nodig. Voer dit één keer uit op {name}:",
+                "copy": "Opdracht kopiëren",
+                "copied": "Gekopieerd",
+                "cancel": "Annuleren",
+                "submit": "{count, plural, one {# runner installeren} other {# runners installeren}}",
+                "started": "{count, plural, one {# runner wordt geïnstalleerd…} other {# runners worden geïnstalleerd…}}",
+                "failed": "De runners konden niet worden geïnstalleerd.",
+                "choose": "Kies een repository of organisatie",
+                "checkingPermission": "Machtiging van de GitHub App voor {target} controleren…",
+                "repoPermissionHint": "Voor repository-runners heeft de Ever Works GitHub App de machtiging “Administration: Read and write” voor de repository nodig. Is de app geïnstalleerd voordat die machtiging bestond, accepteer dan eerst de bijgewerkte machtigingen van de app op GitHub: installatie-instellingen → “Review request” → “Accept new permissions”.",
+                "shareWarning": "Als dit is aangevinkt, kunnen deze runners elke container op {name} beheren en daar alles als root uitvoeren. Laat het uitgevinkt, tenzij je jobs het nodig hebben."
+            },
+            "palette": {
+                "install": "Actions-runners installeren op {name}",
+                "jobs": "Actions-jobs"
+            },
+            "jobs": {
+                "title": "Actions-jobs",
+                "counts": "{queued} in wachtrij · {running} actief",
+                "busy": "{busy} van {total, plural, one {# runner} other {# runners}} bezet",
+                "listLabel": "Actions-jobs in de wachtrij en actieve Actions-jobs",
+                "loading": "Actions-jobs laden…",
+                "loadFailed": "De Actions-jobs konden niet worden gelezen.",
+                "lastKnown": "Laatst bekende jobs. {reason}",
+                "checked": "gecontroleerd om {time}",
+                "notChecked": "nog niet gecontroleerd",
+                "rateLimited": "GitHub beperkt het aantal verzoeken; volgende controle om {time}",
+                "rateLimitedWait": "GitHub beperkt het aantal verzoeken; de volgende controle wacht tot GitHub er weer een toestaat",
+                "killSwitch": "Alle computers zijn gestopt. Runners blijven draaien; installeren en annuleren zijn gepauzeerd.",
+                "empty": "Geen jobs in de wachtrij of actief op je runners",
+                "watching": "volgt {targets}",
+                "watchingNone": "volgt nog geen repository of organisatie",
+                "watchingDefault": "(standaard: elke repository en organisatie waarvoor je runners zijn geregistreerd)",
+                "change": "Wijzigen",
+                "unreadable": "Kan {target} niet lezen: {reason}",
+                "grantAccess": "Toegang verlenen",
+                "highlightGone": "Die workflowuitvoering staat niet meer in de wachtrij en is niet meer actief.",
+                "run": "#{number}",
+                "queued": "{duration} in wachtrij",
+                "queuedNow": "in wachtrij",
+                "running": "{duration} actief",
+                "runningNow": "actief",
+                "noRunner": "geen runner kan hem oppakken",
+                "openJob": "Job openen op GitHub",
+                "cancel": "Workflowuitvoering annuleren…",
+                "cancelConfirm": "Workflowuitvoering annuleren",
+                "cancelPaused": "Gepauzeerd zolang alle computers zijn gestopt",
+                "cancelling": "Workflowuitvoering #{number} van {repository} wordt geannuleerd…",
+                "cancellingNoNumber": "De workflowuitvoering van {repository} wordt geannuleerd…",
+                "cancelFailed": "De workflowuitvoering kon niet worden geannuleerd.",
+                "watched": {
+                    "title": "Gevolgde repositories en organisaties",
+                    "description": "Het paneel Actions-jobs toont de jobs van deze repositories en organisaties die in de wachtrij staan of actief zijn en die op je zelf gehoste runners zijn gericht.",
+                    "defaultNote": "Nog niets opgeslagen: het paneel volgt elke repository en organisatie waarvoor je runners zijn geregistreerd.",
+                    "empty": "Niets in de lijst.",
+                    "add": "Toevoegen",
+                    "addLabel": "Een repository of organisatie toevoegen",
+                    "choose": "Kiezen…",
+                    "repository": "repository",
+                    "organisation": "organisatie",
+                    "remove": "{target} niet meer volgen",
+                    "limit": "Maximaal {max} repositories en organisaties.",
+                    "noneAvailable": "Er valt nog geen repository of organisatie onder je GitHub App.",
+                    "openAppSettings": "Instellingen van GitHub App openen",
+                    "save": "Opslaan",
+                    "useDefault": "Standaard gebruiken",
+                    "cancel": "Annuleren",
+                    "saved": "Gevolgde lijst opgeslagen.",
+                    "failed": "De gevolgde lijst kon niet worden opgeslagen."
+                }
+            },
+            "diagnosis": {
+                "offline": "de enige geschikte runner is offline",
+                "missingLabel": "geen runner heeft het label {label}",
+                "missingLabelUnnamed": "geen runner heeft alle labels waar de job om vraagt",
+                "wrongScope": "geen runner is geregistreerd bij {target}",
+                "waitingFor": "wacht op {runner}",
+                "waitingForAny": "wacht op een bezette runner"
+            },
+            "grantAccess": {
+                "title": "Organisatierunners hebben nog één machtiging nodig",
+                "body": "De Ever Works GitHub App op {account} heeft “{permission}” nodig. Verleen dit op GitHub, kom daarna terug en klik op “Opnieuw controleren”.",
+                "bodyUnnamed": "De Ever Works GitHub App op {account} heeft nog één machtiging nodig. Verleen die op GitHub, kom daarna terug en klik op “Opnieuw controleren”.",
+                "grant": "Toegang verlenen",
+                "checkAgain": "Opnieuw controleren",
+                "checking": "Controleren…",
+                "useRepository": "In plaats daarvan een repository gebruiken",
+                "accept": "Wat je moet accepteren: klik in de installatie-instellingen van de Ever Works GitHub App op GitHub op “Review request”, controleer of “{permission}” in de lijst staat en klik daarna op “Accept new permissions”. Staat er geen verzoek? Dan vraagt de app nog niet om die machtiging: wie de app beheert, voegt die eerst toe onder “Permissions & events”.",
+                "acceptUnnamed": "Wat je moet accepteren: klik in de installatie-instellingen van de Ever Works GitHub App op GitHub op “Review request” en daarna op “Accept new permissions”. Staat er geen verzoek? Dan vraagt de app nog niet om die machtiging: wie de app beheert, voegt die eerst toe onder “Permissions & events”."
+            },
+            "reinstall": {
+                "button": "Opnieuw installeren…",
+                "retry": "Opnieuw",
+                "confirm": "Opnieuw installeren",
+                "reinstalling": "{name} wordt opnieuw geïnstalleerd…",
+                "failed": "De runner kon niet opnieuw worden geïnstalleerd."
             }
         },
         "agents": {

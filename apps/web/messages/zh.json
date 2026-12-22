@@ -14579,6 +14579,27 @@
         "nav": {
             "label": "Fleet"
         },
+        "hub": {
+            "title": "Fleet",
+            "subtitle": "您运行 Ever Works 的计算机：哪些在运行，哪些需要查看。",
+            "addComputer": "添加计算机",
+            "addComputerMenuLabel": "添加计算机：选择类型",
+            "addKinds": {
+                "node": "计算机（命令行节点）",
+                "desktopNode": "桌面应用"
+            },
+            "settings": "Fleet 设置",
+            "tabsLabel": "Fleet",
+            "tabs": {
+                "overview": "概览",
+                "computers": "计算机",
+                "sessions": "会话",
+                "checkouts": "工作副本",
+                "commands": "命令",
+                "usage": "用量"
+            },
+            "killSwitchNote": "计算机的重命名、收藏、暂停、排空和移除仍可使用；在停止解除之前，对计算机的实时操作都会被拒绝。"
+        },
         "placeholder": {
             "tracker": "项目进度跟踪",
             "sessions": {
@@ -14689,6 +14710,107 @@
             "limitedMany": "正在等待模型限额重置：最先重置的是 {cli}，时间为 {time}",
             "upgradeRequired": "需要升级：更新之前不接受工作"
         },
+        "fixCommands": {
+            "clearLimitNow": "立即解除限额",
+            "clearLimitsNow": "立即解除所有限额",
+            "clearing": "正在解除…",
+            "cleared": "限额已解除。此计算机将从下次上报起重新接受该工作。",
+            "clearFailed": "无法解除限额。请重试。",
+            "changeLimits": "更改限额",
+            "copy": "复制命令",
+            "copied": "已复制",
+            "copyFailed": "无法复制。请选中命令并手动复制。",
+            "clearQuarantine": "请先确认 {name} 上没有仍在运行的旧作业，然后在该计算机上运行：",
+            "upgrade": "在 {name} 上运行以下命令以升级节点：",
+            "startWithConsent": "在 {name} 上启动节点并附带所需的授权，例如：",
+            "resetTooltip": "{time} UTC"
+        },
+        "health": {
+            "regionLabel": "{name} 的运行状况",
+            "cpu": "CPU",
+            "memory": "内存",
+            "disk": "磁盘",
+            "gpu": "GPU",
+            "load": "负载",
+            "services": "服务",
+            "percentValue": "{value}%",
+            "memoryUsed": "{used} / {total}",
+            "diskFree": "可用 {free}",
+            "diskFloor": "节点下限 {floor}",
+            "diskNoFloor": "未设置磁盘下限",
+            "gpuNone": "无 GPU",
+            "gpuUsage": "使用率 {util}%",
+            "gpuMemory": "{used} / {total}",
+            "gpuMore": "另有 {count} 个",
+            "loadCores": "{count, plural, other {# 个核心}}",
+            "servicesFailed": "{count, plural, =0 {无失败} other {# 个失败}}",
+            "notReported": "—",
+            "notReportedHint": "此计算机未上报",
+            "pendingReboot": "等待重启：{answer}",
+            "yes": "是",
+            "no": "否",
+            "checked": "检查于 {time}（{relative}）",
+            "stale": "上次检查：{relative}。数值已过时",
+            "noSnapshot": "此节点版本不上报运行状况。请升级节点以查看 CPU、内存等信息。",
+            "loading": "正在加载运行状况…",
+            "error": "无法加载运行状况。",
+            "tryAgain": "重试",
+            "footprint": "历史记录按分钟保留 7 天，按小时保留 90 天，每台计算机每周约 10,000 个样本。",
+            "historyOff": "此部署已关闭历史记录。",
+            "refreshNow": "立即刷新",
+            "refreshUnavailable": "“立即刷新”将随节点连接一起提供。下一次自动检查将在一分钟内进行。",
+            "refreshOffline": "{name} 已离线",
+            "uptime": "已运行 {duration}",
+            "cellCpu": "CPU {value}",
+            "cellMem": "内存 {value}",
+            "cellDisk": "磁盘 {value}",
+            "cellsNotReported": "此节点版本不上报运行状况",
+            "relative": {
+                "second": "{value} 秒前",
+                "minute": "{value} 分钟前",
+                "hour": "{value} 小时前",
+                "day": "{value, plural, other {# 天}}前"
+            },
+            "duration": {
+                "days": "{days} 天 {hours} 小时",
+                "hours": "{hours} 小时 {minutes} 分钟",
+                "minutes": "{minutes} 分钟"
+            },
+            "checkedAgo": "检查于 {relative}",
+            "refreshing": "正在刷新…",
+            "refreshDone": "刚刚检查过",
+            "refreshFailed": "无法刷新：{hint}",
+            "refreshTryAgain": "重试",
+            "refreshShortcut": "快捷键：R",
+            "refreshNoLink": "刷新需要连接。请在 {name} 上使用 --work、--attend 或 --manage 启动节点 · {seconds} 秒后进行下一次自动检查",
+            "refreshNoLinkSoon": "刷新需要连接。请在 {name} 上使用 --work、--attend 或 --manage 启动节点 · 即将进行下一次自动检查",
+            "refreshNotConnected": "{name} 当前未连接 · {seconds} 秒后进行下一次自动检查",
+            "refreshNotConnectedSoon": "{name} 当前未连接 · 即将进行下一次自动检查",
+            "refreshKillSwitch": "所有计算机停止期间，实时操作已暂停",
+            "refreshLinkDisabled": "此部署尚不接受节点连接。下一次自动检查将在一分钟内进行。",
+            "refreshCommand": "ever-works-node start --work"
+        },
+        "wake": {
+            "regionLabel": "唤醒 {name}",
+            "button": "唤醒",
+            "canWakeFrom": "可从 {via} 唤醒（同一网络）",
+            "canWake": "可从同一网络中的另一台计算机唤醒",
+            "cardCanWake": "可从 {via} 唤醒",
+            "waking": "正在唤醒… 已通过 {via} 发送 · 正在等待 {name} 响应",
+            "back": "{name} 已恢复在线 · 刚刚检查过",
+            "notYet": "{name} 尚未响应",
+            "noAnswer": "{name} 没有响应，可能已关机或位于其他网络",
+            "tryAgain": "重试",
+            "failed": "无法发送唤醒信号：{hint}",
+            "lastAttempt": "上次尝试唤醒：{relative}",
+            "reasons": {
+                "noSibling": "{name} 所在的网络中没有可以唤醒它的在线计算机",
+                "noHardwareAddress": "{name} 尚未上报硬件地址，请使用 --manage 启动一次",
+                "rateLimited": "已尝试 3 次，请等待一分钟",
+                "notAllowed": "请让 {name} 的所有者允许您使用“生命周期”",
+                "killSwitch": "所有计算机停止期间，实时操作已暂停"
+            }
+        },
         "history": {
             "heading": "历史记录",
             "regionLabel": "{name} 的运行状况历史记录",
@@ -14722,6 +14844,447 @@
             "summaryNone": "{metric}：{range}没有读数。",
             "gapNote": "曲线中断处表示计算机未签到的时段。",
             "sparklineLabel": "过去 1 小时的 CPU"
+        },
+        "os": {
+            "linux": "Linux",
+            "darwin": "macOS",
+            "win32": "Windows",
+            "other": "{platform}",
+            "unknown": "未知操作系统"
+        },
+        "computers": {
+            "favourite": "收藏",
+            "addFavourite": "将 {name} 添加到收藏",
+            "removeFavourite": "将 {name} 从收藏中移除",
+            "favouriteFailed": "无法更改收藏。",
+            "openPage": "打开页面",
+            "openPageFor": "打开 {name} 的页面"
+        },
+        "settingsLink": {
+            "title": "计算机位于 Fleet 中",
+            "body": "注册、机器列表和每台计算机的页面已移至 Fleet 中心。策略仍保留在此处。",
+            "cta": "打开 Fleet"
+        },
+        "link": {
+            "label": "连接",
+            "regionLabel": "与 {name} 的连接",
+            "states": {
+                "connected": "已连接",
+                "reconnecting": "正在重新连接…",
+                "reconnectingSince": "正在重新连接…（上次连接：{time}）",
+                "notOpen": "未连接",
+                "notOpenNoConsent": "未连接。此计算机仅上报运行状况",
+                "refused": "未被此部署接受",
+                "unsupportedKind": "此类计算机暂不支持"
+            },
+            "bytes": "本次连接 {bytes}",
+            "missing": "{flags} 已关闭",
+            "missingTooltip": "如需开启，请在 {name} 上运行：{command}",
+            "since": "连接始于 {time}"
+        },
+        "consents": {
+            "title": "{name} 允许 Ever Works 执行的操作",
+            "work": "执行工作",
+            "attend": "实时观看",
+            "manage": "管理",
+            "short": {
+                "work": "工作",
+                "attend": "实时观看",
+                "manage": "管理"
+            },
+            "granted": "已允许",
+            "notGranted": "未允许",
+            "missingHint": "“{consent}”已关闭。如需开启，请在 {name} 上运行：",
+            "missingHintShared": "“{consent}”已关闭。请让 {name} 的所有者使用 {flag} 启动节点。",
+            "allGranted": "此计算机可允许的所有项目均已开启。",
+            "inferred": "{name} 上运行的节点尚不支持上报授权，此处的授权是根据节点公布的功能读取的。请升级节点以上报授权。",
+            "kindCannot": "“{consent}”暂不支持此类计算机。",
+            "copy": "复制",
+            "copied": "已复制",
+            "copyFailed": "无法复制。请选中命令并手动复制。",
+            "copyLabel": "复制用于开启“{consent}”的命令",
+            "trayHint": "“{consent}”已关闭。请在 {name} 上通过 Ever Works Desktop Node 的托盘图标开启。"
+        },
+        "upgrade": {
+            "heading": "节点版本",
+            "required": "需要升级",
+            "runs": "{name} 正在运行 ever-works-node {version}。",
+            "runsUnknown": "{name} 尚未上报其节点版本。",
+            "needs": "此部署需要 {floor} 或更高版本。",
+            "body": "在升级之前，它会继续上报运行状况，但不接受任何工作。",
+            "current": "它符合此部署的最低版本要求（{floor}）。",
+            "runThis": "在 {name} 上运行：",
+            "thenRestart": "然后重启 {name} 上的节点服务。",
+            "copyLabel": "复制升级命令",
+            "selfUpdateOff": "自动更新：此计算机上已关闭。使用 --auto-update 启动节点，即可让它在平台要求时自行升级。",
+            "selfUpdateOn": "自动更新：已开启。平台要求时，节点会自行升级。",
+            "selfUpdateUnknown": "自动更新：此版本的节点未上报。",
+            "selfUpdateFailed": "{name} 于 {time} 自动更新失败。请自行运行该命令。",
+            "selfUpdateFailedReason": "原因：{error}",
+            "updated": "上次自动更新：从 {from} 更新，{time}。"
+        },
+        "computer": {
+            "tabsLabel": "计算机",
+            "shortcuts": {
+                "title": "键盘快捷键",
+                "description": "在计算机页面上，只要您没有在输入框中输入内容，即可使用。",
+                "keys": {
+                    "favourite": "添加到收藏或从收藏中移除",
+                    "tabs": "在标签页之间切换（在标签栏中）",
+                    "firstLastTab": "第一个或最后一个标签页（在标签栏中）",
+                    "sheet": "显示这些快捷键"
+                },
+                "kbd": {
+                    "home": "Home",
+                    "end": "End"
+                }
+            },
+            "menu": {
+                "label": "{name} 的更多操作",
+                "rename": "重命名…",
+                "renameLabel": "{name} 的新名称",
+                "save": "保存",
+                "cancel": "取消",
+                "renamed": "已重命名为 {name}。",
+                "renameFailed": "无法重命名 {name}。",
+                "addFavourite": "添加到收藏",
+                "removeFavourite": "从收藏中移除",
+                "favouriteFailed": "无法更改收藏。",
+                "favouriteAdded": "已将 {name} 添加到收藏。",
+                "favouriteRemoved": "已将 {name} 从收藏中移除。",
+                "pause": "暂停",
+                "resume": "恢复",
+                "paused": "已暂停 {name}。不再接受新工作，进行中的作业会继续完成。",
+                "resumed": "已恢复 {name}。",
+                "pauseFailed": "无法更改 {name}。",
+                "pauseNeedsReturn": "请先将其放回 Fleet。",
+                "drain": "排空",
+                "returnToFleet": "放回 Fleet",
+                "drainTitle": "要排空 {name} 吗？",
+                "drainBody": "{count, plural, =0 {没有进行中的作业。} other {# 个进行中的作业将被释放并退回队列。}}计算机仍保持注册状态。",
+                "drainBodyUnknown": "任何进行中的作业都将被释放并退回队列。计算机仍保持注册状态。",
+                "drainCounting": "正在统计进行中的作业…",
+                "drainConfirm": "排空",
+                "drained": "已排空 {name}。{count, plural, =0 {没有作业被释放。} other {# 个作业已释放并退回队列。}}",
+                "returned": "{name} 已回到 Fleet。",
+                "drainFailed": "无法排空 {name}。",
+                "copyLink": "复制链接",
+                "linkCopied": "链接已复制。",
+                "linkCopyFailed": "无法复制链接。",
+                "remove": "从 Fleet 中移除…",
+                "removeTitle": "要将 {name} 从 Fleet 中移除吗？",
+                "removeBody": "其注册信息将被删除，机器上的任何内容都不会受到影响。请输入计算机名称以确认。",
+                "removeNameLabel": "计算机名称",
+                "removeConfirm": "移除",
+                "removed": "已将 {name} 从 Fleet 中移除。",
+                "removeFailed": "无法移除 {name}。",
+                "deniedOwnerOnly": "只有 {name} 的所有者才能执行此操作。",
+                "deniedAskAdmins": "请让 {name} 的所有者允许组织管理员使用“生命周期”。",
+                "deniedAskMembers": "请让 {name} 的所有者允许组织成员使用“生命周期”。"
+            },
+            "tabs": {
+                "overview": "概览",
+                "sessions": "会话",
+                "desktop": "桌面",
+                "logs": "日志",
+                "services": "服务",
+                "docker": "Docker",
+                "processes": "进程",
+                "ports": "端口",
+                "files": "文件",
+                "schedules": "计划",
+                "checkouts": "工作副本",
+                "settings": "设置"
+            },
+            "header": {
+                "newSession": "新建会话",
+                "newSessionArrives": "新建会话功能将随 {epic} 提供",
+                "desktop": "桌面",
+                "desktopArrives": "桌面功能将随 {epic} 提供",
+                "uptime": "已运行 {duration}"
+            },
+            "placeholder": {
+                "notShipped": "{tabId, select, desktop {{tab}功能} docker {{tab} 功能} other {{tab}功能}}将随 {epic} 提供。",
+                "switchedOff": "此部署已关闭{tabId, select, desktop {{tab}功能} docker { {tab} 功能} other {{tab}功能}}。",
+                "consentMissing": "如需使用“{tab}”，请在 {node} 上使用 {flag} 启动节点。",
+                "kindCannot": "暂不支持此类计算机。",
+                "copy": "复制",
+                "copied": "已复制",
+                "copyCommand": "复制命令",
+                "tracker": "项目进度跟踪"
+            },
+            "overview": {
+                "facts": {
+                    "heading": "关于此计算机",
+                    "kind": "类型",
+                    "platform": "平台",
+                    "version": "节点版本",
+                    "cli": "代理 CLI",
+                    "diskFree": "可用磁盘空间",
+                    "capabilities": "能力",
+                    "enrolled": "注册时间",
+                    "unknown": "—",
+                    "none": "无"
+                },
+                "kinds": {
+                    "desktopNode": "桌面应用",
+                    "node": "命令行节点",
+                    "k8s": "集群节点"
+                }
+            },
+            "settings": {
+                "moreSettings": "能力标签、限制、费用上限和凭据轮换位于",
+                "moreSettingsLink": "计算机 → 详情",
+                "machine": {
+                    "title": "机器设置",
+                    "body": "能力标签、资源限制、每日费用上限、节点的生命周期及其凭据。与“计算机”标签页中的“详情”是同一个面板。",
+                    "open": "打开机器设置"
+                },
+                "policy": {
+                    "heading": "谁可以在 {name} 上执行哪些操作",
+                    "intro": "{name} 归您所有。凡是您未在此处允许的操作，都只有您自己可以执行。",
+                    "introShared": "{name} 归您组织中的其他人所有。只有其所有者才能更改谁可以执行哪些操作。",
+                    "agentsNote": "只有当代理自身的权限允许使用该工具，并且该类别的允许对象包含代理的所有者时，代理才能执行该类别的操作。",
+                    "save": "保存",
+                    "reset": "放弃更改",
+                    "saved": "已保存。",
+                    "failed": "无法更改谁可以执行哪些操作。",
+                    "audiences": {
+                        "owner": "仅限我自己",
+                        "orgAdmins": "组织管理员",
+                        "orgMembers": "组织成员"
+                    },
+                    "families": {
+                        "view": {
+                            "label": "查看",
+                            "hint": "在 Fleet 中心查看此计算机并打开其页面"
+                        },
+                        "sessions": {
+                            "label": "会话",
+                            "hint": "在此计算机上启动、观看和结束会话"
+                        },
+                        "desktop": {
+                            "label": "桌面",
+                            "hint": "观看其屏幕并获取控制权"
+                        },
+                        "logs": {
+                            "label": "日志",
+                            "hint": "读取其日志"
+                        },
+                        "services": {
+                            "label": "服务",
+                            "hint": "启动、停止和重启其服务"
+                        },
+                        "docker": {
+                            "label": "Docker",
+                            "hint": "管理其容器、镜像和 Compose 项目"
+                        },
+                        "processes": {
+                            "label": "进程",
+                            "hint": "查看其进程并向进程发送信号"
+                        },
+                        "ports": {
+                            "label": "端口",
+                            "hint": "打开其运行的 Web 服务器"
+                        },
+                        "files": {
+                            "label": "文件",
+                            "hint": "浏览和移动其允许访问的文件夹中的文件"
+                        },
+                        "commands": {
+                            "label": "命令",
+                            "hint": "在此计算机上运行命令"
+                        },
+                        "schedules": {
+                            "label": "计划",
+                            "hint": "在此计算机上创建和运行计划"
+                        },
+                        "checkouts": {
+                            "label": "工作副本",
+                            "hint": "克隆、同步和清理其工作副本"
+                        },
+                        "machines": {
+                            "label": "生命周期",
+                            "hint": "重命名、暂停、排空、移除、唤醒、虚拟机、云计算机、Actions 运行器"
+                        }
+                    }
+                }
+            },
+            "notFound": {
+                "title": "此计算机不在这里",
+                "body": "它已从 Fleet 中移除，或未与您共享。",
+                "back": "返回 Fleet"
+            }
+        },
+        "schedules": {
+            "unattendedCredentialNote": "运行在 {computer} 上进行，使用该计算机上设置的 Claude Code 或 Codex 登录，或 API 密钥。Ever Works 不保留其副本。如果该登录过期，下一次运行将失败，此计划会显示在“需要关注”中，直到有人在 {computer} 上重新登录。",
+            "agentSessions": {
+                "title": "代理会话",
+                "row": "{agent} · {cadence}",
+                "next": "下次 {when}",
+                "paused": "已暂停",
+                "openTask": "打开任务",
+                "costNote": "每次运行都会像其他运行一样，连同费用显示在“运行”中。"
+            },
+            "breaker": {
+                "pauseAll": "全部暂停",
+                "confirm": "要暂停 {computer} 上的 {count, plural, other {# 个计划}}吗？{running, plural, =0 {当前没有正在进行的运行。} other {# 次进行中的运行会继续完成，不会开始新的运行。}}不会删除任何内容。",
+                "done": "已暂停 {computer} 上的 {count, plural, other {# 个计划}}。",
+                "undo": "撤销",
+                "undone": "已恢复 {count, plural, other {# 个计划}}。",
+                "failed": "无法暂停此计算机上的计划。"
+            },
+            "tab": {
+                "zones": "{computer} 的时区：{zone} · 您的时区：{viewerZone}",
+                "zonesUnknown": "{computer} 尚未上报其时区，因此时间以 UTC 显示 · 您的时区：{viewerZone}",
+                "new": "新建计划",
+                "needsManage": "要使用计划，需要启用管理。请在 {computer} 上运行 `ever-works-node start --manage`。",
+                "unsupportedKind": "此类节点暂不支持计划。",
+                "emptyTitle": "{computer} 上没有任何计划",
+                "emptyExample": "例如：每个工作日 02:00 运行测试，或每 30 分钟拉取一次所有工作副本。",
+                "noCredits": "命令计划在您的计算机上运行，不消耗模型 token，也不消耗积分。"
+            },
+            "glyphs": {
+                "active": "活跃",
+                "running": "运行中",
+                "paused": "已暂停",
+                "neverRuns": "永不运行"
+            },
+            "row": {
+                "next": "下次 {computer}",
+                "nextTwoZones": "下次 {computer}（您的时间 {viewer}）",
+                "noNext": "未安排下次运行",
+                "running": "运行中",
+                "paused": "已由您暂停",
+                "pausedFailures": "连续失败 5 次后已暂停",
+                "last": "上次 {status}"
+            },
+            "statuses": {
+                "running": "运行中",
+                "done": "✓",
+                "failed": "✗ 失败",
+                "timeout": "✗ 已超时",
+                "skippedOverlap": "⊘ 已跳过",
+                "skippedOffline": "⊘ 已跳过"
+            },
+            "sync": {
+                "synced": "已同步到 {computer}",
+                "pending": "将在 {computer} 恢复后同步",
+                "unsupported": "永不运行 · 请更新 {computer} 上的节点",
+                "refused": "计算机拒绝了此计划"
+            },
+            "reasons": {
+                "offline": "{computer} 已离线，“立即运行”需要它在线"
+            },
+            "actions": {
+                "runNow": "立即运行",
+                "pause": "暂停",
+                "resume": "恢复",
+                "edit": "编辑",
+                "duplicate": "创建副本",
+                "delete": "删除"
+            },
+            "confirmRun": "要立即在 {computer} 上运行“{name}”吗？这些是真实的机器，不是沙盒。",
+            "runStarted": "“{name}”正在运行。下一次计划触发时间不变。",
+            "confirmDelete": "要删除 {computer} 上的“{name}”吗？它将在该计算机上停止；其 {runs, plural, other {# 次运行}}在 30 天内仍可查看。",
+            "errors": {
+                "load": "无法读取此计算机的计划。",
+                "run": "无法运行此计划。",
+                "pause": "无法暂停此计划。未做任何更改。",
+                "resume": "无法恢复此计划。未做任何更改。",
+                "delete": "无法删除此计划。未做任何更改。"
+            },
+            "dialog": {
+                "runs": "运行内容",
+                "kindCommand": "命令",
+                "kindAgent": "代理会话",
+                "agent": "代理",
+                "agentReasons": {
+                    "pinnedElsewhere": "已固定到另一台计算机",
+                    "notPinned": "未固定到此计算机，请在代理的“能力”标签页中固定",
+                    "needsOrganization": "固定需要有组织"
+                },
+                "noPinnedAgent": "没有代理固定到 {computer}。请先在代理的“能力”标签页中固定一个。",
+                "prompt": "提示",
+                "promptPlaceholder": "对 acme/api 中的新 Issue 进行分类并添加标签",
+                "provider": "代理 CLI",
+                "checkout": "工作副本",
+                "checkoutHome": "主文件夹 (~)",
+                "credentialTitle": "计算机上的登录",
+                "title": "{computer} 上的新计划",
+                "editTitle": "编辑 {computer} 上的计划",
+                "copyOf": "{name}（副本）",
+                "name": "名称",
+                "namePlaceholder": "夜间测试",
+                "computer": "计算机",
+                "notThisKind": "此类节点不支持",
+                "keepsTime": "时区：{zone}",
+                "keepsUtc": "尚未上报时区，时间以 UTC 显示",
+                "command": "命令",
+                "folder": "文件夹",
+                "folderPlaceholder": "主文件夹 (~)、工作副本或路径",
+                "when": "时间安排",
+                "next": "下次：",
+                "twoZones": "{computer}（您的时间 {viewer}）",
+                "runsAs": "以机器所有者身份在其登录 Shell 中运行。无法输入。",
+                "noCredits": "不消耗模型 token，也不消耗积分。",
+                "sandbox": "这些是真实的机器，不是沙盒。",
+                "cancel": "取消",
+                "create": "创建",
+                "save": "保存",
+                "back": "返回",
+                "createConfirmed": "创建",
+                "saveConfirmed": "保存",
+                "failed": "无法保存此计划。未做任何更改。",
+                "confirmRunsAs": "以机器所有者身份在 {shell} 中运行，起始文件夹为 {folder}，无法输入。",
+                "confirmWhen": "时间安排：{cadence}，以计算机的时钟为准。",
+                "confirm": {
+                    "create": "要在 {computer} 上为“{name}”创建计划吗？",
+                    "update": "要更改“{name}”在 {computer} 上运行的内容吗？",
+                    "move": "要将“{name}”移到 {computer} 吗？",
+                    "delete": "要删除 {computer} 上的“{name}”吗？",
+                    "run": "要立即在 {computer} 上运行“{name}”吗？"
+                }
+            },
+            "cadence": {
+                "forms": {
+                    "every": "每 N 分钟",
+                    "hourly": "每小时",
+                    "daily": "每日",
+                    "weekdays": "工作日",
+                    "days": "指定星期",
+                    "cron": "Cron（高级）"
+                },
+                "minutes": "分钟",
+                "at": "时间",
+                "cronLabel": "Cron 表达式（分 时 日 月 星期）",
+                "daysLabel": "星期几",
+                "days": {
+                    "sun": "周日",
+                    "mon": "周一",
+                    "tue": "周二",
+                    "wed": "周三",
+                    "thu": "周四",
+                    "fri": "周五",
+                    "sat": "周六"
+                }
+            },
+            "history": {
+                "title": "{computer} 上的运行，最新的在前（该计算机保留最近 30 次）",
+                "loading": "正在读取运行…",
+                "empty": "暂无运行。",
+                "failed": "无法读取运行。",
+                "removedComputer": "已移除的计算机",
+                "twoZones": "{computer}（您的时间 {viewer}）",
+                "runNow": "立即运行",
+                "running": "运行中",
+                "timeout": "满 6 小时后结束（超时）",
+                "failedReason": "失败（{reason}）",
+                "exit": "退出代码 {code}",
+                "output": "输出",
+                "fullOutput": "打开完整输出",
+                "truncated": "中间部分保留在计算机上"
+            }
         },
         "commands": {
             "title": "运行命令",
@@ -15173,6 +15736,211 @@
                 "tryAgain": "重试"
             }
         },
+        "services": {
+            "title": "服务",
+            "family": "服务",
+            "heading": "{count, plural, other {服务（#）}}",
+            "find": "查找服务…",
+            "order": "失败的在前 · 系统 + 用户",
+            "refresh": "立即刷新",
+            "every30s": "每 30 秒",
+            "ownerOnly": "只有 {name} 的所有者才能更改其服务。",
+            "noManager": "{name} 没有 Ever Works 支持的服务管理器。其“进程”和“Docker”标签页仍可使用。",
+            "empty": "{name} 上没有 Ever Works 可以列出的服务。",
+            "noMatch": "没有匹配的服务。",
+            "listError": "无法列出 {name} 上的 {manager} 服务：“{message}”",
+            "userScope": "（用户）",
+            "working": "正在处理…",
+            "exited": "退出代码 {code}",
+            "atBoot": "开机时",
+            "atLogin": "登录时",
+            "manual": "手动",
+            "more": "{name} 的更多操作",
+            "enableAtBoot": "开机时启动",
+            "disableAtBoot": "开机时不启动",
+            "log": "日志",
+            "copyName": "复制单元名称",
+            "copied": "已复制 {name}。",
+            "copyFailed": "无法复制。",
+            "thisNodeTooltip": "这是 Ever Works 节点本身。Ever Works 不会从此处停止它。",
+            "riskTooltip": "停止此服务可能会切断 {name} 与 Ever Works 的连接。",
+            "stillWorking": "{name} 仍在变更中；完成后列表会显示结果。",
+            "done": "{action}：{name} 的当前状态：{state}。",
+            "actionFailed": "该操作在计算机上未成功。",
+            "actionFailedWith": "操作未成功：{hint}",
+            "act": {
+                "start": "启动",
+                "stop": "停止",
+                "restart": "重新启动",
+                "enable": "开机时启动",
+                "disable": "开机时不启动"
+            },
+            "risk": {
+                "node": "此节点",
+                "network": "网络",
+                "ssh": "远程访问",
+                "vpn": "专用网络",
+                "docker": "Docker"
+            },
+            "states": {
+                "running": "运行中",
+                "failed": "失败",
+                "inactive": "非活动",
+                "activating": "正在启动…",
+                "deactivating": "正在停止…",
+                "unknown": "未知"
+            },
+            "columns": {
+                "name": "名称",
+                "state": "状态",
+                "since": "持续时间 · 启动方式",
+                "cpu": "CPU",
+                "memory": "内存",
+                "actions": "操作"
+            },
+            "dialog": {
+                "title": "要在 {machine} 上{action} {name} 吗？",
+                "enableTitle": "要让 {name} 在 {machine} 开机时启动吗？",
+                "disableTitle": "要让 {name} 不再在 {machine} 开机时启动吗？",
+                "restartBody": "{name} 将暂时不可用。",
+                "stopBody": "{name} 将停止，直到有人再次启动它。"
+            }
+        },
+        "processes": {
+            "title": "进程",
+            "family": "进程",
+            "busiest": "进程 · CPU 占用最高的（共 {count} 个）",
+            "largest": "进程 · 内存占用最多的（共 {count} 个）",
+            "find": "查找进程…",
+            "sortBy": "排序方式",
+            "every5s": "每 5 秒",
+            "ownerOnly": "只有 {name} 的所有者才能停止其进程。",
+            "stop": "停止",
+            "kill": "强制停止",
+            "stopping": "正在停止…",
+            "stillRunning": "仍在运行，要强制停止吗？",
+            "stillRunningHint": "如果进程在“停止”后 {seconds} 秒仍在运行，则会提供“强制停止”。",
+            "gone": "{name}（{pid}）已停止。",
+            "signalFailed": "无法发送信号。",
+            "signalFailedWith": "无法发送信号：{hint}",
+            "protectedNode": "此节点",
+            "protectedInit": "无法从此处操作",
+            "columns": {
+                "pid": "PID",
+                "name": "名称",
+                "cpu": "CPU",
+                "memory": "内存",
+                "owner": "所有者",
+                "runtime": "运行时长",
+                "command": "命令",
+                "actions": "操作"
+            },
+            "gpu": {
+                "title": "GPU",
+                "label": "GPU",
+                "numbered": "GPU {index}",
+                "shared": "共享 {memory}",
+                "utilizationUnavailable": "使用率不可用"
+            },
+            "dialog": {
+                "stopTitle": "要向 {machine} 上的 {name}（{pid}）发送 SIGTERM 吗？",
+                "killTitle": "要向 {machine} 上的 {name}（{pid}）发送 SIGKILL 吗？",
+                "killBody": "该进程将无法保存其工作。"
+            }
+        },
+        "ports": {
+            "title": "{name} 上的服务器",
+            "live": "实时（{seconds} 秒）",
+            "openAPort": "打开端口…",
+            "openAPortLabel": "要监视的端口",
+            "openAPortAdd": "监视",
+            "openAPortInvalid": "端口是 1 到 65535 之间的数字。",
+            "waiting": "正在等待服务器…",
+            "watchLive": "正在监视。服务器启动后，此行会变为实时状态。",
+            "removeWatch": "停止监视 :{port}",
+            "stopped": "已停止",
+            "localOnly": "仅限 {name} 本机",
+            "noTitle": "（无标题）",
+            "https": "https",
+            "noHttpAnswer": "无 HTTP 响应",
+            "otherPorts": "{count, plural, other {其他 # 个端口}}",
+            "systemPorts": "{count, plural, other {# 个系统端口（已隐藏）}}",
+            "show": "显示",
+            "hide": "隐藏",
+            "open": "打开",
+            "openMenu": ":{port} 的打开选项",
+            "rowMenu": ":{port} 的更多操作",
+            "openOnDesktop": "在桌面上打开",
+            "openInPreview": "在预览浏览器中打开",
+            "copyAddress": "复制地址",
+            "copied": "地址已复制",
+            "showInProcesses": "在“进程”中显示",
+            "showInDocker": "在“Docker”中显示",
+            "openedDesktop": "已在 {name} 的默认浏览器中打开 {url}。",
+            "watchDesktop": "观看桌面",
+            "openFailed": "无法打开 :{port}",
+            "noOpen": "只有 {name} 的所有者才能打开其服务器",
+            "reasons": {
+                "attendMissing": "实时观看已关闭，请在该计算机上运行 {command}",
+                "desktopFamily": "您无权操作 {name} 的桌面",
+                "noDesktop": "{name} 没有可供节点打开浏览器的桌面",
+                "previewOff": "{name} 的预览浏览器已关闭，请在“设置”中开启",
+                "noBrowser": "在 {name} 上未找到浏览器。请在该计算机上安装 Chrome、Edge 或 Chromium，或为节点指定要使用的浏览器。",
+                "portsFamily": "只有 {name} 的所有者才能打开其服务器"
+            },
+            "states": {
+                "loading": "正在询问 {name} 有哪些端口在监听…",
+                "slow": "{name} 尚未响应。",
+                "empty": "{name} 上没有任何端口在监听。请启动服务器，或输入一个端口以监视是否有服务器启动。",
+                "error": "无法列出 {name} 上的端口",
+                "offline": "{name} 未连接",
+                "consentMissing": "要查看端口，需要为 {name} 开启机器管理",
+                "permissionDenied": "您无权查看 {name} 的端口",
+                "unsupported": "{name} 尚不支持列出端口",
+                "killSwitch": "Fleet 已停止，在解除之前无法打开任何内容",
+                "lastKnown": "正在显示上次读取的列表。",
+                "tryAgain": "重试"
+            },
+            "preview": {
+                "title": "预览 · {name} · :{port} · 预览配置文件",
+                "live": "实时",
+                "refresh": "刷新画面",
+                "close": "关闭预览",
+                "connecting": "正在 {name} 上启动预览浏览器…",
+                "driving": "您正在操作 {name} 上的预览浏览器。它归您专用，没有代理使用此配置文件。",
+                "endsIn": "在您离开时或 {time} 后结束。",
+                "ended": "此预览已结束。请从列表中重新打开。",
+                "a11y": "{name} 上 :{port} 的预览"
+            },
+            "servers": {
+                "title": "服务器",
+                "otherPorts": "{count, plural, other {其他 # 个端口}}",
+                "open": "打开“端口”标签页"
+            },
+            "settings": {
+                "title": "预览浏览器",
+                "body": "允许“打开”在此计算机上没有代理使用的浏览器配置文件中显示页面。",
+                "saved": "已保存。",
+                "failed": "无法开启或关闭预览浏览器。"
+            },
+            "tunnel": {
+                "button": "在我的浏览器中预览",
+                "previewing": "正在预览",
+                "timeLeft": "剩余 {time}",
+                "requests": "{count, plural, other {# 次请求}}",
+                "reopen": "打开",
+                "close": "关闭预览",
+                "copyLink": "复制链接",
+                "copied": "链接已复制，仅可在此浏览器中打开",
+                "limit": "您已打开 4 个预览，请关闭一个。",
+                "limitRow": ":{port}（剩余 {left}）",
+                "failed": "无法打开预览",
+                "openedByAgent": "由代理为您打开"
+            },
+            "watch": "监视",
+            "watchStopped": "{name} 上 :{port} 的服务器已停止",
+            "dismiss": "关闭"
+        },
         "logs": {
             "palette": "{name} 上的日志",
             "groups": {
@@ -15268,6 +16036,327 @@
                 "region": "日志：{source}",
                 "following": "跟随中",
                 "paused": "已暂停，{count} 行新内容"
+            }
+        },
+        "operations": {
+            "cancelled": "{title}：已停止",
+            "interrupted": "{title}：计算机在完成前断开了连接",
+            "failed": "{title}：失败。{hint}",
+            "reconnecting": "正在重新连接…",
+            "stop": "停止",
+            "retry": "重试",
+            "dismiss": "关闭"
+        },
+        "docker": {
+            "title": "Docker",
+            "family": "Docker",
+            "tabs": {
+                "containers": "容器 ({count})",
+                "images": "镜像 ({count})",
+                "compose": "Compose"
+            },
+            "runContainer": "运行容器",
+            "run": "运行",
+            "pull": "拉取",
+            "pullLabel": "要拉取的镜像",
+            "removeUnused": "移除未使用的镜像",
+            "removeUnusedCount": "移除未使用的镜像（{count} · {size}）",
+            "logs": "日志",
+            "working": "正在处理…",
+            "ownerOnly": "只有 {name} 的所有者才能更改其容器和镜像。",
+            "notInstalled": "{name} 上未安装 Docker。",
+            "installLink": "如何安装 Docker",
+            "daemonDown": "{name} 上已安装 Docker，但未在运行。",
+            "startDocker": "从“服务”标签页启动 Docker",
+            "noContainers": "{name} 上还没有容器。",
+            "done": "{action}：{name}。",
+            "actionFailed": "该操作在计算机上未成功。",
+            "actionFailedWith": "操作未成功：{hint}",
+            "running": "正在 {name} 上运行 {image}",
+            "ran": "已运行 {image}",
+            "pulling": "正在 {name} 上拉取 {ref}",
+            "pulled": "已拉取 {ref}",
+            "pruning": "正在移除 {name} 上未使用的镜像",
+            "pruned": "已移除未使用的镜像",
+            "nothingToRemove": "没有可移除的内容，{name} 上的所有镜像都在使用中。",
+            "imageRemoved": "已移除 {name}。",
+            "act": {
+                "start": "启动",
+                "stop": "停止",
+                "restart": "重新启动",
+                "remove": "移除"
+            },
+            "columns": {
+                "name": "名称",
+                "image": "镜像",
+                "state": "状态",
+                "ports": "端口",
+                "cpu": "CPU",
+                "memory": "内存",
+                "project": "Compose",
+                "actions": "操作"
+            },
+            "images": {
+                "empty": "{name} 上没有镜像。",
+                "usedBy": "{count} 个容器在使用",
+                "unused": "未使用",
+                "inUseHint": "有容器正在使用此镜像，请先移除该容器。",
+                "columns": {
+                    "tag": "镜像",
+                    "id": "ID",
+                    "size": "大小",
+                    "age": "存在时长",
+                    "used": "使用情况"
+                }
+            },
+            "dialog": {
+                "title": "要在 {machine} 上{action} {name} 吗？",
+                "removeBody": "该容器将被移除。其匿名卷会保留；命名卷绝不会从此处移除。",
+                "pullTitle": "要在 {machine} 上拉取 {ref} 吗？",
+                "removeImageTitle": "要从 {machine} 中移除 {name} 吗？",
+                "pruneTitle": "要从 {machine} 中移除所有未使用的镜像吗？",
+                "pruneBody": "将移除 {count} 个没有容器使用的镜像（{size}）。"
+            },
+            "runDialog": {
+                "title": "在 {name} 上运行容器",
+                "pullsNote": "如果 {name} 上还没有该镜像，则会拉取。",
+                "image": "镜像",
+                "name": "名称",
+                "ports": "端口（主机 → 容器）",
+                "hostPort": "主机端口",
+                "containerPort": "容器端口",
+                "addPort": "添加端口",
+                "env": "环境变量",
+                "envNote": "值绝不会被存储，也不会再次显示。",
+                "envName": "名称",
+                "envValue": "值",
+                "addEnv": "添加变量",
+                "volumes": "卷",
+                "volumesNote": "命名卷，或 {name} 的共享文件夹下的文件夹。",
+                "volumeSource": "卷或文件夹",
+                "volumeTarget": "容器中的路径",
+                "readOnly": "只读",
+                "addVolume": "添加卷",
+                "restart": "重启策略",
+                "command": "命令",
+                "preview": "将运行",
+                "removeRow": "移除此行",
+                "cancel": "取消",
+                "run": "运行"
+            },
+            "compose": {
+                "loading": "正在读取 Compose 项目…",
+                "empty": "{name} 上没有 Compose 项目。",
+                "projects": "Compose 项目",
+                "pick": "选择一个项目以查看其服务。",
+                "filesMissing": "文件缺失",
+                "filesMissingHint": "此项目的 Compose 文件已不存在，只能执行“停止并移除”。",
+                "picture": "图示",
+                "list": "列表",
+                "logs": "日志",
+                "pictureLabel": "{count} 个服务及其相互依赖关系的图示",
+                "act": {
+                    "up": "启动",
+                    "down": "停止并移除",
+                    "restart": "重新启动",
+                    "pull": "拉取"
+                },
+                "dialog": {
+                    "up": "要在 {machine} 上启动 {name} 吗？",
+                    "down": "要在 {machine} 上停止并移除 {name} 吗？",
+                    "restart": "要在 {machine} 上重新启动 {name} 吗？",
+                    "pull": "要在 {machine} 上拉取 {name} 的镜像吗？",
+                    "downKeeps": "将移除其 {count} 个容器和网络。命名卷（{volumes}）会保留。",
+                    "downKeepsNone": "将移除其 {count} 个容器和网络。命名卷绝不会从此处移除。"
+                },
+                "running": {
+                    "up": "正在 {machine} 上启动 {name}",
+                    "down": "正在 {machine} 上停止并移除 {name}",
+                    "restart": "正在 {machine} 上重新启动 {name}",
+                    "pull": "正在 {machine} 上拉取 {name} 的镜像"
+                },
+                "done": {
+                    "up": "{name} 已启动",
+                    "down": "{name} 已停止并移除",
+                    "restart": "已重新启动 {name}",
+                    "pull": "已拉取 {name} 的镜像"
+                },
+                "edge": {
+                    "grey": "{from} 依赖于 {to}",
+                    "amber": "{from} 正在等待 {to} 变为健康状态",
+                    "red": "{from} 依赖于已停止运行的 {to}"
+                },
+                "state": {
+                    "absent": "未创建",
+                    "stopped": "已停止"
+                },
+                "columns": {
+                    "service": "服务",
+                    "image": "镜像",
+                    "state": "状态",
+                    "health": "运行状况",
+                    "ports": "端口",
+                    "volumes": "卷",
+                    "networks": "网络"
+                }
+            },
+            "runsHere": {
+                "title": "在此运行",
+                "open": "Docker"
+            },
+            "shell": {
+                "label": "容器内 Shell",
+                "failed": "无法启动 Shell。",
+                "failedWith": "无法启动 Shell：{hint}"
+            }
+        },
+        "virtual": {
+            "menu": {
+                "addItem": "新建虚拟计算机…",
+                "newOnHost": "新建虚拟计算机…",
+                "noHost": "您的 Fleet 中还没有可以托管虚拟计算机的计算机。需要一台装有 Docker 并使用 --manage 启动的 Linux 或 macOS 计算机"
+            },
+            "create": {
+                "title": "新建虚拟计算机",
+                "description": "容器共享其主机的内核，大约一分钟即可就绪。它会自行注册为一台独立的计算机。",
+                "name": "名称",
+                "nameHint": "2–39 个小写字母、数字和连字符",
+                "system": "系统",
+                "groupVm": "虚拟机",
+                "groupContainer": "容器",
+                "host": "主机",
+                "chooseForMe": "为我选择",
+                "chooseForMeNamed": "为我选择：{name}",
+                "hostLine": "{name}：可用内存 {memory}，可用磁盘空间 {disk}",
+                "cpus": "CPU",
+                "memory": "内存",
+                "disk": "磁盘",
+                "theHost": "主机",
+                "noteContainer": "容器共享 {host} 的内核，且没有 systemd。它使用 {host} 的 CPU、内存和磁盘；不收取任何费用，也不消耗积分。大约一分钟即可就绪。它会自行注册为一台独立的计算机。",
+                "noteVm": "Windows 会下载约 6 GB，并在 15–30 分钟内自行完成安装。在您于 Windows 中添加产品密钥之前，它会保持未激活状态。账户密码在 {host} 上生成，并且仅保存在那里。",
+                "cancel": "取消",
+                "createContainer": "创建容器",
+                "createVm": "创建虚拟机",
+                "created": "正在 {host} 上创建 {name}",
+                "failed": "无法创建虚拟计算机。",
+                "loadFailed": "无法读取可以托管它的计算机。"
+            },
+            "reasons": {
+                "offline": "{name} 已离线",
+                "consentMissing": "管理已关闭，请在 {name} 上使用 --manage 启动节点",
+                "noDocker": "在 {name} 上未找到 Docker",
+                "noKvm": "Windows 虚拟机需要 Linux x86-64 主机上的 /dev/kvm",
+                "windowsHost": "{name} 无法托管虚拟计算机",
+                "isVirtual": "{name} 无法作为主机，因为它本身就是一台虚拟计算机",
+                "limit": "{name} 已托管 {limit} 台虚拟计算机",
+                "unsupportedArch": "{name} 的处理器不支持",
+                "desktopNode": "暂不支持此类节点",
+                "permissionDenied": "只有 {name} 的所有者才能在其上创建计算机",
+                "notUpgraded": "请更新 {name} 上的 Ever Works 节点，以便在其上创建虚拟计算机",
+                "noWindowsImage": "{name} 上未配置 Windows 安装程序镜像"
+            },
+            "progress": {
+                "label": "进度",
+                "queued": "正在等待主机",
+                "pullingImage": "正在拉取镜像",
+                "downloadingWindows": "正在下载 Windows",
+                "installing": "正在安装",
+                "firstBoot": "首次启动",
+                "starting": "正在启动",
+                "installingRuntime": "正在安装节点运行时",
+                "enrolling": "注册中",
+                "online": "在线"
+            },
+            "state": {
+                "creating": "正在创建",
+                "installing": "正在安装",
+                "enrolling": "注册中",
+                "starting": "正在启动",
+                "running": "在线",
+                "stopping": "正在停止",
+                "stopped": "已停止",
+                "failed": "失败",
+                "notEnrolled": "已安装但未注册",
+                "gone": "已不存在",
+                "destroying": "正在销毁"
+            },
+            "row": {
+                "size": "{cpus} CPU · {memory} GB",
+                "sizeWithDisk": "{cpus} CPU · {memory} GB · {disk} GB",
+                "notActivated": "未激活",
+                "failed": "失败：{reason}",
+                "gone": "离线。它的容器已不在 {host} 上",
+                "notEnrolled": "它已构建完成，但从未注册。请重试注册，或将其销毁。"
+            },
+            "runsHere": {
+                "freeMemory": "可用内存 {free}（虚拟计算机已预留 {reserved}）"
+            },
+            "power": {
+                "start": "启动",
+                "stop": "停止",
+                "starting": "正在启动 {name}",
+                "stopping": "正在停止 {name}",
+                "stoppingVm": "正在停止 {name}。Windows 最多有 2 分钟时间",
+                "stopTitle": "要停止 {name} 吗？",
+                "stopBody": "容器会在 10 秒内停止，其上的会话会结束。",
+                "stopBodyVm": "系统会请求 Windows 关机，并最多给它 2 分钟时间。其上的会话会结束。",
+                "retryEnrollment": "重试注册",
+                "retrying": "正在为 {name} 提供新的注册令牌",
+                "failed": "操作未成功。",
+                "notAllowed": "只有 {name} 的所有者才能更改其上的计算机"
+            },
+            "destroy": {
+                "button": "销毁…",
+                "title": "要销毁 {name} 吗？",
+                "body": "将删除容器及其位于 {host} 的节点数据文件夹中的磁盘。此操作无法撤销。作业历史会保留。",
+                "bodyVm": "将删除虚拟机及其位于 {host} 的节点数据文件夹中的磁盘。此操作无法撤销。作业历史会保留。",
+                "confirm": "销毁",
+                "started": "正在销毁 {name}"
+            },
+            "password": {
+                "button": "复制密码",
+                "title": "{name} 的密码",
+                "description": "创建虚拟机时在 {host} 上生成，并且仅保存在那里。显示密码的操作会记录在审计日志中。",
+                "reveal": "仅显示一次",
+                "show": "显示",
+                "hide": "隐藏",
+                "copy": "复制",
+                "copied": "密码已复制",
+                "copyFailed": "无法复制密码。",
+                "hidesIn": "{seconds} 秒后隐藏",
+                "close": "关闭",
+                "failed": "无法显示密码。"
+            },
+            "resize": {
+                "button": "调整大小…",
+                "title": "调整 {name} 的大小",
+                "description": "新的大小会在下次启动时生效。",
+                "cpus": "CPU",
+                "memory": "内存",
+                "cancel": "取消",
+                "apply": "调整大小",
+                "started": "正在调整 {name} 的大小",
+                "failed": "无法调整大小。"
+            },
+            "rebuild": {
+                "button": "重建…",
+                "title": "要重建 {name} 吗？",
+                "body": "使用当前镜像重新创建容器。其主文件夹和 Fleet 注册会保留；其上的会话会结束。",
+                "confirm": "重建",
+                "started": "正在重建 {name}"
+            },
+            "watch": {
+                "button": "观看安装过程",
+                "opened": "已在 {host} 上打开安装程序的屏幕",
+                "failed": "无法打开安装程序的屏幕。"
+            },
+            "activation": {
+                "note": "在您于 Windows 中添加产品密钥之前，Windows 会保持未激活状态。Ever Works 不提供密钥。"
+            },
+            "palette": {
+                "newVirtual": "新建虚拟计算机",
+                "start": "启动 {name}",
+                "stop": "停止 {name}"
             }
         },
         "files": {
@@ -15421,6 +16510,358 @@
                 "started": "正在将 {count, plural, other {# 个项目}}复制到 {node}…"
             }
         },
+        "desktop": {
+            "paste": {
+                "allow": "允许粘贴到此桌面",
+                "open": "粘贴文本…",
+                "shortcut": "Ctrl/⌘+Shift+V",
+                "takeControlFirst": "请先获取控制权",
+                "switchOnFirst": "请先为此桌面开启粘贴功能",
+                "pasted": "已在 {node} 上粘贴 {size}。",
+                "title": "将文本粘贴到 {node}",
+                "body": "文本会进入 {node} 屏幕上当前获得焦点的位置。不会从该计算机读回任何内容。",
+                "textLabel": "要粘贴的文本",
+                "size": "{size} / {cap}",
+                "reread": "重新读取我的剪贴板",
+                "secret": "此内容似乎包含机密信息。它只会发送到 {node}，绝不会被存储。",
+                "tooLarge": "每次最多可粘贴 256 KB 的文本",
+                "clipboardDenied": "浏览器未共享您的剪贴板。请改为将文本粘贴到输入框中。",
+                "cancel": "取消",
+                "paste": "粘贴",
+                "failed": "粘贴失败"
+            },
+            "checking": "正在查看 {name} 的桌面…",
+            "watch": "观看桌面",
+            "opening": "正在打开…",
+            "watchHint": "显示 {name} 的整个屏幕，包括所有窗口、系统栏和指针。观看不会暂停 {name} 上的任何内容，也不消耗积分。",
+            "connecting": "正在唤醒视图… 正在向 {name} 请求画面。",
+            "stalled": "画面流已停滞，正在等待新画面",
+            "ended": "画面流已停止。计算机可能处于忙碌或睡眠状态。",
+            "reconnect": "重新连接",
+            "refresh": "刷新画面",
+            "end": "结束观看",
+            "live": "实时",
+            "strip": "{name} · 桌面 · 显示器 {index}/{count} · {quality}",
+            "noCredits": "此次观看不消耗积分。",
+            "bandwidth": "已用流量：{amount}",
+            "status": {
+                "watching": "正在观看。{name} 上没有任何内容被暂停。"
+            },
+            "quality": {
+                "label": "画质",
+                "sharp": "清晰",
+                "smooth": "流畅",
+                "steady": "稳定"
+            },
+            "displays": {
+                "label": "显示器",
+                "option": "显示器 {index} · {name} · {size}",
+                "primary": "主显示器",
+                "virtual": "虚拟",
+                "remembered": "已为您记住在 {name} 上的选择。",
+                "fellBack": "您选择的显示器已不可用，现在显示 {current}。"
+            },
+            "helper": {
+                "reducedTrust": "信任级别较低。{name} 上的屏幕助手仅通过哈希固定，未经签名。",
+                "fingerprint": "指纹 {prefix}…",
+                "unpublished": "这是由计算机所有者自行批准的构建版本。",
+                "signedAvailable": "有已签名的助手可用。请在该计算机上运行："
+            },
+            "stage": {
+                "label": "{name} 的桌面，正在观看"
+            },
+            "errors": {
+                "generic": "无法显示桌面。请稍后重试。"
+            },
+            "unavailable": {
+                "killSwitch": {
+                    "title": "所有计算机均已停止",
+                    "body": "Fleet 全局停止已开启。请在 设置 → Fleet 中解除，以重新显示桌面。"
+                },
+                "kindUnsupported": {
+                    "title": "此类计算机暂不支持",
+                    "body": "桌面应用目前还无法在此处显示其屏幕。"
+                },
+                "offline": {
+                    "title": "{name} 已离线",
+                    "body": "最后在线：{lastSeen}。"
+                },
+                "consentMissing": {
+                    "title": "{name} 上的实时观看已关闭",
+                    "body": "请在 {name} 上使用 --attend 启动节点。在 {name} 上运行："
+                },
+                "permissionDenied": {
+                    "title": "只有 {name} 的所有者才能查看其屏幕",
+                    "body": "请让所有者允许组织成员使用“桌面”。"
+                },
+                "waylandUnsupported": {
+                    "title": "{name} 正在使用 Wayland",
+                    "body": "桌面视图需要 X11 会话，暂不支持 Wayland。"
+                },
+                "helperMissing": {
+                    "title": "{name} 暂时无法显示其桌面",
+                    "body": "该计算机上未安装屏幕助手。请在 {name} 上运行："
+                },
+                "helperUnadmitted": {
+                    "title": "{name} 上的屏幕助手正在等待您的批准",
+                    "body": "请在 {name} 本机上批准。在该计算机上运行："
+                },
+                "helperUntrusted": {
+                    "title": "自您批准以来，{name} 上的屏幕助手已发生更改",
+                    "body": "在您重新批准之前，不会启动任何内容。请在 {name} 上检查："
+                },
+                "noDisplaySession": {
+                    "title": "{name} 上没有用户登录",
+                    "body": "请在该计算机上登录以显示其桌面。"
+                },
+                "permissionScreenRecording": {
+                    "title": "{name} 未允许屏幕录制",
+                    "body": "必须在 {name} 本机上允许。通过哈希固定的助手每次更新后都会再次请求许可。"
+                },
+                "linkUnavailable": {
+                    "title": "{name} 当前未连接",
+                    "body": "它会自动重新连接，请稍后重试。"
+                },
+                "settingsOn": "在 {name} 上：{path} → 允许 ever-works-screen。",
+                "browserStill": "您仍可观看此计算机上代理的浏览器。",
+                "copy": "复制",
+                "copied": "已复制",
+                "tryAgain": "重试",
+                "never": "从未"
+            },
+            "control": {
+                "you": "您",
+                "status": {
+                    "watching": "正在观看。{name} 上没有任何内容被暂停。",
+                    "controlling": "您拥有 {name} 的控制权。",
+                    "other": "其他人拥有 {name} 的控制权。"
+                },
+                "take": "获取控制权",
+                "request": "请求控制权",
+                "requestWaiting": "已请求，正在等待 {countdown}",
+                "giveBack": "交还控制权",
+                "extend": "延长",
+                "keepControl": "保留控制权",
+                "handOver": "移交",
+                "idleIn": "若无输入，将在 {countdown} 后交还控制权",
+                "idleWarning": "控制权将在 {countdown} 后交还：没有任何键入或点击操作。",
+                "incoming": "有人正在请求 {name} 的控制权。",
+                "autoDeclines": "将在 {countdown} 后自动拒绝。",
+                "notInAudience": "您可以观看 {name}，但其所有者未允许您控制它。",
+                "blocked": "不会发送到计算机：{list}",
+                "confirm": {
+                    "title": "要获取 {name} 的控制权吗？",
+                    "body": "您的鼠标和键盘将操控 {name}。所有观看者都能看到操作过程，{name} 上也会显示控制者是谁。10 分钟无输入，或按两次 Escape 键后，控制权将被交还。",
+                    "yes": "获取控制权",
+                    "no": "取消"
+                },
+                "refused": {
+                    "blockedShortcut": "该快捷键绝不会发送到计算机。",
+                    "notControlling": "此视图已不再拥有控制权。",
+                    "controlNotAllowed": "计算机上已关闭控制功能。",
+                    "permissionAccessibility": "macOS 未允许屏幕助手使用鼠标和键盘。",
+                    "inputUnavailable": "计算机在此会话中不接受输入。",
+                    "injectFailed": "计算机未接受该输入。"
+                }
+            },
+            "recordings": {
+                "settings": {
+                    "title": "桌面录制",
+                    "body": "有人控制此计算机时，其桌面视图始终会被录制。",
+                    "watch": "录制观看会话",
+                    "watchHint": "同时录制仅观看的视图。默认关闭。",
+                    "retention": "录制文件保留时间",
+                    "days": "{count, plural, other {# 天}}",
+                    "retentionHint": "新值适用于从现在起停止的录制。",
+                    "saved": "已保存。",
+                    "failed": "无法保存录制设置。"
+                },
+                "title": "{name} 的录制文件",
+                "none": "尚无录制文件。只要有人拥有控制权，视图就会被录制。",
+                "error": "无法读取录制文件。",
+                "on": "正在录制",
+                "failed": "此视图未在录制：无法存储录制文件。",
+                "expires": "将于 {date} 删除",
+                "watch": "观看",
+                "close": "关闭",
+                "loading": "正在加载录制文件…",
+                "player": "{name} 的录制文件",
+                "watermark": "EVER WORKS · 录制 · 桌面 · {name}",
+                "play": "播放",
+                "pause": "暂停",
+                "back10": "−10 秒",
+                "back1": "−1 秒",
+                "forward1": "+1 秒",
+                "forward10": "+10 秒",
+                "scrubber": "录制文件中的播放位置",
+                "facts": "显示器：{display} · {quality} · 存储位置：{storage} · {size} · 删除日期：{date}",
+                "primary": "主显示器",
+                "never": "永不",
+                "spans": "琥珀色标记有人拥有控制权的时段。",
+                "delete": "立即删除",
+                "deleteTitle": "要删除 {name} 的这个录制文件吗？",
+                "deleteBody": "它会立即从存储中移除，且无法恢复。",
+                "deleteYes": "删除",
+                "deleteNo": "取消"
+            }
+        },
+        "cloud": {
+            "menu": {
+                "addItem": "新建云计算机…"
+            },
+            "create": {
+                "title": "新建云计算机",
+                "description": "Ever Works 会使用您的账户在您的云提供商处创建一台机器。它会自行安装节点并加入您的 Fleet。",
+                "provider": "提供商",
+                "connectedAs": "已连接为 {account}",
+                "name": "名称",
+                "nameHint": "2–39 个小写字母、数字和连字符，以字母或数字开头。",
+                "region": "区域",
+                "size": "大小",
+                "sizeSpec": "{vcpus} CPU · {memory} · {disk} GB",
+                "sizePrice": "{month}/月（{hour}/小时）",
+                "software": "软件",
+                "softwareNames": {
+                    "docker": "Docker",
+                    "node": "Node.js",
+                    "claudeCode": "Claude Code",
+                    "codex": "Codex",
+                    "overlayVpn": "Overlay VPN 客户端"
+                },
+                "loading": "正在加载区域和价格…",
+                "loadFailed": "无法读取提供商信息。请在“插件”中检查其令牌。",
+                "empty": "请先连接云提供商。在“插件”中启用一个提供商，然后保存其令牌或登录。",
+                "openPlugins": "打开插件",
+                "disclaimer": "根据 {provider} 标价估算；您的实际账单可能不同。",
+                "limit": "云计算机 {used} / {max} 台。",
+                "priceChanged": "价格已变更，现为 {price}/月。请核对后重新创建。",
+                "failed": "无法创建云计算机。",
+                "cancel": "取消",
+                "create": "创建",
+                "createWithPrice": "创建 · {price}/月",
+                "created": "正在 {provider} 创建 {name}…",
+                "signIn": "使用 {provider} 登录",
+                "signInFailed": "无法开始登录；请改为在插件设置中保存令牌。",
+                "vpnKey": "Overlay VPN 身份验证密钥（可选）",
+                "vpnKeyHint": "首次启动脚本仅使用它一次来加入您的网络。Ever Works 绝不会存储它，也不会再次显示。"
+            },
+            "progress": {
+                "label": "创建进度",
+                "askingProvider": "正在请求 {provider}",
+                "booting": "正在开机",
+                "installing": "正在安装",
+                "enrolling": "注册中",
+                "online": "在线",
+                "failed": "失败"
+            },
+            "block": {
+                "title": "云端",
+                "line": "{provider} · {region} · {vcpus} CPU · {memory} · {disk} GB",
+                "running": "已运行 {duration}",
+                "off": "已关机 {duration}",
+                "offBills": "已关机 {duration} · 关机期间仍按此大小计费",
+                "creating": "正在创建：{phase}",
+                "failed": "失败：{error}",
+                "gone": "已从 {provider} 消失 {duration} · 不再计费",
+                "unenrolled": "需要查看：创建于 {duration} 前，未在线 · {rate}/小时",
+                "pending": {
+                    "poweringOff": "正在关机…",
+                    "starting": "正在启动…",
+                    "destroying": "正在销毁…"
+                },
+                "costs": "{hour}/小时 · 本月 {month} · 自创建以来 {since} · 本月预计 {projected}",
+                "providerMtd": "{provider} 报告整个账户本月的费用为 {amount}。",
+                "disclaimer": "根据 {provider} 标价估算；您的实际账单可能不同。",
+                "idlePolicy": "空闲策略：{policy}",
+                "idleNothing": "不执行任何操作",
+                "idleTellMe": "{hours} 小时后通知我",
+                "idlePowerOff": "{hours} 小时后关机",
+                "address": "公网地址 {ip}（Ever Works 绝不会主动连入；由机器向外连接）。",
+                "idleFor": "已空闲 {duration}",
+                "keepRunning": "保持运行",
+                "keptRunning": "{name} 会继续运行；空闲策略会重新等待其设定的小时数。",
+                "poweredOffByPolicy": "{duration} 前，在空闲 {hours} 小时后由空闲策略关机。",
+                "changeIdlePolicy": "更改",
+                "unclaimed": "无人认领：{duration} 前在 {provider} 发现，带有此 Ever Works 的标签；此处没有任何计算机创建过它。请将其销毁以停止计费。"
+            },
+            "power": {
+                "off": "关机",
+                "on": "开机",
+                "offTitle": "要将 {name} 关机吗？",
+                "onTitle": "要将 {name} 开机吗？",
+                "offBody": "关机期间，{provider} 仍会按此大小计费。其上的会话会结束。",
+                "offBodyFree": "其上的会话会结束。",
+                "onBody": "运行期间的费用约为 {rate}/小时。",
+                "poweringOff": "正在将 {name} 关机…",
+                "starting": "正在启动 {name}…",
+                "failed": "更改电源状态失败。",
+                "notAllowed": "只有 {name} 的所有者才能将其开机、关机或销毁"
+            },
+            "destroy": {
+                "button": "销毁…",
+                "title": "要销毁 {name} 吗？",
+                "body": "自 {date} 以来，它已花费 {cost}。该机器及其磁盘将在 {provider} 被删除。此操作无法撤销。",
+                "confirm": "销毁",
+                "done": "已销毁 {name}。它共花费 {cost}。",
+                "failed": "销毁失败。"
+            },
+            "removeUnavailable": {
+                "line": "云计算机会被销毁，而不是移除，因此绝不会遗留您仍在付费的机器。"
+            },
+            "card": {
+                "line": "云计算机 · {provider} · {region} · {month}/月 · {cost}",
+                "failed": "失败",
+                "gone": "已从 {provider} 消失",
+                "unenrolled": "从未上线",
+                "off": "已关机"
+            },
+            "palette": {
+                "newCloud": "新建云计算机",
+                "powerOff": "将 {name} 关机",
+                "powerOn": "将 {name} 开机"
+            },
+            "idlePolicy": {
+                "title": "空闲策略",
+                "modes": {
+                    "nothing": "不执行任何操作",
+                    "tellMe": "达到以下时长后通知我",
+                    "powerOff": "达到以下时长后关机"
+                },
+                "hours": "小时",
+                "hoursLabel": "“{mode}”的空闲小时数",
+                "range": "请输入 {min} 到 {max} 之间的整数小时数。",
+                "meaning": "空闲是指：在整段时间内，没有会话在工作，没有作业在运行，且 CPU 使用率低于 5%。",
+                "neverDestroys": "Ever Works 绝不会自行销毁云计算机。",
+                "save": "保存",
+                "cancel": "取消",
+                "saved": "{name} 的空闲策略已保存；从现在开始计时。",
+                "failed": "无法保存空闲策略。"
+            },
+            "usage": {
+                "title": "云计算机",
+                "totals": "当前 {hour}/小时 · 本月 {month} · 预计 {projected}（标价）",
+                "providerMtd": "{provider} 报告您的整个账户本月的费用为 {amount}。",
+                "caption": "每台云计算机本月的费用",
+                "columns": {
+                    "name": "计算机",
+                    "where": "提供商 · 区域 · 大小",
+                    "hourly": "每小时",
+                    "month": "本月",
+                    "state": "状态"
+                },
+                "destroyedName": "{name}（已于 {date} 销毁）",
+                "states": {
+                    "provisioning": "正在创建",
+                    "running": "运行中",
+                    "off": "已关机",
+                    "gone": "已不存在",
+                    "unknown": "未知",
+                    "destroyed": "已销毁，仍计入本月"
+                },
+                "disclaimer": "根据提供商的标价估算；您的实际账单可能不同。机器费用不计入模型支出的预算。",
+                "failed": "无法加载云计算机的费用。"
+            }
+        },
         "usage": {
             "payerNote": "标价：使用按量付费密钥时的费用。实际由机器自身的登录账户支付，Ever Works 未收取任何费用。",
             "chip": {
@@ -15519,6 +16960,214 @@
                 "cacheRead": "缓存读取",
                 "cacheWrite": "缓存写入",
                 "perMillion": "每百万 token 的美元价格，按各提供商公布的按量付费费率计算。"
+            }
+        },
+        "runners": {
+            "block": {
+                "title": "Actions 运行器",
+                "titleCount": "Actions 运行器 ({count})",
+                "listLabel": "{name} 上的 Actions 运行器",
+                "loading": "正在加载运行器…",
+                "loadFailed": "无法读取运行器。",
+                "lastKnown": "最后已知状态：{reason}",
+                "checked": "检查于 {time}",
+                "notChecked": "尚未检查",
+                "rateLimited": "GitHub 正在限速，下次检查时间：{time}",
+                "rateLimitedWait": "GitHub 正在限速，待其允许后再进行下次检查",
+                "killSwitch": "所有计算机均已停止。运行器会继续运行，但安装和控制运行器的功能已暂停。",
+                "cannotInstall": "目前无法在 {name} 上安装运行器。",
+                "empty": "{name} 上没有 Actions 运行器",
+                "emptyHint": "安装运行器后，{name} 即可为您的 GitHub App 所覆盖的仓库或组织运行 GitHub Actions 作业。运行器在 Ever Works 中不产生任何费用。"
+            },
+            "row": {
+                "states": {
+                    "installing": "正在安装",
+                    "idle": "空闲",
+                    "working": "工作中",
+                    "offline": "离线",
+                    "stopped": "已停止",
+                    "stoppedByYou": "已停止（由您停止）",
+                    "failed": "失败",
+                    "removed": "已移除",
+                    "unknown": "未知",
+                    "removing": "正在移除…"
+                },
+                "phases": {
+                    "queued": "排队中",
+                    "downloading": "正在下载",
+                    "verifying": "正在校验",
+                    "awaitingToken": "等待注册",
+                    "registering": "正在注册",
+                    "installingService": "正在安装服务",
+                    "starting": "正在启动",
+                    "done": "完成",
+                    "removing": "正在移除"
+                },
+                "modes": {
+                    "service": "服务",
+                    "docker": "容器隔离"
+                },
+                "sourceGithub": "GitHub 报告的状态",
+                "acceptPermission": "Ever Works GitHub App 在此处缺少“{permission}”权限。请在 GitHub 上接受该 App 更新后的权限（安装设置 → “Review request” → “Accept new permissions”），然后重新安装。",
+                "sourceNode": "{name} 报告的状态",
+                "job": "“{job}”",
+                "jobRun": "“{job}”运行 #{run}",
+                "labels": "标签",
+                "version": "运行器 {version}",
+                "checked": "检查于 {time}",
+                "logs": "日志",
+                "logsOf": "{name} 的日志",
+                "openJob": "在 GitHub 上打开作业",
+                "openOnGitHub": "在 GitHub 上打开",
+                "updateAvailable": "有可用更新：{version}"
+            },
+            "actions": {
+                "start": "启动",
+                "stop": "停止",
+                "restart": "重新启动",
+                "more": "{name} 的更多操作",
+                "notAllowed": "只有获准更改计算机 {computer} 的人员才能控制其运行器",
+                "paused": "所有计算机停止期间暂停使用",
+                "starting": "正在启动 {name}…",
+                "stopping": "正在停止 {name}…",
+                "restarting": "正在重启 {name}…",
+                "failed": "无法更改该运行器。"
+            },
+            "remove": {
+                "button": "移除运行器…",
+                "confirm": "移除",
+                "removing": "正在移除 {name}…",
+                "failed": "无法移除该运行器。"
+            },
+            "install": {
+                "button": "安装运行器",
+                "title": "在 {name} 上安装 Actions 运行器",
+                "description": "该计算机将为您选择的仓库或组织运行 GitHub Actions 作业。",
+                "loading": "正在加载仓库和组织…",
+                "loadFailed": "无法读取安装选项。",
+                "cannotHost": "目前无法在 {name} 上安装运行器。",
+                "noApp": "请先在仓库或组织上安装 Ever Works GitHub App。",
+                "noTargets": "您的 GitHub App 尚未覆盖任何仓库或组织。",
+                "openAppSettings": "打开 GitHub App 设置",
+                "target": "注册到",
+                "targetHint": "您的 GitHub App 所覆盖的仓库和组织",
+                "repositories": "仓库",
+                "organisations": "组织",
+                "count": "数量",
+                "countHint": "最多 {max} 个",
+                "names": "名称",
+                "nameLabel": "运行器 {n} 的名称",
+                "nameInvalid": "名称最多 64 个字符，可包含字母、数字、点、连字符或下划线，并以字母或数字开头。",
+                "nameDuplicate": "每个运行器都需要有自己的名称。",
+                "labels": "额外标签",
+                "labelsPlaceholder": "gpu, large",
+                "labelsAdded": "GitHub 会添加：",
+                "labelInvalid": "“{label}”不是有效标签：请使用字母、数字和 . _ : / + -，不要包含空格。",
+                "labelsTooMany": "最多 {max} 个额外标签。",
+                "mode": "运行方式",
+                "modes": {
+                    "service": "服务：开机时启动，失败时重启",
+                    "serviceWindows": "Windows 服务：Windows 上唯一可用的模式",
+                    "docker": "容器隔离：每个运行器都在自己的容器中运行"
+                },
+                "noModes": "此计算机无法将运行器作为服务运行。",
+                "assurance": "运行器从 GitHub 下载，并会验证其校验和。注册通过您的 GitHub App 完成，您无需接触任何令牌。运行器在 Ever Works 中不产生任何费用。",
+                "rootRequired": "在 {name} 上安装服务需要为节点的用户提升权限。请在 {name} 上运行一次以下命令：",
+                "copy": "复制命令",
+                "copied": "已复制",
+                "cancel": "取消",
+                "submit": "{count, plural, other {安装 # 个运行器}}",
+                "started": "{count, plural, other {正在安装 # 个运行器…}}",
+                "failed": "无法安装运行器。",
+                "choose": "选择仓库或组织",
+                "checkingPermission": "正在检查 GitHub App 对 {target} 的权限…",
+                "repoPermissionHint": "仓库运行器要求 Ever Works GitHub App 对该仓库拥有“Administration: Read and write”权限。如果该 App 是在此权限加入之前安装的，请先在 GitHub 上接受其更新后的权限：安装设置 → “Review request” → “Accept new permissions”。",
+                "shareWarning": "勾选后，这些运行器可以控制 {name} 上的每个容器，并在该计算机上以 root 身份运行任何内容。除非您的作业需要，否则请勿勾选。"
+            },
+            "palette": {
+                "install": "在 {name} 上安装 Actions 运行器",
+                "jobs": "Actions 作业"
+            },
+            "jobs": {
+                "title": "Actions 作业",
+                "counts": "{queued} 个排队中 · {running} 个运行中",
+                "busy": "{total, plural, other {# 个运行器}}中有 {busy} 个忙碌",
+                "listLabel": "排队中和运行中的 Actions 作业",
+                "loading": "正在加载 Actions 作业…",
+                "loadFailed": "无法读取 Actions 作业。",
+                "lastKnown": "最后已知的作业：{reason}",
+                "checked": "检查于 {time}",
+                "notChecked": "尚未检查",
+                "rateLimited": "GitHub 正在限速，下次检查时间：{time}",
+                "rateLimitedWait": "GitHub 正在限速，待其允许后再进行下次检查",
+                "killSwitch": "所有计算机均已停止。运行器会继续运行，但安装和取消功能已暂停。",
+                "empty": "您的运行器上没有排队中或运行中的作业",
+                "watching": "正在关注 {targets}",
+                "watchingNone": "尚未关注任何仓库或组织",
+                "watchingDefault": "（默认：您的运行器所注册的所有仓库和组织）",
+                "change": "更改",
+                "unreadable": "无法读取 {target}：{reason}",
+                "grantAccess": "授予访问权限",
+                "highlightGone": "该工作流运行已不在排队或运行中。",
+                "run": "#{number}",
+                "queued": "已排队 {duration}",
+                "queuedNow": "排队中",
+                "running": "已运行 {duration}",
+                "runningNow": "运行中",
+                "noRunner": "没有运行器可以接手",
+                "openJob": "在 GitHub 上打开作业",
+                "cancel": "取消工作流运行…",
+                "cancelConfirm": "取消工作流运行",
+                "cancelPaused": "所有计算机停止期间暂停使用",
+                "cancelling": "正在取消 {repository} 的工作流运行 #{number}…",
+                "cancellingNoNumber": "正在取消 {repository} 的工作流运行…",
+                "cancelFailed": "无法取消该工作流运行。",
+                "watched": {
+                    "title": "关注的仓库和组织",
+                    "description": "Actions 作业面板会列出这些仓库和组织中以您的自托管运行器为目标的排队中和运行中的作业。",
+                    "defaultNote": "尚未保存任何内容：面板会关注您的运行器所注册的所有仓库和组织。",
+                    "empty": "列表中没有任何内容。",
+                    "add": "添加",
+                    "addLabel": "添加仓库或组织",
+                    "choose": "选择…",
+                    "repository": "仓库",
+                    "organisation": "组织",
+                    "remove": "停止关注 {target}",
+                    "limit": "最多 {max} 个仓库和组织。",
+                    "noneAvailable": "您的 GitHub App 尚未覆盖任何仓库或组织。",
+                    "openAppSettings": "打开 GitHub App 设置",
+                    "save": "保存",
+                    "useDefault": "使用默认设置",
+                    "cancel": "取消",
+                    "saved": "已保存关注列表。",
+                    "failed": "无法保存关注列表。"
+                }
+            },
+            "diagnosis": {
+                "offline": "唯一匹配的运行器处于离线状态",
+                "missingLabel": "没有运行器带有标签 {label}",
+                "missingLabelUnnamed": "没有运行器具备所要求的全部标签",
+                "wrongScope": "没有运行器注册到 {target}",
+                "waitingFor": "正在等待 {runner}",
+                "waitingForAny": "正在等待忙碌的运行器"
+            },
+            "grantAccess": {
+                "title": "组织运行器还需要一项权限",
+                "body": "{account} 上的 Ever Works GitHub App 需要“{permission}”权限。请在 GitHub 上授予该权限，然后返回此处并点击“重新检查”。",
+                "bodyUnnamed": "{account} 上的 Ever Works GitHub App 还需要一项权限。请在 GitHub 上授予该权限，然后返回此处并点击“重新检查”。",
+                "grant": "授予访问权限",
+                "checkAgain": "重新检查",
+                "checking": "正在检查…",
+                "useRepository": "改用仓库",
+                "accept": "需要接受的内容：在 GitHub 上 Ever Works GitHub App 的安装设置中，点击“Review request”，确认其中列有“{permission}”，然后点击“Accept new permissions”。那里没有请求？说明该 App 尚未请求此权限：需要由该 App 的管理者先在“Permissions & events”下添加此权限。",
+                "acceptUnnamed": "需要接受的内容：在 GitHub 上 Ever Works GitHub App 的安装设置中，点击“Review request”，然后点击“Accept new permissions”。那里没有请求？说明该 App 尚未请求此权限：需要由该 App 的管理者先在“Permissions & events”下添加此权限。"
+            },
+            "reinstall": {
+                "button": "重新安装…",
+                "retry": "重试",
+                "confirm": "重新安装",
+                "reinstalling": "正在重新安装 {name}…",
+                "failed": "无法重新安装该运行器。"
             }
         },
         "agents": {
