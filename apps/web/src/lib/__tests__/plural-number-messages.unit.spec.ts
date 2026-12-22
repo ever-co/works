@@ -14,7 +14,16 @@ interface PluralBranch {
 }
 
 const PLURAL_START = /\{\s*\w+\s*,\s*plural\s*,/g;
-const SAMPLE_COUNTS = [...Array.from({ length: 1001 }, (_, count) => count), 0.5, 1.5, 2.5];
+// Whole numbers up to 1000 and a few fractions reach every category but one: French, Spanish,
+// Italian and Portuguese keep "many" for whole millions.
+const SAMPLE_COUNTS = [
+    ...Array.from({ length: 1001 }, (_, count) => count),
+    0.5,
+    1.5,
+    2.5,
+    1_000_000,
+    2_000_000,
+];
 
 /** The text a branch writes itself, without the arguments nested in it. */
 function ownTextOf(content: string): string {
