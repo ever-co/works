@@ -16116,7 +16116,7 @@
                 "sizeWithDisk": "{cpus} CPU · {memory} GB · {disk} GB",
                 "notActivated": "הרישיון לא הופעל",
                 "failed": "נכשל: {reason}",
-                "gone": "מנותק: הקונטיינר שלו כבר לא קיים ב-{host}",
+                "gone": "מנותק: הקונטיינר שלו כבר לא קיים במחשב {host}",
                 "notEnrolled": "הוא נבנה אבל מעולם לא נרשם. נסו שוב את ההרשמה, או השמידו אותו."
             },
             "runsHere": {
