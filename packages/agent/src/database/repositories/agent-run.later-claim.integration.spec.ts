@@ -10,12 +10,12 @@ import { User } from '../../entities/user.entity';
 import { AgentRunRepository } from './agent-run.repository';
 
 /**
- * A heartbeat the dispatcher's stuck sweep gave up on can still reach its
- * end after its Agent was claimed again. Its worker must be able to tell, so
- * it does not release the later claim.
+ * A heartbeat the dispatcher's stuck sweep gave up on can still start, or
+ * reach its end, after its Agent was claimed again. Its worker must be able
+ * to tell, so it neither calls a model nor releases the later claim.
  */
 describe.each(agentTestDatabaseEngines())(
-    'AgentRunRepository.hasLaterClaimInFlight ($name)',
+    'AgentRunRepository later claims ($name)',
     ({ options }) => {
         let dataSource: DataSource;
         let rows: Repository<AgentRun>;
@@ -143,6 +143,74 @@ describe.each(agentTestDatabaseEngines())(
             await expect(
                 runs.hasLaterClaimInFlight('00000000-0000-4000-8000-000000000000'),
             ).resolves.toBe(false);
+        });
+
+        describe('hasLaterClaim, asked when a run starts', () => {
+            it.each<AgentRunStatus>(['completed', 'failed', 'queued', 'running'])(
+                'answers true for a later heartbeat of the same Agent that is %s',
+                async (status) => {
+                    const agent = await scheduledAgent();
+                    const mine = await runOf(agent, CLAIMED_AT, 'heartbeat', 'queued');
+                    await runOf(agent, RECLAIMED_AT, 'heartbeat', status);
+
+                    await expect(runs.hasLaterClaim(mine.id)).resolves.toBe(true);
+                },
+            );
+
+            it('answers true for a later "Run now" that already ended', async () => {
+                const agent = await scheduledAgent();
+                const mine = await runOf(agent, CLAIMED_AT, 'heartbeat', 'queued');
+                await runOf(agent, RECLAIMED_AT, 'manual', 'completed');
+
+                await expect(runs.hasLaterClaim(mine.id)).resolves.toBe(true);
+            });
+
+            it('answers false while the run is the only claim of its Agent', async () => {
+                const agent = await scheduledAgent();
+                const mine = await runOf(agent, CLAIMED_AT, 'heartbeat', 'queued');
+
+                await expect(runs.hasLaterClaim(mine.id)).resolves.toBe(false);
+            });
+
+            it('answers false when only an earlier claim exists', async () => {
+                const agent = await scheduledAgent();
+                await runOf(agent, CLAIMED_AT, 'heartbeat', 'completed');
+                const mine = await runOf(agent, RECLAIMED_AT, 'heartbeat', 'queued');
+
+                await expect(runs.hasLaterClaim(mine.id)).resolves.toBe(false);
+            });
+
+            it('answers false for a later Task run, which claims nothing', async () => {
+                const agent = await scheduledAgent();
+                const mine = await runOf(agent, CLAIMED_AT, 'heartbeat', 'queued');
+                await runOf(agent, RECLAIMED_AT, 'task', 'completed');
+
+                await expect(runs.hasLaterClaim(mine.id)).resolves.toBe(false);
+            });
+
+            it("answers false for another Agent's later heartbeat", async () => {
+                const agent = await scheduledAgent();
+                const other = await scheduledAgent();
+                const mine = await runOf(agent, CLAIMED_AT, 'heartbeat', 'queued');
+                await runOf(other, RECLAIMED_AT, 'heartbeat', 'completed');
+
+                await expect(runs.hasLaterClaim(mine.id)).resolves.toBe(false);
+            });
+
+            it('never lets two claims created in the same instant skip each other', async () => {
+                const agent = await scheduledAgent();
+                const first = await runOf(agent, CLAIMED_AT, 'heartbeat', 'queued');
+                const second = await runOf(agent, CLAIMED_AT, 'manual', 'completed');
+
+                await expect(runs.hasLaterClaim(first.id)).resolves.toBe(false);
+                await expect(runs.hasLaterClaim(second.id)).resolves.toBe(false);
+            });
+
+            it('answers false for an unknown run', async () => {
+                await expect(
+                    runs.hasLaterClaim('00000000-0000-4000-8000-000000000000'),
+                ).resolves.toBe(false);
+            });
         });
     },
 );

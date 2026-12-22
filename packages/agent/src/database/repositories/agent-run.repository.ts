@@ -1474,6 +1474,19 @@ export class AgentRunRepository {
     }
 
     /**
+     * True when the Agent of this run was claimed again after it, whatever
+     * became of that later claim. Asked when the run starts: a run that starts
+     * after a later claim no longer holds its Agent, so even a later run that
+     * already finished means this one must not call a model. The release
+     * checks ask {@link hasLaterClaimInFlight} instead. False for an unknown
+     * run.
+     */
+    async hasLaterClaim(runId: string): Promise<boolean> {
+        const later = await this.laterClaimsOf(runId).limit(1).getRawOne<{ id: string }>();
+        return later !== undefined;
+    }
+
+    /**
      * Heartbeat and "Run now" runs of this run's Agent created after it. Each
      * one was written right after a claim of the Agent. Two runs created in
      * the same instant are not later than each other.
