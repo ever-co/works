@@ -149,6 +149,20 @@ describe('agentHeartbeatTask: results that do not count as a failure', () => {
         expect(result.nextHeartbeatAt).toBe(NEXT_SLOT.toISOString());
     });
 
+    it('releases an Agent a person interrupted without counting a failure', async () => {
+        runner.execute.mockResolvedValueOnce({ status: 'interrupted' });
+
+        const result = await registeredConfig.run(payload, params);
+
+        expect(agents.releaseAfterUncountedRun).toHaveBeenCalledWith(
+            AGENT_ID,
+            NEXT_SLOT,
+            'interrupted',
+        );
+        expect(agents.incrementErrorCount).not.toHaveBeenCalled();
+        expect(result.status).toBe('interrupted');
+    });
+
     it.each(['dispatch-failed', 'agent-not-found'])(
         'still counts a %s run as a failure',
         async (status) => {

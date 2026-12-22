@@ -27,10 +27,12 @@ export interface AgentHeartbeatPayload {
  * Results that are neither a success nor a failure of the Agent. A run its
  * spending cap refused never started: counted as a failure, it stopped a
  * capped Agent for good after `pauseAfterFailures` ticks, while its Budgets
- * tab promises runs come back when the next period begins.
+ * tab promises runs come back when the next period begins. A run a person
+ * interrupted says nothing about whether the Agent works either.
  */
 const UNCOUNTED_HEARTBEAT_RESULTS: ReadonlySet<AgentRunExecuteResult['status']> = new Set([
     'budget-blocked',
+    'interrupted',
 ]);
 
 interface HeartbeatAgent {
