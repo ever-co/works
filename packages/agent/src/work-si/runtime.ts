@@ -1,7 +1,7 @@
 import { ConflictException, NotFoundException, ServiceUnavailableException } from '@nestjs/common';
 import { randomUUID } from 'node:crypto';
 import { withSummaries } from './knowledge';
-import { publicationSecond } from './publication-dates';
+import { publicationSecond, wrongDateUnit } from './publication-dates';
 import { prepareDraft, draftRequest, reviewedDraft } from './draft';
 import { WORK_SI_MODEL, type WorkSiActivation, type WorkSiStatus } from '@ever-works/contracts';
 import { type Binding, digest, SiteRegistry, type WorkScope } from './bindings';
@@ -208,7 +208,7 @@ export class WorkSiRuntime {
                     (grant.correctedAt !== undefined && !publicationSecond(grant.correctedAt)),
             )
         )
-            throw bad();
+            throw wrongDateUnit();
         const preview = await this.preview(binding, await loadItems());
         if (preview.digest !== request.digest) throw stale();
         const selected = new Set(request.slugs);

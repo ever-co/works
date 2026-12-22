@@ -652,7 +652,10 @@ describe('Signed publication dates', () => {
         async (expiresAt) => {
             const { activate, provision, site, key } = await fixture([{ ...grant, expiresAt }]);
             expect(await store.knowledge(site)).toHaveLength(1);
-            await expect(activate()).rejects.toMatchObject({ status: 400 });
+            await expect(activate()).rejects.toMatchObject({
+                status: 400,
+                message: expect.stringContaining('Unix seconds'),
+            });
             expect(provision).not.toHaveBeenCalled();
             expect(await store.read(site, key)).toEqual({ revision: 0, calls: 0 });
         },
@@ -672,6 +675,7 @@ describe('Signed publication dates', () => {
         };
         await expect(service.trainingDecision(work.id, owner, decision)).rejects.toMatchObject({
             status: 400,
+            message: expect.stringContaining('Unix seconds'),
         });
         expect((await store.training.latest(work.id, key)).revision).toBe(0);
     });
