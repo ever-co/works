@@ -10679,7 +10679,7 @@
             "settings": {
                 "title": "Połączenia dostawców Git",
                 "subtitle": "Podłącz konta dostawców git, aby importować repozytoria, tworzyć prace i zarządzać projektami.",
-                "connectedCount": "{count, plural, =0 {Brak podłączonych dostawców} =1 {1 podłączony dostawca} other {# podłączonych dostawców}}",
+                "connectedCount": "{count, plural, =0 {Brak podłączonych dostawców} one {# podłączony dostawca} few {# podłączonych dostawców} many {# podłączonych dostawców} other {# podłączonego dostawcy}}",
                 "noProvidersConnected": "Brak podłączonych dostawców",
                 "canImport": "Możesz importować i zarządzać repozytoriami",
                 "connectToStart": "Podłącz dostawcę, aby zacząć",
