@@ -118,79 +118,83 @@ export function EmailAddressesSettings({ initialAddresses, apiOrigin }: Props) {
                     </p>
                 </div>
             ) : (
-                <table className="w-full text-sm">
-                    <thead className="border-b text-left text-muted-foreground">
-                        <tr>
-                            <th className="py-2">{t('columns.address')}</th>
-                            <th className="py-2">{t('columns.direction')}</th>
-                            <th className="py-2">{t('columns.provider')}</th>
-                            <th className="py-2">{t('columns.verified')}</th>
-                            <th className="py-2"></th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {addresses.map((a) => {
-                            const busy = isPending && busyId === a.id;
-                            const sends = a.direction !== 'inbound';
-                            return (
-                                <tr key={a.id} className="border-b">
-                                    <td className="py-2 font-medium">
-                                        {a.address}
-                                        {a.disabledAt && (
-                                            <span className="ml-2 text-xs text-muted-foreground">
-                                                {t('disabledMarker')}
-                                            </span>
-                                        )}
-                                    </td>
-                                    <td className="py-2">{t(`directions.${a.direction}`)}</td>
-                                    <td className="py-2">{a.pluginId}</td>
-                                    <td className="py-2">
-                                        {a.verified ? (
-                                            '✓'
-                                        ) : sends ? (
-                                            <span className="text-xs text-amber-600">
-                                                {t('notConfirmed')}
-                                            </span>
-                                        ) : (
-                                            '—'
-                                        )}
-                                    </td>
-                                    <td className="space-x-2 py-2 text-right">
-                                        {!a.verified && sends && !a.disabledAt && (
+                <div className="overflow-x-auto">
+                    <table className="w-full text-sm">
+                        <thead className="border-b text-muted-foreground">
+                            <tr>
+                                <th className="py-2 pe-4 text-start">{t('columns.address')}</th>
+                                <th className="py-2 pe-4 text-start">{t('columns.direction')}</th>
+                                <th className="py-2 pe-4 text-start">{t('columns.provider')}</th>
+                                <th className="py-2 pe-4 text-start">{t('columns.verified')}</th>
+                                <th className="py-2 text-start"></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {addresses.map((a) => {
+                                const busy = isPending && busyId === a.id;
+                                const sends = a.direction !== 'inbound';
+                                return (
+                                    <tr key={a.id} className="border-b">
+                                        <td className="py-2 pe-4 font-medium">
+                                            {a.address}
+                                            {a.disabledAt && (
+                                                <span className="ms-2 text-xs text-muted-foreground">
+                                                    {t('disabledMarker')}
+                                                </span>
+                                            )}
+                                        </td>
+                                        <td className="py-2 pe-4">
+                                            {t(`directions.${a.direction}`)}
+                                        </td>
+                                        <td className="py-2 pe-4">{a.pluginId}</td>
+                                        <td className="py-2 pe-4">
+                                            {a.verified ? (
+                                                '✓'
+                                            ) : sends ? (
+                                                <span className="text-xs text-amber-600">
+                                                    {t('notConfirmed')}
+                                                </span>
+                                            ) : (
+                                                '—'
+                                            )}
+                                        </td>
+                                        <td className="space-x-2 py-2 text-end">
+                                            {!a.verified && sends && !a.disabledAt && (
+                                                <Button
+                                                    type="button"
+                                                    size="sm"
+                                                    variant="secondary"
+                                                    disabled={busy}
+                                                    onClick={() => sendConfirmation(a)}
+                                                >
+                                                    {t('actions.sendConfirmation')}
+                                                </Button>
+                                            )}
                                             <Button
                                                 type="button"
                                                 size="sm"
-                                                variant="secondary"
+                                                variant="ghost"
                                                 disabled={busy}
-                                                onClick={() => sendConfirmation(a)}
+                                                onClick={() => toggleDisabled(a)}
                                             >
-                                                {t('actions.sendConfirmation')}
+                                                {t(toggleLabelKey(a))}
                                             </Button>
-                                        )}
-                                        <Button
-                                            type="button"
-                                            size="sm"
-                                            variant="ghost"
-                                            disabled={busy}
-                                            onClick={() => toggleDisabled(a)}
-                                        >
-                                            {t(toggleLabelKey(a))}
-                                        </Button>
-                                        <Button
-                                            type="button"
-                                            size="sm"
-                                            variant="ghost"
-                                            disabled={busy}
-                                            onClick={() => setRemoveTarget(a)}
-                                        >
-                                            {t('actions.remove')}
-                                        </Button>
-                                    </td>
-                                </tr>
-                            );
-                        })}
-                    </tbody>
-                </table>
+                                            <Button
+                                                type="button"
+                                                size="sm"
+                                                variant="ghost"
+                                                disabled={busy}
+                                                onClick={() => setRemoveTarget(a)}
+                                            >
+                                                {t('actions.remove')}
+                                            </Button>
+                                        </td>
+                                    </tr>
+                                );
+                            })}
+                        </tbody>
+                    </table>
+                </div>
             )}
 
             <AddEmailAddressWizard

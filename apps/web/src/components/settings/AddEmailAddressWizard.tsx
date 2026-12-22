@@ -1,6 +1,7 @@
 'use client';
 
 import { useRef, useState, useTransition } from 'react';
+import { useLocale, useTranslations } from 'next-intl';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -19,7 +20,7 @@ import {
     sendEmailAddressVerificationAction,
 } from '@/app/actions/email-addresses';
 import type { EmailAddress, EmailAddressDirection } from '@/lib/api/email-addresses';
-import { EMAIL_PROVIDERS, providersFor, receivingProvidersNote } from './email-providers';
+import { EMAIL_PROVIDERS, providersFor, receivingProviderNames } from './email-providers';
 
 /**
  * EW-650 spec §2.1 / EW-P4-3 — the add-address wizard that replaces the old
@@ -31,11 +32,15 @@ import { EMAIL_PROVIDERS, providersFor, receivingProvidersNote } from './email-p
  *      anything is sent from it, so the wizard sends the confirmation email.
  */
 
-const DIRECTIONS: ReadonlyArray<{ value: EmailAddressDirection; label: string; hint: string }> = [
-    { value: 'outbound', label: 'Send', hint: 'Agents send email from this address.' },
-    { value: 'inbound', label: 'Receive', hint: 'Email to this address reaches an agent.' },
-    { value: 'both', label: 'Send and receive', hint: 'One mailbox for both.' },
-];
+const DIRECTIONS: ReadonlyArray<EmailAddressDirection> = ['outbound', 'inbound', 'both'];
+
+/** The confirmation email is sent in English, so the wizard names its button as the email shows it. */
+const EMAIL_CONFIRM_BUTTON = 'Confirm this address';
+
+function receivingNoteKey(direction: EmailAddressDirection) {
+    if (direction === 'both') return 'receivingNote.both';
+    return 'receivingNote.inbound';
+}
 
 const EMAIL_SHAPE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -50,6 +55,9 @@ interface Props {
 type Step = 1 | 2 | 3 | 4;
 
 export function AddEmailAddressWizard({ open, onClose, onCreated, apiOrigin }: Props) {
+    const t = useTranslations('notifications-v2.emails.wizard');
+    const locale = useLocale();
+    const tEmails = useTranslations('notifications-v2.emails');
     const [isPending, startTransition] = useTransition();
     const [step, setStep] = useState<Step>(1);
     const [direction, setDirection] = useState<EmailAddressDirection>('outbound');
@@ -69,6 +77,21 @@ export function AddEmailAddressWizard({ open, onClose, onCreated, apiOrigin }: P
     const receives = direction !== 'outbound';
     const sends = direction !== 'inbound';
     const webhookUrl = `${apiOrigin.replace(/\/+$/, '')}/api/email/inbound/${pluginId}`;
+    const awaitingConfirmation = sends && !confirmationSent;
+    let addLabel = tEmails('addAddress');
+    if (isPending) addLabel = t('adding');
+    let sendLabel = t('sendConfirmation');
+    if (isPending) sendLabel = t('sending');
+    let closeLabel = t('done');
+    if (awaitingConfirmation) closeLabel = t('later');
+
+    const confirmationNote = (createdAddress: string) => {
+        if (!sends) return t('receivingOnly');
+        if (confirmationSent) {
+            return t('confirmationSent', { address: createdAddress, action: EMAIL_CONFIRM_BUTTON });
+        }
+        return t('beforeConfirm');
+    };
 
     const reset = () => {
         setStep(1);
@@ -92,7 +115,7 @@ export function AddEmailAddressWizard({ open, onClose, onCreated, apiOrigin }: P
         setError(null);
         const trimmed = address.trim();
         if (!EMAIL_SHAPE.test(trimmed)) {
-            setError('Enter a valid email address.');
+            setError(t('invalidAddress'));
             return;
         }
         const started = session.current;
@@ -128,7 +151,7 @@ export function AddEmailAddressWizard({ open, onClose, onCreated, apiOrigin }: P
         startTransition(async () => {
             const result = await sendEmailAddressVerificationAction(target.id);
             if (result.success) {
-                toast.success(`Confirmation email sent to ${target.address}`);
+                toast.success(tEmails('toasts.confirmationSent', { address: target.address }));
             }
             if (started !== session.current) return; // closed meanwhile
             if (!result.success) {
@@ -144,38 +167,38 @@ export function AddEmailAddressWizard({ open, onClose, onCreated, apiOrigin }: P
             <DialogContent>
                 <DialogClose onClose={close} />
                 <DialogHeader>
-                    <DialogTitle className="text-lg font-semibold">
-                        Add an email address
-                    </DialogTitle>
-                    <DialogDescription>Step {step} of 4</DialogDescription>
+                    <DialogTitle className="text-lg font-semibold">{t('title')}</DialogTitle>
+                    <DialogDescription>{t('step', { step })}</DialogDescription>
                 </DialogHeader>
 
                 <div className="space-y-4" data-testid="add-email-address-wizard">
                     {step === 1 && (
                         <fieldset className="space-y-2">
                             <legend className="text-sm font-medium">
-                                What is this address for?
+                                {t('directionQuestion')}
                             </legend>
-                            {DIRECTIONS.map((d) => (
+                            {DIRECTIONS.map((value) => (
                                 <label
-                                    key={d.value}
+                                    key={value}
                                     className="flex cursor-pointer items-start gap-3 rounded-md border p-3"
                                 >
                                     <input
                                         type="radio"
                                         name="email-direction"
-                                        value={d.value}
-                                        checked={direction === d.value}
+                                        value={value}
+                                        checked={direction === value}
                                         onChange={() => {
-                                            setDirection(d.value);
+                                            setDirection(value);
                                             setPluginId('');
                                         }}
                                         className="mt-1"
                                     />
                                     <span>
-                                        <span className="block text-sm font-medium">{d.label}</span>
+                                        <span className="block text-sm font-medium">
+                                            {t(`directions.${value}.label`)}
+                                        </span>
                                         <span className="block text-xs text-muted-foreground">
-                                            {d.hint}
+                                            {t(`directions.${value}.hint`)}
                                         </span>
                                     </span>
                                 </label>
@@ -185,9 +208,7 @@ export function AddEmailAddressWizard({ open, onClose, onCreated, apiOrigin }: P
 
                     {step === 2 && (
                         <fieldset className="space-y-2">
-                            <legend className="text-sm font-medium">
-                                Which provider handles it?
-                            </legend>
+                            <legend className="text-sm font-medium">{t('providerQuestion')}</legend>
                             {providers.map((p) => (
                                 <label
                                     key={p.id}
@@ -205,7 +226,9 @@ export function AddEmailAddressWizard({ open, onClose, onCreated, apiOrigin }: P
                             ))}
                             {receives && (
                                 <p className="text-xs text-muted-foreground">
-                                    {receivingProvidersNote(direction)}
+                                    {t(receivingNoteKey(direction), {
+                                        providers: receivingProviderNames(direction, locale),
+                                    })}
                                 </p>
                             )}
                         </fieldset>
@@ -214,12 +237,12 @@ export function AddEmailAddressWizard({ open, onClose, onCreated, apiOrigin }: P
                     {step === 3 && (
                         <div className="space-y-3">
                             <label className="block space-y-1">
-                                <span className="text-sm font-medium">Email address</span>
+                                <span className="text-sm font-medium">{t('address')}</span>
                                 <Input
                                     type="email"
                                     value={address}
                                     onChange={(e) => setAddress(e.target.value)}
-                                    placeholder="agents@your-domain.com"
+                                    placeholder={t('addressPlaceholder')}
                                     autoFocus
                                 />
                             </label>
@@ -227,12 +250,12 @@ export function AddEmailAddressWizard({ open, onClose, onCreated, apiOrigin }: P
                                 <>
                                     <label className="block space-y-1">
                                         <span className="text-sm font-medium">
-                                            Sender name (optional)
+                                            {t('senderName')}
                                         </span>
                                         <Input
                                             value={fromName}
                                             onChange={(e) => setFromName(e.target.value)}
-                                            placeholder="Acme Support"
+                                            placeholder={t('senderNamePlaceholder')}
                                             maxLength={120}
                                         />
                                     </label>
@@ -241,21 +264,20 @@ export function AddEmailAddressWizard({ open, onClose, onCreated, apiOrigin }: P
                                             checked={defaultForReplies}
                                             onChange={(e) => setDefaultForReplies(e.target.checked)}
                                         />
-                                        Use as the default address for replies
+                                        {t('defaultForReplies')}
                                     </label>
                                 </>
                             )}
                             {receives && provider && (
                                 <div className="space-y-1 rounded-md border bg-muted/40 p-3 text-xs">
                                     <p className="font-medium">
-                                        Register this inbound webhook at {provider.name}:
+                                        {t('webhookTitle', { provider: provider.name })}
                                     </p>
                                     <code className="block break-all">{webhookUrl}</code>
-                                    {provider.inboundSecret && <p>{provider.inboundSecret}</p>}
-                                    <p>
-                                        Inbound webhooks without a valid secret are refused, so mail
-                                        only arrives once the secret is set.
-                                    </p>
+                                    {provider.inboundSecret && (
+                                        <p>{t(`inboundSecret.${provider.inboundSecret}`)}</p>
+                                    )}
+                                    <p>{t('webhookSecretRequired')}</p>
                                 </div>
                             )}
                         </div>
@@ -264,28 +286,12 @@ export function AddEmailAddressWizard({ open, onClose, onCreated, apiOrigin }: P
                     {step === 4 && created && (
                         <div className="space-y-3 text-sm">
                             <p>
-                                <strong>{created.address}</strong> was added.
+                                {t.rich('added', {
+                                    address: created.address,
+                                    strong: (chunks) => <strong>{chunks}</strong>,
+                                })}
                             </p>
-                            {sends ? (
-                                confirmationSent ? (
-                                    <p>
-                                        We emailed a confirmation link to {created.address}. Open it
-                                        and click &ldquo;Confirm this address&rdquo;. Agents can
-                                        send from it once it is confirmed. The link works for 24
-                                        hours.
-                                    </p>
-                                ) : (
-                                    <p>
-                                        Before agents can send from it, confirm you can read its
-                                        mail: we send a confirmation link to the address.
-                                    </p>
-                                )
-                            ) : (
-                                <p>
-                                    Receiving needs no confirmation. Assign the address to an agent
-                                    on the agent&apos;s inbox page to route its mail.
-                                </p>
-                            )}
+                            <p>{confirmationNote(created.address)}</p>
                         </div>
                     )}
 
@@ -303,23 +309,23 @@ export function AddEmailAddressWizard({ open, onClose, onCreated, apiOrigin }: P
                             onClick={() => setStep((step - 1) as Step)}
                             disabled={isPending}
                         >
-                            Back
+                            {t('back')}
                         </Button>
                     )}
-                    {step === 1 && <Button onClick={() => setStep(2)}>Next</Button>}
+                    {step === 1 && <Button onClick={() => setStep(2)}>{t('next')}</Button>}
                     {step === 2 && (
                         <Button onClick={() => setStep(3)} disabled={!pluginId}>
-                            Next
+                            {t('next')}
                         </Button>
                     )}
                     {step === 3 && (
                         <Button onClick={create} disabled={isPending || !address.trim()}>
-                            {isPending ? 'Adding…' : 'Add address'}
+                            {addLabel}
                         </Button>
                     )}
                     {step === 4 && sends && !confirmationSent && (
                         <Button onClick={sendConfirmation} disabled={isPending}>
-                            {isPending ? 'Sending…' : 'Send confirmation email'}
+                            {sendLabel}
                         </Button>
                     )}
                     {step === 4 && (
@@ -327,7 +333,7 @@ export function AddEmailAddressWizard({ open, onClose, onCreated, apiOrigin }: P
                             variant={sends && !confirmationSent ? 'secondary' : 'primary'}
                             onClick={close}
                         >
-                            {sends && !confirmationSent ? 'Later' : 'Done'}
+                            {closeLabel}
                         </Button>
                     )}
                 </DialogFooter>

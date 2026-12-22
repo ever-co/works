@@ -280,7 +280,7 @@ const Select = React.forwardRef<HTMLButtonElement, SelectProps>(
                         )}
                         <span
                             className={cn(
-                                'truncate leading-none',
+                                'truncate leading-normal',
                                 selected
                                     ? 'text-text dark:text-text-dark'
                                     : 'text-text-muted dark:text-text-muted-dark',

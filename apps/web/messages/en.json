@@ -2058,6 +2058,7 @@
                     "runAlreadyStarting": "A run of this Agent is already starting.",
                     "runBusy": "Too many runs are in progress right now. Try again in a moment.",
                     "runFailed": "Couldn't start the run. Try again.",
+                    "runRefused": "The run couldn't start. Check that the Agent is active and read any notice at the top of the page.",
                     "runReasonPaused": "Resume the Agent to run it now.",
                     "runReasonDraft": "Activate the Agent to run it now.",
                     "runReasonRunning": "A run is in progress. Follow it on the Activity tab.",
@@ -2665,6 +2666,9 @@
                 "browse": "Browse",
                 "uploading": "Uploading…",
                 "detach": "Detach",
+                "openFile": "Open {filename}",
+                "detachFile": "Detach {filename}",
+                "detachFailed": "Detach failed",
                 "attachmentsWorkOnly": "Attachments are only available on Work-scoped tasks. Pick a Work in the Details panel to attach files.",
                 "workNone": "No Work (Workspace)",
                 "workPlaceholder": "Select a Work…",
@@ -12955,6 +12959,68 @@
             "configureDeployProvider": "Configure Deploy Provider",
             "deployConfigured": "Deploy provider configured ({provider})",
             "opened": "Opened",
+            "toolLabels": {
+                "listWorks": "Fetching works",
+                "getWorkDetails": "Loading work",
+                "getStats": "Loading stats",
+                "getWorkItemsSummary": "Loading items summary",
+                "getWorkConfig": "Loading config",
+                "getGenerationHistory": "Loading history",
+                "getScheduleStatus": "Checking schedule",
+                "syncWork": "Syncing work",
+                "checkGitConnection": "Checking git",
+                "checkDeployConnection": "Checking deploy",
+                "listGitProviders": "Checking providers",
+                "listAvailablePipelines": "Loading pipelines",
+                "createWorkManual": "Creating work",
+                "createWorkWithAI": "Creating work with AI",
+                "importWork": "Importing work",
+                "analyzeImportSource": "Analyzing repository",
+                "inspectAppSource": "Checking repository",
+                "updateWork": "Updating work",
+                "deleteWork": "Deleting work",
+                "addItem": "Adding item",
+                "removeItem": "Removing item",
+                "updateItem": "Updating item",
+                "generateItems": "Starting generation",
+                "checkItemHealth": "Checking item health",
+                "regenerateMarkdown": "Regenerating markdown",
+                "deployWork": "Deploying",
+                "checkDeploymentStatus": "Checking deployment",
+                "listDomains": "Loading domains",
+                "setSchedule": "Updating schedule",
+                "runScheduleNow": "Running schedule",
+                "cancelSchedule": "Cancelling schedule",
+                "webSearch": "Searching the web",
+                "getUserInfo": "Loading user profile",
+                "suggestWorks": "Researching ideas for new works",
+                "navigate": "Navigating",
+                "reloadPage": "Refreshing"
+            },
+            "toolFailed": "{label} failed",
+            "toolFailedWithError": "{label} failed: {error}",
+            "connectFailed": "Failed to connect",
+            "confirmCard": {
+                "title": "Confirm this action",
+                "destructive": "This can’t be undone.",
+                "privileged": "This changes what your agents can do, know or are told.",
+                "confirm": "Confirm",
+                "cancel": "Cancel",
+                "confirming": "Confirming…",
+                "cancelled": "Cancelled"
+            },
+            "searchResults": {
+                "unavailable": "Search unavailable",
+                "configure": "Configure search provider",
+                "noResults": "No results found",
+                "moreResults": "{count, plural, one {+# more result} other {+# more results}}"
+            },
+            "inCanvas": "in canvas",
+            "stats": {
+                "works": "Works",
+                "items": "Items",
+                "websites": "Websites"
+            },
             "historyEmpty": "No conversations yet. Ask Ever SI something to start one.",
             "historyUntitled": "Untitled conversation",
             "historyToday": "Today",
@@ -15005,6 +15071,54 @@
                 "description": "Agents assigned to it stop sending and receiving through it. Its message history is removed with it. To keep the history, disable the address instead.",
                 "cancel": "Cancel",
                 "confirm": "Remove"
+            },
+            "wizard": {
+                "title": "Add an email address",
+                "step": "Step {step} of 4",
+                "directionQuestion": "What is this address for?",
+                "directions": {
+                    "outbound": {
+                        "label": "Send",
+                        "hint": "Agents send email from this address."
+                    },
+                    "inbound": {
+                        "label": "Receive",
+                        "hint": "Email to this address reaches an agent."
+                    },
+                    "both": {
+                        "label": "Send and receive",
+                        "hint": "One mailbox for both."
+                    }
+                },
+                "providerQuestion": "Which provider handles it?",
+                "receivingNote": {
+                    "inbound": "Only {providers} can receive mail. The chosen provider's plugin must be enabled and configured under Settings → Plugins.",
+                    "both": "Only {providers} can send and receive mail. The chosen provider's plugin must be enabled and configured under Settings → Plugins."
+                },
+                "address": "Email address",
+                "addressPlaceholder": "agents@your-domain.com",
+                "senderName": "Sender name (optional)",
+                "senderNamePlaceholder": "Acme Support",
+                "defaultForReplies": "Use as the default address for replies",
+                "webhookTitle": "Register this inbound webhook at {provider}:",
+                "webhookSecretRequired": "Inbound webhooks without a valid secret are refused, so mail only arrives once the secret is set.",
+                "inboundSecret": {
+                    "postmark": "Set the Postmark plugin's \"Inbound webhook secret\" (Settings → Plugins) and register the URL with it as Basic auth: https://postmark:'<'secret>@…",
+                    "mailgun": "Set the Mailgun plugin's \"Webhook signing key\" (Settings → Plugins) and point a Mailgun route's forward() at the URL.",
+                    "everEmailRouter": "Use an address on the router domain: @ever.email unless the operator set EVER_EMAIL_DOMAIN (one owner per mailbox). The shared router already posts to this URL once the operator sets EVER_EMAIL_ROUTER_SECRET; there is nothing to register yourself."
+                },
+                "invalidAddress": "Enter a valid email address.",
+                "added": "<strong>{address}</strong> was added.",
+                "confirmationSent": "We emailed a confirmation link to {address}. Open it and click “{action}”. Agents can send from it once it is confirmed. The link works for 24 hours.",
+                "beforeConfirm": "Before agents can send from it, confirm you can read its mail: we send a confirmation link to the address.",
+                "receivingOnly": "Receiving needs no confirmation. Assign the address to an agent on the agent's inbox page to route its mail.",
+                "back": "Back",
+                "next": "Next",
+                "adding": "Adding…",
+                "sending": "Sending…",
+                "sendConfirmation": "Send confirmation email",
+                "later": "Later",
+                "done": "Done"
             }
         },
         "channels": {
@@ -18583,8 +18697,42 @@
         }
     },
     "claim": {
+        "metaTitle": "Claim invitation",
+        "page": {
+            "unavailableTitle": "Invitation unavailable",
+            "ownerClaimTitle": "Claim ownership of {workName}",
+            "inviteTitle": "You're invited to {workName}",
+            "signInAs": "Sign in with the account linked to <account>@{username}</account> to accept.",
+            "roleOnAccept": "Role on accept: <value>{role}</value>",
+            "upstream": "Upstream: <link>{url}</link>",
+            "expires": "Expires {date}"
+        },
+        "form": {
+            "accepted": "Invitation accepted",
+            "transferPending": "The repository transfer is pending. Accept it on your git provider to finish handover.",
+            "openTransferPage": "Open transfer page →",
+            "transferCompleted": "Repository transfer completed.",
+            "transferFailed": "The repository transfer attempt failed. The invitation is recorded — contact the inviter to retry.",
+            "accessGranted": "You now have access to <link>{workName}</link>.",
+            "keptRepositories": "{count, plural, one {This repository was not transferred and stays where it is:} other {These repositories were not transferred and stay where they are:}}",
+            "noReason": "No reason was given.",
+            "goToWork": "Go to {workName} →",
+            "accepting": "Accepting…",
+            "acceptAndTransfer": "Accept and start transfer",
+            "accept": "Accept invitation",
+            "transferNote": "Accepting will initiate the repository transfer. You may need to confirm on your git provider afterward."
+        },
         "errors": {
-            "outsideOrganization": "This Work belongs to an organization you are not part of, so it cannot move to your account. Ask the person who invited you to add you to the Work as a manager instead."
+            "outsideOrganization": "This Work belongs to an organization you are not part of, so it cannot move to your account. Ask the person who invited you to add you to the Work as a manager instead.",
+            "notFound": "This invitation link is invalid.",
+            "revoked": "This invitation has been revoked.",
+            "alreadyAccepted": "This invitation has already been accepted.",
+            "expired": "This invitation has expired.",
+            "invalidToken": "The token is malformed.",
+            "loadFailed": "We could not load this invitation. Try the link again later.",
+            "mismatch": "The signed-in account does not match the recipient on this invitation.",
+            "stateChanged": "Someone else just accepted or revoked this invitation.",
+            "claimFailed": "We could not complete the claim. Please try again."
         }
     }
 }

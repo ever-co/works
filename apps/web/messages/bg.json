@@ -699,7 +699,7 @@
             "title": "Inbox",
             "subtitle": "Questions, approvals and notices your agents and works sent you.",
             "unreadCount": "{count} unread",
-            "unreadDot": "Unread",
+            "unreadDot": "Непрочетено",
             "tabs": {
                 "active": "Active",
                 "archived": "Archived"
@@ -1175,10 +1175,12 @@
                 "skills": "Умения",
                 "budgets": "Бюджети",
                 "settings": "Настройки",
-                "terminal": "Terminal",
-                "collaborators": "Collaborators",
-                "mcpServers": "MCP Servers",
-                "capabilities": "Възможности"
+                "terminal": "Терминал",
+                "collaborators": "Сътрудници",
+                "mcpServers": "MCP сървъри",
+                "capabilities": "Възможности",
+                "computer": "Компютър",
+                "inbox": "Входящи"
             },
             "newDialog": {
                 "title": "Нов Агент",
@@ -1240,6 +1242,7 @@
                     "runAlreadyStarting": "Изпълнение на този агент вече се стартира.",
                     "runBusy": "В момента има твърде много изпълнения. Опитайте отново след малко.",
                     "runFailed": "Изпълнението не можа да започне. Опитайте отново.",
+                    "runRefused": "Изпълнението не можа да започне. Проверете дали агентът е активен и прочетете съобщенията в горната част на страницата.",
                     "runReasonPaused": "Възобновете агента, за да го стартирате сега.",
                     "runReasonDraft": "Активирайте агента, за да го стартирате сега.",
                     "runReasonRunning": "Има изпълнение в ход. Следете го в раздела Активност.",
@@ -1675,6 +1678,9 @@
                 "browse": "Прегледай",
                 "uploading": "Качване...",
                 "detach": "Премахни",
+                "openFile": "Отвори {filename}",
+                "detachFile": "Премахни {filename}",
+                "detachFailed": "Премахването не успя",
                 "attachmentsWorkOnly": "Прикачените файлове са налични само за задачи, обвързани с Work. Изберете Work в панела с подробности, за да прикачвате файлове.",
                 "workNone": "Без Work (Workspace)",
                 "workPlaceholder": "Изберете Work…",
@@ -1981,8 +1987,8 @@
                 "buildLogs": "Build logs",
                 "deployment": "Deployment #{number}",
                 "deploymentUnnumbered": "Deployment",
-                "openBuilds": "Builds",
-                "openDeployments": "Deployments",
+                "openBuilds": "Билдове",
+                "openDeployments": "Разполагания",
                 "liveAt": "Live at {url}",
                 "chipMerged": "Merged ✓ · Waiting for a build",
                 "chipBuilding": "Build ⟳",
@@ -2044,19 +2050,19 @@
                 "openFixTask": "Open the fix Task"
             },
             "cost": {
-                "sectionTitle": "Cost",
-                "loading": "Loading cost…",
-                "unavailable": "Cost could not be read.",
-                "runs": "Runs {count} · {amount}",
-                "builds": "Builds {count} · {minutes} runner minutes ({payer})",
-                "paidByGithub": "Paid by your GitHub account",
-                "paidByEverWorks": "Billed to your workspace",
-                "unknown": "unknown",
-                "total": "Total {amount}",
-                "noRuns": "No runs yet.",
-                "runLabel": "Run {id}",
-                "receipt": "Receipt",
-                "runsTruncated": "Showing the newest {count} runs.",
+                "sectionTitle": "Разходи",
+                "loading": "Зареждане на разходите…",
+                "unavailable": "Разходите не можаха да бъдат прочетени.",
+                "runs": "Изпълнения {count} · {amount}",
+                "builds": "Билдове {count} · минути на runner: {minutes} ({payer})",
+                "paidByGithub": "плаща се от вашия акаунт в GitHub",
+                "paidByEverWorks": "таксува се към вашето работно пространство",
+                "unknown": "неизвестно",
+                "total": "Общо {amount}",
+                "noRuns": "Все още няма изпълнения.",
+                "runLabel": "Изпълнение {id}",
+                "receipt": "Разписка",
+                "runsTruncated": "Показани са последните изпълнения: {count}.",
                 "containment": {
                     "title": "Containment",
                     "lastRun": "Latest Fleet run on {node}",
@@ -2507,7 +2513,7 @@
                 "openCap": "Лимит на отворени задачи за Работа",
                 "appliesTo": "Важи за Работи, прикачени като „Подобрява“ или „Поддържа“.",
                 "noAppWork": "Прикачете App или Repository Work като „Подобрява“ или „Поддържа“, за да заведете задачи в него.",
-                "repoIsolationOff": "Настройката „Task isolation“ е изключена за прикачен Repository Work, затова в него не се завеждат задачи. Включете „Task isolation“ в настройките на този Work.",
+                "repoIsolationOff": "Настройката „Изолация на задачите“ е изключена за прикачен Repository Work, затова в него не се завеждат задачи. Включете „Изолация на задачите“ в настройките на този Work.",
                 "repoAgentCannotOpenPullRequests": "Агентът, който би изпълнявал задачите в прикачен Repository Work, няма право да прави commit и да отваря pull request-и, затова в него не се завеждат задачи. Изберете за изхода със задачи на тази мисия агент с двете права или ги дайте на агента на този Work.",
                 "repoAllowsAgentMerge": "Политиката за сливане на прикачен Repository Work позволява на агентите да сливат собствените си pull request-и, затова тази мисия не завежда задачи в него. Изключете сливането от агенти за този Work, за да може мисията да завежда задачи там.",
                 "tasksOnWorks": "Задачи в прикачените Работи",
@@ -3741,7 +3747,85 @@
                     "copyError": "Грешка при копиране в клипборда"
                 },
                 "integration": {
-                    "ownerOnly": "Само собственикът на работното пространство или администратор на организация може да създава ключове за интеграция. Администраторът управлява ключовете, които е създал."
+                    "title": "Ключове за интеграция",
+                    "subtitle": "Ключове за други системи, например Ever Gauzy. Всеки ключ е обвързан с организации, носи само областите на достъп, които предоставите, и никога не може да управлява ключове, акаунта ви или фактурирането.",
+                    "create": "Нов ключ за интеграция",
+                    "empty": "Още няма ключове за интеграция.",
+                    "ownerOnly": "Само собственикът на работното пространство или администратор на организация може да създава ключове за интеграция. Администраторът управлява ключовете, които е създал.",
+                    "kinds": {
+                        "ever-gauzy": "Ever Gauzy",
+                        "ever-si": "Ever SI",
+                        "generic": "Интеграция"
+                    },
+                    "columns": {
+                        "name": "Име",
+                        "key": "Ключ",
+                        "pins": "Организации",
+                        "scopes": "Области",
+                        "lastUsed": "Последно използван",
+                        "actions": "Действия"
+                    },
+                    "scopeCount": "{count, plural, one {# област} other {# области}}",
+                    "graceUntil": "Предишният ключ работи до {date}",
+                    "dialog": {
+                        "title": "Нов ключ за интеграция",
+                        "nameLabel": "Име",
+                        "namePlaceholder": "напр. Ever Gauzy: Acme",
+                        "descriptionLabel": "Описание (по избор)",
+                        "presetLabel": "Предварителна настройка",
+                        "presets": {
+                            "ever-gauzy": "Ever Gauzy",
+                            "custom": "Персонализирана"
+                        },
+                        "presetHint": "Предварителната настройка Ever Gauzy предоставя всички области освен създаване на организации (org:write) и изпращане на имейли (email:write). Отметнете тези две само ако са ви нужни.",
+                        "organizationsLabel": "Организации",
+                        "organizationsHint": "Ключът работи само в избраните от вас организации.",
+                        "noOrganizations": "Първо създайте организация: ключовете за интеграция се обвързват с организации.",
+                        "scopesLabel": "Области",
+                        "expirationLabel": "Изтичане",
+                        "createButton": "Създай ключ",
+                        "cancel": "Откажи",
+                        "keyCreated": "Ключът за интеграция е създаден",
+                        "keyWarning": "Копирайте този ключ сега и го поставете в другата система. Няма да можете да го видите отново.",
+                        "copy": "Копирай в клипборда",
+                        "copied": "Копирано!",
+                        "done": "Готово"
+                    },
+                    "rotate": {
+                        "action": "Смени",
+                        "title": "Смени ключа за интеграция",
+                        "description": "Нов таен ключ заменя текущия за „{name}“. Текущият таен ключ продължава да работи през гратисния период, така че можете да обновите другата система без прекъсване.",
+                        "graceLabel": "Гратисен период",
+                        "grace": {
+                            "0": "Няма (спри стария таен ключ сега)",
+                            "1": "1 час",
+                            "24": "24 часа",
+                            "72": "3 дни",
+                            "168": "7 дни"
+                        },
+                        "confirm": "Смени",
+                        "cancel": "Откажи",
+                        "rotated": "Създаден е нов таен ключ",
+                        "warning": "Копирайте новия таен ключ сега. Няма да можете да го видите отново."
+                    },
+                    "revoke": {
+                        "title": "Анулирай ключ за интеграция",
+                        "description": "Да се анулира ли „{name}“? Всички системи, които го използват, ще бъдат изключени веднага. Това действие не може да бъде отменено.",
+                        "cancel": "Откажи",
+                        "confirm": "Анулирай"
+                    },
+                    "messages": {
+                        "nameRequired": "Моля, въведете име за ключа",
+                        "organizationsRequired": "Изберете поне една организация",
+                        "scopesRequired": "Изберете поне една област",
+                        "createSuccess": "Ключът за интеграция е създаден",
+                        "createError": "Грешка при създаване на ключа за интеграция",
+                        "rotateSuccess": "Ключът е сменен",
+                        "rotateError": "Грешка при смяна на ключа",
+                        "revokeSuccess": "Ключът за интеграция е анулиран",
+                        "revokeError": "Грешка при анулиране на ключа за интеграция",
+                        "copyError": "Грешка при копиране в клипборда"
+                    }
                 }
             },
             "billing": {
@@ -5290,7 +5374,7 @@
             "generationCompleted": "Генерирането завърши успешно",
             "generationCancelled": "Генерирането беше отменено",
             "role": {
-                "owner": "Владелец",
+                "owner": "Собственик",
                 "manager": "Управител",
                 "editor": "Редактор",
                 "viewer": "Гледател"
@@ -5343,7 +5427,7 @@
                 "noMembers": "Още няма членове в екипа. Покани някого за сътрудничество.",
                 "roles": {
                     "creator": "Създател",
-                    "owner": "Владелец",
+                    "owner": "Собственик",
                     "manager": "Управител",
                     "editor": "Редактор",
                     "viewer": "Гледател"
@@ -5380,7 +5464,7 @@
                         }
                     },
                     "ownerClaim": {
-                        "label": "Владелец (прехвърляне)",
+                        "label": "Собственик (прехвърляне)",
                         "description": "Прехвърля собствеността върху работата при приемане.",
                         "usernameLabel": "Потребителско име при доставчика (напр. име в GitHub)",
                         "usernamePlaceholder": "example-user",
@@ -5762,7 +5846,7 @@
                 "title": "Информация за работата",
                 "yourRole": "Вашата роля",
                 "role": {
-                    "owner": "Владелец",
+                    "owner": "Собственик",
                     "manager": "Управител",
                     "editor": "Редактор",
                     "viewer": "Гледател"
@@ -6367,7 +6451,7 @@
                     "connectionScope": "Your GitHub connection needs permission to open pull requests. Reconnect GitHub.",
                     "notForkPusher": "Only someone whose GitHub account can push to {fork} can propose upstream.",
                     "notFork": "Only a fork can propose changes upstream. This App Work links to {upstream} instead of forking it.",
-                    "disabled": "Upstream pull requests are turned off for this workspace. An administrator can enable them.",
+                    "disabled": "Заявките към изходното хранилище са изключени за това работно пространство. Администратор може да ги включи.",
                     "sourceNotMerged": "This change has to be merged into your fork before it can be proposed upstream.",
                     "excludedPath": "This change touches {path}, which {upstream} asks contributors not to change.",
                     "secretDetected": "Something in this change looks like a secret. Remove it before proposing it upstream.",
@@ -6777,7 +6861,7 @@
                     },
                     "sourceTypes": {
                         "dataRepo": "Репозиторий с данни",
-                        "awesomeReadme": "Awesome README",
+                        "awesomeReadme": "README във формат Awesome",
                         "linkExisting": "Свързани съществуващи репозитории",
                         "worksConfig": ".works/works.yml"
                     }
@@ -7020,7 +7104,7 @@
                             "addLink": "Добави връзка",
                             "noLinks": "Няма добавени персонализирани връзки",
                             "labelPlaceholder": "Етикет на връзката",
-                            "pathPlaceholder": "/about or https://...",
+                            "pathPlaceholder": "/about или https://...",
                             "targetSelf": "Същата вкладка",
                             "targetBlank": "Нова вкладка"
                         }
@@ -7036,37 +7120,37 @@
                     "saveFailed": "Грешка при съхраняване на настройките на комитъра"
                 },
                 "activitySync": {
-                    "title": "Activity Feed sync",
-                    "subtitle": "Choose how the platform learns about user-facing events from this directory's deployed site (signups, item submissions, reports).",
-                    "defaultBadge": "default",
-                    "modeLegend": "Activity Feed sync transport",
+                    "title": "Синхронизация на потока на активността",
+                    "subtitle": "Изберете как платформата научава за събитията на потребителите от разположения сайт на този каталог (регистрации, подадени елементи, сигнали).",
+                    "defaultBadge": "по подразбиране",
+                    "modeLegend": "Начин на пренос за синхронизацията на потока на активността",
                     "modes": {
                         "pull": {
-                            "label": "Pull",
-                            "description": "Platform fetches the deployed site on demand using a per-Work HMAC secret. Requires the template to expose a `/_platform/events` endpoint."
+                            "label": "Изтегляне",
+                            "description": "Платформата извлича данни от разположения сайт при нужда с отделен HMAC таен ключ за всеки Work. Шаблонът трябва да предоставя крайна точка `/_platform/events`."
                         },
                         "push": {
-                            "label": "Push",
-                            "description": "Deployed site POSTs each event to the platform with a shared bearer token. Lighter coupling — template only needs to fire four fetch calls."
+                            "label": "Изпращане",
+                            "description": "Разположеният сайт изпраща всяко събитие към платформата чрез POST със споделен bearer токен. По-слаба обвързаност: шаблонът трябва само да изпълни четири извиквания на fetch."
                         },
                         "disabled": {
-                            "label": "Disabled",
-                            "description": "Website events are not surfaced in the feed. Platform activity-log + generation history still appear."
+                            "label": "Изключено",
+                            "description": "Събитията от уебсайта не се показват в потока. Дневникът на активността на платформата и историята на генериранията продължават да се показват."
                         }
                     },
-                    "modeUpdated": "Switched to {mode} mode",
-                    "modeUpdateFailed": "Failed to update sync mode",
+                    "modeUpdated": "Превключено към режим „{mode}“",
+                    "modeUpdateFailed": "Режимът на синхронизация не можа да бъде обновен",
                     "rotate": {
-                        "label": "Rotate sync secret",
-                        "description": "Generates a new HMAC secret. The deployed site will start using the new value only after the next deploy — redeploy required.",
-                        "action": "Rotate secret"
+                        "label": "Смяна на тайния ключ за синхронизация",
+                        "description": "Генерира нов HMAC таен ключ. Разположеният сайт ще започне да използва новата стойност едва след следващото разполагане, затова е нужно повторно разполагане.",
+                        "action": "Смяна на тайния ключ"
                     },
-                    "rotateConfirm": "Rotate the Activity Feed sync secret? The deployed site will start failing until you trigger a redeploy.",
-                    "rotateSuccess": "Secret rotated. Redeploy this directory to propagate.",
-                    "rotateFailed": "Failed to rotate sync secret",
+                    "rotateConfirm": "Да се смени ли тайният ключ за синхронизация на потока на активността? Разположеният сайт ще дава грешки, докато не стартирате повторно разполагане.",
+                    "rotateSuccess": "Тайният ключ е сменен. Разположете отново този каталог, за да го приложите.",
+                    "rotateFailed": "Тайният ключ за синхронизация не можа да бъде сменен",
                     "status": {
-                        "lastSuccess": "Last successful pull: {time}",
-                        "lastError": "Last error: {error}"
+                        "lastSuccess": "Последно успешно изтегляне: {time}",
+                        "lastError": "Последна грешка: {error}"
                     }
                 },
                 "providerRepoTitle": "Репозиторий в {provider}",
@@ -7077,42 +7161,205 @@
                 "providerRepoUpdateFailed": "Настройката на репозитория не можа да бъде обновена",
                 "providerRepoDisabledNote": "Генерирането е изключено. Съществуващият репозиторий остава непроменен — просто спира да се обновява.",
                 "taskIsolation": {
-                    "title": "Task isolation",
-                    "subtitle": "Run each isolated Task on its own branch instead of the Work's main line.",
-                    "enableLabel": "Isolate Tasks in worktree branches",
-                    "enableDescription": "When off, agents work directly against the Work's repositories. When on, each Task gets its own branch forked from the base branch.",
-                    "baseBranchLabel": "Base branch",
-                    "baseBranchDescription": "Branch Task branches fork from. Leave empty to use the repository's default branch.",
-                    "baseBranchPlaceholder": "Repository default branch",
-                    "baseBranchSave": "Save",
-                    "targetRepoLabel": "Target repository",
-                    "targetRepoWorkOutput": "Work output repository",
-                    "targetRepoLinked": "Linked repository (coming soon)",
-                    "cleanupLabel": "Branch cleanup",
-                    "cleanupOnMerge": "Delete branch when merged",
-                    "cleanupManual": "Keep branches (clean up manually)",
-                    "saved": "Task isolation settings updated",
-                    "saveFailed": "Failed to update task isolation settings"
+                    "title": "Изолация на задачите",
+                    "subtitle": "Изпълнявайте всяка изолирана задача в собствен клон вместо в основната линия на Work.",
+                    "enableLabel": "Изолиране на задачите в клонове на worktree",
+                    "enableDescription": "Когато е изключено, агентите работят директно с хранилищата на Work. Когато е включено, всяка задача получава собствен клон, отделен от базовия клон.",
+                    "baseBranchLabel": "Базов клон",
+                    "baseBranchDescription": "Клонът, от който се отделят клоновете на задачите. Оставете празно, за да се използва клонът по подразбиране на хранилището.",
+                    "baseBranchPlaceholder": "Клон по подразбиране на хранилището",
+                    "baseBranchSave": "Запазване",
+                    "targetRepoLabel": "Целево хранилище",
+                    "targetRepoWorkOutput": "Хранилище за резултатите на Work",
+                    "targetRepoLinked": "Свързано хранилище (очаквайте скоро)",
+                    "cleanupLabel": "Почистване на клонове",
+                    "cleanupOnMerge": "Изтриване на клона след сливане",
+                    "cleanupManual": "Запазване на клоновете (ръчно почистване)",
+                    "saved": "Настройките за изолация на задачите са обновени",
+                    "saveFailed": "Настройките за изолация на задачите не можаха да бъдат обновени"
+                },
+                "defaultAgent": {
+                    "title": "Агент по подразбиране",
+                    "subtitle": "Агентът, който изпълнява новите задачи на този Work, когато никой не е избрал друг: стартирането, задачите на мисия, първата итерация на цел и промените в приложението първо опитват с него.",
+                    "label": "Агент по подразбиране",
+                    "description": "Използвайте го за агент, който обслужва няколко Work. Без агент по подразбиране задачите се изпълняват от единствения агент на Work. Агент, който архивирате по-късно, се пропуска.",
+                    "none": "Без агент по подразбиране (използва се единственият агент на Work)",
+                    "ownerOnly": "Само собственикът на Work може да променя агента по подразбиране. Този агент изпълнява задачите на собственика.",
+                    "saved": "Агентът по подразбиране е обновен",
+                    "saveFailed": "Агентът по подразбиране не можа да бъде обновен"
+                },
+                "workSi": {
+                    "title": "Хостван Work SI",
+                    "feedback": {
+                        "flag": "Докладване на проблем",
+                        "privacy": "Причината и цитираните записи се изпращат на собственика на Work. Вашият въпрос и отговорът не влизат в доклада.",
+                        "incorrect": "Неправилен отговор",
+                        "stale": "Остаряла информация",
+                        "citation": "Липсващ или неправилен цитат",
+                        "send": "Изпращане на доклада",
+                        "sent": "Докладът е изпратен на собственика на Work.",
+                        "error": "Докладът не можа да бъде запазен. Попитайте отново за нов отговор.",
+                        "queue": "Преглед на докладите за отговори",
+                        "loadingError": "Текущите доклади не можаха да бъдат заредени. Презаредете версията и опитайте отново.",
+                        "saveError": "Този доклад не можа да бъде обновен. Опреснете списъка и опитайте отново.",
+                        "refresh": "Опресняване на докладите",
+                        "close": "Затваряне на докладите",
+                        "done": "Няма отворени доклади за тази версия.",
+                        "scope": "Тук се показват само докладите за активната версия. Прегледът на доклад не одобрява данни за обучение.",
+                        "reviewed": "Маркиране като прегледан",
+                        "dismissed": "Отхвърляне",
+                        "empty": "Няма цитирани записи",
+                        "work": "Work SI",
+                        "global": "Work SI и Ever SI"
+                    },
+                    "comparison": {
+                        "title": "Промени в активната версия",
+                        "summary": "нови: {added} · обновени: {changed} · без промяна: {retained} · премахнати: {removed}",
+                        "profile": "Моделът ще работи с друг профил.",
+                        "removeHint": "Всеки одобрен преди това запис, от който е махната отметката, ще бъде премахнат от Work SI. Страницата му в каталога остава публикувана.",
+                        "added": "Нов",
+                        "changed": "Обновен",
+                        "retained": "Без промяна",
+                        "stale": "Версията се промени. Презаредете текущата версия и прегледайте източниците отново."
+                    },
+                    "member": {
+                        "title": "Work SI",
+                        "question": "Въпрос за този каталог",
+                        "description": "До модела на каталога се изпраща само този въпрос. Използвайте публична информация. Заявката се отчита в квотата на Work.",
+                        "global": "Нека и Ever SI прегледа публичните доказателства",
+                        "ask": "Попитайте Work SI",
+                        "both": "Попитайте Work SI и Ever SI",
+                        "empty": "Няма одобрен запис, който да подкрепя отговор.",
+                        "sources": "Източници на каталога",
+                        "clear": "Изчистване",
+                        "error": "Версията или достъпът може да са се променили. Отворете превключвателя отново, за да проверите."
+                    },
+                    "training": {
+                        "title": "Одобрение за фино настройване",
+                        "review": "Преглед на лицензираните примери",
+                        "help": "Изберете точно кои примери услугата за обучение може да чете за този Work в рамките на до 24 часа. Одобрението не стартира обучение и не разрешава разходи.",
+                        "empty": "Няма лицензирани примери, които да съответстват на текущата версия.",
+                        "active": "{count, plural, one {# одобрен пример} other {# одобрени примера}} до {until} UTC.",
+                        "license": "Препратка към лиценза {id}",
+                        "rights": "Имам право да използвам тези примери за фино настройване на Qwen4 35B за този Work.",
+                        "receipt": "ID на одобрението {id}",
+                        "approve": "Одобряване на {count, plural, one {# пример} other {# примера}}",
+                        "stage": {
+                            "preparing": "Подготовка на обучението",
+                            "running": "Обучението е в ход",
+                            "review": "Резултатът от обучението изисква преглед",
+                            "registered": "Моделът е регистриран за преглед",
+                            "cancelled": "Обучението е отменено",
+                            "stopped": "Обучението е спряно",
+                            "expired": "Регистрацията на модела е изтекла"
+                        },
+                        "provider": {
+                            "customer": "Инфраструктура на клиента",
+                            "local": "Собствена инфраструктура",
+                            "tinker": "Tinker",
+                            "runpod": "RunPod"
+                        },
+                        "trial": "{provider} · Опит {attempt, number}",
+                        "reserved": "Резервирани изчислителни единици: {units} · Цената предстои",
+                        "measured": "Използвани изчислителни единици: {units} · {cost}",
+                        "wiped": "Временните файлове от обучението са изчистени",
+                        "wipePending": "Почистването на временните файлове не е потвърдено",
+                        "unavailable": "Няма потвърдена информация за обучението по това одобрение",
+                        "refresh": "Проверка на напредъка на обучението",
+                        "withdrawHint": "Оттеглянето блокира бъдещото четене. То не може да изтрие копия, които услугата за обучение вече е получила.",
+                        "withdraw": "Оттегляне на одобрението за обучение",
+                        "withdrawn": "Одобрението за обучение е оттеглено.",
+                        "error": "Текущото одобрение не можа да бъде проверено. Презаредете модела и прегледайте достъпа, преди да опитате отново."
+                    },
+                    "readyHint": "Прегледайте източниците си и активирайте модел по-горе, за да свържете този каталог.",
+                    "draftTitle": "Чернова на запис с Work SI",
+                    "discoverable": "Докато чатът на Work SI е включен, всеки може да получи списък с тези записи чрез публичния поток на каталога.",
+                    "pipeline": "Конвейер за генериране",
+                    "standard": "Стандартен · един опит",
+                    "agent": "Агент · разрешена е една корекция",
+                    "decisionError": "Прегледът не можа да бъде записан. Проверете достъпа си и текущата версия.",
+                    "rejectDraft": "Отхвърляне на черновата",
+                    "rejected": "Черновата е отхвърлена. Не е добавен елемент.",
+                    "excerpt": "Поставете 30–6000 знака от публичния източник. Work SI получава този текст и HTTPS адреса по-горе. Премахнете личните данни и използвайте адрес без параметри на заявката.",
+                    "draftAction": "Генериране на чернова",
+                    "draftError": "Не беше създадена чернова. Проверете източника, потърсете дубликат и се уверете, че този Work има активен модел.",
+                    "applyDraft": "Използване на това име и описание",
+                    "manage": "Управление на модела и източниците",
+                    "profile": "Одобрена инфраструктура",
+                    "review": "Преглед на източниците на каталога",
+                    "active": "{count, plural, one {# одобрен елемент} other {# одобрени елемента}} · {remaining, plural, one {остава # заявка} other {остават # заявки}}",
+                    "approve": "Одобрявайте само публична информация. Посетителите виждат избрания текст. Активирането на модел може да доведе до разходи за изчисления и позволява до {limit} заявки за тази версия. То не стартира обучение.",
+                    "all": "Избиране на всички елементи ({count})",
+                    "empty": "Не са намерени подходящи елементи на каталога.",
+                    "activate": "Активиране с {count, plural, one {# елемент} other {# елемента}}",
+                    "check": "Проверка на готовността на модела",
+                    "pending": "Моделът се стартира. Предишната версия остава активна, докато новият модел не е готов.",
+                    "published": "Версията е активна. Изберете Work SI като услуга за чат и запазете настройките на чата, за да го покажете на посетителите.",
+                    "revoke": "Отмяна на версията",
+                    "confirmRevoke": "Да се спре ли незабавно обслужването на текущата версия? Разположението на чата ще остане запазено.",
+                    "revokeNow": "Спиране на обслужването",
+                    "cancel": "Отказ",
+                    "revoked": "Версията е отменена. Изключете чата или изберете друга услуга, преди да публикувате сайта.",
+                    "error": "Заявката не можа да бъде изпълнена. Презаредете текущата версия и прегледайте източниците отново.",
+                    "reload": "Презареждане"
+                },
+                "directoryChat": {
+                    "title": "AI чат на каталога",
+                    "subtitle": "Изберете кой отговаря на посетителите и къде се показва чатът в този каталог.",
+                    "visibility": "Показване на чата на посетителите",
+                    "on": "Включено",
+                    "off": "Изключено",
+                    "inherit": "Този сайт следва настройката по подразбиране на шаблона. Изберете „Включено“ или „Изключено“, за да я промените.",
+                    "offHelp": "Посетителите все още могат да търсят в каталога. Оформлението на чата ви е запазено за по-късно.",
+                    "connection": "Услуга за чат",
+                    "work-si": "Work SI за този Work",
+                    "custom": "Собствен хостван Work SI или потребителска крайна точка",
+                    "template": "Доставчик на шаблона Classic",
+                    "available": "Този Work има публична крайна точка на Work SI.",
+                    "unavailable": "На този Work не е присвоена публична крайна точка на Work SI. Помолете администратора си да присвои такава или изберете собствена хоствана услуга.",
+                    "changed": "Присвоената крайна точка на Work SI се промени. Запазете, за да обновите каталога.",
+                    "nativeHelp": "Шаблонът Classic се нуждае от собствен ключ за AI доставчик на сървъра на уебсайта.",
+                    "endpoint": "Публична крайна точка на чата",
+                    "required": "Въведете публична крайна точка на чата, за да включите чата. Никога не добавяйте ключ или токен.",
+                    "endpointHelp": "Посетителите изпращат въпроси директно на този адрес. Използвайте HTTPS или път в този сайт. Никога не добавяйте ключ или токен.",
+                    "invalid": "Въведете публичен HTTPS адрес или път, започващ с една наклонена черта. Пропуснете идентификационни данни, низове на заявка и фрагменти.",
+                    "placement": "Позиция на чата",
+                    "sidebar-left": "Лява странична лента",
+                    "sidebar-right": "Дясна странична лента",
+                    "floating-left": "Долу вляво",
+                    "floating-right": "Долу вдясно",
+                    "page": "Цяла страница",
+                    "canvas": "Чат и платно",
+                    "classicLayouts": "Още оформления на Classic",
+                    "floating": "Плаващ",
+                    "sidebar": "Странична лента",
+                    "hero-takeover": "Вместо главния раздел",
+                    "loadFailed": "Настройките на чата за този Work не можаха да бъдат прочетени.",
+                    "unsupported": "Избраният шаблон на уебсайта не поддържа чат в каталога.",
+                    "retry": "Опитайте отново",
+                    "save": "Запазване на настройките на чата",
+                    "saved": "Настройките на чата са запазени. Промяната се показва, когато каталогът се опресни или бъде разположен отново.",
+                    "saveFailed": "Настройките на чата не можаха да бъдат запазени. Проверете връзката и опитайте отново."
                 },
                 "qualityGates": {
-                    "title": "Quality gates",
-                    "subtitle": "Default acceptance checks agent-executed Tasks under this Work must pass before opening a pull request.",
-                    "saved": "Quality gates settings saved",
-                    "saveFailed": "Failed to save quality gates settings",
-                    "policyLabel": "Checks policy",
+                    "title": "Контролни точки за качество",
+                    "subtitle": "Приемни проверки по подразбиране, които изпълняваните от агенти задачи в този Work трябва да преминат, преди да отворят pull request.",
+                    "saved": "Настройките на контролните точки за качество са запазени",
+                    "saveFailed": "Настройките на контролните точки за качество не можаха да бъдат запазени",
+                    "policyLabel": "Правила за проверките",
                     "policyHint": {
-                        "off": "Checks never run. Existing behavior — the gate is disabled for this Work.",
-                        "warn": "Checks run and report, but a red gate does not block the Task.",
-                        "required": "A red or skipped gate blocks the Task from opening a pull request."
+                        "off": "Проверките никога не се изпълняват. Досегашно поведение: контролната точка е изключена за този Work.",
+                        "warn": "Проверките се изпълняват и докладват, но червена контролна точка не блокира задачата.",
+                        "required": "Червена или пропусната контролна точка не позволява на задачата да отвори pull request."
                     },
-                    "policyOff": "Off — never run checks",
-                    "policyWarn": "Warn — run and report only",
-                    "policyRequired": "Required — red blocks",
-                    "maxAttemptsLabel": "Max gate attempts",
-                    "maxAttemptsDescription": "How many times a run may retry after a red gate before it gives up and asks for help (1–5).",
-                    "defaultsLabel": "Default checks",
-                    "defaultsDescription": "Inherited by every Task under this Work. A Task check with the same id overrides its default.",
-                    "defaultsSave": "Save default checks",
+                    "policyOff": "Изключено: проверките никога не се изпълняват",
+                    "policyWarn": "Предупреждение: само изпълнение и доклад",
+                    "policyRequired": "Задължително: червеното блокира",
+                    "maxAttemptsLabel": "Максимален брой опити за контролна точка",
+                    "maxAttemptsDescription": "Колко пъти едно изпълнение може да опита отново след червена контролна точка, преди да се откаже и да поиска помощ (1–5).",
+                    "defaultsLabel": "Проверки по подразбиране",
+                    "defaultsDescription": "Наследяват се от всяка задача в този Work. Проверка на задача със същия id замества тази по подразбиране.",
+                    "defaultsSave": "Запазване на проверките по подразбиране",
                     "appChecks": {
                         "title": "App checks on your machines",
                         "subtitle": "The checks this app's App spec declares. A Fleet node runs a check only once you admit its exact command for your machines; until then it is reported Not admitted and the gate is never green because of it.",
@@ -7130,39 +7377,39 @@
                     }
                 },
                 "externalRefs": {
-                    "title": "Ingest routing claims",
-                    "subtitle": "Claim the external containers whose events belong to this Work. Ingested events carrying one of these identifiers are routed here instead of staying account-wide. Repositories are not listed — repository events already route through the repositories this Work declares.",
-                    "add": "Add",
-                    "save": "Save claims",
-                    "saved": "Routing claims saved",
-                    "saveFailed": "Could not save the routing claims",
-                    "remove": "Remove {id}",
+                    "title": "Присвоявания за маршрутизиране на входящи събития",
+                    "subtitle": "Присвоете на този Work външните контейнери, чиито събития принадлежат на него. Получените събития с един от тези идентификатори се насочват тук, вместо да остават на ниво целия акаунт. Хранилищата не са изброени: събитията от хранилища вече се насочват чрез хранилищата, които този Work декларира.",
+                    "add": "Добавяне",
+                    "save": "Запазване на присвояванията",
+                    "saved": "Присвояванията за маршрутизиране са запазени",
+                    "saveFailed": "Присвояванията за маршрутизиране не можаха да бъдат запазени",
+                    "remove": "Премахване на {id}",
                     "kinds": {
                         "chat-channel": {
-                            "label": "Chat channels",
-                            "helper": "Chat channel IDs whose messages belong to this Work (for example a Slack channel id like C0123456789).",
+                            "label": "Канали за чат",
+                            "helper": "ID на канали за чат, чиито съобщения принадлежат на този Work (например id на канал в Slack като C0123456789).",
                             "placeholder": "C0123456789"
                         },
                         "tracker-team": {
-                            "label": "Tracker teams",
-                            "helper": "Issue-tracker team keys whose issues belong to this Work (for example the team identifier ENG).",
+                            "label": "Екипи в тракера",
+                            "helper": "Ключове на екипи в системата за проследяване на тикети, чиито тикети принадлежат на този Work (например идентификаторът на екипа ENG).",
                             "placeholder": "ENG"
                         },
                         "doc-database": {
-                            "label": "Doc databases",
-                            "helper": "Document database IDs whose pages belong to this Work (for example a wiki or docs database id).",
+                            "label": "Бази с документи",
+                            "helper": "ID на бази данни с документи, чиито страници принадлежат на този Work (например id на база данни за уики или документация).",
                             "placeholder": "db_2f19c4a7"
                         },
                         "meeting": {
-                            "label": "Meetings",
-                            "helper": "Recurring meeting IDs whose transcripts and notes belong to this Work.",
+                            "label": "Срещи",
+                            "helper": "ID на повтарящи се срещи, чиито стенограми и бележки принадлежат на този Work.",
                             "placeholder": "meeting-8891"
                         }
                     },
                     "errors": {
-                        "duplicate": "That identifier is already claimed under this kind.",
-                        "tooLong": "Identifiers can be at most {max} characters.",
-                        "tooMany": "At most {max} identifiers per kind."
+                        "duplicate": "Този идентификатор вече е присвоен за този вид.",
+                        "tooLong": "Идентификаторите могат да бъдат най-много {max} знака.",
+                        "tooMany": "Най-много {max} идентификатора за вид."
                     }
                 }
             },
@@ -7357,12 +7604,12 @@
                 }
             },
             "kb": {
-                "title": "Knowledge Base",
-                "subtitle": "Per-Work institutional context — documents that ground generation and conversations.",
+                "title": "База знания",
+                "subtitle": "Институционален контекст за всеки Work: документи, на които се основават генерирането и разговорите.",
                 "panes": {
                     "tree": {
-                        "title": "Documents",
-                        "empty": "Document tree appears here once you upload or create a KB document.",
+                        "title": "Документи",
+                        "empty": "Дървото с документи ще се появи тук, след като качите или създадете документ в базата знания.",
                         "inheritedSection": {
                             "title": "Наследени от организацията",
                             "description": "Документи само за четене, притежавани от вашата организация. Отворете един, за да го прегледате или замените локално.",
@@ -7370,26 +7617,26 @@
                         }
                     },
                     "editor": {
-                        "title": "Editor",
-                        "empty": "Select a document on the left to view or edit it. Drag a file anywhere to upload."
+                        "title": "Редактор",
+                        "empty": "Изберете документ отляво, за да го прегледате или редактирате. Плъзнете файл където и да е, за да го качите."
                     },
                     "ai": {
                         "title": "Агент на работното пространство",
-                        "empty": "Conversation with the workspace agent will appear here. Use @kb:path to ground replies."
+                        "empty": "Разговорът с агента на работното пространство ще се появи тук. Използвайте @kb:path, за да основавате отговорите на базата знания."
                     }
                 },
                 "classes": {
-                    "brand": "Brand",
-                    "legal": "Legal",
+                    "brand": "Марка",
+                    "legal": "Правни",
                     "seo": "SEO",
-                    "style": "Style",
-                    "glossary": "Glossary",
-                    "competitors": "Competitors",
-                    "personas": "Personas",
-                    "research": "Research",
-                    "output": "Outputs",
-                    "freeform": "Freeform",
-                    "decision": "Decision"
+                    "style": "Стил",
+                    "glossary": "Речник",
+                    "competitors": "Конкуренти",
+                    "personas": "Персони",
+                    "research": "Проучвания",
+                    "output": "Резултати",
+                    "freeform": "Свободна форма",
+                    "decision": "Решения"
                 },
                 "inherited": {
                     "bannerLabel": "Известие за наследен документ",
@@ -7401,171 +7648,171 @@
                     "overrideErrorFallback": "Неуспешно форкване на наследения документ. Опитайте отново или презаредете страницата."
                 },
                 "status": {
-                    "draft": "Draft",
-                    "active": "Active",
-                    "archived": "Archived"
+                    "draft": "Чернова",
+                    "active": "Активен",
+                    "archived": "Архивиран"
                 },
                 "lock": {
-                    "full": "Locked",
-                    "additions-only": "Additions only"
+                    "full": "Заключен",
+                    "additions-only": "Само добавяне"
                 },
                 "document": {
-                    "emptyBody": "This document has no body yet.",
-                    "tagsLabel": "Tags"
+                    "emptyBody": "Този документ все още няма съдържание.",
+                    "tagsLabel": "Етикети"
                 },
                 "editor": {
-                    "save": "Save",
-                    "saving": "Saving…",
-                    "saved": "Saved",
-                    "error": "Save failed",
-                    "idle": "Idle",
-                    "dirty": "Unsaved changes…",
-                    "placeholder": "Start typing to add content…",
-                    "additionsOnlyBanner": "Additions-only lock — appending new content is OK, but edits or deletions to existing lines will be rejected by the server."
+                    "save": "Запази",
+                    "saving": "Запазване…",
+                    "saved": "Запазено",
+                    "error": "Неуспешно запазване",
+                    "idle": "Без промени",
+                    "dirty": "Незапазени промени…",
+                    "placeholder": "Започнете да пишете, за да добавите съдържание…",
+                    "additionsOnlyBanner": "Заключване „само добавяне“: можете да добавяте ново съдържание в края, но сървърът ще отхвърли редакции или изтривания на съществуващи редове."
                 },
                 "lockControls": {
-                    "lock": "Lock",
-                    "unlock": "Unlock",
-                    "modeLabel": "Lock mode"
+                    "lock": "Заключи",
+                    "unlock": "Отключи",
+                    "modeLabel": "Режим на заключване"
                 },
                 "upload": {
-                    "title": "Upload to Knowledge Base",
-                    "hint": "Drag & drop files here, or click Browse. Markdown, HTML, PDF, DOCX, XLSX, CSV/TSV, and PPTX are extracted automatically.",
-                    "browse": "Browse files",
-                    "dismiss": "Dismiss",
+                    "title": "Качване в базата знания",
+                    "hint": "Плъзнете и пуснете файлове тук или натиснете „Избери файлове“. Съдържанието на Markdown, HTML, PDF, DOCX, XLSX, CSV/TSV и PPTX се извлича автоматично.",
+                    "browse": "Избери файлове",
+                    "dismiss": "Затвори",
                     "status": {
-                        "queued": "Queued",
-                        "uploading": "Uploading",
-                        "succeeded": "Uploaded",
-                        "failed": "Failed"
+                        "queued": "В опашка",
+                        "uploading": "Качване",
+                        "succeeded": "Качен",
+                        "failed": "Неуспешно"
                     }
                 },
                 "classify": {
-                    "title": "Classify upload",
-                    "subtitle": "Pick the document class, optional description, and tags. Per-file titles are editable below.",
-                    "classLabel": "Document class",
-                    "descriptionLabel": "Description (optional)",
-                    "tagsLabel": "Tags",
-                    "tagsPlaceholder": "Type to search or add a tag, Enter to confirm",
-                    "tagsFetchFailed": "Could not load existing tags ({error}). You can still type new tags.",
-                    "titleLabel": "Title",
-                    "removeTag": "Remove tag {tag}",
-                    "cancel": "Cancel",
-                    "confirm": "Upload {count, plural, one {# file} other {# files}}"
+                    "title": "Класифициране на качването",
+                    "subtitle": "Изберете клас на документа, незадължително описание и етикети. Заглавията на отделните файлове могат да се редактират по-долу.",
+                    "classLabel": "Клас на документа",
+                    "descriptionLabel": "Описание (по избор)",
+                    "tagsLabel": "Етикети",
+                    "tagsPlaceholder": "Пишете, за да търсите или добавите етикет, Enter за потвърждение",
+                    "tagsFetchFailed": "Съществуващите етикети не можаха да се заредят ({error}). Все пак можете да въвеждате нови етикети.",
+                    "titleLabel": "Заглавие",
+                    "removeTag": "Премахни етикета {tag}",
+                    "cancel": "Отказ",
+                    "confirm": "Качи {count, plural, one {# файл} other {# файла}}"
                 },
                 "pdf": {
-                    "label": "PDF viewer",
-                    "tooLargeTitle": "PDF too large to preview inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download and view in your local PDF reader.",
-                    "download": "Download PDF"
+                    "label": "Преглед на PDF",
+                    "tooLargeTitle": "PDF файлът е твърде голям за вграден преглед",
+                    "tooLargeBody": "Този файл е {size}, над лимита за вграден преглед от {cap}. Натиснете, за да го изтеглите и отворите в локалната си програма за PDF.",
+                    "download": "Изтегли PDF"
                 },
                 "docx": {
-                    "label": "DOCX viewer",
-                    "loading": "Rendering Word document…",
-                    "renderFailed": "Could not render this DOCX inline ({error}).",
-                    "tooLargeTitle": "DOCX too large to preview inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download and open in Word.",
-                    "download": "Download DOCX"
+                    "label": "Преглед на DOCX",
+                    "loading": "Изобразяване на документа на Word…",
+                    "renderFailed": "Този DOCX файл не може да се покаже тук ({error}).",
+                    "tooLargeTitle": "DOCX файлът е твърде голям за вграден преглед",
+                    "tooLargeBody": "Този файл е {size}, над лимита за вграден преглед от {cap}. Натиснете, за да го изтеглите и отворите в Word.",
+                    "download": "Изтегли DOCX"
                 },
                 "xlsx": {
-                    "label": "Spreadsheet viewer",
-                    "loading": "Rendering spreadsheet…",
-                    "renderFailed": "Could not render this XLSX inline ({error}).",
-                    "tooLargeTitle": "Spreadsheet too large to preview inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download and open in Excel.",
-                    "download": "Download XLSX",
-                    "sheetTabsLabel": "Worksheet tabs",
-                    "truncated": "Showing first {cap} of {total} rows. Download the file to see the rest.",
-                    "emptyWorkbook": "Workbook has no worksheets"
+                    "label": "Преглед на таблици",
+                    "loading": "Изобразяване на таблицата…",
+                    "renderFailed": "Този XLSX файл не може да се покаже тук ({error}).",
+                    "tooLargeTitle": "Таблицата е твърде голяма за вграден преглед",
+                    "tooLargeBody": "Този файл е {size}, над лимита за вграден преглед от {cap}. Натиснете, за да го изтеглите и отворите в Excel.",
+                    "download": "Изтегли XLSX",
+                    "sheetTabsLabel": "Раздели на листовете",
+                    "truncated": "Показани са първите {cap} от {total} реда. Изтеглете файла, за да видите останалите.",
+                    "emptyWorkbook": "Работната книга няма листове"
                 },
                 "image": {
-                    "label": "Image viewer",
-                    "tooLargeTitle": "Image too large to preview inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download.",
-                    "download": "Download image"
+                    "label": "Преглед на изображения",
+                    "tooLargeTitle": "Изображението е твърде голямо за вграден преглед",
+                    "tooLargeBody": "Този файл е {size}, над лимита за вграден преглед от {cap}. Натиснете, за да го изтеглите.",
+                    "download": "Изтегли изображението"
                 },
                 "video": {
-                    "label": "Video viewer",
-                    "tooLargeTitle": "Video too large to stream inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download and play locally.",
-                    "download": "Download video",
-                    "unsupported": "Your browser does not support inline video playback."
+                    "label": "Преглед на видео",
+                    "tooLargeTitle": "Видеото е твърде голямо за вградено възпроизвеждане",
+                    "tooLargeBody": "Този файл е {size}, над лимита за вградено възпроизвеждане от {cap}. Натиснете, за да го изтеглите и пуснете локално.",
+                    "download": "Изтегли видеото",
+                    "unsupported": "Браузърът ви не поддържа вградено възпроизвеждане на видео."
                 },
                 "audio": {
-                    "label": "Audio viewer",
-                    "tooLargeTitle": "Audio too large to stream inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download and play locally.",
-                    "download": "Download audio",
-                    "unsupported": "Your browser does not support inline audio playback."
+                    "label": "Преглед на аудио",
+                    "tooLargeTitle": "Аудиото е твърде голямо за вградено възпроизвеждане",
+                    "tooLargeBody": "Този файл е {size}, над лимита за вградено възпроизвеждане от {cap}. Натиснете, за да го изтеглите и пуснете локално.",
+                    "download": "Изтегли аудиото",
+                    "unsupported": "Браузърът ви не поддържа вградено възпроизвеждане на аудио."
                 },
                 "search": {
-                    "triggerLabel": "Search KB…",
-                    "dialogLabel": "Knowledge Base search",
-                    "inputLabel": "Search query",
-                    "placeholder": "Type to search documents…",
-                    "hint": "Type at least {min} characters to search.",
-                    "loading": "Searching…",
-                    "empty": "No documents match \"{query}\".",
-                    "error": "Search failed ({error})."
+                    "triggerLabel": "Търсене в базата знания…",
+                    "dialogLabel": "Търсене в базата знания",
+                    "inputLabel": "Заявка за търсене",
+                    "placeholder": "Пишете, за да търсите документи…",
+                    "hint": "Въведете поне {min} знака, за да търсите.",
+                    "loading": "Търсене…",
+                    "empty": "Няма документи, съответстващи на „{query}“.",
+                    "error": "Търсенето е неуспешно ({error})."
                 },
                 "wikilink": {
-                    "hint": "Type to search for a KB document…",
-                    "empty": "No documents match \"{query}\".",
-                    "listLabel": "Wikilink suggestions"
+                    "hint": "Пишете, за да търсите документ в базата знания…",
+                    "empty": "Няма документи, съответстващи на „{query}“.",
+                    "listLabel": "Предложения за уики връзки"
                 },
                 "mention": {
-                    "hint": "Type to search for a KB document or agent…",
-                    "empty": "Nothing matches \"{query}\".",
+                    "hint": "Пишете, за да търсите документ в базата знания или агент…",
+                    "empty": "Нищо не съответства на „{query}“.",
                     "sections": {
-                        "docs": "Documents",
-                        "agents": "Agents"
+                        "docs": "Документи",
+                        "agents": "Агенти"
                     }
                 },
                 "citation": {
-                    "loading": "Loading citation…",
-                    "missing": "Citation \"{raw}\" not found in this knowledge base.",
-                    "error": "Failed to resolve citation ({error}).",
-                    "open": "Open document",
-                    "citedLabel": "Cited:"
+                    "loading": "Зареждане на цитата…",
+                    "missing": "Цитатът „{raw}“ не е намерен в тази база знания.",
+                    "error": "Източникът на цитата не можа да бъде определен ({error}).",
+                    "open": "Отвори документа",
+                    "citedLabel": "Цитирани:"
                 },
                 "history": {
-                    "title": "Document history",
-                    "dialogLabel": "Knowledge Base document history",
-                    "close": "Close",
-                    "loading": "Loading history…",
-                    "error": "Failed to load history ({error}).",
-                    "empty": "No prior versions yet. Edits will appear here once the doc has been mirrored to Git.",
-                    "cancel": "Cancel",
-                    "restore": "Restore to {sha}",
-                    "restoring": "Restoring…"
+                    "title": "История на документа",
+                    "dialogLabel": "История на документ от базата знания",
+                    "close": "Затвори",
+                    "loading": "Зареждане на историята…",
+                    "error": "Историята не можа да се зареди ({error}).",
+                    "empty": "Все още няма предишни версии. Редакциите ще се появят тук, след като документът бъде огледално копиран в Git.",
+                    "cancel": "Отказ",
+                    "restore": "Възстанови до {sha}",
+                    "restoring": "Възстановяване…"
                 },
                 "sidePanel": {
-                    "title": "Document details",
-                    "subtitle": "Metadata, lock state, and history for this document.",
+                    "title": "Подробности за документа",
+                    "subtitle": "Метаданни, състояние на заключване и история на този документ.",
                     "sections": {
-                        "class": "Class",
-                        "status": "Status",
-                        "lock": "Lock",
-                        "tags": "Tags",
-                        "description": "Description",
-                        "language": "Language",
-                        "source": "Source",
-                        "counts": "Length",
-                        "history": "History"
+                        "class": "Клас",
+                        "status": "Статус",
+                        "lock": "Заключване",
+                        "tags": "Етикети",
+                        "description": "Описание",
+                        "language": "Език",
+                        "source": "Източник",
+                        "counts": "Дължина",
+                        "history": "История"
                     },
-                    "unlocked": "Unlocked",
-                    "emptyTags": "No tags",
-                    "emptyDescription": "No description",
-                    "wordCount": "{count, plural, one {# word} other {# words}}",
-                    "tokenCount": "{count, plural, one {# token} other {# tokens}}",
+                    "unlocked": "Отключен",
+                    "emptyTags": "Няма етикети",
+                    "emptyDescription": "Няма описание",
+                    "wordCount": "{count, plural, one {# дума} other {# думи}}",
+                    "tokenCount": "{count, plural, one {# токен} other {# токена}}",
                     "sources": {
-                        "user": "User",
-                        "agent": "Agent",
-                        "imported": "Imported",
-                        "seeded": "Seeded"
+                        "user": "Потребител",
+                        "agent": "Агент",
+                        "imported": "Импортиран",
+                        "seeded": "Предварително зареден"
                     },
-                    "viewHistory": "View Git history",
-                    "historyComingSoon": "Git history view ships in the next KB drop."
+                    "viewHistory": "Виж историята в Git",
+                    "historyComingSoon": "Изгледът на историята в Git идва със следващото издание на базата знания."
                 },
                 "addDoc": {
                     "button": "+ Добави",
@@ -7596,262 +7843,268 @@
                     "errorPartial": "Изтрити: {ok}, неуспешни: {failed}."
                 },
                 "review": {
-                    "nav": "Review",
-                    "navAria": "Review queue — {count} documents awaiting review",
-                    "metaTitle": "Knowledge Base review queue",
-                    "title": "Review queue",
-                    "subtitle": "Agent-written notes stay out of agent context until you accept them.",
-                    "empty": "Nothing to review. New agent-written documents will appear here.",
-                    "loading": "Loading the review queue…",
-                    "retry": "Try again",
-                    "source": "From {source}",
-                    "accept": "Accept",
-                    "editThenAccept": "Edit & accept",
-                    "supersede": "Supersede",
-                    "supersedePrompt": "Replaced by",
-                    "supersedePlaceholder": "Pick the surviving decision…",
-                    "supersedeConfirm": "Supersede",
-                    "archive": "Archive",
-                    "cancel": "Cancel",
-                    "preview": "Toggle content preview",
-                    "previewLoading": "Loading preview…",
-                    "previewEmpty": "This document has no body yet.",
-                    "bannerMessage": "This document is awaiting review — it is not feeding agent context yet. Edit it if needed, then accept."
+                    "nav": "Преглед",
+                    "navAria": "Опашка за преглед. Документи, чакащи преглед: {count}",
+                    "metaTitle": "Опашка за преглед на базата знания",
+                    "title": "Опашка за преглед",
+                    "subtitle": "Бележките, написани от агенти, остават извън контекста на агентите, докато не ги приемете.",
+                    "empty": "Няма нищо за преглед. Новите документи, написани от агенти, ще се появяват тук.",
+                    "loading": "Зареждане на опашката за преглед…",
+                    "retry": "Опитайте отново",
+                    "source": "От {source}",
+                    "accept": "Приеми",
+                    "editThenAccept": "Редактирай и приеми",
+                    "supersede": "Замени",
+                    "supersedePrompt": "Заменен от",
+                    "supersedePlaceholder": "Изберете решението, което остава…",
+                    "supersedeConfirm": "Замени",
+                    "archive": "Архивирай",
+                    "cancel": "Отказ",
+                    "preview": "Покажи или скрий прегледа на съдържанието",
+                    "previewLoading": "Зареждане на прегледа…",
+                    "previewEmpty": "Този документ все още няма съдържание.",
+                    "bannerMessage": "Този документ чака преглед и все още не постъпва в контекста на агентите. Редактирайте го при нужда, след това го приемете."
                 },
                 "workbench": {
-                    "title": "Knowledge Base workbench",
-                    "metaTitle": "Knowledge Base workbench",
-                    "empty": "Select a document from the tree, or drag a file onto the tree to upload one.",
+                    "title": "Работна среда на базата знания",
+                    "metaTitle": "Работна среда на базата знания",
+                    "empty": "Изберете документ от дървото или плъзнете файл върху дървото, за да го качите.",
                     "tab": {
                         "kb": "База знания",
-                        "originals": "Originals",
+                        "originals": "Оригинали",
                         "agentMemory": "Памет на агентите"
                     },
                     "originals": {
-                        "empty": "No original files yet. Drag a file onto the tree to upload one.",
-                        "loading": "Loading originals…",
-                        "error": "Could not load originals.",
-                        "retry": "Retry extraction",
-                        "retrying": "Retrying…",
-                        "openDocument": "Open extracted document",
-                        "download": "Download original",
+                        "empty": "Все още няма оригинални файлове. Плъзнете файл върху дървото, за да го качите.",
+                        "loading": "Зареждане на оригиналите…",
+                        "error": "Оригиналите не можаха да се заредят.",
+                        "retry": "Повтори извличането",
+                        "retrying": "Повторен опит…",
+                        "openDocument": "Отвори извлечения документ",
+                        "download": "Изтегли оригинала",
                         "status": {
-                            "pending": "Pending",
-                            "running": "Extracting…",
-                            "succeeded": "Extracted",
-                            "skipped": "Not extractable",
-                            "failed": "Extraction failed"
+                            "pending": "В очакване",
+                            "running": "Извличане…",
+                            "succeeded": "Извлечен",
+                            "skipped": "Не може да се извлече",
+                            "failed": "Неуспешно извличане"
                         }
                     },
                     "editor": {
-                        "preview": "Preview",
-                        "savedAt": "Saved {seconds}s ago",
-                        "saving": "Saving…",
-                        "placeholder": "Start writing…"
+                        "preview": "Преглед",
+                        "savedAt": "Запазено преди {seconds} сек.",
+                        "saving": "Запазване…",
+                        "placeholder": "Започнете да пишете…"
                     },
                     "wikilink": {
-                        "searching": "Searching documents…",
-                        "noMatches": "No matches — type more.",
-                        "listLabel": "Wikilink suggestions"
+                        "searching": "Търсене на документи…",
+                        "noMatches": "Няма съвпадения. Въведете още.",
+                        "listLabel": "Предложения за уики връзки"
                     },
                     "mention": {
-                        "searching": "Searching…",
-                        "noMatches": "No matches — type more.",
-                        "listLabel": "Mention suggestions",
+                        "searching": "Търсене…",
+                        "noMatches": "Няма съвпадения. Въведете още.",
+                        "listLabel": "Предложения за споменавания",
                         "label": {
-                            "doc": "Doc",
-                            "agent": "Agent"
+                            "doc": "Документ",
+                            "agent": "Агент"
                         }
                     },
-                    "conflict": "This document was edited elsewhere. Reload to see the latest.",
-                    "reload": "Reload",
+                    "conflict": "Този документ е редактиран другаде. Презаредете, за да видите последната версия.",
+                    "reload": "Презареди",
                     "keepMine": "Запази моята версия",
-                    "locked": "This document is locked.",
+                    "locked": "Този документ е заключен.",
                     "upload": {
-                        "dropPrompt": "Drop files here to upload",
+                        "dropPrompt": "Пуснете файловете тук, за да ги качите",
                         "modal": {
-                            "title": "Upload to Knowledge Base",
-                            "targetClass": "Target class",
-                            "tags": "Tags",
-                            "tagsPlaceholder": "Type a tag and press Enter",
-                            "description": "Description",
-                            "descriptionPlaceholder": "Short summary of the file(s) you are uploading",
-                            "autoClassify": "Let the agent reclassify after extraction",
-                            "upload": "Upload",
-                            "cancel": "Cancel"
+                            "title": "Качване в базата знания",
+                            "targetClass": "Целеви клас",
+                            "tags": "Етикети",
+                            "tagsPlaceholder": "Въведете етикет и натиснете Enter",
+                            "description": "Описание",
+                            "descriptionPlaceholder": "Кратко резюме на файла или файловете, които качвате",
+                            "autoClassify": "Нека агентът прекласифицира след извличането",
+                            "upload": "Качи",
+                            "cancel": "Отказ"
                         },
                         "progress": {
-                            "uploading": "Uploading",
-                            "done": "Done",
-                            "failed": "Failed"
+                            "uploading": "Качване",
+                            "done": "Готово",
+                            "failed": "Неуспешно"
                         }
                     },
                     "metadata": {
-                        "title": "Metadata",
-                        "class": "Class",
+                        "title": "Метаданни",
+                        "class": "Клас",
                         "tags": {
-                            "label": "Tags",
-                            "add": "Add tag",
-                            "placeholder": "Type a tag and press Enter",
-                            "remove": "Remove tag {tag}"
+                            "label": "Етикети",
+                            "add": "Добави етикет",
+                            "placeholder": "Въведете етикет и натиснете Enter",
+                            "remove": "Премахни етикета {tag}"
                         },
-                        "description": "Description",
-                        "descriptionPlaceholder": "Short summary of this document",
-                        "status": "Status",
-                        "statusActive": "Active",
-                        "statusArchived": "Archived",
-                        "statusDraft": "Draft",
+                        "description": "Описание",
+                        "descriptionPlaceholder": "Кратко резюме на този документ",
+                        "status": "Статус",
+                        "statusActive": "Активен",
+                        "statusArchived": "Архивиран",
+                        "statusDraft": "Чернова",
                         "lock": {
-                            "toggle": "Locked",
-                            "mode": "Lock mode",
-                            "modeFull": "Full lock",
-                            "modeAdditionsOnly": "Additions only"
+                            "toggle": "Заключен",
+                            "mode": "Режим на заключване",
+                            "modeFull": "Пълно заключване",
+                            "modeAdditionsOnly": "Само добавяне"
                         },
-                        "language": "Language",
-                        "languagePlaceholder": "BCP-47 code (e.g. en, en-US)",
-                        "source": "Source",
-                        "history": "View Git history",
-                        "historyComingSoon": "Coming in slice E",
-                        "saveFailed": "Save failed",
-                        "lockedBanner": "This document is locked."
+                        "language": "Език",
+                        "languagePlaceholder": "Код по BCP-47 (напр. en, en-US)",
+                        "languageInvalid": "Използвайте езиков код с дължина от 2 до 8 знака (напр. en, en-US).",
+                        "source": "Източник",
+                        "history": "Виж историята в Git",
+                        "historyComingSoon": "Идва в етап E",
+                        "saveFailed": "Неуспешно запазване",
+                        "lockedBanner": "Този документ е заключен."
                     },
                     "viewer": {
                         "sizeBlocked": {
-                            "title": "Preview unavailable — file too large",
-                            "description": "This file is {size} which exceeds the inline preview cap of {cap}. Download it to view locally.",
-                            "download": "Download original"
+                            "title": "Прегледът не е наличен: файлът е твърде голям",
+                            "description": "Този файл е {size}, което надвишава лимита за вграден преглед от {cap}. Изтеглете го, за да го прегледате локално.",
+                            "download": "Изтегли оригинала"
                         },
                         "unsupported": {
-                            "title": "Preview unavailable for this format",
-                            "description": "No inline viewer is available for {mime}. Download the file to open it in a native application.",
-                            "download": "Download original"
+                            "title": "Няма преглед за този формат",
+                            "description": "Няма наличен вграден преглед за {mime}. Изтеглете файла, за да го отворите в подходящо приложение.",
+                            "download": "Изтегли оригинала"
                         }
                     },
                     "contextMenu": {
-                        "rename": "Rename",
-                        "renameTitle": "Rename document",
-                        "renameDescription": "Give it a new path. Links to it in other documents of this Work are updated to match.",
-                        "renamePathLabel": "Path",
-                        "renamePathHint": "A class folder and a file name ending in .md, for example brand/voice.md",
-                        "renameInvalidPath": "Use a class folder and a file name ending in .md, with only letters, digits, dashes, underscores and dots (for example brand/voice.md).",
-                        "renamePathTaken": "Another document is already at that path.",
-                        "renameLinkedFromLocked": "Locked documents link to this one. Unlock them first so their links can be updated.",
-                        "renameOrgDocumentPath": "That path belongs to a document this Work inherits from its organization. Renaming to or from it is not supported.",
+                        "rename": "Преименувай",
+                        "renameTitle": "Преименуване на документ",
+                        "renameDescription": "Задайте нов път. Връзките към него в други документи на този Work ще бъдат обновени.",
+                        "renamePathLabel": "Път",
+                        "renamePathHint": "Папка на клас и име на файл, завършващо на .md, например brand/voice.md",
+                        "renameInvalidPath": "Използвайте папка на клас и име на файл, завършващо на .md, само с букви, цифри, тирета, долни черти и точки (например brand/voice.md).",
+                        "renamePathTaken": "На този път вече има друг документ.",
+                        "renameLinkedFromLocked": "Заключени документи сочат към този. Първо ги отключете, за да може връзките им да се обновят.",
+                        "renameOrgDocumentPath": "Този път принадлежи на документ, който този Work наследява от организацията си. Преименуването към него или от него не се поддържа.",
                         "renamePathNesting": "Документ не може да се съхранява в пътя на друг документ (нито да съдържа други документи под своя).",
                         "renameLinksSkipped": "Преименувано. {count, plural, one {# документ все още сочи} other {# документа все още сочат}} към стария път: {paths}",
-                        "renameForbidden": "You can't rename this document: it is locked, or you can't edit this Work.",
-                        "renameNotFound": "This document no longer exists. Reload the page.",
-                        "renameFailed": "Couldn't rename the document — try again.",
-                        "duplicate": "Duplicate",
-                        "lock": "Lock",
-                        "lockFull": "Full lock",
-                        "lockAdditionsOnly": "Additions-only lock",
-                        "unlock": "Unlock",
-                        "archive": "Archive",
-                        "delete": "Delete",
-                        "copyPath": "Copy path",
-                        "copyWikilink": "Copy wikilink",
-                        "lockedDisabledTooltip": "Unlock the document to perform this action.",
-                        "deleteConfirmTitle": "Delete document?",
-                        "deleteConfirmInstruction": "Type \"{name}\" to confirm. This cannot be undone.",
-                        "deleteConfirmInput": "Document name",
-                        "deleteCancel": "Cancel",
-                        "deleteConfirm": "Delete"
+                        "renameForbidden": "Не можете да преименувате този документ: той е заключен или нямате права да редактирате този Work.",
+                        "renameNotFound": "Този документ вече не съществува. Презаредете страницата.",
+                        "renameFailed": "Документът не можа да бъде преименуван. Опитайте отново.",
+                        "duplicate": "Дублирай",
+                        "lock": "Заключи",
+                        "lockFull": "Пълно заключване",
+                        "lockAdditionsOnly": "Заключване „само добавяне“",
+                        "unlock": "Отключи",
+                        "archive": "Архивирай",
+                        "delete": "Изтрий",
+                        "copyPath": "Копирай пътя",
+                        "copyWikilink": "Копирай уики връзката",
+                        "lockedDisabledTooltip": "Отключете документа, за да извършите това действие.",
+                        "updateFailed": "Промяната не можа да бъде запазена. Опитайте отново.",
+                        "lockFailed": "Документът не можа да бъде заключен. Опитайте отново.",
+                        "unlockFailed": "Документът не можа да бъде отключен. Опитайте отново.",
+                        "deleteFailed": "Документът не можа да бъде изтрит. Опитайте отново.",
+                        "deleteConfirmTitle": "Да се изтрие ли документът?",
+                        "deleteConfirmInstruction": "Въведете „{name}“, за да потвърдите. Това действие е необратимо.",
+                        "deleteConfirmInput": "Име на документа",
+                        "deleteCancel": "Отказ",
+                        "deleteConfirm": "Изтрий"
                     },
                     "search": {
-                        "placeholder": "Search Knowledge Base documents…",
-                        "empty": "Type to search KB documents.",
-                        "noResults": "No documents matched your search.",
-                        "searching": "Searching…",
+                        "placeholder": "Търсене в документите на базата знания…",
+                        "empty": "Пишете, за да търсите документи в базата знания.",
+                        "noResults": "Няма документи, отговарящи на търсенето ви.",
+                        "failed": "Търсенето не можа да се изпълни.",
+                        "searching": "Търсене…",
                         "filter": {
-                            "class": "Class",
-                            "tags": "Tags",
-                            "status": "Status",
-                            "locked": "Locked only",
-                            "language": "Language"
+                            "class": "Клас",
+                            "tags": "Етикети",
+                            "status": "Статус",
+                            "locked": "Само заключени",
+                            "language": "Език"
                         }
                     },
                     "history": {
-                        "title": "Document Git history",
-                        "placeholder": "No commits yet for this document.",
-                        "placeholderDescription": "The Git-mirror background job will populate this list after the next edit lands. If this persists, the backend endpoint may still be rolling out — track follow-up at EW-732.",
-                        "restore": "Restore",
-                        "restored": "Restored",
-                        "failed": "Restore failed",
-                        "close": "Close"
+                        "title": "История на документа в Git",
+                        "placeholder": "Все още няма комити за този документ.",
+                        "placeholderDescription": "Фоновата задача за огледално копиране в Git ще попълни този списък след следващата редакция. Ако това продължава, сървърната функция може още да се внедрява: следете EW-732.",
+                        "restore": "Възстанови",
+                        "restored": "Възстановено",
+                        "failed": "Неуспешно възстановяване",
+                        "close": "Затвори"
                     }
                 },
                 "facets": {
-                    "searchLabel": "Search memory",
-                    "searchPlaceholder": "Search titles and content…",
-                    "clear": "Clear filters",
-                    "typeLabel": "Type",
-                    "sourceLabel": "Source",
-                    "noMatches": "No documents match these filters.",
-                    "activeCount": "{count} matching",
+                    "searchLabel": "Търсене в паметта",
+                    "searchPlaceholder": "Търсене в заглавия и съдържание…",
+                    "clear": "Изчисти филтрите",
+                    "typeLabel": "Тип",
+                    "sourceLabel": "Източник",
+                    "noMatches": "Няма документи, отговарящи на тези филтри.",
+                    "activeCount": "Съвпадения: {count}",
                     "badge": {
-                        "human": "Human",
-                        "agent": "Agent",
-                        "synthesized": "Synthesized",
-                        "connector": "Connector"
+                        "human": "Човек",
+                        "agent": "Агент",
+                        "synthesized": "Синтезиран",
+                        "connector": "Конектор"
                     },
                     "badgeAria": {
-                        "human": "Written by a person",
-                        "agent": "Written by an agent run",
-                        "synthesized": "Merged by memory consolidation",
-                        "connector": "Came from a connected tool: {source}"
+                        "human": "Написан от човек",
+                        "agent": "Написан при изпълнение на агент",
+                        "synthesized": "Обединен при консолидиране на паметта",
+                        "connector": "Дошъл от свързан инструмент: {source}"
                     }
                 },
                 "health": {
-                    "title": "Memory health",
-                    "subtitle": "How well the Knowledge Base is answering the questions agents actually ask.",
-                    "loading": "Measuring memory health…",
-                    "error": "Could not load memory health.",
-                    "retry": "Try again",
-                    "window": "Last {days} days",
-                    "notMeasurable": "Not measurable yet",
+                    "title": "Състояние на паметта",
+                    "subtitle": "Колко добре базата знания отговаря на въпросите, които агентите наистина задават.",
+                    "loading": "Измерване на състоянието на паметта…",
+                    "error": "Състоянието на паметта не можа да се зареди.",
+                    "retry": "Опитайте отново",
+                    "window": "Последните {days} дни",
+                    "notMeasurable": "Все още не може да се измери",
                     "recall": {
-                        "label": "Recall hit rate",
-                        "explainer": "Of the documents we put in front of an agent, how many did it actually use. Low means we are injecting the wrong things.",
-                        "detail": "{cited} of {retrieved} injected documents were cited.",
-                        "noSignal": "Nothing has cited a document yet, so this cannot be measured — a 0% here would be a guess, not a fact."
+                        "label": "Процент попадения при извличане",
+                        "explainer": "От документите, които поставяме пред агента, колко наистина е използвал. Ниска стойност означава, че вмъкваме грешните неща.",
+                        "detail": "Цитирани са {cited} от {retrieved} вмъкнати документа.",
+                        "noSignal": "Все още нищо не е цитирало документ, затова това не може да се измери: 0% тук би било предположение, а не факт."
                     },
                     "stale": {
-                        "label": "Stale decisions",
-                        "explainer": "Settled decisions nobody has touched in {days} days. High means the decision log is drifting from how the team actually works.",
-                        "detail": "{stale} of {accepted} accepted decisions are stale.",
-                        "none": "No accepted decisions yet."
+                        "label": "Остарели решения",
+                        "explainer": "Утвърдени решения, които никой не е докосвал от {days} дни. Висока стойност означава, че дневникът на решенията се отдалечава от начина, по който екипът реално работи.",
+                        "detail": "{stale} от {accepted} приети решения са остарели.",
+                        "none": "Все още няма приети решения."
                     },
                     "backlog": {
-                        "label": "Awaiting review",
-                        "explainer": "Agent-written notes stay out of agent context until a human accepts them. A growing backlog means learning is being captured and then discarded.",
-                        "detail": "Oldest has waited {oldest} days; average {average} days.",
-                        "none": "Nothing is waiting for review."
+                        "label": "Чакат преглед",
+                        "explainer": "Бележките, написани от агенти, остават извън контекста на агентите, докато човек не ги приеме. Нарастващата опашка означава, че наученото се записва и после се губи.",
+                        "detail": "Най-старият чака от {oldest} дни; средно {average} дни.",
+                        "none": "Нищо не чака преглед."
                     },
                     "gaps": {
-                        "label": "Questions we could not answer",
-                        "explainer": "Searches that returned nothing. These are fed into the next consolidation pass as synthesis candidates.",
-                        "occurrences": "asked {count}x",
-                        "none": "Every question in this window returned something."
+                        "label": "Въпроси, на които не успяхме да отговорим",
+                        "explainer": "Търсения, които не върнаха нищо. Те се подават към следващото консолидиране като кандидати за синтез.",
+                        "occurrences": "питано {count}×",
+                        "none": "Всеки въпрос в този период върна нещо."
                     },
                     "uncited": {
-                        "label": "Injected but never used",
-                        "retrievals": "injected {count}x",
-                        "none": "Everything injected has been used."
+                        "label": "Вмъкнати, но неизползвани",
+                        "retrievals": "вмъкнат {count}×",
+                        "none": "Всичко вмъкнато е използвано."
                     }
                 },
                 "askWhy": {
-                    "trigger": "Ask why",
-                    "title": "Why this document showed up",
-                    "subtitle": "The recorded retrieval trail — no AI, no guessing.",
-                    "loading": "Loading the retrieval trail…",
-                    "error": "Could not load the retrieval trail.",
-                    "empty": "This document has not been retrieved in the last {days} days.",
-                    "alwaysInjected": "Always injected (no query)",
-                    "resultCount": "{count} documents returned",
-                    "citations": "Cited {count}x",
-                    "total": "{count} retrievals in the last {days} days",
-                    "close": "Close"
+                    "trigger": "Попитай защо",
+                    "title": "Защо се появи този документ",
+                    "subtitle": "Записаната следа на извличанията: без AI, без догадки.",
+                    "loading": "Зареждане на следата на извличанията…",
+                    "error": "Следата на извличанията не можа да се зареди.",
+                    "empty": "Този документ не е извличан през последните {days} дни.",
+                    "alwaysInjected": "Винаги вмъкван (без заявка)",
+                    "resultCount": "Върнати документи: {count}",
+                    "citations": "Цитиран {count}×",
+                    "total": "Извличания през последните {days} дни: {count}",
+                    "close": "Затвори"
                 }
             },
             "runsSummary": {
@@ -10258,6 +10511,68 @@
             "configureDeployProvider": "Настрой деплои доставчик",
             "deployConfigured": "Деплой доставчик настроен ({provider})",
             "opened": "Отворен",
+            "toolLabels": {
+                "listWorks": "Извличане на работите",
+                "getWorkDetails": "Зареждане на работата",
+                "getStats": "Зареждане на статистиката",
+                "getWorkItemsSummary": "Зареждане на обобщението на елементите",
+                "getWorkConfig": "Зареждане на конфигурацията",
+                "getGenerationHistory": "Зареждане на историята",
+                "getScheduleStatus": "Проверка на графика",
+                "syncWork": "Синхронизиране на работата",
+                "checkGitConnection": "Проверка на Git",
+                "checkDeployConnection": "Проверка на връзката за внедряване",
+                "listGitProviders": "Проверка на доставчиците",
+                "listAvailablePipelines": "Зареждане на конвейерите",
+                "createWorkManual": "Създаване на работа",
+                "createWorkWithAI": "Създаване на работа с ИИ",
+                "importWork": "Импортиране на работа",
+                "analyzeImportSource": "Анализиране на хранилището",
+                "inspectAppSource": "Проверка на хранилището",
+                "updateWork": "Обновяване на работата",
+                "deleteWork": "Изтриване на работата",
+                "addItem": "Добавяне на елемент",
+                "removeItem": "Премахване на елемент",
+                "updateItem": "Обновяване на елемент",
+                "generateItems": "Стартиране на генерирането",
+                "checkItemHealth": "Проверка на състоянието на елемента",
+                "regenerateMarkdown": "Повторно генериране на Markdown",
+                "deployWork": "Внедряване",
+                "checkDeploymentStatus": "Проверка на внедряването",
+                "listDomains": "Зареждане на домейните",
+                "setSchedule": "Обновяване на графика",
+                "runScheduleNow": "Изпълнение на графика",
+                "cancelSchedule": "Отменяне на графика",
+                "webSearch": "Търсене в мрежата",
+                "getUserInfo": "Зареждане на потребителския профил",
+                "suggestWorks": "Проучване на идеи за нови работи",
+                "navigate": "Навигиране",
+                "reloadPage": "Опресняване"
+            },
+            "toolFailed": "{label}: неуспешно",
+            "toolFailedWithError": "{label}: неуспешно ({error})",
+            "connectFailed": "Свързването не бе успешно",
+            "confirmCard": {
+                "title": "Потвърди това действие",
+                "destructive": "Това не може да бъде отменено.",
+                "privileged": "Това променя какво могат да правят агентите ти, какво знаят и какви указания получават.",
+                "confirm": "Потвърди",
+                "cancel": "Отказ",
+                "confirming": "Потвърждаване…",
+                "cancelled": "Отменено"
+            },
+            "searchResults": {
+                "unavailable": "Търсенето не е налично",
+                "configure": "Настрой доставчик за търсене",
+                "noResults": "Няма намерени резултати",
+                "moreResults": "{count, plural, one {Още # резултат} other {Още # резултата}}"
+            },
+            "inCanvas": "в платното",
+            "stats": {
+                "works": "Работи",
+                "items": "Елементи",
+                "websites": "Уебсайтове"
+            },
             "historyEmpty": "Все още няма разговори. Попитайте Ever SI нещо, за да започнете.",
             "historyUntitled": "Ненасловен разговор",
             "historyToday": "Днес",
@@ -10299,6 +10614,37 @@
                 "noModels": "Няма налични модели",
                 "context": "{value} контекст"
             },
+            "conversations": {
+                "newConversation": "Нов разговор",
+                "nameThis": "Наименувайте този разговор",
+                "nameHint": "Без име вместо него се показва първото съобщение.",
+                "nameTooLong": "Имената са най-много {max} знака. Това е {count}.",
+                "nameLabel": "Име на разговора",
+                "nameCount": "{count} / {max}",
+                "nameFailed": "Името не можа да бъде запазено. Опитайте отново.",
+                "save": "Запази",
+                "cancel": "Отказ",
+                "emptyTitle": "Все още няма разговори с {agent}.",
+                "emptyBody": "Изпратете съобщение, за да започнете.",
+                "emptyAction": "Съобщение до {agent}",
+                "loadError": "Разговорите не можаха да бъдат заредени.",
+                "tryAgain": "Опитайте отново",
+                "contextChip": "{type}: {name}",
+                "contextTypes": {
+                    "mission": "Мисия",
+                    "task": "Задача",
+                    "work": "Работа",
+                    "idea": "Идея",
+                    "agent": "Агент"
+                },
+                "messagesLoadError": "Този разговор не можа да бъде зареден.",
+                "startHint": "Изпратете съобщение, за да започнете разговор с {agent}.",
+                "placeholder": "Съобщение до {agent}…",
+                "you": "Вие",
+                "attachments": "Прикачени файлове",
+                "attachmentFallbackName": "Прикачен файл",
+                "openAttachment": "Отвори {name}"
+            },
             "changeCard": {
                 "starting": "Стартира се…",
                 "cancelled": "Отменено",
@@ -10335,8 +10681,28 @@
                 "openCaps": "Отвори лимитите"
             },
             "panel": {
+                "back": "Назад",
+                "switch": "Превключване",
+                "switchPlaceholder": "Търсене на агенти и разговори…",
+                "agents": "Агенти",
                 "assistant": "Ever SI",
-                "close": "Затваряне на Ever SI"
+                "assistantHint": "Works, съдържание и вашите данни",
+                "noAgents": "Няма съвпадащи агенти.",
+                "agentsLoadError": "Вашите агенти не можаха да бъдат заредени.",
+                "close": "Затваряне на Ever SI",
+                "resetWidth": "Нулиране на ширината",
+                "resizeHint": "Плъзнете или използвайте стрелките, за да промените размера. Щракнете двукратно или натиснете Home, за да нулирате.",
+                "unread": "Непрочетено",
+                "aboutContext": "Изберете агент, за да говорите за {name}.",
+                "notAddressable": "В момента недостъпен"
+            },
+            "mentions": {
+                "noMatch": "Няма агент или член на екипа, който да съвпада с „{query}“.",
+                "noMatchHint": "Продължете да пишете или натиснете Esc, за да остане като текст.",
+                "pickerHint": "↑↓ преместване · ↵ вмъкване · Esc ✕",
+                "pickerLabel": "Агенти и членове на екипа за споменаване",
+                "loading": "Търсене…",
+                "overLimit": "В едно съобщение влизат най-много {max} споменавания. Останалите остават обикновен текст."
             },
             "secretOnce": {
                 "copy": "Копиране",
@@ -12054,6 +12420,54 @@
                 "description": "Агентите, свързани с него, спират да изпращат и получават през него. Историята на съобщенията му се премахва заедно с него. За да запазиш историята, деактивирай адреса вместо това.",
                 "cancel": "Отказ",
                 "confirm": "Премахни"
+            },
+            "wizard": {
+                "title": "Добавяне на имейл адрес",
+                "step": "Стъпка {step} от 4",
+                "directionQuestion": "За какво е този адрес?",
+                "directions": {
+                    "outbound": {
+                        "label": "Изпращане",
+                        "hint": "Агентите изпращат имейли от този адрес."
+                    },
+                    "inbound": {
+                        "label": "Получаване",
+                        "hint": "Имейлите до този адрес стигат до агент."
+                    },
+                    "both": {
+                        "label": "Изпращане и получаване",
+                        "hint": "Една пощенска кутия и за двете."
+                    }
+                },
+                "providerQuestion": "Кой доставчик го обслужва?",
+                "receivingNote": {
+                    "inbound": "Само {providers} могат да получават поща. Плъгинът на избрания доставчик трябва да е включен и настроен в Настройки → Плъгини.",
+                    "both": "Само {providers} могат да изпращат и получават поща. Плъгинът на избрания доставчик трябва да е включен и настроен в Настройки → Плъгини."
+                },
+                "address": "Имейл адрес",
+                "addressPlaceholder": "agents@your-domain.com",
+                "senderName": "Име на подателя (по избор)",
+                "senderNamePlaceholder": "Поддръжка на Acme",
+                "defaultForReplies": "Използвай като адрес по подразбиране за отговори",
+                "webhookTitle": "Регистрирай този входящ уебхук в {provider}:",
+                "webhookSecretRequired": "Входящите уебхукове без валидна тайна се отхвърлят, така че пощата пристига едва след като тайната е зададена.",
+                "inboundSecret": {
+                    "postmark": "Задай полето „Inbound webhook secret“ в плъгина Postmark (Настройки → Плъгини) и регистрирай URL адреса с него като Basic удостоверяване: https://postmark:'<'secret>@…",
+                    "mailgun": "Задай полето „Webhook signing key“ в плъгина Mailgun (Настройки → Плъгини) и насочи forward() на маршрут в Mailgun към URL адреса.",
+                    "everEmailRouter": "Използвай адрес в домейна на рутера: @ever.email, освен ако операторът не е задал EVER_EMAIL_DOMAIN (един собственик на пощенска кутия). Споделеният рутер вече изпраща към този URL адрес, щом операторът зададе EVER_EMAIL_ROUTER_SECRET; не е нужно да регистрираш нищо."
+                },
+                "invalidAddress": "Въведи валиден имейл адрес.",
+                "added": "Адресът <strong>{address}</strong> е добавен.",
+                "confirmationSent": "Изпратихме връзка за потвърждение до {address}. Отвори я и натисни „{action}“. Агентите ще могат да изпращат от адреса, след като бъде потвърден. Връзката е валидна 24 часа.",
+                "beforeConfirm": "Преди агентите да могат да изпращат от него, потвърди, че можеш да четеш пощата му: изпращаме връзка за потвърждение до адреса.",
+                "receivingOnly": "Получаването не изисква потвърждение. Задай адреса на агент от страницата с входящата поща на агента, за да насочиш пощата му.",
+                "back": "Назад",
+                "next": "Напред",
+                "adding": "Добавяне…",
+                "sending": "Изпращане…",
+                "sendConfirmation": "Изпрати имейл за потвърждение",
+                "later": "По-късно",
+                "done": "Готово"
             }
         },
         "channels": {
@@ -12270,8 +12684,42 @@
         }
     },
     "claim": {
+        "metaTitle": "Приемане на покана",
+        "page": {
+            "unavailableTitle": "Поканата не е достъпна",
+            "ownerClaimTitle": "Поемане на собствеността върху {workName}",
+            "inviteTitle": "Поканени сте в {workName}",
+            "signInAs": "Влезте с акаунта, свързан с <account>@{username}</account>, за да приемете поканата.",
+            "roleOnAccept": "Роля при приемане: <value>{role}</value>",
+            "upstream": "Изходно хранилище: <link>{url}</link>",
+            "expires": "Изтича на {date}"
+        },
+        "form": {
+            "accepted": "Поканата е приета",
+            "transferPending": "Прехвърлянето на хранилището чака потвърждение. Приемете го при своя Git доставчик, за да завършите предаването.",
+            "openTransferPage": "Отваряне на страницата за прехвърляне →",
+            "transferCompleted": "Прехвърлянето на хранилището е завършено.",
+            "transferFailed": "Опитът за прехвърляне на хранилището е неуспешен. Поканата е записана: свържете се с човека, който ви е поканил, за нов опит.",
+            "accessGranted": "Вече имате достъп до <link>{workName}</link>.",
+            "keptRepositories": "{count, plural, one {Това хранилище не е прехвърлено и остава там, където е:} other {Тези хранилища не са прехвърлени и остават там, където са:}}",
+            "noReason": "Не е посочена причина.",
+            "goToWork": "Към {workName} →",
+            "accepting": "Приемане…",
+            "acceptAndTransfer": "Приемане и начало на прехвърлянето",
+            "accept": "Приемане на поканата",
+            "transferNote": "Приемането ще започне прехвърлянето на хранилището. След това може да се наложи да го потвърдите при своя Git доставчик."
+        },
         "errors": {
-            "outsideOrganization": "Тази Работа принадлежи на организация, от която не сте част, затова не може да бъде прехвърлена във вашия акаунт. Помолете човека, който ви е поканил, да ви добави към Работата като управител."
+            "outsideOrganization": "Тази Работа принадлежи на организация, от която не сте част, затова не може да бъде прехвърлена във вашия акаунт. Помолете човека, който ви е поканил, да ви добави към Работата като управител.",
+            "notFound": "Тази връзка за покана е невалидна.",
+            "revoked": "Тази покана е оттеглена.",
+            "alreadyAccepted": "Тази покана вече е приета.",
+            "expired": "Тази покана е изтекла.",
+            "invalidToken": "Токенът е с невалиден формат.",
+            "loadFailed": "Не успяхме да заредим тази покана. Опитайте връзката отново по-късно.",
+            "mismatch": "Акаунтът, с който сте влезли, не съвпада с получателя на тази покана.",
+            "stateChanged": "Някой друг току-що прие или оттегли тази покана.",
+            "claimFailed": "Не успяхме да завършим приемането. Моля, опитайте отново."
         }
     }
 }

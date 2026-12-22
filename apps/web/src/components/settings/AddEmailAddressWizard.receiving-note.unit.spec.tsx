@@ -1,9 +1,8 @@
 import { describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
+import { NextIntlClientProvider } from 'next-intl';
+import { localeMessages } from '@/lib/__tests__/locale-messages';
 
-vi.mock('next-intl', () => ({
-    useTranslations: () => (key: string) => key,
-}));
 vi.mock('sonner', () => ({ toast: { success: vi.fn(), error: vi.fn() } }));
 vi.mock('@/app/actions/email-addresses', () => ({
     createEmailAddressAction: vi.fn(),
@@ -27,12 +26,14 @@ import type { EmailAddressDirection } from '@/lib/api/email-addresses';
 
 function openProviderStep(direction: EmailAddressDirection) {
     render(
-        <AddEmailAddressWizard
-            open
-            onClose={vi.fn()}
-            onCreated={vi.fn()}
-            apiOrigin="https://api.example.com"
-        />,
+        <NextIntlClientProvider locale="en" messages={localeMessages('en')} timeZone="UTC">
+            <AddEmailAddressWizard
+                open
+                onClose={vi.fn()}
+                onCreated={vi.fn()}
+                apiOrigin="https://api.example.com"
+            />
+        </NextIntlClientProvider>,
     );
     const choice = document.querySelector(`input[name="email-direction"][value="${direction}"]`);
     if (!choice) throw new Error(`no ${direction} choice`);

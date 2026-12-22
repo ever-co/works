@@ -1,7 +1,13 @@
+import { Global, Module } from '@nestjs/common';
+import { Test } from '@nestjs/testing';
+import * as superjson from 'superjson';
 import {
+    AGENT_HEARTBEAT_TRIGGER,
     AgentScheduleDispatcherService,
     type AgentHeartbeatTrigger,
 } from '../agent-schedule-dispatcher.service';
+import { AgentRepository } from '../../database/repositories/agent.repository';
+import { AgentRunRepository } from '../../database/repositories/agent-run.repository';
 import {
     AgentScope,
     AgentStatus,
@@ -550,5 +556,143 @@ describe('AgentScheduleDispatcherService.pauseForUnschedulableCadence', () => {
 
         await expect(svc.pauseForUnschedulableCadence(input)).resolves.toBe(true);
         expect(agentRepo.transitionStatus).toHaveBeenCalled();
+    });
+});
+
+describe('AgentScheduleDispatcherService.dispatchDue: which trigger enqueues', () => {
+    let agentRepo: any;
+    let runRepo: any;
+    let bound: jest.Mocked<AgentHeartbeatTrigger>;
+
+    /**
+     * What the worker's remote proxy delivers: SuperJSON-serialized args,
+     * sent as a JSON request body, deserialized by the API.
+     */
+    function overTheWire(trigger: AgentHeartbeatTrigger): AgentHeartbeatTrigger {
+        const body = JSON.stringify({ args: superjson.serialize([trigger]) });
+        const received = JSON.parse(body) as { args: ReturnType<typeof superjson.serialize> };
+        const [delivered] = superjson.deserialize<[AgentHeartbeatTrigger]>(received.args);
+        return delivered;
+    }
+
+    function dispatcherWith(boundTrigger?: AgentHeartbeatTrigger): AgentScheduleDispatcherService {
+        return new AgentScheduleDispatcherService(
+            agentRepo,
+            runRepo,
+            undefined,
+            undefined,
+            undefined,
+            boundTrigger,
+        );
+    }
+
+    beforeEach(() => {
+        const agent = makeAgent();
+        agentRepo = {
+            findDueForHeartbeat: jest.fn().mockResolvedValue([agent]),
+            tryClaimForRun: jest.fn().mockResolvedValue(agent.nextHeartbeatAt),
+            findStuckRunning: jest.fn().mockResolvedValue([]),
+            updateById: jest.fn().mockResolvedValue(undefined),
+            releaseAfterRun: jest.fn().mockResolvedValue(undefined),
+        };
+        runRepo = {
+            createQueued: jest.fn().mockResolvedValue({ id: 'run-1' }),
+            markDispatchFailed: jest.fn().mockResolvedValue(undefined),
+            setTriggerRunId: jest.fn().mockResolvedValue(undefined),
+        };
+        bound = { enqueue: jest.fn().mockResolvedValue({ runId: 'trd-bound' }) };
+    });
+
+    it('enqueues through the bound trigger when the passed one lost its function on the wire', async () => {
+        const workerTrigger = { enqueue: jest.fn().mockResolvedValue({ runId: 'trd-worker' }) };
+        const delivered = overTheWire(workerTrigger);
+        expect(typeof delivered.enqueue).toBe('undefined');
+
+        const summary = await dispatcherWith(bound).dispatchDue(delivered, 25);
+
+        expect(summary.dispatched).toBe(1);
+        expect(summary.failed).toBe(0);
+        expect(bound.enqueue).toHaveBeenCalledWith(
+            expect.objectContaining({ agentId: 'a1', userId: 'u1', runId: 'run-1' }),
+        );
+        expect(runRepo.markDispatchFailed).not.toHaveBeenCalled();
+        expect(agentRepo.releaseAfterRun).not.toHaveBeenCalled();
+    });
+
+    it('enqueues through the bound trigger when no trigger is passed', async () => {
+        const summary = await dispatcherWith(bound).dispatchDue();
+
+        expect(summary.dispatched).toBe(1);
+        expect(bound.enqueue).toHaveBeenCalledTimes(1);
+    });
+
+    it('still uses a real trigger passed in process', async () => {
+        const passed = { enqueue: jest.fn().mockResolvedValue({ runId: 'trd-passed' }) };
+
+        const summary = await dispatcherWith(bound).dispatchDue(passed);
+
+        expect(summary.dispatched).toBe(1);
+        expect(passed.enqueue).toHaveBeenCalledTimes(1);
+        expect(bound.enqueue).not.toHaveBeenCalled();
+        expect(runRepo.setTriggerRunId).toHaveBeenCalledWith('run-1', 'trd-passed');
+    });
+
+    it('claims no Agent and writes no run when nothing can enqueue', async () => {
+        const delivered = overTheWire({ enqueue: jest.fn() });
+
+        const summary = await dispatcherWith(undefined).dispatchDue(delivered);
+
+        expect(summary).toEqual(expect.objectContaining({ dueCount: 0, dispatched: 0, failed: 0 }));
+        expect(agentRepo.findDueForHeartbeat).not.toHaveBeenCalled();
+        expect(agentRepo.tryClaimForRun).not.toHaveBeenCalled();
+        expect(runRepo.createQueued).not.toHaveBeenCalled();
+        expect(runRepo.markDispatchFailed).not.toHaveBeenCalled();
+        expect(agentRepo.releaseAfterRun).not.toHaveBeenCalled();
+    });
+
+    it('still recovers stuck Agents when nothing can enqueue', async () => {
+        const stuck = makeAgent({ id: 'a2', status: AgentStatus.RUNNING });
+        agentRepo.findStuckRunning.mockResolvedValueOnce([stuck]);
+
+        const summary = await dispatcherWith(undefined).dispatchDue();
+
+        expect(summary.recoveredStuck).toBe(1);
+        expect(agentRepo.updateById).toHaveBeenCalledWith(
+            'a2',
+            expect.objectContaining({
+                status: AgentStatus.ACTIVE,
+                lastRunStatus: 'recovered-stuck',
+            }),
+        );
+        expect(agentRepo.tryClaimForRun).not.toHaveBeenCalled();
+    });
+
+    it('receives the bound trigger from a global module, as the API provides it', async () => {
+        @Global()
+        @Module({
+            providers: [{ provide: AGENT_HEARTBEAT_TRIGGER, useValue: bound }],
+            exports: [AGENT_HEARTBEAT_TRIGGER],
+        })
+        class BoundTriggerModule {}
+
+        @Module({
+            providers: [
+                AgentScheduleDispatcherService,
+                { provide: AgentRepository, useValue: agentRepo },
+                { provide: AgentRunRepository, useValue: runRepo },
+            ],
+        })
+        class DispatcherModule {}
+
+        const moduleRef = await Test.createTestingModule({
+            imports: [BoundTriggerModule, DispatcherModule],
+        }).compile();
+
+        const summary = await moduleRef
+            .get(AgentScheduleDispatcherService)
+            .dispatchDue(overTheWire({ enqueue: jest.fn() }));
+
+        expect(summary.dispatched).toBe(1);
+        expect(bound.enqueue).toHaveBeenCalledTimes(1);
     });
 });

@@ -57,7 +57,7 @@ function StatTile({
                 <Icon className={`w-3.5 h-3.5 ${accent ?? ''}`} />
                 <span className="text-[11px] uppercase tracking-wide">{label}</span>
             </div>
-            <div className="mt-2 text-sm font-medium text-text dark:text-text-dark truncate">
+            <div className="mt-2 text-sm font-medium text-text dark:text-text-dark line-clamp-2 break-words">
                 {children}
             </div>
         </div>

@@ -699,7 +699,7 @@
             "title": "Inbox",
             "subtitle": "Questions, approvals and notices your agents and works sent you.",
             "unreadCount": "{count} unread",
-            "unreadDot": "Unread",
+            "unreadDot": "Не прочитано",
             "tabs": {
                 "active": "Active",
                 "archived": "Archived"
@@ -1144,10 +1144,12 @@
                 "skills": "Навички",
                 "budgets": "Бюджети",
                 "settings": "Налаштування",
-                "terminal": "Terminal",
-                "collaborators": "Collaborators",
-                "mcpServers": "MCP Servers",
-                "capabilities": "Можливості"
+                "terminal": "Термінал",
+                "collaborators": "Співпрацівники",
+                "mcpServers": "MCP-сервери",
+                "capabilities": "Можливості",
+                "computer": "Комп'ютер",
+                "inbox": "Вхідні"
             },
             "newDialog": {
                 "title": "Новий Агент",
@@ -1185,6 +1187,7 @@
                     "runAlreadyStarting": "Запуск цього агента вже починається.",
                     "runBusy": "Зараз триває забагато запусків. Спробуйте ще раз за хвилину.",
                     "runFailed": "Не вдалося розпочати запуск. Спробуйте ще раз.",
+                    "runRefused": "Не вдалося розпочати запуск. Перевірте, що агент активний, і прочитайте сповіщення вгорі сторінки.",
                     "runReasonPaused": "Відновіть агента, щоб запустити його зараз.",
                     "runReasonDraft": "Активуйте агента, щоб запустити його зараз.",
                     "runReasonRunning": "Триває запуск. Стежте за ним на вкладці «Активність».",
@@ -1644,6 +1647,9 @@
                 "browse": "Огляд",
                 "uploading": "Завантаження...",
                 "detach": "Від'єднати",
+                "openFile": "Відкрити {filename}",
+                "detachFile": "Від'єднати {filename}",
+                "detachFailed": "Не вдалося від'єднати",
                 "attachmentsWorkOnly": "Вкладення доступні лише для завдань, прив’язаних до Work. Виберіть Work на панелі «Деталі», щоб прикріплювати файли.",
                 "workNone": "Без Work (Workspace)",
                 "workPlaceholder": "Виберіть Work…",
@@ -1950,8 +1956,8 @@
                 "buildLogs": "Build logs",
                 "deployment": "Deployment #{number}",
                 "deploymentUnnumbered": "Deployment",
-                "openBuilds": "Builds",
-                "openDeployments": "Deployments",
+                "openBuilds": "Збірки",
+                "openDeployments": "Розгортання",
                 "liveAt": "Live at {url}",
                 "chipMerged": "Merged ✓ · Waiting for a build",
                 "chipBuilding": "Build ⟳",
@@ -2013,19 +2019,19 @@
                 "openFixTask": "Open the fix Task"
             },
             "cost": {
-                "sectionTitle": "Cost",
-                "loading": "Loading cost…",
-                "unavailable": "Cost could not be read.",
-                "runs": "Runs {count} · {amount}",
-                "builds": "Builds {count} · {minutes} runner minutes ({payer})",
-                "paidByGithub": "Paid by your GitHub account",
-                "paidByEverWorks": "Billed to your workspace",
-                "unknown": "unknown",
-                "total": "Total {amount}",
-                "noRuns": "No runs yet.",
-                "runLabel": "Run {id}",
-                "receipt": "Receipt",
-                "runsTruncated": "Showing the newest {count} runs.",
+                "sectionTitle": "Вартість",
+                "loading": "Завантаження вартості…",
+                "unavailable": "Не вдалося отримати вартість.",
+                "runs": "Запуски {count} · {amount}",
+                "builds": "Збірки {count} · хвилини раннера: {minutes} ({payer})",
+                "paidByGithub": "оплачується вашим обліковим записом GitHub",
+                "paidByEverWorks": "оплачується з вашого робочого простору",
+                "unknown": "невідомо",
+                "total": "Всього {amount}",
+                "noRuns": "Запусків поки немає.",
+                "runLabel": "Запуск {id}",
+                "receipt": "Квитанція",
+                "runsTruncated": "Показано останні запуски: {count}.",
                 "containment": {
                     "title": "Containment",
                     "lastRun": "Latest Fleet run on {node}",
@@ -2476,7 +2482,7 @@
                 "openCap": "Ліміт відкритих завдань на Work",
                 "appliesTo": "Стосується Works, прикріплених як «Покращує» або «Обслуговує».",
                 "noAppWork": "Прикріпіть App Work або Repository Work як «Покращує» або «Обслуговує», щоб створювати в ньому завдання.",
-                "repoIsolationOff": "Параметр «Task isolation» вимкнено для прикріпленого Repository Work, тому завдання в ньому не створюються. Увімкніть «Task isolation» у налаштуваннях цього Work.",
+                "repoIsolationOff": "Параметр «Ізоляція завдань» вимкнено для прикріпленого Repository Work, тому завдання в ньому не створюються. Увімкніть «Ізоляція завдань» у налаштуваннях цього Work.",
                 "repoAgentCannotOpenPullRequests": "Агент, який виконував би завдання в прикріпленому Repository Work, не може робити коміти й відкривати pull request’и, тому завдання в ньому не створюються. Виберіть для виводу завдань цієї місії агента з обома дозволами або надайте їх агентові цього Work.",
                 "repoAllowsAgentMerge": "Політика злиття прикріпленого Repository Work дозволяє агентам зливати власні pull request’и, тому ця місія не створює в ньому завдань. Вимкніть злиття агентами для цього Work, щоб місія могла створювати там завдання.",
                 "tasksOnWorks": "Завдання в прикріплених Works",
@@ -3667,7 +3673,85 @@
                     "copyError": "Не вдалося скопіювати в буфер обміну"
                 },
                 "integration": {
-                    "ownerOnly": "Створювати ключі інтеграції може лише власник робочого простору або адміністратор організації. Адміністратор керує ключами, які створив сам."
+                    "title": "Ключі інтеграції",
+                    "subtitle": "Ключі для інших систем, наприклад Ever Gauzy. Кожен ключ прив'язано до організацій, він має лише ті області доступу, які ви надаєте, і ніколи не може керувати ключами, вашим обліковим записом чи оплатою.",
+                    "create": "Новий ключ інтеграції",
+                    "empty": "Ще немає ключів інтеграції.",
+                    "ownerOnly": "Створювати ключі інтеграції може лише власник робочого простору або адміністратор організації. Адміністратор керує ключами, які створив сам.",
+                    "kinds": {
+                        "ever-gauzy": "Ever Gauzy",
+                        "ever-si": "Ever SI",
+                        "generic": "Інтеграція"
+                    },
+                    "columns": {
+                        "name": "Назва",
+                        "key": "Ключ",
+                        "pins": "Організації",
+                        "scopes": "Області доступу",
+                        "lastUsed": "Останнє використання",
+                        "actions": "Дії"
+                    },
+                    "scopeCount": "{count, plural, one {# область доступу} few {# області доступу} many {# областей доступу} other {# області доступу}}",
+                    "graceUntil": "Попередній ключ діє до {date}",
+                    "dialog": {
+                        "title": "Новий ключ інтеграції",
+                        "nameLabel": "Назва",
+                        "namePlaceholder": "наприклад, Ever Gauzy: Acme",
+                        "descriptionLabel": "Опис (необов'язково)",
+                        "presetLabel": "Пресет",
+                        "presets": {
+                            "ever-gauzy": "Ever Gauzy",
+                            "custom": "Власний"
+                        },
+                        "presetHint": "Пресет Ever Gauzy надає всі області доступу, крім створення організацій (org:write) і надсилання електронної пошти (email:write). Позначайте ці дві, лише якщо вони вам потрібні.",
+                        "organizationsLabel": "Організації",
+                        "organizationsHint": "Ключ працює лише в межах вибраних вами організацій.",
+                        "noOrganizations": "Спершу створіть організацію: ключі інтеграції прив'язуються до організацій.",
+                        "scopesLabel": "Області доступу",
+                        "expirationLabel": "Термін дії",
+                        "createButton": "Створити ключ",
+                        "cancel": "Скасувати",
+                        "keyCreated": "Ключ інтеграції створено",
+                        "keyWarning": "Скопіюйте цей ключ зараз і вставте його в іншу систему. Ви не зможете побачити його знову.",
+                        "copy": "Копіювати в буфер обміну",
+                        "copied": "Скопійовано!",
+                        "done": "Готово"
+                    },
+                    "rotate": {
+                        "action": "Змінити",
+                        "title": "Змінити ключ інтеграції",
+                        "description": "Новий секрет замінить поточний для \"{name}\". Поточний секрет працюватиме впродовж пільгового періоду, тож ви зможете оновити іншу систему без перерви в роботі.",
+                        "graceLabel": "Пільговий період",
+                        "grace": {
+                            "0": "Немає (вимкнути старий секрет зараз)",
+                            "1": "1 година",
+                            "24": "24 години",
+                            "72": "3 дні",
+                            "168": "7 днів"
+                        },
+                        "confirm": "Змінити",
+                        "cancel": "Скасувати",
+                        "rotated": "Новий секрет створено",
+                        "warning": "Скопіюйте новий секрет зараз. Ви не зможете побачити його знову."
+                    },
+                    "revoke": {
+                        "title": "Відкликати ключ інтеграції",
+                        "description": "Відкликати \"{name}\"? Усі системи, що його використовують, буде одразу від'єднано. Цю дію не можна скасувати.",
+                        "cancel": "Скасувати",
+                        "confirm": "Відкликати"
+                    },
+                    "messages": {
+                        "nameRequired": "Будь ласка, введіть назву для ключа",
+                        "organizationsRequired": "Виберіть щонайменше одну організацію",
+                        "scopesRequired": "Виберіть щонайменше одну область доступу",
+                        "createSuccess": "Ключ інтеграції створено",
+                        "createError": "Не вдалося створити ключ інтеграції",
+                        "rotateSuccess": "Ключ змінено",
+                        "rotateError": "Не вдалося змінити ключ",
+                        "revokeSuccess": "Ключ інтеграції відкликано",
+                        "revokeError": "Не вдалося відкликати ключ інтеграції",
+                        "copyError": "Не вдалося скопіювати в буфер обміну"
+                    }
                 }
             },
             "billing": {
@@ -6293,7 +6377,7 @@
                     "connectionScope": "Your GitHub connection needs permission to open pull requests. Reconnect GitHub.",
                     "notForkPusher": "Only someone whose GitHub account can push to {fork} can propose upstream.",
                     "notFork": "Only a fork can propose changes upstream. This App Work links to {upstream} instead of forking it.",
-                    "disabled": "Upstream pull requests are turned off for this workspace. An administrator can enable them.",
+                    "disabled": "Пул-реквести у вихідний репозиторій вимкнено для цього робочого простору. Адміністратор може їх увімкнути.",
                     "sourceNotMerged": "This change has to be merged into your fork before it can be proposed upstream.",
                     "excludedPath": "This change touches {path}, which {upstream} asks contributors not to change.",
                     "secretDetected": "Something in this change looks like a secret. Remove it before proposing it upstream.",
@@ -6416,7 +6500,7 @@
                 "tabs": {
                     "general": "Загальні",
                     "members": "Члени",
-                    "budgets": "Budgets",
+                    "budgets": "Бюджети",
                     "appSpec": "Spec застосунку",
                     "navigationLabel": "Вкладки налаштувань"
                 },
@@ -6618,67 +6702,67 @@
                     }
                 },
                 "budgets": {
-                    "title": "Budgets & Usage",
+                    "title": "Бюджети й використання",
                     "description": "Встановіть місячні ліміти витрат для цієї роботи. Сповіщення спрацьовують на 75%, 90% і 100%; на 100% нові виклики плагінів блокуються, якщо перевищення не дозволено.",
-                    "periodLabel": "{period} · spent {spent}",
+                    "periodLabel": "{period} · витрачено {spent}",
                     "globalCap": {
-                        "heading": "Global cap",
-                        "capLabel": "Monthly cap ({currency})",
-                        "allowOverageLabel": "Allow overage (warn but don’t block at 100%)",
-                        "createButton": "Create global cap",
-                        "saveButton": "Save",
-                        "removeButton": "Remove",
-                        "rowSpend": "Spent {spent} of {cap} ({percent}%)",
-                        "overageSuffix": " · overage allowed",
-                        "errorPositive": "Enter a positive cap value (e.g. 50.00).",
-                        "createSuccess": "Create global budget succeeded",
-                        "createError": "Create global budget failed",
-                        "updateSuccess": "Update global budget succeeded",
-                        "updateError": "Update global budget failed",
-                        "deleteSuccess": "Delete global budget succeeded",
-                        "deleteError": "Delete global budget failed"
+                        "heading": "Загальний ліміт",
+                        "capLabel": "Місячний ліміт ({currency})",
+                        "allowOverageLabel": "Дозволити перевищення (попереджати, але не блокувати на 100%)",
+                        "createButton": "Створити загальний ліміт",
+                        "saveButton": "Зберегти",
+                        "removeButton": "Видалити",
+                        "rowSpend": "Витрачено {spent} з {cap} ({percent}%)",
+                        "overageSuffix": " · перевищення дозволено",
+                        "errorPositive": "Введіть додатне значення ліміту (напр. 50.00).",
+                        "createSuccess": "Загальний бюджет створено",
+                        "createError": "Не вдалося створити загальний бюджет",
+                        "updateSuccess": "Загальний бюджет оновлено",
+                        "updateError": "Не вдалося оновити загальний бюджет",
+                        "deleteSuccess": "Загальний бюджет видалено",
+                        "deleteError": "Не вдалося видалити загальний бюджет"
                     },
                     "pluginCaps": {
-                        "heading": "Per-plugin caps",
-                        "subheading": "Optional. Caps a single plugin alongside the global cap.",
-                        "empty": "No per-plugin caps. Add one below.",
-                        "rowSpend": "Spent {spent} of {cap} ({percent}%)",
-                        "overageSuffix": " · overage allowed",
-                        "addHeading": "Add plugin cap",
-                        "pluginIdLabel": "Plugin",
-                        "pluginIdPlaceholder": "e.g. openai",
-                        "pluginSelectPlaceholder": "Select a plugin…",
+                        "heading": "Ліміти для плагінів",
+                        "subheading": "Необов’язково. Обмежує окремий плагін на додачу до загального ліміту.",
+                        "empty": "Лімітів для плагінів немає. Додайте перший нижче.",
+                        "rowSpend": "Витрачено {spent} з {cap} ({percent}%)",
+                        "overageSuffix": " · перевищення дозволено",
+                        "addHeading": "Додати ліміт для плагіна",
+                        "pluginIdLabel": "Плагін",
+                        "pluginIdPlaceholder": "напр. openai",
+                        "pluginSelectPlaceholder": "Виберіть плагін…",
                         "noEligiblePlugins": "Увімкніть плагін ШІ, пошуку, знімків екрана або вилучення вмісту для цієї роботи, щоб задати ліміт для плагіна.",
-                        "allPluginsCapped": "All eligible plugins already have a cap.",
-                        "noMatchingPlugins": "No plugins match this search.",
-                        "capLabel": "Monthly cap ({currency})",
-                        "allowOverageLabel": "Allow overage",
-                        "addButton": "Add cap",
-                        "saveButton": "Save",
-                        "deleteAria": "Delete budget",
-                        "errorPluginRequired": "Plugin id is required.",
-                        "errorPluginDuplicate": "A budget for this plugin already exists.",
-                        "errorPositive": "Enter a positive cap value.",
-                        "createSuccess": "Create plugin budget succeeded",
-                        "createError": "Create plugin budget failed",
-                        "updateSuccess": "Update plugin budget succeeded",
-                        "updateError": "Update plugin budget failed",
-                        "deleteSuccess": "Delete plugin budget succeeded",
-                        "deleteError": "Delete plugin budget failed"
+                        "allPluginsCapped": "Усі відповідні плагіни вже мають ліміт.",
+                        "noMatchingPlugins": "Жоден плагін не відповідає цьому пошуку.",
+                        "capLabel": "Місячний ліміт ({currency})",
+                        "allowOverageLabel": "Дозволити перевищення",
+                        "addButton": "Додати ліміт",
+                        "saveButton": "Зберегти",
+                        "deleteAria": "Видалити бюджет",
+                        "errorPluginRequired": "Потрібен ідентифікатор плагіна.",
+                        "errorPluginDuplicate": "Бюджет для цього плагіна вже існує.",
+                        "errorPositive": "Введіть додатне значення ліміту.",
+                        "createSuccess": "Бюджет плагіна створено",
+                        "createError": "Не вдалося створити бюджет плагіна",
+                        "updateSuccess": "Бюджет плагіна оновлено",
+                        "updateError": "Не вдалося оновити бюджет плагіна",
+                        "deleteSuccess": "Бюджет плагіна видалено",
+                        "deleteError": "Не вдалося видалити бюджет плагіна"
                     },
                     "spendByPlugin": {
-                        "heading": "Spend by plugin",
-                        "subheading": "{period} — read-only breakdown sourced from PluginUsageEvent.",
-                        "empty": "No usage recorded this period.",
-                        "columnPlugin": "Plugin",
-                        "columnCapability": "Capability",
-                        "columnUnits": "Units",
-                        "columnCost": "Cost"
+                        "heading": "Витрати за плагінами",
+                        "subheading": "{period}: розбивка лише для читання на основі PluginUsageEvent.",
+                        "empty": "За цей період використання не зафіксовано.",
+                        "columnPlugin": "Плагін",
+                        "columnCapability": "Можливість",
+                        "columnUnits": "Одиниці",
+                        "columnCost": "Вартість"
                     },
                     "export": {
-                        "downloadCsv": "Download CSV",
-                        "downloadingCsv": "Preparing CSV…",
-                        "csvFailed": "CSV export failed"
+                        "downloadCsv": "Завантажити CSV",
+                        "downloadingCsv": "Підготовка CSV…",
+                        "csvFailed": "Не вдалося експортувати CSV"
                     }
                 },
                 "sourceSettings": "Джерельний репозиторій",
@@ -6962,37 +7046,37 @@
                     "saveFailed": "Не вдалося зберегти налаштування комітера"
                 },
                 "activitySync": {
-                    "title": "Activity Feed sync",
-                    "subtitle": "Choose how the platform learns about user-facing events from this directory's deployed site (signups, item submissions, reports).",
-                    "defaultBadge": "default",
-                    "modeLegend": "Activity Feed sync transport",
+                    "title": "Синхронізація стрічки активності",
+                    "subtitle": "Виберіть, як платформа дізнається про події користувачів на розгорнутому сайті цього каталогу (реєстрації, подання елементів, скарги).",
+                    "defaultBadge": "за замовчуванням",
+                    "modeLegend": "Спосіб передачі для синхронізації стрічки активності",
                     "modes": {
                         "pull": {
-                            "label": "Pull",
-                            "description": "Platform fetches the deployed site on demand using a per-Work HMAC secret. Requires the template to expose a `/_platform/events` endpoint."
+                            "label": "Отримання",
+                            "description": "Платформа за потреби звертається до розгорнутого сайту, використовуючи окремий HMAC-секрет для кожного Work. Шаблон має надавати кінцеву точку `/_platform/events`."
                         },
                         "push": {
-                            "label": "Push",
-                            "description": "Deployed site POSTs each event to the platform with a shared bearer token. Lighter coupling — template only needs to fire four fetch calls."
+                            "label": "Надсилання",
+                            "description": "Розгорнутий сайт надсилає кожну подію на платформу через POST зі спільним bearer-токеном. Слабше зв’язування: шаблону достатньо виконати чотири виклики fetch."
                         },
                         "disabled": {
-                            "label": "Disabled",
-                            "description": "Website events are not surfaced in the feed. Platform activity-log + generation history still appear."
+                            "label": "Вимкнено",
+                            "description": "Події вебсайту не показуються в стрічці. Журнал активності платформи та історія генерацій і далі відображаються."
                         }
                     },
-                    "modeUpdated": "Switched to {mode} mode",
-                    "modeUpdateFailed": "Failed to update sync mode",
+                    "modeUpdated": "Режим змінено на «{mode}»",
+                    "modeUpdateFailed": "Не вдалося оновити режим синхронізації",
                     "rotate": {
-                        "label": "Rotate sync secret",
-                        "description": "Generates a new HMAC secret. The deployed site will start using the new value only after the next deploy — redeploy required.",
-                        "action": "Rotate secret"
+                        "label": "Змінити секрет синхронізації",
+                        "description": "Генерує новий HMAC-секрет. Розгорнутий сайт почне використовувати нове значення лише після наступного розгортання, тож потрібне повторне розгортання.",
+                        "action": "Змінити секрет"
                     },
-                    "rotateConfirm": "Rotate the Activity Feed sync secret? The deployed site will start failing until you trigger a redeploy.",
-                    "rotateSuccess": "Secret rotated. Redeploy this directory to propagate.",
-                    "rotateFailed": "Failed to rotate sync secret",
+                    "rotateConfirm": "Змінити секрет синхронізації стрічки активності? Розгорнутий сайт видаватиме помилки, доки ви не запустите повторне розгортання.",
+                    "rotateSuccess": "Секрет змінено. Повторно розгорніть цей каталог, щоб застосувати його.",
+                    "rotateFailed": "Не вдалося змінити секрет синхронізації",
                     "status": {
-                        "lastSuccess": "Last successful pull: {time}",
-                        "lastError": "Last error: {error}"
+                        "lastSuccess": "Останнє успішне отримання: {time}",
+                        "lastError": "Остання помилка: {error}"
                     }
                 },
                 "providerRepoTitle": "Репозиторій {provider}",
@@ -7003,42 +7087,205 @@
                 "providerRepoUpdateFailed": "Не вдалося оновити налаштування репозиторію",
                 "providerRepoDisabledNote": "Створення вимкнено. Наявний репозиторій залишається недоторканим — він просто перестає оновлюватися.",
                 "taskIsolation": {
-                    "title": "Task isolation",
-                    "subtitle": "Run each isolated Task on its own branch instead of the Work's main line.",
-                    "enableLabel": "Isolate Tasks in worktree branches",
-                    "enableDescription": "When off, agents work directly against the Work's repositories. When on, each Task gets its own branch forked from the base branch.",
-                    "baseBranchLabel": "Base branch",
-                    "baseBranchDescription": "Branch Task branches fork from. Leave empty to use the repository's default branch.",
-                    "baseBranchPlaceholder": "Repository default branch",
-                    "baseBranchSave": "Save",
-                    "targetRepoLabel": "Target repository",
-                    "targetRepoWorkOutput": "Work output repository",
-                    "targetRepoLinked": "Linked repository (coming soon)",
-                    "cleanupLabel": "Branch cleanup",
-                    "cleanupOnMerge": "Delete branch when merged",
-                    "cleanupManual": "Keep branches (clean up manually)",
-                    "saved": "Task isolation settings updated",
-                    "saveFailed": "Failed to update task isolation settings"
+                    "title": "Ізоляція завдань",
+                    "subtitle": "Виконувати кожне ізольоване завдання у власній гілці замість основної лінії Work.",
+                    "enableLabel": "Ізолювати завдання в гілках worktree",
+                    "enableDescription": "Коли вимкнено, агенти працюють безпосередньо з репозиторіями Work. Коли увімкнено, кожне завдання отримує власну гілку, відгалужену від базової.",
+                    "baseBranchLabel": "Базова гілка",
+                    "baseBranchDescription": "Гілка, від якої відгалужуються гілки завдань. Залиште порожнім, щоб використовувати типову гілку репозиторію.",
+                    "baseBranchPlaceholder": "Типова гілка репозиторію",
+                    "baseBranchSave": "Зберегти",
+                    "targetRepoLabel": "Цільовий репозиторій",
+                    "targetRepoWorkOutput": "Репозиторій результатів Work",
+                    "targetRepoLinked": "Пов’язаний репозиторій (незабаром)",
+                    "cleanupLabel": "Очищення гілок",
+                    "cleanupOnMerge": "Видаляти гілку після злиття",
+                    "cleanupManual": "Зберігати гілки (очищення вручну)",
+                    "saved": "Налаштування ізоляції завдань оновлено",
+                    "saveFailed": "Не вдалося оновити налаштування ізоляції завдань"
+                },
+                "defaultAgent": {
+                    "title": "Агент за замовчуванням",
+                    "subtitle": "Агент, який виконує нові завдання цього Work, коли ніхто не вибрав іншого: запуск, завдання місії, перша ітерація цілі та зміни застосунку спершу пробують саме його.",
+                    "label": "Агент за замовчуванням",
+                    "description": "Використовуйте його для агента, який обслуговує кілька Work. Без агента за замовчуванням завдання виконує єдиний агент Work. Агента, якого ви згодом заархівуєте, буде пропущено.",
+                    "none": "Без агента за замовчуванням (використовувати єдиного агента Work)",
+                    "ownerOnly": "Лише власник Work може змінити агента за замовчуванням. Цей агент виконує завдання власника.",
+                    "saved": "Агента за замовчуванням оновлено",
+                    "saveFailed": "Не вдалося оновити агента за замовчуванням"
+                },
+                "workSi": {
+                    "title": "Розміщений Work SI",
+                    "feedback": {
+                        "flag": "Повідомити про проблему",
+                        "privacy": "Причину та процитовані записи буде надіслано власникові Work. Ваше запитання й відповідь до звіту не потрапляють.",
+                        "incorrect": "Неправильна відповідь",
+                        "stale": "Застаріла інформація",
+                        "citation": "Відсутнє або неправильне посилання на джерело",
+                        "send": "Надіслати звіт",
+                        "sent": "Звіт надіслано власникові Work.",
+                        "error": "Не вдалося зберегти звіт. Запитайте ще раз, щоб отримати нову відповідь.",
+                        "queue": "Переглянути звіти про відповіді",
+                        "loadingError": "Не вдалося завантажити поточні звіти. Перезавантажте реліз і спробуйте ще раз.",
+                        "saveError": "Не вдалося оновити цей звіт. Оновіть список і спробуйте ще раз.",
+                        "refresh": "Оновити звіти",
+                        "close": "Закрити звіти",
+                        "done": "Відкритих звітів для цього релізу немає.",
+                        "scope": "Тут відображаються лише звіти для активного релізу. Перегляд звіту не схвалює дані для навчання.",
+                        "reviewed": "Позначити переглянутим",
+                        "dismissed": "Відхилити",
+                        "empty": "Немає процитованих записів",
+                        "work": "Work SI",
+                        "global": "Work SI та Ever SI"
+                    },
+                    "comparison": {
+                        "title": "Зміни в активному релізі",
+                        "summary": "нових: {added} · оновлених: {changed} · без змін: {retained} · вилучених: {removed}",
+                        "profile": "Модель працюватиме на іншому профілі.",
+                        "removeHint": "Кожен раніше схвалений запис, з якого знято позначку, буде вилучено з Work SI. Його сторінка в каталозі залишиться опублікованою.",
+                        "added": "Новий",
+                        "changed": "Оновлений",
+                        "retained": "Без змін",
+                        "stale": "Реліз змінився. Перезавантажте поточний реліз і перегляньте джерела ще раз."
+                    },
+                    "member": {
+                        "title": "Work SI",
+                        "question": "Запитання про цей каталог",
+                        "description": "Моделі каталогу надсилається лише це запитання. Використовуйте публічну інформацію. Запит зараховується до квоти Work.",
+                        "global": "Також попросити Ever SI перевірити публічні докази",
+                        "ask": "Запитати Work SI",
+                        "both": "Запитати Work SI та Ever SI",
+                        "empty": "Жоден схвалений запис не підтверджує відповідь.",
+                        "sources": "Джерела каталогу",
+                        "clear": "Очистити",
+                        "error": "Реліз або доступ могли змінитися. Відкрийте перемикач знову, щоб перевірити."
+                    },
+                    "training": {
+                        "title": "Схвалення донавчання",
+                        "review": "Переглянути ліцензовані приклади",
+                        "help": "Виберіть конкретні приклади, які сервіс навчання може читати для цього Work упродовж до 24 годин. Схвалення не запускає навчання й не дозволяє витрат.",
+                        "empty": "Жоден ліцензований приклад не відповідає поточному релізу.",
+                        "active": "{count, plural, one {# приклад схвалено} few {# приклади схвалено} many {# прикладів схвалено} other {# прикладу схвалено}} до {until} UTC.",
+                        "license": "Посилання на ліцензію {id}",
+                        "rights": "Я маю право використовувати ці приклади для донавчання Qwen4 35B для цього Work.",
+                        "receipt": "ID схвалення {id}",
+                        "approve": "Схвалити {count, plural, one {# приклад} few {# приклади} many {# прикладів} other {# прикладу}}",
+                        "stage": {
+                            "preparing": "Підготовка до навчання",
+                            "running": "Триває навчання",
+                            "review": "Результат навчання потребує перевірки",
+                            "registered": "Модель зареєстровано для перевірки",
+                            "cancelled": "Навчання скасовано",
+                            "stopped": "Навчання зупинено",
+                            "expired": "Термін реєстрації моделі минув"
+                        },
+                        "provider": {
+                            "customer": "Інфраструктура клієнта",
+                            "local": "Власна інфраструктура",
+                            "tinker": "Tinker",
+                            "runpod": "RunPod"
+                        },
+                        "trial": "{provider} · Спроба {attempt, number}",
+                        "reserved": "Зарезервовано обчислювальних одиниць: {units} · Вартість уточнюється",
+                        "measured": "Використано обчислювальних одиниць: {units} · {cost}",
+                        "wiped": "Тимчасові файли навчання очищено",
+                        "wipePending": "Очищення тимчасових файлів не підтверджено",
+                        "unavailable": "Немає підтвердженого оновлення навчання для цього схвалення",
+                        "refresh": "Перевірити хід навчання",
+                        "withdrawHint": "Відкликання блокує подальше читання. Воно не може видалити копії, які сервіс навчання вже отримав.",
+                        "withdraw": "Відкликати схвалення навчання",
+                        "withdrawn": "Схвалення навчання відкликано.",
+                        "error": "Не вдалося перевірити поточне схвалення. Перезавантажте модель і перевірте доступ, перш ніж спробувати знову."
+                    },
+                    "readyHint": "Перегляньте свої джерела та активуйте модель вище, щоб підключити цей каталог.",
+                    "draftTitle": "Створити чернетку запису з Work SI",
+                    "discoverable": "Поки чат Work SI увімкнено, будь-хто може отримати список цих записів через публічну стрічку каталогу.",
+                    "pipeline": "Конвеєр генерації",
+                    "standard": "Стандартний · одна спроба",
+                    "agent": "Агент · дозволено одне виправлення",
+                    "decisionError": "Не вдалося записати рішення перевірки. Перевірте свій доступ і поточний реліз.",
+                    "rejectDraft": "Відхилити чернетку",
+                    "rejected": "Чернетку відхилено. Жодного елемента не додано.",
+                    "excerpt": "Вставте 30–6000 символів із публічного джерела. Work SI отримує цей текст і HTTPS-адресу вище. Вилучіть приватні дані й використовуйте адресу без параметрів запиту.",
+                    "draftAction": "Створити чернетку",
+                    "draftError": "Чернетку не створено. Перевірте джерело, пошукайте дублікат і переконайтеся, що цей Work має активну модель.",
+                    "applyDraft": "Використати цю назву та опис",
+                    "manage": "Керувати моделлю та джерелами",
+                    "profile": "Схвалена інфраструктура",
+                    "review": "Переглянути джерела каталогу",
+                    "active": "{count, plural, one {# схвалений елемент} few {# схвалені елементи} many {# схвалених елементів} other {# схваленого елемента}} · {remaining, plural, one {залишився # запит} few {залишилося # запити} many {залишилося # запитів} other {залишилося # запиту}}",
+                    "approve": "Схвалюйте лише публічну інформацію. Відвідувачі бачать вибраний текст. Активація моделі може спричинити витрати на обчислення й дозволяє до {limit} запитів у цьому релізі. Навчання вона не запускає.",
+                    "all": "Вибрати всі елементи ({count})",
+                    "empty": "Відповідних елементів каталогу не знайдено.",
+                    "activate": "Активувати з {count, plural, one {# елементом} few {# елементами} many {# елементами} other {# елемента}}",
+                    "check": "Перевірити готовність моделі",
+                    "pending": "Модель запускається. Попередній реліз залишається активним, доки нова модель не буде готова.",
+                    "published": "Реліз активний. Виберіть Work SI як сервіс чату й збережіть налаштування чату, щоб показати його відвідувачам.",
+                    "revoke": "Відкликати реліз",
+                    "confirmRevoke": "Негайно припинити обслуговування поточного релізу? Розміщення чату залишиться збереженим.",
+                    "revokeNow": "Припинити обслуговування",
+                    "cancel": "Скасувати",
+                    "revoked": "Реліз відкликано. Вимкніть чат або виберіть інший сервіс перед публікацією сайту.",
+                    "error": "Не вдалося виконати запит. Перезавантажте поточний реліз і перегляньте джерела ще раз.",
+                    "reload": "Перезавантажити"
+                },
+                "directoryChat": {
+                    "title": "ШІ-чат каталогу",
+                    "subtitle": "Виберіть, хто відповідає відвідувачам і де в цьому каталозі з’являється чат.",
+                    "visibility": "Показувати чат відвідувачам",
+                    "on": "Увімкнено",
+                    "off": "Вимкнено",
+                    "inherit": "Цей сайт використовує типове значення шаблону. Виберіть «Увімкнено» або «Вимкнено», щоб перевизначити його.",
+                    "offHelp": "Відвідувачі все одно можуть шукати в каталозі. Розташування чату збережено на потім.",
+                    "connection": "Сервіс чату",
+                    "work-si": "Work SI для цього Work",
+                    "custom": "Самостійно розміщений Work SI або власна кінцева точка",
+                    "template": "Провайдер шаблону Classic",
+                    "available": "Цей Work має публічну кінцеву точку Work SI.",
+                    "unavailable": "Цьому Work не призначено публічної кінцевої точки Work SI. Попросіть адміністратора призначити її або виберіть самостійно розміщений сервіс.",
+                    "changed": "Призначена кінцева точка Work SI змінилася. Збережіть, щоб оновити каталог.",
+                    "nativeHelp": "Шаблону Classic потрібен власний ключ провайдера ШІ на сервері вебсайту.",
+                    "endpoint": "Публічна кінцева точка чату",
+                    "required": "Введіть публічну кінцеву точку чату, щоб увімкнути чат. Ніколи не додавайте ключ або токен.",
+                    "endpointHelp": "Відвідувачі надсилають запитання безпосередньо на цю адресу. Використовуйте HTTPS або шлях на цьому сайті. Ніколи не додавайте ключ або токен.",
+                    "invalid": "Введіть публічну HTTPS-адресу або шлях, що починається з однієї скісної риски. Не додавайте облікові дані, рядки запиту й фрагменти.",
+                    "placement": "Розташування чату",
+                    "sidebar-left": "Ліва бічна панель",
+                    "sidebar-right": "Права бічна панель",
+                    "floating-left": "Унизу ліворуч",
+                    "floating-right": "Унизу праворуч",
+                    "page": "Уся сторінка",
+                    "canvas": "Чат і полотно",
+                    "classicLayouts": "Більше макетів Classic",
+                    "floating": "Плаваючий",
+                    "sidebar": "Бічна панель",
+                    "hero-takeover": "Замість головного блоку",
+                    "loadFailed": "Не вдалося прочитати налаштування чату для цього Work.",
+                    "unsupported": "Вибраний шаблон вебсайту не підтримує чат каталогу.",
+                    "retry": "Спробувати ще раз",
+                    "save": "Зберегти налаштування чату",
+                    "saved": "Налаштування чату збережено. Зміна з’явиться після оновлення або повторного розгортання каталогу.",
+                    "saveFailed": "Не вдалося зберегти налаштування чату. Перевірте з’єднання й спробуйте ще раз."
                 },
                 "qualityGates": {
-                    "title": "Quality gates",
-                    "subtitle": "Default acceptance checks agent-executed Tasks under this Work must pass before opening a pull request.",
-                    "saved": "Quality gates settings saved",
-                    "saveFailed": "Failed to save quality gates settings",
-                    "policyLabel": "Checks policy",
+                    "title": "Шлюзи якості",
+                    "subtitle": "Типові приймальні перевірки, які завдання цього Work, виконувані агентами, мають пройти перед відкриттям pull request.",
+                    "saved": "Налаштування шлюзів якості збережено",
+                    "saveFailed": "Не вдалося зберегти налаштування шлюзів якості",
+                    "policyLabel": "Політика перевірок",
                     "policyHint": {
-                        "off": "Checks never run. Existing behavior — the gate is disabled for this Work.",
-                        "warn": "Checks run and report, but a red gate does not block the Task.",
-                        "required": "A red or skipped gate blocks the Task from opening a pull request."
+                        "off": "Перевірки ніколи не запускаються. Поточна поведінка: шлюз вимкнено для цього Work.",
+                        "warn": "Перевірки запускаються й звітують, але червоний шлюз не блокує завдання.",
+                        "required": "Червоний або пропущений шлюз не дає завданню відкрити pull request."
                     },
-                    "policyOff": "Off — never run checks",
-                    "policyWarn": "Warn — run and report only",
-                    "policyRequired": "Required — red blocks",
-                    "maxAttemptsLabel": "Max gate attempts",
-                    "maxAttemptsDescription": "How many times a run may retry after a red gate before it gives up and asks for help (1–5).",
-                    "defaultsLabel": "Default checks",
-                    "defaultsDescription": "Inherited by every Task under this Work. A Task check with the same id overrides its default.",
-                    "defaultsSave": "Save default checks",
+                    "policyOff": "Вимкнено: ніколи не запускати перевірки",
+                    "policyWarn": "Попередження: лише запускати й звітувати",
+                    "policyRequired": "Обов’язково: червоний блокує",
+                    "maxAttemptsLabel": "Максимум спроб шлюзу",
+                    "maxAttemptsDescription": "Скільки разів запуск може повторити спробу після червоного шлюзу, перш ніж здатися й попросити допомоги (1–5).",
+                    "defaultsLabel": "Типові перевірки",
+                    "defaultsDescription": "Успадковуються кожним завданням цього Work. Перевірка завдання з тим самим id перевизначає типову.",
+                    "defaultsSave": "Зберегти типові перевірки",
                     "appChecks": {
                         "title": "App checks on your machines",
                         "subtitle": "The checks this app's App spec declares. A Fleet node runs a check only once you admit its exact command for your machines; until then it is reported Not admitted and the gate is never green because of it.",
@@ -7056,39 +7303,39 @@
                     }
                 },
                 "externalRefs": {
-                    "title": "Ingest routing claims",
-                    "subtitle": "Claim the external containers whose events belong to this Work. Ingested events carrying one of these identifiers are routed here instead of staying account-wide. Repositories are not listed — repository events already route through the repositories this Work declares.",
-                    "add": "Add",
-                    "save": "Save claims",
-                    "saved": "Routing claims saved",
-                    "saveFailed": "Could not save the routing claims",
-                    "remove": "Remove {id}",
+                    "title": "Закріплення для маршрутизації вхідних подій",
+                    "subtitle": "Закріпіть за цим Work зовнішні контейнери, події яких належать йому. Отримані події з одним із цих ідентифікаторів спрямовуються сюди, а не залишаються на рівні всього облікового запису. Репозиторії тут не вказуються: події репозиторіїв уже спрямовуються через репозиторії, які оголошує цей Work.",
+                    "add": "Додати",
+                    "save": "Зберегти закріплення",
+                    "saved": "Закріплення маршрутизації збережено",
+                    "saveFailed": "Не вдалося зберегти закріплення маршрутизації",
+                    "remove": "Видалити {id}",
                     "kinds": {
                         "chat-channel": {
-                            "label": "Chat channels",
-                            "helper": "Chat channel IDs whose messages belong to this Work (for example a Slack channel id like C0123456789).",
+                            "label": "Канали чату",
+                            "helper": "ID каналів чату, повідомлення яких належать цьому Work (наприклад, id каналу Slack на зразок C0123456789).",
                             "placeholder": "C0123456789"
                         },
                         "tracker-team": {
-                            "label": "Tracker teams",
-                            "helper": "Issue-tracker team keys whose issues belong to this Work (for example the team identifier ENG).",
+                            "label": "Команди трекера",
+                            "helper": "Ключі команд трекера задач, задачі яких належать цьому Work (наприклад, ідентифікатор команди ENG).",
                             "placeholder": "ENG"
                         },
                         "doc-database": {
-                            "label": "Doc databases",
-                            "helper": "Document database IDs whose pages belong to this Work (for example a wiki or docs database id).",
+                            "label": "Бази документів",
+                            "helper": "ID баз даних документів, сторінки яких належать цьому Work (наприклад, id бази даних вікі чи документації).",
                             "placeholder": "db_2f19c4a7"
                         },
                         "meeting": {
-                            "label": "Meetings",
-                            "helper": "Recurring meeting IDs whose transcripts and notes belong to this Work.",
+                            "label": "Зустрічі",
+                            "helper": "ID регулярних зустрічей, стенограми й нотатки яких належать цьому Work.",
                             "placeholder": "meeting-8891"
                         }
                     },
                     "errors": {
-                        "duplicate": "That identifier is already claimed under this kind.",
-                        "tooLong": "Identifiers can be at most {max} characters.",
-                        "tooMany": "At most {max} identifiers per kind."
+                        "duplicate": "Цей ідентифікатор уже закріплено для цього типу.",
+                        "tooLong": "Ідентифікатори можуть містити щонайбільше {max} символів.",
+                        "tooMany": "Щонайбільше {max} ідентифікаторів для кожного типу."
                     }
                 }
             },
@@ -7283,12 +7530,12 @@
                 }
             },
             "kb": {
-                "title": "Knowledge Base",
-                "subtitle": "Per-Work institutional context — documents that ground generation and conversations.",
+                "title": "База знань",
+                "subtitle": "Інституційний контекст кожного Work: документи, на які спираються генерація та розмови.",
                 "panes": {
                     "tree": {
-                        "title": "Documents",
-                        "empty": "Document tree appears here once you upload or create a KB document.",
+                        "title": "Документи",
+                        "empty": "Дерево документів з’явиться тут, щойно ви завантажите або створите документ бази знань.",
                         "inheritedSection": {
                             "title": "Успадковано з організації",
                             "description": "Документи лише для читання, що належать вашій організації. Відкрийте один, щоб переглянути або перевизначити локально.",
@@ -7296,26 +7543,26 @@
                         }
                     },
                     "editor": {
-                        "title": "Editor",
-                        "empty": "Select a document on the left to view or edit it. Drag a file anywhere to upload."
+                        "title": "Редактор",
+                        "empty": "Виберіть документ ліворуч, щоб переглянути або редагувати його. Перетягніть файл будь-куди, щоб завантажити його."
                     },
                     "ai": {
                         "title": "Агент робочого простору",
-                        "empty": "Conversation with the workspace agent will appear here. Use @kb:path to ground replies."
+                        "empty": "Тут з’явиться розмова з агентом робочого простору. Використовуйте @kb:path, щоб відповіді спиралися на базу знань."
                     }
                 },
                 "classes": {
-                    "brand": "Brand",
-                    "legal": "Legal",
+                    "brand": "Бренд",
+                    "legal": "Юридичне",
                     "seo": "SEO",
-                    "style": "Style",
-                    "glossary": "Glossary",
-                    "competitors": "Competitors",
-                    "personas": "Personas",
-                    "research": "Research",
-                    "output": "Outputs",
-                    "freeform": "Freeform",
-                    "decision": "Decision"
+                    "style": "Стиль",
+                    "glossary": "Глосарій",
+                    "competitors": "Конкуренти",
+                    "personas": "Персони",
+                    "research": "Дослідження",
+                    "output": "Результати",
+                    "freeform": "Довільна форма",
+                    "decision": "Рішення"
                 },
                 "inherited": {
                     "bannerLabel": "Сповіщення про успадкований документ",
@@ -7327,171 +7574,171 @@
                     "overrideErrorFallback": "Не вдалося створити форк успадкованого документа. Спробуйте ще раз або оновіть сторінку."
                 },
                 "status": {
-                    "draft": "Draft",
-                    "active": "Active",
-                    "archived": "Archived"
+                    "draft": "Чернетка",
+                    "active": "Активний",
+                    "archived": "Архівований"
                 },
                 "lock": {
-                    "full": "Locked",
-                    "additions-only": "Additions only"
+                    "full": "Заблоковано",
+                    "additions-only": "Лише доповнення"
                 },
                 "document": {
-                    "emptyBody": "This document has no body yet.",
-                    "tagsLabel": "Tags"
+                    "emptyBody": "У цьому документі ще немає вмісту.",
+                    "tagsLabel": "Теги"
                 },
                 "editor": {
-                    "save": "Save",
-                    "saving": "Saving…",
-                    "saved": "Saved",
-                    "error": "Save failed",
-                    "idle": "Idle",
-                    "dirty": "Unsaved changes…",
-                    "placeholder": "Start typing to add content…",
-                    "additionsOnlyBanner": "Additions-only lock — appending new content is OK, but edits or deletions to existing lines will be rejected by the server."
+                    "save": "Зберегти",
+                    "saving": "Збереження…",
+                    "saved": "Збережено",
+                    "error": "Не вдалося зберегти",
+                    "idle": "Без змін",
+                    "dirty": "Незбережені зміни…",
+                    "placeholder": "Почніть вводити текст, щоб додати вміст…",
+                    "additionsOnlyBanner": "Блокування «лише доповнення»: новий вміст можна додавати в кінець, але сервер відхилить зміни чи видалення наявних рядків."
                 },
                 "lockControls": {
-                    "lock": "Lock",
-                    "unlock": "Unlock",
-                    "modeLabel": "Lock mode"
+                    "lock": "Заблокувати",
+                    "unlock": "Розблокувати",
+                    "modeLabel": "Режим блокування"
                 },
                 "upload": {
-                    "title": "Upload to Knowledge Base",
-                    "hint": "Drag & drop files here, or click Browse. Markdown, HTML, PDF, DOCX, XLSX, CSV/TSV, and PPTX are extracted automatically.",
-                    "browse": "Browse files",
-                    "dismiss": "Dismiss",
+                    "title": "Завантаження в базу знань",
+                    "hint": "Перетягніть файли сюди або натисніть «Вибрати файли». Вміст файлів Markdown, HTML, PDF, DOCX, XLSX, CSV/TSV і PPTX витягується автоматично.",
+                    "browse": "Вибрати файли",
+                    "dismiss": "Закрити",
                     "status": {
-                        "queued": "Queued",
-                        "uploading": "Uploading",
-                        "succeeded": "Uploaded",
-                        "failed": "Failed"
+                        "queued": "У черзі",
+                        "uploading": "Завантаження",
+                        "succeeded": "Завантажено",
+                        "failed": "Помилка"
                     }
                 },
                 "classify": {
-                    "title": "Classify upload",
-                    "subtitle": "Pick the document class, optional description, and tags. Per-file titles are editable below.",
-                    "classLabel": "Document class",
-                    "descriptionLabel": "Description (optional)",
-                    "tagsLabel": "Tags",
-                    "tagsPlaceholder": "Type to search or add a tag, Enter to confirm",
-                    "tagsFetchFailed": "Could not load existing tags ({error}). You can still type new tags.",
-                    "titleLabel": "Title",
-                    "removeTag": "Remove tag {tag}",
-                    "cancel": "Cancel",
-                    "confirm": "Upload {count, plural, one {# file} other {# files}}"
+                    "title": "Класифікація завантаження",
+                    "subtitle": "Виберіть клас документа, необов’язковий опис і теги. Назви окремих файлів можна змінити нижче.",
+                    "classLabel": "Клас документа",
+                    "descriptionLabel": "Опис (необов’язково)",
+                    "tagsLabel": "Теги",
+                    "tagsPlaceholder": "Введіть, щоб знайти або додати тег; Enter підтверджує",
+                    "tagsFetchFailed": "Не вдалося завантажити наявні теги ({error}). Нові теги все одно можна вводити.",
+                    "titleLabel": "Назва",
+                    "removeTag": "Видалити тег {tag}",
+                    "cancel": "Скасувати",
+                    "confirm": "Завантажити {count, plural, one {# файл} few {# файли} many {# файлів} other {# файлу}}"
                 },
                 "pdf": {
-                    "label": "PDF viewer",
-                    "tooLargeTitle": "PDF too large to preview inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download and view in your local PDF reader.",
-                    "download": "Download PDF"
+                    "label": "Переглядач PDF",
+                    "tooLargeTitle": "PDF завеликий для вбудованого перегляду",
+                    "tooLargeBody": "Розмір файлу {size} перевищує ліміт вбудованого перегляду {cap}. Натисніть, щоб завантажити його й відкрити в локальній програмі для PDF.",
+                    "download": "Завантажити PDF"
                 },
                 "docx": {
-                    "label": "DOCX viewer",
-                    "loading": "Rendering Word document…",
-                    "renderFailed": "Could not render this DOCX inline ({error}).",
-                    "tooLargeTitle": "DOCX too large to preview inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download and open in Word.",
-                    "download": "Download DOCX"
+                    "label": "Переглядач DOCX",
+                    "loading": "Відображення документа Word…",
+                    "renderFailed": "Не вдалося відобразити цей DOCX тут ({error}).",
+                    "tooLargeTitle": "DOCX завеликий для вбудованого перегляду",
+                    "tooLargeBody": "Розмір файлу {size} перевищує ліміт вбудованого перегляду {cap}. Натисніть, щоб завантажити його й відкрити у Word.",
+                    "download": "Завантажити DOCX"
                 },
                 "xlsx": {
-                    "label": "Spreadsheet viewer",
-                    "loading": "Rendering spreadsheet…",
-                    "renderFailed": "Could not render this XLSX inline ({error}).",
-                    "tooLargeTitle": "Spreadsheet too large to preview inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download and open in Excel.",
-                    "download": "Download XLSX",
-                    "sheetTabsLabel": "Worksheet tabs",
-                    "truncated": "Showing first {cap} of {total} rows. Download the file to see the rest.",
-                    "emptyWorkbook": "Workbook has no worksheets"
+                    "label": "Переглядач таблиць",
+                    "loading": "Відображення таблиці…",
+                    "renderFailed": "Не вдалося відобразити цей XLSX тут ({error}).",
+                    "tooLargeTitle": "Таблиця завелика для вбудованого перегляду",
+                    "tooLargeBody": "Розмір файлу {size} перевищує ліміт вбудованого перегляду {cap}. Натисніть, щоб завантажити його й відкрити в Excel.",
+                    "download": "Завантажити XLSX",
+                    "sheetTabsLabel": "Вкладки аркушів",
+                    "truncated": "Показано перші {cap} з {total} рядків. Завантажте файл, щоб побачити решту.",
+                    "emptyWorkbook": "У книзі немає аркушів"
                 },
                 "image": {
-                    "label": "Image viewer",
-                    "tooLargeTitle": "Image too large to preview inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download.",
-                    "download": "Download image"
+                    "label": "Переглядач зображень",
+                    "tooLargeTitle": "Зображення завелике для вбудованого перегляду",
+                    "tooLargeBody": "Розмір файлу {size} перевищує ліміт вбудованого перегляду {cap}. Натисніть, щоб завантажити його.",
+                    "download": "Завантажити зображення"
                 },
                 "video": {
-                    "label": "Video viewer",
-                    "tooLargeTitle": "Video too large to stream inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download and play locally.",
-                    "download": "Download video",
-                    "unsupported": "Your browser does not support inline video playback."
+                    "label": "Переглядач відео",
+                    "tooLargeTitle": "Відео завелике для вбудованого відтворення",
+                    "tooLargeBody": "Розмір файлу {size} перевищує ліміт вбудованого відтворення {cap}. Натисніть, щоб завантажити його й відтворити локально.",
+                    "download": "Завантажити відео",
+                    "unsupported": "Ваш браузер не підтримує вбудоване відтворення відео."
                 },
                 "audio": {
-                    "label": "Audio viewer",
-                    "tooLargeTitle": "Audio too large to stream inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download and play locally.",
-                    "download": "Download audio",
-                    "unsupported": "Your browser does not support inline audio playback."
+                    "label": "Переглядач аудіо",
+                    "tooLargeTitle": "Аудіо завелике для вбудованого відтворення",
+                    "tooLargeBody": "Розмір файлу {size} перевищує ліміт вбудованого відтворення {cap}. Натисніть, щоб завантажити його й відтворити локально.",
+                    "download": "Завантажити аудіо",
+                    "unsupported": "Ваш браузер не підтримує вбудоване відтворення аудіо."
                 },
                 "search": {
-                    "triggerLabel": "Search KB…",
-                    "dialogLabel": "Knowledge Base search",
-                    "inputLabel": "Search query",
-                    "placeholder": "Type to search documents…",
-                    "hint": "Type at least {min} characters to search.",
-                    "loading": "Searching…",
-                    "empty": "No documents match \"{query}\".",
-                    "error": "Search failed ({error})."
+                    "triggerLabel": "Пошук у базі знань…",
+                    "dialogLabel": "Пошук у базі знань",
+                    "inputLabel": "Пошуковий запит",
+                    "placeholder": "Введіть запит, щоб шукати документи…",
+                    "hint": "Мінімум символів для пошуку: {min}.",
+                    "loading": "Пошук…",
+                    "empty": "Немає документів, що відповідають «{query}».",
+                    "error": "Помилка пошуку ({error})."
                 },
                 "wikilink": {
-                    "hint": "Type to search for a KB document…",
-                    "empty": "No documents match \"{query}\".",
-                    "listLabel": "Wikilink suggestions"
+                    "hint": "Введіть, щоб знайти документ бази знань…",
+                    "empty": "Немає документів, що відповідають «{query}».",
+                    "listLabel": "Пропозиції вікіпосилань"
                 },
                 "mention": {
-                    "hint": "Type to search for a KB document or agent…",
-                    "empty": "Nothing matches \"{query}\".",
+                    "hint": "Введіть, щоб знайти документ бази знань або агента…",
+                    "empty": "Нічого не відповідає «{query}».",
                     "sections": {
-                        "docs": "Documents",
-                        "agents": "Agents"
+                        "docs": "Документи",
+                        "agents": "Агенти"
                     }
                 },
                 "citation": {
-                    "loading": "Loading citation…",
-                    "missing": "Citation \"{raw}\" not found in this knowledge base.",
-                    "error": "Failed to resolve citation ({error}).",
-                    "open": "Open document",
-                    "citedLabel": "Cited:"
+                    "loading": "Завантаження цитати…",
+                    "missing": "Цитату «{raw}» не знайдено в цій базі знань.",
+                    "error": "Не вдалося визначити джерело цитати ({error}).",
+                    "open": "Відкрити документ",
+                    "citedLabel": "Цитовано:"
                 },
                 "history": {
-                    "title": "Document history",
-                    "dialogLabel": "Knowledge Base document history",
-                    "close": "Close",
-                    "loading": "Loading history…",
-                    "error": "Failed to load history ({error}).",
-                    "empty": "No prior versions yet. Edits will appear here once the doc has been mirrored to Git.",
-                    "cancel": "Cancel",
-                    "restore": "Restore to {sha}",
-                    "restoring": "Restoring…"
+                    "title": "Історія документа",
+                    "dialogLabel": "Історія документа бази знань",
+                    "close": "Закрити",
+                    "loading": "Завантаження історії…",
+                    "error": "Не вдалося завантажити історію ({error}).",
+                    "empty": "Попередніх версій ще немає. Зміни з’являться тут, щойно документ буде віддзеркалено в Git.",
+                    "cancel": "Скасувати",
+                    "restore": "Відновити до {sha}",
+                    "restoring": "Відновлення…"
                 },
                 "sidePanel": {
-                    "title": "Document details",
-                    "subtitle": "Metadata, lock state, and history for this document.",
+                    "title": "Відомості про документ",
+                    "subtitle": "Метадані, стан блокування та історія цього документа.",
                     "sections": {
-                        "class": "Class",
-                        "status": "Status",
-                        "lock": "Lock",
-                        "tags": "Tags",
-                        "description": "Description",
-                        "language": "Language",
-                        "source": "Source",
-                        "counts": "Length",
-                        "history": "History"
+                        "class": "Клас",
+                        "status": "Статус",
+                        "lock": "Блокування",
+                        "tags": "Теги",
+                        "description": "Опис",
+                        "language": "Мова",
+                        "source": "Джерело",
+                        "counts": "Обсяг",
+                        "history": "Історія"
                     },
-                    "unlocked": "Unlocked",
-                    "emptyTags": "No tags",
-                    "emptyDescription": "No description",
-                    "wordCount": "{count, plural, one {# word} other {# words}}",
-                    "tokenCount": "{count, plural, one {# token} other {# tokens}}",
+                    "unlocked": "Розблоковано",
+                    "emptyTags": "Немає тегів",
+                    "emptyDescription": "Немає опису",
+                    "wordCount": "{count, plural, one {# слово} few {# слова} many {# слів} other {# слова}}",
+                    "tokenCount": "{count, plural, one {# токен} few {# токени} many {# токенів} other {# токена}}",
                     "sources": {
-                        "user": "User",
-                        "agent": "Agent",
-                        "imported": "Imported",
-                        "seeded": "Seeded"
+                        "user": "Користувач",
+                        "agent": "Агент",
+                        "imported": "Імпортовано",
+                        "seeded": "Попередньо заповнено"
                     },
-                    "viewHistory": "View Git history",
-                    "historyComingSoon": "Git history view ships in the next KB drop."
+                    "viewHistory": "Переглянути історію Git",
+                    "historyComingSoon": "Перегляд історії Git з’явиться в наступному оновленні бази знань."
                 },
                 "addDoc": {
                     "button": "+ Додати",
@@ -7522,262 +7769,268 @@
                     "errorPartial": "Видалено {ok}, не вдалося {failed}."
                 },
                 "review": {
-                    "nav": "Review",
-                    "navAria": "Review queue — {count} documents awaiting review",
-                    "metaTitle": "Knowledge Base review queue",
-                    "title": "Review queue",
-                    "subtitle": "Agent-written notes stay out of agent context until you accept them.",
-                    "empty": "Nothing to review. New agent-written documents will appear here.",
-                    "loading": "Loading the review queue…",
-                    "retry": "Try again",
-                    "source": "From {source}",
-                    "accept": "Accept",
-                    "editThenAccept": "Edit & accept",
-                    "supersede": "Supersede",
-                    "supersedePrompt": "Replaced by",
-                    "supersedePlaceholder": "Pick the surviving decision…",
-                    "supersedeConfirm": "Supersede",
-                    "archive": "Archive",
-                    "cancel": "Cancel",
-                    "preview": "Toggle content preview",
-                    "previewLoading": "Loading preview…",
-                    "previewEmpty": "This document has no body yet.",
-                    "bannerMessage": "This document is awaiting review — it is not feeding agent context yet. Edit it if needed, then accept."
+                    "nav": "Перевірка",
+                    "navAria": "Черга перевірки. Документів, що очікують перевірки: {count}",
+                    "metaTitle": "Черга перевірки бази знань",
+                    "title": "Черга перевірки",
+                    "subtitle": "Нотатки, написані агентами, не потрапляють у контекст агентів, доки ви їх не приймете.",
+                    "empty": "Нічого перевіряти. Тут з’являтимуться нові документи, написані агентами.",
+                    "loading": "Завантаження черги перевірки…",
+                    "retry": "Спробувати ще раз",
+                    "source": "Джерело: {source}",
+                    "accept": "Прийняти",
+                    "editThenAccept": "Редагувати й прийняти",
+                    "supersede": "Замінити",
+                    "supersedePrompt": "Замінено на",
+                    "supersedePlaceholder": "Виберіть рішення, яке залишиться…",
+                    "supersedeConfirm": "Замінити",
+                    "archive": "Архівувати",
+                    "cancel": "Скасувати",
+                    "preview": "Показати або сховати попередній перегляд вмісту",
+                    "previewLoading": "Завантаження попереднього перегляду…",
+                    "previewEmpty": "У цьому документі ще немає вмісту.",
+                    "bannerMessage": "Цей документ очікує перевірки, тому ще не потрапляє в контекст агентів. За потреби відредагуйте його, а потім прийміть."
                 },
                 "workbench": {
-                    "title": "Knowledge Base workbench",
-                    "metaTitle": "Knowledge Base workbench",
-                    "empty": "Select a document from the tree, or drag a file onto the tree to upload one.",
+                    "title": "Робоча панель бази знань",
+                    "metaTitle": "Робоча панель бази знань",
+                    "empty": "Виберіть документ у дереві або перетягніть файл на дерево, щоб завантажити його.",
                     "tab": {
                         "kb": "База знань",
-                        "originals": "Originals",
+                        "originals": "Оригінали",
                         "agentMemory": "Пам’ять агентів"
                     },
                     "originals": {
-                        "empty": "No original files yet. Drag a file onto the tree to upload one.",
-                        "loading": "Loading originals…",
-                        "error": "Could not load originals.",
-                        "retry": "Retry extraction",
-                        "retrying": "Retrying…",
-                        "openDocument": "Open extracted document",
-                        "download": "Download original",
+                        "empty": "Оригінальних файлів ще немає. Перетягніть файл на дерево, щоб завантажити його.",
+                        "loading": "Завантаження оригіналів…",
+                        "error": "Не вдалося завантажити оригінали.",
+                        "retry": "Повторити витягання",
+                        "retrying": "Повтор…",
+                        "openDocument": "Відкрити витягнутий документ",
+                        "download": "Завантажити оригінал",
                         "status": {
-                            "pending": "Pending",
-                            "running": "Extracting…",
-                            "succeeded": "Extracted",
-                            "skipped": "Not extractable",
-                            "failed": "Extraction failed"
+                            "pending": "Очікує",
+                            "running": "Витягання…",
+                            "succeeded": "Витягнуто",
+                            "skipped": "Неможливо витягти",
+                            "failed": "Помилка витягання"
                         }
                     },
                     "editor": {
-                        "preview": "Preview",
-                        "savedAt": "Saved {seconds}s ago",
-                        "saving": "Saving…",
-                        "placeholder": "Start writing…"
+                        "preview": "Попередній перегляд",
+                        "savedAt": "Збережено {seconds} с тому",
+                        "saving": "Збереження…",
+                        "placeholder": "Почніть писати…"
                     },
                     "wikilink": {
-                        "searching": "Searching documents…",
-                        "noMatches": "No matches — type more.",
-                        "listLabel": "Wikilink suggestions"
+                        "searching": "Пошук документів…",
+                        "noMatches": "Немає збігів. Введіть більше символів.",
+                        "listLabel": "Пропозиції вікіпосилань"
                     },
                     "mention": {
-                        "searching": "Searching…",
-                        "noMatches": "No matches — type more.",
-                        "listLabel": "Mention suggestions",
+                        "searching": "Пошук…",
+                        "noMatches": "Немає збігів. Введіть більше символів.",
+                        "listLabel": "Пропозиції згадок",
                         "label": {
-                            "doc": "Doc",
-                            "agent": "Agent"
+                            "doc": "Документ",
+                            "agent": "Агент"
                         }
                     },
-                    "conflict": "This document was edited elsewhere. Reload to see the latest.",
-                    "reload": "Reload",
+                    "conflict": "Цей документ змінено в іншому місці. Перезавантажте, щоб побачити останню версію.",
+                    "reload": "Перезавантажити",
                     "keepMine": "Залишити мою версію",
-                    "locked": "This document is locked.",
+                    "locked": "Цей документ заблоковано.",
                     "upload": {
-                        "dropPrompt": "Drop files here to upload",
+                        "dropPrompt": "Перетягніть файли сюди, щоб завантажити їх",
                         "modal": {
-                            "title": "Upload to Knowledge Base",
-                            "targetClass": "Target class",
-                            "tags": "Tags",
-                            "tagsPlaceholder": "Type a tag and press Enter",
-                            "description": "Description",
-                            "descriptionPlaceholder": "Short summary of the file(s) you are uploading",
-                            "autoClassify": "Let the agent reclassify after extraction",
-                            "upload": "Upload",
-                            "cancel": "Cancel"
+                            "title": "Завантаження в базу знань",
+                            "targetClass": "Цільовий клас",
+                            "tags": "Теги",
+                            "tagsPlaceholder": "Введіть тег і натисніть Enter",
+                            "description": "Опис",
+                            "descriptionPlaceholder": "Короткий опис файлів, які ви завантажуєте",
+                            "autoClassify": "Дозволити агентові перекласифікувати після витягання",
+                            "upload": "Завантажити",
+                            "cancel": "Скасувати"
                         },
                         "progress": {
-                            "uploading": "Uploading",
-                            "done": "Done",
-                            "failed": "Failed"
+                            "uploading": "Завантаження",
+                            "done": "Готово",
+                            "failed": "Помилка"
                         }
                     },
                     "metadata": {
-                        "title": "Metadata",
-                        "class": "Class",
+                        "title": "Метадані",
+                        "class": "Клас",
                         "tags": {
-                            "label": "Tags",
-                            "add": "Add tag",
-                            "placeholder": "Type a tag and press Enter",
-                            "remove": "Remove tag {tag}"
+                            "label": "Теги",
+                            "add": "Додати тег",
+                            "placeholder": "Введіть тег і натисніть Enter",
+                            "remove": "Видалити тег {tag}"
                         },
-                        "description": "Description",
-                        "descriptionPlaceholder": "Short summary of this document",
-                        "status": "Status",
-                        "statusActive": "Active",
-                        "statusArchived": "Archived",
-                        "statusDraft": "Draft",
+                        "description": "Опис",
+                        "descriptionPlaceholder": "Короткий опис цього документа",
+                        "status": "Статус",
+                        "statusActive": "Активний",
+                        "statusArchived": "Архівований",
+                        "statusDraft": "Чернетка",
                         "lock": {
-                            "toggle": "Locked",
-                            "mode": "Lock mode",
-                            "modeFull": "Full lock",
-                            "modeAdditionsOnly": "Additions only"
+                            "toggle": "Заблоковано",
+                            "mode": "Режим блокування",
+                            "modeFull": "Повне блокування",
+                            "modeAdditionsOnly": "Лише доповнення"
                         },
-                        "language": "Language",
-                        "languagePlaceholder": "BCP-47 code (e.g. en, en-US)",
-                        "source": "Source",
-                        "history": "View Git history",
-                        "historyComingSoon": "Coming in slice E",
-                        "saveFailed": "Save failed",
-                        "lockedBanner": "This document is locked."
+                        "language": "Мова",
+                        "languagePlaceholder": "Код BCP-47 (наприклад, en, en-US)",
+                        "languageInvalid": "Використовуйте код мови довжиною від 2 до 8 символів (наприклад, en, en-US).",
+                        "source": "Джерело",
+                        "history": "Переглянути історію Git",
+                        "historyComingSoon": "З’явиться в етапі E",
+                        "saveFailed": "Не вдалося зберегти",
+                        "lockedBanner": "Цей документ заблоковано."
                     },
                     "viewer": {
                         "sizeBlocked": {
-                            "title": "Preview unavailable — file too large",
-                            "description": "This file is {size} which exceeds the inline preview cap of {cap}. Download it to view locally.",
-                            "download": "Download original"
+                            "title": "Попередній перегляд недоступний: файл завеликий",
+                            "description": "Розмір файлу {size} перевищує ліміт вбудованого перегляду {cap}. Завантажте його, щоб переглянути локально.",
+                            "download": "Завантажити оригінал"
                         },
                         "unsupported": {
-                            "title": "Preview unavailable for this format",
-                            "description": "No inline viewer is available for {mime}. Download the file to open it in a native application.",
-                            "download": "Download original"
+                            "title": "Попередній перегляд для цього формату недоступний",
+                            "description": "Для {mime} немає вбудованого переглядача. Завантажте файл, щоб відкрити його у відповідній програмі.",
+                            "download": "Завантажити оригінал"
                         }
                     },
                     "contextMenu": {
-                        "rename": "Rename",
-                        "renameTitle": "Rename document",
-                        "renameDescription": "Give it a new path. Links to it in other documents of this Work are updated to match.",
-                        "renamePathLabel": "Path",
-                        "renamePathHint": "A class folder and a file name ending in .md, for example brand/voice.md",
-                        "renameInvalidPath": "Use a class folder and a file name ending in .md, with only letters, digits, dashes, underscores and dots (for example brand/voice.md).",
-                        "renamePathTaken": "Another document is already at that path.",
-                        "renameLinkedFromLocked": "Locked documents link to this one. Unlock them first so their links can be updated.",
-                        "renameOrgDocumentPath": "That path belongs to a document this Work inherits from its organization. Renaming to or from it is not supported.",
+                        "rename": "Перейменувати",
+                        "renameTitle": "Перейменувати документ",
+                        "renameDescription": "Вкажіть новий шлях. Посилання на цей документ в інших документах цього Work буде оновлено відповідно.",
+                        "renamePathLabel": "Шлях",
+                        "renamePathHint": "Папка класу та назва файлу із закінченням .md, наприклад brand/voice.md",
+                        "renameInvalidPath": "Використовуйте папку класу та назву файлу із закінченням .md, лише з літер, цифр, дефісів, підкреслень і крапок (наприклад, brand/voice.md).",
+                        "renamePathTaken": "За цим шляхом уже є інший документ.",
+                        "renameLinkedFromLocked": "На цей документ посилаються заблоковані документи. Спочатку розблокуйте їх, щоб їхні посилання можна було оновити.",
+                        "renameOrgDocumentPath": "Цей шлях належить документу, який цей Work успадковує від своєї організації. Перейменування на цей шлях або з нього не підтримується.",
                         "renamePathNesting": "Документ не можна зберегти всередині шляху іншого документа (або зберігати інші документи під своїм шляхом).",
                         "renameLinksSkipped": "Перейменовано. {count, plural, one {# документ досі посилається} few {# документи досі посилаються} many {# документів досі посилаються} other {# документа досі посилаються}} на старий шлях: {paths}",
-                        "renameForbidden": "You can't rename this document: it is locked, or you can't edit this Work.",
-                        "renameNotFound": "This document no longer exists. Reload the page.",
-                        "renameFailed": "Couldn't rename the document — try again.",
-                        "duplicate": "Duplicate",
-                        "lock": "Lock",
-                        "lockFull": "Full lock",
-                        "lockAdditionsOnly": "Additions-only lock",
-                        "unlock": "Unlock",
-                        "archive": "Archive",
-                        "delete": "Delete",
-                        "copyPath": "Copy path",
-                        "copyWikilink": "Copy wikilink",
-                        "lockedDisabledTooltip": "Unlock the document to perform this action.",
-                        "deleteConfirmTitle": "Delete document?",
-                        "deleteConfirmInstruction": "Type \"{name}\" to confirm. This cannot be undone.",
-                        "deleteConfirmInput": "Document name",
-                        "deleteCancel": "Cancel",
-                        "deleteConfirm": "Delete"
+                        "renameForbidden": "Не вдається перейменувати цей документ: він заблокований або ви не можете редагувати цей Work.",
+                        "renameNotFound": "Цього документа більше не існує. Перезавантажте сторінку.",
+                        "renameFailed": "Не вдалося перейменувати документ. Спробуйте ще раз.",
+                        "duplicate": "Дублювати",
+                        "lock": "Заблокувати",
+                        "lockFull": "Повне блокування",
+                        "lockAdditionsOnly": "Блокування «лише доповнення»",
+                        "unlock": "Розблокувати",
+                        "archive": "Архівувати",
+                        "delete": "Видалити",
+                        "copyPath": "Копіювати шлях",
+                        "copyWikilink": "Копіювати вікіпосилання",
+                        "lockedDisabledTooltip": "Розблокуйте документ, щоб виконати цю дію.",
+                        "updateFailed": "Не вдалося зберегти зміну. Спробуйте ще раз.",
+                        "lockFailed": "Не вдалося заблокувати документ. Спробуйте ще раз.",
+                        "unlockFailed": "Не вдалося розблокувати документ. Спробуйте ще раз.",
+                        "deleteFailed": "Не вдалося видалити документ. Спробуйте ще раз.",
+                        "deleteConfirmTitle": "Видалити документ?",
+                        "deleteConfirmInstruction": "Введіть «{name}», щоб підтвердити. Цю дію не можна скасувати.",
+                        "deleteConfirmInput": "Назва документа",
+                        "deleteCancel": "Скасувати",
+                        "deleteConfirm": "Видалити"
                     },
                     "search": {
-                        "placeholder": "Search Knowledge Base documents…",
-                        "empty": "Type to search KB documents.",
-                        "noResults": "No documents matched your search.",
-                        "searching": "Searching…",
+                        "placeholder": "Пошук документів бази знань…",
+                        "empty": "Введіть запит, щоб шукати документи бази знань.",
+                        "noResults": "Жоден документ не відповідає вашому запиту.",
+                        "failed": "Не вдалося виконати пошук.",
+                        "searching": "Пошук…",
                         "filter": {
-                            "class": "Class",
-                            "tags": "Tags",
-                            "status": "Status",
-                            "locked": "Locked only",
-                            "language": "Language"
+                            "class": "Клас",
+                            "tags": "Теги",
+                            "status": "Статус",
+                            "locked": "Лише заблоковані",
+                            "language": "Мова"
                         }
                     },
                     "history": {
-                        "title": "Document Git history",
-                        "placeholder": "No commits yet for this document.",
-                        "placeholderDescription": "The Git-mirror background job will populate this list after the next edit lands. If this persists, the backend endpoint may still be rolling out — track follow-up at EW-732.",
-                        "restore": "Restore",
-                        "restored": "Restored",
-                        "failed": "Restore failed",
-                        "close": "Close"
+                        "title": "Історія документа в Git",
+                        "placeholder": "Для цього документа ще немає комітів.",
+                        "placeholderDescription": "Фонове завдання віддзеркалення в Git заповнить цей список після наступної зміни. Якщо список і далі порожній, можливо, серверну частину ще розгортають: стежте за EW-732.",
+                        "restore": "Відновити",
+                        "restored": "Відновлено",
+                        "failed": "Не вдалося відновити",
+                        "close": "Закрити"
                     }
                 },
                 "facets": {
-                    "searchLabel": "Search memory",
-                    "searchPlaceholder": "Search titles and content…",
-                    "clear": "Clear filters",
-                    "typeLabel": "Type",
-                    "sourceLabel": "Source",
-                    "noMatches": "No documents match these filters.",
-                    "activeCount": "{count} matching",
+                    "searchLabel": "Пошук у пам’яті",
+                    "searchPlaceholder": "Пошук за назвами та вмістом…",
+                    "clear": "Скинути фільтри",
+                    "typeLabel": "Тип",
+                    "sourceLabel": "Джерело",
+                    "noMatches": "Жоден документ не відповідає цим фільтрам.",
+                    "activeCount": "Збігів: {count}",
                     "badge": {
-                        "human": "Human",
-                        "agent": "Agent",
-                        "synthesized": "Synthesized",
-                        "connector": "Connector"
+                        "human": "Людина",
+                        "agent": "Агент",
+                        "synthesized": "Синтезовано",
+                        "connector": "Конектор"
                     },
                     "badgeAria": {
-                        "human": "Written by a person",
-                        "agent": "Written by an agent run",
-                        "synthesized": "Merged by memory consolidation",
-                        "connector": "Came from a connected tool: {source}"
+                        "human": "Написано людиною",
+                        "agent": "Написано під час запуску агента",
+                        "synthesized": "Об’єднано під час консолідації пам’яті",
+                        "connector": "Надійшло з підключеного інструмента: {source}"
                     }
                 },
                 "health": {
-                    "title": "Memory health",
-                    "subtitle": "How well the Knowledge Base is answering the questions agents actually ask.",
-                    "loading": "Measuring memory health…",
-                    "error": "Could not load memory health.",
-                    "retry": "Try again",
-                    "window": "Last {days} days",
-                    "notMeasurable": "Not measurable yet",
+                    "title": "Стан пам’яті",
+                    "subtitle": "Наскільки добре база знань відповідає на питання, які насправді ставлять агенти.",
+                    "loading": "Вимірювання стану пам’яті…",
+                    "error": "Не вдалося завантажити стан пам’яті.",
+                    "retry": "Спробувати ще раз",
+                    "window": "Останні {days} дн.",
+                    "notMeasurable": "Поки не вимірюється",
                     "recall": {
-                        "label": "Recall hit rate",
-                        "explainer": "Of the documents we put in front of an agent, how many did it actually use. Low means we are injecting the wrong things.",
-                        "detail": "{cited} of {retrieved} injected documents were cited.",
-                        "noSignal": "Nothing has cited a document yet, so this cannot be measured — a 0% here would be a guess, not a fact."
+                        "label": "Влучність пригадування",
+                        "explainer": "Скільки з документів, які ми показали агентові, він справді використав. Низьке значення означає, що ми додаємо до контексту не те.",
+                        "detail": "Процитовано {cited} з {retrieved} документів, доданих до контексту.",
+                        "noSignal": "Жоден документ ще не процитовано, тому це не можна виміряти: 0% тут був би здогадом, а не фактом."
                     },
                     "stale": {
-                        "label": "Stale decisions",
-                        "explainer": "Settled decisions nobody has touched in {days} days. High means the decision log is drifting from how the team actually works.",
-                        "detail": "{stale} of {accepted} accepted decisions are stale.",
-                        "none": "No accepted decisions yet."
+                        "label": "Застарілі рішення",
+                        "explainer": "Ухвалені рішення, яких ніхто не торкався {days} дн. Високе значення означає, що журнал рішень розходиться з тим, як команда працює насправді.",
+                        "detail": "Застарілих рішень: {stale} з {accepted} прийнятих.",
+                        "none": "Прийнятих рішень ще немає."
                     },
                     "backlog": {
-                        "label": "Awaiting review",
-                        "explainer": "Agent-written notes stay out of agent context until a human accepts them. A growing backlog means learning is being captured and then discarded.",
-                        "detail": "Oldest has waited {oldest} days; average {average} days.",
-                        "none": "Nothing is waiting for review."
+                        "label": "Очікують перевірки",
+                        "explainer": "Нотатки, написані агентами, не потрапляють у контекст агентів, доки людина їх не прийме. Зростання черги означає, що знання фіксуються, а потім губляться.",
+                        "detail": "Найстаріший чекає {oldest} дн.; у середньому {average} дн.",
+                        "none": "Нічого не очікує перевірки."
                     },
                     "gaps": {
-                        "label": "Questions we could not answer",
-                        "explainer": "Searches that returned nothing. These are fed into the next consolidation pass as synthesis candidates.",
-                        "occurrences": "asked {count}x",
-                        "none": "Every question in this window returned something."
+                        "label": "Питання, на які ми не змогли відповісти",
+                        "explainer": "Пошуки, які нічого не повернули. Вони передаються в наступний прохід консолідації як кандидати для синтезу.",
+                        "occurrences": "запитано {count}×",
+                        "none": "Кожне питання за цей період щось повернуло."
                     },
                     "uncited": {
-                        "label": "Injected but never used",
-                        "retrievals": "injected {count}x",
-                        "none": "Everything injected has been used."
+                        "label": "Додано до контексту, але не використано",
+                        "retrievals": "у контексті {count}×",
+                        "none": "Усе, що додавалося до контексту, використано."
                     }
                 },
                 "askWhy": {
-                    "trigger": "Ask why",
-                    "title": "Why this document showed up",
-                    "subtitle": "The recorded retrieval trail — no AI, no guessing.",
-                    "loading": "Loading the retrieval trail…",
-                    "error": "Could not load the retrieval trail.",
-                    "empty": "This document has not been retrieved in the last {days} days.",
-                    "alwaysInjected": "Always injected (no query)",
-                    "resultCount": "{count} documents returned",
-                    "citations": "Cited {count}x",
-                    "total": "{count} retrievals in the last {days} days",
-                    "close": "Close"
+                    "trigger": "Запитати чому",
+                    "title": "Чому з’явився цей документ",
+                    "subtitle": "Записаний журнал вибірок: без ШІ, без здогадок.",
+                    "loading": "Завантаження журналу вибірок…",
+                    "error": "Не вдалося завантажити журнал вибірок.",
+                    "empty": "За останні {days} дн. цей документ не вибирався.",
+                    "alwaysInjected": "Завжди додається до контексту (без запиту)",
+                    "resultCount": "Повернуто документів: {count}",
+                    "citations": "Процитовано {count}×",
+                    "total": "Вибірок за останні {days} дн.: {count}",
+                    "close": "Закрити"
                 }
             },
             "runsSummary": {
@@ -10185,6 +10438,68 @@
             "configureDeployProvider": "Налаштувати постачальника розгортання",
             "deployConfigured": "Постачальник розгортання налаштовано ({provider})",
             "opened": "Відкрито",
+            "toolLabels": {
+                "listWorks": "Отримання робіт",
+                "getWorkDetails": "Завантаження роботи",
+                "getStats": "Завантаження статистики",
+                "getWorkItemsSummary": "Завантаження зведення елементів",
+                "getWorkConfig": "Завантаження конфігурації",
+                "getGenerationHistory": "Завантаження історії",
+                "getScheduleStatus": "Перевірка розкладу",
+                "syncWork": "Синхронізація роботи",
+                "checkGitConnection": "Перевірка Git",
+                "checkDeployConnection": "Перевірка підключення розгортання",
+                "listGitProviders": "Перевірка постачальників",
+                "listAvailablePipelines": "Завантаження конвеєрів",
+                "createWorkManual": "Створення роботи",
+                "createWorkWithAI": "Створення роботи за допомогою ШІ",
+                "importWork": "Імпорт роботи",
+                "analyzeImportSource": "Аналіз репозиторію",
+                "inspectAppSource": "Перевірка репозиторію",
+                "updateWork": "Оновлення роботи",
+                "deleteWork": "Видалення роботи",
+                "addItem": "Додавання елемента",
+                "removeItem": "Вилучення елемента",
+                "updateItem": "Оновлення елемента",
+                "generateItems": "Запуск генерації",
+                "checkItemHealth": "Перевірка стану елемента",
+                "regenerateMarkdown": "Повторне створення Markdown",
+                "deployWork": "Розгортання",
+                "checkDeploymentStatus": "Перевірка розгортання",
+                "listDomains": "Завантаження доменів",
+                "setSchedule": "Оновлення розкладу",
+                "runScheduleNow": "Запуск розкладу",
+                "cancelSchedule": "Скасування розкладу",
+                "webSearch": "Пошук в інтернеті",
+                "getUserInfo": "Завантаження профілю користувача",
+                "suggestWorks": "Пошук ідей для нових робіт",
+                "navigate": "Перехід на сторінку",
+                "reloadPage": "Оновлення сторінки"
+            },
+            "toolFailed": "{label}: помилка",
+            "toolFailedWithError": "{label}: помилка ({error})",
+            "connectFailed": "Не вдалося підключитися",
+            "confirmCard": {
+                "title": "Підтвердьте дію",
+                "destructive": "Це неможливо скасувати.",
+                "privileged": "Це змінює те, що ваші агенти можуть робити, знають або які вказівки отримують.",
+                "confirm": "Підтвердити",
+                "cancel": "Скасувати",
+                "confirming": "Підтвердження…",
+                "cancelled": "Скасовано"
+            },
+            "searchResults": {
+                "unavailable": "Пошук недоступний",
+                "configure": "Налаштувати постачальника пошуку",
+                "noResults": "Нічого не знайдено",
+                "moreResults": "{count, plural, one {Ще # результат} few {Ще # результати} many {Ще # результатів} other {Ще # результату}}"
+            },
+            "inCanvas": "на полотні",
+            "stats": {
+                "works": "Роботи",
+                "items": "Елементи",
+                "websites": "Вебсайти"
+            },
             "historyEmpty": "Розмов ще немає. Запитайте щось в Ever SI, щоб почати.",
             "historyUntitled": "Розмова без назви",
             "historyToday": "Сьогодні",
@@ -10226,6 +10541,37 @@
                 "noModels": "Немає доступних моделей",
                 "context": "контекст {value}"
             },
+            "conversations": {
+                "newConversation": "Нова розмова",
+                "nameThis": "Назвати цю розмову",
+                "nameHint": "Якщо очистити назву, замість неї буде показано перше повідомлення.",
+                "nameTooLong": "Максимум символів у назві: {max}. У цій: {count}.",
+                "nameLabel": "Назва розмови",
+                "nameCount": "{count} / {max}",
+                "nameFailed": "Не вдалося зберегти назву. Спробуйте ще раз.",
+                "save": "Зберегти",
+                "cancel": "Скасувати",
+                "emptyTitle": "Розмов з {agent} поки немає.",
+                "emptyBody": "Надішліть повідомлення, щоб почати розмову.",
+                "emptyAction": "Написати {agent}",
+                "loadError": "Не вдалося завантажити розмови.",
+                "tryAgain": "Спробувати ще раз",
+                "contextChip": "{type}: {name}",
+                "contextTypes": {
+                    "mission": "Місія",
+                    "task": "Завдання",
+                    "work": "Робота",
+                    "idea": "Ідея",
+                    "agent": "Агент"
+                },
+                "messagesLoadError": "Не вдалося завантажити цю розмову.",
+                "startHint": "Надішліть повідомлення, щоб почати розмову з {agent}.",
+                "placeholder": "Повідомлення для {agent}…",
+                "you": "Ви",
+                "attachments": "Прикріплені файли",
+                "attachmentFallbackName": "Вкладення",
+                "openAttachment": "Відкрити {name}"
+            },
             "changeCard": {
                 "starting": "Запуск…",
                 "cancelled": "Скасовано",
@@ -10262,8 +10608,28 @@
                 "openCaps": "Відкрити ліміти"
             },
             "panel": {
+                "back": "Назад",
+                "switch": "Перемкнути",
+                "switchPlaceholder": "Пошук агентів і розмов…",
+                "agents": "Агенти",
                 "assistant": "Ever SI",
-                "close": "Закрити Ever SI"
+                "assistantHint": "Works, вміст і ваші дані",
+                "noAgents": "Немає відповідних агентів.",
+                "agentsLoadError": "Не вдалося завантажити ваших агентів.",
+                "close": "Закрити Ever SI",
+                "resetWidth": "Скинути ширину",
+                "resizeHint": "Перетягніть або скористайтеся клавішами зі стрілками, щоб змінити розмір. Двічі клацніть або натисніть Home, щоб скинути.",
+                "unread": "Не прочитано",
+                "aboutContext": "Виберіть агента, щоб поговорити про {name}.",
+                "notAddressable": "Зараз недоступний"
+            },
+            "mentions": {
+                "noMatch": "Жоден агент чи учасник команди не відповідає «{query}».",
+                "noMatchHint": "Продовжуйте вводити або натисніть Esc, щоб залишити це текстом.",
+                "pickerHint": "↑↓ вибір · ↵ вставити · Esc ✕",
+                "pickerLabel": "Агенти й учасники команди для згадки",
+                "loading": "Пошук…",
+                "overLimit": "Згадок в одному повідомленні: не більше {max}. Решта залишиться звичайним текстом."
             },
             "secretOnce": {
                 "copy": "Копіювати",
@@ -12055,6 +12421,54 @@
                 "description": "Призначені агенти перестануть надсилати й отримувати через неї. Історія повідомлень видаляється разом із нею. Щоб зберегти історію, краще вимкніть адресу.",
                 "cancel": "Скасувати",
                 "confirm": "Видалити"
+            },
+            "wizard": {
+                "title": "Додати адресу електронної пошти",
+                "step": "Крок {step} з 4",
+                "directionQuestion": "Для чого ця адреса?",
+                "directions": {
+                    "outbound": {
+                        "label": "Надсилання",
+                        "hint": "Агенти надсилають листи з цієї адреси."
+                    },
+                    "inbound": {
+                        "label": "Отримання",
+                        "hint": "Листи на цю адресу потрапляють до агента."
+                    },
+                    "both": {
+                        "label": "Надсилання й отримання",
+                        "hint": "Одна скринька для обох."
+                    }
+                },
+                "providerQuestion": "Який провайдер її обслуговує?",
+                "receivingNote": {
+                    "inbound": "Отримувати пошту можуть лише {providers}. Плагін вибраного провайдера має бути ввімкнений і налаштований у розділі Налаштування → Плагіни.",
+                    "both": "Надсилати й отримувати пошту можуть лише {providers}. Плагін вибраного провайдера має бути ввімкнений і налаштований у розділі Налаштування → Плагіни."
+                },
+                "address": "Адреса електронної пошти",
+                "addressPlaceholder": "agents@your-domain.com",
+                "senderName": "Ім’я відправника (необов’язково)",
+                "senderNamePlaceholder": "Підтримка Acme",
+                "defaultForReplies": "Використовувати як типову адресу для відповідей",
+                "webhookTitle": "Зареєструйте цей вхідний вебхук у {provider}:",
+                "webhookSecretRequired": "Вхідні вебхуки без дійсного секрету відхиляються, тож пошта надходитиме лише після того, як секрет буде задано.",
+                "inboundSecret": {
+                    "postmark": "Задайте поле «Inbound webhook secret» у плагіні Postmark (Налаштування → Плагіни) і зареєструйте URL з цим секретом як Basic-автентифікацію: https://postmark:'<'secret>@…",
+                    "mailgun": "Задайте поле «Webhook signing key» у плагіні Mailgun (Налаштування → Плагіни) і спрямуйте forward() маршруту Mailgun на цей URL.",
+                    "everEmailRouter": "Використовуйте адресу в домені маршрутизатора: @ever.email, якщо оператор не задав EVER_EMAIL_DOMAIN (один власник на скриньку). Спільний маршрутизатор уже надсилає на цей URL, щойно оператор задає EVER_EMAIL_ROUTER_SECRET; реєструвати нічого не потрібно."
+                },
+                "invalidAddress": "Введіть дійсну адресу електронної пошти.",
+                "added": "Адресу <strong>{address}</strong> додано.",
+                "confirmationSent": "Ми надіслали посилання для підтвердження на {address}. Відкрийте його й натисніть «{action}». Агенти зможуть надсилати з цієї адреси після підтвердження. Посилання дійсне 24 години.",
+                "beforeConfirm": "Перш ніж агенти зможуть надсилати з цієї адреси, підтвердьте, що можете читати її пошту: ми надішлемо посилання для підтвердження на цю адресу.",
+                "receivingOnly": "Для отримання підтвердження не потрібне. Призначте адресу агенту на сторінці вхідних цього агента, щоб спрямовувати туди пошту.",
+                "back": "Назад",
+                "next": "Далі",
+                "adding": "Додавання…",
+                "sending": "Надсилання…",
+                "sendConfirmation": "Надіслати лист для підтвердження",
+                "later": "Пізніше",
+                "done": "Готово"
             }
         },
         "channels": {
@@ -12271,8 +12685,42 @@
         }
     },
     "claim": {
+        "metaTitle": "Прийняття запрошення",
+        "page": {
+            "unavailableTitle": "Запрошення недоступне",
+            "ownerClaimTitle": "Отримати право власності на {workName}",
+            "inviteTitle": "Вас запрошено до {workName}",
+            "signInAs": "Увійдіть з обліковим записом, пов'язаним з <account>@{username}</account>, щоб прийняти запрошення.",
+            "roleOnAccept": "Роль після прийняття: <value>{role}</value>",
+            "upstream": "Вихідний репозиторій: <link>{url}</link>",
+            "expires": "Спливає {date}"
+        },
+        "form": {
+            "accepted": "Запрошення прийнято",
+            "transferPending": "Передача репозиторію очікує на прийняття. Прийміть її у свого постачальника Git, щоб завершити передачу.",
+            "openTransferPage": "Відкрити сторінку передачі →",
+            "transferCompleted": "Передачу репозиторію завершено.",
+            "transferFailed": "Спроба передати репозиторій не вдалася. Запрошення збережено: зверніться до людини, яка вас запросила, щоб повторити спробу.",
+            "accessGranted": "Тепер у вас є доступ до <link>{workName}</link>.",
+            "keptRepositories": "{count, plural, one {Цей репозиторій не передано, він залишається там, де є:} few {Ці репозиторії не передано, вони залишаються там, де є:} many {Ці репозиторії не передано, вони залишаються там, де є:} other {Ці репозиторії не передано, вони залишаються там, де є:}}",
+            "noReason": "Причину не вказано.",
+            "goToWork": "Перейти до {workName} →",
+            "accepting": "Прийняття…",
+            "acceptAndTransfer": "Прийняти й почати передачу",
+            "accept": "Прийняти запрошення",
+            "transferNote": "Після прийняття почнеться передача репозиторію. Можливо, потім вам знадобиться підтвердити її у свого постачальника Git."
+        },
         "errors": {
-            "outsideOrganization": "Цей Work належить організації, до якої ви не входите, тому його не можна перенести у ваш обліковий запис. Попросіть людину, яка вас запросила, додати вас до Work як менеджера."
+            "outsideOrganization": "Цей Work належить організації, до якої ви не входите, тому його не можна перенести у ваш обліковий запис. Попросіть людину, яка вас запросила, додати вас до Work як менеджера.",
+            "notFound": "Це посилання-запрошення недійсне.",
+            "revoked": "Це запрошення відкликано.",
+            "alreadyAccepted": "Це запрошення вже прийнято.",
+            "expired": "Термін дії цього запрошення минув.",
+            "invalidToken": "Токен має неправильний формат.",
+            "loadFailed": "Не вдалося завантажити це запрошення. Спробуйте відкрити посилання пізніше.",
+            "mismatch": "Обліковий запис, у який ви ввійшли, не збігається з отримувачем цього запрошення.",
+            "stateChanged": "Хтось інший щойно прийняв або відкликав це запрошення.",
+            "claimFailed": "Не вдалося завершити прийняття запрошення. Спробуйте знову."
         }
     }
 }

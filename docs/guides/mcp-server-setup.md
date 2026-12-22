@@ -302,7 +302,7 @@ flowchart LR
 1. Commit a `.works/works.yml` manifest to the **root** of a GitHub repository you control. The schema is documented in [`.works/works.yml` Schema](../agent-services/works-yml-schema.md).
 2. Mint a GitHub token that can read the repo — a fine-grained PAT with `Contents: Read and write` and `Metadata: Read` is the recommended shape. Add `Administration: write` only if the manifest asks the platform to create repositories for you.
 3. Ask the client to call `register_work` with the parameters below.
-4. Read the `202 Accepted` payload: `onboardingId`, `workId`, `status`, `statusUrl`, the assigned `subdomain`, and any `warnings`.
+4. Read the `202 Accepted` payload: `onboardingId`, `workId`, `status`, `statusUrl`, the assigned `subdomain`, and any `warnings`. When you gave a `webhookUrl`, it also carries `webhookSecret`: store it, it is shown only once and it verifies the webhook.
 5. Poll `statusUrl` (`GET /api/register-work/:id`, same `X-GitHub-Token`), watch for the signed webhook, or watch `.works/state.json` in your repo — every terminal transition writes all three.
 
 | Parameter        | Required | Notes                                                                                             |
@@ -311,7 +311,7 @@ flowchart LR
 | `githubToken`    | Yes      | Fine-grained PAT, classic PAT, or GitHub App installation token. Never logged, never echoed back. |
 | `email`          | No       | Contact address, so a human can be reached about the Work.                                        |
 | `agentId`        | No       | Opaque identifier for your own bookkeeping — printable ASCII, ≤256 characters.                    |
-| `webhookUrl`     | No       | HTTPS endpoint for signed terminal-status callbacks (`X-Hub-Signature-256`).                      |
+| `webhookUrl`     | No       | HTTPS endpoint for the signed terminal-status callback, verified with `webhookSecret`.            |
 | `subdomain`      | No       | DNS-safe slug, 3–63 characters. If it is taken, the platform allocates an alternative.            |
 | `idempotencyKey` | No       | Stripe-convention key, ≤64 characters, so a retry is provably a retry.                            |
 

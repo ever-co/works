@@ -69,14 +69,13 @@ Every Agent keeps these in the database and serves them through `GET` / `PUT /ap
 
 ## Heartbeats — what an Agent does on an idle tick
 
-Set a `heartbeatCadence` (a cron expression, or `manual`) and the Agent wakes on schedule. Even with nothing assigned, a heartbeat is **not** a no-op — the Agent is asked _"What's the next action you should take? Choose ONE."_ and may:
+Set a `heartbeatCadence` (a cron expression, or `manual`) and the Agent wakes on schedule. A tick is **idle** when no open Task is assigned to the Agent: it is not an agent assignee of any open Task, and no open Task without an agent assignee names it as its own Agent. Done and Cancelled Tasks do not count. What the Agent does on an idle tick depends on its **Idle behavior** (`idleBehavior` in `agent.yml`, or the Agent's Settings):
 
-- **Create a task** (self-assigned or assigned to another Agent in scope),
-- **Comment on an open task** it's part of,
-- **Propose an edit to one of its own definition files** to capture a learning (you approve it in your Inbox), or
-- **Observe** the current state and do nothing this tick.
+- **`propose`** (default): the Agent is asked _"What's the next action you should take? Choose ONE."_ and may create a Task (self-assigned or for another Agent in scope), comment on an open Task it is part of, propose an edit to one of its own definition files to capture a learning (you approve it in your Inbox), or observe and do nothing this tick.
+- **`observe`**: the Agent only reads. It is offered its reading tools and nothing else, so it cannot create Tasks, comment, edit its files or change anything on that tick, and the run log lists the tools that were held back. It still calls the AI provider.
+- **`noop`**: the tick is skipped. No run starts and no AI call is made. The next heartbeat moves to the following slot, and the Agent's last run stays the last heartbeat that actually ran.
 
-This is the loop that makes Ever Works _keep going_. Each Agent also stores an `idleBehavior` (`propose | observe | noop`), set in `agent.yml` or through the API. Today every heartbeat tick asks the question above, whatever its value.
+A tick with assigned work, **Run now**, and Task or chat runs always behave like `propose`, whatever the setting. This is the loop that makes Ever Works _keep going_.
 
 ### Agents without a heartbeat, and the last run
 

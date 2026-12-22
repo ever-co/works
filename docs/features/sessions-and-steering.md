@@ -118,7 +118,13 @@ The capacity, billing and Work-pause checks **fail open**: a counting query or a
 
 ```mermaid
 flowchart TD
-    A[A dispatch path asks the gate] --> B{Work valve}
+    A[A dispatch path asks the gate] --> K{Platform stop flag}
+    K -- set --> KS[Row created queued<br/>kill-switch]
+    K -- clear --> AB{Agent paused}
+    AB -- paused --> AP[Row created queued<br/>agent-paused]
+    AB -- no --> WP{Work paused}
+    WP -- paused --> WPQ[Row created queued<br/>work-paused]
+    WP -- no --> B{Work valve}
     B -- under limit --> C{Org / user valve}
     B -- saturated --> P[Row created queued<br/>concurrency-limit]
     C -- under limit --> D{Credits precheck}
@@ -129,7 +135,12 @@ flowchart TD
     P --> G
     G --> E
     Q --> R[Waits for a top-up]
+    KS --> KR[Clearing the flag re-admits it]
+    AP --> AR[Resuming the Agent re-admits it]
+    WPQ --> WR[Resuming the Work re-admits it]
 ```
+
+Three checks come before the valves: a run is parked as `kill-switch` while the platform's stop flag is set, as `agent-paused` while its Agent is paused, and as `work-paused` while its Work is paused. None of them uses a concurrency slot.
 
 The drain fires on every terminal transition for the Work — a worker finishing, a failure, your **Cancel** — and promotes exactly **one** run per call, because each terminal frees exactly one slot. The stuck-run sweeper runs it again as a safety net. A chat-triggered run is put back on the chat path rather than the task path, so the message it was meant to answer is never dropped, and the whole drain is best-effort by contract: a hiccup is logged and reported, never allowed to fail the transition that hosted it.
 

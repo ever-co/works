@@ -278,7 +278,7 @@ When the dispatcher fires for an `active` Agent and the Agent has no pending tas
 - **Edit own MD file** (when `canEditAgentFiles = true`, max 1 file per run) — for example, append a paragraph to `SOUL.md` capturing a learning.
 - **Read scope state** (KB, activity, recent items) and **do nothing this tick** — recorded as `summary: "observed, no action"`.
 
-This is configurable via `agent.yml` field `idleBehavior: 'propose' | 'noop' | 'observe'` (default `propose`). See [QUESTIONS C1](../../QUESTIONS-agents-skills-tasks.md#c1--heartbeat-tick-semantics-what-does-an-agent-do-when-nothing-is-assigned).
+This is configurable via `agent.yml` field `idleBehavior: 'propose' | 'noop' | 'observe'` (default `propose`). See [QUESTIONS C1](../../QUESTIONS-agents-skills-tasks.md#c1--heartbeat-tick-semantics-what-does-an-agent-do-when-nothing-is-assigned). `noop` skips the idle tick in the dispatcher (no run, no AI call); `observe` runs it with read-only tools and a read-only prompt; a tick with assigned work, Run now, and Task or chat runs are unaffected.
 
 ## 5.3 Memory model
 

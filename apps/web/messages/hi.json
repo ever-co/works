@@ -699,7 +699,7 @@
             "title": "Inbox",
             "subtitle": "Questions, approvals and notices your agents and works sent you.",
             "unreadCount": "{count} unread",
-            "unreadDot": "Unread",
+            "unreadDot": "अपठित",
             "tabs": {
                 "active": "Active",
                 "archived": "Archived"
@@ -1144,10 +1144,12 @@
                 "skills": "कौशल",
                 "budgets": "बजट",
                 "settings": "सेटिंग्स",
-                "terminal": "Terminal",
-                "collaborators": "Collaborators",
-                "mcpServers": "MCP Servers",
-                "capabilities": "क्षमताएँ"
+                "terminal": "टर्मिनल",
+                "collaborators": "सहयोगी",
+                "mcpServers": "MCP सर्वर",
+                "capabilities": "क्षमताएँ",
+                "computer": "कंप्यूटर",
+                "inbox": "इनबॉक्स"
             },
             "newDialog": {
                 "title": "नए एजेंट",
@@ -1185,6 +1187,7 @@
                     "runAlreadyStarting": "इस एजेंट का एक रन पहले से शुरू हो रहा है।",
                     "runBusy": "अभी बहुत सारे रन चल रहे हैं। थोड़ी देर में फिर से कोशिश करें।",
                     "runFailed": "रन शुरू नहीं हो सका। फिर से कोशिश करें।",
+                    "runRefused": "रन शुरू नहीं हो सका। जाँचें कि एजेंट सक्रिय है और पेज के ऊपर दी गई सूचना पढ़ें।",
                     "runReasonPaused": "इसे अभी चलाने के लिए एजेंट को फिर शुरू करें।",
                     "runReasonDraft": "इसे अभी चलाने के लिए एजेंट को सक्रिय करें।",
                     "runReasonRunning": "एक रन चल रहा है। इसे गतिविधि टैब में देखें।",
@@ -1644,6 +1647,9 @@
                 "browse": "ब्राउज़ करें",
                 "uploading": "अपलोड हो रहा है…",
                 "detach": "अलग करें",
+                "openFile": "{filename} खोलें",
+                "detachFile": "{filename} अलग करें",
+                "detachFailed": "अलग करना विफल रहा",
                 "attachmentsWorkOnly": "अनुलग्नक केवल Work से जुड़े कार्यों में उपलब्ध हैं। फ़ाइलें संलग्न करने के लिए विवरण पैनल में कोई Work चुनें।",
                 "workNone": "कोई Work नहीं (Workspace)",
                 "workPlaceholder": "कोई Work चुनें…",
@@ -1950,8 +1956,8 @@
                 "buildLogs": "Build logs",
                 "deployment": "Deployment #{number}",
                 "deploymentUnnumbered": "Deployment",
-                "openBuilds": "Builds",
-                "openDeployments": "Deployments",
+                "openBuilds": "बिल्ड",
+                "openDeployments": "तैनातियाँ",
                 "liveAt": "Live at {url}",
                 "chipMerged": "Merged ✓ · Waiting for a build",
                 "chipBuilding": "Build ⟳",
@@ -2013,19 +2019,19 @@
                 "openFixTask": "Open the fix Task"
             },
             "cost": {
-                "sectionTitle": "Cost",
-                "loading": "Loading cost…",
-                "unavailable": "Cost could not be read.",
-                "runs": "Runs {count} · {amount}",
-                "builds": "Builds {count} · {minutes} runner minutes ({payer})",
-                "paidByGithub": "Paid by your GitHub account",
-                "paidByEverWorks": "Billed to your workspace",
-                "unknown": "unknown",
-                "total": "Total {amount}",
-                "noRuns": "No runs yet.",
-                "runLabel": "Run {id}",
-                "receipt": "Receipt",
-                "runsTruncated": "Showing the newest {count} runs.",
+                "sectionTitle": "लागत",
+                "loading": "लागत लोड हो रही है…",
+                "unavailable": "लागत पढ़ी नहीं जा सकी।",
+                "runs": "रन {count} · {amount}",
+                "builds": "बिल्ड {count} · रनर मिनट: {minutes} ({payer})",
+                "paidByGithub": "आपके GitHub खाते से भुगतान",
+                "paidByEverWorks": "आपके वर्कस्पेस के बिल में",
+                "unknown": "अज्ञात",
+                "total": "कुल {amount}",
+                "noRuns": "अभी तक कोई रन नहीं।",
+                "runLabel": "रन {id}",
+                "receipt": "रसीद",
+                "runsTruncated": "नवीनतम {count} रन दिखाए जा रहे हैं।",
                 "containment": {
                     "title": "Containment",
                     "lastRun": "Latest Fleet run on {node}",
@@ -2476,7 +2482,7 @@
                 "openCap": "प्रति Work खुले Tasks की सीमा",
                 "appliesTo": "“सुधारता है” या “चलाता है” के रूप में जुड़े Works पर लागू।",
                 "noAppWork": "Tasks दर्ज करने के लिए किसी App या Repository Work को “सुधारता है” या “चलाता है” के रूप में जोड़ें।",
-                "repoIsolationOff": "जुड़े हुए एक Repository Work पर “Task isolation” बंद है, इसलिए उस पर कोई Task दर्ज नहीं किया जाता। उस Work की सेटिंग्स में “Task isolation” चालू करें।",
+                "repoIsolationOff": "जुड़े हुए एक Repository Work पर “टास्क अलगाव” बंद है, इसलिए उस पर कोई Task दर्ज नहीं किया जाता। उस Work की सेटिंग्स में “टास्क अलगाव” चालू करें।",
                 "repoAgentCannotOpenPullRequests": "जुड़े हुए एक Repository Work पर Tasks चलाने वाले Agent को commit करने और pull request खोलने की अनुमति नहीं है, इसलिए उस पर कोई Task दर्ज नहीं किया जाता। इस Mission के Task आउटपुट के लिए दोनों अनुमतियों वाला Agent चुनें, या उस Work के Agent को ये अनुमतियाँ दें।",
                 "repoAllowsAgentMerge": "जुड़े हुए एक Repository Work की merge नीति Agents को अपने ही pull request merge करने देती है, इसलिए यह Mission उस पर कोई Task दर्ज नहीं करता। Mission को वहाँ Tasks दर्ज करने देने के लिए उस Work पर Agents द्वारा merge बंद करें।",
                 "tasksOnWorks": "जुड़े Works पर Tasks",
@@ -3667,7 +3673,85 @@
                     "copyError": "क्लिपबोर्ड पर कॉपी करने में विफल"
                 },
                 "integration": {
-                    "ownerOnly": "केवल वर्कस्पेस का मालिक या किसी संगठन का एडमिन इंटीग्रेशन कुंजियाँ बना सकता है। एडमिन अपनी बनाई कुंजियाँ संभालता है।"
+                    "title": "इंटीग्रेशन कुंजियाँ",
+                    "subtitle": "दूसरे सिस्टम के लिए कुंजियाँ, जैसे Ever Gauzy। हर कुंजी संगठनों से बंधी होती है, उसमें केवल वही स्कोप होते हैं जो आप देते हैं, और वह कभी भी कुंजियाँ, आपका खाता या बिलिंग प्रबंधित नहीं कर सकती।",
+                    "create": "नई इंटीग्रेशन कुंजी",
+                    "empty": "अभी कोई इंटीग्रेशन कुंजी नहीं।",
+                    "ownerOnly": "केवल वर्कस्पेस का मालिक या किसी संगठन का एडमिन इंटीग्रेशन कुंजियाँ बना सकता है। एडमिन अपनी बनाई कुंजियाँ संभालता है।",
+                    "kinds": {
+                        "ever-gauzy": "Ever Gauzy",
+                        "ever-si": "Ever SI",
+                        "generic": "इंटीग्रेशन"
+                    },
+                    "columns": {
+                        "name": "नाम",
+                        "key": "कुंजी",
+                        "pins": "संगठन",
+                        "scopes": "स्कोप्स",
+                        "lastUsed": "आखिरी उपयोग",
+                        "actions": "क्रिया"
+                    },
+                    "scopeCount": "{count, plural, one {# स्कोप} other {# स्कोप}}",
+                    "graceUntil": "पिछली कुंजी {date} तक काम करेगी",
+                    "dialog": {
+                        "title": "नई इंटीग्रेशन कुंजी",
+                        "nameLabel": "नाम",
+                        "namePlaceholder": "उदाहरण: Ever Gauzy - Acme",
+                        "descriptionLabel": "विवरण (वैकल्पिक)",
+                        "presetLabel": "प्रीसेट",
+                        "presets": {
+                            "ever-gauzy": "Ever Gauzy",
+                            "custom": "कस्टम"
+                        },
+                        "presetHint": "Ever Gauzy प्रीसेट संगठन बनाने (org:write) और ईमेल भेजने (email:write) को छोड़कर हर स्कोप देता है। इन दोनों को केवल तभी चुनें जब आपको इनकी ज़रूरत हो।",
+                        "organizationsLabel": "संगठन",
+                        "organizationsHint": "यह कुंजी केवल आपके चुने गए संगठनों के भीतर काम करती है।",
+                        "noOrganizations": "पहले एक संगठन बनाएँ: इंटीग्रेशन कुंजियाँ संगठनों से बंधी होती हैं।",
+                        "scopesLabel": "स्कोप्स",
+                        "expirationLabel": "समाप्ति",
+                        "createButton": "कुंजी बनाएँ",
+                        "cancel": "रद्द करें",
+                        "keyCreated": "इंटीग्रेशन कुंजी बनाई गई",
+                        "keyWarning": "इस कुंजी को अभी कॉपी करें और दूसरे सिस्टम में पेस्ट करें। आप इसे दोबारा नहीं देख पाएंगे।",
+                        "copy": "क्लिपबोर्ड पर कॉपी करें",
+                        "copied": "कॉपी हो गया!",
+                        "done": "समाप्त"
+                    },
+                    "rotate": {
+                        "action": "बदलें",
+                        "title": "इंटीग्रेशन कुंजी बदलें",
+                        "description": "\"{name}\" के मौजूदा सीक्रेट की जगह एक नया सीक्रेट ले लेता है। मौजूदा सीक्रेट छूट अवधि तक काम करता रहता है, ताकि आप बिना किसी रुकावट के दूसरे सिस्टम को अपडेट कर सकें।",
+                        "graceLabel": "छूट अवधि",
+                        "grace": {
+                            "0": "कोई नहीं (पुराना सीक्रेट अभी बंद करें)",
+                            "1": "1 घंटा",
+                            "24": "24 घंटे",
+                            "72": "3 दिन",
+                            "168": "7 दिन"
+                        },
+                        "confirm": "बदलें",
+                        "cancel": "रद्द करें",
+                        "rotated": "नया सीक्रेट बनाया गया",
+                        "warning": "नया सीक्रेट अभी कॉपी करें। आप इसे दोबारा नहीं देख पाएंगे।"
+                    },
+                    "revoke": {
+                        "title": "इंटीग्रेशन कुंजी निरस्त करें",
+                        "description": "\"{name}\" को निरस्त करें? इसका उपयोग करने वाला हर सिस्टम तुरंत डिस्कनेक्ट हो जाएगा। इसे पूर्ववत नहीं किया जा सकता।",
+                        "cancel": "रद्द करें",
+                        "confirm": "निरस्त करें"
+                    },
+                    "messages": {
+                        "nameRequired": "कृपया कुंजी के लिए नाम दर्ज करें",
+                        "organizationsRequired": "कम से कम एक संगठन चुनें",
+                        "scopesRequired": "कम से कम एक स्कोप चुनें",
+                        "createSuccess": "इंटीग्रेशन कुंजी बनाई गई",
+                        "createError": "इंटीग्रेशन कुंजी बनाने में विफल",
+                        "rotateSuccess": "कुंजी बदली गई",
+                        "rotateError": "कुंजी बदलने में विफल",
+                        "revokeSuccess": "इंटीग्रेशन कुंजी निरस्त की गई",
+                        "revokeError": "इंटीग्रेशन कुंजी निरस्त करने में विफल",
+                        "copyError": "क्लिपबोर्ड पर कॉपी करने में विफल"
+                    }
                 }
             },
             "billing": {
@@ -6293,7 +6377,7 @@
                     "connectionScope": "Your GitHub connection needs permission to open pull requests. Reconnect GitHub.",
                     "notForkPusher": "Only someone whose GitHub account can push to {fork} can propose upstream.",
                     "notFork": "Only a fork can propose changes upstream. This App Work links to {upstream} instead of forking it.",
-                    "disabled": "Upstream pull requests are turned off for this workspace. An administrator can enable them.",
+                    "disabled": "इस वर्कस्पेस के लिए स्रोत रिपॉज़िटरी को पुल रिक्वेस्ट बंद हैं। कोई एडमिन उन्हें चालू कर सकता है।",
                     "sourceNotMerged": "This change has to be merged into your fork before it can be proposed upstream.",
                     "excludedPath": "This change touches {path}, which {upstream} asks contributors not to change.",
                     "secretDetected": "Something in this change looks like a secret. Remove it before proposing it upstream.",
@@ -6416,7 +6500,7 @@
                 "tabs": {
                     "general": "सामान्य",
                     "members": "सदस्य",
-                    "budgets": "Budgets",
+                    "budgets": "बजट",
                     "appSpec": "ऐप स्पेक",
                     "navigationLabel": "सेटिंग टैब"
                 },
@@ -6618,67 +6702,67 @@
                     }
                 },
                 "budgets": {
-                    "title": "Budgets & Usage",
+                    "title": "बजट और उपयोग",
                     "description": "इस कार्य के लिए मासिक खर्च सीमाएँ तय करें। अलर्ट 75%, 90%, 100% पर भेजे जाते हैं; 100% पर नए प्लगइन कॉल रोक दिए जाते हैं, जब तक कि सीमा से अधिक खर्च की अनुमति न हो।",
-                    "periodLabel": "{period} · spent {spent}",
+                    "periodLabel": "{period} · {spent} खर्च",
                     "globalCap": {
-                        "heading": "Global cap",
-                        "capLabel": "Monthly cap ({currency})",
-                        "allowOverageLabel": "Allow overage (warn but don’t block at 100%)",
-                        "createButton": "Create global cap",
-                        "saveButton": "Save",
-                        "removeButton": "Remove",
-                        "rowSpend": "Spent {spent} of {cap} ({percent}%)",
-                        "overageSuffix": " · overage allowed",
-                        "errorPositive": "Enter a positive cap value (e.g. 50.00).",
-                        "createSuccess": "Create global budget succeeded",
-                        "createError": "Create global budget failed",
-                        "updateSuccess": "Update global budget succeeded",
-                        "updateError": "Update global budget failed",
-                        "deleteSuccess": "Delete global budget succeeded",
-                        "deleteError": "Delete global budget failed"
+                        "heading": "वैश्विक सीमा",
+                        "capLabel": "मासिक सीमा ({currency})",
+                        "allowOverageLabel": "सीमा से अधिक खर्च की अनुमति दें (100% पर चेतावनी दें, पर रोकें नहीं)",
+                        "createButton": "वैश्विक सीमा बनाएँ",
+                        "saveButton": "सहेजें",
+                        "removeButton": "हटाएँ",
+                        "rowSpend": "{cap} में से {spent} खर्च ({percent}%)",
+                        "overageSuffix": " · सीमा से अधिक खर्च की अनुमति है",
+                        "errorPositive": "सीमा का धनात्मक मान दर्ज करें (उदा. 50.00)।",
+                        "createSuccess": "वैश्विक बजट बनाया गया",
+                        "createError": "वैश्विक बजट नहीं बनाया जा सका",
+                        "updateSuccess": "वैश्विक बजट अपडेट किया गया",
+                        "updateError": "वैश्विक बजट अपडेट नहीं किया जा सका",
+                        "deleteSuccess": "वैश्विक बजट हटाया गया",
+                        "deleteError": "वैश्विक बजट हटाया नहीं जा सका"
                     },
                     "pluginCaps": {
-                        "heading": "Per-plugin caps",
-                        "subheading": "Optional. Caps a single plugin alongside the global cap.",
-                        "empty": "No per-plugin caps. Add one below.",
-                        "rowSpend": "Spent {spent} of {cap} ({percent}%)",
-                        "overageSuffix": " · overage allowed",
-                        "addHeading": "Add plugin cap",
-                        "pluginIdLabel": "Plugin",
-                        "pluginIdPlaceholder": "e.g. openai",
-                        "pluginSelectPlaceholder": "Select a plugin…",
+                        "heading": "प्रति-प्लगइन सीमाएँ",
+                        "subheading": "वैकल्पिक। वैश्विक सीमा के साथ-साथ किसी एक प्लगइन की सीमा तय करती है।",
+                        "empty": "कोई प्रति-प्लगइन सीमा नहीं है। नीचे एक जोड़ें।",
+                        "rowSpend": "{cap} में से {spent} खर्च ({percent}%)",
+                        "overageSuffix": " · सीमा से अधिक खर्च की अनुमति है",
+                        "addHeading": "प्लगइन सीमा जोड़ें",
+                        "pluginIdLabel": "प्लगइन",
+                        "pluginIdPlaceholder": "उदा. openai",
+                        "pluginSelectPlaceholder": "कोई प्लगइन चुनें…",
                         "noEligiblePlugins": "प्रति-प्लगइन सीमा तय करने के लिए इस कार्य के लिए कोई AI, सर्च, स्क्रीनशॉट या कंटेंट-एक्सट्रैक्टर प्लगइन सक्षम करें।",
-                        "allPluginsCapped": "All eligible plugins already have a cap.",
-                        "noMatchingPlugins": "No plugins match this search.",
-                        "capLabel": "Monthly cap ({currency})",
-                        "allowOverageLabel": "Allow overage",
-                        "addButton": "Add cap",
-                        "saveButton": "Save",
-                        "deleteAria": "Delete budget",
-                        "errorPluginRequired": "Plugin id is required.",
-                        "errorPluginDuplicate": "A budget for this plugin already exists.",
-                        "errorPositive": "Enter a positive cap value.",
-                        "createSuccess": "Create plugin budget succeeded",
-                        "createError": "Create plugin budget failed",
-                        "updateSuccess": "Update plugin budget succeeded",
-                        "updateError": "Update plugin budget failed",
-                        "deleteSuccess": "Delete plugin budget succeeded",
-                        "deleteError": "Delete plugin budget failed"
+                        "allPluginsCapped": "सभी योग्य प्लगइन की सीमा पहले से तय है।",
+                        "noMatchingPlugins": "इस खोज से कोई प्लगइन मेल नहीं खाता।",
+                        "capLabel": "मासिक सीमा ({currency})",
+                        "allowOverageLabel": "सीमा से अधिक खर्च की अनुमति दें",
+                        "addButton": "सीमा जोड़ें",
+                        "saveButton": "सहेजें",
+                        "deleteAria": "बजट हटाएँ",
+                        "errorPluginRequired": "प्लगइन ID आवश्यक है।",
+                        "errorPluginDuplicate": "इस प्लगइन के लिए बजट पहले से मौजूद है।",
+                        "errorPositive": "सीमा का धनात्मक मान दर्ज करें।",
+                        "createSuccess": "प्लगइन बजट बनाया गया",
+                        "createError": "प्लगइन बजट नहीं बनाया जा सका",
+                        "updateSuccess": "प्लगइन बजट अपडेट किया गया",
+                        "updateError": "प्लगइन बजट अपडेट नहीं किया जा सका",
+                        "deleteSuccess": "प्लगइन बजट हटाया गया",
+                        "deleteError": "प्लगइन बजट हटाया नहीं जा सका"
                     },
                     "spendByPlugin": {
-                        "heading": "Spend by plugin",
-                        "subheading": "{period} — read-only breakdown sourced from PluginUsageEvent.",
-                        "empty": "No usage recorded this period.",
-                        "columnPlugin": "Plugin",
-                        "columnCapability": "Capability",
-                        "columnUnits": "Units",
-                        "columnCost": "Cost"
+                        "heading": "प्लगइन के अनुसार खर्च",
+                        "subheading": "{period}: PluginUsageEvent से लिया गया केवल-पढ़ने योग्य विवरण।",
+                        "empty": "इस अवधि में कोई उपयोग दर्ज नहीं हुआ।",
+                        "columnPlugin": "प्लगइन",
+                        "columnCapability": "क्षमता",
+                        "columnUnits": "यूनिट",
+                        "columnCost": "लागत"
                     },
                     "export": {
-                        "downloadCsv": "Download CSV",
-                        "downloadingCsv": "Preparing CSV…",
-                        "csvFailed": "CSV export failed"
+                        "downloadCsv": "CSV डाउनलोड करें",
+                        "downloadingCsv": "CSV तैयार हो रही है…",
+                        "csvFailed": "CSV निर्यात विफल रहा"
                     }
                 },
                 "sourceSettings": "स्रोत रिपॉजिटरी",
@@ -6962,37 +7046,37 @@
                     "saveFailed": "कमिटर सेटिंग्स सहेजने में विफल"
                 },
                 "activitySync": {
-                    "title": "Activity Feed sync",
-                    "subtitle": "Choose how the platform learns about user-facing events from this directory's deployed site (signups, item submissions, reports).",
-                    "defaultBadge": "default",
-                    "modeLegend": "Activity Feed sync transport",
+                    "title": "गतिविधि फ़ीड सिंक",
+                    "subtitle": "चुनें कि प्लेटफ़ॉर्म इस डायरेक्टरी की तैनात साइट से उपयोगकर्ता-संबंधी इवेंट (साइनअप, आइटम सबमिशन, रिपोर्ट) के बारे में कैसे जानता है।",
+                    "defaultBadge": "डिफ़ॉल्ट",
+                    "modeLegend": "गतिविधि फ़ीड सिंक का तरीका",
                     "modes": {
                         "pull": {
-                            "label": "Pull",
-                            "description": "Platform fetches the deployed site on demand using a per-Work HMAC secret. Requires the template to expose a `/_platform/events` endpoint."
+                            "label": "पुल",
+                            "description": "प्लेटफ़ॉर्म हर Work के अलग HMAC सीक्रेट से माँग पर तैनात साइट से डेटा लेता है। इसके लिए टेम्पलेट को `/_platform/events` एंडपॉइंट उपलब्ध कराना होगा।"
                         },
                         "push": {
-                            "label": "Push",
-                            "description": "Deployed site POSTs each event to the platform with a shared bearer token. Lighter coupling — template only needs to fire four fetch calls."
+                            "label": "पुश",
+                            "description": "तैनात साइट हर इवेंट को साझा bearer टोकन के साथ POST करके प्लेटफ़ॉर्म पर भेजती है। कम निर्भरता: टेम्पलेट को केवल चार fetch कॉल करने होते हैं।"
                         },
                         "disabled": {
-                            "label": "Disabled",
-                            "description": "Website events are not surfaced in the feed. Platform activity-log + generation history still appear."
+                            "label": "अक्षम",
+                            "description": "वेबसाइट इवेंट फ़ीड में नहीं दिखते। प्लेटफ़ॉर्म का गतिविधि लॉग और जनरेशन इतिहास फिर भी दिखते हैं।"
                         }
                     },
-                    "modeUpdated": "Switched to {mode} mode",
-                    "modeUpdateFailed": "Failed to update sync mode",
+                    "modeUpdated": "{mode} मोड पर स्विच किया गया",
+                    "modeUpdateFailed": "सिंक मोड अपडेट नहीं किया जा सका",
                     "rotate": {
-                        "label": "Rotate sync secret",
-                        "description": "Generates a new HMAC secret. The deployed site will start using the new value only after the next deploy — redeploy required.",
-                        "action": "Rotate secret"
+                        "label": "सिंक सीक्रेट बदलें",
+                        "description": "नया HMAC सीक्रेट बनाता है। तैनात साइट नया मान अगली तैनाती के बाद ही इस्तेमाल करेगी, इसलिए फिर से तैनात करना ज़रूरी है।",
+                        "action": "सीक्रेट बदलें"
                     },
-                    "rotateConfirm": "Rotate the Activity Feed sync secret? The deployed site will start failing until you trigger a redeploy.",
-                    "rotateSuccess": "Secret rotated. Redeploy this directory to propagate.",
-                    "rotateFailed": "Failed to rotate sync secret",
+                    "rotateConfirm": "गतिविधि फ़ीड सिंक सीक्रेट बदलें? जब तक आप फिर से तैनाती शुरू नहीं करते, तैनात साइट विफल होने लगेगी।",
+                    "rotateSuccess": "सीक्रेट बदल दिया गया। बदलाव लागू करने के लिए इस डायरेक्टरी को फिर से तैनात करें।",
+                    "rotateFailed": "सिंक सीक्रेट नहीं बदला जा सका",
                     "status": {
-                        "lastSuccess": "Last successful pull: {time}",
-                        "lastError": "Last error: {error}"
+                        "lastSuccess": "पिछला सफल पुल: {time}",
+                        "lastError": "पिछली त्रुटि: {error}"
                     }
                 },
                 "providerRepoTitle": "{provider} रिपॉजिटरी",
@@ -7003,42 +7087,205 @@
                 "providerRepoUpdateFailed": "रिपॉजिटरी सेटिंग अपडेट नहीं हो सकी",
                 "providerRepoDisabledNote": "निर्माण बंद है। मौजूदा रिपॉजिटरी अछूती रहती है — बस उसका अपडेट होना रुक जाता है।",
                 "taskIsolation": {
-                    "title": "Task isolation",
-                    "subtitle": "Run each isolated Task on its own branch instead of the Work's main line.",
-                    "enableLabel": "Isolate Tasks in worktree branches",
-                    "enableDescription": "When off, agents work directly against the Work's repositories. When on, each Task gets its own branch forked from the base branch.",
-                    "baseBranchLabel": "Base branch",
-                    "baseBranchDescription": "Branch Task branches fork from. Leave empty to use the repository's default branch.",
-                    "baseBranchPlaceholder": "Repository default branch",
-                    "baseBranchSave": "Save",
-                    "targetRepoLabel": "Target repository",
-                    "targetRepoWorkOutput": "Work output repository",
-                    "targetRepoLinked": "Linked repository (coming soon)",
-                    "cleanupLabel": "Branch cleanup",
-                    "cleanupOnMerge": "Delete branch when merged",
-                    "cleanupManual": "Keep branches (clean up manually)",
-                    "saved": "Task isolation settings updated",
-                    "saveFailed": "Failed to update task isolation settings"
+                    "title": "टास्क अलगाव",
+                    "subtitle": "हर अलग किए गए टास्क को Work की मुख्य लाइन के बजाय उसकी अपनी ब्रांच पर चलाएँ।",
+                    "enableLabel": "टास्क को worktree ब्रांच में अलग रखें",
+                    "enableDescription": "बंद होने पर एजेंट सीधे Work की रिपॉजिटरी पर काम करते हैं। चालू होने पर हर टास्क को बेस ब्रांच से बनी उसकी अपनी ब्रांच मिलती है।",
+                    "baseBranchLabel": "बेस ब्रांच",
+                    "baseBranchDescription": "वह ब्रांच जिससे टास्क ब्रांच बनती हैं। रिपॉजिटरी की डिफ़ॉल्ट ब्रांच इस्तेमाल करने के लिए खाली छोड़ें।",
+                    "baseBranchPlaceholder": "रिपॉजिटरी की डिफ़ॉल्ट ब्रांच",
+                    "baseBranchSave": "सहेजें",
+                    "targetRepoLabel": "लक्ष्य रिपॉजिटरी",
+                    "targetRepoWorkOutput": "Work आउटपुट रिपॉजिटरी",
+                    "targetRepoLinked": "लिंक की गई रिपॉजिटरी (जल्द आ रहा है)",
+                    "cleanupLabel": "ब्रांच की सफ़ाई",
+                    "cleanupOnMerge": "मर्ज होने पर ब्रांच हटाएँ",
+                    "cleanupManual": "ब्रांच रखें (मैन्युअल रूप से साफ़ करें)",
+                    "saved": "टास्क अलगाव सेटिंग्स अपडेट की गईं",
+                    "saveFailed": "टास्क अलगाव सेटिंग्स अपडेट नहीं की जा सकीं"
+                },
+                "defaultAgent": {
+                    "title": "डिफ़ॉल्ट एजेंट",
+                    "subtitle": "वह एजेंट जो इस Work के नए टास्क तब चलाता है जब कोई एजेंट नहीं चुनता: “चलाएँ”, किसी मिशन के टास्क, किसी लक्ष्य का पहला इटरेशन और App में बदलाव, सभी पहले इसे आज़माते हैं।",
+                    "label": "डिफ़ॉल्ट एजेंट",
+                    "description": "इसे ऐसे एजेंट के लिए इस्तेमाल करें जो कई Works में काम करता है। डिफ़ॉल्ट न होने पर Work का इकलौता एजेंट उसके टास्क चलाता है। जिस एजेंट को आप बाद में आर्काइव करते हैं, उसे छोड़ दिया जाता है।",
+                    "none": "कोई डिफ़ॉल्ट नहीं (Work का इकलौता एजेंट इस्तेमाल करें)",
+                    "ownerOnly": "केवल Work का मालिक डिफ़ॉल्ट एजेंट बदल सकता है। यह मालिक के टास्क चलाता है।",
+                    "saved": "डिफ़ॉल्ट एजेंट अपडेट किया गया",
+                    "saveFailed": "डिफ़ॉल्ट एजेंट अपडेट नहीं किया जा सका"
+                },
+                "workSi": {
+                    "title": "होस्टेड Work SI",
+                    "feedback": {
+                        "flag": "समस्या की रिपोर्ट करें",
+                        "privacy": "कारण और उद्धृत प्रविष्टियाँ Work के मालिक को भेजें। आपका प्रश्न और उत्तर रिपोर्ट में शामिल नहीं होते।",
+                        "incorrect": "गलत उत्तर",
+                        "stale": "पुरानी जानकारी",
+                        "citation": "उद्धरण गायब या गलत है",
+                        "send": "रिपोर्ट भेजें",
+                        "sent": "रिपोर्ट Work के मालिक को भेज दी गई।",
+                        "error": "रिपोर्ट सहेजी नहीं जा सकी। नया उत्तर पाने के लिए फिर से पूछें।",
+                        "queue": "उत्तर रिपोर्ट की समीक्षा करें",
+                        "loadingError": "मौजूदा रिपोर्ट लोड नहीं हो सकीं। रिलीज़ फिर से लोड करें और दोबारा कोशिश करें।",
+                        "saveError": "यह रिपोर्ट अपडेट नहीं हो सकी। सूची रीफ़्रेश करें और दोबारा कोशिश करें।",
+                        "refresh": "रिपोर्ट रीफ़्रेश करें",
+                        "close": "रिपोर्ट बंद करें",
+                        "done": "इस रिलीज़ के लिए कोई खुली रिपोर्ट नहीं है।",
+                        "scope": "यहाँ केवल सक्रिय रिलीज़ की रिपोर्ट दिखती हैं। किसी रिपोर्ट की समीक्षा करने से प्रशिक्षण के लिए डेटा स्वीकृत नहीं होता।",
+                        "reviewed": "समीक्षित के रूप में चिह्नित करें",
+                        "dismissed": "खारिज करें",
+                        "empty": "कोई उद्धृत प्रविष्टि नहीं",
+                        "work": "Work SI",
+                        "global": "Work SI और Ever SI"
+                    },
+                    "comparison": {
+                        "title": "सक्रिय रिलीज़ में बदलाव",
+                        "summary": "{added} नए · {changed} अपडेट किए गए · {retained} अपरिवर्तित · {removed} हटाए गए",
+                        "profile": "मॉडल किसी दूसरी प्रोफ़ाइल पर चलेगा।",
+                        "removeHint": "पहले से स्वीकृत जो भी लिस्टिंग बिना चुनी छोड़ी जाएगी, उसे Work SI से हटा दिया जाएगा। उसका डायरेक्टरी पेज प्रकाशित रहेगा।",
+                        "added": "नया",
+                        "changed": "अपडेट किया गया",
+                        "retained": "अपरिवर्तित",
+                        "stale": "रिलीज़ बदल गई है। मौजूदा रिलीज़ फिर से लोड करें और स्रोतों की दोबारा समीक्षा करें।"
+                    },
+                    "member": {
+                        "title": "Work SI",
+                        "question": "इस डायरेक्टरी के बारे में प्रश्न",
+                        "description": "केवल यह प्रश्न डायरेक्टरी मॉडल को भेजें। सार्वजनिक जानकारी का उपयोग करें। यह अनुरोध Work के कोटे में गिना जाता है।",
+                        "global": "Ever SI से भी सार्वजनिक साक्ष्यों की समीक्षा करवाएँ",
+                        "ask": "Work SI से पूछें",
+                        "both": "Work SI और Ever SI से पूछें",
+                        "empty": "कोई स्वीकृत लिस्टिंग किसी उत्तर का समर्थन नहीं करती।",
+                        "sources": "डायरेक्टरी स्रोत",
+                        "clear": "साफ़ करें",
+                        "error": "रिलीज़ या एक्सेस बदल गया हो सकता है। फिर से जाँचने के लिए स्विचर दोबारा खोलें।"
+                    },
+                    "training": {
+                        "title": "फ़ाइन-ट्यूनिंग स्वीकृति",
+                        "review": "लाइसेंस प्राप्त उदाहरणों की समीक्षा करें",
+                        "help": "वे सटीक उदाहरण चुनें जिन्हें कोई ट्रेनर इस Work के लिए अधिकतम 24 घंटे तक पढ़ सकता है। स्वीकृति से न तो कोई जॉब शुरू होता है और न ही खर्च की अनुमति मिलती है।",
+                        "empty": "मौजूदा रिलीज़ से कोई लाइसेंस प्राप्त उदाहरण मेल नहीं खाता।",
+                        "active": "{count, plural, one {# उदाहरण {until} UTC तक स्वीकृत है।} other {# उदाहरण {until} UTC तक स्वीकृत हैं।}}",
+                        "license": "लाइसेंस संदर्भ {id}",
+                        "rights": "मुझे इस Work के लिए Qwen4 35B को फ़ाइन-ट्यून करने हेतु इन उदाहरणों का उपयोग करने का अधिकार है।",
+                        "receipt": "स्वीकृति ID {id}",
+                        "approve": "{count, plural, one {# उदाहरण} other {# उदाहरण}} स्वीकृत करें",
+                        "stage": {
+                            "preparing": "प्रशिक्षण जॉब तैयार किया जा रहा है",
+                            "running": "प्रशिक्षण जारी है",
+                            "review": "प्रशिक्षण परिणाम की समीक्षा आवश्यक है",
+                            "registered": "मॉडल समीक्षा के लिए पंजीकृत किया गया",
+                            "cancelled": "प्रशिक्षण रद्द किया गया",
+                            "stopped": "प्रशिक्षण रोका गया",
+                            "expired": "मॉडल पंजीकरण की अवधि समाप्त हो गई"
+                        },
+                        "provider": {
+                            "customer": "ग्राहक का इन्फ्रास्ट्रक्चर",
+                            "local": "सेल्फ़-होस्टेड इन्फ्रास्ट्रक्चर",
+                            "tinker": "Tinker",
+                            "runpod": "RunPod"
+                        },
+                        "trial": "{provider} · प्रयास {attempt, number}",
+                        "reserved": "{units} कंप्यूट यूनिट आरक्षित · लागत लंबित",
+                        "measured": "{units} कंप्यूट यूनिट उपयोग हुईं · {cost}",
+                        "wiped": "अस्थायी प्रशिक्षण फ़ाइलें साफ़ की गईं",
+                        "wipePending": "अस्थायी फ़ाइलों की सफ़ाई की पुष्टि नहीं हुई",
+                        "unavailable": "इस स्वीकृति के लिए कोई सत्यापित प्रशिक्षण अपडेट नहीं",
+                        "refresh": "प्रशिक्षण की प्रगति जाँचें",
+                        "withdrawHint": "स्वीकृति वापस लेने से आगे पढ़ना रुक जाता है। ट्रेनर को पहले से मिल चुकी प्रतियाँ इससे मिटाई नहीं जा सकतीं।",
+                        "withdraw": "प्रशिक्षण स्वीकृति वापस लें",
+                        "withdrawn": "प्रशिक्षण स्वीकृति वापस ले ली गई।",
+                        "error": "मौजूदा स्वीकृति सत्यापित नहीं की जा सकी। दोबारा कोशिश करने से पहले मॉडल फिर से लोड करें और एक्सेस की समीक्षा करें।"
+                    },
+                    "readyHint": "इस डायरेक्टरी को जोड़ने के लिए अपने स्रोतों की समीक्षा करें और ऊपर कोई मॉडल सक्रिय करें।",
+                    "draftTitle": "Work SI से प्रविष्टि का ड्राफ़्ट बनाएँ",
+                    "discoverable": "जब तक Work SI चैट चालू है, कोई भी सार्वजनिक डायरेक्टरी फ़ीड के ज़रिए इन प्रविष्टियों की सूची देख सकता है।",
+                    "pipeline": "जनरेशन पाइपलाइन",
+                    "standard": "मानक · एक प्रयास",
+                    "agent": "एजेंट · एक सुधार की अनुमति",
+                    "decisionError": "समीक्षा दर्ज नहीं की जा सकी। अपना एक्सेस और मौजूदा रिलीज़ जाँचें।",
+                    "rejectDraft": "ड्राफ़्ट अस्वीकार करें",
+                    "rejected": "ड्राफ़्ट अस्वीकार किया गया। कोई आइटम नहीं जोड़ा गया।",
+                    "excerpt": "सार्वजनिक स्रोत से 30–6,000 अक्षर पेस्ट करें। Work SI को यह टेक्स्ट और ऊपर दिया गया HTTPS पता मिलता है। निजी विवरण हटाएँ और बिना क्वेरी पैरामीटर वाला पता इस्तेमाल करें।",
+                    "draftAction": "ड्राफ़्ट बनाएँ",
+                    "draftError": "कोई ड्राफ़्ट नहीं बना। स्रोत जाँचें, डुप्लिकेट देखें और पुष्टि करें कि इस Work में कोई सक्रिय मॉडल है।",
+                    "applyDraft": "यह नाम और विवरण इस्तेमाल करें",
+                    "manage": "मॉडल और स्रोत प्रबंधित करें",
+                    "profile": "स्वीकृत इन्फ्रास्ट्रक्चर",
+                    "review": "डायरेक्टरी स्रोतों की समीक्षा करें",
+                    "active": "{count, plural, one {# स्वीकृत आइटम} other {# स्वीकृत आइटम}} · {remaining, plural, one {# अनुरोध शेष} other {# अनुरोध शेष}}",
+                    "approve": "केवल सार्वजनिक जानकारी स्वीकृत करें। विज़िटर चुना गया टेक्स्ट देख सकते हैं। मॉडल सक्रिय करने पर कंप्यूट शुल्क लग सकता है और इस रिलीज़ पर अधिकतम {limit} अनुरोधों की अनुमति मिलती है। इससे प्रशिक्षण शुरू नहीं होता।",
+                    "all": "सभी {count} आइटम चुनें",
+                    "empty": "कोई योग्य डायरेक्टरी आइटम नहीं मिला।",
+                    "activate": "{count, plural, one {# आइटम} other {# आइटम}} के साथ सक्रिय करें",
+                    "check": "मॉडल की तैयारी जाँचें",
+                    "pending": "मॉडल शुरू हो रहा है। नया मॉडल तैयार होने तक पिछली रिलीज़ सक्रिय रहती है।",
+                    "published": "रिलीज़ सक्रिय है। विज़िटर को दिखाने के लिए Work SI को चैट सेवा के रूप में चुनें और चैट सेटिंग्स सहेजें।",
+                    "revoke": "रिलीज़ वापस लें",
+                    "confirmRevoke": "मौजूदा रिलीज़ को तुरंत सर्व करना बंद करें? चैट का स्थान सहेजा हुआ रहेगा।",
+                    "revokeNow": "सर्व करना बंद करें",
+                    "cancel": "रद्द करें",
+                    "revoked": "रिलीज़ वापस ले ली गई। साइट प्रकाशित करने से पहले चैट बंद करें या कोई दूसरी सेवा चुनें।",
+                    "error": "अनुरोध पूरा नहीं हो सका। मौजूदा रिलीज़ फिर से लोड करें और स्रोतों की दोबारा समीक्षा करें।",
+                    "reload": "फिर से लोड करें"
+                },
+                "directoryChat": {
+                    "title": "डायरेक्टरी AI चैट",
+                    "subtitle": "चुनें कि विज़िटर को कौन जवाब देता है और इस डायरेक्टरी पर चैट कहाँ दिखती है।",
+                    "visibility": "विज़िटर को चैट दिखाएँ",
+                    "on": "चालू",
+                    "off": "बंद",
+                    "inherit": "यह साइट टेम्पलेट के डिफ़ॉल्ट का पालन करती है। इसे बदलने के लिए चालू या बंद चुनें।",
+                    "offHelp": "विज़िटर अब भी डायरेक्टरी में खोज सकते हैं। आपका चैट लेआउट बाद के लिए सहेजा गया है।",
+                    "connection": "चैट सेवा",
+                    "work-si": "इस Work के लिए Work SI",
+                    "custom": "सेल्फ़-होस्टेड Work SI या कस्टम एंडपॉइंट",
+                    "template": "Classic टेम्पलेट प्रदाता",
+                    "available": "इस Work के पास एक सार्वजनिक Work SI एंडपॉइंट है।",
+                    "unavailable": "इस Work को कोई सार्वजनिक Work SI एंडपॉइंट असाइन नहीं किया गया है। अपने व्यवस्थापक से एक असाइन करने को कहें या कोई सेल्फ़-होस्टेड सेवा चुनें।",
+                    "changed": "असाइन किया गया Work SI एंडपॉइंट बदल गया है। डायरेक्टरी अपडेट करने के लिए सहेजें।",
+                    "nativeHelp": "Classic टेम्पलेट को वेबसाइट सर्वर पर अपनी AI प्रदाता कुंजी चाहिए।",
+                    "endpoint": "सार्वजनिक चैट एंडपॉइंट",
+                    "required": "चैट चालू करने के लिए एक सार्वजनिक चैट एंडपॉइंट दर्ज करें। कभी भी कोई कुंजी या टोकन शामिल न करें।",
+                    "endpointHelp": "विज़िटर सीधे इस पते पर प्रश्न भेजते हैं। HTTPS या इस साइट पर कोई पाथ इस्तेमाल करें। कभी भी कोई कुंजी या टोकन शामिल न करें।",
+                    "invalid": "कोई सार्वजनिक HTTPS URL या एक स्लैश से शुरू होने वाला पाथ दर्ज करें। क्रेडेंशियल, क्वेरी स्ट्रिंग और फ़्रैगमेंट न डालें।",
+                    "placement": "चैट की स्थिति",
+                    "sidebar-left": "बायाँ साइडबार",
+                    "sidebar-right": "दायाँ साइडबार",
+                    "floating-left": "नीचे बाएँ",
+                    "floating-right": "नीचे दाएँ",
+                    "page": "पूरा पेज",
+                    "canvas": "चैट और कैनवास",
+                    "classicLayouts": "और Classic लेआउट",
+                    "floating": "फ़्लोटिंग",
+                    "sidebar": "साइडबार",
+                    "hero-takeover": "हीरो टेकओवर",
+                    "loadFailed": "इस Work की चैट सेटिंग्स पढ़ी नहीं जा सकीं।",
+                    "unsupported": "चुना गया वेबसाइट टेम्पलेट डायरेक्टरी चैट का समर्थन नहीं करता।",
+                    "retry": "फिर से कोशिश करें",
+                    "save": "चैट सेटिंग्स सहेजें",
+                    "saved": "चैट सेटिंग्स सहेजी गईं। डायरेक्टरी के रीफ़्रेश होने या फिर से तैनात होने पर बदलाव दिखेगा।",
+                    "saveFailed": "चैट सेटिंग्स सहेजी नहीं जा सकीं। कनेक्शन जाँचें और फिर से कोशिश करें।"
                 },
                 "qualityGates": {
-                    "title": "Quality gates",
-                    "subtitle": "Default acceptance checks agent-executed Tasks under this Work must pass before opening a pull request.",
-                    "saved": "Quality gates settings saved",
-                    "saveFailed": "Failed to save quality gates settings",
-                    "policyLabel": "Checks policy",
+                    "title": "क्वालिटी गेट",
+                    "subtitle": "डिफ़ॉल्ट स्वीकृति जाँचें, जिन्हें इस Work के अंतर्गत एजेंट द्वारा चलाए गए टास्क को पुल रिक्वेस्ट खोलने से पहले पास करना होगा।",
+                    "saved": "क्वालिटी गेट सेटिंग्स सहेजी गईं",
+                    "saveFailed": "क्वालिटी गेट सेटिंग्स सहेजी नहीं जा सकीं",
+                    "policyLabel": "जाँच नीति",
                     "policyHint": {
-                        "off": "Checks never run. Existing behavior — the gate is disabled for this Work.",
-                        "warn": "Checks run and report, but a red gate does not block the Task.",
-                        "required": "A red or skipped gate blocks the Task from opening a pull request."
+                        "off": "जाँचें कभी नहीं चलतीं। मौजूदा व्यवहार: इस Work के लिए गेट अक्षम है।",
+                        "warn": "जाँचें चलती हैं और रिपोर्ट करती हैं, लेकिन लाल गेट टास्क को नहीं रोकता।",
+                        "required": "लाल या छोड़ा गया गेट टास्क को पुल रिक्वेस्ट खोलने से रोकता है।"
                     },
-                    "policyOff": "Off — never run checks",
-                    "policyWarn": "Warn — run and report only",
-                    "policyRequired": "Required — red blocks",
-                    "maxAttemptsLabel": "Max gate attempts",
-                    "maxAttemptsDescription": "How many times a run may retry after a red gate before it gives up and asks for help (1–5).",
-                    "defaultsLabel": "Default checks",
-                    "defaultsDescription": "Inherited by every Task under this Work. A Task check with the same id overrides its default.",
-                    "defaultsSave": "Save default checks",
+                    "policyOff": "बंद: जाँचें कभी न चलाएँ",
+                    "policyWarn": "चेतावनी: केवल चलाएँ और रिपोर्ट करें",
+                    "policyRequired": "आवश्यक: लाल होने पर रोकें",
+                    "maxAttemptsLabel": "गेट के अधिकतम प्रयास",
+                    "maxAttemptsDescription": "लाल गेट के बाद कोई रन हार मानकर मदद माँगने से पहले कितनी बार दोबारा कोशिश कर सकता है (1–5)।",
+                    "defaultsLabel": "डिफ़ॉल्ट जाँचें",
+                    "defaultsDescription": "इस Work के हर टास्क को ये विरासत में मिलती हैं। समान id वाली टास्क जाँच उसकी डिफ़ॉल्ट जाँच की जगह लेती है।",
+                    "defaultsSave": "डिफ़ॉल्ट जाँचें सहेजें",
                     "appChecks": {
                         "title": "App checks on your machines",
                         "subtitle": "The checks this app's App spec declares. A Fleet node runs a check only once you admit its exact command for your machines; until then it is reported Not admitted and the gate is never green because of it.",
@@ -7056,39 +7303,39 @@
                     }
                 },
                 "externalRefs": {
-                    "title": "Ingest routing claims",
-                    "subtitle": "Claim the external containers whose events belong to this Work. Ingested events carrying one of these identifiers are routed here instead of staying account-wide. Repositories are not listed — repository events already route through the repositories this Work declares.",
-                    "add": "Add",
-                    "save": "Save claims",
-                    "saved": "Routing claims saved",
-                    "saveFailed": "Could not save the routing claims",
-                    "remove": "Remove {id}",
+                    "title": "इनजेस्ट किए गए इवेंट के रूटिंग दावे",
+                    "subtitle": "उन बाहरी कंटेनरों पर दावा करें जिनके इवेंट इस Work के हैं। इनमें से किसी पहचानकर्ता वाले इनजेस्ट किए गए इवेंट पूरे खाते के स्तर पर रहने के बजाय यहाँ भेजे जाते हैं। रिपॉजिटरी यहाँ सूचीबद्ध नहीं हैं: रिपॉजिटरी के इवेंट पहले से ही उन रिपॉजिटरी के ज़रिए भेजे जाते हैं जिन्हें यह Work घोषित करता है।",
+                    "add": "जोड़ें",
+                    "save": "दावे सहेजें",
+                    "saved": "रूटिंग दावे सहेजे गए",
+                    "saveFailed": "रूटिंग दावे सहेजे नहीं जा सके",
+                    "remove": "{id} हटाएँ",
                     "kinds": {
                         "chat-channel": {
-                            "label": "Chat channels",
-                            "helper": "Chat channel IDs whose messages belong to this Work (for example a Slack channel id like C0123456789).",
+                            "label": "चैट चैनल",
+                            "helper": "उन चैट चैनलों की ID जिनके संदेश इस Work के हैं (उदाहरण के लिए C0123456789 जैसी Slack चैनल id)।",
                             "placeholder": "C0123456789"
                         },
                         "tracker-team": {
-                            "label": "Tracker teams",
-                            "helper": "Issue-tracker team keys whose issues belong to this Work (for example the team identifier ENG).",
+                            "label": "ट्रैकर टीमें",
+                            "helper": "इश्यू ट्रैकर की उन टीमों की कुंजियाँ जिनके इश्यू इस Work के हैं (उदाहरण के लिए टीम पहचानकर्ता ENG)।",
                             "placeholder": "ENG"
                         },
                         "doc-database": {
-                            "label": "Doc databases",
-                            "helper": "Document database IDs whose pages belong to this Work (for example a wiki or docs database id).",
+                            "label": "दस्तावेज़ डेटाबेस",
+                            "helper": "उन दस्तावेज़ डेटाबेस की ID जिनके पेज इस Work के हैं (उदाहरण के लिए किसी विकि या डॉक्स डेटाबेस की id)।",
                             "placeholder": "db_2f19c4a7"
                         },
                         "meeting": {
-                            "label": "Meetings",
-                            "helper": "Recurring meeting IDs whose transcripts and notes belong to this Work.",
+                            "label": "मीटिंग",
+                            "helper": "बार-बार होने वाली उन मीटिंग की ID जिनके ट्रांसक्रिप्ट और नोट्स इस Work के हैं।",
                             "placeholder": "meeting-8891"
                         }
                     },
                     "errors": {
-                        "duplicate": "That identifier is already claimed under this kind.",
-                        "tooLong": "Identifiers can be at most {max} characters.",
-                        "tooMany": "At most {max} identifiers per kind."
+                        "duplicate": "यह पहचानकर्ता इस प्रकार के अंतर्गत पहले से दावा किया गया है।",
+                        "tooLong": "पहचानकर्ता अधिकतम {max} अक्षरों के हो सकते हैं।",
+                        "tooMany": "प्रति प्रकार अधिकतम {max} पहचानकर्ता।"
                     }
                 }
             },
@@ -7283,12 +7530,12 @@
                 }
             },
             "kb": {
-                "title": "Knowledge Base",
-                "subtitle": "Per-Work institutional context — documents that ground generation and conversations.",
+                "title": "ज्ञान आधार",
+                "subtitle": "हर Work का संस्थागत संदर्भ: वे दस्तावेज़ जिन पर जनरेशन और बातचीत आधारित होती हैं।",
                 "panes": {
                     "tree": {
-                        "title": "Documents",
-                        "empty": "Document tree appears here once you upload or create a KB document.",
+                        "title": "दस्तावेज़",
+                        "empty": "ज्ञान आधार में कोई दस्तावेज़ अपलोड करने या बनाने के बाद दस्तावेज़ ट्री यहाँ दिखेगा।",
                         "inheritedSection": {
                             "title": "संगठन से विरासत में मिले",
                             "description": "आपके संगठन के स्वामित्व वाले केवल-पठनीय दस्तावेज़। देखने या स्थानीय रूप से ओवरराइड करने के लिए खोलें।",
@@ -7296,26 +7543,26 @@
                         }
                     },
                     "editor": {
-                        "title": "Editor",
-                        "empty": "Select a document on the left to view or edit it. Drag a file anywhere to upload."
+                        "title": "संपादक",
+                        "empty": "देखने या संपादित करने के लिए बाईं ओर से कोई दस्तावेज़ चुनें। अपलोड करने के लिए किसी फ़ाइल को कहीं भी खींचकर छोड़ें।"
                     },
                     "ai": {
                         "title": "वर्कस्पेस एजेंट",
-                        "empty": "Conversation with the workspace agent will appear here. Use @kb:path to ground replies."
+                        "empty": "वर्कस्पेस एजेंट के साथ बातचीत यहाँ दिखेगी। जवाबों को किसी दस्तावेज़ पर आधारित करने के लिए @kb:path का उपयोग करें।"
                     }
                 },
                 "classes": {
-                    "brand": "Brand",
-                    "legal": "Legal",
+                    "brand": "ब्रांड",
+                    "legal": "कानूनी",
                     "seo": "SEO",
-                    "style": "Style",
-                    "glossary": "Glossary",
-                    "competitors": "Competitors",
-                    "personas": "Personas",
-                    "research": "Research",
-                    "output": "Outputs",
-                    "freeform": "Freeform",
-                    "decision": "Decision"
+                    "style": "शैली",
+                    "glossary": "शब्दावली",
+                    "competitors": "प्रतिस्पर्धी",
+                    "personas": "पर्सोना",
+                    "research": "शोध",
+                    "output": "आउटपुट",
+                    "freeform": "मुक्त",
+                    "decision": "निर्णय"
                 },
                 "inherited": {
                     "bannerLabel": "विरासत में मिले दस्तावेज़ की सूचना",
@@ -7327,171 +7574,171 @@
                     "overrideErrorFallback": "विरासत में मिले दस्तावेज़ को फोर्क नहीं किया जा सका। पुनः प्रयास करें या पेज रिफ़्रेश करें।"
                 },
                 "status": {
-                    "draft": "Draft",
-                    "active": "Active",
-                    "archived": "Archived"
+                    "draft": "ड्राफ्ट",
+                    "active": "सक्रिय",
+                    "archived": "संग्रहीत"
                 },
                 "lock": {
-                    "full": "Locked",
-                    "additions-only": "Additions only"
+                    "full": "लॉक किया गया",
+                    "additions-only": "केवल जोड़"
                 },
                 "document": {
-                    "emptyBody": "This document has no body yet.",
-                    "tagsLabel": "Tags"
+                    "emptyBody": "इस दस्तावेज़ में अभी कोई सामग्री नहीं है।",
+                    "tagsLabel": "टैग"
                 },
                 "editor": {
-                    "save": "Save",
-                    "saving": "Saving…",
-                    "saved": "Saved",
-                    "error": "Save failed",
-                    "idle": "Idle",
-                    "dirty": "Unsaved changes…",
-                    "placeholder": "Start typing to add content…",
-                    "additionsOnlyBanner": "Additions-only lock — appending new content is OK, but edits or deletions to existing lines will be rejected by the server."
+                    "save": "सहेजें",
+                    "saving": "सहेजा जा रहा है…",
+                    "saved": "सहेजा गया",
+                    "error": "सहेजना विफल",
+                    "idle": "कोई बदलाव नहीं",
+                    "dirty": "बिना सहेजे बदलाव…",
+                    "placeholder": "सामग्री जोड़ने के लिए टाइप करना शुरू करें…",
+                    "additionsOnlyBanner": "केवल-जोड़ लॉक: नई सामग्री अंत में जोड़ी जा सकती है, लेकिन मौजूदा पंक्तियों में बदलाव या उन्हें हटाने को सर्वर अस्वीकार कर देगा।"
                 },
                 "lockControls": {
-                    "lock": "Lock",
-                    "unlock": "Unlock",
-                    "modeLabel": "Lock mode"
+                    "lock": "लॉक करें",
+                    "unlock": "अनलॉक करें",
+                    "modeLabel": "लॉक मोड"
                 },
                 "upload": {
-                    "title": "Upload to Knowledge Base",
-                    "hint": "Drag & drop files here, or click Browse. Markdown, HTML, PDF, DOCX, XLSX, CSV/TSV, and PPTX are extracted automatically.",
-                    "browse": "Browse files",
-                    "dismiss": "Dismiss",
+                    "title": "ज्ञान आधार में अपलोड करें",
+                    "hint": "फ़ाइलें यहाँ खींचकर छोड़ें, या फ़ाइलें ब्राउज़ करें पर क्लिक करें। Markdown, HTML, PDF, DOCX, XLSX, CSV/TSV और PPTX से पाठ अपने आप निकाला जाता है।",
+                    "browse": "फ़ाइलें ब्राउज़ करें",
+                    "dismiss": "खारिज करें",
                     "status": {
-                        "queued": "Queued",
-                        "uploading": "Uploading",
-                        "succeeded": "Uploaded",
-                        "failed": "Failed"
+                        "queued": "कतार में",
+                        "uploading": "अपलोड हो रहा है",
+                        "succeeded": "अपलोड हो गया",
+                        "failed": "विफल"
                     }
                 },
                 "classify": {
-                    "title": "Classify upload",
-                    "subtitle": "Pick the document class, optional description, and tags. Per-file titles are editable below.",
-                    "classLabel": "Document class",
-                    "descriptionLabel": "Description (optional)",
-                    "tagsLabel": "Tags",
-                    "tagsPlaceholder": "Type to search or add a tag, Enter to confirm",
-                    "tagsFetchFailed": "Could not load existing tags ({error}). You can still type new tags.",
-                    "titleLabel": "Title",
-                    "removeTag": "Remove tag {tag}",
-                    "cancel": "Cancel",
-                    "confirm": "Upload {count, plural, one {# file} other {# files}}"
+                    "title": "अपलोड का वर्गीकरण करें",
+                    "subtitle": "दस्तावेज़ वर्ग, वैकल्पिक विवरण और टैग चुनें। हर फ़ाइल का शीर्षक नीचे बदला जा सकता है।",
+                    "classLabel": "दस्तावेज़ वर्ग",
+                    "descriptionLabel": "विवरण (वैकल्पिक)",
+                    "tagsLabel": "टैग",
+                    "tagsPlaceholder": "खोजने या टैग जोड़ने के लिए टाइप करें, पुष्टि के लिए Enter",
+                    "tagsFetchFailed": "मौजूदा टैग लोड नहीं हो सके ({error})। आप फिर भी नए टैग टाइप कर सकते हैं।",
+                    "titleLabel": "शीर्षक",
+                    "removeTag": "टैग {tag} हटाएँ",
+                    "cancel": "रद्द करें",
+                    "confirm": "{count, plural, one {# फ़ाइल} other {# फ़ाइलें}} अपलोड करें"
                 },
                 "pdf": {
-                    "label": "PDF viewer",
-                    "tooLargeTitle": "PDF too large to preview inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download and view in your local PDF reader.",
-                    "download": "Download PDF"
+                    "label": "PDF व्यूअर",
+                    "tooLargeTitle": "PDF पेज पर पूर्वावलोकन के लिए बहुत बड़ा है",
+                    "tooLargeBody": "यह फ़ाइल {size} की है, जो पेज पर दिखाने की {cap} सीमा से अधिक है। डाउनलोड करके अपने डिवाइस के PDF रीडर में देखने के लिए क्लिक करें।",
+                    "download": "PDF डाउनलोड करें"
                 },
                 "docx": {
-                    "label": "DOCX viewer",
-                    "loading": "Rendering Word document…",
-                    "renderFailed": "Could not render this DOCX inline ({error}).",
-                    "tooLargeTitle": "DOCX too large to preview inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download and open in Word.",
-                    "download": "Download DOCX"
+                    "label": "DOCX व्यूअर",
+                    "loading": "Word दस्तावेज़ रेंडर हो रहा है…",
+                    "renderFailed": "यह DOCX पेज पर रेंडर नहीं हो सका ({error})।",
+                    "tooLargeTitle": "DOCX पेज पर पूर्वावलोकन के लिए बहुत बड़ा है",
+                    "tooLargeBody": "यह फ़ाइल {size} की है, जो पेज पर दिखाने की {cap} सीमा से अधिक है। डाउनलोड करके Word में खोलने के लिए क्लिक करें।",
+                    "download": "DOCX डाउनलोड करें"
                 },
                 "xlsx": {
-                    "label": "Spreadsheet viewer",
-                    "loading": "Rendering spreadsheet…",
-                    "renderFailed": "Could not render this XLSX inline ({error}).",
-                    "tooLargeTitle": "Spreadsheet too large to preview inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download and open in Excel.",
-                    "download": "Download XLSX",
-                    "sheetTabsLabel": "Worksheet tabs",
-                    "truncated": "Showing first {cap} of {total} rows. Download the file to see the rest.",
-                    "emptyWorkbook": "Workbook has no worksheets"
+                    "label": "स्प्रेडशीट व्यूअर",
+                    "loading": "स्प्रेडशीट रेंडर हो रही है…",
+                    "renderFailed": "यह XLSX पेज पर रेंडर नहीं हो सका ({error})।",
+                    "tooLargeTitle": "स्प्रेडशीट पेज पर पूर्वावलोकन के लिए बहुत बड़ी है",
+                    "tooLargeBody": "यह फ़ाइल {size} की है, जो पेज पर दिखाने की {cap} सीमा से अधिक है। डाउनलोड करके Excel में खोलने के लिए क्लिक करें।",
+                    "download": "XLSX डाउनलोड करें",
+                    "sheetTabsLabel": "वर्कशीट टैब",
+                    "truncated": "{total} में से पहली {cap} पंक्तियाँ दिखाई जा रही हैं। बाकी देखने के लिए फ़ाइल डाउनलोड करें।",
+                    "emptyWorkbook": "वर्कबुक में कोई वर्कशीट नहीं है"
                 },
                 "image": {
-                    "label": "Image viewer",
-                    "tooLargeTitle": "Image too large to preview inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download.",
-                    "download": "Download image"
+                    "label": "इमेज व्यूअर",
+                    "tooLargeTitle": "इमेज पेज पर पूर्वावलोकन के लिए बहुत बड़ी है",
+                    "tooLargeBody": "यह फ़ाइल {size} की है, जो पेज पर दिखाने की {cap} सीमा से अधिक है। डाउनलोड करने के लिए क्लिक करें।",
+                    "download": "इमेज डाउनलोड करें"
                 },
                 "video": {
-                    "label": "Video viewer",
-                    "tooLargeTitle": "Video too large to stream inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download and play locally.",
-                    "download": "Download video",
-                    "unsupported": "Your browser does not support inline video playback."
+                    "label": "वीडियो व्यूअर",
+                    "tooLargeTitle": "वीडियो पेज पर स्ट्रीम करने के लिए बहुत बड़ा है",
+                    "tooLargeBody": "यह फ़ाइल {size} की है, जो पेज पर दिखाने की {cap} सीमा से अधिक है। डाउनलोड करके अपने डिवाइस पर चलाने के लिए क्लिक करें।",
+                    "download": "वीडियो डाउनलोड करें",
+                    "unsupported": "आपका ब्राउज़र पेज पर वीडियो चलाने का समर्थन नहीं करता।"
                 },
                 "audio": {
-                    "label": "Audio viewer",
-                    "tooLargeTitle": "Audio too large to stream inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download and play locally.",
-                    "download": "Download audio",
-                    "unsupported": "Your browser does not support inline audio playback."
+                    "label": "ऑडियो व्यूअर",
+                    "tooLargeTitle": "ऑडियो पेज पर स्ट्रीम करने के लिए बहुत बड़ा है",
+                    "tooLargeBody": "यह फ़ाइल {size} की है, जो पेज पर दिखाने की {cap} सीमा से अधिक है। डाउनलोड करके अपने डिवाइस पर चलाने के लिए क्लिक करें।",
+                    "download": "ऑडियो डाउनलोड करें",
+                    "unsupported": "आपका ब्राउज़र पेज पर ऑडियो चलाने का समर्थन नहीं करता।"
                 },
                 "search": {
-                    "triggerLabel": "Search KB…",
-                    "dialogLabel": "Knowledge Base search",
-                    "inputLabel": "Search query",
-                    "placeholder": "Type to search documents…",
-                    "hint": "Type at least {min} characters to search.",
-                    "loading": "Searching…",
-                    "empty": "No documents match \"{query}\".",
-                    "error": "Search failed ({error})."
+                    "triggerLabel": "ज्ञान आधार में खोजें…",
+                    "dialogLabel": "ज्ञान आधार खोज",
+                    "inputLabel": "खोज क्वेरी",
+                    "placeholder": "दस्तावेज़ खोजने के लिए टाइप करें…",
+                    "hint": "खोजने के लिए कम से कम {min} अक्षर टाइप करें।",
+                    "loading": "खोजा जा रहा है…",
+                    "empty": "\"{query}\" से कोई दस्तावेज़ मेल नहीं खाता।",
+                    "error": "खोज विफल रही ({error})।"
                 },
                 "wikilink": {
-                    "hint": "Type to search for a KB document…",
-                    "empty": "No documents match \"{query}\".",
-                    "listLabel": "Wikilink suggestions"
+                    "hint": "ज्ञान आधार का कोई दस्तावेज़ खोजने के लिए टाइप करें…",
+                    "empty": "\"{query}\" से कोई दस्तावेज़ मेल नहीं खाता।",
+                    "listLabel": "विकिलिंक सुझाव"
                 },
                 "mention": {
-                    "hint": "Type to search for a KB document or agent…",
-                    "empty": "Nothing matches \"{query}\".",
+                    "hint": "ज्ञान आधार का कोई दस्तावेज़ या एजेंट खोजने के लिए टाइप करें…",
+                    "empty": "\"{query}\" से कुछ भी मेल नहीं खाता।",
                     "sections": {
-                        "docs": "Documents",
-                        "agents": "Agents"
+                        "docs": "दस्तावेज़",
+                        "agents": "एजेंट"
                     }
                 },
                 "citation": {
-                    "loading": "Loading citation…",
-                    "missing": "Citation \"{raw}\" not found in this knowledge base.",
-                    "error": "Failed to resolve citation ({error}).",
-                    "open": "Open document",
-                    "citedLabel": "Cited:"
+                    "loading": "उद्धरण लोड हो रहा है…",
+                    "missing": "उद्धरण \"{raw}\" इस ज्ञान आधार में नहीं मिला।",
+                    "error": "उद्धरण का स्रोत नहीं मिल सका ({error})।",
+                    "open": "दस्तावेज़ खोलें",
+                    "citedLabel": "उद्धृत:"
                 },
                 "history": {
-                    "title": "Document history",
-                    "dialogLabel": "Knowledge Base document history",
-                    "close": "Close",
-                    "loading": "Loading history…",
-                    "error": "Failed to load history ({error}).",
-                    "empty": "No prior versions yet. Edits will appear here once the doc has been mirrored to Git.",
-                    "cancel": "Cancel",
-                    "restore": "Restore to {sha}",
-                    "restoring": "Restoring…"
+                    "title": "दस्तावेज़ इतिहास",
+                    "dialogLabel": "ज्ञान आधार दस्तावेज़ इतिहास",
+                    "close": "बंद करें",
+                    "loading": "इतिहास लोड हो रहा है…",
+                    "error": "इतिहास लोड नहीं हो सका ({error})।",
+                    "empty": "अभी कोई पिछला संस्करण नहीं है। दस्तावेज़ के Git में मिरर होने के बाद संपादन यहाँ दिखेंगे।",
+                    "cancel": "रद्द करें",
+                    "restore": "{sha} पर पुनर्स्थापित करें",
+                    "restoring": "पुनर्स्थापित किया जा रहा है…"
                 },
                 "sidePanel": {
-                    "title": "Document details",
-                    "subtitle": "Metadata, lock state, and history for this document.",
+                    "title": "दस्तावेज़ विवरण",
+                    "subtitle": "इस दस्तावेज़ का मेटाडेटा, लॉक स्थिति और इतिहास।",
                     "sections": {
-                        "class": "Class",
-                        "status": "Status",
-                        "lock": "Lock",
-                        "tags": "Tags",
-                        "description": "Description",
-                        "language": "Language",
-                        "source": "Source",
-                        "counts": "Length",
-                        "history": "History"
+                        "class": "वर्ग",
+                        "status": "स्थिति",
+                        "lock": "लॉक",
+                        "tags": "टैग",
+                        "description": "विवरण",
+                        "language": "भाषा",
+                        "source": "स्रोत",
+                        "counts": "लंबाई",
+                        "history": "इतिहास"
                     },
-                    "unlocked": "Unlocked",
-                    "emptyTags": "No tags",
-                    "emptyDescription": "No description",
-                    "wordCount": "{count, plural, one {# word} other {# words}}",
-                    "tokenCount": "{count, plural, one {# token} other {# tokens}}",
+                    "unlocked": "अनलॉक",
+                    "emptyTags": "कोई टैग नहीं",
+                    "emptyDescription": "कोई विवरण नहीं",
+                    "wordCount": "{count, plural, one {# शब्द} other {# शब्द}}",
+                    "tokenCount": "{count, plural, one {# टोकन} other {# टोकन}}",
                     "sources": {
-                        "user": "User",
-                        "agent": "Agent",
-                        "imported": "Imported",
-                        "seeded": "Seeded"
+                        "user": "उपयोगकर्ता",
+                        "agent": "एजेंट",
+                        "imported": "आयातित",
+                        "seeded": "प्रारंभिक"
                     },
-                    "viewHistory": "View Git history",
-                    "historyComingSoon": "Git history view ships in the next KB drop."
+                    "viewHistory": "Git इतिहास देखें",
+                    "historyComingSoon": "Git इतिहास दृश्य ज्ञान आधार के अगले रिलीज़ में आएगा।"
                 },
                 "addDoc": {
                     "button": "+ जोड़ें",
@@ -7522,262 +7769,268 @@
                     "errorPartial": "{ok} हटाए गए, {failed} विफल."
                 },
                 "review": {
-                    "nav": "Review",
-                    "navAria": "Review queue — {count} documents awaiting review",
-                    "metaTitle": "Knowledge Base review queue",
-                    "title": "Review queue",
-                    "subtitle": "Agent-written notes stay out of agent context until you accept them.",
-                    "empty": "Nothing to review. New agent-written documents will appear here.",
-                    "loading": "Loading the review queue…",
-                    "retry": "Try again",
-                    "source": "From {source}",
-                    "accept": "Accept",
-                    "editThenAccept": "Edit & accept",
-                    "supersede": "Supersede",
-                    "supersedePrompt": "Replaced by",
-                    "supersedePlaceholder": "Pick the surviving decision…",
-                    "supersedeConfirm": "Supersede",
-                    "archive": "Archive",
-                    "cancel": "Cancel",
-                    "preview": "Toggle content preview",
-                    "previewLoading": "Loading preview…",
-                    "previewEmpty": "This document has no body yet.",
-                    "bannerMessage": "This document is awaiting review — it is not feeding agent context yet. Edit it if needed, then accept."
+                    "nav": "समीक्षा",
+                    "navAria": "समीक्षा कतार: {count} दस्तावेज़ समीक्षा की प्रतीक्षा में",
+                    "metaTitle": "ज्ञान आधार समीक्षा कतार",
+                    "title": "समीक्षा कतार",
+                    "subtitle": "एजेंट द्वारा लिखे गए नोट आपके स्वीकार करने तक एजेंट संदर्भ से बाहर रहते हैं।",
+                    "empty": "समीक्षा के लिए कुछ नहीं है। एजेंट द्वारा लिखे गए नए दस्तावेज़ यहाँ दिखेंगे।",
+                    "loading": "समीक्षा कतार लोड हो रही है…",
+                    "retry": "पुनः प्रयास करें",
+                    "source": "{source} से",
+                    "accept": "स्वीकारें",
+                    "editThenAccept": "संपादित करें और स्वीकारें",
+                    "supersede": "प्रतिस्थापित करें",
+                    "supersedePrompt": "इससे प्रतिस्थापित",
+                    "supersedePlaceholder": "बना रहने वाला निर्णय चुनें…",
+                    "supersedeConfirm": "प्रतिस्थापित करें",
+                    "archive": "संग्रहीत करें",
+                    "cancel": "रद्द करें",
+                    "preview": "सामग्री पूर्वावलोकन दिखाएँ या छिपाएँ",
+                    "previewLoading": "पूर्वावलोकन लोड हो रहा है…",
+                    "previewEmpty": "इस दस्तावेज़ में अभी कोई सामग्री नहीं है।",
+                    "bannerMessage": "यह दस्तावेज़ समीक्षा की प्रतीक्षा में है, इसलिए अभी एजेंट संदर्भ में नहीं जा रहा। ज़रूरत हो तो इसे संपादित करें, फिर स्वीकारें।"
                 },
                 "workbench": {
-                    "title": "Knowledge Base workbench",
-                    "metaTitle": "Knowledge Base workbench",
-                    "empty": "Select a document from the tree, or drag a file onto the tree to upload one.",
+                    "title": "ज्ञान आधार वर्कबेंच",
+                    "metaTitle": "ज्ञान आधार वर्कबेंच",
+                    "empty": "ट्री से कोई दस्तावेज़ चुनें, या अपलोड करने के लिए कोई फ़ाइल ट्री पर खींचकर छोड़ें।",
                     "tab": {
                         "kb": "ज्ञान आधार",
-                        "originals": "Originals",
+                        "originals": "मूल फ़ाइलें",
                         "agentMemory": "एजेंट मेमोरी"
                     },
                     "originals": {
-                        "empty": "No original files yet. Drag a file onto the tree to upload one.",
-                        "loading": "Loading originals…",
-                        "error": "Could not load originals.",
-                        "retry": "Retry extraction",
-                        "retrying": "Retrying…",
-                        "openDocument": "Open extracted document",
-                        "download": "Download original",
+                        "empty": "अभी कोई मूल फ़ाइल नहीं है। अपलोड करने के लिए कोई फ़ाइल ट्री पर खींचकर छोड़ें।",
+                        "loading": "मूल फ़ाइलें लोड हो रही हैं…",
+                        "error": "मूल फ़ाइलें लोड नहीं हो सकीं।",
+                        "retry": "निकालने का पुनः प्रयास करें",
+                        "retrying": "पुनः प्रयास किया जा रहा है…",
+                        "openDocument": "निकाला गया दस्तावेज़ खोलें",
+                        "download": "मूल फ़ाइल डाउनलोड करें",
                         "status": {
-                            "pending": "Pending",
-                            "running": "Extracting…",
-                            "succeeded": "Extracted",
-                            "skipped": "Not extractable",
-                            "failed": "Extraction failed"
+                            "pending": "लंबित",
+                            "running": "निकाला जा रहा है…",
+                            "succeeded": "निकाला गया",
+                            "skipped": "निकाला नहीं जा सकता",
+                            "failed": "निकालना विफल"
                         }
                     },
                     "editor": {
-                        "preview": "Preview",
-                        "savedAt": "Saved {seconds}s ago",
-                        "saving": "Saving…",
-                        "placeholder": "Start writing…"
+                        "preview": "पूर्वावलोकन",
+                        "savedAt": "{seconds} सेकंड पहले सहेजा गया",
+                        "saving": "सहेजा जा रहा है…",
+                        "placeholder": "लिखना शुरू करें…"
                     },
                     "wikilink": {
-                        "searching": "Searching documents…",
-                        "noMatches": "No matches — type more.",
-                        "listLabel": "Wikilink suggestions"
+                        "searching": "दस्तावेज़ खोजे जा रहे हैं…",
+                        "noMatches": "कोई मिलान नहीं। और टाइप करें।",
+                        "listLabel": "विकिलिंक सुझाव"
                     },
                     "mention": {
-                        "searching": "Searching…",
-                        "noMatches": "No matches — type more.",
-                        "listLabel": "Mention suggestions",
+                        "searching": "खोजा जा रहा है…",
+                        "noMatches": "कोई मिलान नहीं। और टाइप करें।",
+                        "listLabel": "उल्लेख सुझाव",
                         "label": {
-                            "doc": "Doc",
-                            "agent": "Agent"
+                            "doc": "दस्तावेज़",
+                            "agent": "एजेंट"
                         }
                     },
-                    "conflict": "This document was edited elsewhere. Reload to see the latest.",
-                    "reload": "Reload",
+                    "conflict": "यह दस्तावेज़ कहीं और संपादित किया गया। नवीनतम संस्करण देखने के लिए फिर से लोड करें।",
+                    "reload": "फिर से लोड करें",
                     "keepMine": "मेरा संस्करण रखें",
-                    "locked": "This document is locked.",
+                    "locked": "यह दस्तावेज़ लॉक है।",
                     "upload": {
-                        "dropPrompt": "Drop files here to upload",
+                        "dropPrompt": "अपलोड करने के लिए फ़ाइलें यहाँ छोड़ें",
                         "modal": {
-                            "title": "Upload to Knowledge Base",
-                            "targetClass": "Target class",
-                            "tags": "Tags",
-                            "tagsPlaceholder": "Type a tag and press Enter",
-                            "description": "Description",
-                            "descriptionPlaceholder": "Short summary of the file(s) you are uploading",
-                            "autoClassify": "Let the agent reclassify after extraction",
-                            "upload": "Upload",
-                            "cancel": "Cancel"
+                            "title": "ज्ञान आधार में अपलोड करें",
+                            "targetClass": "लक्ष्य वर्ग",
+                            "tags": "टैग",
+                            "tagsPlaceholder": "टैग टाइप करें और Enter दबाएँ",
+                            "description": "विवरण",
+                            "descriptionPlaceholder": "अपलोड की जा रही फ़ाइलों का छोटा सारांश",
+                            "autoClassify": "निकालने के बाद एजेंट को फिर से वर्गीकृत करने दें",
+                            "upload": "अपलोड करें",
+                            "cancel": "रद्द करें"
                         },
                         "progress": {
-                            "uploading": "Uploading",
-                            "done": "Done",
-                            "failed": "Failed"
+                            "uploading": "अपलोड हो रहा है",
+                            "done": "हो गया",
+                            "failed": "विफल"
                         }
                     },
                     "metadata": {
-                        "title": "Metadata",
-                        "class": "Class",
+                        "title": "मेटाडेटा",
+                        "class": "वर्ग",
                         "tags": {
-                            "label": "Tags",
-                            "add": "Add tag",
-                            "placeholder": "Type a tag and press Enter",
-                            "remove": "Remove tag {tag}"
+                            "label": "टैग",
+                            "add": "टैग जोड़ें",
+                            "placeholder": "टैग टाइप करें और Enter दबाएँ",
+                            "remove": "टैग {tag} हटाएँ"
                         },
-                        "description": "Description",
-                        "descriptionPlaceholder": "Short summary of this document",
-                        "status": "Status",
-                        "statusActive": "Active",
-                        "statusArchived": "Archived",
-                        "statusDraft": "Draft",
+                        "description": "विवरण",
+                        "descriptionPlaceholder": "इस दस्तावेज़ का छोटा सारांश",
+                        "status": "स्थिति",
+                        "statusActive": "सक्रिय",
+                        "statusArchived": "संग्रहीत",
+                        "statusDraft": "ड्राफ्ट",
                         "lock": {
-                            "toggle": "Locked",
-                            "mode": "Lock mode",
-                            "modeFull": "Full lock",
-                            "modeAdditionsOnly": "Additions only"
+                            "toggle": "लॉक किया गया",
+                            "mode": "लॉक मोड",
+                            "modeFull": "पूर्ण लॉक",
+                            "modeAdditionsOnly": "केवल जोड़"
                         },
-                        "language": "Language",
-                        "languagePlaceholder": "BCP-47 code (e.g. en, en-US)",
-                        "source": "Source",
-                        "history": "View Git history",
-                        "historyComingSoon": "Coming in slice E",
-                        "saveFailed": "Save failed",
-                        "lockedBanner": "This document is locked."
+                        "language": "भाषा",
+                        "languagePlaceholder": "BCP-47 कोड (जैसे en, en-US)",
+                        "languageInvalid": "2 से 8 अक्षरों का भाषा कोड उपयोग करें (जैसे en, en-US)।",
+                        "source": "स्रोत",
+                        "history": "Git इतिहास देखें",
+                        "historyComingSoon": "चरण E में आ रहा है",
+                        "saveFailed": "सहेजना विफल",
+                        "lockedBanner": "यह दस्तावेज़ लॉक है।"
                     },
                     "viewer": {
                         "sizeBlocked": {
-                            "title": "Preview unavailable — file too large",
-                            "description": "This file is {size} which exceeds the inline preview cap of {cap}. Download it to view locally.",
-                            "download": "Download original"
+                            "title": "पूर्वावलोकन उपलब्ध नहीं: फ़ाइल बहुत बड़ी है",
+                            "description": "यह फ़ाइल {size} की है, जो पेज पर पूर्वावलोकन की {cap} सीमा से अधिक है। अपने डिवाइस पर देखने के लिए इसे डाउनलोड करें।",
+                            "download": "मूल फ़ाइल डाउनलोड करें"
                         },
                         "unsupported": {
-                            "title": "Preview unavailable for this format",
-                            "description": "No inline viewer is available for {mime}. Download the file to open it in a native application.",
-                            "download": "Download original"
+                            "title": "इस फ़ॉर्मैट के लिए पूर्वावलोकन उपलब्ध नहीं",
+                            "description": "{mime} के लिए पेज पर कोई व्यूअर उपलब्ध नहीं है। फ़ाइल को किसी नेटिव ऐप्लिकेशन में खोलने के लिए डाउनलोड करें।",
+                            "download": "मूल फ़ाइल डाउनलोड करें"
                         }
                     },
                     "contextMenu": {
-                        "rename": "Rename",
-                        "renameTitle": "Rename document",
-                        "renameDescription": "Give it a new path. Links to it in other documents of this Work are updated to match.",
-                        "renamePathLabel": "Path",
-                        "renamePathHint": "A class folder and a file name ending in .md, for example brand/voice.md",
-                        "renameInvalidPath": "Use a class folder and a file name ending in .md, with only letters, digits, dashes, underscores and dots (for example brand/voice.md).",
-                        "renamePathTaken": "Another document is already at that path.",
-                        "renameLinkedFromLocked": "Locked documents link to this one. Unlock them first so their links can be updated.",
-                        "renameOrgDocumentPath": "That path belongs to a document this Work inherits from its organization. Renaming to or from it is not supported.",
+                        "rename": "नाम बदलें",
+                        "renameTitle": "दस्तावेज़ का नाम बदलें",
+                        "renameDescription": "इसे एक नया पथ दें। इस Work के दूसरे दस्तावेज़ों में इसके लिंक उसी के अनुसार अपडेट हो जाते हैं।",
+                        "renamePathLabel": "पथ",
+                        "renamePathHint": "एक वर्ग फ़ोल्डर और .md पर खत्म होने वाला फ़ाइल नाम, उदाहरण के लिए brand/voice.md",
+                        "renameInvalidPath": "एक वर्ग फ़ोल्डर और .md पर खत्म होने वाला फ़ाइल नाम उपयोग करें, जिसमें केवल अक्षर, अंक, डैश, अंडरस्कोर और बिंदु हों (उदाहरण के लिए brand/voice.md)।",
+                        "renamePathTaken": "उस पथ पर पहले से एक और दस्तावेज़ है।",
+                        "renameLinkedFromLocked": "लॉक किए गए दस्तावेज़ इस दस्तावेज़ से लिंक करते हैं। पहले उन्हें अनलॉक करें ताकि उनके लिंक अपडेट हो सकें।",
+                        "renameOrgDocumentPath": "यह पथ उस दस्तावेज़ का है जो इस Work को अपने संगठन से विरासत में मिला है। इस पथ पर या इससे नाम बदलना समर्थित नहीं है।",
                         "renamePathNesting": "कोई दस्तावेज़ किसी दूसरे दस्तावेज़ के पथ के अंदर नहीं रखा जा सकता (और न ही अपने पथ के नीचे दूसरे दस्तावेज़ रख सकता है)।",
                         "renameLinksSkipped": "नाम बदल दिया गया। {count, plural, one {# दस्तावेज़ अब भी} other {# दस्तावेज़ अब भी}} पुराने पथ से लिंक करते हैं: {paths}",
-                        "renameForbidden": "You can't rename this document: it is locked, or you can't edit this Work.",
-                        "renameNotFound": "This document no longer exists. Reload the page.",
-                        "renameFailed": "Couldn't rename the document — try again.",
-                        "duplicate": "Duplicate",
-                        "lock": "Lock",
-                        "lockFull": "Full lock",
-                        "lockAdditionsOnly": "Additions-only lock",
-                        "unlock": "Unlock",
-                        "archive": "Archive",
-                        "delete": "Delete",
-                        "copyPath": "Copy path",
-                        "copyWikilink": "Copy wikilink",
-                        "lockedDisabledTooltip": "Unlock the document to perform this action.",
-                        "deleteConfirmTitle": "Delete document?",
-                        "deleteConfirmInstruction": "Type \"{name}\" to confirm. This cannot be undone.",
-                        "deleteConfirmInput": "Document name",
-                        "deleteCancel": "Cancel",
-                        "deleteConfirm": "Delete"
+                        "renameForbidden": "आप इस दस्तावेज़ का नाम नहीं बदल सकते: यह लॉक है, या आप इस Work को संपादित नहीं कर सकते।",
+                        "renameNotFound": "यह दस्तावेज़ अब मौजूद नहीं है। पेज फिर से लोड करें।",
+                        "renameFailed": "दस्तावेज़ का नाम नहीं बदला जा सका। पुनः प्रयास करें।",
+                        "duplicate": "डुप्लिकेट करें",
+                        "lock": "लॉक करें",
+                        "lockFull": "पूर्ण लॉक",
+                        "lockAdditionsOnly": "केवल-जोड़ लॉक",
+                        "unlock": "अनलॉक करें",
+                        "archive": "संग्रहीत करें",
+                        "delete": "हटाएँ",
+                        "copyPath": "पथ कॉपी करें",
+                        "copyWikilink": "विकिलिंक कॉपी करें",
+                        "lockedDisabledTooltip": "यह कार्रवाई करने के लिए दस्तावेज़ अनलॉक करें।",
+                        "updateFailed": "बदलाव सहेजा नहीं जा सका। पुनः प्रयास करें।",
+                        "lockFailed": "दस्तावेज़ लॉक नहीं किया जा सका। पुनः प्रयास करें।",
+                        "unlockFailed": "दस्तावेज़ अनलॉक नहीं किया जा सका। पुनः प्रयास करें।",
+                        "deleteFailed": "दस्तावेज़ हटाया नहीं जा सका। पुनः प्रयास करें।",
+                        "deleteConfirmTitle": "दस्तावेज़ हटाएँ?",
+                        "deleteConfirmInstruction": "पुष्टि के लिए \"{name}\" टाइप करें। इसे पूर्ववत नहीं किया जा सकता।",
+                        "deleteConfirmInput": "दस्तावेज़ का नाम",
+                        "deleteCancel": "रद्द करें",
+                        "deleteConfirm": "हटाएँ"
                     },
                     "search": {
-                        "placeholder": "Search Knowledge Base documents…",
-                        "empty": "Type to search KB documents.",
-                        "noResults": "No documents matched your search.",
-                        "searching": "Searching…",
+                        "placeholder": "ज्ञान आधार के दस्तावेज़ खोजें…",
+                        "empty": "ज्ञान आधार के दस्तावेज़ खोजने के लिए टाइप करें।",
+                        "noResults": "आपकी खोज से कोई दस्तावेज़ मेल नहीं खाता।",
+                        "failed": "खोज नहीं चल सकी।",
+                        "searching": "खोजा जा रहा है…",
                         "filter": {
-                            "class": "Class",
-                            "tags": "Tags",
-                            "status": "Status",
-                            "locked": "Locked only",
-                            "language": "Language"
+                            "class": "वर्ग",
+                            "tags": "टैग",
+                            "status": "स्थिति",
+                            "locked": "केवल लॉक किए गए",
+                            "language": "भाषा"
                         }
                     },
                     "history": {
-                        "title": "Document Git history",
-                        "placeholder": "No commits yet for this document.",
-                        "placeholderDescription": "The Git-mirror background job will populate this list after the next edit lands. If this persists, the backend endpoint may still be rolling out — track follow-up at EW-732.",
-                        "restore": "Restore",
-                        "restored": "Restored",
-                        "failed": "Restore failed",
-                        "close": "Close"
+                        "title": "दस्तावेज़ का Git इतिहास",
+                        "placeholder": "इस दस्तावेज़ के लिए अभी कोई कमिट नहीं है।",
+                        "placeholderDescription": "अगला संपादन पहुँचने के बाद Git-मिरर बैकग्राउंड जॉब यह सूची भर देगा। अगर ऐसा बना रहे, तो हो सकता है बैकएंड एंडपॉइंट अभी रोल आउट हो रहा हो। आगे की प्रगति EW-732 पर देखें।",
+                        "restore": "पुनर्स्थापित करें",
+                        "restored": "पुनर्स्थापित किया गया",
+                        "failed": "पुनर्स्थापना विफल",
+                        "close": "बंद करें"
                     }
                 },
                 "facets": {
-                    "searchLabel": "Search memory",
-                    "searchPlaceholder": "Search titles and content…",
-                    "clear": "Clear filters",
-                    "typeLabel": "Type",
-                    "sourceLabel": "Source",
-                    "noMatches": "No documents match these filters.",
-                    "activeCount": "{count} matching",
+                    "searchLabel": "मेमोरी खोजें",
+                    "searchPlaceholder": "शीर्षक और सामग्री खोजें…",
+                    "clear": "फ़िल्टर साफ़ करें",
+                    "typeLabel": "प्रकार",
+                    "sourceLabel": "स्रोत",
+                    "noMatches": "इन फ़िल्टर से कोई दस्तावेज़ मेल नहीं खाता।",
+                    "activeCount": "{count} मेल खाते हैं",
                     "badge": {
-                        "human": "Human",
-                        "agent": "Agent",
-                        "synthesized": "Synthesized",
-                        "connector": "Connector"
+                        "human": "मानव",
+                        "agent": "एजेंट",
+                        "synthesized": "संश्लेषित",
+                        "connector": "कनेक्टर"
                     },
                     "badgeAria": {
-                        "human": "Written by a person",
-                        "agent": "Written by an agent run",
-                        "synthesized": "Merged by memory consolidation",
-                        "connector": "Came from a connected tool: {source}"
+                        "human": "किसी व्यक्ति द्वारा लिखा गया",
+                        "agent": "एजेंट रन द्वारा लिखा गया",
+                        "synthesized": "मेमोरी समेकन द्वारा मर्ज किया गया",
+                        "connector": "कनेक्ट किए गए टूल से आया: {source}"
                     }
                 },
                 "health": {
-                    "title": "Memory health",
-                    "subtitle": "How well the Knowledge Base is answering the questions agents actually ask.",
-                    "loading": "Measuring memory health…",
-                    "error": "Could not load memory health.",
-                    "retry": "Try again",
-                    "window": "Last {days} days",
-                    "notMeasurable": "Not measurable yet",
+                    "title": "मेमोरी स्वास्थ्य",
+                    "subtitle": "ज्ञान आधार एजेंटों के वास्तव में पूछे गए सवालों का कितनी अच्छी तरह जवाब दे रहा है।",
+                    "loading": "मेमोरी स्वास्थ्य मापा जा रहा है…",
+                    "error": "मेमोरी स्वास्थ्य लोड नहीं हो सका।",
+                    "retry": "पुनः प्रयास करें",
+                    "window": "पिछले {days} दिन",
+                    "notMeasurable": "अभी मापा नहीं जा सकता",
                     "recall": {
-                        "label": "Recall hit rate",
-                        "explainer": "Of the documents we put in front of an agent, how many did it actually use. Low means we are injecting the wrong things.",
-                        "detail": "{cited} of {retrieved} injected documents were cited.",
-                        "noSignal": "Nothing has cited a document yet, so this cannot be measured — a 0% here would be a guess, not a fact."
+                        "label": "रिकॉल हिट दर",
+                        "explainer": "हमने एजेंट के सामने जो दस्तावेज़ रखे, उनमें से उसने वास्तव में कितनों का उपयोग किया। कम दर का मतलब है कि हम गलत चीज़ें डाल रहे हैं।",
+                        "detail": "डाले गए {retrieved} दस्तावेज़ों में से {cited} उद्धृत किए गए।",
+                        "noSignal": "अभी तक किसी ने कोई दस्तावेज़ उद्धृत नहीं किया, इसलिए इसे मापा नहीं जा सकता। यहाँ 0% एक अनुमान होगा, तथ्य नहीं।"
                     },
                     "stale": {
-                        "label": "Stale decisions",
-                        "explainer": "Settled decisions nobody has touched in {days} days. High means the decision log is drifting from how the team actually works.",
-                        "detail": "{stale} of {accepted} accepted decisions are stale.",
-                        "none": "No accepted decisions yet."
+                        "label": "पुराने निर्णय",
+                        "explainer": "तय हो चुके निर्णय जिन्हें {days} दिनों से किसी ने नहीं छुआ। ज़्यादा संख्या का मतलब है कि निर्णय लॉग टीम के असली कामकाज से दूर हो रहा है।",
+                        "detail": "स्वीकृत {accepted} निर्णयों में से {stale} पुराने हैं।",
+                        "none": "अभी कोई स्वीकृत निर्णय नहीं है।"
                     },
                     "backlog": {
-                        "label": "Awaiting review",
-                        "explainer": "Agent-written notes stay out of agent context until a human accepts them. A growing backlog means learning is being captured and then discarded.",
-                        "detail": "Oldest has waited {oldest} days; average {average} days.",
-                        "none": "Nothing is waiting for review."
+                        "label": "समीक्षा की प्रतीक्षा में",
+                        "explainer": "एजेंट द्वारा लिखे गए नोट किसी व्यक्ति के स्वीकार करने तक एजेंट संदर्भ से बाहर रहते हैं। बढ़ते बैकलॉग का मतलब है कि सीख दर्ज तो होती है, फिर बेकार चली जाती है।",
+                        "detail": "सबसे पुराना {oldest} दिनों से प्रतीक्षा में है; औसत {average} दिन।",
+                        "none": "समीक्षा के लिए कुछ भी प्रतीक्षा में नहीं है।"
                     },
                     "gaps": {
-                        "label": "Questions we could not answer",
-                        "explainer": "Searches that returned nothing. These are fed into the next consolidation pass as synthesis candidates.",
-                        "occurrences": "asked {count}x",
-                        "none": "Every question in this window returned something."
+                        "label": "वे सवाल जिनका हम जवाब नहीं दे सके",
+                        "explainer": "ऐसी खोजें जिनसे कुछ नहीं मिला। इन्हें अगले समेकन चरण में संश्लेषण के उम्मीदवारों के रूप में भेजा जाता है।",
+                        "occurrences": "{count} बार पूछा गया",
+                        "none": "इस अवधि में हर सवाल पर कुछ न कुछ मिला।"
                     },
                     "uncited": {
-                        "label": "Injected but never used",
-                        "retrievals": "injected {count}x",
-                        "none": "Everything injected has been used."
+                        "label": "डाले गए पर कभी उपयोग नहीं हुए",
+                        "retrievals": "{count} बार डाला गया",
+                        "none": "जो कुछ डाला गया, उसका उपयोग हुआ है।"
                     }
                 },
                 "askWhy": {
-                    "trigger": "Ask why",
-                    "title": "Why this document showed up",
-                    "subtitle": "The recorded retrieval trail — no AI, no guessing.",
-                    "loading": "Loading the retrieval trail…",
-                    "error": "Could not load the retrieval trail.",
-                    "empty": "This document has not been retrieved in the last {days} days.",
-                    "alwaysInjected": "Always injected (no query)",
-                    "resultCount": "{count} documents returned",
-                    "citations": "Cited {count}x",
-                    "total": "{count} retrievals in the last {days} days",
-                    "close": "Close"
+                    "trigger": "क्यों पूछें",
+                    "title": "यह दस्तावेज़ क्यों दिखा",
+                    "subtitle": "दर्ज किया गया पुनर्प्राप्ति रिकॉर्ड: कोई AI नहीं, कोई अनुमान नहीं।",
+                    "loading": "पुनर्प्राप्ति रिकॉर्ड लोड हो रहा है…",
+                    "error": "पुनर्प्राप्ति रिकॉर्ड लोड नहीं हो सका।",
+                    "empty": "यह दस्तावेज़ पिछले {days} दिनों में पुनर्प्राप्त नहीं हुआ।",
+                    "alwaysInjected": "हमेशा डाला जाता है (कोई क्वेरी नहीं)",
+                    "resultCount": "{count} दस्तावेज़ मिले",
+                    "citations": "{count} बार उद्धृत",
+                    "total": "पिछले {days} दिनों में {count} पुनर्प्राप्तियाँ",
+                    "close": "बंद करें"
                 }
             },
             "runsSummary": {
@@ -10185,6 +10438,68 @@
             "configureDeployProvider": "डिप्लॉय प्रदाता कॉन्फ़िगर करें",
             "deployConfigured": "डिप्लॉय प्रदाता कॉन्फ़िगर ({provider})",
             "opened": "खोला गया",
+            "toolLabels": {
+                "listWorks": "कार्य लाए जा रहे हैं",
+                "getWorkDetails": "कार्य लोड हो रहा है",
+                "getStats": "आँकड़े लोड हो रहे हैं",
+                "getWorkItemsSummary": "आइटम का सारांश लोड हो रहा है",
+                "getWorkConfig": "कॉन्फ़िगरेशन लोड हो रहा है",
+                "getGenerationHistory": "इतिहास लोड हो रहा है",
+                "getScheduleStatus": "शेड्यूल जाँचा जा रहा है",
+                "syncWork": "कार्य सिंक हो रहा है",
+                "checkGitConnection": "Git जाँचा जा रहा है",
+                "checkDeployConnection": "डिप्लॉय कनेक्शन जाँचा जा रहा है",
+                "listGitProviders": "प्रदाता जाँचे जा रहे हैं",
+                "listAvailablePipelines": "पाइपलाइन लोड हो रही हैं",
+                "createWorkManual": "कार्य बनाया जा रहा है",
+                "createWorkWithAI": "AI से कार्य बनाया जा रहा है",
+                "importWork": "कार्य इम्पोर्ट हो रहा है",
+                "analyzeImportSource": "रिपॉज़िटरी का विश्लेषण हो रहा है",
+                "inspectAppSource": "रिपॉज़िटरी जाँची जा रही है",
+                "updateWork": "कार्य अपडेट हो रहा है",
+                "deleteWork": "कार्य हटाया जा रहा है",
+                "addItem": "आइटम जोड़ा जा रहा है",
+                "removeItem": "आइटम हटाया जा रहा है",
+                "updateItem": "आइटम अपडेट हो रहा है",
+                "generateItems": "जनरेशन शुरू हो रहा है",
+                "checkItemHealth": "आइटम की स्थिति जाँची जा रही है",
+                "regenerateMarkdown": "Markdown फिर से बनाया जा रहा है",
+                "deployWork": "डिप्लॉय हो रहा है",
+                "checkDeploymentStatus": "डिप्लॉयमेंट जाँचा जा रहा है",
+                "listDomains": "डोमेन लोड हो रहे हैं",
+                "setSchedule": "शेड्यूल अपडेट हो रहा है",
+                "runScheduleNow": "शेड्यूल चल रहा है",
+                "cancelSchedule": "शेड्यूल रद्द हो रहा है",
+                "webSearch": "वेब खोजा जा रहा है",
+                "getUserInfo": "उपयोगकर्ता प्रोफ़ाइल लोड हो रही है",
+                "suggestWorks": "नए कार्यों के लिए आइडिया खोजे जा रहे हैं",
+                "navigate": "पेज खोला जा रहा है",
+                "reloadPage": "रीफ़्रेश हो रहा है"
+            },
+            "toolFailed": "{label}: विफल",
+            "toolFailedWithError": "{label}: विफल ({error})",
+            "connectFailed": "कनेक्ट नहीं हो सका",
+            "confirmCard": {
+                "title": "इस कार्रवाई की पुष्टि करें",
+                "destructive": "इसे पूर्ववत नहीं किया जा सकता।",
+                "privileged": "इससे बदलता है कि आपके एजेंट क्या कर सकते हैं, क्या जानते हैं या उन्हें क्या बताया जाता है।",
+                "confirm": "पुष्टि करें",
+                "cancel": "रद्द करें",
+                "confirming": "पुष्टि हो रही है…",
+                "cancelled": "रद्द किया गया"
+            },
+            "searchResults": {
+                "unavailable": "खोज उपलब्ध नहीं है",
+                "configure": "खोज प्रदाता कॉन्फ़िगर करें",
+                "noResults": "कोई परिणाम नहीं मिला",
+                "moreResults": "{count, plural, one {+# और परिणाम} other {+# और परिणाम}}"
+            },
+            "inCanvas": "कैनवास में",
+            "stats": {
+                "works": "कार्य",
+                "items": "आइटम",
+                "websites": "वेबसाइटें"
+            },
             "historyEmpty": "अभी कोई बातचीत नहीं है। शुरू करने के लिए Ever SI से कुछ पूछें।",
             "historyUntitled": "बिना शीर्षक वार्तालाप",
             "historyToday": "आज",
@@ -10226,6 +10541,37 @@
                 "noModels": "कोई मॉडल उपलब्ध नहीं",
                 "context": "{value} संदर्भ"
             },
+            "conversations": {
+                "newConversation": "नई बातचीत",
+                "nameThis": "इस बातचीत को नाम दें",
+                "nameHint": "नाम हटाने पर उसकी जगह पहला संदेश दिखता है।",
+                "nameTooLong": "नाम अधिकतम {max} अक्षरों का हो सकता है। यह {count} का है।",
+                "nameLabel": "बातचीत का नाम",
+                "nameCount": "{count} / {max}",
+                "nameFailed": "नाम सहेजा नहीं जा सका। फिर से कोशिश करें।",
+                "save": "सहेजें",
+                "cancel": "रद्द करें",
+                "emptyTitle": "{agent} के साथ अभी कोई बातचीत नहीं है।",
+                "emptyBody": "शुरू करने के लिए एक संदेश भेजें।",
+                "emptyAction": "{agent} को संदेश भेजें",
+                "loadError": "बातचीत लोड नहीं हो सकीं।",
+                "tryAgain": "फिर से कोशिश करें",
+                "contextChip": "{type}: {name}",
+                "contextTypes": {
+                    "mission": "मिशन",
+                    "task": "टास्क",
+                    "work": "कार्य",
+                    "idea": "विचार",
+                    "agent": "एजेंट"
+                },
+                "messagesLoadError": "यह बातचीत लोड नहीं हो सकी।",
+                "startHint": "{agent} के साथ बातचीत शुरू करने के लिए एक संदेश भेजें।",
+                "placeholder": "{agent} को संदेश…",
+                "you": "आप",
+                "attachments": "संलग्न फ़ाइलें",
+                "attachmentFallbackName": "अटैचमेंट",
+                "openAttachment": "{name} खोलें"
+            },
             "changeCard": {
                 "starting": "शुरू हो रहा है…",
                 "cancelled": "रद्द",
@@ -10262,8 +10608,28 @@
                 "openCaps": "सीमाएँ खोलें"
             },
             "panel": {
+                "back": "वापस",
+                "switch": "बदलें",
+                "switchPlaceholder": "एजेंट और बातचीत खोजें…",
+                "agents": "एजेंट",
                 "assistant": "Ever SI",
-                "close": "Ever SI बंद करें"
+                "assistantHint": "Works, सामग्री और आपका डेटा",
+                "noAgents": "कोई एजेंट मेल नहीं खाता।",
+                "agentsLoadError": "आपके एजेंट लोड नहीं हो सके।",
+                "close": "Ever SI बंद करें",
+                "resetWidth": "चौड़ाई रीसेट करें",
+                "resizeHint": "आकार बदलने के लिए खींचें, या तीर कुंजियों का उपयोग करें। रीसेट करने के लिए डबल-क्लिक करें या Home दबाएँ।",
+                "unread": "अपठित",
+                "aboutContext": "{name} के बारे में बात करने के लिए एक एजेंट चुनें।",
+                "notAddressable": "अभी उपलब्ध नहीं"
+            },
+            "mentions": {
+                "noMatch": "कोई एजेंट या टीम साथी \"{query}\" से मेल नहीं खाता।",
+                "noMatchHint": "टाइप करते रहें, या इसे टेक्स्ट के रूप में छोड़ने के लिए Esc दबाएँ।",
+                "pickerHint": "↑↓ चलाएँ · ↵ डालें · Esc ✕",
+                "pickerLabel": "उल्लेख के लिए एजेंट और टीम साथी",
+                "loading": "खोज रहे हैं…",
+                "overLimit": "एक संदेश में केवल {max} उल्लेख जाते हैं। बाकी सामान्य टेक्स्ट रहते हैं।"
             },
             "secretOnce": {
                 "copy": "कॉपी करें",
@@ -12055,6 +12421,54 @@
                 "description": "इससे जुड़े एजेंट इसके ज़रिए भेजना और पाना बंद कर देंगे। इसका संदेश इतिहास भी इसके साथ हट जाएगा। इतिहास रखने के लिए, इसके बजाय पता अक्षम करें।",
                 "cancel": "रद्द करें",
                 "confirm": "हटाएँ"
+            },
+            "wizard": {
+                "title": "ईमेल पता जोड़ें",
+                "step": "4 में से चरण {step}",
+                "directionQuestion": "यह पता किस लिए है?",
+                "directions": {
+                    "outbound": {
+                        "label": "भेजना",
+                        "hint": "एजेंट इस पते से ईमेल भेजते हैं।"
+                    },
+                    "inbound": {
+                        "label": "प्राप्त करना",
+                        "hint": "इस पते पर आने वाला ईमेल किसी एजेंट तक पहुँचता है।"
+                    },
+                    "both": {
+                        "label": "भेजना और प्राप्त करना",
+                        "hint": "दोनों के लिए एक मेलबॉक्स।"
+                    }
+                },
+                "providerQuestion": "इसे कौन-सा प्रदाता संभालता है?",
+                "receivingNote": {
+                    "inbound": "केवल {providers} मेल प्राप्त कर सकते हैं। चुने गए प्रदाता का प्लगइन सेटिंग्स → प्लगइन में चालू और कॉन्फ़िगर होना चाहिए।",
+                    "both": "केवल {providers} मेल भेज और प्राप्त कर सकते हैं। चुने गए प्रदाता का प्लगइन सेटिंग्स → प्लगइन में चालू और कॉन्फ़िगर होना चाहिए।"
+                },
+                "address": "ईमेल पता",
+                "addressPlaceholder": "agents@your-domain.com",
+                "senderName": "भेजने वाले का नाम (वैकल्पिक)",
+                "senderNamePlaceholder": "Acme सहायता",
+                "defaultForReplies": "जवाबों के लिए डिफ़ॉल्ट पते के रूप में उपयोग करें",
+                "webhookTitle": "इस इनबाउंड वेबहुक को {provider} पर रजिस्टर करें:",
+                "webhookSecretRequired": "मान्य सीक्रेट के बिना इनबाउंड वेबहुक अस्वीकार कर दिए जाते हैं, इसलिए मेल तभी आता है जब सीक्रेट सेट हो जाए।",
+                "inboundSecret": {
+                    "postmark": "Postmark प्लगइन का \"Inbound webhook secret\" फ़ील्ड सेट करें (सेटिंग्स → प्लगइन) और URL को उसके साथ Basic auth के रूप में रजिस्टर करें: https://postmark:'<'secret>@…",
+                    "mailgun": "Mailgun प्लगइन का \"Webhook signing key\" फ़ील्ड सेट करें (सेटिंग्स → प्लगइन) और किसी Mailgun रूट के forward() को इस URL पर पॉइंट करें।",
+                    "everEmailRouter": "राउटर डोमेन का पता इस्तेमाल करें: @ever.email, जब तक ऑपरेटर ने EVER_EMAIL_DOMAIN सेट न किया हो (हर मेलबॉक्स का एक मालिक)। ऑपरेटर के EVER_EMAIL_ROUTER_SECRET सेट करते ही साझा राउटर इस URL पर भेजने लगता है; आपको खुद कुछ रजिस्टर नहीं करना है।"
+                },
+                "invalidAddress": "एक मान्य ईमेल पता दर्ज करें।",
+                "added": "<strong>{address}</strong> जोड़ा गया।",
+                "confirmationSent": "हमने {address} पर पुष्टि लिंक भेजा है। उसे खोलें और \"{action}\" पर क्लिक करें। पुष्टि होने के बाद एजेंट इस पते से भेज सकते हैं। लिंक 24 घंटे तक काम करता है।",
+                "beforeConfirm": "एजेंट इस पते से भेज सकें, उससे पहले पुष्टि करें कि आप इसका मेल पढ़ सकते हैं: हम इस पते पर पुष्टि लिंक भेजते हैं।",
+                "receivingOnly": "प्राप्त करने के लिए पुष्टि की ज़रूरत नहीं है। इसका मेल रूट करने के लिए एजेंट के इनबॉक्स पेज पर पते को किसी एजेंट को असाइन करें।",
+                "back": "वापस",
+                "next": "आगे",
+                "adding": "जोड़ा जा रहा है…",
+                "sending": "भेजा जा रहा है…",
+                "sendConfirmation": "पुष्टि ईमेल भेजें",
+                "later": "बाद में",
+                "done": "हो गया"
             }
         },
         "channels": {
@@ -12271,8 +12685,42 @@
         }
     },
     "claim": {
+        "metaTitle": "आमंत्रण का दावा",
+        "page": {
+            "unavailableTitle": "आमंत्रण उपलब्ध नहीं है",
+            "ownerClaimTitle": "{workName} के स्वामित्व का दावा करें",
+            "inviteTitle": "आपको {workName} में आमंत्रित किया गया है",
+            "signInAs": "स्वीकार करने के लिए <account>@{username}</account> से जुड़े खाते से साइन इन करें।",
+            "roleOnAccept": "स्वीकार करने पर भूमिका: <value>{role}</value>",
+            "upstream": "स्रोत: <link>{url}</link>",
+            "expires": "{date} को समाप्त होगा"
+        },
+        "form": {
+            "accepted": "आमंत्रण स्वीकार किया गया",
+            "transferPending": "रिपॉज़िटरी का स्थानांतरण लंबित है। सौंपने की प्रक्रिया पूरी करने के लिए इसे अपने Git प्रदाता पर स्वीकार करें।",
+            "openTransferPage": "स्थानांतरण पृष्ठ खोलें →",
+            "transferCompleted": "रिपॉज़िटरी का स्थानांतरण पूरा हुआ।",
+            "transferFailed": "रिपॉज़िटरी स्थानांतरित करने का प्रयास विफल रहा। आमंत्रण दर्ज हो गया है: दोबारा प्रयास के लिए उस व्यक्ति से संपर्क करें जिसने आपको आमंत्रित किया था।",
+            "accessGranted": "अब आपके पास <link>{workName}</link> की पहुँच है।",
+            "keptRepositories": "{count, plural, one {यह रिपॉज़िटरी स्थानांतरित नहीं की गई और जहाँ है वहीं रहेगी:} other {ये रिपॉज़िटरी स्थानांतरित नहीं की गईं और जहाँ हैं वहीं रहेंगी:}}",
+            "noReason": "कोई कारण नहीं बताया गया।",
+            "goToWork": "{workName} पर जाएँ →",
+            "accepting": "स्वीकार किया जा रहा है…",
+            "acceptAndTransfer": "स्वीकार करें और स्थानांतरण शुरू करें",
+            "accept": "आमंत्रण स्वीकार करें",
+            "transferNote": "स्वीकार करने पर रिपॉज़िटरी का स्थानांतरण शुरू हो जाएगा। इसके बाद आपको अपने Git प्रदाता पर पुष्टि करनी पड़ सकती है।"
+        },
         "errors": {
-            "outsideOrganization": "यह Work एक ऐसे संगठन का है जिसके आप सदस्य नहीं हैं, इसलिए इसे आपके खाते में नहीं ले जाया जा सकता। इसके बजाय, जिस व्यक्ति ने आपको आमंत्रित किया है उससे कहें कि वह आपको Work में प्रबंधक के रूप में जोड़ दे।"
+            "outsideOrganization": "यह Work एक ऐसे संगठन का है जिसके आप सदस्य नहीं हैं, इसलिए इसे आपके खाते में नहीं ले जाया जा सकता। इसके बजाय, जिस व्यक्ति ने आपको आमंत्रित किया है उससे कहें कि वह आपको Work में प्रबंधक के रूप में जोड़ दे।",
+            "notFound": "यह आमंत्रण लिंक अमान्य है।",
+            "revoked": "यह आमंत्रण निरस्त कर दिया गया है।",
+            "alreadyAccepted": "यह आमंत्रण पहले ही स्वीकार किया जा चुका है।",
+            "expired": "यह आमंत्रण समाप्त हो चुका है।",
+            "invalidToken": "टोकन का प्रारूप गलत है।",
+            "loadFailed": "हम यह आमंत्रण लोड नहीं कर सके। बाद में लिंक फिर से आज़माएँ।",
+            "mismatch": "साइन इन किया गया खाता इस आमंत्रण के प्राप्तकर्ता से मेल नहीं खाता।",
+            "stateChanged": "किसी और ने अभी-अभी यह आमंत्रण स्वीकार या निरस्त कर दिया।",
+            "claimFailed": "हम दावा पूरा नहीं कर सके। कृपया पुनः प्रयास करें।"
         }
     }
 }

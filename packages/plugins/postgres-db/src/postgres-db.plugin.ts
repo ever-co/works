@@ -9,6 +9,7 @@ import type {
 	JsonSchema,
 	ConnectionValidationResult
 } from '@ever-works/plugin';
+import { labeledChoices } from '@ever-works/plugin';
 
 /** Snapshot of the managed "Ever Works DB" wiring from env. */
 function sharedDbEnv() {
@@ -60,7 +61,10 @@ export class PostgresDbPlugin implements IPlugin, IDatastorePlugin {
 			// via `autoEnableForWorks`.
 			mode: {
 				type: 'string',
-				enum: ['ever-works-db', 'custom'],
+				...labeledChoices([
+					{ value: 'ever-works-db', label: 'Ever Works DB' },
+					{ value: 'custom', label: 'Custom' }
+				]),
 				default: 'ever-works-db',
 				title: 'Database',
 				description:

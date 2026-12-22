@@ -110,6 +110,33 @@ describe('EmailAddressesSettings', () => {
         );
     });
 
+    it('scrolls a wide table inside its card and keeps a gap between columns', () => {
+        renderPage('de', [address({ address: 'trail-reports-inbox@example.com' })]);
+
+        expect(screen.getByRole('table').parentElement).toHaveClass('overflow-x-auto');
+        const textColumns = [
+            ...screen.getAllByRole('columnheader').slice(0, 4),
+            ...screen.getAllByRole('cell').slice(0, 4),
+        ];
+        for (const column of textColumns) {
+            expect(column).toHaveClass('pe-4');
+        }
+    });
+
+    it('lines headers and actions up with the reading direction', () => {
+        renderPage('ar', [address({ disabledAt: '2026-12-20T10:00:00.000Z' })]);
+
+        // A header cell centers itself unless its own alignment is set: `start` inherited
+        // from the row counts as unset.
+        for (const header of screen.getAllByRole('columnheader')) {
+            expect(header).toHaveClass('text-start');
+        }
+        expect(screen.getByText('(معطّل)')).toHaveClass('ms-2');
+        const actions = screen.getAllByRole('cell').at(-1);
+        expect(actions).toHaveClass('text-end');
+        expect(actions).not.toHaveClass('text-right');
+    });
+
     it('keeps the English page as it was', () => {
         renderPage('en', [address({ direction: 'both' })]);
 

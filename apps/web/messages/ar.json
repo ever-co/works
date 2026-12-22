@@ -699,7 +699,7 @@
             "title": "Inbox",
             "subtitle": "Questions, approvals and notices your agents and works sent you.",
             "unreadCount": "{count} unread",
-            "unreadDot": "Unread",
+            "unreadDot": "غير مقروء",
             "tabs": {
                 "active": "Active",
                 "archived": "Archived"
@@ -1175,10 +1175,12 @@
                 "skills": "المهارات",
                 "budgets": "الميزانيات",
                 "settings": "الإعدادات",
-                "terminal": "Terminal",
-                "collaborators": "Collaborators",
-                "mcpServers": "MCP Servers",
-                "capabilities": "القدرات"
+                "terminal": "الطرفية",
+                "collaborators": "المتعاونون",
+                "mcpServers": "خوادم MCP",
+                "capabilities": "القدرات",
+                "computer": "الحاسوب",
+                "inbox": "صندوق الوارد"
             },
             "newDialog": {
                 "title": "وكيل جديد",
@@ -1240,6 +1242,7 @@
                     "runAlreadyStarting": "هناك تشغيل لهذا الوكيل قيد البدء بالفعل.",
                     "runBusy": "توجد عمليات تشغيل كثيرة جارية الآن. حاول مرة أخرى بعد قليل.",
                     "runFailed": "تعذر بدء التشغيل. حاول مرة أخرى.",
+                    "runRefused": "تعذر بدء التشغيل. تأكد من أن الوكيل مفعّل واطّلع على أي تنبيه أعلى الصفحة.",
                     "runReasonPaused": "استأنف الوكيل لتشغيله الآن.",
                     "runReasonDraft": "فعّل الوكيل لتشغيله الآن.",
                     "runReasonRunning": "هناك تشغيل جارٍ. تابعه في علامة تبويب النشاط.",
@@ -1675,6 +1678,9 @@
                 "browse": "تصفح",
                 "uploading": "جاري الرفع...",
                 "detach": "فصل",
+                "openFile": "فتح {filename}",
+                "detachFile": "فصل {filename}",
+                "detachFailed": "فشل الفصل",
                 "attachmentsWorkOnly": "المرفقات متاحة فقط للمهام المرتبطة بـ Work. اختر Work من لوحة التفاصيل لإرفاق الملفات.",
                 "workNone": "بدون Work (Workspace)",
                 "workPlaceholder": "اختر Work…",
@@ -1981,8 +1987,8 @@
                 "buildLogs": "Build logs",
                 "deployment": "Deployment #{number}",
                 "deploymentUnnumbered": "Deployment",
-                "openBuilds": "Builds",
-                "openDeployments": "Deployments",
+                "openBuilds": "عمليات البناء",
+                "openDeployments": "عمليات النشر",
                 "liveAt": "Live at {url}",
                 "chipMerged": "Merged ✓ · Waiting for a build",
                 "chipBuilding": "Build ⟳",
@@ -2044,19 +2050,19 @@
                 "openFixTask": "Open the fix Task"
             },
             "cost": {
-                "sectionTitle": "Cost",
-                "loading": "Loading cost…",
-                "unavailable": "Cost could not be read.",
-                "runs": "Runs {count} · {amount}",
-                "builds": "Builds {count} · {minutes} runner minutes ({payer})",
-                "paidByGithub": "Paid by your GitHub account",
-                "paidByEverWorks": "Billed to your workspace",
-                "unknown": "unknown",
-                "total": "Total {amount}",
-                "noRuns": "No runs yet.",
-                "runLabel": "Run {id}",
-                "receipt": "Receipt",
-                "runsTruncated": "Showing the newest {count} runs.",
+                "sectionTitle": "التكلفة",
+                "loading": "جارٍ تحميل التكلفة…",
+                "unavailable": "تعذّرت قراءة التكلفة.",
+                "runs": "التشغيلات {count} · {amount}",
+                "builds": "عمليات البناء {count} · دقائق المشغّل: {minutes} ({payer})",
+                "paidByGithub": "يدفعها حسابك على GitHub",
+                "paidByEverWorks": "تُحتسب على مساحة عملك",
+                "unknown": "غير معروف",
+                "total": "الإجمالي {amount}",
+                "noRuns": "لا توجد تشغيلات بعد.",
+                "runLabel": "التشغيل {id}",
+                "receipt": "الإيصال",
+                "runsTruncated": "يتم عرض أحدث التشغيلات: {count}.",
                 "containment": {
                     "title": "Containment",
                     "lastRun": "Latest Fleet run on {node}",
@@ -2507,7 +2513,7 @@
                 "openCap": "الحد الأقصى للمهام المفتوحة لكل عمل",
                 "appliesTo": "ينطبق على الأعمال المرفقة بعلاقة «يحسّن» أو «يشغّل».",
                 "noAppWork": "أرفق عمل تطبيق أو عمل مستودع بعلاقة «يحسّن» أو «يشغّل» لتسجيل المهام عليه.",
-                "repoIsolationOff": "خيار «Task isolation» متوقف في عمل مستودع مرفق، لذلك لا تُسجَّل عليه أي مهام. فعّل «Task isolation» من إعدادات ذلك العمل.",
+                "repoIsolationOff": "خيار «عزل المهام» متوقف في عمل مستودع مرفق، لذلك لا تُسجَّل عليه أي مهام. فعّل «عزل المهام» من إعدادات ذلك العمل.",
                 "repoAgentCannotOpenPullRequests": "الوكيل الذي سيشغّل المهام على عمل مستودع مرفق لا يملك صلاحية الإيداع (commit) وفتح طلبات السحب، لذلك لا تُسجَّل عليه أي مهام. اختر لمخرجات المهام في هذه المهمة وكيلًا يملك الصلاحيتين، أو امنحهما لوكيل ذلك العمل.",
                 "repoAllowsAgentMerge": "سياسة الدمج في عمل مستودع مرفق تسمح للوكلاء بدمج طلبات السحب الخاصة بهم، لذلك لا تسجّل هذه المهمة أي مهام عليه. أوقف الدمج بواسطة الوكلاء في ذلك العمل لتتمكن المهمة من تسجيل المهام عليه.",
                 "tasksOnWorks": "المهام على الأعمال المرفقة",
@@ -3741,7 +3747,85 @@
                     "copyError": "فشل في النسخ إلى الحافظة"
                 },
                 "integration": {
-                    "ownerOnly": "يمكن لمالك مساحة العمل أو مسؤول المؤسسة فقط إنشاء مفاتيح التكامل. يدير المسؤول المفاتيح التي أنشأها."
+                    "title": "مفاتيح التكامل",
+                    "subtitle": "مفاتيح للأنظمة الأخرى، مثل Ever Gauzy. يرتبط كل مفتاح بمؤسسات محددة، ولا يحمل إلا النطاقات التي تمنحها، ولا يمكنه أبدًا إدارة المفاتيح أو حسابك أو الفوترة.",
+                    "create": "مفتاح تكامل جديد",
+                    "empty": "لا توجد مفاتيح تكامل بعد.",
+                    "ownerOnly": "يمكن لمالك مساحة العمل أو مسؤول المؤسسة فقط إنشاء مفاتيح التكامل. يدير المسؤول المفاتيح التي أنشأها.",
+                    "kinds": {
+                        "ever-gauzy": "Ever Gauzy",
+                        "ever-si": "Ever SI",
+                        "generic": "تكامل"
+                    },
+                    "columns": {
+                        "name": "الاسم",
+                        "key": "المفتاح",
+                        "pins": "المؤسسات",
+                        "scopes": "النطاقات",
+                        "lastUsed": "آخر استخدام",
+                        "actions": "الإجراءات"
+                    },
+                    "scopeCount": "{count, plural, zero {لا نطاقات} one {نطاق واحد} two {نطاقان} few {# نطاقات} many {# نطاقًا} other {# نطاق}}",
+                    "graceUntil": "يعمل المفتاح السابق حتى {date}",
+                    "dialog": {
+                        "title": "مفتاح تكامل جديد",
+                        "nameLabel": "الاسم",
+                        "namePlaceholder": "مثال: Ever Gauzy - Acme",
+                        "descriptionLabel": "الوصف (اختياري)",
+                        "presetLabel": "الإعداد المسبق",
+                        "presets": {
+                            "ever-gauzy": "Ever Gauzy",
+                            "custom": "مخصص"
+                        },
+                        "presetHint": "يمنح الإعداد المسبق Ever Gauzy كل النطاقات باستثناء إنشاء المؤسسات (org:write) وإرسال البريد الإلكتروني (email:write). حدّد هذين النطاقين فقط إذا كنت تحتاج إليهما.",
+                        "organizationsLabel": "المؤسسات",
+                        "organizationsHint": "يعمل المفتاح فقط داخل المؤسسات التي تختارها.",
+                        "noOrganizations": "أنشئ مؤسسة أولًا: مفاتيح التكامل ترتبط بالمؤسسات.",
+                        "scopesLabel": "النطاقات",
+                        "expirationLabel": "انتهاء الصلاحية",
+                        "createButton": "إنشاء المفتاح",
+                        "cancel": "إلغاء",
+                        "keyCreated": "تم إنشاء مفتاح التكامل",
+                        "keyWarning": "انسخ هذا المفتاح الآن والصقه في النظام الآخر. لن تتمكن من رؤيته مرة أخرى.",
+                        "copy": "نسخ إلى الحافظة",
+                        "copied": "تم النسخ!",
+                        "done": "تم"
+                    },
+                    "rotate": {
+                        "action": "تدوير",
+                        "title": "تدوير مفتاح التكامل",
+                        "description": "يحل سرّ جديد محل السرّ الحالي للمفتاح \"{name}\". يظل السرّ الحالي يعمل طوال فترة السماح، حتى تتمكن من تحديث النظام الآخر دون انقطاع.",
+                        "graceLabel": "فترة السماح",
+                        "grace": {
+                            "0": "بلا (إيقاف السرّ القديم الآن)",
+                            "1": "ساعة واحدة",
+                            "24": "24 ساعة",
+                            "72": "3 أيام",
+                            "168": "7 أيام"
+                        },
+                        "confirm": "تدوير",
+                        "cancel": "إلغاء",
+                        "rotated": "تم إنشاء سرّ جديد",
+                        "warning": "انسخ السرّ الجديد الآن. لن تتمكن من رؤيته مرة أخرى."
+                    },
+                    "revoke": {
+                        "title": "إبطال مفتاح التكامل",
+                        "description": "هل تريد إبطال \"{name}\"؟ سيُفصل فورًا كل نظام يستخدمه. لا يمكن التراجع عن هذا الإجراء.",
+                        "cancel": "إلغاء",
+                        "confirm": "إبطال"
+                    },
+                    "messages": {
+                        "nameRequired": "يرجى إدخال اسم للمفتاح",
+                        "organizationsRequired": "اختر مؤسسة واحدة على الأقل",
+                        "scopesRequired": "اختر نطاقًا واحدًا على الأقل",
+                        "createSuccess": "تم إنشاء مفتاح التكامل",
+                        "createError": "فشل في إنشاء مفتاح التكامل",
+                        "rotateSuccess": "تم تدوير المفتاح",
+                        "rotateError": "فشل في تدوير المفتاح",
+                        "revokeSuccess": "تم إبطال مفتاح التكامل",
+                        "revokeError": "فشل في إبطال مفتاح التكامل",
+                        "copyError": "فشل في النسخ إلى الحافظة"
+                    }
                 }
             },
             "billing": {
@@ -6367,7 +6451,7 @@
                     "connectionScope": "Your GitHub connection needs permission to open pull requests. Reconnect GitHub.",
                     "notForkPusher": "Only someone whose GitHub account can push to {fork} can propose upstream.",
                     "notFork": "Only a fork can propose changes upstream. This App Work links to {upstream} instead of forking it.",
-                    "disabled": "Upstream pull requests are turned off for this workspace. An administrator can enable them.",
+                    "disabled": "طلبات السحب إلى المصدر الأصلي معطّلة في مساحة العمل هذه. يمكن للمسؤول تفعيلها.",
                     "sourceNotMerged": "This change has to be merged into your fork before it can be proposed upstream.",
                     "excludedPath": "This change touches {path}, which {upstream} asks contributors not to change.",
                     "secretDetected": "Something in this change looks like a secret. Remove it before proposing it upstream.",
@@ -7036,37 +7120,37 @@
                     "saveFailed": "فشل في حفظ إعدادات الملتزم"
                 },
                 "activitySync": {
-                    "title": "Activity Feed sync",
-                    "subtitle": "Choose how the platform learns about user-facing events from this directory's deployed site (signups, item submissions, reports).",
-                    "defaultBadge": "default",
-                    "modeLegend": "Activity Feed sync transport",
+                    "title": "مزامنة موجز النشاط",
+                    "subtitle": "اختر كيف تعرف المنصة بالأحداث التي تخص المستخدمين على الموقع المنشور لهذا الدليل (التسجيلات، وإرسال العناصر، والبلاغات).",
+                    "defaultBadge": "افتراضي",
+                    "modeLegend": "طريقة نقل مزامنة موجز النشاط",
                     "modes": {
                         "pull": {
-                            "label": "Pull",
-                            "description": "Platform fetches the deployed site on demand using a per-Work HMAC secret. Requires the template to expose a `/_platform/events` endpoint."
+                            "label": "السحب",
+                            "description": "تجلب المنصة البيانات من الموقع المنشور عند الطلب باستخدام سر HMAC خاص بكل Work. يتطلب أن يوفّر القالب نقطة النهاية `/_platform/events`."
                         },
                         "push": {
-                            "label": "Push",
-                            "description": "Deployed site POSTs each event to the platform with a shared bearer token. Lighter coupling — template only needs to fire four fetch calls."
+                            "label": "الدفع",
+                            "description": "يرسل الموقع المنشور كل حدث إلى المنصة بطلب POST مع رمز Bearer مشترك. ارتباط أخف: يحتاج القالب فقط إلى إطلاق أربعة استدعاءات fetch."
                         },
                         "disabled": {
-                            "label": "Disabled",
-                            "description": "Website events are not surfaced in the feed. Platform activity-log + generation history still appear."
+                            "label": "معطّل",
+                            "description": "لا تظهر أحداث الموقع في الموجز. يظل سجل نشاط المنصة وسجل التوليد ظاهرَين."
                         }
                     },
-                    "modeUpdated": "Switched to {mode} mode",
-                    "modeUpdateFailed": "Failed to update sync mode",
+                    "modeUpdated": "تم التبديل إلى وضع {mode}",
+                    "modeUpdateFailed": "تعذّر تحديث وضع المزامنة",
                     "rotate": {
-                        "label": "Rotate sync secret",
-                        "description": "Generates a new HMAC secret. The deployed site will start using the new value only after the next deploy — redeploy required.",
-                        "action": "Rotate secret"
+                        "label": "تدوير سر المزامنة",
+                        "description": "ينشئ سر HMAC جديدًا. لن يبدأ الموقع المنشور باستخدام القيمة الجديدة إلا بعد النشر التالي، لذا تلزم إعادة النشر.",
+                        "action": "تدوير السر"
                     },
-                    "rotateConfirm": "Rotate the Activity Feed sync secret? The deployed site will start failing until you trigger a redeploy.",
-                    "rotateSuccess": "Secret rotated. Redeploy this directory to propagate.",
-                    "rotateFailed": "Failed to rotate sync secret",
+                    "rotateConfirm": "هل تريد تدوير سر مزامنة موجز النشاط؟ سيبدأ الموقع المنشور في الفشل حتى تُطلق إعادة نشر.",
+                    "rotateSuccess": "تم تدوير السر. أعد نشر هذا الدليل لتطبيق التغيير.",
+                    "rotateFailed": "تعذّر تدوير سر المزامنة",
                     "status": {
-                        "lastSuccess": "Last successful pull: {time}",
-                        "lastError": "Last error: {error}"
+                        "lastSuccess": "آخر سحب ناجح: {time}",
+                        "lastError": "آخر خطأ: {error}"
                     }
                 },
                 "providerRepoTitle": "مستودع {provider}",
@@ -7077,42 +7161,205 @@
                 "providerRepoUpdateFailed": "تعذّر تحديث إعداد المستودع",
                 "providerRepoDisabledNote": "الإنشاء متوقف. يبقى المستودع الحالي كما هو — يتوقف تحديثه فقط.",
                 "taskIsolation": {
-                    "title": "Task isolation",
-                    "subtitle": "Run each isolated Task on its own branch instead of the Work's main line.",
-                    "enableLabel": "Isolate Tasks in worktree branches",
-                    "enableDescription": "When off, agents work directly against the Work's repositories. When on, each Task gets its own branch forked from the base branch.",
-                    "baseBranchLabel": "Base branch",
-                    "baseBranchDescription": "Branch Task branches fork from. Leave empty to use the repository's default branch.",
-                    "baseBranchPlaceholder": "Repository default branch",
-                    "baseBranchSave": "Save",
-                    "targetRepoLabel": "Target repository",
-                    "targetRepoWorkOutput": "Work output repository",
-                    "targetRepoLinked": "Linked repository (coming soon)",
-                    "cleanupLabel": "Branch cleanup",
-                    "cleanupOnMerge": "Delete branch when merged",
-                    "cleanupManual": "Keep branches (clean up manually)",
-                    "saved": "Task isolation settings updated",
-                    "saveFailed": "Failed to update task isolation settings"
+                    "title": "عزل المهام",
+                    "subtitle": "شغّل كل مهمة معزولة على فرعها الخاص بدلًا من الخط الرئيسي للـ Work.",
+                    "enableLabel": "عزل المهام في فروع worktree",
+                    "enableDescription": "عند الإيقاف، يعمل الوكلاء مباشرة على مستودعات الـ Work. عند التفعيل، تحصل كل مهمة على فرعها الخاص المتفرع من الفرع الأساسي.",
+                    "baseBranchLabel": "الفرع الأساسي",
+                    "baseBranchDescription": "الفرع الذي تتفرع منه فروع المهام. اتركه فارغًا لاستخدام الفرع الافتراضي للمستودع.",
+                    "baseBranchPlaceholder": "الفرع الافتراضي للمستودع",
+                    "baseBranchSave": "حفظ",
+                    "targetRepoLabel": "المستودع المستهدف",
+                    "targetRepoWorkOutput": "مستودع مخرجات الـ Work",
+                    "targetRepoLinked": "مستودع مرتبط (قريبًا)",
+                    "cleanupLabel": "تنظيف الفروع",
+                    "cleanupOnMerge": "حذف الفرع عند دمجه",
+                    "cleanupManual": "الاحتفاظ بالفروع (تنظيف يدوي)",
+                    "saved": "تم تحديث إعدادات عزل المهام",
+                    "saveFailed": "تعذّر تحديث إعدادات عزل المهام"
+                },
+                "defaultAgent": {
+                    "title": "الوكيل الافتراضي",
+                    "subtitle": "الوكيل الذي يشغّل مهام هذا الـ Work الجديدة عندما لا يختار أحد وكيلًا: يجرّبه أولًا كلٌّ من «تشغيل» ومهام الـ Mission والتكرار الأول للهدف وتغييرات التطبيق.",
+                    "label": "الوكيل الافتراضي",
+                    "description": "استخدمه لوكيل يخدم عدة Works. بدون وكيل افتراضي، يشغّل الوكيل الوحيد في الـ Work مهامه. يتم تخطي الوكيل الذي تؤرشفه لاحقًا.",
+                    "none": "بلا وكيل افتراضي (استخدام الوكيل الوحيد في الـ Work)",
+                    "ownerOnly": "يمكن لمالك الـ Work وحده تغيير الوكيل الافتراضي، فهو يشغّل مهام المالك.",
+                    "saved": "تم تحديث الوكيل الافتراضي",
+                    "saveFailed": "تعذّر تحديث الوكيل الافتراضي"
+                },
+                "workSi": {
+                    "title": "Work SI المستضاف",
+                    "feedback": {
+                        "flag": "الإبلاغ عن مشكلة",
+                        "privacy": "أرسل السبب والإدخالات المستشهد بها إلى مالك الـ Work. يبقى سؤالك والإجابة خارج البلاغ.",
+                        "incorrect": "إجابة غير صحيحة",
+                        "stale": "معلومات قديمة",
+                        "citation": "استشهاد مفقود أو غير صحيح",
+                        "send": "إرسال البلاغ",
+                        "sent": "أُرسل البلاغ إلى مالك الـ Work.",
+                        "error": "تعذّر حفظ البلاغ. اطرح السؤال مجددًا للحصول على إجابة جديدة.",
+                        "queue": "مراجعة بلاغات الإجابات",
+                        "loadingError": "تعذّر تحميل البلاغات الحالية. أعد تحميل الإصدار وحاول مرة أخرى.",
+                        "saveError": "تعذّر تحديث هذا البلاغ. حدّث القائمة وحاول مرة أخرى.",
+                        "refresh": "تحديث البلاغات",
+                        "close": "إغلاق البلاغات",
+                        "done": "لا توجد بلاغات مفتوحة لهذا الإصدار.",
+                        "scope": "تظهر هنا بلاغات الإصدار النشط فقط. مراجعة البلاغ لا تعني اعتماد البيانات للتدريب.",
+                        "reviewed": "تحديد كمُراجَع",
+                        "dismissed": "تجاهل",
+                        "empty": "لا توجد إدخالات مستشهد بها",
+                        "work": "Work SI",
+                        "global": "Work SI وEver SI"
+                    },
+                    "comparison": {
+                        "title": "التغييرات على الإصدار النشط",
+                        "summary": "{added} جديد · {changed} محدَّث · {retained} دون تغيير · {removed} محذوف",
+                        "profile": "سيعمل النموذج على ملف تعريف مختلف.",
+                        "removeHint": "أي عنصر معتمد سابقًا يبقى دون تحديد ستتم إزالته من Work SI. ستبقى صفحته في الدليل منشورة.",
+                        "added": "جديد",
+                        "changed": "محدَّث",
+                        "retained": "دون تغيير",
+                        "stale": "تغيّر الإصدار. أعد تحميل الإصدار الحالي وراجع المصادر مرة أخرى."
+                    },
+                    "member": {
+                        "title": "Work SI",
+                        "question": "سؤال عن هذا الدليل",
+                        "description": "أرسل هذا السؤال وحده إلى نموذج الدليل. استخدم معلومات عامة. يُحتسب هذا الطلب من حصة الـ Work.",
+                        "global": "اطلب أيضًا من Ever SI مراجعة الشواهد العامة",
+                        "ask": "اسأل Work SI",
+                        "both": "اسأل Work SI وEver SI",
+                        "empty": "لا يوجد عنصر معتمد يدعم إجابة.",
+                        "sources": "مصادر الدليل",
+                        "clear": "مسح",
+                        "error": "ربما تغيّر الإصدار أو صلاحية الوصول. أعد فتح قائمة التبديل للتحقق مرة أخرى."
+                    },
+                    "training": {
+                        "title": "الموافقة على الضبط الدقيق",
+                        "review": "مراجعة الأمثلة المرخّصة",
+                        "help": "اختر الأمثلة المحددة التي يمكن لجهة التدريب قراءتها لهذا الـ Work لمدة تصل إلى 24 ساعة. لا تبدأ الموافقة أي عملية تدريب ولا تأذن بأي إنفاق.",
+                        "empty": "لا توجد أمثلة مرخّصة تطابق الإصدار الحالي.",
+                        "active": "{count, plural, zero {# مثال معتمد} one {مثال واحد معتمد} two {مثالان معتمدان} few {# أمثلة معتمدة} many {# مثالًا معتمدًا} other {# مثال معتمد}} حتى {until} UTC.",
+                        "license": "مرجع الترخيص {id}",
+                        "rights": "لديّ الحق في استخدام هذه الأمثلة لضبط Qwen4 35B ضبطًا دقيقًا لهذا الـ Work.",
+                        "receipt": "معرّف الموافقة {id}",
+                        "approve": "اعتماد {count, plural, zero {# مثال} one {مثال واحد} two {مثالين} few {# أمثلة} many {# مثالًا} other {# مثال}}",
+                        "stage": {
+                            "preparing": "جارٍ تحضير عملية التدريب",
+                            "running": "التدريب قيد التنفيذ",
+                            "review": "نتيجة التدريب تحتاج إلى مراجعة",
+                            "registered": "تم تسجيل النموذج للمراجعة",
+                            "cancelled": "أُلغي التدريب",
+                            "stopped": "توقّف التدريب",
+                            "expired": "انتهت صلاحية تسجيل النموذج"
+                        },
+                        "provider": {
+                            "customer": "البنية التحتية للعميل",
+                            "local": "بنية تحتية مستضافة ذاتيًا",
+                            "tinker": "Tinker",
+                            "runpod": "RunPod"
+                        },
+                        "trial": "{provider} · المحاولة {attempt, number}",
+                        "reserved": "وحدات الحوسبة المحجوزة: {units} · التكلفة لم تُحدَّد بعد",
+                        "measured": "وحدات الحوسبة المستخدمة: {units} · {cost}",
+                        "wiped": "تم مسح ملفات التدريب المؤقتة",
+                        "wipePending": "مسح الملفات المؤقتة غير مؤكَّد",
+                        "unavailable": "لا يوجد تحديث تدريب موثَّق لهذه الموافقة",
+                        "refresh": "التحقق من تقدّم التدريب",
+                        "withdrawHint": "يمنع السحب القراءات المستقبلية، لكنه لا يستطيع محو النسخ التي تلقّتها جهة التدريب بالفعل.",
+                        "withdraw": "سحب الموافقة على التدريب",
+                        "withdrawn": "تم سحب الموافقة على التدريب.",
+                        "error": "تعذّر التحقق من الموافقة الحالية. أعد تحميل النموذج وراجع صلاحيات الوصول قبل المحاولة مرة أخرى."
+                    },
+                    "readyHint": "راجع مصادرك وفعّل نموذجًا أعلاه لربط هذا الدليل.",
+                    "draftTitle": "صياغة مسودة إدخال باستخدام Work SI",
+                    "discoverable": "يمكن لأي شخص عرض قائمة هذه الإدخالات عبر الموجز العام للدليل ما دامت محادثة Work SI مفعّلة.",
+                    "pipeline": "خط أنابيب التوليد",
+                    "standard": "قياسي · محاولة واحدة",
+                    "agent": "وكيل · يُسمح بتصحيح واحد",
+                    "decisionError": "تعذّر تسجيل المراجعة. تحقق من صلاحيات الوصول والإصدار الحالي.",
+                    "rejectDraft": "رفض المسودة",
+                    "rejected": "رُفضت المسودة. لم تتم إضافة أي عنصر.",
+                    "excerpt": "ألصق من 30 إلى 6,000 حرف من المصدر العام. يتلقى Work SI هذا النص وعنوان HTTPS أعلاه. احذف التفاصيل الخاصة واستخدم عنوانًا بلا معاملات استعلام.",
+                    "draftAction": "إنشاء مسودة",
+                    "draftError": "لم يتم إنشاء أي مسودة. تحقق من المصدر، وابحث عن عنصر مكرر، وتأكد من أن لهذا الـ Work نموذجًا نشطًا.",
+                    "applyDraft": "استخدام هذا الاسم والوصف",
+                    "manage": "إدارة النموذج والمصادر",
+                    "profile": "البنية التحتية المعتمدة",
+                    "review": "مراجعة مصادر الدليل",
+                    "active": "{count, plural, zero {لا عناصر معتمدة} one {عنصر واحد معتمد} two {عنصران معتمدان} few {# عناصر معتمدة} many {# عنصرًا معتمدًا} other {# عنصر معتمد}} · {remaining, plural, zero {لا طلبات متبقية} one {طلب واحد متبقٍ} two {طلبان متبقيان} few {# طلبات متبقية} many {# طلبًا متبقيًا} other {# طلب متبقٍ}}",
+                    "approve": "اعتمد المعلومات العامة فقط. يمكن للزوار رؤية النص المحدد. قد يترتب على تفعيل نموذج رسوم حوسبة، ويسمح التفعيل بما يصل إلى {limit} طلب على هذا الإصدار. ولا يبدأ أي تدريب.",
+                    "all": "تحديد جميع العناصر ({count})",
+                    "empty": "لم يُعثر على عناصر مؤهلة في الدليل.",
+                    "activate": "تفعيل باستخدام {count, plural, zero {# عنصر} one {عنصر واحد} two {عنصرين} few {# عناصر} many {# عنصرًا} other {# عنصر}}",
+                    "check": "التحقق من جاهزية النموذج",
+                    "pending": "يجري تشغيل النموذج. يبقى الإصدار السابق نشطًا حتى يصبح النموذج الجديد جاهزًا.",
+                    "published": "الإصدار نشط. اختر Work SI خدمةً للمحادثة واحفظ إعدادات المحادثة لعرضه للزوار.",
+                    "revoke": "سحب الإصدار",
+                    "confirmRevoke": "هل تريد إيقاف تقديم الإصدار الحالي فورًا؟ سيبقى موضع المحادثة محفوظًا.",
+                    "revokeNow": "إيقاف التقديم",
+                    "cancel": "إلغاء",
+                    "revoked": "تم سحب الإصدار. أوقف المحادثة أو اختر خدمة أخرى قبل نشر الموقع.",
+                    "error": "تعذّر إكمال الطلب. أعد تحميل الإصدار الحالي وراجع المصادر مرة أخرى.",
+                    "reload": "إعادة التحميل"
+                },
+                "directoryChat": {
+                    "title": "محادثة الذكاء الاصطناعي للدليل",
+                    "subtitle": "اختر من يجيب الزوار وأين تظهر المحادثة في هذا الدليل.",
+                    "visibility": "عرض المحادثة للزوار",
+                    "on": "مُفعّل",
+                    "off": "متوقف",
+                    "inherit": "يتبع هذا الموقع الإعداد الافتراضي للقالب. اختر «مُفعّل» أو «متوقف» لتجاوزه.",
+                    "offHelp": "لا يزال بإمكان الزوار البحث في الدليل. يُحفظ تخطيط المحادثة لوقت لاحق.",
+                    "connection": "خدمة المحادثة",
+                    "work-si": "Work SI لهذا الـ Work",
+                    "custom": "Work SI مستضاف ذاتيًا أو نقطة نهاية مخصصة",
+                    "template": "مزوّد قالب Classic",
+                    "available": "لدى هذا الـ Work نقطة نهاية Work SI عامة.",
+                    "unavailable": "لم تُعيَّن نقطة نهاية Work SI عامة لهذا الـ Work. اطلب من المسؤول تعيين واحدة أو اختر خدمة مستضافة ذاتيًا.",
+                    "changed": "تغيّرت نقطة نهاية Work SI المعيّنة. احفظ لتحديث الدليل.",
+                    "nativeHelp": "يحتاج قالب Classic إلى مفتاح مزوّد ذكاء اصطناعي خاص به على خادم الموقع.",
+                    "endpoint": "نقطة نهاية المحادثة العامة",
+                    "required": "أدخل نقطة نهاية عامة للمحادثة لتفعيلها. لا تُضمِّن أي مفتاح أو رمز مميز أبدًا.",
+                    "endpointHelp": "يرسل الزوار أسئلتهم مباشرة إلى هذا العنوان. استخدم HTTPS أو مسارًا على هذا الموقع. لا تُضمِّن أي مفتاح أو رمز مميز أبدًا.",
+                    "invalid": "أدخل عنوان URL عامًا يبدأ بـ HTTPS أو مسارًا يبدأ بشرطة مائلة واحدة. احذف بيانات الاعتماد وسلاسل الاستعلام والأجزاء.",
+                    "placement": "موضع المحادثة",
+                    "sidebar-left": "الشريط الجانبي الأيسر",
+                    "sidebar-right": "الشريط الجانبي الأيمن",
+                    "floating-left": "أسفل اليسار",
+                    "floating-right": "أسفل اليمين",
+                    "page": "صفحة كاملة",
+                    "canvas": "المحادثة واللوحة",
+                    "classicLayouts": "المزيد من تخطيطات Classic",
+                    "floating": "عائم",
+                    "sidebar": "الشريط الجانبي",
+                    "hero-takeover": "الاستحواذ على قسم البطل",
+                    "loadFailed": "تعذّرت قراءة إعدادات المحادثة لهذا الـ Work.",
+                    "unsupported": "قالب الموقع المحدد لا يدعم محادثة الدليل.",
+                    "retry": "حاول مرة أخرى",
+                    "save": "حفظ إعدادات المحادثة",
+                    "saved": "تم حفظ إعدادات المحادثة. يظهر التغيير عند تحديث الدليل أو إعادة نشره.",
+                    "saveFailed": "تعذّر حفظ إعدادات المحادثة. تحقق من الاتصال وحاول مرة أخرى."
                 },
                 "qualityGates": {
-                    "title": "Quality gates",
-                    "subtitle": "Default acceptance checks agent-executed Tasks under this Work must pass before opening a pull request.",
-                    "saved": "Quality gates settings saved",
-                    "saveFailed": "Failed to save quality gates settings",
-                    "policyLabel": "Checks policy",
+                    "title": "بوابات الجودة",
+                    "subtitle": "فحوصات القبول الافتراضية التي يجب أن تجتازها المهام التي ينفذها الوكلاء ضمن هذا الـ Work قبل فتح طلب سحب.",
+                    "saved": "تم حفظ إعدادات بوابات الجودة",
+                    "saveFailed": "تعذّر حفظ إعدادات بوابات الجودة",
+                    "policyLabel": "سياسة الفحوصات",
                     "policyHint": {
-                        "off": "Checks never run. Existing behavior — the gate is disabled for this Work.",
-                        "warn": "Checks run and report, but a red gate does not block the Task.",
-                        "required": "A red or skipped gate blocks the Task from opening a pull request."
+                        "off": "لا تعمل الفحوصات أبدًا. السلوك الحالي: البوابة معطّلة لهذا الـ Work.",
+                        "warn": "تعمل الفحوصات وتُبلغ بالنتائج، لكن البوابة الحمراء لا تمنع المهمة.",
+                        "required": "البوابة الحمراء أو المتخطاة تمنع المهمة من فتح طلب سحب."
                     },
-                    "policyOff": "Off — never run checks",
-                    "policyWarn": "Warn — run and report only",
-                    "policyRequired": "Required — red blocks",
-                    "maxAttemptsLabel": "Max gate attempts",
-                    "maxAttemptsDescription": "How many times a run may retry after a red gate before it gives up and asks for help (1–5).",
-                    "defaultsLabel": "Default checks",
-                    "defaultsDescription": "Inherited by every Task under this Work. A Task check with the same id overrides its default.",
-                    "defaultsSave": "Save default checks",
+                    "policyOff": "متوقف: لا تشغيل للفحوصات أبدًا",
+                    "policyWarn": "تحذير: التشغيل والإبلاغ فقط",
+                    "policyRequired": "إلزامي: الأحمر يمنع",
+                    "maxAttemptsLabel": "الحد الأقصى لمحاولات البوابة",
+                    "maxAttemptsDescription": "عدد المرات التي يمكن فيها للتشغيل إعادة المحاولة بعد بوابة حمراء قبل أن يتوقف ويطلب المساعدة (1–5).",
+                    "defaultsLabel": "الفحوصات الافتراضية",
+                    "defaultsDescription": "ترثها كل مهمة ضمن هذا الـ Work. فحص المهمة الذي يحمل المعرّف نفسه يتجاوز الفحص الافتراضي.",
+                    "defaultsSave": "حفظ الفحوصات الافتراضية",
                     "appChecks": {
                         "title": "App checks on your machines",
                         "subtitle": "The checks this app's App spec declares. A Fleet node runs a check only once you admit its exact command for your machines; until then it is reported Not admitted and the gate is never green because of it.",
@@ -7130,39 +7377,39 @@
                     }
                 },
                 "externalRefs": {
-                    "title": "Ingest routing claims",
-                    "subtitle": "Claim the external containers whose events belong to this Work. Ingested events carrying one of these identifiers are routed here instead of staying account-wide. Repositories are not listed — repository events already route through the repositories this Work declares.",
-                    "add": "Add",
-                    "save": "Save claims",
-                    "saved": "Routing claims saved",
-                    "saveFailed": "Could not save the routing claims",
-                    "remove": "Remove {id}",
+                    "title": "مطالبات توجيه الأحداث الواردة",
+                    "subtitle": "طالِب بالحاويات الخارجية التي تنتمي أحداثها إلى هذا الـ Work. تُوجَّه الأحداث الواردة التي تحمل أحد هذه المعرّفات إلى هنا بدلًا من بقائها على مستوى الحساب. المستودعات غير مدرجة هنا: أحداث المستودعات تُوجَّه أصلًا عبر المستودعات التي يعلنها هذا الـ Work.",
+                    "add": "إضافة",
+                    "save": "حفظ المطالبات",
+                    "saved": "تم حفظ مطالبات التوجيه",
+                    "saveFailed": "تعذّر حفظ مطالبات التوجيه",
+                    "remove": "إزالة {id}",
                     "kinds": {
                         "chat-channel": {
-                            "label": "Chat channels",
-                            "helper": "Chat channel IDs whose messages belong to this Work (for example a Slack channel id like C0123456789).",
+                            "label": "قنوات المحادثة",
+                            "helper": "معرّفات قنوات المحادثة التي تنتمي رسائلها إلى هذا الـ Work (مثل معرّف قناة Slack على غرار C0123456789).",
                             "placeholder": "C0123456789"
                         },
                         "tracker-team": {
-                            "label": "Tracker teams",
-                            "helper": "Issue-tracker team keys whose issues belong to this Work (for example the team identifier ENG).",
+                            "label": "فرق متتبع المشكلات",
+                            "helper": "مفاتيح فرق متتبع المشكلات التي تنتمي مشكلاتها إلى هذا الـ Work (مثل معرّف الفريق ENG).",
                             "placeholder": "ENG"
                         },
                         "doc-database": {
-                            "label": "Doc databases",
-                            "helper": "Document database IDs whose pages belong to this Work (for example a wiki or docs database id).",
+                            "label": "قواعد بيانات المستندات",
+                            "helper": "معرّفات قواعد بيانات المستندات التي تنتمي صفحاتها إلى هذا الـ Work (مثل معرّف قاعدة بيانات wiki أو مستندات).",
                             "placeholder": "db_2f19c4a7"
                         },
                         "meeting": {
-                            "label": "Meetings",
-                            "helper": "Recurring meeting IDs whose transcripts and notes belong to this Work.",
+                            "label": "الاجتماعات",
+                            "helper": "معرّفات الاجتماعات المتكررة التي تنتمي نصوصها المكتوبة وملاحظاتها إلى هذا الـ Work.",
                             "placeholder": "meeting-8891"
                         }
                     },
                     "errors": {
-                        "duplicate": "That identifier is already claimed under this kind.",
-                        "tooLong": "Identifiers can be at most {max} characters.",
-                        "tooMany": "At most {max} identifiers per kind."
+                        "duplicate": "هذا المعرّف مُطالَب به بالفعل ضمن هذا النوع.",
+                        "tooLong": "يمكن أن يتكون المعرّف من {max} حرفًا كحد أقصى.",
+                        "tooMany": "الحد الأقصى لكل نوع: {max} من المعرّفات."
                     }
                 }
             },
@@ -7357,12 +7604,12 @@
                 }
             },
             "kb": {
-                "title": "Knowledge Base",
-                "subtitle": "Per-Work institutional context — documents that ground generation and conversations.",
+                "title": "قاعدة المعرفة",
+                "subtitle": "سياق مؤسسي خاص بكل Work: مستندات تستند إليها عمليات التوليد والمحادثات.",
                 "panes": {
                     "tree": {
-                        "title": "Documents",
-                        "empty": "Document tree appears here once you upload or create a KB document.",
+                        "title": "المستندات",
+                        "empty": "تظهر شجرة المستندات هنا بعد رفع مستند إلى قاعدة المعرفة أو إنشائه.",
                         "inheritedSection": {
                             "title": "مُورَّث من المنظمة",
                             "description": "مستندات للقراءة فقط مملوكة لمنظمتك. افتح أحدها للعرض أو لتجاوزه محليًا.",
@@ -7370,26 +7617,26 @@
                         }
                     },
                     "editor": {
-                        "title": "Editor",
-                        "empty": "Select a document on the left to view or edit it. Drag a file anywhere to upload."
+                        "title": "المحرر",
+                        "empty": "اختر مستندًا من الشجرة لعرضه أو تحريره. اسحب ملفًا إلى أي مكان لرفعه."
                     },
                     "ai": {
                         "title": "وكيل مساحة العمل",
-                        "empty": "Conversation with the workspace agent will appear here. Use @kb:path to ground replies."
+                        "empty": "ستظهر هنا المحادثة مع وكيل مساحة العمل. استخدم @kb:path لتستند الردود إلى مستند."
                     }
                 },
                 "classes": {
-                    "brand": "Brand",
-                    "legal": "Legal",
-                    "seo": "SEO",
-                    "style": "Style",
-                    "glossary": "Glossary",
-                    "competitors": "Competitors",
-                    "personas": "Personas",
-                    "research": "Research",
-                    "output": "Outputs",
-                    "freeform": "Freeform",
-                    "decision": "Decision"
+                    "brand": "العلامة التجارية",
+                    "legal": "قانوني",
+                    "seo": "تحسين محركات البحث",
+                    "style": "الأسلوب",
+                    "glossary": "المسرد",
+                    "competitors": "المنافسون",
+                    "personas": "الشخصيات",
+                    "research": "الأبحاث",
+                    "output": "المخرجات",
+                    "freeform": "حر الشكل",
+                    "decision": "قرار"
                 },
                 "inherited": {
                     "bannerLabel": "إشعار مستند موروث",
@@ -7401,171 +7648,171 @@
                     "overrideErrorFallback": "تعذّر تفريع المستند الموروث. حاول مرة أخرى أو حدّث الصفحة."
                 },
                 "status": {
-                    "draft": "Draft",
-                    "active": "Active",
-                    "archived": "Archived"
+                    "draft": "مسودة",
+                    "active": "نشط",
+                    "archived": "مؤرشف"
                 },
                 "lock": {
-                    "full": "Locked",
-                    "additions-only": "Additions only"
+                    "full": "مقفل",
+                    "additions-only": "الإضافات فقط"
                 },
                 "document": {
-                    "emptyBody": "This document has no body yet.",
-                    "tagsLabel": "Tags"
+                    "emptyBody": "لا يحتوي هذا المستند على نص بعد.",
+                    "tagsLabel": "الوسوم"
                 },
                 "editor": {
-                    "save": "Save",
-                    "saving": "Saving…",
-                    "saved": "Saved",
-                    "error": "Save failed",
-                    "idle": "Idle",
-                    "dirty": "Unsaved changes…",
-                    "placeholder": "Start typing to add content…",
-                    "additionsOnlyBanner": "Additions-only lock — appending new content is OK, but edits or deletions to existing lines will be rejected by the server."
+                    "save": "حفظ",
+                    "saving": "جارٍ الحفظ…",
+                    "saved": "تم الحفظ",
+                    "error": "فشل الحفظ",
+                    "idle": "لا تغييرات",
+                    "dirty": "تغييرات غير محفوظة…",
+                    "placeholder": "ابدأ الكتابة لإضافة محتوى…",
+                    "additionsOnlyBanner": "قفل الإضافات فقط: يمكنك إلحاق محتوى جديد، لكن الخادم سيرفض أي تعديل على الأسطر الموجودة أو حذف لها."
                 },
                 "lockControls": {
-                    "lock": "Lock",
-                    "unlock": "Unlock",
-                    "modeLabel": "Lock mode"
+                    "lock": "قفل",
+                    "unlock": "إلغاء القفل",
+                    "modeLabel": "وضع القفل"
                 },
                 "upload": {
-                    "title": "Upload to Knowledge Base",
-                    "hint": "Drag & drop files here, or click Browse. Markdown, HTML, PDF, DOCX, XLSX, CSV/TSV, and PPTX are extracted automatically.",
-                    "browse": "Browse files",
-                    "dismiss": "Dismiss",
+                    "title": "الرفع إلى قاعدة المعرفة",
+                    "hint": "اسحب الملفات وأفلتها هنا، أو انقر على تصفح الملفات. تُستخرج ملفات Markdown وHTML وPDF وDOCX وXLSX وCSV/TSV وPPTX تلقائيًا.",
+                    "browse": "تصفح الملفات",
+                    "dismiss": "تجاهل",
                     "status": {
-                        "queued": "Queued",
-                        "uploading": "Uploading",
-                        "succeeded": "Uploaded",
-                        "failed": "Failed"
+                        "queued": "في قائمة الانتظار",
+                        "uploading": "جارٍ الرفع",
+                        "succeeded": "تم الرفع",
+                        "failed": "فشل"
                     }
                 },
                 "classify": {
-                    "title": "Classify upload",
-                    "subtitle": "Pick the document class, optional description, and tags. Per-file titles are editable below.",
-                    "classLabel": "Document class",
-                    "descriptionLabel": "Description (optional)",
-                    "tagsLabel": "Tags",
-                    "tagsPlaceholder": "Type to search or add a tag, Enter to confirm",
-                    "tagsFetchFailed": "Could not load existing tags ({error}). You can still type new tags.",
-                    "titleLabel": "Title",
-                    "removeTag": "Remove tag {tag}",
-                    "cancel": "Cancel",
-                    "confirm": "Upload {count, plural, one {# file} other {# files}}"
+                    "title": "تصنيف الملفات المرفوعة",
+                    "subtitle": "اختر فئة المستند ووصفًا اختياريًا ووسومًا. يمكن تعديل عنوان كل ملف أدناه.",
+                    "classLabel": "فئة المستند",
+                    "descriptionLabel": "الوصف (اختياري)",
+                    "tagsLabel": "الوسوم",
+                    "tagsPlaceholder": "اكتب للبحث أو لإضافة وسم، Enter للتأكيد",
+                    "tagsFetchFailed": "تعذّر تحميل الوسوم الحالية ({error}). لا يزال بإمكانك كتابة وسوم جديدة.",
+                    "titleLabel": "العنوان",
+                    "removeTag": "إزالة الوسم {tag}",
+                    "cancel": "إلغاء",
+                    "confirm": "رفع {count, plural, zero {# ملف} one {ملف واحد} two {ملفين} few {# ملفات} many {# ملفًا} other {# ملف}}"
                 },
                 "pdf": {
-                    "label": "PDF viewer",
-                    "tooLargeTitle": "PDF too large to preview inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download and view in your local PDF reader.",
-                    "download": "Download PDF"
+                    "label": "عارض PDF",
+                    "tooLargeTitle": "ملف PDF أكبر من أن يُعرض داخل الصفحة",
+                    "tooLargeBody": "حجم هذا الملف {size}، وهو يتجاوز حد العرض داخل الصفحة البالغ {cap}. انقر لتنزيله وعرضه في قارئ PDF على جهازك.",
+                    "download": "تنزيل PDF"
                 },
                 "docx": {
-                    "label": "DOCX viewer",
-                    "loading": "Rendering Word document…",
-                    "renderFailed": "Could not render this DOCX inline ({error}).",
-                    "tooLargeTitle": "DOCX too large to preview inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download and open in Word.",
-                    "download": "Download DOCX"
+                    "label": "عارض DOCX",
+                    "loading": "جارٍ عرض مستند Word…",
+                    "renderFailed": "تعذّر عرض ملف DOCX هذا داخل الصفحة ({error}).",
+                    "tooLargeTitle": "ملف DOCX أكبر من أن يُعرض داخل الصفحة",
+                    "tooLargeBody": "حجم هذا الملف {size}، وهو يتجاوز حد العرض داخل الصفحة البالغ {cap}. انقر لتنزيله وفتحه في Word.",
+                    "download": "تنزيل DOCX"
                 },
                 "xlsx": {
-                    "label": "Spreadsheet viewer",
-                    "loading": "Rendering spreadsheet…",
-                    "renderFailed": "Could not render this XLSX inline ({error}).",
-                    "tooLargeTitle": "Spreadsheet too large to preview inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download and open in Excel.",
-                    "download": "Download XLSX",
-                    "sheetTabsLabel": "Worksheet tabs",
-                    "truncated": "Showing first {cap} of {total} rows. Download the file to see the rest.",
-                    "emptyWorkbook": "Workbook has no worksheets"
+                    "label": "عارض جداول البيانات",
+                    "loading": "جارٍ عرض جدول البيانات…",
+                    "renderFailed": "تعذّر عرض ملف XLSX هذا داخل الصفحة ({error}).",
+                    "tooLargeTitle": "جدول البيانات أكبر من أن يُعرض داخل الصفحة",
+                    "tooLargeBody": "حجم هذا الملف {size}، وهو يتجاوز حد العرض داخل الصفحة البالغ {cap}. انقر لتنزيله وفتحه في Excel.",
+                    "download": "تنزيل XLSX",
+                    "sheetTabsLabel": "علامات تبويب أوراق العمل",
+                    "truncated": "يُعرض أول {cap} صف من أصل {total}. نزّل الملف لرؤية الباقي.",
+                    "emptyWorkbook": "لا يحتوي المصنف على أوراق عمل"
                 },
                 "image": {
-                    "label": "Image viewer",
-                    "tooLargeTitle": "Image too large to preview inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download.",
-                    "download": "Download image"
+                    "label": "عارض الصور",
+                    "tooLargeTitle": "الصورة أكبر من أن تُعرض داخل الصفحة",
+                    "tooLargeBody": "حجم هذا الملف {size}، وهو يتجاوز حد العرض داخل الصفحة البالغ {cap}. انقر لتنزيله.",
+                    "download": "تنزيل الصورة"
                 },
                 "video": {
-                    "label": "Video viewer",
-                    "tooLargeTitle": "Video too large to stream inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download and play locally.",
-                    "download": "Download video",
-                    "unsupported": "Your browser does not support inline video playback."
+                    "label": "عارض الفيديو",
+                    "tooLargeTitle": "الفيديو أكبر من أن يُشغَّل داخل الصفحة",
+                    "tooLargeBody": "حجم هذا الملف {size}، وهو يتجاوز حد العرض داخل الصفحة البالغ {cap}. انقر لتنزيله وتشغيله على جهازك.",
+                    "download": "تنزيل الفيديو",
+                    "unsupported": "لا يدعم متصفحك تشغيل الفيديو داخل الصفحة."
                 },
                 "audio": {
-                    "label": "Audio viewer",
-                    "tooLargeTitle": "Audio too large to stream inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download and play locally.",
-                    "download": "Download audio",
-                    "unsupported": "Your browser does not support inline audio playback."
+                    "label": "عارض الصوت",
+                    "tooLargeTitle": "الملف الصوتي أكبر من أن يُشغَّل داخل الصفحة",
+                    "tooLargeBody": "حجم هذا الملف {size}، وهو يتجاوز حد العرض داخل الصفحة البالغ {cap}. انقر لتنزيله وتشغيله على جهازك.",
+                    "download": "تنزيل الملف الصوتي",
+                    "unsupported": "لا يدعم متصفحك تشغيل الصوت داخل الصفحة."
                 },
                 "search": {
-                    "triggerLabel": "Search KB…",
-                    "dialogLabel": "Knowledge Base search",
-                    "inputLabel": "Search query",
-                    "placeholder": "Type to search documents…",
-                    "hint": "Type at least {min} characters to search.",
-                    "loading": "Searching…",
-                    "empty": "No documents match \"{query}\".",
-                    "error": "Search failed ({error})."
+                    "triggerLabel": "البحث في قاعدة المعرفة…",
+                    "dialogLabel": "البحث في قاعدة المعرفة",
+                    "inputLabel": "عبارة البحث",
+                    "placeholder": "اكتب للبحث في المستندات…",
+                    "hint": "اكتب {min} أحرف على الأقل للبحث.",
+                    "loading": "جارٍ البحث…",
+                    "empty": "لا توجد مستندات تطابق \"{query}\".",
+                    "error": "فشل البحث ({error})."
                 },
                 "wikilink": {
-                    "hint": "Type to search for a KB document…",
-                    "empty": "No documents match \"{query}\".",
-                    "listLabel": "Wikilink suggestions"
+                    "hint": "اكتب للبحث عن مستند في قاعدة المعرفة…",
+                    "empty": "لا توجد مستندات تطابق \"{query}\".",
+                    "listLabel": "اقتراحات روابط الويكي"
                 },
                 "mention": {
-                    "hint": "Type to search for a KB document or agent…",
-                    "empty": "Nothing matches \"{query}\".",
+                    "hint": "اكتب للبحث عن مستند في قاعدة المعرفة أو عن وكيل…",
+                    "empty": "لا شيء يطابق \"{query}\".",
                     "sections": {
-                        "docs": "Documents",
-                        "agents": "Agents"
+                        "docs": "المستندات",
+                        "agents": "الوكلاء"
                     }
                 },
                 "citation": {
-                    "loading": "Loading citation…",
-                    "missing": "Citation \"{raw}\" not found in this knowledge base.",
-                    "error": "Failed to resolve citation ({error}).",
-                    "open": "Open document",
-                    "citedLabel": "Cited:"
+                    "loading": "جارٍ تحميل الاستشهاد…",
+                    "missing": "الاستشهاد \"{raw}\" غير موجود في قاعدة المعرفة هذه.",
+                    "error": "تعذّر تحديد مصدر الاستشهاد ({error}).",
+                    "open": "فتح المستند",
+                    "citedLabel": "المراجع:"
                 },
                 "history": {
-                    "title": "Document history",
-                    "dialogLabel": "Knowledge Base document history",
-                    "close": "Close",
-                    "loading": "Loading history…",
-                    "error": "Failed to load history ({error}).",
-                    "empty": "No prior versions yet. Edits will appear here once the doc has been mirrored to Git.",
-                    "cancel": "Cancel",
-                    "restore": "Restore to {sha}",
-                    "restoring": "Restoring…"
+                    "title": "سجل المستند",
+                    "dialogLabel": "سجل مستند قاعدة المعرفة",
+                    "close": "إغلاق",
+                    "loading": "جارٍ تحميل السجل…",
+                    "error": "تعذّر تحميل السجل ({error}).",
+                    "empty": "لا توجد إصدارات سابقة بعد. ستظهر التعديلات هنا بعد نسخ المستند إلى Git.",
+                    "cancel": "إلغاء",
+                    "restore": "الاستعادة إلى {sha}",
+                    "restoring": "جارٍ الاستعادة…"
                 },
                 "sidePanel": {
-                    "title": "Document details",
-                    "subtitle": "Metadata, lock state, and history for this document.",
+                    "title": "تفاصيل المستند",
+                    "subtitle": "البيانات الوصفية وحالة القفل والسجل لهذا المستند.",
                     "sections": {
-                        "class": "Class",
-                        "status": "Status",
-                        "lock": "Lock",
-                        "tags": "Tags",
-                        "description": "Description",
-                        "language": "Language",
-                        "source": "Source",
-                        "counts": "Length",
-                        "history": "History"
+                        "class": "الفئة",
+                        "status": "الحالة",
+                        "lock": "القفل",
+                        "tags": "الوسوم",
+                        "description": "الوصف",
+                        "language": "اللغة",
+                        "source": "المصدر",
+                        "counts": "الطول",
+                        "history": "السجل"
                     },
-                    "unlocked": "Unlocked",
-                    "emptyTags": "No tags",
-                    "emptyDescription": "No description",
-                    "wordCount": "{count, plural, one {# word} other {# words}}",
-                    "tokenCount": "{count, plural, one {# token} other {# tokens}}",
+                    "unlocked": "غير مقفل",
+                    "emptyTags": "لا توجد وسوم",
+                    "emptyDescription": "لا يوجد وصف",
+                    "wordCount": "{count, plural, zero {# كلمة} one {كلمة واحدة} two {كلمتان} few {# كلمات} many {# كلمة} other {# كلمة}}",
+                    "tokenCount": "{count, plural, zero {# رمز} one {رمز واحد} two {رمزان} few {# رموز} many {# رمزًا} other {# رمز}}",
                     "sources": {
-                        "user": "User",
-                        "agent": "Agent",
-                        "imported": "Imported",
-                        "seeded": "Seeded"
+                        "user": "المستخدم",
+                        "agent": "وكيل",
+                        "imported": "مستورد",
+                        "seeded": "أولي"
                     },
-                    "viewHistory": "View Git history",
-                    "historyComingSoon": "Git history view ships in the next KB drop."
+                    "viewHistory": "عرض سجل Git",
+                    "historyComingSoon": "يتوفر عرض سجل Git في الإصدار القادم من قاعدة المعرفة."
                 },
                 "addDoc": {
                     "button": "+ إضافة",
@@ -7596,262 +7843,268 @@
                     "errorPartial": "تم حذف {ok}، فشل {failed}."
                 },
                 "review": {
-                    "nav": "Review",
-                    "navAria": "Review queue — {count} documents awaiting review",
-                    "metaTitle": "Knowledge Base review queue",
-                    "title": "Review queue",
-                    "subtitle": "Agent-written notes stay out of agent context until you accept them.",
-                    "empty": "Nothing to review. New agent-written documents will appear here.",
-                    "loading": "Loading the review queue…",
-                    "retry": "Try again",
-                    "source": "From {source}",
-                    "accept": "Accept",
-                    "editThenAccept": "Edit & accept",
-                    "supersede": "Supersede",
-                    "supersedePrompt": "Replaced by",
-                    "supersedePlaceholder": "Pick the surviving decision…",
-                    "supersedeConfirm": "Supersede",
-                    "archive": "Archive",
-                    "cancel": "Cancel",
-                    "preview": "Toggle content preview",
-                    "previewLoading": "Loading preview…",
-                    "previewEmpty": "This document has no body yet.",
-                    "bannerMessage": "This document is awaiting review — it is not feeding agent context yet. Edit it if needed, then accept."
+                    "nav": "المراجعة",
+                    "navAria": "قائمة المراجعة: مستندات بانتظار المراجعة ({count})",
+                    "metaTitle": "قائمة مراجعة قاعدة المعرفة",
+                    "title": "قائمة المراجعة",
+                    "subtitle": "تبقى الملاحظات التي يكتبها الوكلاء خارج سياق الوكلاء حتى تقبلها.",
+                    "empty": "لا يوجد ما يحتاج إلى مراجعة. ستظهر هنا المستندات الجديدة التي يكتبها الوكلاء.",
+                    "loading": "جارٍ تحميل قائمة المراجعة…",
+                    "retry": "حاول مرة أخرى",
+                    "source": "من {source}",
+                    "accept": "قبول",
+                    "editThenAccept": "تحرير وقبول",
+                    "supersede": "استبدال",
+                    "supersedePrompt": "استُبدل بـ",
+                    "supersedePlaceholder": "اختر القرار الذي سيبقى…",
+                    "supersedeConfirm": "استبدال",
+                    "archive": "أرشفة",
+                    "cancel": "إلغاء",
+                    "preview": "إظهار معاينة المحتوى أو إخفاؤها",
+                    "previewLoading": "جارٍ تحميل المعاينة…",
+                    "previewEmpty": "لا يحتوي هذا المستند على نص بعد.",
+                    "bannerMessage": "هذا المستند بانتظار المراجعة، ولا يُستخدم في سياق الوكلاء بعد. حرّره عند الحاجة، ثم اقبله."
                 },
                 "workbench": {
-                    "title": "Knowledge Base workbench",
-                    "metaTitle": "Knowledge Base workbench",
-                    "empty": "Select a document from the tree, or drag a file onto the tree to upload one.",
+                    "title": "طاولة عمل قاعدة المعرفة",
+                    "metaTitle": "طاولة عمل قاعدة المعرفة",
+                    "empty": "اختر مستندًا من الشجرة، أو اسحب ملفًا إلى الشجرة لرفعه.",
                     "tab": {
                         "kb": "قاعدة المعرفة",
-                        "originals": "Originals",
+                        "originals": "الملفات الأصلية",
                         "agentMemory": "ذاكرة الوكلاء"
                     },
                     "originals": {
-                        "empty": "No original files yet. Drag a file onto the tree to upload one.",
-                        "loading": "Loading originals…",
-                        "error": "Could not load originals.",
-                        "retry": "Retry extraction",
-                        "retrying": "Retrying…",
-                        "openDocument": "Open extracted document",
-                        "download": "Download original",
+                        "empty": "لا توجد ملفات أصلية بعد. اسحب ملفًا إلى الشجرة لرفعه.",
+                        "loading": "جارٍ تحميل الملفات الأصلية…",
+                        "error": "تعذّر تحميل الملفات الأصلية.",
+                        "retry": "إعادة محاولة الاستخراج",
+                        "retrying": "جارٍ إعادة المحاولة…",
+                        "openDocument": "فتح المستند المستخرج",
+                        "download": "تنزيل الملف الأصلي",
                         "status": {
-                            "pending": "Pending",
-                            "running": "Extracting…",
-                            "succeeded": "Extracted",
-                            "skipped": "Not extractable",
-                            "failed": "Extraction failed"
+                            "pending": "قيد الانتظار",
+                            "running": "جارٍ الاستخراج…",
+                            "succeeded": "تم الاستخراج",
+                            "skipped": "غير قابل للاستخراج",
+                            "failed": "فشل الاستخراج"
                         }
                     },
                     "editor": {
-                        "preview": "Preview",
-                        "savedAt": "Saved {seconds}s ago",
-                        "saving": "Saving…",
-                        "placeholder": "Start writing…"
+                        "preview": "معاينة",
+                        "savedAt": "تم الحفظ قبل {seconds} ث",
+                        "saving": "جارٍ الحفظ…",
+                        "placeholder": "ابدأ الكتابة…"
                     },
                     "wikilink": {
-                        "searching": "Searching documents…",
-                        "noMatches": "No matches — type more.",
-                        "listLabel": "Wikilink suggestions"
+                        "searching": "جارٍ البحث في المستندات…",
+                        "noMatches": "لا توجد نتائج. اكتب المزيد.",
+                        "listLabel": "اقتراحات روابط الويكي"
                     },
                     "mention": {
-                        "searching": "Searching…",
-                        "noMatches": "No matches — type more.",
-                        "listLabel": "Mention suggestions",
+                        "searching": "جارٍ البحث…",
+                        "noMatches": "لا توجد نتائج. اكتب المزيد.",
+                        "listLabel": "اقتراحات الإشارات",
                         "label": {
-                            "doc": "Doc",
-                            "agent": "Agent"
+                            "doc": "مستند",
+                            "agent": "وكيل"
                         }
                     },
-                    "conflict": "This document was edited elsewhere. Reload to see the latest.",
-                    "reload": "Reload",
+                    "conflict": "عُدِّل هذا المستند في مكان آخر. أعد التحميل لرؤية أحدث نسخة.",
+                    "reload": "إعادة التحميل",
                     "keepMine": "الاحتفاظ بنسختي",
-                    "locked": "This document is locked.",
+                    "locked": "هذا المستند مقفل.",
                     "upload": {
-                        "dropPrompt": "Drop files here to upload",
+                        "dropPrompt": "أفلت الملفات هنا لرفعها",
                         "modal": {
-                            "title": "Upload to Knowledge Base",
-                            "targetClass": "Target class",
-                            "tags": "Tags",
-                            "tagsPlaceholder": "Type a tag and press Enter",
-                            "description": "Description",
-                            "descriptionPlaceholder": "Short summary of the file(s) you are uploading",
-                            "autoClassify": "Let the agent reclassify after extraction",
-                            "upload": "Upload",
-                            "cancel": "Cancel"
+                            "title": "الرفع إلى قاعدة المعرفة",
+                            "targetClass": "الفئة المستهدفة",
+                            "tags": "الوسوم",
+                            "tagsPlaceholder": "اكتب وسمًا واضغط Enter",
+                            "description": "الوصف",
+                            "descriptionPlaceholder": "ملخص قصير للملفات التي ترفعها",
+                            "autoClassify": "السماح للوكيل بإعادة التصنيف بعد الاستخراج",
+                            "upload": "رفع",
+                            "cancel": "إلغاء"
                         },
                         "progress": {
-                            "uploading": "Uploading",
-                            "done": "Done",
-                            "failed": "Failed"
+                            "uploading": "جارٍ الرفع",
+                            "done": "تم",
+                            "failed": "فشل"
                         }
                     },
                     "metadata": {
-                        "title": "Metadata",
-                        "class": "Class",
+                        "title": "البيانات الوصفية",
+                        "class": "الفئة",
                         "tags": {
-                            "label": "Tags",
-                            "add": "Add tag",
-                            "placeholder": "Type a tag and press Enter",
-                            "remove": "Remove tag {tag}"
+                            "label": "الوسوم",
+                            "add": "إضافة وسم",
+                            "placeholder": "اكتب وسمًا واضغط Enter",
+                            "remove": "إزالة الوسم {tag}"
                         },
-                        "description": "Description",
-                        "descriptionPlaceholder": "Short summary of this document",
-                        "status": "Status",
-                        "statusActive": "Active",
-                        "statusArchived": "Archived",
-                        "statusDraft": "Draft",
+                        "description": "الوصف",
+                        "descriptionPlaceholder": "ملخص قصير لهذا المستند",
+                        "status": "الحالة",
+                        "statusActive": "نشط",
+                        "statusArchived": "مؤرشف",
+                        "statusDraft": "مسودة",
                         "lock": {
-                            "toggle": "Locked",
-                            "mode": "Lock mode",
-                            "modeFull": "Full lock",
-                            "modeAdditionsOnly": "Additions only"
+                            "toggle": "مقفل",
+                            "mode": "وضع القفل",
+                            "modeFull": "قفل كامل",
+                            "modeAdditionsOnly": "الإضافات فقط"
                         },
-                        "language": "Language",
-                        "languagePlaceholder": "BCP-47 code (e.g. en, en-US)",
-                        "source": "Source",
-                        "history": "View Git history",
-                        "historyComingSoon": "Coming in slice E",
-                        "saveFailed": "Save failed",
-                        "lockedBanner": "This document is locked."
+                        "language": "اللغة",
+                        "languagePlaceholder": "رمز BCP-47 (مثل en أو en-US)",
+                        "languageInvalid": "استخدم رمز لغة من 2 إلى 8 أحرف (مثل en أو en-US).",
+                        "source": "المصدر",
+                        "history": "عرض سجل Git",
+                        "historyComingSoon": "قريبًا في المرحلة E",
+                        "saveFailed": "فشل الحفظ",
+                        "lockedBanner": "هذا المستند مقفل."
                     },
                     "viewer": {
                         "sizeBlocked": {
-                            "title": "Preview unavailable — file too large",
-                            "description": "This file is {size} which exceeds the inline preview cap of {cap}. Download it to view locally.",
-                            "download": "Download original"
+                            "title": "المعاينة غير متاحة: الملف كبير جدًا",
+                            "description": "حجم هذا الملف {size}، وهو يتجاوز حد المعاينة داخل الصفحة البالغ {cap}. نزّله لعرضه على جهازك.",
+                            "download": "تنزيل الملف الأصلي"
                         },
                         "unsupported": {
-                            "title": "Preview unavailable for this format",
-                            "description": "No inline viewer is available for {mime}. Download the file to open it in a native application.",
-                            "download": "Download original"
+                            "title": "المعاينة غير متاحة لهذا التنسيق",
+                            "description": "لا يتوفر عارض داخل الصفحة للنوع {mime}. نزّل الملف لفتحه في تطبيق على جهازك.",
+                            "download": "تنزيل الملف الأصلي"
                         }
                     },
                     "contextMenu": {
-                        "rename": "Rename",
-                        "renameTitle": "Rename document",
-                        "renameDescription": "Give it a new path. Links to it in other documents of this Work are updated to match.",
-                        "renamePathLabel": "Path",
-                        "renamePathHint": "A class folder and a file name ending in .md, for example brand/voice.md",
-                        "renameInvalidPath": "Use a class folder and a file name ending in .md, with only letters, digits, dashes, underscores and dots (for example brand/voice.md).",
-                        "renamePathTaken": "Another document is already at that path.",
-                        "renameLinkedFromLocked": "Locked documents link to this one. Unlock them first so their links can be updated.",
-                        "renameOrgDocumentPath": "That path belongs to a document this Work inherits from its organization. Renaming to or from it is not supported.",
+                        "rename": "إعادة التسمية",
+                        "renameTitle": "إعادة تسمية المستند",
+                        "renameDescription": "امنحه مسارًا جديدًا. تُحدَّث الروابط إليه في مستندات هذا الـ Work الأخرى لتتوافق معه.",
+                        "renamePathLabel": "المسار",
+                        "renamePathHint": "مجلد فئة واسم ملف ينتهي بـ .md، مثل brand/voice.md",
+                        "renameInvalidPath": "استخدم مجلد فئة واسم ملف ينتهي بـ .md، يحتوي على أحرف وأرقام وشرطات وشرطات سفلية ونقاط فقط (مثل brand/voice.md).",
+                        "renamePathTaken": "يوجد مستند آخر في هذا المسار بالفعل.",
+                        "renameLinkedFromLocked": "توجد مستندات مقفلة ترتبط بهذا المستند. ألغِ قفلها أولًا حتى يمكن تحديث روابطها.",
+                        "renameOrgDocumentPath": "هذا المسار يخص مستندًا يرثه هذا الـ Work من منظمته. إعادة التسمية إليه أو منه غير مدعومة.",
                         "renamePathNesting": "لا يمكن تخزين مستند داخل مسار مستند آخر (ولا أن يحتوي مستندات أخرى تحت مساره).",
                         "renameLinksSkipped": "تمت إعادة التسمية. {count, plural, one {مستند واحد ما زال يرتبط} two {مستندان ما زالا يرتبطان} few {# مستندات ما زالت ترتبط} many {# مستندًا ما زال يرتبط} other {# مستند ما زال يرتبط}} بالمسار القديم: {paths}",
-                        "renameForbidden": "You can't rename this document: it is locked, or you can't edit this Work.",
-                        "renameNotFound": "This document no longer exists. Reload the page.",
-                        "renameFailed": "Couldn't rename the document — try again.",
-                        "duplicate": "Duplicate",
-                        "lock": "Lock",
-                        "lockFull": "Full lock",
-                        "lockAdditionsOnly": "Additions-only lock",
-                        "unlock": "Unlock",
-                        "archive": "Archive",
-                        "delete": "Delete",
-                        "copyPath": "Copy path",
-                        "copyWikilink": "Copy wikilink",
-                        "lockedDisabledTooltip": "Unlock the document to perform this action.",
-                        "deleteConfirmTitle": "Delete document?",
-                        "deleteConfirmInstruction": "Type \"{name}\" to confirm. This cannot be undone.",
-                        "deleteConfirmInput": "Document name",
-                        "deleteCancel": "Cancel",
-                        "deleteConfirm": "Delete"
+                        "renameForbidden": "لا يمكنك إعادة تسمية هذا المستند: إما أنه مقفل، أو أنه لا يمكنك تحرير هذا الـ Work.",
+                        "renameNotFound": "لم يعد هذا المستند موجودًا. أعد تحميل الصفحة.",
+                        "renameFailed": "تعذّرت إعادة تسمية المستند. حاول مرة أخرى.",
+                        "duplicate": "تكرار",
+                        "lock": "قفل",
+                        "lockFull": "قفل كامل",
+                        "lockAdditionsOnly": "قفل الإضافات فقط",
+                        "unlock": "إلغاء القفل",
+                        "archive": "أرشفة",
+                        "delete": "حذف",
+                        "copyPath": "نسخ المسار",
+                        "copyWikilink": "نسخ رابط الويكي",
+                        "lockedDisabledTooltip": "ألغِ قفل المستند لتنفيذ هذا الإجراء.",
+                        "updateFailed": "تعذّر حفظ التغيير. حاول مرة أخرى.",
+                        "lockFailed": "تعذّر قفل المستند. حاول مرة أخرى.",
+                        "unlockFailed": "تعذّر إلغاء قفل المستند. حاول مرة أخرى.",
+                        "deleteFailed": "تعذّر حذف المستند. حاول مرة أخرى.",
+                        "deleteConfirmTitle": "هل تريد حذف المستند؟",
+                        "deleteConfirmInstruction": "اكتب \"{name}\" للتأكيد. لا يمكن التراجع عن ذلك.",
+                        "deleteConfirmInput": "اسم المستند",
+                        "deleteCancel": "إلغاء",
+                        "deleteConfirm": "حذف"
                     },
                     "search": {
-                        "placeholder": "Search Knowledge Base documents…",
-                        "empty": "Type to search KB documents.",
-                        "noResults": "No documents matched your search.",
-                        "searching": "Searching…",
+                        "placeholder": "البحث في مستندات قاعدة المعرفة…",
+                        "empty": "اكتب للبحث في مستندات قاعدة المعرفة.",
+                        "noResults": "لا توجد مستندات تطابق بحثك.",
+                        "failed": "تعذّر تنفيذ البحث.",
+                        "searching": "جارٍ البحث…",
                         "filter": {
-                            "class": "Class",
-                            "tags": "Tags",
-                            "status": "Status",
-                            "locked": "Locked only",
-                            "language": "Language"
+                            "class": "الفئة",
+                            "tags": "الوسوم",
+                            "status": "الحالة",
+                            "locked": "المقفلة فقط",
+                            "language": "اللغة"
                         }
                     },
                     "history": {
-                        "title": "Document Git history",
-                        "placeholder": "No commits yet for this document.",
-                        "placeholderDescription": "The Git-mirror background job will populate this list after the next edit lands. If this persists, the backend endpoint may still be rolling out — track follow-up at EW-732.",
-                        "restore": "Restore",
-                        "restored": "Restored",
-                        "failed": "Restore failed",
-                        "close": "Close"
+                        "title": "سجل Git للمستند",
+                        "placeholder": "لا توجد التزامات لهذا المستند بعد.",
+                        "placeholderDescription": "ستملأ مهمة النسخ إلى Git في الخلفية هذه القائمة بعد وصول التعديل التالي. إذا استمر ذلك، فقد تكون نقطة النهاية في الخادم لا تزال قيد الطرح. تابع ذلك في EW-732.",
+                        "restore": "استعادة",
+                        "restored": "تمت الاستعادة",
+                        "failed": "فشلت الاستعادة",
+                        "close": "إغلاق"
                     }
                 },
                 "facets": {
-                    "searchLabel": "Search memory",
-                    "searchPlaceholder": "Search titles and content…",
-                    "clear": "Clear filters",
-                    "typeLabel": "Type",
-                    "sourceLabel": "Source",
-                    "noMatches": "No documents match these filters.",
-                    "activeCount": "{count} matching",
+                    "searchLabel": "البحث في الذاكرة",
+                    "searchPlaceholder": "ابحث في العناوين والمحتوى…",
+                    "clear": "مسح الفلاتر",
+                    "typeLabel": "النوع",
+                    "sourceLabel": "المصدر",
+                    "noMatches": "لا توجد مستندات تطابق هذه الفلاتر.",
+                    "activeCount": "المطابقة: {count}",
                     "badge": {
-                        "human": "Human",
-                        "agent": "Agent",
-                        "synthesized": "Synthesized",
-                        "connector": "Connector"
+                        "human": "بشري",
+                        "agent": "وكيل",
+                        "synthesized": "مُلخّص",
+                        "connector": "موصل"
                     },
                     "badgeAria": {
-                        "human": "Written by a person",
-                        "agent": "Written by an agent run",
-                        "synthesized": "Merged by memory consolidation",
-                        "connector": "Came from a connected tool: {source}"
+                        "human": "كتبه شخص",
+                        "agent": "كُتب أثناء تشغيل وكيل",
+                        "synthesized": "ناتج عن دمج الذاكرة",
+                        "connector": "مصدره أداة متصلة: {source}"
                     }
                 },
                 "health": {
-                    "title": "Memory health",
-                    "subtitle": "How well the Knowledge Base is answering the questions agents actually ask.",
-                    "loading": "Measuring memory health…",
-                    "error": "Could not load memory health.",
-                    "retry": "Try again",
-                    "window": "Last {days} days",
-                    "notMeasurable": "Not measurable yet",
+                    "title": "صحة الذاكرة",
+                    "subtitle": "مدى نجاح قاعدة المعرفة في الإجابة عن الأسئلة التي يطرحها الوكلاء فعلًا.",
+                    "loading": "جارٍ قياس صحة الذاكرة…",
+                    "error": "تعذّر تحميل صحة الذاكرة.",
+                    "retry": "حاول مرة أخرى",
+                    "window": "آخر {days} يوم",
+                    "notMeasurable": "غير قابل للقياس بعد",
                     "recall": {
-                        "label": "Recall hit rate",
-                        "explainer": "Of the documents we put in front of an agent, how many did it actually use. Low means we are injecting the wrong things.",
-                        "detail": "{cited} of {retrieved} injected documents were cited.",
-                        "noSignal": "Nothing has cited a document yet, so this cannot be measured — a 0% here would be a guess, not a fact."
+                        "label": "معدل نجاح الاسترجاع",
+                        "explainer": "من بين المستندات التي نضعها أمام الوكيل، كم منها استخدمه فعلًا. انخفاض المعدل يعني أننا نحقن مستندات غير مناسبة.",
+                        "detail": "استُشهد بـ {cited} من أصل {retrieved} من المستندات المحقونة.",
+                        "noSignal": "لم يستشهد أي شيء بمستند بعد، لذا لا يمكن قياس ذلك. نسبة 0% هنا ستكون تخمينًا وليست حقيقة."
                     },
                     "stale": {
-                        "label": "Stale decisions",
-                        "explainer": "Settled decisions nobody has touched in {days} days. High means the decision log is drifting from how the team actually works.",
-                        "detail": "{stale} of {accepted} accepted decisions are stale.",
-                        "none": "No accepted decisions yet."
+                        "label": "قرارات قديمة",
+                        "explainer": "قرارات محسومة لم يلمسها أحد منذ {days} يوم. ارتفاع العدد يعني أن سجل القرارات يبتعد عن طريقة عمل الفريق الفعلية.",
+                        "detail": "{stale} من أصل {accepted} من القرارات المقبولة قديمة.",
+                        "none": "لا توجد قرارات مقبولة بعد."
                     },
                     "backlog": {
-                        "label": "Awaiting review",
-                        "explainer": "Agent-written notes stay out of agent context until a human accepts them. A growing backlog means learning is being captured and then discarded.",
-                        "detail": "Oldest has waited {oldest} days; average {average} days.",
-                        "none": "Nothing is waiting for review."
+                        "label": "بانتظار المراجعة",
+                        "explainer": "تبقى الملاحظات التي يكتبها الوكلاء خارج سياق الوكلاء حتى يقبلها شخص. تزايد ما ينتظر المراجعة يعني أن ما تعلّمه الوكلاء يُسجَّل ثم يُهدر.",
+                        "detail": "أقدمها ينتظر منذ {oldest} يوم، والمتوسط {average} يوم.",
+                        "none": "لا شيء بانتظار المراجعة."
                     },
                     "gaps": {
-                        "label": "Questions we could not answer",
-                        "explainer": "Searches that returned nothing. These are fed into the next consolidation pass as synthesis candidates.",
-                        "occurrences": "asked {count}x",
-                        "none": "Every question in this window returned something."
+                        "label": "أسئلة لم نستطع الإجابة عنها",
+                        "explainer": "عمليات بحث لم تُرجع أي نتيجة. تُرسل إلى جولة الدمج التالية كمرشحة للتلخيص.",
+                        "occurrences": "سُئل {count} مرة",
+                        "none": "أرجع كل سؤال في هذه الفترة نتيجة ما."
                     },
                     "uncited": {
-                        "label": "Injected but never used",
-                        "retrievals": "injected {count}x",
-                        "none": "Everything injected has been used."
+                        "label": "حُقن ولم يُستخدم قط",
+                        "retrievals": "حُقن {count} مرة",
+                        "none": "استُخدم كل ما حُقن."
                     }
                 },
                 "askWhy": {
-                    "trigger": "Ask why",
-                    "title": "Why this document showed up",
-                    "subtitle": "The recorded retrieval trail — no AI, no guessing.",
-                    "loading": "Loading the retrieval trail…",
-                    "error": "Could not load the retrieval trail.",
-                    "empty": "This document has not been retrieved in the last {days} days.",
-                    "alwaysInjected": "Always injected (no query)",
-                    "resultCount": "{count} documents returned",
-                    "citations": "Cited {count}x",
-                    "total": "{count} retrievals in the last {days} days",
-                    "close": "Close"
+                    "trigger": "اسأل لماذا",
+                    "title": "لماذا ظهر هذا المستند",
+                    "subtitle": "مسار الاسترجاع المسجّل: بلا ذكاء اصطناعي وبلا تخمين.",
+                    "loading": "جارٍ تحميل مسار الاسترجاع…",
+                    "error": "تعذّر تحميل مسار الاسترجاع.",
+                    "empty": "لم يُسترجع هذا المستند خلال آخر {days} يوم.",
+                    "alwaysInjected": "يُحقن دائمًا (بلا استعلام)",
+                    "resultCount": "المستندات المُرجعة: {count}",
+                    "citations": "استُشهد به {count} مرة",
+                    "total": "{count} عملية استرجاع خلال آخر {days} يوم",
+                    "close": "إغلاق"
                 }
             },
             "runsSummary": {
@@ -10258,6 +10511,68 @@
             "configureDeployProvider": "تكوين مزود النشر",
             "deployConfigured": "مزود النشر مكوّن ({provider})",
             "opened": "مفتوح",
+            "toolLabels": {
+                "listWorks": "جارٍ جلب الأعمال",
+                "getWorkDetails": "جارٍ تحميل العمل",
+                "getStats": "جارٍ تحميل الإحصاءات",
+                "getWorkItemsSummary": "جارٍ تحميل ملخص العناصر",
+                "getWorkConfig": "جارٍ تحميل الإعدادات",
+                "getGenerationHistory": "جارٍ تحميل السجل",
+                "getScheduleStatus": "جارٍ التحقق من الجدولة",
+                "syncWork": "جارٍ مزامنة العمل",
+                "checkGitConnection": "جارٍ التحقق من Git",
+                "checkDeployConnection": "جارٍ التحقق من اتصال النشر",
+                "listGitProviders": "جارٍ التحقق من المزودين",
+                "listAvailablePipelines": "جارٍ تحميل خطوط المعالجة",
+                "createWorkManual": "جارٍ إنشاء العمل",
+                "createWorkWithAI": "جارٍ إنشاء العمل بالذكاء الاصطناعي",
+                "importWork": "جارٍ استيراد العمل",
+                "analyzeImportSource": "جارٍ تحليل المستودع",
+                "inspectAppSource": "جارٍ فحص المستودع",
+                "updateWork": "جارٍ تحديث العمل",
+                "deleteWork": "جارٍ حذف العمل",
+                "addItem": "جارٍ إضافة العنصر",
+                "removeItem": "جارٍ إزالة العنصر",
+                "updateItem": "جارٍ تحديث العنصر",
+                "generateItems": "جارٍ بدء التوليد",
+                "checkItemHealth": "جارٍ فحص حالة العنصر",
+                "regenerateMarkdown": "جارٍ إعادة توليد Markdown",
+                "deployWork": "جارٍ النشر",
+                "checkDeploymentStatus": "جارٍ التحقق من النشر",
+                "listDomains": "جارٍ تحميل النطاقات",
+                "setSchedule": "جارٍ تحديث الجدولة",
+                "runScheduleNow": "جارٍ تشغيل الجدولة",
+                "cancelSchedule": "جارٍ إلغاء الجدولة",
+                "webSearch": "جارٍ البحث على الويب",
+                "getUserInfo": "جارٍ تحميل الملف الشخصي",
+                "suggestWorks": "جارٍ البحث عن أفكار لأعمال جديدة",
+                "navigate": "جارٍ الانتقال",
+                "reloadPage": "جارٍ تحديث الصفحة"
+            },
+            "toolFailed": "{label}: فشل",
+            "toolFailedWithError": "{label}: فشل ({error})",
+            "connectFailed": "تعذّر الاتصال",
+            "confirmCard": {
+                "title": "أكّد هذا الإجراء",
+                "destructive": "لا يمكن التراجع عن هذا.",
+                "privileged": "يغيّر هذا ما يمكن لوكلائك فعله أو معرفته أو ما يُقال لهم.",
+                "confirm": "تأكيد",
+                "cancel": "إلغاء",
+                "confirming": "جارٍ التأكيد…",
+                "cancelled": "أُلغي"
+            },
+            "searchResults": {
+                "unavailable": "البحث غير متاح",
+                "configure": "تكوين مزود البحث",
+                "noResults": "لم يتم العثور على نتائج",
+                "moreResults": "{count, plural, one {+# نتيجة أخرى} two {+# نتيجتان أخريان} few {+# نتائج أخرى} many {+# نتيجة أخرى} other {+# نتيجة أخرى}}"
+            },
+            "inCanvas": "في اللوحة",
+            "stats": {
+                "works": "الأعمال",
+                "items": "العناصر",
+                "websites": "المواقع"
+            },
             "historyEmpty": "لا توجد محادثات بعد. اسأل Ever SI عن أي شيء لتبدأ واحدة.",
             "historyUntitled": "محادثة بدون عنوان",
             "historyToday": "اليوم",
@@ -10299,6 +10614,37 @@
                 "noModels": "لا توجد نماذج متاحة",
                 "context": "سياق {value}"
             },
+            "conversations": {
+                "newConversation": "محادثة جديدة",
+                "nameThis": "تسمية هذه المحادثة",
+                "nameHint": "عند مسح الاسم تظهر الرسالة الأولى بدلًا منه.",
+                "nameTooLong": "لا يتجاوز الاسم {max} حرفًا. هذا الاسم {count}.",
+                "nameLabel": "اسم المحادثة",
+                "nameCount": "{count} / {max}",
+                "nameFailed": "تعذّر حفظ الاسم. حاول مرة أخرى.",
+                "save": "حفظ",
+                "cancel": "إلغاء",
+                "emptyTitle": "لا توجد محادثات مع {agent} بعد.",
+                "emptyBody": "أرسل رسالة لبدء محادثة.",
+                "emptyAction": "مراسلة {agent}",
+                "loadError": "تعذّر تحميل المحادثات.",
+                "tryAgain": "إعادة المحاولة",
+                "contextChip": "{type}: {name}",
+                "contextTypes": {
+                    "mission": "مهمة رئيسية",
+                    "task": "مهمة",
+                    "work": "عمل",
+                    "idea": "فكرة",
+                    "agent": "وكيل"
+                },
+                "messagesLoadError": "تعذّر تحميل هذه المحادثة.",
+                "startHint": "أرسل رسالة لبدء محادثة مع {agent}.",
+                "placeholder": "رسالة إلى {agent}…",
+                "you": "أنت",
+                "attachments": "الملفات المرفقة",
+                "attachmentFallbackName": "مرفق",
+                "openAttachment": "فتح {name}"
+            },
             "changeCard": {
                 "starting": "جارٍ البدء…",
                 "cancelled": "ملغى",
@@ -10335,8 +10681,28 @@
                 "openCaps": "فتح الحدود"
             },
             "panel": {
+                "back": "رجوع",
+                "switch": "تبديل",
+                "switchPlaceholder": "ابحث عن الوكلاء والمحادثات…",
+                "agents": "الوكلاء",
                 "assistant": "Ever SI",
-                "close": "إغلاق Ever SI"
+                "assistantHint": "الأعمال والمحتوى وبياناتك",
+                "noAgents": "لا يوجد وكلاء مطابقون.",
+                "agentsLoadError": "تعذّر تحميل وكلائك.",
+                "close": "إغلاق Ever SI",
+                "resetWidth": "إعادة ضبط العرض",
+                "resizeHint": "اسحب، أو استخدم مفاتيح الأسهم، لتغيير الحجم. انقر نقرًا مزدوجًا أو اضغط Home لإعادة الضبط.",
+                "unread": "غير مقروء",
+                "aboutContext": "اختر وكيلًا للحديث عن {name}.",
+                "notAddressable": "غير متاح حاليًا"
+            },
+            "mentions": {
+                "noMatch": "لا يوجد وكيل أو زميل في الفريق يطابق «{query}».",
+                "noMatchHint": "تابع الكتابة، أو اضغط Esc لتركه نصًا.",
+                "pickerHint": "↑↓ تنقّل · ↵ إدراج · Esc ✕",
+                "pickerLabel": "الوكلاء وزملاء الفريق للإشارة إليهم",
+                "loading": "جارٍ البحث…",
+                "overLimit": "تصل {max} إشارات فقط في الرسالة الواحدة. يبقى الباقي نصًا عاديًا."
             },
             "secretOnce": {
                 "copy": "نسخ",
@@ -12111,6 +12477,54 @@
                 "description": "يتوقف الوكلاء المعيّنون له عن الإرسال والاستقبال من خلاله. ويُحذف سجل رسائله معه. للاحتفاظ بالسجل، عطّل العنوان بدلاً من ذلك.",
                 "cancel": "إلغاء",
                 "confirm": "إزالة"
+            },
+            "wizard": {
+                "title": "إضافة عنوان بريد إلكتروني",
+                "step": "الخطوة {step} من 4",
+                "directionQuestion": "ما الغرض من هذا العنوان؟",
+                "directions": {
+                    "outbound": {
+                        "label": "إرسال",
+                        "hint": "يرسل الوكلاء البريد الإلكتروني من هذا العنوان."
+                    },
+                    "inbound": {
+                        "label": "استلام",
+                        "hint": "يصل البريد المرسل إلى هذا العنوان إلى وكيل."
+                    },
+                    "both": {
+                        "label": "إرسال واستلام",
+                        "hint": "صندوق بريد واحد للأمرين."
+                    }
+                },
+                "providerQuestion": "أي مزوّد يتولى أمره؟",
+                "receivingNote": {
+                    "inbound": "يمكن لـ {providers} فقط استلام البريد. يجب تفعيل إضافة المزوّد المختار وإعدادها من الإعدادات ← الإضافات.",
+                    "both": "يمكن لـ {providers} فقط إرسال البريد واستلامه. يجب تفعيل إضافة المزوّد المختار وإعدادها من الإعدادات ← الإضافات."
+                },
+                "address": "عنوان البريد الإلكتروني",
+                "addressPlaceholder": "agents@your-domain.com",
+                "senderName": "اسم المرسل (اختياري)",
+                "senderNamePlaceholder": "دعم Acme",
+                "defaultForReplies": "استخدامه كعنوان افتراضي للردود",
+                "webhookTitle": "سجّل خطاف الويب الوارد هذا لدى {provider}:",
+                "webhookSecretRequired": "تُرفض خطافات الويب الواردة التي لا تحمل سرًا صالحًا، لذا لا يصل البريد إلا بعد تعيين السر.",
+                "inboundSecret": {
+                    "postmark": "عيّن الحقل \"Inbound webhook secret\" في إضافة Postmark (الإعدادات ← الإضافات) وسجّل عنوان URL به كمصادقة Basic: https://postmark:'<'secret>@…",
+                    "mailgun": "عيّن الحقل \"Webhook signing key\" في إضافة Mailgun (الإعدادات ← الإضافات) ووجّه forward() الخاص بمسار في Mailgun إلى عنوان URL.",
+                    "everEmailRouter": "استخدم عنوانًا على نطاق الموجّه: @ever.email ما لم يعيّن المشغّل EVER_EMAIL_DOMAIN (مالك واحد لكل صندوق بريد). يرسل الموجّه المشترك بالفعل إلى عنوان URL هذا بمجرد أن يعيّن المشغّل EVER_EMAIL_ROUTER_SECRET؛ لا يلزمك تسجيل أي شيء بنفسك."
+                },
+                "invalidAddress": "أدخل عنوان بريد إلكتروني صالحًا.",
+                "added": "تمت إضافة <strong>{address}</strong>.",
+                "confirmationSent": "أرسلنا رابط تأكيد إلى {address}. افتحه وانقر على \"{action}\". يمكن للوكلاء الإرسال منه بعد تأكيده. يعمل الرابط لمدة 24 ساعة.",
+                "beforeConfirm": "قبل أن يتمكن الوكلاء من الإرسال منه، أكّد أنك تستطيع قراءة بريده: نرسل رابط تأكيد إلى العنوان.",
+                "receivingOnly": "لا يحتاج الاستلام إلى تأكيد. عيّن العنوان لوكيل من صفحة صندوق الوارد الخاصة بالوكيل لتوجيه بريده.",
+                "back": "رجوع",
+                "next": "التالي",
+                "adding": "جارٍ الإضافة…",
+                "sending": "جارٍ الإرسال…",
+                "sendConfirmation": "إرسال بريد التأكيد",
+                "later": "لاحقًا",
+                "done": "تم"
             }
         },
         "channels": {
@@ -12327,8 +12741,42 @@
         }
     },
     "claim": {
+        "metaTitle": "المطالبة بالدعوة",
+        "page": {
+            "unavailableTitle": "الدعوة غير متاحة",
+            "ownerClaimTitle": "المطالبة بملكية {workName}",
+            "inviteTitle": "تمت دعوتك إلى {workName}",
+            "signInAs": "سجّل الدخول بالحساب المرتبط بـ <account>@{username}</account> للقبول.",
+            "roleOnAccept": "الدور عند القبول: <value>{role}</value>",
+            "upstream": "المصدر الأصلي: <link>{url}</link>",
+            "expires": "تنتهي في {date}"
+        },
+        "form": {
+            "accepted": "تم قبول الدعوة",
+            "transferPending": "نقل المستودع معلّق. اقبله لدى مزود Git لإكمال التسليم.",
+            "openTransferPage": "فتح صفحة النقل →",
+            "transferCompleted": "اكتمل نقل المستودع.",
+            "transferFailed": "فشلت محاولة نقل المستودع. الدعوة مسجّلة: تواصل مع الشخص الذي دعاك لإعادة المحاولة.",
+            "accessGranted": "أصبح لديك الآن وصول إلى <link>{workName}</link>.",
+            "keptRepositories": "{count, plural, one {لم يُنقل هذا المستودع وسيبقى في مكانه:} two {لم يُنقل هذان المستودعان وسيبقيان في مكانهما:} few {لم تُنقل هذه المستودعات وستبقى في أماكنها:} many {لم تُنقل هذه المستودعات وستبقى في أماكنها:} other {لم تُنقل هذه المستودعات وستبقى في أماكنها:}}",
+            "noReason": "لم يُذكر أي سبب.",
+            "goToWork": "الانتقال إلى {workName} →",
+            "accepting": "جارٍ القبول…",
+            "acceptAndTransfer": "قبول وبدء النقل",
+            "accept": "قبول الدعوة",
+            "transferNote": "سيؤدي القبول إلى بدء نقل المستودع. قد تحتاج إلى التأكيد لدى مزود Git بعد ذلك."
+        },
         "errors": {
-            "outsideOrganization": "هذا العمل يتبع منظمة لست عضوًا فيها، لذا لا يمكن نقله إلى حسابك. اطلب من الشخص الذي دعاك أن يضيفك إلى العمل كمدير بدلًا من ذلك."
+            "outsideOrganization": "هذا العمل يتبع منظمة لست عضوًا فيها، لذا لا يمكن نقله إلى حسابك. اطلب من الشخص الذي دعاك أن يضيفك إلى العمل كمدير بدلًا من ذلك.",
+            "notFound": "رابط الدعوة هذا غير صالح.",
+            "revoked": "تم إبطال هذه الدعوة.",
+            "alreadyAccepted": "تم قبول هذه الدعوة بالفعل.",
+            "expired": "انتهت صلاحية هذه الدعوة.",
+            "invalidToken": "صيغة الرمز غير صالحة.",
+            "loadFailed": "تعذّر تحميل هذه الدعوة. جرّب الرابط مرة أخرى لاحقًا.",
+            "mismatch": "الحساب الذي سجّلت الدخول به لا يطابق مستلم هذه الدعوة.",
+            "stateChanged": "قام شخص آخر للتو بقبول هذه الدعوة أو إبطالها.",
+            "claimFailed": "تعذّر إكمال المطالبة. يرجى المحاولة مرة أخرى."
         }
     }
 }
