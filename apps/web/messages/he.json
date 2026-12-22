@@ -1724,6 +1724,54 @@
                     "propose": "הצעת עבודה",
                     "noop": "לא לעשות דבר",
                     "observe": "צפייה בלבד"
+                },
+                "form": {
+                    "identity": "זהות",
+                    "name": "שם",
+                    "jobTitle": "תפקיד",
+                    "capabilities": "יכולות",
+                    "runtime": "סביבת הרצה",
+                    "runtimeHint": "המודל, הקצב וההתנהגות בזמן חוסר פעילות של הסוכן הזה.",
+                    "aiProvider": "ספק AI",
+                    "accountDefault": "ברירת המחדל של החשבון",
+                    "customProvider": "הזן מזהה ספק…",
+                    "customProviderExample": "לדוגמה openrouter",
+                    "model": "מודל",
+                    "modelHint": "השאר ריק כדי להשתמש בברירת המחדל של הספק.",
+                    "modelNeedsProvider": "בחר קודם ספק AI.",
+                    "environment": "סביבה",
+                    "environmentNone": "ללא (ברירת מחדל)",
+                    "heartbeatCadence": "קצב פעימות הלב",
+                    "heartbeatCadencePlaceholder": "manual או ביטוי cron",
+                    "customCadence": "הזן ביטוי cron…",
+                    "idleBehavior": "התנהגות בזמן חוסר פעילות",
+                    "skillContextTokens": "טוקנים להקשר המיומנויות",
+                    "pauseAfterFailures": "השהיה אחרי כשלים",
+                    "permissions": "הרשאות",
+                    "permissionsHint": "קבע מה הסוכן הזה רשאי לעשות באופן עצמאי.",
+                    "save": "שמור הגדרות",
+                    "mergePolicy": "מדיניות מיזוג",
+                    "mergePolicyHint": "קובעת אם הסוכן הזה רשאי למזג את בקשות המשיכה שהוא פותח, ובאילו תנאים."
+                },
+                "cadence": {
+                    "manual": "ידני",
+                    "manualHint": "רץ רק כשמפעילים אותו",
+                    "hourly": "כל שעה",
+                    "everySixHours": "כל 6 שעות",
+                    "daily": "כל יום בשעה 09:00",
+                    "weekly": "כל שבוע ביום שני",
+                    "monthly": "ב-1 בכל חודש"
+                },
+                "toast": {
+                    "organizationSaved": "הגדרות הארגון נשמרו",
+                    "organizationSaveFailed": "לא ניתן לשמור את הגדרות הארגון",
+                    "saved": "הגדרות הסוכן נשמרו",
+                    "saveFailed": "לא ניתן לשמור את ההגדרות",
+                    "paused": "הסוכן הושהה",
+                    "pausedDuringRun": "הסוכן הושהה. ההרצה שכבר בתהליך תימשך עד לסיומה.",
+                    "activated": "הסוכן הופעל",
+                    "statusFailed": "לא ניתן לעדכן את הסטטוס",
+                    "mergePolicySaveFailed": "לא ניתן לשמור את מדיניות המיזוג"
                 }
             },
             "guardrails": {
@@ -2034,6 +2082,16 @@
                 "lastRunStatus": "הרצה אחרונה: {status}",
                 "capabilities": "יכולות",
                 "capabilitiesEmpty": "עדיין לא הוגדרו יכולות."
+            },
+            "permissions": {
+                "canCreateAgents": "יצירת סוכנים",
+                "canAssignTasks": "הקצאת משימות",
+                "canEditSkills": "עריכת מיומנויות",
+                "canEditAgentFiles": "עריכת הוראות",
+                "canSpend": "שימוש בתקציב",
+                "canCommitToRepo": "ביצוע קומיט למאגר",
+                "canOpenPullRequests": "פתיחת בקשות משיכה",
+                "canCallExternalTools": "קריאה לכלים חיצוניים"
             }
         },
         "runsPage": {

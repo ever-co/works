@@ -1669,6 +1669,54 @@
                     "propose": "Пропонувати роботу",
                     "noop": "Нічого не робити",
                     "observe": "Лише спостерігати"
+                },
+                "form": {
+                    "identity": "Основні дані",
+                    "name": "Назва",
+                    "jobTitle": "Посада",
+                    "capabilities": "Можливості",
+                    "runtime": "Режим роботи",
+                    "runtimeHint": "Модель, періодичність і поведінка цього агента під час простою.",
+                    "aiProvider": "Постачальник ШІ",
+                    "accountDefault": "За замовчуванням для облікового запису",
+                    "customProvider": "Введіть ID постачальника…",
+                    "customProviderExample": "напр. openrouter",
+                    "model": "Модель",
+                    "modelHint": "Залиште порожнім, щоб використовувати модель постачальника за замовчуванням.",
+                    "modelNeedsProvider": "Спочатку виберіть постачальника ШІ.",
+                    "environment": "Середовище",
+                    "environmentNone": "Немає (за замовчуванням)",
+                    "heartbeatCadence": "Періодичність пульсу",
+                    "heartbeatCadencePlaceholder": "manual або вираз cron",
+                    "customCadence": "Введіть вираз cron…",
+                    "idleBehavior": "Поведінка під час простою",
+                    "skillContextTokens": "Токени контексту на навички",
+                    "pauseAfterFailures": "Кількість збоїв до паузи",
+                    "permissions": "Дозволи",
+                    "permissionsHint": "Визначте, що цьому агентові дозволено робити самостійно.",
+                    "save": "Зберегти налаштування",
+                    "mergePolicy": "Політика злиття",
+                    "mergePolicyHint": "Чи може цей агент зливати пул-реквести, які він відкриває, і за яких умов."
+                },
+                "cadence": {
+                    "manual": "Вручну",
+                    "manualHint": "Працює, лише коли ви його запускаєте",
+                    "hourly": "Щогодини",
+                    "everySixHours": "Кожні 6 годин",
+                    "daily": "Щодня о 09:00",
+                    "weekly": "Щотижня в понеділок",
+                    "monthly": "Щомісяця 1-го числа"
+                },
+                "toast": {
+                    "organizationSaved": "Налаштування організації збережено",
+                    "organizationSaveFailed": "Не вдалося зберегти налаштування організації",
+                    "saved": "Налаштування агента збережено",
+                    "saveFailed": "Не вдалося зберегти налаштування",
+                    "paused": "Агента призупинено",
+                    "pausedDuringRun": "Агента призупинено. Поточний запуск буде доведено до кінця.",
+                    "activated": "Агента активовано",
+                    "statusFailed": "Не вдалося оновити статус",
+                    "mergePolicySaveFailed": "Не вдалося зберегти політику злиття"
                 }
             },
             "guardrails": {
@@ -2003,6 +2051,16 @@
                 "lastRunStatus": "останній запуск: {status}",
                 "capabilities": "Можливості",
                 "capabilitiesEmpty": "Можливості ще не вказано."
+            },
+            "permissions": {
+                "canCreateAgents": "Створювати агентів",
+                "canAssignTasks": "Призначати завдання",
+                "canEditSkills": "Редагувати навички",
+                "canEditAgentFiles": "Редагувати інструкції",
+                "canSpend": "Витрачати бюджет",
+                "canCommitToRepo": "Робити коміти в репозиторій",
+                "canOpenPullRequests": "Відкривати пул-реквести",
+                "canCallExternalTools": "Викликати зовнішні інструменти"
             }
         },
         "runsPage": {

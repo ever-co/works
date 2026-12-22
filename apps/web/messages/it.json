@@ -1669,6 +1669,54 @@
                     "propose": "Proponi lavoro",
                     "noop": "Non fare nulla",
                     "observe": "Solo osservare"
+                },
+                "form": {
+                    "identity": "Identità",
+                    "name": "Nome",
+                    "jobTitle": "Ruolo",
+                    "capabilities": "Capacità",
+                    "runtime": "Esecuzione",
+                    "runtimeHint": "Modello, cadenza e comportamento in caso di inattività per questo agente.",
+                    "aiProvider": "Provider IA",
+                    "accountDefault": "Predefinito dell'account",
+                    "customProvider": "Inserisci un ID provider…",
+                    "customProviderExample": "es. openrouter",
+                    "model": "Modello",
+                    "modelHint": "Lascia vuoto per usare il valore predefinito del provider.",
+                    "modelNeedsProvider": "Scegli prima un provider IA.",
+                    "environment": "Ambiente",
+                    "environmentNone": "Nessuno (predefinito)",
+                    "heartbeatCadence": "Cadenza degli heartbeat",
+                    "heartbeatCadencePlaceholder": "manual o espressione cron",
+                    "customCadence": "Inserisci un'espressione cron…",
+                    "idleBehavior": "Comportamento in caso di inattività",
+                    "skillContextTokens": "Token di contesto per le competenze",
+                    "pauseAfterFailures": "Numero di errori prima della pausa",
+                    "permissions": "Autorizzazioni",
+                    "permissionsHint": "Decidi che cosa può fare questo agente in autonomia.",
+                    "save": "Salva impostazioni",
+                    "mergePolicy": "Criteri di unione",
+                    "mergePolicyHint": "Indica se questo agente può unire le pull request che apre e a quali condizioni."
+                },
+                "cadence": {
+                    "manual": "Manuale",
+                    "manualHint": "Viene eseguito solo quando lo avvii tu",
+                    "hourly": "Ogni ora",
+                    "everySixHours": "Ogni 6 ore",
+                    "daily": "Ogni giorno alle 09:00",
+                    "weekly": "Ogni settimana, il lunedì",
+                    "monthly": "Ogni mese, il giorno 1"
+                },
+                "toast": {
+                    "organizationSaved": "Impostazioni dell'organizzazione salvate",
+                    "organizationSaveFailed": "Impossibile salvare le impostazioni dell'organizzazione",
+                    "saved": "Impostazioni dell'agente salvate",
+                    "saveFailed": "Impossibile salvare le impostazioni",
+                    "paused": "Agente messo in pausa",
+                    "pausedDuringRun": "Agente messo in pausa. L'esecuzione in corso prosegue fino al termine.",
+                    "activated": "Agente attivato",
+                    "statusFailed": "Impossibile aggiornare lo stato",
+                    "mergePolicySaveFailed": "Impossibile salvare i criteri di unione"
                 }
             },
             "guardrails": {
@@ -2003,6 +2051,16 @@
                 "lastRunStatus": "ultima esecuzione: {status}",
                 "capabilities": "Capacità",
                 "capabilitiesEmpty": "Nessuna capacità ancora impostata."
+            },
+            "permissions": {
+                "canCreateAgents": "Creare agenti",
+                "canAssignTasks": "Assegnare task",
+                "canEditSkills": "Modificare le competenze",
+                "canEditAgentFiles": "Modificare le istruzioni",
+                "canSpend": "Spendere il budget",
+                "canCommitToRepo": "Fare commit nel repository",
+                "canOpenPullRequests": "Aprire pull request",
+                "canCallExternalTools": "Chiamare strumenti esterni"
             }
         },
         "runsPage": {

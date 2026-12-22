@@ -8,10 +8,14 @@ import { describeAreaStrings } from './area-strings';
 describeAreaStrings({
     name: 'Agent pages',
     root: 'dashboard.agentsPage',
-    groups: ['overview'],
+    groups: ['overview', 'permissions', 'settings.form', 'settings.cadence', 'settings.toast'],
     sameAsEnglishIn: {
         'overview.heartbeat': ['it', 'pt'],
         'overview.manual': ['es', 'id', 'pt'],
+        'settings.cadence.manual': ['es', 'id', 'pt'],
+        'settings.form.model': ['id', 'nl', 'pl', 'tr'],
+        'settings.form.name': ['de'],
+        'settings.form.runtime': ['id', 'nl'],
     },
     numericValues: { count: 3, total: 40 },
     requirePluralForms: true,

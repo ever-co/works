@@ -1724,6 +1724,54 @@
                     "propose": "اقتراح عمل",
                     "noop": "عدم القيام بأي شيء",
                     "observe": "المراقبة فقط"
+                },
+                "form": {
+                    "identity": "الهوية",
+                    "name": "الاسم",
+                    "jobTitle": "المسمى الوظيفي",
+                    "capabilities": "القدرات",
+                    "runtime": "بيئة التشغيل",
+                    "runtimeHint": "النموذج والتكرار والسلوك عند الخمول لهذا الوكيل.",
+                    "aiProvider": "مزود الذكاء الاصطناعي",
+                    "accountDefault": "الإعداد الافتراضي للحساب",
+                    "customProvider": "أدخل معرّف المزود…",
+                    "customProviderExample": "مثال: openrouter",
+                    "model": "النموذج",
+                    "modelHint": "اتركه فارغًا لاستخدام النموذج الافتراضي للمزود.",
+                    "modelNeedsProvider": "اختر مزود الذكاء الاصطناعي أولًا.",
+                    "environment": "البيئة",
+                    "environmentNone": "بدون (افتراضي)",
+                    "heartbeatCadence": "تكرار نبض القلب",
+                    "heartbeatCadencePlaceholder": "manual أو تعبير cron",
+                    "customCadence": "أدخل تعبير cron…",
+                    "idleBehavior": "السلوك عند الخمول",
+                    "skillContextTokens": "رموز سياق المهارات",
+                    "pauseAfterFailures": "الإيقاف المؤقت بعد حالات الفشل",
+                    "permissions": "الأذونات",
+                    "permissionsHint": "حدد ما يُسمح لهذا الوكيل بفعله من تلقاء نفسه.",
+                    "save": "حفظ الإعدادات",
+                    "mergePolicy": "سياسة الدمج",
+                    "mergePolicyHint": "تحدد ما إذا كان يجوز لهذا الوكيل دمج طلبات السحب التي يفتحها، وبأي شروط."
+                },
+                "cadence": {
+                    "manual": "يدوي",
+                    "manualHint": "لا يعمل إلا عندما تشغّله",
+                    "hourly": "كل ساعة",
+                    "everySixHours": "كل 6 ساعات",
+                    "daily": "يوميًا في الساعة 09:00",
+                    "weekly": "أسبوعيًا يوم الاثنين",
+                    "monthly": "شهريًا في اليوم الأول"
+                },
+                "toast": {
+                    "organizationSaved": "تم حفظ إعدادات المؤسسة",
+                    "organizationSaveFailed": "تعذر حفظ إعدادات المؤسسة",
+                    "saved": "تم حفظ إعدادات الوكيل",
+                    "saveFailed": "تعذر حفظ الإعدادات",
+                    "paused": "تم إيقاف الوكيل مؤقتًا",
+                    "pausedDuringRun": "تم إيقاف الوكيل مؤقتًا. سيستمر التشغيل الجاري حتى يكتمل.",
+                    "activated": "تم تفعيل الوكيل",
+                    "statusFailed": "تعذر تحديث الحالة",
+                    "mergePolicySaveFailed": "تعذر حفظ سياسة الدمج"
                 }
             },
             "guardrails": {
@@ -2034,6 +2082,16 @@
                 "lastRunStatus": "آخر تشغيل: {status}",
                 "capabilities": "القدرات",
                 "capabilitiesEmpty": "لم تُحدَّد أي قدرات بعد."
+            },
+            "permissions": {
+                "canCreateAgents": "إنشاء وكلاء",
+                "canAssignTasks": "إسناد المهام",
+                "canEditSkills": "تعديل المهارات",
+                "canEditAgentFiles": "تعديل التعليمات",
+                "canSpend": "الإنفاق من الميزانية",
+                "canCommitToRepo": "إيداع التغييرات في المستودع",
+                "canOpenPullRequests": "فتح طلبات السحب",
+                "canCallExternalTools": "استدعاء أدوات خارجية"
             }
         },
         "runsPage": {

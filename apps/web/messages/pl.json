@@ -1669,6 +1669,54 @@
                     "propose": "Proponuj pracę",
                     "noop": "Nic nie rób",
                     "observe": "Tylko obserwuj"
+                },
+                "form": {
+                    "identity": "Tożsamość",
+                    "name": "Nazwa",
+                    "jobTitle": "Stanowisko",
+                    "capabilities": "Możliwości",
+                    "runtime": "Działanie",
+                    "runtimeHint": "Model, interwał i zachowanie tego agenta podczas bezczynności.",
+                    "aiProvider": "Dostawca AI",
+                    "accountDefault": "Domyślny dla konta",
+                    "customProvider": "Wpisz identyfikator dostawcy…",
+                    "customProviderExample": "np. openrouter",
+                    "model": "Model",
+                    "modelHint": "Pozostaw puste, aby użyć domyślnego modelu dostawcy.",
+                    "modelNeedsProvider": "Najpierw wybierz dostawcę AI.",
+                    "environment": "Środowisko",
+                    "environmentNone": "Brak (domyślnie)",
+                    "heartbeatCadence": "Interwał pulsu",
+                    "heartbeatCadencePlaceholder": "manual lub wyrażenie cron",
+                    "customCadence": "Wpisz wyrażenie cron…",
+                    "idleBehavior": "Zachowanie podczas bezczynności",
+                    "skillContextTokens": "Tokeny kontekstu na umiejętności",
+                    "pauseAfterFailures": "Liczba niepowodzeń do wstrzymania",
+                    "permissions": "Uprawnienia",
+                    "permissionsHint": "Określ, co ten agent może robić samodzielnie.",
+                    "save": "Zapisz ustawienia",
+                    "mergePolicy": "Zasady scalania",
+                    "mergePolicyHint": "Czy ten agent może scalać otwierane przez siebie pull requesty i na jakich warunkach."
+                },
+                "cadence": {
+                    "manual": "Ręcznie",
+                    "manualHint": "Działa tylko wtedy, gdy go uruchomisz",
+                    "hourly": "Co godzinę",
+                    "everySixHours": "Co 6 godzin",
+                    "daily": "Codziennie o 09:00",
+                    "weekly": "Co tydzień w poniedziałek",
+                    "monthly": "Co miesiąc, 1. dnia miesiąca"
+                },
+                "toast": {
+                    "organizationSaved": "Zapisano ustawienia organizacji",
+                    "organizationSaveFailed": "Nie udało się zapisać ustawień organizacji",
+                    "saved": "Zapisano ustawienia agenta",
+                    "saveFailed": "Nie udało się zapisać ustawień",
+                    "paused": "Agent wstrzymany",
+                    "pausedDuringRun": "Agent wstrzymany. Trwające uruchomienie zostanie jeszcze dokończone.",
+                    "activated": "Agent aktywowany",
+                    "statusFailed": "Nie udało się zaktualizować statusu",
+                    "mergePolicySaveFailed": "Nie udało się zapisać zasad scalania"
                 }
             },
             "guardrails": {
@@ -2003,6 +2051,16 @@
                 "lastRunStatus": "ostatnie uruchomienie: {status}",
                 "capabilities": "Możliwości",
                 "capabilitiesEmpty": "Nie określono jeszcze możliwości."
+            },
+            "permissions": {
+                "canCreateAgents": "Tworzenie agentów",
+                "canAssignTasks": "Przypisywanie zadań",
+                "canEditSkills": "Edytowanie umiejętności",
+                "canEditAgentFiles": "Edytowanie instrukcji",
+                "canSpend": "Wydawanie środków z budżetu",
+                "canCommitToRepo": "Commitowanie do repozytorium",
+                "canOpenPullRequests": "Otwieranie pull requestów",
+                "canCallExternalTools": "Wywoływanie narzędzi zewnętrznych"
             }
         },
         "runsPage": {

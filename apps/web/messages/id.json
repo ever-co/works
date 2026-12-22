@@ -1669,6 +1669,54 @@
                     "propose": "Usulkan pekerjaan",
                     "noop": "Tidak melakukan apa pun",
                     "observe": "Hanya mengamati"
+                },
+                "form": {
+                    "identity": "Identitas",
+                    "name": "Nama",
+                    "jobTitle": "Jabatan",
+                    "capabilities": "Kemampuan",
+                    "runtime": "Runtime",
+                    "runtimeHint": "Model, frekuensi, dan perilaku saat senggang untuk agen ini.",
+                    "aiProvider": "Penyedia AI",
+                    "accountDefault": "Bawaan akun",
+                    "customProvider": "Masukkan ID penyedia…",
+                    "customProviderExample": "mis. openrouter",
+                    "model": "Model",
+                    "modelHint": "Kosongkan untuk menggunakan bawaan penyedia.",
+                    "modelNeedsProvider": "Pilih penyedia AI terlebih dahulu.",
+                    "environment": "Lingkungan",
+                    "environmentNone": "Tidak ada (bawaan)",
+                    "heartbeatCadence": "Frekuensi detak jantung",
+                    "heartbeatCadencePlaceholder": "manual atau ekspresi cron",
+                    "customCadence": "Masukkan ekspresi cron…",
+                    "idleBehavior": "Perilaku saat senggang",
+                    "skillContextTokens": "Token konteks keterampilan",
+                    "pauseAfterFailures": "Jeda setelah sekian kegagalan",
+                    "permissions": "Izin",
+                    "permissionsHint": "Atur apa saja yang boleh dilakukan agen ini secara mandiri.",
+                    "save": "Simpan pengaturan",
+                    "mergePolicy": "Kebijakan merge",
+                    "mergePolicyHint": "Menentukan apakah agen ini boleh me-merge pull request yang dibukanya, dan dengan syarat apa."
+                },
+                "cadence": {
+                    "manual": "Manual",
+                    "manualHint": "Hanya berjalan saat Anda memicunya",
+                    "hourly": "Setiap jam",
+                    "everySixHours": "Setiap 6 jam",
+                    "daily": "Setiap hari pukul 09:00",
+                    "weekly": "Setiap minggu pada hari Senin",
+                    "monthly": "Setiap bulan pada tanggal 1"
+                },
+                "toast": {
+                    "organizationSaved": "Pengaturan organisasi disimpan",
+                    "organizationSaveFailed": "Tidak dapat menyimpan pengaturan organisasi",
+                    "saved": "Pengaturan agen disimpan",
+                    "saveFailed": "Tidak dapat menyimpan pengaturan",
+                    "paused": "Agen dijeda",
+                    "pausedDuringRun": "Agen dijeda. Eksekusi yang sedang berjalan akan diselesaikan terlebih dahulu.",
+                    "activated": "Agen diaktifkan",
+                    "statusFailed": "Tidak dapat memperbarui status",
+                    "mergePolicySaveFailed": "Tidak dapat menyimpan kebijakan merge"
                 }
             },
             "guardrails": {
@@ -2003,6 +2051,16 @@
                 "lastRunStatus": "eksekusi terakhir: {status}",
                 "capabilities": "Kemampuan",
                 "capabilitiesEmpty": "Belum ada kemampuan yang ditetapkan."
+            },
+            "permissions": {
+                "canCreateAgents": "Membuat agen",
+                "canAssignTasks": "Menetapkan tugas",
+                "canEditSkills": "Mengubah keterampilan",
+                "canEditAgentFiles": "Mengubah petunjuk",
+                "canSpend": "Menggunakan anggaran",
+                "canCommitToRepo": "Melakukan commit ke repositori",
+                "canOpenPullRequests": "Membuka pull request",
+                "canCallExternalTools": "Memanggil alat eksternal"
             }
         },
         "runsPage": {

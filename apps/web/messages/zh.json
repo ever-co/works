@@ -1669,6 +1669,54 @@
                     "propose": "提议工作",
                     "noop": "不执行任何操作",
                     "observe": "仅观察"
+                },
+                "form": {
+                    "identity": "基本信息",
+                    "name": "名称",
+                    "jobTitle": "职位",
+                    "capabilities": "能力",
+                    "runtime": "运行时",
+                    "runtimeHint": "此代理的模型、节奏和空闲时的行为。",
+                    "aiProvider": "AI 提供商",
+                    "accountDefault": "账户默认设置",
+                    "customProvider": "输入提供商 ID…",
+                    "customProviderExample": "例如 openrouter",
+                    "model": "模型",
+                    "modelHint": "留空则使用提供商的默认设置。",
+                    "modelNeedsProvider": "请先选择 AI 提供商。",
+                    "environment": "环境",
+                    "environmentNone": "无（默认）",
+                    "heartbeatCadence": "心跳节奏",
+                    "heartbeatCadencePlaceholder": "manual 或 cron 表达式",
+                    "customCadence": "输入 cron 表达式…",
+                    "idleBehavior": "空闲时的行为",
+                    "skillContextTokens": "技能上下文令牌数",
+                    "pauseAfterFailures": "失败多少次后暂停",
+                    "permissions": "权限",
+                    "permissionsHint": "控制此代理可以自行执行哪些操作。",
+                    "save": "保存设置",
+                    "mergePolicy": "合并策略",
+                    "mergePolicyHint": "此代理是否可以合并自己创建的拉取请求，以及需要满足哪些条件。"
+                },
+                "cadence": {
+                    "manual": "手动",
+                    "manualHint": "仅在您触发时运行",
+                    "hourly": "每小时",
+                    "everySixHours": "每 6 小时",
+                    "daily": "每天 09:00",
+                    "weekly": "每周一",
+                    "monthly": "每月 1 日"
+                },
+                "toast": {
+                    "organizationSaved": "组织设置已保存",
+                    "organizationSaveFailed": "无法保存组织设置",
+                    "saved": "代理设置已保存",
+                    "saveFailed": "无法保存设置",
+                    "paused": "代理已暂停",
+                    "pausedDuringRun": "代理已暂停。正在进行的运行会先执行完毕。",
+                    "activated": "代理已激活",
+                    "statusFailed": "无法更新状态",
+                    "mergePolicySaveFailed": "无法保存合并策略"
                 }
             },
             "guardrails": {
@@ -2003,6 +2051,16 @@
                 "lastRunStatus": "上次运行：{status}",
                 "capabilities": "能力",
                 "capabilitiesEmpty": "尚未设置任何能力。"
+            },
+            "permissions": {
+                "canCreateAgents": "创建代理",
+                "canAssignTasks": "分配任务",
+                "canEditSkills": "编辑技能",
+                "canEditAgentFiles": "编辑指令",
+                "canSpend": "使用预算",
+                "canCommitToRepo": "向仓库提交代码",
+                "canOpenPullRequests": "创建拉取请求",
+                "canCallExternalTools": "调用外部工具"
             }
         },
         "runsPage": {

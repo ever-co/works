@@ -1669,6 +1669,54 @@
                     "propose": "Werk voorstellen",
                     "noop": "Niets doen",
                     "observe": "Alleen observeren"
+                },
+                "form": {
+                    "identity": "Identiteit",
+                    "name": "Naam",
+                    "jobTitle": "Functie",
+                    "capabilities": "Mogelijkheden",
+                    "runtime": "Runtime",
+                    "runtimeHint": "Model, frequentie en gedrag bij inactiviteit voor deze agent.",
+                    "aiProvider": "AI-provider",
+                    "accountDefault": "Standaard van het account",
+                    "customProvider": "Voer een provider-ID in…",
+                    "customProviderExample": "bijv. openrouter",
+                    "model": "Model",
+                    "modelHint": "Laat leeg om de standaard van de provider te gebruiken.",
+                    "modelNeedsProvider": "Kies eerst een AI-provider.",
+                    "environment": "Omgeving",
+                    "environmentNone": "Geen (standaard)",
+                    "heartbeatCadence": "Hartslagfrequentie",
+                    "heartbeatCadencePlaceholder": "manual of cron-expressie",
+                    "customCadence": "Voer een cron-expressie in…",
+                    "idleBehavior": "Gedrag bij inactiviteit",
+                    "skillContextTokens": "Contexttokens voor vaardigheden",
+                    "pauseAfterFailures": "Pauzeren na aantal mislukkingen",
+                    "permissions": "Machtigingen",
+                    "permissionsHint": "Bepaal wat deze agent zelfstandig mag doen.",
+                    "save": "Instellingen opslaan",
+                    "mergePolicy": "Mergebeleid",
+                    "mergePolicyHint": "Of deze agent de pull requests die hij opent mag samenvoegen, en onder welke voorwaarden."
+                },
+                "cadence": {
+                    "manual": "Handmatig",
+                    "manualHint": "Draait alleen als jij hem start",
+                    "hourly": "Elk uur",
+                    "everySixHours": "Elke 6 uur",
+                    "daily": "Dagelijks om 09:00",
+                    "weekly": "Wekelijks op maandag",
+                    "monthly": "Maandelijks op de 1e"
+                },
+                "toast": {
+                    "organizationSaved": "Organisatie-instellingen opgeslagen",
+                    "organizationSaveFailed": "Kon de organisatie-instellingen niet opslaan",
+                    "saved": "Agentinstellingen opgeslagen",
+                    "saveFailed": "Kon de instellingen niet opslaan",
+                    "paused": "Agent gepauzeerd",
+                    "pausedDuringRun": "Agent gepauzeerd. De lopende run wordt nog afgemaakt.",
+                    "activated": "Agent geactiveerd",
+                    "statusFailed": "Kon de status niet bijwerken",
+                    "mergePolicySaveFailed": "Kon het mergebeleid niet opslaan"
                 }
             },
             "guardrails": {
@@ -2003,6 +2051,16 @@
                 "lastRunStatus": "laatste run: {status}",
                 "capabilities": "Mogelijkheden",
                 "capabilitiesEmpty": "Nog geen mogelijkheden ingesteld."
+            },
+            "permissions": {
+                "canCreateAgents": "Agents aanmaken",
+                "canAssignTasks": "Taken toewijzen",
+                "canEditSkills": "Vaardigheden bewerken",
+                "canEditAgentFiles": "Instructies bewerken",
+                "canSpend": "Budget uitgeven",
+                "canCommitToRepo": "Committen naar de repository",
+                "canOpenPullRequests": "Pull requests openen",
+                "canCallExternalTools": "Externe tools aanroepen"
             }
         },
         "runsPage": {

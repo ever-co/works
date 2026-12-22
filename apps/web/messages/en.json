@@ -2084,6 +2084,54 @@
                     "propose": "Propose work",
                     "noop": "Do nothing",
                     "observe": "Observe only"
+                },
+                "form": {
+                    "identity": "Identity",
+                    "name": "Name",
+                    "jobTitle": "Title",
+                    "capabilities": "Capabilities",
+                    "runtime": "Runtime",
+                    "runtimeHint": "Model, cadence, and idle behavior for this Agent.",
+                    "aiProvider": "AI provider",
+                    "accountDefault": "Account default",
+                    "customProvider": "Enter a provider id…",
+                    "customProviderExample": "e.g. openrouter",
+                    "model": "Model",
+                    "modelHint": "Leave empty to use the provider default.",
+                    "modelNeedsProvider": "Pick an AI provider first.",
+                    "environment": "Environment",
+                    "environmentNone": "None (default)",
+                    "heartbeatCadence": "Heartbeat cadence",
+                    "heartbeatCadencePlaceholder": "manual or cron expression",
+                    "customCadence": "Enter a cron expression…",
+                    "idleBehavior": "Idle behavior",
+                    "skillContextTokens": "Skill context tokens",
+                    "pauseAfterFailures": "Pause after failures",
+                    "permissions": "Permissions",
+                    "permissionsHint": "Control what this Agent is allowed to do on its own.",
+                    "save": "Save settings",
+                    "mergePolicy": "Merge policy",
+                    "mergePolicyHint": "Whether this Agent may land the pull requests it opens, and under what conditions."
+                },
+                "cadence": {
+                    "manual": "Manual",
+                    "manualHint": "Only runs when you trigger it",
+                    "hourly": "Hourly",
+                    "everySixHours": "Every 6 hours",
+                    "daily": "Daily at 09:00",
+                    "weekly": "Weekly on Monday",
+                    "monthly": "Monthly on the 1st"
+                },
+                "toast": {
+                    "organizationSaved": "Organization settings saved",
+                    "organizationSaveFailed": "Could not save organization settings",
+                    "saved": "Agent settings saved",
+                    "saveFailed": "Could not save settings",
+                    "paused": "Agent paused",
+                    "pausedDuringRun": "Agent paused. The run in progress finishes first.",
+                    "activated": "Agent activated",
+                    "statusFailed": "Could not update status",
+                    "mergePolicySaveFailed": "Could not save the merge policy"
                 }
             },
             "guardrails": {
@@ -2392,6 +2440,16 @@
                 "lastRunStatus": "last run {status}",
                 "capabilities": "Capabilities",
                 "capabilitiesEmpty": "No capabilities set yet."
+            },
+            "permissions": {
+                "canCreateAgents": "Create agents",
+                "canAssignTasks": "Assign tasks",
+                "canEditSkills": "Edit skills",
+                "canEditAgentFiles": "Edit instructions",
+                "canSpend": "Spend budget",
+                "canCommitToRepo": "Commit to repo",
+                "canOpenPullRequests": "Open pull requests",
+                "canCallExternalTools": "Call external tools"
             }
         },
         "runsPage": {

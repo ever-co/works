@@ -1669,6 +1669,54 @@
                     "propose": "İş öner",
                     "noop": "Hiçbir şey yapma",
                     "observe": "Yalnızca gözlemle"
+                },
+                "form": {
+                    "identity": "Kimlik",
+                    "name": "Ad",
+                    "jobTitle": "Unvan",
+                    "capabilities": "Yetkinlikler",
+                    "runtime": "Çalışma zamanı",
+                    "runtimeHint": "Bu ajanın modeli, sıklığı ve boştayken davranışı.",
+                    "aiProvider": "AI sağlayıcısı",
+                    "accountDefault": "Hesap varsayılanı",
+                    "customProvider": "Sağlayıcı kimliği girin…",
+                    "customProviderExample": "örn. openrouter",
+                    "model": "Model",
+                    "modelHint": "Sağlayıcının varsayılanını kullanmak için boş bırakın.",
+                    "modelNeedsProvider": "Önce bir AI sağlayıcısı seçin.",
+                    "environment": "Ortam",
+                    "environmentNone": "Yok (varsayılan)",
+                    "heartbeatCadence": "Kalp atışı sıklığı",
+                    "heartbeatCadencePlaceholder": "manual veya cron ifadesi",
+                    "customCadence": "Bir cron ifadesi girin…",
+                    "idleBehavior": "Boştayken davranış",
+                    "skillContextTokens": "Yetenek bağlamı için token sayısı",
+                    "pauseAfterFailures": "Kaç başarısızlıktan sonra duraklatılsın",
+                    "permissions": "İzinler",
+                    "permissionsHint": "Bu ajanın kendi başına neler yapabileceğini belirleyin.",
+                    "save": "Ayarları kaydet",
+                    "mergePolicy": "Birleştirme politikası",
+                    "mergePolicyHint": "Bu ajanın açtığı pull request’leri birleştirip birleştiremeyeceğini ve bunun koşullarını belirler."
+                },
+                "cadence": {
+                    "manual": "Manuel",
+                    "manualHint": "Yalnızca siz tetiklediğinizde çalışır",
+                    "hourly": "Her saat",
+                    "everySixHours": "Her 6 saatte bir",
+                    "daily": "Her gün 09:00’da",
+                    "weekly": "Her hafta pazartesi günü",
+                    "monthly": "Her ayın 1’inde"
+                },
+                "toast": {
+                    "organizationSaved": "Organizasyon ayarları kaydedildi",
+                    "organizationSaveFailed": "Organizasyon ayarları kaydedilemedi",
+                    "saved": "Ajan ayarları kaydedildi",
+                    "saveFailed": "Ayarlar kaydedilemedi",
+                    "paused": "Ajan duraklatıldı",
+                    "pausedDuringRun": "Ajan duraklatıldı. Süren çalıştırma önce tamamlanacak.",
+                    "activated": "Ajan etkinleştirildi",
+                    "statusFailed": "Durum güncellenemedi",
+                    "mergePolicySaveFailed": "Birleştirme politikası kaydedilemedi"
                 }
             },
             "guardrails": {
@@ -2003,6 +2051,16 @@
                 "lastRunStatus": "son çalıştırma: {status}",
                 "capabilities": "Yetkinlikler",
                 "capabilitiesEmpty": "Henüz yetkinlik belirlenmedi."
+            },
+            "permissions": {
+                "canCreateAgents": "Ajan oluşturma",
+                "canAssignTasks": "Görev atama",
+                "canEditSkills": "Yetenekleri düzenleme",
+                "canEditAgentFiles": "Talimatları düzenleme",
+                "canSpend": "Bütçeden harcama yapma",
+                "canCommitToRepo": "Depoya commit yapma",
+                "canOpenPullRequests": "Pull request açma",
+                "canCallExternalTools": "Harici araçları çağırma"
             }
         },
         "runsPage": {

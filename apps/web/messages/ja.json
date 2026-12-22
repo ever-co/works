@@ -1669,6 +1669,54 @@
                     "propose": "作業を提案",
                     "noop": "何もしない",
                     "observe": "観察のみ"
+                },
+                "form": {
+                    "identity": "基本情報",
+                    "name": "名前",
+                    "jobTitle": "役職",
+                    "capabilities": "機能",
+                    "runtime": "ランタイム",
+                    "runtimeHint": "このエージェントのモデル、間隔、アイドル時の動作です。",
+                    "aiProvider": "AI プロバイダー",
+                    "accountDefault": "アカウントのデフォルト",
+                    "customProvider": "プロバイダー ID を入力…",
+                    "customProviderExample": "例: openrouter",
+                    "model": "モデル",
+                    "modelHint": "空欄にすると、プロバイダーのデフォルトを使用します。",
+                    "modelNeedsProvider": "先に AI プロバイダーを選択してください。",
+                    "environment": "環境",
+                    "environmentNone": "なし（デフォルト）",
+                    "heartbeatCadence": "ハートビートの間隔",
+                    "heartbeatCadencePlaceholder": "manual または cron 式",
+                    "customCadence": "cron 式を入力…",
+                    "idleBehavior": "アイドル時の動作",
+                    "skillContextTokens": "スキルのコンテキストトークン数",
+                    "pauseAfterFailures": "一時停止するまでの失敗回数",
+                    "permissions": "権限",
+                    "permissionsHint": "このエージェントが自分の判断で実行できることを設定します。",
+                    "save": "設定を保存",
+                    "mergePolicy": "マージポリシー",
+                    "mergePolicyHint": "このエージェントが、自分で作成したプルリクエストをマージできるかどうかと、その条件です。"
+                },
+                "cadence": {
+                    "manual": "手動",
+                    "manualHint": "手動で開始したときだけ実行",
+                    "hourly": "1 時間ごと",
+                    "everySixHours": "6 時間ごと",
+                    "daily": "毎日 09:00",
+                    "weekly": "毎週月曜日",
+                    "monthly": "毎月 1 日"
+                },
+                "toast": {
+                    "organizationSaved": "組織の設定を保存しました",
+                    "organizationSaveFailed": "組織の設定を保存できませんでした",
+                    "saved": "エージェントの設定を保存しました",
+                    "saveFailed": "設定を保存できませんでした",
+                    "paused": "エージェントを一時停止しました",
+                    "pausedDuringRun": "エージェントを一時停止しました。進行中の実行は最後まで続きます。",
+                    "activated": "エージェントを有効化しました",
+                    "statusFailed": "ステータスを更新できませんでした",
+                    "mergePolicySaveFailed": "マージポリシーを保存できませんでした"
                 }
             },
             "guardrails": {
@@ -2003,6 +2051,16 @@
                 "lastRunStatus": "最終実行: {status}",
                 "capabilities": "機能",
                 "capabilitiesEmpty": "機能はまだ設定されていません。"
+            },
+            "permissions": {
+                "canCreateAgents": "エージェントの作成",
+                "canAssignTasks": "タスクの割り当て",
+                "canEditSkills": "スキルの編集",
+                "canEditAgentFiles": "指示の編集",
+                "canSpend": "予算の使用",
+                "canCommitToRepo": "リポジトリへのコミット",
+                "canOpenPullRequests": "プルリクエストの作成",
+                "canCallExternalTools": "外部ツールの呼び出し"
             }
         },
         "runsPage": {

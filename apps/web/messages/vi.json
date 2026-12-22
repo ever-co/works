@@ -1669,6 +1669,54 @@
                     "propose": "Đề xuất công việc",
                     "noop": "Không làm gì",
                     "observe": "Chỉ quan sát"
+                },
+                "form": {
+                    "identity": "Thông tin cơ bản",
+                    "name": "Tên",
+                    "jobTitle": "Chức danh",
+                    "capabilities": "Khả năng",
+                    "runtime": "Môi trường chạy",
+                    "runtimeHint": "Mô hình, chu kỳ và hành vi khi nhàn rỗi của tác nhân này.",
+                    "aiProvider": "Nhà cung cấp AI",
+                    "accountDefault": "Mặc định của tài khoản",
+                    "customProvider": "Nhập ID nhà cung cấp…",
+                    "customProviderExample": "ví dụ: openrouter",
+                    "model": "Mô hình",
+                    "modelHint": "Để trống để dùng mặc định của nhà cung cấp.",
+                    "modelNeedsProvider": "Hãy chọn nhà cung cấp AI trước.",
+                    "environment": "Môi trường",
+                    "environmentNone": "Không có (mặc định)",
+                    "heartbeatCadence": "Chu kỳ nhịp đập",
+                    "heartbeatCadencePlaceholder": "manual hoặc biểu thức cron",
+                    "customCadence": "Nhập biểu thức cron…",
+                    "idleBehavior": "Hành vi khi nhàn rỗi",
+                    "skillContextTokens": "Số token ngữ cảnh cho kỹ năng",
+                    "pauseAfterFailures": "Số lần thất bại trước khi tạm dừng",
+                    "permissions": "Quyền",
+                    "permissionsHint": "Kiểm soát những gì tác nhân này được phép tự làm.",
+                    "save": "Lưu cài đặt",
+                    "mergePolicy": "Chính sách hợp nhất",
+                    "mergePolicyHint": "Tác nhân này có được hợp nhất các pull request do chính nó mở hay không, và với điều kiện nào."
+                },
+                "cadence": {
+                    "manual": "Thủ công",
+                    "manualHint": "Chỉ chạy khi bạn kích hoạt",
+                    "hourly": "Hàng giờ",
+                    "everySixHours": "Mỗi 6 giờ",
+                    "daily": "Hàng ngày lúc 09:00",
+                    "weekly": "Hàng tuần vào thứ Hai",
+                    "monthly": "Hàng tháng vào ngày 1"
+                },
+                "toast": {
+                    "organizationSaved": "Đã lưu cài đặt tổ chức",
+                    "organizationSaveFailed": "Không thể lưu cài đặt tổ chức",
+                    "saved": "Đã lưu cài đặt tác nhân",
+                    "saveFailed": "Không thể lưu cài đặt",
+                    "paused": "Đã tạm dừng tác nhân",
+                    "pausedDuringRun": "Đã tạm dừng tác nhân. Lượt chạy đang diễn ra vẫn sẽ chạy đến khi hoàn tất.",
+                    "activated": "Đã kích hoạt tác nhân",
+                    "statusFailed": "Không thể cập nhật trạng thái",
+                    "mergePolicySaveFailed": "Không thể lưu chính sách hợp nhất"
                 }
             },
             "guardrails": {
@@ -2003,6 +2051,16 @@
                 "lastRunStatus": "lượt chạy cuối: {status}",
                 "capabilities": "Khả năng",
                 "capabilitiesEmpty": "Chưa đặt khả năng nào."
+            },
+            "permissions": {
+                "canCreateAgents": "Tạo tác nhân",
+                "canAssignTasks": "Giao Task",
+                "canEditSkills": "Chỉnh sửa kỹ năng",
+                "canEditAgentFiles": "Chỉnh sửa hướng dẫn",
+                "canSpend": "Chi tiêu ngân sách",
+                "canCommitToRepo": "Commit vào kho mã",
+                "canOpenPullRequests": "Mở pull request",
+                "canCallExternalTools": "Gọi công cụ bên ngoài"
             }
         },
         "runsPage": {

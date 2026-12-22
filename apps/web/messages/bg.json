@@ -1724,6 +1724,54 @@
                     "propose": "Предлагане на работа",
                     "noop": "Без действие",
                     "observe": "Само наблюдение"
+                },
+                "form": {
+                    "identity": "Основни данни",
+                    "name": "Име",
+                    "jobTitle": "Длъжност",
+                    "capabilities": "Възможности",
+                    "runtime": "Режим на работа",
+                    "runtimeHint": "Модел, интервал и поведение на този агент при бездействие.",
+                    "aiProvider": "AI доставчик",
+                    "accountDefault": "По подразбиране за акаунта",
+                    "customProvider": "Въведете ID на доставчик…",
+                    "customProviderExample": "напр. openrouter",
+                    "model": "Модел",
+                    "modelHint": "Оставете празно, за да се използва моделът по подразбиране на доставчика.",
+                    "modelNeedsProvider": "Първо изберете AI доставчик.",
+                    "environment": "Среда",
+                    "environmentNone": "Няма (по подразбиране)",
+                    "heartbeatCadence": "Интервал на пулса",
+                    "heartbeatCadencePlaceholder": "manual или cron израз",
+                    "customCadence": "Въведете cron израз…",
+                    "idleBehavior": "Поведение при бездействие",
+                    "skillContextTokens": "Токени в контекста за умения",
+                    "pauseAfterFailures": "Брой неуспехи до пауза",
+                    "permissions": "Разрешения",
+                    "permissionsHint": "Определете какво може да прави този агент самостоятелно.",
+                    "save": "Запази настройките",
+                    "mergePolicy": "Политика за сливане",
+                    "mergePolicyHint": "Дали този агент може да слива заявките, които отваря, и при какви условия."
+                },
+                "cadence": {
+                    "manual": "Ръчно",
+                    "manualHint": "Работи само когато го стартирате",
+                    "hourly": "Ежечасно",
+                    "everySixHours": "На всеки 6 часа",
+                    "daily": "Всеки ден в 09:00",
+                    "weekly": "Всяка седмица в понеделник",
+                    "monthly": "Всеки месец на 1-во число"
+                },
+                "toast": {
+                    "organizationSaved": "Настройките на организацията са запазени",
+                    "organizationSaveFailed": "Настройките на организацията не можаха да бъдат запазени",
+                    "saved": "Настройките на агента са запазени",
+                    "saveFailed": "Настройките не можаха да бъдат запазени",
+                    "paused": "Агентът е на пауза",
+                    "pausedDuringRun": "Агентът е на пауза. Текущото изпълнение ще бъде довършено.",
+                    "activated": "Агентът е активиран",
+                    "statusFailed": "Статусът не можа да бъде обновен",
+                    "mergePolicySaveFailed": "Политиката за сливане не можа да бъде запазена"
                 }
             },
             "guardrails": {
@@ -2034,6 +2082,16 @@
                 "lastRunStatus": "последно изпълнение: {status}",
                 "capabilities": "Възможности",
                 "capabilitiesEmpty": "Все още няма зададени възможности."
+            },
+            "permissions": {
+                "canCreateAgents": "Създаване на агенти",
+                "canAssignTasks": "Възлагане на задачи",
+                "canEditSkills": "Редактиране на умения",
+                "canEditAgentFiles": "Редактиране на инструкции",
+                "canSpend": "Харчене от бюджета",
+                "canCommitToRepo": "Commit в хранилището",
+                "canOpenPullRequests": "Отваряне на заявки за сливане",
+                "canCallExternalTools": "Извикване на външни инструменти"
             }
         },
         "runsPage": {

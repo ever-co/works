@@ -1669,6 +1669,54 @@
                     "propose": "เสนองาน",
                     "noop": "ไม่ทำอะไร",
                     "observe": "สังเกตการณ์เท่านั้น"
+                },
+                "form": {
+                    "identity": "ข้อมูลพื้นฐาน",
+                    "name": "ชื่อ",
+                    "jobTitle": "ตำแหน่ง",
+                    "capabilities": "ความสามารถ",
+                    "runtime": "รันไทม์",
+                    "runtimeHint": "โมเดล รอบการทำงาน และพฤติกรรมเมื่อว่างของเอเจนต์นี้",
+                    "aiProvider": "ผู้ให้บริการ AI",
+                    "accountDefault": "ค่าเริ่มต้นของบัญชี",
+                    "customProvider": "ป้อนรหัสผู้ให้บริการ…",
+                    "customProviderExample": "เช่น openrouter",
+                    "model": "โมเดล",
+                    "modelHint": "เว้นว่างไว้เพื่อใช้ค่าเริ่มต้นของผู้ให้บริการ",
+                    "modelNeedsProvider": "เลือกผู้ให้บริการ AI ก่อน",
+                    "environment": "สภาพแวดล้อม",
+                    "environmentNone": "ไม่มี (ค่าเริ่มต้น)",
+                    "heartbeatCadence": "รอบของฮาร์ตบีต",
+                    "heartbeatCadencePlaceholder": "manual หรือนิพจน์ cron",
+                    "customCadence": "ป้อนนิพจน์ cron…",
+                    "idleBehavior": "พฤติกรรมเมื่อว่าง",
+                    "skillContextTokens": "จำนวนโทเค็นบริบทของทักษะ",
+                    "pauseAfterFailures": "จำนวนครั้งที่ล้มเหลวก่อนหยุดชั่วคราว",
+                    "permissions": "สิทธิ์",
+                    "permissionsHint": "ควบคุมว่าเอเจนต์นี้ทำอะไรได้เองบ้าง",
+                    "save": "บันทึกการตั้งค่า",
+                    "mergePolicy": "นโยบายการผสาน",
+                    "mergePolicyHint": "เอเจนต์นี้ผสานพูลรีเควสต์ที่ตัวเองเปิดได้หรือไม่ และภายใต้เงื่อนไขใด"
+                },
+                "cadence": {
+                    "manual": "ด้วยตนเอง",
+                    "manualHint": "รันเฉพาะเมื่อคุณสั่ง",
+                    "hourly": "ทุกชั่วโมง",
+                    "everySixHours": "ทุก 6 ชั่วโมง",
+                    "daily": "ทุกวันเวลา 09:00 น.",
+                    "weekly": "ทุกวันจันทร์",
+                    "monthly": "ทุกวันที่ 1 ของเดือน"
+                },
+                "toast": {
+                    "organizationSaved": "บันทึกการตั้งค่าองค์กรแล้ว",
+                    "organizationSaveFailed": "ไม่สามารถบันทึกการตั้งค่าองค์กรได้",
+                    "saved": "บันทึกการตั้งค่าเอเจนต์แล้ว",
+                    "saveFailed": "ไม่สามารถบันทึกการตั้งค่าได้",
+                    "paused": "หยุดเอเจนต์ชั่วคราวแล้ว",
+                    "pausedDuringRun": "หยุดเอเจนต์ชั่วคราวแล้ว การรันที่กำลังดำเนินอยู่จะทำงานต่อจนเสร็จ",
+                    "activated": "เปิดใช้งานเอเจนต์แล้ว",
+                    "statusFailed": "ไม่สามารถอัปเดตสถานะได้",
+                    "mergePolicySaveFailed": "ไม่สามารถบันทึกนโยบายการผสานได้"
                 }
             },
             "guardrails": {
@@ -2003,6 +2051,16 @@
                 "lastRunStatus": "รันล่าสุด: {status}",
                 "capabilities": "ความสามารถ",
                 "capabilitiesEmpty": "ยังไม่ได้กำหนดความสามารถ"
+            },
+            "permissions": {
+                "canCreateAgents": "สร้างเอเจนต์",
+                "canAssignTasks": "มอบหมายงาน",
+                "canEditSkills": "แก้ไขทักษะ",
+                "canEditAgentFiles": "แก้ไขคำแนะนำ",
+                "canSpend": "ใช้งบประมาณ",
+                "canCommitToRepo": "คอมมิตไปยังรีโพซิทอรี",
+                "canOpenPullRequests": "เปิดพูลรีเควสต์",
+                "canCallExternalTools": "เรียกใช้เครื่องมือภายนอก"
             }
         },
         "runsPage": {

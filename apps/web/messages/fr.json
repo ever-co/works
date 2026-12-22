@@ -1724,6 +1724,54 @@
                     "propose": "Proposer du travail",
                     "noop": "Ne rien faire",
                     "observe": "Observer uniquement"
+                },
+                "form": {
+                    "identity": "Identité",
+                    "name": "Nom",
+                    "jobTitle": "Fonction",
+                    "capabilities": "Capacités",
+                    "runtime": "Exécution",
+                    "runtimeHint": "Modèle, cadence et comportement en cas d'inactivité de cet agent.",
+                    "aiProvider": "Fournisseur d'IA",
+                    "accountDefault": "Valeur par défaut du compte",
+                    "customProvider": "Saisir un ID de fournisseur…",
+                    "customProviderExample": "p. ex. openrouter",
+                    "model": "Modèle",
+                    "modelHint": "Laissez vide pour utiliser la valeur par défaut du fournisseur.",
+                    "modelNeedsProvider": "Choisissez d'abord un fournisseur d'IA.",
+                    "environment": "Environnement",
+                    "environmentNone": "Aucun (par défaut)",
+                    "heartbeatCadence": "Cadence des battements",
+                    "heartbeatCadencePlaceholder": "manual ou expression cron",
+                    "customCadence": "Saisir une expression cron…",
+                    "idleBehavior": "Comportement en cas d'inactivité",
+                    "skillContextTokens": "Tokens de contexte pour les compétences",
+                    "pauseAfterFailures": "Nombre d'échecs avant la pause",
+                    "permissions": "Autorisations",
+                    "permissionsHint": "Définissez ce que cet agent peut faire de lui-même.",
+                    "save": "Enregistrer les paramètres",
+                    "mergePolicy": "Politique de fusion",
+                    "mergePolicyHint": "Indique si cet agent peut fusionner les pull requests qu'il ouvre, et à quelles conditions."
+                },
+                "cadence": {
+                    "manual": "Manuelle",
+                    "manualHint": "S'exécute uniquement quand vous le lancez",
+                    "hourly": "Toutes les heures",
+                    "everySixHours": "Toutes les 6 heures",
+                    "daily": "Tous les jours à 09:00",
+                    "weekly": "Toutes les semaines, le lundi",
+                    "monthly": "Tous les mois, le 1er"
+                },
+                "toast": {
+                    "organizationSaved": "Paramètres d'organisation enregistrés",
+                    "organizationSaveFailed": "Impossible d'enregistrer les paramètres d'organisation",
+                    "saved": "Paramètres de l'agent enregistrés",
+                    "saveFailed": "Impossible d'enregistrer les paramètres",
+                    "paused": "Agent mis en pause",
+                    "pausedDuringRun": "Agent mis en pause. L'exécution en cours va jusqu'à son terme.",
+                    "activated": "Agent activé",
+                    "statusFailed": "Impossible de mettre à jour le statut",
+                    "mergePolicySaveFailed": "Impossible d'enregistrer la politique de fusion"
                 }
             },
             "guardrails": {
@@ -2034,6 +2082,16 @@
                 "lastRunStatus": "dernière exécution : {status}",
                 "capabilities": "Capacités",
                 "capabilitiesEmpty": "Aucune capacité définie pour l'instant."
+            },
+            "permissions": {
+                "canCreateAgents": "Créer des agents",
+                "canAssignTasks": "Assigner des tâches",
+                "canEditSkills": "Modifier les compétences",
+                "canEditAgentFiles": "Modifier les instructions",
+                "canSpend": "Dépenser le budget",
+                "canCommitToRepo": "Faire des commits dans le dépôt",
+                "canOpenPullRequests": "Ouvrir des pull requests",
+                "canCallExternalTools": "Appeler des outils externes"
             }
         },
         "runsPage": {

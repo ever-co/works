@@ -1669,6 +1669,54 @@
                     "propose": "Предлагать работу",
                     "noop": "Ничего не делать",
                     "observe": "Только наблюдать"
+                },
+                "form": {
+                    "identity": "Основные данные",
+                    "name": "Имя",
+                    "jobTitle": "Должность",
+                    "capabilities": "Возможности",
+                    "runtime": "Режим работы",
+                    "runtimeHint": "Модель, периодичность и поведение этого агента при простое.",
+                    "aiProvider": "Провайдер ИИ",
+                    "accountDefault": "По умолчанию для аккаунта",
+                    "customProvider": "Введите ID провайдера…",
+                    "customProviderExample": "например, openrouter",
+                    "model": "Модель",
+                    "modelHint": "Оставьте пустым, чтобы использовать модель провайдера по умолчанию.",
+                    "modelNeedsProvider": "Сначала выберите провайдера ИИ.",
+                    "environment": "Среда",
+                    "environmentNone": "Нет (по умолчанию)",
+                    "heartbeatCadence": "Периодичность сигнала",
+                    "heartbeatCadencePlaceholder": "manual или выражение cron",
+                    "customCadence": "Введите выражение cron…",
+                    "idleBehavior": "Поведение при простое",
+                    "skillContextTokens": "Токены контекста на навыки",
+                    "pauseAfterFailures": "Число сбоев до паузы",
+                    "permissions": "Разрешения",
+                    "permissionsHint": "Определите, что этому агенту разрешено делать самостоятельно.",
+                    "save": "Сохранить настройки",
+                    "mergePolicy": "Политика слияния",
+                    "mergePolicyHint": "Может ли этот агент сливать пул-реквесты, которые он открывает, и при каких условиях."
+                },
+                "cadence": {
+                    "manual": "Вручную",
+                    "manualHint": "Работает, только когда вы его запускаете",
+                    "hourly": "Ежечасно",
+                    "everySixHours": "Каждые 6 часов",
+                    "daily": "Ежедневно в 09:00",
+                    "weekly": "Еженедельно по понедельникам",
+                    "monthly": "Ежемесячно 1-го числа"
+                },
+                "toast": {
+                    "organizationSaved": "Настройки организации сохранены",
+                    "organizationSaveFailed": "Не удалось сохранить настройки организации",
+                    "saved": "Настройки агента сохранены",
+                    "saveFailed": "Не удалось сохранить настройки",
+                    "paused": "Агент приостановлен",
+                    "pausedDuringRun": "Агент приостановлен. Текущий запуск будет доведён до конца.",
+                    "activated": "Агент активирован",
+                    "statusFailed": "Не удалось обновить статус",
+                    "mergePolicySaveFailed": "Не удалось сохранить политику слияния"
                 }
             },
             "guardrails": {
@@ -2003,6 +2051,16 @@
                 "lastRunStatus": "последний запуск: {status}",
                 "capabilities": "Возможности",
                 "capabilitiesEmpty": "Возможности пока не указаны."
+            },
+            "permissions": {
+                "canCreateAgents": "Создавать агентов",
+                "canAssignTasks": "Назначать задачи",
+                "canEditSkills": "Изменять навыки",
+                "canEditAgentFiles": "Изменять инструкции",
+                "canSpend": "Расходовать бюджет",
+                "canCommitToRepo": "Делать коммиты в репозиторий",
+                "canOpenPullRequests": "Открывать пул-реквесты",
+                "canCallExternalTools": "Вызывать внешние инструменты"
             }
         },
         "runsPage": {
