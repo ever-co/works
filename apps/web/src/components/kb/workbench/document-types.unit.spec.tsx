@@ -44,6 +44,13 @@ describe('the type of a document in the knowledge base of a Work', () => {
         expect(type).toHaveTextContent('Marke');
     });
 
+    it('is written in the page language on the filter chips', () => {
+        renderInGerman(<KbSearchPalette workId="work-1" defaultOpen />);
+        const chips = screen.getAllByTestId('kb-workbench-search-palette-class-chip');
+        const brand = chips.find((chip) => chip.dataset.kbClass === 'brand');
+        expect(brand).toHaveTextContent('Marke');
+    });
+
     it('is written in the page language in the link suggestions', () => {
         const items = [{ id: 'document-1', path: HIT.path, title: HIT.title, class: HIT.class }];
         renderInGerman(

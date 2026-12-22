@@ -99,6 +99,7 @@ export function KbSearchPalette({
     defaultOpen = false,
 }: KbSearchPaletteProps) {
     const t = useTranslations('dashboard.workDetail.kb.workbench');
+    const valueLabel = useKbValueLabel();
     const router = useRouter();
 
     const [open, setOpen] = useState(defaultOpen);
@@ -322,7 +323,7 @@ export function KbSearchPalette({
                                 statusFilter: t('search.filter.status'),
                                 lockedFilter: t('search.filter.locked'),
                                 languageFilter: t('search.filter.language'),
-                                classLabel: (cls) => cls,
+                                classLabel: (cls) => valueLabel('type', cls),
                                 statusLabel: (status) =>
                                     status === 'active'
                                         ? t('metadata.statusActive')
