@@ -36,7 +36,8 @@ interface Bounds {
 /**
  * jsdom lays nothing out, so the strip and the active tab get the boxes a
  * browser would give them: the strip is the visible part of the row, the
- * active tab is wherever the long label pushed it.
+ * active tab is wherever the long label pushed it. The strip is the only
+ * `div` and the active tab the only link whose box the row reads.
  */
 const layout: { strip: Bounds; activeTab: Bounds } = {
     strip: { left: 0, right: 600 },
@@ -58,28 +59,24 @@ function rect(bounds: Bounds): DOMRect {
     };
 }
 
-function isStrip(element: Element): boolean {
-    return element.parentElement?.tagName === 'NAV';
-}
-
-function isActiveTab(element: Element): boolean {
-    return element.getAttribute('href') === pathname;
-}
-
-let resizeCallbacks: Array<() => void> = [];
+let resizeCallbacks: (() => void)[] = [];
 
 class CapturingResizeObserver {
+    observe = vi.fn();
+    unobserve = vi.fn();
+    disconnect = vi.fn();
+
     constructor(callback: () => void) {
         resizeCallbacks.push(callback);
     }
-    observe() {}
-    unobserve() {}
-    disconnect() {}
 }
 
-function stripOf(): HTMLElement {
-    const nav = screen.getByRole('navigation');
-    return nav.firstElementChild as HTMLElement;
+function findStrip(): Element {
+    const strip = screen.getByRole('navigation').firstElementChild;
+    if (!strip) {
+        throw new Error('The tab strip is not rendered');
+    }
+    return strip;
 }
 
 function makeWork(): Work {
@@ -91,17 +88,12 @@ beforeEach(() => {
     layout.strip = { left: 0, right: 600 };
     resizeCallbacks = [];
     vi.stubGlobal('ResizeObserver', CapturingResizeObserver);
-    vi.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(function (
-        this: Element,
-    ) {
-        if (isStrip(this)) {
-            return rect(layout.strip);
-        }
-        if (isActiveTab(this)) {
-            return rect(layout.activeTab);
-        }
-        return rect({ left: 0, right: 0 });
-    });
+    vi.spyOn(HTMLDivElement.prototype, 'getBoundingClientRect').mockImplementation(() =>
+        rect(layout.strip),
+    );
+    vi.spyOn(HTMLAnchorElement.prototype, 'getBoundingClientRect').mockImplementation(() =>
+        rect(layout.activeTab),
+    );
 });
 
 afterEach(() => {
@@ -116,7 +108,7 @@ describe('WorkTabs keeps the active tab readable in a strip that overflows', () 
 
         render(<WorkTabs work={makeWork()} />);
 
-        expect(stripOf().scrollLeft).toBe(120);
+        expect(findStrip().scrollLeft).toBe(120);
     });
 
     it('scrolls back when the active tab starts before the visible part', () => {
@@ -124,13 +116,13 @@ describe('WorkTabs keeps the active tab readable in a strip that overflows', () 
         const { rerender } = render(<WorkTabs work={makeWork()} />);
         // The row was scrolled to its end, then Overview, now 80px past the
         // start edge, becomes the active tab.
-        stripOf().scrollLeft = 300;
+        findStrip().scrollLeft = 300;
         pathname = '/works/w1';
         layout.activeTab = { left: -80, right: 40 };
 
         rerender(<WorkTabs work={makeWork()} />);
 
-        expect(stripOf().scrollLeft).toBe(220);
+        expect(findStrip().scrollLeft).toBe(220);
     });
 
     it('leaves the strip where it is when the active tab already fits', () => {
@@ -138,21 +130,23 @@ describe('WorkTabs keeps the active tab readable in a strip that overflows', () 
 
         render(<WorkTabs work={makeWork()} />);
 
-        expect(stripOf().scrollLeft).toBe(0);
+        expect(findStrip().scrollLeft).toBe(0);
     });
 
     it('reveals the active tab again when the strip narrows after the page opened', () => {
         layout.activeTab = { left: 450, right: 590 };
         render(<WorkTabs work={makeWork()} />);
-        expect(stripOf().scrollLeft).toBe(0);
+        expect(findStrip().scrollLeft).toBe(0);
 
         // The chat panel docks beside the page: the strip loses 200px.
         layout.strip = { left: 0, right: 400 };
         act(() => {
-            resizeCallbacks.forEach((callback) => callback());
+            for (const callback of resizeCallbacks) {
+                callback();
+            }
         });
 
-        expect(stripOf().scrollLeft).toBe(190);
+        expect(findStrip().scrollLeft).toBe(190);
     });
 
     it('marks only the active tab as the current page', () => {
