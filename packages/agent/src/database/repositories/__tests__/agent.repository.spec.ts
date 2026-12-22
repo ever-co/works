@@ -222,6 +222,74 @@ describe('AgentRepository', () => {
         });
     });
 
+    describe('releaseAfterRun', () => {
+        it('writes the run bookkeeping without a status and moves only a running Agent back to active', async () => {
+            const next = new Date('2026-12-22T11:00:00Z');
+            qb.execute.mockResolvedValueOnce({ affected: 0 });
+            await repo.releaseAfterRun('a', next, 'completed');
+            expect(inner.update).toHaveBeenCalledWith('a', {
+                nextHeartbeatAt: next,
+                lastRunStatus: 'completed',
+                errorCount: 0,
+            });
+            expect(qb.set).toHaveBeenCalledWith(
+                expect.objectContaining({ status: AgentStatus.ACTIVE }),
+            );
+            expect(qb.andWhere).toHaveBeenCalledWith('status IN (:...from)', {
+                from: [AgentStatus.RUNNING],
+            });
+        });
+    });
+
+    describe('releaseAfterManualRunFailure', () => {
+        it('restores the prior slot without a status and moves only a running Agent back to its prior status', async () => {
+            const prior = new Date('2026-12-22T10:00:00Z');
+            qb.execute.mockResolvedValueOnce({ affected: 0 });
+            await repo.releaseAfterManualRunFailure(
+                'a',
+                { priorStatus: AgentStatus.ERROR, priorNextHeartbeatAt: prior },
+                'dispatch-failed',
+            );
+            expect(inner.update).toHaveBeenCalledWith('a', {
+                nextHeartbeatAt: prior,
+                lastRunStatus: 'dispatch-failed',
+            });
+            expect(qb.set).toHaveBeenCalledWith(
+                expect.objectContaining({ status: AgentStatus.ERROR }),
+            );
+            expect(qb.andWhere).toHaveBeenCalledWith('status IN (:...from)', {
+                from: [AgentStatus.RUNNING],
+            });
+        });
+    });
+
+    describe('recoverStuckRun', () => {
+        const olderThan = new Date('2026-12-22T09:00:00Z');
+        const next = new Date('2026-12-22T11:00:00Z');
+
+        it('recovers the Agent only while the same claim is still running', async () => {
+            qb.execute.mockResolvedValueOnce({ affected: 1 });
+            await expect(repo.recoverStuckRun('a', olderThan, next)).resolves.toBe(true);
+            expect(qb.set).toHaveBeenCalledWith(
+                expect.objectContaining({
+                    status: AgentStatus.ACTIVE,
+                    nextHeartbeatAt: next,
+                    lastRunStatus: 'recovered-stuck',
+                }),
+            );
+            expect(qb.andWhere).toHaveBeenCalledWith('status = :running', {
+                running: AgentStatus.RUNNING,
+            });
+            expect(qb.andWhere).toHaveBeenCalledWith('lastRunAt <= :olderThan', { olderThan });
+            expect(inner.update).not.toHaveBeenCalled();
+        });
+
+        it('answers false when the Agent left running or was claimed again first', async () => {
+            qb.execute.mockResolvedValueOnce({ affected: 0 });
+            await expect(repo.recoverStuckRun('a', olderThan, next)).resolves.toBe(false);
+        });
+    });
+
     describe('casUpdateTargets', () => {
         it('guards on the exact expected array (simple-json serialization)', async () => {
             qb.execute.mockResolvedValueOnce({ affected: 1 });
