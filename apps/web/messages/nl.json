@@ -1244,7 +1244,11 @@
                 "capInvalid": "Voer een bedrag van 0 of meer in, bijvoorbeeld 50.00.",
                 "capSaved": "Uitgavenlimiet opgeslagen",
                 "capRemoved": "Uitgavenlimiet verwijderd",
-                "capSaveFailed": "Kon de uitgavenlimiet niet opslaan. Probeer het opnieuw."
+                "capSaveFailed": "Kon de uitgavenlimiet niet opslaan. Probeer het opnieuw.",
+                "readError": {
+                    "title": "Kon het budget van deze agent niet laden.",
+                    "retry": "Opnieuw proberen"
+                }
             },
             "scorecard": {
                 "title": "Scorecard",

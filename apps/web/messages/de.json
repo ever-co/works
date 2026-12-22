@@ -1299,7 +1299,11 @@
                 "capInvalid": "Gib einen Betrag von 0 oder mehr ein, zum Beispiel 50.00.",
                 "capSaved": "Ausgabenlimit gespeichert",
                 "capRemoved": "Ausgabenlimit entfernt",
-                "capSaveFailed": "Das Ausgabenlimit konnte nicht gespeichert werden. Versuche es erneut."
+                "capSaveFailed": "Das Ausgabenlimit konnte nicht gespeichert werden. Versuche es erneut.",
+                "readError": {
+                    "title": "Das Budget dieses Agenten konnte nicht geladen werden.",
+                    "retry": "Erneut versuchen"
+                }
             },
             "scorecard": {
                 "title": "Scorecard",

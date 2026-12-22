@@ -1299,7 +1299,11 @@
                 "capInvalid": "Saisissez un montant de 0 ou plus, par exemple 50.00.",
                 "capSaved": "Plafond de dépenses enregistré",
                 "capRemoved": "Plafond de dépenses supprimé",
-                "capSaveFailed": "Impossible d'enregistrer le plafond de dépenses. Réessayez."
+                "capSaveFailed": "Impossible d'enregistrer le plafond de dépenses. Réessayez.",
+                "readError": {
+                    "title": "Impossible de charger le budget de cet agent.",
+                    "retry": "Réessayer"
+                }
             },
             "scorecard": {
                 "title": "Scorecard",

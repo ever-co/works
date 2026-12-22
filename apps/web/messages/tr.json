@@ -1244,7 +1244,11 @@
                 "capInvalid": "0 veya daha büyük bir tutar girin, örneğin 50.00.",
                 "capSaved": "Harcama limiti kaydedildi",
                 "capRemoved": "Harcama limiti kaldırıldı",
-                "capSaveFailed": "Harcama limiti kaydedilemedi. Tekrar deneyin."
+                "capSaveFailed": "Harcama limiti kaydedilemedi. Tekrar deneyin.",
+                "readError": {
+                    "title": "Bu ajanın bütçesi yüklenemedi.",
+                    "retry": "Tekrar dene"
+                }
             },
             "scorecard": {
                 "title": "Scorecard",

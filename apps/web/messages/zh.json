@@ -1244,7 +1244,11 @@
                 "capInvalid": "请输入 0 或以上的金额，例如 50.00。",
                 "capSaved": "支出上限已保存",
                 "capRemoved": "支出上限已移除",
-                "capSaveFailed": "无法保存支出上限，请重试。"
+                "capSaveFailed": "无法保存支出上限，请重试。",
+                "readError": {
+                    "title": "无法加载此代理的预算。",
+                    "retry": "重试"
+                }
             },
             "scorecard": {
                 "title": "Scorecard",

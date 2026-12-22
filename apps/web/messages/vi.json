@@ -1244,7 +1244,11 @@
                 "capInvalid": "Nhập số tiền từ 0 trở lên, ví dụ 50.00.",
                 "capSaved": "Đã lưu hạn mức chi tiêu",
                 "capRemoved": "Đã xóa hạn mức chi tiêu",
-                "capSaveFailed": "Không thể lưu hạn mức chi tiêu. Hãy thử lại."
+                "capSaveFailed": "Không thể lưu hạn mức chi tiêu. Hãy thử lại.",
+                "readError": {
+                    "title": "Không thể tải ngân sách của agent này.",
+                    "retry": "Thử lại"
+                }
             },
             "scorecard": {
                 "title": "Scorecard",

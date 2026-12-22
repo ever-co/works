@@ -1244,7 +1244,11 @@
                 "capInvalid": "Inserisci un importo pari o superiore a 0, ad esempio 50.00.",
                 "capSaved": "Limite di spesa salvato",
                 "capRemoved": "Limite di spesa rimosso",
-                "capSaveFailed": "Impossibile salvare il limite di spesa. Riprova."
+                "capSaveFailed": "Impossibile salvare il limite di spesa. Riprova.",
+                "readError": {
+                    "title": "Impossibile caricare il budget di questo agente.",
+                    "retry": "Riprova"
+                }
             },
             "scorecard": {
                 "title": "Scorecard",

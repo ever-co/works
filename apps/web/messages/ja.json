@@ -1244,7 +1244,11 @@
                 "capInvalid": "0以上の金額を入力してください（例: 50.00）。",
                 "capSaved": "支出上限を保存しました",
                 "capRemoved": "支出上限を削除しました",
-                "capSaveFailed": "支出上限を保存できませんでした。もう一度お試しください。"
+                "capSaveFailed": "支出上限を保存できませんでした。もう一度お試しください。",
+                "readError": {
+                    "title": "このエージェントの予算を読み込めませんでした。",
+                    "retry": "もう一度試す"
+                }
             },
             "scorecard": {
                 "title": "Scorecard",

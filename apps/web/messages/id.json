@@ -1244,7 +1244,11 @@
                 "capInvalid": "Masukkan jumlah 0 atau lebih, misalnya 50.00.",
                 "capSaved": "Batas pengeluaran disimpan",
                 "capRemoved": "Batas pengeluaran dihapus",
-                "capSaveFailed": "Tidak dapat menyimpan batas pengeluaran. Coba lagi."
+                "capSaveFailed": "Tidak dapat menyimpan batas pengeluaran. Coba lagi.",
+                "readError": {
+                    "title": "Tidak dapat memuat anggaran agen ini.",
+                    "retry": "Coba lagi"
+                }
             },
             "scorecard": {
                 "title": "Scorecard",

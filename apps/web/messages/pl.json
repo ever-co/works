@@ -1244,7 +1244,11 @@
                 "capInvalid": "Wpisz kwotę 0 lub większą, na przykład 50.00.",
                 "capSaved": "Limit wydatków zapisany",
                 "capRemoved": "Limit wydatków usunięty",
-                "capSaveFailed": "Nie udało się zapisać limitu wydatków. Spróbuj ponownie."
+                "capSaveFailed": "Nie udało się zapisać limitu wydatków. Spróbuj ponownie.",
+                "readError": {
+                    "title": "Nie udało się wczytać budżetu tego agenta.",
+                    "retry": "Spróbuj ponownie"
+                }
             },
             "scorecard": {
                 "title": "Scorecard",

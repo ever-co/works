@@ -1299,7 +1299,11 @@
                 "capInvalid": "Introduce un importe de 0 o más, por ejemplo 50.00.",
                 "capSaved": "Límite de gasto guardado",
                 "capRemoved": "Límite de gasto eliminado",
-                "capSaveFailed": "No se pudo guardar el límite de gasto. Inténtalo de nuevo."
+                "capSaveFailed": "No se pudo guardar el límite de gasto. Inténtalo de nuevo.",
+                "readError": {
+                    "title": "No se pudo cargar el presupuesto de este agente.",
+                    "retry": "Intentar de nuevo"
+                }
             },
             "scorecard": {
                 "title": "Scorecard",
