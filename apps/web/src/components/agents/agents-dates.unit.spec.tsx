@@ -61,7 +61,13 @@ describe('the dates on a German Agent', () => {
     });
 
     it('shows when each terminal session was opened', () => {
-        const run = { id: 'run-1', createdAt: NOON, triggerKind: 'manual', status: 'completed' };
+        const run = {
+            id: 'run-1',
+            createdAt: NOON,
+            triggerKind: 'manual',
+            status: 'completed',
+            summary: null,
+        };
         renderInGerman(<AgentTerminalClient agentId="a-1" runs={[run]} initialRunId={null} />);
         const option = screen.getByRole('option', { name: GERMAN_DATE_AND_TIME });
         expect(option).toHaveValue('run-1');
