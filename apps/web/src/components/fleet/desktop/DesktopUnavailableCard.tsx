@@ -5,18 +5,13 @@ import { useTranslations } from 'next-intl';
 import { Monitor } from 'lucide-react';
 import type { FleetDesktopBlocker } from '@ever-works/contracts';
 import { Button } from '@/components/ui/button';
+import { useDateTimeText } from '@/components/ui/show-datetime';
 import {
     DESKTOP_BLOCKER_KEYS,
     desktopBlockerCommand,
     desktopBlockerRetries,
     desktopBlockerSettingsPath,
 } from './desktop.shared';
-
-function formatLastSeen(iso: string | null): string | null {
-    if (!iso) return null;
-    const at = new Date(iso);
-    return Number.isNaN(at.getTime()) ? null : at.toLocaleString();
-}
 
 /**
  * Desktop view & control (FL-07, spec §5.4, U1 … U10, U18) — why this
@@ -48,6 +43,7 @@ export function DesktopUnavailableCard({
     onRetry?: () => void;
 }) {
     const t = useTranslations('fleet.desktop.unavailable');
+    const dateTimeText = useDateTimeText();
     const key = DESKTOP_BLOCKER_KEYS[blocker];
     const command = desktopBlockerCommand(blocker);
     const settingsPath = desktopBlockerSettingsPath(blocker);
@@ -76,7 +72,7 @@ export function DesktopUnavailableCard({
             <p className="text-sm text-muted-foreground">
                 {t(`${key}.body`, {
                     name: nodeName,
-                    lastSeen: formatLastSeen(lastSeen) ?? t('never'),
+                    lastSeen: lastSeen ? dateTimeText(lastSeen) : t('never'),
                 })}
             </p>
             {command ? (

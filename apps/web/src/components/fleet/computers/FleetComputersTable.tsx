@@ -9,6 +9,7 @@ import type { FleetNodeKind, FleetNodeView } from '@/lib/api/fleet';
 import { formatBytes } from '@/components/dashboard/runner-status.shared';
 import { AgentReadinessList } from '@/components/fleet/agents/AgentReadinessList';
 import { summarizeNodeAgents } from '@/components/fleet/agents/agent-readiness.shared';
+import { useDateTimeText } from '@/components/ui/show-datetime';
 
 /**
  * The machine table — the enrolled computers with their state, CLI, billing
@@ -45,21 +46,6 @@ interface FleetComputersTableProps {
     favorites?: FleetComputersTableFavorites;
 }
 
-export function formatFleetLastSeen(value: string | null): string {
-    if (!value) return '-';
-    try {
-        return new Date(value).toLocaleString(undefined, {
-            year: 'numeric',
-            month: 'short',
-            day: 'numeric',
-            hour: '2-digit',
-            minute: '2-digit',
-        });
-    } catch {
-        return value;
-    }
-}
-
 export function fleetStatusDotClass(status: FleetNodeView['status']): string {
     switch (status) {
         case 'online':
@@ -89,7 +75,7 @@ export function FleetComputersTable({
     const tAgents = useTranslations('fleet.agents');
     const kindLabel = (kind: FleetNodeKind): string => t(`kinds.${kind}` as never);
     const statusDotClass = fleetStatusDotClass;
-    const formatLastSeen = formatFleetLastSeen;
+    const dateTimeText = useDateTimeText();
 
     return (
         <div className="overflow-x-auto rounded-lg border border-border dark:border-border-dark">
@@ -184,7 +170,7 @@ export function FleetComputersTable({
                                             window: t(
                                                 `modelThrottles.windows.${throttle.window}` as never,
                                             ),
-                                            until: new Date(throttle.until).toLocaleString(),
+                                            until: dateTimeText(throttle.until),
                                         })}
                                     </span>
                                 ))}
@@ -289,7 +275,7 @@ export function FleetComputersTable({
                                 </div>
                             </td>
                             <td className="px-4 py-3 text-text-muted dark:text-text-muted-dark whitespace-nowrap">
-                                {formatLastSeen(node.lastHeartbeatAt)}
+                                {dateTimeText(node.lastHeartbeatAt)}
                             </td>
                             <td className="px-4 py-3">
                                 <div className="flex items-center justify-end gap-1">
