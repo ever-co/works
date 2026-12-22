@@ -96,6 +96,44 @@ it('only admits explicitly reviewed, current summaries from this Work', () => {
     expect(publicSummaries(binding, [row], grant.expiresAt * 1000)).toEqual([]);
 });
 
+it('resolves a legacy personal document only for its current Work owner', async () => {
+    const db = await new DataSource({
+        type: 'better-sqlite3',
+        database: ':memory:',
+        synchronize: true,
+        entities: [parent, new EntitySchema<KnowledgeRow>(model)],
+    }).initialize();
+    try {
+        const store = new ReleaseStore(db);
+        const personal = {
+            ...binding,
+            tenantId: null,
+            organizationId: null,
+            knowledge: [{ ...grant, documentId: grant.documentId.toUpperCase() }],
+        };
+        const works = db.getRepository('Work');
+        const docs = db.getRepository<KnowledgeRow>('WorkKnowledgeDocument');
+        await works.insert({ id: binding.workId, userId: 'owner' });
+        await docs.insert(row);
+        // A missing tenant on the parent cannot absorb a tenant's document.
+        expect(await store.knowledge(personal)).toEqual([]);
+        await docs.update({ id: row.id }, { tenantId: null });
+        expect(await store.knowledge(personal)).toHaveLength(1);
+        for (const delta of [
+            { ownerId: undefined },
+            { ownerId: 'other' },
+            { organizationId: 'company' },
+            { tenantId: 'tenant' },
+        ]) {
+            expect(await store.knowledge({ ...personal, ...delta })).toEqual([]);
+        }
+        await works.update({ id: binding.workId }, { userId: 'other' });
+        expect(await store.knowledge(personal)).toEqual([]);
+    } finally {
+        await db.destroy();
+    }
+});
+
 it('rejects proposed, superseded and malformed review states', () => {
     const accepted = { status: 'accepted' };
     const promoted = { state: 'promoted', reason: 'Reviewed', runAt: new Date().toISOString() };
@@ -204,6 +242,19 @@ it.each(
         { type: 'kb.document.archived', aggregateVersion: 4 },
         { type: 'kb.document.updated', aggregateVersion: 4, visibility: 'private' },
         { type: 'kb.document.review_changed', aggregateVersion: 5 },
+        // The outbox stores aggregate IDs as text. A withdrawal can arrive
+        // under a different spelling of the same UUID before retention.
+        {
+            type: 'kb.document.archived',
+            aggregateId: grant.documentId.toUpperCase(),
+            aggregateVersion: 4,
+        },
+        {
+            type: 'kb.document.updated',
+            aggregateId: grant.documentId.replace('a99d', 'A99D'),
+            aggregateVersion: 4,
+            visibility: 'private',
+        },
     ].flatMap((withdrawal) => [false, true].map((retained) => ({ withdrawal, retained }))),
 )(
     'replays scoped outbox metadata and permanently withdraws on %j',
