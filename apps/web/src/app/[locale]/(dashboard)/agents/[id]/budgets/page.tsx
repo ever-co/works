@@ -1,10 +1,29 @@
 import { notFound } from 'next/navigation';
-import { agentsAPI } from '@/lib/api/agents';
+import { agentsAPI, type AgentBudgetSnapshot } from '@/lib/api/agents';
+import { ApiResponseError } from '@/lib/api/server-api';
 import { AgentBudgetsClient } from '@/components/agents/AgentBudgetsClient';
 import { AgentFleetUsageRows } from '@/components/agents/AgentFleetUsageRows';
 import { readFleetFeatureFlags } from '@/lib/fleet-flags';
 
 type Params = Promise<{ id: string; locale: string }>;
+
+interface BudgetRead {
+    budget: AgentBudgetSnapshot | null;
+    ownerOnly: boolean;
+}
+
+/**
+ * Only the owner reads an Agent's budget: the API answers 404 to a member
+ * who can read the Agent itself, and no retry changes that.
+ */
+async function readBudget(id: string): Promise<BudgetRead> {
+    try {
+        return { budget: await agentsAPI.getBudget(id), ownerOnly: false };
+    } catch (error) {
+        const refusedForViewer = error instanceof ApiResponseError && error.statusCode === 404;
+        return { budget: null, ownerOnly: refusedForViewer };
+    }
+}
 
 /**
  * Agents/Skills/Tasks PR #1019 follow-up — FU-4.
@@ -20,14 +39,7 @@ export default async function AgentBudgetsPage({ params }: { params: Params }) {
     const agent = await agentsAPI.get(id);
     if (!agent) notFound();
 
-    const loadedBudget = await agentsAPI.getBudget(id).catch(() => null);
-    const budget = loadedBudget ?? {
-        currentSpendCents: 0,
-        capCents: null,
-        periodStart: new Date().toISOString(),
-        periodEnd: new Date().toISOString(),
-        currency: 'USD',
-    };
+    const { budget, ownerOnly } = await readBudget(id);
 
     // FL-20 P2 (spec FR-14, FR-15): the Agent's fleet work per computer, at list price.
     const fleetUsage =
@@ -36,7 +48,7 @@ export default async function AgentBudgetsPage({ params }: { params: Params }) {
 
     return (
         <>
-            <AgentBudgetsClient agentId={id} initial={budget} canSetCap={loadedBudget !== null} />
+            <AgentBudgetsClient agentId={id} initial={budget} ownerOnly={ownerOnly} />
             {fleetUsage && (
                 <div className="px-6 pb-6 max-w-screen-2xl mx-auto">
                     <AgentFleetUsageRows agentId={id} />

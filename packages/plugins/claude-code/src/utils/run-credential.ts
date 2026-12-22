@@ -1,4 +1,5 @@
 import type { SettingSource } from '@ever-works/plugin';
+import { BILLING_MODE_LABEL } from './billing-mode.js';
 import type { ClaudeAuthMode } from './subprocess-env.js';
 
 const CREDENTIAL_LABEL: Readonly<Record<ClaudeAuthMode, string>> = {
@@ -48,7 +49,7 @@ function describeMissingCredential(billingMode: ClaudeAuthMode | undefined): Run
 	if (billingMode === 'subscription') {
 		return {
 			level: 'warn',
-			message: 'Billing Mode is "subscription" and no subscription token is set, so this run has no credential.'
+			message: `Billing Mode is "${BILLING_MODE_LABEL.subscription}" and no subscription token is set, so this run has no credential.`
 		};
 	}
 	return {
@@ -76,7 +77,7 @@ export function describeRunCredential({ servedBy, billingMode, sources }: RunCre
 	if (fellBackToSubscription) {
 		return {
 			level: 'warn',
-			message: `${message} Billing Mode is "api-key", but no API key is set, so the run is billed to that token's Claude plan instead of per token.`
+			message: `${message} Billing Mode is "${BILLING_MODE_LABEL['api-key']}", but no API key is set, so the run is billed to that token's Claude plan instead of per token.`
 		};
 	}
 	return { level: 'info', message };

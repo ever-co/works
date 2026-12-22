@@ -100,6 +100,19 @@ describe('the Billing Mode setting', () => {
 		expect(resolveAuthEnv({ authMode: 'api-key', oauthToken: 'oauth', apiKey: 'sk-key' })).toEqual({
 			ANTHROPIC_API_KEY: 'sk-key'
 		});
-		expect(apiKey).toMatch(/unless Billing Mode is "api-key"/);
+		expect(apiKey).toMatch(/unless Billing Mode is "Anthropic API key"/);
+	});
+
+	it('keeps the stored values and gives each one a label', () => {
+		expect(settings.authMode.enum).toEqual(['subscription', 'api-key']);
+		expect(settings.authMode.oneOf).toEqual([
+			{ const: 'subscription', title: 'Claude subscription' },
+			{ const: 'api-key', title: 'Anthropic API key' }
+		]);
+	});
+
+	it('names the modes by their labels', () => {
+		expect(authMode).toMatch(/"Claude subscription" uses only the OAuth token/);
+		expect(authMode).toMatch(/"Anthropic API key" uses the API key/);
 	});
 });

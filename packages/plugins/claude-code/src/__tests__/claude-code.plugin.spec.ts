@@ -410,7 +410,7 @@ describe('ClaudeCodePlugin', () => {
 					stepName: 'Generate Items',
 					message:
 						"This run uses the Claude subscription token (OAuth), set in the installation's environment. " +
-						'Billing Mode is "api-key", but no API key is set, so the run is billed to that token\'s Claude plan instead of per token.'
+						'Billing Mode is "Anthropic API key", but no API key is set, so the run is billed to that token\'s Claude plan instead of per token.'
 				})
 			);
 			expect(logs.some((log) => log.message.includes('secret'))).toBe(false);
