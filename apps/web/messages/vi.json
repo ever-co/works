@@ -5147,67 +5147,67 @@
                 }
             },
             "environments": {
-                "title": "Environments",
-                "subtitle": "Named, reusable runtime environments — packages and networking — you can assign to your Agents.",
-                "empty": "No environments yet. Create one to define the packages and networking your Agents run with.",
+                "title": "Môi trường",
+                "subtitle": "Các môi trường chạy có tên và dùng lại được, gồm gói và cấu hình mạng, mà bạn có thể gán cho tác nhân của mình.",
+                "empty": "Chưa có môi trường nào. Hãy tạo một môi trường để xác định các gói và cấu hình mạng mà tác nhân của bạn dùng khi chạy.",
                 "editor": {
-                    "createTitle": "New environment",
-                    "editTitle": "Edit environment"
+                    "createTitle": "Môi trường mới",
+                    "editTitle": "Chỉnh sửa môi trường"
                 },
                 "table": {
-                    "name": "Name",
-                    "networking": "Networking",
-                    "status": "Status",
-                    "updated": "Updated"
+                    "name": "Tên",
+                    "networking": "Mạng",
+                    "status": "Trạng thái",
+                    "updated": "Cập nhật"
                 },
                 "status": {
-                    "draft": "Draft",
-                    "published": "Published"
+                    "draft": "Bản nháp",
+                    "published": "Đã xuất bản"
                 },
                 "networking": {
-                    "unrestricted": "Unrestricted",
-                    "limited": "Limited ({count} hosts)"
+                    "unrestricted": "Không giới hạn",
+                    "limited": "Giới hạn ({count} host)"
                 },
                 "networkingOption": {
-                    "unrestricted": "Unrestricted — the runtime may reach any host",
-                    "limited": "Limited — only the allowed hosts below are reachable"
+                    "unrestricted": "Không giới hạn: môi trường chạy có thể truy cập mọi host",
+                    "limited": "Giới hạn: chỉ truy cập được các host được phép bên dưới"
                 },
                 "fields": {
-                    "name": "Name",
-                    "description": "Description",
-                    "availableInAllProjects": "Available in all projects",
-                    "availableInAllProjectsHelper": "Offer this environment everywhere Agents are assigned environments.",
-                    "pipPackages": "Python packages (pip)",
-                    "pipPackagesHelper": "One pip requirement specifier per line, e.g. pandas>=2.0,<3.0 (a specifier may itself contain a comma).",
-                    "npmPackages": "Node packages (npm)",
-                    "npmPackagesHelper": "One npm package spec per line, e.g. @scope/pkg@^1.2.0.",
-                    "networking": "Networking",
-                    "allowedHosts": "Allowed hosts",
-                    "allowedHostsHelper": "One host per line (or comma-separated). A single leading *. wildcard is allowed, e.g. *.example.com.",
-                    "allowPackageManagers": "Allow package managers",
-                    "allowPackageManagersHelper": "Keep package-manager registries reachable even with limited networking."
+                    "name": "Tên",
+                    "description": "Mô tả",
+                    "availableInAllProjects": "Dùng được trong mọi dự án",
+                    "availableInAllProjectsHelper": "Cung cấp môi trường này ở mọi nơi tác nhân được gán môi trường.",
+                    "pipPackages": "Gói Python (pip)",
+                    "pipPackagesHelper": "Mỗi dòng một chỉ định yêu cầu pip, vd. pandas>=2.0,<3.0 (bản thân một chỉ định có thể chứa dấu phẩy).",
+                    "npmPackages": "Gói Node (npm)",
+                    "npmPackagesHelper": "Mỗi dòng một chỉ định gói npm, vd. @scope/pkg@^1.2.0.",
+                    "networking": "Mạng",
+                    "allowedHosts": "Host được phép",
+                    "allowedHostsHelper": "Mỗi dòng một host (hoặc phân tách bằng dấu phẩy). Cho phép một ký tự đại diện *. ở đầu, vd. *.example.com.",
+                    "allowPackageManagers": "Cho phép trình quản lý gói",
+                    "allowPackageManagersHelper": "Giữ cho kho của trình quản lý gói truy cập được ngay cả khi mạng bị giới hạn."
                 },
                 "actions": {
-                    "new": "New environment",
-                    "edit": "Edit",
-                    "delete": "Delete",
-                    "save": "Save draft",
-                    "publish": "Publish",
-                    "savePublish": "Save & publish",
-                    "cancel": "Cancel"
+                    "new": "Môi trường mới",
+                    "edit": "Chỉnh sửa",
+                    "delete": "Xóa",
+                    "save": "Lưu bản nháp",
+                    "publish": "Xuất bản",
+                    "savePublish": "Lưu và xuất bản",
+                    "cancel": "Hủy"
                 },
                 "messages": {
-                    "nameRequired": "Give the environment a name first.",
-                    "saveSuccess": "Environment saved",
-                    "publishSuccess": "Environment published",
-                    "deleteSuccess": "Environment deleted",
-                    "error": "Something went wrong. Please try again."
+                    "nameRequired": "Hãy đặt tên cho môi trường trước.",
+                    "saveSuccess": "Đã lưu môi trường",
+                    "publishSuccess": "Đã xuất bản môi trường",
+                    "deleteSuccess": "Đã xóa môi trường",
+                    "error": "Đã xảy ra lỗi. Vui lòng thử lại."
                 },
                 "delete": {
-                    "title": "Delete environment",
-                    "description": "Delete \"{name}\"? Agents must be unassigned from it first — deletion is refused while any Agent still uses it.",
-                    "cancel": "Cancel",
-                    "confirm": "Delete"
+                    "title": "Xóa môi trường",
+                    "description": "Xóa \"{name}\"? Trước tiên phải bỏ gán môi trường này khỏi các tác nhân: không thể xóa khi vẫn còn tác nhân đang dùng nó.",
+                    "cancel": "Hủy",
+                    "confirm": "Xóa"
                 }
             },
             "connections": {

@@ -5373,67 +5373,67 @@
                 }
             },
             "environments": {
-                "title": "Environments",
-                "subtitle": "Named, reusable runtime environments — packages and networking — you can assign to your Agents.",
-                "empty": "No environments yet. Create one to define the packages and networking your Agents run with.",
+                "title": "סביבות",
+                "subtitle": "סביבות הרצה בעלות שם שאפשר לעשות בהן שימוש חוזר, עם חבילות והגדרות רשת, ושאפשר להקצות לסוכנים שלך.",
+                "empty": "אין עדיין סביבות. צור סביבה כדי להגדיר את החבילות ואת הגדרות הרשת שהסוכנים שלך רצים איתן.",
                 "editor": {
-                    "createTitle": "New environment",
-                    "editTitle": "Edit environment"
+                    "createTitle": "סביבה חדשה",
+                    "editTitle": "עריכת סביבה"
                 },
                 "table": {
-                    "name": "Name",
-                    "networking": "Networking",
-                    "status": "Status",
-                    "updated": "Updated"
+                    "name": "שם",
+                    "networking": "רשת",
+                    "status": "סטטוס",
+                    "updated": "עודכן"
                 },
                 "status": {
-                    "draft": "Draft",
-                    "published": "Published"
+                    "draft": "טיוטה",
+                    "published": "פורסמה"
                 },
                 "networking": {
-                    "unrestricted": "Unrestricted",
-                    "limited": "Limited ({count} hosts)"
+                    "unrestricted": "ללא הגבלה",
+                    "limited": "מוגבלת ({count} מארחים)"
                 },
                 "networkingOption": {
-                    "unrestricted": "Unrestricted — the runtime may reach any host",
-                    "limited": "Limited — only the allowed hosts below are reachable"
+                    "unrestricted": "ללא הגבלה: סביבת ההרצה יכולה לגשת לכל מארח",
+                    "limited": "מוגבלת: אפשר לגשת רק למארחים המותרים שלמטה"
                 },
                 "fields": {
-                    "name": "Name",
-                    "description": "Description",
-                    "availableInAllProjects": "Available in all projects",
-                    "availableInAllProjectsHelper": "Offer this environment everywhere Agents are assigned environments.",
-                    "pipPackages": "Python packages (pip)",
-                    "pipPackagesHelper": "One pip requirement specifier per line, e.g. pandas>=2.0,<3.0 (a specifier may itself contain a comma).",
-                    "npmPackages": "Node packages (npm)",
-                    "npmPackagesHelper": "One npm package spec per line, e.g. @scope/pkg@^1.2.0.",
-                    "networking": "Networking",
-                    "allowedHosts": "Allowed hosts",
-                    "allowedHostsHelper": "One host per line (or comma-separated). A single leading *. wildcard is allowed, e.g. *.example.com.",
-                    "allowPackageManagers": "Allow package managers",
-                    "allowPackageManagersHelper": "Keep package-manager registries reachable even with limited networking."
+                    "name": "שם",
+                    "description": "תיאור",
+                    "availableInAllProjects": "זמינה בכל הפרויקטים",
+                    "availableInAllProjectsHelper": "הצע את הסביבה הזו בכל מקום שבו מקצים סביבות לסוכנים.",
+                    "pipPackages": "חבילות Python (pip)",
+                    "pipPackagesHelper": "מפרט דרישה אחד של pip בכל שורה, לדוגמה pandas>=2.0,<3.0 (מפרט יכול להכיל פסיק בעצמו).",
+                    "npmPackages": "חבילות Node (npm)",
+                    "npmPackagesHelper": "מפרט חבילת npm אחד בכל שורה, לדוגמה @scope/pkg@^1.2.0.",
+                    "networking": "רשת",
+                    "allowedHosts": "מארחים מותרים",
+                    "allowedHostsHelper": "מארח אחד בכל שורה (או מופרדים בפסיקים). מותר תו כללי *. אחד בתחילת השם, לדוגמה *.example.com.",
+                    "allowPackageManagers": "אפשר מנהלי חבילות",
+                    "allowPackageManagersHelper": "השאר את המאגרים של מנהלי החבילות נגישים גם כשהרשת מוגבלת."
                 },
                 "actions": {
-                    "new": "New environment",
-                    "edit": "Edit",
-                    "delete": "Delete",
-                    "save": "Save draft",
-                    "publish": "Publish",
-                    "savePublish": "Save & publish",
-                    "cancel": "Cancel"
+                    "new": "סביבה חדשה",
+                    "edit": "ערוך",
+                    "delete": "מחק",
+                    "save": "שמור טיוטה",
+                    "publish": "פרסם",
+                    "savePublish": "שמור ופרסם",
+                    "cancel": "ביטול"
                 },
                 "messages": {
-                    "nameRequired": "Give the environment a name first.",
-                    "saveSuccess": "Environment saved",
-                    "publishSuccess": "Environment published",
-                    "deleteSuccess": "Environment deleted",
-                    "error": "Something went wrong. Please try again."
+                    "nameRequired": "תן קודם שם לסביבה.",
+                    "saveSuccess": "הסביבה נשמרה",
+                    "publishSuccess": "הסביבה פורסמה",
+                    "deleteSuccess": "הסביבה נמחקה",
+                    "error": "משהו השתבש. נסה שוב."
                 },
                 "delete": {
-                    "title": "Delete environment",
-                    "description": "Delete \"{name}\"? Agents must be unassigned from it first — deletion is refused while any Agent still uses it.",
-                    "cancel": "Cancel",
-                    "confirm": "Delete"
+                    "title": "מחיקת סביבה",
+                    "description": "למחוק את \"{name}\"? קודם צריך לבטל את הקצאת הסוכנים ממנה: המחיקה נדחית כל עוד סוכן כלשהו משתמש בה.",
+                    "cancel": "ביטול",
+                    "confirm": "מחק"
                 }
             },
             "connections": {

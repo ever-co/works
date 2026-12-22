@@ -5147,67 +5147,67 @@
                 }
             },
             "environments": {
-                "title": "Environments",
-                "subtitle": "Named, reusable runtime environments — packages and networking — you can assign to your Agents.",
-                "empty": "No environments yet. Create one to define the packages and networking your Agents run with.",
+                "title": "Lingkungan",
+                "subtitle": "Lingkungan runtime bernama yang dapat digunakan ulang, berisi paket dan pengaturan jaringan, yang dapat Anda tetapkan ke agen Anda.",
+                "empty": "Belum ada lingkungan. Buat satu untuk menentukan paket dan jaringan yang digunakan agen Anda saat berjalan.",
                 "editor": {
-                    "createTitle": "New environment",
-                    "editTitle": "Edit environment"
+                    "createTitle": "Lingkungan baru",
+                    "editTitle": "Ubah lingkungan"
                 },
                 "table": {
-                    "name": "Name",
-                    "networking": "Networking",
+                    "name": "Nama",
+                    "networking": "Jaringan",
                     "status": "Status",
-                    "updated": "Updated"
+                    "updated": "Diperbarui"
                 },
                 "status": {
-                    "draft": "Draft",
-                    "published": "Published"
+                    "draft": "Draf",
+                    "published": "Diterbitkan"
                 },
                 "networking": {
-                    "unrestricted": "Unrestricted",
-                    "limited": "Limited ({count} hosts)"
+                    "unrestricted": "Tanpa batasan",
+                    "limited": "Terbatas ({count} host)"
                 },
                 "networkingOption": {
-                    "unrestricted": "Unrestricted — the runtime may reach any host",
-                    "limited": "Limited — only the allowed hosts below are reachable"
+                    "unrestricted": "Tanpa batasan: runtime dapat menjangkau host mana pun",
+                    "limited": "Terbatas: hanya host yang diizinkan di bawah ini yang dapat dijangkau"
                 },
                 "fields": {
-                    "name": "Name",
-                    "description": "Description",
-                    "availableInAllProjects": "Available in all projects",
-                    "availableInAllProjectsHelper": "Offer this environment everywhere Agents are assigned environments.",
-                    "pipPackages": "Python packages (pip)",
-                    "pipPackagesHelper": "One pip requirement specifier per line, e.g. pandas>=2.0,<3.0 (a specifier may itself contain a comma).",
-                    "npmPackages": "Node packages (npm)",
-                    "npmPackagesHelper": "One npm package spec per line, e.g. @scope/pkg@^1.2.0.",
-                    "networking": "Networking",
-                    "allowedHosts": "Allowed hosts",
-                    "allowedHostsHelper": "One host per line (or comma-separated). A single leading *. wildcard is allowed, e.g. *.example.com.",
-                    "allowPackageManagers": "Allow package managers",
-                    "allowPackageManagersHelper": "Keep package-manager registries reachable even with limited networking."
+                    "name": "Nama",
+                    "description": "Deskripsi",
+                    "availableInAllProjects": "Tersedia di semua proyek",
+                    "availableInAllProjectsHelper": "Tawarkan lingkungan ini di mana pun agen diberi lingkungan.",
+                    "pipPackages": "Paket Python (pip)",
+                    "pipPackagesHelper": "Satu penentu persyaratan pip per baris, mis. pandas>=2.0,<3.0 (penentu itu sendiri dapat berisi koma).",
+                    "npmPackages": "Paket Node (npm)",
+                    "npmPackagesHelper": "Satu spesifikasi paket npm per baris, mis. @scope/pkg@^1.2.0.",
+                    "networking": "Jaringan",
+                    "allowedHosts": "Host yang diizinkan",
+                    "allowedHostsHelper": "Satu host per baris (atau dipisahkan koma). Satu wildcard *. di awal diperbolehkan, mis. *.example.com.",
+                    "allowPackageManagers": "Izinkan pengelola paket",
+                    "allowPackageManagersHelper": "Pertahankan registry pengelola paket tetap dapat dijangkau meski jaringan terbatas."
                 },
                 "actions": {
-                    "new": "New environment",
-                    "edit": "Edit",
-                    "delete": "Delete",
-                    "save": "Save draft",
-                    "publish": "Publish",
-                    "savePublish": "Save & publish",
-                    "cancel": "Cancel"
+                    "new": "Lingkungan baru",
+                    "edit": "Ubah",
+                    "delete": "Hapus",
+                    "save": "Simpan draf",
+                    "publish": "Terbitkan",
+                    "savePublish": "Simpan & terbitkan",
+                    "cancel": "Batal"
                 },
                 "messages": {
-                    "nameRequired": "Give the environment a name first.",
-                    "saveSuccess": "Environment saved",
-                    "publishSuccess": "Environment published",
-                    "deleteSuccess": "Environment deleted",
-                    "error": "Something went wrong. Please try again."
+                    "nameRequired": "Beri nama lingkungan terlebih dahulu.",
+                    "saveSuccess": "Lingkungan disimpan",
+                    "publishSuccess": "Lingkungan diterbitkan",
+                    "deleteSuccess": "Lingkungan dihapus",
+                    "error": "Terjadi kesalahan. Silakan coba lagi."
                 },
                 "delete": {
-                    "title": "Delete environment",
-                    "description": "Delete \"{name}\"? Agents must be unassigned from it first — deletion is refused while any Agent still uses it.",
-                    "cancel": "Cancel",
-                    "confirm": "Delete"
+                    "title": "Hapus lingkungan",
+                    "description": "Hapus \"{name}\"? Agen harus dilepas dari lingkungan ini terlebih dahulu: penghapusan ditolak selama masih ada agen yang menggunakannya.",
+                    "cancel": "Batal",
+                    "confirm": "Hapus"
                 }
             },
             "connections": {

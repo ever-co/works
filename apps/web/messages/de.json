@@ -5373,67 +5373,67 @@
                 }
             },
             "environments": {
-                "title": "Environments",
-                "subtitle": "Named, reusable runtime environments — packages and networking — you can assign to your Agents.",
-                "empty": "No environments yet. Create one to define the packages and networking your Agents run with.",
+                "title": "Umgebungen",
+                "subtitle": "Benannte, wiederverwendbare Laufzeitumgebungen (Pakete und Netzwerkzugriff), die Sie Ihren Agenten zuweisen können.",
+                "empty": "Noch keine Umgebungen. Erstellen Sie eine, um die Pakete und den Netzwerkzugriff festzulegen, mit denen Ihre Agenten laufen.",
                 "editor": {
-                    "createTitle": "New environment",
-                    "editTitle": "Edit environment"
+                    "createTitle": "Neue Umgebung",
+                    "editTitle": "Umgebung bearbeiten"
                 },
                 "table": {
                     "name": "Name",
-                    "networking": "Networking",
+                    "networking": "Netzwerkzugriff",
                     "status": "Status",
-                    "updated": "Updated"
+                    "updated": "Aktualisiert"
                 },
                 "status": {
-                    "draft": "Draft",
-                    "published": "Published"
+                    "draft": "Entwurf",
+                    "published": "Veröffentlicht"
                 },
                 "networking": {
-                    "unrestricted": "Unrestricted",
-                    "limited": "Limited ({count} hosts)"
+                    "unrestricted": "Uneingeschränkt",
+                    "limited": "Eingeschränkt ({count} Hosts)"
                 },
                 "networkingOption": {
-                    "unrestricted": "Unrestricted — the runtime may reach any host",
-                    "limited": "Limited — only the allowed hosts below are reachable"
+                    "unrestricted": "Uneingeschränkt: Die Laufzeitumgebung darf jeden Host erreichen",
+                    "limited": "Eingeschränkt: Nur die unten erlaubten Hosts sind erreichbar"
                 },
                 "fields": {
                     "name": "Name",
-                    "description": "Description",
-                    "availableInAllProjects": "Available in all projects",
-                    "availableInAllProjectsHelper": "Offer this environment everywhere Agents are assigned environments.",
-                    "pipPackages": "Python packages (pip)",
-                    "pipPackagesHelper": "One pip requirement specifier per line, e.g. pandas>=2.0,<3.0 (a specifier may itself contain a comma).",
-                    "npmPackages": "Node packages (npm)",
-                    "npmPackagesHelper": "One npm package spec per line, e.g. @scope/pkg@^1.2.0.",
-                    "networking": "Networking",
-                    "allowedHosts": "Allowed hosts",
-                    "allowedHostsHelper": "One host per line (or comma-separated). A single leading *. wildcard is allowed, e.g. *.example.com.",
-                    "allowPackageManagers": "Allow package managers",
-                    "allowPackageManagersHelper": "Keep package-manager registries reachable even with limited networking."
+                    "description": "Beschreibung",
+                    "availableInAllProjects": "In allen Projekten verfügbar",
+                    "availableInAllProjectsHelper": "Diese Umgebung überall anbieten, wo Agenten Umgebungen zugewiesen werden.",
+                    "pipPackages": "Python-Pakete (pip)",
+                    "pipPackagesHelper": "Ein pip-Anforderungsspezifizierer pro Zeile, z. B. pandas>=2.0,<3.0 (ein Spezifizierer kann selbst ein Komma enthalten).",
+                    "npmPackages": "Node-Pakete (npm)",
+                    "npmPackagesHelper": "Eine npm-Paketangabe pro Zeile, z. B. @scope/pkg@^1.2.0.",
+                    "networking": "Netzwerkzugriff",
+                    "allowedHosts": "Erlaubte Hosts",
+                    "allowedHostsHelper": "Ein Host pro Zeile (oder durch Kommas getrennt). Ein einzelner führender Platzhalter *. ist erlaubt, z. B. *.example.com.",
+                    "allowPackageManagers": "Paketmanager zulassen",
+                    "allowPackageManagersHelper": "Hält die Registries der Paketmanager auch bei eingeschränktem Netzwerkzugriff erreichbar."
                 },
                 "actions": {
-                    "new": "New environment",
-                    "edit": "Edit",
-                    "delete": "Delete",
-                    "save": "Save draft",
-                    "publish": "Publish",
-                    "savePublish": "Save & publish",
-                    "cancel": "Cancel"
+                    "new": "Neue Umgebung",
+                    "edit": "Bearbeiten",
+                    "delete": "Löschen",
+                    "save": "Entwurf speichern",
+                    "publish": "Veröffentlichen",
+                    "savePublish": "Speichern und veröffentlichen",
+                    "cancel": "Abbrechen"
                 },
                 "messages": {
-                    "nameRequired": "Give the environment a name first.",
-                    "saveSuccess": "Environment saved",
-                    "publishSuccess": "Environment published",
-                    "deleteSuccess": "Environment deleted",
-                    "error": "Something went wrong. Please try again."
+                    "nameRequired": "Geben Sie der Umgebung zuerst einen Namen.",
+                    "saveSuccess": "Umgebung gespeichert",
+                    "publishSuccess": "Umgebung veröffentlicht",
+                    "deleteSuccess": "Umgebung gelöscht",
+                    "error": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut."
                 },
                 "delete": {
-                    "title": "Delete environment",
-                    "description": "Delete \"{name}\"? Agents must be unassigned from it first — deletion is refused while any Agent still uses it.",
-                    "cancel": "Cancel",
-                    "confirm": "Delete"
+                    "title": "Umgebung löschen",
+                    "description": "„{name}“ löschen? Agenten müssen zuerst von dieser Umgebung entfernt werden: Das Löschen wird abgelehnt, solange ein Agent sie noch verwendet.",
+                    "cancel": "Abbrechen",
+                    "confirm": "Löschen"
                 }
             },
             "connections": {
