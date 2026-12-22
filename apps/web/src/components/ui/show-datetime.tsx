@@ -15,10 +15,16 @@ export const SHORT_DATE: Intl.DateTimeFormatOptions = {
     day: 'numeric',
 };
 
+/** `Dec 22, 01:01 PM`, for lists of recent things. */
+export const DAY_AND_TIME: Intl.DateTimeFormatOptions = {
+    month: 'short',
+    day: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+};
+
 /** `01:01 PM` */
 export const CLOCK_TIME: Intl.DateTimeFormatOptions = { hour: '2-digit', minute: '2-digit' };
-
-const MINUTE_MS = 60_000;
 
 const formatterCache = new Map<string, Intl.DateTimeFormat>();
 
@@ -60,22 +66,20 @@ export function useDateTimeText() {
 }
 
 /**
- * `2 hours ago` or `in 3 days` in the page's language. Less than a minute is `now`, because the
- * text does not count on. Empty until mounted, like the absolute time beside it.
+ * `2 hours ago` or `in 3 days` in the page's language. Empty until mounted, like the absolute time
+ * beside it. A screen that keeps its own clock passes it as `now`.
  */
 export function useRelativeTimeText() {
     const format = useFormatter();
     const mounted = useMounted();
 
-    return (value: DateTimeValue): string => {
+    return (value: DateTimeValue, now: number = Date.now()): string => {
         if (!mounted) {
             return '';
         }
         const date = toDate(value);
         if (!date) return '—';
-        const now = new Date();
-        const isWithinAMinute = Math.abs(date.getTime() - now.getTime()) < MINUTE_MS;
-        return format.relativeTime(isWithinAMinute ? now : date, now);
+        return format.relativeTime(date, now);
     };
 }
 
