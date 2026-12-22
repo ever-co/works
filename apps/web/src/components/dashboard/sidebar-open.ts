@@ -1,4 +1,4 @@
-import { DESKTOP_MEDIA_QUERY } from '@/lib/hooks/use-media-query';
+import { DESKTOP_MEDIA_QUERY } from '@/lib/media-queries';
 
 /**
  * Whether the dashboard's side menu is open. `null` until the person opens or
