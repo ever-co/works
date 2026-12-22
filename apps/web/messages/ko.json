@@ -3864,8 +3864,8 @@
                 "agentHeartbeatCompleted": "<b>{actor}</b> · 하트비트 실행 완료함",
                 "agentHeartbeatFailed": "<b>{actor}</b> · 하트비트 실행 실패",
                 "agentCreated": "<b>{actor}</b> · 생성됨",
-                "agentArchived": "<b>{actor}</b> 보관됨",
-                "agentDeleted": "<b>{actor}</b> 삭제됨",
+                "agentArchived": "<b>{actor}</b> · 보관됨",
+                "agentDeleted": "<b>{actor}</b> · 삭제됨",
                 "agentPaused": "<b>{actor}</b> · 일시중지됨",
                 "agentResumed": "<b>{actor}</b> · 재개됨",
                 "agentBudgetExceeded": "<b>{actor}</b> · 예산 한도에 도달함",
@@ -3879,11 +3879,11 @@
                 "missionResumed": "<b>{actor}</b> · {hasSubject, select, yes {미션 “{subject}”} other {미션}} 재개함",
                 "missionTick": "<b>{actor}</b> · 미션 틱 실행함{hasCount, select, yes {, {count, plural, =0 {생성한 아이디어 없음} other {아이디어 #개 생성함}}} other {}}",
                 "missionTickCapped": "<b>{actor}</b> · 한도에 도달하여 미션 틱 보류함",
-                "missionNothingToFile": "<b>{actor}</b>이(가) 오늘 미션의 App Works 또는 Repository Works에 등록할 새 항목을 찾지 못했습니다",
+                "missionNothingToFile": "<b>{actor}</b> · 오늘 미션의 App Works 또는 Repository Works에 등록할 새 항목을 찾지 못함",
                 "taskCreated": "<b>{actor}</b> · {hasSubject, select, yes {작업 “{subject}”} other {작업}} 생성함",
                 "taskAssigned": "<b>{actor}</b> · 작업 할당함",
-                "taskBlockerAdded": "<b>{actor}</b> · 작업에 차단 요소 추가됨",
-                "taskBlockerRemoved": "<b>{actor}</b> · 작업의 차단 요소 제거됨",
+                "taskBlockerAdded": "<b>{actor}</b> · 작업에 차단 요소 추가함",
+                "taskBlockerRemoved": "<b>{actor}</b> · 작업의 차단 요소 제거함",
                 "taskTransitioned": "<b>{actor}</b> · 작업을 {to, select, backlog {대기열} todo {할 일} in_progress {진행 중} in_review {검토 중} blocked {차단됨} done {완료됨} cancelled {취소됨} other {새로운}} 상태로 이동함",
                 "taskCommented": "<b>{actor}</b> · 작업에 댓글 작성함",
                 "taskCompleted": "<b>{actor}</b> · 작업 완료함",
@@ -3913,7 +3913,7 @@
                 "deploymentCompleted": "<b>{actor}</b> · {hasWork, select, yes {“{work}”} other {Work}} {status, select, pending {배포를 대기열에 추가함} in_progress {배포 시작함} failed {배포하지 못함} cancelled {배포 중지함} other {배포함}}",
                 "generationCompleted": "<b>{actor}</b> · {hasWork, select, yes {“{work}”} other {Work}} {status, select, pending {생성을 대기열에 추가함} in_progress {생성 시작함} failed {생성하지 못함} cancelled {생성 중지함} other {생성 완료함}}",
                 "memoryFolderSynced": "<b>{actor}</b> · {hasSubject, select, yes {Memory 폴더 “{subject}”} other {Memory 폴더}} 동기화함",
-                "appSpecNewerAccepted": "<b>{actor}</b>이(가) {hasVersion, select, yes {버전 {version} App spec 파일} other {더 새로운 App spec 파일}}을 읽힌 그대로 승인했습니다{hasWork, select, yes { (“{work}”)} other {}}"
+                "appSpecNewerAccepted": "<b>{actor}</b> · {hasVersion, select, yes {버전 {version} 앱 스펙 파일} other {더 새로운 앱 스펙 파일}}을 읽힌 그대로 수락함{hasWork, select, yes { (“{work}”)} other {}}"
             }
         },
         "works": {

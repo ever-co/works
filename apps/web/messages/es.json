@@ -4090,8 +4090,8 @@
                 "agentHeartbeatCompleted": "<b>{actor}</b>: ejecución de pulso completada",
                 "agentHeartbeatFailed": "<b>{actor}</b>: ejecución de pulso fallida",
                 "agentCreated": "<b>{actor}</b>: este agente se ha creado",
-                "agentArchived": "<b>{actor}</b> fue archivado",
-                "agentDeleted": "<b>{actor}</b> fue eliminado",
+                "agentArchived": "<b>{actor}</b>: este agente se ha archivado",
+                "agentDeleted": "<b>{actor}</b>: este agente se ha eliminado",
                 "agentPaused": "<b>{actor}</b>: este agente se ha puesto en pausa",
                 "agentResumed": "<b>{actor}</b>: este agente se ha reanudado",
                 "agentBudgetExceeded": "<b>{actor}</b>: límite de presupuesto alcanzado",
@@ -4105,11 +4105,11 @@
                 "missionResumed": "<b>{actor}</b>: {hasSubject, select, yes {misión «{subject}»} other {misión}} reanudada",
                 "missionTick": "<b>{actor}</b>: ciclo de misión ejecutado{hasCount, select, yes { y {count, plural, =0 {ninguna idea creada} one {# idea creada} other {# ideas creadas}}} other {}}",
                 "missionTickCapped": "<b>{actor}</b>: ciclo de misión retenido en su límite",
-                "missionNothingToFile": "<b>{actor}</b> no encontró hoy nada nuevo que registrar en los App Works o Repository Works de una Misión",
+                "missionNothingToFile": "<b>{actor}</b>: hoy no hay nada nuevo que registrar en los App Works o Repository Works de una misión",
                 "taskCreated": "<b>{actor}</b>: {hasSubject, select, yes {tarea «{subject}»} other {tarea}} creada",
                 "taskAssigned": "<b>{actor}</b>: tarea asignada",
-                "taskBlockerAdded": "<b>{actor}</b> agregó un bloqueo a una tarea",
-                "taskBlockerRemoved": "<b>{actor}</b> quitó un bloqueo de una tarea",
+                "taskBlockerAdded": "<b>{actor}</b>: bloqueo añadido a una tarea",
+                "taskBlockerRemoved": "<b>{actor}</b>: bloqueo eliminado de una tarea",
                 "taskTransitioned": "<b>{actor}</b>: tarea movida a {to, select, backlog {«Pendiente»} todo {«Por hacer»} in_progress {«En progreso»} in_review {«En revisión»} blocked {«Bloqueado»} done {«Hecho»} cancelled {«Cancelado»} other {un nuevo estado}}",
                 "taskCommented": "<b>{actor}</b>: comentario añadido a una tarea",
                 "taskCompleted": "<b>{actor}</b>: tarea completada",
@@ -4139,7 +4139,7 @@
                 "deploymentCompleted": "<b>{actor}</b>: despliegue de {hasWork, select, yes {«{work}»} other {un Work}} {status, select, pending {en cola} in_progress {iniciado} failed {fallido} cancelled {detenido} other {completado}}",
                 "generationCompleted": "<b>{actor}</b>: generación de {hasWork, select, yes {«{work}»} other {un Work}} {status, select, pending {en cola} in_progress {iniciada} failed {fallida} cancelled {detenida} other {completada}}",
                 "memoryFolderSynced": "<b>{actor}</b>: {hasSubject, select, yes {carpeta de Memory «{subject}»} other {carpeta de Memory}} sincronizada",
-                "appSpecNewerAccepted": "<b>{actor}</b> aceptó {hasVersion, select, yes {un archivo App spec de la versión {version}} other {un archivo App spec más reciente}} tal como se lee{hasWork, select, yes { para «{work}»} other {}}"
+                "appSpecNewerAccepted": "<b>{actor}</b>: {hasVersion, select, yes {archivo App spec de la versión {version}} other {archivo App spec más reciente}} aceptado tal como se lee{hasWork, select, yes { para «{work}»} other {}}"
             }
         },
         "works": {

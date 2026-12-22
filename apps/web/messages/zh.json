@@ -3864,8 +3864,8 @@
                 "agentHeartbeatCompleted": "<b>{actor}</b> 完成了一次心跳运行",
                 "agentHeartbeatFailed": "<b>{actor}</b> 的一次心跳运行失败",
                 "agentCreated": "<b>{actor}</b> 已被创建",
-                "agentArchived": "<b>{actor}</b> 已归档",
-                "agentDeleted": "<b>{actor}</b> 已删除",
+                "agentArchived": "<b>{actor}</b> 已被归档",
+                "agentDeleted": "<b>{actor}</b> 已被删除",
                 "agentPaused": "<b>{actor}</b> 已被暂停",
                 "agentResumed": "<b>{actor}</b> 已被恢复",
                 "agentBudgetExceeded": "<b>{actor}</b> 已达到预算上限",
@@ -3879,11 +3879,11 @@
                 "missionResumed": "<b>{actor}</b> 恢复了{hasSubject, select, yes {使命“{subject}”} other {一个使命}}",
                 "missionTick": "<b>{actor}</b> 运行了一轮使命{hasCount, select, yes {，{count, plural, =0 {未创建想法} other {创建了 # 个想法}}} other {}}",
                 "missionTickCapped": "<b>{actor}</b> 因达到上限而暂缓了一轮使命",
-                "missionNothingToFile": "<b>{actor}</b> 今天在某个任务的 App Works 或 Repository Works 上没有发现可录入的新内容",
+                "missionNothingToFile": "<b>{actor}</b> 今天在一个使命的 App Works 或 Repository Works 上没有发现可录入的新内容",
                 "taskCreated": "<b>{actor}</b> 创建了{hasSubject, select, yes {任务“{subject}”} other {一项任务}}",
                 "taskAssigned": "<b>{actor}</b> 分配了一项任务",
-                "taskBlockerAdded": "<b>{actor}</b> 为任务添加了阻塞",
-                "taskBlockerRemoved": "<b>{actor}</b> 移除了任务的阻塞",
+                "taskBlockerAdded": "<b>{actor}</b> 为一项任务添加了阻塞",
+                "taskBlockerRemoved": "<b>{actor}</b> 移除了一项任务的阻塞",
                 "taskTransitioned": "<b>{actor}</b> 将一项任务移至{to, select, backlog {“待办”} todo {“待办”} in_progress {“进行中”} in_review {“审核中”} blocked {“受阻”} done {“完成”} cancelled {“已取消”} other {新状态}}",
                 "taskCommented": "<b>{actor}</b> 评论了一项任务",
                 "taskCompleted": "<b>{actor}</b> 完成了一项任务",
@@ -3913,7 +3913,7 @@
                 "deploymentCompleted": "<b>{actor}</b> {status, select, pending {已排队等待部署} in_progress {开始部署} failed {未能部署} cancelled {停止了部署} other {部署了}}{hasWork, select, yes {“{work}”} other {一个 Work}}",
                 "generationCompleted": "<b>{actor}</b> {status, select, pending {已排队等待生成} in_progress {开始生成} failed {未能生成} cancelled {停止了生成} other {已完成生成}}{hasWork, select, yes {“{work}”} other {一个 Work}}",
                 "memoryFolderSynced": "<b>{actor}</b> 同步了{hasSubject, select, yes { Memory 文件夹“{subject}”} other {一个 Memory 文件夹}}",
-                "appSpecNewerAccepted": "<b>{actor}</b> 已按读取的内容接受{hasVersion, select, yes {版本 {version} 的 App spec 文件} other {较新的 App spec 文件}}{hasWork, select, yes {（“{work}”）} other {}}"
+                "appSpecNewerAccepted": "<b>{actor}</b> 按读取到的内容接受了{hasVersion, select, yes {版本 {version} 的应用规范文件} other {较新的应用规范文件}}{hasWork, select, yes {（“{work}”）} other {}}"
             }
         },
         "works": {

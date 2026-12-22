@@ -3879,7 +3879,7 @@
                 "missionResumed": "<b>{actor}</b> が{hasSubject, select, yes {ミッション「{subject}」} other {ミッション}}を再開しました",
                 "missionTick": "<b>{actor}</b> がミッションのティックを実行し{hasCount, select, yes {、{count, plural, =0 {アイデアは作成しませんでした} other {アイデアを # 件作成しました}}} other {ました}}",
                 "missionTickCapped": "<b>{actor}</b> がミッションのティックを上限で保留しました",
-                "missionNothingToFile": "<b>{actor}</b> は今日、ミッションの App Works または Repository Works に登録する新しいものを見つけませんでした",
+                "missionNothingToFile": "<b>{actor}</b> は今日、ミッションの App Works または Repository Works に登録する新しいものを見つけられませんでした",
                 "taskCreated": "<b>{actor}</b> が{hasSubject, select, yes {タスク「{subject}」} other {タスク}}を作成しました",
                 "taskAssigned": "<b>{actor}</b> がタスクを割り当てました",
                 "taskBlockerAdded": "<b>{actor}</b> がタスクにブロッカーを追加しました",
@@ -3913,7 +3913,7 @@
                 "deploymentCompleted": "<b>{actor}</b> が{hasWork, select, yes {「{work}」} other { Work }}{status, select, pending {のデプロイをキューに追加しました} in_progress {のデプロイを開始しました} failed {をデプロイできませんでした} cancelled {のデプロイを中止しました} other {をデプロイしました}}",
                 "generationCompleted": "<b>{actor}</b> が{hasWork, select, yes {「{work}」} other { Work }}{status, select, pending {の生成をキューに追加しました} in_progress {の生成を開始しました} failed {を生成できませんでした} cancelled {の生成を中止しました} other {の生成を完了しました}}",
                 "memoryFolderSynced": "<b>{actor}</b> が{hasSubject, select, yes { Memory フォルダー「{subject}」} other { Memory フォルダー}}を同期しました",
-                "appSpecNewerAccepted": "<b>{actor}</b> は{hasVersion, select, yes {バージョン {version} の App spec ファイル} other {より新しい App spec ファイル}}を読み取られたとおりに承認しました{hasWork, select, yes {（「{work}」）} other {}}"
+                "appSpecNewerAccepted": "<b>{actor}</b> が{hasVersion, select, yes {バージョン {version} のアプリスペックファイル} other {より新しいアプリスペックファイル}}を読み取られたとおりに承認しました{hasWork, select, yes {（「{work}」）} other {}}"
             }
         },
         "works": {

@@ -3864,8 +3864,8 @@
                 "agentHeartbeatCompleted": "<b>{actor}</b> · हार्टबीट रन पूरा हुआ",
                 "agentHeartbeatFailed": "<b>{actor}</b> · हार्टबीट रन विफल हुआ",
                 "agentCreated": "<b>{actor}</b> · एजेंट बनाया गया",
-                "agentArchived": "<b>{actor}</b> संग्रहीत किया गया",
-                "agentDeleted": "<b>{actor}</b> हटाया गया",
+                "agentArchived": "<b>{actor}</b> · एजेंट को संग्रहीत किया गया",
+                "agentDeleted": "<b>{actor}</b> · एजेंट हटाया गया",
                 "agentPaused": "<b>{actor}</b> · एजेंट को रोका गया",
                 "agentResumed": "<b>{actor}</b> · एजेंट को फिर शुरू किया गया",
                 "agentBudgetExceeded": "<b>{actor}</b> · बजट की सीमा पूरी हो गई",
@@ -3879,11 +3879,11 @@
                 "missionResumed": "<b>{actor}</b> · {hasSubject, select, yes {मिशन “{subject}”} other {एक मिशन}} फिर शुरू किया गया",
                 "missionTick": "<b>{actor}</b> · मिशन टिक चला{hasCount, select, yes { और {count, plural, =0 {कोई आइडिया नहीं बना} one {# आइडिया बना} other {# आइडिया बने}}} other {}}",
                 "missionTickCapped": "<b>{actor}</b> · मिशन टिक को उसकी सीमा पर रोका गया",
-                "missionNothingToFile": "<b>{actor}</b> को आज किसी Mission के App या Repository Works पर दर्ज करने के लिए कुछ नया नहीं मिला",
+                "missionNothingToFile": "<b>{actor}</b> · आज किसी मिशन के App Works या Repository Works पर दर्ज करने के लिए कुछ नया नहीं मिला",
                 "taskCreated": "<b>{actor}</b> · {hasSubject, select, yes {टास्क “{subject}”} other {एक टास्क}} बनाया गया",
                 "taskAssigned": "<b>{actor}</b> · एक टास्क असाइन किया गया",
-                "taskBlockerAdded": "<b>{actor}</b> ने एक कार्य में अवरोध जोड़ा",
-                "taskBlockerRemoved": "<b>{actor}</b> ने एक कार्य से अवरोध हटाया",
+                "taskBlockerAdded": "<b>{actor}</b> · एक टास्क में अवरोध जोड़ा गया",
+                "taskBlockerRemoved": "<b>{actor}</b> · एक टास्क से अवरोध हटाया गया",
                 "taskTransitioned": "<b>{actor}</b> · एक टास्क को यहाँ ले जाया गया: {to, select, backlog {बैकलॉग} todo {करने के लिए} in_progress {प्रगति में} in_review {समीक्षा में} blocked {रोका गया} done {पूर्ण} cancelled {रद्द} other {नई स्थिति}}",
                 "taskCommented": "<b>{actor}</b> · एक टास्क पर टिप्पणी की गई",
                 "taskCompleted": "<b>{actor}</b> · एक टास्क पूरा किया गया",
@@ -3913,7 +3913,7 @@
                 "deploymentCompleted": "<b>{actor}</b> · {hasWork, select, yes {“{work}”} other {एक Work}} {status, select, pending {की तैनाती कतार में डाली गई} in_progress {की तैनाती शुरू हुई} failed {की तैनाती नहीं हो सकी} cancelled {की तैनाती रोक दी गई} other {की तैनाती पूरी हुई}}",
                 "generationCompleted": "<b>{actor}</b> · {hasWork, select, yes {“{work}”} other {एक Work}} {status, select, pending {का जनरेशन कतार में डाला गया} in_progress {का जनरेशन शुरू हुआ} failed {का जनरेशन नहीं हो सका} cancelled {का जनरेशन रोक दिया गया} other {का जनरेशन पूरा हुआ}}",
                 "memoryFolderSynced": "<b>{actor}</b> · {hasSubject, select, yes {Memory फ़ोल्डर “{subject}”} other {एक Memory फ़ोल्डर}} सिंक किया गया",
-                "appSpecNewerAccepted": "<b>{actor}</b> ने {hasVersion, select, yes {संस्करण {version} की App spec फ़ाइल} other {एक नई App spec फ़ाइल}} को जैसी पढ़ी जाती है वैसी ही स्वीकार किया{hasWork, select, yes { (“{work}” के लिए)} other {}}"
+                "appSpecNewerAccepted": "<b>{actor}</b> ·{hasWork, select, yes { “{work}” के लिए} other {}} {hasVersion, select, yes {संस्करण {version} की App spec फ़ाइल} other {एक ज़्यादा नई App spec फ़ाइल}} जैसी पढ़ी जाती है वैसी ही स्वीकार की गई"
             }
         },
         "works": {

@@ -3879,11 +3879,11 @@
                 "missionResumed": "<b>{actor}</b> melanjutkan {hasSubject, select, yes {misi “{subject}”} other {sebuah misi}}",
                 "missionTick": "<b>{actor}</b> menjalankan satu siklus misi{hasCount, select, yes { dan {count, plural, =0 {tidak membuat ide} other {membuat # ide}}} other {}}",
                 "missionTickCapped": "<b>{actor}</b> menahan satu siklus misi pada batasnya",
-                "missionNothingToFile": "<b>{actor}</b> tidak menemukan hal baru untuk dicatat di App Works atau Repository Works sebuah Misi hari ini",
+                "missionNothingToFile": "<b>{actor}</b> hari ini tidak menemukan hal baru untuk dicatat di App Works atau Repository Works sebuah misi",
                 "taskCreated": "<b>{actor}</b> membuat {hasSubject, select, yes {tugas “{subject}”} other {sebuah tugas}}",
                 "taskAssigned": "<b>{actor}</b> menetapkan sebuah tugas",
-                "taskBlockerAdded": "<b>{actor}</b> menambahkan penghambat ke tugas",
-                "taskBlockerRemoved": "<b>{actor}</b> menghapus penghambat dari tugas",
+                "taskBlockerAdded": "<b>{actor}</b> menambahkan penghambat ke sebuah tugas",
+                "taskBlockerRemoved": "<b>{actor}</b> menghapus penghambat dari sebuah tugas",
                 "taskTransitioned": "<b>{actor}</b> memindahkan sebuah tugas ke {to, select, backlog {Daftar tunggu} todo {Perlu dikerjakan} in_progress {Dalam proses} in_review {Diperiksa} blocked {Diblokir} done {Selesai} cancelled {Dibatalkan} other {status baru}}",
                 "taskCommented": "<b>{actor}</b> mengomentari sebuah tugas",
                 "taskCompleted": "<b>{actor}</b> menyelesaikan sebuah tugas",
@@ -3913,7 +3913,7 @@
                 "deploymentCompleted": "<b>{actor}</b> {status, select, pending {mengantrekan penerapan} in_progress {mulai menerapkan} failed {tidak dapat menerapkan} cancelled {menghentikan penerapan} other {menerapkan}} {hasWork, select, yes {“{work}”} other {sebuah Work}}",
                 "generationCompleted": "<b>{actor}</b> {status, select, pending {mengantrekan pembuatan isi untuk} in_progress {mulai membuat isi untuk} failed {tidak dapat membuat isi untuk} cancelled {menghentikan pembuatan isi untuk} other {selesai membuat isi untuk}} {hasWork, select, yes {“{work}”} other {sebuah Work}}",
                 "memoryFolderSynced": "<b>{actor}</b> menyinkronkan {hasSubject, select, yes {folder Memory “{subject}”} other {sebuah folder Memory}}",
-                "appSpecNewerAccepted": "<b>{actor}</b> menerima {hasVersion, select, yes {file App spec versi {version}} other {file App spec yang lebih baru}} sebagaimana terbaca{hasWork, select, yes { untuk “{work}”} other {}}"
+                "appSpecNewerAccepted": "<b>{actor}</b> menerima {hasVersion, select, yes {berkas App spec versi {version}} other {berkas App spec yang lebih baru}} sebagaimana terbaca{hasWork, select, yes { untuk “{work}”} other {}}"
             }
         },
         "works": {
