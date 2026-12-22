@@ -420,7 +420,6 @@ describeAreaStrings({
         'builds.pullToken.label': ['de', 'es', 'fr', 'id', 'it', 'nl', 'pl', 'pt', 'tr', 'vi'],
         'builds.settings.largerRunner.vcpu': ['de'],
     },
-    leftOut: ['items.editContentDescription'],
     notRendered: [
         'comparisons.aiModel.default',
         'comparisons.aiModel.defaultSuffix',
