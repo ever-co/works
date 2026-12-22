@@ -4174,13 +4174,140 @@
             }
         },
         "feed": {
+            "title": "التحديثات المباشرة",
+            "subtitle": "كل ما يفعله وكلاؤك، لحظة بلحظة.",
+            "refreshNote": "يُحدَّث كل 10 ثوانٍ",
+            "listLabel": "إدخالات التحديثات المباشرة",
+            "loadOlder": "تحميل الأقدم",
+            "loadingOlder": "جارٍ تحميل النشاط الأقدم…",
+            "loadOlderFailed": "تعذّر تحميل النشاط الأقدم.",
+            "retryOlder": "حاول مرة أخرى",
+            "filters": {
+                "agentsLabel": "الوكلاء:",
+                "kindsLabel": "الأنواع:",
+                "allAgents": "الكل",
+                "moreAgents": "+{count} آخرون",
+                "onlyFailed": "الفاشلة فقط",
+                "failedInView": "{count, plural, zero {لا حالات فشل} one {حالة فشل واحدة} two {حالتا فشل} few {# حالات فشل} many {# حالة فشل} other {# حالة فشل}} ضمن ما تم تحميله",
+                "clearFilters": "مسح الفلاتر",
+                "agentLimit": "يمكنك متابعة ما يصل إلى 20 وكيلًا في آن واحد. ألغِ تحديد أحدهم لإضافة آخر.",
+                "agentsGroup": "التصفية حسب الوكيل",
+                "kindsGroup": "التصفية حسب النوع"
+            },
+            "agentPicker": {
+                "title": "متابعة الوكلاء",
+                "search": "البحث عن وكلاء",
+                "selectedCount": "تم تحديد {selected} من 20",
+                "clearAll": "مسح الكل",
+                "done": "تم",
+                "noMatches": "لا يوجد وكلاء يطابقون بحثك.",
+                "entryCount": "{count, plural, zero {لا إدخالات} one {إدخال واحد} two {إدخالان} few {# إدخالات} many {# إدخالًا} other {# إدخال}}"
+            },
+            "kinds": {
+                "work": "عمل",
+                "decision": "قرار",
+                "delivery": "تسليم",
+                "problem": "مشكلة",
+                "system": "النظام"
+            },
+            "actors": {
+                "you": "أنت",
+                "unknownAgent": "وكيل محذوف",
+                "external": "مصدر خارجي",
+                "system": "Ever Works"
+            },
+            "empty": {
+                "title": "لم يحدث شيء بعد",
+                "body": "عندما يبدأ وكلاؤك عملًا أو ينهون تشغيلًا أو ينشرون مستندًا أو يحتاجون إلى قرار منك، يظهر ذلك هنا مباشرةً.",
+                "createAgent": "إنشاء وكيل",
+                "startMission": "بدء مبادرة"
+            },
+            "emptyFiltered": {
+                "title": "لا يوجد نشاط من الوكلاء الذين اخترتهم",
+                "titleGeneric": "لا شيء يطابق هذه الفلاتر",
+                "body": "لا شيء مطابق خلال آخر 90 يومًا. سيظل النشاط الجديد يظهر هنا فور حدوثه."
+            },
+            "error": {
+                "title": "تعذّر علينا تحميل التحديثات المباشرة",
+                "body": "لم يُفقد شيء: كل إدخال لا يزال موجودًا في سجل النشاط.",
+                "retry": "حاول مرة أخرى",
+                "openActivityLog": "فتح سجل النشاط"
+            },
+            "end": {
+                "title": "هذه آخر 90 يومًا",
+                "pageCapTitle": "هذا أقدم ما يمكن عرضه في هذه الزيارة",
+                "body": "توجد السجلات الأقدم في سجل النشاط.",
+                "openActivityLog": "فتح سجل النشاط"
+            },
+            "time": {
+                "justNow": "الآن",
+                "minutesAgo": "قبل {count} د",
+                "hoursAgo": "قبل {count} س",
+                "yesterdayAt": "أمس {time}",
+                "withinWeek": "{weekday} {time}",
+                "absolute": "{date}"
+            },
             "narration": {
-                "agentArchived": "تمت أرشفة <b>{actor}</b>",
-                "agentDeleted": "تم حذف <b>{actor}</b>",
-                "missionNothingToFile": "<b>{actor}</b> لم يجد اليوم شيئًا جديدًا لتسجيله على أعمال التطبيقات أو المستودعات الخاصة بمهمة",
+                "fallback": "<b>{actor}</b> · {action}",
+                "agentRunStarted": "<b>{actor}</b> · بدأ تشغيل",
+                "agentRunCompleted": "<b>{actor}</b> · اكتمل تشغيل",
+                "agentRunFailed": "<b>{actor}</b> · فشل تشغيل",
+                "agentRunCancelled": "<b>{actor}</b> · أُلغي تشغيل",
+                "agentRunTriggered": "<b>{actor}</b> · طُلب من الوكيل العمل الآن",
+                "agentHeartbeatStarted": "<b>{actor}</b> · بدأ تشغيل نبض",
+                "agentHeartbeatCompleted": "<b>{actor}</b> · اكتمل تشغيل نبض",
+                "agentHeartbeatFailed": "<b>{actor}</b> · فشل تشغيل نبض",
+                "agentCreated": "<b>{actor}</b> · تم إنشاء الوكيل",
+                "agentArchived": "<b>{actor}</b> · تمت أرشفة الوكيل",
+                "agentDeleted": "<b>{actor}</b> · تم حذف الوكيل",
+                "agentPaused": "<b>{actor}</b> · تم إيقاف الوكيل مؤقتًا",
+                "agentResumed": "<b>{actor}</b> · تم استئناف عمل الوكيل",
+                "agentBudgetExceeded": "<b>{actor}</b> · تم بلوغ حد الميزانية",
+                "agentFileEdited": "<b>{actor}</b> · تم تعديل {hasSubject, select, yes {ملف الوكيل «{subject}»} other {ملف وكيل}}",
+                "agentFileEditRejected": "<b>{actor}</b> · تعذّر حفظ {hasSubject, select, yes {ملف الوكيل «{subject}»} other {ملف وكيل}} لأنه تغيّر في مكان آخر",
+                "agentTaskAssigned": "<b>{actor}</b> · أُسندت مهمة إلى الوكيل",
+                "missionCreated": "<b>{actor}</b> · تم إنشاء {hasSubject, select, yes {المبادرة «{subject}»} other {مبادرة}}",
+                "missionCompleted": "<b>{actor}</b> · تم إكمال {hasSubject, select, yes {المبادرة «{subject}»} other {مبادرة}}",
+                "missionFailed": "<b>{actor}</b> · تعذّر تشغيل مبادرة",
+                "missionPaused": "<b>{actor}</b> · تم إيقاف {hasSubject, select, yes {المبادرة «{subject}»} other {مبادرة}} مؤقتًا",
+                "missionResumed": "<b>{actor}</b> · تم استئناف {hasSubject, select, yes {المبادرة «{subject}»} other {مبادرة}}",
+                "missionTick": "<b>{actor}</b> · نُفّذت نبضة لمبادرة{hasCount, select, yes { و{count, plural, =0 {لم تُنشأ أي أفكار} zero {لم تُنشأ أي أفكار} one {أُنشئت فكرة واحدة} two {أُنشئت فكرتان} few {أُنشئت # أفكار} many {أُنشئت # فكرة} other {أُنشئت # فكرة}}} other {}}",
+                "missionTickCapped": "<b>{actor}</b> · أُوقفت نبضة لمبادرة عند بلوغ حدها",
+                "missionNothingToFile": "<b>{actor}</b> · لم يُعثر اليوم على شيء جديد لتسجيله في App Works أو Repository Works الخاصة بمبادرة",
+                "taskCreated": "<b>{actor}</b> · تم إنشاء {hasSubject, select, yes {المهمة «{subject}»} other {مهمة}}",
+                "taskAssigned": "<b>{actor}</b> · تم إسناد مهمة",
                 "taskBlockerAdded": "<b>{actor}</b> · تمت إضافة عائق إلى مهمة",
                 "taskBlockerRemoved": "<b>{actor}</b> · تمت إزالة عائق من مهمة",
-                "appSpecNewerAccepted": "<b>{actor}</b> قبِل {hasVersion, select, yes {ملف App spec بالإصدار {version}} other {ملف App spec أحدث}} كما تُقرأ{hasWork, select, yes { لـ “{work}”} other {}}"
+                "taskTransitioned": "<b>{actor}</b> · نُقلت مهمة إلى: {to, select, backlog {قائمة الانتظار} todo {المهام} in_progress {قيد التنفيذ} in_review {قيد المراجعة} blocked {مُعطَّل} done {مكتمل} cancelled {ملغى} other {حالة جديدة}}",
+                "taskCommented": "<b>{actor}</b> · أُضيف تعليق على مهمة",
+                "taskCompleted": "<b>{actor}</b> · اكتملت مهمة",
+                "taskMerged": "<b>{actor}</b> · تم دمج {hasPrNumber, select, yes {طلب السحب #{prNumber}} other {طلب سحب}} لإحدى المهام",
+                "taskMergeRefused": "<b>{actor}</b> · لم يُسمح بدمج {hasPrNumber, select, yes {طلب السحب #{prNumber}} other {طلب سحب}}",
+                "taskRecurrenceFired": "<b>{actor}</b> · تم إنشاء النسخة التالية من مهمة متكررة",
+                "goalLoopStarted": "<b>{actor}</b> · بدأ العمل نحو تحقيق هدف",
+                "goalLoopCompleted": "<b>{actor}</b> · تم تحقيق هدف",
+                "goalIterationDispatched": "<b>{actor}</b> · بدأ {hasIteration, select, yes {التكرار {iteration}} other {التكرار التالي}} لهدف",
+                "goalLimitTripped": "<b>{actor}</b> · أُوقف هدف عند بلوغ حده",
+                "ideaGenerated": "<b>{actor}</b> · {hasCount, select, yes {{count, plural, =0 {لم تُولَّد أي أفكار} zero {لم تُولَّد أي أفكار} one {وُلّدت فكرة واحدة} two {وُلّدت فكرتان} few {وُلّدت # أفكار} many {وُلّدت # فكرة} other {وُلّدت # فكرة}}} other {وُلّدت أفكار جديدة}}",
+                "ideaAccepted": "<b>{actor}</b> · تم قبول فكرة",
+                "ideaFailed": "<b>{actor}</b> · تعذّر بناء فكرة",
+                "skillInvoked": "<b>{actor}</b> · تم استخدام {hasSubject, select, yes {المهارة «{subject}»} other {مهارة}}",
+                "skillInstalled": "<b>{actor}</b> · تم تثبيت مهارة",
+                "skillAttachedToAgent": "<b>{actor}</b> · تم منح وكيل مهارة",
+                "inboxItemCreated": "<b>{actor}</b> · مطلوب قرار منك",
+                "inboxItemAnswered": "<b>{actor}</b> · تمت الإجابة عن طلب قرار",
+                "kbDocumentCreated": "<b>{actor}</b> · تمت إضافة {hasSubject, select, yes {«{subject}»} other {مستند}} إلى قاعدة المعرفة",
+                "kbDocumentUpdated": "<b>{actor}</b> · تم تحديث {hasSubject, select, yes {«{subject}»} other {مستند}} في قاعدة المعرفة",
+                "kbReembedCompleted": "<b>{actor}</b> · تم تجديد فهرس البحث في قاعدة المعرفة",
+                "gitPushed": "<b>{actor}</b> · تم الدفع إلى {hasSubject, select, yes {{subject}} other {مستودع}}",
+                "gitCommitted": "<b>{actor}</b> · تم الإيداع في {hasSubject, select, yes {{subject}} other {مستودع}}",
+                "gitMerged": "<b>{actor}</b> · تم دمج طلب سحب في {hasSubject, select, yes {{subject}} other {مستودع}}",
+                "externalEventIngested": "<b>{actor}</b> · أُرسل {hasSubject, select, yes {حدث «{subject}»} other {حدث}}",
+                "scheduleExecuted": "<b>{actor}</b> · تم تشغيل تحديث مجدول{hasWork, select, yes { لـ «{work}»} other {}}",
+                "deploymentCompleted": "<b>{actor}</b> · {status, select, pending {في قائمة الانتظار: نشر} in_progress {بدأ نشر} failed {تعذّر نشر} cancelled {أُوقف نشر} other {تم نشر}} {hasWork, select, yes {«{work}»} other {Work}}",
+                "generationCompleted": "<b>{actor}</b> · {status, select, pending {في قائمة الانتظار: توليد} in_progress {بدأ توليد} failed {تعذّر توليد} cancelled {أُوقف توليد} other {اكتمل توليد}} {hasWork, select, yes {«{work}»} other {Work}}",
+                "memoryFolderSynced": "<b>{actor}</b> · تمت مزامنة {hasSubject, select, yes {مجلد Memory «{subject}»} other {مجلد Memory}}",
+                "appSpecNewerAccepted": "<b>{actor}</b> · تم قبول {hasVersion, select, yes {ملف App spec بالإصدار {version}} other {ملف App spec أحدث}} كما يُقرأ{hasWork, select, yes { لـ «{work}»} other {}}"
             }
         },
         "works": {
@@ -13092,6 +13219,104 @@
                 }
             }
         },
+        "home": {
+            "composer": {
+                "label": "أسند شيئًا إلى وكلائك",
+                "send": "إرسال"
+            },
+            "needsYou": {
+                "title": "يتطلب تدخّلك",
+                "overdue": "في الانتظار منذ أكثر من 3 أيام: {count}",
+                "openAll": "فتح الكل ({count})",
+                "moreWaiting": "في الانتظار أيضًا: {count}",
+                "kinds": {
+                    "approval": "موافقة",
+                    "question": "سؤال",
+                    "escalation": "تصعيد"
+                },
+                "waitingMinutes": "في الانتظار منذ {count} د",
+                "waitingHours": "في الانتظار منذ {count} س",
+                "waitingDays": "في الانتظار منذ {count} ي",
+                "blocking": "يعطّل العمل",
+                "open": "فتح",
+                "emptyTitle": "لا شيء يتطلب تدخّلك الآن.",
+                "emptyBody": "سيرفع إليك وكلاؤك كل ما لا يستطيعون البتّ فيه بأنفسهم."
+            },
+            "glance": {
+                "needsYou": "بانتظار تدخّلك",
+                "workingNow": "قيد العمل الآن",
+                "doneToday": "اكتمل اليوم",
+                "failedToday": "فشل اليوم"
+            },
+            "thisWeek": {
+                "title": "هذا الأسبوع",
+                "window": "آخر 7 أيام في {scope}",
+                "personalScope": "المساحة الشخصية",
+                "organizationScope": "هذه المؤسسة",
+                "runs": "{count, plural, zero {لا تشغيلات} one {تشغيل واحد} two {تشغيلان} few {# تشغيلات} many {# تشغيلًا} other {# تشغيل}} · المتوسط لكل تشغيل: {avg}",
+                "noAverage": "—",
+                "capBar": "{percent}% من حد الإنفاق على مستوى حسابك في فترة الفوترة هذه",
+                "capScopeNote": "يسري الحد على جميع مؤسساتك معًا.",
+                "manageDescription": "يفتح الإنفاق على مستوى الحساب",
+                "blocked": "التشغيلات الجديدة محظورة.",
+                "overage": "يُسمح بتجاوز الحد.",
+                "noCap": "لم يُعيَّن حد للإنفاق.",
+                "setCap": "تعيين حد",
+                "manage": "إدارة الإنفاق"
+            },
+            "workingNow": {
+                "title": "قيد العمل الآن ({count})",
+                "heading": "قيد العمل الآن",
+                "fallback": "جارٍ العمل…",
+                "elapsedMinutes": "{minutes} د",
+                "elapsedHours": "{hours} س {minutes} د",
+                "longRun": "تشغيل طويل",
+                "stillGoing": "لا يزال جاريًا",
+                "seeAll": "عرض كل التشغيلات",
+                "seeAllCount": "عرض كل التشغيلات ({count})",
+                "empty": "لا أحد يعمل الآن.",
+                "emptyAction": "إسناد بعض العمل",
+                "unknownAgent": "وكيل"
+            },
+            "recentActivity": {
+                "title": "النشاط الأخير",
+                "openFeed": "فتح التحديثات المباشرة",
+                "empty": "لم يحدث شيء بعد."
+            },
+            "block": {
+                "errorTitle": "تعذّر تحميل {block}.",
+                "retry": "إعادة المحاولة",
+                "loading": "جارٍ التحميل",
+                "names": {
+                    "needsYou": "ما يتطلب تدخّلك",
+                    "glance": "لمحة اليوم",
+                    "today": "جدول اليوم",
+                    "thisWeek": "إنفاق هذا الأسبوع",
+                    "workingNow": "قائمة من يعمل الآن",
+                    "recentActivity": "النشاط الأخير"
+                }
+            },
+            "summaryError": {
+                "title": "تعذّر علينا تحميل تقريرك الصباحي.",
+                "body": "كل شيء لا يزال يعمل، لكن هذه الشاشة لا تستطيع عرضه الآن.",
+                "action": "حاول مرة أخرى"
+            },
+            "firstRun": {
+                "title": "لا شيء بعد.",
+                "body": "بمجرد أن يبدأ وكلاؤك العمل، سيظهر التقرير الصباحي هنا: ما يتطلب تدخّلك، وما جرى تشغيله، وكم كلّف.",
+                "action": "إعداد وكيلك الأول"
+            },
+            "workspace": {
+                "title": "مساحة عملك",
+                "today": "اليوم",
+                "all": "الكل"
+            },
+            "more": {
+                "title": "المزيد",
+                "show": "عرض المزيد",
+                "hide": "إخفاء المزيد"
+            }
+        },
         "agentsChartPage": {
             "title": "Agents Chart",
             "subtitle": "How your Agents are organized — teams and reporting lines, without human members.",
@@ -13151,16 +13376,111 @@
             "confirm": "تسجيل الخروج"
         },
         "commandPalette": {
+            "trigger": "بحث…",
+            "triggerHintMac": "⌘K",
+            "triggerHintOther": "Ctrl K",
+            "dialogLabel": "البحث والأوامر",
+            "placeholder": "ابحث أو اكتب أمرًا…",
+            "clearQuery": "مسح البحث",
+            "removeFilter": "إزالة الفلتر «{group}»",
+            "groups": {
+                "recent": "الأخيرة",
+                "suggested": "المقترحة",
+                "commands": "الأوامر",
+                "screens": "الشاشات",
+                "missions": "المبادرات",
+                "tasks": "المهام",
+                "agents": "الوكلاء",
+                "works": "الأعمال",
+                "ideas": "الأفكار",
+                "skills": "المهارات",
+                "teams": "الفرق",
+                "knowledge": "المعرفة",
+                "runs": "التشغيلات",
+                "decisions": "قراراتي",
+                "memory": "Memory",
+                "goals": "الأهداف",
+                "meetings": "الاجتماعات",
+                "computers": "الحواسيب",
+                "connections": "الاتصالات"
+            },
+            "showAll": "عرض الكل ({count})",
+            "filteredHeader": "{group} · عرض {shown} من {total}",
+            "openFullList": "افتح شاشة «{group}» لعرض القائمة الكاملة",
+            "loading": "جارٍ البحث…",
+            "tooShort": "تابع الكتابة: حرفان على الأقل.",
+            "announceResults": "{count, plural, zero {لا نتائج} one {نتيجة واحدة} two {نتيجتان} few {# نتائج} many {# نتيجة} other {# نتيجة}}",
             "commands": {
+                "newMission": "مبادرة جديدة",
+                "newIdea": "فكرة جديدة",
+                "newWork": "عمل جديد",
+                "newTask": "مهمة جديدة",
+                "newAgent": "وكيل جديد",
+                "newTeam": "فريق جديد",
+                "newSkill": "مهارة جديدة",
+                "newGoal": "هدف جديد",
+                "newMeeting": "اجتماع جديد",
+                "openHelp": "فتح المساعدة",
+                "keyboardShortcuts": "اختصارات لوحة المفاتيح",
+                "toggleTheme": "تشغيل الوضع الداكن أو إيقافه",
+                "collapseSidebar": "طي الشريط الجانبي",
+                "expandSidebar": "توسيع الشريط الجانبي",
                 "openChat": "فتح Ever SI",
-                "closeChat": "إغلاق Ever SI"
+                "closeChat": "إغلاق Ever SI",
+                "copyPageLink": "نسخ رابط هذه الصفحة",
+                "switchWorkspace": "تبديل مساحة العمل ← {name}",
+                "switchWork": "تبديل الـ Work ← {name}",
+                "signOut": "تسجيل الخروج",
+                "openAppLauncher": "مشغّل التطبيقات"
             },
             "commandAliases": {
+                "newMission": "إنشاء مبادرة, بدء مبادرة, إضافة مبادرة, mission",
+                "newIdea": "إنشاء فكرة, إضافة فكرة, اقتراح فكرة",
+                "newWork": "إنشاء عمل, إضافة عمل, بناء عمل, work",
+                "newTask": "إنشاء مهمة, إضافة مهمة, إسناد مهمة",
+                "newAgent": "إنشاء وكيل, إضافة وكيل, توظيف وكيل, agent",
+                "newTeam": "إنشاء فريق, إضافة فريق",
+                "newSkill": "إنشاء مهارة, إضافة مهارة",
+                "newGoal": "إنشاء هدف, إضافة هدف, تحديد هدف",
+                "newMeeting": "إنشاء اجتماع, إضافة اجتماع, جدولة اجتماع, موعد",
+                "searchWorks": "العثور على عمل, قائمة الأعمال, تصفية الأعمال, works",
+                "openHelp": "مساعدة, وثائق, دعم, help",
+                "keyboardShortcuts": "اختصارات, مفاتيح الاختصار, shortcuts",
+                "toggleTheme": "الوضع الليلي, الوضع الفاتح, السمة, المظهر, dark mode",
+                "collapseSidebar": "إخفاء الشريط الجانبي, تصغير الشريط الجانبي, القائمة الجانبية",
+                "expandSidebar": "إظهار الشريط الجانبي, فتح الشريط الجانبي, القائمة الجانبية",
                 "openChat": "ever si, si, دردشة, مساعد, chat, assistant, ask ai",
-                "closeChat": "ever si, si, إخفاء الدردشة, hide chat, chat, assistant"
+                "closeChat": "ever si, si, إخفاء الدردشة, hide chat, chat, assistant",
+                "copyPageLink": "نسخ العنوان, مشاركة الرابط, نسخ url",
+                "switchWorkspace": "تغيير مساحة العمل, تبديل المؤسسة, تغيير المؤسسة",
+                "switchWork": "تغيير العمل, الانتقال إلى عمل, فتح عمل",
+                "signOut": "خروج, إنهاء الجلسة, log out, logout",
+                "openAppLauncher": "قائمة التطبيقات, تبديل التطبيق, برامج, apps"
             },
             "noResults": {
-                "askChat": "اسأل Ever SI عن «{query}»"
+                "title": "لا توجد نتائج مطابقة لـ «{query}»",
+                "hint": "جرّب كلمة أقصر، أو أحد هذه الخيارات:",
+                "askChat": "اسأل Ever SI عن «{query}»",
+                "createTask": "إنشاء مهمة من «{query}»",
+                "openHelp": "فتح المساعدة"
+            },
+            "banner": {
+                "partial": "تعذّر تحميل بعض النتائج. نعرض ما لدينا.",
+                "timeout": "استغرق البحث وقتًا طويلًا. اضغط Enter للمحاولة مرة أخرى.",
+                "error": "البحث غير متاح حاليًا. اضغط Enter للمحاولة مرة أخرى.",
+                "offline": "أنت غير متصل بالإنترنت. تُعرض العناصر الأخيرة فقط.",
+                "throttled": "عمليات بحث كثيرة جدًا. حاول مرة أخرى بعد قليل."
+            },
+            "linkCopied": "تم نسخ الرابط",
+            "linkCopyFailed": "تعذّر نسخ الرابط",
+            "switchWorkspaceFailed": "تعذّر تبديل مساحة العمل. يرجى المحاولة مرة أخرى.",
+            "footer": {
+                "navigate": "تنقّل",
+                "open": "فتح",
+                "newTab": "تبويب جديد",
+                "filterGroup": "تصفية المجموعة",
+                "removeFilter": "إزالة الفلتر",
+                "close": "إغلاق"
             }
         }
     },

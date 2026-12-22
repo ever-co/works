@@ -4174,13 +4174,140 @@
             }
         },
         "feed": {
+            "title": "Fil en direct",
+            "subtitle": "Tout ce que font vos agents, au moment où ils le font.",
+            "refreshNote": "Actualisation toutes les 10 secondes",
+            "listLabel": "Entrées du Fil en direct",
+            "loadOlder": "Charger les plus anciennes",
+            "loadingOlder": "Chargement de l'activité plus ancienne…",
+            "loadOlderFailed": "Impossible de charger l'activité plus ancienne.",
+            "retryOlder": "Réessayer",
+            "filters": {
+                "agentsLabel": "Agents :",
+                "kindsLabel": "Types :",
+                "allAgents": "Tous",
+                "moreAgents": "+{count} de plus",
+                "onlyFailed": "Échecs uniquement",
+                "failedInView": "{count, plural, one {# échec chargé} other {# échecs chargés}}",
+                "clearFilters": "Effacer les filtres",
+                "agentLimit": "Vous pouvez suivre jusqu'à 20 agents à la fois. Désélectionnez-en un pour en ajouter un autre.",
+                "agentsGroup": "Filtrer par agent",
+                "kindsGroup": "Filtrer par type"
+            },
+            "agentPicker": {
+                "title": "Suivre des agents",
+                "search": "Rechercher des agents",
+                "selectedCount": "Sélection : {selected} sur 20",
+                "clearAll": "Tout désélectionner",
+                "done": "Terminé",
+                "noMatches": "Aucun agent ne correspond à votre recherche.",
+                "entryCount": "{count, plural, one {# entrée} other {# entrées}}"
+            },
+            "kinds": {
+                "work": "travail",
+                "decision": "décision",
+                "delivery": "livraison",
+                "problem": "problème",
+                "system": "système"
+            },
+            "actors": {
+                "you": "Vous",
+                "unknownAgent": "Un agent supprimé",
+                "external": "Une source externe",
+                "system": "Ever Works"
+            },
+            "empty": {
+                "title": "Il ne s'est encore rien passé",
+                "body": "Quand vos agents prennent en charge du travail, terminent une exécution, publient un document ou ont besoin d'une décision de votre part, cela apparaît ici, en direct.",
+                "createAgent": "Créer un agent",
+                "startMission": "Lancer une mission"
+            },
+            "emptyFiltered": {
+                "title": "Aucune activité des agents que vous avez choisis",
+                "titleGeneric": "Rien ne correspond à ces filtres",
+                "body": "Rien ne correspond sur les 90 derniers jours. La nouvelle activité apparaîtra toujours ici au fur et à mesure."
+            },
+            "error": {
+                "title": "Nous n'avons pas pu charger le fil",
+                "body": "Rien n'a été perdu : toutes les entrées sont toujours dans votre journal d'activité.",
+                "retry": "Réessayer",
+                "openActivityLog": "Ouvrir le journal d'activité"
+            },
+            "end": {
+                "title": "Voilà les 90 derniers jours",
+                "pageCapTitle": "Cette visite ne remonte pas plus loin",
+                "body": "Les entrées plus anciennes se trouvent dans votre journal d'activité.",
+                "openActivityLog": "Ouvrir le journal d'activité"
+            },
+            "time": {
+                "justNow": "à l'instant",
+                "minutesAgo": "il y a {count} min",
+                "hoursAgo": "il y a {count} h",
+                "yesterdayAt": "Hier à {time}",
+                "withinWeek": "{weekday} {time}",
+                "absolute": "{date}"
+            },
             "narration": {
-                "agentArchived": "<b>{actor}</b> a été archivé",
-                "agentDeleted": "<b>{actor}</b> a été supprimé",
-                "missionNothingToFile": "<b>{actor}</b> n’a rien trouvé de nouveau à créer aujourd’hui sur les App Works ou Repository Works d’une Mission",
-                "taskBlockerAdded": "<b>{actor}</b> a ajouté un blocage à une tâche",
-                "taskBlockerRemoved": "<b>{actor}</b> a retiré un blocage d'une tâche",
-                "appSpecNewerAccepted": "<b>{actor}</b> a accepté {hasVersion, select, yes {un fichier App spec en version {version}} other {un fichier App spec plus récent}} tel qu’il est lu{hasWork, select, yes { pour « {work} »} other {}}"
+                "fallback": "<b>{actor}</b> · {action}",
+                "agentRunStarted": "<b>{actor}</b> : exécution lancée",
+                "agentRunCompleted": "<b>{actor}</b> : exécution terminée",
+                "agentRunFailed": "<b>{actor}</b> : échec d'une exécution",
+                "agentRunCancelled": "<b>{actor}</b> : exécution annulée",
+                "agentRunTriggered": "<b>{actor}</b> : demande d'exécution immédiate reçue",
+                "agentHeartbeatStarted": "<b>{actor}</b> : exécution heartbeat lancée",
+                "agentHeartbeatCompleted": "<b>{actor}</b> : exécution heartbeat terminée",
+                "agentHeartbeatFailed": "<b>{actor}</b> : échec d'une exécution heartbeat",
+                "agentCreated": "<b>{actor}</b> : cet agent a été créé",
+                "agentArchived": "<b>{actor}</b> : cet agent a été archivé",
+                "agentDeleted": "<b>{actor}</b> : cet agent a été supprimé",
+                "agentPaused": "<b>{actor}</b> : cet agent a été mis en pause",
+                "agentResumed": "<b>{actor}</b> : cet agent a été réactivé",
+                "agentBudgetExceeded": "<b>{actor}</b> : plafond de budget atteint",
+                "agentFileEdited": "<b>{actor}</b> : {hasSubject, select, yes {fichier d'agent « {subject} »} other {fichier d'agent}} modifié",
+                "agentFileEditRejected": "<b>{actor}</b> : impossible d'enregistrer {hasSubject, select, yes {le fichier d'agent « {subject} »} other {un fichier d'agent}}, car il a été modifié ailleurs",
+                "agentTaskAssigned": "<b>{actor}</b> : tâche assignée à cet agent",
+                "missionCreated": "<b>{actor}</b> : {hasSubject, select, yes {mission « {subject} »} other {mission}} créée",
+                "missionCompleted": "<b>{actor}</b> : {hasSubject, select, yes {mission « {subject} »} other {mission}} terminée",
+                "missionFailed": "<b>{actor}</b> : impossible d'exécuter une mission",
+                "missionPaused": "<b>{actor}</b> : {hasSubject, select, yes {mission « {subject} »} other {mission}} mise en pause",
+                "missionResumed": "<b>{actor}</b> : {hasSubject, select, yes {mission « {subject} »} other {mission}} reprise",
+                "missionTick": "<b>{actor}</b> : cycle de mission exécuté{hasCount, select, yes { et {count, plural, =0 {aucune idée créée} one {# idée créée} other {# idées créées}}} other {}}",
+                "missionTickCapped": "<b>{actor}</b> : cycle de mission retenu à sa limite",
+                "missionNothingToFile": "<b>{actor}</b> : rien de nouveau à créer aujourd'hui sur les App Works ou Repository Works d'une mission",
+                "taskCreated": "<b>{actor}</b> : {hasSubject, select, yes {tâche « {subject} »} other {tâche}} créée",
+                "taskAssigned": "<b>{actor}</b> : tâche assignée",
+                "taskBlockerAdded": "<b>{actor}</b> : blocage ajouté à une tâche",
+                "taskBlockerRemoved": "<b>{actor}</b> : blocage retiré d'une tâche",
+                "taskTransitioned": "<b>{actor}</b> : tâche passée à {to, select, backlog {« En attente »} todo {« À faire »} in_progress {« En cours »} in_review {« En révision »} blocked {« Bloqué »} done {« Terminé »} cancelled {« Annulé »} other {un nouveau statut}}",
+                "taskCommented": "<b>{actor}</b> : commentaire ajouté à une tâche",
+                "taskCompleted": "<b>{actor}</b> : tâche terminée",
+                "taskMerged": "<b>{actor}</b> : {hasPrNumber, select, yes {pull request #{prNumber}} other {pull request}} fusionnée pour une tâche",
+                "taskMergeRefused": "<b>{actor}</b> : fusion {hasPrNumber, select, yes {de la pull request #{prNumber}} other {d'une pull request}} non autorisée",
+                "taskRecurrenceFired": "<b>{actor}</b> : occurrence suivante d'une tâche récurrente créée",
+                "goalLoopStarted": "<b>{actor}</b> : début du travail vers un objectif",
+                "goalLoopCompleted": "<b>{actor}</b> : objectif atteint",
+                "goalIterationDispatched": "<b>{actor}</b> : {hasIteration, select, yes {itération {iteration}} other {itération suivante}} d'un objectif prise en charge",
+                "goalLimitTripped": "<b>{actor}</b> : objectif arrêté à sa limite",
+                "ideaGenerated": "<b>{actor}</b> : {hasCount, select, yes {{count, plural, =0 {aucune idée générée} one {# idée générée} other {# idées générées}}} other {nouvelles idées générées}}",
+                "ideaAccepted": "<b>{actor}</b> : idée acceptée",
+                "ideaFailed": "<b>{actor}</b> : impossible de construire une idée",
+                "skillInvoked": "<b>{actor}</b> : {hasSubject, select, yes {compétence « {subject} »} other {compétence}} utilisée",
+                "skillInstalled": "<b>{actor}</b> : compétence installée",
+                "skillAttachedToAgent": "<b>{actor}</b> : compétence attribuée à un agent",
+                "inboxItemCreated": "<b>{actor}</b> : une décision de votre part est nécessaire",
+                "inboxItemAnswered": "<b>{actor}</b> : décision rendue",
+                "kbDocumentCreated": "<b>{actor}</b> : {hasSubject, select, yes {« {subject} »} other {document}} ajouté à la base de connaissances",
+                "kbDocumentUpdated": "<b>{actor}</b> : {hasSubject, select, yes {« {subject} »} other {document}} mis à jour dans la base de connaissances",
+                "kbReembedCompleted": "<b>{actor}</b> : index de recherche de la base de connaissances actualisé",
+                "gitPushed": "<b>{actor}</b> : push vers {hasSubject, select, yes {{subject}} other {un dépôt}}",
+                "gitCommitted": "<b>{actor}</b> : commit dans {hasSubject, select, yes {{subject}} other {un dépôt}}",
+                "gitMerged": "<b>{actor}</b> : pull request fusionnée dans {hasSubject, select, yes {{subject}} other {un dépôt}}",
+                "externalEventIngested": "<b>{actor}</b> : {hasSubject, select, yes {événement « {subject} »} other {événement}} envoyé",
+                "scheduleExecuted": "<b>{actor}</b> : mise à jour planifiée exécutée{hasWork, select, yes { pour « {work} »} other {}}",
+                "deploymentCompleted": "<b>{actor}</b> : déploiement {hasWork, select, yes {de « {work} »} other {d'un Work}} {status, select, pending {mis en file d'attente} in_progress {lancé} failed {en échec} cancelled {arrêté} other {terminé}}",
+                "generationCompleted": "<b>{actor}</b> : génération {hasWork, select, yes {de « {work} »} other {d'un Work}} {status, select, pending {mise en file d'attente} in_progress {lancée} failed {en échec} cancelled {arrêtée} other {terminée}}",
+                "memoryFolderSynced": "<b>{actor}</b> : {hasSubject, select, yes {dossier Memory « {subject} »} other {dossier Memory}} synchronisé",
+                "appSpecNewerAccepted": "<b>{actor}</b> : {hasVersion, select, yes {fichier App spec en version {version}} other {fichier App spec plus récent}} accepté tel qu'il est lu{hasWork, select, yes { pour « {work} »} other {}}"
             }
         },
         "works": {
@@ -13092,6 +13219,104 @@
                 }
             }
         },
+        "home": {
+            "composer": {
+                "label": "Confier quelque chose à vos agents",
+                "send": "Envoyer"
+            },
+            "needsYou": {
+                "title": "Votre intervention est requise",
+                "overdue": "en attente depuis plus de 3 jours : {count}",
+                "openAll": "Tout ouvrir ({count})",
+                "moreWaiting": "Autres éléments en attente : {count}",
+                "kinds": {
+                    "approval": "Approbation",
+                    "question": "Question",
+                    "escalation": "Escalade"
+                },
+                "waitingMinutes": "en attente depuis {count} min",
+                "waitingHours": "en attente depuis {count} h",
+                "waitingDays": "en attente depuis {count} j",
+                "blocking": "bloque du travail",
+                "open": "Ouvrir",
+                "emptyTitle": "Rien ne requiert votre intervention pour le moment.",
+                "emptyBody": "Vos agents vous soumettront tout ce qu'ils ne peuvent pas décider eux-mêmes."
+            },
+            "glance": {
+                "needsYou": "En attente de votre intervention",
+                "workingNow": "Au travail en ce moment",
+                "doneToday": "Terminé aujourd'hui",
+                "failedToday": "En échec aujourd'hui"
+            },
+            "thisWeek": {
+                "title": "Cette semaine",
+                "window": "7 derniers jours dans {scope}",
+                "personalScope": "votre compte personnel",
+                "organizationScope": "cette organisation",
+                "runs": "{count, plural, one {# exécution} other {# exécutions}} · {avg} en moyenne par exécution",
+                "noAverage": "—",
+                "capBar": "{percent} % du plafond de l'ensemble de votre compte sur cette période de facturation",
+                "capScopeNote": "Le plafond s'applique à l'ensemble de vos organisations.",
+                "manageDescription": "Ouvre les dépenses de l'ensemble du compte",
+                "blocked": "Les nouvelles exécutions sont bloquées.",
+                "overage": "Le dépassement est autorisé.",
+                "noCap": "Aucun plafond de dépenses défini.",
+                "setCap": "Définir un plafond",
+                "manage": "Gérer les dépenses"
+            },
+            "workingNow": {
+                "title": "Au travail en ce moment ({count})",
+                "heading": "Au travail en ce moment",
+                "fallback": "Au travail…",
+                "elapsedMinutes": "{minutes} min",
+                "elapsedHours": "{hours} h {minutes} min",
+                "longRun": "exécution longue",
+                "stillGoing": "toujours en cours",
+                "seeAll": "Voir toutes les exécutions",
+                "seeAllCount": "Voir toutes les exécutions ({count})",
+                "empty": "Personne ne travaille en ce moment.",
+                "emptyAction": "Confier du travail",
+                "unknownAgent": "Un agent"
+            },
+            "recentActivity": {
+                "title": "Activité récente",
+                "openFeed": "Ouvrir le fil",
+                "empty": "Il ne s'est encore rien passé."
+            },
+            "block": {
+                "errorTitle": "Impossible de charger {block}.",
+                "retry": "Réessayer",
+                "loading": "Chargement",
+                "names": {
+                    "needsYou": "ce qui requiert votre intervention",
+                    "glance": "l'aperçu du jour",
+                    "today": "le programme du jour",
+                    "thisWeek": "les dépenses de cette semaine",
+                    "workingNow": "la liste des agents au travail en ce moment",
+                    "recentActivity": "l'activité récente"
+                }
+            },
+            "summaryError": {
+                "title": "Nous n'avons pas pu charger votre rapport du matin.",
+                "body": "Tout continue de tourner : c'est seulement cet écran qui ne peut pas l'afficher pour le moment.",
+                "action": "Réessayer"
+            },
+            "firstRun": {
+                "title": "Rien pour l'instant.",
+                "body": "Dès que vos agents se mettront au travail, le rapport du matin arrivera ici : ce qui requiert votre intervention, ce qui a été exécuté, ce que cela a coûté.",
+                "action": "Configurer votre premier agent"
+            },
+            "workspace": {
+                "title": "Votre espace de travail",
+                "today": "Aujourd'hui",
+                "all": "Tout"
+            },
+            "more": {
+                "title": "Plus",
+                "show": "Afficher plus",
+                "hide": "Afficher moins"
+            }
+        },
         "agentsChartPage": {
             "title": "Agents Chart",
             "subtitle": "How your Agents are organized — teams and reporting lines, without human members.",
@@ -13151,16 +13376,111 @@
             "confirm": "Se déconnecter"
         },
         "commandPalette": {
+            "trigger": "Rechercher…",
+            "triggerHintMac": "⌘K",
+            "triggerHintOther": "Ctrl K",
+            "dialogLabel": "Recherche et commandes",
+            "placeholder": "Rechercher ou saisir une commande…",
+            "clearQuery": "Effacer la recherche",
+            "removeFilter": "Retirer le filtre « {group} »",
+            "groups": {
+                "recent": "Récents",
+                "suggested": "Suggestions",
+                "commands": "Commandes",
+                "screens": "Pages",
+                "missions": "Missions",
+                "tasks": "Tâches",
+                "agents": "Agents",
+                "works": "Travaux",
+                "ideas": "Idées",
+                "skills": "Compétences",
+                "teams": "Équipes",
+                "knowledge": "Connaissances",
+                "runs": "Exécutions",
+                "decisions": "Mes décisions",
+                "memory": "Memory",
+                "goals": "Objectifs",
+                "meetings": "Réunions",
+                "computers": "Ordinateurs",
+                "connections": "Connexions"
+            },
+            "showAll": "Tout afficher ({count})",
+            "filteredHeader": "{group} · affichage de {shown} sur {total}",
+            "openFullList": "Ouvrir la page « {group} » pour voir la liste complète",
+            "loading": "Recherche…",
+            "tooShort": "Continuez à saisir : 2 caractères minimum.",
+            "announceResults": "{count, plural, one {# résultat} other {# résultats}}",
             "commands": {
+                "newMission": "Nouvelle mission",
+                "newIdea": "Nouvelle idée",
+                "newWork": "Nouveau travail",
+                "newTask": "Nouvelle tâche",
+                "newAgent": "Nouvel agent",
+                "newTeam": "Nouvelle équipe",
+                "newSkill": "Nouvelle compétence",
+                "newGoal": "Nouvel objectif",
+                "newMeeting": "Nouvelle réunion",
+                "openHelp": "Ouvrir l'aide",
+                "keyboardShortcuts": "Raccourcis clavier",
+                "toggleTheme": "Activer ou désactiver le mode sombre",
+                "collapseSidebar": "Réduire la barre latérale",
+                "expandSidebar": "Développer la barre latérale",
                 "openChat": "Ouvrir Ever SI",
-                "closeChat": "Fermer Ever SI"
+                "closeChat": "Fermer Ever SI",
+                "copyPageLink": "Copier le lien vers cette page",
+                "switchWorkspace": "Changer d'espace de travail → {name}",
+                "switchWork": "Changer de Work → {name}",
+                "signOut": "Se déconnecter",
+                "openAppLauncher": "Lanceur d'applis"
             },
             "commandAliases": {
+                "newMission": "créer une mission, lancer une mission, ajouter une mission",
+                "newIdea": "créer une idée, ajouter une idée, proposer une idée",
+                "newWork": "créer un travail, ajouter un travail, nouveau work, créer un work",
+                "newTask": "créer une tâche, ajouter une tâche, assigner une tâche",
+                "newAgent": "créer un agent, ajouter un agent, recruter un agent",
+                "newTeam": "créer une équipe, ajouter une équipe",
+                "newSkill": "créer une compétence, ajouter une compétence, skill",
+                "newGoal": "créer un objectif, ajouter un objectif, fixer un objectif",
+                "newMeeting": "créer une réunion, ajouter une réunion, planifier une réunion, rendez-vous",
+                "searchWorks": "trouver des works, liste des travaux, filtrer les travaux",
+                "openHelp": "aide, documentation, docs, assistance, support",
+                "keyboardShortcuts": "raccourcis, touches de raccourci, aide clavier",
+                "toggleTheme": "mode sombre, mode clair, thème, dark mode",
+                "collapseSidebar": "masquer la barre latérale, fermer la barre latérale, sidebar",
+                "expandSidebar": "afficher la barre latérale, ouvrir la barre latérale, sidebar",
                 "openChat": "ever si, si, chat, assistant, demander à l'ia, chat, assistant, ask ai",
-                "closeChat": "ever si, si, masquer le chat, hide chat, chat, assistant"
+                "closeChat": "ever si, si, masquer le chat, hide chat, chat, assistant",
+                "copyPageLink": "copier l'url, partager le lien, copier l'adresse",
+                "switchWorkspace": "changer d'organisation, changer de workspace, autre espace de travail",
+                "switchWork": "changer de travail, aller au work, ouvrir un work, ouvrir un travail",
+                "signOut": "déconnexion, logout, quitter la session",
+                "openAppLauncher": "launcher, applications, apps, changer d'application"
             },
             "noResults": {
-                "askChat": "Demander à Ever SI : « {query} »"
+                "title": "Aucun résultat pour « {query} »",
+                "hint": "Essayez un mot plus court ou l'une de ces options :",
+                "askChat": "Demander à Ever SI : « {query} »",
+                "createTask": "Créer une tâche à partir de « {query} »",
+                "openHelp": "Ouvrir l'aide"
+            },
+            "banner": {
+                "partial": "Certains résultats n'ont pas pu être chargés. Voici ce que nous avons.",
+                "timeout": "La recherche a pris trop de temps. Appuyez sur Entrée pour réessayer.",
+                "error": "La recherche n'est pas disponible pour le moment. Appuyez sur Entrée pour réessayer.",
+                "offline": "Vous êtes hors ligne. Seuls les éléments récents sont affichés.",
+                "throttled": "Trop de recherches. Réessayez dans un instant."
+            },
+            "linkCopied": "Lien copié",
+            "linkCopyFailed": "Impossible de copier le lien",
+            "switchWorkspaceFailed": "Impossible de changer d'espace de travail. Veuillez réessayer.",
+            "footer": {
+                "navigate": "Naviguer",
+                "open": "Ouvrir",
+                "newTab": "Nouvel onglet",
+                "filterGroup": "Filtrer le groupe",
+                "removeFilter": "Retirer le filtre",
+                "close": "Fermer"
             }
         }
     },

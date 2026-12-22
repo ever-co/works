@@ -4174,13 +4174,140 @@
             }
         },
         "feed": {
+            "title": "פיד חי",
+            "subtitle": "כל מה שהסוכנים שלך עושים, בזמן אמת.",
+            "refreshNote": "מתרענן כל 10 שניות",
+            "listLabel": "רשומות בפיד החי",
+            "loadOlder": "טען ישנות יותר",
+            "loadingOlder": "טוען פעילות ישנה יותר…",
+            "loadOlderFailed": "לא ניתן היה לטעון פעילות ישנה יותר.",
+            "retryOlder": "נסה שוב",
+            "filters": {
+                "agentsLabel": "סוכנים:",
+                "kindsLabel": "סוגים:",
+                "allAgents": "הכל",
+                "moreAgents": "+{count} נוספים",
+                "onlyFailed": "רק שנכשלו",
+                "failedInView": "{count, plural, one {כשל אחד} two {שני כשלים} other {# כשלים}} בין הרשומות שנטענו",
+                "clearFilters": "נקה מסננים",
+                "agentLimit": "אפשר לעקוב אחרי עד 20 סוכנים בו-זמנית. כדי להוסיף סוכן, יש לבטל את הבחירה של אחר.",
+                "agentsGroup": "סינון לפי סוכן",
+                "kindsGroup": "סינון לפי סוג"
+            },
+            "agentPicker": {
+                "title": "מעקב אחרי סוכנים",
+                "search": "חיפוש סוכנים",
+                "selectedCount": "נבחרו {selected} מתוך 20",
+                "clearAll": "נקה הכול",
+                "done": "סיום",
+                "noMatches": "אין סוכנים שתואמים את החיפוש.",
+                "entryCount": "{count, plural, one {רשומה אחת} two {שתי רשומות} other {# רשומות}}"
+            },
+            "kinds": {
+                "work": "עבודה",
+                "decision": "החלטה",
+                "delivery": "מסירה",
+                "problem": "בעיה",
+                "system": "מערכת"
+            },
+            "actors": {
+                "you": "אתה",
+                "unknownAgent": "סוכן שנמחק",
+                "external": "מקור חיצוני",
+                "system": "Ever Works"
+            },
+            "empty": {
+                "title": "עדיין לא קרה כלום",
+                "body": "כשהסוכנים שלך לוקחים על עצמם עבודה, מסיימים הרצה, מפרסמים מסמך או צריכים החלטה שלך, זה מופיע כאן בזמן אמת.",
+                "createAgent": "יצירת סוכן",
+                "startMission": "התחלת יוזמה"
+            },
+            "emptyFiltered": {
+                "title": "אין פעילות מהסוכנים שבחרת",
+                "titleGeneric": "שום דבר לא תואם את המסננים האלה",
+                "body": "לא נמצאו התאמות ב-90 הימים האחרונים. פעילות חדשה תמשיך להופיע כאן בזמן אמת."
+            },
+            "error": {
+                "title": "לא הצלחנו לטעון את הפיד",
+                "body": "שום דבר לא אבד: כל הרשומות עדיין נמצאות ביומן הפעילות שלך.",
+                "retry": "נסה שוב",
+                "openActivityLog": "פתיחת יומן הפעילות"
+            },
+            "end": {
+                "title": "אלה 90 הימים האחרונים",
+                "pageCapTitle": "זה הכי רחוק אחורה שאפשר להגיע בביקור הזה",
+                "body": "רשומות ישנות יותר נמצאות ביומן הפעילות שלך.",
+                "openActivityLog": "פתיחת יומן הפעילות"
+            },
+            "time": {
+                "justNow": "רק עכשיו",
+                "minutesAgo": "לפני {count} דק׳",
+                "hoursAgo": "לפני {count} שע׳",
+                "yesterdayAt": "אתמול {time}",
+                "withinWeek": "{weekday} {time}",
+                "absolute": "{date}"
+            },
             "narration": {
-                "agentArchived": "<b>{actor}</b> הועבר לארכיון",
-                "agentDeleted": "<b>{actor}</b> נמחק",
-                "missionNothingToFile": "<b>{actor}</b> לא מצא היום שום דבר חדש לתייק ב-App Works או ב-Repository Works של משימה",
+                "fallback": "<b>{actor}</b> · {action}",
+                "agentRunStarted": "<b>{actor}</b> · הרצה התחילה",
+                "agentRunCompleted": "<b>{actor}</b> · הרצה הסתיימה",
+                "agentRunFailed": "<b>{actor}</b> · הרצה נכשלה",
+                "agentRunCancelled": "<b>{actor}</b> · הרצה בוטלה",
+                "agentRunTriggered": "<b>{actor}</b> · הסוכן התבקש לרוץ עכשיו",
+                "agentHeartbeatStarted": "<b>{actor}</b> · הרצת פעימה התחילה",
+                "agentHeartbeatCompleted": "<b>{actor}</b> · הרצת פעימה הסתיימה",
+                "agentHeartbeatFailed": "<b>{actor}</b> · הרצת פעימה נכשלה",
+                "agentCreated": "<b>{actor}</b> · הסוכן נוצר",
+                "agentArchived": "<b>{actor}</b> · הסוכן הועבר לארכיון",
+                "agentDeleted": "<b>{actor}</b> · הסוכן נמחק",
+                "agentPaused": "<b>{actor}</b> · הסוכן הושהה",
+                "agentResumed": "<b>{actor}</b> · פעילות הסוכן חודשה",
+                "agentBudgetExceeded": "<b>{actor}</b> · מגבלת התקציב הושגה",
+                "agentFileEdited": "<b>{actor}</b> · נערך {hasSubject, select, yes {קובץ הסוכן „{subject}”} other {קובץ סוכן}}",
+                "agentFileEditRejected": "<b>{actor}</b> · לא ניתן היה לשמור {hasSubject, select, yes {את קובץ הסוכן „{subject}”} other {קובץ סוכן}} כי הוא השתנה במקום אחר",
+                "agentTaskAssigned": "<b>{actor}</b> · לסוכן הוקצתה משימה",
+                "missionCreated": "<b>{actor}</b> · נוצרה {hasSubject, select, yes {היוזמה „{subject}”} other {יוזמה}}",
+                "missionCompleted": "<b>{actor}</b> · הושלמה {hasSubject, select, yes {היוזמה „{subject}”} other {יוזמה}}",
+                "missionFailed": "<b>{actor}</b> · לא ניתן היה להריץ יוזמה",
+                "missionPaused": "<b>{actor}</b> · הושהתה {hasSubject, select, yes {היוזמה „{subject}”} other {יוזמה}}",
+                "missionResumed": "<b>{actor}</b> · חודשה {hasSubject, select, yes {היוזמה „{subject}”} other {יוזמה}}",
+                "missionTick": "<b>{actor}</b> · בוצעה פעימה של יוזמה{hasCount, select, yes { ו{count, plural, =0 {לא נוצרו רעיונות} one {נוצר רעיון אחד} two {נוצרו שני רעיונות} other {נוצרו # רעיונות}}} other {}}",
+                "missionTickCapped": "<b>{actor}</b> · פעימה של יוזמה נעצרה במגבלה שלה",
+                "missionNothingToFile": "<b>{actor}</b> · לא נמצא היום שום דבר חדש לרשום ב-App Works או ב-Repository Works של יוזמה",
+                "taskCreated": "<b>{actor}</b> · נוצרה {hasSubject, select, yes {המשימה „{subject}”} other {משימה}}",
+                "taskAssigned": "<b>{actor}</b> · הוקצתה משימה",
                 "taskBlockerAdded": "<b>{actor}</b> · נוספה חסימה למשימה",
                 "taskBlockerRemoved": "<b>{actor}</b> · הוסרה חסימה ממשימה",
-                "appSpecNewerAccepted": "<b>{actor}</b> אישר {hasVersion, select, yes {קובץ App spec בגרסה {version}} other {קובץ App spec חדש יותר}} כפי שהוא נקרא{hasWork, select, yes { עבור “{work}”} other {}}"
+                "taskTransitioned": "<b>{actor}</b> · משימה הועברה אל: {to, select, backlog {תור המתנה} todo {משימות לביצוע} in_progress {בתהליך} in_review {בביקורת} blocked {חסום} done {הושלם} cancelled {בוטל} other {סטטוס חדש}}",
+                "taskCommented": "<b>{actor}</b> · נוספה תגובה למשימה",
+                "taskCompleted": "<b>{actor}</b> · הושלמה משימה",
+                "taskMerged": "<b>{actor}</b> · מוזגה {hasPrNumber, select, yes {בקשת המשיכה #{prNumber}} other {בקשת משיכה}} עבור משימה",
+                "taskMergeRefused": "<b>{actor}</b> · לא אושר מיזוג של {hasPrNumber, select, yes {בקשת המשיכה #{prNumber}} other {בקשת משיכה}}",
+                "taskRecurrenceFired": "<b>{actor}</b> · נוצר המופע הבא של משימה חוזרת",
+                "goalLoopStarted": "<b>{actor}</b> · התחילה עבודה לקראת יעד",
+                "goalLoopCompleted": "<b>{actor}</b> · יעד הושג",
+                "goalIterationDispatched": "<b>{actor}</b> · התחילה {hasIteration, select, yes {איטרציה {iteration}} other {האיטרציה הבאה}} של יעד",
+                "goalLimitTripped": "<b>{actor}</b> · יעד נעצר במגבלה שלו",
+                "ideaGenerated": "<b>{actor}</b> · {hasCount, select, yes {{count, plural, =0 {לא נוצרו רעיונות} one {נוצר רעיון אחד} two {נוצרו שני רעיונות} other {נוצרו # רעיונות}}} other {נוצרו רעיונות חדשים}}",
+                "ideaAccepted": "<b>{actor}</b> · רעיון התקבל",
+                "ideaFailed": "<b>{actor}</b> · לא ניתן היה לבנות רעיון",
+                "skillInvoked": "<b>{actor}</b> · נעשה שימוש {hasSubject, select, yes {במיומנות „{subject}”} other {במיומנות}}",
+                "skillInstalled": "<b>{actor}</b> · מיומנות הותקנה",
+                "skillAttachedToAgent": "<b>{actor}</b> · מיומנות ניתנה לסוכן",
+                "inboxItemCreated": "<b>{actor}</b> · נדרשת החלטה שלך",
+                "inboxItemAnswered": "<b>{actor}</b> · ניתן מענה לבקשת החלטה",
+                "kbDocumentCreated": "<b>{actor}</b> · נוסף {hasSubject, select, yes {„{subject}”} other {מסמך}} למאגר הידע",
+                "kbDocumentUpdated": "<b>{actor}</b> · עודכן {hasSubject, select, yes {„{subject}”} other {מסמך}} במאגר הידע",
+                "kbReembedCompleted": "<b>{actor}</b> · אינדקס החיפוש של מאגר הידע רוענן",
+                "gitPushed": "<b>{actor}</b> · בוצעה דחיפה אל {hasSubject, select, yes {{subject}} other {מאגר}}",
+                "gitCommitted": "<b>{actor}</b> · בוצע commit אל {hasSubject, select, yes {{subject}} other {מאגר}}",
+                "gitMerged": "<b>{actor}</b> · מוזגה בקשת משיכה {hasSubject, select, yes {ב-{subject}} other {במאגר}}",
+                "externalEventIngested": "<b>{actor}</b> · נשלח {hasSubject, select, yes {אירוע „{subject}”} other {אירוע}}",
+                "scheduleExecuted": "<b>{actor}</b> · בוצע עדכון מתוזמן{hasWork, select, yes { עבור „{work}”} other {}}",
+                "deploymentCompleted": "<b>{actor}</b> · {status, select, pending {נכנסה לתור פריסה של} in_progress {התחילה פריסה של} failed {נכשלה פריסה של} cancelled {הופסקה פריסה של} other {הושלמה פריסה של}} {hasWork, select, yes {„{work}”} other {Work}}",
+                "generationCompleted": "<b>{actor}</b> · {status, select, pending {נכנס לתור ייצור של} in_progress {התחיל ייצור של} failed {נכשל ייצור של} cancelled {הופסק ייצור של} other {הושלם ייצור של}} {hasWork, select, yes {„{work}”} other {Work}}",
+                "memoryFolderSynced": "<b>{actor}</b> · סונכרנה {hasSubject, select, yes {תיקיית ה-Memory „{subject}”} other {תיקיית Memory}}",
+                "appSpecNewerAccepted": "<b>{actor}</b> · אושר {hasVersion, select, yes {קובץ App spec בגרסה {version}} other {קובץ App spec חדש יותר}} כפי שהוא נקרא{hasWork, select, yes { עבור „{work}”} other {}}"
             }
         },
         "works": {
@@ -13092,6 +13219,104 @@
                 }
             }
         },
+        "home": {
+            "composer": {
+                "label": "העברת משהו לטיפול הסוכנים שלך",
+                "send": "שלח"
+            },
+            "needsYou": {
+                "title": "דורש את תשומת ליבך",
+                "overdue": "בהמתנה יותר מ-3 ימים: {count}",
+                "openAll": "פתח הכול ({count})",
+                "moreWaiting": "עוד {count} בהמתנה",
+                "kinds": {
+                    "approval": "אישור",
+                    "question": "שאלה",
+                    "escalation": "הסלמה"
+                },
+                "waitingMinutes": "בהמתנה {count} דק׳",
+                "waitingHours": "בהמתנה {count} שע׳",
+                "waitingDays": "בהמתנה {count} ימ׳",
+                "blocking": "מעכב עבודה",
+                "open": "פתח",
+                "emptyTitle": "שום דבר לא דורש את תשומת ליבך כרגע.",
+                "emptyBody": "הסוכנים שלך יעלו בפניך כל מה שהם לא יכולים להחליט בעצמם."
+            },
+            "glance": {
+                "needsYou": "בהמתנה לך",
+                "workingNow": "בעבודה כעת",
+                "doneToday": "הושלם היום",
+                "failedToday": "נכשל היום"
+            },
+            "thisWeek": {
+                "title": "השבוע הזה",
+                "window": "7 הימים האחרונים · {scope}",
+                "personalScope": "אישי",
+                "organizationScope": "הארגון הזה",
+                "runs": "{count, plural, one {הרצה אחת} two {שתי הרצות} other {# הרצות}} · ממוצע להרצה: {avg}",
+                "noAverage": "—",
+                "capBar": "{percent}% מהמגבלה ברמת החשבון שלך בתקופת החיוב הנוכחית",
+                "capScopeNote": "המגבלה חלה על כל הארגונים שלך יחד.",
+                "manageDescription": "פותח את ההוצאות ברמת החשבון",
+                "blocked": "הרצות חדשות חסומות.",
+                "overage": "מותרת חריגה מהמגבלה.",
+                "noCap": "לא הוגדרה מגבלת הוצאה.",
+                "setCap": "הגדרת מגבלה",
+                "manage": "ניהול הוצאות"
+            },
+            "workingNow": {
+                "title": "בעבודה כעת ({count})",
+                "heading": "בעבודה כעת",
+                "fallback": "בעבודה…",
+                "elapsedMinutes": "{minutes} דק׳",
+                "elapsedHours": "{hours} שע׳ {minutes} דק׳",
+                "longRun": "הרצה ארוכה",
+                "stillGoing": "עדיין נמשכת",
+                "seeAll": "הצג את כל ההרצות",
+                "seeAllCount": "הצג את כל ההרצות ({count})",
+                "empty": "אף אחד לא עובד כרגע.",
+                "emptyAction": "הקצאת עבודה",
+                "unknownAgent": "סוכן"
+            },
+            "recentActivity": {
+                "title": "פעילות אחרונה",
+                "openFeed": "פתיחת הפיד",
+                "empty": "עדיין לא קרה כלום."
+            },
+            "block": {
+                "errorTitle": "לא ניתן היה לטעון את {block}.",
+                "retry": "נסה שוב",
+                "loading": "בטעינה",
+                "names": {
+                    "needsYou": "מה שדורש את תשומת ליבך",
+                    "glance": "המבט המהיר על היום",
+                    "today": "לוח הזמנים של היום",
+                    "thisWeek": "ההוצאות של השבוע הזה",
+                    "workingNow": "רשימת הסוכנים שבעבודה כעת",
+                    "recentActivity": "הפעילות האחרונה"
+                }
+            },
+            "summaryError": {
+                "title": "לא הצלחנו לטעון את דוח הבוקר שלך.",
+                "body": "הכל עדיין פועל, רק שהמסך הזה לא מצליח לראות את זה כרגע.",
+                "action": "נסה שוב"
+            },
+            "firstRun": {
+                "title": "עדיין אין כאן כלום.",
+                "body": "ברגע שהסוכנים שלך יתחילו לעבוד, דוח הבוקר יופיע כאן: מה דורש את תשומת ליבך, מה רץ וכמה זה עלה.",
+                "action": "הגדרת הסוכן הראשון שלך"
+            },
+            "workspace": {
+                "title": "סביבת העבודה שלך",
+                "today": "היום",
+                "all": "הכל"
+            },
+            "more": {
+                "title": "עוד",
+                "show": "הצג עוד",
+                "hide": "הסתר את התוכן הנוסף"
+            }
+        },
         "agentsChartPage": {
             "title": "Agents Chart",
             "subtitle": "How your Agents are organized — teams and reporting lines, without human members.",
@@ -13151,16 +13376,111 @@
             "confirm": "התנתקות"
         },
         "commandPalette": {
+            "trigger": "חיפוש…",
+            "triggerHintMac": "⌘K",
+            "triggerHintOther": "Ctrl K",
+            "dialogLabel": "חיפוש ופקודות",
+            "placeholder": "חיפוש או הקלדת פקודה…",
+            "clearQuery": "נקה חיפוש",
+            "removeFilter": "הסר את המסנן „{group}”",
+            "groups": {
+                "recent": "אחרונים",
+                "suggested": "מוצעים",
+                "commands": "פקודות",
+                "screens": "מסכים",
+                "missions": "יוזמות",
+                "tasks": "משימות",
+                "agents": "סוכנים",
+                "works": "עבודות",
+                "ideas": "רעיונות",
+                "skills": "מיומנויות",
+                "teams": "צוותים",
+                "knowledge": "ידע",
+                "runs": "הרצות",
+                "decisions": "ההחלטות שלי",
+                "memory": "Memory",
+                "goals": "יעדים",
+                "meetings": "פגישות",
+                "computers": "מחשבים",
+                "connections": "חיבורים"
+            },
+            "showAll": "הצג הכול ({count})",
+            "filteredHeader": "{group} · מוצגים {shown} מתוך {total}",
+            "openFullList": "פתח את המסך „{group}” לרשימה המלאה",
+            "loading": "מחפש…",
+            "tooShort": "המשך להקליד: לפחות 2 תווים.",
+            "announceResults": "{count, plural, one {תוצאה אחת} two {שתי תוצאות} other {# תוצאות}}",
             "commands": {
+                "newMission": "יוזמה חדשה",
+                "newIdea": "רעיון חדש",
+                "newWork": "עבודה חדשה",
+                "newTask": "משימה חדשה",
+                "newAgent": "סוכן חדש",
+                "newTeam": "צוות חדש",
+                "newSkill": "מיומנות חדשה",
+                "newGoal": "יעד חדש",
+                "newMeeting": "פגישה חדשה",
+                "openHelp": "פתח עזרה",
+                "keyboardShortcuts": "קיצורי מקלדת",
+                "toggleTheme": "הפעל או כבה מצב כהה",
+                "collapseSidebar": "צמצם את סרגל הצד",
+                "expandSidebar": "הרחב את סרגל הצד",
                 "openChat": "פתיחת Ever SI",
-                "closeChat": "סגירת Ever SI"
+                "closeChat": "סגירת Ever SI",
+                "copyPageLink": "העתק קישור לדף הזה",
+                "switchWorkspace": "החלף סביבת עבודה ← {name}",
+                "switchWork": "החלף Work ← {name}",
+                "signOut": "התנתקות",
+                "openAppLauncher": "משגר האפליקציות"
             },
             "commandAliases": {
+                "newMission": "יצירת יוזמה, התחלת יוזמה, הוספת יוזמה, צור יוזמה, mission",
+                "newIdea": "יצירת רעיון, הוספת רעיון, הצעת רעיון, צור רעיון",
+                "newWork": "יצירת עבודה, הוספת עבודה, בניית עבודה, צור עבודה, work",
+                "newTask": "יצירת משימה, הוספת משימה, הקצאת משימה, צור משימה",
+                "newAgent": "יצירת סוכן, הוספת סוכן, גיוס סוכן, צור סוכן",
+                "newTeam": "יצירת צוות, הוספת צוות, צור צוות",
+                "newSkill": "יצירת מיומנות, הוספת מיומנות, צור מיומנות, כישור חדש",
+                "newGoal": "יצירת יעד, הוספת יעד, הגדרת יעד, מטרה חדשה",
+                "newMeeting": "יצירת פגישה, הוספת פגישה, קביעת פגישה, קבע פגישה",
+                "searchWorks": "מציאת עבודות, רשימת עבודות, סינון עבודות, works",
+                "openHelp": "תיעוד, מסמכים, תמיכה, help",
+                "keyboardShortcuts": "קיצורי דרך, מקשי קיצור, עזרה במקלדת, shortcuts",
+                "toggleTheme": "מצב לילה, מצב בהיר, ערכת נושא, dark mode",
+                "collapseSidebar": "הסתרת סרגל הצד, מזעור סרגל הצד, תפריט צד",
+                "expandSidebar": "הצגת סרגל הצד, פתיחת סרגל הצד, תפריט צד",
                 "openChat": "ever si, si, צ'אט, עוזר, chat, assistant, ask ai",
-                "closeChat": "ever si, si, הסתרת צ'אט, hide chat, chat, assistant"
+                "closeChat": "ever si, si, הסתרת צ'אט, hide chat, chat, assistant",
+                "copyPageLink": "העתקת כתובת, שיתוף קישור, לינק, url",
+                "switchWorkspace": "מעבר לסביבת עבודה, החלפת ארגון, מעבר לארגון",
+                "switchWork": "החלפת עבודה, מעבר לעבודה, פתיחת עבודה",
+                "signOut": "יציאה, התנתק, log out, logout",
+                "openAppLauncher": "תפריט אפליקציות, החלפת אפליקציה, יישומים, apps"
             },
             "noResults": {
-                "askChat": "לשאול את Ever SI על „{query}”"
+                "title": "אין התאמות עבור „{query}”",
+                "hint": "נסה מילה קצרה יותר, או אחת מהאפשרויות האלה:",
+                "askChat": "לשאול את Ever SI על „{query}”",
+                "createTask": "יצירת משימה מתוך „{query}”",
+                "openHelp": "פתח עזרה"
+            },
+            "banner": {
+                "partial": "לא ניתן היה לטעון חלק מהתוצאות. מוצג מה שיש.",
+                "timeout": "החיפוש נמשך זמן רב מדי. הקש Enter כדי לנסות שוב.",
+                "error": "החיפוש אינו זמין כרגע. הקש Enter כדי לנסות שוב.",
+                "offline": "אין חיבור לאינטרנט. מוצגים רק פריטים אחרונים.",
+                "throttled": "יותר מדי חיפושים. נסה שוב בעוד רגע."
+            },
+            "linkCopied": "הקישור הועתק",
+            "linkCopyFailed": "לא ניתן היה להעתיק את הקישור",
+            "switchWorkspaceFailed": "לא ניתן היה לעבור לסביבת העבודה. נא לנסות שוב.",
+            "footer": {
+                "navigate": "ניווט",
+                "open": "פתח",
+                "newTab": "לשונית חדשה",
+                "filterGroup": "סנן קבוצה",
+                "removeFilter": "הסר מסנן",
+                "close": "סגור"
             }
         }
     },

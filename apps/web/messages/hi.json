@@ -3948,13 +3948,140 @@
             }
         },
         "feed": {
+            "title": "लाइव फ़ीड",
+            "subtitle": "आपके एजेंट जो कुछ भी कर रहे हैं, रीयल टाइम में।",
+            "refreshNote": "हर 10 सेकंड में रीफ़्रेश होता है",
+            "listLabel": "लाइव फ़ीड की प्रविष्टियाँ",
+            "loadOlder": "और पुरानी लोड करें",
+            "loadingOlder": "और पुरानी गतिविधि लोड हो रही है…",
+            "loadOlderFailed": "और पुरानी गतिविधि लोड नहीं हो सकी।",
+            "retryOlder": "पुनः प्रयास करें",
+            "filters": {
+                "agentsLabel": "एजेंट:",
+                "kindsLabel": "प्रकार:",
+                "allAgents": "सभी",
+                "moreAgents": "+{count} और",
+                "onlyFailed": "केवल विफल",
+                "failedInView": "लोड की गई प्रविष्टियों में {count, plural, one {# विफलता} other {# विफलताएँ}}",
+                "clearFilters": "फ़िल्टर साफ़ करें",
+                "agentLimit": "आप एक साथ अधिकतम 20 एजेंटों पर नज़र रख सकते हैं। दूसरा जोड़ने के लिए किसी एक का चयन हटाएँ।",
+                "agentsGroup": "एजेंट के अनुसार फ़िल्टर करें",
+                "kindsGroup": "प्रकार के अनुसार फ़िल्टर करें"
+            },
+            "agentPicker": {
+                "title": "एजेंटों पर नज़र रखें",
+                "search": "एजेंट खोजें",
+                "selectedCount": "20 में से {selected} चुने गए",
+                "clearAll": "सभी साफ़ करें",
+                "done": "हो गया",
+                "noMatches": "आपकी खोज से कोई एजेंट मेल नहीं खाता।",
+                "entryCount": "{count, plural, one {# प्रविष्टि} other {# प्रविष्टियाँ}}"
+            },
+            "kinds": {
+                "work": "काम",
+                "decision": "निर्णय",
+                "delivery": "डिलीवरी",
+                "problem": "समस्या",
+                "system": "सिस्टम"
+            },
+            "actors": {
+                "you": "आप",
+                "unknownAgent": "एक हटाया गया एजेंट",
+                "external": "एक बाहरी स्रोत",
+                "system": "Ever Works"
+            },
+            "empty": {
+                "title": "अभी तक कुछ नहीं हुआ है",
+                "body": "जब आपके एजेंट कोई काम उठाते हैं, कोई रन पूरा करते हैं, कोई दस्तावेज़ प्रकाशित करते हैं या उन्हें आपके निर्णय की ज़रूरत होती है, तो वह उसी समय यहाँ दिखता है।",
+                "createAgent": "एजेंट बनाएँ",
+                "startMission": "मिशन शुरू करें"
+            },
+            "emptyFiltered": {
+                "title": "आपके चुने हुए एजेंटों की कोई गतिविधि नहीं",
+                "titleGeneric": "इन फ़िल्टर से कुछ भी मेल नहीं खाता",
+                "body": "पिछले 90 दिनों में कुछ भी मेल नहीं खाया। नई गतिविधि होते ही यहाँ दिखती रहेगी।"
+            },
+            "error": {
+                "title": "हम फ़ीड लोड नहीं कर सके",
+                "body": "कुछ भी खोया नहीं है: हर प्रविष्टि अब भी आपके गतिविधि लॉग में है।",
+                "retry": "पुनः प्रयास करें",
+                "openActivityLog": "गतिविधि लॉग खोलें"
+            },
+            "end": {
+                "title": "ये पिछले 90 दिन हैं",
+                "pageCapTitle": "इस विज़िट में इससे पीछे नहीं जाया जा सकता",
+                "body": "और पुराने रिकॉर्ड आपके गतिविधि लॉग में हैं।",
+                "openActivityLog": "गतिविधि लॉग खोलें"
+            },
+            "time": {
+                "justNow": "अभी",
+                "minutesAgo": "{count} मि पहले",
+                "hoursAgo": "{count} घं पहले",
+                "yesterdayAt": "कल {time}",
+                "withinWeek": "{weekday} {time}",
+                "absolute": "{date}"
+            },
             "narration": {
-                "agentArchived": "<b>{actor}</b> संग्रहीत किया गया",
-                "agentDeleted": "<b>{actor}</b> हटाया गया",
-                "missionNothingToFile": "<b>{actor}</b> को आज किसी Mission के App या Repository Works पर दर्ज करने के लिए कुछ नया नहीं मिला",
-                "taskBlockerAdded": "<b>{actor}</b> ने एक कार्य में अवरोध जोड़ा",
-                "taskBlockerRemoved": "<b>{actor}</b> ने एक कार्य से अवरोध हटाया",
-                "appSpecNewerAccepted": "<b>{actor}</b> ने {hasVersion, select, yes {संस्करण {version} की App spec फ़ाइल} other {एक नई App spec फ़ाइल}} को जैसी पढ़ी जाती है वैसी ही स्वीकार किया{hasWork, select, yes { (“{work}” के लिए)} other {}}"
+                "fallback": "<b>{actor}</b> · {action}",
+                "agentRunStarted": "<b>{actor}</b> · रन शुरू हुआ",
+                "agentRunCompleted": "<b>{actor}</b> · रन पूरा हुआ",
+                "agentRunFailed": "<b>{actor}</b> · रन विफल हुआ",
+                "agentRunCancelled": "<b>{actor}</b> · रन रद्द किया गया",
+                "agentRunTriggered": "<b>{actor}</b> · एजेंट से अभी रन करने को कहा गया",
+                "agentHeartbeatStarted": "<b>{actor}</b> · हार्टबीट रन शुरू हुआ",
+                "agentHeartbeatCompleted": "<b>{actor}</b> · हार्टबीट रन पूरा हुआ",
+                "agentHeartbeatFailed": "<b>{actor}</b> · हार्टबीट रन विफल हुआ",
+                "agentCreated": "<b>{actor}</b> · एजेंट बनाया गया",
+                "agentArchived": "<b>{actor}</b> · एजेंट को संग्रहीत किया गया",
+                "agentDeleted": "<b>{actor}</b> · एजेंट हटाया गया",
+                "agentPaused": "<b>{actor}</b> · एजेंट को रोका गया",
+                "agentResumed": "<b>{actor}</b> · एजेंट को फिर शुरू किया गया",
+                "agentBudgetExceeded": "<b>{actor}</b> · बजट की सीमा पूरी हो गई",
+                "agentFileEdited": "<b>{actor}</b> · {hasSubject, select, yes {एजेंट फ़ाइल “{subject}”} other {एक एजेंट फ़ाइल}} संपादित की गई",
+                "agentFileEditRejected": "<b>{actor}</b> · {hasSubject, select, yes {एजेंट फ़ाइल “{subject}”} other {एक एजेंट फ़ाइल}} सहेजी नहीं जा सकी क्योंकि वह कहीं और बदल गई थी",
+                "agentTaskAssigned": "<b>{actor}</b> · एजेंट को एक टास्क असाइन किया गया",
+                "missionCreated": "<b>{actor}</b> · {hasSubject, select, yes {मिशन “{subject}”} other {एक मिशन}} बनाया गया",
+                "missionCompleted": "<b>{actor}</b> · {hasSubject, select, yes {मिशन “{subject}”} other {एक मिशन}} पूरा किया गया",
+                "missionFailed": "<b>{actor}</b> · एक मिशन नहीं चलाया जा सका",
+                "missionPaused": "<b>{actor}</b> · {hasSubject, select, yes {मिशन “{subject}”} other {एक मिशन}} रोका गया",
+                "missionResumed": "<b>{actor}</b> · {hasSubject, select, yes {मिशन “{subject}”} other {एक मिशन}} फिर शुरू किया गया",
+                "missionTick": "<b>{actor}</b> · मिशन टिक चला{hasCount, select, yes { और {count, plural, =0 {कोई आइडिया नहीं बना} one {# आइडिया बना} other {# आइडिया बने}}} other {}}",
+                "missionTickCapped": "<b>{actor}</b> · मिशन टिक को उसकी सीमा पर रोका गया",
+                "missionNothingToFile": "<b>{actor}</b> · आज किसी मिशन के App Works या Repository Works पर दर्ज करने के लिए कुछ नया नहीं मिला",
+                "taskCreated": "<b>{actor}</b> · {hasSubject, select, yes {टास्क “{subject}”} other {एक टास्क}} बनाया गया",
+                "taskAssigned": "<b>{actor}</b> · एक टास्क असाइन किया गया",
+                "taskBlockerAdded": "<b>{actor}</b> · एक टास्क में अवरोध जोड़ा गया",
+                "taskBlockerRemoved": "<b>{actor}</b> · एक टास्क से अवरोध हटाया गया",
+                "taskTransitioned": "<b>{actor}</b> · एक टास्क को यहाँ ले जाया गया: {to, select, backlog {बैकलॉग} todo {करने के लिए} in_progress {प्रगति में} in_review {समीक्षा में} blocked {रोका गया} done {पूर्ण} cancelled {रद्द} other {नई स्थिति}}",
+                "taskCommented": "<b>{actor}</b> · एक टास्क पर टिप्पणी की गई",
+                "taskCompleted": "<b>{actor}</b> · एक टास्क पूरा किया गया",
+                "taskMerged": "<b>{actor}</b> · एक टास्क के लिए {hasPrNumber, select, yes {पुल रिक्वेस्ट #{prNumber}} other {एक पुल रिक्वेस्ट}} मर्ज की गई",
+                "taskMergeRefused": "<b>{actor}</b> · {hasPrNumber, select, yes {पुल रिक्वेस्ट #{prNumber}} other {एक पुल रिक्वेस्ट}} मर्ज करने की अनुमति नहीं मिली",
+                "taskRecurrenceFired": "<b>{actor}</b> · एक आवर्ती टास्क का अगला इंस्टेंस बनाया गया",
+                "goalLoopStarted": "<b>{actor}</b> · एक लक्ष्य की ओर काम शुरू हुआ",
+                "goalLoopCompleted": "<b>{actor}</b> · एक लक्ष्य प्राप्त हुआ",
+                "goalIterationDispatched": "<b>{actor}</b> · एक लक्ष्य का {hasIteration, select, yes {इटरेशन {iteration}} other {अगला इटरेशन}} शुरू हुआ",
+                "goalLimitTripped": "<b>{actor}</b> · एक लक्ष्य को उसकी सीमा पर रोका गया",
+                "ideaGenerated": "<b>{actor}</b> · {hasCount, select, yes {{count, plural, =0 {कोई आइडिया जनरेट नहीं हुआ} one {# आइडिया जनरेट किया गया} other {# आइडिया जनरेट किए गए}}} other {नए आइडिया जनरेट किए गए}}",
+                "ideaAccepted": "<b>{actor}</b> · एक आइडिया स्वीकार किया गया",
+                "ideaFailed": "<b>{actor}</b> · एक आइडिया को बनाया नहीं जा सका",
+                "skillInvoked": "<b>{actor}</b> · {hasSubject, select, yes {कौशल “{subject}”} other {एक कौशल}} का उपयोग किया गया",
+                "skillInstalled": "<b>{actor}</b> · एक कौशल इंस्टॉल किया गया",
+                "skillAttachedToAgent": "<b>{actor}</b> · एक एजेंट को कौशल दिया गया",
+                "inboxItemCreated": "<b>{actor}</b> · आपके निर्णय की ज़रूरत है",
+                "inboxItemAnswered": "<b>{actor}</b> · निर्णय के एक अनुरोध का उत्तर दिया गया",
+                "kbDocumentCreated": "<b>{actor}</b> · ज्ञान आधार में {hasSubject, select, yes {“{subject}”} other {एक दस्तावेज़}} जोड़ा गया",
+                "kbDocumentUpdated": "<b>{actor}</b> · ज्ञान आधार में {hasSubject, select, yes {“{subject}”} other {एक दस्तावेज़}} अपडेट किया गया",
+                "kbReembedCompleted": "<b>{actor}</b> · ज्ञान आधार का खोज इंडेक्स रीफ़्रेश किया गया",
+                "gitPushed": "<b>{actor}</b> · {hasSubject, select, yes {{subject}} other {एक रिपॉज़िटरी}} में पुश किया गया",
+                "gitCommitted": "<b>{actor}</b> · {hasSubject, select, yes {{subject}} other {एक रिपॉज़िटरी}} में कमिट किया गया",
+                "gitMerged": "<b>{actor}</b> · {hasSubject, select, yes {{subject}} other {एक रिपॉज़िटरी}} में एक पुल रिक्वेस्ट मर्ज की गई",
+                "externalEventIngested": "<b>{actor}</b> · {hasSubject, select, yes {“{subject}” इवेंट} other {एक इवेंट}} भेजा गया",
+                "scheduleExecuted": "<b>{actor}</b> ·{hasWork, select, yes { “{work}” के लिए} other {}} अनुसूचित अपडेट चलाया गया",
+                "deploymentCompleted": "<b>{actor}</b> · {hasWork, select, yes {“{work}”} other {एक Work}} {status, select, pending {की तैनाती कतार में डाली गई} in_progress {की तैनाती शुरू हुई} failed {की तैनाती नहीं हो सकी} cancelled {की तैनाती रोक दी गई} other {की तैनाती पूरी हुई}}",
+                "generationCompleted": "<b>{actor}</b> · {hasWork, select, yes {“{work}”} other {एक Work}} {status, select, pending {का जनरेशन कतार में डाला गया} in_progress {का जनरेशन शुरू हुआ} failed {का जनरेशन नहीं हो सका} cancelled {का जनरेशन रोक दिया गया} other {का जनरेशन पूरा हुआ}}",
+                "memoryFolderSynced": "<b>{actor}</b> · {hasSubject, select, yes {Memory फ़ोल्डर “{subject}”} other {एक Memory फ़ोल्डर}} सिंक किया गया",
+                "appSpecNewerAccepted": "<b>{actor}</b> ·{hasWork, select, yes { “{work}” के लिए} other {}} {hasVersion, select, yes {संस्करण {version} की App spec फ़ाइल} other {एक ज़्यादा नई App spec फ़ाइल}} जैसी पढ़ी जाती है वैसी ही स्वीकार की गई"
             }
         },
         "works": {
@@ -13093,6 +13220,104 @@
                 }
             }
         },
+        "home": {
+            "composer": {
+                "label": "अपने एजेंटों को कुछ सौंपें",
+                "send": "भेजें"
+            },
+            "needsYou": {
+                "title": "आपकी ज़रूरत है",
+                "overdue": "3 दिन से ज़्यादा समय से प्रतीक्षा में: {count}",
+                "openAll": "सभी खोलें ({count})",
+                "moreWaiting": "{count} और प्रतीक्षा में",
+                "kinds": {
+                    "approval": "स्वीकृति",
+                    "question": "प्रश्न",
+                    "escalation": "एस्केलेशन"
+                },
+                "waitingMinutes": "{count} मि से प्रतीक्षा में",
+                "waitingHours": "{count} घं से प्रतीक्षा में",
+                "waitingDays": "{count} दिन से प्रतीक्षा में",
+                "blocking": "काम रोक रहा है",
+                "open": "खोलें",
+                "emptyTitle": "अभी किसी चीज़ में आपकी ज़रूरत नहीं है।",
+                "emptyBody": "जो फ़ैसले आपके एजेंट खुद नहीं ले सकते, उन्हें वे आपके सामने रखेंगे।"
+            },
+            "glance": {
+                "needsYou": "आपकी प्रतीक्षा में",
+                "workingNow": "अभी काम पर",
+                "doneToday": "आज पूर्ण",
+                "failedToday": "आज विफल"
+            },
+            "thisWeek": {
+                "title": "इस सप्ताह",
+                "window": "{scope} में पिछले 7 दिन",
+                "personalScope": "व्यक्तिगत वर्कस्पेस",
+                "organizationScope": "इस संगठन",
+                "runs": "{count, plural, one {# रन} other {# रन}} · प्रति रन औसत {avg}",
+                "noAverage": "—",
+                "capBar": "इस बिलिंग अवधि में आपके पूरे खाते की सीमा का {percent}%",
+                "capScopeNote": "यह सीमा आपके सभी संगठनों पर कुल मिलाकर लागू होती है।",
+                "manageDescription": "पूरे खाते का खर्च खोलता है",
+                "blocked": "नए रन रोक दिए गए हैं।",
+                "overage": "सीमा से अधिक खर्च की अनुमति है।",
+                "noCap": "कोई खर्च सीमा सेट नहीं है।",
+                "setCap": "सीमा सेट करें",
+                "manage": "खर्च प्रबंधित करें"
+            },
+            "workingNow": {
+                "title": "अभी काम पर ({count})",
+                "heading": "अभी काम पर",
+                "fallback": "काम जारी है…",
+                "elapsedMinutes": "{minutes} मि",
+                "elapsedHours": "{hours} घं {minutes} मि",
+                "longRun": "लंबा रन",
+                "stillGoing": "अब भी जारी",
+                "seeAll": "सभी रन देखें",
+                "seeAllCount": "सभी रन देखें ({count})",
+                "empty": "अभी कोई काम नहीं कर रहा है।",
+                "emptyAction": "कुछ काम सौंपें",
+                "unknownAgent": "एक एजेंट"
+            },
+            "recentActivity": {
+                "title": "हाल की गतिविधि",
+                "openFeed": "फ़ीड खोलें",
+                "empty": "अभी तक कुछ नहीं हुआ है।"
+            },
+            "block": {
+                "errorTitle": "{block} को लोड नहीं किया जा सका।",
+                "retry": "पुनः प्रयास करें",
+                "loading": "लोड हो रहा है",
+                "names": {
+                    "needsYou": "आपकी ज़रूरत वाले कामों",
+                    "glance": "आज की झलक",
+                    "today": "आज के शेड्यूल",
+                    "thisWeek": "इस सप्ताह के खर्च",
+                    "workingNow": "अभी काम कर रहे एजेंटों की सूची",
+                    "recentActivity": "हाल की गतिविधि"
+                }
+            },
+            "summaryError": {
+                "title": "हम आपकी सुबह की रिपोर्ट लोड नहीं कर सके।",
+                "body": "सब कुछ अब भी चल रहा है, बस यह स्क्रीन उसे इस समय देख नहीं पा रही है।",
+                "action": "पुनः प्रयास करें"
+            },
+            "firstRun": {
+                "title": "अभी कुछ नहीं है।",
+                "body": "आपके एजेंट काम शुरू करते ही सुबह की रिपोर्ट यहीं दिखेगी: किस चीज़ में आपकी ज़रूरत है, क्या चला और कितना खर्च आया।",
+                "action": "अपना पहला एजेंट सेट अप करें"
+            },
+            "workspace": {
+                "title": "आपका वर्कस्पेस",
+                "today": "आज",
+                "all": "सभी"
+            },
+            "more": {
+                "title": "और",
+                "show": "और दिखाएँ",
+                "hide": "अतिरिक्त सामग्री छिपाएँ"
+            }
+        },
         "agentsChartPage": {
             "title": "Agents Chart",
             "subtitle": "How your Agents are organized — teams and reporting lines, without human members.",
@@ -13152,16 +13377,111 @@
             "confirm": "साइन आउट करें"
         },
         "commandPalette": {
+            "trigger": "खोजें…",
+            "triggerHintMac": "⌘K",
+            "triggerHintOther": "Ctrl K",
+            "dialogLabel": "खोज और कमांड",
+            "placeholder": "खोजें या कोई कमांड टाइप करें…",
+            "clearQuery": "खोज साफ़ करें",
+            "removeFilter": "“{group}” फ़िल्टर हटाएँ",
+            "groups": {
+                "recent": "हाल के",
+                "suggested": "सुझाए गए",
+                "commands": "कमांड",
+                "screens": "स्क्रीन",
+                "missions": "मिशन",
+                "tasks": "टास्क",
+                "agents": "एजेंट",
+                "works": "कार्य",
+                "ideas": "आइडिया",
+                "skills": "कौशल",
+                "teams": "टीमें",
+                "knowledge": "ज्ञान",
+                "runs": "रन",
+                "decisions": "मेरे निर्णय",
+                "memory": "Memory",
+                "goals": "लक्ष्य",
+                "meetings": "मीटिंग",
+                "computers": "कंप्यूटर",
+                "connections": "कनेक्शन"
+            },
+            "showAll": "सभी {count} दिखाएँ",
+            "filteredHeader": "{group} · {total} में से {shown} दिखाए जा रहे हैं",
+            "openFullList": "पूरी सूची के लिए “{group}” स्क्रीन खोलें",
+            "loading": "खोज जारी है…",
+            "tooShort": "टाइप करते रहें: कम से कम 2 अक्षर।",
+            "announceResults": "{count, plural, one {# परिणाम} other {# परिणाम}}",
             "commands": {
+                "newMission": "नया मिशन",
+                "newIdea": "नया आइडिया",
+                "newWork": "नया कार्य",
+                "newTask": "नया टास्क",
+                "newAgent": "नया एजेंट",
+                "newTeam": "नई टीम",
+                "newSkill": "नया कौशल",
+                "newGoal": "नया लक्ष्य",
+                "newMeeting": "नई मीटिंग",
+                "openHelp": "सहायता खोलें",
+                "keyboardShortcuts": "कीबोर्ड शॉर्टकट",
+                "toggleTheme": "डार्क मोड चालू या बंद करें",
+                "collapseSidebar": "साइडबार संकुचित करें",
+                "expandSidebar": "साइडबार विस्तारित करें",
                 "openChat": "Ever SI खोलें",
-                "closeChat": "Ever SI बंद करें"
+                "closeChat": "Ever SI बंद करें",
+                "copyPageLink": "इस पेज का लिंक कॉपी करें",
+                "switchWorkspace": "वर्कस्पेस बदलें → {name}",
+                "switchWork": "Work बदलें → {name}",
+                "signOut": "साइन आउट करें",
+                "openAppLauncher": "ऐप लॉन्चर"
             },
             "commandAliases": {
+                "newMission": "मिशन बनाएँ, मिशन शुरू करें, मिशन जोड़ें, mission",
+                "newIdea": "आइडिया बनाएँ, आइडिया जोड़ें, आइडिया सुझाएँ, नया विचार",
+                "newWork": "कार्य बनाएँ, कार्य जोड़ें, कार्य तैयार करें, work",
+                "newTask": "टास्क बनाएँ, टास्क जोड़ें, टास्क असाइन करें, काम सौंपें",
+                "newAgent": "एजेंट बनाएँ, एजेंट जोड़ें, एजेंट नियुक्त करें",
+                "newTeam": "टीम बनाएँ, टीम जोड़ें",
+                "newSkill": "कौशल बनाएँ, कौशल जोड़ें, स्किल",
+                "newGoal": "लक्ष्य बनाएँ, लक्ष्य जोड़ें, लक्ष्य तय करें",
+                "newMeeting": "मीटिंग बनाएँ, मीटिंग जोड़ें, मीटिंग शेड्यूल करें, बैठक",
+                "searchWorks": "कार्य ढूँढें, कार्य सूची, कार्य फ़िल्टर करें, works",
+                "openHelp": "मदद, दस्तावेज़, सपोर्ट, help",
+                "keyboardShortcuts": "शॉर्टकट, हॉटकी, कीबोर्ड सहायता, shortcuts",
+                "toggleTheme": "नाइट मोड, लाइट मोड, थीम, dark mode",
+                "collapseSidebar": "साइडबार छिपाएँ, साइडबार छोटा करें, साइडबार बंद करें, sidebar",
+                "expandSidebar": "साइडबार दिखाएँ, साइडबार खोलें, साइडबार बड़ा करें, sidebar",
                 "openChat": "ever si, si, चैट, सहायक, chat, assistant, ask ai",
-                "closeChat": "ever si, si, चैट छिपाएँ, hide chat, chat, assistant"
+                "closeChat": "ever si, si, चैट छिपाएँ, hide chat, chat, assistant",
+                "copyPageLink": "url कॉपी करें, लिंक शेयर करें, पता कॉपी करें",
+                "switchWorkspace": "वर्कस्पेस स्विच करें, संगठन बदलें, संगठन स्विच करें",
+                "switchWork": "कार्य बदलें, कार्य पर जाएँ, कार्य खोलें",
+                "signOut": "लॉग आउट, लॉगआउट, बाहर निकलें, logout",
+                "openAppLauncher": "लॉन्चर, ऐप्स, ऐप बदलें, apps"
             },
             "noResults": {
-                "askChat": "“{query}” के बारे में Ever SI से पूछें"
+                "title": "“{query}” से कुछ भी मेल नहीं खाता",
+                "hint": "कोई छोटा शब्द आज़माएँ, या इनमें से कोई एक:",
+                "askChat": "“{query}” के बारे में Ever SI से पूछें",
+                "createTask": "“{query}” से टास्क बनाएँ",
+                "openHelp": "सहायता खोलें"
+            },
+            "banner": {
+                "partial": "कुछ परिणाम लोड नहीं हो सके। जो मिले हैं, वे दिखाए जा रहे हैं।",
+                "timeout": "खोज में बहुत ज़्यादा समय लगा। पुनः प्रयास करने के लिए Enter दबाएँ।",
+                "error": "खोज अभी उपलब्ध नहीं है। पुनः प्रयास करने के लिए Enter दबाएँ।",
+                "offline": "आप ऑफ़लाइन हैं। केवल हाल के आइटम दिखाए जा रहे हैं।",
+                "throttled": "बहुत ज़्यादा खोजें हो गईं। थोड़ी देर में फिर से कोशिश करें।"
+            },
+            "linkCopied": "लिंक कॉपी हो गया",
+            "linkCopyFailed": "लिंक कॉपी नहीं हो सका",
+            "switchWorkspaceFailed": "वर्कस्पेस बदला नहीं जा सका। कृपया पुनः प्रयास करें।",
+            "footer": {
+                "navigate": "नेविगेट करें",
+                "open": "खोलें",
+                "newTab": "नया टैब",
+                "filterGroup": "समूह फ़िल्टर करें",
+                "removeFilter": "फ़िल्टर हटाएँ",
+                "close": "बंद करें"
             }
         }
     },

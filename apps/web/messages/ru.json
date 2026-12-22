@@ -3948,13 +3948,140 @@
             }
         },
         "feed": {
+            "title": "Живая лента",
+            "subtitle": "Всё, что делают ваши агенты, в реальном времени.",
+            "refreshNote": "Обновляется каждые 10 секунд",
+            "listLabel": "Записи «Живой ленты»",
+            "loadOlder": "Загрузить более ранние",
+            "loadingOlder": "Загрузка более ранней активности…",
+            "loadOlderFailed": "Не удалось загрузить более раннюю активность.",
+            "retryOlder": "Повторить",
+            "filters": {
+                "agentsLabel": "Агенты:",
+                "kindsLabel": "Типы:",
+                "allAgents": "Все",
+                "moreAgents": "Ещё +{count}",
+                "onlyFailed": "Только с ошибкой",
+                "failedInView": "{count, plural, one {# ошибка} few {# ошибки} many {# ошибок} other {# ошибки}} среди загруженных записей",
+                "clearFilters": "Очистить фильтры",
+                "agentLimit": "Одновременно можно следить не более чем за 20 агентами. Снимите выбор с одного, чтобы добавить другого.",
+                "agentsGroup": "Фильтр по агенту",
+                "kindsGroup": "Фильтр по типу"
+            },
+            "agentPicker": {
+                "title": "Следить за агентами",
+                "search": "Поиск агентов",
+                "selectedCount": "Выбрано {selected} из 20",
+                "clearAll": "Очистить всё",
+                "done": "Готово",
+                "noMatches": "Нет агентов, подходящих под запрос.",
+                "entryCount": "{count, plural, one {# запись} few {# записи} many {# записей} other {# записи}}"
+            },
+            "kinds": {
+                "work": "работа",
+                "decision": "решение",
+                "delivery": "доставка",
+                "problem": "проблема",
+                "system": "система"
+            },
+            "actors": {
+                "you": "Вы",
+                "unknownAgent": "Удалённый агент",
+                "external": "Внешний источник",
+                "system": "Ever Works"
+            },
+            "empty": {
+                "title": "Пока ничего не произошло",
+                "body": "Когда ваши агенты возьмутся за работу, завершат запуск, опубликуют документ или им понадобится ваше решение, это появится здесь в реальном времени.",
+                "createAgent": "Создать агента",
+                "startMission": "Начать миссию"
+            },
+            "emptyFiltered": {
+                "title": "Нет активности у выбранных агентов",
+                "titleGeneric": "Ничего не соответствует этим фильтрам",
+                "body": "За последние 90 дней совпадений нет. Новая активность по-прежнему будет появляться здесь в реальном времени."
+            },
+            "error": {
+                "title": "Не удалось загрузить ленту",
+                "body": "Ничего не потеряно: все записи по-прежнему есть в вашем журнале активности.",
+                "retry": "Повторить",
+                "openActivityLog": "Открыть журнал активности"
+            },
+            "end": {
+                "title": "Это всё за последние 90 дней",
+                "pageCapTitle": "В этом посещении список доходит только до этого места",
+                "body": "Более ранние записи хранятся в вашем журнале активности.",
+                "openActivityLog": "Открыть журнал активности"
+            },
+            "time": {
+                "justNow": "только что",
+                "minutesAgo": "{count} мин назад",
+                "hoursAgo": "{count} ч назад",
+                "yesterdayAt": "Вчера {time}",
+                "withinWeek": "{weekday} {time}",
+                "absolute": "{date}"
+            },
             "narration": {
-                "agentArchived": "<b>{actor}</b> перемещён в архив",
-                "agentDeleted": "<b>{actor}</b> удалён",
-                "missionNothingToFile": "<b>{actor}</b> сегодня не нашёл ничего нового для создания в App Works или Repository Works миссии",
-                "taskBlockerAdded": "<b>{actor}</b> · установлена блокировка задачи",
-                "taskBlockerRemoved": "<b>{actor}</b> · снята блокировка задачи",
-                "appSpecNewerAccepted": "<b>{actor}</b> принял {hasVersion, select, yes {файл App spec версии {version}} other {более новый файл App spec}} в том виде, в каком он читается{hasWork, select, yes { для «{work}»} other {}}"
+                "fallback": "<b>{actor}</b> · {action}",
+                "agentRunStarted": "<b>{actor}</b>: запуск начат",
+                "agentRunCompleted": "<b>{actor}</b>: запуск завершён",
+                "agentRunFailed": "<b>{actor}</b>: запуск завершился ошибкой",
+                "agentRunCancelled": "<b>{actor}</b>: запуск отменён",
+                "agentRunTriggered": "<b>{actor}</b>: запрошен немедленный запуск",
+                "agentHeartbeatStarted": "<b>{actor}</b>: сигнальный запуск начат",
+                "agentHeartbeatCompleted": "<b>{actor}</b>: сигнальный запуск завершён",
+                "agentHeartbeatFailed": "<b>{actor}</b>: сигнальный запуск завершился ошибкой",
+                "agentCreated": "<b>{actor}</b>: агент создан",
+                "agentArchived": "<b>{actor}</b>: агент перемещён в архив",
+                "agentDeleted": "<b>{actor}</b>: агент удалён",
+                "agentPaused": "<b>{actor}</b>: агент приостановлен",
+                "agentResumed": "<b>{actor}</b>: агент возобновлён",
+                "agentBudgetExceeded": "<b>{actor}</b>: достигнут лимит бюджета",
+                "agentFileEdited": "<b>{actor}</b>: изменён {hasSubject, select, yes {файл агента «{subject}»} other {файл агента}}",
+                "agentFileEditRejected": "<b>{actor}</b>: не удалось сохранить {hasSubject, select, yes {файл агента «{subject}»} other {файл агента}}, потому что он был изменён в другом месте",
+                "agentTaskAssigned": "<b>{actor}</b>: получена задача",
+                "missionCreated": "<b>{actor}</b>: создана {hasSubject, select, yes {миссия «{subject}»} other {миссия}}",
+                "missionCompleted": "<b>{actor}</b>: завершена {hasSubject, select, yes {миссия «{subject}»} other {миссия}}",
+                "missionFailed": "<b>{actor}</b>: не удалось выполнить миссию",
+                "missionPaused": "<b>{actor}</b>: приостановлена {hasSubject, select, yes {миссия «{subject}»} other {миссия}}",
+                "missionResumed": "<b>{actor}</b>: возобновлена {hasSubject, select, yes {миссия «{subject}»} other {миссия}}",
+                "missionTick": "<b>{actor}</b>: выполнен цикл миссии{hasCount, select, yes { и {count, plural, =0 {не создано ни одной идеи} one {создана # идея} few {созданы # идеи} many {создано # идей} other {создано # идеи}}} other {}}",
+                "missionTickCapped": "<b>{actor}</b>: цикл миссии задержан: достигнут лимит",
+                "missionNothingToFile": "<b>{actor}</b>: сегодня не найдено ничего нового для создания в App Works или Repository Works миссии",
+                "taskCreated": "<b>{actor}</b>: создана {hasSubject, select, yes {задача «{subject}»} other {задача}}",
+                "taskAssigned": "<b>{actor}</b>: задача назначена",
+                "taskBlockerAdded": "<b>{actor}</b>: установлена блокировка задачи",
+                "taskBlockerRemoved": "<b>{actor}</b>: снята блокировка задачи",
+                "taskTransitioned": "<b>{actor}</b>: статус задачи изменён на {to, select, backlog {«Бэклог»} todo {«К выполнению»} in_progress {«В процессе»} in_review {«На проверке»} blocked {«Заблокировано»} done {«Выполнено»} cancelled {«Отменено»} other {новый}}",
+                "taskCommented": "<b>{actor}</b>: добавлен комментарий к задаче",
+                "taskCompleted": "<b>{actor}</b>: задача завершена",
+                "taskMerged": "<b>{actor}</b>: слит {hasPrNumber, select, yes {пул-реквест #{prNumber}} other {пул-реквест}} для задачи",
+                "taskMergeRefused": "<b>{actor}</b>: слияние {hasPrNumber, select, yes {пул-реквеста #{prNumber}} other {пул-реквеста}} не разрешено",
+                "taskRecurrenceFired": "<b>{actor}</b>: создан следующий экземпляр повторяющейся задачи",
+                "goalLoopStarted": "<b>{actor}</b>: начата работа над целью",
+                "goalLoopCompleted": "<b>{actor}</b>: цель достигнута",
+                "goalIterationDispatched": "<b>{actor}</b>: начата {hasIteration, select, yes {итерация {iteration}} other {следующая итерация}} цели",
+                "goalLimitTripped": "<b>{actor}</b>: цель остановлена: достигнут лимит",
+                "ideaGenerated": "<b>{actor}</b>: {hasCount, select, yes {{count, plural, =0 {не сгенерировано ни одной идеи} one {сгенерирована # идея} few {сгенерированы # идеи} many {сгенерировано # идей} other {сгенерировано # идеи}}} other {сгенерированы новые идеи}}",
+                "ideaAccepted": "<b>{actor}</b>: идея принята",
+                "ideaFailed": "<b>{actor}</b>: не удалось собрать идею",
+                "skillInvoked": "<b>{actor}</b>: использован {hasSubject, select, yes {навык «{subject}»} other {навык}}",
+                "skillInstalled": "<b>{actor}</b>: навык установлен",
+                "skillAttachedToAgent": "<b>{actor}</b>: навык выдан агенту",
+                "inboxItemCreated": "<b>{actor}</b>: нужно ваше решение",
+                "inboxItemAnswered": "<b>{actor}</b>: решение принято",
+                "kbDocumentCreated": "<b>{actor}</b>: в базу знаний добавлен {hasSubject, select, yes {документ «{subject}»} other {документ}}",
+                "kbDocumentUpdated": "<b>{actor}</b>: в базе знаний обновлён {hasSubject, select, yes {документ «{subject}»} other {документ}}",
+                "kbReembedCompleted": "<b>{actor}</b>: поисковый индекс базы знаний обновлён",
+                "gitPushed": "<b>{actor}</b>: выполнен push в {hasSubject, select, yes {{subject}} other {репозиторий}}",
+                "gitCommitted": "<b>{actor}</b>: сделан коммит в {hasSubject, select, yes {{subject}} other {репозиторий}}",
+                "gitMerged": "<b>{actor}</b>: слит пул-реквест в {hasSubject, select, yes {{subject}} other {репозитории}}",
+                "externalEventIngested": "<b>{actor}</b>: отправлено {hasSubject, select, yes {событие «{subject}»} other {событие}}",
+                "scheduleExecuted": "<b>{actor}</b>: выполнено запланированное обновление{hasWork, select, yes { для «{work}»} other {}}",
+                "deploymentCompleted": "<b>{actor}</b>: {status, select, pending {поставлено в очередь развертывание} in_progress {начато развертывание} failed {не удалось выполнить развертывание} cancelled {остановлено развертывание} other {завершено развертывание}} {hasWork, select, yes {«{work}»} other {Work}}",
+                "generationCompleted": "<b>{actor}</b>: {status, select, pending {поставлена в очередь генерация} in_progress {начата генерация} failed {не удалась генерация} cancelled {остановлена генерация} other {завершена генерация}} {hasWork, select, yes {«{work}»} other {Work}}",
+                "memoryFolderSynced": "<b>{actor}</b>: синхронизирована {hasSubject, select, yes {папка Memory «{subject}»} other {папка Memory}}",
+                "appSpecNewerAccepted": "<b>{actor}</b>: принят {hasVersion, select, yes {файл App spec версии {version}} other {более новый файл App spec}} в том виде, в каком он читается{hasWork, select, yes { для «{work}»} other {}}"
             }
         },
         "works": {
@@ -13093,6 +13220,104 @@
                 }
             }
         },
+        "home": {
+            "composer": {
+                "label": "Поручите что-нибудь своим агентам",
+                "send": "Отправить"
+            },
+            "needsYou": {
+                "title": "Ждёт вас",
+                "overdue": "В ожидании больше 3 дней: {count}",
+                "openAll": "Открыть все ({count})",
+                "moreWaiting": "Ещё в ожидании: {count}",
+                "kinds": {
+                    "approval": "Одобрение",
+                    "question": "Вопрос",
+                    "escalation": "Эскалация"
+                },
+                "waitingMinutes": "ждёт {count} мин",
+                "waitingHours": "ждёт {count} ч",
+                "waitingDays": "ждёт {count} д",
+                "blocking": "блокирует работу",
+                "open": "Открыть",
+                "emptyTitle": "Сейчас ваше участие не требуется.",
+                "emptyBody": "Агенты обратятся к вам со всем, что не могут решить сами."
+            },
+            "glance": {
+                "needsYou": "нужно ваше участие",
+                "workingNow": "сейчас в работе",
+                "doneToday": "завершено сегодня",
+                "failedToday": "с ошибкой сегодня"
+            },
+            "thisWeek": {
+                "title": "На этой неделе",
+                "window": "последние 7 дней · {scope}",
+                "personalScope": "Личное",
+                "organizationScope": "эта организация",
+                "runs": "{count, plural, one {# запуск} few {# запуска} many {# запусков} other {# запуска}} · в среднем {avg} за запуск",
+                "noAverage": "—",
+                "capBar": "{percent}% лимита на весь аккаунт в этом расчётном периоде",
+                "capScopeNote": "Лимит общий для всех ваших организаций.",
+                "manageDescription": "Открывает расходы по всему аккаунту",
+                "blocked": "Новые запуски заблокированы.",
+                "overage": "Превышение лимита разрешено.",
+                "noCap": "Лимит расходов не задан.",
+                "setCap": "Задать лимит",
+                "manage": "Управлять расходами"
+            },
+            "workingNow": {
+                "title": "Сейчас в работе ({count})",
+                "heading": "Сейчас в работе",
+                "fallback": "Работает…",
+                "elapsedMinutes": "{minutes} мин",
+                "elapsedHours": "{hours} ч {minutes} мин",
+                "longRun": "долгий запуск",
+                "stillGoing": "всё ещё выполняется",
+                "seeAll": "Показать все запуски",
+                "seeAllCount": "Показать все запуски ({count})",
+                "empty": "Сейчас никто не работает.",
+                "emptyAction": "Поручить работу",
+                "unknownAgent": "Агент"
+            },
+            "recentActivity": {
+                "title": "Недавняя активность",
+                "openFeed": "Открыть ленту",
+                "empty": "Пока ничего не произошло."
+            },
+            "block": {
+                "errorTitle": "Не удалось загрузить {block}.",
+                "retry": "Повторить",
+                "loading": "Загрузка",
+                "names": {
+                    "needsYou": "то, что ждёт вас",
+                    "glance": "сводку за сегодня",
+                    "today": "расписание на сегодня",
+                    "thisWeek": "расходы за эту неделю",
+                    "workingNow": "список тех, кто сейчас работает",
+                    "recentActivity": "недавнюю активность"
+                }
+            },
+            "summaryError": {
+                "title": "Не удалось загрузить ваш утренний отчёт.",
+                "body": "Всё по-прежнему работает, просто этот экран сейчас этого не видит.",
+                "action": "Повторить"
+            },
+            "firstRun": {
+                "title": "Пока ничего нет.",
+                "body": "Когда ваши агенты начнут работать, здесь появится утренний отчёт: что ждёт вас, что выполнялось и сколько это стоило.",
+                "action": "Настроить первого агента"
+            },
+            "workspace": {
+                "title": "Ваше рабочее пространство",
+                "today": "Сегодня",
+                "all": "Всё"
+            },
+            "more": {
+                "title": "Ещё",
+                "show": "Показать больше",
+                "hide": "Показать меньше"
+            }
+        },
         "agentsChartPage": {
             "title": "Agents Chart",
             "subtitle": "How your Agents are organized — teams and reporting lines, without human members.",
@@ -13152,16 +13377,111 @@
             "confirm": "Выйти"
         },
         "commandPalette": {
+            "trigger": "Поиск…",
+            "triggerHintMac": "⌘K",
+            "triggerHintOther": "Ctrl K",
+            "dialogLabel": "Поиск и действия",
+            "placeholder": "Введите запрос или команду…",
+            "clearQuery": "Очистить поиск",
+            "removeFilter": "Убрать фильтр «{group}»",
+            "groups": {
+                "recent": "Недавние",
+                "suggested": "Рекомендуемые",
+                "commands": "Действия",
+                "screens": "Экраны",
+                "missions": "Миссии",
+                "tasks": "Задачи",
+                "agents": "Агенты",
+                "works": "Работы",
+                "ideas": "Идеи",
+                "skills": "Навыки",
+                "teams": "Команды",
+                "knowledge": "Знания",
+                "runs": "Запуски",
+                "decisions": "Мои решения",
+                "memory": "Memory",
+                "goals": "Цели",
+                "meetings": "Встречи",
+                "computers": "Компьютеры",
+                "connections": "Подключения"
+            },
+            "showAll": "Показать все ({count})",
+            "filteredHeader": "{group} · показано {shown} из {total}",
+            "openFullList": "Открыть экран «{group}», чтобы увидеть полный список",
+            "loading": "Идёт поиск…",
+            "tooShort": "Продолжайте ввод: нужно минимум 2 символа.",
+            "announceResults": "{count, plural, one {# результат} few {# результата} many {# результатов} other {# результата}}",
             "commands": {
+                "newMission": "Новая миссия",
+                "newIdea": "Новая идея",
+                "newWork": "Новая работа",
+                "newTask": "Новая задача",
+                "newAgent": "Новый агент",
+                "newTeam": "Новая команда",
+                "newSkill": "Новый навык",
+                "newGoal": "Новая цель",
+                "newMeeting": "Новая встреча",
+                "openHelp": "Открыть справку",
+                "keyboardShortcuts": "Горячие клавиши",
+                "toggleTheme": "Переключить тёмный режим",
+                "collapseSidebar": "Свернуть боковую панель",
+                "expandSidebar": "Развернуть боковую панель",
                 "openChat": "Открыть Ever SI",
-                "closeChat": "Закрыть Ever SI"
+                "closeChat": "Закрыть Ever SI",
+                "copyPageLink": "Копировать ссылку на эту страницу",
+                "switchWorkspace": "Переключить рабочее пространство → {name}",
+                "switchWork": "Переключить Work → {name}",
+                "signOut": "Выйти",
+                "openAppLauncher": "Запуск приложений"
             },
             "commandAliases": {
+                "newMission": "создать миссию, начать миссию, добавить миссию",
+                "newIdea": "создать идею, добавить идею, предложить идею",
+                "newWork": "создать работу, добавить работу, собрать работу, создать work",
+                "newTask": "создать задачу, добавить задачу, назначить задачу, поставить задачу",
+                "newAgent": "создать агента, добавить агента, нанять агента",
+                "newTeam": "создать команду, добавить команду",
+                "newSkill": "создать навык, добавить навык",
+                "newGoal": "создать цель, добавить цель, поставить цель",
+                "newMeeting": "создать встречу, добавить встречу, запланировать встречу",
+                "searchWorks": "найти работы, список работ, фильтр работ, works",
+                "openHelp": "помощь, документация, поддержка, docs, help",
+                "keyboardShortcuts": "сочетания клавиш, шорткаты, хоткеи, клавиатура",
+                "toggleTheme": "светлый режим, тёмная тема, светлая тема, ночной режим, dark mode",
+                "collapseSidebar": "скрыть боковую панель, убрать меню, боковое меню, sidebar",
+                "expandSidebar": "показать боковую панель, открыть боковую панель, боковое меню, sidebar",
                 "openChat": "ever si, si, чат, ассистент, chat, assistant, ask ai",
-                "closeChat": "ever si, si, скрыть чат, hide chat, chat, assistant"
+                "closeChat": "ever si, si, скрыть чат, hide chat, chat, assistant",
+                "copyPageLink": "скопировать url, поделиться ссылкой, скопировать адрес",
+                "switchWorkspace": "сменить рабочее пространство, переключить организацию, сменить организацию, workspace",
+                "switchWork": "сменить работу, перейти к работе, открыть работу, открыть work",
+                "signOut": "выход, разлогиниться, завершить сеанс, logout",
+                "openAppLauncher": "приложения, сменить приложение, лаунчер, launcher"
             },
             "noResults": {
-                "askChat": "Спросить Ever SI о «{query}»"
+                "title": "Нет совпадений по запросу «{query}»",
+                "hint": "Попробуйте слово покороче или один из этих вариантов:",
+                "askChat": "Спросить Ever SI о «{query}»",
+                "createTask": "Создать задачу из «{query}»",
+                "openHelp": "Открыть справку"
+            },
+            "banner": {
+                "partial": "Некоторые результаты не удалось загрузить. Показываем то, что есть.",
+                "timeout": "Поиск занял слишком много времени. Нажмите Enter, чтобы повторить.",
+                "error": "Поиск сейчас недоступен. Нажмите Enter, чтобы повторить.",
+                "offline": "Вы не в сети. Показаны только недавние элементы.",
+                "throttled": "Слишком много поисковых запросов. Попробуйте ещё раз чуть позже."
+            },
+            "linkCopied": "Ссылка скопирована",
+            "linkCopyFailed": "Не удалось скопировать ссылку",
+            "switchWorkspaceFailed": "Не удалось переключить рабочее пространство. Попробуйте ещё раз.",
+            "footer": {
+                "navigate": "Навигация",
+                "open": "Открыть",
+                "newTab": "Новая вкладка",
+                "filterGroup": "Фильтр по группе",
+                "removeFilter": "Убрать фильтр",
+                "close": "Закрыть"
             }
         }
     },

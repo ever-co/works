@@ -3948,13 +3948,140 @@
             }
         },
         "feed": {
+            "title": "ライブフィード",
+            "subtitle": "エージェントが行っていることをすべてリアルタイムで表示します。",
+            "refreshNote": "10 秒ごとに更新",
+            "listLabel": "ライブフィードの項目",
+            "loadOlder": "過去の項目を読み込む",
+            "loadingOlder": "過去のアクティビティを読み込み中…",
+            "loadOlderFailed": "過去のアクティビティを読み込めませんでした。",
+            "retryOlder": "再試行",
+            "filters": {
+                "agentsLabel": "エージェント:",
+                "kindsLabel": "種類:",
+                "allAgents": "すべて",
+                "moreAgents": "他 +{count} 件",
+                "onlyFailed": "失敗のみ",
+                "failedInView": "{count, plural, other {失敗 # 件}}を読み込み済み",
+                "clearFilters": "フィルターをクリア",
+                "agentLimit": "同時にウォッチできるエージェントは最大 20 件です。別のエージェントを追加するには、1 件の選択を解除してください。",
+                "agentsGroup": "エージェントで絞り込み",
+                "kindsGroup": "種類で絞り込み"
+            },
+            "agentPicker": {
+                "title": "エージェントをウォッチ",
+                "search": "エージェントを検索",
+                "selectedCount": "20 件中 {selected} 件を選択中",
+                "clearAll": "選択をすべて解除",
+                "done": "完了",
+                "noMatches": "検索に一致するエージェントはありません。",
+                "entryCount": "{count, plural, other {# 件}}"
+            },
+            "kinds": {
+                "work": "作業",
+                "decision": "判断",
+                "delivery": "成果物",
+                "problem": "問題",
+                "system": "システム"
+            },
+            "actors": {
+                "you": "あなた",
+                "unknownAgent": "削除されたエージェント",
+                "external": "外部ソース",
+                "system": "Ever Works"
+            },
+            "empty": {
+                "title": "まだ何も起きていません",
+                "body": "エージェントが作業に着手したとき、実行を完了したとき、ドキュメントを公開したとき、あなたの判断が必要なときに、ここにリアルタイムで表示されます。",
+                "createAgent": "エージェントを作成",
+                "startMission": "ミッションを開始"
+            },
+            "emptyFiltered": {
+                "title": "選択したエージェントのアクティビティはありません",
+                "titleGeneric": "このフィルターに一致するものはありません",
+                "body": "過去 90 日間に一致するものはありませんでした。新しいアクティビティは、これからも発生するたびにここに表示されます。"
+            },
+            "error": {
+                "title": "フィードを読み込めませんでした",
+                "body": "失われたものはありません。すべての項目は引き続きアクティビティログにあります。",
+                "retry": "再試行",
+                "openActivityLog": "アクティビティログを開く"
+            },
+            "end": {
+                "title": "過去 90 日間の内容は以上です",
+                "pageCapTitle": "今回の表示でさかのぼれるのはここまでです",
+                "body": "これより古い記録はアクティビティログにあります。",
+                "openActivityLog": "アクティビティログを開く"
+            },
+            "time": {
+                "justNow": "たった今",
+                "minutesAgo": "{count}分前",
+                "hoursAgo": "{count}時間前",
+                "yesterdayAt": "昨日 {time}",
+                "withinWeek": "{weekday} {time}",
+                "absolute": "{date}"
+            },
             "narration": {
+                "fallback": "<b>{actor}</b> · {action}",
+                "agentRunStarted": "<b>{actor}</b> が実行を開始しました",
+                "agentRunCompleted": "<b>{actor}</b> が実行を完了しました",
+                "agentRunFailed": "<b>{actor}</b> の実行が失敗しました",
+                "agentRunCancelled": "<b>{actor}</b> の実行がキャンセルされました",
+                "agentRunTriggered": "<b>{actor}</b> に今すぐ実行するよう依頼がありました",
+                "agentHeartbeatStarted": "<b>{actor}</b> がハートビート実行を開始しました",
+                "agentHeartbeatCompleted": "<b>{actor}</b> がハートビート実行を完了しました",
+                "agentHeartbeatFailed": "<b>{actor}</b> のハートビート実行が失敗しました",
+                "agentCreated": "<b>{actor}</b> が作成されました",
                 "agentArchived": "<b>{actor}</b> がアーカイブされました",
                 "agentDeleted": "<b>{actor}</b> が削除されました",
-                "missionNothingToFile": "<b>{actor}</b> は今日、ミッションの App Works または Repository Works に登録する新しいものを見つけませんでした",
+                "agentPaused": "<b>{actor}</b> が一時停止されました",
+                "agentResumed": "<b>{actor}</b> が再開されました",
+                "agentBudgetExceeded": "<b>{actor}</b> が予算の上限に達しました",
+                "agentFileEdited": "<b>{actor}</b> が{hasSubject, select, yes {エージェントファイル「{subject}」} other {エージェントファイル}}を編集しました",
+                "agentFileEditRejected": "<b>{actor}</b> は、別の場所で変更されていたため、{hasSubject, select, yes {エージェントファイル「{subject}」} other {エージェントファイル}}を保存できませんでした",
+                "agentTaskAssigned": "<b>{actor}</b> にタスクが割り当てられました",
+                "missionCreated": "<b>{actor}</b> が{hasSubject, select, yes {ミッション「{subject}」} other {ミッション}}を作成しました",
+                "missionCompleted": "<b>{actor}</b> が{hasSubject, select, yes {ミッション「{subject}」} other {ミッション}}を完了しました",
+                "missionFailed": "<b>{actor}</b> はミッションを実行できませんでした",
+                "missionPaused": "<b>{actor}</b> が{hasSubject, select, yes {ミッション「{subject}」} other {ミッション}}を一時停止しました",
+                "missionResumed": "<b>{actor}</b> が{hasSubject, select, yes {ミッション「{subject}」} other {ミッション}}を再開しました",
+                "missionTick": "<b>{actor}</b> がミッションのティックを実行し{hasCount, select, yes {、{count, plural, =0 {アイデアは作成しませんでした} other {アイデアを # 件作成しました}}} other {ました}}",
+                "missionTickCapped": "<b>{actor}</b> がミッションのティックを上限で保留しました",
+                "missionNothingToFile": "<b>{actor}</b> は今日、ミッションの App Works または Repository Works に登録する新しいものを見つけられませんでした",
+                "taskCreated": "<b>{actor}</b> が{hasSubject, select, yes {タスク「{subject}」} other {タスク}}を作成しました",
+                "taskAssigned": "<b>{actor}</b> がタスクを割り当てました",
                 "taskBlockerAdded": "<b>{actor}</b> がタスクにブロッカーを追加しました",
                 "taskBlockerRemoved": "<b>{actor}</b> がタスクのブロッカーを解除しました",
-                "appSpecNewerAccepted": "<b>{actor}</b> は{hasVersion, select, yes {バージョン {version} の App spec ファイル} other {より新しい App spec ファイル}}を読み取られたとおりに承認しました{hasWork, select, yes {（「{work}」）} other {}}"
+                "taskTransitioned": "<b>{actor}</b> がタスクを{to, select, backlog {「バックログ」} todo {「未着手」} in_progress {「進行中」} in_review {「レビュー中」} blocked {「ブロック中」} done {「完了」} cancelled {「キャンセル済み」} other {新しいステータス}}に移動しました",
+                "taskCommented": "<b>{actor}</b> がタスクにコメントしました",
+                "taskCompleted": "<b>{actor}</b> がタスクを完了しました",
+                "taskMerged": "<b>{actor}</b> がタスクの{hasPrNumber, select, yes {プルリクエスト #{prNumber}} other {プルリクエスト}}をマージしました",
+                "taskMergeRefused": "<b>{actor}</b> は{hasPrNumber, select, yes {プルリクエスト #{prNumber}} other {プルリクエスト}}のマージを許可されませんでした",
+                "taskRecurrenceFired": "<b>{actor}</b> が定期タスクの次回分を作成しました",
+                "goalLoopStarted": "<b>{actor}</b> がゴールに向けて作業を開始しました",
+                "goalLoopCompleted": "<b>{actor}</b> がゴールを達成しました",
+                "goalIterationDispatched": "<b>{actor}</b> がゴールの{hasIteration, select, yes {イテレーション {iteration} } other {次のイテレーション}}に着手しました",
+                "goalLimitTripped": "<b>{actor}</b> がゴールを上限で停止しました",
+                "ideaGenerated": "<b>{actor}</b> が{hasCount, select, yes {{count, plural, =0 {生成したアイデアはありませんでした} other {アイデアを # 件生成しました}}} other {新しいアイデアを生成しました}}",
+                "ideaAccepted": "<b>{actor}</b> がアイデアを承認しました",
+                "ideaFailed": "<b>{actor}</b> はアイデアをビルドできませんでした",
+                "skillInvoked": "<b>{actor}</b> が{hasSubject, select, yes {スキル「{subject}」} other {スキル}}を使用しました",
+                "skillInstalled": "<b>{actor}</b> がスキルをインストールしました",
+                "skillAttachedToAgent": "<b>{actor}</b> がエージェントにスキルを付与しました",
+                "inboxItemCreated": "<b>{actor}</b> があなたの判断を求めています",
+                "inboxItemAnswered": "<b>{actor}</b> が判断の依頼に回答しました",
+                "kbDocumentCreated": "<b>{actor}</b> がナレッジベースに{hasSubject, select, yes {「{subject}」} other {ドキュメント}}を追加しました",
+                "kbDocumentUpdated": "<b>{actor}</b> がナレッジベースの{hasSubject, select, yes {「{subject}」} other {ドキュメント}}を更新しました",
+                "kbReembedCompleted": "<b>{actor}</b> がナレッジベースの検索インデックスを更新しました",
+                "gitPushed": "<b>{actor}</b> が{hasSubject, select, yes { {subject} } other {リポジトリ}}にプッシュしました",
+                "gitCommitted": "<b>{actor}</b> が{hasSubject, select, yes { {subject} } other {リポジトリ}}にコミットしました",
+                "gitMerged": "<b>{actor}</b> が{hasSubject, select, yes { {subject} } other {リポジトリ}}のプルリクエストをマージしました",
+                "externalEventIngested": "<b>{actor}</b> が{hasSubject, select, yes {「{subject}」イベント} other {イベント}}を送信しました",
+                "scheduleExecuted": "<b>{actor}</b> がスケジュールされた更新を実行しました{hasWork, select, yes {（「{work}」）} other {}}",
+                "deploymentCompleted": "<b>{actor}</b> が{hasWork, select, yes {「{work}」} other { Work }}{status, select, pending {のデプロイをキューに追加しました} in_progress {のデプロイを開始しました} failed {をデプロイできませんでした} cancelled {のデプロイを中止しました} other {をデプロイしました}}",
+                "generationCompleted": "<b>{actor}</b> が{hasWork, select, yes {「{work}」} other { Work }}{status, select, pending {の生成をキューに追加しました} in_progress {の生成を開始しました} failed {を生成できませんでした} cancelled {の生成を中止しました} other {の生成を完了しました}}",
+                "memoryFolderSynced": "<b>{actor}</b> が{hasSubject, select, yes { Memory フォルダー「{subject}」} other { Memory フォルダー}}を同期しました",
+                "appSpecNewerAccepted": "<b>{actor}</b> が{hasVersion, select, yes {バージョン {version} のアプリスペックファイル} other {より新しいアプリスペックファイル}}を読み取られたとおりに承認しました{hasWork, select, yes {（「{work}」）} other {}}"
             }
         },
         "works": {
@@ -13093,6 +13220,104 @@
                 }
             }
         },
+        "home": {
+            "composer": {
+                "label": "エージェントに仕事を任せる",
+                "send": "送信"
+            },
+            "needsYou": {
+                "title": "対応が必要",
+                "overdue": "3 日を超えて待機中: {count} 件",
+                "openAll": "すべて開く ({count})",
+                "moreWaiting": "ほかに {count} 件が待機中",
+                "kinds": {
+                    "approval": "承認",
+                    "question": "質問",
+                    "escalation": "エスカレーション"
+                },
+                "waitingMinutes": "{count}分待ち",
+                "waitingHours": "{count}時間待ち",
+                "waitingDays": "{count}日待ち",
+                "blocking": "作業をブロック中",
+                "open": "開く",
+                "emptyTitle": "現在、対応が必要なものはありません。",
+                "emptyBody": "自分で判断できないことがあれば、エージェントがお知らせします。"
+            },
+            "glance": {
+                "needsYou": "対応が必要",
+                "workingNow": "現在作業中",
+                "doneToday": "今日完了",
+                "failedToday": "今日失敗"
+            },
+            "thisWeek": {
+                "title": "今週",
+                "window": "過去 7 日間 ({scope})",
+                "personalScope": "個人",
+                "organizationScope": "この組織",
+                "runs": "{count, plural, other {# 回の実行}} · 1 回あたり平均 {avg}",
+                "noAverage": "—",
+                "capBar": "今回の請求期間: アカウント全体の上限の {percent}%",
+                "capScopeNote": "上限はすべての組織に共通で適用されます。",
+                "manageDescription": "アカウント全体の支出を開きます",
+                "blocked": "新しい実行はブロックされています。",
+                "overage": "超過は許可されています。",
+                "noCap": "支出上限は設定されていません。",
+                "setCap": "上限を設定",
+                "manage": "支出を管理"
+            },
+            "workingNow": {
+                "title": "現在作業中 ({count})",
+                "heading": "現在作業中",
+                "fallback": "作業中…",
+                "elapsedMinutes": "{minutes}分",
+                "elapsedHours": "{hours}時間{minutes}分",
+                "longRun": "長時間の実行",
+                "stillGoing": "まだ実行中",
+                "seeAll": "すべての実行を表示",
+                "seeAllCount": "すべての実行を表示 ({count})",
+                "empty": "現在、作業中のエージェントはいません。",
+                "emptyAction": "仕事を任せる",
+                "unknownAgent": "エージェント"
+            },
+            "recentActivity": {
+                "title": "最近のアクティビティ",
+                "openFeed": "フィードを開く",
+                "empty": "まだ何も起きていません。"
+            },
+            "block": {
+                "errorTitle": "{block}を読み込めませんでした。",
+                "retry": "再試行",
+                "loading": "読み込み中",
+                "names": {
+                    "needsYou": "対応が必要な項目",
+                    "glance": "今日の概要",
+                    "today": "今日のスケジュール",
+                    "thisWeek": "今週の支出",
+                    "workingNow": "現在作業中のエージェント",
+                    "recentActivity": "最近のアクティビティ"
+                }
+            },
+            "summaryError": {
+                "title": "朝のレポートを読み込めませんでした。",
+                "body": "すべて引き続き動作しています。現在、この画面に表示できないだけです。",
+                "action": "再試行"
+            },
+            "firstRun": {
+                "title": "まだ何もありません。",
+                "body": "エージェントが作業を始めると、ここに朝のレポートが届きます。対応が必要なこと、実行されたこと、かかった費用がわかります。",
+                "action": "最初のエージェントをセットアップ"
+            },
+            "workspace": {
+                "title": "あなたのワークスペース",
+                "today": "今日",
+                "all": "すべて"
+            },
+            "more": {
+                "title": "その他",
+                "show": "もっと見る",
+                "hide": "表示を減らす"
+            }
+        },
         "agentsChartPage": {
             "title": "Agents Chart",
             "subtitle": "How your Agents are organized — teams and reporting lines, without human members.",
@@ -13152,16 +13377,111 @@
             "confirm": "サインアウト"
         },
         "commandPalette": {
+            "trigger": "検索…",
+            "triggerHintMac": "⌘K",
+            "triggerHintOther": "Ctrl K",
+            "dialogLabel": "検索とコマンド",
+            "placeholder": "検索またはコマンドを入力…",
+            "clearQuery": "検索をクリア",
+            "removeFilter": "フィルター「{group}」を解除",
+            "groups": {
+                "recent": "最近の項目",
+                "suggested": "おすすめ",
+                "commands": "コマンド",
+                "screens": "画面",
+                "missions": "ミッション",
+                "tasks": "タスク",
+                "agents": "エージェント",
+                "works": "ワーク",
+                "ideas": "アイデア",
+                "skills": "スキル",
+                "teams": "チーム",
+                "knowledge": "ナレッジ",
+                "runs": "実行履歴",
+                "decisions": "あなたの判断",
+                "memory": "Memory",
+                "goals": "ゴール",
+                "meetings": "ミーティング",
+                "computers": "コンピューター",
+                "connections": "接続"
+            },
+            "showAll": "{count} 件をすべて表示",
+            "filteredHeader": "{group} · {total} 件中 {shown} 件を表示",
+            "openFullList": "「{group}」画面を開いて一覧全体を表示",
+            "loading": "検索中…",
+            "tooShort": "入力を続けてください。2 文字以上必要です。",
+            "announceResults": "{count, plural, other {結果 # 件}}",
             "commands": {
+                "newMission": "新しいミッション",
+                "newIdea": "新しいアイデア",
+                "newWork": "新規ワーク",
+                "newTask": "新しいタスク",
+                "newAgent": "新しいエージェント",
+                "newTeam": "新しいチーム",
+                "newSkill": "新しいスキル",
+                "newGoal": "新しいゴール",
+                "newMeeting": "新しいミーティング",
+                "openHelp": "ヘルプを開く",
+                "keyboardShortcuts": "キーボードショートカット",
+                "toggleTheme": "ダークモードを切り替え",
+                "collapseSidebar": "サイドバーを折りたたみ",
+                "expandSidebar": "サイドバーを展開",
                 "openChat": "Ever SI を開く",
-                "closeChat": "Ever SI を閉じる"
+                "closeChat": "Ever SI を閉じる",
+                "copyPageLink": "このページへのリンクをコピー",
+                "switchWorkspace": "ワークスペースを切り替え → {name}",
+                "switchWork": "Work を切り替え → {name}",
+                "signOut": "サインアウト",
+                "openAppLauncher": "アプリランチャー"
             },
             "commandAliases": {
+                "newMission": "ミッションを作成, ミッションを開始, ミッションを追加, 新規ミッション",
+                "newIdea": "アイデアを作成, アイデアを追加, アイデアを提案, 新規アイデア",
+                "newWork": "workを作成, workを追加, workを構築, 新規ワーク, ワークを作成",
+                "newTask": "タスクを作成, タスクを追加, タスクを割り当て, 新規タスク",
+                "newAgent": "エージェントを作成, エージェントを追加, エージェントを雇う, 新規エージェント",
+                "newTeam": "チームを作成, チームを追加, 新規チーム",
+                "newSkill": "スキルを作成, スキルを追加, 新規スキル",
+                "newGoal": "ゴールを作成, ゴールを追加, ゴールを設定, 目標を設定, 新規ゴール",
+                "newMeeting": "ミーティングを作成, ミーティングを追加, 会議を予約, 会議を作成, 新規ミーティング",
+                "searchWorks": "worksを検索, works一覧, worksを絞り込み, ワークを探す, ワーク一覧",
+                "openHelp": "使い方, ドキュメント, マニュアル, サポート, help",
+                "keyboardShortcuts": "ショートカットキー, ホットキー, キー操作, キーボードのヘルプ",
+                "toggleTheme": "ライトモード, テーマ, ナイトモード, 外観, dark mode",
+                "collapseSidebar": "サイドバーを隠す, サイドバーを最小化, サイドバーを閉じる, メニューを隠す",
+                "expandSidebar": "サイドバーを表示, サイドバーを開く, サイドバーを広げる, メニューを表示",
                 "openChat": "ever si, si, チャット, アシスタント, chat, assistant, ask ai",
-                "closeChat": "ever si, si, チャットを隠す, hide chat, chat, assistant"
+                "closeChat": "ever si, si, チャットを隠す, hide chat, chat, assistant",
+                "copyPageLink": "urlをコピー, リンクを共有, アドレスをコピー, ページを共有",
+                "switchWorkspace": "ワークスペースを変更, 組織を切り替え, 組織を変更",
+                "switchWork": "workを変更, workに移動, workを開く, ワークを切り替え, ワークを開く",
+                "signOut": "ログアウト, ログオフ, logout, log out",
+                "openAppLauncher": "ランチャー, アプリ一覧, アプリを切り替え, app launcher"
             },
             "noResults": {
-                "askChat": "「{query}」について Ever SI に質問"
+                "title": "「{query}」に一致するものがありません",
+                "hint": "もっと短い語で検索するか、次のいずれかをお試しください:",
+                "askChat": "「{query}」について Ever SI に質問",
+                "createTask": "「{query}」からタスクを作成",
+                "openHelp": "ヘルプを開く"
+            },
+            "banner": {
+                "partial": "一部の結果を読み込めませんでした。読み込めた結果を表示しています。",
+                "timeout": "検索に時間がかかりすぎました。Enter を押してもう一度お試しください。",
+                "error": "現在、検索を利用できません。Enter を押してもう一度お試しください。",
+                "offline": "オフラインです。最近の項目のみを表示しています。",
+                "throttled": "検索回数が多すぎます。しばらくしてからもう一度お試しください。"
+            },
+            "linkCopied": "リンクをコピーしました",
+            "linkCopyFailed": "リンクをコピーできませんでした",
+            "switchWorkspaceFailed": "ワークスペースを切り替えられませんでした。もう一度お試しください。",
+            "footer": {
+                "navigate": "移動",
+                "open": "開く",
+                "newTab": "新規タブ",
+                "filterGroup": "グループで絞り込み",
+                "removeFilter": "フィルターを解除",
+                "close": "閉じる"
             }
         }
     },

@@ -3948,13 +3948,140 @@
             }
         },
         "feed": {
+            "title": "Bảng tin trực tiếp",
+            "subtitle": "Mọi việc các tác nhân của bạn đang làm, ngay khi diễn ra.",
+            "refreshNote": "Làm mới mỗi 10 giây",
+            "listLabel": "Các mục trong Bảng tin trực tiếp",
+            "loadOlder": "Tải các mục cũ hơn",
+            "loadingOlder": "Đang tải hoạt động cũ hơn…",
+            "loadOlderFailed": "Không thể tải hoạt động cũ hơn.",
+            "retryOlder": "Thử lại",
+            "filters": {
+                "agentsLabel": "Tác nhân:",
+                "kindsLabel": "Loại:",
+                "allAgents": "Tất cả",
+                "moreAgents": "+{count} nữa",
+                "onlyFailed": "Chỉ mục thất bại",
+                "failedInView": "Đã tải {count, plural, other {# mục thất bại}}",
+                "clearFilters": "Xóa bộ lọc",
+                "agentLimit": "Bạn có thể theo dõi tối đa 20 tác nhân cùng lúc. Bỏ chọn một tác nhân để thêm tác nhân khác.",
+                "agentsGroup": "Lọc theo tác nhân",
+                "kindsGroup": "Lọc theo loại"
+            },
+            "agentPicker": {
+                "title": "Theo dõi tác nhân",
+                "search": "Tìm kiếm tác nhân",
+                "selectedCount": "Đã chọn {selected}/20",
+                "clearAll": "Bỏ chọn tất cả",
+                "done": "Xong",
+                "noMatches": "Không có tác nhân nào khớp với tìm kiếm của bạn.",
+                "entryCount": "{count, plural, other {# mục}}"
+            },
+            "kinds": {
+                "work": "công việc",
+                "decision": "quyết định",
+                "delivery": "bàn giao",
+                "problem": "sự cố",
+                "system": "hệ thống"
+            },
+            "actors": {
+                "you": "Bạn",
+                "unknownAgent": "Một tác nhân đã bị xóa",
+                "external": "Một nguồn bên ngoài",
+                "system": "Ever Works"
+            },
+            "empty": {
+                "title": "Chưa có gì diễn ra",
+                "body": "Khi các tác nhân của bạn nhận việc, hoàn tất một lượt chạy, xuất bản một tài liệu hoặc cần bạn quyết định, điều đó sẽ hiện ở đây theo thời gian thực.",
+                "createAgent": "Tạo tác nhân",
+                "startMission": "Bắt đầu một sứ mệnh"
+            },
+            "emptyFiltered": {
+                "title": "Không có hoạt động nào từ các tác nhân bạn đã chọn",
+                "titleGeneric": "Không có gì khớp với các bộ lọc này",
+                "body": "Không có gì khớp trong 90 ngày qua. Hoạt động mới vẫn sẽ xuất hiện ở đây ngay khi diễn ra."
+            },
+            "error": {
+                "title": "Không thể tải bảng tin",
+                "body": "Không có gì bị mất: mọi mục vẫn còn trong Nhật ký Hoạt động của bạn.",
+                "retry": "Thử lại",
+                "openActivityLog": "Mở Nhật ký Hoạt động"
+            },
+            "end": {
+                "title": "Đó là toàn bộ 90 ngày qua",
+                "pageCapTitle": "Lần truy cập này chỉ xem lùi được đến đây",
+                "body": "Các bản ghi cũ hơn nằm trong Nhật ký Hoạt động của bạn.",
+                "openActivityLog": "Mở Nhật ký Hoạt động"
+            },
+            "time": {
+                "justNow": "vừa xong",
+                "minutesAgo": "{count} phút trước",
+                "hoursAgo": "{count} giờ trước",
+                "yesterdayAt": "Hôm qua {time}",
+                "withinWeek": "{weekday} {time}",
+                "absolute": "{date}"
+            },
             "narration": {
+                "fallback": "<b>{actor}</b> · {action}",
+                "agentRunStarted": "<b>{actor}</b> đã bắt đầu một lượt chạy",
+                "agentRunCompleted": "<b>{actor}</b> đã hoàn tất một lượt chạy",
+                "agentRunFailed": "<b>{actor}</b> có một lượt chạy thất bại",
+                "agentRunCancelled": "<b>{actor}</b> có một lượt chạy bị hủy",
+                "agentRunTriggered": "<b>{actor}</b> được yêu cầu chạy ngay",
+                "agentHeartbeatStarted": "<b>{actor}</b> đã bắt đầu một lượt chạy nhịp đập",
+                "agentHeartbeatCompleted": "<b>{actor}</b> đã hoàn tất một lượt chạy nhịp đập",
+                "agentHeartbeatFailed": "<b>{actor}</b> có một lượt chạy nhịp đập thất bại",
+                "agentCreated": "<b>{actor}</b> đã được tạo",
                 "agentArchived": "<b>{actor}</b> đã được lưu trữ",
                 "agentDeleted": "<b>{actor}</b> đã bị xóa",
-                "missionNothingToFile": "<b>{actor}</b> hôm nay không tìm thấy gì mới để ghi vào App Works hoặc Repository Works của một Nhiệm vụ",
+                "agentPaused": "<b>{actor}</b> đã bị tạm dừng",
+                "agentResumed": "<b>{actor}</b> đã được tiếp tục",
+                "agentBudgetExceeded": "<b>{actor}</b> đã đạt giới hạn ngân sách",
+                "agentFileEdited": "<b>{actor}</b> đã sửa {hasSubject, select, yes {tệp tác nhân “{subject}”} other {một tệp tác nhân}}",
+                "agentFileEditRejected": "<b>{actor}</b> không thể lưu {hasSubject, select, yes {tệp tác nhân “{subject}”} other {một tệp tác nhân}} vì tệp đã thay đổi ở nơi khác",
+                "agentTaskAssigned": "<b>{actor}</b> được giao một nhiệm vụ",
+                "missionCreated": "<b>{actor}</b> đã tạo {hasSubject, select, yes {sứ mệnh “{subject}”} other {một sứ mệnh}}",
+                "missionCompleted": "<b>{actor}</b> đã hoàn thành {hasSubject, select, yes {sứ mệnh “{subject}”} other {một sứ mệnh}}",
+                "missionFailed": "<b>{actor}</b> không thể chạy một sứ mệnh",
+                "missionPaused": "<b>{actor}</b> đã tạm dừng {hasSubject, select, yes {sứ mệnh “{subject}”} other {một sứ mệnh}}",
+                "missionResumed": "<b>{actor}</b> đã tiếp tục {hasSubject, select, yes {sứ mệnh “{subject}”} other {một sứ mệnh}}",
+                "missionTick": "<b>{actor}</b> đã chạy một lượt sứ mệnh{hasCount, select, yes { và {count, plural, =0 {không tạo ý tưởng nào} other {tạo # ý tưởng}}} other {}}",
+                "missionTickCapped": "<b>{actor}</b> đã hoãn một lượt sứ mệnh vì đạt giới hạn",
+                "missionNothingToFile": "<b>{actor}</b> hôm nay không tìm thấy gì mới để ghi vào App Works hoặc Repository Works của một sứ mệnh",
+                "taskCreated": "<b>{actor}</b> đã tạo {hasSubject, select, yes {nhiệm vụ “{subject}”} other {một nhiệm vụ}}",
+                "taskAssigned": "<b>{actor}</b> đã giao một nhiệm vụ",
                 "taskBlockerAdded": "<b>{actor}</b> đã thêm chặn cho một nhiệm vụ",
                 "taskBlockerRemoved": "<b>{actor}</b> đã gỡ chặn khỏi một nhiệm vụ",
-                "appSpecNewerAccepted": "<b>{actor}</b> đã chấp nhận {hasVersion, select, yes {một tệp App spec phiên bản {version}} other {một tệp App spec mới hơn}} đúng như được đọc{hasWork, select, yes { cho “{work}”} other {}}"
+                "taskTransitioned": "<b>{actor}</b> đã chuyển một nhiệm vụ sang {to, select, backlog {Hàng đợi} todo {Cần làm} in_progress {Đang tiến hành} in_review {Đang xem xét} blocked {Bị chặn} done {Hoàn thành} cancelled {Đã hủy} other {một trạng thái mới}}",
+                "taskCommented": "<b>{actor}</b> đã bình luận về một nhiệm vụ",
+                "taskCompleted": "<b>{actor}</b> đã hoàn thành một nhiệm vụ",
+                "taskMerged": "<b>{actor}</b> đã hợp nhất {hasPrNumber, select, yes {pull request #{prNumber}} other {một pull request}} cho một nhiệm vụ",
+                "taskMergeRefused": "<b>{actor}</b> không được phép hợp nhất {hasPrNumber, select, yes {pull request #{prNumber}} other {một pull request}}",
+                "taskRecurrenceFired": "<b>{actor}</b> đã tạo lần tiếp theo của một nhiệm vụ định kỳ",
+                "goalLoopStarted": "<b>{actor}</b> đã bắt đầu làm việc hướng tới một mục tiêu",
+                "goalLoopCompleted": "<b>{actor}</b> đã đạt được một mục tiêu",
+                "goalIterationDispatched": "<b>{actor}</b> đã bắt đầu {hasIteration, select, yes {lần lặp {iteration}} other {lần lặp tiếp theo}} của một mục tiêu",
+                "goalLimitTripped": "<b>{actor}</b> đã dừng một mục tiêu vì đạt giới hạn",
+                "ideaGenerated": "<b>{actor}</b> {hasCount, select, yes {{count, plural, =0 {không tạo ý tưởng nào} other {đã tạo # ý tưởng}}} other {đã tạo các ý tưởng mới}}",
+                "ideaAccepted": "<b>{actor}</b> đã chấp nhận một ý tưởng",
+                "ideaFailed": "<b>{actor}</b> không thể dựng một ý tưởng",
+                "skillInvoked": "<b>{actor}</b> đã dùng {hasSubject, select, yes {kỹ năng “{subject}”} other {một kỹ năng}}",
+                "skillInstalled": "<b>{actor}</b> đã cài đặt một kỹ năng",
+                "skillAttachedToAgent": "<b>{actor}</b> đã giao một kỹ năng cho một tác nhân",
+                "inboxItemCreated": "<b>{actor}</b> cần bạn đưa ra quyết định",
+                "inboxItemAnswered": "<b>{actor}</b> đã trả lời một yêu cầu quyết định",
+                "kbDocumentCreated": "<b>{actor}</b> đã thêm {hasSubject, select, yes {“{subject}”} other {một tài liệu}} vào cơ sở tri thức",
+                "kbDocumentUpdated": "<b>{actor}</b> đã cập nhật {hasSubject, select, yes {“{subject}”} other {một tài liệu}} trong cơ sở tri thức",
+                "kbReembedCompleted": "<b>{actor}</b> đã làm mới chỉ mục tìm kiếm của cơ sở tri thức",
+                "gitPushed": "<b>{actor}</b> đã đẩy lên {hasSubject, select, yes {{subject}} other {một kho mã}}",
+                "gitCommitted": "<b>{actor}</b> đã commit vào {hasSubject, select, yes {{subject}} other {một kho mã}}",
+                "gitMerged": "<b>{actor}</b> đã hợp nhất một pull request trong {hasSubject, select, yes {{subject}} other {một kho mã}}",
+                "externalEventIngested": "<b>{actor}</b> đã gửi {hasSubject, select, yes {một sự kiện “{subject}”} other {một sự kiện}}",
+                "scheduleExecuted": "<b>{actor}</b> đã chạy một bản cập nhật theo lịch{hasWork, select, yes { cho “{work}”} other {}}",
+                "deploymentCompleted": "<b>{actor}</b> {status, select, pending {đã xếp hàng đợi triển khai} in_progress {đã bắt đầu triển khai} failed {không thể triển khai} cancelled {đã dừng triển khai} other {đã triển khai}} {hasWork, select, yes {“{work}”} other {một Work}}",
+                "generationCompleted": "<b>{actor}</b> {status, select, pending {đã xếp hàng đợi tạo} in_progress {đã bắt đầu tạo} failed {không thể tạo} cancelled {đã dừng tạo} other {đã tạo xong}} {hasWork, select, yes {“{work}”} other {một Work}}",
+                "memoryFolderSynced": "<b>{actor}</b> đã đồng bộ {hasSubject, select, yes {thư mục Memory “{subject}”} other {một thư mục Memory}}",
+                "appSpecNewerAccepted": "<b>{actor}</b> đã chấp nhận {hasVersion, select, yes {một tệp spec ứng dụng phiên bản {version}} other {một tệp spec ứng dụng mới hơn}} đúng như được đọc{hasWork, select, yes { cho “{work}”} other {}}"
             }
         },
         "works": {
@@ -13093,6 +13220,104 @@
                 }
             }
         },
+        "home": {
+            "composer": {
+                "label": "Giao việc cho các tác nhân của bạn",
+                "send": "Gửi"
+            },
+            "needsYou": {
+                "title": "Cần bạn xử lý",
+                "overdue": "Chờ quá 3 ngày: {count}",
+                "openAll": "Mở tất cả ({count})",
+                "moreWaiting": "Còn {count} mục đang chờ",
+                "kinds": {
+                    "approval": "Phê duyệt",
+                    "question": "Câu hỏi",
+                    "escalation": "Chuyển cấp"
+                },
+                "waitingMinutes": "chờ {count} phút",
+                "waitingHours": "chờ {count} giờ",
+                "waitingDays": "chờ {count} ngày",
+                "blocking": "đang chặn công việc",
+                "open": "Mở",
+                "emptyTitle": "Hiện không có gì cần bạn xử lý.",
+                "emptyBody": "Các tác nhân của bạn sẽ báo lên mọi việc mà chúng không thể tự quyết định."
+            },
+            "glance": {
+                "needsYou": "cần bạn xử lý",
+                "workingNow": "đang làm việc",
+                "doneToday": "hoàn thành hôm nay",
+                "failedToday": "thất bại hôm nay"
+            },
+            "thisWeek": {
+                "title": "Tuần này",
+                "window": "7 ngày qua ({scope})",
+                "personalScope": "Cá nhân",
+                "organizationScope": "Tổ chức này",
+                "runs": "{count, plural, other {# lượt chạy}} · trung bình {avg} mỗi lượt",
+                "noAverage": "—",
+                "capBar": "{percent}% hạn mức toàn tài khoản trong kỳ thanh toán này",
+                "capScopeNote": "Hạn mức áp dụng chung cho tất cả tổ chức của bạn.",
+                "manageDescription": "Mở phần chi tiêu toàn tài khoản",
+                "blocked": "Các lượt chạy mới bị chặn.",
+                "overage": "Được phép vượt hạn mức.",
+                "noCap": "Chưa đặt hạn mức chi tiêu.",
+                "setCap": "Đặt hạn mức",
+                "manage": "Quản lý chi tiêu"
+            },
+            "workingNow": {
+                "title": "Đang làm việc ({count})",
+                "heading": "Đang làm việc",
+                "fallback": "Đang làm việc…",
+                "elapsedMinutes": "{minutes} phút",
+                "elapsedHours": "{hours} giờ {minutes} phút",
+                "longRun": "chạy lâu",
+                "stillGoing": "vẫn đang chạy",
+                "seeAll": "Xem tất cả lượt chạy",
+                "seeAllCount": "Xem tất cả lượt chạy ({count})",
+                "empty": "Hiện không có tác nhân nào đang làm việc.",
+                "emptyAction": "Giao việc",
+                "unknownAgent": "Một tác nhân"
+            },
+            "recentActivity": {
+                "title": "Hoạt động gần đây",
+                "openFeed": "Mở bảng tin",
+                "empty": "Chưa có gì diễn ra."
+            },
+            "block": {
+                "errorTitle": "Không thể tải {block}.",
+                "retry": "Thử lại",
+                "loading": "Đang tải",
+                "names": {
+                    "needsYou": "các mục cần bạn xử lý",
+                    "glance": "tổng quan hôm nay",
+                    "today": "lịch trình hôm nay",
+                    "thisWeek": "chi tiêu tuần này",
+                    "workingNow": "danh sách tác nhân đang làm việc",
+                    "recentActivity": "hoạt động gần đây"
+                }
+            },
+            "summaryError": {
+                "title": "Không thể tải báo cáo buổi sáng của bạn.",
+                "body": "Mọi thứ vẫn đang chạy, chỉ là màn hình này hiện không hiển thị được.",
+                "action": "Thử lại"
+            },
+            "firstRun": {
+                "title": "Chưa có gì.",
+                "body": "Khi các tác nhân của bạn bắt đầu làm việc, báo cáo buổi sáng sẽ xuất hiện ở đây: việc cần bạn xử lý, những gì đã chạy và chi phí.",
+                "action": "Thiết lập tác nhân đầu tiên của bạn"
+            },
+            "workspace": {
+                "title": "Không gian làm việc của bạn",
+                "today": "Hôm nay",
+                "all": "Tất cả"
+            },
+            "more": {
+                "title": "Xem thêm",
+                "show": "Hiện thêm",
+                "hide": "Ẩn bớt"
+            }
+        },
         "agentsChartPage": {
             "title": "Agents Chart",
             "subtitle": "How your Agents are organized — teams and reporting lines, without human members.",
@@ -13152,16 +13377,111 @@
             "confirm": "Đăng xuất"
         },
         "commandPalette": {
+            "trigger": "Tìm kiếm…",
+            "triggerHintMac": "⌘K",
+            "triggerHintOther": "Ctrl K",
+            "dialogLabel": "Tìm kiếm và lệnh",
+            "placeholder": "Tìm kiếm hoặc nhập lệnh…",
+            "clearQuery": "Xóa tìm kiếm",
+            "removeFilter": "Bỏ bộ lọc “{group}”",
+            "groups": {
+                "recent": "Gần đây",
+                "suggested": "Đề xuất",
+                "commands": "Lệnh",
+                "screens": "Trang",
+                "missions": "Sứ mệnh",
+                "tasks": "Tasks",
+                "agents": "Agents",
+                "works": "Công việc",
+                "ideas": "Ý tưởng",
+                "skills": "Skills",
+                "teams": "Nhóm",
+                "knowledge": "Tri thức",
+                "runs": "Lượt chạy",
+                "decisions": "Quyết định của tôi",
+                "memory": "Memory",
+                "goals": "Mục tiêu",
+                "meetings": "Cuộc họp",
+                "computers": "Máy tính",
+                "connections": "Kết nối"
+            },
+            "showAll": "Hiển thị tất cả {count} mục",
+            "filteredHeader": "{group} · hiển thị {shown} trên {total}",
+            "openFullList": "Mở trang “{group}” để xem danh sách đầy đủ",
+            "loading": "Đang tìm kiếm…",
+            "tooShort": "Tiếp tục gõ, cần ít nhất 2 ký tự.",
+            "announceResults": "{count, plural, other {# kết quả}}",
             "commands": {
+                "newMission": "Sứ mệnh mới",
+                "newIdea": "Ý tưởng mới",
+                "newWork": "Công việc mới",
+                "newTask": "Task mới",
+                "newAgent": "Agent mới",
+                "newTeam": "Nhóm mới",
+                "newSkill": "Skill mới",
+                "newGoal": "Mục tiêu mới",
+                "newMeeting": "Cuộc họp mới",
+                "openHelp": "Mở trợ giúp",
+                "keyboardShortcuts": "Phím tắt",
+                "toggleTheme": "Bật/tắt chế độ tối",
+                "collapseSidebar": "Thu gọn thanh bên",
+                "expandSidebar": "Mở rộng thanh bên",
                 "openChat": "Mở Ever SI",
-                "closeChat": "Đóng Ever SI"
+                "closeChat": "Đóng Ever SI",
+                "copyPageLink": "Sao chép liên kết đến trang này",
+                "switchWorkspace": "Chuyển không gian làm việc → {name}",
+                "switchWork": "Chuyển Work → {name}",
+                "signOut": "Đăng xuất",
+                "openAppLauncher": "Trình khởi chạy ứng dụng"
             },
             "commandAliases": {
+                "newMission": "tạo sứ mệnh, bắt đầu sứ mệnh, thêm sứ mệnh, mission",
+                "newIdea": "tạo ý tưởng, thêm ý tưởng, đề xuất ý tưởng",
+                "newWork": "tạo work, thêm work, dựng work, công việc mới, tạo công việc",
+                "newTask": "tạo task, thêm task, giao task, tạo nhiệm vụ, giao nhiệm vụ",
+                "newAgent": "tạo agent, thêm agent, thuê agent, tạo tác nhân, thêm tác nhân",
+                "newTeam": "tạo nhóm, thêm nhóm, team",
+                "newSkill": "tạo skill, thêm skill, tạo kỹ năng, thêm kỹ năng",
+                "newGoal": "tạo mục tiêu, thêm mục tiêu, đặt mục tiêu",
+                "newMeeting": "tạo cuộc họp, thêm cuộc họp, đặt lịch họp, lên lịch họp",
+                "searchWorks": "tìm works, danh sách works, lọc works, tìm công việc, danh sách công việc",
+                "openHelp": "tài liệu, hướng dẫn, hỗ trợ, help",
+                "keyboardShortcuts": "phím nóng, tổ hợp phím, trợ giúp bàn phím, shortcut, hotkey",
+                "toggleTheme": "chế độ sáng, giao diện tối, giao diện sáng, chủ đề, dark mode",
+                "collapseSidebar": "ẩn thanh bên, thu nhỏ thanh bên, ẩn menu, sidebar",
+                "expandSidebar": "hiện thanh bên, mở thanh bên, hiện menu, sidebar",
                 "openChat": "ever si, si, trò chuyện, trợ lý, chat, assistant, ask ai",
-                "closeChat": "ever si, si, ẩn trò chuyện, hide chat, chat, assistant"
+                "closeChat": "ever si, si, ẩn trò chuyện, hide chat, chat, assistant",
+                "copyPageLink": "sao chép url, chia sẻ liên kết, chia sẻ link, copy link, sao chép địa chỉ",
+                "switchWorkspace": "đổi không gian làm việc, chuyển tổ chức, đổi tổ chức",
+                "switchWork": "đổi work, đi đến work, mở work, chuyển công việc, mở công việc",
+                "signOut": "thoát, thoát tài khoản, logout, log out, sign out",
+                "openAppLauncher": "ứng dụng, danh sách ứng dụng, chuyển ứng dụng, launcher, app launcher"
             },
             "noResults": {
-                "askChat": "Hỏi Ever SI về “{query}”"
+                "title": "Không có kết quả nào cho “{query}”",
+                "hint": "Thử một từ ngắn hơn, hoặc chọn một trong các mục sau:",
+                "askChat": "Hỏi Ever SI về “{query}”",
+                "createTask": "Tạo Task từ “{query}”",
+                "openHelp": "Mở trợ giúp"
+            },
+            "banner": {
+                "partial": "Không thể tải một số kết quả. Đang hiển thị những kết quả hiện có.",
+                "timeout": "Tìm kiếm mất quá nhiều thời gian. Nhấn Enter để thử lại.",
+                "error": "Tìm kiếm hiện không khả dụng. Nhấn Enter để thử lại.",
+                "offline": "Bạn đang ngoại tuyến. Chỉ hiển thị các mục gần đây.",
+                "throttled": "Quá nhiều lượt tìm kiếm. Hãy thử lại sau giây lát."
+            },
+            "linkCopied": "Đã sao chép liên kết",
+            "linkCopyFailed": "Không thể sao chép liên kết",
+            "switchWorkspaceFailed": "Không thể chuyển không gian làm việc. Hãy thử lại.",
+            "footer": {
+                "navigate": "Di chuyển",
+                "open": "Mở",
+                "newTab": "Tab mới",
+                "filterGroup": "Lọc theo nhóm",
+                "removeFilter": "Bỏ bộ lọc",
+                "close": "Đóng"
             }
         }
     },

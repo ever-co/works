@@ -3948,13 +3948,140 @@
             }
         },
         "feed": {
+            "title": "실시간 피드",
+            "subtitle": "에이전트가 하고 있는 모든 일을 실시간으로 보여 줍니다.",
+            "refreshNote": "10초마다 새로 고침",
+            "listLabel": "실시간 피드 항목",
+            "loadOlder": "이전 항목 불러오기",
+            "loadingOlder": "이전 활동을 불러오는 중…",
+            "loadOlderFailed": "이전 활동을 불러오지 못했습니다.",
+            "retryOlder": "다시 시도",
+            "filters": {
+                "agentsLabel": "에이전트:",
+                "kindsLabel": "종류:",
+                "allAgents": "전체",
+                "moreAgents": "+{count}개 더",
+                "onlyFailed": "실패만",
+                "failedInView": "{count, plural, other {실패 #건}} 불러옴",
+                "clearFilters": "필터 지우기",
+                "agentLimit": "한 번에 최대 20개의 에이전트를 지켜볼 수 있습니다. 다른 에이전트를 추가하려면 하나를 선택 해제하세요.",
+                "agentsGroup": "에이전트별 필터",
+                "kindsGroup": "종류별 필터"
+            },
+            "agentPicker": {
+                "title": "에이전트 지켜보기",
+                "search": "에이전트 검색",
+                "selectedCount": "20개 중 {selected}개 선택됨",
+                "clearAll": "모두 선택 해제",
+                "done": "완료",
+                "noMatches": "검색과 일치하는 에이전트가 없습니다.",
+                "entryCount": "{count, plural, other {항목 #개}}"
+            },
+            "kinds": {
+                "work": "업무",
+                "decision": "결정",
+                "delivery": "결과물",
+                "problem": "문제",
+                "system": "시스템"
+            },
+            "actors": {
+                "you": "나",
+                "unknownAgent": "삭제된 에이전트",
+                "external": "외부 소스",
+                "system": "Ever Works"
+            },
+            "empty": {
+                "title": "아직 아무 일도 없었습니다",
+                "body": "에이전트가 일을 맡거나, 실행을 완료하거나, 문서를 게시하거나, 내 결정이 필요할 때 여기에 실시간으로 표시됩니다.",
+                "createAgent": "에이전트 만들기",
+                "startMission": "미션 시작"
+            },
+            "emptyFiltered": {
+                "title": "선택한 에이전트의 활동이 없습니다",
+                "titleGeneric": "이 필터와 일치하는 항목이 없습니다",
+                "body": "최근 90일 동안 일치하는 항목이 없었습니다. 새 활동은 발생하는 대로 계속 여기에 표시됩니다."
+            },
+            "error": {
+                "title": "피드를 불러오지 못했습니다",
+                "body": "사라진 것은 없습니다. 모든 항목은 활동 로그에 그대로 있습니다.",
+                "retry": "다시 시도",
+                "openActivityLog": "활동 로그 열기"
+            },
+            "end": {
+                "title": "최근 90일의 내용은 여기까지입니다",
+                "pageCapTitle": "이번 방문에서는 여기까지만 거슬러 올라갈 수 있습니다",
+                "body": "더 오래된 기록은 활동 로그에 있습니다.",
+                "openActivityLog": "활동 로그 열기"
+            },
+            "time": {
+                "justNow": "방금",
+                "minutesAgo": "{count}분 전",
+                "hoursAgo": "{count}시간 전",
+                "yesterdayAt": "어제 {time}",
+                "withinWeek": "{weekday} {time}",
+                "absolute": "{date}"
+            },
             "narration": {
-                "agentArchived": "<b>{actor}</b> 보관됨",
-                "agentDeleted": "<b>{actor}</b> 삭제됨",
-                "missionNothingToFile": "<b>{actor}</b>이(가) 오늘 미션의 App Works 또는 Repository Works에 등록할 새 항목을 찾지 못했습니다",
-                "taskBlockerAdded": "<b>{actor}</b> · 작업에 차단 요소 추가됨",
-                "taskBlockerRemoved": "<b>{actor}</b> · 작업의 차단 요소 제거됨",
-                "appSpecNewerAccepted": "<b>{actor}</b>이(가) {hasVersion, select, yes {버전 {version} App spec 파일} other {더 새로운 App spec 파일}}을 읽힌 그대로 승인했습니다{hasWork, select, yes { (“{work}”)} other {}}"
+                "fallback": "<b>{actor}</b> · {action}",
+                "agentRunStarted": "<b>{actor}</b> · 실행 시작함",
+                "agentRunCompleted": "<b>{actor}</b> · 실행 완료함",
+                "agentRunFailed": "<b>{actor}</b> · 실행 실패",
+                "agentRunCancelled": "<b>{actor}</b> · 실행 취소됨",
+                "agentRunTriggered": "<b>{actor}</b> · 지금 실행하라는 요청을 받음",
+                "agentHeartbeatStarted": "<b>{actor}</b> · 하트비트 실행 시작함",
+                "agentHeartbeatCompleted": "<b>{actor}</b> · 하트비트 실행 완료함",
+                "agentHeartbeatFailed": "<b>{actor}</b> · 하트비트 실행 실패",
+                "agentCreated": "<b>{actor}</b> · 생성됨",
+                "agentArchived": "<b>{actor}</b> · 보관됨",
+                "agentDeleted": "<b>{actor}</b> · 삭제됨",
+                "agentPaused": "<b>{actor}</b> · 일시중지됨",
+                "agentResumed": "<b>{actor}</b> · 재개됨",
+                "agentBudgetExceeded": "<b>{actor}</b> · 예산 한도에 도달함",
+                "agentFileEdited": "<b>{actor}</b> · {hasSubject, select, yes {에이전트 파일 “{subject}”} other {에이전트 파일}} 편집함",
+                "agentFileEditRejected": "<b>{actor}</b> · 다른 곳에서 변경되어 {hasSubject, select, yes {에이전트 파일 “{subject}”} other {에이전트 파일}} 저장하지 못함",
+                "agentTaskAssigned": "<b>{actor}</b> · 작업 할당받음",
+                "missionCreated": "<b>{actor}</b> · {hasSubject, select, yes {미션 “{subject}”} other {미션}} 생성함",
+                "missionCompleted": "<b>{actor}</b> · {hasSubject, select, yes {미션 “{subject}”} other {미션}} 완료함",
+                "missionFailed": "<b>{actor}</b> · 미션 실행하지 못함",
+                "missionPaused": "<b>{actor}</b> · {hasSubject, select, yes {미션 “{subject}”} other {미션}} 일시중지함",
+                "missionResumed": "<b>{actor}</b> · {hasSubject, select, yes {미션 “{subject}”} other {미션}} 재개함",
+                "missionTick": "<b>{actor}</b> · 미션 틱 실행함{hasCount, select, yes {, {count, plural, =0 {생성한 아이디어 없음} other {아이디어 #개 생성함}}} other {}}",
+                "missionTickCapped": "<b>{actor}</b> · 한도에 도달하여 미션 틱 보류함",
+                "missionNothingToFile": "<b>{actor}</b> · 오늘 미션의 App Works 또는 Repository Works에 등록할 새 항목을 찾지 못함",
+                "taskCreated": "<b>{actor}</b> · {hasSubject, select, yes {작업 “{subject}”} other {작업}} 생성함",
+                "taskAssigned": "<b>{actor}</b> · 작업 할당함",
+                "taskBlockerAdded": "<b>{actor}</b> · 작업에 차단 요소 추가함",
+                "taskBlockerRemoved": "<b>{actor}</b> · 작업의 차단 요소 제거함",
+                "taskTransitioned": "<b>{actor}</b> · 작업을 {to, select, backlog {대기열} todo {할 일} in_progress {진행 중} in_review {검토 중} blocked {차단됨} done {완료됨} cancelled {취소됨} other {새로운}} 상태로 이동함",
+                "taskCommented": "<b>{actor}</b> · 작업에 댓글 작성함",
+                "taskCompleted": "<b>{actor}</b> · 작업 완료함",
+                "taskMerged": "<b>{actor}</b> · 작업의 {hasPrNumber, select, yes {풀 리퀘스트 #{prNumber}} other {풀 리퀘스트}} 병합함",
+                "taskMergeRefused": "<b>{actor}</b> · {hasPrNumber, select, yes {풀 리퀘스트 #{prNumber}} other {풀 리퀘스트}} 병합이 허용되지 않음",
+                "taskRecurrenceFired": "<b>{actor}</b> · 반복 작업의 다음 회차 생성함",
+                "goalLoopStarted": "<b>{actor}</b> · 목표를 향해 일하기 시작함",
+                "goalLoopCompleted": "<b>{actor}</b> · 목표 달성함",
+                "goalIterationDispatched": "<b>{actor}</b> · 목표의 {hasIteration, select, yes {{iteration}번째 반복} other {다음 반복}} 시작함",
+                "goalLimitTripped": "<b>{actor}</b> · 한도에 도달하여 목표 중지함",
+                "ideaGenerated": "<b>{actor}</b> · {hasCount, select, yes {{count, plural, =0 {생성한 아이디어 없음} other {아이디어 #개 생성함}}} other {새 아이디어 생성함}}",
+                "ideaAccepted": "<b>{actor}</b> · 아이디어 수락함",
+                "ideaFailed": "<b>{actor}</b> · 아이디어 빌드하지 못함",
+                "skillInvoked": "<b>{actor}</b> · {hasSubject, select, yes {기술 “{subject}”} other {기술}} 사용함",
+                "skillInstalled": "<b>{actor}</b> · 기술 설치함",
+                "skillAttachedToAgent": "<b>{actor}</b> · 에이전트에 기술 부여함",
+                "inboxItemCreated": "<b>{actor}</b> · 내 결정이 필요함",
+                "inboxItemAnswered": "<b>{actor}</b> · 결정 요청에 응답함",
+                "kbDocumentCreated": "<b>{actor}</b> · 지식 베이스에 {hasSubject, select, yes {“{subject}”} other {문서}} 추가함",
+                "kbDocumentUpdated": "<b>{actor}</b> · 지식 베이스의 {hasSubject, select, yes {“{subject}”} other {문서}} 업데이트함",
+                "kbReembedCompleted": "<b>{actor}</b> · 지식 베이스 검색 인덱스 새로 고침함",
+                "gitPushed": "<b>{actor}</b> · {hasSubject, select, yes {{subject}} other {리포지토리}}에 푸시함",
+                "gitCommitted": "<b>{actor}</b> · {hasSubject, select, yes {{subject}} other {리포지토리}}에 커밋함",
+                "gitMerged": "<b>{actor}</b> · {hasSubject, select, yes {{subject}} other {리포지토리}}의 풀 리퀘스트 병합함",
+                "externalEventIngested": "<b>{actor}</b> · {hasSubject, select, yes {“{subject}” 이벤트} other {이벤트}} 보냄",
+                "scheduleExecuted": "<b>{actor}</b> · 예약된 업데이트 실행함{hasWork, select, yes { (“{work}”)} other {}}",
+                "deploymentCompleted": "<b>{actor}</b> · {hasWork, select, yes {“{work}”} other {Work}} {status, select, pending {배포를 대기열에 추가함} in_progress {배포 시작함} failed {배포하지 못함} cancelled {배포 중지함} other {배포함}}",
+                "generationCompleted": "<b>{actor}</b> · {hasWork, select, yes {“{work}”} other {Work}} {status, select, pending {생성을 대기열에 추가함} in_progress {생성 시작함} failed {생성하지 못함} cancelled {생성 중지함} other {생성 완료함}}",
+                "memoryFolderSynced": "<b>{actor}</b> · {hasSubject, select, yes {Memory 폴더 “{subject}”} other {Memory 폴더}} 동기화함",
+                "appSpecNewerAccepted": "<b>{actor}</b> · {hasVersion, select, yes {버전 {version} 앱 스펙 파일} other {더 새로운 앱 스펙 파일}}을 읽힌 그대로 수락함{hasWork, select, yes { (“{work}”)} other {}}"
             }
         },
         "works": {
@@ -13093,6 +13220,104 @@
                 }
             }
         },
+        "home": {
+            "composer": {
+                "label": "에이전트에게 일 맡기기",
+                "send": "보내기"
+            },
+            "needsYou": {
+                "title": "조치 필요",
+                "overdue": "3일 넘게 대기 중: {count}건",
+                "openAll": "모두 열기({count})",
+                "moreWaiting": "{count}건 더 대기 중",
+                "kinds": {
+                    "approval": "승인",
+                    "question": "질문",
+                    "escalation": "에스컬레이션"
+                },
+                "waitingMinutes": "{count}분 대기",
+                "waitingHours": "{count}시간 대기",
+                "waitingDays": "{count}일 대기",
+                "blocking": "일이 막혀 있음",
+                "open": "열기",
+                "emptyTitle": "지금 조치가 필요한 항목이 없습니다.",
+                "emptyBody": "에이전트가 스스로 결정할 수 없는 일이 있으면 알려 드립니다."
+            },
+            "glance": {
+                "needsYou": "조치 필요",
+                "workingNow": "지금 작업 중",
+                "doneToday": "오늘 완료",
+                "failedToday": "오늘 실패"
+            },
+            "thisWeek": {
+                "title": "이번 주",
+                "window": "최근 7일({scope})",
+                "personalScope": "개인",
+                "organizationScope": "이 조직",
+                "runs": "{count, plural, other {실행 #회}} · 실행당 평균 {avg}",
+                "noAverage": "—",
+                "capBar": "이번 청구 기간: 계정 전체 한도의 {percent}%",
+                "capScopeNote": "한도는 모든 조직에 걸쳐 적용됩니다.",
+                "manageDescription": "계정 전체 지출을 엽니다",
+                "blocked": "새 실행이 차단되었습니다.",
+                "overage": "초과 사용이 허용됩니다.",
+                "noCap": "지출 한도가 설정되지 않았습니다.",
+                "setCap": "한도 설정",
+                "manage": "지출 관리"
+            },
+            "workingNow": {
+                "title": "지금 작업 중({count})",
+                "heading": "지금 작업 중",
+                "fallback": "작업 중…",
+                "elapsedMinutes": "{minutes}분",
+                "elapsedHours": "{hours}시간 {minutes}분",
+                "longRun": "긴 실행",
+                "stillGoing": "아직 진행 중",
+                "seeAll": "모든 실행 보기",
+                "seeAllCount": "모든 실행 보기({count})",
+                "empty": "지금 작업 중인 에이전트가 없습니다.",
+                "emptyAction": "일 맡기기",
+                "unknownAgent": "에이전트"
+            },
+            "recentActivity": {
+                "title": "최근 활동",
+                "openFeed": "피드 열기",
+                "empty": "아직 아무 일도 없었습니다."
+            },
+            "block": {
+                "errorTitle": "{block}을 불러오지 못했습니다.",
+                "retry": "다시 시도",
+                "loading": "불러오는 중",
+                "names": {
+                    "needsYou": "조치가 필요한 항목",
+                    "glance": "오늘의 요약",
+                    "today": "오늘 일정",
+                    "thisWeek": "이번 주 지출",
+                    "workingNow": "지금 작업 중인 에이전트 목록",
+                    "recentActivity": "최근 활동"
+                }
+            },
+            "summaryError": {
+                "title": "아침 보고서를 불러오지 못했습니다.",
+                "body": "모든 것이 계속 실행 중입니다. 지금 이 화면에서 볼 수 없을 뿐입니다.",
+                "action": "다시 시도"
+            },
+            "firstRun": {
+                "title": "아직 아무것도 없습니다.",
+                "body": "에이전트가 일을 시작하면 아침 보고서가 여기에 도착합니다: 조치가 필요한 일, 실행된 일, 들어간 비용.",
+                "action": "첫 에이전트 설정"
+            },
+            "workspace": {
+                "title": "내 워크스페이스",
+                "today": "오늘",
+                "all": "전체"
+            },
+            "more": {
+                "title": "기타",
+                "show": "더 보기",
+                "hide": "간단히 보기"
+            }
+        },
         "agentsChartPage": {
             "title": "Agents Chart",
             "subtitle": "How your Agents are organized — teams and reporting lines, without human members.",
@@ -13152,16 +13377,111 @@
             "confirm": "로그아웃"
         },
         "commandPalette": {
+            "trigger": "검색…",
+            "triggerHintMac": "⌘K",
+            "triggerHintOther": "Ctrl K",
+            "dialogLabel": "검색 및 명령",
+            "placeholder": "검색하거나 명령을 입력하세요…",
+            "clearQuery": "검색 지우기",
+            "removeFilter": "“{group}” 필터 제거",
+            "groups": {
+                "recent": "최근",
+                "suggested": "추천",
+                "commands": "명령",
+                "screens": "화면",
+                "missions": "미션",
+                "tasks": "작업",
+                "agents": "에이전트",
+                "works": "워크",
+                "ideas": "아이디어",
+                "skills": "기술",
+                "teams": "팀",
+                "knowledge": "지식",
+                "runs": "실행 기록",
+                "decisions": "내 결정",
+                "memory": "Memory",
+                "goals": "목표",
+                "meetings": "회의",
+                "computers": "컴퓨터",
+                "connections": "연결"
+            },
+            "showAll": "{count}개 모두 표시",
+            "filteredHeader": "{group} · {total}개 중 {shown}개 표시",
+            "openFullList": "“{group}” 화면을 열어 전체 목록 보기",
+            "loading": "검색 중…",
+            "tooShort": "계속 입력하세요. 최소 2자가 필요합니다.",
+            "announceResults": "{count, plural, other {결과 #개}}",
             "commands": {
+                "newMission": "새 미션",
+                "newIdea": "새 아이디어",
+                "newWork": "새 워크",
+                "newTask": "새 작업",
+                "newAgent": "새 에이전트",
+                "newTeam": "새 팀",
+                "newSkill": "새 기술",
+                "newGoal": "새 목표",
+                "newMeeting": "새 회의",
+                "openHelp": "도움말 열기",
+                "keyboardShortcuts": "키보드 단축키",
+                "toggleTheme": "다크 모드 전환",
+                "collapseSidebar": "사이드바 축소",
+                "expandSidebar": "사이드바 확장",
                 "openChat": "Ever SI 열기",
-                "closeChat": "Ever SI 닫기"
+                "closeChat": "Ever SI 닫기",
+                "copyPageLink": "이 페이지의 링크 복사",
+                "switchWorkspace": "워크스페이스 전환 → {name}",
+                "switchWork": "Work 전환 → {name}",
+                "signOut": "로그아웃",
+                "openAppLauncher": "앱 런처"
             },
             "commandAliases": {
+                "newMission": "미션 만들기, 미션 생성, 미션 시작, 미션 추가",
+                "newIdea": "아이디어 만들기, 아이디어 추가, 아이디어 제안",
+                "newWork": "work 만들기, work 추가, work 구축, 새 워크, 워크 만들기",
+                "newTask": "작업 만들기, 작업 추가, 작업 할당, 태스크",
+                "newAgent": "에이전트 만들기, 에이전트 추가, 에이전트 고용",
+                "newTeam": "팀 만들기, 팀 추가, 팀 생성",
+                "newSkill": "기술 만들기, 기술 추가, 스킬 만들기, 스킬 추가",
+                "newGoal": "목표 만들기, 목표 추가, 목표 설정",
+                "newMeeting": "회의 만들기, 회의 추가, 회의 예약, 미팅",
+                "searchWorks": "works 찾기, works 목록, works 필터, 워크 찾기, 워크 목록",
+                "openHelp": "문서, 사용법, 설명서, 고객 지원, help",
+                "keyboardShortcuts": "바로 가기 키, 핫키, 키보드 도움말, 쇼트컷",
+                "toggleTheme": "라이트 모드, 테마, 야간 모드, 어두운 모드, dark mode",
+                "collapseSidebar": "사이드바 숨기기, 사이드바 접기, 사이드바 최소화, 메뉴 숨기기",
+                "expandSidebar": "사이드바 표시, 사이드바 열기, 사이드바 펼치기, 메뉴 표시",
                 "openChat": "ever si, si, 채팅, 어시스턴트, chat, assistant, ask ai",
-                "closeChat": "ever si, si, 채팅 숨기기, hide chat, chat, assistant"
+                "closeChat": "ever si, si, 채팅 숨기기, hide chat, chat, assistant",
+                "copyPageLink": "url 복사, 링크 공유, 주소 복사, 페이지 공유",
+                "switchWorkspace": "워크스페이스 변경, 조직 전환, 조직 변경",
+                "switchWork": "work 변경, work 이동, work 열기, 워크 전환, 워크 열기",
+                "signOut": "로그오프, 사인아웃, logout, log out",
+                "openAppLauncher": "런처, 앱 목록, 앱 전환, app launcher"
             },
             "noResults": {
-                "askChat": "“{query}”에 대해 Ever SI에게 질문"
+                "title": "“{query}”에 대한 일치 항목이 없습니다",
+                "hint": "더 짧은 단어로 검색하거나 다음 중 하나를 선택하세요:",
+                "askChat": "“{query}”에 대해 Ever SI에게 질문",
+                "createTask": "“{query}” 내용으로 작업 만들기",
+                "openHelp": "도움말 열기"
+            },
+            "banner": {
+                "partial": "일부 결과를 불러올 수 없습니다. 불러온 결과를 표시합니다.",
+                "timeout": "검색 시간이 너무 오래 걸렸습니다. Enter를 눌러 다시 시도하세요.",
+                "error": "지금은 검색을 사용할 수 없습니다. Enter를 눌러 다시 시도하세요.",
+                "offline": "오프라인 상태입니다. 최근 항목만 표시합니다.",
+                "throttled": "검색 횟수가 너무 많습니다. 잠시 후 다시 시도하세요."
+            },
+            "linkCopied": "링크가 복사됨",
+            "linkCopyFailed": "링크를 복사할 수 없습니다",
+            "switchWorkspaceFailed": "워크스페이스를 전환할 수 없습니다. 다시 시도하세요.",
+            "footer": {
+                "navigate": "이동",
+                "open": "열기",
+                "newTab": "새 탭",
+                "filterGroup": "그룹 필터",
+                "removeFilter": "필터 제거",
+                "close": "닫기"
             }
         }
     },

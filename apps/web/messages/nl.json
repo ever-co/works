@@ -3948,13 +3948,140 @@
             }
         },
         "feed": {
+            "title": "Livefeed",
+            "subtitle": "Alles wat je agents doen, terwijl het gebeurt.",
+            "refreshNote": "Wordt elke 10 seconden vernieuwd",
+            "listLabel": "Items in de Livefeed",
+            "loadOlder": "Oudere laden",
+            "loadingOlder": "Oudere activiteit laden…",
+            "loadOlderFailed": "Oudere activiteit kon niet worden geladen.",
+            "retryOlder": "Opnieuw proberen",
+            "filters": {
+                "agentsLabel": "Agenten:",
+                "kindsLabel": "Soorten:",
+                "allAgents": "Alle",
+                "moreAgents": "+{count} meer",
+                "onlyFailed": "Alleen mislukte",
+                "failedInView": "{count, plural, one {# mislukking} other {# mislukkingen}} geladen",
+                "clearFilters": "Filters wissen",
+                "agentLimit": "Je kunt maximaal 20 agents tegelijk volgen. Deselecteer er een om een andere toe te voegen.",
+                "agentsGroup": "Filteren op agent",
+                "kindsGroup": "Filteren op soort"
+            },
+            "agentPicker": {
+                "title": "Agents volgen",
+                "search": "Agents zoeken",
+                "selectedCount": "{selected} van 20 geselecteerd",
+                "clearAll": "Alles deselecteren",
+                "done": "Klaar",
+                "noMatches": "Geen agents gevonden voor je zoekopdracht.",
+                "entryCount": "{count, plural, one {# item} other {# items}}"
+            },
+            "kinds": {
+                "work": "werk",
+                "decision": "beslissing",
+                "delivery": "oplevering",
+                "problem": "probleem",
+                "system": "systeem"
+            },
+            "actors": {
+                "you": "Jij",
+                "unknownAgent": "Een verwijderde agent",
+                "external": "Een externe bron",
+                "system": "Ever Works"
+            },
+            "empty": {
+                "title": "Er is nog niets gebeurd",
+                "body": "Als je agents werk oppakken, een run afronden, een document publiceren of een beslissing van je nodig hebben, verschijnt dat hier: live.",
+                "createAgent": "Een agent aanmaken",
+                "startMission": "Een missie starten"
+            },
+            "emptyFiltered": {
+                "title": "Geen activiteit van de agents die je hebt gekozen",
+                "titleGeneric": "Niets komt overeen met deze filters",
+                "body": "Er was de afgelopen 90 dagen niets dat overeenkwam. Nieuwe activiteit verschijnt hier nog steeds zodra die plaatsvindt."
+            },
+            "error": {
+                "title": "We konden de feed niet laden",
+                "body": "Er is niets verloren gegaan: alle items staan nog in je Activiteitenlogboek.",
+                "retry": "Opnieuw proberen",
+                "openActivityLog": "Activiteitenlogboek openen"
+            },
+            "end": {
+                "title": "Dat waren de afgelopen 90 dagen",
+                "pageCapTitle": "Verder terug gaat het tijdens dit bezoek niet",
+                "body": "Oudere items vind je in je Activiteitenlogboek.",
+                "openActivityLog": "Activiteitenlogboek openen"
+            },
+            "time": {
+                "justNow": "zojuist",
+                "minutesAgo": "{count} min geleden",
+                "hoursAgo": "{count} u geleden",
+                "yesterdayAt": "Gisteren {time}",
+                "withinWeek": "{weekday} {time}",
+                "absolute": "{date}"
+            },
             "narration": {
-                "agentArchived": "<b>{actor}</b> is gearchiveerd",
-                "agentDeleted": "<b>{actor}</b> is verwijderd",
-                "missionNothingToFile": "<b>{actor}</b> vond vandaag niets nieuws om aan te maken op de App Works of Repository Works van een Missie",
-                "taskBlockerAdded": "<b>{actor}</b> heeft een blokkade aan een taak toegevoegd",
-                "taskBlockerRemoved": "<b>{actor}</b> heeft een blokkade van een taak verwijderd",
-                "appSpecNewerAccepted": "<b>{actor}</b> heeft {hasVersion, select, yes {een App spec-bestand van versie {version}} other {een nieuwer App spec-bestand}} geaccepteerd zoals het wordt gelezen{hasWork, select, yes { voor “{work}”} other {}}"
+                "fallback": "<b>{actor}</b> · {action}",
+                "agentRunStarted": "<b>{actor}</b>: run gestart",
+                "agentRunCompleted": "<b>{actor}</b>: run voltooid",
+                "agentRunFailed": "<b>{actor}</b>: run mislukt",
+                "agentRunCancelled": "<b>{actor}</b>: run geannuleerd",
+                "agentRunTriggered": "<b>{actor}</b>: verzoek ontvangen om nu te draaien",
+                "agentHeartbeatStarted": "<b>{actor}</b>: heartbeat-run gestart",
+                "agentHeartbeatCompleted": "<b>{actor}</b>: heartbeat-run voltooid",
+                "agentHeartbeatFailed": "<b>{actor}</b>: heartbeat-run mislukt",
+                "agentCreated": "<b>{actor}</b>: deze agent is gemaakt",
+                "agentArchived": "<b>{actor}</b>: deze agent is gearchiveerd",
+                "agentDeleted": "<b>{actor}</b>: deze agent is verwijderd",
+                "agentPaused": "<b>{actor}</b>: deze agent is gepauzeerd",
+                "agentResumed": "<b>{actor}</b>: deze agent is hervat",
+                "agentBudgetExceeded": "<b>{actor}</b>: eigen budgetlimiet bereikt",
+                "agentFileEdited": "<b>{actor}</b>: {hasSubject, select, yes {agentbestand “{subject}”} other {agentbestand}} bewerkt",
+                "agentFileEditRejected": "<b>{actor}</b>: {hasSubject, select, yes {agentbestand “{subject}”} other {agentbestand}} kon niet worden opgeslagen omdat het elders is gewijzigd",
+                "agentTaskAssigned": "<b>{actor}</b>: taak toegewezen aan deze agent",
+                "missionCreated": "<b>{actor}</b>: {hasSubject, select, yes {missie “{subject}”} other {missie}} gemaakt",
+                "missionCompleted": "<b>{actor}</b>: {hasSubject, select, yes {missie “{subject}”} other {missie}} voltooid",
+                "missionFailed": "<b>{actor}</b>: missie kon niet worden uitgevoerd",
+                "missionPaused": "<b>{actor}</b>: {hasSubject, select, yes {missie “{subject}”} other {missie}} gepauzeerd",
+                "missionResumed": "<b>{actor}</b>: {hasSubject, select, yes {missie “{subject}”} other {missie}} hervat",
+                "missionTick": "<b>{actor}</b>: missiecyclus uitgevoerd{hasCount, select, yes { en {count, plural, =0 {geen ideeën} one {# idee} other {# ideeën}} gemaakt} other {}}",
+                "missionTickCapped": "<b>{actor}</b>: missiecyclus tegengehouden bij de limiet",
+                "missionNothingToFile": "<b>{actor}</b>: vandaag niets nieuws gevonden om aan te maken op de App Works of Repository Works van een missie",
+                "taskCreated": "<b>{actor}</b>: {hasSubject, select, yes {taak “{subject}”} other {taak}} gemaakt",
+                "taskAssigned": "<b>{actor}</b>: taak toegewezen",
+                "taskBlockerAdded": "<b>{actor}</b>: blokkade toegevoegd aan een taak",
+                "taskBlockerRemoved": "<b>{actor}</b>: blokkade verwijderd van een taak",
+                "taskTransitioned": "<b>{actor}</b>: taak verplaatst naar {to, select, backlog {“Backlog”} todo {“Te doen”} in_progress {“In uitvoering”} in_review {“In review”} blocked {“Geblokkeerd”} done {“Klaar”} cancelled {“Geannuleerd”} other {een nieuwe status}}",
+                "taskCommented": "<b>{actor}</b>: opmerking toegevoegd aan een taak",
+                "taskCompleted": "<b>{actor}</b>: taak voltooid",
+                "taskMerged": "<b>{actor}</b>: {hasPrNumber, select, yes {pull request #{prNumber}} other {pull request}} samengevoegd voor een taak",
+                "taskMergeRefused": "<b>{actor}</b>: samenvoegen van {hasPrNumber, select, yes {pull request #{prNumber}} other {een pull request}} niet toegestaan",
+                "taskRecurrenceFired": "<b>{actor}</b>: volgende herhaling van een terugkerende taak gemaakt",
+                "goalLoopStarted": "<b>{actor}</b>: werk aan een doel gestart",
+                "goalLoopCompleted": "<b>{actor}</b>: doel bereikt",
+                "goalIterationDispatched": "<b>{actor}</b>: {hasIteration, select, yes {iteratie {iteration}} other {volgende iteratie}} van een doel opgepakt",
+                "goalLimitTripped": "<b>{actor}</b>: doel gestopt bij de limiet",
+                "ideaGenerated": "<b>{actor}</b>: {hasCount, select, yes {{count, plural, =0 {geen ideeën} one {# idee} other {# ideeën}}} other {nieuwe ideeën}} gegenereerd",
+                "ideaAccepted": "<b>{actor}</b>: idee geaccepteerd",
+                "ideaFailed": "<b>{actor}</b>: idee kon niet worden gebouwd",
+                "skillInvoked": "<b>{actor}</b>: {hasSubject, select, yes {vaardigheid “{subject}”} other {vaardigheid}} gebruikt",
+                "skillInstalled": "<b>{actor}</b>: vaardigheid geïnstalleerd",
+                "skillAttachedToAgent": "<b>{actor}</b>: vaardigheid aan een agent gegeven",
+                "inboxItemCreated": "<b>{actor}</b>: beslissing van jou nodig",
+                "inboxItemAnswered": "<b>{actor}</b>: beslissing genomen",
+                "kbDocumentCreated": "<b>{actor}</b>: {hasSubject, select, yes {“{subject}”} other {document}} toegevoegd aan de kennisbank",
+                "kbDocumentUpdated": "<b>{actor}</b>: {hasSubject, select, yes {“{subject}”} other {document}} bijgewerkt in de kennisbank",
+                "kbReembedCompleted": "<b>{actor}</b>: zoekindex van de kennisbank vernieuwd",
+                "gitPushed": "<b>{actor}</b>: push naar {hasSubject, select, yes {{subject}} other {een repository}}",
+                "gitCommitted": "<b>{actor}</b>: commit in {hasSubject, select, yes {{subject}} other {een repository}}",
+                "gitMerged": "<b>{actor}</b>: pull request samengevoegd in {hasSubject, select, yes {{subject}} other {een repository}}",
+                "externalEventIngested": "<b>{actor}</b>: {hasSubject, select, yes {gebeurtenis “{subject}”} other {gebeurtenis}} verzonden",
+                "scheduleExecuted": "<b>{actor}</b>: geplande update uitgevoerd{hasWork, select, yes { voor “{work}”} other {}}",
+                "deploymentCompleted": "<b>{actor}</b>: implementatie van {hasWork, select, yes {“{work}”} other {een Work}} {status, select, pending {in de wachtrij gezet} in_progress {gestart} failed {mislukt} cancelled {gestopt} other {voltooid}}",
+                "generationCompleted": "<b>{actor}</b>: generatie van {hasWork, select, yes {“{work}”} other {een Work}} {status, select, pending {in de wachtrij gezet} in_progress {gestart} failed {mislukt} cancelled {gestopt} other {voltooid}}",
+                "memoryFolderSynced": "<b>{actor}</b>: {hasSubject, select, yes {Memory-map “{subject}”} other {Memory-map}} gesynchroniseerd",
+                "appSpecNewerAccepted": "<b>{actor}</b>: {hasVersion, select, yes {App-spec-bestand van versie {version}} other {nieuwer App-spec-bestand}}{hasWork, select, yes { voor “{work}”} other {}} geaccepteerd zoals het wordt gelezen"
             }
         },
         "works": {
@@ -13093,6 +13220,104 @@
                 }
             }
         },
+        "home": {
+            "composer": {
+                "label": "Geef je agents iets te doen",
+                "send": "Verzenden"
+            },
+            "needsYou": {
+                "title": "Jij bent aan zet",
+                "overdue": "langer dan 3 dagen wachtend: {count}",
+                "openAll": "Alles openen ({count})",
+                "moreWaiting": "Ook nog wachtend: {count}",
+                "kinds": {
+                    "approval": "Goedkeuring",
+                    "question": "Vraag",
+                    "escalation": "Escalatie"
+                },
+                "waitingMinutes": "wacht al {count} min",
+                "waitingHours": "wacht al {count} u",
+                "waitingDays": "wacht al {count} d",
+                "blocking": "houdt werk tegen",
+                "open": "Openen",
+                "emptyTitle": "Er wacht nu niets op je.",
+                "emptyBody": "Je agents leggen je alles voor wat ze niet zelf kunnen beslissen."
+            },
+            "glance": {
+                "needsYou": "wachtend op jou",
+                "workingNow": "nu aan het werk",
+                "doneToday": "vandaag voltooid",
+                "failedToday": "vandaag mislukt"
+            },
+            "thisWeek": {
+                "title": "Deze week",
+                "window": "afgelopen 7 dagen in {scope}",
+                "personalScope": "je persoonlijke account",
+                "organizationScope": "deze organisatie",
+                "runs": "{count, plural, one {# run} other {# runs}} · gemiddeld {avg} per run",
+                "noAverage": "—",
+                "capBar": "{percent}% van de limiet voor je hele account in deze factureringsperiode",
+                "capScopeNote": "De limiet geldt voor al je organisaties samen.",
+                "manageDescription": "Opent de uitgaven van je hele account",
+                "blocked": "Nieuwe runs zijn geblokkeerd.",
+                "overage": "Overschrijding is toegestaan.",
+                "noCap": "Geen uitgavenlimiet ingesteld.",
+                "setCap": "Limiet instellen",
+                "manage": "Uitgaven beheren"
+            },
+            "workingNow": {
+                "title": "Nu aan het werk ({count})",
+                "heading": "Nu aan het werk",
+                "fallback": "Bezig…",
+                "elapsedMinutes": "{minutes} min",
+                "elapsedHours": "{hours} u {minutes} min",
+                "longRun": "lange run",
+                "stillGoing": "nog steeds bezig",
+                "seeAll": "Alle runs bekijken",
+                "seeAllCount": "Alle runs bekijken ({count})",
+                "empty": "Er is nu niemand aan het werk.",
+                "emptyAction": "Werk uitdelen",
+                "unknownAgent": "Een agent"
+            },
+            "recentActivity": {
+                "title": "Recente activiteit",
+                "openFeed": "Feed openen",
+                "empty": "Er is nog niets gebeurd."
+            },
+            "block": {
+                "errorTitle": "Kon {block} niet laden.",
+                "retry": "Opnieuw",
+                "loading": "Laden",
+                "names": {
+                    "needsYou": "wat op je wacht",
+                    "glance": "het overzicht van vandaag",
+                    "today": "de planning van vandaag",
+                    "thisWeek": "de uitgaven van deze week",
+                    "workingNow": "wie er nu aan het werk is",
+                    "recentActivity": "de recente activiteit"
+                }
+            },
+            "summaryError": {
+                "title": "We konden je ochtendrapport niet laden.",
+                "body": "Alles draait gewoon door: alleen dit scherm kan het nu niet weergeven.",
+                "action": "Opnieuw proberen"
+            },
+            "firstRun": {
+                "title": "Nog niets.",
+                "body": "Zodra je agents aan het werk gaan, verschijnt hier het ochtendrapport: wat op je wacht, wat er is uitgevoerd, wat het heeft gekost.",
+                "action": "Je eerste agent instellen"
+            },
+            "workspace": {
+                "title": "Je werkruimte",
+                "today": "Vandaag",
+                "all": "Alles"
+            },
+            "more": {
+                "title": "Meer",
+                "show": "Meer tonen",
+                "hide": "Minder tonen"
+            }
+        },
         "agentsChartPage": {
             "title": "Agents Chart",
             "subtitle": "How your Agents are organized — teams and reporting lines, without human members.",
@@ -13152,16 +13377,111 @@
             "confirm": "Afmelden"
         },
         "commandPalette": {
+            "trigger": "Zoeken…",
+            "triggerHintMac": "⌘K",
+            "triggerHintOther": "Ctrl K",
+            "dialogLabel": "Zoeken en opdrachten",
+            "placeholder": "Zoek of typ een opdracht…",
+            "clearQuery": "Zoekopdracht wissen",
+            "removeFilter": "Filter “{group}” verwijderen",
+            "groups": {
+                "recent": "Recent",
+                "suggested": "Suggesties",
+                "commands": "Opdrachten",
+                "screens": "Pagina's",
+                "missions": "Missies",
+                "tasks": "Taken",
+                "agents": "Agenten",
+                "works": "Werken",
+                "ideas": "Ideeën",
+                "skills": "Vaardigheden",
+                "teams": "Teams",
+                "knowledge": "Kennis",
+                "runs": "Runs",
+                "decisions": "Mijn beslissingen",
+                "memory": "Memory",
+                "goals": "Doelen",
+                "meetings": "Vergaderingen",
+                "computers": "Computers",
+                "connections": "Verbindingen"
+            },
+            "showAll": "Alle {count} tonen",
+            "filteredHeader": "{group} · {shown} van {total} getoond",
+            "openFullList": "Pagina “{group}” openen voor de volledige lijst",
+            "loading": "Zoeken…",
+            "tooShort": "Typ verder: minimaal 2 tekens.",
+            "announceResults": "{count, plural, one {# resultaat} other {# resultaten}}",
             "commands": {
+                "newMission": "Nieuwe missie",
+                "newIdea": "Nieuw idee",
+                "newWork": "Nieuw werk",
+                "newTask": "Nieuwe taak",
+                "newAgent": "Nieuwe agent",
+                "newTeam": "Nieuw team",
+                "newSkill": "Nieuwe vaardigheid",
+                "newGoal": "Nieuw doel",
+                "newMeeting": "Nieuwe vergadering",
+                "openHelp": "Hulp openen",
+                "keyboardShortcuts": "Sneltoetsen",
+                "toggleTheme": "Donkere modus in- of uitschakelen",
+                "collapseSidebar": "Zijbalk inklappen",
+                "expandSidebar": "Zijbalk uitklappen",
                 "openChat": "Ever SI openen",
-                "closeChat": "Ever SI sluiten"
+                "closeChat": "Ever SI sluiten",
+                "copyPageLink": "Link naar deze pagina kopiëren",
+                "switchWorkspace": "Van werkruimte wisselen → {name}",
+                "switchWork": "Van Work wisselen → {name}",
+                "signOut": "Afmelden",
+                "openAppLauncher": "App-launcher"
             },
             "commandAliases": {
+                "newMission": "missie maken, missie starten, missie toevoegen",
+                "newIdea": "idee maken, idee toevoegen, idee voorstellen",
+                "newWork": "werk maken, werk toevoegen, nieuw work, work maken",
+                "newTask": "taak maken, taak toevoegen, taak toewijzen",
+                "newAgent": "agent maken, agent toevoegen, agent inhuren",
+                "newTeam": "team maken, team toevoegen",
+                "newSkill": "vaardigheid maken, vaardigheid toevoegen, skill maken",
+                "newGoal": "doel maken, doel toevoegen, doel stellen",
+                "newMeeting": "vergadering maken, vergadering plannen, meeting plannen, afspraak maken",
+                "searchWorks": "works zoeken, werken zoeken, lijst met werken, werken filteren",
+                "openHelp": "help, documentatie, docs, ondersteuning, support",
+                "keyboardShortcuts": "shortcuts, hotkeys, toetsencombinaties, snelkoppelingen",
+                "toggleTheme": "dark mode, donker thema, lichte modus, thema",
+                "collapseSidebar": "zijbalk verbergen, zijbalk minimaliseren, zijbalk, sidebar",
+                "expandSidebar": "zijbalk tonen, zijbalk openen, zijbalk, sidebar",
                 "openChat": "ever si, si, chat, assistent, chat, assistant, ask ai",
-                "closeChat": "ever si, si, chat verbergen, hide chat, chat, assistant"
+                "closeChat": "ever si, si, chat verbergen, hide chat, chat, assistant",
+                "copyPageLink": "url kopiëren, link delen, adres kopiëren",
+                "switchWorkspace": "andere werkruimte, workspace wisselen, van organisatie wisselen, andere organisatie",
+                "switchWork": "van werk wisselen, naar work gaan, work openen, werk openen",
+                "signOut": "uitloggen, logout, log uit",
+                "openAppLauncher": "launcher, apps, app wisselen, app openen"
             },
             "noResults": {
-                "askChat": "Vraag Ever SI naar ‘{query}’"
+                "title": "Geen resultaten voor “{query}”",
+                "hint": "Probeer een korter woord of een van deze opties:",
+                "askChat": "Vraag Ever SI naar ‘{query}’",
+                "createTask": "Taak maken van “{query}”",
+                "openHelp": "Hulp openen"
+            },
+            "banner": {
+                "partial": "Sommige resultaten konden niet worden geladen. We tonen wat we hebben.",
+                "timeout": "Zoeken duurde te lang. Druk op Enter om het opnieuw te proberen.",
+                "error": "Zoeken is nu niet beschikbaar. Druk op Enter om het opnieuw te proberen.",
+                "offline": "Je bent offline. Alleen recente items worden getoond.",
+                "throttled": "Te veel zoekopdrachten. Probeer het over een ogenblik opnieuw."
+            },
+            "linkCopied": "Link gekopieerd",
+            "linkCopyFailed": "Kon de link niet kopiëren",
+            "switchWorkspaceFailed": "Kon niet van werkruimte wisselen. Probeer het opnieuw.",
+            "footer": {
+                "navigate": "Navigeren",
+                "open": "Openen",
+                "newTab": "Nieuw tabblad",
+                "filterGroup": "Groep filteren",
+                "removeFilter": "Filter verwijderen",
+                "close": "Sluiten"
             }
         }
     },
