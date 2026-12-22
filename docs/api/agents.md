@@ -22,15 +22,15 @@ with `view=shared` or `view=organization`.
 
 ## CRUD
 
-| Method | Path                     | Description                                 |
-| ------ | ------------------------ | ------------------------------------------- |
-| GET    | `/api/agents`            | List my Agents (scope/status/target/search) |
-| POST   | `/api/agents`            | Create a new Agent (30/min)                 |
-| GET    | `/api/agents/:id`        | Get one                                     |
-| PATCH  | `/api/agents/:id`        | Partial update (30/min)                     |
-| DELETE | `/api/agents/:id`        | Archive (soft); pass `?hard=true` to delete |
-| POST   | `/api/agents/:id/pause`  | ACTIVE/RUNNING/ERROR → PAUSED (30/min)      |
-| POST   | `/api/agents/:id/resume` | PAUSED/ERROR → ACTIVE (30/min)              |
+| Method | Path                     | Description                                                                                   |
+| ------ | ------------------------ | --------------------------------------------------------------------------------------------- |
+| GET    | `/api/agents`            | List my Agents (scope/status/target/search)                                                   |
+| POST   | `/api/agents`            | Create a new Agent (30/min)                                                                   |
+| GET    | `/api/agents/:id`        | Get one                                                                                       |
+| PATCH  | `/api/agents/:id`        | Partial update (30/min)                                                                       |
+| DELETE | `/api/agents/:id`        | Archive (soft); pass `?hard=true` to delete                                                   |
+| POST   | `/api/agents/:id/pause`  | ACTIVE/RUNNING/ERROR → PAUSED (30/min)                                                        |
+| POST   | `/api/agents/:id/resume` | PAUSED/ERROR → ACTIVE, or back to RUNNING while the run it was paused in still works (30/min) |
 
 ## Agent definition files
 
