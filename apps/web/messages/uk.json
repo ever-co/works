@@ -4618,47 +4618,47 @@
                 }
             },
             "usage": {
-                "title": "Usage & Credits",
-                "subtitle": "Where your credits and spend went — by day, model, agent, and Work.",
-                "loadError": "Some usage data could not be loaded. Refresh the page to try again.",
+                "title": "Використання й кредити",
+                "subtitle": "На що пішли ваші кредити й витрати: за днями, моделями, агентами й Works.",
+                "loadError": "Не вдалося завантажити частину даних про використання. Оновіть сторінку, щоб спробувати знову.",
                 "tiles": {
-                    "balance": "Credits balance",
-                    "consumed": "Credits used",
-                    "added": "Credits added",
-                    "spend": "Month spend",
-                    "tasksCompleted": "Tasks completed",
-                    "worksActive": "Works active",
-                    "agentRuns": "Agent runs",
-                    "periodNote": "Showing period {period}",
-                    "expired": "Credits expired",
-                    "pricingNote": "{perDollar} credits = $1 of platform-billed usage.",
-                    "pricingNoteWithMargin": "{perDollar} credits = $1 of platform-billed usage. The platform rate includes a {margin}% service margin over provider list prices."
+                    "balance": "Баланс кредитів",
+                    "consumed": "Використано кредитів",
+                    "added": "Нараховано кредитів",
+                    "spend": "Витрати за місяць",
+                    "tasksCompleted": "Виконано завдань",
+                    "worksActive": "Активні Works",
+                    "agentRuns": "Запуски агентів",
+                    "periodNote": "Показано період {period}",
+                    "expired": "Згоріло кредитів",
+                    "pricingNote": "{perDollar} кредитів = $1 використання, що оплачується через платформу.",
+                    "pricingNoteWithMargin": "{perDollar} кредитів = $1 використання, що оплачується через платформу. Тариф платформи містить сервісну націнку {margin}% до прейскурантних цін постачальників."
                 },
                 "charts": {
-                    "byDay": "Usage per day",
-                    "byModel": "Usage by model",
-                    "byAgent": "Usage by agent",
-                    "byWork": "Usage by Work",
-                    "range7d": "7d",
-                    "range30d": "30d",
-                    "empty": "No usage in this period.",
-                    "loading": "Loading…",
-                    "error": "Failed to load chart data.",
-                    "unattributed": "Unattributed"
+                    "byDay": "Використання за днями",
+                    "byModel": "Використання за моделями",
+                    "byAgent": "Використання за агентами",
+                    "byWork": "Використання за Works",
+                    "range7d": "7 дн.",
+                    "range30d": "30 дн.",
+                    "empty": "За цей період використання немає.",
+                    "loading": "Завантаження…",
+                    "error": "Не вдалося завантажити дані графіка.",
+                    "unattributed": "Без прив’язки"
                 },
                 "period": {
-                    "label": "Reporting period",
-                    "monthLabel": "Calendar month",
-                    "monthPlaceholder": "Pick a month"
+                    "label": "Звітний період",
+                    "monthLabel": "Календарний місяць",
+                    "monthPlaceholder": "Виберіть місяць"
                 },
                 "export": {
-                    "csv": "Export CSV",
-                    "csvHint": "Download every usage event in {period} as a CSV file"
+                    "csv": "Експорт CSV",
+                    "csvHint": "Завантажити всі події використання за {period} як CSV-файл"
                 },
                 "tabs": {
-                    "label": "Usage views",
-                    "overview": "Overview",
-                    "costs": "Costs"
+                    "label": "Розділи використання",
+                    "overview": "Огляд",
+                    "costs": "Витрати"
                 }
             },
             "fleet": {

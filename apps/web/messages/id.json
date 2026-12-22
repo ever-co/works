@@ -4618,47 +4618,47 @@
                 }
             },
             "usage": {
-                "title": "Usage & Credits",
-                "subtitle": "Where your credits and spend went — by day, model, agent, and Work.",
-                "loadError": "Some usage data could not be loaded. Refresh the page to try again.",
+                "title": "Penggunaan & Kredit",
+                "subtitle": "Ke mana kredit dan pengeluaran Anda digunakan: per hari, model, agen, dan Work.",
+                "loadError": "Sebagian data penggunaan tidak dapat dimuat. Muat ulang halaman untuk mencoba lagi.",
                 "tiles": {
-                    "balance": "Credits balance",
-                    "consumed": "Credits used",
-                    "added": "Credits added",
-                    "spend": "Month spend",
-                    "tasksCompleted": "Tasks completed",
-                    "worksActive": "Works active",
-                    "agentRuns": "Agent runs",
-                    "periodNote": "Showing period {period}",
-                    "expired": "Credits expired",
-                    "pricingNote": "{perDollar} credits = $1 of platform-billed usage.",
-                    "pricingNoteWithMargin": "{perDollar} credits = $1 of platform-billed usage. The platform rate includes a {margin}% service margin over provider list prices."
+                    "balance": "Saldo kredit",
+                    "consumed": "Kredit terpakai",
+                    "added": "Kredit ditambahkan",
+                    "spend": "Pengeluaran bulan ini",
+                    "tasksCompleted": "Tugas selesai",
+                    "worksActive": "Works aktif",
+                    "agentRuns": "Eksekusi agen",
+                    "periodNote": "Menampilkan periode {period}",
+                    "expired": "Kredit kedaluwarsa",
+                    "pricingNote": "{perDollar} kredit = $1 penggunaan yang ditagih platform.",
+                    "pricingNoteWithMargin": "{perDollar} kredit = $1 penggunaan yang ditagih platform. Tarif platform sudah termasuk margin layanan {margin}% di atas harga daftar penyedia."
                 },
                 "charts": {
-                    "byDay": "Usage per day",
-                    "byModel": "Usage by model",
-                    "byAgent": "Usage by agent",
-                    "byWork": "Usage by Work",
-                    "range7d": "7d",
-                    "range30d": "30d",
-                    "empty": "No usage in this period.",
-                    "loading": "Loading…",
-                    "error": "Failed to load chart data.",
-                    "unattributed": "Unattributed"
+                    "byDay": "Penggunaan per hari",
+                    "byModel": "Penggunaan menurut model",
+                    "byAgent": "Penggunaan menurut agen",
+                    "byWork": "Penggunaan menurut Work",
+                    "range7d": "7 hari",
+                    "range30d": "30 hari",
+                    "empty": "Tidak ada penggunaan dalam periode ini.",
+                    "loading": "Memuat…",
+                    "error": "Gagal memuat data grafik.",
+                    "unattributed": "Tidak teratribusi"
                 },
                 "period": {
-                    "label": "Reporting period",
-                    "monthLabel": "Calendar month",
-                    "monthPlaceholder": "Pick a month"
+                    "label": "Periode laporan",
+                    "monthLabel": "Bulan kalender",
+                    "monthPlaceholder": "Pilih bulan"
                 },
                 "export": {
-                    "csv": "Export CSV",
-                    "csvHint": "Download every usage event in {period} as a CSV file"
+                    "csv": "Ekspor CSV",
+                    "csvHint": "Unduh semua peristiwa penggunaan pada {period} sebagai file CSV"
                 },
                 "tabs": {
-                    "label": "Usage views",
-                    "overview": "Overview",
-                    "costs": "Costs"
+                    "label": "Tampilan penggunaan",
+                    "overview": "Ringkasan",
+                    "costs": "Biaya"
                 }
             },
             "fleet": {

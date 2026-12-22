@@ -4618,47 +4618,47 @@
                 }
             },
             "usage": {
-                "title": "Usage & Credits",
-                "subtitle": "Where your credits and spend went — by day, model, agent, and Work.",
-                "loadError": "Some usage data could not be loaded. Refresh the page to try again.",
+                "title": "Mức sử dụng và tín dụng",
+                "subtitle": "Tín dụng và chi tiêu của bạn đã dùng vào đâu: theo ngày, mô hình, tác nhân và Work.",
+                "loadError": "Không thể tải một phần dữ liệu sử dụng. Hãy tải lại trang để thử lại.",
                 "tiles": {
-                    "balance": "Credits balance",
-                    "consumed": "Credits used",
-                    "added": "Credits added",
-                    "spend": "Month spend",
-                    "tasksCompleted": "Tasks completed",
-                    "worksActive": "Works active",
-                    "agentRuns": "Agent runs",
-                    "periodNote": "Showing period {period}",
-                    "expired": "Credits expired",
-                    "pricingNote": "{perDollar} credits = $1 of platform-billed usage.",
-                    "pricingNoteWithMargin": "{perDollar} credits = $1 of platform-billed usage. The platform rate includes a {margin}% service margin over provider list prices."
+                    "balance": "Số dư tín dụng",
+                    "consumed": "Tín dụng đã dùng",
+                    "added": "Tín dụng đã thêm",
+                    "spend": "Chi tiêu trong tháng",
+                    "tasksCompleted": "Task đã hoàn thành",
+                    "worksActive": "Work đang hoạt động",
+                    "agentRuns": "Lượt chạy của tác nhân",
+                    "periodNote": "Đang hiển thị kỳ {period}",
+                    "expired": "Tín dụng đã hết hạn",
+                    "pricingNote": "{perDollar} tín dụng = $1 mức sử dụng do nền tảng tính phí.",
+                    "pricingNoteWithMargin": "{perDollar} tín dụng = $1 mức sử dụng do nền tảng tính phí. Giá của nền tảng đã bao gồm {margin}% phí dịch vụ trên giá niêm yết của nhà cung cấp."
                 },
                 "charts": {
-                    "byDay": "Usage per day",
-                    "byModel": "Usage by model",
-                    "byAgent": "Usage by agent",
-                    "byWork": "Usage by Work",
-                    "range7d": "7d",
-                    "range30d": "30d",
-                    "empty": "No usage in this period.",
-                    "loading": "Loading…",
-                    "error": "Failed to load chart data.",
-                    "unattributed": "Unattributed"
+                    "byDay": "Mức sử dụng mỗi ngày",
+                    "byModel": "Mức sử dụng theo mô hình",
+                    "byAgent": "Mức sử dụng theo tác nhân",
+                    "byWork": "Mức sử dụng theo Work",
+                    "range7d": "7 ngày",
+                    "range30d": "30 ngày",
+                    "empty": "Không có mức sử dụng nào trong kỳ này.",
+                    "loading": "Đang tải…",
+                    "error": "Không thể tải dữ liệu biểu đồ.",
+                    "unattributed": "Chưa xác định nguồn"
                 },
                 "period": {
-                    "label": "Reporting period",
-                    "monthLabel": "Calendar month",
-                    "monthPlaceholder": "Pick a month"
+                    "label": "Kỳ báo cáo",
+                    "monthLabel": "Tháng dương lịch",
+                    "monthPlaceholder": "Chọn tháng"
                 },
                 "export": {
-                    "csv": "Export CSV",
-                    "csvHint": "Download every usage event in {period} as a CSV file"
+                    "csv": "Xuất CSV",
+                    "csvHint": "Tải xuống mọi sự kiện sử dụng trong {period} dưới dạng tệp CSV"
                 },
                 "tabs": {
-                    "label": "Usage views",
-                    "overview": "Overview",
-                    "costs": "Costs"
+                    "label": "Các chế độ xem mức sử dụng",
+                    "overview": "Tổng quan",
+                    "costs": "Chi phí"
                 }
             },
             "fleet": {
