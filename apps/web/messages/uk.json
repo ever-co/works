@@ -5018,96 +5018,96 @@
                 }
             },
             "jobRuntime": {
-                "title": "Job Runtime",
-                "subtitle": "Override the platform-default job-runtime provider with your own credentials. Inherit falls back to the platform default; BYO keeps the same provider with tenant credentials; Override switches both provider and credentials.",
+                "title": "Середовище виконання завдань",
+                "subtitle": "Замініть типового провайдера середовища виконання завдань платформи та використовуйте власні облікові дані. Успадкування використовує типові налаштування платформи; BYO зберігає того самого провайдера з обліковими даними орендаря; Перевизначення змінює і провайдера, і облікові дані.",
                 "mode": {
-                    "inherit": "Inherit (platform default)",
-                    "byo": "Bring your own credentials",
-                    "override": "Override provider and credentials"
+                    "inherit": "Успадкування (типово для платформи)",
+                    "byo": "Власні облікові дані",
+                    "override": "Перевизначення провайдера та облікових даних"
                 },
                 "readout": {
-                    "mode": "Active mode",
-                    "provider": "Active provider",
-                    "providerNone": "Platform default",
-                    "credentialVersion": "Credential version",
-                    "credentialsRef": "Credential pointer",
-                    "noCredentials": "None",
-                    "noOverlay": "No overlay row",
-                    "updatedAt": "Last updated",
-                    "enabled": "Enabled",
-                    "yes": "Yes",
-                    "no": "No"
+                    "mode": "Поточний режим",
+                    "provider": "Поточний провайдер",
+                    "providerNone": "Типовий для платформи",
+                    "credentialVersion": "Версія облікових даних",
+                    "credentialsRef": "Вказівник облікових даних",
+                    "noCredentials": "Немає",
+                    "noOverlay": "Немає власної конфігурації",
+                    "updatedAt": "Останнє оновлення",
+                    "enabled": "Увімкнено",
+                    "yes": "Так",
+                    "no": "Ні"
                 },
                 "fields": {
-                    "providerLabel": "Provider",
-                    "providerHelper": "Picks the worker runtime used to dispatch background jobs for this tenant.",
-                    "modeLabel": "Mode",
+                    "providerLabel": "Провайдер",
+                    "providerHelper": "Вибирає середовище виконання воркерів, через яке надсилаються фонові завдання цього орендаря.",
+                    "modeLabel": "Режим",
                     "modeHelper": {
-                        "inherit": "Use the platform-default credentials. The dispatcher resolves this tenant to the same runtime as everyone else.",
-                        "byo": "Keep the same provider as the platform default but use your own credentials.",
-                        "override": "Switch to a different provider and supply your own credentials."
+                        "inherit": "Використовувати типові облікові дані платформи. Диспетчер спрямовує цього орендаря до того самого середовища виконання, що й усіх інших.",
+                        "byo": "Залишити того самого провайдера, що й типовий для платформи, але використовувати власні облікові дані.",
+                        "override": "Перейти на іншого провайдера та вказати власні облікові дані."
                     },
-                    "enabledLabel": "Enabled",
-                    "enabledHelper": "Soft-disable without dropping the credential pointer. When off, the dispatcher treats this tenant as inherit so operators can quickly fall back."
+                    "enabledLabel": "Увімкнено",
+                    "enabledHelper": "М’яке вимкнення без видалення вказівника облікових даних. Коли перемикач вимкнено, диспетчер обробляє цього орендаря як у режимі успадкування, щоб оператори могли швидко повернутися до типових налаштувань."
                 },
                 "credentials": {
-                    "title": "Credentials",
-                    "subtitle": "Provide an opaque pointer into the encrypted secrets store. Plaintext credentials never round-trip through this UI — paste the JSON blob to record what was provisioned; the secret pointer is what the dispatcher resolves.",
-                    "secretRefLabel": "Secret pointer",
+                    "title": "Облікові дані",
+                    "subtitle": "Вкажіть непрозорий вказівник на зашифроване сховище секретів. Облікові дані у відкритому вигляді ніколи не проходять через цей інтерфейс. Вставте JSON-блок, щоб зафіксувати, що було підготовлено; диспетчер розв’язує саме вказівник секрету.",
+                    "secretRefLabel": "Вказівник секрету",
                     "secretRefPlaceholder": "tenant-job-runtime:42a1b8de:trigger:v3",
-                    "jsonLabel": "Credentials JSON (reference only)",
+                    "jsonLabel": "JSON облікових даних (лише для довідки)",
                     "jsonPlaceholder": "{\n    \"token\": \"...\"\n}",
-                    "jsonHelper": "Per-provider schema-driven forms land in a follow-up sub-story. For now, paste the JSON shape from providers.md as a free-form reference."
+                    "jsonHelper": "Форми за схемою для кожного провайдера з’являться в одній із наступних підзадач. Поки що вставте структуру JSON із providers.md у довільній формі для довідки."
                 },
                 "trigger": {
                     "banner": {
-                        "inherit": "Using the platform's shared Trigger.dev project. No tenant credentials are required — jobs dispatch through the operator-default project.",
-                        "byo": "Bring your own Trigger.dev account + project. Paste the PAT, project secret key, and project ref from your Trigger.dev dashboard.",
-                        "override": "Override the platform default with your own Trigger.dev project. Same credential shape as BYO — choose this when you're explicitly opting out of the platform default rather than supplementing it."
+                        "inherit": "Використовується спільний проект Trigger.dev платформи. Облікові дані орендаря не потрібні: завдання надсилаються через типовий проект оператора.",
+                        "byo": "Використайте власний обліковий запис і проект Trigger.dev. Вставте PAT, секретний ключ проекту та ref проекту з панелі Trigger.dev.",
+                        "override": "Замініть типовий варіант платформи власним проектом Trigger.dev. Облікові дані такі самі, як у BYO. Виберіть цей режим, якщо ви свідомо відмовляєтеся від типового варіанта платформи, а не доповнюєте його."
                     },
                     "fields": {
-                        "accessTokenLabel": "Personal Access Token (PAT)",
-                        "accessTokenHelper": "Trigger.dev management PAT (tr_pat_…) from your Trigger.dev account. Required for BYO / Override; unused in Inherit mode.",
-                        "secretKeyLabel": "Project Secret Key",
-                        "secretKeyHelper": "Project-scoped server secret (tr_dev_… or tr_prod_…) used by the SDK to authenticate tasks.trigger calls. Required for BYO / Override.",
-                        "projectRefLabel": "Project Ref",
-                        "projectRefHelper": "Trigger.dev project reference (e.g. proj_abc123). Required for BYO / Override.",
-                        "apiUrlLabel": "API URL (self-hosted only)",
-                        "apiUrlHelper": "Override the Trigger.dev API endpoint for a self-hosted instance. Leave blank to use https://api.trigger.dev."
+                        "accessTokenLabel": "Персональний токен доступу (PAT)",
+                        "accessTokenHelper": "Керувальний PAT Trigger.dev (tr_pat_…) з вашого облікового запису Trigger.dev. Обов’язковий для BYO / Перевизначення; у режимі успадкування не використовується.",
+                        "secretKeyLabel": "Секретний ключ проекту",
+                        "secretKeyHelper": "Серверний секрет проекту (tr_dev_… або tr_prod_…), за допомогою якого SDK автентифікує виклики tasks.trigger. Обов’язковий для BYO / Перевизначення.",
+                        "projectRefLabel": "Ref проекту",
+                        "projectRefHelper": "Ідентифікатор проекту Trigger.dev (наприклад, proj_abc123). Обов’язковий для BYO / Перевизначення.",
+                        "apiUrlLabel": "URL API (лише для власного розміщення)",
+                        "apiUrlHelper": "Перевизначте кінцеву точку API Trigger.dev для власного розміщення. Залиште порожнім, щоб використовувати https://api.trigger.dev."
                     }
                 },
                 "actions": {
-                    "save": "Save",
-                    "rotate": "Rotate credential",
-                    "forceInvalidate": "Force invalidate",
-                    "revert": "Revert to inherit"
+                    "save": "Зберегти",
+                    "rotate": "Змінити облікові дані",
+                    "forceInvalidate": "Примусово анулювати",
+                    "revert": "Повернути успадкування"
                 },
                 "forceInvalidate": {
-                    "title": "Force-invalidate credential",
-                    "description": "Bumps the credential version and emits an audit row. Rate-limited to once per minute. In-flight runs keep their captured version and drain gracefully; new enqueues see the bumped version.",
-                    "cancel": "Cancel",
-                    "confirm": "Force invalidate"
+                    "title": "Примусове анулювання облікових даних",
+                    "description": "Підвищує версію облікових даних і створює запис аудиту. Не частіше ніж раз на хвилину. Поточні запуски зберігають свою версію й коректно завершуються; нові завдання в черзі отримують підвищену версію.",
+                    "cancel": "Скасувати",
+                    "confirm": "Примусово анулювати"
                 },
                 "revert": {
-                    "title": "Revert to inherit",
-                    "description": "Clears the credential pointer, bumps the credential version, and routes future jobs through the platform default. Idempotent — a tenant already in inherit mode is unchanged.",
-                    "cancel": "Cancel",
-                    "confirm": "Revert to inherit"
+                    "title": "Повернення до успадкування",
+                    "description": "Очищає вказівник облікових даних, підвищує версію облікових даних і спрямовує майбутні завдання через типовий варіант платформи. Операція ідемпотентна: орендар, який уже в режимі успадкування, не змінюється.",
+                    "cancel": "Скасувати",
+                    "confirm": "Повернути успадкування"
                 },
                 "messages": {
-                    "saveSuccess": "Job-runtime configuration saved",
-                    "saveError": "Failed to save job-runtime configuration",
-                    "rotateSuccess": "Credential rotated (now v{version})",
-                    "rotateError": "Failed to rotate credential",
-                    "invalidateSuccess": "Credential invalidated (now v{version})",
-                    "invalidateError": "Failed to force-invalidate credential",
-                    "revertSuccess": "Reverted to inherit",
-                    "revertError": "Failed to revert to inherit",
-                    "invalidJson": "Credentials JSON is not valid JSON",
-                    "secretRefRequired": "Secret pointer is required when mode is not inherit",
-                    "requiredFieldsMissing": "Required credential fields are empty: {fields}",
-                    "providerNoLongerAllowed": "Provider {provider} is no longer enabled by the operator. Revert to inherit or pick an allowed provider before saving.",
-                    "noProvidersAvailable": "The operator has not enabled any job-runtime providers for tenant overlays. Switch to inherit mode or contact your operator."
+                    "saveSuccess": "Конфігурацію середовища виконання завдань збережено",
+                    "saveError": "Не вдалося зберегти конфігурацію середовища виконання завдань",
+                    "rotateSuccess": "Облікові дані змінено (тепер v{version})",
+                    "rotateError": "Не вдалося змінити облікові дані",
+                    "invalidateSuccess": "Облікові дані анульовано (тепер v{version})",
+                    "invalidateError": "Не вдалося примусово анулювати облікові дані",
+                    "revertSuccess": "Успадкування відновлено",
+                    "revertError": "Не вдалося повернути успадкування",
+                    "invalidJson": "JSON облікових даних містить помилки",
+                    "secretRefRequired": "Вказівник секрету обов’язковий, якщо режим відрізняється від успадкування",
+                    "requiredFieldsMissing": "Обов’язкові поля облікових даних порожні: {fields}",
+                    "providerNoLongerAllowed": "Провайдер {provider} більше не ввімкнений оператором. Перед збереженням поверніть успадкування або виберіть дозволеного провайдера.",
+                    "noProvidersAvailable": "Оператор не ввімкнув жодного провайдера середовища виконання завдань для власних налаштувань орендарів. Перейдіть у режим успадкування або зверніться до свого оператора."
                 }
             },
             "digest": {

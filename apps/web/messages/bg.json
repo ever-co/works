@@ -5244,96 +5244,96 @@
                 }
             },
             "jobRuntime": {
-                "title": "Job Runtime",
-                "subtitle": "Override the platform-default job-runtime provider with your own credentials. Inherit falls back to the platform default; BYO keeps the same provider with tenant credentials; Override switches both provider and credentials.",
+                "title": "Среда за изпълнение на задачи",
+                "subtitle": "Заменете доставчика по подразбиране на платформата за средата за изпълнение на задачи и използвайте собствени удостоверения. Наследяването използва настройките по подразбиране на платформата; BYO запазва същия доставчик с удостоверенията на клиента; Презаписването сменя и доставчика, и удостоверенията.",
                 "mode": {
-                    "inherit": "Inherit (platform default)",
-                    "byo": "Bring your own credentials",
-                    "override": "Override provider and credentials"
+                    "inherit": "Наследяване (по подразбиране за платформата)",
+                    "byo": "Собствени удостоверения",
+                    "override": "Презаписване на доставчика и удостоверенията"
                 },
                 "readout": {
-                    "mode": "Active mode",
-                    "provider": "Active provider",
-                    "providerNone": "Platform default",
-                    "credentialVersion": "Credential version",
-                    "credentialsRef": "Credential pointer",
-                    "noCredentials": "None",
-                    "noOverlay": "No overlay row",
-                    "updatedAt": "Last updated",
-                    "enabled": "Enabled",
-                    "yes": "Yes",
-                    "no": "No"
+                    "mode": "Активен режим",
+                    "provider": "Активен доставчик",
+                    "providerNone": "По подразбиране за платформата",
+                    "credentialVersion": "Версия на удостоверенията",
+                    "credentialsRef": "Указател към удостоверенията",
+                    "noCredentials": "Няма",
+                    "noOverlay": "Няма собствена конфигурация",
+                    "updatedAt": "Последна актуализация",
+                    "enabled": "Включено",
+                    "yes": "Да",
+                    "no": "Не"
                 },
                 "fields": {
-                    "providerLabel": "Provider",
-                    "providerHelper": "Picks the worker runtime used to dispatch background jobs for this tenant.",
-                    "modeLabel": "Mode",
+                    "providerLabel": "Доставчик",
+                    "providerHelper": "Избира средата за изпълнение на работните процеси, чрез която се изпращат фоновите задачи на този клиент.",
+                    "modeLabel": "Режим",
                     "modeHelper": {
-                        "inherit": "Use the platform-default credentials. The dispatcher resolves this tenant to the same runtime as everyone else.",
-                        "byo": "Keep the same provider as the platform default but use your own credentials.",
-                        "override": "Switch to a different provider and supply your own credentials."
+                        "inherit": "Използвайте удостоверенията по подразбиране на платформата. Диспечерът насочва този клиент към същата среда за изпълнение като всички останали.",
+                        "byo": "Запазете същия доставчик като този по подразбиране за платформата, но използвайте собствени удостоверения.",
+                        "override": "Преминете към друг доставчик и предоставете собствени удостоверения."
                     },
-                    "enabledLabel": "Enabled",
-                    "enabledHelper": "Soft-disable without dropping the credential pointer. When off, the dispatcher treats this tenant as inherit so operators can quickly fall back."
+                    "enabledLabel": "Включено",
+                    "enabledHelper": "Временно изключване, без да се премахва указателят към удостоверенията. Когато е изключено, диспечерът третира този клиент като в режим на наследяване, за да могат операторите бързо да се върнат към настройките по подразбиране."
                 },
                 "credentials": {
-                    "title": "Credentials",
-                    "subtitle": "Provide an opaque pointer into the encrypted secrets store. Plaintext credentials never round-trip through this UI — paste the JSON blob to record what was provisioned; the secret pointer is what the dispatcher resolves.",
-                    "secretRefLabel": "Secret pointer",
+                    "title": "Удостоверения",
+                    "subtitle": "Посочете непрозрачен указател към криптираното хранилище за тайни. Удостоверенията в открит текст никога не минават през този интерфейс. Поставете JSON блока, за да запишете какво е предоставено; диспечерът разрешава указателя към тайната.",
+                    "secretRefLabel": "Указател към тайната",
                     "secretRefPlaceholder": "tenant-job-runtime:42a1b8de:trigger:v3",
-                    "jsonLabel": "Credentials JSON (reference only)",
+                    "jsonLabel": "JSON с удостоверения (само за справка)",
                     "jsonPlaceholder": "{\n    \"token\": \"...\"\n}",
-                    "jsonHelper": "Per-provider schema-driven forms land in a follow-up sub-story. For now, paste the JSON shape from providers.md as a free-form reference."
+                    "jsonHelper": "Формите по схема за всеки доставчик ще бъдат добавени в следваща подзадача. Засега поставете JSON структурата от providers.md като справка в свободна форма."
                 },
                 "trigger": {
                     "banner": {
-                        "inherit": "Using the platform's shared Trigger.dev project. No tenant credentials are required — jobs dispatch through the operator-default project.",
-                        "byo": "Bring your own Trigger.dev account + project. Paste the PAT, project secret key, and project ref from your Trigger.dev dashboard.",
-                        "override": "Override the platform default with your own Trigger.dev project. Same credential shape as BYO — choose this when you're explicitly opting out of the platform default rather than supplementing it."
+                        "inherit": "Използва се споделеният проект в Trigger.dev на платформата. Не са нужни удостоверения на клиента: задачите се изпращат чрез проекта по подразбиране на оператора.",
+                        "byo": "Използвайте собствен акаунт и проект в Trigger.dev. Поставете PAT, тайния ключ на проекта и ref на проекта от таблото на Trigger.dev.",
+                        "override": "Заменете настройката по подразбиране на платформата със собствен проект в Trigger.dev. Удостоверенията са със същата структура като при BYO. Изберете това, когато съзнателно се отказвате от настройката по подразбиране на платформата, вместо да я допълвате."
                     },
                     "fields": {
-                        "accessTokenLabel": "Personal Access Token (PAT)",
-                        "accessTokenHelper": "Trigger.dev management PAT (tr_pat_…) from your Trigger.dev account. Required for BYO / Override; unused in Inherit mode.",
-                        "secretKeyLabel": "Project Secret Key",
-                        "secretKeyHelper": "Project-scoped server secret (tr_dev_… or tr_prod_…) used by the SDK to authenticate tasks.trigger calls. Required for BYO / Override.",
-                        "projectRefLabel": "Project Ref",
-                        "projectRefHelper": "Trigger.dev project reference (e.g. proj_abc123). Required for BYO / Override.",
-                        "apiUrlLabel": "API URL (self-hosted only)",
-                        "apiUrlHelper": "Override the Trigger.dev API endpoint for a self-hosted instance. Leave blank to use https://api.trigger.dev."
+                        "accessTokenLabel": "Личен токен за достъп (PAT)",
+                        "accessTokenHelper": "PAT за управление на Trigger.dev (tr_pat_…) от вашия акаунт в Trigger.dev. Задължителен за BYO / Презаписване; не се използва в режим на наследяване.",
+                        "secretKeyLabel": "Таен ключ на проекта",
+                        "secretKeyHelper": "Сървърен таен ключ за проекта (tr_dev_… или tr_prod_…), с който SDK удостоверява извикванията на tasks.trigger. Задължителен за BYO / Презаписване.",
+                        "projectRefLabel": "Ref на проекта",
+                        "projectRefHelper": "Идентификатор на проекта в Trigger.dev (напр. proj_abc123). Задължителен за BYO / Презаписване.",
+                        "apiUrlLabel": "API URL (само при собствен хостинг)",
+                        "apiUrlHelper": "Презапишете крайната точка на API на Trigger.dev за инсталация със собствен хостинг. Оставете празно, за да използвате https://api.trigger.dev."
                     }
                 },
                 "actions": {
-                    "save": "Save",
-                    "rotate": "Rotate credential",
-                    "forceInvalidate": "Force invalidate",
-                    "revert": "Revert to inherit"
+                    "save": "Запази",
+                    "rotate": "Смени удостоверенията",
+                    "forceInvalidate": "Анулирай принудително",
+                    "revert": "Върни към наследяване"
                 },
                 "forceInvalidate": {
-                    "title": "Force-invalidate credential",
-                    "description": "Bumps the credential version and emits an audit row. Rate-limited to once per minute. In-flight runs keep their captured version and drain gracefully; new enqueues see the bumped version.",
-                    "cancel": "Cancel",
-                    "confirm": "Force invalidate"
+                    "title": "Принудително анулиране на удостоверенията",
+                    "description": "Увеличава версията на удостоверенията и създава запис за одит. Най-много веднъж на минута. Текущите изпълнения запазват своята версия и завършват нормално; новите задачи в опашката получават увеличената версия.",
+                    "cancel": "Отказ",
+                    "confirm": "Анулирай принудително"
                 },
                 "revert": {
-                    "title": "Revert to inherit",
-                    "description": "Clears the credential pointer, bumps the credential version, and routes future jobs through the platform default. Idempotent — a tenant already in inherit mode is unchanged.",
-                    "cancel": "Cancel",
-                    "confirm": "Revert to inherit"
+                    "title": "Връщане към наследяване",
+                    "description": "Изчиства указателя към удостоверенията, увеличава версията на удостоверенията и насочва бъдещите задачи през настройката по подразбиране на платформата. Операцията е идемпотентна: клиент, който вече е в режим на наследяване, остава непроменен.",
+                    "cancel": "Отказ",
+                    "confirm": "Върни към наследяване"
                 },
                 "messages": {
-                    "saveSuccess": "Job-runtime configuration saved",
-                    "saveError": "Failed to save job-runtime configuration",
-                    "rotateSuccess": "Credential rotated (now v{version})",
-                    "rotateError": "Failed to rotate credential",
-                    "invalidateSuccess": "Credential invalidated (now v{version})",
-                    "invalidateError": "Failed to force-invalidate credential",
-                    "revertSuccess": "Reverted to inherit",
-                    "revertError": "Failed to revert to inherit",
-                    "invalidJson": "Credentials JSON is not valid JSON",
-                    "secretRefRequired": "Secret pointer is required when mode is not inherit",
-                    "requiredFieldsMissing": "Required credential fields are empty: {fields}",
-                    "providerNoLongerAllowed": "Provider {provider} is no longer enabled by the operator. Revert to inherit or pick an allowed provider before saving.",
-                    "noProvidersAvailable": "The operator has not enabled any job-runtime providers for tenant overlays. Switch to inherit mode or contact your operator."
+                    "saveSuccess": "Конфигурацията на средата за изпълнение на задачи е запазена",
+                    "saveError": "Конфигурацията на средата за изпълнение на задачи не можа да бъде запазена",
+                    "rotateSuccess": "Удостоверенията са сменени (сега v{version})",
+                    "rotateError": "Удостоверенията не можаха да бъдат сменени",
+                    "invalidateSuccess": "Удостоверенията са анулирани (сега v{version})",
+                    "invalidateError": "Удостоверенията не можаха да бъдат анулирани принудително",
+                    "revertSuccess": "Върнато към наследяване",
+                    "revertError": "Връщането към наследяване е неуспешно",
+                    "invalidJson": "JSON с удостоверенията не е валиден JSON",
+                    "secretRefRequired": "Указателят към тайната е задължителен, когато режимът не е наследяване",
+                    "requiredFieldsMissing": "Задължителните полета за удостоверения са празни: {fields}",
+                    "providerNoLongerAllowed": "Доставчикът {provider} вече не е активиран от оператора. Преди запазване върнете към наследяване или изберете разрешен доставчик.",
+                    "noProvidersAvailable": "Операторът не е активирал доставчици за средата за изпълнение на задачи за собствени конфигурации на клиенти. Превключете към режим на наследяване или се свържете с вашия оператор."
                 }
             },
             "digest": {

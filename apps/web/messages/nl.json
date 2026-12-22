@@ -5018,96 +5018,96 @@
                 }
             },
             "jobRuntime": {
-                "title": "Job Runtime",
-                "subtitle": "Override the platform-default job-runtime provider with your own credentials. Inherit falls back to the platform default; BYO keeps the same provider with tenant credentials; Override switches both provider and credentials.",
+                "title": "Job-runtime",
+                "subtitle": "Overschrijf de standaardprovider van het platform voor de job-runtime met je eigen referenties. Overerven valt terug op de platformstandaard; BYO behoudt dezelfde provider met referenties van de tenant; Overschrijven wijzigt zowel de provider als de referenties.",
                 "mode": {
-                    "inherit": "Inherit (platform default)",
-                    "byo": "Bring your own credentials",
-                    "override": "Override provider and credentials"
+                    "inherit": "Overerven (platformstandaard)",
+                    "byo": "Eigen referenties gebruiken",
+                    "override": "Provider en referenties overschrijven"
                 },
                 "readout": {
-                    "mode": "Active mode",
-                    "provider": "Active provider",
-                    "providerNone": "Platform default",
-                    "credentialVersion": "Credential version",
-                    "credentialsRef": "Credential pointer",
-                    "noCredentials": "None",
-                    "noOverlay": "No overlay row",
-                    "updatedAt": "Last updated",
-                    "enabled": "Enabled",
-                    "yes": "Yes",
-                    "no": "No"
+                    "mode": "Actieve modus",
+                    "provider": "Actieve provider",
+                    "providerNone": "Platformstandaard",
+                    "credentialVersion": "Referentieversie",
+                    "credentialsRef": "Referentieverwijzing",
+                    "noCredentials": "Geen",
+                    "noOverlay": "Geen eigen configuratie",
+                    "updatedAt": "Laatst bijgewerkt",
+                    "enabled": "Ingeschakeld",
+                    "yes": "Ja",
+                    "no": "Nee"
                 },
                 "fields": {
                     "providerLabel": "Provider",
-                    "providerHelper": "Picks the worker runtime used to dispatch background jobs for this tenant.",
-                    "modeLabel": "Mode",
+                    "providerHelper": "Kiest de worker-runtime waarmee achtergrondjobs voor deze tenant worden verzonden.",
+                    "modeLabel": "Modus",
                     "modeHelper": {
-                        "inherit": "Use the platform-default credentials. The dispatcher resolves this tenant to the same runtime as everyone else.",
-                        "byo": "Keep the same provider as the platform default but use your own credentials.",
-                        "override": "Switch to a different provider and supply your own credentials."
+                        "inherit": "Gebruik de standaardreferenties van het platform. De dispatcher koppelt deze tenant aan dezelfde runtime als alle anderen.",
+                        "byo": "Behoud dezelfde provider als de platformstandaard, maar gebruik je eigen referenties.",
+                        "override": "Stap over op een andere provider en geef je eigen referenties op."
                     },
-                    "enabledLabel": "Enabled",
-                    "enabledHelper": "Soft-disable without dropping the credential pointer. When off, the dispatcher treats this tenant as inherit so operators can quickly fall back."
+                    "enabledLabel": "Ingeschakeld",
+                    "enabledHelper": "Tijdelijk uitschakelen zonder de referentieverwijzing te verwijderen. Als dit uit staat, behandelt de dispatcher deze tenant als Overerven, zodat operators snel kunnen terugvallen."
                 },
                 "credentials": {
-                    "title": "Credentials",
-                    "subtitle": "Provide an opaque pointer into the encrypted secrets store. Plaintext credentials never round-trip through this UI — paste the JSON blob to record what was provisioned; the secret pointer is what the dispatcher resolves.",
-                    "secretRefLabel": "Secret pointer",
+                    "title": "Referenties",
+                    "subtitle": "Geef een ondoorzichtige verwijzing naar de versleutelde geheimenopslag op. Referenties in platte tekst gaan nooit heen en terug via deze interface. Plak de JSON-blob om vast te leggen wat is ingericht; de dispatcher lost de geheimverwijzing op.",
+                    "secretRefLabel": "Geheimverwijzing",
                     "secretRefPlaceholder": "tenant-job-runtime:42a1b8de:trigger:v3",
-                    "jsonLabel": "Credentials JSON (reference only)",
+                    "jsonLabel": "Referenties als JSON (alleen ter informatie)",
                     "jsonPlaceholder": "{\n    \"token\": \"...\"\n}",
-                    "jsonHelper": "Per-provider schema-driven forms land in a follow-up sub-story. For now, paste the JSON shape from providers.md as a free-form reference."
+                    "jsonHelper": "Formulieren per provider op basis van een schema komen in een vervolgstap. Plak voorlopig de JSON-structuur uit providers.md als vrije referentie."
                 },
                 "trigger": {
                     "banner": {
-                        "inherit": "Using the platform's shared Trigger.dev project. No tenant credentials are required — jobs dispatch through the operator-default project.",
-                        "byo": "Bring your own Trigger.dev account + project. Paste the PAT, project secret key, and project ref from your Trigger.dev dashboard.",
-                        "override": "Override the platform default with your own Trigger.dev project. Same credential shape as BYO — choose this when you're explicitly opting out of the platform default rather than supplementing it."
+                        "inherit": "Het gedeelde Trigger.dev-project van het platform wordt gebruikt. Er zijn geen tenantreferenties nodig: jobs worden verzonden via het standaardproject van de operator.",
+                        "byo": "Gebruik je eigen Trigger.dev-account en -project. Plak de PAT, de geheime projectsleutel en de projectref uit je Trigger.dev-dashboard.",
+                        "override": "Vervang de platformstandaard door je eigen Trigger.dev-project. De referenties hebben dezelfde structuur als bij BYO. Kies dit als je bewust afziet van de platformstandaard in plaats van die aan te vullen."
                     },
                     "fields": {
-                        "accessTokenLabel": "Personal Access Token (PAT)",
-                        "accessTokenHelper": "Trigger.dev management PAT (tr_pat_…) from your Trigger.dev account. Required for BYO / Override; unused in Inherit mode.",
-                        "secretKeyLabel": "Project Secret Key",
-                        "secretKeyHelper": "Project-scoped server secret (tr_dev_… or tr_prod_…) used by the SDK to authenticate tasks.trigger calls. Required for BYO / Override.",
-                        "projectRefLabel": "Project Ref",
-                        "projectRefHelper": "Trigger.dev project reference (e.g. proj_abc123). Required for BYO / Override.",
-                        "apiUrlLabel": "API URL (self-hosted only)",
-                        "apiUrlHelper": "Override the Trigger.dev API endpoint for a self-hosted instance. Leave blank to use https://api.trigger.dev."
+                        "accessTokenLabel": "Persoonlijk toegangstoken (PAT)",
+                        "accessTokenHelper": "Beheer-PAT van Trigger.dev (tr_pat_…) uit je Trigger.dev-account. Vereist voor BYO / Overschrijven; niet gebruikt in de modus Overerven.",
+                        "secretKeyLabel": "Geheime projectsleutel",
+                        "secretKeyHelper": "Servergeheim van het project (tr_dev_… of tr_prod_…) waarmee de SDK tasks.trigger-aanroepen authenticeert. Vereist voor BYO / Overschrijven.",
+                        "projectRefLabel": "Projectref",
+                        "projectRefHelper": "Projectreferentie van Trigger.dev (bijv. proj_abc123). Vereist voor BYO / Overschrijven.",
+                        "apiUrlLabel": "API-URL (alleen zelf gehost)",
+                        "apiUrlHelper": "Overschrijf het API-eindpunt van Trigger.dev voor een zelf gehoste instantie. Laat leeg om https://api.trigger.dev te gebruiken."
                     }
                 },
                 "actions": {
-                    "save": "Save",
-                    "rotate": "Rotate credential",
-                    "forceInvalidate": "Force invalidate",
-                    "revert": "Revert to inherit"
+                    "save": "Opslaan",
+                    "rotate": "Referentie roteren",
+                    "forceInvalidate": "Geforceerd ongeldig maken",
+                    "revert": "Terug naar Overerven"
                 },
                 "forceInvalidate": {
-                    "title": "Force-invalidate credential",
-                    "description": "Bumps the credential version and emits an audit row. Rate-limited to once per minute. In-flight runs keep their captured version and drain gracefully; new enqueues see the bumped version.",
-                    "cancel": "Cancel",
-                    "confirm": "Force invalidate"
+                    "title": "Referentie geforceerd ongeldig maken",
+                    "description": "Verhoogt de referentieversie en schrijft een auditregel weg. Beperkt tot één keer per minuut. Lopende uitvoeringen behouden hun vastgelegde versie en worden netjes afgerond; nieuwe jobs in de wachtrij krijgen de verhoogde versie.",
+                    "cancel": "Annuleren",
+                    "confirm": "Geforceerd ongeldig maken"
                 },
                 "revert": {
-                    "title": "Revert to inherit",
-                    "description": "Clears the credential pointer, bumps the credential version, and routes future jobs through the platform default. Idempotent — a tenant already in inherit mode is unchanged.",
-                    "cancel": "Cancel",
-                    "confirm": "Revert to inherit"
+                    "title": "Terugzetten naar Overerven",
+                    "description": "Wist de referentieverwijzing, verhoogt de referentieversie en stuurt toekomstige jobs via de platformstandaard. Idempotent: een tenant die al in de modus Overerven staat, blijft ongewijzigd.",
+                    "cancel": "Annuleren",
+                    "confirm": "Terug naar Overerven"
                 },
                 "messages": {
-                    "saveSuccess": "Job-runtime configuration saved",
-                    "saveError": "Failed to save job-runtime configuration",
-                    "rotateSuccess": "Credential rotated (now v{version})",
-                    "rotateError": "Failed to rotate credential",
-                    "invalidateSuccess": "Credential invalidated (now v{version})",
-                    "invalidateError": "Failed to force-invalidate credential",
-                    "revertSuccess": "Reverted to inherit",
-                    "revertError": "Failed to revert to inherit",
-                    "invalidJson": "Credentials JSON is not valid JSON",
-                    "secretRefRequired": "Secret pointer is required when mode is not inherit",
-                    "requiredFieldsMissing": "Required credential fields are empty: {fields}",
-                    "providerNoLongerAllowed": "Provider {provider} is no longer enabled by the operator. Revert to inherit or pick an allowed provider before saving.",
-                    "noProvidersAvailable": "The operator has not enabled any job-runtime providers for tenant overlays. Switch to inherit mode or contact your operator."
+                    "saveSuccess": "Job-runtimeconfiguratie opgeslagen",
+                    "saveError": "Opslaan van de job-runtimeconfiguratie mislukt",
+                    "rotateSuccess": "Referentie geroteerd (nu v{version})",
+                    "rotateError": "Roteren van de referentie mislukt",
+                    "invalidateSuccess": "Referentie ongeldig gemaakt (nu v{version})",
+                    "invalidateError": "Geforceerd ongeldig maken van de referentie mislukt",
+                    "revertSuccess": "Teruggezet naar Overerven",
+                    "revertError": "Terugzetten naar Overerven mislukt",
+                    "invalidJson": "De referenties zijn geen geldige JSON",
+                    "secretRefRequired": "Een geheimverwijzing is vereist als de modus niet Overerven is",
+                    "requiredFieldsMissing": "Verplichte referentievelden zijn leeg: {fields}",
+                    "providerNoLongerAllowed": "Provider {provider} is niet langer ingeschakeld door de operator. Zet terug naar Overerven of kies een toegestane provider voordat je opslaat.",
+                    "noProvidersAvailable": "De operator heeft geen job-runtimeproviders ingeschakeld voor eigen tenantconfiguraties. Schakel over naar de modus Overerven of neem contact op met je operator."
                 }
             },
             "digest": {

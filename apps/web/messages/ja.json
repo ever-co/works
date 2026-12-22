@@ -5018,96 +5018,96 @@
                 }
             },
             "jobRuntime": {
-                "title": "Job Runtime",
-                "subtitle": "Override the platform-default job-runtime provider with your own credentials. Inherit falls back to the platform default; BYO keeps the same provider with tenant credentials; Override switches both provider and credentials.",
+                "title": "ジョブ実行環境",
+                "subtitle": "プラットフォームのデフォルトのジョブ実行環境プロバイダーを、独自の認証情報で上書きします。継承モードではプラットフォームのデフォルトを使い、BYO モードでは同じプロバイダーのままテナントの認証情報を使い、上書きモードではプロバイダーと認証情報の両方を切り替えます。",
                 "mode": {
-                    "inherit": "Inherit (platform default)",
-                    "byo": "Bring your own credentials",
-                    "override": "Override provider and credentials"
+                    "inherit": "継承 (プラットフォームのデフォルト)",
+                    "byo": "自分の認証情報を使う",
+                    "override": "プロバイダーと認証情報を上書き"
                 },
                 "readout": {
-                    "mode": "Active mode",
-                    "provider": "Active provider",
-                    "providerNone": "Platform default",
-                    "credentialVersion": "Credential version",
-                    "credentialsRef": "Credential pointer",
-                    "noCredentials": "None",
-                    "noOverlay": "No overlay row",
-                    "updatedAt": "Last updated",
-                    "enabled": "Enabled",
-                    "yes": "Yes",
-                    "no": "No"
+                    "mode": "現在のモード",
+                    "provider": "現在のプロバイダー",
+                    "providerNone": "プラットフォームのデフォルト",
+                    "credentialVersion": "認証情報のバージョン",
+                    "credentialsRef": "認証情報ポインター",
+                    "noCredentials": "なし",
+                    "noOverlay": "オーバーレイ行なし",
+                    "updatedAt": "最終更新",
+                    "enabled": "有効",
+                    "yes": "はい",
+                    "no": "いいえ"
                 },
                 "fields": {
-                    "providerLabel": "Provider",
-                    "providerHelper": "Picks the worker runtime used to dispatch background jobs for this tenant.",
-                    "modeLabel": "Mode",
+                    "providerLabel": "プロバイダー",
+                    "providerHelper": "このテナントのバックグラウンドジョブのディスパッチに使うワーカーランタイムを選択します。",
+                    "modeLabel": "モード",
                     "modeHelper": {
-                        "inherit": "Use the platform-default credentials. The dispatcher resolves this tenant to the same runtime as everyone else.",
-                        "byo": "Keep the same provider as the platform default but use your own credentials.",
-                        "override": "Switch to a different provider and supply your own credentials."
+                        "inherit": "プラットフォームのデフォルトの認証情報を使います。ディスパッチャーは、このテナントを他のすべてのテナントと同じランタイムに割り当てます。",
+                        "byo": "プラットフォームのデフォルトと同じプロバイダーのまま、自分の認証情報を使います。",
+                        "override": "別のプロバイダーに切り替え、自分の認証情報を指定します。"
                     },
-                    "enabledLabel": "Enabled",
-                    "enabledHelper": "Soft-disable without dropping the credential pointer. When off, the dispatcher treats this tenant as inherit so operators can quickly fall back."
+                    "enabledLabel": "有効",
+                    "enabledHelper": "認証情報ポインターを削除せずに一時的に無効化します。オフの間、ディスパッチャーはこのテナントを継承モードとして扱うため、運用者はすばやくフォールバックできます。"
                 },
                 "credentials": {
-                    "title": "Credentials",
-                    "subtitle": "Provide an opaque pointer into the encrypted secrets store. Plaintext credentials never round-trip through this UI — paste the JSON blob to record what was provisioned; the secret pointer is what the dispatcher resolves.",
-                    "secretRefLabel": "Secret pointer",
+                    "title": "認証情報",
+                    "subtitle": "暗号化されたシークレットストアを指す不透明なポインターを指定します。平文の認証情報がこの画面を往復することはありません。プロビジョニングした内容を記録するには JSON を貼り付けてください。ディスパッチャーが解決するのはシークレットポインターです。",
+                    "secretRefLabel": "シークレットポインター",
                     "secretRefPlaceholder": "tenant-job-runtime:42a1b8de:trigger:v3",
-                    "jsonLabel": "Credentials JSON (reference only)",
+                    "jsonLabel": "認証情報 JSON (参照用のみ)",
                     "jsonPlaceholder": "{\n    \"token\": \"...\"\n}",
-                    "jsonHelper": "Per-provider schema-driven forms land in a follow-up sub-story. For now, paste the JSON shape from providers.md as a free-form reference."
+                    "jsonHelper": "プロバイダーごとのスキーマに基づくフォームは、今後のサブストーリーで追加されます。当面は、providers.md にある JSON の形を自由形式の参考として貼り付けてください。"
                 },
                 "trigger": {
                     "banner": {
-                        "inherit": "Using the platform's shared Trigger.dev project. No tenant credentials are required — jobs dispatch through the operator-default project.",
-                        "byo": "Bring your own Trigger.dev account + project. Paste the PAT, project secret key, and project ref from your Trigger.dev dashboard.",
-                        "override": "Override the platform default with your own Trigger.dev project. Same credential shape as BYO — choose this when you're explicitly opting out of the platform default rather than supplementing it."
+                        "inherit": "プラットフォームで共有の Trigger.dev プロジェクトを使用します。テナントの認証情報は不要です。ジョブは運用者のデフォルトのプロジェクトを通じてディスパッチされます。",
+                        "byo": "自分の Trigger.dev アカウントとプロジェクトを使用します。Trigger.dev ダッシュボードから PAT、プロジェクトのシークレットキー、プロジェクト参照を貼り付けてください。",
+                        "override": "プラットフォームのデフォルトを自分の Trigger.dev プロジェクトで上書きします。認証情報の形式は BYO と同じです。プラットフォームのデフォルトを補うのではなく、明示的に使わないことにする場合に選択してください。"
                     },
                     "fields": {
-                        "accessTokenLabel": "Personal Access Token (PAT)",
-                        "accessTokenHelper": "Trigger.dev management PAT (tr_pat_…) from your Trigger.dev account. Required for BYO / Override; unused in Inherit mode.",
-                        "secretKeyLabel": "Project Secret Key",
-                        "secretKeyHelper": "Project-scoped server secret (tr_dev_… or tr_prod_…) used by the SDK to authenticate tasks.trigger calls. Required for BYO / Override.",
-                        "projectRefLabel": "Project Ref",
-                        "projectRefHelper": "Trigger.dev project reference (e.g. proj_abc123). Required for BYO / Override.",
-                        "apiUrlLabel": "API URL (self-hosted only)",
-                        "apiUrlHelper": "Override the Trigger.dev API endpoint for a self-hosted instance. Leave blank to use https://api.trigger.dev."
+                        "accessTokenLabel": "個人アクセストークン (PAT)",
+                        "accessTokenHelper": "Trigger.dev アカウントで発行した管理用 PAT (tr_pat_…)。BYO / 上書きでは必須で、継承モードでは使用しません。",
+                        "secretKeyLabel": "プロジェクトのシークレットキー",
+                        "secretKeyHelper": "SDK が tasks.trigger 呼び出しの認証に使う、プロジェクト単位のサーバーシークレット (tr_dev_… または tr_prod_…)。BYO / 上書きでは必須です。",
+                        "projectRefLabel": "プロジェクト参照",
+                        "projectRefHelper": "Trigger.dev のプロジェクト参照 (例: proj_abc123)。BYO / 上書きでは必須です。",
+                        "apiUrlLabel": "API URL (セルフホストのみ)",
+                        "apiUrlHelper": "セルフホストインスタンス用に Trigger.dev の API エンドポイントを上書きします。https://api.trigger.dev を使う場合は空欄のままにしてください。"
                     }
                 },
                 "actions": {
-                    "save": "Save",
-                    "rotate": "Rotate credential",
-                    "forceInvalidate": "Force invalidate",
-                    "revert": "Revert to inherit"
+                    "save": "保存",
+                    "rotate": "認証情報をローテーション",
+                    "forceInvalidate": "強制的に無効化",
+                    "revert": "継承に戻す"
                 },
                 "forceInvalidate": {
-                    "title": "Force-invalidate credential",
-                    "description": "Bumps the credential version and emits an audit row. Rate-limited to once per minute. In-flight runs keep their captured version and drain gracefully; new enqueues see the bumped version.",
-                    "cancel": "Cancel",
-                    "confirm": "Force invalidate"
+                    "title": "認証情報を強制的に無効化",
+                    "description": "認証情報のバージョンを上げ、監査ログを記録します。実行できるのは 1 分に 1 回までです。実行中の処理は取得済みのバージョンを使い続けて正常に完了し、新しくキューに入るものは上がったバージョンを使います。",
+                    "cancel": "キャンセル",
+                    "confirm": "強制的に無効化"
                 },
                 "revert": {
-                    "title": "Revert to inherit",
-                    "description": "Clears the credential pointer, bumps the credential version, and routes future jobs through the platform default. Idempotent — a tenant already in inherit mode is unchanged.",
-                    "cancel": "Cancel",
-                    "confirm": "Revert to inherit"
+                    "title": "継承に戻す",
+                    "description": "認証情報ポインターをクリアし、認証情報のバージョンを上げ、今後のジョブをプラットフォームのデフォルト経由で実行します。何度実行しても結果は同じで、すでに継承モードのテナントは変更されません。",
+                    "cancel": "キャンセル",
+                    "confirm": "継承に戻す"
                 },
                 "messages": {
-                    "saveSuccess": "Job-runtime configuration saved",
-                    "saveError": "Failed to save job-runtime configuration",
-                    "rotateSuccess": "Credential rotated (now v{version})",
-                    "rotateError": "Failed to rotate credential",
-                    "invalidateSuccess": "Credential invalidated (now v{version})",
-                    "invalidateError": "Failed to force-invalidate credential",
-                    "revertSuccess": "Reverted to inherit",
-                    "revertError": "Failed to revert to inherit",
-                    "invalidJson": "Credentials JSON is not valid JSON",
-                    "secretRefRequired": "Secret pointer is required when mode is not inherit",
-                    "requiredFieldsMissing": "Required credential fields are empty: {fields}",
-                    "providerNoLongerAllowed": "Provider {provider} is no longer enabled by the operator. Revert to inherit or pick an allowed provider before saving.",
-                    "noProvidersAvailable": "The operator has not enabled any job-runtime providers for tenant overlays. Switch to inherit mode or contact your operator."
+                    "saveSuccess": "ジョブ実行環境の設定を保存しました",
+                    "saveError": "ジョブ実行環境の設定を保存できませんでした",
+                    "rotateSuccess": "認証情報をローテーションしました (現在 v{version})",
+                    "rotateError": "認証情報をローテーションできませんでした",
+                    "invalidateSuccess": "認証情報を無効化しました (現在 v{version})",
+                    "invalidateError": "認証情報を強制的に無効化できませんでした",
+                    "revertSuccess": "継承に戻しました",
+                    "revertError": "継承に戻せませんでした",
+                    "invalidJson": "認証情報 JSON が有効な JSON ではありません",
+                    "secretRefRequired": "モードが継承以外の場合、シークレットポインターは必須です",
+                    "requiredFieldsMissing": "必須の認証情報フィールドが空です: {fields}",
+                    "providerNoLongerAllowed": "プロバイダー {provider} は運用者によって無効にされました。保存する前に、継承に戻すか、許可されているプロバイダーを選択してください。",
+                    "noProvidersAvailable": "運用者がテナントのオーバーレイ向けにジョブ実行環境プロバイダーを 1 つも有効にしていません。継承モードに切り替えるか、運用者に問い合わせてください。"
                 }
             },
             "digest": {

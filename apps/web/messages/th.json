@@ -5018,96 +5018,96 @@
                 }
             },
             "jobRuntime": {
-                "title": "Job Runtime",
-                "subtitle": "Override the platform-default job-runtime provider with your own credentials. Inherit falls back to the platform default; BYO keeps the same provider with tenant credentials; Override switches both provider and credentials.",
+                "title": "ระบบประมวลผลงานเบื้องหลัง",
+                "subtitle": "แทนที่ผู้ให้บริการระบบประมวลผลงานเบื้องหลังค่าเริ่มต้นของแพลตฟอร์มด้วยข้อมูลรับรองของคุณเอง โหมดสืบทอดจะกลับไปใช้ค่าเริ่มต้นของแพลตฟอร์ม โหมด BYO จะใช้ผู้ให้บริการเดิมกับข้อมูลรับรองของผู้เช่า ส่วนโหมดแทนที่จะเปลี่ยนทั้งผู้ให้บริการและข้อมูลรับรอง",
                 "mode": {
-                    "inherit": "Inherit (platform default)",
-                    "byo": "Bring your own credentials",
-                    "override": "Override provider and credentials"
+                    "inherit": "สืบทอด (ค่าเริ่มต้นของแพลตฟอร์ม)",
+                    "byo": "ใช้ข้อมูลรับรองของคุณเอง",
+                    "override": "แทนที่ผู้ให้บริการและข้อมูลรับรอง"
                 },
                 "readout": {
-                    "mode": "Active mode",
-                    "provider": "Active provider",
-                    "providerNone": "Platform default",
-                    "credentialVersion": "Credential version",
-                    "credentialsRef": "Credential pointer",
-                    "noCredentials": "None",
-                    "noOverlay": "No overlay row",
-                    "updatedAt": "Last updated",
-                    "enabled": "Enabled",
-                    "yes": "Yes",
-                    "no": "No"
+                    "mode": "โหมดที่ใช้อยู่",
+                    "provider": "ผู้ให้บริการที่ใช้อยู่",
+                    "providerNone": "ค่าเริ่มต้นของแพลตฟอร์ม",
+                    "credentialVersion": "เวอร์ชันข้อมูลรับรอง",
+                    "credentialsRef": "ตัวชี้ข้อมูลรับรอง",
+                    "noCredentials": "ไม่มี",
+                    "noOverlay": "ไม่มีแถวโอเวอร์เลย์",
+                    "updatedAt": "อัปเดตล่าสุด",
+                    "enabled": "เปิดใช้งาน",
+                    "yes": "ใช่",
+                    "no": "ไม่"
                 },
                 "fields": {
-                    "providerLabel": "Provider",
-                    "providerHelper": "Picks the worker runtime used to dispatch background jobs for this tenant.",
-                    "modeLabel": "Mode",
+                    "providerLabel": "ผู้ให้บริการ",
+                    "providerHelper": "เลือกรันไทม์ของเวิร์กเกอร์ที่ใช้ส่งจ็อบเบื้องหลังของผู้เช่านี้",
+                    "modeLabel": "โหมด",
                     "modeHelper": {
-                        "inherit": "Use the platform-default credentials. The dispatcher resolves this tenant to the same runtime as everyone else.",
-                        "byo": "Keep the same provider as the platform default but use your own credentials.",
-                        "override": "Switch to a different provider and supply your own credentials."
+                        "inherit": "ใช้ข้อมูลรับรองค่าเริ่มต้นของแพลตฟอร์ม ตัวกระจายงานจะให้ผู้เช่านี้ใช้รันไทม์เดียวกับผู้เช่ารายอื่นทั้งหมด",
+                        "byo": "ใช้ผู้ให้บริการเดียวกับค่าเริ่มต้นของแพลตฟอร์ม แต่ใช้ข้อมูลรับรองของคุณเอง",
+                        "override": "เปลี่ยนไปใช้ผู้ให้บริการอื่นและระบุข้อมูลรับรองของคุณเอง"
                     },
-                    "enabledLabel": "Enabled",
-                    "enabledHelper": "Soft-disable without dropping the credential pointer. When off, the dispatcher treats this tenant as inherit so operators can quickly fall back."
+                    "enabledLabel": "เปิดใช้งาน",
+                    "enabledHelper": "ปิดใช้งานชั่วคราวโดยไม่ลบตัวชี้ข้อมูลรับรอง เมื่อปิดอยู่ ตัวกระจายงานจะถือว่าผู้เช่านี้อยู่ในโหมดสืบทอด เพื่อให้ผู้ดูแลระบบสลับกลับได้อย่างรวดเร็ว"
                 },
                 "credentials": {
-                    "title": "Credentials",
-                    "subtitle": "Provide an opaque pointer into the encrypted secrets store. Plaintext credentials never round-trip through this UI — paste the JSON blob to record what was provisioned; the secret pointer is what the dispatcher resolves.",
-                    "secretRefLabel": "Secret pointer",
+                    "title": "ข้อมูลรับรอง",
+                    "subtitle": "ระบุตัวชี้แบบทึบที่ชี้ไปยังคลังรหัสลับที่เข้ารหัส ข้อมูลรับรองแบบข้อความธรรมดาจะไม่ถูกส่งไปมาผ่านหน้าจอนี้ วาง JSON เพื่อบันทึกสิ่งที่จัดเตรียมไว้ ส่วนสิ่งที่ตัวกระจายงานใช้ค้นหาคือตัวชี้รหัสลับ",
+                    "secretRefLabel": "ตัวชี้รหัสลับ",
                     "secretRefPlaceholder": "tenant-job-runtime:42a1b8de:trigger:v3",
-                    "jsonLabel": "Credentials JSON (reference only)",
+                    "jsonLabel": "JSON ข้อมูลรับรอง (ใช้อ้างอิงเท่านั้น)",
                     "jsonPlaceholder": "{\n    \"token\": \"...\"\n}",
-                    "jsonHelper": "Per-provider schema-driven forms land in a follow-up sub-story. For now, paste the JSON shape from providers.md as a free-form reference."
+                    "jsonHelper": "ฟอร์มตามสคีมาของผู้ให้บริการแต่ละรายจะมาในเรื่องย่อยถัดไป ตอนนี้ให้วางโครงสร้าง JSON จาก providers.md ไว้เป็นข้อมูลอ้างอิงแบบอิสระ"
                 },
                 "trigger": {
                     "banner": {
-                        "inherit": "Using the platform's shared Trigger.dev project. No tenant credentials are required — jobs dispatch through the operator-default project.",
-                        "byo": "Bring your own Trigger.dev account + project. Paste the PAT, project secret key, and project ref from your Trigger.dev dashboard.",
-                        "override": "Override the platform default with your own Trigger.dev project. Same credential shape as BYO — choose this when you're explicitly opting out of the platform default rather than supplementing it."
+                        "inherit": "ใช้โปรเจกต์ Trigger.dev ที่แพลตฟอร์มใช้ร่วมกัน ไม่ต้องใช้ข้อมูลรับรองของผู้เช่า จ็อบจะถูกส่งผ่านโปรเจกต์ค่าเริ่มต้นของผู้ดูแลระบบ",
+                        "byo": "ใช้บัญชีและโปรเจกต์ Trigger.dev ของคุณเอง วาง PAT คีย์ลับของโปรเจกต์ และรหัสอ้างอิงโปรเจกต์จากแดชบอร์ด Trigger.dev ของคุณ",
+                        "override": "แทนที่ค่าเริ่มต้นของแพลตฟอร์มด้วยโปรเจกต์ Trigger.dev ของคุณเอง ใช้ข้อมูลรับรองรูปแบบเดียวกับ BYO เลือกโหมดนี้เมื่อคุณตั้งใจเลิกใช้ค่าเริ่มต้นของแพลตฟอร์มอย่างชัดเจน แทนที่จะใช้เสริมกัน"
                     },
                     "fields": {
-                        "accessTokenLabel": "Personal Access Token (PAT)",
-                        "accessTokenHelper": "Trigger.dev management PAT (tr_pat_…) from your Trigger.dev account. Required for BYO / Override; unused in Inherit mode.",
-                        "secretKeyLabel": "Project Secret Key",
-                        "secretKeyHelper": "Project-scoped server secret (tr_dev_… or tr_prod_…) used by the SDK to authenticate tasks.trigger calls. Required for BYO / Override.",
-                        "projectRefLabel": "Project Ref",
-                        "projectRefHelper": "Trigger.dev project reference (e.g. proj_abc123). Required for BYO / Override.",
-                        "apiUrlLabel": "API URL (self-hosted only)",
-                        "apiUrlHelper": "Override the Trigger.dev API endpoint for a self-hosted instance. Leave blank to use https://api.trigger.dev."
+                        "accessTokenLabel": "โทเค็นการเข้าถึงส่วนบุคคล (PAT)",
+                        "accessTokenHelper": "PAT สำหรับการจัดการ Trigger.dev (tr_pat_…) จากบัญชี Trigger.dev ของคุณ จำเป็นสำหรับ BYO / แทนที่ และไม่ใช้ในโหมดสืบทอด",
+                        "secretKeyLabel": "คีย์ลับของโปรเจกต์",
+                        "secretKeyHelper": "รหัสลับฝั่งเซิร์ฟเวอร์ระดับโปรเจกต์ (tr_dev_… หรือ tr_prod_…) ที่ SDK ใช้ยืนยันตัวตนการเรียก tasks.trigger จำเป็นสำหรับ BYO / แทนที่",
+                        "projectRefLabel": "รหัสอ้างอิงโปรเจกต์",
+                        "projectRefHelper": "รหัสอ้างอิงโปรเจกต์ Trigger.dev (เช่น proj_abc123) จำเป็นสำหรับ BYO / แทนที่",
+                        "apiUrlLabel": "API URL (เฉพาะแบบโฮสต์เอง)",
+                        "apiUrlHelper": "แทนที่ปลายทาง API ของ Trigger.dev สำหรับอินสแตนซ์แบบโฮสต์เอง เว้นว่างไว้เพื่อใช้ https://api.trigger.dev"
                     }
                 },
                 "actions": {
-                    "save": "Save",
-                    "rotate": "Rotate credential",
-                    "forceInvalidate": "Force invalidate",
-                    "revert": "Revert to inherit"
+                    "save": "บันทึก",
+                    "rotate": "หมุนข้อมูลรับรอง",
+                    "forceInvalidate": "บังคับเพิกถอน",
+                    "revert": "กลับไปใช้โหมดสืบทอด"
                 },
                 "forceInvalidate": {
-                    "title": "Force-invalidate credential",
-                    "description": "Bumps the credential version and emits an audit row. Rate-limited to once per minute. In-flight runs keep their captured version and drain gracefully; new enqueues see the bumped version.",
-                    "cancel": "Cancel",
-                    "confirm": "Force invalidate"
+                    "title": "บังคับเพิกถอนข้อมูลรับรอง",
+                    "description": "เพิ่มเวอร์ชันข้อมูลรับรองและเขียนแถวบันทึกการตรวจสอบ ทำได้ไม่เกินนาทีละครั้ง การรันที่กำลังทำงานอยู่จะใช้เวอร์ชันที่จับไว้ต่อไปและทยอยจบอย่างราบรื่น ส่วนงานที่เข้าคิวใหม่จะเห็นเวอร์ชันที่เพิ่มขึ้น",
+                    "cancel": "ยกเลิก",
+                    "confirm": "บังคับเพิกถอน"
                 },
                 "revert": {
-                    "title": "Revert to inherit",
-                    "description": "Clears the credential pointer, bumps the credential version, and routes future jobs through the platform default. Idempotent — a tenant already in inherit mode is unchanged.",
-                    "cancel": "Cancel",
-                    "confirm": "Revert to inherit"
+                    "title": "กลับไปใช้โหมดสืบทอด",
+                    "description": "ล้างตัวชี้ข้อมูลรับรอง เพิ่มเวอร์ชันข้อมูลรับรอง และส่งจ็อบต่อจากนี้ผ่านค่าเริ่มต้นของแพลตฟอร์ม ทำซ้ำได้โดยผลลัพธ์ไม่เปลี่ยน: ผู้เช่าที่อยู่ในโหมดสืบทอดอยู่แล้วจะไม่เปลี่ยนแปลง",
+                    "cancel": "ยกเลิก",
+                    "confirm": "กลับไปใช้โหมดสืบทอด"
                 },
                 "messages": {
-                    "saveSuccess": "Job-runtime configuration saved",
-                    "saveError": "Failed to save job-runtime configuration",
-                    "rotateSuccess": "Credential rotated (now v{version})",
-                    "rotateError": "Failed to rotate credential",
-                    "invalidateSuccess": "Credential invalidated (now v{version})",
-                    "invalidateError": "Failed to force-invalidate credential",
-                    "revertSuccess": "Reverted to inherit",
-                    "revertError": "Failed to revert to inherit",
-                    "invalidJson": "Credentials JSON is not valid JSON",
-                    "secretRefRequired": "Secret pointer is required when mode is not inherit",
-                    "requiredFieldsMissing": "Required credential fields are empty: {fields}",
-                    "providerNoLongerAllowed": "Provider {provider} is no longer enabled by the operator. Revert to inherit or pick an allowed provider before saving.",
-                    "noProvidersAvailable": "The operator has not enabled any job-runtime providers for tenant overlays. Switch to inherit mode or contact your operator."
+                    "saveSuccess": "บันทึกการกำหนดค่าระบบประมวลผลงานเบื้องหลังแล้ว",
+                    "saveError": "บันทึกการกำหนดค่าระบบประมวลผลงานเบื้องหลังไม่สำเร็จ",
+                    "rotateSuccess": "หมุนข้อมูลรับรองแล้ว (ตอนนี้เป็น v{version})",
+                    "rotateError": "หมุนข้อมูลรับรองไม่สำเร็จ",
+                    "invalidateSuccess": "เพิกถอนข้อมูลรับรองแล้ว (ตอนนี้เป็น v{version})",
+                    "invalidateError": "บังคับเพิกถอนข้อมูลรับรองไม่สำเร็จ",
+                    "revertSuccess": "กลับไปใช้โหมดสืบทอดแล้ว",
+                    "revertError": "กลับไปใช้โหมดสืบทอดไม่สำเร็จ",
+                    "invalidJson": "JSON ข้อมูลรับรองไม่ใช่ JSON ที่ถูกต้อง",
+                    "secretRefRequired": "ต้องระบุตัวชี้รหัสลับเมื่อโหมดไม่ใช่สืบทอด",
+                    "requiredFieldsMissing": "ช่องข้อมูลรับรองที่จำเป็นยังว่างอยู่: {fields}",
+                    "providerNoLongerAllowed": "ผู้ดูแลระบบไม่ได้เปิดใช้ผู้ให้บริการ {provider} อีกต่อไป โปรดกลับไปใช้โหมดสืบทอดหรือเลือกผู้ให้บริการที่อนุญาตก่อนบันทึก",
+                    "noProvidersAvailable": "ผู้ดูแลระบบยังไม่ได้เปิดใช้ผู้ให้บริการระบบประมวลผลงานเบื้องหลังรายใดสำหรับโอเวอร์เลย์ของผู้เช่า สลับไปใช้โหมดสืบทอดหรือติดต่อผู้ดูแลระบบของคุณ"
                 }
             },
             "digest": {
