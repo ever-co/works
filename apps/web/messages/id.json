@@ -5766,18 +5766,18 @@
                 }
             },
             "repositories": {
-                "title": "Repositories",
-                "subtitle": "A global registry of repositories your agents can be granted access to, independent of Works.",
-                "addRepo": "Add Repo",
-                "editRepo": "Edit {name}",
-                "emptyTitle": "No repositories yet",
-                "emptyDescription": "Add a repository manually or import one from a GitHub App installation to make it attachable to your agents.",
+                "title": "Repositori",
+                "subtitle": "Registri global berisi repositori yang aksesnya dapat diberikan kepada agen Anda, terpisah dari Work.",
+                "addRepo": "Tambah Repositori",
+                "editRepo": "Ubah {name}",
+                "emptyTitle": "Belum ada repositori",
+                "emptyDescription": "Tambahkan repositori secara manual atau impor dari instalasi GitHub App agar dapat dilampirkan ke agen Anda.",
                 "columns": {
-                    "name": "Name",
+                    "name": "Nama",
                     "url": "URL",
-                    "credential": "Credential",
-                    "source": "Source",
-                    "updated": "Updated"
+                    "credential": "Kredensial",
+                    "source": "Sumber",
+                    "updated": "Diperbarui"
                 },
                 "source": {
                     "manual": "Manual",
@@ -5785,58 +5785,58 @@
                     "github-app": "GitHub App"
                 },
                 "credential": {
-                    "inherit": "Inherited",
+                    "inherit": "Diwarisi",
                     "github-app": "GitHub App",
-                    "secret-ref": "Secret reference"
+                    "secret-ref": "Referensi rahasia"
                 },
                 "tabs": {
-                    "general": "General",
-                    "environment": "Environment"
+                    "general": "Umum",
+                    "environment": "Lingkungan"
                 },
                 "fields": {
-                    "url": "Repository URL",
-                    "name": "Name",
-                    "mountPath": "Mount Path",
-                    "mountPathHint": "Mounted at /workspace/{path}",
-                    "defaultBranch": "Default Branch",
-                    "credentialKey": "Credential Key",
-                    "credentialInstallation": "Select installation",
-                    "description": "Description",
-                    "availableInAllProjects": "Available in all projects",
-                    "availableInAllProjectsHint": "Offer this repository everywhere without an explicit attachment."
+                    "url": "URL Repositori",
+                    "name": "Nama",
+                    "mountPath": "Jalur Mount",
+                    "mountPathHint": "Di-mount di /workspace/{path}",
+                    "defaultBranch": "Branch Default",
+                    "credentialKey": "Kunci Kredensial",
+                    "credentialInstallation": "Pilih instalasi",
+                    "description": "Deskripsi",
+                    "availableInAllProjects": "Tersedia di semua proyek",
+                    "availableInAllProjectsHint": "Tawarkan repositori ini di mana saja tanpa perlu dilampirkan secara eksplisit."
                 },
-                "save": "Save",
-                "cancel": "Cancel",
-                "edit": "Edit",
-                "delete": "Delete",
-                "created": "Repository added",
-                "updated": "Repository updated",
-                "deleted": "Repository deleted",
-                "saveError": "Failed to save repository",
-                "deleteError": "Failed to delete repository",
-                "importTitle": "Import from GitHub App",
-                "importSubtitle": "Repositories available through your GitHub App installations can be imported with one click.",
-                "import": "Import",
-                "imported": "Repository imported",
-                "importError": "Failed to import repository",
+                "save": "Simpan",
+                "cancel": "Batal",
+                "edit": "Ubah",
+                "delete": "Hapus",
+                "created": "Repositori ditambahkan",
+                "updated": "Repositori diperbarui",
+                "deleted": "Repositori dihapus",
+                "saveError": "Gagal menyimpan repositori",
+                "deleteError": "Gagal menghapus repositori",
+                "importTitle": "Impor dari GitHub App",
+                "importSubtitle": "Repositori yang tersedia melalui instalasi GitHub App Anda dapat diimpor dengan satu klik.",
+                "import": "Impor",
+                "imported": "Repositori diimpor",
+                "importError": "Gagal mengimpor repositori",
                 "envFiles": {
-                    "masked": "{count} env file(s) stored. Contents are hidden until revealed.",
-                    "reveal": "Reveal",
-                    "revealError": "Failed to load env files",
-                    "add": "Add .env file",
-                    "remove": "Remove file",
-                    "saveAll": "Save All",
-                    "saved": "Env files saved",
-                    "saveError": "Failed to save env files",
-                    "savedWithRepo": "Env files are saved together with the repository."
+                    "masked": "{count} berkas env tersimpan. Isinya disembunyikan sampai ditampilkan.",
+                    "reveal": "Tampilkan",
+                    "revealError": "Gagal memuat berkas env",
+                    "add": "Tambah berkas .env",
+                    "remove": "Hapus berkas",
+                    "saveAll": "Simpan Semua",
+                    "saved": "Berkas env disimpan",
+                    "saveError": "Gagal menyimpan berkas env",
+                    "savedWithRepo": "Berkas env disimpan bersama repositori."
                 },
                 "agentCard": {
-                    "title": "Repositories",
-                    "subtitle": "Grant this agent access to repositories from your registry.",
-                    "fleetHint": "Attached repositories are mounted next to the Task's repository on fleet runs and get their own pull request when they change.",
-                    "empty": "No repositories in your registry yet.",
-                    "manageLink": "Manage repositories",
-                    "toggleError": "Failed to update repository attachment"
+                    "title": "Repositori",
+                    "subtitle": "Berikan agen ini akses ke repositori dari registri Anda.",
+                    "fleetHint": "Repositori yang dilampirkan di-mount di samping repositori Tugas pada eksekusi Fleet, dan masing-masing mendapatkan pull request sendiri saat berubah.",
+                    "empty": "Belum ada repositori di registri Anda.",
+                    "manageLink": "Kelola repositori",
+                    "toggleError": "Gagal memperbarui lampiran repositori"
                 }
             },
             "costs": {

@@ -5766,77 +5766,77 @@
                 }
             },
             "repositories": {
-                "title": "Repositories",
-                "subtitle": "A global registry of repositories your agents can be granted access to, independent of Works.",
-                "addRepo": "Add Repo",
-                "editRepo": "Edit {name}",
-                "emptyTitle": "No repositories yet",
-                "emptyDescription": "Add a repository manually or import one from a GitHub App installation to make it attachable to your agents.",
+                "title": "저장소",
+                "subtitle": "에이전트에 접근 권한을 부여할 수 있는 저장소의 전역 레지스트리로, Works와는 별개입니다.",
+                "addRepo": "저장소 추가",
+                "editRepo": "{name} 편집",
+                "emptyTitle": "아직 저장소가 없습니다",
+                "emptyDescription": "저장소를 직접 추가하거나 GitHub 앱 설치에서 가져오면 에이전트에 연결할 수 있습니다.",
                 "columns": {
-                    "name": "Name",
+                    "name": "이름",
                     "url": "URL",
-                    "credential": "Credential",
-                    "source": "Source",
-                    "updated": "Updated"
+                    "credential": "자격 증명",
+                    "source": "소스",
+                    "updated": "수정일"
                 },
                 "source": {
-                    "manual": "Manual",
+                    "manual": "수동",
                     "work": "Work",
-                    "github-app": "GitHub App"
+                    "github-app": "GitHub 앱"
                 },
                 "credential": {
-                    "inherit": "Inherited",
-                    "github-app": "GitHub App",
-                    "secret-ref": "Secret reference"
+                    "inherit": "상속됨",
+                    "github-app": "GitHub 앱",
+                    "secret-ref": "시크릿 참조"
                 },
                 "tabs": {
-                    "general": "General",
-                    "environment": "Environment"
+                    "general": "일반",
+                    "environment": "환경"
                 },
                 "fields": {
-                    "url": "Repository URL",
-                    "name": "Name",
-                    "mountPath": "Mount Path",
-                    "mountPathHint": "Mounted at /workspace/{path}",
-                    "defaultBranch": "Default Branch",
-                    "credentialKey": "Credential Key",
-                    "credentialInstallation": "Select installation",
-                    "description": "Description",
-                    "availableInAllProjects": "Available in all projects",
-                    "availableInAllProjectsHint": "Offer this repository everywhere without an explicit attachment."
+                    "url": "저장소 URL",
+                    "name": "이름",
+                    "mountPath": "마운트 경로",
+                    "mountPathHint": "/workspace/{path}에 마운트됨",
+                    "defaultBranch": "기본 브랜치",
+                    "credentialKey": "자격 증명 키",
+                    "credentialInstallation": "설치 선택",
+                    "description": "설명",
+                    "availableInAllProjects": "모든 프로젝트에서 사용 가능",
+                    "availableInAllProjectsHint": "따로 연결하지 않아도 이 저장소를 어디서나 사용할 수 있게 합니다."
                 },
-                "save": "Save",
-                "cancel": "Cancel",
-                "edit": "Edit",
-                "delete": "Delete",
-                "created": "Repository added",
-                "updated": "Repository updated",
-                "deleted": "Repository deleted",
-                "saveError": "Failed to save repository",
-                "deleteError": "Failed to delete repository",
-                "importTitle": "Import from GitHub App",
-                "importSubtitle": "Repositories available through your GitHub App installations can be imported with one click.",
-                "import": "Import",
-                "imported": "Repository imported",
-                "importError": "Failed to import repository",
+                "save": "저장",
+                "cancel": "취소",
+                "edit": "편집",
+                "delete": "삭제",
+                "created": "저장소가 추가되었습니다",
+                "updated": "저장소가 업데이트되었습니다",
+                "deleted": "저장소가 삭제되었습니다",
+                "saveError": "저장소를 저장하지 못했습니다",
+                "deleteError": "저장소를 삭제하지 못했습니다",
+                "importTitle": "GitHub 앱에서 가져오기",
+                "importSubtitle": "GitHub 앱 설치를 통해 사용할 수 있는 저장소는 클릭 한 번으로 가져올 수 있습니다.",
+                "import": "가져오기",
+                "imported": "저장소를 가져왔습니다",
+                "importError": "저장소를 가져오지 못했습니다",
                 "envFiles": {
-                    "masked": "{count} env file(s) stored. Contents are hidden until revealed.",
-                    "reveal": "Reveal",
-                    "revealError": "Failed to load env files",
-                    "add": "Add .env file",
-                    "remove": "Remove file",
-                    "saveAll": "Save All",
-                    "saved": "Env files saved",
-                    "saveError": "Failed to save env files",
-                    "savedWithRepo": "Env files are saved together with the repository."
+                    "masked": "env 파일 {count}개가 저장되어 있습니다. 표시하기 전까지 내용은 숨겨집니다.",
+                    "reveal": "표시",
+                    "revealError": "env 파일을 불러오지 못했습니다",
+                    "add": ".env 파일 추가",
+                    "remove": "파일 제거",
+                    "saveAll": "모두 저장",
+                    "saved": "env 파일이 저장되었습니다",
+                    "saveError": "env 파일을 저장하지 못했습니다",
+                    "savedWithRepo": "env 파일은 저장소와 함께 저장됩니다."
                 },
                 "agentCard": {
-                    "title": "Repositories",
-                    "subtitle": "Grant this agent access to repositories from your registry.",
-                    "fleetHint": "Attached repositories are mounted next to the Task's repository on fleet runs and get their own pull request when they change.",
-                    "empty": "No repositories in your registry yet.",
-                    "manageLink": "Manage repositories",
-                    "toggleError": "Failed to update repository attachment"
+                    "title": "저장소",
+                    "subtitle": "레지스트리에 있는 저장소에 대한 접근 권한을 이 에이전트에 부여합니다.",
+                    "fleetHint": "연결된 저장소는 Fleet에서 실행할 때 작업의 저장소 옆에 마운트되며, 변경되면 저장소마다 별도의 풀 리퀘스트가 생성됩니다.",
+                    "empty": "레지스트리에 아직 저장소가 없습니다.",
+                    "manageLink": "저장소 관리",
+                    "toggleError": "저장소 연결을 업데이트하지 못했습니다"
                 }
             },
             "costs": {
