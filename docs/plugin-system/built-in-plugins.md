@@ -1168,9 +1168,9 @@ Model defaults as of 2026-11-05 — source: [Claude Code model configuration](ht
 
 **Environment Variables:**
 
-| Variable                         | Required | Description                                                                                                                                  |
-| -------------------------------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| `PLUGIN_CLAUDE_CODE_OAUTH_TOKEN` | No       | OAuth token for the whole installation (can be set in user settings instead). Billing Mode `api-key` falls back to it when no API key is set |
+| Variable                         | Required | Description                                                                                                                                                      |
+| -------------------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `PLUGIN_CLAUDE_CODE_OAUTH_TOKEN` | No       | OAuth token for the whole installation (can be set in user settings instead). Billing Mode Anthropic API key (`api-key`) falls back to it when no API key is set |
 
 ### Claude Managed Agent
 
