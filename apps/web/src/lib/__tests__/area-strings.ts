@@ -143,6 +143,14 @@ export function describeAreaStrings(area: AreaStrings): void {
             }
         });
 
+        it('gives no tag the name of a placeholder, so a rich render can fill both', () => {
+            for (const path of paths) {
+                const english = at(en, path) as string;
+                const shared = tags(english).filter((tag) => placeholders(english).includes(tag));
+                expect(shared, path).toEqual([]);
+            }
+        });
+
         it('formats every English leaf with the sample values', () => {
             const errors: string[] = [];
             const markup = createTranslator({
