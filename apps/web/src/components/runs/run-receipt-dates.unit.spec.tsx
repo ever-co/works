@@ -55,7 +55,7 @@ vi.mock('@/i18n/navigation', () => ({
     ),
 }));
 vi.mock('@/app/actions/runs', () => ({
-    getRunReceiptAction: async () => RECEIPT,
+    getRunReceiptAction: () => Promise.resolve(RECEIPT),
 }));
 
 describe('when a run started, on its receipt', () => {

@@ -110,11 +110,11 @@ function factRow(overrides: Partial<MemoryFactDto>): ReactElement {
 }
 
 function answerWith(bodies: Record<string, unknown>): void {
-    const fetchMock = vi.fn(async (input: RequestInfo | URL) => {
+    const fetchMock = vi.fn((input: RequestInfo | URL) => {
         const url = String(input);
         const path = Object.keys(bodies).find((start) => url.startsWith(start));
         const body = path ? bodies[path] : {};
-        return new Response(JSON.stringify(body), { status: 200 });
+        return Promise.resolve(new Response(JSON.stringify(body), { status: 200 }));
     });
     vi.stubGlobal('fetch', fetchMock);
 }

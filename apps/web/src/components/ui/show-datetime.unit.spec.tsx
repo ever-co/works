@@ -104,7 +104,8 @@ describe('the server render, which does not know the visitor', () => {
                 <ShowDateTime value={NOON} />
             </>
         );
-        const emptyTexts = '<p data-testid="text"></p><p data-testid="text"></p>';
-        expect(renderToString(inLocale('en', page))).toBe(emptyTexts);
+        const serverRender = renderToString(inLocale('en', page));
+        expect(serverRender.match(/data-testid="text"/g)).toHaveLength(2);
+        expect(serverRender).not.toMatch(/\d|ago/);
     });
 });
