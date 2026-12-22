@@ -12924,6 +12924,297 @@
                 "back": "Fleet पर वापस जाएँ"
             }
         },
+        "schedules": {
+            "unattendedCredentialNote": "रन {computer} पर होते हैं और उसी कंप्यूटर पर सेट किए गए Claude Code या Codex साइन-इन, या API कुंजी, का इस्तेमाल करते हैं। Ever Works इसकी कोई कॉपी नहीं रखता। अगर वह साइन-इन समाप्त हो जाए, तो अगला रन विफल हो जाता है और यह शेड्यूल तब तक “देखने की ज़रूरत” में दिखता है, जब तक कोई {computer} पर फिर से साइन इन नहीं करता।",
+            "agentSessions": {
+                "title": "एजेंट सत्र",
+                "row": "{agent} · {cadence}",
+                "next": "अगला {when}",
+                "paused": "रुका हुआ",
+                "openTask": "टास्क खोलें",
+                "costNote": "हर रन किसी भी दूसरे रन की तरह अपनी लागत के साथ “रन” में दिखता है।"
+            },
+            "breaker": {
+                "pauseAll": "सभी रोकें",
+                "confirm": "{computer} पर {count, plural, one {# शेड्यूल} other {# शेड्यूल}} अस्थायी रूप से रोकें? {running, plural, =0 {अभी कुछ नहीं चल रहा है।} one {चल रहा # रन पूरा होगा; कुछ नया शुरू नहीं होगा।} other {चल रहे # रन पूरे होंगे; कुछ नया शुरू नहीं होगा।}} कुछ भी हटाया नहीं जाएगा।",
+                "done": "{computer} पर {count, plural, one {# शेड्यूल अस्थायी रूप से रोका गया} other {# शेड्यूल अस्थायी रूप से रोके गए}}।",
+                "undo": "पूर्ववत करें",
+                "undone": "{count, plural, one {# शेड्यूल फिर शुरू किया गया} other {# शेड्यूल फिर शुरू किए गए}}।",
+                "failed": "इस कंप्यूटर के शेड्यूल अस्थायी रूप से रोके नहीं जा सके।"
+            },
+            "tab": {
+                "zones": "{computer} का समय {zone} के अनुसार है · आप {viewerZone} में हैं",
+                "zonesUnknown": "{computer} ने अभी तक अपना समय क्षेत्र नहीं बताया है, इसलिए इसके समय UTC में दिखते हैं · आप {viewerZone} में हैं",
+                "new": "नया शेड्यूल",
+                "needsManage": "शेड्यूल के लिए प्रबंधन चालू होना चाहिए: {computer} पर `ever-works-node start --manage` चलाएँ।",
+                "unsupportedKind": "इस तरह के नोड पर शेड्यूल अभी उपलब्ध नहीं हैं।",
+                "emptyTitle": "{computer} पर कुछ भी शेड्यूल नहीं है",
+                "emptyExample": "उदाहरण के लिए: सोमवार से शुक्रवार 02:00 बजे टेस्ट चलाएँ, या हर 30 मिनट में सभी चेकआउट पुल करें।",
+                "noCredits": "कमांड शेड्यूल आपके कंप्यूटर पर चलता है: इसमें मॉडल के टोकन या क्रेडिट खर्च नहीं होते।"
+            },
+            "glyphs": {
+                "active": "सक्रिय",
+                "running": "चल रहा है",
+                "paused": "रुका हुआ",
+                "neverRuns": "कभी नहीं चलता"
+            },
+            "row": {
+                "next": "अगला {computer}",
+                "nextTwoZones": "अगला {computer} (आपके यहाँ {viewer})",
+                "noNext": "कोई रन शेड्यूल नहीं है",
+                "running": "चल रहा है",
+                "paused": "आपने रोका है",
+                "pausedFailures": "लगातार 5 बार विफल होने के बाद रुका हुआ",
+                "last": "पिछला रन: {status}"
+            },
+            "statuses": {
+                "running": "चल रहा है",
+                "done": "✓",
+                "failed": "✗ विफल",
+                "timeout": "✗ समय सीमा समाप्त",
+                "skippedOverlap": "⊘ छोड़ा गया",
+                "skippedOffline": "⊘ छोड़ा गया"
+            },
+            "sync": {
+                "synced": "{computer} के साथ सिंक है",
+                "pending": "{computer} के वापस आने पर सिंक होगा",
+                "unsupported": "कभी नहीं चलता · {computer} पर नोड अपडेट करें",
+                "refused": "कंप्यूटर ने इस शेड्यूल को अस्वीकार कर दिया"
+            },
+            "reasons": {
+                "offline": "{computer} ऑफ़लाइन है: “अभी चलाएँ” के लिए इसका ऑनलाइन होना ज़रूरी है"
+            },
+            "actions": {
+                "runNow": "अभी चलाएँ",
+                "pause": "रोकें",
+                "resume": "फिर शुरू करें",
+                "edit": "संपादित करें",
+                "duplicate": "डुप्लिकेट करें",
+                "delete": "हटाएँ"
+            },
+            "confirmRun": "{computer} पर “{name}” को अभी चलाएँ? ये असली मशीनें हैं, सैंडबॉक्स नहीं।",
+            "runStarted": "“{name}” चल रहा है। अगले शेड्यूल किए गए रन का समय नहीं बदलता।",
+            "confirmDelete": "{computer} पर “{name}” को हटाएँ? यह कंप्यूटर पर चलना बंद हो जाएगा; {runs, plural, one {इसका # रन 30 दिनों तक पढ़ा जा सकेगा} other {इसके # रन 30 दिनों तक पढ़े जा सकेंगे}}।",
+            "errors": {
+                "load": "इस कंप्यूटर के शेड्यूल पढ़े नहीं जा सके।",
+                "run": "यह शेड्यूल चलाया नहीं जा सका।",
+                "pause": "इस शेड्यूल को अस्थायी रूप से रोका नहीं जा सका। कुछ भी नहीं बदला।",
+                "resume": "इस शेड्यूल को फिर शुरू नहीं किया जा सका। कुछ भी नहीं बदला।",
+                "delete": "इस शेड्यूल को हटाया नहीं जा सका। कुछ भी नहीं बदला।"
+            },
+            "dialog": {
+                "runs": "क्या चलाना है",
+                "kindCommand": "कमांड",
+                "kindAgent": "एजेंट सत्र",
+                "agent": "एजेंट",
+                "agentReasons": {
+                    "pinnedElsewhere": "किसी दूसरे कंप्यूटर पर पिन किया गया",
+                    "notPinned": "इस कंप्यूटर पर पिन नहीं है: इसे एजेंट के “क्षमताएँ” टैब में पिन करें",
+                    "needsOrganization": "पिन करने के लिए संगठन ज़रूरी है"
+                },
+                "noPinnedAgent": "{computer} पर कोई एजेंट पिन नहीं है। पहले किसी एजेंट को उसके “क्षमताएँ” टैब में पिन करें।",
+                "prompt": "प्रॉम्प्ट",
+                "promptPlaceholder": "acme/api में नए issue छाँटें और उन पर लेबल लगाएँ",
+                "provider": "एजेंट CLI",
+                "checkout": "चेकआउट",
+                "checkoutHome": "होम फ़ोल्डर (~)",
+                "credentialTitle": "कंप्यूटर पर साइन-इन",
+                "title": "{computer} पर नया शेड्यूल",
+                "editTitle": "{computer} पर शेड्यूल संपादित करें",
+                "copyOf": "{name} (कॉपी)",
+                "name": "नाम",
+                "namePlaceholder": "रात के टेस्ट",
+                "computer": "कंप्यूटर",
+                "notThisKind": "इस तरह के नोड पर उपलब्ध नहीं है",
+                "keepsTime": "समय {zone} के अनुसार है",
+                "keepsUtc": "अपना समय क्षेत्र नहीं बताया है: समय UTC में दिखते हैं",
+                "command": "कमांड",
+                "folder": "फ़ोल्डर",
+                "folderPlaceholder": "होम फ़ोल्डर (~), कोई चेकआउट या कोई पाथ",
+                "when": "कब",
+                "next": "अगले रन:",
+                "twoZones": "{computer} (आपके यहाँ {viewer})",
+                "runsAs": "मशीन के मालिक के रूप में, उनके लॉगिन शेल में चलता है। कुछ टाइप नहीं किया जा सकता।",
+                "noCredits": "इसमें मॉडल के टोकन या क्रेडिट खर्च नहीं होते।",
+                "sandbox": "ये असली मशीनें हैं, सैंडबॉक्स नहीं।",
+                "cancel": "रद्द करें",
+                "create": "बनाएँ",
+                "save": "सहेजें",
+                "back": "वापस",
+                "createConfirmed": "शेड्यूल बनाएँ",
+                "saveConfirmed": "शेड्यूल सहेजें",
+                "failed": "यह शेड्यूल सहेजा नहीं जा सका। कुछ भी नहीं बदला।",
+                "confirmRunsAs": "{shell} में, मशीन के मालिक के रूप में, {folder} में, बिना किसी इनपुट के चलता है।",
+                "confirmWhen": "कब: {cadence}, कंप्यूटर की घड़ी के अनुसार।",
+                "confirm": {
+                    "create": "{computer} पर “{name}” को शेड्यूल करें?",
+                    "update": "{computer} पर “{name}” जो चलाता है, उसे बदलें?",
+                    "move": "“{name}” को {computer} पर ले जाएँ?",
+                    "delete": "{computer} पर “{name}” को हटाएँ?",
+                    "run": "{computer} पर “{name}” को अभी चलाएँ?"
+                }
+            },
+            "cadence": {
+                "forms": {
+                    "every": "हर N मिनट",
+                    "hourly": "हर घंटे",
+                    "daily": "हर दिन",
+                    "weekdays": "सोमवार से शुक्रवार",
+                    "days": "चुने हुए दिन",
+                    "cron": "Cron (उन्नत)"
+                },
+                "minutes": "मिनट",
+                "at": "समय",
+                "cronLabel": "Cron एक्सप्रेशन (मिनट, घंटा, दिन, महीना, सप्ताह का दिन)",
+                "daysLabel": "सप्ताह के दिन",
+                "days": {
+                    "sun": "रवि",
+                    "mon": "सोम",
+                    "tue": "मंगल",
+                    "wed": "बुध",
+                    "thu": "गुरु",
+                    "fri": "शुक्र",
+                    "sat": "शनि"
+                }
+            },
+            "history": {
+                "title": "{computer} पर रन, सबसे नए पहले (आखिरी 30 वहीं रखे जाते हैं)",
+                "loading": "रन पढ़े जा रहे हैं…",
+                "empty": "अभी तक कोई रन नहीं।",
+                "failed": "रन पढ़े नहीं जा सके।",
+                "removedComputer": "हटाया गया कंप्यूटर",
+                "twoZones": "{computer} (आपके यहाँ {viewer})",
+                "runNow": "अभी चलाएँ",
+                "running": "चल रहा है",
+                "timeout": "6 घंटे पर समाप्त किया गया (समय सीमा समाप्त)",
+                "failedReason": "विफल ({reason})",
+                "exit": "एग्ज़िट कोड {code}",
+                "output": "आउटपुट",
+                "fullOutput": "पूरा आउटपुट खोलें",
+                "truncated": "बीच का हिस्सा कंप्यूटर पर रखा गया है"
+            }
+        },
+        "services": {
+            "title": "सेवाएँ",
+            "family": "सेवाएँ",
+            "heading": "{count, plural, one {सेवा (#)} other {सेवाएँ (#)}}",
+            "find": "कोई सेवा खोजें…",
+            "order": "विफल सबसे पहले · सिस्टम + उपयोगकर्ता",
+            "refresh": "अभी रीफ़्रेश करें",
+            "every30s": "हर 30 सेकंड",
+            "ownerOnly": "केवल {name} का मालिक ही इसकी सेवाएँ बदल सकता है।",
+            "noManager": "{name} पर ऐसा कोई सर्विस मैनेजर नहीं है जिसे Ever Works समझता हो। इसके “प्रोसेस” और “Docker” टैब फिर भी काम करते हैं।",
+            "empty": "{name} पर ऐसी कोई सेवा नहीं है जिसे Ever Works सूची में दिखा सके।",
+            "noMatch": "कोई सेवा मेल नहीं खाती।",
+            "listError": "{name} पर {manager} की सेवाओं की सूची नहीं मिल सकी: “{message}”",
+            "userScope": "(उपयोगकर्ता)",
+            "working": "काम जारी है…",
+            "exited": "कोड {code} के साथ बंद हुई",
+            "atBoot": "बूट होने पर",
+            "atLogin": "लॉगिन होने पर",
+            "manual": "मैन्युअल",
+            "more": "{name} के लिए और विकल्प",
+            "enableAtBoot": "बूट होने पर शुरू करें",
+            "disableAtBoot": "बूट होने पर शुरू न करें",
+            "log": "लॉग",
+            "copyName": "यूनिट का नाम कॉपी करें",
+            "copied": "{name} कॉपी हो गया।",
+            "copyFailed": "कॉपी नहीं हो सका।",
+            "thisNodeTooltip": "यह Ever Works का नोड ही है। Ever Works इसे यहाँ से नहीं रोकेगा।",
+            "riskTooltip": "इसे रोकने से {name} का Ever Works से कनेक्शन टूट सकता है।",
+            "stillWorking": "{name} में अभी बदलाव हो रहा है; पूरा होने पर वह सूची में दिखेगा।",
+            "done": "{action}: {name} की मौजूदा स्थिति: {state}।",
+            "actionFailed": "यह कंप्यूटर पर नहीं हो सका।",
+            "actionFailedWith": "यह नहीं हो सका: {hint}",
+            "act": {
+                "start": "शुरू करें",
+                "stop": "रोकें",
+                "restart": "पुनः शुरू करें",
+                "enable": "बूट होने पर शुरू करें",
+                "disable": "बूट होने पर शुरू न करें"
+            },
+            "risk": {
+                "node": "यह नोड",
+                "network": "नेटवर्क",
+                "ssh": "रिमोट एक्सेस",
+                "vpn": "निजी नेटवर्क",
+                "docker": "Docker"
+            },
+            "states": {
+                "running": "चल रही है",
+                "failed": "विफल",
+                "inactive": "निष्क्रिय",
+                "activating": "शुरू हो रही है…",
+                "deactivating": "रुक रही है…",
+                "unknown": "अज्ञात"
+            },
+            "columns": {
+                "name": "नाम",
+                "state": "स्थिति",
+                "since": "कब से · बूट",
+                "cpu": "CPU",
+                "memory": "मेमोरी",
+                "actions": "कार्रवाइयाँ"
+            },
+            "dialog": {
+                "title": "{machine} पर {name} को {action}?",
+                "enableTitle": "{machine} के बूट होने पर {name} को शुरू करें?",
+                "disableTitle": "{machine} के बूट होने पर {name} को शुरू करना बंद करें?",
+                "restartBody": "{name} थोड़ी देर के लिए उपलब्ध नहीं रहेगी।",
+                "stopBody": "{name} तब तक रुकी रहेगी, जब तक कोई इसे फिर से शुरू नहीं करता।"
+            }
+        },
+        "processes": {
+            "title": "प्रोसेस",
+            "family": "प्रोसेस",
+            "busiest": "प्रोसेस · CPU के हिसाब से {count} में से सबसे व्यस्त",
+            "largest": "प्रोसेस · मेमोरी के हिसाब से {count} में से सबसे बड़े",
+            "find": "कोई प्रोसेस खोजें…",
+            "sortBy": "क्रम का आधार",
+            "every5s": "हर 5 सेकंड",
+            "ownerOnly": "केवल {name} का मालिक ही इसके प्रोसेस रोक सकता है।",
+            "stop": "रोकें",
+            "kill": "जबरन बंद करें",
+            "stopping": "रुक रहा है…",
+            "stillRunning": "अब भी चल रहा है: जबरन बंद करें?",
+            "stillRunningHint": "“रोकें” के {seconds} सेकंड बाद भी जो प्रोसेस चलता रहता है, उसके लिए “जबरन बंद करें” का विकल्प आता है।",
+            "gone": "{name} ({pid}) रुक गया है।",
+            "signalFailed": "सिग्नल भेजा नहीं जा सका।",
+            "signalFailedWith": "सिग्नल भेजा नहीं जा सका: {hint}",
+            "protectedNode": "यह नोड",
+            "protectedInit": "यहाँ से नहीं",
+            "columns": {
+                "pid": "PID",
+                "name": "नाम",
+                "cpu": "CPU",
+                "memory": "मेमोरी",
+                "owner": "मालिक",
+                "runtime": "चलने की अवधि",
+                "command": "कमांड",
+                "actions": "कार्रवाइयाँ"
+            },
+            "gpu": {
+                "title": "GPU",
+                "label": "GPU",
+                "numbered": "GPU {index}",
+                "shared": "{memory} साझा",
+                "utilizationUnavailable": "उपयोग की जानकारी उपलब्ध नहीं"
+            },
+            "dialog": {
+                "stopTitle": "{machine} पर {name} ({pid}) को SIGTERM भेजें?",
+                "killTitle": "{machine} पर {name} ({pid}) को SIGKILL भेजें?",
+                "killBody": "यह अपना काम सहेज नहीं पाएगा।"
+            }
+        },
+        "operations": {
+            "cancelled": "{title}: रोक दिया गया",
+            "interrupted": "{title}: पूरा होने से पहले कंप्यूटर से कनेक्शन टूट गया",
+            "failed": "{title}: विफल। {hint}",
+            "reconnecting": "पुनः कनेक्ट हो रहा है…",
+            "stop": "रोकें",
+            "retry": "पुनः प्रयास",
+            "dismiss": "खारिज करें"
+        },
         "desktop": {
             "paste": {
                 "allow": "इस डेस्कटॉप में पेस्ट करने की अनुमति दें",

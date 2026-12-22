@@ -5,9 +5,9 @@ import { localeMessages, localeNames, readLocaleBundle } from './locale-messages
 /**
  * The computer half of the Fleet pages (the top-level `fleet` object) existed only in en.json,
  * so every translated page showed it in English: its health and history, waking it, the live
- * link, its consents, the node upgrade, the computer page and its settings, the desktop view and
- * the Actions runners and jobs. Every leaf the pages render must exist in each bundle with its
- * own text, keep the English placeholders and format.
+ * link, its consents, the node upgrade, the computer page and its settings, schedules, services,
+ * processes, the desktop view and the Actions runners and jobs. Every leaf the pages render must
+ * exist in each bundle with its own text, keep the English placeholders and format.
  */
 const ROOT = 'fleet';
 const GROUPS = [
@@ -21,10 +21,14 @@ const GROUPS = [
     'consents',
     'upgrade',
     'computer',
+    'schedules',
+    'services',
+    'processes',
+    'operations',
     'desktop',
     'runners',
 ];
-const ENGLISH_LEAF_COUNT = 601;
+const ENGLISH_LEAF_COUNT = 834;
 
 /** Leaves of these groups that no component reads: they stay in en.json only. */
 const NOT_RENDERED = new Set([
@@ -50,8 +54,12 @@ const SAME_IN_EVERY_LOCALE = new Set([
     'os.linux',
     'os.other',
     'os.win32',
+    'processes.columns.pid',
     'runners.install.labelsPlaceholder',
     'runners.jobs.run',
+    'schedules.agentSessions.row',
+    'schedules.statuses.done',
+    'services.risk.docker',
 ]);
 
 /** Locales whose own word is spelled like the English one. */
@@ -206,6 +214,72 @@ const SAME_AS_ENGLISH_IN: Record<string, readonly string[]> = {
     ],
     'health.refreshOffline': ['nl'],
     'health.services': ['fr', 'nl'],
+    'processes.columns.actions': ['fr'],
+    'processes.columns.cpu': [
+        'bg',
+        'de',
+        'es',
+        'fr',
+        'he',
+        'hi',
+        'id',
+        'it',
+        'ja',
+        'ko',
+        'nl',
+        'pl',
+        'pt',
+        'ru',
+        'th',
+        'tr',
+        'uk',
+        'vi',
+        'zh',
+    ],
+    'processes.columns.name': ['de'],
+    'processes.gpu.label': [
+        'bg',
+        'de',
+        'es',
+        'fr',
+        'he',
+        'hi',
+        'id',
+        'it',
+        'ja',
+        'ko',
+        'nl',
+        'pl',
+        'pt',
+        'ru',
+        'th',
+        'tr',
+        'uk',
+        'vi',
+        'zh',
+    ],
+    'processes.gpu.numbered': [
+        'bg',
+        'de',
+        'es',
+        'fr',
+        'he',
+        'hi',
+        'id',
+        'it',
+        'ja',
+        'ko',
+        'nl',
+        'pl',
+        'pt',
+        'ru',
+        'th',
+        'tr',
+        'uk',
+        'vi',
+        'zh',
+    ],
+    'processes.gpu.title': ['de'],
     'runners.install.labels': ['nl'],
     'runners.install.organisations': ['fr'],
     'runners.install.repositories': ['de', 'nl'],
@@ -217,10 +291,47 @@ const SAME_AS_ENGLISH_IN: Record<string, readonly string[]> = {
     'runners.row.modes.service': ['fr', 'nl'],
     'runners.row.states.offline': ['de', 'it', 'nl'],
     'runners.row.version': ['bg', 'es', 'fr', 'id', 'it', 'nl', 'pl', 'pt', 'vi'],
+    'schedules.cadence.minutes': ['fr'],
+    'schedules.dialog.agent': ['de', 'fr', 'nl', 'pl', 'vi'],
+    'schedules.dialog.checkout': ['de', 'es', 'fr', 'id', 'it', 'nl', 'pl', 'pt', 'vi'],
+    'schedules.dialog.computer': ['de', 'it', 'nl'],
+    'schedules.dialog.folder': ['id', 'pl'],
+    'schedules.dialog.name': ['de'],
+    'schedules.dialog.prompt': ['de', 'es', 'fr', 'id', 'it', 'nl', 'pl', 'pt', 'vi'],
+    'schedules.glyphs.active': ['fr'],
+    'schedules.history.output': ['it'],
+    'services.columns.actions': ['fr'],
+    'services.columns.cpu': [
+        'bg',
+        'de',
+        'es',
+        'fr',
+        'he',
+        'hi',
+        'id',
+        'it',
+        'ja',
+        'ko',
+        'nl',
+        'pl',
+        'pt',
+        'ru',
+        'th',
+        'tr',
+        'uk',
+        'vi',
+        'zh',
+    ],
+    'services.columns.name': ['de'],
+    'services.family': ['fr', 'nl'],
+    'services.heading': ['fr', 'nl'],
+    'services.log': ['id', 'it', 'nl', 'pl', 'pt'],
+    'services.manual': ['es', 'id', 'pt'],
+    'services.title': ['fr', 'nl'],
 };
 
 /** Placeholders that select a plural form. */
-const NUMERIC_VALUES = { count: 3, total: 4, value: 5 };
+const NUMERIC_VALUES = { count: 3, running: 4, runs: 5, total: 6, value: 7 };
 
 type Tree = { [key: string]: string | Tree };
 type Values = Record<string, string | number>;

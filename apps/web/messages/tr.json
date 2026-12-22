@@ -12924,6 +12924,297 @@
                 "back": "Fleet'e geri dön"
             }
         },
+        "schedules": {
+            "unattendedCredentialNote": "Çalıştırmalar {computer} bilgisayarında, o bilgisayarda ayarlanmış Claude Code veya Codex oturumuyla ya da API anahtarıyla yapılır. Ever Works bunun kopyasını saklamaz. Bu oturumun süresi dolarsa bir sonraki çalıştırma başarısız olur ve biri {computer} bilgisayarında yeniden oturum açana kadar bu zamanlama “Göz atılması gerekenler” altında görünür.",
+            "agentSessions": {
+                "title": "Ajan oturumları",
+                "row": "{agent} · {cadence}",
+                "next": "sonraki: {when}",
+                "paused": "duraklatıldı",
+                "openTask": "Görevi aç",
+                "costNote": "Her çalıştırma, diğer tüm çalıştırmalar gibi maliyetiyle birlikte “Çalıştırmalar” bölümünde görünür."
+            },
+            "breaker": {
+                "pauseAll": "Tümünü duraklat",
+                "confirm": "{computer} bilgisayarındaki {count, plural, one {# zamanlama} other {# zamanlama}} duraklatılsın mı? {running, plural, =0 {Şu anda çalışan bir şey yok.} one {Sürmekte olan # çalıştırma tamamlanır; yeni bir şey başlamaz.} other {Sürmekte olan # çalıştırma tamamlanır; yeni bir şey başlamaz.}} Hiçbir şey silinmez.",
+                "done": "{computer} bilgisayarında {count, plural, one {# zamanlama} other {# zamanlama}} duraklatıldı.",
+                "undo": "Geri al",
+                "undone": "{count, plural, one {# zamanlama} other {# zamanlama}} sürdürüldü.",
+                "failed": "Bu bilgisayardaki zamanlamalar duraklatılamadı."
+            },
+            "tab": {
+                "zones": "{computer} bilgisayarının saat dilimi {zone} · sizinki {viewerZone}",
+                "zonesUnknown": "{computer} saat dilimini henüz bildirmedi, bu yüzden saatleri UTC olarak gösteriliyor · sizinki {viewerZone}",
+                "new": "Yeni zamanlama",
+                "needsManage": "Zamanlamalar için yönetim açık olmalıdır: {computer} bilgisayarında `ever-works-node start --manage` komutunu çalıştırın.",
+                "unsupportedKind": "Zamanlamalar bu tür düğümlerde henüz kullanılamıyor.",
+                "emptyTitle": "{computer} bilgisayarında zamanlanmış bir şey yok",
+                "emptyExample": "Örneğin: testleri hafta içi her gün 02:00'de çalıştırın veya her 30 dakikada bir tüm çalışma kopyalarında pull yapın.",
+                "noCredits": "Komut zamanlaması sizin bilgisayarınızda çalışır: model jetonu veya kredi harcamaz."
+            },
+            "glyphs": {
+                "active": "Etkin",
+                "running": "Çalışıyor",
+                "paused": "Duraklatıldı",
+                "neverRuns": "Hiç çalışmaz"
+            },
+            "row": {
+                "next": "sonraki: {computer}",
+                "nextTwoZones": "sonraki: {computer} (sizin saatinizle {viewer})",
+                "noNext": "zamanlanmış çalıştırma yok",
+                "running": "çalışıyor",
+                "paused": "siz duraklattınız",
+                "pausedFailures": "Art arda 5 başarısızlıktan sonra duraklatıldı",
+                "last": "son: {status}"
+            },
+            "statuses": {
+                "running": "çalışıyor",
+                "done": "✓",
+                "failed": "✗ başarısız",
+                "timeout": "✗ zaman aşımı",
+                "skippedOverlap": "⊘ atlandı",
+                "skippedOffline": "⊘ atlandı"
+            },
+            "sync": {
+                "synced": "{computer} ile eşitlendi",
+                "pending": "{computer} geri geldiğinde eşitlenecek",
+                "unsupported": "HİÇ ÇALIŞMAZ · {computer} bilgisayarındaki düğümü güncelleyin",
+                "refused": "Bilgisayar bu zamanlamayı reddetti"
+            },
+            "reasons": {
+                "offline": "{computer} çevrimdışı: “Şimdi çalıştır” için çevrimiçi olması gerekir"
+            },
+            "actions": {
+                "runNow": "Şimdi çalıştır",
+                "pause": "Duraklat",
+                "resume": "Sürdür",
+                "edit": "Düzenle",
+                "duplicate": "Çoğalt",
+                "delete": "Sil"
+            },
+            "confirmRun": "“{name}” {computer} bilgisayarında şimdi çalıştırılsın mı? Bunlar gerçek makinelerdir, deneme ortamı değil.",
+            "runStarted": "“{name}” çalışıyor. Zamanlanmış bir sonraki çalıştırmanın saati değişmez.",
+            "confirmDelete": "{computer} bilgisayarındaki “{name}” silinsin mi? Bilgisayarda çalışması durur; {runs, plural, one {# çalıştırması} other {# çalıştırması}} 30 gün boyunca okunabilir.",
+            "errors": {
+                "load": "Bu bilgisayarın zamanlamaları okunamadı.",
+                "run": "Bu zamanlama çalıştırılamadı.",
+                "pause": "Bu zamanlama duraklatılamadı. Hiçbir şey değişmedi.",
+                "resume": "Bu zamanlama sürdürülemedi. Hiçbir şey değişmedi.",
+                "delete": "Bu zamanlama silinemedi. Hiçbir şey değişmedi."
+            },
+            "dialog": {
+                "runs": "Ne çalıştırılacak",
+                "kindCommand": "Komut",
+                "kindAgent": "Ajan oturumu",
+                "agent": "Ajan",
+                "agentReasons": {
+                    "pinnedElsewhere": "başka bir bilgisayara sabitlenmiş",
+                    "notPinned": "bu bilgisayara sabitlenmemiş: ajanın “Yetkinlikler” sekmesinden sabitleyin",
+                    "needsOrganization": "sabitlemek için bir kuruluş gerekir"
+                },
+                "noPinnedAgent": "{computer} bilgisayarına sabitlenmiş ajan yok. Önce bir ajanı kendi “Yetkinlikler” sekmesinden sabitleyin.",
+                "prompt": "İstem",
+                "promptPlaceholder": "acme/api içindeki yeni issue'ları önceliklendir ve etiketle",
+                "provider": "Ajan CLI",
+                "checkout": "Çalışma kopyası",
+                "checkoutHome": "Ana klasör (~)",
+                "credentialTitle": "Bilgisayardaki oturum",
+                "title": "{computer} bilgisayarında yeni zamanlama",
+                "editTitle": "{computer} bilgisayarındaki zamanlamayı düzenle",
+                "copyOf": "{name} (kopya)",
+                "name": "Ad",
+                "namePlaceholder": "Gece testleri",
+                "computer": "Bilgisayar",
+                "notThisKind": "bu tür düğümlerde kullanılamıyor",
+                "keepsTime": "saat dilimi: {zone}",
+                "keepsUtc": "saat dilimini bildirmedi: saatler UTC olarak gösteriliyor",
+                "command": "Komut",
+                "folder": "Klasör",
+                "folderPlaceholder": "ana klasör (~), bir çalışma kopyası veya bir yol",
+                "when": "Ne zaman",
+                "next": "Sonraki:",
+                "twoZones": "{computer} (sizin saatinizle {viewer})",
+                "runsAs": "Makinenin sahibi olarak, onun oturum açma kabuğunda çalışır. Hiçbir şey yazılamaz.",
+                "noCredits": "Model jetonu veya kredi harcamaz.",
+                "sandbox": "Bunlar gerçek makinelerdir, deneme ortamı değil.",
+                "cancel": "İptal",
+                "create": "Oluştur",
+                "save": "Kaydet",
+                "back": "Geri",
+                "createConfirmed": "Zamanlamayı oluştur",
+                "saveConfirmed": "Zamanlamayı kaydet",
+                "failed": "Bu zamanlama kaydedilemedi. Hiçbir şey değişmedi.",
+                "confirmRunsAs": "{shell} içinde, makinenin sahibi olarak, {folder} klasöründe, klavye girişi olmadan çalışır.",
+                "confirmWhen": "Ne zaman: {cadence}, bilgisayarın saatine göre.",
+                "confirm": {
+                    "create": "“{name}” {computer} bilgisayarında zamanlansın mı?",
+                    "update": "“{name}” zamanlamasının {computer} bilgisayarında çalıştırdığı şey değiştirilsin mi?",
+                    "move": "“{name}” {computer} bilgisayarına taşınsın mı?",
+                    "delete": "{computer} bilgisayarındaki “{name}” silinsin mi?",
+                    "run": "“{name}” {computer} bilgisayarında şimdi çalıştırılsın mı?"
+                }
+            },
+            "cadence": {
+                "forms": {
+                    "every": "N dakikada bir",
+                    "hourly": "Her saat",
+                    "daily": "Her gün",
+                    "weekdays": "Hafta içi her gün",
+                    "days": "Belirli günler",
+                    "cron": "Cron (gelişmiş)"
+                },
+                "minutes": "dakika",
+                "at": "saat",
+                "cronLabel": "Cron ifadesi (dakika, saat, gün, ay, haftanın günü)",
+                "daysLabel": "Haftanın günleri",
+                "days": {
+                    "sun": "Paz",
+                    "mon": "Pzt",
+                    "tue": "Sal",
+                    "wed": "Çar",
+                    "thu": "Per",
+                    "fri": "Cum",
+                    "sat": "Cmt"
+                }
+            },
+            "history": {
+                "title": "{computer} bilgisayarındaki çalıştırmalar, en yeniden eskiye (son 30 tanesi orada saklanır)",
+                "loading": "Çalıştırmalar okunuyor…",
+                "empty": "Henüz çalıştırma yok.",
+                "failed": "Çalıştırmalar okunamadı.",
+                "removedComputer": "kaldırılan bir bilgisayar",
+                "twoZones": "{computer} (sizin saatinizle {viewer})",
+                "runNow": "Şimdi çalıştır",
+                "running": "çalışıyor",
+                "timeout": "6 saatin sonunda sonlandırıldı (zaman aşımı)",
+                "failedReason": "başarısız ({reason})",
+                "exit": "çıkış kodu {code}",
+                "output": "çıktı",
+                "fullOutput": "Tam çıktıyı aç",
+                "truncated": "orta kısım bilgisayarda saklanıyor"
+            }
+        },
+        "services": {
+            "title": "Hizmetler",
+            "family": "hizmetler",
+            "heading": "{count, plural, one {Hizmet (#)} other {Hizmetler (#)}}",
+            "find": "Hizmet bul…",
+            "order": "önce başarısız olanlar · sistem + kullanıcı",
+            "refresh": "Şimdi yenile",
+            "every30s": "30 sn'de bir",
+            "ownerOnly": "{name} bilgisayarının hizmetlerini yalnızca sahibi değiştirebilir.",
+            "noManager": "{name} bilgisayarında Ever Works'ün anladığı bir hizmet yöneticisi yok. “Süreçler” ve “Docker” sekmeleri yine de çalışır.",
+            "empty": "{name} bilgisayarında Ever Works'ün listeleyebileceği hizmet yok.",
+            "noMatch": "Eşleşen hizmet yok.",
+            "listError": "{name} bilgisayarındaki {manager} hizmetleri listelenemedi: “{message}”",
+            "userScope": "(kullanıcı)",
+            "working": "işleniyor…",
+            "exited": "{code} koduyla çıktı",
+            "atBoot": "sistem açılışında",
+            "atLogin": "oturum açılışında",
+            "manual": "elle",
+            "more": "{name} için diğer işlemler",
+            "enableAtBoot": "Sistem açılışında başlat",
+            "disableAtBoot": "Sistem açılışında başlamasın",
+            "log": "Günlük",
+            "copyName": "Birim adını kopyala",
+            "copied": "{name} kopyalandı.",
+            "copyFailed": "Kopyalanamadı.",
+            "thisNodeTooltip": "Bu, Ever Works düğümünün kendisidir. Ever Works onu buradan durdurmaz.",
+            "riskTooltip": "Bunu durdurmak {name} bilgisayarının Ever Works bağlantısını kesebilir.",
+            "stillWorking": "{name} hâlâ değişiyor; tamamlandığında listede görünecek.",
+            "done": "{action}: {name} şu anda {state}.",
+            "actionFailed": "Bu işlem bilgisayarda başarısız oldu.",
+            "actionFailedWith": "Bu işlem başarısız oldu: {hint}",
+            "act": {
+                "start": "Başlat",
+                "stop": "Durdur",
+                "restart": "Yeniden başlat",
+                "enable": "Sistem açılışında başlat",
+                "disable": "Sistem açılışında başlamasın"
+            },
+            "risk": {
+                "node": "bu düğüm",
+                "network": "ağ",
+                "ssh": "uzaktan erişim",
+                "vpn": "özel ağ",
+                "docker": "Docker"
+            },
+            "states": {
+                "running": "çalışıyor",
+                "failed": "başarısız",
+                "inactive": "etkin değil",
+                "activating": "başlatılıyor…",
+                "deactivating": "durduruluyor…",
+                "unknown": "bilinmiyor"
+            },
+            "columns": {
+                "name": "Ad",
+                "state": "Durum",
+                "since": "Ne zamandır · açılış",
+                "cpu": "CPU",
+                "memory": "Bellek",
+                "actions": "İşlemler"
+            },
+            "dialog": {
+                "title": "{action}: {machine} bilgisayarındaki {name}?",
+                "enableTitle": "{name}, {machine} bilgisayarı açılırken başlatılsın mı?",
+                "disableTitle": "{name} artık {machine} bilgisayarı açılırken başlatılmasın mı?",
+                "restartBody": "{name} kısa bir süre kullanılamayacak.",
+                "stopBody": "{name}, biri onu tekrar başlatana kadar çalışmaz."
+            }
+        },
+        "processes": {
+            "title": "Süreçler",
+            "family": "süreçler",
+            "busiest": "Süreçler · {count} süreçten CPU kullanımı en yüksek olanlar",
+            "largest": "Süreçler · {count} süreçten bellek kullanımı en yüksek olanlar",
+            "find": "Süreç bul…",
+            "sortBy": "Sıralama ölçütü",
+            "every5s": "5 sn'de bir",
+            "ownerOnly": "{name} bilgisayarının süreçlerini yalnızca sahibi durdurabilir.",
+            "stop": "Durdur",
+            "kill": "Zorla sonlandır",
+            "stopping": "durduruluyor…",
+            "stillRunning": "hâlâ çalışıyor: zorla sonlandırılsın mı?",
+            "stillRunningHint": "“Durdur” komutundan {seconds} saniye sonra hâlâ çalışan süreç için “Zorla sonlandır” seçeneği sunulur.",
+            "gone": "{name} ({pid}) durdu.",
+            "signalFailed": "Sinyal gönderilemedi.",
+            "signalFailedWith": "Sinyal gönderilemedi: {hint}",
+            "protectedNode": "bu düğüm",
+            "protectedInit": "buradan olmaz",
+            "columns": {
+                "pid": "PID",
+                "name": "Ad",
+                "cpu": "CPU",
+                "memory": "Bellek",
+                "owner": "Sahip",
+                "runtime": "Çalışma süresi",
+                "command": "Komut",
+                "actions": "İşlemler"
+            },
+            "gpu": {
+                "title": "GPU'lar",
+                "label": "GPU",
+                "numbered": "GPU {index}",
+                "shared": "{memory} paylaşımlı",
+                "utilizationUnavailable": "kullanım bilgisi yok"
+            },
+            "dialog": {
+                "stopTitle": "{machine} bilgisayarındaki {name} ({pid}) sürecine SIGTERM gönderilsin mi?",
+                "killTitle": "{machine} bilgisayarındaki {name} ({pid}) sürecine SIGKILL gönderilsin mi?",
+                "killBody": "Süreç, çalışmasını kaydedemez."
+            }
+        },
+        "operations": {
+            "cancelled": "{title}: durduruldu",
+            "interrupted": "{title}: tamamlanmadan bilgisayarın bağlantısı koptu",
+            "failed": "{title}: başarısız: {hint}",
+            "reconnecting": "Yeniden bağlanıyor…",
+            "stop": "Durdur",
+            "retry": "Yeniden dene",
+            "dismiss": "Kapat"
+        },
         "desktop": {
             "paste": {
                 "allow": "Bu masaüstüne yapıştırmaya izin ver",

@@ -12924,6 +12924,297 @@
                 "back": "返回 Fleet"
             }
         },
+        "schedules": {
+            "unattendedCredentialNote": "运行在 {computer} 上进行，使用该计算机上设置的 Claude Code 或 Codex 登录，或 API 密钥。Ever Works 不保留其副本。如果该登录过期，下一次运行将失败，此计划会显示在“需要查看”中，直到有人在 {computer} 上重新登录。",
+            "agentSessions": {
+                "title": "代理会话",
+                "row": "{agent} · {cadence}",
+                "next": "下次 {when}",
+                "paused": "已暂停",
+                "openTask": "打开任务",
+                "costNote": "每次运行都会像其他运行一样，连同费用显示在“运行”中。"
+            },
+            "breaker": {
+                "pauseAll": "全部暂停",
+                "confirm": "要暂停 {computer} 上的 {count, plural, other {# 个计划}}吗？{running, plural, =0 {当前没有正在进行的运行。} other {# 次进行中的运行会继续完成，不会开始新的运行。}}不会删除任何内容。",
+                "done": "已暂停 {computer} 上的 {count, plural, other {# 个计划}}。",
+                "undo": "撤销",
+                "undone": "已恢复 {count, plural, other {# 个计划}}。",
+                "failed": "无法暂停此计算机上的计划。"
+            },
+            "tab": {
+                "zones": "{computer} 的时区：{zone} · 您的时区：{viewerZone}",
+                "zonesUnknown": "{computer} 尚未上报其时区，因此时间以 UTC 显示 · 您的时区：{viewerZone}",
+                "new": "新建计划",
+                "needsManage": "要使用计划，需要启用管理。请在 {computer} 上运行 `ever-works-node start --manage`。",
+                "unsupportedKind": "此类节点暂不支持计划。",
+                "emptyTitle": "{computer} 上没有任何计划",
+                "emptyExample": "例如：每个工作日 02:00 运行测试，或每 30 分钟拉取一次所有工作副本。",
+                "noCredits": "命令计划在您的计算机上运行，不消耗模型 token，也不消耗积分。"
+            },
+            "glyphs": {
+                "active": "活跃",
+                "running": "运行中",
+                "paused": "已暂停",
+                "neverRuns": "永不运行"
+            },
+            "row": {
+                "next": "下次 {computer}",
+                "nextTwoZones": "下次 {computer}（您的时间 {viewer}）",
+                "noNext": "未安排下次运行",
+                "running": "运行中",
+                "paused": "已由您暂停",
+                "pausedFailures": "连续失败 5 次后已暂停",
+                "last": "上次 {status}"
+            },
+            "statuses": {
+                "running": "运行中",
+                "done": "✓",
+                "failed": "✗ 失败",
+                "timeout": "✗ 已超时",
+                "skippedOverlap": "⊘ 已跳过",
+                "skippedOffline": "⊘ 已跳过"
+            },
+            "sync": {
+                "synced": "已同步到 {computer}",
+                "pending": "将在 {computer} 恢复后同步",
+                "unsupported": "永不运行 · 请更新 {computer} 上的节点",
+                "refused": "计算机拒绝了此计划"
+            },
+            "reasons": {
+                "offline": "{computer} 已离线，“立即运行”需要它在线"
+            },
+            "actions": {
+                "runNow": "立即运行",
+                "pause": "暂停",
+                "resume": "恢复",
+                "edit": "编辑",
+                "duplicate": "创建副本",
+                "delete": "删除"
+            },
+            "confirmRun": "要立即在 {computer} 上运行“{name}”吗？这些是真实的机器，不是沙盒。",
+            "runStarted": "“{name}”正在运行。下一次计划触发时间不变。",
+            "confirmDelete": "要删除 {computer} 上的“{name}”吗？它将在该计算机上停止；其 {runs, plural, other {# 次运行}}在 30 天内仍可查看。",
+            "errors": {
+                "load": "无法读取此计算机的计划。",
+                "run": "无法运行此计划。",
+                "pause": "无法暂停此计划。未做任何更改。",
+                "resume": "无法恢复此计划。未做任何更改。",
+                "delete": "无法删除此计划。未做任何更改。"
+            },
+            "dialog": {
+                "runs": "运行内容",
+                "kindCommand": "命令",
+                "kindAgent": "代理会话",
+                "agent": "代理",
+                "agentReasons": {
+                    "pinnedElsewhere": "已固定到另一台计算机",
+                    "notPinned": "未固定到此计算机，请在代理的“能力”标签页中固定",
+                    "needsOrganization": "固定需要有组织"
+                },
+                "noPinnedAgent": "没有代理固定到 {computer}。请先在代理的“能力”标签页中固定一个。",
+                "prompt": "提示",
+                "promptPlaceholder": "对 acme/api 中的新 Issue 进行分类并添加标签",
+                "provider": "代理 CLI",
+                "checkout": "工作副本",
+                "checkoutHome": "主文件夹 (~)",
+                "credentialTitle": "计算机上的登录",
+                "title": "{computer} 上的新计划",
+                "editTitle": "编辑 {computer} 上的计划",
+                "copyOf": "{name}（副本）",
+                "name": "名称",
+                "namePlaceholder": "夜间测试",
+                "computer": "计算机",
+                "notThisKind": "此类节点不支持",
+                "keepsTime": "时区：{zone}",
+                "keepsUtc": "尚未上报时区，时间以 UTC 显示",
+                "command": "命令",
+                "folder": "文件夹",
+                "folderPlaceholder": "主文件夹 (~)、工作副本或路径",
+                "when": "时间安排",
+                "next": "下次：",
+                "twoZones": "{computer}（您的时间 {viewer}）",
+                "runsAs": "以机器所有者身份在其登录 Shell 中运行。无法输入。",
+                "noCredits": "不消耗模型 token，也不消耗积分。",
+                "sandbox": "这些是真实的机器，不是沙盒。",
+                "cancel": "取消",
+                "create": "创建",
+                "save": "保存",
+                "back": "返回",
+                "createConfirmed": "创建",
+                "saveConfirmed": "保存",
+                "failed": "无法保存此计划。未做任何更改。",
+                "confirmRunsAs": "以机器所有者身份在 {shell} 中运行，起始文件夹为 {folder}，无法输入。",
+                "confirmWhen": "时间安排：{cadence}，以计算机的时钟为准。",
+                "confirm": {
+                    "create": "要在 {computer} 上为“{name}”创建计划吗？",
+                    "update": "要更改“{name}”在 {computer} 上运行的内容吗？",
+                    "move": "要将“{name}”移到 {computer} 吗？",
+                    "delete": "要删除 {computer} 上的“{name}”吗？",
+                    "run": "要立即在 {computer} 上运行“{name}”吗？"
+                }
+            },
+            "cadence": {
+                "forms": {
+                    "every": "每 N 分钟",
+                    "hourly": "每小时",
+                    "daily": "每日",
+                    "weekdays": "工作日",
+                    "days": "指定星期",
+                    "cron": "Cron（高级）"
+                },
+                "minutes": "分钟",
+                "at": "时间",
+                "cronLabel": "Cron 表达式（分 时 日 月 星期）",
+                "daysLabel": "星期几",
+                "days": {
+                    "sun": "周日",
+                    "mon": "周一",
+                    "tue": "周二",
+                    "wed": "周三",
+                    "thu": "周四",
+                    "fri": "周五",
+                    "sat": "周六"
+                }
+            },
+            "history": {
+                "title": "{computer} 上的运行，最新的在前（该计算机保留最近 30 次）",
+                "loading": "正在读取运行…",
+                "empty": "暂无运行。",
+                "failed": "无法读取运行。",
+                "removedComputer": "已移除的计算机",
+                "twoZones": "{computer}（您的时间 {viewer}）",
+                "runNow": "立即运行",
+                "running": "运行中",
+                "timeout": "满 6 小时后结束（超时）",
+                "failedReason": "失败（{reason}）",
+                "exit": "退出代码 {code}",
+                "output": "输出",
+                "fullOutput": "打开完整输出",
+                "truncated": "中间部分保留在计算机上"
+            }
+        },
+        "services": {
+            "title": "服务",
+            "family": "服务",
+            "heading": "{count, plural, other {服务（#）}}",
+            "find": "查找服务…",
+            "order": "失败的在前 · 系统 + 用户",
+            "refresh": "立即刷新",
+            "every30s": "每 30 秒",
+            "ownerOnly": "只有 {name} 的所有者才能更改其服务。",
+            "noManager": "{name} 没有 Ever Works 支持的服务管理器。其“进程”和“Docker”标签页仍可使用。",
+            "empty": "{name} 上没有 Ever Works 可以列出的服务。",
+            "noMatch": "没有匹配的服务。",
+            "listError": "无法列出 {name} 上的 {manager} 服务：“{message}”",
+            "userScope": "（用户）",
+            "working": "正在处理…",
+            "exited": "退出代码 {code}",
+            "atBoot": "开机时",
+            "atLogin": "登录时",
+            "manual": "手动",
+            "more": "{name} 的更多操作",
+            "enableAtBoot": "开机时启动",
+            "disableAtBoot": "开机时不启动",
+            "log": "日志",
+            "copyName": "复制单元名称",
+            "copied": "已复制 {name}。",
+            "copyFailed": "无法复制。",
+            "thisNodeTooltip": "这是 Ever Works 节点本身。Ever Works 不会从此处停止它。",
+            "riskTooltip": "停止此服务可能会切断 {name} 与 Ever Works 的连接。",
+            "stillWorking": "{name} 仍在变更中；完成后列表会显示结果。",
+            "done": "{action}：{name} 的当前状态：{state}。",
+            "actionFailed": "该操作在计算机上未成功。",
+            "actionFailedWith": "操作未成功：{hint}",
+            "act": {
+                "start": "启动",
+                "stop": "停止",
+                "restart": "重新启动",
+                "enable": "开机时启动",
+                "disable": "开机时不启动"
+            },
+            "risk": {
+                "node": "此节点",
+                "network": "网络",
+                "ssh": "远程访问",
+                "vpn": "专用网络",
+                "docker": "Docker"
+            },
+            "states": {
+                "running": "运行中",
+                "failed": "失败",
+                "inactive": "非活动",
+                "activating": "正在启动…",
+                "deactivating": "正在停止…",
+                "unknown": "未知"
+            },
+            "columns": {
+                "name": "名称",
+                "state": "状态",
+                "since": "持续时间 · 启动方式",
+                "cpu": "CPU",
+                "memory": "内存",
+                "actions": "操作"
+            },
+            "dialog": {
+                "title": "要在 {machine} 上{action} {name} 吗？",
+                "enableTitle": "要让 {name} 在 {machine} 开机时启动吗？",
+                "disableTitle": "要让 {name} 不再在 {machine} 开机时启动吗？",
+                "restartBody": "{name} 将暂时不可用。",
+                "stopBody": "{name} 将停止，直到有人再次启动它。"
+            }
+        },
+        "processes": {
+            "title": "进程",
+            "family": "进程",
+            "busiest": "进程 · CPU 占用最高的（共 {count} 个）",
+            "largest": "进程 · 内存占用最多的（共 {count} 个）",
+            "find": "查找进程…",
+            "sortBy": "排序方式",
+            "every5s": "每 5 秒",
+            "ownerOnly": "只有 {name} 的所有者才能停止其进程。",
+            "stop": "停止",
+            "kill": "强制停止",
+            "stopping": "正在停止…",
+            "stillRunning": "仍在运行，要强制停止吗？",
+            "stillRunningHint": "如果进程在“停止”后 {seconds} 秒仍在运行，则会提供“强制停止”。",
+            "gone": "{name}（{pid}）已停止。",
+            "signalFailed": "无法发送信号。",
+            "signalFailedWith": "无法发送信号：{hint}",
+            "protectedNode": "此节点",
+            "protectedInit": "无法从此处操作",
+            "columns": {
+                "pid": "PID",
+                "name": "名称",
+                "cpu": "CPU",
+                "memory": "内存",
+                "owner": "所有者",
+                "runtime": "运行时长",
+                "command": "命令",
+                "actions": "操作"
+            },
+            "gpu": {
+                "title": "GPU",
+                "label": "GPU",
+                "numbered": "GPU {index}",
+                "shared": "共享 {memory}",
+                "utilizationUnavailable": "使用率不可用"
+            },
+            "dialog": {
+                "stopTitle": "要向 {machine} 上的 {name}（{pid}）发送 SIGTERM 吗？",
+                "killTitle": "要向 {machine} 上的 {name}（{pid}）发送 SIGKILL 吗？",
+                "killBody": "该进程将无法保存其工作。"
+            }
+        },
+        "operations": {
+            "cancelled": "{title}：已停止",
+            "interrupted": "{title}：计算机在完成前断开了连接",
+            "failed": "{title}：失败。{hint}",
+            "reconnecting": "正在重新连接…",
+            "stop": "停止",
+            "retry": "重试",
+            "dismiss": "关闭"
+        },
         "desktop": {
             "paste": {
                 "allow": "允许粘贴到此桌面",

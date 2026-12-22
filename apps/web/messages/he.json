@@ -12980,6 +12980,297 @@
                 "back": "חזרה ל-Fleet"
             }
         },
+        "schedules": {
+            "unattendedCredentialNote": "ההרצות מתבצעות ב-{computer} באמצעות ההתחברות ל-Claude Code או ל-Codex, או באמצעות מפתח ה-API, שהוגדרו באותו מחשב. Ever Works לא שומר עותק שלהם. אם ההתחברות הזו תפוג, ההרצה הבאה תיכשל והתזמון הזה יופיע תחת “דורש בדיקה” עד שמישהו יתחבר שוב ב-{computer}.",
+            "agentSessions": {
+                "title": "הפעלות סוכן",
+                "row": "{agent} · {cadence}",
+                "next": "הבאה: {when}",
+                "paused": "מושהה",
+                "openTask": "פתח את המשימה",
+                "costNote": "כל הרצה מופיעה ב“הרצות” עם העלות שלה, כמו כל הרצה אחרת."
+            },
+            "breaker": {
+                "pauseAll": "השהה הכול",
+                "confirm": "להשהות {count, plural, one {תזמון אחד} two {שני תזמונים} other {# תזמונים}} ב-{computer}? {running, plural, =0 {שום דבר לא רץ כרגע.} one {הרצה אחת שבביצוע תסתיים; שום דבר חדש לא יתחיל.} two {שתי הרצות שבביצוע יסתיימו; שום דבר חדש לא יתחיל.} other {# הרצות שבביצוע יסתיימו; שום דבר חדש לא יתחיל.}} שום דבר לא נמחק.",
+                "done": "{count, plural, one {תזמון אחד הושהה} two {שני תזמונים הושהו} other {# תזמונים הושהו}} ב-{computer}.",
+                "undo": "בטל",
+                "undone": "{count, plural, one {תזמון אחד חזר לפעול} two {שני תזמונים חזרו לפעול} other {# תזמונים חזרו לפעול}}.",
+                "failed": "לא ניתן היה להשהות את התזמונים במחשב הזה."
+            },
+            "tab": {
+                "zones": "{computer} פועל לפי אזור הזמן {zone} · אתם ב-{viewerZone}",
+                "zonesUnknown": "{computer} עדיין לא דיווח על אזור הזמן שלו, ולכן השעות שלו מוצגות לפי UTC · אתם ב-{viewerZone}",
+                "new": "תזמון חדש",
+                "needsManage": "תזמונים דורשים שהניהול יהיה מופעל: הריצו `ever-works-node start --manage` ב-{computer}.",
+                "unsupportedKind": "תזמונים עדיין לא זמינים בסוג הצומת הזה.",
+                "emptyTitle": "שום דבר לא מתוזמן ב-{computer}",
+                "emptyExample": "לדוגמה: להריץ את הבדיקות מיום שני עד שישי ב-02:00, או למשוך עדכונים לכל עותקי העבודה כל 30 דקות.",
+                "noCredits": "תזמון של פקודה רץ במחשב שלכם: הוא לא צורך אסימונים של המודל ולא קרדיטים."
+            },
+            "glyphs": {
+                "active": "פעיל",
+                "running": "בהרצה",
+                "paused": "מושהה",
+                "neverRuns": "לעולם לא ירוץ"
+            },
+            "row": {
+                "next": "הבאה: {computer}",
+                "nextTwoZones": "הבאה: {computer} ({viewer} אצלכם)",
+                "noNext": "אין הרצה מתוזמנת",
+                "running": "בהרצה",
+                "paused": "הושהה על ידיכם",
+                "pausedFailures": "הושהה אחרי 5 כשלים ברצף",
+                "last": "אחרונה: {status}"
+            },
+            "statuses": {
+                "running": "בהרצה",
+                "done": "✓",
+                "failed": "✗ נכשלה",
+                "timeout": "✗ חרגה ממגבלת הזמן",
+                "skippedOverlap": "⊘ דולגה",
+                "skippedOffline": "⊘ דולגה"
+            },
+            "sync": {
+                "synced": "מסונכרן עם {computer}",
+                "pending": "יסונכרן כש-{computer} יחזור",
+                "unsupported": "לעולם לא ירוץ · עדכנו את הצומת ב-{computer}",
+                "refused": "המחשב דחה את התזמון הזה"
+            },
+            "reasons": {
+                "offline": "{computer} מנותק: “הרץ עכשיו” דורש שהוא יהיה מחובר"
+            },
+            "actions": {
+                "runNow": "הרץ עכשיו",
+                "pause": "השהה",
+                "resume": "המשך",
+                "edit": "ערוך",
+                "duplicate": "שכפל",
+                "delete": "מחק"
+            },
+            "confirmRun": "להריץ את “{name}” ב-{computer} עכשיו? אלה מכונות אמיתיות, לא סביבת ניסוי.",
+            "runStarted": "“{name}” בהרצה. מועד ההרצה המתוזמנת הבאה לא משתנה.",
+            "confirmDelete": "למחוק את “{name}” ב-{computer}? הוא ייעצר במחשב; {runs, plural, one {ההרצה שלו תישאר זמינה} two {שתי ההרצות שלו יישארו זמינות} other {# ההרצות שלו יישארו זמינות}} לקריאה במשך 30 יום.",
+            "errors": {
+                "load": "לא ניתן היה לקרוא את התזמונים של המחשב הזה.",
+                "run": "לא ניתן היה להריץ את התזמון הזה.",
+                "pause": "לא ניתן היה להשהות את התזמון הזה. שום דבר לא השתנה.",
+                "resume": "לא ניתן היה להמשיך את התזמון הזה. שום דבר לא השתנה.",
+                "delete": "לא ניתן היה למחוק את התזמון הזה. שום דבר לא השתנה."
+            },
+            "dialog": {
+                "runs": "מה להריץ",
+                "kindCommand": "פקודה",
+                "kindAgent": "הפעלת סוכן",
+                "agent": "סוכן",
+                "agentReasons": {
+                    "pinnedElsewhere": "נעוץ למחשב אחר",
+                    "notPinned": "לא נעוץ למחשב הזה: אפשר לנעוץ אותו בלשונית “יכולות” שלו",
+                    "needsOrganization": "נעיצה דורשת ארגון"
+                },
+                "noPinnedAgent": "אין סוכן שנעוץ ל-{computer}. נעצו קודם סוכן בלשונית “יכולות” שלו.",
+                "prompt": "הנחיה",
+                "promptPlaceholder": "מיין את ה-issues החדשים ב-acme/api והוסף להם תוויות",
+                "provider": "CLI של הסוכן",
+                "checkout": "עותק עבודה",
+                "checkoutHome": "תיקיית הבית (~)",
+                "credentialTitle": "ההתחברות במחשב",
+                "title": "תזמון חדש ב-{computer}",
+                "editTitle": "עריכת תזמון ב-{computer}",
+                "copyOf": "{name} (עותק)",
+                "name": "שם",
+                "namePlaceholder": "בדיקות ליליות",
+                "computer": "מחשב",
+                "notThisKind": "לא זמין בסוג הצומת הזה",
+                "keepsTime": "פועל לפי אזור הזמן {zone}",
+                "keepsUtc": "לא דיווח על אזור הזמן שלו: השעות מוצגות לפי UTC",
+                "command": "פקודה",
+                "folder": "תיקייה",
+                "folderPlaceholder": "תיקיית הבית (~), עותק עבודה או נתיב",
+                "when": "מתי",
+                "next": "הבאות:",
+                "twoZones": "{computer} ({viewer} אצלכם)",
+                "runsAs": "הפקודה רצה בשם הבעלים של המכונה, ב-shell ההתחברות שלו. אי אפשר להזין קלט.",
+                "noCredits": "היא לא צורכת אסימונים של המודל ולא קרדיטים.",
+                "sandbox": "אלה מכונות אמיתיות, לא סביבת ניסוי.",
+                "cancel": "ביטול",
+                "create": "צור",
+                "save": "שמור",
+                "back": "חזור",
+                "createConfirmed": "צור את התזמון",
+                "saveConfirmed": "שמור את התזמון",
+                "failed": "לא ניתן היה לשמור את התזמון הזה. שום דבר לא השתנה.",
+                "confirmRunsAs": "רץ ב-{shell} בשם הבעלים של המכונה, מתוך {folder}, ללא קלט.",
+                "confirmWhen": "מתי: {cadence}, לפי השעון של המחשב.",
+                "confirm": {
+                    "create": "לתזמן את “{name}” ב-{computer}?",
+                    "update": "לשנות את מה ש“{name}” מריץ ב-{computer}?",
+                    "move": "להעביר את “{name}” אל {computer}?",
+                    "delete": "למחוק את “{name}” ב-{computer}?",
+                    "run": "להריץ את “{name}” ב-{computer} עכשיו?"
+                }
+            },
+            "cadence": {
+                "forms": {
+                    "every": "כל N דקות",
+                    "hourly": "כל שעה",
+                    "daily": "כל יום",
+                    "weekdays": "שני עד שישי",
+                    "days": "ימים מסוימים",
+                    "cron": "Cron (מתקדם)"
+                },
+                "minutes": "דקות",
+                "at": "בשעה",
+                "cronLabel": "ביטוי Cron (דקה, שעה, יום, חודש, יום בשבוע)",
+                "daysLabel": "ימי השבוע",
+                "days": {
+                    "sun": "א׳",
+                    "mon": "ב׳",
+                    "tue": "ג׳",
+                    "wed": "ד׳",
+                    "thu": "ה׳",
+                    "fri": "ו׳",
+                    "sat": "ש׳"
+                }
+            },
+            "history": {
+                "title": "הרצות ב-{computer}, מהחדשה לישנה (30 האחרונות נשמרות שם)",
+                "loading": "קורא את ההרצות…",
+                "empty": "אין עדיין הרצות.",
+                "failed": "לא ניתן היה לקרוא את ההרצות.",
+                "removedComputer": "מחשב שהוסר",
+                "twoZones": "{computer} ({viewer} אצלכם)",
+                "runNow": "הרץ עכשיו",
+                "running": "בהרצה",
+                "timeout": "נעצרה אחרי 6 שע׳ (חריגה ממגבלת הזמן)",
+                "failedReason": "נכשלה ({reason})",
+                "exit": "קוד יציאה {code}",
+                "output": "פלט",
+                "fullOutput": "פתיחת הפלט המלא",
+                "truncated": "החלק האמצעי נשמר במחשב"
+            }
+        },
+        "services": {
+            "title": "שירותים",
+            "family": "שירותים",
+            "heading": "{count, plural, one {שירות (#)} two {שירותים (#)} other {שירותים (#)}}",
+            "find": "חיפוש שירות…",
+            "order": "שנכשלו תחילה · מערכת + משתמש",
+            "refresh": "רענן עכשיו",
+            "every30s": "כל 30 שנ׳",
+            "ownerOnly": "רק הבעלים של {name} יכול לשנות את השירותים שלו.",
+            "noManager": "ב-{name} אין מנהל שירותים ש-Ever Works מבין. הלשוניות “תהליכים” ו-“Docker” עדיין עובדות.",
+            "empty": "אין ב-{name} שירותים ש-Ever Works יכול להציג.",
+            "noMatch": "אין שירות תואם.",
+            "listError": "לא ניתן היה להציג את שירותי {manager} ב-{name}: “{message}”",
+            "userScope": "(משתמש)",
+            "working": "בביצוע…",
+            "exited": "יצא עם קוד {code}",
+            "atBoot": "בעליית המערכת",
+            "atLogin": "בהתחברות",
+            "manual": "ידני",
+            "more": "עוד עבור {name}",
+            "enableAtBoot": "הפעל בעליית המערכת",
+            "disableAtBoot": "אל תפעיל בעליית המערכת",
+            "log": "יומן",
+            "copyName": "העתק את שם היחידה",
+            "copied": "{name} הועתק.",
+            "copyFailed": "לא ניתן היה להעתיק.",
+            "thisNodeTooltip": "זה הצומת של Ever Works עצמו. Ever Works לא יעצור אותו מכאן.",
+            "riskTooltip": "עצירת השירות הזה עלולה לנתק את {name} מ-Ever Works.",
+            "stillWorking": "{name} עדיין משתנה; הרשימה תציג את התוצאה כשזה יסתיים.",
+            "done": "{action}: {name} כעת {state}.",
+            "actionFailed": "זה לא הצליח במחשב.",
+            "actionFailedWith": "זה לא הצליח: {hint}",
+            "act": {
+                "start": "הפעל",
+                "stop": "עצור",
+                "restart": "הפעל מחדש",
+                "enable": "הפעל בעליית המערכת",
+                "disable": "אל תפעיל בעליית המערכת"
+            },
+            "risk": {
+                "node": "הצומת הזה",
+                "network": "רשת",
+                "ssh": "גישה מרחוק",
+                "vpn": "רשת פרטית",
+                "docker": "Docker"
+            },
+            "states": {
+                "running": "פועל",
+                "failed": "נכשל",
+                "inactive": "לא פעיל",
+                "activating": "מתחיל…",
+                "deactivating": "נעצר…",
+                "unknown": "לא ידוע"
+            },
+            "columns": {
+                "name": "שם",
+                "state": "מצב",
+                "since": "מאז · עליית המערכת",
+                "cpu": "CPU",
+                "memory": "זיכרון",
+                "actions": "פעולות"
+            },
+            "dialog": {
+                "title": "{action} את {name} ב-{machine}?",
+                "enableTitle": "להפעיל את {name} בעליית המערכת ב-{machine}?",
+                "disableTitle": "להפסיק להפעיל את {name} בעליית המערכת ב-{machine}?",
+                "restartBody": "{name} לא יהיה זמין לרגע.",
+                "stopBody": "{name} ייעצר עד שמישהו יפעיל אותו שוב."
+            }
+        },
+        "processes": {
+            "title": "תהליכים",
+            "family": "תהליכים",
+            "busiest": "תהליכים · העמוסים ביותר מתוך {count} לפי CPU",
+            "largest": "תהליכים · הגדולים ביותר מתוך {count} לפי זיכרון",
+            "find": "חיפוש תהליך…",
+            "sortBy": "מיון לפי",
+            "every5s": "כל 5 שנ׳",
+            "ownerOnly": "רק הבעלים של {name} יכול לעצור את התהליכים שלו.",
+            "stop": "עצור",
+            "kill": "סיים בכוח",
+            "stopping": "נעצר…",
+            "stillRunning": "עדיין פועל: לסיים בכוח?",
+            "stillRunningHint": "אם תהליך עדיין פועל {seconds} שניות אחרי “עצור”, תוצע האפשרות “סיים בכוח”.",
+            "gone": "{name} ({pid}) נעצר.",
+            "signalFailed": "לא ניתן היה לשלוח את האות.",
+            "signalFailedWith": "לא ניתן היה לשלוח את האות: {hint}",
+            "protectedNode": "הצומת הזה",
+            "protectedInit": "לא מכאן",
+            "columns": {
+                "pid": "PID",
+                "name": "שם",
+                "cpu": "CPU",
+                "memory": "זיכרון",
+                "owner": "בעלים",
+                "runtime": "זמן ריצה",
+                "command": "פקודה",
+                "actions": "פעולות"
+            },
+            "gpu": {
+                "title": "מעבדי GPU",
+                "label": "GPU",
+                "numbered": "GPU {index}",
+                "shared": "{memory} משותף",
+                "utilizationUnavailable": "נתוני הניצול לא זמינים"
+            },
+            "dialog": {
+                "stopTitle": "לשלוח SIGTERM אל {name} ({pid}) ב-{machine}?",
+                "killTitle": "לשלוח SIGKILL אל {name} ({pid}) ב-{machine}?",
+                "killBody": "הוא לא יוכל לשמור את העבודה שלו."
+            }
+        },
+        "operations": {
+            "cancelled": "{title}: הפעולה נעצרה",
+            "interrupted": "{title}: המחשב התנתק לפני שהפעולה הסתיימה",
+            "failed": "{title}: הפעולה נכשלה. {hint}",
+            "reconnecting": "מתחבר מחדש…",
+            "stop": "עצור",
+            "retry": "נסה שוב",
+            "dismiss": "סגור"
+        },
         "desktop": {
             "paste": {
                 "allow": "אפשר הדבקה בשולחן העבודה הזה",

@@ -12924,6 +12924,297 @@
                 "back": "Fleet に戻る"
             }
         },
+        "schedules": {
+            "unattendedCredentialNote": "実行は {computer} 上で行われ、そのコンピューターに設定されている Claude Code または Codex のサインイン、もしくは API キーを使用します。Ever Works がそのコピーを保持することはありません。サインインの有効期限が切れると次の実行は失敗し、誰かが {computer} でもう一度サインインするまで、このスケジュールは「要確認」に表示されます。",
+            "agentSessions": {
+                "title": "エージェントのセッション",
+                "row": "{agent} · {cadence}",
+                "next": "次回 {when}",
+                "paused": "一時停止中",
+                "openTask": "タスクを開く",
+                "costNote": "各実行は、ほかの実行と同じように「実行」にコストとともに表示されます。"
+            },
+            "breaker": {
+                "pauseAll": "すべて一時停止",
+                "confirm": "{computer} の{count, plural, other {スケジュール # 件}}を一時停止しますか？{running, plural, =0 {実行中のものはありません。} other {処理中の実行 # 件は最後まで続き、新しい実行は開始されません。}}何も削除されません。",
+                "done": "{computer} の{count, plural, other {スケジュール # 件}}を一時停止しました。",
+                "undo": "元に戻す",
+                "undone": "{count, plural, other {スケジュール # 件}}を再開しました。",
+                "failed": "このコンピューターのスケジュールを一時停止できませんでした。"
+            },
+            "tab": {
+                "zones": "{computer} のタイムゾーン: {zone} · あなたのタイムゾーン: {viewerZone}",
+                "zonesUnknown": "{computer} はまだタイムゾーンを報告していないため、時刻は UTC で表示されます · あなたのタイムゾーン: {viewerZone}",
+                "new": "新しいスケジュール",
+                "needsManage": "スケジュールを使うには、管理を有効にする必要があります。{computer} で `ever-works-node start --manage` を実行してください。",
+                "unsupportedKind": "この種類のノードでは、スケジュールはまだ利用できません。",
+                "emptyTitle": "{computer} には何もスケジュールされていません",
+                "emptyExample": "例: 平日の 02:00 にテストを実行する、または 30 分ごとにすべてのチェックアウトをプルする。",
+                "noCredits": "コマンドのスケジュールはお使いのコンピューターで実行されるため、モデルのトークンもクレジットもかかりません。"
+            },
+            "glyphs": {
+                "active": "アクティブ",
+                "running": "実行中",
+                "paused": "一時停止中",
+                "neverRuns": "実行されません"
+            },
+            "row": {
+                "next": "次回 {computer}",
+                "nextTwoZones": "次回 {computer}（あなたの時刻では {viewer}）",
+                "noNext": "次回の予定なし",
+                "running": "実行中",
+                "paused": "あなたが一時停止しました",
+                "pausedFailures": "5 回連続で失敗したため一時停止中",
+                "last": "前回 {status}"
+            },
+            "statuses": {
+                "running": "実行中",
+                "done": "✓",
+                "failed": "✗ 失敗",
+                "timeout": "✗ タイムアウト",
+                "skippedOverlap": "⊘ スキップ",
+                "skippedOffline": "⊘ スキップ"
+            },
+            "sync": {
+                "synced": "{computer} に同期済み",
+                "pending": "{computer} の復帰後に同期されます",
+                "unsupported": "実行されません · {computer} のノードを更新してください",
+                "refused": "コンピューターがこのスケジュールを拒否しました"
+            },
+            "reasons": {
+                "offline": "{computer} はオフラインです。「今すぐ実行」にはオンラインである必要があります"
+            },
+            "actions": {
+                "runNow": "今すぐ実行",
+                "pause": "一時停止",
+                "resume": "再開",
+                "edit": "編集",
+                "duplicate": "複製",
+                "delete": "削除"
+            },
+            "confirmRun": "{computer} で「{name}」を今すぐ実行しますか？これらはサンドボックスではなく実際のマシンです。",
+            "runStarted": "「{name}」を実行中です。次回の予定は変わりません。",
+            "confirmDelete": "{computer} の「{name}」を削除しますか？コンピューター上で停止します。{runs, plural, other {これまでの実行 # 件}}は 30 日間閲覧できます。",
+            "errors": {
+                "load": "このコンピューターのスケジュールを読み取れませんでした。",
+                "run": "このスケジュールを実行できませんでした。",
+                "pause": "このスケジュールを一時停止できませんでした。何も変更されていません。",
+                "resume": "このスケジュールを再開できませんでした。何も変更されていません。",
+                "delete": "このスケジュールを削除できませんでした。何も変更されていません。"
+            },
+            "dialog": {
+                "runs": "実行内容",
+                "kindCommand": "コマンド",
+                "kindAgent": "エージェントのセッション",
+                "agent": "エージェント",
+                "agentReasons": {
+                    "pinnedElsewhere": "別のコンピューターに固定済み",
+                    "notPinned": "このコンピューターに固定されていません。エージェントの「機能」タブで固定してください",
+                    "needsOrganization": "固定するには組織が必要です"
+                },
+                "noPinnedAgent": "{computer} に固定されているエージェントはありません。先にエージェントの「機能」タブで固定してください。",
+                "prompt": "プロンプト",
+                "promptPlaceholder": "acme/api の新しい Issue を振り分けてラベルを付ける",
+                "provider": "エージェント CLI",
+                "checkout": "チェックアウト",
+                "checkoutHome": "ホーム (~)",
+                "credentialTitle": "コンピューターでのサインイン",
+                "title": "{computer} の新しいスケジュール",
+                "editTitle": "{computer} のスケジュールを編集",
+                "copyOf": "{name}（コピー）",
+                "name": "名前",
+                "namePlaceholder": "夜間テスト",
+                "computer": "コンピューター",
+                "notThisKind": "この種類のノードでは利用できません",
+                "keepsTime": "タイムゾーン: {zone}",
+                "keepsUtc": "タイムゾーンが報告されていないため、時刻は UTC で表示されます",
+                "command": "コマンド",
+                "folder": "フォルダー",
+                "folderPlaceholder": "ホーム (~)、チェックアウト、またはパス",
+                "when": "日時",
+                "next": "次回:",
+                "twoZones": "{computer}（あなたの時刻では {viewer}）",
+                "runsAs": "マシンの所有者として、そのログインシェルで実行されます。入力はできません。",
+                "noCredits": "モデルのトークンもクレジットもかかりません。",
+                "sandbox": "これらはサンドボックスではなく実際のマシンです。",
+                "cancel": "キャンセル",
+                "create": "作成",
+                "save": "保存",
+                "back": "戻る",
+                "createConfirmed": "作成する",
+                "saveConfirmed": "保存する",
+                "failed": "このスケジュールを保存できませんでした。何も変更されていません。",
+                "confirmRunsAs": "マシンの所有者として {shell} で実行されます。開始フォルダーは {folder} で、入力はできません。",
+                "confirmWhen": "日時: {cadence}。コンピューターの時計に従います。",
+                "confirm": {
+                    "create": "{computer} に「{name}」をスケジュールしますか？",
+                    "update": "{computer} で「{name}」が実行する内容を変更しますか？",
+                    "move": "「{name}」を {computer} に移動しますか？",
+                    "delete": "{computer} の「{name}」を削除しますか？",
+                    "run": "{computer} で「{name}」を今すぐ実行しますか？"
+                }
+            },
+            "cadence": {
+                "forms": {
+                    "every": "N 分ごと",
+                    "hourly": "1 時間ごと",
+                    "daily": "毎日",
+                    "weekdays": "平日",
+                    "days": "特定の曜日",
+                    "cron": "Cron（詳細設定）"
+                },
+                "minutes": "分",
+                "at": "時刻",
+                "cronLabel": "Cron 式（分 時 日 月 曜日）",
+                "daysLabel": "曜日",
+                "days": {
+                    "sun": "日",
+                    "mon": "月",
+                    "tue": "火",
+                    "wed": "水",
+                    "thu": "木",
+                    "fri": "金",
+                    "sat": "土"
+                }
+            },
+            "history": {
+                "title": "{computer} での実行、新しい順（直近 30 件がコンピューターに保存されます）",
+                "loading": "実行を読み取り中…",
+                "empty": "まだ実行はありません。",
+                "failed": "実行を読み取れませんでした。",
+                "removedComputer": "削除されたコンピューター",
+                "twoZones": "{computer}（あなたの時刻では {viewer}）",
+                "runNow": "今すぐ実行",
+                "running": "実行中",
+                "timeout": "6 時間で終了（タイムアウト）",
+                "failedReason": "失敗（{reason}）",
+                "exit": "終了コード {code}",
+                "output": "出力",
+                "fullOutput": "出力全体を開く",
+                "truncated": "中間部分はコンピューターに保存されています"
+            }
+        },
+        "services": {
+            "title": "サービス",
+            "family": "サービス",
+            "heading": "{count, plural, other {サービス（#）}}",
+            "find": "サービスを検索…",
+            "order": "失敗を先頭に表示 · システム + ユーザー",
+            "refresh": "今すぐ更新",
+            "every30s": "30 秒ごと",
+            "ownerOnly": "{name} のサービスを変更できるのは所有者だけです。",
+            "noManager": "{name} には、Ever Works が対応しているサービスマネージャーがありません。「プロセス」タブと「Docker」タブは引き続き利用できます。",
+            "empty": "{name} には、Ever Works が一覧表示できるサービスがありません。",
+            "noMatch": "一致するサービスはありません。",
+            "listError": "{name} の {manager} サービスを一覧表示できませんでした: 「{message}」",
+            "userScope": "（ユーザー）",
+            "working": "処理中…",
+            "exited": "終了コード {code}",
+            "atBoot": "起動時",
+            "atLogin": "ログイン時",
+            "manual": "手動",
+            "more": "{name} のその他の操作",
+            "enableAtBoot": "コンピューターの起動時に開始",
+            "disableAtBoot": "コンピューターの起動時に開始しない",
+            "log": "ログ",
+            "copyName": "ユニット名をコピー",
+            "copied": "{name} をコピーしました。",
+            "copyFailed": "コピーできませんでした。",
+            "thisNodeTooltip": "これは Ever Works のノードそのものです。Ever Works がここから停止することはありません。",
+            "riskTooltip": "これを停止すると、{name} と Ever Works の接続が切れる可能性があります。",
+            "stillWorking": "{name} はまだ変更中です。完了すると一覧に反映されます。",
+            "done": "{action}: {name} の現在の状態: {state}。",
+            "actionFailed": "コンピューターで実行できませんでした。",
+            "actionFailedWith": "実行できませんでした: {hint}",
+            "act": {
+                "start": "起動",
+                "stop": "停止",
+                "restart": "再起動",
+                "enable": "コンピューターの起動時に開始",
+                "disable": "コンピューターの起動時に開始しない"
+            },
+            "risk": {
+                "node": "このノード",
+                "network": "ネットワーク",
+                "ssh": "リモートアクセス",
+                "vpn": "プライベートネットワーク",
+                "docker": "Docker"
+            },
+            "states": {
+                "running": "実行中",
+                "failed": "失敗",
+                "inactive": "非アクティブ",
+                "activating": "起動中…",
+                "deactivating": "停止中…",
+                "unknown": "不明"
+            },
+            "columns": {
+                "name": "名前",
+                "state": "状態",
+                "since": "継続時間 · 自動起動",
+                "cpu": "CPU",
+                "memory": "メモリ",
+                "actions": "アクション"
+            },
+            "dialog": {
+                "title": "{machine} で {name} を{action}しますか？",
+                "enableTitle": "{machine} の起動時に {name} を開始しますか？",
+                "disableTitle": "{machine} の起動時に {name} を開始しないようにしますか？",
+                "restartBody": "{name} は少しの間、利用できなくなります。",
+                "stopBody": "誰かが再び起動するまで、{name} は停止します。"
+            }
+        },
+        "processes": {
+            "title": "プロセス",
+            "family": "プロセス",
+            "busiest": "プロセス · CPU 使用率が高い順（全 {count} 件中）",
+            "largest": "プロセス · メモリ使用量が多い順（全 {count} 件中）",
+            "find": "プロセスを検索…",
+            "sortBy": "並べ替え",
+            "every5s": "5 秒ごと",
+            "ownerOnly": "{name} のプロセスを停止できるのは所有者だけです。",
+            "stop": "停止",
+            "kill": "強制終了",
+            "stopping": "停止中…",
+            "stillRunning": "まだ実行中です。強制終了しますか？",
+            "stillRunningHint": "「停止」から {seconds} 秒たってもまだ実行中のプロセスには、「強制終了」が表示されます。",
+            "gone": "{name}（{pid}）は停止しました。",
+            "signalFailed": "シグナルを送信できませんでした。",
+            "signalFailedWith": "シグナルを送信できませんでした: {hint}",
+            "protectedNode": "このノード",
+            "protectedInit": "ここからは操作できません",
+            "columns": {
+                "pid": "PID",
+                "name": "名前",
+                "cpu": "CPU",
+                "memory": "メモリ",
+                "owner": "所有者",
+                "runtime": "実行時間",
+                "command": "コマンド",
+                "actions": "アクション"
+            },
+            "gpu": {
+                "title": "GPU",
+                "label": "GPU",
+                "numbered": "GPU {index}",
+                "shared": "共有 {memory}",
+                "utilizationUnavailable": "使用率は取得できません"
+            },
+            "dialog": {
+                "stopTitle": "{machine} の {name}（{pid}）に SIGTERM を送信しますか？",
+                "killTitle": "{machine} の {name}（{pid}）に SIGKILL を送信しますか？",
+                "killBody": "プロセスは作業内容を保存できません。"
+            }
+        },
+        "operations": {
+            "cancelled": "{title}: 停止済み",
+            "interrupted": "{title}: 完了前にコンピューターとの接続が切れました",
+            "failed": "{title}: 失敗しました。{hint}",
+            "reconnecting": "再接続中…",
+            "stop": "停止",
+            "retry": "再試行",
+            "dismiss": "閉じる"
+        },
         "desktop": {
             "paste": {
                 "allow": "このデスクトップへの貼り付けを許可",

@@ -12924,6 +12924,297 @@
                 "back": "Terug naar Fleet"
             }
         },
+        "schedules": {
+            "unattendedCredentialNote": "Uitvoeringen draaien op {computer} met de aanmelding van Claude Code of Codex (of de API-sleutel) die op die computer is ingesteld. Ever Works bewaart er geen kopie van. Als die aanmelding verloopt, mislukt de volgende uitvoering en staat dit schema onder “Te controleren” totdat iemand zich weer aanmeldt op {computer}.",
+            "agentSessions": {
+                "title": "Agentsessies",
+                "row": "{agent} · {cadence}",
+                "next": "volgende uitvoering {when}",
+                "paused": "gepauzeerd",
+                "openTask": "Taak openen",
+                "costNote": "Elke uitvoering staat met de kosten onder “Uitvoeringen”, net als elke andere uitvoering."
+            },
+            "breaker": {
+                "pauseAll": "Alles pauzeren",
+                "confirm": "{count, plural, one {# schema} other {# schema's}} op {computer} pauzeren? {running, plural, =0 {Er loopt niets.} one {# lopende uitvoering wordt afgemaakt; er start niets nieuws.} other {# lopende uitvoeringen worden afgemaakt; er start niets nieuws.}} Er wordt niets verwijderd.",
+                "done": "{count, plural, one {# schema} other {# schema's}} op {computer} gepauzeerd.",
+                "undo": "Ongedaan maken",
+                "undone": "{count, plural, one {# schema} other {# schema's}} hervat.",
+                "failed": "De schema's op deze computer konden niet worden gepauzeerd."
+            },
+            "tab": {
+                "zones": "{computer} gebruikt de tijdzone {zone} · jouw tijdzone is {viewerZone}",
+                "zonesUnknown": "{computer} heeft de tijdzone nog niet doorgegeven, dus de tijden staan in UTC · jouw tijdzone is {viewerZone}",
+                "new": "Nieuw schema",
+                "needsManage": "Voor schema's moet machinebeheer zijn ingeschakeld: voer `ever-works-node start --manage` uit op {computer}.",
+                "unsupportedKind": "Schema's zijn nog niet beschikbaar op dit soort node.",
+                "emptyTitle": "Er is niets gepland op {computer}",
+                "emptyExample": "Bijvoorbeeld: elke werkdag om 02:00 de tests uitvoeren, of elke 30 minuten elke checkout pullen.",
+                "noCredits": "Een schema met een opdracht draait op je eigen computer: het kost geen modeltokens en geen credits."
+            },
+            "glyphs": {
+                "active": "Actief",
+                "running": "Bezig",
+                "paused": "Gepauzeerd",
+                "neverRuns": "Wordt nooit uitgevoerd"
+            },
+            "row": {
+                "next": "volgende uitvoering {computer}",
+                "nextTwoZones": "volgende uitvoering {computer} ({viewer} bij jou)",
+                "noNext": "geen uitvoering gepland",
+                "running": "bezig",
+                "paused": "gepauzeerd door jou",
+                "pausedFailures": "Gepauzeerd na 5 mislukte uitvoeringen op rij",
+                "last": "laatste uitvoering: {status}"
+            },
+            "statuses": {
+                "running": "bezig",
+                "done": "✓",
+                "failed": "✗ mislukt",
+                "timeout": "✗ time-out",
+                "skippedOverlap": "⊘ overgeslagen",
+                "skippedOffline": "⊘ overgeslagen"
+            },
+            "sync": {
+                "synced": "Gesynchroniseerd met {computer}",
+                "pending": "Wordt gesynchroniseerd zodra {computer} terug is",
+                "unsupported": "WORDT NOOIT UITGEVOERD · werk de node op {computer} bij",
+                "refused": "De computer heeft dit schema geweigerd"
+            },
+            "reasons": {
+                "offline": "{computer} is offline: voor “Nu uitvoeren” moet de computer online zijn"
+            },
+            "actions": {
+                "runNow": "Nu uitvoeren",
+                "pause": "Pauzeren",
+                "resume": "Hervatten",
+                "edit": "Bewerken",
+                "duplicate": "Dupliceren",
+                "delete": "Verwijderen"
+            },
+            "confirmRun": "“{name}” nu uitvoeren op {computer}? Dit zijn echte machines, geen sandbox.",
+            "runStarted": "“{name}” wordt uitgevoerd. De volgende geplande uitvoering verschuift niet.",
+            "confirmDelete": "“{name}” verwijderen op {computer}? Het schema stopt op de computer; de {runs, plural, one {# uitvoering ervan blijft} other {# uitvoeringen ervan blijven}} 30 dagen leesbaar.",
+            "errors": {
+                "load": "De schema's van deze computer konden niet worden gelezen.",
+                "run": "Dit schema kon niet worden uitgevoerd.",
+                "pause": "Dit schema kon niet worden gepauzeerd. Er is niets gewijzigd.",
+                "resume": "Dit schema kon niet worden hervat. Er is niets gewijzigd.",
+                "delete": "Dit schema kon niet worden verwijderd. Er is niets gewijzigd."
+            },
+            "dialog": {
+                "runs": "Voert uit",
+                "kindCommand": "Een opdracht",
+                "kindAgent": "Een agentsessie",
+                "agent": "Agent",
+                "agentReasons": {
+                    "pinnedElsewhere": "vastgezet op een andere computer",
+                    "notPinned": "niet vastgezet op deze computer: zet de agent vast op het tabblad Mogelijkheden",
+                    "needsOrganization": "voor vastzetten is een organisatie nodig"
+                },
+                "noPinnedAgent": "Er is geen agent vastgezet op {computer}. Zet er eerst een vast op het tabblad Mogelijkheden van de agent.",
+                "prompt": "Prompt",
+                "promptPlaceholder": "Beoordeel de nieuwe issues in acme/api en geef ze labels",
+                "provider": "Agent-CLI",
+                "checkout": "Checkout",
+                "checkoutHome": "homemap (~)",
+                "credentialTitle": "Aanmelding op de computer",
+                "title": "Nieuw schema op {computer}",
+                "editTitle": "Schema bewerken op {computer}",
+                "copyOf": "{name} (kopie)",
+                "name": "Naam",
+                "namePlaceholder": "Nachtelijke tests",
+                "computer": "Computer",
+                "notThisKind": "niet beschikbaar op dit soort node",
+                "keepsTime": "gebruikt de tijdzone {zone}",
+                "keepsUtc": "heeft de tijdzone niet doorgegeven: tijden staan in UTC",
+                "command": "Opdracht",
+                "folder": "Map",
+                "folderPlaceholder": "homemap (~), een checkout of een pad",
+                "when": "Wanneer",
+                "next": "Volgende uitvoeringen:",
+                "twoZones": "{computer} ({viewer} bij jou)",
+                "runsAs": "Wordt uitgevoerd als de eigenaar van de machine, in diens login-shell. Er is geen invoer mogelijk.",
+                "noCredits": "Het kost geen modeltokens en geen credits.",
+                "sandbox": "Dit zijn echte machines, geen sandbox.",
+                "cancel": "Annuleren",
+                "create": "Aanmaken",
+                "save": "Opslaan",
+                "back": "Terug",
+                "createConfirmed": "Schema aanmaken",
+                "saveConfirmed": "Schema opslaan",
+                "failed": "Dit schema kon niet worden opgeslagen. Er is niets gewijzigd.",
+                "confirmRunsAs": "Wordt uitgevoerd in {shell} als de eigenaar van de machine, vanuit {folder}, zonder invoer.",
+                "confirmWhen": "Wanneer: {cadence}, volgens de klok van de computer.",
+                "confirm": {
+                    "create": "“{name}” inplannen op {computer}?",
+                    "update": "Wijzigen wat “{name}” uitvoert op {computer}?",
+                    "move": "“{name}” verplaatsen naar {computer}?",
+                    "delete": "“{name}” verwijderen op {computer}?",
+                    "run": "“{name}” nu uitvoeren op {computer}?"
+                }
+            },
+            "cadence": {
+                "forms": {
+                    "every": "Elke N minuten",
+                    "hourly": "Elk uur",
+                    "daily": "Dagelijks",
+                    "weekdays": "Werkdagen",
+                    "days": "Bepaalde dagen",
+                    "cron": "Cron (geavanceerd)"
+                },
+                "minutes": "minuten",
+                "at": "om",
+                "cronLabel": "Cron-expressie (minuut uur dag maand weekdag)",
+                "daysLabel": "Dagen van de week",
+                "days": {
+                    "sun": "Zo",
+                    "mon": "Ma",
+                    "tue": "Di",
+                    "wed": "Wo",
+                    "thu": "Do",
+                    "fri": "Vr",
+                    "sat": "Za"
+                }
+            },
+            "history": {
+                "title": "Uitvoeringen op {computer}, nieuwste eerst (de laatste 30 worden daar bewaard)",
+                "loading": "De uitvoeringen lezen…",
+                "empty": "Nog geen uitvoeringen.",
+                "failed": "De uitvoeringen konden niet worden gelezen.",
+                "removedComputer": "een verwijderde computer",
+                "twoZones": "{computer} ({viewer} bij jou)",
+                "runNow": "Nu uitvoeren",
+                "running": "bezig",
+                "timeout": "beëindigd na 6 uur (time-out)",
+                "failedReason": "mislukt ({reason})",
+                "exit": "afsluitcode {code}",
+                "output": "uitvoer",
+                "fullOutput": "Volledige uitvoer openen",
+                "truncated": "het middelste deel staat op de computer"
+            }
+        },
+        "services": {
+            "title": "Services",
+            "family": "services",
+            "heading": "{count, plural, one {Service (#)} other {Services (#)}}",
+            "find": "Service zoeken…",
+            "order": "mislukte eerst · systeem + gebruiker",
+            "refresh": "Nu vernieuwen",
+            "every30s": "elke 30 s",
+            "ownerOnly": "Alleen de eigenaar van {name} kan de services daar wijzigen.",
+            "noManager": "{name} heeft geen servicebeheer dat Ever Works begrijpt. De tabbladen Processen en Docker werken nog wel.",
+            "empty": "Geen services die Ever Works op {name} kan weergeven.",
+            "noMatch": "Geen service komt overeen met deze zoekopdracht.",
+            "listError": "De {manager}-services op {name} konden niet worden opgehaald: “{message}”",
+            "userScope": "(gebruiker)",
+            "working": "bezig…",
+            "exited": "afsluitcode {code}",
+            "atBoot": "bij het opstarten",
+            "atLogin": "bij het aanmelden",
+            "manual": "handmatig",
+            "more": "Meer acties voor {name}",
+            "enableAtBoot": "Starten bij het opstarten",
+            "disableAtBoot": "Niet starten bij het opstarten",
+            "log": "Log",
+            "copyName": "Unitnaam kopiëren",
+            "copied": "{name} gekopieerd.",
+            "copyFailed": "Kopiëren is niet gelukt.",
+            "thisNodeTooltip": "Dit is de node van Ever Works zelf. Ever Works stopt die niet vanaf hier.",
+            "riskTooltip": "Als je deze service stopt, kan {name} de verbinding met Ever Works verliezen.",
+            "stillWorking": "{name} wordt nog gewijzigd; zodra dat klaar is, staat het in de lijst.",
+            "done": "{action}: de status van {name} is nu “{state}”.",
+            "actionFailed": "Dat is niet gelukt op de computer.",
+            "actionFailedWith": "Dat is niet gelukt: {hint}",
+            "act": {
+                "start": "Starten",
+                "stop": "Stoppen",
+                "restart": "Opnieuw starten",
+                "enable": "Starten bij het opstarten",
+                "disable": "Niet starten bij het opstarten"
+            },
+            "risk": {
+                "node": "deze node",
+                "network": "netwerk",
+                "ssh": "toegang op afstand",
+                "vpn": "privénetwerk",
+                "docker": "Docker"
+            },
+            "states": {
+                "running": "actief",
+                "failed": "mislukt",
+                "inactive": "inactief",
+                "activating": "wordt gestart…",
+                "deactivating": "wordt gestopt…",
+                "unknown": "onbekend"
+            },
+            "columns": {
+                "name": "Naam",
+                "state": "Status",
+                "since": "Sinds · autostart",
+                "cpu": "CPU",
+                "memory": "Geheugen",
+                "actions": "Acties"
+            },
+            "dialog": {
+                "title": "{action}: {name} op {machine}?",
+                "enableTitle": "{name} starten bij het opstarten van {machine}?",
+                "disableTitle": "{name} niet meer starten bij het opstarten van {machine}?",
+                "restartBody": "{name} is even niet beschikbaar.",
+                "stopBody": "{name} blijft gestopt totdat iemand de service weer start."
+            }
+        },
+        "processes": {
+            "title": "Processen",
+            "family": "processen",
+            "busiest": "Processen · de drukste van {count} op basis van CPU",
+            "largest": "Processen · de grootste van {count} op basis van geheugen",
+            "find": "Proces zoeken…",
+            "sortBy": "Sorteren op",
+            "every5s": "elke 5 s",
+            "ownerOnly": "Alleen de eigenaar van {name} kan de processen daar stoppen.",
+            "stop": "Stoppen",
+            "kill": "Geforceerd stoppen",
+            "stopping": "wordt gestopt…",
+            "stillRunning": "nog actief: geforceerd stoppen?",
+            "stillRunningHint": "Als een proces {seconds} seconden na “Stoppen” nog actief is, wordt “Geforceerd stoppen” aangeboden.",
+            "gone": "{name} ({pid}) is gestopt.",
+            "signalFailed": "Het signaal kon niet worden verzonden.",
+            "signalFailedWith": "Het signaal kon niet worden verzonden: {hint}",
+            "protectedNode": "deze node",
+            "protectedInit": "niet vanaf hier",
+            "columns": {
+                "pid": "PID",
+                "name": "Naam",
+                "cpu": "CPU",
+                "memory": "Geheugen",
+                "owner": "Eigenaar",
+                "runtime": "Looptijd",
+                "command": "Opdracht",
+                "actions": "Acties"
+            },
+            "gpu": {
+                "title": "GPU's",
+                "label": "GPU",
+                "numbered": "GPU {index}",
+                "shared": "{memory} gedeeld",
+                "utilizationUnavailable": "belasting niet beschikbaar"
+            },
+            "dialog": {
+                "stopTitle": "SIGTERM naar {name} ({pid}) op {machine} sturen?",
+                "killTitle": "SIGKILL naar {name} ({pid}) op {machine} sturen?",
+                "killBody": "Het proces kan zijn werk niet opslaan."
+            }
+        },
+        "operations": {
+            "cancelled": "{title}: gestopt",
+            "interrupted": "{title}: de computer was niet meer bereikbaar voordat de bewerking klaar was",
+            "failed": "{title}: mislukt. {hint}",
+            "reconnecting": "Opnieuw verbinden…",
+            "stop": "Stoppen",
+            "retry": "Opnieuw",
+            "dismiss": "Sluiten"
+        },
         "desktop": {
             "paste": {
                 "allow": "Plakken in dit bureaublad toestaan",

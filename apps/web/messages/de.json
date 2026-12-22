@@ -12923,6 +12923,297 @@
                 "back": "Zurück zu Fleet"
             }
         },
+        "schedules": {
+            "unattendedCredentialNote": "Ausführungen laufen auf {computer} mit der Anmeldung von Claude Code oder Codex (oder dem API-Schlüssel), die auf diesem Computer eingerichtet ist. Ever Works speichert keine Kopie davon. Läuft diese Anmeldung ab, schlägt die nächste Ausführung fehl und dieser Zeitplan erscheint unter „Zu prüfen“, bis sich wieder jemand auf {computer} anmeldet.",
+            "agentSessions": {
+                "title": "Agent-Sitzungen",
+                "row": "{agent} · {cadence}",
+                "next": "nächste Ausführung {when}",
+                "paused": "pausiert",
+                "openTask": "Aufgabe öffnen",
+                "costNote": "Jede Ausführung erscheint mit ihren Kosten unter „Ausführungen“, wie jede andere auch."
+            },
+            "breaker": {
+                "pauseAll": "Alle pausieren",
+                "confirm": "{count, plural, one {# Zeitplan} other {# Zeitpläne}} auf {computer} pausieren? {running, plural, =0 {Es läuft nichts.} one {# laufende Ausführung wird noch abgeschlossen; es startet nichts Neues.} other {# laufende Ausführungen werden noch abgeschlossen; es startet nichts Neues.}} Es wird nichts gelöscht.",
+                "done": "{count, plural, one {# Zeitplan} other {# Zeitpläne}} auf {computer} pausiert.",
+                "undo": "Rückgängig",
+                "undone": "{count, plural, one {# Zeitplan} other {# Zeitpläne}} fortgesetzt.",
+                "failed": "Die Zeitpläne auf diesem Computer konnten nicht pausiert werden."
+            },
+            "tab": {
+                "zones": "{computer} verwendet die Zeitzone {zone} · Ihre Zeitzone ist {viewerZone}",
+                "zonesUnknown": "{computer} hat seine Zeitzone noch nicht gemeldet, daher werden die Zeiten in UTC angezeigt · Ihre Zeitzone ist {viewerZone}",
+                "new": "Neuer Zeitplan",
+                "needsManage": "Für Zeitpläne muss die Geräteverwaltung aktiviert sein: Führen Sie `ever-works-node start --manage` auf {computer} aus.",
+                "unsupportedKind": "Zeitpläne sind für diese Art von Node noch nicht verfügbar.",
+                "emptyTitle": "Auf {computer} ist nichts geplant",
+                "emptyExample": "Zum Beispiel: montags bis freitags um 02:00 Uhr die Tests ausführen oder alle 30 Minuten jeden Checkout pullen.",
+                "noCredits": "Ein Zeitplan mit einem Befehl läuft auf Ihrem Computer: Er verbraucht keine Modell-Tokens und keine Credits."
+            },
+            "glyphs": {
+                "active": "Aktiv",
+                "running": "Läuft",
+                "paused": "Pausiert",
+                "neverRuns": "Wird nie ausgeführt"
+            },
+            "row": {
+                "next": "nächste Ausführung {computer}",
+                "nextTwoZones": "nächste Ausführung {computer} ({viewer} bei Ihnen)",
+                "noNext": "keine Ausführung geplant",
+                "running": "läuft",
+                "paused": "von Ihnen pausiert",
+                "pausedFailures": "Nach 5 Fehlern in Folge pausiert",
+                "last": "letzte Ausführung: {status}"
+            },
+            "statuses": {
+                "running": "läuft",
+                "done": "✓",
+                "failed": "✗ fehlgeschlagen",
+                "timeout": "✗ Zeitüberschreitung",
+                "skippedOverlap": "⊘ übersprungen",
+                "skippedOffline": "⊘ übersprungen"
+            },
+            "sync": {
+                "synced": "Mit {computer} synchronisiert",
+                "pending": "Wird synchronisiert, sobald {computer} wieder da ist",
+                "unsupported": "WIRD NIE AUSGEFÜHRT · Node auf {computer} aktualisieren",
+                "refused": "Der Computer hat diesen Zeitplan abgelehnt"
+            },
+            "reasons": {
+                "offline": "{computer} ist offline: Für „Jetzt ausführen“ muss der Computer online sein"
+            },
+            "actions": {
+                "runNow": "Jetzt ausführen",
+                "pause": "Pausieren",
+                "resume": "Fortsetzen",
+                "edit": "Bearbeiten",
+                "duplicate": "Duplizieren",
+                "delete": "Löschen"
+            },
+            "confirmRun": "„{name}“ jetzt auf {computer} ausführen? Das sind echte Geräte, keine Sandbox.",
+            "runStarted": "„{name}“ läuft. Die nächste geplante Ausführung verschiebt sich dadurch nicht.",
+            "confirmDelete": "„{name}“ auf {computer} löschen? Der Zeitplan läuft dann nicht mehr auf dem Computer; {runs, plural, one {seine # Ausführung bleibt} other {seine # Ausführungen bleiben}} 30 Tage lang lesbar.",
+            "errors": {
+                "load": "Die Zeitpläne dieses Computers konnten nicht gelesen werden.",
+                "run": "Dieser Zeitplan konnte nicht ausgeführt werden.",
+                "pause": "Dieser Zeitplan konnte nicht pausiert werden. Es wurde nichts geändert.",
+                "resume": "Dieser Zeitplan konnte nicht fortgesetzt werden. Es wurde nichts geändert.",
+                "delete": "Dieser Zeitplan konnte nicht gelöscht werden. Es wurde nichts geändert."
+            },
+            "dialog": {
+                "runs": "Führt aus",
+                "kindCommand": "Einen Befehl",
+                "kindAgent": "Eine Agent-Sitzung",
+                "agent": "Agent",
+                "agentReasons": {
+                    "pinnedElsewhere": "auf einem anderen Computer fixiert",
+                    "notPinned": "nicht auf diesem Computer fixiert: im Tab „Funktionen“ des Agenten fixieren",
+                    "needsOrganization": "zum Fixieren ist eine Organisation erforderlich"
+                },
+                "noPinnedAgent": "Auf {computer} ist kein Agent fixiert. Fixieren Sie zuerst einen in dessen Tab „Funktionen“.",
+                "prompt": "Prompt",
+                "promptPlaceholder": "Die neuen Issues in acme/api sichten und mit Labels versehen",
+                "provider": "Agent-CLI",
+                "checkout": "Checkout",
+                "checkoutHome": "Home-Ordner (~)",
+                "credentialTitle": "Anmeldung auf dem Computer",
+                "title": "Neuer Zeitplan auf {computer}",
+                "editTitle": "Zeitplan auf {computer} bearbeiten",
+                "copyOf": "{name} (Kopie)",
+                "name": "Name",
+                "namePlaceholder": "Nächtliche Tests",
+                "computer": "Computer",
+                "notThisKind": "für diese Art von Node nicht verfügbar",
+                "keepsTime": "verwendet die Zeitzone {zone}",
+                "keepsUtc": "hat seine Zeitzone nicht gemeldet: Zeiten werden in UTC angezeigt",
+                "command": "Befehl",
+                "folder": "Ordner",
+                "folderPlaceholder": "Home-Ordner (~), ein Checkout oder ein Pfad",
+                "when": "Wann",
+                "next": "Nächste Ausführungen:",
+                "twoZones": "{computer} ({viewer} bei Ihnen)",
+                "runsAs": "Läuft als Besitzer des Geräts in dessen Login-Shell. Es ist keine Eingabe möglich.",
+                "noCredits": "Das verbraucht keine Modell-Tokens und keine Credits.",
+                "sandbox": "Das sind echte Geräte, keine Sandbox.",
+                "cancel": "Abbrechen",
+                "create": "Erstellen",
+                "save": "Speichern",
+                "back": "Zurück",
+                "createConfirmed": "Zeitplan erstellen",
+                "saveConfirmed": "Zeitplan speichern",
+                "failed": "Dieser Zeitplan konnte nicht gespeichert werden. Es wurde nichts geändert.",
+                "confirmRunsAs": "Läuft in {shell} als Besitzer des Geräts, in {folder}, ohne Eingabe.",
+                "confirmWhen": "Wann: {cadence}, nach der Uhr des Computers.",
+                "confirm": {
+                    "create": "„{name}“ auf {computer} planen?",
+                    "update": "Ändern, was „{name}“ auf {computer} ausführt?",
+                    "move": "„{name}“ auf {computer} verschieben?",
+                    "delete": "„{name}“ auf {computer} löschen?",
+                    "run": "„{name}“ jetzt auf {computer} ausführen?"
+                }
+            },
+            "cadence": {
+                "forms": {
+                    "every": "Alle N Minuten",
+                    "hourly": "Stündlich",
+                    "daily": "Täglich",
+                    "weekdays": "Montag bis Freitag",
+                    "days": "Bestimmte Tage",
+                    "cron": "Cron (erweitert)"
+                },
+                "minutes": "Minuten",
+                "at": "um",
+                "cronLabel": "Cron-Ausdruck (Minute Stunde Tag Monat Wochentag)",
+                "daysLabel": "Wochentage",
+                "days": {
+                    "sun": "So",
+                    "mon": "Mo",
+                    "tue": "Di",
+                    "wed": "Mi",
+                    "thu": "Do",
+                    "fri": "Fr",
+                    "sat": "Sa"
+                }
+            },
+            "history": {
+                "title": "Ausführungen auf {computer}, neueste zuerst (die letzten 30 bleiben dort gespeichert)",
+                "loading": "Ausführungen werden gelesen…",
+                "empty": "Noch keine Ausführungen.",
+                "failed": "Die Ausführungen konnten nicht gelesen werden.",
+                "removedComputer": "einem entfernten Computer",
+                "twoZones": "{computer} ({viewer} bei Ihnen)",
+                "runNow": "Jetzt ausführen",
+                "running": "läuft",
+                "timeout": "nach 6 h beendet (Zeitüberschreitung)",
+                "failedReason": "fehlgeschlagen ({reason})",
+                "exit": "Exit-Code {code}",
+                "output": "Ausgabe",
+                "fullOutput": "Vollständige Ausgabe öffnen",
+                "truncated": "der mittlere Teil liegt auf dem Computer"
+            }
+        },
+        "services": {
+            "title": "Dienste",
+            "family": "Dienste",
+            "heading": "{count, plural, one {Dienst (#)} other {Dienste (#)}}",
+            "find": "Dienst suchen…",
+            "order": "fehlgeschlagene zuerst · System + Benutzer",
+            "refresh": "Jetzt aktualisieren",
+            "every30s": "alle 30 s",
+            "ownerOnly": "Nur der Besitzer von {name} kann die Dienste dort ändern.",
+            "noManager": "{name} hat keine Dienstverwaltung, die Ever Works versteht. Die Tabs „Prozesse“ und „Docker“ funktionieren weiterhin.",
+            "empty": "Keine Dienste, die Ever Works auf {name} auflisten kann.",
+            "noMatch": "Kein Dienst passt zu dieser Suche.",
+            "listError": "Die {manager}-Dienste auf {name} konnten nicht aufgelistet werden: „{message}“",
+            "userScope": "(Benutzer)",
+            "working": "in Arbeit…",
+            "exited": "Exit-Code {code}",
+            "atBoot": "beim Hochfahren",
+            "atLogin": "beim Anmelden",
+            "manual": "manuell",
+            "more": "Weitere Aktionen für {name}",
+            "enableAtBoot": "Beim Hochfahren starten",
+            "disableAtBoot": "Nicht beim Hochfahren starten",
+            "log": "Protokoll",
+            "copyName": "Unit-Namen kopieren",
+            "copied": "{name} kopiert.",
+            "copyFailed": "Kopieren nicht möglich.",
+            "thisNodeTooltip": "Das ist der Node von Ever Works selbst. Ever Works stoppt ihn von hier aus nicht.",
+            "riskTooltip": "Wenn Sie diesen Dienst stoppen, könnte {name} die Verbindung zu Ever Works verlieren.",
+            "stillWorking": "{name} wird noch geändert; sobald das fertig ist, steht es in der Liste.",
+            "done": "{action}: Der Status von {name} ist jetzt „{state}“.",
+            "actionFailed": "Das hat auf dem Computer nicht funktioniert.",
+            "actionFailedWith": "Das hat nicht funktioniert: {hint}",
+            "act": {
+                "start": "Starten",
+                "stop": "Stoppen",
+                "restart": "Neu starten",
+                "enable": "Beim Hochfahren starten",
+                "disable": "Nicht beim Hochfahren starten"
+            },
+            "risk": {
+                "node": "dieser Node",
+                "network": "Netzwerk",
+                "ssh": "Fernzugriff",
+                "vpn": "privates Netzwerk",
+                "docker": "Docker"
+            },
+            "states": {
+                "running": "läuft",
+                "failed": "fehlgeschlagen",
+                "inactive": "inaktiv",
+                "activating": "wird gestartet…",
+                "deactivating": "wird gestoppt…",
+                "unknown": "unbekannt"
+            },
+            "columns": {
+                "name": "Name",
+                "state": "Status",
+                "since": "Seit · Autostart",
+                "cpu": "CPU",
+                "memory": "Arbeitsspeicher",
+                "actions": "Aktionen"
+            },
+            "dialog": {
+                "title": "{action}: {name} auf {machine}?",
+                "enableTitle": "{name} beim Hochfahren von {machine} starten?",
+                "disableTitle": "{name} nicht mehr beim Hochfahren von {machine} starten?",
+                "restartBody": "{name} ist für einen Moment nicht verfügbar.",
+                "stopBody": "{name} bleibt gestoppt, bis jemand den Dienst wieder startet."
+            }
+        },
+        "processes": {
+            "title": "Prozesse",
+            "family": "Prozesse",
+            "busiest": "Prozesse · die aktivsten von {count} nach CPU",
+            "largest": "Prozesse · die größten von {count} nach Arbeitsspeicher",
+            "find": "Prozess suchen…",
+            "sortBy": "Sortieren nach",
+            "every5s": "alle 5 s",
+            "ownerOnly": "Nur der Besitzer von {name} kann die Prozesse dort stoppen.",
+            "stop": "Stoppen",
+            "kill": "Beenden erzwingen",
+            "stopping": "wird gestoppt…",
+            "stillRunning": "läuft noch: Beenden erzwingen?",
+            "stillRunningHint": "Läuft ein Prozess {seconds} Sekunden nach „Stoppen“ immer noch, wird „Beenden erzwingen“ angeboten.",
+            "gone": "{name} ({pid}) ist gestoppt.",
+            "signalFailed": "Das Signal konnte nicht gesendet werden.",
+            "signalFailedWith": "Das Signal konnte nicht gesendet werden: {hint}",
+            "protectedNode": "dieser Node",
+            "protectedInit": "nicht von hier aus",
+            "columns": {
+                "pid": "PID",
+                "name": "Name",
+                "cpu": "CPU",
+                "memory": "Arbeitsspeicher",
+                "owner": "Besitzer",
+                "runtime": "Laufzeit",
+                "command": "Befehl",
+                "actions": "Aktionen"
+            },
+            "gpu": {
+                "title": "GPUs",
+                "label": "GPU",
+                "numbered": "GPU {index}",
+                "shared": "{memory} gemeinsam genutzt",
+                "utilizationUnavailable": "Auslastung nicht verfügbar"
+            },
+            "dialog": {
+                "stopTitle": "SIGTERM an {name} ({pid}) auf {machine} senden?",
+                "killTitle": "SIGKILL an {name} ({pid}) auf {machine} senden?",
+                "killBody": "Der Prozess kann seine Arbeit nicht speichern."
+            }
+        },
+        "operations": {
+            "cancelled": "{title}: gestoppt",
+            "interrupted": "{title}: Der Computer war nicht mehr erreichbar, bevor der Vorgang fertig war",
+            "failed": "{title}: fehlgeschlagen. {hint}",
+            "reconnecting": "Verbindung wird wiederhergestellt…",
+            "stop": "Stoppen",
+            "retry": "Erneut versuchen",
+            "dismiss": "Ausblenden"
+        },
         "desktop": {
             "paste": {
                 "allow": "Einfügen in diesen Desktop erlauben",

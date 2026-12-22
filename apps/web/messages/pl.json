@@ -12924,6 +12924,297 @@
                 "back": "Wróć do Fleet"
             }
         },
+        "schedules": {
+            "unattendedCredentialNote": "Uruchomienia odbywają się na komputerze {computer} i korzystają z logowania do Claude Code lub Codex albo z klucza API, skonfigurowanych na tym komputerze. Ever Works nie przechowuje ich kopii. Jeśli to logowanie wygaśnie, następne uruchomienie się nie powiedzie, a ten harmonogram będzie widoczny w sekcji „Wymaga uwagi”, dopóki ktoś ponownie nie zaloguje się na komputerze {computer}.",
+            "agentSessions": {
+                "title": "Sesje agentów",
+                "row": "{agent} · {cadence}",
+                "next": "następne uruchomienie: {when}",
+                "paused": "wstrzymany",
+                "openTask": "Otwórz zadanie",
+                "costNote": "Każde uruchomienie wraz z kosztem pojawia się w sekcji „Uruchomienia”, tak jak każde inne."
+            },
+            "breaker": {
+                "pauseAll": "Wstrzymaj wszystkie",
+                "confirm": "Wstrzymać {count, plural, one {# harmonogram} few {# harmonogramy} many {# harmonogramów} other {# harmonogramu}} na komputerze {computer}? {running, plural, =0 {Teraz nic nie jest uruchomione.} one {# uruchomienie w toku zostanie dokończone; nic nowego się nie rozpocznie.} few {# uruchomienia w toku zostaną dokończone; nic nowego się nie rozpocznie.} many {# uruchomień w toku zostanie dokończonych; nic nowego się nie rozpocznie.} other {# uruchomienia w toku zostanie dokończone; nic nowego się nie rozpocznie.}} Nic nie zostanie usunięte.",
+                "done": "Wstrzymano na komputerze {computer}: {count, plural, one {# harmonogram} few {# harmonogramy} many {# harmonogramów} other {# harmonogramu}}.",
+                "undo": "Cofnij",
+                "undone": "Wznowiono: {count, plural, one {# harmonogram} few {# harmonogramy} many {# harmonogramów} other {# harmonogramu}}.",
+                "failed": "Nie udało się wstrzymać harmonogramów na tym komputerze."
+            },
+            "tab": {
+                "zones": "Strefa czasowa komputera {computer}: {zone} · Twoja strefa czasowa: {viewerZone}",
+                "zonesUnknown": "Komputer {computer} nie podał jeszcze swojej strefy czasowej, więc jego godziny są w UTC · Twoja strefa czasowa: {viewerZone}",
+                "new": "Nowy harmonogram",
+                "needsManage": "Harmonogramy wymagają włączonego zarządzania: uruchom `ever-works-node start --manage` na komputerze {computer}.",
+                "unsupportedKind": "Harmonogramy nie są jeszcze dostępne na węzłach tego rodzaju.",
+                "emptyTitle": "Na komputerze {computer} nic nie zaplanowano",
+                "emptyExample": "Na przykład: uruchamianie testów w każdy dzień roboczy o 02:00 albo pull we wszystkich checkoutach co 30 minut.",
+                "noCredits": "Polecenie z harmonogramu działa na Twoim komputerze i nie zużywa tokenów modelu ani kredytów."
+            },
+            "glyphs": {
+                "active": "Aktywny",
+                "running": "W toku",
+                "paused": "Wstrzymany",
+                "neverRuns": "Nie uruchomi się"
+            },
+            "row": {
+                "next": "następne uruchomienie: {computer}",
+                "nextTwoZones": "następne uruchomienie: {computer} (u Ciebie {viewer})",
+                "noNext": "nie zaplanowano uruchomienia",
+                "running": "w toku",
+                "paused": "wstrzymany przez Ciebie",
+                "pausedFailures": "Wstrzymany po 5 niepowodzeniach z rzędu",
+                "last": "ostatnie uruchomienie: {status}"
+            },
+            "statuses": {
+                "running": "w toku",
+                "done": "✓",
+                "failed": "✗ nieudane",
+                "timeout": "✗ przekroczono limit czasu",
+                "skippedOverlap": "⊘ pominięte",
+                "skippedOffline": "⊘ pominięte"
+            },
+            "sync": {
+                "synced": "Zsynchronizowany z komputerem {computer}",
+                "pending": "Zsynchronizuje się, gdy komputer {computer} znów będzie połączony",
+                "unsupported": "NIE URUCHOMI SIĘ · zaktualizuj węzeł na komputerze {computer}",
+                "refused": "Komputer odrzucił ten harmonogram"
+            },
+            "reasons": {
+                "offline": "Komputer {computer} jest rozłączony: „Uruchom teraz” działa tylko wtedy, gdy jest połączony"
+            },
+            "actions": {
+                "runNow": "Uruchom teraz",
+                "pause": "Wstrzymaj",
+                "resume": "Wznów",
+                "edit": "Edytuj",
+                "duplicate": "Duplikuj",
+                "delete": "Usuń"
+            },
+            "confirmRun": "Uruchomić teraz „{name}” na komputerze {computer}? To są prawdziwe maszyny, a nie sandbox.",
+            "runStarted": "Trwa uruchomienie „{name}”. Nie zmienia to następnego zaplanowanego uruchomienia.",
+            "confirmDelete": "Usunąć „{name}” na komputerze {computer}? Harmonogram przestanie działać na komputerze; {runs, plural, one {# jego uruchomienie pozostanie dostępne} few {# jego uruchomienia pozostaną dostępne} many {# jego uruchomień pozostanie dostępnych} other {# jego uruchomienia pozostanie dostępne}} do wglądu przez 30 dni.",
+            "errors": {
+                "load": "Nie udało się odczytać harmonogramów tego komputera.",
+                "run": "Nie udało się uruchomić tego harmonogramu.",
+                "pause": "Nie udało się wstrzymać tego harmonogramu. Nic się nie zmieniło.",
+                "resume": "Nie udało się wznowić tego harmonogramu. Nic się nie zmieniło.",
+                "delete": "Nie udało się usunąć tego harmonogramu. Nic się nie zmieniło."
+            },
+            "dialog": {
+                "runs": "Co uruchamiać",
+                "kindCommand": "Polecenie",
+                "kindAgent": "Sesja agenta",
+                "agent": "Agent",
+                "agentReasons": {
+                    "pinnedElsewhere": "przypięty do innego komputera",
+                    "notPinned": "nieprzypięty do tego komputera: przypnij agenta na jego karcie „Możliwości”",
+                    "needsOrganization": "przypięcie wymaga organizacji"
+                },
+                "noPinnedAgent": "Do komputera {computer} nie jest przypięty żaden agent. Najpierw przypnij agenta na jego karcie „Możliwości”.",
+                "prompt": "Prompt",
+                "promptPlaceholder": "Przejrzyj nowe issues w acme/api i nadaj im etykiety",
+                "provider": "CLI agenta",
+                "checkout": "Checkout",
+                "checkoutHome": "folder domowy (~)",
+                "credentialTitle": "Logowanie na komputerze",
+                "title": "Nowy harmonogram na komputerze {computer}",
+                "editTitle": "Edycja harmonogramu na komputerze {computer}",
+                "copyOf": "{name} (kopia)",
+                "name": "Nazwa",
+                "namePlaceholder": "Nocne testy",
+                "computer": "Komputer",
+                "notThisKind": "niedostępne na węzłach tego rodzaju",
+                "keepsTime": "strefa czasowa: {zone}",
+                "keepsUtc": "nie podał strefy czasowej: godziny są w UTC",
+                "command": "Polecenie",
+                "folder": "Folder",
+                "folderPlaceholder": "folder domowy (~), checkout lub ścieżka",
+                "when": "Kiedy",
+                "next": "Następne uruchomienia:",
+                "twoZones": "{computer} (u Ciebie {viewer})",
+                "runsAs": "Działa jako właściciel maszyny, w jego powłoce logowania. Nie można nic wpisać.",
+                "noCredits": "Nie zużywa tokenów modelu ani kredytów.",
+                "sandbox": "To są prawdziwe maszyny, a nie sandbox.",
+                "cancel": "Anuluj",
+                "create": "Utwórz",
+                "save": "Zapisz",
+                "back": "Wstecz",
+                "createConfirmed": "Tak, utwórz",
+                "saveConfirmed": "Tak, zapisz",
+                "failed": "Nie udało się zapisać tego harmonogramu. Nic się nie zmieniło.",
+                "confirmRunsAs": "Działa w {shell} jako właściciel maszyny, z folderu {folder}, bez możliwości wpisywania.",
+                "confirmWhen": "Kiedy: {cadence}, według zegara komputera.",
+                "confirm": {
+                    "create": "Zaplanować „{name}” na komputerze {computer}?",
+                    "update": "Zmienić to, co „{name}” uruchamia na komputerze {computer}?",
+                    "move": "Przenieść „{name}” na komputer {computer}?",
+                    "delete": "Usunąć „{name}” na komputerze {computer}?",
+                    "run": "Uruchomić teraz „{name}” na komputerze {computer}?"
+                }
+            },
+            "cadence": {
+                "forms": {
+                    "every": "Co N minut",
+                    "hourly": "Co godzinę",
+                    "daily": "Codziennie",
+                    "weekdays": "W dni robocze",
+                    "days": "W wybrane dni",
+                    "cron": "Cron (zaawansowane)"
+                },
+                "minutes": "min",
+                "at": "o",
+                "cronLabel": "Wyrażenie Cron (minuta, godzina, dzień, miesiąc, dzień tygodnia)",
+                "daysLabel": "Dni tygodnia",
+                "days": {
+                    "sun": "Nd",
+                    "mon": "Pn",
+                    "tue": "Wt",
+                    "wed": "Śr",
+                    "thu": "Cz",
+                    "fri": "Pt",
+                    "sat": "So"
+                }
+            },
+            "history": {
+                "title": "Uruchomienia, od najnowszych ({computer}: przechowywanych jest tam ostatnich 30)",
+                "loading": "Odczytywanie uruchomień…",
+                "empty": "Brak uruchomień.",
+                "failed": "Nie udało się odczytać uruchomień.",
+                "removedComputer": "usunięty komputer",
+                "twoZones": "{computer} (u Ciebie {viewer})",
+                "runNow": "przez „Uruchom teraz”",
+                "running": "w toku",
+                "timeout": "zakończone po 6 godz. (przekroczono limit czasu)",
+                "failedReason": "nieudane ({reason})",
+                "exit": "kod wyjścia {code}",
+                "output": "dane wyjściowe",
+                "fullOutput": "Otwórz pełne dane wyjściowe",
+                "truncated": "środek jest przechowywany na komputerze"
+            }
+        },
+        "services": {
+            "title": "Usługi",
+            "family": "usługi",
+            "heading": "{count, plural, one {Usługi (#)} few {Usługi (#)} many {Usługi (#)} other {Usługi (#)}}",
+            "find": "Znajdź usługę…",
+            "order": "najpierw z niepowodzeniem · systemowe + użytkownika",
+            "refresh": "Odśwież teraz",
+            "every30s": "co 30 s",
+            "ownerOnly": "Tylko właściciel komputera {name} może zmieniać jego usługi.",
+            "noManager": "Komputer {name} nie ma menedżera usług, który Ever Works obsługuje. Karty „Procesy” i „Docker” nadal działają.",
+            "empty": "Na komputerze {name} nie ma usług, które Ever Works może wyświetlić.",
+            "noMatch": "Brak pasujących usług.",
+            "listError": "Nie udało się wyświetlić usług {manager} na komputerze {name}: „{message}”",
+            "userScope": "(użytkownika)",
+            "working": "przetwarzanie…",
+            "exited": "kod wyjścia {code}",
+            "atBoot": "przy starcie systemu",
+            "atLogin": "przy logowaniu",
+            "manual": "ręcznie",
+            "more": "Więcej działań dla {name}",
+            "enableAtBoot": "Uruchamiaj przy starcie systemu",
+            "disableAtBoot": "Nie uruchamiaj przy starcie systemu",
+            "log": "Log",
+            "copyName": "Kopiuj nazwę jednostki",
+            "copied": "Skopiowano: {name}.",
+            "copyFailed": "Nie udało się skopiować.",
+            "thisNodeTooltip": "To jest sam węzeł Ever Works. Ever Works nie zatrzyma go z tego miejsca.",
+            "riskTooltip": "Zatrzymanie tej usługi może odciąć komputer {name} od Ever Works.",
+            "stillWorking": "Stan usługi {name} nadal się zmienia; lista pokaże go po zakończeniu.",
+            "done": "{action}: {name}. Bieżący stan: {state}.",
+            "actionFailed": "To nie udało się na komputerze.",
+            "actionFailedWith": "Nie udało się: {hint}",
+            "act": {
+                "start": "Uruchom",
+                "stop": "Zatrzymaj",
+                "restart": "Uruchom ponownie",
+                "enable": "Uruchamiaj przy starcie systemu",
+                "disable": "Nie uruchamiaj przy starcie systemu"
+            },
+            "risk": {
+                "node": "ten węzeł",
+                "network": "sieć",
+                "ssh": "dostęp zdalny",
+                "vpn": "sieć prywatna",
+                "docker": "Docker"
+            },
+            "states": {
+                "running": "działa",
+                "failed": "niepowodzenie",
+                "inactive": "nieaktywna",
+                "activating": "uruchamia się…",
+                "deactivating": "zatrzymuje się…",
+                "unknown": "nieznany"
+            },
+            "columns": {
+                "name": "Nazwa",
+                "state": "Stan",
+                "since": "W tym stanie · start",
+                "cpu": "CPU",
+                "memory": "Pamięć",
+                "actions": "Akcje"
+            },
+            "dialog": {
+                "title": "{action} {name} na komputerze {machine}?",
+                "enableTitle": "Uruchamiać {name} przy starcie systemu na komputerze {machine}?",
+                "disableTitle": "Nie uruchamiać już {name} przy starcie systemu na komputerze {machine}?",
+                "restartBody": "Usługa {name} będzie przez chwilę niedostępna.",
+                "stopBody": "Usługa {name} zostanie zatrzymana do czasu, aż ktoś uruchomi ją ponownie."
+            }
+        },
+        "processes": {
+            "title": "Procesy",
+            "family": "procesy",
+            "busiest": "Procesy · najbardziej obciążające z {count} według CPU",
+            "largest": "Procesy · największe z {count} według pamięci",
+            "find": "Znajdź proces…",
+            "sortBy": "Sortowanie",
+            "every5s": "co 5 s",
+            "ownerOnly": "Tylko właściciel komputera {name} może zatrzymywać jego procesy.",
+            "stop": "Zatrzymaj",
+            "kill": "Wymuś zakończenie",
+            "stopping": "zatrzymuje się…",
+            "stillRunning": "nadal działa: wymusić zakończenie?",
+            "stillRunningHint": "Gdy proces nadal działa {seconds} s po zatrzymaniu, pojawia się opcja „Wymuś zakończenie”.",
+            "gone": "Proces {name} ({pid}) został zatrzymany.",
+            "signalFailed": "Nie udało się wysłać sygnału.",
+            "signalFailedWith": "Nie udało się wysłać sygnału: {hint}",
+            "protectedNode": "ten węzeł",
+            "protectedInit": "nie stąd",
+            "columns": {
+                "pid": "PID",
+                "name": "Nazwa",
+                "cpu": "CPU",
+                "memory": "Pamięć",
+                "owner": "Właściciel",
+                "runtime": "Czas działania",
+                "command": "Polecenie",
+                "actions": "Akcje"
+            },
+            "gpu": {
+                "title": "Procesory graficzne (GPU)",
+                "label": "GPU",
+                "numbered": "GPU {index}",
+                "shared": "{memory} pamięci współdzielonej",
+                "utilizationUnavailable": "dane o obciążeniu niedostępne"
+            },
+            "dialog": {
+                "stopTitle": "Wysłać SIGTERM do procesu {name} ({pid}) na komputerze {machine}?",
+                "killTitle": "Wysłać SIGKILL do procesu {name} ({pid}) na komputerze {machine}?",
+                "killBody": "Proces nie będzie mógł zapisać swojej pracy."
+            }
+        },
+        "operations": {
+            "cancelled": "{title}: zatrzymano",
+            "interrupted": "{title}: komputer rozłączył się przed zakończeniem",
+            "failed": "{title}: niepowodzenie. {hint}",
+            "reconnecting": "Ponowne łączenie…",
+            "stop": "Zatrzymaj",
+            "retry": "Ponów",
+            "dismiss": "Zamknij"
+        },
         "desktop": {
             "paste": {
                 "allow": "Zezwól na wklejanie na tym pulpicie",

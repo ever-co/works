@@ -12980,6 +12980,297 @@
                 "back": "Volver a Fleet"
             }
         },
+        "schedules": {
+            "unattendedCredentialNote": "Las ejecuciones se realizan en {computer} con el inicio de sesión de Claude Code o Codex (o la clave API) configurado en esa computadora. Ever Works no guarda ninguna copia. Si ese inicio de sesión caduca, la próxima ejecución falla y esta programación aparece en «Por revisar» hasta que alguien vuelva a iniciar sesión en {computer}.",
+            "agentSessions": {
+                "title": "Sesiones de agente",
+                "row": "{agent} · {cadence}",
+                "next": "próxima ejecución {when}",
+                "paused": "en pausa",
+                "openTask": "Abrir la tarea",
+                "costNote": "Cada ejecución aparece en «Ejecuciones» con su costo, como cualquier otra."
+            },
+            "breaker": {
+                "pauseAll": "Pausar todo",
+                "confirm": "¿Pausar {count, plural, one {# programación} other {# programaciones}} en {computer}? {running, plural, =0 {No hay nada en ejecución.} one {# ejecución en curso termina; no se inicia nada nuevo.} other {# ejecuciones en curso terminan; no se inicia nada nuevo.}} No se elimina nada.",
+                "done": "{count, plural, one {# programación pausada} other {# programaciones pausadas}} en {computer}.",
+                "undo": "Deshacer",
+                "undone": "{count, plural, one {# programación reanudada} other {# programaciones reanudadas}}.",
+                "failed": "No se pudieron pausar las programaciones de esta computadora."
+            },
+            "tab": {
+                "zones": "{computer} usa la zona horaria {zone} · la tuya es {viewerZone}",
+                "zonesUnknown": "{computer} aún no ha informado su zona horaria, así que sus horas se muestran en UTC · la tuya es {viewerZone}",
+                "new": "Nueva programación",
+                "needsManage": "Para las programaciones, la gestión de la máquina debe estar activada: ejecuta `ever-works-node start --manage` en {computer}.",
+                "unsupportedKind": "Las programaciones aún no están disponibles en este tipo de nodo.",
+                "emptyTitle": "No hay nada programado en {computer}",
+                "emptyExample": "Por ejemplo: ejecutar las pruebas de lunes a viernes a las 02:00, o hacer pull de cada checkout cada 30 minutos.",
+                "noCredits": "Una programación de comando se ejecuta en tu computadora: no gasta tokens del modelo ni créditos."
+            },
+            "glyphs": {
+                "active": "Activa",
+                "running": "En ejecución",
+                "paused": "En pausa",
+                "neverRuns": "Nunca se ejecuta"
+            },
+            "row": {
+                "next": "próxima ejecución {computer}",
+                "nextTwoZones": "próxima ejecución {computer} ({viewer} en tu zona)",
+                "noNext": "ninguna ejecución prevista",
+                "running": "en ejecución",
+                "paused": "pausada por ti",
+                "pausedFailures": "En pausa después de 5 fallos seguidos",
+                "last": "última ejecución: {status}"
+            },
+            "statuses": {
+                "running": "en curso",
+                "done": "✓",
+                "failed": "✗ con error",
+                "timeout": "✗ tiempo agotado",
+                "skippedOverlap": "⊘ omitida",
+                "skippedOffline": "⊘ omitida"
+            },
+            "sync": {
+                "synced": "Sincronizada con {computer}",
+                "pending": "Se sincronizará cuando {computer} esté de vuelta",
+                "unsupported": "NUNCA SE EJECUTA · actualiza el nodo en {computer}",
+                "refused": "La computadora rechazó esta programación"
+            },
+            "reasons": {
+                "offline": "{computer} está sin conexión: para «Ejecutar ahora» debe estar en línea"
+            },
+            "actions": {
+                "runNow": "Ejecutar ahora",
+                "pause": "Pausar",
+                "resume": "Reanudar",
+                "edit": "Editar",
+                "duplicate": "Duplicar",
+                "delete": "Eliminar"
+            },
+            "confirmRun": "¿Ejecutar «{name}» en {computer} ahora? Son máquinas reales, no un entorno de pruebas.",
+            "runStarted": "«{name}» está en ejecución. La próxima ejecución programada no cambia.",
+            "confirmDelete": "¿Eliminar «{name}» en {computer}? La programación se detiene en la computadora; {runs, plural, one {su # ejecución se puede leer} other {sus # ejecuciones se pueden leer}} durante 30 días.",
+            "errors": {
+                "load": "No se pudieron leer las programaciones de esta computadora.",
+                "run": "No se pudo ejecutar esta programación.",
+                "pause": "No se pudo pausar esta programación. No se cambió nada.",
+                "resume": "No se pudo reanudar esta programación. No se cambió nada.",
+                "delete": "No se pudo eliminar esta programación. No se cambió nada."
+            },
+            "dialog": {
+                "runs": "Ejecuta",
+                "kindCommand": "Un comando",
+                "kindAgent": "Una sesión de agente",
+                "agent": "Agente",
+                "agentReasons": {
+                    "pinnedElsewhere": "fijado a otra computadora",
+                    "notPinned": "no fijado a esta computadora: fíjalo en su pestaña Capacidades",
+                    "needsOrganization": "para fijar se necesita una organización"
+                },
+                "noPinnedAgent": "No hay ningún agente fijado a {computer}. Primero fija uno en su pestaña Capacidades.",
+                "prompt": "Prompt",
+                "promptPlaceholder": "Clasifica los issues nuevos de acme/api y ponles etiquetas",
+                "provider": "CLI de agente",
+                "checkout": "Checkout",
+                "checkoutHome": "carpeta personal (~)",
+                "credentialTitle": "Inicio de sesión en la computadora",
+                "title": "Nueva programación en {computer}",
+                "editTitle": "Editar programación en {computer}",
+                "copyOf": "{name} (copia)",
+                "name": "Nombre",
+                "namePlaceholder": "Pruebas nocturnas",
+                "computer": "Computadora",
+                "notThisKind": "no disponible en este tipo de nodo",
+                "keepsTime": "usa la zona horaria {zone}",
+                "keepsUtc": "no ha informado su zona horaria: las horas se muestran en UTC",
+                "command": "Comando",
+                "folder": "Carpeta",
+                "folderPlaceholder": "carpeta personal (~), un checkout o una ruta",
+                "when": "Cuándo",
+                "next": "Próximas ejecuciones:",
+                "twoZones": "{computer} ({viewer} en tu zona)",
+                "runsAs": "Se ejecuta como propietario de la máquina, en su shell de inicio de sesión. No se puede introducir nada.",
+                "noCredits": "No gasta tokens del modelo ni créditos.",
+                "sandbox": "Son máquinas reales, no un entorno de pruebas.",
+                "cancel": "Cancelar",
+                "create": "Crear",
+                "save": "Guardar",
+                "back": "Atrás",
+                "createConfirmed": "Crear programación",
+                "saveConfirmed": "Guardar programación",
+                "failed": "No se pudo guardar esta programación. No se cambió nada.",
+                "confirmRunsAs": "Se ejecuta en {shell} como propietario de la máquina, desde {folder}, sin entrada de datos.",
+                "confirmWhen": "Cuándo: {cadence}, según el reloj de la computadora.",
+                "confirm": {
+                    "create": "¿Programar «{name}» en {computer}?",
+                    "update": "¿Cambiar lo que «{name}» ejecuta en {computer}?",
+                    "move": "¿Mover «{name}» a {computer}?",
+                    "delete": "¿Eliminar «{name}» en {computer}?",
+                    "run": "¿Ejecutar «{name}» en {computer} ahora?"
+                }
+            },
+            "cadence": {
+                "forms": {
+                    "every": "Cada N minutos",
+                    "hourly": "Cada hora",
+                    "daily": "Cada día",
+                    "weekdays": "De lunes a viernes",
+                    "days": "Días específicos",
+                    "cron": "Cron (avanzado)"
+                },
+                "minutes": "minutos",
+                "at": "a las",
+                "cronLabel": "Expresión cron (minuto hora día mes día de la semana)",
+                "daysLabel": "Días de la semana",
+                "days": {
+                    "sun": "Dom",
+                    "mon": "Lun",
+                    "tue": "Mar",
+                    "wed": "Mié",
+                    "thu": "Jue",
+                    "fri": "Vie",
+                    "sat": "Sáb"
+                }
+            },
+            "history": {
+                "title": "Ejecuciones en {computer}, de la más nueva a la más antigua (allí se guardan las últimas 30)",
+                "loading": "Leyendo las ejecuciones…",
+                "empty": "Aún no hay ejecuciones.",
+                "failed": "No se pudieron leer las ejecuciones.",
+                "removedComputer": "una computadora eliminada",
+                "twoZones": "{computer} ({viewer} en tu zona)",
+                "runNow": "Ejecutar ahora",
+                "running": "en curso",
+                "timeout": "terminó a las 6 h (tiempo agotado)",
+                "failedReason": "con error ({reason})",
+                "exit": "código de salida {code}",
+                "output": "salida",
+                "fullOutput": "Abrir la salida completa",
+                "truncated": "la parte central se guarda en la computadora"
+            }
+        },
+        "services": {
+            "title": "Servicios",
+            "family": "servicios",
+            "heading": "{count, plural, one {Servicio (#)} other {Servicios (#)}}",
+            "find": "Buscar un servicio…",
+            "order": "primero los que tienen error · sistema + usuario",
+            "refresh": "Actualizar ahora",
+            "every30s": "cada 30 s",
+            "ownerOnly": "Solo el propietario de {name} puede cambiar sus servicios.",
+            "noManager": "{name} no tiene un gestor de servicios que Ever Works entienda. Sus pestañas Procesos y Docker siguen funcionando.",
+            "empty": "No hay servicios que Ever Works pueda listar en {name}.",
+            "noMatch": "Ningún servicio coincide con esa búsqueda.",
+            "listError": "No se pudieron listar los servicios de {manager} en {name}: «{message}»",
+            "userScope": "(usuario)",
+            "working": "en curso…",
+            "exited": "código de salida {code}",
+            "atBoot": "al arrancar el sistema",
+            "atLogin": "al iniciar sesión",
+            "manual": "manual",
+            "more": "Más acciones para {name}",
+            "enableAtBoot": "Iniciar al arrancar el sistema",
+            "disableAtBoot": "No iniciar al arrancar el sistema",
+            "log": "Registro",
+            "copyName": "Copiar el nombre de la unidad",
+            "copied": "{name}: copiado.",
+            "copyFailed": "No se pudo copiar.",
+            "thisNodeTooltip": "Este es el propio nodo de Ever Works. Ever Works no lo detendrá desde aquí.",
+            "riskTooltip": "Detener este servicio podría dejar a {name} sin conexión con Ever Works.",
+            "stillWorking": "{name} aún está cambiando de estado; la lista lo mostrará cuando termine.",
+            "done": "{action}: el estado de {name} ahora es «{state}».",
+            "actionFailed": "No funcionó en la computadora.",
+            "actionFailedWith": "No funcionó: {hint}",
+            "act": {
+                "start": "Iniciar",
+                "stop": "Detener",
+                "restart": "Reiniciar",
+                "enable": "Iniciar al arrancar el sistema",
+                "disable": "No iniciar al arrancar el sistema"
+            },
+            "risk": {
+                "node": "este nodo",
+                "network": "red",
+                "ssh": "acceso remoto",
+                "vpn": "red privada",
+                "docker": "Docker"
+            },
+            "states": {
+                "running": "en ejecución",
+                "failed": "con error",
+                "inactive": "inactivo",
+                "activating": "iniciando…",
+                "deactivating": "deteniendo…",
+                "unknown": "desconocido"
+            },
+            "columns": {
+                "name": "Nombre",
+                "state": "Estado",
+                "since": "Desde · arranque",
+                "cpu": "CPU",
+                "memory": "Memoria",
+                "actions": "Acciones"
+            },
+            "dialog": {
+                "title": "¿{action} {name} en {machine}?",
+                "enableTitle": "¿Iniciar {name} al arrancar {machine}?",
+                "disableTitle": "¿Dejar de iniciar {name} al arrancar {machine}?",
+                "restartBody": "{name} no estará disponible por un momento.",
+                "stopBody": "{name} queda detenido hasta que alguien lo vuelva a iniciar."
+            }
+        },
+        "processes": {
+            "title": "Procesos",
+            "family": "procesos",
+            "busiest": "Procesos · los más activos de {count} por CPU",
+            "largest": "Procesos · los más grandes de {count} por memoria",
+            "find": "Buscar un proceso…",
+            "sortBy": "Ordenar por",
+            "every5s": "cada 5 s",
+            "ownerOnly": "Solo el propietario de {name} puede detener sus procesos.",
+            "stop": "Detener",
+            "kill": "Forzar detención",
+            "stopping": "deteniendo…",
+            "stillRunning": "sigue en ejecución: ¿forzar detención?",
+            "stillRunningHint": "Si un proceso sigue en ejecución {seconds} segundos después de «Detener», se ofrece «Forzar detención».",
+            "gone": "{name} ({pid}) se detuvo.",
+            "signalFailed": "No se pudo enviar la señal.",
+            "signalFailedWith": "No se pudo enviar la señal: {hint}",
+            "protectedNode": "este nodo",
+            "protectedInit": "no desde aquí",
+            "columns": {
+                "pid": "PID",
+                "name": "Nombre",
+                "cpu": "CPU",
+                "memory": "Memoria",
+                "owner": "Propietario",
+                "runtime": "Tiempo de ejecución",
+                "command": "Comando",
+                "actions": "Acciones"
+            },
+            "gpu": {
+                "title": "GPU",
+                "label": "GPU",
+                "numbered": "GPU {index}",
+                "shared": "{memory} compartidos",
+                "utilizationUnavailable": "uso no disponible"
+            },
+            "dialog": {
+                "stopTitle": "¿Enviar SIGTERM a {name} ({pid}) en {machine}?",
+                "killTitle": "¿Enviar SIGKILL a {name} ({pid}) en {machine}?",
+                "killBody": "El proceso no puede guardar su trabajo."
+            }
+        },
+        "operations": {
+            "cancelled": "{title}: detenido",
+            "interrupted": "{title}: se perdió el contacto con la computadora antes de que terminara la operación",
+            "failed": "{title}: con error. {hint}",
+            "reconnecting": "Reconectando…",
+            "stop": "Detener",
+            "retry": "Reintentar",
+            "dismiss": "Descartar"
+        },
         "desktop": {
             "paste": {
                 "allow": "Permitir pegar en este escritorio",

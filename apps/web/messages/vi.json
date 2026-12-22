@@ -12924,6 +12924,297 @@
                 "back": "Quay lại Fleet"
             }
         },
+        "schedules": {
+            "unattendedCredentialNote": "Các lượt chạy diễn ra trên {computer}, dùng đăng nhập Claude Code hoặc Codex, hoặc khóa API, đã được thiết lập trên máy tính đó. Ever Works không giữ bản sao nào. Nếu đăng nhập đó hết hạn, lượt chạy tiếp theo sẽ thất bại và lịch chạy này xuất hiện trong “Cần xem qua” cho đến khi có người đăng nhập lại trên {computer}.",
+            "agentSessions": {
+                "title": "Phiên của Agent",
+                "row": "{agent} · {cadence}",
+                "next": "tiếp theo {when}",
+                "paused": "đã tạm dừng",
+                "openTask": "Mở nhiệm vụ",
+                "costNote": "Mỗi lượt chạy xuất hiện trong Lượt chạy kèm chi phí như mọi lượt chạy khác."
+            },
+            "breaker": {
+                "pauseAll": "Tạm dừng tất cả",
+                "confirm": "Tạm dừng {count, plural, other {# lịch chạy}} trên {computer}? {running, plural, =0 {Không có gì đang chạy.} other {# lượt chạy đang thực hiện sẽ chạy đến khi hoàn tất; không có lượt mới nào bắt đầu.}} Không có gì bị xóa.",
+                "done": "Đã tạm dừng {count, plural, other {# lịch chạy}} trên {computer}.",
+                "undo": "Hoàn tác",
+                "undone": "Đã tiếp tục {count, plural, other {# lịch chạy}}.",
+                "failed": "Không thể tạm dừng các lịch chạy trên máy tính này."
+            },
+            "tab": {
+                "zones": "{computer} dùng múi giờ {zone} · bạn đang ở {viewerZone}",
+                "zonesUnknown": "{computer} chưa báo cáo múi giờ của máy, nên thời gian được hiển thị theo UTC · bạn đang ở {viewerZone}",
+                "new": "Lịch chạy mới",
+                "needsManage": "Để dùng lịch chạy, cần bật quản lý. Hãy chạy `ever-works-node start --manage` trên {computer}.",
+                "unsupportedKind": "Lịch chạy chưa khả dụng trên loại node này.",
+                "emptyTitle": "Không có gì được lên lịch trên {computer}",
+                "emptyExample": "Ví dụ: chạy kiểm thử lúc 02:00 từ thứ Hai đến thứ Sáu, hoặc pull mọi checkout mỗi 30 phút.",
+                "noCredits": "Lịch chạy lệnh chạy trên máy tính của bạn nên không tốn token mô hình và không tốn tín dụng."
+            },
+            "glyphs": {
+                "active": "Đang hoạt động",
+                "running": "Đang chạy",
+                "paused": "Đã tạm dừng",
+                "neverRuns": "Không bao giờ chạy"
+            },
+            "row": {
+                "next": "tiếp theo {computer}",
+                "nextTwoZones": "tiếp theo {computer} ({viewer} giờ của bạn)",
+                "noNext": "chưa có lần chạy nào được lên lịch",
+                "running": "đang chạy",
+                "paused": "bạn đã tạm dừng",
+                "pausedFailures": "Đã tạm dừng sau 5 lần thất bại liên tiếp",
+                "last": "gần nhất {status}"
+            },
+            "statuses": {
+                "running": "đang chạy",
+                "done": "✓",
+                "failed": "✗ thất bại",
+                "timeout": "✗ hết thời gian",
+                "skippedOverlap": "⊘ đã bỏ qua",
+                "skippedOffline": "⊘ đã bỏ qua"
+            },
+            "sync": {
+                "synced": "Đã đồng bộ với {computer}",
+                "pending": "Sẽ đồng bộ khi {computer} hoạt động trở lại",
+                "unsupported": "KHÔNG BAO GIỜ CHẠY · hãy cập nhật node trên {computer}",
+                "refused": "Máy tính đã từ chối lịch chạy này"
+            },
+            "reasons": {
+                "offline": "{computer} đang ngoại tuyến. “Chạy ngay” cần máy trực tuyến"
+            },
+            "actions": {
+                "runNow": "Chạy ngay",
+                "pause": "Tạm dừng",
+                "resume": "Tiếp tục",
+                "edit": "Chỉnh sửa",
+                "duplicate": "Nhân bản",
+                "delete": "Xóa"
+            },
+            "confirmRun": "Chạy “{name}” trên {computer} ngay bây giờ? Đây là các máy thật, không phải sandbox.",
+            "runStarted": "“{name}” đang chạy. Lần chạy tiếp theo theo lịch không thay đổi.",
+            "confirmDelete": "Xóa “{name}” trên {computer}? Lịch chạy sẽ dừng trên máy tính; {runs, plural, other {# lượt chạy}} của lịch này vẫn xem được trong 30 ngày.",
+            "errors": {
+                "load": "Không thể đọc các lịch chạy của máy tính này.",
+                "run": "Không thể chạy lịch chạy này.",
+                "pause": "Không thể tạm dừng lịch chạy này. Không có gì bị thay đổi.",
+                "resume": "Không thể tiếp tục lịch chạy này. Không có gì bị thay đổi.",
+                "delete": "Không thể xóa lịch chạy này. Không có gì bị thay đổi."
+            },
+            "dialog": {
+                "runs": "Nội dung chạy",
+                "kindCommand": "Một lệnh",
+                "kindAgent": "Một phiên của Agent",
+                "agent": "Agent",
+                "agentReasons": {
+                    "pinnedElsewhere": "đã ghim vào máy tính khác",
+                    "notPinned": "chưa ghim vào máy tính này, hãy ghim trong tab Khả năng của Agent",
+                    "needsOrganization": "cần có tổ chức để ghim"
+                },
+                "noPinnedAgent": "Chưa có Agent nào được ghim vào {computer}. Trước tiên hãy ghim một Agent trong tab Khả năng của Agent đó.",
+                "prompt": "Prompt",
+                "promptPlaceholder": "Phân loại các issue mới trong acme/api và gắn nhãn cho chúng",
+                "provider": "CLI của Agent",
+                "checkout": "Checkout",
+                "checkoutHome": "thư mục chính (~)",
+                "credentialTitle": "Đăng nhập trên máy tính",
+                "title": "Lịch chạy mới trên {computer}",
+                "editTitle": "Chỉnh sửa lịch chạy trên {computer}",
+                "copyOf": "{name} (bản sao)",
+                "name": "Tên",
+                "namePlaceholder": "Kiểm thử hằng đêm",
+                "computer": "Máy tính",
+                "notThisKind": "không khả dụng trên loại node này",
+                "keepsTime": "dùng múi giờ {zone}",
+                "keepsUtc": "chưa báo cáo múi giờ, thời gian được hiển thị theo UTC",
+                "command": "Lệnh",
+                "folder": "Thư mục",
+                "folderPlaceholder": "thư mục chính (~), một checkout hoặc một đường dẫn",
+                "when": "Thời điểm",
+                "next": "Tiếp theo:",
+                "twoZones": "{computer} ({viewer} giờ của bạn)",
+                "runsAs": "Chạy với tư cách chủ sở hữu máy, trong shell đăng nhập của họ. Không thể nhập gì.",
+                "noCredits": "Không tốn token mô hình và không tốn tín dụng.",
+                "sandbox": "Đây là các máy thật, không phải sandbox.",
+                "cancel": "Hủy",
+                "create": "Tạo",
+                "save": "Lưu",
+                "back": "Quay lại",
+                "createConfirmed": "Tạo",
+                "saveConfirmed": "Lưu",
+                "failed": "Không thể lưu lịch chạy này. Không có gì bị thay đổi.",
+                "confirmRunsAs": "Chạy trong {shell} với tư cách chủ sở hữu máy, từ {folder}, không thể nhập gì.",
+                "confirmWhen": "Thời điểm: {cadence}, theo đồng hồ của máy tính.",
+                "confirm": {
+                    "create": "Lên lịch chạy “{name}” trên {computer}?",
+                    "update": "Thay đổi nội dung mà “{name}” chạy trên {computer}?",
+                    "move": "Chuyển “{name}” sang {computer}?",
+                    "delete": "Xóa “{name}” trên {computer}?",
+                    "run": "Chạy “{name}” trên {computer} ngay bây giờ?"
+                }
+            },
+            "cadence": {
+                "forms": {
+                    "every": "Mỗi N phút",
+                    "hourly": "Hàng giờ",
+                    "daily": "Hàng ngày",
+                    "weekdays": "Thứ Hai đến thứ Sáu",
+                    "days": "Các ngày cụ thể",
+                    "cron": "Cron (nâng cao)"
+                },
+                "minutes": "phút",
+                "at": "lúc",
+                "cronLabel": "Biểu thức cron (phút giờ ngày tháng thứ)",
+                "daysLabel": "Các ngày trong tuần",
+                "days": {
+                    "sun": "CN",
+                    "mon": "T2",
+                    "tue": "T3",
+                    "wed": "T4",
+                    "thu": "T5",
+                    "fri": "T6",
+                    "sat": "T7"
+                }
+            },
+            "history": {
+                "title": "Các lượt chạy trên {computer}, mới nhất trước (30 lượt gần nhất được giữ ở đó)",
+                "loading": "Đang đọc các lượt chạy…",
+                "empty": "Chưa có lượt chạy nào.",
+                "failed": "Không thể đọc các lượt chạy.",
+                "removedComputer": "một máy tính đã gỡ",
+                "twoZones": "{computer} ({viewer} giờ của bạn)",
+                "runNow": "Chạy ngay",
+                "running": "đang chạy",
+                "timeout": "kết thúc ở mốc 6 giờ (hết thời gian)",
+                "failedReason": "thất bại ({reason})",
+                "exit": "mã thoát {code}",
+                "output": "kết quả",
+                "fullOutput": "Mở toàn bộ kết quả",
+                "truncated": "phần giữa được giữ trên máy tính"
+            }
+        },
+        "services": {
+            "title": "Dịch vụ",
+            "family": "dịch vụ",
+            "heading": "{count, plural, other {Dịch vụ (#)}}",
+            "find": "Tìm dịch vụ…",
+            "order": "thất bại trước · hệ thống + người dùng",
+            "refresh": "Làm mới ngay",
+            "every30s": "mỗi 30 giây",
+            "ownerOnly": "Chỉ chủ sở hữu của {name} mới thay đổi được các dịch vụ của máy này.",
+            "noManager": "{name} không có trình quản lý dịch vụ nào mà Ever Works hỗ trợ. Các tab Tiến trình và Docker của máy vẫn hoạt động.",
+            "empty": "Không có dịch vụ nào trên {name} mà Ever Works liệt kê được.",
+            "noMatch": "Không có dịch vụ nào khớp.",
+            "listError": "Không thể liệt kê các dịch vụ {manager} trên {name}: “{message}”",
+            "userScope": "(người dùng)",
+            "working": "đang xử lý…",
+            "exited": "thoát với mã {code}",
+            "atBoot": "cùng máy",
+            "atLogin": "khi đăng nhập",
+            "manual": "thủ công",
+            "more": "Thao tác khác cho {name}",
+            "enableAtBoot": "Khởi động cùng máy",
+            "disableAtBoot": "Không khởi động cùng máy",
+            "log": "Nhật ký",
+            "copyName": "Sao chép tên unit",
+            "copied": "Đã sao chép {name}.",
+            "copyFailed": "Không thể sao chép.",
+            "thisNodeTooltip": "Đây chính là node Ever Works. Ever Works sẽ không dừng node từ đây.",
+            "riskTooltip": "Dừng dịch vụ này có thể làm {name} mất kết nối với Ever Works.",
+            "stillWorking": "{name} vẫn đang thay đổi; danh sách sẽ hiển thị kết quả khi hoàn tất.",
+            "done": "{action}: {name} hiện ở trạng thái {state}.",
+            "actionFailed": "Thao tác đó không thực hiện được trên máy tính.",
+            "actionFailedWith": "Không thực hiện được: {hint}",
+            "act": {
+                "start": "Khởi động",
+                "stop": "Dừng",
+                "restart": "Khởi động lại",
+                "enable": "Khởi động cùng máy",
+                "disable": "Không khởi động cùng máy"
+            },
+            "risk": {
+                "node": "node này",
+                "network": "mạng",
+                "ssh": "truy cập từ xa",
+                "vpn": "mạng riêng",
+                "docker": "Docker"
+            },
+            "states": {
+                "running": "đang chạy",
+                "failed": "thất bại",
+                "inactive": "không hoạt động",
+                "activating": "đang khởi động…",
+                "deactivating": "đang dừng…",
+                "unknown": "không rõ"
+            },
+            "columns": {
+                "name": "Tên",
+                "state": "Trạng thái",
+                "since": "Thời gian · khởi động",
+                "cpu": "CPU",
+                "memory": "Bộ nhớ",
+                "actions": "Thao tác"
+            },
+            "dialog": {
+                "title": "{action} {name} trên {machine}?",
+                "enableTitle": "Cho {name} khởi động cùng máy trên {machine}?",
+                "disableTitle": "Không cho {name} khởi động cùng máy trên {machine} nữa?",
+                "restartBody": "{name} sẽ không khả dụng trong giây lát.",
+                "stopBody": "{name} sẽ dừng cho đến khi có người khởi động lại."
+            }
+        },
+        "processes": {
+            "title": "Tiến trình",
+            "family": "tiến trình",
+            "busiest": "Tiến trình · dùng nhiều CPU nhất trong số {count}",
+            "largest": "Tiến trình · dùng nhiều bộ nhớ nhất trong số {count}",
+            "find": "Tìm tiến trình…",
+            "sortBy": "Sắp xếp theo",
+            "every5s": "mỗi 5 giây",
+            "ownerOnly": "Chỉ chủ sở hữu của {name} mới dừng được các tiến trình của máy này.",
+            "stop": "Dừng",
+            "kill": "Buộc dừng",
+            "stopping": "đang dừng…",
+            "stillRunning": "vẫn đang chạy, buộc dừng?",
+            "stillRunningHint": "Tiến trình vẫn còn chạy {seconds} giây sau khi nhấn Dừng sẽ có lựa chọn Buộc dừng.",
+            "gone": "{name} ({pid}) đã dừng.",
+            "signalFailed": "Không thể gửi tín hiệu.",
+            "signalFailedWith": "Không thể gửi tín hiệu: {hint}",
+            "protectedNode": "node này",
+            "protectedInit": "không thao tác được từ đây",
+            "columns": {
+                "pid": "PID",
+                "name": "Tên",
+                "cpu": "CPU",
+                "memory": "Bộ nhớ",
+                "owner": "Chủ sở hữu",
+                "runtime": "Thời gian chạy",
+                "command": "Lệnh",
+                "actions": "Thao tác"
+            },
+            "gpu": {
+                "title": "GPU",
+                "label": "GPU",
+                "numbered": "GPU {index}",
+                "shared": "{memory} dùng chung",
+                "utilizationUnavailable": "không có mức sử dụng"
+            },
+            "dialog": {
+                "stopTitle": "Gửi SIGTERM đến {name} ({pid}) trên {machine}?",
+                "killTitle": "Gửi SIGKILL đến {name} ({pid}) trên {machine}?",
+                "killBody": "Tiến trình không thể lưu lại công việc của mình."
+            }
+        },
+        "operations": {
+            "cancelled": "{title}: đã dừng",
+            "interrupted": "{title}: máy tính mất kết nối trước khi hoàn tất",
+            "failed": "{title}: thất bại. {hint}",
+            "reconnecting": "Đang kết nối lại…",
+            "stop": "Dừng",
+            "retry": "Thử lại",
+            "dismiss": "Đóng"
+        },
         "desktop": {
             "paste": {
                 "allow": "Cho phép dán vào màn hình desktop này",

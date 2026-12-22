@@ -12924,6 +12924,297 @@
                 "back": "Kembali ke Fleet"
             }
         },
+        "schedules": {
+            "unattendedCredentialNote": "Eksekusi berlangsung di {computer} dengan login Claude Code atau Codex, atau kunci API, yang disiapkan di komputer itu. Ever Works tidak menyimpan salinannya. Jika login itu kedaluwarsa, eksekusi berikutnya gagal dan jadwal ini muncul di “Perlu dilihat” sampai seseorang masuk lagi di {computer}.",
+            "agentSessions": {
+                "title": "Sesi agen",
+                "row": "{agent} · {cadence}",
+                "next": "berikutnya {when}",
+                "paused": "dijeda",
+                "openTask": "Buka tugas",
+                "costNote": "Setiap eksekusi muncul di Eksekusi beserta biayanya seperti eksekusi lainnya."
+            },
+            "breaker": {
+                "pauseAll": "Jeda semua",
+                "confirm": "Jeda {count, plural, other {# jadwal}} di {computer}? {running, plural, =0 {Tidak ada yang sedang berjalan.} other {# eksekusi yang sedang dikerjakan akan diselesaikan; tidak ada eksekusi baru yang dimulai.}} Tidak ada yang dihapus.",
+                "done": "{count, plural, other {# jadwal}} di {computer} dijeda.",
+                "undo": "Urungkan",
+                "undone": "{count, plural, other {# jadwal}} dilanjutkan.",
+                "failed": "Tidak dapat menjeda jadwal di komputer ini."
+            },
+            "tab": {
+                "zones": "{computer} memakai zona waktu {zone} · Anda berada di {viewerZone}",
+                "zonesUnknown": "{computer} belum melaporkan zona waktunya, jadi waktu ditampilkan dalam UTC · Anda berada di {viewerZone}",
+                "new": "Jadwal baru",
+                "needsManage": "Untuk memakai jadwal, pengelolaan harus diaktifkan. Jalankan `ever-works-node start --manage` di {computer}.",
+                "unsupportedKind": "Jadwal belum tersedia untuk jenis node ini.",
+                "emptyTitle": "Tidak ada yang dijadwalkan di {computer}",
+                "emptyExample": "Contoh: jalankan pengujian setiap hari kerja pukul 02:00, atau lakukan pull pada semua checkout setiap 30 menit.",
+                "noCredits": "Jadwal perintah berjalan di komputer Anda, jadi tidak memakai token model maupun kredit."
+            },
+            "glyphs": {
+                "active": "Aktif",
+                "running": "Berjalan",
+                "paused": "Dijeda",
+                "neverRuns": "Tidak akan pernah berjalan"
+            },
+            "row": {
+                "next": "berikutnya {computer}",
+                "nextTwoZones": "berikutnya {computer} ({viewer} waktu Anda)",
+                "noNext": "tidak ada eksekusi yang dijadwalkan",
+                "running": "berjalan",
+                "paused": "dijeda oleh Anda",
+                "pausedFailures": "Dijeda setelah 5 kegagalan berturut-turut",
+                "last": "terakhir {status}"
+            },
+            "statuses": {
+                "running": "berjalan",
+                "done": "✓",
+                "failed": "✗ gagal",
+                "timeout": "✗ waktu habis",
+                "skippedOverlap": "⊘ dilewati",
+                "skippedOffline": "⊘ dilewati"
+            },
+            "sync": {
+                "synced": "Disinkronkan ke {computer}",
+                "pending": "Akan disinkronkan saat {computer} kembali",
+                "unsupported": "TIDAK AKAN PERNAH BERJALAN · perbarui node di {computer}",
+                "refused": "Komputer menolak jadwal ini"
+            },
+            "reasons": {
+                "offline": "{computer} terputus. “Jalankan sekarang” memerlukan komputer yang terhubung"
+            },
+            "actions": {
+                "runNow": "Jalankan sekarang",
+                "pause": "Jeda",
+                "resume": "Lanjutkan",
+                "edit": "Ubah",
+                "duplicate": "Duplikat",
+                "delete": "Hapus"
+            },
+            "confirmRun": "Jalankan “{name}” di {computer} sekarang? Ini mesin sungguhan, bukan sandbox.",
+            "runStarted": "“{name}” sedang berjalan. Jadwal eksekusi berikutnya tidak berubah.",
+            "confirmDelete": "Hapus “{name}” di {computer}? Jadwal ini berhenti di komputer; {runs, plural, other {# eksekusinya}} tetap dapat dibaca selama 30 hari.",
+            "errors": {
+                "load": "Tidak dapat membaca jadwal komputer ini.",
+                "run": "Tidak dapat menjalankan jadwal ini.",
+                "pause": "Tidak dapat menjeda jadwal ini. Tidak ada yang berubah.",
+                "resume": "Tidak dapat melanjutkan jadwal ini. Tidak ada yang berubah.",
+                "delete": "Tidak dapat menghapus jadwal ini. Tidak ada yang berubah."
+            },
+            "dialog": {
+                "runs": "Yang dijalankan",
+                "kindCommand": "Perintah",
+                "kindAgent": "Sesi agen",
+                "agent": "Agen",
+                "agentReasons": {
+                    "pinnedElsewhere": "disematkan ke komputer lain",
+                    "notPinned": "tidak disematkan ke komputer ini, sematkan di tab Kemampuan milik agen",
+                    "needsOrganization": "penyematan memerlukan organisasi"
+                },
+                "noPinnedAgent": "Tidak ada agen yang disematkan ke {computer}. Sematkan dulu di tab Kemampuan milik agen.",
+                "prompt": "Prompt",
+                "promptPlaceholder": "Pilah issue baru di acme/api dan beri label",
+                "provider": "CLI agen",
+                "checkout": "Checkout",
+                "checkoutHome": "beranda (~)",
+                "credentialTitle": "Login di komputer",
+                "title": "Jadwal baru di {computer}",
+                "editTitle": "Ubah jadwal di {computer}",
+                "copyOf": "{name} (salinan)",
+                "name": "Nama",
+                "namePlaceholder": "Pengujian malam",
+                "computer": "Komputer",
+                "notThisKind": "tidak tersedia untuk jenis node ini",
+                "keepsTime": "memakai zona waktu {zone}",
+                "keepsUtc": "belum melaporkan zona waktunya, waktu ditampilkan dalam UTC",
+                "command": "Perintah",
+                "folder": "Folder",
+                "folderPlaceholder": "beranda (~), checkout, atau path",
+                "when": "Waktu",
+                "next": "Berikutnya:",
+                "twoZones": "{computer} ({viewer} waktu Anda)",
+                "runsAs": "Berjalan sebagai pemilik mesin, di shell login pemilik tersebut. Tidak bisa menerima masukan.",
+                "noCredits": "Tidak memakai token model maupun kredit.",
+                "sandbox": "Ini mesin sungguhan, bukan sandbox.",
+                "cancel": "Batal",
+                "create": "Buat",
+                "save": "Simpan",
+                "back": "Kembali",
+                "createConfirmed": "Buat",
+                "saveConfirmed": "Simpan",
+                "failed": "Tidak dapat menyimpan jadwal ini. Tidak ada yang berubah.",
+                "confirmRunsAs": "Berjalan di {shell} sebagai pemilik mesin, dari {folder}, tanpa masukan.",
+                "confirmWhen": "Waktu: {cadence}, mengikuti jam komputer.",
+                "confirm": {
+                    "create": "Jadwalkan “{name}” di {computer}?",
+                    "update": "Ubah apa yang dijalankan “{name}” di {computer}?",
+                    "move": "Pindahkan “{name}” ke {computer}?",
+                    "delete": "Hapus “{name}” di {computer}?",
+                    "run": "Jalankan “{name}” di {computer} sekarang?"
+                }
+            },
+            "cadence": {
+                "forms": {
+                    "every": "Setiap N menit",
+                    "hourly": "Setiap jam",
+                    "daily": "Harian",
+                    "weekdays": "Hari kerja",
+                    "days": "Hari tertentu",
+                    "cron": "Cron (lanjutan)"
+                },
+                "minutes": "menit",
+                "at": "pukul",
+                "cronLabel": "Ekspresi cron (menit jam tanggal bulan hari)",
+                "daysLabel": "Hari dalam seminggu",
+                "days": {
+                    "sun": "Min",
+                    "mon": "Sen",
+                    "tue": "Sel",
+                    "wed": "Rab",
+                    "thu": "Kam",
+                    "fri": "Jum",
+                    "sat": "Sab"
+                }
+            },
+            "history": {
+                "title": "Eksekusi di {computer}, terbaru lebih dulu (30 terakhir disimpan di sana)",
+                "loading": "Membaca eksekusi…",
+                "empty": "Belum ada eksekusi.",
+                "failed": "Tidak dapat membaca eksekusi.",
+                "removedComputer": "komputer yang sudah dihapus",
+                "twoZones": "{computer} ({viewer} waktu Anda)",
+                "runNow": "Jalankan sekarang",
+                "running": "berjalan",
+                "timeout": "berakhir pada 6 jam (waktu habis)",
+                "failedReason": "gagal ({reason})",
+                "exit": "kode keluar {code}",
+                "output": "keluaran",
+                "fullOutput": "Buka keluaran lengkap",
+                "truncated": "bagian tengah disimpan di komputer"
+            }
+        },
+        "services": {
+            "title": "Layanan",
+            "family": "layanan",
+            "heading": "{count, plural, other {Layanan (#)}}",
+            "find": "Cari layanan…",
+            "order": "yang gagal lebih dulu · sistem + pengguna",
+            "refresh": "Segarkan sekarang",
+            "every30s": "setiap 30 detik",
+            "ownerOnly": "Hanya pemilik {name} yang dapat mengubah layanannya.",
+            "noManager": "{name} tidak memiliki pengelola layanan yang didukung Ever Works. Tab Proses dan Docker tetap berfungsi.",
+            "empty": "Tidak ada layanan di {name} yang dapat ditampilkan Ever Works.",
+            "noMatch": "Tidak ada layanan yang cocok.",
+            "listError": "Tidak dapat menampilkan daftar layanan {manager} di {name}: “{message}”",
+            "userScope": "(pengguna)",
+            "working": "memproses…",
+            "exited": "keluar dengan kode {code}",
+            "atBoot": "saat boot",
+            "atLogin": "saat login",
+            "manual": "manual",
+            "more": "Tindakan lain untuk {name}",
+            "enableAtBoot": "Mulai saat boot",
+            "disableAtBoot": "Jangan mulai saat boot",
+            "log": "Log",
+            "copyName": "Salin nama unit",
+            "copied": "{name} disalin.",
+            "copyFailed": "Tidak dapat menyalin.",
+            "thisNodeTooltip": "Ini adalah node Ever Works itu sendiri. Ever Works tidak akan menghentikannya dari sini.",
+            "riskTooltip": "Menghentikan layanan ini dapat memutus {name} dari Ever Works.",
+            "stillWorking": "{name} masih berubah; daftar akan menampilkan hasilnya setelah selesai.",
+            "done": "{action}: {name} sekarang {state}.",
+            "actionFailed": "Tindakan itu tidak berhasil di komputer.",
+            "actionFailedWith": "Tidak berhasil: {hint}",
+            "act": {
+                "start": "Mulai",
+                "stop": "Hentikan",
+                "restart": "Mulai ulang",
+                "enable": "Mulai saat boot",
+                "disable": "Jangan mulai saat boot"
+            },
+            "risk": {
+                "node": "node ini",
+                "network": "jaringan",
+                "ssh": "akses jarak jauh",
+                "vpn": "jaringan privat",
+                "docker": "Docker"
+            },
+            "states": {
+                "running": "berjalan",
+                "failed": "gagal",
+                "inactive": "tidak aktif",
+                "activating": "memulai…",
+                "deactivating": "menghentikan…",
+                "unknown": "tidak diketahui"
+            },
+            "columns": {
+                "name": "Nama",
+                "state": "Status",
+                "since": "Durasi · boot",
+                "cpu": "CPU",
+                "memory": "Memori",
+                "actions": "Tindakan"
+            },
+            "dialog": {
+                "title": "{action} {name} di {machine}?",
+                "enableTitle": "Mulai {name} saat boot di {machine}?",
+                "disableTitle": "Berhenti memulai {name} saat boot di {machine}?",
+                "restartBody": "{name} tidak akan tersedia untuk sesaat.",
+                "stopBody": "{name} berhenti sampai seseorang memulainya lagi."
+            }
+        },
+        "processes": {
+            "title": "Proses",
+            "family": "proses",
+            "busiest": "Proses · pemakai CPU terbesar dari {count}",
+            "largest": "Proses · pemakai memori terbesar dari {count}",
+            "find": "Cari proses…",
+            "sortBy": "Urutkan menurut",
+            "every5s": "setiap 5 detik",
+            "ownerOnly": "Hanya pemilik {name} yang dapat menghentikan prosesnya.",
+            "stop": "Hentikan",
+            "kill": "Hentikan paksa",
+            "stopping": "menghentikan…",
+            "stillRunning": "masih berjalan, hentikan paksa?",
+            "stillRunningHint": "Proses yang masih berjalan {seconds} detik setelah Hentikan akan menawarkan Hentikan paksa.",
+            "gone": "{name} ({pid}) telah berhenti.",
+            "signalFailed": "Sinyal tidak dapat dikirim.",
+            "signalFailedWith": "Sinyal tidak dapat dikirim: {hint}",
+            "protectedNode": "node ini",
+            "protectedInit": "tidak bisa dari sini",
+            "columns": {
+                "pid": "PID",
+                "name": "Nama",
+                "cpu": "CPU",
+                "memory": "Memori",
+                "owner": "Pemilik",
+                "runtime": "Lama berjalan",
+                "command": "Perintah",
+                "actions": "Tindakan"
+            },
+            "gpu": {
+                "title": "GPU",
+                "label": "GPU",
+                "numbered": "GPU {index}",
+                "shared": "{memory} digunakan bersama",
+                "utilizationUnavailable": "tingkat penggunaan tidak tersedia"
+            },
+            "dialog": {
+                "stopTitle": "Kirim SIGTERM ke {name} ({pid}) di {machine}?",
+                "killTitle": "Kirim SIGKILL ke {name} ({pid}) di {machine}?",
+                "killBody": "Proses itu tidak dapat menyimpan pekerjaannya."
+            }
+        },
+        "operations": {
+            "cancelled": "{title}: dihentikan",
+            "interrupted": "{title}: komputer terputus sebelum selesai",
+            "failed": "{title}: gagal. {hint}",
+            "reconnecting": "Menyambung ulang…",
+            "stop": "Hentikan",
+            "retry": "Coba lagi",
+            "dismiss": "Tutup"
+        },
         "desktop": {
             "paste": {
                 "allow": "Izinkan penempelan ke desktop ini",
