@@ -12682,6 +12682,104 @@
                 }
             }
         },
+        "home": {
+            "composer": {
+                "label": "अपने एजेंटों को कुछ सौंपें",
+                "send": "भेजें"
+            },
+            "needsYou": {
+                "title": "आपकी ज़रूरत है",
+                "overdue": "3 दिन से ज़्यादा समय से प्रतीक्षा में: {count}",
+                "openAll": "सभी खोलें ({count})",
+                "moreWaiting": "{count} और प्रतीक्षा में",
+                "kinds": {
+                    "approval": "स्वीकृति",
+                    "question": "प्रश्न",
+                    "escalation": "एस्केलेशन"
+                },
+                "waitingMinutes": "{count} मि से प्रतीक्षा में",
+                "waitingHours": "{count} घं से प्रतीक्षा में",
+                "waitingDays": "{count} दिन से प्रतीक्षा में",
+                "blocking": "काम रोक रहा है",
+                "open": "खोलें",
+                "emptyTitle": "अभी किसी चीज़ में आपकी ज़रूरत नहीं है।",
+                "emptyBody": "जो फ़ैसले आपके एजेंट खुद नहीं ले सकते, उन्हें वे आपके सामने रखेंगे।"
+            },
+            "glance": {
+                "needsYou": "आपकी प्रतीक्षा में",
+                "workingNow": "अभी काम पर",
+                "doneToday": "आज पूर्ण",
+                "failedToday": "आज विफल"
+            },
+            "thisWeek": {
+                "title": "इस सप्ताह",
+                "window": "{scope} में पिछले 7 दिन",
+                "personalScope": "व्यक्तिगत वर्कस्पेस",
+                "organizationScope": "इस संगठन",
+                "runs": "{count, plural, one {# रन} other {# रन}} · प्रति रन औसत {avg}",
+                "noAverage": "—",
+                "capBar": "इस बिलिंग अवधि में आपके पूरे खाते की सीमा का {percent}%",
+                "capScopeNote": "यह सीमा आपके सभी संगठनों पर कुल मिलाकर लागू होती है।",
+                "manageDescription": "पूरे खाते का खर्च खोलता है",
+                "blocked": "नए रन रोक दिए गए हैं।",
+                "overage": "सीमा से अधिक खर्च की अनुमति है।",
+                "noCap": "कोई खर्च सीमा सेट नहीं है।",
+                "setCap": "सीमा सेट करें",
+                "manage": "खर्च प्रबंधित करें"
+            },
+            "workingNow": {
+                "title": "अभी काम पर ({count})",
+                "heading": "अभी काम पर",
+                "fallback": "काम जारी है…",
+                "elapsedMinutes": "{minutes} मि",
+                "elapsedHours": "{hours} घं {minutes} मि",
+                "longRun": "लंबा रन",
+                "stillGoing": "अब भी जारी",
+                "seeAll": "सभी रन देखें",
+                "seeAllCount": "सभी रन देखें ({count})",
+                "empty": "अभी कोई काम नहीं कर रहा है।",
+                "emptyAction": "कुछ काम सौंपें",
+                "unknownAgent": "एक एजेंट"
+            },
+            "recentActivity": {
+                "title": "हाल की गतिविधि",
+                "openFeed": "फ़ीड खोलें",
+                "empty": "अभी तक कुछ नहीं हुआ है।"
+            },
+            "block": {
+                "errorTitle": "{block} को लोड नहीं किया जा सका।",
+                "retry": "पुनः प्रयास करें",
+                "loading": "लोड हो रहा है",
+                "names": {
+                    "needsYou": "आपकी ज़रूरत वाले कामों",
+                    "glance": "आज की झलक",
+                    "today": "आज के शेड्यूल",
+                    "thisWeek": "इस सप्ताह के खर्च",
+                    "workingNow": "अभी काम कर रहे एजेंटों की सूची",
+                    "recentActivity": "हाल की गतिविधि"
+                }
+            },
+            "summaryError": {
+                "title": "हम आपकी सुबह की रिपोर्ट लोड नहीं कर सके।",
+                "body": "सब कुछ अब भी चल रहा है, बस यह स्क्रीन उसे इस समय देख नहीं पा रही है।",
+                "action": "पुनः प्रयास करें"
+            },
+            "firstRun": {
+                "title": "अभी कुछ नहीं है।",
+                "body": "आपके एजेंट काम शुरू करते ही सुबह की रिपोर्ट यहीं दिखेगी: किस चीज़ में आपकी ज़रूरत है, क्या चला और कितना खर्च आया।",
+                "action": "अपना पहला एजेंट सेट अप करें"
+            },
+            "workspace": {
+                "title": "आपका वर्कस्पेस",
+                "today": "आज",
+                "all": "सभी"
+            },
+            "more": {
+                "title": "और",
+                "show": "और दिखाएँ",
+                "hide": "अतिरिक्त सामग्री छिपाएँ"
+            }
+        },
         "agentsChartPage": {
             "title": "Agents Chart",
             "subtitle": "How your Agents are organized — teams and reporting lines, without human members.",

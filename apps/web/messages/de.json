@@ -12681,6 +12681,104 @@
                 }
             }
         },
+        "home": {
+            "composer": {
+                "label": "Ihren Agenten etwas auftragen",
+                "send": "Senden"
+            },
+            "needsYou": {
+                "title": "Sie sind gefragt",
+                "overdue": "seit über 3 Tagen offen: {count}",
+                "openAll": "Alle öffnen ({count})",
+                "moreWaiting": "Weitere wartende Einträge: {count}",
+                "kinds": {
+                    "approval": "Freigabe",
+                    "question": "Frage",
+                    "escalation": "Eskalation"
+                },
+                "waitingMinutes": "wartet seit {count} min",
+                "waitingHours": "wartet seit {count} h",
+                "waitingDays": "wartet seit {count} T",
+                "blocking": "blockiert Arbeit",
+                "open": "Öffnen",
+                "emptyTitle": "Im Moment wartet nichts auf Sie.",
+                "emptyBody": "Ihre Agenten legen Ihnen alles vor, was sie nicht selbst entscheiden können."
+            },
+            "glance": {
+                "needsYou": "offen bei Ihnen",
+                "workingNow": "gerade bei der Arbeit",
+                "doneToday": "heute abgeschlossen",
+                "failedToday": "heute fehlgeschlagen"
+            },
+            "thisWeek": {
+                "title": "Diese Woche",
+                "window": "letzte 7 Tage in {scope}",
+                "personalScope": "Ihrem persönlichen Konto",
+                "organizationScope": "dieser Organisation",
+                "runs": "{count, plural, one {# Ausführung} other {# Ausführungen}} · durchschnittlich {avg} pro Ausführung",
+                "noAverage": "—",
+                "capBar": "{percent} % Ihres kontoweiten Limits in diesem Abrechnungszeitraum",
+                "capScopeNote": "Das Limit gilt für alle Ihre Organisationen zusammen.",
+                "manageDescription": "Öffnet die kontoweiten Ausgaben",
+                "blocked": "Neue Ausführungen sind blockiert.",
+                "overage": "Eine Überschreitung ist erlaubt.",
+                "noCap": "Kein Ausgabenlimit festgelegt.",
+                "setCap": "Limit festlegen",
+                "manage": "Ausgaben verwalten"
+            },
+            "workingNow": {
+                "title": "Gerade bei der Arbeit ({count})",
+                "heading": "Gerade bei der Arbeit",
+                "fallback": "Arbeitet…",
+                "elapsedMinutes": "{minutes} min",
+                "elapsedHours": "{hours} h {minutes} min",
+                "longRun": "lange Ausführung",
+                "stillGoing": "läuft immer noch",
+                "seeAll": "Alle Ausführungen anzeigen",
+                "seeAllCount": "Alle Ausführungen anzeigen ({count})",
+                "empty": "Gerade arbeitet niemand.",
+                "emptyAction": "Arbeit verteilen",
+                "unknownAgent": "Ein Agent"
+            },
+            "recentActivity": {
+                "title": "Letzte Aktivitäten",
+                "openFeed": "Feed öffnen",
+                "empty": "Bisher ist noch nichts passiert."
+            },
+            "block": {
+                "errorTitle": "{block} konnte nicht geladen werden.",
+                "retry": "Erneut versuchen",
+                "loading": "Wird geladen",
+                "names": {
+                    "needsYou": "Die Liste der bei Ihnen offenen Punkte",
+                    "glance": "Der Überblick für heute",
+                    "today": "Der Zeitplan für heute",
+                    "thisWeek": "Die Ausgabenübersicht dieser Woche",
+                    "workingNow": "Die Liste der gerade arbeitenden Agenten",
+                    "recentActivity": "Die Liste der letzten Aktivitäten"
+                }
+            },
+            "summaryError": {
+                "title": "Ihr Morgenbericht konnte nicht geladen werden.",
+                "body": "Alles läuft weiter: Nur dieser Bildschirm kann es gerade nicht anzeigen.",
+                "action": "Erneut versuchen"
+            },
+            "firstRun": {
+                "title": "Noch nichts da.",
+                "body": "Sobald Ihre Agenten mit der Arbeit beginnen, erscheint hier der Morgenbericht: was auf Sie wartet, was gelaufen ist, was es gekostet hat.",
+                "action": "Ersten Agenten einrichten"
+            },
+            "workspace": {
+                "title": "Ihr Arbeitsbereich",
+                "today": "Heute",
+                "all": "Gesamt"
+            },
+            "more": {
+                "title": "Mehr",
+                "show": "Mehr anzeigen",
+                "hide": "Weniger anzeigen"
+            }
+        },
         "agentsChartPage": {
             "title": "Agents Chart",
             "subtitle": "How your Agents are organized — teams and reporting lines, without human members.",

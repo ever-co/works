@@ -12682,6 +12682,104 @@
                 }
             }
         },
+        "home": {
+            "composer": {
+                "label": "エージェントに仕事を任せる",
+                "send": "送信"
+            },
+            "needsYou": {
+                "title": "対応が必要",
+                "overdue": "3 日を超えて待機中: {count} 件",
+                "openAll": "すべて開く ({count})",
+                "moreWaiting": "ほかに {count} 件が待機中",
+                "kinds": {
+                    "approval": "承認",
+                    "question": "質問",
+                    "escalation": "エスカレーション"
+                },
+                "waitingMinutes": "{count}分待ち",
+                "waitingHours": "{count}時間待ち",
+                "waitingDays": "{count}日待ち",
+                "blocking": "作業をブロック中",
+                "open": "開く",
+                "emptyTitle": "現在、対応が必要なものはありません。",
+                "emptyBody": "自分で判断できないことがあれば、エージェントがお知らせします。"
+            },
+            "glance": {
+                "needsYou": "対応が必要",
+                "workingNow": "現在作業中",
+                "doneToday": "今日完了",
+                "failedToday": "今日失敗"
+            },
+            "thisWeek": {
+                "title": "今週",
+                "window": "過去 7 日間 ({scope})",
+                "personalScope": "個人",
+                "organizationScope": "この組織",
+                "runs": "{count, plural, other {# 回の実行}} · 1 回あたり平均 {avg}",
+                "noAverage": "—",
+                "capBar": "今回の請求期間: アカウント全体の上限の {percent}%",
+                "capScopeNote": "上限はすべての組織に共通で適用されます。",
+                "manageDescription": "アカウント全体の支出を開きます",
+                "blocked": "新しい実行はブロックされています。",
+                "overage": "超過は許可されています。",
+                "noCap": "支出上限は設定されていません。",
+                "setCap": "上限を設定",
+                "manage": "支出を管理"
+            },
+            "workingNow": {
+                "title": "現在作業中 ({count})",
+                "heading": "現在作業中",
+                "fallback": "作業中…",
+                "elapsedMinutes": "{minutes}分",
+                "elapsedHours": "{hours}時間{minutes}分",
+                "longRun": "長時間の実行",
+                "stillGoing": "まだ実行中",
+                "seeAll": "すべての実行を表示",
+                "seeAllCount": "すべての実行を表示 ({count})",
+                "empty": "現在、作業中のエージェントはいません。",
+                "emptyAction": "仕事を任せる",
+                "unknownAgent": "エージェント"
+            },
+            "recentActivity": {
+                "title": "最近のアクティビティ",
+                "openFeed": "フィードを開く",
+                "empty": "まだ何も起きていません。"
+            },
+            "block": {
+                "errorTitle": "{block}を読み込めませんでした。",
+                "retry": "再試行",
+                "loading": "読み込み中",
+                "names": {
+                    "needsYou": "対応が必要な項目",
+                    "glance": "今日の概要",
+                    "today": "今日のスケジュール",
+                    "thisWeek": "今週の支出",
+                    "workingNow": "現在作業中のエージェント",
+                    "recentActivity": "最近のアクティビティ"
+                }
+            },
+            "summaryError": {
+                "title": "朝のレポートを読み込めませんでした。",
+                "body": "すべて引き続き動作しています。現在、この画面に表示できないだけです。",
+                "action": "再試行"
+            },
+            "firstRun": {
+                "title": "まだ何もありません。",
+                "body": "エージェントが作業を始めると、ここに朝のレポートが届きます。対応が必要なこと、実行されたこと、かかった費用がわかります。",
+                "action": "最初のエージェントをセットアップ"
+            },
+            "workspace": {
+                "title": "あなたのワークスペース",
+                "today": "今日",
+                "all": "すべて"
+            },
+            "more": {
+                "title": "その他",
+                "show": "もっと見る",
+                "hide": "表示を減らす"
+            }
+        },
         "agentsChartPage": {
             "title": "Agents Chart",
             "subtitle": "How your Agents are organized — teams and reporting lines, without human members.",

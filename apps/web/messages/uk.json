@@ -12682,6 +12682,104 @@
                 }
             }
         },
+        "home": {
+            "composer": {
+                "label": "Доручіть щось своїм агентам",
+                "send": "Надіслати"
+            },
+            "needsYou": {
+                "title": "Чекає на вас",
+                "overdue": "В очікуванні понад 3 дні: {count}",
+                "openAll": "Відкрити всі ({count})",
+                "moreWaiting": "Ще в очікуванні: {count}",
+                "kinds": {
+                    "approval": "Схвалення",
+                    "question": "Питання",
+                    "escalation": "Ескалація"
+                },
+                "waitingMinutes": "чекає {count} хв",
+                "waitingHours": "чекає {count} год",
+                "waitingDays": "чекає {count} дн.",
+                "blocking": "блокує роботу",
+                "open": "Відкрити",
+                "emptyTitle": "Зараз ніщо не чекає на вас.",
+                "emptyBody": "Агенти звернуться до вас з усім, чого не можуть вирішити самі."
+            },
+            "glance": {
+                "needsYou": "потрібна ваша участь",
+                "workingNow": "зараз у роботі",
+                "doneToday": "завершено сьогодні",
+                "failedToday": "з помилкою сьогодні"
+            },
+            "thisWeek": {
+                "title": "Цього тижня",
+                "window": "останні 7 днів · {scope}",
+                "personalScope": "Особисте",
+                "organizationScope": "ця організація",
+                "runs": "{count, plural, one {# запуск} few {# запуски} many {# запусків} other {# запуску}} · у середньому {avg} за запуск",
+                "noAverage": "—",
+                "capBar": "{percent}% ліміту на весь обліковий запис у цьому розрахунковому періоді",
+                "capScopeNote": "Ліміт спільний для всіх ваших організацій.",
+                "manageDescription": "Відкриває витрати всього облікового запису",
+                "blocked": "Нові запуски заблоковано.",
+                "overage": "Перевищення ліміту дозволено.",
+                "noCap": "Ліміт витрат не задано.",
+                "setCap": "Задати ліміт",
+                "manage": "Керувати витратами"
+            },
+            "workingNow": {
+                "title": "Зараз у роботі ({count})",
+                "heading": "Зараз у роботі",
+                "fallback": "Працює…",
+                "elapsedMinutes": "{minutes} хв",
+                "elapsedHours": "{hours} год {minutes} хв",
+                "longRun": "тривалий запуск",
+                "stillGoing": "досі виконується",
+                "seeAll": "Показати всі запуски",
+                "seeAllCount": "Показати всі запуски ({count})",
+                "empty": "Зараз ніхто не працює.",
+                "emptyAction": "Доручити роботу",
+                "unknownAgent": "Агент"
+            },
+            "recentActivity": {
+                "title": "Недавня активність",
+                "openFeed": "Відкрити стрічку",
+                "empty": "Поки нічого не сталося."
+            },
+            "block": {
+                "errorTitle": "Не вдалося завантажити {block}.",
+                "retry": "Повторити",
+                "loading": "Завантаження",
+                "names": {
+                    "needsYou": "те, що чекає на вас",
+                    "glance": "зведення за сьогодні",
+                    "today": "розклад на сьогодні",
+                    "thisWeek": "витрати за цей тиждень",
+                    "workingNow": "список тих, хто зараз працює",
+                    "recentActivity": "недавню активність"
+                }
+            },
+            "summaryError": {
+                "title": "Не вдалося завантажити ваш ранковий звіт.",
+                "body": "Усе й далі працює, просто цей екран зараз цього не бачить.",
+                "action": "Спробувати ще раз"
+            },
+            "firstRun": {
+                "title": "Поки нічого немає.",
+                "body": "Коли ваші агенти почнуть працювати, тут з’явиться ранковий звіт: що чекає на вас, що виконувалося і скільки це коштувало.",
+                "action": "Налаштувати першого агента"
+            },
+            "workspace": {
+                "title": "Ваш робочий простір",
+                "today": "Сьогодні",
+                "all": "Усе"
+            },
+            "more": {
+                "title": "Більше",
+                "show": "Показати більше",
+                "hide": "Показати менше"
+            }
+        },
         "agentsChartPage": {
             "title": "Agents Chart",
             "subtitle": "How your Agents are organized — teams and reporting lines, without human members.",

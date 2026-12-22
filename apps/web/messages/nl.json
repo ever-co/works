@@ -12682,6 +12682,104 @@
                 }
             }
         },
+        "home": {
+            "composer": {
+                "label": "Geef je agents iets te doen",
+                "send": "Verzenden"
+            },
+            "needsYou": {
+                "title": "Jij bent aan zet",
+                "overdue": "langer dan 3 dagen wachtend: {count}",
+                "openAll": "Alles openen ({count})",
+                "moreWaiting": "Ook nog wachtend: {count}",
+                "kinds": {
+                    "approval": "Goedkeuring",
+                    "question": "Vraag",
+                    "escalation": "Escalatie"
+                },
+                "waitingMinutes": "wacht al {count} min",
+                "waitingHours": "wacht al {count} u",
+                "waitingDays": "wacht al {count} d",
+                "blocking": "houdt werk tegen",
+                "open": "Openen",
+                "emptyTitle": "Er wacht nu niets op je.",
+                "emptyBody": "Je agents leggen je alles voor wat ze niet zelf kunnen beslissen."
+            },
+            "glance": {
+                "needsYou": "wachtend op jou",
+                "workingNow": "nu aan het werk",
+                "doneToday": "vandaag voltooid",
+                "failedToday": "vandaag mislukt"
+            },
+            "thisWeek": {
+                "title": "Deze week",
+                "window": "afgelopen 7 dagen in {scope}",
+                "personalScope": "je persoonlijke account",
+                "organizationScope": "deze organisatie",
+                "runs": "{count, plural, one {# run} other {# runs}} · gemiddeld {avg} per run",
+                "noAverage": "—",
+                "capBar": "{percent}% van de limiet voor je hele account in deze factureringsperiode",
+                "capScopeNote": "De limiet geldt voor al je organisaties samen.",
+                "manageDescription": "Opent de uitgaven van je hele account",
+                "blocked": "Nieuwe runs zijn geblokkeerd.",
+                "overage": "Overschrijding is toegestaan.",
+                "noCap": "Geen uitgavenlimiet ingesteld.",
+                "setCap": "Limiet instellen",
+                "manage": "Uitgaven beheren"
+            },
+            "workingNow": {
+                "title": "Nu aan het werk ({count})",
+                "heading": "Nu aan het werk",
+                "fallback": "Bezig…",
+                "elapsedMinutes": "{minutes} min",
+                "elapsedHours": "{hours} u {minutes} min",
+                "longRun": "lange run",
+                "stillGoing": "nog steeds bezig",
+                "seeAll": "Alle runs bekijken",
+                "seeAllCount": "Alle runs bekijken ({count})",
+                "empty": "Er is nu niemand aan het werk.",
+                "emptyAction": "Werk uitdelen",
+                "unknownAgent": "Een agent"
+            },
+            "recentActivity": {
+                "title": "Recente activiteit",
+                "openFeed": "Feed openen",
+                "empty": "Er is nog niets gebeurd."
+            },
+            "block": {
+                "errorTitle": "Kon {block} niet laden.",
+                "retry": "Opnieuw",
+                "loading": "Laden",
+                "names": {
+                    "needsYou": "wat op je wacht",
+                    "glance": "het overzicht van vandaag",
+                    "today": "de planning van vandaag",
+                    "thisWeek": "de uitgaven van deze week",
+                    "workingNow": "wie er nu aan het werk is",
+                    "recentActivity": "de recente activiteit"
+                }
+            },
+            "summaryError": {
+                "title": "We konden je ochtendrapport niet laden.",
+                "body": "Alles draait gewoon door: alleen dit scherm kan het nu niet weergeven.",
+                "action": "Opnieuw proberen"
+            },
+            "firstRun": {
+                "title": "Nog niets.",
+                "body": "Zodra je agents aan het werk gaan, verschijnt hier het ochtendrapport: wat op je wacht, wat er is uitgevoerd, wat het heeft gekost.",
+                "action": "Je eerste agent instellen"
+            },
+            "workspace": {
+                "title": "Je werkruimte",
+                "today": "Vandaag",
+                "all": "Alles"
+            },
+            "more": {
+                "title": "Meer",
+                "show": "Meer tonen",
+                "hide": "Minder tonen"
+            }
+        },
         "agentsChartPage": {
             "title": "Agents Chart",
             "subtitle": "How your Agents are organized — teams and reporting lines, without human members.",

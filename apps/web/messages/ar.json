@@ -12681,6 +12681,104 @@
                 }
             }
         },
+        "home": {
+            "composer": {
+                "label": "أسند شيئًا إلى وكلائك",
+                "send": "إرسال"
+            },
+            "needsYou": {
+                "title": "يتطلب تدخّلك",
+                "overdue": "في الانتظار منذ أكثر من 3 أيام: {count}",
+                "openAll": "فتح الكل ({count})",
+                "moreWaiting": "في الانتظار أيضًا: {count}",
+                "kinds": {
+                    "approval": "موافقة",
+                    "question": "سؤال",
+                    "escalation": "تصعيد"
+                },
+                "waitingMinutes": "في الانتظار منذ {count} د",
+                "waitingHours": "في الانتظار منذ {count} س",
+                "waitingDays": "في الانتظار منذ {count} ي",
+                "blocking": "يعطّل العمل",
+                "open": "فتح",
+                "emptyTitle": "لا شيء يتطلب تدخّلك الآن.",
+                "emptyBody": "سيرفع إليك وكلاؤك كل ما لا يستطيعون البتّ فيه بأنفسهم."
+            },
+            "glance": {
+                "needsYou": "بانتظار تدخّلك",
+                "workingNow": "قيد العمل الآن",
+                "doneToday": "اكتمل اليوم",
+                "failedToday": "فشل اليوم"
+            },
+            "thisWeek": {
+                "title": "هذا الأسبوع",
+                "window": "آخر 7 أيام في {scope}",
+                "personalScope": "المساحة الشخصية",
+                "organizationScope": "هذه المؤسسة",
+                "runs": "{count, plural, zero {لا تشغيلات} one {تشغيل واحد} two {تشغيلان} few {# تشغيلات} many {# تشغيلًا} other {# تشغيل}} · المتوسط لكل تشغيل: {avg}",
+                "noAverage": "—",
+                "capBar": "{percent}% من حد الإنفاق على مستوى حسابك في فترة الفوترة هذه",
+                "capScopeNote": "يسري الحد على جميع مؤسساتك معًا.",
+                "manageDescription": "يفتح الإنفاق على مستوى الحساب",
+                "blocked": "التشغيلات الجديدة محظورة.",
+                "overage": "يُسمح بتجاوز الحد.",
+                "noCap": "لم يُعيَّن حد للإنفاق.",
+                "setCap": "تعيين حد",
+                "manage": "إدارة الإنفاق"
+            },
+            "workingNow": {
+                "title": "قيد العمل الآن ({count})",
+                "heading": "قيد العمل الآن",
+                "fallback": "جارٍ العمل…",
+                "elapsedMinutes": "{minutes} د",
+                "elapsedHours": "{hours} س {minutes} د",
+                "longRun": "تشغيل طويل",
+                "stillGoing": "لا يزال جاريًا",
+                "seeAll": "عرض كل التشغيلات",
+                "seeAllCount": "عرض كل التشغيلات ({count})",
+                "empty": "لا أحد يعمل الآن.",
+                "emptyAction": "إسناد بعض العمل",
+                "unknownAgent": "وكيل"
+            },
+            "recentActivity": {
+                "title": "النشاط الأخير",
+                "openFeed": "فتح التحديثات المباشرة",
+                "empty": "لم يحدث شيء بعد."
+            },
+            "block": {
+                "errorTitle": "تعذّر تحميل {block}.",
+                "retry": "إعادة المحاولة",
+                "loading": "جارٍ التحميل",
+                "names": {
+                    "needsYou": "ما يتطلب تدخّلك",
+                    "glance": "لمحة اليوم",
+                    "today": "جدول اليوم",
+                    "thisWeek": "إنفاق هذا الأسبوع",
+                    "workingNow": "قائمة من يعمل الآن",
+                    "recentActivity": "النشاط الأخير"
+                }
+            },
+            "summaryError": {
+                "title": "تعذّر علينا تحميل تقريرك الصباحي.",
+                "body": "كل شيء لا يزال يعمل، لكن هذه الشاشة لا تستطيع عرضه الآن.",
+                "action": "حاول مرة أخرى"
+            },
+            "firstRun": {
+                "title": "لا شيء بعد.",
+                "body": "بمجرد أن يبدأ وكلاؤك العمل، سيظهر التقرير الصباحي هنا: ما يتطلب تدخّلك، وما جرى تشغيله، وكم كلّف.",
+                "action": "إعداد وكيلك الأول"
+            },
+            "workspace": {
+                "title": "مساحة عملك",
+                "today": "اليوم",
+                "all": "الكل"
+            },
+            "more": {
+                "title": "المزيد",
+                "show": "عرض المزيد",
+                "hide": "إخفاء المزيد"
+            }
+        },
         "agentsChartPage": {
             "title": "Agents Chart",
             "subtitle": "How your Agents are organized — teams and reporting lines, without human members.",

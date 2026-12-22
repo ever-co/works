@@ -12682,6 +12682,104 @@
                 }
             }
         },
+        "home": {
+            "composer": {
+                "label": "Passe algo para os seus agentes",
+                "send": "Enviar"
+            },
+            "needsYou": {
+                "title": "Precisa de você",
+                "overdue": "Aguardando há mais de 3 dias: {count}",
+                "openAll": "Abrir tudo ({count})",
+                "moreWaiting": "E mais {count} aguardando",
+                "kinds": {
+                    "approval": "Aprovação",
+                    "question": "Pergunta",
+                    "escalation": "Escalonamento"
+                },
+                "waitingMinutes": "aguardando há {count} min",
+                "waitingHours": "aguardando há {count} h",
+                "waitingDays": "aguardando há {count} d",
+                "blocking": "bloqueia o trabalho",
+                "open": "Abrir",
+                "emptyTitle": "Nada precisa de você agora.",
+                "emptyBody": "Seus agentes trarão para você tudo o que não puderem decidir sozinhos."
+            },
+            "glance": {
+                "needsYou": "aguardando você",
+                "workingNow": "trabalhando agora",
+                "doneToday": "concluído hoje",
+                "failedToday": "com falha hoje"
+            },
+            "thisWeek": {
+                "title": "Esta semana",
+                "window": "últimos 7 dias · {scope}",
+                "personalScope": "Pessoal",
+                "organizationScope": "esta organização",
+                "runs": "{count, plural, one {# execução} other {# execuções}} · média de {avg} por execução",
+                "noAverage": "—",
+                "capBar": "{percent}% do limite de toda a sua conta neste período de cobrança",
+                "capScopeNote": "O limite vale para o conjunto de todas as suas organizações.",
+                "manageDescription": "Abre os gastos de toda a conta",
+                "blocked": "Novas execuções estão bloqueadas.",
+                "overage": "O excedente é permitido.",
+                "noCap": "Nenhum limite de gastos definido.",
+                "setCap": "Definir um limite",
+                "manage": "Gerenciar gastos"
+            },
+            "workingNow": {
+                "title": "Trabalhando agora ({count})",
+                "heading": "Trabalhando agora",
+                "fallback": "Trabalhando…",
+                "elapsedMinutes": "{minutes}min",
+                "elapsedHours": "{hours}h {minutes}min",
+                "longRun": "execução longa",
+                "stillGoing": "ainda em andamento",
+                "seeAll": "Ver todas as execuções",
+                "seeAllCount": "Ver todas as execuções ({count})",
+                "empty": "Ninguém está trabalhando agora.",
+                "emptyAction": "Distribuir trabalho",
+                "unknownAgent": "Um agente"
+            },
+            "recentActivity": {
+                "title": "Atividade recente",
+                "openFeed": "Abrir o feed",
+                "empty": "Nada aconteceu ainda."
+            },
+            "block": {
+                "errorTitle": "Não foi possível carregar {block}.",
+                "retry": "Tentar novamente",
+                "loading": "Carregando",
+                "names": {
+                    "needsYou": "o que precisa de você",
+                    "glance": "o resumo de hoje",
+                    "today": "a agenda de hoje",
+                    "thisWeek": "os gastos desta semana",
+                    "workingNow": "quem está trabalhando agora",
+                    "recentActivity": "a atividade recente"
+                }
+            },
+            "summaryError": {
+                "title": "Não foi possível carregar o seu relatório da manhã.",
+                "body": "Tudo continua em execução, só que esta tela não consegue ver isso agora.",
+                "action": "Tentar novamente"
+            },
+            "firstRun": {
+                "title": "Nada ainda.",
+                "body": "Quando seus agentes começarem a trabalhar, é aqui que o relatório da manhã vai aparecer: o que precisa de você, o que foi executado e quanto custou.",
+                "action": "Configurar seu primeiro agente"
+            },
+            "workspace": {
+                "title": "Seu espaço de trabalho",
+                "today": "Hoje",
+                "all": "Tudo"
+            },
+            "more": {
+                "title": "Mais",
+                "show": "Mostrar mais",
+                "hide": "Mostrar menos"
+            }
+        },
         "agentsChartPage": {
             "title": "Agents Chart",
             "subtitle": "How your Agents are organized — teams and reporting lines, without human members.",

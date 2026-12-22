@@ -12681,6 +12681,104 @@
                 }
             }
         },
+        "home": {
+            "composer": {
+                "label": "Confier quelque chose à vos agents",
+                "send": "Envoyer"
+            },
+            "needsYou": {
+                "title": "Votre intervention est requise",
+                "overdue": "en attente depuis plus de 3 jours : {count}",
+                "openAll": "Tout ouvrir ({count})",
+                "moreWaiting": "Autres éléments en attente : {count}",
+                "kinds": {
+                    "approval": "Approbation",
+                    "question": "Question",
+                    "escalation": "Escalade"
+                },
+                "waitingMinutes": "en attente depuis {count} min",
+                "waitingHours": "en attente depuis {count} h",
+                "waitingDays": "en attente depuis {count} j",
+                "blocking": "bloque du travail",
+                "open": "Ouvrir",
+                "emptyTitle": "Rien ne requiert votre intervention pour le moment.",
+                "emptyBody": "Vos agents vous soumettront tout ce qu'ils ne peuvent pas décider eux-mêmes."
+            },
+            "glance": {
+                "needsYou": "En attente de votre intervention",
+                "workingNow": "Au travail en ce moment",
+                "doneToday": "Terminé aujourd'hui",
+                "failedToday": "En échec aujourd'hui"
+            },
+            "thisWeek": {
+                "title": "Cette semaine",
+                "window": "7 derniers jours dans {scope}",
+                "personalScope": "votre compte personnel",
+                "organizationScope": "cette organisation",
+                "runs": "{count, plural, one {# exécution} other {# exécutions}} · {avg} en moyenne par exécution",
+                "noAverage": "—",
+                "capBar": "{percent} % du plafond de l'ensemble de votre compte sur cette période de facturation",
+                "capScopeNote": "Le plafond s'applique à l'ensemble de vos organisations.",
+                "manageDescription": "Ouvre les dépenses de l'ensemble du compte",
+                "blocked": "Les nouvelles exécutions sont bloquées.",
+                "overage": "Le dépassement est autorisé.",
+                "noCap": "Aucun plafond de dépenses défini.",
+                "setCap": "Définir un plafond",
+                "manage": "Gérer les dépenses"
+            },
+            "workingNow": {
+                "title": "Au travail en ce moment ({count})",
+                "heading": "Au travail en ce moment",
+                "fallback": "Au travail…",
+                "elapsedMinutes": "{minutes} min",
+                "elapsedHours": "{hours} h {minutes} min",
+                "longRun": "exécution longue",
+                "stillGoing": "toujours en cours",
+                "seeAll": "Voir toutes les exécutions",
+                "seeAllCount": "Voir toutes les exécutions ({count})",
+                "empty": "Personne ne travaille en ce moment.",
+                "emptyAction": "Confier du travail",
+                "unknownAgent": "Un agent"
+            },
+            "recentActivity": {
+                "title": "Activité récente",
+                "openFeed": "Ouvrir le fil",
+                "empty": "Il ne s'est encore rien passé."
+            },
+            "block": {
+                "errorTitle": "Impossible de charger {block}.",
+                "retry": "Réessayer",
+                "loading": "Chargement",
+                "names": {
+                    "needsYou": "ce qui requiert votre intervention",
+                    "glance": "l'aperçu du jour",
+                    "today": "le programme du jour",
+                    "thisWeek": "les dépenses de cette semaine",
+                    "workingNow": "la liste des agents au travail en ce moment",
+                    "recentActivity": "l'activité récente"
+                }
+            },
+            "summaryError": {
+                "title": "Nous n'avons pas pu charger votre rapport du matin.",
+                "body": "Tout continue de tourner : c'est seulement cet écran qui ne peut pas l'afficher pour le moment.",
+                "action": "Réessayer"
+            },
+            "firstRun": {
+                "title": "Rien pour l'instant.",
+                "body": "Dès que vos agents se mettront au travail, le rapport du matin arrivera ici : ce qui requiert votre intervention, ce qui a été exécuté, ce que cela a coûté.",
+                "action": "Configurer votre premier agent"
+            },
+            "workspace": {
+                "title": "Votre espace de travail",
+                "today": "Aujourd'hui",
+                "all": "Tout"
+            },
+            "more": {
+                "title": "Plus",
+                "show": "Afficher plus",
+                "hide": "Afficher moins"
+            }
+        },
         "agentsChartPage": {
             "title": "Agents Chart",
             "subtitle": "How your Agents are organized — teams and reporting lines, without human members.",

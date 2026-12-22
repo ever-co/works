@@ -12682,6 +12682,104 @@
                 }
             }
         },
+        "home": {
+            "composer": {
+                "label": "Giao việc cho các tác nhân của bạn",
+                "send": "Gửi"
+            },
+            "needsYou": {
+                "title": "Cần bạn xử lý",
+                "overdue": "Chờ quá 3 ngày: {count}",
+                "openAll": "Mở tất cả ({count})",
+                "moreWaiting": "Còn {count} mục đang chờ",
+                "kinds": {
+                    "approval": "Phê duyệt",
+                    "question": "Câu hỏi",
+                    "escalation": "Chuyển cấp"
+                },
+                "waitingMinutes": "chờ {count} phút",
+                "waitingHours": "chờ {count} giờ",
+                "waitingDays": "chờ {count} ngày",
+                "blocking": "đang chặn công việc",
+                "open": "Mở",
+                "emptyTitle": "Hiện không có gì cần bạn xử lý.",
+                "emptyBody": "Các tác nhân của bạn sẽ báo lên mọi việc mà chúng không thể tự quyết định."
+            },
+            "glance": {
+                "needsYou": "cần bạn xử lý",
+                "workingNow": "đang làm việc",
+                "doneToday": "hoàn thành hôm nay",
+                "failedToday": "thất bại hôm nay"
+            },
+            "thisWeek": {
+                "title": "Tuần này",
+                "window": "7 ngày qua ({scope})",
+                "personalScope": "Cá nhân",
+                "organizationScope": "Tổ chức này",
+                "runs": "{count, plural, other {# lượt chạy}} · trung bình {avg} mỗi lượt",
+                "noAverage": "—",
+                "capBar": "{percent}% hạn mức toàn tài khoản trong kỳ thanh toán này",
+                "capScopeNote": "Hạn mức áp dụng chung cho tất cả tổ chức của bạn.",
+                "manageDescription": "Mở phần chi tiêu toàn tài khoản",
+                "blocked": "Các lượt chạy mới bị chặn.",
+                "overage": "Được phép vượt hạn mức.",
+                "noCap": "Chưa đặt hạn mức chi tiêu.",
+                "setCap": "Đặt hạn mức",
+                "manage": "Quản lý chi tiêu"
+            },
+            "workingNow": {
+                "title": "Đang làm việc ({count})",
+                "heading": "Đang làm việc",
+                "fallback": "Đang làm việc…",
+                "elapsedMinutes": "{minutes} phút",
+                "elapsedHours": "{hours} giờ {minutes} phút",
+                "longRun": "chạy lâu",
+                "stillGoing": "vẫn đang chạy",
+                "seeAll": "Xem tất cả lượt chạy",
+                "seeAllCount": "Xem tất cả lượt chạy ({count})",
+                "empty": "Hiện không có tác nhân nào đang làm việc.",
+                "emptyAction": "Giao việc",
+                "unknownAgent": "Một tác nhân"
+            },
+            "recentActivity": {
+                "title": "Hoạt động gần đây",
+                "openFeed": "Mở bảng tin",
+                "empty": "Chưa có gì diễn ra."
+            },
+            "block": {
+                "errorTitle": "Không thể tải {block}.",
+                "retry": "Thử lại",
+                "loading": "Đang tải",
+                "names": {
+                    "needsYou": "các mục cần bạn xử lý",
+                    "glance": "tổng quan hôm nay",
+                    "today": "lịch trình hôm nay",
+                    "thisWeek": "chi tiêu tuần này",
+                    "workingNow": "danh sách tác nhân đang làm việc",
+                    "recentActivity": "hoạt động gần đây"
+                }
+            },
+            "summaryError": {
+                "title": "Không thể tải báo cáo buổi sáng của bạn.",
+                "body": "Mọi thứ vẫn đang chạy, chỉ là màn hình này hiện không hiển thị được.",
+                "action": "Thử lại"
+            },
+            "firstRun": {
+                "title": "Chưa có gì.",
+                "body": "Khi các tác nhân của bạn bắt đầu làm việc, báo cáo buổi sáng sẽ xuất hiện ở đây: việc cần bạn xử lý, những gì đã chạy và chi phí.",
+                "action": "Thiết lập tác nhân đầu tiên của bạn"
+            },
+            "workspace": {
+                "title": "Không gian làm việc của bạn",
+                "today": "Hôm nay",
+                "all": "Tất cả"
+            },
+            "more": {
+                "title": "Xem thêm",
+                "show": "Hiện thêm",
+                "hide": "Ẩn bớt"
+            }
+        },
         "agentsChartPage": {
             "title": "Agents Chart",
             "subtitle": "How your Agents are organized — teams and reporting lines, without human members.",
