@@ -56,6 +56,15 @@ describe('AgentBudgetsClient', () => {
         expect(screen.queryByTestId('agent-budget-cap-input')).toBeNull();
     });
 
+    it('says only the owner can see the budget, with no retry, when the read was refused', () => {
+        render(<AgentBudgetsClient agentId="agent-1" initial={null} ownerOnly />);
+
+        expect(screen.getByText('readError.ownerOnly')).toBeInTheDocument();
+        expect(screen.queryByRole('button', { name: 'readError.retry' })).toBeNull();
+        expect(screen.queryByText('Spent this period')).toBeNull();
+        expect(screen.queryByTestId('agent-budget-cap-input')).toBeNull();
+    });
+
     it('shows the budget and the cap form once a retry reads it', async () => {
         getBudget.mockRejectedValueOnce(new Error('API down'));
         getBudget.mockResolvedValueOnce(initial);

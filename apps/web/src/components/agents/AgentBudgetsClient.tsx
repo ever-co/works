@@ -2,7 +2,7 @@
 
 import { useState, useTransition } from 'react';
 import { useTranslations } from 'next-intl';
-import { AlertTriangle, RefreshCw, Wallet } from 'lucide-react';
+import { AlertTriangle, Lock, RefreshCw, Wallet } from 'lucide-react';
 import { getAgentBudgetAction } from '@/app/actions/agents';
 import { Button } from '@/components/ui/button';
 import type { AgentBudgetSnapshot } from '@/lib/api/agents';
@@ -13,6 +13,8 @@ interface Props {
     agentId: string;
     /** Null when the budget could not be read (not the owner, API down). */
     initial: AgentBudgetSnapshot | null;
+    /** True when the read was refused because the viewer does not own the Agent: no retry then. */
+    ownerOnly?: boolean;
 }
 
 function formatMoney(cents: number, currency: string): string {
@@ -73,7 +75,22 @@ function BudgetReadError({ pending, onRetry }: ReadErrorProps) {
     );
 }
 
-export function AgentBudgetsClient({ agentId, initial }: Props) {
+function BudgetOwnerOnly() {
+    const t = useTranslations('dashboard.agentsPage.budgets');
+
+    return (
+        <section className="rounded-xl border border-border/60 dark:border-border-dark/60 bg-card dark:bg-card-primary-dark p-5 flex items-center gap-3">
+            <div className="shrink-0 w-9 h-9 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center">
+                <Lock className="w-4 h-4 text-primary" />
+            </div>
+            <p className="text-sm text-text-muted dark:text-text-muted-dark">
+                {t('readError.ownerOnly')}
+            </p>
+        </section>
+    );
+}
+
+export function AgentBudgetsClient({ agentId, initial, ownerOnly = false }: Props) {
     const [snapshot, setSnapshot] = useState(initial);
     const [pending, startTransition] = useTransition();
 
@@ -92,7 +109,8 @@ export function AgentBudgetsClient({ agentId, initial }: Props) {
                 <header className="flex items-center justify-between">
                     <BudgetHeading />
                 </header>
-                <BudgetReadError pending={pending} onRetry={refresh} />
+                {ownerOnly && <BudgetOwnerOnly />}
+                {!ownerOnly && <BudgetReadError pending={pending} onRetry={refresh} />}
             </div>
         );
     }
