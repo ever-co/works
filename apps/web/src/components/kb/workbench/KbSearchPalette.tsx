@@ -17,6 +17,7 @@ import {
     type KbSearchHit,
     type KbSearchResult,
 } from '@ever-works/contracts';
+import { useKbValueLabel } from '../use-kb-value-label';
 
 /**
  * EW-641 slice E — KB workbench command palette (Cmd+K / Ctrl+K).
@@ -526,6 +527,8 @@ interface ResultRowProps {
 }
 
 function ResultRow({ hit, onSelect }: ResultRowProps) {
+    const valueLabel = useKbValueLabel();
+
     return (
         <Command.Item
             data-testid="kb-workbench-search-palette-result"
@@ -545,7 +548,7 @@ function ResultRow({ hit, onSelect }: ResultRowProps) {
                     data-testid="kb-workbench-search-palette-result-class"
                     className="rounded-full bg-primary/10 px-2 py-0.5 text-[10px] uppercase tracking-wide text-primary"
                 >
-                    {hit.class}
+                    {valueLabel('type', hit.class)}
                 </span>
             </div>
             {hit.snippet ? (
