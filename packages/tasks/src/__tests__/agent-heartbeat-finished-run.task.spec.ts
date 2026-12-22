@@ -92,13 +92,11 @@ describe('agentHeartbeatTask: a second attempt that finds its run finished', () 
         computeNextHeartbeatMock.mockReturnValue(NEXT_SLOT);
 
         agents = {
-            findById: vi
-                .fn()
-                .mockResolvedValue({
-                    id: AGENT_ID,
-                    userId: OWNER,
-                    heartbeatCadence: '*/5 * * * *',
-                }),
+            findById: vi.fn().mockResolvedValue({
+                id: AGENT_ID,
+                userId: OWNER,
+                heartbeatCadence: '*/5 * * * *',
+            }),
             releaseAfterRun: vi.fn().mockResolvedValue(undefined),
             releaseAfterUncountedRun: vi.fn().mockResolvedValue(undefined),
             incrementErrorCount: vi.fn().mockResolvedValue({ paused: false }),
