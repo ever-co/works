@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { Brain, Loader2 } from 'lucide-react';
+import { useDateTimeText } from '@/components/ui/show-datetime';
 import { cn } from '@/lib/utils/cn';
 
 /**
@@ -37,12 +38,6 @@ interface Availability {
     readonly activeProvider?: { id?: string; name?: string } | null;
 }
 
-function formatWhen(iso: string): string {
-    const d = new Date(iso);
-    if (Number.isNaN(d.getTime())) return iso;
-    return d.toLocaleString();
-}
-
 export function AgentMemoryPanel({
     workId,
     compact = false,
@@ -61,6 +56,7 @@ export function AgentMemoryPanel({
     readonly compact?: boolean;
 } = {}) {
     const t = useTranslations('dashboard.memoryPage.agentMemory');
+    const dateTimeText = useDateTimeText();
     const [availability, setAvailability] = useState<Availability | null>(null);
     const [sessions, setSessions] = useState<AgentMemorySession[]>([]);
     const [loading, setLoading] = useState(true);
@@ -165,7 +161,7 @@ export function AgentMemoryPanel({
                             className="flex items-center justify-between gap-3 py-2"
                         >
                             <span className="truncate text-sm text-text dark:text-text-dark">
-                                {formatWhen(session.startedAt)}
+                                {dateTimeText(session.startedAt)}
                             </span>
                             <span className="text-xs text-text-muted dark:text-text-muted-dark shrink-0">
                                 {session.endedAt ? t('closed') : t('open')}

@@ -3,6 +3,7 @@
 import { forwardRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { Check, Copy, Pin, PinOff, RotateCcw, Trash2, Pencil, X } from 'lucide-react';
+import { SHORT_DATE, useDateTimeText, useRelativeTimeText } from '@/components/ui/show-datetime';
 import { cn } from '@/lib/utils/cn';
 import type { MemoryFactDto } from '@/lib/api/memory-facts-types';
 import { FactComposer, type FactComposerResult } from './FactComposer';
@@ -31,32 +32,6 @@ const ORIGIN_KEYS = {
     import: 'originImport',
 } as const;
 
-/** "3 days ago", in the viewer's locale. Server and client may disagree by a tick. */
-function relative(iso: string, now = Date.now()): string {
-    const then = new Date(iso).getTime();
-    if (Number.isNaN(then)) return '';
-    const seconds = Math.round((then - now) / 1000);
-    const format = new Intl.RelativeTimeFormat(undefined, { numeric: 'auto' });
-    const units: Array<[Intl.RelativeTimeFormatUnit, number]> = [
-        ['year', 365 * 24 * 3600],
-        ['month', 30 * 24 * 3600],
-        ['week', 7 * 24 * 3600],
-        ['day', 24 * 3600],
-        ['hour', 3600],
-        ['minute', 60],
-    ];
-    for (const [unit, size] of units) {
-        if (Math.abs(seconds) >= size) return format.format(Math.round(seconds / size), unit);
-    }
-    return format.format(0, 'second');
-}
-
-function shortDate(iso: string): string {
-    const date = new Date(iso);
-    if (Number.isNaN(date.getTime())) return '';
-    return date.toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
-}
-
 /**
  * One memory fact (AW-07).
  *
@@ -76,6 +51,8 @@ export const FactRow = forwardRef<HTMLDivElement, FactRowProps>(function FactRow
     ref,
 ) {
     const t = useTranslations('dashboard.memoryPage.facts');
+    const dateTimeText = useDateTimeText();
+    const relativeTimeText = useRelativeTimeText();
     const [editing, setEditing] = useState(false);
     const [copied, setCopied] = useState(false);
 
@@ -211,7 +188,7 @@ export const FactRow = forwardRef<HTMLDivElement, FactRowProps>(function FactRow
                     <span>{t(ORIGIN_KEYS[fact.origin] ?? 'originYou')}</span>
                     <span aria-hidden>·</span>
                     <time dateTime={fact.createdAt} suppressHydrationWarning>
-                        {relative(fact.createdAt)}
+                        {relativeTimeText(fact.createdAt)}
                     </time>
                     {fact.recallCount > 0 && (
                         <>
@@ -229,7 +206,9 @@ export const FactRow = forwardRef<HTMLDivElement, FactRowProps>(function FactRow
                         <>
                             <span aria-hidden>·</span>
                             <span suppressHydrationWarning>
-                                {t('restorableUntil', { date: shortDate(fact.restorableUntil) })}
+                                {t('restorableUntil', {
+                                    date: dateTimeText(fact.restorableUntil, SHORT_DATE),
+                                })}
                             </span>
                         </>
                     )}
