@@ -96,7 +96,7 @@ function RepositoryRow({
                     {label}
                 </Link>
             ) : (
-                <span className="text-foreground-muted">{label}</span>
+                <span className="text-text-muted dark:text-text-muted-dark">{label}</span>
             )}
             <InfoPopover title={helpTitle} body={helpBody} ariaLabel={helpAriaLabel} />
         </li>
