@@ -27,5 +27,4 @@ describeAreaStrings({
         'provisioning.skillWarning',
         'introduction.openAgents',
     ],
-    numericValues: {},
 });
