@@ -449,7 +449,7 @@ function OptionRow({
                     className={cn('size-1.5 shrink-0 rounded-full', opt.dotClass)}
                 />
             )}
-            <span className="flex-1 truncate">{opt.label}</span>
+            <span className="min-w-0 flex-1 break-words">{opt.label}</span>
             {selected && <CheckIcon className="size-4 shrink-0 text-gray-800 dark:text-gray-100" />}
         </div>
     );
