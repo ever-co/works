@@ -2557,10 +2557,10 @@
                 "requiresApproval": "Requires approval"
             },
             "extraRepos": {
-                "loading": "Loading repositories…",
-                "loadError": "Could not load your repositories.",
-                "empty": "No repositories in your registry yet.",
-                "emptyLink": "Add one in Settings → Repositories"
+                "loading": "リポジトリを読み込み中…",
+                "loadError": "リポジトリを読み込めませんでした。",
+                "empty": "レジストリにはまだリポジトリがありません。",
+                "emptyLink": "設定 → リポジトリで追加してください"
             },
             "proposeUpstream": {
                 "action": "Propose upstream",

@@ -2557,10 +2557,10 @@
                 "requiresApproval": "Requires approval"
             },
             "extraRepos": {
-                "loading": "Loading repositories…",
-                "loadError": "Could not load your repositories.",
-                "empty": "No repositories in your registry yet.",
-                "emptyLink": "Add one in Settings → Repositories"
+                "loading": "रिपॉज़िटरी लोड हो रही हैं…",
+                "loadError": "आपकी रिपॉज़िटरी लोड नहीं हो सकीं।",
+                "empty": "आपकी रजिस्ट्री में अभी कोई रिपॉज़िटरी नहीं है।",
+                "emptyLink": "सेटिंग्स → रिपॉज़िटरी में एक जोड़ें"
             },
             "proposeUpstream": {
                 "action": "Propose upstream",

@@ -2588,10 +2588,10 @@
                 "requiresApproval": "Requires approval"
             },
             "extraRepos": {
-                "loading": "Loading repositories…",
-                "loadError": "Could not load your repositories.",
-                "empty": "No repositories in your registry yet.",
-                "emptyLink": "Add one in Settings → Repositories"
+                "loading": "Chargement des dépôts…",
+                "loadError": "Impossible de charger vos dépôts.",
+                "empty": "Aucun dépôt dans votre registre pour l’instant.",
+                "emptyLink": "Ajoutez-en un dans Paramètres → Dépôts"
             },
             "proposeUpstream": {
                 "action": "Propose upstream",

@@ -2588,10 +2588,10 @@
                 "requiresApproval": "Requires approval"
             },
             "extraRepos": {
-                "loading": "Loading repositories…",
-                "loadError": "Could not load your repositories.",
-                "empty": "No repositories in your registry yet.",
-                "emptyLink": "Add one in Settings → Repositories"
+                "loading": "טוען מאגרים…",
+                "loadError": "לא ניתן היה לטעון את המאגרים שלך.",
+                "empty": "עדיין אין מאגרים במרשם שלך.",
+                "emptyLink": "הוסף מאגר בהגדרות ← מאגרים"
             },
             "proposeUpstream": {
                 "action": "Propose upstream",

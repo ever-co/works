@@ -2557,10 +2557,10 @@
                 "requiresApproval": "Requires approval"
             },
             "extraRepos": {
-                "loading": "Loading repositories…",
-                "loadError": "Could not load your repositories.",
-                "empty": "No repositories in your registry yet.",
-                "emptyLink": "Add one in Settings → Repositories"
+                "loading": "Загрузка репозиториев…",
+                "loadError": "Не удалось загрузить ваши репозитории.",
+                "empty": "В вашем реестре пока нет репозиториев.",
+                "emptyLink": "Добавьте его в разделе «Настройки → Репозитории»"
             },
             "proposeUpstream": {
                 "action": "Propose upstream",

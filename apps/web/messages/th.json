@@ -2557,10 +2557,10 @@
                 "requiresApproval": "Requires approval"
             },
             "extraRepos": {
-                "loading": "Loading repositories…",
-                "loadError": "Could not load your repositories.",
-                "empty": "No repositories in your registry yet.",
-                "emptyLink": "Add one in Settings → Repositories"
+                "loading": "กำลังโหลดคลังข้อมูล…",
+                "loadError": "โหลดคลังข้อมูลของคุณไม่สำเร็จ",
+                "empty": "ยังไม่มีคลังข้อมูลในรีจิสทรีของคุณ",
+                "emptyLink": "เพิ่มได้ใน การตั้งค่า → คลังข้อมูล"
             },
             "proposeUpstream": {
                 "action": "Propose upstream",

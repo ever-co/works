@@ -2557,10 +2557,10 @@
                 "requiresApproval": "Requires approval"
             },
             "extraRepos": {
-                "loading": "Loading repositories…",
-                "loadError": "Could not load your repositories.",
-                "empty": "No repositories in your registry yet.",
-                "emptyLink": "Add one in Settings → Repositories"
+                "loading": "正在加载仓库…",
+                "loadError": "无法加载您的仓库。",
+                "empty": "您的注册表中还没有仓库。",
+                "emptyLink": "在“设置 → 仓库”中添加"
             },
             "proposeUpstream": {
                 "action": "Propose upstream",

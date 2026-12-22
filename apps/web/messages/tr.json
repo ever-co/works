@@ -2557,10 +2557,10 @@
                 "requiresApproval": "Requires approval"
             },
             "extraRepos": {
-                "loading": "Loading repositories…",
-                "loadError": "Could not load your repositories.",
-                "empty": "No repositories in your registry yet.",
-                "emptyLink": "Add one in Settings → Repositories"
+                "loading": "Depolar yükleniyor…",
+                "loadError": "Depolarınız yüklenemedi.",
+                "empty": "Kayıt defterinizde henüz depo yok.",
+                "emptyLink": "Ayarlar → Depolar bölümünden bir tane ekleyin"
             },
             "proposeUpstream": {
                 "action": "Propose upstream",

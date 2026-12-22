@@ -2588,10 +2588,10 @@
                 "requiresApproval": "Requires approval"
             },
             "extraRepos": {
-                "loading": "Loading repositories…",
-                "loadError": "Could not load your repositories.",
-                "empty": "No repositories in your registry yet.",
-                "emptyLink": "Add one in Settings → Repositories"
+                "loading": "Зареждане на хранилищата…",
+                "loadError": "Хранилищата ви не можаха да се заредят.",
+                "empty": "Във вашия регистър все още няма хранилища.",
+                "emptyLink": "Добавете от Настройки → Хранилища"
             },
             "proposeUpstream": {
                 "action": "Propose upstream",

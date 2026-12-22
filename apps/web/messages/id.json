@@ -2557,10 +2557,10 @@
                 "requiresApproval": "Requires approval"
             },
             "extraRepos": {
-                "loading": "Loading repositories…",
-                "loadError": "Could not load your repositories.",
-                "empty": "No repositories in your registry yet.",
-                "emptyLink": "Add one in Settings → Repositories"
+                "loading": "Memuat repositori…",
+                "loadError": "Tidak dapat memuat repositori Anda.",
+                "empty": "Belum ada repositori di registri Anda.",
+                "emptyLink": "Tambahkan satu di Pengaturan → Repositori"
             },
             "proposeUpstream": {
                 "action": "Propose upstream",

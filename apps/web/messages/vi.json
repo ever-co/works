@@ -2557,10 +2557,10 @@
                 "requiresApproval": "Requires approval"
             },
             "extraRepos": {
-                "loading": "Loading repositories…",
-                "loadError": "Could not load your repositories.",
-                "empty": "No repositories in your registry yet.",
-                "emptyLink": "Add one in Settings → Repositories"
+                "loading": "Đang tải kho lưu trữ…",
+                "loadError": "Không thể tải các kho lưu trữ của bạn.",
+                "empty": "Danh mục của bạn chưa có kho lưu trữ nào.",
+                "emptyLink": "Thêm trong Cài đặt → Kho lưu trữ"
             },
             "proposeUpstream": {
                 "action": "Propose upstream",
