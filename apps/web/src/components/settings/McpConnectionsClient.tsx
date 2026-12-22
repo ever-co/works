@@ -29,6 +29,7 @@ import {
     sendsCredentialsUnencrypted,
     type HealthTone,
 } from './mcp-connection-health.shared';
+import { useDateTimeText } from '@/components/ui/show-datetime';
 
 /** Pill colours per health tone — the palette the row's other status text already uses. */
 const HEALTH_TONE_CLASS: Record<HealthTone, string> = {
@@ -63,6 +64,7 @@ interface TestState {
  */
 export function McpConnectionsClient({ initial }: Props) {
     const t = useTranslations('dashboard.settings.connections');
+    const dateTimeText = useDateTimeText();
     const [rows, setRows] = useState(initial);
     const [showForm, setShowForm] = useState(false);
     const [pending, startTransition] = useTransition();
@@ -362,9 +364,7 @@ export function McpConnectionsClient({ initial }: Props) {
                                             <span className="inline-flex items-center gap-1 text-success">
                                                 <CheckCircle2 className="w-3 h-3" />
                                                 {t('lastConnected', {
-                                                    date: new Date(
-                                                        row.lastConnectedAt,
-                                                    ).toLocaleString(),
+                                                    date: dateTimeText(row.lastConnectedAt),
                                                 })}
                                             </span>
                                         )}

@@ -61,7 +61,7 @@ function formatTokens(tokens?: number | null) {
         return `${(tokens / 1_000).toFixed(1)}K`;
     }
 
-    return tokens.toLocaleString();
+    return String(tokens);
 }
 
 function formatCost(cost?: number | null) {

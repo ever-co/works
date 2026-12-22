@@ -11,6 +11,7 @@ const { workSelectProps } = vi.hoisted(() => ({ workSelectProps: vi.fn() }));
 
 vi.mock('next-intl', () => ({
     useTranslations: () => (key: string) => key,
+    useLocale: () => 'en',
 }));
 vi.mock('@/i18n/navigation', () => ({
     useRouter: () => ({ push: vi.fn(), refresh: vi.fn() }),

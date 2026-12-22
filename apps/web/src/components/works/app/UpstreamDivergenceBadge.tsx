@@ -2,6 +2,7 @@
 
 import { useTranslations } from 'next-intl';
 import type { AppUpstreamDivergenceView } from '@ever-works/contracts';
+import { useRelativeTimeText } from '@/components/ui/show-datetime';
 
 /**
  * APW-02 T30 — the divergence line of the Upstream card (plan §5.2,
@@ -93,42 +94,18 @@ export function upstreamDivergenceMessage(
 }
 
 /**
- * `{ago}` for `Checked {ago}` (spec §6.1, `spec.md:505`).
- *
- * Provisional seam — **localisation of `{ago}`**: the plan fixes one leaf,
- * `appUpstream.checkedAgo`, with a `{ago}` parameter (`plan.md:857`) and names no
- * unit vocabulary, and `apps/web` has no relative-time formatter in use
- * anywhere (`useFormatter` has no caller). Until a unit-leaf set lands, the age
- * is the English sentence spec §6.1 shows verbatim — "Checked 6 minutes ago" —
- * and the leaf stays the single translation point for the sentence around it.
+ * `{ago}` for `Checked {ago}` or `Last synced {ago}`, counted from the clock the card keeps. That clock
+ * can be older than a reading that just came in, which then counts as now, never as the future.
  */
-export function formatUpstreamAge(computedAt: string, now: number): string {
-    const at = Date.parse(computedAt);
-    if (Number.isNaN(at)) {
-        return 'recently';
-    }
-
-    const elapsedMs = Math.max(0, now - at);
-    const minutes = Math.floor(elapsedMs / 60_000);
-
-    if (minutes < 1) {
-        return 'just now';
-    }
-    if (minutes < 60) {
-        return `${minutes} ${minutes === 1 ? 'minute' : 'minutes'} ago`;
-    }
-
-    const hours = Math.floor(minutes / 60);
-    if (hours < 24) {
-        return `${hours} ${hours === 1 ? 'hour' : 'hours'} ago`;
-    }
-
-    const days = Math.floor(hours / 24);
-    return `${days} ${days === 1 ? 'day' : 'days'} ago`;
+export function useUpstreamAgeText() {
+    const relativeTimeText = useRelativeTimeText();
+    return (at: string, now: number): string =>
+        relativeTimeText(Math.min(Date.parse(at), now), now);
 }
 
 export function UpstreamDivergenceBadge({ divergence, now }: UpstreamDivergenceBadgeProps) {
     const t = useTranslations('dashboard.workDetail.appUpstream');
+    const upstreamAgeText = useUpstreamAgeText();
     const message = upstreamDivergenceMessage(divergence);
 
     return (
@@ -141,7 +118,7 @@ export function UpstreamDivergenceBadge({ divergence, now }: UpstreamDivergenceB
             </span>
             {divergence && (
                 <span className="ml-2 text-xs text-text-muted dark:text-text-muted-dark">
-                    {t('checkedAgo', { ago: formatUpstreamAge(divergence.computedAt, now) })}
+                    {t('checkedAgo', { ago: upstreamAgeText(divergence.computedAt, now) })}
                 </span>
             )}
         </p>

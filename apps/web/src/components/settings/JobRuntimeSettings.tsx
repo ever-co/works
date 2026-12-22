@@ -34,6 +34,7 @@ import {
     rotateJobRuntimeAction,
     upsertJobRuntimeConfigAction,
 } from '@/app/actions/settings/job-runtime';
+import { useDateTimeText } from '@/components/ui/show-datetime';
 
 interface JobRuntimeSettingsProps {
     initialConfig: TenantJobRuntimeConfigResponse;
@@ -65,21 +66,6 @@ const MODE_OPTIONS: { value: TenantJobRuntimeMode; labelKey: string }[] = [
     { value: 'override', labelKey: 'mode.override' },
 ];
 
-function formatTimestamp(value: string | null): string {
-    if (!value) return '-';
-    try {
-        return new Date(value).toLocaleString(undefined, {
-            year: 'numeric',
-            month: 'short',
-            day: 'numeric',
-            hour: '2-digit',
-            minute: '2-digit',
-        });
-    } catch {
-        return value;
-    }
-}
-
 /**
  * EW-742 P2.1 — tenant admin UI for the job-runtime overlay.
  *
@@ -105,6 +91,7 @@ export function JobRuntimeSettings({
     loadError,
 }: JobRuntimeSettingsProps) {
     const t = useTranslations('dashboard.settings.jobRuntime');
+    const dateTimeText = useDateTimeText();
     const [config, setConfig] = useState<TenantJobRuntimeConfigResponse>(initialConfig);
 
     // EW-742 P5 (T34) — derive picker options from the operator
@@ -317,7 +304,7 @@ export function JobRuntimeSettings({
                             : t('readout.noCredentials')
                     }
                 />
-                <Readout label={t('readout.updatedAt')} value={formatTimestamp(config.updatedAt)} />
+                <Readout label={t('readout.updatedAt')} value={dateTimeText(config.updatedAt)} />
                 <Readout
                     label={t('readout.enabled')}
                     value={config.enabled ? t('readout.yes') : t('readout.no')}

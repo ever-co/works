@@ -17,6 +17,7 @@ import {
     Zap,
     Check,
 } from 'lucide-react';
+import { SHORT_DATE, useDateTimeText } from '@/components/ui/show-datetime';
 import { cn } from '@/lib/utils/cn';
 import { Button } from '@/components/ui/button';
 import { Select } from '@/components/ui/select';
@@ -124,16 +125,6 @@ const STATUS_TONE_CLASSES: Record<ReturnType<typeof subscriptionStatusTone>, str
 };
 
 /** `Aug 12, 2026`, or null when the provider gave us no period end. */
-function formatPeriodDate(value: string | null): string | null {
-    if (!value) {
-        return null;
-    }
-    const date = new Date(value);
-    return Number.isNaN(date.getTime())
-        ? null
-        : date.toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
-}
-
 function SectionCard({
     icon: Icon,
     title,
@@ -269,6 +260,7 @@ export function BillingSettings({
     initialSeats = null,
 }: BillingSettingsProps) {
     const t = useTranslations('dashboard.settings.billing');
+    const dateTimeText = useDateTimeText();
     const [isPending, startTransition] = useTransition();
 
     const subscriptionsEnabled = initialPlans?.enabled ?? initialPlan?.enabled ?? false;
@@ -345,7 +337,11 @@ export function BillingSettings({
         payg && Number.isFinite(paygCapNumber) && paygCapNumber > 0
             ? estimatePaygCents(paygCapNumber, payg.tiers)
             : null;
-    const paygPeriodEndLabel = formatPeriodDate(payg?.periodEnd ?? null);
+    const periodDateText = (value: string | null | undefined): string | null => {
+        if (!value) return null;
+        return dateTimeText(value, SHORT_DATE);
+    };
+    const paygPeriodEndLabel = periodDateText(payg?.periodEnd);
 
     const handleSavePayg = useCallback(async () => {
         setPaygSaving(true);
@@ -426,7 +422,7 @@ export function BillingSettings({
     const showCancel = canCancelSubscription(overviewWithLiveSubscription, paymentsEnabled);
     const showResume = canResumeSubscription(overviewWithLiveSubscription, paymentsEnabled);
     const statusToneClass = STATUS_TONE_CLASSES[subscriptionStatusTone(subscription.status)];
-    const periodEndLabel = formatPeriodDate(subscription.currentPeriodEnd);
+    const periodEndLabel = periodDateText(subscription.currentPeriodEnd);
     // Already subscribed ⇒ a second recurring checkout would 409 on the server (billing A1), so
     // the paid cards route to the billing portal and the cycle toggle / Members count are hidden.
     const subscribedRecurring =
@@ -1547,10 +1543,7 @@ export function BillingSettings({
                                             {invoice.number ?? '—'}
                                         </td>
                                         <td className="py-2 pr-4 whitespace-nowrap text-text-muted dark:text-text-muted-dark">
-                                            {new Date(invoice.issuedAt).toLocaleDateString(
-                                                undefined,
-                                                { year: 'numeric', month: 'short', day: 'numeric' },
-                                            )}
+                                            {dateTimeText(invoice.issuedAt, SHORT_DATE)}
                                         </td>
                                         <td className="py-2 pr-4">
                                             <span
@@ -1663,14 +1656,7 @@ export function BillingSettings({
                                         className="border-b border-border/60 dark:border-border-dark/60 last:border-0"
                                     >
                                         <td className="py-2 pr-4 whitespace-nowrap text-text-muted dark:text-text-muted-dark">
-                                            {new Date(entry.createdAt).toLocaleDateString(
-                                                undefined,
-                                                {
-                                                    year: 'numeric',
-                                                    month: 'short',
-                                                    day: 'numeric',
-                                                },
-                                            )}
+                                            {dateTimeText(entry.createdAt, SHORT_DATE)}
                                         </td>
                                         <td className="py-2 pr-4">
                                             <span
