@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import { NextIntlClientProvider } from 'next-intl';
 import type { ReactElement, ReactNode } from 'react';
@@ -59,6 +59,10 @@ function renderInGerman(node: ReactElement) {
 }
 
 describe('the dates on a German Task', () => {
+    afterEach(() => {
+        vi.unstubAllEnvs();
+    });
+
     it('shows the due date, with the time in the tooltip', () => {
         renderInGerman(<TaskDueChip task={{ dueAt: NOON, status: 'done' }} />);
         const chip = screen.getByTestId('task-due-chip');
@@ -71,6 +75,17 @@ describe('the dates on a German Task', () => {
         const dates = container.textContent.match(EACH_GERMAN_DATE_AND_TIME);
         expect(dates).toHaveLength(2);
         expect(container).toHaveTextContent('1. Aug. 2026');
+    });
+
+    it.each([
+        ['UTC', '2026-12-31T23:59:59.999Z'],
+        ['America/New_York', '2027-01-01T04:59:59.999Z'],
+        ['Unknown/Zone', '2026-12-31T23:59:59.999Z'],
+    ])('ends on the day that was chosen in %s, also for a visitor in Berlin', (zone, endsAt) => {
+        vi.stubEnv('TZ', 'Europe/Berlin');
+        const task = { ...RECURRING_TASK, recurrenceTimezone: zone, recurrenceEndsAt: endsAt };
+        const { container } = renderInGerman(<TaskRecurringSection task={task} />);
+        expect(container).toHaveTextContent('31. Dez. 2026');
     });
 
     it('shows when each run started', () => {
