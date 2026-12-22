@@ -35,6 +35,9 @@ const UNCOUNTED_HEARTBEAT_RESULTS: ReadonlySet<AgentRunExecuteResult['status']> 
     'interrupted',
 ]);
 
+const LATER_CLAIM_SKIP_MESSAGE =
+    'superseded: a later heartbeat or "Run now" of this Agent is already queued or running, so this run did not start';
+
 interface HeartbeatAgent {
     id: string;
     userId: string;
@@ -74,7 +77,7 @@ async function pauseForLostSchedule(
 /**
  * True when a later heartbeat or "Run now" claimed the Agent of this run.
  * That happens once the dispatcher's stuck sweep gave up on this run and it
- * still reached its end. Releasing the Agent then ended the later claim
+ * still reached its end, or starts only now. Releasing the Agent then ended the later claim
  * early: the Agent read `active` while that run worked, and its next slot
  * started another run beside it. An API older than this worker cannot answer
  * the question; the release then goes ahead as it always did.
@@ -247,6 +250,20 @@ export const agentHeartbeatTask = task<'agent-heartbeat', AgentHeartbeatPayload>
                     tenantId: agent.tenantId ?? null,
                     organizationId: agent.organizationId ?? null,
                 });
+            }
+
+            // A run that starts after its Agent was claimed again would run a
+            // second heartbeat beside the later one: it ends here instead,
+            // before any model call, and leaves the Agent to that claim.
+            const startedLate = await claimedAgain(runs, run.id);
+            if (startedLate) {
+                await runs.markFailed(run.id, LATER_CLAIM_SKIP_MESSAGE);
+                return {
+                    status: 'skipped',
+                    reason: 'later-claim-running',
+                    agentId: agent.id,
+                    runId: run.id,
+                };
             }
 
             const claimed = await runs.markStarted(run.id, ctx?.run?.id ?? null);

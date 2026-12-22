@@ -146,18 +146,21 @@ describe('agentHeartbeatTask: a run whose Agent was claimed again', () => {
     }
 
     it.each(['dispatched', 'dispatch-failed', 'budget-blocked', 'cancelled'])(
-        'leaves the Agent to the later claim when a %s run ends',
+        'leaves the Agent to a claim made during the run when a %s run ends',
         async (status) => {
+            runs.hasLaterClaimInFlight.mockResolvedValueOnce(false);
             runner.execute.mockResolvedValueOnce({ status });
 
             await registeredConfig.run(payload, params);
 
+            expect(runner.execute).toHaveBeenCalledTimes(1);
             expect(runs.hasLaterClaimInFlight).toHaveBeenCalledWith(RUN_ID);
             expectAgentLeftAlone();
         },
     );
 
     it('does not stop the Agent for its lost schedule while the later claim holds it', async () => {
+        runs.hasLaterClaimInFlight.mockResolvedValueOnce(false);
         computeNextHeartbeatMock.mockReturnValue(null);
 
         await registeredConfig.run(payload, params);
@@ -179,7 +182,7 @@ describe('agentHeartbeatTask: a run whose Agent was claimed again', () => {
     );
 
     it('still releases the Agent when no later claim holds it', async () => {
-        runs.hasLaterClaimInFlight.mockResolvedValueOnce(false);
+        runs.hasLaterClaimInFlight.mockResolvedValue(false);
 
         await registeredConfig.run(payload, params);
 
@@ -187,7 +190,7 @@ describe('agentHeartbeatTask: a run whose Agent was claimed again', () => {
     });
 
     it('releases the Agent as before when the API cannot answer', async () => {
-        runs.hasLaterClaimInFlight.mockRejectedValueOnce(new Error('Unknown remote method'));
+        runs.hasLaterClaimInFlight.mockRejectedValue(new Error('Unknown remote method'));
 
         await registeredConfig.run(payload, params);
 
@@ -208,5 +211,62 @@ describe('agentHeartbeatTask: a run whose Agent was claimed again', () => {
 
         expect(agents.incrementErrorCount).toHaveBeenCalledWith(AGENT_ID, NEXT_SLOT);
         expect(runs.markFailed).toHaveBeenCalledWith(RUN_ID, 'worker lost');
+    });
+
+    describe('a run that starts after a later claim', () => {
+        it('ends its own run without calling a model and leaves the Agent alone', async () => {
+            runs.findById.mockResolvedValueOnce({
+                id: RUN_ID,
+                agentId: AGENT_ID,
+                status: 'queued',
+            });
+
+            const result = await registeredConfig.run(payload, params);
+
+            expect(runner.execute).not.toHaveBeenCalled();
+            expect(runs.markStarted).not.toHaveBeenCalled();
+            expect(runs.markFailed).toHaveBeenCalledWith(
+                RUN_ID,
+                expect.stringContaining('a later heartbeat or "Run now" of this Agent'),
+            );
+            expect(result).toEqual(
+                expect.objectContaining({ status: 'skipped', reason: 'later-claim-running' }),
+            );
+            expectAgentLeftAlone();
+        });
+
+        it('still executes a first start when no later claim exists', async () => {
+            runs.findById.mockResolvedValueOnce({
+                id: RUN_ID,
+                agentId: AGENT_ID,
+                status: 'queued',
+            });
+            runs.hasLaterClaimInFlight.mockResolvedValue(false);
+
+            await registeredConfig.run(payload, params);
+
+            expect(runs.markStarted).toHaveBeenCalledWith(RUN_ID, 'run_abc');
+            expect(runner.execute).toHaveBeenCalledTimes(1);
+            expect(runs.markFailed).not.toHaveBeenCalled();
+        });
+
+        it('still executes a retry of the same run, which is never later than itself', async () => {
+            runs.hasLaterClaimInFlight.mockResolvedValue(false);
+
+            await registeredConfig.run(payload, params);
+
+            expect(runs.hasLaterClaimInFlight).toHaveBeenCalledWith(RUN_ID);
+            expect(runner.execute).toHaveBeenCalledTimes(1);
+            expect(runs.markFailed).not.toHaveBeenCalled();
+        });
+
+        it('runs as today when the API cannot answer', async () => {
+            runs.hasLaterClaimInFlight.mockRejectedValue(new Error('Unknown remote method'));
+
+            await registeredConfig.run(payload, params);
+
+            expect(runner.execute).toHaveBeenCalledTimes(1);
+            expect(agents.releaseAfterRun).toHaveBeenCalledWith(AGENT_ID, NEXT_SLOT, 'completed');
+        });
     });
 });
