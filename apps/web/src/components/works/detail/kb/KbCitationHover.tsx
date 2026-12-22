@@ -289,7 +289,7 @@ export function KbCitationHover({
                                 <a
                                     href={docHref}
                                     data-testid="kb-citation-popover-link"
-                                    className="text-link dark:text-link-dark mt-2 inline-block text-[11px] hover:underline"
+                                    className="text-primary dark:text-primary-dark mt-2 inline-block text-[11px] hover:underline"
                                 >
                                     {t('open')}
                                 </a>

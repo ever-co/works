@@ -120,7 +120,7 @@ function NotificationItem({
                             })}
                         </span>
                         {notification.actionUrl && notification.actionLabel && (
-                            <span className="text-xs font-medium text-primary dark:text-primary-light">
+                            <span className="text-xs font-medium text-primary dark:text-primary-dark">
                                 {notification.actionLabel} &rarr;
                             </span>
                         )}
@@ -343,7 +343,7 @@ export function NotificationDropdown({ className }: NotificationDropdownProps) {
                         {unreadCount > 0 && (
                             <button
                                 onClick={handleMarkAllAsRead}
-                                className="text-xs text-primary dark:text-primary-light hover:underline"
+                                className="text-xs text-primary dark:text-primary-dark hover:underline"
                             >
                                 Mark all as read
                             </button>
@@ -389,7 +389,7 @@ export function NotificationDropdown({ className }: NotificationDropdownProps) {
                                 e.preventDefault();
                                 handleNavigate(ROUTES.DASHBOARD_SETTINGS_NOTIFICATIONS);
                             }}
-                            className="text-xs text-primary dark:text-primary-light hover:underline"
+                            className="text-xs text-primary dark:text-primary-dark hover:underline"
                         >
                             {t('notifications.settingsLink')}
                         </a>
