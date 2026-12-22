@@ -793,6 +793,7 @@ function MemoryRow({
     orgLabel: string;
 }) {
     const t = useTranslations('dashboard.memoryPage');
+    const valueLabel = useKbValueLabel();
     const dateTimeText = useDateTimeText();
     const consolidation = doc.consolidation ?? null;
     const isSuperseded = consolidation?.state === 'superseded';
@@ -821,7 +822,7 @@ function MemoryRow({
                         {doc.title}
                     </span>
                     <span className="inline-flex items-center rounded border border-card-border dark:border-white/9 px-1.5 py-0.5 text-[10px] uppercase tracking-wide text-text-muted dark:text-text-muted-dark">
-                        {doc.class}
+                        {valueLabel('type', doc.class)}
                     </span>
                     {isPromoted && (
                         <span

@@ -19,6 +19,7 @@ import {
     type KbLibrarySort,
 } from '@ever-works/contracts';
 import { Link } from '@/i18n/navigation';
+import { useKbValueLabel } from '@/components/kb/use-kb-value-label';
 import { ROUTES } from '@/lib/constants';
 import { cn } from '@/lib/utils/cn';
 import { useWorkspaceScope } from '@/lib/hooks/use-workspace-scope';
@@ -80,6 +81,7 @@ function readStoredSort(): KbLibrarySort {
  */
 export function LibraryPanel({ initial, works = [] }: LibraryPanelProps) {
     const t = useTranslations('dashboard.memoryPage.library');
+    const valueLabel = useKbValueLabel();
     const workspace = useWorkspaceScope();
     const inOrganization = workspace?.kind === 'organization';
 
@@ -706,7 +708,7 @@ export function LibraryPanel({ initial, works = [] }: LibraryPanelProps) {
                                     <option value="">{t('filterClassAll')}</option>
                                     {KB_DOCUMENT_CLASSES.map((cls) => (
                                         <option key={cls} value={cls}>
-                                            {cls}
+                                            {valueLabel('type', cls)}
                                         </option>
                                     ))}
                                 </select>
