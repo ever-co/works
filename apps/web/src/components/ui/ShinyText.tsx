@@ -19,7 +19,28 @@ interface ShinyTextProps {
     className?: string;
 }
 
+/**
+ * Letters that join or stack (Arabic, Hebrew, Devanagari, Thai...) cannot sit in
+ * one box each: they lose their shapes, and right-to-left text runs backwards
+ * ("27" reads "72"). Characters outside the basic plane would be cut in half.
+ */
+const NOT_SPLITTABLE =
+    /[\u0300-\u036F\u0590-\u08FF\u0900-\u0DFF\u0E00-\u0EFF\u1000-\u109F\u200C-\u200D\uFB1D-\uFDFF\uFE70-\uFEFF\uD800-\uDFFF]/;
+
+function shinesLetterByLetter(text: string): boolean {
+    return !NOT_SPLITTABLE.test(text);
+}
+
 export function ShinyText({ text, stagger = 0.06, duration = 1.8, className }: ShinyTextProps) {
+    if (!shinesLetterByLetter(text)) {
+        return (
+            <span className={className}>
+                <span className="shiny-letter" style={{ animationDuration: `${duration}s` }}>
+                    {text}
+                </span>
+            </span>
+        );
+    }
     return (
         <span className={className} aria-label={text}>
             {text.split('').map((char, i) => (

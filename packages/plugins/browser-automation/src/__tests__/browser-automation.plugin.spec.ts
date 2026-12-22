@@ -275,6 +275,19 @@ describe('plugin shape', () => {
 		expect(plugin.settingsSchema.properties?.headless).toBeDefined();
 	});
 
+	it('labels each sub-resource policy the way its description names it', () => {
+		const { plugin } = makePlugin();
+		const policy = plugin.settingsSchema.properties?.subresourcePolicy;
+
+		expect(policy?.enum).toEqual(['public-only', 'allowlist']);
+		expect(policy?.oneOf).toEqual([
+			{ const: 'public-only', title: 'Any public host' },
+			{ const: 'allowlist', title: 'Allowlisted hosts only' }
+		]);
+		expect(policy?.description).toContain('"Any public host"');
+		expect(policy?.description).toContain('"Allowlisted hosts only"');
+	});
+
 	it('reports a manifest that matches the instance', () => {
 		const { plugin } = makePlugin();
 		const manifest = plugin.getManifest();

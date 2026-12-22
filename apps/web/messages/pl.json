@@ -699,7 +699,7 @@
             "title": "Inbox",
             "subtitle": "Questions, approvals and notices your agents and works sent you.",
             "unreadCount": "{count} unread",
-            "unreadDot": "Unread",
+            "unreadDot": "Nieprzeczytane",
             "tabs": {
                 "active": "Active",
                 "archived": "Archived"
@@ -1145,9 +1145,11 @@
                 "budgets": "Budżety",
                 "settings": "Ustawienia",
                 "terminal": "Terminal",
-                "collaborators": "Collaborators",
-                "mcpServers": "MCP Servers",
-                "capabilities": "Możliwości"
+                "collaborators": "Współpracownicy",
+                "mcpServers": "Serwery MCP",
+                "capabilities": "Możliwości",
+                "computer": "Komputer",
+                "inbox": "Skrzynka odbiorcza"
             },
             "newDialog": {
                 "title": "Nowy Agent",
@@ -1185,6 +1187,7 @@
                     "runAlreadyStarting": "Uruchomienie tego agenta już się rozpoczyna.",
                     "runBusy": "Trwa teraz zbyt wiele uruchomień. Spróbuj ponownie za chwilę.",
                     "runFailed": "Nie udało się rozpocząć uruchomienia. Spróbuj ponownie.",
+                    "runRefused": "Nie udało się rozpocząć uruchomienia. Sprawdź, czy agent jest aktywny, i przeczytaj komunikaty u góry strony.",
                     "runReasonPaused": "Wznów agenta, aby uruchomić go teraz.",
                     "runReasonDraft": "Aktywuj agenta, aby uruchomić go teraz.",
                     "runReasonRunning": "Trwa uruchomienie. Śledź je na karcie Aktywność.",
@@ -1235,6 +1238,16 @@
                 "saveSuccess": "Bariery zapisane",
                 "saveError": "Nie udało się zapisać barier",
                 "resetSuccess": "Przywrócono domyślne bariery"
+            },
+            "budgets": {
+                "capLabel": "{interval, select, hour {Limit godzinowy} day {Limit dzienny} week {Limit tygodniowy} other {Limit miesięczny}} ({currency})",
+                "capHint": "Uruchomienia rozpoczęte po tym, jak wydatki tego agenta osiągną limit, są zatrzymywane do początku następnego okresu.",
+                "saveCap": "Zapisz limit",
+                "removeCap": "Usuń limit",
+                "capInvalid": "Wpisz kwotę 0 lub większą, na przykład 50.00.",
+                "capSaved": "Limit wydatków zapisany",
+                "capRemoved": "Limit wydatków usunięty",
+                "capSaveFailed": "Nie udało się zapisać limitu wydatków. Spróbuj ponownie."
             },
             "scorecard": {
                 "title": "Scorecard",
@@ -1630,6 +1643,9 @@
                 "browse": "Przeglądaj",
                 "uploading": "Wysyłanie…",
                 "detach": "Odłącz",
+                "openFile": "Otwórz {filename}",
+                "detachFile": "Odłącz {filename}",
+                "detachFailed": "Odłączanie nie powiodło się",
                 "attachmentsWorkOnly": "Załączniki są dostępne tylko w zadaniach powiązanych z Work. Wybierz Work w panelu Szczegóły, aby dołączać pliki.",
                 "workNone": "Brak Work (Workspace)",
                 "workPlaceholder": "Wybierz Work…",
@@ -1936,8 +1952,8 @@
                 "buildLogs": "Build logs",
                 "deployment": "Deployment #{number}",
                 "deploymentUnnumbered": "Deployment",
-                "openBuilds": "Builds",
-                "openDeployments": "Deployments",
+                "openBuilds": "Kompilacje",
+                "openDeployments": "Wdrożenia",
                 "liveAt": "Live at {url}",
                 "chipMerged": "Merged ✓ · Waiting for a build",
                 "chipBuilding": "Build ⟳",
@@ -1999,19 +2015,19 @@
                 "openFixTask": "Open the fix Task"
             },
             "cost": {
-                "sectionTitle": "Cost",
-                "loading": "Loading cost…",
-                "unavailable": "Cost could not be read.",
-                "runs": "Runs {count} · {amount}",
-                "builds": "Builds {count} · {minutes} runner minutes ({payer})",
-                "paidByGithub": "Paid by your GitHub account",
-                "paidByEverWorks": "Billed to your workspace",
-                "unknown": "unknown",
-                "total": "Total {amount}",
-                "noRuns": "No runs yet.",
-                "runLabel": "Run {id}",
-                "receipt": "Receipt",
-                "runsTruncated": "Showing the newest {count} runs.",
+                "sectionTitle": "Koszt",
+                "loading": "Wczytywanie kosztu…",
+                "unavailable": "Nie udało się odczytać kosztu.",
+                "runs": "Uruchomienia {count} · {amount}",
+                "builds": "Kompilacje {count} · minuty runnera: {minutes} ({payer})",
+                "paidByGithub": "opłacane z twojego konta GitHub",
+                "paidByEverWorks": "rozliczane w twoim obszarze roboczym",
+                "unknown": "nieznane",
+                "total": "Łącznie {amount}",
+                "noRuns": "Brak uruchomień.",
+                "runLabel": "Uruchomienie {id}",
+                "receipt": "Potwierdzenie",
+                "runsTruncated": "Wyświetlane są najnowsze uruchomienia: {count}.",
                 "containment": {
                     "title": "Containment",
                     "lastRun": "Latest Fleet run on {node}",
@@ -2462,7 +2478,7 @@
                 "openCap": "Limit otwartych zadań na Work",
                 "appliesTo": "Dotyczy Works dołączonych jako „Ulepsza” lub „Obsługuje”.",
                 "noAppWork": "Dołącz App Work lub Repository Work jako „Ulepsza” lub „Obsługuje”, aby zapisywać w nim zadania.",
-                "repoIsolationOff": "Opcja „Task isolation” jest wyłączona w dołączonym Repository Work, więc nie są w nim zapisywane żadne zadania. Włącz „Task isolation” w ustawieniach tego Work.",
+                "repoIsolationOff": "Opcja „Izolacja Zadań” jest wyłączona w dołączonym Repository Work, więc nie są w nim zapisywane żadne zadania. Włącz „Izolacja Zadań” w ustawieniach tego Work.",
                 "repoAgentCannotOpenPullRequests": "Agent, który wykonywałby zadania w dołączonym Repository Work, nie może commitować i otwierać pull requestów, więc nie są w nim zapisywane żadne zadania. Wybierz dla wyjścia zadań tej misji agenta z oboma uprawnieniami albo nadaj je agentowi tego Work.",
                 "repoAllowsAgentMerge": "Zasady scalania dołączonego Repository Work pozwalają agentom scalać własne pull requesty, więc ta misja nie zapisuje w nim zadań. Wyłącz scalanie przez agentów dla tego Work, aby misja mogła tam zapisywać zadania.",
                 "tasksOnWorks": "Zadania w dołączonych Works",
@@ -3653,7 +3669,85 @@
                     "copyError": "Nie udało się skopiować do schowka"
                 },
                 "integration": {
-                    "ownerOnly": "Klucze integracji może tworzyć tylko właściciel obszaru roboczego lub administrator organizacji. Administrator zarządza kluczami, które sam utworzył."
+                    "title": "Klucze integracji",
+                    "subtitle": "Klucze dla innych systemów, takich jak Ever Gauzy. Każdy klucz jest przypisany do organizacji, ma tylko przyznane przez Ciebie zakresy i nigdy nie może zarządzać kluczami, Twoim kontem ani rozliczeniami.",
+                    "create": "Nowy klucz integracji",
+                    "empty": "Brak kluczy integracji.",
+                    "ownerOnly": "Klucze integracji może tworzyć tylko właściciel obszaru roboczego lub administrator organizacji. Administrator zarządza kluczami, które sam utworzył.",
+                    "kinds": {
+                        "ever-gauzy": "Ever Gauzy",
+                        "ever-si": "Ever SI",
+                        "generic": "Integracja"
+                    },
+                    "columns": {
+                        "name": "Nazwa",
+                        "key": "Klucz",
+                        "pins": "Organizacje",
+                        "scopes": "Zakresy",
+                        "lastUsed": "Ostatnio używany",
+                        "actions": "Akcje"
+                    },
+                    "scopeCount": "{count, plural, one {# zakres} few {# zakresy} many {# zakresów} other {# zakresu}}",
+                    "graceUntil": "Poprzedni klucz działa do {date}",
+                    "dialog": {
+                        "title": "Nowy klucz integracji",
+                        "nameLabel": "Nazwa",
+                        "namePlaceholder": "np. Ever Gauzy dla Acme",
+                        "descriptionLabel": "Opis (opcjonalnie)",
+                        "presetLabel": "Ustawienie wstępne",
+                        "presets": {
+                            "ever-gauzy": "Ever Gauzy",
+                            "custom": "Niestandardowe"
+                        },
+                        "presetHint": "Ustawienie wstępne Ever Gauzy przyznaje wszystkie zakresy oprócz tworzenia organizacji (org:write) i wysyłania e-maili (email:write). Zaznacz te dwa tylko wtedy, gdy ich potrzebujesz.",
+                        "organizationsLabel": "Organizacje",
+                        "organizationsHint": "Klucz działa tylko w wybranych przez Ciebie organizacjach.",
+                        "noOrganizations": "Najpierw utwórz organizację: klucze integracji są przypisane do organizacji.",
+                        "scopesLabel": "Zakresy",
+                        "expirationLabel": "Ważność",
+                        "createButton": "Utwórz klucz",
+                        "cancel": "Anuluj",
+                        "keyCreated": "Klucz integracji utworzony",
+                        "keyWarning": "Skopiuj ten klucz teraz i wklej go w drugim systemie. Nie będziesz mógł go ponownie zobaczyć.",
+                        "copy": "Kopiuj do schowka",
+                        "copied": "Skopiowano!",
+                        "done": "Gotowe"
+                    },
+                    "rotate": {
+                        "action": "Zmień",
+                        "title": "Zmień klucz integracji",
+                        "description": "Nowy sekret zastąpi obecny dla \"{name}\". Obecny sekret działa nadal przez okres przejściowy, więc możesz zaktualizować drugi system bez przerwy w działaniu.",
+                        "graceLabel": "Okres przejściowy",
+                        "grace": {
+                            "0": "Brak (wyłącz stary sekret od razu)",
+                            "1": "1 godzina",
+                            "24": "24 godziny",
+                            "72": "3 dni",
+                            "168": "7 dni"
+                        },
+                        "confirm": "Zmień",
+                        "cancel": "Anuluj",
+                        "rotated": "Utworzono nowy sekret",
+                        "warning": "Skopiuj nowy sekret teraz. Nie będziesz mógł go ponownie zobaczyć."
+                    },
+                    "revoke": {
+                        "title": "Unieważnij klucz integracji",
+                        "description": "Unieważnić \"{name}\"? Każdy system, który go używa, zostanie natychmiast odłączony. Tej czynności nie można cofnąć.",
+                        "cancel": "Anuluj",
+                        "confirm": "Unieważnij"
+                    },
+                    "messages": {
+                        "nameRequired": "Wprowadź nazwę klucza",
+                        "organizationsRequired": "Wybierz co najmniej jedną organizację",
+                        "scopesRequired": "Wybierz co najmniej jeden zakres",
+                        "createSuccess": "Klucz integracji utworzony",
+                        "createError": "Nie udało się utworzyć klucza integracji",
+                        "rotateSuccess": "Klucz zmieniony",
+                        "rotateError": "Nie udało się zmienić klucza",
+                        "revokeSuccess": "Klucz integracji unieważniony",
+                        "revokeError": "Nie udało się unieważnić klucza integracji",
+                        "copyError": "Nie udało się skopiować do schowka"
+                    }
                 }
             },
             "billing": {
@@ -6279,7 +6373,7 @@
                     "connectionScope": "Your GitHub connection needs permission to open pull requests. Reconnect GitHub.",
                     "notForkPusher": "Only someone whose GitHub account can push to {fork} can propose upstream.",
                     "notFork": "Only a fork can propose changes upstream. This App Work links to {upstream} instead of forking it.",
-                    "disabled": "Upstream pull requests are turned off for this workspace. An administrator can enable them.",
+                    "disabled": "Pull requesty do repozytorium źródłowego są wyłączone w tym obszarze roboczym. Administrator może je włączyć.",
                     "sourceNotMerged": "This change has to be merged into your fork before it can be proposed upstream.",
                     "excludedPath": "This change touches {path}, which {upstream} asks contributors not to change.",
                     "secretDetected": "Something in this change looks like a secret. Remove it before proposing it upstream.",
@@ -6402,7 +6496,7 @@
                 "tabs": {
                     "general": "Ogólne",
                     "members": "Członkowie",
-                    "budgets": "Budgets",
+                    "budgets": "Budżety",
                     "appSpec": "Specyfikacja aplikacji",
                     "navigationLabel": "Karty ustawień"
                 },
@@ -6604,67 +6698,67 @@
                     }
                 },
                 "budgets": {
-                    "title": "Budgets & Usage",
+                    "title": "Budżety i użycie",
                     "description": "Ustaw miesięczne limity wydatków dla tej pracy. Alerty są wysyłane przy 75%, 90% i 100%; przy 100% nowe wywołania wtyczek są blokowane, chyba że przekroczenie jest dozwolone.",
-                    "periodLabel": "{period} · spent {spent}",
+                    "periodLabel": "{period} · wydano {spent}",
                     "globalCap": {
-                        "heading": "Global cap",
-                        "capLabel": "Monthly cap ({currency})",
-                        "allowOverageLabel": "Allow overage (warn but don’t block at 100%)",
-                        "createButton": "Create global cap",
-                        "saveButton": "Save",
-                        "removeButton": "Remove",
-                        "rowSpend": "Spent {spent} of {cap} ({percent}%)",
-                        "overageSuffix": " · overage allowed",
-                        "errorPositive": "Enter a positive cap value (e.g. 50.00).",
-                        "createSuccess": "Create global budget succeeded",
-                        "createError": "Create global budget failed",
-                        "updateSuccess": "Update global budget succeeded",
-                        "updateError": "Update global budget failed",
-                        "deleteSuccess": "Delete global budget succeeded",
-                        "deleteError": "Delete global budget failed"
+                        "heading": "Limit globalny",
+                        "capLabel": "Limit miesięczny ({currency})",
+                        "allowOverageLabel": "Zezwalaj na przekroczenie (ostrzegaj, ale nie blokuj przy 100%)",
+                        "createButton": "Utwórz limit globalny",
+                        "saveButton": "Zapisz",
+                        "removeButton": "Usuń",
+                        "rowSpend": "Wydano {spent} z {cap} ({percent}%)",
+                        "overageSuffix": " · przekroczenie dozwolone",
+                        "errorPositive": "Wpisz dodatnią wartość limitu (np. 50.00).",
+                        "createSuccess": "Utworzono budżet globalny",
+                        "createError": "Nie udało się utworzyć budżetu globalnego",
+                        "updateSuccess": "Zaktualizowano budżet globalny",
+                        "updateError": "Nie udało się zaktualizować budżetu globalnego",
+                        "deleteSuccess": "Usunięto budżet globalny",
+                        "deleteError": "Nie udało się usunąć budżetu globalnego"
                     },
                     "pluginCaps": {
-                        "heading": "Per-plugin caps",
-                        "subheading": "Optional. Caps a single plugin alongside the global cap.",
-                        "empty": "No per-plugin caps. Add one below.",
-                        "rowSpend": "Spent {spent} of {cap} ({percent}%)",
-                        "overageSuffix": " · overage allowed",
-                        "addHeading": "Add plugin cap",
-                        "pluginIdLabel": "Plugin",
-                        "pluginIdPlaceholder": "e.g. openai",
-                        "pluginSelectPlaceholder": "Select a plugin…",
+                        "heading": "Limity dla wtyczek",
+                        "subheading": "Opcjonalnie. Ogranicza jedną wtyczkę obok limitu globalnego.",
+                        "empty": "Brak limitów dla wtyczek. Dodaj limit poniżej.",
+                        "rowSpend": "Wydano {spent} z {cap} ({percent}%)",
+                        "overageSuffix": " · przekroczenie dozwolone",
+                        "addHeading": "Dodaj limit wtyczki",
+                        "pluginIdLabel": "Wtyczka",
+                        "pluginIdPlaceholder": "np. openai",
+                        "pluginSelectPlaceholder": "Wybierz wtyczkę…",
                         "noEligiblePlugins": "Włącz wtyczkę AI, wyszukiwania, zrzutów ekranu lub ekstrakcji treści dla tej pracy, aby ustawić limit dla wtyczki.",
-                        "allPluginsCapped": "All eligible plugins already have a cap.",
-                        "noMatchingPlugins": "No plugins match this search.",
-                        "capLabel": "Monthly cap ({currency})",
-                        "allowOverageLabel": "Allow overage",
-                        "addButton": "Add cap",
-                        "saveButton": "Save",
-                        "deleteAria": "Delete budget",
-                        "errorPluginRequired": "Plugin id is required.",
-                        "errorPluginDuplicate": "A budget for this plugin already exists.",
-                        "errorPositive": "Enter a positive cap value.",
-                        "createSuccess": "Create plugin budget succeeded",
-                        "createError": "Create plugin budget failed",
-                        "updateSuccess": "Update plugin budget succeeded",
-                        "updateError": "Update plugin budget failed",
-                        "deleteSuccess": "Delete plugin budget succeeded",
-                        "deleteError": "Delete plugin budget failed"
+                        "allPluginsCapped": "Wszystkie kwalifikujące się wtyczki mają już limit.",
+                        "noMatchingPlugins": "Żadna wtyczka nie pasuje do tego wyszukiwania.",
+                        "capLabel": "Limit miesięczny ({currency})",
+                        "allowOverageLabel": "Zezwalaj na przekroczenie",
+                        "addButton": "Dodaj limit",
+                        "saveButton": "Zapisz",
+                        "deleteAria": "Usuń budżet",
+                        "errorPluginRequired": "Identyfikator wtyczki jest wymagany.",
+                        "errorPluginDuplicate": "Budżet dla tej wtyczki już istnieje.",
+                        "errorPositive": "Wpisz dodatnią wartość limitu.",
+                        "createSuccess": "Utworzono budżet wtyczki",
+                        "createError": "Nie udało się utworzyć budżetu wtyczki",
+                        "updateSuccess": "Zaktualizowano budżet wtyczki",
+                        "updateError": "Nie udało się zaktualizować budżetu wtyczki",
+                        "deleteSuccess": "Usunięto budżet wtyczki",
+                        "deleteError": "Nie udało się usunąć budżetu wtyczki"
                     },
                     "spendByPlugin": {
-                        "heading": "Spend by plugin",
-                        "subheading": "{period} — read-only breakdown sourced from PluginUsageEvent.",
-                        "empty": "No usage recorded this period.",
-                        "columnPlugin": "Plugin",
-                        "columnCapability": "Capability",
-                        "columnUnits": "Units",
-                        "columnCost": "Cost"
+                        "heading": "Wydatki według wtyczek",
+                        "subheading": "{period}: zestawienie tylko do odczytu na podstawie PluginUsageEvent.",
+                        "empty": "Brak zarejestrowanego użycia w tym okresie.",
+                        "columnPlugin": "Wtyczka",
+                        "columnCapability": "Możliwość",
+                        "columnUnits": "Jednostki",
+                        "columnCost": "Koszt"
                     },
                     "export": {
-                        "downloadCsv": "Download CSV",
-                        "downloadingCsv": "Preparing CSV…",
-                        "csvFailed": "CSV export failed"
+                        "downloadCsv": "Pobierz CSV",
+                        "downloadingCsv": "Przygotowywanie CSV…",
+                        "csvFailed": "Eksport CSV nie powiódł się"
                     }
                 },
                 "sourceSettings": "Repozytorium źródłowe",
@@ -6948,37 +7042,37 @@
                     "saveFailed": "Nie udało się zapisać ustawień autora"
                 },
                 "activitySync": {
-                    "title": "Activity Feed sync",
-                    "subtitle": "Choose how the platform learns about user-facing events from this directory's deployed site (signups, item submissions, reports).",
-                    "defaultBadge": "default",
-                    "modeLegend": "Activity Feed sync transport",
+                    "title": "Synchronizacja kanału aktywności",
+                    "subtitle": "Wybierz, jak platforma dowiaduje się o zdarzeniach użytkowników na wdrożonej stronie tego katalogu (rejestracje, przesłane elementy, zgłoszenia).",
+                    "defaultBadge": "domyślny",
+                    "modeLegend": "Sposób synchronizacji kanału aktywności",
                     "modes": {
                         "pull": {
-                            "label": "Pull",
-                            "description": "Platform fetches the deployed site on demand using a per-Work HMAC secret. Requires the template to expose a `/_platform/events` endpoint."
+                            "label": "Pobieranie",
+                            "description": "Platforma na żądanie pobiera dane z wdrożonej strony, używając sekretu HMAC przypisanego do Work. Szablon musi udostępniać punkt końcowy `/_platform/events`."
                         },
                         "push": {
-                            "label": "Push",
-                            "description": "Deployed site POSTs each event to the platform with a shared bearer token. Lighter coupling — template only needs to fire four fetch calls."
+                            "label": "Wysyłanie",
+                            "description": "Wdrożona strona wysyła każde zdarzenie do platformy żądaniem POST ze wspólnym tokenem bearer. Luźniejsze powiązanie: szablon musi wykonać tylko cztery wywołania fetch."
                         },
                         "disabled": {
-                            "label": "Disabled",
-                            "description": "Website events are not surfaced in the feed. Platform activity-log + generation history still appear."
+                            "label": "Wyłączona",
+                            "description": "Zdarzenia ze strony nie są pokazywane w kanale. Dziennik aktywności platformy i historia generowania nadal są widoczne."
                         }
                     },
-                    "modeUpdated": "Switched to {mode} mode",
-                    "modeUpdateFailed": "Failed to update sync mode",
+                    "modeUpdated": "Przełączono na tryb: {mode}",
+                    "modeUpdateFailed": "Nie udało się zaktualizować trybu synchronizacji",
                     "rotate": {
-                        "label": "Rotate sync secret",
-                        "description": "Generates a new HMAC secret. The deployed site will start using the new value only after the next deploy — redeploy required.",
-                        "action": "Rotate secret"
+                        "label": "Wymień sekret synchronizacji",
+                        "description": "Generuje nowy sekret HMAC. Wdrożona strona zacznie używać nowej wartości dopiero po następnym wdrożeniu: wymagane jest ponowne wdrożenie.",
+                        "action": "Wymień sekret"
                     },
-                    "rotateConfirm": "Rotate the Activity Feed sync secret? The deployed site will start failing until you trigger a redeploy.",
-                    "rotateSuccess": "Secret rotated. Redeploy this directory to propagate.",
-                    "rotateFailed": "Failed to rotate sync secret",
+                    "rotateConfirm": "Wymienić sekret synchronizacji kanału aktywności? Wdrożona strona będzie zgłaszać błędy, dopóki nie uruchomisz ponownego wdrożenia.",
+                    "rotateSuccess": "Sekret wymieniony. Wdróż ponownie ten katalog, aby zastosować zmianę.",
+                    "rotateFailed": "Nie udało się wymienić sekretu synchronizacji",
                     "status": {
-                        "lastSuccess": "Last successful pull: {time}",
-                        "lastError": "Last error: {error}"
+                        "lastSuccess": "Ostatnie udane pobranie: {time}",
+                        "lastError": "Ostatni błąd: {error}"
                     }
                 },
                 "providerRepoTitle": "Repozytorium {provider}",
@@ -6989,42 +7083,205 @@
                 "providerRepoUpdateFailed": "Nie udało się zaktualizować ustawienia repozytorium",
                 "providerRepoDisabledNote": "Generowanie jest wyłączone. Istniejące repozytorium pozostaje nietknięte — przestaje być tylko aktualizowane.",
                 "taskIsolation": {
-                    "title": "Task isolation",
-                    "subtitle": "Run each isolated Task on its own branch instead of the Work's main line.",
-                    "enableLabel": "Isolate Tasks in worktree branches",
-                    "enableDescription": "When off, agents work directly against the Work's repositories. When on, each Task gets its own branch forked from the base branch.",
-                    "baseBranchLabel": "Base branch",
-                    "baseBranchDescription": "Branch Task branches fork from. Leave empty to use the repository's default branch.",
-                    "baseBranchPlaceholder": "Repository default branch",
-                    "baseBranchSave": "Save",
-                    "targetRepoLabel": "Target repository",
-                    "targetRepoWorkOutput": "Work output repository",
-                    "targetRepoLinked": "Linked repository (coming soon)",
-                    "cleanupLabel": "Branch cleanup",
-                    "cleanupOnMerge": "Delete branch when merged",
-                    "cleanupManual": "Keep branches (clean up manually)",
-                    "saved": "Task isolation settings updated",
-                    "saveFailed": "Failed to update task isolation settings"
+                    "title": "Izolacja Zadań",
+                    "subtitle": "Uruchamiaj każde izolowane Zadanie na osobnej gałęzi zamiast na głównej linii tego Work.",
+                    "enableLabel": "Izoluj Zadania w gałęziach worktree",
+                    "enableDescription": "Gdy ta opcja jest wyłączona, agenci pracują bezpośrednio na repozytoriach tego Work. Gdy jest włączona, każde Zadanie dostaje własną gałąź utworzoną z gałęzi bazowej.",
+                    "baseBranchLabel": "Gałąź bazowa",
+                    "baseBranchDescription": "Gałąź, z której tworzone są gałęzie Zadań. Pozostaw puste, aby użyć domyślnej gałęzi repozytorium.",
+                    "baseBranchPlaceholder": "Domyślna gałąź repozytorium",
+                    "baseBranchSave": "Zapisz",
+                    "targetRepoLabel": "Repozytorium docelowe",
+                    "targetRepoWorkOutput": "Repozytorium wyjściowe tego Work",
+                    "targetRepoLinked": "Połączone repozytorium (wkrótce)",
+                    "cleanupLabel": "Czyszczenie gałęzi",
+                    "cleanupOnMerge": "Usuń gałąź po scaleniu",
+                    "cleanupManual": "Zachowaj gałęzie (czyść ręcznie)",
+                    "saved": "Zaktualizowano ustawienia izolacji Zadań",
+                    "saveFailed": "Nie udało się zaktualizować ustawień izolacji Zadań"
+                },
+                "defaultAgent": {
+                    "title": "Domyślny Agent",
+                    "subtitle": "Agent, który uruchamia nowe Zadania tego Work, gdy nikt żadnego nie wybierze: Uruchomienie, Zadania Misji, pierwsza iteracja Celu i zmiany Aplikacji najpierw próbują właśnie jego.",
+                    "label": "Domyślny Agent",
+                    "description": "Używaj go dla Agenta, który obsługuje kilka Works. Bez ustawienia domyślnego Zadania tego Work uruchamia jego jedyny Agent. Agent, którego później zarchiwizujesz, jest pomijany.",
+                    "none": "Brak domyślnego (użyj jedynego Agenta tego Work)",
+                    "ownerOnly": "Tylko właściciel tego Work może zmienić domyślnego Agenta. Uruchamia on Zadania właściciela.",
+                    "saved": "Zaktualizowano domyślnego Agenta",
+                    "saveFailed": "Nie udało się zaktualizować domyślnego Agenta"
+                },
+                "workSi": {
+                    "title": "Hostowany Work SI",
+                    "feedback": {
+                        "flag": "Zgłoś problem",
+                        "privacy": "Wyślij powód i cytowane wpisy do właściciela tego Work. Twoje pytanie i odpowiedź nie trafią do zgłoszenia.",
+                        "incorrect": "Nieprawidłowa odpowiedź",
+                        "stale": "Nieaktualne informacje",
+                        "citation": "Brakujące lub nieprawidłowe cytowanie",
+                        "send": "Wyślij zgłoszenie",
+                        "sent": "Zgłoszenie wysłano do właściciela tego Work.",
+                        "error": "Nie udało się zapisać zgłoszenia. Zapytaj ponownie, aby uzyskać nową odpowiedź.",
+                        "queue": "Przejrzyj zgłoszenia odpowiedzi",
+                        "loadingError": "Nie udało się wczytać bieżących zgłoszeń. Wczytaj ponownie wydanie i spróbuj jeszcze raz.",
+                        "saveError": "Nie udało się zaktualizować tego zgłoszenia. Odśwież listę i spróbuj ponownie.",
+                        "refresh": "Odśwież zgłoszenia",
+                        "close": "Zamknij zgłoszenia",
+                        "done": "Brak otwartych zgłoszeń dla tego wydania.",
+                        "scope": "Wyświetlane są tu tylko zgłoszenia dla aktywnego wydania. Przejrzenie zgłoszenia nie zatwierdza danych do trenowania.",
+                        "reviewed": "Oznacz jako przejrzane",
+                        "dismissed": "Odrzuć",
+                        "empty": "Brak cytowanych wpisów",
+                        "work": "Work SI",
+                        "global": "Work SI i Ever SI"
+                    },
+                    "comparison": {
+                        "title": "Zmiany w aktywnym wydaniu",
+                        "summary": "Nowe: {added} · Zaktualizowane: {changed} · Bez zmian: {retained} · Usunięte: {removed}",
+                        "profile": "Model będzie działać na innym profilu.",
+                        "removeHint": "Każdy wcześniej zatwierdzony wpis, który pozostanie niezaznaczony, zostanie usunięty z Work SI. Jego strona w katalogu pozostanie opublikowana.",
+                        "added": "Nowy",
+                        "changed": "Zaktualizowany",
+                        "retained": "Bez zmian",
+                        "stale": "Wydanie się zmieniło. Wczytaj ponownie bieżące wydanie i jeszcze raz przejrzyj źródła."
+                    },
+                    "member": {
+                        "title": "Work SI",
+                        "question": "Pytanie o ten katalog",
+                        "description": "Wyślij tylko to pytanie do modelu katalogu. Korzystaj z informacji publicznych. To żądanie wlicza się do limitu tego Work.",
+                        "global": "Poproś też Ever SI o sprawdzenie publicznych dowodów",
+                        "ask": "Zapytaj Work SI",
+                        "both": "Zapytaj Work SI i Ever SI",
+                        "empty": "Żaden zatwierdzony wpis nie uzasadnia odpowiedzi.",
+                        "sources": "Źródła katalogu",
+                        "clear": "Wyczyść",
+                        "error": "Wydanie lub dostęp mogły się zmienić. Otwórz ponownie przełącznik, aby sprawdzić jeszcze raz."
+                    },
+                    "training": {
+                        "title": "Zatwierdzenie dostrajania",
+                        "review": "Przejrzyj licencjonowane przykłady",
+                        "help": "Wybierz dokładnie te przykłady, które system trenujący może odczytywać dla tego Work przez maksymalnie 24 godziny. Zatwierdzenie nie uruchamia trenowania ani nie zezwala na wydatki.",
+                        "empty": "Brak licencjonowanych przykładów pasujących do bieżącego wydania.",
+                        "active": "{count, plural, one {# przykład zatwierdzony} few {# przykłady zatwierdzone} many {# przykładów zatwierdzonych} other {# przykładu zatwierdzonego}} do {until} UTC.",
+                        "license": "Referencja licencji {id}",
+                        "rights": "Mam prawo używać tych przykładów do dostrajania Qwen4 35B dla tego Work.",
+                        "receipt": "Identyfikator zatwierdzenia {id}",
+                        "approve": "Zatwierdź {count, plural, one {# przykład} few {# przykłady} many {# przykładów} other {# przykładu}}",
+                        "stage": {
+                            "preparing": "Przygotowywanie trenowania",
+                            "running": "Trenowanie w toku",
+                            "review": "Wynik trenowania wymaga przeglądu",
+                            "registered": "Model zarejestrowany do przeglądu",
+                            "cancelled": "Trenowanie anulowane",
+                            "stopped": "Trenowanie zatrzymane",
+                            "expired": "Rejestracja modelu wygasła"
+                        },
+                        "provider": {
+                            "customer": "Infrastruktura klienta",
+                            "local": "Infrastruktura hostowana samodzielnie",
+                            "tinker": "Tinker",
+                            "runpod": "RunPod"
+                        },
+                        "trial": "{provider} · Próba {attempt, number}",
+                        "reserved": "Zarezerwowane jednostki obliczeniowe: {units} · Koszt do ustalenia",
+                        "measured": "Użyte jednostki obliczeniowe: {units} · {cost}",
+                        "wiped": "Usunięto tymczasowe pliki trenowania",
+                        "wipePending": "Nie potwierdzono usunięcia plików tymczasowych",
+                        "unavailable": "Brak zweryfikowanej aktualizacji trenowania dla tego zatwierdzenia",
+                        "refresh": "Sprawdź postęp trenowania",
+                        "withdrawHint": "Wycofanie blokuje przyszłe odczyty. Nie usuwa kopii, które system trenujący już otrzymał.",
+                        "withdraw": "Wycofaj zatwierdzenie trenowania",
+                        "withdrawn": "Zatwierdzenie trenowania wycofane.",
+                        "error": "Nie udało się zweryfikować bieżącego zatwierdzenia. Wczytaj ponownie model i sprawdź dostęp, zanim spróbujesz ponownie."
+                    },
+                    "readyHint": "Przejrzyj źródła i aktywuj model powyżej, aby połączyć ten katalog.",
+                    "draftTitle": "Przygotuj wpis z Work SI",
+                    "discoverable": "Dopóki czat Work SI jest włączony, każdy może pobrać listę tych wpisów przez publiczny kanał katalogu.",
+                    "pipeline": "Potok generowania",
+                    "standard": "Standardowy · jedna próba",
+                    "agent": "Agent · dozwolona jedna poprawka",
+                    "decisionError": "Nie udało się zapisać przeglądu. Sprawdź swój dostęp i bieżące wydanie.",
+                    "rejectDraft": "Odrzuć szkic",
+                    "rejected": "Szkic odrzucony. Nie dodano żadnego elementu.",
+                    "excerpt": "Wklej od 30 do 6000 znaków z publicznego źródła. Work SI otrzyma ten tekst i powyższy adres HTTPS. Usuń dane prywatne i użyj adresu bez parametrów zapytania.",
+                    "draftAction": "Wygeneruj szkic",
+                    "draftError": "Nie utworzono szkicu. Sprawdź źródło, poszukaj duplikatu i upewnij się, że ten Work ma aktywny model.",
+                    "applyDraft": "Użyj tej nazwy i opisu",
+                    "manage": "Zarządzaj modelem i źródłami",
+                    "profile": "Zatwierdzona infrastruktura",
+                    "review": "Przejrzyj źródła katalogu",
+                    "active": "{count, plural, one {# zatwierdzony element} few {# zatwierdzone elementy} many {# zatwierdzonych elementów} other {# zatwierdzonego elementu}} · {remaining, plural, one {pozostało # żądanie} few {pozostały # żądania} many {pozostało # żądań} other {pozostało # żądania}}",
+                    "approve": "Zatwierdzaj tylko informacje publiczne. Odwiedzający widzą zaznaczony tekst. Aktywacja modelu może wiązać się z opłatami za moc obliczeniową i pozwala na maksymalnie {limit} żądań w tym wydaniu. Nie uruchamia trenowania.",
+                    "all": "Zaznacz wszystkie elementy ({count})",
+                    "empty": "Nie znaleziono kwalifikujących się elementów katalogu.",
+                    "activate": "Aktywuj z {count, plural, one {# elementem} few {# elementami} many {# elementami} other {# elementu}}",
+                    "check": "Sprawdź gotowość modelu",
+                    "pending": "Model się uruchamia. Poprzednie wydanie pozostaje aktywne, dopóki nowy model nie będzie gotowy.",
+                    "published": "Wydanie aktywne. Wybierz Work SI jako usługę czatu i zapisz ustawienia czatu, aby pokazać go odwiedzającym.",
+                    "revoke": "Wycofaj wydanie",
+                    "confirmRevoke": "Natychmiast przestać udostępniać bieżące wydanie? Położenie czatu pozostanie zapisane.",
+                    "revokeNow": "Przestań udostępniać",
+                    "cancel": "Anuluj",
+                    "revoked": "Wydanie wycofane. Wyłącz czat lub wybierz inną usługę przed opublikowaniem strony.",
+                    "error": "Nie udało się zrealizować żądania. Wczytaj ponownie bieżące wydanie i jeszcze raz przejrzyj źródła.",
+                    "reload": "Wczytaj ponownie"
+                },
+                "directoryChat": {
+                    "title": "Czat AI katalogu",
+                    "subtitle": "Wybierz, kto odpowiada odwiedzającym i gdzie w tym katalogu pojawia się czat.",
+                    "visibility": "Pokazuj czat odwiedzającym",
+                    "on": "Włączony",
+                    "off": "Wyłączony",
+                    "inherit": "Ta strona korzysta z ustawienia domyślnego szablonu. Wybierz Włączony lub Wyłączony, aby je zastąpić.",
+                    "offHelp": "Odwiedzający nadal mogą przeszukiwać katalog. Układ czatu zostanie zapisany na później.",
+                    "connection": "Usługa czatu",
+                    "work-si": "Work SI dla tego Work",
+                    "custom": "Work SI hostowany samodzielnie lub niestandardowy punkt końcowy",
+                    "template": "Dostawca szablonu Classic",
+                    "available": "Ten Work ma publiczny punkt końcowy Work SI.",
+                    "unavailable": "Do tego Work nie przypisano publicznego punktu końcowego Work SI. Poproś administratora o przypisanie go lub wybierz usługę hostowaną samodzielnie.",
+                    "changed": "Przypisany punkt końcowy Work SI się zmienił. Zapisz, aby zaktualizować katalog.",
+                    "nativeHelp": "Szablon Classic wymaga własnego klucza dostawcy AI na serwerze strony.",
+                    "endpoint": "Publiczny punkt końcowy czatu",
+                    "required": "Wpisz publiczny punkt końcowy czatu, aby włączyć czat. Nigdy nie dołączaj klucza ani tokenu.",
+                    "endpointHelp": "Odwiedzający wysyłają pytania bezpośrednio na ten adres. Użyj HTTPS lub ścieżki w tej witrynie. Nigdy nie dołączaj klucza ani tokenu.",
+                    "invalid": "Wpisz publiczny adres URL HTTPS lub ścieżkę zaczynającą się od jednego ukośnika. Pomiń dane uwierzytelniające, parametry zapytania i fragmenty.",
+                    "placement": "Położenie czatu",
+                    "sidebar-left": "Lewy pasek boczny",
+                    "sidebar-right": "Prawy pasek boczny",
+                    "floating-left": "Lewy dolny róg",
+                    "floating-right": "Prawy dolny róg",
+                    "page": "Cała strona",
+                    "canvas": "Czat i kanwa",
+                    "classicLayouts": "Więcej układów Classic",
+                    "floating": "Pływający",
+                    "sidebar": "Pasek boczny",
+                    "hero-takeover": "Czat w sekcji hero",
+                    "loadFailed": "Nie udało się odczytać ustawień czatu dla tego Work.",
+                    "unsupported": "Wybrany szablon strony nie obsługuje czatu katalogu.",
+                    "retry": "Spróbuj ponownie",
+                    "save": "Zapisz ustawienia czatu",
+                    "saved": "Ustawienia czatu zapisane. Zmiana pojawi się po odświeżeniu lub ponownym wdrożeniu katalogu.",
+                    "saveFailed": "Nie udało się zapisać ustawień czatu. Sprawdź połączenie i spróbuj ponownie."
                 },
                 "qualityGates": {
-                    "title": "Quality gates",
-                    "subtitle": "Default acceptance checks agent-executed Tasks under this Work must pass before opening a pull request.",
-                    "saved": "Quality gates settings saved",
-                    "saveFailed": "Failed to save quality gates settings",
-                    "policyLabel": "Checks policy",
+                    "title": "Bramki jakości",
+                    "subtitle": "Domyślne kontrole akceptacyjne, które Zadania tego Work wykonywane przez agentów muszą przejść przed otwarciem pull requesta.",
+                    "saved": "Zapisano ustawienia bramek jakości",
+                    "saveFailed": "Nie udało się zapisać ustawień bramek jakości",
+                    "policyLabel": "Zasady kontroli",
                     "policyHint": {
-                        "off": "Checks never run. Existing behavior — the gate is disabled for this Work.",
-                        "warn": "Checks run and report, but a red gate does not block the Task.",
-                        "required": "A red or skipped gate blocks the Task from opening a pull request."
+                        "off": "Kontrole nigdy nie są uruchamiane. Dotychczasowe działanie: bramka jest wyłączona dla tego Work.",
+                        "warn": "Kontrole są uruchamiane i raportowane, ale niezaliczona bramka nie blokuje Zadania.",
+                        "required": "Niezaliczona lub pominięta bramka uniemożliwia Zadaniu otwarcie pull requesta."
                     },
-                    "policyOff": "Off — never run checks",
-                    "policyWarn": "Warn — run and report only",
-                    "policyRequired": "Required — red blocks",
-                    "maxAttemptsLabel": "Max gate attempts",
-                    "maxAttemptsDescription": "How many times a run may retry after a red gate before it gives up and asks for help (1–5).",
-                    "defaultsLabel": "Default checks",
-                    "defaultsDescription": "Inherited by every Task under this Work. A Task check with the same id overrides its default.",
-                    "defaultsSave": "Save default checks",
+                    "policyOff": "Wyłączone: nigdy nie uruchamiaj kontroli",
+                    "policyWarn": "Ostrzegaj: tylko uruchamiaj i raportuj",
+                    "policyRequired": "Wymagane: niezaliczenie blokuje",
+                    "maxAttemptsLabel": "Maks. liczba prób bramki",
+                    "maxAttemptsDescription": "Ile razy uruchomienie może ponowić próbę po niezaliczonej bramce, zanim się podda i poprosi o pomoc (1–5).",
+                    "defaultsLabel": "Domyślne kontrole",
+                    "defaultsDescription": "Dziedziczone przez każde Zadanie tego Work. Kontrola Zadania o tym samym id zastępuje domyślną.",
+                    "defaultsSave": "Zapisz domyślne kontrole",
                     "appChecks": {
                         "title": "App checks on your machines",
                         "subtitle": "The checks this app's App spec declares. A Fleet node runs a check only once you admit its exact command for your machines; until then it is reported Not admitted and the gate is never green because of it.",
@@ -7042,39 +7299,39 @@
                     }
                 },
                 "externalRefs": {
-                    "title": "Ingest routing claims",
-                    "subtitle": "Claim the external containers whose events belong to this Work. Ingested events carrying one of these identifiers are routed here instead of staying account-wide. Repositories are not listed — repository events already route through the repositories this Work declares.",
-                    "add": "Add",
-                    "save": "Save claims",
-                    "saved": "Routing claims saved",
-                    "saveFailed": "Could not save the routing claims",
-                    "remove": "Remove {id}",
+                    "title": "Przypisania routingu pobieranych zdarzeń",
+                    "subtitle": "Przypisz zewnętrzne kontenery, których zdarzenia należą do tego Work. Pobrane zdarzenia z jednym z tych identyfikatorów trafiają tutaj, zamiast pozostawać na poziomie konta. Repozytoria nie są tu wymienione: zdarzenia z repozytoriów są już kierowane przez repozytoria zadeklarowane w tym Work.",
+                    "add": "Dodaj",
+                    "save": "Zapisz przypisania",
+                    "saved": "Zapisano przypisania routingu",
+                    "saveFailed": "Nie udało się zapisać przypisań routingu",
+                    "remove": "Usuń {id}",
                     "kinds": {
                         "chat-channel": {
-                            "label": "Chat channels",
-                            "helper": "Chat channel IDs whose messages belong to this Work (for example a Slack channel id like C0123456789).",
+                            "label": "Kanały czatu",
+                            "helper": "Identyfikatory kanałów czatu, których wiadomości należą do tego Work (na przykład identyfikator kanału Slack, taki jak C0123456789).",
                             "placeholder": "C0123456789"
                         },
                         "tracker-team": {
-                            "label": "Tracker teams",
-                            "helper": "Issue-tracker team keys whose issues belong to this Work (for example the team identifier ENG).",
+                            "label": "Zespoły w trackerze",
+                            "helper": "Klucze zespołów z systemu śledzenia zgłoszeń, których zgłoszenia należą do tego Work (na przykład identyfikator zespołu ENG).",
                             "placeholder": "ENG"
                         },
                         "doc-database": {
-                            "label": "Doc databases",
-                            "helper": "Document database IDs whose pages belong to this Work (for example a wiki or docs database id).",
+                            "label": "Bazy dokumentów",
+                            "helper": "Identyfikatory baz dokumentów, których strony należą do tego Work (na przykład identyfikator bazy wiki lub dokumentacji).",
                             "placeholder": "db_2f19c4a7"
                         },
                         "meeting": {
-                            "label": "Meetings",
-                            "helper": "Recurring meeting IDs whose transcripts and notes belong to this Work.",
+                            "label": "Spotkania",
+                            "helper": "Identyfikatory cyklicznych spotkań, których transkrypcje i notatki należą do tego Work.",
                             "placeholder": "meeting-8891"
                         }
                     },
                     "errors": {
-                        "duplicate": "That identifier is already claimed under this kind.",
-                        "tooLong": "Identifiers can be at most {max} characters.",
-                        "tooMany": "At most {max} identifiers per kind."
+                        "duplicate": "Ten identyfikator jest już przypisany w tym rodzaju.",
+                        "tooLong": "Identyfikatory mogą mieć maksymalnie {max} znaków.",
+                        "tooMany": "Maksymalnie {max} identyfikatorów na rodzaj."
                     }
                 }
             },
@@ -7269,12 +7526,12 @@
                 }
             },
             "kb": {
-                "title": "Knowledge Base",
-                "subtitle": "Per-Work institutional context — documents that ground generation and conversations.",
+                "title": "Baza wiedzy",
+                "subtitle": "Kontekst instytucjonalny każdego Work: dokumenty, na których opierają się generowanie i rozmowy.",
                 "panes": {
                     "tree": {
-                        "title": "Documents",
-                        "empty": "Document tree appears here once you upload or create a KB document.",
+                        "title": "Dokumenty",
+                        "empty": "Drzewo dokumentów pojawi się tutaj, gdy prześlesz lub utworzysz dokument w bazie wiedzy.",
                         "inheritedSection": {
                             "title": "Odziedziczone z organizacji",
                             "description": "Dokumenty tylko do odczytu należące do Twojej organizacji. Otwórz jeden, aby go wyświetlić lub zastąpić lokalnie.",
@@ -7282,26 +7539,26 @@
                         }
                     },
                     "editor": {
-                        "title": "Editor",
-                        "empty": "Select a document on the left to view or edit it. Drag a file anywhere to upload."
+                        "title": "Edytor",
+                        "empty": "Wybierz dokument po lewej, aby go wyświetlić lub edytować. Przeciągnij plik w dowolne miejsce, aby go przesłać."
                     },
                     "ai": {
                         "title": "Agent obszaru roboczego",
-                        "empty": "Conversation with the workspace agent will appear here. Use @kb:path to ground replies."
+                        "empty": "Tutaj pojawi się rozmowa z agentem obszaru roboczego. Użyj @kb:path, aby oprzeć odpowiedzi na dokumentach."
                     }
                 },
                 "classes": {
-                    "brand": "Brand",
-                    "legal": "Legal",
+                    "brand": "Marka",
+                    "legal": "Prawne",
                     "seo": "SEO",
-                    "style": "Style",
-                    "glossary": "Glossary",
-                    "competitors": "Competitors",
-                    "personas": "Personas",
-                    "research": "Research",
-                    "output": "Outputs",
-                    "freeform": "Freeform",
-                    "decision": "Decision"
+                    "style": "Styl",
+                    "glossary": "Słownik",
+                    "competitors": "Konkurencja",
+                    "personas": "Persony",
+                    "research": "Badania",
+                    "output": "Wyniki",
+                    "freeform": "Dowolna forma",
+                    "decision": "Decyzja"
                 },
                 "inherited": {
                     "bannerLabel": "Powiadomienie o odziedziczonym dokumencie",
@@ -7313,171 +7570,171 @@
                     "overrideErrorFallback": "Nie udało się sforkować odziedziczonego dokumentu. Spróbuj ponownie lub odśwież stronę."
                 },
                 "status": {
-                    "draft": "Draft",
-                    "active": "Active",
-                    "archived": "Archived"
+                    "draft": "Szkic",
+                    "active": "Aktywny",
+                    "archived": "Zarchiwizowany"
                 },
                 "lock": {
-                    "full": "Locked",
-                    "additions-only": "Additions only"
+                    "full": "Zablokowany",
+                    "additions-only": "Tylko dopisywanie"
                 },
                 "document": {
-                    "emptyBody": "This document has no body yet.",
-                    "tagsLabel": "Tags"
+                    "emptyBody": "Ten dokument nie ma jeszcze treści.",
+                    "tagsLabel": "Tagi"
                 },
                 "editor": {
-                    "save": "Save",
-                    "saving": "Saving…",
-                    "saved": "Saved",
-                    "error": "Save failed",
-                    "idle": "Idle",
-                    "dirty": "Unsaved changes…",
-                    "placeholder": "Start typing to add content…",
-                    "additionsOnlyBanner": "Additions-only lock — appending new content is OK, but edits or deletions to existing lines will be rejected by the server."
+                    "save": "Zapisz",
+                    "saving": "Zapisywanie…",
+                    "saved": "Zapisano",
+                    "error": "Zapis nie powiódł się",
+                    "idle": "Bezczynny",
+                    "dirty": "Niezapisane zmiany…",
+                    "placeholder": "Zacznij pisać, aby dodać treść…",
+                    "additionsOnlyBanner": "Blokada tylko do dopisywania: dodawanie nowej treści jest dozwolone, ale edycje lub usunięcia istniejących wierszy zostaną odrzucone przez serwer."
                 },
                 "lockControls": {
-                    "lock": "Lock",
-                    "unlock": "Unlock",
-                    "modeLabel": "Lock mode"
+                    "lock": "Zablokuj",
+                    "unlock": "Odblokuj",
+                    "modeLabel": "Tryb blokady"
                 },
                 "upload": {
-                    "title": "Upload to Knowledge Base",
-                    "hint": "Drag & drop files here, or click Browse. Markdown, HTML, PDF, DOCX, XLSX, CSV/TSV, and PPTX are extracted automatically.",
-                    "browse": "Browse files",
-                    "dismiss": "Dismiss",
+                    "title": "Prześlij do bazy wiedzy",
+                    "hint": "Przeciągnij i upuść pliki tutaj lub kliknij Przeglądaj pliki. Markdown, HTML, PDF, DOCX, XLSX, CSV/TSV i PPTX są wyodrębniane automatycznie.",
+                    "browse": "Przeglądaj pliki",
+                    "dismiss": "Zamknij",
                     "status": {
-                        "queued": "Queued",
-                        "uploading": "Uploading",
-                        "succeeded": "Uploaded",
-                        "failed": "Failed"
+                        "queued": "W kolejce",
+                        "uploading": "Przesyłanie",
+                        "succeeded": "Przesłano",
+                        "failed": "Niepowodzenie"
                     }
                 },
                 "classify": {
-                    "title": "Classify upload",
-                    "subtitle": "Pick the document class, optional description, and tags. Per-file titles are editable below.",
-                    "classLabel": "Document class",
-                    "descriptionLabel": "Description (optional)",
-                    "tagsLabel": "Tags",
-                    "tagsPlaceholder": "Type to search or add a tag, Enter to confirm",
-                    "tagsFetchFailed": "Could not load existing tags ({error}). You can still type new tags.",
-                    "titleLabel": "Title",
-                    "removeTag": "Remove tag {tag}",
-                    "cancel": "Cancel",
-                    "confirm": "Upload {count, plural, one {# file} other {# files}}"
+                    "title": "Sklasyfikuj przesyłane pliki",
+                    "subtitle": "Wybierz klasę dokumentu, opcjonalny opis i tagi. Tytuły poszczególnych plików możesz edytować poniżej.",
+                    "classLabel": "Klasa dokumentu",
+                    "descriptionLabel": "Opis (opcjonalnie)",
+                    "tagsLabel": "Tagi",
+                    "tagsPlaceholder": "Wpisz, aby wyszukać lub dodać tag, Enter potwierdza",
+                    "tagsFetchFailed": "Nie udało się wczytać istniejących tagów ({error}). Nadal możesz wpisywać nowe tagi.",
+                    "titleLabel": "Tytuł",
+                    "removeTag": "Usuń tag {tag}",
+                    "cancel": "Anuluj",
+                    "confirm": "Prześlij {count, plural, one {# plik} few {# pliki} many {# plików} other {# pliku}}"
                 },
                 "pdf": {
-                    "label": "PDF viewer",
-                    "tooLargeTitle": "PDF too large to preview inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download and view in your local PDF reader.",
-                    "download": "Download PDF"
+                    "label": "Przeglądarka PDF",
+                    "tooLargeTitle": "PDF jest za duży na podgląd na stronie",
+                    "tooLargeBody": "Ten plik ma {size}, czyli więcej niż limit {cap} dla podglądu na stronie. Kliknij, aby go pobrać i wyświetlić w lokalnym czytniku PDF.",
+                    "download": "Pobierz PDF"
                 },
                 "docx": {
-                    "label": "DOCX viewer",
-                    "loading": "Rendering Word document…",
-                    "renderFailed": "Could not render this DOCX inline ({error}).",
-                    "tooLargeTitle": "DOCX too large to preview inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download and open in Word.",
-                    "download": "Download DOCX"
+                    "label": "Przeglądarka DOCX",
+                    "loading": "Renderowanie dokumentu Word…",
+                    "renderFailed": "Nie udało się wyświetlić tego pliku DOCX na stronie ({error}).",
+                    "tooLargeTitle": "DOCX jest za duży na podgląd na stronie",
+                    "tooLargeBody": "Ten plik ma {size}, czyli więcej niż limit {cap} dla podglądu na stronie. Kliknij, aby go pobrać i otworzyć w programie Word.",
+                    "download": "Pobierz DOCX"
                 },
                 "xlsx": {
-                    "label": "Spreadsheet viewer",
-                    "loading": "Rendering spreadsheet…",
-                    "renderFailed": "Could not render this XLSX inline ({error}).",
-                    "tooLargeTitle": "Spreadsheet too large to preview inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download and open in Excel.",
-                    "download": "Download XLSX",
-                    "sheetTabsLabel": "Worksheet tabs",
-                    "truncated": "Showing first {cap} of {total} rows. Download the file to see the rest.",
-                    "emptyWorkbook": "Workbook has no worksheets"
+                    "label": "Przeglądarka arkuszy",
+                    "loading": "Renderowanie arkusza…",
+                    "renderFailed": "Nie udało się wyświetlić tego pliku XLSX na stronie ({error}).",
+                    "tooLargeTitle": "Arkusz jest za duży na podgląd na stronie",
+                    "tooLargeBody": "Ten plik ma {size}, czyli więcej niż limit {cap} dla podglądu na stronie. Kliknij, aby go pobrać i otworzyć w programie Excel.",
+                    "download": "Pobierz XLSX",
+                    "sheetTabsLabel": "Karty arkuszy",
+                    "truncated": "Wyświetlono pierwsze {cap} z {total} wierszy. Pobierz plik, aby zobaczyć resztę.",
+                    "emptyWorkbook": "Skoroszyt nie zawiera arkuszy"
                 },
                 "image": {
-                    "label": "Image viewer",
-                    "tooLargeTitle": "Image too large to preview inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download.",
-                    "download": "Download image"
+                    "label": "Przeglądarka obrazów",
+                    "tooLargeTitle": "Obraz jest za duży na podgląd na stronie",
+                    "tooLargeBody": "Ten plik ma {size}, czyli więcej niż limit {cap} dla podglądu na stronie. Kliknij, aby go pobrać.",
+                    "download": "Pobierz obraz"
                 },
                 "video": {
-                    "label": "Video viewer",
-                    "tooLargeTitle": "Video too large to stream inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download and play locally.",
-                    "download": "Download video",
-                    "unsupported": "Your browser does not support inline video playback."
+                    "label": "Przeglądarka wideo",
+                    "tooLargeTitle": "Wideo jest za duże do odtworzenia na stronie",
+                    "tooLargeBody": "Ten plik ma {size}, czyli więcej niż limit {cap} dla podglądu na stronie. Kliknij, aby go pobrać i odtworzyć lokalnie.",
+                    "download": "Pobierz wideo",
+                    "unsupported": "Twoja przeglądarka nie obsługuje odtwarzania wideo na stronie."
                 },
                 "audio": {
-                    "label": "Audio viewer",
-                    "tooLargeTitle": "Audio too large to stream inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download and play locally.",
-                    "download": "Download audio",
-                    "unsupported": "Your browser does not support inline audio playback."
+                    "label": "Przeglądarka audio",
+                    "tooLargeTitle": "Plik audio jest za duży do odtworzenia na stronie",
+                    "tooLargeBody": "Ten plik ma {size}, czyli więcej niż limit {cap} dla podglądu na stronie. Kliknij, aby go pobrać i odtworzyć lokalnie.",
+                    "download": "Pobierz audio",
+                    "unsupported": "Twoja przeglądarka nie obsługuje odtwarzania audio na stronie."
                 },
                 "search": {
-                    "triggerLabel": "Search KB…",
-                    "dialogLabel": "Knowledge Base search",
-                    "inputLabel": "Search query",
-                    "placeholder": "Type to search documents…",
-                    "hint": "Type at least {min} characters to search.",
-                    "loading": "Searching…",
-                    "empty": "No documents match \"{query}\".",
-                    "error": "Search failed ({error})."
+                    "triggerLabel": "Szukaj w bazie wiedzy…",
+                    "dialogLabel": "Wyszukiwanie w bazie wiedzy",
+                    "inputLabel": "Zapytanie",
+                    "placeholder": "Wpisz, aby wyszukać dokumenty…",
+                    "hint": "Wpisz co najmniej {min} znaki, aby wyszukać.",
+                    "loading": "Wyszukiwanie…",
+                    "empty": "Brak dokumentów pasujących do „{query}”.",
+                    "error": "Wyszukiwanie nie powiodło się ({error})."
                 },
                 "wikilink": {
-                    "hint": "Type to search for a KB document…",
-                    "empty": "No documents match \"{query}\".",
-                    "listLabel": "Wikilink suggestions"
+                    "hint": "Wpisz, aby wyszukać dokument w bazie wiedzy…",
+                    "empty": "Brak dokumentów pasujących do „{query}”.",
+                    "listLabel": "Sugestie wikilinków"
                 },
                 "mention": {
-                    "hint": "Type to search for a KB document or agent…",
-                    "empty": "Nothing matches \"{query}\".",
+                    "hint": "Wpisz, aby wyszukać dokument w bazie wiedzy lub agenta…",
+                    "empty": "Nic nie pasuje do „{query}”.",
                     "sections": {
-                        "docs": "Documents",
-                        "agents": "Agents"
+                        "docs": "Dokumenty",
+                        "agents": "Agenci"
                     }
                 },
                 "citation": {
-                    "loading": "Loading citation…",
-                    "missing": "Citation \"{raw}\" not found in this knowledge base.",
-                    "error": "Failed to resolve citation ({error}).",
-                    "open": "Open document",
-                    "citedLabel": "Cited:"
+                    "loading": "Wczytywanie cytowania…",
+                    "missing": "Nie znaleziono cytowania „{raw}” w tej bazie wiedzy.",
+                    "error": "Nie udało się odczytać cytowania ({error}).",
+                    "open": "Otwórz dokument",
+                    "citedLabel": "Cytowane:"
                 },
                 "history": {
-                    "title": "Document history",
-                    "dialogLabel": "Knowledge Base document history",
-                    "close": "Close",
-                    "loading": "Loading history…",
-                    "error": "Failed to load history ({error}).",
-                    "empty": "No prior versions yet. Edits will appear here once the doc has been mirrored to Git.",
-                    "cancel": "Cancel",
-                    "restore": "Restore to {sha}",
-                    "restoring": "Restoring…"
+                    "title": "Historia dokumentu",
+                    "dialogLabel": "Historia dokumentu bazy wiedzy",
+                    "close": "Zamknij",
+                    "loading": "Wczytywanie historii…",
+                    "error": "Nie udało się wczytać historii ({error}).",
+                    "empty": "Brak wcześniejszych wersji. Edycje pojawią się tutaj, gdy dokument zostanie odzwierciedlony w Git.",
+                    "cancel": "Anuluj",
+                    "restore": "Przywróć do {sha}",
+                    "restoring": "Przywracanie…"
                 },
                 "sidePanel": {
-                    "title": "Document details",
-                    "subtitle": "Metadata, lock state, and history for this document.",
+                    "title": "Szczegóły dokumentu",
+                    "subtitle": "Metadane, stan blokady i historia tego dokumentu.",
                     "sections": {
-                        "class": "Class",
+                        "class": "Klasa",
                         "status": "Status",
-                        "lock": "Lock",
-                        "tags": "Tags",
-                        "description": "Description",
-                        "language": "Language",
-                        "source": "Source",
-                        "counts": "Length",
-                        "history": "History"
+                        "lock": "Blokada",
+                        "tags": "Tagi",
+                        "description": "Opis",
+                        "language": "Język",
+                        "source": "Źródło",
+                        "counts": "Długość",
+                        "history": "Historia"
                     },
-                    "unlocked": "Unlocked",
-                    "emptyTags": "No tags",
-                    "emptyDescription": "No description",
-                    "wordCount": "{count, plural, one {# word} other {# words}}",
-                    "tokenCount": "{count, plural, one {# token} other {# tokens}}",
+                    "unlocked": "Odblokowany",
+                    "emptyTags": "Brak tagów",
+                    "emptyDescription": "Brak opisu",
+                    "wordCount": "{count, plural, one {# słowo} few {# słowa} many {# słów} other {# słowa}}",
+                    "tokenCount": "{count, plural, one {# token} few {# tokeny} many {# tokenów} other {# tokena}}",
                     "sources": {
-                        "user": "User",
+                        "user": "Użytkownik",
                         "agent": "Agent",
-                        "imported": "Imported",
-                        "seeded": "Seeded"
+                        "imported": "Zaimportowany",
+                        "seeded": "Wstępnie załadowany"
                     },
-                    "viewHistory": "View Git history",
-                    "historyComingSoon": "Git history view ships in the next KB drop."
+                    "viewHistory": "Pokaż historię Git",
+                    "historyComingSoon": "Widok historii Git pojawi się w następnym wydaniu bazy wiedzy."
                 },
                 "addDoc": {
                     "button": "+ Dodaj",
@@ -7508,262 +7765,268 @@
                     "errorPartial": "Usunięto {ok}, nie udało się {failed}."
                 },
                 "review": {
-                    "nav": "Review",
-                    "navAria": "Review queue — {count} documents awaiting review",
-                    "metaTitle": "Knowledge Base review queue",
-                    "title": "Review queue",
-                    "subtitle": "Agent-written notes stay out of agent context until you accept them.",
-                    "empty": "Nothing to review. New agent-written documents will appear here.",
-                    "loading": "Loading the review queue…",
-                    "retry": "Try again",
-                    "source": "From {source}",
-                    "accept": "Accept",
-                    "editThenAccept": "Edit & accept",
-                    "supersede": "Supersede",
-                    "supersedePrompt": "Replaced by",
-                    "supersedePlaceholder": "Pick the surviving decision…",
-                    "supersedeConfirm": "Supersede",
-                    "archive": "Archive",
-                    "cancel": "Cancel",
-                    "preview": "Toggle content preview",
-                    "previewLoading": "Loading preview…",
-                    "previewEmpty": "This document has no body yet.",
-                    "bannerMessage": "This document is awaiting review — it is not feeding agent context yet. Edit it if needed, then accept."
+                    "nav": "Przegląd",
+                    "navAria": "Kolejka przeglądu, dokumenty oczekujące: {count}",
+                    "metaTitle": "Kolejka przeglądu bazy wiedzy",
+                    "title": "Kolejka przeglądu",
+                    "subtitle": "Notatki napisane przez agentów nie trafiają do kontekstu agentów, dopóki ich nie zaakceptujesz.",
+                    "empty": "Nic do przejrzenia. Nowe dokumenty napisane przez agentów pojawią się tutaj.",
+                    "loading": "Wczytywanie kolejki przeglądu…",
+                    "retry": "Spróbuj ponownie",
+                    "source": "Źródło: {source}",
+                    "accept": "Zaakceptuj",
+                    "editThenAccept": "Edytuj i zaakceptuj",
+                    "supersede": "Zastąp",
+                    "supersedePrompt": "Zastąpione przez",
+                    "supersedePlaceholder": "Wybierz decyzję, która zostaje…",
+                    "supersedeConfirm": "Zastąp",
+                    "archive": "Archiwizuj",
+                    "cancel": "Anuluj",
+                    "preview": "Pokaż lub ukryj podgląd treści",
+                    "previewLoading": "Wczytywanie podglądu…",
+                    "previewEmpty": "Ten dokument nie ma jeszcze treści.",
+                    "bannerMessage": "Ten dokument czeka na przegląd: nie trafia jeszcze do kontekstu agentów. W razie potrzeby go edytuj, a potem zaakceptuj."
                 },
                 "workbench": {
-                    "title": "Knowledge Base workbench",
-                    "metaTitle": "Knowledge Base workbench",
-                    "empty": "Select a document from the tree, or drag a file onto the tree to upload one.",
+                    "title": "Warsztat bazy wiedzy",
+                    "metaTitle": "Warsztat bazy wiedzy",
+                    "empty": "Wybierz dokument z drzewa albo przeciągnij plik na drzewo, aby go przesłać.",
                     "tab": {
                         "kb": "Baza wiedzy",
-                        "originals": "Originals",
+                        "originals": "Oryginały",
                         "agentMemory": "Pamięć agentów"
                     },
                     "originals": {
-                        "empty": "No original files yet. Drag a file onto the tree to upload one.",
-                        "loading": "Loading originals…",
-                        "error": "Could not load originals.",
-                        "retry": "Retry extraction",
-                        "retrying": "Retrying…",
-                        "openDocument": "Open extracted document",
-                        "download": "Download original",
+                        "empty": "Brak oryginalnych plików. Przeciągnij plik na drzewo, aby go przesłać.",
+                        "loading": "Wczytywanie oryginałów…",
+                        "error": "Nie udało się wczytać oryginałów.",
+                        "retry": "Ponów wyodrębnianie",
+                        "retrying": "Ponawianie…",
+                        "openDocument": "Otwórz wyodrębniony dokument",
+                        "download": "Pobierz oryginał",
                         "status": {
-                            "pending": "Pending",
-                            "running": "Extracting…",
-                            "succeeded": "Extracted",
-                            "skipped": "Not extractable",
-                            "failed": "Extraction failed"
+                            "pending": "Oczekuje",
+                            "running": "Wyodrębnianie…",
+                            "succeeded": "Wyodrębniono",
+                            "skipped": "Nie do wyodrębnienia",
+                            "failed": "Wyodrębnianie nie powiodło się"
                         }
                     },
                     "editor": {
-                        "preview": "Preview",
-                        "savedAt": "Saved {seconds}s ago",
-                        "saving": "Saving…",
-                        "placeholder": "Start writing…"
+                        "preview": "Podgląd",
+                        "savedAt": "Zapisano {seconds} s temu",
+                        "saving": "Zapisywanie…",
+                        "placeholder": "Zacznij pisać…"
                     },
                     "wikilink": {
-                        "searching": "Searching documents…",
-                        "noMatches": "No matches — type more.",
-                        "listLabel": "Wikilink suggestions"
+                        "searching": "Wyszukiwanie dokumentów…",
+                        "noMatches": "Brak wyników. Wpisz więcej.",
+                        "listLabel": "Sugestie wikilinków"
                     },
                     "mention": {
-                        "searching": "Searching…",
-                        "noMatches": "No matches — type more.",
-                        "listLabel": "Mention suggestions",
+                        "searching": "Wyszukiwanie…",
+                        "noMatches": "Brak wyników. Wpisz więcej.",
+                        "listLabel": "Sugestie wzmianek",
                         "label": {
-                            "doc": "Doc",
+                            "doc": "Dokument",
                             "agent": "Agent"
                         }
                     },
-                    "conflict": "This document was edited elsewhere. Reload to see the latest.",
-                    "reload": "Reload",
+                    "conflict": "Ten dokument został edytowany w innym miejscu. Wczytaj ponownie, aby zobaczyć najnowszą wersję.",
+                    "reload": "Wczytaj ponownie",
                     "keepMine": "Zachowaj moją wersję",
-                    "locked": "This document is locked.",
+                    "locked": "Ten dokument jest zablokowany.",
                     "upload": {
-                        "dropPrompt": "Drop files here to upload",
+                        "dropPrompt": "Upuść pliki tutaj, aby je przesłać",
                         "modal": {
-                            "title": "Upload to Knowledge Base",
-                            "targetClass": "Target class",
-                            "tags": "Tags",
-                            "tagsPlaceholder": "Type a tag and press Enter",
-                            "description": "Description",
-                            "descriptionPlaceholder": "Short summary of the file(s) you are uploading",
-                            "autoClassify": "Let the agent reclassify after extraction",
-                            "upload": "Upload",
-                            "cancel": "Cancel"
+                            "title": "Prześlij do bazy wiedzy",
+                            "targetClass": "Klasa docelowa",
+                            "tags": "Tagi",
+                            "tagsPlaceholder": "Wpisz tag i naciśnij Enter",
+                            "description": "Opis",
+                            "descriptionPlaceholder": "Krótkie podsumowanie przesyłanych plików",
+                            "autoClassify": "Pozwól agentowi ponownie sklasyfikować po wyodrębnieniu",
+                            "upload": "Prześlij",
+                            "cancel": "Anuluj"
                         },
                         "progress": {
-                            "uploading": "Uploading",
-                            "done": "Done",
-                            "failed": "Failed"
+                            "uploading": "Przesyłanie",
+                            "done": "Gotowe",
+                            "failed": "Niepowodzenie"
                         }
                     },
                     "metadata": {
-                        "title": "Metadata",
-                        "class": "Class",
+                        "title": "Metadane",
+                        "class": "Klasa",
                         "tags": {
-                            "label": "Tags",
-                            "add": "Add tag",
-                            "placeholder": "Type a tag and press Enter",
-                            "remove": "Remove tag {tag}"
+                            "label": "Tagi",
+                            "add": "Dodaj tag",
+                            "placeholder": "Wpisz tag i naciśnij Enter",
+                            "remove": "Usuń tag {tag}"
                         },
-                        "description": "Description",
-                        "descriptionPlaceholder": "Short summary of this document",
+                        "description": "Opis",
+                        "descriptionPlaceholder": "Krótkie podsumowanie tego dokumentu",
                         "status": "Status",
-                        "statusActive": "Active",
-                        "statusArchived": "Archived",
-                        "statusDraft": "Draft",
+                        "statusActive": "Aktywny",
+                        "statusArchived": "Zarchiwizowany",
+                        "statusDraft": "Szkic",
                         "lock": {
-                            "toggle": "Locked",
-                            "mode": "Lock mode",
-                            "modeFull": "Full lock",
-                            "modeAdditionsOnly": "Additions only"
+                            "toggle": "Zablokowany",
+                            "mode": "Tryb blokady",
+                            "modeFull": "Pełna blokada",
+                            "modeAdditionsOnly": "Tylko dopisywanie"
                         },
-                        "language": "Language",
-                        "languagePlaceholder": "BCP-47 code (e.g. en, en-US)",
-                        "source": "Source",
-                        "history": "View Git history",
-                        "historyComingSoon": "Coming in slice E",
-                        "saveFailed": "Save failed",
-                        "lockedBanner": "This document is locked."
+                        "language": "Język",
+                        "languagePlaceholder": "Kod BCP-47 (np. en, en-US)",
+                        "languageInvalid": "Użyj kodu języka o długości od 2 do 8 znaków (np. en, en-US).",
+                        "source": "Źródło",
+                        "history": "Pokaż historię Git",
+                        "historyComingSoon": "Pojawi się w etapie E",
+                        "saveFailed": "Zapis nie powiódł się",
+                        "lockedBanner": "Ten dokument jest zablokowany."
                     },
                     "viewer": {
                         "sizeBlocked": {
-                            "title": "Preview unavailable — file too large",
-                            "description": "This file is {size} which exceeds the inline preview cap of {cap}. Download it to view locally.",
-                            "download": "Download original"
+                            "title": "Podgląd niedostępny: plik jest za duży",
+                            "description": "Ten plik ma {size}, czyli więcej niż limit podglądu na stronie wynoszący {cap}. Pobierz go, aby wyświetlić lokalnie.",
+                            "download": "Pobierz oryginał"
                         },
                         "unsupported": {
-                            "title": "Preview unavailable for this format",
-                            "description": "No inline viewer is available for {mime}. Download the file to open it in a native application.",
-                            "download": "Download original"
+                            "title": "Podgląd niedostępny dla tego formatu",
+                            "description": "Brak przeglądarki na stronie dla typu {mime}. Pobierz plik, aby otworzyć go w natywnej aplikacji.",
+                            "download": "Pobierz oryginał"
                         }
                     },
                     "contextMenu": {
-                        "rename": "Rename",
-                        "renameTitle": "Rename document",
-                        "renameDescription": "Give it a new path. Links to it in other documents of this Work are updated to match.",
-                        "renamePathLabel": "Path",
-                        "renamePathHint": "A class folder and a file name ending in .md, for example brand/voice.md",
-                        "renameInvalidPath": "Use a class folder and a file name ending in .md, with only letters, digits, dashes, underscores and dots (for example brand/voice.md).",
-                        "renamePathTaken": "Another document is already at that path.",
-                        "renameLinkedFromLocked": "Locked documents link to this one. Unlock them first so their links can be updated.",
-                        "renameOrgDocumentPath": "That path belongs to a document this Work inherits from its organization. Renaming to or from it is not supported.",
+                        "rename": "Zmień nazwę",
+                        "renameTitle": "Zmień nazwę dokumentu",
+                        "renameDescription": "Nadaj mu nową ścieżkę. Linki do niego w innych dokumentach tego Work zostaną odpowiednio zaktualizowane.",
+                        "renamePathLabel": "Ścieżka",
+                        "renamePathHint": "Folder klasy i nazwa pliku zakończona na .md, na przykład brand/voice.md",
+                        "renameInvalidPath": "Użyj folderu klasy i nazwy pliku zakończonej na .md, zawierającej tylko litery, cyfry, myślniki, podkreślenia i kropki (na przykład brand/voice.md).",
+                        "renamePathTaken": "Pod tą ścieżką jest już inny dokument.",
+                        "renameLinkedFromLocked": "Zablokowane dokumenty zawierają linki do tego dokumentu. Najpierw je odblokuj, aby można było zaktualizować ich linki.",
+                        "renameOrgDocumentPath": "Ta ścieżka należy do dokumentu, który ten Work dziedziczy po swojej organizacji. Zmiana nazwy na tę ścieżkę lub z niej nie jest obsługiwana.",
                         "renamePathNesting": "Dokumentu nie można zapisać w ścieżce innego dokumentu (ani umieścić innych dokumentów pod własną ścieżką).",
                         "renameLinksSkipped": "Zmieniono nazwę. {count, plural, one {# dokument nadal odsyła} few {# dokumenty nadal odsyłają} many {# dokumentów nadal odsyła} other {# dokumentu nadal odsyła}} do starej ścieżki: {paths}",
-                        "renameForbidden": "You can't rename this document: it is locked, or you can't edit this Work.",
-                        "renameNotFound": "This document no longer exists. Reload the page.",
-                        "renameFailed": "Couldn't rename the document — try again.",
-                        "duplicate": "Duplicate",
-                        "lock": "Lock",
-                        "lockFull": "Full lock",
-                        "lockAdditionsOnly": "Additions-only lock",
-                        "unlock": "Unlock",
-                        "archive": "Archive",
-                        "delete": "Delete",
-                        "copyPath": "Copy path",
-                        "copyWikilink": "Copy wikilink",
-                        "lockedDisabledTooltip": "Unlock the document to perform this action.",
-                        "deleteConfirmTitle": "Delete document?",
-                        "deleteConfirmInstruction": "Type \"{name}\" to confirm. This cannot be undone.",
-                        "deleteConfirmInput": "Document name",
-                        "deleteCancel": "Cancel",
-                        "deleteConfirm": "Delete"
+                        "renameForbidden": "Nie możesz zmienić nazwy tego dokumentu: jest zablokowany albo nie możesz edytować tego Work.",
+                        "renameNotFound": "Ten dokument już nie istnieje. Odśwież stronę.",
+                        "renameFailed": "Nie udało się zmienić nazwy dokumentu. Spróbuj ponownie.",
+                        "duplicate": "Duplikuj",
+                        "lock": "Zablokuj",
+                        "lockFull": "Pełna blokada",
+                        "lockAdditionsOnly": "Blokada tylko do dopisywania",
+                        "unlock": "Odblokuj",
+                        "archive": "Archiwizuj",
+                        "delete": "Usuń",
+                        "copyPath": "Kopiuj ścieżkę",
+                        "copyWikilink": "Kopiuj wikilink",
+                        "lockedDisabledTooltip": "Odblokuj dokument, aby wykonać tę akcję.",
+                        "updateFailed": "Nie udało się zapisać zmiany. Spróbuj ponownie.",
+                        "lockFailed": "Nie udało się zablokować dokumentu. Spróbuj ponownie.",
+                        "unlockFailed": "Nie udało się odblokować dokumentu. Spróbuj ponownie.",
+                        "deleteFailed": "Nie udało się usunąć dokumentu. Spróbuj ponownie.",
+                        "deleteConfirmTitle": "Usunąć dokument?",
+                        "deleteConfirmInstruction": "Wpisz „{name}”, aby potwierdzić. Tego nie można cofnąć.",
+                        "deleteConfirmInput": "Nazwa dokumentu",
+                        "deleteCancel": "Anuluj",
+                        "deleteConfirm": "Usuń"
                     },
                     "search": {
-                        "placeholder": "Search Knowledge Base documents…",
-                        "empty": "Type to search KB documents.",
-                        "noResults": "No documents matched your search.",
-                        "searching": "Searching…",
+                        "placeholder": "Szukaj dokumentów w bazie wiedzy…",
+                        "empty": "Wpisz, aby wyszukać dokumenty w bazie wiedzy.",
+                        "noResults": "Żaden dokument nie pasuje do wyszukiwania.",
+                        "failed": "Nie udało się przeprowadzić wyszukiwania.",
+                        "searching": "Wyszukiwanie…",
                         "filter": {
-                            "class": "Class",
-                            "tags": "Tags",
+                            "class": "Klasa",
+                            "tags": "Tagi",
                             "status": "Status",
-                            "locked": "Locked only",
-                            "language": "Language"
+                            "locked": "Tylko zablokowane",
+                            "language": "Język"
                         }
                     },
                     "history": {
-                        "title": "Document Git history",
-                        "placeholder": "No commits yet for this document.",
-                        "placeholderDescription": "The Git-mirror background job will populate this list after the next edit lands. If this persists, the backend endpoint may still be rolling out — track follow-up at EW-732.",
-                        "restore": "Restore",
-                        "restored": "Restored",
-                        "failed": "Restore failed",
-                        "close": "Close"
+                        "title": "Historia Git dokumentu",
+                        "placeholder": "Ten dokument nie ma jeszcze żadnych zatwierdzeń.",
+                        "placeholderDescription": "Proces w tle, który odzwierciedla dokumenty w Git, wypełni tę listę po kolejnej edycji. Jeśli ten stan się utrzymuje, endpoint backendu może być jeszcze wdrażany: śledź postępy w EW-732.",
+                        "restore": "Przywróć",
+                        "restored": "Przywrócono",
+                        "failed": "Przywracanie nie powiodło się",
+                        "close": "Zamknij"
                     }
                 },
                 "facets": {
-                    "searchLabel": "Search memory",
-                    "searchPlaceholder": "Search titles and content…",
-                    "clear": "Clear filters",
-                    "typeLabel": "Type",
-                    "sourceLabel": "Source",
-                    "noMatches": "No documents match these filters.",
-                    "activeCount": "{count} matching",
+                    "searchLabel": "Szukaj w pamięci",
+                    "searchPlaceholder": "Szukaj w tytułach i treści…",
+                    "clear": "Wyczyść filtry",
+                    "typeLabel": "Typ",
+                    "sourceLabel": "Źródło",
+                    "noMatches": "Żaden dokument nie pasuje do tych filtrów.",
+                    "activeCount": "Pasujące: {count}",
                     "badge": {
-                        "human": "Human",
+                        "human": "Człowiek",
                         "agent": "Agent",
-                        "synthesized": "Synthesized",
-                        "connector": "Connector"
+                        "synthesized": "Syntetyzowany",
+                        "connector": "Konektor"
                     },
                     "badgeAria": {
-                        "human": "Written by a person",
-                        "agent": "Written by an agent run",
-                        "synthesized": "Merged by memory consolidation",
-                        "connector": "Came from a connected tool: {source}"
+                        "human": "Napisane przez człowieka",
+                        "agent": "Napisane podczas uruchomienia agenta",
+                        "synthesized": "Scalone przez konsolidację pamięci",
+                        "connector": "Pochodzi z połączonego narzędzia: {source}"
                     }
                 },
                 "health": {
-                    "title": "Memory health",
-                    "subtitle": "How well the Knowledge Base is answering the questions agents actually ask.",
-                    "loading": "Measuring memory health…",
-                    "error": "Could not load memory health.",
-                    "retry": "Try again",
-                    "window": "Last {days} days",
-                    "notMeasurable": "Not measurable yet",
+                    "title": "Kondycja pamięci",
+                    "subtitle": "Jak dobrze baza wiedzy odpowiada na pytania, które agenci faktycznie zadają.",
+                    "loading": "Mierzenie kondycji pamięci…",
+                    "error": "Nie udało się wczytać kondycji pamięci.",
+                    "retry": "Spróbuj ponownie",
+                    "window": "Ostatnie {days} dni",
+                    "notMeasurable": "Jeszcze nie do zmierzenia",
                     "recall": {
-                        "label": "Recall hit rate",
-                        "explainer": "Of the documents we put in front of an agent, how many did it actually use. Low means we are injecting the wrong things.",
-                        "detail": "{cited} of {retrieved} injected documents were cited.",
-                        "noSignal": "Nothing has cited a document yet, so this cannot be measured — a 0% here would be a guess, not a fact."
+                        "label": "Trafność pobierania",
+                        "explainer": "Ile z dokumentów, które pokazujemy agentowi, faktycznie wykorzystał. Niska wartość oznacza, że wstrzykujemy nie to, co trzeba.",
+                        "detail": "Zacytowano {cited} z {retrieved} wstrzykniętych dokumentów.",
+                        "noSignal": "Żaden dokument nie został jeszcze zacytowany, więc nie da się tego zmierzyć: 0% byłoby tu zgadywaniem, a nie faktem."
                     },
                     "stale": {
-                        "label": "Stale decisions",
-                        "explainer": "Settled decisions nobody has touched in {days} days. High means the decision log is drifting from how the team actually works.",
-                        "detail": "{stale} of {accepted} accepted decisions are stale.",
-                        "none": "No accepted decisions yet."
+                        "label": "Nieaktualne decyzje",
+                        "explainer": "Podjęte decyzje, których nikt nie ruszał od {days} dni. Wysoka wartość oznacza, że rejestr decyzji rozmija się z tym, jak zespół faktycznie pracuje.",
+                        "detail": "Nieaktualne: {stale} z {accepted} zaakceptowanych decyzji.",
+                        "none": "Brak zaakceptowanych decyzji."
                     },
                     "backlog": {
-                        "label": "Awaiting review",
-                        "explainer": "Agent-written notes stay out of agent context until a human accepts them. A growing backlog means learning is being captured and then discarded.",
-                        "detail": "Oldest has waited {oldest} days; average {average} days.",
-                        "none": "Nothing is waiting for review."
+                        "label": "Oczekuje na przegląd",
+                        "explainer": "Notatki napisane przez agentów nie trafiają do kontekstu agentów, dopóki człowiek ich nie zaakceptuje. Rosnąca zaległość oznacza, że wiedza jest zbierana, a potem odrzucana.",
+                        "detail": "Dni oczekiwania: najdłużej {oldest}, średnio {average}.",
+                        "none": "Nic nie czeka na przegląd."
                     },
                     "gaps": {
-                        "label": "Questions we could not answer",
-                        "explainer": "Searches that returned nothing. These are fed into the next consolidation pass as synthesis candidates.",
-                        "occurrences": "asked {count}x",
-                        "none": "Every question in this window returned something."
+                        "label": "Pytania, na które nie umieliśmy odpowiedzieć",
+                        "explainer": "Wyszukiwania, które nic nie zwróciły. Trafiają do następnej rundy konsolidacji jako kandydaci do syntezy.",
+                        "occurrences": "liczba pytań: {count}",
+                        "none": "Każde pytanie w tym okresie coś zwróciło."
                     },
                     "uncited": {
-                        "label": "Injected but never used",
-                        "retrievals": "injected {count}x",
-                        "none": "Everything injected has been used."
+                        "label": "Wstrzyknięte, ale nigdy nieużyte",
+                        "retrievals": "liczba wstrzyknięć: {count}",
+                        "none": "Wszystko, co wstrzyknięto, zostało użyte."
                     }
                 },
                 "askWhy": {
-                    "trigger": "Ask why",
-                    "title": "Why this document showed up",
-                    "subtitle": "The recorded retrieval trail — no AI, no guessing.",
-                    "loading": "Loading the retrieval trail…",
-                    "error": "Could not load the retrieval trail.",
-                    "empty": "This document has not been retrieved in the last {days} days.",
-                    "alwaysInjected": "Always injected (no query)",
-                    "resultCount": "{count} documents returned",
-                    "citations": "Cited {count}x",
-                    "total": "{count} retrievals in the last {days} days",
-                    "close": "Close"
+                    "trigger": "Zapytaj dlaczego",
+                    "title": "Dlaczego ten dokument się pojawił",
+                    "subtitle": "Zarejestrowany ślad pobrań: bez AI, bez zgadywania.",
+                    "loading": "Wczytywanie śladu pobrań…",
+                    "error": "Nie udało się wczytać śladu pobrań.",
+                    "empty": "Ten dokument nie był pobierany w ciągu ostatnich {days} dni.",
+                    "alwaysInjected": "Zawsze wstrzykiwany (bez zapytania)",
+                    "resultCount": "Zwrócone dokumenty: {count}",
+                    "citations": "Liczba cytowań: {count}",
+                    "total": "Pobrania z ostatnich {days} dni: {count}",
+                    "close": "Zamknij"
                 }
             },
             "runsSummary": {
@@ -10171,6 +10434,68 @@
             "configureDeployProvider": "Skonfiguruj dostawcę wdrożeń",
             "deployConfigured": "Dostawca wdrożeń skonfigurowany ({provider})",
             "opened": "Otwarty",
+            "toolLabels": {
+                "listWorks": "Pobieranie prac",
+                "getWorkDetails": "Wczytywanie pracy",
+                "getStats": "Wczytywanie statystyk",
+                "getWorkItemsSummary": "Wczytywanie podsumowania elementów",
+                "getWorkConfig": "Wczytywanie konfiguracji",
+                "getGenerationHistory": "Wczytywanie historii",
+                "getScheduleStatus": "Sprawdzanie harmonogramu",
+                "syncWork": "Synchronizowanie pracy",
+                "checkGitConnection": "Sprawdzanie Git",
+                "checkDeployConnection": "Sprawdzanie połączenia wdrożeń",
+                "listGitProviders": "Sprawdzanie dostawców",
+                "listAvailablePipelines": "Wczytywanie potoków",
+                "createWorkManual": "Tworzenie pracy",
+                "createWorkWithAI": "Tworzenie pracy z AI",
+                "importWork": "Importowanie pracy",
+                "analyzeImportSource": "Analizowanie repozytorium",
+                "inspectAppSource": "Sprawdzanie repozytorium",
+                "updateWork": "Aktualizowanie pracy",
+                "deleteWork": "Usuwanie pracy",
+                "addItem": "Dodawanie elementu",
+                "removeItem": "Usuwanie elementu",
+                "updateItem": "Aktualizowanie elementu",
+                "generateItems": "Uruchamianie generowania",
+                "checkItemHealth": "Sprawdzanie stanu elementu",
+                "regenerateMarkdown": "Ponowne generowanie Markdown",
+                "deployWork": "Wdrażanie",
+                "checkDeploymentStatus": "Sprawdzanie wdrożenia",
+                "listDomains": "Wczytywanie domen",
+                "setSchedule": "Aktualizowanie harmonogramu",
+                "runScheduleNow": "Uruchamianie harmonogramu",
+                "cancelSchedule": "Anulowanie harmonogramu",
+                "webSearch": "Przeszukiwanie sieci",
+                "getUserInfo": "Wczytywanie profilu użytkownika",
+                "suggestWorks": "Szukanie pomysłów na nowe prace",
+                "navigate": "Otwieranie strony",
+                "reloadPage": "Odświeżanie"
+            },
+            "toolFailed": "{label}: niepowodzenie",
+            "toolFailedWithError": "{label}: niepowodzenie ({error})",
+            "connectFailed": "Nie udało się połączyć",
+            "confirmCard": {
+                "title": "Potwierdź tę akcję",
+                "destructive": "Tej operacji nie można cofnąć.",
+                "privileged": "To zmienia, co Twoi agenci mogą robić, co wiedzą lub jakie dostają polecenia.",
+                "confirm": "Potwierdź",
+                "cancel": "Anuluj",
+                "confirming": "Potwierdzanie…",
+                "cancelled": "Anulowano"
+            },
+            "searchResults": {
+                "unavailable": "Wyszukiwanie niedostępne",
+                "configure": "Skonfiguruj dostawcę wyszukiwania",
+                "noResults": "Nie znaleziono wyników",
+                "moreResults": "{count, plural, one {Jeszcze # wynik} few {Jeszcze # wyniki} many {Jeszcze # wyników} other {Jeszcze # wyniku}}"
+            },
+            "inCanvas": "na kanwie",
+            "stats": {
+                "works": "Prace",
+                "items": "Elementy",
+                "websites": "Witryny"
+            },
             "historyEmpty": "Brak rozmów. Zapytaj o coś Ever SI, aby zacząć.",
             "historyUntitled": "Rozmowa bez tytułu",
             "historyToday": "Dzisiaj",
@@ -10212,6 +10537,37 @@
                 "noModels": "Brak dostępnych modeli",
                 "context": "kontekst {value}"
             },
+            "conversations": {
+                "newConversation": "Nowa rozmowa",
+                "nameThis": "Nazwij tę rozmowę",
+                "nameHint": "Bez nazwy w jej miejscu widać pierwszą wiadomość.",
+                "nameTooLong": "Nazwa może mieć najwyżej tyle znaków: {max}. Ta ma {count}.",
+                "nameLabel": "Nazwa rozmowy",
+                "nameCount": "{count} / {max}",
+                "nameFailed": "Nie udało się zapisać nazwy. Spróbuj ponownie.",
+                "save": "Zapisz",
+                "cancel": "Anuluj",
+                "emptyTitle": "Na razie brak rozmów z {agent}.",
+                "emptyBody": "Wyślij wiadomość, aby zacząć rozmowę.",
+                "emptyAction": "Napisz do {agent}",
+                "loadError": "Nie udało się wczytać rozmów.",
+                "tryAgain": "Spróbuj ponownie",
+                "contextChip": "{type}: {name}",
+                "contextTypes": {
+                    "mission": "Misja",
+                    "task": "Zadanie",
+                    "work": "Praca",
+                    "idea": "Pomysł",
+                    "agent": "Agent"
+                },
+                "messagesLoadError": "Nie udało się wczytać tej rozmowy.",
+                "startHint": "Wyślij wiadomość, aby zacząć rozmowę z {agent}.",
+                "placeholder": "Napisz do {agent}…",
+                "you": "Ty",
+                "attachments": "Załączone pliki",
+                "attachmentFallbackName": "Załącznik",
+                "openAttachment": "Otwórz {name}"
+            },
             "changeCard": {
                 "starting": "Uruchamianie…",
                 "cancelled": "Anulowano",
@@ -10248,8 +10604,28 @@
                 "openCaps": "Otwórz limity"
             },
             "panel": {
+                "back": "Wstecz",
+                "switch": "Przełącz",
+                "switchPlaceholder": "Szukaj agentów i rozmów…",
+                "agents": "Agenci",
                 "assistant": "Ever SI",
-                "close": "Zamknij Ever SI"
+                "assistantHint": "Works, treści i twoje dane",
+                "noAgents": "Żaden agent nie pasuje.",
+                "agentsLoadError": "Nie udało się wczytać twoich agentów.",
+                "close": "Zamknij Ever SI",
+                "resetWidth": "Przywróć szerokość",
+                "resizeHint": "Przeciągnij albo użyj strzałek, aby zmienić rozmiar. Kliknij dwukrotnie lub naciśnij Home, aby przywrócić.",
+                "unread": "Nieprzeczytane",
+                "aboutContext": "Wybierz agenta, aby porozmawiać o {name}.",
+                "notAddressable": "Obecnie nieosiągalny"
+            },
+            "mentions": {
+                "noMatch": "Żaden agent ani członek zespołu nie pasuje do „{query}”.",
+                "noMatchHint": "Pisz dalej albo naciśnij Esc, aby zostawić to jako tekst.",
+                "pickerHint": "↑↓ przesuń · ↵ wstaw · Esc ✕",
+                "pickerLabel": "Agenci i członkowie zespołu do wspomnienia",
+                "loading": "Szukanie…",
+                "overLimit": "Jedna wiadomość mieści najwyżej tyle wzmianek: {max}. Reszta zostaje zwykłym tekstem."
             },
             "secretOnce": {
                 "copy": "Kopiuj",
@@ -12041,6 +12417,54 @@
                 "description": "Przypisani agenci przestaną przez niego wysyłać i odbierać wiadomości. Jego historia wiadomości zostanie usunięta razem z nim. Aby zachować historię, wyłącz zamiast tego adres.",
                 "cancel": "Anuluj",
                 "confirm": "Usuń"
+            },
+            "wizard": {
+                "title": "Dodaj adres e-mail",
+                "step": "Krok {step} z 4",
+                "directionQuestion": "Do czego służy ten adres?",
+                "directions": {
+                    "outbound": {
+                        "label": "Wysyłanie",
+                        "hint": "Agenci wysyłają e-maile z tego adresu."
+                    },
+                    "inbound": {
+                        "label": "Odbieranie",
+                        "hint": "Poczta wysłana na ten adres trafia do agenta."
+                    },
+                    "both": {
+                        "label": "Wysyłanie i odbieranie",
+                        "hint": "Jedna skrzynka do obu celów."
+                    }
+                },
+                "providerQuestion": "Który dostawca go obsługuje?",
+                "receivingNote": {
+                    "inbound": "Tylko {providers} mogą odbierać pocztę. Wtyczka wybranego dostawcy musi być włączona i skonfigurowana w Ustawienia → Wtyczki.",
+                    "both": "Tylko {providers} mogą wysyłać i odbierać pocztę. Wtyczka wybranego dostawcy musi być włączona i skonfigurowana w Ustawienia → Wtyczki."
+                },
+                "address": "Adres e-mail",
+                "addressPlaceholder": "agenci@twoja-domena.com",
+                "senderName": "Nazwa nadawcy (opcjonalnie)",
+                "senderNamePlaceholder": "Wsparcie Acme",
+                "defaultForReplies": "Używaj jako domyślnego adresu dla odpowiedzi",
+                "webhookTitle": "Zarejestruj ten przychodzący webhook u dostawcy {provider}:",
+                "webhookSecretRequired": "Przychodzące webhooki bez prawidłowego sekretu są odrzucane, więc poczta dociera dopiero po ustawieniu sekretu.",
+                "inboundSecret": {
+                    "postmark": "Ustaw pole „Inbound webhook secret” we wtyczce Postmark (Ustawienia → Wtyczki) i zarejestruj adres URL z tym sekretem jako uwierzytelnianie Basic: https://postmark:'<'secret>@…",
+                    "mailgun": "Ustaw pole „Webhook signing key” we wtyczce Mailgun (Ustawienia → Wtyczki) i skieruj forward() trasy Mailgun na ten adres URL.",
+                    "everEmailRouter": "Użyj adresu w domenie routera: @ever.email, chyba że operator ustawił EVER_EMAIL_DOMAIN (jeden właściciel na skrzynkę). Wspólny router wysyła już na ten adres URL, gdy tylko operator ustawi EVER_EMAIL_ROUTER_SECRET; nie musisz niczego rejestrować."
+                },
+                "invalidAddress": "Wpisz prawidłowy adres e-mail.",
+                "added": "Dodano <strong>{address}</strong>.",
+                "confirmationSent": "Wysłaliśmy link potwierdzający na adres {address}. Otwórz go i kliknij „{action}”. Agenci będą mogli wysyłać z tego adresu po jego potwierdzeniu. Link jest ważny przez 24 godziny.",
+                "beforeConfirm": "Zanim agenci będą mogli wysyłać z tego adresu, potwierdź, że możesz czytać jego pocztę: wysyłamy link potwierdzający na ten adres.",
+                "receivingOnly": "Odbieranie nie wymaga potwierdzenia. Przypisz adres do agenta na stronie skrzynki odbiorczej tego agenta, aby kierować do niego pocztę.",
+                "back": "Wstecz",
+                "next": "Dalej",
+                "adding": "Dodawanie…",
+                "sending": "Wysyłanie…",
+                "sendConfirmation": "Wyślij e-mail z potwierdzeniem",
+                "later": "Później",
+                "done": "Gotowe"
             }
         },
         "channels": {
@@ -12257,8 +12681,42 @@
         }
     },
     "claim": {
+        "metaTitle": "Odbiór zaproszenia",
+        "page": {
+            "unavailableTitle": "Zaproszenie niedostępne",
+            "ownerClaimTitle": "Przejmij własność {workName}",
+            "inviteTitle": "Masz zaproszenie do {workName}",
+            "signInAs": "Aby zaakceptować, zaloguj się na konto powiązane z <account>@{username}</account>.",
+            "roleOnAccept": "Rola po akceptacji: <value>{role}</value>",
+            "upstream": "Repozytorium źródłowe: <link>{url}</link>",
+            "expires": "Wygasa {date}"
+        },
+        "form": {
+            "accepted": "Zaproszenie zaakceptowane",
+            "transferPending": "Przeniesienie repozytorium oczekuje na akceptację. Zaakceptuj je u swojego dostawcy Git, aby dokończyć przekazanie.",
+            "openTransferPage": "Otwórz stronę przeniesienia →",
+            "transferCompleted": "Przeniesienie repozytorium zakończone.",
+            "transferFailed": "Próba przeniesienia repozytorium nie powiodła się. Zaproszenie zostało zapisane: skontaktuj się z osobą, która Cię zaprosiła, aby spróbować ponownie.",
+            "accessGranted": "Masz teraz dostęp do <link>{workName}</link>.",
+            "keptRepositories": "{count, plural, one {To repozytorium nie zostało przeniesione i pozostaje tam, gdzie jest:} few {Te repozytoria nie zostały przeniesione i pozostają tam, gdzie są:} many {Te repozytoria nie zostały przeniesione i pozostają tam, gdzie są:} other {Te repozytoria nie zostały przeniesione i pozostają tam, gdzie są:}}",
+            "noReason": "Nie podano powodu.",
+            "goToWork": "Przejdź do {workName} →",
+            "accepting": "Akceptowanie…",
+            "acceptAndTransfer": "Zaakceptuj i rozpocznij przeniesienie",
+            "accept": "Zaakceptuj zaproszenie",
+            "transferNote": "Akceptacja rozpocznie przeniesienie repozytorium. Później może być konieczne potwierdzenie u Twojego dostawcy Git."
+        },
         "errors": {
-            "outsideOrganization": "Ten Work należy do organizacji, do której nie należysz, więc nie można go przenieść na Twoje konto. Poproś osobę, która Cię zaprosiła, aby zamiast tego dodała Cię do Work jako menedżera."
+            "outsideOrganization": "Ten Work należy do organizacji, do której nie należysz, więc nie można go przenieść na Twoje konto. Poproś osobę, która Cię zaprosiła, aby zamiast tego dodała Cię do Work jako menedżera.",
+            "notFound": "Ten link z zaproszeniem jest nieprawidłowy.",
+            "revoked": "To zaproszenie zostało unieważnione.",
+            "alreadyAccepted": "To zaproszenie zostało już zaakceptowane.",
+            "expired": "To zaproszenie wygasło.",
+            "invalidToken": "Token ma nieprawidłowy format.",
+            "loadFailed": "Nie udało się wczytać tego zaproszenia. Spróbuj otworzyć link ponownie później.",
+            "mismatch": "Zalogowane konto nie odpowiada odbiorcy tego zaproszenia.",
+            "stateChanged": "Ktoś inny właśnie zaakceptował lub unieważnił to zaproszenie.",
+            "claimFailed": "Nie udało się dokończyć odbioru zaproszenia. Spróbuj ponownie."
         }
     }
 }

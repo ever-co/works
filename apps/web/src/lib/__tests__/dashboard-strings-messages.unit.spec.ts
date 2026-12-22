@@ -33,6 +33,7 @@ const PATHS = [
     'dashboard.workDetail.items.addModal.errors.requiredFields',
     'dashboard.settings.data.sections',
     'dashboard.settings.apiKeys.integration.ownerOnly',
+    'dashboard.agentsPage.settings.identity.runRefused',
 ] as const;
 
 /** An identifier, the same in every language. */
@@ -45,6 +46,19 @@ const SAME_AS_ENGLISH_IN: Record<string, string[]> = {
     'dashboard.workDetail.tabs.pullRequests': ['nl'],
     'dashboard.missionDetail.tabs.agents': ['fr'],
     'notifications-v2.emails.columns.direction': ['fr'],
+    'notifications-v2.emails.wizard.addressPlaceholder': [
+        'ar',
+        'bg',
+        'he',
+        'hi',
+        'ja',
+        'ko',
+        'ru',
+        'th',
+        'uk',
+        'zh',
+    ],
+    'notifications-v2.emails.wizard.later': ['nl'],
     'dashboard.settings.data.sections.agents': ['fr', 'vi'],
     'dashboard.settings.data.sections.tasks': ['vi'],
 };
@@ -54,6 +68,9 @@ const SAMPLE_VALUES = {
     date: '2026-12-21 10:00',
     provider: 'Example',
     address: 'team@example.com',
+    step: 2,
+    providers: 'Postmark, Mailgun',
+    action: 'Confirm this address',
     strong: (chunks: string) => `<strong>${chunks}</strong>`,
 };
 

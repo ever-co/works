@@ -28,7 +28,7 @@ turbo build --filter=@ever-works/agent     # Build single package
 # Testing
 pnpm test               # All tests across monorepo
 
-# Agent package (Jest) — 26 suites, 719 tests
+# Agent package (Jest), about 1,400 suites
 cd packages/agent && pnpm test             # All agent tests
 cd packages/agent && npx jest --testPathPatterns='generators' # Single test file/pattern
 cd packages/agent && pnpm test:watch       # Watch mode
@@ -109,7 +109,7 @@ packages/
   tasks/            # Trigger.dev background jobs
   monitoring/       # Sentry + PostHog integration
   cli-shared/       # Shared CLI utilities
-  plugins/          # 39 plugin implementations (each ESM, tsup, Vitest)
+  plugins/          # 117 plugin implementations (each ESM, tsup, Vitest)
 ```
 
 ### Plugin System
@@ -122,19 +122,31 @@ Plugins are standalone ESM packages in `packages/plugins/`. Each plugin:
 - Defines settings via JSON Schema with custom extensions (`x-widget`, `x-secret`, `x-envVar`)
 - Builds with tsup, tests with Vitest
 
-**Plugin categories** (39 plugins on `develop`):
+**Plugin categories** (117 plugins in 23 categories on `develop`). A plugin is the default for a capability when its manifest lists that capability in `defaultForCapabilities` (in its `package.json` or its `getManifest()`); "(default)" below marks it, with the capability when that differs from the category.
 
-- **ai-provider**: openai, anthropic, google, groq, ollama, mistral
-- **ai-gateway**: openrouter (default), vercel-ai-gateway
-- **search**: tavily (default), brave, exa, serpapi, perplexity, brightdata, firecrawl, jina, valyu, linkup
-- **content-extractor**: local-content-extractor (default), notion-extractor, pdf-extractor, scrapfly
-- **screenshot**: gotenberg (default, self-hosted), screenshotone, urlbox, scrapfly
-- **git-provider**: github (default + OAuth)
-- **deployment**: vercel (default)
-- **data-source**: apify
-- **pipeline**: standard-pipeline (default 15-step), agent-pipeline (Vercel AI SDK), claude-code, claude-managed-agent, codex, gemini (CLI — distinct from `google` AI provider), opencode, make, sim-ai, zapier
-- **prompt-provider**: langfuse
-- **utility**: comparison-generator
+- **ai-provider**: openrouter (default), anthropic, ever-ai, fleet-local-ai, google, grok, groq, lm-studio, mistral, ollama, openai, vercel-ai-gateway, vllm
+- **search**: tavily (default), brave, brightdata, exa, firecrawl, linkup, perplexity, serpapi, valyu
+- **content-extractor**: local-content-extractor (default), jina, notion-extractor, officecli-extractor, pdf-extractor, scrapfly
+- **screenshot**: gotenberg (default, self-hosted), screenshotone, urlbox
+- **git-provider**: github (default, with OAuth)
+- **deployment**: vercel (default), cloudflare-workers, k8s, k8s-apps-tier
+- **pipeline**: agent-pipeline (default, Vercel AI SDK), standard-pipeline (15 steps), activepieces, claude-code, claude-managed-agent, codex, composio, gemini (the CLI, distinct from the `google` AI provider), gtm-pipeline, hermes-agent, make, opencode, sim-ai, zapier
+- **data-source**: apify, ever-pinler, external-seo
+- **connector**: bluesky, discord, google-workspace, hubspot, jira, linear, mastodon, notion, pipedrive, slack, zoom (each `<name>-connector`)
+- **notification-channel**: discord-channel, novu-channel, slack-channel, telegram-channel, whatsapp-channel
+- **email-provider**: ever-email-router, mailchimp-transactional, mailgun, postmark, resend, sendgrid
+- **job-runtime**: job-runtime-trigger, job-runtime-bullmq, job-runtime-inngest, job-runtime-node, job-runtime-pgboss, job-runtime-temporal
+- **storage**: local-fs (default for storage, get-object, put-object), aws-s3, github-storage, minio
+- **database**: postgres-db (default for datastore)
+- **vector-store**: pgvector (default), qdrant
+- **secret-store-resolver**: secret-store-aws-sm, secret-store-azure-kv, secret-store-doppler, secret-store-gcp-sm, secret-store-infisical, secret-store-k8s, secret-store-vault
+- **metrics**: custom-http-metrics, google-analytics-metrics, posthog-metrics, stripe-metrics
+- **build**: github-actions-build
+- **dns**: cloudflare-dns
+- **identity**: oidc-identity
+- **integration**: ever-stats-sink, github-actions-runners
+- **machine-provider**: digitalocean-machines
+- **utility**: langfuse (default for prompt-provider), browser-automation (default for browser-automation), everworks-playbooks (default for playbook-provider), everworks-skills (default for skills-provider), everworks-task-tracker (default for task-tracker), memanto (default for agent-memory), pty-local (default for terminal-stream), sandbox-workspace (default for workspace), agentmemory, comparison-generator, local-workspace, memory-pipeline-modifier
 
 The `AiFacadeService` in `packages/agent/src/facades/` consumes AI provider plugins.
 

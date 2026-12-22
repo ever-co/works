@@ -305,6 +305,17 @@ const TYPE_TO_I18N: Record<string, string> = {
     integration_key_revoked: 'integrationKeyRevoked',
 };
 
+/**
+ * A translated label keeps the letter case its locale wrote ("Werk erstellt",
+ * "Tâche créée"); only the raw value of an unmapped type is capitalized.
+ */
+function letterCaseClass(i18nKey: string | undefined): string {
+    if (i18nKey) {
+        return 'normal-case';
+    }
+    return 'capitalize';
+}
+
 export function ActivityTypeBadge({ actionType }: { actionType: string }) {
     const t = useTranslations('dashboard.activity');
     const color = TYPE_COLORS[actionType] || DEFAULT_COLOR;
@@ -315,7 +326,7 @@ export function ActivityTypeBadge({ actionType }: { actionType: string }) {
 
     return (
         <span
-            className={`inline-flex px-2 py-0.5 rounded-full text-xs font-medium capitalize ${color}`}
+            className={`inline-flex px-2 py-0.5 rounded-full text-xs font-medium ${letterCaseClass(i18nKey)} ${color}`}
         >
             {label}
         </span>

@@ -4,6 +4,7 @@ import {
     onboardingSubdomainHost,
     parseRepoCoords,
 } from './onboarding.service';
+import { WebhookSecretService } from '../webhooks/webhook-secret.service';
 
 jest.mock('@ever-works/agent/database', () => ({}));
 jest.mock('@ever-works/agent/entities', () => ({
@@ -140,6 +141,7 @@ spec:
             rowRepo?: ReturnType<typeof fakeOnboardingRowRepo>;
             account?: ReturnType<typeof fakeAccountUpsert>;
             workCreator?: ReturnType<typeof fakeWorkCreator>;
+            webhookSecrets?: WebhookSecretService;
         } = {},
     ) => {
         const repo = overrides.repo ?? fakeRepository();
@@ -155,6 +157,7 @@ spec:
             rowRepo as any,
             account as any,
             workCreator as any,
+            overrides.webhookSecrets ?? null,
         );
         return { service, repo, manifest, git, rowRepo, account, workCreator };
     };
@@ -506,6 +509,82 @@ spec:
         });
     });
 
+    describe('webhook secret', () => {
+        const ORIGINAL_NODE_ENV = process.env.NODE_ENV;
+        const ORIGINAL_KEY = process.env.PLATFORM_ENCRYPTION_KEY;
+        const webhookUrl = 'https://my-agent.example.com/webhooks/ever-works';
+
+        afterEach(() => {
+            restoreEnv('NODE_ENV', ORIGINAL_NODE_ENV);
+            restoreEnv('PLATFORM_ENCRYPTION_KEY', ORIGINAL_KEY);
+        });
+
+        const register = (service: OnboardingService, body: Record<string, unknown>) =>
+            service.handle({ body: { ...validBody, ...body } as any, githubToken: 'token-aaaa' });
+
+        it('stores the secret encrypted and returns it once when a webhookUrl is given', async () => {
+            process.env.PLATFORM_ENCRYPTION_KEY = 'ab'.repeat(32);
+            const webhookSecrets = new WebhookSecretService();
+            const repo = fakeRepository();
+            repo.findOne.mockResolvedValueOnce(null).mockResolvedValueOnce(null);
+            const { service } = createService({ repo, webhookSecrets });
+
+            const result = await register(service, { webhookUrl });
+
+            const saved = repo.save.mock.calls[0][0];
+            expect(result.webhookSecret).toEqual(expect.any(String));
+            expect(saved.webhookSecretEncrypted).toMatch(/^enc::v1::/);
+            expect(saved.webhookSecretEncrypted).not.toContain(result.webhookSecret);
+            expect(webhookSecrets.decrypt(saved.webhookSecretEncrypted)).toBe(result.webhookSecret);
+        });
+
+        it('issues no secret without a webhookUrl', async () => {
+            const repo = fakeRepository();
+            repo.findOne.mockResolvedValueOnce(null).mockResolvedValueOnce(null);
+            const { service } = createService({ repo, webhookSecrets: new WebhookSecretService() });
+
+            const result = await register(service, {});
+
+            expect(result).not.toHaveProperty('webhookSecret');
+            expect(repo.save.mock.calls[0][0].webhookSecretEncrypted).toBeNull();
+        });
+
+        it('still registers, without a secret, when the secret cannot be stored encrypted', async () => {
+            process.env.NODE_ENV = 'production';
+            delete process.env.PLATFORM_ENCRYPTION_KEY;
+            const repo = fakeRepository();
+            repo.findOne.mockResolvedValueOnce(null).mockResolvedValueOnce(null);
+            const { service } = createService({ repo, webhookSecrets: new WebhookSecretService() });
+
+            const result = await register(service, { webhookUrl });
+
+            expect(result.status).toBe('queued');
+            expect(result).not.toHaveProperty('webhookSecret');
+            expect(repo.save.mock.calls[0][0].webhookSecretEncrypted).toBeNull();
+        });
+
+        it('does not return the secret again for a repeat registration', async () => {
+            const repo = fakeRepository();
+            repo.findOne.mockResolvedValueOnce({
+                id: 'onboard-1',
+                status: 'queued',
+                workId: 'work-1',
+                subdomain: 'my-dir',
+                webhookUrl,
+                webhookSecretEncrypted: 'enc::v1::stored',
+            });
+            const webhookSecrets = new WebhookSecretService();
+            const generate = jest.spyOn(webhookSecrets, 'generateSecret');
+            const { service } = createService({ repo, webhookSecrets });
+
+            const result = await register(service, { webhookUrl });
+
+            expect(result).not.toHaveProperty('webhookSecret');
+            expect(generate).not.toHaveBeenCalled();
+            expect(repo.save).not.toHaveBeenCalled();
+        });
+    });
+
     it('getStatus rejects when token does not match the row owner', async () => {
         const repo = fakeRepository();
         repo.findOne.mockResolvedValueOnce({
@@ -545,3 +624,11 @@ spec:
         expect(result.subdomain).toBe('my-dir.ever.works');
     });
 });
+
+function restoreEnv(name: string, value: string | undefined): void {
+    if (value === undefined) {
+        delete process.env[name];
+        return;
+    }
+    process.env[name] = value;
+}

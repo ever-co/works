@@ -3,7 +3,7 @@ import {
     SettingsSchemaValidatorService,
     SettingsScope,
 } from '../services/settings-schema-validator.service';
-import type { JsonSchema } from '@ever-works/plugin';
+import { labeledChoices, type JsonSchema } from '@ever-works/plugin';
 
 describe('SettingsSchemaValidatorService', () => {
     let service: SettingsSchemaValidatorService;
@@ -86,6 +86,23 @@ describe('SettingsSchemaValidatorService', () => {
 
             const invalidResult = service.validateSettings({ theme: 'blue' }, schema, 'global');
             expect(invalidResult.valid).toBe(false);
+        });
+
+        it('accepts every labeled choice and refuses any other value', () => {
+            const choices = labeledChoices([
+                { value: 'light', label: 'Light' },
+                { value: 'dark', label: 'Dark' },
+            ]);
+            const schema: JsonSchema = {
+                type: 'object',
+                properties: {
+                    theme: { type: 'string', ...choices },
+                },
+            };
+
+            expect(service.validateSettings({ theme: 'light' }, schema, 'global').valid).toBe(true);
+            expect(service.validateSettings({ theme: 'dark' }, schema, 'global').valid).toBe(true);
+            expect(service.validateSettings({ theme: 'Dark' }, schema, 'global').valid).toBe(false);
         });
 
         it('should filter properties by scope', () => {

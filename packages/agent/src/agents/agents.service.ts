@@ -37,6 +37,7 @@ import { Environment } from '../entities/environment.entity';
 import { AgentRepository, type ListAgentsFilter } from '../database/repositories/agent.repository';
 import { AgentMembershipRepository } from '../database/repositories/agent-membership.repository';
 import { AgentBudgetRepository } from '../database/repositories/agent-budget.repository';
+import type { AgentBudget, AgentBudgetIntervalUnit } from '../entities/agent-budget.entity';
 import { AgentAttachmentRepository } from '../database/repositories/attachment.repositories';
 import { slugifyText } from '../utils/text.utils';
 import { isUniqueConstraintError } from '../utils/db-error.utils';
@@ -48,6 +49,7 @@ import { validateGuardrails, type AgentGuardrails } from './guardrails';
 // helper (no Nest graph, no DB), so the agents module gains no runtime
 // dependency on the policy module.
 import {
+    AGENT_BUDGET_CAP_CENTS_MAX,
     AGENT_INIT_SCRIPT_MAX_BYTES,
     sanitizeMergePolicyOverride,
     type MergePolicyOverride,
@@ -132,6 +134,12 @@ export interface AgentAttachmentListRow extends AgentAttachment {
      * object key can't provide the served filename.
      */
     url?: string | null;
+}
+
+/** What {@link AgentsService.getBudget} reads: the Agent, and its budget row or `null` when no cap was ever set. */
+export interface AgentBudgetRead {
+    agent: AgentDto;
+    budget: AgentBudget | null;
 }
 
 export interface UpdateAgentInput {
@@ -1127,6 +1135,45 @@ export class AgentsService {
         return toAgentDto(refreshed);
     }
 
+    /** The Agent's budget row, or `null` when no cap was ever set. Same owner gate as {@link getOne}. */
+    async getBudget(
+        userId: string,
+        id: string,
+        ownershipScope?: OwnershipScope,
+    ): Promise<AgentBudgetRead> {
+        const agent = await this.requireOwned(userId, id, ownershipScope);
+        const budget = await this.budgets.findByAgentId(id);
+        return { agent: toAgentDto(agent), budget };
+    }
+
+    /**
+     * Set the Agent's spending cap, or remove it with `null`. The row keeps
+     * its interval, currency and overage flag; a first cap (or one replacing
+     * an `unlimited` row, which the run precheck never enforces) is monthly
+     * in USD, like the Work caps.
+     */
+    async setBudgetCap(
+        userId: string,
+        id: string,
+        capCents: number | null,
+        ownershipScope?: OwnershipScope,
+    ): Promise<AgentBudget | null> {
+        const agent = await this.requireOwned(userId, id, ownershipScope);
+        if (capCents === null) {
+            await this.budgets.deleteByAgentId(id);
+            return null;
+        }
+        assertValidBudgetCap(capCents);
+        const existing = await this.budgets.findByAgentId(id);
+        return this.budgets.upsert(id, {
+            capCents,
+            intervalUnit: enforcedIntervalUnit(existing),
+            currency: existing?.currency ?? 'usd',
+            tenantId: agent.tenantId ?? null,
+            organizationId: agent.organizationId ?? null,
+        });
+    }
+
     async transition(
         userId: string,
         id: string,
@@ -1719,4 +1766,23 @@ function agentDtoFieldsOf(patch: object): string[] {
                 .filter((field): field is string => Boolean(field)),
         ),
     ];
+}
+
+/** Defense in depth for non-HTTP callers: the API DTO already refuses these. */
+function assertValidBudgetCap(capCents: number): void {
+    const isWholeCents = Number.isInteger(capCents);
+    const isInRange = capCents >= 0 && capCents <= AGENT_BUDGET_CAP_CENTS_MAX;
+    if (!isWholeCents || !isInRange) {
+        throw new BadRequestException(
+            `capCents must be a whole number of cents between 0 and ${AGENT_BUDGET_CAP_CENTS_MAX}.`,
+        );
+    }
+}
+
+/** The interval a cap is enforced over: the row's own, unless it is `unlimited` or new. */
+function enforcedIntervalUnit(existing: AgentBudget | null): AgentBudgetIntervalUnit {
+    if (!existing || existing.intervalUnit === 'unlimited') {
+        return 'month';
+    }
+    return existing.intervalUnit;
 }

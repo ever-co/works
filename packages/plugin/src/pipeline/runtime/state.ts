@@ -6,6 +6,8 @@ import type {
 	PluginContext,
 	PluginSettings,
 	PipelineStepDefinition,
+	ResolvedSetting,
+	ResolvedSettings,
 	SettingSource,
 	StepState,
 	StepStatus
@@ -150,9 +152,56 @@ export function reportPipelineItemProgress(
 	});
 }
 
-/** A value resolved for the Work replaces the member's whenever it is set. */
-function isWorkScopedOverride(workValue: unknown): boolean {
-	return workValue !== undefined && workValue !== null;
+/**
+ * Only a value the Work itself set replaces the member's. The Work's read also
+ * answers the installation's levels (admin, env, Ever Platform) and the
+ * default, which rank below the member's own value.
+ */
+function isWorkScopedOverride(setting: ResolvedSetting | null | undefined): boolean {
+	if (setting === null || setting === undefined) {
+		return false;
+	}
+	const hasValue = setting.value !== undefined && setting.value !== null;
+	return setting.source === 'work' && hasValue;
+}
+
+function overlayWorkSetSettings(
+	memberSettings: PluginSettings,
+	workResolved: ResolvedSettings | undefined
+): PluginSettings {
+	const merged: PluginSettings = { ...memberSettings };
+	for (const [key, setting] of Object.entries(workResolved ?? {})) {
+		if (isWorkScopedOverride(setting)) {
+			merged[key] = setting.value;
+		}
+	}
+	return merged;
+}
+
+/** A host that cannot say where a value came from has no Work-set value to lay over the member's. */
+function readWorkResolvedSettings(context: PluginContext, workId: string): Promise<ResolvedSettings | undefined> {
+	if (typeof context.getResolvedSettings !== 'function') {
+		return Promise.resolve(undefined);
+	}
+	return context.getResolvedSettings('work', workId);
+}
+
+/**
+ * The settings a generation uses for its member and its Work, each key in the
+ * documented order: Work, member, admin, env, Ever Platform, default. The
+ * member's read already follows that order below its own level, so only what
+ * the Work itself set is laid over it. A failed read rejects.
+ */
+export async function readScopedSettings(
+	context: PluginContext,
+	userId: string,
+	workId: string
+): Promise<PluginSettings> {
+	const [userSettings, workResolved] = await Promise.all([
+		context.getSettings('user', userId),
+		readWorkResolvedSettings(context, workId)
+	]);
+	return overlayWorkSetSettings(userSettings, workResolved);
 }
 
 export async function resolveScopedSettings(
@@ -163,19 +212,7 @@ export async function resolveScopedSettings(
 	if (!context) return {};
 
 	try {
-		const [userSettings, workSettings] = await Promise.all([
-			context.getSettings('user', userId),
-			context.getSettings('work', workId)
-		]);
-
-		const merged: PluginSettings = { ...userSettings };
-		for (const key in workSettings) {
-			if (isWorkScopedOverride(workSettings[key])) {
-				merged[key] = workSettings[key];
-			}
-		}
-
-		return merged;
+		return await readScopedSettings(context, userId, workId);
 	} catch (err) {
 		// Security: re-throw authorization/authentication errors so cross-tenant
 		// access violations are not silently swallowed and masked as empty settings.
@@ -226,7 +263,7 @@ export async function resolveScopedSettingSources(
 			sources[key] = setting.source;
 		}
 		for (const [key, setting] of Object.entries(workResolved)) {
-			if (isWorkScopedOverride(setting.value)) {
+			if (isWorkScopedOverride(setting)) {
 				sources[key] = setting.source;
 			}
 		}

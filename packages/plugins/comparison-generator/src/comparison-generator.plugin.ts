@@ -6,6 +6,7 @@ import type {
 	JsonSchema,
 	PluginHealthCheck
 } from '@ever-works/plugin';
+import { labeledChoices } from '@ever-works/plugin';
 
 export class ComparisonGeneratorPlugin implements IPlugin {
 	readonly id = 'comparison-generator';
@@ -22,14 +23,22 @@ export class ComparisonGeneratorPlugin implements IPlugin {
 				type: 'string',
 				title: 'Generation Cadence',
 				description: 'How often to auto-generate comparisons',
-				enum: ['use_work', 'daily', 'weekly', 'monthly'],
+				...labeledChoices([
+					{ value: 'use_work', label: 'Same as the Work' },
+					{ value: 'daily', label: 'Daily' },
+					{ value: 'weekly', label: 'Weekly' },
+					{ value: 'monthly', label: 'Monthly' }
+				]),
 				default: 'use_work'
 			},
 			max_comparisons_mode: {
 				type: 'string',
 				title: 'Max Comparisons Mode',
 				description: 'Whether to cap comparisons at a custom limit or generate all possible pairs',
-				enum: ['custom', 'unlimited'],
+				...labeledChoices([
+					{ value: 'custom', label: 'Custom' },
+					{ value: 'unlimited', label: 'Unlimited' }
+				]),
 				default: 'custom'
 			},
 			max_comparisons: {

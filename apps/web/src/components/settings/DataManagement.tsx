@@ -73,7 +73,7 @@ export function DataManagement() {
                         </div>
                     </div>
 
-                    <div className="space-y-3 pl-11">
+                    <div className="space-y-3 ps-11">
                         <label className="inline-flex items-center gap-2.5 cursor-pointer select-none group">
                             <input
                                 type="checkbox"
@@ -100,62 +100,64 @@ export function DataManagement() {
                             <legend className="text-[10px] uppercase tracking-wide text-text-muted dark:text-text-muted-dark mb-1">
                                 {tSections('alsoExport')}
                             </legend>
-                            <label className="inline-flex items-center gap-2.5 cursor-pointer select-none group">
-                                <input
-                                    type="checkbox"
-                                    checked={includeAgents}
-                                    onChange={(e) => setIncludeAgents(e.target.checked)}
-                                    className="rounded border-border dark:border-border-dark"
-                                />
-                                <span className="text-xs text-text-secondary dark:text-text-secondary-dark group-hover:text-text dark:group-hover:text-text-dark transition-colors">
-                                    {tSections('agents')}
-                                </span>
-                            </label>
-                            <label className="inline-flex items-center gap-2.5 cursor-pointer select-none group ml-3">
-                                <input
-                                    type="checkbox"
-                                    checked={includeSkills}
-                                    onChange={(e) => setIncludeSkills(e.target.checked)}
-                                    className="rounded border-border dark:border-border-dark"
-                                />
-                                <span className="text-xs text-text-secondary dark:text-text-secondary-dark group-hover:text-text dark:group-hover:text-text-dark transition-colors">
-                                    {tSections('skills')}
-                                </span>
-                            </label>
-                            <label className="inline-flex items-center gap-2.5 cursor-pointer select-none group ml-3">
-                                <input
-                                    type="checkbox"
-                                    checked={includeTasks}
-                                    onChange={(e) => {
-                                        setIncludeTasks(e.target.checked);
-                                        if (!e.target.checked) setIncludeTaskChat(false);
-                                    }}
-                                    className="rounded border-border dark:border-border-dark"
-                                />
-                                <span className="text-xs text-text-secondary dark:text-text-secondary-dark group-hover:text-text dark:group-hover:text-text-dark transition-colors">
-                                    {tSections('tasks')}
-                                </span>
-                            </label>
-                            <label
-                                className={`inline-flex items-center gap-2.5 select-none group ml-8 ${
-                                    includeTasks
-                                        ? 'cursor-pointer'
-                                        : 'cursor-not-allowed opacity-50'
-                                }`}
-                            >
-                                <input
-                                    type="checkbox"
-                                    checked={includeTasks && includeTaskChat}
-                                    disabled={!includeTasks}
-                                    onChange={(e) => setIncludeTaskChat(e.target.checked)}
-                                    className="rounded border-border dark:border-border-dark"
-                                />
-                                <span className="text-xs text-text-secondary dark:text-text-secondary-dark group-hover:text-text dark:group-hover:text-text-dark transition-colors">
-                                    {tSections('taskChat')}
-                                </span>
-                            </label>
+                            <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+                                <label className="inline-flex items-center gap-2.5 cursor-pointer select-none group">
+                                    <input
+                                        type="checkbox"
+                                        checked={includeAgents}
+                                        onChange={(e) => setIncludeAgents(e.target.checked)}
+                                        className="rounded border-border dark:border-border-dark"
+                                    />
+                                    <span className="text-xs text-text-secondary dark:text-text-secondary-dark group-hover:text-text dark:group-hover:text-text-dark transition-colors">
+                                        {tSections('agents')}
+                                    </span>
+                                </label>
+                                <label className="inline-flex items-center gap-2.5 cursor-pointer select-none group">
+                                    <input
+                                        type="checkbox"
+                                        checked={includeSkills}
+                                        onChange={(e) => setIncludeSkills(e.target.checked)}
+                                        className="rounded border-border dark:border-border-dark"
+                                    />
+                                    <span className="text-xs text-text-secondary dark:text-text-secondary-dark group-hover:text-text dark:group-hover:text-text-dark transition-colors">
+                                        {tSections('skills')}
+                                    </span>
+                                </label>
+                                <label className="inline-flex items-center gap-2.5 cursor-pointer select-none group">
+                                    <input
+                                        type="checkbox"
+                                        checked={includeTasks}
+                                        onChange={(e) => {
+                                            setIncludeTasks(e.target.checked);
+                                            if (!e.target.checked) setIncludeTaskChat(false);
+                                        }}
+                                        className="rounded border-border dark:border-border-dark"
+                                    />
+                                    <span className="text-xs text-text-secondary dark:text-text-secondary-dark group-hover:text-text dark:group-hover:text-text-dark transition-colors">
+                                        {tSections('tasks')}
+                                    </span>
+                                </label>
+                                <label
+                                    className={`inline-flex items-center gap-2.5 select-none group ms-5 ${
+                                        includeTasks
+                                            ? 'cursor-pointer'
+                                            : 'cursor-not-allowed opacity-50'
+                                    }`}
+                                >
+                                    <input
+                                        type="checkbox"
+                                        checked={includeTasks && includeTaskChat}
+                                        disabled={!includeTasks}
+                                        onChange={(e) => setIncludeTaskChat(e.target.checked)}
+                                        className="rounded border-border dark:border-border-dark"
+                                    />
+                                    <span className="text-xs text-text-secondary dark:text-text-secondary-dark group-hover:text-text dark:group-hover:text-text-dark transition-colors">
+                                        {tSections('taskChat')}
+                                    </span>
+                                </label>
+                            </div>
                             {includeTaskChat && includeTasks && (
-                                <p className="text-[11px] text-text-muted dark:text-text-muted-dark pl-8 leading-relaxed">
+                                <p className="text-[11px] text-text-muted dark:text-text-muted-dark ps-5 leading-relaxed">
                                     {tSections('taskChatNote')}
                                 </p>
                             )}
@@ -193,7 +195,7 @@ export function DataManagement() {
                         </div>
                     </div>
 
-                    <div className="pl-11">
+                    <div className="ps-11">
                         {!showImport ? (
                             <Button
                                 variant="secondary"
@@ -228,7 +230,7 @@ export function DataManagement() {
                         </div>
                     </div>
 
-                    <div className="pl-11">
+                    <div className="ps-11">
                         <GitHubSync />
                     </div>
                 </div>

@@ -44,6 +44,27 @@ describe('NodeJobRuntimePlugin — contract parity with the sibling runtimes', (
 		expect(plugin.category).toBe('job-runtime');
 	});
 
+	it('labels the agent execution choices and keeps their stored values', () => {
+		const props = new NodeJobRuntimePlugin().settingsSchema.properties ?? {};
+
+		expect(props.agentExecutionMode.enum).toEqual(['command', 'model-cli']);
+		expect(props.agentExecutionMode.oneOf).toEqual([
+			{ const: 'command', title: 'Command template' },
+			{ const: 'model-cli', title: 'Model CLI on the node' }
+		]);
+		expect(props.agentExecutionProvider.oneOf).toEqual([
+			{ const: 'claude-code', title: 'Claude Code' },
+			{ const: 'codex', title: 'Codex' }
+		]);
+		expect(props.agentExecutionPermissionMode.enum).toEqual(['acceptEdits', 'dontAsk', 'plan', 'default']);
+		expect(props.agentExecutionPermissionMode.oneOf).toEqual([
+			{ const: 'acceptEdits', title: 'Accept edits' },
+			{ const: 'dontAsk', title: "Don't ask" },
+			{ const: 'plan', title: 'Plan' },
+			{ const: 'default', title: 'CLI default' }
+		]);
+	});
+
 	it('declares the same capability strings the family uses, plus worker-host', () => {
 		const plugin = new NodeJobRuntimePlugin();
 		expect(plugin.capabilities).toEqual(

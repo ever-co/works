@@ -8,6 +8,7 @@ import {
     Injectable,
     Logger,
     NotFoundException,
+    Optional,
     UnprocessableEntityException,
     UnauthorizedException,
 } from '@nestjs/common';
@@ -31,6 +32,7 @@ import type {
     RegisterWorkResponse,
 } from '@ever-works/contracts/api';
 import { RegisterWorkRequestDto } from './dto/register-work.dto';
+import { WebhookSecretService } from '../webhooks/webhook-secret.service';
 
 interface OnboardingContext {
     body: RegisterWorkRequestDto;
@@ -67,6 +69,9 @@ export class OnboardingService {
         private readonly accountUpsert: OnboardingAccountUpsert,
         @Inject(ONBOARDING_WORK_CREATOR)
         private readonly workCreator: OnboardingWorkCreator,
+        @Optional()
+        @Inject(WebhookSecretService)
+        private readonly webhookSecrets: WebhookSecretService | null = null,
     ) {}
 
     /**
@@ -171,6 +176,7 @@ export class OnboardingService {
             parseResult.manifest.metadata.slug ??
             slugify(parseResult.manifest.metadata.name);
 
+        const webhookSecret = this.issueWebhookSecret(ctx.body.webhookUrl);
         const persisted = await this.onboardingRepo.save(
             this.onboardingRepo.create({
                 githubIdentityHash,
@@ -178,6 +184,7 @@ export class OnboardingService {
                 contactEmail: ctx.body.email ?? null,
                 agentId: ctx.body.agentId ?? ghLogin,
                 webhookUrl: ctx.body.webhookUrl ?? null,
+                webhookSecretEncrypted: webhookSecret?.encrypted ?? null,
                 subdomain: subdomainHint,
                 idempotencyKey: ctx.idempotencyKey ?? null,
                 status: 'validated',
@@ -241,7 +248,29 @@ export class OnboardingService {
             );
         }
 
-        return this.toResponse(persisted);
+        const response = this.toResponse(persisted);
+        if (webhookSecret) {
+            return { ...response, webhookSecret: webhookSecret.raw };
+        }
+        return response;
+    }
+
+    /**
+     * A fresh secret for the registration's webhook, or null when there is no webhook or the
+     * secret cannot be stored encrypted. Issued under the rules of a Settings webhook secret.
+     */
+    private issueWebhookSecret(
+        webhookUrl: string | undefined,
+    ): { raw: string; encrypted: string } | null {
+        if (!webhookUrl || !this.webhookSecrets) {
+            return null;
+        }
+        try {
+            return this.webhookSecrets.generateSecret();
+        } catch (err) {
+            this.logger.warn(`onboarding.webhook_secret_unavailable reason=${describeError(err)}`);
+            return null;
+        }
     }
 
     async getStatus(id: string, proofToken: string | undefined): Promise<RegisterWorkResponse> {
