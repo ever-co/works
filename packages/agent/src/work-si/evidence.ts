@@ -197,29 +197,47 @@ function answerFields(output: string, limit: number) {
     return { answer, sources };
 }
 
+function wholeDescription(description: string) {
+    return { field: 'description' as const, start: 0, end: description.length };
+}
+
+const withoutPeriod = (text: string) => text.replace(/[.。]$/u, '');
+
+function passageScore(part: string, excerpt: string, terms: Set<string>) {
+    // An omitted final period still beats a passage containing all the words in a different order.
+    if (withoutPeriod(part) === withoutPeriod(excerpt)) return terms.size + 1;
+    let matches = 0;
+    for (const word of words(part)) if (terms.has(word)) matches++;
+    return matches;
+}
+
 /** UTF-16 offsets into the approved description. A span identifies evidence,
  * not a claim that the model quoted the source verbatim. */
 export function citationSpan(source: WorkSiSource, answer: string) {
     const text = source.description;
-    const terms = words(answer);
-    let start = 0;
-    let end = text.length;
+    const excerpt = answer.trim();
+    if (!excerpt || withoutPeriod(text) === withoutPeriod(excerpt)) return wholeDescription(text);
+    const terms = words(excerpt);
+    let chosen = wholeDescription(text);
     let best = 0;
     let from = 0;
     // Keep decimals inside a phrase, and separate a KB
-    // summary from the directory entry that precedes it.
-    for (const boundary of text.matchAll(/\s+·\s+|(?<=[.!?。！？])\s+|$/gu)) {
+    // summary from the directory entry that precedes it. A full-width stop
+    // can separate sentences without a following space.
+    for (const boundary of text.matchAll(
+        /\s+·\s+|(?<=[.!?。！？])\s+|(?<=[。！？])(?=[^\s。！？])|$/gu,
+    )) {
         const part = text.slice(from, boundary.index);
-        let matches = 0;
-        for (const word of words(part)) if (terms.has(word)) matches++;
-        if (matches > best) {
-            start = from;
-            end = boundary.index;
-            best = matches;
-        }
+        const passage = { field: 'description' as const, start: from, end: boundary.index };
+        if (part === excerpt) return passage;
+        const matches = passageScore(part, excerpt, terms);
+        // Keep all the context instead of guessing between tied statements.
+        if (matches > best) chosen = passage;
+        else if (matches === best) chosen = wholeDescription(text);
+        best = Math.max(best, matches);
         from = boundary.index + boundary[0].length;
     }
-    return { field: 'description' as const, start, end };
+    return chosen;
 }
 
 export function abstention(release: string): WorkSiAnswer {
@@ -228,6 +246,41 @@ export function abstention(release: string): WorkSiAnswer {
         work_si_release: release,
         claims: [],
     };
+}
+
+const publicQuote = (row: WorkSiSource) => row.title + ' — ' + row.description;
+
+// A complete public quotation of a retrieved listing needs a supporting citation.
+// Preserve paraphrases and translated answers. A quoted line may itself appear
+// verbatim inside a different approved description.
+function citationContext(answer: string, selected: WorkSiSource[], evidence: WorkSiSource[]) {
+    const block = (text: string) =>
+        '\n' +
+        text
+            .split(/\r\n?|[\n\u2028\u2029]/)
+            .map((line) => line.trim())
+            .join('\n') +
+        '\n';
+    const body = block(answer);
+    const quotes = evidence
+        .map((row) => block(publicQuote(row)))
+        .filter((quote) => body.includes(quote));
+    const quoted = new Set<WorkSiSource>();
+    for (const quote of quotes) {
+        const matches = selected.filter(
+            (row) =>
+                block(publicQuote(row)).includes(quote) || block(row.description).includes(quote),
+        );
+        if (!matches.length) return;
+        for (const row of matches) quoted.add(row);
+    }
+    // Complete listing quotes describe their own rows. Other citations use
+    // only the remaining prose, even when a quote appears more than once.
+    let prose = body;
+    for (const quote of quotes.sort((a, b) => b.length - a.length)) {
+        while (prose.includes(quote)) prose = prose.replace(quote, '\n');
+    }
+    return { quoted, prose };
 }
 
 export function groundedAnswer(
@@ -248,6 +301,8 @@ export function groundedAnswer(
     if (selected.length !== parsed.sources.length) throw invalid();
     if (!supportedDetails(parsed.answer, selected)) throw invalid();
     if (!selected.length) return abstention(release);
+    const context = citationContext(parsed.answer, selected, evidence);
+    if (!context) throw invalid();
     const cards = selected.map(({ title, description, slug }) => ({
         title,
         description,
@@ -263,7 +318,9 @@ export function groundedAnswer(
             source: row.slug,
             path: cards[i].path,
             digest: digest(row),
-            span: citationSpan(row, parsed.answer),
+            span: context.quoted.has(row)
+                ? wholeDescription(row.description)
+                : citationSpan(row, context.prose),
         })),
         cursor: body + '.' + signature(key, [release, body]),
         canvas:
@@ -301,11 +358,7 @@ export function consultationAnswer(
     if (!response.evidence.length) return abstention(releaseId);
     const citations = response.evidence.map((row) => {
         const item = approved.find((candidate) => candidate.slug === row?.id);
-        if (
-            !item ||
-            row.url !== origin + '/item/' + item.slug ||
-            row.text !== item.title + ' — ' + item.description
-        )
+        if (!item || row.url !== origin + '/item/' + item.slug || row.text !== publicQuote(item))
             throw missing();
         return {
             source: item.slug,

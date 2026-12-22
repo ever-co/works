@@ -188,6 +188,10 @@ The optional per-Work binding field `retrieval` accepts `lexical` (the default) 
 
 If the optional local similarity calculation fails, only approved keyword matches and current signed follow-up references remain eligible. With no matches, the assistant returns an insufficient-evidence response after checking access again. It reserves no request and contacts no model or delegated service. Invalid access or an invalid cursor still fails the request.
 
+When an answer reproduces a complete public listing as a separate `Title — description` line from the retrieved evidence, an approved citation must support that line. A citation for a different listing alone is insufficient. Paraphrases and translations can still be returned. Check those answers against the cited text when judging factual support.
+
+When a complete listing is quoted, its span covers the whole description. A matching sentence takes priority over word overlap. If several passages tie, the citation retains the full description for context. A quoted listing does not determine the passage selected for another item.
+
 Changing modes invalidates the previous approval. Review the projection and publish again. Visitors cannot override the choice. Visitor chat, authenticated questions, delegated evidence checks and item drafting use the same setting. The optional claim `span` points into the approved source description using half-open UTF-16 offsets. Check the release and source digest before slicing. It identifies relevant context. A paraphrase may have no exact text match, in which case the span can cover the entire description.
 
 For new approvals, provide expiry and correction times as positive whole Unix seconds that resolve to a four-digit UTC year. A modern millisecond timestamp is outside that format. Review the units on existing signed releases and training approvals. They keep their original interpretation and remain withdrawable. If a date was entered in the wrong units, withdraw the approval before correcting the binding and reviewing it again.
