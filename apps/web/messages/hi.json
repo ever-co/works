@@ -10781,134 +10781,134 @@
             }
         },
         "goalsPage": {
-            "title": "Goals",
-            "subtitle": "Measurable targets evaluated automatically against your metrics providers. Each Goal tracks a live metric toward a target — open one to see its progress, run a check, or set an outcome.",
-            "newGoal": "New Goal",
+            "title": "लक्ष्य",
+            "subtitle": "मापे जा सकने वाले लक्ष्य, जिनका मूल्यांकन आपके मेट्रिक प्रदाताओं के आधार पर अपने आप होता है। हर लक्ष्य एक लाइव मेट्रिक को लक्षित मान तक ट्रैक करता है। प्रगति देखने, जाँच चलाने या परिणाम तय करने के लिए कोई लक्ष्य खोलें।",
+            "newGoal": "नया लक्ष्य",
             "statuses": {
-                "draft": "Draft",
-                "active": "Active",
-                "paused": "Paused",
-                "completed": "Completed"
+                "draft": "ड्राफ्ट",
+                "active": "सक्रिय",
+                "paused": "रुका हुआ",
+                "completed": "पूर्ण"
             },
             "outcomes": {
-                "achieved": "Achieved",
-                "missed": "Missed",
-                "abandoned": "Abandoned"
+                "achieved": "हासिल हुआ",
+                "missed": "हासिल नहीं हुआ",
+                "abandoned": "छोड़ दिया गया"
             },
             "kinds": {
-                "metric": "Metric",
-                "delivery": "Delivery"
+                "metric": "मेट्रिक",
+                "delivery": "डिलीवरी"
             },
             "filterBar": {
-                "status": "Status",
-                "anyStatus": "Any status",
-                "apply": "Apply",
-                "reset": "Reset"
+                "status": "स्थिति",
+                "anyStatus": "कोई भी स्थिति",
+                "apply": "लागू करें",
+                "reset": "रीसेट करें"
             },
             "loadError": {
-                "title": "Could not load Goals."
+                "title": "लक्ष्य लोड नहीं हो सके।"
             },
             "empty": {
-                "title": "No Goals yet.",
-                "subtitle": "Create a Goal to track a business metric toward a target — income, signups, churn, error rate — evaluated automatically on a schedule."
+                "title": "अभी तक कोई लक्ष्य नहीं।",
+                "subtitle": "किसी व्यावसायिक मेट्रिक को लक्षित मान तक ट्रैक करने के लिए एक लक्ष्य बनाएँ, जैसे आय, साइनअप, ग्राहकों का छोड़ना या त्रुटि दर। इसका मूल्यांकन तय समय पर अपने आप होता है।"
             },
             "pagination": {
-                "showing": "Showing {from}-{to}",
-                "noResults": "No results on this page",
-                "previous": "Previous",
-                "next": "Next"
+                "showing": "{from}-{to} दिखाए जा रहे हैं",
+                "noResults": "इस पेज पर कोई परिणाम नहीं",
+                "previous": "पिछला",
+                "next": "अगला"
             },
             "card": {
                 "comparator": {
-                    "gte": "At least",
-                    "lte": "At most"
+                    "gte": "कम से कम",
+                    "lte": "अधिकतम"
                 },
-                "nextCheckPrefix": "Next check:",
-                "windowPrefix": "Window:",
+                "nextCheckPrefix": "अगली जाँच:",
+                "windowPrefix": "गणना अवधि:",
                 "window": {
-                    "day": "Daily",
-                    "week": "Weekly",
-                    "month": "Monthly",
-                    "total": "Total",
-                    "point": "Point-in-time"
+                    "day": "दैनिक",
+                    "week": "साप्ताहिक",
+                    "month": "मासिक",
+                    "total": "कुल",
+                    "point": "किसी एक समय का मान"
                 }
             },
             "viewToggle": {
-                "label": "Goal catalog view",
-                "live": "Active",
-                "archived": "Archived"
+                "label": "लक्ष्य सूची का दृश्य",
+                "live": "सक्रिय",
+                "archived": "संग्रहीत"
             },
             "emptyArchived": {
-                "title": "No archived Goals",
-                "subtitle": "Goals you archive are hidden from the catalog but keep their history, and can be restored anytime."
+                "title": "कोई संग्रहीत लक्ष्य नहीं",
+                "subtitle": "आप जो लक्ष्य संग्रहीत करते हैं वे सूची से छिप जाते हैं, लेकिन उनका इतिहास बना रहता है और उन्हें कभी भी वापस लाया जा सकता है।"
             }
         },
         "goalNew": {
-            "title": "New Goal",
-            "subtitle": "Define what done looks like: a measurable metric target, or a delivery checklist with no metric at all. New Goals start as a draft — activate from the detail page to begin scheduled evaluation.",
-            "backToGoals": "Back to Goals",
-            "created": "Goal created",
+            "title": "नया लक्ष्य",
+            "subtitle": "तय करें कि काम पूरा होने का मतलब क्या है: किसी मेट्रिक का लक्षित मान, या बिना किसी मेट्रिक के डिलीवरी की चेकलिस्ट। नए लक्ष्य ड्राफ्ट के रूप में शुरू होते हैं। निर्धारित मूल्यांकन शुरू करने के लिए विवरण पेज से लक्ष्य सक्रिय करें।",
+            "backToGoals": "लक्ष्यों पर वापस जाएँ",
+            "created": "लक्ष्य बनाया गया",
             "sections": {
-                "metricSource": "Metric source",
-                "target": "Target",
-                "definitionOfDone": "Definition of Done",
-                "cadence": "Evaluation cadence"
+                "metricSource": "मेट्रिक का स्रोत",
+                "target": "लक्षित मान",
+                "definitionOfDone": "पूर्णता की परिभाषा",
+                "cadence": "मूल्यांकन की आवृत्ति"
             },
             "fields": {
-                "title": "Title",
-                "titlePlaceholder": "e.g. Monthly Stripe income of $1,000",
-                "description": "Description",
-                "descriptionPlaceholder": "Optional context for this Goal",
-                "goalKind": "Goal kind",
-                "pluginId": "Provider plugin ID",
-                "metricId": "Metric ID",
-                "params": "Parameters (JSON)",
-                "paramsHint": "Optional provider-specific parameters as a JSON object (e.g. a currency filter).",
-                "paramsInvalid": "Parameters must be valid JSON.",
-                "paramsNotObject": "Parameters must be a JSON object.",
-                "comparator": "Direction",
-                "targetValue": "Target value",
-                "unit": "Unit",
-                "window": "Window",
-                "dodCriteria": "Criteria (one per line)",
-                "dodCriteriaPlaceholder": "API endpoint merged\nWeb form merged\nDocs updated",
-                "dodCriteriaHint": "Each line becomes one approved criterion. At least one is required; refine the list on the Goal page after creation.",
-                "deadline": "Deadline (optional)",
-                "checkFrequency": "Check frequency (minutes)",
-                "checkFrequencyHint": "Minimum {min} minutes; lower values are clamped."
+                "title": "शीर्षक",
+                "titlePlaceholder": "जैसे Stripe से $1,000 की मासिक आय",
+                "description": "विवरण",
+                "descriptionPlaceholder": "इस लक्ष्य का संदर्भ (वैकल्पिक)",
+                "goalKind": "लक्ष्य का प्रकार",
+                "pluginId": "प्रदाता प्लगइन ID",
+                "metricId": "मेट्रिक ID",
+                "params": "पैरामीटर (JSON)",
+                "paramsHint": "प्रदाता के अपने वैकल्पिक पैरामीटर, JSON ऑब्जेक्ट के रूप में (जैसे मुद्रा फ़िल्टर)।",
+                "paramsInvalid": "पैरामीटर मान्य JSON होने चाहिए।",
+                "paramsNotObject": "पैरामीटर एक JSON ऑब्जेक्ट होने चाहिए।",
+                "comparator": "दिशा",
+                "targetValue": "लक्षित मान",
+                "unit": "इकाई",
+                "window": "गणना अवधि",
+                "dodCriteria": "मानदंड (हर पंक्ति में एक)",
+                "dodCriteriaPlaceholder": "API एंडपॉइंट मर्ज हुआ\nवेब फ़ॉर्म मर्ज हुआ\nदस्तावेज़ अपडेट हुए",
+                "dodCriteriaHint": "हर पंक्ति एक स्वीकृत मानदंड बन जाती है। कम से कम एक ज़रूरी है। लक्ष्य बनाने के बाद आप उसके पेज पर सूची को सुधार सकते हैं।",
+                "deadline": "समय-सीमा (वैकल्पिक)",
+                "checkFrequency": "जाँच आवृत्ति (मिनट)",
+                "checkFrequencyHint": "न्यूनतम {min} मिनट; इससे कम मान बढ़ाकर न्यूनतम कर दिए जाते हैं।"
             },
             "kinds": {
-                "metric": "Metric target",
-                "delivery": "Delivery"
+                "metric": "मेट्रिक का लक्षित मान",
+                "delivery": "डिलीवरी"
             },
             "kindHints": {
-                "metric": "Reads a number from a metrics provider on a schedule and completes when the target is reached.",
-                "delivery": "No metric. Completes when every approved Definition-of-Done criterion is done or waived — for outcomes like \"ship feature X across three repos\"."
+                "metric": "तय समय पर मेट्रिक प्रदाता से एक संख्या पढ़ता है और लक्षित मान तक पहुँचने पर पूरा होता है।",
+                "delivery": "कोई मेट्रिक नहीं। तब पूरा होता है जब पूर्णता की परिभाषा का हर स्वीकृत मानदंड पूर्ण हो या उसमें छूट दी गई हो। “तीन रिपॉज़िटरी में फ़ीचर X जारी करना” जैसे परिणामों के लिए।"
             },
             "comparators": {
-                "gte": "At least (grow to target)",
-                "lte": "At most (shrink to target)"
+                "gte": "कम से कम (लक्षित मान तक बढ़ाना)",
+                "lte": "अधिकतम (लक्षित मान तक घटाना)"
             },
             "windows": {
-                "day": "Daily",
-                "week": "Weekly",
-                "month": "Monthly",
-                "total": "Total",
-                "point": "Point-in-time"
+                "day": "दैनिक",
+                "week": "साप्ताहिक",
+                "month": "मासिक",
+                "total": "कुल",
+                "point": "किसी एक समय का मान"
             },
             "errors": {
-                "titleRequired": "Title is required.",
-                "metricSourceRequired": "Provider plugin ID and metric ID are required.",
-                "targetInvalid": "Target value must be a number.",
-                "unitRequired": "Unit is required.",
-                "dodRequired": "A delivery Goal needs at least one Definition-of-Done criterion.",
+                "titleRequired": "शीर्षक आवश्यक है।",
+                "metricSourceRequired": "प्रदाता प्लगइन ID और मेट्रिक ID आवश्यक हैं।",
+                "targetInvalid": "लक्षित मान एक संख्या होना चाहिए।",
+                "unitRequired": "इकाई आवश्यक है।",
+                "dodRequired": "डिलीवरी वाले लक्ष्य के लिए पूर्णता की परिभाषा में कम से कम एक मानदंड चाहिए।",
                 "dodTooLong": "अधिकतम 50 मानदंड, प्रत्येक अधिकतम 500 वर्णों का।",
-                "deadlineInvalid": "Deadline is not a valid date.",
-                "createFailed": "Couldn't create the Goal. Please try again."
+                "deadlineInvalid": "समय-सीमा मान्य तिथि नहीं है।",
+                "createFailed": "लक्ष्य नहीं बनाया जा सका। कृपया पुनः प्रयास करें।"
             },
             "actions": {
-                "create": "Create Goal",
-                "cancel": "Cancel"
+                "create": "लक्ष्य बनाएँ",
+                "cancel": "रद्द करें"
             },
             "work": {
                 "label": "Work",
@@ -10917,256 +10917,256 @@
             }
         },
         "goalDetail": {
-            "backToGoals": "Back to Goals",
+            "backToGoals": "लक्ष्यों पर वापस जाएँ",
             "actions": {
-                "edit": "Edit",
-                "evaluateNow": "Evaluate now",
-                "activate": "Activate",
-                "pause": "Pause",
-                "delete": "Delete",
-                "archive": "Archive",
-                "unarchive": "Unarchive"
+                "edit": "संपादित करें",
+                "evaluateNow": "अभी मूल्यांकन करें",
+                "activate": "सक्रिय करें",
+                "pause": "रोकें",
+                "delete": "हटाएँ",
+                "archive": "संग्रहीत करें",
+                "unarchive": "संग्रह से निकालें"
             },
             "editDialog": {
-                "title": "Edit Goal",
+                "title": "लक्ष्य संपादित करें",
                 "description": "शीर्षक और विवरण बदलें। विवरण Markdown के रूप में सहेजा जाता है: संपादक चुनने के लिए रिच टेक्स्ट / Markdown टॉगल का उपयोग करें, और आकार बदलने के लिए बॉक्स को खींचें।",
-                "saved": "Goal updated"
+                "saved": "लक्ष्य अपडेट किया गया"
             },
             "sections": {
-                "progress": "Progress",
-                "details": "Details",
-                "outcome": "Outcome",
-                "limits": "Budget & limits"
+                "progress": "प्रगति",
+                "details": "विवरण",
+                "outcome": "परिणाम",
+                "limits": "बजट और सीमाएँ"
             },
             "progress": {
-                "current": "Current",
-                "target": "Target",
-                "noSamples": "No observations yet. Activate the Goal or run an evaluation to start collecting samples.",
-                "deliveryHint": "This is a delivery Goal — there is no metric to chart. Progress is the Definition of Done: the Goal completes when every approved criterion is done or waived.",
-                "sampleCount": "{count} observations"
+                "current": "मौजूदा",
+                "target": "लक्षित मान",
+                "noSamples": "अभी तक कोई माप नहीं। माप इकट्ठा करना शुरू करने के लिए लक्ष्य सक्रिय करें या मूल्यांकन चलाएँ।",
+                "deliveryHint": "यह डिलीवरी वाला लक्ष्य है, इसलिए चार्ट में दिखाने के लिए कोई मेट्रिक नहीं है। प्रगति पूर्णता की परिभाषा से तय होती है: लक्ष्य तब पूरा होता है जब हर स्वीकृत मानदंड पूर्ण हो या उसमें छूट दी गई हो।",
+                "sampleCount": "माप: {count}"
             },
             "comparator": {
-                "gte": "At least",
-                "lte": "At most"
+                "gte": "कम से कम",
+                "lte": "अधिकतम"
             },
             "window": {
-                "day": "Daily",
-                "week": "Weekly",
-                "month": "Monthly",
-                "total": "Total",
-                "point": "Point-in-time"
+                "day": "दैनिक",
+                "week": "साप्ताहिक",
+                "month": "मासिक",
+                "total": "कुल",
+                "point": "किसी एक समय का मान"
             },
             "details": {
-                "kind": "Kind",
-                "plugin": "Provider",
-                "metric": "Metric",
-                "window": "Window",
-                "baseline": "Baseline",
-                "checkFrequency": "Check frequency",
-                "minutes": "{count} min",
-                "nextCheck": "Next check",
-                "deadline": "Deadline",
-                "noDeadline": "Open-ended",
-                "lastObserved": "Last observed"
+                "kind": "प्रकार",
+                "plugin": "प्रदाता",
+                "metric": "मेट्रिक",
+                "window": "गणना अवधि",
+                "baseline": "शुरुआती मान",
+                "checkFrequency": "जाँच आवृत्ति",
+                "minutes": "{count} मिनट",
+                "nextCheck": "अगली जाँच",
+                "deadline": "समय-सीमा",
+                "noDeadline": "कोई समय-सीमा नहीं",
+                "lastObserved": "अंतिम माप"
             },
             "outcome": {
-                "hint": "How this Goal ended. Auto-set by evaluation, and always overridable by you.",
-                "overrideLabel": "Override outcome",
-                "overrideNote": "Setting an outcome completes the Goal; clearing it re-opens the outcome.",
-                "none": "None"
+                "hint": "यह लक्ष्य कैसे समाप्त हुआ। परिणाम मूल्यांकन से अपने आप तय होता है और आप उसे कभी भी बदल सकते हैं।",
+                "overrideLabel": "परिणाम बदलें",
+                "overrideNote": "परिणाम तय करने से लक्ष्य पूरा हो जाता है; उसे हटाने से परिणाम फिर से खुल जाता है।",
+                "none": "कोई नहीं"
             },
             "outcomes": {
-                "achieved": "Achieved",
-                "missed": "Missed",
-                "abandoned": "Abandoned"
+                "achieved": "हासिल हुआ",
+                "missed": "हासिल नहीं हुआ",
+                "abandoned": "छोड़ दिया गया"
             },
             "toasts": {
-                "activated": "Goal activated",
-                "paused": "Goal paused",
-                "lifecycleError": "Couldn't update the Goal.",
-                "evaluated": "Evaluation complete",
-                "evaluateError": "Couldn't evaluate the Goal.",
-                "outcomeSaved": "Outcome updated",
-                "outcomeError": "Couldn't update the outcome.",
-                "deleted": "Goal deleted",
-                "deleteError": "Couldn't delete the Goal.",
-                "loopStarted": "Loop started",
-                "loopPaused": "Loop paused",
-                "loopCancelled": "Loop cancelled",
-                "advanced": "Orchestrator ran",
-                "restarted": "Session restarted",
-                "nudged": "Nudge delivered",
-                "archived": "Goal archived",
-                "unarchived": "Goal restored",
-                "loopError": "Couldn't run that loop action."
+                "activated": "लक्ष्य सक्रिय किया गया",
+                "paused": "लक्ष्य रोका गया",
+                "lifecycleError": "लक्ष्य अपडेट नहीं हो सका।",
+                "evaluated": "मूल्यांकन पूरा हुआ",
+                "evaluateError": "लक्ष्य का मूल्यांकन नहीं हो सका।",
+                "outcomeSaved": "परिणाम अपडेट किया गया",
+                "outcomeError": "परिणाम अपडेट नहीं हो सका।",
+                "deleted": "लक्ष्य हटाया गया",
+                "deleteError": "लक्ष्य हटाया नहीं जा सका।",
+                "loopStarted": "लूप शुरू हुआ",
+                "loopPaused": "लूप रोका गया",
+                "loopCancelled": "लूप रद्द किया गया",
+                "advanced": "ऑर्केस्ट्रेटर चलाया गया",
+                "restarted": "सत्र फिर से शुरू किया गया",
+                "nudged": "संकेत पहुँचा दिया गया",
+                "archived": "लक्ष्य संग्रहीत किया गया",
+                "unarchived": "लक्ष्य वापस लाया गया",
+                "loopError": "लूप पर यह कार्रवाई नहीं हो सकी।"
             },
             "confirm": {
-                "delete": "Delete this Goal? Its observation history and Mission links will be removed. This cannot be undone.",
-                "cancelLoop": "Cancel this Goal loop? The in-flight session is cancelled too. The Goal itself and its history are kept."
+                "delete": "यह लक्ष्य हटाएँ? इसके मापों का इतिहास और मिशन से इसके लिंक हटा दिए जाएँगे। इसे पूर्ववत नहीं किया जा सकता।",
+                "cancelLoop": "इस लक्ष्य का लूप रद्द करें? अभी चल रहा सत्र भी रद्द हो जाएगा। लक्ष्य और उसका इतिहास बने रहेंगे।"
             },
             "tabs": {
-                "label": "Goal detail sections",
-                "dod": "Definition of Done",
-                "progress": "Progress log",
-                "sessions": "Sessions",
-                "orchestrator": "Orchestrator",
-                "results": "Results"
+                "label": "लक्ष्य विवरण के अनुभाग",
+                "dod": "पूर्णता की परिभाषा",
+                "progress": "प्रगति लॉग",
+                "sessions": "सत्र",
+                "orchestrator": "ऑर्केस्ट्रेटर",
+                "results": "परिणाम"
             },
             "loop": {
-                "archived": "Archived",
-                "iteration": "Iteration {n}",
-                "spent": "Spent {spent} of {cap}",
-                "uncapped": "No limit",
-                "nudgeLabel": "Steer the running session",
-                "nudgePlaceholder": "Focus on the pricing page copy first…",
-                "sendNudge": "Send nudge",
-                "cancelNudge": "Cancel",
+                "archived": "संग्रहीत",
+                "iteration": "इटरेशन {n}",
+                "spent": "खर्च: {spent}, सीमा: {cap}",
+                "uncapped": "कोई सीमा नहीं",
+                "nudgeLabel": "चल रहे सत्र को दिशा दें",
+                "nudgePlaceholder": "पहले प्राइसिंग पेज के टेक्स्ट पर ध्यान दें…",
+                "sendNudge": "संकेत भेजें",
+                "cancelNudge": "रद्द करें",
                 "statuses": {
-                    "running": "Loop running",
-                    "paused": "Loop paused",
-                    "done": "Loop done",
-                    "cancelled": "Loop cancelled",
-                    "stuck": "Loop stuck"
+                    "running": "लूप चल रहा है",
+                    "paused": "लूप रुका हुआ है",
+                    "done": "लूप पूर्ण",
+                    "cancelled": "लूप रद्द",
+                    "stuck": "लूप अटका हुआ है"
                 },
                 "actions": {
-                    "start": "Start loop",
-                    "advance": "Advance now",
-                    "nudge": "Nudge",
-                    "pause": "Pause loop",
-                    "restart": "Restart session",
-                    "cancel": "Cancel loop",
-                    "adjustLimits": "Adjust limits"
+                    "start": "लूप शुरू करें",
+                    "advance": "अभी आगे बढ़ाएँ",
+                    "nudge": "संकेत दें",
+                    "pause": "लूप रोकें",
+                    "restart": "सत्र फिर से शुरू करें",
+                    "cancel": "लूप रद्द करें",
+                    "adjustLimits": "सीमाएँ बदलें"
                 }
             },
             "dod": {
-                "title": "Definition of Done",
-                "hint": "The checklist that decides when this Goal is finished. The orchestrator stops the loop once every criterion is done or waived.",
-                "rollup": "{done} done · {waived} waived · {open} open",
-                "rollupProposed": "{count} awaiting approval",
-                "empty": "No criteria yet. Add the first one to tell the orchestrator what finished looks like.",
-                "add": "Add",
-                "addLabel": "New criterion",
-                "addPlaceholder": "Pricing page ships with three tiers",
-                "atCap": "This Goal has reached the maximum of {max} criteria.",
-                "approve": "Approve",
-                "approveAll": "Approve all",
-                "proposalBanner": "A planning run proposed {count} criteria. They do not count toward completion until you approve them.",
-                "markDone": "Mark done",
-                "waive": "Waive",
-                "reopen": "Reopen",
-                "remove": "Remove",
-                "edit": "Edit",
-                "editLabel": "Criterion text",
-                "save": "Save",
-                "confirmRemove": "Remove this criterion from the Definition of Done?",
-                "confirmWaive": "Waive it",
-                "cancel": "Cancel",
-                "waiveNotePlaceholder": "Why does this no longer apply?",
-                "awaitingApproval": "awaiting approval",
-                "evidenceLabel": "Evidence",
-                "noteLabel": "Note",
+                "title": "पूर्णता की परिभाषा",
+                "hint": "वह चेकलिस्ट जो तय करती है कि यह लक्ष्य कब पूरा हुआ। जैसे ही हर मानदंड पूर्ण हो जाता है या उसमें छूट दे दी जाती है, ऑर्केस्ट्रेटर लूप रोक देता है।",
+                "rollup": "पूर्ण: {done} · छूट दी गई: {waived} · खुले: {open}",
+                "rollupProposed": "स्वीकृति की प्रतीक्षा में: {count}",
+                "empty": "अभी तक कोई मानदंड नहीं। पहला मानदंड जोड़ें ताकि ऑर्केस्ट्रेटर को पता हो कि काम कब पूरा माना जाएगा।",
+                "add": "जोड़ें",
+                "addLabel": "नया मानदंड",
+                "addPlaceholder": "प्राइसिंग पेज तीन प्लान के साथ जारी हो",
+                "atCap": "इस लक्ष्य में मानदंडों की अधिकतम संख्या हो चुकी है: {max}।",
+                "approve": "स्वीकृत करें",
+                "approveAll": "सभी स्वीकृत करें",
+                "proposalBanner": "एक योजना रन ने नए मानदंड सुझाए हैं (संख्या: {count})। जब तक आप उन्हें स्वीकृत नहीं करते, वे पूर्णता में नहीं गिने जाते।",
+                "markDone": "पूर्ण चिह्नित करें",
+                "waive": "छूट दें",
+                "reopen": "फिर से खोलें",
+                "remove": "हटाएँ",
+                "edit": "संपादित करें",
+                "editLabel": "मानदंड का टेक्स्ट",
+                "save": "सहेजें",
+                "confirmRemove": "इस मानदंड को पूर्णता की परिभाषा से हटाएँ?",
+                "confirmWaive": "इसमें छूट दें",
+                "cancel": "रद्द करें",
+                "waiveNotePlaceholder": "यह अब क्यों लागू नहीं है?",
+                "awaitingApproval": "स्वीकृति की प्रतीक्षा में",
+                "evidenceLabel": "प्रमाण",
+                "noteLabel": "नोट",
                 "statuses": {
-                    "open": "Open",
-                    "done": "Done",
-                    "waived": "Waived"
+                    "open": "खुला",
+                    "done": "पूर्ण",
+                    "waived": "छूट दी गई"
                 },
                 "bySource": {
-                    "planner": "proposed by a planning run"
+                    "planner": "योजना रन का सुझाव"
                 },
                 "toasts": {
-                    "added": "Criterion added",
-                    "removed": "Criterion removed",
-                    "statusSaved": "Criterion updated",
-                    "waived": "Criterion waived",
-                    "approved": "Criteria approved",
-                    "error": "Couldn't update the Definition of Done."
+                    "added": "मानदंड जोड़ा गया",
+                    "removed": "मानदंड हटाया गया",
+                    "statusSaved": "मानदंड अपडेट किया गया",
+                    "waived": "मानदंड में छूट दी गई",
+                    "approved": "मानदंड स्वीकृत किए गए",
+                    "error": "पूर्णता की परिभाषा अपडेट नहीं हो सकी।"
                 }
             },
             "limits": {
-                "title": "Adjust limits",
-                "description": "Budgets and routing hints for this Goal. Leave a field empty to remove that ceiling entirely.",
-                "save": "Save limits",
-                "cancel": "Cancel",
-                "clearHint": "An empty field means \"no limit\". Changes apply to the next iteration.",
-                "spentToDate": "Spent to date",
+                "title": "सीमाएँ बदलें",
+                "description": "इस लक्ष्य के बजट और रूटिंग के सुझाव। किसी सीमा को पूरी तरह हटाने के लिए उसका फ़ील्ड खाली छोड़ दें।",
+                "save": "सीमाएँ सहेजें",
+                "cancel": "रद्द करें",
+                "clearHint": "खाली फ़ील्ड का मतलब है “कोई सीमा नहीं”। बदलाव अगले इटरेशन से लागू होते हैं।",
+                "spentToDate": "अब तक का खर्च",
                 "fields": {
-                    "spendCap": "Spend cap (USD)",
-                    "spendCapHelp": "Total spend across every iteration of this Goal.",
-                    "wallClock": "Wall-clock limit (hours)",
-                    "wallClockHelp": "Measured from when the loop first started.",
-                    "stuckThreshold": "Stuck after (iterations)",
-                    "stuckThresholdHelp": "Iterations with no Definition-of-Done progress before the loop stops.",
-                    "maxConcurrentIterations": "Concurrent iterations",
-                    "maxConcurrentIterationsHelp": "How many iterations run at once (1-10). Leave empty for one at a time. Raise it only for a Goal whose iterations do not share a branch.",
-                    "sessionBudget": "Session budget (minutes)",
-                    "sessionBudgetHelp": "Advisory runtime budget handed to the routed agent.",
-                    "gracePeriod": "Grace period (minutes)",
-                    "gracePeriodHelp": "Extra time a running session gets after the wall-clock limit, so it can land.",
-                    "executionTarget": "Execution target",
-                    "executionTargetDefault": "Platform default",
-                    "executionTargetHelp": "Advisory hint recorded on every dispatch.",
-                    "plannerModel": "Planner model hint",
-                    "plannerModelHelp": "Free text; passed through to planning runs.",
-                    "workerModel": "Worker model hint",
-                    "workerModelHelp": "Free text; passed through to iteration runs.",
-                    "assignedAgent": "Pinned agent",
-                    "assignedAgentNone": "No pin (round-robin)",
-                    "assignedAgentHelp": "Routing always picks this agent. Without a pin the router round-robins over the agents that have already worked this Goal — and, for a brand-new Goal, over the eligible agents in its scope — so the loop can start without one.",
+                    "spendCap": "खर्च सीमा (USD)",
+                    "spendCapHelp": "इस लक्ष्य के सभी इटरेशन का कुल खर्च।",
+                    "wallClock": "वास्तविक समय की सीमा (घंटे)",
+                    "wallClockHelp": "लूप के पहली बार शुरू होने से गिना जाता है।",
+                    "stuckThreshold": "इतने इटरेशन के बाद अटका हुआ",
+                    "stuckThresholdHelp": "पूर्णता की परिभाषा में प्रगति के बिना कितने इटरेशन के बाद लूप रुक जाता है।",
+                    "maxConcurrentIterations": "एक साथ चलने वाले इटरेशन",
+                    "maxConcurrentIterationsHelp": "एक साथ कितने इटरेशन चलते हैं (1-10)। एक बार में एक चलाने के लिए खाली छोड़ें। इसे केवल ऐसे लक्ष्य के लिए बढ़ाएँ जिसके इटरेशन एक ही ब्रांच साझा नहीं करते।",
+                    "sessionBudget": "सत्र बजट (मिनट)",
+                    "sessionBudgetHelp": "चुने गए एजेंट को दिया जाने वाला रनटाइम बजट, केवल सलाह के तौर पर।",
+                    "gracePeriod": "छूट अवधि (मिनट)",
+                    "gracePeriodHelp": "वास्तविक समय की सीमा के बाद चल रहे सत्र को मिलने वाला अतिरिक्त समय, ताकि वह ठीक से समाप्त हो सके।",
+                    "executionTarget": "निष्पादन की जगह",
+                    "executionTargetDefault": "प्लेटफ़ॉर्म डिफ़ॉल्ट",
+                    "executionTargetHelp": "हर डिस्पैच के साथ दर्ज होने वाला सुझाव, बाध्यकारी नहीं।",
+                    "plannerModel": "प्लानर के लिए सुझाया गया मॉडल",
+                    "plannerModelHelp": "मुक्त टेक्स्ट; योजना रन को भेजा जाता है।",
+                    "workerModel": "वर्कर के लिए सुझाया गया मॉडल",
+                    "workerModelHelp": "मुक्त टेक्स्ट; इटरेशन रन को भेजा जाता है।",
+                    "assignedAgent": "पिन किया गया एजेंट",
+                    "assignedAgentNone": "कोई पिन नहीं (बारी-बारी से)",
+                    "assignedAgentHelp": "रूटिंग हमेशा इसी एजेंट को चुनती है। पिन न होने पर राउटर उन एजेंट में से बारी-बारी से चुनता है जो इस लक्ष्य पर पहले काम कर चुके हैं, और बिल्कुल नए लक्ष्य के लिए उसके दायरे के योग्य एजेंट में से। इसलिए लूप पिन के बिना भी शुरू हो सकता है।",
                     "assignedAgentDeleted": "हटाया गया एजेंट",
                     "assignedAgentDeletedHelp": "पिन किया गया एजेंट हटा दिया गया है या अब उपलब्ध नहीं है, इसलिए कोई भी एजेंट यह काम नहीं लेता। कोई दूसरा एजेंट चुनें या पिन हटाएँ।"
                 },
                 "executionTargets": {
-                    "cloud": "Cloud",
-                    "local-runner": "Local runner"
+                    "cloud": "क्लाउड",
+                    "local-runner": "लोकल रनर"
                 },
                 "errors": {
-                    "spendCap": "Spend cap must be a non-negative amount."
+                    "spendCap": "खर्च सीमा ऋणात्मक राशि नहीं हो सकती।"
                 },
                 "toasts": {
-                    "saved": "Limits saved",
-                    "error": "Couldn't save the limits."
+                    "saved": "सीमाएँ सहेजी गईं",
+                    "error": "सीमाएँ सहेजी नहीं जा सकीं।"
                 }
             },
             "orchestrator": {
-                "empty": "No routing decisions yet",
-                "emptyHint": "Once the loop runs, every routing decision, dispatch, nudge and limit lands here with the reasoning behind it.",
-                "iteration": "iteration {n}",
-                "openTask": "Open session task",
+                "empty": "अभी तक कोई रूटिंग निर्णय नहीं",
+                "emptyHint": "लूप चलने पर हर रूटिंग निर्णय, डिस्पैच, संकेत और सीमा अपने कारण के साथ यहाँ दिखती है।",
+                "iteration": "इटरेशन {n}",
+                "openTask": "सत्र का टास्क खोलें",
                 "kinds": {
-                    "route": "Route",
-                    "dispatch": "Dispatch",
-                    "complete": "Complete",
-                    "limit": "Limit",
-                    "nudge": "Nudge",
-                    "control": "Control",
-                    "dod": "DoD"
+                    "route": "रूटिंग",
+                    "dispatch": "डिस्पैच",
+                    "complete": "पूर्णता",
+                    "limit": "सीमा",
+                    "nudge": "संकेत",
+                    "control": "नियंत्रण",
+                    "dod": "मानदंड"
                 }
             },
             "sessions": {
-                "empty": "No sessions yet",
-                "emptyHint": "Each loop iteration creates a session task assigned to the routed agent. They appear here.",
+                "empty": "अभी तक कोई सत्र नहीं",
+                "emptyHint": "लूप का हर इटरेशन एक सत्र टास्क बनाता है, जो चुने गए एजेंट को सौंपा जाता है। वे यहाँ दिखते हैं।",
                 "columns": {
-                    "iteration": "Iteration",
-                    "task": "Session task",
-                    "runStatus": "Run",
-                    "started": "Started",
-                    "duration": "Duration",
-                    "cost": "Cost"
+                    "iteration": "इटरेशन",
+                    "task": "सत्र का टास्क",
+                    "runStatus": "रन",
+                    "started": "शुरू हुआ",
+                    "duration": "अवधि",
+                    "cost": "लागत"
                 },
                 "runStatuses": {
-                    "queued": "Queued",
-                    "running": "Running",
-                    "completed": "Completed",
-                    "failed": "Failed",
-                    "cancelled": "Cancelled"
+                    "queued": "कतार में",
+                    "running": "चल रहा है",
+                    "completed": "पूर्ण",
+                    "failed": "विफल",
+                    "cancelled": "रद्द"
                 }
             },
             "results": {
-                "title": "Latest session summary",
-                "titleWithIteration": "Latest session summary — iteration {n}",
-                "empty": "No session summary yet",
-                "emptyHint": "The summary of the most recent finished session appears here.",
-                "cost": "Cost"
+                "title": "नवीनतम सत्र का सारांश",
+                "titleWithIteration": "नवीनतम सत्र का सारांश: इटरेशन {n}",
+                "empty": "अभी तक सत्र का कोई सारांश नहीं",
+                "emptyHint": "सबसे हाल में समाप्त हुए सत्र का सारांश यहाँ दिखता है।",
+                "cost": "लागत"
             },
             "work": {
                 "title": "Work",

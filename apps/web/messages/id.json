@@ -10781,134 +10781,134 @@
             }
         },
         "goalsPage": {
-            "title": "Goals",
-            "subtitle": "Measurable targets evaluated automatically against your metrics providers. Each Goal tracks a live metric toward a target — open one to see its progress, run a check, or set an outcome.",
-            "newGoal": "New Goal",
+            "title": "Sasaran",
+            "subtitle": "Sasaran terukur yang dievaluasi otomatis berdasarkan penyedia metrik Anda. Setiap Sasaran melacak metrik langsung menuju nilai target. Buka salah satunya untuk melihat kemajuannya, menjalankan pemeriksaan, atau menetapkan hasil.",
+            "newGoal": "Sasaran Baru",
             "statuses": {
-                "draft": "Draft",
-                "active": "Active",
-                "paused": "Paused",
-                "completed": "Completed"
+                "draft": "Draf",
+                "active": "Aktif",
+                "paused": "Dijeda",
+                "completed": "Selesai"
             },
             "outcomes": {
-                "achieved": "Achieved",
-                "missed": "Missed",
-                "abandoned": "Abandoned"
+                "achieved": "Tercapai",
+                "missed": "Tidak tercapai",
+                "abandoned": "Ditinggalkan"
             },
             "kinds": {
-                "metric": "Metric",
-                "delivery": "Delivery"
+                "metric": "Metrik",
+                "delivery": "Hasil kerja"
             },
             "filterBar": {
                 "status": "Status",
-                "anyStatus": "Any status",
-                "apply": "Apply",
-                "reset": "Reset"
+                "anyStatus": "Semua status",
+                "apply": "Terapkan",
+                "reset": "Atur ulang"
             },
             "loadError": {
-                "title": "Could not load Goals."
+                "title": "Tidak dapat memuat Sasaran."
             },
             "empty": {
-                "title": "No Goals yet.",
-                "subtitle": "Create a Goal to track a business metric toward a target — income, signups, churn, error rate — evaluated automatically on a schedule."
+                "title": "Belum ada Sasaran.",
+                "subtitle": "Buat Sasaran untuk melacak metrik bisnis menuju nilai target, misalnya pendapatan, pendaftaran, churn, atau tingkat kesalahan, dengan evaluasi otomatis sesuai jadwal."
             },
             "pagination": {
-                "showing": "Showing {from}-{to}",
-                "noResults": "No results on this page",
-                "previous": "Previous",
-                "next": "Next"
+                "showing": "Menampilkan {from}-{to}",
+                "noResults": "Tidak ada hasil di halaman ini",
+                "previous": "Sebelumnya",
+                "next": "Berikutnya"
             },
             "card": {
                 "comparator": {
-                    "gte": "At least",
-                    "lte": "At most"
+                    "gte": "Minimal",
+                    "lte": "Maksimal"
                 },
-                "nextCheckPrefix": "Next check:",
-                "windowPrefix": "Window:",
+                "nextCheckPrefix": "Pemeriksaan berikutnya:",
+                "windowPrefix": "Rentang waktu:",
                 "window": {
-                    "day": "Daily",
-                    "week": "Weekly",
-                    "month": "Monthly",
+                    "day": "Harian",
+                    "week": "Mingguan",
+                    "month": "Bulanan",
                     "total": "Total",
-                    "point": "Point-in-time"
+                    "point": "Nilai sesaat"
                 }
             },
             "viewToggle": {
-                "label": "Goal catalog view",
-                "live": "Active",
-                "archived": "Archived"
+                "label": "Tampilan daftar Sasaran",
+                "live": "Aktif",
+                "archived": "Diarsipkan"
             },
             "emptyArchived": {
-                "title": "No archived Goals",
-                "subtitle": "Goals you archive are hidden from the catalog but keep their history, and can be restored anytime."
+                "title": "Tidak ada Sasaran yang diarsipkan",
+                "subtitle": "Sasaran yang Anda arsipkan disembunyikan dari daftar tetapi riwayatnya tetap tersimpan, dan dapat dipulihkan kapan saja."
             }
         },
         "goalNew": {
-            "title": "New Goal",
-            "subtitle": "Define what done looks like: a measurable metric target, or a delivery checklist with no metric at all. New Goals start as a draft — activate from the detail page to begin scheduled evaluation.",
-            "backToGoals": "Back to Goals",
-            "created": "Goal created",
+            "title": "Sasaran Baru",
+            "subtitle": "Tentukan seperti apa hasil akhirnya: nilai target untuk metrik yang terukur, atau daftar periksa hasil kerja tanpa metrik sama sekali. Sasaran baru dimulai sebagai draf. Aktifkan dari halaman detail untuk memulai evaluasi terjadwal.",
+            "backToGoals": "Kembali ke Sasaran",
+            "created": "Sasaran dibuat",
             "sections": {
-                "metricSource": "Metric source",
-                "target": "Target",
-                "definitionOfDone": "Definition of Done",
-                "cadence": "Evaluation cadence"
+                "metricSource": "Sumber metrik",
+                "target": "Nilai target",
+                "definitionOfDone": "Definisi Selesai",
+                "cadence": "Frekuensi evaluasi"
             },
             "fields": {
-                "title": "Title",
-                "titlePlaceholder": "e.g. Monthly Stripe income of $1,000",
-                "description": "Description",
-                "descriptionPlaceholder": "Optional context for this Goal",
-                "goalKind": "Goal kind",
-                "pluginId": "Provider plugin ID",
-                "metricId": "Metric ID",
-                "params": "Parameters (JSON)",
-                "paramsHint": "Optional provider-specific parameters as a JSON object (e.g. a currency filter).",
-                "paramsInvalid": "Parameters must be valid JSON.",
-                "paramsNotObject": "Parameters must be a JSON object.",
-                "comparator": "Direction",
-                "targetValue": "Target value",
-                "unit": "Unit",
-                "window": "Window",
-                "dodCriteria": "Criteria (one per line)",
-                "dodCriteriaPlaceholder": "API endpoint merged\nWeb form merged\nDocs updated",
-                "dodCriteriaHint": "Each line becomes one approved criterion. At least one is required; refine the list on the Goal page after creation.",
-                "deadline": "Deadline (optional)",
-                "checkFrequency": "Check frequency (minutes)",
-                "checkFrequencyHint": "Minimum {min} minutes; lower values are clamped."
+                "title": "Judul",
+                "titlePlaceholder": "mis. Pendapatan Stripe bulanan sebesar $1,000",
+                "description": "Deskripsi",
+                "descriptionPlaceholder": "Konteks opsional untuk Sasaran ini",
+                "goalKind": "Jenis Sasaran",
+                "pluginId": "ID plugin penyedia",
+                "metricId": "ID metrik",
+                "params": "Parameter (JSON)",
+                "paramsHint": "Parameter opsional khusus penyedia dalam bentuk objek JSON (mis. filter mata uang).",
+                "paramsInvalid": "Parameter harus berupa JSON yang valid.",
+                "paramsNotObject": "Parameter harus berupa objek JSON.",
+                "comparator": "Arah",
+                "targetValue": "Nilai target",
+                "unit": "Satuan",
+                "window": "Rentang waktu",
+                "dodCriteria": "Kriteria (satu per baris)",
+                "dodCriteriaPlaceholder": "Endpoint API digabungkan\nFormulir web digabungkan\nDokumentasi diperbarui",
+                "dodCriteriaHint": "Setiap baris menjadi satu kriteria yang disetujui. Minimal satu wajib diisi; sempurnakan daftarnya di halaman Sasaran setelah dibuat.",
+                "deadline": "Tenggat (opsional)",
+                "checkFrequency": "Frekuensi pemeriksaan (menit)",
+                "checkFrequencyHint": "Minimal {min} menit; nilai yang lebih rendah dinaikkan ke batas ini."
             },
             "kinds": {
-                "metric": "Metric target",
-                "delivery": "Delivery"
+                "metric": "Target metrik",
+                "delivery": "Hasil kerja"
             },
             "kindHints": {
-                "metric": "Reads a number from a metrics provider on a schedule and completes when the target is reached.",
-                "delivery": "No metric. Completes when every approved Definition-of-Done criterion is done or waived — for outcomes like \"ship feature X across three repos\"."
+                "metric": "Membaca angka dari penyedia metrik sesuai jadwal dan selesai saat nilai target tercapai.",
+                "delivery": "Tanpa metrik. Selesai saat setiap kriteria Definisi Selesai yang disetujui sudah selesai atau dikesampingkan. Cocok untuk hasil seperti “merilis fitur X di tiga repositori”."
             },
             "comparators": {
-                "gte": "At least (grow to target)",
-                "lte": "At most (shrink to target)"
+                "gte": "Minimal (naik hingga target)",
+                "lte": "Maksimal (turun hingga target)"
             },
             "windows": {
-                "day": "Daily",
-                "week": "Weekly",
-                "month": "Monthly",
+                "day": "Harian",
+                "week": "Mingguan",
+                "month": "Bulanan",
                 "total": "Total",
-                "point": "Point-in-time"
+                "point": "Nilai sesaat"
             },
             "errors": {
-                "titleRequired": "Title is required.",
-                "metricSourceRequired": "Provider plugin ID and metric ID are required.",
-                "targetInvalid": "Target value must be a number.",
-                "unitRequired": "Unit is required.",
-                "dodRequired": "A delivery Goal needs at least one Definition-of-Done criterion.",
+                "titleRequired": "Judul wajib diisi.",
+                "metricSourceRequired": "ID plugin penyedia dan ID metrik wajib diisi.",
+                "targetInvalid": "Nilai target harus berupa angka.",
+                "unitRequired": "Satuan wajib diisi.",
+                "dodRequired": "Sasaran hasil kerja memerlukan minimal satu kriteria Definisi Selesai.",
                 "dodTooLong": "Paling banyak 50 kriteria, masing-masing hingga 500 karakter.",
-                "deadlineInvalid": "Deadline is not a valid date.",
-                "createFailed": "Couldn't create the Goal. Please try again."
+                "deadlineInvalid": "Tenggat bukan tanggal yang valid.",
+                "createFailed": "Tidak dapat membuat Sasaran. Silakan coba lagi."
             },
             "actions": {
-                "create": "Create Goal",
-                "cancel": "Cancel"
+                "create": "Buat Sasaran",
+                "cancel": "Batal"
             },
             "work": {
                 "label": "Work",
@@ -10917,256 +10917,256 @@
             }
         },
         "goalDetail": {
-            "backToGoals": "Back to Goals",
+            "backToGoals": "Kembali ke Sasaran",
             "actions": {
-                "edit": "Edit",
-                "evaluateNow": "Evaluate now",
-                "activate": "Activate",
-                "pause": "Pause",
-                "delete": "Delete",
-                "archive": "Archive",
-                "unarchive": "Unarchive"
+                "edit": "Ubah",
+                "evaluateNow": "Evaluasi sekarang",
+                "activate": "Aktifkan",
+                "pause": "Jeda",
+                "delete": "Hapus",
+                "archive": "Arsipkan",
+                "unarchive": "Batalkan pengarsipan"
             },
             "editDialog": {
-                "title": "Edit Goal",
+                "title": "Ubah Sasaran",
                 "description": "Ubah judul dan deskripsi. Deskripsi disimpan sebagai Markdown: gunakan sakelar Teks kaya / Markdown untuk memilih editor, dan seret kotak untuk mengubah ukurannya.",
-                "saved": "Goal updated"
+                "saved": "Sasaran diperbarui"
             },
             "sections": {
-                "progress": "Progress",
-                "details": "Details",
-                "outcome": "Outcome",
-                "limits": "Budget & limits"
+                "progress": "Kemajuan",
+                "details": "Detail",
+                "outcome": "Hasil",
+                "limits": "Anggaran dan batas"
             },
             "progress": {
-                "current": "Current",
+                "current": "Saat ini",
                 "target": "Target",
-                "noSamples": "No observations yet. Activate the Goal or run an evaluation to start collecting samples.",
-                "deliveryHint": "This is a delivery Goal — there is no metric to chart. Progress is the Definition of Done: the Goal completes when every approved criterion is done or waived.",
-                "sampleCount": "{count} observations"
+                "noSamples": "Belum ada pengukuran. Aktifkan Sasaran atau jalankan evaluasi untuk mulai mengumpulkan pengukuran.",
+                "deliveryHint": "Ini adalah Sasaran hasil kerja, jadi tidak ada metrik yang bisa ditampilkan dalam grafik. Kemajuannya mengikuti Definisi Selesai: Sasaran selesai saat setiap kriteria yang disetujui sudah selesai atau dikesampingkan.",
+                "sampleCount": "{count} pengukuran"
             },
             "comparator": {
-                "gte": "At least",
-                "lte": "At most"
+                "gte": "Minimal",
+                "lte": "Maksimal"
             },
             "window": {
-                "day": "Daily",
-                "week": "Weekly",
-                "month": "Monthly",
+                "day": "Harian",
+                "week": "Mingguan",
+                "month": "Bulanan",
                 "total": "Total",
-                "point": "Point-in-time"
+                "point": "Nilai sesaat"
             },
             "details": {
-                "kind": "Kind",
-                "plugin": "Provider",
-                "metric": "Metric",
-                "window": "Window",
-                "baseline": "Baseline",
-                "checkFrequency": "Check frequency",
-                "minutes": "{count} min",
-                "nextCheck": "Next check",
-                "deadline": "Deadline",
-                "noDeadline": "Open-ended",
-                "lastObserved": "Last observed"
+                "kind": "Jenis",
+                "plugin": "Penyedia",
+                "metric": "Metrik",
+                "window": "Rentang waktu",
+                "baseline": "Nilai awal",
+                "checkFrequency": "Frekuensi pemeriksaan",
+                "minutes": "{count} mnt",
+                "nextCheck": "Pemeriksaan berikutnya",
+                "deadline": "Tenggat",
+                "noDeadline": "Tanpa tenggat",
+                "lastObserved": "Pengukuran terakhir"
             },
             "outcome": {
-                "hint": "How this Goal ended. Auto-set by evaluation, and always overridable by you.",
-                "overrideLabel": "Override outcome",
-                "overrideNote": "Setting an outcome completes the Goal; clearing it re-opens the outcome.",
-                "none": "None"
+                "hint": "Bagaimana Sasaran ini berakhir. Ditetapkan otomatis oleh evaluasi, dan selalu dapat Anda ubah.",
+                "overrideLabel": "Ubah hasil",
+                "overrideNote": "Menetapkan hasil akan menyelesaikan Sasaran; mengosongkannya membuka kembali hasil tersebut.",
+                "none": "Tidak ada"
             },
             "outcomes": {
-                "achieved": "Achieved",
-                "missed": "Missed",
-                "abandoned": "Abandoned"
+                "achieved": "Tercapai",
+                "missed": "Tidak tercapai",
+                "abandoned": "Ditinggalkan"
             },
             "toasts": {
-                "activated": "Goal activated",
-                "paused": "Goal paused",
-                "lifecycleError": "Couldn't update the Goal.",
-                "evaluated": "Evaluation complete",
-                "evaluateError": "Couldn't evaluate the Goal.",
-                "outcomeSaved": "Outcome updated",
-                "outcomeError": "Couldn't update the outcome.",
-                "deleted": "Goal deleted",
-                "deleteError": "Couldn't delete the Goal.",
-                "loopStarted": "Loop started",
-                "loopPaused": "Loop paused",
-                "loopCancelled": "Loop cancelled",
-                "advanced": "Orchestrator ran",
-                "restarted": "Session restarted",
-                "nudged": "Nudge delivered",
-                "archived": "Goal archived",
-                "unarchived": "Goal restored",
-                "loopError": "Couldn't run that loop action."
+                "activated": "Sasaran diaktifkan",
+                "paused": "Sasaran dijeda",
+                "lifecycleError": "Tidak dapat memperbarui Sasaran.",
+                "evaluated": "Evaluasi selesai",
+                "evaluateError": "Tidak dapat mengevaluasi Sasaran.",
+                "outcomeSaved": "Hasil diperbarui",
+                "outcomeError": "Tidak dapat memperbarui hasil.",
+                "deleted": "Sasaran dihapus",
+                "deleteError": "Tidak dapat menghapus Sasaran.",
+                "loopStarted": "Loop dimulai",
+                "loopPaused": "Loop dijeda",
+                "loopCancelled": "Loop dibatalkan",
+                "advanced": "Orkestrator dijalankan",
+                "restarted": "Sesi dimulai ulang",
+                "nudged": "Dorongan tersampaikan",
+                "archived": "Sasaran diarsipkan",
+                "unarchived": "Sasaran dipulihkan",
+                "loopError": "Tidak dapat menjalankan tindakan loop itu."
             },
             "confirm": {
-                "delete": "Delete this Goal? Its observation history and Mission links will be removed. This cannot be undone.",
-                "cancelLoop": "Cancel this Goal loop? The in-flight session is cancelled too. The Goal itself and its history are kept."
+                "delete": "Hapus Sasaran ini? Riwayat pengukuran dan tautan Misinya akan dihapus. Tindakan ini tidak dapat dibatalkan.",
+                "cancelLoop": "Batalkan loop Sasaran ini? Sesi yang sedang berjalan juga dibatalkan. Sasaran itu sendiri dan riwayatnya tetap disimpan."
             },
             "tabs": {
-                "label": "Goal detail sections",
-                "dod": "Definition of Done",
-                "progress": "Progress log",
-                "sessions": "Sessions",
-                "orchestrator": "Orchestrator",
-                "results": "Results"
+                "label": "Bagian detail Sasaran",
+                "dod": "Definisi Selesai",
+                "progress": "Log kemajuan",
+                "sessions": "Sesi",
+                "orchestrator": "Orkestrator",
+                "results": "Hasil"
             },
             "loop": {
-                "archived": "Archived",
-                "iteration": "Iteration {n}",
-                "spent": "Spent {spent} of {cap}",
-                "uncapped": "No limit",
-                "nudgeLabel": "Steer the running session",
-                "nudgePlaceholder": "Focus on the pricing page copy first…",
-                "sendNudge": "Send nudge",
-                "cancelNudge": "Cancel",
+                "archived": "Diarsipkan",
+                "iteration": "Iterasi {n}",
+                "spent": "Terpakai: {spent}, batas: {cap}",
+                "uncapped": "Tanpa batas",
+                "nudgeLabel": "Arahkan sesi yang sedang berjalan",
+                "nudgePlaceholder": "Fokus dulu pada teks halaman harga…",
+                "sendNudge": "Kirim dorongan",
+                "cancelNudge": "Batal",
                 "statuses": {
-                    "running": "Loop running",
-                    "paused": "Loop paused",
-                    "done": "Loop done",
-                    "cancelled": "Loop cancelled",
-                    "stuck": "Loop stuck"
+                    "running": "Loop berjalan",
+                    "paused": "Loop dijeda",
+                    "done": "Loop selesai",
+                    "cancelled": "Loop dibatalkan",
+                    "stuck": "Loop macet"
                 },
                 "actions": {
-                    "start": "Start loop",
-                    "advance": "Advance now",
-                    "nudge": "Nudge",
-                    "pause": "Pause loop",
-                    "restart": "Restart session",
-                    "cancel": "Cancel loop",
-                    "adjustLimits": "Adjust limits"
+                    "start": "Mulai loop",
+                    "advance": "Lanjutkan sekarang",
+                    "nudge": "Dorong",
+                    "pause": "Jeda loop",
+                    "restart": "Mulai ulang sesi",
+                    "cancel": "Batalkan loop",
+                    "adjustLimits": "Sesuaikan batas"
                 }
             },
             "dod": {
-                "title": "Definition of Done",
-                "hint": "The checklist that decides when this Goal is finished. The orchestrator stops the loop once every criterion is done or waived.",
-                "rollup": "{done} done · {waived} waived · {open} open",
-                "rollupProposed": "{count} awaiting approval",
-                "empty": "No criteria yet. Add the first one to tell the orchestrator what finished looks like.",
-                "add": "Add",
-                "addLabel": "New criterion",
-                "addPlaceholder": "Pricing page ships with three tiers",
-                "atCap": "This Goal has reached the maximum of {max} criteria.",
-                "approve": "Approve",
-                "approveAll": "Approve all",
-                "proposalBanner": "A planning run proposed {count} criteria. They do not count toward completion until you approve them.",
-                "markDone": "Mark done",
-                "waive": "Waive",
-                "reopen": "Reopen",
-                "remove": "Remove",
-                "edit": "Edit",
-                "editLabel": "Criterion text",
-                "save": "Save",
-                "confirmRemove": "Remove this criterion from the Definition of Done?",
-                "confirmWaive": "Waive it",
-                "cancel": "Cancel",
-                "waiveNotePlaceholder": "Why does this no longer apply?",
-                "awaitingApproval": "awaiting approval",
-                "evidenceLabel": "Evidence",
-                "noteLabel": "Note",
+                "title": "Definisi Selesai",
+                "hint": "Daftar periksa yang menentukan kapan Sasaran ini selesai. Orkestrator menghentikan loop begitu setiap kriteria selesai atau dikesampingkan.",
+                "rollup": "{done} selesai · {waived} dikesampingkan · {open} terbuka",
+                "rollupProposed": "{count} menunggu persetujuan",
+                "empty": "Belum ada kriteria. Tambahkan yang pertama agar orkestrator tahu seperti apa hasil akhirnya.",
+                "add": "Tambah",
+                "addLabel": "Kriteria baru",
+                "addPlaceholder": "Halaman harga dirilis dengan tiga paket",
+                "atCap": "Sasaran ini sudah mencapai jumlah maksimum {max} kriteria.",
+                "approve": "Setujui",
+                "approveAll": "Setujui semua",
+                "proposalBanner": "Sebuah eksekusi perencanaan mengusulkan {count} kriteria. Usulan ini tidak dihitung dalam penyelesaian sampai Anda menyetujuinya.",
+                "markDone": "Tandai selesai",
+                "waive": "Kesampingkan",
+                "reopen": "Buka lagi",
+                "remove": "Hapus",
+                "edit": "Ubah",
+                "editLabel": "Teks kriteria",
+                "save": "Simpan",
+                "confirmRemove": "Hapus kriteria ini dari Definisi Selesai?",
+                "confirmWaive": "Kesampingkan",
+                "cancel": "Batal",
+                "waiveNotePlaceholder": "Mengapa ini tidak berlaku lagi?",
+                "awaitingApproval": "menunggu persetujuan",
+                "evidenceLabel": "Bukti",
+                "noteLabel": "Catatan",
                 "statuses": {
-                    "open": "Open",
-                    "done": "Done",
-                    "waived": "Waived"
+                    "open": "Terbuka",
+                    "done": "Selesai",
+                    "waived": "Dikesampingkan"
                 },
                 "bySource": {
-                    "planner": "proposed by a planning run"
+                    "planner": "diusulkan oleh eksekusi perencanaan"
                 },
                 "toasts": {
-                    "added": "Criterion added",
-                    "removed": "Criterion removed",
-                    "statusSaved": "Criterion updated",
-                    "waived": "Criterion waived",
-                    "approved": "Criteria approved",
-                    "error": "Couldn't update the Definition of Done."
+                    "added": "Kriteria ditambahkan",
+                    "removed": "Kriteria dihapus",
+                    "statusSaved": "Kriteria diperbarui",
+                    "waived": "Kriteria dikesampingkan",
+                    "approved": "Kriteria disetujui",
+                    "error": "Tidak dapat memperbarui Definisi Selesai."
                 }
             },
             "limits": {
-                "title": "Adjust limits",
-                "description": "Budgets and routing hints for this Goal. Leave a field empty to remove that ceiling entirely.",
-                "save": "Save limits",
-                "cancel": "Cancel",
-                "clearHint": "An empty field means \"no limit\". Changes apply to the next iteration.",
-                "spentToDate": "Spent to date",
+                "title": "Sesuaikan batas",
+                "description": "Anggaran dan saran perutean untuk Sasaran ini. Kosongkan kolom untuk menghapus batas tersebut sepenuhnya.",
+                "save": "Simpan batas",
+                "cancel": "Batal",
+                "clearHint": "Kolom kosong berarti “tanpa batas”. Perubahan berlaku pada iterasi berikutnya.",
+                "spentToDate": "Terpakai sejauh ini",
                 "fields": {
-                    "spendCap": "Spend cap (USD)",
-                    "spendCapHelp": "Total spend across every iteration of this Goal.",
-                    "wallClock": "Wall-clock limit (hours)",
-                    "wallClockHelp": "Measured from when the loop first started.",
-                    "stuckThreshold": "Stuck after (iterations)",
-                    "stuckThresholdHelp": "Iterations with no Definition-of-Done progress before the loop stops.",
-                    "maxConcurrentIterations": "Concurrent iterations",
-                    "maxConcurrentIterationsHelp": "How many iterations run at once (1-10). Leave empty for one at a time. Raise it only for a Goal whose iterations do not share a branch.",
-                    "sessionBudget": "Session budget (minutes)",
-                    "sessionBudgetHelp": "Advisory runtime budget handed to the routed agent.",
-                    "gracePeriod": "Grace period (minutes)",
-                    "gracePeriodHelp": "Extra time a running session gets after the wall-clock limit, so it can land.",
-                    "executionTarget": "Execution target",
-                    "executionTargetDefault": "Platform default",
-                    "executionTargetHelp": "Advisory hint recorded on every dispatch.",
-                    "plannerModel": "Planner model hint",
-                    "plannerModelHelp": "Free text; passed through to planning runs.",
-                    "workerModel": "Worker model hint",
-                    "workerModelHelp": "Free text; passed through to iteration runs.",
-                    "assignedAgent": "Pinned agent",
-                    "assignedAgentNone": "No pin (round-robin)",
-                    "assignedAgentHelp": "Routing always picks this agent. Without a pin the router round-robins over the agents that have already worked this Goal — and, for a brand-new Goal, over the eligible agents in its scope — so the loop can start without one.",
+                    "spendCap": "Batas pengeluaran (USD)",
+                    "spendCapHelp": "Total pengeluaran di semua iterasi Sasaran ini.",
+                    "wallClock": "Batas waktu nyata (jam)",
+                    "wallClockHelp": "Dihitung sejak loop pertama kali dimulai.",
+                    "stuckThreshold": "Dianggap macet setelah (iterasi)",
+                    "stuckThresholdHelp": "Jumlah iterasi tanpa kemajuan pada Definisi Selesai sebelum loop berhenti.",
+                    "maxConcurrentIterations": "Iterasi bersamaan",
+                    "maxConcurrentIterationsHelp": "Berapa banyak iterasi yang berjalan sekaligus (1-10). Kosongkan untuk menjalankan satu per satu. Naikkan hanya untuk Sasaran yang iterasinya tidak berbagi cabang.",
+                    "sessionBudget": "Anggaran sesi (menit)",
+                    "sessionBudgetHelp": "Anggaran waktu berjalan yang bersifat saran dan diteruskan ke agen yang dipilih.",
+                    "gracePeriod": "Masa tenggang (menit)",
+                    "gracePeriodHelp": "Waktu tambahan bagi sesi yang sedang berjalan setelah batas waktu nyata, agar sesi itu dapat selesai dengan rapi.",
+                    "executionTarget": "Tempat eksekusi",
+                    "executionTargetDefault": "Bawaan platform",
+                    "executionTargetHelp": "Saran yang tidak mengikat dan dicatat pada setiap penugasan.",
+                    "plannerModel": "Saran model perencana",
+                    "plannerModelHelp": "Teks bebas; diteruskan ke eksekusi perencanaan.",
+                    "workerModel": "Saran model worker",
+                    "workerModelHelp": "Teks bebas; diteruskan ke eksekusi iterasi.",
+                    "assignedAgent": "Agen yang disematkan",
+                    "assignedAgentNone": "Tanpa sematan (bergiliran)",
+                    "assignedAgentHelp": "Perutean selalu memilih agen ini. Tanpa sematan, router memilih secara bergiliran di antara agen yang pernah mengerjakan Sasaran ini, atau di antara agen yang memenuhi syarat dalam cakupannya jika Sasaran masih benar-benar baru. Jadi loop bisa dimulai tanpa sematan.",
                     "assignedAgentDeleted": "Agen yang dihapus",
                     "assignedAgentDeletedHelp": "Agen yang disematkan telah dihapus atau tidak lagi tersedia, sehingga tidak ada Agen yang mengerjakan pekerjaan ini. Pilih Agen lain atau hapus sematan."
                 },
                 "executionTargets": {
                     "cloud": "Cloud",
-                    "local-runner": "Local runner"
+                    "local-runner": "Runner lokal"
                 },
                 "errors": {
-                    "spendCap": "Spend cap must be a non-negative amount."
+                    "spendCap": "Batas pengeluaran tidak boleh berupa jumlah negatif."
                 },
                 "toasts": {
-                    "saved": "Limits saved",
-                    "error": "Couldn't save the limits."
+                    "saved": "Batas disimpan",
+                    "error": "Tidak dapat menyimpan batas."
                 }
             },
             "orchestrator": {
-                "empty": "No routing decisions yet",
-                "emptyHint": "Once the loop runs, every routing decision, dispatch, nudge and limit lands here with the reasoning behind it.",
-                "iteration": "iteration {n}",
-                "openTask": "Open session task",
+                "empty": "Belum ada keputusan perutean",
+                "emptyHint": "Setelah loop berjalan, setiap keputusan perutean, penugasan, dorongan, dan batas muncul di sini beserta alasannya.",
+                "iteration": "iterasi {n}",
+                "openTask": "Buka tugas sesi",
                 "kinds": {
-                    "route": "Route",
-                    "dispatch": "Dispatch",
-                    "complete": "Complete",
-                    "limit": "Limit",
-                    "nudge": "Nudge",
-                    "control": "Control",
-                    "dod": "DoD"
+                    "route": "Perutean",
+                    "dispatch": "Penugasan",
+                    "complete": "Penyelesaian",
+                    "limit": "Batas",
+                    "nudge": "Dorongan",
+                    "control": "Kontrol",
+                    "dod": "Kriteria"
                 }
             },
             "sessions": {
-                "empty": "No sessions yet",
-                "emptyHint": "Each loop iteration creates a session task assigned to the routed agent. They appear here.",
+                "empty": "Belum ada sesi",
+                "emptyHint": "Setiap iterasi loop membuat tugas sesi yang diberikan kepada agen yang dipilih. Tugas-tugas itu muncul di sini.",
                 "columns": {
-                    "iteration": "Iteration",
-                    "task": "Session task",
-                    "runStatus": "Run",
-                    "started": "Started",
-                    "duration": "Duration",
-                    "cost": "Cost"
+                    "iteration": "Iterasi",
+                    "task": "Tugas sesi",
+                    "runStatus": "Eksekusi",
+                    "started": "Dimulai",
+                    "duration": "Durasi",
+                    "cost": "Biaya"
                 },
                 "runStatuses": {
-                    "queued": "Queued",
-                    "running": "Running",
-                    "completed": "Completed",
-                    "failed": "Failed",
-                    "cancelled": "Cancelled"
+                    "queued": "Dalam antrean",
+                    "running": "Berjalan",
+                    "completed": "Selesai",
+                    "failed": "Gagal",
+                    "cancelled": "Dibatalkan"
                 }
             },
             "results": {
-                "title": "Latest session summary",
-                "titleWithIteration": "Latest session summary — iteration {n}",
-                "empty": "No session summary yet",
-                "emptyHint": "The summary of the most recent finished session appears here.",
-                "cost": "Cost"
+                "title": "Ringkasan sesi terbaru",
+                "titleWithIteration": "Ringkasan sesi terbaru: iterasi {n}",
+                "empty": "Belum ada ringkasan sesi",
+                "emptyHint": "Ringkasan sesi terakhir yang selesai muncul di sini.",
+                "cost": "Biaya"
             },
             "work": {
                 "title": "Work",

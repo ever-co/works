@@ -10781,134 +10781,134 @@
             }
         },
         "goalsPage": {
-            "title": "Goals",
-            "subtitle": "Measurable targets evaluated automatically against your metrics providers. Each Goal tracks a live metric toward a target — open one to see its progress, run a check, or set an outcome.",
-            "newGoal": "New Goal",
+            "title": "เป้าหมาย",
+            "subtitle": "เป้าหมายที่วัดผลได้ ซึ่งระบบประเมินโดยอัตโนมัติจากผู้ให้บริการตัวชี้วัดของคุณ แต่ละเป้าหมายติดตามตัวชี้วัดล่าสุดเทียบกับค่าเป้าหมาย เปิดเป้าหมายเพื่อดูความคืบหน้า เรียกตรวจสอบ หรือกำหนดผลลัพธ์",
+            "newGoal": "เป้าหมายใหม่",
             "statuses": {
-                "draft": "Draft",
-                "active": "Active",
-                "paused": "Paused",
-                "completed": "Completed"
+                "draft": "ร่าง",
+                "active": "ใช้งานอยู่",
+                "paused": "หยุดชั่วคราว",
+                "completed": "เสร็จสิ้น"
             },
             "outcomes": {
-                "achieved": "Achieved",
-                "missed": "Missed",
-                "abandoned": "Abandoned"
+                "achieved": "บรรลุแล้ว",
+                "missed": "ไม่บรรลุ",
+                "abandoned": "ล้มเลิก"
             },
             "kinds": {
-                "metric": "Metric",
-                "delivery": "Delivery"
+                "metric": "ตัวชี้วัด",
+                "delivery": "การส่งมอบ"
             },
             "filterBar": {
-                "status": "Status",
-                "anyStatus": "Any status",
-                "apply": "Apply",
-                "reset": "Reset"
+                "status": "สถานะ",
+                "anyStatus": "สถานะใดก็ได้",
+                "apply": "นำไปใช้",
+                "reset": "รีเซ็ต"
             },
             "loadError": {
-                "title": "Could not load Goals."
+                "title": "ไม่สามารถโหลดเป้าหมายได้"
             },
             "empty": {
-                "title": "No Goals yet.",
-                "subtitle": "Create a Goal to track a business metric toward a target — income, signups, churn, error rate — evaluated automatically on a schedule."
+                "title": "ยังไม่มีเป้าหมาย",
+                "subtitle": "สร้างเป้าหมายเพื่อติดตามตัวชี้วัดทางธุรกิจเทียบกับค่าเป้าหมาย เช่น รายได้ ยอดสมัคร อัตราการเลิกใช้ หรืออัตราข้อผิดพลาด โดยระบบจะประเมินให้อัตโนมัติตามกำหนดเวลา"
             },
             "pagination": {
-                "showing": "Showing {from}-{to}",
-                "noResults": "No results on this page",
-                "previous": "Previous",
-                "next": "Next"
+                "showing": "แสดง {from}-{to}",
+                "noResults": "ไม่มีผลลัพธ์ในหน้านี้",
+                "previous": "ก่อนหน้า",
+                "next": "ถัดไป"
             },
             "card": {
                 "comparator": {
-                    "gte": "At least",
-                    "lte": "At most"
+                    "gte": "อย่างน้อย",
+                    "lte": "ไม่เกิน"
                 },
-                "nextCheckPrefix": "Next check:",
-                "windowPrefix": "Window:",
+                "nextCheckPrefix": "ตรวจสอบครั้งถัดไป:",
+                "windowPrefix": "ช่วงเวลาที่นับ:",
                 "window": {
-                    "day": "Daily",
-                    "week": "Weekly",
-                    "month": "Monthly",
-                    "total": "Total",
-                    "point": "Point-in-time"
+                    "day": "รายวัน",
+                    "week": "รายสัปดาห์",
+                    "month": "รายเดือน",
+                    "total": "ยอดสะสม",
+                    "point": "ค่า ณ ขณะนั้น"
                 }
             },
             "viewToggle": {
-                "label": "Goal catalog view",
-                "live": "Active",
-                "archived": "Archived"
+                "label": "มุมมองรายการเป้าหมาย",
+                "live": "ใช้งานอยู่",
+                "archived": "เก็บถาวรแล้ว"
             },
             "emptyArchived": {
-                "title": "No archived Goals",
-                "subtitle": "Goals you archive are hidden from the catalog but keep their history, and can be restored anytime."
+                "title": "ไม่มีเป้าหมายที่เก็บถาวร",
+                "subtitle": "เป้าหมายที่คุณเก็บถาวรจะถูกซ่อนจากรายการ แต่ประวัติยังคงอยู่ และกู้คืนได้ทุกเมื่อ"
             }
         },
         "goalNew": {
-            "title": "New Goal",
-            "subtitle": "Define what done looks like: a measurable metric target, or a delivery checklist with no metric at all. New Goals start as a draft — activate from the detail page to begin scheduled evaluation.",
-            "backToGoals": "Back to Goals",
-            "created": "Goal created",
+            "title": "เป้าหมายใหม่",
+            "subtitle": "กำหนดว่าอย่างไรจึงถือว่าเสร็จ: ค่าเป้าหมายของตัวชี้วัดที่วัดผลได้ หรือรายการตรวจสอบการส่งมอบที่ไม่มีตัวชี้วัดเลย เป้าหมายใหม่จะเริ่มเป็นร่าง เปิดใช้งานจากหน้ารายละเอียดเพื่อเริ่มการประเมินตามกำหนดเวลา",
+            "backToGoals": "กลับไปที่เป้าหมาย",
+            "created": "สร้างเป้าหมายแล้ว",
             "sections": {
-                "metricSource": "Metric source",
-                "target": "Target",
-                "definitionOfDone": "Definition of Done",
-                "cadence": "Evaluation cadence"
+                "metricSource": "แหล่งที่มาของตัวชี้วัด",
+                "target": "ค่าเป้าหมาย",
+                "definitionOfDone": "นิยามของคำว่าเสร็จ",
+                "cadence": "รอบการประเมิน"
             },
             "fields": {
-                "title": "Title",
-                "titlePlaceholder": "e.g. Monthly Stripe income of $1,000",
-                "description": "Description",
-                "descriptionPlaceholder": "Optional context for this Goal",
-                "goalKind": "Goal kind",
-                "pluginId": "Provider plugin ID",
-                "metricId": "Metric ID",
-                "params": "Parameters (JSON)",
-                "paramsHint": "Optional provider-specific parameters as a JSON object (e.g. a currency filter).",
-                "paramsInvalid": "Parameters must be valid JSON.",
-                "paramsNotObject": "Parameters must be a JSON object.",
-                "comparator": "Direction",
-                "targetValue": "Target value",
-                "unit": "Unit",
-                "window": "Window",
-                "dodCriteria": "Criteria (one per line)",
-                "dodCriteriaPlaceholder": "API endpoint merged\nWeb form merged\nDocs updated",
-                "dodCriteriaHint": "Each line becomes one approved criterion. At least one is required; refine the list on the Goal page after creation.",
-                "deadline": "Deadline (optional)",
-                "checkFrequency": "Check frequency (minutes)",
-                "checkFrequencyHint": "Minimum {min} minutes; lower values are clamped."
+                "title": "ชื่อเรื่อง",
+                "titlePlaceholder": "เช่น รายได้รายเดือนจาก Stripe $1,000",
+                "description": "คำอธิบาย",
+                "descriptionPlaceholder": "ข้อมูลเพิ่มเติมเกี่ยวกับเป้าหมายนี้ (ไม่บังคับ)",
+                "goalKind": "ประเภทของเป้าหมาย",
+                "pluginId": "ID ปลั๊กอินผู้ให้บริการ",
+                "metricId": "ID ตัวชี้วัด",
+                "params": "พารามิเตอร์ (JSON)",
+                "paramsHint": "พารามิเตอร์เฉพาะของผู้ให้บริการในรูปแบบออบเจ็กต์ JSON (ไม่บังคับ เช่น ตัวกรองสกุลเงิน)",
+                "paramsInvalid": "พารามิเตอร์ต้องเป็น JSON ที่ถูกต้อง",
+                "paramsNotObject": "พารามิเตอร์ต้องเป็นออบเจ็กต์ JSON",
+                "comparator": "ทิศทาง",
+                "targetValue": "ค่าเป้าหมาย",
+                "unit": "หน่วย",
+                "window": "ช่วงเวลาที่นับ",
+                "dodCriteria": "เกณฑ์ (บรรทัดละหนึ่งข้อ)",
+                "dodCriteriaPlaceholder": "รวมเอนด์พอยต์ API แล้ว\nรวมแบบฟอร์มบนเว็บแล้ว\nอัปเดตเอกสารแล้ว",
+                "dodCriteriaHint": "แต่ละบรรทัดจะกลายเป็นเกณฑ์ที่อนุมัติแล้วหนึ่งข้อ ต้องมีอย่างน้อยหนึ่งข้อ และปรับรายการได้ในหน้าเป้าหมายหลังจากสร้าง",
+                "deadline": "กำหนดส่ง (ไม่บังคับ)",
+                "checkFrequency": "ความถี่การตรวจสอบ (นาที)",
+                "checkFrequencyHint": "ขั้นต่ำ {min} นาที ค่าที่น้อยกว่านี้จะถูกปรับเป็นค่าขั้นต่ำ"
             },
             "kinds": {
-                "metric": "Metric target",
-                "delivery": "Delivery"
+                "metric": "ค่าเป้าหมายของตัวชี้วัด",
+                "delivery": "การส่งมอบ"
             },
             "kindHints": {
-                "metric": "Reads a number from a metrics provider on a schedule and completes when the target is reached.",
-                "delivery": "No metric. Completes when every approved Definition-of-Done criterion is done or waived — for outcomes like \"ship feature X across three repos\"."
+                "metric": "อ่านตัวเลขจากผู้ให้บริการตัวชี้วัดตามกำหนดเวลา และเสร็จสิ้นเมื่อถึงค่าเป้าหมาย",
+                "delivery": "ไม่มีตัวชี้วัด เสร็จสิ้นเมื่อเกณฑ์ที่อนุมัติแล้วทุกข้อใน “นิยามของคำว่าเสร็จ” เสร็จแล้วหรือได้รับการยกเว้น เหมาะกับผลลัพธ์อย่าง “ปล่อยฟีเจอร์ X ในรีโพซิทอรีสามแห่ง”"
             },
             "comparators": {
-                "gte": "At least (grow to target)",
-                "lte": "At most (shrink to target)"
+                "gte": "อย่างน้อย (เพิ่มขึ้นจนถึงค่าเป้าหมาย)",
+                "lte": "ไม่เกิน (ลดลงจนถึงค่าเป้าหมาย)"
             },
             "windows": {
-                "day": "Daily",
-                "week": "Weekly",
-                "month": "Monthly",
-                "total": "Total",
-                "point": "Point-in-time"
+                "day": "รายวัน",
+                "week": "รายสัปดาห์",
+                "month": "รายเดือน",
+                "total": "ยอดสะสม",
+                "point": "ค่า ณ ขณะนั้น"
             },
             "errors": {
-                "titleRequired": "Title is required.",
-                "metricSourceRequired": "Provider plugin ID and metric ID are required.",
-                "targetInvalid": "Target value must be a number.",
-                "unitRequired": "Unit is required.",
-                "dodRequired": "A delivery Goal needs at least one Definition-of-Done criterion.",
+                "titleRequired": "ต้องระบุชื่อเรื่อง",
+                "metricSourceRequired": "ต้องระบุ ID ปลั๊กอินผู้ให้บริการและ ID ตัวชี้วัด",
+                "targetInvalid": "ค่าเป้าหมายต้องเป็นตัวเลข",
+                "unitRequired": "ต้องระบุหน่วย",
+                "dodRequired": "เป้าหมายแบบการส่งมอบต้องมีเกณฑ์ใน “นิยามของคำว่าเสร็จ” อย่างน้อยหนึ่งข้อ",
                 "dodTooLong": "สูงสุด 50 เกณฑ์ แต่ละเกณฑ์ไม่เกิน 500 ตัวอักษร",
-                "deadlineInvalid": "Deadline is not a valid date.",
-                "createFailed": "Couldn't create the Goal. Please try again."
+                "deadlineInvalid": "กำหนดส่งไม่ใช่วันที่ที่ถูกต้อง",
+                "createFailed": "ไม่สามารถสร้างเป้าหมายได้ กรุณาลองอีกครั้ง"
             },
             "actions": {
-                "create": "Create Goal",
-                "cancel": "Cancel"
+                "create": "สร้างเป้าหมาย",
+                "cancel": "ยกเลิก"
             },
             "work": {
                 "label": "Work",
@@ -10917,256 +10917,256 @@
             }
         },
         "goalDetail": {
-            "backToGoals": "Back to Goals",
+            "backToGoals": "กลับไปที่เป้าหมาย",
             "actions": {
-                "edit": "Edit",
-                "evaluateNow": "Evaluate now",
-                "activate": "Activate",
-                "pause": "Pause",
-                "delete": "Delete",
-                "archive": "Archive",
-                "unarchive": "Unarchive"
+                "edit": "แก้ไข",
+                "evaluateNow": "ประเมินตอนนี้",
+                "activate": "เปิดใช้งาน",
+                "pause": "หยุดชั่วคราว",
+                "delete": "ลบ",
+                "archive": "เก็บถาวร",
+                "unarchive": "ยกเลิกการเก็บถาวร"
             },
             "editDialog": {
-                "title": "Edit Goal",
+                "title": "แก้ไขเป้าหมาย",
                 "description": "แก้ไขชื่อและคำอธิบาย คำอธิบายจะถูกบันทึกเป็น Markdown: ใช้สวิตช์ ข้อความจัดรูปแบบ / Markdown เพื่อเลือกตัวแก้ไข และลากกล่องเพื่อปรับขนาด",
-                "saved": "Goal updated"
+                "saved": "อัปเดตเป้าหมายแล้ว"
             },
             "sections": {
-                "progress": "Progress",
-                "details": "Details",
-                "outcome": "Outcome",
-                "limits": "Budget & limits"
+                "progress": "ความคืบหน้า",
+                "details": "รายละเอียด",
+                "outcome": "ผลลัพธ์",
+                "limits": "งบประมาณและขีดจำกัด"
             },
             "progress": {
-                "current": "Current",
-                "target": "Target",
-                "noSamples": "No observations yet. Activate the Goal or run an evaluation to start collecting samples.",
-                "deliveryHint": "This is a delivery Goal — there is no metric to chart. Progress is the Definition of Done: the Goal completes when every approved criterion is done or waived.",
-                "sampleCount": "{count} observations"
+                "current": "ปัจจุบัน",
+                "target": "ค่าเป้าหมาย",
+                "noSamples": "ยังไม่มีค่าที่วัดได้ เปิดใช้งานเป้าหมายหรือเรียกประเมินเพื่อเริ่มเก็บข้อมูล",
+                "deliveryHint": "นี่เป็นเป้าหมายแบบการส่งมอบ จึงไม่มีตัวชี้วัดให้แสดงเป็นกราฟ ความคืบหน้าดูได้จาก “นิยามของคำว่าเสร็จ”: เป้าหมายจะเสร็จสิ้นเมื่อเกณฑ์ที่อนุมัติแล้วทุกข้อเสร็จแล้วหรือได้รับการยกเว้น",
+                "sampleCount": "ค่าที่วัดได้: {count} ค่า"
             },
             "comparator": {
-                "gte": "At least",
-                "lte": "At most"
+                "gte": "อย่างน้อย",
+                "lte": "ไม่เกิน"
             },
             "window": {
-                "day": "Daily",
-                "week": "Weekly",
-                "month": "Monthly",
-                "total": "Total",
-                "point": "Point-in-time"
+                "day": "รายวัน",
+                "week": "รายสัปดาห์",
+                "month": "รายเดือน",
+                "total": "ยอดสะสม",
+                "point": "ค่า ณ ขณะนั้น"
             },
             "details": {
-                "kind": "Kind",
-                "plugin": "Provider",
-                "metric": "Metric",
-                "window": "Window",
-                "baseline": "Baseline",
-                "checkFrequency": "Check frequency",
-                "minutes": "{count} min",
-                "nextCheck": "Next check",
-                "deadline": "Deadline",
-                "noDeadline": "Open-ended",
-                "lastObserved": "Last observed"
+                "kind": "ประเภท",
+                "plugin": "ผู้ให้บริการ",
+                "metric": "ตัวชี้วัด",
+                "window": "ช่วงเวลาที่นับ",
+                "baseline": "ค่าตั้งต้น",
+                "checkFrequency": "ความถี่การตรวจสอบ",
+                "minutes": "{count} นาที",
+                "nextCheck": "ตรวจสอบครั้งถัดไป",
+                "deadline": "กำหนดส่ง",
+                "noDeadline": "ไม่มีกำหนด",
+                "lastObserved": "วัดค่าล่าสุดเมื่อ"
             },
             "outcome": {
-                "hint": "How this Goal ended. Auto-set by evaluation, and always overridable by you.",
-                "overrideLabel": "Override outcome",
-                "overrideNote": "Setting an outcome completes the Goal; clearing it re-opens the outcome.",
-                "none": "None"
+                "hint": "เป้าหมายนี้จบลงอย่างไร ตั้งค่าอัตโนมัติจากการประเมิน และคุณเปลี่ยนเองได้เสมอ",
+                "overrideLabel": "เปลี่ยนผลลัพธ์เอง",
+                "overrideNote": "การกำหนดผลลัพธ์จะทำให้เป้าหมายเสร็จสิ้น หากล้างค่า ผลลัพธ์จะกลับไปเป็นยังไม่กำหนด",
+                "none": "ไม่มี"
             },
             "outcomes": {
-                "achieved": "Achieved",
-                "missed": "Missed",
-                "abandoned": "Abandoned"
+                "achieved": "บรรลุแล้ว",
+                "missed": "ไม่บรรลุ",
+                "abandoned": "ล้มเลิก"
             },
             "toasts": {
-                "activated": "Goal activated",
-                "paused": "Goal paused",
-                "lifecycleError": "Couldn't update the Goal.",
-                "evaluated": "Evaluation complete",
-                "evaluateError": "Couldn't evaluate the Goal.",
-                "outcomeSaved": "Outcome updated",
-                "outcomeError": "Couldn't update the outcome.",
-                "deleted": "Goal deleted",
-                "deleteError": "Couldn't delete the Goal.",
-                "loopStarted": "Loop started",
-                "loopPaused": "Loop paused",
-                "loopCancelled": "Loop cancelled",
-                "advanced": "Orchestrator ran",
-                "restarted": "Session restarted",
-                "nudged": "Nudge delivered",
-                "archived": "Goal archived",
-                "unarchived": "Goal restored",
-                "loopError": "Couldn't run that loop action."
+                "activated": "เปิดใช้งานเป้าหมายแล้ว",
+                "paused": "หยุดเป้าหมายชั่วคราวแล้ว",
+                "lifecycleError": "ไม่สามารถอัปเดตเป้าหมายได้",
+                "evaluated": "ประเมินเสร็จแล้ว",
+                "evaluateError": "ไม่สามารถประเมินเป้าหมายได้",
+                "outcomeSaved": "อัปเดตผลลัพธ์แล้ว",
+                "outcomeError": "ไม่สามารถอัปเดตผลลัพธ์ได้",
+                "deleted": "ลบเป้าหมายแล้ว",
+                "deleteError": "ไม่สามารถลบเป้าหมายได้",
+                "loopStarted": "เริ่มลูปแล้ว",
+                "loopPaused": "หยุดลูปชั่วคราวแล้ว",
+                "loopCancelled": "ยกเลิกลูปแล้ว",
+                "advanced": "ตัวประสานงานทำงานแล้ว",
+                "restarted": "เริ่มเซสชันใหม่แล้ว",
+                "nudged": "ส่งคำชี้แนะแล้ว",
+                "archived": "เก็บเป้าหมายถาวรแล้ว",
+                "unarchived": "กู้คืนเป้าหมายแล้ว",
+                "loopError": "ไม่สามารถดำเนินการกับลูปได้"
             },
             "confirm": {
-                "delete": "Delete this Goal? Its observation history and Mission links will be removed. This cannot be undone.",
-                "cancelLoop": "Cancel this Goal loop? The in-flight session is cancelled too. The Goal itself and its history are kept."
+                "delete": "ลบเป้าหมายนี้หรือไม่ ประวัติค่าที่วัดได้และลิงก์กับภารกิจจะถูกนำออกด้วย การดำเนินการนี้ไม่สามารถย้อนกลับได้",
+                "cancelLoop": "ยกเลิกลูปของเป้าหมายนี้หรือไม่ เซสชันที่กำลังดำเนินอยู่จะถูกยกเลิกด้วย ตัวเป้าหมายและประวัติจะยังคงอยู่"
             },
             "tabs": {
-                "label": "Goal detail sections",
-                "dod": "Definition of Done",
-                "progress": "Progress log",
-                "sessions": "Sessions",
-                "orchestrator": "Orchestrator",
-                "results": "Results"
+                "label": "ส่วนต่าง ๆ ของรายละเอียดเป้าหมาย",
+                "dod": "นิยามของคำว่าเสร็จ",
+                "progress": "บันทึกความคืบหน้า",
+                "sessions": "เซสชัน",
+                "orchestrator": "ตัวประสานงาน",
+                "results": "ผลงาน"
             },
             "loop": {
-                "archived": "Archived",
-                "iteration": "Iteration {n}",
-                "spent": "Spent {spent} of {cap}",
-                "uncapped": "No limit",
-                "nudgeLabel": "Steer the running session",
-                "nudgePlaceholder": "Focus on the pricing page copy first…",
-                "sendNudge": "Send nudge",
-                "cancelNudge": "Cancel",
+                "archived": "เก็บถาวรแล้ว",
+                "iteration": "รอบที่ {n}",
+                "spent": "ใช้ไป {spent} จาก {cap}",
+                "uncapped": "ไม่จำกัด",
+                "nudgeLabel": "ชี้แนะเซสชันที่กำลังทำงาน",
+                "nudgePlaceholder": "เน้นข้อความในหน้าราคาก่อน…",
+                "sendNudge": "ส่งคำชี้แนะ",
+                "cancelNudge": "ยกเลิก",
                 "statuses": {
-                    "running": "Loop running",
-                    "paused": "Loop paused",
-                    "done": "Loop done",
-                    "cancelled": "Loop cancelled",
-                    "stuck": "Loop stuck"
+                    "running": "ลูปกำลังทำงาน",
+                    "paused": "ลูปหยุดชั่วคราว",
+                    "done": "ลูปเสร็จสิ้น",
+                    "cancelled": "ลูปถูกยกเลิก",
+                    "stuck": "ลูปติดขัด"
                 },
                 "actions": {
-                    "start": "Start loop",
-                    "advance": "Advance now",
-                    "nudge": "Nudge",
-                    "pause": "Pause loop",
-                    "restart": "Restart session",
-                    "cancel": "Cancel loop",
-                    "adjustLimits": "Adjust limits"
+                    "start": "เริ่มลูป",
+                    "advance": "เดินหน้าต่อทันที",
+                    "nudge": "ชี้แนะ",
+                    "pause": "หยุดลูปชั่วคราว",
+                    "restart": "เริ่มเซสชันใหม่",
+                    "cancel": "ยกเลิกลูป",
+                    "adjustLimits": "ปรับขีดจำกัด"
                 }
             },
             "dod": {
-                "title": "Definition of Done",
-                "hint": "The checklist that decides when this Goal is finished. The orchestrator stops the loop once every criterion is done or waived.",
-                "rollup": "{done} done · {waived} waived · {open} open",
-                "rollupProposed": "{count} awaiting approval",
-                "empty": "No criteria yet. Add the first one to tell the orchestrator what finished looks like.",
-                "add": "Add",
-                "addLabel": "New criterion",
-                "addPlaceholder": "Pricing page ships with three tiers",
-                "atCap": "This Goal has reached the maximum of {max} criteria.",
-                "approve": "Approve",
-                "approveAll": "Approve all",
-                "proposalBanner": "A planning run proposed {count} criteria. They do not count toward completion until you approve them.",
-                "markDone": "Mark done",
-                "waive": "Waive",
-                "reopen": "Reopen",
-                "remove": "Remove",
-                "edit": "Edit",
-                "editLabel": "Criterion text",
-                "save": "Save",
-                "confirmRemove": "Remove this criterion from the Definition of Done?",
-                "confirmWaive": "Waive it",
-                "cancel": "Cancel",
-                "waiveNotePlaceholder": "Why does this no longer apply?",
-                "awaitingApproval": "awaiting approval",
-                "evidenceLabel": "Evidence",
-                "noteLabel": "Note",
+                "title": "นิยามของคำว่าเสร็จ",
+                "hint": "รายการตรวจสอบที่ตัดสินว่าเป้าหมายนี้เสร็จเมื่อใด ตัวประสานงานจะหยุดลูปเมื่อเกณฑ์ทุกข้อเสร็จแล้วหรือได้รับการยกเว้น",
+                "rollup": "เสร็จแล้ว {done} · ยกเว้น {waived} · ยังไม่เสร็จ {open}",
+                "rollupProposed": "รออนุมัติ {count} ข้อ",
+                "empty": "ยังไม่มีเกณฑ์ เพิ่มข้อแรกเพื่อบอกตัวประสานงานว่าอย่างไรจึงถือว่าเสร็จ",
+                "add": "เพิ่ม",
+                "addLabel": "เกณฑ์ใหม่",
+                "addPlaceholder": "หน้าราคาเปิดใช้งานพร้อมสามแพ็กเกจ",
+                "atCap": "เป้าหมายนี้มีเกณฑ์ครบจำนวนสูงสุด {max} ข้อแล้ว",
+                "approve": "อนุมัติ",
+                "approveAll": "อนุมัติทั้งหมด",
+                "proposalBanner": "การรันเพื่อวางแผนเสนอเกณฑ์ {count} ข้อ เกณฑ์เหล่านี้จะยังไม่นับในการตัดสินว่าเสร็จจนกว่าคุณจะอนุมัติ",
+                "markDone": "ทำเครื่องหมายว่าเสร็จแล้ว",
+                "waive": "ยกเว้น",
+                "reopen": "เปิดใหม่",
+                "remove": "นำออก",
+                "edit": "แก้ไข",
+                "editLabel": "ข้อความของเกณฑ์",
+                "save": "บันทึก",
+                "confirmRemove": "นำเกณฑ์นี้ออกจาก “นิยามของคำว่าเสร็จ” หรือไม่",
+                "confirmWaive": "ยกเว้นข้อนี้",
+                "cancel": "ยกเลิก",
+                "waiveNotePlaceholder": "เหตุใดจึงไม่ต้องใช้เกณฑ์นี้แล้ว",
+                "awaitingApproval": "รออนุมัติ",
+                "evidenceLabel": "หลักฐาน",
+                "noteLabel": "หมายเหตุ",
                 "statuses": {
-                    "open": "Open",
-                    "done": "Done",
-                    "waived": "Waived"
+                    "open": "ยังไม่เสร็จ",
+                    "done": "เสร็จแล้ว",
+                    "waived": "ได้รับการยกเว้น"
                 },
                 "bySource": {
-                    "planner": "proposed by a planning run"
+                    "planner": "เสนอโดยการรันเพื่อวางแผน"
                 },
                 "toasts": {
-                    "added": "Criterion added",
-                    "removed": "Criterion removed",
-                    "statusSaved": "Criterion updated",
-                    "waived": "Criterion waived",
-                    "approved": "Criteria approved",
-                    "error": "Couldn't update the Definition of Done."
+                    "added": "เพิ่มเกณฑ์แล้ว",
+                    "removed": "นำเกณฑ์ออกแล้ว",
+                    "statusSaved": "อัปเดตเกณฑ์แล้ว",
+                    "waived": "ยกเว้นเกณฑ์แล้ว",
+                    "approved": "อนุมัติเกณฑ์แล้ว",
+                    "error": "ไม่สามารถอัปเดต “นิยามของคำว่าเสร็จ” ได้"
                 }
             },
             "limits": {
-                "title": "Adjust limits",
-                "description": "Budgets and routing hints for this Goal. Leave a field empty to remove that ceiling entirely.",
-                "save": "Save limits",
-                "cancel": "Cancel",
-                "clearHint": "An empty field means \"no limit\". Changes apply to the next iteration.",
-                "spentToDate": "Spent to date",
+                "title": "ปรับขีดจำกัด",
+                "description": "งบประมาณและคำแนะนำการกำหนดเส้นทางสำหรับเป้าหมายนี้ เว้นช่องใดว่างไว้เพื่อยกเลิกเพดานนั้นทั้งหมด",
+                "save": "บันทึกขีดจำกัด",
+                "cancel": "ยกเลิก",
+                "clearHint": "ช่องที่ว่างหมายถึง “ไม่จำกัด” การเปลี่ยนแปลงมีผลตั้งแต่รอบถัดไป",
+                "spentToDate": "ใช้ไปแล้วจนถึงตอนนี้",
                 "fields": {
-                    "spendCap": "Spend cap (USD)",
-                    "spendCapHelp": "Total spend across every iteration of this Goal.",
-                    "wallClock": "Wall-clock limit (hours)",
-                    "wallClockHelp": "Measured from when the loop first started.",
-                    "stuckThreshold": "Stuck after (iterations)",
-                    "stuckThresholdHelp": "Iterations with no Definition-of-Done progress before the loop stops.",
-                    "maxConcurrentIterations": "Concurrent iterations",
-                    "maxConcurrentIterationsHelp": "How many iterations run at once (1-10). Leave empty for one at a time. Raise it only for a Goal whose iterations do not share a branch.",
-                    "sessionBudget": "Session budget (minutes)",
-                    "sessionBudgetHelp": "Advisory runtime budget handed to the routed agent.",
-                    "gracePeriod": "Grace period (minutes)",
-                    "gracePeriodHelp": "Extra time a running session gets after the wall-clock limit, so it can land.",
-                    "executionTarget": "Execution target",
-                    "executionTargetDefault": "Platform default",
-                    "executionTargetHelp": "Advisory hint recorded on every dispatch.",
-                    "plannerModel": "Planner model hint",
-                    "plannerModelHelp": "Free text; passed through to planning runs.",
-                    "workerModel": "Worker model hint",
-                    "workerModelHelp": "Free text; passed through to iteration runs.",
-                    "assignedAgent": "Pinned agent",
-                    "assignedAgentNone": "No pin (round-robin)",
-                    "assignedAgentHelp": "Routing always picks this agent. Without a pin the router round-robins over the agents that have already worked this Goal — and, for a brand-new Goal, over the eligible agents in its scope — so the loop can start without one.",
+                    "spendCap": "เพดานค่าใช้จ่าย (USD)",
+                    "spendCapHelp": "ค่าใช้จ่ายรวมของทุกรอบในเป้าหมายนี้",
+                    "wallClock": "ขีดจำกัดเวลาจริง (ชั่วโมง)",
+                    "wallClockHelp": "นับตั้งแต่ลูปเริ่มครั้งแรก",
+                    "stuckThreshold": "ถือว่าติดขัดหลังจาก (จำนวนรอบ)",
+                    "stuckThresholdHelp": "จำนวนรอบที่ “นิยามของคำว่าเสร็จ” ไม่มีความคืบหน้าก่อนที่ลูปจะหยุด",
+                    "maxConcurrentIterations": "จำนวนรอบที่ทำพร้อมกัน",
+                    "maxConcurrentIterationsHelp": "จำนวนรอบที่ทำงานพร้อมกัน (1-10) เว้นว่างไว้เพื่อทำทีละรอบ เพิ่มค่านี้เฉพาะเป้าหมายที่แต่ละรอบไม่ได้ใช้ branch ร่วมกัน",
+                    "sessionBudget": "งบเวลาของเซสชัน (นาที)",
+                    "sessionBudgetHelp": "เวลาทำงานโดยประมาณที่แจ้งให้เอเจนต์ที่ถูกเลือกทราบ เป็นคำแนะนำ ไม่ได้บังคับ",
+                    "gracePeriod": "ระยะผ่อนผัน (นาที)",
+                    "gracePeriodHelp": "เวลาเพิ่มเติมที่เซสชันที่กำลังทำงานได้รับหลังครบขีดจำกัดเวลาจริง เพื่อให้ปิดงานได้เรียบร้อย",
+                    "executionTarget": "ตำแหน่งที่รัน",
+                    "executionTargetDefault": "ค่าเริ่มต้นของแพลตฟอร์ม",
+                    "executionTargetHelp": "เป็นคำแนะนำที่บันทึกไว้ทุกครั้งที่มอบหมายงาน",
+                    "plannerModel": "โมเดลที่แนะนำสำหรับการวางแผน",
+                    "plannerModelHelp": "ข้อความอิสระ จะถูกส่งต่อไปยังการรันเพื่อวางแผน",
+                    "workerModel": "โมเดลที่แนะนำสำหรับการทำงาน",
+                    "workerModelHelp": "ข้อความอิสระ จะถูกส่งต่อไปยังการรันของแต่ละรอบ",
+                    "assignedAgent": "เอเจนต์ที่ปักหมุดไว้",
+                    "assignedAgentNone": "ไม่ปักหมุด (หมุนเวียนกันไป)",
+                    "assignedAgentHelp": "ระบบจะเลือกเอเจนต์นี้เสมอ หากไม่ปักหมุด ระบบจะหมุนเวียนระหว่างเอเจนต์ที่เคยทำเป้าหมายนี้แล้ว และสำหรับเป้าหมายใหม่ จะหมุนเวียนระหว่างเอเจนต์ที่มีสิทธิ์ในขอบเขตของเป้าหมาย ลูปจึงเริ่มได้โดยไม่ต้องปักหมุด",
                     "assignedAgentDeleted": "เอเจนต์ที่ถูกลบ",
                     "assignedAgentDeletedHelp": "เอเจนต์ที่ปักหมุดไว้ถูกลบหรือไม่พร้อมใช้งานแล้ว จึงไม่มีเอเจนต์ใดรับงานนี้ เลือกเอเจนต์อื่นหรือยกเลิกการปักหมุด"
                 },
                 "executionTargets": {
-                    "cloud": "Cloud",
-                    "local-runner": "Local runner"
+                    "cloud": "คลาวด์",
+                    "local-runner": "รันเนอร์ในเครื่อง"
                 },
                 "errors": {
-                    "spendCap": "Spend cap must be a non-negative amount."
+                    "spendCap": "เพดานค่าใช้จ่ายต้องไม่เป็นจำนวนติดลบ"
                 },
                 "toasts": {
-                    "saved": "Limits saved",
-                    "error": "Couldn't save the limits."
+                    "saved": "บันทึกขีดจำกัดแล้ว",
+                    "error": "ไม่สามารถบันทึกขีดจำกัดได้"
                 }
             },
             "orchestrator": {
-                "empty": "No routing decisions yet",
-                "emptyHint": "Once the loop runs, every routing decision, dispatch, nudge and limit lands here with the reasoning behind it.",
-                "iteration": "iteration {n}",
-                "openTask": "Open session task",
+                "empty": "ยังไม่มีการตัดสินใจกำหนดเส้นทาง",
+                "emptyHint": "เมื่อลูปทำงาน การตัดสินใจกำหนดเส้นทาง การมอบหมายงาน คำชี้แนะ และการถึงขีดจำกัดทุกครั้งจะแสดงที่นี่พร้อมเหตุผล",
+                "iteration": "รอบที่ {n}",
+                "openTask": "เปิดงานของเซสชัน",
                 "kinds": {
-                    "route": "Route",
-                    "dispatch": "Dispatch",
-                    "complete": "Complete",
-                    "limit": "Limit",
-                    "nudge": "Nudge",
-                    "control": "Control",
-                    "dod": "DoD"
+                    "route": "กำหนดเส้นทาง",
+                    "dispatch": "มอบหมายงาน",
+                    "complete": "เสร็จสิ้น",
+                    "limit": "ขีดจำกัด",
+                    "nudge": "ชี้แนะ",
+                    "control": "ควบคุม",
+                    "dod": "เกณฑ์"
                 }
             },
             "sessions": {
-                "empty": "No sessions yet",
-                "emptyHint": "Each loop iteration creates a session task assigned to the routed agent. They appear here.",
+                "empty": "ยังไม่มีเซสชัน",
+                "emptyHint": "แต่ละรอบของลูปจะสร้างงานของเซสชันที่มอบหมายให้เอเจนต์ที่ถูกเลือก งานเหล่านั้นจะแสดงที่นี่",
                 "columns": {
-                    "iteration": "Iteration",
-                    "task": "Session task",
-                    "runStatus": "Run",
-                    "started": "Started",
-                    "duration": "Duration",
-                    "cost": "Cost"
+                    "iteration": "รอบ",
+                    "task": "งานของเซสชัน",
+                    "runStatus": "การรัน",
+                    "started": "เริ่ม",
+                    "duration": "ระยะเวลา",
+                    "cost": "ค่าใช้จ่าย"
                 },
                 "runStatuses": {
-                    "queued": "Queued",
-                    "running": "Running",
-                    "completed": "Completed",
-                    "failed": "Failed",
-                    "cancelled": "Cancelled"
+                    "queued": "อยู่ในคิว",
+                    "running": "กำลังทำงาน",
+                    "completed": "เสร็จสิ้น",
+                    "failed": "ล้มเหลว",
+                    "cancelled": "ยกเลิกแล้ว"
                 }
             },
             "results": {
-                "title": "Latest session summary",
-                "titleWithIteration": "Latest session summary — iteration {n}",
-                "empty": "No session summary yet",
-                "emptyHint": "The summary of the most recent finished session appears here.",
-                "cost": "Cost"
+                "title": "สรุปเซสชันล่าสุด",
+                "titleWithIteration": "สรุปเซสชันล่าสุด: รอบที่ {n}",
+                "empty": "ยังไม่มีสรุปเซสชัน",
+                "emptyHint": "สรุปของเซสชันที่จบล่าสุดจะแสดงที่นี่",
+                "cost": "ค่าใช้จ่าย"
             },
             "work": {
                 "title": "Work",

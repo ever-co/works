@@ -10781,134 +10781,134 @@
             }
         },
         "goalsPage": {
-            "title": "Goals",
-            "subtitle": "Measurable targets evaluated automatically against your metrics providers. Each Goal tracks a live metric toward a target — open one to see its progress, run a check, or set an outcome.",
-            "newGoal": "New Goal",
+            "title": "ゴール",
+            "subtitle": "指標プロバイダーの数値をもとに自動で評価される、測定可能な目標です。各ゴールは最新の指標を目標値に向けて追跡します。ゴールを開くと、進捗の確認、チェックの実行、結果の設定ができます。",
+            "newGoal": "新しいゴール",
             "statuses": {
-                "draft": "Draft",
-                "active": "Active",
-                "paused": "Paused",
-                "completed": "Completed"
+                "draft": "ドラフト",
+                "active": "アクティブ",
+                "paused": "一時停止中",
+                "completed": "完了"
             },
             "outcomes": {
-                "achieved": "Achieved",
-                "missed": "Missed",
-                "abandoned": "Abandoned"
+                "achieved": "達成",
+                "missed": "未達成",
+                "abandoned": "断念"
             },
             "kinds": {
-                "metric": "Metric",
-                "delivery": "Delivery"
+                "metric": "指標",
+                "delivery": "成果物"
             },
             "filterBar": {
-                "status": "Status",
-                "anyStatus": "Any status",
-                "apply": "Apply",
-                "reset": "Reset"
+                "status": "ステータス",
+                "anyStatus": "すべてのステータス",
+                "apply": "適用",
+                "reset": "リセット"
             },
             "loadError": {
-                "title": "Could not load Goals."
+                "title": "ゴールを読み込めませんでした。"
             },
             "empty": {
-                "title": "No Goals yet.",
-                "subtitle": "Create a Goal to track a business metric toward a target — income, signups, churn, error rate — evaluated automatically on a schedule."
+                "title": "ゴールはまだありません。",
+                "subtitle": "ゴールを作成すると、収入、登録数、解約率、エラー率などのビジネス指標を目標値に向けて追跡できます。評価はスケジュールに沿って自動で行われます。"
             },
             "pagination": {
-                "showing": "Showing {from}-{to}",
-                "noResults": "No results on this page",
-                "previous": "Previous",
-                "next": "Next"
+                "showing": "{from}〜{to} 件目を表示",
+                "noResults": "このページに結果はありません",
+                "previous": "前へ",
+                "next": "次へ"
             },
             "card": {
                 "comparator": {
-                    "gte": "At least",
-                    "lte": "At most"
+                    "gte": "最低",
+                    "lte": "最大"
                 },
-                "nextCheckPrefix": "Next check:",
-                "windowPrefix": "Window:",
+                "nextCheckPrefix": "次回のチェック:",
+                "windowPrefix": "集計期間:",
                 "window": {
-                    "day": "Daily",
-                    "week": "Weekly",
-                    "month": "Monthly",
-                    "total": "Total",
-                    "point": "Point-in-time"
+                    "day": "日次",
+                    "week": "週次",
+                    "month": "月次",
+                    "total": "累計",
+                    "point": "その時点の値"
                 }
             },
             "viewToggle": {
-                "label": "Goal catalog view",
-                "live": "Active",
-                "archived": "Archived"
+                "label": "ゴール一覧の表示",
+                "live": "アクティブ",
+                "archived": "アーカイブ済み"
             },
             "emptyArchived": {
-                "title": "No archived Goals",
-                "subtitle": "Goals you archive are hidden from the catalog but keep their history, and can be restored anytime."
+                "title": "アーカイブ済みのゴールはありません",
+                "subtitle": "アーカイブしたゴールは一覧に表示されなくなりますが、履歴は保持され、いつでも復元できます。"
             }
         },
         "goalNew": {
-            "title": "New Goal",
-            "subtitle": "Define what done looks like: a measurable metric target, or a delivery checklist with no metric at all. New Goals start as a draft — activate from the detail page to begin scheduled evaluation.",
-            "backToGoals": "Back to Goals",
-            "created": "Goal created",
+            "title": "新しいゴール",
+            "subtitle": "何をもって完了とするかを定義します。測定可能な指標の目標値か、指標を使わない成果物のチェックリストを選べます。新しいゴールはドラフトとして始まります。詳細ページで有効化すると、スケジュールに沿った評価が始まります。",
+            "backToGoals": "ゴールに戻る",
+            "created": "ゴールを作成しました",
             "sections": {
-                "metricSource": "Metric source",
-                "target": "Target",
-                "definitionOfDone": "Definition of Done",
-                "cadence": "Evaluation cadence"
+                "metricSource": "指標のソース",
+                "target": "目標",
+                "definitionOfDone": "完了の定義",
+                "cadence": "評価の間隔"
             },
             "fields": {
-                "title": "Title",
-                "titlePlaceholder": "e.g. Monthly Stripe income of $1,000",
-                "description": "Description",
-                "descriptionPlaceholder": "Optional context for this Goal",
-                "goalKind": "Goal kind",
-                "pluginId": "Provider plugin ID",
-                "metricId": "Metric ID",
-                "params": "Parameters (JSON)",
-                "paramsHint": "Optional provider-specific parameters as a JSON object (e.g. a currency filter).",
-                "paramsInvalid": "Parameters must be valid JSON.",
-                "paramsNotObject": "Parameters must be a JSON object.",
-                "comparator": "Direction",
-                "targetValue": "Target value",
-                "unit": "Unit",
-                "window": "Window",
-                "dodCriteria": "Criteria (one per line)",
-                "dodCriteriaPlaceholder": "API endpoint merged\nWeb form merged\nDocs updated",
-                "dodCriteriaHint": "Each line becomes one approved criterion. At least one is required; refine the list on the Goal page after creation.",
-                "deadline": "Deadline (optional)",
-                "checkFrequency": "Check frequency (minutes)",
-                "checkFrequencyHint": "Minimum {min} minutes; lower values are clamped."
+                "title": "タイトル",
+                "titlePlaceholder": "例: Stripe の月間収入 $1,000",
+                "description": "説明",
+                "descriptionPlaceholder": "このゴールの補足情報（任意）",
+                "goalKind": "ゴールの種類",
+                "pluginId": "プロバイダープラグイン ID",
+                "metricId": "指標 ID",
+                "params": "パラメーター（JSON）",
+                "paramsHint": "プロバイダー固有のパラメーターを JSON オブジェクトで指定します（任意。例: 通貨フィルター）。",
+                "paramsInvalid": "パラメーターは有効な JSON で入力してください。",
+                "paramsNotObject": "パラメーターは JSON オブジェクトで入力してください。",
+                "comparator": "方向",
+                "targetValue": "目標値",
+                "unit": "単位",
+                "window": "集計期間",
+                "dodCriteria": "条件（1 行に 1 つ）",
+                "dodCriteriaPlaceholder": "API エンドポイントをマージ済み\nWeb フォームをマージ済み\nドキュメントを更新済み",
+                "dodCriteriaHint": "各行が承認済みの条件 1 件になります。少なくとも 1 件必要です。作成後にゴールのページでリストを調整できます。",
+                "deadline": "期限（任意）",
+                "checkFrequency": "チェック頻度（分）",
+                "checkFrequencyHint": "最小値は {min} 分です。これより小さい値は最小値に調整されます。"
             },
             "kinds": {
-                "metric": "Metric target",
-                "delivery": "Delivery"
+                "metric": "指標の目標値",
+                "delivery": "成果物"
             },
             "kindHints": {
-                "metric": "Reads a number from a metrics provider on a schedule and completes when the target is reached.",
-                "delivery": "No metric. Completes when every approved Definition-of-Done criterion is done or waived — for outcomes like \"ship feature X across three repos\"."
+                "metric": "指標プロバイダーから定期的に数値を読み取り、目標値に達すると完了します。",
+                "delivery": "指標は使いません。承認済みの「完了の定義」の条件がすべて完了または免除になると完了します。「3 つのリポジトリに機能 X をリリースする」のような成果に適しています。"
             },
             "comparators": {
-                "gte": "At least (grow to target)",
-                "lte": "At most (shrink to target)"
+                "gte": "以上（目標値まで増やす）",
+                "lte": "以下（目標値まで減らす）"
             },
             "windows": {
-                "day": "Daily",
-                "week": "Weekly",
-                "month": "Monthly",
-                "total": "Total",
-                "point": "Point-in-time"
+                "day": "日次",
+                "week": "週次",
+                "month": "月次",
+                "total": "累計",
+                "point": "その時点の値"
             },
             "errors": {
-                "titleRequired": "Title is required.",
-                "metricSourceRequired": "Provider plugin ID and metric ID are required.",
-                "targetInvalid": "Target value must be a number.",
-                "unitRequired": "Unit is required.",
-                "dodRequired": "A delivery Goal needs at least one Definition-of-Done criterion.",
+                "titleRequired": "タイトルは必須です。",
+                "metricSourceRequired": "プロバイダープラグイン ID と指標 ID は必須です。",
+                "targetInvalid": "目標値は数値で入力してください。",
+                "unitRequired": "単位は必須です。",
+                "dodRequired": "成果物のゴールには「完了の定義」の条件が少なくとも 1 件必要です。",
                 "dodTooLong": "条件は最大 50 件、各 500 文字までです。",
-                "deadlineInvalid": "Deadline is not a valid date.",
-                "createFailed": "Couldn't create the Goal. Please try again."
+                "deadlineInvalid": "期限が有効な日付ではありません。",
+                "createFailed": "ゴールを作成できませんでした。もう一度お試しください。"
             },
             "actions": {
-                "create": "Create Goal",
-                "cancel": "Cancel"
+                "create": "ゴールを作成",
+                "cancel": "キャンセル"
             },
             "work": {
                 "label": "Work",
@@ -10917,256 +10917,256 @@
             }
         },
         "goalDetail": {
-            "backToGoals": "Back to Goals",
+            "backToGoals": "ゴールに戻る",
             "actions": {
-                "edit": "Edit",
-                "evaluateNow": "Evaluate now",
-                "activate": "Activate",
-                "pause": "Pause",
-                "delete": "Delete",
-                "archive": "Archive",
-                "unarchive": "Unarchive"
+                "edit": "編集",
+                "evaluateNow": "今すぐ評価",
+                "activate": "有効化",
+                "pause": "一時停止",
+                "delete": "削除",
+                "archive": "アーカイブ",
+                "unarchive": "アーカイブを解除"
             },
             "editDialog": {
-                "title": "Edit Goal",
+                "title": "ゴールを編集",
                 "description": "タイトルと説明を変更します。説明は Markdown として保存されます。リッチテキスト / Markdown の切り替えでエディターを選び、ボックスをドラッグしてサイズを変更できます。",
-                "saved": "Goal updated"
+                "saved": "ゴールを更新しました"
             },
             "sections": {
-                "progress": "Progress",
-                "details": "Details",
-                "outcome": "Outcome",
-                "limits": "Budget & limits"
+                "progress": "進捗",
+                "details": "詳細",
+                "outcome": "結果",
+                "limits": "予算と上限"
             },
             "progress": {
-                "current": "Current",
-                "target": "Target",
-                "noSamples": "No observations yet. Activate the Goal or run an evaluation to start collecting samples.",
-                "deliveryHint": "This is a delivery Goal — there is no metric to chart. Progress is the Definition of Done: the Goal completes when every approved criterion is done or waived.",
-                "sampleCount": "{count} observations"
+                "current": "現在",
+                "target": "目標",
+                "noSamples": "観測値はまだありません。ゴールを有効化するか評価を実行すると、データの収集が始まります。",
+                "deliveryHint": "これは成果物のゴールのため、グラフにする指標はありません。進捗は「完了の定義」で確認します。承認済みの条件がすべて完了または免除になると、ゴールは完了します。",
+                "sampleCount": "観測値: {count} 件"
             },
             "comparator": {
-                "gte": "At least",
-                "lte": "At most"
+                "gte": "最低",
+                "lte": "最大"
             },
             "window": {
-                "day": "Daily",
-                "week": "Weekly",
-                "month": "Monthly",
-                "total": "Total",
-                "point": "Point-in-time"
+                "day": "日次",
+                "week": "週次",
+                "month": "月次",
+                "total": "累計",
+                "point": "その時点の値"
             },
             "details": {
-                "kind": "Kind",
-                "plugin": "Provider",
-                "metric": "Metric",
-                "window": "Window",
-                "baseline": "Baseline",
-                "checkFrequency": "Check frequency",
-                "minutes": "{count} min",
-                "nextCheck": "Next check",
-                "deadline": "Deadline",
-                "noDeadline": "Open-ended",
-                "lastObserved": "Last observed"
+                "kind": "種類",
+                "plugin": "プロバイダー",
+                "metric": "指標",
+                "window": "集計期間",
+                "baseline": "基準値",
+                "checkFrequency": "チェック頻度",
+                "minutes": "{count} 分",
+                "nextCheck": "次回のチェック",
+                "deadline": "期限",
+                "noDeadline": "期限なし",
+                "lastObserved": "最終観測"
             },
             "outcome": {
-                "hint": "How this Goal ended. Auto-set by evaluation, and always overridable by you.",
-                "overrideLabel": "Override outcome",
-                "overrideNote": "Setting an outcome completes the Goal; clearing it re-opens the outcome.",
-                "none": "None"
+                "hint": "このゴールがどのように終わったかを示します。評価によって自動で設定され、いつでも自分で変更できます。",
+                "overrideLabel": "結果を手動で変更",
+                "overrideNote": "結果を設定するとゴールは完了します。クリアすると結果は未確定に戻ります。",
+                "none": "なし"
             },
             "outcomes": {
-                "achieved": "Achieved",
-                "missed": "Missed",
-                "abandoned": "Abandoned"
+                "achieved": "達成",
+                "missed": "未達成",
+                "abandoned": "断念"
             },
             "toasts": {
-                "activated": "Goal activated",
-                "paused": "Goal paused",
-                "lifecycleError": "Couldn't update the Goal.",
-                "evaluated": "Evaluation complete",
-                "evaluateError": "Couldn't evaluate the Goal.",
-                "outcomeSaved": "Outcome updated",
-                "outcomeError": "Couldn't update the outcome.",
-                "deleted": "Goal deleted",
-                "deleteError": "Couldn't delete the Goal.",
-                "loopStarted": "Loop started",
-                "loopPaused": "Loop paused",
-                "loopCancelled": "Loop cancelled",
-                "advanced": "Orchestrator ran",
-                "restarted": "Session restarted",
-                "nudged": "Nudge delivered",
-                "archived": "Goal archived",
-                "unarchived": "Goal restored",
-                "loopError": "Couldn't run that loop action."
+                "activated": "ゴールを有効化しました",
+                "paused": "ゴールを一時停止しました",
+                "lifecycleError": "ゴールを更新できませんでした。",
+                "evaluated": "評価が完了しました",
+                "evaluateError": "ゴールを評価できませんでした。",
+                "outcomeSaved": "結果を更新しました",
+                "outcomeError": "結果を更新できませんでした。",
+                "deleted": "ゴールを削除しました",
+                "deleteError": "ゴールを削除できませんでした。",
+                "loopStarted": "ループを開始しました",
+                "loopPaused": "ループを一時停止しました",
+                "loopCancelled": "ループをキャンセルしました",
+                "advanced": "オーケストレーターを実行しました",
+                "restarted": "セッションを再起動しました",
+                "nudged": "追加指示を届けました",
+                "archived": "ゴールをアーカイブしました",
+                "unarchived": "ゴールを復元しました",
+                "loopError": "ループの操作を実行できませんでした。"
             },
             "confirm": {
-                "delete": "Delete this Goal? Its observation history and Mission links will be removed. This cannot be undone.",
-                "cancelLoop": "Cancel this Goal loop? The in-flight session is cancelled too. The Goal itself and its history are kept."
+                "delete": "このゴールを削除しますか？観測履歴とミッションへのリンクも削除されます。この操作は取り消せません。",
+                "cancelLoop": "このゴールのループをキャンセルしますか？進行中のセッションもキャンセルされます。ゴール自体と履歴は保持されます。"
             },
             "tabs": {
-                "label": "Goal detail sections",
-                "dod": "Definition of Done",
-                "progress": "Progress log",
-                "sessions": "Sessions",
-                "orchestrator": "Orchestrator",
-                "results": "Results"
+                "label": "ゴール詳細のセクション",
+                "dod": "完了の定義",
+                "progress": "進捗ログ",
+                "sessions": "セッション",
+                "orchestrator": "オーケストレーター",
+                "results": "成果"
             },
             "loop": {
-                "archived": "Archived",
-                "iteration": "Iteration {n}",
-                "spent": "Spent {spent} of {cap}",
-                "uncapped": "No limit",
-                "nudgeLabel": "Steer the running session",
-                "nudgePlaceholder": "Focus on the pricing page copy first…",
-                "sendNudge": "Send nudge",
-                "cancelNudge": "Cancel",
+                "archived": "アーカイブ済み",
+                "iteration": "イテレーション {n}",
+                "spent": "支出 {spent} / {cap}",
+                "uncapped": "上限なし",
+                "nudgeLabel": "実行中のセッションに指示を出す",
+                "nudgePlaceholder": "まず料金ページの文章に集中してください…",
+                "sendNudge": "追加指示を送信",
+                "cancelNudge": "キャンセル",
                 "statuses": {
-                    "running": "Loop running",
-                    "paused": "Loop paused",
-                    "done": "Loop done",
-                    "cancelled": "Loop cancelled",
-                    "stuck": "Loop stuck"
+                    "running": "ループ実行中",
+                    "paused": "ループ一時停止中",
+                    "done": "ループ完了",
+                    "cancelled": "ループキャンセル済み",
+                    "stuck": "ループ停滞中"
                 },
                 "actions": {
-                    "start": "Start loop",
-                    "advance": "Advance now",
-                    "nudge": "Nudge",
-                    "pause": "Pause loop",
-                    "restart": "Restart session",
-                    "cancel": "Cancel loop",
-                    "adjustLimits": "Adjust limits"
+                    "start": "ループを開始",
+                    "advance": "今すぐ進める",
+                    "nudge": "追加指示",
+                    "pause": "ループを一時停止",
+                    "restart": "セッションを再起動",
+                    "cancel": "ループをキャンセル",
+                    "adjustLimits": "上限を調整"
                 }
             },
             "dod": {
-                "title": "Definition of Done",
-                "hint": "The checklist that decides when this Goal is finished. The orchestrator stops the loop once every criterion is done or waived.",
-                "rollup": "{done} done · {waived} waived · {open} open",
-                "rollupProposed": "{count} awaiting approval",
-                "empty": "No criteria yet. Add the first one to tell the orchestrator what finished looks like.",
-                "add": "Add",
-                "addLabel": "New criterion",
-                "addPlaceholder": "Pricing page ships with three tiers",
-                "atCap": "This Goal has reached the maximum of {max} criteria.",
-                "approve": "Approve",
-                "approveAll": "Approve all",
-                "proposalBanner": "A planning run proposed {count} criteria. They do not count toward completion until you approve them.",
-                "markDone": "Mark done",
-                "waive": "Waive",
-                "reopen": "Reopen",
-                "remove": "Remove",
-                "edit": "Edit",
-                "editLabel": "Criterion text",
-                "save": "Save",
-                "confirmRemove": "Remove this criterion from the Definition of Done?",
-                "confirmWaive": "Waive it",
-                "cancel": "Cancel",
-                "waiveNotePlaceholder": "Why does this no longer apply?",
-                "awaitingApproval": "awaiting approval",
-                "evidenceLabel": "Evidence",
-                "noteLabel": "Note",
+                "title": "完了の定義",
+                "hint": "このゴールがいつ完了するかを決めるチェックリストです。すべての条件が完了または免除になると、オーケストレーターがループを停止します。",
+                "rollup": "完了 {done} · 免除 {waived} · 未完了 {open}",
+                "rollupProposed": "承認待ち {count} 件",
+                "empty": "条件はまだありません。最初の条件を追加して、どうなれば完了かをオーケストレーターに伝えてください。",
+                "add": "追加",
+                "addLabel": "新しい条件",
+                "addPlaceholder": "料金ページを 3 つのプランで公開する",
+                "atCap": "このゴールの条件は上限の {max} 件に達しています。",
+                "approve": "承認",
+                "approveAll": "すべて承認",
+                "proposalBanner": "計画の実行が条件を {count} 件提案しました。承認するまで、完了の判定には含まれません。",
+                "markDone": "完了にする",
+                "waive": "免除",
+                "reopen": "未完了に戻す",
+                "remove": "削除",
+                "edit": "編集",
+                "editLabel": "条件のテキスト",
+                "save": "保存",
+                "confirmRemove": "この条件を「完了の定義」から削除しますか？",
+                "confirmWaive": "免除する",
+                "cancel": "キャンセル",
+                "waiveNotePlaceholder": "この条件が不要になった理由は？",
+                "awaitingApproval": "承認待ち",
+                "evidenceLabel": "根拠",
+                "noteLabel": "メモ",
                 "statuses": {
-                    "open": "Open",
-                    "done": "Done",
-                    "waived": "Waived"
+                    "open": "未完了",
+                    "done": "完了",
+                    "waived": "免除済み"
                 },
                 "bySource": {
-                    "planner": "proposed by a planning run"
+                    "planner": "計画の実行による提案"
                 },
                 "toasts": {
-                    "added": "Criterion added",
-                    "removed": "Criterion removed",
-                    "statusSaved": "Criterion updated",
-                    "waived": "Criterion waived",
-                    "approved": "Criteria approved",
-                    "error": "Couldn't update the Definition of Done."
+                    "added": "条件を追加しました",
+                    "removed": "条件を削除しました",
+                    "statusSaved": "条件を更新しました",
+                    "waived": "条件を免除しました",
+                    "approved": "条件を承認しました",
+                    "error": "「完了の定義」を更新できませんでした。"
                 }
             },
             "limits": {
-                "title": "Adjust limits",
-                "description": "Budgets and routing hints for this Goal. Leave a field empty to remove that ceiling entirely.",
-                "save": "Save limits",
-                "cancel": "Cancel",
-                "clearHint": "An empty field means \"no limit\". Changes apply to the next iteration.",
-                "spentToDate": "Spent to date",
+                "title": "上限を調整",
+                "description": "このゴールの予算とルーティングのヒントです。フィールドを空にすると、その上限は完全になくなります。",
+                "save": "上限を保存",
+                "cancel": "キャンセル",
+                "clearHint": "空のフィールドは「上限なし」を意味します。変更は次のイテレーションから適用されます。",
+                "spentToDate": "これまでの支出",
                 "fields": {
-                    "spendCap": "Spend cap (USD)",
-                    "spendCapHelp": "Total spend across every iteration of this Goal.",
-                    "wallClock": "Wall-clock limit (hours)",
-                    "wallClockHelp": "Measured from when the loop first started.",
-                    "stuckThreshold": "Stuck after (iterations)",
-                    "stuckThresholdHelp": "Iterations with no Definition-of-Done progress before the loop stops.",
-                    "maxConcurrentIterations": "Concurrent iterations",
-                    "maxConcurrentIterationsHelp": "How many iterations run at once (1-10). Leave empty for one at a time. Raise it only for a Goal whose iterations do not share a branch.",
-                    "sessionBudget": "Session budget (minutes)",
-                    "sessionBudgetHelp": "Advisory runtime budget handed to the routed agent.",
-                    "gracePeriod": "Grace period (minutes)",
-                    "gracePeriodHelp": "Extra time a running session gets after the wall-clock limit, so it can land.",
-                    "executionTarget": "Execution target",
-                    "executionTargetDefault": "Platform default",
-                    "executionTargetHelp": "Advisory hint recorded on every dispatch.",
-                    "plannerModel": "Planner model hint",
-                    "plannerModelHelp": "Free text; passed through to planning runs.",
-                    "workerModel": "Worker model hint",
-                    "workerModelHelp": "Free text; passed through to iteration runs.",
-                    "assignedAgent": "Pinned agent",
-                    "assignedAgentNone": "No pin (round-robin)",
-                    "assignedAgentHelp": "Routing always picks this agent. Without a pin the router round-robins over the agents that have already worked this Goal — and, for a brand-new Goal, over the eligible agents in its scope — so the loop can start without one.",
+                    "spendCap": "支出上限（USD）",
+                    "spendCapHelp": "このゴールの全イテレーションの支出合計です。",
+                    "wallClock": "経過時間の上限（時間）",
+                    "wallClockHelp": "ループが最初に開始した時点から計測します。",
+                    "stuckThreshold": "停滞とみなすまで（イテレーション数）",
+                    "stuckThresholdHelp": "「完了の定義」に進展がないイテレーションがこの回数続くと、ループが停止します。",
+                    "maxConcurrentIterations": "同時イテレーション数",
+                    "maxConcurrentIterationsHelp": "同時に実行するイテレーションの数です（1-10）。空にすると 1 つずつ実行します。イテレーションが同じブランチを共有しないゴールの場合にだけ増やしてください。",
+                    "sessionBudget": "セッションの予算（分）",
+                    "sessionBudgetHelp": "選ばれたエージェントに渡される実行時間の目安です。強制はされません。",
+                    "gracePeriod": "猶予期間（分）",
+                    "gracePeriodHelp": "経過時間の上限に達したあと、実行中のセッションが作業を終えられるように与えられる追加時間です。",
+                    "executionTarget": "実行先",
+                    "executionTargetDefault": "プラットフォームのデフォルト",
+                    "executionTargetHelp": "作業の引き渡しのたびに参考情報として記録されます。",
+                    "plannerModel": "プランナーモデルのヒント",
+                    "plannerModelHelp": "自由記述です。計画の実行にそのまま渡されます。",
+                    "workerModel": "ワーカーモデルのヒント",
+                    "workerModelHelp": "自由記述です。イテレーションの実行にそのまま渡されます。",
+                    "assignedAgent": "固定されたエージェント",
+                    "assignedAgentNone": "固定なし（ラウンドロビン）",
+                    "assignedAgentHelp": "ルーティングは常にこのエージェントを選びます。固定しない場合は、このゴールにすでに取り組んだエージェントを順番に選びます。新しいゴールの場合は、そのスコープ内の対象エージェントを順番に選びます。そのため、固定しなくてもループを開始できます。",
                     "assignedAgentDeleted": "削除されたエージェント",
                     "assignedAgentDeletedHelp": "固定されたエージェントは削除されたか利用できなくなったため、この作業を担当するエージェントがいません。別のエージェントを選ぶか、固定を解除してください。"
                 },
                 "executionTargets": {
-                    "cloud": "Cloud",
-                    "local-runner": "Local runner"
+                    "cloud": "クラウド",
+                    "local-runner": "ローカルランナー"
                 },
                 "errors": {
-                    "spendCap": "Spend cap must be a non-negative amount."
+                    "spendCap": "支出上限には 0 以上の金額を入力してください。"
                 },
                 "toasts": {
-                    "saved": "Limits saved",
-                    "error": "Couldn't save the limits."
+                    "saved": "上限を保存しました",
+                    "error": "上限を保存できませんでした。"
                 }
             },
             "orchestrator": {
-                "empty": "No routing decisions yet",
-                "emptyHint": "Once the loop runs, every routing decision, dispatch, nudge and limit lands here with the reasoning behind it.",
-                "iteration": "iteration {n}",
-                "openTask": "Open session task",
+                "empty": "ルーティングの判断はまだありません",
+                "emptyHint": "ループが動き始めると、ルーティングの判断、作業の引き渡し、追加指示、上限への到達が、その理由とともにすべてここに記録されます。",
+                "iteration": "イテレーション {n}",
+                "openTask": "セッションのタスクを開く",
                 "kinds": {
-                    "route": "Route",
-                    "dispatch": "Dispatch",
-                    "complete": "Complete",
-                    "limit": "Limit",
-                    "nudge": "Nudge",
-                    "control": "Control",
-                    "dod": "DoD"
+                    "route": "ルーティング",
+                    "dispatch": "引き渡し",
+                    "complete": "完了",
+                    "limit": "上限",
+                    "nudge": "追加指示",
+                    "control": "操作",
+                    "dod": "完了条件"
                 }
             },
             "sessions": {
-                "empty": "No sessions yet",
-                "emptyHint": "Each loop iteration creates a session task assigned to the routed agent. They appear here.",
+                "empty": "セッションはまだありません",
+                "emptyHint": "ループのイテレーションごとにセッションのタスクが作成され、選ばれたエージェントに割り当てられます。作成されたタスクはここに表示されます。",
                 "columns": {
-                    "iteration": "Iteration",
-                    "task": "Session task",
-                    "runStatus": "Run",
-                    "started": "Started",
-                    "duration": "Duration",
-                    "cost": "Cost"
+                    "iteration": "イテレーション",
+                    "task": "セッションのタスク",
+                    "runStatus": "実行",
+                    "started": "開始",
+                    "duration": "所要時間",
+                    "cost": "コスト"
                 },
                 "runStatuses": {
-                    "queued": "Queued",
-                    "running": "Running",
-                    "completed": "Completed",
-                    "failed": "Failed",
-                    "cancelled": "Cancelled"
+                    "queued": "待機中",
+                    "running": "実行中",
+                    "completed": "完了",
+                    "failed": "失敗",
+                    "cancelled": "キャンセル済み"
                 }
             },
             "results": {
-                "title": "Latest session summary",
-                "titleWithIteration": "Latest session summary — iteration {n}",
-                "empty": "No session summary yet",
-                "emptyHint": "The summary of the most recent finished session appears here.",
-                "cost": "Cost"
+                "title": "最新セッションの概要",
+                "titleWithIteration": "最新セッションの概要（イテレーション {n}）",
+                "empty": "セッションの概要はまだありません",
+                "emptyHint": "最後に終了したセッションの概要がここに表示されます。",
+                "cost": "コスト"
             },
             "work": {
                 "title": "Work",

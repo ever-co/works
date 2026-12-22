@@ -11006,134 +11006,134 @@
             }
         },
         "goalsPage": {
-            "title": "Goals",
-            "subtitle": "Measurable targets evaluated automatically against your metrics providers. Each Goal tracks a live metric toward a target — open one to see its progress, run a check, or set an outcome.",
-            "newGoal": "New Goal",
+            "title": "الأهداف",
+            "subtitle": "أهداف قابلة للقياس تُقيَّم تلقائيًا بالاعتماد على مزودي المقاييس لديك. يتتبّع كل هدف مقياسًا حيًا حتى بلوغ قيمة مستهدفة. افتح هدفًا لرؤية تقدمه أو تشغيل فحص أو تحديد نتيجة.",
+            "newGoal": "هدف جديد",
             "statuses": {
-                "draft": "Draft",
-                "active": "Active",
-                "paused": "Paused",
-                "completed": "Completed"
+                "draft": "مسودة",
+                "active": "نشط",
+                "paused": "متوقف مؤقتًا",
+                "completed": "مكتمل"
             },
             "outcomes": {
-                "achieved": "Achieved",
-                "missed": "Missed",
-                "abandoned": "Abandoned"
+                "achieved": "تحقق",
+                "missed": "لم يتحقق",
+                "abandoned": "تم التخلي عنه"
             },
             "kinds": {
-                "metric": "Metric",
-                "delivery": "Delivery"
+                "metric": "مقياس",
+                "delivery": "تسليم"
             },
             "filterBar": {
-                "status": "Status",
-                "anyStatus": "Any status",
-                "apply": "Apply",
-                "reset": "Reset"
+                "status": "الحالة",
+                "anyStatus": "أي حالة",
+                "apply": "تطبيق",
+                "reset": "إعادة تعيين"
             },
             "loadError": {
-                "title": "Could not load Goals."
+                "title": "تعذّر تحميل الأهداف."
             },
             "empty": {
-                "title": "No Goals yet.",
-                "subtitle": "Create a Goal to track a business metric toward a target — income, signups, churn, error rate — evaluated automatically on a schedule."
+                "title": "لا توجد أهداف بعد.",
+                "subtitle": "أنشئ هدفًا لتتبّع مقياس من مقاييس عملك حتى بلوغ قيمة مستهدفة، مثل الدخل أو التسجيلات الجديدة أو معدل فقدان العملاء أو معدل الأخطاء، مع تقييم تلقائي وفق جدول زمني."
             },
             "pagination": {
-                "showing": "Showing {from}-{to}",
-                "noResults": "No results on this page",
-                "previous": "Previous",
-                "next": "Next"
+                "showing": "عرض من {from} إلى {to}",
+                "noResults": "لا توجد نتائج في هذه الصفحة",
+                "previous": "السابق",
+                "next": "التالي"
             },
             "card": {
                 "comparator": {
-                    "gte": "At least",
-                    "lte": "At most"
+                    "gte": "لا يقل عن",
+                    "lte": "لا يزيد على"
                 },
-                "nextCheckPrefix": "Next check:",
-                "windowPrefix": "Window:",
+                "nextCheckPrefix": "الفحص التالي:",
+                "windowPrefix": "الفترة:",
                 "window": {
-                    "day": "Daily",
-                    "week": "Weekly",
-                    "month": "Monthly",
-                    "total": "Total",
-                    "point": "Point-in-time"
+                    "day": "يومية",
+                    "week": "أسبوعية",
+                    "month": "شهرية",
+                    "total": "الإجمالي",
+                    "point": "لحظة محددة"
                 }
             },
             "viewToggle": {
-                "label": "Goal catalog view",
-                "live": "Active",
-                "archived": "Archived"
+                "label": "عرض قائمة الأهداف",
+                "live": "النشطة",
+                "archived": "المؤرشفة"
             },
             "emptyArchived": {
-                "title": "No archived Goals",
-                "subtitle": "Goals you archive are hidden from the catalog but keep their history, and can be restored anytime."
+                "title": "لا توجد أهداف مؤرشفة",
+                "subtitle": "الأهداف التي تؤرشفها تُخفى من القائمة لكنها تحتفظ بسجلّها، ويمكن استعادتها في أي وقت."
             }
         },
         "goalNew": {
-            "title": "New Goal",
-            "subtitle": "Define what done looks like: a measurable metric target, or a delivery checklist with no metric at all. New Goals start as a draft — activate from the detail page to begin scheduled evaluation.",
-            "backToGoals": "Back to Goals",
-            "created": "Goal created",
+            "title": "هدف جديد",
+            "subtitle": "حدّد شكل الإنجاز: قيمة مستهدفة لمقياس قابل للقياس، أو قائمة تحقق للتسليم بلا أي مقياس. تبدأ الأهداف الجديدة كمسودات. فعّل الهدف من صفحة تفاصيله لبدء التقييم المجدول.",
+            "backToGoals": "العودة إلى الأهداف",
+            "created": "تم إنشاء الهدف",
             "sections": {
-                "metricSource": "Metric source",
-                "target": "Target",
-                "definitionOfDone": "Definition of Done",
-                "cadence": "Evaluation cadence"
+                "metricSource": "مصدر المقياس",
+                "target": "المستهدف",
+                "definitionOfDone": "معايير الإنجاز",
+                "cadence": "وتيرة التقييم"
             },
             "fields": {
-                "title": "Title",
-                "titlePlaceholder": "e.g. Monthly Stripe income of $1,000",
-                "description": "Description",
-                "descriptionPlaceholder": "Optional context for this Goal",
-                "goalKind": "Goal kind",
-                "pluginId": "Provider plugin ID",
-                "metricId": "Metric ID",
-                "params": "Parameters (JSON)",
-                "paramsHint": "Optional provider-specific parameters as a JSON object (e.g. a currency filter).",
-                "paramsInvalid": "Parameters must be valid JSON.",
-                "paramsNotObject": "Parameters must be a JSON object.",
-                "comparator": "Direction",
-                "targetValue": "Target value",
-                "unit": "Unit",
-                "window": "Window",
-                "dodCriteria": "Criteria (one per line)",
-                "dodCriteriaPlaceholder": "API endpoint merged\nWeb form merged\nDocs updated",
-                "dodCriteriaHint": "Each line becomes one approved criterion. At least one is required; refine the list on the Goal page after creation.",
-                "deadline": "Deadline (optional)",
-                "checkFrequency": "Check frequency (minutes)",
-                "checkFrequencyHint": "Minimum {min} minutes; lower values are clamped."
+                "title": "العنوان",
+                "titlePlaceholder": "مثال: دخل شهري من Stripe بقيمة $1,000",
+                "description": "الوصف",
+                "descriptionPlaceholder": "سياق اختياري لهذا الهدف",
+                "goalKind": "نوع الهدف",
+                "pluginId": "معرّف إضافة المزود",
+                "metricId": "معرّف المقياس",
+                "params": "المعلمات (JSON)",
+                "paramsHint": "معلمات اختيارية خاصة بالمزود في صورة كائن JSON (مثل تصفية حسب العملة).",
+                "paramsInvalid": "يجب أن تكون المعلمات بصيغة JSON صالحة.",
+                "paramsNotObject": "يجب أن تكون المعلمات كائن JSON.",
+                "comparator": "الاتجاه",
+                "targetValue": "القيمة المستهدفة",
+                "unit": "الوحدة",
+                "window": "الفترة",
+                "dodCriteria": "المعايير (معيار واحد في كل سطر)",
+                "dodCriteriaPlaceholder": "تم دمج نقطة نهاية API\nتم دمج نموذج الويب\nتم تحديث التوثيق",
+                "dodCriteriaHint": "يصبح كل سطر معيارًا معتمدًا. يلزم معيار واحد على الأقل، ويمكنك تنقيح القائمة في صفحة الهدف بعد إنشائه.",
+                "deadline": "الموعد النهائي (اختياري)",
+                "checkFrequency": "تكرار الفحص (بالدقائق)",
+                "checkFrequencyHint": "الحد الأدنى بالدقائق: {min}. تُرفع القيم الأقل إلى هذا الحد."
             },
             "kinds": {
-                "metric": "Metric target",
-                "delivery": "Delivery"
+                "metric": "قيمة مستهدفة لمقياس",
+                "delivery": "تسليم"
             },
             "kindHints": {
-                "metric": "Reads a number from a metrics provider on a schedule and completes when the target is reached.",
-                "delivery": "No metric. Completes when every approved Definition-of-Done criterion is done or waived — for outcomes like \"ship feature X across three repos\"."
+                "metric": "يقرأ رقمًا من مزود مقاييس وفق جدول زمني ويكتمل عند بلوغ القيمة المستهدفة.",
+                "delivery": "بلا مقياس. يكتمل عندما يُنجَز كل معيار معتمد من معايير الإنجاز أو يُعفى منه. مناسب لنتائج مثل «إطلاق الميزة X في ثلاثة مستودعات»."
             },
             "comparators": {
-                "gte": "At least (grow to target)",
-                "lte": "At most (shrink to target)"
+                "gte": "لا يقل عن (زيادة حتى المستهدف)",
+                "lte": "لا يزيد على (خفض حتى المستهدف)"
             },
             "windows": {
-                "day": "Daily",
-                "week": "Weekly",
-                "month": "Monthly",
-                "total": "Total",
-                "point": "Point-in-time"
+                "day": "يومية",
+                "week": "أسبوعية",
+                "month": "شهرية",
+                "total": "الإجمالي",
+                "point": "لحظة محددة"
             },
             "errors": {
-                "titleRequired": "Title is required.",
-                "metricSourceRequired": "Provider plugin ID and metric ID are required.",
-                "targetInvalid": "Target value must be a number.",
-                "unitRequired": "Unit is required.",
-                "dodRequired": "A delivery Goal needs at least one Definition-of-Done criterion.",
+                "titleRequired": "العنوان مطلوب.",
+                "metricSourceRequired": "معرّف إضافة المزود ومعرّف المقياس مطلوبان.",
+                "targetInvalid": "يجب أن تكون القيمة المستهدفة رقمًا.",
+                "unitRequired": "الوحدة مطلوبة.",
+                "dodRequired": "يحتاج هدف التسليم إلى معيار واحد على الأقل ضمن معايير الإنجاز.",
                 "dodTooLong": "بحد أقصى 50 معيارًا، ولا يتجاوز كل منها 500 حرف.",
-                "deadlineInvalid": "Deadline is not a valid date.",
-                "createFailed": "Couldn't create the Goal. Please try again."
+                "deadlineInvalid": "الموعد النهائي ليس تاريخًا صالحًا.",
+                "createFailed": "تعذّر إنشاء الهدف. يرجى المحاولة مرة أخرى."
             },
             "actions": {
-                "create": "Create Goal",
-                "cancel": "Cancel"
+                "create": "إنشاء هدف",
+                "cancel": "إلغاء"
             },
             "work": {
                 "label": "العمل",
@@ -11142,256 +11142,256 @@
             }
         },
         "goalDetail": {
-            "backToGoals": "Back to Goals",
+            "backToGoals": "العودة إلى الأهداف",
             "actions": {
-                "edit": "Edit",
-                "evaluateNow": "Evaluate now",
-                "activate": "Activate",
-                "pause": "Pause",
-                "delete": "Delete",
-                "archive": "Archive",
-                "unarchive": "Unarchive"
+                "edit": "تعديل",
+                "evaluateNow": "التقييم الآن",
+                "activate": "تفعيل",
+                "pause": "إيقاف مؤقت",
+                "delete": "حذف",
+                "archive": "أرشفة",
+                "unarchive": "إلغاء الأرشفة"
             },
             "editDialog": {
-                "title": "Edit Goal",
+                "title": "تعديل الهدف",
                 "description": "غيّر العنوان والوصف. يُحفظ الوصف بتنسيق Markdown: استخدم مفتاح التبديل نص منسّق / Markdown لاختيار المحرر، واسحب المربع لتغيير حجمه.",
-                "saved": "Goal updated"
+                "saved": "تم تحديث الهدف"
             },
             "sections": {
-                "progress": "Progress",
-                "details": "Details",
-                "outcome": "Outcome",
-                "limits": "Budget & limits"
+                "progress": "التقدم",
+                "details": "التفاصيل",
+                "outcome": "النتيجة",
+                "limits": "الميزانية والحدود"
             },
             "progress": {
-                "current": "Current",
-                "target": "Target",
-                "noSamples": "No observations yet. Activate the Goal or run an evaluation to start collecting samples.",
-                "deliveryHint": "This is a delivery Goal — there is no metric to chart. Progress is the Definition of Done: the Goal completes when every approved criterion is done or waived.",
-                "sampleCount": "{count} observations"
+                "current": "الحالي",
+                "target": "المستهدف",
+                "noSamples": "لا توجد قراءات بعد. فعّل الهدف أو شغّل تقييمًا لبدء جمع القراءات.",
+                "deliveryHint": "هذا هدف تسليم، ولا يوجد مقياس لرسمه. يُقاس التقدم بمعايير الإنجاز: يكتمل الهدف عندما يُنجَز كل معيار معتمد أو يُعفى منه.",
+                "sampleCount": "عدد القراءات: {count}"
             },
             "comparator": {
-                "gte": "At least",
-                "lte": "At most"
+                "gte": "لا يقل عن",
+                "lte": "لا يزيد على"
             },
             "window": {
-                "day": "Daily",
-                "week": "Weekly",
-                "month": "Monthly",
-                "total": "Total",
-                "point": "Point-in-time"
+                "day": "يومية",
+                "week": "أسبوعية",
+                "month": "شهرية",
+                "total": "الإجمالي",
+                "point": "لحظة محددة"
             },
             "details": {
-                "kind": "Kind",
-                "plugin": "Provider",
-                "metric": "Metric",
-                "window": "Window",
-                "baseline": "Baseline",
-                "checkFrequency": "Check frequency",
-                "minutes": "{count} min",
-                "nextCheck": "Next check",
-                "deadline": "Deadline",
-                "noDeadline": "Open-ended",
-                "lastObserved": "Last observed"
+                "kind": "النوع",
+                "plugin": "المزود",
+                "metric": "المقياس",
+                "window": "الفترة",
+                "baseline": "قيمة البداية",
+                "checkFrequency": "تكرار الفحص",
+                "minutes": "{count} د",
+                "nextCheck": "الفحص التالي",
+                "deadline": "الموعد النهائي",
+                "noDeadline": "بلا موعد نهائي",
+                "lastObserved": "آخر قراءة"
             },
             "outcome": {
-                "hint": "How this Goal ended. Auto-set by evaluation, and always overridable by you.",
-                "overrideLabel": "Override outcome",
-                "overrideNote": "Setting an outcome completes the Goal; clearing it re-opens the outcome.",
-                "none": "None"
+                "hint": "كيف انتهى هذا الهدف. تُحدَّد النتيجة تلقائيًا عبر التقييم، ويمكنك دائمًا تغييرها.",
+                "overrideLabel": "تغيير النتيجة",
+                "overrideNote": "تحديد نتيجة يُكمل الهدف، ومسحها يعيد فتح النتيجة.",
+                "none": "لا شيء"
             },
             "outcomes": {
-                "achieved": "Achieved",
-                "missed": "Missed",
-                "abandoned": "Abandoned"
+                "achieved": "تحقق",
+                "missed": "لم يتحقق",
+                "abandoned": "تم التخلي عنه"
             },
             "toasts": {
-                "activated": "Goal activated",
-                "paused": "Goal paused",
-                "lifecycleError": "Couldn't update the Goal.",
-                "evaluated": "Evaluation complete",
-                "evaluateError": "Couldn't evaluate the Goal.",
-                "outcomeSaved": "Outcome updated",
-                "outcomeError": "Couldn't update the outcome.",
-                "deleted": "Goal deleted",
-                "deleteError": "Couldn't delete the Goal.",
-                "loopStarted": "Loop started",
-                "loopPaused": "Loop paused",
-                "loopCancelled": "Loop cancelled",
-                "advanced": "Orchestrator ran",
-                "restarted": "Session restarted",
-                "nudged": "Nudge delivered",
-                "archived": "Goal archived",
-                "unarchived": "Goal restored",
-                "loopError": "Couldn't run that loop action."
+                "activated": "تم تفعيل الهدف",
+                "paused": "تم إيقاف الهدف مؤقتًا",
+                "lifecycleError": "تعذّر تحديث الهدف.",
+                "evaluated": "اكتمل التقييم",
+                "evaluateError": "تعذّر تقييم الهدف.",
+                "outcomeSaved": "تم تحديث النتيجة",
+                "outcomeError": "تعذّر تحديث النتيجة.",
+                "deleted": "تم حذف الهدف",
+                "deleteError": "تعذّر حذف الهدف.",
+                "loopStarted": "بدأت الحلقة",
+                "loopPaused": "تم إيقاف الحلقة مؤقتًا",
+                "loopCancelled": "تم إلغاء الحلقة",
+                "advanced": "تم تشغيل المنسّق",
+                "restarted": "تمت إعادة تشغيل الجلسة",
+                "nudged": "تم تسليم التنبيه",
+                "archived": "تمت أرشفة الهدف",
+                "unarchived": "تمت استعادة الهدف",
+                "loopError": "تعذّر تنفيذ هذا الإجراء على الحلقة."
             },
             "confirm": {
-                "delete": "Delete this Goal? Its observation history and Mission links will be removed. This cannot be undone.",
-                "cancelLoop": "Cancel this Goal loop? The in-flight session is cancelled too. The Goal itself and its history are kept."
+                "delete": "هل تريد حذف هذا الهدف؟ سيُزال سجل قراءاته وروابطه بالمبادرات. لا يمكن التراجع عن ذلك.",
+                "cancelLoop": "هل تريد إلغاء حلقة هذا الهدف؟ ستُلغى الجلسة الجارية أيضًا. يبقى الهدف نفسه وسجلّه محفوظين."
             },
             "tabs": {
-                "label": "Goal detail sections",
-                "dod": "Definition of Done",
-                "progress": "Progress log",
-                "sessions": "Sessions",
-                "orchestrator": "Orchestrator",
-                "results": "Results"
+                "label": "أقسام تفاصيل الهدف",
+                "dod": "معايير الإنجاز",
+                "progress": "سجل التقدم",
+                "sessions": "الجلسات",
+                "orchestrator": "المنسّق",
+                "results": "النتائج"
             },
             "loop": {
-                "archived": "Archived",
-                "iteration": "Iteration {n}",
-                "spent": "Spent {spent} of {cap}",
-                "uncapped": "No limit",
-                "nudgeLabel": "Steer the running session",
-                "nudgePlaceholder": "Focus on the pricing page copy first…",
-                "sendNudge": "Send nudge",
-                "cancelNudge": "Cancel",
+                "archived": "مؤرشف",
+                "iteration": "التكرار {n}",
+                "spent": "المُنفَق: {spent}، الحد: {cap}",
+                "uncapped": "بلا حد",
+                "nudgeLabel": "توجيه الجلسة الجارية",
+                "nudgePlaceholder": "ركّز أولًا على نص صفحة الأسعار…",
+                "sendNudge": "إرسال تنبيه",
+                "cancelNudge": "إلغاء",
                 "statuses": {
-                    "running": "Loop running",
-                    "paused": "Loop paused",
-                    "done": "Loop done",
-                    "cancelled": "Loop cancelled",
-                    "stuck": "Loop stuck"
+                    "running": "الحلقة قيد التشغيل",
+                    "paused": "الحلقة متوقفة مؤقتًا",
+                    "done": "الحلقة مكتملة",
+                    "cancelled": "الحلقة ملغاة",
+                    "stuck": "الحلقة عالقة"
                 },
                 "actions": {
-                    "start": "Start loop",
-                    "advance": "Advance now",
-                    "nudge": "Nudge",
-                    "pause": "Pause loop",
-                    "restart": "Restart session",
-                    "cancel": "Cancel loop",
-                    "adjustLimits": "Adjust limits"
+                    "start": "بدء الحلقة",
+                    "advance": "المتابعة الآن",
+                    "nudge": "تنبيه",
+                    "pause": "إيقاف الحلقة مؤقتًا",
+                    "restart": "إعادة تشغيل الجلسة",
+                    "cancel": "إلغاء الحلقة",
+                    "adjustLimits": "ضبط الحدود"
                 }
             },
             "dod": {
-                "title": "Definition of Done",
-                "hint": "The checklist that decides when this Goal is finished. The orchestrator stops the loop once every criterion is done or waived.",
-                "rollup": "{done} done · {waived} waived · {open} open",
-                "rollupProposed": "{count} awaiting approval",
-                "empty": "No criteria yet. Add the first one to tell the orchestrator what finished looks like.",
-                "add": "Add",
-                "addLabel": "New criterion",
-                "addPlaceholder": "Pricing page ships with three tiers",
-                "atCap": "This Goal has reached the maximum of {max} criteria.",
-                "approve": "Approve",
-                "approveAll": "Approve all",
-                "proposalBanner": "A planning run proposed {count} criteria. They do not count toward completion until you approve them.",
-                "markDone": "Mark done",
-                "waive": "Waive",
-                "reopen": "Reopen",
-                "remove": "Remove",
-                "edit": "Edit",
-                "editLabel": "Criterion text",
-                "save": "Save",
-                "confirmRemove": "Remove this criterion from the Definition of Done?",
-                "confirmWaive": "Waive it",
-                "cancel": "Cancel",
-                "waiveNotePlaceholder": "Why does this no longer apply?",
-                "awaitingApproval": "awaiting approval",
-                "evidenceLabel": "Evidence",
-                "noteLabel": "Note",
+                "title": "معايير الإنجاز",
+                "hint": "قائمة التحقق التي تحدد متى ينتهي هذا الهدف. يوقف المنسّق الحلقة بمجرد إنجاز كل المعايير أو الإعفاء منها.",
+                "rollup": "مكتمل: {done} · مُعفى منه: {waived} · مفتوح: {open}",
+                "rollupProposed": "بانتظار الموافقة: {count}",
+                "empty": "لا توجد معايير بعد. أضف المعيار الأول ليعرف المنسّق كيف يبدو الإنجاز.",
+                "add": "إضافة",
+                "addLabel": "معيار جديد",
+                "addPlaceholder": "إطلاق صفحة الأسعار بثلاث باقات",
+                "atCap": "بلغ هذا الهدف الحد الأقصى لعدد المعايير: {max}.",
+                "approve": "موافقة",
+                "approveAll": "الموافقة على الكل",
+                "proposalBanner": "اقترح أحد تشغيلات التخطيط معايير جديدة (العدد: {count}). لا تُحتسب ضمن الإنجاز حتى توافق عليها.",
+                "markDone": "وضع علامة مكتمل",
+                "waive": "إعفاء",
+                "reopen": "إعادة الفتح",
+                "remove": "إزالة",
+                "edit": "تعديل",
+                "editLabel": "نص المعيار",
+                "save": "حفظ",
+                "confirmRemove": "هل تريد إزالة هذا المعيار من معايير الإنجاز؟",
+                "confirmWaive": "الإعفاء منه",
+                "cancel": "إلغاء",
+                "waiveNotePlaceholder": "لماذا لم يعد هذا المعيار ينطبق؟",
+                "awaitingApproval": "بانتظار الموافقة",
+                "evidenceLabel": "الدليل",
+                "noteLabel": "ملاحظة",
                 "statuses": {
-                    "open": "Open",
-                    "done": "Done",
-                    "waived": "Waived"
+                    "open": "مفتوح",
+                    "done": "مكتمل",
+                    "waived": "مُعفى منه"
                 },
                 "bySource": {
-                    "planner": "proposed by a planning run"
+                    "planner": "اقترحه تشغيل تخطيط"
                 },
                 "toasts": {
-                    "added": "Criterion added",
-                    "removed": "Criterion removed",
-                    "statusSaved": "Criterion updated",
-                    "waived": "Criterion waived",
-                    "approved": "Criteria approved",
-                    "error": "Couldn't update the Definition of Done."
+                    "added": "تمت إضافة المعيار",
+                    "removed": "تمت إزالة المعيار",
+                    "statusSaved": "تم تحديث المعيار",
+                    "waived": "تم الإعفاء من المعيار",
+                    "approved": "تمت الموافقة على المعايير",
+                    "error": "تعذّر تحديث معايير الإنجاز."
                 }
             },
             "limits": {
-                "title": "Adjust limits",
-                "description": "Budgets and routing hints for this Goal. Leave a field empty to remove that ceiling entirely.",
-                "save": "Save limits",
-                "cancel": "Cancel",
-                "clearHint": "An empty field means \"no limit\". Changes apply to the next iteration.",
-                "spentToDate": "Spent to date",
+                "title": "ضبط الحدود",
+                "description": "ميزانيات هذا الهدف وإرشادات توجيهه. اترك الحقل فارغًا لإزالة ذلك الحد تمامًا.",
+                "save": "حفظ الحدود",
+                "cancel": "إلغاء",
+                "clearHint": "الحقل الفارغ يعني «بلا حد». تسري التغييرات على التكرار التالي.",
+                "spentToDate": "المُنفَق حتى الآن",
                 "fields": {
-                    "spendCap": "Spend cap (USD)",
-                    "spendCapHelp": "Total spend across every iteration of this Goal.",
-                    "wallClock": "Wall-clock limit (hours)",
-                    "wallClockHelp": "Measured from when the loop first started.",
-                    "stuckThreshold": "Stuck after (iterations)",
-                    "stuckThresholdHelp": "Iterations with no Definition-of-Done progress before the loop stops.",
-                    "maxConcurrentIterations": "Concurrent iterations",
-                    "maxConcurrentIterationsHelp": "How many iterations run at once (1-10). Leave empty for one at a time. Raise it only for a Goal whose iterations do not share a branch.",
-                    "sessionBudget": "Session budget (minutes)",
-                    "sessionBudgetHelp": "Advisory runtime budget handed to the routed agent.",
-                    "gracePeriod": "Grace period (minutes)",
-                    "gracePeriodHelp": "Extra time a running session gets after the wall-clock limit, so it can land.",
-                    "executionTarget": "Execution target",
-                    "executionTargetDefault": "Platform default",
-                    "executionTargetHelp": "Advisory hint recorded on every dispatch.",
-                    "plannerModel": "Planner model hint",
-                    "plannerModelHelp": "Free text; passed through to planning runs.",
-                    "workerModel": "Worker model hint",
-                    "workerModelHelp": "Free text; passed through to iteration runs.",
-                    "assignedAgent": "Pinned agent",
-                    "assignedAgentNone": "No pin (round-robin)",
-                    "assignedAgentHelp": "Routing always picks this agent. Without a pin the router round-robins over the agents that have already worked this Goal — and, for a brand-new Goal, over the eligible agents in its scope — so the loop can start without one.",
+                    "spendCap": "حد الإنفاق (USD)",
+                    "spendCapHelp": "إجمالي الإنفاق عبر جميع تكرارات هذا الهدف.",
+                    "wallClock": "حد الوقت الفعلي (بالساعات)",
+                    "wallClockHelp": "يُحسب من لحظة بدء الحلقة لأول مرة.",
+                    "stuckThreshold": "تُعدّ عالقة بعد (بالتكرارات)",
+                    "stuckThresholdHelp": "عدد التكرارات دون أي تقدم في معايير الإنجاز قبل أن تتوقف الحلقة.",
+                    "maxConcurrentIterations": "التكرارات المتزامنة",
+                    "maxConcurrentIterationsHelp": "عدد التكرارات التي تعمل في الوقت نفسه (من 1 إلى 10). اتركه فارغًا لتشغيل تكرار واحد في كل مرة. لا ترفعه إلا لهدف لا تتشارك تكراراته فرعًا واحدًا.",
+                    "sessionBudget": "ميزانية الجلسة (بالدقائق)",
+                    "sessionBudgetHelp": "ميزانية زمنية استرشادية تُسلَّم إلى الوكيل الذي وقع عليه الاختيار.",
+                    "gracePeriod": "فترة السماح (بالدقائق)",
+                    "gracePeriodHelp": "وقت إضافي تحصل عليه الجلسة الجارية بعد حد الوقت الفعلي حتى تُنهي عملها بشكل سليم.",
+                    "executionTarget": "مكان التنفيذ",
+                    "executionTargetDefault": "الإعداد الافتراضي للمنصة",
+                    "executionTargetHelp": "إرشاد غير ملزم يُسجَّل مع كل إرسال.",
+                    "plannerModel": "النموذج المقترح للمخطِّط",
+                    "plannerModelHelp": "نص حر يُمرَّر إلى تشغيلات التخطيط.",
+                    "workerModel": "النموذج المقترح للعامل",
+                    "workerModelHelp": "نص حر يُمرَّر إلى تشغيلات التكرارات.",
+                    "assignedAgent": "الوكيل المثبَّت",
+                    "assignedAgentNone": "بلا تثبيت (بالتناوب)",
+                    "assignedAgentHelp": "يختار التوجيه هذا الوكيل دائمًا. بلا تثبيت، يتناوب الموجّه بين الوكلاء الذين عملوا على هذا الهدف من قبل، أو بين الوكلاء المؤهلين في نطاقه إذا كان الهدف جديدًا تمامًا. لذلك يمكن للحلقة أن تبدأ من دون وكيل مثبَّت.",
                     "assignedAgentDeleted": "وكيل محذوف",
                     "assignedAgentDeletedHelp": "الوكيل المثبَّت حُذف أو لم يعد متاحًا، لذا لا يتولى أي وكيل هذا العمل. اختر وكيلًا آخر أو أزل التثبيت."
                 },
                 "executionTargets": {
-                    "cloud": "Cloud",
-                    "local-runner": "Local runner"
+                    "cloud": "السحابة",
+                    "local-runner": "مشغّل محلي"
                 },
                 "errors": {
-                    "spendCap": "Spend cap must be a non-negative amount."
+                    "spendCap": "يجب ألا يكون حد الإنفاق مبلغًا سالبًا."
                 },
                 "toasts": {
-                    "saved": "Limits saved",
-                    "error": "Couldn't save the limits."
+                    "saved": "تم حفظ الحدود",
+                    "error": "تعذّر حفظ الحدود."
                 }
             },
             "orchestrator": {
-                "empty": "No routing decisions yet",
-                "emptyHint": "Once the loop runs, every routing decision, dispatch, nudge and limit lands here with the reasoning behind it.",
-                "iteration": "iteration {n}",
-                "openTask": "Open session task",
+                "empty": "لا توجد قرارات توجيه بعد",
+                "emptyHint": "بعد أن تعمل الحلقة، يظهر هنا كل قرار توجيه وكل إرسال وتنبيه وحد، مع السبب وراءه.",
+                "iteration": "التكرار {n}",
+                "openTask": "فتح مهمة الجلسة",
                 "kinds": {
-                    "route": "Route",
-                    "dispatch": "Dispatch",
-                    "complete": "Complete",
-                    "limit": "Limit",
-                    "nudge": "Nudge",
-                    "control": "Control",
-                    "dod": "DoD"
+                    "route": "توجيه",
+                    "dispatch": "إرسال",
+                    "complete": "اكتمال",
+                    "limit": "حد",
+                    "nudge": "تنبيه",
+                    "control": "تحكم",
+                    "dod": "المعايير"
                 }
             },
             "sessions": {
-                "empty": "No sessions yet",
-                "emptyHint": "Each loop iteration creates a session task assigned to the routed agent. They appear here.",
+                "empty": "لا توجد جلسات بعد",
+                "emptyHint": "ينشئ كل تكرار للحلقة مهمة جلسة مسندة إلى الوكيل الذي وقع عليه الاختيار. تظهر هذه المهام هنا.",
                 "columns": {
-                    "iteration": "Iteration",
-                    "task": "Session task",
-                    "runStatus": "Run",
-                    "started": "Started",
-                    "duration": "Duration",
-                    "cost": "Cost"
+                    "iteration": "التكرار",
+                    "task": "مهمة الجلسة",
+                    "runStatus": "التشغيل",
+                    "started": "البدء",
+                    "duration": "المدة",
+                    "cost": "التكلفة"
                 },
                 "runStatuses": {
-                    "queued": "Queued",
-                    "running": "Running",
-                    "completed": "Completed",
-                    "failed": "Failed",
-                    "cancelled": "Cancelled"
+                    "queued": "في قائمة الانتظار",
+                    "running": "قيد التشغيل",
+                    "completed": "مكتمل",
+                    "failed": "فشل",
+                    "cancelled": "ملغى"
                 }
             },
             "results": {
-                "title": "Latest session summary",
-                "titleWithIteration": "Latest session summary — iteration {n}",
-                "empty": "No session summary yet",
-                "emptyHint": "The summary of the most recent finished session appears here.",
-                "cost": "Cost"
+                "title": "ملخص أحدث جلسة",
+                "titleWithIteration": "ملخص أحدث جلسة: التكرار {n}",
+                "empty": "لا يوجد ملخص جلسة بعد",
+                "emptyHint": "يظهر هنا ملخص آخر جلسة انتهت.",
+                "cost": "التكلفة"
             },
             "work": {
                 "title": "العمل",

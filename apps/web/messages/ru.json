@@ -10781,134 +10781,134 @@
             }
         },
         "goalsPage": {
-            "title": "Goals",
-            "subtitle": "Measurable targets evaluated automatically against your metrics providers. Each Goal tracks a live metric toward a target — open one to see its progress, run a check, or set an outcome.",
-            "newGoal": "New Goal",
+            "title": "Цели",
+            "subtitle": "Измеримые цели, которые автоматически проверяются по данным ваших провайдеров показателей. Каждая цель отслеживает актуальный показатель на пути к целевому значению. Откройте цель, чтобы посмотреть прогресс, запустить проверку или задать результат.",
+            "newGoal": "Новая цель",
             "statuses": {
-                "draft": "Draft",
-                "active": "Active",
-                "paused": "Paused",
-                "completed": "Completed"
+                "draft": "Черновик",
+                "active": "Активна",
+                "paused": "Приостановлена",
+                "completed": "Завершена"
             },
             "outcomes": {
-                "achieved": "Achieved",
-                "missed": "Missed",
-                "abandoned": "Abandoned"
+                "achieved": "Достигнута",
+                "missed": "Не достигнута",
+                "abandoned": "Прекращена"
             },
             "kinds": {
-                "metric": "Metric",
-                "delivery": "Delivery"
+                "metric": "Показатель",
+                "delivery": "Реализация"
             },
             "filterBar": {
-                "status": "Status",
-                "anyStatus": "Any status",
-                "apply": "Apply",
-                "reset": "Reset"
+                "status": "Статус",
+                "anyStatus": "Любой статус",
+                "apply": "Применить",
+                "reset": "Сбросить"
             },
             "loadError": {
-                "title": "Could not load Goals."
+                "title": "Не удалось загрузить цели."
             },
             "empty": {
-                "title": "No Goals yet.",
-                "subtitle": "Create a Goal to track a business metric toward a target — income, signups, churn, error rate — evaluated automatically on a schedule."
+                "title": "Целей пока нет.",
+                "subtitle": "Создайте цель, чтобы отслеживать бизнес-показатель на пути к целевому значению: доход, регистрации, отток, долю ошибок. Он проверяется автоматически по расписанию."
             },
             "pagination": {
-                "showing": "Showing {from}-{to}",
-                "noResults": "No results on this page",
-                "previous": "Previous",
-                "next": "Next"
+                "showing": "Показано {from}-{to}",
+                "noResults": "На этой странице нет результатов",
+                "previous": "Назад",
+                "next": "Далее"
             },
             "card": {
                 "comparator": {
-                    "gte": "At least",
-                    "lte": "At most"
+                    "gte": "Не менее",
+                    "lte": "Не более"
                 },
-                "nextCheckPrefix": "Next check:",
-                "windowPrefix": "Window:",
+                "nextCheckPrefix": "Следующая проверка:",
+                "windowPrefix": "Период:",
                 "window": {
-                    "day": "Daily",
-                    "week": "Weekly",
-                    "month": "Monthly",
-                    "total": "Total",
-                    "point": "Point-in-time"
+                    "day": "За день",
+                    "week": "За неделю",
+                    "month": "За месяц",
+                    "total": "За всё время",
+                    "point": "На момент проверки"
                 }
             },
             "viewToggle": {
-                "label": "Goal catalog view",
-                "live": "Active",
-                "archived": "Archived"
+                "label": "Вид каталога целей",
+                "live": "Активные",
+                "archived": "Архив"
             },
             "emptyArchived": {
-                "title": "No archived Goals",
-                "subtitle": "Goals you archive are hidden from the catalog but keep their history, and can be restored anytime."
+                "title": "Архивных целей нет",
+                "subtitle": "Архивированные цели скрыты из каталога, но сохраняют историю, и их можно восстановить в любое время."
             }
         },
         "goalNew": {
-            "title": "New Goal",
-            "subtitle": "Define what done looks like: a measurable metric target, or a delivery checklist with no metric at all. New Goals start as a draft — activate from the detail page to begin scheduled evaluation.",
-            "backToGoals": "Back to Goals",
-            "created": "Goal created",
+            "title": "Новая цель",
+            "subtitle": "Определите, что считать готовым: измеримое целевое значение показателя или чек-лист реализации вообще без показателя. Новые цели создаются как черновики. Активируйте цель на её странице, чтобы начать проверки по расписанию.",
+            "backToGoals": "Назад к целям",
+            "created": "Цель создана",
             "sections": {
-                "metricSource": "Metric source",
-                "target": "Target",
-                "definitionOfDone": "Definition of Done",
-                "cadence": "Evaluation cadence"
+                "metricSource": "Источник показателя",
+                "target": "Целевое значение",
+                "definitionOfDone": "Критерии готовности",
+                "cadence": "Периодичность проверки"
             },
             "fields": {
-                "title": "Title",
-                "titlePlaceholder": "e.g. Monthly Stripe income of $1,000",
-                "description": "Description",
-                "descriptionPlaceholder": "Optional context for this Goal",
-                "goalKind": "Goal kind",
-                "pluginId": "Provider plugin ID",
-                "metricId": "Metric ID",
-                "params": "Parameters (JSON)",
-                "paramsHint": "Optional provider-specific parameters as a JSON object (e.g. a currency filter).",
-                "paramsInvalid": "Parameters must be valid JSON.",
-                "paramsNotObject": "Parameters must be a JSON object.",
-                "comparator": "Direction",
-                "targetValue": "Target value",
-                "unit": "Unit",
-                "window": "Window",
-                "dodCriteria": "Criteria (one per line)",
-                "dodCriteriaPlaceholder": "API endpoint merged\nWeb form merged\nDocs updated",
-                "dodCriteriaHint": "Each line becomes one approved criterion. At least one is required; refine the list on the Goal page after creation.",
-                "deadline": "Deadline (optional)",
-                "checkFrequency": "Check frequency (minutes)",
-                "checkFrequencyHint": "Minimum {min} minutes; lower values are clamped."
+                "title": "Название",
+                "titlePlaceholder": "например, Ежемесячный доход в Stripe: 1000 $",
+                "description": "Описание",
+                "descriptionPlaceholder": "Необязательный контекст для этой цели",
+                "goalKind": "Тип цели",
+                "pluginId": "ID плагина провайдера",
+                "metricId": "ID показателя",
+                "params": "Параметры (JSON)",
+                "paramsHint": "Необязательные параметры конкретного провайдера в виде объекта JSON (например, фильтр по валюте).",
+                "paramsInvalid": "Параметры должны быть корректным JSON.",
+                "paramsNotObject": "Параметры должны быть объектом JSON.",
+                "comparator": "Направление",
+                "targetValue": "Целевое значение",
+                "unit": "Единица измерения",
+                "window": "Период",
+                "dodCriteria": "Критерии (по одному в строке)",
+                "dodCriteriaPlaceholder": "Эндпоинт API слит\nВеб-форма слита\nДокументация обновлена",
+                "dodCriteriaHint": "Каждая строка станет одним утверждённым критерием. Нужен хотя бы один. После создания список можно уточнить на странице цели.",
+                "deadline": "Срок (необязательно)",
+                "checkFrequency": "Частота проверок (минуты)",
+                "checkFrequencyHint": "Минимум в минутах: {min}. Меньшие значения повышаются до минимума."
             },
             "kinds": {
-                "metric": "Metric target",
-                "delivery": "Delivery"
+                "metric": "Целевое значение показателя",
+                "delivery": "Реализация"
             },
             "kindHints": {
-                "metric": "Reads a number from a metrics provider on a schedule and completes when the target is reached.",
-                "delivery": "No metric. Completes when every approved Definition-of-Done criterion is done or waived — for outcomes like \"ship feature X across three repos\"."
+                "metric": "По расписанию считывает число у провайдера показателей и завершается, когда целевое значение достигнуто.",
+                "delivery": "Без показателя. Завершается, когда каждый утверждённый критерий готовности выполнен или больше не требуется. Подходит для результатов вроде «выпустить функцию X в трёх репозиториях»."
             },
             "comparators": {
-                "gte": "At least (grow to target)",
-                "lte": "At most (shrink to target)"
+                "gte": "Не менее (рост до целевого значения)",
+                "lte": "Не более (снижение до целевого значения)"
             },
             "windows": {
-                "day": "Daily",
-                "week": "Weekly",
-                "month": "Monthly",
-                "total": "Total",
-                "point": "Point-in-time"
+                "day": "За день",
+                "week": "За неделю",
+                "month": "За месяц",
+                "total": "За всё время",
+                "point": "На момент проверки"
             },
             "errors": {
-                "titleRequired": "Title is required.",
-                "metricSourceRequired": "Provider plugin ID and metric ID are required.",
-                "targetInvalid": "Target value must be a number.",
-                "unitRequired": "Unit is required.",
-                "dodRequired": "A delivery Goal needs at least one Definition-of-Done criterion.",
+                "titleRequired": "Название обязательно.",
+                "metricSourceRequired": "Нужно указать ID плагина провайдера и ID показателя.",
+                "targetInvalid": "Целевое значение должно быть числом.",
+                "unitRequired": "Единица измерения обязательна.",
+                "dodRequired": "Цели типа «Реализация» нужен хотя бы один критерий готовности.",
                 "dodTooLong": "Не более 50 критериев, каждый — до 500 символов.",
-                "deadlineInvalid": "Deadline is not a valid date.",
-                "createFailed": "Couldn't create the Goal. Please try again."
+                "deadlineInvalid": "Срок не является допустимой датой.",
+                "createFailed": "Не удалось создать цель. Попробуйте снова."
             },
             "actions": {
-                "create": "Create Goal",
-                "cancel": "Cancel"
+                "create": "Создать цель",
+                "cancel": "Отмена"
             },
             "work": {
                 "label": "Work",
@@ -10917,256 +10917,256 @@
             }
         },
         "goalDetail": {
-            "backToGoals": "Back to Goals",
+            "backToGoals": "Назад к целям",
             "actions": {
-                "edit": "Edit",
-                "evaluateNow": "Evaluate now",
-                "activate": "Activate",
-                "pause": "Pause",
-                "delete": "Delete",
-                "archive": "Archive",
-                "unarchive": "Unarchive"
+                "edit": "Изменить",
+                "evaluateNow": "Проверить сейчас",
+                "activate": "Активировать",
+                "pause": "Приостановить",
+                "delete": "Удалить",
+                "archive": "Архивировать",
+                "unarchive": "Вернуть из архива"
             },
             "editDialog": {
-                "title": "Edit Goal",
+                "title": "Изменить цель",
                 "description": "Измените заголовок и описание. Описание сохраняется как Markdown: переключатель «Форматированный текст / Markdown» выбирает редактор, а перетаскивание поля меняет его размер.",
-                "saved": "Goal updated"
+                "saved": "Цель обновлена"
             },
             "sections": {
-                "progress": "Progress",
-                "details": "Details",
-                "outcome": "Outcome",
-                "limits": "Budget & limits"
+                "progress": "Прогресс",
+                "details": "Детали",
+                "outcome": "Результат",
+                "limits": "Бюджет и лимиты"
             },
             "progress": {
-                "current": "Current",
-                "target": "Target",
-                "noSamples": "No observations yet. Activate the Goal or run an evaluation to start collecting samples.",
-                "deliveryHint": "This is a delivery Goal — there is no metric to chart. Progress is the Definition of Done: the Goal completes when every approved criterion is done or waived.",
-                "sampleCount": "{count} observations"
+                "current": "Текущее значение",
+                "target": "Целевое значение",
+                "noSamples": "Измерений пока нет. Активируйте цель или запустите проверку, чтобы начать собирать измерения.",
+                "deliveryHint": "Это цель типа «Реализация», поэтому показателя для графика нет. Прогресс определяют критерии готовности: цель завершается, когда каждый утверждённый критерий выполнен или больше не требуется.",
+                "sampleCount": "Измерений: {count}"
             },
             "comparator": {
-                "gte": "At least",
-                "lte": "At most"
+                "gte": "Не менее",
+                "lte": "Не более"
             },
             "window": {
-                "day": "Daily",
-                "week": "Weekly",
-                "month": "Monthly",
-                "total": "Total",
-                "point": "Point-in-time"
+                "day": "За день",
+                "week": "За неделю",
+                "month": "За месяц",
+                "total": "За всё время",
+                "point": "На момент проверки"
             },
             "details": {
-                "kind": "Kind",
-                "plugin": "Provider",
-                "metric": "Metric",
-                "window": "Window",
-                "baseline": "Baseline",
-                "checkFrequency": "Check frequency",
-                "minutes": "{count} min",
-                "nextCheck": "Next check",
-                "deadline": "Deadline",
-                "noDeadline": "Open-ended",
-                "lastObserved": "Last observed"
+                "kind": "Тип",
+                "plugin": "Провайдер",
+                "metric": "Показатель",
+                "window": "Период",
+                "baseline": "Исходное значение",
+                "checkFrequency": "Частота проверок",
+                "minutes": "{count} мин",
+                "nextCheck": "Следующая проверка",
+                "deadline": "Срок",
+                "noDeadline": "Без срока",
+                "lastObserved": "Последнее измерение"
             },
             "outcome": {
-                "hint": "How this Goal ended. Auto-set by evaluation, and always overridable by you.",
-                "overrideLabel": "Override outcome",
-                "overrideNote": "Setting an outcome completes the Goal; clearing it re-opens the outcome.",
-                "none": "None"
+                "hint": "Чем закончилась эта цель. Результат задаётся автоматически при проверке, и вы всегда можете его изменить.",
+                "overrideLabel": "Задать результат вручную",
+                "overrideNote": "Если задать результат, цель завершается. Если его убрать, результат снова открыт.",
+                "none": "Нет"
             },
             "outcomes": {
-                "achieved": "Achieved",
-                "missed": "Missed",
-                "abandoned": "Abandoned"
+                "achieved": "Достигнута",
+                "missed": "Не достигнута",
+                "abandoned": "Прекращена"
             },
             "toasts": {
-                "activated": "Goal activated",
-                "paused": "Goal paused",
-                "lifecycleError": "Couldn't update the Goal.",
-                "evaluated": "Evaluation complete",
-                "evaluateError": "Couldn't evaluate the Goal.",
-                "outcomeSaved": "Outcome updated",
-                "outcomeError": "Couldn't update the outcome.",
-                "deleted": "Goal deleted",
-                "deleteError": "Couldn't delete the Goal.",
-                "loopStarted": "Loop started",
-                "loopPaused": "Loop paused",
-                "loopCancelled": "Loop cancelled",
-                "advanced": "Orchestrator ran",
-                "restarted": "Session restarted",
-                "nudged": "Nudge delivered",
-                "archived": "Goal archived",
-                "unarchived": "Goal restored",
-                "loopError": "Couldn't run that loop action."
+                "activated": "Цель активирована",
+                "paused": "Цель приостановлена",
+                "lifecycleError": "Не удалось обновить цель.",
+                "evaluated": "Проверка завершена",
+                "evaluateError": "Не удалось проверить цель.",
+                "outcomeSaved": "Результат обновлён",
+                "outcomeError": "Не удалось обновить результат.",
+                "deleted": "Цель удалена",
+                "deleteError": "Не удалось удалить цель.",
+                "loopStarted": "Цикл запущен",
+                "loopPaused": "Цикл приостановлен",
+                "loopCancelled": "Цикл отменён",
+                "advanced": "Шаг оркестратора выполнен",
+                "restarted": "Сеанс перезапущен",
+                "nudged": "Подсказка доставлена",
+                "archived": "Цель архивирована",
+                "unarchived": "Цель восстановлена",
+                "loopError": "Не удалось выполнить это действие с циклом."
             },
             "confirm": {
-                "delete": "Delete this Goal? Its observation history and Mission links will be removed. This cannot be undone.",
-                "cancelLoop": "Cancel this Goal loop? The in-flight session is cancelled too. The Goal itself and its history are kept."
+                "delete": "Удалить эту цель? История её измерений и связи с миссиями будут удалены. Это действие нельзя отменить.",
+                "cancelLoop": "Отменить цикл этой цели? Выполняющийся сеанс тоже будет отменён. Сама цель и её история сохранятся."
             },
             "tabs": {
-                "label": "Goal detail sections",
-                "dod": "Definition of Done",
-                "progress": "Progress log",
-                "sessions": "Sessions",
-                "orchestrator": "Orchestrator",
-                "results": "Results"
+                "label": "Разделы страницы цели",
+                "dod": "Критерии готовности",
+                "progress": "Журнал прогресса",
+                "sessions": "Сеансы",
+                "orchestrator": "Оркестратор",
+                "results": "Результаты"
             },
             "loop": {
-                "archived": "Archived",
-                "iteration": "Iteration {n}",
-                "spent": "Spent {spent} of {cap}",
-                "uncapped": "No limit",
-                "nudgeLabel": "Steer the running session",
-                "nudgePlaceholder": "Focus on the pricing page copy first…",
-                "sendNudge": "Send nudge",
-                "cancelNudge": "Cancel",
+                "archived": "В архиве",
+                "iteration": "Итерация {n}",
+                "spent": "Потрачено: {spent} / {cap}",
+                "uncapped": "Без лимита",
+                "nudgeLabel": "Направить текущий сеанс",
+                "nudgePlaceholder": "Сначала сосредоточьтесь на тексте страницы с ценами…",
+                "sendNudge": "Отправить подсказку",
+                "cancelNudge": "Отмена",
                 "statuses": {
-                    "running": "Loop running",
-                    "paused": "Loop paused",
-                    "done": "Loop done",
-                    "cancelled": "Loop cancelled",
-                    "stuck": "Loop stuck"
+                    "running": "Цикл выполняется",
+                    "paused": "Цикл приостановлен",
+                    "done": "Цикл завершён",
+                    "cancelled": "Цикл отменён",
+                    "stuck": "Цикл застрял"
                 },
                 "actions": {
-                    "start": "Start loop",
-                    "advance": "Advance now",
-                    "nudge": "Nudge",
-                    "pause": "Pause loop",
-                    "restart": "Restart session",
-                    "cancel": "Cancel loop",
-                    "adjustLimits": "Adjust limits"
+                    "start": "Запустить цикл",
+                    "advance": "Сделать следующий шаг",
+                    "nudge": "Дать подсказку",
+                    "pause": "Приостановить цикл",
+                    "restart": "Перезапустить сеанс",
+                    "cancel": "Отменить цикл",
+                    "adjustLimits": "Настроить лимиты"
                 }
             },
             "dod": {
-                "title": "Definition of Done",
-                "hint": "The checklist that decides when this Goal is finished. The orchestrator stops the loop once every criterion is done or waived.",
-                "rollup": "{done} done · {waived} waived · {open} open",
-                "rollupProposed": "{count} awaiting approval",
-                "empty": "No criteria yet. Add the first one to tell the orchestrator what finished looks like.",
-                "add": "Add",
-                "addLabel": "New criterion",
-                "addPlaceholder": "Pricing page ships with three tiers",
-                "atCap": "This Goal has reached the maximum of {max} criteria.",
-                "approve": "Approve",
-                "approveAll": "Approve all",
-                "proposalBanner": "A planning run proposed {count} criteria. They do not count toward completion until you approve them.",
-                "markDone": "Mark done",
-                "waive": "Waive",
-                "reopen": "Reopen",
-                "remove": "Remove",
-                "edit": "Edit",
-                "editLabel": "Criterion text",
-                "save": "Save",
-                "confirmRemove": "Remove this criterion from the Definition of Done?",
-                "confirmWaive": "Waive it",
-                "cancel": "Cancel",
-                "waiveNotePlaceholder": "Why does this no longer apply?",
-                "awaitingApproval": "awaiting approval",
-                "evidenceLabel": "Evidence",
-                "noteLabel": "Note",
+                "title": "Критерии готовности",
+                "hint": "Чек-лист, который определяет, когда эта цель завершена. Оркестратор останавливает цикл, как только каждый критерий выполнен или больше не требуется.",
+                "rollup": "Выполнено: {done} · Не требуется: {waived} · Открыто: {open}",
+                "rollupProposed": "Ожидает утверждения: {count}",
+                "empty": "Критериев пока нет. Добавьте первый, чтобы оркестратор знал, что считать готовым.",
+                "add": "Добавить",
+                "addLabel": "Новый критерий",
+                "addPlaceholder": "Страница с ценами опубликована с тремя тарифами",
+                "atCap": "Для этой цели достигнуто максимальное число критериев: {max}.",
+                "approve": "Утвердить",
+                "approveAll": "Утвердить все",
+                "proposalBanner": "Критериев, предложенных запуском планирования: {count}. Они не учитываются при завершении, пока вы их не утвердите.",
+                "markDone": "Отметить как выполненный",
+                "waive": "Снять требование",
+                "reopen": "Открыть снова",
+                "remove": "Удалить",
+                "edit": "Изменить",
+                "editLabel": "Текст критерия",
+                "save": "Сохранить",
+                "confirmRemove": "Удалить этот критерий из критериев готовности?",
+                "confirmWaive": "Снять требование",
+                "cancel": "Отмена",
+                "waiveNotePlaceholder": "Почему это больше не требуется?",
+                "awaitingApproval": "ожидает утверждения",
+                "evidenceLabel": "Подтверждение",
+                "noteLabel": "Примечание",
                 "statuses": {
-                    "open": "Open",
-                    "done": "Done",
-                    "waived": "Waived"
+                    "open": "Открыт",
+                    "done": "Выполнен",
+                    "waived": "Не требуется"
                 },
                 "bySource": {
-                    "planner": "proposed by a planning run"
+                    "planner": "предложен запуском планирования"
                 },
                 "toasts": {
-                    "added": "Criterion added",
-                    "removed": "Criterion removed",
-                    "statusSaved": "Criterion updated",
-                    "waived": "Criterion waived",
-                    "approved": "Criteria approved",
-                    "error": "Couldn't update the Definition of Done."
+                    "added": "Критерий добавлен",
+                    "removed": "Критерий удалён",
+                    "statusSaved": "Критерий обновлён",
+                    "waived": "Критерий больше не требуется",
+                    "approved": "Критерии утверждены",
+                    "error": "Не удалось обновить критерии готовности."
                 }
             },
             "limits": {
-                "title": "Adjust limits",
-                "description": "Budgets and routing hints for this Goal. Leave a field empty to remove that ceiling entirely.",
-                "save": "Save limits",
-                "cancel": "Cancel",
-                "clearHint": "An empty field means \"no limit\". Changes apply to the next iteration.",
-                "spentToDate": "Spent to date",
+                "title": "Настроить лимиты",
+                "description": "Бюджеты и рекомендации по выбору агента для этой цели. Оставьте поле пустым, чтобы полностью снять это ограничение.",
+                "save": "Сохранить лимиты",
+                "cancel": "Отмена",
+                "clearHint": "Пустое поле означает «без лимита». Изменения действуют со следующей итерации.",
+                "spentToDate": "Потрачено на данный момент",
                 "fields": {
-                    "spendCap": "Spend cap (USD)",
-                    "spendCapHelp": "Total spend across every iteration of this Goal.",
-                    "wallClock": "Wall-clock limit (hours)",
-                    "wallClockHelp": "Measured from when the loop first started.",
-                    "stuckThreshold": "Stuck after (iterations)",
-                    "stuckThresholdHelp": "Iterations with no Definition-of-Done progress before the loop stops.",
-                    "maxConcurrentIterations": "Concurrent iterations",
-                    "maxConcurrentIterationsHelp": "How many iterations run at once (1-10). Leave empty for one at a time. Raise it only for a Goal whose iterations do not share a branch.",
-                    "sessionBudget": "Session budget (minutes)",
-                    "sessionBudgetHelp": "Advisory runtime budget handed to the routed agent.",
-                    "gracePeriod": "Grace period (minutes)",
-                    "gracePeriodHelp": "Extra time a running session gets after the wall-clock limit, so it can land.",
-                    "executionTarget": "Execution target",
-                    "executionTargetDefault": "Platform default",
-                    "executionTargetHelp": "Advisory hint recorded on every dispatch.",
-                    "plannerModel": "Planner model hint",
-                    "plannerModelHelp": "Free text; passed through to planning runs.",
-                    "workerModel": "Worker model hint",
-                    "workerModelHelp": "Free text; passed through to iteration runs.",
-                    "assignedAgent": "Pinned agent",
-                    "assignedAgentNone": "No pin (round-robin)",
-                    "assignedAgentHelp": "Routing always picks this agent. Without a pin the router round-robins over the agents that have already worked this Goal — and, for a brand-new Goal, over the eligible agents in its scope — so the loop can start without one.",
+                    "spendCap": "Лимит расходов (USD)",
+                    "spendCapHelp": "Общие расходы за все итерации этой цели.",
+                    "wallClock": "Лимит реального времени (часы)",
+                    "wallClockHelp": "Отсчитывается от первого запуска цикла.",
+                    "stuckThreshold": "Считать застрявшим после (число итераций)",
+                    "stuckThresholdHelp": "Число итераций без прогресса по критериям готовности, после которого цикл останавливается.",
+                    "maxConcurrentIterations": "Одновременные итерации",
+                    "maxConcurrentIterationsHelp": "Сколько итераций выполняется одновременно (1-10). Оставьте пустым, чтобы они шли по одной. Увеличивайте только для цели, итерации которой не используют общую ветку.",
+                    "sessionBudget": "Время на сеанс (минуты)",
+                    "sessionBudgetHelp": "Рекомендуемое время работы, которое сообщается выбранному агенту. Не является жёстким ограничением.",
+                    "gracePeriod": "Дополнительное время на завершение (минуты)",
+                    "gracePeriodHelp": "Дополнительное время, которое получает выполняющийся сеанс после лимита реального времени, чтобы корректно завершиться.",
+                    "executionTarget": "Место выполнения",
+                    "executionTargetDefault": "По умолчанию для платформы",
+                    "executionTargetHelp": "Необязательная рекомендация, которая записывается при каждой передаче работы.",
+                    "plannerModel": "Рекомендуемая модель для планирования",
+                    "plannerModelHelp": "Произвольный текст, передаётся в запуски планирования.",
+                    "workerModel": "Рекомендуемая модель для итераций",
+                    "workerModelHelp": "Произвольный текст, передаётся в запуски итераций.",
+                    "assignedAgent": "Закреплённый агент",
+                    "assignedAgentNone": "Без закрепления (по очереди)",
+                    "assignedAgentHelp": "Всегда выбирается этот агент. Без закрепления агенты работают по очереди: те, кто уже работал над этой целью, а для совсем новой цели подходящие агенты из её области. Поэтому цикл может начаться и без закреплённого агента.",
                     "assignedAgentDeleted": "Удалённый агент",
                     "assignedAgentDeletedHelp": "Закреплённый агент удалён или больше недоступен, поэтому эту работу не берёт ни один агент. Выберите другого агента или снимите закрепление."
                 },
                 "executionTargets": {
-                    "cloud": "Cloud",
-                    "local-runner": "Local runner"
+                    "cloud": "Облако",
+                    "local-runner": "Локальный раннер"
                 },
                 "errors": {
-                    "spendCap": "Spend cap must be a non-negative amount."
+                    "spendCap": "Лимит расходов должен быть суммой не меньше нуля."
                 },
                 "toasts": {
-                    "saved": "Limits saved",
-                    "error": "Couldn't save the limits."
+                    "saved": "Лимиты сохранены",
+                    "error": "Не удалось сохранить лимиты."
                 }
             },
             "orchestrator": {
-                "empty": "No routing decisions yet",
-                "emptyHint": "Once the loop runs, every routing decision, dispatch, nudge and limit lands here with the reasoning behind it.",
-                "iteration": "iteration {n}",
-                "openTask": "Open session task",
+                "empty": "Агент пока ни разу не выбирался",
+                "emptyHint": "Когда цикл заработает, каждый выбор агента, передача работы, подсказка и лимит появятся здесь вместе с обоснованием.",
+                "iteration": "итерация {n}",
+                "openTask": "Открыть задачу сеанса",
                 "kinds": {
-                    "route": "Route",
-                    "dispatch": "Dispatch",
-                    "complete": "Complete",
-                    "limit": "Limit",
-                    "nudge": "Nudge",
-                    "control": "Control",
-                    "dod": "DoD"
+                    "route": "Выбор агента",
+                    "dispatch": "Передача работы",
+                    "complete": "Завершение",
+                    "limit": "Лимит",
+                    "nudge": "Подсказка",
+                    "control": "Управление",
+                    "dod": "Критерии"
                 }
             },
             "sessions": {
-                "empty": "No sessions yet",
-                "emptyHint": "Each loop iteration creates a session task assigned to the routed agent. They appear here.",
+                "empty": "Сеансов пока нет",
+                "emptyHint": "Каждая итерация цикла создаёт задачу сеанса, назначенную выбранному агенту. Они появляются здесь.",
                 "columns": {
-                    "iteration": "Iteration",
-                    "task": "Session task",
-                    "runStatus": "Run",
-                    "started": "Started",
-                    "duration": "Duration",
-                    "cost": "Cost"
+                    "iteration": "Итерация",
+                    "task": "Задача сеанса",
+                    "runStatus": "Запуск",
+                    "started": "Начало",
+                    "duration": "Длительность",
+                    "cost": "Стоимость"
                 },
                 "runStatuses": {
-                    "queued": "Queued",
-                    "running": "Running",
-                    "completed": "Completed",
-                    "failed": "Failed",
-                    "cancelled": "Cancelled"
+                    "queued": "В очереди",
+                    "running": "Выполняется",
+                    "completed": "Завершён",
+                    "failed": "Ошибка",
+                    "cancelled": "Отменён"
                 }
             },
             "results": {
-                "title": "Latest session summary",
-                "titleWithIteration": "Latest session summary — iteration {n}",
-                "empty": "No session summary yet",
-                "emptyHint": "The summary of the most recent finished session appears here.",
-                "cost": "Cost"
+                "title": "Сводка последнего сеанса",
+                "titleWithIteration": "Сводка последнего сеанса, итерация {n}",
+                "empty": "Сводки сеанса пока нет",
+                "emptyHint": "Здесь появляется сводка последнего завершённого сеанса.",
+                "cost": "Стоимость"
             },
             "work": {
                 "title": "Work",

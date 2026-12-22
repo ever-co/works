@@ -10781,134 +10781,134 @@
             }
         },
         "goalsPage": {
-            "title": "Goals",
-            "subtitle": "Measurable targets evaluated automatically against your metrics providers. Each Goal tracks a live metric toward a target — open one to see its progress, run a check, or set an outcome.",
-            "newGoal": "New Goal",
+            "title": "Hedefler",
+            "subtitle": "Metrik sağlayıcılarınıza göre otomatik olarak değerlendirilen ölçülebilir hedefler. Her Hedef, canlı bir metriği hedef değere doğru izler. İlerlemesini görmek, kontrol çalıştırmak veya bir sonuç belirlemek için birini açın.",
+            "newGoal": "Yeni Hedef",
             "statuses": {
-                "draft": "Draft",
-                "active": "Active",
-                "paused": "Paused",
-                "completed": "Completed"
+                "draft": "Taslak",
+                "active": "Etkin",
+                "paused": "Duraklatıldı",
+                "completed": "Tamamlandı"
             },
             "outcomes": {
-                "achieved": "Achieved",
-                "missed": "Missed",
-                "abandoned": "Abandoned"
+                "achieved": "Ulaşıldı",
+                "missed": "Ulaşılamadı",
+                "abandoned": "Vazgeçildi"
             },
             "kinds": {
-                "metric": "Metric",
-                "delivery": "Delivery"
+                "metric": "Metrik",
+                "delivery": "Teslimat"
             },
             "filterBar": {
-                "status": "Status",
-                "anyStatus": "Any status",
-                "apply": "Apply",
-                "reset": "Reset"
+                "status": "Durum",
+                "anyStatus": "Herhangi bir durum",
+                "apply": "Uygula",
+                "reset": "Sıfırla"
             },
             "loadError": {
-                "title": "Could not load Goals."
+                "title": "Hedefler yüklenemedi."
             },
             "empty": {
-                "title": "No Goals yet.",
-                "subtitle": "Create a Goal to track a business metric toward a target — income, signups, churn, error rate — evaluated automatically on a schedule."
+                "title": "Henüz Hedef yok.",
+                "subtitle": "Gelir, kayıt, müşteri kaybı veya hata oranı gibi bir iş metriğini hedef değere doğru izlemek için bir Hedef oluşturun. Değerlendirme, bir zamanlamaya göre otomatik yapılır."
             },
             "pagination": {
-                "showing": "Showing {from}-{to}",
-                "noResults": "No results on this page",
-                "previous": "Previous",
-                "next": "Next"
+                "showing": "{from}-{to} gösteriliyor",
+                "noResults": "Bu sayfada sonuç yok",
+                "previous": "Önceki",
+                "next": "Sonraki"
             },
             "card": {
                 "comparator": {
-                    "gte": "At least",
-                    "lte": "At most"
+                    "gte": "En az",
+                    "lte": "En fazla"
                 },
-                "nextCheckPrefix": "Next check:",
-                "windowPrefix": "Window:",
+                "nextCheckPrefix": "Sonraki kontrol:",
+                "windowPrefix": "Zaman aralığı:",
                 "window": {
-                    "day": "Daily",
-                    "week": "Weekly",
-                    "month": "Monthly",
-                    "total": "Total",
-                    "point": "Point-in-time"
+                    "day": "Günlük",
+                    "week": "Haftalık",
+                    "month": "Aylık",
+                    "total": "Toplam",
+                    "point": "Anlık"
                 }
             },
             "viewToggle": {
-                "label": "Goal catalog view",
-                "live": "Active",
-                "archived": "Archived"
+                "label": "Hedef listesi görünümü",
+                "live": "Etkin",
+                "archived": "Arşivlenenler"
             },
             "emptyArchived": {
-                "title": "No archived Goals",
-                "subtitle": "Goals you archive are hidden from the catalog but keep their history, and can be restored anytime."
+                "title": "Arşivlenmiş Hedef yok",
+                "subtitle": "Arşivlediğiniz Hedefler listede gizlenir ama geçmişlerini korur ve istediğiniz zaman geri yüklenebilir."
             }
         },
         "goalNew": {
-            "title": "New Goal",
-            "subtitle": "Define what done looks like: a measurable metric target, or a delivery checklist with no metric at all. New Goals start as a draft — activate from the detail page to begin scheduled evaluation.",
-            "backToGoals": "Back to Goals",
-            "created": "Goal created",
+            "title": "Yeni Hedef",
+            "subtitle": "İşin bittiğinin nasıl anlaşılacağını tanımlayın: ölçülebilir bir metrik için hedef değer veya hiç metrik içermeyen bir teslimat kontrol listesi. Yeni Hedefler taslak olarak başlar. Zamanlanmış değerlendirmeyi başlatmak için Hedefi ayrıntı sayfasından etkinleştirin.",
+            "backToGoals": "Hedeflere dön",
+            "created": "Hedef oluşturuldu",
             "sections": {
-                "metricSource": "Metric source",
-                "target": "Target",
-                "definitionOfDone": "Definition of Done",
-                "cadence": "Evaluation cadence"
+                "metricSource": "Metrik kaynağı",
+                "target": "Hedef değer",
+                "definitionOfDone": "Bitti Tanımı",
+                "cadence": "Değerlendirme sıklığı"
             },
             "fields": {
-                "title": "Title",
-                "titlePlaceholder": "e.g. Monthly Stripe income of $1,000",
-                "description": "Description",
-                "descriptionPlaceholder": "Optional context for this Goal",
-                "goalKind": "Goal kind",
-                "pluginId": "Provider plugin ID",
-                "metricId": "Metric ID",
-                "params": "Parameters (JSON)",
-                "paramsHint": "Optional provider-specific parameters as a JSON object (e.g. a currency filter).",
-                "paramsInvalid": "Parameters must be valid JSON.",
-                "paramsNotObject": "Parameters must be a JSON object.",
-                "comparator": "Direction",
-                "targetValue": "Target value",
-                "unit": "Unit",
-                "window": "Window",
-                "dodCriteria": "Criteria (one per line)",
-                "dodCriteriaPlaceholder": "API endpoint merged\nWeb form merged\nDocs updated",
-                "dodCriteriaHint": "Each line becomes one approved criterion. At least one is required; refine the list on the Goal page after creation.",
-                "deadline": "Deadline (optional)",
-                "checkFrequency": "Check frequency (minutes)",
-                "checkFrequencyHint": "Minimum {min} minutes; lower values are clamped."
+                "title": "Başlık",
+                "titlePlaceholder": "örn. Aylık $1,000 Stripe geliri",
+                "description": "Açıklama",
+                "descriptionPlaceholder": "Bu Hedef için isteğe bağlı bağlam",
+                "goalKind": "Hedef türü",
+                "pluginId": "Sağlayıcı eklentisinin kimliği",
+                "metricId": "Metrik kimliği",
+                "params": "Parametreler (JSON)",
+                "paramsHint": "JSON nesnesi olarak, sağlayıcıya özgü isteğe bağlı parametreler (örneğin para birimi filtresi).",
+                "paramsInvalid": "Parametreler geçerli JSON olmalıdır.",
+                "paramsNotObject": "Parametreler bir JSON nesnesi olmalıdır.",
+                "comparator": "Yön",
+                "targetValue": "Hedef değer",
+                "unit": "Birim",
+                "window": "Zaman aralığı",
+                "dodCriteria": "Kriterler (her satıra bir tane)",
+                "dodCriteriaPlaceholder": "API uç noktası birleştirildi\nWeb formu birleştirildi\nBelgeler güncellendi",
+                "dodCriteriaHint": "Her satır onaylı bir kriter olur. En az bir kriter gerekir. Listeyi, Hedefi oluşturduktan sonra Hedef sayfasında düzenleyebilirsiniz.",
+                "deadline": "Son tarih (isteğe bağlı)",
+                "checkFrequency": "Kontrol sıklığı (dakika)",
+                "checkFrequencyHint": "En az {min} dakika; daha düşük değerler bu sınıra yükseltilir."
             },
             "kinds": {
-                "metric": "Metric target",
-                "delivery": "Delivery"
+                "metric": "Metrik hedefi",
+                "delivery": "Teslimat"
             },
             "kindHints": {
-                "metric": "Reads a number from a metrics provider on a schedule and completes when the target is reached.",
-                "delivery": "No metric. Completes when every approved Definition-of-Done criterion is done or waived — for outcomes like \"ship feature X across three repos\"."
+                "metric": "Bir metrik sağlayıcısından zamanlamaya göre bir sayı okur ve hedef değere ulaşıldığında tamamlanır.",
+                "delivery": "Metrik yok. Onaylanmış her Bitti Tanımı kriteri tamamlandığında veya muaf tutulduğunda tamamlanır. “X özelliğini üç depoda yayınlamak” gibi sonuçlar içindir."
             },
             "comparators": {
-                "gte": "At least (grow to target)",
-                "lte": "At most (shrink to target)"
+                "gte": "En az (hedef değere kadar artır)",
+                "lte": "En fazla (hedef değere kadar azalt)"
             },
             "windows": {
-                "day": "Daily",
-                "week": "Weekly",
-                "month": "Monthly",
-                "total": "Total",
-                "point": "Point-in-time"
+                "day": "Günlük",
+                "week": "Haftalık",
+                "month": "Aylık",
+                "total": "Toplam",
+                "point": "Anlık"
             },
             "errors": {
-                "titleRequired": "Title is required.",
-                "metricSourceRequired": "Provider plugin ID and metric ID are required.",
-                "targetInvalid": "Target value must be a number.",
-                "unitRequired": "Unit is required.",
-                "dodRequired": "A delivery Goal needs at least one Definition-of-Done criterion.",
+                "titleRequired": "Başlık gerekli.",
+                "metricSourceRequired": "Sağlayıcı eklentisinin kimliği ve metrik kimliği gerekli.",
+                "targetInvalid": "Hedef değer bir sayı olmalıdır.",
+                "unitRequired": "Birim gerekli.",
+                "dodRequired": "Teslimat Hedefi için en az bir Bitti Tanımı kriteri gerekir.",
                 "dodTooLong": "En fazla 50 kriter, her biri en fazla 500 karakter.",
-                "deadlineInvalid": "Deadline is not a valid date.",
-                "createFailed": "Couldn't create the Goal. Please try again."
+                "deadlineInvalid": "Son tarih geçerli bir tarih değil.",
+                "createFailed": "Hedef oluşturulamadı. Lütfen tekrar deneyin."
             },
             "actions": {
-                "create": "Create Goal",
-                "cancel": "Cancel"
+                "create": "Hedef oluştur",
+                "cancel": "İptal"
             },
             "work": {
                 "label": "Work",
@@ -10917,256 +10917,256 @@
             }
         },
         "goalDetail": {
-            "backToGoals": "Back to Goals",
+            "backToGoals": "Hedeflere dön",
             "actions": {
-                "edit": "Edit",
-                "evaluateNow": "Evaluate now",
-                "activate": "Activate",
-                "pause": "Pause",
-                "delete": "Delete",
-                "archive": "Archive",
-                "unarchive": "Unarchive"
+                "edit": "Düzenle",
+                "evaluateNow": "Şimdi değerlendir",
+                "activate": "Etkinleştir",
+                "pause": "Duraklat",
+                "delete": "Sil",
+                "archive": "Arşivle",
+                "unarchive": "Arşivden çıkar"
             },
             "editDialog": {
-                "title": "Edit Goal",
+                "title": "Hedefi düzenle",
                 "description": "Başlığı ve açıklamayı değiştirin. Açıklama Markdown olarak kaydedilir: düzenleyiciyi seçmek için Zengin metin / Markdown anahtarını kullanın, boyutunu değiştirmek için kutuyu sürükleyin.",
-                "saved": "Goal updated"
+                "saved": "Hedef güncellendi"
             },
             "sections": {
-                "progress": "Progress",
-                "details": "Details",
-                "outcome": "Outcome",
-                "limits": "Budget & limits"
+                "progress": "İlerleme",
+                "details": "Ayrıntılar",
+                "outcome": "Sonuç",
+                "limits": "Bütçe ve sınırlar"
             },
             "progress": {
-                "current": "Current",
-                "target": "Target",
-                "noSamples": "No observations yet. Activate the Goal or run an evaluation to start collecting samples.",
-                "deliveryHint": "This is a delivery Goal — there is no metric to chart. Progress is the Definition of Done: the Goal completes when every approved criterion is done or waived.",
-                "sampleCount": "{count} observations"
+                "current": "Güncel",
+                "target": "Hedef değer",
+                "noSamples": "Henüz ölçüm yok. Ölçüm toplamaya başlamak için Hedefi etkinleştirin veya bir değerlendirme çalıştırın.",
+                "deliveryHint": "Bu bir teslimat Hedefi, bu yüzden grafiği çizilecek bir metrik yok. İlerlemeyi Bitti Tanımı gösterir: onaylanmış her kriter tamamlandığında veya muaf tutulduğunda Hedef tamamlanır.",
+                "sampleCount": "{count} ölçüm"
             },
             "comparator": {
-                "gte": "At least",
-                "lte": "At most"
+                "gte": "En az",
+                "lte": "En fazla"
             },
             "window": {
-                "day": "Daily",
-                "week": "Weekly",
-                "month": "Monthly",
-                "total": "Total",
-                "point": "Point-in-time"
+                "day": "Günlük",
+                "week": "Haftalık",
+                "month": "Aylık",
+                "total": "Toplam",
+                "point": "Anlık"
             },
             "details": {
-                "kind": "Kind",
-                "plugin": "Provider",
-                "metric": "Metric",
-                "window": "Window",
-                "baseline": "Baseline",
-                "checkFrequency": "Check frequency",
-                "minutes": "{count} min",
-                "nextCheck": "Next check",
-                "deadline": "Deadline",
-                "noDeadline": "Open-ended",
-                "lastObserved": "Last observed"
+                "kind": "Tür",
+                "plugin": "Sağlayıcı",
+                "metric": "Metrik",
+                "window": "Zaman aralığı",
+                "baseline": "Başlangıç değeri",
+                "checkFrequency": "Kontrol sıklığı",
+                "minutes": "{count} dk",
+                "nextCheck": "Sonraki kontrol",
+                "deadline": "Son tarih",
+                "noDeadline": "Süresiz",
+                "lastObserved": "Son ölçüm"
             },
             "outcome": {
-                "hint": "How this Goal ended. Auto-set by evaluation, and always overridable by you.",
-                "overrideLabel": "Override outcome",
-                "overrideNote": "Setting an outcome completes the Goal; clearing it re-opens the outcome.",
-                "none": "None"
+                "hint": "Bu Hedefin nasıl sonuçlandığı. Değerlendirme tarafından otomatik belirlenir ve istediğiniz zaman değiştirebilirsiniz.",
+                "overrideLabel": "Sonucu değiştir",
+                "overrideNote": "Bir sonuç belirlemek Hedefi tamamlar; sonucu temizlemek onu yeniden açar.",
+                "none": "Yok"
             },
             "outcomes": {
-                "achieved": "Achieved",
-                "missed": "Missed",
-                "abandoned": "Abandoned"
+                "achieved": "Ulaşıldı",
+                "missed": "Ulaşılamadı",
+                "abandoned": "Vazgeçildi"
             },
             "toasts": {
-                "activated": "Goal activated",
-                "paused": "Goal paused",
-                "lifecycleError": "Couldn't update the Goal.",
-                "evaluated": "Evaluation complete",
-                "evaluateError": "Couldn't evaluate the Goal.",
-                "outcomeSaved": "Outcome updated",
-                "outcomeError": "Couldn't update the outcome.",
-                "deleted": "Goal deleted",
-                "deleteError": "Couldn't delete the Goal.",
-                "loopStarted": "Loop started",
-                "loopPaused": "Loop paused",
-                "loopCancelled": "Loop cancelled",
-                "advanced": "Orchestrator ran",
-                "restarted": "Session restarted",
-                "nudged": "Nudge delivered",
-                "archived": "Goal archived",
-                "unarchived": "Goal restored",
-                "loopError": "Couldn't run that loop action."
+                "activated": "Hedef etkinleştirildi",
+                "paused": "Hedef duraklatıldı",
+                "lifecycleError": "Hedef güncellenemedi.",
+                "evaluated": "Değerlendirme tamamlandı",
+                "evaluateError": "Hedef değerlendirilemedi.",
+                "outcomeSaved": "Sonuç güncellendi",
+                "outcomeError": "Sonuç güncellenemedi.",
+                "deleted": "Hedef silindi",
+                "deleteError": "Hedef silinemedi.",
+                "loopStarted": "Döngü başlatıldı",
+                "loopPaused": "Döngü duraklatıldı",
+                "loopCancelled": "Döngü iptal edildi",
+                "advanced": "Orkestratör çalıştı",
+                "restarted": "Oturum yeniden başlatıldı",
+                "nudged": "Dürtme iletildi",
+                "archived": "Hedef arşivlendi",
+                "unarchived": "Hedef geri yüklendi",
+                "loopError": "Bu döngü işlemi yapılamadı."
             },
             "confirm": {
-                "delete": "Delete this Goal? Its observation history and Mission links will be removed. This cannot be undone.",
-                "cancelLoop": "Cancel this Goal loop? The in-flight session is cancelled too. The Goal itself and its history are kept."
+                "delete": "Bu Hedef silinsin mi? Ölçüm geçmişi ve Misyon bağlantıları kaldırılacak. Bu işlem geri alınamaz.",
+                "cancelLoop": "Bu Hedefin döngüsü iptal edilsin mi? Devam eden oturum da iptal edilir. Hedefin kendisi ve geçmişi korunur."
             },
             "tabs": {
-                "label": "Goal detail sections",
-                "dod": "Definition of Done",
-                "progress": "Progress log",
-                "sessions": "Sessions",
-                "orchestrator": "Orchestrator",
-                "results": "Results"
+                "label": "Hedef ayrıntı bölümleri",
+                "dod": "Bitti Tanımı",
+                "progress": "İlerleme günlüğü",
+                "sessions": "Oturumlar",
+                "orchestrator": "Orkestratör",
+                "results": "Sonuçlar"
             },
             "loop": {
-                "archived": "Archived",
-                "iteration": "Iteration {n}",
-                "spent": "Spent {spent} of {cap}",
-                "uncapped": "No limit",
-                "nudgeLabel": "Steer the running session",
-                "nudgePlaceholder": "Focus on the pricing page copy first…",
-                "sendNudge": "Send nudge",
-                "cancelNudge": "Cancel",
+                "archived": "Arşivlendi",
+                "iteration": "Yineleme {n}",
+                "spent": "Harcanan: {spent}, sınır: {cap}",
+                "uncapped": "Sınırsız",
+                "nudgeLabel": "Çalışan oturumu yönlendirin",
+                "nudgePlaceholder": "Önce fiyatlandırma sayfasının metnine odaklan…",
+                "sendNudge": "Dürtme gönder",
+                "cancelNudge": "İptal",
                 "statuses": {
-                    "running": "Loop running",
-                    "paused": "Loop paused",
-                    "done": "Loop done",
-                    "cancelled": "Loop cancelled",
-                    "stuck": "Loop stuck"
+                    "running": "Döngü çalışıyor",
+                    "paused": "Döngü duraklatıldı",
+                    "done": "Döngü tamamlandı",
+                    "cancelled": "Döngü iptal edildi",
+                    "stuck": "Döngü takıldı"
                 },
                 "actions": {
-                    "start": "Start loop",
-                    "advance": "Advance now",
-                    "nudge": "Nudge",
-                    "pause": "Pause loop",
-                    "restart": "Restart session",
-                    "cancel": "Cancel loop",
-                    "adjustLimits": "Adjust limits"
+                    "start": "Döngüyü başlat",
+                    "advance": "Şimdi ilerlet",
+                    "nudge": "Dürt",
+                    "pause": "Döngüyü duraklat",
+                    "restart": "Oturumu yeniden başlat",
+                    "cancel": "Döngüyü iptal et",
+                    "adjustLimits": "Sınırları ayarla"
                 }
             },
             "dod": {
-                "title": "Definition of Done",
-                "hint": "The checklist that decides when this Goal is finished. The orchestrator stops the loop once every criterion is done or waived.",
-                "rollup": "{done} done · {waived} waived · {open} open",
-                "rollupProposed": "{count} awaiting approval",
-                "empty": "No criteria yet. Add the first one to tell the orchestrator what finished looks like.",
-                "add": "Add",
-                "addLabel": "New criterion",
-                "addPlaceholder": "Pricing page ships with three tiers",
-                "atCap": "This Goal has reached the maximum of {max} criteria.",
-                "approve": "Approve",
-                "approveAll": "Approve all",
-                "proposalBanner": "A planning run proposed {count} criteria. They do not count toward completion until you approve them.",
-                "markDone": "Mark done",
-                "waive": "Waive",
-                "reopen": "Reopen",
-                "remove": "Remove",
-                "edit": "Edit",
-                "editLabel": "Criterion text",
-                "save": "Save",
-                "confirmRemove": "Remove this criterion from the Definition of Done?",
-                "confirmWaive": "Waive it",
-                "cancel": "Cancel",
-                "waiveNotePlaceholder": "Why does this no longer apply?",
-                "awaitingApproval": "awaiting approval",
-                "evidenceLabel": "Evidence",
-                "noteLabel": "Note",
+                "title": "Bitti Tanımı",
+                "hint": "Bu Hedefin ne zaman bittiğini belirleyen kontrol listesi. Tüm kriterler tamamlandığında veya muaf tutulduğunda orkestratör döngüyü durdurur.",
+                "rollup": "{done} tamamlandı · {waived} muaf · {open} açık",
+                "rollupProposed": "{count} onay bekliyor",
+                "empty": "Henüz kriter yok. Orkestratöre işin ne zaman bitmiş sayılacağını göstermek için ilk kriteri ekleyin.",
+                "add": "Ekle",
+                "addLabel": "Yeni kriter",
+                "addPlaceholder": "Fiyatlandırma sayfası üç paketle yayında",
+                "atCap": "Bu Hedef, en fazla {max} kriter sınırına ulaştı.",
+                "approve": "Onayla",
+                "approveAll": "Tümünü onayla",
+                "proposalBanner": "Bir planlama çalıştırması {count} kriter önerdi. Siz onaylayana kadar bunlar tamamlanmaya sayılmaz.",
+                "markDone": "Tamamlandı olarak işaretle",
+                "waive": "Muaf tut",
+                "reopen": "Yeniden aç",
+                "remove": "Kaldır",
+                "edit": "Düzenle",
+                "editLabel": "Kriter metni",
+                "save": "Kaydet",
+                "confirmRemove": "Bu kriter Bitti Tanımından kaldırılsın mı?",
+                "confirmWaive": "Muaf tut",
+                "cancel": "İptal",
+                "waiveNotePlaceholder": "Bu neden artık geçerli değil?",
+                "awaitingApproval": "onay bekliyor",
+                "evidenceLabel": "Kanıt",
+                "noteLabel": "Not",
                 "statuses": {
-                    "open": "Open",
-                    "done": "Done",
-                    "waived": "Waived"
+                    "open": "Açık",
+                    "done": "Tamamlandı",
+                    "waived": "Muaf"
                 },
                 "bySource": {
-                    "planner": "proposed by a planning run"
+                    "planner": "bir planlama çalıştırması önerdi"
                 },
                 "toasts": {
-                    "added": "Criterion added",
-                    "removed": "Criterion removed",
-                    "statusSaved": "Criterion updated",
-                    "waived": "Criterion waived",
-                    "approved": "Criteria approved",
-                    "error": "Couldn't update the Definition of Done."
+                    "added": "Kriter eklendi",
+                    "removed": "Kriter kaldırıldı",
+                    "statusSaved": "Kriter güncellendi",
+                    "waived": "Kriter muaf tutuldu",
+                    "approved": "Kriterler onaylandı",
+                    "error": "Bitti Tanımı güncellenemedi."
                 }
             },
             "limits": {
-                "title": "Adjust limits",
-                "description": "Budgets and routing hints for this Goal. Leave a field empty to remove that ceiling entirely.",
-                "save": "Save limits",
-                "cancel": "Cancel",
-                "clearHint": "An empty field means \"no limit\". Changes apply to the next iteration.",
-                "spentToDate": "Spent to date",
+                "title": "Sınırları ayarla",
+                "description": "Bu Hedef için bütçeler ve yönlendirme önerileri. Bir sınırı tamamen kaldırmak için alanını boş bırakın.",
+                "save": "Sınırları kaydet",
+                "cancel": "İptal",
+                "clearHint": "Boş alan “sınırsız” anlamına gelir. Değişiklikler bir sonraki yinelemede geçerli olur.",
+                "spentToDate": "Bugüne kadar harcanan",
                 "fields": {
-                    "spendCap": "Spend cap (USD)",
-                    "spendCapHelp": "Total spend across every iteration of this Goal.",
-                    "wallClock": "Wall-clock limit (hours)",
-                    "wallClockHelp": "Measured from when the loop first started.",
-                    "stuckThreshold": "Stuck after (iterations)",
-                    "stuckThresholdHelp": "Iterations with no Definition-of-Done progress before the loop stops.",
-                    "maxConcurrentIterations": "Concurrent iterations",
-                    "maxConcurrentIterationsHelp": "How many iterations run at once (1-10). Leave empty for one at a time. Raise it only for a Goal whose iterations do not share a branch.",
-                    "sessionBudget": "Session budget (minutes)",
-                    "sessionBudgetHelp": "Advisory runtime budget handed to the routed agent.",
-                    "gracePeriod": "Grace period (minutes)",
-                    "gracePeriodHelp": "Extra time a running session gets after the wall-clock limit, so it can land.",
-                    "executionTarget": "Execution target",
-                    "executionTargetDefault": "Platform default",
-                    "executionTargetHelp": "Advisory hint recorded on every dispatch.",
-                    "plannerModel": "Planner model hint",
-                    "plannerModelHelp": "Free text; passed through to planning runs.",
-                    "workerModel": "Worker model hint",
-                    "workerModelHelp": "Free text; passed through to iteration runs.",
-                    "assignedAgent": "Pinned agent",
-                    "assignedAgentNone": "No pin (round-robin)",
-                    "assignedAgentHelp": "Routing always picks this agent. Without a pin the router round-robins over the agents that have already worked this Goal — and, for a brand-new Goal, over the eligible agents in its scope — so the loop can start without one.",
+                    "spendCap": "Harcama limiti (USD)",
+                    "spendCapHelp": "Bu Hedefin tüm yinelemelerindeki toplam harcama.",
+                    "wallClock": "Gerçek süre sınırı (saat)",
+                    "wallClockHelp": "Döngünün ilk başladığı andan itibaren ölçülür.",
+                    "stuckThreshold": "Takıldı sayılma eşiği (yineleme)",
+                    "stuckThresholdHelp": "Bitti Tanımında ilerleme olmadan geçen kaç yinelemeden sonra döngünün duracağı.",
+                    "maxConcurrentIterations": "Eş zamanlı yineleme",
+                    "maxConcurrentIterationsHelp": "Aynı anda kaç yinelemenin çalışacağı (1-10). Teker teker çalışmaları için boş bırakın. Yalnızca yinelemeleri aynı dalı paylaşmayan bir Hedef için artırın.",
+                    "sessionBudget": "Oturum bütçesi (dakika)",
+                    "sessionBudgetHelp": "Seçilen ajana iletilen, bağlayıcı olmayan çalışma süresi bütçesi.",
+                    "gracePeriod": "Ek süre (dakika)",
+                    "gracePeriodHelp": "Gerçek süre sınırından sonra çalışan oturuma tanınan ek zaman. Oturum böylece işini düzgün bitirebilir.",
+                    "executionTarget": "Yürütme yeri",
+                    "executionTargetDefault": "Platform varsayılanı",
+                    "executionTargetHelp": "Her gönderimde kaydedilen, bağlayıcı olmayan bir öneri.",
+                    "plannerModel": "Planlayıcı için önerilen model",
+                    "plannerModelHelp": "Serbest metin; planlama çalıştırmalarına iletilir.",
+                    "workerModel": "İşleyici için önerilen model",
+                    "workerModelHelp": "Serbest metin; yineleme çalıştırmalarına iletilir.",
+                    "assignedAgent": "Sabitlenen ajan",
+                    "assignedAgentNone": "Sabitleme yok (sırayla)",
+                    "assignedAgentHelp": "Yönlendirme her zaman bu ajanı seçer. Sabitleme yoksa yönlendirici, bu Hedef üzerinde daha önce çalışmış ajanlar arasında, yepyeni bir Hedefte ise kapsamındaki uygun ajanlar arasında sırayla seçim yapar. Bu sayede döngü, sabitlenmiş bir ajan olmadan da başlayabilir.",
                     "assignedAgentDeleted": "Silinmiş ajan",
                     "assignedAgentDeletedHelp": "Sabitlenen ajan silinmiş ya da artık kullanılamıyor, bu yüzden bu işi hiçbir ajan üstlenmiyor. Başka bir ajan seçin ya da sabitlemeyi kaldırın."
                 },
                 "executionTargets": {
-                    "cloud": "Cloud",
-                    "local-runner": "Local runner"
+                    "cloud": "Bulut",
+                    "local-runner": "Yerel çalıştırıcı"
                 },
                 "errors": {
-                    "spendCap": "Spend cap must be a non-negative amount."
+                    "spendCap": "Harcama limiti negatif bir tutar olamaz."
                 },
                 "toasts": {
-                    "saved": "Limits saved",
-                    "error": "Couldn't save the limits."
+                    "saved": "Sınırlar kaydedildi",
+                    "error": "Sınırlar kaydedilemedi."
                 }
             },
             "orchestrator": {
-                "empty": "No routing decisions yet",
-                "emptyHint": "Once the loop runs, every routing decision, dispatch, nudge and limit lands here with the reasoning behind it.",
-                "iteration": "iteration {n}",
-                "openTask": "Open session task",
+                "empty": "Henüz yönlendirme kararı yok",
+                "emptyHint": "Döngü çalıştığında her yönlendirme kararı, gönderim, dürtme ve sınır, gerekçesiyle birlikte burada görünür.",
+                "iteration": "yineleme {n}",
+                "openTask": "Oturum görevini aç",
                 "kinds": {
-                    "route": "Route",
-                    "dispatch": "Dispatch",
-                    "complete": "Complete",
-                    "limit": "Limit",
-                    "nudge": "Nudge",
-                    "control": "Control",
-                    "dod": "DoD"
+                    "route": "Yönlendirme",
+                    "dispatch": "Gönderim",
+                    "complete": "Tamamlama",
+                    "limit": "Sınır",
+                    "nudge": "Dürtme",
+                    "control": "Kontrol",
+                    "dod": "Kriterler"
                 }
             },
             "sessions": {
-                "empty": "No sessions yet",
-                "emptyHint": "Each loop iteration creates a session task assigned to the routed agent. They appear here.",
+                "empty": "Henüz oturum yok",
+                "emptyHint": "Her döngü yinelemesi, seçilen ajana atanmış bir oturum görevi oluşturur. Bu görevler burada görünür.",
                 "columns": {
-                    "iteration": "Iteration",
-                    "task": "Session task",
-                    "runStatus": "Run",
-                    "started": "Started",
-                    "duration": "Duration",
-                    "cost": "Cost"
+                    "iteration": "Yineleme",
+                    "task": "Oturum görevi",
+                    "runStatus": "Çalıştırma",
+                    "started": "Başlangıç",
+                    "duration": "Süre",
+                    "cost": "Maliyet"
                 },
                 "runStatuses": {
-                    "queued": "Queued",
-                    "running": "Running",
-                    "completed": "Completed",
-                    "failed": "Failed",
-                    "cancelled": "Cancelled"
+                    "queued": "Sırada",
+                    "running": "Çalışıyor",
+                    "completed": "Tamamlandı",
+                    "failed": "Başarısız",
+                    "cancelled": "İptal edildi"
                 }
             },
             "results": {
-                "title": "Latest session summary",
-                "titleWithIteration": "Latest session summary — iteration {n}",
-                "empty": "No session summary yet",
-                "emptyHint": "The summary of the most recent finished session appears here.",
-                "cost": "Cost"
+                "title": "En son oturum özeti",
+                "titleWithIteration": "En son oturum özeti: yineleme {n}",
+                "empty": "Henüz oturum özeti yok",
+                "emptyHint": "En son tamamlanan oturumun özeti burada görünür.",
+                "cost": "Maliyet"
             },
             "work": {
                 "title": "Work",

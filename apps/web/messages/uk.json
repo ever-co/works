@@ -10781,134 +10781,134 @@
             }
         },
         "goalsPage": {
-            "title": "Goals",
-            "subtitle": "Measurable targets evaluated automatically against your metrics providers. Each Goal tracks a live metric toward a target — open one to see its progress, run a check, or set an outcome.",
-            "newGoal": "New Goal",
+            "title": "Цілі",
+            "subtitle": "Вимірювані цілі, які автоматично перевіряються за даними ваших постачальників показників. Кожна ціль відстежує актуальний показник на шляху до цільового значення. Відкрийте ціль, щоб переглянути прогрес, запустити перевірку або задати результат.",
+            "newGoal": "Нова ціль",
             "statuses": {
-                "draft": "Draft",
-                "active": "Active",
-                "paused": "Paused",
-                "completed": "Completed"
+                "draft": "Чернетка",
+                "active": "Активна",
+                "paused": "Призупинена",
+                "completed": "Завершена"
             },
             "outcomes": {
-                "achieved": "Achieved",
-                "missed": "Missed",
-                "abandoned": "Abandoned"
+                "achieved": "Досягнута",
+                "missed": "Не досягнута",
+                "abandoned": "Припинена"
             },
             "kinds": {
-                "metric": "Metric",
-                "delivery": "Delivery"
+                "metric": "Показник",
+                "delivery": "Реалізація"
             },
             "filterBar": {
-                "status": "Status",
-                "anyStatus": "Any status",
-                "apply": "Apply",
-                "reset": "Reset"
+                "status": "Статус",
+                "anyStatus": "Будь-який статус",
+                "apply": "Застосувати",
+                "reset": "Скинути"
             },
             "loadError": {
-                "title": "Could not load Goals."
+                "title": "Не вдалося завантажити цілі."
             },
             "empty": {
-                "title": "No Goals yet.",
-                "subtitle": "Create a Goal to track a business metric toward a target — income, signups, churn, error rate — evaluated automatically on a schedule."
+                "title": "Цілей ще немає.",
+                "subtitle": "Створіть ціль, щоб відстежувати бізнес-показник на шляху до цільового значення: дохід, реєстрації, відтік, частку помилок. Він перевіряється автоматично за розкладом."
             },
             "pagination": {
-                "showing": "Showing {from}-{to}",
-                "noResults": "No results on this page",
-                "previous": "Previous",
-                "next": "Next"
+                "showing": "Показано {from}-{to}",
+                "noResults": "На цій сторінці немає результатів",
+                "previous": "Назад",
+                "next": "Далі"
             },
             "card": {
                 "comparator": {
-                    "gte": "At least",
-                    "lte": "At most"
+                    "gte": "Не менше",
+                    "lte": "Не більше"
                 },
-                "nextCheckPrefix": "Next check:",
-                "windowPrefix": "Window:",
+                "nextCheckPrefix": "Наступна перевірка:",
+                "windowPrefix": "Період:",
                 "window": {
-                    "day": "Daily",
-                    "week": "Weekly",
-                    "month": "Monthly",
-                    "total": "Total",
-                    "point": "Point-in-time"
+                    "day": "За день",
+                    "week": "За тиждень",
+                    "month": "За місяць",
+                    "total": "За весь час",
+                    "point": "На момент перевірки"
                 }
             },
             "viewToggle": {
-                "label": "Goal catalog view",
-                "live": "Active",
-                "archived": "Archived"
+                "label": "Вигляд каталогу цілей",
+                "live": "Активні",
+                "archived": "Архів"
             },
             "emptyArchived": {
-                "title": "No archived Goals",
-                "subtitle": "Goals you archive are hidden from the catalog but keep their history, and can be restored anytime."
+                "title": "Архівованих цілей немає",
+                "subtitle": "Архівовані цілі приховано з каталогу, але вони зберігають історію, і їх можна відновити будь-коли."
             }
         },
         "goalNew": {
-            "title": "New Goal",
-            "subtitle": "Define what done looks like: a measurable metric target, or a delivery checklist with no metric at all. New Goals start as a draft — activate from the detail page to begin scheduled evaluation.",
-            "backToGoals": "Back to Goals",
-            "created": "Goal created",
+            "title": "Нова ціль",
+            "subtitle": "Визначте, що вважати готовим: вимірюване цільове значення показника або чекліст реалізації взагалі без показника. Нові цілі створюються як чернетки. Активуйте ціль на її сторінці, щоб почати перевірки за розкладом.",
+            "backToGoals": "Назад до цілей",
+            "created": "Ціль створено",
             "sections": {
-                "metricSource": "Metric source",
-                "target": "Target",
-                "definitionOfDone": "Definition of Done",
-                "cadence": "Evaluation cadence"
+                "metricSource": "Джерело показника",
+                "target": "Цільове значення",
+                "definitionOfDone": "Критерії готовності",
+                "cadence": "Періодичність перевірки"
             },
             "fields": {
-                "title": "Title",
-                "titlePlaceholder": "e.g. Monthly Stripe income of $1,000",
-                "description": "Description",
-                "descriptionPlaceholder": "Optional context for this Goal",
-                "goalKind": "Goal kind",
-                "pluginId": "Provider plugin ID",
-                "metricId": "Metric ID",
-                "params": "Parameters (JSON)",
-                "paramsHint": "Optional provider-specific parameters as a JSON object (e.g. a currency filter).",
-                "paramsInvalid": "Parameters must be valid JSON.",
-                "paramsNotObject": "Parameters must be a JSON object.",
-                "comparator": "Direction",
-                "targetValue": "Target value",
-                "unit": "Unit",
-                "window": "Window",
-                "dodCriteria": "Criteria (one per line)",
-                "dodCriteriaPlaceholder": "API endpoint merged\nWeb form merged\nDocs updated",
-                "dodCriteriaHint": "Each line becomes one approved criterion. At least one is required; refine the list on the Goal page after creation.",
-                "deadline": "Deadline (optional)",
-                "checkFrequency": "Check frequency (minutes)",
-                "checkFrequencyHint": "Minimum {min} minutes; lower values are clamped."
+                "title": "Назва",
+                "titlePlaceholder": "напр. Щомісячний дохід у Stripe: 1000 $",
+                "description": "Опис",
+                "descriptionPlaceholder": "Необов’язковий контекст для цієї цілі",
+                "goalKind": "Тип цілі",
+                "pluginId": "ID плагіна постачальника",
+                "metricId": "ID показника",
+                "params": "Параметри (JSON)",
+                "paramsHint": "Необов’язкові параметри конкретного постачальника у вигляді об’єкта JSON (напр. фільтр за валютою).",
+                "paramsInvalid": "Параметри мають бути коректним JSON.",
+                "paramsNotObject": "Параметри мають бути об’єктом JSON.",
+                "comparator": "Напрямок",
+                "targetValue": "Цільове значення",
+                "unit": "Одиниця виміру",
+                "window": "Період",
+                "dodCriteria": "Критерії (по одному в рядку)",
+                "dodCriteriaPlaceholder": "Ендпоінт API злито\nВебформу злито\nДокументацію оновлено",
+                "dodCriteriaHint": "Кожен рядок стане одним затвердженим критерієм. Потрібен щонайменше один. Після створення список можна уточнити на сторінці цілі.",
+                "deadline": "Термін (необов’язково)",
+                "checkFrequency": "Частота перевірки (хвилини)",
+                "checkFrequencyHint": "Мінімум у хвилинах: {min}. Менші значення підвищуються до мінімуму."
             },
             "kinds": {
-                "metric": "Metric target",
-                "delivery": "Delivery"
+                "metric": "Цільове значення показника",
+                "delivery": "Реалізація"
             },
             "kindHints": {
-                "metric": "Reads a number from a metrics provider on a schedule and completes when the target is reached.",
-                "delivery": "No metric. Completes when every approved Definition-of-Done criterion is done or waived — for outcomes like \"ship feature X across three repos\"."
+                "metric": "За розкладом зчитує число в постачальника показників і завершується, коли цільове значення досягнуто.",
+                "delivery": "Без показника. Завершується, коли кожен затверджений критерій готовності виконано або він більше не потрібен. Підходить для результатів на кшталт «випустити функцію X у трьох репозиторіях»."
             },
             "comparators": {
-                "gte": "At least (grow to target)",
-                "lte": "At most (shrink to target)"
+                "gte": "Не менше (зростання до цільового значення)",
+                "lte": "Не більше (зниження до цільового значення)"
             },
             "windows": {
-                "day": "Daily",
-                "week": "Weekly",
-                "month": "Monthly",
-                "total": "Total",
-                "point": "Point-in-time"
+                "day": "За день",
+                "week": "За тиждень",
+                "month": "За місяць",
+                "total": "За весь час",
+                "point": "На момент перевірки"
             },
             "errors": {
-                "titleRequired": "Title is required.",
-                "metricSourceRequired": "Provider plugin ID and metric ID are required.",
-                "targetInvalid": "Target value must be a number.",
-                "unitRequired": "Unit is required.",
-                "dodRequired": "A delivery Goal needs at least one Definition-of-Done criterion.",
+                "titleRequired": "Назва обов’язкова.",
+                "metricSourceRequired": "Потрібно вказати ID плагіна постачальника та ID показника.",
+                "targetInvalid": "Цільове значення має бути числом.",
+                "unitRequired": "Одиниця виміру обов’язкова.",
+                "dodRequired": "Для цілі типу «Реалізація» потрібен щонайменше один критерій готовності.",
                 "dodTooLong": "Не більше 50 критеріїв, кожен — до 500 символів.",
-                "deadlineInvalid": "Deadline is not a valid date.",
-                "createFailed": "Couldn't create the Goal. Please try again."
+                "deadlineInvalid": "Термін не є дійсною датою.",
+                "createFailed": "Не вдалося створити ціль. Спробуйте ще раз."
             },
             "actions": {
-                "create": "Create Goal",
-                "cancel": "Cancel"
+                "create": "Створити ціль",
+                "cancel": "Скасувати"
             },
             "work": {
                 "label": "Work",
@@ -10917,256 +10917,256 @@
             }
         },
         "goalDetail": {
-            "backToGoals": "Back to Goals",
+            "backToGoals": "Назад до цілей",
             "actions": {
-                "edit": "Edit",
-                "evaluateNow": "Evaluate now",
-                "activate": "Activate",
-                "pause": "Pause",
-                "delete": "Delete",
-                "archive": "Archive",
-                "unarchive": "Unarchive"
+                "edit": "Редагувати",
+                "evaluateNow": "Перевірити зараз",
+                "activate": "Активувати",
+                "pause": "Призупинити",
+                "delete": "Видалити",
+                "archive": "Архівувати",
+                "unarchive": "Розархівувати"
             },
             "editDialog": {
-                "title": "Edit Goal",
+                "title": "Редагувати ціль",
                 "description": "Змініть заголовок і опис. Опис зберігається як Markdown: перемикач «Форматований текст / Markdown» обирає редактор, а перетягування поля змінює його розмір.",
-                "saved": "Goal updated"
+                "saved": "Ціль оновлено"
             },
             "sections": {
-                "progress": "Progress",
-                "details": "Details",
-                "outcome": "Outcome",
-                "limits": "Budget & limits"
+                "progress": "Прогрес",
+                "details": "Деталі",
+                "outcome": "Результат",
+                "limits": "Бюджет і ліміти"
             },
             "progress": {
-                "current": "Current",
-                "target": "Target",
-                "noSamples": "No observations yet. Activate the Goal or run an evaluation to start collecting samples.",
-                "deliveryHint": "This is a delivery Goal — there is no metric to chart. Progress is the Definition of Done: the Goal completes when every approved criterion is done or waived.",
-                "sampleCount": "{count} observations"
+                "current": "Поточне значення",
+                "target": "Цільове значення",
+                "noSamples": "Вимірювань ще немає. Активуйте ціль або запустіть перевірку, щоб почати збирати вимірювання.",
+                "deliveryHint": "Це ціль типу «Реалізація», тому показника для графіка немає. Прогрес визначають критерії готовності: ціль завершується, коли кожен затверджений критерій виконано або він більше не потрібен.",
+                "sampleCount": "Вимірювань: {count}"
             },
             "comparator": {
-                "gte": "At least",
-                "lte": "At most"
+                "gte": "Не менше",
+                "lte": "Не більше"
             },
             "window": {
-                "day": "Daily",
-                "week": "Weekly",
-                "month": "Monthly",
-                "total": "Total",
-                "point": "Point-in-time"
+                "day": "За день",
+                "week": "За тиждень",
+                "month": "За місяць",
+                "total": "За весь час",
+                "point": "На момент перевірки"
             },
             "details": {
-                "kind": "Kind",
-                "plugin": "Provider",
-                "metric": "Metric",
-                "window": "Window",
-                "baseline": "Baseline",
-                "checkFrequency": "Check frequency",
-                "minutes": "{count} min",
-                "nextCheck": "Next check",
-                "deadline": "Deadline",
-                "noDeadline": "Open-ended",
-                "lastObserved": "Last observed"
+                "kind": "Тип",
+                "plugin": "Постачальник",
+                "metric": "Показник",
+                "window": "Період",
+                "baseline": "Початкове значення",
+                "checkFrequency": "Частота перевірки",
+                "minutes": "{count} хв",
+                "nextCheck": "Наступна перевірка",
+                "deadline": "Термін",
+                "noDeadline": "Без терміну",
+                "lastObserved": "Останнє вимірювання"
             },
             "outcome": {
-                "hint": "How this Goal ended. Auto-set by evaluation, and always overridable by you.",
-                "overrideLabel": "Override outcome",
-                "overrideNote": "Setting an outcome completes the Goal; clearing it re-opens the outcome.",
-                "none": "None"
+                "hint": "Чим завершилася ця ціль. Результат задається автоматично під час перевірки, і ви завжди можете його змінити.",
+                "overrideLabel": "Задати результат вручну",
+                "overrideNote": "Якщо задати результат, ціль завершується. Якщо його прибрати, результат знову відкритий.",
+                "none": "Немає"
             },
             "outcomes": {
-                "achieved": "Achieved",
-                "missed": "Missed",
-                "abandoned": "Abandoned"
+                "achieved": "Досягнута",
+                "missed": "Не досягнута",
+                "abandoned": "Припинена"
             },
             "toasts": {
-                "activated": "Goal activated",
-                "paused": "Goal paused",
-                "lifecycleError": "Couldn't update the Goal.",
-                "evaluated": "Evaluation complete",
-                "evaluateError": "Couldn't evaluate the Goal.",
-                "outcomeSaved": "Outcome updated",
-                "outcomeError": "Couldn't update the outcome.",
-                "deleted": "Goal deleted",
-                "deleteError": "Couldn't delete the Goal.",
-                "loopStarted": "Loop started",
-                "loopPaused": "Loop paused",
-                "loopCancelled": "Loop cancelled",
-                "advanced": "Orchestrator ran",
-                "restarted": "Session restarted",
-                "nudged": "Nudge delivered",
-                "archived": "Goal archived",
-                "unarchived": "Goal restored",
-                "loopError": "Couldn't run that loop action."
+                "activated": "Ціль активовано",
+                "paused": "Ціль призупинено",
+                "lifecycleError": "Не вдалося оновити ціль.",
+                "evaluated": "Перевірку завершено",
+                "evaluateError": "Не вдалося перевірити ціль.",
+                "outcomeSaved": "Результат оновлено",
+                "outcomeError": "Не вдалося оновити результат.",
+                "deleted": "Ціль видалено",
+                "deleteError": "Не вдалося видалити ціль.",
+                "loopStarted": "Цикл запущено",
+                "loopPaused": "Цикл призупинено",
+                "loopCancelled": "Цикл скасовано",
+                "advanced": "Крок оркестратора виконано",
+                "restarted": "Сеанс перезапущено",
+                "nudged": "Підказку доставлено",
+                "archived": "Ціль архівовано",
+                "unarchived": "Ціль відновлено",
+                "loopError": "Не вдалося виконати цю дію з циклом."
             },
             "confirm": {
-                "delete": "Delete this Goal? Its observation history and Mission links will be removed. This cannot be undone.",
-                "cancelLoop": "Cancel this Goal loop? The in-flight session is cancelled too. The Goal itself and its history are kept."
+                "delete": "Видалити цю ціль? Історію її вимірювань і зв’язки з місіями буде видалено. Цю дію не можна скасувати.",
+                "cancelLoop": "Скасувати цикл цієї цілі? Поточний сеанс теж буде скасовано. Сама ціль та її історія збережуться."
             },
             "tabs": {
-                "label": "Goal detail sections",
-                "dod": "Definition of Done",
-                "progress": "Progress log",
-                "sessions": "Sessions",
-                "orchestrator": "Orchestrator",
-                "results": "Results"
+                "label": "Розділи сторінки цілі",
+                "dod": "Критерії готовності",
+                "progress": "Журнал прогресу",
+                "sessions": "Сеанси",
+                "orchestrator": "Оркестратор",
+                "results": "Результати"
             },
             "loop": {
-                "archived": "Archived",
-                "iteration": "Iteration {n}",
-                "spent": "Spent {spent} of {cap}",
-                "uncapped": "No limit",
-                "nudgeLabel": "Steer the running session",
-                "nudgePlaceholder": "Focus on the pricing page copy first…",
-                "sendNudge": "Send nudge",
-                "cancelNudge": "Cancel",
+                "archived": "В архіві",
+                "iteration": "Ітерація {n}",
+                "spent": "Витрачено: {spent} / {cap}",
+                "uncapped": "Без ліміту",
+                "nudgeLabel": "Спрямувати поточний сеанс",
+                "nudgePlaceholder": "Спершу зосередьтеся на тексті сторінки з цінами…",
+                "sendNudge": "Надіслати підказку",
+                "cancelNudge": "Скасувати",
                 "statuses": {
-                    "running": "Loop running",
-                    "paused": "Loop paused",
-                    "done": "Loop done",
-                    "cancelled": "Loop cancelled",
-                    "stuck": "Loop stuck"
+                    "running": "Цикл виконується",
+                    "paused": "Цикл призупинено",
+                    "done": "Цикл завершено",
+                    "cancelled": "Цикл скасовано",
+                    "stuck": "Цикл застряг"
                 },
                 "actions": {
-                    "start": "Start loop",
-                    "advance": "Advance now",
-                    "nudge": "Nudge",
-                    "pause": "Pause loop",
-                    "restart": "Restart session",
-                    "cancel": "Cancel loop",
-                    "adjustLimits": "Adjust limits"
+                    "start": "Запустити цикл",
+                    "advance": "Зробити наступний крок",
+                    "nudge": "Дати підказку",
+                    "pause": "Призупинити цикл",
+                    "restart": "Перезапустити сеанс",
+                    "cancel": "Скасувати цикл",
+                    "adjustLimits": "Налаштувати ліміти"
                 }
             },
             "dod": {
-                "title": "Definition of Done",
-                "hint": "The checklist that decides when this Goal is finished. The orchestrator stops the loop once every criterion is done or waived.",
-                "rollup": "{done} done · {waived} waived · {open} open",
-                "rollupProposed": "{count} awaiting approval",
-                "empty": "No criteria yet. Add the first one to tell the orchestrator what finished looks like.",
-                "add": "Add",
-                "addLabel": "New criterion",
-                "addPlaceholder": "Pricing page ships with three tiers",
-                "atCap": "This Goal has reached the maximum of {max} criteria.",
-                "approve": "Approve",
-                "approveAll": "Approve all",
-                "proposalBanner": "A planning run proposed {count} criteria. They do not count toward completion until you approve them.",
-                "markDone": "Mark done",
-                "waive": "Waive",
-                "reopen": "Reopen",
-                "remove": "Remove",
-                "edit": "Edit",
-                "editLabel": "Criterion text",
-                "save": "Save",
-                "confirmRemove": "Remove this criterion from the Definition of Done?",
-                "confirmWaive": "Waive it",
-                "cancel": "Cancel",
-                "waiveNotePlaceholder": "Why does this no longer apply?",
-                "awaitingApproval": "awaiting approval",
-                "evidenceLabel": "Evidence",
-                "noteLabel": "Note",
+                "title": "Критерії готовності",
+                "hint": "Чекліст, який визначає, коли цю ціль завершено. Оркестратор зупиняє цикл, щойно кожен критерій виконано або він більше не потрібен.",
+                "rollup": "Виконано: {done} · Не потрібно: {waived} · Відкрито: {open}",
+                "rollupProposed": "Очікує затвердження: {count}",
+                "empty": "Критеріїв ще немає. Додайте перший, щоб оркестратор знав, що вважати готовим.",
+                "add": "Додати",
+                "addLabel": "Новий критерій",
+                "addPlaceholder": "Сторінку з цінами опубліковано з трьома тарифами",
+                "atCap": "Для цієї цілі досягнуто максимальної кількості критеріїв: {max}.",
+                "approve": "Затвердити",
+                "approveAll": "Затвердити всі",
+                "proposalBanner": "Критеріїв, запропонованих запуском планування: {count}. Вони не враховуються для завершення, доки ви їх не затвердите.",
+                "markDone": "Позначити виконаним",
+                "waive": "Зняти вимогу",
+                "reopen": "Відкрити знову",
+                "remove": "Видалити",
+                "edit": "Редагувати",
+                "editLabel": "Текст критерію",
+                "save": "Зберегти",
+                "confirmRemove": "Видалити цей критерій із критеріїв готовності?",
+                "confirmWaive": "Зняти вимогу",
+                "cancel": "Скасувати",
+                "waiveNotePlaceholder": "Чому це більше не потрібно?",
+                "awaitingApproval": "очікує затвердження",
+                "evidenceLabel": "Підтвердження",
+                "noteLabel": "Примітка",
                 "statuses": {
-                    "open": "Open",
-                    "done": "Done",
-                    "waived": "Waived"
+                    "open": "Відкритий",
+                    "done": "Виконаний",
+                    "waived": "Не потрібен"
                 },
                 "bySource": {
-                    "planner": "proposed by a planning run"
+                    "planner": "запропоновано запуском планування"
                 },
                 "toasts": {
-                    "added": "Criterion added",
-                    "removed": "Criterion removed",
-                    "statusSaved": "Criterion updated",
-                    "waived": "Criterion waived",
-                    "approved": "Criteria approved",
-                    "error": "Couldn't update the Definition of Done."
+                    "added": "Критерій додано",
+                    "removed": "Критерій видалено",
+                    "statusSaved": "Критерій оновлено",
+                    "waived": "Критерій більше не потрібен",
+                    "approved": "Критерії затверджено",
+                    "error": "Не вдалося оновити критерії готовності."
                 }
             },
             "limits": {
-                "title": "Adjust limits",
-                "description": "Budgets and routing hints for this Goal. Leave a field empty to remove that ceiling entirely.",
-                "save": "Save limits",
-                "cancel": "Cancel",
-                "clearHint": "An empty field means \"no limit\". Changes apply to the next iteration.",
-                "spentToDate": "Spent to date",
+                "title": "Налаштувати ліміти",
+                "description": "Бюджети та рекомендації щодо вибору агента для цієї цілі. Залиште поле порожнім, щоб повністю зняти це обмеження.",
+                "save": "Зберегти ліміти",
+                "cancel": "Скасувати",
+                "clearHint": "Порожнє поле означає «без ліміту». Зміни діють із наступної ітерації.",
+                "spentToDate": "Витрачено на цей момент",
                 "fields": {
-                    "spendCap": "Spend cap (USD)",
-                    "spendCapHelp": "Total spend across every iteration of this Goal.",
-                    "wallClock": "Wall-clock limit (hours)",
-                    "wallClockHelp": "Measured from when the loop first started.",
-                    "stuckThreshold": "Stuck after (iterations)",
-                    "stuckThresholdHelp": "Iterations with no Definition-of-Done progress before the loop stops.",
-                    "maxConcurrentIterations": "Concurrent iterations",
-                    "maxConcurrentIterationsHelp": "How many iterations run at once (1-10). Leave empty for one at a time. Raise it only for a Goal whose iterations do not share a branch.",
-                    "sessionBudget": "Session budget (minutes)",
-                    "sessionBudgetHelp": "Advisory runtime budget handed to the routed agent.",
-                    "gracePeriod": "Grace period (minutes)",
-                    "gracePeriodHelp": "Extra time a running session gets after the wall-clock limit, so it can land.",
-                    "executionTarget": "Execution target",
-                    "executionTargetDefault": "Platform default",
-                    "executionTargetHelp": "Advisory hint recorded on every dispatch.",
-                    "plannerModel": "Planner model hint",
-                    "plannerModelHelp": "Free text; passed through to planning runs.",
-                    "workerModel": "Worker model hint",
-                    "workerModelHelp": "Free text; passed through to iteration runs.",
-                    "assignedAgent": "Pinned agent",
-                    "assignedAgentNone": "No pin (round-robin)",
-                    "assignedAgentHelp": "Routing always picks this agent. Without a pin the router round-robins over the agents that have already worked this Goal — and, for a brand-new Goal, over the eligible agents in its scope — so the loop can start without one.",
+                    "spendCap": "Ліміт витрат (USD)",
+                    "spendCapHelp": "Загальні витрати за всі ітерації цієї цілі.",
+                    "wallClock": "Ліміт реального часу (години)",
+                    "wallClockHelp": "Відлічується від першого запуску циклу.",
+                    "stuckThreshold": "Вважати застряглим після (кількість ітерацій)",
+                    "stuckThresholdHelp": "Кількість ітерацій без прогресу за критеріями готовності, після якої цикл зупиняється.",
+                    "maxConcurrentIterations": "Одночасні ітерації",
+                    "maxConcurrentIterationsHelp": "Скільки ітерацій виконується одночасно (1-10). Залиште порожнім, щоб вони йшли по одній. Збільшуйте лише для цілі, ітерації якої не використовують спільну гілку.",
+                    "sessionBudget": "Час на сеанс (хвилини)",
+                    "sessionBudgetHelp": "Рекомендований час роботи, який повідомляється вибраному агенту. Не є жорстким обмеженням.",
+                    "gracePeriod": "Додатковий час на завершення (хвилини)",
+                    "gracePeriodHelp": "Додатковий час, який отримує поточний сеанс після ліміту реального часу, щоб коректно завершитися.",
+                    "executionTarget": "Місце виконання",
+                    "executionTargetDefault": "Типове для платформи",
+                    "executionTargetHelp": "Необов’язкова рекомендація, яка записується під час кожної передачі роботи.",
+                    "plannerModel": "Рекомендована модель для планування",
+                    "plannerModelHelp": "Довільний текст, передається в запуски планування.",
+                    "workerModel": "Рекомендована модель для ітерацій",
+                    "workerModelHelp": "Довільний текст, передається в запуски ітерацій.",
+                    "assignedAgent": "Закріплений агент",
+                    "assignedAgentNone": "Без закріплення (по черзі)",
+                    "assignedAgentHelp": "Завжди вибирається цей агент. Без закріплення агенти працюють по черзі: ті, хто вже працював над цією ціллю, а для зовсім нової цілі відповідні агенти з її області. Тому цикл може початися й без закріпленого агента.",
                     "assignedAgentDeleted": "Видалений агент",
                     "assignedAgentDeletedHelp": "Закріпленого агента видалено або він більше недоступний, тож цю роботу не бере жоден агент. Виберіть іншого агента або зніміть закріплення."
                 },
                 "executionTargets": {
-                    "cloud": "Cloud",
-                    "local-runner": "Local runner"
+                    "cloud": "Хмара",
+                    "local-runner": "Локальний раннер"
                 },
                 "errors": {
-                    "spendCap": "Spend cap must be a non-negative amount."
+                    "spendCap": "Ліміт витрат має бути сумою не менше нуля."
                 },
                 "toasts": {
-                    "saved": "Limits saved",
-                    "error": "Couldn't save the limits."
+                    "saved": "Ліміти збережено",
+                    "error": "Не вдалося зберегти ліміти."
                 }
             },
             "orchestrator": {
-                "empty": "No routing decisions yet",
-                "emptyHint": "Once the loop runs, every routing decision, dispatch, nudge and limit lands here with the reasoning behind it.",
-                "iteration": "iteration {n}",
-                "openTask": "Open session task",
+                "empty": "Агента ще жодного разу не вибирали",
+                "emptyHint": "Коли цикл запрацює, кожен вибір агента, передача роботи, підказка та ліміт з’являться тут разом з обґрунтуванням.",
+                "iteration": "ітерація {n}",
+                "openTask": "Відкрити завдання сеансу",
                 "kinds": {
-                    "route": "Route",
-                    "dispatch": "Dispatch",
-                    "complete": "Complete",
-                    "limit": "Limit",
-                    "nudge": "Nudge",
-                    "control": "Control",
-                    "dod": "DoD"
+                    "route": "Вибір агента",
+                    "dispatch": "Передача роботи",
+                    "complete": "Завершення",
+                    "limit": "Ліміт",
+                    "nudge": "Підказка",
+                    "control": "Керування",
+                    "dod": "Критерії"
                 }
             },
             "sessions": {
-                "empty": "No sessions yet",
-                "emptyHint": "Each loop iteration creates a session task assigned to the routed agent. They appear here.",
+                "empty": "Сеансів ще немає",
+                "emptyHint": "Кожна ітерація циклу створює завдання сеансу, призначене вибраному агенту. Вони з’являються тут.",
                 "columns": {
-                    "iteration": "Iteration",
-                    "task": "Session task",
-                    "runStatus": "Run",
-                    "started": "Started",
-                    "duration": "Duration",
-                    "cost": "Cost"
+                    "iteration": "Ітерація",
+                    "task": "Завдання сеансу",
+                    "runStatus": "Запуск",
+                    "started": "Розпочато",
+                    "duration": "Тривалість",
+                    "cost": "Вартість"
                 },
                 "runStatuses": {
-                    "queued": "Queued",
-                    "running": "Running",
-                    "completed": "Completed",
-                    "failed": "Failed",
-                    "cancelled": "Cancelled"
+                    "queued": "У черзі",
+                    "running": "Виконується",
+                    "completed": "Завершено",
+                    "failed": "Помилка",
+                    "cancelled": "Скасовано"
                 }
             },
             "results": {
-                "title": "Latest session summary",
-                "titleWithIteration": "Latest session summary — iteration {n}",
-                "empty": "No session summary yet",
-                "emptyHint": "The summary of the most recent finished session appears here.",
-                "cost": "Cost"
+                "title": "Підсумок останнього сеансу",
+                "titleWithIteration": "Підсумок останнього сеансу, ітерація {n}",
+                "empty": "Підсумку сеансу ще немає",
+                "emptyHint": "Тут з’являється підсумок останнього завершеного сеансу.",
+                "cost": "Вартість"
             },
             "work": {
                 "title": "Work",
