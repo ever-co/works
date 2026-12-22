@@ -20,7 +20,7 @@ import {
     ComboboxOptions,
     ComboboxOption,
 } from '@headlessui/react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { cn } from '@/lib/utils/cn';
 import { Button } from '@/components/ui/button';
 import { Select } from '@/components/ui/select';
@@ -93,6 +93,7 @@ export function ComparisonsPageClient({
     const itemsList: ComparisonPairItem[] = items ?? [];
     const isLoadingItems = items === null;
     const t = useTranslations('dashboard.workDetail.comparisons');
+    const locale = useLocale();
     const [comparisons, setComparisons] = useState<ComparisonData[]>(initialComparisons);
     const [isPending, startTransition] = useTransition();
     const [selectedItemA, setSelectedItemA] = useState('');
@@ -887,7 +888,9 @@ export function ComparisonsPageClient({
                                         <span className="text-border dark:text-border-dark">|</span>
                                         <span>{comparison.category}</span>
                                         <span className="text-border dark:text-border-dark">|</span>
-                                        <span>{formatComparisonDate(comparison.generated_at)}</span>
+                                        <span>
+                                            {formatComparisonDate(comparison.generated_at, locale)}
+                                        </span>
                                     </div>
                                     <p className="mt-2 text-xs text-text-secondary dark:text-text-secondary-dark line-clamp-2 leading-relaxed">
                                         {comparison.summary}
