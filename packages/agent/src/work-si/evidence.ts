@@ -118,7 +118,7 @@ function followup(key: string, release: string, cursor?: string): string[] {
     const [body, mac, extra] = cursor.split('.');
     if (extra !== undefined || !verified(key, [release, body], mac)) throw bad();
     const data = JSON.parse(Buffer.from(body, 'base64url').toString());
-    if (data.expires < Date.now()) return [];
+    if (data.expires <= Date.now()) return [];
     return data.slugs;
 }
 
@@ -152,9 +152,17 @@ export function retrieve(
             score: relevance(source, terms) + (previous.includes(source.slug) ? 2 : 0),
         }))
         .sort((a, b) => b.score - a.score);
-    return (mode === 'hybrid' ? hybridRank(lexical, query.question) : lexical)
-        .slice(0, 6)
-        .map((row) => row.source);
+    let ranked = lexical;
+    if (mode === 'hybrid') {
+        // Only the optional local ranking step may fall back. Cursor verification,
+        // authorization and lexical scoring must succeed independently.
+        try {
+            ranked = hybridRank(lexical, query.question);
+        } catch {
+            ranked = lexical.filter((row) => row.score > 0);
+        }
+    }
+    return ranked.slice(0, 6).map((row) => row.source);
 }
 
 export function visitorRequest(query: WorkSiQuestion, sources: WorkSiSource[]): Completion {
@@ -214,6 +222,14 @@ export function citationSpan(source: WorkSiSource, answer: string) {
     return { field: 'description' as const, start, end };
 }
 
+export function abstention(release: string): WorkSiAnswer {
+    return {
+        answer: 'The published directory does not have enough evidence to answer this question.',
+        work_si_release: release,
+        claims: [],
+    };
+}
+
 export function groundedAnswer(
     key: string,
     release: string,
@@ -231,12 +247,7 @@ export function groundedAnswer(
     const selected = evidence.filter((row) => parsed.sources.includes(row.slug));
     if (selected.length !== parsed.sources.length) throw invalid();
     if (!supportedDetails(parsed.answer, selected)) throw invalid();
-    if (!selected.length)
-        return {
-            answer: 'The published directory does not have enough evidence to answer this question.',
-            work_si_release: release,
-            claims: [],
-        };
+    if (!selected.length) return abstention(release);
     const cards = selected.map(({ title, description, slug }) => ({
         title,
         description,
@@ -287,6 +298,7 @@ export function consultationAnswer(
     origin: string,
 ) {
     const response = verifiedConsultation(raw, releaseId);
+    if (!response.evidence.length) return abstention(releaseId);
     const citations = response.evidence.map((row) => {
         const item = approved.find((candidate) => candidate.slug === row?.id);
         if (
