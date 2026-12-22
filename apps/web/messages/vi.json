@@ -3770,7 +3770,7 @@
                 "missionResumed": "<b>{actor}</b> đã tiếp tục {hasSubject, select, yes {sứ mệnh “{subject}”} other {một sứ mệnh}}",
                 "missionTick": "<b>{actor}</b> đã chạy một lượt sứ mệnh{hasCount, select, yes { và {count, plural, =0 {không tạo ý tưởng nào} other {tạo # ý tưởng}}} other {}}",
                 "missionTickCapped": "<b>{actor}</b> đã hoãn một lượt sứ mệnh vì đạt giới hạn",
-                "missionNothingToFile": "<b>{actor}</b> hôm nay không tìm thấy gì mới để ghi vào App Works hoặc Repository Works của một Nhiệm vụ",
+                "missionNothingToFile": "<b>{actor}</b> hôm nay không tìm thấy gì mới để ghi vào App Works hoặc Repository Works của một sứ mệnh",
                 "taskCreated": "<b>{actor}</b> đã tạo {hasSubject, select, yes {nhiệm vụ “{subject}”} other {một nhiệm vụ}}",
                 "taskAssigned": "<b>{actor}</b> đã giao một nhiệm vụ",
                 "taskBlockerAdded": "<b>{actor}</b> đã thêm chặn cho một nhiệm vụ",
@@ -3804,7 +3804,7 @@
                 "deploymentCompleted": "<b>{actor}</b> {status, select, pending {đã xếp hàng đợi triển khai} in_progress {đã bắt đầu triển khai} failed {không thể triển khai} cancelled {đã dừng triển khai} other {đã triển khai}} {hasWork, select, yes {“{work}”} other {một Work}}",
                 "generationCompleted": "<b>{actor}</b> {status, select, pending {đã xếp hàng đợi tạo} in_progress {đã bắt đầu tạo} failed {không thể tạo} cancelled {đã dừng tạo} other {đã tạo xong}} {hasWork, select, yes {“{work}”} other {một Work}}",
                 "memoryFolderSynced": "<b>{actor}</b> đã đồng bộ {hasSubject, select, yes {thư mục Memory “{subject}”} other {một thư mục Memory}}",
-                "appSpecNewerAccepted": "<b>{actor}</b> đã chấp nhận {hasVersion, select, yes {một tệp App spec phiên bản {version}} other {một tệp App spec mới hơn}} đúng như được đọc{hasWork, select, yes { cho “{work}”} other {}}"
+                "appSpecNewerAccepted": "<b>{actor}</b> đã chấp nhận {hasVersion, select, yes {một tệp spec ứng dụng phiên bản {version}} other {một tệp spec ứng dụng mới hơn}} đúng như được đọc{hasWork, select, yes { cho “{work}”} other {}}"
             }
         },
         "works": {

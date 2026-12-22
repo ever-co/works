@@ -3755,8 +3755,8 @@
                 "agentHeartbeatCompleted": "<b>{actor}</b> · kalp atışı çalıştırması tamamlandı",
                 "agentHeartbeatFailed": "<b>{actor}</b> · kalp atışı çalıştırması başarısız oldu",
                 "agentCreated": "<b>{actor}</b> · ajan oluşturuldu",
-                "agentArchived": "<b>{actor}</b> arşivlendi",
-                "agentDeleted": "<b>{actor}</b> silindi",
+                "agentArchived": "<b>{actor}</b> · ajan arşivlendi",
+                "agentDeleted": "<b>{actor}</b> · ajan silindi",
                 "agentPaused": "<b>{actor}</b> · ajan duraklatıldı",
                 "agentResumed": "<b>{actor}</b> · ajan sürdürüldü",
                 "agentBudgetExceeded": "<b>{actor}</b> · bütçe limitine ulaşıldı",
@@ -3770,11 +3770,11 @@
                 "missionResumed": "<b>{actor}</b> · {hasSubject, select, yes {“{subject}” misyonu} other {bir misyon}} sürdürüldü",
                 "missionTick": "<b>{actor}</b> · misyon döngüsü çalıştırıldı{hasCount, select, yes { ve {count, plural, =0 {hiç fikir oluşturulmadı} one {# fikir oluşturuldu} other {# fikir oluşturuldu}}} other {}}",
                 "missionTickCapped": "<b>{actor}</b> · misyon döngüsü limitinde bekletildi",
-                "missionNothingToFile": "<b>{actor}</b> bugün bir Görevin App Works veya Repository Works’üne kaydedecek yeni bir şey bulamadı",
+                "missionNothingToFile": "<b>{actor}</b> · bugün bir misyonun App Works veya Repository Works’üne kaydedilecek yeni bir şey bulunamadı",
                 "taskCreated": "<b>{actor}</b> · {hasSubject, select, yes {“{subject}” görevi} other {bir görev}} oluşturuldu",
                 "taskAssigned": "<b>{actor}</b> · bir görev atandı",
-                "taskBlockerAdded": "<b>{actor}</b> bir göreve engel ekledi",
-                "taskBlockerRemoved": "<b>{actor}</b> bir görevin engelini kaldırdı",
+                "taskBlockerAdded": "<b>{actor}</b> · bir göreve engel eklendi",
+                "taskBlockerRemoved": "<b>{actor}</b> · bir görevden engel kaldırıldı",
                 "taskTransitioned": "<b>{actor}</b> · bir görev şu duruma taşındı: {to, select, backlog {Yapılacaklar} todo {Yapılacak} in_progress {Devam ediyor} in_review {İncelemede} blocked {Engellendi} done {Tamamlandı} cancelled {İptal edildi} other {yeni bir durum}}",
                 "taskCommented": "<b>{actor}</b> · bir göreve yorum yapıldı",
                 "taskCompleted": "<b>{actor}</b> · bir görev tamamlandı",
@@ -3804,7 +3804,7 @@
                 "deploymentCompleted": "<b>{actor}</b> · {hasWork, select, yes {“{work}”} other {bir Work}} {status, select, pending {için dağıtım sıraya alındı} in_progress {için dağıtım başladı} failed {dağıtılamadı} cancelled {için dağıtım durduruldu} other {dağıtıldı}}",
                 "generationCompleted": "<b>{actor}</b> · {hasWork, select, yes {“{work}”} other {bir Work}} {status, select, pending {için üretim sıraya alındı} in_progress {için üretim başladı} failed {için üretim yapılamadı} cancelled {için üretim durduruldu} other {için üretim tamamlandı}}",
                 "memoryFolderSynced": "<b>{actor}</b> · {hasSubject, select, yes {“{subject}” Memory klasörü} other {bir Memory klasörü}} senkronize edildi",
-                "appSpecNewerAccepted": "<b>{actor}</b> {hasVersion, select, yes {{version} sürümlü bir App spec dosyasını} other {daha yeni bir App spec dosyasını}} okunduğu hâliyle kabul etti{hasWork, select, yes { (“{work}” için)} other {}}"
+                "appSpecNewerAccepted": "<b>{actor}</b> ·{hasWork, select, yes { “{work}” için} other {}} {hasVersion, select, yes {{version} sürümlü bir App spec dosyası} other {daha yeni bir App spec dosyası}} okunduğu hâliyle kabul edildi"
             }
         },
         "works": {

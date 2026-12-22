@@ -3981,8 +3981,8 @@
                 "agentHeartbeatCompleted": "<b>{actor}</b>: изпълнението по пулс е завършено",
                 "agentHeartbeatFailed": "<b>{actor}</b>: изпълнението по пулс е неуспешно",
                 "agentCreated": "<b>{actor}</b>: агентът е създаден",
-                "agentArchived": "<b>{actor}</b> беше архивиран",
-                "agentDeleted": "<b>{actor}</b> беше изтрит",
+                "agentArchived": "<b>{actor}</b>: агентът е архивиран",
+                "agentDeleted": "<b>{actor}</b>: агентът е изтрит",
                 "agentPaused": "<b>{actor}</b>: агентът е поставен на пауза",
                 "agentResumed": "<b>{actor}</b>: агентът е възобновен",
                 "agentBudgetExceeded": "<b>{actor}</b>: достигнат е лимитът на бюджета",
@@ -3996,11 +3996,11 @@
                 "missionResumed": "<b>{actor}</b>: възобновена е {hasSubject, select, yes {мисията „{subject}“} other {мисия}}",
                 "missionTick": "<b>{actor}</b>: изпълнен е цикъл на мисия{hasCount, select, yes { и {count, plural, =0 {не са създадени идеи} one {е създадена # идея} other {са създадени # идеи}}} other {}}",
                 "missionTickCapped": "<b>{actor}</b>: цикъл на мисия е задържан: достигнат е лимитът",
-                "missionNothingToFile": "<b>{actor}</b> не намери днес нищо ново за завеждане в App или Repository Works на мисия",
+                "missionNothingToFile": "<b>{actor}</b>: днес не е намерено нищо ново за завеждане в App или Repository Works на мисия",
                 "taskCreated": "<b>{actor}</b>: създадена е {hasSubject, select, yes {задачата „{subject}“} other {задача}}",
                 "taskAssigned": "<b>{actor}</b>: възложена е задача",
-                "taskBlockerAdded": "<b>{actor}</b> добави блокер към задача",
-                "taskBlockerRemoved": "<b>{actor}</b> премахна блокер от задача",
+                "taskBlockerAdded": "<b>{actor}</b>: добавен е блокер към задача",
+                "taskBlockerRemoved": "<b>{actor}</b>: премахнат е блокер от задача",
                 "taskTransitioned": "<b>{actor}</b>: статусът на задача е променен на {to, select, backlog {„Беклог“} todo {„За правене“} in_progress {„В процес“} in_review {„В преглед“} blocked {„Блокиран“} done {„Готово“} cancelled {„Отменен“} other {нов}}",
                 "taskCommented": "<b>{actor}</b>: добавен е коментар към задача",
                 "taskCompleted": "<b>{actor}</b>: завършена е задача",
@@ -4030,7 +4030,7 @@
                 "deploymentCompleted": "<b>{actor}</b>: {status, select, pending {в опашката е добавено разполагането на} in_progress {започнато е разполагането на} failed {не успя разполагането на} cancelled {спряно е разполагането на} other {завършено е разполагането на}} {hasWork, select, yes {„{work}“} other {Work}}",
                 "generationCompleted": "<b>{actor}</b>: {status, select, pending {в опашката е добавено генерирането на} in_progress {започнато е генерирането на} failed {не успя генерирането на} cancelled {спряно е генерирането на} other {завършено е генерирането на}} {hasWork, select, yes {„{work}“} other {Work}}",
                 "memoryFolderSynced": "<b>{actor}</b>: синхронизирана е {hasSubject, select, yes {папката „{subject}“ в Memory} other {папка в Memory}}",
-                "appSpecNewerAccepted": "<b>{actor}</b> прие {hasVersion, select, yes {файл App spec версия {version}} other {по-нов файл App spec}} така, както се чете{hasWork, select, yes { за „{work}“} other {}}"
+                "appSpecNewerAccepted": "<b>{actor}</b>: приет е {hasVersion, select, yes {файл App spec версия {version}} other {по-нов файл App spec}} така, както се чете{hasWork, select, yes { за „{work}“} other {}}"
             }
         },
         "works": {

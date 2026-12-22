@@ -3755,8 +3755,8 @@
                 "agentHeartbeatCompleted": "<b>{actor}</b>: сигнальный запуск завершён",
                 "agentHeartbeatFailed": "<b>{actor}</b>: сигнальный запуск завершился ошибкой",
                 "agentCreated": "<b>{actor}</b>: агент создан",
-                "agentArchived": "<b>{actor}</b> перемещён в архив",
-                "agentDeleted": "<b>{actor}</b> удалён",
+                "agentArchived": "<b>{actor}</b>: агент перемещён в архив",
+                "agentDeleted": "<b>{actor}</b>: агент удалён",
                 "agentPaused": "<b>{actor}</b>: агент приостановлен",
                 "agentResumed": "<b>{actor}</b>: агент возобновлён",
                 "agentBudgetExceeded": "<b>{actor}</b>: достигнут лимит бюджета",
@@ -3770,11 +3770,11 @@
                 "missionResumed": "<b>{actor}</b>: возобновлена {hasSubject, select, yes {миссия «{subject}»} other {миссия}}",
                 "missionTick": "<b>{actor}</b>: выполнен цикл миссии{hasCount, select, yes { и {count, plural, =0 {не создано ни одной идеи} one {создана # идея} few {созданы # идеи} many {создано # идей} other {создано # идеи}}} other {}}",
                 "missionTickCapped": "<b>{actor}</b>: цикл миссии задержан: достигнут лимит",
-                "missionNothingToFile": "<b>{actor}</b> сегодня не нашёл ничего нового для создания в App Works или Repository Works миссии",
+                "missionNothingToFile": "<b>{actor}</b>: сегодня не найдено ничего нового для создания в App Works или Repository Works миссии",
                 "taskCreated": "<b>{actor}</b>: создана {hasSubject, select, yes {задача «{subject}»} other {задача}}",
                 "taskAssigned": "<b>{actor}</b>: задача назначена",
-                "taskBlockerAdded": "<b>{actor}</b> · установлена блокировка задачи",
-                "taskBlockerRemoved": "<b>{actor}</b> · снята блокировка задачи",
+                "taskBlockerAdded": "<b>{actor}</b>: установлена блокировка задачи",
+                "taskBlockerRemoved": "<b>{actor}</b>: снята блокировка задачи",
                 "taskTransitioned": "<b>{actor}</b>: статус задачи изменён на {to, select, backlog {«Бэклог»} todo {«К выполнению»} in_progress {«В процессе»} in_review {«На проверке»} blocked {«Заблокировано»} done {«Выполнено»} cancelled {«Отменено»} other {новый}}",
                 "taskCommented": "<b>{actor}</b>: добавлен комментарий к задаче",
                 "taskCompleted": "<b>{actor}</b>: задача завершена",
@@ -3804,7 +3804,7 @@
                 "deploymentCompleted": "<b>{actor}</b>: {status, select, pending {поставлено в очередь развертывание} in_progress {начато развертывание} failed {не удалось выполнить развертывание} cancelled {остановлено развертывание} other {завершено развертывание}} {hasWork, select, yes {«{work}»} other {Work}}",
                 "generationCompleted": "<b>{actor}</b>: {status, select, pending {поставлена в очередь генерация} in_progress {начата генерация} failed {не удалась генерация} cancelled {остановлена генерация} other {завершена генерация}} {hasWork, select, yes {«{work}»} other {Work}}",
                 "memoryFolderSynced": "<b>{actor}</b>: синхронизирована {hasSubject, select, yes {папка Memory «{subject}»} other {папка Memory}}",
-                "appSpecNewerAccepted": "<b>{actor}</b> принял {hasVersion, select, yes {файл App spec версии {version}} other {более новый файл App spec}} в том виде, в каком он читается{hasWork, select, yes { для «{work}»} other {}}"
+                "appSpecNewerAccepted": "<b>{actor}</b>: принят {hasVersion, select, yes {файл App spec версии {version}} other {более новый файл App spec}} в том виде, в каком он читается{hasWork, select, yes { для «{work}»} other {}}"
             }
         },
         "works": {

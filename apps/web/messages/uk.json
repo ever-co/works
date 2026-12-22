@@ -3755,8 +3755,8 @@
                 "agentHeartbeatCompleted": "<b>{actor}</b>: запуск за пульсом завершено",
                 "agentHeartbeatFailed": "<b>{actor}</b>: запуск за пульсом не вдався",
                 "agentCreated": "<b>{actor}</b>: агента створено",
-                "agentArchived": "<b>{actor}</b> · архівовано",
-                "agentDeleted": "<b>{actor}</b> · видалено",
+                "agentArchived": "<b>{actor}</b>: агента архівовано",
+                "agentDeleted": "<b>{actor}</b>: агента видалено",
                 "agentPaused": "<b>{actor}</b>: агента призупинено",
                 "agentResumed": "<b>{actor}</b>: агента відновлено",
                 "agentBudgetExceeded": "<b>{actor}</b>: досягнуто ліміту бюджету",
@@ -3770,11 +3770,11 @@
                 "missionResumed": "<b>{actor}</b>: відновлено {hasSubject, select, yes {місію «{subject}»} other {місію}}",
                 "missionTick": "<b>{actor}</b>: виконано цикл місії{hasCount, select, yes { і {count, plural, =0 {не створено жодної ідеї} one {створено # ідею} few {створено # ідеї} many {створено # ідей} other {створено # ідеї}}} other {}}",
                 "missionTickCapped": "<b>{actor}</b>: цикл місії затримано: досягнуто ліміту",
-                "missionNothingToFile": "<b>{actor}</b> сьогодні не знайшов нічого нового для створення в App Works або Repository Works місії",
+                "missionNothingToFile": "<b>{actor}</b>: сьогодні не знайдено нічого нового для створення в App Works або Repository Works місії",
                 "taskCreated": "<b>{actor}</b>: створено {hasSubject, select, yes {завдання «{subject}»} other {завдання}}",
                 "taskAssigned": "<b>{actor}</b>: завдання призначено",
-                "taskBlockerAdded": "<b>{actor}</b> · додано блокування завдання",
-                "taskBlockerRemoved": "<b>{actor}</b> · знято блокування завдання",
+                "taskBlockerAdded": "<b>{actor}</b>: додано блокування завдання",
+                "taskBlockerRemoved": "<b>{actor}</b>: знято блокування завдання",
                 "taskTransitioned": "<b>{actor}</b>: статус завдання змінено на {to, select, backlog {«Чернетки»} todo {«До виконання»} in_progress {«Виконується»} in_review {«На розгляді»} blocked {«Заблоковано»} done {«Виконано»} cancelled {«Скасовано»} other {новий}}",
                 "taskCommented": "<b>{actor}</b>: додано коментар до завдання",
                 "taskCompleted": "<b>{actor}</b>: завдання завершено",
@@ -3804,7 +3804,7 @@
                 "deploymentCompleted": "<b>{actor}</b>: {status, select, pending {поставлено в чергу розгортання} in_progress {розпочато розгортання} failed {не вдалося виконати розгортання} cancelled {зупинено розгортання} other {завершено розгортання}} {hasWork, select, yes {«{work}»} other {Work}}",
                 "generationCompleted": "<b>{actor}</b>: {status, select, pending {поставлено в чергу генерацію} in_progress {розпочато генерацію} failed {не вдалася генерація} cancelled {зупинено генерацію} other {завершено генерацію}} {hasWork, select, yes {«{work}»} other {Work}}",
                 "memoryFolderSynced": "<b>{actor}</b>: синхронізовано {hasSubject, select, yes {папку Memory «{subject}»} other {папку Memory}}",
-                "appSpecNewerAccepted": "<b>{actor}</b> прийняв {hasVersion, select, yes {файл App spec версії {version}} other {новіший файл App spec}} у тому вигляді, у якому він читається{hasWork, select, yes { для «{work}»} other {}}"
+                "appSpecNewerAccepted": "<b>{actor}</b>: прийнято {hasVersion, select, yes {файл App spec версії {version}} other {новіший файл App spec}} у тому вигляді, у якому він читається{hasWork, select, yes { для «{work}»} other {}}"
             }
         },
         "works": {

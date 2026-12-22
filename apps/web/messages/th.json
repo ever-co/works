@@ -3804,7 +3804,7 @@
                 "deploymentCompleted": "<b>{actor}</b> {status, select, pending {เพิ่มการปรับใช้เข้าคิวสำหรับ} in_progress {เริ่มปรับใช้} failed {ไม่สามารถปรับใช้} cancelled {หยุดปรับใช้} other {ปรับใช้}} {hasWork, select, yes {“{work}”} other {Work}}",
                 "generationCompleted": "<b>{actor}</b> {status, select, pending {เพิ่มการสร้างเข้าคิวสำหรับ} in_progress {เริ่มสร้าง} failed {ไม่สามารถสร้าง} cancelled {หยุดสร้าง} other {เสร็จสิ้นการสร้าง}} {hasWork, select, yes {“{work}”} other {Work}}",
                 "memoryFolderSynced": "<b>{actor}</b> ซิงค์{hasSubject, select, yes {โฟลเดอร์ Memory “{subject}”} other {โฟลเดอร์ Memory}}",
-                "appSpecNewerAccepted": "<b>{actor}</b> ยอมรับ{hasVersion, select, yes {ไฟล์ App spec เวอร์ชัน {version}} other {ไฟล์ App spec ที่ใหม่กว่า}}ตามที่อ่านได้{hasWork, select, yes { สำหรับ “{work}”} other {}}"
+                "appSpecNewerAccepted": "<b>{actor}</b> ยอมรับ{hasVersion, select, yes {ไฟล์สเปกแอปเวอร์ชัน {version}} other {ไฟล์สเปกแอปที่ใหม่กว่า}}ตามที่อ่านได้{hasWork, select, yes { สำหรับ “{work}”} other {}}"
             }
         },
         "works": {

@@ -3755,8 +3755,8 @@
                 "agentHeartbeatCompleted": "<b>{actor}</b>: heartbeat-run voltooid",
                 "agentHeartbeatFailed": "<b>{actor}</b>: heartbeat-run mislukt",
                 "agentCreated": "<b>{actor}</b>: deze agent is gemaakt",
-                "agentArchived": "<b>{actor}</b> is gearchiveerd",
-                "agentDeleted": "<b>{actor}</b> is verwijderd",
+                "agentArchived": "<b>{actor}</b>: deze agent is gearchiveerd",
+                "agentDeleted": "<b>{actor}</b>: deze agent is verwijderd",
                 "agentPaused": "<b>{actor}</b>: deze agent is gepauzeerd",
                 "agentResumed": "<b>{actor}</b>: deze agent is hervat",
                 "agentBudgetExceeded": "<b>{actor}</b>: eigen budgetlimiet bereikt",
@@ -3770,11 +3770,11 @@
                 "missionResumed": "<b>{actor}</b>: {hasSubject, select, yes {missie “{subject}”} other {missie}} hervat",
                 "missionTick": "<b>{actor}</b>: missiecyclus uitgevoerd{hasCount, select, yes { en {count, plural, =0 {geen ideeën} one {# idee} other {# ideeën}} gemaakt} other {}}",
                 "missionTickCapped": "<b>{actor}</b>: missiecyclus tegengehouden bij de limiet",
-                "missionNothingToFile": "<b>{actor}</b> vond vandaag niets nieuws om aan te maken op de App Works of Repository Works van een Missie",
+                "missionNothingToFile": "<b>{actor}</b>: vandaag niets nieuws gevonden om aan te maken op de App Works of Repository Works van een missie",
                 "taskCreated": "<b>{actor}</b>: {hasSubject, select, yes {taak “{subject}”} other {taak}} gemaakt",
                 "taskAssigned": "<b>{actor}</b>: taak toegewezen",
-                "taskBlockerAdded": "<b>{actor}</b> heeft een blokkade aan een taak toegevoegd",
-                "taskBlockerRemoved": "<b>{actor}</b> heeft een blokkade van een taak verwijderd",
+                "taskBlockerAdded": "<b>{actor}</b>: blokkade toegevoegd aan een taak",
+                "taskBlockerRemoved": "<b>{actor}</b>: blokkade verwijderd van een taak",
                 "taskTransitioned": "<b>{actor}</b>: taak verplaatst naar {to, select, backlog {“Backlog”} todo {“Te doen”} in_progress {“In uitvoering”} in_review {“In review”} blocked {“Geblokkeerd”} done {“Klaar”} cancelled {“Geannuleerd”} other {een nieuwe status}}",
                 "taskCommented": "<b>{actor}</b>: opmerking toegevoegd aan een taak",
                 "taskCompleted": "<b>{actor}</b>: taak voltooid",
@@ -3804,7 +3804,7 @@
                 "deploymentCompleted": "<b>{actor}</b>: implementatie van {hasWork, select, yes {“{work}”} other {een Work}} {status, select, pending {in de wachtrij gezet} in_progress {gestart} failed {mislukt} cancelled {gestopt} other {voltooid}}",
                 "generationCompleted": "<b>{actor}</b>: generatie van {hasWork, select, yes {“{work}”} other {een Work}} {status, select, pending {in de wachtrij gezet} in_progress {gestart} failed {mislukt} cancelled {gestopt} other {voltooid}}",
                 "memoryFolderSynced": "<b>{actor}</b>: {hasSubject, select, yes {Memory-map “{subject}”} other {Memory-map}} gesynchroniseerd",
-                "appSpecNewerAccepted": "<b>{actor}</b> heeft {hasVersion, select, yes {een App spec-bestand van versie {version}} other {een nieuwer App spec-bestand}} geaccepteerd zoals het wordt gelezen{hasWork, select, yes { voor “{work}”} other {}}"
+                "appSpecNewerAccepted": "<b>{actor}</b>: {hasVersion, select, yes {App-spec-bestand van versie {version}} other {nieuwer App-spec-bestand}}{hasWork, select, yes { voor “{work}”} other {}} geaccepteerd zoals het wordt gelezen"
             }
         },
         "works": {
