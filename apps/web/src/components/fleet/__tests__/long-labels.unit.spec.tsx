@@ -112,6 +112,7 @@ vi.mock('../schedules/schedules.client', () => ({
     },
 }));
 
+import { FleetCostCeiling } from '@/components/settings/FleetCostCeiling';
 import { CheckoutsPanel } from '../checkouts/CheckoutsPanel';
 import { ComputerHeader } from '../computer/ComputerHeader';
 import { FilesGrid } from '../files/FilesGrid';
@@ -245,5 +246,13 @@ describe('Fleet rows with long labels', () => {
         render(<CheckoutsPanel mode="hub" nodes={[node]} initial={{ rows: [checkout], bin: 0 }} />);
 
         expect(screen.getByTestId('fleet-checkout-refresh').parentElement).toHaveClass('flex-wrap');
+    });
+
+    it('gives the hint of the daily cost ceiling a line of its own when it needs one', () => {
+        render(<FleetCostCeiling />);
+
+        const row = screen.getByTestId('fleet-cost-ceiling-save').parentElement;
+        expect(row).toHaveClass('flex-wrap');
+        expect(row?.firstElementChild).toHaveClass('flex-[1_1_18rem]');
     });
 });
