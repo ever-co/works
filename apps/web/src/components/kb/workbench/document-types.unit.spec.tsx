@@ -35,7 +35,7 @@ describe('the type of a document in the knowledge base of a Work', () => {
         const answer = { hits: [HIT], total: 1 };
         vi.stubGlobal(
             'fetch',
-            vi.fn(async () => new Response(JSON.stringify(answer), { status: 200 })),
+            vi.fn(() => Promise.resolve(new Response(JSON.stringify(answer), { status: 200 }))),
         );
         renderInGerman(<KbSearchPalette workId="work-1" defaultOpen debounceMs={0} />);
         const input = screen.getByTestId('kb-workbench-search-palette-input');
