@@ -237,7 +237,7 @@ If the repository already carries `.works/works.yml`, you do not need the dashbo
 ever-works work register --repo https://github.com/octocat/awesome-mcp
 ```
 
-The command reads `$GITHUB_TOKEN` when `--github-token` is not passed, prints the onboarding id, work id, status, subdomain and status URL, and exits non-zero on rejection.
+The command reads `$GITHUB_TOKEN` when `--github-token` is not passed, prints the onboarding id, work id, status, subdomain and status URL, and exits non-zero on rejection. With `--webhook-url` it also prints the webhook secret, once: store it to check the signature of the webhook.
 
 | Option                    | Notes                                                                                                                                     |
 | ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
@@ -264,7 +264,7 @@ Content-Type: application/json
 { "repo": "https://github.com/octocat/awesome-mcp", "subdomain": "awesome-mcp" }
 ```
 
-`202 Accepted` comes back with `onboardingId`, `workId`, `status`, `statusUrl` and the assigned `subdomain`. Poll `GET /api/register-work/:id` with the **same** `X-GitHub-Token` to follow it. Agents can discover the whole capability without reading docs first: `GET /.well-known/agent.json` returns an agent card naming the REST endpoint, the MCP tool and a `manifestSchema` link to the [works.yml schema](../agent-services/works-yml-schema.md) documentation page — the docs page, not the JSON Schema endpoint in section 3.
+`202 Accepted` comes back with `onboardingId`, `workId`, `status`, `statusUrl` and the assigned `subdomain`, plus `webhookSecret` when the request gave a `webhookUrl`, in that first response only. Poll `GET /api/register-work/:id` with the **same** `X-GitHub-Token` to follow it. Agents can discover the whole capability without reading docs first: `GET /.well-known/agent.json` returns an agent card naming the REST endpoint, the MCP tool and a `manifestSchema` link to the [works.yml schema](../agent-services/works-yml-schema.md) documentation page — the docs page, not the JSON Schema endpoint in section 3.
 
 Two operational notes: registration is rate-limited to 10 requests per minute per IP, and an operator can disable the public surface with `FEATURE_ZERO_FRICTION_ONBOARDING=false` (default on), in which case the endpoint answers `404` with `code: "feature_disabled"`. The full contract is in [Zero-Friction Onboarding](../agent-services/zero-friction-onboarding.md).
 

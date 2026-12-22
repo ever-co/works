@@ -218,7 +218,7 @@ ever-works work register \
 
 This is the one command whose default API URL is the hosted platform rather than the compiled-in `API_URL`, and the one that authenticates with a **GitHub token** instead of your CLI session. The token travels as the `X-GitHub-Token` header, so the command refuses to send it over cleartext `http://` to anything but a loopback host.
 
-On acceptance it prints the **Onboarding ID**, **Work ID**, **Status**, **Subdomain**, **Status URL** and any warnings, and exits `0`. Poll the printed status URL (`GET /api/register-work/:id`, same `X-GitHub-Token`) to follow the build.
+On acceptance it prints the **Onboarding ID**, **Work ID**, **Status**, **Subdomain**, **Status URL** and any warnings, and exits `0`. A registration created with `--webhook-url` also prints its **Webhook secret**, this one time only: store it, it is what you check each webhook's signature with. Poll the printed status URL (`GET /api/register-work/:id`, same `X-GitHub-Token`) to follow the build.
 
 ## 7. Manage plugins
 
