@@ -45,6 +45,25 @@ interface HeartbeatAgent {
 }
 
 /**
+ * Release after an attempt that found its run already finished: a retry of
+ * a run whose first attempt ended it. A failed run, refused by its budget or
+ * not, keeps the failure count. Resetting it, as a completed run does, took
+ * an Agent its failures had stopped from three failures back to none.
+ */
+async function releaseFinishedRun(
+    agents: AgentRepository,
+    agentId: string,
+    nextSlot: Date | null,
+    runStatus: string,
+): Promise<void> {
+    if (runStatus === 'failed') {
+        await agents.releaseAfterUncountedRun(agentId, nextSlot, runStatus);
+        return;
+    }
+    await agents.releaseAfterRun(agentId, nextSlot, runStatus);
+}
+
+/**
  * True when a scheduled cadence produced no next slot. A manual cadence
  * answers null by design and is released as before.
  */
@@ -218,7 +237,7 @@ export const agentHeartbeatTask = task<'agent-heartbeat', AgentHeartbeatPayload>
                 const nextSlot = computeNextHeartbeat(agent.heartbeatCadence);
                 const reclaimed = await claimedAgain(runs, run.id);
                 if (!reclaimed) {
-                    await agents.releaseAfterRun(agent.id, nextSlot, run.status);
+                    await releaseFinishedRun(agents, agent.id, nextSlot, run.status);
                     if (scheduleLost(agent.heartbeatCadence, nextSlot)) {
                         await pauseForLostSchedule(appContext, agent, run.id);
                     }
