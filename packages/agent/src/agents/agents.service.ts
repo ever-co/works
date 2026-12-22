@@ -1161,17 +1161,38 @@ export class AgentsService {
         const agent = await this.requireOwned(userId, id, ownershipScope);
         if (capCents === null) {
             await this.budgets.deleteByAgentId(id);
+            await this.resumeAfterBudgetChange(agent);
             return null;
         }
         assertValidBudgetCap(capCents);
         const existing = await this.budgets.findByAgentId(id);
-        return this.budgets.upsert(id, {
+        const saved = await this.budgets.upsert(id, {
             capCents,
             intervalUnit: enforcedIntervalUnit(existing),
             currency: existing?.currency ?? 'usd',
             tenantId: agent.tenantId ?? null,
             organizationId: agent.organizationId ?? null,
         });
+        await this.resumeAfterBudgetChange(agent);
+        return saved;
+    }
+
+    /**
+     * A heartbeat its budget refused waits about an hour before the next try.
+     * Saving the cap brings the Agent back to its next normal slot, so a raised
+     * or removed cap counts from that slot on. The cap is saved either way: a
+     * failure here only leaves the Agent to try again within the hour.
+     */
+    private async resumeAfterBudgetChange(agent: Agent): Promise<void> {
+        const nextSlot = computeNextHeartbeat(agent.heartbeatCadence ?? null);
+        if (!nextSlot) return;
+        try {
+            await this.agents.resumeBudgetRefusedHeartbeat(agent.id, nextSlot);
+        } catch (err) {
+            this.logger.warn(
+                `Could not bring agent ${agent.id} back to its schedule after a budget change: ${err}`,
+            );
+        }
     }
 
     async transition(

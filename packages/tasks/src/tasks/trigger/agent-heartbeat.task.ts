@@ -8,6 +8,7 @@ import {
     AgentScheduleDispatcherService,
     computeNextHeartbeat,
     isScheduledCadence,
+    nextHeartbeatAfterBudgetRefusal,
     type AgentRunExecuteResult,
 } from '@ever-works/agent/agents';
 import { TriggerInternalModule } from '../../trigger/worker/modules/trigger-internal.module';
@@ -96,6 +97,42 @@ async function releaseFinishedRun(
         return;
     }
     await agents.releaseAfterRun(agentId, nextSlot, runStatus);
+}
+
+/**
+ * The slot a run that reached its end releases the Agent to. A scheduled
+ * heartbeat its budget refused is tried again about an hour later, see
+ * `nextHeartbeatAfterBudgetRefusal`; a "Run now" the budget refused, and
+ * every other result, take the next slot.
+ */
+function slotAfterRun(
+    cadence: string | null | undefined,
+    result: AgentRunExecuteResult,
+    triggerKind: string | undefined,
+    scheduledFor: string,
+): Date | null {
+    const refusedByBudget = result.status === 'budget-blocked';
+    const refusedHeartbeat = refusedByBudget && triggerKind === 'heartbeat';
+    if (!refusedHeartbeat) return computeNextHeartbeat(cadence ?? null);
+    return nextHeartbeatAfterBudgetRefusal(
+        cadence ?? null,
+        refusedSlotOf(scheduledFor),
+        budgetPeriodEnd(result),
+    );
+}
+
+function refusedSlotOf(scheduledFor: string): Date {
+    const slot = new Date(scheduledFor);
+    if (Number.isNaN(slot.getTime())) return new Date();
+    return slot;
+}
+
+function budgetPeriodEnd(result: AgentRunExecuteResult): Date | null {
+    const periodEnd = result.budgetCheck?.periodEnd;
+    if (!periodEnd) return null;
+    const end = new Date(periodEnd);
+    if (Number.isNaN(end.getTime())) return null;
+    return end;
 }
 
 /**
@@ -380,7 +417,12 @@ export const agentHeartbeatTask = task<'agent-heartbeat', AgentHeartbeatPayload>
             }
 
             const schedule = await scheduleAtRelease(agents, agent);
-            const nextSlot = schedule.nextSlot;
+            const nextSlot = slotAfterRun(
+                schedule.agent.heartbeatCadence,
+                result,
+                run.triggerKind,
+                payload.scheduledFor,
+            );
             const completed = result.status === 'assembled' || result.status === 'dispatched';
             const cancelled = result.status === 'cancelled';
             const uncounted = UNCOUNTED_HEARTBEAT_RESULTS.has(result.status);
