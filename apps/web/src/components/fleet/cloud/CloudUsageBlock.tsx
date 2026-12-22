@@ -83,7 +83,7 @@ export default function CloudUsageBlock(_props: Partial<FleetOverviewBlockProps>
                     })}
                 </p>
             ))}
-            <table className="mt-3 w-full text-start text-xs tabular-nums break-keep">
+            <table className="mt-3 w-full text-left rtl:text-right text-xs tabular-nums break-keep">
                 <caption className="sr-only">{t('caption')}</caption>
                 <thead className="text-text-muted dark:text-text-muted-dark">
                     <tr>

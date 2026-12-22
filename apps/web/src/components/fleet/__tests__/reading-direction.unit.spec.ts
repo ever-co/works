@@ -58,4 +58,13 @@ describe('Sides of the Fleet pages', () => {
 
         expect(oneSided).toEqual([]);
     });
+
+    it('keeps the headings of a table over the start of their column', () => {
+        // The browser centers a heading cell when its row only says "start", the initial value.
+        const centered = sources.flatMap(({ name, text }) =>
+            [...text.matchAll(/<(?:table|thead|tr)\b[^>]*\btext-start\b/g)].map(() => name),
+        );
+
+        expect(centered).toEqual([]);
+    });
 });
