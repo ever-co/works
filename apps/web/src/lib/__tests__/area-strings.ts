@@ -206,6 +206,9 @@ export function describeAreaStrings(area: AreaStrings): void {
                 const message = at(bundle, path);
                 expect(typeof message, `${locale}: ${path} is missing`).toBe('string');
                 const text = message as string;
+                if (english.trim() !== '') {
+                    expect(text.trim(), `${locale}: ${path} is blank`).not.toBe('');
+                }
                 if (!mayMatchEnglish(path, locale)) {
                     expect(text, `${locale}: ${path} is the English text`).not.toBe(english);
                 }
