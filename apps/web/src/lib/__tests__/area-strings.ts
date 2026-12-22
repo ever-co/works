@@ -22,7 +22,12 @@ export interface AreaStrings {
     notRendered?: readonly string[];
     /** Values of the placeholders that are formatted as numbers or select a plural form. */
     numericValues?: Readonly<Record<string, number>>;
+    /** Also require each plural form the language uses. Off by default: some older texts lack forms. */
+    requirePluralForms?: boolean;
 }
+
+/** Whole numbers that select every plural form of the supported languages. */
+const PLURAL_SAMPLES = [0, 1, 2, 3, 5, 11, 21, 100];
 
 function at(root: Tree, path: string): string | Tree | undefined {
     let node: string | Tree | undefined = root;
@@ -63,6 +68,47 @@ function wrapIn(tag: string): Wrap {
 function icuArguments(message: string): string[] {
     const matches = message.matchAll(/\{\s*([A-Za-z0-9_]+)\s*,/g);
     return [...new Set([...matches].map((match) => match[1]))];
+}
+
+/** The option names of the plural whose options start at `from`: `=0`, `one`, `other`. */
+function optionNames(message: string, from: number): string[] {
+    const names: string[] = [];
+    let depth = 0;
+    let name = '';
+    for (const character of message.slice(from)) {
+        if (character === '{') {
+            if (depth === 0) {
+                names.push(name.trim());
+                name = '';
+            }
+            depth += 1;
+        } else if (character === '}') {
+            depth -= 1;
+        } else if (depth === 0) {
+            name += character;
+        }
+        if (depth < 0) {
+            break;
+        }
+    }
+    return names;
+}
+
+/** The plural forms `locale` uses that a plural of the message leaves out. */
+function missingPluralForms(message: string, locale: string): string[] {
+    const rules = new Intl.PluralRules(locale);
+    const missing = new Set<string>();
+    for (const start of message.matchAll(/\{\s*[A-Za-z0-9_]+\s*,\s*plural\s*,/g)) {
+        const names = optionNames(message, start.index + start[0].length);
+        for (const sample of PLURAL_SAMPLES) {
+            const form = rules.select(sample);
+            const isWritten = names.includes(form) || names.includes(`=${sample}`);
+            if (!isWritten) {
+                missing.add(form);
+            }
+        }
+    }
+    return [...missing];
 }
 
 /** A number for each placeholder the message formats, a recognizable token for the others, each tag kept. */
@@ -147,6 +193,11 @@ export function describeAreaStrings(area: AreaStrings): void {
                 for (const name of icuArguments(english)) {
                     const kept = icuArguments(text);
                     expect(kept, `${locale}: ${path} drops {${name}, ...}`).toContain(name);
+                }
+
+                if (area.requirePluralForms) {
+                    const missing = missingPluralForms(text, locale);
+                    expect(missing, `${locale}: ${path} lacks plural forms`).toEqual([]);
                 }
 
                 const values = sampleValues(english, numericValues);

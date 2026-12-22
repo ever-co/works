@@ -382,4 +382,5 @@ describeAreaStrings({
         'files.a11y.operations',
     ],
     numericValues: { count: 3, computers: 3, files: 3, jobs: 3, others: 3, total: 3 },
+    requirePluralForms: true,
 });
