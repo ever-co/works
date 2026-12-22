@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
-import type { FleetNodeView, FleetSessionView } from '@ever-works/contracts';
+import type { FleetFileEntryView, FleetNodeView, FleetSessionView } from '@ever-works/contracts';
 
 /**
  * Labels are longer in German and in Russian than in English. These rows keep
@@ -108,6 +108,7 @@ vi.mock('../schedules/schedules.client', () => ({
 }));
 
 import { ComputerHeader } from '../computer/ComputerHeader';
+import { FilesGrid } from '../files/FilesGrid';
 import { SchedulesPanel } from '../schedules/SchedulesPanel';
 import ServicesTab from '../services/ServicesTab';
 import { SessionCard } from '../sessions/SessionCard';
@@ -190,5 +191,34 @@ describe('Fleet rows with long labels', () => {
         expect(screen.getByTestId('fleet-service-risk')).toHaveClass('whitespace-nowrap');
         const menu = screen.getByRole('button', { name: 'more' });
         expect(menu.closest('.shrink-0')?.parentElement).toBe(stop.parentElement);
+    });
+
+    it('shows the whole kind of a file and offers a cut name in full', () => {
+        const name = 'a-very-long-file-name-of-the-spring-catalogue-with-all-pictures.pdf';
+        const entry = {
+            name,
+            kind: 'file',
+            size: 10,
+            modifiedAt: null,
+            credentialShaped: true,
+        } as unknown as FleetFileEntryView;
+        render(
+            <FilesGrid
+                entries={[entry]}
+                selected={new Set()}
+                folderLabel="/"
+                canGoUp={false}
+                disabled={false}
+                onToggle={vi.fn()}
+                onToggleAll={vi.fn()}
+                onOpen={vi.fn()}
+                onUp={vi.fn()}
+            />,
+        );
+
+        expect(screen.getByText(name)).toHaveAttribute('title', name);
+        expect(screen.getByText(name).previousElementSibling).toHaveClass('shrink-0');
+        expect(screen.getByTestId('fleet-files-row')).toHaveClass('min-w-[40rem]');
+        expect(screen.getByText(/flags\.credential/)).not.toHaveClass('truncate');
     });
 });
