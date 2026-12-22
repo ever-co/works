@@ -13,6 +13,7 @@ import type {
 	PluginHealthCheck,
 	JsonSchema
 } from '@ever-works/plugin';
+import { labeledChoices } from '@ever-works/plugin';
 import { GitOperations } from '@ever-works/plugin/git';
 import { formatPointer, parsePointer, ensureGitattributes, gitattributesLine } from './lfs-pointer.js';
 import { lfsBatch, lfsUpload, lfsDownload, type LfsBatchTarget } from './lfs-batch.js';
@@ -71,18 +72,21 @@ export class GitHubStoragePlugin implements IPlugin, IStoragePlugin {
 		properties: {
 			mode: {
 				type: 'string',
-				enum: ['separate-repo', 'data-repo'],
+				...labeledChoices([
+					{ value: 'separate-repo', label: 'Separate repository' },
+					{ value: 'data-repo', label: 'Work data repository' }
+				]),
 				default: 'separate-repo',
 				title: 'Storage mode',
 				description:
-					"Where uploads land. `separate-repo`: dedicated GitHub repo you pick below. `data-repo`: the Work's existing data repo — coordinates resolved per upload from the Work entity.",
+					'Where uploads land. "Separate repository": a dedicated GitHub repo you pick below. "Work data repository": the Work\'s existing data repo, with coordinates resolved per upload from the Work entity.',
 				'x-envVar': 'GITHUB_STORAGE_MODE'
 			},
 			token: {
 				type: 'string',
 				title: 'Token',
 				description:
-					'GitHub PAT with `contents:write` scope on the storage repo. Ignored in `data-repo` mode (the Work-owner OAuth token is used).',
+					'GitHub PAT with `contents:write` scope on the storage repo. Ignored with "Work data repository" (the Work-owner OAuth token is used).',
 				'x-secret': true,
 				'x-envVar': 'GITHUB_STORAGE_TOKEN',
 				'x-showIf': { field: 'mode', value: 'separate-repo' }
@@ -128,21 +132,28 @@ export class GitHubStoragePlugin implements IPlugin, IStoragePlugin {
 			},
 			lfsTransport: {
 				type: 'string',
-				enum: ['api', 'git-cli'],
+				...labeledChoices([
+					{ value: 'api', label: 'Batch API over HTTPS' },
+					{ value: 'git-cli', label: 'git and git-lfs on the host' }
+				]),
 				default: 'api',
 				title: 'LFS transport',
 				description:
-					'How LFS objects reach the server. `api` (default) talks to the GitHub LFS Batch API directly over HTTPS — no `git`/`git-lfs` binaries required. `git-cli` shells out to `git` + `git-lfs` (requires both on PATH; reserved for hosts that prefer the native binaries over HTTP signed URLs).',
+					'How LFS objects reach the server. "Batch API over HTTPS" (default) talks to the GitHub LFS Batch API directly, with no `git`/`git-lfs` binaries required. "git and git-lfs on the host" shells out to `git` + `git-lfs` (requires both on PATH; reserved for hosts that prefer the native binaries over HTTP signed URLs).',
 				'x-envVar': 'GITHUB_STORAGE_LFS_TRANSPORT',
 				'x-showIf': { field: 'lfsEnabled', value: true }
 			},
 			transport: {
 				type: 'string',
-				enum: ['auto', 'contents-api', 'clone-and-push'],
+				...labeledChoices([
+					{ value: 'auto', label: 'Automatic' },
+					{ value: 'contents-api', label: 'Contents API' },
+					{ value: 'clone-and-push', label: 'Clone and push' }
+				]),
 				default: 'auto',
 				title: 'Write transport',
 				description:
-					'How the pointer or blob is committed. `auto` picks `contents-api` for `separate-repo` and `clone-and-push` for `data-repo`. Override only if you have a specific reason.',
+					'How the pointer or blob is committed. "Automatic" picks "Contents API" for a separate repository and "Clone and push" for the Work data repository. Override only if you have a specific reason.',
 				'x-envVar': 'GITHUB_STORAGE_TRANSPORT'
 			}
 		},

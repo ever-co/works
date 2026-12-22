@@ -16,6 +16,7 @@ import {
     MaxLength,
     Min,
     MinLength,
+    ValidateIf,
     ValidateNested,
 } from 'class-validator';
 import { Type } from 'class-transformer';
@@ -39,6 +40,7 @@ import {
 // list's page size, imported rather than re-typed so the dialog counter,
 // the validator and the query cap can never disagree.
 import {
+    AGENT_BUDGET_CAP_CENTS_MAX,
     AGENT_HALT_NOTE_MAX,
     AGENT_HELD_WORK_PAGE_SIZE,
     AGENT_INIT_SCRIPT_MAX_BYTES,
@@ -536,6 +538,29 @@ export class UpdateAgentGuardrailsDto {
     @ValidateNested()
     @Type(() => AgentGuardrailsDto)
     guardrails?: AgentGuardrailsDto | null;
+}
+
+/**
+ * Body for `PUT /api/agents/:id/budget`. The field is required: a number
+ * sets the cap, `null` removes it, so an empty body is a 400 rather than
+ * a silent "no cap".
+ */
+export class UpdateAgentBudgetDto {
+    @ApiProperty({
+        type: Number,
+        nullable: true,
+        minimum: 0,
+        maximum: AGENT_BUDGET_CAP_CENTS_MAX,
+        description:
+            'Spending cap in cents for the budget period (a calendar month unless the row already has ' +
+            'another interval). A run that would start at or past it fails with agent_budget_exceeded. ' +
+            '`null` removes the cap.',
+    })
+    @ValidateIf((_body, value) => value !== null)
+    @IsInt()
+    @Min(0)
+    @Max(AGENT_BUDGET_CAP_CENTS_MAX)
+    capCents: number | null;
 }
 
 export class ListAgentsQueryDto {

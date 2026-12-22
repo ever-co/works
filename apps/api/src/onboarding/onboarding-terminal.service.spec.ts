@@ -1,5 +1,8 @@
+import { createHmac } from 'node:crypto';
 import { Logger } from '@nestjs/common';
+import { WebhookDeliveryService } from '@ever-works/agent/onboarding';
 import { OnboardingTerminalService } from './onboarding-terminal.service';
+import { WebhookSecretService } from '../webhooks/webhook-secret.service';
 
 jest.mock('@ever-works/agent/database', () => ({}));
 jest.mock('@ever-works/agent/entities', () => ({
@@ -33,11 +36,13 @@ describe('OnboardingTerminalService', () => {
                 webhookUrl: string | null;
                 accountId: string | null;
                 repoUrlCanonical: string;
+                webhookSecretEncrypted: string | null;
             }>;
             deliveryResult?: { ok: boolean; status?: number };
             subscriptions?: Array<{ id: string; url: string; secretEncrypted: string }>;
             stateMarker?: { write: jest.Mock };
             gitFacade?: { getAccessToken: jest.Mock };
+            webhookSecrets?: WebhookSecretService;
         } = {},
     ) => {
         const onboardingRepo = {
@@ -68,6 +73,7 @@ describe('OnboardingTerminalService', () => {
             delivery as any,
             (overrides.stateMarker ?? null) as any,
             (overrides.gitFacade ?? null) as any,
+            overrides.webhookSecrets ?? null,
         );
         return { svc, onboardingRepo, webhookSubs, delivery };
     };
@@ -90,6 +96,43 @@ describe('OnboardingTerminalService', () => {
         expect(arg.payload.status).toBe('deployed');
         expect(arg.payload.workId).toBe('w-1');
         expect(result.webhook?.ok).toBe(true);
+    });
+
+    it('sends the body the webhook contract describes, under the delivery id it carries', async () => {
+        const stateMarker = { write: jest.fn().mockResolvedValue(undefined) };
+        const gitFacade = { getAccessToken: jest.fn().mockResolvedValue('registrant-token') };
+        const { svc, delivery } = create({
+            onboardingRow: {
+                id: 'ob-1',
+                webhookUrl: 'https://hooks.example.com/p',
+                accountId: 'acc-1',
+                repoUrlCanonical: 'https://github.com/octocat/awesome-mcp',
+            },
+            stateMarker,
+            gitFacade,
+        });
+
+        await svc.notify(baseInput);
+
+        const arg = delivery.deliver.mock.calls[0][0];
+        expect(arg.payload).toEqual({
+            event: 'onboarding.terminal',
+            deliveryId: expect.any(String),
+            occurredAt: expect.any(String),
+            onboardingId: 'ob-1',
+            workId: 'w-1',
+            status: 'deployed',
+            subdomain: 'mydir.ever.works',
+            deploymentUrl: 'https://mydir.ever.works',
+            failureCode: undefined,
+            failureMessage: undefined,
+            updatedAt: arg.payload.occurredAt,
+        });
+        expect(arg.deliveryId).toBe(arg.payload.deliveryId);
+        const marker = stateMarker.write.mock.calls[0][0].state;
+        expect(marker).not.toHaveProperty('event');
+        expect(marker).not.toHaveProperty('onboardingId');
+        expect(marker.deliveryId).toBe(arg.payload.deliveryId);
     });
 
     it('marks subscriptions success when delivery is 2xx', async () => {
@@ -161,6 +204,113 @@ describe('OnboardingTerminalService', () => {
         await svc.notify(baseInput, { includeSubscriptions: true });
         expect(webhookSubs.incrementFailure).toHaveBeenCalledWith('sub-1');
         expect(webhookSubs.markFailed).toHaveBeenCalledWith('sub-1');
+    });
+
+    describe('registration secret', () => {
+        const ORIGINAL_KEY = process.env.PLATFORM_ENCRYPTION_KEY;
+        const ORIGINAL_FALLBACK = process.env.WEBHOOK_FALLBACK_SECRET;
+        const hookUrl = 'https://hooks.example.com/p';
+
+        afterEach(() => {
+            restoreEnv('PLATFORM_ENCRYPTION_KEY', ORIGINAL_KEY);
+            restoreEnv('WEBHOOK_FALLBACK_SECRET', ORIGINAL_FALLBACK);
+        });
+
+        const issueSecret = () => {
+            process.env.PLATFORM_ENCRYPTION_KEY = 'ab'.repeat(32);
+            const webhookSecrets = new WebhookSecretService();
+            return { webhookSecrets, issued: webhookSecrets.generateSecret() };
+        };
+
+        it('signs the webhook with the secret issued at registration', async () => {
+            const { webhookSecrets, issued } = issueSecret();
+            const { svc, delivery } = create({
+                onboardingRow: {
+                    id: 'ob-1',
+                    webhookUrl: hookUrl,
+                    accountId: null,
+                    webhookSecretEncrypted: issued.encrypted,
+                },
+                webhookSecrets,
+            });
+
+            await svc.notify(baseInput);
+
+            expect(delivery.deliver.mock.calls[0][0].secret).toBe(issued.raw);
+        });
+
+        it('sends a webhook the agent verifies with the secret it was given', async () => {
+            const { webhookSecrets, issued } = issueSecret();
+            const sent: Array<{ body: string; headers: Record<string, string> }> = [];
+            const httpClient = {
+                post: jest.fn(async (args: { body: string; headers: Record<string, string> }) => {
+                    sent.push(args);
+                    return { status: 202 };
+                }),
+            };
+            const onboardingRepo = {
+                findById: jest.fn().mockResolvedValue({
+                    id: 'ob-1',
+                    webhookUrl: hookUrl,
+                    accountId: null,
+                    webhookSecretEncrypted: issued.encrypted,
+                }),
+            };
+            const svc = new OnboardingTerminalService(
+                onboardingRepo as any,
+                {} as any,
+                new WebhookDeliveryService(httpClient),
+                null,
+                null,
+                webhookSecrets,
+            );
+
+            const result = await svc.notify(baseInput);
+
+            const [request] = sent;
+            const expected = `sha256=${createHmac('sha256', issued.raw).update(request.body).digest('hex')}`;
+            expect(result.webhook?.ok).toBe(true);
+            expect(request.headers['X-Hub-Signature-256']).toBe(expected);
+        });
+
+        it('keeps the server fallback secret for a registration made without one', async () => {
+            process.env.WEBHOOK_FALLBACK_SECRET = 'f'.repeat(40);
+            const { svc, delivery } = create({
+                onboardingRow: { id: 'ob-1', webhookUrl: hookUrl, accountId: null },
+                webhookSecrets: new WebhookSecretService(),
+            });
+
+            await svc.notify(baseInput);
+
+            expect(delivery.deliver.mock.calls[0][0].secret).toBe('f'.repeat(40));
+        });
+
+        it('skips the webhook, and still writes the marker, when the stored secret cannot be read', async () => {
+            delete process.env.PLATFORM_ENCRYPTION_KEY;
+            const stateMarker = { write: jest.fn().mockResolvedValue(undefined) };
+            const gitFacade = { getAccessToken: jest.fn().mockResolvedValue('registrant-token') };
+            const { svc, delivery } = create({
+                onboardingRow: {
+                    id: 'ob-1',
+                    webhookUrl: hookUrl,
+                    accountId: 'acc-1',
+                    repoUrlCanonical: 'https://github.com/octocat/awesome-mcp',
+                    webhookSecretEncrypted: 'enc::v1::c3RvcmVkLWJ5LWFub3RoZXIta2V5',
+                },
+                webhookSecrets: new WebhookSecretService(),
+                stateMarker,
+                gitFacade,
+            });
+
+            const result = await svc.notify(baseInput);
+
+            expect(delivery.deliver).not.toHaveBeenCalled();
+            expect(result.webhook).toBeUndefined();
+            expect(result.markerWritten).toBe(true);
+            expect(warnSpy).toHaveBeenCalledWith(
+                expect.stringContaining('onboarding.terminal.webhook_failed id=ob-1'),
+            );
+        });
     });
 
     describe('state marker', () => {

@@ -36,6 +36,7 @@ import { config as agentConfig } from '@ever-works/agent/config';
 import { resolveTrustProxyHops } from './config/trust-proxy';
 import { applyHttpKeepAliveTimeouts } from './config/http-keep-alive';
 import { resolveListenAddress } from './config/listen-address';
+import { unrecognisedJobRuntimeWarning } from './config/job-runtime-boot-log';
 import { FleetPreviewHostHandler } from './fleet/ports/preview-host.handler';
 import { DataSource } from 'typeorm';
 import { assertMigrationsLoaded } from './config/migrations-loaded';
@@ -79,12 +80,7 @@ async function bootstrap() {
     const activeRuntime = agentConfig.jobRuntime.getActiveProviderId();
     const requestedRaw = (process.env.EVER_WORKS_JOB_RUNTIME ?? '').trim();
     if (requestedRaw && requestedRaw.toLowerCase() !== activeRuntime) {
-        bootLogger.warn(
-            `EVER_WORKS_JOB_RUNTIME='${requestedRaw}' is not a recognised provider id; ` +
-                `falling back to the default ('${activeRuntime}'). ` +
-                `Valid ids: trigger | temporal | bullmq | pgboss | inngest. ` +
-                `See docs/specs/architecture/job-runtime-providers.md §4.`,
-        );
+        bootLogger.warn(unrecognisedJobRuntimeWarning(requestedRaw, activeRuntime));
     }
     if (agentConfig.jobRuntime.isExperimentalProvider()) {
         bootLogger.warn(

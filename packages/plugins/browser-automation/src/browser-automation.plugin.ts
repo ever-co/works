@@ -22,7 +22,11 @@ import type {
 	ValidationError,
 	ValidationResult
 } from '@ever-works/plugin';
-import { BrowserAutomationNotProvisionedError, BrowserNavigationBlockedError } from '@ever-works/plugin';
+import {
+	BrowserAutomationNotProvisionedError,
+	BrowserNavigationBlockedError,
+	labeledChoices
+} from '@ever-works/plugin';
 import {
 	MAX_ACT_STEPS,
 	MAX_EXTRACT_NODES,
@@ -122,8 +126,11 @@ export class BrowserAutomationPlugin implements IPlugin, IBrowserAutomationPlugi
 				type: 'string',
 				title: 'Sub-resource policy',
 				description:
-					'"public-only" lets a page load assets from any public host (private/internal targets stay blocked). "allowlist" additionally restricts every asset to the navigation allowlist.',
-				enum: ['public-only', 'allowlist'],
+					'"Any public host" lets a page load assets from any public host (private/internal targets stay blocked). "Allowlisted hosts only" additionally restricts every asset to the navigation allowlist.',
+				...labeledChoices([
+					{ value: 'public-only', label: 'Any public host' },
+					{ value: 'allowlist', label: 'Allowlisted hosts only' }
+				]),
 				default: 'public-only'
 			},
 			allowPrivateNetwork: {

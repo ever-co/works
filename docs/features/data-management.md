@@ -142,7 +142,7 @@ Import is a two-step process: **preview** then **apply**.
 
 ### Step 1: Preview
 
-Upload a JSON file to analyze its contents before making any changes. The preview accepts version 1 files only for now: a version 2 file, one with Agents, Skills or Tasks, is refused with _Unsupported export version: 2_. The preview returns:
+Upload a JSON file to analyze its contents before making any changes. The preview accepts version 1 files and version 2 files, the ones that also carry Agents, Skills or Tasks. Any other version is refused with _Unsupported export version_. The preview returns:
 
 | Field              | Description                                                     |
 | ------------------ | --------------------------------------------------------------- |
@@ -182,6 +182,8 @@ Once conflicts are resolved, the import creates/updates:
 2. **Work relations** — members, custom domains, plugins, advanced prompts, schedules
 3. **Repository data** — clones the data repo, writes items, categories, tags, collections, comparisons, site config, and markdown templates, then commits and pushes
 4. **User plugins** — upserts plugin configurations
+
+Importing an export, or pulling a GitHub Sync repository, also restores the Agents, Skills and Tasks it contains, after your Works. An Agent or Skill whose slug your account already uses is skipped and left as it is. Imported Agents start as drafts with every permission off. Tasks are always added as new Tasks, so importing the same file twice creates them twice. If the Agents, Skills and Tasks cannot be restored, your Works are still imported and the problem is listed in the import warnings.
 
 ### API Endpoints
 
@@ -267,7 +269,7 @@ Under **Additional sections (v2 payload)**, four boxes add **Agents**, **Skills*
 
 Reads the structured files from the repository, reconstructs an export payload, and presents it as an import preview. The same conflict resolution flow applies.
 
-Pull reads version 1 repositories only for now. A repository with an `agents/`, `skills/` or `tasks/` folder is refused at the preview with _Unsupported export version: 2_.
+Pull reads version 1 and version 2 repositories. A repository with `agents/`, `skills/` or `tasks/` folders brings those back too, as an import does.
 
 ### API Endpoints
 

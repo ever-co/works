@@ -1,0 +1,158 @@
+import { createTranslator } from 'next-intl';
+import { describe, expect, it } from 'vitest';
+import { localeMessages, localeNames, readLocaleBundle } from './locale-messages';
+
+/**
+ * The claim page (`claim`), where someone accepts an invitation to a Work or takes ownership of
+ * it, was written in English in its code: its title, the reasons an invitation cannot be used, the
+ * heading, the accept button and what happens after accepting. Every leaf must exist in each
+ * bundle with its own text, keep the English placeholders, plural and rich-text tags, and format.
+ */
+const ROOT = 'claim';
+const ENGLISH_LEAF_COUNT = 31;
+
+/** Locales whose own word is spelled like the English one. */
+const SAME_AS_ENGLISH_IN: Record<string, readonly string[]> = {
+    'page.upstream': ['de', 'nl'],
+};
+
+/** Placeholders that select a plural form. */
+const NUMERIC_VALUES = { count: 3 };
+
+type Tree = { [key: string]: string | Tree };
+type Wrap = (chunks: string) => string;
+type Values = Record<string, string | number | Wrap>;
+type Markup = (key: string, values: Values) => string;
+
+function at(root: Tree, path: string): string | Tree | undefined {
+    let node: string | Tree | undefined = root;
+    for (const key of path.split('.')) {
+        if (node === undefined || typeof node === 'string') {
+            return undefined;
+        }
+        node = node[key];
+    }
+    return node;
+}
+
+function leaves(node: Tree, prefix: string): string[] {
+    return Object.entries(node).flatMap(([key, value]) => {
+        const path = `${prefix}.${key}`;
+        if (typeof value === 'string') {
+            return [path];
+        }
+        return leaves(value, path);
+    });
+}
+
+function relative(path: string): string {
+    return path.slice(ROOT.length + 1);
+}
+
+function mayMatchEnglish(path: string, locale: string): boolean {
+    return SAME_AS_ENGLISH_IN[relative(path)]?.includes(locale) ?? false;
+}
+
+function placeholders(message: string): string[] {
+    return [
+        ...new Set([...message.matchAll(/\{\s*([A-Za-z0-9_]+)\s*[,}]/g)].map((match) => match[1])),
+    ];
+}
+
+function tags(message: string): string[] {
+    return [...new Set([...message.matchAll(/<([A-Za-z0-9_]+)>/g)].map((match) => match[1]))];
+}
+
+function isNumeric(name: string): boolean {
+    return name in NUMERIC_VALUES;
+}
+
+function wrapIn(tag: string): Wrap {
+    return (chunks) => `<${tag}>${chunks}</${tag}>`;
+}
+
+/** A recognizable token for each text placeholder, the numbers for the numeric ones, each tag kept. */
+function sampleValues(message: string): Values {
+    const values: Values = { ...NUMERIC_VALUES };
+    for (const name of placeholders(message)) {
+        if (!isNumeric(name)) {
+            values[name] = `[${name}]`;
+        }
+    }
+    for (const tag of tags(message)) {
+        values[tag] = wrapIn(tag);
+    }
+    return values;
+}
+
+function usesIcuArguments(message: string): boolean {
+    return /\{\s*[A-Za-z0-9_]+\s*,/.test(message);
+}
+
+function withSampleValues(message: string, values: Values): string {
+    return message.replace(/\{\s*([A-Za-z0-9_]+)\s*\}/g, (_, name: string) => String(values[name]));
+}
+
+/** The sample tokens an English render shows. */
+function tokensIn(rendered: string): string[] {
+    return rendered.match(/\[[A-Za-z0-9_]+\]/g) ?? [];
+}
+
+const en = readLocaleBundle('en') as Tree;
+const paths = leaves(at(en, ROOT) as Tree, ROOT);
+const englishMarkup = createTranslator({ locale: 'en', messages: localeMessages('en') })
+    .markup as unknown as Markup;
+const translatedLocales = localeNames().filter((locale) => locale !== 'en');
+
+describe('claim page strings', () => {
+    it('reads the claim page leaves from en.json', () => {
+        expect(localeNames()).toHaveLength(21);
+        expect(paths).toHaveLength(ENGLISH_LEAF_COUNT);
+        for (const key of Object.keys(SAME_AS_ENGLISH_IN)) {
+            expect(paths, key).toContain(`${ROOT}.${key}`);
+        }
+    });
+
+    it('gives no tag the name of a placeholder, so a rich render can fill both', () => {
+        for (const path of paths) {
+            const english = at(en, path) as string;
+            const shared = tags(english).filter((tag) => placeholders(english).includes(tag));
+            expect(shared, path).toEqual([]);
+        }
+    });
+
+    it.each(translatedLocales)('is translated in %s', (locale) => {
+        const bundle = readLocaleBundle(locale) as Tree;
+        const errors: string[] = [];
+        const translator = createTranslator({
+            locale,
+            messages: localeMessages(locale),
+            onError: (error) => errors.push(error.message),
+        });
+        const markup = translator.markup as unknown as Markup;
+
+        for (const path of paths) {
+            const english = at(en, path) as string;
+            const message = at(bundle, path);
+            expect(typeof message, `${locale}: ${path} is missing`).toBe('string');
+            const text = message as string;
+            if (!mayMatchEnglish(path, locale)) {
+                expect(text, `${locale}: ${path} is the English text`).not.toBe(english);
+            }
+
+            const values = sampleValues(english);
+            const rendered = markup(path, values);
+            for (const token of tokensIn(englishMarkup(path, values))) {
+                expect(rendered, `${locale}: ${path} drops ${token}`).toContain(token);
+            }
+            for (const tag of tags(english)) {
+                expect(rendered, `${locale}: ${path} drops <${tag}>`).toContain(`<${tag}>`);
+            }
+            if (!usesIcuArguments(text)) {
+                expect(rendered, `${locale}: ${path}`).toBe(withSampleValues(text, values));
+            }
+        }
+
+        expect(errors).toEqual([]);
+    });
+});

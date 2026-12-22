@@ -101,6 +101,13 @@ function leafNames(node: unknown): string[] {
     );
 }
 
+/** True when `notice` quotes the setting's `heading`. */
+function namesSetting(notice: unknown, heading: unknown): boolean {
+    if (typeof notice !== 'string') return false;
+    if (typeof heading !== 'string') return false;
+    return notice.includes(heading);
+}
+
 function placeholders(message: string): string[] {
     return [...message.matchAll(/\{\s*([A-Za-z0-9_]+)\s*[,}]/g)].map((match) => match[1]).sort();
 }
@@ -215,9 +222,9 @@ describe('APW-08 evolve copy (T28)', () => {
                 }
             }
             const notice = at(json, 'dashboard.missionDetail.output.repoIsolationOff');
-            if (typeof notice !== 'string' || !notice.includes('Task isolation')) {
-                // The setting is labelled "Task isolation" in every bundle, so the notice names it
-                // the way the settings page shows it.
+            const settingHeading = at(json, 'dashboard.workDetail.settings.taskIsolation.title');
+            if (!namesSetting(notice, settingHeading)) {
+                // The notice names the setting the way the bundle's settings page heads it.
                 problems.push(
                     `${locale}: repoIsolationOff does not name the Task isolation setting`,
                 );

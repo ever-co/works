@@ -28,6 +28,7 @@ import { OnboardingService } from './onboarding.service';
 import { OnboardingTerminalService } from './onboarding-terminal.service';
 import { OnboardingMarkerFileWriter } from './onboarding-marker-file.writer';
 import { OnboardingTerminalListener } from './onboarding-terminal.listener';
+import { WebhookSecretService } from '../webhooks/webhook-secret.service';
 import { OnboardingAccountAdapter } from './onboarding-account.adapter';
 import { OnboardingWorkAdapter } from './onboarding-work.adapter';
 import { WellKnownController } from './well-known.controller';
@@ -90,6 +91,8 @@ import { UsersModule } from '../users/users.module';
         WorksManifestService,
         FetchWebhookHttpClient,
         WebhookDeliveryService,
+        // Dependency-free, so provided here rather than importing the whole webhooks module.
+        WebhookSecretService,
         OnboardingRequestRepository,
         WebhookSubscriptionRepository,
         OnboardingStateService,

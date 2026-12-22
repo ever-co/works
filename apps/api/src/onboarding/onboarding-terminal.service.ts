@@ -8,8 +8,12 @@ import {
 } from '@ever-works/agent/onboarding';
 import { OnboardingRequestRepository } from '@ever-works/agent/onboarding';
 import type { OnboardingRequest } from '@ever-works/agent/entities';
+import type { WebhookEventTerminal } from '@ever-works/contracts/api';
 import { GitFacadeService } from '@ever-works/agent/facades';
 import { getErrorMessage } from '@ever-works/agent/utils';
+import { WebhookSecretService } from '../webhooks/webhook-secret.service';
+
+const UNREADABLE_SECRET = 'The registration webhook secret could not be read.';
 
 export interface TerminalNotification {
     readonly onboardingId: string;
@@ -20,6 +24,9 @@ export interface TerminalNotification {
     readonly failureCode?: string;
     readonly failureMessage?: string;
 }
+
+/** The `onboarding.terminal` webhook body: the contract's fields, plus the `updatedAt` it always carried. */
+type TerminalWebhookBody = WebhookEventTerminal & Pick<StateMarkerPayload, 'updatedAt'>;
 
 export interface TerminalNotifyOptions {
     /** Also post to the active webhook subscriptions of the Work (off unless set to true). */
@@ -65,6 +72,9 @@ export class OnboardingTerminalService {
         @Optional()
         @Inject(GitFacadeService)
         private readonly gitFacade: GitFacadeService | null = null,
+        @Optional()
+        @Inject(WebhookSecretService)
+        private readonly webhookSecrets: WebhookSecretService | null = null,
     ) {}
 
     async notify(
@@ -88,16 +98,18 @@ export class OnboardingTerminalService {
             failureMessage: input.failureMessage,
         };
 
+        const body = terminalWebhookBody(input, payload);
+
         let webhookResult: DeliveryResult | undefined;
         if (row.webhookUrl) {
-            webhookResult = await this.deliverRegistrationWebhook(row.id, row.webhookUrl, payload);
+            webhookResult = await this.deliverRegistrationWebhook(row, row.webhookUrl, body);
         }
 
         const includeSubscriptions = options.includeSubscriptions === true;
         if (row.accountId && includeSubscriptions) {
             const subs = await this.webhookSubs.listActiveForWork(input.workId).catch(() => []);
             for (const sub of subs) {
-                const result = await this.deliveryFor(sub.url, payload, sub.secretEncrypted);
+                const result = await this.deliveryFor(sub.url, body, sub.secretEncrypted);
                 if (result.ok) {
                     await this.webhookSubs.markSuccess(sub.id).catch(() => {});
                 } else {
@@ -119,18 +131,37 @@ export class OnboardingTerminalService {
 
     /** A webhook that cannot be sent is logged and leaves the rest of the fan-out running. */
     private async deliverRegistrationWebhook(
-        onboardingId: string,
+        row: OnboardingRequest,
         url: string,
-        payload: StateMarkerPayload,
+        body: TerminalWebhookBody,
     ): Promise<DeliveryResult | undefined> {
         try {
-            return await this.deliveryFor(url, payload);
+            const secret = this.registrationWebhookSecret(row);
+            return await this.deliveryFor(url, body, secret);
         } catch (err) {
             this.logger.warn(
-                `onboarding.terminal.webhook_failed id=${onboardingId} reason=${getErrorMessage(err)}`,
+                `onboarding.terminal.webhook_failed id=${row.id} reason=${getErrorMessage(err)}`,
             );
             return undefined;
         }
+    }
+
+    /**
+     * The secret issued with the registration, which the agent verifies with. A registration made
+     * without one keeps the server's fallback secret.
+     */
+    private registrationWebhookSecret(row: OnboardingRequest): string {
+        if (!row.webhookSecretEncrypted) {
+            return this.resolveFallbackSecret();
+        }
+        if (!this.webhookSecrets) {
+            throw new Error(UNREADABLE_SECRET);
+        }
+        const secret = this.webhookSecrets.decrypt(row.webhookSecretEncrypted);
+        if (!secret) {
+            throw new Error(UNREADABLE_SECRET);
+        }
+        return secret;
     }
 
     private async writeStateMarker(
@@ -163,21 +194,18 @@ export class OnboardingTerminalService {
         return this.gitFacade.getAccessToken({ providerId: 'github', userId: row.accountId });
     }
 
-    /** Test seam — the per-request webhook uses a per-account secret in the
-     * full implementation. For the per-request hook supplied during
-     * registration we use a deterministic placeholder until T10 wires the
-     * encrypted secret store; the agent verifies with the same value
-     * returned in the registration response (future). */
+    /** Signs and sends one `onboarding.terminal` webhook (the server fallback secret unless given one). */
     private async deliveryFor(
         url: string,
-        payload: StateMarkerPayload,
+        body: TerminalWebhookBody,
         secret = this.resolveFallbackSecret(),
     ): Promise<DeliveryResult> {
         return this.delivery.deliver({
             url,
             secret,
-            event: 'onboarding.terminal',
-            payload: payload as unknown as Record<string, unknown>,
+            event: body.event,
+            payload: body as unknown as Record<string, unknown>,
+            deliveryId: body.deliveryId,
         });
     }
 
@@ -219,4 +247,23 @@ function cryptoRandomUuid(): string {
     // the @nestjs lifecycle imports it before crypto is hot-loaded.
     // eslint-disable-next-line @typescript-eslint/no-require-imports
     return require('node:crypto').randomUUID();
+}
+
+function terminalWebhookBody(
+    input: TerminalNotification,
+    marker: StateMarkerPayload,
+): TerminalWebhookBody {
+    return {
+        event: 'onboarding.terminal',
+        deliveryId: marker.deliveryId,
+        occurredAt: marker.updatedAt,
+        onboardingId: input.onboardingId,
+        workId: marker.workId,
+        status: input.status,
+        subdomain: marker.subdomain,
+        deploymentUrl: marker.deploymentUrl,
+        failureCode: marker.failureCode,
+        failureMessage: marker.failureMessage,
+        updatedAt: marker.updatedAt,
+    };
 }
