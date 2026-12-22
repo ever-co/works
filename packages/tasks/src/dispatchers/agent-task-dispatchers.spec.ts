@@ -6,6 +6,7 @@ vi.mock('@trigger.dev/sdk', () => ({
 
 import { tasks } from '@trigger.dev/sdk';
 import {
+    agentHeartbeatTriggerAdapter,
     agentChatReplyTriggerAdapter,
     agentTaskExecuteTriggerAdapter,
     terminalSessionTriggerAdapter,
@@ -75,6 +76,46 @@ describe('dispatcher adapters — loud degradation gate', () => {
             expect.objectContaining({ taskId: 'task-1' }),
             { idempotencyKey: PAYLOAD.dedupKey },
         );
+    });
+});
+
+/**
+ * The SDK sends a trigger again after a lost connection or a 5xx, and the
+ * heartbeat task re-claims a run row that is already `running`: without a
+ * key, one scheduled tick could execute twice.
+ */
+describe('agentHeartbeatTriggerAdapter', () => {
+    const HEARTBEAT_PAYLOAD = {
+        agentId: 'agent-1',
+        userId: 'user-1',
+        runId: '7c1e4b52-3d0a-4f8e-9b6a-2e5d8c1f0a93',
+        scheduledFor: new Date('2026-12-22T09:00:00.000Z'),
+    };
+
+    it('keys idempotency on the run row, so a resent trigger starts no second run', async () => {
+        const handle = await agentHeartbeatTriggerAdapter.enqueue(HEARTBEAT_PAYLOAD);
+
+        expect(handle).toEqual({ runId: 'run_123' });
+        expect(tasks.trigger).toHaveBeenCalledWith(
+            'agent-heartbeat',
+            {
+                agentId: 'agent-1',
+                userId: 'user-1',
+                runId: HEARTBEAT_PAYLOAD.runId,
+                scheduledFor: '2026-12-22T09:00:00.000Z',
+            },
+            { idempotencyKey: `agent-heartbeat:${HEARTBEAT_PAYLOAD.runId}` },
+        );
+    });
+
+    it('enqueues without a key when no run row was created', async () => {
+        await agentHeartbeatTriggerAdapter.enqueue({
+            agentId: 'agent-1',
+            userId: 'user-1',
+            scheduledFor: HEARTBEAT_PAYLOAD.scheduledFor,
+        });
+
+        expect(tasks.trigger).toHaveBeenCalledWith('agent-heartbeat', expect.anything(), {});
     });
 });
 

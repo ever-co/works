@@ -224,6 +224,8 @@ Approvals and escalations are the human-facing layer. Underneath, several mechan
 
 `pauseAfterFailures` defaults to **3** and accepts 1–20. Set it on the Agent's **Settings** tab (`/agents/:id/settings`) in the **Pause after failures** field, alongside the permission switches that gate what the Agent may do at all.
 
+A heartbeat its budget refused never ran, and one a person interrupted says nothing about whether the Agent works: neither changes the count. A capped Agent keeps its schedule, records `budget-blocked` as its last run, and runs again once the next budget period begins. Resuming an Agent starts its count again from zero.
+
 ### The doom-loop detector
 
 A retry budget stops a run looping forever. It does not stop it looping **pointlessly** — an Agent failing the same check with the same error on attempts 1, 2 and 3 will happily spend 4 and 5 hitting the same wall. The detector recognises that from the failure trail itself, stops, and escalates with the evidence attached, so the remaining budget is spent on a human decision instead of a fifth identical failure.

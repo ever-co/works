@@ -63,6 +63,7 @@ const RETRY_SAFE_REMOTE_METHODS: ReadonlySet<string> = new Set<string>([
     'AgentRunRepository.updateGateResults',
     'AgentRunRepository.updateTelemetry',
     'AgentRepository.releaseAfterRun',
+    'AgentRepository.releaseAfterUncountedRun',
     // Pointer-CAS of the same (latestRunId, latestRunStatus) pair.
     'TaskRunDenormService.recordQueued',
     'TaskRunDenormService.recordStarted',

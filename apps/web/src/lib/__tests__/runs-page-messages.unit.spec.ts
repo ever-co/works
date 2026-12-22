@@ -19,7 +19,7 @@ describeAreaStrings({
         'receipt.agent': ['de', 'fr', 'nl', 'pl'],
         'receipt.credits': ['nl'],
         'receipt.creditsLabel': ['de', 'nl'],
-        'receipt.mission': ['de', 'fr', 'zh'],
+        'receipt.mission': ['de', 'fr'],
         'receipt.task': ['it', 'vi'],
         'receipt.tokens': ['es', 'nl', 'pt'],
         'table.caption': ['nl'],

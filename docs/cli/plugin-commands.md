@@ -152,14 +152,14 @@ The `PluginSettingsPromptService` handles all interactive settings input. It ext
 
 The checks run in this order; the first match decides the prompt.
 
-| Schema Type           | Widget         | Prompt Style                                                                               |
-| --------------------- | -------------- | ------------------------------------------------------------------------------------------ |
-| `string` + `x-secret` | none           | Password input (masked). When a value is already stored, leaving it empty keeps that value |
-| `string`              | `model-select` | Fetches models from API, presents as list with context size                                |
-| `string` + `enum`     | none           | Select list from enum values                                                               |
-| `boolean`             | none           | Yes/No confirmation                                                                        |
-| `number`              | none           | Numeric input with `minimum`/`maximum` validation                                          |
-| `string` (default)    | none           | Text input                                                                                 |
+| Schema Type           | Widget         | Prompt Style                                                                                           |
+| --------------------- | -------------- | ------------------------------------------------------------------------------------------------------ |
+| `string` + `x-secret` | none           | Password input (masked). When a value is already stored, leaving it empty keeps that value             |
+| `string`              | `model-select` | Fetches models from API, presents as list with context size                                            |
+| `string` + `enum`     | none           | Select list from enum values. A value the schema labels shows its label, then the stored value in grey |
+| `boolean`             | none           | Yes/No confirmation                                                                                    |
+| `number`              | none           | Numeric input with `minimum`/`maximum` validation                                                      |
+| `string` (default)    | none           | Text input                                                                                             |
 
 ### Model Selection
 
@@ -277,7 +277,7 @@ const result = await promptService.promptSettings({
 });
 ```
 
-When `scope` is `'work'` and an inherited value exists, the prompt displays it (secret values as `••••`):
+When `scope` is `'work'` and an inherited value exists, the prompt displays it (secret values as `••••`, a labelled choice as its label and stored value):
 
 ```
   Inherited: gpt-6-astra

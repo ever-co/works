@@ -16,6 +16,7 @@ vi.mock('@/i18n/navigation', () => ({
 }));
 vi.mock('@/components/ui/show-datetime', () => ({
     ShowDateTime: ({ value }: { value?: string | null }) => <span>{value}</span>,
+    useDateTimeText: () => (value: string | null | undefined) => value ?? '—',
 }));
 
 const AGENT = '11111111-2222-4333-8444-555555555555';

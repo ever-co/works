@@ -9,7 +9,7 @@ import type {
     ComputerSessionHolderView,
 } from '@ever-works/contracts';
 import { Button } from '@/components/ui/button';
-import { ShowDateTime } from '@/components/ui/show-datetime';
+import { ShowDateTime, useDateTimeText } from '@/components/ui/show-datetime';
 import { relativeTimeParts } from '@/components/dashboard/runner-status.shared';
 import { ROUTES } from '@/lib/constants';
 
@@ -251,6 +251,8 @@ export function ComputerStoppedBanner({
     since: string | null;
 }) {
     const t = useTranslations('dashboard.computer.stopped');
+    const dateTimeText = useDateTimeText();
+    const time = dateTimeText(since);
     return (
         <div
             data-testid="computer-stopped"
@@ -258,9 +260,7 @@ export function ComputerStoppedBanner({
             className="mx-auto max-w-2xl rounded-lg border border-danger/30 bg-danger/5 px-4 py-3 text-sm"
         >
             <p className="font-medium text-danger">
-                {reason
-                    ? t('banner', { reason, time: since ?? '—' })
-                    : t('bannerNoReason', { time: since ?? '—' })}
+                {reason ? t('banner', { reason, time }) : t('bannerNoReason', { time })}
             </p>
             <p className="text-text-secondary dark:text-text-secondary-dark">{t('body')}</p>
         </div>
@@ -281,6 +281,7 @@ export function ComputerOverLimitState({
     onPickAnother: () => void;
 }) {
     const t = useTranslations('dashboard.computer.overLimit');
+    const dateTimeText = useDateTimeText();
     return (
         <Card
             testId="computer-over-limit"
@@ -295,7 +296,7 @@ export function ComputerOverLimitState({
                 <ul className="text-sm text-text-secondary dark:text-text-secondary-dark">
                     {sessions.map((session) => (
                         <li key={session.sessionId}>
-                            {t('rowWatching', { time: session.since ?? '—' })}
+                            {t('rowWatching', { time: dateTimeText(session.since) })}
                         </li>
                     ))}
                 </ul>

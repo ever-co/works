@@ -696,74 +696,180 @@
             }
         },
         "inbox": {
-            "title": "Inbox",
-            "subtitle": "Questions, approvals and notices your agents and works sent you.",
-            "unreadCount": "{count} unread",
+            "title": "Posteingang",
+            "subtitle": "Fragen, Freigaben und Hinweise, die Ihnen Ihre Agenten und Works gesendet haben.",
+            "unreadCount": "{count} ungelesen",
             "unreadDot": "Ungelesen",
             "tabs": {
-                "active": "Active",
-                "archived": "Archived"
+                "active": "Aktiv",
+                "archived": "Archiviert",
+                "decisions": "Meine Entscheidungen"
             },
             "sourceFilter": {
-                "label": "Show",
-                "all": "All messages",
-                "fleet": "From your fleet",
-                "empty": "No messages from your fleet here."
+                "label": "Anzeigen",
+                "all": "Alle Nachrichten",
+                "fleet": "Aus Ihrer Fleet",
+                "empty": "Hier gibt es keine Nachrichten aus Ihrer Fleet."
             },
             "kind": {
-                "question": "Question",
-                "approval": "Approval",
-                "escalation": "Escalation",
-                "notice": "Notice"
+                "question": "Frage",
+                "approval": "Freigabe",
+                "escalation": "Eskalation",
+                "notice": "Hinweis",
+                "mention": "Erwähnung",
+                "assignment": "Zuweisung",
+                "email": "E-Mail",
+                "other": "Nachricht"
             },
             "empty": {
-                "active": "Nothing is waiting on you.",
-                "archived": "No archived messages."
+                "active": "Nichts wartet auf Sie.",
+                "archived": "Keine archivierten Nachrichten."
+            },
+            "integrationSource": {
+                "fallbackLabel": "Integration",
+                "open": "In {source} öffnen",
+                "occurredAt": "Geschehen",
+                "email": {
+                    "from": "Von",
+                    "to": "An",
+                    "subject": "Betreff",
+                    "received": "Empfangen"
+                }
             },
             "rowMenu": {
-                "label": "Message actions",
-                "markRead": "Mark as read",
-                "markUnread": "Mark as unread",
-                "archive": "Archive",
-                "unarchive": "Move to Active",
-                "delete": "Delete"
+                "label": "Nachrichtenaktionen",
+                "markRead": "Als gelesen markieren",
+                "markUnread": "Als ungelesen markieren",
+                "archive": "Archivieren",
+                "unarchive": "Nach Aktiv verschieben",
+                "delete": "Löschen"
             },
             "fleet": {
-                "badge": "From your fleet",
+                "badge": "Aus Ihrer Fleet",
                 "node": "Node",
-                "task": "Task",
+                "task": "Aufgabe",
                 "branch": "Branch",
-                "pullRequest": "Pull request"
+                "pullRequest": "Pull Request"
             },
             "detail": {
-                "none": "Select a message to read it.",
-                "waitingBanner": "The agent is waiting for your reply. Its run is paused until you answer.",
-                "yourReply": "Your reply",
-                "noReplyText": "No reply text was recorded."
+                "none": "Wählen Sie eine Nachricht aus, um sie zu lesen.",
+                "waitingBanner": "Der Agent wartet auf Ihre Antwort. Sein Lauf ist pausiert, bis Sie antworten.",
+                "yourReply": "Ihre Antwort",
+                "noReplyText": "Es wurde kein Antworttext gespeichert.",
+                "openInDecisions": "In Meine Entscheidungen öffnen"
             },
             "reply": {
-                "chooseOption": "Choose an answer",
-                "other": "Other (write your own)",
-                "recommended": "Recommended",
-                "placeholder": "Write your reply…",
-                "send": "Send Reply",
-                "hint": "Your reply goes straight back to the agent.",
-                "needsAnswer": "Pick an option or write a reply first."
+                "chooseOption": "Wählen Sie eine Antwort",
+                "other": "Andere (eigene Antwort schreiben)",
+                "recommended": "Empfohlen",
+                "placeholder": "Schreiben Sie Ihre Antwort…",
+                "send": "Antwort senden",
+                "hint": "Ihre Antwort geht direkt an den Agenten zurück.",
+                "hintIntegration": "Ihre Antwort wird an {source} zurückgesendet.",
+                "needsAnswer": "Wählen Sie zuerst eine Option oder schreiben Sie eine Antwort.",
+                "reasonRequired": "Warum? (erforderlich)",
+                "reasonOptional": "Warum? (optional)",
+                "reasonHelper": "Ein Satz genügt. Daraus lernt der Agent.",
+                "reasonMissing": "Fügen Sie einen Satz hinzu, der den Grund erklärt."
             },
             "routed": {
-                "steered": "Reply delivered — the running agent picked it up.",
-                "resumed": "Reply delivered — a new run is answering it.",
-                "approved": "Approved.",
-                "rejected": "Rejected.",
-                "escalationResolved": "Escalation resolved.",
-                "alreadyDecided": "This was already decided elsewhere.",
-                "recorded": "Reply recorded."
+                "steered": "Antwort zugestellt: Der laufende Agent hat sie übernommen.",
+                "resumed": "Antwort zugestellt: Ein neuer Lauf beantwortet sie.",
+                "approved": "Genehmigt.",
+                "rejected": "Abgelehnt.",
+                "escalationResolved": "Eskalation gelöst.",
+                "alreadyDecided": "Darüber wurde bereits an anderer Stelle entschieden.",
+                "recorded": "Antwort gespeichert.",
+                "sessionAnswered": "Antwort an die Sitzung gesendet."
             },
             "toast": {
-                "archived": "Message archived.",
-                "unarchived": "Message moved back to Active.",
-                "deleted": "Message deleted.",
-                "error": "Something went wrong. Please try again."
+                "archived": "Nachricht archiviert.",
+                "unarchived": "Nachricht zurück nach Aktiv verschoben.",
+                "deleted": "Nachricht gelöscht.",
+                "error": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut."
+            },
+            "decisions": {
+                "title": "Meine Entscheidungen",
+                "subtitle": "Alles, was auf Sie wartet, und sonst nichts.",
+                "counts": {
+                    "open": "{count} offen",
+                    "blocking": "{count} blockierend"
+                },
+                "tabs": {
+                    "open": "Offen",
+                    "answered": "Beantwortet",
+                    "archived": "Archiviert"
+                },
+                "filters": {
+                    "label": "Entscheidungen filtern",
+                    "kind": "Art",
+                    "allKinds": "Alle Arten",
+                    "search": "Entscheidungen durchsuchen",
+                    "clear": "Filter zurücksetzen",
+                    "remove": "Filter entfernen",
+                    "agentId": "Agent",
+                    "taskId": "Aufgabe",
+                    "missionId": "Mission"
+                },
+                "card": {
+                    "blocking": "Blockierend",
+                    "blockingRunParked": "Lauf pausiert",
+                    "blockingTaskBlocked": "Aufgabe blockiert",
+                    "dormant": "Seit über 30 Tagen offen",
+                    "confidence": "{percent} % sicher",
+                    "notScored": "nicht bewertet"
+                },
+                "detail": {
+                    "none": "Wählen Sie eine Entscheidung aus, um sie zu beantworten.",
+                    "whatHappened": "Was passiert ist",
+                    "whatItTried": "Was er versucht hat",
+                    "risks": "Risiken",
+                    "positionWalker": "{index} / {total}",
+                    "nextDecision": "Nächste Entscheidung",
+                    "previousDecision": "Vorherige Entscheidung",
+                    "openTask": "Aufgabe öffnen",
+                    "openMission": "Mission öffnen",
+                    "openAgent": "Agent öffnen",
+                    "pendingOne": "Beantworten Sie dies, und {agent} macht dort weiter, wo er aufgehört hat.",
+                    "pendingOneUnnamed": "Beantworten Sie dies, und der Agent macht dort weiter, wo er aufgehört hat.",
+                    "archivedNote": "Diese Entscheidung wurde archiviert. Verschieben Sie sie über den Tab Archiviert zurück nach Aktiv, um sie zu beantworten.",
+                    "keyboardHint": "Drücken Sie j oder k, um zwischen Entscheidungen zu wechseln."
+                },
+                "resolution": {
+                    "resumed": "{agent} nimmt die Arbeit wieder auf.",
+                    "resumedUnnamed": "Der Agent nimmt die Arbeit wieder auf.",
+                    "injected": "An den bereits laufenden Lauf gesendet.",
+                    "none": "Beantwortet. Es gab keine pausierte Arbeit mehr, die neu gestartet werden musste.",
+                    "queued": "In der Warteschlange: wartet auf einen freien Platz.",
+                    "failed": "Beantwortet, aber der Agent konnte nicht automatisch neu gestartet werden.",
+                    "alreadyDecided": "Darüber wurde bereits an anderer Stelle entschieden.",
+                    "runNow": "Aufgabe öffnen, um sie jetzt auszuführen"
+                },
+                "empty": {
+                    "quietTitle": "Gerade braucht Sie nichts.",
+                    "quietBody": "Das sind entweder sehr gute Nachrichten, oder Ihre Agenten entscheiden Dinge, nach denen sie Sie fragen sollten.",
+                    "quietFootnote": "Seit {days} Tagen hat nichts Sie gebraucht.",
+                    "firstRunTitle": "Noch keine Entscheidungen.",
+                    "firstRunBody": "Wenn ein Agent auf etwas stößt, das er nicht allein entscheiden sollte (Geld ausgeben, einen Kunden kontaktieren, zwischen zwei echten Richtungen wählen), hält er an und fragt Sie hier.",
+                    "firstRunHint": "Legen Sie in den Anweisungen eines Agenten fest, wann er fragen soll.",
+                    "openAgents": "Agenten öffnen",
+                    "reviewActivity": "Letzte Aktivität ansehen",
+                    "filteredTitle": "Keine Entscheidungen entsprechen diesen Filtern.",
+                    "answeredTitle": "Noch nichts beantwortet.",
+                    "archivedTitle": "Nichts archiviert."
+                },
+                "error": {
+                    "title": "Ihre Entscheidungen konnten nicht geladen werden.",
+                    "body": "Wir zeigen keine leere Warteschlange an, weil wir nicht erkennen können, ob sie leer ist.",
+                    "retry": "Erneut versuchen",
+                    "lastKnown": "Zuletzt bekannt: {count} offen."
+                },
+                "loadMore": "{count} weitere laden",
+                "loadMoreError": "Weitere Entscheidungen konnten nicht geladen werden."
+            },
+            "sessionSource": {
+                "badge": "Aus einer Sitzung",
+                "open": "Sitzung öffnen"
             }
         },
         "title": "Übersicht",
@@ -804,8 +910,8 @@
         },
         "proposals": {
             "header": {
-                "title": "Ideas",
-                "titleWithName": "Ideas"
+                "title": "Ideen",
+                "titleWithName": "Ideen"
             },
             "actions": {
                 "accept": "Build",
@@ -840,19 +946,19 @@
             }
         },
         "missionsPreview": {
-            "title": "Missions",
-            "viewAll": "View all ({n}) →",
+            "title": "Missionen",
+            "viewAll": "Alle anzeigen ({n}) →",
             "empty": {
-                "title": "No Missions yet.",
-                "subtitleRich": "<link>Start one</link> to give the agent a persistent Goal that keeps generating Ideas for you."
+                "title": "Noch keine Missionen.",
+                "subtitleRich": "<link>Starten Sie eine</link>, um dem Agenten ein dauerhaftes Ziel zu geben, das laufend Ideen für Sie erzeugt."
             },
             "badges": {
-                "scheduled": "Scheduled"
+                "scheduled": "Geplant"
             },
             "counters": {
-                "ideas": "Ideas",
+                "ideas": "Ideen",
                 "works": "Works",
-                "sites": "Sites"
+                "sites": "Websites"
             }
         },
         "agentsPreview": {
@@ -887,8 +993,8 @@
             }
         },
         "missionsPage": {
-            "title": "Missions",
-            "subtitle": "Long-running Goals that keep generating Ideas (and Works) for you. Open one to tune its cadence, cap, or auto-build behavior.",
+            "title": "Missionen",
+            "subtitle": "Langfristige Ziele, die laufend Ideen (und Works) für Sie erzeugen. Öffnen Sie eine Mission, um Rhythmus, Obergrenze oder automatisches Bauen anzupassen.",
             "newMission": "+ New Mission",
             "quickAdd": {
                 "label": "Neue Mission starten",
@@ -909,20 +1015,20 @@
                 "error": "Mission konnte nicht erstellt werden. Bitte versuchen Sie es erneut."
             },
             "empty": {
-                "title": "No Missions yet.",
-                "subtitle": "Start one to give the agent a persistent Goal. Each Mission generates Ideas on a schedule (or one-shot), with its own outstanding-Ideas cap and auto-build setting.",
+                "title": "Noch keine Missionen.",
+                "subtitle": "Starten Sie eine, um dem Agenten ein dauerhaftes Ziel zu geben. Jede Mission erzeugt Ideen nach Zeitplan (oder einmalig), mit eigener Obergrenze für offene Ideen und eigener Einstellung für automatisches Bauen.",
                 "openNew": "Unified Creator öffnen"
             },
             "card": {
-                "scheduled": "Scheduled",
-                "oneShot": "One-shot",
+                "scheduled": "Geplant",
+                "oneShot": "Einmalig",
                 "schedulePrefix": "Cron:",
-                "autoBuildOn": "Auto-build on",
-                "autoBuildOff": "Auto-build off",
-                "capInherit": "Inherit user default",
-                "capUnlimited": "Unlimited",
-                "capPrefix": "Outstanding cap:",
-                "clonedFromPrefix": "Cloned from another Mission"
+                "autoBuildOn": "Automatisches Bauen an",
+                "autoBuildOff": "Automatisches Bauen aus",
+                "capInherit": "Erbt den Benutzerstandard",
+                "capUnlimited": "Unbegrenzt",
+                "capPrefix": "Obergrenze offener Ideen:",
+                "clonedFromPrefix": "Von einer anderen Mission geklont"
             },
             "filterBar": {
                 "search": "Suche",
@@ -974,6 +1080,9 @@
                 "create": "Mission erstellen",
                 "templateUnreadable": "Die Vorlage konnte nicht gelesen werden, daher wurden nur Ihre Eingaben verwendet.",
                 "templatePartial": "Die Mission wurde erstellt, aber ein Teil ihrer Vorlage konnte nicht angewendet werden."
+            },
+            "menu": {
+                "chat": "Darüber chatten"
             }
         },
         "memoryPage": {
@@ -1052,14 +1161,14 @@
                 "badgeSuperseded": "Ersetzt"
             },
             "title": "Memory",
-            "subtitle": "Alles, was Ihre Organisation weiß, an einem Ort — aggregiert aus der Knowledge Base jedes Werks.",
+            "subtitle": "Alles, was Ihre Organisation weiß, an einem Ort: aggregiert aus der Knowledge Base jedes Works.",
             "searchPlaceholder": "Durchsuchen Sie alles, was die Organisation weiß…",
             "newDocument": "Neu",
             "documentsIndexed": "{count, plural, =0 {Keine Dokumente indexiert} one {# Dokument indexiert} other {# Dokumente indexiert}}",
-            "worksCovered": "{count, plural, =0 {keine Werke} one {# Werk} other {# Werke}}",
+            "worksCovered": "{count, plural, =0 {keine Works} one {# Work} other {# Works}}",
             "filters": {
                 "type": "Typ",
-                "work": "Werk",
+                "work": "Work",
                 "source": "Quelle",
                 "status": "Status",
                 "clearAll": "Alle löschen"
@@ -1074,12 +1183,12 @@
             },
             "empty": {
                 "title": "Noch nichts in Memory.",
-                "subtitle": "Während Ihre Werke ihre Knowledge Base aufbauen — Markendokumente, Personas, Recherchen, Styleguides — erscheint alles hier, durchsuchbar in der gesamten Organisation.",
-                "noOrg": "Wählen oder erstellen Sie eine Organisation, um deren aggregierte Memory zu sehen. Memory umfasst jedes Werk in der aktiven Organisation.",
+                "subtitle": "Während Ihre Works ihre Knowledge Base aufbauen (Markendokumente, Personas, Recherchen, Styleguides), erscheint alles hier, durchsuchbar in der gesamten Organisation.",
+                "noOrg": "Wählen oder erstellen Sie eine Organisation, um deren aggregierte Memory zu sehen. Memory umfasst jedes Work in der aktiven Organisation.",
                 "noResults": "Keine Dokumente entsprechen Ihrer Suche und Ihren Filtern."
             },
             "orgScoped": "Organisation",
-            "openInWork": "Im Werk öffnen",
+            "openInWork": "Im Work öffnen",
             "uploads": {
                 "action": "Dateien hochladen",
                 "dropHint": "Dateien zum Hochladen ablegen",
@@ -1100,7 +1209,7 @@
                 "closed": "Geschlossen",
                 "empty": "Noch keine Agentensitzungen aufgezeichnet.",
                 "open": "Offen",
-                "subtitle": "Woran sich Ihre Agenten aus ihren Läufen erinnern — getrennt von hochgeladenen Dokumenten.",
+                "subtitle": "Woran sich Ihre Agenten aus ihren Ausführungen erinnern, getrennt von hochgeladenen Dokumenten.",
                 "title": "Agenten-Speicher",
                 "unavailable": "Kein Agenten-Speicher-Anbieter aktiviert."
             },
@@ -1121,7 +1230,7 @@
                     "monthly": "Monate"
                 },
                 "enabled": "Nach Zeitplan ausführen",
-                "lastRun": "Letzter Lauf: {when}",
+                "lastRun": "Letzte Ausführung: {when}",
                 "mode": "Modus",
                 "modes": {
                     "dry-run": "Nur Bericht",
@@ -2457,77 +2566,77 @@
                 }
             },
             "delivery": {
-                "sectionTitle": "Delivery",
-                "loading": "Loading delivery…",
-                "unavailable": "Delivery could not be read.",
-                "merged": "Pull request #{number} merged into {branch}",
-                "mergedNoBranch": "Pull request #{number} merged",
-                "build": "Build #{number} of {shortSha}",
-                "buildUnnumbered": "Build of {shortSha}",
-                "buildLogs": "Build logs",
-                "deployment": "Deployment #{number}",
-                "deploymentUnnumbered": "Deployment",
+                "sectionTitle": "Auslieferung",
+                "loading": "Auslieferung wird geladen…",
+                "unavailable": "Die Auslieferung konnte nicht geladen werden.",
+                "merged": "Pull Request #{number} in {branch} zusammengeführt",
+                "mergedNoBranch": "Pull Request #{number} zusammengeführt",
+                "build": "Build #{number} von {shortSha}",
+                "buildUnnumbered": "Build von {shortSha}",
+                "buildLogs": "Build-Protokolle",
+                "deployment": "Bereitstellung #{number}",
+                "deploymentUnnumbered": "Bereitstellung",
                 "openBuilds": "Builds",
                 "openDeployments": "Bereitstellungen",
-                "liveAt": "Live at {url}",
-                "chipMerged": "Merged ✓ · Waiting for a build",
-                "chipBuilding": "Build ⟳",
-                "chipBuildFailed": "Build failed ✗",
-                "chipBuilt": "Built ✓ · Waiting for a deployment",
-                "chipDeploying": "Deploying ⟳",
-                "chipDeployFailed": "Deploy failed ✗ ({outcome})",
-                "chipDeployFailedPlain": "Deploy failed ✗",
+                "liveAt": "Live unter {url}",
+                "chipMerged": "Zusammengeführt ✓ · Wartet auf einen Build",
+                "chipBuilding": "Build läuft ⟳",
+                "chipBuildFailed": "Build fehlgeschlagen ✗",
+                "chipBuilt": "Gebaut ✓ · Wartet auf eine Bereitstellung",
+                "chipDeploying": "Wird bereitgestellt ⟳",
+                "chipDeployFailed": "Bereitstellung fehlgeschlagen ✗ ({outcome})",
+                "chipDeployFailedPlain": "Bereitstellung fehlgeschlagen ✗",
                 "chipLive": "Live ✓",
-                "chipLiveWarnings": "Live ✓ (with warnings)",
-                "chipCarried": "Live ✓ (with a later change)",
-                "chipClosed": "Closed without deploying",
+                "chipLiveWarnings": "Live ✓ (mit Warnungen)",
+                "chipCarried": "Live ✓ (mit einer späteren Änderung)",
+                "chipClosed": "Ohne Bereitstellung geschlossen",
                 "outcome": {
-                    "failed": "failed",
-                    "rolledBack": "rolled back",
-                    "rollbackFailed": "rollback failed",
-                    "liveWithWarnings": "live with warnings"
+                    "failed": "fehlgeschlagen",
+                    "rolledBack": "zurückgesetzt",
+                    "rollbackFailed": "Zurücksetzen fehlgeschlagen",
+                    "liveWithWarnings": "live mit Warnungen"
                 },
-                "warnings": "The deployment reported warnings. Check the live app.",
-                "notDeployedBranch": "Merged into {branch} — not deployed by this app",
-                "deployNow": "Deploy now",
-                "closeWithoutDeploying": "Close without deploying",
-                "closeAnyway": "Close anyway",
-                "closeConfirm": "Close this Task even though its change isn't live? The failure stays on record.",
-                "keepOpen": "Keep open",
-                "closing": "Closing…",
-                "createFixTask": "Create a fix Task",
-                "followUp": "Follow-up: {slug} {title} ({status})",
-                "followUpRow": "Follow-up: {slug} ({status})",
-                "followUpCancelled": "No longer needed — a later deployment containing this change is live.",
-                "tryOnceMore": "Try once more",
-                "tryOnceMoreHint": "The automatic follow-ups for this change are used up. Open one more follow-up Task?",
-                "followUpOpened": "A follow-up Task was opened.",
-                "pollingStopped": "Stopped checking for updates. Reload the page to check again.",
-                "ariaBuildSucceeded": "Build succeeded",
-                "ariaDeployFailed": "Deployment failed, {outcome}",
-                "filterLabel": "Delivery",
-                "filterAny": "Any",
-                "filterWaiting": "Waiting to merge",
-                "filterBuilding": "Building",
-                "filterDeploying": "Deploying",
+                "warnings": "Die Bereitstellung hat Warnungen gemeldet. Prüfen Sie die Live-App.",
+                "notDeployedBranch": "In {branch} zusammengeführt, von dieser App nicht bereitgestellt",
+                "deployNow": "Jetzt bereitstellen",
+                "closeWithoutDeploying": "Ohne Bereitstellung schließen",
+                "closeAnyway": "Trotzdem schließen",
+                "closeConfirm": "Diese Aufgabe schließen, obwohl ihre Änderung nicht live ist? Der Fehler bleibt protokolliert.",
+                "keepOpen": "Offen lassen",
+                "closing": "Wird geschlossen…",
+                "createFixTask": "Korrekturaufgabe erstellen",
+                "followUp": "Folgeaufgabe: {slug} {title} ({status})",
+                "followUpRow": "Folgeaufgabe: {slug} ({status})",
+                "followUpCancelled": "Nicht mehr nötig: Eine spätere Bereitstellung mit dieser Änderung ist live.",
+                "tryOnceMore": "Noch einmal versuchen",
+                "tryOnceMoreHint": "Die automatischen Folgeaufgaben für diese Änderung sind aufgebraucht. Eine weitere Folgeaufgabe öffnen?",
+                "followUpOpened": "Eine Folgeaufgabe wurde geöffnet.",
+                "pollingStopped": "Es wird nicht mehr nach Aktualisierungen gesucht. Laden Sie die Seite neu, um erneut zu prüfen.",
+                "ariaBuildSucceeded": "Build erfolgreich",
+                "ariaDeployFailed": "Bereitstellung fehlgeschlagen, {outcome}",
+                "filterLabel": "Auslieferung",
+                "filterAny": "Beliebig",
+                "filterWaiting": "Wartet auf Zusammenführung",
+                "filterBuilding": "Build läuft",
+                "filterDeploying": "Wird bereitgestellt",
                 "filterLive": "Live",
-                "filterFailed": "Failed",
-                "filterClosed": "Closed without deploying",
-                "filterApply": "Apply",
+                "filterFailed": "Fehlgeschlagen",
+                "filterClosed": "Ohne Bereitstellung geschlossen",
+                "filterApply": "Übernehmen",
                 "errors": {
-                    "notClosable": "This change can't be closed in its current state.",
-                    "followUpLimit": "No more follow-ups can be opened for this change.",
-                    "generic": "That didn't work. Try again.",
-                    "fixTaskUnavailable": "A fix Task can't be created for this change right now."
+                    "notClosable": "Diese Änderung kann in ihrem aktuellen Zustand nicht geschlossen werden.",
+                    "followUpLimit": "Für diese Änderung können keine weiteren Folgeaufgaben geöffnet werden.",
+                    "generic": "Das hat nicht funktioniert. Versuchen Sie es erneut.",
+                    "fixTaskUnavailable": "Für diese Änderung kann gerade keine Korrekturaufgabe erstellt werden."
                 },
-                "deployNowHint": "Auto-deploy is off for this app, so this build waits for you to deploy it.",
-                "createFixTaskConfirm": "Create a Task to fix this failure? When this change has an Agent, Ever Works tries to start it on the fix right away (a paused agent or a spend limit can hold it); its run is billed to your workspace.",
-                "cancel": "Cancel",
-                "creatingFixTask": "Creating…",
-                "fixTaskCreated": "Fix Task {slug} was created.",
-                "fixTaskCreatedUnnamed": "A fix Task was created.",
-                "fixTaskExists": "A fix Task for this failure already exists: {slug}.",
-                "openFixTask": "Open the fix Task"
+                "deployNowHint": "Die automatische Bereitstellung ist für diese App deaktiviert, daher wartet dieser Build darauf, dass Sie ihn bereitstellen.",
+                "createFixTaskConfirm": "Eine Aufgabe erstellen, um diesen Fehler zu beheben? Hat diese Änderung einen Agenten, versucht Ever Works, ihn sofort mit der Korrektur zu starten (ein pausierter Agent oder ein Ausgabenlimit kann ihn aufhalten); sein Lauf wird Ihrem Workspace berechnet.",
+                "cancel": "Abbrechen",
+                "creatingFixTask": "Wird erstellt…",
+                "fixTaskCreated": "Korrekturaufgabe {slug} wurde erstellt.",
+                "fixTaskCreatedUnnamed": "Eine Korrekturaufgabe wurde erstellt.",
+                "fixTaskExists": "Für diesen Fehler gibt es bereits eine Korrekturaufgabe: {slug}.",
+                "openFixTask": "Korrekturaufgabe öffnen"
             },
             "cost": {
                 "sectionTitle": "Kosten",
@@ -2544,24 +2653,24 @@
                 "receipt": "Beleg",
                 "runsTruncated": "Die neuesten {count} Ausführungen werden angezeigt.",
                 "containment": {
-                    "title": "Containment",
-                    "lastRun": "Latest Fleet run on {node}",
-                    "nextRun": "Won't receive this Task's runs until you allow it: {node}",
-                    "nodesUnreadable": "Your machines could not be read, so this Task's next Fleet run is held. Try again in a moment.",
-                    "unknownMachine": "an unknown machine",
-                    "pathHardened": "Hardened executor",
-                    "pathOrdinary": "Ordinary command runner",
-                    "isolatedHomeApplied": "Isolated home applied to the model step",
-                    "isolatedHomeNotApplied": "Isolated home not applied to the model step",
-                    "notReported": "This machine hasn't reported its containment yet.",
-                    "downgrades": "Downgrades the machine declared",
-                    "noDowngrades": "No downgrades declared.",
-                    "allowed": "You allowed this machine's downgrade for this app.",
-                    "acceptedDowngrade": "Accepted: {reason}",
-                    "withdraw": "Withdraw",
-                    "saving": "Saving…",
-                    "saveFailed": "Couldn't save the allowance. Try again.",
-                    "realHome": "Setup steps and app checks on your machines run with the machine's real home and toolchain; the checks you admit are what control them."
+                    "title": "Isolierung",
+                    "lastRun": "Letzter Fleet-Lauf: {node}",
+                    "nextRun": "Erhält die Läufe dieser Aufgabe erst, wenn Sie es erlauben: {node}",
+                    "nodesUnreadable": "Ihre Geräte konnten nicht gelesen werden, daher wird der nächste Fleet-Lauf dieser Aufgabe zurückgehalten. Versuchen Sie es gleich noch einmal.",
+                    "unknownMachine": "unbekanntes Gerät",
+                    "pathHardened": "Gehärteter Executor",
+                    "pathOrdinary": "Gewöhnliche Befehlsausführung",
+                    "isolatedHomeApplied": "Isoliertes Home-Verzeichnis auf den Modellschritt angewendet",
+                    "isolatedHomeNotApplied": "Isoliertes Home-Verzeichnis nicht auf den Modellschritt angewendet",
+                    "notReported": "Dieses Gerät hat seine Isolierung noch nicht gemeldet.",
+                    "downgrades": "Vom Gerät gemeldete Herabstufungen",
+                    "noDowngrades": "Keine Herabstufungen gemeldet.",
+                    "allowed": "Sie haben die Herabstufung dieses Geräts für diese App erlaubt.",
+                    "acceptedDowngrade": "Akzeptiert: {reason}",
+                    "withdraw": "Zurückziehen",
+                    "saving": "Wird gespeichert…",
+                    "saveFailed": "Die Freigabe konnte nicht gespeichert werden. Versuchen Sie es erneut.",
+                    "realHome": "Einrichtungsschritte und App-Prüfungen auf Ihren Geräten laufen mit dem echten Home-Verzeichnis und der Toolchain des Geräts; gesteuert werden sie durch die Prüfungen, die Sie zulassen."
                 }
             },
             "appRules": {
@@ -3318,14 +3427,14 @@
             }
         },
         "ideasPage": {
-            "title": "Ideas",
-            "subtitle": "Everything the platform has drafted for you, plus anything you've typed in. Build the ones worth building.",
+            "title": "Ideen",
+            "subtitle": "Alles, was die Plattform für Sie entworfen hat, und alles, was Sie selbst eingegeben haben. Bauen Sie die, die sich lohnen.",
             "quickAdd": {
-                "label": "Add a new Idea",
-                "placeholder": "Describe an Idea — e.g. \"A curated list of the best AI coding agents released this year\"",
-                "submit": "Add",
+                "label": "Neue Idee hinzufügen",
+                "placeholder": "Beschreiben Sie eine Idee, z. B. „Eine kuratierte Liste der besten KI-Coding-Agenten, die dieses Jahr erschienen sind“",
+                "submit": "Hinzufügen",
                 "submitTitle": "Idee hinzufügen",
-                "minLength": "Description must be at least 10 characters.",
+                "minLength": "Die Beschreibung muss mindestens 10 Zeichen lang sein.",
                 "uploading": "Warten Sie, bis die Anhänge hochgeladen sind, bevor Sie den Chat starten.",
                 "uploadFailed": "Entfernen Sie fehlgeschlagene Anhänge, bevor Sie den Chat starten.",
                 "startInChat": "Im Chat starten",
@@ -3339,8 +3448,8 @@
                 }
             },
             "toggles": {
-                "showAccepted": "Show accepted",
-                "showDismissed": "Show dismissed"
+                "showAccepted": "Angenommene anzeigen",
+                "showDismissed": "Verworfene anzeigen"
             },
             "filters": {
                 "actionable": "Zu erledigen",
@@ -3355,25 +3464,25 @@
                 "doneTooltip": "Ideen, aus denen Works wurden. Klicken Sie auf eine Karte, um ihr Work zu öffnen."
             },
             "gears": {
-                "menuLabel": "Settings",
-                "autoGenerate": "Auto-generate Ideas…",
-                "autoBuild": "Auto-build Works…",
-                "autoRetry": "Auto-retry policy…",
-                "accountBudgets": "Account-wide budgets…"
+                "menuLabel": "Einstellungen",
+                "autoGenerate": "Ideen automatisch erzeugen…",
+                "autoBuild": "Works automatisch bauen…",
+                "autoRetry": "Richtlinie für automatische Wiederholung…",
+                "accountBudgets": "Kontoweite Budgets…"
             },
             "toasts": {
-                "ideaCreated": "Idea added",
-                "ideaCreateError": "Couldn't add idea. Please try again.",
-                "ideaQueued": "Build queued",
-                "ideaQueueError": "Couldn't queue build. Please try again.",
+                "ideaCreated": "Idee hinzugefügt",
+                "ideaCreateError": "Die Idee konnte nicht hinzugefügt werden. Bitte versuchen Sie es erneut.",
+                "ideaQueued": "Bau in die Warteschlange gestellt",
+                "ideaQueueError": "Der Bau konnte nicht in die Warteschlange gestellt werden. Bitte versuchen Sie es erneut.",
                 "ideaGone": "Diese Idee ist nicht mehr verfügbar.",
                 "ideaDismissError": "Idee konnte nicht verworfen werden."
             },
             "empty": {
-                "title": "No Ideas match these filters.",
-                "subtitle": "Toggle accepted / dismissed, or add one with the field above."
+                "title": "Keine Ideen entsprechen diesen Filtern.",
+                "subtitle": "Blenden Sie angenommene / verworfene ein oder fügen Sie über das Feld oben eine hinzu."
             },
-            "viewAll": "View all ({n}) →",
+            "viewAll": "Alle anzeigen ({n}) →",
             "filterBar": {
                 "search": "Suche",
                 "searchPlaceholder": "Titel oder Beschreibung",
@@ -3717,13 +3826,13 @@
         },
         "schedules": {
             "title": "Zeitpläne",
-            "subtitle": "Alles, was in Ihren Werken, Agenten, Missions und Aufgaben geplant ausgeführt wird",
+            "subtitle": "Alles, was in Ihren Works, Agenten, Missionen und Aufgaben geplant ausgeführt wird",
             "fetchFailed": "Zeitpläne konnten nicht geladen werden",
             "retry": "Wiederholen",
             "columns": {
                 "owner": "Besitzer",
                 "cadence": "Intervall",
-                "nextRun": "Nächster Lauf",
+                "nextRun": "Nächste Ausführung",
                 "status": "Status",
                 "schedule": "Zeitplan",
                 "agent": "Agent",
@@ -3751,7 +3860,7 @@
             "sourceTypes": {
                 "recurringTask": "Wiederkehrende Aufgabe",
                 "agentHeartbeat": "Agent-Heartbeat",
-                "workSchedule": "Werk-Zeitplan",
+                "workSchedule": "Work-Zeitplan",
                 "missionTick": "Mission-Tick",
                 "sourceValidation": "Quellenvalidierung",
                 "dataSync": "Datensynchronisierung",
@@ -3768,7 +3877,7 @@
             },
             "empty": {
                 "title": "Noch nichts geplant",
-                "description": "Wiederkehrende Aufgaben, Agent-Heartbeats, Werk-Zeitpläne, Mission-Ticks, Quellenvalidierung und Datensynchronisierung erscheinen hier, sobald Sie sie eingerichtet haben.",
+                "description": "Wiederkehrende Aufgaben, Agent-Heartbeats, Work-Zeitpläne, Mission-Ticks, Quellenvalidierung und Datensynchronisierung erscheinen hier, sobald Sie sie eingerichtet haben.",
                 "noResults": "Keine Zeitpläne entsprechen dem aktuellen Filter."
             },
             "pageSubtitle": "Alles, was ohne Ihr Zutun läuft",
@@ -3777,7 +3886,7 @@
             "neverRunYet": "noch nie ausgeführt",
             "lastNotTracked": "Für diese Quelle nicht aufgezeichnet",
             "lastSkipped": "Übersprungen",
-            "lastSkippedHint": "Der letzte geplante Lauf wurde übersprungen: Zu viele frühere Läufe dieses Zeitplans sind noch offen.",
+            "lastSkippedHint": "Die letzte geplante Ausführung wurde übersprungen: Zu viele frühere Ausführungen dieses Zeitplans sind noch offen.",
             "loadMore": "Mehr laden",
             "loading": "Zeitpläne werden geladen…",
             "showingRange": "{shown} von {total} angezeigt",
@@ -3864,7 +3973,7 @@
             "runNow": {
                 "queuedToast": "Wird jetzt ausgeführt. Die nächste geplante Auslösung bleibt unverändert.",
                 "confirmOnComputer": "„{name}“ jetzt auf dem zugehörigen Computer ausführen? Das sind echte Geräte, keine Sandbox.",
-                "tooManyOpenConfirm": "Zu viele frühere Läufe von „{name}“ sind noch offen, daher hält das Limit diesen Lauf zurück. Trotzdem ausführen?",
+                "tooManyOpenConfirm": "Zu viele frühere Ausführungen von „{name}“ sind noch offen, daher hält das Limit diese Ausführung zurück. Trotzdem ausführen?",
                 "parkedToast": "Hinter anderen Ausführungen eingereiht. Die nächste geplante Auslösung bleibt unverändert.",
                 "creditsToast": "Ihr Credit-Guthaben reicht derzeit nicht für eine weitere Ausführung.",
                 "missionTickToast": "Ein Tick wird jetzt ausgeführt. Ein Tick bringt Ideen hervor und startet keine Ausführung. Öffnen Sie die Mission, um das Ergebnis zu sehen.",
@@ -6085,252 +6194,308 @@
                 }
             },
             "everPlatform": {
+                "licence": {
+                    "title": "Lizenz",
+                    "description": "Ever Works ist unter der AGPL kostenlos. Auf dieser Installation hängt nichts von einer Lizenz oder einer Verbindung zu Ever Platform ab, unabhängig von der Anzahl der Mitglieder. Nur ihre Besitzer und Administratoren sehen diesen Bereich.",
+                    "connection": "Ever Platform",
+                    "connected": "Verbunden",
+                    "notConnected": "Nicht verbunden",
+                    "licence": "Lizenz",
+                    "noLicence": "Keine Lizenz",
+                    "subscription": "Abonnement",
+                    "plan": "Plan",
+                    "members": "Mitglieder",
+                    "membersOf": "{used, number} von {covered, number} Mitgliedern",
+                    "membersOnly": "{used, plural, one {# Mitglied} other {# Mitglieder}}",
+                    "membersCounted": "Personen und aktive Agenten Ihres Arbeitsbereichs",
+                    "addMembers": "Mitglieder hinzufügen",
+                    "seeLicences": "Lizenzen ansehen",
+                    "open": "Öffnen",
+                    "openAddress": "{address} in einem neuen Tab öffnen",
+                    "copyAddress": "Adresse {address} kopieren",
+                    "addressCopied": "Adresse kopiert",
+                    "addressNotCopied": "Kopieren nicht möglich. Markieren Sie die Adresse, um sie zu kopieren.",
+                    "licenceHint": "Sie nutzen es für Ihr Unternehmen? Eine Lizenz umfasst {included, number} Mitglieder, dazu {price, number} $ pro zusätzlichem Mitglied und Monat.",
+                    "connect": "Mit Ever Platform verbinden",
+                    "enableModule": "Das Verbinden ist auf dieser Installation deaktiviert. Der Betreiber setzt <code>EVER_CONNECT_ENABLED=true</code> für die API und startet sie neu. Danach erscheint auf dieser Seite das Formular für einen Verbindungscode.",
+                    "askAdmin": "Ein Plattformadministrator dieser Installation verbindet sie auf dieser Seite mit Ever Platform.",
+                    "everAi": "Ever AI",
+                    "everAiCredits": "{credits, number} Credits pro Monat mit Ihrem Plan",
+                    "everAiCreditsUnknown": "In Ihrem Plan enthalten (die monatlichen Credits werden angezeigt, sobald diese Installation ihren Plan gelesen hat)",
+                    "everAiBalance": "{balance, number} Credits übrig",
+                    "everAiAvailable": "Verfügbar. Um Ever AI zu nutzen, aktiviert ein Administrator dieser Installation den Anbieter Ever AI unter den KI-Anbietern. Eine Anfrage, die Ever AI nicht bedienen kann, geht an Ihre eigenen KI-Schlüssel, wenn ein anderer KI-Anbieter aktiviert ist.",
+                    "everAiOwnKeys": "Stattdessen werden Ihre eigenen KI-Schlüssel verwendet.",
+                    "everAiLastOwnKeys": "Letzte Anfrage, die Ever AI nicht beantwortet hat: {at} UTC. Ever Platform hat dafür nichts abgebucht. Ihre eigenen KI-Schlüssel haben sie beantwortet, wenn ein anderer KI-Anbieter das konnte; andernfalls ist sie fehlgeschlagen.",
+                    "everAiLastFailed": "Letzte Anfrage, die Ever AI nicht abschließen konnte: {at} UTC. Ever Platform berechnet, was der Aufruf verbraucht hat, daher wurde sie nicht zusätzlich an Ihre eigenen KI-Schlüssel gesendet.",
+                    "everAiLastFailedCredits": "Letzte Anfrage, die Ever AI nicht abschließen konnte: {at} UTC. Ever Platform hat dafür {credits, number} Credits abgebucht, daher wurde sie nicht zusätzlich an Ihre eigenen KI-Schlüssel gesendet.",
+                    "everAiLastCreditsHeld": "Letzte Anfrage, die Ever AI nicht annehmen konnte: {at} UTC. Die laufenden Aufrufe der Organisation an Ever AI belegten die Credits, die sie brauchte; sie wurde einige Male erneut gesendet und dann nicht an Ihre eigenen KI-Schlüssel gesendet. Es wurde nichts abgebucht, und es müssen keine Credits aufgeladen werden: Versuchen Sie es erneut.",
+                    "everAiLastFailedNothingDebited": "Letzte Anfrage, die Ever AI nicht abschließen konnte: {at} UTC. Es wurde nichts abgebucht; ein Teil der Antwort war bereits eingetroffen, daher wurde sie nicht an Ihre eigenen KI-Schlüssel gesendet.",
+                    "everAiFreeDailyLimitAt": "{scope, select, person {Die kostenlosen Credits für Ever AI, die sich die Organisationen der Person teilen, die diese Organisation auf Ever Platform erstellt hat, sind für heute aufgebraucht} platform {Die kostenlosen Credits von Ever Platform für Ever AI sind für heute aufgebraucht} other {Die kostenlosen Credits der Organisation für Ever AI sind für heute aufgebraucht}}; sie stehen um {time} UTC wieder zur Verfügung. Mit dem Kauf von Credits auf Ever Platform entfällt dieses Tageslimit.",
+                    "everAiFreeCreditsOff": "{scope, select, person {Die kostenlosen Credits der Person, die diese Organisation auf Ever Platform erstellt hat,} platform {Kostenlose Credits} other {Die kostenlosen Credits der Organisation}} können auf Ever Platform nicht für Ever AI verwendet werden. Mit dem Kauf von Credits auf Ever Platform kann Ever AI antworten.",
+                    "everAiUnavailable": {
+                        "switched_off": "Ever AI ist auf dieser Installation deaktiviert.",
+                        "not_connected": "Diese Installation ist nicht mit Ever Platform verbunden.",
+                        "not_offered": "Ever Platform bietet Ever AI derzeit nicht an.",
+                        "not_consented": "Die Organisation, die diese Installation verbunden hat, hat gehostete Chat-Completions dafür auf Ever Platform nicht aktiviert. Ein Besitzer oder Administrator dieser Organisation aktiviert sie für ihre Verknüpfung auf app.ever.co; diese Zustimmung gilt für jede KI-Anfrage, die diese Installation sendet, unabhängig davon, welche Organisation oder welcher Benutzer hier sie sendet.",
+                        "no_payer_link": "Keine Organisation dieser Installation ist mit der Organisation verknüpft, die sie auf Ever Platform verbunden hat, daher gibt es keine Verknüpfung, für die gehostete Chat-Completions aktiviert werden können. Verknüpfen Sie hier eine Organisation mit dieser Organisation (Einstellungen → Ever Platform → Organisationsverknüpfung, mit einem Verknüpfungscode von app.ever.co); danach aktiviert ein Besitzer oder Administrator dieser Organisation gehostete Chat-Completions für die Verknüpfung.",
+                        "credits_exhausted": "Die Credits der Organisation auf Ever Platform sind vorerst aufgebraucht.",
+                        "free_daily_limit": "Ein Tageskontingent kostenloser Credits für Ever AI ist aufgebraucht; es beginnt um Mitternacht UTC neu. Mit dem Kauf von Credits auf Ever Platform entfällt dieses Tageslimit.",
+                        "cooling_down": "Ever Platform hat diese Installation gebeten zu warten, bevor sie weitere KI-Anfragen sendet (zu viele Anfragen, oder die letzten sind fehlgeschlagen). Ever AI wird in einigen Minuten erneut versucht.",
+                        "busy": "Ever Platform ist ausgelastet und kann KI-Anfragen gerade nicht beantworten. Ever AI wird in einigen Minuten erneut versucht.",
+                        "credential_refused": "Ever Platform hat die Zugangsdaten dieser Installation nicht akzeptiert, auch nicht mit einem neuen Token. Ever AI wird in 10 Minuten erneut versucht; wenn das anhält, verbinden Sie die Installation unter Einstellungen → Ever Platform erneut.",
+                        "refused": "Ever Platform hat die Anfrage abgelehnt.",
+                        "unreachable": "Ever Platform war nicht erreichbar.",
+                        "credits_held": "Die laufenden Aufrufe der Organisation an Ever AI belegen die Credits, die diese Anfrage braucht. Sie wird in einigen Sekunden erneut gesendet; es müssen keine Credits aufgeladen werden.",
+                        "unbilled_daily_limit": "Heute haben die vollständigen (nicht gestreamten) Antworten von Ever AI an die Organisation, die wegen Zeitüberschreitung nicht berechnet wurden, das Tageslimit von Ever Platform erreicht. Ever AI wird ab Mitternacht UTC wieder verwendet.",
+                        "misconfigured": "Ever AI ist nicht verfügbar: Die gehosteten Chat-Completions von Ever Platform sind derzeit nicht richtig konfiguriert. Ever AI wird in 15 Minuten erneut versucht."
+                    }
+                },
                 "installRequests": {
-                    "title": "Install requests",
-                    "description": "An organization owner can pick a plugin on apps.ever.co and ask for it to be installed into this installation. Nothing is installed until a platform admin approves the request here.",
-                    "docsLink": "How install requests work",
-                    "unavailable": "The install requests could not be read right now.",
-                    "integrationOff": "Install requests from apps.ever.co are not enabled for this installation. An organization owner enables them on Ever Platform.",
-                    "installerDisabled": "Dynamic plugin installs are turned off on this installation, so a request cannot be approved here. You can still decline it.",
-                    "installerDocs": "About plugin installs",
-                    "empty": "No install requests yet.",
-                    "integrity": "Integrity",
-                    "integrityNotDeclared": "Not declared",
-                    "copyIntegrity": "Copy the integrity",
-                    "integrityCopied": "Integrity copied",
+                    "title": "Installationsanfragen",
+                    "description": "Ein Besitzer einer Organisation kann auf apps.ever.co ein Plugin auswählen und dessen Installation auf dieser Installation anfordern. Nichts wird installiert, bevor ein Plattformadministrator die Anfrage hier genehmigt.",
+                    "docsLink": "So funktionieren Installationsanfragen",
+                    "unavailable": "Die Installationsanfragen konnten gerade nicht geladen werden.",
+                    "integrationOff": "Installationsanfragen von apps.ever.co sind für diese Installation nicht aktiviert. Ein Besitzer einer Organisation aktiviert sie auf Ever Platform.",
+                    "installerDisabled": "Dynamische Plugin-Installationen sind auf dieser Installation deaktiviert, daher kann eine Anfrage hier nicht genehmigt werden. Sie können sie weiterhin ablehnen.",
+                    "installerDocs": "Über Plugin-Installationen",
+                    "empty": "Noch keine Installationsanfragen.",
+                    "integrity": "Integrität",
+                    "integrityNotDeclared": "Nicht angegeben",
+                    "copyIntegrity": "Integrität kopieren",
+                    "integrityCopied": "Integrität kopiert",
                     "edition": "Edition",
-                    "noEdition": "None",
-                    "received": "Received",
-                    "installedAs": "Installed as the plugin {plugin} {version}",
-                    "removalRequested": "apps.ever.co asked to remove this plugin. Nothing is removed unless a platform admin uninstalls it in Plugins.",
-                    "allowlistCheckbox": "Add {package} to the plugin allow-list",
-                    "allowlistNote": "Ever Platform never changes this list; only you do.",
-                    "approve": "Approve and install",
-                    "decline": "Decline",
-                    "working": "Working…",
-                    "toastApproved": "Install request answered",
-                    "toastDeclined": "Install request declined",
+                    "noEdition": "Keine",
+                    "received": "Eingegangen am",
+                    "installedAs": "Als Plugin {plugin} {version} installiert",
+                    "removalRequested": "apps.ever.co hat darum gebeten, dieses Plugin zu entfernen. Es wird nichts entfernt, solange ein Plattformadministrator es nicht unter Plugins deinstalliert.",
+                    "allowlistCheckbox": "{package} zur Plugin-Zulassungsliste hinzufügen",
+                    "allowlistNote": "Ever Platform ändert diese Liste nie; das tun nur Sie.",
+                    "approve": "Genehmigen und installieren",
+                    "decline": "Ablehnen",
+                    "working": "Wird bearbeitet…",
+                    "toastApproved": "Installationsanfrage beantwortet",
+                    "toastDeclined": "Installationsanfrage abgelehnt",
                     "states": {
-                        "requested": "Requested",
-                        "installing": "Installing",
-                        "installed": "Installed",
-                        "failed": "Failed",
-                        "declined": "Declined",
-                        "withdrawn": "Withdrawn",
-                        "removed": "Removed"
+                        "requested": "Angefordert",
+                        "installing": "Wird installiert",
+                        "installed": "Installiert",
+                        "failed": "Fehlgeschlagen",
+                        "declined": "Abgelehnt",
+                        "withdrawn": "Zurückgezogen",
+                        "removed": "Entfernt"
                     },
                     "details": {
-                        "checksumMismatch": "The package did not match the integrity apps.ever.co declared, so it was not installed.",
-                        "incompatibleVersion": "The package is not a plugin this installation can run.",
-                        "installerDisabled": "Dynamic plugin installs are turned off on this installation.",
-                        "permissionDenied": "Not installed: declined here, or refused by the plugin allow-list.",
-                        "unknown": "The install did not complete. The API logs say why."
+                        "checksumMismatch": "Das Paket stimmte nicht mit der von apps.ever.co angegebenen Integrität überein und wurde daher nicht installiert.",
+                        "incompatibleVersion": "Das Paket ist kein Plugin, das diese Installation ausführen kann.",
+                        "installerDisabled": "Dynamische Plugin-Installationen sind auf dieser Installation deaktiviert.",
+                        "permissionDenied": "Nicht installiert: hier abgelehnt oder von der Plugin-Zulassungsliste abgewiesen.",
+                        "unknown": "Die Installation wurde nicht abgeschlossen. Die API-Logs nennen den Grund."
                     },
                     "notInstallable": {
-                        "sourceNotSupported": "This installation installs plugins from npm only, so this request cannot be installed here.",
-                        "pluginUnknown": "No plugin of this installation is published as this package, so this request cannot be installed here."
+                        "sourceNotSupported": "Diese Installation installiert Plugins nur von npm, daher kann diese Anfrage hier nicht installiert werden.",
+                        "pluginUnknown": "Kein Plugin dieser Installation ist als dieses Paket veröffentlicht, daher kann diese Anfrage hier nicht installiert werden."
                     },
                     "errors": {
-                        "packageNotAllowlisted": "This package is not on the plugin allow-list. Tick the box to add it, or decline the request.",
-                        "packageAllowlistDisabled": "This package is turned off on the plugin allow-list. Turn it on there first, or decline the request.",
-                        "installerDisabled": "Dynamic plugin installs are turned off on this installation.",
-                        "notInstallable": "This request cannot be installed on this installation.",
-                        "notOpen": "This request was already answered or withdrawn. Reload the page.",
-                        "integrationNotEnabled": "Install requests from apps.ever.co are no longer enabled for this installation.",
-                        "forbidden": "Only a platform admin, signed in, can answer install requests.",
-                        "rateLimited": "Too many answers at once. Try again in a minute.",
-                        "unavailable": "This request is not available.",
-                        "failed": "The answer could not be sent. Try again."
+                        "packageNotAllowlisted": "Dieses Paket steht nicht auf der Plugin-Zulassungsliste. Aktivieren Sie das Kontrollkästchen, um es hinzuzufügen, oder lehnen Sie die Anfrage ab.",
+                        "packageAllowlistDisabled": "Dieses Paket ist auf der Plugin-Zulassungsliste deaktiviert. Aktivieren Sie es dort zuerst, oder lehnen Sie die Anfrage ab.",
+                        "installerDisabled": "Dynamische Plugin-Installationen sind auf dieser Installation deaktiviert.",
+                        "notInstallable": "Diese Anfrage kann auf dieser Installation nicht installiert werden.",
+                        "notOpen": "Diese Anfrage wurde bereits beantwortet oder zurückgezogen. Laden Sie die Seite neu.",
+                        "integrationNotEnabled": "Installationsanfragen von apps.ever.co sind für diese Installation nicht mehr aktiviert.",
+                        "forbidden": "Nur ein angemeldeter Plattformadministrator kann Installationsanfragen beantworten.",
+                        "rateLimited": "Zu viele Antworten auf einmal. Versuchen Sie es in einer Minute erneut.",
+                        "unavailable": "Diese Anfrage ist nicht verfügbar.",
+                        "failed": "Die Antwort konnte nicht gesendet werden. Versuchen Sie es erneut."
                     }
                 },
                 "title": "Ever Platform",
                 "statistics": {
-                    "title": "Anonymous usage statistics",
-                    "description": "Once a day this installation can send Ever Platform one small, signed report with counts (for example how many Works, agents and deployments it has), which features are switched on, its version and how it was installed. It never contains anything that identifies a person or an organization.",
-                    "unavailable": "The anonymous usage statistics status could not be read right now.",
-                    "memberOn": "Anonymous usage statistics are on for this installation.",
-                    "memberOff": "Anonymous usage statistics are off for this installation.",
-                    "managedByOperator": "They are managed by the instance operator.",
-                    "managedByCloud": "They are managed by Ever Cloud.",
-                    "notScheduled": "Not scheduled",
-                    "docsLink": "What is sent, and how to verify it",
-                    "keyUnencrypted": "The statistics key of this installation is stored unencrypted. Set PLUGIN_SECRET_ENCRYPTION_KEY in the API's environment: the key is encrypted at the next restart.",
+                    "title": "Anonyme Nutzungsstatistiken",
+                    "description": "Einmal am Tag kann diese Installation Ever Platform einen kleinen, signierten Bericht mit Zahlen senden (zum Beispiel, wie viele Works, Agenten und Bereitstellungen sie hat), welche Funktionen aktiviert sind, ihre Version und wie sie installiert wurde. Er enthält nie etwas, das eine Person oder eine Organisation identifiziert.",
+                    "unavailable": "Der Status der anonymen Nutzungsstatistiken konnte gerade nicht geladen werden.",
+                    "memberOn": "Anonyme Nutzungsstatistiken sind für diese Installation aktiviert.",
+                    "memberOff": "Anonyme Nutzungsstatistiken sind für diese Installation deaktiviert.",
+                    "managedByOperator": "Sie werden vom Betreiber der Instanz verwaltet.",
+                    "managedByCloud": "Sie werden von Ever Cloud verwaltet.",
+                    "notScheduled": "Nicht geplant",
+                    "docsLink": "Was gesendet wird und wie Sie es prüfen",
+                    "keyUnencrypted": "Der Statistikschlüssel dieser Installation ist unverschlüsselt gespeichert. Setzen Sie PLUGIN_SECRET_ENCRYPTION_KEY in der Umgebung der API: Der Schlüssel wird beim nächsten Neustart verschlüsselt.",
                     "toggle": {
-                        "label": "Send anonymous usage statistics",
-                        "helper": "Off: this installation makes no statistics request at all.",
-                        "turnedOn": "Anonymous usage statistics turned on",
-                        "turnedOff": "Anonymous usage statistics turned off"
+                        "label": "Anonyme Nutzungsstatistiken senden",
+                        "helper": "Aus: Diese Installation sendet überhaupt keine Statistikanfrage.",
+                        "turnedOn": "Anonyme Nutzungsstatistiken aktiviert",
+                        "turnedOff": "Anonyme Nutzungsstatistiken deaktiviert"
                     },
                     "facts": {
-                        "state": "State",
-                        "nextSend": "Next report",
-                        "installSource": "Install source",
-                        "country": "Country",
-                        "endpoint": "Sent to",
-                        "instanceId": "Instance identifier"
+                        "state": "Status",
+                        "nextSend": "Nächster Bericht",
+                        "installSource": "Installationsquelle",
+                        "country": "Land",
+                        "endpoint": "Gesendet an",
+                        "instanceId": "Instanzkennung"
                     },
                     "reasons": {
-                        "on": "On",
-                        "env": "Off (switched off by the configuration)",
-                        "ui": "Off (switched off here)",
-                        "cloud-managed": "On — managed by Ever Cloud",
-                        "key_unreadable": "On, but the statistics key cannot be read (the encryption key it was stored with is missing or changed): nothing can be sent. Restore PLUGIN_SECRET_ENCRYPTION_KEY, or reset the instance identity.",
-                        "sink_unavailable": "On, but the sender plugin is not available: nothing can be sent"
+                        "on": "Ein",
+                        "env": "Aus (durch die Konfiguration deaktiviert)",
+                        "ui": "Aus (hier deaktiviert)",
+                        "cloud-managed": "Ein: von Ever Cloud verwaltet",
+                        "key_unreadable": "Ein, aber der Statistikschlüssel kann nicht gelesen werden (der Verschlüsselungsschlüssel, mit dem er gespeichert wurde, fehlt oder wurde geändert): Es kann nichts gesendet werden. Stellen Sie PLUGIN_SECRET_ENCRYPTION_KEY wieder her oder setzen Sie die Instanzidentität zurück.",
+                        "sink_unavailable": "Ein, aber das Sender-Plugin ist nicht verfügbar: Es kann nichts gesendet werden"
                     },
                     "sendNow": {
-                        "button": "Send now",
-                        "sent": "Report sent",
-                        "notSent": "The report was not delivered ({status}). See the last payload below.",
-                        "disabledOff": "Send now is unavailable while anonymous usage statistics are off."
+                        "button": "Jetzt senden",
+                        "sent": "Bericht gesendet",
+                        "notSent": "Der Bericht wurde nicht zugestellt ({status}). Die letzten Nutzdaten finden Sie unten.",
+                        "disabledOff": "Sofortiges Senden ist nicht verfügbar, solange anonyme Nutzungsstatistiken deaktiviert sind."
                     },
                     "preview": {
-                        "button": "Show what would be sent",
-                        "title": "What is sent",
-                        "hint": "Built now from the current numbers. Nothing is sent by showing it."
+                        "button": "Anzeigen, was gesendet würde",
+                        "title": "Was gesendet wird",
+                        "hint": "Gerade aus den aktuellen Zahlen erstellt. Durch das Anzeigen wird nichts gesendet."
                     },
                     "last": {
-                        "title": "Last payload",
-                        "none": "Nothing has been sent yet.",
-                        "summary": "{when} · {status} · HTTP {http} · {bytes} bytes",
-                        "error": "Reason: {code}.",
-                        "refusedFields": "Fields the receiver refused",
+                        "title": "Letzte Nutzdaten",
+                        "none": "Es wurde noch nichts gesendet.",
+                        "summary": "{when} · {status} · HTTP {http} · {bytes} Bytes",
+                        "error": "Grund: {code}.",
+                        "refusedFields": "Vom Empfänger abgelehnte Felder",
                         "status": {
-                            "sent": "sent",
-                            "rejected": "refused by the receiver",
-                            "failed": "not delivered"
+                            "sent": "gesendet",
+                            "rejected": "vom Empfänger abgelehnt",
+                            "failed": "nicht zugestellt"
                         }
                     },
                     "reset": {
-                        "button": "Reset instance identity",
-                        "confirmTitle": "Reset the instance identity?",
-                        "confirmBody": "This installation gets a new random identifier and a new statistics key, so future reports cannot be linked to past ones. Nothing else changes.",
-                        "cancel": "Cancel",
-                        "confirm": "Reset identity",
-                        "done": "Instance identity reset"
+                        "button": "Instanzidentität zurücksetzen",
+                        "confirmTitle": "Instanzidentität zurücksetzen?",
+                        "confirmBody": "Diese Installation erhält eine neue zufällige Kennung und einen neuen Statistikschlüssel, sodass künftige Berichte nicht mit früheren verknüpft werden können. Sonst ändert sich nichts.",
+                        "cancel": "Abbrechen",
+                        "confirm": "Identität zurücksetzen",
+                        "done": "Instanzidentität zurückgesetzt"
                     },
                     "neverIncluded": {
-                        "title": "Never included",
+                        "title": "Nie enthalten",
                         "items": {
-                            "names": "Names of people or companies",
-                            "emails": "E-mail addresses",
-                            "addresses": "Postal addresses, IP addresses or host names",
-                            "identifiers": "Account, tenant, organization or Work identifiers",
-                            "content": "Contents of Works, documents, prompts or messages",
-                            "amounts": "Individual records or amounts",
-                            "text": "Any free text or URL",
-                            "location": "Precise location (only the country you declare, if any)"
+                            "names": "Namen von Personen oder Unternehmen",
+                            "emails": "E-Mail-Adressen",
+                            "addresses": "Postanschriften, IP-Adressen oder Hostnamen",
+                            "identifiers": "Konto-, Mandanten-, Organisations- oder Work-Kennungen",
+                            "content": "Inhalte von Works, Dokumenten, Prompts oder Nachrichten",
+                            "amounts": "Einzelne Datensätze oder Beträge",
+                            "text": "Beliebiger Freitext oder URLs",
+                            "location": "Genauer Standort (nur das Land, das Sie angeben, falls vorhanden)"
                         }
                     },
                     "errors": {
-                        "stats_disabled": "Anonymous usage statistics are switched off.",
-                        "rate_limited": "Send now can be used once every 10 minutes.",
-                        "send_in_progress": "A report is being sent right now. Try again in a moment.",
-                        "forbidden": "Only the platform administrator can do this.",
-                        "unavailable": "Anonymous usage statistics are switched off for this installation.",
-                        "failed": "Something went wrong. Please try again."
+                        "stats_disabled": "Anonyme Nutzungsstatistiken sind deaktiviert.",
+                        "rate_limited": "Sofortiges Senden ist einmal alle 10 Minuten möglich.",
+                        "send_in_progress": "Gerade wird ein Bericht gesendet. Versuchen Sie es gleich erneut.",
+                        "forbidden": "Nur der Plattformadministrator kann das tun.",
+                        "unavailable": "Anonyme Nutzungsstatistiken sind für diese Installation deaktiviert.",
+                        "failed": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut."
                     }
                 },
                 "connection": {
-                    "title": "Connection",
-                    "description": "Connect this installation to Ever Platform (app.ever.co). An organization there can then turn on integrations for it. Nothing is sent until you connect.",
-                    "docsLink": "How the connection works",
-                    "unavailable": "The connection could not be read. Try again in a moment.",
-                    "stateLabel": "State",
+                    "title": "Verbindung",
+                    "description": "Verbinden Sie diese Installation mit Ever Platform (app.ever.co). Eine Organisation dort kann dann Integrationen dafür aktivieren. Es wird nichts gesendet, bevor Sie die Verbindung herstellen.",
+                    "docsLink": "So funktioniert die Verbindung",
+                    "unavailable": "Die Verbindung konnte nicht geladen werden. Versuchen Sie es gleich erneut.",
+                    "stateLabel": "Status",
                     "states": {
-                        "disconnected": "Not connected",
-                        "pendingApproval": "Waiting for approval",
-                        "active": "Connected",
-                        "revoked": "Revoked by Ever Platform"
+                        "disconnected": "Nicht verbunden",
+                        "pendingApproval": "Wartet auf Genehmigung",
+                        "active": "Verbunden",
+                        "revoked": "Von Ever Platform widerrufen"
                     },
-                    "instanceIdLabel": "Installation ID",
-                    "connectedAtLabel": "Connected",
-                    "heartbeatLabel": "Last heartbeat",
-                    "heartbeatNever": "Not sent yet",
-                    "pendingApprovalHint": "An owner of the organization on Ever Platform must approve this installation in app.ever.co before integrations can be turned on.",
-                    "revokedHint": "Ever Platform ended this connection. Connect again with a new connect code to use it.",
-                    "lastError": "The last attempt failed ({code}).",
-                    "codeLabel": "Connect code",
-                    "codeHelp": "Create a connect code for Ever Works in your organization on",
-                    "connect": "Connect",
-                    "connecting": "Connecting…",
-                    "connected": "This installation is connected to Ever Platform.",
-                    "whatIsSent": "Connecting sends the code, the product name and version, how this installation is hosted, and the public half of a new key made for the connection. No name, e-mail address or content is sent.",
-                    "disconnect": "Disconnect",
-                    "disconnectConfirm": "Disconnecting ends every integration here, removes the stored Ever ID sign-in client and the links of your organizations, and discards the connection key. You can connect again with a new code.",
-                    "disconnectYes": "Disconnect",
-                    "disconnecting": "Disconnecting…",
-                    "disconnected": "This installation is disconnected from Ever Platform.",
-                    "cancel": "Cancel",
+                    "instanceIdLabel": "Installations-ID",
+                    "connectedAtLabel": "Verbunden am",
+                    "heartbeatLabel": "Letztes Lebenszeichen",
+                    "heartbeatNever": "Noch nicht gesendet",
+                    "pendingApprovalHint": "Ein Besitzer der Organisation auf Ever Platform muss diese Installation auf app.ever.co genehmigen, bevor Integrationen aktiviert werden können.",
+                    "revokedHint": "Ever Platform hat diese Verbindung beendet. Stellen Sie die Verbindung mit einem neuen Verbindungscode erneut her, um sie zu nutzen.",
+                    "lastError": "Der letzte Versuch ist fehlgeschlagen ({code}).",
+                    "codeLabel": "Verbindungscode",
+                    "codeHelp": "Erstellen Sie einen Verbindungscode für Ever Works in Ihrer Organisation auf",
+                    "connect": "Verbinden",
+                    "connecting": "Wird verbunden…",
+                    "connected": "Diese Installation ist mit Ever Platform verbunden.",
+                    "whatIsSent": "Beim Verbinden werden der Code, der Produktname und die Version, die Art, wie diese Installation gehostet wird, und der öffentliche Teil eines neuen, für die Verbindung erstellten Schlüssels gesendet. Es werden kein Name, keine E-Mail-Adresse und keine Inhalte gesendet.",
+                    "disconnect": "Trennen",
+                    "disconnectConfirm": "Durch das Trennen enden alle Integrationen hier, der gespeicherte Anmeldeclient für Ever ID und die Verknüpfungen Ihrer Organisationen werden entfernt, und der Verbindungsschlüssel wird verworfen. Sie können sich mit einem neuen Code erneut verbinden.",
+                    "disconnectYes": "Trennen",
+                    "disconnecting": "Wird getrennt…",
+                    "disconnected": "Diese Installation ist von Ever Platform getrennt.",
+                    "cancel": "Abbrechen",
                     "errors": {
-                        "codeInvalid": "That code was not accepted. Check it, or create a new one in app.ever.co.",
-                        "codeExpired": "That code has expired. Create a new one in app.ever.co.",
-                        "alreadyConnected": "This installation is already connected.",
-                        "notConnected": "This installation is not connected to Ever Platform. A platform admin must connect it first.",
-                        "alreadyLinked": "This organization, or that organization on Ever Platform, is already linked.",
-                        "tenantAlreadyLinked": "Another organization of this account is already linked. Only one can be linked.",
-                        "notLinked": "This organization is not linked.",
-                        "productMismatch": "That code was created for another product. Create one for Ever Works in app.ever.co.",
-                        "platformUnreachable": "Ever Platform could not be reached. Nothing was changed. Try again.",
-                        "sessionRequired": "Sign in to the app to do this. An API key cannot change the connection.",
-                        "forbidden": "You are not allowed to do this.",
-                        "rateLimited": "Too many attempts. Try again later.",
-                        "unavailable": "This is not available on this installation.",
-                        "failed": "That did not work. Try again in a moment."
+                        "codeInvalid": "Dieser Code wurde nicht akzeptiert. Prüfen Sie ihn oder erstellen Sie einen neuen auf app.ever.co.",
+                        "codeExpired": "Dieser Code ist abgelaufen. Erstellen Sie einen neuen auf app.ever.co.",
+                        "alreadyConnected": "Diese Installation ist bereits verbunden.",
+                        "notConnected": "Diese Installation ist nicht mit Ever Platform verbunden. Ein Plattformadministrator muss sie zuerst verbinden.",
+                        "alreadyLinked": "Diese Organisation oder die zugehörige Organisation auf Ever Platform ist bereits verknüpft.",
+                        "tenantAlreadyLinked": "Eine andere Organisation dieses Kontos ist bereits verknüpft. Es kann nur eine verknüpft werden.",
+                        "notLinked": "Diese Organisation ist nicht verknüpft.",
+                        "productMismatch": "Dieser Code wurde für ein anderes Produkt erstellt. Erstellen Sie auf app.ever.co einen für Ever Works.",
+                        "platformUnreachable": "Ever Platform war nicht erreichbar. Es wurde nichts geändert. Versuchen Sie es erneut.",
+                        "sessionRequired": "Melden Sie sich dafür in der App an. Ein API-Schlüssel kann die Verbindung nicht ändern.",
+                        "forbidden": "Sie dürfen das nicht tun.",
+                        "rateLimited": "Zu viele Versuche. Versuchen Sie es später erneut.",
+                        "unavailable": "Dies ist auf dieser Installation nicht verfügbar.",
+                        "failed": "Das hat nicht funktioniert. Versuchen Sie es gleich erneut."
                     },
                     "entitlement": {
-                        "title": "Entitlement",
-                        "description": "What Ever Platform says this account has: the plan and the Ever Platform features that are on. It is read from a signed document and checked before it is kept. Ever Works itself does not depend on it.",
-                        "none": "No document has been read yet.",
+                        "title": "Leistungsumfang",
+                        "description": "Was laut Ever Platform zu diesem Konto gehört: der Plan und die aktivierten Funktionen von Ever Platform. Die Angaben werden aus einem signierten Dokument gelesen und geprüft, bevor sie gespeichert werden. Ever Works selbst hängt nicht davon ab.",
+                        "none": "Es wurde noch kein Dokument gelesen.",
                         "status": "Status",
-                        "statusValid": "Valid",
-                        "statusGrace": "Expired, still in the grace period",
-                        "statusPaused": "Not valid: Ever Platform features are paused",
+                        "statusValid": "Gültig",
+                        "statusGrace": "Abgelaufen, noch in der Kulanzfrist",
+                        "statusPaused": "Nicht gültig: Die Funktionen von Ever Platform sind pausiert",
                         "plan": "Plan",
-                        "features": "Features",
-                        "expiresAt": "Valid until",
-                        "fetchedAt": "Last read",
-                        "lastError": "Last read failed"
+                        "features": "Funktionen",
+                        "expiresAt": "Gültig bis",
+                        "fetchedAt": "Zuletzt gelesen",
+                        "lastError": "Fehler beim letzten Lesen"
                     },
                     "appSync": {
-                        "title": "Apps on Ever Platform",
-                        "description": "For an organization that enabled it in app.ever.co, the names, kinds and status of its Works and where they are deployed are listed on its Apps page there. Work content, repositories, agents, budgets and secrets are never sent.",
-                        "linksEnabled": "Organizations with it enabled",
-                        "pending": "Works waiting to be sent",
-                        "failed": "Works that were refused",
-                        "reconciledAt": "Full list last sent",
-                        "never": "Not yet"
+                        "title": "Apps auf Ever Platform",
+                        "description": "Für eine Organisation, die es auf app.ever.co aktiviert hat, werden die Namen, Arten und der Status ihrer Works sowie die Orte ihrer Bereitstellung dort auf ihrer Seite Apps aufgeführt. Inhalte von Works, Repositories, Agenten, Budgets und Geheimnisse werden nie gesendet.",
+                        "linksEnabled": "Organisationen, die es aktiviert haben",
+                        "pending": "Works, die auf das Senden warten",
+                        "failed": "Abgelehnte Works",
+                        "reconciledAt": "Vollständige Liste zuletzt gesendet",
+                        "never": "Noch nicht"
                     }
                 },
                 "organizationLink": {
-                    "title": "Organization link",
-                    "description": "Link an organization here to your organization on Ever Platform, so that both are known as the same organization. You need a link code from app.ever.co.",
-                    "docsLink": "How linking works",
-                    "stateUnknown": "Unknown",
-                    "stateLinked": "Linked",
-                    "stateNotLinked": "Not linked",
-                    "unavailable": "The link could not be read. Try again in a moment.",
-                    "everOrganization": "Organization on Ever Platform",
-                    "linkedAt": "Linked",
-                    "createdVia": "How it was linked",
-                    "viaProvisioning": "Created from Ever Platform",
-                    "viaLinkCode": "With a link code",
-                    "appSync": "Apps on Ever Platform",
-                    "appSyncOn": "On: its Works are listed on the Apps page of app.ever.co",
-                    "appSyncOff": "Off",
-                    "unlink": "Remove link",
-                    "unlinkConfirm": "Removing the link tells Ever Platform that this organization is no longer the same as the one there. Integrations turned on for it stop, and its apps are no longer listed on Ever Platform. Nothing in Ever Works is deleted.",
-                    "unlinkYes": "Remove link",
-                    "unlinking": "Removing…",
-                    "unlinked": "The link was removed.",
-                    "cancel": "Cancel",
-                    "notConnected": "This installation is not connected to Ever Platform yet. A platform admin must connect it before an organization can be linked.",
-                    "adminOnly": "Only an administrator of this organization can link it or remove its link: the owner of the account, or a member with the admin or owner role in this organization.",
-                    "codeLabel": "Link code",
-                    "codeHelp": "Paste a link code created for Ever Works in your organization on",
-                    "link": "Link",
-                    "linking": "Linking…",
-                    "linked": "The organization is linked.",
-                    "whatIsSent": "Linking sends the code, this account's ID and the organization's short name (its slug). No other name, e-mail address or content is sent."
+                    "title": "Organisationsverknüpfung",
+                    "description": "Verknüpfen Sie hier eine Organisation mit Ihrer Organisation auf Ever Platform, damit beide als dieselbe Organisation gelten. Sie benötigen einen Verknüpfungscode von app.ever.co.",
+                    "docsLink": "So funktioniert das Verknüpfen",
+                    "stateUnknown": "Unbekannt",
+                    "stateLinked": "Verknüpft",
+                    "stateNotLinked": "Nicht verknüpft",
+                    "unavailable": "Die Verknüpfung konnte nicht geladen werden. Versuchen Sie es gleich erneut.",
+                    "everOrganization": "Organisation auf Ever Platform",
+                    "linkedAt": "Verknüpft am",
+                    "createdVia": "Art der Verknüpfung",
+                    "viaProvisioning": "Von Ever Platform erstellt",
+                    "viaLinkCode": "Mit einem Verknüpfungscode",
+                    "appSync": "Apps auf Ever Platform",
+                    "appSyncOn": "Ein: Die Works dieser Organisation werden auf der Seite Apps von app.ever.co aufgeführt",
+                    "appSyncOff": "Aus",
+                    "unlink": "Verknüpfung entfernen",
+                    "unlinkConfirm": "Durch das Entfernen der Verknüpfung erfährt Ever Platform, dass diese Organisation nicht mehr dieselbe ist wie die dortige. Für sie aktivierte Integrationen werden beendet, und ihre Apps werden nicht mehr auf Ever Platform aufgeführt. In Ever Works wird nichts gelöscht.",
+                    "unlinkYes": "Verknüpfung entfernen",
+                    "unlinking": "Wird entfernt…",
+                    "unlinked": "Die Verknüpfung wurde entfernt.",
+                    "cancel": "Abbrechen",
+                    "notConnected": "Diese Installation ist noch nicht mit Ever Platform verbunden. Ein Plattformadministrator muss sie verbinden, bevor eine Organisation verknüpft werden kann.",
+                    "adminOnly": "Nur ein Administrator dieser Organisation kann sie verknüpfen oder ihre Verknüpfung entfernen: der Besitzer des Kontos oder ein Mitglied mit der Rolle Administrator oder Besitzer in dieser Organisation.",
+                    "codeLabel": "Verknüpfungscode",
+                    "codeHelp": "Fügen Sie einen Verknüpfungscode für Ever Works ein. Sie erstellen ihn in Ihrer Organisation auf",
+                    "link": "Verknüpfen",
+                    "linking": "Wird verknüpft…",
+                    "linked": "Die Organisation ist verknüpft.",
+                    "whatIsSent": "Beim Verknüpfen werden der Code, die ID dieses Kontos und der Kurzname der Organisation (ihr Slug) gesendet. Kein anderer Name, keine E-Mail-Adresse und keine Inhalte werden gesendet."
                 }
             },
             "preferences": {
@@ -11552,11 +11717,12 @@
             "inboxUnread": "{count} unread messages",
             "navigation": {
                 "dashboard": "Dashboard",
-                "inbox": "Inbox",
+                "inbox": "Posteingang",
                 "activity": "Aktivität",
-                "missions": "Missions",
-                "goals": "Goals",
-                "ideas": "Ideas",
+                "runs": "Ausführungen",
+                "missions": "Missionen",
+                "goals": "Ziele",
+                "ideas": "Ideen",
                 "works": "Werke",
                 "tasks": "Aufgaben",
                 "agents": "Agenten",
@@ -11564,8 +11730,10 @@
                 "plugins": "Plugins",
                 "skills": "Fähigkeiten",
                 "templates": "Vorlagen",
+                "catalog": "Katalog",
                 "settings": "Einstellungen",
                 "teams": "Teams",
+                "schedules": "Zeitpläne",
                 "meetings": "Meetings"
             },
             "tooltips": {
@@ -12912,10 +13080,10 @@
                 "notInstalled": "Not installed"
             },
             "relative": {
-                "second": "{value}s ago",
-                "minute": "{value}m ago",
-                "hour": "{value}h ago",
-                "day": "{value}d ago"
+                "second": "vor {value} s",
+                "minute": "vor {value} min",
+                "hour": "vor {value} h",
+                "day": "vor {value} T"
             }
         },
         "computer": {
@@ -13031,8 +13199,8 @@
                 "capabilitiesTerminal": "Terminal"
             },
             "overLimit": {
-                "title": "{node} hat bereits {count} Live-Ansichten",
-                "titleOrganization": "Dieser Arbeitsbereich hat bereits {count} Live-Ansichten",
+                "title": "{node} hat bereits {count, plural, one {# Live-Ansicht} other {# Live-Ansichten}}",
+                "titleOrganization": "Dieser Arbeitsbereich hat bereits {count, plural, one {# Live-Ansicht} other {# Live-Ansichten}}",
                 "body": "Schließen Sie eine, um eine andere zu öffnen.",
                 "rowWatching": "Zusehen seit {time}",
                 "pickAnother": "Anderen Computer wählen"

@@ -139,7 +139,7 @@ Numbered, atomic, testable. `MUST` / `SHOULD` / `MUST NOT` per Spec Kit conventi
 - **FR-10** The system MUST run an `agent-heartbeat-dispatcher` Trigger.dev cron task every `AGENT_DISPATCH_INTERVAL_MINUTES` minutes (default 1).
 - **FR-11** The dispatcher MUST select Agents with `status='active'` and `nextHeartbeatAt <= now()`, CAS-update them to `status='running'`, and dispatch `agent-heartbeat` runs in batches.
 - **FR-12** Each heartbeat run MUST insert an `agent_runs` row (status=`running`), update on terminal state, and emit `AGENT_HEARTBEAT_STARTED` / `AGENT_HEARTBEAT_COMPLETED` / `AGENT_HEARTBEAT_FAILED` activity rows.
-- **FR-13** On `failed` terminal state the system MUST increment `agents.errorCount`. On `errorCount >= pauseAfterFailures` (default 3), the system MUST transition the agent to `status='error'` and emit `AGENT_PAUSED`.
+- **FR-13** On `failed` terminal state the system MUST increment `agents.errorCount`. On `errorCount >= pauseAfterFailures` (default 3), the system MUST transition the agent to `status='error'` and emit `AGENT_PAUSED`. A heartbeat the budget refused (S6) or a person interrupted MUST NOT change `errorCount`: the Agent goes back to its next slot with `lastRunStatus` saying why. Resuming the Agent MUST reset `errorCount` to 0.
 
 ### 3.4 Budgets
 

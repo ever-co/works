@@ -767,6 +767,38 @@ export class AgentRepository {
     }
 
     /**
+     * Release the Agent after a heartbeat that neither succeeded nor failed:
+     * its spending cap refused it, a person interrupted it, or it could not
+     * be enqueued. `errorCount` is left as it is, so the run neither hides
+     * earlier failures nor adds one, and `lastRunStatus` says why it did not
+     * run.
+     *
+     * The Agent goes back where its failure count puts it: `active` with its
+     * next slot, or `error` when the count already stopped it (a "Run now" on
+     * an Agent in `error` that its cap refused). The status only moves while
+     * it is still the `running` the claim set.
+     */
+    async releaseAfterUncountedRun(
+        agentId: string,
+        nextHeartbeatAt: Date | null,
+        lastRunStatus: string,
+    ): Promise<void> {
+        const agent = await this.repository.findOne({
+            where: { id: agentId },
+            select: ['id', 'errorCount', 'pauseAfterFailures'],
+        });
+        if (!agent) return;
+        const stoppedByFailures = agent.errorCount >= agent.pauseAfterFailures;
+        if (stoppedByFailures) {
+            await this.repository.update(agentId, { nextHeartbeatAt: null, lastRunStatus });
+            await this.transitionStatus(agentId, AgentStatus.RUNNING, AgentStatus.ERROR);
+            return;
+        }
+        await this.repository.update(agentId, { nextHeartbeatAt, lastRunStatus });
+        await this.transitionStatus(agentId, AgentStatus.RUNNING, AgentStatus.ACTIVE);
+    }
+
+    /**
      * FU-2 (post-review) — release path for manual run-now failures.
      * Restores the Agent to the priorStatus + priorNextHeartbeatAt
      * captured at claim time so an ERROR-status Agent doesn't get

@@ -126,9 +126,9 @@ Get one from [console.anthropic.com](https://console.anthropic.com).
 
 ### Environment Variables
 
-| Variable                         | Description                                                                                            |
-| -------------------------------- | ------------------------------------------------------------------------------------------------------ |
-| `PLUGIN_CLAUDE_CODE_OAUTH_TOKEN` | OAuth token for the whole installation. Billing Mode `api-key` falls back to it when no API key is set |
+| Variable                         | Description                                                                                                                |
+| -------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| `PLUGIN_CLAUDE_CODE_OAUTH_TOKEN` | OAuth token for the whole installation. Billing Mode Anthropic API key (`api-key`) falls back to it when no API key is set |
 
 ## Features
 
