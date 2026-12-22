@@ -26,7 +26,7 @@ export interface AreaStrings {
     requirePluralForms?: boolean;
 }
 
-/** Whole numbers that select every plural form of the supported languages. */
+/** They select every plural form the supported languages use for whole numbers below one million. */
 const PLURAL_SAMPLES = [0, 1, 2, 3, 5, 11, 21, 100];
 
 function at(root: Tree, path: string): string | Tree | undefined {
