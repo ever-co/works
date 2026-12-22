@@ -46,9 +46,7 @@ function RepoStatusRow({ label, icon, status, foundText, notFoundText }: RepoSta
             <div className="flex items-center gap-3">
                 <div className="text-text-muted dark:text-text-muted-dark">{icon}</div>
                 <div>
-                    <p className="font-medium text-foreground">
-                        {label}
-                    </p>
+                    <p className="font-medium text-foreground">{label}</p>
                     {status.name && (
                         <p className="text-xs text-text-muted dark:text-text-muted-dark">
                             {status.name}

@@ -112,11 +112,7 @@ export function GithubOwnerWidget({ value, onChange }: BaseWidgetProps) {
     }, []);
 
     if (error) {
-        return (
-            <div className="text-xs text-warning">
-                {t('githubConnectHint')}
-            </div>
-        );
+        return <div className="text-xs text-warning">{t('githubConnectHint')}</div>;
     }
 
     return (

@@ -145,11 +145,7 @@ function SubdomainManagementContent({ work }: SubdomainManagementProps) {
                         </div>
                     ) : (
                         <div className="space-y-4">
-                            {hasLoadError && (
-                                <p className="text-sm text-danger">
-                                    {loadError}
-                                </p>
-                            )}
+                            {hasLoadError && <p className="text-sm text-danger">{loadError}</p>}
 
                             <div>
                                 <div className="text-xs font-medium text-text-secondary dark:text-text-secondary-dark mb-1">
