@@ -1,7 +1,12 @@
 import type { ReactNode } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
-import type { FleetFileEntryView, FleetNodeView, FleetSessionView } from '@ever-works/contracts';
+import type {
+    FleetCheckoutView,
+    FleetFileEntryView,
+    FleetNodeView,
+    FleetSessionView,
+} from '@ever-works/contracts';
 
 /**
  * Labels are longer in German and in Russian than in English. These rows keep
@@ -107,6 +112,7 @@ vi.mock('../schedules/schedules.client', () => ({
     },
 }));
 
+import { CheckoutsPanel } from '../checkouts/CheckoutsPanel';
 import { ComputerHeader } from '../computer/ComputerHeader';
 import { FilesGrid } from '../files/FilesGrid';
 import { SchedulesPanel } from '../schedules/SchedulesPanel';
@@ -220,5 +226,24 @@ describe('Fleet rows with long labels', () => {
         expect(screen.getByText(name).previousElementSibling).toHaveClass('shrink-0');
         expect(screen.getByTestId('fleet-files-row')).toHaveClass('min-w-[40rem]');
         expect(screen.getByText(/flags\.credential/)).not.toHaveClass('truncate');
+    });
+
+    it('lets the actions of a checkout take a second line', () => {
+        const checkout = {
+            id: 'checkout-1',
+            nodeId: 'node-1',
+            path: '/srv/garden',
+            kind: 'clone',
+            state: 'ready',
+            lastCommand: null,
+            createdBy: 'discovery',
+            repository: 'northwind-example/garden',
+            branch: 'main',
+            createdAt: '2026-12-22T10:00:00.000Z',
+            lastSeenAt: '2026-12-22T10:00:00.000Z',
+        } as unknown as FleetCheckoutView;
+        render(<CheckoutsPanel mode="hub" nodes={[node]} initial={{ rows: [checkout], bin: 0 }} />);
+
+        expect(screen.getByTestId('fleet-checkout-refresh').parentElement).toHaveClass('flex-wrap');
     });
 });
