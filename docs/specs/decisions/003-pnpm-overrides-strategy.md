@@ -286,9 +286,8 @@ with our own `tar` 8. Two overrides move the copies nobody calls any more: `paco
   package do not touch it.
 - **The Trigger.dev worker image installs `pacote` and `tar` itself**, outside this lockfile
   (`packages/tasks/trigger.config.ts`). There `pacote` still brings its own `tar` 7, which nothing calls.
-- **`tar` 7 is left in build tools only:** `electron-builder` 26 (27 is on `tar` 8, still an alpha) and `trigger.dev` 4.9.3
-  (newer 4.9 releases are on `tar` 8). `pnpm audit --prod` does not report them, Dependabot does. The
-  override `tar@<7.5.24` stays for them.
+- **`tar` 7 is left in one build tool only:** `electron-builder` 26 (27 is on `tar` 8, still an alpha).
+  `pnpm audit --prod` does not report it, Dependabot does. The override `tar@<7.5.24` stays for it.
 
 **Re-check trigger:** drop both overrides when `pacote` releases a version on `tar` 8.
 
