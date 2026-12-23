@@ -22,23 +22,42 @@ interface WorkStatsProps {
     comparisonsCount: number;
 }
 
+const NUMBER_SIZE = 'text-xl sm:text-2xl';
+
+/**
+ * A status is a word, and a tile can be as narrow as 170px. The size follows the tile, so that a long
+ * word such as the German "Abgebrochen" stays in one piece.
+ */
+const STATUS_SIZE = 'text-base @[12.5rem]:text-xl sm:@[14rem]:text-2xl';
+const LONG_STATUS_SIZE = 'text-base @[15.5rem]:text-xl';
+
 interface StatCardProps {
     title: string;
     value: string | number;
     icon: React.ReactNode;
     iconColor: string;
     className?: string;
+    valueSize?: string;
     /** Stable id for e2e selectors; also keys the React list. */
     metricId?: WorkMetricId;
     /** Shown under the value when the metric could not be resolved. */
     hint?: string;
 }
 
-function StatCard({ title, value, icon, iconColor, className, metricId, hint }: StatCardProps) {
+function StatCard({
+    title,
+    value,
+    icon,
+    iconColor,
+    className,
+    valueSize = NUMBER_SIZE,
+    metricId,
+    hint,
+}: StatCardProps) {
     return (
         <div
             className={cn(
-                'rounded-lg p-1',
+                '@container rounded-lg p-1',
                 'bg-card/10 dark:bg-card-primary-dark/30',
                 'border border-card-border dark:border-border-secondary-dark',
                 'w-full',
@@ -60,7 +79,8 @@ function StatCard({ title, value, icon, iconColor, className, metricId, hint }: 
                 </p>
                 <p
                     className={cn(
-                        'text-xl sm:text-2xl font-bold text-text dark:text-text-dark mt-2 break-words whitespace-normal',
+                        'font-bold text-text dark:text-text-dark mt-2 break-words hyphens-auto whitespace-normal',
+                        valueSize,
                         className,
                     )}
                     data-testid={metricId ? `work-stat-value-${metricId}` : undefined}
@@ -95,7 +115,7 @@ function getGenerationStatusStat(
         value: tStatus(config.labelKey),
         icon: <Icon className={cn('w-3 h-3 sm:w-4 sm:h-4', config.animate && 'animate-spin')} />,
         iconColor: config.stat.iconColor,
-        className: config.labelKey === 'generatedWithWarnings' ? 'sm:text-xl' : undefined,
+        valueSize: config.labelKey === 'generatedWithWarnings' ? LONG_STATUS_SIZE : STATUS_SIZE,
     };
 }
 
@@ -154,7 +174,7 @@ export function WorkStats({
                             value={generationStat.value}
                             icon={generationStat.icon}
                             iconColor={generationStat.iconColor}
-                            className={generationStat.className}
+                            valueSize={generationStat.valueSize}
                         />
                     );
                 }
