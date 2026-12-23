@@ -130,28 +130,46 @@ Messages use the AI SDK `UIMessage` type, and `ChatMessages` renders each one wi
 `ChatInput` calls the context's `sendMessage`, which `ChatProvider` defines:
 
 ```typescript
-async (text: string, attachments?: ReadonlyArray<ChatAttachmentRef>) => {
-	// 1. On the first message, save a conversation titled from the text (60 characters at most)
-	if (!conversationIdRef.current) {
-		const conv = await createConversation(selectedProviderRef.current, title, modelPin ?? undefined);
-		updateConversationId(conv.id);
+(text: string, attachments?: ReadonlyArray<ChatAttachmentRef>) => {
+	const refs = attachments ?? [];
+	if (!text.trim() && refs.length === 0) return;
+
+	const message = { id: generateId(), text: text.trim(), attachments: refs };
+	const someoneWaits = lastTurnRef.current !== null;
+
+	// 1. In a saved conversation the message goes out at once
+	if (conversationIdRef.current && !someoneWaits) {
+		void postMessage(message);
+		return;
 	}
 
-	// 2. Stream the reply from /api/chat
-	chatRef.current.sendMessage(
-		{ text: body },
-		{
-			body: {
-				providerOverride: selectedProviderRef.current,
-				...(selectedModelRef.current ? { model: selectedModelRef.current } : {}),
-				conversationId: conversationIdRef.current,
-				currentPageUrl: pathnameRef.current,
-				attachmentIds: attachmentUploadIds(refs)
-			}
-		}
-	);
+	// 2. Otherwise the chat shows it while it waits for its turn
+	hold(message);
+	const turn = sendInTurn(message, lastTurnRef.current).finally(() => {
+		if (lastTurnRef.current === turn) lastTurnRef.current = null;
+	});
+	lastTurnRef.current = turn;
 };
 ```
+
+In a new chat, `sendInTurn` first creates the conversation with a `POST` to `/api/chat/conversations`. Its title comes from the text, 60 characters at most. Messages sent in the meantime join the same conversation and go out one after the other.
+
+`postMessage` streams the reply from `/api/chat`:
+
+```typescript
+chatRef.current.sendMessage(toUserMessage(message), {
+	body: {
+		providerOverride: selectedProviderRef.current,
+		...(selectedModelRef.current ? { model: selectedModelRef.current } : {}),
+		conversationId: conversationIdRef.current,
+		currentPageUrl: pathnameRef.current,
+		locale,
+		attachmentIds: attachmentUploadIds(message.attachments)
+	}
+});
+```
+
+When the conversation cannot be created, an error notice appears and the text and the files return to the input field (`unsent` in the context).
 
 **Chunk Processing**: `useChat` appends the streamed parts to the assistant message itself. Its `status` moves from `submitted` to `streaming`, then to `ready` or `error`; the interface treats `submitted` and `streaming` as streaming.
 
@@ -178,12 +196,14 @@ The "New chat" button (disabled while streaming) calls the context's `resetChat`
 
 ```typescript
 const resetChat = useCallback(() => {
+	giveAllBack(); // messages that still wait return to the input field
+	lastTurnRef.current = null;
 	chatRef.current.setMessages([]);
 	setSeedModel(selectedModelRef.current ?? '');
 	setThreadModel(null);
 	updateConversationId(null);
 	refreshConversations();
-}, [refreshConversations, setSeedModel, updateConversationId]);
+}, [giveAllBack, refreshConversations, setSeedModel, updateConversationId]);
 ```
 
 ### Auto-Scroll
