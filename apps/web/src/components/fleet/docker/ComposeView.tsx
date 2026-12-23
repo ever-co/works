@@ -393,7 +393,7 @@ export function ComposePicture({ description }: { description: FleetComposeDescr
                             </text>
                             <text x={10} y={55} fontSize={11} fill="currentColor" opacity={0.75}>
                                 {running
-                                    ? `cpu ${formatPercent(service.cpuPercent)} · ${formatBytes(service.memBytes, locale)}`
+                                    ? `cpu ${formatPercent(service.cpuPercent, locale)} · ${formatBytes(service.memBytes, locale)}`
                                     : t(
                                           `state.${service.state === 'absent' ? 'absent' : 'stopped'}`,
                                       )}

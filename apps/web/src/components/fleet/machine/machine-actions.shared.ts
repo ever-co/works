@@ -7,6 +7,7 @@ import {
     type FleetLinkError,
     type FleetRootShell,
 } from '@ever-works/contracts';
+import { percentText } from '@/lib/utils/number-text';
 import { sizeText, type SizeUnit } from '@/lib/utils/size-text';
 import { fleetDuration } from '../fleet-duration.shared';
 
@@ -142,10 +143,10 @@ export function formatBytes(bytes: number | null | undefined, locale: string): s
     return sizeText(value, units[unit], locale, digits);
 }
 
-/** `97.0%`, `0.3%` — or an em dash when unknown. */
-export function formatPercent(value: number | null | undefined): string {
+/** `97.0%`, `0,3 %` in German — or an em dash when unknown. */
+export function formatPercent(value: number | null | undefined, locale: string): string {
     if (value === null || value === undefined || !Number.isFinite(value)) return '—';
-    return `${value.toFixed(1)}%`;
+    return percentText(value, locale, 1);
 }
 
 /** `12:04` under an hour, `2 h`, `3 d` — how long something has run. */
