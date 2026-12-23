@@ -1368,7 +1368,9 @@ export class TasksService {
                     ownershipScope,
                 );
                 if (isCycle) {
-                    throw new ConflictException(
+                    throw taskRefusal(
+                        ConflictException,
+                        'TASK_PARENT_CYCLE',
                         `Cannot set parent — would create a sub-task cycle.`,
                     );
                 }

@@ -1,5 +1,6 @@
 import { BadRequestException, NotFoundException } from '@nestjs/common';
 import { TasksService } from '../tasks.service';
+import { httpRefusalOf } from './http-refusal';
 import { TaskPriority, TaskStatus, type Task } from '../../entities/task.entity';
 
 function makeTask(overrides: Partial<Task> = {}): Task {
@@ -703,6 +704,26 @@ describe('TasksService authorization guardrails', () => {
             undefined,
         );
         expect(repos.tasks.updateById).toHaveBeenCalledWith(task.id, { parentTaskId: parent.id });
+    });
+
+    it('answers a sub-task cycle with the same body as before plus its code', async () => {
+        const task = makeTask();
+        const parent = makeTask({ id: 'parent-1' });
+        const { service, repos } = makeService();
+        repos.tasks.findByIdAndUser.mockResolvedValueOnce(task).mockResolvedValueOnce(parent);
+        repos.tasks.wouldCreateCycle.mockResolvedValueOnce(true);
+
+        const refusal = await httpRefusalOf(
+            service.update('user-1', task.id, { parentTaskId: parent.id }),
+        );
+
+        expect(refusal.getResponse()).toEqual({
+            statusCode: 409,
+            error: 'Conflict',
+            message: 'Cannot set parent — would create a sub-task cycle.',
+            code: 'TASK_PARENT_CYCLE',
+        });
+        expect(repos.tasks.updateById).not.toHaveBeenCalled();
     });
 
     it('does not remove an assignee row unless it belongs to the task', async () => {
