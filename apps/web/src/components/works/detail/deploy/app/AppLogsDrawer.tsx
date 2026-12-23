@@ -331,7 +331,9 @@ function TailView({ tail }: { tail: AppLogTailView }) {
                     aria-label={`${container.pod} / ${container.container}`}
                 >
                     <p className="mb-1 text-xs font-medium text-text-secondary">
-                        {container.pod} / {container.container}
+                        <bdi dir="ltr">
+                            {container.pod} / {container.container}
+                        </bdi>
                         {container.truncated ? ` · ${t('truncated')}` : ''}
                     </p>
                     {container.lines.length === 0 ? (

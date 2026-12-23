@@ -985,7 +985,7 @@
                     "whatHappened": "מה קרה",
                     "whatItTried": "מה הוא ניסה",
                     "risks": "סיכונים",
-                    "positionWalker": "{index} / {total}",
+                    "positionWalker": "{index}/{total}",
                     "nextDecision": "ההחלטה הבאה",
                     "previousDecision": "ההחלטה הקודמת",
                     "openTask": "פתח משימה",
@@ -1451,7 +1451,7 @@
                 "literalMatch": "מכילה את המילים שלך",
                 "bodyLabel": "עובדה",
                 "composerPlaceholder": "כתוב עובדה אחת, למשל: אנחנו אף פעם לא מבטיחים מועד אספקה קצר מעשרה ימי עבודה.",
-                "bodyCounter": "{count} / {max}",
+                "bodyCounter": "{count}/{max}",
                 "bodyTooLong": "{count} תווים. אורך עובדה הוא עד {max}.",
                 "save": "שמור",
                 "saving": "שומר…",
@@ -2086,7 +2086,7 @@
                     "placeholder": "#!/bin/sh\n# פקודות שירוצו כשהפעלה מתחילה…",
                     "save": "שמירה",
                     "saved": "סקריפט האתחול נשמר",
-                    "bytes": "{used} / {max} KB",
+                    "bytes": "{used}/{max} KB",
                     "tooLong": "סקריפט האתחול חורג מ-16 KB."
                 },
                 "fleet": {
@@ -2363,7 +2363,7 @@
                     "reset": "אפס"
                 },
                 "pagination": {
-                    "showing": "מציג {from}-{to} מתוך {total}",
+                    "showing": "מציג {from} עד {to} מתוך {total}",
                     "previous": "הקודם",
                     "next": "הבא"
                 },
@@ -2999,7 +2999,7 @@
                 "fromCatalog": "מהקטלוג"
             },
             "pagination": {
-                "showing": "מציג {start}-{end} מתוך {total}",
+                "showing": "מציג {start} עד {end} מתוך {total}",
                 "emptyPage": "אין תוצאות בדף זה",
                 "previous": "קודם",
                 "next": "הבא"
@@ -3343,7 +3343,7 @@
                 "becomesApproval": "הופך לבקשת אישור",
                 "becomesEscalation": "הופך להסלמה",
                 "withRecommendation": "בצירוף המלצה",
-                "tokenRange": "{min}–{max} טוקנים להרצה",
+                "tokenRange": "{min} עד {max} טוקנים להרצה",
                 "alwaysAsks": "בהתחלה שום דבר: כל פעולה שהיא מציעה ממתינה לאישור שלך.",
                 "neverDoes": "אף פעם לא תוכל: {actions}",
                 "canGraduate": "כשתסמוך עליה, אפשר יהיה להרשות לה: {actions}",
@@ -3374,7 +3374,7 @@
                 "providedContentNote": "הטקסט של תוכנית הפעולה מגיע מספק הקטלוג ומוצג כפי שהספק כתב אותו."
             },
             "pagination": {
-                "showing": "מציג {from}–{to} מתוך {total}",
+                "showing": "מציג {from} עד {to} מתוך {total}",
                 "emptyPage": "אין שום דבר בדף הזה.",
                 "previous": "הקודם",
                 "next": "הבא"
@@ -5496,7 +5496,7 @@
                     "capEstimate": "≈ {estimate} / מחזור בהגעה לתקרה",
                     "invoiceThreshold": "על השימוש מופקת חשבונית כשהוא מגיע ל-{amount} ובסוף כל מחזור.",
                     "tiersTitle": "תעריפי תשלום לפי שימוש (לכל מחזור)",
-                    "tierRow": "{from}–{to} קרדיטים",
+                    "tierRow": "{from} עד {to} קרדיטים",
                     "tierRowOpen": "{from}+ קרדיטים",
                     "perCredit": "{rate} לקרדיט",
                     "pastDue": "לא ניתן היה לגבות את החשבונית האחרונה שלך על תשלום לפי שימוש. תשלום לפי שימוש מושהה עד להסדרתה; קרדיטים ששולמו מראש ממשיכים לפעול.",
@@ -7350,7 +7350,7 @@
                     "noItems": "לא נמצאו פריטים"
                 },
                 "progress": {
-                    "generating": "מייצר השוואות: {completed} / {total} הושלמו",
+                    "generating": "מייצר השוואות: {completed}/{total} הושלמו",
                     "error": "{count, plural, one {שגיאה אחת} two {שתי שגיאות} other {# שגיאות}}",
                     "stopped": "הופסק. {count, plural, one {נוצרה השוואה אחת} two {נוצרו שתי השוואות} other {נוצרו # השוואות}} עם {errors, plural, one {שגיאה אחת} two {שתי שגיאות} other {# שגיאות}}.",
                     "done": "הושלם! {count, plural, one {נוצרה השוואה אחת} two {נוצרו שתי השוואות} other {נוצרו # השוואות}}.",
@@ -7363,7 +7363,7 @@
                     }
                 },
                 "pagination": {
-                    "showing": "מציג {from}–{to} מתוך {total}"
+                    "showing": "מציג {from} עד {to} מתוך {total}"
                 },
                 "empty": {
                     "title": "עדיין אין השוואות",
@@ -7472,7 +7472,7 @@
                     "community_pr": "PR קהילתי"
                 },
                 "pagination": {
-                    "showing": "מציג {from}-{to} מתוך {total}"
+                    "showing": "מציג {from} עד {to} מתוך {total}"
                 }
             },
             "info": {
@@ -9900,7 +9900,7 @@
                 "viewerDisabled": "דרושה לך הרשאת עריכה כדי לעשות זאת.",
                 "deployable": "ניתן לפריסה",
                 "notDeployableLine": "לא ניתן לפריסה — {reason}",
-                "pagination": "מוצגים {start}–{end} מתוך {total}",
+                "pagination": "מוצגים {start} עד {end} מתוך {total}",
                 "listLabel": "הבניות של עבודת App זו",
                 "openDetails": "פתח את בנייה #{number}",
                 "status": {
@@ -11647,7 +11647,7 @@
                 "subtitle": "Create a Goal to track a business metric toward a target — income, signups, churn, error rate — evaluated automatically on a schedule."
             },
             "pagination": {
-                "showing": "Showing {from}-{to}",
+                "showing": "מציג {from} עד {to}",
                 "noResults": "No results on this page",
                 "previous": "Previous",
                 "next": "Next"
@@ -12256,7 +12256,7 @@
                 "nameHint": "בלי שם, ההודעה הראשונה מוצגת במקומו.",
                 "nameTooLong": "שמות מוגבלים ל-{max} תווים. בשם הזה יש {count}.",
                 "nameLabel": "שם השיחה",
-                "nameCount": "{count} / {max}",
+                "nameCount": "{count}/{max}",
                 "nameFailed": "לא ניתן היה לשמור את השם. נסה שוב.",
                 "save": "שמור",
                 "cancel": "ביטול",
@@ -13163,7 +13163,7 @@
                 "subtitle": "קלטו פגישה ידנית והדביקו את התמליל שלה, או הפעילו מחבר פגישות כדי שההקלטות יסתנכרנו מעצמן."
             },
             "pagination": {
-                "showing": "מוצגות {from}-{to}",
+                "showing": "מוצגות {from} עד {to}",
                 "noResults": "אין תוצאות בדף זה",
                 "previous": "הקודם",
                 "next": "הבא"
@@ -14188,7 +14188,7 @@
             "showMore": "הצג עוד",
             "showLess": "הצג פחות",
             "hint": "Markdown: **מודגש**, _נטוי_, רשימות, `קוד`, טבלאות וקישורים.",
-            "counter": "{count} / {max}",
+            "counter": "{count}/{max}",
             "modeLabel": "{field}: עורך",
             "modeRich": "טקסט מעוצב",
             "modeMarkdown": "Markdown",
@@ -14638,8 +14638,8 @@
                 "end": "סיום",
                 "timezone": "אזור זמן",
                 "empty": "שעות שקט: לא הוגדרו",
-                "preset": "הגדרה ל-22:00 – 07:00",
-                "set": "שעות שקט: {start} – {end} ({timezone})",
+                "preset": "הגדרה ל-22:00 עד 07:00",
+                "set": "שעות שקט: {start} עד {end} ({timezone})",
                 "change": "שינוי",
                 "clear": "ניקוי",
                 "save": "שמור",

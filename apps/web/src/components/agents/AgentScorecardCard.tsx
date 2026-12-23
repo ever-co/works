@@ -413,7 +413,9 @@ export function AgentScorecardCard({ agent }: AgentScorecardCardProps) {
                                     />
                                 </div>
                                 <p className="text-xs text-text-muted dark:text-text-muted-dark">
-                                    {metric.current} / {metric.target}
+                                    <bdi dir="ltr">
+                                        {metric.current} / {metric.target}
+                                    </bdi>
                                     {metric.unit ? ` ${metric.unit}` : ''}
                                     {' · '}
                                     {t(`periods.${metric.period}`)}

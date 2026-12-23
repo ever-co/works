@@ -294,7 +294,9 @@ export function DesktopRecordingPlayer({
                     {t('forward10')}
                 </Button>
                 <span className="text-xs tabular-nums text-muted-foreground">
-                    {formatRecordingTime(position)} / {formatRecordingTime(duration)}
+                    <bdi dir="ltr">
+                        {formatRecordingTime(position)} / {formatRecordingTime(duration)}
+                    </bdi>
                 </span>
             </div>
             <p className="text-xs text-muted-foreground">
