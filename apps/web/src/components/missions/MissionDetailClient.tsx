@@ -417,7 +417,7 @@ export function MissionDetailClient({
                         href={ROUTES.DASHBOARD_MISSIONS}
                         className="inline-flex min-w-0 items-center gap-1 text-xs text-text-muted dark:text-text-muted-dark hover:text-text dark:hover:text-text-dark transition-colors"
                     >
-                        <ChevronLeft className="w-3.5 h-3.5 shrink-0" />
+                        <ChevronLeft className="w-3.5 h-3.5 shrink-0 rtl:rotate-180" />
                         <span className="truncate">{t('backToMissions')}</span>
                     </Link>
 
@@ -663,7 +663,7 @@ export function MissionDetailClient({
                                             <span className="text-sm font-medium text-text dark:text-text-dark group-hover:text-primary transition-colors truncate flex-1">
                                                 {w.ideaTitle}
                                             </span>
-                                            <ArrowRight className="w-3.5 h-3.5 text-text-muted shrink-0" />
+                                            <ArrowRight className="w-3.5 h-3.5 text-text-muted shrink-0 rtl:rotate-180" />
                                         </Link>
                                     </li>
                                 ))}
@@ -705,7 +705,7 @@ export function MissionDetailClient({
                                                 <span className="text-sm font-medium text-text dark:text-text-dark group-hover:text-primary transition-colors truncate flex-1">
                                                     {w.ideaTitle}
                                                 </span>
-                                                <ArrowRight className="w-3.5 h-3.5 text-text-muted shrink-0" />
+                                                <ArrowRight className="w-3.5 h-3.5 text-text-muted shrink-0 rtl:rotate-180" />
                                             </Link>
                                         </li>
                                     ))}

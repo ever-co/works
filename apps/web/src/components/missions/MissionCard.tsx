@@ -61,7 +61,7 @@ export function MissionCard({ mission }: { mission: Mission }) {
                             {markdownExcerpt(mission.description)}
                         </p>
                     </div>
-                    <ChevronRight className="w-4 h-4 text-text-muted dark:text-text-muted-dark shrink-0 mt-1 opacity-0 group-hover:opacity-100 transition-opacity" />
+                    <ChevronRight className="w-4 h-4 text-text-muted dark:text-text-muted-dark shrink-0 mt-1 opacity-0 group-hover:opacity-100 transition-opacity rtl:rotate-180" />
                 </div>
 
                 <div className="mb-3 flex flex-wrap items-center gap-2">

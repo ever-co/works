@@ -933,7 +933,7 @@ export function ComparisonsPageClient({
                             onClick={() => setCurrentPage((p) => p - 1)}
                             disabled={currentPage <= 1}
                         >
-                            <ChevronLeft className="w-4 h-4" />
+                            <ChevronLeft className="w-4 h-4 rtl:rotate-180" />
                         </Button>
                         <span className="text-sm text-text-secondary dark:text-text-secondary-dark">
                             <bdi dir="ltr">
@@ -946,7 +946,7 @@ export function ComparisonsPageClient({
                             onClick={() => setCurrentPage((p) => p + 1)}
                             disabled={currentPage >= totalPages}
                         >
-                            <ChevronRight className="w-4 h-4" />
+                            <ChevronRight className="w-4 h-4 rtl:rotate-180" />
                         </Button>
                     </div>
                 </div>

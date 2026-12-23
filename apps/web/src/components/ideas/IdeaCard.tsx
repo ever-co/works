@@ -267,22 +267,25 @@ export function IdeaCard({ proposal, onDismissed, matchedWorkId = null }: IdeaCa
                     {hasWork ? (
                         <>
                             {t('actions.viewWork')}
-                            <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
+                            <ChevronRight
+                                className="w-3.5 h-3.5 rtl:rotate-180"
+                                aria-hidden="true"
+                            />
                         </>
                     ) : isBuilding ? (
                         <>
                             {tPage('filters.building')}
-                            <ChevronRight className="w-4 h-4" aria-hidden="true" />
+                            <ChevronRight className="w-4 h-4 rtl:rotate-180" aria-hidden="true" />
                         </>
                     ) : isQueued ? (
                         <>
                             {tPage('filters.queued')}
-                            <ChevronRight className="w-4 h-4" aria-hidden="true" />
+                            <ChevronRight className="w-4 h-4 rtl:rotate-180" aria-hidden="true" />
                         </>
                     ) : (
                         <>
                             {t('actions.accept')}
-                            <ChevronRight className="w-4 h-4" aria-hidden="true" />
+                            <ChevronRight className="w-4 h-4 rtl:rotate-180" aria-hidden="true" />
                         </>
                     )}
                 </button>

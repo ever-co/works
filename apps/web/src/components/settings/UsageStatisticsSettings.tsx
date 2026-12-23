@@ -271,7 +271,7 @@ function OperatorView({
                         disabled={isPending || sendNowBlocked}
                         data-testid="usage-statistics-send-now"
                     >
-                        <Send className="w-4 h-4" aria-hidden="true" />
+                        <Send className="w-4 h-4 rtl:-scale-x-100" aria-hidden="true" />
                         {t('sendNow.button')}
                     </Button>
                     <Button

@@ -243,7 +243,7 @@ function WorkHistoryPageClientContent({ workId, initialHistory }: WorkHistoryPag
                                     onClick={() => loadPage(currentPage - 1)}
                                     disabled={currentPage <= 1 || isPending}
                                 >
-                                    <ChevronLeft className="h-4 w-4" />
+                                    <ChevronLeft className="h-4 w-4 rtl:rotate-180" />
                                 </Button>
                                 <span className="text-sm text-text-secondary dark:text-text-secondary-dark">
                                     <bdi dir="ltr">
@@ -256,7 +256,7 @@ function WorkHistoryPageClientContent({ workId, initialHistory }: WorkHistoryPag
                                     onClick={() => loadPage(currentPage + 1)}
                                     disabled={currentPage >= totalPages || isPending}
                                 >
-                                    <ChevronRight className="h-4 w-4" />
+                                    <ChevronRight className="h-4 w-4 rtl:rotate-180" />
                                 </Button>
                             </div>
                         </div>

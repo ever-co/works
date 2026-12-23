@@ -122,7 +122,7 @@ export function PaymentMethodSettings({
                     data-testid="payment-method-back"
                     className="inline-flex items-center gap-1 text-xs text-text-muted dark:text-text-muted-dark hover:text-text dark:hover:text-text-dark"
                 >
-                    <ArrowLeft className="w-3.5 h-3.5" />
+                    <ArrowLeft className="w-3.5 h-3.5 rtl:rotate-180" />
                     {t('backToBilling')}
                 </Link>
                 <h2 className="mt-2 text-xl font-semibold text-text dark:text-text-dark">

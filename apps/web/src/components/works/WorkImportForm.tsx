@@ -351,7 +351,7 @@ export function WorkImportForm({ gitProvider, deployProvider }: WorkImportFormPr
                                 disabled={isPending}
                                 variant="ghost"
                             >
-                                <ArrowLeft className="w-4 h-4" />
+                                <ArrowLeft className="w-4 h-4 rtl:rotate-180" />
                                 {t('chooseMode.back')}
                             </Button>
                         </div>
