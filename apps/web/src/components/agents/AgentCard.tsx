@@ -8,6 +8,7 @@ import { Link } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
 import type { Agent } from '@/lib/api/agents';
 import { agentDriveOf, agentLastRunStatusKey } from './agent-card.shared';
+import { AGENT_STATUS_KEYS } from './agent-status-keys';
 
 /**
  * Agents/Skills/Tasks PR #1017 — Phase 5. Minimal first-pass card,
@@ -30,14 +31,6 @@ export function AgentCard({ agent, actions }: { agent: Agent; actions?: ReactNod
         mission: t('scopeMission'),
         work: t('scopeWork'),
         idea: t('scopeIdea'),
-    };
-    const statusLabel: Record<Agent['status'], string> = {
-        draft: t('statusDraft'),
-        active: t('statusActive'),
-        paused: t('statusPaused'),
-        running: t('statusRunning'),
-        error: t('statusError'),
-        archived: t('statusArchived'),
     };
     const statusToneClass: Record<Agent['status'], string> = {
         draft: 'bg-text-muted/10 text-text-muted',
@@ -120,7 +113,7 @@ export function AgentCard({ agent, actions }: { agent: Agent; actions?: ReactNod
                             <span
                                 className={`text-[10px] uppercase tracking-wide px-1.5 py-0.5 rounded ${statusToneClass[agent.status]}`}
                             >
-                                {statusLabel[agent.status]}
+                                {t(AGENT_STATUS_KEYS[agent.status])}
                             </span>
                             {actions ? <div className="relative z-10">{actions}</div> : null}
                         </div>

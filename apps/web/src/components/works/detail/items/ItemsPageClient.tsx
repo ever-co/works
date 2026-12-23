@@ -19,6 +19,7 @@ import { useTranslations } from 'next-intl';
 import { Plus, Package, FolderTree, Tags as TagsIcon, Bookmark, ShieldCheck } from 'lucide-react';
 import { getCategoryName } from '@/lib/utils/items';
 import { useWorkDetail, useWorkPermissions } from '../WorkDetailContext';
+import { revealInStrip } from '../shared/reveal-in-strip';
 import { CategoriesTab } from './CategoriesTab';
 import { TagsTab } from './TagsTab';
 import { CollectionsTab } from './CollectionsTab';
@@ -106,6 +107,7 @@ export function ItemsPageClient({ workId, sourceValidationSettings }: ItemsPageC
         const activeBtn = nav.querySelector('[data-active="true"]') as HTMLElement | null;
         if (!activeBtn) return;
         setPillStyle({ left: activeBtn.offsetLeft, width: activeBtn.offsetWidth });
+        if (nav.parentElement) revealInStrip(nav.parentElement, activeBtn);
     }, [activeTab]);
 
     useEffect(() => {
@@ -202,7 +204,7 @@ export function ItemsPageClient({ workId, sourceValidationSettings }: ItemsPageC
             </div>
 
             {/* Tabs Navigation */}
-            <div className="inline-flex items-center gap-1 mb-4 rounded-lg border border-border dark:border-border-dark bg-muted/40 dark:bg-muted/10 p-1">
+            <div className="inline-flex max-w-full items-center gap-1 mb-4 overflow-x-auto scrollbar-none rounded-lg border border-border dark:border-border-dark bg-muted/40 dark:bg-muted/10 p-1">
                 <nav
                     ref={navRef}
                     className="relative flex gap-1"

@@ -127,7 +127,7 @@ export function UploadClassificationModal({
                                 data-testid={`kb-workbench-upload-modal-file-${idx}`}
                                 className="flex items-center gap-2"
                             >
-                                <span className="truncate text-text dark:text-text-dark">
+                                <span dir="auto" className="truncate text-text dark:text-text-dark">
                                     {file.name}
                                 </span>
                                 <span className="text-text-muted dark:text-text-muted-dark/70">

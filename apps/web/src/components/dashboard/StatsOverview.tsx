@@ -209,15 +209,15 @@ export function StatsOverview({
                         {/* Decorative top-center glow accent */}
                         <div className="card-top-accent pointer-events-none absolute left-1/2 -translate-x-1/2 top-0 w-2/5 h-px z-10 opacity-30 rounded-full" />
 
-                        {/* Line 1 — icon + value */}
-                        <div className="flex items-end gap-2 min-w-0">
+                        {/* Line 1 — icon + value; a long amount moves below the icon */}
+                        <div className="flex flex-wrap items-end gap-2 min-w-0">
                             <div className="w-7 h-7 rounded-lg flex items-center justify-center shrink-0 bg-surface-secondary dark:bg-white/6 border border-border/40 dark:border-white/8">
                                 <stat.icon
                                     className="w-3.5 h-3.5 text-text-secondary dark:text-text-secondary-dark"
                                     strokeWidth={1.4}
                                 />
                             </div>
-                            <p className="text-xl font-semibold tracking-tight tabular-nums text-text dark:text-text-dark leading-none truncate">
+                            <p className="text-xl font-semibold tracking-tight tabular-nums text-text dark:text-text-dark leading-none min-w-0 wrap-anywhere">
                                 {stat.value}
                             </p>
                         </div>

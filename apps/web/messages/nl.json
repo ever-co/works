@@ -1533,7 +1533,7 @@
                 "startInChat": "Starten in de chat",
                 "examples": {
                     "aiCodingAssistants": "bijv. \"De beste AI-codeerassistenten selecteren en de lijst elke week bijwerken\"",
-                    "climateTech": "bijv. \"Een overzicht bijhouden van klimaattechbedrijven die op afstand werken mogelijk maken\"",
+                    "climateTech": "bijv. \"Een directory bijhouden van klimaattechbedrijven die op afstand werken mogelijk maken\"",
                     "mcpServers": "bijv. \"Elke week nieuwe MCP-servers volgen en de opvallendste markeren\"",
                     "observability": "bijv. \"Elke maand een nieuwe vergelijking van open-source observability-tools voor investeerders publiceren\"",
                     "eslintRules": "bijv. \"Een awesome-lijst met TypeScript-ESLint-regels gelijk houden met de nieuwste releases\"",
@@ -1542,7 +1542,13 @@
                 "created": "Missie aangemaakt",
                 "error": "Kon de Missie niet aanmaken. Probeer het opnieuw."
             },
-            "loadFailed": "De Missies konden niet worden geladen."
+            "loadFailed": "De Missies konden niet worden geladen.",
+            "statuses": {
+                "active": "Actief",
+                "paused": "Gepauzeerd",
+                "completed": "Voltooid",
+                "failed": "Mislukt"
+            }
         },
         "memoryPage": {
             "files": {
@@ -4338,7 +4344,7 @@
                     "aiCodingAgents": "bijv. \"Een selectie van de beste AI-codeeragents die dit jaar zijn verschenen\"",
                     "fintechLanding": "bijv. \"Landingspagina voor mijn fintech-startup met hero, prijzen en call-to-action\"",
                     "reactState": "bijv. \"Awesome-lijst: de beste state-managementbibliotheken voor React, met benchmarks\"",
-                    "mcpDirectory": "bijv. \"Overzicht van MCP-servers: mogelijkheden, taal, installatieopdracht, bronrepository\"",
+                    "mcpDirectory": "bijv. \"Directory van MCP-servers: mogelijkheden, taal, installatieopdracht, bronrepository\"",
                     "sdkKnowledgeBase": "bijv. \"Kennisbank voor onze open-source-SDK met zoeken en versies\"",
                     "indieGameBlog": "bijv. \"Blog over indiegameontwikkeling met categorieën voor postmortems en tools\""
                 },
@@ -4984,7 +4990,7 @@
                 "statuses": {
                     "allStatuses": "Alle statussen",
                     "pending": "In afwachting",
-                    "inProgress": "Uitvoeren",
+                    "inProgress": "Bezig",
                     "completed": "Voltooid",
                     "failed": "Mislukt",
                     "cancelled": "Geannuleerd"
@@ -5424,6 +5430,20 @@
                     "goalError": "Kon bouwverzoek niet in de wachtrij zetten",
                     "goalCanceled": "Bouwverzoek van Work Agent geannuleerd",
                     "cancelError": "Kon bouwverzoek niet annuleren"
+                },
+                "statuses": {
+                    "pending": "In afwachting",
+                    "queued": "In wachtrij",
+                    "planning": "Bezig met plannen",
+                    "researching": "Bezig met onderzoek",
+                    "generating": "Bezig met genereren",
+                    "writing": "Bezig met schrijven",
+                    "running": "Bezig",
+                    "waiting-for-approval": "Wacht op goedkeuring",
+                    "completed": "Voltooid",
+                    "canceled": "Geannuleerd",
+                    "rejected": "Geweigerd",
+                    "failed": "Mislukt"
                 }
             },
             "data": {
@@ -6383,6 +6403,7 @@
                     "saved": "Kostenplafond van de Fleet opgeslagen",
                     "cleared": "Kostenplafond van de Fleet gewist",
                     "invalid": "Voer een positief bedrag in dollars in tot 100000, of laat het veld leeg",
+                    "whichAmount": "Welk bedrag bedoel je?",
                     "nodeTitle": "Dagelijks kostenplafond voor deze node",
                     "nodeHint": "Modeluitgaven die deze node per UTC-dag mag melden, in USD. Wordt het overschreden, dan wordt deze node voor de rest van de dag leeggemaakt; na middernacht UTC gaat hij vanzelf weer in gebruik, tenzij je hem zelf hebt uitgeschakeld. Leeg neemt de standaard van de implementatie over. Een plafond op een node waarvan de CLI geen prijs meldt (Codex) werkt uit voorzorg blokkerend: de eerste voltooiing maakt de node al leeg.",
                     "nodeInherit": "Neemt de standaard van de implementatie over",
@@ -11833,7 +11854,100 @@
                     "cta": "Nu importeren"
                 }
             },
-            "submitTitle": "Aanmaken"
+            "submitTitle": "Aanmaken",
+            "exampleHint": "bijv. \"{example}\"",
+            "examples": {
+                "mission": {
+                    "aiCodingAssistants": "De beste AI-codeerassistenten selecteren en de lijst elke week bijwerken",
+                    "climateTech": "Een directory bijhouden van klimaattechbedrijven die op afstand werken mogelijk maken",
+                    "mcpServers": "Elke week nieuwe MCP-servers volgen en de opvallendste markeren",
+                    "observability": "Elke maand een nieuwe vergelijking van open-source observability-tools voor investeerders publiceren",
+                    "eslintRules": "Een awesome-lijst met TypeScript-ESLint-regels gelijk houden met de nieuwste releases"
+                },
+                "idea": {
+                    "aiCodingAgents": "Een selectie van de beste AI-codeeragents die dit jaar zijn verschenen",
+                    "reactState": "Awesome-lijst: de beste state-managementbibliotheken voor React, met benchmarks",
+                    "mcpDirectory": "Directory van MCP-servers: mogelijkheden, taal, installatieopdracht, bronrepository",
+                    "sdkKnowledgeBase": "Kennisbank voor onze open-source-SDK met zoeken en versies",
+                    "indieGameBlog": "Blog over indiegameontwikkeling met categorieën voor postmortems en tools"
+                },
+                "agent": {
+                    "safetyPapers": "Onderzoeksassistent die artikelen over AI-veiligheid ophaalt en elke week samenvat",
+                    "directoryEditor": "Redacteur die de beschrijvingen in onze directory in één toon herschrijft",
+                    "releaseNotes": "Schrijver van release notes die een repository volgt en concepten voorstelt",
+                    "pullRequestTriage": "Agent die nieuwe pull requests uit de community labelt en reviewers voorstelt"
+                },
+                "task": {
+                    "missionBacklog": "De backlog van de Missie nalopen en verouderde punten markeren",
+                    "weeklyRefresh": "De wekelijkse gegevensverversing voor de directory met AI-tools uitvoeren",
+                    "launchChecklist": "De checklist opstellen voor de lancering van de nieuwe websitesjabloon",
+                    "pricingSync": "De teksten van de website aanpassen aan de nieuwste prijzen"
+                },
+                "website": {
+                    "designStudio": "Moderne website voor een kleine ontwerpstudio, met projecten en een contactformulier",
+                    "saasMarketing": "Marketingsite voor een B2B-SaaS, met prijzen, integraties en documentatie",
+                    "photographer": "Portfolio van een freelance fotograaf, met galerijen per genre en aanbevelingen",
+                    "dentist": "Site van vijf pagina’s voor mijn tandartspraktijk, met behandelingen, team en online afspraken",
+                    "nonProfit": "Site voor een goed doel met donaties, programma’s, resultaten en aanmelding van vrijwilligers"
+                },
+                "landing-page": {
+                    "waitlist": "Wachtlijstpagina voor een AI-copiloot voor klantenservice, met demo en FAQ",
+                    "earbuds": "Lanceringspagina voor oordopjes met ruisonderdrukking: specificaties, video en voorbestelling",
+                    "pricingBenchmark": "Pagina voor een gratis benchmarkrapport over SaaS-prijzen",
+                    "webinar": "Aanmeldpagina voor een webinar, met sprekers, programma en aftelklok",
+                    "comparison": "Vergelijkingspagina: wij en '<concurrent>', met functietabel en overstapgids"
+                },
+                "blog": {
+                    "indieGames": "Persoonlijke blog over het maken van indiegames, met terugblikken en tags voor gereedschap",
+                    "engineering": "Technische blog met RSS, codekleuring, auteurspagina’s en linkvoorbeelden",
+                    "aiResearch": "Blog over AI-onderzoek: elke dag één artikel in 200 woorden, met bronnen",
+                    "founderJournal": "Dagboek van een oprichter: wekelijkse voortgang met tags voor omzet, werving en product",
+                    "recipes": "Receptenblog met gestructureerde gegevens, hoeveelheden omrekenen en categoriefilters"
+                },
+                "directory": {
+                    "codingAssistants": "Directory van AI-codeerassistenten met beoordelingen, prijzen en ondersteunde editors",
+                    "agentSkills": "Directory van agentvaardigheden voor Claude Code: categorieën, installatie, demo’s",
+                    "remoteCompanies": "Directory van bedrijven die op afstand werken, met tijdzones, extra’s en technologie",
+                    "climateTech": "Directory van klimaatstart-ups per sector, met financieringsfase en teamgrootte",
+                    "mcpServers": "Directory van MCP-servers: mogelijkheden, taal, installatieopdracht, bronrepository"
+                },
+                "awesome-repo": {
+                    "reactState": "Awesome-lijst van React-bibliotheken voor state-management, met benchmarks en afwegingen",
+                    "eslintRules": "Awesome-lijst van ESLint-regels voor TypeScript, met voorbeelden en wanneer je ze uitzet",
+                    "selfHostable": "Awesome-lijst van open-source-alternatieven voor SaaS die je zelf host, per categorie en klaar voor Docker",
+                    "agentFrameworks": "Awesome-lijst van agentframeworks (LangChain, AutoGen, CrewAI…) met voor- en nadelen",
+                    "designResources": "Awesome-lijst van gratis ontwerpmateriaal voor indie-oprichters: iconen, illustraties, lettertypen"
+                },
+                "knowledge-base": {
+                    "helpCentre": "Helpcentrum voor een projectbeheer-app: aan de slag, facturering, integraties, problemen oplossen",
+                    "sdk": "Kennisbank voor onze open-source-SDK: installatie, configuratie, API-referentie, FAQ",
+                    "smartThermostat": "Supportartikelen voor een slimme thermostaat: installatie, wifi, schema’s, foutcodes",
+                    "remoteTeam": "Handboek voor een team op afstand: inwerken, hulpmiddelen, onkosten, storingsdienst"
+                },
+                "repo": {
+                    "platform": "https://github.com/ever-co/works — de monorepo van het platform",
+                    "directoryTemplate": "https://github.com/ever-works/directory-web-template — de directorysjabloon",
+                    "service": "https://github.com/my-org/my-service — een servicerepository waarin agenten moeten werken",
+                    "anyRepository": "https://github.com/my-org/.github — elke GitHub-repository waartoe je toegang hebt"
+                },
+                "app": {
+                    "ownCopy": "https://github.com/owner/repo — een open-source-app waarvan je een eigen kopie wilt",
+                    "scheduling": "https://github.com/calcom/cal.com — planning die ik op mijn eigen cluster wil draaien",
+                    "analytics": "https://github.com/umami-software/umami — statistieken die ik zelf wil hosten en doorontwikkelen"
+                },
+                "company": {
+                    "consultancy": "Acme Inc. — een organisatie voor ons adviesbureau",
+                    "productLines": "Globex Holdings — de moederentiteit van onze productlijnen",
+                    "research": "Soylent Labs — onderzoeksentiteit voor AI-experimenten",
+                    "billing": "Initech LLC — factuurentiteit voor onze SaaS-klanten"
+                },
+                "store": {
+                    "ceramics": "Catalogus van handgemaakte keramische mokken, kommen en borden, met prijzen en onderhoudstips",
+                    "coffee": "Speciale koffie per herkomst en branding, met smaaknotities en prijzen",
+                    "refurbishedLaptops": "Gereviseerde laptops met specificaties, staat en prijzen",
+                    "bakery": "Brood, gebak en taart van de buurtbakker, met prijzen en allergenen"
+                }
+            }
         },
         "workCreation": {
             "title": "Nieuw Work",

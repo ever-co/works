@@ -206,6 +206,15 @@ describe('loadNpmPackageClient', () => {
         ]);
     });
 
+    it('reads packages from the registry only', async () => {
+        const client = await loadNpmPackageClient();
+        const folder = await emptyDir();
+
+        const lookup = client.manifest(`${PACKAGE_NAME}@file:${folder}`);
+
+        await expect(lookup).rejects.toThrow('packages of type "directory" have been disabled');
+    });
+
     describe('unpacking', () => {
         async function unpack(entries: WriteEntry[]): Promise<string> {
             const registry = await startRegistry(await pack(entries));
@@ -346,10 +355,8 @@ describe('loadNpmPackageClient', () => {
         });
 
         it('unpacks a package with many files', async () => {
-            const names = Array.from(
-                { length: 200 },
-                (_, index) => `dist/${index % 10}/${index}.js`,
-            );
+            // `tar` writes 16 files at one time.
+            const names = Array.from({ length: 40 }, (_, index) => `dist/${index % 5}/${index}.js`);
 
             const dest = await unpack(names.map((name) => file(`package/${name}`, name)));
 

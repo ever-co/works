@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useState } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { toast } from 'sonner';
 import type {
     FleetContainerAction,
@@ -63,6 +63,7 @@ interface RunningOperation {
 export default function DockerTab({ node }: FleetComputerTabProps) {
     const t = useTranslations('fleet.docker');
     const tActions = useTranslations('fleet.actions');
+    const locale = useLocale();
     const internalPort = (port: number) => t('internalPort', { port });
     const [view, setView] = useState<View>('containers');
     const [runOpen, setRunOpen] = useState<{ image?: string } | null>(null);
@@ -531,7 +532,7 @@ export default function DockerTab({ node }: FleetComputerTabProps) {
                                                 {formatBytes(image.sizeBytes)}
                                             </td>
                                             <td className="px-3 py-1.5 text-xs">
-                                                {formatSince(image.createdAt) ?? '—'}
+                                                {formatSince(image.createdAt, locale) ?? '—'}
                                             </td>
                                             <td className="px-3 py-1.5 text-xs">
                                                 {image.inUseBy > 0

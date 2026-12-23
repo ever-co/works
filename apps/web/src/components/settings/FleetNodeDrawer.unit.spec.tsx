@@ -18,13 +18,15 @@ import { FleetNodeDrawer } from './FleetNodeDrawer';
  * row, and that the filter chips switch the list and its empty state.
  */
 
+const page = vi.hoisted(() => ({ locale: 'en' }));
+
 vi.mock('next-intl', async (importOriginal) => {
     const { createFormatter } = await importOriginal<typeof import('next-intl')>();
     const format = createFormatter({ locale: 'en' });
     return {
         useTranslations: () => (key: string, values?: Record<string, unknown>) =>
             values ? `${key}:${Object.values(values).join(',')}` : key,
-        useLocale: () => 'en',
+        useLocale: () => page.locale,
         useFormatter: () => format,
     };
 });
@@ -211,6 +213,25 @@ describe('FleetNodeDrawer — billing identity and daily ceiling (fleet cost acc
         await user.type(screen.getByTestId('fleet-node-cost-ceiling-input'), '-5');
         await user.click(screen.getByTestId('fleet-node-cost-ceiling-save'));
         expect(onSaveCostCeiling).not.toHaveBeenCalled();
+    });
+
+    it('asks which amount 1.234 is on a German page before it saves one', async () => {
+        page.locale = 'de';
+        const onSaveCostCeiling = vi.fn();
+        renderDrawer({ onSaveCostCeiling });
+        const user = userEvent.setup();
+
+        const input = screen.getByTestId('fleet-node-cost-ceiling-input');
+        await user.type(input, '1.234');
+        await user.click(screen.getByTestId('fleet-node-cost-ceiling-save'));
+        expect(onSaveCostCeiling).not.toHaveBeenCalled();
+        expect(screen.getByRole('alert')).toHaveTextContent('whichAmount');
+
+        await user.click(screen.getByRole('button', { name: '1,23\u00a0$' }));
+        page.locale = 'en';
+        expect(onSaveCostCeiling).toHaveBeenCalledExactlyOnceWith(123);
+        expect(input).toHaveValue('1.23');
+        expect(screen.queryByRole('alert')).toBeNull();
     });
 });
 

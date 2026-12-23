@@ -123,7 +123,9 @@ export function WorkbenchWikilinkSuggestionList({
                                             : 'text-text-secondary hover:bg-card-hover dark:text-text-secondary-dark/80 dark:hover:bg-card-primary-dark/40',
                                     )}
                                 >
-                                    <span className="grow truncate">{item.title || item.path}</span>
+                                    <span dir="auto" className="grow truncate rtl:text-right">
+                                        {item.title || item.path}
+                                    </span>
                                     <span className="shrink-0 rounded-full bg-primary/10 px-2 py-0.5 text-[10px] font-medium uppercase tracking-wide text-primary dark:bg-primary/20">
                                         {valueLabel('type', item.class)}
                                     </span>

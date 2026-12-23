@@ -38,8 +38,8 @@ import {
     LiveRun,
     MoneyField,
     NumberField,
-    StatusPill,
     ToggleRow,
+    WorkAgentStatusPill,
     formatCadenceMinutes,
     formatCapCents,
     parseCadenceMinutes,
@@ -741,7 +741,7 @@ export function WorkAgentSettings({
                                             <p className="text-sm text-text dark:text-text-dark leading-relaxed">
                                                 {buildRequest.instruction}
                                             </p>
-                                            <StatusPill status={buildRequest.status} />
+                                            <WorkAgentStatusPill status={buildRequest.status} />
                                         </div>
                                         <div className="mt-3 flex items-center justify-between gap-3">
                                             <span className="text-xs text-text-muted dark:text-text-muted-dark">

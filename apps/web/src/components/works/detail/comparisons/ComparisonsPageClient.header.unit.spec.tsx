@@ -49,6 +49,15 @@ function actionsRow(): HTMLElement {
     return row;
 }
 
+describe('ComparisonsPageClient without a comparison', () => {
+    it('keeps the text off the border of its box', () => {
+        renderPage();
+
+        const title = screen.getByRole('heading', { name: 'No comparisons yet' });
+        expect(title.parentElement).toHaveClass('border-dashed', 'px-4');
+    });
+});
+
 describe('ComparisonsPageClient header on a narrow screen', () => {
     it('wraps the three actions instead of pushing Generate All off screen', () => {
         renderPage();

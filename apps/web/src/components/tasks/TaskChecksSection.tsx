@@ -99,7 +99,7 @@ function CheckRow({
                         {logOpen ? (
                             <ChevronDown className="w-3.5 h-3.5" />
                         ) : (
-                            <ChevronRight className="w-3.5 h-3.5" />
+                            <ChevronRight className="w-3.5 h-3.5 rtl:rotate-180" />
                         )}
                     </button>
                 ) : (
