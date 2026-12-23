@@ -1,6 +1,8 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { Folder } from 'lucide-react';
+import { NextIntlClientProvider } from 'next-intl';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import messages from '../../../messages/en.json';
 import { PromptChipsRow, type PromptChip } from './PromptChipsRow';
 
 const CHIPS: PromptChip[] = ['work', 'mission', 'idea'].map((value) => ({
@@ -23,7 +25,11 @@ function renderRow(chip: DOMRect): HTMLElement {
         const isChip = this.getAttribute('role') === 'option';
         return isChip ? chip : ROW;
     });
-    render(<PromptChipsRow chips={CHIPS} value={null} onChange={vi.fn()} testIdPrefix="kind" />);
+    render(
+        <NextIntlClientProvider locale="en" messages={messages}>
+            <PromptChipsRow chips={CHIPS} value={null} onChange={vi.fn()} testIdPrefix="kind" />
+        </NextIntlClientProvider>,
+    );
     return screen.getByTestId('kind-chips');
 }
 
