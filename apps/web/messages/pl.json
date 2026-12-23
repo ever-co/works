@@ -2995,7 +2995,7 @@
                     "parkedHint": "To uruchomienie jest wstrzymane. Wznów je, aby kontynuować tę samą sesję, opcjonalnie z nową instrukcją.",
                     "waitingForAnswer": "Agent wstrzymał to uruchomienie z pytaniem do Ciebie.",
                     "answerInInbox": "Odpowiedz w Skrzynce odbiorczej",
-                    "parkedHintQuestion": "Answer the question in the Inbox to continue on the same branch. Archive the question there if you want to drop this run.",
+                    "parkedHintQuestion": "Odpowiedz na pytanie tutaj, w rozmowie zadania, lub w Skrzynce odbiorczej, aby kontynuować na tej samej gałęzi. Jeśli chcesz porzucić to uruchomienie, zarchiwizuj pytanie w Skrzynce odbiorczej.",
                     "steerPlaceholder": "Napisz do działającego agenta…",
                     "resumePlaceholder": "Opcjonalna instrukcja do wznowienia…",
                     "steer": "Pokieruj",

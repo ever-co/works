@@ -3026,7 +3026,7 @@
                     "parkedHint": "ההרצה הזו מושהית. המשך אותה כדי להמשיך באותו סשן, אפשר גם עם הוראה חדשה.",
                     "waitingForAnswer": "הסוכן השהה את ההרצה הזו עם שאלה אליך.",
                     "answerInInbox": "ענה עליה בתיבת הדואר הנכנס",
-                    "parkedHintQuestion": "Answer the question in the Inbox to continue on the same branch. Archive the question there if you want to drop this run.",
+                    "parkedHintQuestion": "ענה על השאלה כאן בשיחה של המשימה או בתיבת הדואר הנכנס כדי להמשיך באותו ענף. כדי לוותר על ההרצה הזו, העבר את השאלה לארכיון בתיבת הדואר הנכנס.",
                     "steerPlaceholder": "שלח הודעה לסוכן הפועל…",
                     "resumePlaceholder": "הוראה אופציונלית להמשך…",
                     "steer": "כוון",

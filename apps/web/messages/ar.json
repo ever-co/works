@@ -3026,7 +3026,7 @@
                     "parkedHint": "هذا التشغيل مُعلّق. استأنفه لمتابعة الجلسة نفسها، مع تعليمات جديدة إن أردت.",
                     "waitingForAnswer": "أوقف الوكيل هذا التشغيل مؤقتًا بسؤال موجّه إليك.",
                     "answerInInbox": "أجب عنه في صندوق الوارد",
-                    "parkedHintQuestion": "Answer the question in the Inbox to continue on the same branch. Archive the question there if you want to drop this run.",
+                    "parkedHintQuestion": "أجب عن السؤال هنا في محادثة المهمة أو في صندوق الوارد للمتابعة على الفرع نفسه. وإذا أردت التخلي عن هذا التشغيل، فأرشِف السؤال في صندوق الوارد.",
                     "steerPlaceholder": "أرسل رسالة إلى الوكيل قيد التشغيل…",
                     "resumePlaceholder": "تعليمات اختيارية للاستئناف بها…",
                     "steer": "توجيه",

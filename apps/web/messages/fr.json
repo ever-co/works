@@ -3026,7 +3026,7 @@
                     "parkedHint": "Cette exécution est suspendue. Reprenez-la pour poursuivre la même session, éventuellement avec une nouvelle instruction.",
                     "waitingForAnswer": "L’agent a mis cette exécution en pause avec une question pour vous.",
                     "answerInInbox": "Y répondre dans la Boîte de réception",
-                    "parkedHintQuestion": "Answer the question in the Inbox to continue on the same branch. Archive the question there if you want to drop this run.",
+                    "parkedHintQuestion": "Répondez à la question ici, dans la conversation de la tâche, ou dans la Boîte de réception pour continuer sur la même branche. Pour abandonner cette exécution, archivez la question dans la Boîte de réception.",
                     "steerPlaceholder": "Écrire à l’agent en cours d’exécution…",
                     "resumePlaceholder": "Instruction facultative pour la reprise…",
                     "steer": "Orienter",

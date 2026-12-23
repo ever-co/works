@@ -2995,7 +2995,7 @@
                     "parkedHint": "此运行已挂起。恢复后将继续同一会话，也可以附带一条新指令。",
                     "waitingForAnswer": "代理暂停了此运行，并向您提出了一个问题。",
                     "answerInInbox": "在收件箱中回答",
-                    "parkedHintQuestion": "Answer the question in the Inbox to continue on the same branch. Archive the question there if you want to drop this run.",
+                    "parkedHintQuestion": "在此任务的对话或收件箱中回答问题，即可在同一分支上继续。如果要放弃此运行，请在收件箱中归档该问题。",
                     "steerPlaceholder": "向正在运行的代理发送消息…",
                     "resumePlaceholder": "恢复时附带的指令（可选）…",
                     "steer": "引导",

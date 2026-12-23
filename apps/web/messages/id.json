@@ -2995,7 +2995,7 @@
                     "parkedHint": "Eksekusi ini sedang ditangguhkan. Lanjutkan untuk meneruskan sesi yang sama, bisa juga dengan instruksi baru.",
                     "waitingForAnswer": "Agen menjeda eksekusi ini dengan pertanyaan untuk Anda.",
                     "answerInInbox": "Jawab di Kotak masuk",
-                    "parkedHintQuestion": "Answer the question in the Inbox to continue on the same branch. Archive the question there if you want to drop this run.",
+                    "parkedHintQuestion": "Jawab pertanyaannya di sini, di percakapan tugas, atau di Kotak masuk untuk melanjutkan di cabang yang sama. Jika Anda ingin membatalkan eksekusi ini, arsipkan pertanyaannya di Kotak masuk.",
                     "steerPlaceholder": "Kirim pesan ke agen yang sedang berjalan…",
                     "resumePlaceholder": "Instruksi opsional untuk melanjutkan…",
                     "steer": "Arahkan",

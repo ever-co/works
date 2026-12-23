@@ -2995,7 +2995,7 @@
                     "parkedHint": "Lượt chạy này đang tạm hoãn. Hãy tiếp tục để chạy tiếp cùng phiên, có thể kèm một chỉ dẫn mới.",
                     "waitingForAnswer": "Agent đã tạm dừng lượt chạy này kèm một câu hỏi dành cho bạn.",
                     "answerInInbox": "Trả lời trong Hộp thư đến",
-                    "parkedHintQuestion": "Answer the question in the Inbox to continue on the same branch. Archive the question there if you want to drop this run.",
+                    "parkedHintQuestion": "Hãy trả lời câu hỏi ngay tại đây trong cuộc trò chuyện của Task hoặc trong Hộp thư đến để tiếp tục trên cùng nhánh. Nếu muốn bỏ lượt chạy này, hãy lưu trữ câu hỏi trong Hộp thư đến.",
                     "steerPlaceholder": "Nhắn cho Agent đang chạy…",
                     "resumePlaceholder": "Chỉ dẫn khi tiếp tục (không bắt buộc)…",
                     "steer": "Điều hướng",

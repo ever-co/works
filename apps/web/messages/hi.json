@@ -2995,7 +2995,7 @@
                     "parkedHint": "यह रन रुका हुआ है। उसी सेशन को जारी रखने के लिए इसे फिर शुरू करें, चाहें तो नए निर्देश के साथ।",
                     "waitingForAnswer": "एजेंट ने आपके लिए एक प्रश्न के साथ यह रन रोक दिया है।",
                     "answerInInbox": "इनबॉक्स में इसका उत्तर दें",
-                    "parkedHintQuestion": "Answer the question in the Inbox to continue on the same branch. Archive the question there if you want to drop this run.",
+                    "parkedHintQuestion": "उसी ब्रांच पर जारी रखने के लिए प्रश्न का उत्तर यहीं टास्क की बातचीत में या इनबॉक्स में दें। यदि आप इस रन को छोड़ना चाहते हैं, तो इनबॉक्स में प्रश्न को संग्रहीत करें।",
                     "steerPlaceholder": "चल रहे एजेंट को संदेश भेजें…",
                     "resumePlaceholder": "फिर शुरू करने के लिए वैकल्पिक निर्देश…",
                     "steer": "दिशा दें",

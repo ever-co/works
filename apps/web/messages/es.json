@@ -3026,7 +3026,7 @@
                     "parkedHint": "Esta ejecución está en espera. Reanúdala para continuar la misma sesión, opcionalmente con una nueva instrucción.",
                     "waitingForAnswer": "El agente pausó esta ejecución con una pregunta para ti.",
                     "answerInInbox": "Respóndela en la Bandeja de entrada",
-                    "parkedHintQuestion": "Answer the question in the Inbox to continue on the same branch. Archive the question there if you want to drop this run.",
+                    "parkedHintQuestion": "Responde a la pregunta aquí, en la conversación de la tarea, o en la Bandeja de entrada para continuar en la misma rama. Si quieres descartar esta ejecución, archiva la pregunta en la Bandeja de entrada.",
                     "steerPlaceholder": "Escribe al agente en ejecución…",
                     "resumePlaceholder": "Instrucción opcional para reanudar…",
                     "steer": "Orientar",

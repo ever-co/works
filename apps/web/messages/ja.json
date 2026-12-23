@@ -2995,7 +2995,7 @@
                     "parkedHint": "この実行は保留中です。再開すると同じセッションを続行でき、必要に応じて新しい指示を追加できます。",
                     "waitingForAnswer": "エージェントがあなたへの質問を残してこの実行を一時停止しました。",
                     "answerInInbox": "受信トレイで回答する",
-                    "parkedHintQuestion": "Answer the question in the Inbox to continue on the same branch. Archive the question there if you want to drop this run.",
+                    "parkedHintQuestion": "このタスクの会話か受信トレイで質問に回答すると、同じブランチで続行します。この実行をやめる場合は、受信トレイで質問をアーカイブしてください。",
                     "steerPlaceholder": "実行中のエージェントにメッセージを送る…",
                     "resumePlaceholder": "再開時の指示（任意）…",
                     "steer": "指示を送信",

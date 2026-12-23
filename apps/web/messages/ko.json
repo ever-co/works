@@ -2995,7 +2995,7 @@
                     "parkedHint": "이 실행은 보류 중입니다. 재개하면 같은 세션을 이어가며, 필요하면 새 지시를 함께 보낼 수 있습니다.",
                     "waitingForAnswer": "에이전트가 질문을 남기고 이 실행을 일시중지했습니다.",
                     "answerInInbox": "받은편지함에서 답변하기",
-                    "parkedHintQuestion": "Answer the question in the Inbox to continue on the same branch. Archive the question there if you want to drop this run.",
+                    "parkedHintQuestion": "이 작업의 대화나 받은편지함에서 질문에 답하면 같은 브랜치에서 계속됩니다. 이 실행을 그만두려면 받은편지함에서 질문을 보관하세요.",
                     "steerPlaceholder": "실행 중인 에이전트에게 메시지 보내기…",
                     "resumePlaceholder": "재개할 때 보낼 지시(선택 사항)…",
                     "steer": "방향 지시",

@@ -2995,7 +2995,7 @@
                     "parkedHint": "Этот запуск приостановлен. Возобновите его, чтобы продолжить тот же сеанс, при желании с новой инструкцией.",
                     "waitingForAnswer": "Агент приостановил этот запуск, задав вам вопрос.",
                     "answerInInbox": "Ответить во «Входящих»",
-                    "parkedHintQuestion": "Answer the question in the Inbox to continue on the same branch. Archive the question there if you want to drop this run.",
+                    "parkedHintQuestion": "Ответьте на вопрос здесь, в обсуждении задачи, или во «Входящих», чтобы продолжить в той же ветке. Если хотите отказаться от этого запуска, архивируйте вопрос во «Входящих».",
                     "steerPlaceholder": "Сообщение для работающего агента…",
                     "resumePlaceholder": "Необязательная инструкция для возобновления…",
                     "steer": "Направить",

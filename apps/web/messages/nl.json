@@ -2995,7 +2995,7 @@
                     "parkedHint": "Deze run staat in de wacht. Hervat hem om dezelfde sessie voort te zetten, eventueel met een nieuwe instructie.",
                     "waitingForAnswer": "De agent heeft deze run gepauzeerd met een vraag voor je.",
                     "answerInInbox": "Beantwoorden in de Inbox",
-                    "parkedHintQuestion": "Answer the question in the Inbox to continue on the same branch. Archive the question there if you want to drop this run.",
+                    "parkedHintQuestion": "Beantwoord de vraag hier in het gesprek van de taak of in de Inbox om op dezelfde branch verder te gaan. Wil je deze run laten vallen, archiveer de vraag dan in de Inbox.",
                     "steerPlaceholder": "Stuur de actieve agent een bericht…",
                     "resumePlaceholder": "Optionele instructie om mee te hervatten…",
                     "steer": "Bijsturen",

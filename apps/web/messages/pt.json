@@ -2995,7 +2995,7 @@
                     "parkedHint": "Esta execução está em espera. Retome-a para continuar a mesma sessão, opcionalmente com uma nova instrução.",
                     "waitingForAnswer": "O agente pausou esta execução com uma pergunta para você.",
                     "answerInInbox": "Responda na Caixa de entrada",
-                    "parkedHintQuestion": "Answer the question in the Inbox to continue on the same branch. Archive the question there if you want to drop this run.",
+                    "parkedHintQuestion": "Responda à pergunta aqui, na conversa da tarefa, ou na Caixa de entrada para continuar no mesmo branch. Se quiser descartar esta execução, arquive a pergunta na Caixa de entrada.",
                     "steerPlaceholder": "Envie uma mensagem ao agente em execução…",
                     "resumePlaceholder": "Instrução opcional para retomar…",
                     "steer": "Orientar",
