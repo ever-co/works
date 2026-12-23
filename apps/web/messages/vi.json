@@ -6551,7 +6551,7 @@
                         "accessTokenLabel": "Token truy cập cá nhân (PAT)",
                         "accessTokenHelper": "PAT quản lý của Trigger.dev (tr_pat_…) từ tài khoản Trigger.dev của bạn. Bắt buộc với BYO / Ghi đè; không dùng ở chế độ Kế thừa.",
                         "secretKeyLabel": "Khóa bí mật của dự án",
-                        "secretKeyHelper": "Khóa bí mật máy chủ theo phạm vi dự án (tr_dev_… hoặc tr_prod_…) mà SDK dùng để xác thực các lệnh gọi Task.trigger. Bắt buộc với BYO / Ghi đè.",
+                        "secretKeyHelper": "Khóa bí mật máy chủ theo phạm vi dự án (tr_dev_… hoặc tr_prod_…) mà SDK dùng để xác thực các lệnh gọi tasks.trigger. Bắt buộc với BYO / Ghi đè.",
                         "projectRefLabel": "Mã tham chiếu dự án",
                         "projectRefHelper": "Mã tham chiếu dự án Trigger.dev (ví dụ proj_abc123). Bắt buộc với BYO / Ghi đè.",
                         "apiUrlLabel": "URL API (chỉ khi tự lưu trữ)",
