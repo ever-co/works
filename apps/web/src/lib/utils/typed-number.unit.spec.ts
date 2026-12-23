@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { localeNames } from '@/lib/__tests__/locale-messages';
-import { readWrittenNumber } from './typed-number';
+import { numberDraftText, readTypedNumber, readWrittenNumber, steppedNumber } from './typed-number';
 
 const anyNumber = (plain: string) => {
     const value = Number(plain);
@@ -37,5 +37,98 @@ describe('readWrittenNumber with more than two decimals', () => {
         const million = { kind: 'number', value: 1_234_567 };
         expect(readWrittenNumber('1,234,567', 'en', anyNumber, Infinity)).toEqual(million);
         expect(readWrittenNumber('1.234.567', 'de', anyNumber, Infinity)).toEqual(million);
+    });
+});
+
+describe('readTypedNumber', () => {
+    it.each([
+        ['1000', 1000],
+        ['0', 0],
+        ['-3', -3],
+        ['+5', 5],
+        ['0.125', 0.125],
+        ['1e3', 1000],
+        ['1234.5678', 1234.5678],
+        ['25 %', 25],
+        ['$1,000.50', 1000.5],
+        ['1,234.567', 1234.567],
+    ])('keeps the meaning of %s, which a number field read too', (typed, value) => {
+        for (const locale of localeNames()) {
+            expect(readTypedNumber(typed, locale), locale).toEqual({ kind: 'number', value });
+        }
+    });
+
+    it.each([
+        ['12,5', 12.5],
+        ['-12,5', -12.5],
+        ['\u22125', -5],
+        ['1.234,50 \u20ac', 1234.5],
+        ['\uff11\uff12', 12],
+        ['\u0661\u0662\u066b\u0665', 12.5],
+    ])('reads %s, which a number field changed or refused', (typed, value) => {
+        for (const locale of localeNames()) {
+            expect(readTypedNumber(typed, locale), locale).toEqual({ kind: 'number', value });
+        }
+    });
+
+    it('asks what 1.234 means in a language with a decimal comma', () => {
+        const unclear = { kind: 'unclear', choices: [1234, 1.234] };
+        expect(readTypedNumber('1.234', 'de')).toEqual(unclear);
+        expect(readTypedNumber('1,234', 'de')).toEqual(unclear);
+        expect(readTypedNumber('-1.234', 'de')).toEqual({
+            kind: 'unclear',
+            choices: [-1234, -1.234],
+        });
+    });
+
+    it('keeps both meanings apart in English', () => {
+        expect(readTypedNumber('1.234', 'en')).toEqual({ kind: 'number', value: 1.234 });
+        expect(readTypedNumber('1,234', 'en')).toEqual({ kind: 'number', value: 1234 });
+    });
+
+    it.each(['abc', '12k', '--5', '5-', '0x10', 'Infinity', '1.2.3', '%', '1e999'])(
+        'refuses %s',
+        (typed) => {
+            expect(readTypedNumber(typed, 'de')).toEqual({ kind: 'invalid' });
+        },
+    );
+
+    it('knows an empty field', () => {
+        expect(readTypedNumber('  ', 'de')).toEqual({ kind: 'empty' });
+    });
+});
+
+describe('numberDraftText', () => {
+    it('is read back as the same number in every language', () => {
+        for (const locale of localeNames()) {
+            for (const value of [
+                0, 1000, -3, 12.5, -0.1, 0.0625, 1.234, -999.125, 1234.5678, 12_345_678,
+            ]) {
+                const text = numberDraftText(value, locale);
+                expect(readTypedNumber(text, locale), text).toEqual({ kind: 'number', value });
+            }
+        }
+    });
+
+    it('writes a number without decimals the way it was typed', () => {
+        for (const locale of localeNames()) {
+            expect(numberDraftText(1000, locale)).toBe('1000');
+            expect(numberDraftText(-3, locale)).toBe('-3');
+        }
+    });
+});
+
+describe('steppedNumber', () => {
+    it('counts the way a number field does', () => {
+        expect(steppedNumber({ kind: 'empty' }, 1)).toBe(1);
+        expect(steppedNumber({ kind: 'empty' }, -1)).toBe(-1);
+        expect(steppedNumber({ kind: 'number', value: 12.5 }, 1)).toBe(13.5);
+        expect(steppedNumber({ kind: 'number', value: 1.005 }, -1)).toBe(0.005);
+        expect(steppedNumber({ kind: 'number', value: 1 }, -1, 1)).toBe(1);
+    });
+
+    it('does not guess where the number is not clear', () => {
+        expect(steppedNumber({ kind: 'invalid' }, 1)).toBeNull();
+        expect(steppedNumber({ kind: 'unclear', choices: [1234, 1.234] }, 1)).toBeNull();
     });
 });

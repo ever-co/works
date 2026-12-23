@@ -4,6 +4,8 @@ export type WrittenNumber =
     | { kind: 'unclear'; choices: readonly [number, number] }
     | { kind: 'invalid' };
 
+export type TypedNumber = { kind: 'empty' } | WrittenNumber;
+
 /** Reads a plain number such as `12.50`. No answer means that the field does not take this number. */
 export type PlainNumberReader = (plain: string) => number | null | undefined;
 
@@ -96,4 +98,73 @@ export function readWrittenNumber(
     const value = readPlain(typed) ?? readPlain(plainNumber(typed, locale, maxDecimals));
     if (!isNumber(value)) return { kind: 'invalid' };
     return { kind: 'number', value };
+}
+
+/** A number the way `Number` writes it, without its other forms such as `0x10` or `Infinity`. */
+const PLAIN_NUMBER = /^(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i;
+
+/** A copied number brings its unit: `25 %`, `1.000 €`. */
+const UNIT_AROUND = /^[\s\p{Sc}%\u066a\u200e\u200f\u061c]+|[\s\p{Sc}%\u066a\u200e\u200f\u061c]+$/gu;
+
+const SIGN_IN_FRONT = /^[-+\u2212]/;
+const MINUS_IN_FRONT = /^[-\u2212]/;
+const DIRECTION_MARKS = /[\u200e\u200f\u061c]/g;
+
+function readPlainNumber(plain: string): number | null {
+    if (!PLAIN_NUMBER.test(plain)) return null;
+    const value = Number(plain);
+    if (!Number.isFinite(value)) return null;
+    return value;
+}
+
+function withSign(written: WrittenNumber, isNegative: boolean): WrittenNumber {
+    if (!isNegative) return written;
+    if (written.kind === 'number') return { kind: 'number', value: -written.value };
+    if (written.kind === 'invalid') return written;
+    const [asThousands, asDecimals] = written.choices;
+    return { kind: 'unclear', choices: [-asThousands, -asDecimals] };
+}
+
+/** Reads a number that is not an amount of money: it can be negative and have any decimals. */
+export function readTypedNumber(value: string, locale: string): TypedNumber {
+    const isEmpty = value.trim() === '';
+    if (isEmpty) return { kind: 'empty' };
+
+    const typed = withPlainDigits(value).replace(UNIT_AROUND, '');
+    const isNegative = MINUS_IN_FRONT.test(typed);
+    const size = typed.replace(SIGN_IN_FRONT, '').replace(UNIT_AROUND, '');
+    return withSign(readWrittenNumber(size, locale, readPlainNumber, Infinity), isNegative);
+}
+
+/** A number with the decimal sign of the page and without grouping: `1234`, `1,234`. */
+export function numberText(value: number, locale: string, minimumDecimals = 0): string {
+    return new Intl.NumberFormat(locale, {
+        minimumFractionDigits: minimumDecimals,
+        maximumFractionDigits: 20,
+        useGrouping: false,
+        numberingSystem: 'latn',
+    })
+        .format(value)
+        .replace(DIRECTION_MARKS, '');
+}
+
+/** The number a field shows. `1,234` gets one more zero, so the field never asks about its own text. */
+export function numberDraftText(value: number, locale: string): string {
+    const text = numberText(value, locale);
+    const isUnclear = readTypedNumber(text, locale).kind === 'unclear';
+    if (!isUnclear) return text;
+    return numberText(value, locale, 4);
+}
+
+/**
+ * One step up or down from the typed number, the way a number field counts: an empty field starts at
+ * zero. No answer means no step.
+ */
+export function steppedNumber(typed: TypedNumber, step: number, min = -Infinity): number | null {
+    if (typed.kind === 'invalid' || typed.kind === 'unclear') return null;
+    let from = 0;
+    if (typed.kind === 'number') from = typed.value;
+    // Without the rounding 1.005 - 1 is 0.004999999999999893.
+    const next = Number((from + step).toFixed(12));
+    return Math.max(min, next);
 }
