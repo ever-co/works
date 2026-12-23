@@ -79,8 +79,15 @@ const STATE_TEXTS = {
     UNKNOWN: 'unknown',
 } as const;
 
-function isKnownState(state: string): state is keyof typeof STATE_TEXTS {
+type KnownState = keyof typeof STATE_TEXTS;
+
+function isKnownState(state: string): state is KnownState {
     return Object.hasOwn(STATE_TEXTS, state);
+}
+
+function stateTextName(state: string): (typeof STATE_TEXTS)[KnownState] {
+    if (isKnownState(state)) return STATE_TEXTS[state];
+    return STATE_TEXTS.UNKNOWN;
 }
 
 export function DeployProgressPanel({ workId, isDeploying }: DeployProgressPanelProps) {
@@ -161,7 +168,7 @@ export function DeployProgressPanel({ workId, isDeploying }: DeployProgressPanel
     }
 
     const stateKey = (status.deploymentState ?? 'UNKNOWN').toUpperCase();
-    const stateText = isKnownState(stateKey) ? STATE_TEXTS[stateKey] : STATE_TEXTS.UNKNOWN;
+    const stateText = stateTextName(stateKey);
     const isReady = stateKey === 'READY';
     const isError = stateKey === 'ERROR' || stateKey === 'TIMEOUT';
     const isCanceled = stateKey === 'CANCELED';
