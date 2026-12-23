@@ -5021,6 +5021,18 @@
                 "generation": {
                     "withChanges": "เพิ่ม {added}. แก้ไข {changed}. รวม: {total}",
                     "noChanges": "ไม่มีรายการแก้ไข. รวม: {total}"
+                },
+                "account": {
+                    "signedIn": "เข้าสู่ระบบแล้ว",
+                    "signedInWith": "เข้าสู่ระบบด้วย {provider}",
+                    "signedInFromTerminal": "เข้าสู่ระบบจากเทอร์มินัลด้วย {provider}",
+                    "accountCreated": "สร้างบัญชีแล้ว",
+                    "accountCreatedWith": "สร้างบัญชีด้วย {provider}",
+                    "passwordChanged": "เปลี่ยนรหัสผ่านแล้ว",
+                    "signedOutEverywhere": "ออกจากระบบในทุกอุปกรณ์แล้ว",
+                    "connected": "เชื่อมต่อ {provider} แล้ว",
+                    "disconnected": "ยกเลิกการเชื่อมต่อ {provider} แล้ว",
+                    "signedOutElsewhere": "ออกจากระบบ {provider} จากที่อื่นแล้ว"
                 }
             },
             "pagination": {

@@ -5021,6 +5021,18 @@
                 "generation": {
                     "withChanges": "Toegevoegd {added}. Gewijzigd {changed}. Totaal: {total}",
                     "noChanges": "Geen itemwijzigingen. Totaal: {total}"
+                },
+                "account": {
+                    "signedIn": "Ingelogd",
+                    "signedInWith": "Ingelogd met {provider}",
+                    "signedInFromTerminal": "Ingelogd vanaf een terminal met {provider}",
+                    "accountCreated": "Account aangemaakt",
+                    "accountCreatedWith": "Account aangemaakt met {provider}",
+                    "passwordChanged": "Wachtwoord gewijzigd",
+                    "signedOutEverywhere": "Uitgelogd op alle apparaten",
+                    "connected": "{provider} gekoppeld",
+                    "disconnected": "{provider} ontkoppeld",
+                    "signedOutElsewhere": "Elders uitgelogd bij {provider}"
                 }
             },
             "pagination": {

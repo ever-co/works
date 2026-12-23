@@ -5021,6 +5021,18 @@
                 "generation": {
                     "withChanges": "{added} जोड़े गए। {changed} बदले गए। कुल: {total}",
                     "noChanges": "कोई आइटम परिवर्तन नहीं। कुल: {total}"
+                },
+                "account": {
+                    "signedIn": "साइन इन किया",
+                    "signedInWith": "{provider} से साइन इन किया",
+                    "signedInFromTerminal": "टर्मिनल से {provider} के साथ साइन इन किया",
+                    "accountCreated": "खाता बनाया गया",
+                    "accountCreatedWith": "{provider} से खाता बनाया गया",
+                    "passwordChanged": "पासवर्ड बदला गया",
+                    "signedOutEverywhere": "सभी डिवाइस से साइन आउट किया",
+                    "connected": "{provider} कनेक्ट किया गया",
+                    "disconnected": "{provider} डिस्कनेक्ट किया गया",
+                    "signedOutElsewhere": "किसी दूसरी जगह {provider} से साइन आउट किया"
                 }
             },
             "pagination": {

@@ -5021,6 +5021,18 @@
                 "generation": {
                     "withChanges": "Додано {added}. Змінено {changed}. Всього: {total}",
                     "noChanges": "Немає змін елементів. Всього: {total}"
+                },
+                "account": {
+                    "signedIn": "Вхід виконано",
+                    "signedInWith": "Вхід через {provider}",
+                    "signedInFromTerminal": "Вхід з термінала через {provider}",
+                    "accountCreated": "Обліковий запис створено",
+                    "accountCreatedWith": "Обліковий запис створено через {provider}",
+                    "passwordChanged": "Пароль змінено",
+                    "signedOutEverywhere": "Вихід на всіх пристроях",
+                    "connected": "{provider} під'єднано",
+                    "disconnected": "{provider} від'єднано",
+                    "signedOutElsewhere": "Вихід з {provider} в іншому місці"
                 }
             },
             "pagination": {

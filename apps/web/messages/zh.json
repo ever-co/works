@@ -5021,6 +5021,18 @@
                 "generation": {
                     "withChanges": "添加了 {added}。更改了 {changed}。总计：{total}",
                     "noChanges": "无条目变更。总计：{total}"
+                },
+                "account": {
+                    "signedIn": "已登录",
+                    "signedInWith": "已使用 {provider} 登录",
+                    "signedInFromTerminal": "已从终端使用 {provider} 登录",
+                    "accountCreated": "已创建账户",
+                    "accountCreatedWith": "已使用 {provider} 创建账户",
+                    "passwordChanged": "已更改密码",
+                    "signedOutEverywhere": "已从所有设备退出登录",
+                    "connected": "已关联 {provider}",
+                    "disconnected": "已取消关联 {provider}",
+                    "signedOutElsewhere": "已在其他位置退出 {provider}"
                 }
             },
             "pagination": {

@@ -5262,6 +5262,18 @@
                 "generation": {
                     "withChanges": "נוספו {added}. שונו {changed}. סה\"כ: {total}",
                     "noChanges": "אין שינויים בפריטים. סה\"כ: {total}"
+                },
+                "account": {
+                    "signedIn": "התחברות",
+                    "signedInWith": "התחברות עם {provider}",
+                    "signedInFromTerminal": "התחברות ממסוף עם {provider}",
+                    "accountCreated": "החשבון נוצר",
+                    "accountCreatedWith": "נוצר חשבון עם {provider}",
+                    "passwordChanged": "הסיסמה שונתה",
+                    "signedOutEverywhere": "התנתקות מכל המכשירים",
+                    "connected": "{provider} חובר",
+                    "disconnected": "{provider} נותק",
+                    "signedOutElsewhere": "התנתקות מ-{provider} במקום אחר"
                 }
             },
             "pagination": {
