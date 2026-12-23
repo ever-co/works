@@ -8,10 +8,15 @@ const { editor, updateTaskAction } = vi.hoisted(() => ({
     updateTaskAction: vi.fn(),
 }));
 
-vi.mock('next-intl', () => ({
-    useTranslations: () => (key: string, vars?: Record<string, unknown>) =>
-        vars ? `${key}:${JSON.stringify(vars)}` : key,
-}));
+vi.mock('next-intl', async (importOriginal) => {
+    const { createFormatter } = await importOriginal<typeof import('next-intl')>();
+    const format = createFormatter({ locale: 'en' });
+    return {
+        useTranslations: () => (key: string, vars?: Record<string, unknown>) =>
+            vars ? `${key}:${JSON.stringify(vars)}` : key,
+        useFormatter: () => format,
+    };
+});
 vi.mock('@/app/actions/tasks', () => ({ updateTaskAction }));
 vi.mock('@/i18n/navigation', () => ({
     useRouter: () => ({ refresh: vi.fn(), push: vi.fn() }),
