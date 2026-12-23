@@ -25,6 +25,9 @@ import type { Task, TaskExternalAuthor } from '../entities/task.entity';
 import { ActivityLogService } from '../activity-log/activity-log.service';
 import { ActivityActionType, ActivityStatus } from '../entities/activity-log.types';
 import { assertTaskChatBody } from './task-chat-body';
+import { ChatAuthorNames, chatAuthorNamesFrom } from './task-chat-author-names';
+import { UserRepository } from '../database/repositories/user.repository';
+import { AgentRepository } from '../database/repositories/agent.repository';
 import { optionalTextWithoutNul } from '../utils/sanitize.util';
 import { AGENT_CHAT_REPLY_DISPATCHER, type AgentChatReplyDispatcher } from './task-dispatcher';
 import { RUN_STEERING_PORT, type RunSteeringPort } from './run-steering-port';
@@ -66,6 +69,9 @@ const EDIT_WINDOW_MS = 5 * 60_000;
 
 const MENTION_RE = /@([a-z0-9-]{1,80})\b/g;
 const KB_LINK_RE = /\[\[([^\]]{1,200})\]\]/g;
+
+/** A chat message as the Task page lists it, with its author's name when there is one. */
+export type NamedTaskChatMessage = TaskChatMessage & { authorName?: string; authorDeleted?: true };
 
 export interface PostChatInput {
     taskId: string;
@@ -160,6 +166,10 @@ export class TaskChatService {
         @Optional()
         @Inject(TASK_QUESTION_ANSWER_PORT)
         private readonly questionAnswers?: TaskQuestionAnswerPort,
+        // The names of comment authors on the Task page. Appended LAST + @Optional()
+        // (positional-spec arity rule); unbound, comments are listed without names.
+        @Optional() private readonly users?: UserRepository,
+        @Optional() private readonly agents?: AgentRepository,
     ) {}
 
     async list(
@@ -170,6 +180,35 @@ export class TaskChatService {
     ): Promise<TaskChatMessage[]> {
         await this.requireReadableTask(userId, taskId, ownershipScope);
         return this.messages.findByTaskId(taskId, opts.limit ?? 50, opts.offset ?? 0);
+    }
+
+    /**
+     * The messages, each with `authorName` when the app has a name to show for its author:
+     * a person's display name, else their username, never an e-mail address, or an Agent's
+     * name. `authorDeleted` marks an author the account no longer has.
+     */
+    async withAuthorNames(messages: TaskChatMessage[]): Promise<NamedTaskChatMessage[]> {
+        const names = chatAuthorNamesFrom(this.users, this.agents);
+        const named: NamedTaskChatMessage[] = [];
+        for (const message of messages) {
+            named.push(await this.withAuthorName(message, names));
+        }
+        return named;
+    }
+
+    private async withAuthorName(
+        message: TaskChatMessage,
+        names: ChatAuthorNames,
+    ): Promise<NamedTaskChatMessage> {
+        const authorName = await names.nameOf(message.authorType, message.authorId);
+        if (authorName) {
+            return { ...message, authorName };
+        }
+        const deleted = await names.isGone(message.authorType, message.authorId);
+        if (deleted) {
+            return { ...message, authorDeleted: true };
+        }
+        return message;
     }
 
     async post(
