@@ -4,6 +4,7 @@ import { Link } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
 import { listAstTemplates } from '@/lib/api/agent-templates';
 import { AstTemplatesBrowser } from '@/components/templates/AstTemplatesBrowser';
+import { TextArrow } from '@/components/ui/text-arrow';
 // Tasks upgrades — the user's own workflow templates (parent + steps),
 // which is what actually instantiates a task tree. The catalog below
 // stays: it browses single-Task shapes, a different thing.
@@ -39,7 +40,7 @@ export default async function TaskTemplatesPage() {
     return (
         <div className="w-full space-y-5">
             <Link href={ROUTES.DASHBOARD_TASKS} className="text-xs text-text-muted hover:text-text">
-                ← Tasks
+                <TextArrow to="back" /> Tasks
             </Link>
             <div className="flex items-start gap-3">
                 <div className="shrink-0 w-9 h-9 rounded-lg bg-warning/10 border border-warning/20 flex items-center justify-center">
