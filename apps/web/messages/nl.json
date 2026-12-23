@@ -450,7 +450,7 @@
         "pluginStep": {
             "saveButton": "Instellingen opslaan",
             "savedSuccess": "Instellingen opgeslagen.",
-            "noSettings": "Geen configuratie vereist voor deze plugin.",
+            "noSettings": "Geen configuratie vereist voor deze plug-in.",
             "getTokenPrompt": "Maak eerst een token aan, plak het hieronder en sla op om de verbinding te verifiëren.",
             "loadingStatus": "Verbindingsstatus laden...",
             "setupGuide": "Configuratiehandleiding"
@@ -480,7 +480,7 @@
                         "title": "Verifiëren",
                         "description": "Sla instellingen op en verifieer de verbinding.",
                         "cardTitle": "Verbinding verifiëren",
-                        "cardDescription": "Sla de huidige instellingen op en voer de plugin-verbindingsvalidatie uit.",
+                        "cardDescription": "Sla de huidige instellingen op en voer de plug-in-verbindingsvalidatie uit.",
                         "action": "Opslaan en verifiëren",
                         "successDefault": "Verbinding succesvol geverifieerd."
                     }
@@ -489,12 +489,12 @@
                     "apiKey": {
                         "eyebrow": "Gebruikersscope",
                         "title": "API-sleutel",
-                        "description": "Gebruik een gebruikersscope API-sleutel voor deze plugin."
+                        "description": "Gebruik een gebruikersscope API-sleutel voor deze plug-in."
                     },
                     "deviceAuth": {
                         "eyebrow": "Gebruikersscope",
                         "title": "Apparaat-authenticatie",
-                        "description": "Start een device-code flow voor deze plugin en voltooi deze in je browser."
+                        "description": "Start een device-code flow voor deze plug-in en voltooi deze in je browser."
                     }
                 },
                 "deviceAuth": {
@@ -504,7 +504,7 @@
                     },
                     "status": {
                         "title": "Apparaat-authenticatiestatus",
-                        "fallback": "Start of vernieuw apparaat-authenticatie voor deze plugin.",
+                        "fallback": "Start of vernieuw apparaat-authenticatie voor deze plug-in.",
                         "backendHint": "Apparaat-authenticatie wordt opgeslagen in een beheerde backend-werkruimte voor je gebruikersaccount. Het moet voltooid en gebruikt worden op dezelfde Ever Works-deploy.",
                         "deviceCode": "Device-code",
                         "verificationUrl": "Verificatie-URL"
@@ -597,7 +597,7 @@
             "steps": {
                 "mode": {
                     "title": "Kies auth-modus",
-                    "description": "Kies de Gemini-authenticatiestroom die deze plugin moet gebruiken, en bevestig tegelijkertijd het model."
+                    "description": "Kies de Gemini-authenticatiestroom die deze plug-in moet gebruiken, en bevestig tegelijkertijd het model."
                 },
                 "credentials": {
                     "title": "Toegang configureren",
@@ -737,7 +737,7 @@
                 "description": "De Ever Works-app voor Discord is onderweg.",
                 "comingSoon": "Binnenkort beschikbaar"
             },
-            "skipHint": "Je kunt deze op elk moment verbinden via Instellingen → Plugins."
+            "skipHint": "Je kunt deze op elk moment verbinden via Instellingen → Plug-ins."
         },
         "profileStep": {
             "title": "Wat voor werk doe je?",
@@ -3845,7 +3845,7 @@
                 "adoptedLine": "Al ingesteld in deze workspace.",
                 "uncheckedLine": "Sommige controles hebben niet op tijd geantwoord. Vernieuw de pagina over een ogenblik om het volledige beeld te zien.",
                 "providedBy": "Geleverd door {name}",
-                "nothingProvides": "Geen enkele ingeschakelde plugin levert dit.",
+                "nothingProvides": "Geen enkele ingeschakelde plug-in levert dit.",
                 "optional": "Optioneel",
                 "connectAction": "{capability} koppelen",
                 "whenItRuns": "Wanneer het draait",
@@ -4627,9 +4627,9 @@
                     "workCreated": "Work gemaakt",
                     "workUpdated": "Work bijgewerkt",
                     "workDeleted": "Work verwijderd",
-                    "pluginEnabled": "Plugin ingeschakeld",
-                    "pluginDisabled": "Plugin uitgeschakeld",
-                    "pluginConfigured": "Plugin geconfigureerd",
+                    "pluginEnabled": "Plug-in ingeschakeld",
+                    "pluginDisabled": "Plug-in uitgeschakeld",
+                    "pluginConfigured": "Plug-in geconfigureerd",
                     "memberInvited": "Lid uitgenodigd",
                     "memberRoleChanged": "Rol gewijzigd",
                     "memberRemoved": "Lid verwijderd",
@@ -4654,9 +4654,9 @@
                     "itemAdded": "Item toegevoegd",
                     "itemUpdated": "Item bijgewerkt",
                     "itemRemoved": "Item verwijderd",
-                    "pluginInstalled": "Plugin geïnstalleerd",
-                    "pluginInstallFailed": "Plugininstallatie mislukt",
-                    "pluginUninstalled": "Plugin gedeïnstalleerd",
+                    "pluginInstalled": "Plug-in geïnstalleerd",
+                    "pluginInstallFailed": "Plug-in-installatie mislukt",
+                    "pluginUninstalled": "Plug-in gedeïnstalleerd",
                     "templateAdded": "Sjabloon toegevoegd",
                     "templateUpdated": "Sjabloon bijgewerkt",
                     "templateArchived": "Sjabloon gearchiveerd",
@@ -5291,7 +5291,7 @@
             },
             "data": {
                 "exportTitle": "Gegevens exporteren",
-                "exportDescription": "Download je accountgegevens inclusief Works, plugin-instellingen en profielinformatie als een JSON-bestand.",
+                "exportDescription": "Download je accountgegevens inclusief Works, plug-in-instellingen en profielinformatie als een JSON-bestand.",
                 "includeSecrets": "Geheime instellingen opnemen (API-sleutels, tokens) — geëxporteerd als gemaskeerde waarden",
                 "secretsWarning": "Geheime instellingen worden geëxporteerd als gemaskeerde waarden. Je moet ze handmatig vervangen door echte credentials voordat je importeert.",
                 "sections": {
@@ -5324,7 +5324,7 @@
                     "items": "Items",
                     "userPlugins": "Gebruikersplugins",
                     "version": "Formaatversie",
-                    "missingPlugins": "Deze plugins zijn niet geïnstalleerd en worden overgeslagen",
+                    "missingPlugins": "Deze plug-ins zijn niet geïnstalleerd en worden overgeslagen",
                     "conflicts": "Slug-conflicten",
                     "existingWork": "Bestaand",
                     "incoming": "Binnenkomend",
@@ -5346,7 +5346,7 @@
                     "worksCreated": "Works aangemaakt",
                     "worksUpdated": "Works bijgewerkt",
                     "worksSkipped": "Works overgeslagen",
-                    "pluginsImported": "Plugins geïmporteerd",
+                    "pluginsImported": "Plug-ins geïmporteerd",
                     "warnings": "Waarschuwingen",
                     "errors": "Fouten"
                 },
@@ -5389,7 +5389,7 @@
             },
             "plugins": {
                 "configure": "Configureren",
-                "noPluginsInCategory": "Geen plugins in deze categorie",
+                "noPluginsInCategory": "Geen plug-ins in deze categorie",
                 "requiredSettingsMissing": "Vereiste instellingen niet geconfigureerd",
                 "backToCategory": "Terug naar {category}",
                 "pipelineDefault": {
@@ -6734,7 +6734,7 @@
             "admin": {
                 "everId": {
                     "title": "Ever ID",
-                    "subtitle": "Hiermee kunnen mensen met Ever ID inloggen bij Ever Works. De waarden hieronder komen uit de omgeving of de plugin-instellingen.",
+                    "subtitle": "Hiermee kunnen mensen met Ever ID inloggen bij Ever Works. De waarden hieronder komen uit de omgeving of de plug-in-instellingen.",
                     "status": {
                         "title": "Huidige status",
                         "state": "Inloggen met Ever ID",
@@ -6769,7 +6769,7 @@
                     "secretSet": "•••••• (ingesteld)",
                     "sources": {
                         "title": "Waar elke waarde vandaan komt",
-                        "admin": "Plugin-instellingen",
+                        "admin": "Plug-in-instellingen",
                         "env": "Omgeving",
                         "platform": "Ever Platform",
                         "default": "Standaard",
@@ -6907,12 +6907,12 @@
                 },
                 "installRequests": {
                     "title": "Installatieverzoeken",
-                    "description": "Een eigenaar van een organisatie kan een plugin kiezen op apps.ever.co en vragen om die op deze installatie te installeren. Er wordt niets geïnstalleerd totdat een platformbeheerder het verzoek hier goedkeurt.",
+                    "description": "Een eigenaar van een organisatie kan een plug-in kiezen op apps.ever.co en vragen om die op deze installatie te installeren. Er wordt niets geïnstalleerd totdat een platformbeheerder het verzoek hier goedkeurt.",
                     "docsLink": "Hoe installatieverzoeken werken",
                     "unavailable": "De installatieverzoeken konden op dit moment niet worden gelezen.",
                     "integrationOff": "Installatieverzoeken van apps.ever.co zijn niet ingeschakeld voor deze installatie. Een eigenaar van een organisatie schakelt ze in op Ever Platform.",
-                    "installerDisabled": "Dynamische plugin-installaties zijn uitgeschakeld op deze installatie, dus een verzoek kan hier niet worden goedgekeurd. Je kunt het nog wel afwijzen.",
-                    "installerDocs": "Over plugin-installaties",
+                    "installerDisabled": "Dynamische plug-in-installaties zijn uitgeschakeld op deze installatie, dus een verzoek kan hier niet worden goedgekeurd. Je kunt het nog wel afwijzen.",
+                    "installerDocs": "Over plug-in-installaties",
                     "empty": "Nog geen installatieverzoeken.",
                     "integrity": "Integriteit",
                     "integrityNotDeclared": "Niet opgegeven",
@@ -6921,9 +6921,9 @@
                     "edition": "Editie",
                     "noEdition": "Geen",
                     "received": "Ontvangen",
-                    "installedAs": "Geïnstalleerd als de plugin {plugin} {version}",
-                    "removalRequested": "apps.ever.co heeft gevraagd deze plugin te verwijderen. Er wordt niets verwijderd tenzij een platformbeheerder hem de-installeert in Plugins.",
-                    "allowlistCheckbox": "{package} toevoegen aan de lijst met toegestane plugins",
+                    "installedAs": "Geïnstalleerd als de plug-in {plugin} {version}",
+                    "removalRequested": "apps.ever.co heeft gevraagd deze plug-in te verwijderen. Er wordt niets verwijderd tenzij een platformbeheerder hem de-installeert in Plug-ins.",
+                    "allowlistCheckbox": "{package} toevoegen aan de lijst met toegestane plug-ins",
                     "allowlistNote": "Ever Platform wijzigt deze lijst nooit; alleen jij doet dat.",
                     "approve": "Goedkeuren en installeren",
                     "decline": "Afwijzen",
@@ -6941,19 +6941,19 @@
                     },
                     "details": {
                         "checksumMismatch": "Het pakket kwam niet overeen met de integriteit die apps.ever.co had opgegeven, dus het is niet geïnstalleerd.",
-                        "incompatibleVersion": "Het pakket is geen plugin die deze installatie kan uitvoeren.",
-                        "installerDisabled": "Dynamische plugin-installaties zijn uitgeschakeld op deze installatie.",
-                        "permissionDenied": "Niet geïnstalleerd: hier afgewezen, of geweigerd door de lijst met toegestane plugins.",
+                        "incompatibleVersion": "Het pakket is geen plug-in die deze installatie kan uitvoeren.",
+                        "installerDisabled": "Dynamische plug-in-installaties zijn uitgeschakeld op deze installatie.",
+                        "permissionDenied": "Niet geïnstalleerd: hier afgewezen, of geweigerd door de lijst met toegestane plug-ins.",
                         "unknown": "De installatie is niet voltooid. De API-logs vermelden waarom."
                     },
                     "notInstallable": {
-                        "sourceNotSupported": "Deze installatie installeert alleen plugins van npm, dus dit verzoek kan hier niet worden geïnstalleerd.",
-                        "pluginUnknown": "Geen enkele plugin van deze installatie is als dit pakket gepubliceerd, dus dit verzoek kan hier niet worden geïnstalleerd."
+                        "sourceNotSupported": "Deze installatie installeert alleen plug-ins van npm, dus dit verzoek kan hier niet worden geïnstalleerd.",
+                        "pluginUnknown": "Geen enkele plug-in van deze installatie is als dit pakket gepubliceerd, dus dit verzoek kan hier niet worden geïnstalleerd."
                     },
                     "errors": {
-                        "packageNotAllowlisted": "Dit pakket staat niet op de lijst met toegestane plugins. Vink het vakje aan om het toe te voegen, of wijs het verzoek af.",
-                        "packageAllowlistDisabled": "Dit pakket staat uit op de lijst met toegestane plugins. Zet het daar eerst aan, of wijs het verzoek af.",
-                        "installerDisabled": "Dynamische plugin-installaties zijn uitgeschakeld op deze installatie.",
+                        "packageNotAllowlisted": "Dit pakket staat niet op de lijst met toegestane plug-ins. Vink het vakje aan om het toe te voegen, of wijs het verzoek af.",
+                        "packageAllowlistDisabled": "Dit pakket staat uit op de lijst met toegestane plug-ins. Zet het daar eerst aan, of wijs het verzoek af.",
+                        "installerDisabled": "Dynamische plug-in-installaties zijn uitgeschakeld op deze installatie.",
                         "notInstallable": "Dit verzoek kan niet op deze installatie worden geïnstalleerd.",
                         "notOpen": "Dit verzoek is al beantwoord of ingetrokken. Laad de pagina opnieuw.",
                         "integrationNotEnabled": "Installatieverzoeken van apps.ever.co zijn niet langer ingeschakeld voor deze installatie.",
@@ -7870,7 +7870,7 @@
                 },
                 "schedule": {
                     "label": "Volgens schema genereren",
-                    "description": "Schrijft zelf de volgende vergelijking, in het ritme dat in de plugin Comparison Generator is ingesteld. Wordt elke 6 uur gecontroleerd."
+                    "description": "Schrijft zelf de volgende vergelijking, in het ritme dat in de plug-in Comparison Generator is ingesteld. Wordt elke 6 uur gecontroleerd."
                 },
                 "manualForm": {
                     "title": "Twee items vergelijken",
@@ -8522,7 +8522,7 @@
                 "requiredInfo": "Vereiste informatie",
                 "updateConfiguration": "Configuratie bijwerken",
                 "promptRequired": "Prompt is vereist",
-                "unconfiguredProviders": "{providers} niet geconfigureerd. Ga naar Instellingen → Plugins om in te stellen voordat u genereert.",
+                "unconfiguredProviders": "{providers} niet geconfigureerd. Ga naar Instellingen → Plug-ins om in te stellen voordat u genereert.",
                 "operationStartedSuccessfully": "Operatie succesvol gestart",
                 "failedToStartOperation": "Kon operatie niet starten",
                 "templateSwitched": "Sjabloon gewijzigd. Start de generatie opnieuw om verder te gaan met het nieuwe sjabloon.",
@@ -8645,7 +8645,7 @@
                 "useWorkDefault": "Gebruik Work-standaard",
                 "default": "Standaard",
                 "notConfigured": "Niet geconfigureerd",
-                "notConfiguredTooltip": "Deze provider vereist configuratie. Ga naar Instellingen → Plugins om in te stellen.",
+                "notConfiguredTooltip": "Deze provider vereist configuratie. Ga naar Instellingen → Plug-ins om in te stellen.",
                 "changeModels": "Wijzigen",
                 "jsonObjectError": "Waarde moet een JSON-object zijn",
                 "invalidJsonError": "Ongeldig JSON-formaat"
@@ -9719,9 +9719,9 @@
                 },
                 "noTokenAlert": {
                     "title": "{provider} Token vereist",
-                    "description": "Om uw Work uit te rollen, moet u uw {provider} API-token configureren in de plug-ininstellingen.",
+                    "description": "Om uw Work uit te rollen, moet u uw {provider} API-token configureren in de plug-in-instellingen.",
                     "unknownProvider": "Uitrolprovider",
-                    "configureButton": "Configureren in plug-ininstellingen",
+                    "configureButton": "Configureren in plug-in-instellingen",
                     "getTokenButton": "API-token ophalen",
                     "howTo": {
                         "title": "Hoe uitrol configureren:",
@@ -12245,7 +12245,7 @@
             "subtitle": "Beheer je API-sleutels en externe integraties",
             "deployment": {
                 "title": "Implementatie-integratie",
-                "subtitle": "Configureer implementatie-providers in de plugin-instellingen",
+                "subtitle": "Configureer implementatie-providers in de plug-in-instellingen",
                 "connected": "Verbonden",
                 "notConnected": "Niet verbonden",
                 "connectedMessage": "Je implementatie-provider is geconfigureerd. Je kunt nu Works implementeren.",
@@ -12851,7 +12851,7 @@
             "dockChat": "Ever SI naast de pagina tonen",
             "openPanel": "Ever SI openen",
             "providersError": "De AI-providers konden niet worden geladen. Ever SI antwoordt mogelijk niet goed.",
-            "providerNotConfigured": "Deze provider is niet geconfigureerd. Stel het in onder Plugins.",
+            "providerNotConfigured": "Deze provider is niet geconfigureerd. Stel het in onder Plug-ins.",
             "editMessage": "Bericht bewerken",
             "saveEdit": "Opslaan en verzenden",
             "cancelEdit": "Annuleren",
@@ -13124,7 +13124,7 @@
             "missingRequiredFields": "Ontbrekende vereiste velden: {fields}",
             "saveError": "Kon instellingen niet opslaan. Probeer het opnieuw.",
             "enableFirstToSave": "Schakel deze plug-in eerst in, sla vervolgens de instellingen op.",
-            "goToPluginSettings": "Ga naar plug-ininstellingen",
+            "goToPluginSettings": "Ga naar plug-in-instellingen",
             "userLevelRequiredError": "Vereiste instellingen op gebruikersniveau moeten eerst worden geconfigureerd",
             "modelSelect": {
                 "placeholder": "Selecteer een model...",
@@ -13412,8 +13412,8 @@
                     "aiProviderRequired": "Kies een AI-provider voor de geselecteerde agent.",
                     "promptTooShort": "Beschrijf de wijzigingen in minstens een paar woorden.",
                     "noCustomizableBases": "Er zijn geen basissjablonen beschikbaar die je kunt aanpassen.",
-                    "noProviders": "Er zijn geen agentplug-ins voor codebewerking geïnstalleerd of ingeschakeld. Installeer er een uit de plug-incatalogus (bijv. claude-code, codex, gemini, opencode).",
-                    "noAiProviders": "{plugin} heeft een AI-provider nodig, maar er is er geen geïnstalleerd of ingeschakeld. Installeer er een (bijv. openai, anthropic, google) uit de plug-incatalogus.",
+                    "noProviders": "Er zijn geen agentplug-ins voor codebewerking geïnstalleerd of ingeschakeld. Installeer er een uit de plug-in-catalogus (bijv. claude-code, codex, gemini, opencode).",
+                    "noAiProviders": "{plugin} heeft een AI-provider nodig, maar er is er geen geïnstalleerd of ingeschakeld. Installeer er een (bijv. openai, anthropic, google) uit de plug-in-catalogus.",
                     "noTargets": "Koppel een GitHub-account om een bestemming te kiezen.",
                     "browsePlugins": "Plug-incatalogus bekijken",
                     "noRuns": "Nog geen aanpassingen uitgevoerd voor deze sjabloon."
@@ -13519,7 +13519,7 @@
             "autoEnabledByUser": "Automatisch ingeschakeld via gebruikersinstellingen",
             "toggleError": "Kon plug-in niet schakelen",
             "system": "Systeem",
-            "goToPluginSettings": "Ga naar plug-ininstellingen"
+            "goToPluginSettings": "Ga naar plug-in-instellingen"
         },
         "discover": {
             "title": "Discover",
@@ -18571,9 +18571,9 @@
                     "overlayVpn": "Overlay-VPN-client"
                 },
                 "loading": "Regio's en prijzen laden…",
-                "loadFailed": "De provider kon niet worden gelezen. Controleer het token onder Plugins.",
-                "empty": "Koppel eerst een cloudprovider. Schakel onder Plugins een provider in en sla het token op of meld je aan.",
-                "openPlugins": "Plugins openen",
+                "loadFailed": "De provider kon niet worden gelezen. Controleer het token onder Plug-ins.",
+                "empty": "Koppel eerst een cloudprovider. Schakel onder Plug-ins een provider in en sla het token op of meld je aan.",
+                "openPlugins": "Plug-ins openen",
                 "disclaimer": "Schattingen op basis van de lijstprijzen van {provider}; je factuur kan afwijken.",
                 "limit": "{used} van {max} cloudcomputers.",
                 "priceChanged": "De prijzen zijn gewijzigd: nu {price}/mnd. Controleer de prijs en maak de computer opnieuw aan.",
@@ -18583,7 +18583,7 @@
                 "createWithPrice": "Aanmaken · {price}/mnd",
                 "created": "{name} wordt aangemaakt bij {provider}…",
                 "signIn": "Aanmelden met {provider}",
-                "signInFailed": "Het aanmelden kon niet worden gestart; sla in plaats daarvan een token op in de plugin-instellingen.",
+                "signInFailed": "Het aanmelden kon niet worden gestart; sla in plaats daarvan een token op in de plug-in-instellingen.",
                 "vpnKey": "Overlay-VPN-authenticatiesleutel (optioneel)",
                 "vpnKeyHint": "Wordt één keer gebruikt door het script voor de eerste start om lid te worden van je netwerk. Ever Works slaat de sleutel nooit op en toont hem nooit meer."
             },
