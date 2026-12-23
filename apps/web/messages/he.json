@@ -574,7 +574,7 @@
                         "connectedButton": "מחובר במכונת שרת",
                         "notInstalled": "CLI של Codex אינו מותקן במכונת השרת.",
                         "codeLabel": "קוד מכשיר",
-                        "pathLabel": "קובץ אימות: {path}",
+                        "pathLabel": "קובץ אימות: ‎{path}‎",
                         "error": "נכשל בקריאת סטטוס אימות CLI של Codex"
                     }
                 },
@@ -1642,7 +1642,7 @@
                 "superseded": "{count} הוחלפו",
                 "promotedHeading": "קודמו",
                 "supersededHeading": "הוחלפו",
-                "more": "+{count} נוספים",
+                "more": "‎+{count} נוספים",
                 "apply": "החל",
                 "cancel": "ביטול",
                 "applied": "אוחד: {promoted} קודמו, {synthesized} סוכמו, {superseded} הוחלפו",
@@ -2993,7 +2993,7 @@
                 "conversation": "שיחה",
                 "noMessages": "אין מסרים עדיין.",
                 "post": "פרסם",
-                "draftPlaceholder": "כתוב מסר. השתמש ב@agent-slug כדי להזכיר סוכן.",
+                "draftPlaceholder": "כתוב מסר. השתמש ב‎@agent-slug‎ כדי להזכיר סוכן.",
                 "attachments": "קבצים מצורפים",
                 "fileCount": "{count, plural, one {קובץ #} two {שני קבצים} other {# קבצים}}",
                 "dropFiles": "גרור ושחרר קובץ כאן או",
@@ -3800,7 +3800,7 @@
                 "readinessLabel": "סטטוס",
                 "readinessAny": "כל סטטוס",
                 "tagsLabel": "תגיות:",
-                "tagsMore": "+{count} נוספים",
+                "tagsMore": "‎+{count} נוספים",
                 "tagsSearchPlaceholder": "חיפוש תגית",
                 "tagsSearchLabel": "חיפוש תגית",
                 "tagsNoMatch": "אין תגיות תואמות.",
@@ -5306,7 +5306,7 @@
                 "agentsLabel": "סוכנים:",
                 "kindsLabel": "סוגים:",
                 "allAgents": "הכל",
-                "moreAgents": "+{count} נוספים",
+                "moreAgents": "‎+{count} נוספים",
                 "onlyFailed": "רק שנכשלו",
                 "failedInView": "{count, plural, one {כשל אחד} two {שני כשלים} other {# כשלים}} בין הרשומות שנטענו",
                 "clearFilters": "נקה מסננים",
@@ -6189,7 +6189,7 @@
                     "comingSoon": "התשלומים יגיעו בקרוב",
                     "comingSoonBody": "טעינה בכרטיס עדיין אינה זמינה בפריסה זו. היתרה שלך ממשיכה לעקוב אחר הענקות ושימוש.",
                     "packPrice": "{price} חד־פעמי",
-                    "packBonus": "בונוס +{percent}%",
+                    "packBonus": "בונוס ‎+{percent}%",
                     "redirecting": "מפנה…",
                     "checkoutError": "לא ניתן היה להתחיל את התשלום"
                 },
@@ -6708,7 +6708,7 @@
                 "lifecycle": {
                     "title": "Daemon ו-CLI של מודלים",
                     "upgradeRequired": "נדרש שדרוג",
-                    "upgradeRequiredHint": "המכונה הזו מריצה את {version}, מתחת למינימום של הפלטפורמה {minimum}. היא ממשיכה לדווח ומסיימת את העבודה שהיא מחזיקה, אבל לא מוצעת לה עבודה חדשה עד שתשודרג. במכונה הזו הריצו {command} (או, עבור צומת שנבנה מ-checkout של ה-monorepo, משכו את השינויים והריצו pnpm build:node), ואז הפעילו מחדש את שירות הצומת.",
+                    "upgradeRequiredHint": "המכונה הזו מריצה את {version}, מתחת למינימום של הפלטפורמה {minimum}. היא ממשיכה לדווח ומסיימת את העבודה שהיא מחזיקה, אבל לא מוצעת לה עבודה חדשה עד שתשודרג. במכונה הזו הריצו ‎{command}‎ (או, עבור צומת שנבנה מ-checkout של ה-monorepo, משכו את השינויים והריצו pnpm build:node), ואז הפעילו מחדש את שירות הצומת.",
                     "minimum": "Daemon {version} · מינימום הפלטפורמה {minimum}",
                     "cliVersions": "CLI נעוצים: {list}",
                     "cliVersionsNone": "אין CLI של מודל נעוץ במכונה הזו.",
@@ -6716,7 +6716,7 @@
                 },
                 "limits": {
                     "title": "מגבלות משאבים",
-                    "hint": "הצומת אוכף את הנמוך מבין דגלי ההפעלה שלו (‎--concurrency‎, --max-cpu, --max-memory) לבין התקרה הזו, החל מפעימת הלב הבאה שלו. תקרה יכולה רק להוריד את מה שהמכונה עושה, והתקנה מחדש במכונה הזו לא יכולה לבטל אותה. השאירו שדה ריק כדי שלא תהיה לו תקרה.",
+                    "hint": "הצומת אוכף את הנמוך מבין דגלי ההפעלה שלו (‎--concurrency‎‏, ‎--max-cpu‎‏, ‎--max-memory‎) לבין התקרה הזו, החל מפעימת הלב הבאה שלו. תקרה יכולה רק להוריד את מה שהמכונה עושה, והתקנה מחדש במכונה הזו לא יכולה לבטל אותה. השאירו שדה ריק כדי שלא תהיה לו תקרה.",
                     "enforcing": "נאכף: {jobs} Jobs במקביל · CPU {cpu} · זיכרון {memory}",
                     "notReported": "הצומת הזה לא מדווח על מגבלות (Daemon ישן יותר, או כזה שלא הופעל עם ‎--work‎).",
                     "noCeilingValue": "ללא תקרה",
@@ -6950,10 +6950,10 @@
                     "pipPackages": "חבילות Python (pip)",
                     "pipPackagesHelper": "מפרט דרישה אחד של pip בכל שורה, לדוגמה pandas>=2.0,<3.0 (מפרט יכול להכיל פסיק בעצמו).",
                     "npmPackages": "חבילות Node (npm)",
-                    "npmPackagesHelper": "מפרט חבילת npm אחד בכל שורה, לדוגמה @scope/pkg@^1.2.0.",
+                    "npmPackagesHelper": "מפרט חבילת npm אחד בכל שורה, לדוגמה ‎@scope/pkg@^1.2.0‎.",
                     "networking": "רשת",
                     "allowedHosts": "מארחים מותרים",
-                    "allowedHostsHelper": "מארח אחד בכל שורה (או מופרדים בפסיקים). מותר תו כללי *. אחד בתחילת השם, לדוגמה *.example.com.",
+                    "allowedHostsHelper": "מארח אחד בכל שורה (או מופרדים בפסיקים). מותר תו כללי *. אחד בתחילת השם, לדוגמה ‎*.example.com‎.",
                     "allowPackageManagers": "אפשר מנהלי חבילות",
                     "allowPackageManagersHelper": "השאר את המאגרים של מנהלי החבילות נגישים גם כשהרשת מוגבלת."
                 },
@@ -7752,7 +7752,7 @@
         },
         "soon": {
             "title": "בקרוב",
-            "more": "+{n} נוספים",
+            "more": "‎+{n} נוספים",
             "source": {
                 "work": "Work",
                 "mission": "יוזמה",
@@ -7880,7 +7880,7 @@
             "appProvisioning": {
                 "title": "הקצאה",
                 "headline": {
-                    "notStarted": "עדיין לא הוקצה. ההקצאה בודקת את המאגר וכותבת את מפרט ה-App שלו (.works/works.yml) באמצעות בקשת משיכה.",
+                    "notStarted": "עדיין לא הוקצה. ההקצאה בודקת את המאגר וכותבת את מפרט ה-App שלו (‎.works/works.yml‎) באמצעות בקשת משיכה.",
                     "blueprintSpec": "לא נדרשת: המפרט של האפליקציה הזאת מגיע מה-Blueprint שלה.",
                     "autoProvisionOff": "לא התחילה: ההקצאה האוטומטית הייתה כבויה כשה-App Work הזה נוצר.",
                     "awaitingOwner": "ממתינה שבעל ה-Work יתחיל אותה.",
@@ -7924,7 +7924,7 @@
                     "back": "חזור",
                     "start": {
                         "title": "להקצות את ה-App Work הזה?",
-                        "description": "סוכן בודק את המאגר ופותח בקשת משיכה שכותבת רק את .works/works.yml ואת .works/overlay/. שום דבר אחר במאגר לא משתנה, ושום דבר לא ממוזג בלעדיך.",
+                        "description": "סוכן בודק את המאגר ופותח בקשת משיכה שכותבת רק את ‎.works/works.yml‎ ואת ‎.works/overlay/‎. שום דבר אחר במאגר לא משתנה, ושום דבר לא ממוזג בלעדיך.",
                         "confirm": "הקצה"
                     },
                     "restart": {
@@ -7975,7 +7975,7 @@
                 "activatedToast": "הסוכן הופעל",
                 "statusUpdateFailed": "לא ניתן לעדכן את הסטטוס",
                 "newAgent": "סוכן חדש",
-                "moreAgents": "+{count} נוספים",
+                "moreAgents": "‎+{count} נוספים",
                 "assignExisting": "שיוך סוכן קיים",
                 "assignTitle": "שיוך סוכן ל-Work זה",
                 "assignSubtitle": "שייכו ל-Work זה סוכן שכבר יש לכם במקום ליצור סוכן נוסף.",
@@ -8065,7 +8065,7 @@
                     "title": "הזמן חבר צוות",
                     "description": "הוסף חבר חדש לשיתוף פעולה ב-Work זה.",
                     "emailLabel": "כתובת דוא\"ל",
-                    "emailPlaceholder": "עמית@example.com",
+                    "emailPlaceholder": "colleague@example.com",
                     "roleLabel": "תפקיד",
                     "submit": "שלח הזמנה",
                     "cancel": "בטל",
@@ -8687,7 +8687,7 @@
                 "editDisplay": "ערוך תצוגה",
                 "editDisplayDescription": "שנה סטטוס מומלץ וקבע סדר תצוגה.",
                 "editContent": "עריכת תוכן",
-                "editContentDescription": "ערוך את הגוף המפורט ב-Markdown עבור פריט זה. נכתב ל-'<slug>'.md במאגר הנתונים.",
+                "editContentDescription": "ערוך את הגוף המפורט ב-Markdown עבור פריט זה. נכתב ל-‎'<slug>'.md‎ במאגר הנתונים.",
                 "editContentSuccess": "התוכן של הפריט עודכן.",
                 "editContentFailed": "עדכון תוכן הפריט נכשל.",
                 "editContentError": "אירעה שגיאה בעת עדכון תוכן הפריט.",
@@ -8908,7 +8908,7 @@
                     "confirmImport": "אישור הייבוא",
                     "done": "סיום",
                     "errors": {
-                        "fileType": "הקובץ חייב להיות ‎.csv, ‎.xls או ‎.xlsx",
+                        "fileType": "הקובץ חייב להיות ‎.csv‏, ‎.xls או ‎.xlsx",
                         "validate": "לא ניתן היה לבדוק את הקובץ",
                         "execute": "לא ניתן היה לבצע את הייבוא",
                         "sample": "הורדת קובץ הדוגמה נכשלה",
@@ -9172,14 +9172,14 @@
                     "tooLarge": "השינוי הזה גדול מכדי להציע אותו למאגר המקור (שורות ששונו: {lines}, המגבלה: {limit}). פצל אותו קודם למשימות קטנות יותר.",
                     "rateLimited": "אפשר לפתוח {count, plural, one {בקשת משיכה אחת} two {שתי בקשות משיכה} other {# בקשות משיכה}} ביום אל {upstream}. הבאה תהיה זמינה ב-{time}.",
                     "doesNotPort": "השינוי הזה תלוי בהתאמות אישיות בפורק שלך שאינן קיימות אצל {upstream}.",
-                    "checksRed": "נכשלה בדיקה שמתועדת אצל {upstream}: {command}.",
+                    "checksRed": "נכשלה בדיקה שמתועדת אצל {upstream}‏: ‎{command}‎.",
                     "tooManyExtraFiles": "השינוי שהוכן נוגע ביותר קבצים מהשינוי המקורי.",
                     "connectionScope": "החיבור שלך ל-GitHub זקוק להרשאה לפתוח בקשות משיכה. חבר מחדש את GitHub.",
                     "notForkPusher": "רק מי שחשבון ה-GitHub שלו יכול לדחוף (push) אל {fork} יכול להציע שינויים למאגר המקור.",
                     "notFork": "רק פורק יכול להציע שינויים למאגר המקור. ה-App Work הזה מקושר אל {upstream} ואינו פורק שלו.",
                     "disabled": "בקשות משיכה למאגר המקור כבויות בסביבת העבודה הזו. מנהל יכול להפעיל אותן.",
                     "sourceNotMerged": "צריך למזג את השינוי הזה לפורק שלך לפני שאפשר להציע אותו למאגר המקור.",
-                    "excludedPath": "השינוי הזה נוגע בנתיב {path}. {upstream} מבקש מתורמים לא לשנות אותו.",
+                    "excludedPath": "השינוי הזה נוגע בנתיב ‎{path}‎‏. {upstream} מבקש מתורמים לא לשנות אותו.",
                     "secretDetected": "משהו בשינוי הזה נראה כמו סוד. הסר אותו לפני שתציע את השינוי למאגר המקור.",
                     "notSingleCommit": "הצעה למאגר המקור דורשת קומיט יחיד, ובשינוי הזה יש {count, plural, one {קומיט אחד} two {שני קומיטים} other {# קומיטים}}.",
                     "fingerprintMismatch": "השינוי כבר אינו זה שאושר. בדוק אותו ואשר אותו שוב.",
@@ -9313,7 +9313,7 @@
                     "statusInvalidNothing": "לא ניתן לבנות או לפרוס דבר עד לתיקון השגיאות.",
                     "statusMissing": "אין מפרט אפליקציה עדיין.",
                     "statusMissingBody": "החל תבנית או הרשה למספק האפליקציה ליצור אחת.",
-                    "statusUnreadable": "לא הצלחנו לקרוא את .works/works.yml מ-{branch}.",
+                    "statusUnreadable": "לא הצלחנו לקרוא את ‎.works/works.yml‎ מ-{branch}.",
                     "statusUnreadableBody": "ננסה שוב ב-push הבא, או שתוכל לבדוק מחדש כעת.",
                     "statusChecking": "בודק את מפרט האפליקציה…",
                     "recheck": "בדוק מחדש כעת",
@@ -9405,7 +9405,7 @@
                         "imageNotPinned": "התמונה `{image}` נעוצה רק לפי תג; תג יכול לזוז.",
                         "advisoryCheck": "`{check}` הוא `required: false`, ולכן אינו מאמת דבר.",
                         "scheduleTooFrequent": "`upstreamSync.schedule` מופעל כל {minutes} דקות.",
-                        "pathOutsideRepository": "`{path}` אינו נתיב יחסי למאגר.",
+                        "pathOutsideRepository": "`‎{path}‎` אינו נתיב יחסי למאגר.",
                         "reservedEnvName": "`{entry}` משתמש בקידומת שמורה `{prefix}`.",
                         "licenseDeclaredMismatch": "`license.class` הוא `{declared}` אך `{spdx}` מסווג כ-`{registry}`.",
                         "keypairFormatUnsupported": "`{entry}` מבקש פורמט מפתח גולמי ש-`{type}` אין לו צורה עבורו.",
@@ -9572,7 +9572,7 @@
                 "syncUpdateFailed": "נכשל בעדכון הגדרות הסנכרון",
                 "syncDisabled": "סנכרון מושבת",
                 "worksConfig": {
-                    "imported": "מיובא מ-.works/works.yml",
+                    "imported": "מיובא מ-‎.works/works.yml‎",
                     "applied": "מיושם: {value}",
                     "enabled": "מופעל",
                     "disabled": "לא פעיל",
@@ -9589,7 +9589,7 @@
                         "dataRepo": "מאגר נתונים",
                         "awesomeReadme": "README מדהים",
                         "linkExisting": "מאגרים קיימים מקושרים",
-                        "worksConfig": ".works/works.yml"
+                        "worksConfig": "‎.works/works.yml‎"
                     }
                 },
                 "generalSettings": "הגדרות כלליות",
@@ -9879,7 +9879,7 @@
                     "modes": {
                         "pull": {
                             "label": "משיכה",
-                            "description": "הפלטפורמה מושכת נתונים מהאתר הפרוס לפי דרישה באמצעות סוד HMAC נפרד לכל Work. נדרש שהתבנית תחשוף נקודת קצה `/_platform/events`."
+                            "description": "הפלטפורמה מושכת נתונים מהאתר הפרוס לפי דרישה באמצעות סוד HMAC נפרד לכל Work. נדרש שהתבנית תחשוף נקודת קצה `‎/_platform/events‎`."
                         },
                         "push": {
                             "label": "דחיפה",
@@ -10411,7 +10411,7 @@
                     },
                     "ai": {
                         "title": "סוכן סביבת העבודה",
-                        "empty": "השיחה עם סוכן סביבת העבודה תופיע כאן. השתמש ב-@kb:path כדי לבסס את התשובות על מסמך."
+                        "empty": "השיחה עם סוכן סביבת העבודה תופיע כאן. השתמש ב-‎@kb:path‎ כדי לבסס את התשובות על מסמך."
                     }
                 },
                 "classes": {
@@ -10769,8 +10769,8 @@
                         "renameTitle": "שינוי שם המסמך",
                         "renameDescription": "תן לו נתיב חדש. קישורים אליו במסמכים אחרים של ה-Work הזה יעודכנו בהתאם.",
                         "renamePathLabel": "נתיב",
-                        "renamePathHint": "תיקיית מחלקה ושם קובץ שמסתיים ב-.md, למשל brand/voice.md",
-                        "renameInvalidPath": "השתמש בתיקיית מחלקה ובשם קובץ שמסתיים ב-.md, עם אותיות, ספרות, מקפים, קווים תחתונים ונקודות בלבד (למשל brand/voice.md).",
+                        "renamePathHint": "תיקיית מחלקה ושם קובץ שמסתיים ב-‎.md‎, למשל brand/voice.md",
+                        "renameInvalidPath": "השתמש בתיקיית מחלקה ובשם קובץ שמסתיים ב-‎.md‎, עם אותיות, ספרות, מקפים, קווים תחתונים ונקודות בלבד (למשל brand/voice.md).",
                         "renamePathTaken": "כבר קיים מסמך אחר בנתיב הזה.",
                         "renameLinkedFromLocked": "מסמכים נעולים מקשרים למסמך הזה. בטל קודם את הנעילה שלהם כדי שאפשר יהיה לעדכן את הקישורים שבהם.",
                         "renameOrgDocumentPath": "הנתיב הזה שייך למסמך שה-Work הזה יורש מהארגון שלו. אין תמיכה בשינוי שם אליו או ממנו.",
@@ -10972,9 +10972,9 @@
                     "copyTitle": "מכין את העותק הפרטי שלך",
                     "copyBody": "מעתיק את {upstream} אל {fullName}. מאגרים גדולים יותר לוקחים יותר זמן.",
                     "linkTitle": "מסיים את ההגדרה",
-                    "linkBody": "פותח pull request שמוסיף את .works/works.yml אל {fullName}.",
+                    "linkBody": "פותח pull request שמוסיף את ‎.works/works.yml‎ אל {fullName}.",
                     "blueprintTitle": "מחיל את ה-Blueprint {name}",
-                    "blueprintBody": "Ever Works מכין את ה-App Work שלך ויכתוב את .works/works.yml עם קובצי ה-Blueprint."
+                    "blueprintBody": "Ever Works מכין את ה-App Work שלך ויכתוב את ‎.works/works.yml‎ עם קובצי ה-Blueprint."
                 },
                 "setupPrClosed": "ה-pull request של ההגדרה נסגר בלי מיזוג.",
                 "timedOut": "ה-Fork שלך לוקח יותר מ-15 דקות.",
@@ -10989,10 +10989,10 @@
                 "retryLimit": "השתמשת בכל 3 הניסיונות החוזרים לשעה זו. נסה שוב מאוחר יותר.",
                 "retryFailed": "לא ניתן היה להתחיל ניסיון נוסף. נסה שוב.",
                 "failedReasons": {
-                    "works_yml_unparseable": ".works/works.yml בענף ברירת המחדל אינו YAML תקין. תקן או הסר את הקובץ, ואז נסה שוב.",
-                    "works_yml_not_writable": "Ever Works לא הצליח לעדכן את .works/works.yml בלי לכתוב מחדש את כל הקובץ, ולכן השאיר אותו כפי שהוא. הפעילות של ה-Work הזה מציינת את השינוי שיש לבצע ידנית: בצע אותו בקובץ, ואז נסה שוב.",
-                    "works_yml_other_kind": ".works/works.yml כבר מצהיר על סוג אחר של Work. הגדר kind: app או הסר את הקובץ, ואז נסה שוב.",
-                    "push_rejected": "GitHub המשיך לדחות את ה-commit שמוסיף את .works/works.yml.",
+                    "works_yml_unparseable": "‎.works/works.yml‎ בענף ברירת המחדל אינו YAML תקין. תקן או הסר את הקובץ, ואז נסה שוב.",
+                    "works_yml_not_writable": "Ever Works לא הצליח לעדכן את ‎.works/works.yml‎ בלי לכתוב מחדש את כל הקובץ, ולכן השאיר אותו כפי שהוא. הפעילות של ה-Work הזה מציינת את השינוי שיש לבצע ידנית: בצע אותו בקובץ, ואז נסה שוב.",
+                    "works_yml_other_kind": "‎.works/works.yml‎ כבר מצהיר על סוג אחר של Work. הגדר kind: app או הסר את הקובץ, ואז נסה שוב.",
+                    "push_rejected": "GitHub המשיך לדחות את ה-commit שמוסיף את ‎.works/works.yml‎.",
                     "provider_unsupported": "לא ניתן להגדיר אוטומטית את ספק ה-Git של מאגר זה.",
                     "too_large_for_private_copy": "המאגר גדול מדי לעותק פרטי. צור Fork במקום זאת.",
                     "uses_lfs": "המאגר משתמש ב-Git LFS, שעותק פרטי אינו יכול להעביר. צור Fork במקום זאת.",
@@ -11145,11 +11145,11 @@
                     },
                     "diskFull": {
                         "title": "נגמר שטח הדיסק",
-                        "suggestion": "הפעל את \"פנה את הדיסק של ה-runner לפני הבנייה\" בהגדרות הבנייה, או צמצם את הקשר הבנייה באמצעות קובץ .dockerignore."
+                        "suggestion": "הפעל את \"פנה את הדיסק של ה-runner לפני הבנייה\" בהגדרות הבנייה, או צמצם את הקשר הבנייה באמצעות קובץ ‎.dockerignore‎."
                     },
                     "dockerfileError": {
                         "title": "ה-Dockerfile נכשל בשלב {step} מתוך {total}",
-                        "suggestion": "השלב שנכשל היה: {command}. תקן אותו ב-{dockerfile} ובצע push, או בקש מסוכן לתקן אותו."
+                        "suggestion": "השלב שנכשל היה: ‎{command}‎. תקן אותו ב-{dockerfile} ובצע push, או בקש מסוכן לתקן אותו."
                     },
                     "dependencyDownloadFailed": {
                         "title": "לא ניתן היה להוריד תלויות",
@@ -12394,7 +12394,7 @@
                     "description": "משוך עדכונים אוטומטית ממאגר המקור."
                 },
                 "worksConfigRestore": {
-                    "title": "שחזר הגדרות .works/works.yml",
+                    "title": "שחזר הגדרות ‎.works/works.yml‎",
                     "description": "החל ספק AI, מודל, לוח זמנים ומאגרים קשורים ממאגר זה."
                 },
                 "sourceMethod": {
@@ -12414,7 +12414,7 @@
                     "title": "פורמטי מאגרים נתמכים",
                     "dataRepo": {
                         "title": "מאגר נתונים",
-                        "description": "מאגרים עם .works/works.yml ומבנה תיקיית data/"
+                        "description": "מאגרים עם ‎.works/works.yml‎ ומבנה תיקיית data/"
                     },
                     "awesomeReadme": {
                         "title": "רשימת Awesome",
@@ -12433,7 +12433,7 @@
                 "badges": {
                     "dataRepo": "מאגר נתונים",
                     "awesomeReadme": "רשימת Awesome",
-                    "worksConfig": ".works/works.yml"
+                    "worksConfig": "‎.works/works.yml‎"
                 },
                 "preview": {
                     "items": "פריטים",
@@ -12549,7 +12549,7 @@
                     "linkRepos": "קשר מאגרים"
                 },
                 "detectionFailed": "לא הצלחנו לזהות את הפורמט אוטומטית. נא בחר כיצד לייבא מאגר זה.",
-                "detectionFailedMissingConfig": "לא נמצאה תצורה נתמכת. הוסף .works/works.yml למאגר, או בחר בפורמט ייבוא ידני למטה.",
+                "detectionFailedMissingConfig": "לא נמצאה תצורה נתמכת. הוסף ‎.works/works.yml‎ למאגר, או בחר בפורמט ייבוא ידני למטה.",
                 "errors": {
                     "urlRequired": "נא הזן URL מאגר GitHub",
                     "unsupportedFormat": "פורמט מאגר זה לא נתמך. נא השתמש בפורמט מאגר נתונים או רשימת Awesome.",
@@ -12662,10 +12662,10 @@
                 "ownerNotChecked": "לא נבדק לאיתור Fork קיים",
                 "existingFork": "כבר יש לך Fork: {fullName}. Ever Works ישתמש בו.",
                 "privateCopyTradeOff": "עותק פרטי אינו מקושר למקור ב-GitHub, ולכן אינו יכול לפתוח pull requests לפרויקט המקורי. שינויים מה-upstream מגיעים כ-pull requests בעותק שלך.",
-                "linkSetupNote": "Ever Works פותח pull request שמוסיף קובץ אחד, .works/works.yml. מזג אותו כדי לסיים.",
-                "existingForkSetupNote": "Ever Works לא יצר את ה-Fork הזה, ולכן הוא פותח pull request שמוסיף את .works/works.yml.",
-                "linkSetupNoteBlueprint": "Ever Works פותח pull request שמוסיף את .works/works.yml ואת קובצי ה-Blueprint. מזג אותו כדי לסיים.",
-                "existingForkSetupNoteBlueprint": "Ever Works לא יצר את ה-Fork הזה, ולכן הוא פותח pull request שמוסיף את .works/works.yml ואת קובצי ה-Blueprint.",
+                "linkSetupNote": "Ever Works פותח pull request שמוסיף קובץ אחד, ‎.works/works.yml‎. מזג אותו כדי לסיים.",
+                "existingForkSetupNote": "Ever Works לא יצר את ה-Fork הזה, ולכן הוא פותח pull request שמוסיף את ‎.works/works.yml‎.",
+                "linkSetupNoteBlueprint": "Ever Works פותח pull request שמוסיף את ‎.works/works.yml‎ ואת קובצי ה-Blueprint. מזג אותו כדי לסיים.",
+                "existingForkSetupNoteBlueprint": "Ever Works לא יצר את ה-Fork הזה, ולכן הוא פותח pull request שמוסיף את ‎.works/works.yml‎ ואת קובצי ה-Blueprint.",
                 "promptsTitle": "ערכים שהאפליקציה הזו צריכה",
                 "promptHint": "ה-Blueprint {name} מבקש את הערכים האלה. תוכל לשנות אותם מאוחר יותר בהגדרות.",
                 "promptRequired": "חובה",
@@ -13489,7 +13489,7 @@
                 "unavailable": "החיפוש אינו זמין",
                 "configure": "הגדר ספק חיפוש",
                 "noResults": "לא נמצאו תוצאות",
-                "moreResults": "{count, plural, one {+# תוצאה נוספת} two {+# תוצאות נוספות} other {+# תוצאות נוספות}}"
+                "moreResults": "{count, plural, one {‎+# תוצאה נוספת} two {‎+# תוצאות נוספות} other {‎+# תוצאות נוספות}}"
             },
             "inCanvas": "בקנבס",
             "stats": {
@@ -16225,7 +16225,7 @@
                 "inboundSecret": {
                     "postmark": "הגדר את השדה \"Inbound webhook secret\" בתוסף Postmark (הגדרות ← תוספים) ורשום איתו את כתובת ה-URL כאימות Basic: https://postmark:'<'secret>@…",
                     "mailgun": "הגדר את השדה \"Webhook signing key\" בתוסף Mailgun (הגדרות ← תוספים) והפנה את forward() של נתיב ב-Mailgun לכתובת ה-URL.",
-                    "everEmailRouter": "השתמש בכתובת בדומיין של הנתב: @ever.email, אלא אם המפעיל הגדיר EVER_EMAIL_DOMAIN (בעלים אחד לכל תיבת דואר). הנתב המשותף כבר שולח לכתובת ה-URL הזו ברגע שהמפעיל מגדיר EVER_EMAIL_ROUTER_SECRET; אין צורך לרשום דבר בעצמך."
+                    "everEmailRouter": "השתמש בכתובת בדומיין של הנתב: ‎@ever.email‎, אלא אם המפעיל הגדיר EVER_EMAIL_DOMAIN (בעלים אחד לכל תיבת דואר). הנתב המשותף כבר שולח לכתובת ה-URL הזו ברגע שהמפעיל מגדיר EVER_EMAIL_ROUTER_SECRET; אין צורך לרשום דבר בעצמך."
                 },
                 "invalidAddress": "הזן כתובת דואר אלקטרוני תקינה.",
                 "added": "<strong>{address}</strong> נוספה.",
@@ -16270,7 +16270,7 @@
                 "event": "אירוע",
                 "inApp": "באפליקציה",
                 "email": "אימייל",
-                "overflow": "+{count} נוספים",
+                "overflow": "‎+{count} נוספים",
                 "emailUnverified": "לא אומת",
                 "verifyEmail": "אימות עכשיו ←",
                 "emailNotConfigured": "לא מוגדר בסביבת העבודה הזו",
@@ -16963,10 +16963,10 @@
             "gitLine": {
                 "detached": "HEAD מנותק",
                 "worktree": "worktree",
-                "changes": "+{added} −{removed} · {files, plural, one {קובץ אחד} two {שני קבצים} other {# קבצים}}",
-                "ahead": "↑{count}",
+                "changes": "‎+{added} −{removed}‏ · {files, plural, one {קובץ אחד} two {שני קבצים} other {# קבצים}}",
+                "ahead": "‎↑{count}",
                 "aheadTitle": "{count, plural, one {קומיט אחד שעוד לא נמצא} two {שני קומיטים שעוד לא נמצאים} other {# קומיטים שעוד לא נמצאים}} במאגר המרוחק",
-                "behind": "↓{count}",
+                "behind": "‎↓{count}",
                 "behindTitle": "{count, plural, one {קומיט אחד שנמצא} two {שני קומיטים שנמצאים} other {# קומיטים שנמצאים}} במאגר המרוחק ולא כאן",
                 "uncommitted": "● {count} ללא קומיט",
                 "clean": "✓ נקי",
@@ -17207,7 +17207,7 @@
             "gpuNone": "אין GPU",
             "gpuUsage": "{util}% בשימוש",
             "gpuMemory": "{used} מתוך {total}",
-            "gpuMore": "+{count} נוספים",
+            "gpuMore": "‎+{count} נוספים",
             "loadCores": "{count, plural, one {ליבה אחת} two {שתי ליבות} other {# ליבות}}",
             "servicesFailed": "{count, plural, =0 {אף שירות לא נכשל} one {שירות אחד נכשל} two {שני שירותים נכשלו} other {# שירותים נכשלו}}",
             "notReported": "—",
@@ -17345,7 +17345,7 @@
             },
             "bytes": "{bytes} בחיבור הזה",
             "missing": "כבוי: ‎{flags}‎",
-            "missingTooltip": "כדי להפעיל, הריצו את הפקודה הזו ב-{name}: ‎{command}‎",
+            "missingTooltip": "כדי להפעיל, הריצו את הפקודה הזו ב-{name}‏: ‎{command}‎",
             "since": "מחובר מאז {time}"
         },
         "consents": {
@@ -18373,7 +18373,7 @@
                 "tryAgain": "נסה שוב"
             },
             "preview": {
-                "title": "תצוגה מקדימה · {name} · ‎:{port} · פרופיל התצוגה המקדימה",
+                "title": "תצוגה מקדימה · {name}‏ · ‎:{port} · פרופיל התצוגה המקדימה",
                 "live": "שידור חי",
                 "refresh": "רענן את התמונה",
                 "close": "סגור את התצוגה המקדימה",
@@ -19094,7 +19094,7 @@
                     "title": "{name} אינו מחובר כרגע",
                     "body": "הוא מתחבר מחדש בעצמו; נסו שוב בעוד רגע."
                 },
-                "settingsOn": "ב-{name}: ‎{path}‎ ← אשרו את ever-works-screen.",
+                "settingsOn": "ב-{name}‏: ‎{path}‎ ← אשרו את ever-works-screen.",
                 "browserStill": "עדיין אפשר לצפות בדפדפן של הסוכן במחשב הזה.",
                 "copy": "העתק",
                 "copied": "הועתק",

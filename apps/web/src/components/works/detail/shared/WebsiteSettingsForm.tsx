@@ -1136,6 +1136,7 @@ function MenuLinkList({
                                 className="flex-1"
                             />
                             <Input
+                                dir="ltr"
                                 placeholder={tSettings('sections.customMenu.pathPlaceholder')}
                                 value={item.path}
                                 onChange={(e) =>

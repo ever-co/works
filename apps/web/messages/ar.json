@@ -574,7 +574,7 @@
                         "connectedButton": "متصل على آلة الخلفية",
                         "notInstalled": "Codex CLI غير مثبت على آلة الخلفية.",
                         "codeLabel": "رمز الجهاز",
-                        "pathLabel": "ملف المصادقة: {path}",
+                        "pathLabel": "ملف المصادقة: ‎{path}‎",
                         "error": "فشل في قراءة حالة مصادقة Codex CLI."
                     }
                 },
@@ -1642,7 +1642,7 @@
                 "superseded": "تم استبدال {count}",
                 "promotedHeading": "مُرقّى",
                 "supersededHeading": "مُستبدَل",
-                "more": "+{count} أخرى",
+                "more": "‎+{count} أخرى",
                 "apply": "تطبيق",
                 "cancel": "إلغاء",
                 "applied": "تم الدمج: {promoted} مُرقّى، {synthesized} مُلخّص، {superseded} مُستبدَل",
@@ -2993,7 +2993,7 @@
                 "conversation": "المحادثة",
                 "noMessages": "لا توجد رسائل بعد.",
                 "post": "نشر",
-                "draftPlaceholder": "اكتب رسالة. استخدم @agent-slug لإخطار وكيل.",
+                "draftPlaceholder": "اكتب رسالة. استخدم ‎@agent-slug‎ لإخطار وكيل.",
                 "attachments": "المرفقات",
                 "fileCount": "{count, plural, zero {# ملف} one {ملف واحد} two {ملفان} few {# ملفات} many {# ملفًا} other {# ملف}}",
                 "dropFiles": "اسحب وأفلت ملفًا هنا أو",
@@ -3800,7 +3800,7 @@
                 "readinessLabel": "الحالة",
                 "readinessAny": "أي حالة",
                 "tagsLabel": "الوسوم:",
-                "tagsMore": "+{count} إضافية",
+                "tagsMore": "‎+{count} إضافية",
                 "tagsSearchPlaceholder": "ابحث عن وسم",
                 "tagsSearchLabel": "ابحث عن وسم",
                 "tagsNoMatch": "لا توجد وسوم مطابقة.",
@@ -5306,7 +5306,7 @@
                 "agentsLabel": "الوكلاء:",
                 "kindsLabel": "الأنواع:",
                 "allAgents": "الكل",
-                "moreAgents": "+{count} آخرون",
+                "moreAgents": "‎+{count} آخرون",
                 "onlyFailed": "الفاشلة فقط",
                 "failedInView": "{count, plural, zero {لا حالات فشل} one {حالة فشل واحدة} two {حالتا فشل} few {# حالات فشل} many {# حالة فشل} other {# حالة فشل}} ضمن ما تم تحميله",
                 "clearFilters": "مسح الفلاتر",
@@ -6189,7 +6189,7 @@
                     "comingSoon": "المدفوعات قادمة قريبًا",
                     "comingSoonBody": "شحن الرصيد بالبطاقة غير متاح بعد في هذا النشر. لا يزال رصيدك يتتبع المنح والاستخدام.",
                     "packPrice": "{price} لمرة واحدة",
-                    "packBonus": "مكافأة +{percent}%",
+                    "packBonus": "مكافأة ‎+{percent}%",
                     "redirecting": "جارٍ إعادة التوجيه…",
                     "checkoutError": "تعذّر بدء عملية الدفع"
                 },
@@ -6708,7 +6708,7 @@
                 "lifecycle": {
                     "title": "الخدمة الخلفية وأدوات CLI للنماذج",
                     "upgradeRequired": "يلزم الترقية",
-                    "upgradeRequiredHint": "تشغّل هذه الآلة الإصدار {version}، وهو أقل من الحد الأدنى للمنصة {minimum}. تواصل الإبلاغ وتُنهي العمل الذي تحجزه، لكن لا يُعرض عليها أي عمل جديد حتى تتم ترقيتها. على تلك الآلة شغّل {command} (أو، لعقدة مبنية من نسخة monorepo، اسحب التحديثات وشغّل pnpm build:node)، ثم أعد تشغيل خدمة العقدة.",
+                    "upgradeRequiredHint": "تشغّل هذه الآلة الإصدار {version}، وهو أقل من الحد الأدنى للمنصة {minimum}. تواصل الإبلاغ وتُنهي العمل الذي تحجزه، لكن لا يُعرض عليها أي عمل جديد حتى تتم ترقيتها. على تلك الآلة شغّل ‎{command}‎ (أو، لعقدة مبنية من نسخة monorepo، اسحب التحديثات وشغّل pnpm build:node)، ثم أعد تشغيل خدمة العقدة.",
                     "minimum": "الخدمة الخلفية {version} · الحد الأدنى للمنصة {minimum}",
                     "cliVersions": "أدوات CLI بإصدار مثبّت: {list}",
                     "cliVersionsNone": "لا توجد أداة CLI لنموذج بإصدار مثبّت على هذه الآلة.",
@@ -6950,10 +6950,10 @@
                     "pipPackages": "حزم Python (pip)",
                     "pipPackagesHelper": "مواصفة متطلّب pip واحدة في كل سطر، مثل pandas>=2.0,<3.0 (قد تحتوي المواصفة نفسها على فاصلة).",
                     "npmPackages": "حزم Node (npm)",
-                    "npmPackagesHelper": "مواصفة حزمة npm واحدة في كل سطر، مثل @scope/pkg@^1.2.0.",
+                    "npmPackagesHelper": "مواصفة حزمة npm واحدة في كل سطر، مثل ‎@scope/pkg@^1.2.0‎.",
                     "networking": "الشبكة",
                     "allowedHosts": "المضيفون المسموح بهم",
-                    "allowedHostsHelper": "مضيف واحد في كل سطر (أو مفصولة بفواصل). يُسمح بحرف بدل واحد *. في البداية، مثل *.example.com.",
+                    "allowedHostsHelper": "مضيف واحد في كل سطر (أو مفصولة بفواصل). يُسمح بحرف بدل واحد *. في البداية، مثل ‎*.example.com‎.",
                     "allowPackageManagers": "السماح بمديري الحزم",
                     "allowPackageManagersHelper": "أبقِ سجلات مديري الحزم قابلة للوصول حتى مع الشبكة المحدودة."
                 },
@@ -7752,7 +7752,7 @@
         },
         "soon": {
             "title": "قادم قريبًا",
-            "more": "+{n} إضافية",
+            "more": "‎+{n} إضافية",
             "source": {
                 "work": "Work",
                 "mission": "مبادرة",
@@ -7880,7 +7880,7 @@
             "appProvisioning": {
                 "title": "التجهيز",
                 "headline": {
-                    "notStarted": "لم يُجهَّز بعد. يفحص التجهيز المستودع ويكتب مواصفات التطبيق الخاصة به (.works/works.yml) عبر طلب سحب.",
+                    "notStarted": "لم يُجهَّز بعد. يفحص التجهيز المستودع ويكتب مواصفات التطبيق الخاصة به (‎.works/works.yml‎) عبر طلب سحب.",
                     "blueprintSpec": "غير مطلوب: تأتي مواصفات هذا التطبيق من الـ Blueprint الخاص به.",
                     "autoProvisionOff": "لم يبدأ: كان التجهيز التلقائي متوقفًا عند إنشاء هذا الـ App Work.",
                     "awaitingOwner": "بانتظار أن يبدأه مالك الـ Work.",
@@ -7924,7 +7924,7 @@
                     "back": "رجوع",
                     "start": {
                         "title": "هل تريد تجهيز هذا الـ App Work؟",
-                        "description": "يفحص وكيل المستودع ويفتح طلب سحب لا يكتب سوى .works/works.yml و.works/overlay/. لا يتغير أي شيء آخر في المستودع، ولا يُدمج أي شيء من دونك.",
+                        "description": "يفحص وكيل المستودع ويفتح طلب سحب لا يكتب سوى ‎.works/works.yml‎ و‎.works/overlay/‎. لا يتغير أي شيء آخر في المستودع، ولا يُدمج أي شيء من دونك.",
                         "confirm": "تجهيز"
                     },
                     "restart": {
@@ -7975,7 +7975,7 @@
                 "activatedToast": "تم تفعيل الوكيل",
                 "statusUpdateFailed": "تعذر تحديث الحالة",
                 "newAgent": "وكيل جديد",
-                "moreAgents": "+{count} أخرى",
+                "moreAgents": "‎+{count} أخرى",
                 "assignExisting": "تعيين وكيل موجود",
                 "assignTitle": "تعيين وكيل لهذا الـ Work",
                 "assignSubtitle": "عيّن لهذا الـ Work وكيلاً لديك بالفعل بدلاً من إنشاء وكيل آخر.",
@@ -8687,7 +8687,7 @@
                 "editDisplay": "تعديل العرض",
                 "editDisplayDescription": "تبديل حالة المميز وتعيين ترتيب العرض.",
                 "editContent": "تعديل المحتوى",
-                "editContentDescription": "تعديل الجسم المفصل لـ Markdown لهذا العنصر. يُكتب إلى '<slug>'.md في مستودع البيانات.",
+                "editContentDescription": "تعديل الجسم المفصل لـ Markdown لهذا العنصر. يُكتب إلى ‎'<slug>'.md‎ في مستودع البيانات.",
                 "editContentSuccess": "تم تحديث محتوى العنصر.",
                 "editContentFailed": "فشل تحديث محتوى العنصر.",
                 "editContentError": "حدث خطأ أثناء تحديث محتوى العنصر.",
@@ -9172,14 +9172,14 @@
                     "tooLarge": "هذا التغيير أكبر من أن يُقترح على المصدر الأصلي (الأسطر المتغيّرة: {lines}، الحد: {limit}). قسّمه أولًا إلى مهام أصغر.",
                     "rateLimited": "يمكنك فتح {count, plural, zero {# طلب سحب} one {طلب سحب واحد} two {طلبَي سحب} few {# طلبات سحب} many {# طلب سحب} other {# طلب سحب}} يوميًا على {upstream}. الطلب التالي متاح في {time}.",
                     "doesNotPort": "يعتمد هذا التغيير على تخصيصات في نسختك المتفرعة لا توجد في {upstream}.",
-                    "checksRed": "فشل أحد الفحوصات التي يوثّقها {upstream}: {command}.",
+                    "checksRed": "فشل أحد الفحوصات التي يوثّقها {upstream}‏: ‎{command}‎.",
                     "tooManyExtraFiles": "يمسّ التغيير المُحضَّر ملفات أكثر مما يمسّه التغيير الأصلي.",
                     "connectionScope": "يحتاج اتصالك مع GitHub إلى إذن لفتح طلبات السحب. أعد ربط GitHub.",
                     "notForkPusher": "لا يمكن الاقتراح على المصدر الأصلي إلا لمن يستطيع حسابه على GitHub الدفع (push) إلى {fork}.",
                     "notFork": "لا يمكن اقتراح التغييرات على المصدر الأصلي إلا من نسخة متفرعة. هذا الـ App Work مرتبط مع {upstream} وليس نسخة متفرعة منه.",
                     "disabled": "طلبات السحب إلى المصدر الأصلي معطّلة في مساحة العمل هذه. يمكن للمسؤول تفعيلها.",
                     "sourceNotMerged": "يجب دمج هذا التغيير في نسختك المتفرعة قبل أن يمكن اقتراحه على المصدر الأصلي.",
-                    "excludedPath": "يمسّ هذا التغيير {path}، وهو ما يطلب {upstream} من المساهمين عدم تغييره.",
+                    "excludedPath": "يمسّ هذا التغيير ‎{path}‎، وهو ما يطلب {upstream} من المساهمين عدم تغييره.",
                     "secretDetected": "يبدو أن في هذا التغيير سرًّا. أزِله قبل اقتراح التغيير على المصدر الأصلي.",
                     "notSingleCommit": "يتطلب الاقتراح على المصدر الأصلي commit واحدًا فقط، وفي هذا التغيير: {count, plural, zero {# commit} one {# commit} two {# commits} few {# commits} many {# commit} other {# commit}}.",
                     "fingerprintMismatch": "لم يعد هذا هو التغيير الذي تمت الموافقة عليه. راجعه ووافق عليه من جديد.",
@@ -9313,7 +9313,7 @@
                     "statusInvalidNothing": "لا يمكن بناء أو نشر أي شيء حتى يتم إصلاح الأخطاء.",
                     "statusMissing": "لا توجد مواصفات تطبيق بعد.",
                     "statusMissingBody": "قم بتطبيق مخطط أو دع موفر التطبيق يكتب واحدًا.",
-                    "statusUnreadable": "لم نتمكن من قراءة .works/works.yml من {branch}.",
+                    "statusUnreadable": "لم نتمكن من قراءة ‎.works/works.yml‎ من {branch}.",
                     "statusUnreadableBody": "سنحاول مرة أخرى عند الدفع التالي، أو يمكنك إعادة التحقق الآن.",
                     "statusChecking": "جارٍ التحقق من مواصفات التطبيق…",
                     "recheck": "إعادة التحقق الآن",
@@ -9405,7 +9405,7 @@
                         "imageNotPinned": "الصورة `{image}` مثبتة بالوسم فقط؛ يمكن نقل الوسم.",
                         "advisoryCheck": "`{check}` هو `required: false`، لذا لا يتحقق من شيء.",
                         "scheduleTooFrequent": "`upstreamSync.schedule` ينفذ كل {minutes} دقيقة.",
-                        "pathOutsideRepository": "`{path}` ليس مسارًا نسبيًا للمستودع.",
+                        "pathOutsideRepository": "`‎{path}‎` ليس مسارًا نسبيًا للمستودع.",
                         "reservedEnvName": "`{entry}` يستخدم البادئة المحجوزة `{prefix}`.",
                         "licenseDeclaredMismatch": "`license.class` هو `{declared}` لكن `{spdx}` يصنفه كـ `{registry}`.",
                         "keypairFormatUnsupported": "`{entry}` يطلب تنسيق مفتاح خام `{type}` لا يوجد له نموذج.",
@@ -9572,7 +9572,7 @@
                 "syncUpdateFailed": "فشل في تحديث إعدادات المزامنة",
                 "syncDisabled": "المزامنة معطلة",
                 "worksConfig": {
-                    "imported": "مستورد من .works/works.yml",
+                    "imported": "مستورد من ‎.works/works.yml‎",
                     "applied": "مُطبق: {value}",
                     "enabled": "مُفعّل",
                     "disabled": "مُعطّل",
@@ -9589,7 +9589,7 @@
                         "dataRepo": "مستودع البيانات",
                         "awesomeReadme": "ملف README الرائع",
                         "linkExisting": "مستودعات موجودة مرتبطة",
-                        "worksConfig": ".works/works.yml"
+                        "worksConfig": "‎.works/works.yml‎"
                     }
                 },
                 "generalSettings": "الإعدادات العامة",
@@ -9879,7 +9879,7 @@
                     "modes": {
                         "pull": {
                             "label": "السحب",
-                            "description": "تجلب المنصة البيانات من الموقع المنشور عند الطلب باستخدام سر HMAC خاص بكل Work. يتطلب أن يوفّر القالب نقطة النهاية `/_platform/events`."
+                            "description": "تجلب المنصة البيانات من الموقع المنشور عند الطلب باستخدام سر HMAC خاص بكل Work. يتطلب أن يوفّر القالب نقطة النهاية `‎/_platform/events‎`."
                         },
                         "push": {
                             "label": "الدفع",
@@ -10411,7 +10411,7 @@
                     },
                     "ai": {
                         "title": "وكيل مساحة العمل",
-                        "empty": "ستظهر هنا المحادثة مع وكيل مساحة العمل. استخدم @kb:path لتستند الردود إلى مستند."
+                        "empty": "ستظهر هنا المحادثة مع وكيل مساحة العمل. استخدم ‎@kb:path‎ لتستند الردود إلى مستند."
                     }
                 },
                 "classes": {
@@ -10769,8 +10769,8 @@
                         "renameTitle": "إعادة تسمية المستند",
                         "renameDescription": "امنحه مسارًا جديدًا. تُحدَّث الروابط إليه في مستندات هذا الـ Work الأخرى لتتوافق معه.",
                         "renamePathLabel": "المسار",
-                        "renamePathHint": "مجلد فئة واسم ملف ينتهي بـ .md، مثل brand/voice.md",
-                        "renameInvalidPath": "استخدم مجلد فئة واسم ملف ينتهي بـ .md، يحتوي على أحرف وأرقام وشرطات وشرطات سفلية ونقاط فقط (مثل brand/voice.md).",
+                        "renamePathHint": "مجلد فئة واسم ملف ينتهي بـ ‎.md‎، مثل brand/voice.md",
+                        "renameInvalidPath": "استخدم مجلد فئة واسم ملف ينتهي بـ ‎.md‎، يحتوي على أحرف وأرقام وشرطات وشرطات سفلية ونقاط فقط (مثل brand/voice.md).",
                         "renamePathTaken": "يوجد مستند آخر في هذا المسار بالفعل.",
                         "renameLinkedFromLocked": "توجد مستندات مقفلة ترتبط بهذا المستند. ألغِ قفلها أولًا حتى يمكن تحديث روابطها.",
                         "renameOrgDocumentPath": "هذا المسار يخص مستندًا يرثه هذا الـ Work من منظمته. إعادة التسمية إليه أو منه غير مدعومة.",
@@ -10972,9 +10972,9 @@
                     "copyTitle": "جارٍ تجهيز نسختك الخاصة",
                     "copyBody": "جارٍ نسخ {upstream} إلى {fullName}. تستغرق المستودعات الأكبر وقتًا أطول.",
                     "linkTitle": "جارٍ إنهاء الإعداد",
-                    "linkBody": "جارٍ فتح طلب سحب يضيف .works/works.yml إلى {fullName}.",
+                    "linkBody": "جارٍ فتح طلب سحب يضيف ‎.works/works.yml‎ إلى {fullName}.",
                     "blueprintTitle": "جارٍ تطبيق الـBlueprint ‏{name}",
-                    "blueprintBody": "يجهّز Ever Works الـ App Work الخاص بك، وسيكتب الملف .works/works.yml مع ملفات الـ Blueprint."
+                    "blueprintBody": "يجهّز Ever Works الـ App Work الخاص بك، وسيكتب الملف ‎.works/works.yml‎ مع ملفات الـ Blueprint."
                 },
                 "setupPrClosed": "أُغلق طلب سحب الإعداد دون دمجه.",
                 "timedOut": "تستغرق نسختك المتفرعة أكثر من 15 دقيقة.",
@@ -10989,10 +10989,10 @@
                 "retryLimit": "استنفدت المحاولات الثلاث المتاحة لهذه الساعة. حاول مرة أخرى لاحقًا.",
                 "retryFailed": "تعذّر بدء محاولة أخرى. حاول مرة أخرى.",
                 "failedReasons": {
-                    "works_yml_unparseable": "الملف .works/works.yml في الفرع الافتراضي ليس YAML صالحًا. أصلح الملف أو احذفه، ثم حاول مرة أخرى.",
-                    "works_yml_not_writable": "تعذّر على Ever Works تحديث الملف .works/works.yml دون إعادة كتابته بالكامل، لذا تركه كما هو. يذكر النشاط في هذا الـ Work التغيير الذي يجب إجراؤه يدويًا: أجرِه في الملف، ثم حاول مرة أخرى.",
-                    "works_yml_other_kind": "يُعلن الملف .works/works.yml بالفعل عن نوع مختلف من الـ Works. اضبط kind: app أو احذف الملف، ثم حاول مرة أخرى.",
-                    "push_rejected": "واصل GitHub رفض الـcommit الذي يضيف .works/works.yml.",
+                    "works_yml_unparseable": "الملف ‎.works/works.yml‎ في الفرع الافتراضي ليس YAML صالحًا. أصلح الملف أو احذفه، ثم حاول مرة أخرى.",
+                    "works_yml_not_writable": "تعذّر على Ever Works تحديث الملف ‎.works/works.yml‎ دون إعادة كتابته بالكامل، لذا تركه كما هو. يذكر النشاط في هذا الـ Work التغيير الذي يجب إجراؤه يدويًا: أجرِه في الملف، ثم حاول مرة أخرى.",
+                    "works_yml_other_kind": "يُعلن الملف ‎.works/works.yml‎ بالفعل عن نوع مختلف من الـ Works. اضبط kind: app أو احذف الملف، ثم حاول مرة أخرى.",
+                    "push_rejected": "واصل GitHub رفض الـcommit الذي يضيف ‎.works/works.yml‎.",
                     "provider_unsupported": "لا يمكن إعداد مزوّد Git الخاص بهذا المستودع تلقائيًا.",
                     "too_large_for_private_copy": "المستودع كبير جدًا على النسخة الخاصة. أنشئ نسخة متفرعة بدلًا من ذلك.",
                     "uses_lfs": "يستخدم المستودع Git LFS، الذي لا يمكن للنسخة الخاصة نقله. أنشئ نسخة متفرعة بدلًا من ذلك.",
@@ -11145,11 +11145,11 @@
                     },
                     "diskFull": {
                         "title": "نفدت مساحة القرص",
-                        "suggestion": "فعّل «استعادة قرص المشغّل قبل البناء» في إعدادات البناء، أو صغّر سياق البناء باستخدام ملف .dockerignore."
+                        "suggestion": "فعّل «استعادة قرص المشغّل قبل البناء» في إعدادات البناء، أو صغّر سياق البناء باستخدام ملف ‎.dockerignore‎."
                     },
                     "dockerfileError": {
                         "title": "فشل ملف Dockerfile في الخطوة {step} من {total}",
-                        "suggestion": "الخطوة الفاشلة كانت: {command}. أصلحها في {dockerfile} وادفع التغيير، أو اطلب من وكيل إصلاحها."
+                        "suggestion": "الخطوة الفاشلة كانت: ‎{command}‎. أصلحها في {dockerfile} وادفع التغيير، أو اطلب من وكيل إصلاحها."
                     },
                     "dependencyDownloadFailed": {
                         "title": "تعذّر تنزيل التبعيات",
@@ -12394,7 +12394,7 @@
                     "description": "سحب التحديثات تلقائيًا من المستودع المصدر."
                 },
                 "worksConfigRestore": {
-                    "title": "استعادة إعدادات .works/works.yml",
+                    "title": "استعادة إعدادات ‎.works/works.yml‎",
                     "description": "تطبيق مزود الذكاء الاصطناعي والنموذج والجدولة والمستودعات المرتبطة من هذا المستودع."
                 },
                 "sourceMethod": {
@@ -12414,7 +12414,7 @@
                     "title": "صيغ المستودعات المدعومة",
                     "dataRepo": {
                         "title": "مستودع بيانات",
-                        "description": "مستودعات مع .works/works.yml وهيكل مجلد data/"
+                        "description": "مستودعات مع ‎.works/works.yml‎ وهيكل مجلد data/"
                     },
                     "awesomeReadme": {
                         "title": "قائمة Awesome",
@@ -12433,7 +12433,7 @@
                 "badges": {
                     "dataRepo": "مستودع بيانات",
                     "awesomeReadme": "قائمة Awesome",
-                    "worksConfig": ".works/works.yml"
+                    "worksConfig": "‎.works/works.yml‎"
                 },
                 "preview": {
                     "items": "عناصر",
@@ -12549,7 +12549,7 @@
                     "linkRepos": "ربط المستودعات"
                 },
                 "detectionFailed": "لم نتمكن من كشف الصيغة تلقائيًا. يرجى اختيار كيفية استيراد هذا المستودع.",
-                "detectionFailedMissingConfig": "لم يتم العثور على تكوين مدعوم. أضف .works/works.yml إلى المستودع، أو اختر تنسيق استيراد يدوي أدناه.",
+                "detectionFailedMissingConfig": "لم يتم العثور على تكوين مدعوم. أضف ‎.works/works.yml‎ إلى المستودع، أو اختر تنسيق استيراد يدوي أدناه.",
                 "errors": {
                     "urlRequired": "يرجى إدخال رابط مستودع GitHub",
                     "unsupportedFormat": "صيغة هذا المستودع غير مدعومة. يرجى استخدام صيغة مستودع بيانات أو قائمة Awesome.",
@@ -12662,10 +12662,10 @@
                 "ownerNotChecked": "لم يُفحص بحثًا عن نسخة متفرعة موجودة",
                 "existingFork": "لديك بالفعل نسخة متفرعة: {fullName}. سيستخدمها Ever Works.",
                 "privateCopyTradeOff": "النسخة الخاصة غير مرتبطة بالأصل على GitHub، لذا لا يمكنها فتح طلبات سحب إلى المشروع الأصلي. تصل تغييرات المصدر الأصلي كطلبات سحب في نسختك.",
-                "linkSetupNote": "يفتح Ever Works طلب سحب يضيف ملفًا واحدًا هو .works/works.yml. ادمجه لإنهاء الإعداد.",
-                "existingForkSetupNote": "لم يُنشئ Ever Works هذه النسخة المتفرعة، لذا يفتح طلب سحب يضيف .works/works.yml.",
-                "linkSetupNoteBlueprint": "يفتح Ever Works طلب سحب يضيف .works/works.yml وملفات الـBlueprint. ادمجه لإنهاء الإعداد.",
-                "existingForkSetupNoteBlueprint": "لم يُنشئ Ever Works هذه النسخة المتفرعة، لذا يفتح طلب سحب يضيف .works/works.yml وملفات الـBlueprint.",
+                "linkSetupNote": "يفتح Ever Works طلب سحب يضيف ملفًا واحدًا هو ‎.works/works.yml‎. ادمجه لإنهاء الإعداد.",
+                "existingForkSetupNote": "لم يُنشئ Ever Works هذه النسخة المتفرعة، لذا يفتح طلب سحب يضيف ‎.works/works.yml‎.",
+                "linkSetupNoteBlueprint": "يفتح Ever Works طلب سحب يضيف ‎.works/works.yml‎ وملفات الـBlueprint. ادمجه لإنهاء الإعداد.",
+                "existingForkSetupNoteBlueprint": "لم يُنشئ Ever Works هذه النسخة المتفرعة، لذا يفتح طلب سحب يضيف ‎.works/works.yml‎ وملفات الـBlueprint.",
                 "promptsTitle": "القيم التي يحتاجها هذا التطبيق",
                 "promptHint": "يطلب الـBlueprint ‏{name} هذه القيم. يمكنك تغييرها لاحقًا في الإعدادات.",
                 "promptRequired": "مطلوب",
@@ -13489,7 +13489,7 @@
                 "unavailable": "البحث غير متاح",
                 "configure": "تكوين مزود البحث",
                 "noResults": "لم يتم العثور على نتائج",
-                "moreResults": "{count, plural, zero {+# نتيجة أخرى} one {+# نتيجة أخرى} two {+# نتيجتان أخريان} few {+# نتائج أخرى} many {+# نتيجة أخرى} other {+# نتيجة أخرى}}"
+                "moreResults": "{count, plural, zero {‎+# نتيجة أخرى} one {‎+# نتيجة أخرى} two {‎+# نتيجتان أخريان} few {‎+# نتائج أخرى} many {‎+# نتيجة أخرى} other {‎+# نتيجة أخرى}}"
             },
             "inCanvas": "في اللوحة",
             "stats": {
@@ -16225,7 +16225,7 @@
                 "inboundSecret": {
                     "postmark": "عيّن الحقل \"Inbound webhook secret\" في إضافة Postmark (الإعدادات ← الإضافات) وسجّل عنوان URL به كمصادقة Basic: https://postmark:'<'secret>@…",
                     "mailgun": "عيّن الحقل \"Webhook signing key\" في إضافة Mailgun (الإعدادات ← الإضافات) ووجّه forward() الخاص بمسار في Mailgun إلى عنوان URL.",
-                    "everEmailRouter": "استخدم عنوانًا على نطاق الموجّه: @ever.email ما لم يعيّن المشغّل EVER_EMAIL_DOMAIN (مالك واحد لكل صندوق بريد). يرسل الموجّه المشترك بالفعل إلى عنوان URL هذا بمجرد أن يعيّن المشغّل EVER_EMAIL_ROUTER_SECRET؛ لا يلزمك تسجيل أي شيء بنفسك."
+                    "everEmailRouter": "استخدم عنوانًا على نطاق الموجّه: ‎@ever.email‎ ما لم يعيّن المشغّل EVER_EMAIL_DOMAIN (مالك واحد لكل صندوق بريد). يرسل الموجّه المشترك بالفعل إلى عنوان URL هذا بمجرد أن يعيّن المشغّل EVER_EMAIL_ROUTER_SECRET؛ لا يلزمك تسجيل أي شيء بنفسك."
                 },
                 "invalidAddress": "أدخل عنوان بريد إلكتروني صالحًا.",
                 "added": "تمت إضافة <strong>{address}</strong>.",
@@ -16270,7 +16270,7 @@
                 "event": "الحدث",
                 "inApp": "داخل التطبيق",
                 "email": "البريد الإلكتروني",
-                "overflow": "+{count} أخرى",
+                "overflow": "‎+{count} أخرى",
                 "emailUnverified": "لم يتم التحقق منه",
                 "verifyEmail": "التحقق الآن ←",
                 "emailNotConfigured": "غير مُعدّ في مساحة العمل هذه",
@@ -16963,10 +16963,10 @@
             "gitLine": {
                 "detached": "HEAD منفصل",
                 "worktree": "worktree",
-                "changes": "+{added} −{removed} · {files, plural, zero {# ملف} one {ملف واحد} two {ملفان} few {# ملفات} many {# ملفًا} other {# ملف}}",
-                "ahead": "↑{count}",
+                "changes": "‎+{added} −{removed}‏ · {files, plural, zero {# ملف} one {ملف واحد} two {ملفان} few {# ملفات} many {# ملفًا} other {# ملف}}",
+                "ahead": "‎↑{count}",
                 "aheadTitle": "{count, plural, zero {# إيداع} one {إيداع واحد} two {إيداعان} few {# إيداعات} many {# إيداعًا} other {# إيداع}} بانتظار الدفع إلى المستودع البعيد",
-                "behind": "↓{count}",
+                "behind": "‎↓{count}",
                 "behindTitle": "{count, plural, zero {# إيداع} one {إيداع واحد} two {إيداعان} few {# إيداعات} many {# إيداعًا} other {# إيداع}} في المستودع البعيد فقط، وليس هنا",
                 "uncommitted": "● {count} غير مودعة",
                 "clean": "✓ نظيفة",
@@ -17207,7 +17207,7 @@
             "gpuNone": "لا يوجد معالج رسومات",
             "gpuUsage": "مشغول بنسبة {util}%",
             "gpuMemory": "{used} من {total}",
-            "gpuMore": "+{count} أخرى",
+            "gpuMore": "‎+{count} أخرى",
             "loadCores": "{count, plural, zero {# نواة} one {نواة واحدة} two {نواتان} few {# أنوية} many {# نواة} other {# نواة}}",
             "servicesFailed": "{count, plural, =0 {لم تفشل أي خدمة} zero {لم تفشل أي خدمة} one {فشلت خدمة واحدة} two {فشلت خدمتان} few {فشلت # خدمات} many {فشلت # خدمة} other {فشلت # خدمة}}",
             "notReported": "—",
@@ -17345,7 +17345,7 @@
             },
             "bytes": "{bytes} عبر هذا الاتصال",
             "missing": "غير مفعّل: ‎{flags}‎",
-            "missingTooltip": "للتفعيل، يُرجى تشغيل هذا الأمر على {name}: ‎{command}‎",
+            "missingTooltip": "للتفعيل، يُرجى تشغيل هذا الأمر على {name}‏: ‎{command}‎",
             "since": "متصل منذ {time}"
         },
         "consents": {
@@ -18373,7 +18373,7 @@
                 "tryAgain": "إعادة المحاولة"
             },
             "preview": {
-                "title": "معاينة · {name} · ‎:{port} · ملف تعريف المعاينة",
+                "title": "معاينة · {name}‏ · ‎:{port} · ملف تعريف المعاينة",
                 "live": "مباشر",
                 "refresh": "تحديث الصورة",
                 "close": "إغلاق المعاينة",
@@ -18883,7 +18883,7 @@
                 "dropHint": "أفلت الملفات هنا لرفعها إلى ‎{folder}‎"
             },
             "conflicts": {
-                "title": "عناصر موجودة بالفعل في ‎{folder}‎: {count} من {total}",
+                "title": "عناصر موجودة بالفعل في ‎{folder}‎‏: {count} من {total}",
                 "line": "{size} · عُدّل {when} على {node}",
                 "replace": "استبدال",
                 "skip": "تخطٍّ",
@@ -19094,7 +19094,7 @@
                     "title": "{name} غير متصل حاليًا",
                     "body": "يعاود الاتصال تلقائيًا؛ يُرجى إعادة المحاولة بعد لحظات."
                 },
-                "settingsOn": "على {name}: ‎{path}‎ ← السماح لـ ever-works-screen.",
+                "settingsOn": "على {name}‏: ‎{path}‎ ← السماح لـ ever-works-screen.",
                 "browserStill": "لا يزال بإمكانك مشاهدة متصفح الوكيل على هذا الحاسوب.",
                 "copy": "نسخ",
                 "copied": "تم النسخ",
