@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { landingTypeToWorkKind, readPromptHandoff, workKindLabel } from './prompt-handoff';
+import { englishTexts } from '@/lib/__tests__/english-texts';
+import { landingTypeToWorkKind, readPromptHandoff } from './prompt-handoff';
 
 const BASE = 'https://app.ever.works/onboarding';
 
@@ -87,7 +88,6 @@ describe('landingTypeToWorkKind', () => {
         const handoff = readPromptHandoff(`${BASE}#prompt=Handmade%20mugs&type=store`);
 
         expect(handoff).toEqual({ prompt: 'Handmade mugs', kind: 'store', cleanedHref: BASE });
-        expect(workKindLabel('store')).toBe('Store');
     });
 
     it('sends the Knowledge Base chip through the prompt hand-off as its kind', () => {
@@ -98,7 +98,6 @@ describe('landingTypeToWorkKind', () => {
             kind: 'knowledge-base',
             cleanedHref: BASE,
         });
-        expect(workKindLabel('knowledge-base')).toBe('Knowledge base');
     });
 
     it('leaves the kind to the platform default for chips without a generated kind', () => {
@@ -111,10 +110,13 @@ describe('landingTypeToWorkKind', () => {
     });
 });
 
-describe('workKindLabel', () => {
-    it('names the kind the way the home page did', () => {
-        expect(workKindLabel('directory')).toBe('Directory website');
-        expect(workKindLabel('landing-page')).toBe('Landing page');
-        expect(workKindLabel(undefined)).toBeUndefined();
+describe('the name of a kind of Work', () => {
+    const kindNames = englishTexts('onboarding.setup.kinds');
+
+    it('is the one the home page used', () => {
+        expect(kindNames('directory')).toBe('Directory website');
+        expect(kindNames('landing-page')).toBe('Landing page');
+        expect(kindNames('store')).toBe('Store');
+        expect(kindNames('knowledge-base')).toBe('Knowledge base');
     });
 });

@@ -826,6 +826,322 @@
                 "seedFailed": "スターターエージェントをセットアップできませんでした。もう一度お試しください。"
             },
             "skipHint": "任意です。答えたくない場合はスキップしてください。回答は提案の改善にのみ使用され、後から変更できます。"
+        },
+        "setup": {
+            "badge": "セットアップ",
+            "title": "Ever Works を始めましょう",
+            "subtitle": "ステップごとにご案内します。選択内容は、あとから「設定」でいつでも変更できます。",
+            "closeWizard": "ウィザードを閉じる",
+            "saveFailed": "セットアップの進行状況を保存できませんでした",
+            "footer": {
+                "back": "戻る",
+                "next": "次へ",
+                "finish": "完了",
+                "finishLater": "あとで完了",
+                "skipStep": "このステップをスキップ",
+                "skipForNow": "スキップ（あとで設定）",
+                "refresh": "更新",
+                "refreshStatus": "状態を更新",
+                "progress": "ステップ {current}/{total}"
+            },
+            "steps": {
+                "welcome": "ようこそ",
+                "ai-choice": "AI の選択",
+                "ai-config": "AI の設定",
+                "storage-choice": "Git ストレージ",
+                "storage-config": "ストレージの設定",
+                "db-choice": "DB ストレージ",
+                "deploy-choice": "デプロイ先",
+                "deploy-config": "デプロイの設定",
+                "desktop-choice": "実行場所",
+                "profile": "お仕事の内容",
+                "roster": "あなたのエージェント",
+                "communication": "コミュニケーション",
+                "plugins-catalog": "プラグインと連携",
+                "create-work": "最初の Work を作成"
+            },
+            "choices": {
+                "ai": {
+                    "description": "コンテンツの生成に使う AI プロバイダーを選択してください。",
+                    "configDescription": "下に認証情報を貼り付けてください。スキップして、あとで設定することもできます。"
+                },
+                "storage": {
+                    "description": "Work のリポジトリをどこに置きますか？",
+                    "configTitle": "GitHub を接続",
+                    "configDescription": "GitHub でサインインすると、Work のリポジトリを作成できるようになります。"
+                },
+                "db": {
+                    "description": "Work のデータベースをどこに置きますか？Ever Works DB は完全マネージド型です。カスタム DB の場合は、Work の作成後に「デプロイ」ページで接続情報を入力します。",
+                    "configDescription": "Work のデータの保存先を選択してください。マネージド型の Ever Works DB（Work ごとにデータベースが用意されます）か、ご自身の Postgres サーバーを選べます。"
+                },
+                "deploy": {
+                    "description": "Work をどこにデプロイしますか？",
+                    "configDescription": "デプロイ用の認証情報を追加してください。あとから変更できます。"
+                },
+                "desktop": {
+                    "title": "Ever Works の実行場所",
+                    "description": "これはプロバイダーの選択ではありません。ここでの選択によって、ウィザード完了後のご案内が決まります。"
+                },
+                "configure": "{name} の設定",
+                "notInstalled": "この連携は、この環境にはインストールされていません。別の選択肢を選ぶか、スキップしてあとで「設定 → プラグイン」から設定できます。"
+            },
+            "badges": {
+                "default": "デフォルト",
+                "byok": "BYOK",
+                "planned": "近日公開"
+            },
+            "cards": {
+                "ai": {
+                    "ever-works": {
+                        "description": "Ever Works が設定した AI プロバイダーを使います。セットアップは不要です。"
+                    },
+                    "openrouter": {
+                        "description": "ご自身の API キーを使い、OpenRouter 経由で AI を呼び出します。"
+                    },
+                    "claude-code": {
+                        "description": "Claude Code CLI 経由で Anthropic Claude を使います。OAuth Token なら Pro/Max サブスクリプションを利用するため、トークンごとの料金はかかりません。"
+                    },
+                    "codex": {
+                        "description": "デバイス認証でサインインして OpenAI Codex CLI を使います。"
+                    },
+                    "gemini": {
+                        "description": "ご自身の AI Studio API キーで Google Gemini を使います。"
+                    },
+                    "grok": {
+                        "description": "ご自身の xAI API キーで xAI Grok を使います。"
+                    }
+                },
+                "storage": {
+                    "ever-works-git": {
+                        "description": "Ever Works が管理する GitHub 組織に、Work のリポジトリをプッシュします。",
+                        "planned": "近日公開: Work のリポジトリを置ける、Ever Works 管理の GitHub 組織です。"
+                    },
+                    "user-github": {
+                        "title": "あなたの GitHub",
+                        "description": "ご自身の GitHub アカウントまたは組織に、Work のリポジトリをプッシュします。"
+                    },
+                    "user-gitlab": {
+                        "title": "あなたの GitLab",
+                        "planned": "近日公開: ご自身の GitLab を使えるようになります。"
+                    },
+                    "user-git": {
+                        "title": "あなたの Git",
+                        "planned": "近日公開: セルフホストの Git サーバーを使えるようになります。"
+                    }
+                },
+                "db": {
+                    "ever-works-db": {
+                        "description": "Work 用に自動で用意される、マネージド型のデータベースです。セットアップは不要です。",
+                        "planned": "近日公開: Work 用に自動で用意される、マネージド型のデータベースです。"
+                    },
+                    "custom": {
+                        "title": "カスタム DB",
+                        "description": "ご自身のデータベースを使います。接続文字列はセットアップ中に入力します（すべての Work で使用され、Work ごとにデータベースが作成されます）。"
+                    }
+                },
+                "deploy": {
+                    "ever-works": {
+                        "description": "Ever Works のテナントクラスターにデプロイします（1 アカウントにつき{limit, plural, other {アクティブな Work は最大 # 件}}）。",
+                        "planned": "近日公開: Ever Works のテナントクラスターへのマネージド型デプロイです。"
+                    },
+                    "vercel": {
+                        "description": "ご自身の API トークンを使って、ご自身の Vercel チームにデプロイします。"
+                    },
+                    "k8s": {
+                        "description": "ご自身の Kubernetes クラスターにデプロイします。kubeconfig を貼り付けてください。"
+                    }
+                },
+                "desktop": {
+                    "cloud": {
+                        "title": "ホスト型プラットフォーム",
+                        "description": "すべて Ever Works 上で動作します。インストールは不要です。"
+                    },
+                    "desktop": {
+                        "title": "自分のマシンで",
+                        "description": "Ever Works Desktop が API とウェブアプリをローカルで実行し、その監視と管理も行います。"
+                    },
+                    "own-nodes": {
+                        "title": "自分の複数のマシンで",
+                        "description": "プラットフォームの実行場所は自由ですが、作業を実行するのはあなたのマシンです。マシンを Fleet ノードとして登録してください。"
+                    }
+                }
+            },
+            "welcome": {
+                "title": "Ever Works へようこそ",
+                "description": "Ever Works は、コンテンツ豊富なウェブアプリや Git リポジトリを構築し、サイトとして公開するための、オープンなエージェント実行基盤です。ディレクトリ、ウェブサイト、ランディングページ、ブログ、awesome リストをすばやく作成できます。さらに、ミッション、エージェント、タスク、会社も活用できます。すべて AI が生成し、Git で管理され、ワンクリックでデプロイされます。この短いセットアップでは、いくつかのデフォルト（AI、ストレージ、デプロイ）を決めます。どれもあとから「設定」で変更できます。",
+                "buildTitle": "ほぼ何でも構築できる",
+                "buildDescription": "ディレクトリ、ウェブサイト、ランディングページ、ブログ、awesome リストに加え、ミッション、エージェント、タスク、会社も扱えます。",
+                "generatedTitle": "AI が生成し、Git で管理",
+                "generatedDescription": "コンテンツ、アイテム、タグ、カテゴリは自動で生成され、実際の Git リポジトリでバージョン管理されます。",
+                "deployTitle": "ワンクリックでデプロイ",
+                "deployDescription": "Ever Works のマネージド型クラスターにも、ご自身のクラスターにも公開できます。どのプロジェクトも実際のサイトとして公開されます。",
+                "next": "次に行うこと"
+            },
+            "connect": {
+                "title": "Ever Platform に接続",
+                "optional": "（任意）",
+                "description": "ほかの組織と協力し、公開プロフィールとハンドル、無料クレジット、Ever ID でのサインインを利用でき、ライセンスとメンバーを 1 か所で管理できます。接続しなくても Ever Works のすべての機能を使えます。あとから「設定」で接続することもできます。",
+                "operator": "接続機能は、このインストールの運用者が有効にします。方法は「設定」で確認できます。",
+                "connect": "接続",
+                "notNow": "今はしない"
+            },
+            "integrations": {
+                "title": "上級者向けの連携",
+                "description": "ほとんどの方はこのステップをスキップします。どれもあとから<link>設定 → プラグイン</link>で接続できます。今すぐ見てみたい場合は、カードをクリックしてください。",
+                "empty": "現在利用できる追加の連携はありません。",
+                "configure": "設定",
+                "close": "閉じる"
+            },
+            "quickStart": {
+                "badge": "クイックスタート",
+                "title": "アイデアから構築",
+                "description": "プロンプトから始めたため、Work は下記のデフォルトで設定されています。どれもあとから「設定」で変更できます。",
+                "progress": "クイックスタートの進行状況",
+                "done": "完了",
+                "idea": "あなたのアイデア",
+                "generate": "生成",
+                "generating": "生成中",
+                "open": "Work を開く",
+                "ai": "AI",
+                "storage": "Git ストレージ",
+                "hosting": "ホスティング",
+                "customize": "代わりにセットアップをカスタマイズ（{count, plural, other {# ステップ}}）",
+                "close": "閉じる",
+                "intro": "プロンプトを確認または調整してから生成してください。左側の設定で Work を作成し、コンテンツを構築します。各ステップの様子は下で確認できます。"
+            },
+            "kinds": {
+                "website": "ウェブサイト",
+                "landing-page": "ランディングページ",
+                "blog": "ブログ",
+                "directory": "ディレクトリサイト",
+                "awesome-repo": "Awesome リポジトリ",
+                "knowledge-base": "ナレッジベース",
+                "store": "ストア"
+            },
+            "create": {
+                "headings": {
+                    "first": "最初の Work を作成",
+                    "idle": "生成の準備完了",
+                    "running": "Work を構築中",
+                    "start-failed": "生成を開始できませんでした",
+                    "generated": "Work の準備ができました",
+                    "stopped": "生成が停止しました",
+                    "lost": "生成の追跡を停止しました"
+                },
+                "first": "準備完了です。下のボタンを押すと構築を始められます。ここまでの選択内容は保存済みで、新しい Work すべてに適用されます。",
+                "review": "ウィザードでの選択内容を保存しました。下のプロンプトを確認または調整してから生成してください。リポジトリ、アイテム、デプロイまで一度に行います。",
+                "starting": "Work とそのリポジトリを作成し、続けて生成を開始します。進行状況は下で確認できます。",
+                "generating": "Work が作成され、コンテンツを生成しています。下で進行状況を確認するか、Work を開いてください。どちらの場合も生成は続きます。",
+                "generated": "すべて完了しました。Work を開いています…",
+                "failed": "Work は作成されましたが、生成が停止しました。停止した箇所は下のログで確認できます。",
+                "cancelled": "生成はキャンセルされました。",
+                "lost": "このページは生成の追跡を停止しました。理由と対処方法は、下の説明をご覧ください。",
+                "prompt": "プロンプト",
+                "kind": "種類: {kind}",
+                "generateNow": "今すぐ生成",
+                "createFirst": "最初の Work を作成",
+                "nextSteps": {
+                    "desktop": {
+                        "title": "デスクトップのセットアップを完了",
+                        "description": "Ever Works Desktop は、このマシン上の API とウェブアプリを監視、管理します。サービスが正常に動作していることを確認してから、使用するジョブ実行環境を選んでください。"
+                    },
+                    "own-nodes": {
+                        "title": "最初のノードを追加",
+                        "description": "作業を実行するマシンを登録します。ここで登録トークンを発行し、各マシンで Desktop Node アプリまたはヘッドレスノードを実行してください。"
+                    }
+                }
+            },
+            "console": {
+                "label": "生成コンソール",
+                "elapsed": "経過時間",
+                "progress": "生成の進行状況",
+                "log": "生成ログ",
+                "items": "{count, plural, other {# 件のアイテムを生成しました}}",
+                "step": "ステップ {current}/{total}: {name}",
+                "phases": {
+                    "idle": "準備完了",
+                    "starting": "Work を作成中…",
+                    "start-failed": "開始できませんでした",
+                    "generating": "生成中…",
+                    "generated": "完了",
+                    "failed": "生成に失敗しました",
+                    "cancelled": "キャンセル済み",
+                    "lost": "追跡を停止しました"
+                },
+                "noStep": {
+                    "done": "すべてのステップが完了しました",
+                    "stopped": "最初のステップの前に停止しました",
+                    "lost": "ステップの報告はまだありません",
+                    "waiting": "最初のステップを待っています…"
+                },
+                "lines": {
+                    "retry": "再試行しています…",
+                    "check": "プロンプトとセットアップを確認しています",
+                    "create": "Work とその Git リポジトリを作成しています（最大 1 分ほどかかることがあります）",
+                    "created": "Work「{name}」を作成しました",
+                    "started": "生成を開始しました",
+                    "waiting": "ジェネレーターがジョブを受け取るのを待っています…",
+                    "unreachable": "現在サーバーに接続できませんが、引き続き接続を試みています。その間も Work の生成は続きます。",
+                    "done": "完了しました。Work が生成されました。開いています…",
+                    "failed": "生成に失敗しました: {error}",
+                    "cancelled": "生成はキャンセルされました。"
+                },
+                "stopped": {
+                    "unauthenticated": "セッションが終了したため、このページでは進行状況を読み取れなくなりました。生成自体は続いています。",
+                    "not-found": "この Work は見つからなくなりました。削除された可能性があります。",
+                    "unreachable": "追跡を停止しました。サーバーからしばらく応答がありません。生成はサーバー上で続いています。"
+                },
+                "providers": {
+                    "pipeline": "パイプライン",
+                    "ai": "AI プロバイダー",
+                    "search": "検索",
+                    "contentExtractor": "コンテンツ エクストラクター",
+                    "screenshot": "スクリーンショット",
+                    "line": "{provider}: {message}"
+                },
+                "errors": {
+                    "start": "生成を開始できませんでした。もう一度お試しください。",
+                    "generation": "エラーが発生し、生成が停止しました。"
+                },
+                "hints": {
+                    "signIn": "もう一度サインインすると、Work のページで進行状況を確認できます。アカウントなしで Ever Works を試していた場合は、サインアップすると、作成した Work を残しておけます。",
+                    "missing": "ダッシュボードを開くと、Work を確認できます。",
+                    "running": "生成は続いています。Work を開いて進行状況を確認するか、ネットワーク接続を確認してください。",
+                    "failed": "Work は作成されましたが、生成が停止しました。Work を開いてログ全体を確認し、Worker タブから生成をもう一度開始してください。ここで再試行することもできます。",
+                    "cancelled": "生成はキャンセルされました。Work を開き、Worker タブからもう一度開始してください。",
+                    "demoBusy": "デモ用の AI が混み合っています。数秒待ってから「再試行」を押してください。",
+                    "demoLimit": "これは制限のあるデモです。どの制限に達したかは、上のメッセージに記載されています。さらに進めるには、サインアップしてご自身のアカウントを作成してください。このまま見て回るには、ダッシュボードを開いてください。",
+                    "providers": "この Work に必要なプロバイダーがまだ設定されていません。「設定 → プラグイン」で設定してから「再試行」を押してください。プロンプトはここに残ります。",
+                    "quota": "アクティブな Work の数が、アカウントの上限に達しました。ダッシュボードを開いて不要な Work を削除してから、もう一度お試しください。",
+                    "captcha": "このブラウザーを確認できませんでした。「再試行」を押すと、もう一度確認が行われます。何度も失敗する場合は、コンテンツブロッカーでこのサイトを許可してから、もう一度お試しください。",
+                    "throttled": "短時間に試行回数が多すぎます。1 分ほど待ってから、もう一度お試しください。",
+                    "generic": "何も失われていません。プロンプトはここに残っています。もう一度お試しください。何度も失敗する場合は、ダッシュボードを開き、そこから Work を作成してください。"
+                },
+                "openWork": "Work を開く",
+                "retry": "再試行",
+                "openPlugins": "プラグイン設定を開く",
+                "signIn": "サインイン",
+                "openDashboard": "ダッシュボードへ移動",
+                "openHint": "Work は今すぐ開けます。生成は Work の中でもバックグラウンドでも続きます。"
+            },
+            "leaving": {
+                "workTitle": "{name} を開いています…",
+                "workDescription": "Work を生成しています。進行状況とログは、引き続き Work のページで確認できます。初回の読み込みには数秒かかることがあります。",
+                "dashboardTitle": "ダッシュボードを開いています…",
+                "dashboardDescription": "アカウントを読み込んでいます。初回の読み込みには数秒かかることがあります。"
+            },
+            "guest": {
+                "starting": "ワークスペースを準備しています…",
+                "title": "さっそく始めましょう",
+                "retry": "再試行",
+                "signUp": "サインアップ",
+                "errors": {
+                    "attempted": "ゲストセッションを開始できませんでした。続けるにはサインアップしてください。",
+                    "throttled": "試行回数が多すぎます。しばらくしてからもう一度お試しください。",
+                    "captcha": "ブラウザーを確認できませんでした。続けるにはサインアップしてください。",
+                    "error": "ゲストセッションを開始できませんでした。続けるにはサインアップしてください。"
+                }
+            }
         }
     },
     "dashboard": {
@@ -4108,7 +4424,9 @@
                 "empty": "新しい通知はありません",
                 "fetchFailed": "通知の読み込みに失敗しました",
                 "dismissFailed": "通知の非表示に失敗しました",
-                "settingsLink": "通知設定 →"
+                "settingsLink": "通知設定 →",
+                "unreadCount": "（未読 {count} 件）",
+                "markAllRead": "すべて既読にする"
             },
             "help": {
                 "title": "ヘルプとリソース",
@@ -14697,7 +15015,8 @@
             "resendVerification": "確認メールを再送信",
             "help": "ヘルプ",
             "deleteAccount": "アカウントの削除",
-            "about": "概要"
+            "about": "概要",
+            "onboarding": "はじめに"
         }
     },
     "api": {
@@ -14894,7 +15213,9 @@
             "build": "ビルド",
             "web": "ウェブ",
             "api": "API",
-            "about": "概要"
+            "about": "概要",
+            "copyright": "© {year}-現在、<link>{company}</link>（提供: {owner}）。すべての権利を留保します。",
+            "visit": "{company} のウェブサイトを開く"
         },
         "markdown": {
             "showMore": "もっと見る",

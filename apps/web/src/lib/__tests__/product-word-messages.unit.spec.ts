@@ -8,6 +8,7 @@ const NOT_THE_PRODUCT = new Set([
     'dashboard.missionDetail.team.viaWork',
     'dashboard.settings.admin.everId.checkOk',
     'dashboard.settings.fleet.killSwitch.stoppedBody',
+    'onboarding.setup.connect.description',
 ]);
 
 /** Groups no other translation check reads, so an English text left in them is caught here. */

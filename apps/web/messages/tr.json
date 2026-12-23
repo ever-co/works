@@ -826,6 +826,322 @@
                 "seedFailed": "Başlangıç ajanlarınız kurulamadı. Tekrar deneyin."
             },
             "skipHint": "İsteğe bağlı: belirtmek istemiyorsanız atlayın. Yanıtlarınız yalnızca önerileri iyileştirir ve daha sonra değiştirilebilir."
+        },
+        "setup": {
+            "badge": "Kurulum",
+            "title": "Ever Works ile başlayın",
+            "subtitle": "Adım adım ilerleyen bir rehber. Tüm seçimlerinizi daha sonra Ayarlar’dan değiştirebilirsiniz.",
+            "closeWizard": "Kurulum sihirbazını kapat",
+            "saveFailed": "Kurulumdaki ilerlemeniz kaydedilemedi",
+            "footer": {
+                "back": "Geri",
+                "next": "İleri",
+                "finish": "Bitir",
+                "finishLater": "Sonra bitir",
+                "skipStep": "Adımı atla",
+                "skipForNow": "Atla, sonra ayarla",
+                "refresh": "Yenile",
+                "refreshStatus": "Durumu yenile",
+                "progress": "Adım {current}/{total}"
+            },
+            "steps": {
+                "welcome": "Hoş geldiniz",
+                "ai-choice": "Yapay zekâ seçiminiz",
+                "ai-config": "Yapay zekâyı yapılandır",
+                "storage-choice": "Git depolama alanınız",
+                "storage-config": "Depolamayı yapılandır",
+                "db-choice": "Veritabanınız",
+                "deploy-choice": "Dağıtımınız",
+                "deploy-config": "Dağıtımı yapılandır",
+                "desktop-choice": "Nerede çalışacak",
+                "profile": "Ne iş yapıyorsunuz?",
+                "roster": "Ajanlarınız",
+                "communication": "İletişim",
+                "plugins-catalog": "Eklentiler ve Entegrasyonlar",
+                "create-work": "İlk Work’ünüzü oluşturun"
+            },
+            "choices": {
+                "ai": {
+                    "description": "İçerik üretiminde kullanılacak yapay zekâ sağlayıcısını seçin.",
+                    "configDescription": "Kimlik bilgilerinizi aşağıya yapıştırın. Daha sonra dönmek için bu adımı atlayın."
+                },
+                "storage": {
+                    "description": "Work depolarınız nerede saklansın?",
+                    "configTitle": "GitHub hesabınızı bağlayın",
+                    "configDescription": "Work depolarınızı oluşturabilmemiz için GitHub ile giriş yapın."
+                },
+                "db": {
+                    "description": "Work’ünüzün veritabanı nerede bulunsun? Ever Works DB tamamen yönetilen bir hizmettir. Kendi veritabanınızı seçerseniz bağlantı bilgilerini, Work’ünüz oluşturulduktan sonra Dağıtım sayfasında girersiniz.",
+                    "configDescription": "Work’lerinizin verilerini nerede saklayacağını seçin: yönetilen Ever Works DB (her Work için bir veritabanı hazırlanır) veya kendi Postgres sunucunuz."
+                },
+                "deploy": {
+                    "description": "Work’leriniz nereye dağıtılsın?",
+                    "configDescription": "Dağıtım için kimlik bilgilerini ekleyin. Bunları daha sonra değiştirebilirsiniz."
+                },
+                "desktop": {
+                    "title": "Ever Works nerede çalışır",
+                    "description": "Bu adım bir sağlayıcıyla ilgili değil. Kurulum bittiğinde size ne göstereceğimizi belirler."
+                },
+                "configure": "{name} yapılandırması",
+                "notInstalled": "Bu entegrasyon bu ortamda yüklü değil. Farklı bir seçenek belirleyebilir ya da bu adımı atlayıp entegrasyonu daha sonra Ayarlar → Eklentiler bölümünden yapılandırabilirsiniz."
+            },
+            "badges": {
+                "default": "Varsayılan",
+                "byok": "BYOK",
+                "planned": "Yakında"
+            },
+            "cards": {
+                "ai": {
+                    "ever-works": {
+                        "description": "Ever Works’ün yapılandırdığı yapay zekâ sağlayıcısını kullanın. Kurulum gerekmez."
+                    },
+                    "openrouter": {
+                        "description": "Yapay zekâ çağrılarını kendi API anahtarınızla OpenRouter üzerinden yönlendirin."
+                    },
+                    "claude-code": {
+                        "description": "Anthropic Claude’u Claude Code CLI üzerinden kullanın. OAuth Token ile Pro/Max aboneliğinizden yararlanırsınız, token başına ek ücret ödemezsiniz."
+                    },
+                    "codex": {
+                        "description": "OpenAI Codex CLI’yi cihaz kimlik doğrulamasıyla kullanın."
+                    },
+                    "gemini": {
+                        "description": "Google Gemini’yi AI Studio API anahtarınızla kullanın."
+                    },
+                    "grok": {
+                        "description": "xAI Grok’u xAI API anahtarınızla kullanın."
+                    }
+                },
+                "storage": {
+                    "ever-works-git": {
+                        "description": "Work depolarınızı Ever Works’ün yönettiği bir GitHub kuruluşuna gönderin.",
+                        "planned": "Yakında: Work depolarınız için Ever Works’ün yönettiği bir GitHub kuruluşu."
+                    },
+                    "user-github": {
+                        "title": "Kendi GitHub’ınız",
+                        "description": "Work depolarınızı kendi GitHub hesabınıza veya kuruluşunuza gönderin."
+                    },
+                    "user-gitlab": {
+                        "title": "Kendi GitLab’ınız",
+                        "planned": "Yakında: kendi GitLab’ınızı kullanın."
+                    },
+                    "user-git": {
+                        "title": "Kendi Git sunucunuz",
+                        "planned": "Yakında: kendi barındırdığınız bir Git sunucusunu kullanın."
+                    }
+                },
+                "db": {
+                    "ever-works-db": {
+                        "description": "Work’ünüz için otomatik olarak hazırlanan, yönetilen bir veritabanı. Kurulum gerekmez.",
+                        "planned": "Yakında: Work’ünüz için otomatik olarak hazırlanan, yönetilen bir veritabanı."
+                    },
+                    "custom": {
+                        "title": "Kendi veritabanınız",
+                        "description": "Kendi veritabanınızı kullanın: bağlantı dizesini kurulum sırasında girin (tüm Work’leriniz için kullanılır; her Work için bir veritabanı oluşturulur)."
+                    }
+                },
+                "deploy": {
+                    "ever-works": {
+                        "description": "Ever Works’ün müşteri kümesine dağıtın (hesap başına en fazla {limit, plural, one {# etkin Work} other {# etkin Work}}).",
+                        "planned": "Yakında: Ever Works’ün müşteri kümesinde yönetilen dağıtım."
+                    },
+                    "vercel": {
+                        "description": "API jetonunuzla kendi Vercel ekibinize dağıtın."
+                    },
+                    "k8s": {
+                        "description": "Kendi Kubernetes kümenize dağıtın: bir kubeconfig yapıştırın."
+                    }
+                },
+                "desktop": {
+                    "cloud": {
+                        "title": "Barındırılan platform",
+                        "description": "Her şey Ever Works üzerinde çalışır. Yüklemeniz gereken bir şey yok."
+                    },
+                    "desktop": {
+                        "title": "Kendi bilgisayarımda",
+                        "description": "Ever Works Desktop, API’yi ve web uygulamasını bilgisayarınızda yerel olarak çalıştırır ve sizin için gözetir."
+                    },
+                    "own-nodes": {
+                        "title": "Kendi makinelerimde",
+                        "description": "Platform istediğiniz yerde çalışır, ancak işi sizin makineleriniz yürütür: onları Fleet düğümü olarak kaydedin."
+                    }
+                }
+            },
+            "welcome": {
+                "title": "Ever Works’e hoş geldiniz",
+                "description": "Ever Works, yapay zekâ ajanlarının zengin içerikli web uygulamaları ve Git depoları oluşturduğu, ardından bunları canlı siteler olarak yayınladığı açık bir platformdur. Dizinler, web siteleri, açılış sayfaları, bloglar ve awesome listeleri oluşturun ya da Misyonlar, Ajanlar, Görevler ve Şirketler ile daha da ileri gidin. Hepsi yapay zekâ ile üretilir, Git’te tutulur ve tek tıkla dağıtılır. Bu kısa kurulum birkaç varsayılanı belirler (yapay zekâ, depolama, dağıtım); hepsini daha sonra Ayarlar’dan değiştirebilirsiniz.",
+                "buildTitle": "Neredeyse her şeyi oluşturun",
+                "buildDescription": "Dizinler, web siteleri, açılış sayfaları, bloglar ve awesome listeleri; ayrıca Misyonlar, Ajanlar, Görevler ve Şirketler.",
+                "generatedTitle": "Yapay zekâ ile üretilir, Git’te tutulur",
+                "generatedDescription": "İçerik, öğeler, etiketler ve kategoriler sizin için üretilir ve gerçek bir Git deposunda sürüm geçmişiyle tutulur.",
+                "deployTitle": "Tek tıkla dağıtım",
+                "deployDescription": "Ever Works’ün yönettiği bir kümede veya kendi kümenizde yayınlayın. Her proje canlı bir site olarak yayına girer.",
+                "next": "Sırada şunlar var"
+            },
+            "connect": {
+                "title": "Ever Platform’a bağlanın",
+                "optional": "(isteğe bağlı)",
+                "description": "Başka kuruluşlarla çalışın; herkese açık bir profil, kullanıcı adı ve ücretsiz krediler edinin, Ever ID ile giriş yapın; lisansları ve üyeleri tek yerde tutun. Ever Works bağlantı olmadan da eksiksiz çalışır ve daha sonra Ayarlar’dan bağlanabilirsiniz.",
+                "operator": "Bağlanma özelliğini bu kurulumun operatörü açar. Nasıl yapılacağı Ayarlar’da gösterilir.",
+                "connect": "Bağlan",
+                "notNow": "Şimdi değil"
+            },
+            "integrations": {
+                "title": "Deneyimli kullanıcılar için entegrasyonlar",
+                "description": "Çoğu kişi bu adımı atlar. Bunların herhangi birini daha sonra <link>Ayarlar → Eklentiler</link> bölümünden bağlayabilirsiniz. Şimdi göz atmak isterseniz bir karta tıklayın.",
+                "empty": "Şu anda başka entegrasyon yok.",
+                "configure": "Yapılandır",
+                "close": "Kapat"
+            },
+            "quickStart": {
+                "badge": "Hızlı başlangıç",
+                "title": "Fikrinizi hayata geçirin",
+                "description": "Bir istemle başladınız, bu yüzden Work’ünüz aşağıdaki varsayılanlarla kurulur. Hepsini daha sonra Ayarlar’da değiştirebilirsiniz.",
+                "progress": "Hızlı başlangıç ilerlemesi",
+                "done": "tamamlandı",
+                "idea": "Fikriniz",
+                "generate": "İçerik üretimi",
+                "generating": "İçerik üretiliyor",
+                "open": "Work’ü aç",
+                "ai": "Yapay zekâ",
+                "storage": "Git depolaması",
+                "hosting": "Barındırma",
+                "customize": "Bunun yerine kurulumu özelleştir ({count, plural, one {# adım} other {# adım}})",
+                "close": "Kapat",
+                "intro": "İsteminizi gözden geçirin veya düzenleyin, ardından üretimi başlatın. Work’ü soldaki kurulumla oluşturur ve içeriğini üretiriz; her adımı aşağıda izleyebilirsiniz."
+            },
+            "kinds": {
+                "website": "Web sitesi",
+                "landing-page": "Açılış sayfası",
+                "blog": "Blog",
+                "directory": "Dizin sitesi",
+                "awesome-repo": "Awesome deposu",
+                "knowledge-base": "Bilgi tabanı",
+                "store": "Mağaza"
+            },
+            "create": {
+                "headings": {
+                    "first": "İlk Work’ünüzü oluşturun",
+                    "idle": "İçerik üretimi için her şey hazır",
+                    "running": "Work’ünüz oluşturuluyor",
+                    "start-failed": "İçerik üretimini başlatamadık",
+                    "generated": "Work’ünüz hazır",
+                    "stopped": "İçerik üretimi durdu",
+                    "lost": "İçerik üretimi artık izlenmiyor"
+                },
+                "first": "Her şey hazır. Oluşturmaya başlamak için aşağıdaki düğmeye basın. Yukarıdaki seçimleriniz kaydedildi ve her yeni Work bunları kullanır.",
+                "review": "Sihirbazdaki seçimlerinizi kaydettik. Aşağıdaki istemi gözden geçirin veya düzenleyin, ardından üretimi başlatın: depolar, öğeler ve dağıtım tek seferde.",
+                "starting": "Work’ünüz ve deposu oluşturuluyor, ardından içerik üretimi başlayacak. Aşağıdan izleyebilirsiniz.",
+                "generating": "Work’ünüz oluşturuldu ve içeriği üretiliyor. Aşağıdan izleyin veya Work’ü açın. Üretim her iki durumda da devam eder.",
+                "generated": "Her şey tamam. Work’ünüz açılıyor…",
+                "failed": "Work’ünüz oluşturuldu, ancak içerik üretimi durdu. Nerede durduğu aşağıdaki günlükte yazıyor.",
+                "cancelled": "İçerik üretimi iptal edildi.",
+                "lost": "Bu sayfa içerik üretimini izlemeyi bıraktı. Nedeni ve ne yapmanız gerektiği aşağıdaki notta yazıyor.",
+                "prompt": "İstem",
+                "kind": "Tür: {kind}",
+                "generateNow": "Şimdi üret",
+                "createFirst": "İlk Work’ünüzü oluşturun",
+                "nextSteps": {
+                    "desktop": {
+                        "title": "Masaüstü kurulumunuzu tamamlayın",
+                        "description": "Ever Works Desktop, bu bilgisayardaki API’yi ve web uygulamasını gözetir. Hizmetlerin sorunsuz çalıştığını kontrol edin, ardından kullanmalarını istediğiniz iş çalıştırma ortamını seçin."
+                    },
+                    "own-nodes": {
+                        "title": "İlk düğümünüzü ekleyin",
+                        "description": "İşinizi yürütecek makineleri kaydedin. Burada bir kayıt jetonu oluşturun, ardından her makinede Desktop Node uygulamasını veya arayüzsüz düğümü çalıştırın."
+                    }
+                }
+            },
+            "console": {
+                "label": "İçerik üretimi konsolu",
+                "elapsed": "Geçen süre",
+                "progress": "İçerik üretiminin ilerlemesi",
+                "log": "İçerik üretimi günlüğü",
+                "items": "{count, plural, one {# öğe üretildi} other {# öğe üretildi}}",
+                "step": "Adım {current}/{total}: {name}",
+                "phases": {
+                    "idle": "Hazır",
+                    "starting": "Work’ünüz oluşturuluyor…",
+                    "start-failed": "Başlatılamadı",
+                    "generating": "İçerik üretiliyor…",
+                    "generated": "Tamamlandı",
+                    "failed": "İçerik üretimi başarısız",
+                    "cancelled": "İptal edildi",
+                    "lost": "İzleme durdu"
+                },
+                "noStep": {
+                    "done": "Tüm adımlar tamamlandı",
+                    "stopped": "İlk adımdan önce durdu",
+                    "lost": "Henüz bildirilen bir adım yok",
+                    "waiting": "İlk adım bekleniyor…"
+                },
+                "lines": {
+                    "retry": "Tekrar deneniyor…",
+                    "check": "İsteminiz ve kurulumunuz kontrol ediliyor",
+                    "create": "Work’ünüz ve Git deposu oluşturuluyor, bu bir dakikayı bulabilir",
+                    "created": "\"{name}\" adlı Work oluşturuldu",
+                    "started": "İçerik üretimi başladı",
+                    "waiting": "Oluşturucunun işi alması bekleniyor…",
+                    "unreachable": "Şu anda sunucuya ulaşılamıyor, denemeye devam ediyoruz. Work’ünüzün içeriği her durumda üretilmeye devam eder.",
+                    "done": "Tamamlandı: Work’ünüzün içeriği üretildi. Şimdi açılıyor…",
+                    "failed": "İçerik üretimi başarısız: {error}",
+                    "cancelled": "İçerik üretimi iptal edildi."
+                },
+                "stopped": {
+                    "unauthenticated": "Oturumunuz sona erdi, bu yüzden bu sayfa artık ilerlemeyi okuyamıyor. Üretimin kendisi devam ediyor.",
+                    "not-found": "Bu Work artık bulunamıyor. Silinmiş olabilir.",
+                    "unreachable": "İzleme durdu: sunucu bir süredir yanıt vermiyor. Üretim sunucuda devam ediyor."
+                },
+                "providers": {
+                    "pipeline": "İş akışı",
+                    "ai": "AI sağlayıcısı",
+                    "search": "Arama",
+                    "contentExtractor": "İçerik çıkarıcı",
+                    "screenshot": "Ekran görüntüsü",
+                    "line": "{provider}: {message}"
+                },
+                "errors": {
+                    "start": "İçerik üretimi başlatılamadı. Lütfen tekrar deneyin.",
+                    "generation": "İçerik üretimi bir hata nedeniyle durdu."
+                },
+                "hints": {
+                    "signIn": "Work’ünüzü kendi sayfasında izlemek için tekrar giriş yapın. Ever Works’ü hesapsız deniyorduysanız, oluşturduğunuz Work’leri saklamak için kayıt olun.",
+                    "missing": "Work’lerinizi görmek için panoyu açın.",
+                    "running": "Üretim devam ediyor. Hangi aşamada olduğunu görmek için Work’ü açın veya bağlantınızı kontrol edin.",
+                    "failed": "Work’ünüz oluşturuldu, ancak içerik üretimi durdu. Günlüğün tamamını okumak ve üretimi Worker sekmesinden yeniden başlatmak için Work’ü açın ya da buradan tekrar deneyin.",
+                    "cancelled": "İçerik üretimi iptal edildi. Üretimi Worker sekmesinden yeniden başlatmak için Work’ü açın.",
+                    "demoBusy": "Demo yapay zekâsı şu anda yoğun. Birkaç saniye bekleyin, ardından “Tekrar dene” düğmesine basın.",
+                    "demoLimit": "Bu, sınırları olan bir demo ve hangi sınıra ulaştığınız yukarıdaki mesajda yazıyor. Daha ileri gitmek için kendi hesabınızı oluşturun ya da incelemeye devam etmek için panoyu açın.",
+                    "providers": "Bu Work’ün ihtiyaç duyduğu bir sağlayıcı henüz ayarlanmamış. Ayarlar → Eklentiler bölümünde ayarlayın, ardından “Tekrar dene” düğmesine basın. İsteminiz burada kalır.",
+                    "quota": "Hesabınızın izin verdiği etkin Work sayısına ulaştınız. Artık ihtiyaç duymadığınız bir Work’ü kaldırmak için panoyu açın, ardından tekrar deneyin.",
+                    "captcha": "Bu tarayıcıyı doğrulayamadık. “Tekrar dene” düğmesine basın, kontrol yeniden yapılır. Başarısız olmaya devam ederse içerik engelleyicinizde bu siteye izin verin ve bir kez daha deneyin.",
+                    "throttled": "Kısa sürede çok fazla deneme yapıldı. Bir dakika bekleyin, ardından tekrar deneyin.",
+                    "generic": "Hiçbir şey kaybolmadı, isteminiz hâlâ burada. Tekrar deneyin. Başarısız olmaya devam ederse panoyu açın ve Work’ü oradan oluşturun."
+                },
+                "openWork": "Work’ü aç",
+                "retry": "Tekrar dene",
+                "openPlugins": "Eklenti ayarlarını aç",
+                "signIn": "Giriş yap",
+                "openDashboard": "Panoya git",
+                "openHint": "Work’ünüzü şimdi açabilirsiniz. Üretim orada ve arka planda devam eder."
+            },
+            "leaving": {
+                "workTitle": "{name} açılıyor…",
+                "workDescription": "Work’ünüzün içeriği üretiliyor. İlerleme ve günlük, Work sayfasında devam eder. İlk yükleme birkaç saniye sürebilir.",
+                "dashboardTitle": "Panonuz açılıyor…",
+                "dashboardDescription": "Hesabınız yükleniyor. İlk yükleme birkaç saniye sürebilir."
+            },
+            "guest": {
+                "starting": "Çalışma alanınız hazırlanıyor…",
+                "title": "Hadi başlayalım",
+                "retry": "Tekrar dene",
+                "signUp": "Kayıt ol",
+                "errors": {
+                    "attempted": "Misafir oturumu başlatamadık. Devam etmek için lütfen kayıt olun.",
+                    "throttled": "Çok fazla deneme yapıldı. Lütfen kısa süre sonra tekrar deneyin.",
+                    "captcha": "Tarayıcınızı doğrulayamadık. Devam etmek için lütfen kayıt olun.",
+                    "error": "Misafir oturumu başlatılamadı. Devam etmek için lütfen kayıt olun."
+                }
+            }
         }
     },
     "dashboard": {
@@ -4108,7 +4424,9 @@
                 "empty": "Yeni bildirim yok",
                 "fetchFailed": "Bildirimler yüklenemedi",
                 "dismissFailed": "Bildirim kapatılmadı",
-                "settingsLink": "Bildirim ayarları →"
+                "settingsLink": "Bildirim ayarları →",
+                "unreadCount": "({count} okunmamış)",
+                "markAllRead": "Tümünü okundu olarak işaretle"
             },
             "help": {
                 "title": "Yardım & Kaynaklar",
@@ -14697,7 +15015,8 @@
             "resendVerification": "Doğrulama E-postasını Yeniden Gönder",
             "help": "Yardım",
             "deleteAccount": "Hesabınızı Silin",
-            "about": "Hakkında"
+            "about": "Hakkında",
+            "onboarding": "Başlarken"
         }
     },
     "api": {
@@ -14894,7 +15213,9 @@
             "build": "Derleme",
             "web": "Web",
             "api": "API",
-            "about": "Hakkında"
+            "about": "Hakkında",
+            "copyright": "© {year}-günümüz, <link>{company}</link>. Bir {owner} ürünüdür. Tüm hakları saklıdır.",
+            "visit": "{company} web sitesini ziyaret edin"
         },
         "markdown": {
             "showMore": "Daha fazla göster",

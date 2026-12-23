@@ -826,6 +826,322 @@
                 "seedFailed": "Không thiết lập được các tác nhân khởi đầu của bạn. Hãy thử lại."
             },
             "skipHint": "Không bắt buộc. Hãy bỏ qua nếu bạn không muốn trả lời. Câu trả lời của bạn chỉ giúp cải thiện gợi ý và có thể thay đổi sau."
+        },
+        "setup": {
+            "badge": "Thiết lập",
+            "title": "Bắt đầu với Ever Works",
+            "subtitle": "Chúng tôi hướng dẫn bạn từng bước. Bạn có thể thay đổi mọi lựa chọn sau này trong Cài đặt.",
+            "closeWizard": "Đóng trình hướng dẫn",
+            "saveFailed": "Không thể lưu tiến trình thiết lập của bạn",
+            "footer": {
+                "back": "Quay lại",
+                "next": "Tiếp theo",
+                "finish": "Hoàn tất",
+                "finishLater": "Hoàn tất sau",
+                "skipStep": "Bỏ qua bước này",
+                "skipForNow": "Bỏ qua, thiết lập sau",
+                "refresh": "Làm mới",
+                "refreshStatus": "Làm mới trạng thái",
+                "progress": "Bước {current}/{total}"
+            },
+            "steps": {
+                "welcome": "Chào mừng",
+                "ai-choice": "Lựa chọn AI",
+                "ai-config": "Cấu hình AI",
+                "storage-choice": "Lưu trữ Git",
+                "storage-config": "Cấu hình lưu trữ",
+                "db-choice": "Lưu trữ cơ sở dữ liệu",
+                "deploy-choice": "Nơi triển khai",
+                "deploy-config": "Cấu hình triển khai",
+                "desktop-choice": "Nơi chạy",
+                "profile": "Bạn làm công việc gì?",
+                "roster": "Tác nhân của bạn",
+                "communication": "Giao tiếp",
+                "plugins-catalog": "Plugin và tích hợp",
+                "create-work": "Tạo Work đầu tiên của bạn"
+            },
+            "choices": {
+                "ai": {
+                    "description": "Chọn nhà cung cấp AI dùng để tạo nội dung.",
+                    "configDescription": "Dán thông tin xác thực của bạn bên dưới. Bạn có thể bỏ qua và quay lại sau."
+                },
+                "storage": {
+                    "description": "Bạn muốn đặt kho mã của các Work ở đâu?",
+                    "configTitle": "Kết nối GitHub của bạn",
+                    "configDescription": "Đăng nhập bằng GitHub để chúng tôi có thể tạo kho mã cho các Work của bạn."
+                },
+                "db": {
+                    "description": "Cơ sở dữ liệu của Work nên đặt ở đâu? Ever Works DB được quản lý hoàn toàn. Với cơ sở dữ liệu tùy chỉnh, bạn nhập thông tin kết nối trên trang Triển khai sau khi Work được tạo.",
+                    "configDescription": "Chọn nơi các Work của bạn lưu dữ liệu: Ever Works DB được quản lý (mỗi Work được cấp một cơ sở dữ liệu) hoặc máy chủ Postgres của riêng bạn."
+                },
+                "deploy": {
+                    "description": "Bạn muốn triển khai các Work của mình ở đâu?",
+                    "configDescription": "Thêm thông tin xác thực để triển khai. Bạn có thể thay đổi sau."
+                },
+                "desktop": {
+                    "title": "Nơi Ever Works chạy",
+                    "description": "Bước này không liên quan đến nhà cung cấp. Lựa chọn của bạn quyết định chúng tôi sẽ gợi ý gì tiếp theo khi trình hướng dẫn hoàn tất."
+                },
+                "configure": "Cấu hình {name}",
+                "notInstalled": "Tích hợp này chưa được cài đặt trong môi trường này. Bạn có thể chọn phương án khác, hoặc bỏ qua và cấu hình sau trong Cài đặt → Plugin."
+            },
+            "badges": {
+                "default": "Mặc định",
+                "byok": "BYOK",
+                "planned": "Sắp ra mắt"
+            },
+            "cards": {
+                "ai": {
+                    "ever-works": {
+                        "description": "Dùng nhà cung cấp AI do Ever Works cấu hình. Không cần thiết lập."
+                    },
+                    "openrouter": {
+                        "description": "Gọi AI qua OpenRouter bằng khóa API của riêng bạn."
+                    },
+                    "claude-code": {
+                        "description": "Dùng Anthropic Claude qua Claude Code CLI. OAuth Token sử dụng gói đăng ký Pro/Max của bạn nên không tính thêm phí theo token."
+                    },
+                    "codex": {
+                        "description": "Dùng OpenAI Codex CLI, đăng nhập bằng xác thực thiết bị."
+                    },
+                    "gemini": {
+                        "description": "Dùng Google Gemini bằng khóa API AI Studio của bạn."
+                    },
+                    "grok": {
+                        "description": "Dùng xAI Grok bằng khóa API xAI của bạn."
+                    }
+                },
+                "storage": {
+                    "ever-works-git": {
+                        "description": "Đẩy kho mã của các Work lên một tổ chức GitHub do Ever Works quản lý.",
+                        "planned": "Sắp ra mắt: một tổ chức GitHub do Ever Works quản lý, dành cho kho mã của các Work."
+                    },
+                    "user-github": {
+                        "title": "GitHub của bạn",
+                        "description": "Đẩy kho mã của các Work lên tài khoản hoặc tổ chức GitHub của riêng bạn."
+                    },
+                    "user-gitlab": {
+                        "title": "GitLab của bạn",
+                        "planned": "Sắp ra mắt: dùng GitLab của riêng bạn."
+                    },
+                    "user-git": {
+                        "title": "Git của bạn",
+                        "planned": "Sắp ra mắt: dùng máy chủ Git tự lưu trữ."
+                    }
+                },
+                "db": {
+                    "ever-works-db": {
+                        "description": "Cơ sở dữ liệu được quản lý, tự động cấp cho Work của bạn. Không cần thiết lập.",
+                        "planned": "Sắp ra mắt: cơ sở dữ liệu được quản lý, tự động cấp cho Work của bạn."
+                    },
+                    "custom": {
+                        "title": "Cơ sở dữ liệu tùy chỉnh",
+                        "description": "Dùng cơ sở dữ liệu của riêng bạn: nhập chuỗi kết nối trong lúc thiết lập (dùng cho tất cả Work của bạn, mỗi Work có một cơ sở dữ liệu được tạo riêng)."
+                    }
+                },
+                "deploy": {
+                    "ever-works": {
+                        "description": "Triển khai lên cụm tenant của Ever Works ({limit, plural, other {tối đa # Work đang hoạt động}} cho mỗi tài khoản).",
+                        "planned": "Sắp ra mắt: triển khai được quản lý trên cụm tenant của Ever Works."
+                    },
+                    "vercel": {
+                        "description": "Triển khai lên nhóm Vercel của riêng bạn bằng token API của bạn."
+                    },
+                    "k8s": {
+                        "description": "Triển khai lên cụm Kubernetes của riêng bạn: chỉ cần dán kubeconfig."
+                    }
+                },
+                "desktop": {
+                    "cloud": {
+                        "title": "Nền tảng do Ever Works lưu trữ",
+                        "description": "Mọi thứ chạy trên Ever Works. Không cần cài đặt gì."
+                    },
+                    "desktop": {
+                        "title": "Trên máy của tôi",
+                        "description": "Ever Works Desktop chạy API và ứng dụng web ngay trên máy của bạn, đồng thời giám sát và quản lý chúng giúp bạn."
+                    },
+                    "own-nodes": {
+                        "title": "Trên nhiều máy của riêng tôi",
+                        "description": "Nền tảng có thể chạy ở bất cứ đâu bạn muốn, còn máy của bạn thực hiện công việc. Hãy đăng ký các máy đó làm node trong Fleet."
+                    }
+                }
+            },
+            "welcome": {
+                "title": "Chào mừng đến với Ever Works",
+                "description": "Ever Works là nền tảng mở để các tác nhân AI làm việc, giúp bạn xây dựng ứng dụng web giàu nội dung và kho mã Git, rồi xuất bản thành trang web hoạt động thật. Bạn có thể tạo nhanh danh bạ, trang web, trang đích, blog và danh sách awesome, hoặc tiến xa hơn với Sứ mệnh, Tác nhân, Nhiệm vụ và Công ty. Tất cả đều do AI tạo, được lưu trong Git và triển khai chỉ bằng một cú nhấp. Phần thiết lập ngắn này ghi lại vài lựa chọn mặc định (AI, lưu trữ, triển khai). Bạn có thể thay đổi bất kỳ lựa chọn nào sau này trong Cài đặt.",
+                "buildTitle": "Xây dựng gần như mọi thứ",
+                "buildDescription": "Danh bạ, trang web, trang đích, blog và danh sách awesome, cùng với Sứ mệnh, Tác nhân, Nhiệm vụ và Công ty.",
+                "generatedTitle": "Do AI tạo và lưu trong Git",
+                "generatedDescription": "Nội dung, mục, thẻ và danh mục được tạo cho bạn và được quản lý phiên bản trong một kho mã Git thật.",
+                "deployTitle": "Triển khai bằng một cú nhấp",
+                "deployDescription": "Xuất bản lên cụm do Ever Works quản lý hoặc dùng cụm của riêng bạn. Mọi dự án đều trở thành trang web hoạt động thật.",
+                "next": "Các bước tiếp theo"
+            },
+            "connect": {
+                "title": "Kết nối với Ever Platform",
+                "optional": "(không bắt buộc)",
+                "description": "Làm việc với các tổ chức khác, có hồ sơ công khai và tên người dùng, tín dụng miễn phí và đăng nhập bằng Ever ID, đồng thời quản lý giấy phép và thành viên ở một nơi. Ever Works vẫn hoạt động đầy đủ khi không kết nối, và bạn có thể kết nối sau trong Cài đặt.",
+                "operator": "Tính năng kết nối do người vận hành bản cài đặt này bật. Xem cách thực hiện trong Cài đặt.",
+                "connect": "Kết nối",
+                "notNow": "Để sau"
+            },
+            "integrations": {
+                "title": "Tích hợp cho người dùng nâng cao",
+                "description": "Hầu hết mọi người bỏ qua bước này. Bạn có thể kết nối bất kỳ tích hợp nào sau này trong <link>Cài đặt → Plugin</link>. Nhấp vào một thẻ nếu bạn muốn xem ngay.",
+                "empty": "Hiện không có tích hợp bổ sung nào.",
+                "configure": "Cấu hình",
+                "close": "Đóng"
+            },
+            "quickStart": {
+                "badge": "Bắt đầu nhanh",
+                "title": "Xây dựng từ ý tưởng của bạn",
+                "description": "Bạn đã bắt đầu bằng một prompt, nên Work của bạn được thiết lập với các giá trị mặc định bên dưới. Bạn có thể thay đổi bất kỳ giá trị nào sau này trong Cài đặt.",
+                "progress": "Tiến trình bắt đầu nhanh",
+                "done": "xong",
+                "idea": "Ý tưởng của bạn",
+                "generate": "Tạo nội dung",
+                "generating": "Đang tạo nội dung",
+                "open": "Mở Work của bạn",
+                "ai": "AI",
+                "storage": "Lưu trữ Git",
+                "hosting": "Lưu trữ web",
+                "customize": "Chuyển sang tùy chỉnh thiết lập ({count, plural, other {# bước}})",
+                "close": "Đóng",
+                "intro": "Xem lại hoặc điều chỉnh prompt của bạn, rồi bắt đầu tạo nội dung. Chúng tôi tạo Work theo thiết lập ở bên trái và xây dựng nội dung cho Work đó. Bạn có thể theo dõi từng bước bên dưới."
+            },
+            "kinds": {
+                "website": "Trang web",
+                "landing-page": "Trang đích",
+                "blog": "Blog",
+                "directory": "Trang web danh bạ",
+                "awesome-repo": "Kho mã Awesome",
+                "knowledge-base": "Cơ sở tri thức",
+                "store": "Cửa hàng"
+            },
+            "create": {
+                "headings": {
+                    "first": "Tạo Work đầu tiên của bạn",
+                    "idle": "Sẵn sàng tạo nội dung",
+                    "running": "Đang xây dựng Work của bạn",
+                    "start-failed": "Chúng tôi không thể bắt đầu tạo nội dung",
+                    "generated": "Work của bạn đã sẵn sàng",
+                    "stopped": "Quá trình tạo nội dung đã dừng",
+                    "lost": "Đã ngừng theo dõi quá trình tạo nội dung"
+                },
+                "first": "Mọi thứ đã sẵn sàng. Nhấn nút bên dưới để bắt đầu xây dựng. Các lựa chọn trước đó của bạn đã được lưu và mọi Work mới đều sẽ dùng chúng.",
+                "review": "Chúng tôi đã lưu các lựa chọn của bạn trong trình hướng dẫn. Xem lại hoặc điều chỉnh prompt bên dưới, rồi bắt đầu tạo nội dung: kho mã, các mục và việc triển khai, tất cả trong một lần.",
+                "starting": "Đang tạo Work và kho mã của Work, sau đó sẽ bắt đầu tạo nội dung. Hãy theo dõi bên dưới.",
+                "generating": "Work của bạn đã có và nội dung đang được tạo. Hãy theo dõi bên dưới hoặc mở Work. Dù chọn cách nào, quá trình tạo nội dung vẫn tiếp tục.",
+                "generated": "Đã xong tất cả. Đang mở Work của bạn…",
+                "failed": "Work của bạn đã được tạo, nhưng quá trình tạo nội dung đã dừng. Nhật ký bên dưới cho biết dừng ở đâu.",
+                "cancelled": "Quá trình tạo nội dung đã bị hủy.",
+                "lost": "Trang này đã ngừng theo dõi quá trình tạo nội dung. Ghi chú bên dưới cho biết lý do và việc cần làm.",
+                "prompt": "Prompt",
+                "kind": "Loại: {kind}",
+                "generateNow": "Tạo nội dung ngay",
+                "createFirst": "Tạo Work đầu tiên của bạn",
+                "nextSteps": {
+                    "desktop": {
+                        "title": "Hoàn tất thiết lập trên máy tính của bạn",
+                        "description": "Ever Works Desktop giám sát và quản lý API cùng ứng dụng web trên máy này. Hãy kiểm tra xem các dịch vụ có hoạt động bình thường không, rồi chọn môi trường chạy tác vụ nền mà bạn muốn chúng dùng."
+                    },
+                    "own-nodes": {
+                        "title": "Thêm node đầu tiên của bạn",
+                        "description": "Đăng ký các máy sẽ thực hiện công việc của bạn. Cấp token đăng ký tại đây, rồi chạy ứng dụng Desktop Node hoặc node không giao diện trên từng máy."
+                    }
+                }
+            },
+            "console": {
+                "label": "Bảng theo dõi quá trình tạo nội dung",
+                "elapsed": "Thời gian đã trôi qua",
+                "progress": "Tiến trình tạo nội dung",
+                "log": "Nhật ký tạo nội dung",
+                "items": "{count, plural, other {Đã tạo # mục}}",
+                "step": "Bước {current}/{total}: {name}",
+                "phases": {
+                    "idle": "Sẵn sàng",
+                    "starting": "Đang tạo Work của bạn…",
+                    "start-failed": "Không thể bắt đầu",
+                    "generating": "Đang tạo nội dung…",
+                    "generated": "Xong",
+                    "failed": "Tạo nội dung thất bại",
+                    "cancelled": "Đã hủy",
+                    "lost": "Đã ngừng theo dõi"
+                },
+                "noStep": {
+                    "done": "Đã xong tất cả các bước",
+                    "stopped": "Đã dừng trước bước đầu tiên",
+                    "lost": "Chưa có bước nào được báo cáo",
+                    "waiting": "Đang chờ bước đầu tiên…"
+                },
+                "lines": {
+                    "retry": "Đang thử lại…",
+                    "check": "Đang kiểm tra prompt và thiết lập của bạn",
+                    "create": "Đang tạo Work và kho mã Git của Work, có thể mất tới một phút",
+                    "created": "Đã tạo Work “{name}”",
+                    "started": "Đã bắt đầu tạo nội dung",
+                    "waiting": "Đang chờ trình tạo nội dung nhận tác vụ…",
+                    "unreachable": "Hiện không thể kết nối với máy chủ, hệ thống vẫn đang thử lại. Dù vậy, nội dung của Work vẫn tiếp tục được tạo.",
+                    "done": "Xong, nội dung của Work đã được tạo. Đang mở…",
+                    "failed": "Tạo nội dung thất bại: {error}",
+                    "cancelled": "Quá trình tạo nội dung đã bị hủy."
+                },
+                "stopped": {
+                    "unauthenticated": "Phiên của bạn đã kết thúc nên trang này không thể đọc tiến trình nữa. Quá trình tạo nội dung vẫn tiếp tục.",
+                    "not-found": "Không còn tìm thấy Work này nữa. Có thể Work đã bị xóa.",
+                    "unreachable": "Đã ngừng theo dõi: máy chủ đã không phản hồi trong một lúc. Quá trình tạo nội dung vẫn tiếp tục trên máy chủ."
+                },
+                "providers": {
+                    "pipeline": "Đường ống",
+                    "ai": "Nhà cung cấp AI",
+                    "search": "Tìm kiếm",
+                    "contentExtractor": "Trình trích xuất nội dung",
+                    "screenshot": "Chụp màn hình",
+                    "line": "{provider}: {message}"
+                },
+                "errors": {
+                    "start": "Không thể bắt đầu tạo nội dung. Vui lòng thử lại.",
+                    "generation": "Quá trình tạo nội dung đã dừng do lỗi."
+                },
+                "hints": {
+                    "signIn": "Đăng nhập lại để theo dõi tiến trình trên trang của Work. Nếu bạn đang dùng thử Ever Works mà không có tài khoản, hãy đăng ký để giữ lại các Work bạn tạo.",
+                    "missing": "Mở bảng điều khiển để xem các Work của bạn.",
+                    "running": "Quá trình tạo nội dung vẫn tiếp tục. Mở Work để xem đã đến đâu, hoặc kiểm tra kết nối mạng của bạn.",
+                    "failed": "Work của bạn đã được tạo, nhưng quá trình tạo nội dung đã dừng. Mở Work để đọc toàn bộ nhật ký và bắt đầu tạo lại nội dung từ tab Worker, hoặc thử lại ngay tại đây.",
+                    "cancelled": "Quá trình tạo nội dung đã bị hủy. Mở Work để bắt đầu lại từ tab Worker.",
+                    "demoBusy": "AI của bản demo đang chịu tải cao. Hãy đợi vài giây rồi nhấn “Thử lại”.",
+                    "demoLimit": "Đây là bản demo có giới hạn, và thông báo ở trên cho biết bạn đã chạm giới hạn nào. Hãy đăng ký tài khoản của riêng bạn để tiến xa hơn, hoặc mở bảng điều khiển để tiếp tục xem thêm.",
+                    "providers": "Một nhà cung cấp mà Work này cần chưa được thiết lập. Hãy thiết lập trong Cài đặt → Plugin, rồi nhấn “Thử lại”. Prompt của bạn vẫn được giữ ở đây.",
+                    "quota": "Bạn đã đạt đến số lượng Work đang hoạt động mà tài khoản của bạn cho phép. Hãy mở bảng điều khiển để gỡ một Work bạn không còn cần, rồi thử lại.",
+                    "captcha": "Chúng tôi không thể xác minh trình duyệt này. Nhấn “Thử lại” để chạy lại bước kiểm tra. Nếu vẫn không được, hãy cho phép trang web này trong trình chặn nội dung của bạn rồi thử thêm một lần nữa.",
+                    "throttled": "Quá nhiều lần thử trong thời gian ngắn. Hãy đợi một phút rồi thử lại.",
+                    "generic": "Không có gì bị mất, prompt của bạn vẫn ở đây. Hãy thử lại. Nếu vẫn không được, hãy mở bảng điều khiển và tạo Work từ đó."
+                },
+                "openWork": "Mở Work của bạn",
+                "retry": "Thử lại",
+                "openPlugins": "Mở cài đặt Plugin",
+                "signIn": "Đăng nhập",
+                "openDashboard": "Đến bảng điều khiển",
+                "openHint": "Bạn có thể mở Work ngay bây giờ. Quá trình tạo nội dung vẫn tiếp tục ở đó và trong nền."
+            },
+            "leaving": {
+                "workTitle": "Đang mở {name}…",
+                "workDescription": "Nội dung của Work đang được tạo. Tiến trình và nhật ký vẫn tiếp tục trên trang của Work. Lần tải đầu tiên có thể mất vài giây.",
+                "dashboardTitle": "Đang mở bảng điều khiển của bạn…",
+                "dashboardDescription": "Đang tải tài khoản của bạn. Lần tải đầu tiên có thể mất vài giây."
+            },
+            "guest": {
+                "starting": "Đang chuẩn bị không gian làm việc của bạn…",
+                "title": "Cùng bắt đầu nào",
+                "retry": "Thử lại",
+                "signUp": "Đăng ký",
+                "errors": {
+                    "attempted": "Chúng tôi không thể bắt đầu phiên khách. Vui lòng đăng ký để tiếp tục.",
+                    "throttled": "Quá nhiều lần thử. Vui lòng thử lại sau giây lát.",
+                    "captcha": "Chúng tôi không thể xác minh trình duyệt của bạn. Vui lòng đăng ký để tiếp tục.",
+                    "error": "Không thể bắt đầu phiên khách. Vui lòng đăng ký để tiếp tục."
+                }
+            }
         }
     },
     "dashboard": {
@@ -4108,7 +4424,9 @@
                 "empty": "Không có thông báo mới",
                 "fetchFailed": "Không tải được thông báo",
                 "dismissFailed": "Không thể xóa thông báo",
-                "settingsLink": "Cài đặt thông báo →"
+                "settingsLink": "Cài đặt thông báo →",
+                "unreadCount": "({count} chưa đọc)",
+                "markAllRead": "Đánh dấu tất cả là đã đọc"
             },
             "help": {
                 "title": "Trợ giúp & Tài nguyên",
@@ -14697,7 +15015,8 @@
             "resendVerification": "Gửi lại email xác thực",
             "help": "Trợ giúp",
             "deleteAccount": "Xóa tài khoản của bạn",
-            "about": "Giới thiệu"
+            "about": "Giới thiệu",
+            "onboarding": "Bắt đầu"
         }
     },
     "api": {
@@ -14894,7 +15213,9 @@
             "build": "Bản dựng",
             "web": "Web",
             "api": "API",
-            "about": "Giới thiệu"
+            "about": "Giới thiệu",
+            "copyright": "© {year}-nay, <link>{company}</link>, bởi {owner}. Bảo lưu mọi quyền.",
+            "visit": "Truy cập trang web {company}"
         },
         "markdown": {
             "showMore": "Hiện thêm",

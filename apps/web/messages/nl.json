@@ -826,6 +826,322 @@
                 "seedFailed": "Je startagents konden niet worden ingesteld. Probeer het opnieuw."
             },
             "skipHint": "Optioneel: sla dit over als je het liever niet zegt. Je antwoorden verbeteren alleen de suggesties en kunnen later worden gewijzigd."
+        },
+        "setup": {
+            "badge": "Installatie",
+            "title": "Aan de slag met Ever Works",
+            "subtitle": "Een begeleide installatie in meerdere stappen. Je kunt elke keuze later wijzigen in Instellingen.",
+            "closeWizard": "Wizard sluiten",
+            "saveFailed": "Je voortgang in de installatie kon niet worden opgeslagen",
+            "footer": {
+                "back": "Terug",
+                "next": "Volgende",
+                "finish": "Voltooien",
+                "finishLater": "Later voltooien",
+                "skipStep": "Stap overslaan",
+                "skipForNow": "Later instellen",
+                "refresh": "Vernieuwen",
+                "refreshStatus": "Status vernieuwen",
+                "progress": "Stap {current} van {total}"
+            },
+            "steps": {
+                "welcome": "Welkom",
+                "ai-choice": "Je AI-keuze",
+                "ai-config": "AI configureren",
+                "storage-choice": "Je Git-opslag",
+                "storage-config": "Opslag configureren",
+                "db-choice": "Je database",
+                "deploy-choice": "Je deployment",
+                "deploy-config": "Deployment configureren",
+                "desktop-choice": "Waar het draait",
+                "profile": "Wat voor werk doe je?",
+                "roster": "Je agents",
+                "communication": "Communicatie",
+                "plugins-catalog": "Plug-ins en integraties",
+                "create-work": "Maak je eerste Work"
+            },
+            "choices": {
+                "ai": {
+                    "description": "Kies de AI-provider die de content genereert.",
+                    "configDescription": "Plak hieronder je inloggegevens. Sla deze stap over als je er later op wilt terugkomen."
+                },
+                "storage": {
+                    "description": "Waar wil je de repositories van je Works bewaren?",
+                    "configTitle": "Verbind je GitHub-account",
+                    "configDescription": "Log in met GitHub, zodat we de repositories van je Works kunnen maken."
+                },
+                "db": {
+                    "description": "Waar moet de database van je Work staan? Ever Works DB wordt volledig voor je beheerd. Met “Eigen database” vul je de verbindingsgegevens in op de pagina “Deployen” nadat je Work is gemaakt.",
+                    "configDescription": "Kies waar je Works hun gegevens opslaan: in de beheerde Ever Works DB (voor elk Work wordt een database aangemaakt) of op je eigen Postgres-server."
+                },
+                "deploy": {
+                    "description": "Waar wil je je Works deployen?",
+                    "configDescription": "Voeg inloggegevens voor de deployment toe. Je kunt dit later wijzigen."
+                },
+                "desktop": {
+                    "title": "Waar Ever Works draait",
+                    "description": "Bij deze keuze gaat het niet om een provider. Ze bepaalt wat we je na de installatie als volgende laten zien."
+                },
+                "configure": "{name} configureren",
+                "notInstalled": "Deze integratie is niet geïnstalleerd in deze omgeving. Je kunt een andere optie kiezen, of de stap overslaan en de integratie later configureren via Instellingen → Plug-ins."
+            },
+            "badges": {
+                "default": "Standaard",
+                "byok": "BYOK",
+                "planned": "Binnenkort beschikbaar"
+            },
+            "cards": {
+                "ai": {
+                    "ever-works": {
+                        "description": "Gebruik de AI-provider die Ever Works heeft geconfigureerd. Je hoeft niets in te stellen."
+                    },
+                    "openrouter": {
+                        "description": "Laat AI-aanroepen via OpenRouter lopen met je eigen API-sleutel."
+                    },
+                    "claude-code": {
+                        "description": "Gebruik Anthropic Claude via de Claude Code CLI. Met een OAuth Token gebruik je je Pro/Max-abonnement, zonder kosten per token."
+                    },
+                    "codex": {
+                        "description": "OpenAI Codex CLI, met inloggen via een apparaatcode."
+                    },
+                    "gemini": {
+                        "description": "Google Gemini met je API-sleutel van AI Studio."
+                    },
+                    "grok": {
+                        "description": "xAI Grok met je API-sleutel van xAI."
+                    }
+                },
+                "storage": {
+                    "ever-works-git": {
+                        "description": "Push de repositories van je Works naar een beheerde GitHub-organisatie van Ever Works.",
+                        "planned": "Binnenkort beschikbaar: een beheerde GitHub-organisatie van Ever Works voor de repositories van je Works."
+                    },
+                    "user-github": {
+                        "title": "Je GitHub",
+                        "description": "Push de repositories van je Works naar je eigen GitHub-account of GitHub-organisatie."
+                    },
+                    "user-gitlab": {
+                        "title": "Je GitLab",
+                        "planned": "Binnenkort beschikbaar: je eigen GitLab."
+                    },
+                    "user-git": {
+                        "title": "Je Git",
+                        "planned": "Binnenkort beschikbaar: een zelf gehoste Git-server."
+                    }
+                },
+                "db": {
+                    "ever-works-db": {
+                        "description": "Een beheerde database die automatisch voor je Work wordt aangemaakt. Je hoeft niets in te stellen.",
+                        "planned": "Binnenkort beschikbaar: een beheerde database die automatisch voor je Work wordt aangemaakt."
+                    },
+                    "custom": {
+                        "title": "Eigen database",
+                        "description": "Gebruik je eigen database: vul tijdens de installatie de verbindingsreeks in (die geldt voor al je Works, en voor elk Work wordt een database aangemaakt)."
+                    }
+                },
+                "deploy": {
+                    "ever-works": {
+                        "description": "Deploy naar het klantencluster van Ever Works ({limit, plural, one {maximaal # actief Work} other {maximaal # actieve Works}} per account).",
+                        "planned": "Binnenkort beschikbaar: beheerde deployments op het klantencluster van Ever Works."
+                    },
+                    "vercel": {
+                        "description": "Deploy naar je eigen Vercel-team met je API-token."
+                    },
+                    "k8s": {
+                        "description": "Deploy naar je eigen Kubernetes-cluster: plak een kubeconfig."
+                    }
+                },
+                "desktop": {
+                    "cloud": {
+                        "title": "Het gehoste platform",
+                        "description": "Alles draait bij Ever Works. Je hoeft niets te installeren."
+                    },
+                    "desktop": {
+                        "title": "Op mijn machine",
+                        "description": "Ever Works Desktop voert de API en de webapp lokaal uit en bewaakt ze voor je."
+                    },
+                    "own-nodes": {
+                        "title": "Op mijn eigen machines",
+                        "description": "Het platform draait waar je wilt, maar je eigen machines voeren het werk uit: registreer ze als Fleet-nodes."
+                    }
+                }
+            },
+            "welcome": {
+                "title": "Welkom bij Ever Works",
+                "description": "Ever Works is een open platform voor AI-agents. Je bouwt er webapps vol content en Git-repositories mee en publiceert ze daarna als live sites. Maak directory’s, websites, landingspagina’s, blogs en awesome-lijsten, of ga verder met Missies, Agents, Taken en Bedrijven: alles met AI gegenereerd, in Git bewaard en met één klik gedeployd. In deze korte installatie leg je een paar standaardwaarden vast (AI, opslag, deployment). Je kunt ze allemaal later wijzigen in Instellingen.",
+                "buildTitle": "Bouw bijna alles",
+                "buildDescription": "Directory’s, websites, landingspagina’s, blogs en awesome-lijsten, en ook Missies, Agents, Taken en Bedrijven.",
+                "generatedTitle": "Met AI gegenereerd en in Git bewaard",
+                "generatedDescription": "Content, items, tags en categorieën worden voor je gegenereerd en met versiebeheer bewaard in een echte Git-repository.",
+                "deployTitle": "Deployen met één klik",
+                "deployDescription": "Publiceer naar een beheerd cluster van Ever Works of naar je eigen cluster: elk project gaat als live site online.",
+                "next": "Dit komt hierna"
+            },
+            "connect": {
+                "title": "Verbinden met Ever Platform",
+                "optional": "(optioneel)",
+                "description": "Werk samen met andere organisaties, krijg een openbaar profiel met een eigen gebruikersnaam, gratis credits en de mogelijkheid om in te loggen met Ever ID, en beheer licenties en leden op één plek. Ever Works werkt ook volledig zonder deze verbinding, en je kunt later verbinden via Instellingen.",
+                "operator": "De operator van deze installatie schakelt het verbinden in. In Instellingen lees je hoe dat werkt.",
+                "connect": "Verbinden",
+                "notNow": "Niet nu"
+            },
+            "integrations": {
+                "title": "Integraties voor gevorderden",
+                "description": "De meeste mensen slaan dit over. Je kunt elke integratie later verbinden via <link>Instellingen → Plug-ins</link>. Klik op een kaart als je nu alvast wilt kijken.",
+                "empty": "Er zijn op dit moment geen extra integraties beschikbaar.",
+                "configure": "Configureren",
+                "close": "Sluiten"
+            },
+            "quickStart": {
+                "badge": "Snelstart",
+                "title": "Breng je idee tot leven",
+                "description": "Je bent begonnen met een prompt, dus je Work wordt ingesteld met de standaardwaarden hieronder. Je kunt ze allemaal later wijzigen in Instellingen.",
+                "progress": "Voortgang van de snelstart",
+                "done": "klaar",
+                "idea": "Je idee",
+                "generate": "Genereren",
+                "generating": "Bezig met genereren",
+                "open": "Je Work openen",
+                "ai": "AI",
+                "storage": "Git-opslag",
+                "hosting": "Hosting",
+                "customize": "Liever de installatie aanpassen ({count, plural, one {# stap} other {# stappen}})",
+                "close": "Sluiten",
+                "intro": "Controleer je prompt of pas hem aan en start dan de generatie. We maken het Work met de instellingen links en genereren de content. Je kunt elke stap hieronder volgen."
+            },
+            "kinds": {
+                "website": "Website",
+                "landing-page": "Landingspagina",
+                "blog": "Blog",
+                "directory": "Directorywebsite",
+                "awesome-repo": "Awesome-repo",
+                "knowledge-base": "Kennisbank",
+                "store": "Winkel"
+            },
+            "create": {
+                "headings": {
+                    "first": "Maak je eerste Work",
+                    "idle": "Klaar om te genereren",
+                    "running": "Je Work wordt gemaakt",
+                    "start-failed": "We konden de generatie niet starten",
+                    "generated": "Je Work is klaar",
+                    "stopped": "De generatie is gestopt",
+                    "lost": "De generatie wordt niet meer gevolgd"
+                },
+                "first": "Alles staat klaar. Klik op de knop hieronder om te beginnen. Je keuzes uit de vorige stappen zijn opgeslagen en gelden voor elk nieuw Work.",
+                "review": "We hebben je keuzes uit de wizard opgeslagen. Controleer de prompt hieronder of pas hem aan en start dan de generatie: repositories, items en deployment in één keer.",
+                "starting": "Je Work en de bijbehorende repository worden gemaakt, daarna start de generatie. Volg de voortgang hieronder.",
+                "generating": "Je Work bestaat en de content wordt gegenereerd. Volg de voortgang hieronder of open het Work. De generatie loopt in beide gevallen door.",
+                "generated": "Alles is klaar. Je Work wordt geopend…",
+                "failed": "Je Work bestaat, maar de generatie is gestopt. In het log hieronder zie je waar.",
+                "cancelled": "De generatie is geannuleerd.",
+                "lost": "Deze pagina volgt de generatie niet meer. De toelichting hieronder zegt waarom en wat je kunt doen.",
+                "prompt": "Prompt",
+                "kind": "Type: {kind}",
+                "generateNow": "Nu genereren",
+                "createFirst": "Maak je eerste Work",
+                "nextSteps": {
+                    "desktop": {
+                        "title": "Installatie van Ever Works Desktop afronden",
+                        "description": "Ever Works Desktop bewaakt de API en de webapp op deze machine. Controleer of de services goed werken en kies dan de job-runtime die ze moeten gebruiken."
+                    },
+                    "own-nodes": {
+                        "title": "Voeg je eerste node toe",
+                        "description": "Registreer de machines die je werk moeten uitvoeren. Maak hier een registratietoken aan en start daarna op elke machine de app Desktop Node of de node zonder interface."
+                    }
+                }
+            },
+            "console": {
+                "label": "Generatieconsole",
+                "elapsed": "Verstreken tijd",
+                "progress": "Voortgang van de generatie",
+                "log": "Generatielog",
+                "items": "{count, plural, one {# item gegenereerd} other {# items gegenereerd}}",
+                "step": "Stap {current} van {total}: {name}",
+                "phases": {
+                    "idle": "Gereed",
+                    "starting": "Je Work wordt gemaakt…",
+                    "start-failed": "Kon niet starten",
+                    "generating": "Bezig met genereren…",
+                    "generated": "Klaar",
+                    "failed": "Generatie mislukt",
+                    "cancelled": "Geannuleerd",
+                    "lost": "Wordt niet meer gevolgd"
+                },
+                "noStep": {
+                    "done": "Alle stappen klaar",
+                    "stopped": "Gestopt vóór de eerste stap",
+                    "lost": "Nog geen stap gemeld",
+                    "waiting": "Wachten op de eerste stap…"
+                },
+                "lines": {
+                    "retry": "Nieuwe poging…",
+                    "check": "Je prompt en je instellingen worden gecontroleerd",
+                    "create": "Je Work en de bijbehorende Git-repository worden gemaakt (dit kan tot een minuut duren)",
+                    "created": "Work “{name}” gemaakt",
+                    "started": "Generatie gestart",
+                    "waiting": "Wachten tot de generator de job oppakt…",
+                    "unreachable": "De server is op dit moment niet bereikbaar, we blijven het proberen. De generatie van je Work loopt hoe dan ook door.",
+                    "done": "Klaar: je Work is gegenereerd. Het wordt nu geopend…",
+                    "failed": "Generatie mislukt: {error}",
+                    "cancelled": "De generatie is geannuleerd."
+                },
+                "stopped": {
+                    "unauthenticated": "Je sessie is beëindigd, dus deze pagina kan de voortgang niet meer lezen. De generatie zelf loopt door.",
+                    "not-found": "Dit Work is niet meer te vinden. Mogelijk is het verwijderd.",
+                    "unreachable": "Wordt niet meer gevolgd: de server reageert al een tijdje niet. De generatie loopt door op de server."
+                },
+                "providers": {
+                    "pipeline": "Pipeline",
+                    "ai": "AI-provider",
+                    "search": "Zoeken",
+                    "contentExtractor": "Content-extractor",
+                    "screenshot": "Screenshot",
+                    "line": "{provider}: {message}"
+                },
+                "errors": {
+                    "start": "De generatie kon niet worden gestart. Probeer het opnieuw.",
+                    "generation": "De generatie is gestopt door een fout."
+                },
+                "hints": {
+                    "signIn": "Log opnieuw in om je Work op zijn eigen pagina te volgen. Als je Ever Works zonder account uitprobeerde, registreer je dan om de Works die je maakt te bewaren.",
+                    "missing": "Open het dashboard om je Works te zien.",
+                    "running": "De generatie loopt door. Open het Work om te zien hoe ver het is, of controleer je verbinding.",
+                    "failed": "Je Work is gemaakt, maar de generatie is gestopt. Open het Work om het volledige log te lezen en de generatie opnieuw te starten op het tabblad “Worker”, of probeer het hier opnieuw.",
+                    "cancelled": "De generatie is geannuleerd. Open het Work om de generatie opnieuw te starten op het tabblad “Worker”.",
+                    "demoBusy": "De demo-AI heeft het erg druk. Wacht een paar seconden en klik dan op “Opnieuw proberen”.",
+                    "demoLimit": "Dit is een demo met limieten. De melding hierboven noemt de limiet die je hebt bereikt. Registreer je voor een eigen account om verder te gaan, of open het dashboard om verder rond te kijken.",
+                    "providers": "Een provider die dit Work nodig heeft, is nog niet ingesteld. Stel die in via Instellingen → Plug-ins en klik dan op “Opnieuw proberen”. Je prompt blijft hier staan.",
+                    "quota": "Je hebt het aantal actieve Works bereikt dat je account toestaat. Open het dashboard om een Work te verwijderen dat je niet meer nodig hebt en probeer het dan opnieuw.",
+                    "captcha": "We konden deze browser niet verifiëren. Klik op “Opnieuw proberen” om de controle opnieuw uit te voeren. Als die blijft mislukken, sta deze site dan toe in je contentblocker en probeer het nog een keer.",
+                    "throttled": "Te veel pogingen in korte tijd. Wacht een minuut en probeer het dan opnieuw.",
+                    "generic": "Er is niets verloren: je prompt staat er nog. Probeer het opnieuw. Als het blijft mislukken, open dan het dashboard en maak het Work daar."
+                },
+                "openWork": "Je Work openen",
+                "retry": "Opnieuw proberen",
+                "openPlugins": "Plug-ininstellingen openen",
+                "signIn": "Inloggen",
+                "openDashboard": "Naar het dashboard",
+                "openHint": "Je kunt je Work nu openen. De generatie loopt daar en op de achtergrond door."
+            },
+            "leaving": {
+                "workTitle": "{name} wordt geopend…",
+                "workDescription": "Je Work wordt gegenereerd. De voortgang en het log lopen door op de pagina van het Work. De eerste keer laden kan een paar seconden duren.",
+                "dashboardTitle": "Je dashboard wordt geopend…",
+                "dashboardDescription": "Je account wordt geladen. De eerste keer laden kan een paar seconden duren."
+            },
+            "guest": {
+                "starting": "Je werkruimte wordt ingesteld…",
+                "title": "Laten we beginnen",
+                "retry": "Opnieuw proberen",
+                "signUp": "Registreren",
+                "errors": {
+                    "attempted": "We konden geen gastsessie starten. Registreer je om verder te gaan.",
+                    "throttled": "Te veel pogingen. Probeer het zo meteen opnieuw.",
+                    "captcha": "We konden je browser niet verifiëren. Registreer je om verder te gaan.",
+                    "error": "Er kon geen gastsessie worden gestart. Registreer je om verder te gaan."
+                }
+            }
         }
     },
     "dashboard": {
@@ -4108,7 +4424,9 @@
                 "empty": "Geen nieuwe meldingen",
                 "fetchFailed": "Kon meldingen niet laden",
                 "dismissFailed": "Kon melding niet sluiten",
-                "settingsLink": "Meldingsinstellingen →"
+                "settingsLink": "Meldingsinstellingen →",
+                "unreadCount": "({count} ongelezen)",
+                "markAllRead": "Alles markeren als gelezen"
             },
             "help": {
                 "title": "Help & bronnen",
@@ -14697,7 +15015,8 @@
             "resendVerification": "Verificatie-e-mail opnieuw versturen",
             "help": "Hulp",
             "deleteAccount": "Je account verwijderen",
-            "about": "Info"
+            "about": "Info",
+            "onboarding": "Aan de slag"
         }
     },
     "api": {
@@ -14894,7 +15213,9 @@
             "build": "Build",
             "web": "Web",
             "api": "API",
-            "about": "Info"
+            "about": "Info",
+            "copyright": "© {year}-heden, <link>{company}</link> van {owner}. Alle rechten voorbehouden.",
+            "visit": "Website van {company} bezoeken"
         },
         "markdown": {
             "showMore": "Meer tonen",

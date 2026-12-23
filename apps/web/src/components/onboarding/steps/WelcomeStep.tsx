@@ -1,5 +1,6 @@
 'use client';
 
+import { useTranslations } from 'next-intl';
 import { Boxes, GitBranch, Rocket } from 'lucide-react';
 import type { ConnectSuggestion } from '@/lib/ever-platform/licence-suggestions';
 import { ConnectEverPlatformCard } from '../ConnectEverPlatformCard';
@@ -9,7 +10,7 @@ export interface WelcomeStepProps {
      * Labels of the remaining wizard steps (Welcome excluded), passed from the
      * parent so the "what's next" overview always mirrors the dynamic flow
      * (6 base steps, up to 9 with BYOK config steps). Derived from
-     * `computeStepList` via the same `labelForStep` the SideNav uses, so the
+     * `computeStepList` with the same names the SideNav uses, so the
      * numbering here matches the sidebar.
      */
     readonly upcomingSteps?: ReadonlyArray<string>;
@@ -33,6 +34,13 @@ export function WelcomeStep({
     connectSuggestion = null,
     onConnectNotNow,
 }: WelcomeStepProps) {
+    const t = useTranslations('onboarding.setup.welcome');
+    const features = [
+        { Icon: Boxes, title: t('buildTitle'), description: t('buildDescription') },
+        { Icon: GitBranch, title: t('generatedTitle'), description: t('generatedDescription') },
+        { Icon: Rocket, title: t('deployTitle'), description: t('deployDescription') },
+    ];
+
     return (
         <div className="space-y-6 max-w-2xl">
             <div className="flex items-start gap-4">
@@ -41,40 +49,16 @@ export function WelcomeStep({
                 </div>
                 <div>
                     <h3 className="text-lg font-semibold text-text dark:text-text-dark">
-                        Welcome to Ever Works
+                        {t('title')}
                     </h3>
                     <p className="mt-1 text-sm text-text-muted dark:text-text-muted-dark">
-                        Ever Works is an open agentic runtime for building content-rich web apps and
-                        Git repositories, then publishing them as live sites. Spin up directories,
-                        websites, landing pages, blogs and awesome-lists — or go further with
-                        Missions, Agents, Tasks and Companies — all AI-generated, Git-backed and
-                        one-click deployed. This short setup captures a few defaults (AI, Storage,
-                        Deployment); you can change any of them later from Settings.
+                        {t('description')}
                     </p>
                 </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                {[
-                    {
-                        Icon: Boxes,
-                        title: 'Build almost anything',
-                        description:
-                            'Directories, websites, landing pages, blogs and awesome-lists — plus Missions, Agents, Tasks and Companies.',
-                    },
-                    {
-                        Icon: GitBranch,
-                        title: 'AI-generated & Git-backed',
-                        description:
-                            'Content, items, tags and categories are generated for you and versioned in a real Git repository.',
-                    },
-                    {
-                        Icon: Rocket,
-                        title: 'One-click deployment',
-                        description:
-                            'Publish to a managed Ever Works cluster or bring your own — every project ships as a live site.',
-                    },
-                ].map((feature) => (
+                {features.map((feature) => (
                     <div
                         key={feature.title}
                         className="rounded-lg border border-border dark:border-border-dark bg-surface dark:bg-surface-dark p-4"
@@ -98,7 +82,7 @@ export function WelcomeStep({
             {upcomingSteps.length > 0 ? (
                 <div className="rounded-xl border border-border dark:border-border-dark bg-surface-secondary/40 dark:bg-surface-secondary-dark/30 p-5">
                     <p className="text-sm font-semibold text-text dark:text-text-dark">
-                        Here&apos;s what&apos;s next
+                        {t('next')}
                     </p>
                     <ol className="mt-3 space-y-2">
                         {upcomingSteps.map((label, index) => (

@@ -826,6 +826,322 @@
                 "seedFailed": "Agen awal Anda tidak dapat disiapkan. Coba lagi."
             },
             "skipHint": "Opsional: lewati jika Anda memilih tidak menjawab. Jawaban Anda hanya menyempurnakan saran dan dapat diubah nanti."
+        },
+        "setup": {
+            "badge": "Penyiapan",
+            "title": "Mulai dengan Ever Works",
+            "subtitle": "Panduan dalam beberapa langkah. Anda dapat mengubah pilihan apa pun nanti dari Pengaturan.",
+            "closeWizard": "Tutup wizard penyiapan",
+            "saveFailed": "Gagal menyimpan kemajuan penyiapan Anda",
+            "footer": {
+                "back": "Kembali",
+                "next": "Berikutnya",
+                "finish": "Selesai",
+                "finishLater": "Selesaikan nanti",
+                "skipStep": "Lewati langkah",
+                "skipForNow": "Lewati, siapkan nanti",
+                "refresh": "Segarkan",
+                "refreshStatus": "Segarkan status",
+                "progress": "Langkah {current} dari {total}"
+            },
+            "steps": {
+                "welcome": "Selamat datang",
+                "ai-choice": "Pilihan AI Anda",
+                "ai-config": "Konfigurasi AI",
+                "storage-choice": "Penyimpanan Git Anda",
+                "storage-config": "Konfigurasi penyimpanan",
+                "db-choice": "Basis data Anda",
+                "deploy-choice": "Penerapan Anda",
+                "deploy-config": "Konfigurasi penerapan",
+                "desktop-choice": "Tempat dijalankan",
+                "profile": "Apa pekerjaan Anda?",
+                "roster": "Agen Anda",
+                "communication": "Komunikasi",
+                "plugins-catalog": "Plugin & Integrasi",
+                "create-work": "Buat Work pertama Anda"
+            },
+            "choices": {
+                "ai": {
+                    "description": "Pilih penyedia AI yang akan membuat konten.",
+                    "configDescription": "Tempelkan kredensial Anda di bawah. Lewati jika ingin kembali nanti."
+                },
+                "storage": {
+                    "description": "Di mana Anda ingin menyimpan repositori Work Anda?",
+                    "configTitle": "Hubungkan GitHub Anda",
+                    "configDescription": "Masuk dengan GitHub agar kami dapat membuat repositori Work Anda."
+                },
+                "db": {
+                    "description": "Di mana basis data Work Anda sebaiknya berada? Ever Works DB dikelola sepenuhnya. Jika memakai basis data Anda sendiri, detail koneksinya dimasukkan di halaman Penerapan setelah Work dibuat.",
+                    "configDescription": "Pilih tempat Works Anda menyimpan data: Ever Works DB yang terkelola (satu basis data disiapkan untuk setiap Work) atau server Postgres Anda sendiri."
+                },
+                "deploy": {
+                    "description": "Ke mana Works Anda akan diterapkan?",
+                    "configDescription": "Tambahkan kredensial penerapan. Anda dapat mengubahnya nanti."
+                },
+                "desktop": {
+                    "title": "Tempat Ever Works berjalan",
+                    "description": "Langkah ini bukan tentang penyedia. Pilihan Anda menentukan apa yang kami tunjukkan setelah penyiapan selesai."
+                },
+                "configure": "Konfigurasi {name}",
+                "notInstalled": "Integrasi ini tidak terinstal di lingkungan ini. Anda dapat memilih opsi lain, atau melewati langkah ini dan mengonfigurasinya nanti dari Pengaturan → Plugin."
+            },
+            "badges": {
+                "default": "Bawaan",
+                "byok": "BYOK",
+                "planned": "Segera hadir"
+            },
+            "cards": {
+                "ai": {
+                    "ever-works": {
+                        "description": "Gunakan penyedia AI yang telah dikonfigurasi oleh Ever Works. Anda tidak perlu mengatur apa pun."
+                    },
+                    "openrouter": {
+                        "description": "Salurkan panggilan AI melalui OpenRouter dengan kunci API Anda sendiri."
+                    },
+                    "claude-code": {
+                        "description": "Gunakan Anthropic Claude melalui Claude Code CLI. OAuth Token memakai langganan Pro/Max Anda tanpa biaya tambahan per token."
+                    },
+                    "codex": {
+                        "description": "Gunakan OpenAI Codex CLI dengan autentikasi perangkat."
+                    },
+                    "gemini": {
+                        "description": "Gunakan Google Gemini dengan kunci API AI Studio Anda."
+                    },
+                    "grok": {
+                        "description": "Gunakan xAI Grok dengan kunci API xAI Anda."
+                    }
+                },
+                "storage": {
+                    "ever-works-git": {
+                        "description": "Kirim repositori Work Anda ke organisasi GitHub yang dikelola Ever Works.",
+                        "planned": "Segera hadir: organisasi GitHub yang dikelola Ever Works untuk repositori Work Anda."
+                    },
+                    "user-github": {
+                        "title": "GitHub Anda",
+                        "description": "Kirim repositori Work ke akun atau organisasi GitHub Anda sendiri."
+                    },
+                    "user-gitlab": {
+                        "title": "GitLab Anda",
+                        "planned": "Segera hadir: gunakan GitLab Anda sendiri."
+                    },
+                    "user-git": {
+                        "title": "Git Anda",
+                        "planned": "Segera hadir: gunakan server Git yang Anda hosting sendiri."
+                    }
+                },
+                "db": {
+                    "ever-works-db": {
+                        "description": "Basis data terkelola yang disiapkan otomatis untuk Work Anda. Anda tidak perlu mengatur apa pun.",
+                        "planned": "Segera hadir: basis data terkelola yang disiapkan otomatis untuk Work Anda."
+                    },
+                    "custom": {
+                        "title": "Basis data Anda sendiri",
+                        "description": "Gunakan basis data Anda sendiri: masukkan string koneksi saat penyiapan (dipakai untuk semua Works Anda; satu basis data dibuat untuk setiap Work)."
+                    }
+                },
+                "deploy": {
+                    "ever-works": {
+                        "description": "Terapkan ke kluster pelanggan Ever Works (maksimal {limit, plural, other {# Work aktif}} per akun).",
+                        "planned": "Segera hadir: penerapan terkelola di kluster pelanggan Ever Works."
+                    },
+                    "vercel": {
+                        "description": "Terapkan ke tim Vercel Anda sendiri dengan token API Anda."
+                    },
+                    "k8s": {
+                        "description": "Terapkan ke kluster Kubernetes Anda sendiri: tempelkan kubeconfig."
+                    }
+                },
+                "desktop": {
+                    "cloud": {
+                        "title": "Platform yang di-hosting",
+                        "description": "Semuanya berjalan di Ever Works. Tidak ada yang perlu diinstal."
+                    },
+                    "desktop": {
+                        "title": "Di komputer saya",
+                        "description": "Ever Works Desktop menjalankan API dan aplikasi web secara lokal di komputer Anda dan mengawasi keduanya untuk Anda."
+                    },
+                    "own-nodes": {
+                        "title": "Di mesin saya sendiri",
+                        "description": "Platform berjalan di mana pun Anda mau, tetapi mesin Anda yang menjalankan pekerjaannya: daftarkan sebagai node Fleet."
+                    }
+                }
+            },
+            "welcome": {
+                "title": "Selamat datang di Ever Works",
+                "description": "Ever Works adalah platform terbuka tempat agen AI membangun aplikasi web yang kaya konten dan repositori Git, lalu menerbitkannya sebagai situs online. Buat direktori, situs web, halaman landing, blog, dan daftar awesome, atau melangkah lebih jauh dengan Misi, Agen, Tugas, dan Perusahaan. Semuanya dibuat oleh AI, disimpan di Git, dan diterapkan dengan satu klik. Penyiapan singkat ini menentukan beberapa pilihan bawaan (AI, penyimpanan, penerapan); semuanya dapat Anda ubah nanti dari Pengaturan.",
+                "buildTitle": "Bangun hampir apa saja",
+                "buildDescription": "Direktori, situs web, halaman landing, blog, dan daftar awesome, ditambah Misi, Agen, Tugas, dan Perusahaan.",
+                "generatedTitle": "Dibuat oleh AI & disimpan di Git",
+                "generatedDescription": "Konten, item, tag, dan kategori dibuat untuk Anda dan disimpan beserta riwayat versinya di repositori Git sungguhan.",
+                "deployTitle": "Penerapan satu klik",
+                "deployDescription": "Terbitkan ke kluster yang dikelola Ever Works atau gunakan kluster Anda sendiri. Setiap proyek tayang sebagai situs online.",
+                "next": "Inilah langkah berikutnya"
+            },
+            "connect": {
+                "title": "Hubungkan ke Ever Platform",
+                "optional": "(opsional)",
+                "description": "Bekerja sama dengan organisasi lain, dapatkan profil publik dan nama pengguna, kredit gratis, serta cara masuk dengan Ever ID, dan kelola lisensi serta anggota di satu tempat. Ever Works tetap berfungsi penuh tanpa koneksi ini, dan Anda dapat menghubungkannya nanti dari Pengaturan.",
+                "operator": "Koneksi ini diaktifkan oleh operator instalasi ini. Caranya dijelaskan di Pengaturan.",
+                "connect": "Hubungkan",
+                "notNow": "Nanti saja"
+            },
+            "integrations": {
+                "title": "Integrasi untuk pengguna berpengalaman",
+                "description": "Kebanyakan orang melewati langkah ini. Anda dapat menghubungkan integrasi mana pun nanti dari <link>Pengaturan → Plugin</link>. Klik sebuah kartu jika ingin melihatnya sekarang.",
+                "empty": "Saat ini tidak ada integrasi tambahan yang tersedia.",
+                "configure": "Konfigurasi",
+                "close": "Tutup"
+            },
+            "quickStart": {
+                "badge": "Mulai cepat",
+                "title": "Wujudkan ide Anda",
+                "description": "Anda memulai dengan prompt, jadi Work Anda disiapkan dengan pilihan bawaan di bawah. Semuanya dapat Anda ubah nanti di Pengaturan.",
+                "progress": "Kemajuan mulai cepat",
+                "done": "selesai",
+                "idea": "Ide Anda",
+                "generate": "Buat konten",
+                "generating": "Membuat konten",
+                "open": "Buka Work Anda",
+                "ai": "AI",
+                "storage": "Penyimpanan Git",
+                "hosting": "Hosting",
+                "customize": "Atur sendiri penyiapannya ({count, plural, other {# langkah}})",
+                "close": "Tutup",
+                "intro": "Tinjau atau ubah sedikit prompt Anda, lalu mulai buat kontennya. Kami membuat Work dengan penyiapan di sebelah kiri dan menyusun kontennya, dan Anda dapat mengikuti setiap langkah di bawah."
+            },
+            "kinds": {
+                "website": "Situs web",
+                "landing-page": "Halaman landing",
+                "blog": "Blog",
+                "directory": "Situs direktori",
+                "awesome-repo": "Repositori Awesome",
+                "knowledge-base": "Basis pengetahuan",
+                "store": "Toko"
+            },
+            "create": {
+                "headings": {
+                    "first": "Buat Work pertama Anda",
+                    "idle": "Siap membuat konten",
+                    "running": "Work Anda sedang dibangun",
+                    "start-failed": "Kami tidak dapat memulai pembuatan konten",
+                    "generated": "Work Anda sudah siap",
+                    "stopped": "Pembuatan konten terhenti",
+                    "lost": "Pembuatan konten tidak lagi dipantau"
+                },
+                "first": "Semua sudah siap. Tekan tombol di bawah untuk mulai membangun. Pilihan Anda di atas sudah disimpan dan akan dipakai oleh setiap Work baru.",
+                "review": "Pilihan Anda di wizard sudah kami simpan. Tinjau atau ubah sedikit prompt di bawah, lalu mulai buat kontennya: repositori, item, dan penerapan sekaligus.",
+                "starting": "Work Anda dan repositorinya sedang dibuat, setelah itu pembuatan konten dimulai. Ikuti prosesnya di bawah.",
+                "generating": "Work Anda sudah ada dan kontennya sedang dibuat. Ikuti prosesnya di bawah, atau buka Work. Pembuatan konten tetap berjalan, apa pun yang Anda pilih.",
+                "generated": "Semua selesai. Membuka Work Anda…",
+                "failed": "Work Anda sudah ada, tetapi pembuatan kontennya terhenti. Log di bawah menunjukkan di mana.",
+                "cancelled": "Pembuatan konten dibatalkan.",
+                "lost": "Halaman ini berhenti memantau pembuatan konten. Catatan di bawah menjelaskan alasannya dan apa yang perlu dilakukan.",
+                "prompt": "Prompt",
+                "kind": "Jenis: {kind}",
+                "generateNow": "Buat konten sekarang",
+                "createFirst": "Buat Work pertama Anda",
+                "nextSteps": {
+                    "desktop": {
+                        "title": "Selesaikan penyiapan desktop Anda",
+                        "description": "Ever Works Desktop mengawasi API dan aplikasi web di komputer ini. Pastikan semua layanan berjalan baik, lalu pilih runtime job yang akan dipakai."
+                    },
+                    "own-nodes": {
+                        "title": "Tambahkan node pertama Anda",
+                        "description": "Daftarkan mesin yang akan menjalankan pekerjaan Anda. Buat token pendaftaran di sini, lalu jalankan aplikasi Desktop Node atau node tanpa antarmuka di setiap mesin."
+                    }
+                }
+            },
+            "console": {
+                "label": "Konsol pembuatan konten",
+                "elapsed": "Waktu yang berlalu",
+                "progress": "Kemajuan pembuatan konten",
+                "log": "Log pembuatan konten",
+                "items": "{count, plural, other {# item dibuat}}",
+                "step": "Langkah {current} dari {total}: {name}",
+                "phases": {
+                    "idle": "Siap",
+                    "starting": "Membuat Work Anda…",
+                    "start-failed": "Tidak dapat dimulai",
+                    "generating": "Membuat konten…",
+                    "generated": "Selesai",
+                    "failed": "Pembuatan konten gagal",
+                    "cancelled": "Dibatalkan",
+                    "lost": "Pemantauan berhenti"
+                },
+                "noStep": {
+                    "done": "Semua langkah selesai",
+                    "stopped": "Terhenti sebelum langkah pertama",
+                    "lost": "Belum ada langkah yang dilaporkan",
+                    "waiting": "Menunggu langkah pertama…"
+                },
+                "lines": {
+                    "retry": "Mencoba lagi…",
+                    "check": "Memeriksa prompt dan penyiapan Anda",
+                    "create": "Membuat Work Anda dan repositori Git-nya, ini bisa memakan waktu hingga satu menit",
+                    "created": "Work \"{name}\" telah dibuat",
+                    "started": "Pembuatan konten dimulai",
+                    "waiting": "Menunggu generator mulai bekerja…",
+                    "unreachable": "Server tidak dapat dijangkau saat ini, kami masih mencoba. Pembuatan konten Work Anda tetap berjalan.",
+                    "done": "Selesai: konten Work Anda sudah dibuat. Membukanya sekarang…",
+                    "failed": "Pembuatan konten gagal: {error}",
+                    "cancelled": "Pembuatan konten dibatalkan."
+                },
+                "stopped": {
+                    "unauthenticated": "Sesi Anda telah berakhir, jadi halaman ini tidak dapat lagi membaca kemajuannya. Pembuatan kontennya sendiri tetap berjalan.",
+                    "not-found": "Work ini tidak dapat ditemukan lagi. Mungkin sudah dihapus.",
+                    "unreachable": "Pemantauan berhenti: server sudah beberapa waktu tidak merespons. Pembuatan konten tetap berjalan di server."
+                },
+                "providers": {
+                    "pipeline": "Pipeline",
+                    "ai": "Penyedia AI",
+                    "search": "Pencarian",
+                    "contentExtractor": "Ekstraktor konten",
+                    "screenshot": "Tangkapan layar",
+                    "line": "{provider}: {message}"
+                },
+                "errors": {
+                    "start": "Pembuatan konten gagal dimulai. Harap coba lagi.",
+                    "generation": "Pembuatan konten terhenti karena kesalahan."
+                },
+                "hints": {
+                    "signIn": "Masuk lagi untuk memantau Work Anda di halamannya. Jika Anda sedang mencoba Ever Works tanpa akun, daftarlah untuk menyimpan Works yang Anda buat.",
+                    "missing": "Buka dasbor untuk melihat Works Anda.",
+                    "running": "Pembuatan konten tetap berjalan. Buka Work untuk melihat sudah sampai mana, atau periksa koneksi Anda.",
+                    "failed": "Work Anda sudah dibuat, tetapi pembuatan kontennya terhenti. Buka Work untuk membaca log lengkap dan memulai lagi pembuatan konten dari tab Worker, atau coba lagi di sini.",
+                    "cancelled": "Pembuatan konten dibatalkan. Buka Work untuk memulainya lagi dari tab Worker.",
+                    "demoBusy": "AI demo sedang sibuk. Tunggu beberapa detik, lalu tekan “Coba lagi”.",
+                    "demoLimit": "Ini demo dengan batasan, dan pesan di atas menyebutkan batas yang Anda capai. Daftar dan buat akun Anda sendiri untuk melangkah lebih jauh, atau buka dasbor untuk terus melihat-lihat.",
+                    "providers": "Penyedia yang dibutuhkan Work ini belum disiapkan. Siapkan di Pengaturan → Plugin, lalu tekan “Coba lagi”. Prompt Anda tetap ada di sini.",
+                    "quota": "Anda sudah mencapai jumlah Works aktif yang diizinkan untuk akun Anda. Buka dasbor untuk menghapus Work yang tidak lagi Anda perlukan, lalu coba lagi.",
+                    "captcha": "Kami tidak dapat memverifikasi browser ini. Tekan “Coba lagi” untuk mengulang pemeriksaan. Jika terus gagal, izinkan situs ini di pemblokir konten Anda, lalu coba sekali lagi.",
+                    "throttled": "Terlalu banyak percobaan dalam waktu singkat. Tunggu satu menit, lalu coba lagi.",
+                    "generic": "Tidak ada yang hilang, prompt Anda masih di sini. Coba lagi. Jika terus gagal, buka dasbor dan buat Work dari sana."
+                },
+                "openWork": "Buka Work Anda",
+                "retry": "Coba lagi",
+                "openPlugins": "Buka pengaturan Plugin",
+                "signIn": "Masuk",
+                "openDashboard": "Buka dasbor",
+                "openHint": "Anda dapat membuka Work Anda sekarang. Pembuatan konten tetap berjalan di sana dan di latar belakang."
+            },
+            "leaving": {
+                "workTitle": "Membuka {name}…",
+                "workDescription": "Konten Work Anda sedang dibuat. Kemajuan dan lognya berlanjut di halaman Work. Pemuatan pertama bisa memakan waktu beberapa detik.",
+                "dashboardTitle": "Membuka dasbor Anda…",
+                "dashboardDescription": "Memuat akun Anda. Pemuatan pertama bisa memakan waktu beberapa detik."
+            },
+            "guest": {
+                "starting": "Menyiapkan ruang kerja Anda…",
+                "title": "Mari kita mulai",
+                "retry": "Coba lagi",
+                "signUp": "Daftar",
+                "errors": {
+                    "attempted": "Kami tidak dapat memulai sesi tamu. Harap daftar untuk melanjutkan.",
+                    "throttled": "Terlalu banyak percobaan. Harap coba lagi sebentar lagi.",
+                    "captcha": "Kami tidak dapat memverifikasi browser Anda. Harap daftar untuk melanjutkan.",
+                    "error": "Sesi tamu tidak dapat dimulai. Harap daftar untuk melanjutkan."
+                }
+            }
         }
     },
     "dashboard": {
@@ -4108,7 +4424,9 @@
                 "empty": "Tidak ada pemberitahuan baru",
                 "fetchFailed": "Gagal memuat pemberitahuan",
                 "dismissFailed": "Gagal menutup pemberitahuan",
-                "settingsLink": "Pengaturan notifikasi →"
+                "settingsLink": "Pengaturan notifikasi →",
+                "unreadCount": "({count} belum dibaca)",
+                "markAllRead": "Tandai semua sudah dibaca"
             },
             "help": {
                 "title": "Bantuan & Sumber Daya",
@@ -14697,7 +15015,8 @@
             "resendVerification": "Kirim Ulang Email Verifikasi",
             "help": "Bantuan",
             "deleteAccount": "Hapus Akun Anda",
-            "about": "Tentang"
+            "about": "Tentang",
+            "onboarding": "Mulai"
         }
     },
     "api": {
@@ -14894,7 +15213,9 @@
             "build": "Build",
             "web": "Web",
             "api": "API",
-            "about": "Tentang"
+            "about": "Tentang",
+            "copyright": "© {year} hingga sekarang, <link>{company}</link> oleh {owner}. Hak cipta dilindungi.",
+            "visit": "Kunjungi situs web {company}"
         },
         "markdown": {
             "showMore": "Tampilkan lebih banyak",

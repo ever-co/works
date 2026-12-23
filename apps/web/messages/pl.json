@@ -826,6 +826,322 @@
                 "seedFailed": "Nie udało się skonfigurować Twoich początkowych agentów. Spróbuj ponownie."
             },
             "skipHint": "Opcjonalne: pomiń, jeśli wolisz nie odpowiadać. Twoje odpowiedzi służą tylko do ulepszania sugestii i możesz je później zmienić."
+        },
+        "setup": {
+            "badge": "Konfiguracja",
+            "title": "Pierwsze kroki z Ever Works",
+            "subtitle": "Konfiguracja krok po kroku. Każdy wybór możesz później zmienić w Ustawieniach.",
+            "closeWizard": "Zamknij kreator",
+            "saveFailed": "Nie udało się zapisać postępu konfiguracji",
+            "footer": {
+                "back": "Wstecz",
+                "next": "Dalej",
+                "finish": "Zakończ",
+                "finishLater": "Dokończ później",
+                "skipStep": "Pomiń krok",
+                "skipForNow": "Ustaw później",
+                "refresh": "Odśwież",
+                "refreshStatus": "Odśwież status",
+                "progress": "Krok {current} z {total}"
+            },
+            "steps": {
+                "welcome": "Witamy",
+                "ai-choice": "Wybór AI",
+                "ai-config": "Konfiguracja AI",
+                "storage-choice": "Twój magazyn Git",
+                "storage-config": "Konfiguracja magazynu",
+                "db-choice": "Twoja baza danych",
+                "deploy-choice": "Twoje wdrożenie",
+                "deploy-config": "Konfiguracja wdrożenia",
+                "desktop-choice": "Gdzie wszystko działa",
+                "profile": "Czym się zajmujesz?",
+                "roster": "Twoi agenci",
+                "communication": "Komunikacja",
+                "plugins-catalog": "Wtyczki i integracje",
+                "create-work": "Utwórz swój pierwszy Work"
+            },
+            "choices": {
+                "ai": {
+                    "description": "Wybierz dostawcę AI, który będzie generować treści.",
+                    "configDescription": "Wklej poniżej swoje poświadczenia. Możesz pominąć ten krok i wrócić do niego później."
+                },
+                "storage": {
+                    "description": "Gdzie przechowywać repozytoria Twoich Works?",
+                    "configTitle": "Połącz swój GitHub",
+                    "configDescription": "Zaloguj się przez GitHub, abyśmy mogli utworzyć repozytoria Twoich Works."
+                },
+                "db": {
+                    "description": "Gdzie ma się znajdować baza danych Twojego Work? Ever Works DB jest w pełni zarządzana przez nas. Jeśli wybierzesz opcję „Własna baza danych”, dane połączenia podasz na stronie wdrożenia, gdy Work będzie już utworzony.",
+                    "configDescription": "Wybierz, gdzie Twoje Works przechowują dane: w zarządzanej Ever Works DB (dla każdego Work tworzona jest osobna baza danych) czy na Twoim własnym serwerze Postgres."
+                },
+                "deploy": {
+                    "description": "Gdzie wdrażać Twoje Works?",
+                    "configDescription": "Dodaj poświadczenia do wdrożeń. Możesz je później zmienić."
+                },
+                "desktop": {
+                    "title": "Gdzie działa Ever Works",
+                    "description": "Tutaj nie wybierasz dostawcy: od odpowiedzi zależy, co zaproponujemy Ci zaraz po zakończeniu konfiguracji."
+                },
+                "configure": "Konfiguracja {name}",
+                "notInstalled": "Ta integracja nie jest zainstalowana w tym środowisku. Możesz wybrać inną opcję albo pominąć ten krok i skonfigurować ją później w sekcji Ustawienia → Wtyczki."
+            },
+            "badges": {
+                "default": "Domyślnie",
+                "byok": "BYOK",
+                "planned": "Wkrótce"
+            },
+            "cards": {
+                "ai": {
+                    "ever-works": {
+                        "description": "Dostawca AI skonfigurowany już w Ever Works. Nie musisz niczego ustawiać."
+                    },
+                    "openrouter": {
+                        "description": "Zapytania do AI przechodzą przez OpenRouter z Twoim własnym kluczem API."
+                    },
+                    "claude-code": {
+                        "description": "Anthropic Claude przez Claude Code CLI. OAuth Token korzysta z Twojej subskrypcji Pro/Max, bez osobnych opłat za tokeny."
+                    },
+                    "codex": {
+                        "description": "OpenAI Codex CLI z logowaniem za pomocą kodu urządzenia."
+                    },
+                    "gemini": {
+                        "description": "Google Gemini z Twoim kluczem API z AI Studio."
+                    },
+                    "grok": {
+                        "description": "xAI Grok z Twoim kluczem API od xAI."
+                    }
+                },
+                "storage": {
+                    "ever-works-git": {
+                        "description": "Repozytoria Twoich Works trafiają do organizacji Ever Works w serwisie GitHub, którą zarządzamy my.",
+                        "planned": "Wkrótce: zarządzana organizacja Ever Works w serwisie GitHub na repozytoria Twoich Works."
+                    },
+                    "user-github": {
+                        "title": "Twój GitHub",
+                        "description": "Repozytoria Twoich Works trafiają na Twoje własne konto lub do Twojej organizacji w serwisie GitHub."
+                    },
+                    "user-gitlab": {
+                        "title": "Twój GitLab",
+                        "planned": "Wkrótce: będzie można połączyć własny GitLab."
+                    },
+                    "user-git": {
+                        "title": "Twój Git",
+                        "planned": "Wkrótce: będzie można używać własnego serwera Git."
+                    }
+                },
+                "db": {
+                    "ever-works-db": {
+                        "description": "Zarządzana baza danych, tworzona automatycznie dla Twojego Work. Nie musisz niczego ustawiać.",
+                        "planned": "Wkrótce: zarządzana baza danych, tworzona automatycznie dla Twojego Work."
+                    },
+                    "custom": {
+                        "title": "Własna baza danych",
+                        "description": "Użyj własnej bazy danych: podaj ciąg połączenia podczas konfiguracji (używany dla wszystkich Twoich Works, a dla każdego Work tworzona jest osobna baza danych)."
+                    }
+                },
+                "deploy": {
+                    "ever-works": {
+                        "description": "Wdrożenie w klastrze Ever Works dla klientów ({limit, plural, one {do # aktywnego Work} few {do # aktywnych Works} many {do # aktywnych Works} other {do # aktywnego Work}} na konto).",
+                        "planned": "Wkrótce: zarządzane wdrożenia w klastrze Ever Works dla klientów."
+                    },
+                    "vercel": {
+                        "description": "Wdrożenie w Twoim własnym zespole Vercel z użyciem Twojego tokenu API."
+                    },
+                    "k8s": {
+                        "description": "Wdrożenie w Twoim własnym klastrze Kubernetes: wklej kubeconfig."
+                    }
+                },
+                "desktop": {
+                    "cloud": {
+                        "title": "Platforma w chmurze",
+                        "description": "Wszystko działa po stronie Ever Works. Nie trzeba niczego instalować."
+                    },
+                    "desktop": {
+                        "title": "Na moim komputerze",
+                        "description": "Ever Works Desktop uruchamia API i aplikację internetową lokalnie i samodzielnie nadzoruje ich działanie."
+                    },
+                    "own-nodes": {
+                        "title": "Na moich własnych maszynach",
+                        "description": "Platforma działa tam, gdzie chcesz, a pracę wykonują Twoje maszyny: zarejestruj je jako węzły Fleet."
+                    }
+                }
+            },
+            "welcome": {
+                "title": "Witamy w Ever Works",
+                "description": "Ever Works to otwarte środowisko dla agentów AI, w którym tworzysz bogate w treści aplikacje internetowe i repozytoria Git, a potem publikujesz je jako działające strony. Twórz katalogi, strony internetowe, strony docelowe, blogi i listy awesome albo idź dalej z misjami, agentami, zadaniami i firmami. Wszystko generuje AI, wszystko jest przechowywane w Git i wdrażane jednym kliknięciem. W tej krótkiej konfiguracji wybierzesz kilka ustawień domyślnych (AI, magazyn, wdrożenie). Każde z nich możesz później zmienić w Ustawieniach.",
+                "buildTitle": "Zbuduj niemal wszystko",
+                "buildDescription": "Katalogi, strony internetowe, strony docelowe, blogi i listy awesome, a także misje, agenci, zadania i firmy.",
+                "generatedTitle": "Generowane przez AI, przechowywane w Git",
+                "generatedDescription": "Treści, elementy, tagi i kategorie są generowane za Ciebie, a ich wersje są przechowywane w prawdziwym repozytorium Git.",
+                "deployTitle": "Wdrożenie jednym kliknięciem",
+                "deployDescription": "Publikuj w zarządzanym klastrze Ever Works albo podłącz własny: każdy projekt staje się działającą stroną.",
+                "next": "Co będzie dalej"
+            },
+            "connect": {
+                "title": "Połącz z Ever Platform",
+                "optional": "(opcjonalnie)",
+                "description": "Współpracuj z innymi organizacjami, zyskaj publiczny profil i unikalną nazwę, darmowe kredyty i logowanie przez Ever ID oraz trzymaj licencje i członków w jednym miejscu. Ever Works działa w pełni także bez tego, a połączyć się możesz później w Ustawieniach.",
+                "operator": "Łączenie włącza operator tej instalacji. W Ustawieniach pokazano, jak to zrobić.",
+                "connect": "Połącz",
+                "notNow": "Nie teraz"
+            },
+            "integrations": {
+                "title": "Integracje dla zaawansowanych",
+                "description": "Większość osób pomija ten krok. Każdą z integracji możesz podłączyć później w sekcji <link>Ustawienia → Wtyczki</link>. Kliknij kartę, jeśli chcesz zajrzeć już teraz.",
+                "empty": "Obecnie nie ma dodatkowych integracji.",
+                "configure": "Konfiguruj",
+                "close": "Zamknij"
+            },
+            "quickStart": {
+                "badge": "Szybki start",
+                "title": "Tworzenie z Twojego pomysłu",
+                "description": "Zaczynasz od promptu, więc Twój Work ma poniższe ustawienia domyślne. Każde z nich możesz później zmienić w Ustawieniach.",
+                "progress": "Postęp szybkiego startu",
+                "done": "gotowe",
+                "idea": "Twój pomysł",
+                "generate": "Generowanie",
+                "generating": "Trwa generowanie",
+                "open": "Otwarcie Work",
+                "ai": "AI",
+                "storage": "Magazyn Git",
+                "hosting": "Hosting",
+                "customize": "Skonfiguruj ręcznie ({count, plural, one {# krok} few {# kroki} many {# kroków} other {# kroku}})",
+                "close": "Zamknij",
+                "intro": "Przejrzyj lub popraw prompt, a potem uruchom generowanie. Utworzymy Work z ustawieniami widocznymi po lewej i jego treść, a Ty możesz śledzić każdy krok poniżej."
+            },
+            "kinds": {
+                "website": "Strona internetowa",
+                "landing-page": "Strona docelowa",
+                "blog": "Blog",
+                "directory": "Strona z katalogiem",
+                "awesome-repo": "Repozytorium Awesome",
+                "knowledge-base": "Baza wiedzy",
+                "store": "Sklep"
+            },
+            "create": {
+                "headings": {
+                    "first": "Utwórz swój pierwszy Work",
+                    "idle": "Wszystko gotowe do generowania",
+                    "running": "Tworzymy Twój Work",
+                    "start-failed": "Nie udało się uruchomić generowania",
+                    "generated": "Twój Work jest gotowy",
+                    "stopped": "Generowanie się zatrzymało",
+                    "lost": "Śledzenie generowania przerwane"
+                },
+                "first": "Wszystko gotowe. Naciśnij przycisk poniżej, aby zacząć: wybrane wyżej ustawienia są zapisane i będą stosowane w każdym nowym Work.",
+                "review": "Zapisaliśmy Twoje wybory. Przejrzyj lub popraw prompt poniżej, a potem uruchom generowanie: repozytoria, elementy i wdrożenie, wszystko za jednym razem.",
+                "starting": "Tworzymy Twój Work i jego repozytorium, a potem uruchomimy generowanie. Śledź postęp poniżej.",
+                "generating": "Twój Work jest utworzony, a jego treść jest właśnie generowana. Śledź postęp poniżej albo otwórz Work: generowanie trwa tak czy inaczej.",
+                "generated": "Wszystko gotowe. Otwieramy Twój Work…",
+                "failed": "Twój Work jest utworzony, ale jego generowanie się zatrzymało. Log poniżej pokazuje, w którym miejscu.",
+                "cancelled": "Generowanie zostało anulowane.",
+                "lost": "Ta strona nie śledzi już generowania. Poniżej podajemy, dlaczego i co zrobić.",
+                "prompt": "Prompt",
+                "kind": "Typ: {kind}",
+                "generateNow": "Generuj teraz",
+                "createFirst": "Utwórz swój pierwszy Work",
+                "nextSteps": {
+                    "desktop": {
+                        "title": "Dokończ konfigurację Ever Works Desktop",
+                        "description": "Ever Works Desktop nadzoruje API i aplikację internetową na tym komputerze. Sprawdź, czy usługi działają prawidłowo, a potem wybierz środowisko wykonawcze zadań, którego mają używać."
+                    },
+                    "own-nodes": {
+                        "title": "Dodaj swój pierwszy węzeł",
+                        "description": "Zarejestruj maszyny, które mają wykonywać Twoją pracę. Wygeneruj tutaj token rejestracyjny, a potem uruchom na każdej maszynie aplikację Desktop Node albo węzeł bez interfejsu."
+                    }
+                }
+            },
+            "console": {
+                "label": "Konsola generowania",
+                "elapsed": "Czas, który upłynął",
+                "progress": "Postęp generowania",
+                "log": "Log generowania",
+                "items": "{count, plural, one {Wygenerowano # element} few {Wygenerowano # elementy} many {Wygenerowano # elementów} other {Wygenerowano # elementu}}",
+                "step": "Krok {current} z {total}: {name}",
+                "phases": {
+                    "idle": "Gotowe do startu",
+                    "starting": "Tworzymy Twój Work…",
+                    "start-failed": "Nie udało się uruchomić",
+                    "generating": "Trwa generowanie…",
+                    "generated": "Gotowe",
+                    "failed": "Generowanie nie powiodło się",
+                    "cancelled": "Anulowane",
+                    "lost": "Śledzenie przerwane"
+                },
+                "noStep": {
+                    "done": "Wszystkie kroki wykonane",
+                    "stopped": "Zatrzymano przed pierwszym krokiem",
+                    "lost": "Nie ma jeszcze informacji o krokach",
+                    "waiting": "Czekamy na pierwszy krok…"
+                },
+                "lines": {
+                    "retry": "Próbujemy ponownie…",
+                    "check": "Sprawdzamy Twój prompt i ustawienia",
+                    "create": "Tworzymy Twój Work i jego repozytorium Git: może to potrwać do minuty",
+                    "created": "Utworzono Work „{name}”",
+                    "started": "Generowanie rozpoczęte",
+                    "waiting": "Czekamy, aż generator podejmie zadanie…",
+                    "unreachable": "Nie ma teraz połączenia z serwerem, nadal próbujemy. Generowanie Twojego Work trwa tak czy inaczej.",
+                    "done": "Gotowe: Twój Work jest wygenerowany. Otwieramy go…",
+                    "failed": "Generowanie nie powiodło się: {error}",
+                    "cancelled": "Generowanie zostało anulowane."
+                },
+                "stopped": {
+                    "unauthenticated": "Twoja sesja się zakończyła, więc ta strona nie może już pokazywać postępu. Samo generowanie trwa nadal.",
+                    "not-found": "Nie można już znaleźć tego Work: być może został usunięty.",
+                    "unreachable": "Śledzenie przerwane: serwer od dłuższej chwili nie odpowiada. Generowanie na serwerze trwa nadal."
+                },
+                "providers": {
+                    "pipeline": "Potok",
+                    "ai": "Dostawca AI",
+                    "search": "Wyszukiwanie",
+                    "contentExtractor": "Ekstraktor treści",
+                    "screenshot": "Zrzut ekranu",
+                    "line": "{provider}: {message}"
+                },
+                "errors": {
+                    "start": "Nie udało się uruchomić generowania. Spróbuj ponownie.",
+                    "generation": "Generowanie zatrzymało się z powodu błędu."
+                },
+                "hints": {
+                    "signIn": "Zaloguj się ponownie, aby śledzić swój Work na jego stronie. Jeśli używasz Ever Works na próbę, bez konta, zarejestruj się, aby zachować utworzone Works.",
+                    "missing": "Otwórz pulpit, aby zobaczyć swoje Works.",
+                    "running": "Generowanie trwa nadal. Otwórz Work, aby zobaczyć, na jakim jest etapie, albo sprawdź swoje połączenie.",
+                    "failed": "Twój Work został utworzony, ale jego generowanie się zatrzymało. Otwórz Work, aby przeczytać pełny log i ponownie uruchomić generowanie na karcie Worker, albo spróbuj ponownie tutaj.",
+                    "cancelled": "Generowanie zostało anulowane. Otwórz Work, aby uruchomić je ponownie na karcie Worker.",
+                    "demoBusy": "Demonstracyjna AI jest przeciążona. Odczekaj kilka sekund, a potem naciśnij „Spróbuj ponownie”.",
+                    "demoLimit": "To wersja demonstracyjna z limitami, a komunikat powyżej podaje, który z nich został osiągnięty. Załóż własne konto, aby pójść dalej, albo otwórz pulpit i poznawaj aplikację dalej.",
+                    "providers": "Dostawca, którego potrzebuje ten Work, nie jest jeszcze skonfigurowany. Skonfiguruj go w sekcji Ustawienia → Wtyczki, a potem naciśnij „Spróbuj ponownie”: Twój prompt tu zostanie.",
+                    "quota": "Masz już tyle aktywnych Works, na ile pozwala Twoje konto. Otwórz pulpit, usuń Work, którego już nie potrzebujesz, i spróbuj ponownie.",
+                    "captcha": "Nie udało się zweryfikować tej przeglądarki. Naciśnij „Spróbuj ponownie”, aby powtórzyć weryfikację. Jeśli nadal się nie uda, zezwól na tę stronę w programie blokującym treści i spróbuj jeszcze raz.",
+                    "throttled": "Zbyt wiele prób w krótkim czasie. Odczekaj minutę, a potem spróbuj ponownie.",
+                    "generic": "Nic nie przepadło: Twój prompt nadal tu jest. Spróbuj ponownie. Jeśli znowu się nie uda, otwórz pulpit i utwórz Work stamtąd."
+                },
+                "openWork": "Otwórz swój Work",
+                "retry": "Spróbuj ponownie",
+                "openPlugins": "Otwórz ustawienia wtyczek",
+                "signIn": "Zaloguj się",
+                "openDashboard": "Przejdź do pulpitu",
+                "openHint": "Możesz już otworzyć swój Work: generowanie trwa zarówno tam, jak i w tle."
+            },
+            "leaving": {
+                "workTitle": "Otwieranie: {name}…",
+                "workDescription": "Twój Work jest generowany: postęp i log możesz śledzić dalej na stronie Work. Pierwsze wczytanie może potrwać kilka sekund.",
+                "dashboardTitle": "Otwieramy Twój pulpit…",
+                "dashboardDescription": "Wczytujemy Twoje konto. Pierwsze wczytanie może potrwać kilka sekund."
+            },
+            "guest": {
+                "starting": "Przygotowujemy Twój obszar roboczy…",
+                "title": "Zaczynajmy",
+                "retry": "Spróbuj ponownie",
+                "signUp": "Zarejestruj się",
+                "errors": {
+                    "attempted": "Nie udało się rozpocząć sesji gościa. Zarejestruj się, aby kontynuować.",
+                    "throttled": "Zbyt wiele prób. Spróbuj ponownie za chwilę.",
+                    "captcha": "Nie udało się zweryfikować Twojej przeglądarki. Zarejestruj się, aby kontynuować.",
+                    "error": "Nie udało się rozpocząć sesji gościa. Zarejestruj się, aby kontynuować."
+                }
+            }
         }
     },
     "dashboard": {
@@ -4108,7 +4424,9 @@
                 "empty": "Brak nowych powiadomień",
                 "fetchFailed": "Nie udało się załadować powiadomień",
                 "dismissFailed": "Nie udało się zamknąć powiadomienia",
-                "settingsLink": "Ustawienia powiadomień →"
+                "settingsLink": "Ustawienia powiadomień →",
+                "unreadCount": "(nieprzeczytane: {count})",
+                "markAllRead": "Oznacz wszystkie jako przeczytane"
             },
             "help": {
                 "title": "Pomoc i zasoby",
@@ -14697,7 +15015,8 @@
             "resendVerification": "Wyślij ponownie e-mail weryfikacyjny",
             "help": "Pomoc",
             "deleteAccount": "Usuń swoje konto",
-            "about": "O aplikacji"
+            "about": "O aplikacji",
+            "onboarding": "Pierwsze kroki"
         }
     },
     "api": {
@@ -14894,7 +15213,9 @@
             "build": "Kompilacja",
             "web": "Web",
             "api": "API",
-            "about": "O aplikacji"
+            "about": "O aplikacji",
+            "copyright": "© {year} do dziś, <link>{company}</link> od {owner}. Wszelkie prawa zastrzeżone.",
+            "visit": "Odwiedź stronę {company}"
         },
         "markdown": {
             "showMore": "Pokaż więcej",

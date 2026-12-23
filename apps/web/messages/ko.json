@@ -826,6 +826,322 @@
                 "seedFailed": "스타터 에이전트를 설정하지 못했습니다. 다시 시도하세요."
             },
             "skipHint": "선택 사항입니다. 답하고 싶지 않으면 건너뛰세요. 답변은 제안을 개선하는 데만 쓰이며 나중에 변경할 수 있습니다."
+        },
+        "setup": {
+            "badge": "초기 설정",
+            "title": "Ever Works 시작하기",
+            "subtitle": "단계별로 안내해 드립니다. 선택한 내용은 나중에 설정에서 언제든지 변경할 수 있습니다.",
+            "closeWizard": "마법사 닫기",
+            "saveFailed": "초기 설정 진행 상황을 저장하지 못했습니다",
+            "footer": {
+                "back": "뒤로",
+                "next": "다음",
+                "finish": "완료",
+                "finishLater": "나중에 완료",
+                "skipStep": "단계 건너뛰기",
+                "skipForNow": "건너뛰기(나중에 설정)",
+                "refresh": "새로 고침",
+                "refreshStatus": "상태 새로 고침",
+                "progress": "{current}/{total}단계"
+            },
+            "steps": {
+                "welcome": "환영합니다",
+                "ai-choice": "AI 선택",
+                "ai-config": "AI 설정",
+                "storage-choice": "Git 스토리지",
+                "storage-config": "스토리지 설정",
+                "db-choice": "DB 스토리지",
+                "deploy-choice": "배포 위치",
+                "deploy-config": "배포 설정",
+                "desktop-choice": "실행 위치",
+                "profile": "하시는 일",
+                "roster": "내 에이전트",
+                "communication": "커뮤니케이션",
+                "plugins-catalog": "플러그인 및 통합",
+                "create-work": "첫 번째 Work 만들기"
+            },
+            "choices": {
+                "ai": {
+                    "description": "콘텐츠 생성에 사용할 AI 제공자를 선택하세요.",
+                    "configDescription": "아래에 자격 증명을 붙여넣으세요. 건너뛰고 나중에 다시 와도 됩니다."
+                },
+                "storage": {
+                    "description": "Work 저장소를 어디에 둘까요?",
+                    "configTitle": "GitHub 연결",
+                    "configDescription": "Work 저장소를 만들 수 있도록 GitHub로 로그인하세요."
+                },
+                "db": {
+                    "description": "Work의 데이터베이스를 어디에 둘까요? Ever Works DB는 완전 관리형입니다. 사용자 지정 DB를 선택하면 Work를 만든 후 배포 페이지에서 연결 정보를 입력합니다.",
+                    "configDescription": "Work의 데이터를 저장할 위치를 선택하세요. 관리형 Ever Works DB(Work마다 데이터베이스가 마련됨) 또는 직접 운영하는 Postgres 서버를 사용할 수 있습니다."
+                },
+                "deploy": {
+                    "description": "Work를 어디에 배포할까요?",
+                    "configDescription": "배포용 자격 증명을 추가하세요. 나중에 변경할 수 있습니다."
+                },
+                "desktop": {
+                    "title": "Ever Works 실행 위치",
+                    "description": "이 단계는 제공자를 고르는 것이 아닙니다. 여기서 선택한 내용에 따라 마법사를 마친 후의 안내가 달라집니다."
+                },
+                "configure": "{name} 설정",
+                "notInstalled": "이 통합은 현재 환경에 설치되어 있지 않습니다. 다른 옵션을 선택하거나, 건너뛰고 나중에 설정 → 플러그인에서 구성할 수 있습니다."
+            },
+            "badges": {
+                "default": "기본값",
+                "byok": "BYOK",
+                "planned": "출시 예정"
+            },
+            "cards": {
+                "ai": {
+                    "ever-works": {
+                        "description": "Ever Works에서 구성한 AI 제공자를 사용합니다. 별도의 설정이 필요 없습니다."
+                    },
+                    "openrouter": {
+                        "description": "내 API 키로 OpenRouter를 통해 AI를 호출합니다."
+                    },
+                    "claude-code": {
+                        "description": "Claude Code CLI를 통해 Anthropic Claude를 사용합니다. OAuth Token은 Pro/Max 구독을 사용하므로 토큰당 비용이 들지 않습니다."
+                    },
+                    "codex": {
+                        "description": "디바이스 인증으로 로그인하여 OpenAI Codex CLI를 사용합니다."
+                    },
+                    "gemini": {
+                        "description": "내 AI Studio API 키로 Google Gemini를 사용합니다."
+                    },
+                    "grok": {
+                        "description": "내 xAI API 키로 xAI Grok을 사용합니다."
+                    }
+                },
+                "storage": {
+                    "ever-works-git": {
+                        "description": "Ever Works가 관리하는 GitHub 조직에 Work 저장소를 푸시합니다.",
+                        "planned": "출시 예정: Work 저장소를 둘 수 있는, Ever Works가 관리하는 GitHub 조직입니다."
+                    },
+                    "user-github": {
+                        "title": "내 GitHub",
+                        "description": "내 GitHub 계정이나 조직에 Work 저장소를 푸시합니다."
+                    },
+                    "user-gitlab": {
+                        "title": "내 GitLab",
+                        "planned": "출시 예정: 내 GitLab을 사용할 수 있게 됩니다."
+                    },
+                    "user-git": {
+                        "title": "내 Git",
+                        "planned": "출시 예정: 셀프 호스팅 Git 서버를 사용할 수 있게 됩니다."
+                    }
+                },
+                "db": {
+                    "ever-works-db": {
+                        "description": "Work를 위해 자동으로 마련되는 관리형 데이터베이스입니다. 별도의 설정이 필요 없습니다.",
+                        "planned": "출시 예정: Work를 위해 자동으로 마련되는 관리형 데이터베이스입니다."
+                    },
+                    "custom": {
+                        "title": "사용자 지정 DB",
+                        "description": "직접 운영하는 데이터베이스를 사용합니다. 초기 설정 중에 연결 문자열을 입력하세요(모든 Work에 사용되며, Work마다 데이터베이스가 만들어집니다)."
+                    }
+                },
+                "deploy": {
+                    "ever-works": {
+                        "description": "Ever Works 테넌트 클러스터에 배포합니다(계정당 {limit, plural, other {활성 Work 최대 #개}}).",
+                        "planned": "출시 예정: Ever Works 테넌트 클러스터에 배포하는 관리형 서비스입니다."
+                    },
+                    "vercel": {
+                        "description": "내 API 토큰을 사용하여 내 Vercel 팀에 배포합니다."
+                    },
+                    "k8s": {
+                        "description": "내 Kubernetes 클러스터에 배포합니다. kubeconfig를 붙여넣으세요."
+                    }
+                },
+                "desktop": {
+                    "cloud": {
+                        "title": "호스팅 플랫폼",
+                        "description": "모든 것이 Ever Works에서 실행됩니다. 설치할 것이 없습니다."
+                    },
+                    "desktop": {
+                        "title": "내 머신에서",
+                        "description": "Ever Works Desktop이 API와 웹 앱을 로컬에서 실행하고, 모니터링과 관리까지 해 줍니다."
+                    },
+                    "own-nodes": {
+                        "title": "내가 가진 여러 머신에서",
+                        "description": "플랫폼은 원하는 곳에서 실행하고, 작업은 내 머신이 실행합니다. 머신을 Fleet 노드로 등록하세요."
+                    }
+                }
+            },
+            "welcome": {
+                "title": "Ever Works에 오신 것을 환영합니다",
+                "description": "Ever Works는 콘텐츠가 풍부한 웹 앱과 Git 저장소를 만들고 라이브 사이트로 게시하는 개방형 에이전트 런타임입니다. 디렉터리, 웹사이트, 랜딩 페이지, 블로그, awesome 리스트를 빠르게 만들고, 나아가 미션, 에이전트, 작업, 회사까지 활용해 보세요. 모두 AI가 생성하고 Git으로 관리되며 클릭 한 번으로 배포됩니다. 이 짧은 초기 설정에서는 몇 가지 기본값(AI, 스토리지, 배포)을 정합니다. 모두 나중에 설정에서 변경할 수 있습니다.",
+                "buildTitle": "거의 무엇이든 만들기",
+                "buildDescription": "디렉터리, 웹사이트, 랜딩 페이지, 블로그, awesome 리스트는 물론 미션, 에이전트, 작업, 회사까지 만들 수 있습니다.",
+                "generatedTitle": "AI가 생성하고 Git으로 관리",
+                "generatedDescription": "콘텐츠, 항목, 태그, 카테고리가 자동으로 생성되고 실제 Git 저장소에서 버전 관리됩니다.",
+                "deployTitle": "클릭 한 번으로 배포",
+                "deployDescription": "Ever Works 관리형 클러스터나 직접 운영하는 클러스터에 게시하세요. 모든 프로젝트가 라이브 사이트로 공개됩니다.",
+                "next": "다음 단계"
+            },
+            "connect": {
+                "title": "Ever Platform에 연결",
+                "optional": "(선택 사항)",
+                "description": "다른 조직과 협력하고, 공개 프로필과 핸들, 무료 크레딧, Ever ID 로그인을 이용하고, 라이선스와 구성원을 한곳에서 관리하세요. 연결하지 않아도 Ever Works의 모든 기능을 사용할 수 있으며, 나중에 설정에서 연결할 수 있습니다.",
+                "operator": "연결 기능은 이 설치의 운영자가 켭니다. 방법은 설정에서 확인할 수 있습니다.",
+                "connect": "연결",
+                "notNow": "나중에"
+            },
+            "integrations": {
+                "title": "고급 사용자용 통합",
+                "description": "대부분 이 단계를 건너뜁니다. 모두 나중에 <link>설정 → 플러그인</link>에서 연결할 수 있습니다. 지금 살펴보려면 카드를 클릭하세요.",
+                "empty": "지금은 사용할 수 있는 추가 통합이 없습니다.",
+                "configure": "설정",
+                "close": "닫기"
+            },
+            "quickStart": {
+                "badge": "빠른 시작",
+                "title": "아이디어로 만들기",
+                "description": "프롬프트로 시작하셨기 때문에 Work가 아래 기본값으로 설정되었습니다. 모두 나중에 설정에서 변경할 수 있습니다.",
+                "progress": "빠른 시작 진행 상황",
+                "done": "완료",
+                "idea": "내 아이디어",
+                "generate": "생성",
+                "generating": "생성 중",
+                "open": "Work 열기",
+                "ai": "AI",
+                "storage": "Git 스토리지",
+                "hosting": "호스팅",
+                "customize": "대신 초기 설정 직접 하기({count, plural, other {#단계}})",
+                "close": "닫기",
+                "intro": "프롬프트를 검토하거나 다듬은 다음 생성하세요. 왼쪽의 설정으로 Work를 만들고 콘텐츠를 구축합니다. 모든 단계를 아래에서 확인할 수 있습니다."
+            },
+            "kinds": {
+                "website": "웹사이트",
+                "landing-page": "랜딩 페이지",
+                "blog": "블로그",
+                "directory": "디렉터리 웹사이트",
+                "awesome-repo": "Awesome 저장소",
+                "knowledge-base": "지식 베이스",
+                "store": "스토어"
+            },
+            "create": {
+                "headings": {
+                    "first": "첫 번째 Work 만들기",
+                    "idle": "생성 준비 완료",
+                    "running": "Work 구축 중",
+                    "start-failed": "생성을 시작하지 못했습니다",
+                    "generated": "Work가 준비되었습니다",
+                    "stopped": "생성이 중단되었습니다",
+                    "lost": "생성 추적을 중지했습니다"
+                },
+                "first": "모든 준비가 끝났습니다. 아래 버튼을 눌러 만들기를 시작하세요. 앞에서 선택한 내용은 저장되었으며 새로 만드는 모든 Work에 적용됩니다.",
+                "review": "마법사에서 선택한 내용을 저장했습니다. 아래 프롬프트를 검토하거나 다듬은 다음 생성하세요. 저장소, 항목, 배포까지 한 번에 진행됩니다.",
+                "starting": "Work와 저장소를 만든 다음 생성을 시작합니다. 아래에서 진행 상황을 확인하세요.",
+                "generating": "Work가 만들어졌고 콘텐츠를 생성하는 중입니다. 아래에서 진행 상황을 확인하거나 Work를 여세요. 어느 쪽이든 생성은 계속됩니다.",
+                "generated": "모두 완료되었습니다. Work를 여는 중…",
+                "failed": "Work는 만들어졌지만 생성이 중단되었습니다. 어디에서 중단되었는지는 아래 로그에 나와 있습니다.",
+                "cancelled": "생성이 취소되었습니다.",
+                "lost": "이 페이지에서 생성 추적을 중지했습니다. 이유와 해결 방법은 아래 안내에 나와 있습니다.",
+                "prompt": "프롬프트",
+                "kind": "유형: {kind}",
+                "generateNow": "지금 생성",
+                "createFirst": "첫 번째 Work 만들기",
+                "nextSteps": {
+                    "desktop": {
+                        "title": "데스크톱 설정 완료하기",
+                        "description": "Ever Works Desktop은 이 머신의 API와 웹 앱을 모니터링하고 관리합니다. 서비스가 정상인지 확인한 다음, 서비스에서 사용할 작업 런타임을 선택하세요."
+                    },
+                    "own-nodes": {
+                        "title": "첫 번째 노드 추가",
+                        "description": "작업을 실행할 머신을 등록하세요. 여기에서 등록 토큰을 발급한 다음, 각 머신에서 Desktop Node 앱이나 헤드리스 노드를 실행하세요."
+                    }
+                }
+            },
+            "console": {
+                "label": "생성 콘솔",
+                "elapsed": "경과 시간",
+                "progress": "생성 진행 상황",
+                "log": "생성 로그",
+                "items": "{count, plural, other {항목 #개 생성됨}}",
+                "step": "{current}/{total}단계: {name}",
+                "phases": {
+                    "idle": "준비됨",
+                    "starting": "Work를 만드는 중…",
+                    "start-failed": "시작하지 못함",
+                    "generating": "생성 중…",
+                    "generated": "완료",
+                    "failed": "생성 실패",
+                    "cancelled": "취소됨",
+                    "lost": "추적 중지됨"
+                },
+                "noStep": {
+                    "done": "모든 단계 완료",
+                    "stopped": "첫 단계 전에 중단됨",
+                    "lost": "아직 보고된 단계 없음",
+                    "waiting": "첫 단계를 기다리는 중…"
+                },
+                "lines": {
+                    "retry": "다시 시도하는 중…",
+                    "check": "프롬프트와 초기 설정을 확인하는 중",
+                    "create": "Work와 Git 저장소를 만드는 중(최대 1분 정도 걸릴 수 있음)",
+                    "created": "\"{name}\" Work를 만들었습니다",
+                    "started": "생성이 시작되었습니다",
+                    "waiting": "생성기가 작업을 가져가기를 기다리는 중…",
+                    "unreachable": "지금은 서버에 연결할 수 없지만 계속 시도하고 있습니다. 그동안에도 Work 생성은 계속됩니다.",
+                    "done": "완료되었습니다. Work가 생성되었습니다. 지금 여는 중…",
+                    "failed": "생성 실패: {error}",
+                    "cancelled": "생성이 취소되었습니다."
+                },
+                "stopped": {
+                    "unauthenticated": "세션이 종료되어 이 페이지에서 더 이상 진행 상황을 읽을 수 없습니다. 생성 자체는 계속됩니다.",
+                    "not-found": "이 Work를 더 이상 찾을 수 없습니다. 삭제되었을 수 있습니다.",
+                    "unreachable": "추적을 중지했습니다. 서버가 한동안 응답하지 않았습니다. 생성은 서버에서 계속됩니다."
+                },
+                "providers": {
+                    "pipeline": "파이프라인",
+                    "ai": "AI 제공자",
+                    "search": "검색",
+                    "contentExtractor": "콘텐츠 추출기",
+                    "screenshot": "스크린샷",
+                    "line": "{provider}: {message}"
+                },
+                "errors": {
+                    "start": "생성을 시작하지 못했습니다. 다시 시도하세요.",
+                    "generation": "오류가 발생하여 생성이 중단되었습니다."
+                },
+                "hints": {
+                    "signIn": "다시 로그인하면 Work 페이지에서 진행 상황을 확인할 수 있습니다. 계정 없이 Ever Works를 체험하고 있었다면 회원가입을 하고 지금까지 만든 Work를 계속 보관하세요.",
+                    "missing": "대시보드를 열어 Work를 확인하세요.",
+                    "running": "생성이 계속되고 있습니다. Work를 열어 진행 상황을 확인하거나 네트워크 연결을 확인하세요.",
+                    "failed": "Work는 만들어졌지만 생성이 중단되었습니다. Work를 열어 전체 로그를 읽고 Worker 탭에서 생성을 다시 시작하세요. 여기에서 다시 시도해도 됩니다.",
+                    "cancelled": "생성이 취소되었습니다. Work를 열고 Worker 탭에서 다시 시작하세요.",
+                    "demoBusy": "데모 AI에 요청이 몰려 있습니다. 몇 초 기다린 다음 ‘다시 시도’를 누르세요.",
+                    "demoLimit": "이 데모에는 제한이 있으며, 어떤 제한에 도달했는지는 위 메시지에 나와 있습니다. 더 진행하려면 회원가입하여 내 계정을 만들고, 계속 둘러보려면 대시보드를 여세요.",
+                    "providers": "이 Work에 필요한 제공자가 아직 설정되지 않았습니다. 설정 → 플러그인에서 설정한 다음 ‘다시 시도’를 누르세요. 프롬프트는 여기에 그대로 남아 있습니다.",
+                    "quota": "계정에서 허용하는 활성 Work 수에 도달했습니다. 대시보드를 열어 더 이상 필요하지 않은 Work를 제거한 다음 다시 시도하세요.",
+                    "captcha": "이 브라우저를 확인하지 못했습니다. ‘다시 시도’를 누르면 확인이 다시 실행됩니다. 계속 실패하면 콘텐츠 차단기에서 이 사이트를 허용한 다음 한 번 더 시도하세요.",
+                    "throttled": "짧은 시간에 너무 많이 시도했습니다. 1분 정도 기다린 다음 다시 시도하세요.",
+                    "generic": "사라진 것은 없습니다. 프롬프트는 여기에 그대로 있습니다. 다시 시도하세요. 계속 실패하면 대시보드를 열고 그곳에서 Work를 만드세요."
+                },
+                "openWork": "Work 열기",
+                "retry": "다시 시도",
+                "openPlugins": "플러그인 설정 열기",
+                "signIn": "로그인",
+                "openDashboard": "대시보드로 이동",
+                "openHint": "지금 Work를 열 수 있습니다. 생성은 Work에서도, 백그라운드에서도 계속됩니다."
+            },
+            "leaving": {
+                "workTitle": "{name} 여는 중…",
+                "workDescription": "Work를 생성하는 중입니다. 진행 상황과 로그는 Work 페이지에서 계속 확인할 수 있습니다. 처음 불러올 때는 몇 초가 걸릴 수 있습니다.",
+                "dashboardTitle": "대시보드를 여는 중…",
+                "dashboardDescription": "계정을 불러오는 중입니다. 처음 불러올 때는 몇 초가 걸릴 수 있습니다."
+            },
+            "guest": {
+                "starting": "워크스페이스를 준비하는 중…",
+                "title": "바로 시작해 보세요",
+                "retry": "다시 시도",
+                "signUp": "회원가입",
+                "errors": {
+                    "attempted": "게스트 세션을 시작하지 못했습니다. 계속하려면 회원가입하세요.",
+                    "throttled": "시도 횟수가 너무 많습니다. 잠시 후 다시 시도하세요.",
+                    "captcha": "브라우저를 확인하지 못했습니다. 계속하려면 회원가입하세요.",
+                    "error": "게스트 세션을 시작하지 못했습니다. 계속하려면 회원가입하세요."
+                }
+            }
         }
     },
     "dashboard": {
@@ -4108,7 +4424,9 @@
                 "empty": "새 알림 없음",
                 "fetchFailed": "알림 로드 실패",
                 "dismissFailed": "알림 삭제 실패",
-                "settingsLink": "알림 설정 →"
+                "settingsLink": "알림 설정 →",
+                "unreadCount": "(읽지 않음 {count}개)",
+                "markAllRead": "모두 읽음으로 표시"
             },
             "help": {
                 "title": "도움말 & 자료",
@@ -14697,7 +15015,8 @@
             "resendVerification": "확인 이메일 재전송",
             "help": "도움말",
             "deleteAccount": "계정 삭제",
-            "about": "정보"
+            "about": "정보",
+            "onboarding": "시작하기"
         }
     },
     "api": {
@@ -14894,7 +15213,9 @@
             "build": "빌드",
             "web": "웹",
             "api": "API",
-            "about": "정보"
+            "about": "정보",
+            "copyright": "© {year}-현재, <link>{company}</link>, 제공: {owner}. 모든 권리 보유.",
+            "visit": "{company} 웹사이트 방문"
         },
         "markdown": {
             "showMore": "더 보기",
