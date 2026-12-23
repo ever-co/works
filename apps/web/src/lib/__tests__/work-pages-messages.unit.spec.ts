@@ -131,6 +131,7 @@ describeAreaStrings({
             'vi',
         ],
         'schedule.page.providerCategories.ai': [
+            'bg',
             'id',
             'it',
             'ja',
