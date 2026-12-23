@@ -5583,7 +5583,7 @@
             },
             "pluginCategories": {
                 "ai-provider": "Penyedia AI",
-                "deployment": "Deployment",
+                "deployment": "Penyebaran",
                 "search": "Pencarian",
                 "screenshot": "Tangkapan Layar",
                 "content-extractor": "Ekstraktor Konten",
@@ -13752,7 +13752,7 @@
                 "data-source": "Sumber Data",
                 "pipeline": "Pipeline",
                 "code-edit": "Pengeditan Kode",
-                "deployment": "Deployment",
+                "deployment": "Penyebaran",
                 "git-provider": "Git",
                 "storage": "Penyimpanan",
                 "put-object": "Unggah Objek",
