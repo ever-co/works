@@ -5017,7 +5017,7 @@
             },
             "empty": {
                 "title": "Nothing scheduled yet",
-                "description": "Recurring tasks, agent heartbeats, work schedules, mission ticks, source validation, and data sync will appear here once you set them up.",
+                "description": "Recurring tasks, agent heartbeats, Work schedules, mission ticks, source validation, and data sync will appear here once you set them up.",
                 "noResults": "No schedules match the current filter."
             },
             "pageSubtitle": "Everything that runs without you",
@@ -13597,7 +13597,7 @@
             "welcomeSubtitle": "Ask about creating Works, generating content or organizing your data.",
             "disclosure": "You're chatting with Ever's SI assistant. It can make mistakes. We keep this conversation until you delete it.",
             "disclosureTemporary": "You're chatting with Ever's SI assistant. It can make mistakes. This conversation is deleted together with this temporary account.",
-            "welcomeMessage": "Hi! I can help you create works using natural language. Ask something like \"Create a Work for AI tools\" or describe what you need.",
+            "welcomeMessage": "Hi! I can help you create Works using natural language. Ask something like \"Create a Work for AI tools\" or describe what you need.",
             "capabilities": {
                 "workCreation": "Work Creation",
                 "workCreationDesc": "Build Works from natural language descriptions",
@@ -13893,7 +13893,7 @@
             "disableFailed": "Failed to disable plugin",
             "enableFailed": "Failed to enable plugin",
             "autoEnableForWorks": "Also enable for all Works",
-            "autoEnableForWorksDescription": "This plugin will be automatically active in all your works. You can still disable it per Work.",
+            "autoEnableForWorksDescription": "This plugin will be automatically active in all your Works. You can still disable it per Work.",
             "confirmDisable": "Confirm Disable",
             "cancel": "Cancel",
             "missingRequiredFields": "Missing required fields: {fields}",
@@ -13985,7 +13985,7 @@
         },
         "templates": {
             "title": "Templates",
-            "subtitle": "Browse built-in Work templates, manage your custom catalog, and control which template new works start from.",
+            "subtitle": "Browse built-in Work templates, manage your custom catalog, and control which template new Works start from.",
             "kindSwitcher": {
                 "mission": "Mission Templates",
                 "work": "Work Templates",
