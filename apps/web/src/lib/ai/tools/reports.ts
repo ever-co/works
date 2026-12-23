@@ -11,6 +11,7 @@ import {
     labelize,
     money,
     groupCountChart,
+    groupableFields,
     boardArtifact,
     countStat,
 } from './reports-aggregate';
@@ -1213,6 +1214,14 @@ const createBuildReport = (loadTexts: LoadTexts) =>
                 return { success: false, error: res.error ?? texts.problem('failed') };
             const rows = reportRows(src.path, res.data);
             if (!rows.length) return { success: false, error: texts.problem('noData') };
+            const isSent = rows.some((row) => row[groupBy] !== undefined);
+            if (!isSent) {
+                return {
+                    success: false,
+                    error: texts.problem('failed'),
+                    hint: `The list has no "${groupBy}". Group by one of: ${groupableFields(rows).join(', ')}.`,
+                };
+            }
             const artifact = groupCountChart(
                 texts,
                 SUBJECTS[src.path],

@@ -57,6 +57,19 @@ function valuesOf(raw: unknown): unknown[] {
     return raw;
 }
 
+/** The fields of a list a chart can group by, for the model that picks one. */
+export function groupableFields(rows: Record<string, unknown>[]): string[] {
+    const fields = new Set<string>();
+    for (const row of rows) {
+        for (const [field, value] of Object.entries(row)) {
+            const isId = field === 'id' || field.endsWith('Id');
+            const isGroup = typeof value === 'string' || typeof value === 'boolean';
+            if (isGroup && !isId) fields.add(field);
+        }
+    }
+    return [...fields];
+}
+
 export function groupCountChart(
     texts: ReportTexts,
     subject: ReportSubject,
