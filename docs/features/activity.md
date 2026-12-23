@@ -85,7 +85,7 @@ The Type dropdown offers: Generation, Comparison, Deployment, Work Created, Work
 :::caution The Type dropdown lists fewer types than the log records
 The platform records many more event kinds than the dropdown offers — item changes, settings updates, data-sync outcomes, template and knowledge-base events, member role changes, and schedule create/update/delete among them. Those entries appear normally in the list and in the export, but you cannot select them in the Type filter. Use **Search** to find them by their summary text.
 
-Whether one of these entries still gets a readable badge depends on a separate label list, not on the dropdown: a member role change reads **Role Changed**, while a website-ingested signup has no label at all and falls back to the raw value with underscores turned into spaces — **Website User Registered**.
+Each of these entries still carries a readable badge in the language of the page: a member role change reads **Role Changed**, and a signup on a deployed site reads **Website User Registered**.
 :::
 
 :::caution No date-range control
