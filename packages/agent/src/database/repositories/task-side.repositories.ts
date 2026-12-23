@@ -418,6 +418,18 @@ export class TaskChatMessageRepository {
             skip: offset,
         });
     }
+    /** The newest `limit` messages of a Task, in the order they were written. */
+    async findNewestByTaskId(taskId: string, limit: number): Promise<TaskChatMessage[]> {
+        const newestFirst = await this.repo.find({
+            where: { taskId },
+            order: { createdAt: 'DESC', id: 'DESC' },
+            take: limit,
+        });
+        return newestFirst.reverse();
+    }
+    async countByTaskId(taskId: string): Promise<number> {
+        return this.repo.count({ where: { taskId } });
+    }
     async findById(id: string): Promise<TaskChatMessage | null> {
         return this.repo.findOne({ where: { id } });
     }
