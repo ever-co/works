@@ -219,6 +219,37 @@ describe('AgentsSkillsTasksImportService: restoring Tasks', () => {
         ]);
     });
 
+    it('passes over a chat entry that is not a message, and keeps the rest of the Task', async () => {
+        const { svc, tasksService, taskChat } = makeSvc();
+        const damaged = [
+            null,
+            'Thanks!',
+            chatMessage('Booked the room.'),
+        ] as unknown as ExportedTaskChatMessage[];
+
+        const summary = await svc.importTail(
+            'u1',
+            tailOf([
+                makeTask({ slug: 'T-5' }),
+                makeTask({ slug: 'T-2', parentTaskSlug: 'T-5', chat: damaged }),
+            ]),
+            { importTasks: true },
+        );
+
+        expect(summary.tasks.imported).toBe(2);
+        expect(summary.tasks.errors).toEqual([]);
+        expect(tasksService.update).toHaveBeenCalledWith('u1', 't-new-1', {
+            parentTaskId: 't-new-2',
+        });
+        const written = taskChat.insertMany.mock.calls.flatMap(
+            ([rows]) => rows as Array<{ body: string }>,
+        );
+        expect(written.map((row) => row.body)).toEqual(['Booked the room.']);
+        expect(summary.tasks.leftBehind).toEqual([
+            'Task T-2: imported as T-1 without 2 of its 3 chat messages',
+        ]);
+    });
+
     it('keeps the Task when its chat cannot be written, and lists the chat', async () => {
         const { svc, taskChat } = makeSvc();
         taskChat.insertMany.mockRejectedValue(new Error('database unavailable'));

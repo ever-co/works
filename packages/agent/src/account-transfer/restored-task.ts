@@ -161,6 +161,11 @@ export function restoredCommentBody(message: ExportedTaskChatMessage): string | 
     return body;
 }
 
+/** An entry of a file's chat that can be read as a message: a file edited by hand may hold anything. */
+function isChatEntry(value: unknown): value is ExportedTaskChatMessage {
+    return typeof value === 'object' && value !== null;
+}
+
 /** A line the app wrote itself. The export writes every stored author type. */
 function isSystemLine(message: ExportedTaskChatMessage): boolean {
     const authorType: string = message.authorType;
@@ -183,8 +188,11 @@ export function restoredChatRows(
         return [];
     }
     const rows: Partial<TaskChatMessage>[] = [];
-    const newest: ExportedTaskChatMessage[] = chat.slice(-RESTORED_CHAT_MESSAGES_PER_TASK);
+    const newest: unknown[] = chat.slice(-RESTORED_CHAT_MESSAGES_PER_TASK);
     for (const message of newest) {
+        if (!isChatEntry(message)) {
+            continue;
+        }
         const body = restoredCommentBody(message);
         if (body === undefined) {
             continue;

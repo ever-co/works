@@ -205,6 +205,14 @@ describe('restoredChatRows', () => {
         expect(rows[rows.length - 1].body).toBe(`Note ${RESTORED_CHAT_MESSAGES_PER_TASK + 1}`);
     });
 
+    it('passes over an entry that is not a message', () => {
+        const chat = [null, 'Thanks!', 7, comment('Booked the van.')];
+
+        const rows = restoredChatRows('t-new', 'u-importer', chat, NOW);
+
+        expect(rows.map((row) => row.body)).toEqual(['Booked the van.']);
+    });
+
     it('writes nothing for a chat that is not a list', () => {
         expect(restoredChatRows('t-new', 'u-importer', 'none', NOW)).toEqual([]);
     });
