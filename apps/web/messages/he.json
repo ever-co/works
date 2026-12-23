@@ -6557,7 +6557,7 @@
                 "lifecycle": {
                     "title": "Daemon ו-CLI של מודלים",
                     "upgradeRequired": "נדרש שדרוג",
-                    "upgradeRequiredHint": "המכונה הזו מריצה את {version}, מתחת למינימום של הפלטפורמה {minimum}. היא ממשיכה לדווח ומסיימת את העבודה שהיא מחזיקה, אבל לא מוצעת לה עבודה חדשה עד שתשודרג. במכונה הזו הריצו {command} (או, עבור צומת שנבנה מ-checkout של ה-monorepo, משכו את השינויים והריצו pnpm build:node), ואז הפעילו מחדש את שירות הצומת.",
+                    "upgradeRequiredHint": "המכונה הזו מריצה את {version}, מתחת למינימום של הפלטפורמה {minimum}. היא ממשיכה לדווח ומסיימת את העבודה שהיא מחזיקה, אבל לא מוצעת לה עבודה חדשה עד שתשודרג. במכונה הזו הריצו ‎{command}‎ (או, עבור צומת שנבנה מ-checkout של ה-monorepo, משכו את השינויים והריצו pnpm build:node), ואז הפעילו מחדש את שירות הצומת.",
                     "minimum": "Daemon {version} · מינימום הפלטפורמה {minimum}",
                     "cliVersions": "CLI נעוצים: {list}",
                     "cliVersionsNone": "אין CLI של מודל נעוץ במכונה הזו.",
@@ -9009,7 +9009,7 @@
                     "tooLarge": "השינוי הזה גדול מכדי להציע אותו למאגר המקור (שורות ששונו: {lines}, המגבלה: {limit}). פצל אותו קודם למשימות קטנות יותר.",
                     "rateLimited": "אפשר לפתוח {count, plural, one {בקשת משיכה אחת} two {שתי בקשות משיכה} other {# בקשות משיכה}} ביום אל {upstream}. הבאה תהיה זמינה ב-{time}.",
                     "doesNotPort": "השינוי הזה תלוי בהתאמות אישיות בפורק שלך שאינן קיימות אצל {upstream}.",
-                    "checksRed": "נכשלה בדיקה שמתועדת אצל {upstream}: {command}.",
+                    "checksRed": "נכשלה בדיקה שמתועדת אצל {upstream}: ‎{command}‎.",
                     "tooManyExtraFiles": "השינוי שהוכן נוגע ביותר קבצים מהשינוי המקורי.",
                     "connectionScope": "החיבור שלך ל-GitHub זקוק להרשאה לפתוח בקשות משיכה. חבר מחדש את GitHub.",
                     "notForkPusher": "רק מי שחשבון ה-GitHub שלו יכול לדחוף (push) אל {fork} יכול להציע שינויים למאגר המקור.",
@@ -10986,7 +10986,7 @@
                     },
                     "dockerfileError": {
                         "title": "ה-Dockerfile נכשל בשלב {step} מתוך {total}",
-                        "suggestion": "השלב שנכשל היה: {command}. תקן אותו ב-{dockerfile} ובצע push, או בקש מסוכן לתקן אותו."
+                        "suggestion": "השלב שנכשל היה: ‎{command}‎. תקן אותו ב-{dockerfile} ובצע push, או בקש מסוכן לתקן אותו."
                     },
                     "dependencyDownloadFailed": {
                         "title": "לא ניתן היה להוריד תלויות",

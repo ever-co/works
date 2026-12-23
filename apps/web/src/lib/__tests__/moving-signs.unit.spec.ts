@@ -19,6 +19,9 @@ const IN_THEIR_OWN_PLACE = [
     },
 ];
 
+/** The names under which a text receives a path, a command or a flag. */
+const INSERTED_VALUES = ['path', 'root', 'command', 'flags?'];
+
 /** Texts whose marks are still missing. The list only gets shorter. */
 const KNOWN_WITHOUT_MARKS = ['dashboard.workDetail.appDeploy.preconditions.specInvalid'];
 
@@ -73,11 +76,11 @@ describe.each([...RTL_LOCALES])('The texts of every page in %s', (locale) => {
         expect(moving).toEqual([]);
     });
 
-    it('put an inserted path between two marks', () => {
+    it('put an inserted path, command or flag between two marks', () => {
         const unmarked = texts
             .map(({ key, text }) => ({
                 key,
-                values: unmarkedValues(text, ['path', 'root', 'flags?']),
+                values: unmarkedValues(text, INSERTED_VALUES),
             }))
             .filter(({ values }) => values.length > 0);
 
