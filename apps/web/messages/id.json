@@ -3753,7 +3753,7 @@
             },
             "clone": {
                 "title": "Kloning Misi ini",
-                "description": "Fork Penuh: menyalin metadata dan Ide yang tidak ditolak (sebagai Menunggu). Works TIDAK dikloning: Works tetap terlampir pada Misi sumber.",
+                "description": "Fork Penuh: menyalin metadata dan Ide yang tidak ditolak (sebagai Tertunda). Works TIDAK dikloning: Works tetap terlampir pada Misi sumber.",
                 "titleLabel": "Judul untuk Misi baru (opsional)",
                 "cancel": "Batal",
                 "confirm": "Kloning Misi"

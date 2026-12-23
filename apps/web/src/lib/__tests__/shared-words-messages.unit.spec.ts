@@ -59,6 +59,11 @@ const SHARED_WORDS: readonly SharedWord[] = [
     // The menu calls the page Inbox.
     { key: 'dashboard.tasksPage.detail.runControls.answerInInbox', words: { th: 'กล่องจดหมายเข้า' } },
     { key: 'dashboard.tasksPage.detail.runControls.fleetLiveHint', words: { th: 'กล่องจดหมายเข้า' } },
+    // The Ideas filter calls the state Pending.
+    {
+        key: 'dashboard.missionDetail.clone.description',
+        words: { ar: 'قيد الانتظار', he: 'ממתינות', id: 'tertunda' },
+    },
 ];
 
 const CASES = SHARED_WORDS.flatMap(({ key, words }) =>
