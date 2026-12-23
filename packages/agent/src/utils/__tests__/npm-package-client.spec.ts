@@ -165,6 +165,7 @@ describe('loadNpmPackageClient', () => {
         const installer = new PluginInstallerService(
             { distributionMode: 'dynamic', installDir, registryUrl },
             plugins,
+            null,
         );
 
         const installation = installer.install({
