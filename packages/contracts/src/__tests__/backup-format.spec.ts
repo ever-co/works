@@ -103,8 +103,8 @@ describe('workspace backup format', () => {
 	});
 
 	describe('the exclusions list', () => {
-		it('names all ten categories that never appear in an archive', () => {
-			expect(BACKUP_EXCLUSIONS).toHaveLength(10);
+		it('names all thirteen categories that never appear in an archive', () => {
+			expect(BACKUP_EXCLUSIONS).toHaveLength(13);
 			expect(BACKUP_EXCLUSIONS.map((entry) => entry.code)).toEqual([
 				'auth_tokens',
 				'sessions',
@@ -115,7 +115,10 @@ describe('workspace backup format', () => {
 				'platform_admin_flag',
 				'vector_embeddings',
 				'internal_caches',
-				'protected_conversations'
+				'protected_conversations',
+				'chat_messages',
+				'working_records',
+				'workspace_settings'
 			]);
 		});
 

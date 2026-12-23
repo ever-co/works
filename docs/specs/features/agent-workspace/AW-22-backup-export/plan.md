@@ -238,7 +238,7 @@ BackupManifest {
   options:   { includeFullHistory: boolean }
   domains:   BackupDomainReport[]   // always all 15
   files:     { included: number; bytes: number; omitted: BackupOmission[] }
-  exclusions: BackupExclusion[]     // the ten categories of spec FR-18
+  exclusions: BackupExclusion[]     // the thirteen categories of spec FR-18
   totals:    { records: number; bytes: number }
 }
 

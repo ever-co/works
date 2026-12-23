@@ -75,7 +75,7 @@ carries.
 | `options`               | Whether full history was requested                                             |
 | `domains`               | All fifteen sections, each with status, restorability, counts, files and trims |
 | `files`                 | Included file count and bytes, plus every omitted file with its reason         |
-| `exclusions`            | The ten categories that are never included, verbatim                           |
+| `exclusions`            | The thirteen categories that are never included, verbatim                      |
 | `totals`                | Record and byte totals                                                         |
 
 The machine-readable version of the table below is served by
@@ -141,7 +141,7 @@ in the manifest with the cutoff it used and the number of rows it left out.
 
 ## What is never included
 
-Ten categories are absent from every archive, at every option setting. The manifest carries this
+Thirteen categories are absent from every archive, at every option setting. The manifest carries this
 list verbatim so the archive states its own omissions.
 
 1. Password hashes, password-reset tokens, magic-link tokens and email-verification tokens.
@@ -157,9 +157,22 @@ list verbatim so the archive states its own omissions.
 9. Internal caches and the delivery outbox.
 10. The title and settings of a conversation when they carry a protected reply or cannot be read. That
     conversation appears as id, owner, workspace and dates only.
+11. The messages and participants of AI chats. Each conversation appears by its title, settings and
+    dates only.
+12. Memory facts, events from connected tools, Fleet sessions and machine history, automatic reviews,
+    safety refusals, Work SI records, idea attachment links, reading and onboarding progress, and
+    backup history.
+13. Model accounts, autonomy, pause and cost ceiling settings, shared views, your own templates, agent
+    plugins, Job Runtime and GitHub Sync settings, connected identities, and integration links.
 
 Share-link tokens count as stored credentials (4). A protected reply (10) is one that can only be
 viewed in its original panel.
+
+In 12, the Fleet records are sessions, commands and their output, checkouts, runners, preview
+tunnels, health and usage samples, and the audit trail. Automatic reviews include the retries after a
+failed check. An idea's attached files are in the archive, only their link to the idea is not. In 13,
+model accounts include the order in which models are tried, and integration links are the ones
+written through the integration API.
 
 :::warning The archive is not encrypted
 It holds your workspace's content. It never holds your passwords, API keys or connection
