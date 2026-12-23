@@ -30,9 +30,8 @@ function together(earlier: UnsentMessage | null, later: UnsentMessage): UnsentMe
 
 /**
  * Messages that wait until their conversation exists. The first message of a chat creates
- * it with a Server Action, and the browser runs those of a page one after the other: behind
- * a slow one it takes as long as that one. Until then the chat shows the message from here,
- * and a message that could not go out comes back as `unsent`.
+ * it. Until then the chat shows the message from here, and a message that could not go out
+ * comes back as `unsent`.
  */
 export function useWaitingMessages() {
     const waitingRef = useRef<ReadonlyArray<OutgoingMessage>>([]);

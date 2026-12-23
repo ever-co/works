@@ -44,13 +44,15 @@ vi.mock('@/app/actions/dashboard/generator-form', () => ({
     getGlobalFormSchema: async () => ({ success: true, data: { providers: { ai: [] } } }),
 }));
 
-const createConversation = vi.hoisted(() => vi.fn());
 vi.mock('@/app/actions/dashboard/conversations', () => ({
     listConversations: async () => ({ conversations: [] }),
     getConversation: vi.fn(),
-    createConversation,
     deleteConversation: vi.fn(),
     updateConversationModel: vi.fn(),
+}));
+const createConversation = vi.hoisted(() => vi.fn());
+vi.mock('@/lib/api/chat-conversation.client', () => ({
+    createChatConversation: createConversation,
 }));
 const toastError = vi.hoisted(() => vi.fn());
 vi.mock('sonner', () => ({ toast: { error: toastError } }));
@@ -79,7 +81,7 @@ function Chat() {
     );
 }
 
-/** `createConversation`, held back until the test lets it answer. */
+/** The new conversation, held back until the test lets it answer. */
 function slowConversation() {
     let answer = { resolve: () => {}, reject: () => {} };
     createConversation.mockImplementation(
