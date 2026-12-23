@@ -231,7 +231,10 @@ describe('MergePolicyCard', () => {
         };
         vi.stubGlobal(
             'fetch',
-            vi.fn().mockResolvedValue({ ok: true, json: async () => ({ ...RESOLUTION, policy }) }),
+            vi.fn().mockResolvedValue({
+                ok: true,
+                json: () => Promise.resolve({ ...RESOLUTION, policy }),
+            }),
         );
         mountCard({ allowAgentMerge: true }, undefined, 'de');
 
@@ -253,7 +256,10 @@ describe('MergePolicyCard', () => {
     });
 
     it('says in the language of the page that the policy could not be read', async () => {
-        vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: false, json: async () => ({}) }));
+        vi.stubGlobal(
+            'fetch',
+            vi.fn().mockResolvedValue({ ok: false, json: () => Promise.resolve({}) }),
+        );
         mountCard(null, undefined, 'de');
 
         expect(await screen.findByTestId('mp-error')).toHaveTextContent(
