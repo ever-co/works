@@ -1,22 +1,39 @@
 'use client';
 
 import { useState, useTransition } from 'react';
+import { useTranslations } from 'next-intl';
 import type { NotificationChannel } from '@/lib/api/notification-channels';
 import {
     createNotificationChannel,
     sendNotificationChannelTest,
     deleteNotificationChannel,
+    type ChannelTestResult,
 } from '@/app/actions/notification-channels';
 
 interface Props {
     initialChannels: NotificationChannel[];
 }
 
+/** Texts under `notifications-v2.channels.fields`. */
+type FieldLabelKey =
+    | 'webhookUrl'
+    | 'incomingWebhookUrl'
+    | 'botToken'
+    | 'chatId'
+    | 'accessToken'
+    | 'phoneNumberId'
+    | 'recipient'
+    | 'apiKey'
+    | 'workflowId'
+    | 'subscriberId';
+
 interface ProviderField {
     key: string;
-    label: string;
+    labelKey: FieldLabelKey;
     type: 'text' | 'url' | 'password';
+    /** An example that reads the same in every language. */
     placeholder?: string;
+    placeholderKey?: 'chatIdPlaceholder';
 }
 
 interface ProviderDef {
@@ -37,7 +54,7 @@ const PROVIDERS: ProviderDef[] = [
         fields: [
             {
                 key: 'webhookUrl',
-                label: 'Webhook URL',
+                labelKey: 'webhookUrl',
                 type: 'url',
                 placeholder: 'https://discord.com/api/webhooks/…',
             },
@@ -49,7 +66,7 @@ const PROVIDERS: ProviderDef[] = [
         fields: [
             {
                 key: 'webhookUrl',
-                label: 'Incoming Webhook URL',
+                labelKey: 'incomingWebhookUrl',
                 type: 'url',
                 placeholder: 'https://hooks.slack.com/services/…',
             },
@@ -61,15 +78,15 @@ const PROVIDERS: ProviderDef[] = [
         fields: [
             {
                 key: 'botToken',
-                label: 'Bot Token',
+                labelKey: 'botToken',
                 type: 'password',
                 placeholder: '123456:ABC-DEF…',
             },
             {
                 key: 'chatId',
-                label: 'Chat ID',
+                labelKey: 'chatId',
                 type: 'text',
-                placeholder: '@channel or numeric id',
+                placeholderKey: 'chatIdPlaceholder',
             },
         ],
     },
@@ -77,21 +94,26 @@ const PROVIDERS: ProviderDef[] = [
         id: 'whatsapp-channel',
         label: 'WhatsApp',
         fields: [
-            { key: 'accessToken', label: 'Access Token', type: 'password' },
-            { key: 'phoneNumberId', label: 'Phone Number ID', type: 'text' },
-            { key: 'to', label: 'Recipient (to)', type: 'text', placeholder: '+15551234567' },
+            { key: 'accessToken', labelKey: 'accessToken', type: 'password' },
+            { key: 'phoneNumberId', labelKey: 'phoneNumberId', type: 'text' },
+            { key: 'to', labelKey: 'recipient', type: 'text', placeholder: '+15551234567' },
         ],
     },
     {
         id: 'novu-channel',
         label: 'Novu',
         fields: [
-            { key: 'apiKey', label: 'API Key', type: 'password' },
-            { key: 'workflowId', label: 'Workflow ID', type: 'text' },
-            { key: 'subscriberId', label: 'Subscriber ID', type: 'text' },
+            { key: 'apiKey', labelKey: 'apiKey', type: 'password' },
+            { key: 'workflowId', labelKey: 'workflowId', type: 'text' },
+            { key: 'subscriberId', labelKey: 'subscriberId', type: 'text' },
         ],
     },
 ];
+
+function buttonText(isBusy: boolean, busyText: string, restText: string): string {
+    if (isBusy) return busyText;
+    return restText;
+}
 
 type TestState = { status: 'ok' | 'error'; message: string };
 
@@ -101,6 +123,7 @@ type TestState = { status: 'ok' | 'error'; message: string };
  * Remove actions (all via server actions in `app/actions/notification-channels`).
  */
 export function NotificationChannelsSettings({ initialChannels }: Props) {
+    const t = useTranslations('notifications-v2.channels');
     const [channels, setChannels] = useState<NotificationChannel[]>(initialChannels);
     const [wizardOpen, setWizardOpen] = useState(false);
     const [testResults, setTestResults] = useState<Record<string, TestState>>({});
@@ -118,19 +141,25 @@ export function NotificationChannelsSettings({ initialChannels }: Props) {
         return next;
     }
 
+    function sentText(status: string | undefined): string {
+        if (status === 'delivered') return t('testResult.sentDelivered');
+        if (status === 'queued') return t('testResult.sentQueued');
+        if (status) return `${t('testResult.sent')} (${status})`;
+        return t('testResult.sent');
+    }
+
+    function toTestState(result: ChannelTestResult): TestState {
+        if (result.success) {
+            return { status: 'ok', message: sentText(result.status) };
+        }
+        return { status: 'error', message: result.error || t('testResult.failed') };
+    }
+
     function handleTest(id: string) {
         setPendingTestIds((prev) => withId(prev, id, true));
         startTransition(async () => {
             const result = await sendNotificationChannelTest(id);
-            setTestResults((prev) => ({
-                ...prev,
-                [id]: result.success
-                    ? {
-                          status: 'ok',
-                          message: `Sent${result.status ? ` (${result.status})` : ''}`,
-                      }
-                    : { status: 'error', message: result.error ?? 'Test failed' },
-            }));
+            setTestResults((prev) => ({ ...prev, [id]: toTestState(result) }));
             setPendingTestIds((prev) => withId(prev, id, false));
         });
     }
@@ -154,7 +183,7 @@ export function NotificationChannelsSettings({ initialChannels }: Props) {
             } else {
                 setRemoveErrors((prev) => ({
                     ...prev,
-                    [id]: result.error ?? 'Failed to remove channel',
+                    [id]: result.error || t('errors.removeFailed'),
                 }));
             }
             setPendingRemoveIds((prev) => withId(prev, id, false));
@@ -163,93 +192,99 @@ export function NotificationChannelsSettings({ initialChannels }: Props) {
 
     return (
         <div className="space-y-6">
-            <header className="flex items-center justify-between">
-                <div>
-                    <h1 className="text-2xl font-semibold">Notification Channels</h1>
-                    <p className="text-sm text-muted-foreground">
-                        Connect Discord, Slack, Telegram, WhatsApp or Novu for multi-channel
-                        notification delivery.
-                    </p>
+            <header className="flex items-center justify-between gap-4">
+                <div className="min-w-0">
+                    <h1 className="hyphens-auto break-words text-2xl font-semibold">
+                        {t('title')}
+                    </h1>
+                    <p className="text-sm text-muted-foreground">{t('subtitle')}</p>
                 </div>
                 <button
                     type="button"
                     className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground"
                     onClick={() => setWizardOpen(true)}
                 >
-                    Add channel
+                    {t('addChannel')}
                 </button>
             </header>
 
             {channels.length === 0 ? (
                 <div className="rounded-lg border border-dashed p-8 text-center">
-                    <p className="text-sm text-muted-foreground">
-                        No channels yet. Add a Discord webhook, Slack incoming webhook, Telegram
-                        bot, or Novu workflow to start fanning notifications out beyond in-app.
-                    </p>
+                    <p className="text-sm text-muted-foreground">{t('empty')}</p>
                 </div>
             ) : (
-                <table className="w-full text-sm">
-                    <thead className="border-b text-start text-muted-foreground">
-                        <tr>
-                            <th className="py-2">Name</th>
-                            <th className="py-2">Provider</th>
-                            <th className="py-2">Verified</th>
-                            <th className="py-2"></th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {channels.map((c) => {
-                            const test = testResults[c.id];
-                            const removeError = removeErrors[c.id];
-                            const testing = pendingTestIds.has(c.id);
-                            const removing = pendingRemoveIds.has(c.id);
-                            return (
-                                <tr key={c.id} className="border-b">
-                                    <td className="py-2 font-medium">{c.name}</td>
-                                    <td className="py-2">{providerLabel(c.pluginId)}</td>
-                                    <td className="py-2">{c.verified ? '✓' : '—'}</td>
-                                    <td className="py-2 text-end">
-                                        <div className="flex items-center justify-end gap-3">
-                                            {removeError && (
-                                                <span className="text-xs text-red-600">
-                                                    ✗ {removeError}
-                                                </span>
-                                            )}
-                                            {test && (
-                                                <span
-                                                    className={
-                                                        test.status === 'ok'
-                                                            ? 'text-xs text-green-600'
-                                                            : 'text-xs text-red-600'
-                                                    }
+                <div className="overflow-x-auto">
+                    <table className="w-full text-sm">
+                        <thead className="border-b text-muted-foreground">
+                            <tr>
+                                <th className="py-2 pe-4 text-start">{t('columns.name')}</th>
+                                <th className="py-2 pe-4 text-start">{t('columns.provider')}</th>
+                                <th className="py-2 pe-4 text-start">{t('columns.verified')}</th>
+                                <th className="py-2"></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {channels.map((c) => {
+                                const test = testResults[c.id];
+                                const removeError = removeErrors[c.id];
+                                const testing = pendingTestIds.has(c.id);
+                                const removing = pendingRemoveIds.has(c.id);
+                                return (
+                                    <tr key={c.id} className="border-b">
+                                        <td className="py-2 pe-4 font-medium">{c.name}</td>
+                                        <td className="py-2 pe-4">{providerLabel(c.pluginId)}</td>
+                                        <td className="py-2 pe-4">{c.verified ? '✓' : '—'}</td>
+                                        <td className="py-2 text-end">
+                                            <div className="flex flex-wrap items-center justify-end gap-x-3 gap-y-1">
+                                                {removeError && (
+                                                    <span className="text-xs text-red-600">
+                                                        ✗ {removeError}
+                                                    </span>
+                                                )}
+                                                {test && (
+                                                    <span
+                                                        className={
+                                                            test.status === 'ok'
+                                                                ? 'text-xs text-green-600'
+                                                                : 'text-xs text-red-600'
+                                                        }
+                                                    >
+                                                        {test.status === 'ok' ? '✓ ' : '✗ '}
+                                                        {test.message}
+                                                    </span>
+                                                )}
+                                                <button
+                                                    type="button"
+                                                    className="text-sm text-muted-foreground hover:text-foreground disabled:opacity-50"
+                                                    disabled={testing}
+                                                    onClick={() => handleTest(c.id)}
                                                 >
-                                                    {test.status === 'ok' ? '✓ ' : '✗ '}
-                                                    {test.message}
-                                                </span>
-                                            )}
-                                            <button
-                                                type="button"
-                                                className="text-sm text-muted-foreground hover:text-foreground disabled:opacity-50"
-                                                disabled={testing}
-                                                onClick={() => handleTest(c.id)}
-                                            >
-                                                {testing ? 'Testing…' : 'Test'}
-                                            </button>
-                                            <button
-                                                type="button"
-                                                className="text-sm text-red-600 hover:text-red-700 disabled:opacity-50"
-                                                disabled={removing}
-                                                onClick={() => handleRemove(c.id)}
-                                            >
-                                                {removing ? 'Removing…' : 'Remove'}
-                                            </button>
-                                        </div>
-                                    </td>
-                                </tr>
-                            );
-                        })}
-                    </tbody>
-                </table>
+                                                    {buttonText(
+                                                        testing,
+                                                        t('actions.testing'),
+                                                        t('actions.test'),
+                                                    )}
+                                                </button>
+                                                <button
+                                                    type="button"
+                                                    className="text-sm text-red-600 hover:text-red-700 disabled:opacity-50"
+                                                    disabled={removing}
+                                                    onClick={() => handleRemove(c.id)}
+                                                >
+                                                    {buttonText(
+                                                        removing,
+                                                        t('actions.removing'),
+                                                        t('actions.remove'),
+                                                    )}
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                );
+                            })}
+                        </tbody>
+                    </table>
+                </div>
             )}
 
             {wizardOpen && (
@@ -276,6 +311,7 @@ function AddChannelWizard({
     onClose: () => void;
     onCreated: (channel: NotificationChannel) => void;
 }) {
+    const t = useTranslations('notifications-v2.channels');
     const [provider, setProvider] = useState<ProviderDef>(PROVIDERS[0]);
     const [name, setName] = useState('');
     const [values, setValues] = useState<Record<string, string>>({});
@@ -284,6 +320,11 @@ function AddChannelWizard({
 
     function setField(key: string, value: string) {
         setValues((prev) => ({ ...prev, [key]: value }));
+    }
+
+    function fieldPlaceholder(field: ProviderField): string | undefined {
+        if (field.placeholderKey) return t(`fields.${field.placeholderKey}`);
+        return field.placeholder;
     }
 
     function selectProvider(id: string) {
@@ -297,7 +338,7 @@ function AddChannelWizard({
         setError(null);
         const trimmedName = name.trim();
         if (!trimmedName) {
-            setError('Name is required.');
+            setError(t('errors.fieldRequired', { field: t('columns.name') }));
             return;
         }
         // `let` (not const) per the team style rule for objects whose
@@ -306,7 +347,7 @@ function AddChannelWizard({
         for (const field of provider.fields) {
             const v = (values[field.key] ?? '').trim();
             if (!v) {
-                setError(`${field.label} is required.`);
+                setError(t('errors.fieldRequired', { field: t(`fields.${field.labelKey}`) }));
                 return;
             }
             targetConfig[field.key] = v;
@@ -320,7 +361,7 @@ function AddChannelWizard({
             if (result.success && result.channel) {
                 onCreated(result.channel);
             } else {
-                setError(result.error ?? 'Failed to create channel.');
+                setError(result.error || t('errors.createFailed'));
             }
         });
     }
@@ -330,19 +371,16 @@ function AddChannelWizard({
             className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4"
             role="dialog"
             aria-modal="true"
-            aria-label="Add notification channel"
+            aria-label={t('dialog.label')}
         >
             <div className="w-full max-w-md space-y-4 rounded-lg border bg-background p-6 shadow-lg">
                 <div>
-                    <h2 className="text-lg font-semibold">Add channel</h2>
-                    <p className="text-sm text-muted-foreground">
-                        Pick a provider and enter its delivery details. You can send a test after
-                        saving.
-                    </p>
+                    <h2 className="text-lg font-semibold">{t('addChannel')}</h2>
+                    <p className="text-sm text-muted-foreground">{t('dialog.description')}</p>
                 </div>
 
                 <label className="block space-y-1">
-                    <span className="text-sm font-medium">Provider</span>
+                    <span className="text-sm font-medium">{t('columns.provider')}</span>
                     <select
                         className="w-full rounded-md border bg-background px-3 py-2 text-sm"
                         value={provider.id}
@@ -357,24 +395,24 @@ function AddChannelWizard({
                 </label>
 
                 <label className="block space-y-1">
-                    <span className="text-sm font-medium">Name</span>
+                    <span className="text-sm font-medium">{t('columns.name')}</span>
                     <input
                         className="w-full rounded-md border bg-background px-3 py-2 text-sm"
                         value={name}
                         onChange={(e) => setName(e.target.value)}
-                        placeholder={`My ${provider.label} channel`}
+                        placeholder={t('dialog.namePlaceholder', { provider: provider.label })}
                     />
                 </label>
 
                 {provider.fields.map((field) => (
                     <label key={field.key} className="block space-y-1">
-                        <span className="text-sm font-medium">{field.label}</span>
+                        <span className="text-sm font-medium">{t(`fields.${field.labelKey}`)}</span>
                         <input
                             className="w-full rounded-md border bg-background px-3 py-2 text-sm"
                             type={field.type === 'url' ? 'text' : field.type}
                             value={values[field.key] ?? ''}
                             onChange={(e) => setField(field.key, e.target.value)}
-                            placeholder={field.placeholder}
+                            placeholder={fieldPlaceholder(field)}
                         />
                     </label>
                 ))}
@@ -388,7 +426,7 @@ function AddChannelWizard({
                         onClick={onClose}
                         disabled={submitting}
                     >
-                        Cancel
+                        {t('dialog.cancel')}
                     </button>
                     <button
                         type="button"
@@ -396,7 +434,7 @@ function AddChannelWizard({
                         onClick={submit}
                         disabled={submitting}
                     >
-                        {submitting ? 'Creating…' : 'Create channel'}
+                        {buttonText(submitting, t('dialog.creating'), t('dialog.create'))}
                     </button>
                 </div>
             </div>

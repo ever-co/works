@@ -2,8 +2,9 @@
 
 import { Work } from '@/lib/api/types-only';
 import { cn } from '@/lib/utils/cn';
+import { percentText } from '@/lib/utils/number-text';
 import { useEffect, useState } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { getStepProgress, getStepText, getItemsProcessedText } from '@/lib/utils/generator-steps';
 import { Terminal, Info, ChevronDown, ChevronUp } from 'lucide-react';
 import { TerminalLogViewer } from '../shared/TerminalLogViewer';
@@ -125,6 +126,7 @@ interface GenerationProgressProps {
 
 export function GenerationProgress({ work }: GenerationProgressProps) {
     const t = useTranslations('dashboard.workDetail.progress');
+    const locale = useLocale();
     const router = useRouter();
     const { work: syncedWork } = useWorkDetail();
     const [dots, setDots] = useState('');
@@ -191,7 +193,7 @@ export function GenerationProgress({ work }: GenerationProgressProps) {
                             {t('progress')}
                         </span>
                         <span className="text-xs font-semibold tabular-nums text-text dark:text-text-dark">
-                            {progressPercentage}%
+                            {percentText(progressPercentage, locale)}
                         </span>
                     </div>
                     <ProgressBar percentage={progressPercentage} />

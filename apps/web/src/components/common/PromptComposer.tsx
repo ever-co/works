@@ -24,7 +24,7 @@ import {
     type ReactNode,
 } from 'react';
 import { createPortal } from 'react-dom';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { cn } from '@/lib/utils/cn';
 import { uploadFile, UploadError } from '@/lib/api/uploads';
 import { useUploadErrorMessage } from '@/lib/hooks/use-upload-error-message';
@@ -427,6 +427,7 @@ export function PromptComposer({
     onAttachmentsChange,
 }: PromptComposerProps) {
     const tComposer = useTranslations('common.promptComposer');
+    const locale = useLocale();
     const uploadErrorMessage = useUploadErrorMessage();
     const [focused, setFocused] = useState(false);
     const textareaRef = useRef<HTMLTextAreaElement | null>(null);
@@ -611,7 +612,7 @@ export function PromptComposer({
                     uploading: !tooLarge,
                     previewUrl,
                     error: tooLarge
-                        ? `File is larger than ${formatBytes(MAX_UPLOAD_BYTES)}`
+                        ? tComposer('tooLarge', { size: formatBytes(MAX_UPLOAD_BYTES, locale) })
                         : undefined,
                 };
             });
@@ -625,7 +626,7 @@ export function PromptComposer({
                 if (!attachment.error) startUpload(attachment.file, attachment.localId);
             }
         },
-        [startUpload],
+        [startUpload, locale, tComposer],
     );
 
     const ingestPlainFiles = useCallback(

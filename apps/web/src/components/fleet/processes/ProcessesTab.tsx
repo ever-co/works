@@ -161,7 +161,7 @@ export default function ProcessesTab({ node }: FleetComputerTabProps) {
                     data-testid="fleet-processes-gpus"
                 >
                     {data.gpus.map((gpu, index) => {
-                        const parts = gpuParts(gpu);
+                        const parts = gpuParts(gpu, locale);
                         return (
                             <li
                                 key={`${gpu.model ?? gpu.vendor}-${index}`}
@@ -192,7 +192,7 @@ export default function ProcessesTab({ node }: FleetComputerTabProps) {
                                     ·{' '}
                                     {parts.utilization === null
                                         ? t('gpu.utilizationUnavailable')
-                                        : formatPercent(parts.utilization)}
+                                        : formatPercent(parts.utilization, locale)}
                                 </span>
                             </li>
                         );
@@ -274,10 +274,10 @@ export default function ProcessesTab({ node }: FleetComputerTabProps) {
                                         {process.name}
                                     </td>
                                     <td className="px-3 py-1.5 text-end tabular-nums">
-                                        {formatPercent(process.cpuPercent)}
+                                        {formatPercent(process.cpuPercent, locale)}
                                     </td>
                                     <td className="px-3 py-1.5 text-end tabular-nums">
-                                        {formatBytes(process.memBytes)}
+                                        {formatBytes(process.memBytes, locale)}
                                     </td>
                                     <td className="px-3 py-1.5">{process.owner ?? '—'}</td>
                                     <td className="px-3 py-1.5 tabular-nums">

@@ -9,8 +9,9 @@ import {
     type ReactNode,
 } from 'react';
 import { useRouter } from '@/i18n/navigation';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { cn } from '@/lib/utils/cn';
+import { percentText } from '@/lib/utils/number-text';
 import { Button } from '@/components/ui/button';
 import {
     KbClassifyModal,
@@ -317,11 +318,12 @@ interface UploadEntryRowProps {
 }
 
 function UploadEntryRow({ entry, labels, onDismiss }: UploadEntryRowProps) {
+    const locale = useLocale();
     const statusLabel =
         entry.status === 'queued'
             ? labels.queued
             : entry.status === 'uploading'
-              ? `${labels.uploading} ${entry.progress}%`
+              ? `${labels.uploading} ${percentText(entry.progress, locale)}`
               : entry.status === 'succeeded'
                 ? labels.succeeded
                 : (entry.error ?? labels.failed);

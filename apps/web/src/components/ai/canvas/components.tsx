@@ -1,9 +1,10 @@
 'use client';
 
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { parseHitlAnswer, parseHitlQuestion } from '@ever-works/contracts';
 import type { HitlAnswer, HitlChoiceOption, HitlQuestion } from '@ever-works/contracts';
 import { cn } from '@/lib/utils/cn';
+import { percentText } from '@/lib/utils/number-text';
 import { ChatMarkdown } from '../ChatMarkdown';
 import type { CanvasNotice, CanvasTranslator } from './canvas-texts';
 import type { CanvasComponentKey } from './types';
@@ -32,6 +33,7 @@ function asArray(value: unknown): Record<string, unknown>[] {
 
 /** props: { bars: [{ label, percent, caption? }] } */
 function ProgressBars({ props }: { props: Record<string, unknown> }) {
+    const locale = useLocale();
     const bars = asArray(props.bars);
     if (!bars.length) return <Empty text="empty.values" />;
     return (
@@ -45,7 +47,7 @@ function ProgressBars({ props }: { props: Record<string, unknown> }) {
                         <div className="mb-1 flex items-center justify-between text-[11px]">
                             <span className="text-text dark:text-text-dark">{str(bar.label)}</span>
                             <span className="text-text-muted dark:text-text-muted-dark">
-                                {percent}%
+                                {percentText(percent, locale)}
                             </span>
                         </div>
                         <div className="h-2 w-full overflow-hidden rounded-full bg-surface-secondary dark:bg-white/[0.06]">
@@ -96,6 +98,7 @@ function Timeline({ props }: { props: Record<string, unknown> }) {
 
 /** props: { label, percent, caption? } — a single large percentage dial. */
 function Gauge({ props }: { props: Record<string, unknown> }) {
+    const locale = useLocale();
     const percent = Math.max(0, Math.min(100, num(props.percent)));
     const tone = percent >= 90 ? 'text-danger' : percent >= 70 ? 'text-warning' : 'text-primary';
     const ring =
@@ -126,7 +129,9 @@ function Gauge({ props }: { props: Record<string, unknown> }) {
                     />
                 </svg>
                 <div className="absolute inset-0 flex items-center justify-center">
-                    <span className={cn('text-2xl font-semibold', tone)}>{percent}%</span>
+                    <span className={cn('text-2xl font-semibold', tone)}>
+                        {percentText(percent, locale)}
+                    </span>
                 </div>
             </div>
             <p className="text-xs font-medium text-text dark:text-text-dark">{str(props.label)}</p>
@@ -229,6 +234,7 @@ function Gallery({ props }: { props: Record<string, unknown> }) {
 
 /** props: { stages: [{ label, value }] } — funnel where each bar is sized vs the first stage. */
 function Funnel({ props }: { props: Record<string, unknown> }) {
+    const locale = useLocale();
     const stages = asArray(props.stages).map((s) => ({ label: str(s.label), value: num(s.value) }));
     if (!stages.length) return <Empty text="empty.stages" />;
     const top = Math.max(stages[0].value, 1);
@@ -242,7 +248,7 @@ function Funnel({ props }: { props: Record<string, unknown> }) {
                         <div className="mb-0.5 flex items-center justify-between text-[11px]">
                             <span className="text-text dark:text-text-dark">{stage.label}</span>
                             <span className="text-text-muted dark:text-text-muted-dark">
-                                {stage.value} · {conv}%
+                                {stage.value} · {percentText(conv, locale)}
                             </span>
                         </div>
                         <div

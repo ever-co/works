@@ -9,6 +9,7 @@ import {
     type FleetNodeView,
 } from '@ever-works/contracts';
 import type { SessionErrorRead } from '../sessions/sessions.shared';
+import { sizeText } from '@/lib/utils/size-text';
 
 /**
  * Logs on computers (FL-08, T-12) — the pure half of the Logs tab: the state
@@ -327,6 +328,7 @@ export interface LogFooterInput {
 /** The footer as ordered message keys + values (`fleet.logs.viewer.*`); the component translates. */
 export function logFooterParts(
     input: LogFooterInput,
+    locale: string,
 ): Array<{ key: string; values?: Record<string, string | number> }> {
     const parts: Array<{ key: string; values?: Record<string, string | number> }> = [];
     if (input.paused) parts.push({ key: 'footerPaused', values: { count: input.pausedCount } });
@@ -341,7 +343,7 @@ export function logFooterParts(
     } else {
         parts.push({ key: 'footerHeld', values: { count: input.held } });
     }
-    parts.push({ key: 'footerBytes', values: { bytes: formatLogBytes(input.bytes) } });
+    parts.push({ key: 'footerBytes', values: { bytes: formatLogBytes(input.bytes, locale) } });
     parts.push({ key: 'footerRedactions', values: { count: input.redactions } });
     if (input.dropped > 0) parts.push({ key: 'footerDropped', values: { count: input.dropped } });
     if (input.discarded > 0)
@@ -349,11 +351,13 @@ export function logFooterParts(
     return parts;
 }
 
-export function formatLogBytes(bytes: number): string {
-    if (!Number.isFinite(bytes) || bytes < 1024) return `${Math.max(0, Math.round(bytes || 0))} B`;
-    if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
-    if (bytes < 1024 * 1024 * 1024) return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
-    return `${(bytes / (1024 * 1024 * 1024)).toFixed(1)} GB`;
+export function formatLogBytes(bytes: number, locale: string): string {
+    if (!Number.isFinite(bytes) || bytes < 1024) {
+        return sizeText(Math.max(0, Math.round(bytes || 0)), 'B', locale);
+    }
+    if (bytes < 1024 * 1024) return sizeText(bytes / 1024, 'KB', locale, 1);
+    if (bytes < 1024 * 1024 * 1024) return sizeText(bytes / (1024 * 1024), 'MB', locale, 1);
+    return sizeText(bytes / (1024 * 1024 * 1024), 'GB', locale, 1);
 }
 
 /** `09:41:02` in the viewer's zone, or '' for a line without a stamp. */

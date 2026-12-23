@@ -13,6 +13,7 @@ describeAreaStrings({
         'columns.mode': ['fr', 'id'],
         'columns.target': ['id'],
         'mode.task': ['it', 'vi'],
+        'mode.template': ['id'],
         'form.name': ['de'],
         'form.description': ['fr'],
         'form.taskTitlePlaceholder': ['de', 'it', 'nl'],

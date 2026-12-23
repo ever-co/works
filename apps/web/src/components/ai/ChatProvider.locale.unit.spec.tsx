@@ -21,9 +21,12 @@ vi.mock('@/app/actions/dashboard/generator-form', () => ({
 vi.mock('@/app/actions/dashboard/conversations', () => ({
     listConversations: async () => ({ conversations: [] }),
     getConversation: vi.fn(),
-    createConversation: async () => ({ id: 'conversation-1' }),
     deleteConversation: vi.fn(),
     updateConversationModel: vi.fn(),
+}));
+
+vi.mock('@/lib/api/chat-conversation.client', () => ({
+    createChatConversation: async () => ({ id: 'conversation-1' }),
 }));
 
 import { ChatProvider, useChatContext } from './ChatProvider';

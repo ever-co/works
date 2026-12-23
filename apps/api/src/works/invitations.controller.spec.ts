@@ -39,7 +39,7 @@ describe('InvitationsController', () => {
         ensureIsOwner: jest.Mock;
         ensureCanManageMembers: jest.Mock;
     };
-    let authService: { getUser: jest.Mock };
+    let authService: { getUser: jest.Mock; storedLocaleOf: jest.Mock };
     let eventEmitter: { emit: jest.Mock };
     let controller: InvitationsController;
 
@@ -66,7 +66,10 @@ describe('InvitationsController', () => {
             ensureIsOwner: jest.fn().mockResolvedValue({ work }),
             ensureCanManageMembers: jest.fn().mockResolvedValue({ work }),
         };
-        authService = { getUser: jest.fn().mockResolvedValue(inviter) };
+        authService = {
+            getUser: jest.fn().mockResolvedValue(inviter),
+            storedLocaleOf: jest.fn().mockResolvedValue(null),
+        };
         eventEmitter = { emit: jest.fn() };
 
         controller = new InvitationsController(
@@ -101,6 +104,29 @@ describe('InvitationsController', () => {
                 WorkInvitationIssuedEvent.EVENT_NAME,
                 expect.any(WorkInvitationIssuedEvent),
             );
+        });
+
+        it('names the language of the account at the invited address in the event', async () => {
+            authService.storedLocaleOf.mockResolvedValueOnce('fr');
+            await controller.create(auth, 'w-1', {
+                email: 'a@example.com',
+                role: 'manager',
+            } as any);
+
+            expect(authService.storedLocaleOf).toHaveBeenCalledWith('a@example.com');
+            const event = eventEmitter.emit.mock.calls[0][1] as WorkInvitationIssuedEvent;
+            expect(event.recipientLocale).toBe('fr');
+        });
+
+        it('still invites, in English, when the language cannot be looked up', async () => {
+            authService.storedLocaleOf.mockRejectedValueOnce(new Error('db down'));
+            await controller.create(auth, 'w-1', {
+                email: 'a@example.com',
+                role: 'manager',
+            } as any);
+
+            const event = eventEmitter.emit.mock.calls[0][1] as WorkInvitationIssuedEvent;
+            expect(event.recipientLocale).toBeNull();
         });
 
         it('owner-claim path requires Owner role and expectedProviderUsername', async () => {

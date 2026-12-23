@@ -212,6 +212,28 @@ describe('DefaultInboundEmailDispatcher', () => {
             );
             expect(messages.save.mock.calls[0][0]).toMatchObject({ subject: 'Need help with X' });
         });
+
+        it('looks its ids up and stores them with U+FFFD in place of it', async () => {
+            const svc = await build(true);
+            addresses.findById.mockResolvedValue(inboundAddress);
+            assignments.findByEmailAddress.mockResolvedValue([
+                { agentId: 'agent-1', dispatchMode: 'task-spawn' },
+            ]);
+            await svc.dispatch({
+                ...basePayload,
+                messageIdHeader: 'own\u0000@example.com',
+                inReplyTo: 'parent\u0000@example.com',
+                references: ['first\u0000@example.com'],
+            });
+            expect(messages.findByMessageIdHeaders).toHaveBeenCalledWith('u1', [
+                'own\ufffd@example.com',
+            ]);
+            expect(messages.save.mock.calls[0][0]).toMatchObject({
+                messageIdHeader: 'own\ufffd@example.com',
+                inReplyTo: 'parent\ufffd@example.com',
+                references: ['first\ufffd@example.com'],
+            });
+        });
     });
 
     describe('the trusted-sender rule (reviews of #2769)', () => {
@@ -254,6 +276,14 @@ describe('DefaultInboundEmailDispatcher', () => {
             expect(withPass.senderTrusted).toBe(true);
             // No provider verdict: the From spelling alone is not enough for an owner address.
             expect((await spawnFrom('owner@acme.test', ownerUser)).senderTrusted).toBe(false);
+        });
+
+        it('checks and stores a sender address with U+FFFD in place of the NUL character', async () => {
+            const input = await spawnFrom('ow\u0000ner@acme.test', ownerUser, {
+                metadata: alignedPass,
+            });
+            expect(input.senderTrusted).toBe(false);
+            expect(messages.save.mock.calls.at(-1)[0].from).toBe('ow\ufffdner@acme.test');
         });
 
         it('does not trust an UNVERIFIED account email', async () => {

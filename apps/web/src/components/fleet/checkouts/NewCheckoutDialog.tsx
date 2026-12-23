@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import type {
     FleetCheckoutCreateRequest,
     FleetCheckoutView,
@@ -31,6 +31,7 @@ export function NewCheckoutDialog({
     onClose: () => void;
 }) {
     const t = useTranslations('fleet.checkouts.newDialog');
+    const locale = useLocale();
     const usable = nodes.filter((node) => isComputerOnline(node) && node.consents?.manage === true);
     const [nodeId, setNodeId] = useState<string>(usable[0]?.id ?? '');
     const [how, setHow] = useState<'clone' | 'worktree'>('clone');
@@ -51,7 +52,7 @@ export function NewCheckoutDialog({
             row.remoteUrl,
     );
     const parent = parents.find((row) => row.id === parentId) ?? null;
-    const size = formatCheckoutSize(parent?.sizeBytes ?? null);
+    const size = formatCheckoutSize(parent?.sizeBytes ?? null, locale);
     const ready = Boolean(node) && (how === 'clone' ? repoUrl.trim().length > 0 : Boolean(parent));
     // Spec U11: container isolation needs Docker and is not offered on Windows.
     const tags = node?.capabilities ?? [];

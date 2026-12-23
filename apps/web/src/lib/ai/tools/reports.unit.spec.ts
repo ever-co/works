@@ -60,8 +60,8 @@ describe('the report tools', () => {
         expect((await run(tools, 'webhook_deliveries_per_day')).artifact?.title).toMatch(
             / pro Tag$/,
         );
-        expect((await build(tools, 'webhooks', 'enabled')).artifact).toMatchObject({
-            title: 'Webhooks nach Aktivierung',
+        expect((await build(tools, 'plugins', 'enabled')).artifact).toMatchObject({
+            title: 'Plugins nach Aktivierung',
             data: [{ label: 'Ja', count: 1 }],
         });
     });
@@ -79,12 +79,77 @@ describe('the report tools', () => {
         });
     });
 
+    it('show every figure of an account, with days for a person and without its id', async () => {
+        answerWith({
+            userId: '3f0c1d52-9a77-4c1e-8f43-2b6d5e7a9c10',
+            periodStart: '2026-12-01T00:00:00.000Z',
+            periodEnd: '2027-01-01T00:00:00.000Z',
+            currentSpendCents: 125050,
+            capCents: 500000,
+            currency: 'usd',
+            percentUsed: 25.01,
+            allowOverage: false,
+            blocked: false,
+        });
+        const { artifact } = await run(buildReportTools('de'), 'account_spend_overview');
+        expect(artifact).toHaveProperty('stats', [
+            { label: 'Beginn des Zeitraums', value: '01.12.2026' },
+            { label: 'Ende des Zeitraums', value: '31.12.2026' },
+            { label: 'Aktuelle Ausgaben', value: '$1250.50' },
+            { label: 'Monatslimit', value: '$5000.00' },
+            { label: 'Währung', value: 'usd' },
+            { label: 'Verbraucht in Prozent', value: 25 },
+        ]);
+    });
+
     it('write the month of a budget in the language of the page', async () => {
         answerWith({ totalSpendCents: 0, periodStart: '2026-12-01T00:00:00.000Z' });
         const { artifact } = await run(buildReportTools('de'), 'work_usage_overview', 'work-1');
         expect(artifact).toMatchObject({
             stats: expect.arrayContaining([{ label: 'Zeitraum', value: 'Dezember 2026' }]),
         });
+    });
+
+    it.each(['priority', 'constructor'])(
+        'tell the model which fields a list has when it asks for %s',
+        async (field) => {
+            answerWith([{ id: 'n-1', userId: 'u-1', isRead: true, category: 'task' }]);
+            const answer = await build(buildReportTools('de'), 'notifications', field);
+            expect(answer.artifact).toBeUndefined();
+            expect(answer.error).toBe('Anfrage fehlgeschlagen');
+            expect(answer.hint).toBe(
+                `The list has no "${field}". Group by one of: isRead, category.`,
+            );
+        },
+    );
+
+    it('count by day, oldest first, when the field is a time', async () => {
+        answerWith([
+            { createdAt: '2026-12-10T09:00:00.000Z' },
+            { createdAt: '2026-12-02T17:30:00.000Z' },
+            { createdAt: null },
+            { createdAt: '2026-12-02T08:00:00.000Z' },
+        ]);
+        expect((await build(buildReportTools('de'), 'tasks', 'createdAt')).artifact).toMatchObject({
+            data: [
+                { label: '02.12.2026', count: 2 },
+                { label: '10.12.2026', count: 1 },
+                { label: 'Unbekannt', count: 1 },
+            ],
+        });
+    });
+
+    it('ask the model for another field instead of showing ids', async () => {
+        const tools = buildReportTools('de');
+        answerWith([{ workId: '3f0c1d52-9a77-4c1e-8f43-2b6d5e7a9c10' }, { workId: null }]);
+        const refused = await build(tools, 'tasks', 'workId');
+        expect(refused.artifact).toBeUndefined();
+        expect(refused.error).toBe('Anfrage fehlgeschlagen');
+        expect(refused.hint).toContain('Group by another field');
+
+        answerWith([{ aiProviderId: 'openrouter' }]);
+        const { artifact } = await build(tools, 'agents', 'aiProviderId');
+        expect(artifact).toMatchObject({ data: [{ label: 'Openrouter', count: 1 }] });
     });
 
     it('ask for the Work in the language of the page and tell the model what is missing', async () => {

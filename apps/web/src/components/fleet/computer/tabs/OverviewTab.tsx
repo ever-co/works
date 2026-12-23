@@ -35,7 +35,7 @@ export default async function OverviewTab({ node, flags }: FleetComputerTabProps
         [t('facts.platform'), node.platform ?? t('facts.unknown')],
         [t('facts.version'), node.version ?? t('facts.unknown')],
         [t('facts.cli'), node.cliVersion ?? t('facts.unknown')],
-        [t('facts.diskFree'), formatBytes(node.diskFreeBytes) ?? t('facts.unknown')],
+        [t('facts.diskFree'), formatBytes(node.diskFreeBytes, locale) ?? t('facts.unknown')],
         [
             t('facts.capabilities'),
             node.capabilities.length > 0 ? node.capabilities.join(', ') : t('facts.none'),

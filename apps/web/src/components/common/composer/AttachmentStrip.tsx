@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { useWorkspaceScope } from '@/lib/hooks/use-workspace-scope';
 import { withUploadServeScope } from '@/lib/api/upload-serve-url';
 import { safeDownloadHref } from '@/lib/utils/safe-link';
@@ -24,6 +24,7 @@ import {
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { cn } from '@/lib/utils/cn';
+import { percentText } from '@/lib/utils/number-text';
 import {
     fileIconKind,
     fileTypeLabel,
@@ -161,6 +162,7 @@ function RetryButton({
 
 function TileFace({ attachment }: { readonly attachment: ComposerFileAttachment }) {
     const t = useTranslations('common.promptComposer');
+    const locale = useLocale();
     const { displayName, uploading, progress, error, file } = attachment;
     const kind = fileIconKind(displayName, file.type);
     const Icon = KIND_ICONS[kind];
@@ -189,7 +191,7 @@ function TileFace({ attachment }: { readonly attachment: ComposerFileAttachment 
                         className="text-[10px] font-medium tabular-nums"
                         aria-label={t('uploadingPercent', { progress })}
                     >
-                        {progress}%
+                        {percentText(progress, locale)}
                     </span>
                 </span>
             ) : null}
@@ -218,13 +220,14 @@ function FileTile({
     readonly testId?: string;
 }) {
     const t = useTranslations('common.promptComposer');
+    const locale = useLocale();
     const { displayName, uploading, progress, error, file } = attachment;
     const label = fileTypeLabel(displayName, file.type);
     const meta = error
         ? error
         : uploading
-          ? `${progress}% · ${label}`
-          : `${label} · ${formatBytes(file.size)}`;
+          ? `${percentText(progress, locale)} · ${label}`
+          : `${label} · ${formatBytes(file.size, locale)}`;
     const tileClass = cn(TILE_BASE, error ? TILE_ERROR : TILE_QUIET, onOpen && TILE_INTERACTIVE);
     // Only once the upload resolves — before that there is no URL to point at.
     // The download anchor is a navigation, so the tab's workspace rides on the href.
@@ -252,7 +255,7 @@ function FileTile({
                         title={
                             error
                                 ? `${displayName} — ${error}`
-                                : `${displayName} · ${formatBytes(file.size)}`
+                                : `${displayName} · ${formatBytes(file.size, locale)}`
                         }
                         className={tileClass}
                     >
@@ -303,6 +306,7 @@ function FileTile({
 /** The folder card's caption: failures first, then upload progress, then size. */
 function useFolderMeta(group: ComposerFolderGroup): string {
     const t = useTranslations('common.promptComposer.folder');
+    const locale = useLocale();
     const count = group.files.length;
     if (group.failedCount > 0) {
         return t('failed', { failed: group.failedCount, count });
@@ -310,7 +314,7 @@ function useFolderMeta(group: ComposerFolderGroup): string {
     if (group.uploadingCount > 0) {
         return t('uploading', { progress: group.progress, count });
     }
-    return t('ready', { count, size: formatBytes(group.totalBytes) });
+    return t('ready', { count, size: formatBytes(group.totalBytes, locale) });
 }
 
 function FolderTile({
@@ -327,6 +331,7 @@ function FolderTile({
     readonly testId?: string;
 }) {
     const t = useTranslations('common.promptComposer.folder');
+    const locale = useLocale();
     const { name, files, uploadingCount, failedCount, progress } = group;
     const count = files.length;
     const meta = useFolderMeta(group);
@@ -364,7 +369,9 @@ function FolderTile({
                 {uploadingCount > 0 ? (
                     <span className="absolute inset-0 flex flex-col items-center justify-center gap-1 bg-black/45 text-white">
                         <Loader2 className="size-4 animate-spin" aria-hidden="true" />
-                        <span className="text-[10px] font-medium tabular-nums">{progress}%</span>
+                        <span className="text-[10px] font-medium tabular-nums">
+                            {percentText(progress, locale)}
+                        </span>
                     </span>
                 ) : failedCount > 0 ? (
                     <span className="absolute inset-0 flex items-center justify-center bg-danger/25 text-danger">
@@ -427,6 +434,7 @@ function FolderFileList({
     readonly onOpenFile: (localId: string) => void;
 }) {
     const t = useTranslations('common.promptComposer');
+    const locale = useLocale();
     return (
         <div className="rounded-lg border border-border/40 bg-foreground/[0.02] p-1 dark:border-white/[0.07] dark:bg-white/[0.02]">
             <p className="px-1.5 py-1 text-[10px] font-medium uppercase tracking-wide text-text-muted dark:text-text-muted-dark">
@@ -480,7 +488,7 @@ function FolderFileList({
                                 </span>
                             )}
                             <span className="shrink-0 text-[10px] tabular-nums text-text-muted/80 dark:text-text-muted-dark/80">
-                                {formatBytes(f.file.size)}
+                                {formatBytes(f.file.size, locale)}
                             </span>
                             {f.error ? (
                                 <RetryButton

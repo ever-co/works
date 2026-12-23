@@ -9,7 +9,7 @@ import type {
 } from '@ever-works/contracts';
 import { Link } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
-import { getCategoryLabel } from '@/lib/utils/plugin-category-icons';
+import { usePluginNames } from '@/components/plugins/use-plugin-names';
 import { PlaybookIcon } from './PlaybookCard';
 import { ReadinessChip } from './ReadinessChip';
 import { TextArrow } from '@/components/ui/text-arrow';
@@ -39,8 +39,8 @@ const CAP_KEYS = [
 ] as const satisfies readonly (keyof PlaybookCaps)[];
 
 /** The link that takes a person to the existing Plugins page, pre-searched for a capability. */
-export function connectHref(capability: string): string {
-    return `${ROUTES.DASHBOARD_PLUGINS}?q=${encodeURIComponent(getCategoryLabel(capability))}`;
+export function connectHref(capabilityName: string): string {
+    return `${ROUTES.DASHBOARD_PLUGINS}?q=${encodeURIComponent(capabilityName)}`;
 }
 
 function Block({ label, children }: { label: string; children: ReactNode }) {
@@ -62,6 +62,7 @@ function Block({ label, children }: { label: string; children: ReactNode }) {
  */
 export function PlaybookDetail({ detail }: { detail: PlaybookDetailResponse }) {
     const t = useTranslations('dashboard.catalogPage');
+    const { categoryName } = usePluginNames();
     const { entry, readiness } = detail;
     const actionLabel = (type: string) =>
         type in ACTION_TYPE_KEYS
@@ -173,7 +174,7 @@ export function PlaybookDetail({ detail }: { detail: PlaybookDetailResponse }) {
                                                 {t('detail.optional')}:
                                             </span>
                                         )}
-                                        {getCategoryLabel(status.capability)}
+                                        {categoryName(status.capability)}
                                         <span className="ml-2 text-xs font-normal text-text-muted">
                                             {status.satisfiedBy
                                                 ? t('detail.providedBy', {
@@ -193,11 +194,11 @@ export function PlaybookDetail({ detail }: { detail: PlaybookDetailResponse }) {
                                 </div>
                                 {!status.satisfiedBy && (
                                     <Link
-                                        href={connectHref(status.capability)}
+                                        href={connectHref(categoryName(status.capability))}
                                         className="text-xs font-medium text-primary hover:underline"
                                     >
                                         {t('detail.connectAction', {
-                                            capability: getCategoryLabel(status.capability),
+                                            capability: categoryName(status.capability),
                                         })}{' '}
                                         <TextArrow />
                                     </Link>

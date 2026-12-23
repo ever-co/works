@@ -880,6 +880,7 @@ export function TaskTriggersClient({
                                 {t('form.variables')}
                             </label>
                             <Textarea
+                                dir="ltr"
                                 value={form.variables}
                                 onChange={(e) => patch({ variables: e.target.value })}
                                 rows={3}

@@ -6,6 +6,7 @@ import {
 import { TaskStatus, TaskPriority } from '../../entities/task.entity';
 import type { Task } from '../../entities/task.entity';
 import { FLEET_SESSION_SCHEDULE_LABEL } from '../task-session-schedule.port';
+import { httpRefusalOf } from './http-refusal';
 
 function makeTask(over: Partial<Task> = {}): Task {
     return {
@@ -80,6 +81,19 @@ describe('TaskTransitionService', () => {
             ).rejects.toThrow(BadRequestException);
         });
 
+        it('answers an illegal jump with the same body as before plus its code', async () => {
+            const refusal = await httpRefusalOf(
+                svc.transition(makeTask({ status: TaskStatus.BACKLOG }), TaskStatus.DONE),
+            );
+
+            expect(refusal.getResponse()).toEqual({
+                statusCode: 400,
+                error: 'Bad Request',
+                message: 'Cannot transition Task from backlog to done.',
+                code: 'TASK_MOVE_NOT_ALLOWED',
+            });
+        });
+
         it('sets startedAt on first → in_progress', async () => {
             const task = makeTask({ status: TaskStatus.TODO, startedAt: null });
             tasks.findById.mockResolvedValueOnce({ ...task, status: TaskStatus.IN_PROGRESS });
@@ -113,6 +127,21 @@ describe('TaskTransitionService', () => {
             blocks.findByTaskId.mockResolvedValueOnce([{ blockedByTaskId: 'blocker' }]);
             tasks.findById.mockResolvedValueOnce({ id: 'blocker', status: TaskStatus.IN_PROGRESS });
             await expect(svc.transition(task, TaskStatus.DONE)).rejects.toThrow(ConflictException);
+        });
+
+        it('answers an open blocker with the same body as before plus its code', async () => {
+            const task = makeTask({ status: TaskStatus.IN_REVIEW });
+            blocks.findByTaskId.mockResolvedValueOnce([{ blockedByTaskId: 'blocker' }]);
+            tasks.findById.mockResolvedValueOnce({ id: 'blocker', status: TaskStatus.IN_PROGRESS });
+
+            const refusal = await httpRefusalOf(svc.transition(task, TaskStatus.DONE));
+
+            expect(refusal.getResponse()).toEqual({
+                statusCode: 409,
+                error: 'Conflict',
+                message: 'Task cannot transition to done — has 1 open blocker(s).',
+                code: 'TASK_BLOCKERS_OPEN',
+            });
         });
 
         it('refuses → done when not all approvers are approved AND requireAllApprovers=true', async () => {

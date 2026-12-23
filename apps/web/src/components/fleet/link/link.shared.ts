@@ -141,10 +141,13 @@ export function linkDotFilled(state: FleetNodeLinkState): boolean {
  * The bytes this link carried since it connected, both ways, as "12.4 MB"
  * (FR-41), or null when the link is not connected or the counters are absent.
  */
-export function linkBytesLabel(link: FleetNodeLinkView | null | undefined): string | null {
+export function linkBytesLabel(
+    link: FleetNodeLinkView | null | undefined,
+    locale: string,
+): string | null {
     if (!link || link.state !== 'connected') return null;
     const total = finiteBytes(link.bytesIn) + finiteBytes(link.bytesOut);
-    return formatBytes(total);
+    return formatBytes(total, locale);
 }
 
 function finiteBytes(value: unknown): number {

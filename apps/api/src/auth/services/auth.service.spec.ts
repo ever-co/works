@@ -1719,6 +1719,17 @@ describe('AuthService', () => {
             expect(userRepo.update).toHaveBeenCalledWith('u', { username: 'new' });
         });
 
+        it('stores the language the person switched to, and nothing else', async () => {
+            userRepo.findById.mockResolvedValueOnce({ id: 'u' } as any);
+            userRepo.findById.mockResolvedValueOnce({ id: 'u' } as any);
+            authAccountRepo.findProviderAccountsByUserId.mockResolvedValue([] as any);
+            userRepo.update.mockResolvedValue({} as any);
+
+            await service.updateUserProfile('u', { locale: 'de' } as any);
+
+            expect(userRepo.update).toHaveBeenCalledWith('u', { locale: 'de' });
+        });
+
         it('clears committer fields when explicitly set to empty string', async () => {
             userRepo.findById.mockResolvedValueOnce({ id: 'u' } as any);
             userRepo.findById.mockResolvedValueOnce({ id: 'u' } as any);

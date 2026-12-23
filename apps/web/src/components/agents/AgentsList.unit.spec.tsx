@@ -10,6 +10,7 @@ import { AgentsList } from './AgentsList';
  */
 
 vi.mock('next-intl', () => ({
+    useLocale: () => 'en',
     useTranslations: () => (key: string) => key,
 }));
 

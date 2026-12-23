@@ -2,10 +2,15 @@ import * as fs from 'fs';
 import * as path from 'path';
 import { EMAIL_LOCALES } from './email-locale';
 import {
+    EMAIL_PHRASE_SECTIONS,
     EMAIL_TEXTS_DIR,
     TRANSLATED_EMAIL_TEMPLATES,
+    emailPhrase,
+    hasEmailPhrase,
     emailText,
     formatDuration,
+    formatPercent,
+    writeSentences,
 } from './email-texts';
 import { TEMPLATES_DIR } from './templates';
 
@@ -42,7 +47,8 @@ describe('e-mail texts', () => {
     });
 
     it('has the sentences of exactly the translated e-mails in English', () => {
-        expect(Object.keys(english).sort()).toEqual([...TRANSLATED_EMAIL_TEMPLATES].sort());
+        const sections = [...TRANSLATED_EMAIL_TEMPLATES, ...EMAIL_PHRASE_SECTIONS];
+        expect(Object.keys(english).sort()).toEqual(sections.sort());
     });
 
     it.each(EMAIL_LOCALES.filter((locale) => locale !== 'en'))(
@@ -76,11 +82,12 @@ describe('e-mail texts', () => {
                         where,
                         markup: false,
                     });
-                    expect({ where, dash: /[\u2013\u2014]/.test(sentence) }).toEqual({
-                        where,
-                        dash: false,
-                    });
-                    const englishNamesWork = english[template][key].includes('Work');
+                    // English keeps the words it always had; a translation never adds a long dash.
+                    const translated = locale !== 'en';
+                    const dash = translated && /[\u2013\u2014]/.test(sentence);
+                    expect({ where, dash }).toEqual({ where, dash: false });
+                    // "Work" the product, not the "Workspace" of an account.
+                    const englishNamesWork = /\bWorks?\b/.test(english[template][key]);
                     if (englishNamesWork) {
                         expect({ where, work: sentence.includes('Work') }).toEqual({
                             where,
@@ -92,13 +99,27 @@ describe('e-mail texts', () => {
         },
     );
 
+    it.each(EMAIL_LOCALES)(
+        '%s adds no full stop after the company name, which brings its own',
+        (locale) => {
+            const texts = readTexts(locale);
+            for (const template of Object.keys(texts)) {
+                for (const [key, sentence] of Object.entries(texts[template])) {
+                    const where = `${locale} ${template}.${key}`;
+                    const secondStop = /\{companyOwner\}[.\u3002\u0964]/.test(sentence);
+                    expect({ where, secondStop }).toEqual({ where, secondStop: false });
+                }
+            }
+        },
+    );
+
     it.each(TRANSLATED_EMAIL_TEMPLATES)(
         '%s template uses only sentences that exist, and every one of them',
         (template) => {
             const source = fs.readFileSync(path.join(TEMPLATES_DIR, `${template}.hbs`), 'utf8');
             const used = [...source.matchAll(/\{\{\{text\.(\w+)\}\}\}/g)].map((match) => match[1]);
             const sentences = Object.keys(english[template]).filter(
-                (key) => !key.endsWith('NoName') && key !== 'subject',
+                (key) => !key.endsWith('NoName') && !key.startsWith('subject') && key !== 'title',
             );
             expect([...new Set(used)].sort()).toEqual([...sentences, 'title'].sort());
         },
@@ -156,6 +177,82 @@ describe('e-mail texts', () => {
             expect(() =>
                 emailText('forgot-password', 'de', { ...VALUES, expiresIn: undefined }),
             ).toThrow('E-mail text needs a value for {expiresIn}');
+        });
+    });
+
+    describe('writeSentences', () => {
+        const SENTENCES = {
+            subject: 'You have been invited to {organizationName}',
+            subjectOwner: 'Claim {organizationName}',
+            intro: 'Join {organizationName} on {appName}.',
+        };
+
+        it('takes the subject line the sender names, and uses it as the page title', () => {
+            const written = writeSentences(
+                SENTENCES,
+                'en',
+                { ...VALUES, organizationName: 'A & B' },
+                {
+                    subject: 'subjectOwner',
+                },
+            );
+            expect(written.subject).toBe('Claim A & B');
+            expect(written.text.title).toBe('Claim A &amp; B');
+            expect(written.text).not.toHaveProperty('subjectOwner');
+        });
+
+        it('uses a page title of its own when the e-mail has one', () => {
+            const written = writeSentences(
+                { ...SENTENCES, title: 'Invitation from {appName}' },
+                'en',
+                {
+                    ...VALUES,
+                    organizationName: 'Harbor',
+                },
+            );
+            expect(written.subject).toBe('You have been invited to Harbor');
+            expect(written.text.title).toBe('Invitation from Ever Works');
+        });
+
+        it('sets a value in bold where the sentence puts it, never in the title', () => {
+            const values = { ...VALUES, organizationName: 'A & B' };
+            const strong = ['organizationName'];
+            const english = writeSentences(SENTENCES, 'en', values, { strong });
+            const arabic = writeSentences(SENTENCES, 'ar', values, { strong });
+            expect(english.text.intro).toBe('Join <strong>A &amp; B</strong> on Ever Works.');
+            expect(arabic.text.intro).toBe(
+                'Join <bdi><strong>A &amp; B</strong></bdi> on <bdi>Ever Works</bdi>.',
+            );
+            expect(english.text.title).toBe('You have been invited to A &amp; B');
+            expect(english.subject).toBe('You have been invited to A & B');
+        });
+
+        it('refuses a subject line it does not have', () => {
+            expect(() =>
+                writeSentences(SENTENCES, 'en', VALUES, { subject: 'subjectMissing' }),
+            ).toThrow('E-mail text has no sentence subjectMissing');
+        });
+    });
+
+    describe('emailPhrase', () => {
+        it('hands the code a phrase as plain text, for the template to escape', () => {
+            expect(emailPhrase('roles', 'editor', 'en')).toBe('Editor');
+            expect(emailPhrase('roles', 'editor', 'de')).toBe('Bearbeiter');
+            expect(emailPhrase('roles', 'owner-claim', 'en')).toBe('Owner-claim');
+        });
+
+        it('knows which phrases it has, and nothing from the object prototype', () => {
+            expect(hasEmailPhrase('roles', 'viewer')).toBe(true);
+            expect(hasEmailPhrase('roles', 'admin')).toBe(false);
+            expect(hasEmailPhrase('roles', 'constructor')).toBe(false);
+        });
+    });
+
+    describe('formatPercent', () => {
+        it('keeps the English share as it was, and writes it the way another language does', () => {
+            expect(formatPercent('en', 75)).toBe('75%');
+            expect(formatPercent('de', 75)).toBe('75\u00a0%');
+            expect(formatPercent('tr', 120)).toBe('%120');
         });
     });
 

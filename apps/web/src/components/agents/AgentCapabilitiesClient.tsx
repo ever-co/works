@@ -1,7 +1,7 @@
 'use client';
 
 import { useMemo, useState, useTransition } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { Link, useRouter } from '@/i18n/navigation';
 import {
     Boxes,
@@ -178,6 +178,11 @@ export function AgentCapabilitiesClient({
     const t = useTranslations('dashboard.agentsPage.capabilities');
     const tPermissions = useTranslations('dashboard.agentsPage.permissions');
     const tSkills = useTranslations('dashboard.agentsPage.skillBindings');
+    const locale = useLocale();
+    const oneDecimal = new Intl.NumberFormat(locale, {
+        minimumFractionDigits: 1,
+        maximumFractionDigits: 1,
+    });
     const router = useRouter();
     const [caps, setCaps] = useState(initialCapabilities);
     const [boundSkills, setBoundSkills] = useState(initialBoundSkills);
@@ -982,6 +987,7 @@ export function AgentCapabilitiesClient({
                 </div>
                 <div className="p-4 space-y-2">
                     <textarea
+                        dir="ltr"
                         value={script}
                         onChange={(event) => setScript(event.target.value)}
                         placeholder={t('initScript.placeholder')}
@@ -1001,7 +1007,7 @@ export function AgentCapabilitiesClient({
                             {scriptTooLong
                                 ? t('initScript.tooLong')
                                 : t('initScript.bytes', {
-                                      used: (scriptBytes / 1024).toFixed(1),
+                                      used: oneDecimal.format(scriptBytes / 1024),
                                       max: INIT_SCRIPT_MAX_BYTES / 1024,
                                   })}
                         </span>

@@ -23,6 +23,7 @@ import {
     type TaskExtraRepo,
 } from '@ever-works/contracts';
 import { normalizeTaskExtraRepos } from './task-extra-repos';
+import { taskRefusal } from './task-refusal';
 import {
     Task,
     TaskPriority,
@@ -93,6 +94,7 @@ import { DomainEventPublisher } from '../domain-events/domain-event-publisher.se
 import { describeTaskPatchIn } from '../domain-events/domain-event-task-fields';
 import { WorkKnowledgeUploadRepository } from '../database/repositories/work-knowledge-upload.repository';
 import { WorkRepository } from '../database/repositories/work.repository';
+import { optionalTextWithoutNul } from '../utils/sanitize.util';
 import { RepoConnectionRepository } from '../database/repositories/repo-connection.repository';
 import { WorkProposalRepository } from '../user-research/work-proposal.repository';
 import {
@@ -105,6 +107,7 @@ import {
 } from '../database/ownership-scope';
 import { isAwaitingOwner, withoutAwaitingOwner } from './awaiting-owner';
 import { resolveWorkDefaultAgent } from './work-default-agent';
+import { withTaskTitle } from './task-activity-details';
 
 /**
  * Options of {@link TasksService.create} (T17a). `withinCreate` runs right
@@ -814,7 +817,9 @@ export class TasksService {
                 'reviewer',
             ]);
             if (!participant) {
-                throw new ForbiddenException(
+                throw taskRefusal(
+                    ForbiddenException,
+                    'TASK_NOT_PERMITTED',
                     'Only the owner and the assignees, approvers and reviewers of a Task can move it.',
                 );
             }
@@ -975,7 +980,8 @@ export class TasksService {
             ownershipScope,
             (options.ownershipStamp ?? ownershipScope)?.organizationId,
         );
-        this.assertTitle(input.title);
+        const title = optionalTextWithoutNul(input.title);
+        this.assertTitle(title);
         if (input.description) assertNoSecrets(input.description, 'task.description');
         // Works-security — a restricted caller files no Task already carrying a
         // control-signal label (a hold, a release marker, a retry counter).
@@ -1071,7 +1077,7 @@ export class TasksService {
                         userId,
                         ...ownershipStamp(options.ownershipStamp ?? ownershipScope),
                         slug,
-                        title: input.title.trim(),
+                        title: title.trim(),
                         description: input.description ?? null,
                         status: input.status ?? TaskStatus.BACKLOG,
                         priority: input.priority ?? TaskPriority.P3,
@@ -1161,6 +1167,7 @@ export class TasksService {
             taskId: created.id,
             scope: ownershipScopeOf(created),
             actionType: ActivityActionType.TASK_CREATED,
+            title: created.title,
             details: { slug: created.slug, title: created.title },
         });
         return created;
@@ -1181,8 +1188,9 @@ export class TasksService {
         assertReservedLabelsUnchanged(task.labels, input.labels, options.restrictReservedLabels);
 
         if (input.title !== undefined) {
-            this.assertTitle(input.title);
-            patch.title = input.title.trim();
+            const title = optionalTextWithoutNul(input.title);
+            this.assertTitle(title);
+            patch.title = title.trim();
         }
         if (input.description !== undefined) {
             if (input.description) assertNoSecrets(input.description, 'task.description');
@@ -1365,7 +1373,9 @@ export class TasksService {
                     ownershipScope,
                 );
                 if (isCycle) {
-                    throw new ConflictException(
+                    throw taskRefusal(
+                        ConflictException,
+                        'TASK_PARENT_CYCLE',
                         `Cannot set parent — would create a sub-task cycle.`,
                     );
                 }
@@ -1385,6 +1395,7 @@ export class TasksService {
             taskId: id,
             scope: ownershipScopeOf(refreshed),
             actionType: ActivityActionType.TASK_UPDATED,
+            title: refreshed.title,
             details: this.diffFor(task, refreshed),
         });
         return refreshed;
@@ -1412,6 +1423,7 @@ export class TasksService {
             taskId: id,
             scope: ownershipScopeOf(task),
             actionType: ActivityActionType.TASK_DELETED,
+            title: task.title,
             details: { slug: task.slug },
         });
         return { deleted: true };
@@ -1925,6 +1937,7 @@ export class TasksService {
             taskId: template.id,
             scope: ownershipScopeOf(template),
             actionType: ActivityActionType.SCHEDULE_EXECUTED,
+            title: template.title,
             details: {
                 source: 'run-now',
                 scheduleId: `recurring_task:${template.id}`,
@@ -1978,6 +1991,7 @@ export class TasksService {
             taskId: id,
             scope: ownershipScopeOf(task),
             actionType: ActivityActionType.TASK_UPDATED,
+            title: task.title,
             details: { scheduledAt: runAt.toISOString() },
         });
         return this.getOne(userId, id, ownershipScope);
@@ -1996,6 +2010,7 @@ export class TasksService {
             taskId: id,
             scope: ownershipScopeOf(task),
             actionType: ActivityActionType.TASK_UPDATED,
+            title: task.title,
             details: { scheduledAt: null },
         });
         return this.getOne(userId, id, ownershipScope);
@@ -2236,6 +2251,7 @@ export class TasksService {
             taskId,
             scope: ownershipScopeOf(task),
             actionType: ActivityActionType.TASK_TRANSITIONED,
+            title: task.title,
             details: {
                 action: 'run',
                 agentId,
@@ -2438,6 +2454,7 @@ export class TasksService {
             taskId: id,
             scope: ownershipScopeOf(task),
             actionType: ActivityActionType.TASK_TRANSITIONED,
+            title: task.title,
             details: { from, to, force: opts.force ?? false },
         });
         return result;
@@ -2466,6 +2483,7 @@ export class TasksService {
                 taskId: id,
                 scope: ownershipScopeOf(task),
                 actionType: ActivityActionType.TASK_TRANSITIONED,
+                title: task.title,
                 details: { from: hop.from, to: hop.to, force: opts.force ?? false, mode: 'sync' },
             }),
         );
@@ -2617,6 +2635,7 @@ export class TasksService {
             taskId,
             scope: ownershipScopeOf(task),
             actionType: ActivityActionType.TASK_ASSIGNEE_ADDED,
+            title: task.title,
             details: { assigneeType, assigneeId },
         });
         // Review-fix I13: in-app notification on assign. Best-effort —
@@ -2672,6 +2691,7 @@ export class TasksService {
             taskId,
             scope: ownershipScopeOf(task),
             actionType: ActivityActionType.TASK_ASSIGNEE_REMOVED,
+            title: task.title,
             details: { assigneeId },
         });
         return { deleted: true } as const;
@@ -2780,6 +2800,7 @@ export class TasksService {
             taskId,
             scope: ownershipScopeOf(task),
             actionType: ActivityActionType.TASK_BLOCKER_ADDED,
+            title: task.title,
             details: { blockedByTaskId },
         });
         return row;
@@ -2821,6 +2842,7 @@ export class TasksService {
             taskId,
             scope: ownershipScopeOf(task),
             actionType: ActivityActionType.TASK_BLOCKER_REMOVED,
+            title: task.title,
             details: removedDetails,
         });
         // Review-fix I1 (second-pass NEW-bug corrected): removing a
@@ -3382,6 +3404,8 @@ export class TasksService {
         scope: OwnershipScope;
         actionType: ActivityActionType;
         details?: Record<string, unknown>;
+        /** The Task's title, kept on the row so it still has a name after a rename or a deletion. */
+        title: string;
     }): Promise<void> {
         if (!this.activityLog) return;
         try {
@@ -3395,7 +3419,11 @@ export class TasksService {
                 actionType: args.actionType,
                 status: ActivityStatus.COMPLETED,
                 summary: `Task ${args.taskId} — ${args.actionType}`,
-                details: { ...(args.details ?? {}), resourceType: 'task', resourceId: args.taskId },
+                details: {
+                    ...withTaskTitle(args.details, args.title),
+                    resourceType: 'task',
+                    resourceId: args.taskId,
+                },
             });
         } catch (err) {
             this.logger.warn(`Failed to log activity ${args.actionType}: ${err}`);

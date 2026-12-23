@@ -1,4 +1,9 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
+const { waitForEarlierActions } = vi.hoisted(() => ({
+    waitForEarlierActions: vi.fn(async () => {}),
+}));
+vi.mock('./leave-page', () => ({ waitForEarlierActions }));
+
 import {
     navigateToWorkspaceDashboard,
     persistActiveOrganization,
@@ -7,7 +12,7 @@ import {
 } from './workspace-navigation';
 
 describe('navigateToWorkspaceDashboard', () => {
-    it('performs a canonical same-origin document navigation for an Organization', () => {
+    it('performs a canonical same-origin document navigation for an Organization', async () => {
         const assign = vi.fn();
 
         navigateToWorkspaceDashboard(
@@ -15,10 +20,30 @@ describe('navigateToWorkspaceDashboard', () => {
             { origin: 'https://works.example', assign },
         );
 
-        expect(assign).toHaveBeenCalledWith('https://works.example/org/ever/dashboard');
+        await vi.waitFor(() =>
+            expect(assign).toHaveBeenCalledWith('https://works.example/org/ever/dashboard'),
+        );
     });
 
-    it('uses the explicit unprefixed personal dashboard contract', () => {
+    it('lets the saves made on this page finish first', async () => {
+        let savesAreDone = () => {};
+        waitForEarlierActions.mockReturnValueOnce(
+            new Promise<void>((resolve) => (savesAreDone = resolve)),
+        );
+        const assign = vi.fn();
+
+        navigateToWorkspaceDashboard(
+            { kind: 'organization', slug: 'ever' },
+            { origin: 'https://works.example', assign },
+        );
+        await Promise.resolve();
+        expect(assign).not.toHaveBeenCalled();
+
+        savesAreDone();
+        await vi.waitFor(() => expect(assign).toHaveBeenCalledTimes(1));
+    });
+
+    it('uses the explicit unprefixed personal dashboard contract', async () => {
         const assign = vi.fn();
 
         navigateToWorkspaceDashboard(
@@ -26,13 +51,15 @@ describe('navigateToWorkspaceDashboard', () => {
             { origin: 'https://works.example', assign },
         );
 
-        expect(assign).toHaveBeenCalledWith('https://works.example/dashboard');
+        await vi.waitFor(() =>
+            expect(assign).toHaveBeenCalledWith('https://works.example/dashboard'),
+        );
     });
 
     // The proxy keeps an unprefixed request from an Organization page in that
     // Organization; a switch to the personal workspace must not name the page
     // it leaves, or it would be sent straight back.
-    it('leaves without a Referer by default', () => {
+    it('leaves without a Referer by default', async () => {
         const clicked: HTMLAnchorElement[] = [];
         const click = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(function (
             this: HTMLAnchorElement,
@@ -42,7 +69,7 @@ describe('navigateToWorkspaceDashboard', () => {
 
         navigateToWorkspaceDashboard({ kind: 'personal' });
 
-        expect(clicked).toHaveLength(1);
+        await vi.waitFor(() => expect(clicked).toHaveLength(1));
         expect(clicked[0].href).toBe(`${window.location.origin}/dashboard`);
         expect(clicked[0].rel).toBe('noreferrer');
         expect(clicked[0].isConnected).toBe(false);

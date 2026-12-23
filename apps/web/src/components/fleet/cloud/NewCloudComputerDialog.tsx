@@ -353,7 +353,7 @@ export function NewCloudComputerDialog({
                                         <span className="flex-1">
                                             {t('create.sizeSpec', {
                                                 vcpus: entry.vcpus,
-                                                memory: formatMemory(entry.memoryMiB),
+                                                memory: formatMemory(entry.memoryMiB, locale),
                                                 disk: entry.diskGiB,
                                             })}
                                         </span>

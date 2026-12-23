@@ -25,6 +25,7 @@ import {
 } from '@/components/ui/dialog';
 import { createIntegrationKey, revokeApiKey, rotateApiKey } from '@/app/actions/api-keys';
 import { SHORT_DATE, useDateTimeText } from '@/components/ui/show-datetime';
+import { keyLifetime } from './key-lifetime';
 
 /** An organization the key can be pinned to. */
 export interface IntegrationKeyOrganizationOption {
@@ -69,11 +70,6 @@ export function IntegrationKeysSection({
 }: IntegrationKeysSectionProps) {
     const t = useTranslations('dashboard.settings.apiKeys.integration');
     const locale = useLocale();
-    const dayFormat = new Intl.NumberFormat(locale, {
-        style: 'unit',
-        unit: 'day',
-        unitDisplay: 'long',
-    });
     const dateTimeText = useDateTimeText();
     const [isPending, startTransition] = useTransition();
     const [keys, setKeys] = useState<IntegrationKeySummary[]>(initialKeys);
@@ -490,7 +486,7 @@ export function IntegrationKeysSection({
                                 <Select value={expirationDays} onValueChange={setExpirationDays}>
                                     {EXPIRATION_DAYS.map((days) => (
                                         <option key={days} value={days}>
-                                            {days ? dayFormat.format(Number(days)) : '∞'}
+                                            {days ? keyLifetime(Number(days), 'day', locale) : '∞'}
                                         </option>
                                     ))}
                                 </Select>

@@ -254,3 +254,19 @@ export function optionalTextWithoutNul<T extends string | null | undefined>(text
     }
     return withoutNulCharacters(text) as T;
 }
+
+/**
+ * `text` with each NUL character replaced by U+FFFD, for a text PostgreSQL
+ * stores whose length must stay as it is, such as an address.
+ */
+export function withNulCharactersMarked(text: string): string {
+    return text.replaceAll('\u0000', '\uFFFD');
+}
+
+/** {@link withNulCharactersMarked} for a text that may be absent: null and undefined stay as they are. */
+export function optionalTextWithNulMarked<T extends string | null | undefined>(text: T): T {
+    if (typeof text !== 'string') {
+        return text;
+    }
+    return withNulCharactersMarked(text) as T;
+}

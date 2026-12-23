@@ -202,8 +202,11 @@ function SubdomainManagementContent({ work }: SubdomainManagementProps) {
                                     >
                                         {t('editLabel')}
                                     </label>
-                                    <div className="flex gap-2">
-                                        <div dir="ltr" className="flex-1 flex items-center gap-1">
+                                    <div className="flex flex-wrap gap-2">
+                                        <div
+                                            dir="ltr"
+                                            className="flex min-w-0 flex-1 basis-60 items-center gap-1"
+                                        >
                                             <Input
                                                 id={`subdomain-input-${work.id}`}
                                                 value={value}
@@ -223,7 +226,7 @@ function SubdomainManagementContent({ work }: SubdomainManagementProps) {
                                                 }}
                                                 className="font-mono"
                                             />
-                                            <span className="shrink-0 font-mono text-sm text-text-secondary dark:text-text-secondary-dark">
+                                            <span className="max-w-1/2 shrink-0 wrap-anywhere font-mono text-sm text-text-secondary dark:text-text-secondary-dark">
                                                 {hostSuffix}
                                             </span>
                                         </div>

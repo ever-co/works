@@ -1,5 +1,6 @@
 import { buildWorkspaceHref, isOrganizationSlug, type WorkspaceScope } from './workspace-scope';
 import { browserApiFetch } from './api/browser-api';
+import { waitForEarlierActions } from './leave-page';
 
 type WorkspaceLocation = Pick<Location, 'origin' | 'assign'>;
 
@@ -99,7 +100,8 @@ function currentLocation(): WorkspaceLocation {
 /**
  * Cross a workspace boundary with a fresh document. This deliberately avoids
  * the client router so scope-sensitive caches and BFF requests are recreated
- * from the canonical visible pathname.
+ * from the canonical visible pathname. A new document drops the saves still waiting on this page,
+ * so they finish first.
  */
 export function navigateToWorkspaceDashboard(
     scope: WorkspaceScope,
@@ -115,5 +117,5 @@ export function navigateToWorkspaceDashboard(
         throw new Error('Workspace navigation must remain same-origin');
     }
 
-    location.assign(target.href);
+    void waitForEarlierActions().then(() => location.assign(target.href));
 }

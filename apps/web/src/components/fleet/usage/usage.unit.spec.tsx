@@ -133,8 +133,15 @@ describe('usage.shared', () => {
     it.each([
         ['ja', 14_900, '1.49万'],
         ['hi', 153_400, '1.53\u00a0लाख'],
-        ['de', 153_400, '153.000'],
     ])('keeps three digits where %s counts in larger steps', (locale, tokens, expected) => {
+        expect(usageTokens(tokens, locale)).toBe(expected);
+    });
+
+    it.each([
+        ['de', 48_234, '48.234'],
+        ['de', 153_400, '153.400'],
+        ['ja', 1_234, '1234'],
+    ])('never rounds a count that %s does not shorten: %i', (locale, tokens, expected) => {
         expect(usageTokens(tokens, locale)).toBe(expected);
     });
 

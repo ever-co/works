@@ -3825,7 +3825,12 @@
                 "title": "Task templates",
                 "description": "Pre-built Task shapes — bug triage, weekly review, release checklist — with status / labels / sub-tasks already wired up."
             },
-            "taskTitle": "Task"
+            "taskTitle": "Task",
+            "refusal": {
+                "blockersOpen": "This Task still has open blockers. Finish or remove them, then move it again.",
+                "moveNotAllowed": "This Task has changed since the page loaded. Reload the page, then move it again.",
+                "notPermitted": "Only the owner, assignees, approvers and reviewers of this Task can move it. Ask one of them."
+            }
         },
         "skillsPage": {
             "title": "Skills",
@@ -5599,6 +5604,25 @@
                 "generation": {
                     "withChanges": "Added {added}. Changed {changed}. Total: {total}",
                     "noChanges": "No item changes. Total: {total}"
+                },
+                "account": {
+                    "signedIn": "Signed in",
+                    "signedInWith": "Signed in with {provider}",
+                    "signedInFromTerminal": "Signed in from a terminal with {provider}",
+                    "accountCreated": "Account created",
+                    "accountCreatedWith": "Created an account with {provider}",
+                    "passwordChanged": "Password changed",
+                    "signedOutEverywhere": "Signed out from all devices",
+                    "connected": "Connected {provider}",
+                    "disconnected": "Disconnected {provider}",
+                    "signedOutElsewhere": "Signed out of {provider} elsewhere",
+                    "signedInWithEmail": "Signed in with email",
+                    "temporaryAccountCreated": "Temporary account created",
+                    "accountSaved": "Account saved",
+                    "accountSavedWith": "Account saved with {provider}",
+                    "signInRefused": "Sign-in with {provider} refused",
+                    "appReadAppWorks": "{app} read your App Works",
+                    "providerSettingsChanged": "{provider} settings changed"
                 }
             },
             "pagination": {
@@ -6030,7 +6054,8 @@
                     "skills": "Skills and their bindings",
                     "tasks": "Tasks",
                     "taskChat": "Task chat threads",
-                    "taskChatNote": "Chat threads can make this much larger. Turn them on only when you need them."
+                    "taskChatNote": "Chat threads can make this much larger. Turn them on only when you need them.",
+                    "knowledgeBaseNote": "Knowledge Base documents are not part of the export."
                 },
                 "exportButton": "Export Data",
                 "exporting": "Exporting...",
@@ -6052,6 +6077,9 @@
                     "works": "Works",
                     "items": "Items",
                     "userPlugins": "User Plugins",
+                    "agents": "Agents",
+                    "skills": "Skills",
+                    "tasks": "Tasks",
                     "version": "Format Version",
                     "missingPlugins": "These plugins are not installed and will be skipped",
                     "conflicts": "Slug Conflicts",
@@ -6513,7 +6541,7 @@
                     "trippedOn": "Last tripped",
                     "inputLabel": "Fleet-wide ceiling per day (USD)",
                     "inputPlaceholder": "e.g. 25.00 — leave empty for no ceiling",
-                    "hint": "Whole cents, at most $100,000 per day. Empty clears your value and falls back to the deployment default.",
+                    "hint": "Whole cents, at most {max} per day. Empty clears your value and falls back to the deployment default.",
                     "save": "Save",
                     "clear": "Clear",
                     "saved": "Fleet cost ceiling saved",
@@ -6829,7 +6857,7 @@
             },
             "jobRuntime": {
                 "title": "Job Runtime",
-                "subtitle": "Override the platform-default job-runtime provider with your own credentials. Inherit falls back to the platform default; BYO keeps the same provider with tenant credentials; Override switches both provider and credentials.",
+                "subtitle": "Override the platform-default job-runtime provider with your own credentials. Inherit falls back to the platform default; bringing your own credentials keeps the same provider; overriding switches both provider and credentials.",
                 "mode": {
                     "inherit": "Inherit (platform default)",
                     "byo": "Bring your own credentials",
@@ -6879,15 +6907,15 @@
                     "banner": {
                         "inherit": "Using the platform's shared Trigger.dev project. No tenant credentials are required — jobs dispatch through the operator-default project.",
                         "byo": "Bring your own Trigger.dev account + project. Paste the PAT, project secret key, and project ref from your Trigger.dev dashboard.",
-                        "override": "Override the platform default with your own Trigger.dev project. Same credential shape as BYO — choose this when you're explicitly opting out of the platform default rather than supplementing it."
+                        "override": "Override the platform default with your own Trigger.dev project. It takes the same credentials as bringing your own: choose this when you're explicitly opting out of the platform default rather than supplementing it."
                     },
                     "fields": {
                         "accessTokenLabel": "Personal Access Token (PAT)",
-                        "accessTokenHelper": "Trigger.dev management PAT (tr_pat_…) from your Trigger.dev account. Required for BYO / Override; unused in Inherit mode.",
+                        "accessTokenHelper": "Trigger.dev management PAT (tr_pat_…) from your Trigger.dev account. Required when you bring your own credentials or override the provider; unused in Inherit mode.",
                         "secretKeyLabel": "Project Secret Key",
-                        "secretKeyHelper": "Project-scoped server secret (tr_dev_… or tr_prod_…) used by the SDK to authenticate tasks.trigger calls. Required for BYO / Override.",
+                        "secretKeyHelper": "Project-scoped server secret (tr_dev_… or tr_prod_…) used by the SDK to authenticate tasks.trigger calls. Required when you bring your own credentials or override the provider.",
                         "projectRefLabel": "Project Ref",
-                        "projectRefHelper": "Trigger.dev project reference (e.g. proj_abc123). Required for BYO / Override.",
+                        "projectRefHelper": "Trigger.dev project reference (e.g. proj_abc123). Required when you bring your own credentials or override the provider.",
                         "apiUrlLabel": "API URL (self-hosted only)",
                         "apiUrlHelper": "Override the Trigger.dev API endpoint for a self-hosted instance. Leave blank to use https://api.trigger.dev."
                     }
@@ -6895,7 +6923,7 @@
                 "bullmq": {
                     "fields": {
                         "redisUrlLabel": "Redis URL",
-                        "redisUrlHelper": "BullMQ Redis connection string. Required for BYO / Override.",
+                        "redisUrlHelper": "BullMQ Redis connection string. Required when you bring your own credentials or override the provider.",
                         "queuePrefixLabel": "Queue prefix",
                         "queuePrefixHelper": "Redis key prefix that keeps this tenant's queues apart. Leave blank to use a default derived from the tenant."
                     }
@@ -6903,7 +6931,7 @@
                 "pgboss": {
                     "fields": {
                         "connectionStringLabel": "Postgres connection string",
-                        "connectionStringHelper": "pg-boss connection string. Required for BYO / Override.",
+                        "connectionStringHelper": "pg-boss connection string. Required when you bring your own credentials or override the provider.",
                         "schemaLabel": "pg-boss schema",
                         "schemaHelper": "Postgres schema that keeps this tenant's queues apart. Leave blank to use the instance default."
                     }
@@ -7266,8 +7294,8 @@
                     "worksActive": "Works active",
                     "agentRuns": "Agent runs",
                     "periodNote": "Showing period {period}",
-                    "pricingNote": "{perDollar} credits = $1 of platform-billed usage.",
-                    "pricingNoteWithMargin": "{perDollar} credits = $1 of platform-billed usage. The platform rate includes a {margin}% service margin over provider list prices."
+                    "pricingNote": "{perDollar} credits = {amount} of platform-billed usage.",
+                    "pricingNoteWithMargin": "{perDollar} credits = {amount} of platform-billed usage. The platform rate includes a {margin}% service margin over provider list prices."
                 },
                 "charts": {
                     "byDay": "Usage per day",
@@ -7682,7 +7710,7 @@
                     "copyAddress": "Copy the address {address}",
                     "addressCopied": "Address copied",
                     "addressNotCopied": "Could not copy. Select the address to copy it.",
-                    "licenceHint": "Running it for your business? A licence covers {included, number} members, and ${price, number} per additional member per month.",
+                    "licenceHint": "Running it for your business? A licence covers {included, number} members, and {price} per additional member per month.",
                     "connect": "Connect to Ever Platform",
                     "enableModule": "Connecting is switched off on this installation. Its operator sets <code>EVER_CONNECT_ENABLED=true</code> for the API and restarts it. The form for a connect code then appears on this page.",
                     "askAdmin": "A platform administrator of this installation connects it to Ever Platform, on this page.",
@@ -8373,6 +8401,7 @@
                         "emailPlaceholder": "leave blank to deliver manually"
                     },
                     "errors": {
+                        "notPermitted": "Your role on this Work does not let you create this invite. Ask an owner of the Work to send it.",
                         "emailRequired": "Email address is required.",
                         "providerUsernameRequired": "Provider username is required for owner-claim invitations.",
                         "failed": "Failed to invite member. Please try again."
@@ -8507,7 +8536,12 @@
                         "description": "Complete one successful manual run to unlock automated scheduling. Once your Work has data we can keep it fresh for you.",
                         "refresh": "Refresh status"
                     },
-                    "requiresGeneration": "Run at least one item generation before enabling schedules."
+                    "requiresGeneration": "Run at least one item generation before enabling schedules.",
+                    "blocked": {
+                        "disabled": "Scheduled updates are currently disabled.",
+                        "setupRequired": "Complete an initial Work setup before enabling scheduled updates.",
+                        "checkFailed": "Schedule readiness could not be checked right now. Try again in a moment."
+                    }
                 },
                 "actions": {
                     "invalid": "Invalid data",
@@ -13346,7 +13380,7 @@
             },
             "fields": {
                 "title": "Title",
-                "titlePlaceholder": "e.g. Monthly Stripe income of $1,000",
+                "titlePlaceholder": "e.g. Monthly Stripe income of {amount}",
                 "description": "Description",
                 "descriptionPlaceholder": "Optional context for this Goal",
                 "goalKind": "Goal kind",
@@ -13505,7 +13539,7 @@
             "loop": {
                 "archived": "Archived",
                 "iteration": "Iteration {n}",
-                "spent": "Spent {spent} of {cap}",
+                "spent": "Spent: {spent} / {cap}",
                 "uncapped": "No limit",
                 "nudgeLabel": "Steer the running session",
                 "nudgePlaceholder": "Focus on the pricing page copy first…",
@@ -14316,6 +14350,11 @@
                     "timeout": "Timed out",
                     "rolled_back": "Rolled back",
                     "superseded": "Superseded",
+                    "disabled": "Disabled",
+                    "registered": "Registered",
+                    "missing_requirements": "Missing requirements",
+                    "system": "System",
+                    "no_template": "No template",
                     "unknown": "Unknown"
                 },
                 "domainTypes": {
@@ -14349,6 +14388,7 @@
                     "byDomainType": "by domain type",
                     "byDeployProvider": "by deploy provider",
                     "byTemplate": "by website template",
+                    "byTag": "by tag",
                     "byPlugin": "by plugin",
                     "byField": "by {field}",
                     "perDay": "per day",
@@ -14407,7 +14447,68 @@
                 "content": "Content",
                 "dataSource": "Data Source",
                 "ai": "AI",
+                "mcp": "MCP",
                 "pipeline": "Pipeline"
+            },
+            "capabilities": {
+                "ai-provider": "AI Provider",
+                "search": "Search",
+                "search-research": "Search Research",
+                "screenshot": "Screenshot",
+                "content-extractor": "Content Processor",
+                "data-source": "Data Source",
+                "pipeline": "Pipeline",
+                "code-edit": "Code Edit",
+                "deployment": "Deployment",
+                "git-provider": "Git",
+                "storage": "Storage",
+                "put-object": "Put Object",
+                "get-object": "Get Object",
+                "presigned-put": "Presigned Upload",
+                "put-object-stream": "Put Object Stream",
+                "get-object-stream": "Get Object Stream",
+                "lfs": "LFS",
+                "database": "Database",
+                "datastore": "Datastore",
+                "vector-store": "Vector Store",
+                "dns": "DNS",
+                "dns-ensure-record": "DNS Ensure Record",
+                "dns-record-exists": "DNS Record Exists",
+                "dns-remove-record": "DNS Remove Record",
+                "dns-root-domain": "DNS Root Domain",
+                "email-inbound": "Email Inbound",
+                "email-outbound": "Email Outbound",
+                "event-source": "Event Source",
+                "connector": "Connector",
+                "notification-channel": "Notification Channel",
+                "job-runtime-bind-tenant": "Job Runtime Bind Tenant",
+                "job-runtime-cancel": "Job Runtime Cancel",
+                "job-runtime-enqueue": "Job Runtime Enqueue",
+                "job-runtime-schedule": "Job Runtime Schedule",
+                "job-runtime-status": "Job Runtime Status",
+                "job-runtime-worker-host": "Job Runtime Worker Host",
+                "secret-store-resolve": "Secret Store Resolve",
+                "skills-provider": "Skills Provider",
+                "prompt-provider": "Prompt Provider",
+                "task-tracker": "Task Tracker",
+                "agent-memory": "Agent Memory",
+                "metrics-provider": "Metrics Provider",
+                "stats-sink": "Stats Sink",
+                "terminal-stream": "Terminal Stream",
+                "workspace": "Workspace",
+                "browser-automation": "Browser Automation",
+                "playbook-provider": "Playbook Provider",
+                "connection-scopes": "Connection Scopes",
+                "app-dependency": "App Dependency",
+                "apps-tier": "Apps Tier",
+                "build": "Build",
+                "identity-provider": "Identity Provider",
+                "machine-provider": "Machine Provider",
+                "actions-runners": "Actions Runners",
+                "domain-event-subscriber": "Domain Event Subscriber",
+                "upstream-contribution": "Upstream Contribution",
+                "connectorFor": "Connector {service}",
+                "notificationChannelFor": "Notification Channel {service}"
             },
             "alwaysEnabled": "Always enabled",
             "disableWarning": "Disabling this plugin will also disable it in all your Works",
@@ -15049,9 +15150,9 @@
         },
         "licenceNotice": {
             "overLicence": "You have {used, number} members. Your licence covers {covered, number}.",
-            "overLicenceDetail": "Add {gap, plural, one {# member} other {# members}}: ${price, number} per member per month.",
+            "overLicenceDetail": "Add {gap, plural, one {# member} other {# members}}: {price} per member per month.",
             "noLicence": "You have {used, number} members. Free under AGPL.",
-            "noLicenceDetail": "Running it for your business? A licence covers {included, number} members, and ${price, number} per additional member per month.",
+            "noLicenceDetail": "Running it for your business? A licence covers {included, number} members, and {price} per additional member per month.",
             "addMembers": "Add members",
             "seeLicences": "See licences",
             "opensInNewTab": "(opens in a new tab)",
@@ -16055,6 +16156,7 @@
             },
             "uploadingPercent": "Uploading {progress} percent",
             "uploadFailed": "Upload failed",
+            "tooLarge": "File is larger than the {size} limit",
             "attachButton": "Add attachment",
             "attachTitle": "Add images, files, or folders",
             "attachTitleWithRepo": "Add images, files, folders, or a GitHub repo",
@@ -16268,6 +16370,8 @@
                     "user_already_a_member": "That person is already a member of this organization.",
                     "invalid_email": "That does not look like a valid email address.",
                     "organization_has_no_tenant": "This organization is not fully set up yet, so it cannot accept members.",
+                    "seat_limit_reached": "Every seat on your plan is in use. Add seats in Billing, or free one by removing a member or archiving an agent, then send the invitation again.",
+                    "forbidden": "Only an admin of this organization can invite people. Ask an admin to send the invitation.",
                     "unknown": "Could not send the invitation. Please try again.",
                     "removeFailed": "Could not remove that member. Please try again.",
                     "revokeFailed": "Could not revoke that invitation. Please try again."
@@ -16453,13 +16557,44 @@
             },
             "actions": {
                 "test": "Test",
+                "testing": "Testing…",
                 "edit": "Edit",
                 "disable": "Disable",
-                "remove": "Remove"
+                "remove": "Remove",
+                "removing": "Removing…"
             },
             "testResult": {
                 "delivered": "Test delivered ✓",
-                "failed": "Test failed"
+                "failed": "Test failed",
+                "sent": "Sent",
+                "sentDelivered": "Sent (delivered)",
+                "sentQueued": "Sent (queued)"
+            },
+            "errors": {
+                "fieldRequired": "{field} is required.",
+                "createFailed": "Failed to create channel.",
+                "removeFailed": "Failed to remove channel"
+            },
+            "dialog": {
+                "label": "Add notification channel",
+                "description": "Pick a provider and enter its delivery details. You can send a test after saving.",
+                "namePlaceholder": "My {provider} channel",
+                "cancel": "Cancel",
+                "create": "Create channel",
+                "creating": "Creating…"
+            },
+            "fields": {
+                "webhookUrl": "Webhook URL",
+                "incomingWebhookUrl": "Incoming Webhook URL",
+                "botToken": "Bot Token",
+                "chatId": "Chat ID",
+                "chatIdPlaceholder": "@channel or numeric id",
+                "accessToken": "Access Token",
+                "phoneNumberId": "Phone Number ID",
+                "recipient": "Recipient (to)",
+                "apiKey": "API Key",
+                "workflowId": "Workflow ID",
+                "subscriberId": "Subscriber ID"
             }
         },
         "preferences": {
@@ -19565,7 +19700,7 @@
                 "hours": "hours",
                 "hoursLabel": "Hours of idleness for “{mode}”",
                 "range": "Enter a whole number of hours from {min} to {max}.",
-                "meaning": "Idle means: no session working, no job running, CPU under 5 % for the whole time.",
+                "meaning": "Idle means: no session working, no job running, CPU under 5% for the whole time.",
                 "neverDestroys": "Ever Works never destroys a cloud computer on its own.",
                 "save": "Save",
                 "cancel": "Cancel",
@@ -19616,7 +19751,7 @@
                 "lineNoScan": "Usage 7 d · {cost} · scan on · no scan yet",
                 "tokensOnly": "tokens only",
                 "offline": "offline",
-                "catchingUp": "catching up · {pct} % scanned",
+                "catchingUp": "catching up · {pct}% scanned",
                 "open": "Open usage",
                 "off": "Usage scan is off — run `ever-works-node start --usage-scan` on {computer}",
                 "unsupported": "Update the node on {computer} to report usage",
@@ -19638,7 +19773,7 @@
                 "otherHidden": "Not shown: sessions not started from Ever Works on computers you do not own",
                 "priceList": "Priced at model list prices v{version}.",
                 "priceListMixed": "Priced at model list prices {versions}; v{version} in effect since {since}.",
-                "catchingUp": "catching up · {pct} % scanned on {computer}",
+                "catchingUp": "catching up · {pct}% scanned on {computer}",
                 "byModel": "By model",
                 "nothingYet": "Nothing counted in this period yet.",
                 "unknownModel": "(unknown) {model}",

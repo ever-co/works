@@ -3579,7 +3579,12 @@
                 "title": "任务模板",
                 "description": "现成的任务模板（缺陷分类、每周回顾、发布清单），状态、标签和子任务均已设置好。"
             },
-            "taskTitle": "任务"
+            "taskTitle": "任务",
+            "refusal": {
+                "blockersOpen": "此任务仍有未解决的阻塞项。请先完成或移除它们，然后再次移动。",
+                "moveNotAllowed": "页面加载后此任务已发生变化。请重新加载页面，然后再次移动。",
+                "notPermitted": "只有此任务的所有者、受理人、审批人和审阅人可以移动它。请联系其中一人。"
+            }
         },
         "skillsPage": {
             "title": "技能",
@@ -5027,6 +5032,25 @@
                 "generation": {
                     "withChanges": "添加了 {added}。更改了 {changed}。总计：{total}",
                     "noChanges": "无条目变更。总计：{total}"
+                },
+                "account": {
+                    "signedIn": "已登录",
+                    "signedInWith": "已使用 {provider} 登录",
+                    "signedInFromTerminal": "已从终端使用 {provider} 登录",
+                    "accountCreated": "已创建账户",
+                    "accountCreatedWith": "已使用 {provider} 创建账户",
+                    "passwordChanged": "已更改密码",
+                    "signedOutEverywhere": "已从所有设备退出登录",
+                    "connected": "已关联 {provider}",
+                    "disconnected": "已取消关联 {provider}",
+                    "signedOutElsewhere": "已在其他位置退出 {provider}",
+                    "signedInWithEmail": "已使用电子邮件登录",
+                    "temporaryAccountCreated": "已创建临时账户",
+                    "accountSaved": "账户已保存",
+                    "accountSavedWith": "已使用 {provider} 保存账户",
+                    "signInRefused": "使用 {provider} 登录被拒绝",
+                    "appReadAppWorks": "{app} 读取了您的 App Works",
+                    "providerSettingsChanged": "已更改 {provider} 设置"
                 }
             },
             "pagination": {
@@ -5458,7 +5482,8 @@
                     "skills": "技能及其绑定",
                     "tasks": "任务",
                     "taskChat": "任务聊天记录",
-                    "taskChatNote": "聊天记录可能会让体积大幅增加。仅在需要时开启。"
+                    "taskChatNote": "聊天记录可能会让体积大幅增加。仅在需要时开启。",
+                    "knowledgeBaseNote": "知识库文档不包含在导出内容中。"
                 },
                 "exportButton": "导出数据",
                 "exporting": "正在导出...",
@@ -5480,6 +5505,9 @@
                     "works": "Works",
                     "items": "项目",
                     "userPlugins": "用户插件",
+                    "agents": "智能体",
+                    "skills": "技能",
+                    "tasks": "任务",
                     "version": "格式版本",
                     "missingPlugins": "这些插件未安装，将被跳过",
                     "conflicts": "Slug 冲突",
@@ -6127,8 +6155,8 @@
                     "agentRuns": "智能体运行次数",
                     "periodNote": "显示时段：{period}",
                     "expired": "已过期积分",
-                    "pricingNote": "{perDollar} 积分 = $1 的平台计费用量。",
-                    "pricingNoteWithMargin": "{perDollar} 积分 = $1 的平台计费用量。平台费率在提供商标价的基础上包含 {margin}% 的服务费。"
+                    "pricingNote": "{perDollar} 积分 = {amount} 的平台计费用量。",
+                    "pricingNoteWithMargin": "{perDollar} 积分 = {amount} 的平台计费用量。平台费率在提供商标价的基础上包含 {margin}% 的服务费。"
                 },
                 "charts": {
                     "byDay": "每日用量",
@@ -6397,7 +6425,7 @@
                     "trippedOn": "上次触发",
                     "inputLabel": "整个 Fleet 的每日上限（USD）",
                     "inputPlaceholder": "例如 25.00，留空表示不设上限",
-                    "hint": "精确到分，每天最多 $100,000。留空会清除您的设置，并恢复为部署默认值。",
+                    "hint": "精确到分，每天最多 {max}。留空会清除您的设置，并恢复为部署默认值。",
                     "save": "保存",
                     "clear": "清除",
                     "saved": "Fleet 费用上限已保存",
@@ -6516,7 +6544,7 @@
             },
             "jobRuntime": {
                 "title": "作业运行时",
-                "subtitle": "使用您自己的凭据覆盖平台默认的作业运行时提供商。继承模式回退到平台默认设置；BYO 模式保留同一提供商并使用租户凭据；覆盖模式同时切换提供商和凭据。",
+                "subtitle": "使用您自己的凭据覆盖平台默认的作业运行时提供商。继承模式回退到平台默认设置；使用您自己的凭据时保留同一提供商；覆盖模式同时切换提供商和凭据。",
                 "mode": {
                     "inherit": "继承（平台默认）",
                     "byo": "使用您自己的凭据",
@@ -6566,15 +6594,15 @@
                     "banner": {
                         "inherit": "使用平台共享的 Trigger.dev 项目。无需租户凭据，作业通过运维人员默认的项目调度。",
                         "byo": "使用您自己的 Trigger.dev 账户和项目。请从 Trigger.dev 仪表板粘贴 PAT、项目密钥和项目引用。",
-                        "override": "用您自己的 Trigger.dev 项目覆盖平台默认设置。凭据结构与 BYO 相同；如果您明确要停用平台默认设置，而不是对其进行补充，请选择此项。"
+                        "override": "用您自己的 Trigger.dev 项目覆盖平台默认设置。所需凭据与使用您自己的凭据时相同；如果您明确要停用平台默认设置，而不是对其进行补充，请选择此项。"
                     },
                     "fields": {
                         "accessTokenLabel": "个人访问令牌（PAT）",
-                        "accessTokenHelper": "来自您 Trigger.dev 账户的管理 PAT（tr_pat_…）。BYO / 覆盖模式下必填；继承模式下不使用。",
+                        "accessTokenHelper": "来自您 Trigger.dev 账户的管理 PAT（tr_pat_…）。使用您自己的凭据或覆盖提供商时必填；继承模式下不使用。",
                         "secretKeyLabel": "项目密钥",
-                        "secretKeyHelper": "项目级服务器密钥（tr_dev_… 或 tr_prod_…），SDK 用它来验证 tasks.trigger 调用。BYO / 覆盖模式下必填。",
+                        "secretKeyHelper": "项目级服务器密钥（tr_dev_… 或 tr_prod_…），SDK 用它来验证 tasks.trigger 调用。使用您自己的凭据或覆盖提供商时必填。",
                         "projectRefLabel": "项目引用",
-                        "projectRefHelper": "Trigger.dev 项目引用（例如 proj_abc123）。BYO / 覆盖模式下必填。",
+                        "projectRefHelper": "Trigger.dev 项目引用（例如 proj_abc123）。使用您自己的凭据或覆盖提供商时必填。",
                         "apiUrlLabel": "API URL（仅限自托管）",
                         "apiUrlHelper": "为自托管实例覆盖 Trigger.dev API 端点。留空则使用 https://api.trigger.dev。"
                     }
@@ -6582,7 +6610,7 @@
                 "bullmq": {
                     "fields": {
                         "redisUrlLabel": "Redis URL",
-                        "redisUrlHelper": "BullMQ 的 Redis 连接字符串。BYO / 覆盖模式下必填。",
+                        "redisUrlHelper": "BullMQ 的 Redis 连接字符串。使用您自己的凭据或覆盖提供商时必填。",
                         "queuePrefixLabel": "队列前缀",
                         "queuePrefixHelper": "用于隔离此租户队列的 Redis 键前缀。留空则使用根据租户生成的默认值。"
                     }
@@ -6590,7 +6618,7 @@
                 "pgboss": {
                     "fields": {
                         "connectionStringLabel": "Postgres 连接字符串",
-                        "connectionStringHelper": "pg-boss 的连接字符串。BYO / 覆盖模式下必填。",
+                        "connectionStringHelper": "pg-boss 的连接字符串。使用您自己的凭据或覆盖提供商时必填。",
                         "schemaLabel": "pg-boss 模式",
                         "schemaHelper": "用于隔离此租户队列的 Postgres 模式。留空则使用实例的默认模式。"
                     }
@@ -7110,7 +7138,7 @@
                     "copyAddress": "复制地址 {address}",
                     "addressCopied": "地址已复制",
                     "addressNotCopied": "无法复制。请选中地址进行复制。",
-                    "licenceHint": "用于企业运营？一个许可证包含 {included, number} 名成员，每增加一名成员每月 ${price, number}。",
+                    "licenceHint": "用于企业运营？一个许可证包含 {included, number} 名成员，每增加一名成员每月 {price}。",
                     "connect": "连接到 Ever Platform",
                     "enableModule": "此安装已关闭连接功能。其运维人员需为 API 设置 <code>EVER_CONNECT_ENABLED=true</code> 并重启 API。之后此页面会显示用于输入连接码的表单。",
                     "askAdmin": "此安装的平台管理员会在此页面将其连接到 Ever Platform。",
@@ -7875,6 +7903,7 @@
                         "emailPlaceholder": "留空以手动发送"
                     },
                     "errors": {
+                        "notPermitted": "你在此 Work 中的角色无法创建此邀请。请让该 Work 的所有者发送。",
                         "emailRequired": "电子邮件地址为必填项。",
                         "providerUsernameRequired": "所有者认领邀请需要填写提供商用户名。",
                         "failed": "邀请成员失败。请重试。"
@@ -8009,7 +8038,12 @@
                         "description": "完成一次成功的手动运行以解锁自动化计划。一旦 Work 有数据，我们可以为您保持其新鲜。",
                         "refresh": "刷新状态"
                     },
-                    "requiresGeneration": "在启用计划前至少运行一次项目生成。"
+                    "requiresGeneration": "在启用计划前至少运行一次项目生成。",
+                    "blocked": {
+                        "disabled": "计划更新目前已停用。",
+                        "setupRequired": "请先完成 Work 的初始设置，再启用计划更新。",
+                        "checkFailed": "目前无法检查是否可以设置计划。请稍后重试。"
+                    }
                 },
                 "actions": {
                     "invalid": "无效数据",
@@ -12753,7 +12787,7 @@
             },
             "fields": {
                 "title": "标题",
-                "titlePlaceholder": "例如：Stripe 月收入达到 $1,000",
+                "titlePlaceholder": "例如：Stripe 月收入达到 {amount}",
                 "description": "描述",
                 "descriptionPlaceholder": "此目标的补充说明（可选）",
                 "goalKind": "目标类型",
@@ -13542,6 +13576,11 @@
                     "timeout": "超时",
                     "rolled_back": "已回滚",
                     "superseded": "已被取代",
+                    "disabled": "已停用",
+                    "registered": "已注册",
+                    "missing_requirements": "缺少要求",
+                    "system": "系统",
+                    "no_template": "无模板",
                     "unknown": "未知"
                 },
                 "domainTypes": {
@@ -13575,6 +13614,7 @@
                     "byDomainType": "按领域类型",
                     "byDeployProvider": "按部署提供商",
                     "byTemplate": "按网站模板",
+                    "byTag": "按标签",
                     "byPlugin": "按插件",
                     "byField": "按 {field}",
                     "perDay": "按天",
@@ -13633,7 +13673,68 @@
                 "content": "内容",
                 "dataSource": "数据源",
                 "ai": "AI",
+                "mcp": "MCP",
                 "pipeline": "流水线"
+            },
+            "capabilities": {
+                "ai-provider": "AI 提供商",
+                "search": "搜索",
+                "search-research": "深度搜索",
+                "screenshot": "截图",
+                "content-extractor": "内容提取器",
+                "data-source": "数据源",
+                "pipeline": "管道",
+                "code-edit": "代码编辑",
+                "deployment": "部署",
+                "git-provider": "Git",
+                "storage": "存储",
+                "put-object": "上传对象",
+                "get-object": "获取对象",
+                "presigned-put": "签名 URL 上传",
+                "put-object-stream": "流式上传对象",
+                "get-object-stream": "流式获取对象",
+                "lfs": "LFS",
+                "database": "数据库",
+                "datastore": "数据存储",
+                "vector-store": "向量存储",
+                "dns": "DNS",
+                "dns-ensure-record": "DNS：创建或更新记录",
+                "dns-record-exists": "DNS：检查记录",
+                "dns-remove-record": "DNS：删除记录",
+                "dns-root-domain": "DNS：根域名",
+                "email-inbound": "接收邮件",
+                "email-outbound": "发送邮件",
+                "event-source": "事件源",
+                "connector": "连接器",
+                "notification-channel": "通知渠道",
+                "job-runtime-bind-tenant": "后台作业：绑定租户",
+                "job-runtime-cancel": "后台作业：取消",
+                "job-runtime-enqueue": "后台作业：加入队列",
+                "job-runtime-schedule": "后台作业：定时",
+                "job-runtime-status": "后台作业：状态",
+                "job-runtime-worker-host": "后台作业：工作进程主机",
+                "secret-store-resolve": "读取密钥",
+                "skills-provider": "技能提供商",
+                "prompt-provider": "提示词提供商",
+                "task-tracker": "任务跟踪器",
+                "agent-memory": "智能体记忆",
+                "metrics-provider": "指标提供商",
+                "stats-sink": "统计数据接收端",
+                "terminal-stream": "终端流",
+                "workspace": "工作区",
+                "browser-automation": "浏览器自动化",
+                "playbook-provider": "剧本提供商",
+                "connection-scopes": "连接权限",
+                "app-dependency": "应用依赖",
+                "apps-tier": "应用托管层",
+                "build": "构建",
+                "identity-provider": "身份提供商",
+                "machine-provider": "机器提供商",
+                "actions-runners": "Actions 运行器",
+                "domain-event-subscriber": "领域事件订阅方",
+                "upstream-contribution": "向上游贡献",
+                "connectorFor": "{service} 连接器",
+                "notificationChannelFor": "{service} 通知渠道"
             },
             "alwaysEnabled": "始终启用",
             "disableWarning": "禁用此插件也将禁用您所有 Works 中的插件",
@@ -15514,9 +15615,9 @@
         },
         "licenceNotice": {
             "overLicence": "您有 {used, number} 名成员。您的许可证涵盖 {covered, number} 名。",
-            "overLicenceDetail": "添加 {gap, plural, other {# 名成员}}：每名成员每月 ${price, number}。",
+            "overLicenceDetail": "添加 {gap, plural, other {# 名成员}}：每名成员每月 {price}。",
             "noLicence": "您有 {used, number} 名成员。依据 AGPL 免费使用。",
-            "noLicenceDetail": "用于企业运营？一个许可证包含 {included, number} 名成员，每增加一名成员每月 ${price, number}。",
+            "noLicenceDetail": "用于企业运营？一个许可证包含 {included, number} 名成员，每增加一名成员每月 {price}。",
             "addMembers": "添加成员",
             "seeLicences": "查看许可证",
             "opensInNewTab": "（在新标签页中打开）",
@@ -15877,6 +15978,7 @@
             },
             "uploadingPercent": "正在上传：{progress}%",
             "uploadFailed": "上传失败",
+            "tooLarge": "文件超过 {size} 上限",
             "attachButton": "添加附件",
             "attachTitle": "添加图片、文件或文件夹",
             "attachTitleWithRepo": "添加图片、文件、文件夹或 GitHub 仓库",
@@ -16090,6 +16192,8 @@
                     "user_already_a_member": "此人已是该组织的成员。",
                     "invalid_email": "这看起来不是有效的电子邮件地址。",
                     "organization_has_no_tenant": "此组织尚未完成设置，因此还不能接受成员。",
+                    "seat_limit_reached": "您套餐中的所有席位都已占用。请在账单中添加席位，或移除一名成员、归档一个代理以空出席位，然后重新发送邀请。",
+                    "forbidden": "只有此组织的管理员可以邀请他人。请联系管理员发送邀请。",
                     "unknown": "无法发送邀请。请重试。",
                     "removeFailed": "无法移除该成员。请重试。",
                     "revokeFailed": "无法撤销该邀请。请重试。"
@@ -16264,24 +16368,55 @@
             }
         },
         "channels": {
-            "title": "Notification Channels",
-            "subtitle": "Connect Discord, Slack, Telegram, WhatsApp or Novu for multi-channel notification delivery.",
-            "addChannel": "Add channel",
-            "empty": "No channels yet. Add a Discord webhook, Slack incoming webhook, Telegram bot, or Novu workflow to start fanning notifications out beyond in-app.",
+            "title": "通知频道",
+            "subtitle": "连接 Discord、Slack、Telegram、WhatsApp 或 Novu，即可通过多个频道接收通知。",
+            "addChannel": "添加频道",
+            "empty": "还没有频道。添加 Discord Webhook、Slack 传入 Webhook、Telegram 机器人或 Novu 工作流，即可在应用之外也收到通知。",
             "columns": {
-                "name": "Name",
-                "provider": "Provider",
-                "verified": "Verified"
+                "name": "名称",
+                "provider": "提供商",
+                "verified": "已验证"
             },
             "actions": {
-                "test": "Test",
-                "edit": "Edit",
-                "disable": "Disable",
-                "remove": "Remove"
+                "test": "测试",
+                "testing": "正在测试…",
+                "edit": "编辑",
+                "disable": "停用",
+                "remove": "移除",
+                "removing": "正在移除…"
             },
             "testResult": {
-                "delivered": "Test delivered ✓",
-                "failed": "Test failed"
+                "delivered": "测试已送达 ✓",
+                "failed": "测试失败",
+                "sent": "已发送",
+                "sentDelivered": "已发送（已送达）",
+                "sentQueued": "已发送（排队中）"
+            },
+            "errors": {
+                "fieldRequired": "请填写“{field}”。",
+                "createFailed": "无法创建频道。",
+                "removeFailed": "无法移除频道"
+            },
+            "dialog": {
+                "label": "添加通知频道",
+                "description": "选择提供商并填写其投递信息。保存后可以发送测试。",
+                "namePlaceholder": "我的 {provider} 频道",
+                "cancel": "取消",
+                "create": "创建频道",
+                "creating": "正在创建…"
+            },
+            "fields": {
+                "webhookUrl": "Webhook URL",
+                "incomingWebhookUrl": "传入 Webhook URL",
+                "botToken": "机器人令牌",
+                "chatId": "聊天 ID",
+                "chatIdPlaceholder": "@channel 或数字 ID",
+                "accessToken": "访问令牌",
+                "phoneNumberId": "电话号码 ID",
+                "recipient": "收件人",
+                "apiKey": "API 密钥",
+                "workflowId": "工作流 ID",
+                "subscriberId": "订阅者 ID"
             }
         },
         "preferences": {
