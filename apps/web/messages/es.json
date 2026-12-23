@@ -1699,7 +1699,8 @@
                 "open": "Abierta",
                 "subtitle": "Lo que tus agentes recuerdan de sus ejecuciones, aparte de los documentos subidos.",
                 "title": "Memoria de agentes",
-                "unavailable": "No hay proveedor de memoria de agentes habilitado."
+                "unavailable": "No hay proveedor de memoria de agentes habilitado.",
+                "unavailableHint": "Para usar uno, habilita un plugin de memoria de agentes en la página {plugins}."
             },
             "review": {
                 "accept": "Aceptar",

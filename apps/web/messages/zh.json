@@ -1668,7 +1668,8 @@
                 "open": "进行中",
                 "subtitle": "智能体从运行中记住的内容 — 与上传的文档相互独立。",
                 "title": "智能体记忆",
-                "unavailable": "未启用智能体记忆提供程序。"
+                "unavailable": "未启用智能体记忆提供程序。",
+                "unavailableHint": "如需使用，请在“{plugins}”页面启用一个智能体记忆插件。"
             },
             "review": {
                 "accept": "接受",

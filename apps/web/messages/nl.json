@@ -1668,7 +1668,8 @@
                 "open": "Open",
                 "subtitle": "Wat je agents onthouden van hun runs — los van geüploade documenten.",
                 "title": "Agentgeheugen",
-                "unavailable": "Geen agentgeheugen-provider ingeschakeld."
+                "unavailable": "Geen agentgeheugen-provider ingeschakeld.",
+                "unavailableHint": "Schakel op de pagina {plugins} een plugin voor agentgeheugen in om er een te gebruiken."
             },
             "review": {
                 "accept": "Accepteren",

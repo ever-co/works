@@ -1916,7 +1916,8 @@
                 "open": "Open",
                 "subtitle": "What your agents remember from their runs — separate from uploaded documents.",
                 "title": "Agent Memory",
-                "unavailable": "No agent-memory provider is enabled."
+                "unavailable": "No agent-memory provider is enabled.",
+                "unavailableHint": "To use one, enable an agent-memory plugin on the {plugins} page."
             },
             "review": {
                 "accept": "Accept",

@@ -1668,7 +1668,8 @@
                 "open": "Otwarta",
                 "subtitle": "Co agenci pamiętają ze swoich uruchomień — odrębnie od przesłanych dokumentów.",
                 "title": "Pamięć agentów",
-                "unavailable": "Nie włączono dostawcy pamięci agentów."
+                "unavailable": "Nie włączono dostawcy pamięci agentów.",
+                "unavailableHint": "Aby go użyć, włącz wtyczkę pamięci agentów na stronie {plugins}."
             },
             "review": {
                 "accept": "Akceptuj",

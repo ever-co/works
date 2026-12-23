@@ -1668,7 +1668,8 @@
                 "open": "Terbuka",
                 "subtitle": "Apa yang diingat agen Anda dari proses mereka — terpisah dari dokumen yang diunggah.",
                 "title": "Memori agen",
-                "unavailable": "Tidak ada penyedia memori agen yang aktif."
+                "unavailable": "Tidak ada penyedia memori agen yang aktif.",
+                "unavailableHint": "Untuk memakainya, aktifkan plugin memori agen di halaman {plugins}."
             },
             "review": {
                 "accept": "Terima",

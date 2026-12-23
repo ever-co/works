@@ -1668,7 +1668,8 @@
                 "open": "Açık",
                 "subtitle": "Ajanlarınızın çalışmalarından hatırladıkları — yüklenen belgelerden ayrı.",
                 "title": "Ajan belleği",
-                "unavailable": "Etkin bir ajan belleği sağlayıcısı yok."
+                "unavailable": "Etkin bir ajan belleği sağlayıcısı yok.",
+                "unavailableHint": "Kullanmak için {plugins} sayfasında bir ajan belleği eklentisini etkinleştirin."
             },
             "review": {
                 "accept": "Kabul et",

@@ -1668,7 +1668,8 @@
                 "open": "Aberta",
                 "subtitle": "O que os seus agentes recordam das execuções — separado dos ficheiros carregados.",
                 "title": "Memória dos agentes",
-                "unavailable": "Nenhum fornecedor de memória de agentes ativado."
+                "unavailable": "Nenhum fornecedor de memória de agentes ativado.",
+                "unavailableHint": "Para usar um, ative um plugin de memória de agentes na página {plugins}."
             },
             "review": {
                 "accept": "Aceitar",

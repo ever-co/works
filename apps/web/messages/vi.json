@@ -1668,7 +1668,8 @@
                 "open": "Đang mở",
                 "subtitle": "Những gì tác nhân ghi nhớ từ các lần chạy — tách biệt với tài liệu đã tải lên.",
                 "title": "Bộ nhớ tác nhân",
-                "unavailable": "Chưa bật nhà cung cấp bộ nhớ tác nhân."
+                "unavailable": "Chưa bật nhà cung cấp bộ nhớ tác nhân.",
+                "unavailableHint": "Để sử dụng, hãy bật một plugin bộ nhớ tác nhân trên trang {plugins}."
             },
             "review": {
                 "accept": "Chấp nhận",

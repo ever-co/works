@@ -1699,7 +1699,8 @@
                 "open": "Offen",
                 "subtitle": "Woran sich Ihre Agenten aus ihren Ausführungen erinnern, getrennt von hochgeladenen Dokumenten.",
                 "title": "Agenten-Speicher",
-                "unavailable": "Kein Agenten-Speicher-Anbieter aktiviert."
+                "unavailable": "Kein Agenten-Speicher-Anbieter aktiviert.",
+                "unavailableHint": "Aktivieren Sie dafür auf der Seite {plugins} ein Plugin für den Agenten-Speicher."
             },
             "review": {
                 "accept": "Annehmen",
