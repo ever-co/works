@@ -53,18 +53,18 @@ function listTrackedFiles(): string[] {
 
 /** The pattern syntax of `.dockerignore`: `**` crosses folders, and a matched folder takes its content with it. */
 function toRegExp(pattern: string): RegExp {
-	const source = pattern.replace(/\*\*\/?$|\*\*\/?|\*|\?|[.+^${}()|]/g, (token, offset: number) => {
-		const isLast = offset + token.length === pattern.length;
-		if (token.startsWith('**')) {
+	const source = pattern.replace(/\*\*\/?$|\*\*\/?|\*|\?|[.+^${}()|]/g, (part, offset: number) => {
+		const isLast = offset + part.length === pattern.length;
+		if (part.startsWith('**')) {
 			return isLast ? '.*' : '(?:.*/)?';
 		}
-		if (token === '*') {
+		if (part === '*') {
 			return '[^/]*';
 		}
-		if (token === '?') {
+		if (part === '?') {
 			return '[^/]';
 		}
-		return `\\${token}`;
+		return `\\${part}`;
 	});
 	return new RegExp(`^${source}(?:/.*)?$`);
 }
@@ -91,6 +91,12 @@ function findIgnoringLine(file: string, rules: IgnoreRule[]): string | undefined
 		return undefined;
 	}
 	return deciding.line;
+}
+
+/** The folders a Dockerfile copies from the repository, with or without a flag. `--from` copies from another stage. */
+function listCopiedFolders(dockerfile: string): string[] {
+	const copies = dockerfile.matchAll(/^COPY (?:--(?!from=)\S+ )*(\S+\/) /gm);
+	return [...copies].map(([, folder]) => folder);
 }
 
 /** What the Dockerfiles take from the repository: each pruned app with its workspace packages, and copied folders. */
@@ -124,7 +130,7 @@ function listImageFolders(trackedFiles: string[]): string[] {
 		for (const [, scope] of content.matchAll(/turbo prune --scope=(\S+)/g)) {
 			addPackage(scope);
 		}
-		for (const [, folder] of content.matchAll(/^COPY (\S+\/) /gm)) {
+		for (const folder of listCopiedFolders(content)) {
 			folders.add(folder);
 		}
 	}
@@ -200,6 +206,21 @@ describe('.dockerignore and the source files of the images', () => {
 		);
 		expect(imageFolders).not.toContain('apps/desktop/');
 		expect(imageSourceFiles).toContain('apps/web/next.config.ts');
+	});
+});
+
+describe('the reading of a Dockerfile', () => {
+	it('finds a copied folder with and without a flag, and nothing of another stage', () => {
+		const dockerfile = [
+			'COPY docs/ ./docs/',
+			'COPY --link apps/docs/ ./apps/docs/',
+			'COPY --link --chown=node:node packages/plugins/ ./packages/plugins/',
+			'COPY --from=builder /app/out/ ./',
+			'COPY --link --from=builder /app/dist/ ./',
+			'COPY package.json ./'
+		].join('\n');
+
+		expect(listCopiedFolders(dockerfile)).toEqual(['docs/', 'apps/docs/', 'packages/plugins/']);
 	});
 });
 
