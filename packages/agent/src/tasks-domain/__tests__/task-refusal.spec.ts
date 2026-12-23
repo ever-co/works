@@ -1,10 +1,5 @@
-import {
-    BadRequestException,
-    ConflictException,
-    ForbiddenException,
-    type HttpException,
-} from '@nestjs/common';
-import { taskRefusal } from '../task-refusal';
+import { BadRequestException, ConflictException, ForbiddenException } from '@nestjs/common';
+import { taskRefusal, type TaskRefusalException } from '../task-refusal';
 
 const MESSAGE = 'Cannot transition Task from backlog to done.';
 
@@ -15,12 +10,7 @@ describe('taskRefusal', () => {
         ['ForbiddenException', ForbiddenException, 403, 'Forbidden'],
     ] as const)(
         'answers the body a %s answered before, with the code added',
-        (
-            _name,
-            Exception: new (response: string | Record<string, unknown>) => HttpException,
-            statusCode,
-            error,
-        ) => {
+        (_name, Exception: TaskRefusalException, statusCode, error) => {
             const before = new Exception(MESSAGE);
 
             const refusal = taskRefusal(Exception, 'TASK_MOVE_NOT_ALLOWED', MESSAGE);
