@@ -150,7 +150,7 @@ export function SkillTagFilter({
                     {moreOpen ? (
                         <div
                             data-testid="skill-tag-more-panel"
-                            className="absolute left-0 z-20 mt-1 w-56 rounded-md border border-border/60 bg-card p-2 shadow-lg dark:border-border-dark/60 dark:bg-card-primary-dark"
+                            className="absolute start-0 z-20 mt-1 w-56 rounded-md border border-border/60 bg-card p-2 shadow-lg dark:border-border-dark/60 dark:bg-card-primary-dark"
                             onKeyDown={(event) => {
                                 if (event.key === 'Escape') setMoreOpen(false);
                             }}

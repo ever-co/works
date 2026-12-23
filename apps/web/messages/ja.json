@@ -436,10 +436,10 @@
                 }
             },
             "work": {
-                "title": "最初のワークを作成",
+                "title": "最初の Work を作成",
                 "description": "ワークはコンテンツのハブです。項目を追加し、レイアウトを設定し、1 クリックで公開できます。",
                 "detail": "準備完了です！最初のワークを作成して、コンテンツの構築と公開を始めましょう。",
-                "action": "ワークを作成"
+                "action": "Work を作成"
             },
             "publish": {
                 "title": "公開する",
@@ -1086,35 +1086,35 @@
                 "titleWithName": "アイデア"
             },
             "actions": {
-                "accept": "Build",
-                "viewWork": "View Work",
-                "dismiss": "Dismiss",
-                "dismissAria": "Dismiss this idea",
-                "createAgent": "Idea にスコープされた新しいエージェントを作成",
-                "refresh": "Suggest more"
+                "accept": "ビルド",
+                "viewWork": "Work を見る",
+                "dismiss": "却下",
+                "dismissAria": "このアイデアを却下",
+                "createAgent": "このアイデアに限定した新しいエージェントを作成",
+                "refresh": "さらに提案"
             },
             "researching": {
-                "title": "Drafting ideas from your profile…",
-                "subtitle": "This usually takes under a minute."
+                "title": "アイデアを生成中",
+                "subtitle": "あなたに合わせた提案は、準備ができ次第ここに表示されます。"
             },
             "empty": {
-                "title": "No ideas right now.",
-                "subtitle": "New suggestions will appear here when they are ready."
+                "title": "現在アイデアはありません。",
+                "subtitle": "新しい提案は、準備ができるとここに表示されます。"
             },
             "errors": {
-                "rateLimited": "Daily limit reached. Try again tomorrow.",
-                "generic": "Couldn't refresh ideas. Please try again."
+                "rateLimited": "1 日の上限に達しました。明日もう一度お試しください。",
+                "generic": "アイデアを更新できませんでした。もう一度お試しください。"
             },
             "plugins": {
-                "label": "Suggested plugins"
+                "label": "おすすめのプラグイン"
             },
             "failureKinds": {
-                "transient-network": "Network blip",
-                "transient-rate-limit": "Rate limited",
-                "transient-upstream-5xx": "Upstream service error",
-                "transient-plugin": "Plugin timeout",
-                "permanent-invalid-input": "Invalid input",
-                "permanent-unknown": "Build failed"
+                "transient-network": "一時的なネットワーク障害",
+                "transient-rate-limit": "レート制限中",
+                "transient-upstream-5xx": "外部サービスのエラー",
+                "transient-plugin": "プラグインのタイムアウト",
+                "permanent-invalid-input": "無効な入力",
+                "permanent-unknown": "ビルド失敗"
             }
         },
         "missionsPreview": {
@@ -2660,7 +2660,7 @@
                 "scope": "スコープ",
                 "created": "作成日",
                 "updated": "更新日",
-                "scopeWork": "作業",
+                "scopeWork": "Work",
                 "scopeMission": "ミッション",
                 "scopeIdea": "アイデア",
                 "delete": {
@@ -2727,12 +2727,12 @@
                 "dayOfMonth": "日",
                 "timezone": "タイムゾーン",
                 "save": "スケジュールを保存",
-                "cron": "Cron expression",
-                "cronHint": "Five fields: minute hour day-of-month month day-of-week, evaluated in UTC. Examples: “0 9 * * 1” Mondays at 09:00, “*/15 * * * *” every 15 minutes, “0 0 1 * *” the 1st of each month.",
-                "errorPickWeekday": "Pick at least one weekday.",
-                "errorTimeRequired": "Pick a time of day: the schedule runs at that time in its time zone.",
-                "errorInvalidRule": "A valid recurrence rule is required.",
-                "errorInvalidCron": "A cron expression needs exactly 5 fields.",
+                "cron": "Cron 式",
+                "cronHint": "5 つのフィールドを「分 時 日 月 曜日」の順に指定します。UTC で評価されます。例: 「0 9 * * 1」は毎週月曜日の 09:00、「*/15 * * * *」は 15 分ごと、「0 0 1 * *」は毎月 1 日です。",
+                "errorPickWeekday": "曜日を 1 つ以上選択してください。",
+                "errorTimeRequired": "時刻を選択してください。スケジュールは、設定されたタイムゾーンのその時刻に実行されます。",
+                "errorInvalidRule": "有効な繰り返しルールが必要です。",
+                "errorInvalidCron": "cron 式にはちょうど 5 つのフィールドが必要です。",
                 "frequency": "頻度",
                 "endsAt": "終了（任意）",
                 "maxOccurrences": "最大実行回数（任意）",
@@ -2811,43 +2811,43 @@
                 "dropRefusedCancelled": "キャンセル済みのタスクを再開するときは、バックログか未着手にしか戻せません。"
             },
             "runChip": {
-                "queued": "Queued",
-                "running": "Running",
-                "completed": "Completed",
-                "failed": "Failed",
-                "cancelled": "Cancelled",
-                "tokens": "{count} tokens"
+                "queued": "待機中",
+                "running": "実行中",
+                "completed": "完了",
+                "failed": "失敗",
+                "cancelled": "キャンセル済み",
+                "tokens": "{count} トークン"
             },
             "branch": {
-                "section": "Branch",
-                "branch": "Branch",
-                "copy": "Copy branch name",
-                "copied": "Copied",
-                "baseSha": "Base",
-                "state": "State",
-                "pullRequest": "Pull request",
-                "openPr": "Open PR",
-                "conflictTitle": "This branch has merge conflicts",
-                "resolve": "Resolve conflicts",
-                "resolving": "Resolving…",
-                "resolveError": "Failed to resolve conflicts",
-                "discard": "Discard branch",
-                "discardConfirm": "Discard this Task's branch? All unmerged changes on the branch will be permanently lost. This cannot be undone.",
-                "discardConfirmMultiRepo": "Discard this Task's branches in {count} repositories? Every unmerged change is permanently lost, and any pull request still open on those branches is closed. This cannot be undone.",
-                "discardError": "Failed to discard branch",
-                "isolationLabel": "Task isolation",
-                "isolationDescription": "Override the Work-level isolation setting for this Task. When off, agents work directly against the Work's repositories.",
-                "isolationInherit": "Inherit from Work",
-                "isolationOn": "On — isolated branch",
-                "isolationOff": "Off — work directly",
-                "isolationSaveError": "Failed to update isolation override",
-                "linkedPullRequests": "Also in",
-                "linkedPrPushed": "branch pushed, no pull request yet",
-                "linkedPrFailed": "branch pushed; opening the pull request failed",
-                "linkedPrRefused": "refused by an App Work's change rules",
-                "linkedPrRefusedDoNotMerge": "This pull request now carries a change those rules refuse. Do not merge it as it stands.",
-                "linkedPrNeedsAttention": "needs attention",
-                "guardRefusalTitle": "An App Work's change guard blocked this branch"
+                "section": "ブランチ",
+                "branch": "ブランチ",
+                "copy": "ブランチ名をコピー",
+                "copied": "コピーしました",
+                "baseSha": "ベース",
+                "state": "状態",
+                "pullRequest": "プルリクエスト",
+                "openPr": "PR を開く",
+                "conflictTitle": "このブランチにはマージの競合があります",
+                "resolve": "競合を解決",
+                "resolving": "競合を解決中…",
+                "resolveError": "競合を解決できませんでした",
+                "discard": "ブランチを破棄",
+                "discardConfirm": "このタスクのブランチを破棄しますか？ブランチ上のマージされていない変更はすべて完全に失われます。この操作は取り消せません。",
+                "discardConfirmMultiRepo": "{count} 件のリポジトリにあるこのタスクのブランチを破棄しますか？マージされていない変更はすべて完全に失われ、それらのブランチで開いているプルリクエストもクローズされます。この操作は取り消せません。",
+                "discardError": "ブランチを破棄できませんでした",
+                "isolationLabel": "タスクの分離",
+                "isolationDescription": "このタスクについて、Work レベルの分離設定を上書きします。オフの場合、エージェントは Work のリポジトリで直接作業します。",
+                "isolationInherit": "Work から継承",
+                "isolationOn": "オン: 分離されたブランチ",
+                "isolationOff": "オフ: 直接作業",
+                "isolationSaveError": "分離設定の上書きを更新できませんでした",
+                "linkedPullRequests": "ほかのリポジトリ",
+                "linkedPrPushed": "ブランチをプッシュ済み、プルリクエストは未作成",
+                "linkedPrFailed": "ブランチはプッシュ済み、プルリクエストの作成に失敗",
+                "linkedPrRefused": "App Work の変更ルールにより拒否",
+                "linkedPrRefusedDoNotMerge": "このプルリクエストには、そのルールで拒否される変更が含まれています。このままの状態でマージしないでください。",
+                "linkedPrNeedsAttention": "要対応",
+                "guardRefusalTitle": "App Work の変更ガードがこのブランチをブロックしました"
             },
             "gateChip": {
                 "green": "ゲート合格",
@@ -2856,58 +2856,58 @@
                 "none": "チェックなし"
             },
             "decisionConflicts": {
-                "title": "This may re-open {count} settled decision(s)",
-                "subtitle": "Your organization already recorded a call on this subject.",
-                "overlap": "Shared terms: {terms}",
-                "advisory": "Advisory only — nothing is blocked. Open a decision to read the rationale, or supersede it if the call has changed.",
+                "title": "決着済みの判断 {count} 件を再び議論することになる可能性があります",
+                "subtitle": "この件については、組織の判断がすでに記録されています。",
+                "overlap": "共通する用語: {terms}",
+                "advisory": "これは参考情報であり、何もブロックされません。判断を開いて理由を確認するか、方針が変わった場合は新しい判断に置き換えてください。",
                 "signal": {
-                    "strong": "Strong match",
-                    "moderate": "Possible match"
+                    "strong": "強い一致",
+                    "moderate": "一致の可能性"
                 }
             },
             "checks": {
-                "title": "Checks",
-                "edit": "Edit",
-                "cancel": "Cancel",
-                "save": "Save",
-                "saveError": "Failed to save checks",
-                "empty": "No acceptance checks declared. This Task inherits the Work's default checks, if any.",
-                "optional": "optional",
-                "notRun": "not run yet",
-                "exit": "exit {code}",
-                "attempts": "Attempt {count}",
-                "attemptsOf": "Attempt {count} of {max}",
-                "maxAttempts": "Max gate attempts",
-                "maxAttemptsInherit": "Inherit from Work",
+                "title": "チェック",
+                "edit": "編集",
+                "cancel": "キャンセル",
+                "save": "保存",
+                "saveError": "チェックを保存できませんでした",
+                "empty": "受け入れチェックは設定されていません。Work にデフォルトのチェックがある場合、このタスクはそれを継承します。",
+                "optional": "任意",
+                "notRun": "未実行",
+                "exit": "終了コード {code}",
+                "attempts": "試行 {count} 回目",
+                "attemptsOf": "試行 {count} 回目 (最大 {max} 回)",
+                "maxAttempts": "ゲートの最大試行回数",
+                "maxAttemptsInherit": "Work から継承",
                 "result": {
-                    "green": "Passed",
-                    "red": "Failed",
-                    "timeout": "Timeout",
-                    "error": "Error",
-                    "notAdmitted": "Not admitted",
-                    "missingTool": "Error — a tool this check needs is missing on this machine"
+                    "green": "合格",
+                    "red": "失敗",
+                    "timeout": "タイムアウト",
+                    "error": "エラー",
+                    "notAdmitted": "未許可",
+                    "missingTool": "エラー: このチェックに必要なツールがこのマシンにありません"
                 }
             },
             "checksEditor": {
-                "empty": "No checks yet. Add a command whose exit code decides green or red.",
-                "name": "Name",
-                "namePlaceholder": "e.g. Build",
-                "id": "Id",
-                "kind": "Kind",
-                "command": "Command",
-                "commandPlaceholder": "e.g. pnpm build",
-                "timeout": "Timeout (s)",
-                "required": "Required",
-                "remove": "Remove",
-                "addCheck": "Add check",
-                "tooManyChecks": "A Task can have at most {max} checks; this one has {count}. Remove some, then save.",
-                "commandTooLong": "The command of the check “{name}” is {length} characters long; a check command can be at most {max} characters.",
+                "empty": "チェックはまだありません。終了コードで緑か赤かが決まるコマンドを追加してください。",
+                "name": "名前",
+                "namePlaceholder": "例: ビルド",
+                "id": "ID",
+                "kind": "種類",
+                "command": "コマンド",
+                "commandPlaceholder": "例: pnpm build",
+                "timeout": "タイムアウト (秒)",
+                "required": "必須",
+                "remove": "削除",
+                "addCheck": "チェックを追加",
+                "tooManyChecks": "1 つのタスクに設定できるチェックは最大 {max} 件ですが、このタスクには {count} 件あります。いくつか削除してから保存してください。",
+                "commandTooLong": "チェック「{name}」のコマンドは {length} 文字あります。チェックのコマンドは最大 {max} 文字です。",
                 "kinds": {
-                    "build": "Build",
-                    "test": "Test",
-                    "lint": "Lint",
-                    "typecheck": "Type check",
-                    "custom": "Custom"
+                    "build": "ビルド",
+                    "test": "テスト",
+                    "lint": "リント",
+                    "typecheck": "型チェック",
+                    "custom": "カスタム"
                 }
             },
             "planning": {
@@ -2925,34 +2925,34 @@
                 "overdue": "期限超過 · {date}"
             },
             "schedule": {
-                "section": "Schedule",
-                "modeOnce": "Run once",
-                "modeScheduled": "Scheduled",
-                "modeRecurring": "Recurring",
-                "onceHint": "This Task runs when it is dispatched — there is no schedule.",
-                "scheduledHint": "Run this Task once, automatically, at the time you pick.",
-                "recurringHint": "Spawn a fresh instance of this Task on a repeating cadence.",
-                "runAt": "Run at",
-                "save": "Schedule",
-                "unschedule": "Remove schedule",
-                "scheduleError": "Failed to schedule this Task",
-                "unscheduleError": "Failed to remove the schedule",
-                "errorInvalidDate": "Pick a valid date and time.",
-                "errorPastDate": "Pick a time in the future.",
-                "armedFor": "Armed for {at}",
-                "firedAt": "Dispatched at {at}",
-                "stillScheduled": "Still scheduled for {at}",
-                "recurringConflict": "This Task is a recurring template. Stop the recurrence before scheduling a one-shot run."
+                "section": "スケジュール",
+                "modeOnce": "1 回だけ実行",
+                "modeScheduled": "スケジュール済み",
+                "modeRecurring": "繰り返し",
+                "onceHint": "このタスクは開始したときに実行されます。スケジュールはありません。",
+                "scheduledHint": "選択した日時に、このタスクを自動的に 1 回実行します。",
+                "recurringHint": "一定の間隔で、このタスクの新しいインスタンスを作成します。",
+                "runAt": "実行日時",
+                "save": "スケジュールを設定",
+                "unschedule": "スケジュールを削除",
+                "scheduleError": "このタスクをスケジュールできませんでした",
+                "unscheduleError": "スケジュールを削除できませんでした",
+                "errorInvalidDate": "有効な日付と時刻を選択してください。",
+                "errorPastDate": "現在より後の日時を選択してください。",
+                "armedFor": "{at} に開始予定",
+                "firedAt": "{at} に開始済み",
+                "stillScheduled": "引き続き {at} に予定されています",
+                "recurringConflict": "このタスクは定期テンプレートです。1 回限りの実行をスケジュールする前に、繰り返しを停止してください。"
             },
             "subtasks": {
-                "section": "Sub-tasks",
-                "empty": "No sub-tasks yet.",
-                "add": "Add",
-                "addPlaceholder": "Add a sub-task…",
-                "addError": "Failed to add the sub-task",
-                "approvalPending": "Approval",
-                "approvalCleared": "Approved",
-                "approvalCount": "{approved} of {total} approvers signed off"
+                "section": "サブタスク",
+                "empty": "サブタスクはまだありません。",
+                "add": "追加",
+                "addPlaceholder": "サブタスクを追加…",
+                "addError": "サブタスクを追加できませんでした",
+                "approvalPending": "承認",
+                "approvalCleared": "承認済み",
+                "approvalCount": "承認者 {total} 人中 {approved} 人が承認済み"
             },
             "activity": {
                 "section": "アクティビティ",
@@ -2961,14 +2961,14 @@
                 "truncated": "{total} 件中 {shown} 件を表示"
             },
             "templates": {
-                "workflowsSection": "My workflows",
-                "workflowsEmpty": "No workflow templates yet.",
-                "useInNewTask": "Use in a new Task",
-                "stepCount": "{count} steps",
-                "delete": "Delete template",
-                "deleteConfirm": "Delete the workflow template “{name}”? Tasks already created from it are kept.",
-                "deleteError": "Failed to delete the template",
-                "requiresApproval": "Requires approval"
+                "workflowsSection": "マイワークフロー",
+                "workflowsEmpty": "ワークフローテンプレートはまだありません。",
+                "useInNewTask": "新しいタスクで使用",
+                "stepCount": "{count} ステップ",
+                "delete": "テンプレートを削除",
+                "deleteConfirm": "ワークフローテンプレート「{name}」を削除しますか？このテンプレートから作成済みのタスクは残ります。",
+                "deleteError": "テンプレートを削除できませんでした",
+                "requiresApproval": "承認が必要"
             },
             "extraRepos": {
                 "loading": "リポジトリを読み込み中…",
@@ -2977,16 +2977,16 @@
                 "emptyLink": "設定 → リポジトリで追加してください"
             },
             "proposeUpstream": {
-                "action": "Propose upstream",
-                "theUpstream": "the upstream project",
-                "yourFork": "your fork",
-                "notAvailableYet": "This change can be proposed upstream, but preparing an upstream pull request isn't available yet.",
-                "unavailable": "This Task can't be proposed upstream right now.",
-                "privateCopy": "A private copy isn't connected to {upstream} on GitHub, so it can't propose pull requests there. Use a fork to contribute.",
-                "activeProposal": "This Task already has a proposal. Open it instead of starting another.",
+                "action": "上流に提案",
+                "theUpstream": "上流プロジェクト",
+                "yourFork": "あなたのフォーク",
+                "notAvailableYet": "この変更は上流に提案できますが、上流へのプルリクエストを準備する機能はまだ利用できません。",
+                "unavailable": "現在、このタスクを上流に提案することはできません。",
+                "privateCopy": "プライベートコピーは GitHub 上で {upstream} とつながっていないため、そこにプルリクエストを提案できません。貢献するにはフォークを使用してください。",
+                "activeProposal": "このタスクにはすでに提案があります。新しく始めるのではなく、その提案を開いてください。",
                 "limits": {
-                    "openPerUpstream": "{upstream} にはすでにオープンなプルリクエストが {count, plural, other {# 件}}あります。",
-                    "window": "You've reached this limit for now (limit: {count} per 24 hours). Next one available at {time}."
+                    "openPerUpstream": "{upstream} には、開いているプルリクエストがすでに {count, plural, other {# 件}}あります。",
+                    "window": "現在の上限に達しました (上限: 24 時間あたり {count} 件)。次に作成できるのは {time} です。"
                 }
             },
             "delivery": {
@@ -3098,8 +3098,8 @@
                 }
             },
             "appRules": {
-                "containmentDowngrade": "This machine runs app changes without an isolated home. Allow it once, or run this Task in an isolated sandbox.",
-                "allowOnThisMachine": "Allow on this machine"
+                "containmentDowngrade": "このマシンは、分離されたホームディレクトリなしでアプリの変更を実行します。一度許可するか、このタスクを隔離されたサンドボックスで実行してください。",
+                "allowOnThisMachine": "このマシンで許可"
             },
             "runMenu": {
                 "run": "実行",
@@ -3122,32 +3122,32 @@
                 "refusedFallback": "実行は開始されませんでした。"
             },
             "deliveryPosts": {
-                "runStarted": "Run started.",
-                "prOpened": "Opened pull request #{number}.",
-                "checksPassed": "Checks passed.",
-                "checksFailed": "Checks failed: {names}.",
-                "checksFailedUnnamed": "Checks failed.",
-                "merged": "Merged into {branch}.",
-                "mergedNoBranch": "Merged.",
-                "buildStarted": "Build #{number} started.",
-                "buildStartedUnnumbered": "Build started.",
-                "buildSucceeded": "Build #{number} succeeded.",
-                "buildSucceededUnnumbered": "Build succeeded.",
-                "buildFailed": "Build #{number} failed: {reason}.",
-                "buildFailedUnnumbered": "Build failed: {reason}.",
-                "buildFailedNoReason": "Build #{number} failed.",
-                "buildFailedUnnumberedNoReason": "Build failed.",
-                "deploying": "Deploying.",
-                "live": "Live at {url}.",
-                "liveNoUrl": "Live.",
-                "deployFailed": "Deployment failed: {outcome}.",
-                "followUpOpened": "Opened follow-up {taskSlug}.",
-                "closedWithoutDeploy": "Closed without deploying.",
-                "answerSent": "Sent to @{slug} as the answer to its question.",
-                "answerSentUnnamed": "Sent to the agent as the answer to its question.",
-                "answerRecorded": "Recorded as your answer to the question, but it did not reach a run. Resume the run to continue.",
-                "answerRoutingFailed": "Saved, but it could not be sent to the run as the answer to the question. Check the question in the Inbox and answer there if it is still open.",
-                "answerTooLong": "Saved, but not sent as the answer to the question: it is longer than {limit} characters. Shorten it and send it again, or answer in the Inbox."
+                "runStarted": "実行を開始しました。",
+                "prOpened": "プルリクエスト #{number} を作成しました。",
+                "checksPassed": "チェックに合格しました。",
+                "checksFailed": "チェックに失敗しました: {names}。",
+                "checksFailedUnnamed": "チェックに失敗しました。",
+                "merged": "{branch} にマージしました。",
+                "mergedNoBranch": "マージしました。",
+                "buildStarted": "ビルド #{number} を開始しました。",
+                "buildStartedUnnumbered": "ビルドを開始しました。",
+                "buildSucceeded": "ビルド #{number} が成功しました。",
+                "buildSucceededUnnumbered": "ビルドが成功しました。",
+                "buildFailed": "ビルド #{number} が失敗しました: {reason}。",
+                "buildFailedUnnumbered": "ビルドが失敗しました: {reason}。",
+                "buildFailedNoReason": "ビルド #{number} が失敗しました。",
+                "buildFailedUnnumberedNoReason": "ビルドが失敗しました。",
+                "deploying": "デプロイ中です。",
+                "live": "{url} で公開中です。",
+                "liveNoUrl": "公開中です。",
+                "deployFailed": "デプロイに失敗しました: {outcome}。",
+                "followUpOpened": "フォローアップ {taskSlug} を作成しました。",
+                "closedWithoutDeploy": "デプロイせずに終了しました。",
+                "answerSent": "質問への回答として @{slug} に送信しました。",
+                "answerSentUnnamed": "質問への回答としてエージェントに送信しました。",
+                "answerRecorded": "質問への回答として記録しましたが、実行には届きませんでした。続けるには実行を再開してください。",
+                "answerRoutingFailed": "保存しましたが、質問への回答として実行に送信できませんでした。受信トレイで質問を確認し、まだ未回答の場合はそこで回答してください。",
+                "answerTooLong": "保存しましたが、{limit} 文字を超えているため、質問への回答としては送信されませんでした。短くしてもう一度送信するか、受信トレイで回答してください。"
             }
         },
         "skillsPage": {
@@ -3656,10 +3656,10 @@
                 "detachDialog": {
                     "title": "このワークを切り離しますか？",
                     "body": "{title} はこのミッションから削除されます。ワーク自体には一切影響しません — 参照が解除されるだけです。",
-                    "confirm": "ワークを切り離す",
+                    "confirm": "Work を切り離す",
                     "cancel": "キャンセル",
                     "detaching": "切り離しています…",
-                    "error": "ワークを切り離せませんでした"
+                    "error": "Work を切り離せませんでした"
                 },
                 "noWorksToAttach": "紐付けられる Work がまだありません。",
                 "relations": {
@@ -4134,7 +4134,7 @@
                 "shortcuts": {
                     "title": "キーボードショートカット",
                     "search": "ワークを検索",
-                    "newWork": "新しいワークを作成",
+                    "newWork": "新しい Work を作成",
                     "help": "ヘルプを開く",
                     "hint": "Mac では Cmd、Windows/Linux では Ctrl を使用",
                     "palette": "検索とコマンドを開く",
@@ -4291,7 +4291,7 @@
             "columns": {
                 "status": "ステータス",
                 "dateTime": "日時",
-                "work": "ワーク",
+                "work": "Work",
                 "type": "タイプ",
                 "summary": "概要"
             },
@@ -4306,9 +4306,9 @@
                     "appFork": "フォーク",
                     "appActions": "継承されたワークフロー",
                     "appUpstream": "上流リポジトリ",
-                    "workCreated": "ワーク作成",
-                    "workUpdated": "ワーク更新",
-                    "workDeleted": "ワーク削除",
+                    "workCreated": "Work 作成",
+                    "workUpdated": "Work 更新",
+                    "workDeleted": "Work 削除",
                     "pluginEnabled": "プラグイン有効",
                     "pluginDisabled": "プラグイン無効",
                     "pluginConfigured": "プラグイン設定",
@@ -4352,7 +4352,7 @@
                     "settingsUpdated": "設定更新",
                     "websiteSettingsUpdated": "ウェブサイト設定更新",
                     "promptsUpdated": "プロンプト更新",
-                    "worksConfigSync": "ワーク設定の同期",
+                    "worksConfigSync": "Works 設定の同期",
                     "providerConnected": "プロバイダー接続",
                     "relayTokenIssued": "リレートークン発行",
                     "chatConversation": "チャット会話",
@@ -4735,17 +4735,17 @@
             }
         },
         "works": {
-            "title": "ワーク",
+            "title": "Works",
             "subtitle": "AI 駆動のワークを管理・整理",
             "summary": {
-                "totalWorks": "ワーク合計",
+                "totalWorks": "Works 合計",
                 "generating": "生成中",
                 "totalItems": "アイテム合計"
             },
             "recent": "Works",
             "viewAll": "すべて表示 ({count})",
             "search": "ワークを検索...",
-            "create": "ワークを作成",
+            "create": "Work を作成",
             "showing": "{total} ワーク中 {current} を表示中",
             "searchFailed": "ワークの検索に失敗しました。もう一度お試しください。",
             "pagination": {
@@ -4755,7 +4755,7 @@
             "empty": {
                 "title": "まだワークはありません",
                 "description": "コンテンツの整理と表示を開始するために、最初の AI 駆動ワークを作成してください。",
-                "action": "最初のワークを作成",
+                "action": "最初の Work を作成",
                 "notFound": {
                     "title": "ワークが見つかりません",
                     "withSearch": "検索語を調整してみてください",
@@ -4789,7 +4789,7 @@
                     "cancelled": "キャンセル"
                 }
             },
-            "add": "Add"
+            "add": "追加"
         },
         "settings": {
             "title": "設定",
@@ -5002,7 +5002,7 @@
                     "invalidJson": "無効な JSON ファイルです",
                     "previewError": "インポートファイルの解析に失敗しました",
                     "summary": "インポート要約",
-                    "works": "ワーク",
+                    "works": "Works",
                     "items": "項目",
                     "userPlugins": "ユーザー プラグイン",
                     "version": "フォーマット バージョン",
@@ -5025,9 +5025,9 @@
                     "validationErrors": "検証エラー",
                     "resultSuccess": "インポートが正常に完了しました",
                     "resultFailed": "インポートに失敗しました",
-                    "worksCreated": "ワークが作成されました",
-                    "worksUpdated": "ワークが更新されました",
-                    "worksSkipped": "ワークがスキップされました",
+                    "worksCreated": "Works が作成されました",
+                    "worksUpdated": "Works が更新されました",
+                    "worksSkipped": "Works がスキップされました",
                     "pluginsImported": "プラグインがインポートされました",
                     "warnings": "警告",
                     "errors": "エラー"
@@ -6930,7 +6930,7 @@
         "stats": {
             "totalMissions": "ミッションの合計",
             "totalIdeas": "アイデアの合計",
-            "totalWorks": "ワークの合計",
+            "totalWorks": "Works の合計",
             "totalItems": "項目の合計",
             "activeWebsites": "アクティブなウェブサイト",
             "monthSpend": "今月の支出",
@@ -7057,8 +7057,8 @@
             }
         },
         "workList": {
-            "title": "ワーク",
-            "createButton": "ワークを作成"
+            "title": "Works",
+            "createButton": "Work を作成"
         },
         "workDetail": {
             "pause": {
@@ -7188,7 +7188,7 @@
             },
             "agentsDropdown": {
                 "trigger": "エージェント",
-                "heading": "この作業のエージェント",
+                "heading": "この Work のエージェント",
                 "emptyTitle": "まだエージェントがありません",
                 "emptySubtitle": "エージェントを作成してこの作業を自動化しましょう。",
                 "pause": "エージェントを一時停止",
@@ -7211,7 +7211,7 @@
                 "assignCancel": "キャンセル",
                 "assignedLabel": "割り当て済み",
                 "assignedHint": "この作業に割り当て済み — ここで作成されたものではありません",
-                "unassign": "この作業から外す",
+                "unassign": "この Work から外す",
                 "unassignedToast": "{name} をこの作業から外しました",
                 "unassignFailed": "エージェントを外せませんでした"
             },
@@ -7253,7 +7253,7 @@
                     "kb": "ナレッジベース",
                     "generator": "Work を 1 回またはスケジュールで生成",
                     "deploy": "Work をデプロイ",
-                    "tasks": "このワークのタスク",
+                    "tasks": "この Work のタスク",
                     "pullRequests": "このワークのリポジトリで開いているプルリクエストと、エージェントのレビュー",
                     "builds": "リポジトリからビルドされたコンテナイメージ"
                 },
@@ -7347,7 +7347,7 @@
                 "page": {
                     "title": "スケジュールされた更新",
                     "subtitle": "専用の間隔と障害処理で {name} の更新を自動化します。",
-                    "fallbackName": "このワーク",
+                    "fallbackName": "この Work",
                     "loadFailed": "スケジュール設定の読み込みに失敗しました。",
                     "providerCategories": {
                         "pipeline": "パイプライン",
@@ -7510,7 +7510,7 @@
                 "teamMembers": "チームメンバー",
                 "agents": "エージェント",
                 "openTasks": "未完了タスク",
-                "worksOwned": "ワーク",
+                "worksOwned": "Works",
                 "pageViews": "ページビュー",
                 "sessions": "セッション",
                 "conversions": "コンバージョン",
@@ -7688,7 +7688,7 @@
                 }
             },
             "info": {
-                "title": "ワーク情報",
+                "title": "Work 情報",
                 "yourRole": "あなたの役割",
                 "role": {
                     "owner": "オーナー",
@@ -7699,7 +7699,7 @@
                 "slug": "スラッグ",
                 "repositories": "リポジトリ",
                 "dataRepo": "データリポジトリ",
-                "websiteRepo": "ワークリポジトリ",
+                "websiteRepo": "Work リポジトリ",
                 "mainRepo": "{provider} リポジトリ",
                 "gitProvider": "Gitプロバイダー",
                 "organization": "組織",
@@ -7725,7 +7725,7 @@
                         "body": "データリポジトリから AI が生成した、読みやすく閲覧しやすいバージョンのワークです。{provider} に公開されますが、どこにもデプロイされることはありません。閲覧者は {provider} 上で直接読みます。awesome リストの場合は厳選された README がこれにあたり、その他の種類のワークでは同じコンテンツを Markdown で表現したものになります。生成は設定でオフにできます。"
                     },
                     "work": {
-                        "title": "ワークリポジトリ",
+                        "title": "Work リポジトリ",
                         "body": "ワークの主要な成果物です。プラットフォームがデータリポジトリを取得し、選択したワークテンプレートを適用して、このリポジトリを生成します。通常はデプロイ可能なウェブサイトやウェブアプリですが、テンプレートによってはモバイルアプリ、ドキュメントサイト、その他のプロジェクトになることもあります。デプロイされるのはこのリポジトリです。"
                     },
                     "ariaLabel": "このリポジトリとは？"
@@ -7754,8 +7754,8 @@
                 "title": "アクティビティフィード",
                 "subtitle": "このワークで起きていることのすべて",
                 "noActivity": "まだアクティビティなし",
-                "created": "ワーク作成",
-                "workCreated": "ワークが正常に作成されました",
+                "created": "Work 作成",
+                "workCreated": "Work が正常に作成されました",
                 "justNow": "たった今",
                 "empty": {
                     "title": "まだアクティビティがありません",
@@ -7808,7 +7808,7 @@
                 }
             },
             "items": {
-                "title": "ワーク項目",
+                "title": "Work 項目",
                 "subtitle": "ワークの項目を管理および整理",
                 "noItemsTitle": "まだ項目がありません",
                 "noItemsDescription": "ワークにまだ項目がありません。項目を生成してワークにコンテンツを追加してください。",
@@ -8098,6 +8098,97 @@
                     "saving": "保存中...",
                     "saveSuccess": "ソース検証設定が保存されました",
                     "saveFailed": "ソース検証設定の保存に失敗しました"
+                },
+                "import": {
+                    "button": "インポート",
+                    "title": "項目をインポート",
+                    "description": "CSV または Excel ファイルをアップロードしてください。インポートを確定するまで、何も書き込まれません。",
+                    "close": "閉じる",
+                    "dismiss": "非表示",
+                    "steps": {
+                        "upload": "アップロード",
+                        "mapping": "割り当て",
+                        "preview": "プレビュー",
+                        "confirm": "確認",
+                        "results": "結果"
+                    },
+                    "cancel": "キャンセル",
+                    "back": "戻る",
+                    "continue": "続ける",
+                    "confirmImport": "インポートを確定",
+                    "done": "完了",
+                    "errors": {
+                        "fileType": "ファイルは .csv、.xls、.xlsx のいずれかにしてください",
+                        "validate": "ファイルを確認できませんでした",
+                        "execute": "インポートを実行できませんでした",
+                        "sample": "サンプルをダウンロードできませんでした",
+                        "sampleReason": "サンプルをダウンロードできませんでした: {reason}",
+                        "request": "リクエストに失敗しました（{status}）"
+                    },
+                    "upload": {
+                        "checking": "ファイルを読み込んで確認しています…",
+                        "drop": "CSV または Excel ファイルをここにドラッグ",
+                        "or": "または",
+                        "browse": "ファイルを選択",
+                        "limit": "1 回のアップロードは最大 {count} 行です。CSV / XLSX / XLS のみ対応しています。",
+                        "sampleHint": "ひな形が必要ですか？",
+                        "sampleCsv": "CSV のサンプルをダウンロード",
+                        "sampleExcel": "Excel のサンプルをダウンロード",
+                        "downloadingCsv": "CSV をダウンロード中…",
+                        "downloadingExcel": "Excel をダウンロード中…"
+                    },
+                    "mapping": {
+                        "intro": "ファイルの各列を項目のフィールドに割り当ててください。必須: <code>name</code>、<code>description</code>、<code>source_url</code>、<code>category</code>（または <code>categories</code>）。",
+                        "fileColumn": "ファイルの列",
+                        "itemField": "項目のフィールド",
+                        "skip": "（スキップ）",
+                        "alreadyMapped": "割り当て済み"
+                    },
+                    "preview": {
+                        "total": "合計行数",
+                        "valid": "有効",
+                        "invalid": "無効",
+                        "duplicates": "重複",
+                        "note": "まだ何も書き込まれていません。インポートは次のステップで確定します。",
+                        "row": "行",
+                        "status": "ステータス",
+                        "problems": "エラー / 警告",
+                        "rowValid": "有効",
+                        "rowInvalid": "無効",
+                        "rowDuplicate": "重複",
+                        "duplicateOf": "既存の項目と重複",
+                        "firstRows": "全 {total} 行のうち最初の {shown} 行を表示しています。"
+                    },
+                    "confirm": {
+                        "intro": "インポートの準備ができました。重複と不足フィールドの扱いを選び、<strong>{action}</strong> をクリックしてください。",
+                        "duplicates": "重複の扱い",
+                        "skip": "重複をスキップ（推奨）",
+                        "update": "既存の項目を更新",
+                        "skipHint": "スキップする重複行: {count}",
+                        "updateHint": "上書きする既存の項目: {count}",
+                        "status": "新しい項目の既定ステータス",
+                        "pending": "保留中",
+                        "published": "公開済み",
+                        "statusHint": "ステータスが指定されていない行に適用されます。",
+                        "summary": "概要",
+                        "create": "作成する項目: <value>{count}</value>",
+                        "createOrUpdate": "作成または更新する項目: <value>{count}</value>",
+                        "invalidRows": "スキップする無効な行: <value>{count}</value>",
+                        "duplicateRows": "スキップする重複行: <value>{count}</value>",
+                        "commitNote": "データリポジトリにコミットが 1 件追加されます。自動承認がオフの場合は、代わりにプルリクエストが開かれます。"
+                    },
+                    "results": {
+                        "completed": "インポートが完了しました。",
+                        "created": "作成",
+                        "updated": "更新",
+                        "skipped": "スキップ",
+                        "errors": "エラー",
+                        "prOpened": "プルリクエスト #{number} を開きました",
+                        "prNote": "項目は、プルリクエストがマージされると表示されます。",
+                        "directCommit": "項目はメインブランチに直接コミットされました（自動承認がオンです）。",
+                        "rowErrors": "行ごとのエラー",
+                        "rowError": "<strong>{row} 行目:</strong> {message}"
+                    }
                 }
             },
             "generator": {
@@ -8120,7 +8211,7 @@
                 "loadingFormSchema": "フォーム構成を読み込み中...",
                 "failedToLoadFormSchema": "フォーム構成の読み込みに失敗しました",
                 "selectOption": "オプションを選択",
-                "workName": "ワーク名",
+                "workName": "Work 名",
                 "generationPrompt": "Worker プロンプト",
                 "modelOverride": "AI モデル上書き",
                 "modelOverridePlaceholder": "例: openai/gpt-6.1-sol または openrouter/openai/gpt-6.1-sol",
@@ -8136,13 +8227,13 @@
                 "startGeneration": "Work を開始",
                 "regenerateItems": "アイテムを再生成",
                 "updateItems": "生成を実行",
-                "recreateWork": "ワークを再作成",
+                "recreateWork": "Work を再作成",
                 "showAdvancedOptions": "詳細オプションを表示",
                 "hideAdvancedOptions": "詳細オプションを非表示",
                 "offTopicTitle": "このプロンプトは別のテーマのようです",
                 "offTopicDescription": "「{name}」の内容と合っていないようです。このままこのワークを更新するか、このプロンプトから新しいワークを作成できます。",
                 "offTopicUpdateAnyway": "このまま更新",
-                "offTopicCreateNew": "新しいワークを作成",
+                "offTopicCreateNew": "新しい Work を作成",
                 "cancel": "キャンセル",
                 "companyInformation": "会社情報",
                 "companyInfoDescription": "ブランドコンテンツ用のオプションの会社詳細",
@@ -8175,10 +8266,10 @@
                 "enableBadgeEvaluationDescription": "アイテムに品質バッジを評価して追加",
                 "captureScreenshots": "アイテムのスクリーンショットをキャプチャ",
                 "captureScreenshotsDescription": "生成中に各アイテムのスクリーンショットまたは商品画像を自動的にキャプチャ",
-                "websiteRepositoryCreationMethod": "ワーク リポジトリ作成方法",
+                "websiteRepositoryCreationMethod": "Work リポジトリ作成方法",
                 "methodDuplicate": "複製",
                 "methodFork": "フォーク",
-                "workNamePlaceholder": "ワーク名を入力",
+                "workNamePlaceholder": "Work 名を入力",
                 "methodCreateFromTemplate": "テンプレートから作成",
                 "aiProcessingConfiguration": "AI 処理構成",
                 "maxSearchQueries": "最大検索クエリ数",
@@ -8233,7 +8324,7 @@
                 "aiProviderDescription": "コンテンツ生成と抽出のための AI モデルプロバイダ",
                 "contentExtractorProvider": "コンテンツ抽出",
                 "contentExtractorProviderDescription": "ウェブページからコンテンツを抽出するプロバイダ",
-                "useWorkDefault": "ワーク既定を使用",
+                "useWorkDefault": "Work の既定を使用",
                 "default": "既定",
                 "notConfigured": "未設定",
                 "notConfiguredTooltip": "このプロバイダは設定が必要です。Settings → Plugins を訪れて設定してください。",
@@ -8702,7 +8793,7 @@
                         "model": "モデル",
                         "schedule": "スケジュール",
                         "providers": "プロバイダー",
-                        "websiteRepo": "ワークリポジトリ"
+                        "websiteRepo": "Work リポジトリ"
                     },
                     "sourceTypes": {
                         "dataRepo": "データリポジトリ",
@@ -8723,7 +8814,7 @@
                     "saveFailed": "保存できませんでした。もう一度お試しください。"
                 },
                 "generalTitle": "一般設定",
-                "workName": "ワーク名",
+                "workName": "Work 名",
                 "description": "説明",
                 "organizationRepository": "組織リポジトリ",
                 "organizationHelp": "個人アカウントではなく組織の下にリポジトリを作成",
@@ -8747,17 +8838,17 @@
                 "deleteDataRepositoryDescription": "GitHub から JSON データ リポジトリを削除",
                 "deleteMarkdownRepository": "Markdown リポジトリを削除",
                 "deleteMarkdownRepositoryDescription": "README を含む Markdown リポジトリを削除",
-                "deleteWebsiteRepository": "ワーク リポジトリを削除",
+                "deleteWebsiteRepository": "Work リポジトリを削除",
                 "deleteWebsiteRepositoryDescription": "デプロイされたワーク リポジトリを削除",
                 "deleteConfirm": "本当に削除しますか？",
                 "deleteConfirmDetail": "この操作は元に戻せません。ワークと選択したリポジトリが永久に削除されます。",
                 "confirmWorkName": "削除確認のためワーク名を入力",
                 "confirmWorkNameDescription": "削除を確認するには「{name}」と入力してください",
                 "deleteNameMismatch": "ワーク名が一致しません",
-                "deleteButton": "ワークを削除",
+                "deleteButton": "Work を削除",
                 "deleteConfirmButton": "はい、削除",
-                "deleteSuccess": "ワークが正常に削除されました",
-                "deleteFailed": "ワークの削除に失敗しました",
+                "deleteSuccess": "Work が正常に削除されました",
+                "deleteFailed": "Work の削除に失敗しました",
                 "yesDelete": "はい、削除",
                 "cancel": "キャンセル",
                 "saveChanges": "変更を保存",
@@ -8869,7 +8960,7 @@
                         "siteName": {
                             "title": "サイト ID",
                             "label": "サイト名",
-                            "placeholder": "マイ ワーク",
+                            "placeholder": "マイ Work",
                             "helper": "ウェブサイト ヘッダーとブラウザ タブに表示される名前"
                         },
                         "siteUrl": {
@@ -9256,6 +9347,19 @@
                         "tooLong": "識別子は最大 {max} 文字です。",
                         "tooMany": "種類ごとの識別子は最大 {max} 個です。"
                     }
+                },
+                "itemImportExport": {
+                    "title": "項目のインポートとエクスポート",
+                    "description": "CSV または Excel で項目を一括インポート、エクスポートします。",
+                    "intro": "どちらも既定ではオフです。オンにすると、項目ページにエクスポートメニューとインポートウィザードが表示されます。",
+                    "exportLabel": "項目のエクスポートを有効にする",
+                    "importLabel": "項目のインポートを有効にする",
+                    "maxRows": "1 回のインポートの最大行数",
+                    "maxRowsHelp": "上限は {max}、既定値は {standard} です。上限を超えるファイルは、書き込みの前に拒否されます。",
+                    "save": "設定を保存",
+                    "saved": "インポートとエクスポートの設定を保存しました",
+                    "saveFailed": "設定を保存できませんでした",
+                    "loadFailed": "インポートとエクスポートの設定を読み込めませんでした"
                 }
             },
             "deploy": {
@@ -9290,7 +9394,7 @@
                 },
                 "form": {
                     "deployment": {
-                        "title": "ワークをデプロイ",
+                        "title": "Work をデプロイ",
                         "description": "ワークリポジトリをデプロイします。",
                         "deployButton": "{provider} にデプロイ",
                         "unknownProvider": "プロバイダー",
@@ -9307,9 +9411,9 @@
                         }
                     },
                     "updateRepository": {
-                        "title": "ワークリポジトリを更新",
+                        "title": "Work リポジトリを更新",
                         "description": "テンプレートからの最新の変更を",
-                        "websiteRepository": "ワークリポジトリに同期",
+                        "websiteRepository": "Work リポジトリに同期",
                         "updateButton": "リポジトリを更新",
                         "updatingButton": "更新中..."
                     },
@@ -9331,7 +9435,7 @@
                     "websiteTemplate": {
                         "title": "自動テンプレート更新",
                         "description": "ワークを最新のテンプレート変更と自動的に同期します。",
-                        "selectorLabel": "ワークテンプレート",
+                        "selectorLabel": "Work テンプレート",
                         "currentTemplateLabel": "現在のテンプレート",
                         "unknownTemplate": "継承されたデフォルト",
                         "currentHelperText": "選択されたテンプレートは、ワークリポジトリの初期化と更新方法を制御します。",
@@ -9364,7 +9468,7 @@
                         "title": "デプロイ前に設定",
                         "description": "デプロイ前にウェブサイト設定を確認・カスタマイズします",
                         "siteName": "サイト名",
-                        "siteNamePlaceholder": "マイワーク",
+                        "siteNamePlaceholder": "マイ Work",
                         "siteNameHelper": "ウェブサイトに表示される名前（デフォルト: Acme）",
                         "tabGeneral": "全般",
                         "tabHeader": "ヘッダー",
@@ -11062,78 +11166,78 @@
             }
         },
         "newPage": {
-            "title": "+ New",
-            "subtitle": "Tell us what you want to build. Pick a chip to bias toward a specific kind, or use one of the cards below for the per-mode flow.",
-            "promptLabel": "What do you want to build?",
-            "promptPlaceholder": "Describe what you want — e.g. \"A weekly curated list of new AI coding agents\" or \"Landing page for my SaaS launch\".",
-            "chipLabel": "Pick a kind",
+            "title": "新しく始める",
+            "subtitle": "作りたいものを教えてください。下で種類を選ぶと、その種類に寄せた結果になります。",
+            "promptLabel": "何を作りたいですか？",
+            "promptPlaceholder": "作りたいものを説明してください。例:「新しい AI コーディングエージェントを毎週厳選したリスト」や「SaaS ローンチ用のランディングページ」。",
+            "chipLabel": "種類を選択",
             "chips": {
-                "mission": "Mission",
-                "idea": "Idea",
-                "website": "Website",
-                "landing-page": "Landing Page",
-                "blog": "Blog",
-                "directory": "Directory",
-                "awesome-repo": "Awesome Repo",
-                "knowledge-base": "Knowledge Base",
+                "mission": "ミッション",
+                "idea": "アイデア",
+                "website": "ウェブサイト",
+                "landing-page": "ランディングページ",
+                "blog": "ブログ",
+                "directory": "ディレクトリ",
+                "awesome-repo": "Awesome リポジトリ",
+                "knowledge-base": "ナレッジベース",
                 "repo": "リポジトリ",
-                "company": "Company",
-                "agent": "Agent",
-                "task": "Task",
-                "app": "App",
-                "store": "Store"
+                "company": "会社",
+                "agent": "エージェント",
+                "task": "タスク",
+                "app": "アプリ",
+                "store": "ストア"
             },
             "chipDescriptions": {
-                "mission": "An ongoing Goal the agent keeps working on — generates Ideas on a schedule or one-shot.",
-                "idea": "A one-shot brief the agent turns into a Work plan you can build.",
-                "agent": "An AI teammate that acts across Missions, Works, or your whole Workspace.",
-                "task": "A trackable item assigned to a person or an Agent.",
-                "website": "A multi-page site for a business, service, or brand — generated content + code.",
-                "landing-page": "A focused one-pager — waitlists, product launches, webinar signups, lead capture.",
-                "blog": "A blog with categories, RSS, code highlighting, and SEO-ready content.",
-                "directory": "A curated directory site with search, filters, and structured item data.",
-                "awesome-repo": "An awesome-list repo — markdown index, categorized links, and refreshable metadata.",
-                "knowledge-base": "A help center of how-to guides and reference articles, grouped in sections.",
+                "mission": "エージェントが継続的に取り組むゴールです。スケジュールに沿って、または単発でアイデアを生成します。",
+                "idea": "エージェントが、あなたがビルドできる Work の計画に仕上げる単発の依頼です。",
+                "agent": "ミッション、Works、またはワークスペース全体で動作する AI チームメイトです。",
+                "task": "人またはエージェントに割り当てて追跡できる項目です。",
+                "website": "企業、サービス、ブランド向けの複数ページのサイトです。コンテンツとコードが生成されます。",
+                "landing-page": "目的を絞った 1 ページのサイトです。ウェイトリスト、製品のローンチ、ウェビナーの申し込み、リード獲得に適しています。",
+                "blog": "カテゴリ、RSS、コードハイライト、SEO に対応したコンテンツを備えたブログです。",
+                "directory": "検索、フィルター、構造化された項目データを備えた、厳選されたディレクトリサイトです。",
+                "awesome-repo": "awesome リストのリポジトリです。Markdown の索引、カテゴリ別のリンク、更新可能なメタデータを備えています。",
+                "knowledge-base": "使い方ガイドとリファレンス記事をセクションごとにまとめたヘルプセンターです。",
                 "repo": "既存のコードリポジトリを Work として登録 — タスク、ゴール、フリート実行がそこに紐づきます。生成もデプロイも行われません。",
-                "company": "Register a new entity. Becomes an Organization in your account.",
+                "company": "新しい法人を登録します。アカウント内の組織になります。",
                 "app": "任意の GitHub リポジトリを実行し、進化させます。リンクまたはフォークして、実行場所を選びます。",
-                "store": "A product catalog — products with prices, categories, and tags, each linking to its own page. No checkout yet."
+                "store": "商品カタログです。商品には価格、カテゴリ、タグがあり、それぞれ専用ページにリンクします。購入手続きにはまだ対応していません。"
             },
-            "submit": "Create",
-            "or": "or",
+            "submit": "作成",
+            "or": "または",
             "hints": {
                 "pickChip": "Pick a chip above to enable Create.",
-                "minLength": "Add a description (at least 10 characters) to enable Create."
+                "minLength": "開始するには説明を追加してください (10 文字以上)。"
             },
             "toasts": {
-                "missionCreated": "Mission created",
-                "ideaCreated": "Idea added",
-                "submitError": "Couldn't create. Please try again.",
-                "agentDraft": "Opening Agent setup — finish to create.",
-                "taskDraft": "Opening Task setup — finish to create."
+                "missionCreated": "ミッションを作成しました",
+                "ideaCreated": "アイデアを追加しました",
+                "submitError": "作成できませんでした。もう一度お試しください。",
+                "agentDraft": "エージェントの設定を開いています。完了すると作成されます。",
+                "taskDraft": "タスクの設定を開いています。完了すると作成されます。"
             },
             "cards": {
                 "ai": {
-                    "title": "Create Work with AI",
-                    "subtitle": "Describe what you want and let the agent prepare an approval-ready plan.",
-                    "cta": "Get started"
+                    "title": "AI で Work を作成",
+                    "subtitle": "作りたいものを説明すると、エージェントが承認できる状態の計画を用意します。",
+                    "cta": "開始"
                 },
                 "manual": {
-                    "title": "Create Work Manually",
-                    "subtitle": "Configure every step yourself — provider, template, items, and deploy.",
-                    "cta": "Configure now"
+                    "title": "Work を手動で作成",
+                    "subtitle": "プロバイダー、テンプレート、アイテム、デプロイまで、すべての手順を自分で設定します。",
+                    "cta": "今すぐ設定"
                 },
                 "import": {
-                    "title": "Import Existing Work",
-                    "subtitle": "Bring in a Work you already have — repo, items, and provider settings.",
-                    "cta": "Import now"
+                    "title": "既存の Work をインポート",
+                    "subtitle": "お持ちの Work を、リポジトリ、アイテム、プロバイダー設定ごと取り込みます。",
+                    "cta": "今すぐインポート"
                 }
             },
-            "submitTitle": "Create"
+            "submitTitle": "作成"
         },
         "workCreation": {
-            "title": "新しいワークを作成",
-            "subtitle": "ワークを作成する方法を選択してください",
+            "title": "新しい Work",
+            "subtitle": "作りたいものを説明するか、手動設定に進むか、既存のリポジトリをインポートしてください。",
             "backToOptions": "オプションに戻る",
             "sidebar": {
                 "selectedProvider": "Git プロバイダー",
@@ -11141,7 +11245,7 @@
             },
             "deployProvider": {
                 "title": "デプロイ プロバイダー",
-                "description": "ワークをデプロイする場所を選択",
+                "description": "Work をデプロイする場所を選択",
                 "noProviders": "利用可能なデプロイ プロバイダーがありません",
                 "notConfigured": "未設定",
                 "configured": "デプロイ準備完了",
@@ -11156,30 +11260,30 @@
                 "personalHelp": "リポジトリはあなたの個人 GitHub アカウントの下に作成されます",
                 "organizationHelp": "リポジトリは {org} 組織の下に作成されます",
                 "connectRequired": "サイドバーで Git プロバイダーを接続して、リポジトリを作成する場所を選択してください。",
-                "managedByEverWorks": "The repository will be created in the managed Ever Works GitHub organization."
+                "managedByEverWorks": "リポジトリは、Ever Works が管理する GitHub 組織に作成されます。"
             },
             "ai": {
                 "title": "AI で作成",
-                "subtitle": "ワークのアイデアを自然言語で記述し、AI にセットアップを任せましょう",
+                "subtitle": "Work を自然言語で記述し、セットアップを AI に任せましょう",
                 "getStarted": "開始",
-                "formTitle": "AI でワークを作成",
-                "formSubtitle": "ワークのアイデアを記述し、AI にセットアップと初期コンテンツ生成を任せましょう",
-                "workNameLabel": "ワーク名",
+                "formTitle": "新しい Work：AI で作成",
+                "formSubtitle": "Work を記述し、セットアップと初期コンテンツ生成を AI に任せましょう",
+                "workNameLabel": "Work 名",
                 "workNamePlaceholder": "例: Awesome AI Tools",
                 "workNameHelp": "空のままにすると AI が名前を提案します",
-                "promptLabel": "ワークを記述",
+                "promptLabel": "Work を記述",
                 "slugChecking": "利用可否を確認中…",
                 "slugAvailable": "{slug} は利用可能です",
-                "slugTakenName": "{slug} はすでにワークに存在します",
+                "slugTakenName": "{slug} はすでにあなたの Works に存在します",
                 "slugUseSuggestion": "{suggestion} を使用",
                 "slugCheckError": "利用可否を確認できませんでした — そのまま続行できます",
                 "githubRequired": "まず GitHub アカウントを接続してください。",
-                "promptPlaceholder": "作成したいワークの種類、含めるべきアイテム、特定の要件などを記述...",
+                "promptPlaceholder": "作成したい Work の種類、含めるべきアイテム、特定の要件などを記述...",
                 "inspirationText": "インスピレーションが必要ですか？ これらのいずれかを試してみてください：",
                 "examplePrompts": {
                     "0": {
                         "name": "AI 開発者ツール",
-                        "prompt": "開発者向け最高の AI ツールのワークを作成"
+                        "prompt": "開発者向けの最高の AI ツールをまとめた Work を作成"
                     },
                     "1": {
                         "name": "React コンポーネント ハブ",
@@ -11187,7 +11291,7 @@
                     },
                     "2": {
                         "name": "リモートチームツール",
-                        "prompt": "リモートチーム向け生産性アプリのワークを生成"
+                        "prompt": "リモートチーム向けの生産性アプリをまとめた Work を作成"
                     },
                     "3": {
                         "name": "サステナブルファッション",
@@ -11203,7 +11307,7 @@
                     },
                     "6": {
                         "name": "インディーメーカー向けツール",
-                        "prompt": "インディーメーカーや個人創業者向けのツールとサービスをまとめたワークを作成"
+                        "prompt": "インディーメーカーや個人創業者向けのツールとサービスをまとめた Work を作成"
                     },
                     "7": {
                         "name": "デザインインスピレーション",
@@ -11218,25 +11322,25 @@
                     "3": "適切なドキュメント付き GitHub リポジトリを設定"
                 },
                 "generateButton": "AI で生成",
-                "generatingButton": "ワークを生成中...",
+                "generatingButton": "Work を生成中...",
                 "cancelButton": "キャンセル",
                 "noteTitle": "注意：",
-                "noteText": "AI 生成はリクエストの複雑さにより通常 2-5 分かかります。ワークが準備でき次第通知されます。",
+                "noteText": "AI 生成はリクエストの複雑さにより通常 2-5 分かかります。Work の準備ができ次第通知されます。",
                 "errors": {
-                    "promptRequired": "作成したいワークの種類を記述してください",
+                    "promptRequired": "作成したい Work の種類を記述してください",
                     "unconfiguredProviders": "{providers} が未設定です。生成前に設定 → プラグインを訪れて設定してください。",
-                    "nameRequired": "ワーク名が必要です",
-                    "slugRequired": "ワーク スラグが必要です",
-                    "slugTaken": "このスラッグはすでにワークに存在します。別のものを選んでください。",
+                    "nameRequired": "Work 名が必要です",
+                    "slugRequired": "Work スラッグが必要です",
+                    "slugTaken": "このスラッグはすでにあなたの Works に存在します。別のものを選んでください。",
                     "slugTooLong": "スラッグは最大 {max} 文字です。短くしてください。",
-                    "descriptionRequired": "ワーク説明が必要です",
+                    "descriptionRequired": "Work の説明が必要です",
                     "githubRequired": "まず GitHub アカウントを接続してください。",
-                    "createFailed": "ワーク作成に失敗しました"
+                    "createFailed": "Work の作成に失敗しました"
                 },
                 "success": {
-                    "started": "ワーク作成を開始しました！",
+                    "started": "Work を作成しました。コンテンツを生成中…",
                     "generating": "AI がコンテンツを生成中です。数分かかる場合があります...",
-                    "created": "ワークが正常に作成されました！"
+                    "created": "Work が正常に作成されました！"
                 },
                 "advancedSettings": "詳細設定",
                 "advancedSubtitle": "組織とリポジトリ設定を構成",
@@ -11244,10 +11348,10 @@
                 "organizationHelp": "個人アカウントではなく組織の下にリポジトリを作成",
                 "organizationNameLabel": "組織名",
                 "organizationNamePlaceholder": "組織名を入力",
-                "websiteTemplateHelperText": "ワークリポジトリが最初に作成されるときに使用されるワークテンプレートを選択してください。",
-                "slugLabel": "Work Slug",
+                "websiteTemplateHelperText": "Work リポジトリが最初に作成されるときに使用される Work テンプレートを選択してください。",
+                "slugLabel": "Work スラッグ",
                 "slugPlaceholder": "awesome-ai-tools",
-                "slugHelp": "URL-friendly identifier. Auto-generated from the name — edit to override."
+                "slugHelp": "URL に使える識別子。名前から自動生成されます。編集して上書きできます。"
             },
             "repo": {
                 "formTitle": "新しい Work — リポジトリ",
@@ -11271,18 +11375,18 @@
             },
             "manual": {
                 "title": "手動で作成",
-                "subtitle": "すべての設定とオプションを完全に制御してワークを設定",
+                "subtitle": "すべての設定とオプションを完全に制御して Work を設定",
                 "configureNow": "今すぐ設定",
-                "formTitle": "手動でワークを作成",
-                "formSubtitle": "すべての設定を完全に制御してワークを設定",
+                "formTitle": "新しい Work：手動設定",
+                "formSubtitle": "すべての設定を完全に制御して Work を設定",
                 "proposalBanner": {
-                    "title": "Pre-filled from an AI suggestion.",
-                    "subtitle": "Tweak anything before creating."
+                    "title": "AI の提案をもとに入力済みです。",
+                    "subtitle": "作成する前に、どこでも自由に調整できます。"
                 },
                 "basicInfo": "基本情報",
-                "nameLabel": "ワーク名 *",
+                "nameLabel": "Work 名 *",
                 "namePlaceholder": "例: Awesome AI Tools",
-                "slugLabel": "ワーク スラグ *",
+                "slugLabel": "Work スラッグ *",
                 "slugPlaceholder": "awesome-ai-tools",
                 "githubRequired": "まず GitHub アカウントを接続してください。",
                 "slugHelp": "URL フレンドリーな識別子（小文字、数字、ハイフンのみ）",
@@ -11291,35 +11395,35 @@
                 "advancedSettings": "詳細設定",
                 "advancedSubtitle": "組織、カスタムヘッダーなど",
                 "organizationLabel": "組織の下に作成",
-                "organizationHelp": "このワークを個人アカウントではなく GitHub 組織の下に作成",
+                "organizationHelp": "この Work を個人アカウントではなく GitHub 組織の下に作成",
                 "organizationNameLabel": "組織名",
                 "organizationNamePlaceholder": "my-organization",
-                "websiteTemplateHelperText": "ワークリポジトリが最初に作成されるときに使用されるワークテンプレートを選択してください。",
+                "websiteTemplateHelperText": "Work リポジトリが最初に作成されるときに使用される Work テンプレートを選択してください。",
                 "headerLabel": "カスタム README ヘッダー",
                 "headerPlaceholder": "README ファイルの上部にカスタムコンテンツを追加",
                 "headerOverwrite": "デフォルトヘッダーを完全に置き換え",
                 "footerLabel": "カスタム README フッター",
                 "footerPlaceholder": "README ファイルの下部にカスタムコンテンツを追加",
                 "footerOverwrite": "デフォルトフッターを完全に置き換え",
-                "createButton": "ワークを作成",
-                "creatingButton": "ワークを作成中...",
+                "createButton": "新しい Work",
+                "creatingButton": "Work を作成中...",
                 "cancelButton": "キャンセル",
-                "nameRequired": "ワーク名が必要です",
-                "slugRequired": "ワーク スラグが必要です",
-                "descriptionRequired": "ワーク説明が必要です",
-                "createFailed": "ワーク作成に失敗しました",
+                "nameRequired": "Work 名が必要です",
+                "slugRequired": "Work スラッグが必要です",
+                "descriptionRequired": "Work の説明が必要です",
+                "createFailed": "Work の作成に失敗しました",
                 "success": {
-                    "created": "ワークが正常に作成されました！"
+                    "created": "Work が正常に作成されました！"
                 }
             },
             "import": {
                 "title": "既存をインポート",
-                "subtitle": "既存の GitHub リポジトリからワークをインポート",
+                "subtitle": "既存の GitHub リポジトリから Work をインポート",
                 "importNow": "今すぐインポート",
                 "aiProviderSettings": "AI プロバイダー",
                 "aiProviderSettingsDescription": "README 解析に使用する AI プロバイダーを選択",
-                "formTitle": "GitHub からワークをインポート",
-                "formSubtitle": "既存の GitHub リポジトリからアイテムをインポートしてワークを作成",
+                "formTitle": "GitHub から Work をインポート",
+                "formSubtitle": "既存の GitHub リポジトリからアイテムをインポートして Work を作成",
                 "sync": {
                     "title": "同期を維持",
                     "description": "ソースリポジトリから自動的に更新を取得。"
@@ -11372,13 +11476,13 @@
                     "schedule": "スケジュール: {cadence}",
                     "providers": "プロバイダー: {providers}"
                 },
-                "nameLabel": "ワーク名",
-                "namePlaceholder": "例: マイ Awesome ワーク",
+                "nameLabel": "Work 名",
+                "namePlaceholder": "例: マイ Awesome Work",
                 "advancedSettings": "詳細設定",
                 "advancedSubtitle": "組織とリポジトリ設定を構成",
                 "attribution": {
                     "title": "ソース帰属：",
-                    "text": "このワークは {url} をソースとして参照します"
+                    "text": "この Work は {url} をソースとして参照します"
                 },
                 "research": {
                     "title": "インポート＆リサーチ モード",
@@ -11401,25 +11505,25 @@
                     "importingButton": "リサーチパイプラインを開始中...",
                     "mainRepository": {
                         "title": "GitHub リポジトリ",
-                        "description": "Choose whether Ever Works should create a generated README repository or keep the source README repository as the main reference.",
+                        "description": "Ever Works が生成した README リポジトリを作成するか、元の README リポジトリを主な参照先として使い続けるかを選択してください。",
                         "clone": {
-                            "title": "Clone / recreate",
-                            "description": "このワーク用に、生成された新しい README リポジトリを作成します。データリポジトリとワークリポジトリは引き続き作成されます。"
+                            "title": "クローン / 再作成",
+                            "description": "この Work 用に、生成された新しい README リポジトリを作成します。データリポジトリと Work リポジトリは引き続き作成されます。"
                         },
                         "reuse": {
-                            "title": "Reuse source README",
+                            "title": "元の README を再利用",
                             "description": "生成された README リポジトリを作成しません。GitHub リポジトリのリンクは、ソースの README リポジトリを指します。"
                         }
                     }
                 },
                 "analyzeButton": "リポジトリを解析",
-                "importButton": "ワークをインポート",
+                "importButton": "Work をインポート",
                 "importingButton": "インポート中...",
                 "backButton": "戻る",
                 "cancelButton": "キャンセル",
                 "importing": {
-                    "title": "ワークをインポート中",
-                    "subtitle": "ソースリポジトリからワークを設定中..."
+                    "title": "Work をインポート中",
+                    "subtitle": "ソースリポジトリから Work を設定中..."
                 },
                 "repositorySelector": {
                     "title": "リポジトリを選択",
@@ -11469,7 +11573,7 @@
                     "descriptionReady": "すべてのリポジトリが見つかりました。リンク準備完了。",
                     "dataRepo": "データ リポジトリ",
                     "markdownRepo": "Markdown リポジトリ",
-                    "websiteRepo": "ワーク リポジトリ",
+                    "websiteRepo": "Work リポジトリ",
                     "found": "見つかりました",
                     "notFound": "見つかりませんでした",
                     "cancel": "キャンセル",
@@ -11486,17 +11590,17 @@
                     "unsupportedFormat": "このリポジトリ形式はサポートされていません。データ リポジトリまたは Awesome リスト形式を使用してください。",
                     "analyzeFailed": "リポジトリの解析に失敗しました",
                     "analyzeForLinkingFailed": "リンク用解析に失敗しました",
-                    "nameRequired": "ワーク名が必要です",
+                    "nameRequired": "Work 名が必要です",
                     "noAnalysis": "まずリポジトリを解析してください",
                     "githubRequired": "まず GitHub アカウントを接続してください",
                     "providerRequired": "まず Git プロバイダーを選択してください",
-                    "importFailed": "ワークインポートに失敗しました",
-                    "linkFailed": "ワークリンクに失敗しました",
+                    "importFailed": "Work のインポートに失敗しました",
+                    "linkFailed": "Work のリンクに失敗しました",
                     "providerNotConfigured": "{provider} が未設定です。インポート前に設定 → プラグインを訪れて設定してください。"
                 },
                 "success": {
-                    "started": "インポートを開始しました！ワークにリダイレクト中...",
-                    "linked": "ワークを正常にリンクしました"
+                    "started": "インポートを開始しました！Work にリダイレクト中...",
+                    "linked": "Work を正常にリンクしました"
                 },
                 "slugConflict": {
                     "title": "リポジトリ名競合",
@@ -11504,65 +11608,65 @@
                     "useSuggestion": "代わりに「{slug}」を使用"
                 }
             },
-            "promptLabel": "What kind of Work do you want to build?",
-            "or": "or",
+            "promptLabel": "どのような Work を作りたいですか？",
+            "or": "または",
             "kinds": {
-                "website": "Website",
-                "landing-page": "Landing Page",
-                "blog": "Blog",
-                "directory": "Directory",
-                "awesome-repo": "Awesome Repo",
-                "knowledge-base": "Knowledge Base",
+                "website": "ウェブサイト",
+                "landing-page": "ランディングページ",
+                "blog": "ブログ",
+                "directory": "ディレクトリ",
+                "awesome-repo": "Awesome リポジトリ",
+                "knowledge-base": "ナレッジベース",
                 "repo": "リポジトリ",
-                "app": "App",
-                "store": "Store"
+                "app": "アプリ",
+                "store": "ストア"
             },
             "kindDescriptions": {
-                "website": "A multi-page site for a business, service, or brand — generated content + code.",
-                "landing-page": "A focused one-pager — waitlists, product launches, webinar signups, lead capture.",
-                "blog": "A blog with categories, RSS, code highlighting, and SEO-ready content.",
-                "directory": "A curated directory site with search, filters, and structured item data.",
-                "awesome-repo": "An awesome-list repo — markdown index, categorized links, and refreshable metadata.",
-                "knowledge-base": "A help center of how-to guides and reference articles, grouped in sections.",
+                "website": "企業、サービス、ブランド向けの複数ページのサイトです。コンテンツとコードが生成されます。",
+                "landing-page": "目的を絞った 1 ページのサイトです。ウェイトリスト、製品のローンチ、ウェビナーの申し込み、リード獲得に適しています。",
+                "blog": "カテゴリ、RSS、コードハイライト、SEO に対応したコンテンツを備えたブログです。",
+                "directory": "検索、フィルター、構造化された項目データを備えた、厳選されたディレクトリサイトです。",
+                "awesome-repo": "awesome リストのリポジトリです。Markdown の索引、カテゴリ別のリンク、更新可能なメタデータを備えています。",
+                "knowledge-base": "使い方ガイドとリファレンス記事をセクションごとにまとめたヘルプセンターです。",
                 "repo": "既存のコードリポジトリを Work として登録 — タスク、ゴール、フリート実行がそこに紐づきます。生成もデプロイも行われません。",
                 "app": "任意の GitHub リポジトリを実行し、進化させます。リンクまたはフォークして、実行場所を選びます。",
-                "store": "A product catalog — products with prices, categories, and tags, each linking to its own page. No checkout yet."
+                "store": "商品カタログです。商品には価格、カテゴリ、タグがあり、それぞれ専用ページにリンクします。購入手続きにはまだ対応していません。"
             },
             "promptHints": {
-                "minLength": "Add a description (at least 10 characters) to start.",
-                "submitTitle": "Create with AI"
+                "minLength": "開始するには説明を追加してください (10 文字以上)。",
+                "submitTitle": "AI で作成"
             },
             "buttons": {
-                "manual": "Create Work Manually",
-                "import": "Import Existing Work"
+                "manual": "Work を手動で作成",
+                "import": "既存の Work をインポート"
             },
             "campaign": {
-                "chip": "Start a campaign",
-                "title": "Start a campaign",
-                "subtitle": "Describe the campaign and we provision the whole go-to-market setup: a campaign Work, a goal for the objective, the prebuilt go-to-market agents, and tasks for the first pipeline stages.",
-                "nameLabel": "Campaign name",
-                "namePlaceholder": "Q3 developer launch",
-                "objectiveLabel": "Objective",
-                "objectivePlaceholder": "Book 25 qualified demos with platform engineering teams",
-                "targetLabel": "Target (optional)",
+                "chip": "キャンペーンを開始",
+                "title": "キャンペーンを開始",
+                "subtitle": "キャンペーンの内容を説明すると、市場投入 (GTM) に必要な一式を用意します。キャンペーンの Work、目的に対するゴール、構築済みの GTM エージェント、パイプラインの最初のステージのタスクが含まれます。",
+                "nameLabel": "キャンペーン名",
+                "namePlaceholder": "第 3 四半期の開発者向けローンチ",
+                "objectiveLabel": "目的",
+                "objectivePlaceholder": "プラットフォームエンジニアリングチームとの有望なデモを 25 件予約する",
+                "targetLabel": "目標値 (任意)",
                 "targetValuePlaceholder": "25",
-                "targetUnitPlaceholder": "demos",
-                "channelsLabel": "Channels (optional)",
-                "channelsPlaceholder": "email, linkedin, newsletter",
-                "channelsHelper": "Comma-separated. Recorded as labels on the seeded pipeline tasks.",
-                "submit": "Start campaign",
-                "submitting": "Provisioning your campaign…",
-                "success": "Campaign \"{name}\" is ready",
-                "failed": "Could not start the campaign",
+                "targetUnitPlaceholder": "デモ",
+                "channelsLabel": "チャネル (任意)",
+                "channelsPlaceholder": "メール, linkedin, ニュースレター",
+                "channelsHelper": "カンマ区切りで入力します。最初に作成されるパイプラインのタスクにラベルとして記録されます。",
+                "submit": "キャンペーンを開始",
+                "submitting": "キャンペーンを準備中…",
+                "success": "キャンペーン「{name}」の準備ができました",
+                "failed": "キャンペーンを開始できませんでした",
                 "provisions": {
-                    "title": "What this provisions",
-                    "work": "A Work of kind campaign",
-                    "goal": "A goal capturing the objective",
-                    "agents": "The prebuilt go-to-market agents",
-                    "tasks": "Tasks for the first pipeline stages",
-                    "pipeline": "The go-to-market pipeline as this Work's pipeline preference"
+                    "title": "用意されるもの",
+                    "work": "キャンペーン型の Work",
+                    "goal": "目的を反映したゴール",
+                    "agents": "構築済みの GTM エージェント",
+                    "tasks": "パイプラインの最初のステージのタスク",
+                    "pipeline": "この Work のパイプライン設定としての GTM パイプライン"
                 },
-                "pipelineNotPinned": "The go-to-market pipeline could not be pinned to this Work; runs will auto-detect a pipeline instead."
+                "pipelineNotPinned": "GTM パイプラインをこの Work に固定できませんでした。代わりに、実行時にパイプラインが自動検出されます。"
             },
             "app": {
                 "composerPlaceholder": "例: 「https://github.com/owner/repo — 自分用のコピーがほしいオープンソースのアプリ」",
@@ -11633,6 +11737,10 @@
                 "promptHint": "{name} Blueprint がこれらの値を求めています。後から設定で変更できます。",
                 "promptRequired": "必須",
                 "promptsIncomplete": "まずアプリに必要な値を入力してください。",
+                "handoff": {
+                    "blueprintNotFound": "Ever Platform で選択したアプリは、ここの App カタログにありません。下からアプリを選ぶか、リポジトリを貼り付けてください。",
+                    "forInstall": "Ever Platform でこのアプリをインストールしました。ここで作成するアプリが、そのインストールの対象になります。"
+                },
                 "autoProvision": "エージェントに実行方法を判断させる",
                 "autoProvisionHelp": "リポジトリの準備ができると開始します。プロビジョニングの上限内で AI トークンとビルドランナーの分数を消費します。キャンセルすることも、このチェックを外して後で概要の「Provision」から開始することもできます。",
                 "deployTargetTitle": "どこで実行しますか？",
@@ -11809,7 +11917,7 @@
             "email": {
                 "title": "メール通知",
                 "workUpdates": {
-                    "label": "ワーク更新",
+                    "label": "Work の更新",
                     "description": "ワークの重要な更新に関する通知を受け取る"
                 },
                 "newItems": {
@@ -12256,11 +12364,11 @@
         "sidebar": {
             "menu": "メニュー",
             "aiChat": "Ever SI",
-            "newWork": "新規ワーク",
+            "newWork": "新規 Work",
             "new": "新規",
             "create": "作成",
             "createMore": "その他…",
-            "activityIndicator": "ワーク生成中",
+            "activityIndicator": "Work 生成中",
             "inboxUnread": "未読メッセージ {count} 件",
             "navigation": {
                 "dashboard": "ダッシュボード",
@@ -12270,7 +12378,7 @@
                 "missions": "ミッション",
                 "goals": "ゴール",
                 "ideas": "アイデア",
-                "works": "ワーク",
+                "works": "Works",
                 "tasks": "タスク",
                 "agents": "エージェント",
                 "memory": "Memory",
@@ -12349,7 +12457,7 @@
             "disclosureTemporary": "Ever の SI アシスタントとチャットしています。誤りを含むことがあります。この会話は一時アカウントと一緒に削除されます。",
             "welcomeMessage": "こんにちは！自然言語を使ってワークを作成するお手伝いをします。「AI ツールのワークを作成」などのように尋ねたり、必要なものを説明してください。",
             "capabilities": {
-                "workCreation": "ワーク作成",
+                "workCreation": "Work 作成",
                 "workCreationDesc": "自然言語の説明からワークを構築",
                 "webResearch": "ウェブリサーチ",
                 "webResearchDesc": "ウェブ全体からデータを検索・収集",
@@ -12451,7 +12559,7 @@
             },
             "inCanvas": "キャンバス内",
             "stats": {
-                "works": "ワーク",
+                "works": "Works",
                 "items": "アイテム",
                 "websites": "ウェブサイト"
             },
@@ -12515,7 +12623,7 @@
                 "contextTypes": {
                     "mission": "ミッション",
                     "task": "タスク",
-                    "work": "ワーク",
+                    "work": "Work",
                     "idea": "アイデア",
                     "agent": "エージェント"
                 },
@@ -12735,24 +12843,24 @@
         },
         "templates": {
             "title": "テンプレート",
-            "subtitle": "組み込みのワークテンプレートを閲覧し、カスタムカタログを管理し、新しいワークがどのテンプレートから開始されるかを制御してください。",
+            "subtitle": "組み込みの Work テンプレートを閲覧し、カスタムカタログを管理して、新しい Works がどのテンプレートから始まるかを設定します。",
             "kindSwitcher": {
-                "mission": "Mission Templates",
-                "work": "Work Templates",
-                "website": "Website Templates"
+                "mission": "ミッションテンプレート",
+                "work": "Work テンプレート",
+                "website": "ウェブサイトテンプレート"
             },
             "actions": {
                 "addTemplate": "カスタムテンプレートを追加",
-                "customizeTemplate": "Create with AI",
+                "customizeTemplate": "AI で作成",
                 "refreshTemplates": "テンプレートを更新"
             },
             "hero": {
                 "eyebrow": "テンプレートカタログ",
-                "catalogHint": "このカタログ内のどのテンプレートもデフォルトに設定できます。組み込みテンプレートをフォークして、自分만의出発点に変えることができます。"
+                "catalogHint": "このカタログ内のどのテンプレートもデフォルトに設定できます。組み込みテンプレートをフォークして、自分だけの出発点に変えることができます。"
             },
             "stats": {
                 "defaultLabel": "アクティブなデフォルト",
-                "defaultHint": "ワークごとにオーバーライドしない限り、新しいワークはこのテンプレートから開始されます。",
+                "defaultHint": "Work ごとに上書きしない限り、新しい Works はこのテンプレートから開始されます。",
                 "builtInLabel": "組み込み",
                 "builtInHint": "Ever Works がメンテナンスするテンプレート。",
                 "customLabel": "カスタム",
@@ -12778,14 +12886,14 @@
                 "defaultSelected": "デフォルトが選択されました",
                 "makeDefault": "デフォルトに設定",
                 "fork": "フォーク",
-                "useTemplate": "Use",
-                "useTemplateFull": "Use this Template",
-                "moreActions": "More actions",
+                "useTemplate": "使用",
+                "useTemplateFull": "このテンプレートを使用",
+                "moreActions": "その他の操作",
                 "edit": "編集",
                 "archive": "アーカイブ",
-                "customizeAgain": "Customize again",
-                "viewStatus": "View customization status",
-                "catalogOnly": "カタログアイテムのみ",
+                "customizeAgain": "もう一度カスタマイズ",
+                "viewStatus": "カスタマイズの状況を表示",
+                "catalogOnly": "カタログ項目",
                 "openRepository": "リポジトリを開く",
                 "previewAlt": "{name} プレビュー",
                 "frameworkAgnostic": "フレームワークに依存しない",
@@ -12794,14 +12902,14 @@
                 "betaBranch": "ベータ: {branch}",
                 "noDescription": "まだ説明がありません。",
                 "status": {
-                    "pending": "Queued",
-                    "forking": "Forking",
-                    "customizing": "Customizing",
-                    "pushing": "Pushing",
-                    "succeeded": "Customized",
-                    "failed": "Last run failed"
+                    "pending": "待機中",
+                    "forking": "フォーク中",
+                    "customizing": "カスタマイズ中",
+                    "pushing": "プッシュ中",
+                    "succeeded": "カスタマイズ済み",
+                    "failed": "前回の実行に失敗"
                 },
-                "syncBase": "Sync from base"
+                "syncBase": "ベースから同期"
             },
             "dialog": {
                 "title": "カスタムテンプレートを追加",
@@ -12833,7 +12941,7 @@
             },
             "forkDialog": {
                 "title": "標準テンプレートをフォーク",
-                "description": "この標準テンプレートの自分の GitHub コピーを作成し、カタログに追加して、新しいワークのデフォルトに設定します。",
+                "description": "この標準テンプレートを自分の GitHub にコピーし、カタログに追加して、新しい Works のデフォルトに設定します。",
                 "sourceLabel": "テンプレートソース",
                 "targetLabel": "フォーク先",
                 "targetPlaceholder": "GitHub アカウントまたは組織を選択",
@@ -12848,7 +12956,7 @@
             },
             "archiveDialog": {
                 "title": "カスタムテンプレートをアーカイブ",
-                "description": "カタログからこのテンプレートをアーカイブします。現在どのワークにも割り当てられていないテンプレートのみアーカイブできます。",
+                "description": "カタログからこのテンプレートをアーカイブします。アーカイブできるのは、現在どの Work にも割り当てられていないテンプレートだけです。",
                 "templateLabel": "テンプレート",
                 "cancel": "キャンセル",
                 "submit": "テンプレートをアーカイブ"
@@ -12876,80 +12984,80 @@
                 "refreshFailed": "テンプレートの更新に失敗しました。",
                 "defaultUpdated": "デフォルトテンプレートを更新しました。",
                 "defaultFailed": "デフォルトテンプレートの更新に失敗しました。",
-                "customizeFailed": "Failed to start template customization.",
-                "customizationSucceeded": "Template customization completed.",
-                "customizationFailed": "Template customization failed.",
-                "syncBaseSuccess": "Template synced from its base.",
-                "syncBaseUpToDate": "Template is already up to date with its base.",
-                "syncBaseFailed": "Failed to sync template from base."
+                "customizeFailed": "テンプレートのカスタマイズを開始できませんでした。",
+                "customizationSucceeded": "テンプレートのカスタマイズが完了しました。",
+                "customizationFailed": "テンプレートのカスタマイズに失敗しました。",
+                "syncBaseSuccess": "テンプレートをベースから同期しました。",
+                "syncBaseUpToDate": "テンプレートはすでにベースと同じ最新の状態です。",
+                "syncBaseFailed": "テンプレートをベースから同期できませんでした。"
             },
             "customizeDialog": {
-                "title": "Create a custom template with AI",
-                "titleIterate": "Customize {name} again",
-                "titleStatus": "Customization status — {name}",
-                "description": "We duplicate a base template into a new repo in your GitHub account, then run your chosen AI agent against it to apply UI-only changes. Functionality stays untouched.",
-                "descriptionIterate": "Run another round of agent edits on the same repository. A new commit is pushed each time.",
-                "descriptionStatus": "Live status of the latest customization run for this template.",
-                "templateLabel": "Template",
-                "templateIterateHelp": "Re-running on this existing custom template's repository.",
-                "nameLabel": "Template name",
-                "namePlaceholder": "e.g. Dark Purple Theme",
-                "nameHelp": "Shown in your catalog and used to name the new GitHub repo.",
-                "baseLabel": "Base template",
-                "baseHelp": "Only bases marked AI-customizable are listed.",
-                "providerLabel": "Code-edit agent",
-                "providerHelp": "Pick one of your installed code-edit plugins. The default is preselected.",
-                "aiProviderLabel": "AI provider",
-                "aiProviderHelp": "{plugin} runs against an external LLM — pick which one to use.",
-                "targetLabel": "GitHub destination",
-                "targetHelp": "Where to create the new repo. Personal account or an org you belong to.",
-                "personalTarget": "Personal account ({login})",
-                "organizationTarget": "Organization ({login})",
-                "promptLabel": "Describe the UI you want",
-                "promptPlaceholder": "Example: switch to a dark theme with subtle purple accents, rounded corners, and a more modern serif headline font.",
-                "promptIteratePlaceholder": "Example: increase the sidebar contrast and switch the headline font to Inter.",
-                "promptHelp": "Be specific about styling. New features are out of scope — UI only.",
-                "submit": "Create custom template",
-                "submitIterate": "Run customization",
-                "retry": "Retry",
-                "cancel": "Cancel",
-                "done": "Done",
-                "successHelp": "Your custom template is ready. It now appears in your catalog.",
+                "title": "AI でカスタムテンプレートを作成",
+                "titleIterate": "{name} をもう一度カスタマイズ",
+                "titleStatus": "カスタマイズの状況: {name}",
+                "description": "ベーステンプレートをあなたの GitHub アカウントの新しいリポジトリに複製し、選択した AI エージェントを実行して UI だけを変更します。機能は変わりません。",
+                "descriptionIterate": "同じリポジトリに対して、エージェントによる編集をもう一度実行します。毎回、新しいコミットがプッシュされます。",
+                "descriptionStatus": "このテンプレートの最新のカスタマイズ実行のリアルタイムの状況です。",
+                "templateLabel": "テンプレート",
+                "templateIterateHelp": "この既存のカスタムテンプレートのリポジトリで再実行します。",
+                "nameLabel": "テンプレート名",
+                "namePlaceholder": "例: ダークパープルテーマ",
+                "nameHelp": "カタログに表示され、新しい GitHub リポジトリの名前にも使われます。",
+                "baseLabel": "ベーステンプレート",
+                "baseHelp": "AI でカスタマイズ可能と設定されたベースだけが一覧に表示されます。",
+                "providerLabel": "コード編集エージェント",
+                "providerHelp": "インストール済みのコード編集プラグインから選択してください。デフォルトがあらかじめ選択されています。",
+                "aiProviderLabel": "AI プロバイダー",
+                "aiProviderHelp": "{plugin} は外部の LLM を使って実行されます。使用する LLM を選択してください。",
+                "targetLabel": "GitHub の作成先",
+                "targetHelp": "新しいリポジトリの作成先です。個人アカウント、または所属している組織を選択できます。",
+                "personalTarget": "個人アカウント ({login})",
+                "organizationTarget": "組織 ({login})",
+                "promptLabel": "希望する UI を説明してください",
+                "promptPlaceholder": "例: 控えめな紫のアクセントと角丸のダークテーマに切り替え、見出しをよりモダンなセリフ体のフォントにする。",
+                "promptIteratePlaceholder": "例: サイドバーのコントラストを強め、見出しのフォントを Inter に変更する。",
+                "promptHelp": "スタイルについて具体的に記述してください。新機能は対象外で、変更できるのは UI だけです。",
+                "submit": "カスタムテンプレートを作成",
+                "submitIterate": "カスタマイズを実行",
+                "retry": "再試行",
+                "cancel": "キャンセル",
+                "done": "完了",
+                "successHelp": "カスタムテンプレートの準備ができました。カタログに表示されています。",
                 "status": {
-                    "pending": "Queued…",
-                    "forking": "Provisioning the new repo…",
-                    "customizing": "Agent is applying your changes…",
-                    "pushing": "Pushing changes…",
-                    "succeeded": "Customization completed successfully.",
-                    "failed": "Customization failed."
+                    "pending": "待機中…",
+                    "forking": "新しいリポジトリを準備中…",
+                    "customizing": "エージェントが変更を適用中…",
+                    "pushing": "変更をプッシュ中…",
+                    "succeeded": "カスタマイズが正常に完了しました。",
+                    "failed": "カスタマイズに失敗しました。"
                 },
                 "toast": {
-                    "started": "Customization started — this typically takes a few minutes.",
-                    "success": "Template customized successfully.",
-                    "failed": "Template customization failed.",
-                    "startFailed": "Could not start the customization."
+                    "started": "カスタマイズを開始しました。通常は数分かかります。",
+                    "success": "テンプレートをカスタマイズしました。",
+                    "failed": "テンプレートのカスタマイズに失敗しました。",
+                    "startFailed": "カスタマイズを開始できませんでした。"
                 },
                 "messages": {
-                    "nameRequired": "Template name is required.",
-                    "baseRequired": "Choose a base template.",
-                    "providerRequired": "Choose a code-edit agent.",
-                    "aiProviderRequired": "Choose an AI provider for the selected agent.",
-                    "promptTooShort": "Describe the changes in at least a few words.",
-                    "noCustomizableBases": "No customizable base templates are available.",
-                    "noProviders": "No code-edit agent plugins are installed or enabled. Install one from the plugin catalog (e.g. claude-code, codex, gemini, opencode).",
-                    "noAiProviders": "{plugin} requires an AI provider, but none are installed or enabled. Install one (e.g. openai, anthropic, google) from the plugin catalog.",
-                    "noTargets": "Connect a GitHub account to choose a destination.",
-                    "browsePlugins": "Browse plugin catalog",
-                    "noRuns": "No customization runs yet for this template."
+                    "nameRequired": "テンプレート名を入力してください。",
+                    "baseRequired": "ベーステンプレートを選択してください。",
+                    "providerRequired": "コード編集エージェントを選択してください。",
+                    "aiProviderRequired": "選択したエージェントの AI プロバイダーを選択してください。",
+                    "promptTooShort": "変更内容を少なくとも数語で説明してください。",
+                    "noCustomizableBases": "カスタマイズ可能なベーステンプレートがありません。",
+                    "noProviders": "コード編集エージェントのプラグインがインストールされていないか、有効になっていません。プラグインカタログからインストールしてください (例: claude-code, codex, gemini, opencode)。",
+                    "noAiProviders": "{plugin} には AI プロバイダーが必要ですが、インストール済みまたは有効なものがありません。プラグインカタログからインストールしてください (例: openai, anthropic, google)。",
+                    "noTargets": "作成先を選択するには、GitHub アカウントを接続してください。",
+                    "browsePlugins": "プラグインカタログを見る",
+                    "noRuns": "このテンプレートのカスタマイズはまだ実行されていません。"
                 }
             },
             "syncDialog": {
-                "title": "Sync from base template",
-                "description": "Sync this custom template to the latest built-in base template code.",
-                "templateLabel": "Custom template",
-                "cancel": "Cancel",
-                "submit": "Sync and replace",
-                "warning": "This replaces the custom template repository with the latest base template code, then pushes it to GitHub. AI styling and manual code changes in the template repo can be overwritten."
+                "title": "ベーステンプレートから同期",
+                "description": "このカスタムテンプレートを、組み込みのベーステンプレートの最新コードと同期します。",
+                "templateLabel": "カスタムテンプレート",
+                "cancel": "キャンセル",
+                "submit": "同期して置き換え",
+                "warning": "カスタムテンプレートのリポジトリをベーステンプレートの最新コードで置き換え、GitHub にプッシュします。テンプレートリポジトリ内の AI によるスタイル変更や手動のコード変更が上書きされる可能性があります。"
             }
         },
         "templateSelector": {
@@ -12961,18 +13069,18 @@
             "changeAnywayLink": "それでも変更する",
             "typeLabel": "テンプレートの種類",
             "chipType": {
-                "website": "Website",
-                "landing": "Landing",
-                "blog": "Blog",
-                "directory": "Directory",
-                "store": "Store",
-                "company": "Company",
+                "website": "ウェブサイト",
+                "landing": "ランディング",
+                "blog": "ブログ",
+                "directory": "ディレクトリ",
+                "store": "ストア",
+                "company": "会社",
                 "awesome": "Awesome"
             },
             "searchPlaceholder": "テンプレートを検索…",
             "searchAriaLabel": "テンプレートを検索",
             "groupYourTemplates": "あなたのテンプレート",
-            "groupBlueprints": "Blueprints",
+            "groupBlueprints": "ブループリント",
             "featuredBadge": "注目",
             "defaultBadge": "デフォルト",
             "empty": "検索に一致するテンプレートはありません。",
@@ -12985,26 +13093,26 @@
             "state": {
                 "defaultBadge": "継承されたデフォルト",
                 "inheritedTitle": "デフォルトテンプレートを使用中",
-                "inheritedDescription": "特定のテンプレートをピン止めするまで、このワークは現在のデフォルトテンプレートに従います。",
+                "inheritedDescription": "特定のテンプレートをピン止めするまで、この Work は現在のデフォルトテンプレートに従います。",
                 "pinnedTitle": "ピン止めされたテンプレート",
-                "pinnedDescription": "デフォルトが後で変更されても、このワークはこのテンプレートを使い続けます。"
+                "pinnedDescription": "デフォルトが後で変更されても、この Work はこのテンプレートを使い続けます。"
             },
-            "noBlueprintsForKind": "この種類のワークにはまだブループリントがありません。"
+            "noBlueprintsForKind": "この種類の Work にはまだブループリントがありません。"
         },
         "workPlugins": {
-            "title": "ワークプラグイン",
+            "title": "Work プラグイン",
             "subtitle": "このワークのプラグインを設定",
             "active": "アクティブ",
             "enable": "有効化",
             "disable": "無効化",
-            "enableForWork": "このワークで有効化",
-            "disableForWork": "このワークで無効化",
+            "enableForWork": "この Work で有効化",
+            "disableForWork": "この Work で無効化",
             "enableAtUserLevelFirst": "まず設定でこのプラグインを有効にしてください",
             "disabledByUser": "ユーザー レベルで無効",
             "systemAlwaysEnabled": "システムプラグイン - 常に有効",
             "showSettings": "設定を表示",
             "hideSettings": "設定を非表示",
-            "workSettingsInfo": "ここでワーク固有の設定を構成します",
+            "workSettingsInfo": "ここで Work 固有の設定を構成します",
             "save": "保存",
             "saved": "保存済み",
             "showInstalledOnly": "インストール済みのみ表示",
@@ -13030,7 +13138,7 @@
             "errors": {
                 "unableToSend": "メッセージの送信ができません。"
             },
-            "settingsModalTitle": "ワーク設定",
+            "settingsModalTitle": "Work 設定",
             "settingsModalDescription": "このワークの設定を上書きします。未設定のフィールドはユーザー設定から継承されます。",
             "inheritedFrom": "継承元: {value}",
             "inheritedSecret": "継承元: ••••••••",
@@ -13213,7 +13321,8 @@
                 "weekday": "{day, select, sun {毎週日曜日} mon {毎週月曜日} tue {毎週火曜日} wed {毎週水曜日} thu {毎週木曜日} fri {毎週金曜日} other {毎週土曜日}}",
                 "weeksOn": "{weeks}（{days}）",
                 "monthDay": "毎月{day}日",
-                "whenAt": "{when} {time}"
+                "whenAt": "{when} {time}",
+                "whenAtMinute": "{when}、{minute}分に実行"
             },
             "statuses": {
                 "active": "アクティブ",
@@ -13573,16 +13682,16 @@
         },
         "workKind": {
             "label": "タイプ",
-            "website": "Website",
-            "landing-page": "Landing Page",
-            "blog": "Blog",
-            "directory": "Directory",
-            "awesome-repo": "Awesome Repo",
+            "website": "ウェブサイト",
+            "landing-page": "ランディングページ",
+            "blog": "ブログ",
+            "directory": "ディレクトリ",
+            "awesome-repo": "Awesome リポジトリ",
             "repo": "リポジトリ",
             "app": "アプリ",
             "knowledge-base": "ナレッジベース",
             "store": "ストア",
-            "company": "Company",
+            "company": "会社",
             "campaign": "キャンペーン",
             "project": "プロジェクト",
             "default": "Work"
@@ -13606,8 +13715,8 @@
             "filterBar": {
                 "source": "ソース",
                 "anySource": "すべてのソース",
-                "work": "ワーク",
-                "anyWork": "すべてのワーク",
+                "work": "Work",
+                "anyWork": "すべての Work",
                 "apply": "適用",
                 "reset": "リセット"
             },
@@ -13653,8 +13762,8 @@
                 "startedAtHint": "空欄のままにすると、現在の日時が使用されます。",
                 "endedAt": "終了日時（任意）",
                 "source": "ソース",
-                "work": "ワーク",
-                "workNone": "組織全体（ワークなし）",
+                "work": "Work",
+                "workNone": "組織全体（Work なし）",
                 "workHint": "ミーティングを 1 つのワークに割り当てるか、組織全体のままにします。",
                 "sourceUrl": "録画のリンク（任意）",
                 "externalId": "プロバイダーのミーティング ID（任意）",
@@ -13716,7 +13825,7 @@
                 "endedAt": "終了",
                 "openEnded": "進行中",
                 "duration": "所要時間",
-                "work": "ワーク",
+                "work": "Work",
                 "orgWide": "組織全体",
                 "externalId": "プロバイダー ID",
                 "createdAt": "記録日時",
@@ -13731,8 +13840,8 @@
                 "startedAt": "開始日時",
                 "endedAt": "終了日時",
                 "sourceUrl": "録画のリンク",
-                "work": "ワーク",
-                "workNone": "組織全体（ワークなし）",
+                "work": "Work",
+                "workNone": "組織全体（Work なし）",
                 "participants": "参加者",
                 "participantName": "名前",
                 "participantEmail": "メールアドレス（任意）",
@@ -13786,17 +13895,17 @@
             "cadence": "{cadence} ごと"
         },
         "recentTasks": {
-            "title": "Tasks",
-            "add": "Add",
-            "viewAll": "View all ({n}) →",
+            "title": "タスク",
+            "add": "追加",
+            "viewAll": "すべて表示 ({n}) →",
             "empty": {
-                "title": "No Tasks yet.",
-                "subtitle": "Create one to start tracking work."
+                "title": "まだタスクがありません。",
+                "subtitle": "作成すると、作業の進み具合を追跡できます。"
             },
             "view": {
-                "label": "Switch task view",
-                "list": "List view",
-                "cards": "Card view"
+                "label": "タスクの表示を切り替え",
+                "list": "リスト表示",
+                "cards": "カード表示"
             }
         },
         "adminTenantRuntimeAllowlist": {
@@ -13843,35 +13952,35 @@
             "dismiss": "閉じる"
         },
         "runner": {
-            "label": "Runner",
-            "ariaLabel": "Local runners: {online} of {total} online",
-            "count": "{online} of {total} online",
-            "popoverTitle": "Local runners",
-            "refreshNow": "Refresh now",
-            "refreshCaption": "Refreshes every {seconds}s",
-            "manage": "Manage runners",
-            "staleWarning": "Could not refresh — showing the last known status.",
-            "loadUnavailable": "Job activity is temporarily unavailable.",
+            "label": "ランナー",
+            "ariaLabel": "ローカルランナー: {total} 台中 {online} 台がオンライン",
+            "count": "{total} 台中 {online} 台がオンライン",
+            "popoverTitle": "ローカルランナー",
+            "refreshNow": "今すぐ更新",
+            "refreshCaption": "{seconds} 秒ごとに更新",
+            "manage": "ランナーを管理",
+            "staleWarning": "更新できませんでした。最後に確認された状態を表示しています。",
+            "loadUnavailable": "ジョブの稼働状況は一時的に確認できません。",
             "summary": {
-                "online": "Running",
-                "busy": "Busy",
-                "offline": "Offline",
-                "none": "None"
+                "online": "稼働中",
+                "busy": "ビジー",
+                "offline": "オフライン",
+                "none": "なし"
             },
             "nodeState": {
-                "online": "Online",
-                "busy": "Busy",
-                "offline": "Offline",
-                "paused": "Paused",
-                "disabled": "Disabled",
-                "enrolling": "Enrolling"
+                "online": "オンライン",
+                "busy": "ビジー",
+                "offline": "オフライン",
+                "paused": "一時停止中",
+                "disabled": "無効",
+                "enrolling": "登録中"
             },
             "fields": {
-                "lastSeen": "Last heartbeat",
-                "daemonVersion": "Daemon",
-                "cliVersion": "Agent CLI",
-                "diskFree": "Disk free",
-                "notInstalled": "Not installed"
+                "lastSeen": "最後のハートビート",
+                "daemonVersion": "デーモン",
+                "cliVersion": "エージェント CLI",
+                "diskFree": "ディスク空き容量",
+                "notInstalled": "未インストール"
             },
             "relative": {
                 "second": "{value}秒前",
@@ -14235,8 +14344,8 @@
             "footerHelper": "サインインが必要な場合があります。",
             "manageLink": "アプリを管理",
             "emptyWorks": "デプロイしたアプリがここに表示されます。",
-            "emptyWorksCreateApp": "アプリワークを作成",
-            "emptyWorksGoToWorks": "ワークへ移動",
+            "emptyWorksCreateApp": "App Work を作成",
+            "emptyWorksGoToWorks": "Works へ移動",
             "allHidden": "すべてのアプリを非表示にしました。",
             "catalogError": "Ever apps を読み込めませんでした。",
             "worksError": "アプリを読み込めませんでした。",
@@ -14341,7 +14450,7 @@
                 "missions": "ミッション",
                 "tasks": "タスク",
                 "agents": "エージェント",
-                "works": "ワーク",
+                "works": "Works",
                 "ideas": "アイデア",
                 "skills": "スキル",
                 "teams": "チーム",
@@ -14363,7 +14472,7 @@
             "commands": {
                 "newMission": "新しいミッション",
                 "newIdea": "新しいアイデア",
-                "newWork": "新規ワーク",
+                "newWork": "新規 Work",
                 "newTask": "新しいタスク",
                 "newAgent": "新しいエージェント",
                 "newTeam": "新しいチーム",
@@ -14448,7 +14557,7 @@
         "auth": {
             "backToHome": "ホームに戻る",
             "feature": {
-                "title": "AIでワークを構築",
+                "title": "AI で Works を構築",
                 "subtitle": "自然言語を使って数分で美しい検索可能なワークを作成。コーディング不要。",
                 "badge": "AI搭載",
                 "benefits": {
@@ -14511,9 +14620,9 @@
             "authError": "認証エラー",
             "dashboard": "ダッシュボード",
             "activity": "アクティビティログ",
-            "works": "ワーク",
-            "newWork": "新規ワーク",
-            "work": "ワーク",
+            "works": "Works",
+            "newWork": "新規 Work",
+            "work": "Work",
             "overview": "概要",
             "items": "アイテム",
             "generator": "Worker",
@@ -14582,16 +14691,16 @@
             "oauthRequired": "OAuth接続が必要です。まず{provider}アカウントを接続してください。",
             "githubRequired": "GitHub接続が必要です。まずGitHubアカウントを接続してください。",
             "createSuccess": "ワークが正常に作成されました！",
-            "createFailed": "ワークの作成に失敗しました",
+            "createFailed": "Work の作成に失敗しました",
             "updateSuccess": "ワークが正常に更新されました！",
-            "updateFailed": "ワークの更新に失敗しました",
+            "updateFailed": "Work の更新に失敗しました",
             "invalidGeneratedData": "有効なワークデータを生成できませんでした",
             "aiGenerationStarted": "ワークの作成が開始されました！AIがコンテンツを生成中です...",
             "generationNotStarted": "Work は作成されましたが、生成は開始されませんでした：{reason}。Work を開いてもう一度お試しください。",
-            "invalidId": "無効なワークIDです",
-            "deleteSuccess": "ワークが正常に削除されました",
+            "invalidId": "無効な Work ID です",
+            "deleteSuccess": "Work が正常に削除されました",
             "deletePending": "削除しています… アプリを実行環境から取り除いています。完了すると、この Work は表示されなくなります。",
-            "deleteFailed": "ワークの削除に失敗しました",
+            "deleteFailed": "Work の削除に失敗しました",
             "fetchFailed": "ワークの取得に失敗しました",
             "organization": {
                 "requiredWhenOwnerProvided": "オーナーが指定されている場合、組織を有効にする必要があります"
@@ -14600,7 +14709,7 @@
                 "invalidUrl": "有効なURLを入力してください",
                 "analyzeFailed": "リポジトリの解析に失敗しました",
                 "started": "インポートが正常に開始されました",
-                "failed": "ワークのインポートに失敗しました",
+                "failed": "Work のインポートに失敗しました",
                 "fetchReposFailed": "リポジトリの取得に失敗しました"
             },
             "app": {
@@ -18730,7 +18839,7 @@
             "descriptionWithProvider": "ワークはそのまま残ります。今後は {provider} でサインインしてください。"
         },
         "reminder": {
-            "ready": "ワークの準備ができました",
+            "ready": "Work の準備ができました",
             "kept": "このワークは一時アカウントにあります",
             "description": "ワークを残すにはアカウントを保存してください。一時アカウントは数日後に削除されます。",
             "action": "アカウントを保存"

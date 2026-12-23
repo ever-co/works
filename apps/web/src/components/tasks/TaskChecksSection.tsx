@@ -16,6 +16,7 @@ import {
     acceptanceChecksForSave,
     acceptanceChecksSaveProblem,
 } from '@/lib/tasks/acceptance-checks-for-save.shared';
+import { readableErrorMessage } from '@/lib/readable-error-message';
 
 /**
  * Quality gates (Wave 3 M6) — the Task-detail "Checks" section.
@@ -213,7 +214,7 @@ export function TaskChecksSection({
                     setMaxAttempts(updated.maxGateAttempts ?? null);
                     setEditing(false);
                 } catch (err) {
-                    setError(err instanceof Error ? err.message : t('saveError'));
+                    setError(readableErrorMessage(err, t('saveError')));
                 }
             })();
         });

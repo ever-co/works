@@ -17,6 +17,7 @@ import { useRouter } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
 import { cn } from '@/lib/utils/cn';
 import { deleteTaskAction } from '@/app/actions/tasks';
+import { readableErrorMessage } from '@/lib/readable-error-message';
 
 // Outlined danger button — kept identical to `btnDanger` in
 // components/meetings/MeetingDetailClient.tsx so the two detail-page
@@ -56,7 +57,7 @@ export function TaskDeleteButton({
                     router.replace(ROUTES.DASHBOARD_TASKS);
                     router.refresh();
                 } catch (err) {
-                    setError(err instanceof Error ? err.message : t('error'));
+                    setError(readableErrorMessage(err, t('error')));
                 }
             })();
         });

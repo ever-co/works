@@ -216,7 +216,7 @@ describe('ChatToolResult result cards', () => {
             state: 'output-available',
             output: { totalWorks: 2, totalItems: 40, activeWebsites: 1 },
         });
-        expect(screen.getByText('Werke')).toBeInTheDocument();
+        expect(screen.getByText('Works')).toBeInTheDocument();
         expect(screen.getByText('Elemente')).toBeInTheDocument();
     });
 

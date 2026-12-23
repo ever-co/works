@@ -11,6 +11,7 @@ import type { Task, TaskStatus, TaskSubtaskRow, TaskSubtasksMeta } from '@/lib/a
 import type { AgentPickerOption } from '@/lib/api/agents.shared';
 import { listAgentOptionsAction } from '@/app/actions/agents';
 import { createTaskAction } from '@/app/actions/tasks';
+import { readableErrorMessage } from '@/lib/readable-error-message';
 
 /**
  * Tasks upgrades — the Task-detail Subtasks checklist.
@@ -106,7 +107,7 @@ export function TaskSubtasksSection({
                     setTitle('');
                     router.refresh();
                 } catch (err) {
-                    setError(err instanceof Error ? err.message : t('addError'));
+                    setError(readableErrorMessage(err, t('addError')));
                 }
             })();
         });

@@ -1,5 +1,6 @@
 import { describe, expect, it, vi, beforeEach } from 'vitest';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { hiddenServerError } from '@/lib/__tests__/hidden-server-error';
 
 vi.mock('next-intl', () => ({
     useTranslations: (ns: string) => (key: string) => `${ns}.${key}`,
@@ -117,6 +118,14 @@ describe('AssignScopeTaskDialog', () => {
 
         await waitFor(() => expect(toastError).toHaveBeenCalledWith('parent scope mismatch'));
         expect(onOpenChange).not.toHaveBeenCalledWith(false);
+    });
+
+    it("shows the dialog's own text when a production build hides why the list failed", async () => {
+        vi.mocked(listAssignableScopeTasksAction).mockRejectedValue(hiddenServerError());
+        renderDialog();
+
+        await waitFor(() => expect(screen.getByText(`${T}.assignLoadFailed`)).toBeTruthy());
+        expect(screen.queryByText(/Minified React error/)).toBeNull();
     });
 
     it('empty state distinguishes "nothing left to add" from "no search matches"', async () => {

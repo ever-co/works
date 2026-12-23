@@ -686,6 +686,7 @@ export const HELP_ARTICLES = [
                 text: 'Heartbeats — what an Agent does on an idle tick',
                 level: 2,
             },
+            { id: 'choosing-the-schedule', text: 'Choosing the schedule', level: 3 },
             {
                 id: 'agents-without-a-heartbeat-and-the-last-run',
                 text: 'Agents without a heartbeat, and the last run',

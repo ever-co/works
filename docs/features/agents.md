@@ -77,6 +77,14 @@ Set a `heartbeatCadence` (a cron expression, or `manual`) and the Agent wakes on
 
 A tick with assigned work, **Run now**, and Task or chat runs always behave like `propose`, whatever the setting. This is the loop that makes Ever Works _keep going_.
 
+### Choosing the schedule
+
+**Heartbeat cadence** on the Agent's **Settings** tab offers **Manual**, **Hourly**, **Every 6 hours**, **Daily at 09:00**, **Weekly on Monday** and **Monthly on the 1st**, and accepts any other five-field cron expression. Times are UTC.
+
+- **It needs an upcoming time.** A schedule with none in the next 400 days, such as `0 9 30 2 *` (30 February), is refused when you save it, and the API answers `400`.
+- **A change during a run waits for the run.** The Agent takes its next heartbeat from the new schedule when the run ends.
+- **A schedule that runs out pauses the Agent.** Once no upcoming time is left, the Agent is paused, and its **Activity** shows the pause. Choose another schedule, then resume it.
+
 ### Agents without a heartbeat, and the last run
 
 A heartbeat is optional. Many Agents have none on purpose — for example Agents that work through **recurring Tasks** (heartbeat runs execute on the cloud worker, never on a fleet computer, while a recurring Task can run anywhere). The Agent card on the Agents tab says what drives each Agent:
@@ -88,7 +96,7 @@ A heartbeat is optional. Many Agents have none on purpose — for example Agents
 Under that, every card shows **Last run `<time ago>` · `<status>`**: the Agent's most recent run that has **ended**, of any kind — a cloud Task run, a fleet run, a heartbeat, a chat reply, a cancel, or a run the stuck-run sweeper reaped or parked. The time is when it finished; the status is how (`completed`, `failed`, `cancelled`). It is read from the Agent's runs, for the whole list page at once. A run still in progress is not a finished run: the status pill already says **Running** for a heartbeat in flight.
 
 :::note `lastRunAt` is the heartbeat's
-The Agent's own `lastRunAt` / `lastRunStatus` fields (on `GET /api/agents/:id`, and on the Schedules page's heartbeat rows and Home's Today) keep meaning the **heartbeat's** last run — only the heartbeat claim and release write them. The card's "Last run" is a separate value, `latestRun`, on the Agents list response.
+The Agent's own `lastRunAt` / `lastRunStatus` fields (on `GET /api/agents/:id`, and on the Schedules page's heartbeat rows and Home's Today) keep meaning the **heartbeat's** last run — only the heartbeat claim and release write them. The card's "Last run" is a separate value, `latestRun`, on the Agents list response. The Agent's **Dashboard** tab shows the heartbeat's result, which can also be **could not start**, **recovered after getting stuck**, **stopped by the budget** or **interrupted**.
 :::
 
 ## Memory
