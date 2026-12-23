@@ -446,7 +446,7 @@ export function SessionsBoardClient({
                                                         href={ROUTES.DASHBOARD_FLEET_SESSION(
                                                             session.id,
                                                         )}
-                                                        className="ml-auto text-xs font-medium text-primary hover:underline"
+                                                        className="ms-auto text-xs font-medium text-primary hover:underline"
                                                     >
                                                         {t('list.answer')}
                                                     </Link>

@@ -146,6 +146,22 @@ file arrived with the `glob` 9 rewrite. `glob` 7 compiles each `ignore` entry as
 medium, below the CI audit gate, so it is not listed in `ignoreGhsas`. Re-check when a `glob` 7 consumer is
 replaced: one on `glob` 9 to 13 is already moved to 14 by the override.
 
+**`parse5` 7 → 8, together with `hast-util-raw` (added 2026-12-23).** `cheerio` (1.2.0 is the newest) and its two
+`parse5` 7 adapters do not ask for `parse5` 8 yet. They only use `parse`, `parseFragment`, `serializeOuter`, `Parser` and
+`html`, which work the same in 8, and Node 26 loads the ES module through `require`. `hast-util-raw` 9.1.0 is another
+case: it drives the tokenizer of `parse5` 7 by internal state numbers, so the second override moves it to 9.2.2, the
+release written for `parse5` 8. Never raise one of the two without the other.
+
+**`plist` 3 → 6 (added 2026-12-23).** Only the macOS packaging of the desktop apps uses it: `app-builder-lib` (which
+pins 3.1.0 exactly, its newest release included), `@electron/osx-sign` and `@electron/universal`, through `parse` and
+`build`. Version 6 is an ES module that Node loads through `require`, and it writes the same `Info.plist`. The one
+difference is a key whose value is undefined: 6 leaves it out, 3 wrote the key without a value.
+
+**`domutils` stays on 2 and 3 (added 2026-12-23).** Version 4 no longer exports `isTag`, which `cheerio-select` 2.1.0
+and `css-select` 4 and 5 call on every lookup. With 4 forced, every `cheerio` selector and the build error page of
+Docusaurus (`pretty-error`) throw `adapter.isTag is not a function`. The newest `cheerio`, `cheerio-select` and
+`renderkid` all ask for `domutils` 2 or 3. Re-check when one of them releases a version that takes `domutils` 4.
+
 ### When there is no patched version at all
 
 An override can only move a dependency to a version that exists. Some

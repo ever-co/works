@@ -133,7 +133,7 @@ export default function RunnersBlock({ nodes }: FleetOverviewBlockProps) {
                         type="button"
                         size="sm"
                         variant="secondary"
-                        className="ml-auto"
+                        className="ms-auto"
                         onClick={() => setInstallOpen(true)}
                         disabled={Boolean(installReason)}
                         title={installReason}

@@ -299,11 +299,11 @@ export function LogViewer({
             </p>
             {state.error.hint && (
                 <p className="text-xs text-text-muted dark:text-text-muted-dark font-mono">
-                    {state.error.hint}
+                    <bdi>{state.error.hint}</bdi>
                 </p>
             )}
             <Button size="sm" variant="secondary" onClick={reopen} data-testid="fleet-logs-retry">
-                <RotateCw className="w-3 h-3 mr-1" aria-hidden="true" />
+                <RotateCw className="w-3 h-3 me-1" aria-hidden="true" />
                 {t('states.tryAgain')}
             </Button>
         </div>
@@ -365,9 +365,9 @@ export function LogViewer({
                     data-testid="fleet-logs-pause"
                 >
                     {state.paused ? (
-                        <Play className="w-3 h-3 mr-1" aria-hidden="true" />
+                        <Play className="w-3 h-3 me-1" aria-hidden="true" />
                     ) : (
-                        <Pause className="w-3 h-3 mr-1" aria-hidden="true" />
+                        <Pause className="w-3 h-3 me-1" aria-hidden="true" />
                     )}
                     {state.paused ? t('viewer.resume') : t('viewer.pause')}
                 </Button>
@@ -397,7 +397,7 @@ export function LogViewer({
                     onClick={() => void copy('selection')}
                     data-testid="fleet-logs-copy-selection"
                 >
-                    <Copy className="w-3 h-3 mr-1" aria-hidden="true" />
+                    <Copy className="w-3 h-3 me-1" aria-hidden="true" />
                     {copied === 'selection' ? t('viewer.copied') : t('viewer.copySelection')}
                 </Button>
                 <Button
@@ -415,7 +415,7 @@ export function LogViewer({
                     disabled={shown.length === 0}
                     data-testid="fleet-logs-download"
                 >
-                    <Download className="w-3 h-3 mr-1" aria-hidden="true" />
+                    <Download className="w-3 h-3 me-1" aria-hidden="true" />
                     {t('viewer.download')}
                 </Button>
             </div>
@@ -460,6 +460,7 @@ export function LogViewer({
                         tabIndex={0}
                         onScroll={onScroll}
                         onKeyDown={onListKey}
+                        dir="ltr"
                         className="h-[60vh] min-h-[16rem] overflow-auto font-mono text-xs focus:outline-none"
                         data-testid="fleet-logs-lines"
                     >
@@ -585,7 +586,7 @@ function EarlierControl({
             disabled={loading}
             data-testid="fleet-logs-load-earlier"
         >
-            <ArrowUpToLine className="w-3 h-3 mr-1" aria-hidden="true" />
+            <ArrowUpToLine className="w-3 h-3 me-1" aria-hidden="true" />
             {loading ? t('viewer.loadingEarlier') : t('viewer.loadEarlier')}
         </Button>
     );

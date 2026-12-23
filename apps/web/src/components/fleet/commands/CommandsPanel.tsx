@@ -15,6 +15,7 @@ import {
 import { listNodeCheckoutsAction } from '@/app/actions/fleet-checkouts';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
+import { typedTextDirection } from '../typed-text-direction';
 import type { FleetHubTabProps } from '../registry';
 import { CommandConfirmDialog } from './CommandConfirmDialog';
 import { CommandRunCard } from './CommandRunCard';
@@ -327,6 +328,7 @@ export default function CommandsPanel({ nodes, flags }: FleetHubTabProps) {
                     autoComplete="off"
                     disabled={selectable.length === 0}
                     className="w-full rounded-md border border-border bg-transparent px-3 py-2 font-mono text-sm text-text outline-none focus:border-primary dark:border-border-dark dark:text-text-dark"
+                    dir={typedTextDirection(command)}
                     data-testid="fleet-command-input"
                 />
 
@@ -397,6 +399,7 @@ export default function CommandsPanel({ nodes, flags }: FleetHubTabProps) {
                             spellCheck={false}
                             list={folders.length > 0 ? 'fleet-command-folders' : undefined}
                             className="mt-1 rounded-md border border-border bg-transparent px-2 py-1 font-mono text-sm text-text dark:border-border-dark dark:text-text-dark"
+                            dir={typedTextDirection(cwd)}
                             data-testid="fleet-command-folder"
                         />
                         {folders.length > 0 && (
@@ -465,7 +468,10 @@ export default function CommandsPanel({ nodes, flags }: FleetHubTabProps) {
             {current && (
                 <section data-testid="fleet-command-result" data-command-id={current.id}>
                     <header className="mb-2 flex flex-wrap items-baseline justify-between gap-2">
-                        <code className="truncate font-mono text-sm text-text dark:text-text-dark">{`$ ${current.command}`}</code>
+                        <code
+                            dir="ltr"
+                            className="truncate font-mono text-sm text-text dark:text-text-dark"
+                        >{`$ ${current.command}`}</code>
                         {commandIsLive(current.runs) ? (
                             <Button
                                 variant="secondary"
@@ -528,7 +534,8 @@ export default function CommandsPanel({ nodes, flags }: FleetHubTabProps) {
                                 <button
                                     type="button"
                                     onClick={() => void openRecent(entry.id)}
-                                    className="max-w-[18rem] truncate rounded-l border border-border px-2 py-1 font-mono text-xs text-text hover:bg-black/5 dark:border-border-dark dark:text-text-dark dark:hover:bg-white/5"
+                                    dir="ltr"
+                                    className="max-w-[18rem] truncate rounded-l border rtl:rounded-l-none rtl:rounded-r border-border px-2 py-1 font-mono text-xs text-text hover:bg-black/5 dark:border-border-dark dark:text-text-dark dark:hover:bg-white/5"
                                     title={entry.command}
                                     data-testid="fleet-command-recent-item"
                                 >
@@ -538,7 +545,7 @@ export default function CommandsPanel({ nodes, flags }: FleetHubTabProps) {
                                     type="button"
                                     onClick={() => void onRerun(entry)}
                                     disabled={pending}
-                                    className="rounded-r border border-l-0 border-border px-1.5 text-xs text-text-muted hover:bg-black/5 disabled:opacity-50 dark:border-border-dark dark:text-text-muted-dark dark:hover:bg-white/5"
+                                    className="rounded-e border border-s-0 border-border px-1.5 text-xs text-text-muted hover:bg-black/5 disabled:opacity-50 dark:border-border-dark dark:text-text-muted-dark dark:hover:bg-white/5"
                                     aria-label={t('rerun.label', { command: entry.command })}
                                     title={t('rerun.action')}
                                     data-testid="fleet-command-recent-rerun"

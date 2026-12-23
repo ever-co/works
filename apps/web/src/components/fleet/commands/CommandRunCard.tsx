@@ -70,6 +70,7 @@ export function CommandRunCard({
         anchor.remove();
         setTimeout(() => URL.revokeObjectURL(url), 10_000);
     };
+    const outputDirection = hasOutput ? 'ltr' : undefined;
     const fullOutputReady = run.hasFullOutput && run.status !== 'running';
 
     return (
@@ -98,6 +99,7 @@ export function CommandRunCard({
                 </span>
             </header>
             <pre
+                dir={outputDirection}
                 className={`min-h-[3rem] overflow-auto whitespace-pre-wrap break-words rounded bg-black/5 p-2 font-mono text-xs text-text dark:bg-white/5 dark:text-text-dark ${
                     expanded ? 'max-h-[70vh]' : 'max-h-48'
                 }`}

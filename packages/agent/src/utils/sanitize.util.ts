@@ -237,3 +237,12 @@ export function sanitizeStringArray(arr: string[] | undefined | null): string[] 
     }
     return arr.map((item) => sanitizeText(item)).filter((item) => item.length > 0);
 }
+
+/**
+ * `text` without the NUL character, the one character PostgreSQL refuses in a
+ * text column: a write that carries one fails every time it is tried. Every
+ * other character, line breaks and tabs included, stays as it is.
+ */
+export function withoutNulCharacters(text: string): string {
+    return text.replaceAll('\u0000', '');
+}

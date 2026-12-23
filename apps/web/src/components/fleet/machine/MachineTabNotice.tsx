@@ -71,7 +71,7 @@ export function MachineTabNotice({
             <p className="text-sm text-text dark:text-text-dark">{sentence}</p>
             {detail ? (
                 <code className="max-w-full break-all rounded bg-surface-secondary dark:bg-surface-secondary-dark px-2 py-1 font-mono text-xs">
-                    {detail}
+                    <bdi>{detail}</bdi>
                 </code>
             ) : null}
             {onRetry && error.code !== 'permission_denied' && error.code !== 'consent_missing' ? (

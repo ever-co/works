@@ -684,10 +684,10 @@ export default function DesktopTab({ node }: FleetComputerTabProps) {
                             onClick={end}
                             data-testid="desktop-end"
                         >
-                            <X className="mr-1 h-4 w-4" aria-hidden="true" />
+                            <X className="me-1 h-4 w-4" aria-hidden="true" />
                             {t('end')}
                         </Button>
-                        <span className="ml-auto text-xs text-muted-foreground">
+                        <span className="ms-auto text-xs text-muted-foreground">
                             {t('bandwidth', { amount: formatFileBytes(bytes) })}
                         </span>
                     </div>

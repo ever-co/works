@@ -33,29 +33,25 @@ export function buildReadme(input: BuildBackupReadmeInput): string {
     const omitted = manifest.files.omitted.length;
     const omittedLine =
         omitted > 0
-            ? `${omitted} uploaded file(s) were too large to carry and are listed in \`manifest.json\` with the reason \`size_limit\`. Their metadata rows are still here, so you can fetch them individually.`
-            : 'Every uploaded file that had bytes is included under `files/`.';
+            ? `${omitted} file(s) were too large; only their metadata is here (\`size_limit\` in \`manifest.json\`).`
+            : 'Every uploaded file that had bytes is included.';
 
     return `# Your Ever Works workspace backup
 
-This is a complete copy of the workspace **${manifest.workspace.displayName}**, taken on
+This is a backup copy of the workspace **${manifest.workspace.displayName}**, taken on
 ${manifest.producedAt} by ${manifest.account.displayName} (${manifest.account.email}).
 Archive format ${manifest.formatVersion}, written by build ${manifest.producedBy.build}.
 
 ## What is in here
 
-- \`manifest.json\` — what this archive contains, section by section: record counts, what was
-  trimmed and from when, which files were left out, and what a restore could recreate. Every
-  count in it matches the number of lines in the file it describes.
-- \`data/\` — one folder per section, holding newline-delimited JSON. One line is one record.
-  Files are UTF-8 with LF line endings and are sorted oldest first, so two backups of unchanged
-  data differ only in their timestamps.
-- \`files/\` — the actual bytes of your uploaded documents and attachments, at
-  \`files/<id>/<original filename>\`. ${omittedLine}
-- \`checksums.txt\` — a SHA-256 for every other file in this archive. Verify it with
+- \`manifest.json\` — per section: record counts, what was trimmed, what a restore could recreate.
+- \`data/\` — one folder per section, newline-delimited JSON, UTF-8, oldest first.
+- \`files/\` — uploaded documents and attachments, at \`files/<id>/<original filename>\`.
+  ${omittedLine}
+- \`checksums.txt\` — a SHA-256 for every other file. Verify with
   \`sha256sum -c checksums.txt\`.
 
-## What is deliberately not in here
+## What is not in here
 
 ${manifest.exclusions.map((exclusion) => `- ${exclusion.summary}`).join('\n')}
 
@@ -64,16 +60,13 @@ API keys or connection credentials.
 
 ## What can be put back
 
-- Recreated by a restore: ${names(restorable)}.
-- Partly recreated: ${names(partly)} — settings and addresses come back, message history and
-  machine inventory stay a record.
-- Kept as a record only: ${names(recordOnly)}. Runs, decisions, money and history describe
-  something that happened in this workspace; restoring them elsewhere would invent a past.
+- Recreated: ${names(restorable)}.
+- Partly recreated: ${names(partly)} — settings and addresses only.
+- Record only: ${names(recordOnly)}.
 
-## How long our copy lasted
+## Our copy
 
-We kept our copy of this archive for ${input.retentionDays} days after it was produced, then
-deleted it. The copy you are reading is yours and has no expiry.
+We deleted it ${input.retentionDays} days after it was produced. Yours has no expiry.
 
 Field reference: ${input.formatReferenceUrl}
 `;

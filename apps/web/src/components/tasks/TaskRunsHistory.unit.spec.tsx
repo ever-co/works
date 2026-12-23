@@ -1,8 +1,13 @@
 import { describe, expect, it, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { createFormatter } from 'next-intl';
+import { durationUnitText } from '@/lib/hooks/use-duration-unit-text';
 import { TaskRunsHistory, formatDuration, formatTokens, latestRunId } from './TaskRunsHistory';
 import type { AgentRunSession } from '@/lib/api/agents.shared';
+
+const english = durationUnitText(createFormatter({ locale: 'en' }));
+const german = durationUnitText(createFormatter({ locale: 'de' }));
 
 /**
  * Run-driven lifecycle (kanban run cockpit M7) — the Runs history on
@@ -10,10 +15,16 @@ import type { AgentRunSession } from '@/lib/api/agents.shared';
  * "did this ever work?" answerable without leaving the Task page.
  */
 
-vi.mock('next-intl', () => ({
-    useTranslations: (ns: string) => (key: string) => `${ns}.${key}`,
-    useLocale: () => 'en',
-}));
+vi.mock('next-intl', async (importOriginal) => {
+    const actual = await importOriginal<typeof import('next-intl')>();
+    const format = actual.createFormatter({ locale: 'en' });
+    return {
+        ...actual,
+        useTranslations: (ns: string) => (key: string) => `${ns}.${key}`,
+        useLocale: () => 'en',
+        useFormatter: () => format,
+    };
+});
 
 vi.mock('@/i18n/navigation', () => ({
     Link: ({ children, ...props }: { children: React.ReactNode }) => <a {...props}>{children}</a>,
@@ -206,14 +217,19 @@ describe('formatTokens', () => {
 
 describe('formatDuration', () => {
     it('formats sub-second, seconds and minutes', () => {
-        expect(formatDuration(820)).toBe('820ms');
-        expect(formatDuration(45_000)).toBe('45s');
-        expect(formatDuration(72_000)).toBe('1m 12s');
+        expect(formatDuration(820, english)).toBe('820ms');
+        expect(formatDuration(45_000, english)).toBe('45s');
+        expect(formatDuration(72_000, english)).toBe('1m 12s');
     });
 
     it('returns null for absent or negative durations', () => {
-        expect(formatDuration(null)).toBeNull();
-        expect(formatDuration(-1)).toBeNull();
+        expect(formatDuration(null, english)).toBeNull();
+        expect(formatDuration(-1, english)).toBeNull();
+    });
+
+    it('uses the units of the page', () => {
+        expect(formatDuration(45_000, german)).toBe('45 Sek.');
+        expect(formatDuration(72_000, german)).toBe('1 Min. 12 Sek.');
     });
 });
 

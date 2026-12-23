@@ -19,7 +19,7 @@
  *       draft →resume 200 status 'active'
  *       active→pause  200 status 'paused'
  *       paused→resume 200 status 'active'
- *       active→resume 400 (same-state)   paused→pause 400 (same-state)
+ *       active→resume 400 (same-state)   paused→pause 200, changes nothing
  *   • run-now is state-gated: draft → 409 (inactive) / 500 (trigger unbound);
  *     active → 500 (TRIGGER_SECRET_KEY unset) — env-adaptive, asserted tolerantly
  *   • SOUL.md GET default { name, body:'', hash:'', storage:'db' }; PUT → { newHash };
@@ -220,7 +220,7 @@ test.describe('Agent lifecycle — the state machine', () => {
         expect((await r2.json()).status).toBe('active');
     });
 
-    test('same-state transitions are rejected 400 (active→resume, paused→pause)', async ({
+    test('same-state transitions: active→resume is rejected 400, paused→pause changes nothing', async ({
         request,
     }) => {
         const user = await registerUserViaAPI(request);
@@ -237,13 +237,15 @@ test.describe('Agent lifecycle — the state machine', () => {
         expect(rr.status()).toBe(400);
         expect((await rr.json()).message).toBe('Cannot transition Agent from active to active.');
 
-        // move to paused, then paused → pause (already paused) → 400
+        // move to paused, then paused → pause (already paused) → 200, nothing changes
         expect((await request.post(`${AGENTS}/${agent.id}/pause`, { headers: H })).status()).toBe(
             200,
         );
         const pp = await request.post(`${AGENTS}/${agent.id}/pause`, { headers: H });
-        expect(pp.status()).toBe(400);
-        expect((await pp.json()).message).toBe('Cannot transition Agent from paused to paused.');
+        expect(pp.status()).toBe(200);
+        const ppBody = await pp.json();
+        expect(ppBody.status).toBe('paused');
+        expect(ppBody.alreadyPaused).toBe(true);
     });
 
     test('run-now is state-gated: draft is refused; an active agent reaches the (unbound) dispatcher', async ({
