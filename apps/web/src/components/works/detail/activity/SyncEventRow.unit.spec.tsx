@@ -42,6 +42,11 @@ describe('SyncEventRow (EW-628 Phase 7)', () => {
         expect(screen.getByText(/1\.2s/)).toBeInTheDocument();
     });
 
+    it('writes whole seconds without a decimal', () => {
+        renderRow({ kind: 'success', source: 'webhook', filesChanged: 3, durationMs: 3000 });
+        expect(screen.getByText(/· 3s/)).toBeInTheDocument();
+    });
+
     it('renders success: em-dash placeholders when SHAs are missing (stats stubbed before gitFacade helper lands)', () => {
         renderRow({ kind: 'success', source: 'poll', filesChanged: 0 });
         expect(screen.getByText(/— → —/)).toBeInTheDocument();
@@ -89,6 +94,7 @@ describe('SyncEventRow (EW-628 Phase 7)', () => {
         expect(container).toHaveTextContent('Regelmäßige Prüfung');
         expect(container).toHaveTextContent('1 Datei');
         expect(container).not.toHaveTextContent('1 Dateien');
+        expect(container).toHaveTextContent('1,2 Sek.');
     });
 
     it('keeps the reason of a skipped sync as the code it is', () => {

@@ -1,6 +1,7 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
+import { useDurationUnitText, type DurationUnitText } from '@/lib/hooks/use-duration-unit-text';
 import { cn } from '@/lib/utils/cn';
 import type { SyncEvent, SyncEventSource } from './SyncEvent.types';
 export type { SyncEvent, SyncEventSource };
@@ -43,8 +44,18 @@ const DOT_CLASS: Record<SyncEvent['kind'], string> = {
     failed: 'bg-destructive',
 };
 
+function durationText(ms: number, unitText: DurationUnitText): string {
+    const seconds = Math.round(ms / 100) / 10;
+    if (Number.isInteger(seconds)) {
+        return unitText(seconds, 'second');
+    }
+    return unitText(seconds, 'second', { fraction: 1 });
+}
+
 export function SyncEventRow({ event }: SyncEventRowProps) {
     const t = useTranslations('dashboard.workDetail.activity.sync');
+    const unitText = useDurationUnitText();
+
     return (
         <div
             data-testid={`sync-event-row-${event.kind}`}
@@ -69,7 +80,7 @@ export function SyncEventRow({ event }: SyncEventRowProps) {
                         </span>{' '}
                         <span>· {t('files', { count: event.filesChanged })}</span>
                         {typeof event.durationMs === 'number' && (
-                            <span> · {Math.round(event.durationMs / 100) / 10}s</span>
+                            <span> · {durationText(event.durationMs, unitText)}</span>
                         )}
                     </div>
                 )}
