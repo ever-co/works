@@ -1,6 +1,8 @@
 import { SCHEDULE_NOT_IMPORTED_WARNING } from '../agents/agent-export.service';
 import { AgentsSkillsTasksImportService } from './agents-skills-tasks-import.service';
 import type { ExportedTask } from './agents-skills-tasks-types';
+import { recordTailSummary } from './account-import-tail';
+import type { ImportResult } from './types';
 
 /**
  * Account-transfer whitelist sweep — the v2 payload tail's Task side.
@@ -124,7 +126,7 @@ describe('AgentsSkillsTasksImportService — Task settings round-trip', () => {
 
             const summary = await svc.importTail(
                 'u-1',
-                { tasks: [makeTask({ extraRepos: EXTRA })] } as any,
+                { tasks: [makeTask({ status: 'backlog', extraRepos: EXTRA })] } as any,
                 { importTasks: true } as any,
             );
 
@@ -250,6 +252,93 @@ describe('AgentsSkillsTasksImportService — Task settings round-trip', () => {
         expect('maxGateAttempts' in tasksService.create.mock.calls[0][1]).toBe(false);
     });
 
+    it('lists a Task imported without its status, chat and assignee, with its new number', async () => {
+        const { svc, tasksService } = makeSvc();
+        tasksService.create.mockResolvedValue({ id: 't-new', slug: 'T-2' });
+        const task = makeTask({
+            chat: [
+                {
+                    authorType: 'user',
+                    authorIdentifier: 'lena.hart',
+                    body: 'January pick?',
+                    createdAt: '2026-12-02T09:00:00.000Z',
+                },
+            ],
+            assignees: [{ type: 'agent', identifier: 'reading-coach' }],
+        });
+
+        const summary = await svc.importTail('u1', { tasks: [task] }, { importTasks: true });
+
+        expect(summary.tasks).toEqual({
+            imported: 1,
+            skipped: 0,
+            errors: [],
+            leftBehind: [
+                'Task T-1: imported as T-2 without its status "todo", its chat message and its assignee',
+            ],
+        });
+    });
+
+    it('adds nothing for a backlog Task imported whole', async () => {
+        const { svc } = makeSvc();
+
+        const summary = await svc.importTail(
+            'u1',
+            { tasks: [makeTask({ status: 'backlog' })] },
+            { importTasks: true },
+        );
+
+        expect(summary.tasks).toEqual({ imported: 1, skipped: 0, errors: [], leftBehind: [] });
+    });
+
+    it('shows a Task it could not import first, among a few hundred imported without their status', async () => {
+        const { svc, tasksService } = makeSvc();
+        tasksService.create.mockImplementation(
+            async (_userId: string, input: { title: string }) => {
+                if (input.title === 'Task 150') {
+                    throw new Error('title is too long');
+                }
+                return { id: `id-${input.title}` };
+            },
+        );
+        const doneTask = (number: number) =>
+            makeTask({ slug: `T-${number}`, title: `Task ${number}`, status: 'done' });
+        const chattedTask = (number: number) =>
+            makeTask({
+                slug: `T-${number}`,
+                title: `Task ${number}`,
+                status: 'backlog',
+                chat: [
+                    {
+                        authorType: 'user',
+                        authorIdentifier: 'lena.hart',
+                        body: 'Done.',
+                        createdAt: '2026-12-02T09:00:00.000Z',
+                    },
+                ],
+            });
+        // Every thirtieth Task has a chat message; Task 150 is one of them and fails.
+        const tasks = Array.from({ length: 300 }, (_, index) => {
+            const number = index + 1;
+            if (number % 30 === 0) {
+                return chattedTask(number);
+            }
+            return doneTask(number);
+        });
+        const result = { warnings: [] as string[] } as ImportResult;
+
+        recordTailSummary(result, await svc.importTail('u1', { tasks }, { importTasks: true }));
+
+        expect(result.tasksImported).toBe(299);
+        expect(result.warnings).toEqual([
+            'Task T-150: title is too long',
+            '290 Tasks start in the backlog: an import does not carry their status',
+            ...[30, 60, 90, 120, 180, 210, 240, 270, 300].map(
+                (number) => `Task T-${number}: imported without its chat message`,
+            ),
+        ]);
+    });
+
     it('omits all three for a pre-sweep payload that never carried them', async () => {
         const { svc, tasksService } = makeSvc();
 
@@ -361,7 +450,9 @@ describe('AgentsSkillsTasksImportService — skill invocationSlug + files round-
             'u1',
             expect.objectContaining({ skillId: 'sk-new', filename: 'owned.md' }),
         );
-        expect(summary.skills.errors[0]).toContain('"foreign.md" not restored');
+        expect(summary.skills.errors).toEqual([
+            'cron: file "foreign.md" not restored, an export carries the file\'s name but not its content. Upload the file to the Skill again.',
+        ]);
     });
 
     it('reports (not throws) when file restore is unavailable in this runtime', async () => {
