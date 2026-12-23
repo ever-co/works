@@ -2,6 +2,7 @@
 
 import { revalidatePath } from 'next/cache';
 import { orgMembersAPI, type OrgInvitation, type OrgMember } from '@/lib/api/org-members';
+import { ApiResponseError } from '@/lib/api/server-api';
 import { accountRequiredMessageOf } from '@/lib/anonymous/account-required';
 
 export type InviteResult =
@@ -19,7 +20,22 @@ export type InviteErrorCode =
     | 'invalid_email'
     | 'organization_has_no_tenant'
     | 'account_required'
+    | 'seat_limit_reached'
+    | 'forbidden'
     | 'unknown';
+
+/** The error name the API gives a full seat allowance, with a 402 (seat-limit.filter.ts). */
+const SEAT_LIMIT_ERROR = 'SeatLimitExceeded';
+
+/** A refusal the API marks by its status and error name rather than by its message. */
+function refusalCodeOf(error: unknown): InviteErrorCode | undefined {
+    if (!(error instanceof ApiResponseError)) return undefined;
+    const isPaymentRequired = error.statusCode === 402;
+    const isSeatLimit = error.details?.error === SEAT_LIMIT_ERROR;
+    if (isPaymentRequired && isSeatLimit) return 'seat_limit_reached';
+    if (error.statusCode === 403) return 'forbidden';
+    return undefined;
+}
 
 function classify(error: unknown): InviteErrorCode {
     if (accountRequiredMessageOf(error)) return 'account_required';
@@ -31,7 +47,9 @@ function classify(error: unknown): InviteErrorCode {
         'invalid_email',
         'organization_has_no_tenant',
     ];
-    return known.find((code) => message.includes(code)) ?? 'unknown';
+    const namedInMessage = known.find((code) => message.includes(code));
+    if (namedInMessage) return namedInMessage;
+    return refusalCodeOf(error) ?? 'unknown';
 }
 
 function revalidateOrgSettings(): void {
