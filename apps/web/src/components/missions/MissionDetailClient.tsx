@@ -660,7 +660,10 @@ export function MissionDetailClient({
                                             href={ROUTES.DASHBOARD_WORK(w.workId)}
                                             className="flex items-center gap-3 p-3 rounded-lg border border-border/60 dark:border-border-dark/60 hover:border-border dark:hover:border-border-dark bg-surface/30 dark:bg-surface-dark/30 hover:bg-surface-secondary dark:hover:bg-surface-secondary-dark transition-colors group"
                                         >
-                                            <span className="text-sm font-medium text-text dark:text-text-dark group-hover:text-primary transition-colors truncate flex-1">
+                                            <span
+                                                dir="auto"
+                                                className="text-sm font-medium text-text dark:text-text-dark group-hover:text-primary transition-colors truncate flex-1"
+                                            >
                                                 {w.ideaTitle}
                                             </span>
                                             <ArrowRight className="w-3.5 h-3.5 text-text-muted shrink-0 rtl:rotate-180" />
@@ -702,7 +705,10 @@ export function MissionDetailClient({
                                                 href={ROUTES.DASHBOARD_WORK(w.workId)}
                                                 className="flex items-center gap-3 p-3 rounded-lg border border-border/60 dark:border-border-dark/60 hover:border-border dark:hover:border-border-dark bg-surface/30 dark:bg-surface-dark/30 hover:bg-surface-secondary dark:hover:bg-surface-secondary-dark transition-colors group"
                                             >
-                                                <span className="text-sm font-medium text-text dark:text-text-dark group-hover:text-primary transition-colors truncate flex-1">
+                                                <span
+                                                    dir="auto"
+                                                    className="text-sm font-medium text-text dark:text-text-dark group-hover:text-primary transition-colors truncate flex-1"
+                                                >
                                                     {w.ideaTitle}
                                                 </span>
                                                 <ArrowRight className="w-3.5 h-3.5 text-text-muted shrink-0 rtl:rotate-180" />

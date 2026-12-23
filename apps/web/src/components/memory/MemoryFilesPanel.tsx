@@ -635,7 +635,9 @@ export function MemoryFilesPanel() {
                                                     className="w-4 h-4 shrink-0 text-text-muted dark:text-text-muted-dark"
                                                     strokeWidth={1.5}
                                                 />
-                                                <span className="truncate">{folder.name}</span>
+                                                <span dir="auto" className="truncate">
+                                                    {folder.name}
+                                                </span>
                                                 {folder.ownerAgentId && (
                                                     <span
                                                         data-testid={`memory-files-agent-badge-${folder.id}`}
@@ -742,6 +744,7 @@ export function MemoryFilesPanel() {
                                                     strokeWidth={1.5}
                                                 />
                                                 <button
+                                                    dir="auto"
                                                     type="button"
                                                     data-testid={`memory-files-preview-${row.id}`}
                                                     title={t('preview')}

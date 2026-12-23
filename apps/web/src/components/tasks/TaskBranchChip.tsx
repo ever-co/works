@@ -41,7 +41,9 @@ export function TaskBranchChip({ task }: { task: Task }) {
                 tone,
             )}
         >
-            <span className="truncate">⎇ {branchShortName(task.branchRef)}</span>
+            <span dir="auto" className="truncate">
+                ⎇ {branchShortName(task.branchRef)}
+            </span>
             {showPr &&
                 (prHref ? (
                     <a

@@ -144,6 +144,7 @@ export const FactRow = forwardRef<HTMLDivElement, FactRowProps>(function FactRow
             />
             <div className="min-w-0 flex-1">
                 <p
+                    dir="auto"
                     data-testid={`fact-body-${fact.id}`}
                     className={cn(
                         'text-sm text-text dark:text-text-dark whitespace-pre-wrap break-words',

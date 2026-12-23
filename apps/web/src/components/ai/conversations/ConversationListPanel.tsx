@@ -171,11 +171,15 @@ export function ConversationListPanel() {
                                     >
                                         <span className="min-w-0 flex-1">
                                             {name && (
-                                                <span className="block truncate text-sm font-semibold text-text dark:text-white">
+                                                <span
+                                                    dir="auto"
+                                                    className="block truncate text-sm font-semibold text-text dark:text-white"
+                                                >
                                                     {name}
                                                 </span>
                                             )}
                                             <span
+                                                dir="auto"
                                                 className={cn(
                                                     'block truncate text-xs',
                                                     name

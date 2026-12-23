@@ -93,6 +93,7 @@ export function SkillDetailClient({
                     <div className="min-w-0 flex-1">
                         <div className="flex items-center gap-2.5 flex-wrap">
                             <h1
+                                dir="auto"
                                 className="text-xl font-semibold text-text dark:text-text-dark truncate"
                                 title={skill.title}
                             >
@@ -107,7 +108,10 @@ export function SkillDetailClient({
                             </span>
                         </div>
                         {skill.description && (
-                            <p className="text-sm text-text-secondary dark:text-text-secondary-dark mt-2 leading-relaxed">
+                            <p
+                                dir="auto"
+                                className="text-sm text-text-secondary dark:text-text-secondary-dark mt-2 leading-relaxed"
+                            >
                                 {skill.description}
                             </p>
                         )}
@@ -439,7 +443,10 @@ function FilesSection({ skillId, initialFiles }: { skillId: string; initialFiles
                             className="flex items-center justify-between gap-3 rounded-lg border border-border/40 dark:border-border-dark/40 bg-surface-secondary/30 dark:bg-surface-secondary-dark/30 px-3 py-2 text-xs"
                         >
                             <span className="flex items-center gap-2 min-w-0 flex-wrap">
-                                <span className="font-mono text-[11px] text-text dark:text-text-dark truncate">
+                                <span
+                                    dir="auto"
+                                    className="font-mono text-[11px] text-text dark:text-text-dark truncate"
+                                >
                                     {f.filename}
                                 </span>
                                 <span
@@ -928,7 +935,9 @@ function SkillBindingTargetPicker({
                                             : 'text-text-secondary dark:text-text-secondary-dark'
                                     }`}
                                 >
-                                    <span className="truncate">{o.label}</span>
+                                    <span dir="auto" className="truncate">
+                                        {o.label}
+                                    </span>
                                     {o.id === value && (
                                         <Check className="w-3.5 h-3.5 shrink-0 text-success" />
                                     )}

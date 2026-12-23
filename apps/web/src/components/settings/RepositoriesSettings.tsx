@@ -309,7 +309,10 @@ export function RepositoriesSettings({
                                     <td className="px-4 py-3 font-medium text-text dark:text-text-dark">
                                         {repo.name}
                                     </td>
-                                    <td className="max-w-[280px] truncate px-4 py-3 text-text-muted dark:text-text-muted-dark">
+                                    <td
+                                        dir="auto"
+                                        className="max-w-[280px] truncate px-4 py-3 text-text-muted dark:text-text-muted-dark"
+                                    >
                                         {repo.url}
                                     </td>
                                     <td className="px-4 py-3 text-text-muted dark:text-text-muted-dark">
@@ -374,7 +377,10 @@ export function RepositoriesSettings({
                                 key={repo.id}
                                 className="flex items-center justify-between gap-3 rounded-lg border border-border/50 px-3 py-2 dark:border-border-dark/50"
                             >
-                                <span className="truncate text-sm text-text dark:text-text-dark">
+                                <span
+                                    dir="auto"
+                                    className="truncate text-sm text-text dark:text-text-dark"
+                                >
                                     {repo.fullName}
                                 </span>
                                 <Button

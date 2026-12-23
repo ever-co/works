@@ -102,6 +102,14 @@ describe('IdeaCard (Phase 5 PR M)', () => {
         expect(container.textContent).not.toContain('plugins.label');
     });
 
+    it('keeps the bar of the reasoning on the side of the page, whatever its language', () => {
+        render(<IdeaCard proposal={minimalProposal} />);
+
+        const reasoning = screen.getByText(/Picks adjacent/);
+        expect(reasoning.tagName).toBe('BDI');
+        expect(reasoning.closest('p')).not.toHaveAttribute('dir');
+    });
+
     it('hides the reasoning paragraph when reasoning is empty', () => {
         const { container } = render(<IdeaCard proposal={{ ...minimalProposal, reasoning: '' }} />);
         expect(container.textContent).not.toMatch(/Picks adjacent/);
@@ -497,11 +505,13 @@ describe('IdeaCard (Phase 5 PR M)', () => {
             </div>
             <h3
               class="mb-2 pe-1 min-w-0 text-sm font-semibold text-text dark:text-text-dark leading-snug line-clamp-2"
+              dir="auto"
             >
               Top AI coding assistants
             </h3>
             <p
               class="text-xs leading-4.5 text-text-secondary dark:text-text-secondary-dark line-clamp-3 min-h-[3lh] mb-3"
+              dir="auto"
             >
               A curated list of the leading AI-powered coding tools used by professional developers in 2026.
             </p>
@@ -530,9 +540,11 @@ describe('IdeaCard (Phase 5 PR M)', () => {
             <p
               class="text-[10px] italic text-text-secondary dark:text-text-secondary-dark line-clamp-2 mb-2 border-s-2 border-border/60 dark:border-white/10 ps-2.5"
             >
-              "
-              Picks adjacent to the user accepting Claude Code
-              "
+              <bdi>
+                "
+                Picks adjacent to the user accepting Claude Code
+                "
+              </bdi>
             </p>
             <div
               class="relative z-10 mt-auto flex items-center gap-2"

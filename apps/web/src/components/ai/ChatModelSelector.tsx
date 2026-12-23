@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { Check, ChevronDown, Loader2, Search } from 'lucide-react';
+import { directionOfText } from '@/lib/utils/bidi';
 import { cn } from '@/lib/utils/cn';
 import {
     cachedModels,
@@ -186,7 +187,9 @@ export function ChatModelSelector({
                     'disabled:cursor-not-allowed disabled:opacity-40',
                 )}
             >
-                <span className="truncate">{activeLabel}</span>
+                <span dir={directionOfText(activeLabel)} className="truncate">
+                    {activeLabel}
+                </span>
                 <ChevronDown
                     className={cn(
                         'h-3 w-3 shrink-0 opacity-50 transition-transform duration-100',
@@ -342,9 +345,14 @@ function ModelRow({
             )}
         >
             <span className="min-w-0 flex-1">
-                <span className="block truncate font-medium">{label}</span>
+                <span dir={directionOfText(label)} className="block truncate font-medium">
+                    {label}
+                </span>
                 {hint && (
-                    <span className="block truncate text-[10px] text-text-muted dark:text-text-muted-dark">
+                    <span
+                        dir={directionOfText(hint)}
+                        className="block truncate text-[10px] text-text-muted dark:text-text-muted-dark"
+                    >
                         {hint}
                     </span>
                 )}

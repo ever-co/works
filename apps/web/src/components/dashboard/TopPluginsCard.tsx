@@ -72,7 +72,10 @@ export function TopPluginsCard({ perPlugin, currency }: TopPluginsCardProps) {
                                     >
                                         {p.capability}
                                     </span>
-                                    <span className="truncate text-text dark:text-text-dark">
+                                    <span
+                                        dir="auto"
+                                        className="truncate text-text dark:text-text-dark"
+                                    >
                                         {p.pluginId}
                                     </span>
                                 </div>

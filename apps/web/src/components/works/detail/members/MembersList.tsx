@@ -31,14 +31,20 @@ export function MembersList({
                     </div>
                     <div className="flex-1 min-w-0">
                         <div className="flex items-center gap-2">
-                            <span className="font-medium text-text dark:text-text-dark truncate">
+                            <span
+                                dir="auto"
+                                className="font-medium text-text dark:text-text-dark truncate"
+                            >
                                 {owner.username}
                             </span>
                             <span className="px-2 py-0.5 text-xs rounded-full bg-primary/10 text-primary">
                                 {t('roles.owner')}
                             </span>
                         </div>
-                        <p className="text-sm text-text-secondary dark:text-text-secondary-dark truncate">
+                        <p
+                            dir="auto"
+                            className="text-sm text-text-secondary dark:text-text-secondary-dark truncate"
+                        >
                             {owner.email}
                         </p>
                     </div>

@@ -89,13 +89,17 @@ export function MissionTeamPanel({ missionId }: { missionId: string }) {
         >
             <div className="min-w-0">
                 <Link
+                    dir="auto"
                     href={ROUTES.DASHBOARD_AGENT(agent.id)}
                     className="block truncate font-medium text-text hover:text-primary hover:underline dark:text-text-dark"
                 >
                     {agent.name}
                 </Link>
                 {detail ? (
-                    <span className="block truncate text-[11px] text-text-muted dark:text-text-muted-dark">
+                    <span
+                        dir="auto"
+                        className="block truncate text-[11px] text-text-muted dark:text-text-muted-dark"
+                    >
                         {detail}
                     </span>
                 ) : null}

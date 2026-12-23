@@ -336,7 +336,7 @@ function UploadEntryRow({ entry, labels, onDismiss }: UploadEntryRowProps) {
                 'border-border dark:border-border-dark bg-card/30 dark:bg-card-primary-dark/20',
             )}
         >
-            <span className="flex-1 truncate font-medium text-text dark:text-text-dark">
+            <span dir="auto" className="flex-1 truncate font-medium text-text dark:text-text-dark">
                 {entry.name}
             </span>
             <span

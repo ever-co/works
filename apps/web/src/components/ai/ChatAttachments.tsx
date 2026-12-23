@@ -250,12 +250,16 @@ export function ChatAttachmentChips({
                                     className="flex min-w-0 cursor-pointer items-center gap-1.5 rounded underline-offset-2 hover:text-text hover:underline dark:hover:text-white"
                                 >
                                     {face}
-                                    <span className="truncate">{item.displayName}</span>
+                                    <span dir="auto" className="truncate">
+                                        {item.displayName}
+                                    </span>
                                 </button>
                             ) : (
                                 <>
                                     {face}
-                                    <span className="truncate">{item.displayName}</span>
+                                    <span dir="auto" className="truncate">
+                                        {item.displayName}
+                                    </span>
                                 </>
                             )}
                             {item.uploading ? <span>{item.progress}%</span> : null}

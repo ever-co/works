@@ -12,7 +12,7 @@ import { cn } from '@/lib/utils/cn';
 import type { TaskStatus } from '@/lib/api/tasks';
 
 const TRIGGER_CLASS =
-    'flex w-fit justify-start text-start text-[10px] text-text-muted hover:text-primary underline';
+    'flex w-fit justify-start whitespace-nowrap text-start text-[10px] text-text-muted hover:text-primary underline';
 
 /** What opened the menu. A key goes to its first or last choice, the pointer to none. */
 type Opener = 'pointer' | 'Enter' | 'ArrowDown' | 'ArrowUp';

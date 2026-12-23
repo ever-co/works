@@ -930,7 +930,10 @@ export function FleetNodeDrawer({
                                         >
                                             <div className="flex items-center justify-between gap-3 flex-wrap">
                                                 <span className="flex items-center gap-2 min-w-0">
-                                                    <span className="font-medium font-mono text-text dark:text-text-dark truncate">
+                                                    <span
+                                                        dir="auto"
+                                                        className="font-medium font-mono text-text dark:text-text-dark truncate"
+                                                    >
                                                         {job.kind}
                                                     </span>
                                                     <span

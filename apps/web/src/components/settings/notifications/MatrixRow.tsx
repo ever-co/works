@@ -90,7 +90,10 @@ export function MatrixRow({
                 <div className="text-sm font-medium text-text dark:text-text-dark">
                     {event.title}
                 </div>
-                <div className="text-xs text-text-secondary dark:text-text-secondary-dark">
+                <div
+                    dir="auto"
+                    className="text-xs text-text-secondary dark:text-text-secondary-dark"
+                >
                     {event.description}
                 </div>
                 {event.alternativeSurface ? (

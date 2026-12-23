@@ -184,6 +184,7 @@ export function PluginSettings({ plugin, oauthConnection, deviceAuthStatus }: Pl
                                 <div>
                                     <div className="flex items-center gap-2.5 flex-wrap">
                                         <h1
+                                            dir="auto"
                                             className="text-xl font-semibold text-text dark:text-text-dark truncate"
                                             title={plugin.name}
                                         >
@@ -205,7 +206,10 @@ export function PluginSettings({ plugin, oauthConnection, deviceAuthStatus }: Pl
                                     </div>
 
                                     {plugin.description && (
-                                        <p className="text-sm text-text-secondary dark:text-text-secondary-dark mt-2 leading-relaxed">
+                                        <p
+                                            dir="auto"
+                                            className="text-sm text-text-secondary dark:text-text-secondary-dark mt-2 leading-relaxed"
+                                        >
                                             {plugin.description}
                                         </p>
                                     )}

@@ -291,9 +291,14 @@ function KanbanView({ artifact }: { artifact: KanbanArtifact }) {
                                 key={i}
                                 className="rounded-md border border-border bg-surface px-2.5 py-1.5 text-[11px] text-text dark:border-border-dark dark:bg-surface-dark dark:text-text-dark"
                             >
-                                <p className="truncate font-medium">{card.title}</p>
+                                <p dir="auto" className="truncate font-medium">
+                                    {card.title}
+                                </p>
                                 {card.subtitle ? (
-                                    <p className="truncate text-[10px] text-text-muted dark:text-text-muted-dark">
+                                    <p
+                                        dir="auto"
+                                        className="truncate text-[10px] text-text-muted dark:text-text-muted-dark"
+                                    >
                                         {card.subtitle}
                                     </p>
                                 ) : null}

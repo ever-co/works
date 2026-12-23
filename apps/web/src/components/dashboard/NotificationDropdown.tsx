@@ -112,7 +112,10 @@ function NotificationItem({
                             </button>
                         )}
                     </div>
-                    <p className="text-xs text-text-secondary dark:text-text-secondary-dark mt-1 line-clamp-2">
+                    <p
+                        dir="auto"
+                        className="text-xs text-text-secondary dark:text-text-secondary-dark mt-1 line-clamp-2"
+                    >
                         {notification.message}
                     </p>
                     <div className="flex items-center justify-between mt-2">

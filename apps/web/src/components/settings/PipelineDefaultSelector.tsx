@@ -127,7 +127,10 @@ export function PipelineDefaultSelector({ plugins }: PipelineDefaultSelectorProp
                                     {plugin.name}
                                 </p>
                                 {plugin.description && (
-                                    <p className="text-xs text-text-muted dark:text-text-muted-dark line-clamp-1">
+                                    <p
+                                        dir="auto"
+                                        className="text-xs text-text-muted dark:text-text-muted-dark line-clamp-1"
+                                    >
                                         {plugin.description}
                                     </p>
                                 )}

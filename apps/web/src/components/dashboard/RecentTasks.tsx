@@ -127,7 +127,10 @@ export function RecentTasks({ tasks, total }: { tasks: Task[]; total?: number })
                                     <span className="text-[10px] font-mono text-text-muted dark:text-text-muted-dark shrink-0">
                                         {task.slug}
                                     </span>
-                                    <span className="text-xs text-text dark:text-text-dark truncate">
+                                    <span
+                                        dir="auto"
+                                        className="text-xs text-text dark:text-text-dark truncate"
+                                    >
                                         {task.title}
                                     </span>
                                 </div>
@@ -204,18 +207,27 @@ function TaskCard({ task }: { task: Task }) {
             )}
         >
             <div className="flex items-center justify-between gap-2">
-                <span className="text-[10px] font-mono text-text-muted dark:text-text-muted-dark truncate">
+                <span
+                    dir="auto"
+                    className="text-[10px] font-mono text-text-muted dark:text-text-muted-dark truncate"
+                >
                     {task.slug}
                 </span>
                 <span className={cn(PILL_BASE, STATUS_TONES[task.status])}>
                     {tTask(`status.${task.status}`)}
                 </span>
             </div>
-            <h3 className="text-sm font-medium text-text dark:text-text-dark line-clamp-2">
+            <h3
+                dir="auto"
+                className="text-sm font-medium text-text dark:text-text-dark line-clamp-2"
+            >
                 {task.title}
             </h3>
             {task.description && (
-                <p className="text-xs text-text-secondary dark:text-text-secondary-dark line-clamp-2">
+                <p
+                    dir="auto"
+                    className="text-xs text-text-secondary dark:text-text-secondary-dark line-clamp-2"
+                >
                     {markdownExcerpt(task.description)}
                 </p>
             )}
@@ -225,6 +237,7 @@ function TaskCard({ task }: { task: Task }) {
                 </span>
                 {task.labels?.slice(0, 3).map((label) => (
                     <span
+                        dir="auto"
                         key={label}
                         className="text-[10px] px-1.5 py-0.5 rounded-md bg-surface-secondary text-text-secondary dark:bg-white/6 dark:text-text-secondary-dark truncate max-w-[8rem]"
                     >

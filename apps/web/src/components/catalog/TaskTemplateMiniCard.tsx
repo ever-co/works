@@ -18,7 +18,10 @@ export function TaskTemplateMiniCard({ template }: { template: CatalogTaskTempla
         >
             <ListChecks className="h-4 w-4 shrink-0 text-text-muted" aria-hidden="true" />
             <div className="min-w-0 flex-1">
-                <p className="truncate text-sm font-medium text-text dark:text-text-dark">
+                <p
+                    dir="auto"
+                    className="truncate text-sm font-medium text-text dark:text-text-dark"
+                >
                     {template.name}
                 </p>
                 <p className="text-xs text-text-muted dark:text-text-muted-dark">

@@ -131,11 +131,17 @@ function AgentPreviewCard({
                         )}
                     </div>
                     <div className="min-w-0">
-                        <h3 className="text-sm font-semibold text-text dark:text-text-dark truncate leading-snug">
+                        <h3
+                            dir="auto"
+                            className="text-sm font-semibold text-text dark:text-text-dark truncate leading-snug"
+                        >
                             {agent.name}
                         </h3>
                         {agent.title ? (
-                            <p className="text-xs text-text-muted dark:text-text-muted-dark truncate mt-0.5">
+                            <p
+                                dir="auto"
+                                className="text-xs text-text-muted dark:text-text-muted-dark truncate mt-0.5"
+                            >
                                 {agent.title}
                             </p>
                         ) : null}

@@ -620,7 +620,9 @@ function CanvasChip({ artifact }: { artifact: CanvasArtifact }) {
             )}
         >
             <BarChart3 className="w-3 h-3 text-primary dark:text-primary-400 shrink-0" />
-            <span className="truncate">{artifact.title}</span>
+            <span dir="auto" className="truncate">
+                {artifact.title}
+            </span>
             <span className="text-text-muted dark:text-text-muted-dark">· {t('inCanvas')}</span>
         </button>
     );
@@ -644,7 +646,9 @@ function WorkList({ output }: { output: unknown }) {
                 const inner = (
                     <>
                         <FolderOpen className="w-3 h-3 text-primary dark:text-primary-400 shrink-0" />
-                        <span className="flex-1 min-w-0 truncate">{dir.name}</span>
+                        <span dir="auto" className="flex-1 min-w-0 truncate">
+                            {dir.name}
+                        </span>
                         <span className="text-text-muted dark:text-text-muted-dark flex items-center gap-1 shrink-0 whitespace-nowrap">
                             {dir.itemsCount}
                             <ExternalLink className="w-2.5 h-2.5" />
@@ -688,7 +692,9 @@ function WorkDetail({ output }: { output: unknown }) {
             )}
         >
             <FolderOpen className="w-3 h-3 text-primary dark:text-primary-400 shrink-0" />
-            <span className="flex-1 min-w-0 truncate font-medium">{data.name}</span>
+            <span dir="auto" className="flex-1 min-w-0 truncate font-medium">
+                {data.name}
+            </span>
             <ExternalLink className="w-2.5 h-2.5 text-text-muted shrink-0" />
         </Link>
     );
@@ -862,7 +868,10 @@ function WebSearchResult({ output }: { output: unknown }) {
                         {t('unavailable')}
                     </span>
                 </div>
-                <p className="text-[11px] text-text-muted dark:text-text-muted-dark mb-2">
+                <p
+                    dir="auto"
+                    className="text-[11px] text-text-muted dark:text-text-muted-dark mb-2"
+                >
                     {data.message}
                 </p>
                 {safeSetupUrl && (
@@ -922,7 +931,9 @@ function WebSearchResult({ output }: { output: unknown }) {
                     )}
                 >
                     <Compass className="w-3 h-3 text-primary dark:text-primary-400 shrink-0" />
-                    <span className="flex-1 min-w-0 truncate">{result.title}</span>
+                    <span dir="auto" className="flex-1 min-w-0 truncate">
+                        {result.title}
+                    </span>
                     <ExternalLink className="w-2.5 h-2.5 text-text-muted shrink-0" />
                 </a>
             ))}
@@ -942,7 +953,7 @@ function UserInfo({ output }: { output: unknown }) {
     return (
         <div className="flex items-center gap-2 mt-1 px-2.5 py-1.5 rounded-md text-[11px] text-text dark:text-text-dark">
             <Check className="w-3 h-3 text-success shrink-0" />
-            <span className="truncate">
+            <span dir="auto" className="truncate">
                 {data.user.username} ({data.user.email})
             </span>
         </div>

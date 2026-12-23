@@ -412,6 +412,7 @@ export function SessionsBoardClient({
                                             >
                                                 <SessionStateGlyph glyph={sessionGlyph(session)} />
                                                 <Link
+                                                    dir="auto"
                                                     href={ROUTES.DASHBOARD_FLEET_SESSION(
                                                         session.id,
                                                     )}

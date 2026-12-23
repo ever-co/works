@@ -150,7 +150,10 @@ export function EverGauzyIntegrationCard({
                                 className="flex items-start justify-between gap-3 px-4 py-3"
                             >
                                 <div className="min-w-0">
-                                    <div className="text-sm font-medium text-text dark:text-text-dark truncate">
+                                    <div
+                                        dir="auto"
+                                        className="text-sm font-medium text-text dark:text-text-dark truncate"
+                                    >
                                         {key.name}
                                     </div>
                                     <div className="text-xs text-text-muted dark:text-text-muted-dark">

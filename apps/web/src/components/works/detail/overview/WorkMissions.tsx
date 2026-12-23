@@ -55,6 +55,7 @@ export function WorkMissions({ relations }: WorkMissionsProps) {
                         data-testid={`work-missions-row-${r.missionId}-${r.relation}`}
                     >
                         <Link
+                            dir="auto"
                             href={ROUTES.DASHBOARD_MISSION(r.missionId)}
                             className="min-w-0 flex-1 truncate text-sm font-medium text-text dark:text-text-dark hover:text-primary transition-colors"
                         >

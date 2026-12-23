@@ -164,7 +164,10 @@ export function PipelineModeSelector({
                                     )}
                                 </span>
                                 {provider.description && (
-                                    <p className="mt-0.5 text-xs text-text-muted dark:text-text-muted-dark">
+                                    <p
+                                        dir="auto"
+                                        className="mt-0.5 text-xs text-text-muted dark:text-text-muted-dark"
+                                    >
                                         {provider.description}
                                     </p>
                                 )}

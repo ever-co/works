@@ -136,7 +136,10 @@ export function PortRow({
                 </span>
             )}
             {program && (
-                <span className="min-w-0 truncate text-text-muted dark:text-text-muted-dark">
+                <span
+                    dir="auto"
+                    className="min-w-0 truncate text-text-muted dark:text-text-muted-dark"
+                >
                     {port.container ? (
                         <Link
                             href={`${ROUTES.DASHBOARD_FLEET_COMPUTER(nodeId, 'docker')}&container=${encodeURIComponent(port.container.id)}`}

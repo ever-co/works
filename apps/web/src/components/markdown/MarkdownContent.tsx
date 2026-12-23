@@ -445,6 +445,7 @@ export const MarkdownInline = memo(function MarkdownInline({
 
     return (
         <span
+            dir="auto"
             data-testid={testId}
             className={cn(
                 '[&_code]:rounded [&_code]:bg-black/5 dark:[&_code]:bg-white/10 [&_code]:px-1 [&_code]:py-0.5 [&_code]:text-[0.9em]',

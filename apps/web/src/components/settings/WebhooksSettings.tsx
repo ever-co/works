@@ -306,7 +306,9 @@ function WebhookRow({
                 <td className="py-2">
                     <div className="break-all font-medium">{sub.url}</div>
                     {sub.description && (
-                        <div className="text-xs text-muted-foreground">{sub.description}</div>
+                        <div dir="auto" className="text-xs text-muted-foreground">
+                            {sub.description}
+                        </div>
                     )}
                     {sub.version === 2 && sub.organizationIds && (
                         <div className="text-xs text-muted-foreground">

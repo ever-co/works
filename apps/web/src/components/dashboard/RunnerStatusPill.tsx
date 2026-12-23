@@ -226,7 +226,10 @@ export function RunnerStatusPill({
                                         ) : (
                                             <Server className="w-3.5 h-3.5 text-text-muted dark:text-text-muted-dark shrink-0" />
                                         )}
-                                        <span className="flex-1 min-w-0 text-xs font-medium text-text dark:text-text-dark truncate">
+                                        <span
+                                            dir="auto"
+                                            className="flex-1 min-w-0 text-xs font-medium text-text dark:text-text-dark truncate"
+                                        >
                                             {node.name}
                                         </span>
                                         <span className="inline-flex items-center gap-1 text-[11px] text-text-muted dark:text-text-muted-dark shrink-0">

@@ -83,7 +83,10 @@ export function TaskWorkflowTemplatesList({
                         >
                             <div className="flex items-start justify-between gap-2">
                                 <div className="min-w-0">
-                                    <h3 className="text-sm font-medium text-text dark:text-text-dark truncate">
+                                    <h3
+                                        dir="auto"
+                                        className="text-sm font-medium text-text dark:text-text-dark truncate"
+                                    >
                                         {template.name}
                                     </h3>
                                     <p className="text-[11px] font-mono text-text-muted">
@@ -103,7 +106,10 @@ export function TaskWorkflowTemplatesList({
                                 </Button>
                             </div>
                             {template.description && (
-                                <p className="text-xs text-text-secondary dark:text-text-secondary-dark line-clamp-3">
+                                <p
+                                    dir="auto"
+                                    className="text-xs text-text-secondary dark:text-text-secondary-dark line-clamp-3"
+                                >
                                     {template.description}
                                 </p>
                             )}

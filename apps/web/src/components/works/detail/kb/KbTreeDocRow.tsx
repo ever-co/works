@@ -76,7 +76,9 @@ export function KbTreeDocRow({ workId, doc, href, isActive }: KbTreeDocRowProps)
                         : 'text-text-secondary dark:text-text-secondary-dark/80 hover:bg-card-hover dark:hover:bg-card-primary-dark/40 hover:text-text dark:hover:text-text-dark',
                 )}
             >
-                <span className="truncate">{title}</span>
+                <span dir="auto" className="truncate">
+                    {title}
+                </span>
                 {doc.locked ? (
                     <span
                         aria-label="locked"

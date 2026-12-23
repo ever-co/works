@@ -54,10 +54,16 @@ export function MissionCard({ mission }: { mission: Mission }) {
                         <Target strokeWidth={1.4} className="w-4 h-4 text-concept-missions" />
                     </div>
                     <div className="min-w-0 flex-1">
-                        <h3 className="text-sm font-semibold text-text dark:text-text-dark leading-snug line-clamp-2">
+                        <h3
+                            dir="auto"
+                            className="text-sm font-semibold text-text dark:text-text-dark leading-snug line-clamp-2"
+                        >
                             {mission.title}
                         </h3>
-                        <p className="mt-1 text-xs text-text-muted dark:text-text-muted-dark line-clamp-2">
+                        <p
+                            dir="auto"
+                            className="mt-1 text-xs text-text-muted dark:text-text-muted-dark line-clamp-2"
+                        >
                             {markdownExcerpt(mission.description)}
                         </p>
                     </div>

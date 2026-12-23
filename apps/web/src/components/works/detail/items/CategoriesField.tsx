@@ -211,6 +211,7 @@ export const CategoriesField = memo(function CategoriesField({
                                         }
                                     >
                                         <span
+                                            dir="auto"
                                             className={cn(
                                                 'block truncate',
                                                 isSelected && 'font-medium',
