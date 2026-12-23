@@ -150,7 +150,7 @@ export function AppEnvironmentCard({ workId, initialEnv = null }: AppEnvironment
                         onClick={() => setImporting(true)}
                         data-testid="app-env-import-open"
                     >
-                        <FileUp className="mr-1 h-3.5 w-3.5" aria-hidden="true" />
+                        <FileUp className="me-1 h-3.5 w-3.5" aria-hidden="true" />
                         {t('import.open')}
                     </Button>
                 )}
@@ -329,7 +329,7 @@ function EnvRow({
                     data-testid="app-env-edit"
                     aria-label={t('editAria', { name: entry.name })}
                 >
-                    <Pencil className="mr-1 h-3.5 w-3.5" aria-hidden="true" />
+                    <Pencil className="me-1 h-3.5 w-3.5" aria-hidden="true" />
                     {entry.set ? t('edit') : t('setValue')}
                 </Button>
             )}
@@ -342,7 +342,7 @@ function EnvRow({
                     data-testid="app-env-rotate-open"
                     aria-label={t('rotate.aria', { name: entry.name })}
                 >
-                    <RefreshCcw className="mr-1 h-3.5 w-3.5" aria-hidden="true" />
+                    <RefreshCcw className="me-1 h-3.5 w-3.5" aria-hidden="true" />
                     {t('rotate.open')}
                 </Button>
             )}

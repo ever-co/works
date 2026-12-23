@@ -9,6 +9,7 @@ import type { AgentRunRepository } from '../database/repositories/agent-run.repo
 import type { ActivityLogService } from '../activity-log/activity-log.service';
 import type { TaskTransitionService } from './task-transition.service';
 import type { OpenRecurrenceInstance, OpenRecurrenceInstances } from './recurrence-overlap';
+import { withTaskTitle } from './task-activity-details';
 
 /**
  * Recurring Tasks overlap limit — freeing the slot of an instance whose run failed for a reason
@@ -241,18 +242,21 @@ async function recordFreed(
             action: ActivityActionType.TASK_TRANSITIONED,
             status: ActivityStatus.COMPLETED,
             summary: `Cancelled ${instance.slug}: its run failed before doing any work (${reason}); freed its loop slot.`,
-            details: {
-                from: TaskStatus.TODO,
-                to: TaskStatus.CANCELLED,
-                force: false,
-                source: 'schedule',
-                reason: 'failed-run-slot-freed',
-                reasonCode: reason,
-                scheduleId: `recurring_task:${template.id}`,
-                runId,
-                resourceType: 'task',
-                resourceId: instance.id,
-            },
+            details: withTaskTitle(
+                {
+                    from: TaskStatus.TODO,
+                    to: TaskStatus.CANCELLED,
+                    force: false,
+                    source: 'schedule',
+                    reason: 'failed-run-slot-freed',
+                    reasonCode: reason,
+                    scheduleId: `recurring_task:${template.id}`,
+                    runId,
+                    resourceType: 'task',
+                    resourceId: instance.id,
+                },
+                instance.title,
+            ),
         });
     } catch (err) {
         deps.warn(`Activity row for freed slot ${instance.id} failed: ${err}`);

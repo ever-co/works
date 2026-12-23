@@ -103,7 +103,7 @@ export function DeployProviderSelector({
                                 )}
                             >
                                 <PluginIcon icon={provider.icon} name={provider.name} size={40} />
-                                <div className="flex-1 text-left">
+                                <div className="flex-1 text-start">
                                     <p className="font-medium text-text dark:text-text-dark">
                                         {provider.name}
                                     </p>
@@ -160,7 +160,7 @@ export function DeployProviderSelector({
                         {current && (
                             <PluginIcon icon={current.icon} name={current.name} size={32} />
                         )}
-                        <div className="text-left">
+                        <div className="text-start">
                             <p className="text-sm font-medium text-text dark:text-text-dark">
                                 {current?.name || selectedProvider}
                             </p>
@@ -204,7 +204,7 @@ export function DeployProviderSelector({
                                         name={provider.name}
                                         size={28}
                                     />
-                                    <span className="flex-1 text-left text-sm font-medium text-text dark:text-text-dark">
+                                    <span className="flex-1 text-start text-sm font-medium text-text dark:text-text-dark">
                                         {provider.name}
                                     </span>
                                     {isSelected && <Check className="w-4 h-4 text-primary" />}

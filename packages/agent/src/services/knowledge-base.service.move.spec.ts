@@ -363,6 +363,7 @@ describe('KnowledgeBaseService.moveDocument — rename a Work document', () => {
             workId: WORK_ID,
             details: {
                 documentId: DOC_ID,
+                title: 'Voice',
                 changedFields: ['path', 'slug'],
                 previousPath: 'brand/voice.md',
                 path: 'brand/tone.md',

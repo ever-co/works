@@ -1,5 +1,8 @@
 // @vitest-environment node
-import { describe, expect, it } from 'vitest';
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { HELP_ARTICLE_ID_PATTERN, HELP_LIMITS, HELP_SECTIONS } from '@ever-works/contracts/api';
 import type {
     HelpArticleBody,
@@ -89,6 +92,62 @@ describe('help catalog — freshness', () => {
     it('mirrors the section and limit vocabularies in @ever-works/contracts', () => {
         expect(GENERATOR_SECTIONS).toEqual([...HELP_SECTIONS]);
         expect(GENERATOR_LIMITS).toEqual({ ...HELP_LIMITS });
+    });
+});
+
+describe('help catalog — page length', () => {
+    const SOURCE = 'docs/features/long-page.md';
+    const NEARLY_FULL = 57_000;
+    let repoRoot: string;
+
+    beforeEach(() => {
+        repoRoot = mkdtempSync(join(tmpdir(), 'help-page-length-'));
+        mkdirSync(join(repoRoot, 'docs/features'), { recursive: true });
+    });
+
+    afterEach(() => {
+        rmSync(repoRoot, { recursive: true, force: true });
+    });
+
+    function buildPageOf(length: number) {
+        const heading = '## Heading\n\n';
+        const body = heading + 'a'.repeat(length - heading.length);
+        writeFileSync(join(repoRoot, SOURCE), `---\ntitle: Long page\n---\n${body}`);
+        const article = {
+            source: SOURCE,
+            section: 'start-here',
+            order: 10,
+            summary: 'A long page.',
+            keywords: [],
+            documents: [],
+            related: [],
+            reviewedAt: '2026-12-23',
+        };
+        return buildHelpManual({ repoRoot, manifest: { articles: [article] } });
+    }
+
+    it('says nothing below 95 percent of the limit', () => {
+        const { errors, warnings, notices } = buildPageOf(NEARLY_FULL - 1);
+        expect({ errors, warnings, notices }).toEqual({ errors: [], warnings: [], notices: [] });
+    });
+
+    it.each([NEARLY_FULL, HELP_LIMITS.bodyChars])(
+        'names a page of %i characters without failing',
+        (length) => {
+            const { errors, warnings, notices } = buildPageOf(length);
+            expect({ errors, warnings }).toEqual({ errors: [], warnings: [] });
+            expect(notices).toEqual([
+                `${SOURCE}: body has ${length} of at most ${HELP_LIMITS.bodyChars} characters; move a section to its own page before it is full`,
+            ]);
+        },
+    );
+
+    it('still refuses a page over the limit', () => {
+        const { errors, notices } = buildPageOf(HELP_LIMITS.bodyChars + 1);
+        expect(errors).toEqual([
+            `${SOURCE}: body is longer than ${HELP_LIMITS.bodyChars} characters`,
+        ]);
+        expect(notices).toEqual([]);
     });
 });
 

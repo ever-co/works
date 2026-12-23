@@ -85,7 +85,7 @@ export function WebsiteConfigSettings({ workId }: WebsiteConfigSettingsProps) {
                 )}
             >
                 <AccordionTrigger className="px-5 py-3.5 hover:no-underline hover:bg-surface/50 dark:hover:bg-surface-dark/50">
-                    <div className="text-left">
+                    <div className="text-start">
                         <span className="text-sm font-semibold text-text dark:text-text-dark">
                             {t('title')}
                         </span>

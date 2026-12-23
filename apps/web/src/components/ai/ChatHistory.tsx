@@ -103,7 +103,7 @@ export function ChatHistory({ onClose }: ChatHistoryProps) {
                                         if (e.key === 'Enter' && !isDeleting) handleSelect(conv.id);
                                     }}
                                     className={cn(
-                                        'flex items-center gap-2 w-full px-3 py-2.5 rounded-lg text-left group',
+                                        'flex items-center gap-2 w-full px-3 py-2.5 rounded-lg text-start group',
                                         'transition-colors duration-75 cursor-pointer',
                                         isActive
                                             ? 'bg-primary/8 dark:bg-white/4'

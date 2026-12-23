@@ -65,6 +65,9 @@ export const LIMITS = {
     externalHrefChars: 2048,
 };
 
+/** Share of `LIMITS.bodyChars` from which the generator says that a page is nearly full. */
+const NEARLY_FULL_SHARE = 0.95;
+
 const ARTICLE_ID = /^[a-z0-9-]{3,64}$/;
 const ROUTE_KEY = /^[A-Z][A-Z0-9_]*$/;
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
@@ -777,12 +780,14 @@ export function readManifest(path = MANIFEST_PATH) {
 
 /**
  * Build the whole manual in memory. Returns the committed catalog source, the
- * per-article bodies, and every error (hard failures) and warning (constructs
- * rendered in a degraded form). Performs no writes.
+ * per-article bodies, every error (hard failures) and warning (constructs
+ * rendered in a degraded form), and every notice (printed, never a failure).
+ * Performs no writes.
  */
 export function buildHelpManual({ repoRoot = REPO_ROOT, manifest = readManifest() } = {}) {
     const errors = [];
     const warnings = [];
+    const notices = [];
     const entries = Array.isArray(manifest?.articles) ? manifest.articles : [];
     if (entries.length === 0) errors.push('manual.json: "articles" must be a non-empty array');
     if (entries.length > LIMITS.maxArticles) {
@@ -866,6 +871,10 @@ export function buildHelpManual({ repoRoot = REPO_ROOT, manifest = readManifest(
         }
         if (body.length > LIMITS.bodyChars)
             fail(`body is longer than ${LIMITS.bodyChars} characters`);
+        else if (body.length >= LIMITS.bodyChars * NEARLY_FULL_SHARE)
+            notices.push(
+                `${source}: body has ${body.length} of at most ${LIMITS.bodyChars} characters; move a section to its own page before it is full`,
+            );
 
         const resolveTarget = createResolver({
             repoRoot,
@@ -933,7 +942,14 @@ export function buildHelpManual({ repoRoot = REPO_ROOT, manifest = readManifest(
             a.title.localeCompare(b.title, 'en'),
     );
 
-    return { articles, bodies, catalogSource: renderCatalogModule(articles), errors, warnings };
+    return {
+        articles,
+        bodies,
+        catalogSource: renderCatalogModule(articles),
+        errors,
+        warnings,
+        notices,
+    };
 }
 
 // ─── Output ────────────────────────────────────────────────────────────────
@@ -1011,6 +1027,7 @@ function main(argv) {
 
     const result = buildHelpManual();
     for (const warning of result.warnings) log(`WARNING ${warning}`);
+    for (const notice of result.notices) log(`WARNING ${notice}`);
     if (result.errors.length > 0) {
         for (const error of result.errors) log(`ERROR ${error}`);
         return 1;

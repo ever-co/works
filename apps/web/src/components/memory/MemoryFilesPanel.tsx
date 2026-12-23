@@ -395,7 +395,7 @@ export function MemoryFilesPanel() {
                     {/* Search — a non-empty query searches every folder */}
                     <div className="relative">
                         <Search
-                            className="pointer-events-none absolute left-2 top-1/2 w-3.5 h-3.5 -translate-y-1/2 text-text-muted dark:text-text-muted-dark"
+                            className="pointer-events-none absolute start-2 top-1/2 w-3.5 h-3.5 -translate-y-1/2 text-text-muted dark:text-text-muted-dark"
                             strokeWidth={1.5}
                         />
                         <input
@@ -407,7 +407,7 @@ export function MemoryFilesPanel() {
                             aria-label={t('searchPlaceholder')}
                             maxLength={200}
                             className={cn(
-                                'w-44 rounded-lg py-2 pl-7 pr-2 text-xs outline-none transition-colors',
+                                'w-44 rounded-lg py-2 ps-7 pe-2 text-xs outline-none transition-colors',
                                 'bg-card dark:bg-card-primary-dark border border-card-border dark:border-white/9',
                                 'text-text dark:text-text-dark placeholder-text-muted dark:placeholder-text-muted-dark',
                                 'focus:border-primary dark:focus:border-white/20',
@@ -608,12 +608,12 @@ export function MemoryFilesPanel() {
                     <div className="overflow-x-auto">
                         <table className="w-full text-sm">
                             <thead>
-                                <tr className="text-left text-xs text-text-muted dark:text-text-muted-dark">
-                                    <th className="py-1.5 pr-3 font-medium">{t('columnName')}</th>
-                                    <th className="py-1.5 pr-3 font-medium w-24">
+                                <tr className="text-start text-xs text-text-muted dark:text-text-muted-dark">
+                                    <th className="py-1.5 pe-3 font-medium">{t('columnName')}</th>
+                                    <th className="py-1.5 pe-3 font-medium w-24">
                                         {t('columnSize')}
                                     </th>
-                                    <th className="py-1.5 pr-3 font-medium w-32">
+                                    <th className="py-1.5 pe-3 font-medium w-32">
                                         {t('columnModified')}
                                     </th>
                                     <th className="py-1.5 w-40" aria-label={t('columnActions')} />
@@ -625,7 +625,7 @@ export function MemoryFilesPanel() {
                                         key={folder.id}
                                         data-testid={`memory-files-folder-${folder.id}`}
                                     >
-                                        <td className="py-2 pr-3">
+                                        <td className="py-2 pe-3">
                                             <button
                                                 type="button"
                                                 onClick={() => setCurrentFolderId(folder.id)}
@@ -656,10 +656,10 @@ export function MemoryFilesPanel() {
                                                 </span>
                                             </button>
                                         </td>
-                                        <td className="py-2 pr-3 text-text-muted dark:text-text-muted-dark">
+                                        <td className="py-2 pe-3 text-text-muted dark:text-text-muted-dark">
                                             —
                                         </td>
-                                        <td className="py-2 pr-3 text-text-muted dark:text-text-muted-dark">
+                                        <td className="py-2 pe-3 text-text-muted dark:text-text-muted-dark">
                                             {dateTimeText(folder.updatedAt, SHORT_DATE)}
                                         </td>
                                         <td className="py-2">
@@ -737,7 +737,7 @@ export function MemoryFilesPanel() {
                                         key={`${row.source}:${row.id}`}
                                         data-testid={`memory-files-row-${row.id}`}
                                     >
-                                        <td className="py-2 pr-3">
+                                        <td className="py-2 pe-3">
                                             <span className="inline-flex items-center gap-2 min-w-0 text-text dark:text-text-dark">
                                                 <FileText
                                                     className="w-4 h-4 shrink-0 text-text-muted dark:text-text-muted-dark"
@@ -758,10 +758,10 @@ export function MemoryFilesPanel() {
                                                 </span>
                                             </span>
                                         </td>
-                                        <td className="py-2 pr-3 text-text-muted dark:text-text-muted-dark">
+                                        <td className="py-2 pe-3 text-text-muted dark:text-text-muted-dark">
                                             {formatSize(row.size, locale)}
                                         </td>
-                                        <td className="py-2 pr-3 text-text-muted dark:text-text-muted-dark">
+                                        <td className="py-2 pe-3 text-text-muted dark:text-text-muted-dark">
                                             {dateTimeText(row.updatedAt, SHORT_DATE)}
                                         </td>
                                         <td className="py-2">

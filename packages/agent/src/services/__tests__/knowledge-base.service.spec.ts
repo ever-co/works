@@ -1665,6 +1665,12 @@ describe('KnowledgeBaseService', () => {
                     ActivityActionType.KB_DOCUMENT_CREATED,
                 ]),
             );
+            expect(activityLog.log).toHaveBeenCalledWith(
+                expect.objectContaining({
+                    actionType: ActivityActionType.KB_DOCUMENT_CREATED,
+                    details: expect.objectContaining({ title: 'Brand voice' }),
+                }),
+            );
         });
 
         it('dedup: returns existing row + emits kb_upload_deduped, no storage write', async () => {
@@ -1878,6 +1884,12 @@ describe('KnowledgeBaseService', () => {
             );
             expect(kinds).toContain(ActivityActionType.KB_UPLOAD_EXTRACTION_SKIPPED);
             expect(kinds).toContain(ActivityActionType.KB_DOCUMENT_CREATED);
+            expect(activityLog.log).toHaveBeenCalledWith(
+                expect.objectContaining({
+                    actionType: ActivityActionType.KB_DOCUMENT_CREATED,
+                    details: expect.objectContaining({ title: stubDoc.title }),
+                }),
+            );
         });
 
         it('viewable binary whose extraction FAILS (pdf): FAILED branch creates a viewable stub doc', async () => {

@@ -329,7 +329,7 @@ export function KbAddDocModal({
                                             data-tag-slug={tag.slug}
                                             onClick={() => addTag(tag.slug)}
                                             className={cn(
-                                                'flex w-full items-center gap-2 px-2 py-1 text-left',
+                                                'flex w-full items-center gap-2 px-2 py-1 text-start',
                                                 'hover:bg-card-hover dark:hover:bg-card-primary-dark/40',
                                             )}
                                         >
