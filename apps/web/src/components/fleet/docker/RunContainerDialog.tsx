@@ -115,7 +115,9 @@ export function RunContainerDialog({
                                         })
                                     }
                                 />
-                                <span aria-hidden>→</span>
+                                <span aria-hidden className="inline-block rtl:-scale-x-100">
+                                    →
+                                </span>
                                 <input
                                     className={FIELD}
                                     inputMode="numeric"
@@ -248,7 +250,9 @@ export function RunContainerDialog({
                                         })
                                     }
                                 />
-                                <span aria-hidden>→</span>
+                                <span aria-hidden className="inline-block rtl:-scale-x-100">
+                                    →
+                                </span>
                                 <input
                                     className={FIELD}
                                     aria-label={t('volumeTarget')}

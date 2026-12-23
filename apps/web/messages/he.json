@@ -15363,7 +15363,7 @@
                 "retry": "נסה שוב",
                 "empty": "אין לכם עדיין מחשבים.",
                 "addComputer": "הוסף מחשב",
-                "stopped": "כל המחשבים נעצרו: כל פעולה נדחית עד לביטול העצירה תחת הגדרות → Fleet. הקריאה ממשיכה לעבוד.",
+                "stopped": "כל המחשבים נעצרו: כל פעולה נדחית עד לביטול העצירה תחת הגדרות ← Fleet. הקריאה ממשיכה לעבוד.",
                 "comingSoon": "בקרוב",
                 "change": "שנה",
                 "computerRefuses": "המחשב הזה מסרב",
@@ -15483,7 +15483,7 @@
             "dialog": {
                 "title": "תיקון עם סוכן במחשב הזה",
                 "subtitle": "{slug} · {title}",
-                "killSwitch": "כל המחשבים נעצרו. בטלו את העצירה תחת הגדרות → Fleet כדי להתחיל הפעלות.",
+                "killSwitch": "כל המחשבים נעצרו. בטלו את העצירה תחת הגדרות ← Fleet כדי להתחיל הפעלות.",
                 "loadFailed": "לא ניתן היה לקרוא את רשימת המחשבים שלכם.",
                 "computer": "מחשב",
                 "agent": "סוכן",
@@ -16394,7 +16394,7 @@
             },
             "settings": {
                 "moreSettings": "תגיות היכולות, המגבלות, תקרת העלות והחלפת פרטי הגישה נמצאות תחת",
-                "moreSettingsLink": "מחשבים → פרטים",
+                "moreSettingsLink": "מחשבים ← פרטים",
                 "machine": {
                     "title": "הגדרות המכונה",
                     "body": "תגיות היכולות, מגבלות המשאבים, תקרת העלות היומית, מחזור החיים של הצומת ופרטי הגישה שלו: אותה חלונית כמו \"פרטים\" בלשונית \"מחשבים\".",
@@ -16830,7 +16830,7 @@
                 "cancel": "ביטול",
                 "costOwner": "ההפעלה הזו משתמשת בהתחברות שלכם ל-{provider} ב-{node}. Ever Works לא מחייבת עליה אסימונים.",
                 "costShell": "shell ב-{node}, עם ההתחברות שלכם. אין עליו שום חיוב.",
-                "costAgent": "{agent} רץ מבודד ב-{node}: עם הגדרות משלו, אף פעם לא שלכם. ההרצה מופיעה תחת פעילות → הרצות עם העלות שלה.",
+                "costAgent": "{agent} רץ מבודד ב-{node}: עם הגדרות משלו, אף פעם לא שלכם. ההרצה מופיעה תחת פעילות ← הרצות עם העלות שלה.",
                 "noConsent": "הפעלות הבעלים דורשות --manage ב-{node}.",
                 "failed": "לא ניתן היה להתחיל את ההפעלה.",
                 "agentPick": "סוכן",
@@ -17060,7 +17060,7 @@
                 "sessions": "{count, plural, one {הפעלה אחת} two {שתי הפעלות} other {# הפעלות}}",
                 "manageOnly": "סוכנים צריכים שקבלת עבודה תופעל כאן",
                 "newSession": "הפעלה חדשה",
-                "noComputers": "עדיין אין מחשבים: הוסיפו מחשב תחת Fleet → מחשבים."
+                "noComputers": "עדיין אין מחשבים: הוסיפו מחשב תחת Fleet ← מחשבים."
             },
             "palette": {
                 "needsYou": "צריכות אתכם",
@@ -17087,7 +17087,7 @@
                 "offline": "{name} מנותק. נסו שוב כשיחזור.",
                 "consentMissing": "ניהול המכונה כבוי ב-{name}, ולכן אי אפשר להציג {family}. הריצו שם את זה:",
                 "permissionDenied": "רק הבעלים של {name} יכולים לראות או לשנות בו {family}.",
-                "killSwitch": "כל המחשבים נעצרו. פעולות חיות מושהות עד לביטול העצירה תחת הגדרות → Fleet.",
+                "killSwitch": "כל המחשבים נעצרו. פעולות חיות מושהות עד לביטול העצירה תחת הגדרות ← Fleet.",
                 "killSwitchLastKnown": "כל המחשבים נעצרו: מוצגת התשובה האחרונה. הפעולות מושהות.",
                 "lastKnown": "{name} לא ענה לרענון האחרון: מוצגת התשובה האחרונה.",
                 "unsupported": "{name} עוד לא יכול לעשות את זה.",
@@ -17482,7 +17482,7 @@
                 "pullsNote": "האימג׳ יימשך אם הוא עדיין לא נמצא ב-{name}.",
                 "image": "אימג׳",
                 "name": "שם",
-                "ports": "פורטים (מארח → קונטיינר)",
+                "ports": "פורטים (מארח ← קונטיינר)",
                 "hostPort": "פורט במארח",
                 "containerPort": "פורט בקונטיינר",
                 "addPort": "הוסף פורט",
@@ -17803,9 +17803,9 @@
             },
             "operations": {
                 "title": "פעולות",
-                "download": "⬇ {label} → הדפדפן שלכם",
-                "upload": "⬆ {label} → {node}",
-                "copy": "⇄ {label} · {from} → {to}",
+                "download": "⬇ {label} ← הדפדפן שלכם",
+                "upload": "⬆ {label} ‏← {node}",
+                "copy": "⇄ {label} ‏· {from} ‏← {to}",
                 "running": "{percent}% · {speed}/s",
                 "runningNoTotal": "{moved} · {speed}/s",
                 "cancel": "ביטול",
@@ -17936,7 +17936,7 @@
             "unavailable": {
                 "killSwitch": {
                     "title": "כל המחשבים נעצרו",
-                    "body": "עצירת ה-Fleet מופעלת. בטלו אותה תחת הגדרות → Fleet כדי להציג שוב שולחנות עבודה."
+                    "body": "עצירת ה-Fleet מופעלת. בטלו אותה תחת הגדרות ← Fleet כדי להציג שוב שולחנות עבודה."
                 },
                 "kindUnsupported": {
                     "title": "עוד לא זמין לסוג הזה של מחשב",
@@ -17982,7 +17982,7 @@
                     "title": "{name} אינו מחובר כרגע",
                     "body": "הוא מתחבר מחדש בעצמו; נסו שוב בעוד רגע."
                 },
-                "settingsOn": "ב-{name}: ‎{path}‎ → אשרו את ever-works-screen.",
+                "settingsOn": "ב-{name}: ‎{path}‎ ← אשרו את ever-works-screen.",
                 "browserStill": "עדיין אפשר לצפות בדפדפן של הסוכן במחשב הזה.",
                 "copy": "העתק",
                 "copied": "הועתק",
@@ -18368,7 +18368,7 @@
                     "docker": "מבודד בקונטיינר"
                 },
                 "sourceGithub": "לפי הדיווח של GitHub",
-                "acceptPermission": "לאפליקציית GitHub של Ever Works חסרה כאן ההרשאה “{permission}”. אשרו את ההרשאות המעודכנות של האפליקציה ב-GitHub (הגדרות ההתקנה → “Review request” → “Accept new permissions”), ואז לחצו על “התקן מחדש”.",
+                "acceptPermission": "לאפליקציית GitHub של Ever Works חסרה כאן ההרשאה “{permission}”. אשרו את ההרשאות המעודכנות של האפליקציה ב-GitHub (הגדרות ההתקנה ← “Review request” ‏← “Accept new permissions”), ואז לחצו על “התקן מחדש”.",
                 "sourceNode": "לפי הדיווח של {name}",
                 "job": "“{job}”",
                 "jobRun": "“{job}” הרצה #{run}",
@@ -18441,7 +18441,7 @@
                 "failed": "לא ניתן היה להתקין את ה-runners.",
                 "choose": "בחרו מאגר או ארגון",
                 "checkingPermission": "בודק את ההרשאה של אפליקציית GitHub ב-{target}…",
-                "repoPermissionHint": "כדי להשתמש ב-runners של מאגר, לאפליקציית GitHub של Ever Works צריכה להיות ההרשאה “Administration: Read and write” במאגר. אם ההתקנה שלה קדמה להרשאה הזו, אשרו תחילה את ההרשאות המעודכנות של האפליקציה ב-GitHub: הגדרות ההתקנה → “Review request” → “Accept new permissions”.",
+                "repoPermissionHint": "כדי להשתמש ב-runners של מאגר, לאפליקציית GitHub של Ever Works צריכה להיות ההרשאה “Administration: Read and write” במאגר. אם ההתקנה שלה קדמה להרשאה הזו, אשרו תחילה את ההרשאות המעודכנות של האפליקציה ב-GitHub: הגדרות ההתקנה ← “Review request” ‏← “Accept new permissions”.",
                 "shareWarning": "אם האפשרות מסומנת, ה-runners האלה יכולים לשלוט בכל קונטיינר ב-{name} ולהריץ שם כל דבר כ-root. השאירו אותה לא מסומנת, אלא אם ה-Jobs שלכם זקוקים לה."
             },
             "palette": {

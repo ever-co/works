@@ -115,4 +115,10 @@ describe.each(['ar', 'he'])('Machine text inside a sentence (%s)', (locale) => {
         expect(values.length).toBeGreaterThan(15);
         expect(bare).toEqual([]);
     });
+
+    it('points from the first value to the second', () => {
+        const backwards = sentences(bundle.fleet, 'fleet').filter(({ text }) => text.includes('→'));
+
+        expect(backwards).toEqual([]);
+    });
 });
