@@ -5,9 +5,9 @@ import english from '../../../../messages/en.json';
 import { isolateLeftToRight } from '@/lib/utils/bidi';
 import { portsText } from './docker.shared';
 
-const web = { hostPort: 8080, containerPort: 80, proto: 'tcp' as const };
-const dns = { hostPort: 5353, containerPort: 53, proto: 'udp' as const };
-const database = { hostPort: null, containerPort: 5432, proto: 'tcp' as const };
+const web = { hostIp: null, hostPort: 8080, containerPort: 80, proto: 'tcp' as const };
+const dns = { hostIp: null, hostPort: 5353, containerPort: 53, proto: 'udp' as const };
+const database = { hostIp: null, hostPort: null, containerPort: 5432, proto: 'tcp' as const };
 
 function internalIn(locale: 'ar' | 'en') {
     const messages = locale === 'ar' ? arabic : english;
