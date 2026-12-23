@@ -3470,7 +3470,7 @@
                 "refusedFallback": "L’exécution n’a pas démarré.",
                 "refusals": {
                     "jobRuntimeNotConfigured": "L’exécution n’a pas démarré : aucun environnement d’exécution des jobs en arrière-plan n’est configuré sur cette installation. Configurez-en un, puis relancez la Tâche.",
-                    "agentNotFound": "L’exécution n’a pas démarré : cet Agent n’existe plus. Choisissez-en un autre.",
+                    "agentNotFound": "L’exécution n’a pas démarré : cet Agent est introuvable. Choisissez-en un autre.",
                     "appChangesPaused": "Les modifications des apps sont suspendues par l’opérateur. Vos Tâches et l’historique sont conservés ; réessayez quand les modifications auront repris.",
                     "noCommitPermission": "Cet Agent ne peut pas faire de commit, et les modifications d’une app passent toujours par une branche.",
                     "noIsolatedRuntime": "Le code de cette app ne peut s’exécuter que sur l’une de vos machines ou dans un bac à sable isolé, et rien de tel n’est configuré.",

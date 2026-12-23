@@ -3439,7 +3439,7 @@
                 "refusedFallback": "Çalıştırma başlamadı.",
                 "refusals": {
                     "jobRuntimeNotConfigured": "Çalıştırma başlamadı: bu kurulumda arka plan işleri için bir çalıştırma ortamı yapılandırılmamış. Bir tane kurun, ardından Görevi yeniden çalıştırın.",
-                    "agentNotFound": "Çalıştırma başlamadı: bu Ajan artık yok. Başka bir Ajan seçin.",
+                    "agentNotFound": "Çalıştırma başlamadı: bu Ajan bulunamadı. Başka bir Ajan seçin.",
                     "appChangesPaused": "Uygulama değişiklikleri operatör tarafından duraklatıldı. Görevleriniz ve geçmişiniz korunuyor; değişiklikler devam ettiğinde yeniden deneyin.",
                     "noCommitPermission": "Bu Ajan commit yapamıyor ve bir uygulamadaki değişiklikler her zaman bir daldan geçer.",
                     "noIsolatedRuntime": "Bu uygulamanın kodu yalnızca makinelerinizden birinde veya yalıtılmış bir ortamda çalışabilir ve hiçbiri kurulu değil.",

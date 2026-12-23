@@ -3439,7 +3439,7 @@
                 "refusedFallback": "运行未启动。",
                 "refusals": {
                     "jobRuntimeNotConfigured": "运行未启动：此安装未配置后台作业运行时。请先完成配置，然后重新运行此任务。",
-                    "agentNotFound": "运行未启动：此智能体已不存在。请选择其他智能体。",
+                    "agentNotFound": "运行未启动：找不到此智能体。请选择其他智能体。",
                     "appChangesPaused": "运营方已暂停对应用的更改。您的任务和历史记录会保留；更改恢复后请重试。",
                     "noCommitPermission": "此智能体无法提交代码，而对应用的更改始终通过分支进行。",
                     "noIsolatedRuntime": "此应用的代码只能在您的某台机器上或隔离的沙盒中运行，而目前两者都未设置。",

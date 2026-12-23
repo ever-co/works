@@ -3470,7 +3470,7 @@
                 "refusedFallback": "Die Ausführung wurde nicht gestartet.",
                 "refusals": {
                     "jobRuntimeNotConfigured": "Die Ausführung wurde nicht gestartet: Auf dieser Installation ist keine Laufzeitumgebung für Hintergrundjobs konfiguriert. Richten Sie eine ein und führen Sie die Aufgabe dann erneut aus.",
-                    "agentNotFound": "Die Ausführung wurde nicht gestartet: Diesen Agenten gibt es nicht mehr. Wählen Sie einen anderen.",
+                    "agentNotFound": "Die Ausführung wurde nicht gestartet: Dieser Agent wurde nicht gefunden. Wählen Sie einen anderen.",
                     "appChangesPaused": "Änderungen an Apps sind vom Betreiber angehalten. Ihre Aufgaben und der Verlauf bleiben erhalten; versuchen Sie es erneut, sobald Änderungen wieder möglich sind.",
                     "noCommitPermission": "Dieser Agent darf nicht committen, und Änderungen an einer App laufen immer über einen Branch.",
                     "noIsolatedRuntime": "Der Code dieser App kann nur auf einem Ihrer Geräte oder in einer isolierten Sandbox laufen, und nichts davon ist eingerichtet.",

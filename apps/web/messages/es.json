@@ -3470,7 +3470,7 @@
                 "refusedFallback": "La ejecución no se inició.",
                 "refusals": {
                     "jobRuntimeNotConfigured": "La ejecución no se inició: no hay ningún entorno de ejecución de jobs en segundo plano configurado en esta instalación. Configura uno y vuelve a ejecutar la Tarea.",
-                    "agentNotFound": "La ejecución no se inició: este Agente ya no existe. Elige otro.",
+                    "agentNotFound": "La ejecución no se inició: no se encontró este Agente. Elige otro.",
                     "appChangesPaused": "El operador ha pausado los cambios en las apps. Tus Tareas y el historial se conservan; inténtalo de nuevo cuando se reanuden los cambios.",
                     "noCommitPermission": "Este Agente no puede hacer commits, y los cambios en una app siempre pasan por una rama.",
                     "noIsolatedRuntime": "El código de esta app solo puede ejecutarse en una de tus máquinas o en un entorno de pruebas aislado, y no hay ninguno configurado.",

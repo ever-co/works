@@ -3685,7 +3685,7 @@
                 "refusedFallback": "The run did not start.",
                 "refusals": {
                     "jobRuntimeNotConfigured": "The run did not start: no background job runtime is configured on this installation. Set one up, then run the Task again.",
-                    "agentNotFound": "The run did not start: this Agent no longer exists. Choose another one.",
+                    "agentNotFound": "The run did not start: this Agent could not be found. Choose another one.",
                     "appChangesPaused": "Changes to apps are paused by the operator. Your Tasks and history are kept; try again once changes are resumed.",
                     "noCommitPermission": "This Agent can't commit, and changes to an app always go through a branch.",
                     "noIsolatedRuntime": "This app's code can only run on one of your machines or in an isolated sandbox, and none is set up.",

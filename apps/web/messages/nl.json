@@ -3439,7 +3439,7 @@
                 "refusedFallback": "De uitvoering is niet gestart.",
                 "refusals": {
                     "jobRuntimeNotConfigured": "De uitvoering is niet gestart: op deze installatie is geen job-runtime voor achtergrondjobs geconfigureerd. Stel er een in en voer de Taak daarna opnieuw uit.",
-                    "agentNotFound": "De uitvoering is niet gestart: deze Agent bestaat niet meer. Kies een andere.",
+                    "agentNotFound": "De uitvoering is niet gestart: deze Agent is niet gevonden. Kies een andere.",
                     "appChangesPaused": "Wijzigingen aan apps zijn door de beheerder gepauzeerd. Je Taken en geschiedenis blijven bewaard; probeer het opnieuw zodra wijzigingen weer mogelijk zijn.",
                     "noCommitPermission": "Deze Agent mag niet committen, en wijzigingen aan een app lopen altijd via een branch.",
                     "noIsolatedRuntime": "De code van deze app kan alleen op een van je machines of in een geïsoleerde sandbox draaien, en er is niets ingesteld.",

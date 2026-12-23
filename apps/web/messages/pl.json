@@ -3439,7 +3439,7 @@
                 "refusedFallback": "Uruchomienie się nie rozpoczęło.",
                 "refusals": {
                     "jobRuntimeNotConfigured": "Uruchomienie się nie rozpoczęło: w tej instalacji nie skonfigurowano środowiska wykonawczego zadań w tle. Skonfiguruj je, a potem uruchom zadanie ponownie.",
-                    "agentNotFound": "Uruchomienie się nie rozpoczęło: ten agent już nie istnieje. Wybierz innego.",
+                    "agentNotFound": "Uruchomienie się nie rozpoczęło: nie znaleziono tego agenta. Wybierz innego.",
                     "appChangesPaused": "Operator wstrzymał zmiany w aplikacjach. Twoje zadania i historia są zachowane; spróbuj ponownie, gdy zmiany zostaną wznowione.",
                     "noCommitPermission": "Ten agent nie może tworzyć commitów, a zmiany w aplikacji zawsze przechodzą przez gałąź.",
                     "noIsolatedRuntime": "Kod tej aplikacji może działać tylko na jednej z Twoich maszyn albo w izolowanej piaskownicy, a żadna nie jest skonfigurowana.",

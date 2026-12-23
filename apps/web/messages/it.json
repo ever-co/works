@@ -3439,7 +3439,7 @@
                 "refusedFallback": "L’esecuzione non è stata avviata.",
                 "refusals": {
                     "jobRuntimeNotConfigured": "L’esecuzione non è stata avviata: su questa installazione non è configurato nessun runtime per i job in background. Configurane uno, poi esegui di nuovo il Task.",
-                    "agentNotFound": "L’esecuzione non è stata avviata: questo Agente non esiste più. Scegline un altro.",
+                    "agentNotFound": "L’esecuzione non è stata avviata: questo Agente non è stato trovato. Scegline un altro.",
                     "appChangesPaused": "Le modifiche alle app sono sospese dall’operatore. I tuoi Task e la cronologia restano; riprova quando le modifiche saranno riprese.",
                     "noCommitPermission": "Questo Agente non può fare commit, e le modifiche a un’app passano sempre da un branch.",
                     "noIsolatedRuntime": "Il codice di questa app può essere eseguito solo su una delle tue macchine o in una sandbox isolata, e non ne è configurata nessuna.",

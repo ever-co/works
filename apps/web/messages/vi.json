@@ -3439,7 +3439,7 @@
                 "refusedFallback": "Lượt chạy chưa bắt đầu.",
                 "refusals": {
                     "jobRuntimeNotConfigured": "Lượt chạy chưa bắt đầu: bản cài đặt này chưa được cấu hình môi trường chạy tác vụ nền. Hãy thiết lập một môi trường, rồi chạy lại Task.",
-                    "agentNotFound": "Lượt chạy chưa bắt đầu: Agent này không còn tồn tại. Hãy chọn Agent khác.",
+                    "agentNotFound": "Lượt chạy chưa bắt đầu: không tìm thấy Agent này. Hãy chọn Agent khác.",
                     "appChangesPaused": "Người vận hành đã tạm dừng các thay đổi đối với ứng dụng. Các Task và lịch sử của bạn vẫn được giữ; hãy thử lại khi các thay đổi được tiếp tục.",
                     "noCommitPermission": "Agent này không thể commit, và các thay đổi của ứng dụng luôn đi qua một nhánh.",
                     "noIsolatedRuntime": "Mã của ứng dụng này chỉ có thể chạy trên một máy của bạn hoặc trong sandbox cô lập, và chưa có gì được thiết lập.",

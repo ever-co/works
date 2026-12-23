@@ -3439,7 +3439,7 @@
                 "refusedFallback": "Eksekusi tidak dimulai.",
                 "refusals": {
                     "jobRuntimeNotConfigured": "Eksekusi tidak dimulai: runtime job latar belakang belum dikonfigurasi pada instalasi ini. Siapkan runtime, lalu jalankan Tugas ini lagi.",
-                    "agentNotFound": "Eksekusi tidak dimulai: Agen ini sudah tidak ada. Pilih Agen lain.",
+                    "agentNotFound": "Eksekusi tidak dimulai: Agen ini tidak ditemukan. Pilih Agen lain.",
                     "appChangesPaused": "Perubahan pada aplikasi dijeda oleh operator. Tugas dan riwayat Anda tetap tersimpan; coba lagi setelah perubahan dilanjutkan.",
                     "noCommitPermission": "Agen ini tidak dapat melakukan commit, dan perubahan pada aplikasi selalu melalui branch.",
                     "noIsolatedRuntime": "Kode aplikasi ini hanya dapat berjalan di salah satu mesin Anda atau di sandbox terisolasi, dan belum ada yang disiapkan.",
