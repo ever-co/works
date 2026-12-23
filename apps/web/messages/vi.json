@@ -3808,11 +3808,11 @@
                 "provenanceCapturedLong": "Được soạn nháp từ một lượt chạy.",
                 "openRun": "Mở lượt chạy đó"
             },
-            "skillTitle": "Kỹ năng",
+            "skillTitle": "Skill",
             "slashCommands": "Lệnh gạch chéo của Skill",
             "templatesPage": {
                 "title": "Mẫu Skill",
-                "description": "Nội dung Skill dùng lại được (quy ước, tài liệu tham khảo, hướng dẫn phong cách) mà Tác nhân của bạn có thể đưa vào qua ràng buộc."
+                "description": "Nội dung Skill dùng lại được (quy ước, tài liệu tham khảo, hướng dẫn phong cách) mà Agent của bạn có thể đưa vào qua ràng buộc."
             }
         },
         "templatesPage": {
@@ -4262,11 +4262,11 @@
                 "viaStandingTasksUnnamed": "Task định kỳ trên một Work đính kèm"
             },
             "agentsTab": {
-                "title": "Tác nhân",
+                "title": "Agent",
                 "newAgent": "Agent mới",
-                "pageTitle": "Tác nhân: Sứ mệnh",
-                "subtitle": "Các Tác nhân thuộc Sứ mệnh này.",
-                "empty": "Sứ mệnh này chưa có Tác nhân nào."
+                "pageTitle": "Agent: Sứ mệnh",
+                "subtitle": "Các Agent thuộc Sứ mệnh này.",
+                "empty": "Sứ mệnh này chưa có Agent nào."
             }
         },
         "ideasPage": {

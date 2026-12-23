@@ -3812,7 +3812,7 @@
             "slashCommands": "技能斜杠命令",
             "templatesPage": {
                 "title": "技能模板",
-                "description": "可重复使用的技能内容（约定、参考资料、风格指南），你的代理可以通过绑定来引入。"
+                "description": "可重复使用的技能内容（约定、参考资料、风格指南），你的智能体可以通过绑定来引入。"
             }
         },
         "templatesPage": {
@@ -4262,11 +4262,11 @@
                 "viaStandingTasksUnnamed": "已关联 Work 上的定期任务"
             },
             "agentsTab": {
-                "title": "代理",
-                "newAgent": "新代理",
-                "pageTitle": "代理：使命",
-                "subtitle": "属于此使命的代理。",
-                "empty": "此使命还没有代理。"
+                "title": "智能体",
+                "newAgent": "新智能体",
+                "pageTitle": "智能体：使命",
+                "subtitle": "属于此使命的智能体。",
+                "empty": "此使命还没有智能体。"
             }
         },
         "ideasPage": {

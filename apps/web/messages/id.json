@@ -3811,7 +3811,7 @@
             "skillTitle": "Keterampilan",
             "slashCommands": "Perintah garis miring untuk keterampilan",
             "templatesPage": {
-                "title": "Templat keterampilan",
+                "title": "Template keterampilan",
                 "description": "Teks Keterampilan yang dapat dipakai ulang (konvensi, referensi, panduan gaya) yang dapat disertakan Agen Anda melalui penyambungan."
             }
         },

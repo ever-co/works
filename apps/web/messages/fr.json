@@ -13544,7 +13544,7 @@
                     "authConfigMissing": "Saisissez l'identifiant authConfig (ac_*) de {toolkit} avant de vous connecter. Créez-en un dans le tableau de bord Composio.",
                     "connectFailed": "Impossible de lancer la connexion",
                     "unsafeRedirect": "Composio a renvoyé une URL de redirection non sûre. La connexion a été interrompue.",
-                    "empty": "Aucun toolkit reçu. Saisissez d'abord votre clé API Composio dans les paramètres du greffon.",
+                    "empty": "Aucun toolkit reçu. Saisissez d'abord votre clé API Composio dans les paramètres du plugin.",
                     "authConfigLabel": "authConfigId pour {toolkit}",
                     "waiting": "En attente…"
                 },
@@ -15041,15 +15041,15 @@
             "disabled": "Désactivé",
             "actions": "Actions",
             "remove": "Retirer",
-            "title": "Liste des greffons autorisés",
-            "subtitle": "Paquets tiers dont l'installation à l'exécution est autorisée (EW-693). Les greffons maison <code>@ever-works/*</code> sont toujours autorisés et n'apparaissent pas ici.",
+            "title": "Liste des plugins autorisés",
+            "subtitle": "Paquets tiers dont l'installation à l'exécution est autorisée (EW-693). Les plugins maison <code>@ever-works/*</code> sont toujours autorisés et n'apparaissent pas ici.",
             "addTitle": "Ajouter un paquet",
             "packageName": "Nom du paquet",
             "versionRange": "Plage de versions",
             "submit": "Ajouter à la liste",
             "required": "Le nom du paquet et la plage de versions sont obligatoires.",
             "empty": "La liste est encore vide. Ajoutez un paquet ci-dessus.",
-            "confirmRemove": "Retirer « {name} » de la liste des greffons autorisés ?"
+            "confirmRemove": "Retirer « {name} » de la liste des plugins autorisés ?"
         }
     },
     "layout": {
