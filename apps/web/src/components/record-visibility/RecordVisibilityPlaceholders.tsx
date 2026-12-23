@@ -17,7 +17,7 @@ export function VisibilityPlaceholder() {
                 <div className="flex flex-wrap items-center gap-2 text-sm">
                     <span className={cn(BAR, 'h-4 w-4')} />
                     <span className={cn(BAR, 'font-medium')}>{t('label')}</span>
-                    <span className={cn(BAR, 'border border-transparent py-1 pe-8 ps-2')}>
+                    <span className={cn(BAR, 'truncate border border-transparent py-1 pe-8 ps-2')}>
                         {usualChoice}
                     </span>
                 </div>
