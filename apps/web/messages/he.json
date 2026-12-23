@@ -11302,71 +11302,71 @@
             }
         },
         "newPage": {
-            "title": "+ New",
-            "subtitle": "Tell us what you want to build. Pick a chip to bias toward a specific kind, or use one of the cards below for the per-mode flow.",
-            "promptLabel": "What do you want to build?",
-            "promptPlaceholder": "Describe what you want — e.g. \"A weekly curated list of new AI coding agents\" or \"Landing page for my SaaS launch\".",
-            "chipLabel": "Pick a kind",
+            "title": "התחל משהו חדש",
+            "subtitle": "ספר לנו מה ברצונך לבנות. בחר סוג למטה כדי לכוון את התוצאה.",
+            "promptLabel": "מה ברצונך לבנות?",
+            "promptPlaceholder": "תאר מה אתה רוצה, למשל \"רשימה שבועית אצורה של סוכני קוד חדשים מבוססי AI\" או \"דף נחיתה להשקת ה-SaaS שלי\".",
+            "chipLabel": "בחירת סוג",
             "chips": {
-                "mission": "Mission",
-                "idea": "Idea",
+                "mission": "יוזמה",
+                "idea": "רעיון",
                 "agent": "סוכן",
                 "task": "משימה",
-                "website": "Website",
-                "landing-page": "Landing Page",
-                "blog": "Blog",
-                "directory": "Directory",
-                "awesome-repo": "Awesome Repo",
-                "knowledge-base": "Knowledge Base",
+                "website": "אתר אינטרנט",
+                "landing-page": "דף נחיתה",
+                "blog": "בלוג",
+                "directory": "מדריך",
+                "awesome-repo": "מאגר Awesome",
+                "knowledge-base": "מאגר ידע",
                 "repo": "מאגר",
-                "company": "Company",
-                "app": "App",
-                "store": "Store"
+                "company": "חברה",
+                "app": "אפליקציה",
+                "store": "חנות"
             },
             "chipDescriptions": {
-                "mission": "An ongoing Goal the agent keeps working on — generates Ideas on a schedule or one-shot.",
-                "idea": "A one-shot brief the agent turns into a Work plan you can build.",
-                "agent": "An AI teammate that acts across Missions, Works, or your whole Workspace.",
-                "task": "A trackable item assigned to a person or an Agent.",
-                "website": "A multi-page site for a business, service, or brand — generated content + code.",
-                "landing-page": "A focused one-pager — waitlists, product launches, webinar signups, lead capture.",
-                "blog": "A blog with categories, RSS, code highlighting, and SEO-ready content.",
-                "directory": "A curated directory site with search, filters, and structured item data.",
-                "awesome-repo": "An awesome-list repo — markdown index, categorized links, and refreshable metadata.",
-                "knowledge-base": "A help center of how-to guides and reference articles, grouped in sections.",
+                "mission": "יעד מתמשך שהסוכן ממשיך לעבוד עליו, ומפיק רעיונות לפי תזמון או באופן חד-פעמי.",
+                "idea": "תקציר חד-פעמי שהסוכן הופך לתוכנית של Work שאפשר לבנות.",
+                "agent": "חבר צוות מבוסס AI שפועל ביוזמות, ב-Works או בכל סביבת העבודה.",
+                "task": "פריט שאפשר לעקוב אחריו, משויך לאדם או לסוכן.",
+                "website": "אתר מרובה עמודים לעסק, לשירות או למותג, עם תוכן וקוד שנוצרים אוטומטית.",
+                "landing-page": "עמוד יחיד וממוקד: רשימות המתנה, השקות מוצרים, הרשמות לוובינרים ואיסוף לידים.",
+                "blog": "בלוג עם קטגוריות, RSS, הדגשת קוד ותוכן מוכן ל-SEO.",
+                "directory": "אתר מדריך אצור עם חיפוש, מסננים ונתוני פריטים מובנים.",
+                "awesome-repo": "מאגר של רשימת Awesome: אינדקס Markdown, קישורים מסווגים ומטא-נתונים שאפשר לרענן.",
+                "knowledge-base": "מרכז עזרה עם מדריכים ומאמרי עיון, מאורגנים במדורים.",
                 "repo": "מאגר קוד קיים כ-Work — משימות, יעדים והרצות צי מצטרפים אליו. שום דבר לא נוצר או נפרס.",
-                "company": "Register a new entity. Becomes an Organization in your account.",
+                "company": "רישום ישות חדשה. היא תהפוך לארגון בחשבון שלך.",
                 "app": "הרץ ופתח כל מאגר GitHub — קשר אותו או צור לו Fork, ואז בחר היכן הוא ירוץ.",
-                "store": "A product catalog — products with prices, categories, and tags, each linking to its own page. No checkout yet."
+                "store": "קטלוג מוצרים עם מחירים, קטגוריות ותגיות, וכל מוצר מקשר לעמוד משלו. עדיין ללא תשלום באתר."
             },
-            "submit": "Create",
+            "submit": "צור",
             "submitTitle": "צור",
-            "or": "or",
+            "or": "או",
             "hints": {
-                "minLength": "Add a description (at least 10 characters) to enable Create."
+                "minLength": "הוסף תיאור (לפחות 10 תווים) כדי להתחיל."
             },
             "toasts": {
-                "missionCreated": "Mission created",
-                "ideaCreated": "Idea added",
+                "missionCreated": "היוזמה נוצרה",
+                "ideaCreated": "הרעיון נוסף",
                 "agentDraft": "פותח הגדרות סוכן — סיים כדי ליצור.",
                 "taskDraft": "פותח הגדרות משימה — סיים כדי ליצור.",
-                "submitError": "Couldn't create. Please try again."
+                "submitError": "לא ניתן היה ליצור. נסה שוב."
             },
             "cards": {
                 "ai": {
-                    "title": "Create Work with AI",
-                    "subtitle": "Describe what you want and let the agent prepare an approval-ready plan.",
-                    "cta": "Get started"
+                    "title": "צור Work עם AI",
+                    "subtitle": "תאר מה אתה רוצה ותן לסוכן להכין תוכנית מוכנה לאישור.",
+                    "cta": "התחל"
                 },
                 "manual": {
-                    "title": "Create Work Manually",
-                    "subtitle": "Configure every step yourself — provider, template, items, and deploy.",
-                    "cta": "Configure now"
+                    "title": "צור Work ידנית",
+                    "subtitle": "הגדר כל שלב בעצמך: ספק, תבנית, פריטים ופריסה.",
+                    "cta": "הגדר עכשיו"
                 },
                 "import": {
-                    "title": "Import Existing Work",
-                    "subtitle": "Bring in a Work you already have — repo, items, and provider settings.",
-                    "cta": "Import now"
+                    "title": "ייבא Work קיים",
+                    "subtitle": "הבא Work שכבר יש לך: מאגר, פריטים והגדרות ספק.",
+                    "cta": "ייבא עכשיו"
                 }
             }
         },

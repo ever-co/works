@@ -11062,74 +11062,74 @@
             }
         },
         "newPage": {
-            "title": "+ New",
-            "subtitle": "Tell us what you want to build. Pick a chip to bias toward a specific kind, or use one of the cards below for the per-mode flow.",
-            "promptLabel": "What do you want to build?",
-            "promptPlaceholder": "Describe what you want — e.g. \"A weekly curated list of new AI coding agents\" or \"Landing page for my SaaS launch\".",
-            "chipLabel": "Pick a kind",
+            "title": "Почніть щось нове",
+            "subtitle": "Розкажіть, що ви хочете створити. Виберіть вид нижче, щоб спрямувати результат.",
+            "promptLabel": "Що ви хочете створити?",
+            "promptPlaceholder": "Опишіть, що вам потрібно, наприклад «Щотижнева добірка нових ШІ-агентів для програмування» або «Лендинг для запуску мого SaaS».",
+            "chipLabel": "Виберіть вид",
             "chips": {
-                "mission": "Mission",
-                "idea": "Idea",
-                "website": "Website",
-                "landing-page": "Landing Page",
-                "blog": "Blog",
-                "directory": "Directory",
-                "awesome-repo": "Awesome Repo",
-                "knowledge-base": "Knowledge Base",
+                "mission": "Місія",
+                "idea": "Ідея",
+                "website": "Вебсайт",
+                "landing-page": "Лендинг",
+                "blog": "Блог",
+                "directory": "Каталог",
+                "awesome-repo": "Awesome-репозиторій",
+                "knowledge-base": "База знань",
                 "repo": "Репозиторій",
-                "company": "Company",
-                "agent": "Agent",
-                "task": "Task",
-                "app": "App",
-                "store": "Store"
+                "company": "Компанія",
+                "agent": "Агент",
+                "task": "Завдання",
+                "app": "Застосунок",
+                "store": "Магазин"
             },
             "chipDescriptions": {
-                "mission": "An ongoing Goal the agent keeps working on — generates Ideas on a schedule or one-shot.",
-                "idea": "A one-shot brief the agent turns into a Work plan you can build.",
-                "agent": "An AI teammate that acts across Missions, Works, or your whole Workspace.",
-                "task": "A trackable item assigned to a person or an Agent.",
-                "website": "A multi-page site for a business, service, or brand — generated content + code.",
-                "landing-page": "A focused one-pager — waitlists, product launches, webinar signups, lead capture.",
-                "blog": "A blog with categories, RSS, code highlighting, and SEO-ready content.",
-                "directory": "A curated directory site with search, filters, and structured item data.",
-                "awesome-repo": "An awesome-list repo — markdown index, categorized links, and refreshable metadata.",
-                "knowledge-base": "A help center of how-to guides and reference articles, grouped in sections.",
+                "mission": "Постійна Ціль, над якою агент продовжує працювати: створює Ідеї за розкладом або одноразово.",
+                "idea": "Одноразовий опис, який агент перетворює на план Work, готовий до збірки.",
+                "agent": "ШІ-колега, який працює з місіями, Works або з усім вашим робочим простором.",
+                "task": "Елемент, перебіг якого можна відстежувати, призначений людині або Агенту.",
+                "website": "Багатосторінковий сайт компанії, послуги або бренду зі згенерованим контентом і кодом.",
+                "landing-page": "Одна сторінка з однією метою: списки очікування, запуски продуктів, реєстрація на вебінари, збір контактів.",
+                "blog": "Блог із категоріями, RSS, підсвічуванням коду та контентом, готовим для SEO.",
+                "directory": "Сайт-каталог із дібраними елементами, пошуком, фільтрами та структурованими даними.",
+                "awesome-repo": "Репозиторій у форматі awesome-list: індекс у Markdown, посилання за категоріями та оновлювані метадані.",
+                "knowledge-base": "Центр допомоги з практичними посібниками та довідковими статтями, згрупованими за розділами.",
                 "repo": "Наявний репозиторій коду як Work — до нього прив’язуються завдання, цілі та запуски флоту. Нічого не генерується й не розгортається.",
-                "company": "Register a new entity. Becomes an Organization in your account.",
+                "company": "Зареєструйте нову юридичну особу. Вона стане Організацією у вашому обліковому записі.",
                 "app": "Запускайте й розвивайте будь-який репозиторій GitHub — прив’яжіть його або створіть форк, а потім виберіть, де він працюватиме.",
-                "store": "A product catalog — products with prices, categories, and tags, each linking to its own page. No checkout yet."
+                "store": "Каталог товарів із цінами, категоріями та тегами, де кожен товар має посилання на власну сторінку. Оформлення замовлення поки немає."
             },
-            "submit": "Create",
-            "or": "or",
+            "submit": "Створити",
+            "or": "або",
             "hints": {
                 "pickChip": "Pick a chip above to enable Create.",
-                "minLength": "Add a description (at least 10 characters) to enable Create."
+                "minLength": "Додайте опис (щонайменше 10 символів), щоб почати."
             },
             "toasts": {
-                "missionCreated": "Mission created",
-                "ideaCreated": "Idea added",
-                "submitError": "Couldn't create. Please try again.",
-                "agentDraft": "Opening Agent setup — finish to create.",
-                "taskDraft": "Opening Task setup — finish to create."
+                "missionCreated": "Місію створено",
+                "ideaCreated": "Ідею додано",
+                "submitError": "Не вдалося створити. Спробуйте ще раз.",
+                "agentDraft": "Відкриваємо налаштування агента: завершіть їх, щоб створити агента.",
+                "taskDraft": "Відкриваємо налаштування завдання: завершіть їх, щоб створити завдання."
             },
             "cards": {
                 "ai": {
-                    "title": "Create Work with AI",
-                    "subtitle": "Describe what you want and let the agent prepare an approval-ready plan.",
-                    "cta": "Get started"
+                    "title": "Створити Work за допомогою ШІ",
+                    "subtitle": "Опишіть, що вам потрібно, і агент підготує план, готовий до затвердження.",
+                    "cta": "Розпочати"
                 },
                 "manual": {
-                    "title": "Create Work Manually",
-                    "subtitle": "Configure every step yourself — provider, template, items, and deploy.",
-                    "cta": "Configure now"
+                    "title": "Створити Work вручну",
+                    "subtitle": "Налаштуйте кожен крок самостійно: провайдер, шаблон, елементи та розгортання.",
+                    "cta": "Налаштувати зараз"
                 },
                 "import": {
-                    "title": "Import Existing Work",
-                    "subtitle": "Bring in a Work you already have — repo, items, and provider settings.",
-                    "cta": "Import now"
+                    "title": "Імпортувати наявний Work",
+                    "subtitle": "Перенесіть Work, який у вас уже є: репозиторій, елементи та налаштування провайдера.",
+                    "cta": "Імпортувати зараз"
                 }
             },
-            "submitTitle": "Create"
+            "submitTitle": "Створити"
         },
         "workCreation": {
             "title": "Створити нову роботу",

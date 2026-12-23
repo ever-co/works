@@ -11062,74 +11062,74 @@
             }
         },
         "newPage": {
-            "title": "+ New",
-            "subtitle": "Tell us what you want to build. Pick a chip to bias toward a specific kind, or use one of the cards below for the per-mode flow.",
-            "promptLabel": "What do you want to build?",
-            "promptPlaceholder": "Describe what you want — e.g. \"A weekly curated list of new AI coding agents\" or \"Landing page for my SaaS launch\".",
-            "chipLabel": "Pick a kind",
+            "title": "新しく始める",
+            "subtitle": "作りたいものを教えてください。下で種類を選ぶと、その種類に寄せた結果になります。",
+            "promptLabel": "何を作りたいですか？",
+            "promptPlaceholder": "作りたいものを説明してください。例:「新しい AI コーディングエージェントを毎週厳選したリスト」や「SaaS ローンチ用のランディングページ」。",
+            "chipLabel": "種類を選択",
             "chips": {
-                "mission": "Mission",
-                "idea": "Idea",
-                "website": "Website",
-                "landing-page": "Landing Page",
-                "blog": "Blog",
-                "directory": "Directory",
-                "awesome-repo": "Awesome Repo",
-                "knowledge-base": "Knowledge Base",
+                "mission": "ミッション",
+                "idea": "アイデア",
+                "website": "ウェブサイト",
+                "landing-page": "ランディングページ",
+                "blog": "ブログ",
+                "directory": "ディレクトリ",
+                "awesome-repo": "Awesome リポジトリ",
+                "knowledge-base": "ナレッジベース",
                 "repo": "リポジトリ",
-                "company": "Company",
-                "agent": "Agent",
-                "task": "Task",
-                "app": "App",
-                "store": "Store"
+                "company": "会社",
+                "agent": "エージェント",
+                "task": "タスク",
+                "app": "アプリ",
+                "store": "ストア"
             },
             "chipDescriptions": {
-                "mission": "An ongoing Goal the agent keeps working on — generates Ideas on a schedule or one-shot.",
-                "idea": "A one-shot brief the agent turns into a Work plan you can build.",
-                "agent": "An AI teammate that acts across Missions, Works, or your whole Workspace.",
-                "task": "A trackable item assigned to a person or an Agent.",
-                "website": "A multi-page site for a business, service, or brand — generated content + code.",
-                "landing-page": "A focused one-pager — waitlists, product launches, webinar signups, lead capture.",
-                "blog": "A blog with categories, RSS, code highlighting, and SEO-ready content.",
-                "directory": "A curated directory site with search, filters, and structured item data.",
-                "awesome-repo": "An awesome-list repo — markdown index, categorized links, and refreshable metadata.",
-                "knowledge-base": "A help center of how-to guides and reference articles, grouped in sections.",
+                "mission": "エージェントが継続的に取り組むゴールです。スケジュールに沿って、または単発でアイデアを生成します。",
+                "idea": "エージェントが、あなたがビルドできる Work の計画に仕上げる単発の依頼です。",
+                "agent": "ミッション、Works、またはワークスペース全体で動作する AI チームメイトです。",
+                "task": "人またはエージェントに割り当てて追跡できる項目です。",
+                "website": "企業、サービス、ブランド向けの複数ページのサイトです。コンテンツとコードが生成されます。",
+                "landing-page": "目的を絞った 1 ページのサイトです。ウェイトリスト、製品のローンチ、ウェビナーの申し込み、リード獲得に適しています。",
+                "blog": "カテゴリ、RSS、コードハイライト、SEO に対応したコンテンツを備えたブログです。",
+                "directory": "検索、フィルター、構造化された項目データを備えた、厳選されたディレクトリサイトです。",
+                "awesome-repo": "awesome リストのリポジトリです。Markdown の索引、カテゴリ別のリンク、更新可能なメタデータを備えています。",
+                "knowledge-base": "使い方ガイドとリファレンス記事をセクションごとにまとめたヘルプセンターです。",
                 "repo": "既存のコードリポジトリを Work として登録 — タスク、ゴール、フリート実行がそこに紐づきます。生成もデプロイも行われません。",
-                "company": "Register a new entity. Becomes an Organization in your account.",
+                "company": "新しい法人を登録します。アカウント内の組織になります。",
                 "app": "任意の GitHub リポジトリを実行し、進化させます。リンクまたはフォークして、実行場所を選びます。",
-                "store": "A product catalog — products with prices, categories, and tags, each linking to its own page. No checkout yet."
+                "store": "商品カタログです。商品には価格、カテゴリ、タグがあり、それぞれ専用ページにリンクします。購入手続きにはまだ対応していません。"
             },
-            "submit": "Create",
-            "or": "or",
+            "submit": "作成",
+            "or": "または",
             "hints": {
                 "pickChip": "Pick a chip above to enable Create.",
-                "minLength": "Add a description (at least 10 characters) to enable Create."
+                "minLength": "開始するには説明を追加してください (10 文字以上)。"
             },
             "toasts": {
-                "missionCreated": "Mission created",
-                "ideaCreated": "Idea added",
-                "submitError": "Couldn't create. Please try again.",
-                "agentDraft": "Opening Agent setup — finish to create.",
-                "taskDraft": "Opening Task setup — finish to create."
+                "missionCreated": "ミッションを作成しました",
+                "ideaCreated": "アイデアを追加しました",
+                "submitError": "作成できませんでした。もう一度お試しください。",
+                "agentDraft": "エージェントの設定を開いています。完了すると作成されます。",
+                "taskDraft": "タスクの設定を開いています。完了すると作成されます。"
             },
             "cards": {
                 "ai": {
-                    "title": "Create Work with AI",
-                    "subtitle": "Describe what you want and let the agent prepare an approval-ready plan.",
-                    "cta": "Get started"
+                    "title": "AI で Work を作成",
+                    "subtitle": "作りたいものを説明すると、エージェントが承認できる状態の計画を用意します。",
+                    "cta": "開始"
                 },
                 "manual": {
-                    "title": "Create Work Manually",
-                    "subtitle": "Configure every step yourself — provider, template, items, and deploy.",
-                    "cta": "Configure now"
+                    "title": "Work を手動で作成",
+                    "subtitle": "プロバイダー、テンプレート、アイテム、デプロイまで、すべての手順を自分で設定します。",
+                    "cta": "今すぐ設定"
                 },
                 "import": {
-                    "title": "Import Existing Work",
-                    "subtitle": "Bring in a Work you already have — repo, items, and provider settings.",
-                    "cta": "Import now"
+                    "title": "既存の Work をインポート",
+                    "subtitle": "お持ちの Work を、リポジトリ、アイテム、プロバイダー設定ごと取り込みます。",
+                    "cta": "今すぐインポート"
                 }
             },
-            "submitTitle": "Create"
+            "submitTitle": "作成"
         },
         "workCreation": {
             "title": "新しいワークを作成",

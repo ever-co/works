@@ -11062,74 +11062,74 @@
             }
         },
         "newPage": {
-            "title": "+ New",
-            "subtitle": "Tell us what you want to build. Pick a chip to bias toward a specific kind, or use one of the cards below for the per-mode flow.",
-            "promptLabel": "What do you want to build?",
-            "promptPlaceholder": "Describe what you want — e.g. \"A weekly curated list of new AI coding agents\" or \"Landing page for my SaaS launch\".",
-            "chipLabel": "Pick a kind",
+            "title": "Yeni bir şey başlatın",
+            "subtitle": "Ne oluşturmak istediğinizi anlatın. Sonucu yönlendirmek için aşağıdan bir tür seçin.",
+            "promptLabel": "Ne oluşturmak istiyorsunuz?",
+            "promptPlaceholder": "Ne istediğinizi anlatın, örneğin “Yeni AI kodlama ajanlarının haftalık seçki listesi” veya “SaaS lansmanım için açılış sayfası”.",
+            "chipLabel": "Bir tür seçin",
             "chips": {
-                "mission": "Mission",
-                "idea": "Idea",
-                "website": "Website",
-                "landing-page": "Landing Page",
+                "mission": "Misyon",
+                "idea": "Fikir",
+                "website": "Web Sitesi",
+                "landing-page": "Açılış Sayfası",
                 "blog": "Blog",
-                "directory": "Directory",
-                "awesome-repo": "Awesome Repo",
-                "knowledge-base": "Knowledge Base",
+                "directory": "Dizin",
+                "awesome-repo": "Awesome Deposu",
+                "knowledge-base": "Bilgi Tabanı",
                 "repo": "Depo",
-                "company": "Company",
-                "agent": "Agent",
-                "task": "Task",
-                "app": "App",
-                "store": "Store"
+                "company": "Şirket",
+                "agent": "Ajan",
+                "task": "Görev",
+                "app": "Uygulama",
+                "store": "Mağaza"
             },
             "chipDescriptions": {
-                "mission": "An ongoing Goal the agent keeps working on — generates Ideas on a schedule or one-shot.",
-                "idea": "A one-shot brief the agent turns into a Work plan you can build.",
-                "agent": "An AI teammate that acts across Missions, Works, or your whole Workspace.",
-                "task": "A trackable item assigned to a person or an Agent.",
-                "website": "A multi-page site for a business, service, or brand — generated content + code.",
-                "landing-page": "A focused one-pager — waitlists, product launches, webinar signups, lead capture.",
-                "blog": "A blog with categories, RSS, code highlighting, and SEO-ready content.",
-                "directory": "A curated directory site with search, filters, and structured item data.",
-                "awesome-repo": "An awesome-list repo — markdown index, categorized links, and refreshable metadata.",
-                "knowledge-base": "A help center of how-to guides and reference articles, grouped in sections.",
+                "mission": "Ajanın üzerinde çalışmayı sürdürdüğü, devam eden bir Hedef. Zamanlamayla veya tek seferde Fikirler üretir.",
+                "idea": "Ajanın, yapabileceğiniz bir Work planına dönüştürdüğü tek seferlik bir özet.",
+                "agent": "Misyonlarda, Work’lerde veya tüm Çalışma alanınızda çalışan bir AI ekip arkadaşı.",
+                "task": "Bir kişiye veya Ajana atanan, takip edilebilir bir öğe.",
+                "website": "Bir işletme, hizmet veya marka için çok sayfalı bir site: içerik ve kod otomatik üretilir.",
+                "landing-page": "Tek konuya odaklanan tek sayfa: bekleme listeleri, ürün lansmanları, webinar kayıtları, potansiyel müşteri toplama.",
+                "blog": "Kategoriler, RSS, kod vurgulama ve SEO’ya hazır içerik sunan bir blog.",
+                "directory": "Arama, filtreler ve yapılandırılmış öğe verileri içeren, özenle seçilmiş bir dizin sitesi.",
+                "awesome-repo": "Bir awesome listesi deposu: Markdown dizini, kategorilere ayrılmış bağlantılar ve yenilenebilir meta veriler.",
+                "knowledge-base": "Bölümlere ayrılmış nasıl yapılır kılavuzları ve başvuru makalelerinden oluşan bir yardım merkezi.",
                 "repo": "Mevcut bir kod deposu Work olarak — görevler, hedefler ve filo çalıştırmaları ona bağlanır. Hiçbir şey üretilmez veya dağıtılmaz.",
-                "company": "Register a new entity. Becomes an Organization in your account.",
+                "company": "Yeni bir tüzel kişilik kaydedin. Hesabınızda bir Kuruluş olur.",
                 "app": "Herhangi bir GitHub deposunu çalıştırın ve geliştirin — bağlayın veya çatallayın, ardından nerede çalışacağını seçin.",
-                "store": "A product catalog — products with prices, categories, and tags, each linking to its own page. No checkout yet."
+                "store": "Ürün kataloğu: fiyatı, kategorisi ve etiketleri olan ürünler, her biri kendi sayfasına bağlanır. Henüz ödeme adımı yok."
             },
-            "submit": "Create",
-            "or": "or",
+            "submit": "Oluştur",
+            "or": "veya",
             "hints": {
                 "pickChip": "Pick a chip above to enable Create.",
-                "minLength": "Add a description (at least 10 characters) to enable Create."
+                "minLength": "Başlamak için bir açıklama ekleyin (en az 10 karakter)."
             },
             "toasts": {
-                "missionCreated": "Mission created",
-                "ideaCreated": "Idea added",
-                "submitError": "Couldn't create. Please try again.",
-                "agentDraft": "Opening Agent setup — finish to create.",
-                "taskDraft": "Opening Task setup — finish to create."
+                "missionCreated": "Misyon oluşturuldu",
+                "ideaCreated": "Fikir eklendi",
+                "submitError": "Oluşturulamadı. Lütfen yeniden deneyin.",
+                "agentDraft": "Ajan kurulumu açılıyor. Oluşturmak için kurulumu tamamlayın.",
+                "taskDraft": "Görev kurulumu açılıyor. Oluşturmak için kurulumu tamamlayın."
             },
             "cards": {
                 "ai": {
-                    "title": "Create Work with AI",
-                    "subtitle": "Describe what you want and let the agent prepare an approval-ready plan.",
-                    "cta": "Get started"
+                    "title": "AI ile Work Oluştur",
+                    "subtitle": "Ne istediğinizi anlatın, ajan onaya hazır bir plan hazırlasın.",
+                    "cta": "Başla"
                 },
                 "manual": {
-                    "title": "Create Work Manually",
-                    "subtitle": "Configure every step yourself — provider, template, items, and deploy.",
-                    "cta": "Configure now"
+                    "title": "Work’ü Elle Oluştur",
+                    "subtitle": "Her adımı kendiniz yapılandırın: sağlayıcı, şablon, öğeler ve dağıtım.",
+                    "cta": "Şimdi yapılandır"
                 },
                 "import": {
-                    "title": "Import Existing Work",
-                    "subtitle": "Bring in a Work you already have — repo, items, and provider settings.",
-                    "cta": "Import now"
+                    "title": "Mevcut Work’ü İçe Aktar",
+                    "subtitle": "Zaten sahip olduğunuz bir Work’ü getirin: depo, öğeler ve sağlayıcı ayarları.",
+                    "cta": "Şimdi içe aktar"
                 }
             },
-            "submitTitle": "Create"
+            "submitTitle": "Oluştur"
         },
         "workCreation": {
             "title": "Yeni İş Oluştur",

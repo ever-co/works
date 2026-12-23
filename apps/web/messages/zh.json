@@ -11062,74 +11062,74 @@
             }
         },
         "newPage": {
-            "title": "+ New",
-            "subtitle": "Tell us what you want to build. Pick a chip to bias toward a specific kind, or use one of the cards below for the per-mode flow.",
-            "promptLabel": "What do you want to build?",
-            "promptPlaceholder": "Describe what you want — e.g. \"A weekly curated list of new AI coding agents\" or \"Landing page for my SaaS launch\".",
-            "chipLabel": "Pick a kind",
+            "title": "开始新的创作",
+            "subtitle": "告诉我们您想构建什么。在下方选择一种类型，让结果偏向该类型。",
+            "promptLabel": "您想构建什么？",
+            "promptPlaceholder": "描述您想要的内容，例如“每周精选的新 AI 编程代理列表”或“我的 SaaS 发布落地页”。",
+            "chipLabel": "选择类型",
             "chips": {
-                "mission": "Mission",
-                "idea": "Idea",
-                "website": "Website",
-                "landing-page": "Landing Page",
-                "blog": "Blog",
-                "directory": "Directory",
-                "awesome-repo": "Awesome Repo",
-                "knowledge-base": "Knowledge Base",
+                "mission": "使命",
+                "idea": "想法",
+                "website": "网站",
+                "landing-page": "落地页",
+                "blog": "博客",
+                "directory": "目录",
+                "awesome-repo": "Awesome 仓库",
+                "knowledge-base": "知识库",
                 "repo": "代码仓库",
-                "company": "Company",
-                "agent": "Agent",
-                "task": "Task",
-                "app": "App",
-                "store": "Store"
+                "company": "公司",
+                "agent": "代理",
+                "task": "任务",
+                "app": "应用",
+                "store": "商店"
             },
             "chipDescriptions": {
-                "mission": "An ongoing Goal the agent keeps working on — generates Ideas on a schedule or one-shot.",
-                "idea": "A one-shot brief the agent turns into a Work plan you can build.",
-                "agent": "An AI teammate that acts across Missions, Works, or your whole Workspace.",
-                "task": "A trackable item assigned to a person or an Agent.",
-                "website": "A multi-page site for a business, service, or brand — generated content + code.",
-                "landing-page": "A focused one-pager — waitlists, product launches, webinar signups, lead capture.",
-                "blog": "A blog with categories, RSS, code highlighting, and SEO-ready content.",
-                "directory": "A curated directory site with search, filters, and structured item data.",
-                "awesome-repo": "An awesome-list repo — markdown index, categorized links, and refreshable metadata.",
-                "knowledge-base": "A help center of how-to guides and reference articles, grouped in sections.",
-                "repo": "将现有代码仓库注册为 Work — 任务、目标和车队运行都关联到它。不生成也不部署任何内容。",
-                "company": "Register a new entity. Becomes an Organization in your account.",
+                "mission": "代理持续推进的长期目标：按计划或一次性生成想法。",
+                "idea": "一份一次性的简要说明，代理会将其变成您可以构建的 Work 方案。",
+                "agent": "一位 AI 队友，可在使命、Works 或您的整个工作区中执行操作。",
+                "task": "分配给人员或代理的可跟踪事项。",
+                "website": "面向企业、服务或品牌的多页面网站，自动生成内容和代码。",
+                "landing-page": "主题集中的单页网站，适合候补名单、产品发布、网络研讨会报名和潜在客户收集。",
+                "blog": "带有分类、RSS、代码高亮和 SEO 就绪内容的博客。",
+                "directory": "精选目录网站，带有搜索、筛选和结构化的条目数据。",
+                "awesome-repo": "awesome 列表仓库：包含 Markdown 索引、分类链接和可刷新的元数据。",
+                "knowledge-base": "由操作指南和参考文章组成的帮助中心，按栏目分组。",
+                "repo": "将现有代码仓库注册为 Work：任务、目标和 Fleet 运行都关联到它。不生成也不部署任何内容。",
+                "company": "注册一个新的实体。它会成为您账户中的一个组织。",
                 "app": "运行并持续改进任意 GitHub 仓库——关联或复刻它，然后选择它的运行位置。",
-                "store": "A product catalog — products with prices, categories, and tags, each linking to its own page. No checkout yet."
+                "store": "产品目录：产品带有价格、分类和标签，每个产品都链接到自己的页面。暂不支持结账。"
             },
-            "submit": "Create",
-            "or": "or",
+            "submit": "创建",
+            "or": "或",
             "hints": {
                 "pickChip": "Pick a chip above to enable Create.",
-                "minLength": "Add a description (at least 10 characters) to enable Create."
+                "minLength": "请添加描述（至少 10 个字符）以开始。"
             },
             "toasts": {
-                "missionCreated": "Mission created",
-                "ideaCreated": "Idea added",
-                "submitError": "Couldn't create. Please try again.",
-                "agentDraft": "Opening Agent setup — finish to create.",
-                "taskDraft": "Opening Task setup — finish to create."
+                "missionCreated": "使命已创建",
+                "ideaCreated": "想法已添加",
+                "submitError": "无法创建。请重试。",
+                "agentDraft": "正在打开代理设置，完成后即可创建。",
+                "taskDraft": "正在打开任务设置，完成后即可创建。"
             },
             "cards": {
                 "ai": {
-                    "title": "Create Work with AI",
-                    "subtitle": "Describe what you want and let the agent prepare an approval-ready plan.",
-                    "cta": "Get started"
+                    "title": "使用 AI 创建 Work",
+                    "subtitle": "描述您的需求，由代理准备一份可供审批的方案。",
+                    "cta": "立即开始"
                 },
                 "manual": {
-                    "title": "Create Work Manually",
-                    "subtitle": "Configure every step yourself — provider, template, items, and deploy.",
-                    "cta": "Configure now"
+                    "title": "手动创建 Work",
+                    "subtitle": "自行配置每个步骤：提供商、模板、项目和部署。",
+                    "cta": "立即配置"
                 },
                 "import": {
-                    "title": "Import Existing Work",
-                    "subtitle": "Bring in a Work you already have — repo, items, and provider settings.",
-                    "cta": "Import now"
+                    "title": "导入现有 Work",
+                    "subtitle": "导入您已有的 Work，包括仓库、项目和提供商设置。",
+                    "cta": "立即导入"
                 }
             },
-            "submitTitle": "Create"
+            "submitTitle": "创建"
         },
         "workCreation": {
             "title": "创建新作品",

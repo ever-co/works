@@ -11062,74 +11062,74 @@
             }
         },
         "newPage": {
-            "title": "+ New",
-            "subtitle": "Tell us what you want to build. Pick a chip to bias toward a specific kind, or use one of the cards below for the per-mode flow.",
-            "promptLabel": "What do you want to build?",
-            "promptPlaceholder": "Describe what you want — e.g. \"A weekly curated list of new AI coding agents\" or \"Landing page for my SaaS launch\".",
-            "chipLabel": "Pick a kind",
+            "title": "Begin iets nieuws",
+            "subtitle": "Vertel ons wat je wilt bouwen. Kies hieronder een soort om het resultaat te sturen.",
+            "promptLabel": "Wat wil je bouwen?",
+            "promptPlaceholder": "Beschrijf wat je wilt, bijv. “Een wekelijkse, samengestelde lijst met nieuwe AI-codeeragents” of “Landingspagina voor de lancering van mijn SaaS”.",
+            "chipLabel": "Kies een soort",
             "chips": {
-                "mission": "Mission",
-                "idea": "Idea",
+                "mission": "Missie",
+                "idea": "Idee",
                 "website": "Website",
-                "landing-page": "Landing Page",
+                "landing-page": "Landingspagina",
                 "blog": "Blog",
                 "directory": "Directory",
-                "awesome-repo": "Awesome Repo",
-                "knowledge-base": "Knowledge Base",
+                "awesome-repo": "Awesome-repo",
+                "knowledge-base": "Kennisbank",
                 "repo": "Repository",
-                "company": "Company",
+                "company": "Bedrijf",
                 "agent": "Agent",
-                "task": "Task",
+                "task": "Taak",
                 "app": "App",
-                "store": "Store"
+                "store": "Winkel"
             },
             "chipDescriptions": {
-                "mission": "An ongoing Goal the agent keeps working on — generates Ideas on a schedule or one-shot.",
-                "idea": "A one-shot brief the agent turns into a Work plan you can build.",
-                "agent": "An AI teammate that acts across Missions, Works, or your whole Workspace.",
-                "task": "A trackable item assigned to a person or an Agent.",
-                "website": "A multi-page site for a business, service, or brand — generated content + code.",
-                "landing-page": "A focused one-pager — waitlists, product launches, webinar signups, lead capture.",
-                "blog": "A blog with categories, RSS, code highlighting, and SEO-ready content.",
-                "directory": "A curated directory site with search, filters, and structured item data.",
-                "awesome-repo": "An awesome-list repo — markdown index, categorized links, and refreshable metadata.",
-                "knowledge-base": "A help center of how-to guides and reference articles, grouped in sections.",
-                "repo": "Een bestaande code-repository als Work — taken, doelen en fleet-runs koppelen eraan. Er wordt niets gegenereerd of gedeployed.",
-                "company": "Register a new entity. Becomes an Organization in your account.",
+                "mission": "Een doorlopend doel waar de agent aan blijft werken. Genereert ideeën volgens een schema of eenmalig.",
+                "idea": "Een eenmalige briefing die de agent omzet in een Work-plan dat je kunt bouwen.",
+                "agent": "Een AI-teamlid dat actief is in missies, Works of je hele werkruimte.",
+                "task": "Een item dat je kunt volgen, toegewezen aan een persoon of een agent.",
+                "website": "Een website met meerdere pagina’s voor een bedrijf, dienst of merk: gegenereerde inhoud + code.",
+                "landing-page": "Eén gerichte pagina: wachtlijsten, productlanceringen, aanmeldingen voor webinars, leads verzamelen.",
+                "blog": "Een blog met categorieën, RSS, codemarkering en inhoud die klaar is voor SEO.",
+                "directory": "Een samengestelde directory-site met zoeken, filters en gestructureerde itemgegevens.",
+                "awesome-repo": "Een repo met een awesome-lijst: markdown-index, links per categorie en metadata die je kunt vernieuwen.",
+                "knowledge-base": "Een helpcentrum met praktische handleidingen en naslagartikelen, gegroepeerd in secties.",
+                "repo": "Een bestaande code-repository als Work: taken, doelen en Fleet-runs worden eraan gekoppeld. Er wordt niets gegenereerd of gedeployed.",
+                "company": "Registreer een nieuwe entiteit. Die wordt een organisatie in je account.",
                 "app": "Draai en ontwikkel elke GitHub-repository verder: koppel of fork hem en kies daarna waar hij draait.",
-                "store": "A product catalog — products with prices, categories, and tags, each linking to its own page. No checkout yet."
+                "store": "Een productcatalogus: producten met prijzen, categorieën en tags, die elk naar een eigen pagina linken. Nog zonder online betalen."
             },
-            "submit": "Create",
-            "or": "or",
+            "submit": "Aanmaken",
+            "or": "of",
             "hints": {
                 "pickChip": "Pick a chip above to enable Create.",
-                "minLength": "Add a description (at least 10 characters) to enable Create."
+                "minLength": "Voeg een beschrijving toe (minimaal 10 tekens) om te beginnen."
             },
             "toasts": {
-                "missionCreated": "Mission created",
-                "ideaCreated": "Idea added",
-                "submitError": "Couldn't create. Please try again.",
-                "agentDraft": "Opening Agent setup — finish to create.",
-                "taskDraft": "Opening Task setup — finish to create."
+                "missionCreated": "Missie aangemaakt",
+                "ideaCreated": "Idee toegevoegd",
+                "submitError": "Aanmaken is niet gelukt. Probeer het opnieuw.",
+                "agentDraft": "Agentinstellingen worden geopend: rond ze af om de agent aan te maken.",
+                "taskDraft": "Taakinstellingen worden geopend: rond ze af om de taak aan te maken."
             },
             "cards": {
                 "ai": {
-                    "title": "Create Work with AI",
-                    "subtitle": "Describe what you want and let the agent prepare an approval-ready plan.",
-                    "cta": "Get started"
+                    "title": "Work aanmaken met AI",
+                    "subtitle": "Beschrijf wat je wilt en laat de agent een plan voorbereiden dat klaar is voor goedkeuring.",
+                    "cta": "Aan de slag"
                 },
                 "manual": {
-                    "title": "Create Work Manually",
-                    "subtitle": "Configure every step yourself — provider, template, items, and deploy.",
-                    "cta": "Configure now"
+                    "title": "Work handmatig aanmaken",
+                    "subtitle": "Configureer elke stap zelf: provider, sjabloon, items en deployment.",
+                    "cta": "Nu configureren"
                 },
                 "import": {
-                    "title": "Import Existing Work",
-                    "subtitle": "Bring in a Work you already have — repo, items, and provider settings.",
-                    "cta": "Import now"
+                    "title": "Bestaand Work importeren",
+                    "subtitle": "Breng een Work binnen dat je al hebt: repository, items en providerinstellingen.",
+                    "cta": "Nu importeren"
                 }
             },
-            "submitTitle": "Create"
+            "submitTitle": "Aanmaken"
         },
         "workCreation": {
             "title": "Nieuw werk aanmaken",

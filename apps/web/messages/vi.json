@@ -11062,74 +11062,74 @@
             }
         },
         "newPage": {
-            "title": "+ New",
-            "subtitle": "Tell us what you want to build. Pick a chip to bias toward a specific kind, or use one of the cards below for the per-mode flow.",
-            "promptLabel": "What do you want to build?",
-            "promptPlaceholder": "Describe what you want — e.g. \"A weekly curated list of new AI coding agents\" or \"Landing page for my SaaS launch\".",
-            "chipLabel": "Pick a kind",
+            "title": "Bắt đầu điều gì đó mới",
+            "subtitle": "Hãy cho chúng tôi biết bạn muốn xây dựng gì. Chọn một loại bên dưới để định hướng kết quả.",
+            "promptLabel": "Bạn muốn xây dựng gì?",
+            "promptPlaceholder": "Mô tả điều bạn muốn, vd. “Danh sách tuyển chọn hằng tuần các tác nhân lập trình AI mới” hoặc “Trang đích cho đợt ra mắt SaaS của tôi”.",
+            "chipLabel": "Chọn loại",
             "chips": {
-                "mission": "Mission",
-                "idea": "Idea",
-                "website": "Website",
-                "landing-page": "Landing Page",
+                "mission": "Sứ mệnh",
+                "idea": "Ý tưởng",
+                "website": "Trang web",
+                "landing-page": "Trang đích",
                 "blog": "Blog",
-                "directory": "Directory",
-                "awesome-repo": "Awesome Repo",
-                "knowledge-base": "Knowledge Base",
+                "directory": "Danh bạ",
+                "awesome-repo": "Kho mã Awesome",
+                "knowledge-base": "Cơ sở tri thức",
                 "repo": "Kho mã",
-                "company": "Company",
+                "company": "Công ty",
                 "agent": "Agent",
                 "task": "Task",
-                "app": "App",
-                "store": "Store"
+                "app": "Ứng dụng",
+                "store": "Cửa hàng"
             },
             "chipDescriptions": {
-                "mission": "An ongoing Goal the agent keeps working on — generates Ideas on a schedule or one-shot.",
-                "idea": "A one-shot brief the agent turns into a Work plan you can build.",
-                "agent": "An AI teammate that acts across Missions, Works, or your whole Workspace.",
-                "task": "A trackable item assigned to a person or an Agent.",
-                "website": "A multi-page site for a business, service, or brand — generated content + code.",
-                "landing-page": "A focused one-pager — waitlists, product launches, webinar signups, lead capture.",
-                "blog": "A blog with categories, RSS, code highlighting, and SEO-ready content.",
-                "directory": "A curated directory site with search, filters, and structured item data.",
-                "awesome-repo": "An awesome-list repo — markdown index, categorized links, and refreshable metadata.",
-                "knowledge-base": "A help center of how-to guides and reference articles, grouped in sections.",
-                "repo": "Một kho mã nguồn hiện có dưới dạng Work — Task, Goal và các lượt chạy fleet gắn vào đó. Không có gì được tạo ra hay triển khai.",
-                "company": "Register a new entity. Becomes an Organization in your account.",
+                "mission": "Một Mục tiêu lâu dài mà Agent liên tục thực hiện, tạo Ý tưởng theo lịch hoặc một lần.",
+                "idea": "Một bản mô tả ngắn dùng một lần, được Agent biến thành kế hoạch Work mà bạn có thể dựng.",
+                "agent": "Một đồng đội AI hoạt động trên các Sứ mệnh, Works hoặc toàn bộ không gian làm việc của bạn.",
+                "task": "Một mục có thể theo dõi, được giao cho một người hoặc một Agent.",
+                "website": "Trang web nhiều trang cho doanh nghiệp, dịch vụ hoặc thương hiệu, với nội dung và mã được tạo tự động.",
+                "landing-page": "Trang web một trang có mục đích rõ ràng: danh sách chờ, ra mắt sản phẩm, đăng ký hội thảo trực tuyến, thu thập khách hàng tiềm năng.",
+                "blog": "Blog có chuyên mục, RSS, tô sáng mã và nội dung sẵn sàng cho SEO.",
+                "directory": "Trang danh bạ được tuyển chọn, có tìm kiếm, bộ lọc và dữ liệu mục có cấu trúc.",
+                "awesome-repo": "Kho mã dạng danh sách awesome: mục lục Markdown, liên kết theo danh mục và siêu dữ liệu có thể làm mới.",
+                "knowledge-base": "Trung tâm trợ giúp gồm các bài hướng dẫn và bài tham khảo, được nhóm theo từng phần.",
+                "repo": "Một kho mã nguồn hiện có dưới dạng Work: Task, Mục tiêu và các lượt chạy fleet gắn vào đó. Không có gì được tạo ra hay triển khai.",
+                "company": "Đăng ký một pháp nhân mới. Pháp nhân này sẽ trở thành một Tổ chức trong tài khoản của bạn.",
                 "app": "Chạy và phát triển bất kỳ kho mã GitHub nào — liên kết hoặc fork nó, rồi chọn nơi nó chạy.",
-                "store": "A product catalog — products with prices, categories, and tags, each linking to its own page. No checkout yet."
+                "store": "Danh mục sản phẩm: các sản phẩm có giá, chuyên mục và thẻ, mỗi sản phẩm liên kết đến trang riêng. Chưa có tính năng thanh toán."
             },
-            "submit": "Create",
-            "or": "or",
+            "submit": "Tạo",
+            "or": "hoặc",
             "hints": {
                 "pickChip": "Pick a chip above to enable Create.",
-                "minLength": "Add a description (at least 10 characters) to enable Create."
+                "minLength": "Hãy thêm mô tả (ít nhất 10 ký tự) để bắt đầu."
             },
             "toasts": {
-                "missionCreated": "Mission created",
-                "ideaCreated": "Idea added",
-                "submitError": "Couldn't create. Please try again.",
-                "agentDraft": "Opening Agent setup — finish to create.",
-                "taskDraft": "Opening Task setup — finish to create."
+                "missionCreated": "Đã tạo Sứ mệnh",
+                "ideaCreated": "Đã thêm Ý tưởng",
+                "submitError": "Không thể tạo. Vui lòng thử lại.",
+                "agentDraft": "Đang mở phần thiết lập Agent, hãy hoàn tất để tạo.",
+                "taskDraft": "Đang mở phần thiết lập Task, hãy hoàn tất để tạo."
             },
             "cards": {
                 "ai": {
-                    "title": "Create Work with AI",
-                    "subtitle": "Describe what you want and let the agent prepare an approval-ready plan.",
-                    "cta": "Get started"
+                    "title": "Tạo Work bằng AI",
+                    "subtitle": "Mô tả điều bạn muốn và để Agent chuẩn bị một kế hoạch sẵn sàng để phê duyệt.",
+                    "cta": "Bắt đầu"
                 },
                 "manual": {
-                    "title": "Create Work Manually",
-                    "subtitle": "Configure every step yourself — provider, template, items, and deploy.",
-                    "cta": "Configure now"
+                    "title": "Tạo Work thủ công",
+                    "subtitle": "Tự cấu hình từng bước: nhà cung cấp, mẫu, mục và triển khai.",
+                    "cta": "Cấu hình ngay"
                 },
                 "import": {
-                    "title": "Import Existing Work",
-                    "subtitle": "Bring in a Work you already have — repo, items, and provider settings.",
-                    "cta": "Import now"
+                    "title": "Nhập Work hiện có",
+                    "subtitle": "Đưa vào một Work bạn đã có: kho mã, mục và cài đặt nhà cung cấp.",
+                    "cta": "Nhập ngay"
                 }
             },
-            "submitTitle": "Create"
+            "submitTitle": "Tạo"
         },
         "workCreation": {
             "title": "Tạo Công Việc Mới",

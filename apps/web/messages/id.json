@@ -11062,74 +11062,74 @@
             }
         },
         "newPage": {
-            "title": "+ New",
-            "subtitle": "Tell us what you want to build. Pick a chip to bias toward a specific kind, or use one of the cards below for the per-mode flow.",
-            "promptLabel": "What do you want to build?",
-            "promptPlaceholder": "Describe what you want — e.g. \"A weekly curated list of new AI coding agents\" or \"Landing page for my SaaS launch\".",
-            "chipLabel": "Pick a kind",
+            "title": "Mulai sesuatu yang baru",
+            "subtitle": "Beri tahu kami apa yang ingin Anda bangun. Pilih jenis di bawah untuk mengarahkan hasilnya.",
+            "promptLabel": "Apa yang ingin Anda bangun?",
+            "promptPlaceholder": "Jelaskan apa yang Anda inginkan, misalnya “Daftar mingguan pilihan agen pengkodean AI terbaru” atau “Halaman landing untuk peluncuran SaaS saya”.",
+            "chipLabel": "Pilih jenis",
             "chips": {
-                "mission": "Mission",
-                "idea": "Idea",
-                "website": "Website",
-                "landing-page": "Landing Page",
+                "mission": "Misi",
+                "idea": "Ide",
+                "website": "Situs Web",
+                "landing-page": "Halaman Landing",
                 "blog": "Blog",
-                "directory": "Directory",
-                "awesome-repo": "Awesome Repo",
-                "knowledge-base": "Knowledge Base",
+                "directory": "Direktori",
+                "awesome-repo": "Repositori Awesome",
+                "knowledge-base": "Basis Pengetahuan",
                 "repo": "Repositori",
-                "company": "Company",
-                "agent": "Agent",
-                "task": "Task",
-                "app": "App",
-                "store": "Store"
+                "company": "Perusahaan",
+                "agent": "Agen",
+                "task": "Tugas",
+                "app": "Aplikasi",
+                "store": "Toko"
             },
             "chipDescriptions": {
-                "mission": "An ongoing Goal the agent keeps working on — generates Ideas on a schedule or one-shot.",
-                "idea": "A one-shot brief the agent turns into a Work plan you can build.",
-                "agent": "An AI teammate that acts across Missions, Works, or your whole Workspace.",
-                "task": "A trackable item assigned to a person or an Agent.",
-                "website": "A multi-page site for a business, service, or brand — generated content + code.",
-                "landing-page": "A focused one-pager — waitlists, product launches, webinar signups, lead capture.",
-                "blog": "A blog with categories, RSS, code highlighting, and SEO-ready content.",
-                "directory": "A curated directory site with search, filters, and structured item data.",
-                "awesome-repo": "An awesome-list repo — markdown index, categorized links, and refreshable metadata.",
-                "knowledge-base": "A help center of how-to guides and reference articles, grouped in sections.",
-                "repo": "Repositori kode yang sudah ada sebagai Work — Task, Goal, dan eksekusi fleet melekat padanya. Tidak ada yang dibuat atau dideploy.",
-                "company": "Register a new entity. Becomes an Organization in your account.",
+                "mission": "Sasaran berkelanjutan yang terus dikerjakan agen dan menghasilkan Ide sesuai jadwal atau sekali saja.",
+                "idea": "Ringkasan sekali pakai yang diubah agen menjadi rencana Work yang dapat Anda bangun.",
+                "agent": "Rekan tim AI yang bekerja di seluruh Misi, Works, atau seluruh Ruang kerja Anda.",
+                "task": "Item yang dapat dilacak dan ditugaskan kepada seseorang atau Agen.",
+                "website": "Situs multihalaman untuk bisnis, layanan, atau merek, dengan konten dan kode yang dibuat otomatis.",
+                "landing-page": "Satu halaman yang terfokus: daftar tunggu, peluncuran produk, pendaftaran webinar, pengumpulan prospek.",
+                "blog": "Blog dengan kategori, RSS, penyorotan kode, dan konten siap SEO.",
+                "directory": "Situs direktori terkurasi dengan pencarian, filter, dan data item terstruktur.",
+                "awesome-repo": "Repositori awesome-list: indeks Markdown, tautan berkategori, dan metadata yang dapat diperbarui.",
+                "knowledge-base": "Pusat bantuan berisi panduan dan artikel referensi, dikelompokkan dalam beberapa bagian.",
+                "repo": "Repositori kode yang sudah ada sebagai Work: Tugas, Sasaran, dan eksekusi Fleet terhubung ke repositori ini. Tidak ada yang dibuat atau dideploy.",
+                "company": "Daftarkan entitas baru. Entitas ini menjadi Organisasi di akun Anda.",
                 "app": "Jalankan dan kembangkan repositori GitHub apa pun — tautkan atau fork, lalu pilih tempat menjalankannya.",
-                "store": "A product catalog — products with prices, categories, and tags, each linking to its own page. No checkout yet."
+                "store": "Katalog produk: produk dengan harga, kategori, dan tag, masing-masing tertaut ke halamannya sendiri. Belum ada checkout."
             },
-            "submit": "Create",
-            "or": "or",
+            "submit": "Buat",
+            "or": "atau",
             "hints": {
                 "pickChip": "Pick a chip above to enable Create.",
-                "minLength": "Add a description (at least 10 characters) to enable Create."
+                "minLength": "Tambahkan deskripsi (minimal 10 karakter) untuk memulai."
             },
             "toasts": {
-                "missionCreated": "Mission created",
-                "ideaCreated": "Idea added",
-                "submitError": "Couldn't create. Please try again.",
-                "agentDraft": "Opening Agent setup — finish to create.",
-                "taskDraft": "Opening Task setup — finish to create."
+                "missionCreated": "Misi dibuat",
+                "ideaCreated": "Ide ditambahkan",
+                "submitError": "Tidak dapat membuat. Silakan coba lagi.",
+                "agentDraft": "Membuka penyiapan Agen. Selesaikan untuk membuatnya.",
+                "taskDraft": "Membuka penyiapan Tugas. Selesaikan untuk membuatnya."
             },
             "cards": {
                 "ai": {
-                    "title": "Create Work with AI",
-                    "subtitle": "Describe what you want and let the agent prepare an approval-ready plan.",
-                    "cta": "Get started"
+                    "title": "Buat Work dengan AI",
+                    "subtitle": "Jelaskan apa yang Anda inginkan dan biarkan agen menyiapkan rencana yang siap disetujui.",
+                    "cta": "Mulai"
                 },
                 "manual": {
-                    "title": "Create Work Manually",
-                    "subtitle": "Configure every step yourself — provider, template, items, and deploy.",
-                    "cta": "Configure now"
+                    "title": "Buat Work Secara Manual",
+                    "subtitle": "Konfigurasikan setiap langkah sendiri: penyedia, template, item, dan deploy.",
+                    "cta": "Konfigurasi sekarang"
                 },
                 "import": {
-                    "title": "Import Existing Work",
-                    "subtitle": "Bring in a Work you already have — repo, items, and provider settings.",
-                    "cta": "Import now"
+                    "title": "Impor Work yang Ada",
+                    "subtitle": "Bawa Work yang sudah Anda miliki: repositori, item, dan pengaturan penyedia.",
+                    "cta": "Impor sekarang"
                 }
             },
-            "submitTitle": "Create"
+            "submitTitle": "Buat"
         },
         "workCreation": {
             "title": "Buat Karya Baru",

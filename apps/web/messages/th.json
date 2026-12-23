@@ -11062,74 +11062,74 @@
             }
         },
         "newPage": {
-            "title": "+ New",
-            "subtitle": "Tell us what you want to build. Pick a chip to bias toward a specific kind, or use one of the cards below for the per-mode flow.",
-            "promptLabel": "What do you want to build?",
-            "promptPlaceholder": "Describe what you want — e.g. \"A weekly curated list of new AI coding agents\" or \"Landing page for my SaaS launch\".",
-            "chipLabel": "Pick a kind",
+            "title": "เริ่มต้นสิ่งใหม่",
+            "subtitle": "บอกเราว่าคุณต้องการสร้างอะไร เลือกประเภทด้านล่างเพื่อกำหนดทิศทางของผลลัพธ์",
+            "promptLabel": "คุณต้องการสร้างอะไร",
+            "promptPlaceholder": "อธิบายสิ่งที่คุณต้องการ เช่น “รายการคัดสรรรายสัปดาห์ของเอเจนต์เขียนโค้ด AI ตัวใหม่” หรือ “หน้า Landing สำหรับการเปิดตัว SaaS ของฉัน”",
+            "chipLabel": "เลือกประเภท",
             "chips": {
-                "mission": "Mission",
-                "idea": "Idea",
-                "website": "Website",
-                "landing-page": "Landing Page",
-                "blog": "Blog",
-                "directory": "Directory",
-                "awesome-repo": "Awesome Repo",
-                "knowledge-base": "Knowledge Base",
+                "mission": "ภารกิจ",
+                "idea": "ไอเดีย",
+                "website": "เว็บไซต์",
+                "landing-page": "หน้า Landing",
+                "blog": "บล็อก",
+                "directory": "ไดเรกทอรี",
+                "awesome-repo": "รีโพซิทอรี Awesome",
+                "knowledge-base": "ฐานความรู้",
                 "repo": "รีโพซิทอรี",
-                "company": "Company",
-                "agent": "Agent",
-                "task": "Task",
+                "company": "บริษัท",
+                "agent": "เอเจนต์",
+                "task": "งาน",
                 "app": "แอป",
-                "store": "Store"
+                "store": "ร้านค้า"
             },
             "chipDescriptions": {
-                "mission": "An ongoing Goal the agent keeps working on — generates Ideas on a schedule or one-shot.",
-                "idea": "A one-shot brief the agent turns into a Work plan you can build.",
-                "agent": "An AI teammate that acts across Missions, Works, or your whole Workspace.",
-                "task": "A trackable item assigned to a person or an Agent.",
-                "website": "A multi-page site for a business, service, or brand — generated content + code.",
-                "landing-page": "A focused one-pager — waitlists, product launches, webinar signups, lead capture.",
-                "blog": "A blog with categories, RSS, code highlighting, and SEO-ready content.",
-                "directory": "A curated directory site with search, filters, and structured item data.",
-                "awesome-repo": "An awesome-list repo — markdown index, categorized links, and refreshable metadata.",
-                "knowledge-base": "A help center of how-to guides and reference articles, grouped in sections.",
+                "mission": "เป้าหมายต่อเนื่องที่เอเจนต์ทำงานไปเรื่อยๆ โดยสร้างไอเดียตามกำหนดเวลาหรือเพียงครั้งเดียว",
+                "idea": "โจทย์แบบครั้งเดียวที่เอเจนต์เปลี่ยนเป็นแผน Work ซึ่งคุณนำไปสร้างได้",
+                "agent": "เพื่อนร่วมทีม AI ที่ทำงานได้ทั้งในภารกิจ ใน Works หรือทั่วทั้งพื้นที่ทำงานของคุณ",
+                "task": "รายการที่ติดตามได้ ซึ่งมอบหมายให้บุคคลหรือเอเจนต์",
+                "website": "เว็บไซต์หลายหน้าสำหรับธุรกิจ บริการ หรือแบรนด์ พร้อมเนื้อหาและโค้ดที่สร้างให้",
+                "landing-page": "เว็บไซต์หน้าเดียวที่มุ่งเป้าชัดเจน เหมาะสำหรับรายชื่อรอ การเปิดตัวผลิตภัณฑ์ การลงทะเบียนเว็บบินาร์ และการเก็บข้อมูลผู้สนใจ",
+                "blog": "บล็อกที่มีหมวดหมู่ RSS การไฮไลต์โค้ด และเนื้อหาที่พร้อมสำหรับ SEO",
+                "directory": "เว็บไซต์ไดเรกทอรีที่คัดสรรแล้ว พร้อมการค้นหา ตัวกรอง และข้อมูลรายการที่มีโครงสร้าง",
+                "awesome-repo": "รีโพซิทอรีแบบ awesome list ที่มีดัชนี Markdown ลิงก์แยกตามหมวดหมู่ และเมทาดาทาที่รีเฟรชได้",
+                "knowledge-base": "ศูนย์ช่วยเหลือที่รวมคู่มือวิธีใช้และบทความอ้างอิง จัดกลุ่มเป็นส่วนๆ",
                 "repo": "รีโพซิทอรีโค้ดที่มีอยู่แล้วในฐานะ Work — งาน เป้าหมาย และการรันของฟลีตจะผูกกับมัน ไม่มีการสร้างหรือดีพลอยใด ๆ",
-                "company": "Register a new entity. Becomes an Organization in your account.",
+                "company": "ลงทะเบียนนิติบุคคลใหม่ ซึ่งจะกลายเป็นองค์กรในบัญชีของคุณ",
                 "app": "รันและพัฒนารีโพสิทอรี GitHub ใดก็ได้ — ลิงก์หรือฟอร์กมา แล้วเลือกว่าจะให้รันที่ไหน",
-                "store": "A product catalog — products with prices, categories, and tags, each linking to its own page. No checkout yet."
+                "store": "แคตตาล็อกสินค้าที่มีสินค้าพร้อมราคา หมวดหมู่ และแท็ก โดยแต่ละรายการลิงก์ไปยังหน้าของตัวเอง ยังไม่มีระบบชำระเงิน"
             },
-            "submit": "Create",
-            "or": "or",
+            "submit": "สร้าง",
+            "or": "หรือ",
             "hints": {
                 "pickChip": "Pick a chip above to enable Create.",
-                "minLength": "Add a description (at least 10 characters) to enable Create."
+                "minLength": "เพิ่มคำอธิบาย (อย่างน้อย 10 อักขระ) เพื่อเริ่มต้น"
             },
             "toasts": {
-                "missionCreated": "Mission created",
-                "ideaCreated": "Idea added",
-                "submitError": "Couldn't create. Please try again.",
-                "agentDraft": "Opening Agent setup — finish to create.",
-                "taskDraft": "Opening Task setup — finish to create."
+                "missionCreated": "สร้างภารกิจแล้ว",
+                "ideaCreated": "เพิ่มไอเดียแล้ว",
+                "submitError": "ไม่สามารถสร้างได้ โปรดลองอีกครั้ง",
+                "agentDraft": "กำลังเปิดการตั้งค่าเอเจนต์ ตั้งค่าให้เสร็จเพื่อสร้าง",
+                "taskDraft": "กำลังเปิดการตั้งค่างาน ตั้งค่าให้เสร็จเพื่อสร้าง"
             },
             "cards": {
                 "ai": {
-                    "title": "Create Work with AI",
-                    "subtitle": "Describe what you want and let the agent prepare an approval-ready plan.",
-                    "cta": "Get started"
+                    "title": "สร้าง Work ด้วย AI",
+                    "subtitle": "อธิบายสิ่งที่คุณต้องการ แล้วให้เอเจนต์เตรียมแผนที่พร้อมให้อนุมัติ",
+                    "cta": "เริ่มต้นใช้งาน"
                 },
                 "manual": {
-                    "title": "Create Work Manually",
-                    "subtitle": "Configure every step yourself — provider, template, items, and deploy.",
-                    "cta": "Configure now"
+                    "title": "สร้าง Work ด้วยตนเอง",
+                    "subtitle": "กำหนดค่าทุกขั้นตอนด้วยตนเอง: ผู้ให้บริการ เทมเพลต รายการ และการปรับใช้",
+                    "cta": "กำหนดค่าเลย"
                 },
                 "import": {
-                    "title": "Import Existing Work",
-                    "subtitle": "Bring in a Work you already have — repo, items, and provider settings.",
-                    "cta": "Import now"
+                    "title": "นำเข้า Work ที่มีอยู่",
+                    "subtitle": "นำ Work ที่คุณมีอยู่แล้วเข้ามา: รีโพซิทอรี รายการ และการตั้งค่าผู้ให้บริการ",
+                    "cta": "นำเข้าเลย"
                 }
             },
-            "submitTitle": "Create"
+            "submitTitle": "สร้าง"
         },
         "workCreation": {
             "title": "สร้างงานใหม่",

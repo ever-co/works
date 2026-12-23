@@ -11302,71 +11302,71 @@
             }
         },
         "newPage": {
-            "title": "+ New",
-            "subtitle": "Tell us what you want to build. Pick a chip to bias toward a specific kind, or use one of the cards below for the per-mode flow.",
-            "promptLabel": "What do you want to build?",
-            "promptPlaceholder": "Describe what you want — e.g. \"A weekly curated list of new AI coding agents\" or \"Landing page for my SaaS launch\".",
-            "chipLabel": "Pick a kind",
+            "title": "ابدأ شيئًا جديدًا",
+            "subtitle": "أخبرنا بما تريد بناءه. اختر نوعًا أدناه لتوجيه النتيجة.",
+            "promptLabel": "ماذا تريد أن تبني؟",
+            "promptPlaceholder": "صف ما تريده، مثل «قائمة أسبوعية منتقاة بأحدث وكلاء البرمجة بالذكاء الاصطناعي» أو «صفحة هبوط لإطلاق منتج SaaS الخاص بي».",
+            "chipLabel": "اختر نوعًا",
             "chips": {
-                "mission": "Mission",
-                "idea": "Idea",
+                "mission": "مبادرة",
+                "idea": "فكرة",
                 "agent": "وكيل",
                 "task": "مهمة",
-                "website": "Website",
-                "landing-page": "Landing Page",
-                "blog": "Blog",
-                "directory": "Directory",
-                "awesome-repo": "Awesome Repo",
-                "knowledge-base": "Knowledge Base",
+                "website": "موقع ويب",
+                "landing-page": "صفحة هبوط",
+                "blog": "مدونة",
+                "directory": "دليل",
+                "awesome-repo": "مستودع Awesome",
+                "knowledge-base": "قاعدة المعرفة",
                 "repo": "مستودع",
-                "company": "Company",
+                "company": "شركة",
                 "app": "تطبيق",
-                "store": "Store"
+                "store": "متجر"
             },
             "chipDescriptions": {
-                "mission": "An ongoing Goal the agent keeps working on — generates Ideas on a schedule or one-shot.",
-                "idea": "A one-shot brief the agent turns into a Work plan you can build.",
-                "agent": "An AI teammate that acts across Missions, Works, or your whole Workspace.",
-                "task": "A trackable item assigned to a person or an Agent.",
-                "website": "A multi-page site for a business, service, or brand — generated content + code.",
-                "landing-page": "A focused one-pager — waitlists, product launches, webinar signups, lead capture.",
-                "blog": "A blog with categories, RSS, code highlighting, and SEO-ready content.",
-                "directory": "A curated directory site with search, filters, and structured item data.",
-                "awesome-repo": "An awesome-list repo — markdown index, categorized links, and refreshable metadata.",
-                "knowledge-base": "A help center of how-to guides and reference articles, grouped in sections.",
+                "mission": "هدف مستمر يواصل الوكيل العمل عليه، ويولّد الأفكار وفق جدول زمني أو مرة واحدة.",
+                "idea": "وصف موجز يُقدَّم مرة واحدة ويحوّله الوكيل إلى خطة Work يمكنك بناؤها.",
+                "agent": "زميل عمل بالذكاء الاصطناعي ينشط في المبادرات أو الـ Works أو في مساحة العمل كلها.",
+                "task": "بند يمكن تتبّعه، مُسند إلى شخص أو وكيل.",
+                "website": "موقع متعدد الصفحات لنشاط تجاري أو خدمة أو علامة تجارية، بمحتوى وكود مولَّدين.",
+                "landing-page": "صفحة واحدة مركّزة: قوائم الانتظار، وإطلاق المنتجات، والتسجيل في الندوات عبر الإنترنت، وجمع بيانات العملاء المحتملين.",
+                "blog": "مدونة بفئات وخلاصة RSS وتمييز للكود ومحتوى جاهز لمحركات البحث.",
+                "directory": "موقع دليل منسّق بعناية، مع بحث وفلاتر وبيانات منظمة للعناصر.",
+                "awesome-repo": "مستودع لقائمة Awesome: فهرس Markdown وروابط مصنّفة وبيانات وصفية قابلة للتحديث.",
+                "knowledge-base": "مركز مساعدة يضم أدلة إرشادية ومقالات مرجعية مجمّعة في أقسام.",
                 "repo": "مستودع كود موجود كعمل — ترتبط به المهام والأهداف وعمليات الأسطول. لا يتم توليد أو نشر أي شيء.",
-                "company": "Register a new entity. Becomes an Organization in your account.",
+                "company": "سجّل كيانًا جديدًا. يصبح منظمة في حسابك.",
                 "app": "شغّل أي مستودع GitHub وطوّره — اربطه أو أنشئ نسخة متفرعة منه، ثم اختر مكان تشغيله.",
-                "store": "A product catalog — products with prices, categories, and tags, each linking to its own page. No checkout yet."
+                "store": "كتالوج منتجات بأسعار وفئات ووسوم، ولكل منتج رابط إلى صفحته الخاصة. لا يتوفر إتمام الشراء بعد."
             },
-            "submit": "Create",
+            "submit": "إنشاء",
             "submitTitle": "إنشاء",
-            "or": "or",
+            "or": "أو",
             "hints": {
-                "minLength": "Add a description (at least 10 characters) to enable Create."
+                "minLength": "أضف وصفًا (على الأقل 10 أحرف) للبدء."
             },
             "toasts": {
-                "missionCreated": "Mission created",
-                "ideaCreated": "Idea added",
+                "missionCreated": "تم إنشاء المبادرة",
+                "ideaCreated": "تمت إضافة الفكرة",
                 "agentDraft": "فتح إعداد الوكيل — أكمل لإنشاء.",
                 "taskDraft": "فتح إعداد المهمة — أكمل لإنشاء.",
-                "submitError": "Couldn't create. Please try again."
+                "submitError": "تعذّر الإنشاء. يُرجى المحاولة مرة أخرى."
             },
             "cards": {
                 "ai": {
-                    "title": "Create Work with AI",
-                    "subtitle": "Describe what you want and let the agent prepare an approval-ready plan.",
-                    "cta": "Get started"
+                    "title": "إنشاء Work بالذكاء الاصطناعي",
+                    "subtitle": "صف ما تريده ودع الوكيل يُعدّ خطة جاهزة للموافقة.",
+                    "cta": "ابدأ"
                 },
                 "manual": {
-                    "title": "Create Work Manually",
-                    "subtitle": "Configure every step yourself — provider, template, items, and deploy.",
-                    "cta": "Configure now"
+                    "title": "إنشاء Work يدويًا",
+                    "subtitle": "اضبط كل خطوة بنفسك: المزوّد والقالب والعناصر والنشر.",
+                    "cta": "تهيئة الآن"
                 },
                 "import": {
-                    "title": "Import Existing Work",
-                    "subtitle": "Bring in a Work you already have — repo, items, and provider settings.",
-                    "cta": "Import now"
+                    "title": "استيراد Work موجود",
+                    "subtitle": "أحضر Work لديك بالفعل: المستودع والعناصر وإعدادات المزوّد.",
+                    "cta": "استيراد الآن"
                 }
             }
         },

@@ -11302,71 +11302,71 @@
             }
         },
         "newPage": {
-            "title": "+ New",
-            "subtitle": "Tell us what you want to build. Pick a chip to bias toward a specific kind, or use one of the cards below for the per-mode flow.",
-            "promptLabel": "What do you want to build?",
-            "promptPlaceholder": "Describe what you want — e.g. \"A weekly curated list of new AI coding agents\" or \"Landing page for my SaaS launch\".",
-            "chipLabel": "Pick a kind",
+            "title": "Etwas Neues starten",
+            "subtitle": "Sagen Sie uns, was Sie bauen möchten. Wählen Sie unten eine Art aus, um das Ergebnis in diese Richtung zu lenken.",
+            "promptLabel": "Was möchten Sie bauen?",
+            "promptPlaceholder": "Beschreiben Sie, was Sie möchten, z. B. „Eine wöchentlich kuratierte Liste neuer KI-Coding-Agenten“ oder „Landingpage für meinen SaaS-Launch“.",
+            "chipLabel": "Art auswählen",
             "chips": {
                 "mission": "Mission",
-                "idea": "Idea",
+                "idea": "Idee",
                 "agent": "Agent",
                 "task": "Aufgabe",
                 "website": "Website",
-                "landing-page": "Landing Page",
+                "landing-page": "Landingpage",
                 "blog": "Blog",
-                "directory": "Directory",
-                "awesome-repo": "Awesome Repo",
-                "knowledge-base": "Knowledge Base",
+                "directory": "Verzeichnis",
+                "awesome-repo": "Awesome-Repo",
+                "knowledge-base": "Wissensdatenbank",
                 "repo": "Repository",
-                "company": "Company",
+                "company": "Unternehmen",
                 "app": "App",
-                "store": "Store"
+                "store": "Shop"
             },
             "chipDescriptions": {
-                "mission": "An ongoing Goal the agent keeps working on — generates Ideas on a schedule or one-shot.",
-                "idea": "A one-shot brief the agent turns into a Work plan you can build.",
-                "agent": "An AI teammate that acts across Missions, Works, or your whole Workspace.",
-                "task": "A trackable item assigned to a person or an Agent.",
-                "website": "A multi-page site for a business, service, or brand — generated content + code.",
-                "landing-page": "A focused one-pager — waitlists, product launches, webinar signups, lead capture.",
-                "blog": "A blog with categories, RSS, code highlighting, and SEO-ready content.",
-                "directory": "A curated directory site with search, filters, and structured item data.",
-                "awesome-repo": "An awesome-list repo — markdown index, categorized links, and refreshable metadata.",
-                "knowledge-base": "A help center of how-to guides and reference articles, grouped in sections.",
-                "repo": "Ein bestehendes Code-Repository als Work — Tasks, Goals und Fleet-Läufe hängen daran. Nichts wird generiert oder deployt.",
-                "company": "Register a new entity. Becomes an Organization in your account.",
+                "mission": "Ein fortlaufendes Ziel, an dem der Agent weiterarbeitet. Erzeugt Ideen nach Zeitplan oder einmalig.",
+                "idea": "Ein einmaliges Briefing, aus dem der Agent einen Work-Plan macht, den Sie bauen können.",
+                "agent": "Ein KI-Teammitglied, das in Missionen, Works oder Ihrem gesamten Arbeitsbereich handelt.",
+                "task": "Ein nachverfolgbarer Punkt, der einer Person oder einem Agenten zugewiesen ist.",
+                "website": "Eine mehrseitige Website für ein Unternehmen, eine Dienstleistung oder eine Marke: generierte Inhalte + Code.",
+                "landing-page": "Ein fokussierter One-Pager: Wartelisten, Produktstarts, Webinar-Anmeldungen, Lead-Erfassung.",
+                "blog": "Ein Blog mit Kategorien, RSS, Code-Highlighting und SEO-optimierten Inhalten.",
+                "directory": "Eine kuratierte Verzeichnis-Website mit Suche, Filtern und strukturierten Artikeldaten.",
+                "awesome-repo": "Ein Awesome-Listen-Repo: Markdown-Index, kategorisierte Links und aktualisierbare Metadaten.",
+                "knowledge-base": "Ein Hilfe-Center mit Anleitungen und Referenzartikeln, gruppiert in Abschnitte.",
+                "repo": "Ein bestehendes Code-Repository als Work: Aufgaben, Ziele und Fleet-Läufe hängen daran. Nichts wird generiert oder deployt.",
+                "company": "Registrieren Sie ein neues Unternehmen. Es wird zu einer Organisation in Ihrem Konto.",
                 "app": "Betreiben und entwickeln Sie jedes GitHub-Repository weiter — verknüpfen oder forken Sie es und wählen Sie dann, wo es läuft.",
-                "store": "A product catalog — products with prices, categories, and tags, each linking to its own page. No checkout yet."
+                "store": "Ein Produktkatalog mit Preisen, Kategorien und Tags, jedes Produkt verlinkt auf seine eigene Seite. Noch ohne Checkout."
             },
-            "submit": "Create",
+            "submit": "Erstellen",
             "submitTitle": "Erstellen",
-            "or": "or",
+            "or": "oder",
             "hints": {
-                "minLength": "Add a description (at least 10 characters) to enable Create."
+                "minLength": "Fügen Sie eine Beschreibung (mindestens 10 Zeichen) hinzu, um zu beginnen."
             },
             "toasts": {
-                "missionCreated": "Mission created",
-                "ideaCreated": "Idea added",
+                "missionCreated": "Mission erstellt",
+                "ideaCreated": "Idee hinzugefügt",
                 "agentDraft": "Agenteneinstellung wird geöffnet — zum Erstellen fertigstellen.",
                 "taskDraft": "Aufgabeneinstellung wird geöffnet — zum Erstellen fertigstellen.",
-                "submitError": "Couldn't create. Please try again."
+                "submitError": "Das Erstellen hat nicht funktioniert. Bitte versuchen Sie es erneut."
             },
             "cards": {
                 "ai": {
-                    "title": "Create Work with AI",
-                    "subtitle": "Describe what you want and let the agent prepare an approval-ready plan.",
-                    "cta": "Get started"
+                    "title": "Work mit KI erstellen",
+                    "subtitle": "Beschreiben Sie, was Sie möchten, und lassen Sie den Agenten einen Plan vorbereiten, den Sie nur noch freigeben müssen.",
+                    "cta": "Loslegen"
                 },
                 "manual": {
-                    "title": "Create Work Manually",
-                    "subtitle": "Configure every step yourself — provider, template, items, and deploy.",
-                    "cta": "Configure now"
+                    "title": "Work manuell erstellen",
+                    "subtitle": "Konfigurieren Sie jeden Schritt selbst: Anbieter, Vorlage, Einträge und Bereitstellung.",
+                    "cta": "Jetzt konfigurieren"
                 },
                 "import": {
-                    "title": "Import Existing Work",
-                    "subtitle": "Bring in a Work you already have — repo, items, and provider settings.",
-                    "cta": "Import now"
+                    "title": "Vorhandenes Work importieren",
+                    "subtitle": "Übernehmen Sie ein Work, das Sie bereits haben: Repository, Einträge und Anbietereinstellungen.",
+                    "cta": "Jetzt importieren"
                 }
             }
         },
