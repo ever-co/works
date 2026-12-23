@@ -13700,7 +13700,7 @@
             "workTitle": "合并策略",
             "workSubtitle": "决定代理能否合并自己为此 Work 创建的拉取请求，以及需要满足哪些条件。除非此 Work 单独设置，否则每个字段都继承自组织。",
             "origin": {
-                "here": "在此处设置",
+                "here": "已在此处设置",
                 "default": "平台默认",
                 "tenant": "继承自租户",
                 "organization": "继承自组织",

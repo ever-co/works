@@ -13700,7 +13700,7 @@
             "workTitle": "Chính sách hợp nhất",
             "workSubtitle": "Quy định việc tác nhân có được hợp nhất các pull request do chính chúng mở cho Work này hay không, và với điều kiện nào. Mỗi trường kế thừa giá trị của tổ chức, trừ khi Work này tự đặt giá trị.",
             "origin": {
-                "here": "Đặt tại đây",
+                "here": "Đã đặt tại đây",
                 "default": "Mặc định của nền tảng",
                 "tenant": "Kế thừa từ tenant",
                 "organization": "Kế thừa từ tổ chức",
