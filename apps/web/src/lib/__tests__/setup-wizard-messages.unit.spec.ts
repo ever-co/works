@@ -17,7 +17,7 @@ describeAreaStrings({
         'kinds.blog': ['de', 'es', 'fr', 'id', 'it', 'nl', 'pl', 'pt', 'tr', 'vi'],
         'create.prompt': ['de', 'es', 'fr', 'id', 'it', 'nl', 'pl', 'pt', 'vi'],
         'create.kind': ['nl'],
-        'console.providers.pipeline': ['de', 'es', 'fr', 'id', 'it', 'nl', 'pt', 'th'],
+        'console.providers.pipeline': ['de', 'es', 'fr', 'id', 'it', 'nl', 'pt', 'th', 'vi'],
         'console.providers.screenshot': ['de', 'it', 'nl'],
     },
     leafCount: 206,

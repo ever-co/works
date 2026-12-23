@@ -1,4 +1,5 @@
 import type { ActivityLogEntry } from '@/lib/api/activity-log';
+import { knowledgeActivitySentence, type KnowledgeSummaryKey } from './knowledge-activity-text';
 
 type AccountSummaryKey =
     | 'account.signedIn'
@@ -20,13 +21,18 @@ type AccountSummaryKey =
     | 'account.providerSettingsChanged';
 
 type ActivitySummaryTranslator = (
-    key: 'generation.withChanges' | 'generation.noChanges' | AccountSummaryKey,
+    key:
+        'generation.withChanges' | 'generation.noChanges' | AccountSummaryKey | KnowledgeSummaryKey,
     values?: {
         total?: number;
         added?: number;
         changed?: number;
         provider?: string;
         app?: string;
+        title?: string;
+        from?: string;
+        to?: string;
+        count?: number;
     },
 ) => string;
 
@@ -199,6 +205,16 @@ export function formatActivitySummary(
     const account = accountSentence(activity);
     if (account) {
         return tSummary(account.key, { provider: account.provider, app: account.app });
+    }
+
+    const knowledge = knowledgeActivitySentence(activity);
+    if (knowledge) {
+        return tSummary(knowledge.key, {
+            title: knowledge.title,
+            from: knowledge.from,
+            to: knowledge.to,
+            count: knowledge.count,
+        });
     }
 
     if (activity.actionType === 'generation' && activity.status === 'completed') {
