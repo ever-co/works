@@ -1,5 +1,6 @@
 import {
     ChatAuthorNames,
+    chatAuthorNamesFrom,
     looksLikeEmailAddress,
     personDisplayName,
 } from './task-chat-author-names';
@@ -63,5 +64,28 @@ describe('ChatAuthorNames', () => {
         expect(await names.nameOf('integration', 'i-1')).toBeUndefined();
         expect(await names.nameOf('user', 'u-gone')).toBeUndefined();
         expect(await names.nameOf('agent', 'a-broken')).toBeUndefined();
+    });
+});
+
+describe('chatAuthorNamesFrom', () => {
+    it('reads people and Agents from the repositories given', async () => {
+        const names = chatAuthorNamesFrom(
+            { findById: async () => ({ displayName: 'Lena Hart', username: 'lena.hart' }) },
+            { findById: async () => ({ name: 'Scout' }) },
+        );
+
+        expect(await names.nameOf('user', 'u-lena')).toBe('Lena Hart');
+        expect(await names.nameOf('agent', 'a-scout')).toBe('Scout');
+    });
+
+    it('names only Agents without a people repository, and nobody without either', async () => {
+        const agentsOnly = chatAuthorNamesFrom(undefined, {
+            findById: async () => ({ name: 'Scout' }),
+        });
+        const neither = chatAuthorNamesFrom(undefined, undefined);
+
+        expect(await agentsOnly.nameOf('user', 'u-lena')).toBeUndefined();
+        expect(await agentsOnly.nameOf('agent', 'a-scout')).toBe('Scout');
+        expect(await neither.nameOf('agent', 'a-scout')).toBeUndefined();
     });
 });

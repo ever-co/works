@@ -37,6 +37,35 @@ export interface ChatAuthorNameSources {
     findAgent(id: string): Promise<Pick<Agent, 'name'> | null>;
 }
 
+/** A reader of people or Agents by id, as their repositories offer one. */
+interface FindsById<T> {
+    findById(id: string): Promise<T | null>;
+}
+
+/**
+ * The names of chat authors for one listing, read from the repositories at hand. Without
+ * a people repository, only Agents are named.
+ */
+export function chatAuthorNamesFrom(
+    users: FindsById<Pick<User, 'username'> & { displayName?: string | null }> | undefined,
+    agents: FindsById<Pick<Agent, 'name'>> | undefined,
+): ChatAuthorNames {
+    return new ChatAuthorNames({
+        findUser: async (id) => {
+            if (!users) {
+                return null;
+            }
+            return users.findById(id);
+        },
+        findAgent: async (id) => {
+            if (!agents) {
+                return null;
+            }
+            return agents.findById(id);
+        },
+    });
+}
+
 /**
  * The names of chat authors, each read once: a person's display name or username, never an
  * e-mail address, and an Agent's name. A line of the app, an integration, a deleted account
