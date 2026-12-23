@@ -292,14 +292,15 @@ describe('TasksKanbanView', () => {
             renderBoard({ tasks: [task({ title: 'Blocked by two' })], loadColumn: vi.fn() });
 
             const card = cardsIn('todo')[0];
-            fireEvent.click(within(card).getByRole('button', { name: 'Move →' }));
-            fireEvent.click(within(card).getByRole('button', { name: 'In progress' }));
+            openMoveMenu(card);
+            fireEvent.click(screen.getByRole('menuitem', { name: 'In progress' }));
 
             await waitFor(() =>
                 expect(within(cardsIn('todo')[0]).getByRole('alert').textContent).toBe(
                     'This Task still has open blockers. Finish or remove them, then move it again.',
                 ),
             );
+            expect(screen.queryByRole('menu')).toBeNull();
         });
 
         const moveCard = (status: TaskStatus, title: string, to: string) => {
