@@ -326,7 +326,7 @@ export function NewAgentDialog({
                                 key={tpl.slug}
                                 type="button"
                                 onClick={() => handlePickTemplate(tpl)}
-                                className="text-left rounded-lg border border-border dark:border-border-dark p-3 transition-colors hover:border-border-secondary dark:hover:border-border-secondary-dark hover:bg-surface-secondary/50 dark:hover:bg-surface-secondary-dark/50"
+                                className="text-start rounded-lg border border-border dark:border-border-dark p-3 transition-colors hover:border-border-secondary dark:hover:border-border-secondary-dark hover:bg-surface-secondary/50 dark:hover:bg-surface-secondary-dark/50"
                                 data-testid={`agent-template-step-${tpl.slug}`}
                             >
                                 <div className="text-sm font-medium text-text dark:text-text-dark">
@@ -374,7 +374,7 @@ export function NewAgentDialog({
                                         if (c.value === 'tenant') setParentId('');
                                     }}
                                     disabled={c.disabled}
-                                    className={`w-full text-left rounded-lg border p-3 transition-colors ${
+                                    className={`w-full text-start rounded-lg border p-3 transition-colors ${
                                         scope === c.value
                                             ? 'border-primary bg-primary/5'
                                             : 'border-border dark:border-border-dark hover:border-border-secondary dark:hover:border-border-secondary-dark hover:bg-surface-secondary/50 dark:hover:bg-surface-secondary-dark/50'
@@ -444,7 +444,7 @@ export function NewAgentDialog({
                             scope always advances. */}
                         <div className="flex flex-col items-end gap-1">
                             {!canAdvance && (
-                                <p className="text-xs text-text-muted dark:text-text-muted-dark text-right">
+                                <p className="text-xs text-text-muted dark:text-text-muted-dark text-end">
                                     {t('pickParentHint', { scope: scopeName(scope) })}
                                 </p>
                             )}

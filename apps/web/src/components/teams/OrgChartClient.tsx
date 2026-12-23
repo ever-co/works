@@ -187,7 +187,7 @@ function ChartNodeCard({ placed, onNodeClick }: ChartNodeCardProps) {
 
     const cardClass =
         'absolute flex items-center gap-2.5 rounded-lg border border-border/60 dark:border-border-dark/60 ' +
-        'bg-card dark:bg-card-primary-dark px-3 text-left shadow-sm' +
+        'bg-card dark:bg-card-primary-dark px-3 text-start shadow-sm' +
         (interactive ? ' cursor-pointer transition-colors hover:border-primary' : '');
 
     const inner = (

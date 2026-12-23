@@ -457,7 +457,7 @@ function KbTreeGroup({
                 aria-expanded={open}
                 data-testid={`kb-workbench-group-toggle-${cls}`}
                 className={cn(
-                    'flex w-full items-center gap-1.5 rounded px-2 py-1 text-left',
+                    'flex w-full items-center gap-1.5 rounded px-2 py-1 text-start',
                     'text-[11px] font-semibold uppercase tracking-wider',
                     'text-text-muted hover:bg-card-hover dark:text-text-muted-dark/70',
                     'dark:hover:bg-card-primary-dark/40',
@@ -466,7 +466,7 @@ function KbTreeGroup({
                 <Chevron className="h-3 w-3 rtl:-scale-x-100" aria-hidden="true" />
                 <Icon className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>{label}</span>
-                <span className="ml-auto text-text-muted/60">({docs.length})</span>
+                <span className="ms-auto text-text-muted/60">({docs.length})</span>
             </button>
             {open ? (
                 <ul className="ml-2 flex flex-col gap-0.5 border-l border-border/60 pl-2 dark:border-border-dark/60">
@@ -507,7 +507,7 @@ function KbTreeGroup({
                                         <KbSourceBadge
                                             document={doc}
                                             compact
-                                            className="ml-auto"
+                                            className="ms-auto"
                                             testId={`kb-workbench-row-${doc.id}-source`}
                                         />
                                         {doc.locked ? (
@@ -642,7 +642,7 @@ function KbFacetBar({
             <label className="relative block">
                 <span className="sr-only">{labels.searchLabel}</span>
                 <Search
-                    className="pointer-events-none absolute left-2 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-text-muted dark:text-text-muted-dark/60"
+                    className="pointer-events-none absolute start-2 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-text-muted dark:text-text-muted-dark/60"
                     aria-hidden="true"
                 />
                 <input
@@ -652,7 +652,7 @@ function KbFacetBar({
                     placeholder={labels.searchPlaceholder}
                     data-testid="kb-workbench-facet-search"
                     className={cn(
-                        'w-full rounded-md border border-border bg-transparent py-1 pl-7 pr-2 text-xs',
+                        'w-full rounded-md border border-border bg-transparent py-1 ps-7 pe-2 text-xs',
                         'text-text placeholder:text-text-muted focus:outline-none focus:ring-1 focus:ring-primary',
                         'dark:border-border-dark dark:text-text-dark dark:placeholder:text-text-muted-dark/60',
                     )}

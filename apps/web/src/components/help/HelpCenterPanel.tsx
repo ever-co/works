@@ -75,7 +75,7 @@ function isEscapeForPanel(target: EventTarget | null, panel: HTMLElement | null)
 }
 
 const ROW_BUTTON =
-    'flex w-full min-h-11 items-start gap-2 rounded-lg px-2 py-2 text-left transition-colors md:min-h-0 hover:bg-surface dark:hover:bg-surface-secondary-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary';
+    'flex w-full min-h-11 items-start gap-2 rounded-lg px-2 py-2 text-start transition-colors md:min-h-0 hover:bg-surface dark:hover:bg-surface-secondary-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary';
 const GROUP_HEADING =
     'mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-text-secondary dark:text-text-secondary-dark';
 
@@ -290,7 +290,7 @@ export function HelpCenterPanel({ initialTarget, lead, onClose }: HelpCenterPane
             {view !== 'article' && (
                 <div className="relative">
                     <Search
-                        className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-text-muted"
+                        className="pointer-events-none absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2 text-text-muted"
                         aria-hidden="true"
                     />
                     <input
@@ -314,7 +314,7 @@ export function HelpCenterPanel({ initialTarget, lead, onClose }: HelpCenterPane
                             setActiveIndex(0);
                         }}
                         onKeyDown={onInputKeyDown}
-                        className="w-full min-h-11 rounded-lg border border-border bg-white py-2 pl-9 pr-9 text-sm text-text placeholder:text-text-muted focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30 md:min-h-0 dark:border-border-dark dark:bg-surface-dark dark:text-text-dark"
+                        className="w-full min-h-11 rounded-lg border border-border bg-white py-2 ps-9 pe-9 text-sm text-text placeholder:text-text-muted focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30 md:min-h-0 dark:border-border-dark dark:bg-surface-dark dark:text-text-dark"
                     />
                     {query && (
                         <button
@@ -325,7 +325,7 @@ export function HelpCenterPanel({ initialTarget, lead, onClose }: HelpCenterPane
                                 inputRef.current?.focus();
                             }}
                             aria-label={t('clearSearch')}
-                            className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-1 text-text-muted hover:text-text"
+                            className="absolute end-2 top-1/2 -translate-y-1/2 rounded p-1 text-text-muted hover:text-text"
                         >
                             <X className="h-4 w-4" aria-hidden="true" />
                         </button>

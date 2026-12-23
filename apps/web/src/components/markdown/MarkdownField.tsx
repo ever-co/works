@@ -326,7 +326,7 @@ export function MarkdownField({
                 >
                     {label}
                     {required ? (
-                        <span aria-hidden="true" className="ml-0.5 text-danger">
+                        <span aria-hidden="true" className="ms-0.5 text-danger">
                             *
                         </span>
                     ) : null}

@@ -128,10 +128,10 @@ export function AgentInstructionsEditor({
                             }`}
                         >
                             <span>{name}</span>
-                            {s === 'saving' && <span className="ml-1 opacity-60">…</span>}
-                            {s === 'saved' && <span className="ml-1 text-success">✓</span>}
-                            {s === 'conflict' && <span className="ml-1 text-warning">!</span>}
-                            {s === 'error' && <span className="ml-1 text-danger">×</span>}
+                            {s === 'saving' && <span className="ms-1 opacity-60">…</span>}
+                            {s === 'saved' && <span className="ms-1 text-success">✓</span>}
+                            {s === 'conflict' && <span className="ms-1 text-warning">!</span>}
+                            {s === 'error' && <span className="ms-1 text-danger">×</span>}
                         </button>
                     );
                 })}

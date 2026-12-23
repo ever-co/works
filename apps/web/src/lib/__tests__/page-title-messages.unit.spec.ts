@@ -10,7 +10,7 @@ describeAreaStrings({
     sameAsEnglishIn: {
         'pages.dashboard': ['de', 'it', 'nl'],
         'pages.items': ['nl'],
-        'pages.plugins': ['de', 'fr'],
+        'pages.plugins': ['de', 'fr', 'pt'],
         'pages.catalogWorkflows': ['de', 'fr', 'nl'],
     },
     notRendered: ['pages.runs', 'pages.jobRuntime', 'pages.discover', 'pages.schedules'],

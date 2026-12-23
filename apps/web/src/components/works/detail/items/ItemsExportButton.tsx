@@ -108,17 +108,17 @@ export function ItemsExportButton({ workId }: ItemsExportButtonProps) {
                 <DropdownMenuContent align="end">
                     <DropdownMenuItem onClick={() => handleDownload('csv')} disabled={isBusy}>
                         {downloading === 'csv' ? (
-                            <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                            <Loader2 className="w-4 h-4 me-2 animate-spin" />
                         ) : (
-                            <FileText className="w-4 h-4 mr-2" />
+                            <FileText className="w-4 h-4 me-2" />
                         )}
                         {downloading === 'csv' ? t('downloadingCsv') : 'CSV'}
                     </DropdownMenuItem>
                     <DropdownMenuItem onClick={() => handleDownload('xlsx')} disabled={isBusy}>
                         {downloading === 'xlsx' ? (
-                            <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                            <Loader2 className="w-4 h-4 me-2 animate-spin" />
                         ) : (
-                            <FileSpreadsheet className="w-4 h-4 mr-2" />
+                            <FileSpreadsheet className="w-4 h-4 me-2" />
                         )}
                         {downloading === 'xlsx' ? t('downloadingExcel') : 'Excel (.xlsx)'}
                     </DropdownMenuItem>

@@ -297,7 +297,7 @@ export function PluginSettingsInline({
                                 disabled={!hasChanges || isSaving || saveBlockedByEnableState}
                                 loading={isSaving}
                             >
-                                <Save className="w-3.5 h-3.5 mr-1.5" />
+                                <Save className="w-3.5 h-3.5 me-1.5" />
                                 {plugin.uiHints?.verifiesOnSave
                                     ? t('saveAndVerify')
                                     : t('saveSettings')}

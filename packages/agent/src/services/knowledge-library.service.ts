@@ -678,6 +678,7 @@ export class KnowledgeLibraryService {
                     documentId: doc.id,
                     workId: doc.workId ?? null,
                     organizationId: doc.organizationId ?? null,
+                    title: doc.title,
                     ...details,
                 },
             });

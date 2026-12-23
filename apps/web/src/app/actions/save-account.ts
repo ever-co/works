@@ -1,6 +1,7 @@
 'use server';
 
 import { refresh } from 'next/cache';
+import { headers } from 'next/headers';
 import { z } from 'zod';
 import { ZOD3_ERROR_MESSAGES } from '@ever-works/plugin/helpers';
 import { getLocale, getTranslations } from 'next-intl/server';
@@ -16,6 +17,7 @@ import { ROUTES, withAppUrl } from '@/lib/constants';
 import { isEmailUnconfirmed, withUnverifiedEmailNotice } from '@/lib/auth/unverified-email';
 import { ACCOUNT_SAVED_PARAM } from '@/lib/anonymous/account-saved';
 import { isUsableUsername, normalizeUsername, USERNAME_MIN_LENGTH } from '@/lib/anonymous/username';
+import { isForwardedAction } from '@/lib/forwarded-action';
 import { PASSWORD_RULES } from './validation';
 
 export type SaveAccountField = 'email' | 'password' | 'username' | 'terms';
@@ -36,8 +38,9 @@ export interface SaveAccountFailure {
     /**
      * `session_ended`: the temporary session is gone (expired or swept), so there is nothing
      * left to save here; the form offers "start again" and "sign in" instead of "try again".
+     * `left_page`: the person has gone to another page, where the form cannot show the error.
      */
-    reason?: 'session_ended';
+    reason?: 'session_ended' | 'left_page';
 }
 
 /** The legal documents as the form displayed them; the same shape `register` accepts. */
@@ -68,6 +71,13 @@ const USERNAME_TAKEN_CODE = 'username_taken';
 export async function saveAnonymousAccount(input: SaveAccountInput): Promise<SaveAccountFailure> {
     const t = await getTranslations('validation.auth');
     const tSave = await getTranslations('anonymousAccount.save.errors');
+
+    // Next drops the cookies of a call it hands to another page. The account would be saved and its
+    // old session over, and the person signed out without a word.
+    const wouldLoseNewSession = isForwardedAction(await headers());
+    if (wouldLoseNewSession) {
+        return { success: false, error: tSave('generic'), reason: 'left_page' };
+    }
 
     const schema = z.object({
         email: z.string().trim().email(t('email.invalid')),

@@ -101,14 +101,14 @@ function SearchBar({
     return (
         <div className="flex items-center gap-1.5 px-3 py-3 border-b border-border dark:border-border-dark">
             <div className="relative flex-1">
-                <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3 h-3 text-text-muted dark:text-text-muted-dark pointer-events-none" />
+                <Search className="absolute start-2.5 top-1/2 -translate-y-1/2 w-3 h-3 text-text-muted dark:text-text-muted-dark pointer-events-none" />
                 <input
                     type="text"
                     value={search}
                     onChange={(e) => onSearch(e.target.value)}
                     placeholder={t('searchPlaceholder')}
                     className={cn(
-                        'w-full pl-7 pr-3 py-2.5 rounded-lg text-xs',
+                        'w-full ps-7 pe-3 py-2.5 rounded-lg text-xs',
                         'bg-surface/50 dark:bg-white/3',
                         'border border-border dark:border-border-dark',
                         'text-text dark:text-text-dark',
@@ -153,12 +153,12 @@ function RepoItem({
             type="button"
             onClick={onSelect}
             className={cn(
-                'w-full cursor-pointer text-left transition-colors duration-100',
-                'px-3 py-3 border-l-2',
+                'w-full cursor-pointer text-start transition-colors duration-100',
+                'px-3 py-3 border-s-2',
                 'border-b border-border dark:border-border-dark last:border-b-0',
                 isSelected
-                    ? 'border-l-primary bg-primary/6 dark:bg-white/6'
-                    : 'border-l-transparent hover:bg-primary/4 dark:hover:bg-white/4',
+                    ? 'border-s-primary bg-primary/6 dark:bg-white/6'
+                    : 'border-s-transparent hover:bg-primary/4 dark:hover:bg-white/4',
             )}
         >
             <div className="flex items-start justify-between gap-3">

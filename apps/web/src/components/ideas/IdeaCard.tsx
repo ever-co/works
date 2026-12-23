@@ -171,11 +171,10 @@ export function IdeaCard({ proposal, onDismissed, matchedWorkId = null }: IdeaCa
                 )}
             </div>
 
-            <h3
-                dir="auto"
-                className="mb-2 pe-1 min-w-0 text-sm font-semibold text-text dark:text-text-dark leading-snug line-clamp-2"
-            >
-                {proposal.title}
+            <h3 className="mb-2 pe-1 min-w-0 text-sm font-semibold text-text dark:text-text-dark leading-snug">
+                <span dir="auto" className="line-clamp-2">
+                    {proposal.title}
+                </span>
             </h3>
 
             <p
