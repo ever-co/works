@@ -13156,6 +13156,8 @@
                 "no": "いいえ",
                 "region": "キャンバス",
                 "close": "キャンバスを閉じる",
+                "image": "画像 {number}",
+                "unreadable": "このカードは表示できません",
                 "empty": {
                     "chart": "グラフにするデータがありません",
                     "rows": "行がありません",
@@ -13176,7 +13178,11 @@
                 },
                 "question": {
                     "unreadable": "この質問は表示できません",
-                    "freeText": "自由記述の回答"
+                    "freeText": "自由記述の回答",
+                    "yesNo": "{prompt}（はい/いいえ）",
+                    "pickAny": "{prompt}（複数選択可: {options}）",
+                    "inOwnWords": "{prompt}（自由記述）",
+                    "approve": "{prompt}（承認対象: {action}）"
                 },
                 "answer": {
                     "unreadable": "この回答は表示できません",

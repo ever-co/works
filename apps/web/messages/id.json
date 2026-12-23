@@ -13156,6 +13156,8 @@
                 "no": "Tidak",
                 "region": "Kanvas",
                 "close": "Tutup kanvas",
+                "image": "Gambar {number}",
+                "unreadable": "Kartu ini tidak dapat ditampilkan",
                 "empty": {
                     "chart": "Tidak ada data untuk grafik",
                     "rows": "Tidak ada baris",
@@ -13176,7 +13178,11 @@
                 },
                 "question": {
                     "unreadable": "Pertanyaan ini tidak dapat ditampilkan",
-                    "freeText": "Jawaban bebas"
+                    "freeText": "Jawaban bebas",
+                    "yesNo": "{prompt} (ya/tidak)",
+                    "pickAny": "{prompt} (boleh pilih beberapa: {options})",
+                    "inOwnWords": "{prompt} (teks bebas)",
+                    "approve": "{prompt} (untuk disetujui: {action})"
                 },
                 "answer": {
                     "unreadable": "Jawaban ini tidak dapat ditampilkan",

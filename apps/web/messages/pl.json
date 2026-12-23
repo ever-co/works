@@ -13156,6 +13156,8 @@
                 "no": "Nie",
                 "region": "Kanwa",
                 "close": "Zamknij kanwę",
+                "image": "Obraz {number}",
+                "unreadable": "Nie można pokazać tej karty",
                 "empty": {
                     "chart": "Brak danych do wykresu",
                     "rows": "Brak wierszy",
@@ -13176,7 +13178,11 @@
                 },
                 "question": {
                     "unreadable": "Nie można pokazać tego pytania",
-                    "freeText": "Odpowiedź własnymi słowami"
+                    "freeText": "Odpowiedź własnymi słowami",
+                    "yesNo": "{prompt} (tak/nie)",
+                    "pickAny": "{prompt} (można wybrać kilka: {options})",
+                    "inOwnWords": "{prompt} (własnymi słowami)",
+                    "approve": "{prompt} (do zatwierdzenia: {action})"
                 },
                 "answer": {
                     "unreadable": "Nie można pokazać tej odpowiedzi",

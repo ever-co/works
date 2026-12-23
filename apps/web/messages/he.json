@@ -13396,6 +13396,8 @@
                 "no": "לא",
                 "region": "קנבס",
                 "close": "סגור את הקנבס",
+                "image": "תמונה {number}",
+                "unreadable": "אי אפשר להציג את הכרטיס הזה",
                 "empty": {
                     "chart": "אין נתונים לתרשים",
                     "rows": "אין שורות",
@@ -13416,7 +13418,11 @@
                 },
                 "question": {
                     "unreadable": "אי אפשר להציג את השאלה הזו",
-                    "freeText": "תשובה חופשית"
+                    "freeText": "תשובה חופשית",
+                    "yesNo": "{prompt} (כן או לא)",
+                    "pickAny": "{prompt} (אפשר לבחור כמה: {options})",
+                    "inOwnWords": "{prompt} (טקסט חופשי)",
+                    "approve": "{prompt} (לאישור: {action})"
                 },
                 "answer": {
                     "unreadable": "אי אפשר להציג את התשובה הזו",

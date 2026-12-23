@@ -13156,6 +13156,8 @@
                 "no": "Hayır",
                 "region": "Tuval",
                 "close": "Tuvali kapat",
+                "image": "Görsel {number}",
+                "unreadable": "Bu kart gösterilemiyor",
                 "empty": {
                     "chart": "Grafik için veri yok",
                     "rows": "Satır yok",
@@ -13176,7 +13178,11 @@
                 },
                 "question": {
                     "unreadable": "Bu soru gösterilemiyor",
-                    "freeText": "Serbest metin yanıtı"
+                    "freeText": "Serbest metin yanıtı",
+                    "yesNo": "{prompt} (evet/hayır)",
+                    "pickAny": "{prompt} (birden fazla seçilebilir: {options})",
+                    "inOwnWords": "{prompt} (serbest metin)",
+                    "approve": "{prompt} (izin istenen: {action})"
                 },
                 "answer": {
                     "unreadable": "Bu yanıt gösterilemiyor",

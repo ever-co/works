@@ -13156,6 +13156,8 @@
                 "no": "No",
                 "region": "Canvas",
                 "close": "Chiudi il canvas",
+                "image": "Immagine {number}",
+                "unreadable": "Impossibile mostrare questa scheda",
                 "empty": {
                     "chart": "Nessun dato per il grafico",
                     "rows": "Nessuna riga",
@@ -13176,7 +13178,11 @@
                 },
                 "question": {
                     "unreadable": "Impossibile mostrare questa domanda",
-                    "freeText": "Risposta libera"
+                    "freeText": "Risposta libera",
+                    "yesNo": "{prompt} (sì/no)",
+                    "pickAny": "{prompt} (anche più di una scelta: {options})",
+                    "inOwnWords": "{prompt} (testo libero)",
+                    "approve": "{prompt} (da approvare: {action})"
                 },
                 "answer": {
                     "unreadable": "Impossibile mostrare questa risposta",

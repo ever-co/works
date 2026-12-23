@@ -1,9 +1,11 @@
 'use client';
 
-import { describeHitlQuestion, parseHitlAnswer, parseHitlQuestion } from '@ever-works/contracts';
-import type { HitlChoiceOption, HitlQuestion } from '@ever-works/contracts';
+import { useTranslations } from 'next-intl';
+import { parseHitlAnswer, parseHitlQuestion } from '@ever-works/contracts';
+import type { HitlAnswer, HitlChoiceOption, HitlQuestion } from '@ever-works/contracts';
 import { cn } from '@/lib/utils/cn';
 import { ChatMarkdown } from '../ChatMarkdown';
+import type { CanvasNotice, CanvasTranslator } from './canvas-texts';
 import type { CanvasComponentKey } from './types';
 
 /**
@@ -31,7 +33,7 @@ function asArray(value: unknown): Record<string, unknown>[] {
 /** props: { bars: [{ label, percent, caption? }] } */
 function ProgressBars({ props }: { props: Record<string, unknown> }) {
     const bars = asArray(props.bars);
-    if (!bars.length) return <Empty label="No values" />;
+    if (!bars.length) return <Empty text="empty.values" />;
     return (
         <div className="space-y-3">
             {bars.map((bar, i) => {
@@ -67,7 +69,7 @@ function ProgressBars({ props }: { props: Record<string, unknown> }) {
 /** props: { items: [{ title, subtitle?, status? }] } */
 function Timeline({ props }: { props: Record<string, unknown> }) {
     const items = asArray(props.items);
-    if (!items.length) return <Empty label="No events" />;
+    if (!items.length) return <Empty text="empty.events" />;
     return (
         <ol className="relative ml-2 border-l border-border pl-4 dark:border-border-dark">
             {items.map((item, i) => (
@@ -145,7 +147,7 @@ function Comparison({ props }: { props: Record<string, unknown> }) {
             title: str(s.title),
             fields: asArray(s.fields),
         }));
-    if (sides.length < 2) return <Empty label="Need two sides to compare" />;
+    if (sides.length < 2) return <Empty text="empty.sides" />;
     return (
         <div className="grid grid-cols-2 gap-3">
             {sides.map((side, i) => (
@@ -174,7 +176,7 @@ function Comparison({ props }: { props: Record<string, unknown> }) {
 /** props: { content } — render markdown (KB doc, README, item body) in the canvas. */
 function Markdown({ props }: { props: Record<string, unknown> }) {
     const content = str(props.content);
-    if (!content.trim()) return <Empty label="No content" />;
+    if (!content.trim()) return <Empty text="empty.content" />;
     return (
         <div className="text-xs leading-relaxed text-text dark:text-text-dark">
             <ChatMarkdown content={content} />
@@ -184,6 +186,7 @@ function Markdown({ props }: { props: Record<string, unknown> }) {
 
 /** props: { images: [string | { url, caption? }] } — image / screenshot grid. */
 function Gallery({ props }: { props: Record<string, unknown> }) {
+    const t = useTranslations('dashboard.aiChat.canvas');
     const raw = Array.isArray(props.images) ? (props.images as unknown[]) : [];
     const images = raw
         .map((item) => {
@@ -195,7 +198,7 @@ function Gallery({ props }: { props: Record<string, unknown> }) {
             return { url: '', caption: '' };
         })
         .filter((i) => i.url);
-    if (!images.length) return <Empty label="No images" />;
+    if (!images.length) return <Empty text="empty.images" />;
     return (
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
             {images.map((img, i) => (
@@ -206,7 +209,7 @@ function Gallery({ props }: { props: Record<string, unknown> }) {
                     {/* eslint-disable-next-line @next/next/no-img-element -- arbitrary external URLs, not a known domain */}
                     <img
                         src={img.url}
-                        alt={img.caption || `image ${i + 1}`}
+                        alt={img.caption || t('image', { number: i + 1 })}
                         loading="lazy"
                         className="h-28 w-full object-cover"
                     />
@@ -224,7 +227,7 @@ function Gallery({ props }: { props: Record<string, unknown> }) {
 /** props: { stages: [{ label, value }] } — funnel where each bar is sized vs the first stage. */
 function Funnel({ props }: { props: Record<string, unknown> }) {
     const stages = asArray(props.stages).map((s) => ({ label: str(s.label), value: num(s.value) }));
-    if (!stages.length) return <Empty label="No stages" />;
+    if (!stages.length) return <Empty text="empty.stages" />;
     const top = Math.max(stages[0].value, 1);
     return (
         <div className="space-y-2">
@@ -253,7 +256,7 @@ function Funnel({ props }: { props: Record<string, unknown> }) {
 /** props: { metrics: [{ label, value, delta?, deltaLabel? }] } — stat tiles with up/down deltas. */
 function MetricDelta({ props }: { props: Record<string, unknown> }) {
     const metrics = asArray(props.metrics);
-    if (!metrics.length) return <Empty label="No metrics" />;
+    if (!metrics.length) return <Empty text="empty.metrics" />;
     return (
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
             {metrics.map((m, i) => {
@@ -301,7 +304,7 @@ function Donut({ props }: { props: Record<string, unknown> }) {
         color: typeof s.color === 'string' ? s.color : PALETTE[i % PALETTE.length],
     }));
     const total = segs.reduce((a, s) => a + s.value, 0);
-    if (!total) return <Empty label="No data" />;
+    if (!total) return <Empty text="empty.data" />;
     const r = 52;
     const c = 2 * Math.PI * r;
     // Precompute cumulative offsets purely (no render-time mutation).
@@ -348,7 +351,7 @@ function Donut({ props }: { props: Record<string, unknown> }) {
 /** props: { points: number[], label? } — inline SVG sparkline. */
 function Sparkline({ props }: { props: Record<string, unknown> }) {
     const points = (Array.isArray(props.points) ? props.points : []).map((p) => num(p));
-    if (points.length < 2) return <Empty label="Not enough points" />;
+    if (points.length < 2) return <Empty text="empty.points" />;
     const max = Math.max(...points);
     const min = Math.min(...points);
     const span = max - min || 1;
@@ -381,7 +384,7 @@ function Bars({ props }: { props: Record<string, unknown> }) {
         label: str(it.label),
         value: num(it.value),
     }));
-    if (!items.length) return <Empty label="No items" />;
+    if (!items.length) return <Empty text="empty.items" />;
     const max = Math.max(...items.map((i) => i.value), 1);
     return (
         <div className="space-y-1.5">
@@ -425,7 +428,7 @@ function Kpi({ props }: { props: Record<string, unknown> }) {
 /** props: { steps: [{ label, done? }] } — a vertical stepper / checklist. */
 function Steps({ props }: { props: Record<string, unknown> }) {
     const steps = asArray(props.steps);
-    if (!steps.length) return <Empty label="No steps" />;
+    if (!steps.length) return <Empty text="empty.steps" />;
     return (
         <ol className="space-y-2">
             {steps.map((s, i) => {
@@ -461,7 +464,7 @@ function Steps({ props }: { props: Record<string, unknown> }) {
 /** props: { badges: [{ label, tone? }] } — a wrap of status badges. */
 function Badges({ props }: { props: Record<string, unknown> }) {
     const badges = asArray(props.badges);
-    if (!badges.length) return <Empty label="No badges" />;
+    if (!badges.length) return <Empty text="empty.badges" />;
     return (
         <div className="flex flex-wrap gap-1.5">
             {badges.map((b, i) => {
@@ -523,7 +526,7 @@ function Heatmap({ props }: { props: Record<string, unknown> }) {
         label: str(r.label),
         values: (Array.isArray(r.values) ? r.values : []).map((v) => num(v)),
     }));
-    if (!rows.length) return <Empty label="No data" />;
+    if (!rows.length) return <Empty text="empty.data" />;
     const columns = Array.isArray(props.columns) ? props.columns.map((c) => str(c)) : [];
     const max = Math.max(1, ...rows.flatMap((r) => r.values));
     return (
@@ -596,7 +599,7 @@ function Rating({ props }: { props: Record<string, unknown> }) {
 /** props: { days: [{ date, value }] } — contribution-graph style day grid. */
 function Calendar({ props }: { props: Record<string, unknown> }) {
     const days = asArray(props.days).map((d) => ({ date: str(d.date), value: num(d.value) }));
-    if (!days.length) return <Empty label="No days" />;
+    if (!days.length) return <Empty text="empty.days" />;
     const max = Math.max(1, ...days.map((d) => d.value));
     return (
         <div className="flex flex-wrap gap-1">
@@ -625,9 +628,31 @@ function Calendar({ props }: { props: Record<string, unknown> }) {
  * malformed payload shows a visible "unreadable" state rather than
  * throwing inside the canvas.
  */
+/** What is asked and how it can be answered, in one line. */
+function describeQuestion(question: HitlQuestion, t: CanvasTranslator): string {
+    const { prompt } = question;
+    switch (question.kind) {
+        case 'confirm':
+            return t('question.yesNo', { prompt });
+        case 'choice':
+            return `${prompt} (${question.options.map((option) => option.label).join(' / ')})`;
+        case 'multi_choice': {
+            const options = question.options.map((option) => option.label).join(', ');
+            return t('question.pickAny', { prompt, options });
+        }
+        case 'text':
+            return t('question.inOwnWords', { prompt });
+        case 'approval':
+            return t('question.approve', { prompt, action: question.action });
+        default:
+            return prompt;
+    }
+}
+
 function HitlQuestionView({ props }: { props: Record<string, unknown> }) {
+    const t = useTranslations('dashboard.aiChat.canvas');
     const question = parseHitlQuestion(props);
-    if (!question) return <Empty label="Unreadable question payload" />;
+    if (!question) return <Empty text="question.unreadable" />;
     return (
         <div className="space-y-3">
             <div>
@@ -642,7 +667,7 @@ function HitlQuestionView({ props }: { props: Record<string, unknown> }) {
             </div>
             <HitlQuestionBody question={question} />
             <p className="text-[10px] text-text-muted/70 dark:text-text-muted-dark/70">
-                {describeHitlQuestion(question)}
+                {describeQuestion(question, t)}
             </p>
         </div>
     );
@@ -696,15 +721,16 @@ function HitlOptionList({
 }
 
 function HitlQuestionBody({ question }: { question: HitlQuestion }) {
+    const t = useTranslations('dashboard.aiChat.canvas');
     switch (question.kind) {
         case 'confirm':
             return (
                 <div className="flex gap-2">
                     <span className="rounded-md border border-border px-2.5 py-1 text-[11px] text-text dark:border-border-dark dark:text-text-dark">
-                        {question.confirmLabel ?? 'Yes'}
+                        {question.confirmLabel ?? t('yes')}
                     </span>
                     <span className="rounded-md border border-border px-2.5 py-1 text-[11px] text-text-muted dark:border-border-dark dark:text-text-muted-dark">
-                        {question.cancelLabel ?? 'No'}
+                        {question.cancelLabel ?? t('no')}
                     </span>
                 </div>
             );
@@ -715,7 +741,7 @@ function HitlQuestionBody({ question }: { question: HitlQuestion }) {
         case 'text':
             return (
                 <div className="rounded-lg border border-dashed border-border px-3 py-2 text-[11px] text-text-muted dark:border-border-dark dark:text-text-muted-dark">
-                    {question.placeholder ?? 'Free-text answer'}
+                    {question.placeholder ?? t('question.freeText')}
                 </div>
             );
         case 'approval':
@@ -746,30 +772,36 @@ function HitlQuestionBody({ question }: { question: HitlQuestion }) {
                 </div>
             );
         default:
-            return <Empty label="Unsupported question kind" />;
+            return <Empty text="question.unreadable" />;
+    }
+}
+
+function describeAnswer(answer: HitlAnswer, t: CanvasTranslator): string {
+    switch (answer.kind) {
+        case 'confirm':
+            if (answer.confirmed) return t('answer.confirmed');
+            return t('answer.declined');
+        case 'choice':
+            return answer.optionId;
+        case 'multi_choice':
+            if (answer.optionIds.length === 0) return t('answer.nothingSelected');
+            return answer.optionIds.join(', ');
+        case 'text':
+            return answer.text || t('answer.empty');
+        case 'approval':
+            if (answer.decision === 'approved') return t('answer.approved');
+            return t('answer.rejected');
+        default:
+            return '—';
     }
 }
 
 /** props: a `HitlAnswer` (judgment layer G8s) — what the human decided. */
 function HitlAnswerView({ props }: { props: Record<string, unknown> }) {
+    const t = useTranslations('dashboard.aiChat.canvas');
     const answer = parseHitlAnswer(props);
-    if (!answer) return <Empty label="Unreadable answer payload" />;
-    const summary = (() => {
-        switch (answer.kind) {
-            case 'confirm':
-                return answer.confirmed ? 'Confirmed' : 'Declined';
-            case 'choice':
-                return answer.optionId;
-            case 'multi_choice':
-                return answer.optionIds.length ? answer.optionIds.join(', ') : 'Nothing selected';
-            case 'text':
-                return answer.text || '(empty)';
-            case 'approval':
-                return answer.decision === 'approved' ? 'Approved' : 'Rejected';
-            default:
-                return '—';
-        }
-    })();
+    if (!answer) return <Empty text="answer.unreadable" />;
+    const summary = describeAnswer(answer, t);
     const tone =
         (answer.kind === 'confirm' && !answer.confirmed) ||
         (answer.kind === 'approval' && answer.decision === 'rejected')
@@ -788,17 +820,18 @@ function HitlAnswerView({ props }: { props: Record<string, unknown> }) {
                 </p>
             ) : null}
             <p className="text-[10px] text-text-muted/70 dark:text-text-muted-dark/70">
-                Answer to {answer.questionId}
+                {t('answer.to', { question: answer.questionId })}
                 {answer.answeredAt ? ` · ${answer.answeredAt}` : ''}
             </p>
         </div>
     );
 }
 
-function Empty({ label }: { label: string }) {
+function Empty({ text }: { text: CanvasNotice }) {
+    const t = useTranslations('dashboard.aiChat.canvas');
     return (
         <div className="flex h-24 items-center justify-center text-xs text-text-muted dark:text-text-muted-dark">
-            {label}
+            {t(text)}
         </div>
     );
 }
@@ -835,6 +868,6 @@ export function renderCanvasComponent(
     props: Record<string, unknown>,
 ): React.ReactNode {
     const Component = REGISTRY[component];
-    if (!Component) return <Empty label={`Unknown component "${component}"`} />;
+    if (!Component) return <Empty text="unreadable" />;
     return <Component props={props} />;
 }

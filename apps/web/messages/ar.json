@@ -13396,6 +13396,8 @@
                 "no": "لا",
                 "region": "اللوحة",
                 "close": "إغلاق اللوحة",
+                "image": "الصورة {number}",
+                "unreadable": "لا يمكن عرض هذه البطاقة",
                 "empty": {
                     "chart": "لا توجد بيانات للرسم البياني",
                     "rows": "لا توجد صفوف",
@@ -13416,7 +13418,11 @@
                 },
                 "question": {
                     "unreadable": "لا يمكن عرض هذا السؤال",
-                    "freeText": "إجابة نصية حرة"
+                    "freeText": "إجابة نصية حرة",
+                    "yesNo": "{prompt} (نعم أو لا)",
+                    "pickAny": "{prompt} (اختر ما تشاء: {options})",
+                    "inOwnWords": "{prompt} (نص حر)",
+                    "approve": "{prompt} (للموافقة: {action})"
                 },
                 "answer": {
                     "unreadable": "لا يمكن عرض هذه الإجابة",

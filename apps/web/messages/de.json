@@ -13396,6 +13396,8 @@
                 "no": "Nein",
                 "region": "Canvas",
                 "close": "Canvas schließen",
+                "image": "Bild {number}",
+                "unreadable": "Diese Karte kann nicht angezeigt werden",
                 "empty": {
                     "chart": "Keine Daten für ein Diagramm",
                     "rows": "Keine Zeilen",
@@ -13416,7 +13418,11 @@
                 },
                 "question": {
                     "unreadable": "Diese Frage kann nicht angezeigt werden",
-                    "freeText": "Freitextantwort"
+                    "freeText": "Freitextantwort",
+                    "yesNo": "{prompt} (Ja/Nein)",
+                    "pickAny": "{prompt} (beliebig viele: {options})",
+                    "inOwnWords": "{prompt} (Freitext)",
+                    "approve": "{prompt} (zu genehmigen: {action})"
                 },
                 "answer": {
                     "unreadable": "Diese Antwort kann nicht angezeigt werden",

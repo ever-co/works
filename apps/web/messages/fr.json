@@ -13396,6 +13396,8 @@
                 "no": "Non",
                 "region": "Canevas",
                 "close": "Fermer le canevas",
+                "image": "Image {number}",
+                "unreadable": "Impossible d’afficher cette carte",
                 "empty": {
                     "chart": "Aucune donnée pour le graphique",
                     "rows": "Aucune ligne",
@@ -13416,7 +13418,11 @@
                 },
                 "question": {
                     "unreadable": "Impossible d’afficher cette question",
-                    "freeText": "Réponse libre"
+                    "freeText": "Réponse libre",
+                    "yesNo": "{prompt} (oui/non)",
+                    "pickAny": "{prompt} (plusieurs choix possibles : {options})",
+                    "inOwnWords": "{prompt} (texte libre)",
+                    "approve": "{prompt} (à approuver : {action})"
                 },
                 "answer": {
                     "unreadable": "Impossible d’afficher cette réponse",

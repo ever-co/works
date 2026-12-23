@@ -13156,6 +13156,8 @@
                 "no": "ไม่",
                 "region": "แคนวาส",
                 "close": "ปิดแคนวาส",
+                "image": "รูปภาพ {number}",
+                "unreadable": "แสดงการ์ดนี้ไม่ได้",
                 "empty": {
                     "chart": "ไม่มีข้อมูลสำหรับแผนภูมิ",
                     "rows": "ไม่มีแถว",
@@ -13176,7 +13178,11 @@
                 },
                 "question": {
                     "unreadable": "แสดงคำถามนี้ไม่ได้",
-                    "freeText": "คำตอบแบบข้อความอิสระ"
+                    "freeText": "คำตอบแบบข้อความอิสระ",
+                    "yesNo": "{prompt} (ใช่/ไม่)",
+                    "pickAny": "{prompt} (เลือกได้หลายข้อ: {options})",
+                    "inOwnWords": "{prompt} (ข้อความอิสระ)",
+                    "approve": "{prompt} (รออนุมัติ: {action})"
                 },
                 "answer": {
                     "unreadable": "แสดงคำตอบนี้ไม่ได้",

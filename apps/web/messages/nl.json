@@ -13156,6 +13156,8 @@
                 "no": "Nee",
                 "region": "Canvas",
                 "close": "Canvas sluiten",
+                "image": "Afbeelding {number}",
+                "unreadable": "Deze kaart kan niet worden getoond",
                 "empty": {
                     "chart": "Geen gegevens voor een grafiek",
                     "rows": "Geen rijen",
@@ -13176,7 +13178,11 @@
                 },
                 "question": {
                     "unreadable": "Deze vraag kan niet worden getoond",
-                    "freeText": "Antwoord in eigen woorden"
+                    "freeText": "Antwoord in eigen woorden",
+                    "yesNo": "{prompt} (ja/nee)",
+                    "pickAny": "{prompt} (meerdere keuzes mogelijk: {options})",
+                    "inOwnWords": "{prompt} (eigen woorden)",
+                    "approve": "{prompt} (goed te keuren: {action})"
                 },
                 "answer": {
                     "unreadable": "Dit antwoord kan niet worden getoond",

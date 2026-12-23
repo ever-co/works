@@ -13156,6 +13156,8 @@
                 "no": "否",
                 "region": "画布",
                 "close": "关闭画布",
+                "image": "图片 {number}",
+                "unreadable": "无法显示此卡片",
                 "empty": {
                     "chart": "没有可绘制的数据",
                     "rows": "没有行",
@@ -13176,7 +13178,11 @@
                 },
                 "question": {
                     "unreadable": "无法显示此问题",
-                    "freeText": "自由填写的回答"
+                    "freeText": "自由填写的回答",
+                    "yesNo": "{prompt}（是/否）",
+                    "pickAny": "{prompt}（可多选：{options}）",
+                    "inOwnWords": "{prompt}（自由填写）",
+                    "approve": "{prompt}（待批准：{action}）"
                 },
                 "answer": {
                     "unreadable": "无法显示此回答",

@@ -17,7 +17,9 @@ import {
     Tooltip,
     Legend,
 } from 'recharts';
+import { useTranslations } from 'next-intl';
 import { cn } from '@/lib/utils/cn';
+import type { CanvasNotice, CanvasTranslator } from './canvas-texts';
 import { renderCanvasComponent } from './components';
 import type {
     CanvasArtifact,
@@ -62,7 +64,7 @@ function ChartView({ artifact }: { artifact: ChartArtifact }) {
     const { chartType, data, xKey, series } = artifact;
 
     if (!data?.length) {
-        return <EmptyState label="No data to chart" />;
+        return <EmptyState text="empty.chart" />;
     }
 
     if (chartType === 'pie') {
@@ -147,16 +149,17 @@ function ChartView({ artifact }: { artifact: ChartArtifact }) {
 }
 
 function TableView({ artifact }: { artifact: TableArtifact }) {
-    if (!artifact.rows?.length) return <EmptyState label="No rows" />;
+    const t = useTranslations('dashboard.aiChat.canvas');
+    if (!artifact.rows?.length) return <EmptyState text="empty.rows" />;
     return (
         <div className="overflow-auto rounded-lg border border-border dark:border-white/10">
-            <table className="w-full text-left text-xs">
+            <table className="w-full text-start text-xs">
                 <thead className="bg-surface-secondary/60 dark:bg-white/[0.04]">
                     <tr>
                         {artifact.columns.map((c) => (
                             <th
                                 key={c.key}
-                                className="px-3 py-2 font-medium text-text dark:text-text-dark"
+                                className="px-3 py-2 text-start font-medium text-text dark:text-text-dark"
                             >
                                 {c.label}
                             </th>
@@ -171,7 +174,7 @@ function TableView({ artifact }: { artifact: TableArtifact }) {
                                     key={c.key}
                                     className="px-3 py-2 text-text-muted dark:text-text-muted-dark"
                                 >
-                                    {formatCell(row[c.key])}
+                                    {formatCell(row[c.key], t)}
                                 </td>
                             ))}
                         </tr>
@@ -206,6 +209,7 @@ function StatView({ artifact }: { artifact: StatArtifact }) {
 }
 
 function DetailView({ artifact }: { artifact: DetailArtifact }) {
+    const t = useTranslations('dashboard.aiChat.canvas');
     return (
         <div className="space-y-3">
             {artifact.badges?.length ? (
@@ -234,7 +238,7 @@ function DetailView({ artifact }: { artifact: DetailArtifact }) {
                             {f.label}
                         </dt>
                         <dd className="flex-1 break-words text-xs text-text dark:text-text-dark">
-                            {formatCell(f.value)}
+                            {formatCell(f.value, t)}
                         </dd>
                     </div>
                 ))}
@@ -244,7 +248,7 @@ function DetailView({ artifact }: { artifact: DetailArtifact }) {
 }
 
 function KanbanView({ artifact }: { artifact: KanbanArtifact }) {
-    if (!artifact.columns?.length) return <EmptyState label="No columns" />;
+    if (!artifact.columns?.length) return <EmptyState text="empty.columns" />;
     return (
         <div className="flex gap-3 overflow-x-auto pb-2">
             {artifact.columns.map((col) => (
@@ -281,17 +285,19 @@ function KanbanView({ artifact }: { artifact: KanbanArtifact }) {
     );
 }
 
-function EmptyState({ label }: { label: string }) {
+function EmptyState({ text }: { text: CanvasNotice }) {
+    const t = useTranslations('dashboard.aiChat.canvas');
     return (
         <div className="flex h-40 items-center justify-center text-xs text-text-muted dark:text-text-muted-dark">
-            {label}
+            {t(text)}
         </div>
     );
 }
 
-function formatCell(value: unknown): string {
+function formatCell(value: unknown, t: CanvasTranslator): string {
     if (value === null || value === undefined) return '—';
-    if (typeof value === 'boolean') return value ? 'Yes' : 'No';
+    if (value === true) return t('yes');
+    if (value === false) return t('no');
     if (typeof value === 'object') return JSON.stringify(value);
     return String(value);
 }

@@ -13156,6 +13156,8 @@
                 "no": "아니오",
                 "region": "캔버스",
                 "close": "캔버스 닫기",
+                "image": "이미지 {number}",
+                "unreadable": "이 카드를 표시할 수 없습니다",
                 "empty": {
                     "chart": "차트에 표시할 데이터 없음",
                     "rows": "행 없음",
@@ -13176,7 +13178,11 @@
                 },
                 "question": {
                     "unreadable": "이 질문을 표시할 수 없습니다",
-                    "freeText": "자유 입력 답변"
+                    "freeText": "자유 입력 답변",
+                    "yesNo": "{prompt} (예/아니오)",
+                    "pickAny": "{prompt} (여러 개 선택 가능: {options})",
+                    "inOwnWords": "{prompt} (자유 입력)",
+                    "approve": "{prompt} (승인 대상: {action})"
                 },
                 "answer": {
                     "unreadable": "이 답변을 표시할 수 없습니다",

@@ -13396,6 +13396,8 @@
                 "no": "No",
                 "region": "Lienzo",
                 "close": "Cerrar el lienzo",
+                "image": "Imagen {number}",
+                "unreadable": "Esta tarjeta no se puede mostrar",
                 "empty": {
                     "chart": "No hay datos para el gráfico",
                     "rows": "Sin filas",
@@ -13416,7 +13418,11 @@
                 },
                 "question": {
                     "unreadable": "Esta pregunta no se puede mostrar",
-                    "freeText": "Respuesta de texto libre"
+                    "freeText": "Respuesta de texto libre",
+                    "yesNo": "{prompt} (sí/no)",
+                    "pickAny": "{prompt} (elija las que quiera: {options})",
+                    "inOwnWords": "{prompt} (texto libre)",
+                    "approve": "{prompt} (por aprobar: {action})"
                 },
                 "answer": {
                     "unreadable": "Esta respuesta no se puede mostrar",

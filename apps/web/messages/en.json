@@ -13930,6 +13930,8 @@
                 "no": "No",
                 "region": "Canvas",
                 "close": "Close canvas",
+                "image": "Image {number}",
+                "unreadable": "This card cannot be shown",
                 "empty": {
                     "chart": "No data to chart",
                     "rows": "No rows",
@@ -13950,7 +13952,11 @@
                 },
                 "question": {
                     "unreadable": "This question cannot be shown",
-                    "freeText": "Free-text answer"
+                    "freeText": "Free-text answer",
+                    "yesNo": "{prompt} (yes/no)",
+                    "pickAny": "{prompt} (pick any: {options})",
+                    "inOwnWords": "{prompt} (free text)",
+                    "approve": "{prompt} (approve: {action})"
                 },
                 "answer": {
                     "unreadable": "This answer cannot be shown",

@@ -13156,6 +13156,8 @@
                 "no": "Không",
                 "region": "Canvas",
                 "close": "Đóng canvas",
+                "image": "Hình ảnh {number}",
+                "unreadable": "Không thể hiển thị thẻ này",
                 "empty": {
                     "chart": "Không có dữ liệu cho biểu đồ",
                     "rows": "Không có hàng nào",
@@ -13176,7 +13178,11 @@
                 },
                 "question": {
                     "unreadable": "Không thể hiển thị câu hỏi này",
-                    "freeText": "Câu trả lời tự do"
+                    "freeText": "Câu trả lời tự do",
+                    "yesNo": "{prompt} (có/không)",
+                    "pickAny": "{prompt} (có thể chọn nhiều: {options})",
+                    "inOwnWords": "{prompt} (văn bản tự do)",
+                    "approve": "{prompt} (cần phê duyệt: {action})"
                 },
                 "answer": {
                     "unreadable": "Không thể hiển thị câu trả lời này",
