@@ -7,7 +7,7 @@ import { TextArrow } from './text-arrow';
 // Vitest's root is `apps/web` (see vitest.config.ts).
 const SOURCE_DIR = resolve(process.cwd(), 'src');
 /** An arrow beside a text of the page: `← {t('back')}`, `{t('more')} →`, or alone on its line. */
-const BARE_ARROW = /[→←] \{t|\{t\([^\n]*\)\}(?:\{' '\}\s+| )[→←]|^\s*[→←]\s*$|>[→←]</m;
+const BARE_ARROW = /&[lr]arr;|[→←] \{t|\{t\([^\n]*\)\}(?:\{' '\}\s+| )[→←]|^\s*[→←]\s*$|>[→←]</m;
 
 function componentFiles(dir: string): string[] {
     return readdirSync(dir).flatMap((name) => {
