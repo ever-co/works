@@ -73,4 +73,12 @@ describe('a written text on a right-to-left page', () => {
             /\.prose :is\(p, li, h1, h2, h3, h4, h5, h6\):not\(\[align\]\) \{\s*text-align: -webkit-match-parent;\s*text-align: match-parent;/,
         );
     });
+
+    it('starts the hint of an empty Markdown field where its text will start', () => {
+        const styles = readFileSync(join(SOURCE, 'app/[locale]/globals.css'), 'utf8');
+
+        expect(styles).toMatch(
+            /\[dir='rtl'\] \.ew-markdown-field-rich \.tiptap p\.is-editor-empty:first-child::before \{\s*float: right;\s*\}/,
+        );
+    });
 });
