@@ -186,7 +186,10 @@ export async function KbDocumentView({
                     </span>
                 </div>
                 {doc.description ? (
-                    <p className="text-sm text-text-secondary dark:text-text-secondary-dark/80">
+                    <p
+                        dir="auto"
+                        className="text-sm text-text-secondary dark:text-text-secondary-dark/80"
+                    >
                         {doc.description}
                     </p>
                 ) : null}

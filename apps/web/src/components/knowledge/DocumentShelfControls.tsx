@@ -142,7 +142,9 @@ export function DocumentShelfControls({ workId, document }: DocumentShelfControl
                     className="inline-flex max-w-[16rem] items-center gap-1 rounded-full bg-card-hover px-2 py-0.5 text-[11px] text-text-muted dark:bg-card-primary-dark/40 dark:text-text-muted-dark/70"
                 >
                     <FolderClosed className="h-3 w-3 shrink-0" aria-hidden="true" />
-                    <span className="truncate">{folderLabel}</span>
+                    <span dir="auto" className="truncate">
+                        {folderLabel}
+                    </span>
                 </span>
             ) : null}
             <ShelfButton

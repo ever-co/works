@@ -192,7 +192,7 @@ export default function ProcessesTab({ node }: FleetComputerTabProps) {
                                     ·{' '}
                                     {parts.utilization === null
                                         ? t('gpu.utilizationUnavailable')
-                                        : formatPercent(parts.utilization)}
+                                        : formatPercent(parts.utilization, locale)}
                                 </span>
                             </li>
                         );
@@ -274,7 +274,7 @@ export default function ProcessesTab({ node }: FleetComputerTabProps) {
                                         {process.name}
                                     </td>
                                     <td className="px-3 py-1.5 text-end tabular-nums">
-                                        {formatPercent(process.cpuPercent)}
+                                        {formatPercent(process.cpuPercent, locale)}
                                     </td>
                                     <td className="px-3 py-1.5 text-end tabular-nums">
                                         {formatBytes(process.memBytes, locale)}

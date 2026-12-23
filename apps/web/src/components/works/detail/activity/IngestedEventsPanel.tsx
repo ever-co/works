@@ -179,7 +179,10 @@ export function IngestedEventsPanel({
                             <span className="text-xs text-text-muted dark:text-text-muted-dark/70">
                                 {humanizeKind(event.kind)}
                             </span>
-                            <span className="min-w-0 flex-1 truncate text-sm text-text dark:text-text-dark">
+                            <span
+                                dir="auto"
+                                className="min-w-0 flex-1 truncate text-sm text-text dark:text-text-dark"
+                            >
                                 {event.title ?? t('untitled')}
                                 {event.actorName ? (
                                     <span className="text-text-secondary dark:text-text-secondary-dark">

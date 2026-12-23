@@ -144,7 +144,10 @@ export function WorkActivity({ workId }: WorkActivityProps) {
                                 </svg>
                             </span>
                             <div className="flex-1 min-w-0">
-                                <p className="text-sm font-medium text-text dark:text-text-dark truncate">
+                                <p
+                                    dir="auto"
+                                    className="text-sm font-medium text-text dark:text-text-dark truncate"
+                                >
                                     {entry.summary}
                                 </p>
                                 <p className="text-xs text-text-muted dark:text-text-muted-dark mt-0.5">

@@ -241,7 +241,10 @@ export function AssignScopeTaskDialog({
                                             </span>
                                             <span className="min-w-0 flex-1">
                                                 <span className="flex items-center gap-2">
-                                                    <span className="truncate text-sm font-medium text-text dark:text-text-dark">
+                                                    <span
+                                                        dir="auto"
+                                                        className="truncate text-sm font-medium text-text dark:text-text-dark"
+                                                    >
                                                         {task.title}
                                                     </span>
                                                     <span
@@ -258,7 +261,7 @@ export function AssignScopeTaskDialog({
                                                     </span>
                                                 </span>
                                                 <span className="mt-0.5 flex items-center gap-1.5 text-[11px] text-text-muted dark:text-text-muted-dark">
-                                                    <span className="truncate font-mono">
+                                                    <span dir="auto" className="truncate font-mono">
                                                         {task.slug}
                                                     </span>
                                                     <span className="uppercase">

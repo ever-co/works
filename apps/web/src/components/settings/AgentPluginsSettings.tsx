@@ -95,7 +95,7 @@ function FindingList({ findings }: { findings: AgentPluginFinding[] }) {
                                     {t(`severity.${finding.severity}`)}
                                 </span>
                                 <span className="mx-1.5 text-muted-foreground">·</span>
-                                <span>{finding.message}</span>
+                                <span dir="auto">{finding.message}</span>
                                 {finding.subject ? (
                                     <span className="ml-1.5 text-muted-foreground">
                                         ({finding.subject})

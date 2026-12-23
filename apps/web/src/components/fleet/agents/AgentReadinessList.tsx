@@ -220,7 +220,10 @@ function AgentRow({
                     className={cn('w-1.5 h-1.5 rounded-full shrink-0', agentDotClass(tone))}
                     aria-hidden="true"
                 />
-                <span className="min-w-0 truncate text-xs font-medium text-text dark:text-text-dark">
+                <span
+                    dir="auto"
+                    className="min-w-0 truncate text-xs font-medium text-text dark:text-text-dark"
+                >
                     {name}
                     {agent.version ? (
                         <span className="font-normal text-text-muted dark:text-text-muted-dark">

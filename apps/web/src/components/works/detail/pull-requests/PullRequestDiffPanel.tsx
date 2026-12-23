@@ -257,7 +257,10 @@ export function PullRequestDiffPanel({
                                     ) : null}
                                 </div>
                                 {review.summary ? (
-                                    <p className="mt-1 whitespace-pre-wrap text-sm text-text dark:text-text-dark">
+                                    <p
+                                        dir="auto"
+                                        className="mt-1 whitespace-pre-wrap text-sm text-text dark:text-text-dark"
+                                    >
                                         {review.summary}
                                     </p>
                                 ) : null}

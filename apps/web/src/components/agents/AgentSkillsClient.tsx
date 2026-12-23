@@ -70,7 +70,10 @@ export function AgentSkillsClient({ agentId, initial }: Props) {
                         <article key={r.bindingId} className="p-4 flex items-center gap-3">
                             <Sparkles className="w-4 h-4 text-primary shrink-0" />
                             <div className="min-w-0 flex-1">
-                                <div className="text-sm text-text dark:text-text-dark truncate">
+                                <div
+                                    dir="auto"
+                                    className="text-sm text-text dark:text-text-dark truncate"
+                                >
                                     {r.skill.title}{' '}
                                     <span className="text-text-muted dark:text-text-muted-dark text-xs font-mono">
                                         {r.skill.slug} · v{r.skill.version}

@@ -52,7 +52,9 @@ export function GoalOrchestratorLog({ events }: { events: GoalEvent[] }) {
                             {dateTimeText(event.createdAt, DAY_AND_TIME)}
                         </time>
                     </div>
-                    <p className="mt-1.5 text-sm text-text dark:text-text-dark">{event.message}</p>
+                    <p dir="auto" className="mt-1.5 text-sm text-text dark:text-text-dark">
+                        {event.message}
+                    </p>
                     {event.taskId ? (
                         <Link
                             href={`/tasks/${event.taskId}`}

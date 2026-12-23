@@ -156,7 +156,10 @@ export function ExternalRefsSettings() {
                                                 'border-border dark:border-border-dark',
                                             )}
                                         >
-                                            <span className="truncate font-mono text-xs text-text dark:text-text-dark">
+                                            <span
+                                                dir="auto"
+                                                className="truncate font-mono text-xs text-text dark:text-text-dark"
+                                            >
                                                 {entry}
                                             </span>
                                             <button

@@ -217,7 +217,10 @@ export function ComposioConnectionsPanel({ callbackUrl }: ComposioConnectionsPan
                                         )}
                                     </div>
                                     {toolkit.description && (
-                                        <p className="text-sm text-text-muted dark:text-text-muted-dark mt-1 line-clamp-2">
+                                        <p
+                                            dir="auto"
+                                            className="text-sm text-text-muted dark:text-text-muted-dark mt-1 line-clamp-2"
+                                        >
                                             {toolkit.description}
                                         </p>
                                     )}

@@ -105,7 +105,10 @@ function CheckRow({
                 ) : (
                     <span className="w-3.5 shrink-0" aria-hidden="true" />
                 )}
-                <span className="text-xs font-medium text-text dark:text-text-dark truncate">
+                <span
+                    dir="auto"
+                    className="text-xs font-medium text-text dark:text-text-dark truncate"
+                >
                     {check.name || check.id}
                 </span>
                 <span className="text-[10px] uppercase tracking-wide px-1.5 py-0.5 rounded bg-surface-secondary dark:bg-surface-secondary-dark text-text-muted shrink-0">

@@ -130,9 +130,14 @@ export function TaskExtraReposPicker({ value, onChange, disabled, connections, t
                             <span className="min-w-0 flex-1">
                                 <span className="flex items-center gap-1.5 text-text dark:text-text-dark">
                                     <GitBranch className="w-3.5 h-3.5 shrink-0 text-text-muted" />
-                                    <span className="truncate font-medium">{row.name}</span>
+                                    <span dir="auto" className="truncate font-medium">
+                                        {row.name}
+                                    </span>
                                 </span>
-                                <span className="block truncate text-text-muted dark:text-text-muted-dark">
+                                <span
+                                    dir="auto"
+                                    className="block truncate text-text-muted dark:text-text-muted-dark"
+                                >
                                     {row.url}
                                 </span>
                                 <span className="block font-mono text-[11px] text-text-muted dark:text-text-muted-dark">

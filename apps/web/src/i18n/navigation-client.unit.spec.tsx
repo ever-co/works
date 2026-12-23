@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const navigationMocks = vi.hoisted(() => ({
@@ -12,6 +12,7 @@ vi.mock('next-intl/navigation', () => ({
     createNavigation: () => ({
         Link: ({ href, children, ...props }: React.ComponentProps<'a'> & { href: unknown }) => (
             <a
+                data-router-link=""
                 {...props}
                 href={
                     typeof href === 'string'
@@ -36,6 +37,11 @@ vi.mock('next-intl/navigation', () => ({
     }),
 }));
 
+const { openDocument } = vi.hoisted(() => ({
+    openDocument: vi.fn<(href: string) => Promise<boolean>>(),
+}));
+vi.mock('@/lib/leave-page', () => ({ openDocument }));
+
 vi.mock('next-intl/routing', () => ({
     defineRouting: (value: unknown) => value,
 }));
@@ -57,6 +63,7 @@ describe('workspace-aware navigation', () => {
     beforeEach(() => {
         navigationMocks.pathname = '/org/ever/dashboard';
         vi.clearAllMocks();
+        openDocument.mockReturnValue(new Promise(() => {}));
     });
 
     it('keeps a relative app destination in the current Organization namespace', () => {
@@ -98,6 +105,79 @@ describe('workspace-aware navigation', () => {
             'href',
             '/org/ever/agents',
         );
+    });
+
+    it.each([
+        ['/activity', '/org/ever/tasks/1'],
+        ['/org/yo/activity', '/org/ever/tasks/1'],
+    ])('loads a new document for a link from %s into another workspace', (page, href) => {
+        navigationMocks.pathname = page;
+        const onClick = vi.fn();
+        render(
+            <Link href={href} className="font-medium" prefetch={false} onClick={onClick}>
+                Order the seeds
+            </Link>,
+        );
+
+        const link = screen.getByRole('link', { name: 'Order the seeds' });
+        expect(link).not.toHaveAttribute('data-router-link');
+        expect(link).not.toHaveAttribute('prefetch');
+        expect(link).toHaveAttribute('href', href);
+        expect(link).toHaveClass('font-medium');
+        fireEvent.click(link);
+        expect(onClick).toHaveBeenCalledTimes(1);
+        expect(openDocument).toHaveBeenCalledWith(href);
+        expect(link).toHaveAttribute('aria-busy', 'true');
+        expect(link).toHaveClass('font-medium', 'cursor-progress');
+
+        fireEvent.click(link);
+        expect(openDocument).toHaveBeenCalledTimes(1);
+    });
+
+    it('works again when the person has opened another page instead', async () => {
+        navigationMocks.pathname = '/activity';
+        openDocument.mockResolvedValue(false);
+        render(<Link href="/org/ever/tasks/1">Order the seeds</Link>);
+        const link = screen.getByRole('link', { name: 'Order the seeds' });
+
+        fireEvent.click(link);
+        expect(link).toHaveAttribute('aria-busy', 'true');
+        await waitFor(() => expect(link).not.toHaveAttribute('aria-busy'));
+
+        fireEvent.click(link);
+        expect(openDocument).toHaveBeenCalledTimes(2);
+    });
+
+    it('leaves a click for a new tab, or one the page handles itself, to the browser', () => {
+        navigationMocks.pathname = '/activity';
+        const { rerender } = render(<Link href="/org/ever/tasks/1">Order the seeds</Link>);
+        const link = screen.getByRole('link', { name: 'Order the seeds' });
+        expect(fireEvent.click(link, { ctrlKey: true })).toBe(true);
+        expect(fireEvent.click(link, { metaKey: true })).toBe(true);
+
+        const handled = (event: React.MouseEvent) => event.preventDefault();
+        rerender(
+            <Link href="/org/ever/tasks/1" onClick={handled}>
+                Order the seeds
+            </Link>,
+        );
+        fireEvent.click(link);
+
+        expect(openDocument).not.toHaveBeenCalled();
+    });
+
+    it.each([
+        ['/activity', '/tasks/1', '/tasks/1'],
+        ['/org/ever/activity', '/org/ever/tasks/1', '/org/ever/tasks/1'],
+        ['/org/ever/activity', '/tasks/1', '/org/ever/tasks/1'],
+        ['/org/ever/activity', '/login', '/login'],
+    ])('keeps the router for a link from %s to %s', (page, href, target) => {
+        navigationMocks.pathname = page;
+        render(<Link href={href}>Order the seeds</Link>);
+
+        const link = screen.getByRole('link', { name: 'Order the seeds' });
+        expect(link).toHaveAttribute('data-router-link');
+        expect(link).toHaveAttribute('href', target);
     });
 
     it('applies the workspace transform through push, replace, and prefetch', () => {

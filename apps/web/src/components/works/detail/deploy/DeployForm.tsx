@@ -607,7 +607,10 @@ function WebsiteTemplateSettings({
                                         defaultValue: 'Inherited default',
                                     })}
                             </p>
-                            <p className="mt-1 text-sm text-text-secondary dark:text-text-secondary-dark">
+                            <p
+                                dir="auto"
+                                className="mt-1 text-sm text-text-secondary dark:text-text-secondary-dark"
+                            >
                                 {currentTemplate?.description}
                             </p>
                             <p className="mt-2 text-xs text-text-muted dark:text-text-muted-dark">

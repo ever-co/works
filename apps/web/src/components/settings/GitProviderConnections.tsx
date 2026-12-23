@@ -381,13 +381,19 @@ function GitProviderCard({
                                     rel="noopener noreferrer"
                                     className="group flex items-center gap-1.5"
                                 >
-                                    <span className="font-medium text-text dark:text-text-dark group-hover:text-primary transition-colors truncate">
+                                    <span
+                                        dir="auto"
+                                        className="font-medium text-text dark:text-text-dark group-hover:text-primary transition-colors truncate"
+                                    >
                                         @{username}
                                     </span>
                                     <ExternalLink className="w-3.5 h-3.5 text-text-muted dark:text-text-muted-dark opacity-0 group-hover:opacity-100 transition-opacity" />
                                 </Link>
                                 {connectionInfo?.email && (
-                                    <p className="text-sm text-text-muted dark:text-text-muted-dark truncate">
+                                    <p
+                                        dir="auto"
+                                        className="text-sm text-text-muted dark:text-text-muted-dark truncate"
+                                    >
                                         {connectionInfo.email}
                                     </p>
                                 )}

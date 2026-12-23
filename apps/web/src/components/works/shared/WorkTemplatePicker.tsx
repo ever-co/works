@@ -419,7 +419,10 @@ function OptionGroup({
                                     ) : null}
                                 </span>
                                 {option.description ? (
-                                    <span className="mt-0.5 line-clamp-2 block text-xs text-text-muted dark:text-text-muted-dark">
+                                    <span
+                                        dir="auto"
+                                        className="mt-0.5 line-clamp-2 block text-xs text-text-muted dark:text-text-muted-dark"
+                                    >
                                         {option.description}
                                     </span>
                                 ) : null}

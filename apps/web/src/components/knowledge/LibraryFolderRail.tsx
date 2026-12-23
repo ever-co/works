@@ -22,6 +22,7 @@ import {
 } from '@ever-works/contracts';
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
 import type { KbLibraryFolderNodeDto, KbLibraryTreeDto } from '@/lib/api/knowledge-library-types';
+import { directionOfText } from '@/lib/utils/bidi';
 import { cn } from '@/lib/utils/cn';
 import { folderErrorKey } from './library-client';
 import { RowMenuItem } from './LibraryDocumentRow';
@@ -445,7 +446,9 @@ function RailButton({
             )}
         >
             <span className="shrink-0 text-text-muted dark:text-text-muted-dark">{icon}</span>
-            <span className="truncate">{label}</span>
+            <span dir={directionOfText(label)} className="truncate">
+                {label}
+            </span>
             <span className="ml-auto shrink-0 text-xs text-text-muted dark:text-text-muted-dark">
                 {count}
             </span>

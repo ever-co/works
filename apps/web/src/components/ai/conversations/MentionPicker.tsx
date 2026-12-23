@@ -230,8 +230,13 @@ export function MentionPicker({
                                         : 'border border-text-muted',
                                 )}
                             />
-                            <span className="truncate font-medium">{candidate.name}</span>
-                            <span className="ml-auto truncate font-mono text-[11px] text-text-muted dark:text-text-muted-dark">
+                            <span dir="auto" className="truncate font-medium">
+                                {candidate.name}
+                            </span>
+                            <span
+                                dir="auto"
+                                className="ml-auto truncate font-mono text-[11px] text-text-muted dark:text-text-muted-dark"
+                            >
                                 @{candidate.slug}
                             </span>
                         </button>

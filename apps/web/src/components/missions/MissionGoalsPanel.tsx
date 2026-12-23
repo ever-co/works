@@ -210,7 +210,10 @@ export function MissionGoalsPanel({
                                     hierarchy. */}
                                 <span className="min-w-0 flex-1">
                                     <span className="flex items-center gap-1.5">
-                                        <span className="truncate text-sm text-text dark:text-text-dark group-hover:text-primary transition-colors">
+                                        <span
+                                            dir="auto"
+                                            className="truncate text-sm text-text dark:text-text-dark group-hover:text-primary transition-colors"
+                                        >
                                             {l.goal?.title ?? l.goalId}
                                         </span>
                                         <ArrowRight className="w-3.5 h-3.5 text-text-muted shrink-0 opacity-0 group-hover:opacity-100 transition-opacity rtl:rotate-180" />

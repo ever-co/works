@@ -73,6 +73,7 @@ export class NotificationEmailSenderService implements NotificationEmailSender {
             actionUrl: input.actionUrl ?? null,
             actionLabel: input.actionLabel ?? null,
             settingsPath: NOTIFICATION_SETTINGS_PATH,
+            locale: user.locale,
         });
         if (!sent) {
             return { status: 'failed', error: 'no-address' };

@@ -283,7 +283,10 @@ export function AppsCatalogBrowser({ onPick, disabled }: AppsCatalogBrowserProps
                                         </span>
                                     )}
                                     {item.summary && (
-                                        <span className="mt-2 block text-sm text-text-secondary dark:text-text-secondary-dark">
+                                        <span
+                                            dir="auto"
+                                            className="mt-2 block text-sm text-text-secondary dark:text-text-secondary-dark"
+                                        >
                                             {item.summary}
                                         </span>
                                     )}
@@ -345,7 +348,10 @@ export function AppsCatalogBrowser({ onPick, disabled }: AppsCatalogBrowserProps
                                     {item.spdx ? ` · ${item.spdx}` : ''}
                                 </span>
                                 {item.summary && (
-                                    <span className="mt-2 block text-sm text-text-secondary dark:text-text-secondary-dark">
+                                    <span
+                                        dir="auto"
+                                        className="mt-2 block text-sm text-text-secondary dark:text-text-secondary-dark"
+                                    >
                                         {item.summary}
                                     </span>
                                 )}

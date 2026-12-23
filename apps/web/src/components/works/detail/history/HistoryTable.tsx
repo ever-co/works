@@ -376,13 +376,19 @@ export function HistoryTable({ entries, locale }: HistoryTableProps) {
                                                         </span>
                                                         {entry.activityType !== 'generation' &&
                                                         entry.changelog?.summary ? (
-                                                            <p className="max-w-sm text-xs text-text-secondary dark:text-text-secondary-dark">
+                                                            <p
+                                                                dir="auto"
+                                                                className="max-w-sm text-xs text-text-secondary dark:text-text-secondary-dark"
+                                                            >
                                                                 {entry.changelog.summary}
                                                             </p>
                                                         ) : null}
                                                         {entry.errorMessage &&
                                                             statusKey === 'error' && (
-                                                                <p className="max-w-sm text-xs text-red-600 dark:text-red-400">
+                                                                <p
+                                                                    dir="auto"
+                                                                    className="max-w-sm text-xs text-red-600 dark:text-red-400"
+                                                                >
                                                                     {entry.errorMessage}
                                                                 </p>
                                                             )}

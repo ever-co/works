@@ -4,6 +4,7 @@ import { cn } from '@/lib/utils/cn';
 import { TrendingUp } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 import { formatMoneyCents } from '@/lib/utils/money';
+import { usePluginNames } from '@/components/plugins/use-plugin-names';
 import type { PerPluginSpend } from '@/lib/api/types-only';
 
 interface TopPluginsCardProps {
@@ -26,6 +27,7 @@ function capabilityBadge(capability: PerPluginSpend['capability']): string {
 
 export function TopPluginsCard({ perPlugin, currency }: TopPluginsCardProps) {
     const t = useTranslations('dashboard.budgets');
+    const { usageName } = usePluginNames();
     const locale = useLocale();
     const top = perPlugin.slice(0, 5);
 
@@ -63,16 +65,20 @@ export function TopPluginsCard({ perPlugin, currency }: TopPluginsCardProps) {
                                 key={`${p.capability}:${p.pluginId}`}
                                 className="flex items-center justify-between text-sm"
                             >
-                                <div className="flex items-center space-x-2 min-w-0">
+                                <div className="flex flex-1 items-center space-x-2 min-w-0">
                                     <span
                                         className={cn(
-                                            'inline-flex items-center px-1.5 py-0.5 rounded text-[10px] uppercase font-medium tracking-wide',
+                                            'inline-block max-w-[60%] shrink-0 truncate px-1.5 py-0.5 rounded text-[10px] uppercase font-medium tracking-wide',
                                             capabilityBadge(p.capability),
                                         )}
+                                        title={usageName(p.capability)}
                                     >
-                                        {p.capability}
+                                        {usageName(p.capability)}
                                     </span>
-                                    <span className="truncate text-text dark:text-text-dark">
+                                    <span
+                                        dir="auto"
+                                        className="truncate text-text dark:text-text-dark"
+                                    >
                                         {p.pluginId}
                                     </span>
                                 </div>

@@ -95,7 +95,10 @@ export default async function CatalogWorkflowPage({
                     {workflow.name}
                 </h1>
                 {workflow.description && (
-                    <p className="text-sm text-text-secondary dark:text-text-secondary-dark">
+                    <p
+                        dir="auto"
+                        className="text-sm text-text-secondary dark:text-text-secondary-dark"
+                    >
                         {workflow.description}
                     </p>
                 )}

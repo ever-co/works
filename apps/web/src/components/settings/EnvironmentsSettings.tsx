@@ -189,7 +189,10 @@ export function EnvironmentsSettings({
                                             {environment.name}
                                         </span>
                                         {environment.description ? (
-                                            <p className="text-xs text-text-muted dark:text-text-muted-dark mt-0.5 line-clamp-1">
+                                            <p
+                                                dir="auto"
+                                                className="text-xs text-text-muted dark:text-text-muted-dark mt-0.5 line-clamp-1"
+                                            >
                                                 {environment.description}
                                             </p>
                                         ) : null}

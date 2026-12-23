@@ -292,7 +292,10 @@ export default function ServicesTab({ node }: FleetComputerTabProps) {
                                                 </span>
                                             ) : null}
                                             {service.description ? (
-                                                <span className="block truncate text-xs text-text-muted dark:text-text-muted-dark">
+                                                <span
+                                                    dir="auto"
+                                                    className="block truncate text-xs text-text-muted dark:text-text-muted-dark"
+                                                >
                                                     {service.description}
                                                 </span>
                                             ) : null}
@@ -318,7 +321,7 @@ export default function ServicesTab({ node }: FleetComputerTabProps) {
                                                   : t('manual')}
                                         </td>
                                         <td className="px-3 py-2 text-end tabular-nums">
-                                            {formatPercent(service.cpuPercent)}
+                                            {formatPercent(service.cpuPercent, locale)}
                                         </td>
                                         <td className="px-3 py-2 text-end tabular-nums">
                                             {formatBytes(service.memBytes, locale)}

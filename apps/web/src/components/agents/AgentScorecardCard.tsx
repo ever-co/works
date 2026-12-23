@@ -402,7 +402,10 @@ export function AgentScorecardCard({ agent }: AgentScorecardCardProps) {
                                 className="rounded-lg border border-border/50 dark:border-border-dark/50 px-3 py-2.5 space-y-2"
                             >
                                 <div className="flex items-center justify-between gap-3">
-                                    <span className="text-sm text-text dark:text-text-dark truncate">
+                                    <span
+                                        dir="auto"
+                                        className="text-sm text-text dark:text-text-dark truncate"
+                                    >
                                         {metric.label}
                                     </span>
                                     <span

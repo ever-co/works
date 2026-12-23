@@ -116,7 +116,10 @@ export function GitHubAppSettings({ installations: initialInstallations }: GitHu
                                 </div>
                                 <div className="min-w-0">
                                     <div className="flex items-center gap-2">
-                                        <p className="truncate text-sm font-semibold text-text dark:text-text-dark">
+                                        <p
+                                            dir="auto"
+                                            className="truncate text-sm font-semibold text-text dark:text-text-dark"
+                                        >
                                             {installation.accountLogin}
                                         </p>
                                         {installation.suspendedAt ? (
@@ -177,7 +180,10 @@ export function GitHubAppSettings({ installations: initialInstallations }: GitHu
                                     <p className="text-[11px] uppercase tracking-wide text-text-muted dark:text-text-muted-dark">
                                         {t('appSlug')}
                                     </p>
-                                    <p className="mt-1 truncate text-sm font-semibold text-text dark:text-text-dark">
+                                    <p
+                                        dir="auto"
+                                        className="mt-1 truncate text-sm font-semibold text-text dark:text-text-dark"
+                                    >
                                         {installation.appSlug || 'ever-works'}
                                     </p>
                                 </div>
@@ -200,7 +206,10 @@ export function GitHubAppSettings({ installations: initialInstallations }: GitHu
                                                 className="flex items-center justify-between gap-3 rounded-lg border border-border/60 bg-card/80 px-4 py-3 dark:border-border-dark/60 dark:bg-card-primary-dark/60"
                                             >
                                                 <div className="min-w-0">
-                                                    <p className="truncate text-sm font-medium text-text dark:text-text-dark">
+                                                    <p
+                                                        dir="auto"
+                                                        className="truncate text-sm font-medium text-text dark:text-text-dark"
+                                                    >
                                                         {repository.fullName}
                                                     </p>
                                                     <p className="mt-1 text-xs text-text-muted dark:text-text-muted-dark">

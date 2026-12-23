@@ -150,7 +150,7 @@ export function BuildIdeaDialog({ idea, open, onOpenChange, onQueued }: BuildIde
                         {t('title')}
                     </DialogTitle>
                     <DialogDescription className="line-clamp-2 text-xs">
-                        {idea.title}
+                        <bdi>{idea.title}</bdi>
                     </DialogDescription>
                 </DialogHeader>
 
@@ -168,7 +168,11 @@ export function BuildIdeaDialog({ idea, open, onOpenChange, onQueued }: BuildIde
                     <>
                         <div role="alert" className="py-6 text-center text-xs text-danger">
                             <p>{t('loadFailed')}</p>
-                            {state.reason && <p className="mt-1">{state.reason}</p>}
+                            {state.reason && (
+                                <p dir="auto" className="mt-1">
+                                    {state.reason}
+                                </p>
+                            )}
                         </div>
                         <DialogFooter className="mt-2 flex-wrap gap-2">
                             <Button
@@ -526,7 +530,10 @@ function WorkPicker({
                             onChange={() => onChange(work.id)}
                             className="h-3.5 w-3.5 shrink-0 accent-primary dark:scheme-dark"
                         />
-                        <span className="min-w-0 flex-1 truncate text-xs font-medium text-text dark:text-text-dark">
+                        <span
+                            dir="auto"
+                            className="min-w-0 flex-1 truncate text-xs font-medium text-text dark:text-text-dark"
+                        >
                             {work.name}
                         </span>
                         <WorkKindBadge kind={work.kind} />
@@ -609,7 +616,11 @@ function PluginRow({
                     </label>
                     <PluginStatus plugin={plugin} />
                 </div>
-                {plugin.reason && <p className={cn(mutedText, 'mt-0.5')}>{plugin.reason}</p>}
+                {plugin.reason && (
+                    <p dir="auto" className={cn(mutedText, 'mt-0.5')}>
+                        {plugin.reason}
+                    </p>
+                )}
             </div>
         </div>
     );

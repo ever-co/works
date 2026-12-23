@@ -116,6 +116,7 @@ export function RunsTable({
                                     )}
                                     {row.status === 'running' && row.currentActivity && (
                                         <p
+                                            dir="auto"
                                             className="mt-0.5 max-w-md truncate text-[11px] text-text-muted"
                                             title={row.currentActivity}
                                         >

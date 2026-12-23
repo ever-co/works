@@ -106,7 +106,10 @@ export function AgentCard({ agent, actions }: { agent: Agent; actions?: ReactNod
                 </div>
                 <div className="min-w-0 flex-1">
                     <div className="flex items-center justify-between gap-2">
-                        <h3 className="text-sm font-semibold text-text dark:text-text-dark truncate">
+                        <h3
+                            dir="auto"
+                            className="text-sm font-semibold text-text dark:text-text-dark truncate"
+                        >
                             {agent.name}
                         </h3>
                         <div className="flex items-center gap-1 shrink-0">
@@ -118,7 +121,10 @@ export function AgentCard({ agent, actions }: { agent: Agent; actions?: ReactNod
                             {actions ? <div className="relative z-10">{actions}</div> : null}
                         </div>
                     </div>
-                    <p className="text-xs text-text-muted dark:text-text-muted-dark mt-1 truncate">
+                    <p
+                        dir="auto"
+                        className="text-xs text-text-muted dark:text-text-muted-dark mt-1 truncate"
+                    >
                         {agent.title ?? t('noTitle')}
                     </p>
                     <div className="flex items-center gap-2 mt-3 text-[11px] text-text-secondary dark:text-text-secondary-dark">

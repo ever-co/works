@@ -1,11 +1,12 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { ArrowRight, RotateCcw } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
 import { cn } from '@/lib/utils/cn';
+import { percentText } from '@/lib/utils/number-text';
 import {
     formatElapsed,
     formatStep,
@@ -85,6 +86,7 @@ export function GenerationConsole({
     className,
 }: GenerationConsoleProps) {
     const t = useTranslations('onboarding.setup.console');
+    const locale = useLocale();
     const logRef = useRef<HTMLDivElement>(null);
     const lineCount = state.lines.length;
 
@@ -149,7 +151,7 @@ export function GenerationConsole({
                             {state.step ? formatStep(state.step, t) : noStepText(state.phase, t)}
                         </span>
                         <span className="shrink-0 font-semibold tabular-nums text-text dark:text-text-dark">
-                            {progress}%
+                            {percentText(progress, locale)}
                         </span>
                     </div>
                     <div

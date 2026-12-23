@@ -89,7 +89,10 @@ export function CommandRunCard({
             tabIndex={0}
         >
             <header className="mb-2 flex flex-wrap items-baseline justify-between gap-x-3">
-                <h3 className="max-w-full truncate text-sm font-semibold text-text dark:text-text-dark">
+                <h3
+                    dir="auto"
+                    className="max-w-full truncate text-sm font-semibold text-text dark:text-text-dark"
+                >
                     {name}
                 </h3>
                 <span

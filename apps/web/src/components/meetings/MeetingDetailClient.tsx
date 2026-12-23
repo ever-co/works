@@ -731,6 +731,7 @@ export function MeetingDetailClient({ meeting: initial, works = [] }: MeetingDet
                                 <ul className="space-y-1" data-testid="meeting-participants">
                                     {meeting.participants.map((p, i) => (
                                         <li
+                                            dir="auto"
                                             key={`${p.name}-${p.email ?? ''}-${i}`}
                                             className="truncate text-xs text-text dark:text-text-dark"
                                         >
