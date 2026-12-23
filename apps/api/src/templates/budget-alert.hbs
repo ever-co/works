@@ -46,7 +46,7 @@
                 <div class='details-box'>
                     <p class='details-text'>
                         <strong>{{{text.workLabel}}}</strong>
-                        {{workName}}<br />
+                        {{#if rtl}}<bdi>{{workName}}</bdi>{{else}}{{workName}}{{/if}}<br />
                         <strong>{{{text.scopeLabel}}}</strong>
                         {{scopeLabel}}<br />
                         <strong>{{{text.periodLabel}}}</strong>

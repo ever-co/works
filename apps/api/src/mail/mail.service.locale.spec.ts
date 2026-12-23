@@ -313,6 +313,7 @@ describe('MailService: the account e-mails in the language of the person', () =>
         });
         expect(sent().context?.spentLabel).toBe('\u200f90.50\u00a0US$\u200e');
         expect(sent().context?.capLabel).toBe('\u200f100.00\u00a0US$\u200e');
+        expect(render(sent())).toMatch(/<strong>Work:<\/strong>\s*<bdi>Harbor Notes<\/bdi><br/);
 
         sendMail.mockClear();
         await service.sendBudgetAlertEmail('mara.lind@example.com', 'Mara Lind', {
