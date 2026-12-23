@@ -369,6 +369,7 @@ export function AgentComputerClient({
                 nodes={nodes}
                 selectedNodeId={nodeId}
                 onSelect={selectNode}
+                alignEnd={!surfaceShown}
             />
         ) : null;
 
@@ -386,7 +387,7 @@ export function AgentComputerClient({
                     <Monitor className="h-5 w-5" aria-hidden />
                     {t('title', { agent: agentName })}
                 </h2>
-                {picker && !surfaceShown ? <div className="ml-auto text-sm">{picker}</div> : null}
+                {picker && !surfaceShown ? <div className="ms-auto text-sm">{picker}</div> : null}
             </header>
 
             {renderBody()}

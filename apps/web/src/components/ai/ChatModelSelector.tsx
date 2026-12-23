@@ -201,7 +201,7 @@ export function ChatModelSelector({
                 // panel, so a downward menu would render off-screen.
                 <div
                     className={cn(
-                        'absolute bottom-full left-0 z-50 mb-1.5',
+                        'absolute bottom-full start-0 z-50 mb-1.5',
                         'w-72 max-w-[min(18rem,calc(100vw-2rem))] overflow-hidden rounded-xl',
                         'bg-white dark:bg-surface-dark',
                         'border border-border dark:border-white/10',
