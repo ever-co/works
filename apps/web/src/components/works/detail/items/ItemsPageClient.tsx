@@ -19,6 +19,7 @@ import { useTranslations } from 'next-intl';
 import { Plus, Package, FolderTree, Tags as TagsIcon, Bookmark, ShieldCheck } from 'lucide-react';
 import { getCategoryName } from '@/lib/utils/items';
 import { useWorkDetail, useWorkPermissions } from '../WorkDetailContext';
+import { revealInStrip } from '../shared/reveal-in-strip';
 import { CategoriesTab } from './CategoriesTab';
 import { TagsTab } from './TagsTab';
 import { CollectionsTab } from './CollectionsTab';
@@ -106,6 +107,7 @@ export function ItemsPageClient({ workId, sourceValidationSettings }: ItemsPageC
         const activeBtn = nav.querySelector('[data-active="true"]') as HTMLElement | null;
         if (!activeBtn) return;
         setPillStyle({ left: activeBtn.offsetLeft, width: activeBtn.offsetWidth });
+        if (nav.parentElement) revealInStrip(nav.parentElement, activeBtn);
     }, [activeTab]);
 
     useEffect(() => {
