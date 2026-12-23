@@ -2347,7 +2347,7 @@
                     "previous": "이전",
                     "next": "다음"
                 },
-                "browseTemplates": "Browse templates"
+                "browseTemplates": "템플릿 둘러보기"
             },
             "newDialog": {
                 "title": "새 작업 생성",
@@ -2360,6 +2360,11 @@
                 "labelsPlaceholder": "쉼표로 구분",
                 "labelsTooLong": "{max}자를 넘는 레이블은 앞의 {max}자로 줄어듭니다.",
                 "descriptionTooLong": "워크플로 템플릿을 사용할 때 설명은 최대 {max}자까지 가능합니다(현재 {count}자). 더 짧게 줄이세요.",
+                "dueDate": "기한",
+                "startDate": "시작일",
+                "estimateMinutes": "예상 시간(분)",
+                "errorStartAfterDue": "시작일은 기한보다 늦을 수 없습니다.",
+                "errorEstimate": "예상 시간은 0에서 525600 사이의 정수(분)여야 합니다.",
                 "labelsHint": "여러 레이블은 쉼표로 구분하세요.",
                 "labelsAutoHint": "직접 수정하기 전까지는 제목에서 자동으로 만들어집니다. 여러 레이블은 쉼표로 구분하세요.",
                 "organize": "정리",
@@ -2380,27 +2385,27 @@
                 "createError": "작업을 만들지 못했습니다",
                 "cancel": "취소",
                 "create": "생성",
-                "acceptanceChecks": "Acceptance checks",
-                "acceptanceChecksHint": "Commands that must exit 0 before this Task's agent work can open a pull request. Leave empty to inherit the Work's default checks.",
-                "maxGateAttempts": "Max gate attempts",
-                "maxGateAttemptsInherit": "Inherit from Work",
-                "modeLabel": "What to create",
-                "modeBlank": "Blank task",
-                "modeTemplate": "From template",
-                "template": "Workflow template",
-                "templateOption": "{name} — {steps} steps",
-                "templatesEmpty": "No workflow templates available",
-                "templatesLoadError": "Failed to load workflow templates",
-                "templateRequired": "Pick a workflow template first.",
-                "branchName": "Branch name (optional)",
+                "acceptanceChecks": "인수 검사",
+                "acceptanceChecksHint": "에이전트가 이 작업에서 풀 리퀘스트를 열기 전에 종료 코드 0으로 끝나야 하는 명령입니다. 비워 두면 Work의 기본 검사를 상속합니다.",
+                "maxGateAttempts": "최대 게이트 시도 횟수",
+                "maxGateAttemptsInherit": "Work에서 상속",
+                "modeLabel": "만들 항목",
+                "modeBlank": "빈 작업",
+                "modeTemplate": "템플릿에서",
+                "template": "워크플로 템플릿",
+                "templateOption": "{name} ({steps}단계)",
+                "templatesEmpty": "사용할 수 있는 워크플로 템플릿이 없습니다",
+                "templatesLoadError": "워크플로 템플릿을 불러오지 못했습니다",
+                "templateRequired": "먼저 워크플로 템플릿을 선택하세요.",
+                "branchName": "브랜치 이름(선택 사항)",
                 "branchNamePlaceholder": "feat/my-feature",
-                "willCreate": "Will create a parent Task plus {steps} sub-tasks:",
-                "stepApproval": "approval",
-                "featureName": "Feature name",
-                "featureDescription": "Feature description",
-                "createFromTemplate": "Create workflow",
-                "extraRepos": "Also work in",
-                "extraReposHint": "Optional. Repositories checked here are checked out next to the Work's repository when the task runs on one of your machines; each one that changes gets its own pull request. The agent's attached repositories are included automatically."
+                "willCreate": "상위 작업 1개와 하위 작업 {steps}개를 만듭니다:",
+                "stepApproval": "승인",
+                "featureName": "기능 이름",
+                "featureDescription": "기능 설명",
+                "createFromTemplate": "워크플로 만들기",
+                "extraRepos": "함께 작업할 저장소",
+                "extraReposHint": "선택 사항입니다. 여기에서 선택한 저장소는 작업이 사용자의 머신에서 실행될 때 Work의 저장소 옆에 체크아웃됩니다. 변경된 저장소마다 별도의 풀 리퀘스트가 만들어집니다. 에이전트에 연결된 저장소는 자동으로 포함됩니다."
             },
             "detail": {
                 "moveTo": "이동 대상",
@@ -2454,32 +2459,33 @@
                     "error": "작업을 삭제하지 못했습니다"
                 },
                 "runControls": {
-                    "title": "Run controls",
-                    "liveHint": "This run is live. Send a message to steer it — the agent picks it up between steps.",
-                    "fleetLiveHint": "This run is executing on a fleet node, which cannot take messages mid-run. If the agent needs you it pauses with a question in your Inbox; otherwise let it finish.",
-                    "parkedHint": "This run is parked. Resume it to continue the same session, optionally with a new instruction.",
-                    "waitingForAnswer": "The agent paused this run with a question for you.",
-                    "answerInInbox": "Answer it in the Inbox",
+                    "title": "실행 제어",
+                    "liveHint": "이 실행은 진행 중입니다. 메시지를 보내 방향을 지시하세요. 에이전트가 단계 사이에 메시지를 확인합니다.",
+                    "fleetLiveHint": "이 실행은 Fleet 노드에서 진행 중이며, 실행 도중에는 메시지를 받을 수 없습니다. 에이전트에게 도움이 필요하면 받은편지함에 질문을 남기고 일시중지합니다. 그렇지 않으면 끝날 때까지 기다리세요.",
+                    "parkedHint": "이 실행은 보류 중입니다. 재개하면 같은 세션을 이어가며, 필요하면 새 지시를 함께 보낼 수 있습니다.",
+                    "waitingForAnswer": "에이전트가 질문을 남기고 이 실행을 일시중지했습니다.",
+                    "answerInInbox": "받은편지함에서 답변하기",
                     "parkedHintQuestion": "Answer the question in the Inbox to continue on the same branch. Archive the question there if you want to drop this run.",
-                    "steerPlaceholder": "Message the running agent…",
-                    "resumePlaceholder": "Optional instruction to resume with…",
-                    "steer": "Steer",
-                    "interrupt": "Interrupt",
-                    "resume": "Resume",
-                    "attach": "Attach",
-                    "attachHint": "Open this run's live terminal session",
-                    "awaitingInput": "Awaiting input",
-                    "confirmInterrupt": "Ask this agent to stop after its current step? It will finish with a summary of the work done so far.",
-                    "steerInjected": "Message delivered to the running agent.",
-                    "steerNeedsNewRun": "That run already finished, so the message was not delivered. Mention the agent in the conversation to start a new run.",
-                    "interruptRequested": "Interrupt requested — the agent will stop after its current step.",
-                    "resumeDispatched": "Resumed — a new run is picking up the same session.",
-                    "resumeQueued": "Resume queued — it starts as soon as a concurrency slot frees up.",
-                    "genericError": "That run control could not be applied."
+                    "steerPlaceholder": "실행 중인 에이전트에게 메시지 보내기…",
+                    "resumePlaceholder": "재개할 때 보낼 지시(선택 사항)…",
+                    "steer": "방향 지시",
+                    "interrupt": "중단",
+                    "resume": "재개",
+                    "attach": "연결",
+                    "attachHint": "이 실행의 실시간 터미널 세션 열기",
+                    "awaitingInput": "입력 대기 중",
+                    "confirmInterrupt": "현재 단계가 끝나면 멈추도록 이 에이전트에 요청할까요? 지금까지 한 작업의 요약을 남기고 종료합니다.",
+                    "steerInjected": "실행 중인 에이전트에게 메시지를 전달했습니다.",
+                    "steerNeedsNewRun": "해당 실행이 이미 끝나서 메시지가 전달되지 않았습니다. 새 실행을 시작하려면 대화에서 에이전트를 멘션하세요.",
+                    "interruptRequested": "중단을 요청했습니다. 에이전트가 현재 단계가 끝나면 멈춥니다.",
+                    "resumeDispatched": "재개했습니다. 새 실행이 같은 세션을 이어받고 있습니다.",
+                    "resumeQueued": "재개가 대기열에 추가되었습니다. 동시 실행 슬롯이 비는 즉시 시작합니다.",
+                    "genericError": "해당 실행 제어를 적용할 수 없습니다.",
+                    "allDecisions": "이 작업의 모든 결정 보기"
                 },
-                "attachmentAttachAs": "Attach as",
-                "attachmentRoleInitial": "Input",
-                "attachmentRoleResult": "Result",
+                "attachmentAttachAs": "첨부 유형",
+                "attachmentRoleInitial": "입력",
+                "attachmentRoleResult": "결과",
                 "missionNone": "임무 없음",
                 "missionPlaceholder": "임무 선택…",
                 "missionUpdateError": "임무를 업데이트하지 못했습니다",
@@ -2490,8 +2496,8 @@
                 "openMission": "이 임무 열기",
                 "openIdea": "이 아이디어 열기",
                 "openAgent": "이 에이전트 열기",
-                "extraRepos": "Also in",
-                "extraReposUpdateError": "Failed to update the extra repositories",
+                "extraRepos": "추가 저장소",
+                "extraReposUpdateError": "추가 저장소를 업데이트하지 못했습니다",
                 "systemAuthor": "Ever Works"
             },
             "recurring": {
@@ -2630,10 +2636,10 @@
                 "guardRefusalTitle": "An App Work's change guard blocked this branch"
             },
             "gateChip": {
-                "green": "Gate passed",
-                "red": "Gate failed",
-                "skipped": "Gate skipped",
-                "none": "No checks"
+                "green": "게이트 통과",
+                "red": "게이트 실패",
+                "skipped": "게이트 건너뜀",
+                "none": "검사 없음"
             },
             "decisionConflicts": {
                 "title": "This may re-open {count} settled decision(s)",
@@ -2735,10 +2741,10 @@
                 "approvalCount": "{approved} of {total} approvers signed off"
             },
             "activity": {
-                "section": "Activity",
-                "empty": "No activity recorded for this Task yet.",
-                "viewRuns": "View runs",
-                "truncated": "Showing {shown} of {total} entries"
+                "section": "활동",
+                "empty": "이 작업에 기록된 활동이 아직 없습니다.",
+                "viewRuns": "실행 기록 보기",
+                "truncated": "{total}개 항목 중 {shown}개 표시"
             },
             "templates": {
                 "workflowsSection": "My workflows",
@@ -2751,10 +2757,10 @@
                 "requiresApproval": "Requires approval"
             },
             "extraRepos": {
-                "loading": "Loading repositories…",
-                "loadError": "Could not load your repositories.",
-                "empty": "No repositories in your registry yet.",
-                "emptyLink": "Add one in Settings → Repositories"
+                "loading": "저장소를 불러오는 중…",
+                "loadError": "저장소를 불러오지 못했습니다.",
+                "empty": "레지스트리에 아직 저장소가 없습니다.",
+                "emptyLink": "설정 → 저장소에서 추가하세요"
             },
             "proposeUpstream": {
                 "action": "Propose upstream",

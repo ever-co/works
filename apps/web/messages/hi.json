@@ -2347,7 +2347,7 @@
                     "previous": "पिछला",
                     "next": "अगला"
                 },
-                "browseTemplates": "Browse templates"
+                "browseTemplates": "टेम्पलेट ब्राउज़ करें"
             },
             "newDialog": {
                 "title": "एक नया कार्य बनाएं",
@@ -2360,6 +2360,11 @@
                 "labelsPlaceholder": "अल्पविराम से अलग किए गए",
                 "labelsTooLong": "{max} वर्णों से लंबे लेबल उनके पहले {max} वर्णों तक छोटे कर दिए जाते हैं।",
                 "descriptionTooLong": "वर्कफ़्लो टेम्पलेट के साथ विवरण अधिकतम {max} अक्षरों का हो सकता है (अभी {count})। इसे छोटा करें।",
+                "dueDate": "नियत तिथि",
+                "startDate": "प्रारंभ तिथि",
+                "estimateMinutes": "अनुमान (मिनट)",
+                "errorStartAfterDue": "प्रारंभ तिथि नियत तिथि के बाद नहीं हो सकती।",
+                "errorEstimate": "अनुमान 0 से 525600 के बीच मिनटों की पूर्ण संख्या होना चाहिए।",
                 "labelsHint": "एकाधिक लेबल को अल्पविराम से अलग करें।",
                 "labelsAutoHint": "जब तक आप इन्हें संपादित नहीं करते, ये शीर्षक से लिए जाते हैं। एकाधिक लेबल को अल्पविराम से अलग करें।",
                 "organize": "व्यवस्थित करें",
@@ -2380,27 +2385,27 @@
                 "createError": "कार्य बनाने में विफल",
                 "cancel": "रद्द करें",
                 "create": "बनाएं",
-                "acceptanceChecks": "Acceptance checks",
-                "acceptanceChecksHint": "Commands that must exit 0 before this Task's agent work can open a pull request. Leave empty to inherit the Work's default checks.",
-                "maxGateAttempts": "Max gate attempts",
-                "maxGateAttemptsInherit": "Inherit from Work",
-                "modeLabel": "What to create",
-                "modeBlank": "Blank task",
-                "modeTemplate": "From template",
-                "template": "Workflow template",
-                "templateOption": "{name} — {steps} steps",
-                "templatesEmpty": "No workflow templates available",
-                "templatesLoadError": "Failed to load workflow templates",
-                "templateRequired": "Pick a workflow template first.",
-                "branchName": "Branch name (optional)",
+                "acceptanceChecks": "स्वीकृति जाँचें",
+                "acceptanceChecksHint": "ऐसे कमांड जिन्हें 0 कोड के साथ समाप्त होना चाहिए, तभी इस कार्य पर एजेंट का काम पुल रिक्वेस्ट खोल सकता है। Work की डिफ़ॉल्ट जाँचें विरासत में लेने के लिए खाली छोड़ें।",
+                "maxGateAttempts": "अधिकतम गेट प्रयास",
+                "maxGateAttemptsInherit": "Work से विरासत में मिला",
+                "modeLabel": "क्या बनाना है",
+                "modeBlank": "खाली कार्य",
+                "modeTemplate": "टेम्पलेट से",
+                "template": "वर्कफ़्लो टेम्पलेट",
+                "templateOption": "{name}: {steps} चरण",
+                "templatesEmpty": "कोई वर्कफ़्लो टेम्पलेट उपलब्ध नहीं",
+                "templatesLoadError": "वर्कफ़्लो टेम्पलेट लोड करने में विफल",
+                "templateRequired": "पहले एक वर्कफ़्लो टेम्पलेट चुनें।",
+                "branchName": "ब्रांच का नाम (वैकल्पिक)",
                 "branchNamePlaceholder": "feat/my-feature",
-                "willCreate": "Will create a parent Task plus {steps} sub-tasks:",
-                "stepApproval": "approval",
-                "featureName": "Feature name",
-                "featureDescription": "Feature description",
-                "createFromTemplate": "Create workflow",
-                "extraRepos": "Also work in",
-                "extraReposHint": "Optional. Repositories checked here are checked out next to the Work's repository when the task runs on one of your machines; each one that changes gets its own pull request. The agent's attached repositories are included automatically."
+                "willCreate": "एक मूल कार्य और {steps} उप-कार्य बनाए जाएँगे:",
+                "stepApproval": "स्वीकृति",
+                "featureName": "फ़ीचर का नाम",
+                "featureDescription": "फ़ीचर का विवरण",
+                "createFromTemplate": "वर्कफ़्लो बनाएं",
+                "extraRepos": "इनमें भी काम करें",
+                "extraReposHint": "वैकल्पिक। जब कार्य आपकी किसी मशीन पर चलता है, तो यहाँ चुनी गई रिपॉज़िटरी Work की रिपॉज़िटरी के बगल में checkout की जाती हैं; जिस भी रिपॉज़िटरी में बदलाव होता है, उसे अपना अलग पुल रिक्वेस्ट मिलता है। एजेंट से जुड़ी रिपॉज़िटरी अपने-आप शामिल होती हैं।"
             },
             "detail": {
                 "moveTo": "इसमें स्थानांतरित करें",
@@ -2454,32 +2459,33 @@
                     "error": "कार्य हटाने में विफल"
                 },
                 "runControls": {
-                    "title": "Run controls",
-                    "liveHint": "This run is live. Send a message to steer it — the agent picks it up between steps.",
-                    "fleetLiveHint": "This run is executing on a fleet node, which cannot take messages mid-run. If the agent needs you it pauses with a question in your Inbox; otherwise let it finish.",
-                    "parkedHint": "This run is parked. Resume it to continue the same session, optionally with a new instruction.",
-                    "waitingForAnswer": "The agent paused this run with a question for you.",
-                    "answerInInbox": "Answer it in the Inbox",
+                    "title": "रन नियंत्रण",
+                    "liveHint": "यह रन अभी चल रहा है। इसे दिशा देने के लिए संदेश भेजें: एजेंट चरणों के बीच इसे पढ़ लेता है।",
+                    "fleetLiveHint": "यह रन एक Fleet नोड पर चल रहा है, जो रन के बीच संदेश नहीं ले सकता। अगर एजेंट को आपकी ज़रूरत होगी, तो वह आपके इनबॉक्स में एक प्रश्न के साथ रुक जाएगा; वरना इसे पूरा होने दें।",
+                    "parkedHint": "यह रन रुका हुआ है। उसी सेशन को जारी रखने के लिए इसे फिर शुरू करें, चाहें तो नए निर्देश के साथ।",
+                    "waitingForAnswer": "एजेंट ने आपके लिए एक प्रश्न के साथ यह रन रोक दिया है।",
+                    "answerInInbox": "इनबॉक्स में इसका उत्तर दें",
                     "parkedHintQuestion": "Answer the question in the Inbox to continue on the same branch. Archive the question there if you want to drop this run.",
-                    "steerPlaceholder": "Message the running agent…",
-                    "resumePlaceholder": "Optional instruction to resume with…",
-                    "steer": "Steer",
-                    "interrupt": "Interrupt",
-                    "resume": "Resume",
-                    "attach": "Attach",
-                    "attachHint": "Open this run's live terminal session",
-                    "awaitingInput": "Awaiting input",
-                    "confirmInterrupt": "Ask this agent to stop after its current step? It will finish with a summary of the work done so far.",
-                    "steerInjected": "Message delivered to the running agent.",
-                    "steerNeedsNewRun": "That run already finished, so the message was not delivered. Mention the agent in the conversation to start a new run.",
-                    "interruptRequested": "Interrupt requested — the agent will stop after its current step.",
-                    "resumeDispatched": "Resumed — a new run is picking up the same session.",
-                    "resumeQueued": "Resume queued — it starts as soon as a concurrency slot frees up.",
-                    "genericError": "That run control could not be applied."
+                    "steerPlaceholder": "चल रहे एजेंट को संदेश भेजें…",
+                    "resumePlaceholder": "फिर शुरू करने के लिए वैकल्पिक निर्देश…",
+                    "steer": "दिशा दें",
+                    "interrupt": "बीच में रोकें",
+                    "resume": "फिर शुरू करें",
+                    "attach": "अटैच करें",
+                    "attachHint": "इस रन का लाइव टर्मिनल सेशन खोलें",
+                    "awaitingInput": "इनपुट की प्रतीक्षा",
+                    "confirmInterrupt": "क्या इस एजेंट से उसके मौजूदा चरण के बाद रुकने को कहें? वह अब तक हुए काम के सारांश के साथ समाप्त करेगा।",
+                    "steerInjected": "संदेश चल रहे एजेंट तक पहुँचा दिया गया।",
+                    "steerNeedsNewRun": "वह रन पहले ही पूरा हो चुका था, इसलिए संदेश नहीं पहुँचा। नया रन शुरू करने के लिए बातचीत में एजेंट का उल्लेख करें।",
+                    "interruptRequested": "बीच में रोकने का अनुरोध भेजा गया: एजेंट अपने मौजूदा चरण के बाद रुक जाएगा।",
+                    "resumeDispatched": "फिर शुरू किया गया: एक नया रन उसी सेशन को आगे बढ़ा रहा है।",
+                    "resumeQueued": "फिर शुरू करना कतार में है: समानांतर रन का स्लॉट खाली होते ही यह शुरू होगा।",
+                    "genericError": "यह रन नियंत्रण लागू नहीं किया जा सका।",
+                    "allDecisions": "इस कार्य के सभी निर्णय देखें"
                 },
-                "attachmentAttachAs": "Attach as",
-                "attachmentRoleInitial": "Input",
-                "attachmentRoleResult": "Result",
+                "attachmentAttachAs": "इस रूप में अटैच करें",
+                "attachmentRoleInitial": "इनपुट",
+                "attachmentRoleResult": "परिणाम",
                 "missionNone": "कोई मिशन नहीं",
                 "missionPlaceholder": "कोई मिशन चुनें…",
                 "missionUpdateError": "मिशन अपडेट करने में विफल",
@@ -2490,8 +2496,8 @@
                 "openMission": "यह मिशन खोलें",
                 "openIdea": "यह विचार खोलें",
                 "openAgent": "यह एजेंट खोलें",
-                "extraRepos": "Also in",
-                "extraReposUpdateError": "Failed to update the extra repositories",
+                "extraRepos": "इनमें भी",
+                "extraReposUpdateError": "अतिरिक्त रिपॉज़िटरी अपडेट करने में विफल",
                 "systemAuthor": "Ever Works"
             },
             "recurring": {
@@ -2630,10 +2636,10 @@
                 "guardRefusalTitle": "An App Work's change guard blocked this branch"
             },
             "gateChip": {
-                "green": "Gate passed",
-                "red": "Gate failed",
-                "skipped": "Gate skipped",
-                "none": "No checks"
+                "green": "गेट पास",
+                "red": "गेट विफल",
+                "skipped": "गेट छोड़ा गया",
+                "none": "कोई जाँच नहीं"
             },
             "decisionConflicts": {
                 "title": "This may re-open {count} settled decision(s)",
@@ -2735,10 +2741,10 @@
                 "approvalCount": "{approved} of {total} approvers signed off"
             },
             "activity": {
-                "section": "Activity",
-                "empty": "No activity recorded for this Task yet.",
-                "viewRuns": "View runs",
-                "truncated": "Showing {shown} of {total} entries"
+                "section": "गतिविधि",
+                "empty": "इस कार्य के लिए अभी तक कोई गतिविधि दर्ज नहीं हुई।",
+                "viewRuns": "रन देखें",
+                "truncated": "{total} में से {shown} प्रविष्टियाँ दिखाई जा रही हैं"
             },
             "templates": {
                 "workflowsSection": "My workflows",
@@ -2751,10 +2757,10 @@
                 "requiresApproval": "Requires approval"
             },
             "extraRepos": {
-                "loading": "Loading repositories…",
-                "loadError": "Could not load your repositories.",
-                "empty": "No repositories in your registry yet.",
-                "emptyLink": "Add one in Settings → Repositories"
+                "loading": "रिपॉज़िटरी लोड हो रही हैं…",
+                "loadError": "आपकी रिपॉज़िटरी लोड नहीं हो सकीं।",
+                "empty": "आपकी रजिस्ट्री में अभी कोई रिपॉज़िटरी नहीं है।",
+                "emptyLink": "सेटिंग्स → रिपॉज़िटरी में एक जोड़ें"
             },
             "proposeUpstream": {
                 "action": "Propose upstream",

@@ -2347,7 +2347,7 @@
                     "previous": "Назад",
                     "next": "Вперёд"
                 },
-                "browseTemplates": "Browse templates"
+                "browseTemplates": "Просмотреть шаблоны"
             },
             "newDialog": {
                 "title": "Создать новую задачу",
@@ -2360,6 +2360,11 @@
                 "labelsPlaceholder": "через запятую",
                 "labelsTooLong": "Метки длиннее {max} символов сокращаются до первых {max}.",
                 "descriptionTooLong": "Для шаблона рабочего процесса описание может содержать не более {max} символов (сейчас {count}). Сократите его.",
+                "dueDate": "Срок выполнения",
+                "startDate": "Дата начала",
+                "estimateMinutes": "Оценка (минуты)",
+                "errorStartAfterDue": "Дата начала не может быть позже срока выполнения.",
+                "errorEstimate": "Оценка должна быть целым числом минут от 0 до 525600.",
                 "labelsHint": "Разделяйте несколько меток запятыми.",
                 "labelsAutoHint": "Формируются из заголовка, пока вы их не измените. Разделяйте несколько меток запятыми.",
                 "organize": "Организация",
@@ -2380,27 +2385,27 @@
                 "createError": "Не удалось создать задачу",
                 "cancel": "Отмена",
                 "create": "Создать",
-                "acceptanceChecks": "Acceptance checks",
-                "acceptanceChecksHint": "Commands that must exit 0 before this Task's agent work can open a pull request. Leave empty to inherit the Work's default checks.",
-                "maxGateAttempts": "Max gate attempts",
-                "maxGateAttemptsInherit": "Inherit from Work",
-                "modeLabel": "What to create",
-                "modeBlank": "Blank task",
-                "modeTemplate": "From template",
-                "template": "Workflow template",
-                "templateOption": "{name} — {steps} steps",
-                "templatesEmpty": "No workflow templates available",
-                "templatesLoadError": "Failed to load workflow templates",
-                "templateRequired": "Pick a workflow template first.",
-                "branchName": "Branch name (optional)",
+                "acceptanceChecks": "Приёмочные проверки",
+                "acceptanceChecksHint": "Команды, которые должны завершиться с кодом 0, прежде чем работа агента над этой Задачей сможет открыть pull request. Оставьте пустым, чтобы унаследовать проверки Work по умолчанию.",
+                "maxGateAttempts": "Макс. число попыток шлюза",
+                "maxGateAttemptsInherit": "Наследовать от Work",
+                "modeLabel": "Что создать",
+                "modeBlank": "Пустая задача",
+                "modeTemplate": "Из шаблона",
+                "template": "Шаблон рабочего процесса",
+                "templateOption": "{name} (шагов: {steps})",
+                "templatesEmpty": "Нет доступных шаблонов рабочих процессов",
+                "templatesLoadError": "Не удалось загрузить шаблоны рабочих процессов",
+                "templateRequired": "Сначала выберите шаблон рабочего процесса.",
+                "branchName": "Имя ветки (необязательно)",
                 "branchNamePlaceholder": "feat/my-feature",
-                "willCreate": "Will create a parent Task plus {steps} sub-tasks:",
-                "stepApproval": "approval",
-                "featureName": "Feature name",
-                "featureDescription": "Feature description",
-                "createFromTemplate": "Create workflow",
-                "extraRepos": "Also work in",
-                "extraReposHint": "Optional. Repositories checked here are checked out next to the Work's repository when the task runs on one of your machines; each one that changes gets its own pull request. The agent's attached repositories are included automatically."
+                "willCreate": "Будут созданы родительская Задача и подзадачи ({steps}):",
+                "stepApproval": "одобрение",
+                "featureName": "Название функции",
+                "featureDescription": "Описание функции",
+                "createFromTemplate": "Создать рабочий процесс",
+                "extraRepos": "Также работать в",
+                "extraReposHint": "Необязательно. Отмеченные здесь репозитории извлекаются рядом с репозиторием Work, когда задача выполняется на одной из ваших машин; каждый изменённый репозиторий получает собственный pull request. Репозитории, прикреплённые к агенту, добавляются автоматически."
             },
             "detail": {
                 "moveTo": "Переместить в",
@@ -2454,32 +2459,33 @@
                     "error": "Не удалось удалить задачу"
                 },
                 "runControls": {
-                    "title": "Run controls",
-                    "liveHint": "This run is live. Send a message to steer it — the agent picks it up between steps.",
-                    "fleetLiveHint": "This run is executing on a fleet node, which cannot take messages mid-run. If the agent needs you it pauses with a question in your Inbox; otherwise let it finish.",
-                    "parkedHint": "This run is parked. Resume it to continue the same session, optionally with a new instruction.",
-                    "waitingForAnswer": "The agent paused this run with a question for you.",
-                    "answerInInbox": "Answer it in the Inbox",
+                    "title": "Управление запуском",
+                    "liveHint": "Этот запуск выполняется. Отправьте сообщение, чтобы направить его: агент прочитает его между шагами.",
+                    "fleetLiveHint": "Этот запуск выполняется на узле Fleet, который не принимает сообщения во время запуска. Если агенту понадобится ваша помощь, он приостановится с вопросом во «Входящих»; в остальных случаях дайте ему завершить работу.",
+                    "parkedHint": "Этот запуск приостановлен. Возобновите его, чтобы продолжить тот же сеанс, при желании с новой инструкцией.",
+                    "waitingForAnswer": "Агент приостановил этот запуск, задав вам вопрос.",
+                    "answerInInbox": "Ответить во «Входящих»",
                     "parkedHintQuestion": "Answer the question in the Inbox to continue on the same branch. Archive the question there if you want to drop this run.",
-                    "steerPlaceholder": "Message the running agent…",
-                    "resumePlaceholder": "Optional instruction to resume with…",
-                    "steer": "Steer",
-                    "interrupt": "Interrupt",
-                    "resume": "Resume",
-                    "attach": "Attach",
-                    "attachHint": "Open this run's live terminal session",
-                    "awaitingInput": "Awaiting input",
-                    "confirmInterrupt": "Ask this agent to stop after its current step? It will finish with a summary of the work done so far.",
-                    "steerInjected": "Message delivered to the running agent.",
-                    "steerNeedsNewRun": "That run already finished, so the message was not delivered. Mention the agent in the conversation to start a new run.",
-                    "interruptRequested": "Interrupt requested — the agent will stop after its current step.",
-                    "resumeDispatched": "Resumed — a new run is picking up the same session.",
-                    "resumeQueued": "Resume queued — it starts as soon as a concurrency slot frees up.",
-                    "genericError": "That run control could not be applied."
+                    "steerPlaceholder": "Сообщение для работающего агента…",
+                    "resumePlaceholder": "Необязательная инструкция для возобновления…",
+                    "steer": "Направить",
+                    "interrupt": "Прервать",
+                    "resume": "Возобновить",
+                    "attach": "Подключиться",
+                    "attachHint": "Открыть терминальный сеанс этого запуска в реальном времени",
+                    "awaitingInput": "Ожидает ввода",
+                    "confirmInterrupt": "Попросить этого агента остановиться после текущего шага? Он завершит работу сводкой того, что уже сделано.",
+                    "steerInjected": "Сообщение доставлено работающему агенту.",
+                    "steerNeedsNewRun": "Этот запуск уже завершился, поэтому сообщение не доставлено. Упомяните агента в обсуждении, чтобы начать новый запуск.",
+                    "interruptRequested": "Запрошено прерывание: агент остановится после текущего шага.",
+                    "resumeDispatched": "Возобновлено: новый запуск продолжает тот же сеанс.",
+                    "resumeQueued": "Возобновление в очереди: оно начнётся, как только освободится слот.",
+                    "genericError": "Не удалось применить это действие к запуску.",
+                    "allDecisions": "Все решения по этой Задаче"
                 },
-                "attachmentAttachAs": "Attach as",
-                "attachmentRoleInitial": "Input",
-                "attachmentRoleResult": "Result",
+                "attachmentAttachAs": "Прикрепить как",
+                "attachmentRoleInitial": "Входные данные",
+                "attachmentRoleResult": "Результат",
                 "missionNone": "Без миссии",
                 "missionPlaceholder": "Выберите Миссию…",
                 "missionUpdateError": "Не удалось обновить Миссию",
@@ -2490,8 +2496,8 @@
                 "openMission": "Открыть эту Миссию",
                 "openIdea": "Открыть эту Идею",
                 "openAgent": "Открыть этого Агента",
-                "extraRepos": "Also in",
-                "extraReposUpdateError": "Failed to update the extra repositories",
+                "extraRepos": "Также в",
+                "extraReposUpdateError": "Не удалось обновить дополнительные репозитории",
                 "systemAuthor": "Ever Works"
             },
             "recurring": {
@@ -2630,10 +2636,10 @@
                 "guardRefusalTitle": "An App Work's change guard blocked this branch"
             },
             "gateChip": {
-                "green": "Gate passed",
-                "red": "Gate failed",
-                "skipped": "Gate skipped",
-                "none": "No checks"
+                "green": "Шлюз пройден",
+                "red": "Шлюз не пройден",
+                "skipped": "Шлюз пропущен",
+                "none": "Нет проверок"
             },
             "decisionConflicts": {
                 "title": "This may re-open {count} settled decision(s)",
@@ -2735,10 +2741,10 @@
                 "approvalCount": "{approved} of {total} approvers signed off"
             },
             "activity": {
-                "section": "Activity",
-                "empty": "No activity recorded for this Task yet.",
-                "viewRuns": "View runs",
-                "truncated": "Showing {shown} of {total} entries"
+                "section": "Активность",
+                "empty": "Для этой Задачи пока не зафиксировано активности.",
+                "viewRuns": "Посмотреть запуски",
+                "truncated": "Показано записей: {shown} из {total}"
             },
             "templates": {
                 "workflowsSection": "My workflows",
@@ -2751,10 +2757,10 @@
                 "requiresApproval": "Requires approval"
             },
             "extraRepos": {
-                "loading": "Loading repositories…",
-                "loadError": "Could not load your repositories.",
-                "empty": "No repositories in your registry yet.",
-                "emptyLink": "Add one in Settings → Repositories"
+                "loading": "Загрузка репозиториев…",
+                "loadError": "Не удалось загрузить ваши репозитории.",
+                "empty": "В вашем реестре пока нет репозиториев.",
+                "emptyLink": "Добавьте его в разделе «Настройки → Репозитории»"
             },
             "proposeUpstream": {
                 "action": "Propose upstream",

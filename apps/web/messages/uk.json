@@ -2347,7 +2347,7 @@
                     "previous": "Назад",
                     "next": "Вперед"
                 },
-                "browseTemplates": "Browse templates"
+                "browseTemplates": "Переглянути шаблони"
             },
             "newDialog": {
                 "title": "Створити нове завдання",
@@ -2360,6 +2360,11 @@
                 "labelsPlaceholder": "розділені комами",
                 "labelsTooLong": "Мітки, довші за {max} символів, скорочуються до перших {max}.",
                 "descriptionTooLong": "Для шаблону робочого процесу опис може містити щонайбільше {max} символів (зараз {count}). Скоротіть його.",
+                "dueDate": "Термін виконання",
+                "startDate": "Дата початку",
+                "estimateMinutes": "Оцінка (хвилини)",
+                "errorStartAfterDue": "Дата початку не може бути пізнішою за термін виконання.",
+                "errorEstimate": "Оцінка має бути цілим числом хвилин від 0 до 525600.",
                 "labelsHint": "Розділяйте кілька міток комами.",
                 "labelsAutoHint": "Формуються із заголовка, доки ви їх не зміните. Розділяйте кілька міток комами.",
                 "organize": "Організація",
@@ -2380,27 +2385,27 @@
                 "createError": "Не вдалося створити завдання",
                 "cancel": "Скасувати",
                 "create": "Створити",
-                "acceptanceChecks": "Acceptance checks",
-                "acceptanceChecksHint": "Commands that must exit 0 before this Task's agent work can open a pull request. Leave empty to inherit the Work's default checks.",
-                "maxGateAttempts": "Max gate attempts",
-                "maxGateAttemptsInherit": "Inherit from Work",
-                "modeLabel": "What to create",
-                "modeBlank": "Blank task",
-                "modeTemplate": "From template",
-                "template": "Workflow template",
-                "templateOption": "{name} — {steps} steps",
-                "templatesEmpty": "No workflow templates available",
-                "templatesLoadError": "Failed to load workflow templates",
-                "templateRequired": "Pick a workflow template first.",
-                "branchName": "Branch name (optional)",
+                "acceptanceChecks": "Приймальні перевірки",
+                "acceptanceChecksHint": "Команди, які мають завершитися з кодом 0, перш ніж робота агента над цим Завданням зможе відкрити pull request. Залиште порожнім, щоб успадкувати типові перевірки Work.",
+                "maxGateAttempts": "Максимум спроб шлюзу",
+                "maxGateAttemptsInherit": "Успадкувати від Work",
+                "modeLabel": "Що створити",
+                "modeBlank": "Порожнє завдання",
+                "modeTemplate": "Із шаблону",
+                "template": "Шаблон робочого процесу",
+                "templateOption": "{name} (кроків: {steps})",
+                "templatesEmpty": "Немає доступних шаблонів робочих процесів",
+                "templatesLoadError": "Не вдалося завантажити шаблони робочих процесів",
+                "templateRequired": "Спочатку виберіть шаблон робочого процесу.",
+                "branchName": "Назва гілки (необов’язково)",
                 "branchNamePlaceholder": "feat/my-feature",
-                "willCreate": "Will create a parent Task plus {steps} sub-tasks:",
-                "stepApproval": "approval",
-                "featureName": "Feature name",
-                "featureDescription": "Feature description",
-                "createFromTemplate": "Create workflow",
-                "extraRepos": "Also work in",
-                "extraReposHint": "Optional. Repositories checked here are checked out next to the Work's repository when the task runs on one of your machines; each one that changes gets its own pull request. The agent's attached repositories are included automatically."
+                "willCreate": "Буде створено батьківське Завдання та підзавдання ({steps}):",
+                "stepApproval": "схвалення",
+                "featureName": "Назва функції",
+                "featureDescription": "Опис функції",
+                "createFromTemplate": "Створити робочий процес",
+                "extraRepos": "Також працювати в",
+                "extraReposHint": "Необов’язково. Позначені тут репозиторії отримуються поруч із репозиторієм Work, коли завдання виконується на одній із ваших машин; кожен змінений репозиторій отримує власний pull request. Репозиторії, прикріплені до агента, додаються автоматично."
             },
             "detail": {
                 "moveTo": "Перемістити до",
@@ -2454,32 +2459,33 @@
                     "error": "Не вдалося видалити завдання"
                 },
                 "runControls": {
-                    "title": "Run controls",
-                    "liveHint": "This run is live. Send a message to steer it — the agent picks it up between steps.",
-                    "fleetLiveHint": "This run is executing on a fleet node, which cannot take messages mid-run. If the agent needs you it pauses with a question in your Inbox; otherwise let it finish.",
-                    "parkedHint": "This run is parked. Resume it to continue the same session, optionally with a new instruction.",
-                    "waitingForAnswer": "The agent paused this run with a question for you.",
-                    "answerInInbox": "Answer it in the Inbox",
+                    "title": "Керування запуском",
+                    "liveHint": "Цей запуск виконується. Надішліть повідомлення, щоб скерувати його: агент прочитає його між кроками.",
+                    "fleetLiveHint": "Цей запуск виконується на вузлі Fleet, який не приймає повідомлень під час запуску. Якщо агентові знадобиться ваша допомога, він призупиниться з питанням у «Вхідних»; інакше дайте йому завершити роботу.",
+                    "parkedHint": "Цей запуск призупинено. Відновіть його, щоб продовжити той самий сеанс, за бажання з новою інструкцією.",
+                    "waitingForAnswer": "Агент призупинив цей запуск і поставив вам питання.",
+                    "answerInInbox": "Відповісти у «Вхідних»",
                     "parkedHintQuestion": "Answer the question in the Inbox to continue on the same branch. Archive the question there if you want to drop this run.",
-                    "steerPlaceholder": "Message the running agent…",
-                    "resumePlaceholder": "Optional instruction to resume with…",
-                    "steer": "Steer",
-                    "interrupt": "Interrupt",
-                    "resume": "Resume",
-                    "attach": "Attach",
-                    "attachHint": "Open this run's live terminal session",
-                    "awaitingInput": "Awaiting input",
-                    "confirmInterrupt": "Ask this agent to stop after its current step? It will finish with a summary of the work done so far.",
-                    "steerInjected": "Message delivered to the running agent.",
-                    "steerNeedsNewRun": "That run already finished, so the message was not delivered. Mention the agent in the conversation to start a new run.",
-                    "interruptRequested": "Interrupt requested — the agent will stop after its current step.",
-                    "resumeDispatched": "Resumed — a new run is picking up the same session.",
-                    "resumeQueued": "Resume queued — it starts as soon as a concurrency slot frees up.",
-                    "genericError": "That run control could not be applied."
+                    "steerPlaceholder": "Повідомлення для агента, що працює…",
+                    "resumePlaceholder": "Необов’язкова інструкція для відновлення…",
+                    "steer": "Скерувати",
+                    "interrupt": "Перервати",
+                    "resume": "Відновити",
+                    "attach": "Підключитися",
+                    "attachHint": "Відкрити термінальний сеанс цього запуску в реальному часі",
+                    "awaitingInput": "Очікує введення",
+                    "confirmInterrupt": "Попросити цього агента зупинитися після поточного кроку? Він завершить роботу підсумком уже виконаного.",
+                    "steerInjected": "Повідомлення доставлено агентові, що працює.",
+                    "steerNeedsNewRun": "Цей запуск уже завершився, тому повідомлення не доставлено. Згадайте агента в бесіді, щоб почати новий запуск.",
+                    "interruptRequested": "Переривання запитано: агент зупиниться після поточного кроку.",
+                    "resumeDispatched": "Відновлено: новий запуск продовжує той самий сеанс.",
+                    "resumeQueued": "Відновлення в черзі: воно почнеться, щойно звільниться місце.",
+                    "genericError": "Не вдалося застосувати цю дію до запуску.",
+                    "allDecisions": "Усі рішення щодо цього Завдання"
                 },
-                "attachmentAttachAs": "Attach as",
-                "attachmentRoleInitial": "Input",
-                "attachmentRoleResult": "Result",
+                "attachmentAttachAs": "Прикріпити як",
+                "attachmentRoleInitial": "Вхідні дані",
+                "attachmentRoleResult": "Результат",
                 "missionNone": "Без місії",
                 "missionPlaceholder": "Виберіть Місію…",
                 "missionUpdateError": "Не вдалося оновити Місію",
@@ -2490,8 +2496,8 @@
                 "openMission": "Відкрити цю Місію",
                 "openIdea": "Відкрити цю Ідею",
                 "openAgent": "Відкрити цього Агента",
-                "extraRepos": "Also in",
-                "extraReposUpdateError": "Failed to update the extra repositories",
+                "extraRepos": "Також у",
+                "extraReposUpdateError": "Не вдалося оновити додаткові репозиторії",
                 "systemAuthor": "Ever Works"
             },
             "recurring": {
@@ -2630,10 +2636,10 @@
                 "guardRefusalTitle": "An App Work's change guard blocked this branch"
             },
             "gateChip": {
-                "green": "Gate passed",
-                "red": "Gate failed",
-                "skipped": "Gate skipped",
-                "none": "No checks"
+                "green": "Шлюз пройдено",
+                "red": "Шлюз не пройдено",
+                "skipped": "Шлюз пропущено",
+                "none": "Немає перевірок"
             },
             "decisionConflicts": {
                 "title": "This may re-open {count} settled decision(s)",
@@ -2735,10 +2741,10 @@
                 "approvalCount": "{approved} of {total} approvers signed off"
             },
             "activity": {
-                "section": "Activity",
-                "empty": "No activity recorded for this Task yet.",
-                "viewRuns": "View runs",
-                "truncated": "Showing {shown} of {total} entries"
+                "section": "Активність",
+                "empty": "Для цього Завдання ще не зафіксовано активності.",
+                "viewRuns": "Переглянути запуски",
+                "truncated": "Показано записів: {shown} з {total}"
             },
             "templates": {
                 "workflowsSection": "My workflows",
@@ -2751,10 +2757,10 @@
                 "requiresApproval": "Requires approval"
             },
             "extraRepos": {
-                "loading": "Loading repositories…",
-                "loadError": "Could not load your repositories.",
-                "empty": "No repositories in your registry yet.",
-                "emptyLink": "Add one in Settings → Repositories"
+                "loading": "Завантаження репозиторіїв…",
+                "loadError": "Не вдалося завантажити ваші репозиторії.",
+                "empty": "У вашому реєстрі ще немає репозиторіїв.",
+                "emptyLink": "Додайте його в розділі «Налаштування → Репозиторії»"
             },
             "proposeUpstream": {
                 "action": "Propose upstream",

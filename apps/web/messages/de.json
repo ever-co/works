@@ -2378,7 +2378,7 @@
                     "previous": "Zurück",
                     "next": "Weiter"
                 },
-                "browseTemplates": "Browse templates"
+                "browseTemplates": "Vorlagen durchsuchen"
             },
             "newDialog": {
                 "title": "Neue Aufgabe erstellen",
@@ -2391,6 +2391,11 @@
                 "labelsPlaceholder": "durch Komma getrennt",
                 "labelsTooLong": "Labels mit mehr als {max} Zeichen werden auf die ersten {max} gekürzt.",
                 "descriptionTooLong": "Mit einer Workflow-Vorlage darf die Beschreibung höchstens {max} Zeichen lang sein (derzeit {count}). Kürze sie.",
+                "dueDate": "Fälligkeitsdatum",
+                "startDate": "Startdatum",
+                "estimateMinutes": "Schätzung (Minuten)",
+                "errorStartAfterDue": "Das Startdatum darf nicht nach dem Fälligkeitsdatum liegen.",
+                "errorEstimate": "Die Schätzung muss eine ganze Zahl an Minuten zwischen 0 und 525600 sein.",
                 "labelsHint": "Trennen Sie mehrere Labels durch Kommas.",
                 "labelsAutoHint": "Wird aus dem Titel abgeleitet, bis Sie sie bearbeiten. Trennen Sie mehrere Labels durch Kommas.",
                 "organize": "Organisieren",
@@ -2411,27 +2416,27 @@
                 "createError": "Aufgabe konnte nicht erstellt werden",
                 "cancel": "Abbrechen",
                 "create": "Erstellen",
-                "acceptanceChecks": "Acceptance checks",
-                "acceptanceChecksHint": "Commands that must exit 0 before this Task's agent work can open a pull request. Leave empty to inherit the Work's default checks.",
-                "maxGateAttempts": "Max gate attempts",
-                "maxGateAttemptsInherit": "Inherit from Work",
-                "modeLabel": "What to create",
-                "modeBlank": "Blank task",
-                "modeTemplate": "From template",
-                "template": "Workflow template",
-                "templateOption": "{name} — {steps} steps",
-                "templatesEmpty": "No workflow templates available",
-                "templatesLoadError": "Failed to load workflow templates",
-                "templateRequired": "Pick a workflow template first.",
-                "branchName": "Branch name (optional)",
+                "acceptanceChecks": "Abnahmeprüfungen",
+                "acceptanceChecksHint": "Befehle, die mit dem Exit-Code 0 enden müssen, bevor die Agentenarbeit dieser Aufgabe einen Pull Request öffnen kann. Lassen Sie das Feld leer, um die Standardprüfungen des Works zu erben.",
+                "maxGateAttempts": "Max. Gate-Versuche",
+                "maxGateAttemptsInherit": "Vom Work erben",
+                "modeLabel": "Was erstellt werden soll",
+                "modeBlank": "Leere Aufgabe",
+                "modeTemplate": "Aus Vorlage",
+                "template": "Workflow-Vorlage",
+                "templateOption": "{name}: {steps} Schritte",
+                "templatesEmpty": "Keine Workflow-Vorlagen verfügbar",
+                "templatesLoadError": "Workflow-Vorlagen konnten nicht geladen werden",
+                "templateRequired": "Wählen Sie zuerst eine Workflow-Vorlage.",
+                "branchName": "Branch-Name (optional)",
                 "branchNamePlaceholder": "feat/my-feature",
-                "willCreate": "Will create a parent Task plus {steps} sub-tasks:",
-                "stepApproval": "approval",
-                "featureName": "Feature name",
-                "featureDescription": "Feature description",
-                "createFromTemplate": "Create workflow",
-                "extraRepos": "Also work in",
-                "extraReposHint": "Optional. Repositories checked here are checked out next to the Work's repository when the task runs on one of your machines; each one that changes gets its own pull request. The agent's attached repositories are included automatically."
+                "willCreate": "Erstellt eine übergeordnete Aufgabe und {steps} Unteraufgaben:",
+                "stepApproval": "Genehmigung",
+                "featureName": "Feature-Name",
+                "featureDescription": "Feature-Beschreibung",
+                "createFromTemplate": "Workflow erstellen",
+                "extraRepos": "Zusätzlich arbeiten in",
+                "extraReposHint": "Optional. Hier ausgewählte Repositorys werden neben dem Repository des Works ausgecheckt, wenn die Aufgabe auf einem Ihrer Geräte läuft; jedes geänderte Repository erhält einen eigenen Pull Request. Die angehängten Repositorys des Agenten werden automatisch einbezogen."
             },
             "detail": {
                 "moveTo": "Verschieben nach",
@@ -2485,32 +2490,33 @@
                     "error": "Aufgabe konnte nicht gelöscht werden"
                 },
                 "runControls": {
-                    "title": "Run controls",
-                    "liveHint": "This run is live. Send a message to steer it — the agent picks it up between steps.",
-                    "fleetLiveHint": "This run is executing on a fleet node, which cannot take messages mid-run. If the agent needs you it pauses with a question in your Inbox; otherwise let it finish.",
-                    "parkedHint": "This run is parked. Resume it to continue the same session, optionally with a new instruction.",
-                    "waitingForAnswer": "The agent paused this run with a question for you.",
-                    "answerInInbox": "Answer it in the Inbox",
+                    "title": "Ausführungssteuerung",
+                    "liveHint": "Diese Ausführung läuft. Senden Sie eine Nachricht, um sie zu steuern: Der Agent nimmt sie zwischen zwei Schritten auf.",
+                    "fleetLiveHint": "Diese Ausführung läuft auf einem Fleet-Node, der während der Ausführung keine Nachrichten annehmen kann. Wenn der Agent Sie braucht, hält er mit einer Frage in Ihrem Posteingang an; andernfalls lassen Sie sie zu Ende laufen.",
+                    "parkedHint": "Diese Ausführung ist angehalten. Setzen Sie sie fort, um dieselbe Sitzung weiterzuführen, optional mit einer neuen Anweisung.",
+                    "waitingForAnswer": "Der Agent hat diese Ausführung mit einer Frage an Sie angehalten.",
+                    "answerInInbox": "Im Posteingang beantworten",
                     "parkedHintQuestion": "Answer the question in the Inbox to continue on the same branch. Archive the question there if you want to drop this run.",
-                    "steerPlaceholder": "Message the running agent…",
-                    "resumePlaceholder": "Optional instruction to resume with…",
-                    "steer": "Steer",
-                    "interrupt": "Interrupt",
-                    "resume": "Resume",
-                    "attach": "Attach",
-                    "attachHint": "Open this run's live terminal session",
-                    "awaitingInput": "Awaiting input",
-                    "confirmInterrupt": "Ask this agent to stop after its current step? It will finish with a summary of the work done so far.",
-                    "steerInjected": "Message delivered to the running agent.",
-                    "steerNeedsNewRun": "That run already finished, so the message was not delivered. Mention the agent in the conversation to start a new run.",
-                    "interruptRequested": "Interrupt requested — the agent will stop after its current step.",
-                    "resumeDispatched": "Resumed — a new run is picking up the same session.",
-                    "resumeQueued": "Resume queued — it starts as soon as a concurrency slot frees up.",
-                    "genericError": "That run control could not be applied."
+                    "steerPlaceholder": "Nachricht an den laufenden Agenten…",
+                    "resumePlaceholder": "Optionale Anweisung für die Fortsetzung…",
+                    "steer": "Steuern",
+                    "interrupt": "Unterbrechen",
+                    "resume": "Fortsetzen",
+                    "attach": "Verbinden",
+                    "attachHint": "Live-Terminalsitzung dieser Ausführung öffnen",
+                    "awaitingInput": "Wartet auf Antwort",
+                    "confirmInterrupt": "Diesen Agenten bitten, nach seinem aktuellen Schritt anzuhalten? Er schließt mit einer Zusammenfassung der bisher erledigten Arbeit ab.",
+                    "steerInjected": "Nachricht an den laufenden Agenten zugestellt.",
+                    "steerNeedsNewRun": "Diese Ausführung ist bereits beendet, daher wurde die Nachricht nicht zugestellt. Erwähnen Sie den Agenten im Gespräch, um eine neue Ausführung zu starten.",
+                    "interruptRequested": "Unterbrechung angefordert: Der Agent hält nach seinem aktuellen Schritt an.",
+                    "resumeDispatched": "Fortgesetzt: Eine neue Ausführung übernimmt dieselbe Sitzung.",
+                    "resumeQueued": "Fortsetzung in der Warteschlange: Sie startet, sobald ein Platz für parallele Ausführungen frei wird.",
+                    "genericError": "Diese Ausführungssteuerung konnte nicht angewendet werden.",
+                    "allDecisions": "Alle Entscheidungen zu dieser Aufgabe anzeigen"
                 },
-                "attachmentAttachAs": "Attach as",
-                "attachmentRoleInitial": "Input",
-                "attachmentRoleResult": "Result",
+                "attachmentAttachAs": "Anhängen als",
+                "attachmentRoleInitial": "Eingabe",
+                "attachmentRoleResult": "Ergebnis",
                 "missionNone": "Keine Mission",
                 "missionPlaceholder": "Mission auswählen…",
                 "missionUpdateError": "Mission konnte nicht aktualisiert werden",
@@ -2521,8 +2527,8 @@
                 "openMission": "Diese Mission öffnen",
                 "openIdea": "Diese Idee öffnen",
                 "openAgent": "Diesen Agent öffnen",
-                "extraRepos": "Also in",
-                "extraReposUpdateError": "Failed to update the extra repositories",
+                "extraRepos": "Auch in",
+                "extraReposUpdateError": "Die zusätzlichen Repositorys konnten nicht aktualisiert werden",
                 "systemAuthor": "Ever Works"
             },
             "recurring": {
@@ -2661,10 +2667,10 @@
                 "guardRefusalTitle": "An App Work's change guard blocked this branch"
             },
             "gateChip": {
-                "green": "Gate passed",
-                "red": "Gate failed",
-                "skipped": "Gate skipped",
-                "none": "No checks"
+                "green": "Gate bestanden",
+                "red": "Gate nicht bestanden",
+                "skipped": "Gate übersprungen",
+                "none": "Keine Prüfungen"
             },
             "decisionConflicts": {
                 "title": "This may re-open {count} settled decision(s)",
@@ -2766,10 +2772,10 @@
                 "approvalCount": "{approved} of {total} approvers signed off"
             },
             "activity": {
-                "section": "Activity",
-                "empty": "No activity recorded for this Task yet.",
-                "viewRuns": "View runs",
-                "truncated": "Showing {shown} of {total} entries"
+                "section": "Aktivität",
+                "empty": "Für diese Aufgabe wurde noch keine Aktivität erfasst.",
+                "viewRuns": "Ausführungen anzeigen",
+                "truncated": "{shown} von {total} Einträgen angezeigt"
             },
             "templates": {
                 "workflowsSection": "My workflows",
@@ -2782,10 +2788,10 @@
                 "requiresApproval": "Requires approval"
             },
             "extraRepos": {
-                "loading": "Loading repositories…",
-                "loadError": "Could not load your repositories.",
-                "empty": "No repositories in your registry yet.",
-                "emptyLink": "Add one in Settings → Repositories"
+                "loading": "Repositorys werden geladen…",
+                "loadError": "Ihre Repositorys konnten nicht geladen werden.",
+                "empty": "Noch keine Repositorys in Ihrer Registry.",
+                "emptyLink": "Fügen Sie eines unter Einstellungen → Repositorys hinzu"
             },
             "proposeUpstream": {
                 "action": "Propose upstream",

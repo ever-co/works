@@ -2347,7 +2347,7 @@
                     "previous": "Önceki",
                     "next": "Sonraki"
                 },
-                "browseTemplates": "Browse templates"
+                "browseTemplates": "Şablonlara göz at"
             },
             "newDialog": {
                 "title": "Yeni Görev Oluştur",
@@ -2360,6 +2360,11 @@
                 "labelsPlaceholder": "virgülle ayrılmış",
                 "labelsTooLong": "{max} karakterden uzun etiketler ilk {max} karaktere kısaltılır.",
                 "descriptionTooLong": "İş akışı şablonunda açıklama en fazla {max} karakter olabilir (şu an {count}). Kısaltın.",
+                "dueDate": "Bitiş tarihi",
+                "startDate": "Başlangıç tarihi",
+                "estimateMinutes": "Tahmin (dakika)",
+                "errorStartAfterDue": "Başlangıç tarihi bitiş tarihinden sonra olamaz.",
+                "errorEstimate": "Tahmin, 0 ile 525600 arasında tam sayı dakika olmalıdır.",
                 "labelsHint": "Birden fazla etiketi virgülle ayırın.",
                 "labelsAutoHint": "Siz düzenleyene kadar başlıktan türetilir. Birden fazla etiketi virgülle ayırın.",
                 "organize": "Düzenle",
@@ -2380,27 +2385,27 @@
                 "createError": "Görev oluşturulamadı",
                 "cancel": "İptal",
                 "create": "Oluştur",
-                "acceptanceChecks": "Acceptance checks",
-                "acceptanceChecksHint": "Commands that must exit 0 before this Task's agent work can open a pull request. Leave empty to inherit the Work's default checks.",
-                "maxGateAttempts": "Max gate attempts",
-                "maxGateAttemptsInherit": "Inherit from Work",
-                "modeLabel": "What to create",
-                "modeBlank": "Blank task",
-                "modeTemplate": "From template",
-                "template": "Workflow template",
-                "templateOption": "{name} — {steps} steps",
-                "templatesEmpty": "No workflow templates available",
-                "templatesLoadError": "Failed to load workflow templates",
-                "templateRequired": "Pick a workflow template first.",
-                "branchName": "Branch name (optional)",
+                "acceptanceChecks": "Kabul kontrolleri",
+                "acceptanceChecksHint": "Bu Görevdeki ajan çalışmasının pull request açabilmesi için önce 0 koduyla çıkması gereken komutlar. Work’ün varsayılan kontrollerini devralmak için boş bırakın.",
+                "maxGateAttempts": "En fazla kapı denemesi",
+                "maxGateAttemptsInherit": "Work’ten devralınır",
+                "modeLabel": "Ne oluşturulacak",
+                "modeBlank": "Boş görev",
+                "modeTemplate": "Şablondan",
+                "template": "İş akışı şablonu",
+                "templateOption": "{name}: {steps} adım",
+                "templatesEmpty": "Kullanılabilir iş akışı şablonu yok",
+                "templatesLoadError": "İş akışı şablonları yüklenemedi",
+                "templateRequired": "Önce bir iş akışı şablonu seçin.",
+                "branchName": "Dal adı (isteğe bağlı)",
                 "branchNamePlaceholder": "feat/my-feature",
-                "willCreate": "Will create a parent Task plus {steps} sub-tasks:",
-                "stepApproval": "approval",
-                "featureName": "Feature name",
-                "featureDescription": "Feature description",
-                "createFromTemplate": "Create workflow",
-                "extraRepos": "Also work in",
-                "extraReposHint": "Optional. Repositories checked here are checked out next to the Work's repository when the task runs on one of your machines; each one that changes gets its own pull request. The agent's attached repositories are included automatically."
+                "willCreate": "Bir üst Görev ve {steps} alt görev oluşturulacak:",
+                "stepApproval": "onay",
+                "featureName": "Özellik adı",
+                "featureDescription": "Özellik açıklaması",
+                "createFromTemplate": "İş akışı oluştur",
+                "extraRepos": "Ayrıca şurada çalış",
+                "extraReposHint": "İsteğe bağlı. Burada işaretlenen depolar, görev makinelerinizden birinde çalıştığında Work’ün deposunun yanına checkout edilir; değişen her depo kendi pull request’ini alır. Ajana ekli depolar otomatik olarak dahil edilir."
             },
             "detail": {
                 "moveTo": "Taşı",
@@ -2442,7 +2447,7 @@
                 "created": "Oluşturulma",
                 "updated": "Güncellenme",
                 "scopeWork": "İş",
-                "scopeMission": "Mission",
+                "scopeMission": "Misyon",
                 "scopeIdea": "Fikir",
                 "delete": {
                     "action": "Sil",
@@ -2454,32 +2459,33 @@
                     "error": "Görev silinemedi"
                 },
                 "runControls": {
-                    "title": "Run controls",
-                    "liveHint": "This run is live. Send a message to steer it — the agent picks it up between steps.",
-                    "fleetLiveHint": "This run is executing on a fleet node, which cannot take messages mid-run. If the agent needs you it pauses with a question in your Inbox; otherwise let it finish.",
-                    "parkedHint": "This run is parked. Resume it to continue the same session, optionally with a new instruction.",
-                    "waitingForAnswer": "The agent paused this run with a question for you.",
-                    "answerInInbox": "Answer it in the Inbox",
+                    "title": "Çalıştırma denetimleri",
+                    "liveHint": "Bu çalıştırma şu anda canlı. Yönlendirmek için bir mesaj gönderin: ajan bunu adımlar arasında alır.",
+                    "fleetLiveHint": "Bu çalıştırma, çalışma sırasında mesaj alamayan bir Fleet düğümünde yürütülüyor. Ajanın size ihtiyacı olursa Gelen kutunuza bir soru bırakıp duraklar; aksi halde bitmesini bekleyin.",
+                    "parkedHint": "Bu çalıştırma bekletiliyor. Aynı oturuma devam etmek için sürdürün; isterseniz yeni bir talimatla.",
+                    "waitingForAnswer": "Ajan bu çalıştırmayı size bir soruyla duraklattı.",
+                    "answerInInbox": "Gelen kutusunda yanıtlayın",
                     "parkedHintQuestion": "Answer the question in the Inbox to continue on the same branch. Archive the question there if you want to drop this run.",
-                    "steerPlaceholder": "Message the running agent…",
-                    "resumePlaceholder": "Optional instruction to resume with…",
-                    "steer": "Steer",
-                    "interrupt": "Interrupt",
-                    "resume": "Resume",
-                    "attach": "Attach",
-                    "attachHint": "Open this run's live terminal session",
-                    "awaitingInput": "Awaiting input",
-                    "confirmInterrupt": "Ask this agent to stop after its current step? It will finish with a summary of the work done so far.",
-                    "steerInjected": "Message delivered to the running agent.",
-                    "steerNeedsNewRun": "That run already finished, so the message was not delivered. Mention the agent in the conversation to start a new run.",
-                    "interruptRequested": "Interrupt requested — the agent will stop after its current step.",
-                    "resumeDispatched": "Resumed — a new run is picking up the same session.",
-                    "resumeQueued": "Resume queued — it starts as soon as a concurrency slot frees up.",
-                    "genericError": "That run control could not be applied."
+                    "steerPlaceholder": "Çalışan ajana mesaj gönderin…",
+                    "resumePlaceholder": "Sürdürmek için isteğe bağlı talimat…",
+                    "steer": "Yönlendir",
+                    "interrupt": "Yarıda kes",
+                    "resume": "Sürdür",
+                    "attach": "Bağlan",
+                    "attachHint": "Bu çalıştırmanın canlı terminal oturumunu aç",
+                    "awaitingInput": "Girdi bekleniyor",
+                    "confirmInterrupt": "Bu ajandan mevcut adımından sonra durmasını isteyelim mi? Şimdiye kadar yapılan işin bir özetiyle bitirecek.",
+                    "steerInjected": "Mesaj çalışan ajana iletildi.",
+                    "steerNeedsNewRun": "O çalıştırma zaten bitmişti, bu yüzden mesaj iletilmedi. Yeni bir çalıştırma başlatmak için konuşmada ajanı etiketleyin.",
+                    "interruptRequested": "Yarıda kesme istendi: ajan mevcut adımından sonra duracak.",
+                    "resumeDispatched": "Sürdürüldü: yeni bir çalıştırma aynı oturumu devralıyor.",
+                    "resumeQueued": "Sürdürme sıraya alındı: bir eşzamanlılık yuvası boşalır boşalmaz başlayacak.",
+                    "genericError": "Bu çalıştırma denetimi uygulanamadı.",
+                    "allDecisions": "Bu Görevin tüm kararlarını gör"
                 },
-                "attachmentAttachAs": "Attach as",
-                "attachmentRoleInitial": "Input",
-                "attachmentRoleResult": "Result",
+                "attachmentAttachAs": "Şu olarak ekle",
+                "attachmentRoleInitial": "Girdi",
+                "attachmentRoleResult": "Sonuç",
                 "missionNone": "Mission yok",
                 "missionPlaceholder": "Bir Mission seçin…",
                 "missionUpdateError": "Mission güncellenemedi",
@@ -2490,8 +2496,8 @@
                 "openMission": "Bu Mission’ı aç",
                 "openIdea": "Bu Fikri aç",
                 "openAgent": "Bu Ajanı aç",
-                "extraRepos": "Also in",
-                "extraReposUpdateError": "Failed to update the extra repositories",
+                "extraRepos": "Ayrıca şurada",
+                "extraReposUpdateError": "Ek depolar güncellenemedi",
                 "systemAuthor": "Ever Works"
             },
             "recurring": {
@@ -2630,10 +2636,10 @@
                 "guardRefusalTitle": "An App Work's change guard blocked this branch"
             },
             "gateChip": {
-                "green": "Gate passed",
-                "red": "Gate failed",
-                "skipped": "Gate skipped",
-                "none": "No checks"
+                "green": "Kapı geçildi",
+                "red": "Kapı başarısız",
+                "skipped": "Kapı atlandı",
+                "none": "Kontrol yok"
             },
             "decisionConflicts": {
                 "title": "This may re-open {count} settled decision(s)",
@@ -2735,10 +2741,10 @@
                 "approvalCount": "{approved} of {total} approvers signed off"
             },
             "activity": {
-                "section": "Activity",
-                "empty": "No activity recorded for this Task yet.",
-                "viewRuns": "View runs",
-                "truncated": "Showing {shown} of {total} entries"
+                "section": "Aktivite",
+                "empty": "Bu Görev için henüz aktivite kaydedilmedi.",
+                "viewRuns": "Çalıştırmaları görüntüle",
+                "truncated": "{total} girdiden {shown} tanesi gösteriliyor"
             },
             "templates": {
                 "workflowsSection": "My workflows",
@@ -2751,10 +2757,10 @@
                 "requiresApproval": "Requires approval"
             },
             "extraRepos": {
-                "loading": "Loading repositories…",
-                "loadError": "Could not load your repositories.",
-                "empty": "No repositories in your registry yet.",
-                "emptyLink": "Add one in Settings → Repositories"
+                "loading": "Depolar yükleniyor…",
+                "loadError": "Depolarınız yüklenemedi.",
+                "empty": "Kayıt defterinizde henüz depo yok.",
+                "emptyLink": "Ayarlar → Depolar bölümünden bir tane ekleyin"
             },
             "proposeUpstream": {
                 "action": "Propose upstream",
