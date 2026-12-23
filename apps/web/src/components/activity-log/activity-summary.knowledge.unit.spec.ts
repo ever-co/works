@@ -190,6 +190,16 @@ describe('Activity summary of knowledge document rows', () => {
         expect(summaryIn('de', row)).toBe('Archived knowledge document Refund policy');
     });
 
+    it('keeps the stored summary of a row whose title is empty', () => {
+        const row = documentRow('kb_document_archived', 'Archived knowledge document', {
+            ...DOCUMENT,
+            title: '  ',
+            folderId: null,
+        });
+
+        expect(summaryIn('de', row)).toBe('Archived knowledge document');
+    });
+
     it('keeps the stored summary of a kind it has no sentence for', () => {
         const created = documentRow('kb_document_created', 'Created KB document notes.md', {
             ...DOCUMENT,
