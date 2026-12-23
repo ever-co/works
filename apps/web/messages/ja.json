@@ -2830,6 +2830,15 @@
             "scopedSection": {
                 "addExisting": "既存を追加",
                 "newTask": "新しいタスク",
+                "doneOfTotal": "<pair><strong>{done}</strong> / {total}</pair> 完了",
+                "openCount": "{count, plural, other {未完了のタスク # 件}}",
+                "noneYet": "タスクはまだありません",
+                "allComplete": "すべてのタスクが完了",
+                "scopes": {
+                    "workId": "この Work 内",
+                    "missionId": "このミッション内",
+                    "ideaId": "このアイデア内"
+                },
                 "assignTitle": "既存のタスクを追加",
                 "assignSubtitle": "新しく作成する代わりに、バックログからタスクを選びます。",
                 "assignSearchPlaceholder": "タスクを検索…",
@@ -5347,6 +5356,12 @@
                     "worksUpdated": "Works が更新されました",
                     "worksSkipped": "Works がスキップされました",
                     "pluginsImported": "プラグインがインポートされました",
+                    "agentsImported": "エージェントがインポートされました",
+                    "agentsSkipped": "エージェントがスキップされました",
+                    "skillsImported": "スキルがインポートされました",
+                    "skillsSkipped": "スキルがスキップされました",
+                    "tasksImported": "タスクがインポートされました",
+                    "tasksSkipped": "タスクがスキップされました",
                     "warnings": "警告",
                     "errors": "エラー"
                 },
@@ -6367,7 +6382,13 @@
                     "secretRefPlaceholder": "tenant-job-runtime:42a1b8de:trigger:v3",
                     "jsonLabel": "認証情報 JSON (参照用のみ)",
                     "jsonPlaceholder": "{\n    \"token\": \"...\"\n}",
-                    "jsonHelper": "プロバイダーごとのスキーマに基づくフォームは、今後のサブストーリーで追加されます。当面は、providers.md にある JSON の形を自由形式の参考として貼り付けてください。"
+                    "jsonHelper": "プロバイダーごとのスキーマに基づくフォームは、今後のサブストーリーで追加されます。当面は、providers.md にある JSON の形を自由形式の参考として貼り付けてください。",
+                    "noTenantCredentialsTitle": "テナントの認証情報はありません",
+                    "noTenantCredentialsDescription": "このプロバイダーを設定するのは運用者だけです。テナントからの認証情報は受け付けません。",
+                    "noSchema": "プロバイダー <code>{provider}</code> の認証情報フィールドは不明です。運用者しか設定できない可能性があります。",
+                    "required": "必須",
+                    "revealSecret": "シークレットを表示",
+                    "hideSecret": "シークレットを隠す"
                 },
                 "trigger": {
                     "banner": {
@@ -6384,6 +6405,53 @@
                         "projectRefHelper": "Trigger.dev のプロジェクト参照 (例: proj_abc123)。BYO / 上書きでは必須です。",
                         "apiUrlLabel": "API URL (セルフホストのみ)",
                         "apiUrlHelper": "セルフホストインスタンス用に Trigger.dev の API エンドポイントを上書きします。https://api.trigger.dev を使う場合は空欄のままにしてください。"
+                    }
+                },
+                "bullmq": {
+                    "fields": {
+                        "redisUrlLabel": "Redis URL",
+                        "redisUrlHelper": "BullMQ の Redis 接続文字列です。BYO / 上書きでは必須です。",
+                        "queuePrefixLabel": "キューのプレフィックス",
+                        "queuePrefixHelper": "このテナントのキューを分ける Redis キーのプレフィックスです。空欄にすると、テナントから導いた既定値を使います。"
+                    }
+                },
+                "pgboss": {
+                    "fields": {
+                        "connectionStringLabel": "Postgres 接続文字列",
+                        "connectionStringHelper": "pg-boss の接続文字列です。BYO / 上書きでは必須です。",
+                        "schemaLabel": "pg-boss スキーマ",
+                        "schemaHelper": "このテナントのキューを分ける Postgres スキーマです。空欄にすると、インスタンスの既定のスキーマを使います。"
+                    }
+                },
+                "temporal": {
+                    "fields": {
+                        "namespaceLabel": "Temporal namespace",
+                        "namespaceHelper": "このテナントの Temporal namespace です。テナントごとに 1 つあります。",
+                        "addressLabel": "Temporal のアドレス",
+                        "addressHelper": "テナントの Temporal クラスターの gRPC エンドポイントです。",
+                        "tlsCertLabel": "TLS クライアント証明書 (PEM)",
+                        "tlsCertHelper": "テナントのクラスターに接続するための mTLS クライアント証明書です。PEM ブロック全体を貼り付けてください。",
+                        "tlsKeyLabel": "TLS クライアントキー (PEM)",
+                        "tlsKeyHelper": "上の証明書と対になる mTLS クライアントキーです。"
+                    }
+                },
+                "inngest": {
+                    "fields": {
+                        "eventKeyLabel": "Inngest event key",
+                        "eventKeyHelper": "テナントの Inngest プロジェクトにイベントを発行します。ホスト型の Inngest のみ。",
+                        "signingKeyLabel": "Inngest signing key",
+                        "signingKeyHelper": "Inngest から届く webhook リクエストを検証します。ホスト型の Inngest のみ。"
+                    }
+                },
+                "node": {
+                    "providerName": "Fleet ノード",
+                    "fields": {
+                        "apiUrlLabel": "プラットフォームの API URL",
+                        "apiUrlHelper": "ノードが作業を取りに行くアドレスです (例: https://api.ever.works)。ノードは外向きにだけ接続し、マシンのポートは開きません。",
+                        "leaseTtlSecondsLabel": "確保の期間 (秒)",
+                        "leaseTtlSecondsHelper": "ノードがジョブを確保しておける時間です。この時間内に確保を更新する必要があります。ジョブの途中でノードが止まると、この時間の後にジョブがもう一度割り当てられます。",
+                        "requiredCapabilitiesLabel": "必要な機能タグ",
+                        "requiredCapabilitiesHelper": "この作業を引き受けるためにノードが持つべきタグをカンマ区切りで入力します (例: workspace,git)。空欄にすると、登録済みのどのノードでも引き受けられます。"
                     }
                 },
                 "actions": {
@@ -11463,6 +11531,7 @@
                     "tooShort": "{min} 文字以上である必要があります。",
                     "tooLong": "{max} 文字以下である必要があります。",
                     "patternMismatch": "このアプリが求めるパターンに一致しません。",
+                    "patternUnsupported": "このアプリが求めるパターンでは値を確認できません。アプリスペックのパターンを簡単にしてください。",
                     "generatedValueUseRotate": "この値は生成されたものです。置き換えるにはローテーションしてください。",
                     "neverRotateNotAcknowledged": "このアプリでは、この値を決して変更してはならないとされています。ローテーションする前に、理解したことを確認してください。",
                     "rotateConfirmationMismatch": "入力した名前がこの値の名前と一致しません。",
@@ -14064,6 +14133,55 @@
             "project": "プロジェクト",
             "default": "Work"
         },
+        "mergePolicyCard": {
+            "workTitle": "マージポリシー",
+            "workSubtitle": "エージェントが、この Work のために自分で作成したプルリクエストをマージできるかどうかと、その条件を指定します。この Work で設定しない限り、各項目は組織の設定を継承します。",
+            "origin": {
+                "here": "ここで設定済み",
+                "default": "プラットフォームのデフォルト",
+                "tenant": "テナントから継承",
+                "organization": "組織から継承",
+                "work": "Work から継承",
+                "agent": "エージェントから継承"
+            },
+            "reset": "継承された設定に戻す",
+            "fields": {
+                "allowAgentMerge": {
+                    "label": "エージェントによるプルリクエストのマージを許可",
+                    "hint": "プルリクエストの作成は、エージェントの別の権限です。この設定はマージできるかどうかを決めます。"
+                },
+                "requireGreenGate": {
+                    "label": "品質ゲートの合格を必須にする",
+                    "hint": "エージェントがマージするには、実行の受け入れチェックがすべて合格している必要があります。"
+                },
+                "requireHumanApproval": {
+                    "label": "人による承認を必須にする",
+                    "hint": "エージェントが自分の作業を終えても、承認したことにはなりません。人が関わり続けるように、オンのままにしてください。"
+                },
+                "allowedMergeMethods": {
+                    "label": "許可するマージ方法",
+                    "hint": "何も選択しない場合、エージェントによるマージはすべて拒否されます。"
+                },
+                "protectedBranches": {
+                    "label": "保護されたブランチ",
+                    "hint": "1 行に 1 つ入力します。エージェントがこれらのブランチにマージすることはできません（大文字と小文字は区別されません）。"
+                }
+            },
+            "summary": {
+                "loading": "適用中のポリシーを読み込み中…",
+                "notAllowed": "エージェントはここでプルリクエストを作成できますが、マージはできません。",
+                "noMethod": "許可されているマージ方法がないため、エージェントはここではマージできません。",
+                "always": "エージェントは {methods} でマージできます。",
+                "afterGate": "品質ゲートに合格すると、エージェントは {methods} でマージできます。",
+                "afterApproval": "人が承認すると、エージェントは {methods} でマージできます。",
+                "afterGateAndApproval": "品質ゲートに合格し、人が承認すると、エージェントは {methods} でマージできます。"
+            },
+            "saveBranches": "ブランチを保存",
+            "errors": {
+                "loadFailed": "適用中のマージポリシーを読み込めませんでした。",
+                "saveFailed": "マージポリシーを保存できませんでした。"
+            }
+        },
         "meetingsPage": {
             "title": "ミーティング",
             "subtitle": "プラットフォームが記録したすべてのミーティングを新しい順に表示します。文字起こしを添付すると、要約・記憶され、アクティビティフィードに投稿されます。",
@@ -16484,7 +16602,21 @@
                     "warn": "警告",
                     "info": "参考"
                 },
-                "since": "{time}から"
+                "since": "{time}から",
+                "actions": {
+                    "open": "開く",
+                    "answer": "回答する",
+                    "showCommand": "コマンドを表示",
+                    "changeLimits": "上限を変更",
+                    "clearLimit": "上限を今すぐ解除",
+                    "clearLimits": "すべての上限を今すぐ解除",
+                    "start": "起動",
+                    "cancelRun": "ワークフロー実行をキャンセル…",
+                    "powerOn": "電源を入れる…",
+                    "powerOff": "電源を切る…",
+                    "destroy": "破棄…",
+                    "remove": "削除…"
+                }
             },
             "computers": {
                 "heading": "コンピューター",
@@ -17125,6 +17257,11 @@
                 "output": "出力",
                 "fullOutput": "出力全体を開く",
                 "truncated": "中間部分はコンピューターに保存されています"
+            },
+            "neverRuns": {
+                "consent-missing": "実行されません · 管理が有効になっていません。{computer} で `ever-works-node start --manage` を実行してください",
+                "node-removed": "実行されません · コンピューターが削除されました。別のコンピューターに移してください",
+                "node-unsupported": "実行されません · {computer} のノードを更新してください"
             }
         },
         "commands": {

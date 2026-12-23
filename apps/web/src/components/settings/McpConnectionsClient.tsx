@@ -179,8 +179,8 @@ export function McpConnectionsClient({ initial }: Props) {
 
     return (
         <div className="space-y-4">
-            <header className="flex items-center justify-between">
-                <div>
+            <header className="flex flex-wrap items-center justify-between gap-3">
+                <div className="min-w-0 flex-1 basis-60">
                     <h2 className="text-base font-medium text-text dark:text-text-dark">
                         {t('title')}
                     </h2>

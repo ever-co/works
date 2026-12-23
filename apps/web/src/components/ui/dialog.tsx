@@ -126,7 +126,11 @@ interface DialogFooterProps {
 }
 
 export function DialogFooter({ children, className }: DialogFooterProps) {
-    return <div className={cn('flex flex-wrap justify-end gap-3 mt-6', className)}>{children}</div>;
+    return (
+        <div data-dialog-footer className={cn('flex flex-wrap justify-end gap-3 mt-6', className)}>
+            {children}
+        </div>
+    );
 }
 
 interface DialogCloseProps {

@@ -2830,6 +2830,15 @@
             "scopedSection": {
                 "addExisting": "Adicionar existente",
                 "newTask": "Nova Tarefa",
+                "doneOfTotal": "<pair><strong>{done}</strong> / {total}</pair> concluídas",
+                "openCount": "{count, plural, one {# tarefa aberta} other {# tarefas abertas}}",
+                "noneYet": "Ainda não há tarefas",
+                "allComplete": "Todas as tarefas concluídas",
+                "scopes": {
+                    "workId": "neste Work",
+                    "missionId": "nesta Missão",
+                    "ideaId": "nesta Ideia"
+                },
                 "assignTitle": "Adicionar uma Tarefa existente",
                 "assignSubtitle": "Escolha uma Tarefa do seu backlog em vez de criar outra.",
                 "assignSearchPlaceholder": "Pesquisar Tarefas…",
@@ -5347,6 +5356,12 @@
                     "worksUpdated": "Works atualizados",
                     "worksSkipped": "Works ignorados",
                     "pluginsImported": "Plugins importados",
+                    "agentsImported": "Agentes importados",
+                    "agentsSkipped": "Agentes ignorados",
+                    "skillsImported": "Habilidades importadas",
+                    "skillsSkipped": "Habilidades ignoradas",
+                    "tasksImported": "Tarefas importadas",
+                    "tasksSkipped": "Tarefas ignoradas",
                     "warnings": "Avisos",
                     "errors": "Erros"
                 },
@@ -6367,7 +6382,13 @@
                     "secretRefPlaceholder": "tenant-job-runtime:42a1b8de:trigger:v3",
                     "jsonLabel": "JSON das credenciais (apenas informativo)",
                     "jsonPlaceholder": "{\n    \"token\": \"...\"\n}",
-                    "jsonHelper": "Formulários por provedor baseados em schema chegarão em uma sub-história futura. Por enquanto, cole o formato JSON de providers.md como guia em formato livre."
+                    "jsonHelper": "Formulários por provedor baseados em schema chegarão em uma sub-história futura. Por enquanto, cole o formato JSON de providers.md como guia em formato livre.",
+                    "noTenantCredentialsTitle": "Nenhuma credencial do tenant",
+                    "noTenantCredentialsDescription": "Só o operador configura este provedor: ele não aceita credenciais de um tenant.",
+                    "noSchema": "Nenhum campo de credencial é conhecido para o provedor <code>{provider}</code>. Talvez só o operador consiga configurá-lo.",
+                    "required": "obrigatório",
+                    "revealSecret": "Mostrar o segredo",
+                    "hideSecret": "Ocultar o segredo"
                 },
                 "trigger": {
                     "banner": {
@@ -6384,6 +6405,53 @@
                         "projectRefHelper": "Referência do projeto do Trigger.dev (ex.: proj_abc123). Obrigatória para BYO / Substituir.",
                         "apiUrlLabel": "URL da API (somente auto-hospedado)",
                         "apiUrlHelper": "Substitui o endpoint da API do Trigger.dev para uma instância auto-hospedada. Deixe em branco para usar https://api.trigger.dev."
+                    }
+                },
+                "bullmq": {
+                    "fields": {
+                        "redisUrlLabel": "Redis URL",
+                        "redisUrlHelper": "String de conexão do Redis para o BullMQ. Obrigatória para BYO / Substituir.",
+                        "queuePrefixLabel": "Prefixo das filas",
+                        "queuePrefixHelper": "Prefixo das chaves do Redis que separa as filas deste tenant. Deixe em branco para usar um padrão derivado do tenant."
+                    }
+                },
+                "pgboss": {
+                    "fields": {
+                        "connectionStringLabel": "String de conexão do Postgres",
+                        "connectionStringHelper": "String de conexão do pg-boss. Obrigatória para BYO / Substituir.",
+                        "schemaLabel": "Schema do pg-boss",
+                        "schemaHelper": "Schema do Postgres que separa as filas deste tenant. Deixe em branco para usar o schema padrão da instância."
+                    }
+                },
+                "temporal": {
+                    "fields": {
+                        "namespaceLabel": "Temporal namespace",
+                        "namespaceHelper": "Namespace do Temporal deste tenant: cada tenant tem o seu.",
+                        "addressLabel": "Endereço do Temporal",
+                        "addressHelper": "Endpoint gRPC do cluster do Temporal do tenant.",
+                        "tlsCertLabel": "Certificado de cliente TLS (PEM)",
+                        "tlsCertHelper": "Certificado de cliente mTLS para se conectar ao cluster do tenant. Cole o bloco PEM inteiro.",
+                        "tlsKeyLabel": "Chave de cliente TLS (PEM)",
+                        "tlsKeyHelper": "Chave de cliente mTLS que acompanha o certificado acima."
+                    }
+                },
+                "inngest": {
+                    "fields": {
+                        "eventKeyLabel": "Inngest event key",
+                        "eventKeyHelper": "Publica eventos no projeto do Inngest do tenant. Somente para o Inngest hospedado.",
+                        "signingKeyLabel": "Inngest signing key",
+                        "signingKeyHelper": "Verifica as requisições de webhook que o Inngest envia. Somente para o Inngest hospedado."
+                    }
+                },
+                "node": {
+                    "providerName": "Nós do Fleet",
+                    "fields": {
+                        "apiUrlLabel": "URL da API da plataforma",
+                        "apiUrlHelper": "Endereço em que os nós pedem trabalho, por exemplo https://api.ever.works. Os nós só se conectam para fora: nenhuma porta é aberta na máquina.",
+                        "leaseTtlSecondsLabel": "Duração da reserva (segundos)",
+                        "leaseTtlSecondsHelper": "Por quanto tempo um nó segura um job antes de precisar renovar a reserva. Se um nó parar no meio de um job, o job é oferecido de novo depois desse tempo.",
+                        "requiredCapabilitiesLabel": "Tags de capacidade obrigatórias",
+                        "requiredCapabilitiesHelper": "Tags separadas por vírgulas que um nó precisa ter para assumir este trabalho, por exemplo workspace,git. Deixe em branco para permitir qualquer nó registrado."
                     }
                 },
                 "actions": {
@@ -11463,6 +11531,7 @@
                     "tooShort": "Deve ter pelo menos {min} caracteres.",
                     "tooLong": "Deve ter no máximo {max} caracteres.",
                     "patternMismatch": "Isso não corresponde ao padrão que este aplicativo exige.",
+                    "patternUnsupported": "O padrão que este aplicativo exige não pode ser usado para verificar o valor. Simplifique o padrão na especificação do App.",
                     "generatedValueUseRotate": "Este valor é gerado. Faça a rotação para substituí-lo.",
                     "neverRotateNotAcknowledged": "Este aplicativo informa que este valor nunca deve mudar. Confirme que você entende antes de fazer a rotação.",
                     "rotateConfirmationMismatch": "O nome digitado não corresponde ao nome deste valor.",
@@ -14064,6 +14133,55 @@
             "project": "Projeto",
             "default": "Work"
         },
+        "mergePolicyCard": {
+            "workTitle": "Política de merge",
+            "workSubtitle": "Define se os agentes podem fazer merge dos pull requests que abrem para este Work e em quais condições. Cada campo herda o valor da organização, a menos que este Work o defina.",
+            "origin": {
+                "here": "Definido aqui",
+                "default": "Padrão da plataforma",
+                "tenant": "Herdado da conta",
+                "organization": "Herdado da organização",
+                "work": "Herdado do Work",
+                "agent": "Herdado do agente"
+            },
+            "reset": "Redefinir para o valor herdado",
+            "fields": {
+                "allowAgentMerge": {
+                    "label": "Os agentes podem fazer merge de pull requests",
+                    "hint": "Abrir um pull request é uma permissão separada do agente. Esta configuração controla o merge."
+                },
+                "requireGreenGate": {
+                    "label": "Exigir aprovação no portão de qualidade",
+                    "hint": "Todas as verificações de aceitação da execução precisam passar antes que um agente possa fazer merge."
+                },
+                "requireHumanApproval": {
+                    "label": "Exigir a aprovação de uma pessoa",
+                    "hint": "Um agente concluir o próprio trabalho não é uma aprovação. Deixe isto ativado para manter uma pessoa envolvida."
+                },
+                "allowedMergeMethods": {
+                    "label": "Métodos de merge permitidos",
+                    "hint": "Se nenhum for selecionado, todo merge feito por agentes é recusado."
+                },
+                "protectedBranches": {
+                    "label": "Branches protegidas",
+                    "hint": "Uma por linha. Os agentes nunca podem fazer merge nestas branches (sem diferenciar maiúsculas de minúsculas)."
+                }
+            },
+            "summary": {
+                "loading": "Carregando a política em vigor…",
+                "notAllowed": "Os agentes podem abrir pull requests aqui, mas não podem fazer merge deles.",
+                "noMethod": "Nenhum método de merge é permitido, então os agentes não podem fazer merge aqui.",
+                "always": "Os agentes podem fazer merge com {methods}.",
+                "afterGate": "Os agentes podem fazer merge com {methods} quando o portão de qualidade for aprovado.",
+                "afterApproval": "Os agentes podem fazer merge com {methods} quando uma pessoa tiver aprovado.",
+                "afterGateAndApproval": "Os agentes podem fazer merge com {methods} quando o portão de qualidade for aprovado e uma pessoa tiver aprovado."
+            },
+            "saveBranches": "Salvar branches",
+            "errors": {
+                "loadFailed": "Não foi possível carregar a política de merge em vigor.",
+                "saveFailed": "Não foi possível salvar a política de merge."
+            }
+        },
         "meetingsPage": {
             "title": "Reuniões",
             "subtitle": "Todas as reuniões que a plataforma registrou, da mais recente para a mais antiga. Anexe uma transcrição e ela será resumida, memorizada e publicada no seu feed de atividades.",
@@ -16484,7 +16602,21 @@
                     "warn": "Aviso",
                     "info": "Observação"
                 },
-                "since": "começou {time}"
+                "since": "começou {time}",
+                "actions": {
+                    "open": "Abrir",
+                    "answer": "Responder",
+                    "showCommand": "Mostrar comando",
+                    "changeLimits": "Alterar limites",
+                    "clearLimit": "Limpar o limite agora",
+                    "clearLimits": "Limpar os limites agora",
+                    "start": "Iniciar",
+                    "cancelRun": "Cancelar execução do fluxo de trabalho…",
+                    "powerOn": "Ligar…",
+                    "powerOff": "Desligar…",
+                    "destroy": "Destruir…",
+                    "remove": "Remover…"
+                }
             },
             "computers": {
                 "heading": "Computadores",
@@ -17125,6 +17257,11 @@
                 "output": "saída",
                 "fullOutput": "Abrir saída completa",
                 "truncated": "o meio fica guardado no computador"
+            },
+            "neverRuns": {
+                "consent-missing": "NUNCA EXECUTA · o gerenciamento está desativado: execute `ever-works-node start --manage` no computador {computer}",
+                "node-removed": "NUNCA EXECUTA · o computador foi removido: mova o agendamento para outro computador",
+                "node-unsupported": "NUNCA EXECUTA · atualize o nó no computador {computer}"
             }
         },
         "commands": {

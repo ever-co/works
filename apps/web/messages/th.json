@@ -2830,6 +2830,15 @@
             "scopedSection": {
                 "addExisting": "เพิ่มงานที่มีอยู่",
                 "newTask": "งานใหม่",
+                "doneOfTotal": "<pair><strong>{done}</strong> / {total}</pair> เสร็จสิ้น",
+                "openCount": "{count, plural, other {งานที่เปิดอยู่ # งาน}}",
+                "noneYet": "ยังไม่มีงาน",
+                "allComplete": "งานทั้งหมดเสร็จสิ้นแล้ว",
+                "scopes": {
+                    "workId": "ใน Work นี้",
+                    "missionId": "ในภารกิจนี้",
+                    "ideaId": "ในไอเดียนี้"
+                },
                 "assignTitle": "เพิ่มงานที่มีอยู่",
                 "assignSubtitle": "เลือกงานจากงานที่รอดำเนินการของคุณ แทนการสร้างงานใหม่",
                 "assignSearchPlaceholder": "ค้นหางาน…",
@@ -5347,6 +5356,12 @@
                     "worksUpdated": "Works ที่อัปเดต",
                     "worksSkipped": "Works ที่ข้าม",
                     "pluginsImported": "พลักอินที่นำเข้า",
+                    "agentsImported": "เอเจนต์ที่นำเข้า",
+                    "agentsSkipped": "เอเจนต์ที่ข้าม",
+                    "skillsImported": "ทักษะที่นำเข้า",
+                    "skillsSkipped": "ทักษะที่ข้าม",
+                    "tasksImported": "งานที่นำเข้า",
+                    "tasksSkipped": "งานที่ข้าม",
                     "warnings": "คำเตือน",
                     "errors": "ข้อผิดพลาด"
                 },
@@ -6367,7 +6382,13 @@
                     "secretRefPlaceholder": "tenant-job-runtime:42a1b8de:trigger:v3",
                     "jsonLabel": "JSON ข้อมูลรับรอง (ใช้อ้างอิงเท่านั้น)",
                     "jsonPlaceholder": "{\n    \"token\": \"...\"\n}",
-                    "jsonHelper": "ฟอร์มตามสคีมาของผู้ให้บริการแต่ละรายจะมาในเรื่องย่อยถัดไป ตอนนี้ให้วางโครงสร้าง JSON จาก providers.md ไว้เป็นข้อมูลอ้างอิงแบบอิสระ"
+                    "jsonHelper": "ฟอร์มตามสคีมาของผู้ให้บริการแต่ละรายจะมาในเรื่องย่อยถัดไป ตอนนี้ให้วางโครงสร้าง JSON จาก providers.md ไว้เป็นข้อมูลอ้างอิงแบบอิสระ",
+                    "noTenantCredentialsTitle": "ไม่มีข้อมูลรับรองจากผู้เช่า",
+                    "noTenantCredentialsDescription": "มีเพียงผู้ดูแลระบบที่ตั้งค่าผู้ให้บริการนี้ได้ ผู้ให้บริการนี้ไม่รับข้อมูลรับรองจากผู้เช่า",
+                    "noSchema": "ไม่รู้จักช่องข้อมูลรับรองของผู้ให้บริการ <code>{provider}</code> อาจมีเพียงผู้ดูแลระบบที่ตั้งค่าได้",
+                    "required": "จำเป็น",
+                    "revealSecret": "แสดงรหัสลับ",
+                    "hideSecret": "ซ่อนรหัสลับ"
                 },
                 "trigger": {
                     "banner": {
@@ -6384,6 +6405,53 @@
                         "projectRefHelper": "รหัสอ้างอิงโปรเจกต์ Trigger.dev (เช่น proj_abc123) จำเป็นสำหรับ BYO / แทนที่",
                         "apiUrlLabel": "API URL (เฉพาะแบบโฮสต์เอง)",
                         "apiUrlHelper": "แทนที่ปลายทาง API ของ Trigger.dev สำหรับอินสแตนซ์แบบโฮสต์เอง เว้นว่างไว้เพื่อใช้ https://api.trigger.dev"
+                    }
+                },
+                "bullmq": {
+                    "fields": {
+                        "redisUrlLabel": "Redis URL",
+                        "redisUrlHelper": "สตริงการเชื่อมต่อ Redis สำหรับ BullMQ จำเป็นสำหรับ BYO / แทนที่",
+                        "queuePrefixLabel": "คำนำหน้าคิว",
+                        "queuePrefixHelper": "คำนำหน้าคีย์ Redis ที่แยกคิวของผู้เช่ารายนี้ออกจากรายอื่น เว้นว่างไว้เพื่อใช้ค่าเริ่มต้นที่สร้างจากผู้เช่า"
+                    }
+                },
+                "pgboss": {
+                    "fields": {
+                        "connectionStringLabel": "สตริงการเชื่อมต่อ Postgres",
+                        "connectionStringHelper": "สตริงการเชื่อมต่อของ pg-boss จำเป็นสำหรับ BYO / แทนที่",
+                        "schemaLabel": "สคีมาของ pg-boss",
+                        "schemaHelper": "สคีมา Postgres ที่แยกคิวของผู้เช่ารายนี้ออกจากรายอื่น เว้นว่างไว้เพื่อใช้สคีมาเริ่มต้นของอินสแตนซ์"
+                    }
+                },
+                "temporal": {
+                    "fields": {
+                        "namespaceLabel": "Temporal namespace",
+                        "namespaceHelper": "namespace ของผู้เช่ารายนี้ใน Temporal ผู้เช่าแต่ละรายมีของตัวเอง",
+                        "addressLabel": "ที่อยู่ Temporal",
+                        "addressHelper": "ปลายทาง gRPC ของคลัสเตอร์ Temporal ของผู้เช่า",
+                        "tlsCertLabel": "ใบรับรองไคลเอ็นต์ TLS (PEM)",
+                        "tlsCertHelper": "ใบรับรองไคลเอ็นต์ mTLS สำหรับเชื่อมต่อกับคลัสเตอร์ของผู้เช่า วางบล็อก PEM ทั้งหมด",
+                        "tlsKeyLabel": "คีย์ไคลเอ็นต์ TLS (PEM)",
+                        "tlsKeyHelper": "คีย์ไคลเอ็นต์ mTLS ที่คู่กับใบรับรองด้านบน"
+                    }
+                },
+                "inngest": {
+                    "fields": {
+                        "eventKeyLabel": "Inngest event key",
+                        "eventKeyHelper": "เผยแพร่อีเวนต์ไปยังโปรเจกต์ Inngest ของผู้เช่า เฉพาะ Inngest แบบโฮสต์",
+                        "signingKeyLabel": "Inngest signing key",
+                        "signingKeyHelper": "ตรวจสอบคำขอ webhook ที่ Inngest ส่งมา เฉพาะ Inngest แบบโฮสต์"
+                    }
+                },
+                "node": {
+                    "providerName": "โหนด Fleet",
+                    "fields": {
+                        "apiUrlLabel": "API URL ของแพลตฟอร์ม",
+                        "apiUrlHelper": "ที่อยู่ที่โหนดใช้ของาน เช่น https://api.ever.works โหนดเชื่อมต่อออกไปข้างนอกเท่านั้น ไม่มีการเปิดพอร์ตบนเครื่อง",
+                        "leaseTtlSecondsLabel": "ระยะเวลาการจอง (วินาที)",
+                        "leaseTtlSecondsHelper": "ระยะเวลาที่โหนดถือจ็อบไว้ก่อนต้องต่ออายุการจอง หากโหนดหยุดระหว่างจ็อบ จ็อบจะถูกเสนอใหม่หลังจากเวลานี้",
+                        "requiredCapabilitiesLabel": "แท็กความสามารถที่จำเป็น",
+                        "requiredCapabilitiesHelper": "แท็กคั่นด้วยจุลภาคที่โหนดต้องมีจึงจะรับงานนี้ได้ เช่น workspace,git เว้นว่างไว้เพื่อให้โหนดที่ลงทะเบียนแล้วรายใดก็ได้รับงาน"
                     }
                 },
                 "actions": {
@@ -11463,6 +11531,7 @@
                     "tooShort": "ต้องมีอย่างน้อย {min} อักขระ",
                     "tooLong": "ต้องมีไม่เกิน {max} อักขระ",
                     "patternMismatch": "ไม่ตรงกับรูปแบบที่แอปนี้กำหนด",
+                    "patternUnsupported": "ไม่สามารถใช้รูปแบบที่แอปนี้กำหนดเพื่อตรวจสอบค่าได้ ลดความซับซ้อนของรูปแบบในสเปก App",
                     "generatedValueUseRotate": "ค่านี้ถูกสร้างขึ้นโดยอัตโนมัติ หมุนเวียนค่าเพื่อแทนที่",
                     "neverRotateNotAcknowledged": "แอปนี้ระบุว่าค่านี้ต้องไม่เปลี่ยนแปลงเลย ยืนยันว่าคุณเข้าใจก่อนหมุนเวียนค่า",
                     "rotateConfirmationMismatch": "ชื่อที่คุณพิมพ์ไม่ตรงกับชื่อของค่านี้",
@@ -14064,6 +14133,55 @@
             "project": "โปรเจกต์",
             "default": "Work"
         },
+        "mergePolicyCard": {
+            "workTitle": "นโยบายการผสาน",
+            "workSubtitle": "กำหนดว่าเอเจนต์จะผสานพูลรีเควสต์ที่ตนเปิดสำหรับ Work นี้ได้หรือไม่ และภายใต้เงื่อนไขใด ทุกช่องจะสืบทอดค่าจากองค์กร เว้นแต่ Work นี้จะกำหนดค่าเอง",
+            "origin": {
+                "here": "กำหนดไว้ที่นี่",
+                "default": "ค่าเริ่มต้นของแพลตฟอร์ม",
+                "tenant": "สืบทอดจากผู้เช่า",
+                "organization": "สืบทอดจากองค์กร",
+                "work": "สืบทอดจาก Work",
+                "agent": "สืบทอดจากเอเจนต์"
+            },
+            "reset": "รีเซ็ตเป็นค่าที่สืบทอด",
+            "fields": {
+                "allowAgentMerge": {
+                    "label": "เอเจนต์ผสานพูลรีเควสต์ได้",
+                    "hint": "การเปิดพูลรีเควสต์เป็นสิทธิ์แยกต่างหากของเอเจนต์ การตั้งค่านี้ควบคุมการผสาน"
+                },
+                "requireGreenGate": {
+                    "label": "ต้องผ่านเกตคุณภาพ",
+                    "hint": "การตรวจสอบเพื่อการยอมรับของการรันต้องผ่านทั้งหมดก่อน เอเจนต์จึงจะผสานได้"
+                },
+                "requireHumanApproval": {
+                    "label": "ต้องมีคนอนุมัติ",
+                    "hint": "การที่เอเจนต์ทำงานของตัวเองเสร็จไม่ถือเป็นการอนุมัติ เปิดการตั้งค่านี้ไว้เพื่อให้มีคนร่วมตัดสินใจเสมอ"
+                },
+                "allowedMergeMethods": {
+                    "label": "วิธีผสานที่อนุญาต",
+                    "hint": "หากไม่ได้เลือกวิธีใดเลย การผสานโดยเอเจนต์จะถูกปฏิเสธทุกครั้ง"
+                },
+                "protectedBranches": {
+                    "label": "Branch ที่ได้รับการป้องกัน",
+                    "hint": "บรรทัดละหนึ่งรายการ เอเจนต์ผสานเข้า branch เหล่านี้ไม่ได้ในทุกกรณี (ไม่แยกตัวพิมพ์เล็กและใหญ่)"
+                }
+            },
+            "summary": {
+                "loading": "กำลังโหลดนโยบายที่มีผลอยู่…",
+                "notAllowed": "เอเจนต์เปิดพูลรีเควสต์ที่นี่ได้ แต่ผสานไม่ได้",
+                "noMethod": "ไม่มีวิธีผสานที่อนุญาต เอเจนต์จึงผสานที่นี่ไม่ได้",
+                "always": "เอเจนต์ผสานด้วย {methods} ได้",
+                "afterGate": "เอเจนต์ผสานด้วย {methods} ได้เมื่อผ่านเกตคุณภาพแล้ว",
+                "afterApproval": "เอเจนต์ผสานด้วย {methods} ได้เมื่อมีคนอนุมัติแล้ว",
+                "afterGateAndApproval": "เอเจนต์ผสานด้วย {methods} ได้เมื่อผ่านเกตคุณภาพและมีคนอนุมัติแล้ว"
+            },
+            "saveBranches": "บันทึก branch",
+            "errors": {
+                "loadFailed": "ไม่สามารถโหลดนโยบายการผสานที่มีผลอยู่ได้",
+                "saveFailed": "ไม่สามารถบันทึกนโยบายการผสานได้"
+            }
+        },
         "meetingsPage": {
             "title": "การประชุม",
             "subtitle": "การประชุมทั้งหมดที่แพลตฟอร์มบันทึกไว้ เรียงจากใหม่ไปเก่า เมื่อแนบข้อความถอดเสียง ระบบจะสรุป จดจำ และโพสต์ลงในฟีดกิจกรรมของคุณ",
@@ -16484,7 +16602,21 @@
                     "warn": "คำเตือน",
                     "info": "หมายเหตุ"
                 },
-                "since": "ตั้งแต่ {time}"
+                "since": "ตั้งแต่ {time}",
+                "actions": {
+                    "open": "เปิด",
+                    "answer": "ตอบ",
+                    "showCommand": "แสดงคำสั่ง",
+                    "changeLimits": "เปลี่ยนขีดจำกัด",
+                    "clearLimit": "ล้างขีดจำกัดตอนนี้",
+                    "clearLimits": "ล้างขีดจำกัดทั้งหมดตอนนี้",
+                    "start": "เริ่ม",
+                    "cancelRun": "ยกเลิกการรันเวิร์กโฟลว์…",
+                    "powerOn": "เปิดเครื่อง…",
+                    "powerOff": "ปิดเครื่อง…",
+                    "destroy": "ทำลาย…",
+                    "remove": "นำออก…"
+                }
             },
             "computers": {
                 "heading": "คอมพิวเตอร์",
@@ -17125,6 +17257,11 @@
                 "output": "เอาต์พุต",
                 "fullOutput": "เปิดเอาต์พุตทั้งหมด",
                 "truncated": "ส่วนกลางเก็บไว้บนคอมพิวเตอร์"
+            },
+            "neverRuns": {
+                "consent-missing": "จะไม่รันเลย · ยังไม่ได้เปิดการจัดการ: รัน `ever-works-node start --manage` บน {computer}",
+                "node-removed": "จะไม่รันเลย · คอมพิวเตอร์ถูกนำออกแล้ว: ย้ายกำหนดเวลาไปยังคอมพิวเตอร์เครื่องอื่น",
+                "node-unsupported": "จะไม่รันเลย · อัปเดตโหนดบน {computer}"
             }
         },
         "commands": {

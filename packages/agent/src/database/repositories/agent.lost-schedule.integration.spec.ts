@@ -169,6 +169,16 @@ describe.each(agentTestDatabaseEngines())('lost heartbeat schedules ($name)', ({
             },
         );
 
+        it('says in its summary how many Agents it gave a slot back to', async () => {
+            await agentWith();
+            await agentWith({ heartbeatCadence: MONTHLY });
+            await agentWith({ heartbeatCadence: NEVER });
+
+            const summary = await dispatcher().dispatchDue(null);
+
+            expect(summary.restoredSchedules).toBe(2);
+        });
+
         it('gives one slot when two sweeps run at the same moment', async () => {
             const agent = await agentWith();
 

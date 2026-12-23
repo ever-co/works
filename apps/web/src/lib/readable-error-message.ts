@@ -8,9 +8,14 @@ const REACT_HIDDEN_ERROR_TEXTS = [
     'An error occurred in the Server Components render.',
 ] as const;
 
-function hasDigest(error: Error): boolean {
+/** The `digest` of a `redirect()` or `notFound()` thrown on the server starts with this. */
+const NEXT_SIGNAL_DIGEST_PREFIX = 'NEXT_';
+
+/** True when the error is Next's own redirect or not-found signal: its text is a code. */
+function isNextSignal(error: Error): boolean {
     const digest = (error as { digest?: unknown }).digest;
-    return typeof digest === 'string' && digest !== '';
+    if (typeof digest !== 'string') return false;
+    return digest.startsWith(NEXT_SIGNAL_DIGEST_PREFIX);
 }
 
 function isReactHiddenErrorText(message: string): boolean {
@@ -18,13 +23,13 @@ function isReactHiddenErrorText(message: string): boolean {
 }
 
 /**
- * True when a production build replaced the error's message: the error carries React's `digest`,
- * or its text is one of React's own. A development build keeps the real message, so this is
- * false there for the same error.
+ * True when the error's text says nothing to the person: a production build replaced it with one
+ * of React's own, or it is Next's redirect or not-found code. A development build keeps the real
+ * message and sets a `digest` too, so a digest alone does not hide anything.
  */
 export function isHiddenServerError(error: unknown): boolean {
     if (!(error instanceof Error)) return false;
-    if (hasDigest(error)) return true;
+    if (isNextSignal(error)) return true;
     return isReactHiddenErrorText(error.message);
 }
 

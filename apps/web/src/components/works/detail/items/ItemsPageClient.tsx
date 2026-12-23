@@ -170,8 +170,8 @@ export function ItemsPageClient({ workId, sourceValidationSettings }: ItemsPageC
     return (
         <ItemsProvider value={itemsContext}>
             <div className="mb-6">
-                <div className="flex items-center justify-between">
-                    <div>
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div className="min-w-0 flex-1 basis-60">
                         <h2 className="text-2xl font-semibold text-text dark:text-text-dark">
                             {t('title')}
                         </h2>
@@ -180,7 +180,7 @@ export function ItemsPageClient({ workId, sourceValidationSettings }: ItemsPageC
                         </p>
                     </div>
                     {activeTab === 'items' && (
-                        <div className="flex items-center gap-2">
+                        <div className="flex flex-wrap items-center gap-2">
                             <ItemsExportButton workId={workId} />
                             {permissions.canEdit && <ItemsImportButton workId={workId} />}
                             {permissions.canEdit && (

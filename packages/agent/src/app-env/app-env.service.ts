@@ -166,7 +166,14 @@ import {
     generateAppEnvValue,
     type AppEnvGeneratedValue,
 } from './generators';
-import { validateAppEnvValue, type AppEnvValidationRefusal } from './validation';
+import {
+    createAppEnvPatternAllowance,
+    isAppEnvPatternError,
+    validateAppEnvValue,
+    type AppEnvValidationOptions,
+    type AppEnvValidationRefusal,
+    type AppEnvValueRules,
+} from './validation';
 // T12's `.env` grammar — the frozen API of `dotenv-parser.ts` (see the block
 // above {@link APP_ENV_SPEC_SOURCE} for what this file does and does not do with
 // it). Its refusals already carry the contract's codes and a line-scoped
@@ -904,6 +911,7 @@ export class AppEnvService {
         let count = totals.count;
         let bytes = totals.bytes;
 
+        const patternAllowance = createAppEnvPatternAllowance();
         for (const entry of snapshot.spec.env ?? []) {
             const generate = entry.generate;
             if (!generate) {
@@ -947,10 +955,11 @@ export class AppEnvService {
                 continue;
             }
 
-            const validationRefused = validationRefusal(
-                validateAppEnvValue(entry.name, generated.value, entry.validate ?? null, {
-                    specHash: snapshot.specHash,
-                }),
+            const validationRefused = valueRefusal(
+                entry.name,
+                generated.value,
+                entry.validate ?? null,
+                { specHash: snapshot.specHash, patternAllowance },
             );
             if (validationRefused) {
                 this.logger.warn(
@@ -1092,6 +1101,7 @@ export class AppEnvService {
         const totals = await this.values.totals(workId);
 
         const operations: ApplyOperation[] = [];
+        const patternAllowance = createAppEnvPatternAllowance();
         const warnings: AppEnvApplyWarning[] = [];
         const undeclaredNames: string[] = [];
         const publicPrefixNames: string[] = [];
@@ -1163,11 +1173,10 @@ export class AppEnvService {
                     }
                 }
 
-                const refusal = validationRefusal(
-                    validateAppEnvValue(name, value, facts?.validate ?? null, {
-                        specHash: snapshot.specHash,
-                    }),
-                );
+                const refusal = valueRefusal(name, value, facts?.validate ?? null, {
+                    specHash: snapshot.specHash,
+                    patternAllowance,
+                });
                 if (refusal) {
                     operations.push({
                         kind: 'result',
@@ -1307,6 +1316,7 @@ export class AppEnvService {
             plan.planRemove(String(name), null, 'reset');
         }
         for (const item of setItems) {
+            await letOtherWorkRun();
             plan.planSet(String(item?.name ?? ''), String(item?.value ?? ''), null, false);
         }
 
@@ -1365,6 +1375,7 @@ export class AppEnvService {
                         });
                         continue;
                     }
+                    await letOtherWorkRun();
                     plan.planSet(item.entry.name, item.entry.value, item.entry.line, true);
                 }
             }
@@ -2090,6 +2101,27 @@ function differs(
  */
 function validationRefusal(result: { readonly ok: boolean }): AppEnvValidationRefusal | null {
     return result.ok === true ? null : (result as AppEnvValidationRefusal);
+}
+
+/** Values are checked one by one; between two of them the process serves its other requests. */
+function letOtherWorkRun(): Promise<void> {
+    return new Promise((resolve) => setImmediate(resolve));
+}
+
+/** Why a value cannot be stored: a rule it breaks, or a pattern no value can be checked with. */
+function valueRefusal(
+    name: string,
+    value: string,
+    rules: AppEnvValueRules | null,
+    options: AppEnvValidationOptions,
+): { readonly code: AppEnvErrorCode; readonly message: string } | null {
+    try {
+        return validationRefusal(validateAppEnvValue(name, value, rules, options));
+    } catch (error) {
+        const isUnsupported = isAppEnvPatternError(error) && error.code === 'patternUnsupported';
+        if (!isUnsupported) throw error;
+        return { code: 'patternUnsupported', message: error.message };
+    }
 }
 
 /**

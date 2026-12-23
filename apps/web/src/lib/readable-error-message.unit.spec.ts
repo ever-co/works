@@ -18,9 +18,22 @@ describe('readableErrorMessage', () => {
         expect(readableErrorMessage(hiddenServerRenderError(), FALLBACK)).toBe(FALLBACK);
     });
 
-    it("gives the page's text for any error that carries a digest", () => {
-        const error = Object.assign(new Error('NEXT_HTTP_ERROR_FALLBACK;404'), { digest: 'x1' });
-        expect(readableErrorMessage(error, FALLBACK)).toBe(FALLBACK);
+    it("keeps the real text a development build hands over with React's digest", () => {
+        const error = Object.assign(new Error('Task has 2 open blocker(s)'), {
+            digest: '2213437392',
+        });
+        expect(readableErrorMessage(error, FALLBACK)).toBe('Task has 2 open blocker(s)');
+    });
+
+    it("gives the page's text for Next's redirect and not-found codes", () => {
+        const notFound = Object.assign(new Error('NEXT_HTTP_ERROR_FALLBACK;404'), {
+            digest: 'NEXT_HTTP_ERROR_FALLBACK;404',
+        });
+        const redirect = Object.assign(new Error('NEXT_REDIRECT'), {
+            digest: 'NEXT_REDIRECT;replace;/en/works;307;',
+        });
+        expect(readableErrorMessage(notFound, FALLBACK)).toBe(FALLBACK);
+        expect(readableErrorMessage(redirect, FALLBACK)).toBe(FALLBACK);
     });
 
     it("gives the page's text for React's text without a digest, or inside another text", () => {
