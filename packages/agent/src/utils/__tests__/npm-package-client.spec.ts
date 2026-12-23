@@ -153,6 +153,36 @@ describe('loadNpmPackageClient', () => {
         );
     });
 
+    it('leaves no trace of a code plugin that is incomplete', async () => {
+        const incomplete = [...pluginFiles(), file(`package/${'a'.repeat(300)}.js`, '')];
+        const registryUrl = await startRegistry(await pack(incomplete));
+        const updateInstallState = jest.fn(async () => null);
+        const plugins = {
+            findByPluginId: jest.fn(async () => null),
+            updateInstallState,
+        } as unknown as PluginRepository;
+        const installDir = path.join(root, 'plugins');
+        const installer = new PluginInstallerService(
+            { distributionMode: 'dynamic', installDir, registryUrl },
+            plugins,
+            null,
+        );
+
+        const installation = installer.install({
+            pluginId: 'demo-plugin',
+            packageName: PACKAGE_NAME,
+            version: VERSION,
+        });
+
+        await expect(installation).rejects.toThrow('The package is incomplete');
+        expect(await filesIn(installDir)).toEqual([]);
+        expect(updateInstallState).toHaveBeenLastCalledWith(
+            'demo-plugin',
+            'error',
+            expect.anything(),
+        );
+    });
+
     it('fetches an Agent Plugins package', async () => {
         const registry = await startRegistry(await pack(pluginFiles()));
         const allowlist = {
@@ -240,6 +270,30 @@ describe('loadNpmPackageClient', () => {
 
             expect(await filesIn(dest)).toEqual(['index.js']);
             expect(await fs.readdir(root)).not.toContain('outside.js');
+        });
+
+        it('fails when a file cannot be written', async () => {
+            const tooLong = `${'a'.repeat(300)}.js`;
+
+            const extraction = unpack([
+                file('package/index.js', ''),
+                file(`package/${tooLong}`, ''),
+            ]);
+
+            await expect(extraction).rejects.toThrow('incomplete: 1 of its files');
+        });
+
+        it('fails when a file of the package is damaged', async () => {
+            const packed = await pack([file('package/index.js', ''), file('package/lost.js', '')]);
+            const archive = gunzipSync(packed);
+            const secondHeader = 512;
+            archive.write('damaged', secondHeader);
+            const registry = await startRegistry(gzipSync(archive));
+            const client = await loadNpmPackageClient();
+
+            const extraction = client.extract(SPEC, await emptyDir(), { registry });
+
+            await expect(extraction).rejects.toThrow('incomplete: 1 of its files');
         });
 
         it('keeps a file with an absolute path inside the folder', async () => {
