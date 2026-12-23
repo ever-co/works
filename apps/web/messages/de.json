@@ -1557,14 +1557,14 @@
                 "appWork": "App Work",
                 "appWorkPlaceholder": "App Work auswählen",
                 "noAppWorks": "Sie haben noch kein App Work. Fügen Sie zuerst eines unter Works hinzu.",
-                "summary": "Jeden Montag 08:00 UTC · bis zu {count} Tasks pro Woche · {amount} pro Ausführung",
-                "backlogNote": "Neue Tasks warten im Backlog auf Ihre Freigabe.",
+                "summary": "Jeden Montag 08:00 UTC · bis zu {count} Aufgaben pro Woche · {amount} pro Ausführung",
+                "backlogNote": "Neue Aufgaben warten im Backlog auf Ihre Freigabe.",
                 "suggestedGoals": "Vorgeschlagene Ziele (als Entwürfe angelegt):",
                 "rules": "Empfohlene App-Regeln: Schemaänderungen werden von einer Person gemergt, PRs mit höchstens {lines} Zeilen",
                 "proposeRules": "Diese Regeln vorschlagen",
                 "proposeNeedsAppWork": "Wählen Sie zuerst ein App Work aus.",
-                "rulesProposed": "Für das App Work wurde ein Task zur Änderung der App-Regeln eröffnet.",
-                "rulesFailed": "Der Task konnte nicht eröffnet werden. Versuchen Sie es erneut.",
+                "rulesProposed": "Für das App Work wurde eine Aufgabe zur Änderung der App-Regeln eröffnet.",
+                "rulesFailed": "Die Aufgabe konnte nicht eröffnet werden. Versuchen Sie es erneut.",
                 "create": "Mission erstellen",
                 "templateUnreadable": "Die Vorlage konnte nicht gelesen werden, daher wurden nur Ihre Eingaben verwendet.",
                 "templatePartial": "Die Mission wurde erstellt, aber ein Teil ihrer Vorlage konnte nicht angewendet werden."
@@ -2935,7 +2935,7 @@
                 "workHint": "Optional. Dateien können nur an Work-bezogene Aufgaben angehängt werden.",
                 "workScopedTask": "Auf einen Work begrenzte Aufgabe",
                 "missionScopedTask": "Auf eine Mission begrenzte Aufgabe",
-                "ideaScopedTask": "Auf eine Idea begrenzte Aufgabe",
+                "ideaScopedTask": "Auf eine Idee begrenzte Aufgabe",
                 "prefillPromptNotice": "Dieses Formular wurde aus einem URL-Link vorausgefüllt. Überprüfe den Inhalt, bevor du die Aufgabe erstellst.",
                 "prefillTemplateNotice": "Aus Vorlage <name>{slug}</name> vorausgefüllt. Überprüfe den Inhalt, bevor du die Aufgabe erstellst.",
                 "priorityP0": "P0 — dringend",
@@ -3501,37 +3501,37 @@
             "title": "Fähigkeiten",
             "subtitle": "Wiederverwendbare, versionierte Anweisungen, die Agenten bei Bedarf in einen Lauf einbinden können.",
             "tabs": {
-                "label": "Skill-Bereiche",
+                "label": "Fähigkeiten-Bereiche",
                 "installed": "Installiert",
                 "available": "Verfügbar",
                 "custom": "Benutzerdefiniert"
             },
             "search": {
-                "label": "Skills suchen",
-                "placeholder": "Skills nach Titel, Slug oder Beschreibung suchen",
+                "label": "Fähigkeiten suchen",
+                "placeholder": "Fähigkeiten nach Titel, Slug oder Beschreibung suchen",
                 "submit": "Suchen",
                 "clear": "Löschen"
             },
             "errors": {
-                "installed": "Installierte Skills konnten nicht geladen werden. Versuchen Sie, die Seite zu aktualisieren.",
-                "catalog": "Der Skills-Katalog konnte nicht geladen werden. Installierte und benutzerdefinierte Skills sind weiterhin verfügbar."
+                "installed": "Installierte Fähigkeiten konnten nicht geladen werden. Versuchen Sie, die Seite zu aktualisieren.",
+                "catalog": "Der Fähigkeiten-Katalog konnte nicht geladen werden. Installierte und benutzerdefinierte Fähigkeiten sind weiterhin verfügbar."
             },
             "empty": {
                 "title": "Noch keine Fähigkeiten.",
                 "subtitle": "Installieren Sie eine aus dem Katalog oder erstellen Sie eine benutzerdefinierte Fähigkeit für Ihren Arbeitsbereich."
             },
             "catalog": {
-                "emptyTitle": "Keine Katalog-Skills verfügbar.",
-                "emptySubtitle": "Aktivieren Sie ein Skills-Provider-Plugin oder passen Sie die Suche an.",
+                "emptyTitle": "Keine Fähigkeiten im Katalog verfügbar.",
+                "emptySubtitle": "Aktivieren Sie ein Plugin, das Fähigkeiten bereitstellt, oder passen Sie die Suche an.",
                 "install": "Installieren",
                 "installing": "Wird installiert...",
                 "installed": "Installiert",
                 "installFailed": "Installation fehlgeschlagen"
             },
             "custom": {
-                "summary": "{count, plural, =0 {Noch keine manuell erstellten Skills.} =1 {1 manuell erstellter Skill.} other {# manuell erstellte Skills.}}",
-                "new": "Neuer Skill",
-                "formTitle": "Neuer benutzerdefinierter Skill",
+                "summary": "{count, plural, =0 {Noch keine manuell erstellten Fähigkeiten.} =1 {1 manuell erstellte Fähigkeit.} other {# manuell erstellte Fähigkeiten.}}",
+                "new": "Neue Fähigkeit",
+                "formTitle": "Neue benutzerdefinierte Fähigkeit",
                 "title": "Titel",
                 "titlePlaceholder": "z.B. Code-Review-Checkliste",
                 "description": "Beschreibung (optional)",
@@ -3540,7 +3540,7 @@
                 "creating": "Erstellen...",
                 "cancel": "Abbrechen",
                 "titleRequired": "Titel ist erforderlich.",
-                "createFailed": "Skill konnte nicht erstellt werden"
+                "createFailed": "Fähigkeit konnte nicht erstellt werden"
             },
             "card": {
                 "fromCatalog": "aus dem Katalog"
@@ -3631,10 +3631,10 @@
                 }
             },
             "newPage": {
-                "title": "Neuer Skill",
+                "title": "Neue Fähigkeit",
                 "templateStepTitle": "Mit einer Vorlage starten (optional)",
                 "startFromScratch": "Von Grund auf neu beginnen",
-                "scopeStepTitle": "Wo soll dieser Skill leben?",
+                "scopeStepTitle": "Wo soll diese Fähigkeit leben?",
                 "scopeTenantLabel": "Arbeitsbereich",
                 "scopeTenantDesc": "Im gesamten Arbeitsbereich verfügbar.",
                 "scopeMissionDesc": "Auf eine einzelne Mission beschränkt.",
@@ -3650,22 +3650,22 @@
                 "pickParentHint": "Treffen Sie eine Auswahl, um fortzufahren ({scope}), oder wählen Sie den Bereich „Arbeitsbereich“.",
                 "nextDisabledReason": "Wähle ein übergeordnetes Element, um fortzufahren",
                 "scopeSuffix": "Bereich:",
-                "detailsStepTitle": "Beschreibe den Skill",
+                "detailsStepTitle": "Beschreiben Sie die Fähigkeit",
                 "titleLabel": "Titel",
                 "titlePlaceholder": "z. B. Code-Review-Checkliste",
                 "descriptionLabel": "Beschreibung (optional)",
-                "descriptionPlaceholder": "Einzeiler, den Agents sehen, wenn sie diesen Skill laden.",
+                "descriptionPlaceholder": "Einzeiler, den Agenten sehen, wenn sie diese Fähigkeit laden.",
                 "instructionsLabel": "Anweisungen (Markdown, optional)",
-                "instructionsPlaceholder": "# Mein Skill\n\nWas soll der Agent wissen oder tun?",
-                "instructionsHint": "Du kannst den Inhalt später auf der Skill-Detailseite verfeinern.",
+                "instructionsPlaceholder": "# Meine Fähigkeit\n\nWas soll der Agent wissen oder tun?",
+                "instructionsHint": "Sie können den Inhalt später auf der Detailseite der Fähigkeit verfeinern.",
                 "back": "Zurück",
                 "next": "Weiter",
                 "cancel": "Abbrechen",
-                "create": "Skill erstellen",
+                "create": "Fähigkeit erstellen",
                 "creating": "Wird erstellt...",
                 "titleRequired": "Titel ist erforderlich.",
                 "parentRequired": "Wähle ein übergeordnetes Element für diesen Bereich.",
-                "createFailed": "Skill konnte nicht erstellt werden",
+                "createFailed": "Fähigkeit konnte nicht erstellt werden",
                 "invocationLabel": "Aufruf-Slug (optional)",
                 "invocationPlaceholder": "plan",
                 "invocationHint": "Ein Slash-Befehl wie /plan, der diese Fähigkeit in eine Chat-Nachricht einfügt."
@@ -4144,9 +4144,9 @@
                     "no-ideas": "Durchlauf ausgeführt, aber keine Ideen erzeugt",
                     "failed": "Sofortausführung fehlgeschlagen",
                     "cron-no-match": "Durchlauf ausgeführt (Cron übersprungen)",
-                    "tasks-filed": "Tasks in den App oder Repository Works der Mission angelegt.",
+                    "tasks-filed": "Aufgaben in den App oder Repository Works der Mission angelegt.",
                     "no-tasks": "Nichts Neues für die App oder Repository Works der Mission.",
-                    "spawned-and-tasks-filed": "Neue Ideen erzeugt und Tasks in den App oder Repository Works der Mission angelegt."
+                    "spawned-and-tasks-filed": "Neue Ideen erzeugt und Aufgaben in den App oder Repository Works der Mission angelegt."
                 }
             },
             "goals": {
@@ -4182,23 +4182,23 @@
             "output": {
                 "title": "Ausgabe",
                 "ideas": "Ideen",
-                "tasks": "Tasks in angehängten App oder Repository Works",
+                "tasks": "Aufgaben in angehängten App oder Repository Works",
                 "both": "Beides",
-                "tasksPerTick": "Tasks pro Durchlauf",
-                "openCap": "Max. offene Tasks pro Work",
+                "tasksPerTick": "Aufgaben pro Durchlauf",
+                "openCap": "Max. offene Aufgaben pro Work",
                 "appliesTo": "Gilt für Works, die als „Verbessert“ oder „Betreibt“ angehängt sind.",
-                "noAppWork": "Hängen Sie ein App oder Repository Work als „Verbessert“ oder „Betreibt“ an, um darin Tasks anzulegen.",
-                "repoIsolationOff": "„Aufgabenisolierung“ ist für ein angehängtes Repository Work ausgeschaltet, daher werden darin keine Tasks angelegt. Schalten Sie „Aufgabenisolierung“ in den Einstellungen dieses Works ein.",
-                "repoAgentCannotOpenPullRequests": "Der Agent, der Tasks in einem angehängten Repository Work ausführen würde, darf nicht committen und Pull Requests öffnen, daher werden darin keine Tasks angelegt. Wählen Sie für die Task-Ausgabe dieser Mission einen Agenten mit beiden Berechtigungen, oder erteilen Sie sie dem Agenten des Works.",
-                "repoAllowsAgentMerge": "Die Merge-Richtlinie eines angehängten Repository Works erlaubt Agenten, ihre eigenen Pull Requests zu mergen, daher legt diese Mission darin keine Tasks an. Deaktivieren Sie Agenten-Merges für dieses Work, damit die Mission dort Tasks anlegen kann.",
-                "tasksOnWorks": "Tasks in angehängten Works",
-                "nothingToFile": "Kein angehängtes App oder Repository Work, in dem Tasks angelegt werden können.",
-                "tasksOnWorksEmpty": "Noch keine Tasks angelegt.",
+                "noAppWork": "Hängen Sie ein App oder Repository Work als „Verbessert“ oder „Betreibt“ an, um darin Aufgaben anzulegen.",
+                "repoIsolationOff": "„Aufgabenisolierung“ ist für ein angehängtes Repository Work ausgeschaltet, daher werden darin keine Aufgaben angelegt. Schalten Sie „Aufgabenisolierung“ in den Einstellungen dieses Works ein.",
+                "repoAgentCannotOpenPullRequests": "Der Agent, der Aufgaben in einem angehängten Repository Work ausführen würde, darf nicht committen und Pull Requests öffnen, daher werden darin keine Aufgaben angelegt. Wählen Sie für die Aufgaben dieser Mission einen Agenten mit beiden Berechtigungen, oder erteilen Sie sie dem Agenten des Works.",
+                "repoAllowsAgentMerge": "Die Merge-Richtlinie eines angehängten Repository Works erlaubt Agenten, ihre eigenen Pull Requests zu mergen, daher legt diese Mission darin keine Aufgaben an. Deaktivieren Sie Agenten-Merges für dieses Work, damit die Mission dort Aufgaben anlegen kann.",
+                "tasksOnWorks": "Aufgaben in angehängten Works",
+                "nothingToFile": "Kein angehängtes App oder Repository Work, in dem Aufgaben angelegt werden können.",
+                "tasksOnWorksEmpty": "Noch keine Aufgaben angelegt.",
                 "save": "Speichern",
                 "saved": "Ausgabe gespeichert",
                 "saveError": "Ausgabe konnte nicht gespeichert werden",
                 "loading": "Wird geladen…",
-                "unavailable": "Tasks konnten nicht geladen werden.",
+                "unavailable": "Aufgaben konnten nicht geladen werden.",
                 "previous": "Zurück",
                 "next": "Weiter"
             },
@@ -4286,18 +4286,18 @@
             "newPage": {
                 "link": "Manuell erstellen",
                 "or": "Oder",
-                "title": "Neue Idea",
-                "subtitle": "Schreibe deine eigene Idea. Beschreibe das Work, das du erstellen möchtest — du kannst es anschließend zur Generierung einreihen.",
+                "title": "Neue Idee",
+                "subtitle": "Schreiben Sie Ihre eigene Idee. Beschreiben Sie das Work, das Sie erstellen möchten. Danach können Sie es zur Generierung einreihen.",
                 "nameLabel": "Titel",
                 "namePlaceholder": "Optional — leer lassen, um ihn aus der Beschreibung abzuleiten",
                 "descriptionLabel": "Beschreibung",
-                "descriptionPlaceholder": "Beschreibe das Work, das aus dieser Idea werden soll — z. B. „Ein kuratiertes Verzeichnis quelloffener KI-Agenten-Frameworks, geordnet nach Framework-Typ und Lizenz.“",
+                "descriptionPlaceholder": "Beschreiben Sie das Work, das aus dieser Idee werden soll, z. B. „Ein kuratiertes Verzeichnis quelloffener KI-Agenten-Frameworks, geordnet nach Framework-Typ und Lizenz.“",
                 "descriptionHint": "Mindestens 10 Zeichen.",
                 "cancel": "Abbrechen",
-                "create": "Idea erstellen",
+                "create": "Idee erstellen",
                 "creating": "Wird erstellt…",
                 "minLength": "Die Beschreibung muss mindestens 10 Zeichen lang sein.",
-                "error": "Die Idea konnte nicht erstellt werden. Bitte versuche es erneut."
+                "error": "Die Idee konnte nicht erstellt werden. Bitte versuchen Sie es erneut."
             },
             "linkedWorks": {
                 "title": "Verknüpfte Works",
@@ -6944,15 +6944,15 @@
             },
             "agentPlugins": {
                 "title": "Agent-Plugins",
-                "description": "Pakete im offenen Agent-Plugins-Format steuern Skills und MCP-Server zu diesem Workspace bei. Sie funktionieren in jedem Client, der den Standard unterstützt.",
+                "description": "Pakete im offenen Agent-Plugins-Format steuern Fähigkeiten und MCP-Server zu diesem Workspace bei. Sie funktionieren in jedem Client, der den Standard unterstützt.",
                 "disabled": "Die Unterstützung für Agent-Plugins ist in dieser Umgebung deaktiviert. Ein Betreiber kann sie aktivieren mit:",
                 "loadFailed": "Installierte Pakete konnten nicht geladen werden. Das ist ein Verbindungsproblem und kein Hinweis darauf, dass nichts installiert ist.",
                 "scanning": "Durchsucht {roots}",
-                "searchPlaceholder": "Pakete und Skills durchsuchen",
+                "searchPlaceholder": "Pakete und Fähigkeiten durchsuchen",
                 "empty": "Noch keine Pakete installiert.",
                 "noMatches": "Keine Pakete entsprechen Ihrer Suche.",
                 "specVersion": "Spez. {version}",
-                "skills": "{count, plural, =0 {Skills} one {# Skill} other {# Skills}}",
+                "skills": "{count, plural, =0 {Fähigkeiten} one {# Fähigkeit} other {# Fähigkeiten}}",
                 "mcpServers": "{count, plural, =0 {MCP-Server} one {# MCP-Server} other {# MCP-Server}}",
                 "none": "Keine",
                 "rejected": "abgelehnt",
@@ -6968,7 +6968,7 @@
                 "scopes": {
                     "package": "Paket",
                     "manifest": "Manifest",
-                    "skills": "Skills",
+                    "skills": "Fähigkeiten",
                     "mcp": "MCP-Server"
                 }
             },
@@ -11683,7 +11683,7 @@
                     },
                     "current": "current",
                     "triggers": {
-                        "manual": "Deploy",
+                        "manual": "Bereitstellen",
                         "build": "Build",
                         "rollback": "Rollback",
                         "specApplied": "App spec change",
