@@ -1,4 +1,10 @@
-import { EMAIL_LOCALES, isRightToLeft, pickEmailLocale, toEmailLocale } from './email-locale';
+import {
+    EMAIL_LOCALES,
+    intlLocaleOf,
+    isRightToLeft,
+    pickEmailLocale,
+    toEmailLocale,
+} from './email-locale';
 
 describe('email-locale', () => {
     it('has the 21 languages of the web app, English first', () => {
@@ -30,6 +36,20 @@ describe('email-locale', () => {
         expect(pickEmailLocale('ja', 'fr')).toBe('ja');
         expect(pickEmailLocale(undefined, '', 'klingon')).toBe('en');
         expect(pickEmailLocale()).toBe('en');
+    });
+
+    it('writes dates the American way in English, as before, and the local way elsewhere', () => {
+        const day = new Date('2026-12-23T09:30:00.000Z');
+        const write = (locale: (typeof EMAIL_LOCALES)[number]) =>
+            new Intl.DateTimeFormat(intlLocaleOf(locale), {
+                day: 'numeric',
+                month: 'long',
+                timeZone: 'UTC',
+            }).format(day);
+        expect(intlLocaleOf('en')).toBe('en-US');
+        expect(write('en')).toBe('December 23');
+        expect(write('de')).toBe('23. Dezember');
+        expect(intlLocaleOf('pt')).toBe('pt');
     });
 
     it('writes Arabic and Hebrew from right to left, and nothing else', () => {
