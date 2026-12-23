@@ -23,7 +23,7 @@ import { MachineTabNotice } from '../machine/MachineTabNotice';
 import { useMachineList } from '../machine/use-machine-list';
 import type { useMachineAction } from '../machine/use-machine-action';
 import { BOX_HEIGHT, BOX_WIDTH, layoutCompose } from './compose-layout';
-import { portsText } from './docker.shared';
+import { portsText, portTexts } from './docker.shared';
 import { ShellInsideButton } from './ShellInsideButton';
 
 const REFRESH_MS = 10_000;
@@ -248,7 +248,7 @@ function ComposeProject({
                         {t('logs')}
                     </Button>
                 </div>
-                <span className="ml-auto flex gap-1">
+                <span className="ms-auto flex gap-1">
                     {(['up', 'down', 'restart', 'pull'] as const).map((action) => (
                         <Button
                             key={action}
@@ -308,13 +308,15 @@ function ComposeProject({
 /** The SVG picture (FR-33): boxes laid out by `depends_on`, arrows coloured by the dependency's health. */
 export function ComposePicture({ description }: { description: FleetComposeDescription }) {
     const t = useTranslations('fleet.docker.compose');
+    const tDocker = useTranslations('fleet.docker');
+    const internalPort = (port: number) => tDocker('internalPort', { port });
     const layout = useMemo(() => layoutCompose(description.services), [description.services]);
     const byName = new Map(description.services.map((service) => [service.name, service]));
     const boxOf = new Map(layout.boxes.map((box) => [box.name, box]));
     const pad = 12;
 
     return (
-        <div className="overflow-auto" data-testid="fleet-compose-picture">
+        <div dir="ltr" className="overflow-auto" data-testid="fleet-compose-picture">
             <svg
                 role="img"
                 aria-label={t('pictureLabel', { count: description.services.length })}
@@ -396,7 +398,10 @@ export function ComposePicture({ description }: { description: FleetComposeDescr
                                       )}
                             </text>
                             <text x={10} y={72} fontSize={11} fill="currentColor" opacity={0.75}>
-                                {portsText(service.ports).slice(0, 34)}
+                                {(portTexts(service.ports, internalPort).join(' ') || '—').slice(
+                                    0,
+                                    34,
+                                )}
                             </text>
                             <text x={10} y={89} fontSize={11} fill="currentColor" opacity={0.75}>
                                 {[
@@ -447,10 +452,11 @@ function ServiceTable({
 }) {
     const t = useTranslations('fleet.docker.compose');
     const tDocker = useTranslations('fleet.docker');
+    const internalPort = (port: number) => tDocker('internalPort', { port });
     return (
         <div className="relative overflow-x-auto">
             <table className="w-full text-sm break-keep" data-testid="fleet-compose-services">
-                <thead className="text-left text-xs uppercase text-text-muted dark:text-text-muted-dark">
+                <thead className="text-left rtl:text-right text-xs uppercase text-text-muted dark:text-text-muted-dark">
                     <tr>
                         <th className="px-2 py-1">{t('columns.service')}</th>
                         <th className="px-2 py-1">{t('columns.image')}</th>
@@ -477,11 +483,13 @@ function ServiceTable({
                             >
                                 <td className="px-2 py-1 font-medium">{service.name}</td>
                                 <td className="px-2 py-1 font-mono text-xs">
-                                    {service.image ?? '—'}
+                                    <bdi dir="ltr">{service.image ?? '—'}</bdi>
                                 </td>
                                 <td className="px-2 py-1">{service.state}</td>
                                 <td className="px-2 py-1">{service.health ?? '—'}</td>
-                                <td className="px-2 py-1 text-xs">{portsText(service.ports)}</td>
+                                <td className="px-2 py-1 text-xs">
+                                    {portsText(service.ports, internalPort)}
+                                </td>
                                 <td className="px-2 py-1 text-xs">
                                     {service.volumes.join(', ') || '—'}
                                 </td>

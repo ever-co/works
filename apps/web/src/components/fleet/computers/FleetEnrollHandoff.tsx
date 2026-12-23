@@ -93,6 +93,7 @@ export function FleetEnrollHandoff({
 
             <div className="flex items-center gap-2">
                 <code
+                    dir="ltr"
                     className="flex-1 px-3 py-2 rounded-lg border border-border dark:border-border-dark bg-surface-secondary/40 dark:bg-surface-secondary-dark/40 text-sm break-all select-all"
                     data-testid="fleet-enroll-token"
                 >
@@ -126,6 +127,7 @@ export function FleetEnrollHandoff({
                         {t('handoff.commandTitle')}
                     </div>
                     <code
+                        dir="ltr"
                         className="block px-3 py-2 rounded-lg border border-border dark:border-border-dark bg-surface-secondary/40 dark:bg-surface-secondary-dark/40 text-xs break-all select-all"
                         data-testid="fleet-enroll-command"
                     >

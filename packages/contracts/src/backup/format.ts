@@ -282,10 +282,11 @@ export function getBackupDomain(key: BackupDomainKey): BackupDomainDescriptor | 
 }
 
 /**
- * The nine categories that never appear in an archive, in any form, at any
- * option setting. The manifest carries this list verbatim so the archive
- * states its own omissions rather than being quietly incomplete, and the
- * coverage drawer renders the same list from the same source.
+ * The thirteen categories that never appear in an archive, in any form, at any
+ * option setting. The last three name tables that no collector writes. The
+ * manifest carries this list verbatim so the archive states its own omissions
+ * rather than being quietly incomplete, and the coverage drawer renders the
+ * same list from the same source.
  */
 export type BackupExclusionCode =
 	| 'auth_tokens'
@@ -296,7 +297,11 @@ export type BackupExclusionCode =
 	| 'payment_identifiers'
 	| 'platform_admin_flag'
 	| 'vector_embeddings'
-	| 'internal_caches';
+	| 'internal_caches'
+	| 'protected_conversations'
+	| 'chat_messages'
+	| 'working_records'
+	| 'workspace_settings';
 
 export interface BackupExclusion {
 	readonly code: BackupExclusionCode;
@@ -346,6 +351,26 @@ export const BACKUP_EXCLUSIONS: readonly BackupExclusion[] = Object.freeze([
 	Object.freeze({
 		code: 'internal_caches' as const,
 		summary: 'Internal caches and the delivery outbox.'
+	}),
+	Object.freeze({
+		code: 'protected_conversations' as const,
+		summary:
+			'The title of a conversation when its title or settings carry a protected reply or cannot be read. That conversation appears as id, owner, workspace and dates only.'
+	}),
+	Object.freeze({
+		code: 'chat_messages' as const,
+		summary:
+			'The messages, participants and settings of AI chats. Each conversation appears with its title, owner, model and dates.'
+	}),
+	Object.freeze({
+		code: 'working_records' as const,
+		summary:
+			'Memory facts, events from connected tools, Fleet sessions and machine history, automatic reviews, safety refusals, Work SI records, idea attachment links, reading and onboarding progress, and backup history.'
+	}),
+	Object.freeze({
+		code: 'workspace_settings' as const,
+		summary:
+			'Model accounts, autonomy, pause and cost ceiling settings, account-wide merge rules, shared views, your own templates, agent plugins, Job Runtime and GitHub Sync settings, connected identities, and integration links.'
 	})
 ]);
 

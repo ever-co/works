@@ -1060,7 +1060,7 @@ function FilesStateCard({
                             </p>
                             {card.hint && (
                                 <p className="text-xs text-text-muted dark:text-text-muted-dark font-mono">
-                                    {card.hint}
+                                    <bdi>{card.hint}</bdi>
                                 </p>
                             )}
                             <Button size="sm" variant="secondary" onClick={onRetry}>

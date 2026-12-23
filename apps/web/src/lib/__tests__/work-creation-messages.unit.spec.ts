@@ -1,4 +1,6 @@
+import { describe, expect, it } from 'vitest';
 import { describeAreaStrings } from './area-strings';
+import { localeNames, rawText } from './locale-messages';
 
 /**
  * The forms that create a Work (`dashboard.workCreation`) were partly English in every translated
@@ -103,4 +105,17 @@ describeAreaStrings({
         'repo.descriptionLabel': ['fr'],
     },
     leafCount: 446,
+});
+
+/**
+ * The New page and the creation form describe a repository Work with the same English text, so each
+ * language shows the same text in both places.
+ */
+describe('Work creation: the repository Work', () => {
+    it.each(localeNames())('reads as the New page chip does in %s', (locale) => {
+        const kind = rawText(locale, 'dashboard.workCreation.kindDescriptions.repo');
+        const chip = rawText(locale, 'dashboard.newPage.chipDescriptions.repo');
+
+        expect(kind).toBe(chip);
+    });
 });

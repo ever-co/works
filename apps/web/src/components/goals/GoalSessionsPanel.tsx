@@ -3,6 +3,7 @@
 import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import type { GoalSession } from '@/lib/api/goals';
+import { useDurationUnitText } from '@/lib/hooks/use-duration-unit-text';
 import { formatCents, formatDuration } from './goal-loop-ui';
 import { DAY_AND_TIME, useDateTimeText } from '@/components/ui/show-datetime';
 
@@ -30,6 +31,7 @@ function isKnownRunStatus(status: string): status is KnownRunStatus {
 export function GoalSessionsPanel({ sessions }: { sessions: GoalSession[] }) {
     const t = useTranslations('dashboard.goalDetail.sessions');
     const dateTimeText = useDateTimeText();
+    const unitText = useDurationUnitText();
     const runStatusLabel = (status: string | null) => {
         if (!status) return '—';
         if (!isKnownRunStatus(status)) return status;
@@ -86,7 +88,7 @@ export function GoalSessionsPanel({ sessions }: { sessions: GoalSession[] }) {
                                 )}
                             </td>
                             <td className="px-3 py-2 tabular-nums">
-                                {formatDuration(session.durationMs)}
+                                {formatDuration(session.durationMs, unitText)}
                             </td>
                             <td className="px-3 py-2 tabular-nums">
                                 {formatCents(session.costCents)}

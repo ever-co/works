@@ -10,6 +10,7 @@ import { Button } from '@/components/ui/button';
 import { ROUTES } from '@/lib/constants';
 import { cn } from '@/lib/utils/cn';
 import { formatAppBuildDuration, shortSha } from '@/lib/works/app-builds.shared';
+import { useDurationUnitText } from '@/lib/hooks/use-duration-unit-text';
 import { AppBuildStatusChip } from './AppBuildStatusChip';
 import { useStartAppBuild } from './use-start-app-build';
 
@@ -36,6 +37,7 @@ export function AppBuildsOverviewCard({
     canEdit = true,
 }: AppBuildsOverviewCardProps) {
     const t = useTranslations('dashboard.workDetail.builds');
+    const unitText = useDurationUnitText();
     const [builds, setBuilds] = useState<AppBuildSummary[] | null>(initialBuilds);
 
     const { start, starting } = useStartAppBuild({
@@ -108,7 +110,7 @@ export function AppBuildsOverviewCard({
                             {[
                                 latest.branch,
                                 shortSha(latest.commitSha),
-                                formatAppBuildDuration(latest.durationSeconds),
+                                formatAppBuildDuration(latest.durationSeconds, unitText),
                             ]
                                 .filter(Boolean)
                                 .join(' · ')}

@@ -3,6 +3,7 @@
 import type { ReactNode } from 'react';
 import { useTranslations } from 'next-intl';
 import { cn } from '@/lib/utils/cn';
+import type { DurationUnitText } from '@/lib/hooks/use-duration-unit-text';
 import type { MeetingSource } from '@/lib/api/meetings.shared';
 import { MeetingSourceIcon } from './meeting-source-icons';
 
@@ -63,12 +64,13 @@ export function durationMinutes(
 }
 
 /** `95` → `1h 35m`, `35` → `35m`, `0` → `0m`. */
-export function formatDuration(minutes: number | null): string {
+export function formatDuration(minutes: number | null, unitText: DurationUnitText): string {
     if (minutes === null) return '—';
-    if (minutes < 60) return `${minutes}m`;
+    if (minutes < 60) return unitText(minutes, 'minute');
     const hours = Math.floor(minutes / 60);
     const rest = minutes % 60;
-    return rest === 0 ? `${hours}h` : `${hours}h ${rest}m`;
+    if (rest === 0) return unitText(hours, 'hour');
+    return `${unitText(hours, 'hour')} ${unitText(rest, 'minute')}`;
 }
 
 /**

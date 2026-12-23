@@ -13,7 +13,7 @@ import { useRouter } from '@/i18n/navigation';
 import { getWorks } from '@/app/actions/dashboard/works';
 import { getWorkStats } from '@/app/actions/dashboard/works';
 import { cn } from '@/lib/utils/cn';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { toast } from 'sonner';
 import { FolderKanban } from 'lucide-react';
 import { PageHeader } from '@/components/common/PageHeader';
@@ -43,6 +43,7 @@ export default function WorksClient({
     const router = useRouter();
     const searchParams = useSearchParams();
     const t = useTranslations('dashboard.works');
+    const locale = useLocale();
     const [works, setWorks] = useState<Work[]>(initialWorks);
     const [total, setTotal] = useState(totalWorks);
     const [loading, setLoading] = useState(false);
@@ -264,7 +265,7 @@ export default function WorksClient({
                                         card.active && 'animate-pulse',
                                     )}
                                 >
-                                    {card.value.toLocaleString()}
+                                    {card.value.toLocaleString(locale)}
                                 </p>
                             </div>
                         ))}

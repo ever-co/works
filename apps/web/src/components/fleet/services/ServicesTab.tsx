@@ -223,10 +223,10 @@ export default function ServicesTab({ node }: FleetComputerTabProps) {
                     size="sm"
                     onClick={() => void list.refresh()}
                     aria-label={t('refresh')}
-                    className="ml-auto"
+                    className="ms-auto"
                 >
                     <RefreshCw className="h-4 w-4" aria-hidden />
-                    <span className="ml-1 text-xs">{t('every30s')}</span>
+                    <span className="ms-1 text-xs">{t('every30s')}</span>
                 </Button>
             </div>
             {!allowed ? (
@@ -244,13 +244,13 @@ export default function ServicesTab({ node }: FleetComputerTabProps) {
             ) : (
                 <div className="relative overflow-x-auto rounded-xl border border-border dark:border-border-dark">
                     <table className="w-full text-sm break-keep" data-testid="fleet-services-table">
-                        <thead className="text-left text-xs uppercase text-text-muted dark:text-text-muted-dark">
+                        <thead className="text-left rtl:text-right text-xs uppercase text-text-muted dark:text-text-muted-dark">
                             <tr>
                                 <th className="px-3 py-2">{t('columns.name')}</th>
                                 <th className="px-3 py-2">{t('columns.state')}</th>
                                 <th className="px-3 py-2">{t('columns.since')}</th>
-                                <th className="px-3 py-2 text-right">{t('columns.cpu')}</th>
-                                <th className="px-3 py-2 text-right">{t('columns.memory')}</th>
+                                <th className="px-3 py-2 text-end">{t('columns.cpu')}</th>
+                                <th className="px-3 py-2 text-end">{t('columns.memory')}</th>
                                 <th className="px-3 py-2">
                                     <span className="sr-only">{t('columns.actions')}</span>
                                 </th>
@@ -286,7 +286,7 @@ export default function ServicesTab({ node }: FleetComputerTabProps) {
                                             </span>{' '}
                                             <span className="font-medium">{service.name}</span>
                                             {service.scope === 'user' ? (
-                                                <span className="ml-1 text-xs text-text-muted dark:text-text-muted-dark">
+                                                <span className="ms-1 text-xs text-text-muted dark:text-text-muted-dark">
                                                     {t('userScope')}
                                                 </span>
                                             ) : null}
@@ -300,7 +300,7 @@ export default function ServicesTab({ node }: FleetComputerTabProps) {
                                             {busy ? t('working') : t(`states.${service.state}`)}
                                             {service.state === 'failed' &&
                                             service.exitCode !== null ? (
-                                                <span className="ml-1 text-xs text-text-muted dark:text-text-muted-dark">
+                                                <span className="ms-1 text-xs text-text-muted dark:text-text-muted-dark">
                                                     {t('exited', { code: service.exitCode })}
                                                 </span>
                                             ) : null}
@@ -316,10 +316,10 @@ export default function ServicesTab({ node }: FleetComputerTabProps) {
                                                       : t('atBoot')
                                                   : t('manual')}
                                         </td>
-                                        <td className="px-3 py-2 text-right tabular-nums">
+                                        <td className="px-3 py-2 text-end tabular-nums">
                                             {formatPercent(service.cpuPercent)}
                                         </td>
-                                        <td className="px-3 py-2 text-right tabular-nums">
+                                        <td className="px-3 py-2 text-end tabular-nums">
                                             {formatBytes(service.memBytes)}
                                         </td>
                                         <td className="px-3 py-2">

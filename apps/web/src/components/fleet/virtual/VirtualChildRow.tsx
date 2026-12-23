@@ -59,7 +59,7 @@ export function VirtualChildRow({ node }: { node: FleetNodeView }) {
 
     return (
         <div
-            className="mt-1 ml-6 text-xs text-text-muted dark:text-text-muted-dark"
+            className="mt-1 ms-6 text-xs text-text-muted dark:text-text-muted-dark"
             data-testid="fleet-virtual-row"
         >
             <p>

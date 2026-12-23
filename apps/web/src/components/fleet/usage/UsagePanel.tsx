@@ -139,7 +139,7 @@ export default function UsagePanel({ nodes }: FleetHubTabProps) {
                     <p className="font-medium">{t('empty.title')}</p>
                     <p>
                         {t('empty.command')}{' '}
-                        <code className="font-mono text-xs">
+                        <code dir="ltr" className="font-mono text-xs">
                             ever-works-node start --usage-scan
                         </code>
                     </p>

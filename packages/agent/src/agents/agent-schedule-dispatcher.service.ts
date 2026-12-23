@@ -134,9 +134,9 @@ export class AgentScheduleDispatcherService {
      * Stop an Agent whose heartbeat cadence has no upcoming time, and say why.
      *
      * `computeNextHeartbeat` answers null for a cadence that does not parse
-     * or never matches again inside its lookahead: a 29 February cron after
-     * its last leap day, or a cadence written by a path that does not run
-     * the create/update check (an Agent import). Releasing such an Agent
+     * or never matches again inside its lookahead: a 30 February cron, or
+     * a cadence written by a path that does not run the create/update check
+     * (an Agent import). Releasing such an Agent
      * with a null slot left it `active` with nothing scheduled, and every
      * surface read it as idle. It is paused through its halt record
      * instead, so its status states the reason, and an `AGENT_PAUSED` row

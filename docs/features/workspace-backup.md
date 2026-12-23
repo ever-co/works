@@ -1,15 +1,15 @@
 ---
 id: workspace-backup
-title: Workspace Backup (Complete Archive)
+title: Workspace Backup (Dated Archive)
 sidebar_label: Workspace Backup
 sidebar_position: 12
 ---
 
 # Workspace Backup
 
-A workspace backup is a single dated `.zip` holding everything Ever Works stores on one
-workspace's behalf, written next to a manifest that says exactly what is inside, what was
-trimmed and why, and which parts a restore could put back.
+A workspace backup is a single dated `.zip` holding one workspace's data, written next to a
+manifest that says exactly what is inside, what was trimmed and why, what is never included, and
+which parts a restore could put back.
 
 It sits **beside** [Data Management](./data-management.md), which is unchanged and still the
 right tool for a different job:
@@ -17,7 +17,7 @@ right tool for a different job:
 | Surface                                         | The question it answers                                                       |
 | ----------------------------------------------- | ----------------------------------------------------------------------------- |
 | Export / Import / GitHub Sync (Data Management) | "Give me a small, hand-editable, diffable file for moving a couple of Works." |
-| Workspace backup (this page)                    | "Give me everything, with evidence of what everything means."                 |
+| Workspace backup (this page)                    | "Give me one dated archive that states what it holds and what it leaves out." |
 
 Both remain available. Neither replaces the other.
 
@@ -75,7 +75,7 @@ carries.
 | `options`               | Whether full history was requested                                             |
 | `domains`               | All fifteen sections, each with status, restorability, counts, files and trims |
 | `files`                 | Included file count and bytes, plus every omitted file with its reason         |
-| `exclusions`            | The nine categories that are never included, verbatim                          |
+| `exclusions`            | The thirteen categories that are never included, verbatim                      |
 | `totals`                | Record and byte totals                                                         |
 
 The machine-readable version of the table below is served by
@@ -141,20 +141,39 @@ in the manifest with the cutoff it used and the number of rows it left out.
 
 ## What is never included
 
-Nine categories are absent from every archive, at every option setting. The manifest carries this
+Thirteen categories are absent from every archive, at every option setting. The manifest carries this
 list verbatim so the archive states its own omissions.
 
 1. Password hashes, password-reset tokens, magic-link tokens and email-verification tokens.
 2. Sessions, refresh tokens, and third-party auth provider access and refresh tokens.
 3. API key material. Keys appear as name, prefix, created date and active flag only.
 4. Every stored credential, in plaintext or ciphertext — plugin secrets, connection headers,
-   deployment secrets, webhook and trigger signing secrets, encrypted runtime credentials, and
-   share-link tokens. Only the **names** of the fields that were set are exported.
+   deployment secrets, webhook and trigger signing secrets, and encrypted runtime credentials. Only
+   the **names** of the fields that were set are exported.
 5. Node enrolment and heartbeat secrets.
 6. Payment-provider customer, subscription, payment-method and meter identifiers.
 7. The platform-administrator flag.
 8. Vector embeddings and their coordinates, because they are derived and regenerate on demand.
 9. Internal caches and the delivery outbox.
+10. The title of a conversation when its title or settings carry a protected reply or cannot be read.
+    That conversation appears as id, owner, workspace and dates only.
+11. The messages, participants and settings of AI chats. Each conversation appears with its title,
+    owner, model and dates.
+12. Memory facts, events from connected tools, Fleet sessions and machine history, automatic reviews,
+    safety refusals, Work SI records, idea attachment links, reading and onboarding progress, and
+    backup history.
+13. Model accounts, autonomy, pause and cost ceiling settings, account-wide merge rules, shared views,
+    your own templates, agent plugins, Job Runtime and GitHub Sync settings, connected identities, and
+    integration links.
+
+Share-link tokens count as stored credentials (4). A protected reply (10) is one that can only be
+viewed in its original panel.
+
+In 12, the Fleet records are sessions, commands and their output, checkouts, runners, preview
+tunnels, health and usage samples, and the audit trail. Automatic reviews include the retries after a
+failed check. An idea's attached files are in the archive, only their link to the idea is not. In 13,
+model accounts include the order in which models are tried, and integration links are the ones
+written through the integration API.
 
 :::warning The archive is not encrypted
 It holds your workspace's content. It never holds your passwords, API keys or connection
@@ -177,6 +196,9 @@ values in force from the API rather than repeating these numbers.
 | Archive ceiling (non-streaming backend)     | 512 MiB                   |
 | Download link lifetime                      | 15 minutes                |
 | Time a backup may run                       | 60 minutes                |
+
+A file past either size limit is listed in the manifest with the reason `size_limit`. Its metadata row
+is still in the archive, so you can fetch the file individually.
 
 Only one backup of a workspace runs at a time: starting a second adopts the first rather than
 doubling the work. The record is kept after the bytes are deleted so the history list stays

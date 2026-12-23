@@ -81,7 +81,7 @@ A tick with assigned work, **Run now**, and Task or chat runs always behave like
 
 **Heartbeat cadence** on the Agent's **Settings** tab offers **Manual**, **Hourly**, **Every 6 hours**, **Daily at 09:00**, **Weekly on Monday** and **Monthly on the 1st**, and accepts any other five-field cron expression. Times are UTC.
 
-- **It needs an upcoming time.** A schedule with none in the next 400 days, such as `0 9 30 2 *` (30 February), is refused when you save it, and the API answers `400`.
+- **It needs an upcoming time.** A schedule with none in the next 400 days, such as `0 9 30 2 *` (30 February), is refused when you save it, and the API answers `400`. A schedule on 29 February looks eight years ahead instead, so it is kept when the next leap day is more than a year away.
 - **A change during a run waits for the run.** The Agent takes its next heartbeat from the new schedule when the run ends.
 - **A schedule that runs out pauses the Agent.** Once no upcoming time is left, the Agent is paused, and its **Activity** shows the pause. Choose another schedule, then resume it.
 

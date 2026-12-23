@@ -234,6 +234,7 @@ function TaskKanbanCard({
     const [diffOpen, setDiffOpen] = useState(false);
     const targets = NEXT_STATUS[task.status] ?? [];
     const runButtonRef = useRef<HTMLDivElement | null>(null);
+    const [runMessageSlot, setRunMessageSlot] = useState<HTMLDivElement | null>(null);
     const changedFiles = task.run?.changedFilesCount ?? null;
     // FL-15 P1 (T-06): "Fix with an agent on this computer" beside Run, when the server allows it.
     const fleetHandoff = useFleetTaskHandoffEnabled();
@@ -278,7 +279,7 @@ function TaskKanbanCard({
                 onDragEnd?.();
             }}
             className={cn(
-                'group flex flex-col gap-2 p-3.5 rounded-lg border',
+                'group flex flex-col gap-2 p-3.5 rounded-lg border wrap-break-word',
                 'bg-card dark:bg-card-primary-dark/70',
                 'transition-all duration-150 cursor-grab active:cursor-grabbing',
                 'focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/50',
@@ -369,10 +370,11 @@ function TaskKanbanCard({
                 </div>
             )}
 
-            {/* Footer: move menu + updated */}
-            <div className="flex items-center justify-between pt-2 border-t border-border dark:border-border-dark mt-auto">
+            {/* Footer: move menu + updated. In a language with long words the second part takes a
+                line of its own; the move menu counts as wide as its longest word before that. */}
+            <div className="relative flex flex-wrap items-center justify-between gap-x-2 gap-y-1 pt-2 border-t border-border dark:border-border-dark mt-auto">
                 {targets.length > 0 ? (
-                    <div className="relative">
+                    <div className="relative grow basis-[min-content]">
                         <button
                             type="button"
                             onClick={() => setMenuOpen((v) => !v)}
@@ -405,7 +407,7 @@ function TaskKanbanCard({
                 ) : (
                     <span />
                 )}
-                <div className="flex items-center gap-2 shrink-0 ml-2">
+                <div className="ms-auto flex flex-wrap items-center justify-end gap-2">
                     {/* Board dispatch (kanban M3) — run this Task without
                         leaving the board. Also the target of the `r`
                         shortcut and of the board's drag fallback. */}
@@ -415,6 +417,7 @@ function TaskKanbanCard({
                             compact
                             open={pickerOpen}
                             onOpenChange={onPickerOpenChange}
+                            messageSlot={runMessageSlot}
                         />
                     </div>
                     {fleetHandoff && (
@@ -425,6 +428,9 @@ function TaskKanbanCard({
                     </span>
                 </div>
             </div>
+
+            {/* What a start answered, across the card: beside the buttons there is no room for it. */}
+            <div ref={setRunMessageSlot} className="empty:hidden" />
 
             {error && (
                 <p className="text-[10px] text-danger" role="alert">

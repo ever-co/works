@@ -51,6 +51,32 @@ describe('RunWithAgentMenu', () => {
         expect(screen.queryByTestId('task-run-agent-picker')).toBeNull();
     });
 
+    it('writes a long refusal below the buttons, where it cannot widen their row', async () => {
+        runTaskAction.mockResolvedValue({
+            ok: false,
+            code: 'RUN_FAILED',
+            message: `Cannot read /srv/works/${'folder'.repeat(40)}/package.json`,
+        });
+        render(
+            <div data-testid="row">
+                <RunWithAgentMenu taskId="t1" />
+                <button type="button">Fix with an agent</button>
+            </div>,
+        );
+        fireEvent.click(screen.getByTestId('task-run-button'));
+        const refusal = await screen.findByRole('alert');
+        expect(refusal.parentElement).toBe(screen.getByTestId('row'));
+        expect(refusal).toHaveClass('order-last', 'w-0', 'min-w-full', 'wrap-break-word');
+    });
+
+    it('places the picker along the row of buttons, so it stays on the page wherever Run stands', () => {
+        render(<RunWithAgentMenu taskId="t1" open onOpenChange={() => undefined} />);
+        const picker = screen.getByTestId('task-run-agent-picker');
+        expect(picker).toHaveClass('absolute', 'start-[min(0px,100%-17.5rem)]', 'w-70');
+        // The row is the positioned element, not the menu.
+        expect(picker.closest('.relative')).toBeNull();
+    });
+
     it('opens the picker with the server-supplied candidates on RUN_AGENT_AMBIGUOUS', async () => {
         runTaskAction.mockResolvedValue({
             ok: false,

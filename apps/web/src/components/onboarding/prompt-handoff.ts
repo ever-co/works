@@ -48,16 +48,6 @@ const KIND_BY_LANDING_TYPE: Readonly<Record<string, HandoffWorkKind>> = {
     store: 'store',
 };
 
-const KIND_LABELS: Readonly<Record<HandoffWorkKind, string>> = {
-    website: 'Website',
-    'landing-page': 'Landing page',
-    blog: 'Blog',
-    directory: 'Directory website',
-    'awesome-repo': 'Awesome repo',
-    'knowledge-base': 'Knowledge base',
-    store: 'Store',
-};
-
 export function landingTypeToWorkKind(
     type: string | null | undefined,
 ): HandoffWorkKind | undefined {
@@ -66,10 +56,6 @@ export function landingTypeToWorkKind(
     return Object.prototype.hasOwnProperty.call(KIND_BY_LANDING_TYPE, key)
         ? KIND_BY_LANDING_TYPE[key]
         : undefined;
-}
-
-export function workKindLabel(kind: HandoffWorkKind | undefined): string | undefined {
-    return kind ? KIND_LABELS[kind] : undefined;
 }
 
 /**

@@ -83,4 +83,21 @@ describe('ComputerHeader', () => {
         render(<ComputerHeader node={node({ viewerRole: 'org-member' })} />);
         expect(screen.getByText('overview.computers.sharedWithYou')).toBeInTheDocument();
     });
+
+    it('writes the uptime with the duration words of the page language', () => {
+        const health = { uptimeSec: 21 * 86_400 + 23 * 3_600 } as FleetNodeView['health'];
+        render(<ComputerHeader node={node({ health })} />);
+
+        expect(screen.getByTestId('fleet-computer-facts')).toHaveTextContent(
+            'computer.header.uptime:health.duration.days:21,23',
+        );
+    });
+
+    it('says nothing about the uptime of a computer that did not report it', () => {
+        render(<ComputerHeader node={node({ health: null })} />);
+
+        expect(screen.getByTestId('fleet-computer-facts')).not.toHaveTextContent(
+            'computer.header.uptime',
+        );
+    });
 });
