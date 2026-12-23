@@ -145,7 +145,7 @@ export function SearchableSelect({
                     className={cn(
                         'w-full px-3 py-2 rounded-lg border border-border dark:border-border-dark',
                         'bg-surface-secondary dark:bg-surface-secondary-dark/30',
-                        'text-text dark:text-text-dark text-left text-sm',
+                        'text-text dark:text-text-dark text-start text-sm',
                         'focus:outline-none focus:ring-2 focus:ring-primary/50',
                         'flex items-center justify-between gap-2',
                         disabled && 'opacity-50 cursor-not-allowed',
@@ -194,7 +194,7 @@ export function SearchableSelect({
                                         onChange('');
                                         close();
                                     }}
-                                    className="w-full px-3 py-2 text-left text-sm hover:bg-surface-secondary dark:hover:bg-surface-secondary-dark/40 flex items-center justify-between gap-2"
+                                    className="w-full px-3 py-2 text-start text-sm hover:bg-surface-secondary dark:hover:bg-surface-secondary-dark/40 flex items-center justify-between gap-2"
                                 >
                                     <span className="text-text-muted dark:text-text-muted-dark">
                                         {emptyOptionLabel}
@@ -213,7 +213,7 @@ export function SearchableSelect({
                                         onChange(option.value);
                                         close();
                                     }}
-                                    className="w-full px-3 py-2 text-left hover:bg-surface-secondary dark:hover:bg-surface-secondary-dark/40 flex items-start justify-between gap-2"
+                                    className="w-full px-3 py-2 text-start hover:bg-surface-secondary dark:hover:bg-surface-secondary-dark/40 flex items-start justify-between gap-2"
                                 >
                                     <span className="min-w-0">
                                         <span
@@ -274,7 +274,7 @@ export function SearchableSelect({
                                     <button
                                         type="button"
                                         onClick={() => setShowCustom(true)}
-                                        className="w-full px-2 py-1.5 text-xs text-left text-primary hover:underline"
+                                        className="w-full px-2 py-1.5 text-xs text-start text-primary hover:underline"
                                     >
                                         {customLabel ?? 'Enter a custom value…'}
                                     </button>

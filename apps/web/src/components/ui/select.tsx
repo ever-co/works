@@ -272,7 +272,7 @@ const Select = React.forwardRef<HTMLButtonElement, SelectProps>(
                     className={cn(
                         'w-full flex items-center justify-between rounded-lg border',
                         size === 'xs' ? 'text-xs' : 'text-sm',
-                        'transition-colors outline-none text-left cursor-pointer',
+                        'transition-colors outline-none text-start cursor-pointer',
                         'bg-card dark:bg-card-primary-dark',
                         'border-border dark:border-border-secondary-dark',
                         'hover:border-border-secondary dark:hover:border-white/40',

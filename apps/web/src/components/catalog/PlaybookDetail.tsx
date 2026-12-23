@@ -227,7 +227,7 @@ export function PlaybookDetail({ detail }: { detail: PlaybookDetailResponse }) {
                     <ol className="space-y-2" data-testid="playbook-steps">
                         {entry.steps.map((step) => (
                             <li key={step.position} className="flex gap-3">
-                                <span className="w-5 shrink-0 text-right tabular-nums text-text-muted">
+                                <span className="w-5 shrink-0 text-end tabular-nums text-text-muted">
                                     {step.position}
                                 </span>
                                 <div className="min-w-0">

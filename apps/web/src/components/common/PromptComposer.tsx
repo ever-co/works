@@ -988,7 +988,7 @@ export function PromptComposer({
     // band — and at 13px the labels sit under the prompt text instead of
     // competing with it.
     const menuItemClass = cn(
-        'flex w-full items-center gap-2.5 rounded-lg px-2 py-1.5 text-left text-[13px]',
+        'flex w-full items-center gap-2.5 rounded-lg px-2 py-1.5 text-start text-[13px]',
         'text-text transition-colors dark:text-text-dark',
         'hover:bg-foreground/[0.06] focus:bg-foreground/[0.06] focus:outline-none',
         'dark:hover:bg-white/[0.06] dark:focus:bg-white/[0.06]',

@@ -218,7 +218,7 @@ function GenerationInfoButton({
                 transition
                 portal
                 anchor={{ to: 'bottom start', gap: 8, padding: 12 }}
-                className="z-50 w-72 overflow-hidden rounded-lg border border-border bg-surface text-left shadow-lg transition duration-100 ease-out focus:outline-none data-[closed]:scale-95 data-[closed]:opacity-0 data-[leave]:duration-75 data-[leave]:ease-in dark:border-border-dark dark:bg-surface-dark"
+                className="z-50 w-72 overflow-hidden rounded-lg border border-border bg-surface text-start shadow-lg transition duration-100 ease-out focus:outline-none data-[closed]:scale-95 data-[closed]:opacity-0 data-[leave]:duration-75 data-[leave]:ease-in dark:border-border-dark dark:bg-surface-dark"
             >
                 <span className="block border-b border-border px-3 py-2 text-xs font-semibold text-text dark:border-border-dark dark:text-text-dark">
                     {t('generationInfo.label')}

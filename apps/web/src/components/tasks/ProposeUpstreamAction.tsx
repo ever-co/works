@@ -102,7 +102,7 @@ export function ProposeUpstreamAction({ view }: { view: ProposeUpstreamActionVie
             </Button>
             <p
                 id="propose-upstream-reason"
-                className="max-w-xs text-right text-xs text-text-muted dark:text-text-muted-dark"
+                className="max-w-xs text-end text-xs text-text-muted dark:text-text-muted-dark"
                 data-testid="propose-upstream-reason"
             >
                 {reason}

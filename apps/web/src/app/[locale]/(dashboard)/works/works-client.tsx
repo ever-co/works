@@ -249,7 +249,7 @@ export default function WorksClient({
                             <div
                                 key={card.label}
                                 className={cn(
-                                    'rounded-lg border px-3 py-2 bg-card dark:bg-card-primary-dark text-left min-w-[120px]',
+                                    'rounded-lg border px-3 py-2 bg-card dark:bg-card-primary-dark text-start min-w-[120px]',
                                     'border-border dark:border-border-dark transition-colors',
                                     card.active &&
                                         'border-primary/40 shadow-[0_0_0_1px_rgba(59,130,246,0.08)]',

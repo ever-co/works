@@ -160,7 +160,7 @@ export function GitProviderSelector({
                             <button
                                 onClick={() => onSelect(provider.id)}
                                 className={cn(
-                                    'w-full flex items-center gap-2.5 px-3 py-2 rounded-xl transition-all text-left',
+                                    'w-full flex items-center gap-2.5 px-3 py-2 rounded-xl transition-all text-start',
                                     isSelected
                                         ? 'bg-white/5 dark:bg-white/5 ring-1 ring-primary/30'
                                         : 'hover:bg-white/5 dark:hover:bg-white/5 ring-1 ring-transparent hover:ring-white/10',

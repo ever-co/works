@@ -927,7 +927,7 @@ function SkillBindingTargetPicker({
                                     onMouseDown={(e) => e.preventDefault()}
                                     onClick={() => select(o)}
                                     onMouseEnter={() => setActiveIndex(i)}
-                                    className={`w-full flex items-center justify-between gap-2 px-2 py-1.5 rounded-md text-left text-xs transition-colors ${
+                                    className={`w-full flex items-center justify-between gap-2 px-2 py-1.5 rounded-md text-start text-xs transition-colors ${
                                         i === activeIndex
                                             ? 'bg-surface-secondary dark:bg-surface-secondary-dark text-text dark:text-text-dark'
                                             : 'text-text-secondary dark:text-text-secondary-dark'

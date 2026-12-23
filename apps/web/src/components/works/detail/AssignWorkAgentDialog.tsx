@@ -158,7 +158,7 @@ export function AssignWorkAgentDialog({
                                             disabled={assigningId !== null}
                                             onClick={() => assign(agent)}
                                             className={cn(
-                                                'flex w-full cursor-pointer items-center gap-2.5 rounded-lg border border-border dark:border-border-dark px-2 py-2 text-left transition-colors',
+                                                'flex w-full cursor-pointer items-center gap-2.5 rounded-lg border border-border dark:border-border-dark px-2 py-2 text-start transition-colors',
                                                 'hover:border-border-hover dark:hover:border-border-hover-dark hover:bg-surface-hover dark:hover:bg-surface-hover-dark',
                                                 'focus-visible:border-border-hover dark:focus-visible:border-border-hover-dark focus-visible:bg-surface-hover dark:focus-visible:bg-surface-hover-dark outline-none',
                                                 assigningId !== null &&

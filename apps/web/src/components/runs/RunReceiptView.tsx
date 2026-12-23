@@ -45,7 +45,7 @@ function Row({ label, value, muted }: { label: string; value: React.ReactNode; m
             <dt className="text-text-secondary dark:text-text-secondary-dark">{label}</dt>
             <dd
                 className={cn(
-                    'text-right tabular-nums',
+                    'text-end tabular-nums',
                     muted ? 'text-text-muted' : 'text-text dark:text-text-dark font-medium',
                 )}
             >

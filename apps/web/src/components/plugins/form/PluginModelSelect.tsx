@@ -118,7 +118,7 @@ export function PluginModelSelect({
                 className={cn(
                     'w-full px-3 py-2 rounded-lg border border-border dark:border-border-dark',
                     'bg-surface-secondary dark:bg-surface-secondary-dark/30',
-                    'text-text dark:text-text-dark text-left text-sm',
+                    'text-text dark:text-text-dark text-start text-sm',
                     'focus:outline-none focus:ring-2 focus:ring-primary/50',
                     'flex items-center justify-between gap-2',
                     disabled && 'opacity-50 cursor-not-allowed',
@@ -176,7 +176,7 @@ export function PluginModelSelect({
                                 type="button"
                                 onClick={() => handleSelect(model.id)}
                                 className={cn(
-                                    'w-full px-3 py-2 text-left text-sm',
+                                    'w-full px-3 py-2 text-start text-sm',
                                     'hover:bg-surface-secondary dark:hover:bg-surface-secondary-dark',
                                     model.id === value && 'bg-primary/10 text-primary',
                                 )}
@@ -244,7 +244,7 @@ export function PluginModelSelect({
                                 <button
                                     type="button"
                                     onClick={() => setShowCustomInput(true)}
-                                    className="w-full text-left text-sm text-primary hover:text-primary/80 px-1 py-0.5"
+                                    className="w-full text-start text-sm text-primary hover:text-primary/80 px-1 py-0.5"
                                 >
                                     {t('addCustomModel')}
                                 </button>

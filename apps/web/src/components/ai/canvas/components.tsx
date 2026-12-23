@@ -405,7 +405,7 @@ function Bars({ props }: { props: Record<string, unknown> }) {
                             style={{ width: `${Math.max(2, (it.value / max) * 100)}%` }}
                         />
                     </div>
-                    <span className="w-10 shrink-0 text-right text-text-muted dark:text-text-muted-dark">
+                    <span className="w-10 shrink-0 text-end text-text-muted dark:text-text-muted-dark">
                         {it.value}
                     </span>
                 </div>

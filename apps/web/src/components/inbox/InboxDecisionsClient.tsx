@@ -610,7 +610,7 @@ function DecisionCard({
             data-testid="decision-row"
             data-blocking={context.blocking ? 'true' : 'false'}
             className={cn(
-                'w-full text-left px-4 py-3 transition-colors',
+                'w-full text-start px-4 py-3 transition-colors',
                 active
                     ? 'bg-surface-secondary dark:bg-card-secondary-dark'
                     : 'hover:bg-surface-secondary dark:hover:bg-card-primary-dark',

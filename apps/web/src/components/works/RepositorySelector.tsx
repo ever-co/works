@@ -152,12 +152,12 @@ function RepoItem({
             type="button"
             onClick={onSelect}
             className={cn(
-                'w-full cursor-pointer text-left transition-colors duration-100',
-                'px-3 py-3 border-l-2',
+                'w-full cursor-pointer text-start transition-colors duration-100',
+                'px-3 py-3 border-s-2',
                 'border-b border-border dark:border-border-dark last:border-b-0',
                 isSelected
-                    ? 'border-l-primary bg-primary/6 dark:bg-white/6'
-                    : 'border-l-transparent hover:bg-primary/4 dark:hover:bg-white/4',
+                    ? 'border-s-primary bg-primary/6 dark:bg-white/6'
+                    : 'border-s-transparent hover:bg-primary/4 dark:hover:bg-white/4',
             )}
         >
             <div className="flex items-start justify-between gap-3">

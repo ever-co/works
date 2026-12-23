@@ -535,7 +535,7 @@ function TemplateCard({
             disabled={disabled}
             data-testid={testId}
             aria-pressed={selected}
-            className={`rounded-lg border p-3 text-left transition-colors ${
+            className={`rounded-lg border p-3 text-start transition-colors ${
                 selected
                     ? 'border-primary bg-primary/5'
                     : 'border-border hover:border-primary/40 dark:border-border-dark'

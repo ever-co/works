@@ -184,7 +184,7 @@ function ActivityCard({ entry, col, onSelect }: ActivityCardProps) {
         <button
             type="button"
             onClick={() => onSelect(entry)}
-            className="block w-full text-left cursor-pointer"
+            className="block w-full text-start cursor-pointer"
         >
             {cardContent}
         </button>

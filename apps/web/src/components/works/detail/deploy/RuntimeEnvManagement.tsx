@@ -448,7 +448,7 @@ function ModeCard({
             type="button"
             onClick={onClick}
             disabled={disabled}
-            className={`flex items-start gap-2 rounded-md border p-2 text-left transition-colors disabled:opacity-50 ${
+            className={`flex items-start gap-2 rounded-md border p-2 text-start transition-colors disabled:opacity-50 ${
                 active
                     ? 'border-primary bg-primary/5 ring-1 ring-primary'
                     : 'border-border hover:border-muted-foreground/40'

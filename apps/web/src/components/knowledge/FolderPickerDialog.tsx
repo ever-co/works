@@ -239,7 +239,7 @@ export function FolderPickerDialog({
                                                 : undefined
                                         }
                                         className={cn(
-                                            'flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left text-sm',
+                                            'flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-start text-sm',
                                             'text-text dark:text-text-dark',
                                             isActive && 'bg-surface-secondary dark:bg-white/5',
                                             selected && 'ring-1 ring-primary/50 bg-primary/10',

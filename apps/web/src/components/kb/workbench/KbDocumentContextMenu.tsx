@@ -763,7 +763,7 @@ const ContextMenuPanel = function ContextMenuPanel({
                         className={menuItemClasses(false)}
                     >
                         <Lock className="h-3.5 w-3.5" aria-hidden="true" />
-                        <span className="flex-1 text-left">{labels.lock}</span>
+                        <span className="flex-1 text-start">{labels.lock}</span>
                         <span aria-hidden="true">›</span>
                     </button>
                     {lockSubmenuOpen ? (
@@ -926,7 +926,7 @@ function MenuItem({
             className={menuItemClasses(disabled, tone)}
         >
             <Icon className="h-3.5 w-3.5" aria-hidden="true" />
-            <span className="flex-1 text-left">
+            <span className="flex-1 text-start">
                 {label}
                 {disabled && disabledHint ? (
                     <span
@@ -943,7 +943,7 @@ function MenuItem({
 
 function menuItemClasses(disabled: boolean | undefined, tone: 'default' | 'danger' = 'default') {
     return cn(
-        'flex w-full items-center gap-2 rounded-sm px-2 py-1.5 text-left text-sm',
+        'flex w-full items-center gap-2 rounded-sm px-2 py-1.5 text-start text-sm',
         'transition-colors outline-none',
         'hover:bg-surface-hover dark:hover:bg-surface-hover-dark',
         'focus-visible:bg-surface-hover dark:focus-visible:bg-surface-hover-dark',

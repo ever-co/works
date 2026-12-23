@@ -52,7 +52,7 @@ export interface AppsCatalogBrowserProps {
 }
 
 const card = cn(
-    'h-full w-full rounded-lg border p-4 text-left transition-colors',
+    'h-full w-full rounded-lg border p-4 text-start transition-colors',
     'border-card-border dark:border-border-secondary-dark',
 );
 const badge =

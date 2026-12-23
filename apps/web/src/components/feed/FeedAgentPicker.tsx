@@ -107,7 +107,7 @@ export function FeedAgentPicker({
                                                     {tStatus(statusKey as never)}
                                                 </span>
                                             ) : null}
-                                            <span className="w-16 text-right text-xs tabular-nums text-text-muted dark:text-text-muted-dark">
+                                            <span className="w-16 text-end text-xs tabular-nums text-text-muted dark:text-text-muted-dark">
                                                 {t('agentPicker.entryCount', {
                                                     count: actor.count,
                                                 })}

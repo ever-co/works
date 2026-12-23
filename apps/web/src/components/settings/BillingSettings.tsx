@@ -1141,7 +1141,7 @@ export function BillingSettings({
                                         aria-pressed={selectedPackId === pack.id}
                                         onClick={() => setSelectedPackId(pack.id)}
                                         className={cn(
-                                            'rounded-lg border p-3 text-left transition-colors',
+                                            'rounded-lg border p-3 text-start transition-colors',
                                             selectedPackId === pack.id
                                                 ? 'border-primary/60 bg-primary/5'
                                                 : 'border-border dark:border-border-dark hover:border-primary/40',

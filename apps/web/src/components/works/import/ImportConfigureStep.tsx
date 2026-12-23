@@ -304,7 +304,7 @@ export function ImportConfigureStep({
                             type="button"
                             onClick={() => onManualSourceTypeChange('awesome_readme')}
                             className={cn(
-                                'p-4 rounded-lg border-2 text-left transition-all',
+                                'p-4 rounded-lg border-2 text-start transition-all',
                                 'bg-card dark:bg-card-primary-dark/30',
                                 manualSourceType === 'awesome_readme'
                                     ? 'border-primary shadow-md'
@@ -324,7 +324,7 @@ export function ImportConfigureStep({
                             type="button"
                             onClick={() => onManualSourceTypeChange('data_repo')}
                             className={cn(
-                                'p-4 rounded-lg border-2 text-left transition-all',
+                                'p-4 rounded-lg border-2 text-start transition-all',
                                 'bg-card dark:bg-card-primary-dark/30',
                                 manualSourceType === 'data_repo'
                                     ? 'border-primary shadow-md'
@@ -405,7 +405,7 @@ export function ImportConfigureStep({
                                 onClick={() => onAwesomeReadmeImportModeChange('clone')}
                                 disabled={isPending}
                                 className={cn(
-                                    'flex items-start gap-3 rounded-lg border p-4 text-left transition-all',
+                                    'flex items-start gap-3 rounded-lg border p-4 text-start transition-all',
                                     'bg-card dark:bg-card-primary-dark/30',
                                     awesomeReadmeImportMode === 'clone'
                                         ? 'border-primary shadow-sm'
@@ -428,7 +428,7 @@ export function ImportConfigureStep({
                                 onClick={() => onAwesomeReadmeImportModeChange('reuse_source')}
                                 disabled={isPending}
                                 className={cn(
-                                    'flex items-start gap-3 rounded-lg border p-4 text-left transition-all',
+                                    'flex items-start gap-3 rounded-lg border p-4 text-start transition-all',
                                     'bg-card dark:bg-card-primary-dark/30',
                                     awesomeReadmeImportMode === 'reuse_source'
                                         ? 'border-primary shadow-sm'

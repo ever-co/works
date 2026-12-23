@@ -75,7 +75,7 @@ function isEscapeForPanel(target: EventTarget | null, panel: HTMLElement | null)
 }
 
 const ROW_BUTTON =
-    'flex w-full min-h-11 items-start gap-2 rounded-lg px-2 py-2 text-left transition-colors md:min-h-0 hover:bg-surface dark:hover:bg-surface-secondary-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary';
+    'flex w-full min-h-11 items-start gap-2 rounded-lg px-2 py-2 text-start transition-colors md:min-h-0 hover:bg-surface dark:hover:bg-surface-secondary-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary';
 const GROUP_HEADING =
     'mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-text-secondary dark:text-text-secondary-dark';
 

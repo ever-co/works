@@ -393,7 +393,7 @@ function OptionGroup({
                             onClick={() => onPick(option.value)}
                             data-testid={`work-template-option-${option.value}`}
                             className={cn(
-                                'flex w-full items-start gap-3 rounded-lg border px-3 py-2 text-left transition-colors',
+                                'flex w-full items-start gap-3 rounded-lg border px-3 py-2 text-start transition-colors',
                                 selected
                                     ? 'border-primary/60 bg-primary/10'
                                     : 'border-transparent hover:border-border hover:bg-surface dark:hover:border-border-dark dark:hover:bg-white/6',

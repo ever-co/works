@@ -326,7 +326,7 @@ export function LibraryFolderRail({
                             setNameDialog({ mode: 'create', parent: null });
                         }}
                         className={cn(
-                            'mt-3 inline-flex items-center gap-1.5 rounded-md px-2 py-1.5 text-left text-sm text-text dark:text-text-dark',
+                            'mt-3 inline-flex items-center gap-1.5 rounded-md px-2 py-1.5 text-start text-sm text-text dark:text-text-dark',
                             'hover:bg-surface-secondary dark:hover:bg-white/5',
                             (!canManage || atFolderLimit) && 'cursor-not-allowed opacity-50',
                         )}
@@ -439,7 +439,7 @@ function RailButton({
             aria-current={active ? 'true' : undefined}
             onClick={onClick}
             className={cn(
-                'flex min-w-0 flex-1 items-center gap-2 rounded-md px-2 py-1.5 text-left transition-colors',
+                'flex min-w-0 flex-1 items-center gap-2 rounded-md px-2 py-1.5 text-start transition-colors',
                 active
                     ? 'bg-primary/10 text-text dark:bg-primary/20 dark:text-text-dark'
                     : 'text-text-secondary hover:bg-surface-secondary dark:text-text-secondary-dark/80 dark:hover:bg-white/5',

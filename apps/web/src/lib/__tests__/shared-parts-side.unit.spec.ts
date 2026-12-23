@@ -17,6 +17,9 @@ const FIELD_PART =
 
 const TABLE_PART = /<(?:table|caption|thead|tbody|tfoot|tr|th|td)\b(?:=>|[^>])*>/g;
 
+/** The text of a row, a menu entry or a card, also when its classes stand in a constant. */
+const TEXT_SIDE = /(?<=[\s'"`:])(?<!\brtl:)text-(?:left|right)\b/;
+
 /** A table of code, commands or paths reads from the left everywhere. */
 const READS_FROM_THE_LEFT = /\bdir="ltr"/;
 
@@ -50,6 +53,12 @@ describe('the parts every page is built from', () => {
 
     it('keeps the icon of a field and the room for it on the same side', () => {
         expect(files.flatMap((file) => fixedSides(file, FIELD_PART))).toEqual([]);
+    });
+
+    it('starts the text of a row, a menu entry and a card where the page starts', () => {
+        const fixed = files.filter((file) => TEXT_SIDE.test(readFileSync(file, 'utf8')));
+
+        expect(fixed).toEqual([]);
     });
 
     it('keeps the headings of a table at the start of their column', () => {

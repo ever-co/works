@@ -159,7 +159,7 @@ export function ComputerControls({
                         <button
                             type="button"
                             role="menuitem"
-                            className="block w-full rounded px-2 py-1.5 text-left hover:bg-surface-hover dark:hover:bg-surface-hover-dark"
+                            className="block w-full rounded px-2 py-1.5 text-start hover:bg-surface-hover dark:hover:bg-surface-hover-dark"
                             onClick={() => {
                                 setMenuOpen(false);
                                 onOpenProfile();
@@ -170,7 +170,7 @@ export function ComputerControls({
                         <button
                             type="button"
                             role="menuitem"
-                            className="block w-full rounded px-2 py-1.5 text-left hover:bg-surface-hover dark:hover:bg-surface-hover-dark"
+                            className="block w-full rounded px-2 py-1.5 text-start hover:bg-surface-hover dark:hover:bg-surface-hover-dark"
                             onClick={onCopyLink}
                         >
                             {linkCopied ? t('linkCopied') : t('copyLink')}
@@ -178,7 +178,7 @@ export function ComputerControls({
                         <button
                             type="button"
                             role="menuitem"
-                            className="flex w-full items-center gap-2 rounded px-2 py-1.5 text-left hover:bg-surface-hover dark:hover:bg-surface-hover-dark"
+                            className="flex w-full items-center gap-2 rounded px-2 py-1.5 text-start hover:bg-surface-hover dark:hover:bg-surface-hover-dark"
                             onClick={() => {
                                 setMenuOpen(false);
                                 onOpenShortcuts();
@@ -196,7 +196,7 @@ export function ComputerControls({
                         <button
                             type="button"
                             role="menuitem"
-                            className="block w-full rounded px-2 py-1.5 text-left text-danger hover:bg-surface-hover dark:hover:bg-surface-hover-dark"
+                            className="block w-full rounded px-2 py-1.5 text-start text-danger hover:bg-surface-hover dark:hover:bg-surface-hover-dark"
                             onClick={() => {
                                 setMenuOpen(false);
                                 onEndSession();

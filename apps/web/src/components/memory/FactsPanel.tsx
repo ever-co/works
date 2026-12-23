@@ -781,7 +781,7 @@ export function FactsPanel({ initial, initialLoadFailed, onTidyUp }: FactsPanelP
                                 <Plus className="w-4 h-4" strokeWidth={1.5} aria-hidden />
                                 {t('addFact')}
                             </button>
-                            <div className="w-full max-w-md text-left">
+                            <div className="w-full max-w-md text-start">
                                 <p className="text-xs font-medium text-text-muted dark:text-text-muted-dark">
                                     {t('emptyStarterPromptLabel')}
                                 </p>

@@ -451,7 +451,7 @@ function KbTreeGroup({
                 aria-expanded={open}
                 data-testid={`kb-workbench-group-toggle-${cls}`}
                 className={cn(
-                    'flex w-full items-center gap-1.5 rounded px-2 py-1 text-left',
+                    'flex w-full items-center gap-1.5 rounded px-2 py-1 text-start',
                     'text-[11px] font-semibold uppercase tracking-wider',
                     'text-text-muted hover:bg-card-hover dark:text-text-muted-dark/70',
                     'dark:hover:bg-card-primary-dark/40',

@@ -200,7 +200,7 @@ export function IdeasPageClient({
                             <DropdownMenuItem asChild>
                                 <Link
                                     href="/settings/work-agent#auto-generate-ideas"
-                                    className="w-full text-left"
+                                    className="w-full text-start"
                                 >
                                     {t('gears.autoGenerate')}
                                 </Link>
@@ -208,7 +208,7 @@ export function IdeasPageClient({
                             <DropdownMenuItem asChild>
                                 <Link
                                     href="/settings/work-agent#auto-build-works"
-                                    className="w-full text-left"
+                                    className="w-full text-start"
                                 >
                                     {t('gears.autoBuild')}
                                 </Link>
@@ -216,7 +216,7 @@ export function IdeasPageClient({
                             <DropdownMenuItem asChild>
                                 <Link
                                     href="/settings/work-agent#auto-retry"
-                                    className="w-full text-left"
+                                    className="w-full text-start"
                                 >
                                     {t('gears.autoRetry')}
                                 </Link>
@@ -224,7 +224,7 @@ export function IdeasPageClient({
                             <DropdownMenuItem asChild>
                                 <Link
                                     href="/settings/work-agent#account-budgets"
-                                    className="w-full text-left"
+                                    className="w-full text-start"
                                 >
                                     {t('gears.accountBudgets')}
                                 </Link>

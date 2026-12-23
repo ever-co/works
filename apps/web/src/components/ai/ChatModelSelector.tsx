@@ -337,7 +337,7 @@ function ModelRow({
             type="button"
             onClick={onSelect}
             className={cn(
-                'flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left text-xs',
+                'flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-start text-xs',
                 'transition-colors duration-75 cursor-pointer',
                 active
                     ? 'bg-primary/8 text-text dark:bg-primary/12 dark:text-white'

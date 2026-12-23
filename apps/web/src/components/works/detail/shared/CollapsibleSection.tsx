@@ -28,7 +28,7 @@ export function CollapsibleSection({
             <button
                 type="button"
                 onClick={() => setIsExpanded(!isExpanded)}
-                className="w-full px-6 py-4 flex items-center justify-between bg-card dark:bg-card-primary-dark/10 text-left hover:bg-surface dark:hover:bg-surface-dark transition-colors"
+                className="w-full px-6 py-4 flex items-center justify-between bg-card dark:bg-card-primary-dark/10 text-start hover:bg-surface dark:hover:bg-surface-dark transition-colors"
             >
                 <div>
                     <h3 className="text-lg font-medium text-text dark:text-text-dark">{title}</h3>
