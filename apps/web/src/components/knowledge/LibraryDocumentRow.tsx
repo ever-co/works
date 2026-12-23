@@ -216,7 +216,7 @@ export function LibraryDocumentRow({
                         <div
                             role="menu"
                             data-testid={`library-doc-menu-panel-${document.id}`}
-                            className="absolute right-0 top-9 z-20 min-w-[13rem] rounded-md border border-border bg-surface p-1 text-sm shadow-lg dark:border-border-dark dark:bg-surface-dark"
+                            className="absolute end-0 top-9 z-20 min-w-[13rem] rounded-md border border-border bg-surface p-1 text-sm shadow-lg dark:border-border-dark dark:bg-surface-dark"
                         >
                             {href ? (
                                 <Link
