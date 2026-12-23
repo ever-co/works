@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useState, useTransition } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { toast } from 'sonner';
 import {
     fleetCloudPriceSentence,
@@ -70,6 +70,7 @@ export function NewCloudComputerDialog({
     onCreated?: (created: FleetCloudCreateResponse) => void;
 }) {
     const t = useTranslations('fleet.cloud');
+    const locale = useLocale();
     const [providers, setProviders] = useState<FleetCloudProviderView[] | null>(null);
     const [form, setForm] = useState<CloudForm>(() => initialCloudForm());
     const [options, setOptions] = useState<FleetCloudOptionsView | null>(null);
@@ -361,10 +362,12 @@ export function NewCloudComputerDialog({
                                                 month: money(
                                                     entry.priceMonthlyCents,
                                                     options?.currency,
+                                                    locale,
                                                 ),
                                                 hour: hourly(
                                                     entry.priceHourlyCents,
                                                     options?.currency,
+                                                    locale,
                                                 ),
                                             })}
                                         </span>
@@ -425,7 +428,7 @@ export function NewCloudComputerDialog({
                                 data-testid="fleet-cloud-price-changed"
                             >
                                 {t('create.priceChanged', {
-                                    price: money(priceChanged, options?.currency),
+                                    price: money(priceChanged, options?.currency, locale),
                                 })}
                             </p>
                         ) : null}
@@ -474,9 +477,10 @@ export function NewCloudComputerDialog({
                             disabled={!canCreate}
                             data-testid="fleet-cloud-create"
                         >
-                            {createLabelPrice(size, options?.currency)
+                            {createLabelPrice(size, options?.currency, locale)
                                 ? t('create.createWithPrice', {
-                                      price: createLabelPrice(size, options?.currency) ?? '',
+                                      price:
+                                          createLabelPrice(size, options?.currency, locale) ?? '',
                                   })
                                 : t('create.create')}
                         </Button>

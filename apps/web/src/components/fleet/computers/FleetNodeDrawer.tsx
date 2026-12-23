@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { AlertTriangle, KeyRound, Pin, PinOff, Plus, X } from 'lucide-react';
 import {
     describeFleetModelProvider,
@@ -134,6 +134,7 @@ export function FleetNodeDrawer({
     const formatMoment = (value: string | null) => dateTimeText(value, DAY_AND_TIME);
     // Fleet agent readiness: the Agents block.
     const tAgents = useTranslations('fleet.agents');
+    const locale = useLocale();
     const [tags, setTags] = useState<string[]>([]);
     const [pinned, setPinned] = useState(false);
     const [draft, setDraft] = useState('');
@@ -576,7 +577,7 @@ export function FleetNodeDrawer({
                                 className="text-text dark:text-text-dark"
                                 data-testid="fleet-node-drawer-ceiling"
                             >
-                                {formatCeilingCents(node.dailyCostCeilingCents) ??
+                                {formatCeilingCents(node.dailyCostCeilingCents, locale) ??
                                     t('costCeiling.nodeInherit')}
                                 {node.dailyCostTrippedOn ? (
                                     <span className="block text-xs text-warning">
