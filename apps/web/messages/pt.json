@@ -3036,7 +3036,7 @@
             },
             "custom": {
                 "summary": "{count, plural, =0 {Ainda não há habilidades escritas à mão.} one {# habilidade escrita à mão.} other {# habilidades escritas à mão.}}",
-                "new": "Nova habilidade",
+                "new": "Nova Habilidade",
                 "formTitle": "New custom Skill",
                 "title": "Title",
                 "titlePlaceholder": "e.g. Code review checklist",
