@@ -5482,7 +5482,8 @@
                     "skills": "Habilidades e suas vinculações",
                     "tasks": "Tarefas",
                     "taskChat": "Conversas das tarefas",
-                    "taskChatNote": "As conversas podem aumentar bastante o tamanho. Ative-as só quando precisar delas."
+                    "taskChatNote": "As conversas podem aumentar bastante o tamanho. Ative-as só quando precisar delas.",
+                    "knowledgeBaseNote": "Os documentos da base de conhecimento não fazem parte da exportação."
                 },
                 "exportButton": "Exportar Dados",
                 "exporting": "Exportando...",

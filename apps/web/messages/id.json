@@ -5482,7 +5482,8 @@
                     "skills": "Keterampilan dan penyambungannya",
                     "tasks": "Tugas",
                     "taskChat": "Utas obrolan tugas",
-                    "taskChatNote": "Utas obrolan bisa membuat ukurannya jauh lebih besar. Aktifkan hanya saat Anda membutuhkannya."
+                    "taskChatNote": "Utas obrolan bisa membuat ukurannya jauh lebih besar. Aktifkan hanya saat Anda membutuhkannya.",
+                    "knowledgeBaseNote": "Dokumen Basis Pengetahuan tidak termasuk dalam ekspor."
                 },
                 "exportButton": "Ekspor Data",
                 "exporting": "Mengekspor...",

@@ -5482,7 +5482,8 @@
                     "skills": "Competenze e relativi collegamenti",
                     "tasks": "Task",
                     "taskChat": "Thread di chat dei task",
-                    "taskChatNote": "I thread di chat possono aumentare molto le dimensioni. Attivali solo quando ti servono."
+                    "taskChatNote": "I thread di chat possono aumentare molto le dimensioni. Attivali solo quando ti servono.",
+                    "knowledgeBaseNote": "I documenti della base di conoscenza non fanno parte dell'esportazione."
                 },
                 "exportButton": "Esporta dati",
                 "exporting": "Esportazione in corso...",
