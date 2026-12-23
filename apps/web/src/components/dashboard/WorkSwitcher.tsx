@@ -392,7 +392,7 @@ export function WorkSwitcher() {
                                                     </div>
                                                     <div
                                                         dir="auto"
-                                                        className="truncate pl-6 text-xs text-text-muted dark:text-text-muted-dark"
+                                                        className="truncate ps-6 text-xs text-text-muted dark:text-text-muted-dark"
                                                     >
                                                         {work.slug}
                                                     </div>
