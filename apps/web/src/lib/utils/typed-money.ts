@@ -1,3 +1,5 @@
+import { currencySigns } from './money';
+
 /** An unclear amount has two readings, the larger one first. */
 export type TypedMoney =
     | { kind: 'empty' }
@@ -60,25 +62,6 @@ function withPlainDigits(value: string): string {
         .replace(ARABIC_DIGITS, (digit) => String(digit.charCodeAt(0) - ARABIC_ZERO))
         .replace(/\u066b/g, '.')
         .replace(/\u066c/g, ',');
-}
-
-/** What the page writes next to an amount in this currency, the longest first: `EUR`, `€`. */
-function currencySigns(currency: string, locale: string): string[] {
-    const code = currency.toUpperCase();
-    try {
-        const signs = (['symbol', 'narrowSymbol'] as const).map((currencyDisplay) => {
-            const format = new Intl.NumberFormat(locale, {
-                style: 'currency',
-                currency: code,
-                currencyDisplay,
-            });
-            const sign = format.formatToParts(0).find((part) => part.type === 'currency');
-            return sign?.value ?? code;
-        });
-        return [code, ...signs].sort((a, b) => b.length - a.length);
-    } catch {
-        return [code];
-    }
 }
 
 function withoutCurrencySign(typed: string, currency: string, locale: string): string {
