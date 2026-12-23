@@ -295,6 +295,33 @@ describe('MailService: the account e-mails in the language of the person', () =>
         expect(html).toContain('<bdi>The site build finished in 2 minutes.</bdi>');
     });
 
+    it('keeps the letters of a currency symbol together in a right-to-left budget alert', async () => {
+        const budget = {
+            workName: 'Harbor Notes',
+            scopeLabel: 'Work',
+            capability: 'ai-provider',
+            threshold: '90' as const,
+            currentSpendCents: 9050,
+            capCents: 10000,
+            currency: 'usd',
+            periodLabel: '2026',
+            settingsUrl: LINK,
+        };
+        await service.sendBudgetAlertEmail('mara.lind@example.com', 'Mara Lind', {
+            ...budget,
+            locale: 'ar',
+        });
+        expect(sent().context?.spentLabel).toBe('\u200f90.50\u00a0US$\u200e');
+        expect(sent().context?.capLabel).toBe('\u200f100.00\u00a0US$\u200e');
+
+        sendMail.mockClear();
+        await service.sendBudgetAlertEmail('mara.lind@example.com', 'Mara Lind', {
+            ...budget,
+            locale: 'de',
+        });
+        expect(sent().context?.spentLabel).toBe('90,50\u00a0$');
+    });
+
     it('keeps the provider login whole in a right-to-left ownership offer', async () => {
         const work = {
             id: 'work-1',

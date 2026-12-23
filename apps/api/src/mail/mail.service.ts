@@ -17,6 +17,7 @@ import { stripHtmlTags as stripTagsToText } from '../common/strip-html-tags';
 import {
     DEFAULT_EMAIL_LOCALE,
     intlLocaleOf,
+    isRightToLeft,
     pickEmailLocale,
     type EmailLocale,
 } from './email-locale';
@@ -587,11 +588,16 @@ export class MailService {
                 percent >= 100 ? '#ef4444' : percent >= 90 ? '#f59e0b' : '#3b82f6';
             const formatCents = (cents: number): string => {
                 const dollars = cents / 100;
-                return new Intl.NumberFormat(intlLocaleOf(locale), {
+                const amount = new Intl.NumberFormat(intlLocaleOf(locale), {
                     style: 'currency',
                     currency: context.currency.toUpperCase(),
                     maximumFractionDigits: 2,
                 }).format(dollars);
+                if (isRightToLeft(locale)) {
+                    // A right-to-left line shows "US$" as "$US" unless a mark ends the amount.
+                    return `${amount}\u200e`;
+                }
+                return amount;
             };
 
             const heading = BUDGET_HEADINGS[context.threshold];
