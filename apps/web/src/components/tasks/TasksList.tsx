@@ -582,7 +582,7 @@ function TaskCard({ task, scope }: { task: Task; scope?: TaskScopeRef }) {
                 taskTitle={task.title}
                 scopeKey={scope.key}
                 scopeId={scope.id}
-                className="absolute bottom-3 right-3"
+                className="absolute bottom-3 end-3"
             />
         </div>
     );
@@ -596,11 +596,11 @@ function TaskTable({ tasks, scope }: { tasks: Task[]; scope?: TaskScopeRef }) {
             <table className="w-full text-sm">
                 <thead className="bg-surface-secondary/50 dark:bg-surface-secondary-dark/50 text-xs text-text-secondary">
                     <tr>
-                        <th className="text-left px-4 py-2.5 font-medium">Slug</th>
-                        <th className="text-left px-4 py-2.5 font-medium">Title</th>
-                        <th className="text-left px-4 py-2.5 font-medium">Status</th>
-                        <th className="text-left px-4 py-2.5 font-medium">Priority</th>
-                        <th className="text-left px-4 py-2.5 font-medium">Updated</th>
+                        <th className="text-start px-4 py-2.5 font-medium">Slug</th>
+                        <th className="text-start px-4 py-2.5 font-medium">Title</th>
+                        <th className="text-start px-4 py-2.5 font-medium">Status</th>
+                        <th className="text-start px-4 py-2.5 font-medium">Priority</th>
+                        <th className="text-start px-4 py-2.5 font-medium">Updated</th>
                         {scope && (
                             <th className="px-4 py-2.5 font-medium w-10">
                                 <span className="sr-only">{t('rowMenuColumn')}</span>
@@ -641,7 +641,7 @@ function TaskTable({ tasks, scope }: { tasks: Task[]; scope?: TaskScopeRef }) {
                                     {t.status.replace('_', ' ')}
                                 </span>
                                 {t.delivery && (
-                                    <TaskDeliveryChips delivery={t.delivery} className="ml-1.5" />
+                                    <TaskDeliveryChips delivery={t.delivery} className="ms-1.5" />
                                 )}
                             </td>
                             <td className="px-4 py-2.5">
