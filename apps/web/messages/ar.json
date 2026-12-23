@@ -9693,7 +9693,7 @@
                             "addLink": "إضافة رابط",
                             "noLinks": "لا توجد روابط مخصصة مضافة",
                             "labelPlaceholder": "تسمية الرابط",
-                            "pathPlaceholder": "‎/about‎ أو https://...",
+                            "pathPlaceholder": "/about",
                             "targetSelf": "نفس التبويب",
                             "targetBlank": "تبويب جديد"
                         }
@@ -10183,7 +10183,7 @@
                     "saveSuccess": "تم تحديث النطاق الفرعي.",
                     "saveFailed": "فشل تحديث النطاق الفرعي",
                     "invalidFormat": "استخدم من 3 إلى 63 من الأحرف الصغيرة أو الأرقام أو الواصلات (لا يمكن البدء أو الانتهاء بواصلة).",
-                    "helperSuffix": "‎.ever.works‎",
+                    "helperSuffix": ".ever.works",
                     "readonlyHint": "النطاق الفرعي المُدار للقراءة فقط لهذا الـ Work."
                 },
                 "runtimeEnvVars": {

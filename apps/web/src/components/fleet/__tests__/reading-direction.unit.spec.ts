@@ -49,6 +49,17 @@ describe('Reading direction of machine text on the Fleet pages', () => {
         expect(pathFields.length).toBeGreaterThan(1);
         expect(pathFields.filter(({ field }) => !field.includes('dir='))).toEqual([]);
     });
+
+    it('names the direction of the fields of an environment variable', () => {
+        const variableFields = sources.flatMap(({ text }) =>
+            [...text.matchAll(/^( *)<input\b[\s\S]*?^\1\/>/gm)]
+                .map((match) => match[0])
+                .filter((field) => /aria-label=\{t\('env(?:Name|Value)'\)\}/.test(field)),
+        );
+
+        expect(variableFields.length).toBeGreaterThan(1);
+        expect(variableFields.filter((field) => !field.includes('dir="ltr"'))).toEqual([]);
+    });
 });
 
 /**

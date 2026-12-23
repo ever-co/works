@@ -63,6 +63,19 @@ describe('SubdomainManagement', () => {
         expect(screen.getByText('.ever.works')).toBeInTheDocument();
     });
 
+    it('keeps the label in front of its zone on a page from right to left', async () => {
+        const field = await renderCard({
+            subdomain: 'my-site',
+            fqdn: 'my-site.ever.works',
+            url: 'https://my-site.ever.works',
+            recordOk: true,
+            editable: true,
+        });
+
+        const address = field.closest('[dir="ltr"]');
+        expect(address).toContainElement(screen.getByText('.ever.works'));
+    });
+
     it('before a label is allocated the suffix is the platform one', async () => {
         await renderCard({
             subdomain: null,

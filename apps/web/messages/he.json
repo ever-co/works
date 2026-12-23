@@ -9693,7 +9693,7 @@
                             "addLink": "הוסף קישור",
                             "noLinks": "לא נוספו קישורים מותאמים",
                             "labelPlaceholder": "תווית קישור",
-                            "pathPlaceholder": "‎/about‎ או https://...",
+                            "pathPlaceholder": "/about",
                             "targetSelf": "לשונית זהה",
                             "targetBlank": "לשונית חדשה"
                         }
@@ -10183,7 +10183,7 @@
                     "saveSuccess": "תת-הדומיין עודכן.",
                     "saveFailed": "עדכון תת-הדומיין נכשל",
                     "invalidFormat": "השתמש ב-3 עד 63 אותיות קטנות, ספרות או מקפים (אי אפשר להתחיל או לסיים במקף).",
-                    "helperSuffix": "‎.ever.works‎",
+                    "helperSuffix": ".ever.works",
                     "readonlyHint": "תת-הדומיין המנוהל הוא לקריאה בלבד עבור ה-Work הזה."
                 },
                 "runtimeEnvVars": {

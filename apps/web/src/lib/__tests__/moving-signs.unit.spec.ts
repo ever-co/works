@@ -1,7 +1,23 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { RTL_LOCALES } from '@/lib/constants';
 import { readLocaleBundle } from './locale-messages';
 import { movingSigns, sentences, unmarkedValues } from './moving-signs';
+
+/** Whole values, shown in a place that says its own direction: a mark could be copied with them. */
+const IN_THEIR_OWN_PLACE = [
+    {
+        key: 'dashboard.workDetail.deploy.subdomain.helperSuffix',
+        file: 'works/detail/deploy/SubdomainManagement.tsx',
+        place: /<div dir="ltr"[^>]*>\s*<Input\s[\s\S]*?\{hostSuffix\}/,
+    },
+    {
+        key: 'dashboard.workDetail.settings.websiteConfig.sections.customMenu.pathPlaceholder',
+        file: 'works/detail/shared/WebsiteSettingsForm.tsx',
+        place: /dir="ltr"\s+placeholder=\{tSettings\('sections\.customMenu\.pathPlaceholder'\)\}/,
+    },
+];
 
 /** Texts whose marks are still missing. The list only gets shorter. */
 const KNOWN_WITHOUT_MARKS = ['dashboard.workDetail.appDeploy.preconditions.specInvalid'];
@@ -36,10 +52,17 @@ describe('Signs that move in right-to-left text', () => {
     });
 });
 
+describe('A value that is shown alone', () => {
+    it.each(IN_THEIR_OWN_PLACE)('is read from left to right: $key', ({ file, place }) => {
+        const source = readFileSync(join(process.cwd(), 'src/components', file), 'utf8');
+
+        expect(source).toMatch(place);
+    });
+});
+
 describe.each([...RTL_LOCALES])('The texts of every page in %s', (locale) => {
-    const texts = sentences(readLocaleBundle(locale)).filter(
-        ({ key }) => !KNOWN_WITHOUT_MARKS.includes(key),
-    );
+    const leftOut = [...KNOWN_WITHOUT_MARKS, ...IN_THEIR_OWN_PLACE.map(({ key }) => key)];
+    const texts = sentences(readLocaleBundle(locale)).filter(({ key }) => !leftOut.includes(key));
 
     it('keep the sign of a path, a flag and a number in front', () => {
         const moving = texts
