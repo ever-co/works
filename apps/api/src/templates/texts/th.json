@@ -65,5 +65,21 @@
         "notYou": "หากคุณไม่ได้เป็นผู้เปลี่ยนรหัสผ่าน โปรดรักษาความปลอดภัยของบัญชีทันที",
         "button": "รักษาความปลอดภัยบัญชีของฉัน",
         "copyright": "© {currentYear} {companyOwner} สงวนลิขสิทธิ์"
+    },
+    "new-device-login": {
+        "subject": "มีการเข้าสู่ระบบใหม่ในบัญชี {appName} ของคุณ",
+        "byline": "โดย {companyOwner}",
+        "heading": "เข้าสู่ระบบจากอุปกรณ์ใหม่",
+        "intro": "สวัสดีคุณ {firstName} เราพบการเข้าสู่ระบบบัญชีของคุณจากอุปกรณ์ใหม่",
+        "introNoName": "เราพบการเข้าสู่ระบบบัญชีของคุณจากอุปกรณ์ใหม่",
+        "timeLabel": "เวลา:",
+        "deviceLabel": "อุปกรณ์:",
+        "browserLabel": "เบราว์เซอร์:",
+        "locationLabel": "ตำแหน่ง:",
+        "ipAddressLabel": "ที่อยู่ IP:",
+        "question": "คุณเป็นผู้เข้าสู่ระบบครั้งนี้ใช่หรือไม่",
+        "confirmButton": "ใช่ ฉันเป็นผู้เข้าสู่ระบบเอง",
+        "secureButton": "ไม่ใช่ รักษาความปลอดภัยบัญชีของฉัน",
+        "copyright": "© {currentYear} {companyOwner} สงวนลิขสิทธิ์"
     }
 }

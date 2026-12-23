@@ -65,5 +65,21 @@
         "notYou": "この変更に心当たりがない場合は、すぐにアカウントを保護してください。",
         "button": "アカウントを保護する",
         "copyright": "© {currentYear} {companyOwner} 無断転載を禁じます。"
+    },
+    "new-device-login": {
+        "subject": "{appName} アカウントへの新しいサインイン",
+        "byline": "提供：{companyOwner}",
+        "heading": "新しいデバイスからのサインイン",
+        "intro": "{firstName} さん、新しいデバイスからアカウントへのサインインを確認しました。",
+        "introNoName": "新しいデバイスからアカウントへのサインインを確認しました。",
+        "timeLabel": "日時：",
+        "deviceLabel": "デバイス：",
+        "browserLabel": "ブラウザ：",
+        "locationLabel": "場所：",
+        "ipAddressLabel": "IP アドレス：",
+        "question": "このサインインはご本人によるものですか？",
+        "confirmButton": "はい、本人です",
+        "secureButton": "いいえ、アカウントを保護する",
+        "copyright": "© {currentYear} {companyOwner} 無断転載を禁じます。"
     }
 }

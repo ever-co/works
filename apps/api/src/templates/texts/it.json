@@ -65,5 +65,21 @@
         "notYou": "Se non hai fatto tu questa modifica, proteggi subito il tuo account.",
         "button": "Proteggi il mio account",
         "copyright": "© {currentYear} {companyOwner} Tutti i diritti riservati."
+    },
+    "new-device-login": {
+        "subject": "Nuovo accesso al tuo account {appName}",
+        "byline": "di {companyOwner}",
+        "heading": "Accesso da un nuovo dispositivo",
+        "intro": "{firstName}, abbiamo rilevato un accesso al tuo account da un nuovo dispositivo.",
+        "introNoName": "Abbiamo rilevato un accesso al tuo account da un nuovo dispositivo.",
+        "timeLabel": "Ora:",
+        "deviceLabel": "Dispositivo:",
+        "browserLabel": "Browser:",
+        "locationLabel": "Posizione:",
+        "ipAddressLabel": "Indirizzo IP:",
+        "question": "Eri tu?",
+        "confirmButton": "Sì, ero io",
+        "secureButton": "No, proteggi il mio account",
+        "copyright": "© {currentYear} {companyOwner} Tutti i diritti riservati."
     }
 }

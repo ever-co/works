@@ -65,5 +65,21 @@
         "notYou": "Heb je deze wijziging niet zelf gedaan? Beveilig dan meteen je account.",
         "button": "Mijn account beveiligen",
         "copyright": "© {currentYear} {companyOwner} Alle rechten voorbehouden."
+    },
+    "new-device-login": {
+        "subject": "Nieuwe login op je {appName}-account",
+        "byline": "door {companyOwner}",
+        "heading": "Login vanaf een nieuw apparaat",
+        "intro": "{firstName}, we zagen dat er vanaf een nieuw apparaat is ingelogd op je account.",
+        "introNoName": "We zagen dat er vanaf een nieuw apparaat is ingelogd op je account.",
+        "timeLabel": "Tijdstip:",
+        "deviceLabel": "Apparaat:",
+        "browserLabel": "Browser:",
+        "locationLabel": "Locatie:",
+        "ipAddressLabel": "IP-adres:",
+        "question": "Was jij dit?",
+        "confirmButton": "Ja, dat was ik",
+        "secureButton": "Nee, mijn account beveiligen",
+        "copyright": "© {currentYear} {companyOwner} Alle rechten voorbehouden."
     }
 }

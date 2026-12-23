@@ -65,5 +65,21 @@
         "notYou": "अगर यह बदलाव आपने नहीं किया है, तो कृपया तुरंत अपना खाता सुरक्षित करें।",
         "button": "मेरा खाता सुरक्षित करें",
         "copyright": "© {currentYear} {companyOwner} सर्वाधिकार सुरक्षित।"
+    },
+    "new-device-login": {
+        "subject": "आपके {appName} खाते में नया साइन इन",
+        "byline": "{companyOwner} द्वारा",
+        "heading": "नए डिवाइस से साइन इन",
+        "intro": "नमस्ते {firstName}, हमने देखा कि किसी नए डिवाइस से आपके खाते में साइन इन किया गया है।",
+        "introNoName": "हमने देखा कि किसी नए डिवाइस से आपके खाते में साइन इन किया गया है।",
+        "timeLabel": "समय:",
+        "deviceLabel": "डिवाइस:",
+        "browserLabel": "ब्राउज़र:",
+        "locationLabel": "स्थान:",
+        "ipAddressLabel": "IP पता:",
+        "question": "क्या यह साइन इन आपने किया था?",
+        "confirmButton": "हाँ, यह मैंने किया था",
+        "secureButton": "नहीं, मेरा खाता सुरक्षित करें",
+        "copyright": "© {currentYear} {companyOwner} सर्वाधिकार सुरक्षित।"
     }
 }

@@ -344,33 +344,30 @@ export class MailService {
     @OnEvent(UserNewDeviceLoginEvent.EVENT_NAME)
     async sendNewDeviceAlert(data: UserNewDeviceLoginEvent): Promise<void> {
         try {
-            const verifyUrl = data.verifyUrl;
-            const secureAccountUrl = data.secureAccountUrl;
-            const appName = config.branding.appName();
-
             const recipient = this.requireEmail(data.user.email, 'mail to user');
             if (!recipient) {
                 return;
             }
+            const locale = pickEmailLocale(data.user.locale);
+            const written = this.writtenIn('new-device-login', locale, {
+                firstName: data.user.username,
+                loginTime: this.formatDateTime(data.loginTime, locale),
+                // Security: strip HTML tags from header-derived fields before
+                // passing them into the Handlebars context (defence-in-depth).
+                device: this.stripHtmlTags(data.device),
+                browser: this.stripHtmlTags(data.browser),
+                location: this.stripHtmlTags(data.location),
+                ipAddress: this.stripHtmlTags(data.ipAddress),
+                verifyUrl: data.verifyUrl,
+                verifyToken: data.verifyToken,
+                secureAccountUrl: data.secureAccountUrl,
+            });
             await this.mailerService.sendMail(
                 {
                     to: recipient,
-                    subject: `New login to your ${appName} account`,
+                    subject: written.subject,
                     template: 'new-device-login',
-                    context: {
-                        ...this.getBrandingContext(),
-                        firstName: data.user.username,
-                        loginTime: this.formatDateTime(data.loginTime),
-                        // Security: strip HTML tags from header-derived fields before
-                        // passing them into the Handlebars context (defence-in-depth).
-                        device: this.stripHtmlTags(data.device),
-                        browser: this.stripHtmlTags(data.browser),
-                        location: this.stripHtmlTags(data.location),
-                        ipAddress: this.stripHtmlTags(data.ipAddress),
-                        verifyUrl,
-                        verifyToken: data.verifyToken,
-                        secureAccountUrl,
-                    },
+                    context: written.context,
                 },
                 PERSONAL_MAIL,
             );

@@ -65,5 +65,21 @@
         "notYou": "Jika Anda tidak melakukan perubahan ini, segera amankan akun Anda.",
         "button": "Amankan Akun Saya",
         "copyright": "© {currentYear} {companyOwner} Hak cipta dilindungi undang-undang."
+    },
+    "new-device-login": {
+        "subject": "Aktivitas masuk baru di akun {appName} Anda",
+        "byline": "oleh {companyOwner}",
+        "heading": "Masuk dari Perangkat Baru",
+        "intro": "{firstName}, kami mendeteksi aktivitas masuk ke akun Anda dari perangkat baru.",
+        "introNoName": "Kami mendeteksi aktivitas masuk ke akun Anda dari perangkat baru.",
+        "timeLabel": "Waktu:",
+        "deviceLabel": "Perangkat:",
+        "browserLabel": "Browser:",
+        "locationLabel": "Lokasi:",
+        "ipAddressLabel": "Alamat IP:",
+        "question": "Apakah ini Anda?",
+        "confirmButton": "Ya, ini saya",
+        "secureButton": "Bukan, amankan akun saya",
+        "copyright": "© {currentYear} {companyOwner} Hak cipta dilindungi undang-undang."
     }
 }

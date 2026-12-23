@@ -65,5 +65,21 @@
         "notYou": "إذا لم تُجرِ هذا التغيير، فأمّن حسابك على الفور.",
         "button": "تأمين حسابي",
         "copyright": "© {currentYear} {companyOwner} جميع الحقوق محفوظة."
+    },
+    "new-device-login": {
+        "subject": "تسجيل دخول جديد إلى حسابك في {appName}",
+        "byline": "من {companyOwner}",
+        "heading": "تسجيل دخول من جهاز جديد",
+        "intro": "{firstName}، لاحظنا تسجيل دخول إلى حسابك من جهاز جديد.",
+        "introNoName": "لاحظنا تسجيل دخول إلى حسابك من جهاز جديد.",
+        "timeLabel": "الوقت:",
+        "deviceLabel": "الجهاز:",
+        "browserLabel": "المتصفح:",
+        "locationLabel": "الموقع:",
+        "ipAddressLabel": "عنوان IP:",
+        "question": "هل كنت أنت؟",
+        "confirmButton": "نعم، كنت أنا",
+        "secureButton": "لا، أمّن حسابي",
+        "copyright": "© {currentYear} {companyOwner} جميع الحقوق محفوظة."
     }
 }

@@ -11,6 +11,7 @@ export const TRANSLATED_EMAIL_TEMPLATES = [
     'magic-link',
     'welcome',
     'password-changed',
+    'new-device-login',
 ] as const;
 
 export type TranslatedEmailTemplate = (typeof TRANSLATED_EMAIL_TEMPLATES)[number];

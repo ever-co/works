@@ -65,5 +65,21 @@
         "notYou": "Якщо ви не змінювали пароль, негайно захистіть свій обліковий запис.",
         "button": "Захистити мій обліковий запис",
         "copyright": "© {currentYear} {companyOwner} Усі права захищено."
+    },
+    "new-device-login": {
+        "subject": "Новий вхід до облікового запису в {appName}",
+        "byline": "від {companyOwner}",
+        "heading": "Вхід із нового пристрою",
+        "intro": "{firstName}, ми помітили вхід до вашого облікового запису з нового пристрою.",
+        "introNoName": "Ми помітили вхід до вашого облікового запису з нового пристрою.",
+        "timeLabel": "Час:",
+        "deviceLabel": "Пристрій:",
+        "browserLabel": "Браузер:",
+        "locationLabel": "Місцезнаходження:",
+        "ipAddressLabel": "IP-адреса:",
+        "question": "Це були ви?",
+        "confirmButton": "Так, це я",
+        "secureButton": "Ні, захистити мій обліковий запис",
+        "copyright": "© {currentYear} {companyOwner} Усі права захищено."
     }
 }

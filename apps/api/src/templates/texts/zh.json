@@ -65,5 +65,21 @@
         "notYou": "如果这不是您本人的操作，请立即保护您的账户。",
         "button": "保护我的账户",
         "copyright": "© {currentYear} {companyOwner} 保留所有权利。"
+    },
+    "new-device-login": {
+        "subject": "您的 {appName} 账户有新的登录",
+        "byline": "由 {companyOwner} 提供",
+        "heading": "新设备登录",
+        "intro": "{firstName}，我们发现有新设备登录了您的账户。",
+        "introNoName": "我们发现有新设备登录了您的账户。",
+        "timeLabel": "时间：",
+        "deviceLabel": "设备：",
+        "browserLabel": "浏览器：",
+        "locationLabel": "位置：",
+        "ipAddressLabel": "IP 地址：",
+        "question": "这是您本人的操作吗？",
+        "confirmButton": "是，是我本人",
+        "secureButton": "不是，保护我的账户",
+        "copyright": "© {currentYear} {companyOwner} 保留所有权利。"
     }
 }

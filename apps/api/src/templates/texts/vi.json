@@ -65,5 +65,21 @@
         "notYou": "Nếu bạn không thực hiện thay đổi này, hãy bảo vệ tài khoản của bạn ngay lập tức.",
         "button": "Bảo vệ tài khoản của tôi",
         "copyright": "© {currentYear} {companyOwner} Bảo lưu mọi quyền."
+    },
+    "new-device-login": {
+        "subject": "Có lượt đăng nhập mới vào tài khoản {appName} của bạn",
+        "byline": "của {companyOwner}",
+        "heading": "Đăng nhập từ thiết bị mới",
+        "intro": "{firstName}, chúng tôi nhận thấy có lượt đăng nhập vào tài khoản của bạn từ một thiết bị mới.",
+        "introNoName": "Chúng tôi nhận thấy có lượt đăng nhập vào tài khoản của bạn từ một thiết bị mới.",
+        "timeLabel": "Thời gian:",
+        "deviceLabel": "Thiết bị:",
+        "browserLabel": "Trình duyệt:",
+        "locationLabel": "Vị trí:",
+        "ipAddressLabel": "Địa chỉ IP:",
+        "question": "Đây có phải là bạn không?",
+        "confirmButton": "Đúng, đó là tôi",
+        "secureButton": "Không, bảo vệ tài khoản của tôi",
+        "copyright": "© {currentYear} {companyOwner} Bảo lưu mọi quyền."
     }
 }

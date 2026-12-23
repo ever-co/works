@@ -65,5 +65,21 @@
         "notYou": "Si vous n’êtes pas à l’origine de cette modification, sécurisez votre compte immédiatement.",
         "button": "Sécuriser mon compte",
         "copyright": "© {currentYear} {companyOwner} Tous droits réservés."
+    },
+    "new-device-login": {
+        "subject": "Nouvelle connexion à votre compte {appName}",
+        "byline": "par {companyOwner}",
+        "heading": "Connexion depuis un nouvel appareil",
+        "intro": "{firstName}, nous avons détecté une connexion à votre compte depuis un nouvel appareil.",
+        "introNoName": "Nous avons détecté une connexion à votre compte depuis un nouvel appareil.",
+        "timeLabel": "Heure :",
+        "deviceLabel": "Appareil :",
+        "browserLabel": "Navigateur :",
+        "locationLabel": "Localisation :",
+        "ipAddressLabel": "Adresse IP :",
+        "question": "Était-ce vous ?",
+        "confirmButton": "Oui, c’était moi",
+        "secureButton": "Non, sécuriser mon compte",
+        "copyright": "© {currentYear} {companyOwner} Tous droits réservés."
     }
 }

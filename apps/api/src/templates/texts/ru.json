@@ -65,5 +65,21 @@
         "notYou": "Если вы не меняли пароль, немедленно защитите свой аккаунт.",
         "button": "Защитить мой аккаунт",
         "copyright": "© {currentYear} {companyOwner} Все права защищены."
+    },
+    "new-device-login": {
+        "subject": "Новый вход в аккаунт {appName}",
+        "byline": "от {companyOwner}",
+        "heading": "Вход с нового устройства",
+        "intro": "{firstName}, мы заметили вход в ваш аккаунт с нового устройства.",
+        "introNoName": "Мы заметили вход в ваш аккаунт с нового устройства.",
+        "timeLabel": "Время:",
+        "deviceLabel": "Устройство:",
+        "browserLabel": "Браузер:",
+        "locationLabel": "Местоположение:",
+        "ipAddressLabel": "IP-адрес:",
+        "question": "Это были вы?",
+        "confirmButton": "Да, это я",
+        "secureButton": "Нет, защитить мой аккаунт",
+        "copyright": "© {currentYear} {companyOwner} Все права защищены."
     }
 }

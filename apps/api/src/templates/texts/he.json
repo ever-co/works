@@ -65,5 +65,21 @@
         "notYou": "אם לא אתם ביצעתם את השינוי הזה, אבטחו את החשבון שלכם מיד.",
         "button": "אבטחת החשבון שלי",
         "copyright": "© {currentYear} {companyOwner} כל הזכויות שמורות."
+    },
+    "new-device-login": {
+        "subject": "כניסה חדשה לחשבון שלכם ב-{appName}",
+        "byline": "מאת {companyOwner}",
+        "heading": "כניסה ממכשיר חדש",
+        "intro": "{firstName}, זיהינו כניסה לחשבון שלכם ממכשיר חדש.",
+        "introNoName": "זיהינו כניסה לחשבון שלכם ממכשיר חדש.",
+        "timeLabel": "שעה:",
+        "deviceLabel": "מכשיר:",
+        "browserLabel": "דפדפן:",
+        "locationLabel": "מיקום:",
+        "ipAddressLabel": "כתובת IP:",
+        "question": "האם זה הייתם אתם?",
+        "confirmButton": "כן, זה הייתי אני",
+        "secureButton": "לא, לאבטח את החשבון שלי",
+        "copyright": "© {currentYear} {companyOwner} כל הזכויות שמורות."
     }
 }

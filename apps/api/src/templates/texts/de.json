@@ -65,5 +65,21 @@
         "notYou": "Wenn Sie diese Änderung nicht vorgenommen haben, sichern Sie Ihr Konto bitte sofort.",
         "button": "Mein Konto sichern",
         "copyright": "© {currentYear} {companyOwner} Alle Rechte vorbehalten."
+    },
+    "new-device-login": {
+        "subject": "Neue Anmeldung bei Ihrem {appName}-Konto",
+        "byline": "von {companyOwner}",
+        "heading": "Anmeldung von einem neuen Gerät",
+        "intro": "{firstName}, wir haben eine Anmeldung bei Ihrem Konto von einem neuen Gerät bemerkt.",
+        "introNoName": "Wir haben eine Anmeldung bei Ihrem Konto von einem neuen Gerät bemerkt.",
+        "timeLabel": "Zeitpunkt:",
+        "deviceLabel": "Gerät:",
+        "browserLabel": "Browser:",
+        "locationLabel": "Standort:",
+        "ipAddressLabel": "IP-Adresse:",
+        "question": "Waren Sie das?",
+        "confirmButton": "Ja, das war ich",
+        "secureButton": "Nein, mein Konto sichern",
+        "copyright": "© {currentYear} {companyOwner} Alle Rechte vorbehalten."
     }
 }

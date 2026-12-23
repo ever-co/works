@@ -65,5 +65,21 @@
         "notYou": "Si no hiciste este cambio, protege tu cuenta de inmediato.",
         "button": "Proteger mi cuenta",
         "copyright": "© {currentYear} {companyOwner} Todos los derechos reservados."
+    },
+    "new-device-login": {
+        "subject": "Nuevo inicio de sesión en tu cuenta de {appName}",
+        "byline": "por {companyOwner}",
+        "heading": "Inicio de sesión desde un dispositivo nuevo",
+        "intro": "{firstName}, detectamos un inicio de sesión en tu cuenta desde un dispositivo nuevo.",
+        "introNoName": "Detectamos un inicio de sesión en tu cuenta desde un dispositivo nuevo.",
+        "timeLabel": "Hora:",
+        "deviceLabel": "Dispositivo:",
+        "browserLabel": "Navegador:",
+        "locationLabel": "Ubicación:",
+        "ipAddressLabel": "Dirección IP:",
+        "question": "¿Fuiste tú?",
+        "confirmButton": "Sí, fui yo",
+        "secureButton": "No, proteger mi cuenta",
+        "copyright": "© {currentYear} {companyOwner} Todos los derechos reservados."
     }
 }

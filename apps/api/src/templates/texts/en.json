@@ -65,5 +65,21 @@
         "notYou": "If you didn't make this change, please secure your account immediately.",
         "button": "Secure My Account",
         "copyright": "© {currentYear} {companyOwner} All rights reserved."
+    },
+    "new-device-login": {
+        "subject": "New login to your {appName} account",
+        "byline": "by {companyOwner}",
+        "heading": "New Device Login",
+        "intro": "{firstName}, we\n                noticed a login to your account from a new device.",
+        "introNoName": "We\n                noticed a login to your account from a new device.",
+        "timeLabel": "Time:",
+        "deviceLabel": "Device:",
+        "browserLabel": "Browser:",
+        "locationLabel": "Location:",
+        "ipAddressLabel": "IP Address:",
+        "question": "Was this you?",
+        "confirmButton": "Yes, this was me",
+        "secureButton": "No, secure my account",
+        "copyright": "© {currentYear} {companyOwner} All rights reserved."
     }
 }

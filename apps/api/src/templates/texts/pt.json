@@ -65,5 +65,21 @@
         "notYou": "Se não foi você que fez essa alteração, proteja sua conta imediatamente.",
         "button": "Proteger minha conta",
         "copyright": "© {currentYear} {companyOwner} Todos os direitos reservados."
+    },
+    "new-device-login": {
+        "subject": "Novo acesso à sua conta do {appName}",
+        "byline": "por {companyOwner}",
+        "heading": "Acesso de um novo dispositivo",
+        "intro": "{firstName}, notamos um acesso à sua conta a partir de um novo dispositivo.",
+        "introNoName": "Notamos um acesso à sua conta a partir de um novo dispositivo.",
+        "timeLabel": "Horário:",
+        "deviceLabel": "Dispositivo:",
+        "browserLabel": "Navegador:",
+        "locationLabel": "Localização:",
+        "ipAddressLabel": "Endereço IP:",
+        "question": "Foi você?",
+        "confirmButton": "Sim, fui eu",
+        "secureButton": "Não, proteger minha conta",
+        "copyright": "© {currentYear} {companyOwner} Todos os direitos reservados."
     }
 }

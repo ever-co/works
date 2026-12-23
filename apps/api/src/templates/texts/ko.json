@@ -65,5 +65,21 @@
         "notYou": "본인이 변경하지 않았다면 즉시 계정을 보호하세요.",
         "button": "내 계정 보호하기",
         "copyright": "© {currentYear} {companyOwner} 모든 권리 보유."
+    },
+    "new-device-login": {
+        "subject": "{appName} 계정에 새 로그인이 있습니다",
+        "byline": "{companyOwner} 제공",
+        "heading": "새 기기에서 로그인",
+        "intro": "{firstName}님, 새 기기에서 계정에 로그인한 기록이 확인되었습니다.",
+        "introNoName": "새 기기에서 계정에 로그인한 기록이 확인되었습니다.",
+        "timeLabel": "시간:",
+        "deviceLabel": "기기:",
+        "browserLabel": "브라우저:",
+        "locationLabel": "위치:",
+        "ipAddressLabel": "IP 주소:",
+        "question": "본인이 로그인하셨나요?",
+        "confirmButton": "네, 본인입니다",
+        "secureButton": "아니요, 내 계정 보호하기",
+        "copyright": "© {currentYear} {companyOwner} 모든 권리 보유."
     }
 }

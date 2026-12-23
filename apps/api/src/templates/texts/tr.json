@@ -65,5 +65,21 @@
         "notYou": "Bu değişikliği siz yapmadıysanız lütfen hesabınızı hemen güvence altına alın.",
         "button": "Hesabımı güvence altına al",
         "copyright": "© {currentYear} {companyOwner} Tüm hakları saklıdır."
+    },
+    "new-device-login": {
+        "subject": "{appName} hesabınıza yeni bir giriş yapıldı",
+        "byline": "{companyOwner} tarafından",
+        "heading": "Yeni cihazdan giriş",
+        "intro": "{firstName}, hesabınıza yeni bir cihazdan giriş yapıldığını fark ettik.",
+        "introNoName": "Hesabınıza yeni bir cihazdan giriş yapıldığını fark ettik.",
+        "timeLabel": "Zaman:",
+        "deviceLabel": "Cihaz:",
+        "browserLabel": "Tarayıcı:",
+        "locationLabel": "Konum:",
+        "ipAddressLabel": "IP adresi:",
+        "question": "Bu siz miydiniz?",
+        "confirmButton": "Evet, bendim",
+        "secureButton": "Hayır, hesabımı güvence altına al",
+        "copyright": "© {currentYear} {companyOwner} Tüm hakları saklıdır."
     }
 }

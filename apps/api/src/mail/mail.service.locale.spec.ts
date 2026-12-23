@@ -10,6 +10,7 @@ import {
     UserCreatedEvent,
     UserForgotPasswordEvent,
     UserMagicLinkRequestedEvent,
+    UserNewDeviceLoginEvent,
     UserPasswordChangedEvent,
 } from '../events';
 import type { MailerService } from './providers/mailer.service';
@@ -86,6 +87,28 @@ describe('MailService: the account e-mails in the language of the person', () =>
         await service.sendPasswordChanged(new UserPasswordChangedEvent(person(null), new Date()));
 
         expect(sent().subject).toBe('Your Ever Works password has been changed');
+    });
+
+    it('writes the new-device warning in the stored language, right to left in Hebrew', async () => {
+        const loginAt = new Date('2026-12-23T09:30:00.000Z');
+        const event = new UserNewDeviceLoginEvent(
+            person('he'),
+            loginAt,
+            'Mac',
+            'Firefox',
+            'Lisbon',
+            '203.0.113.7',
+            'abc123',
+            LINK,
+            LINK,
+        );
+        await service.sendNewDeviceAlert(event);
+
+        const mail = sent();
+        expect(mail.subject).toBe('כניסה חדשה לחשבון שלכם ב-Ever Works');
+        const html = render(mail);
+        expect(html).toContain('<html lang="he" dir="rtl">');
+        expect(html).toContain('<bdi>Mara Lind</bdi>');
     });
 
     it('writes an Arabic e-mail from right to left', async () => {

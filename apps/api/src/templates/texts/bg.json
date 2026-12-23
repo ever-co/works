@@ -65,5 +65,21 @@
         "notYou": "Ако не сте направили тази промяна, защитете акаунта си незабавно.",
         "button": "Защитете акаунта си",
         "copyright": "© {currentYear} {companyOwner} Всички права запазени."
+    },
+    "new-device-login": {
+        "subject": "Нов вход в акаунта ви в {appName}",
+        "byline": "от {companyOwner}",
+        "heading": "Вход от ново устройство",
+        "intro": "{firstName}, забелязахме вход в акаунта ви от ново устройство.",
+        "introNoName": "Забелязахме вход в акаунта ви от ново устройство.",
+        "timeLabel": "Време:",
+        "deviceLabel": "Устройство:",
+        "browserLabel": "Браузър:",
+        "locationLabel": "Местоположение:",
+        "ipAddressLabel": "IP адрес:",
+        "question": "Вие ли бяхте?",
+        "confirmButton": "Да, бях аз",
+        "secureButton": "Не, защитете акаунта ми",
+        "copyright": "© {currentYear} {companyOwner} Всички права запазени."
     }
 }

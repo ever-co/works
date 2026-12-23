@@ -65,5 +65,21 @@
         "notYou": "Jeśli ta zmiana nie pochodzi od Ciebie, natychmiast zabezpiecz swoje konto.",
         "button": "Zabezpiecz moje konto",
         "copyright": "© {currentYear} {companyOwner} Wszelkie prawa zastrzeżone."
+    },
+    "new-device-login": {
+        "subject": "Nowe logowanie do Twojego konta w {appName}",
+        "byline": "od {companyOwner}",
+        "heading": "Logowanie z nowego urządzenia",
+        "intro": "{firstName}, zauważyliśmy logowanie do Twojego konta z nowego urządzenia.",
+        "introNoName": "Zauważyliśmy logowanie do Twojego konta z nowego urządzenia.",
+        "timeLabel": "Czas:",
+        "deviceLabel": "Urządzenie:",
+        "browserLabel": "Przeglądarka:",
+        "locationLabel": "Lokalizacja:",
+        "ipAddressLabel": "Adres IP:",
+        "question": "Czy to Ty?",
+        "confirmButton": "Tak, to ja",
+        "secureButton": "Nie, zabezpiecz moje konto",
+        "copyright": "© {currentYear} {companyOwner} Wszelkie prawa zastrzeżone."
     }
 }
