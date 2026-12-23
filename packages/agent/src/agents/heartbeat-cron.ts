@@ -1,4 +1,9 @@
-import { matchesCron, parseCron } from '../missions/cron-matcher';
+import {
+    matchesParsedCron,
+    matchesParsedCronDay,
+    parseCron,
+    type ParsedCron,
+} from '../missions/cron-matcher';
 
 /**
  * Agents/Skills/Tasks PR #1017 — Phase 6.
@@ -15,12 +20,12 @@ import { matchesCron, parseCron } from '../missions/cron-matcher';
  * `cadence === 'manual'` returns `null` (manual Agents are dispatched
  * exclusively via `POST /agents/:id/run-now`).
  *
- * Strategy: iterate forward minute-by-minute up to `maxLookaheadMinutes`,
- * checking `matchesCron`. This is intentionally simple — same
- * approach the Mission tick worker uses (it dispatches every minute
- * and checks per-row), so we don't pull in a heavyweight cron-parser
- * dependency. The cap defaults to ~13 months which covers anything
- * a sane Agent cadence would express.
+ * Strategy: parse the expression once, then iterate forward minute by
+ * minute up to `maxLookaheadMinutes`, going straight to the next UTC
+ * midnight from any day whose date cannot match. This is intentionally
+ * simple, so we don't pull in a heavyweight cron-parser dependency. The cap
+ * defaults to ~13 months which covers anything a sane Agent cadence would
+ * express.
  *
  * Returns `null` if no match is found in the lookahead window, OR
  * if the cron expression fails to parse — callers must handle null:
@@ -37,9 +42,9 @@ export function computeNextHeartbeat(
     if (!cadence) return null;
     if (cadence === 'manual') return null;
 
+    let parsed: ParsedCron;
     try {
-        // Parse-once to surface invalid expressions before iterating.
-        parseCron(cadence);
+        parsed = parseCron(cadence);
     } catch {
         return null;
     }
@@ -48,9 +53,15 @@ export function computeNextHeartbeat(
     // return a value at or before `from` because the dispatcher's
     // `findDueForHeartbeat` would re-pick the row on the same tick.
     const cursor = new Date(Math.floor(from.getTime() / 60_000) * 60_000 + 60_000);
+    const end = cursor.getTime() + maxLookaheadMinutes * 60_000;
 
-    for (let i = 0; i < maxLookaheadMinutes; i++) {
-        if (matchesCron(cadence, cursor)) {
+    while (cursor.getTime() < end) {
+        const dayCanMatch = matchesParsedCronDay(parsed, cursor);
+        if (!dayCanMatch) {
+            cursor.setUTCHours(24, 0, 0, 0);
+            continue;
+        }
+        if (matchesParsedCron(parsed, cursor)) {
             return cursor;
         }
         cursor.setUTCMinutes(cursor.getUTCMinutes() + 1);
