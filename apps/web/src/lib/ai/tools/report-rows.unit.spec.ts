@@ -91,7 +91,7 @@ describe('every report over a list', () => {
 
     it.each([
         ['notifications_read_state', 'Benachrichtigungen nach Lesestatus', 'Nein'],
-        ['notifications_by_category', 'Benachrichtigungen nach Kategorie', 'Aufgaben'],
+        ['notifications_by_category', 'Benachrichtigungen nach Kategorie', 'Generierung'],
         ['webhooks_by_status', 'Webhooks nach Status', 'Deaktiviert'],
         ['channels_by_enabled', 'Benachrichtigungskanäle nach Aktivierung', 'Ja'],
         ['organizations_by_status', 'Organisationen nach Status', 'Registriert'],
