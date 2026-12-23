@@ -29,16 +29,31 @@ const TEXT_SIDE = /(?<=[\s'"`:])(?<!\brtl:)text-(?:left|right)\b(?! rtl:text-)/;
 /** A table of code, commands or paths reads from the left everywhere. */
 const READS_FROM_THE_LEFT = /\bdir="ltr"/;
 
-function componentsIn(folder: string): string[] {
+/** The prompt box, the voice bar in it, the footer, and the banner at the top. */
+const AROUND_EVERY_PAGE =
+    /^components\/(?:footer\/|common\/PromptComposer\.|common\/composer\/VoiceBar\.|dashboard\/JobRuntimeDegradedBanner\.)/;
+
+interface SourceFile {
+    path: string;
+    text: string;
+}
+
+function readSource(file: string): SourceFile {
+    return {
+        path: relative(SOURCE, file).split(sep).join('/'),
+        text: readFileSync(file, 'utf8'),
+    };
+}
+
+function componentsIn(folder: string): SourceFile[] {
     return readdirSync(join(SOURCE, folder), { recursive: true, withFileTypes: true })
         .filter((entry) => entry.isFile())
         .filter((entry) => entry.name.endsWith('.tsx') && !entry.name.includes('.spec.'))
-        .map((entry) => join(entry.parentPath, entry.name));
+        .map((entry) => readSource(join(entry.parentPath, entry.name)));
 }
 
-function fixedSides(file: string, part: RegExp): string[] {
-    const path = relative(SOURCE, file).split(sep).join('/');
-    const elements = readFileSync(file, 'utf8').match(part) ?? [];
+function fixedSides({ path, text }: SourceFile, part: RegExp): string[] {
+    const elements = text.match(part) ?? [];
 
     return elements
         .filter((element) => !READS_FROM_THE_LEFT.test(element))
@@ -51,7 +66,8 @@ function fixedSides(file: string, part: RegExp): string[] {
  * and the icon of a search field at the end of the field.
  */
 describe('the parts every page is built from', () => {
-    const files = [...componentsIn('components'), ...componentsIn('app')];
+    const components = componentsIn('components');
+    const files = [...components, ...componentsIn('app')];
 
     it('places the cells of a table by the reading direction', () => {
         expect(files.flatMap((file) => fixedSides(file, TABLE_PART))).toEqual([]);
@@ -70,26 +86,22 @@ describe('the parts every page is built from', () => {
     });
 
     it('has no fixed side in the components every page shares', () => {
-        const shared = componentsIn('components/ui');
+        const shared = components.filter(({ path }) => path.startsWith('components/ui/'));
 
         expect(shared.flatMap((file) => fixedSides(file, /[^\n]+/g))).toEqual([]);
     });
 
     it('has no fixed side in the prompt box and in the parts around every page', () => {
-        const parts = [
-            join(SOURCE, 'components/common/PromptComposer.tsx'),
-            join(SOURCE, 'components/common/composer/VoiceBar.tsx'),
-            join(SOURCE, 'components/dashboard/JobRuntimeDegradedBanner.tsx'),
-            ...componentsIn('components/footer'),
-        ];
+        const parts = components.filter(({ path }) => AROUND_EVERY_PAGE.test(path));
 
+        expect(parts.length).toBeGreaterThan(3);
         expect(parts.flatMap((file) => fixedSides(file, /[^\n]+/g))).toEqual([]);
     });
 
     it('starts the text of a row, a menu entry and a card where the page starts', () => {
-        const fixed = files.filter((file) => TEXT_SIDE.test(readFileSync(file, 'utf8')));
+        const fixed = files.filter(({ text }) => TEXT_SIDE.test(text));
 
-        expect(fixed).toEqual([]);
+        expect(fixed.map(({ path }) => path)).toEqual([]);
     });
 
     it('keeps the headings of a table at the start of their column', () => {
