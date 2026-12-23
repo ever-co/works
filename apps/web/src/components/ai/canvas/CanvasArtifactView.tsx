@@ -60,6 +60,9 @@ function ComponentView({ artifact }: { artifact: ComponentArtifact }) {
     return <>{renderCanvasComponent(artifact.component, artifact.props ?? {})}</>;
 }
 
+/** Of the space the legend leaves: long words need more legend lines, and the pie must not run into them. */
+const PIE_RADIUS = '75%';
+
 function ChartView({ artifact }: { artifact: ChartArtifact }) {
     const { chartType, data, xKey, series } = artifact;
 
@@ -73,7 +76,13 @@ function ChartView({ artifact }: { artifact: ChartArtifact }) {
             <div className="h-80 w-full">
                 <ResponsiveContainer width="100%" height="100%">
                     <PieChart>
-                        <Pie data={data} dataKey={valueKey} nameKey={xKey} outerRadius={110} label>
+                        <Pie
+                            data={data}
+                            dataKey={valueKey}
+                            nameKey={xKey}
+                            outerRadius={PIE_RADIUS}
+                            label
+                        >
                             {data.map((_, i) => (
                                 <Cell key={i} fill={colorAt(i)} />
                             ))}
