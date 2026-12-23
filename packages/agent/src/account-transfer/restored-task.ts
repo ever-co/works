@@ -22,19 +22,24 @@ export function restoredStatus(status: unknown): TaskStatus | undefined {
     return KEPT_STATUSES.find((kept) => kept === status);
 }
 
-/** A time of the file, or `now` when it is missing, not a time, or later than `now`. */
-export function restoredTime(value: unknown, now: Date): Date {
+/** A time of the file that can be kept: present, a time, and not later than `now`. */
+function keptFileTime(value: unknown, now: Date): Date | undefined {
     if (typeof value !== 'string') {
-        return now;
+        return undefined;
     }
     const time = Date.parse(value);
     if (Number.isNaN(time)) {
-        return now;
+        return undefined;
     }
     if (time > now.getTime()) {
-        return now;
+        return undefined;
     }
     return new Date(time);
+}
+
+/** A time of the file, or `now` when it is missing, not a time, or later than `now`. */
+export function restoredTime(value: unknown, now: Date): Date {
+    return keptFileTime(value, now) ?? now;
 }
 
 function oldNumber(slug: unknown): number | undefined {
