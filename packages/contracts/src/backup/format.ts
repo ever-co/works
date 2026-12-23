@@ -282,7 +282,7 @@ export function getBackupDomain(key: BackupDomainKey): BackupDomainDescriptor | 
 }
 
 /**
- * The nine categories that never appear in an archive, in any form, at any
+ * The ten categories that never appear in an archive, in any form, at any
  * option setting. The manifest carries this list verbatim so the archive
  * states its own omissions rather than being quietly incomplete, and the
  * coverage drawer renders the same list from the same source.
@@ -296,7 +296,8 @@ export type BackupExclusionCode =
 	| 'payment_identifiers'
 	| 'platform_admin_flag'
 	| 'vector_embeddings'
-	| 'internal_caches';
+	| 'internal_caches'
+	| 'protected_conversations';
 
 export interface BackupExclusion {
 	readonly code: BackupExclusionCode;
@@ -346,6 +347,11 @@ export const BACKUP_EXCLUSIONS: readonly BackupExclusion[] = Object.freeze([
 	Object.freeze({
 		code: 'internal_caches' as const,
 		summary: 'Internal caches and the delivery outbox.'
+	}),
+	Object.freeze({
+		code: 'protected_conversations' as const,
+		summary:
+			'The title and settings of a conversation when they carry a protected reply or cannot be read. That conversation appears as id, owner, workspace and dates only.'
 	})
 ]);
 

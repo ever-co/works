@@ -671,8 +671,8 @@ describe('workspace backup redaction', () => {
     });
 
     describe('the exclusions list the manifest publishes', () => {
-        it('names all nine categories of spec FR-18', () => {
-            expect(BACKUP_EXCLUSIONS).toHaveLength(9);
+        it('names all ten categories of spec FR-18', () => {
+            expect(BACKUP_EXCLUSIONS).toHaveLength(10);
         });
     });
 

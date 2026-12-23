@@ -9,7 +9,7 @@ import {
  * Workspace backup (AW-22) — the one place that decides what never reaches an
  * archive.
  *
- * Spec FR-18 lists nine categories that must not appear in any form, at any
+ * Spec FR-18 lists ten categories that must not appear in any form, at any
  * option setting. This module implements them as three rule families, applied
  * by every collector to every row, so a domain can never opt out:
  *
@@ -78,7 +78,7 @@ export interface RedactedSecret {
 
 /**
  * Re-exported so the manifest builder and the coverage drawer render the
- * same nine categories the collectors enforce. The list itself lives in
+ * same ten categories the collectors enforce. The list itself lives in
  * `@ever-works/contracts` because `apps/web` reads it too.
  */
 export { BACKUP_EXCLUSIONS };

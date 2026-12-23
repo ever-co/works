@@ -366,6 +366,8 @@ Everything not in this table is exported in full regardless of age.
     7. The platform-administrator flag.
     8. Vector embeddings and their coordinates, because they are derived and regenerate on demand.
     9. Internal caches and the delivery outbox.
+    10. The title and settings of a conversation when they carry a protected reply or cannot be
+        read. That conversation appears as id, owner, workspace and dates only.
 - **FR-19** The archive is not encrypted by Ever Works and the interface says so in one sentence
   where the download happens: "This file is not encrypted. It contains your workspace's content,
   though never your passwords, API keys or connection credentials."
@@ -862,7 +864,7 @@ A reviewer can run this list against a deployed build.
 - [ ] Grepping the whole archive for a known plugin API key, a session token, a password hash, a
       node enrolment secret and a payment identifier returns nothing (FR-18).
 - [ ] Fields that held a secret appear by **name** with no value, and the manifest's exclusions
-      list names all nine categories (FR-18).
+      list names all ten categories (FR-18).
 
 **Shape**
 
