@@ -12,7 +12,8 @@ export function isRunRefused(run: Pick<RunTaskResult, 'dispatched' | 'parked'>):
     return !run.dispatched && !run.parked;
 }
 
-type RunRefusalKey = keyof Messages['dashboard']['tasksPage']['runMenu']['refusals'];
+type RunRefusals = Messages['dashboard']['tasksPage']['runMenu']['refusals'];
+type RunRefusalKey = Extract<keyof RunRefusals, string>;
 
 /** The codes the API refuses a start with whose sentence never varies. */
 const TRANSLATED_REFUSALS: ReadonlyMap<string, RunRefusalKey> = new Map([
