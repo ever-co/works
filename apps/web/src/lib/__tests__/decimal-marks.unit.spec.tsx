@@ -1,8 +1,9 @@
 import { render } from '@testing-library/react';
 import { NextIntlClientProvider } from 'next-intl';
-import type { ReactElement } from 'react';
+import type { ComponentProps, ReactElement } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { BudgetSummaryCard } from '@/components/budgets/BudgetSummaryCard';
+import { FactRow } from '@/components/memory/FactRow';
 import { localeMessages } from './locale-messages';
 
 vi.mock('@/i18n/navigation', () => ({
@@ -18,6 +19,17 @@ function textIn(locale: string, content: ReactElement): string | null {
     );
     return container.textContent;
 }
+
+const FOUND_FACT = {
+    id: 'fact-1',
+    body: 'Invoices go out on the first of the month.',
+    status: 'active',
+    origin: 'user',
+    scope: 'workspace',
+    score: 0.81,
+    createdAt: '2026-08-01T12:00:00.000Z',
+    updatedAt: '2026-08-01T12:00:00.000Z',
+} as unknown as ComponentProps<typeof FactRow>['fact'];
 
 describe('the decimal sign of the page', () => {
     it.each([
@@ -41,5 +53,23 @@ describe('the decimal sign of the page', () => {
             />
         );
         expect(textIn(locale, card)).toContain(percent);
+    });
+
+    it.each([
+        ['en', '0.81'],
+        ['de', '0,81'],
+    ])('is used for the relevance of a fact in %s', (locale, score) => {
+        const row = (
+            <FactRow
+                fact={FOUND_FACT}
+                onEdit={vi.fn()}
+                onTogglePin={vi.fn()}
+                onForget={vi.fn()}
+                onRestore={vi.fn()}
+                onAccept={vi.fn()}
+                onDiscard={vi.fn()}
+            />
+        );
+        expect(textIn(locale, row)).toContain(score);
     });
 });
