@@ -3579,7 +3579,12 @@
                 "title": "Mẫu Task",
                 "description": "Các mẫu Task dựng sẵn (phân loại lỗi, đánh giá hằng tuần, danh sách kiểm tra phát hành) với trạng thái, nhãn và task con đã được thiết lập."
             },
-            "taskTitle": "Task"
+            "taskTitle": "Task",
+            "refusal": {
+                "blockersOpen": "Task này vẫn còn mục chặn đang mở. Hãy hoàn thành hoặc gỡ chúng, rồi di chuyển lại.",
+                "moveNotAllowed": "Task này đã thay đổi kể từ khi trang được tải. Hãy tải lại trang, rồi di chuyển lại.",
+                "notPermitted": "Chỉ chủ sở hữu, người được giao, người phê duyệt và người xem xét của Task này mới có thể di chuyển nó. Hãy nhờ một người trong số họ."
+            }
         },
         "skillsPage": {
             "title": "Skills",

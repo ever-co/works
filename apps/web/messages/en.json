@@ -3825,7 +3825,12 @@
                 "title": "Task templates",
                 "description": "Pre-built Task shapes — bug triage, weekly review, release checklist — with status / labels / sub-tasks already wired up."
             },
-            "taskTitle": "Task"
+            "taskTitle": "Task",
+            "refusal": {
+                "blockersOpen": "This Task still has open blockers. Finish or remove them, then move it again.",
+                "moveNotAllowed": "This Task has changed since the page loaded. Reload the page, then move it again.",
+                "notPermitted": "Only the owner, assignees, approvers and reviewers of this Task can move it. Ask one of them."
+            }
         },
         "skillsPage": {
             "title": "Skills",

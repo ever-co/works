@@ -3579,7 +3579,12 @@
                 "title": "Szablony zadań",
                 "description": "Gotowe wzory Zadań (selekcja błędów, przegląd tygodnia, lista kontrolna wydania) z ustawionym już statusem, etykietami i podzadaniami."
             },
-            "taskTitle": "Zadanie"
+            "taskTitle": "Zadanie",
+            "refusal": {
+                "blockersOpen": "To zadanie ma jeszcze otwarte blokady. Zakończ je lub usuń, a potem przenieś zadanie ponownie.",
+                "moveNotAllowed": "To zadanie zmieniło się od załadowania strony. Odśwież stronę, a potem przenieś zadanie ponownie.",
+                "notPermitted": "Tylko właściciel, osoby przypisane, zatwierdzający i recenzenci tego zadania mogą je przenosić. Poproś jedną z tych osób."
+            }
         },
         "skillsPage": {
             "title": "Umiejętności",

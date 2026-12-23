@@ -162,7 +162,7 @@ export async function transitionTaskAction(
  * The server's reason for refusing a move ("has 2 open blocker(s)") is the
  * one thing the user needs to see, and production redacts the message of
  * an error thrown out of a Server Action. So the board gets a value it can
- * render. `transitionTaskAction` above is unchanged for its other callers.
+ * render. `transitionTaskAction` above stays as it was.
  */
 export type TransitionTaskBoardResult =
     { ok: true; task: Task } | { ok: false; code: string; message: string };

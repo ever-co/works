@@ -3610,7 +3610,12 @@
                 "title": "Modèles de tâches",
                 "description": "Des modèles de Tâches prêts à l'emploi (tri des bugs, revue hebdomadaire, liste de contrôle de version) dont le statut, les étiquettes et les sous-tâches sont déjà configurés."
             },
-            "taskTitle": "Tâche"
+            "taskTitle": "Tâche",
+            "refusal": {
+                "blockersOpen": "Cette Tâche a encore des blocages ouverts. Terminez-les ou retirez-les, puis déplacez-la de nouveau.",
+                "moveNotAllowed": "Cette Tâche a changé depuis le chargement de la page. Rechargez la page, puis déplacez-la de nouveau.",
+                "notPermitted": "Seuls le propriétaire, les assignés, les approbateurs et les relecteurs de cette Tâche peuvent la déplacer. Demandez à l'un d'eux."
+            }
         },
         "skillsPage": {
             "title": "Compétences",
