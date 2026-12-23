@@ -4990,10 +4990,10 @@
                 "statuses": {
                     "allStatuses": "Tüm Durumlar",
                     "pending": "Beklemede",
-                    "inProgress": "Devam Ediyor",
+                    "inProgress": "Devam ediyor",
                     "completed": "Tamamlandı",
                     "failed": "Başarısız",
-                    "cancelled": "İptal"
+                    "cancelled": "İptal edildi"
                 }
             },
             "actions": {

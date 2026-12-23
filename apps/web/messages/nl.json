@@ -4990,7 +4990,7 @@
                 "statuses": {
                     "allStatuses": "Alle statussen",
                     "pending": "In afwachting",
-                    "inProgress": "Uitvoeren",
+                    "inProgress": "Bezig",
                     "completed": "Voltooid",
                     "failed": "Mislukt",
                     "cancelled": "Geannuleerd"

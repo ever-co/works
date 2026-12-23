@@ -4989,8 +4989,8 @@
                 },
                 "statuses": {
                     "allStatuses": "Tutti gli Stati",
-                    "pending": "In Attesa",
-                    "inProgress": "In Corso",
+                    "pending": "In attesa",
+                    "inProgress": "In corso",
                     "completed": "Completato",
                     "failed": "Fallito",
                     "cancelled": "Annullato"

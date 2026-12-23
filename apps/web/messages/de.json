@@ -5234,7 +5234,7 @@
                     "inProgress": "In Bearbeitung",
                     "completed": "Abgeschlossen",
                     "failed": "Fehlgeschlagen",
-                    "cancelled": "Storniert"
+                    "cancelled": "Abgebrochen"
                 }
             },
             "actions": {

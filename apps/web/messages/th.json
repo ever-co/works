@@ -4993,7 +4993,7 @@
                     "inProgress": "กำลังดำเนินการ",
                     "completed": "เสร็จสิ้น",
                     "failed": "ล้มเหลว",
-                    "cancelled": "ยกเลิก"
+                    "cancelled": "ยกเลิกแล้ว"
                 }
             },
             "actions": {

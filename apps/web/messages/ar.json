@@ -5231,7 +5231,7 @@
                 "statuses": {
                     "allStatuses": "جميع الحالات",
                     "pending": "معلق",
-                    "inProgress": "جار التنفيذ",
+                    "inProgress": "جارٍ التنفيذ",
                     "completed": "مكتمل",
                     "failed": "فشل",
                     "cancelled": "ملغي"

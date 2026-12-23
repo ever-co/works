@@ -36,6 +36,7 @@ const VIEW_STORAGE_KEY = 'dashboard.recentTasks.view';
 
 export function RecentTasks({ tasks, total }: { tasks: Task[]; total?: number }) {
     const t = useTranslations('dashboard.recentTasks');
+    const tTask = useTranslations('dashboard.tasksPage');
     const totalCount = total ?? tasks.length;
 
     // Default to list on first paint to avoid SSR/CSR mismatch; hydrate preference
@@ -135,7 +136,7 @@ export function RecentTasks({ tasks, total }: { tasks: Task[]; total?: number })
                                         {task.priority}
                                     </span>
                                     <span className={cn(PILL_BASE, STATUS_TONES[task.status])}>
-                                        {task.status.replace('_', ' ')}
+                                        {tTask(`status.${task.status}`)}
                                     </span>
                                 </div>
                             </Link>
@@ -190,6 +191,7 @@ function ViewToggle({
 }
 
 function TaskCard({ task }: { task: Task }) {
+    const tTask = useTranslations('dashboard.tasksPage');
     return (
         <Link
             href={ROUTES.DASHBOARD_TASK(task.id)}
@@ -206,7 +208,7 @@ function TaskCard({ task }: { task: Task }) {
                     {task.slug}
                 </span>
                 <span className={cn(PILL_BASE, STATUS_TONES[task.status])}>
-                    {task.status.replace('_', ' ')}
+                    {tTask(`status.${task.status}`)}
                 </span>
             </div>
             <h3 className="text-sm font-medium text-text dark:text-text-dark line-clamp-2">

@@ -4990,7 +4990,7 @@
                 "statuses": {
                     "allStatuses": "Todos os Status",
                     "pending": "Pendente",
-                    "inProgress": "Em Andamento",
+                    "inProgress": "Em andamento",
                     "completed": "Concluído",
                     "failed": "Falhou",
                     "cancelled": "Cancelado"

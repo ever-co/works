@@ -4990,7 +4990,7 @@
                 "statuses": {
                     "allStatuses": "Semua Status",
                     "pending": "Menunggu",
-                    "inProgress": "Sedang Berlangsung",
+                    "inProgress": "Sedang berlangsung",
                     "completed": "Selesai",
                     "failed": "Gagal",
                     "cancelled": "Dibatalkan"
