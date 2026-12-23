@@ -2903,8 +2903,8 @@
                 "workPlaceholder": "Wybierz Work…",
                 "workHint": "Opcjonalne. Pliki można dołączać tylko do zadań powiązanych z Work.",
                 "workScopedTask": "Zadanie ograniczone do Work",
-                "missionScopedTask": "Zadanie ograniczone do Mission",
-                "ideaScopedTask": "Zadanie ograniczone do Idea",
+                "missionScopedTask": "Zadanie ograniczone do misji",
+                "ideaScopedTask": "Zadanie ograniczone do pomysłu",
                 "prefillPromptNotice": "Ten formularz został wstępnie wypełniony z linku URL. Sprawdź treść przed utworzeniem zadania.",
                 "prefillTemplateNotice": "Wstępnie wypełniono z szablonu <name>{slug}</name>. Sprawdź treść przed utworzeniem zadania.",
                 "priorityP0": "P0 — pilne",
@@ -4255,18 +4255,18 @@
             "newPage": {
                 "link": "Utwórz ręcznie",
                 "or": "Lub",
-                "title": "Nowa Idea",
-                "subtitle": "Napisz własną Idea. Opisz Work, który chcesz utworzyć — później możesz dodać go do kolejki budowania.",
+                "title": "Nowy pomysł",
+                "subtitle": "Napisz własny pomysł. Opisz Work, który chcesz stworzyć. Potem możesz dodać go do kolejki budowania.",
                 "nameLabel": "Tytuł",
                 "namePlaceholder": "Opcjonalnie — pozostaw puste, aby wygenerować na podstawie opisu",
                 "descriptionLabel": "Opis",
-                "descriptionPlaceholder": "Opisz Work, w który ma się przekształcić ta Idea — np. „Wyselekcjonowany katalog otwartoźródłowych frameworków agentów AI, uporządkowany według typu frameworka i licencji.”",
+                "descriptionPlaceholder": "Opisz Work, w który ma się przekształcić ten pomysł, np. „Wyselekcjonowany katalog otwartoźródłowych frameworków agentów AI, uporządkowany według typu frameworka i licencji.”",
                 "descriptionHint": "Co najmniej 10 znaków.",
                 "cancel": "Anuluj",
-                "create": "Utwórz Idea",
+                "create": "Utwórz pomysł",
                 "creating": "Tworzenie…",
                 "minLength": "Opis musi mieć co najmniej 10 znaków.",
-                "error": "Nie udało się utworzyć Idea. Spróbuj ponownie."
+                "error": "Nie udało się utworzyć pomysłu. Spróbuj ponownie."
             },
             "linkedWorks": {
                 "title": "Powiązane Works",
@@ -4593,7 +4593,7 @@
             }
         },
         "activity": {
-            "title": "Dziennik aktywności",
+            "title": "Aktywność",
             "subtitle": "Śledź wszystkie operacje w swoich Works",
             "viewToggle": {
                 "log": "Dziennik",
@@ -11442,7 +11442,7 @@
                     },
                     "current": "current",
                     "triggers": {
-                        "manual": "Deploy",
+                        "manual": "Wdrożenie",
                         "build": "Build",
                         "rollback": "Rollback",
                         "specApplied": "App spec change",
@@ -14986,8 +14986,8 @@
             "forgotPassword": "Zapomniałem hasła",
             "resetPassword": "Zresetuj hasło",
             "authError": "Błąd uwierzytelniania",
-            "dashboard": "Pulpit",
-            "activity": "Dziennik aktywności",
+            "dashboard": "Panel główny",
+            "activity": "Aktywność",
             "works": "Works",
             "newWork": "Nowy Work",
             "work": "Work",
