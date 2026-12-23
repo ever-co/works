@@ -6383,6 +6383,7 @@
                     "saved": "Teto de custo do Fleet salvo",
                     "cleared": "Teto de custo do Fleet removido",
                     "invalid": "Informe um valor positivo em dólares de até 100000 ou deixe o campo vazio",
+                    "whichAmount": "Qual valor você quer dizer?",
                     "nodeTitle": "Teto de custo diário deste nó",
                     "nodeHint": "Gasto com modelos que este nó pode informar por dia UTC, em USD. Ao ultrapassá-lo, este nó é drenado pelo resto do dia; depois da meia-noite UTC ele volta ao serviço sozinho, a menos que você mesmo o tenha desativado. Vazio herda o padrão da implantação. Um teto em um nó cujo CLI não informa preço (Codex) é aplicado por precaução: a primeira conclusão já drena o nó.",
                     "nodeInherit": "Herda o padrão da implantação",

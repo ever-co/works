@@ -8,7 +8,9 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import type { FleetCostCeilingView } from '@/lib/api/fleet';
 import { getFleetCostCeilingAction, setFleetCostCeilingAction } from '@/app/actions/settings/fleet';
-import { centsToUsdInput, formatCeilingCents, usdInputToCents } from './fleet-cost-ceiling.shared';
+import { CeilingAmountChoice } from './CeilingAmountChoice';
+import { centsToUsdInput, formatCeilingCents } from './fleet-cost-ceiling.shared';
+import { useCeilingDraft } from './use-ceiling-draft';
 import { isolateLeftToRight } from '@/lib/utils/bidi';
 
 /**
@@ -33,7 +35,7 @@ export function FleetCostCeiling() {
     const locale = useLocale();
     const [view, setView] = useState<FleetCostCeilingView | null>(null);
     const [loadError, setLoadError] = useState<string | null>(null);
-    const [draft, setDraft] = useState('');
+    const { draft, changeDraft, readDraft, choices } = useCeilingDraft();
     const [isPending, startTransition] = useTransition();
 
     useEffect(() => {
@@ -41,20 +43,20 @@ export function FleetCostCeiling() {
             const result = await getFleetCostCeilingAction();
             if (result.success) {
                 setView(result.data);
-                setDraft(centsToUsdInput(result.data.dailyCeilingCents));
+                changeDraft(centsToUsdInput(result.data.dailyCeilingCents));
                 setLoadError(null);
             } else {
                 setLoadError(result.error);
             }
         });
-    }, []);
+    }, [changeDraft]);
 
     const submit = (cents: number | null) => {
         startTransition(async () => {
             const result = await setFleetCostCeilingAction(cents);
             if (result.success) {
                 setView(result.data);
-                setDraft(centsToUsdInput(result.data.dailyCeilingCents));
+                changeDraft(centsToUsdInput(result.data.dailyCeilingCents));
                 toast.success(cents === null ? t('cleared') : t('saved'));
             } else {
                 toast.error(result.error);
@@ -63,11 +65,13 @@ export function FleetCostCeiling() {
     };
 
     const handleSave = () => {
-        const cents = usdInputToCents(draft);
-        if (cents === undefined) {
-            toast.error(t('invalid'));
-            return;
-        }
+        const typed = readDraft();
+        if (typed.kind === 'invalid') toast.error(t('invalid'));
+        if (typed.kind === 'amount') submit(typed.cents);
+    };
+
+    const handleChoice = (cents: number) => {
+        changeDraft(centsToUsdInput(cents));
         submit(cents);
     };
 
@@ -153,7 +157,7 @@ export function FleetCostCeiling() {
                             id="fleet-cost-ceiling-input"
                             inputMode="decimal"
                             value={draft}
-                            onChange={(event) => setDraft(event.target.value)}
+                            onChange={(event) => changeDraft(event.target.value)}
                             onKeyDown={(event) => {
                                 if (event.key === 'Enter') {
                                     event.preventDefault();
@@ -182,6 +186,11 @@ export function FleetCostCeiling() {
                         {t('clear')}
                     </Button>
                 </div>
+                <CeilingAmountChoice
+                    choices={choices}
+                    disabled={isPending}
+                    onChoose={handleChoice}
+                />
                 <p className="text-xs text-text-muted dark:text-text-muted-dark">{t('hint')}</p>
             </div>
         </div>

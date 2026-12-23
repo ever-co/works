@@ -6624,6 +6624,7 @@
                     "saved": "Límite de costo de la Fleet guardado",
                     "cleared": "Límite de costo de la Fleet borrado",
                     "invalid": "Introduce un importe positivo en dólares de hasta 100000, o deja el campo vacío",
+                    "whichAmount": "¿Qué importe quieres decir?",
                     "nodeTitle": "Límite de costo diario para este nodo",
                     "nodeHint": "Gasto en modelos que este nodo puede informar por día UTC, en USD. Al superarlo, este nodo se vacía durante el resto del día; después de la medianoche UTC vuelve al servicio por sí solo, salvo que lo hayas deshabilitado tú. Si lo dejas vacío, hereda el valor predeterminado del despliegue. Un límite en un nodo cuyo CLI no informa ningún precio (Codex) actúa de forma restrictiva: la primera ejecución completada lo vacía.",
                     "nodeInherit": "Hereda el valor predeterminado del despliegue",

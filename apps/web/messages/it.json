@@ -6383,6 +6383,7 @@
                     "saved": "Tetto di costo della Fleet salvato",
                     "cleared": "Tetto di costo della Fleet cancellato",
                     "invalid": "Inserisci un importo positivo in dollari fino a 100000, oppure lascia il campo vuoto",
+                    "whichAmount": "Quale importo intendi?",
                     "nodeTitle": "Tetto di costo giornaliero per questo nodo",
                     "nodeHint": "Spesa per i modelli che questo nodo può segnalare per giorno UTC, in USD. Se viene superato, questo nodo viene svuotato per il resto della giornata; dopo la mezzanotte UTC torna in servizio da solo, a meno che non l’abbia disabilitato tu. Se lasci il campo vuoto, eredita il predefinito della distribuzione. Un tetto su un nodo la cui CLI non segnala alcun prezzo (Codex) agisce in modo restrittivo: il primo completamento lo svuota.",
                     "nodeInherit": "Eredita il predefinito della distribuzione",

@@ -6383,6 +6383,7 @@
                     "saved": "Zapisano pułap kosztów Fleet",
                     "cleared": "Usunięto pułap kosztów Fleet",
                     "invalid": "Wpisz dodatnią kwotę w dolarach do 100000 albo zostaw pole puste",
+                    "whichAmount": "O którą kwotę chodzi?",
                     "nodeTitle": "Dzienny pułap kosztów dla tego węzła",
                     "nodeHint": "Wydatki na modele, które ten węzeł może zgłosić w ciągu doby UTC, w USD. Po ich przekroczeniu węzeł zostaje opróżniony do końca dnia; po północy UTC sam wraca do pracy, chyba że został wyłączony przez Ciebie. Puste pole dziedziczy wartość domyślną wdrożenia. Pułap na węźle, którego CLI nie zgłasza ceny (Codex), działa zachowawczo: już pierwsze ukończenie go opróżnia.",
                     "nodeInherit": "Dziedziczy wartość domyślną wdrożenia",

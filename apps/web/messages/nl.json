@@ -6383,6 +6383,7 @@
                     "saved": "Kostenplafond van de Fleet opgeslagen",
                     "cleared": "Kostenplafond van de Fleet gewist",
                     "invalid": "Voer een positief bedrag in dollars in tot 100000, of laat het veld leeg",
+                    "whichAmount": "Welk bedrag bedoel je?",
                     "nodeTitle": "Dagelijks kostenplafond voor deze node",
                     "nodeHint": "Modeluitgaven die deze node per UTC-dag mag melden, in USD. Wordt het overschreden, dan wordt deze node voor de rest van de dag leeggemaakt; na middernacht UTC gaat hij vanzelf weer in gebruik, tenzij je hem zelf hebt uitgeschakeld. Leeg neemt de standaard van de implementatie over. Een plafond op een node waarvan de CLI geen prijs meldt (Codex) werkt uit voorzorg blokkerend: de eerste voltooiing maakt de node al leeg.",
                     "nodeInherit": "Neemt de standaard van de implementatie over",

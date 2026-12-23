@@ -6499,6 +6499,7 @@
                     "saved": "Fleet cost ceiling saved",
                     "cleared": "Fleet cost ceiling cleared",
                     "invalid": "Enter a positive dollar amount up to 100000, or leave the field empty",
+                    "whichAmount": "Which amount do you mean?",
                     "nodeTitle": "Daily cost ceiling for this node",
                     "nodeHint": "Model spend this node may report per UTC day, in USD. Crossing it drains this node for the rest of the day; after midnight UTC it goes back into service on its own unless you disabled it yourself. Empty inherits the deployment default. A ceiling on a node whose CLI reports no price (Codex) fails closed: the first completion drains it.",
                     "nodeInherit": "Inherits the deployment default",

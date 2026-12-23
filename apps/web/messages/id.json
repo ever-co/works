@@ -6383,6 +6383,7 @@
                     "saved": "Batas atas biaya fleet disimpan",
                     "cleared": "Batas atas biaya fleet dihapus",
                     "invalid": "Masukkan jumlah dolar positif hingga 100000, atau kosongkan kolom ini",
+                    "whichAmount": "Jumlah mana yang Anda maksud?",
                     "nodeTitle": "Batas atas biaya harian untuk node ini",
                     "nodeHint": "Pengeluaran model yang boleh dilaporkan node ini per hari UTC, dalam USD. Jika terlampaui, node ini dikosongkan selama sisa hari itu; setelah tengah malam UTC node kembali beroperasi dengan sendirinya kecuali Anda menonaktifkannya sendiri. Jika dikosongkan, default penerapan yang diwarisi. Batas atas pada node yang CLI-nya tidak melaporkan harga (Codex) bersifat gagal-tertutup: penyelesaian pertama langsung mengosongkannya.",
                     "nodeInherit": "Mewarisi default penerapan",

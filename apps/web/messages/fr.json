@@ -6624,6 +6624,7 @@
                     "saved": "Plafond de coûts de la Fleet enregistré",
                     "cleared": "Plafond de coûts de la Fleet effacé",
                     "invalid": "Saisissez un montant positif en dollars jusqu’à 100000, ou laissez le champ vide",
+                    "whichAmount": "Quel montant voulez-vous dire ?",
                     "nodeTitle": "Plafond de coûts quotidien pour ce nœud",
                     "nodeHint": "Dépenses de modèles que ce nœud peut déclarer par jour UTC, en USD. Si le plafond est dépassé, ce nœud est vidé pour le reste de la journée ; après minuit UTC, il reprend du service de lui-même, sauf si vous l’avez désactivé vous-même. Un champ vide hérite de la valeur par défaut du déploiement. Un plafond sur un nœud dont la CLI ne déclare aucun prix (Codex) s’applique par précaution : la première exécution terminée le vide.",
                     "nodeInherit": "Hérite de la valeur par défaut du déploiement",
