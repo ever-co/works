@@ -20,7 +20,7 @@ import type {
 
 export class PluginInstallRequestBodyDto implements PluginInstallRequestDto {
     @ApiPropertyOptional({
-        description: 'Exact npm version to install. Omit for `latest`.',
+        description: 'npm version, range or tag to install. Omit for `latest`.',
         example: '1.2.0',
     })
     @IsOptional()

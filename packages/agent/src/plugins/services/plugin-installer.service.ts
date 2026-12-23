@@ -3,6 +3,7 @@ import { randomUUID } from 'crypto';
 import * as fs from 'fs/promises';
 import * as path from 'path';
 import { loadNpmPackageClient } from '../../utils/npm-package-client';
+import { isRegistryVersion } from '../../utils/registry-version';
 import { PLUGINS_MODULE_OPTIONS } from '../plugins.constants';
 import type { PluginsModuleOptions } from '../interfaces/plugins-module-options.interface';
 import { PluginRepository } from '../repositories/plugin.repository';
@@ -271,7 +272,7 @@ export class PluginInstallerService {
      * @param input.pluginId         Plugin id (matches `everworks.plugin.id`).
      * @param input.packageName      Optional override. Defaults to
      *                               `@ever-works/<pluginId>-plugin`.
-     * @param input.version          Optional version. Defaults to `latest`.
+     * @param input.version          Optional version, range or tag. Defaults to `latest`.
      * @param input.integrity        Optional sha512. If set, must match.
      * @param input.source           Registry to use: 'npm' (default) or
      *                               'github-packages'.
@@ -279,6 +280,7 @@ export class PluginInstallerService {
     async install(input: PluginInstallInput): Promise<PluginInstallResult> {
         this.assertDynamicMode('install');
         const packageName = input.packageName || this.derivePackageName(input.pluginId);
+        this.assertRegistryPackage(input.pluginId, packageName, input.version);
 
         // Allowlist check FIRST — refuse BEFORE any network fetch (FR-11).
         const allow = await this.checkAllowlist(packageName);
@@ -936,6 +938,30 @@ export class PluginInstallerService {
         } catch {
             return false;
         }
+    }
+
+    /** `pacote` reads name and version as one text, so each of them must be nothing else. */
+    private assertRegistryPackage(pluginId: string, packageName: string, version?: string): void {
+        const isValidName = NPM_PACKAGE_NAME.test(packageName);
+        if (!isValidName) {
+            this.refuseRequest(pluginId, `"${packageName}" is not a valid npm package name.`);
+        }
+
+        const isValidVersion = !version || isRegistryVersion(version);
+        if (!isValidVersion) {
+            this.refuseRequest(
+                pluginId,
+                `"${version}" is not a version of ${packageName}. Use a version, a range or a tag, ` +
+                    `for example "1.2.0", "^1.2.0" or "latest".`,
+            );
+        }
+    }
+
+    private refuseRequest(pluginId: string, message: string): never {
+        throw new HttpException(
+            { statusCode: HttpStatus.BAD_REQUEST, message, pluginId },
+            HttpStatus.BAD_REQUEST,
+        );
     }
 
     /**
