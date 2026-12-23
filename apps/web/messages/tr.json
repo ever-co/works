@@ -1452,7 +1452,7 @@
         "missionsPage": {
             "title": "Misyonlar",
             "subtitle": "Sizin için sürekli Fikirler (ve Works) üreten uzun soluklu Hedefler. Sıklığını, sınırını veya otomatik yapım davranışını ayarlamak için birini açın.",
-            "newMission": "+ New Mission",
+            "newMission": "Yeni Misyon",
             "empty": {
                 "title": "Henüz Misyon yok.",
                 "subtitle": "Ajana kalıcı bir Hedef vermek için bir Misyon başlatın. Her Misyon, kendi açık Fikir sınırı ve otomatik yapım ayarıyla, Fikirleri bir zamanlamaya göre (ya da tek seferlik) üretir.",
@@ -1890,7 +1890,7 @@
         "agentsPage": {
             "title": "Ajanlar",
             "subtitle": "Yapay zekâ ekip arkadaşlarınız. Her birinin bir ruhu (kim olduğu), talimatları ve bir bütçesi vardır; misyonlar, Work’ler veya çalışma alanınızın tamamı üzerinde çalışır.",
-            "newAgent": "+ Yeni Ajan",
+            "newAgent": "Yeni Ajan",
             "empty": {
                 "title": "Henüz hiç Ajan yok.",
                 "subtitle": "Tekrarlayan işleri devretmek için ilk ajanınızı oluşturun. Çalışma alanı kapsamındaki ajanlar tüm hesabınızda çalışır; misyon veya Work kapsamındakiler tek bir hedefe odaklanır."
@@ -2855,7 +2855,7 @@
                 "confirmPending": "Kaldırılıyor…"
             },
             "list": {
-                "newTask": "+ Yeni Görev",
+                "newTask": "Yeni Görev",
                 "noDescription": "Henüz açıklama yok",
                 "kanban": "Kanban",
                 "list": "Liste",

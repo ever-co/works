@@ -1452,7 +1452,7 @@
         "missionsPage": {
             "title": "使命",
             "subtitle": "为您持续生成想法（以及 Works）的长期目标。打开一个使命即可调整其节奏、上限或自动构建行为。",
-            "newMission": "+ New Mission",
+            "newMission": "新建使命",
             "empty": {
                 "title": "还没有使命。",
                 "subtitle": "开始一个使命，为代理设定一个持续目标。每个使命都会按计划（或一次性）生成想法，并拥有各自的未处理想法上限和自动构建设置。",
@@ -1890,7 +1890,7 @@
         "agentsPage": {
             "title": "代理",
             "subtitle": "您的 AI 队友。每个代理都有自己的灵魂（它是谁）、指令和预算，并在使命、Work 或您的整个工作区中执行操作。",
-            "newAgent": "+ 新代理",
+            "newAgent": "新代理",
             "empty": {
                 "title": "还没有代理。",
                 "subtitle": "创建您的第一个代理，把重复性工作交给它。工作区范围的代理在您的整个账户中运行；使命或 Work 范围的代理则专注于单个目标。"
@@ -2855,7 +2855,7 @@
                 "confirmPending": "正在移除…"
             },
             "list": {
-                "newTask": "+ 新任务",
+                "newTask": "新任务",
                 "noDescription": "暂无描述",
                 "kanban": "看板",
                 "list": "列表",

@@ -1452,7 +1452,7 @@
         "missionsPage": {
             "title": "Sứ mệnh",
             "subtitle": "Các Mục tiêu dài hạn liên tục tạo Ý tưởng (và Works) cho bạn. Mở một Sứ mệnh để điều chỉnh chu kỳ, giới hạn hoặc chế độ tự động dựng.",
-            "newMission": "+ New Mission",
+            "newMission": "Sứ mệnh mới",
             "empty": {
                 "title": "Chưa có Sứ mệnh nào.",
                 "subtitle": "Bắt đầu một Sứ mệnh để giao cho tác nhân một Mục tiêu lâu dài. Mỗi Sứ mệnh tạo Ý tưởng theo lịch (hoặc một lần), với giới hạn Ý tưởng chờ xử lý và cài đặt tự động dựng riêng.",
@@ -1890,7 +1890,7 @@
         "agentsPage": {
             "title": "Tác nhân",
             "subtitle": "Những đồng đội AI của bạn. Mỗi tác nhân có một linh hồn (tác nhân là ai), hướng dẫn và ngân sách, đồng thời hoạt động trên các sứ mệnh, Work hoặc toàn bộ không gian làm việc của bạn.",
-            "newAgent": "+ Agent mới",
+            "newAgent": "Agent mới",
             "empty": {
                 "title": "Chưa có Agent nào.",
                 "subtitle": "Hãy tạo tác nhân đầu tiên để giao những công việc lặp lại. Tác nhân có phạm vi Không gian làm việc hoạt động trên toàn bộ tài khoản của bạn; tác nhân có phạm vi sứ mệnh hoặc Work chỉ tập trung vào một mục tiêu duy nhất."
@@ -2855,7 +2855,7 @@
                 "confirmPending": "Đang gỡ…"
             },
             "list": {
-                "newTask": "+ Task mới",
+                "newTask": "Task mới",
                 "noDescription": "Chưa có mô tả",
                 "kanban": "Bảng Kanban",
                 "list": "Danh sách",

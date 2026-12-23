@@ -1452,7 +1452,7 @@
         "missionsPage": {
             "title": "Misi",
             "subtitle": "Sasaran jangka panjang yang terus menghasilkan Ide (dan Works) untuk Anda. Buka salah satunya untuk mengatur frekuensi, batas, atau perilaku bangun otomatisnya.",
-            "newMission": "+ New Mission",
+            "newMission": "Misi Baru",
             "empty": {
                 "title": "Belum ada Misi.",
                 "subtitle": "Buat Misi untuk memberi agen Sasaran tetap. Setiap Misi menghasilkan Ide sesuai jadwal (atau sekali jalan), dengan batas Ide terbuka dan pengaturan bangun otomatisnya sendiri.",
@@ -1890,7 +1890,7 @@
         "agentsPage": {
             "title": "Agen",
             "subtitle": "Rekan tim AI Anda. Setiap agen memiliki jiwa (siapa dirinya), petunjuk, dan anggaran, serta bekerja pada misi, Work, atau seluruh ruang kerja Anda.",
-            "newAgent": "+ Agen Baru",
+            "newAgent": "Agen Baru",
             "empty": {
                 "title": "Belum ada Agen.",
                 "subtitle": "Buat agen pertama Anda untuk mendelegasikan pekerjaan berulang. Agen dengan cakupan ruang kerja bertindak di seluruh akun Anda; agen dengan cakupan misi atau Work tetap fokus pada satu target."
@@ -2855,7 +2855,7 @@
                 "confirmPending": "Mengeluarkan…"
             },
             "list": {
-                "newTask": "+ Tugas Baru",
+                "newTask": "Tugas Baru",
                 "noDescription": "Belum ada deskripsi",
                 "kanban": "Kanban",
                 "list": "Daftar",

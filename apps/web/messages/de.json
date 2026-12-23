@@ -1483,7 +1483,7 @@
         "missionsPage": {
             "title": "Missionen",
             "subtitle": "Langfristige Ziele, die laufend Ideen (und Works) für Sie erzeugen. Öffnen Sie eine Mission, um Rhythmus, Obergrenze oder automatisches Bauen anzupassen.",
-            "newMission": "+ New Mission",
+            "newMission": "Neue Mission",
             "quickAdd": {
                 "label": "Neue Mission starten",
                 "submitTitle": "Mission erstellen",
@@ -1921,7 +1921,7 @@
         "agentsPage": {
             "title": "Agenten",
             "subtitle": "Ihre KI-Kollegen. Jeder Agent hat eine Seele (wer er ist), Anweisungen und ein Budget und handelt für Missionen, Works oder Ihren gesamten Arbeitsbereich.",
-            "newAgent": "+ Neuer Agent",
+            "newAgent": "Neuer Agent",
             "empty": {
                 "title": "Noch keine Agenten.",
                 "subtitle": "Erstellen Sie Ihren ersten Agenten, um wiederkehrende Arbeit zu delegieren. Agenten mit dem Bereich „Arbeitsbereich“ handeln in Ihrem gesamten Konto; Agenten mit dem Bereich „Mission“ oder „Work“ konzentrieren sich auf ein einziges Ziel."
@@ -2886,7 +2886,7 @@
                 "confirmPending": "Wird entfernt…"
             },
             "list": {
-                "newTask": "+ Neue Aufgabe",
+                "newTask": "Neue Aufgabe",
                 "noDescription": "Noch keine Beschreibung",
                 "kanban": "Kanban",
                 "list": "Liste",
