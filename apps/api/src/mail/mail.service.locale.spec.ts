@@ -15,6 +15,7 @@ import {
     UserMagicLinkRequestedEvent,
     UserNewDeviceLoginEvent,
     UserPasswordChangedEvent,
+    WorkInvitationIssuedEvent,
 } from '../events';
 import type { MailerService } from './providers/mailer.service';
 import type { SendMailOptions } from './types';
@@ -172,6 +173,31 @@ describe('MailService: the account e-mails in the language of the person', () =>
         expect(mail.subject).toBe('Sie wurden eingeladen, an Harbor Notes mitzuarbeiten');
         expect(mail.context?.roleName).toBe('Bearbeiter');
         expect(render(mail)).toContain("<html lang='de'>");
+    });
+
+    it('writes an ownership offer in the language of the account at the invited address', async () => {
+        const work = {
+            id: 'work-1',
+            name: 'Harbor Notes',
+            slug: 'harbor-notes',
+        } as unknown as Work;
+        const event = new WorkInvitationIssuedEvent(
+            person('ja', 'Lio Park'),
+            work,
+            'owner-claim',
+            LINK,
+            'mara.lind@example.com',
+            new Date('2026-12-30T09:30:00.000Z'),
+            'mara-lind',
+            'fr',
+        );
+        await service.sendWorkInvitation(event);
+
+        const mail = sent();
+        expect(mail.subject).toBe('Revendiquez la propriété de Harbor Notes');
+        const html = render(mail);
+        expect(html).toContain("<html lang='fr'>");
+        expect(html).toContain('décembre 2026');
     });
 
     it('writes an Arabic e-mail from right to left', async () => {

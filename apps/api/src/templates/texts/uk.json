@@ -138,5 +138,25 @@
         "editor": "Редактор",
         "viewer": "Переглядач",
         "owner-claim": "Власник (передача прав)"
+    },
+    "work-invitation-claim": {
+        "subject": "Вас запросили до Work {workName}",
+        "subjectOwner": "Отримайте право власності на Work {workName}",
+        "byline": "від {companyOwner}",
+        "heading": "Вас запросили!",
+        "headingOwner": "Отримайте право власності на Work {workName}",
+        "intro": "{inviterName} запрошує вас до спільної роботи над Work.",
+        "introOwner": "{inviterName} пропонує вам Work, підготовлений в Ever Works на основі вашого репозиторію, і повне право власності на згенеровані репозиторії.",
+        "workLabel": "Work",
+        "roleLabel": "Ваша роль",
+        "roleLabelOwner": "Роль після прийняття",
+        "recipientLabel": "Отримувач",
+        "invitedByLabel": "Запрошення від",
+        "expiresLabel": "Дійсне до",
+        "button": "Прийняти запрошення",
+        "buttonOwner": "Отримати право власності",
+        "singleUse": "Це посилання одноразове й дійсне до {expiresAtFormatted}.",
+        "ignore": "Якщо ви не чекали цього листа, просто проігноруйте його.",
+        "copyright": "© {currentYear} {companyOwner}. Усі права захищено."
     }
 }

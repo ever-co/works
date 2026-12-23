@@ -138,5 +138,25 @@
         "editor": "บรรณาธิการ",
         "viewer": "ผู้ชม",
         "owner-claim": "เจ้าของ (รออ้างสิทธิ์)"
+    },
+    "work-invitation-claim": {
+        "subject": "คุณได้รับเชิญให้เข้าร่วม {workName}",
+        "subjectOwner": "อ้างสิทธิ์ความเป็นเจ้าของ {workName}",
+        "byline": "โดย {companyOwner}",
+        "heading": "คุณได้รับคำเชิญ!",
+        "headingOwner": "อ้างสิทธิ์ความเป็นเจ้าของ {workName}",
+        "intro": "{inviterName} ได้เชิญคุณให้ทำงานร่วมกันใน Work",
+        "introOwner": "{inviterName} ได้เตรียม Work บน Ever Works จากรีโพสิทอรีของคุณ และเสนอให้คุณเป็นเจ้าของรีโพสิทอรีที่สร้างขึ้นอย่างเต็มรูปแบบ",
+        "workLabel": "Work",
+        "roleLabel": "บทบาทของคุณ",
+        "roleLabelOwner": "บทบาทเมื่อยอมรับ",
+        "recipientLabel": "ผู้รับ",
+        "invitedByLabel": "เชิญโดย",
+        "expiresLabel": "หมดอายุ",
+        "button": "ยอมรับคำเชิญ",
+        "buttonOwner": "อ้างสิทธิ์ความเป็นเจ้าของ",
+        "singleUse": "ลิงก์นี้ใช้ได้เพียงครั้งเดียวและจะหมดอายุในวันที่ {expiresAtFormatted}",
+        "ignore": "หากคุณไม่ได้คาดว่าจะได้รับอีเมลนี้ ไม่ต้องดำเนินการใดๆ กับอีเมลนี้",
+        "copyright": "© {currentYear} {companyOwner} สงวนลิขสิทธิ์"
     }
 }

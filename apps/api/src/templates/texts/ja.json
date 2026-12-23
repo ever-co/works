@@ -138,5 +138,25 @@
         "editor": "編集者",
         "viewer": "閲覧者",
         "owner-claim": "オーナー（承認待ち）"
+    },
+    "work-invitation-claim": {
+        "subject": "{workName} に招待されました",
+        "subjectOwner": "{workName} の所有権を請求",
+        "byline": "提供：{companyOwner}",
+        "heading": "招待が届きました！",
+        "headingOwner": "{workName} の所有権を請求",
+        "intro": "{inviterName} さんから Work での共同作業に招待されました。",
+        "introOwner": "{inviterName} さんが、あなたのリポジトリをもとに Ever Works で Work を用意しました。生成されたリポジトリの完全な所有権をあなたに譲渡することを提案しています。",
+        "workLabel": "Work",
+        "roleLabel": "あなたの役割",
+        "roleLabelOwner": "承認後の役割",
+        "recipientLabel": "宛先",
+        "invitedByLabel": "招待者",
+        "expiresLabel": "有効期限",
+        "button": "招待を承認",
+        "buttonOwner": "所有権を請求",
+        "singleUse": "このリンクは 1 回だけ使用でき、有効期限は {expiresAtFormatted} です。",
+        "ignore": "このメールに心当たりがない場合は、無視してください。",
+        "copyright": "© {currentYear} {companyOwner} 無断転載を禁じます。"
     }
 }

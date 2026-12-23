@@ -471,23 +471,31 @@ export class MailService {
         }
         try {
             const isOwnerClaim = data.role === OWNER_CLAIM_ROLE;
+            const locale = pickEmailLocale(data.recipientLocale);
+            let subject = 'subject';
+            if (isOwnerClaim) {
+                subject = 'subjectOwner';
+            }
+            const written = this.writtenIn(
+                'work-invitation-claim',
+                locale,
+                {
+                    workName: data.work.name,
+                    // An inviter without a name showed as nothing, and still does.
+                    inviterName: data.inviter.username ?? '',
+                    roleName: this.roleName(data.role, locale),
+                    claimUrl: data.claimUrl,
+                    expiresAtFormatted: this.formatDateTime(data.expiresAt, locale),
+                    expectedProviderUsername: data.expectedProviderUsername,
+                },
+                { subject },
+            );
             await this.mailerService.sendMail(
                 {
                     to: data.recipientEmail,
-                    subject: isOwnerClaim
-                        ? `Claim ownership of ${data.work.name}`
-                        : `You've been invited to ${data.work.name}`,
+                    subject: written.subject,
                     template: 'work-invitation-claim',
-                    context: {
-                        ...this.getBrandingContext(),
-                        workName: data.work.name,
-                        inviterName: data.inviter.username,
-                        roleName: this.formatRoleName(data.role),
-                        claimUrl: data.claimUrl,
-                        expiresAtFormatted: this.formatDateTime(data.expiresAt),
-                        isOwnerClaim,
-                        expectedProviderUsername: data.expectedProviderUsername,
-                    },
+                    context: { ...written.context, isOwnerClaim },
                 },
                 PERSONAL_MAIL,
             );

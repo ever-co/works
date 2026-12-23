@@ -138,5 +138,25 @@
         "editor": "Biên tập",
         "viewer": "Người xem",
         "owner-claim": "Chủ sở hữu (nhận quyền)"
+    },
+    "work-invitation-claim": {
+        "subject": "Bạn được mời tham gia {workName}",
+        "subjectOwner": "Nhận quyền sở hữu {workName}",
+        "byline": "của {companyOwner}",
+        "heading": "Bạn đã nhận được lời mời!",
+        "headingOwner": "Nhận quyền sở hữu {workName}",
+        "intro": "{inviterName} đã mời bạn cộng tác trong một Work.",
+        "introOwner": "{inviterName} đã chuẩn bị một Work trên Ever Works dựa trên kho mã của bạn và đề nghị trao cho bạn toàn quyền sở hữu các kho mã được tạo ra.",
+        "workLabel": "Work",
+        "roleLabel": "Vai trò của bạn",
+        "roleLabelOwner": "Vai trò khi chấp nhận",
+        "recipientLabel": "Người nhận",
+        "invitedByLabel": "Người mời",
+        "expiresLabel": "Hết hạn",
+        "button": "Chấp nhận lời mời",
+        "buttonOwner": "Nhận quyền sở hữu",
+        "singleUse": "Liên kết này chỉ dùng được một lần và hết hạn vào {expiresAtFormatted}.",
+        "ignore": "Nếu bạn không mong đợi email này, bạn có thể yên tâm bỏ qua.",
+        "copyright": "© {currentYear} {companyOwner}. Bảo lưu mọi quyền."
     }
 }

@@ -138,5 +138,25 @@
         "editor": "Редактор",
         "viewer": "Зритель",
         "owner-claim": "Владелец (передача прав)"
+    },
+    "work-invitation-claim": {
+        "subject": "Вас пригласили в Work {workName}",
+        "subjectOwner": "Станьте владельцем Work {workName}",
+        "byline": "от {companyOwner}",
+        "heading": "Вас пригласили!",
+        "headingOwner": "Станьте владельцем Work {workName}",
+        "intro": "{inviterName} приглашает вас к совместной работе над Work.",
+        "introOwner": "{inviterName} предлагает вам Work, подготовленный в Ever Works на основе вашего репозитория, и полное право собственности на созданные репозитории.",
+        "workLabel": "Work",
+        "roleLabel": "Ваша роль",
+        "roleLabelOwner": "Роль после принятия",
+        "recipientLabel": "Получатель",
+        "invitedByLabel": "Приглашение от",
+        "expiresLabel": "Действует до",
+        "button": "Принять приглашение",
+        "buttonOwner": "Стать владельцем",
+        "singleUse": "Эта ссылка одноразовая и действует до {expiresAtFormatted}.",
+        "ignore": "Если вы не ожидали этого письма, просто проигнорируйте его.",
+        "copyright": "© {currentYear} {companyOwner}. Все права защищены."
     }
 }

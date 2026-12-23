@@ -138,5 +138,25 @@
         "editor": "Редактор",
         "viewer": "Гледател",
         "owner-claim": "Собственик (прехвърляне)"
+    },
+    "work-invitation-claim": {
+        "subject": "Поканени сте в {workName}",
+        "subjectOwner": "Поемане на собствеността върху {workName}",
+        "byline": "от {companyOwner}",
+        "heading": "Поканени сте!",
+        "headingOwner": "Поемане на собствеността върху {workName}",
+        "intro": "{inviterName} ви покани за съвместна работа по един Work.",
+        "introOwner": "{inviterName} подготви Work в Ever Works въз основа на вашето хранилище и ви предлага пълна собственост върху генерираните хранилища.",
+        "workLabel": "Work",
+        "roleLabel": "Вашата роля",
+        "roleLabelOwner": "Роля при приемане",
+        "recipientLabel": "Получател",
+        "invitedByLabel": "Покана от",
+        "expiresLabel": "Изтича",
+        "button": "Приемете поканата",
+        "buttonOwner": "Поемете собствеността",
+        "singleUse": "Тази връзка е за еднократна употреба и изтича на {expiresAtFormatted}.",
+        "ignore": "Ако не сте очаквали този имейл, можете спокойно да го пренебрегнете.",
+        "copyright": "© {currentYear} {companyOwner}. Всички права запазени."
     }
 }

@@ -138,5 +138,25 @@
         "editor": "Editore",
         "viewer": "Visualizzatore",
         "owner-claim": "Proprietario (da rivendicare)"
+    },
+    "work-invitation-claim": {
+        "subject": "Hai ricevuto un invito per {workName}",
+        "subjectOwner": "Rivendica la proprietà di {workName}",
+        "byline": "di {companyOwner}",
+        "heading": "Hai ricevuto un invito!",
+        "headingOwner": "Rivendica la proprietà di {workName}",
+        "intro": "{inviterName} ti invita a collaborare su un Work.",
+        "introOwner": "{inviterName} ha preparato un Work su Ever Works a partire dal tuo repository e ti offre la piena proprietà dei repository generati.",
+        "workLabel": "Work",
+        "roleLabel": "Il tuo ruolo",
+        "roleLabelOwner": "Ruolo dopo l'accettazione",
+        "recipientLabel": "Destinatario",
+        "invitedByLabel": "Invito di",
+        "expiresLabel": "Scade il",
+        "button": "Accetta l'invito",
+        "buttonOwner": "Rivendica la proprietà",
+        "singleUse": "Questo link si può usare una sola volta e scade il {expiresAtFormatted}.",
+        "ignore": "Se non ti aspettavi questa email, puoi ignorarla.",
+        "copyright": "© {currentYear} {companyOwner}. Tutti i diritti riservati."
     }
 }

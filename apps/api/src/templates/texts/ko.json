@@ -138,5 +138,25 @@
         "editor": "편집자",
         "viewer": "뷰어",
         "owner-claim": "소유자(청구 대기)"
+    },
+    "work-invitation-claim": {
+        "subject": "{workName}에 초대되었습니다",
+        "subjectOwner": "{workName} 소유권 청구",
+        "byline": "{companyOwner} 제공",
+        "heading": "초대가 도착했습니다!",
+        "headingOwner": "{workName} 소유권 청구",
+        "intro": "{inviterName}님이 Work 공동 작업에 회원님을 초대했습니다.",
+        "introOwner": "{inviterName}님이 회원님의 저장소를 바탕으로 Ever Works에서 Work를 준비했으며, 생성된 저장소의 전체 소유권을 회원님께 넘겨드리려 합니다.",
+        "workLabel": "Work",
+        "roleLabel": "내 역할",
+        "roleLabelOwner": "수락 시 역할",
+        "recipientLabel": "받는 사람",
+        "invitedByLabel": "초대한 사람",
+        "expiresLabel": "만료",
+        "button": "초대 수락",
+        "buttonOwner": "소유권 청구",
+        "singleUse": "이 링크는 한 번만 사용할 수 있으며 {expiresAtFormatted}에 만료됩니다.",
+        "ignore": "예상하지 못한 이메일이라면 무시하셔도 됩니다.",
+        "copyright": "© {currentYear} {companyOwner} 모든 권리 보유."
     }
 }

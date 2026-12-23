@@ -138,5 +138,25 @@
         "editor": "编辑者",
         "viewer": "查看者",
         "owner-claim": "所有者（待认领）"
+    },
+    "work-invitation-claim": {
+        "subject": "您已受邀加入 {workName}",
+        "subjectOwner": "认领 {workName} 的所有权",
+        "byline": "由 {companyOwner} 提供",
+        "heading": "您收到了邀请！",
+        "headingOwner": "认领 {workName} 的所有权",
+        "intro": "{inviterName} 邀请您参与一个 Work 的协作。",
+        "introOwner": "{inviterName} 基于您的仓库在 Ever Works 上准备了一个 Work，并希望将生成的仓库的全部所有权转交给您。",
+        "workLabel": "Work",
+        "roleLabel": "您的角色",
+        "roleLabelOwner": "接受后的角色",
+        "recipientLabel": "收件人",
+        "invitedByLabel": "邀请人",
+        "expiresLabel": "过期时间",
+        "button": "接受邀请",
+        "buttonOwner": "认领所有权",
+        "singleUse": "此链接仅限使用一次，将于 {expiresAtFormatted} 过期。",
+        "ignore": "如果您没有预料到这封邮件，可以放心忽略。",
+        "copyright": "© {currentYear} {companyOwner} 保留所有权利。"
     }
 }

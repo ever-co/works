@@ -138,5 +138,25 @@
         "editor": "Editor",
         "viewer": "Visualizador",
         "owner-claim": "Proprietário (resgate)"
+    },
+    "work-invitation-claim": {
+        "subject": "Você recebeu um convite para {workName}",
+        "subjectOwner": "Reivindicar a propriedade de {workName}",
+        "byline": "por {companyOwner}",
+        "heading": "Você recebeu um convite!",
+        "headingOwner": "Reivindicar a propriedade de {workName}",
+        "intro": "{inviterName} convidou você para colaborar em um Work.",
+        "introOwner": "{inviterName} preparou um Work no Ever Works com base no seu repositório e está oferecendo a você a propriedade total dos repositórios gerados.",
+        "workLabel": "Work",
+        "roleLabel": "Sua função",
+        "roleLabelOwner": "Função ao aceitar",
+        "recipientLabel": "Destinatário",
+        "invitedByLabel": "Convite de",
+        "expiresLabel": "Expira em",
+        "button": "Aceitar convite",
+        "buttonOwner": "Reivindicar a propriedade",
+        "singleUse": "Este link é de uso único e expira em {expiresAtFormatted}.",
+        "ignore": "Se você não esperava este e-mail, pode ignorá-lo.",
+        "copyright": "© {currentYear} {companyOwner}. Todos os direitos reservados."
     }
 }

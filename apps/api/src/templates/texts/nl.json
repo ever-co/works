@@ -138,5 +138,25 @@
         "editor": "Redacteur",
         "viewer": "Bekijker",
         "owner-claim": "Eigenaar (claim)"
+    },
+    "work-invitation-claim": {
+        "subject": "Je bent uitgenodigd voor {workName}",
+        "subjectOwner": "Claim het eigendom van {workName}",
+        "byline": "door {companyOwner}",
+        "heading": "Je bent uitgenodigd!",
+        "headingOwner": "Eigendom van {workName} claimen",
+        "intro": "{inviterName} heeft je uitgenodigd om mee te werken aan een Work.",
+        "introOwner": "{inviterName} heeft op Ever Works een Work voorbereid op basis van je repository en biedt je het volledige eigendom van de gegenereerde repository's aan.",
+        "workLabel": "Work",
+        "roleLabel": "Jouw rol",
+        "roleLabelOwner": "Rol na acceptatie",
+        "recipientLabel": "Ontvanger",
+        "invitedByLabel": "Uitgenodigd door",
+        "expiresLabel": "Verloopt op",
+        "button": "Uitnodiging accepteren",
+        "buttonOwner": "Eigendom claimen",
+        "singleUse": "Deze link werkt maar één keer en verloopt op {expiresAtFormatted}.",
+        "ignore": "Had je deze e-mail niet verwacht? Dan kun je hem gewoon negeren.",
+        "copyright": "© {currentYear} {companyOwner}. Alle rechten voorbehouden."
     }
 }

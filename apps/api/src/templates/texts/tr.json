@@ -138,5 +138,25 @@
         "editor": "Editör",
         "viewer": "Görüntüleyici",
         "owner-claim": "Sahip (talep)"
+    },
+    "work-invitation-claim": {
+        "subject": "{workName} için davet edildiniz",
+        "subjectOwner": "{workName} sahipliğini talep edin",
+        "byline": "{companyOwner} tarafından",
+        "heading": "Davet edildiniz!",
+        "headingOwner": "{workName} sahipliğini talep edin",
+        "intro": "{inviterName} sizi bir Work üzerinde ortak çalışmaya davet etti.",
+        "introOwner": "{inviterName}, deponuzu temel alan bir Work'ü Ever Works üzerinde hazırladı ve oluşturulan depoların tam sahipliğini size sunuyor.",
+        "workLabel": "Work",
+        "roleLabel": "Rolünüz",
+        "roleLabelOwner": "Kabul sonrası rol",
+        "recipientLabel": "Alıcı",
+        "invitedByLabel": "Davet eden",
+        "expiresLabel": "Son geçerlilik",
+        "button": "Daveti kabul et",
+        "buttonOwner": "Sahipliği talep et",
+        "singleUse": "Bu bağlantı tek kullanımlıktır ve süresi {expiresAtFormatted} tarihinde dolar.",
+        "ignore": "Bu e-postayı beklemiyorduysanız yok sayabilirsiniz.",
+        "copyright": "© {currentYear} {companyOwner}. Tüm hakları saklıdır."
     }
 }

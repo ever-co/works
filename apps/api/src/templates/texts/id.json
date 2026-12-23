@@ -138,5 +138,25 @@
         "editor": "Editor",
         "viewer": "Pemirsa",
         "owner-claim": "Pemilik (klaim)"
+    },
+    "work-invitation-claim": {
+        "subject": "Anda diundang ke {workName}",
+        "subjectOwner": "Klaim kepemilikan {workName}",
+        "byline": "oleh {companyOwner}",
+        "heading": "Anda diundang!",
+        "headingOwner": "Klaim kepemilikan {workName}",
+        "intro": "{inviterName} mengundang Anda untuk berkolaborasi di sebuah Work.",
+        "introOwner": "{inviterName} menyiapkan sebuah Work di Ever Works berdasarkan repositori Anda dan menawarkan kepemilikan penuh atas repositori yang dihasilkan kepada Anda.",
+        "workLabel": "Work",
+        "roleLabel": "Peran Anda",
+        "roleLabelOwner": "Peran setelah diterima",
+        "recipientLabel": "Penerima",
+        "invitedByLabel": "Diundang oleh",
+        "expiresLabel": "Kedaluwarsa",
+        "button": "Terima undangan",
+        "buttonOwner": "Klaim kepemilikan",
+        "singleUse": "Tautan ini sekali pakai dan kedaluwarsa pada {expiresAtFormatted}.",
+        "ignore": "Jika Anda tidak mengharapkan email ini, abaikan saja.",
+        "copyright": "© {currentYear} {companyOwner}. Hak cipta dilindungi undang-undang."
     }
 }

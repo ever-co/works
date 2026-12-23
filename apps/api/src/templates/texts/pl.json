@@ -138,5 +138,25 @@
         "editor": "Edytor",
         "viewer": "Widz",
         "owner-claim": "Właściciel (przejęcie)"
+    },
+    "work-invitation-claim": {
+        "subject": "Masz zaproszenie do Work {workName}",
+        "subjectOwner": "Przejmij własność Work {workName}",
+        "byline": "od {companyOwner}",
+        "heading": "Masz zaproszenie!",
+        "headingOwner": "Przejmij własność Work {workName}",
+        "intro": "{inviterName} zaprasza Cię do współpracy przy Work.",
+        "introOwner": "{inviterName} ma dla Ciebie Work przygotowany w Ever Works na podstawie Twojego repozytorium i proponuje Ci pełną własność wygenerowanych repozytoriów.",
+        "workLabel": "Work",
+        "roleLabel": "Twoja rola",
+        "roleLabelOwner": "Rola po akceptacji",
+        "recipientLabel": "Odbiorca",
+        "invitedByLabel": "Zaproszenie od",
+        "expiresLabel": "Wygasa",
+        "button": "Zaakceptuj zaproszenie",
+        "buttonOwner": "Przejmij własność",
+        "singleUse": "Ten link jest jednorazowy. Data wygaśnięcia: {expiresAtFormatted}.",
+        "ignore": "Jeśli nie spodziewasz się tej wiadomości, możesz ją zignorować.",
+        "copyright": "© {currentYear} {companyOwner}. Wszelkie prawa zastrzeżone."
     }
 }

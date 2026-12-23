@@ -138,5 +138,25 @@
         "editor": "محرر",
         "viewer": "مشاهد",
         "owner-claim": "مالك (بانتظار الاستلام)"
+    },
+    "work-invitation-claim": {
+        "subject": "تمت دعوتك إلى {workName}",
+        "subjectOwner": "استلم ملكية {workName}",
+        "byline": "من {companyOwner}",
+        "heading": "لقد تلقيت دعوة!",
+        "headingOwner": "استلم ملكية {workName}",
+        "intro": "دعاك {inviterName} إلى التعاون في Work.",
+        "introOwner": "أعدّ {inviterName} Work على Ever Works استنادًا إلى مستودعك، ويعرض عليك الملكية الكاملة للمستودعات المُنشأة.",
+        "workLabel": "Work",
+        "roleLabel": "دورك",
+        "roleLabelOwner": "الدور عند القبول",
+        "recipientLabel": "المستلم",
+        "invitedByLabel": "الدعوة من",
+        "expiresLabel": "تاريخ الانتهاء",
+        "button": "قبول الدعوة",
+        "buttonOwner": "استلام الملكية",
+        "singleUse": "هذا الرابط صالح للاستخدام مرة واحدة فقط، وتنتهي صلاحيته في {expiresAtFormatted}.",
+        "ignore": "إذا لم تكن تتوقع هذه الرسالة، يمكنك تجاهلها بأمان.",
+        "copyright": "© {currentYear} {companyOwner}. جميع الحقوق محفوظة."
     }
 }

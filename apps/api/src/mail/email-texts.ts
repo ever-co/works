@@ -15,6 +15,7 @@ export const TRANSLATED_EMAIL_TEMPLATES = [
     'account-deletion',
     'account-deleted',
     'member-invitation',
+    'work-invitation-claim',
 ] as const;
 
 export type TranslatedEmailTemplate = (typeof TRANSLATED_EMAIL_TEMPLATES)[number];

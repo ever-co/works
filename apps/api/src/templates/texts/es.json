@@ -138,5 +138,25 @@
         "editor": "Editor",
         "viewer": "Visor",
         "owner-claim": "Propietario (por reclamar)"
+    },
+    "work-invitation-claim": {
+        "subject": "Tienes una invitación para unirte a {workName}",
+        "subjectOwner": "Reclama la propiedad de {workName}",
+        "byline": "por {companyOwner}",
+        "heading": "¡Tienes una invitación!",
+        "headingOwner": "Reclama la propiedad de {workName}",
+        "intro": "{inviterName} te invitó a colaborar en un Work.",
+        "introOwner": "{inviterName} preparó un Work en Ever Works a partir de tu repositorio y te ofrece la propiedad total de los repositorios generados.",
+        "workLabel": "Work",
+        "roleLabel": "Tu rol",
+        "roleLabelOwner": "Rol al aceptar",
+        "recipientLabel": "Destinatario",
+        "invitedByLabel": "Invitación de",
+        "expiresLabel": "Caduca el",
+        "button": "Aceptar invitación",
+        "buttonOwner": "Reclamar la propiedad",
+        "singleUse": "Este enlace es de un solo uso y caduca el {expiresAtFormatted}.",
+        "ignore": "Si no esperabas este correo, puedes ignorarlo sin problema.",
+        "copyright": "© {currentYear} {companyOwner}. Todos los derechos reservados."
     }
 }

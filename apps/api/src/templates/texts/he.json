@@ -138,5 +138,25 @@
         "editor": "עורך",
         "viewer": "צופה",
         "owner-claim": "בעלים (בהמתנה לקבלה)"
+    },
+    "work-invitation-claim": {
+        "subject": "הוזמנתם ל-{workName}",
+        "subjectOwner": "קבלו את הבעלות על {workName}",
+        "byline": "מאת {companyOwner}",
+        "heading": "הוזמנתם!",
+        "headingOwner": "קבלו את הבעלות על {workName}",
+        "intro": "קיבלתם הזמנה מאת {inviterName} לשתף פעולה ב-Work.",
+        "introOwner": "קיבלתם הצעה מאת {inviterName}: Work שהוכן ב-Ever Works על בסיס המאגר שלכם, עם בעלות מלאה על המאגרים שנוצרו.",
+        "workLabel": "Work",
+        "roleLabel": "התפקיד שלכם",
+        "roleLabelOwner": "התפקיד לאחר האישור",
+        "recipientLabel": "נמען",
+        "invitedByLabel": "הזמנה מאת",
+        "expiresLabel": "תוקף עד",
+        "button": "אישור ההזמנה",
+        "buttonOwner": "קבלת הבעלות",
+        "singleUse": "אפשר להשתמש בקישור הזה פעם אחת בלבד, ותוקפו יפוג ב-{expiresAtFormatted}.",
+        "ignore": "אם לא ציפיתם לאימייל הזה, אפשר פשוט להתעלם ממנו.",
+        "copyright": "© {currentYear} {companyOwner}. כל הזכויות שמורות."
     }
 }
