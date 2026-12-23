@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { webpack } from 'next/dist/compiled/webpack/webpack';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import nextConfig from '../../../next.config';
+import nextConfig from '../../next.config';
 import { withPagesFirst } from './page-owners-first';
 
 const CHAT = 'app/api/chat/route';
