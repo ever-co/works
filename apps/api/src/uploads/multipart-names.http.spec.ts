@@ -199,28 +199,47 @@ describe('file names of multipart uploads', () => {
             return /filename="(.+)"$/.exec(header)?.[1] ?? '';
         }
 
-        it.each(NAMES)('serves %s from the Files area', async (name) => {
-            findByIdOwned.mockResolvedValue({ storagePath: 'u-1/a.png', originalFilename: name });
+        async function downloadFromFiles(storedName: string): Promise<Response> {
+            const row = { storagePath: 'u-1/a.png', originalFilename: storedName };
+            findByIdOwned.mockResolvedValue(row);
             readFile.mockResolvedValue({ buffer: Buffer.from('x'), mimeType: 'image/png' });
+            return fetch(`${origin}/api/memory/files/${UPLOAD_ID}/download?source=upload`);
+        }
 
-            const response = await fetch(
-                `${origin}/api/memory/files/${UPLOAD_ID}/download?source=upload`,
-            );
+        async function downloadFromKnowledgeBase(storedName: string): Promise<Response> {
+            const stored = { buffer: Buffer.from('x'), mimeType: 'image/png' };
+            getUploadBytes.mockResolvedValue({ ...stored, filename: storedName });
+            return fetch(`${origin}/api/works/${WORK_ID}/kb/uploads/${UPLOAD_ID}/download`);
+        }
 
-            expect(response.status).toBe(200);
-            expect(nameIn(response)).toBe(name);
+        /** The name as every upload before this reading stored it: one character per byte. */
+        function storedAsBytes(name: string): string {
+            return Buffer.from(name, 'utf8').toString('latin1');
+        }
+
+        describe.each([
+            ['the Files area', downloadFromFiles],
+            ['a knowledge base', downloadFromKnowledgeBase],
+        ])('from %s', (_area, download) => {
+            it.each(NAMES)('serves %s', async (name) => {
+                const response = await download(name);
+
+                expect(response.status).toBe(200);
+                expect(nameIn(response)).toBe(name);
+            });
+
+            it.each(NAMES)('serves %s when an older upload stored it as bytes', async (name) => {
+                const response = await download(storedAsBytes(name));
+
+                expect(response.status).toBe(200);
+                expect(nameIn(response)).toBe(name);
+            });
         });
 
-        it.each(NAMES)('serves %s from a knowledge base', async (name) => {
-            const bytes = { buffer: Buffer.from('x'), mimeType: 'image/png', filename: name };
-            getUploadBytes.mockResolvedValue(bytes);
+        it('reads an older long name before it cuts it', async () => {
+            const response = await downloadFromFiles(storedAsBytes('庭'.repeat(300)));
 
-            const response = await fetch(
-                `${origin}/api/works/${WORK_ID}/kb/uploads/${UPLOAD_ID}/download`,
-            );
-
-            expect(response.status).toBe(200);
-            expect(nameIn(response)).toBe(name);
+            expect(nameIn(response)).toBe('庭'.repeat(200));
         });
     });
 });

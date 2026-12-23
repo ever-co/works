@@ -52,6 +52,7 @@ import {
 } from '../auth/machine-principal';
 import { AuthenticatedUser } from '@src/auth/types/auth.types';
 import { contentDisposition } from '../common/content-disposition';
+import { readUploadedFileName } from '../common/uploaded-file-name';
 import {
     KB_BASE_CONTENT_HASH_HEADER,
     KB_DOCUMENT_CLASSES,
@@ -997,7 +998,9 @@ export class KbController {
         // attacker-chosen filename containing a double quote can't
         // terminate the quoted-string and inject additional
         // `Content-Disposition` parameters (disposition / filename spoof).
-        res.setHeader('Content-Disposition', contentDisposition('inline', filename));
+        // Older rows hold the name as raw bytes, so it is read here once more.
+        const storedName = readUploadedFileName(filename);
+        res.setHeader('Content-Disposition', contentDisposition('inline', storedName));
         res.send(buffer);
     }
 
