@@ -10,7 +10,6 @@ import { AstTemplatesBrowser } from '@/components/templates/AstTemplatesBrowser'
 import { taskTemplatesAPI } from '@/lib/api/task-templates';
 import type { TaskTemplateRow } from '@/lib/api/task-templates.shared';
 import { TaskWorkflowTemplatesList } from '@/components/tasks/TaskWorkflowTemplatesList';
-import { TextArrow } from '@/components/ui/text-arrow';
 
 export const metadata: Metadata = {
     title: 'Task templates',
@@ -40,7 +39,7 @@ export default async function TaskTemplatesPage() {
     return (
         <div className="w-full space-y-5">
             <Link href={ROUTES.DASHBOARD_TASKS} className="text-xs text-text-muted hover:text-text">
-                <TextArrow to="back" /> Tasks
+                ← Tasks
             </Link>
             <div className="flex items-start gap-3">
                 <div className="shrink-0 w-9 h-9 rounded-lg bg-warning/10 border border-warning/20 flex items-center justify-center">

@@ -27,7 +27,6 @@ const FILES = [
     'settings/notifications/MatrixOverflowPicker.tsx',
     'settings/notifications/QuietHoursRow.tsx',
     '../app/[locale]/(dashboard)/settings/settings-layout-client.tsx',
-    'tasks/TasksList.tsx',
     '../lib/utils/notification-styles.ts',
     'works/WorkErrorPopup.tsx',
     'works/detail/WorkAgentsDropdown.tsx',

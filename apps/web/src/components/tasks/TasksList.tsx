@@ -596,11 +596,11 @@ function TaskTable({ tasks, scope }: { tasks: Task[]; scope?: TaskScopeRef }) {
             <table className="w-full text-sm">
                 <thead className="bg-surface-secondary/50 dark:bg-surface-secondary-dark/50 text-xs text-text-secondary">
                     <tr>
-                        <th className="text-start px-4 py-2.5 font-medium">Slug</th>
-                        <th className="text-start px-4 py-2.5 font-medium">Title</th>
-                        <th className="text-start px-4 py-2.5 font-medium">Status</th>
-                        <th className="text-start px-4 py-2.5 font-medium">Priority</th>
-                        <th className="text-start px-4 py-2.5 font-medium">Updated</th>
+                        <th className="text-left px-4 py-2.5 font-medium">Slug</th>
+                        <th className="text-left px-4 py-2.5 font-medium">Title</th>
+                        <th className="text-left px-4 py-2.5 font-medium">Status</th>
+                        <th className="text-left px-4 py-2.5 font-medium">Priority</th>
+                        <th className="text-left px-4 py-2.5 font-medium">Updated</th>
                         {scope && (
                             <th className="px-4 py-2.5 font-medium w-10">
                                 <span className="sr-only">{t('rowMenuColumn')}</span>
