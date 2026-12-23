@@ -5345,7 +5345,7 @@
                     "name": "Nom",
                     "username": "Nom d’utilisateur",
                     "email": "E-mail",
-                    "emailHelperText": "L’email ne peut pas être modifié"
+                    "emailHelperText": "L’adresse e-mail ne peut pas être modifiée"
                 },
                 "placeholders": {
                     "name": "Entrez votre nom",

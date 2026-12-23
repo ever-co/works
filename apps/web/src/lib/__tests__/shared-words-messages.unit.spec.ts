@@ -51,6 +51,11 @@ const SHARED_WORDS: readonly SharedWord[] = [
     },
     // Ukrainian spells проєкт since its 2019 spelling rules, as the rest of the bundle does.
     ...UKRAINIAN_PROJECT_TEXTS.map((key) => ({ key, words: { uk: 'проєкт' } })),
+    // The help under the Email field names it as the field's label does.
+    {
+        key: 'dashboard.settings.profile.fields.emailHelperText',
+        words: { fr: 'e-mail', ru: 'электронную почту' },
+    },
 ];
 
 const CASES = SHARED_WORDS.flatMap(({ key, words }) =>

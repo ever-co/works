@@ -5105,7 +5105,7 @@
                     "name": "Имя",
                     "username": "Имя пользователя",
                     "email": "Электронная почта",
-                    "emailHelperText": "Email нельзя изменить"
+                    "emailHelperText": "Электронную почту нельзя изменить"
                 },
                 "placeholders": {
                     "name": "Введите ваше имя",
