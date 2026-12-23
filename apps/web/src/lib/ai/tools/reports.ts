@@ -24,7 +24,7 @@ import {
     type ReportSubject,
     type ReportTexts,
 } from './report-texts';
-import { reportRows, type ReportField, type ReportPath } from './report-rows';
+import { REPORT_QUERIES, reportRows, type ReportField, type ReportPath } from './report-rows';
 import type { CanvasArtifact } from '@/components/ai/canvas/types';
 
 /**
@@ -125,6 +125,7 @@ async function fetchArray(
         method: 'GET',
         path,
         pathParams: workId ? { workId } : undefined,
+        query: REPORT_QUERIES[path],
     });
     if (!res.success) return { error: res.error ?? texts.problem('failed') };
     return reportRows(path, res.data);
@@ -528,6 +529,7 @@ function groupReport<P extends ReportPath>(
                 method: 'GET',
                 path,
                 pathParams: scope ? { [scope]: workId! } : undefined,
+                query: REPORT_QUERIES[path],
             });
             if (!res.success) return { error: res.error ?? texts.problem('failed') };
             return {
@@ -560,6 +562,7 @@ function countReport(
                 method: 'GET',
                 path,
                 pathParams: scope ? { [scope]: workId! } : undefined,
+                query: REPORT_QUERIES[path],
             });
             if (!res.success) return { error: res.error ?? texts.problem('failed') };
             return { artifact: countStat(texts, SUBJECTS[path], toArray(res.data)) };
@@ -587,6 +590,7 @@ function timeseriesReport<P extends ReportPath>(
                 method: 'GET',
                 path,
                 pathParams: scope ? { [scope]: workId! } : undefined,
+                query: REPORT_QUERIES[path],
             });
             if (!res.success) return { error: res.error ?? texts.problem('failed') };
             const perDay = new Map<string, number>();
@@ -1219,6 +1223,7 @@ const createBuildReport = (loadTexts: LoadTexts) =>
                 method: 'GET',
                 path: src.path,
                 pathParams: src.scopeParam ? { [src.scopeParam]: workId! } : undefined,
+                query: REPORT_QUERIES[src.path],
             });
             if (!res.success)
                 return { success: false, error: res.error ?? texts.problem('failed') };

@@ -16,7 +16,8 @@ import type { Task } from '@/lib/api/tasks';
 import type { TemplateCatalogItem } from '@/lib/api/templates';
 import type { WebhookDelivery, WebhookSubscription } from '@/lib/api/webhooks';
 import type { Work } from '@/lib/api/work';
-import type { WorkProposal } from '@/lib/api/work-proposals';
+import type { WorkProposal, WorkProposalStatus } from '@/lib/api/work-proposals';
+import type { EndpointInput } from './generated/endpoint';
 import { toArray } from './reports-aggregate';
 
 /** No page reads this list, so the two facts the reports need are named here. */
@@ -88,6 +89,20 @@ function scopeOfTask(task: Row): AddedFields['/api/tasks']['scope'] {
     if (task.missionId) return 'mission';
     return 'tenant';
 }
+
+const EVERY_IDEA: Record<WorkProposalStatus, true> = {
+    pending: true,
+    queued: true,
+    building: true,
+    accepted: true,
+    dismissed: true,
+    failed: true,
+};
+
+/** A list that leaves rows out unless they are asked for: Ideas come back pending only. */
+export const REPORT_QUERIES: { readonly [P in ReportPath]?: EndpointInput['query'] } = {
+    '/api/me/work-proposals': { statuses: Object.keys(EVERY_IDEA) },
+};
 
 export function reportRows(path: ReportPath, data: unknown): Row[] {
     const rows = toArray(data);

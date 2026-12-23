@@ -114,4 +114,14 @@ describe('every report over a list', () => {
             ],
         });
     });
+
+    it.each(REPORT_IDS.filter((id) => id.startsWith('ideas_')))(
+        '%s asks for the Ideas of every status',
+        async (id) => {
+            await run(id);
+            expect(callApi.mock.calls[0][0].query).toEqual({
+                statuses: ['pending', 'queued', 'building', 'accepted', 'dismissed', 'failed'],
+            });
+        },
+    );
 });
