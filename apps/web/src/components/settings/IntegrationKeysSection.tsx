@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useState, useTransition } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { toast } from 'sonner';
 import { AlertTriangle, Copy, KeyRound, RefreshCw, Trash2 } from 'lucide-react';
 import {
@@ -68,6 +68,12 @@ export function IntegrationKeysSection({
     initialPreset = null,
 }: IntegrationKeysSectionProps) {
     const t = useTranslations('dashboard.settings.apiKeys.integration');
+    const locale = useLocale();
+    const dayFormat = new Intl.NumberFormat(locale, {
+        style: 'unit',
+        unit: 'day',
+        unitDisplay: 'long',
+    });
     const dateTimeText = useDateTimeText();
     const [isPending, startTransition] = useTransition();
     const [keys, setKeys] = useState<IntegrationKeySummary[]>(initialKeys);
@@ -484,7 +490,7 @@ export function IntegrationKeysSection({
                                 <Select value={expirationDays} onValueChange={setExpirationDays}>
                                     {EXPIRATION_DAYS.map((days) => (
                                         <option key={days} value={days}>
-                                            {days ? `${days} d` : '∞'}
+                                            {days ? dayFormat.format(Number(days)) : '∞'}
                                         </option>
                                     ))}
                                 </Select>

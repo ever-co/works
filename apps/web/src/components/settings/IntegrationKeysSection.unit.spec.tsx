@@ -2,6 +2,7 @@ import { describe, expect, it, vi, beforeEach } from 'vitest';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { EVER_GAUZY_PRESET_SCOPES, type IntegrationKeySummary } from '@ever-works/contracts';
 
+const page = vi.hoisted(() => ({ locale: 'en' }));
 const createIntegrationKey = vi.fn();
 const rotateApiKey = vi.fn();
 const revokeApiKey = vi.fn();
@@ -9,7 +10,7 @@ const revokeApiKey = vi.fn();
 vi.mock('next-intl', () => ({
     useTranslations: () => (key: string, values?: Record<string, unknown>) =>
         values ? `${key}:${JSON.stringify(values)}` : key,
-    useLocale: () => 'en',
+    useLocale: () => page.locale,
 }));
 vi.mock('sonner', () => ({ toast: { success: vi.fn(), error: vi.fn() } }));
 vi.mock('@/i18n/navigation', () => ({
@@ -115,6 +116,20 @@ describe('IntegrationKeysSection', () => {
         const emailWrite = screen.getByLabelText('email:write') as HTMLInputElement;
         expect(orgWrite.checked).toBe(false);
         expect(emailWrite.checked).toBe(false);
+    });
+
+    it.each([
+        ['en', '30 days'],
+        ['de', '30 Tage'],
+        ['ru', '30 дней'],
+        ['ja', '30 日'],
+    ])('writes how long a key lasts in the language of the page: %s', (locale, text) => {
+        page.locale = locale;
+        render(<IntegrationKeysSection initialKeys={[]} organizations={ORGS} openOnArrival />);
+        fireEvent.click(screen.getByRole('button', { name: '∞' }));
+        page.locale = 'en';
+
+        expect(screen.getByRole('option', { name: text })).toHaveAttribute('data-value', '30');
     });
 
     it('creates an Ever Gauzy key with the picked pins and shows the secret once', async () => {
