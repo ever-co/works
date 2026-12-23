@@ -13506,24 +13506,26 @@
                     "sent": "נשלח",
                     "received": "התקבל",
                     "scheduled": "מתוזמן",
+                    "unknown": "לא ידוע"
+                },
+                "domainTypes": {
                     "software": "תוכנה",
                     "ecommerce": "מסחר אלקטרוני",
                     "services": "שירותים",
-                    "general": "כללי",
-                    "unknown": "לא ידוע"
+                    "general": "כללי"
                 },
                 "title": "{what} {how}",
                 "usageOverview": "סקירת שימוש",
                 "accountSpend": "הוצאות החשבון",
                 "grouped": "{count, plural, one {פריט אחד} two {שני פריטים} other {# פריטים}} {how}",
                 "items": "{count, plural, one {פריט אחד} two {שני פריטים} other {# פריטים}}",
+                "runs": "{count, plural, one {הרצת יצירה אחת} two {שתי הרצות יצירה} other {# הרצות יצירה}}",
                 "untitled": "ללא כותרת",
                 "priority": "עדיפות: {priority}",
                 "how": {
                     "byStatus": "לפי סטטוס",
                     "byPriority": "לפי עדיפות",
                     "byType": "לפי סוג",
-                    "byEvent": "לפי סוג אירוע",
                     "byCategory": "לפי קטגוריה",
                     "byScope": "לפי היקף",
                     "byAiProvider": "לפי ספק AI",

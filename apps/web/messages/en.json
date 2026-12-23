@@ -14040,24 +14040,26 @@
                     "sent": "Sent",
                     "received": "Received",
                     "scheduled": "Scheduled",
+                    "unknown": "Unknown"
+                },
+                "domainTypes": {
                     "software": "Software",
                     "ecommerce": "Ecommerce",
                     "services": "Services",
-                    "general": "General",
-                    "unknown": "Unknown"
+                    "general": "General"
                 },
                 "title": "{what} {how}",
                 "usageOverview": "Usage overview",
                 "accountSpend": "Account spend",
                 "grouped": "{count, plural, one {# item} other {# items}} {how}",
                 "items": "{count, plural, one {# item} other {# items}}",
+                "runs": "{count, plural, one {# generation run} other {# generation runs}}",
                 "untitled": "Untitled",
                 "priority": "Priority: {priority}",
                 "how": {
                     "byStatus": "by status",
                     "byPriority": "by priority",
                     "byType": "by type",
-                    "byEvent": "by event type",
                     "byCategory": "by category",
                     "byScope": "by scope",
                     "byAiProvider": "by AI provider",

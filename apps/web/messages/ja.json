@@ -13266,24 +13266,26 @@
                     "sent": "送信済み",
                     "received": "受信済み",
                     "scheduled": "予定",
+                    "unknown": "不明"
+                },
+                "domainTypes": {
                     "software": "ソフトウェア",
                     "ecommerce": "EC",
                     "services": "サービス",
-                    "general": "一般",
-                    "unknown": "不明"
+                    "general": "一般"
                 },
                 "title": "{what}（{how}）",
                 "usageOverview": "利用状況の概要",
                 "accountSpend": "アカウントの支出",
                 "grouped": "{count, plural, other {# 件}}（{how}）",
                 "items": "{count, plural, other {# 件}}",
+                "runs": "{count, plural, other {生成 # 回}}",
                 "untitled": "無題",
                 "priority": "優先度: {priority}",
                 "how": {
                     "byStatus": "ステータス別",
                     "byPriority": "優先度別",
                     "byType": "種類別",
-                    "byEvent": "イベントの種類別",
                     "byCategory": "カテゴリ別",
                     "byScope": "範囲別",
                     "byAiProvider": "AI プロバイダー別",

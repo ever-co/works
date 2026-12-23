@@ -13192,16 +13192,16 @@
             "reports": {
                 "what": {
                     "tasks": "Tasks",
-                    "agents": "Tác nhân",
+                    "agents": "Agent",
                     "missions": "Sứ mệnh",
                     "ideas": "Ý tưởng",
                     "works": "Works",
-                    "skills": "Kỹ năng",
+                    "skills": "Skill",
                     "notifications": "Thông báo",
                     "webhooks": "Webhook",
                     "plugins": "Plugin",
                     "organizations": "Tổ chức",
-                    "templates": "Templates",
+                    "templates": "Mẫu",
                     "comparisons": "So sánh",
                     "members": "Thành viên",
                     "items": "Mục",
@@ -13215,7 +13215,7 @@
                     "kbDocuments": "Tài liệu cơ sở tri thức",
                     "kbTags": "Thẻ cơ sở tri thức",
                     "domains": "Tên miền tùy chỉnh",
-                    "catalogSkills": "Kỹ năng trong danh mục",
+                    "catalogSkills": "Skill trong danh mục",
                     "spend": "Chi tiêu",
                     "deployments": "Lượt triển khai"
                 },
@@ -13266,24 +13266,26 @@
                     "sent": "Đã gửi",
                     "received": "Đã nhận",
                     "scheduled": "Đã lên lịch",
+                    "unknown": "Không xác định"
+                },
+                "domainTypes": {
                     "software": "Phần mềm",
                     "ecommerce": "Thương mại điện tử",
                     "services": "Dịch vụ",
-                    "general": "Chung",
-                    "unknown": "Không xác định"
+                    "general": "Chung"
                 },
                 "title": "{what} {how}",
                 "usageOverview": "Tổng quan sử dụng",
                 "accountSpend": "Chi tiêu của tài khoản",
                 "grouped": "{count, plural, other {# mục}} {how}",
                 "items": "{count, plural, other {# mục}}",
+                "runs": "{count, plural, other {# lần tạo}}",
                 "untitled": "Không có tiêu đề",
                 "priority": "Mức ưu tiên: {priority}",
                 "how": {
                     "byStatus": "theo trạng thái",
                     "byPriority": "theo mức ưu tiên",
                     "byType": "theo loại",
-                    "byEvent": "theo loại sự kiện",
                     "byCategory": "theo danh mục",
                     "byScope": "theo phạm vi",
                     "byAiProvider": "theo nhà cung cấp AI",

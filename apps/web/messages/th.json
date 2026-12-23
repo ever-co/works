@@ -13266,24 +13266,26 @@
                     "sent": "ส่งแล้ว",
                     "received": "ได้รับแล้ว",
                     "scheduled": "กำหนดเวลาแล้ว",
+                    "unknown": "ไม่ทราบ"
+                },
+                "domainTypes": {
                     "software": "ซอฟต์แวร์",
                     "ecommerce": "อีคอมเมิร์ซ",
                     "services": "บริการ",
-                    "general": "ทั่วไป",
-                    "unknown": "ไม่ทราบ"
+                    "general": "ทั่วไป"
                 },
                 "title": "{what} {how}",
                 "usageOverview": "ภาพรวมการใช้งาน",
                 "accountSpend": "ค่าใช้จ่ายของบัญชี",
                 "grouped": "{count, plural, other {# รายการ}} {how}",
                 "items": "{count, plural, other {# รายการ}}",
+                "runs": "{count, plural, other {สร้าง # ครั้ง}}",
                 "untitled": "ไม่มีชื่อ",
                 "priority": "ลำดับความสำคัญ: {priority}",
                 "how": {
                     "byStatus": "ตามสถานะ",
                     "byPriority": "ตามลำดับความสำคัญ",
                     "byType": "ตามประเภท",
-                    "byEvent": "ตามประเภทเหตุการณ์",
                     "byCategory": "ตามหมวดหมู่",
                     "byScope": "ตามขอบเขต",
                     "byAiProvider": "ตามผู้ให้บริการ AI",

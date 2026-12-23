@@ -13266,24 +13266,26 @@
                     "sent": "Надіслано",
                     "received": "Отримано",
                     "scheduled": "Заплановано",
+                    "unknown": "Невідомо"
+                },
+                "domainTypes": {
                     "software": "Програмне забезпечення",
                     "ecommerce": "Інтернет-торгівля",
                     "services": "Послуги",
-                    "general": "Загальне",
-                    "unknown": "Невідомо"
+                    "general": "Загальне"
                 },
                 "title": "{what} {how}",
                 "usageOverview": "Огляд використання",
                 "accountSpend": "Витрати облікового запису",
                 "grouped": "{count, plural, one {# елемент} few {# елементи} many {# елементів} other {# елемента}} {how}",
                 "items": "{count, plural, one {# елемент} few {# елементи} many {# елементів} other {# елемента}}",
+                "runs": "{count, plural, one {# запуск генерації} few {# запуски генерації} many {# запусків генерації} other {# запуску генерації}}",
                 "untitled": "Без назви",
                 "priority": "Пріоритет: {priority}",
                 "how": {
                     "byStatus": "за статусом",
                     "byPriority": "за пріоритетом",
                     "byType": "за типом",
-                    "byEvent": "за типом події",
                     "byCategory": "за категорією",
                     "byScope": "за областю дії",
                     "byAiProvider": "за постачальником ШІ",

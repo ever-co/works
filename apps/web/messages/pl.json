@@ -13266,24 +13266,26 @@
                     "sent": "Wysłane",
                     "received": "Odebrane",
                     "scheduled": "Zaplanowane",
+                    "unknown": "Nieznane"
+                },
+                "domainTypes": {
                     "software": "Oprogramowanie",
                     "ecommerce": "Handel elektroniczny",
                     "services": "Usługi",
-                    "general": "Ogólne",
-                    "unknown": "Nieznane"
+                    "general": "Ogólne"
                 },
                 "title": "{what} {how}",
                 "usageOverview": "Przegląd użycia",
                 "accountSpend": "Wydatki konta",
                 "grouped": "{count, plural, one {# element} few {# elementy} many {# elementów} other {# elementu}} {how}",
                 "items": "{count, plural, one {# element} few {# elementy} many {# elementów} other {# elementu}}",
+                "runs": "{count, plural, one {# uruchomienie generowania} few {# uruchomienia generowania} many {# uruchomień generowania} other {# uruchomienia generowania}}",
                 "untitled": "Bez tytułu",
                 "priority": "Priorytet: {priority}",
                 "how": {
                     "byStatus": "według statusu",
                     "byPriority": "według priorytetu",
                     "byType": "według typu",
-                    "byEvent": "według typu zdarzenia",
                     "byCategory": "według kategorii",
                     "byScope": "według zakresu",
                     "byAiProvider": "według dostawcy AI",

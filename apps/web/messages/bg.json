@@ -13506,24 +13506,26 @@
                     "sent": "Изпратено",
                     "received": "Получено",
                     "scheduled": "Планирано",
+                    "unknown": "Неизвестно"
+                },
+                "domainTypes": {
                     "software": "Софтуер",
                     "ecommerce": "Електронна търговия",
                     "services": "Услуги",
-                    "general": "Общо",
-                    "unknown": "Неизвестно"
+                    "general": "Общо"
                 },
                 "title": "{what} {how}",
                 "usageOverview": "Преглед на използването",
                 "accountSpend": "Разходи на акаунта",
                 "grouped": "{count, plural, one {# елемент} other {# елемента}} {how}",
                 "items": "{count, plural, one {# елемент} other {# елемента}}",
+                "runs": "{count, plural, one {# генериране} other {# генерирания}}",
                 "untitled": "Без заглавие",
                 "priority": "Приоритет: {priority}",
                 "how": {
                     "byStatus": "по статус",
                     "byPriority": "по приоритет",
                     "byType": "по тип",
-                    "byEvent": "по тип събитие",
                     "byCategory": "по категория",
                     "byScope": "по обхват",
                     "byAiProvider": "по доставчик на ИИ",

@@ -13266,24 +13266,26 @@
                     "sent": "Verzonden",
                     "received": "Ontvangen",
                     "scheduled": "Gepland",
+                    "unknown": "Onbekend"
+                },
+                "domainTypes": {
                     "software": "Software",
                     "ecommerce": "E-commerce",
                     "services": "Diensten",
-                    "general": "Algemeen",
-                    "unknown": "Onbekend"
+                    "general": "Algemeen"
                 },
                 "title": "{what} {how}",
                 "usageOverview": "Gebruiksoverzicht",
                 "accountSpend": "Accountuitgaven",
                 "grouped": "{count, plural, one {# item} other {# items}} {how}",
                 "items": "{count, plural, one {# item} other {# items}}",
+                "runs": "{count, plural, one {# generatierun} other {# generatieruns}}",
                 "untitled": "Zonder titel",
                 "priority": "Prioriteit: {priority}",
                 "how": {
                     "byStatus": "per status",
                     "byPriority": "per prioriteit",
                     "byType": "per type",
-                    "byEvent": "per type gebeurtenis",
                     "byCategory": "per categorie",
                     "byScope": "per bereik",
                     "byAiProvider": "per AI-provider",

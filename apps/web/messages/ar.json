@@ -13506,24 +13506,26 @@
                     "sent": "أُرسل",
                     "received": "تم الاستلام",
                     "scheduled": "مجدول",
+                    "unknown": "غير معروف"
+                },
+                "domainTypes": {
                     "software": "برمجيات",
                     "ecommerce": "تجارة إلكترونية",
                     "services": "خدمات",
-                    "general": "عام",
-                    "unknown": "غير معروف"
+                    "general": "عام"
                 },
                 "title": "{what} {how}",
                 "usageOverview": "نظرة عامة على الاستخدام",
                 "accountSpend": "إنفاق الحساب",
                 "grouped": "{count, plural, zero {لا عناصر} one {عنصر واحد} two {عنصران} few {# عناصر} many {# عنصرًا} other {# عنصر}} {how}",
                 "items": "{count, plural, zero {لا عناصر} one {عنصر واحد} two {عنصران} few {# عناصر} many {# عنصرًا} other {# عنصر}}",
+                "runs": "{count, plural, zero {لا عمليات توليد} one {عملية توليد واحدة} two {عمليتا توليد} few {# عمليات توليد} many {# عملية توليد} other {# عملية توليد}}",
                 "untitled": "بلا عنوان",
                 "priority": "الأولوية: {priority}",
                 "how": {
                     "byStatus": "حسب الحالة",
                     "byPriority": "حسب الأولوية",
                     "byType": "حسب النوع",
-                    "byEvent": "حسب نوع الحدث",
                     "byCategory": "حسب الفئة",
                     "byScope": "حسب النطاق",
                     "byAiProvider": "حسب مزوّد الذكاء الاصطناعي",

@@ -13266,24 +13266,26 @@
                     "sent": "Inviato",
                     "received": "Ricevuto",
                     "scheduled": "Programmato",
+                    "unknown": "Sconosciuto"
+                },
+                "domainTypes": {
                     "software": "Software",
                     "ecommerce": "E-commerce",
                     "services": "Servizi",
-                    "general": "Generale",
-                    "unknown": "Sconosciuto"
+                    "general": "Generale"
                 },
                 "title": "{what} {how}",
                 "usageOverview": "Riepilogo dell’utilizzo",
                 "accountSpend": "Spesa dell’account",
                 "grouped": "{count, plural, one {# elemento} other {# elementi}} {how}",
                 "items": "{count, plural, one {# elemento} other {# elementi}}",
+                "runs": "{count, plural, one {# esecuzione di generazione} other {# esecuzioni di generazione}}",
                 "untitled": "Senza titolo",
                 "priority": "Priorità: {priority}",
                 "how": {
                     "byStatus": "per stato",
                     "byPriority": "per priorità",
                     "byType": "per tipo",
-                    "byEvent": "per tipo di evento",
                     "byCategory": "per categoria",
                     "byScope": "per ambito",
                     "byAiProvider": "per provider IA",

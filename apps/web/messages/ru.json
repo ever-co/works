@@ -13266,24 +13266,26 @@
                     "sent": "Отправлено",
                     "received": "Получено",
                     "scheduled": "Запланировано",
+                    "unknown": "Неизвестно"
+                },
+                "domainTypes": {
                     "software": "Программное обеспечение",
                     "ecommerce": "Интернет-торговля",
                     "services": "Услуги",
-                    "general": "Общее",
-                    "unknown": "Неизвестно"
+                    "general": "Общее"
                 },
                 "title": "{what} {how}",
                 "usageOverview": "Обзор использования",
                 "accountSpend": "Расходы аккаунта",
                 "grouped": "{count, plural, one {# элемент} few {# элемента} many {# элементов} other {# элемента}} {how}",
                 "items": "{count, plural, one {# элемент} few {# элемента} many {# элементов} other {# элемента}}",
+                "runs": "{count, plural, one {# запуск генерации} few {# запуска генерации} many {# запусков генерации} other {# запуска генерации}}",
                 "untitled": "Без названия",
                 "priority": "Приоритет: {priority}",
                 "how": {
                     "byStatus": "по статусу",
                     "byPriority": "по приоритету",
                     "byType": "по типу",
-                    "byEvent": "по типу события",
                     "byCategory": "по категории",
                     "byScope": "по области действия",
                     "byAiProvider": "по поставщику ИИ",

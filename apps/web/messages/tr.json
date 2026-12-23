@@ -13266,24 +13266,26 @@
                     "sent": "Gönderildi",
                     "received": "Alındı",
                     "scheduled": "Planlandı",
+                    "unknown": "Bilinmiyor"
+                },
+                "domainTypes": {
                     "software": "Yazılım",
                     "ecommerce": "E-ticaret",
                     "services": "Hizmetler",
-                    "general": "Genel",
-                    "unknown": "Bilinmiyor"
+                    "general": "Genel"
                 },
                 "title": "{what} ({how})",
                 "usageOverview": "Kullanıma genel bakış",
                 "accountSpend": "Hesap harcaması",
                 "grouped": "{count, plural, one {# öğe} other {# öğe}} ({how})",
                 "items": "{count, plural, one {# öğe} other {# öğe}}",
+                "runs": "{count, plural, one {# oluşturma çalıştırması} other {# oluşturma çalıştırması}}",
                 "untitled": "Başlıksız",
                 "priority": "Öncelik: {priority}",
                 "how": {
                     "byStatus": "duruma göre",
                     "byPriority": "önceliğe göre",
                     "byType": "türe göre",
-                    "byEvent": "olay türüne göre",
                     "byCategory": "kategoriye göre",
                     "byScope": "kapsama göre",
                     "byAiProvider": "yapay zekâ sağlayıcısına göre",

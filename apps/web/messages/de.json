@@ -13506,24 +13506,26 @@
                     "sent": "Gesendet",
                     "received": "Empfangen",
                     "scheduled": "Geplant",
+                    "unknown": "Unbekannt"
+                },
+                "domainTypes": {
                     "software": "Software",
                     "ecommerce": "E-Commerce",
                     "services": "Dienstleistungen",
-                    "general": "Allgemein",
-                    "unknown": "Unbekannt"
+                    "general": "Allgemein"
                 },
                 "title": "{what} {how}",
                 "usageOverview": "Nutzungsübersicht",
                 "accountSpend": "Kontoausgaben",
                 "grouped": "{count, plural, one {# Eintrag} other {# Einträge}} {how}",
                 "items": "{count, plural, one {# Eintrag} other {# Einträge}}",
+                "runs": "{count, plural, one {# Generierungslauf} other {# Generierungsläufe}}",
                 "untitled": "Ohne Titel",
                 "priority": "Priorität: {priority}",
                 "how": {
                     "byStatus": "nach Status",
                     "byPriority": "nach Priorität",
                     "byType": "nach Typ",
-                    "byEvent": "nach Ereignistyp",
                     "byCategory": "nach Kategorie",
                     "byScope": "nach Geltungsbereich",
                     "byAiProvider": "nach KI-Anbieter",

@@ -13192,7 +13192,7 @@
             "reports": {
                 "what": {
                     "tasks": "任务",
-                    "agents": "代理",
+                    "agents": "智能体",
                     "missions": "使命",
                     "ideas": "想法",
                     "works": "Works",
@@ -13266,24 +13266,26 @@
                     "sent": "已发送",
                     "received": "已接收",
                     "scheduled": "已计划",
+                    "unknown": "未知"
+                },
+                "domainTypes": {
                     "software": "软件",
                     "ecommerce": "电子商务",
                     "services": "服务",
-                    "general": "通用",
-                    "unknown": "未知"
+                    "general": "通用"
                 },
                 "title": "{what}（{how}）",
                 "usageOverview": "使用情况概览",
                 "accountSpend": "账户支出",
                 "grouped": "{count, plural, other {# 个条目}}（{how}）",
                 "items": "{count, plural, other {# 个条目}}",
+                "runs": "{count, plural, other {# 次生成}}",
                 "untitled": "无标题",
                 "priority": "优先级：{priority}",
                 "how": {
                     "byStatus": "按状态",
                     "byPriority": "按优先级",
                     "byType": "按类型",
-                    "byEvent": "按事件类型",
                     "byCategory": "按类别",
                     "byScope": "按范围",
                     "byAiProvider": "按 AI 提供商",
