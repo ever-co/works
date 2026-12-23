@@ -1670,7 +1670,8 @@
                 "open": "Aberta",
                 "subtitle": "O que os seus agentes recordam das execuções — separado dos ficheiros carregados.",
                 "title": "Memória dos agentes",
-                "unavailable": "Nenhum fornecedor de memória de agentes ativado."
+                "unavailable": "Nenhum fornecedor de memória de agentes ativado.",
+                "unavailableHint": "Para usar um, ative um plugin de memória de agentes na página {plugins}."
             },
             "review": {
                 "accept": "Aceitar",
@@ -3453,7 +3454,20 @@
                 "pickAgent": "Escolha qual agente deve executar esta tarefa.",
                 "alreadyInFlight": "Já há uma execução em andamento para este agente.",
                 "runFailed": "A execução falhou.",
-                "refusedFallback": "A execução não foi iniciada."
+                "refusedFallback": "A execução não foi iniciada.",
+                "refusals": {
+                    "jobRuntimeNotConfigured": "A execução não foi iniciada: nenhum ambiente de execução de jobs em segundo plano está configurado nesta instalação. Configure um e execute a tarefa novamente.",
+                    "agentNotFound": "A execução não foi iniciada: este agente não foi encontrado. Escolha outro.",
+                    "appChangesPaused": "As alterações em apps foram pausadas pelo operador. Suas tarefas e o histórico são mantidos; tente novamente quando as alterações forem retomadas.",
+                    "noCommitPermission": "Este agente não pode fazer commits, e as alterações em um app sempre passam por uma branch.",
+                    "noIsolatedRuntime": "O código deste app só pode ser executado em uma das suas máquinas ou em um sandbox isolado, e nenhum está configurado.",
+                    "noEligibleMachine": "Nenhuma das suas máquinas pode assumir esta alteração de app agora: nenhuma tem o que é necessário. Configure uma ou execute esta tarefa em um sandbox isolado.",
+                    "missionAgentCannotOpenPullRequests": "Esta tarefa pertence a uma missão, e o Work dela é um repositório. Ela só é executada com um agente que possa fazer commits e abrir pull requests.",
+                    "missionTaskIsolationOff": "Esta tarefa pertence a uma missão, e o Work dela é um repositório. Ela só é executada enquanto o isolamento de tarefas do Work estiver ativado.",
+                    "missionAgentsMayMerge": "A política de merge deste Work permite que os agentes façam merge dos próprios pull requests, e a missão não permite isso. As tarefas dela não são iniciadas.",
+                    "missionWorkUnreadable": "Não foi possível ler o Work desta tarefa, por isso nada foi iniciado. Tente novamente.",
+                    "containmentDowngrade": "Esta máquina executa alterações de app sem um diretório home isolado. Permita uma vez ou execute esta tarefa em um sandbox isolado."
+                }
             },
             "deliveryPosts": {
                 "runStarted": "Execução iniciada.",

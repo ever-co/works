@@ -1701,7 +1701,8 @@
                 "open": "Ouverte",
                 "subtitle": "Ce dont vos agents se souviennent de leurs exécutions — distinct des documents téléversés.",
                 "title": "Mémoire des agents",
-                "unavailable": "Aucun fournisseur de mémoire d’agent activé."
+                "unavailable": "Aucun fournisseur de mémoire d’agent activé.",
+                "unavailableHint": "Pour en utiliser un, activez un plugin de mémoire d’agent sur la page {plugins}."
             },
             "review": {
                 "accept": "Accepter",
@@ -3484,7 +3485,20 @@
                 "pickAgent": "Choisissez l’Agent qui doit exécuter cette Tâche.",
                 "alreadyInFlight": "Une exécution est déjà en cours pour cet Agent.",
                 "runFailed": "L’exécution a échoué.",
-                "refusedFallback": "L’exécution n’a pas démarré."
+                "refusedFallback": "L’exécution n’a pas démarré.",
+                "refusals": {
+                    "jobRuntimeNotConfigured": "L’exécution n’a pas démarré : aucun environnement d’exécution des jobs en arrière-plan n’est configuré sur cette installation. Configurez-en un, puis relancez la Tâche.",
+                    "agentNotFound": "L’exécution n’a pas démarré : cet Agent est introuvable. Choisissez-en un autre.",
+                    "appChangesPaused": "Les modifications des apps sont suspendues par l’opérateur. Vos Tâches et l’historique sont conservés ; réessayez quand les modifications auront repris.",
+                    "noCommitPermission": "Cet Agent ne peut pas faire de commit, et les modifications d’une app passent toujours par une branche.",
+                    "noIsolatedRuntime": "Le code de cette app ne peut s’exécuter que sur l’une de vos machines ou dans un bac à sable isolé, et rien de tel n’est configuré.",
+                    "noEligibleMachine": "Aucune de vos machines ne peut prendre cette modification d’app pour le moment : aucune n’a ce qu’il faut. Configurez-en une, ou exécutez cette Tâche dans un bac à sable isolé.",
+                    "missionAgentCannotOpenPullRequests": "Cette Tâche appartient à une Mission et son Work est un dépôt. Elle ne s’exécute qu’avec un Agent autorisé à faire des commits et à ouvrir des pull requests.",
+                    "missionTaskIsolationOff": "Cette Tâche appartient à une Mission et son Work est un dépôt. Elle ne s’exécute que si l’isolation des Tâches de ce Work est activée.",
+                    "missionAgentsMayMerge": "La politique de fusion de ce Work permet aux Agents de fusionner leurs propres pull requests, et la Mission ne l’autorise pas. Ses Tâches ne sont pas démarrées.",
+                    "missionWorkUnreadable": "Le Work de cette Tâche n’a pas pu être lu, rien n’a donc démarré. Réessayez.",
+                    "containmentDowngrade": "Cette machine exécute les modifications d’app sans répertoire personnel isolé. Autorisez-le une fois, ou exécutez cette tâche dans un bac à sable isolé."
+                }
             },
             "deliveryPosts": {
                 "runStarted": "Exécution démarrée.",

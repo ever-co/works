@@ -1670,7 +1670,8 @@
                 "open": "열림",
                 "subtitle": "에이전트가 실행에서 기억한 내용 — 업로드된 문서와는 별개입니다.",
                 "title": "에이전트 메모리",
-                "unavailable": "활성화된 에이전트 메모리 공급자가 없습니다."
+                "unavailable": "활성화된 에이전트 메모리 공급자가 없습니다.",
+                "unavailableHint": "사용하려면 {plugins} 페이지에서 에이전트 메모리 플러그인을 활성화하세요."
             },
             "review": {
                 "accept": "수락",
@@ -3453,7 +3454,20 @@
                 "pickAgent": "이 작업을 실행할 에이전트를 선택하세요.",
                 "alreadyInFlight": "이 에이전트의 실행이 이미 진행 중입니다.",
                 "runFailed": "실행에 실패했습니다.",
-                "refusedFallback": "실행이 시작되지 않았습니다."
+                "refusedFallback": "실행이 시작되지 않았습니다.",
+                "refusals": {
+                    "jobRuntimeNotConfigured": "실행이 시작되지 않았습니다. 이 설치 환경에 백그라운드 작업 런타임이 구성되어 있지 않습니다. 런타임을 설정한 다음 작업을 다시 실행하세요.",
+                    "agentNotFound": "실행이 시작되지 않았습니다. 이 에이전트를 찾을 수 없습니다. 다른 에이전트를 선택하세요.",
+                    "appChangesPaused": "운영자가 앱 변경을 일시 중지했습니다. 작업과 기록은 그대로 유지됩니다. 변경이 재개되면 다시 시도하세요.",
+                    "noCommitPermission": "이 에이전트는 커밋할 수 없으며, 앱 변경은 항상 브랜치를 거칩니다.",
+                    "noIsolatedRuntime": "이 앱의 코드는 사용자의 머신 중 하나 또는 격리된 샌드박스에서만 실행할 수 있는데, 설정된 것이 없습니다.",
+                    "noEligibleMachine": "지금은 이 앱 변경을 맡을 수 있는 머신이 없습니다. 필요한 것을 갖춘 머신이 없기 때문입니다. 머신을 설정하거나, 이 작업을 격리된 샌드박스에서 실행하세요.",
+                    "missionAgentCannotOpenPullRequests": "이 작업은 미션에 속하고 해당 Work는 저장소입니다. 커밋하고 풀 리퀘스트를 열 수 있는 에이전트로만 실행됩니다.",
+                    "missionTaskIsolationOff": "이 작업은 미션에 속하고 해당 Work는 저장소입니다. Work의 작업 격리가 켜져 있는 동안에만 실행됩니다.",
+                    "missionAgentsMayMerge": "이 Work의 병합 정책은 에이전트가 자신의 풀 리퀘스트를 병합하도록 허용하지만, 미션은 이를 허용하지 않습니다. 그래서 미션의 작업이 시작되지 않습니다.",
+                    "missionWorkUnreadable": "이 작업의 Work를 읽을 수 없어 아무것도 시작되지 않았습니다. 다시 시도하세요.",
+                    "containmentDowngrade": "이 머신은 격리된 홈 디렉터리 없이 앱 변경을 실행합니다. 한 번 허용하거나, 이 작업을 격리된 샌드박스에서 실행하세요."
+                }
             },
             "deliveryPosts": {
                 "runStarted": "실행을 시작했습니다.",

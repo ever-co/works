@@ -56,6 +56,7 @@ export function AgentMemoryPanel({
     readonly compact?: boolean;
 } = {}) {
     const t = useTranslations('dashboard.memoryPage.agentMemory');
+    const tNavigation = useTranslations('dashboard.sidebar.navigation');
     const dateTimeText = useDateTimeText();
     const [availability, setAvailability] = useState<Availability | null>(null);
     const [sessions, setSessions] = useState<AgentMemorySession[]>([]);
@@ -137,9 +138,11 @@ export function AgentMemoryPanel({
                     data-testid="agent-memory-unavailable"
                     className="text-xs text-text-muted dark:text-text-muted-dark"
                 >
-                    {/* The API ships an operator-facing hint naming the plugin
-                        to enable; prefer it over our generic copy. */}
-                    {availability.message ?? t('unavailable')}
+                    {t('unavailable')}
+                    {/* A failed check has no message: then nothing says that a plugin is missing. */}
+                    {availability.message && (
+                        <> {t('unavailableHint', { plugins: tNavigation('plugins') })}</>
+                    )}
                 </p>
             )}
 

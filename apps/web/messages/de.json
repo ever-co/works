@@ -1701,7 +1701,8 @@
                 "open": "Offen",
                 "subtitle": "Woran sich Ihre Agenten aus ihren Ausführungen erinnern, getrennt von hochgeladenen Dokumenten.",
                 "title": "Agenten-Speicher",
-                "unavailable": "Kein Agenten-Speicher-Anbieter aktiviert."
+                "unavailable": "Kein Agenten-Speicher-Anbieter aktiviert.",
+                "unavailableHint": "Aktivieren Sie dafür auf der Seite {plugins} ein Plugin für den Agenten-Speicher."
             },
             "review": {
                 "accept": "Annehmen",
@@ -3484,7 +3485,20 @@
                 "pickAgent": "Wählen Sie, welcher Agent diese Aufgabe ausführen soll.",
                 "alreadyInFlight": "Für diesen Agenten läuft bereits eine Ausführung.",
                 "runFailed": "Ausführung fehlgeschlagen.",
-                "refusedFallback": "Die Ausführung wurde nicht gestartet."
+                "refusedFallback": "Die Ausführung wurde nicht gestartet.",
+                "refusals": {
+                    "jobRuntimeNotConfigured": "Die Ausführung wurde nicht gestartet: Auf dieser Installation ist keine Laufzeitumgebung für Hintergrundjobs konfiguriert. Richten Sie eine ein und führen Sie die Aufgabe dann erneut aus.",
+                    "agentNotFound": "Die Ausführung wurde nicht gestartet: Dieser Agent wurde nicht gefunden. Wählen Sie einen anderen.",
+                    "appChangesPaused": "Änderungen an Apps sind vom Betreiber angehalten. Ihre Aufgaben und der Verlauf bleiben erhalten; versuchen Sie es erneut, sobald Änderungen wieder möglich sind.",
+                    "noCommitPermission": "Dieser Agent darf nicht committen, und Änderungen an einer App laufen immer über einen Branch.",
+                    "noIsolatedRuntime": "Der Code dieser App kann nur auf einem Ihrer Geräte oder in einer isolierten Sandbox laufen, und nichts davon ist eingerichtet.",
+                    "noEligibleMachine": "Keines Ihrer Geräte kann diese App-Änderung gerade übernehmen: Keinem steht alles Nötige zur Verfügung. Richten Sie eines ein, oder führen Sie diese Aufgabe in einer isolierten Sandbox aus.",
+                    "missionAgentCannotOpenPullRequests": "Diese Aufgabe gehört zu einer Mission, und ihr Work ist ein Repository. Sie läuft nur mit einem Agenten, der committen und Pull Requests öffnen darf.",
+                    "missionTaskIsolationOff": "Diese Aufgabe gehört zu einer Mission, und ihr Work ist ein Repository. Sie läuft nur, solange die Aufgabenisolierung des Work eingeschaltet ist.",
+                    "missionAgentsMayMerge": "Nach der Merge-Richtlinie dieses Work dürfen Agenten ihre eigenen Pull Requests mergen, und die Mission erlaubt das nicht. Ihre Aufgaben werden nicht gestartet.",
+                    "missionWorkUnreadable": "Das Work dieser Aufgabe konnte nicht gelesen werden, deshalb wurde nichts gestartet. Versuchen Sie es erneut.",
+                    "containmentDowngrade": "Dieses Gerät führt App-Änderungen ohne isoliertes Home-Verzeichnis aus. Erlauben Sie dies einmal, oder führen Sie diese Aufgabe in einer isolierten Sandbox aus."
+                }
             },
             "deliveryPosts": {
                 "runStarted": "Ausführung gestartet.",
