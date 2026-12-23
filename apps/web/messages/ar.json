@@ -12980,9 +12980,9 @@
             "title": "القوالب",
             "subtitle": "استعرض قوالب العمل المدمجة، وأدر كتالوجك المخصص، وتحكم في القالب الذي تبدأ منه الأعمال الجديدة.",
             "kindSwitcher": {
-                "mission": "Mission Templates",
-                "work": "Work Templates",
-                "website": "Website Templates"
+                "mission": "قوالب المبادرات",
+                "work": "قوالب Work",
+                "website": "قوالب مواقع الويب"
             },
             "actions": {
                 "addTemplate": "إضافة قالب مخصص",
@@ -12991,7 +12991,7 @@
             },
             "hero": {
                 "eyebrow": "كتالوج القوالب",
-                "catalogHint": "يمكن لأي قالب في هذا الكتالوج أن يصبح افتراضيًا. شتّت قالبًا جاهزًا لتحويله إلى نقطة انطلاقك الخاصة."
+                "catalogHint": "يمكن لأي قالب في هذا الكتالوج أن يصبح افتراضيًا. أنشئ نسخة متفرعة من قالب جاهز لتحويله إلى نقطة انطلاقك الخاصة."
             },
             "stats": {
                 "defaultLabel": "الافتراضي النشط",
@@ -12999,7 +12999,7 @@
                 "builtInLabel": "جاهز",
                 "builtInHint": "قوالب Ever Works المُحافظة عليها.",
                 "customLabel": "مخصص",
-                "customHint": "محفوظة من مستودعات GitHub الخاصة بك أو من الشُتّـت.",
+                "customHint": "محفوظة من مستودعات GitHub الخاصة بك أو من نسخك المتفرعة.",
                 "none": "لا يوجد افتراضي"
             },
             "filters": {
@@ -13012,25 +13012,25 @@
                 "builtIn": "جاهز",
                 "custom": "مخصص",
                 "standard": "قياسي",
-                "forked": "مُشَتّت",
+                "forked": "نسخة متفرعة",
                 "customUrl": "عنوان URL مخصص",
                 "standardSource": "المعيار القياسي لـ Ever Works",
-                "forkedSource": "مشَتّت إلى GitHub الخاص بك",
+                "forkedSource": "نسخة متفرعة في GitHub الخاص بك",
                 "customUrlSource": "أُضيف من عنوان URL لـ GitHub",
                 "default": "افتراضي",
                 "defaultSelected": "تم تحديد الافتراضي",
                 "makeDefault": "اجعله افتراضيًا",
-                "fork": "شُتّت",
-                "useTemplate": "Use",
-                "useTemplateFull": "Use this Template",
-                "moreActions": "More actions",
+                "fork": "إنشاء نسخة متفرعة",
+                "useTemplate": "استخدام",
+                "useTemplateFull": "استخدام هذا القالب",
+                "moreActions": "إجراءات أخرى",
                 "edit": "تعديل",
                 "archive": "أرشفة",
                 "customizeAgain": "تخصيص مرة أخرى",
                 "viewStatus": "عرض حالة التخصيص",
                 "catalogOnly": "عنصر الكتالوج فقط",
                 "openRepository": "فتح المستودع",
-                "previewAlt": "{name} معاينة",
+                "previewAlt": "معاينة {name}",
                 "frameworkAgnostic": "غير متعلق بإطار",
                 "branch": "الفرع: {branch}",
                 "syncBranches": "{count} فروع مزامنة",
@@ -13044,11 +13044,11 @@
                     "succeeded": "تم التخصيص",
                     "failed": "فشل آخر تشغيل"
                 },
-                "syncBase": "Sync from base"
+                "syncBase": "مزامنة من القالب الأساسي"
             },
             "dialog": {
                 "title": "إضافة قالب مخصص",
-                "description": "احفظ مستودع GitHub في كتالوج القوالب الشخصي الخاص بك. يخزن هذا الجزء الأول بيانات تعريف القالب بحيث يمكن اختياره في تدفق المهمة التالي.",
+                "description": "احفظ مستودع GitHub في كتالوج القوالب الشخصي الخاص بك. يخزن هذا الجزء الأول بيانات تعريف القالب بحيث يمكن اختياره في خطوة التعيين التالية.",
                 "editTitle": "تعديل قالب مخصص",
                 "editDescription": "حدّث تفاصيل العرض وصورة المعاينة المستخدمة لهذا القالب المخصص في كتالوجك.",
                 "repositoryUrlLabel": "رابط مستودع GitHub",
@@ -13061,12 +13061,12 @@
                 "frameworkUnspecified": "غير محدد",
                 "previewImageLabel": "رابط صورة المعاينة",
                 "previewImagePlaceholder": "https://example.com/template-preview.png",
-                "previewImageHelp": "اختياري. استخدم لقطة شاشة مُعَدّة إذا تريدOverride معاينة مستودع GitHub.",
+                "previewImageHelp": "اختياري. استخدم لقطة شاشة مختارة إذا أردت استبدال معاينة مستودع GitHub.",
                 "descriptionLabel": "وصف قصير",
                 "descriptionPlaceholder": "ما هو أفضل استخدام لهذا القالب",
                 "branchLabel": "الفرع الافتراضي",
                 "branchPlaceholder": "main",
-                "branchHelp": "اتركه فارغًا لتتعيين الافتراضي إلى main.",
+                "branchHelp": "اتركه فارغًا لاستخدام main افتراضيًا.",
                 "betaBranchLabel": "فرع بيتا",
                 "betaBranchPlaceholder": "beta",
                 "betaBranchHelp": "اختياري. فرع يستخدم للنشرات التجريبية.",
@@ -13075,19 +13075,19 @@
                 "saveChanges": "حفظ التغييرات"
             },
             "forkDialog": {
-                "title": "شُتّت القالب القياسي",
-                "description": "أنسخ قالبًا قياسيًا على GitHub الخاص بك، أضفه إلى كتالوجك، واجعله الافتراضي للأعمال الجديدة.",
+                "title": "إنشاء نسخة متفرعة من القالب القياسي",
+                "description": "أنشئ نسختك الخاصة من هذا القالب القياسي على GitHub، وأضفها إلى كتالوجك، واجعلها الافتراضية للـ Works الجديدة.",
                 "sourceLabel": "مصدر القالب",
-                "targetLabel": "وجهة الشُتّت",
+                "targetLabel": "وجهة النسخة المتفرعة",
                 "targetPlaceholder": "حدد حسابًا أو مؤسسة على GitHub",
-                "targetHelp": "سيتم إنشاء الشُتّت تحت {target}.",
+                "targetHelp": "سيتم إنشاء النسخة المتفرعة تحت {target}.",
                 "personalTarget": "حساب شخصي ({login})",
                 "organizationTarget": "منظمة ({login})",
-                "noTargets": "وصّل GitHub وحمّل مؤسساتك قبل شُتّت قالب.",
+                "noTargets": "اربط GitHub وحمّل مؤسساتك قبل إنشاء نسخة متفرعة من قالب.",
                 "resultLabel": "مستودع جديد",
                 "none": "الحساب المحدد لديك",
                 "cancel": "إلغاء",
-                "submit": "شُتّت واجعله افتراضيًا"
+                "submit": "إنشاء نسخة متفرعة وجعلها افتراضية"
             },
             "archiveDialog": {
                 "title": "أرشفة قالب مخصص",
@@ -13105,16 +13105,16 @@
             "messages": {
                 "repositoryUrlRequired": "مطلوب رابط مستودع GitHub.",
                 "repositoryUrlInvalid": "أدخل رابط مستودع GitHub صالح مثل https://github.com/owner/repository.",
-                "forkTargetRequired": "اختر حسابًا أو مؤسسة على GitHub للشُتّت.",
+                "forkTargetRequired": "اختر حسابًا أو مؤسسة على GitHub للنسخة المتفرعة.",
                 "addSuccess": "تم حفظ القالب من عنوان URL لـ GitHub.",
                 "addFailed": "فشل حفظ القالب.",
                 "updateSuccess": "تم تحديث تفاصيل القالب.",
                 "updateFailed": "فشل تحديث تفاصيل القالب.",
                 "archiveSuccess": "تم أرشفة القالب من كتالوجك.",
                 "archiveFailed": "فشل أرشفة القالب.",
-                "forkSuccess": "تم شُتّت {repository}, أضيف إلى كتالوجك، وتم تعيينه كافتراضي لك.",
-                "forkExisting": "{repository} كان موجودًا بالفعل في كتالوجك وهو الآن القالب المشَتّت الافتراضي لك.",
-                "forkFailed": "فشل شُتّت القالب.",
+                "forkSuccess": "تم إنشاء نسخة متفرعة من {repository} وإضافتها إلى كتالوجك وتعيينها افتراضيًا لك.",
+                "forkExisting": "{repository} كان موجودًا بالفعل في كتالوجك، وهو الآن قالبك الافتراضي المتفرّع.",
+                "forkFailed": "فشل إنشاء نسخة متفرعة من القالب.",
                 "refreshSuccess": "تم تحديث كتالوج القوالب.",
                 "refreshFailed": "فشل تحديث القوالب.",
                 "defaultUpdated": "تم تحديث القالب الافتراضي.",
@@ -13122,15 +13122,15 @@
                 "customizeFailed": "فشل بدء تخصيص القالب.",
                 "customizationSucceeded": "اكتمل تخصيص القالب.",
                 "customizationFailed": "فشل تخصيص القالب.",
-                "syncBaseSuccess": "Template synced from its base.",
-                "syncBaseUpToDate": "Template is already up to date with its base.",
-                "syncBaseFailed": "Failed to sync template from base."
+                "syncBaseSuccess": "تمت مزامنة القالب من قالبه الأساسي.",
+                "syncBaseUpToDate": "القالب محدَّث بالفعل وفق قالبه الأساسي.",
+                "syncBaseFailed": "تعذّرت مزامنة القالب من قالبه الأساسي."
             },
             "customizeDialog": {
                 "title": "إنشاء قالب مخصص بالذكاء الاصطناعي",
                 "titleIterate": "تخصيص {name} مرة أخرى",
                 "titleStatus": "حالة التخصيص — {name}",
-                "description": "نكرن قالب أساسي إلى مستودع جديد في حسابك على GitHub، ثم نركض الوكيل الذكي المختار ضده لتنفيذ تغييرات واجهة المستخدم فقط. وظيفية القالب تظل كما هي.",
+                "description": "ننسخ قالبًا أساسيًا إلى مستودع جديد في حسابك على GitHub، ثم نشغّل عليه وكيل الذكاء الاصطناعي الذي اخترته لتطبيق تغييرات على واجهة المستخدم فقط. تبقى وظائف القالب كما هي.",
                 "descriptionIterate": "تشغيل جولة أخرى من تعديلات الوكيل في نفس المستودع. يتم إدخال التزام (commit) جديد في كل مرة.",
                 "descriptionStatus": "حالة مباشرة لأحدث تشغيل تخصيص لهذا القالب.",
                 "templateLabel": "القالب",
@@ -13139,17 +13139,17 @@
                 "namePlaceholder": "مثال: السمة البنفسجية الداكنة",
                 "nameHelp": "يظهر في فهرسك ويستخدم لتسمية المستودع الجديد على GitHub.",
                 "baseLabel": "القالب الأساسي",
-                "baseHelp": "تم سرد القواعد المميزة بأنها قابلة للتخصيص بالذكاء الاصطناعي فقط.",
+                "baseHelp": "لا تظهر إلا القوالب الأساسية المعلَّمة بأنها قابلة للتخصيص بالذكاء الاصطناعي.",
                 "providerLabel": "وكيل تعديل الكود",
                 "providerHelp": "اختر واحدًا من إضافات تعديل الكود المثبتة. الافتراضي محدد مسبقًا.",
                 "aiProviderLabel": "مزود الذكاء الاصطناعي",
-                "aiProviderHelp": "{plugin} يعامل مقابل نموذج لغوي كبير خارجي — اختر أي واحد تستخدمه.",
+                "aiProviderHelp": "يعمل {plugin} عبر نموذج لغوي كبير (LLM) خارجي. اختر المزوّد الذي تريد استخدامه.",
                 "targetLabel": "وجهة GitHub",
                 "targetHelp": "أين يتم إنشاء المستودع الجديد. حساب شخصي أو منظمة تنتمي إليها.",
                 "personalTarget": "حساب شخصي ({login})",
                 "organizationTarget": "منظمة ({login})",
                 "promptLabel": "صف واجهة المستخدم التي تريدها",
-                "promptPlaceholder": "مثال: التبديل إلى سمة داكنة مع لمسات بنفسجية خفيفة، زوايا دائرية، وعنوان محرف حديث أكثر.",
+                "promptPlaceholder": "مثال: التبديل إلى سمة داكنة بلمسات بنفسجية خفيفة وزوايا دائرية وخط عناوين serif أكثر حداثة.",
                 "promptIteratePlaceholder": "مثال: زيادة تباين الشريط الجانبي والتبديل إلى خط عنوان Inter.",
                 "promptHelp": "كن محددًا حول التصميم. الميزات الجديدة خارج نطاق التركيز — واجهة المستخدم فقط.",
                 "submit": "إنشاء قالب مخصص",
@@ -13170,29 +13170,29 @@
                     "started": "بدأ التخصيص — عادة ما يستغرق بضع دقائق.",
                     "success": "تم تخصيص القالب بنجاح.",
                     "failed": "فشل تخصيص القالب.",
-                    "startFailed": "لم يتمكن من بدء التخصيص."
+                    "startFailed": "تعذّر بدء التخصيص."
                 },
                 "messages": {
                     "nameRequired": "اسم القالب مطلوب.",
                     "baseRequired": "اختر قالبًا أساسيًا.",
                     "providerRequired": "اختر وكيل تعديل كود.",
                     "aiProviderRequired": "اختر مزود ذكاء اصطناعي للوكيل المحدد.",
-                    "promptTooShort": "صف التغييرات في كلمات على الأقل.",
+                    "promptTooShort": "صف التغييرات في بضع كلمات على الأقل.",
                     "noCustomizableBases": "لا توجد قوالب أساسية قابلة للتخصيص متاحة.",
                     "noProviders": "لا توجد إضافات وكيل تعديل كود مثبتة أو مفعلة. قم بتثبيت واحدة من فهرس الإضافات (مثل claude-code، codex، gemini، opencode).",
                     "noAiProviders": "يتطلب {plugin} مزود ذكاء اصطناعي، لكن لا توجد مثبتة أو مفعلة. قم بتثبيت واحد (مثل openai، anthropic، google) من فهرس الإضافات.",
-                    "noTargets": "اتصل بحساب GitHub لاختيار وجهة.",
+                    "noTargets": "اربط حساب GitHub لاختيار وجهة.",
                     "browsePlugins": "استعرض فهرس الإضافات",
                     "noRuns": "لا توجد عمليات تخصيص بعد لهذا القالب."
                 }
             },
             "syncDialog": {
-                "title": "Sync from base template",
-                "description": "Sync this custom template to the latest built-in base template code.",
-                "templateLabel": "Custom template",
-                "cancel": "Cancel",
-                "submit": "Sync and replace",
-                "warning": "This replaces the custom template repository with the latest base template code, then pushes it to GitHub. AI styling and manual code changes in the template repo can be overwritten."
+                "title": "مزامنة من القالب الأساسي",
+                "description": "زامن هذا القالب المخصص مع أحدث كود للقالب الأساسي المدمج.",
+                "templateLabel": "القالب المخصص",
+                "cancel": "إلغاء",
+                "submit": "مزامنة واستبدال",
+                "warning": "يستبدل هذا الإجراء محتوى مستودع القالب المخصص بأحدث كود للقالب الأساسي، ثم يدفعه إلى GitHub. قد تُستبدل تعديلات المظهر بالذكاء الاصطناعي وتغييرات الكود اليدوية في مستودع القالب."
             }
         },
         "templateSelector": {

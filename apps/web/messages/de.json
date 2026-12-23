@@ -12980,9 +12980,9 @@
             "title": "Vorlagen",
             "subtitle": "Durchsuchen Sie die integrierten Werk-Vorlagen, verwalten Sie Ihren benutzerdefinierten Katalog und steuern Sie, mit welcher Vorlage neue Werke starten.",
             "kindSwitcher": {
-                "mission": "Mission Templates",
-                "work": "Work Templates",
-                "website": "Website Templates"
+                "mission": "Missionsvorlagen",
+                "work": "Work-Vorlagen",
+                "website": "Website-Vorlagen"
             },
             "actions": {
                 "addTemplate": "Benutzerdefinierte Vorlage hinzufügen",
@@ -12995,7 +12995,7 @@
             },
             "stats": {
                 "defaultLabel": "Aktiver Standard",
-                "defaultHint": "Neue Arbeiten starten von dieser Vorlage, außer Sie überschreiben sie pro Arbeit.",
+                "defaultHint": "Neue Works starten mit dieser Vorlage, außer Sie legen pro Work eine andere fest.",
                 "builtInLabel": "Integriert",
                 "builtInHint": "Von Ever Works gepflegte Vorlagen.",
                 "customLabel": "Benutzerdefiniert",
@@ -13021,12 +13021,12 @@
                 "defaultSelected": "Standard ausgewählt",
                 "makeDefault": "Als Standard festlegen",
                 "fork": "Forken",
-                "useTemplate": "Use",
-                "useTemplateFull": "Use this Template",
-                "moreActions": "More actions",
+                "useTemplate": "Verwenden",
+                "useTemplateFull": "Diese Vorlage verwenden",
+                "moreActions": "Weitere Aktionen",
                 "edit": "Bearbeiten",
                 "archive": "Archivieren",
-                "customizeAgain": "Anpassen",
+                "customizeAgain": "Erneut anpassen",
                 "viewStatus": "Anpassungsstatus anzeigen",
                 "catalogOnly": "Katalogelement",
                 "openRepository": "Repository öffnen",
@@ -13044,7 +13044,7 @@
                     "succeeded": "Angepasst",
                     "failed": "Letzter Lauf fehlgeschlagen"
                 },
-                "syncBase": "Sync from base"
+                "syncBase": "Mit der Basis synchronisieren"
             },
             "dialog": {
                 "title": "Benutzerdefinierte Vorlage hinzufügen",
@@ -13076,7 +13076,7 @@
             },
             "forkDialog": {
                 "title": "Standardvorlage forken",
-                "description": "Erstellen Sie Ihre eigene GitHub-Kopie dieser Standardvorlage, fügen Sie sie Ihrem Katalog hinzu und machen Sie sie zur Standardvorlage für neue Arbeiten.",
+                "description": "Erstellen Sie Ihre eigene GitHub-Kopie dieser Standardvorlage, fügen Sie sie Ihrem Katalog hinzu und machen Sie sie zur Standardvorlage für neue Works.",
                 "sourceLabel": "Vorlagenquelle",
                 "targetLabel": "Fork-Ziel",
                 "targetPlaceholder": "Wählen Sie ein GitHub-Konto oder eine Organisation",
@@ -13091,7 +13091,7 @@
             },
             "archiveDialog": {
                 "title": "Benutzerdefinierte Vorlage archivieren",
-                "description": "Archivieren Sie diese Vorlage aus Ihrem Katalog. Sie können nur Vorlagen archivieren, die aktuell keiner Arbeit zugewiesen sind.",
+                "description": "Archivieren Sie diese Vorlage aus Ihrem Katalog. Sie können nur Vorlagen archivieren, die aktuell keinem Work zugewiesen sind.",
                 "templateLabel": "Vorlage",
                 "cancel": "Abbrechen",
                 "submit": "Vorlage archivieren"
@@ -13122,9 +13122,9 @@
                 "customizeFailed": "Anpassung der Vorlage konnte nicht gestartet werden.",
                 "customizationSucceeded": "Anpassung der Vorlage abgeschlossen.",
                 "customizationFailed": "Anpassung der Vorlage fehlgeschlagen.",
-                "syncBaseSuccess": "Template synced from its base.",
-                "syncBaseUpToDate": "Template is already up to date with its base.",
-                "syncBaseFailed": "Failed to sync template from base."
+                "syncBaseSuccess": "Vorlage mit ihrer Basis synchronisiert.",
+                "syncBaseUpToDate": "Die Vorlage ist bereits auf dem Stand ihrer Basis.",
+                "syncBaseFailed": "Die Vorlage konnte nicht mit ihrer Basis synchronisiert werden."
             },
             "customizeDialog": {
                 "title": "Eine benutzerdefinierte Vorlage mit KI erstellen",
@@ -13132,13 +13132,13 @@
                 "titleStatus": "Anpassungsstatus — {name}",
                 "description": "Wir duplizieren eine Basisvorlage in ein neues Repository in Ihrem GitHub-Konto, dann führen wir den ausgewählten KI-Agenten darauf aus, um nur UI-Änderungen anzuwenden. Die Funktionalität bleibt unberührt.",
                 "descriptionIterate": "Führen Sie eine weitere Runde von Agentenbearbeitungen auf demselben Repository aus. Jedes Mal wird ein neuer Commit gepusht.",
-                "descriptionStatus": "Live-Status der letzten Anpassungslauf für diese Vorlage.",
+                "descriptionStatus": "Live-Status des letzten Anpassungslaufs für diese Vorlage.",
                 "templateLabel": "Vorlage",
                 "templateIterateHelp": "Wiederholung auf dem Repository dieser vorhandenen benutzerdefinierten Vorlage.",
                 "nameLabel": "Vorlagenname",
                 "namePlaceholder": "z. B. Dunkles Lila-Theme",
                 "nameHelp": "Wird in Ihrem Katalog angezeigt und zur Benennung des neuen GitHub-Repositorys verwendet.",
-                "baseLabel": "Basisschablone",
+                "baseLabel": "Basisvorlage",
                 "baseHelp": "Nur als KI-anpassbar markierte Basisvorlagen sind aufgeführt.",
                 "providerLabel": "Code-Bearbeitungs-Agent",
                 "providerHelp": "Wählen Sie eines Ihrer installierten Code-Bearbeitungs-Plugins. Die Standardeinstellung ist vorausgewählt.",
@@ -13174,7 +13174,7 @@
                 },
                 "messages": {
                     "nameRequired": "Vorlagenname ist erforderlich.",
-                    "baseRequired": "Wählen Sie eine Basisschablone.",
+                    "baseRequired": "Wählen Sie eine Basisvorlage.",
                     "providerRequired": "Wählen Sie einen Code-Bearbeitungs-Agenten.",
                     "aiProviderRequired": "Wählen Sie einen KI-Anbieter für den ausgewählten Agenten.",
                     "promptTooShort": "Beschreiben Sie die Änderungen in mindestens einigen Wörtern.",
@@ -13187,12 +13187,12 @@
                 }
             },
             "syncDialog": {
-                "title": "Sync from base template",
-                "description": "Sync this custom template to the latest built-in base template code.",
-                "templateLabel": "Custom template",
-                "cancel": "Cancel",
-                "submit": "Sync and replace",
-                "warning": "This replaces the custom template repository with the latest base template code, then pushes it to GitHub. AI styling and manual code changes in the template repo can be overwritten."
+                "title": "Mit der Basisvorlage synchronisieren",
+                "description": "Diese benutzerdefinierte Vorlage auf den neuesten Code der integrierten Basisvorlage bringen.",
+                "templateLabel": "Benutzerdefinierte Vorlage",
+                "cancel": "Abbrechen",
+                "submit": "Synchronisieren und ersetzen",
+                "warning": "Dies ersetzt das Repository der benutzerdefinierten Vorlage durch den neuesten Code der Basisvorlage und pusht ihn dann zu GitHub. Von der KI erstellte Gestaltung und manuelle Codeänderungen im Vorlagen-Repository können überschrieben werden."
             }
         },
         "templateSelector": {

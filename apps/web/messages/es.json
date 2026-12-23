@@ -12980,9 +12980,9 @@
             "title": "Plantillas",
             "subtitle": "Explore las plantillas de trabajo integradas, administre su catálogo personalizado y controle con qué plantilla comienzan los nuevos trabajos.",
             "kindSwitcher": {
-                "mission": "Mission Templates",
-                "work": "Work Templates",
-                "website": "Website Templates"
+                "mission": "Plantillas de misión",
+                "work": "Plantillas de Work",
+                "website": "Plantillas de sitio web"
             },
             "actions": {
                 "addTemplate": "Agregar plantilla personalizada",
@@ -13021,16 +13021,16 @@
                 "defaultSelected": "Predeterminado seleccionado",
                 "makeDefault": "Establecer como predeterminado",
                 "fork": "Ramificar",
-                "useTemplate": "Use",
-                "useTemplateFull": "Use this Template",
-                "moreActions": "More actions",
+                "useTemplate": "Usar",
+                "useTemplateFull": "Usar esta plantilla",
+                "moreActions": "Más acciones",
                 "edit": "Editar",
                 "archive": "Archivar",
                 "customizeAgain": "Personalizar de nuevo",
                 "viewStatus": "Ver estado de personalización",
                 "catalogOnly": "Elemento del catálogo",
                 "openRepository": "Abrir repositorio",
-                "previewAlt": "{name} vista previa",
+                "previewAlt": "Vista previa de {name}",
                 "frameworkAgnostic": "Agnóstico de framework",
                 "branch": "Rama: {branch}",
                 "syncBranches": "{count} ramas de sincronización",
@@ -13044,7 +13044,7 @@
                     "succeeded": "Personalizado",
                     "failed": "Última ejecución fallida"
                 },
-                "syncBase": "Sync from base"
+                "syncBase": "Sincronizar con la base"
             },
             "dialog": {
                 "title": "Agregar plantilla personalizada",
@@ -13122,9 +13122,9 @@
                 "customizeFailed": "No se pudo iniciar la personalización de la plantilla.",
                 "customizationSucceeded": "Personalización de plantilla completada.",
                 "customizationFailed": "Falló la personalización de la plantilla.",
-                "syncBaseSuccess": "Template synced from its base.",
-                "syncBaseUpToDate": "Template is already up to date with its base.",
-                "syncBaseFailed": "Failed to sync template from base."
+                "syncBaseSuccess": "Plantilla sincronizada con su base.",
+                "syncBaseUpToDate": "La plantilla ya está al día con su base.",
+                "syncBaseFailed": "No se pudo sincronizar la plantilla con su base."
             },
             "customizeDialog": {
                 "title": "Crear una plantilla personalizada con IA",
@@ -13187,12 +13187,12 @@
                 }
             },
             "syncDialog": {
-                "title": "Sync from base template",
-                "description": "Sync this custom template to the latest built-in base template code.",
-                "templateLabel": "Custom template",
-                "cancel": "Cancel",
-                "submit": "Sync and replace",
-                "warning": "This replaces the custom template repository with the latest base template code, then pushes it to GitHub. AI styling and manual code changes in the template repo can be overwritten."
+                "title": "Sincronizar con la plantilla base",
+                "description": "Sincroniza esta plantilla personalizada con el código más reciente de la plantilla base integrada.",
+                "templateLabel": "Plantilla personalizada",
+                "cancel": "Cancelar",
+                "submit": "Sincronizar y reemplazar",
+                "warning": "Esto reemplaza el repositorio de la plantilla personalizada por el código más reciente de la plantilla base y luego lo sube a GitHub. El estilo creado por la IA y los cambios manuales de código en el repositorio de la plantilla pueden sobrescribirse."
             }
         },
         "templateSelector": {

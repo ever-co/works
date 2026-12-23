@@ -12980,9 +12980,9 @@
             "title": "Modèles",
             "subtitle": "Parcourez les modèles de travail intégrés, gérez votre catalogue personnalisé et déterminez quel modèle sera utilisé pour les nouveaux travaux.",
             "kindSwitcher": {
-                "mission": "Mission Templates",
-                "work": "Work Templates",
-                "website": "Website Templates"
+                "mission": "Modèles de mission",
+                "work": "Modèles de Work",
+                "website": "Modèles de site web"
             },
             "actions": {
                 "addTemplate": "Ajouter un modèle personnalisé",
@@ -13021,16 +13021,16 @@
                 "defaultSelected": "Par défaut sélectionné",
                 "makeDefault": "Définir comme par défaut",
                 "fork": "Fourcher",
-                "useTemplate": "Use",
-                "useTemplateFull": "Use this Template",
-                "moreActions": "More actions",
+                "useTemplate": "Utiliser",
+                "useTemplateFull": "Utiliser ce modèle",
+                "moreActions": "Plus d’actions",
                 "edit": "Modifier",
                 "archive": "Archiver",
                 "customizeAgain": "Personnaliser à nouveau",
                 "viewStatus": "Voir l'état de personnalisation",
                 "catalogOnly": "Élément du catalogue",
                 "openRepository": "Ouvrir le dépôt",
-                "previewAlt": "{name} aperçu",
+                "previewAlt": "Aperçu de {name}",
                 "frameworkAgnostic": "Indépendant du framework",
                 "branch": "Branche : {branch}",
                 "syncBranches": "{count} branches synchronisées",
@@ -13038,13 +13038,13 @@
                 "noDescription": "Aucune description pour le moment.",
                 "status": {
                     "pending": "En attente",
-                    "forking": "Clonage en cours",
+                    "forking": "Fork en cours",
                     "customizing": "Personnalisation en cours",
                     "pushing": "Push en cours",
                     "succeeded": "Personnalisé",
                     "failed": "La dernière exécution a échoué"
                 },
-                "syncBase": "Sync from base"
+                "syncBase": "Synchroniser avec la base"
             },
             "dialog": {
                 "title": "Ajouter un modèle personnalisé",
@@ -13114,7 +13114,7 @@
                 "archiveFailed": "Échec de l'archivage du modèle.",
                 "forkSuccess": "Dupliqué {repository}, ajouté à votre catalogue et défini comme votre modèle par défaut.",
                 "forkExisting": "{repository} était déjà dans votre catalogue et est maintenant votre modèle dupliqué par défaut.",
-                "forkFailed": "Échec du dupliqué du modèle.",
+                "forkFailed": "Échec de la duplication du modèle.",
                 "refreshSuccess": "Catalogue de modèles actualisé.",
                 "refreshFailed": "Échec de l'actualisation des modèles.",
                 "defaultUpdated": "Modèle par défaut mis à jour.",
@@ -13122,9 +13122,9 @@
                 "customizeFailed": "Échec du démarrage de la personnalisation du modèle.",
                 "customizationSucceeded": "La personnalisation du modèle est terminée.",
                 "customizationFailed": "La personnalisation du modèle a échoué.",
-                "syncBaseSuccess": "Template synced from its base.",
-                "syncBaseUpToDate": "Template is already up to date with its base.",
-                "syncBaseFailed": "Failed to sync template from base."
+                "syncBaseSuccess": "Modèle synchronisé avec sa base.",
+                "syncBaseUpToDate": "Le modèle est déjà à jour avec sa base.",
+                "syncBaseFailed": "Impossible de synchroniser le modèle avec sa base."
             },
             "customizeDialog": {
                 "title": "Créer un modèle personnalisé avec IA",
@@ -13151,7 +13151,7 @@
                 "promptLabel": "Décrivez l'interface utilisateur que vous voulez",
                 "promptPlaceholder": "Exemple : passer à un thème sombre avec des accents de pourpre subtils, des coins arrondis et une police de titre serif plus moderne.",
                 "promptIteratePlaceholder": "Exemple : augmenter le contraste de la barre latérale et changer la police de titre en Inter.",
-                "promptHelp": "Soyez spécifique sur le style. Les nouvelles fonctionnalités sont hors de portée — UI uniquement.",
+                "promptHelp": "Soyez précis sur le style. Les nouvelles fonctionnalités sont hors du périmètre : UI uniquement.",
                 "submit": "Créer un modèle personnalisé",
                 "submitIterate": "Exécuter la personnalisation",
                 "retry": "Réessayer",
@@ -13187,12 +13187,12 @@
                 }
             },
             "syncDialog": {
-                "title": "Sync from base template",
-                "description": "Sync this custom template to the latest built-in base template code.",
-                "templateLabel": "Custom template",
-                "cancel": "Cancel",
-                "submit": "Sync and replace",
-                "warning": "This replaces the custom template repository with the latest base template code, then pushes it to GitHub. AI styling and manual code changes in the template repo can be overwritten."
+                "title": "Synchroniser avec le modèle de base",
+                "description": "Synchroniser ce modèle personnalisé avec le code le plus récent du modèle de base intégré.",
+                "templateLabel": "Modèle personnalisé",
+                "cancel": "Annuler",
+                "submit": "Synchroniser et remplacer",
+                "warning": "Cette action remplace le dépôt du modèle personnalisé par le code le plus récent du modèle de base, puis le pousse vers GitHub. La mise en forme créée par l’IA et les modifications manuelles du code dans le dépôt du modèle peuvent être écrasées."
             }
         },
         "templateSelector": {
