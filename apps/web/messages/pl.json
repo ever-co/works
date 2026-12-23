@@ -5051,6 +5051,17 @@
                     "signInRefused": "Odmówiono logowania przez {provider}",
                     "appReadAppWorks": "Aplikacja {app} odczytała twoje App Works",
                     "providerSettingsChanged": "Zmieniono ustawienia {provider}"
+                },
+                "knowledge": {
+                    "moved": "{title}: Przeniesiono z {from} do {to}",
+                    "edited": "{title}: Edytowano",
+                    "archived": "{title}: Zarchiwizowano",
+                    "unarchived": "{title}: Przywrócono z archiwum",
+                    "deleted": "{title}: Usunięto",
+                    "createdFromUpload": "{title}: Utworzono z przesłanego pliku",
+                    "filed": "{title}: Umieszczono w folderze",
+                    "exported": "{title}: Wyeksportowano",
+                    "linksUpdated": "{title}: Zaktualizowano linki w {count, plural, one {# dokumencie} few {# dokumentach} many {# dokumentach} other {# dokumentu}}"
                 }
             },
             "pagination": {

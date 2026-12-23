@@ -5051,6 +5051,17 @@
                     "signInRefused": "Вхід через {provider} відхилено",
                     "appReadAppWorks": "Застосунок {app} прочитав ваші App Works",
                     "providerSettingsChanged": "Налаштування {provider} змінено"
+                },
+                "knowledge": {
+                    "moved": "{title}: Переміщено з {from} до {to}",
+                    "edited": "{title}: Відредаговано",
+                    "archived": "{title}: Архівовано",
+                    "unarchived": "{title}: Розархівовано",
+                    "deleted": "{title}: Видалено",
+                    "createdFromUpload": "{title}: Створено із завантаженого файлу",
+                    "filed": "{title}: Розміщено в папці",
+                    "exported": "{title}: Експортовано",
+                    "linksUpdated": "{title}: Посилання оновлено в {count, plural, one {# документі} few {# документах} many {# документах} other {# документа}}"
                 }
             },
             "pagination": {

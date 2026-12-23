@@ -5051,6 +5051,17 @@
                     "signInRefused": "使用 {provider} 登录被拒绝",
                     "appReadAppWorks": "{app} 读取了您的 App Works",
                     "providerSettingsChanged": "已更改 {provider} 设置"
+                },
+                "knowledge": {
+                    "moved": "{title}：已从{from}移到{to}",
+                    "edited": "{title}：已编辑",
+                    "archived": "{title}：已归档",
+                    "unarchived": "{title}：已取消归档",
+                    "deleted": "{title}：已删除",
+                    "createdFromUpload": "{title}：已从上传的文件创建",
+                    "filed": "{title}：已归入文件夹",
+                    "exported": "{title}：已导出",
+                    "linksUpdated": "{title}：已更新 {count, plural, other {# 个文档}}中的链接"
                 }
             },
             "pagination": {
