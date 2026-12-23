@@ -5,6 +5,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { CalendarClock } from 'lucide-react';
 import type { RunLedgerRow } from '@ever-works/contracts';
 import { cn } from '@/lib/utils/cn';
+import { useDurationUnitText } from '@/lib/hooks/use-duration-unit-text';
 import { RunOutcomeBadge, useRunTriggerLabel } from './RunOutcomeBadge';
 import { formatCents, formatRunDuration, runElapsedMs } from './runs.shared';
 
@@ -33,6 +34,7 @@ export function RunsTable({
     const t = useTranslations('dashboard.runsPage');
     const locale = useLocale();
     const triggerLabel = useRunTriggerLabel();
+    const unitText = useDurationUnitText();
     const now = useLiveNow(rows.some((row) => row.status === 'running'));
 
     return (
@@ -66,6 +68,7 @@ export function RunsTable({
                         const started = row.startedAt ?? row.createdAt;
                         const duration = formatRunDuration(
                             runElapsedMs(row, row.status === 'running' ? now : undefined),
+                            unitText,
                         );
                         const cost = formatCents(row.costCents, locale);
                         const focused = index === focusedIndex;
