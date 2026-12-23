@@ -6624,6 +6624,7 @@
                     "saved": "Fleet-Kostenobergrenze gespeichert",
                     "cleared": "Fleet-Kostenobergrenze gelöscht",
                     "invalid": "Geben Sie einen positiven Dollarbetrag bis 100000 ein oder lassen Sie das Feld leer",
+                    "whichAmount": "Welchen Betrag meinen Sie?",
                     "nodeTitle": "Tägliche Kostenobergrenze für diesen Node",
                     "nodeHint": "Modellausgaben, die dieser Node pro UTC-Tag melden darf, in USD. Wird sie überschritten, wird dieser Node für den Rest des Tages entleert; nach Mitternacht UTC geht er von selbst wieder in Betrieb, sofern Sie ihn nicht selbst deaktiviert haben. Ein leeres Feld übernimmt den Standard der Bereitstellung. Eine Obergrenze auf einem Node, dessen CLI keinen Preis meldet (Codex), wirkt restriktiv: Bereits der erste Abschluss entleert ihn.",
                     "nodeInherit": "Übernimmt den Standard der Bereitstellung",

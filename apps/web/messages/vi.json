@@ -6383,6 +6383,7 @@
                     "saved": "Đã lưu mức trần chi phí của Fleet",
                     "cleared": "Đã xóa mức trần chi phí của Fleet",
                     "invalid": "Nhập số tiền đô la dương tối đa 100000, hoặc để trống trường này",
+                    "whichAmount": "Ý bạn là số tiền nào?",
                     "nodeTitle": "Mức trần chi phí hằng ngày cho node này",
                     "nodeHint": "Chi tiêu mô hình mà node này được phép báo cáo trong mỗi ngày UTC, tính bằng USD. Khi vượt mức này, node sẽ bị rút việc trong thời gian còn lại của ngày; sau nửa đêm UTC, node tự hoạt động trở lại trừ khi bạn tự tắt nó. Để trống sẽ dùng mặc định của bản triển khai. Mức trần trên node có CLI không báo giá (Codex) sẽ đóng an toàn: lần hoàn thành đầu tiên sẽ rút việc khỏi node.",
                     "nodeInherit": "Dùng mặc định của bản triển khai",

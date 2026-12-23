@@ -6383,6 +6383,7 @@
                     "saved": "Filo maliyet tavanı kaydedildi",
                     "cleared": "Filo maliyet tavanı temizlendi",
                     "invalid": "100000’e kadar pozitif bir dolar tutarı girin veya alanı boş bırakın",
+                    "whichAmount": "Hangi tutarı kastediyorsunuz?",
                     "nodeTitle": "Bu düğüm için günlük maliyet tavanı",
                     "nodeHint": "Bu düğümün UTC günü başına bildirebileceği model harcaması, USD cinsinden. Aşıldığında düğüm günün geri kalanında boşaltılır; UTC gece yarısından sonra, kendiniz devre dışı bırakmadıysanız kendiliğinden yeniden hizmete girer. Boş bırakılırsa dağıtım varsayılanı devralınır. CLI’ı fiyat bildirmeyen (Codex) bir düğümdeki tavan güvenli tarafta kalır: ilk tamamlanma düğümü boşaltır.",
                     "nodeInherit": "Dağıtım varsayılanını devralır",
