@@ -15588,6 +15588,7 @@
             },
             "uploadingPercent": "Przesyłanie: {progress} procent",
             "uploadFailed": "Przesyłanie nie powiodło się",
+            "tooLarge": "Plik przekracza limit {size}",
             "attachButton": "Dodaj załącznik",
             "attachTitle": "Dodaj obrazy, pliki lub foldery",
             "attachTitleWithRepo": "Dodaj obrazy, pliki, foldery lub repozytorium GitHub",

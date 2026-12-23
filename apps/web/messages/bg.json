@@ -15587,6 +15587,7 @@
             },
             "uploadingPercent": "Качване: {progress} процента",
             "uploadFailed": "Качването не успя",
+            "tooLarge": "Файлът е по-голям от лимита от {size}",
             "attachButton": "Добави прикачен файл",
             "attachTitle": "Добави изображения, файлове или папки",
             "attachTitleWithRepo": "Добави изображения, файлове, папки или хранилище в GitHub",

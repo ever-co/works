@@ -15588,6 +15588,7 @@
             },
             "uploadingPercent": "Caricamento: {progress} percento",
             "uploadFailed": "Caricamento non riuscito",
+            "tooLarge": "Il file supera il limite di {size}",
             "attachButton": "Aggiungi allegato",
             "attachTitle": "Aggiungi immagini, file o cartelle",
             "attachTitleWithRepo": "Aggiungi immagini, file, cartelle o un repository GitHub",

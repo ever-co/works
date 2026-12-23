@@ -15588,6 +15588,7 @@
             },
             "uploadingPercent": "Uploaden: {progress} procent",
             "uploadFailed": "Uploaden mislukt",
+            "tooLarge": "Het bestand is groter dan de limiet van {size}",
             "attachButton": "Bijlage toevoegen",
             "attachTitle": "Afbeeldingen, bestanden of mappen toevoegen",
             "attachTitleWithRepo": "Afbeeldingen, bestanden, mappen of een GitHub-repository toevoegen",

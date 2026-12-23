@@ -15587,6 +15587,7 @@
             },
             "uploadingPercent": "Envoi : {progress} pour cent",
             "uploadFailed": "Échec de l'envoi",
+            "tooLarge": "Le fichier dépasse la limite de {size}",
             "attachButton": "Ajouter une pièce jointe",
             "attachTitle": "Ajouter des images, des fichiers ou des dossiers",
             "attachTitleWithRepo": "Ajouter des images, des fichiers, des dossiers ou un dépôt GitHub",

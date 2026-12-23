@@ -15587,6 +15587,7 @@
             },
             "uploadingPercent": "מעלה: {progress} אחוז",
             "uploadFailed": "ההעלאה נכשלה",
+            "tooLarge": "הקובץ גדול ממגבלת {size}",
             "attachButton": "הוספת קובץ מצורף",
             "attachTitle": "הוספת תמונות, קבצים או תיקיות",
             "attachTitleWithRepo": "הוספת תמונות, קבצים, תיקיות או מאגר GitHub",

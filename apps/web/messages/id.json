@@ -15588,6 +15588,7 @@
             },
             "uploadingPercent": "Mengunggah: {progress} persen",
             "uploadFailed": "Unggahan gagal",
+            "tooLarge": "File melebihi batas {size}",
             "attachButton": "Tambahkan lampiran",
             "attachTitle": "Tambahkan gambar, berkas, atau folder",
             "attachTitleWithRepo": "Tambahkan gambar, berkas, folder, atau repositori GitHub",

@@ -15588,6 +15588,7 @@
             },
             "uploadingPercent": "Завантаження: {progress} відсотків",
             "uploadFailed": "Не вдалося завантажити",
+            "tooLarge": "Файл перевищує ліміт {size}",
             "attachButton": "Додати вкладення",
             "attachTitle": "Додати зображення, файли або папки",
             "attachTitleWithRepo": "Додати зображення, файли, папки або репозиторій GitHub",

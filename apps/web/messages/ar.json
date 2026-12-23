@@ -15587,6 +15587,7 @@
             },
             "uploadingPercent": "جارٍ الرفع: {progress} بالمئة",
             "uploadFailed": "فشل الرفع",
+            "tooLarge": "حجم الملف أكبر من حد {size}",
             "attachButton": "إضافة مرفق",
             "attachTitle": "إضافة صور أو ملفات أو مجلدات",
             "attachTitleWithRepo": "إضافة صور أو ملفات أو مجلدات أو مستودع GitHub",

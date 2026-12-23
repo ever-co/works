@@ -15588,6 +15588,7 @@
             },
             "uploadingPercent": "กำลังอัปโหลด {progress} เปอร์เซ็นต์",
             "uploadFailed": "อัปโหลดไม่สำเร็จ",
+            "tooLarge": "ไฟล์มีขนาดเกินขีดจำกัด {size}",
             "attachButton": "เพิ่มไฟล์แนบ",
             "attachTitle": "เพิ่มรูปภาพ ไฟล์ หรือโฟลเดอร์",
             "attachTitleWithRepo": "เพิ่มรูปภาพ ไฟล์ โฟลเดอร์ หรือรีโพสิทอรี GitHub",

@@ -612,7 +612,7 @@ export function PromptComposer({
                     uploading: !tooLarge,
                     previewUrl,
                     error: tooLarge
-                        ? `File is larger than ${formatBytes(MAX_UPLOAD_BYTES, locale)}`
+                        ? tComposer('tooLarge', { size: formatBytes(MAX_UPLOAD_BYTES, locale) })
                         : undefined,
                 };
             });
@@ -626,7 +626,7 @@ export function PromptComposer({
                 if (!attachment.error) startUpload(attachment.file, attachment.localId);
             }
         },
-        [startUpload, locale],
+        [startUpload, locale, tComposer],
     );
 
     const ingestPlainFiles = useCallback(

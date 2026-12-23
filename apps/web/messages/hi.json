@@ -15588,6 +15588,7 @@
             },
             "uploadingPercent": "अपलोड हो रहा है: {progress} प्रतिशत",
             "uploadFailed": "अपलोड विफल रहा",
+            "tooLarge": "फ़ाइल {size} की सीमा से बड़ी है",
             "attachButton": "अटैचमेंट जोड़ें",
             "attachTitle": "इमेज, फ़ाइलें या फ़ोल्डर जोड़ें",
             "attachTitleWithRepo": "इमेज, फ़ाइलें, फ़ोल्डर या कोई GitHub रिपॉज़िटरी जोड़ें",
