@@ -2989,7 +2989,36 @@
                 "section": "Actividad",
                 "empty": "Aún no hay actividad registrada para esta Tarea.",
                 "viewRuns": "Ver ejecuciones",
-                "truncated": "Mostrando {shown} de {total} entradas"
+                "truncated": "Mostrando {shown} de {total} entradas",
+                "rows": {
+                    "created": "Creada",
+                    "deleted": "Eliminada",
+                    "edited": "Editada",
+                    "changed": "Cambiado: {fields}",
+                    "fields": {
+                        "title": "título",
+                        "description": "descripción",
+                        "priority": "prioridad",
+                        "labels": "etiquetas",
+                        "parentTaskId": "tarea principal",
+                        "requireAllApprovers": "regla de aprobación",
+                        "estimateMinutes": "estimación",
+                        "dueAt": "fecha de vencimiento",
+                        "startAt": "fecha de inicio"
+                    },
+                    "scheduled": "Ejecución programada para {time}",
+                    "unscheduled": "Ejecución programada eliminada",
+                    "moved": "Movida de {from} a {to}",
+                    "runStarted": "Ejecución iniciada con un agente",
+                    "assigneeAdded": "Responsable agregado",
+                    "assigneeRemoved": "Responsable quitado",
+                    "blockerAdded": "Bloqueada por otra tarea",
+                    "blockerRemoved": "Ya no está bloqueada por otra tarea",
+                    "instanceCreated": "Repetición iniciada ahora",
+                    "commented": "Comentario agregado",
+                    "line": "<task>{name}</task>: {what}",
+                    "unnamedTask": "Una tarea"
+                }
             },
             "templates": {
                 "workflowsSection": "Mis flujos de trabajo",

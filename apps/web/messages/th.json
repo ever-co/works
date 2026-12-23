@@ -2958,7 +2958,36 @@
                 "section": "กิจกรรม",
                 "empty": "ยังไม่มีกิจกรรมที่บันทึกไว้สำหรับงานนี้",
                 "viewRuns": "ดูการรัน",
-                "truncated": "แสดง {shown} จาก {total} รายการ"
+                "truncated": "แสดง {shown} จาก {total} รายการ",
+                "rows": {
+                    "created": "สร้างแล้ว",
+                    "deleted": "ลบแล้ว",
+                    "edited": "แก้ไขแล้ว",
+                    "changed": "เปลี่ยนแล้ว: {fields}",
+                    "fields": {
+                        "title": "ชื่อ",
+                        "description": "คำอธิบาย",
+                        "priority": "ลำดับความสำคัญ",
+                        "labels": "ป้ายกำกับ",
+                        "parentTaskId": "งานหลัก",
+                        "requireAllApprovers": "กฎการอนุมัติ",
+                        "estimateMinutes": "เวลาที่ประมาณ",
+                        "dueAt": "วันครบกำหนด",
+                        "startAt": "วันเริ่ม"
+                    },
+                    "scheduled": "กำหนดการรันไว้ที่ {time}",
+                    "unscheduled": "นำการรันที่กำหนดไว้ออกแล้ว",
+                    "moved": "ย้ายจาก {from} ไป {to}",
+                    "runStarted": "เริ่มการรันกับเอเจนต์แล้ว",
+                    "assigneeAdded": "เพิ่มผู้รับผิดชอบแล้ว",
+                    "assigneeRemoved": "นำผู้รับผิดชอบออกแล้ว",
+                    "blockerAdded": "ถูกบล็อกโดยงานอื่น",
+                    "blockerRemoved": "ไม่ถูกบล็อกโดยงานอื่นอีกต่อไป",
+                    "instanceCreated": "เริ่มรอบนี้แล้ว",
+                    "commented": "เพิ่มความคิดเห็นแล้ว",
+                    "line": "<task>{name}</task>: {what}",
+                    "unnamedTask": "งานหนึ่ง"
+                }
             },
             "templates": {
                 "workflowsSection": "เวิร์กโฟลว์ของฉัน",

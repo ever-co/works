@@ -2989,7 +2989,36 @@
                 "section": "Activité",
                 "empty": "Aucune activité enregistrée pour cette Tâche pour l’instant.",
                 "viewRuns": "Voir les exécutions",
-                "truncated": "Affichage de {shown} entrées sur {total}"
+                "truncated": "Affichage de {shown} entrées sur {total}",
+                "rows": {
+                    "created": "Créée",
+                    "deleted": "Supprimée",
+                    "edited": "Modifiée",
+                    "changed": "Modifié : {fields}",
+                    "fields": {
+                        "title": "titre",
+                        "description": "description",
+                        "priority": "priorité",
+                        "labels": "étiquettes",
+                        "parentTaskId": "tâche parente",
+                        "requireAllApprovers": "règle d’approbation",
+                        "estimateMinutes": "estimation",
+                        "dueAt": "échéance",
+                        "startAt": "date de début"
+                    },
+                    "scheduled": "Exécution planifiée pour {time}",
+                    "unscheduled": "Exécution planifiée retirée",
+                    "moved": "Déplacée de {from} à {to}",
+                    "runStarted": "Exécution lancée avec un agent",
+                    "assigneeAdded": "Responsable ajouté",
+                    "assigneeRemoved": "Responsable retiré",
+                    "blockerAdded": "Bloquée par une autre tâche",
+                    "blockerRemoved": "N’est plus bloquée par une autre tâche",
+                    "instanceCreated": "Occurrence lancée maintenant",
+                    "commented": "Commentaire ajouté",
+                    "line": "<task>{name}</task> : {what}",
+                    "unnamedTask": "Une tâche"
+                }
             },
             "templates": {
                 "workflowsSection": "Mes workflows",

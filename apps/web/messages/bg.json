@@ -2989,7 +2989,36 @@
                 "section": "Активност",
                 "empty": "Все още няма записана активност за тази Задача.",
                 "viewRuns": "Преглед на изпълненията",
-                "truncated": "Показани записи: {shown} от {total}"
+                "truncated": "Показани записи: {shown} от {total}",
+                "rows": {
+                    "created": "Създадена",
+                    "deleted": "Изтрита",
+                    "edited": "Редактирана",
+                    "changed": "Променено: {fields}",
+                    "fields": {
+                        "title": "заглавие",
+                        "description": "описание",
+                        "priority": "приоритет",
+                        "labels": "етикети",
+                        "parentTaskId": "родителска задача",
+                        "requireAllApprovers": "правило за одобрение",
+                        "estimateMinutes": "оценка",
+                        "dueAt": "краен срок",
+                        "startAt": "начална дата"
+                    },
+                    "scheduled": "Изпълнение, насрочено за {time}",
+                    "unscheduled": "Насроченото изпълнение е премахнато",
+                    "moved": "Преместена от {from} в {to}",
+                    "runStarted": "Изпълнение, започнато с агент",
+                    "assigneeAdded": "Добавен изпълнител",
+                    "assigneeRemoved": "Премахнат изпълнител",
+                    "blockerAdded": "Блокирана от друга задача",
+                    "blockerRemoved": "Вече не е блокирана от друга задача",
+                    "instanceCreated": "Повторение, започнато сега",
+                    "commented": "Добавен коментар",
+                    "line": "<task>{name}</task>: {what}",
+                    "unnamedTask": "Задача"
+                }
             },
             "templates": {
                 "workflowsSection": "Моите работни процеси",

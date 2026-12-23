@@ -3204,7 +3204,36 @@
                 "section": "Activity",
                 "empty": "No activity recorded for this Task yet.",
                 "viewRuns": "View runs",
-                "truncated": "Showing {shown} of {total} entries"
+                "truncated": "Showing {shown} of {total} entries",
+                "rows": {
+                    "created": "Created",
+                    "deleted": "Deleted",
+                    "edited": "Edited",
+                    "changed": "Changed: {fields}",
+                    "fields": {
+                        "title": "title",
+                        "description": "description",
+                        "priority": "priority",
+                        "labels": "labels",
+                        "parentTaskId": "parent Task",
+                        "requireAllApprovers": "approval rule",
+                        "estimateMinutes": "estimate",
+                        "dueAt": "due date",
+                        "startAt": "start date"
+                    },
+                    "scheduled": "Run scheduled for {time}",
+                    "unscheduled": "Scheduled run removed",
+                    "moved": "Moved from {from} to {to}",
+                    "runStarted": "Run started with an Agent",
+                    "assigneeAdded": "Assignee added",
+                    "assigneeRemoved": "Assignee removed",
+                    "blockerAdded": "Blocked by another Task",
+                    "blockerRemoved": "No longer blocked by another Task",
+                    "instanceCreated": "Occurrence started now",
+                    "commented": "Comment added",
+                    "line": "<task>{name}</task>: {what}",
+                    "unnamedTask": "A Task"
+                }
             },
             "templates": {
                 "workflowsSection": "My workflows",

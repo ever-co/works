@@ -2958,7 +2958,36 @@
                 "section": "गतिविधि",
                 "empty": "इस कार्य के लिए अभी तक कोई गतिविधि दर्ज नहीं हुई।",
                 "viewRuns": "रन देखें",
-                "truncated": "{total} में से {shown} प्रविष्टियाँ दिखाई जा रही हैं"
+                "truncated": "{total} में से {shown} प्रविष्टियाँ दिखाई जा रही हैं",
+                "rows": {
+                    "created": "बनाया गया",
+                    "deleted": "हटाया गया",
+                    "edited": "संपादित किया गया",
+                    "changed": "बदला गया: {fields}",
+                    "fields": {
+                        "title": "शीर्षक",
+                        "description": "विवरण",
+                        "priority": "प्राथमिकता",
+                        "labels": "लेबल",
+                        "parentTaskId": "मूल कार्य",
+                        "requireAllApprovers": "स्वीकृति नियम",
+                        "estimateMinutes": "अनुमान",
+                        "dueAt": "नियत तारीख",
+                        "startAt": "शुरू होने की तारीख"
+                    },
+                    "scheduled": "{time} के लिए रन निर्धारित",
+                    "unscheduled": "निर्धारित रन हटाया गया",
+                    "moved": "{from} से {to} में ले जाया गया",
+                    "runStarted": "एजेंट के साथ रन शुरू हुआ",
+                    "assigneeAdded": "असाइनी जोड़ा गया",
+                    "assigneeRemoved": "असाइनी हटाया गया",
+                    "blockerAdded": "किसी दूसरे कार्य से रुका हुआ",
+                    "blockerRemoved": "अब किसी दूसरे कार्य से रुका हुआ नहीं",
+                    "instanceCreated": "पुनरावृत्ति अभी शुरू हुई",
+                    "commented": "टिप्पणी जोड़ी गई",
+                    "line": "<task>{name}</task>: {what}",
+                    "unnamedTask": "एक कार्य"
+                }
             },
             "templates": {
                 "workflowsSection": "मेरे वर्कफ़्लो",

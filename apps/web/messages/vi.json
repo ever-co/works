@@ -2958,7 +2958,36 @@
                 "section": "Hoạt động",
                 "empty": "Chưa có hoạt động nào được ghi lại cho Task này.",
                 "viewRuns": "Xem lượt chạy",
-                "truncated": "Đang hiển thị {shown} trên {total} mục"
+                "truncated": "Đang hiển thị {shown} trên {total} mục",
+                "rows": {
+                    "created": "Đã tạo",
+                    "deleted": "Đã xóa",
+                    "edited": "Đã chỉnh sửa",
+                    "changed": "Đã thay đổi: {fields}",
+                    "fields": {
+                        "title": "tiêu đề",
+                        "description": "mô tả",
+                        "priority": "mức ưu tiên",
+                        "labels": "nhãn",
+                        "parentTaskId": "nhiệm vụ cha",
+                        "requireAllApprovers": "quy tắc phê duyệt",
+                        "estimateMinutes": "ước tính",
+                        "dueAt": "hạn chót",
+                        "startAt": "ngày bắt đầu"
+                    },
+                    "scheduled": "Đã lên lịch chạy lúc {time}",
+                    "unscheduled": "Đã gỡ lượt chạy đã lên lịch",
+                    "moved": "Đã chuyển từ {from} sang {to}",
+                    "runStarted": "Đã bắt đầu chạy với một tác nhân",
+                    "assigneeAdded": "Đã thêm người phụ trách",
+                    "assigneeRemoved": "Đã gỡ người phụ trách",
+                    "blockerAdded": "Bị chặn bởi một nhiệm vụ khác",
+                    "blockerRemoved": "Không còn bị chặn bởi nhiệm vụ khác",
+                    "instanceCreated": "Đã bắt đầu lần lặp ngay bây giờ",
+                    "commented": "Đã thêm bình luận",
+                    "line": "<task>{name}</task>: {what}",
+                    "unnamedTask": "Một nhiệm vụ"
+                }
             },
             "templates": {
                 "workflowsSection": "Quy trình của tôi",

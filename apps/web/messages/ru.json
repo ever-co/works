@@ -2958,7 +2958,36 @@
                 "section": "Активность",
                 "empty": "Для этой Задачи пока не зафиксировано активности.",
                 "viewRuns": "Посмотреть запуски",
-                "truncated": "Показано записей: {shown} из {total}"
+                "truncated": "Показано записей: {shown} из {total}",
+                "rows": {
+                    "created": "Создана",
+                    "deleted": "Удалена",
+                    "edited": "Отредактирована",
+                    "changed": "Изменено: {fields}",
+                    "fields": {
+                        "title": "название",
+                        "description": "описание",
+                        "priority": "приоритет",
+                        "labels": "метки",
+                        "parentTaskId": "родительская задача",
+                        "requireAllApprovers": "правило утверждения",
+                        "estimateMinutes": "оценка",
+                        "dueAt": "срок",
+                        "startAt": "дата начала"
+                    },
+                    "scheduled": "Запуск запланирован на {time}",
+                    "unscheduled": "Запланированный запуск удален",
+                    "moved": "Перемещена: {from} → {to}",
+                    "runStarted": "Запуск начат с агентом",
+                    "assigneeAdded": "Добавлен исполнитель",
+                    "assigneeRemoved": "Удален исполнитель",
+                    "blockerAdded": "Заблокирована другой задачей",
+                    "blockerRemoved": "Больше не заблокирована другой задачей",
+                    "instanceCreated": "Повторение запущено сейчас",
+                    "commented": "Добавлен комментарий",
+                    "line": "<task>{name}</task>: {what}",
+                    "unnamedTask": "Задача"
+                }
             },
             "templates": {
                 "workflowsSection": "Мои рабочие процессы",

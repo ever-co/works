@@ -2958,7 +2958,36 @@
                 "section": "Activiteit",
                 "empty": "Nog geen activiteit vastgelegd voor deze Taak.",
                 "viewRuns": "Runs bekijken",
-                "truncated": "{shown} van {total} vermeldingen weergegeven"
+                "truncated": "{shown} van {total} vermeldingen weergegeven",
+                "rows": {
+                    "created": "Gemaakt",
+                    "deleted": "Verwijderd",
+                    "edited": "Bewerkt",
+                    "changed": "Gewijzigd: {fields}",
+                    "fields": {
+                        "title": "titel",
+                        "description": "beschrijving",
+                        "priority": "prioriteit",
+                        "labels": "labels",
+                        "parentTaskId": "bovenliggende taak",
+                        "requireAllApprovers": "goedkeuringsregel",
+                        "estimateMinutes": "schatting",
+                        "dueAt": "vervaldatum",
+                        "startAt": "startdatum"
+                    },
+                    "scheduled": "Run gepland voor {time}",
+                    "unscheduled": "Geplande run verwijderd",
+                    "moved": "Verplaatst van {from} naar {to}",
+                    "runStarted": "Run gestart met een agent",
+                    "assigneeAdded": "Verantwoordelijke toegevoegd",
+                    "assigneeRemoved": "Verantwoordelijke verwijderd",
+                    "blockerAdded": "Geblokkeerd door een andere taak",
+                    "blockerRemoved": "Niet meer geblokkeerd door een andere taak",
+                    "instanceCreated": "Herhaling nu gestart",
+                    "commented": "Reactie toegevoegd",
+                    "line": "<task>{name}</task>: {what}",
+                    "unnamedTask": "Een taak"
+                }
             },
             "templates": {
                 "workflowsSection": "Mijn workflows",

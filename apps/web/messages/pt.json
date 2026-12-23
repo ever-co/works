@@ -2958,7 +2958,36 @@
                 "section": "Atividade",
                 "empty": "Nenhuma atividade registrada para esta Tarefa ainda.",
                 "viewRuns": "Ver execuções",
-                "truncated": "Exibindo {shown} de {total} entradas"
+                "truncated": "Exibindo {shown} de {total} entradas",
+                "rows": {
+                    "created": "Criada",
+                    "deleted": "Excluída",
+                    "edited": "Editada",
+                    "changed": "Alterado: {fields}",
+                    "fields": {
+                        "title": "título",
+                        "description": "descrição",
+                        "priority": "prioridade",
+                        "labels": "rótulos",
+                        "parentTaskId": "tarefa principal",
+                        "requireAllApprovers": "regra de aprovação",
+                        "estimateMinutes": "estimativa",
+                        "dueAt": "data de vencimento",
+                        "startAt": "data de início"
+                    },
+                    "scheduled": "Execução agendada para {time}",
+                    "unscheduled": "Execução agendada removida",
+                    "moved": "Movida de {from} para {to}",
+                    "runStarted": "Execução iniciada com um agente",
+                    "assigneeAdded": "Responsável adicionado",
+                    "assigneeRemoved": "Responsável removido",
+                    "blockerAdded": "Bloqueada por outra tarefa",
+                    "blockerRemoved": "Não está mais bloqueada por outra tarefa",
+                    "instanceCreated": "Ocorrência iniciada agora",
+                    "commented": "Comentário adicionado",
+                    "line": "<task>{name}</task>: {what}",
+                    "unnamedTask": "Uma tarefa"
+                }
             },
             "templates": {
                 "workflowsSection": "Meus fluxos de trabalho",

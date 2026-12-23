@@ -2958,7 +2958,36 @@
                 "section": "Attività",
                 "empty": "Nessuna attività registrata per questo Task finora.",
                 "viewRuns": "Vedi esecuzioni",
-                "truncated": "Visualizzazione di {shown} voci su {total}"
+                "truncated": "Visualizzazione di {shown} voci su {total}",
+                "rows": {
+                    "created": "Creata",
+                    "deleted": "Eliminata",
+                    "edited": "Modificata",
+                    "changed": "Modificato: {fields}",
+                    "fields": {
+                        "title": "titolo",
+                        "description": "descrizione",
+                        "priority": "priorità",
+                        "labels": "etichette",
+                        "parentTaskId": "attività principale",
+                        "requireAllApprovers": "regola di approvazione",
+                        "estimateMinutes": "stima",
+                        "dueAt": "scadenza",
+                        "startAt": "data di inizio"
+                    },
+                    "scheduled": "Esecuzione pianificata per {time}",
+                    "unscheduled": "Esecuzione pianificata rimossa",
+                    "moved": "Spostata da {from} a {to}",
+                    "runStarted": "Esecuzione avviata con un agente",
+                    "assigneeAdded": "Assegnatario aggiunto",
+                    "assigneeRemoved": "Assegnatario rimosso",
+                    "blockerAdded": "Bloccata da un’altra attività",
+                    "blockerRemoved": "Non più bloccata da un’altra attività",
+                    "instanceCreated": "Ricorrenza avviata ora",
+                    "commented": "Commento aggiunto",
+                    "line": "<task>{name}</task>: {what}",
+                    "unnamedTask": "Un’attività"
+                }
             },
             "templates": {
                 "workflowsSection": "I miei workflow",

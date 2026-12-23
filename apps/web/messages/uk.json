@@ -2958,7 +2958,36 @@
                 "section": "Активність",
                 "empty": "Для цього Завдання ще не зафіксовано активності.",
                 "viewRuns": "Переглянути запуски",
-                "truncated": "Показано записів: {shown} з {total}"
+                "truncated": "Показано записів: {shown} з {total}",
+                "rows": {
+                    "created": "Створено",
+                    "deleted": "Видалено",
+                    "edited": "Відредаговано",
+                    "changed": "Змінено: {fields}",
+                    "fields": {
+                        "title": "назва",
+                        "description": "опис",
+                        "priority": "пріоритет",
+                        "labels": "мітки",
+                        "parentTaskId": "батьківське завдання",
+                        "requireAllApprovers": "правило затвердження",
+                        "estimateMinutes": "оцінка",
+                        "dueAt": "термін",
+                        "startAt": "дата початку"
+                    },
+                    "scheduled": "Запуск заплановано на {time}",
+                    "unscheduled": "Запланований запуск видалено",
+                    "moved": "Переміщено: {from} → {to}",
+                    "runStarted": "Запуск розпочато з агентом",
+                    "assigneeAdded": "Додано виконавця",
+                    "assigneeRemoved": "Видалено виконавця",
+                    "blockerAdded": "Заблоковано іншим завданням",
+                    "blockerRemoved": "Більше не заблоковано іншим завданням",
+                    "instanceCreated": "Повторення запущено зараз",
+                    "commented": "Додано коментар",
+                    "line": "<task>{name}</task>: {what}",
+                    "unnamedTask": "Завдання"
+                }
             },
             "templates": {
                 "workflowsSection": "Мої робочі процеси",
