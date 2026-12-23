@@ -404,6 +404,9 @@ export class TaskRelationRepository {
     }
 }
 
+/** How many Task chat messages one insert writes, well under every engine's parameter limit. */
+const CHAT_INSERT_GROUP = 500;
+
 @Injectable()
 export class TaskChatMessageRepository {
     constructor(
@@ -436,6 +439,22 @@ export class TaskChatMessageRepository {
     }
     async findById(id: string): Promise<TaskChatMessage | null> {
         return this.repo.findOne({ where: { id } });
+    }
+    /**
+     * Writes many messages as they are, in groups of {@link CHAT_INSERT_GROUP} rows per
+     * insert: no mention, reply or notification follows. Returns how many were written.
+     */
+    async insertMany(rows: Partial<TaskChatMessage>[], manager?: EntityManager): Promise<number> {
+        const repo = manager ? manager.getRepository(TaskChatMessage) : this.repo;
+        let written = 0;
+        for (let start = 0; start < rows.length; start += CHAT_INSERT_GROUP) {
+            const group = rows
+                .slice(start, start + CHAT_INSERT_GROUP)
+                .map((row) => ({ ...row, body: optionalTextWithoutNul(row.body) }));
+            await repo.insert(group);
+            written += group.length;
+        }
+        return written;
     }
     async create(
         data: Partial<TaskChatMessage>,
