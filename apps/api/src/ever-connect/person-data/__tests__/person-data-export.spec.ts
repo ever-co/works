@@ -374,6 +374,18 @@ describe('Ever Connect — person export', () => {
             expect(text).not.toContain('ada@example.test');
         });
 
+        it('the language the account uses goes with its profile, null when none is stored', async () => {
+            const { ada, bob } = await seed();
+            await dataSource.getRepository(User).update(ada.id, { locale: 'de' });
+            await answered({});
+
+            const adas = await service().documentFor(JOB, ada.id);
+            const bobs = await service().documentFor(JOB, bob.id);
+
+            expect(adas.account.locale).toBe('de');
+            expect(bobs.account.locale).toBeNull();
+        });
+
         it('404 for anything but an export answered exported, within its days', async () => {
             const { ada } = await seed();
             const participant = service();
