@@ -120,7 +120,7 @@ export function IdeaCard({ proposal, onDismissed, matchedWorkId = null }: IdeaCa
                 onClick={handleDismiss}
                 disabled={isPending}
                 aria-label={t('actions.dismissAria')}
-                className="absolute top-3.5 right-3.5 z-10 p-1 rounded-md text-text-muted hover:text-text dark:hover:text-text-dark hover:bg-surface dark:hover:bg-surface-dark transition-colors opacity-0 group-hover:opacity-100 focus:opacity-100 disabled:opacity-40"
+                className="absolute top-3.5 end-3.5 z-10 p-1 rounded-md text-text-muted hover:text-text dark:hover:text-text-dark hover:bg-surface dark:hover:bg-surface-dark transition-colors opacity-0 group-hover:opacity-100 focus:opacity-100 disabled:opacity-40"
             >
                 <X className="w-4 h-4" aria-hidden="true" />
             </button>
@@ -142,7 +142,7 @@ export function IdeaCard({ proposal, onDismissed, matchedWorkId = null }: IdeaCa
                 built Idea reads "Built (1)" rather than "Dismissed" — or,
                 worse, both at once, which is what this used to render. A
                 live build is the sole exception and keeps its status. */}
-            <div className="mb-3 pr-7 flex flex-wrap items-center gap-1.5">
+            <div className="mb-3 pe-7 flex flex-wrap items-center gap-1.5">
                 {badge.kind === 'built' ? (
                     <span
                         data-testid="idea-card-built-badge"
@@ -171,7 +171,7 @@ export function IdeaCard({ proposal, onDismissed, matchedWorkId = null }: IdeaCa
                 )}
             </div>
 
-            <h3 className="mb-2 pr-1 min-w-0 text-sm font-semibold text-text dark:text-text-dark leading-snug line-clamp-2">
+            <h3 className="mb-2 pe-1 min-w-0 text-sm font-semibold text-text dark:text-text-dark leading-snug line-clamp-2">
                 {proposal.title}
             </h3>
 
@@ -202,7 +202,7 @@ export function IdeaCard({ proposal, onDismissed, matchedWorkId = null }: IdeaCa
             )}
 
             {proposal.reasoning && (
-                <p className="text-[10px] italic text-text-secondary dark:text-text-secondary-dark line-clamp-2 mb-2 border-l-2 border-border/60 dark:border-white/10 pl-2.5">
+                <p className="text-[10px] italic text-text-secondary dark:text-text-secondary-dark line-clamp-2 mb-2 border-s-2 border-border/60 dark:border-white/10 ps-2.5">
                     &quot;{proposal.reasoning}&quot;
                 </p>
             )}
@@ -253,14 +253,14 @@ export function IdeaCard({ proposal, onDismissed, matchedWorkId = null }: IdeaCa
                         // CTA drops to a plain "View Work →" text link —
                         // no fill, no padding, one step down in type size —
                         // instead of a second solid button competing with
-                        // the Build state. `mr-auto` keeps the Agent
+                        // the Build state. `me-auto` keeps the Agent
                         // shortcut pinned right now that the link no longer
                         // stretches. Every other status (pending/queued/
                         // building/failed) keeps the filled Build styling
                         // and stays clickable — clicking opens the
                         // Build dialog.
                         hasWork
-                            ? 'mr-auto text-xs text-success hover:text-success/80'
+                            ? 'me-auto text-xs text-success hover:text-success/80'
                             : 'flex-1 justify-center rounded-md px-3 py-2 text-sm text-white bg-black hover:bg-black/80 dark:bg-white/6 dark:hover:bg-white/10',
                     )}
                 >

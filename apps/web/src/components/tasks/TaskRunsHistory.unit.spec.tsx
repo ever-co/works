@@ -20,7 +20,8 @@ vi.mock('next-intl', async (importOriginal) => {
     const format = actual.createFormatter({ locale: 'en' });
     return {
         ...actual,
-        useTranslations: (ns: string) => (key: string) => `${ns}.${key}`,
+        useTranslations: (ns: string) => (key: string, values?: { count?: string }) =>
+            values?.count ? `${values.count} ${ns}.${key}` : `${ns}.${key}`,
         useLocale: () => 'en',
         useFormatter: () => format,
     };
@@ -122,9 +123,9 @@ describe('TaskRunsHistory', () => {
         render(<TaskRunsHistory runs={[run()]} />);
         const row = screen.getByTestId('task-run-history-row');
         expect(row.textContent).toContain('1m 12s');
-        expect(row.textContent).toContain('48.2k tok');
+        expect(row.textContent).toContain('48.2k dashboard.tasksPage.runChip.tokens');
         expect(row.textContent).toContain('±3');
-        expect(row.textContent).toContain('gate: green');
+        expect(row.textContent).toContain('dashboard.tasksPage.gateChip.green');
     });
 
     it('omits telemetry a run never produced instead of printing zeros', () => {
@@ -141,8 +142,8 @@ describe('TaskRunsHistory', () => {
             />,
         );
         const row = screen.getByTestId('task-run-history-row');
-        expect(row.textContent).not.toContain('tok');
-        expect(row.textContent).not.toContain('gate:');
+        expect(row.textContent).not.toContain('runChip.tokens');
+        expect(row.textContent).not.toContain('gateChip');
         expect(row.textContent).not.toContain('±');
     });
 });

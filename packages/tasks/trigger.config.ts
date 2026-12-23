@@ -14,6 +14,9 @@ const canRetry = process.env.TRIGGER_DEV_ENABLE_RETRIES === 'true';
  */
 const PACOTE_PACKAGE = 'pacote@^22.0.2';
 
+/** Unpacks what `pacote` downloads. Same reason, same rule for the range. */
+const TAR_PACKAGE = 'tar@^8.1.12';
+
 export default defineConfig({
     // Project ref is read from the environment so the same task bundle can be
     // deployed to either the Trigger.dev CLOUD project or our self-hosted
@@ -62,6 +65,7 @@ export default defineConfig({
             // lazily, only in dynamic mode; kept out of the bundle and
             // installed as a real package (below) like the plugins' own deps.
             'pacote',
+            'tar',
         ],
         extensions: [
             // Enable TypeScript decorator metadata for TypeORM
@@ -78,10 +82,10 @@ export default defineConfig({
             // Install plugin dependencies without modifying package.json.
             // Every first-party plugin's dependencies are collected — also
             // those a dynamic-mode image does not carry — so a plugin the
-            // worker installs at runtime (EW-693 T27; `pacote` extracts the
+            // worker installs at runtime (EW-693 T27; the installer unpacks the
             // package only, never its dependencies) finds them here.
             additionalPackages({
-                packages: [...collectPluginDependencies(), PACOTE_PACKAGE],
+                packages: [...collectPluginDependencies(), PACOTE_PACKAGE, TAR_PACKAGE],
             }),
         ],
     },

@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useTranslations } from 'next-intl';
 import { CheckCircle2, ExternalLink, Loader2, Plug, RefreshCw } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -33,6 +34,7 @@ const POLL_TIMEOUT_MS = 5 * 60 * 1000;
  * until the new account flips to ACTIVE.
  */
 export function ComposioConnectionsPanel({ callbackUrl }: ComposioConnectionsPanelProps) {
+    const t = useTranslations('dashboard.plugins.composio.connections');
     const [toolkits, setToolkits] = useState<ComposioToolkit[]>([]);
     const [accounts, setAccounts] = useState<ComposioConnectedAccount[]>([]);
     const [loading, setLoading] = useState(true);
@@ -59,18 +61,18 @@ export function ComposioConnectionsPanel({ callbackUrl }: ComposioConnectionsPan
             setAccounts(result.data);
             return result.data;
         }
-        if (!result.success) setError(result.error ?? 'Failed to load connected accounts');
+        if (!result.success) setError(result.error ?? t('loadAccountsFailed'));
         return [] as ComposioConnectedAccount[];
-    }, []);
+    }, [t]);
 
     const refreshAll = useCallback(async () => {
         setLoading(true);
         setError(null);
         const [tk, _accs] = await Promise.all([listComposioToolkits(200), refreshAccounts()]);
         if (tk.success && tk.data) setToolkits(tk.data);
-        else if (!tk.success) setError(tk.error ?? 'Failed to load toolkits');
+        else if (!tk.success) setError(tk.error ?? t('loadToolkitsFailed'));
         setLoading(false);
-    }, [refreshAccounts]);
+    }, [refreshAccounts, t]);
 
     useEffect(() => {
         void refreshAll();
@@ -110,9 +112,7 @@ export function ComposioConnectionsPanel({ callbackUrl }: ComposioConnectionsPan
         async (toolkit: ComposioToolkit) => {
             const authConfigId = (authConfigBySlug[toolkit.slug] ?? '').trim();
             if (!authConfigId) {
-                setError(
-                    `Enter the authConfig id (ac_*) for ${toolkit.slug} before connecting. Create one in the Composio dashboard.`,
-                );
+                setError(t('authConfigMissing', { toolkit: toolkit.slug }));
                 return;
             }
             setError(null);
@@ -124,7 +124,7 @@ export function ComposioConnectionsPanel({ callbackUrl }: ComposioConnectionsPan
                     ...(callbackUrl ? { callbackUrl } : {}),
                 });
                 if (!result.success || !result.data) {
-                    setError(result.error ?? 'Failed to initiate connection');
+                    setError(result.error ?? t('connectFailed'));
                     return;
                 }
                 // Security: the OAuth redirect URL is returned by the third-party Composio
@@ -134,7 +134,7 @@ export function ComposioConnectionsPanel({ callbackUrl }: ComposioConnectionsPan
                 // (legitimate OAuth URLs are always https); reject anything else.
                 const redirectUrl = result.data.redirectUrl;
                 if (!isValidRedirectUrl(redirectUrl)) {
-                    setError('Received an unsafe redirect URL from Composio. Connection aborted.');
+                    setError(t('unsafeRedirect'));
                     return;
                 }
                 window.open(redirectUrl, '_blank', 'noopener,noreferrer,width=600,height=700');
@@ -143,14 +143,14 @@ export function ComposioConnectionsPanel({ callbackUrl }: ComposioConnectionsPan
                 setConnectingSlug(null);
             }
         },
-        [authConfigBySlug, callbackUrl, startPolling],
+        [authConfigBySlug, callbackUrl, startPolling, t],
     );
 
     if (loading) {
         return (
             <div className="rounded-lg border border-border dark:border-border-dark p-6 bg-surface dark:bg-surface-dark flex items-center gap-2 text-sm text-text-muted dark:text-text-muted-dark">
                 <Loader2 className="w-4 h-4 animate-spin" />
-                Loading Composio toolkits…
+                {t('loading')}
             </div>
         );
     }
@@ -161,14 +161,14 @@ export function ComposioConnectionsPanel({ callbackUrl }: ComposioConnectionsPan
                 <div className="flex items-center gap-2">
                     <Plug className="w-4 h-4 text-text-muted dark:text-text-muted-dark" />
                     <h2 className="text-sm font-medium text-text dark:text-text-dark">
-                        Composio connections
+                        {t('title')}
                     </h2>
                 </div>
                 <Button
                     variant="ghost"
                     size="sm"
                     onClick={() => void refreshAll()}
-                    aria-label="Refresh connections"
+                    aria-label={t('refresh')}
                 >
                     <RefreshCw className="w-4 h-4" />
                 </Button>
@@ -182,7 +182,7 @@ export function ComposioConnectionsPanel({ callbackUrl }: ComposioConnectionsPan
 
             {toolkits.length === 0 ? (
                 <div className="p-6 text-sm text-text-muted dark:text-text-muted-dark">
-                    No toolkits returned. Set your Composio API key in plugin settings first.
+                    {t('empty')}
                 </div>
             ) : (
                 <ul className="divide-y divide-border dark:divide-border-dark">
@@ -207,7 +207,7 @@ export function ComposioConnectionsPanel({ callbackUrl }: ComposioConnectionsPan
                                         {isActive && (
                                             <span className="inline-flex items-center gap-1 text-xs text-success">
                                                 <CheckCircle2 className="w-3.5 h-3.5" />
-                                                Connected
+                                                {t('connected')}
                                             </span>
                                         )}
                                         {!isActive && connected.length > 0 && (
@@ -234,7 +234,7 @@ export function ComposioConnectionsPanel({ callbackUrl }: ComposioConnectionsPan
                                             }))
                                         }
                                         className="w-56 font-mono text-xs"
-                                        aria-label={`authConfigId for ${toolkit.slug}`}
+                                        aria-label={t('authConfigLabel', { toolkit: toolkit.slug })}
                                     />
                                     <Button
                                         variant="primary"
@@ -244,11 +244,11 @@ export function ComposioConnectionsPanel({ callbackUrl }: ComposioConnectionsPan
                                         loading={isConnecting || isPolling}
                                     >
                                         {isPolling ? (
-                                            'Waiting…'
+                                            t('waiting')
                                         ) : (
                                             <>
                                                 <ExternalLink className="w-3.5 h-3.5 mr-1.5" />
-                                                {isActive ? 'Reconnect' : 'Connect'}
+                                                {isActive ? t('reconnect') : t('connect')}
                                             </>
                                         )}
                                     </Button>

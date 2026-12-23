@@ -665,9 +665,11 @@ export function WorkAgentSettings({
                             maxLength={MAX_INSTRUCTION_LENGTH}
                             className="w-full rounded-lg border border-border dark:border-border-dark bg-background dark:bg-background-dark px-3 py-2 text-sm text-text dark:text-text-dark outline-none focus:ring-2 focus:ring-primary/25"
                         />
-                        <p className="text-xs text-text-muted dark:text-text-muted-dark text-right">
-                            {format.number(instruction.length)} /{' '}
-                            {format.number(MAX_INSTRUCTION_LENGTH)}
+                        <p className="text-xs text-text-muted dark:text-text-muted-dark text-end">
+                            <bdi dir="ltr">
+                                {format.number(instruction.length)} /{' '}
+                                {format.number(MAX_INSTRUCTION_LENGTH)}
+                            </bdi>
                         </p>
                         <div className="flex flex-col gap-3 @3xl/main:flex-row @3xl/main:items-center @3xl/main:justify-between">
                             <ToggleRow

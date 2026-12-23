@@ -17,6 +17,7 @@ vi.mock('next-intl/server', () => ({ getTranslations: translationsMock }));
 vi.mock('../constants', () => ({
     ALLOWED_REDIRECT_URLS: ['app.example'],
     API_URL: 'https://api.example',
+    LOCALES: ['en', 'de', 'ar'],
     ROUTES: { DASHBOARD: '/' },
     WEB_URL: 'https://app.example',
 }));
@@ -83,6 +84,34 @@ describe('serverFetch workspace scope transport', () => {
         const init = vi.mocked(fetch).mock.calls[0][1];
         expect(new Headers(init?.headers).get(API_SCOPE_HEADER)).toBe('@personal');
         expect(init).not.toHaveProperty('publicRouteScope');
+    });
+
+    it('tells the API the language of the page, so its e-mails are written in it', async () => {
+        headersMock.mockResolvedValue(
+            new Headers({ host: 'app.example', 'x-next-intl-locale': 'ar' }),
+        );
+
+        await serverFetch('/auth/login', {
+            method: 'POST',
+            body: '{}',
+            publicRouteScope: 'personal',
+        });
+
+        const init = vi.mocked(fetch).mock.calls[0][1];
+        expect(new Headers(init?.headers).get('x-ever-locale')).toBe('ar');
+    });
+
+    it('sends no language when the page names none of ours', async () => {
+        headersMock.mockResolvedValue(new Headers({ host: 'app.example' }));
+
+        await serverFetch('/auth/login', {
+            method: 'POST',
+            body: '{}',
+            publicRouteScope: 'personal',
+        });
+
+        const init = vi.mocked(fetch).mock.calls[0][1];
+        expect(new Headers(init?.headers).has('x-ever-locale')).toBe(false);
     });
 
     it.each([

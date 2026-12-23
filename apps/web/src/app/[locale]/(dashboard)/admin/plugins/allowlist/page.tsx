@@ -29,15 +29,17 @@
 
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
+import { getTranslations } from 'next-intl/server';
 import { authAPI } from '@/lib/api';
 import { pluginAllowlistAPI } from '@/lib/api/plugins';
 import { AllowlistManager } from './allowlist-manager.client';
 
 export const dynamic = 'force-dynamic';
 
-export const metadata: Metadata = {
-    title: 'Plugin allowlist',
-};
+export async function generateMetadata(): Promise<Metadata> {
+    const t = await getTranslations('dashboard.adminPluginAllowlist');
+    return { title: t('title') };
+}
 
 export default async function PluginAllowlistAdminPage() {
     // Defense-in-depth, mirroring `/admin/usage`: when the profile DTO
@@ -61,14 +63,16 @@ export default async function PluginAllowlistAdminPage() {
         notFound();
     }
 
+    const t = await getTranslations('dashboard.adminPluginAllowlist');
+
     return (
         <main className="mx-auto max-w-4xl px-4 py-8">
             <header className="mb-6">
-                <h1 className="text-2xl font-semibold">Plugin allowlist</h1>
+                <h1 className="text-2xl font-semibold">{t('title')}</h1>
                 <p className="mt-2 text-sm text-gray-600 dark:text-gray-400">
-                    Non-first-party packages permitted for runtime install (EW-693). First-party{' '}
-                    <code>@ever-works/*</code> plugins are implicitly allowed and are not listed
-                    here.
+                    {t.rich('subtitle', {
+                        code: (chunks) => <code dir="ltr">{chunks}</code>,
+                    })}
                 </p>
             </header>
 

@@ -1,0 +1,54 @@
+{
+    "signup-confirmation": {
+        "subject": "Confirme sua conta do {appName}",
+        "byline": "por {companyOwner}",
+        "heading": "Boas-vindas ao {appName}, {firstName}",
+        "headingNoName": "Boas-vindas ao {appName}",
+        "intro": "Confirme seu endereço de e-mail para começar.",
+        "button": "Confirmar endereço de e-mail",
+        "linkHelp": "Está com problemas? Copie e cole este link no navegador:",
+        "ignore": "Se você não criou uma conta, pode ignorar este e-mail.",
+        "copyright": "© {currentYear} {companyOwner} Todos os direitos reservados."
+    },
+    "forgot-password": {
+        "subject": "Redefina sua senha do {appName}",
+        "byline": "por {companyOwner}",
+        "heading": "Redefinir sua senha",
+        "intro": "Olá, {firstName}. Recebemos um pedido para redefinir a senha da sua conta do {appName}. Clique no botão abaixo para criar uma nova senha.",
+        "introNoName": "Recebemos um pedido para redefinir a senha da sua conta do {appName}. Clique no botão abaixo para criar uma nova senha.",
+        "button": "Redefinir senha",
+        "expiry": "Por segurança, este link expira em {expiresIn}.",
+        "ignore": "Não foi você que pediu? Pode ignorar este e-mail.",
+        "unchanged": "Sua senha só muda se você clicar no botão acima.",
+        "copyright": "© {currentYear} {companyOwner} Todos os direitos reservados."
+    },
+    "magic-link": {
+        "subject": "Entrar no {appName}",
+        "byline": "por {companyOwner}",
+        "heading": "Entrar no {appName}",
+        "intro": "Olá, {firstName}. Clique no botão abaixo para entrar na sua conta do {appName}. Não é preciso senha.",
+        "introNoName": "Clique no botão abaixo para entrar na sua conta do {appName}. Não é preciso senha.",
+        "button": "Entrar no {appName}",
+        "expiry": "Este link expira em {expiresIn} e só pode ser usado uma vez.",
+        "ignore": "Não foi você que pediu? Pode ignorar este e-mail.",
+        "mistake": "Alguém pode ter digitado seu endereço de e-mail por engano.",
+        "copyright": "© {currentYear} {companyOwner} Todos os direitos reservados."
+    },
+    "welcome": {
+        "subject": "Boas-vindas ao {appName}!",
+        "byline": "por {companyOwner}",
+        "heading": "Tudo pronto, {firstName}!",
+        "headingNoName": "Tudo pronto!",
+        "intro": "Sua conta está pronta. Comece a criar com IA em poucos minutos.",
+        "stepsTitle": "Comece em 3 passos simples:",
+        "step1Title": "1. Crie seu primeiro Work",
+        "step1Text": "Descreva o que você quer criar: um site, um app, um diretório e muito mais",
+        "step2Title": "2. Gere com IA",
+        "step2Text": "Use o gerador de IA para criar e organizar o conteúdo automaticamente",
+        "step3Title": "3. Publique seu Work",
+        "step3Text": "Coloque-o no ar e deixe a IA mantê-lo atualizado",
+        "button": "Criar seu primeiro Work",
+        "help": "Precisa de ajuda? Responda a este e-mail ou visite nossa central de ajuda.",
+        "copyright": "© {currentYear} {companyOwner} Todos os direitos reservados."
+    }
+}

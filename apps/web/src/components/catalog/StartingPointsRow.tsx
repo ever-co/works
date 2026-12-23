@@ -3,6 +3,7 @@ import { Globe, LayoutTemplate, Target } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
 import type { CatalogStartingPoint, CatalogStartingPointKind } from './catalog-data';
+import { TextArrow } from '@/components/ui/text-arrow';
 
 const ICONS: Record<CatalogStartingPointKind, typeof Globe> = {
     work: LayoutTemplate,
@@ -36,7 +37,9 @@ export function StartingPointsRow({ points }: { points: readonly CatalogStarting
                             <span className="text-sm tabular-nums text-text-secondary dark:text-text-secondary-dark">
                                 {point.count}
                             </span>
-                            <span className="text-xs text-primary">{t('browse')} →</span>
+                            <span className="text-xs text-primary">
+                                {t('browse')} <TextArrow />
+                            </span>
                         </Link>
                     </li>
                 );

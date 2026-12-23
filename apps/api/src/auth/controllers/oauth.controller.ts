@@ -29,6 +29,7 @@ import { OAuthStateService } from '../services/oauth-state.service';
 import { AUTH_PROVIDER } from '../providers/auth-provider.constants';
 import { AuthProvider } from '../providers/auth-provider.abstract';
 import { trustedClientIp } from '../../config/trust-proxy';
+import { readRequestLocale } from '../utils/request-locale';
 import { ActivityLogService } from '@ever-works/agent/activity-log';
 import { ActivityActionType, ActivityStatus } from '@ever-works/agent/entities';
 
@@ -124,7 +125,12 @@ export class OAuthController {
         // Express's `trust proxy` view of the caller, never the client-written left-most
         // `X-Forwarded-For` entry: it is bound to the session (H-04) and kept in the log.
         const ipAddress = trustedClientIp(req);
-        const user = await this.socialAuthService.authenticate(providerId, code);
+        const user = await this.socialAuthService.authenticate(
+            providerId,
+            code,
+            undefined,
+            readRequestLocale(req.headers),
+        );
         // H-04: bind the OAuth-issued session to the requesting client.
         const result = await this.authProvider.issueSession(user.id, {
             ipAddress: typeof ipAddress === 'string' ? ipAddress : null,

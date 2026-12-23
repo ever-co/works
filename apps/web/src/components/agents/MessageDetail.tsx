@@ -1,6 +1,7 @@
 import { useTranslations } from 'next-intl';
 import type { EmailMessageDetail } from '@/lib/api/email-addresses';
 import { ShowDateTime } from '@/components/ui/show-datetime';
+import { TextArrow } from '@/components/ui/text-arrow';
 
 interface Props {
     agentId: string;
@@ -18,7 +19,7 @@ export function MessageDetail({ agentId, message }: Props) {
     return (
         <div className="space-y-4">
             <a href={`/agents/${agentId}/inbox`} className="text-sm text-muted-foreground">
-                ← {t('back')}
+                <TextArrow to="back" /> {t('back')}
             </a>
 
             <header className="space-y-1 border-b pb-4">

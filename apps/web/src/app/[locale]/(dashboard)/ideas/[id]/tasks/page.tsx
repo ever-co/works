@@ -1,11 +1,15 @@
 import type { Metadata } from 'next';
+import { getTranslations } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { tasksAPI } from '@/lib/api/tasks';
 import { workProposalsAPI } from '@/lib/api/work-proposals';
 import { ApiResponseError } from '@/lib/api/server-api';
 import { TasksScopedSection } from '@/components/tasks/TasksScopedSection';
 
-export const metadata: Metadata = { title: 'Tasks' };
+export async function generateMetadata(): Promise<Metadata> {
+    const t = await getTranslations('dashboard.tasksPage');
+    return { title: t('title') };
+}
 
 /**
  * Tasks feature — Phase 14.5 partial. Tasks tab under

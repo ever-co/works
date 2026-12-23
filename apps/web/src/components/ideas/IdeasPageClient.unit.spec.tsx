@@ -2,7 +2,10 @@ import { describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
 
 vi.mock('next-intl', () => ({
-    useTranslations: () => (key: string) => key,
+    useTranslations: (namespace: string) => (key: string, values?: Record<string, number>) => {
+        const withNumbers = namespace === 'common.pagination' && values;
+        return withNumbers ? `${key} ${Object.values(values).join('-')}` : key;
+    },
 }));
 
 vi.mock('@/i18n/navigation', () => ({
@@ -153,7 +156,7 @@ describe('IdeasPageClient (Phase 5 PR N)', () => {
 
     it('renders a load error instead of masking it as an empty state', () => {
         render(<IdeasPageClient initialIdeas={[]} loadError="API unavailable" />);
-        expect(screen.getByRole('alert').textContent).toContain('Could not load Ideas.');
+        expect(screen.getByRole('alert').textContent).toContain('loadFailed');
         expect(screen.getByRole('alert').textContent).toContain('API unavailable');
         expect(screen.queryByText('empty.title')).toBeNull();
     });
@@ -172,7 +175,7 @@ describe('IdeasPageClient (Phase 5 PR N)', () => {
             />,
         );
         const links = Array.from(document.querySelectorAll('a')).map((a) => a.getAttribute('href'));
-        expect(screen.getByText('Showing 25-25')).toBeTruthy();
+        expect(screen.getByText('showing 25-25')).toBeTruthy();
         expect(links).toContain('/ideas?offset=0');
         expect(links).toContain('/ideas?offset=48');
     });

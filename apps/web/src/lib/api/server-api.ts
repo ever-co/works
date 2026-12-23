@@ -14,6 +14,7 @@ import type { ActiveScopeResponse } from '@ever-works/contracts/api';
 import { demoErrorKey, demoErrorValues } from '../demo/demo-errors';
 import { getDemoConfig } from '../feature-flags/demo';
 import { accountRequiredKey } from '../anonymous/account-required';
+import { PAGE_LOCALE_HEADER, pageLocaleOf } from './page-locale';
 
 export class ApiResponseError extends Error {
     constructor(
@@ -124,6 +125,7 @@ export async function serverFetch<T>(
             ? { kind: 'personal' as const }
             : parseWorkspaceSelector(requestHeaders.get(BROWSER_WORKSPACE_SCOPE_HEADER));
     const frontendUrl = await getFrontendUrl();
+    const pageLocale = pageLocaleOf(requestHeaders);
     const t = await getTranslations('api.errors');
 
     const doFetch = async (authToken?: string) => {
@@ -132,6 +134,9 @@ export async function serverFetch<T>(
         reqHeaders.set('X-Frontend-URL', frontendUrl);
         reqHeaders.delete(BROWSER_WORKSPACE_SCOPE_HEADER);
         reqHeaders.set(API_SCOPE_HEADER, toApiScopeHeader(selectedScope));
+        if (pageLocale) {
+            reqHeaders.set(PAGE_LOCALE_HEADER, pageLocale);
+        }
 
         if (authToken) {
             reqHeaders.set('Authorization', `Bearer ${authToken}`);

@@ -12,6 +12,7 @@ import {
 import { toast } from 'sonner';
 import { useLocale, useTranslations } from 'next-intl';
 import { cn } from '@/lib/utils/cn';
+import { formatMoneyCents } from '@/lib/utils/money';
 import { createBudget, updateBudget, deleteBudget } from '@/app/actions/dashboard/budgets';
 import { formatPeriodMonth } from '@/lib/api/credits.shared';
 import type { UsageSummary, WorkBudget, PerPluginSpend } from '@/lib/api/types-only';
@@ -26,14 +27,6 @@ interface BudgetsUsageClientProps {
     initialSummary: UsageSummary | null;
     initialBudgets: WorkBudget[];
     availablePlugins: BudgetEligiblePlugin[];
-}
-
-function formatCents(cents: number, currency: string): string {
-    return new Intl.NumberFormat('en-US', {
-        style: 'currency',
-        currency: currency.toUpperCase(),
-        maximumFractionDigits: 2,
-    }).format(cents / 100);
 }
 
 function dollarsToCents(input: string): number | null {
@@ -171,7 +164,7 @@ export function BudgetsUsageClient({
                         <p className="text-xs text-text-muted dark:text-text-muted-dark">
                             {t('periodLabel', {
                                 period: periodLabel,
-                                spent: formatCents(totalSpendCents, currency),
+                                spent: formatMoneyCents(totalSpendCents, currency, locale),
                             })}
                         </p>
                     </div>
@@ -310,7 +303,7 @@ export function BudgetsUsageClient({
                                                 {row.units.toLocaleString(locale)}
                                             </td>
                                             <td className="py-2 text-right text-text dark:text-text-dark">
-                                                {formatCents(row.costCents, currency)}
+                                                {formatMoneyCents(row.costCents, currency, locale)}
                                             </td>
                                         </tr>
                                     ))}
@@ -349,6 +342,7 @@ function GlobalCapForm({
     onDelete,
 }: GlobalCapFormProps) {
     const tGlobal = useTranslations('dashboard.workDetail.settings.budgets.globalCap');
+    const locale = useLocale();
     const [capInput, setCapInput] = useState(
         existing ? (existing.monthlyCapCents / 100).toFixed(2) : '',
     );
@@ -434,8 +428,8 @@ function GlobalCapForm({
                     <div className="flex items-center justify-between text-xs">
                         <span className="text-text-muted dark:text-text-muted-dark">
                             {tGlobal('rowSpend', {
-                                spent: formatCents(spendCents, currency),
-                                cap: formatCents(existing.monthlyCapCents, currency),
+                                spent: formatMoneyCents(spendCents, currency, locale),
+                                cap: formatMoneyCents(existing.monthlyCapCents, currency, locale),
                                 percent,
                             })}
                             {existing.allowOverage ? tGlobal('overageSuffix') : ''}
@@ -485,6 +479,7 @@ function PluginBudgetRow({
     onDelete,
 }: PluginBudgetRowProps) {
     const tPlugin = useTranslations('dashboard.workDetail.settings.budgets.pluginCaps');
+    const locale = useLocale();
     const [capInput, setCapInput] = useState((budget.monthlyCapCents / 100).toFixed(2));
     const [allowOverage, setAllowOverage] = useState(budget.allowOverage);
     const [error, setError] = useState<string | null>(null);
@@ -514,8 +509,8 @@ function PluginBudgetRow({
                 <p className="text-sm text-text dark:text-text-dark truncate">{budget.pluginId}</p>
                 <p className="text-xs text-text-muted dark:text-text-muted-dark">
                     {tPlugin('rowSpend', {
-                        spent: formatCents(spendCents, currency),
-                        cap: formatCents(budget.monthlyCapCents, currency),
+                        spent: formatMoneyCents(spendCents, currency, locale),
+                        cap: formatMoneyCents(budget.monthlyCapCents, currency, locale),
                         percent,
                     })}
                     {budget.allowOverage ? tPlugin('overageSuffix') : ''}

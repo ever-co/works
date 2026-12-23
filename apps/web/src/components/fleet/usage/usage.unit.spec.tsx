@@ -9,6 +9,7 @@ import { computerUsageLineState, sessionCostChipModel, usageAge, usageMoney } fr
 
 // The real English messages, so the payer sentence is asserted VERBATIM (FR-9, ACC-FL20-07).
 vi.mock('next-intl', () => ({
+    useLocale: () => 'en',
     useTranslations: (namespace: string) => (key: string, vars?: Record<string, unknown>) => {
         let node: unknown = en;
         for (const part of `${namespace}.${key}`.split('.'))
@@ -104,22 +105,25 @@ describe('RunReceiptFleetCostLine', () => {
 
 describe('usage.shared', () => {
     it('never formats a missing figure as $0.00', () => {
-        expect(usageMoney(null)).toBeNull();
-        expect(usageMoney(0)).toBe('$0.00');
-        expect(usageMoney(0.4)).toBe('<$0.01');
-        expect(sessionCostChipModel({ costCents: null, tokens: null })).toBeNull();
+        expect(usageMoney(null, 'en')).toBeNull();
+        expect(usageMoney(0, 'en')).toBe('$0.00');
+        expect(usageMoney(0.4, 'en')).toBe('<$0.01');
+        expect(usageMoney(0.4, 'de')).toBe('<0,01\u00a0$');
+        expect(usageMoney(4_120, 'de')).toBe('41,20\u00a0$');
+        expect(sessionCostChipModel({ costCents: null, tokens: null }, 'en')).toBeNull();
     });
 
     it('reads the scan age and the three Overview states', () => {
         const now = Date.parse('2026-10-21T12:00:00.000Z');
         expect(usageAge('2026-10-21T11:56:00.000Z', now)).toBe('4 min');
         expect(usageAge('2026-10-19T12:00:00.000Z', now)).toBe('2 d');
-        expect(computerUsageLineState(null, null, now)).toEqual({ kind: 'unsupported' });
+        expect(computerUsageLineState(null, null, now, 'en')).toEqual({ kind: 'unsupported' });
         expect(
             computerUsageLineState(
                 { state: 'off', online: true, lastScanAt: null, backlogPct: null, hint: 'x' },
                 null,
                 now,
+                'en',
             ),
         ).toEqual({ kind: 'off' });
         expect(
@@ -133,6 +137,7 @@ describe('usage.shared', () => {
                 },
                 2210,
                 now,
+                'en',
             ),
         ).toEqual({ kind: 'on', cost: '$22.10', age: '4 min', online: false, scannedPct: 42 });
     });

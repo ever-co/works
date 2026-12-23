@@ -324,7 +324,7 @@ export function TiptapEditor({
                     savedAt={autosave.savedAt}
                     labels={{
                         saving: t('workbench.editor.saving'),
-                        saved: t('workbench.editor.savedAt'),
+                        saved: (seconds) => t('workbench.editor.savedAt', { seconds }),
                     }}
                 />
             </div>
@@ -384,7 +384,7 @@ function readMarkdown(editor: Editor): string | undefined {
 interface StatusIndicatorProps {
     status: SaveStatus;
     savedAt: number | null;
-    labels: { saving: string; saved: string };
+    labels: { saving: string; saved: (seconds: number) => string };
 }
 
 function StatusIndicator({ status, savedAt, labels }: StatusIndicatorProps) {
@@ -416,7 +416,7 @@ function StatusIndicator({ status, savedAt, labels }: StatusIndicatorProps) {
                 data-status="saved"
                 className="text-xs text-emerald-700 dark:text-emerald-300"
             >
-                {labels.saved.replace('{seconds}', String(seconds))}
+                {labels.saved(seconds)}
             </span>
         );
     }

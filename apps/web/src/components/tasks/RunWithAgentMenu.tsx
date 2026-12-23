@@ -16,7 +16,7 @@ import {
     RUN_NO_AGENT,
     type RunCandidateAgent,
 } from '@/lib/api/tasks.shared';
-import { isRunRefused, runRefusalText } from './run-refusal';
+import { isRunRefused, runRefusalKey, runRefusalText } from './run-refusal';
 
 /**
  * Board dispatch (kanban M3) — the "Run" affordance and its agent picker.
@@ -131,6 +131,11 @@ export function RunWithAgentMenu({
                     // permission, App changes paused): say why, never "Run started".
                     setOpen(false);
                     setTone('error');
+                    const refusalKey = runRefusalKey(result.run.error);
+                    if (refusalKey) {
+                        setMessage(t(`refusals.${refusalKey}`));
+                        return;
+                    }
                     setMessage(runRefusalText(result.run.error, t('refusedFallback')));
                     return;
                 }

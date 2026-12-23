@@ -17,10 +17,19 @@ import { readLocaleBundle } from './locale-messages';
 const JOINED_PAIR = /\{\w+\}(\s*[/\-\u2010-\u2013]\s*)\{\w+\}/g;
 const KEPT_TOGETHER = '/';
 
+/** A range written with digits, "(1–5)". */
+const DIGIT_RANGE = /\d\s*[\-\u2010-\u2013]\s*\d/;
+/** Names with a dash of their own. A Latin word stands before the digits, which keeps them in order. */
+const NAMES_WITH_A_DASH = /ISO 3166-1|x86-64/g;
+
 function pairsReadBackwards(message: string): string[] {
     return [...message.matchAll(JOINED_PAIR)]
         .filter((match) => match[1] !== KEPT_TOGETHER)
         .map((match) => match[0]);
+}
+
+function hasBackwardRange(message: string): boolean {
+    return DIGIT_RANGE.test(message.replace(NAMES_WITH_A_DASH, ''));
 }
 
 function messagesWithBackwardPairs(node: AbstractIntlMessages, prefix = ''): string[] {
@@ -29,7 +38,8 @@ function messagesWithBackwardPairs(node: AbstractIntlMessages, prefix = ''): str
         if (typeof value !== 'string') {
             return messagesWithBackwardPairs(value, path);
         }
-        if (pairsReadBackwards(value).length === 0) {
+        const readsInOrder = pairsReadBackwards(value).length === 0 && !hasBackwardRange(value);
+        if (readsInOrder) {
             return [];
         }
         return [`${path}: ${value}`];
@@ -43,7 +53,7 @@ function messagesWithBackwardPairs(node: AbstractIntlMessages, prefix = ''): str
  */
 // Vitest's root is `apps/web` (see vitest.config.ts).
 const SOURCE_DIR = resolve(process.cwd(), 'src');
-const MARKUP_PAIR = /\{[^{}\n]+\}[ \t]+\/[ \t]+\{[^{}\n]+\}/g;
+const MARKUP_PAIR = /\{[^{}\n]+\}[ \t]+\/(?:[ \t]+|\{' '\}\s+)\{[^{}\n]+\}/g;
 const LEFT_TO_RIGHT_OPEN = '<bdi dir="ltr">';
 const LEFT_TO_RIGHT_CLOSE = '</bdi>';
 
@@ -101,6 +111,13 @@ describe('number pairs in right-to-left locales', () => {
         expect(pairsReadBackwards('{name} — {steps}')).toEqual([]);
     });
 
+    it('reads a dash between two digits as backwards, except inside a name', () => {
+        expect(hasBackwardRange('الحد الأقصى (1–5)')).toBe(true);
+        expect(hasBackwardRange('עד (10 - 3600)')).toBe(true);
+        expect(hasBackwardRange('الحد الأقصى (1 إلى 5)')).toBe(false);
+        expect(hasBackwardRange('البلد (ISO 3166-1)')).toBe(false);
+    });
+
     it.each([...RTL_LOCALES])('%s keeps every pair of values in reading order', (locale) => {
         expect(messagesWithBackwardPairs(readLocaleBundle(locale))).toEqual([]);
     });
@@ -108,6 +125,9 @@ describe('number pairs in right-to-left locales', () => {
     it('finds a markup pair only outside a left-to-right isolate', () => {
         expect(pairsOutsideIsolate('<span>{done} / {total}</span>')).toEqual(['{done} / {total}']);
         expect(pairsOutsideIsolate('<bdi dir="ltr">{done} / {total}</bdi>')).toEqual([]);
+        expect(pairsOutsideIsolate("<p>{done} /{' '}\n{total}</p>")).toEqual([
+            "{done} /{' '}\n{total}",
+        ]);
         expect(pairsOutsideIsolate('<span>{owner}/{repo}</span>')).toEqual([]);
         expect(pairsOutsideIsolate(' * `{count} / {max}` in a comment')).toEqual([]);
         expect(pairsOutsideIsolate('{/* {count} / {max} */}')).toEqual([]);

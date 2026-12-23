@@ -89,9 +89,11 @@ export function WorkflowRunTrace({ run, graph }: { run: WorkflowRunDetail; graph
                         {t('edgesTraversed')}
                     </h3>
                     <p className="text-sm font-mono break-words">
-                        {(trace?.traversedEdges ?? []).length > 0
-                            ? trace?.traversedEdges.join(' → ')
-                            : t('none')}
+                        {(trace?.traversedEdges ?? []).length > 0 ? (
+                            <bdi dir="ltr">{trace?.traversedEdges.join(' → ')}</bdi>
+                        ) : (
+                            t('none')
+                        )}
                     </p>
                 </div>
                 <div>

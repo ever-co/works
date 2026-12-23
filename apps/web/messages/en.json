@@ -1661,7 +1661,8 @@
                 "ideas": "Ideas",
                 "works": "Works",
                 "sites": "Sites"
-            }
+            },
+            "add": "Add"
         },
         "agentsPreview": {
             "title": "Agents",
@@ -1785,7 +1786,8 @@
             },
             "menu": {
                 "chat": "Chat about it"
-            }
+            },
+            "loadFailed": "Could not load Missions."
         },
         "memoryPage": {
             "files": {
@@ -1916,7 +1918,8 @@
                 "open": "Open",
                 "subtitle": "What your agents remember from their runs — separate from uploaded documents.",
                 "title": "Agent Memory",
-                "unavailable": "No agent-memory provider is enabled."
+                "unavailable": "No agent-memory provider is enabled.",
+                "unavailableHint": "To use one, enable an agent-memory plugin on the {plugins} page."
             },
             "review": {
                 "accept": "Accept",
@@ -3107,7 +3110,14 @@
                 "confirmBody": "{title} will be removed from this list. The Task itself is kept and can be added back later.",
                 "confirmCancel": "Cancel",
                 "confirmSubmit": "Remove",
-                "confirmPending": "Removing…"
+                "confirmPending": "Removing…",
+                "columns": {
+                    "slug": "Slug",
+                    "title": "Title",
+                    "status": "Status",
+                    "priority": "Priority",
+                    "updated": "Updated"
+                }
             },
             "runChip": {
                 "queued": "Queued",
@@ -3529,7 +3539,38 @@
                 "section": "Activity",
                 "empty": "No activity recorded for this Task yet.",
                 "viewRuns": "View runs",
-                "truncated": "Showing {shown} of {total} entries"
+                "truncated": "Showing {shown} of {total} entries",
+                "rows": {
+                    "created": "Created",
+                    "deleted": "Deleted",
+                    "edited": "Edited",
+                    "changed": "Changed: {fields}",
+                    "fields": {
+                        "title": "title",
+                        "description": "description",
+                        "priority": "priority",
+                        "labels": "labels",
+                        "parentTaskId": "parent Task",
+                        "requireAllApprovers": "approval rule",
+                        "estimateMinutes": "estimate",
+                        "dueAt": "due date",
+                        "startAt": "start date"
+                    },
+                    "scheduled": "Run scheduled for {time}",
+                    "unscheduled": "Scheduled run removed",
+                    "moved": "Moved from {from} to {to}",
+                    "runStarted": "Run started with an Agent",
+                    "runWaiting": "Run with an Agent waiting to start",
+                    "runNotStarted": "Run with an Agent did not start",
+                    "assigneeAdded": "Assignee added",
+                    "assigneeRemoved": "Assignee removed",
+                    "blockerAdded": "Blocked by another Task",
+                    "blockerRemoved": "No longer blocked by another Task",
+                    "instanceCreated": "Occurrence started now",
+                    "commented": "Comment added",
+                    "line": "<task>{name}</task>: {what}",
+                    "unnamedTask": "A Task"
+                }
             },
             "templates": {
                 "workflowsSection": "My workflows",
@@ -3690,7 +3731,20 @@
                 "pickAgent": "Pick which Agent should run this Task.",
                 "alreadyInFlight": "A run is already in flight for this Agent.",
                 "runFailed": "Run failed.",
-                "refusedFallback": "The run did not start."
+                "refusedFallback": "The run did not start.",
+                "refusals": {
+                    "jobRuntimeNotConfigured": "The run did not start: no background job runtime is configured on this installation. Set one up, then run the Task again.",
+                    "agentNotFound": "The run did not start: this Agent could not be found. Choose another one.",
+                    "appChangesPaused": "Changes to apps are paused by the operator. Your Tasks and history are kept; try again once changes are resumed.",
+                    "noCommitPermission": "This Agent can't commit, and changes to an app always go through a branch.",
+                    "noIsolatedRuntime": "This app's code can only run on one of your machines or in an isolated sandbox, and none is set up.",
+                    "noEligibleMachine": "None of your machines can take this app change right now: none has what it needs. Set one up, or run this Task in an isolated sandbox.",
+                    "missionAgentCannotOpenPullRequests": "This Task belongs to a Mission and its Work is a repository. It runs only with an Agent that may commit and open pull requests.",
+                    "missionTaskIsolationOff": "This Task belongs to a Mission and its Work is a repository. It runs only while the Work's Task isolation is on.",
+                    "missionAgentsMayMerge": "The merge policy of this Work lets Agents merge their own pull requests, and the Mission does not allow that. Its Tasks are not started.",
+                    "missionWorkUnreadable": "The Work of this Task could not be read, so nothing was started. Try again.",
+                    "containmentDowngrade": "This machine runs app changes without an isolated home. Allow it once, or run this Task in an isolated sandbox."
+                }
             },
             "deliveryPosts": {
                 "runStarted": "Run started.",
@@ -3719,7 +3773,53 @@
                 "answerRecorded": "Recorded as your answer to the question, but it did not reach a run. Resume the run to continue.",
                 "answerRoutingFailed": "Saved, but it could not be sent to the run as the answer to the question. Check the question in the Inbox and answer there if it is still open.",
                 "answerTooLong": "Saved, but not sent as the answer to the question: it is longer than {limit} characters. Shorten it and send it again, or answer in the Inbox."
-            }
+            },
+            "changesSheet": {
+                "title": "Changes",
+                "files": "{count, plural, one {1 file} other {# files}}",
+                "label": "Task changes",
+                "loading": "Loading the diff…",
+                "patchOmitted": "Patch omitted — the response reached its size budget.",
+                "cappedLink": "This preview is capped. <link>Open the full diff on the pull request</link>.",
+                "capped": "This preview is capped. Open the branch on your git provider for the full diff.",
+                "empty": "No file changes on this branch yet.",
+                "errors": {
+                    "notFound": "This Task has no branch or pull request to diff yet.",
+                    "providerUnavailable": "The connected git provider cannot supply a diff. Connect a provider that supports it, or open the pull request directly.",
+                    "failed": "The diff could not be loaded. Try again in a moment."
+                }
+            },
+            "runHistory": {
+                "title": "Runs",
+                "pages": "Run history pages",
+                "range": "Runs {from}–{to}",
+                "viewLogs": "View logs"
+            },
+            "prPill": {
+                "title": "Pull request #{number} — {state}",
+                "notFoundLong": "not found by the git provider (deleted, or no longer visible to the connection)",
+                "blocked": "blocked by an App Work's change guard, do not merge it as it stands",
+                "states": {
+                    "open": "open",
+                    "draft": "draft",
+                    "merged": "merged",
+                    "closed": "closed",
+                    "notFound": "not found"
+                },
+                "refused": "refused",
+                "checks": {
+                    "passing": "checks passing",
+                    "failing": "checks failing",
+                    "pending": "checks running",
+                    "unknown": "no checks reported"
+                },
+                "failingChecks": "Failing: {names}"
+            },
+            "templatesPage": {
+                "title": "Task templates",
+                "description": "Pre-built Task shapes — bug triage, weekly review, release checklist — with status / labels / sub-tasks already wired up."
+            },
+            "taskTitle": "Task"
         },
         "skillsPage": {
             "title": "Skills",
@@ -3852,7 +3952,19 @@
                         "config": "Config",
                         "asset": "Asset"
                     }
-                }
+                },
+                "danger": {
+                    "title": "Danger zone",
+                    "cancel": "Cancel",
+                    "body": "Deleting a Skill removes it permanently. Bindings cascade automatically.",
+                    "confirm": "Confirm delete",
+                    "delete": "Delete this Skill",
+                    "failed": "Delete failed"
+                },
+                "saveFailed": "Save failed",
+                "targetRequired": "Choose a target first.",
+                "bindFailed": "Bind failed",
+                "unbindFailed": "Unbind failed"
             },
             "newPage": {
                 "title": "New Skill",
@@ -3995,6 +4107,12 @@
                 "provenanceCatalogLong": "Installed from the catalogue as “{slug}”, version {version}.",
                 "provenanceCapturedLong": "Drafted from a run.",
                 "openRun": "Open that run"
+            },
+            "skillTitle": "Skill",
+            "slashCommands": "Skill slash commands",
+            "templatesPage": {
+                "title": "Skill templates",
+                "description": "Reusable Skill bodies — conventions, references, style guides — your Agents can pull in via bindings."
             }
         },
         "templatesPage": {
@@ -4327,7 +4445,8 @@
                 "description": "Full Fork: copies metadata + non-dismissed Ideas (as Pending). Works are NOT cloned — they remain attached to the source.",
                 "titleLabel": "Title for the new Mission (optional)",
                 "cancel": "Cancel",
-                "confirm": "Clone Mission"
+                "confirm": "Clone Mission",
+                "copyOf": "Copy of {title}"
             },
             "completeDialog": {
                 "title": "Complete this Mission",
@@ -4371,7 +4490,8 @@
                     "tasks-filed": "Tasks filed on the Mission’s App or Repository Works.",
                     "no-tasks": "Nothing new to file on the Mission’s App or Repository Works.",
                     "spawned-and-tasks-filed": "New Ideas spawned and Tasks filed on the Mission’s App or Repository Works."
-                }
+                },
+                "runNowStatus": "Run now: {status}"
             },
             "goals": {
                 "title": "Goals",
@@ -4440,6 +4560,13 @@
                 "neverRan": "Never ran",
                 "viaStandingTasks": "Standing tasks on {name}",
                 "viaStandingTasksUnnamed": "Standing tasks on an attached Work"
+            },
+            "agentsTab": {
+                "title": "Agents",
+                "newAgent": "New Agent",
+                "pageTitle": "Agents — Mission",
+                "subtitle": "Agents scoped to this Mission.",
+                "empty": "No Agents scoped to this Mission yet."
             }
         },
         "ideasPage": {
@@ -4661,7 +4788,8 @@
                     "deleted": "Idea deleted",
                     "actionError": "Couldn't complete that action. Please try again."
                 }
-            }
+            },
+            "loadFailed": "Could not load Ideas."
         },
         "header": {
             "welcome": "Welcome back, {username}!",
@@ -5972,10 +6100,31 @@
                 "content-extractor": "Content Processors",
                 "data-source": "Data Sources",
                 "git-provider": "Git Providers",
-                "pipeline": "Pipeline"
+                "pipeline": "Pipeline",
+                "form": "Forms",
+                "integration": "Integrations",
+                "utility": "Utilities",
+                "theme": "Themes",
+                "storage": "Storage",
+                "database": "Databases",
+                "email-provider": "Email Providers",
+                "notification-channel": "Notification Channels",
+                "connector": "Connectors",
+                "vector-store": "Vector Stores",
+                "dns": "DNS Providers",
+                "secret-store-resolver": "Secret Stores",
+                "job-runtime": "Job Runtimes",
+                "memory": "Memory Frameworks",
+                "rag": "RAG Pipelines",
+                "metrics": "Metrics",
+                "app-dependency": "App Dependencies",
+                "build": "Builds",
+                "identity": "Identity Providers",
+                "machine-provider": "Machine Providers"
             },
             "plugins": {
                 "configure": "Configure",
+                "configureCategory": "Configure {category}",
                 "noPluginsInCategory": "No plugins in this category",
                 "requiredSettingsMissing": "Required settings not configured",
                 "backToCategory": "Back to {category}",
@@ -6227,6 +6376,7 @@
                     },
                     "rotate": {
                         "action": "Rotate",
+                        "actionFor": "Rotate {name}",
                         "title": "Rotate integration key",
                         "description": "A new secret replaces the current one for \"{name}\". The current secret keeps working for the grace period, so you can update the other system without downtime.",
                         "graceLabel": "Grace period",
@@ -6246,7 +6396,8 @@
                         "title": "Revoke integration key",
                         "description": "Revoke \"{name}\"? Every system using it is disconnected immediately. This cannot be undone.",
                         "cancel": "Cancel",
-                        "confirm": "Revoke"
+                        "confirm": "Revoke",
+                        "confirmFor": "Revoke {name}"
                     },
                     "messages": {
                         "nameRequired": "Please enter a name for the key",
@@ -8686,6 +8837,18 @@
                         "network": "Check the deployed site URL and network reachability.",
                         "parse_error": "Redeploy the directory site so it returns the expected activity payload."
                     }
+                },
+                "sync": {
+                    "success": "Sync complete",
+                    "skipped": "Sync skipped",
+                    "failed": "Sync failed",
+                    "source": {
+                        "webhook": "webhook",
+                        "poll": "poll",
+                        "manual": "manual"
+                    },
+                    "files": "{count, plural, one {# file} other {# files}}",
+                    "reason": "Reason: <code>{reason}</code>"
                 },
                 "entry": {
                     "itemsSummary": "{added, plural, =0 {} one {# added} other {# added}} {updated, plural, =0 {} one {# updated} other {# updated}}"
@@ -12871,6 +13034,7 @@
                 "connected": "Connected",
                 "connecting": "Connecting...",
                 "connect": "Connect",
+                "connectProvider": "Connect {provider}",
                 "connectError": "Failed to connect",
                 "managed": {
                     "title": "Ever Works Git",
@@ -14050,6 +14214,37 @@
                 "savedSuccess": "Saved organization access.",
                 "saveFailed": "Save failed.",
                 "removeLabel": "Remove {login}"
+            },
+            "composio": {
+                "connections": {
+                    "connected": "Connected",
+                    "connect": "Connect",
+                    "reconnect": "Reconnect",
+                    "title": "Composio connections",
+                    "refresh": "Refresh connections",
+                    "loading": "Loading Composio toolkits…",
+                    "loadAccountsFailed": "Failed to load connected accounts",
+                    "loadToolkitsFailed": "Failed to load toolkits",
+                    "authConfigMissing": "Enter the authConfig id (ac_*) for {toolkit} before connecting. Create one in the Composio dashboard.",
+                    "connectFailed": "Failed to initiate connection",
+                    "unsafeRedirect": "Received an unsafe redirect URL from Composio. Connection aborted.",
+                    "empty": "No toolkits returned. Set your Composio API key in plugin settings first.",
+                    "authConfigLabel": "authConfigId for {toolkit}",
+                    "waiting": "Waiting…"
+                },
+                "triggers": {
+                    "enabled": "Enabled",
+                    "disabled": "Disabled",
+                    "title": "Composio triggers",
+                    "refresh": "Refresh triggers",
+                    "loading": "Loading Composio triggers…",
+                    "loadFailed": "Failed to load triggers",
+                    "deleteFailed": "Failed to delete trigger",
+                    "empty": "No triggers yet. Create one via <code>POST /api/plugins/composio/triggers</code> — UI is coming in a follow-up.",
+                    "deliveries": "Deliveries: {received} received, {rejected} rejected",
+                    "lastFired": "last fired {date}",
+                    "delete": "Delete trigger {name}"
+                }
             }
         },
         "templates": {
@@ -15086,6 +15281,24 @@
                 "contributingGuide": "Contributing guide"
             },
             "opensInNewTab": "(opens in a new tab)"
+        },
+        "adminPluginAllowlist": {
+            "package": "Package",
+            "source": "Source",
+            "saving": "Saving…",
+            "enabled": "Enabled",
+            "disabled": "Disabled",
+            "actions": "Actions",
+            "remove": "Remove",
+            "title": "Plugin allowlist",
+            "subtitle": "Non-first-party packages permitted for runtime install (EW-693). First-party <code>@ever-works/*</code> plugins are implicitly allowed and are not listed here.",
+            "addTitle": "Add package",
+            "packageName": "Package name",
+            "versionRange": "Version range",
+            "submit": "Add to allowlist",
+            "required": "Package name and version range are required.",
+            "empty": "No allowlist entries yet. Add a package above.",
+            "confirmRemove": "Remove \"{name}\" from the allowlist?"
         }
     },
     "anonymousAccount": {
@@ -15647,6 +15860,19 @@
             "descriptionTooLong": "Keep the description to {max} characters or fewer.",
             "saveError": "The changes could not be saved. Try again.",
             "discardConfirm": "Discard your unsaved changes?"
+        },
+        "pagination": {
+            "emptyPage": "No results on this page",
+            "previous": "Previous",
+            "next": "Next",
+            "showing": "Showing {from}-{to}"
+        },
+        "comingSoon": "Coming soon",
+        "soon": "Soon",
+        "promptChips": {
+            "pick": "Pick a kind",
+            "previous": "Show previous chips",
+            "next": "Show next chips"
         }
     },
     "organizations": {

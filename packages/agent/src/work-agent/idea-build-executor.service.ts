@@ -18,6 +18,7 @@ import {
     type UpdateItemsGeneratorOptions,
 } from '../services/work-generation.service';
 import { slugifyText } from '../utils/text.utils';
+import { withoutNulCharacters } from '../utils/sanitize.util';
 import { IdeaBuildChoicesService } from './idea-build-choices.service';
 import { WorkAgentService } from './work-agent.service';
 
@@ -556,7 +557,9 @@ export class IdeaBuildExecutorService {
     ): Promise<void> {
         goal.status = status;
         if (error) {
-            goal.approvalSummary = error;
+            // The text carries the failure's own message, which PostgreSQL
+            // refuses when it holds a NUL character.
+            goal.approvalSummary = withoutNulCharacters(error);
         }
         await this.goals.save(goal);
     }

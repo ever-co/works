@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { Coins } from 'lucide-react';
 import type { FleetLinkError, FleetUsageView } from '@ever-works/contracts';
 import { getFleetUsageAction } from '@/app/actions/fleet/usage';
@@ -23,6 +23,7 @@ type Loaded = { nodeId: string; view: FleetUsageView | null; error: FleetLinkErr
  */
 export default function ComputerOverviewUsageLine({ nodes }: FleetOverviewBlockProps) {
     const t = useTranslations('fleet.usage.overview');
+    const locale = useLocale();
     const node = nodes.length === 1 ? nodes[0] : null;
     const nodeId = node?.id ?? null;
     const [loaded, setLoaded] = useState<Loaded | null>(null);
@@ -77,6 +78,7 @@ export default function ComputerOverviewUsageLine({ nodes }: FleetOverviewBlockP
             line?.scan ?? null,
             current.view.totals.costCents,
             Date.now(),
+            locale,
         );
         if (state.kind === 'off')
             body = <span>{line?.scan.hint ?? t('off', { computer: node.name })}</span>;

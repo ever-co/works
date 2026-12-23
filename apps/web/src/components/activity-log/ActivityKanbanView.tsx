@@ -16,6 +16,7 @@ import {
 import { ShowDateTime } from '@/components/ui/show-datetime';
 import { ActivityStatusBadge } from './ActivityStatusBadge';
 import { ActivityTypeBadge } from './ActivityTypeBadge';
+import { ActivitySummaryText } from './ActivitySummaryText';
 import { ActivityDetailModal } from './ActivityDetailModal';
 
 const MAX_VISIBLE = 15;
@@ -162,7 +163,7 @@ function ActivityCard({ entry, col, onSelect }: ActivityCardProps) {
             {/* Summary */}
             {entry.summary && (
                 <p className="text-[11px] leading-4.5 text-text-secondary dark:text-text-secondary-dark line-clamp-2">
-                    {entry.summary}
+                    <ActivitySummaryText activity={entry} fallback={entry.summary} />
                 </p>
             )}
 

@@ -316,13 +316,22 @@ function letterCaseClass(i18nKey: string | undefined): string {
     return 'capitalize';
 }
 
-export function ActivityTypeBadge({ actionType }: { actionType: string }) {
+/** The name of an activity type in the page's language, or its raw value when no text names it. */
+export function useActivityTypeLabel(): (actionType: string) => string {
     const t = useTranslations('dashboard.activity');
+
+    return (actionType) => {
+        const i18nKey = TYPE_TO_I18N[actionType];
+        // Use translated label when available, fall back to formatted raw value
+        return i18nKey ? t(`filters.types.${i18nKey}` as any) : actionType.replace(/_/g, ' ');
+    };
+}
+
+export function ActivityTypeBadge({ actionType }: { actionType: string }) {
+    const typeLabel = useActivityTypeLabel();
     const color = TYPE_COLORS[actionType] || DEFAULT_COLOR;
     const i18nKey = TYPE_TO_I18N[actionType];
-
-    // Use translated label when available, fall back to formatted raw value
-    const label = i18nKey ? t(`filters.types.${i18nKey}` as any) : actionType.replace(/_/g, ' ');
+    const label = typeLabel(actionType);
 
     return (
         <span

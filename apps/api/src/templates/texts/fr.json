@@ -1,0 +1,54 @@
+{
+    "signup-confirmation": {
+        "subject": "Confirmez votre compte {appName}",
+        "byline": "par {companyOwner}",
+        "heading": "Bienvenue sur {appName}, {firstName}",
+        "headingNoName": "Bienvenue sur {appName}",
+        "intro": "Confirmez votre adresse e-mail pour commencer.",
+        "button": "Confirmer l’adresse e-mail",
+        "linkHelp": "Un problème ? Copiez et collez ce lien dans votre navigateur :",
+        "ignore": "Si vous n’avez pas créé de compte, vous pouvez ignorer cet e-mail.",
+        "copyright": "© {currentYear} {companyOwner} Tous droits réservés."
+    },
+    "forgot-password": {
+        "subject": "Réinitialisez votre mot de passe {appName}",
+        "byline": "par {companyOwner}",
+        "heading": "Réinitialiser votre mot de passe",
+        "intro": "Bonjour {firstName}, nous avons reçu une demande de réinitialisation du mot de passe de votre compte {appName}. Cliquez sur le bouton ci-dessous pour choisir un nouveau mot de passe.",
+        "introNoName": "Nous avons reçu une demande de réinitialisation du mot de passe de votre compte {appName}. Cliquez sur le bouton ci-dessous pour choisir un nouveau mot de passe.",
+        "button": "Réinitialiser le mot de passe",
+        "expiry": "Pour des raisons de sécurité, ce lien expire dans {expiresIn}.",
+        "ignore": "Vous n’avez rien demandé ? Vous pouvez ignorer cet e-mail.",
+        "unchanged": "Votre mot de passe ne changera pas tant que vous n’aurez pas cliqué sur le bouton ci-dessus.",
+        "copyright": "© {currentYear} {companyOwner} Tous droits réservés."
+    },
+    "magic-link": {
+        "subject": "Connectez-vous à {appName}",
+        "byline": "par {companyOwner}",
+        "heading": "Connectez-vous à {appName}",
+        "intro": "Bonjour {firstName}, cliquez sur le bouton ci-dessous pour vous connecter à votre compte {appName}. Aucun mot de passe n’est nécessaire.",
+        "introNoName": "Cliquez sur le bouton ci-dessous pour vous connecter à votre compte {appName}. Aucun mot de passe n’est nécessaire.",
+        "button": "Se connecter à {appName}",
+        "expiry": "Ce lien expire dans {expiresIn} et ne peut être utilisé qu’une seule fois.",
+        "ignore": "Vous n’avez rien demandé ? Vous pouvez ignorer cet e-mail.",
+        "mistake": "Quelqu’un a peut-être saisi votre adresse e-mail par erreur.",
+        "copyright": "© {currentYear} {companyOwner} Tous droits réservés."
+    },
+    "welcome": {
+        "subject": "Bienvenue sur {appName} !",
+        "byline": "par {companyOwner}",
+        "heading": "Tout est prêt, {firstName} !",
+        "headingNoName": "Tout est prêt !",
+        "intro": "Votre compte est prêt. Commencez à créer avec l’IA en quelques minutes.",
+        "stepsTitle": "Démarrez en 3 étapes simples :",
+        "step1Title": "1. Créez votre premier Work",
+        "step1Text": "Décrivez ce que vous voulez créer : un site web, une application, un annuaire et plus encore",
+        "step2Title": "2. Générez avec l’IA",
+        "step2Text": "Utilisez le générateur IA pour créer et organiser automatiquement le contenu",
+        "step3Title": "3. Déployez votre Work",
+        "step3Text": "Mettez-le en ligne et laissez l’IA le tenir à jour",
+        "button": "Créer votre premier Work",
+        "help": "Besoin d’aide ? Répondez à cet e-mail ou consultez notre centre d’aide.",
+        "copyright": "© {currentYear} {companyOwner} Tous droits réservés."
+    }
+}

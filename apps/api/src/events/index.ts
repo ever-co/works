@@ -1,4 +1,5 @@
 import { User, Work } from '@ever-works/agent/entities';
+import type { EmailLocale } from '../mail/email-locale';
 
 export abstract class BaseUserEvent {
     public abstract user: User;
@@ -57,6 +58,10 @@ export class UserForgotPasswordEvent extends BaseUserEvent {
         public resetToken: string,
         public resetUrl: string,
         public expiresIn?: string, // e.g. '1 hour'
+        /** The same length of time in minutes, for an e-mail written in another language. */
+        public expiresInMinutes?: number,
+        /** The language of the page the request came from, used when the person has none stored. */
+        public requestLocale?: EmailLocale | null,
     ) {
         super();
     }
@@ -75,6 +80,10 @@ export class UserMagicLinkRequestedEvent extends BaseUserEvent {
         public magicLinkToken: string,
         public magicLinkUrl: string,
         public expiresIn?: string, // e.g. '15 minutes'
+        /** The same length of time in minutes, for an e-mail written in another language. */
+        public expiresInMinutes?: number,
+        /** The language of the page the request came from, used when the person has none stored. */
+        public requestLocale?: EmailLocale | null,
     ) {
         super();
     }

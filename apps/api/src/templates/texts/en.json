@@ -1,0 +1,54 @@
+{
+    "signup-confirmation": {
+        "subject": "Confirm your {appName} account",
+        "byline": "by {companyOwner}",
+        "heading": "Welcome to {appName}, {firstName}",
+        "headingNoName": "Welcome to {appName}",
+        "intro": "Please confirm your email address to get started.",
+        "button": "Confirm Email Address",
+        "linkHelp": "Having trouble? Copy and paste this link:",
+        "ignore": "If you didn't create an account, you can safely ignore this email.",
+        "copyright": "© {currentYear} {companyOwner} All rights reserved."
+    },
+    "forgot-password": {
+        "subject": "Reset your {appName} password",
+        "byline": "by {companyOwner}",
+        "heading": "Reset Your Password",
+        "intro": "Hi {firstName}, we\n                received a request to reset the password for your {appName} account. Click\n                the button below to create a new password.",
+        "introNoName": "We\n                received a request to reset the password for your {appName} account. Click\n                the button below to create a new password.",
+        "button": "Reset Password",
+        "expiry": "This link expires in\n                {expiresIn}\n                for security reasons.",
+        "ignore": "Didn't request this? You can safely ignore this email.",
+        "unchanged": "Your password won't change unless you click the button above.",
+        "copyright": "© {currentYear} {companyOwner} All rights reserved."
+    },
+    "magic-link": {
+        "subject": "Sign in to {appName}",
+        "byline": "by {companyOwner}",
+        "heading": "Sign in to {appName}",
+        "intro": "Hi {firstName}, click\n                    the button below to sign in to your\n                    {appName}\n                    account. No password needed.",
+        "introNoName": "Click\n                    the button below to sign in to your\n                    {appName}\n                    account. No password needed.",
+        "button": "Sign in to\n                        {appName}",
+        "expiry": "This link expires in\n                    {expiresIn}\n                    and can only be used once.",
+        "ignore": "Didn't request this? You can safely ignore this email.",
+        "mistake": "Someone may have typed your email address by mistake.",
+        "copyright": "©\n                    {currentYear}\n                    {companyOwner}\n                    All rights reserved."
+    },
+    "welcome": {
+        "subject": "Welcome to {appName}!",
+        "byline": "by {companyOwner}",
+        "heading": "You're all set, {firstName}!",
+        "headingNoName": "You're all set!",
+        "intro": "Your account is ready. Start building with AI in minutes.",
+        "stepsTitle": "Get started in 3 easy steps:",
+        "step1Title": "1. Create your first Work",
+        "step1Text": "Describe what you want to build: a website, an app, a directory and more",
+        "step2Title": "2. Generate with AI",
+        "step2Text": "Use the AI generator to automatically create and organize content",
+        "step3Title": "3. Deploy your Work",
+        "step3Text": "Publish it live, and let AI keep it up to date",
+        "button": "Create Your First Work",
+        "help": "Need help? Reply to this email or visit our help center.",
+        "copyright": "© {currentYear} {companyOwner} All rights reserved."
+    }
+}
