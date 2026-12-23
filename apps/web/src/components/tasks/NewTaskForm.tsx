@@ -662,7 +662,7 @@ export function NewTaskForm({ createTask }: { createTask: CreateTaskFn }) {
                 )}
                 {/* EW-P2-3 — planning: due date, start date, estimate. */}
                 {mode === 'blank' && (
-                    <div className="grid grid-cols-3 gap-4">
+                    <div className="grid grid-cols-[repeat(auto-fit,minmax(9rem,1fr))] gap-4">
                         <div>
                             <label
                                 className="block text-xs text-text-secondary mb-1"
