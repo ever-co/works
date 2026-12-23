@@ -13576,17 +13576,17 @@
             }
         },
         "workKind": {
-            "label": "Tipe",
-            "website": "Website",
-            "landing-page": "Landing Page",
+            "label": "Jenis",
+            "website": "Situs Web",
+            "landing-page": "Halaman Landing",
             "blog": "Blog",
-            "directory": "Directory",
-            "awesome-repo": "Awesome Repo",
+            "directory": "Direktori",
+            "awesome-repo": "Repositori Awesome",
             "repo": "Repositori",
             "app": "Aplikasi",
             "knowledge-base": "Basis Pengetahuan",
             "store": "Toko",
-            "company": "Company",
+            "company": "Perusahaan",
             "campaign": "Kampanye",
             "project": "Proyek",
             "default": "Work"

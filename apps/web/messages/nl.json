@@ -13578,15 +13578,15 @@
         "workKind": {
             "label": "Type",
             "website": "Website",
-            "landing-page": "Landing Page",
+            "landing-page": "Landingspagina",
             "blog": "Blog",
             "directory": "Directory",
-            "awesome-repo": "Awesome Repo",
+            "awesome-repo": "Awesome-repo",
             "repo": "Repository",
             "app": "App",
             "knowledge-base": "Kennisbank",
             "store": "Winkel",
-            "company": "Company",
+            "company": "Bedrijf",
             "campaign": "Campagne",
             "project": "Project",
             "default": "Work"
