@@ -1,8 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import type { GenerateStatus } from '@/lib/api/types-only';
+import { englishTexts } from '@/lib/__tests__/english-texts';
 import {
     INITIAL_CONSOLE_STATE,
-    consoleReducer,
+    createConsoleReducer,
     formatElapsed,
     isTerminalPhase,
     MAX_FAILED_POLLS,
@@ -11,6 +12,9 @@ import {
     workLandingHref,
     type ConsoleState,
 } from './generation-console';
+
+const t = englishTexts('onboarding.setup.console');
+const consoleReducer = createConsoleReducer(t);
 
 const T0 = '2026-11-21T10:00:00.000Z';
 const T1 = '2026-11-21T10:00:05.000Z';
@@ -402,6 +406,7 @@ describe('nextStepsFor — what to do after an error', () => {
         const next = nextStepsFor(
             'One or more selected providers are not available.\nSearch: Provider "tavily" is not configured.',
             'start-failed',
+            t,
         );
         expect(next.hint).toMatch(/settings → plugins/i);
         expect(next.actions).toEqual(['plugins', 'retry']);
@@ -411,6 +416,7 @@ describe('nextStepsFor — what to do after an error', () => {
         const next = nextStepsFor(
             'You have reached the deploy quota of 3 active Works',
             'start-failed',
+            t,
         );
         expect(next.hint).toMatch(/active works/i);
         expect(next.actions).toContain('dashboard');
@@ -418,7 +424,7 @@ describe('nextStepsFor — what to do after an error', () => {
     });
 
     it('sends a failed browser check to Try again, which runs the check again', () => {
-        const next = nextStepsFor('captcha verification failed', 'start-failed');
+        const next = nextStepsFor('captcha verification failed', 'start-failed', t);
         // The hand-off was already removed from the URL, so a reload would
         // lose the prompt; "Try again" fetches a fresh check token instead.
         expect(next.hint).not.toMatch(/reload/i);
@@ -431,7 +437,7 @@ describe('nextStepsFor — what to do after an error', () => {
         'The free demo AI quota is used up for today — sign up on app.ever.works to keep going',
         'This demo workspace has used all its free AI requests — sign up on app.ever.works to keep going',
     ])('treats a demo limit as a limit, not something to retry: %s', (message) => {
-        const next = nextStepsFor(message, 'start-failed');
+        const next = nextStepsFor(message, 'start-failed', t);
         expect(next.hint).toMatch(/demo/i);
         expect(next.hint).toMatch(/sign up/i);
         expect(next.actions).not.toContain('retry');
@@ -441,42 +447,42 @@ describe('nextStepsFor — what to do after an error', () => {
         'The demo AI is busy — try again in a few seconds',
         'The demo AI model is temporarily unavailable — please try again later',
     ])('asks for a short wait on a busy demo AI: %s', (message) => {
-        const next = nextStepsFor(message, 'start-failed');
+        const next = nextStepsFor(message, 'start-failed', t);
         expect(next.hint).toMatch(/wait/i);
         expect(next.actions).toEqual(['retry']);
     });
 
     it('asks a visitor whose session ended to sign in again', () => {
-        const next = nextStepsFor(undefined, 'lost', 'unauthenticated');
+        const next = nextStepsFor(undefined, 'lost', t, 'unauthenticated');
         expect(next.hint).toMatch(/sign in/i);
         expect(next.actions).toEqual(['sign-in']);
     });
 
     it('sends a visitor whose Work is gone to the dashboard', () => {
-        const next = nextStepsFor(undefined, 'lost', 'not-found');
+        const next = nextStepsFor(undefined, 'lost', t, 'not-found');
         expect(next.actions).toEqual(['dashboard']);
     });
 
     it('offers the Work and the dashboard when the server stays unreachable', () => {
-        const next = nextStepsFor(undefined, 'lost', 'unreachable');
+        const next = nextStepsFor(undefined, 'lost', t, 'unreachable');
         expect(next.hint).toMatch(/keeps running/i);
         expect(next.actions).toEqual(['open-work', 'dashboard']);
     });
 
     it('asks the visitor to wait after a rate limit', () => {
-        expect(nextStepsFor('ThrottlerException: Too Many Requests', 'start-failed').hint).toMatch(
-            /wait/i,
-        );
+        expect(
+            nextStepsFor('ThrottlerException: Too Many Requests', 'start-failed', t).hint,
+        ).toMatch(/wait/i);
     });
 
     it('sends a failed generation to the Work, where it can be started again', () => {
-        const next = nextStepsFor('AI provider timed out', 'failed');
-        expect(next.hint).toMatch(/generator/i);
+        const next = nextStepsFor('AI provider timed out', 'failed', t);
+        expect(next.hint).toMatch(/worker tab/i);
         expect(next.actions).toEqual(['open-work', 'retry']);
     });
 
     it('falls back to a retry and the dashboard for anything else', () => {
-        const next = nextStepsFor('Failed to create work', 'start-failed');
+        const next = nextStepsFor('Failed to create work', 'start-failed', t);
         expect(next.hint).toMatch(/prompt is still here/i);
         expect(next.actions).toEqual(['retry', 'dashboard']);
     });

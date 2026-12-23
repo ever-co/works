@@ -1,10 +1,11 @@
 'use client';
 
-import { useEffect, useReducer, useRef, useState } from 'react';
+import { useEffect, useMemo, useReducer, useRef, useState } from 'react';
+import { useTranslations } from 'next-intl';
 import { GenerateStatusType } from '@/lib/api/enums';
 import {
     INITIAL_CONSOLE_STATE,
-    consoleReducer,
+    createConsoleReducer,
     isTerminalPhase,
     MAX_FAILED_POLLS,
     nextPollDelay,
@@ -53,7 +54,9 @@ export function useGenerationConsole({
     fetchStatus,
     pollIntervalMs = 3_000,
 }: UseGenerationConsoleOptions) {
-    const [state, dispatch] = useReducer(consoleReducer, INITIAL_CONSOLE_STATE);
+    const t = useTranslations('onboarding.setup.console');
+    const reducer = useMemo(() => createConsoleReducer(t), [t]);
+    const [state, dispatch] = useReducer(reducer, INITIAL_CONSOLE_STATE);
 
     // Always call the latest fetcher without restarting the poll when a parent
     // passes a new function identity.

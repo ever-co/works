@@ -21,6 +21,9 @@ import { ROUTES } from '@/lib/constants';
  * lines on screen, plus the routing and error-hint helpers.
  */
 
+/** The console's own texts (`onboarding.setup.console`) in the page's language. */
+export type ConsoleTexts = (key: string, values?: Record<string, string | number>) => string;
+
 export type ConsolePhase =
     | 'idle'
     | 'starting'
@@ -120,13 +123,6 @@ export function nextPollDelay(failedPolls: number, baseMs: number): number {
     return Math.min(MAX_POLL_DELAY_MS, doubled);
 }
 
-const STOP_MESSAGES: Record<PollStopReason, string> = {
-    unauthenticated:
-        'Your session has ended, so this page can no longer read the progress. The generation itself keeps running.',
-    'not-found': 'This Work can no longer be found — it may have been deleted.',
-    unreachable:
-        'Stopped following: the server has not answered for a while. The generation keeps running on the server.',
-};
 /** The feed keeps this many lines; the Work page has the full history. */
 const MAX_LINES = 300;
 
@@ -148,22 +144,21 @@ export function isTerminalPhase(phase: ConsolePhase): boolean {
     return TERMINAL_PHASES.has(phase);
 }
 
-export function consoleReducer(state: ConsoleState, event: ConsoleEvent): ConsoleState {
+/** The console's reducer, writing its own lines with `t`. */
+export function createConsoleReducer(t: ConsoleTexts) {
+    return (state: ConsoleState, event: ConsoleEvent) => reduceConsole(state, event, t);
+}
+
+function reduceConsole(state: ConsoleState, event: ConsoleEvent, t: ConsoleTexts): ConsoleState {
     switch (event.type) {
         case 'start': {
             const attempt = state.attempts + 1;
             const lines = [
                 ...(attempt > 1
-                    ? [line(event.at, 'muted', 'Trying again…', attempt, 'retry')]
+                    ? [line(event.at, 'muted', t('lines.retry'), attempt, 'retry')]
                     : []),
-                line(event.at, 'info', 'Checking your prompt and your setup', attempt, 'check'),
-                line(
-                    event.at,
-                    'info',
-                    'Creating your Work and its Git repository — this can take up to a minute',
-                    attempt,
-                    'create',
-                ),
+                line(event.at, 'info', t('lines.check'), attempt, 'check'),
+                line(event.at, 'info', t('lines.create'), attempt, 'create'),
             ];
             return {
                 ...state,
@@ -190,18 +185,12 @@ export function consoleReducer(state: ConsoleState, event: ConsoleEvent): Consol
                     line(
                         event.at,
                         'success',
-                        `Work "${event.work.name}" created`,
+                        t('lines.created', { name: event.work.name }),
                         state.attempts,
                         'created',
                     ),
-                    line(event.at, 'success', 'Generation started', state.attempts, 'gen-started'),
-                    line(
-                        event.at,
-                        'muted',
-                        'Waiting for the generator to pick up the job…',
-                        state.attempts,
-                        'waiting',
-                    ),
+                    line(event.at, 'success', t('lines.started'), state.attempts, 'gen-started'),
+                    line(event.at, 'muted', t('lines.waiting'), state.attempts, 'waiting'),
                 ]),
             };
         case 'startFailed':
@@ -218,7 +207,7 @@ export function consoleReducer(state: ConsoleState, event: ConsoleEvent): Consol
             if (isTerminalPhase(state.phase)) return state;
             const failedPolls = state.failedPolls + 1;
             if (failedPolls >= MAX_FAILED_POLLS) {
-                return stopFollowing({ ...state, failedPolls }, 'unreachable', event.at);
+                return stopFollowing({ ...state, failedPolls }, 'unreachable', event.at, t);
             }
             const warn =
                 failedPolls === POLL_FAILURES_BEFORE_WARNING
@@ -226,7 +215,7 @@ export function consoleReducer(state: ConsoleState, event: ConsoleEvent): Consol
                           line(
                               event.at,
                               'warn',
-                              "Can't reach the server right now — still trying. Your Work keeps generating either way.",
+                              t('lines.unreachable'),
                               state.attempts,
                               `poll-lost-${state.lines.length}`,
                           ),
@@ -236,16 +225,21 @@ export function consoleReducer(state: ConsoleState, event: ConsoleEvent): Consol
         }
         case 'pollStopped':
             if (isTerminalPhase(state.phase)) return state;
-            return stopFollowing(state, event.reason, event.at);
+            return stopFollowing(state, event.reason, event.at, t);
         case 'status':
-            return applyStatus(state, event.status, event.at);
+            return applyStatus(state, event.status, event.at, t);
         default:
             return state;
     }
 }
 
-function stopFollowing(state: ConsoleState, reason: PollStopReason, at: string): ConsoleState {
-    const message = STOP_MESSAGES[reason];
+function stopFollowing(
+    state: ConsoleState,
+    reason: PollStopReason,
+    at: string,
+    t: ConsoleTexts,
+): ConsoleState {
+    const message = t(`stopped.${reason}`);
     return {
         ...state,
         phase: 'lost',
@@ -260,6 +254,7 @@ function applyStatus(
     state: ConsoleState,
     status: Partial<GenerateStatus>,
     at: string,
+    t: ConsoleTexts,
 ): ConsoleState {
     if (isTerminalPhase(state.phase) || !state.work) return state;
 
@@ -287,7 +282,7 @@ function applyStatus(
             at: stepStartedAt || at,
             tone: 'step',
             source: 'platform',
-            text: formatStep(step),
+            text: formatStep(step, t),
         });
     } else if (stepName) {
         step = { name: stepName, index: state.step?.index ?? 0, total: state.step?.total };
@@ -335,18 +330,18 @@ function applyStatus(
                 at,
                 tone: 'success',
                 source: 'platform',
-                text: 'Done — your Work is generated. Opening it now…',
+                text: t('lines.done'),
             });
             break;
         case GenerateStatusType.ERROR:
             phase = 'failed';
-            error = status.error || 'The generation stopped with an error.';
+            error = status.error || t('errors.generation');
             push({
                 key: `failed:${state.attempts}`,
                 at,
                 tone: 'error',
                 source: 'platform',
-                text: `Generation failed: ${error}`,
+                text: t('lines.failed', { error }),
             });
             break;
         case GenerateStatusType.CANCELLED:
@@ -356,7 +351,7 @@ function applyStatus(
                 at,
                 tone: 'warn',
                 source: 'platform',
-                text: 'Generation was cancelled.',
+                text: t('lines.cancelled'),
             });
             break;
         default:
@@ -392,8 +387,12 @@ function inTimeOrder(lines: ConsoleLine[]): ConsoleLine[] {
     return [...lines].sort((a, b) => time(a) - time(b));
 }
 
-export function formatStep(step: { name: string; index: number; total?: number }): string {
-    return step.total ? `Step ${step.index + 1} of ${step.total}: ${step.name}` : step.name;
+export function formatStep(
+    step: { name: string; index: number; total?: number },
+    t: ConsoleTexts,
+): string {
+    if (!step.total) return step.name;
+    return t('step', { current: step.index + 1, total: step.total, name: step.name });
 }
 
 function line(
@@ -435,32 +434,33 @@ export interface NextSteps {
 export function nextStepsFor(
     message: string | undefined,
     phase: ConsolePhase,
+    t: ConsoleTexts,
     stopReason?: PollStopReason,
 ): NextSteps {
     if (phase === 'lost') {
         if (stopReason === 'unauthenticated') {
             return {
-                hint: 'Sign in again to follow your Work on its page. If you were trying Ever Works without an account, sign up to keep the Works you make.',
+                hint: t('hints.signIn'),
                 actions: ['sign-in'],
             };
         }
         if (stopReason === 'not-found') {
-            return { hint: 'Open the dashboard to see your Works.', actions: ['dashboard'] };
+            return { hint: t('hints.missing'), actions: ['dashboard'] };
         }
         return {
-            hint: 'The generation keeps running. Open the Work to see where it is, or check your connection.',
+            hint: t('hints.running'),
             actions: ['open-work', 'dashboard'],
         };
     }
     if (phase === 'failed') {
         return {
-            hint: 'Your Work was created, but its generation stopped. Open the Work to read the full log and start the generation again from its Generator tab — or try again here.',
+            hint: t('hints.failed'),
             actions: ['open-work', 'retry'],
         };
     }
     if (phase === 'cancelled') {
         return {
-            hint: 'The generation was cancelled. Open the Work to start it again from its Generator tab.',
+            hint: t('hints.cancelled'),
             actions: ['open-work', 'retry'],
         };
     }
@@ -469,42 +469,42 @@ export function nextStepsFor(
     // (`demo.errors.*`); a limit is not something "Try again" can get past.
     if (/demo AI is busy|demo AI model is temporarily unavailable/i.test(text)) {
         return {
-            hint: 'The demo AI is under load. Wait a few seconds, then press Try again.',
+            hint: t('hints.demoBusy'),
             actions: ['retry'],
         };
     }
     if (/not available in the demo|demo AI quota|demo workspace has used/i.test(text)) {
         return {
-            hint: 'This is a demo with limits, and the message above names the one you reached. Sign up for your own account to go further, or open the dashboard to keep exploring.',
+            hint: t('hints.demoLimit'),
             actions: ['dashboard'],
         };
     }
     if (/not configured|providers? (?:is|are) not available/i.test(text)) {
         return {
-            hint: 'A provider this Work needs is not set up yet. Set it up in Settings → Plugins, then press Try again — your prompt stays here.',
+            hint: t('hints.providers'),
             actions: ['plugins', 'retry'],
         };
     }
     if (/quota|active works/i.test(text)) {
         return {
-            hint: 'You have reached the number of active Works your account allows. Open the dashboard to remove a Work you no longer need, then try again.',
+            hint: t('hints.quota'),
             actions: ['dashboard'],
         };
     }
     if (/captcha/i.test(text)) {
         return {
-            hint: 'We could not verify this browser. Press Try again — it runs the check again. If it keeps failing, allow this site in your content blocker and try once more.',
+            hint: t('hints.captcha'),
             actions: ['retry'],
         };
     }
     if (/too many requests|throttl/i.test(text)) {
         return {
-            hint: 'Too many attempts in a short time. Wait a minute, then try again.',
+            hint: t('hints.throttled'),
             actions: ['retry'],
         };
     }
     return {
-        hint: 'Nothing is lost — your prompt is still here. Try again; if it keeps failing, open the dashboard and create the Work from there.',
+        hint: t('hints.generic'),
         actions: ['retry', 'dashboard'],
     };
 }
