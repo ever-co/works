@@ -10,6 +10,7 @@ import { cn } from '@/lib/utils/cn';
 import { runsTodayHref } from './GlanceCounters';
 import { HomeBlockShell } from './HomeBlockShell';
 import { formatCount, formatElapsed, HOME_COMPOSER_INPUT_ID, homeRunChip } from './home.shared';
+import { TextArrow } from '@/components/ui/text-arrow';
 
 /** A run's receipt in the Runs ledger — the Activity page's `Runs` view. */
 export function runReceiptHref(runId: string): string {
@@ -71,7 +72,7 @@ export function WorkingNowPanel({ block, onRetry }: WorkingNowPanelProps) {
                         {data.total > data.rows.length
                             ? t('workingNow.seeAllCount', { count: formatCount(data.total) })
                             : t('workingNow.seeAll')}{' '}
-                        →
+                        <TextArrow />
                     </Link>
                 ) : null
             }

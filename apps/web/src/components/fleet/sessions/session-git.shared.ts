@@ -8,6 +8,7 @@ import {
     type FleetGitLinePullRequest,
     type FleetSessionGitRef,
 } from '@ever-works/contracts';
+import { formatMoneyCents } from '@/lib/utils/money';
 
 /**
  * Session git & actions (FL-06) — the pure rules the session git surfaces
@@ -177,6 +178,7 @@ export function menuActions(
 /** How a ledger row's cost reads (spec FR-21): unknown until the usage scan, "session total only" for owner sessions. */
 export function ledgerCostText(
     entry: Pick<FleetSessionActionLedgerEntry, 'tokens' | 'costCents' | 'costScope'>,
+    locale: string,
 ):
     | { kind: 'unknown' }
     | { kind: 'sessionTotal' }
@@ -185,7 +187,7 @@ export function ledgerCostText(
     if (entry.tokens === null || entry.costCents === null) return { kind: 'unknown' };
     const tokens =
         entry.tokens >= 1000 ? `${(entry.tokens / 1000).toFixed(1)}k` : String(entry.tokens);
-    return { kind: 'known', tokens, cost: `$${(entry.costCents / 100).toFixed(2)}` };
+    return { kind: 'known', tokens, cost: formatMoneyCents(entry.costCents, 'usd', locale) };
 }
 
 /** A hidden reason → its `fleet.sessionGit.actions.reasons.*` key (`not-in-checkout` → `notInCheckout`). */

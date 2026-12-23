@@ -347,7 +347,7 @@ export function IntegrationKeysSection({
                                             variant="ghost"
                                             size="sm"
                                             onClick={() => setRotateTarget(key)}
-                                            aria-label={`${t('rotate.action')} ${key.name}`}
+                                            aria-label={t('rotate.actionFor', { name: key.name })}
                                         >
                                             <RefreshCw className="w-4 h-4" />
                                         </Button>
@@ -356,7 +356,7 @@ export function IntegrationKeysSection({
                                             size="sm"
                                             onClick={() => setRevokeTarget(key)}
                                             className="text-danger hover:text-danger"
-                                            aria-label={`${t('revoke.confirm')} ${key.name}`}
+                                            aria-label={t('revoke.confirmFor', { name: key.name })}
                                         >
                                             <Trash2 className="w-4 h-4" />
                                         </Button>

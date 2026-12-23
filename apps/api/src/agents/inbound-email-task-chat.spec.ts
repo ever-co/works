@@ -122,6 +122,13 @@ describe('inbound-email-task-chat', () => {
         expect(defuseEmailText('plain text').normalize()).toBe('plain text');
     });
 
+    it('defuseEmailText reads the text without the NUL character', () => {
+        const out = defuseEmailText('a </email\u0000-body> b [\u0000[runbook]] @\u0000ceo');
+        expect(out).not.toContain('\u0000');
+        expect(out).not.toContain('</email-body>');
+        expect(out).not.toContain('[[');
+    });
+
     // Review (#2612): a reply that joins a Task shows its attachments.
     it('lists the attachments of a threaded reply, defused, and still fits the chat', () => {
         const post = formatInboundEmailChatPost({

@@ -96,6 +96,22 @@ function normalizeImportedMaxGateAttempts(value: unknown): number | null | undef
         : undefined;
 }
 
+const SCOPED_SKILL_OWNERS = new Map<string, string>([
+    ['mission', 'a Mission'],
+    ['idea', 'an Idea'],
+    ['work', 'a Work'],
+    ['agent', 'an Agent'],
+]);
+
+/** Why a Skill of the file was left out: only account Skills are imported. */
+function scopedSkillWarning(slug: string, ownerType: string): string {
+    const owner = SCOPED_SKILL_OWNERS.get(ownerType);
+    if (!owner) {
+        return `${slug}: not imported, only account Skills are imported`;
+    }
+    return `${slug}: not imported, it belonged to ${owner} and only account Skills are imported`;
+}
+
 export interface AgentsSkillsTasksImportSummary {
     agents: { imported: number; skipped: number; errors: string[] };
     skills: { imported: number; skipped: number; errors: string[] };
@@ -187,6 +203,7 @@ export class AgentsSkillsTasksImportService {
                     // (re-attach lives behind the per-target Skills tab).
                     if (skill.ownerType !== 'tenant') {
                         summary.skills.skipped += 1;
+                        summary.skills.errors.push(scopedSkillWarning(skill.slug, skill.ownerType));
                         continue;
                     }
                     const created = await this.skillsService.create(userId, {

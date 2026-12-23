@@ -308,6 +308,20 @@ describe('SocialAuthService', () => {
             expect(args.scope).toBeNull();
         });
 
+        it('passes the language of the page the sign-in came from to the sign-in decision', async () => {
+            httpService.post.mockReturnValueOnce(
+                of({ data: { access_token: 'g-access', expires_in: 3600 } }),
+            );
+            httpService.get.mockReturnValueOnce(
+                of({ data: { sub: 'g-sub', email: 'g@google.test', name: 'G User' } }),
+            );
+            authService.validateSocialUser.mockResolvedValue('ok');
+
+            await service.authenticate(AuthProvider.GOOGLE, 'code', undefined, 'ja');
+
+            expect(authService.validateSocialUser).toHaveBeenCalledWith(expect.anything(), 'ja');
+        });
+
         it('GitHub: throws when /user/emails returns no usable email and profile email is null', async () => {
             httpService.post.mockReturnValueOnce(of({ data: { access_token: 'gh-access' } }));
             httpService.get

@@ -9,7 +9,10 @@ interface ChartSize {
     height: number;
 }
 
-vi.mock('next-intl', () => ({ useTranslations: () => (key: string) => key }));
+vi.mock('next-intl', () => ({
+    useTranslations: () => (key: string) => key,
+    useLocale: () => 'en',
+}));
 vi.mock('recharts', async (importOriginal) => ({
     ...(await importOriginal<typeof import('recharts')>()),
     ResponsiveContainer: ({ children }: { children: ReactElement<ChartSize> }) =>

@@ -107,6 +107,7 @@ describe('KbDocumentContextMenu', () => {
 
     afterEach(() => {
         vi.restoreAllMocks();
+        vi.unstubAllGlobals();
     });
 
     it('does not render the menu until right-click fires', () => {
@@ -148,6 +149,54 @@ describe('KbDocumentContextMenu', () => {
         expect(screen.getByTestId('kb-workbench-context-delete')).toBeTruthy();
     });
 
+    it('stays inside the window, also when it grows after it opened', () => {
+        let onResize: () => void = () => undefined;
+        vi.stubGlobal(
+            'ResizeObserver',
+            class {
+                constructor(callback: () => void) {
+                    onResize = callback;
+                }
+                observe() {}
+                disconnect() {}
+            },
+        );
+        const height = vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockReturnValue(200);
+        vi.spyOn(HTMLElement.prototype, 'offsetWidth', 'get').mockReturnValue(224);
+        const x = window.innerWidth - 100;
+        const y = window.innerHeight - 100;
+
+        render(
+            <KbDocumentContextMenu workId="work-1" document={doc()}>
+                <a data-testid="row">row</a>
+            </KbDocumentContextMenu>,
+        );
+        fireEvent.contextMenu(screen.getByTestId('row'), { clientX: x, clientY: y });
+
+        const menu = screen.getByTestId('kb-workbench-context-menu-doc-1');
+        expect(menu).toHaveStyle({
+            left: `${window.innerWidth - 232}px`,
+            top: `${window.innerHeight - 208}px`,
+        });
+
+        height.mockReturnValue(300);
+        onResize();
+        expect(menu).toHaveStyle({ top: `${window.innerHeight - 308}px` });
+    });
+
+    it('has the same width wherever it opens, so it moves only once', () => {
+        render(
+            <KbDocumentContextMenu workId="work-1" document={doc()}>
+                <a data-testid="row">row</a>
+            </KbDocumentContextMenu>,
+        );
+        openMenu();
+        expect(screen.getByTestId('kb-workbench-context-menu-doc-1')).toHaveClass(
+            'w-max',
+            'max-w-[calc(100vw-1rem)]',
+        );
+    });
+
     it('opens the lock submenu and locks with the selected mode', async () => {
         lockActionMock.mockResolvedValueOnce({
             success: true,
@@ -171,6 +220,26 @@ describe('KbDocumentContextMenu', () => {
                 mode: 'additions-only',
             });
         });
+    });
+
+    it.each([
+        ['beside the menu when there is room', 600, 'start-full', 'top-full'],
+        ['below Lock when the side has no room', 1100, 'top-full', 'start-full'],
+    ])('opens the lock choices %s', (_case, right, expected, unexpected) => {
+        vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockReturnValue(
+            new DOMRect(right - 192, 100, 192, 70),
+        );
+        render(
+            <KbDocumentContextMenu workId="work-1" document={doc()}>
+                <a data-testid="row">row</a>
+            </KbDocumentContextMenu>,
+        );
+        openMenu();
+        fireEvent.click(screen.getByTestId('kb-workbench-context-lock'));
+
+        const choices = screen.getByRole('menu', { name: 'lock' });
+        expect(choices).toHaveClass(expected);
+        expect(choices).not.toHaveClass(unexpected);
     });
 
     it('shows Unlock instead of Lock when document is locked', () => {
@@ -526,6 +595,19 @@ describe('KbDocumentContextMenu', () => {
         await waitFor(() => {
             expect(routerPushMock).toHaveBeenCalledWith('/works/work-1/kb');
         });
+    });
+
+    it('breaks a long name without spaces inside the delete confirmation', async () => {
+        render(
+            <KbDocumentContextMenu workId="work-1" document={doc()}>
+                <a data-testid="row">row</a>
+            </KbDocumentContextMenu>,
+        );
+        openMenu();
+        fireEvent.click(screen.getByTestId('kb-workbench-context-delete'));
+
+        const instruction = await screen.findByText('deleteConfirmInstruction');
+        expect(instruction).toHaveClass('wrap-anywhere');
     });
 
     it('duplicate posts to the duplicate endpoint and routes to the new doc', async () => {

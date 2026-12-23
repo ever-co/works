@@ -1,0 +1,54 @@
+{
+    "signup-confirmation": {
+        "subject": "Bevestig je {appName}-account",
+        "byline": "door {companyOwner}",
+        "heading": "Welkom bij {appName}, {firstName}",
+        "headingNoName": "Welkom bij {appName}",
+        "intro": "Bevestig je e-mailadres om aan de slag te gaan.",
+        "button": "E-mailadres bevestigen",
+        "linkHelp": "Werkt de knop niet? Kopieer en plak deze link in je browser:",
+        "ignore": "Heb je geen account aangemaakt? Dan kun je deze e-mail gewoon negeren.",
+        "copyright": "© {currentYear} {companyOwner} Alle rechten voorbehouden."
+    },
+    "forgot-password": {
+        "subject": "Stel je {appName}-wachtwoord opnieuw in",
+        "byline": "door {companyOwner}",
+        "heading": "Wachtwoord opnieuw instellen",
+        "intro": "Hallo {firstName}, we hebben een verzoek ontvangen om het wachtwoord van je {appName}-account opnieuw in te stellen. Klik op de knop hieronder om een nieuw wachtwoord te kiezen.",
+        "introNoName": "We hebben een verzoek ontvangen om het wachtwoord van je {appName}-account opnieuw in te stellen. Klik op de knop hieronder om een nieuw wachtwoord te kiezen.",
+        "button": "Wachtwoord opnieuw instellen",
+        "expiry": "Om veiligheidsredenen verloopt deze link over {expiresIn}.",
+        "ignore": "Heb je dit niet aangevraagd? Dan kun je deze e-mail gewoon negeren.",
+        "unchanged": "Je wachtwoord verandert pas als je op de knop hierboven klikt.",
+        "copyright": "© {currentYear} {companyOwner} Alle rechten voorbehouden."
+    },
+    "magic-link": {
+        "subject": "Inloggen bij {appName}",
+        "byline": "door {companyOwner}",
+        "heading": "Inloggen bij {appName}",
+        "intro": "Hallo {firstName}, klik op de knop hieronder om in te loggen op je {appName}-account. Je hebt geen wachtwoord nodig.",
+        "introNoName": "Klik op de knop hieronder om in te loggen op je {appName}-account. Je hebt geen wachtwoord nodig.",
+        "button": "Inloggen bij {appName}",
+        "expiry": "Deze link verloopt over {expiresIn} en werkt maar één keer.",
+        "ignore": "Heb je dit niet aangevraagd? Dan kun je deze e-mail gewoon negeren.",
+        "mistake": "Misschien heeft iemand per ongeluk je e-mailadres ingevuld.",
+        "copyright": "© {currentYear} {companyOwner} Alle rechten voorbehouden."
+    },
+    "welcome": {
+        "subject": "Welkom bij {appName}!",
+        "byline": "door {companyOwner}",
+        "heading": "Alles staat klaar, {firstName}!",
+        "headingNoName": "Alles staat klaar!",
+        "intro": "Je account is klaar. Begin binnen een paar minuten met bouwen met AI.",
+        "stepsTitle": "Aan de slag in 3 eenvoudige stappen:",
+        "step1Title": "1. Maak je eerste Work",
+        "step1Text": "Beschrijf wat je wilt bouwen: een website, een app, een directory en meer",
+        "step2Title": "2. Genereer met AI",
+        "step2Text": "Laat de AI-generator automatisch content maken en ordenen",
+        "step3Title": "3. Publiceer je Work",
+        "step3Text": "Zet het live en laat AI het up-to-date houden",
+        "button": "Maak je eerste Work",
+        "help": "Hulp nodig? Beantwoord deze e-mail of bezoek ons helpcentrum.",
+        "copyright": "© {currentYear} {companyOwner} Alle rechten voorbehouden."
+    }
+}

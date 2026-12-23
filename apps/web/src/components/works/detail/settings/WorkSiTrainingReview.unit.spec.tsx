@@ -10,6 +10,7 @@ vi.mock('@/app/actions/dashboard/work-si', () => ({
     decideWorkSiTraining: decide,
 }));
 vi.mock('next-intl', () => ({
+    useLocale: () => 'en',
     useTranslations: () => (key: string) => key,
     useFormatter: () => ({ dateTime: () => '12:00', number: (n: number) => String(n) }),
 }));

@@ -233,7 +233,7 @@ function Timestamp({
 }
 
 const TH_CLASS =
-    'px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-text-secondary dark:text-text-secondary-dark';
+    'px-4 py-3 text-start text-xs font-semibold uppercase tracking-wider text-text-secondary dark:text-text-secondary-dark';
 
 export function AgentActivityClient({
     agentId,
@@ -464,7 +464,7 @@ export function AgentActivityClient({
 
             <div className="relative overflow-hidden rounded-lg border border-border dark:border-border-dark">
                 {pending && feed.length > 0 && (
-                    <div className="pointer-events-none absolute right-3 top-3 z-10 inline-flex items-center gap-1.5 rounded-full border border-border dark:border-border-dark bg-card/95 dark:bg-card-primary-dark/95 px-2.5 py-1 text-xs text-text-muted dark:text-text-muted-dark shadow-sm backdrop-blur-sm">
+                    <div className="pointer-events-none absolute end-3 top-3 z-10 inline-flex items-center gap-1.5 rounded-full border border-border dark:border-border-dark bg-card/95 dark:bg-card-primary-dark/95 px-2.5 py-1 text-xs text-text-muted dark:text-text-muted-dark shadow-sm backdrop-blur-sm">
                         <Loader2 className="h-3.5 w-3.5 animate-spin" />
                         {t('loading')}
                     </div>

@@ -8,6 +8,7 @@ import {
     UserRepository,
 } from '@src/database';
 import { isTrustedSender } from './inbound-email-trust';
+import { optionalTextWithoutNul } from '@src/utils/sanitize.util';
 import type {
     EmailMessage,
     EmailMessageAttachmentRecord,
@@ -26,6 +27,22 @@ import {
     type InboundEmailTaskSpawner,
     type InboundEmailTaskSpawnerInput,
 } from './agent-inbound-email-dispatcher';
+
+/**
+ * The sender's subject and bodies without the NUL character, which PostgreSQL
+ * refuses in a text column and a query: the thread lookup, the stored message
+ * and the Task all read this copy.
+ */
+function withStorableTexts(
+    payload: AgentInboundEmailDispatchPayload,
+): AgentInboundEmailDispatchPayload {
+    return {
+        ...payload,
+        subject: optionalTextWithoutNul(payload.subject),
+        bodyText: optionalTextWithoutNul(payload.bodyText),
+        bodyHtml: optionalTextWithoutNul(payload.bodyHtml),
+    };
+}
 
 /** Address directions that receive inbound mail. */
 const INBOUND_DIRECTIONS: readonly string[] = ['inbound', 'both'];
@@ -358,8 +375,9 @@ export class DefaultInboundEmailDispatcher implements AgentInboundEmailDispatche
     }
 
     async dispatch(
-        payload: AgentInboundEmailDispatchPayload,
+        received: AgentInboundEmailDispatchPayload,
     ): Promise<AgentInboundEmailDispatchResult> {
+        const payload = withStorableTexts(received);
         // 1. The address the webhook was authenticated for — and no other.
         const address = await this.resolveAuthenticatedAddress(payload);
         if (!address) {
