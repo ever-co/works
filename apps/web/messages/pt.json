@@ -3573,7 +3573,12 @@
                 "title": "Modelos de tarefa",
                 "description": "Modelos de Tarefas já prontos (triagem de bugs, revisão semanal, checklist de lançamento), com status, etiquetas e subtarefas já configurados."
             },
-            "taskTitle": "Tarefa"
+            "taskTitle": "Tarefa",
+            "refusal": {
+                "blockersOpen": "Esta tarefa ainda tem bloqueios abertos. Conclua-os ou remova-os e mova a tarefa novamente.",
+                "moveNotAllowed": "Esta tarefa não pode ir diretamente para esse status. Mova-a primeiro para a etapa intermediária.",
+                "notPermitted": "Somente o proprietário, os responsáveis, os aprovadores e os revisores desta tarefa podem movê-la. Peça a um deles."
+            }
         },
         "skillsPage": {
             "title": "Habilidades",

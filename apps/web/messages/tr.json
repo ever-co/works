@@ -3573,7 +3573,12 @@
                 "title": "Görev şablonları",
                 "description": "Durumu, etiketleri ve alt görevleri önceden ayarlanmış hazır Görev kalıpları (hata ayıklama sıralaması, haftalık değerlendirme, sürüm kontrol listesi)."
             },
-            "taskTitle": "Görev"
+            "taskTitle": "Görev",
+            "refusal": {
+                "blockersOpen": "Bu Görevin hâlâ açık engelleyicileri var. Onları tamamlayın veya kaldırın, sonra Görevi yeniden taşıyın.",
+                "moveNotAllowed": "Bu Görev doğrudan o duruma geçemez. Önce aradaki adıma taşıyın.",
+                "notPermitted": "Bu Görevi yalnızca sahibi, atananlar, onaylayanlar ve gözden geçirenler taşıyabilir. Onlardan birinden isteyin."
+            }
         },
         "skillsPage": {
             "title": "Yetenekler",

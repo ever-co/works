@@ -3573,7 +3573,12 @@
                 "title": "Taaksjablonen",
                 "description": "Kant-en-klare Taakvormen (bugtriage, weekoverzicht, releasechecklist) waarvan status, labels en subtaken al zijn ingesteld."
             },
-            "taskTitle": "Taak"
+            "taskTitle": "Taak",
+            "refusal": {
+                "blockersOpen": "Deze Taak heeft nog open blokkades. Rond ze af of verwijder ze en verplaats de Taak dan opnieuw.",
+                "moveNotAllowed": "Deze Taak kan niet rechtstreeks naar die status. Verplaats hem eerst naar de stap ertussen.",
+                "notPermitted": "Alleen de eigenaar, de toegewezen personen, de goedkeurders en de reviewers van deze Taak kunnen hem verplaatsen. Vraag het een van hen."
+            }
         },
         "skillsPage": {
             "title": "Vaardigheden",

@@ -3573,7 +3573,12 @@
                 "title": "Modelli di task",
                 "description": "Modelli di Task già pronti (smistamento dei bug, revisione settimanale, checklist di rilascio) con stato, etichette e sotto-task già configurati."
             },
-            "taskTitle": "Task"
+            "taskTitle": "Task",
+            "refusal": {
+                "blockersOpen": "Questo Task ha ancora dei blocchi aperti. Completali o rimuovili, poi spostalo di nuovo.",
+                "moveNotAllowed": "Questo Task non può passare direttamente a quello stato. Spostalo prima al passaggio intermedio.",
+                "notPermitted": "Solo il proprietario, gli assegnatari, gli approvatori e i revisori di questo Task possono spostarlo. Chiedi a uno di loro."
+            }
         },
         "skillsPage": {
             "title": "Competenze",
