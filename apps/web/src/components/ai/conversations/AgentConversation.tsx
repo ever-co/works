@@ -10,7 +10,7 @@ import {
     markConversationRead,
     type ConversationActionResult,
 } from '@/app/actions/dashboard/conversations';
-import { isOnlyStorageNames } from '@/lib/ai/attachments';
+import { isOnlyStorageNames, textOfFilesAlone } from '@/lib/ai/attachments';
 import { useChatPanelVisible } from '@/lib/hooks/use-chat-panel';
 import { useConversationOutbox, type OutboxRow } from '@/lib/hooks/use-conversation-outbox';
 import { useConversationStream } from '@/lib/hooks/use-conversation-stream';
@@ -25,23 +25,27 @@ import {
 } from './ConversationAttachmentList';
 import { MessageRetryBar } from './MessageRetryBar';
 
+/** Empty when the message is only files: they stand below it with their names. */
+function writtenText(text: string, row: OutboxRow): string {
+    const names = outboxRowAttachments(row).map(({ filename }) => filename ?? '');
+    if (names.length === 0) return text;
+    const isOnlyFiles = text === textOfFilesAlone(names) || isOnlyStorageNames(text);
+    return isOnlyFiles ? '' : text;
+}
+
 /** The bubble a row renders through the assistant's own message component. */
 export function outboxRowToUiMessage(row: OutboxRow): UIMessage {
     if (row.source === 'local') {
         return {
             id: row.entry.clientMessageId,
             role: 'user',
-            parts: [{ type: 'text', text: row.entry.body }],
+            parts: [{ type: 'text', text: writtenText(row.entry.body, row) }],
         };
     }
-    const { content, attachments } = row.message;
-    const hasFiles = Boolean(attachments?.length);
-    const isOnlyFiles = hasFiles && isOnlyStorageNames(content);
-    const text = isOnlyFiles ? '' : content;
     return {
         id: row.message.id,
         role: row.message.authorType === 'user' ? 'user' : 'assistant',
-        parts: [{ type: 'text', text }],
+        parts: [{ type: 'text', text: writtenText(row.message.content, row) }],
     };
 }
 
@@ -251,8 +255,8 @@ export function AgentConversation() {
                     const uploads = composerAttachmentsToConversation(attachments);
                     // A message may be only files ("here, look at this"); its
                     // body then names them, since a body cannot be empty.
-                    const body =
-                        text || attachments.map((attachment) => attachment.name).join(', ');
+                    const names = attachments.map((attachment) => attachment.name);
+                    const body = text || textOfFilesAlone(names);
                     void outbox.send(body, uploads);
                 }}
                 placeholder={t('conversations.placeholder', { agent: agentName })}

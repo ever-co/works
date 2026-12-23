@@ -41,6 +41,10 @@ const ATTACHMENT_LINE = /^- (.*?)(?: \(([\w.+-]+\/[^()]+)\))? — (\S+)$/;
 /** A line break that `sanitizeName` leaves in place. */
 const NEXT_LINE = /\u0085/g;
 
+function nameOnOneLine(name: string): string {
+    return sanitizeName(name.replace(NEXT_LINE, ' '), 200) || 'attachment';
+}
+
 /**
  * Render attachment references as a fenced block appended to the user turn.
  *
@@ -61,7 +65,7 @@ const NEXT_LINE = /\u0085/g;
 export function formatAttachmentsBlock(refs: ReadonlyArray<ChatAttachmentRef>): string {
     if (refs.length === 0) return '';
     const lines = refs.map((r) => {
-        const name = sanitizeName(r.name.replace(NEXT_LINE, ' '), 200) || 'attachment';
+        const name = nameOnOneLine(r.name);
         const mime = r.mimeType ? ` (${r.mimeType.replace(/[\r\n]+/g, ' ')})` : '';
         const url = (r.url || '').replace(/[\r\n]+/g, ' ');
         return `- ${name}${mime} — ${url}`;
@@ -109,7 +113,12 @@ export function readableFileName(name: string): string | null {
     return STORAGE_NAME.test(name) ? null : name;
 }
 
-/** An Agent chat stores the names as the text when somebody sends files alone. */
+/** The text of a message to an Agent that is only files, since it cannot be empty. */
+export function textOfFilesAlone(names: ReadonlyArray<string>): string {
+    return names.map(nameOnOneLine).join(', ');
+}
+
+/** Until December 2026 that text held the names of the storage. */
 export function isOnlyStorageNames(text: string): boolean {
     return text.split(', ').every((name) => STORAGE_NAME.test(name));
 }

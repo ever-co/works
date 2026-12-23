@@ -28,16 +28,19 @@ function shownText(content: string, attachments: ConversationMessageView['attach
     return part.type === 'text' && part.text;
 }
 
-/** Until December 2026 a file sent alone to an Agent was stored as the name of its storage. */
+/** Its text is its name, until December 2026 the name of the storage. */
 describe('a file sent alone to an Agent', () => {
     const attachments = [{ uploadId: 'a'.repeat(64), filename: 'garden-plan.png' }];
 
-    it('leaves the text empty, the file itself stands below it', () => {
-        expect(shownText(STORAGE_NAME, attachments)).toBe('');
-    });
+    it.each([STORAGE_NAME, 'garden-plan.png'])(
+        'leaves the text "%s" empty, the file itself stands below it',
+        (content) => {
+            expect(shownText(content, attachments)).toBe('');
+        },
+    );
 
-    it('keeps the name a person gave it', () => {
-        expect(shownText('garden-plan.png', attachments)).toBe('garden-plan.png');
+    it('keeps what somebody wrote with it', () => {
+        expect(shownText('Is garden-plan.png fine?', attachments)).toBe('Is garden-plan.png fine?');
     });
 
     it('keeps the same letters when somebody wrote them', () => {
