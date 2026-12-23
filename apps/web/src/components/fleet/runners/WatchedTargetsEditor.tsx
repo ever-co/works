@@ -124,7 +124,7 @@ export function WatchedTargetsEditor({
                                     </span>
                                     <button
                                         type="button"
-                                        className="ml-auto rounded p-1 hover:bg-surface-hover dark:hover:bg-surface-hover-dark"
+                                        className="ms-auto rounded p-1 hover:bg-surface-hover dark:hover:bg-surface-hover-dark"
                                         onClick={() =>
                                             setList((previous) =>
                                                 removeWatchedTarget(previous, entry),

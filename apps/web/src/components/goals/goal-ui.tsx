@@ -28,12 +28,16 @@ const OUTCOME_STYLES: Record<GoalOutcome, string> = {
  * grouping, at most two decimals with trailing zeros trimmed, unit
  * suffix. `null`/non-finite renders an em dash.
  */
-export function formatMetricValue(value: number | null | undefined, unit?: string): string {
+export function formatMetricValue(
+    value: number | null | undefined,
+    locale: string,
+    unit?: string,
+): string {
     if (value === null || value === undefined || !Number.isFinite(value)) {
         return '—';
     }
     const rounded = Math.round(value * 100) / 100;
-    const formatted = rounded.toLocaleString(undefined, { maximumFractionDigits: 2 });
+    const formatted = rounded.toLocaleString(locale, { maximumFractionDigits: 2 });
     return unit ? `${formatted} ${unit}` : formatted;
 }
 

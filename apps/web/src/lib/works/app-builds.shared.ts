@@ -18,6 +18,7 @@ import type {
     AppBuildSummary,
     AppBuildTrigger,
 } from '@ever-works/contracts';
+import type { DurationUnitText } from '@/lib/hooks/use-duration-unit-text';
 
 /** Poll every 5 s while any listed Build is `queued` or `running`. */
 export const APP_BUILDS_POLL_ACTIVE_MS = 5_000;
@@ -204,15 +205,18 @@ export function appBuildImageReference(
 }
 
 /** `45s`, `4m 10s`, `1h 2m` — the spec's duration format (spec §6.1). */
-export function formatAppBuildDuration(seconds: number | null | undefined): string {
+export function formatAppBuildDuration(
+    seconds: number | null | undefined,
+    unitText: DurationUnitText,
+): string {
     if (typeof seconds !== 'number' || !Number.isFinite(seconds) || seconds < 0) return '';
     const total = Math.round(seconds);
     const hours = Math.floor(total / 3600);
     const minutes = Math.floor((total % 3600) / 60);
     const rest = total % 60;
-    if (hours > 0) return `${hours}h ${minutes}m`;
-    if (minutes > 0) return `${minutes}m ${rest}s`;
-    return `${rest}s`;
+    if (hours > 0) return `${unitText(hours, 'hour')} ${unitText(minutes, 'minute')}`;
+    if (minutes > 0) return `${unitText(minutes, 'minute')} ${unitText(rest, 'second')}`;
+    return unitText(rest, 'second');
 }
 
 /** The i18n leaf under `builds.trigger.*` for a trigger (`pull_request` → `pullRequest`). */

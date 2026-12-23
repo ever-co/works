@@ -96,7 +96,7 @@ export function DesktopControlBar({
                         {t('idleIn', { countdown: formatCountdown(idleAt) })}
                     </span>
                 ) : null}
-                <span className="ml-auto flex flex-wrap gap-2">
+                <span className="ms-auto flex flex-wrap gap-2">
                     {controlling ? (
                         <>
                             {state?.holder && !state.holder.extended ? (

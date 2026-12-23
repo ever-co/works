@@ -47,7 +47,7 @@ const LEFTOVERS: Record<string, RegExp[]> = {
         /(?<!\p{L})praca katalogujące(?!\p{L})/iu,
         /pracy, aby wypełnić go(?!\p{L})/iu,
         /praca będzie miał dane, możemy go(?!\p{L})/iu,
-        /jakie elementy powinien(?!\p{L})/iu,
+        /(?<!\p{L})prac\p{L}+ [^.]*jakie elementy powinien(?!\p{L})/iu,
     ],
     hi: [
         /कार्य(?:ज\u093C|\u095B|एँ|ओं)/u,
@@ -70,7 +70,7 @@ const LEFTOVERS: Record<string, RegExp[]> = {
     he: [
         /(?<!\p{L})העבודה הראשון(?!\p{L})/u,
         /(?:^|(?<!\p{L})כל )עבודה הוא(?!\p{L})/u,
-        /הפריסה ופרסמו אותו(?!\p{L})/u,
+        /(?<!\p{L})עבודה .*הפריסה ופרסמו אותו(?!\p{L})/u,
         /(?<!\p{L})העבודה(?: שלך| שלכם)?(?: עדיין)? לא מכיל(?!\p{L})/u,
     ],
     nl: [

@@ -67,13 +67,15 @@ export function PortRow({
                 data-testid={`fleet-port-waiting-${port.port}`}
             >
                 <Hourglass className="h-4 w-4 shrink-0" aria-hidden />
-                <span className="font-mono">:{port.port}</span>
+                <span dir="ltr" className="font-mono">
+                    :{port.port}
+                </span>
                 <span>{t('waiting')}</span>
                 {onRemoveWatch && (
                     <Button
                         variant="ghost"
                         size="icon"
-                        className="ml-auto"
+                        className="ms-auto"
                         aria-label={t('removeWatch', { port: port.port })}
                         onClick={() => onRemoveWatch(port.port)}
                     >
@@ -113,9 +115,11 @@ export function PortRow({
                 className={`h-2 w-2 shrink-0 rounded-full ${port.stopped ? 'bg-text-muted' : isWeb ? 'bg-success' : 'bg-text-muted'}`}
                 aria-hidden
             />
-            <span className="font-mono font-medium">:{port.port}</span>
+            <span dir="ltr" className="font-mono font-medium">
+                :{port.port}
+            </span>
             {port.kind === 'web' && (
-                <span className="min-w-0 max-w-[24rem] truncate">
+                <span dir="auto" className="min-w-0 max-w-[24rem] truncate">
                     {port.web?.title ? `"${port.web.title}"` : t('noTitle')}
                 </span>
             )}
@@ -152,7 +156,7 @@ export function PortRow({
             )}
             {port.stopped && <span className="text-xs font-medium">{t('stopped')}</span>}
 
-            <span className="ml-auto flex items-center gap-1">
+            <span className="ms-auto flex items-center gap-1">
                 {isWeb && list.tunnel?.available && (
                     <TunnelRowState
                         nodeId={nodeId}

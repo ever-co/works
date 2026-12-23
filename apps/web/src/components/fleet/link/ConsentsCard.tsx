@@ -89,7 +89,10 @@ export default function ConsentsCard({ nodes }: FleetOverviewBlockProps) {
                                 aria-hidden="true"
                             />
                             <span className="text-text dark:text-text-dark">{t(key)}</span>
-                            <code className="font-mono text-xs text-text-muted dark:text-text-muted-dark">
+                            <code
+                                dir="ltr"
+                                className="font-mono text-xs text-text-muted dark:text-text-muted-dark"
+                            >
                                 ({consentFlag(key)})
                             </code>
                             <span className="sr-only">

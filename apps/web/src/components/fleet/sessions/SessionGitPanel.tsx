@@ -126,7 +126,7 @@ export function SessionGitPanel({
                         title={offline?.hint ?? undefined}
                         data-testid="fleet-session-changes-button"
                     >
-                        <FileDiff className="w-3.5 h-3.5 mr-1" aria-hidden="true" />
+                        <FileDiff className="w-3.5 h-3.5 me-1" aria-hidden="true" />
                         {t('changes')}
                     </Button>
                     <Button

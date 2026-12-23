@@ -5,10 +5,7 @@ describePageLanguageDates('Goals, Meetings, the notifications and the account pa
     'components/budgets',
     'components/common',
     'components/dashboard/NotificationDropdown.tsx',
-    'components/goals/GoalCard.tsx',
-    'components/goals/GoalDetailClient.tsx',
-    'components/goals/GoalOrchestratorLog.tsx',
-    'components/goals/GoalResultsPanel.tsx',
-    'components/goals/GoalSessionsPanel.tsx',
+    'components/goals',
     'components/meetings',
+    'components/missions',
 ]);

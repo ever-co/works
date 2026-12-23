@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect, useCallback, useRef } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { useSearchParams, usePathname } from 'next/navigation';
 import { getActivityLog, getActivitySummary } from '@/app/actions/activity-log';
 import type { ActivityLogEntry } from '@/lib/api/activity-log';
@@ -150,6 +150,7 @@ export function ActivityClient({
     sessions,
 }: ActivityClientProps) {
     const t = useTranslations('dashboard.activity');
+    const locale = useLocale();
     const tRuns = useTranslations('dashboard.runsPage');
     const tFeed = useTranslations('dashboard.feed');
     const searchParams = useSearchParams();
@@ -883,7 +884,7 @@ export function ActivityClient({
                                         )}
                                     </div>
                                     <p className="text-xl font-normal tabular-nums text-text dark:text-text-dark">
-                                        {card.count.toLocaleString()}
+                                        {card.count.toLocaleString(locale)}
                                     </p>
                                 </button>
                             );

@@ -7,6 +7,7 @@ import {
     sanitizeStringTransform,
     sanitizeDescriptionTransform,
     sanitizeStringArray,
+    withoutNulCharacters,
     type SanitizeTextOptions,
 } from '../sanitize.util';
 
@@ -310,5 +311,16 @@ describe('sanitizeStringArray', () => {
 
     it('preserves order of surviving entries', () => {
         expect(sanitizeStringArray(['z', '   ', 'a', '   ', 'm'])).toEqual(['z', 'a', 'm']);
+    });
+});
+
+describe('withoutNulCharacters', () => {
+    it('removes every NUL character', () => {
+        expect(withoutNulCharacters('exit\u0000 code\u0000\u0000 1')).toBe('exit code 1');
+    });
+
+    it('keeps line breaks, tabs and every other character', () => {
+        const text = 'Step 2 failed:\n\tnpm ERR! code E404 \u00e9 \ud83d\ude80';
+        expect(withoutNulCharacters(text)).toBe(text);
     });
 });

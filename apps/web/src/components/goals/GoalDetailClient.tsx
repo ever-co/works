@@ -19,7 +19,7 @@ import {
     Trash2,
     Zap,
 } from 'lucide-react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { toast } from 'sonner';
 import { Link, useRouter } from '@/i18n/navigation';
 import { StatusPill } from '@/components/work-agent';
@@ -153,6 +153,7 @@ export function GoalDetailClient({
 }: GoalDetailClientProps) {
     const t = useTranslations('dashboard.goalDetail');
     const dateTimeText = useDateTimeText();
+    const locale = useLocale();
     const router = useRouter();
 
     const [goal, setGoalState] = useState<Goal>(initial);
@@ -285,7 +286,7 @@ export function GoalDetailClient({
     };
 
     return (
-        <div className="w-full p-6 max-w-screen-2xl mx-auto space-y-6">
+        <div className="w-full p-6 max-w-screen-2xl mx-auto space-y-6 wrap-break-word">
             {/* Header */}
             <div>
                 <Link
@@ -298,7 +299,7 @@ export function GoalDetailClient({
 
                 <div className="mt-3 flex flex-wrap items-start justify-between gap-4">
                     {/* A real flex basis (not flex-1's 0%): with 0% the row never wraps, so the
-                        shrink-0 actions kept their full width and squeezed the title and the
+                        actions kept their full width and squeezed the title and the
                         description into a one-word column whenever the page was narrow (Ever SI
                         panel open at 100% zoom). With 22rem the actions drop to their own line. */}
                     <div className="flex items-start gap-3 min-w-0 flex-[1_1_22rem]">
@@ -349,7 +350,7 @@ export function GoalDetailClient({
                     {/* Every action below is the owner’s: on a Goal shared with the viewer
                         each one answered 404 (all Goal writes are owner-only). */}
                     {canEdit ? (
-                        <div className="flex flex-wrap items-center gap-2 shrink-0">
+                        <div className="flex flex-wrap items-center gap-2">
                             <button
                                 type="button"
                                 data-testid="goal-edit-button"
@@ -614,7 +615,7 @@ export function GoalDetailClient({
                                             {t('progress.current')}
                                         </p>
                                         <p className="text-2xl font-semibold text-text dark:text-text-dark tabular-nums">
-                                            {formatMetricValue(goal.currentValue, unit)}
+                                            {formatMetricValue(goal.currentValue, locale, unit)}
                                         </p>
                                     </div>
                                     <span
@@ -632,7 +633,7 @@ export function GoalDetailClient({
                                             {t('progress.target')}
                                         </p>
                                         <p className="text-2xl font-semibold text-text-secondary dark:text-text-secondary-dark tabular-nums">
-                                            {formatMetricValue(goal.targetValue, unit)}
+                                            {formatMetricValue(goal.targetValue, locale, unit)}
                                         </p>
                                     </div>
                                 </div>
@@ -680,7 +681,7 @@ export function GoalDetailClient({
                                             {t(`window.${goal.window}`)}
                                         </DetailRow>
                                         <DetailRow label={t('details.baseline')}>
-                                            {formatMetricValue(goal.baselineValue, unit)}
+                                            {formatMetricValue(goal.baselineValue, locale, unit)}
                                         </DetailRow>
                                     </>
                                 ) : null}
