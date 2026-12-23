@@ -91,6 +91,11 @@ export interface CreateBindingInput {
 
 const MAX_BODY_BYTES = 64 * 1024;
 
+/** The slug a new Skill takes: the one it asks for, else the one its title gives. */
+function skillSlugOf(input: { slug?: string; title: string }): string {
+    return input.slug ?? slugifyText(input.title);
+}
+
 /** Skills shelf — the result of the on/off switch. */
 export interface SkillSwitchResult {
     id: string;
@@ -155,7 +160,7 @@ export class SkillsService {
     }
 
     async create(userId: string, input: CreateSkillInput): Promise<Skill> {
-        const slug = input.slug ?? slugifyText(input.title);
+        const slug = skillSlugOf(input);
         if (!slug) {
             throw new BadRequestException(
                 'Skill title must contain at least one alphanumeric character.',
