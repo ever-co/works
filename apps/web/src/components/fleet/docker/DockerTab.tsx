@@ -326,7 +326,7 @@ export default function DockerTab({ node }: FleetComputerTabProps) {
                         {t('noContainers', { name: node.name })}
                     </p>
                 ) : (
-                    <div className="relative overflow-x-auto rounded-xl border border-border dark:border-border-dark">
+                    <div className="@container relative overflow-x-auto rounded-xl border border-border dark:border-border-dark">
                         <table
                             className="w-full text-sm break-keep"
                             data-testid="fleet-docker-containers"
@@ -392,7 +392,7 @@ export default function DockerTab({ node }: FleetComputerTabProps) {
                                                 {container.composeProject ?? '—'}
                                             </td>
                                             <td className="px-3 py-1.5">
-                                                <div className="flex min-w-[14rem] flex-wrap justify-end gap-1">
+                                                <div className="flex min-w-[14rem] flex-wrap justify-end gap-1 @min-[72rem]:min-w-max">
                                                     {container.actions.map((action) => (
                                                         <Button
                                                             key={action}

@@ -68,6 +68,14 @@ it('breaks a long image name before it pushes the actions out of the table', asy
     expect(actions).toHaveClass('flex-wrap', 'min-w-[14rem]');
 });
 
+it('keeps the actions of a container on one line where the table is wide enough', async () => {
+    render(<DockerTab node={node} flags={{}} />);
+
+    const row = await screen.findByTestId('fleet-docker-container');
+    expect(row.querySelector('td:last-child > div')).toHaveClass('@min-[72rem]:min-w-max');
+    expect(row.closest('table')?.parentElement).toHaveClass('@container');
+});
+
 it('gives the shell menu no more room than its button, so it shares a line with the others', async () => {
     render(<DockerTab node={node} flags={{}} />);
 
