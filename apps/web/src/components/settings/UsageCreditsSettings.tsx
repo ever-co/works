@@ -276,23 +276,27 @@ export function UsageCreditsSettings({
                 >
                     <StatTile
                         label={t('tiles.balance')}
-                        value={formatCreditsAsDollars(totals.balanceCredits)}
+                        value={formatCreditsAsDollars(totals.balanceCredits, 'usd', locale)}
                         testId="usage-tile-balance"
                     />
                     <StatTile
                         label={t('tiles.consumed')}
-                        value={formatCreditsAsDollars(totals.creditsConsumed)}
+                        value={formatCreditsAsDollars(totals.creditsConsumed, 'usd', locale)}
                         testId="usage-tile-consumed"
                     />
                     <StatTile
                         label={t('tiles.added')}
-                        value={formatCreditsAsDollars(totals.creditsAdded)}
+                        value={formatCreditsAsDollars(totals.creditsAdded, 'usd', locale)}
                         testId="usage-tile-added"
                     />
                     {(totals.creditsExpired ?? 0) > 0 ? (
                         <StatTile
                             label={t('tiles.expired')}
-                            value={formatCreditsAsDollars(totals.creditsExpired ?? 0)}
+                            value={formatCreditsAsDollars(
+                                totals.creditsExpired ?? 0,
+                                'usd',
+                                locale,
+                            )}
                             testId="usage-tile-expired"
                         />
                     ) : null}
@@ -302,6 +306,8 @@ export function UsageCreditsSettings({
                             showsCurrentMonth
                                 ? (accountWide?.currentSpendCents ?? totals.spendCents)
                                 : totals.spendCents,
+                            'usd',
+                            locale,
                         )}
                         testId="usage-tile-spend"
                     />

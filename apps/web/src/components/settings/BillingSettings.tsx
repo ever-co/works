@@ -196,6 +196,7 @@ function PlanCheckoutSeats({
     onChange: (value: string) => void;
 }) {
     const t = useTranslations('dashboard.settings.billing');
+    const locale = useLocale();
     const included = plan.seatsIncluded ?? 0;
     const wanted = value === '' ? included : Number(value);
     const extra = planExtraSeats(plan, wanted);
@@ -228,6 +229,7 @@ function PlanCheckoutSeats({
                         price: formatMonthlyPrice(
                             String(planSeatPricePerCycle(plan, cycle)),
                             plan.currency,
+                            locale,
                         ),
                         period,
                     })}
@@ -239,7 +241,7 @@ function PlanCheckoutSeats({
                     data-testid={`billing-plan-checkout-total-${plan.code}`}
                 >
                     {t('plans.checkoutSeats.total', {
-                        amount: formatMonthlyPrice(String(total), plan.currency),
+                        amount: formatMonthlyPrice(String(total), plan.currency, locale),
                         period,
                     })}
                 </p>
@@ -739,7 +741,7 @@ export function BillingSettings({
                             {currentPlan
                                 ? isFreePlan(currentPlan)
                                     ? t('plans.free')
-                                    : `${formatMonthlyPrice(currentPlan.monthlyPrice, currentPlan.currency)}${t('plans.perMonth')}`
+                                    : `${formatMonthlyPrice(currentPlan.monthlyPrice, currentPlan.currency, locale)}${t('plans.perMonth')}`
                                 : t('plans.free')}
                         </p>
                     </div>
@@ -886,7 +888,7 @@ export function BillingSettings({
                                     <p className="text-lg font-semibold text-text dark:text-text-dark">
                                         {isFreePlan(plan)
                                             ? t('plans.free')
-                                            : `${formatMonthlyPrice(planCyclePricePerMonth(plan, billingCycle), plan.currency)}${t('plans.perMonth')}`}
+                                            : `${formatMonthlyPrice(planCyclePricePerMonth(plan, billingCycle), plan.currency, locale)}${t('plans.perMonth')}`}
                                     </p>
                                     {!isFreePlan(plan) && billingCycle === 'annual' ? (
                                         <p
@@ -898,6 +900,7 @@ export function BillingSettings({
                                                       amount: formatMonthlyPrice(
                                                           plan.annualPrice ?? '0',
                                                           plan.currency,
+                                                          locale,
                                                       ),
                                                   })
                                                 : t('plans.monthlyOnly')}
@@ -930,6 +933,7 @@ export function BillingSettings({
                                                 amount: formatCreditsAsDollars(
                                                     plan.dailyFreeCredits,
                                                     plan.currency,
+                                                    locale,
                                                 ),
                                             })}
                                         </li>
@@ -1040,6 +1044,7 @@ export function BillingSettings({
                                         {formatMonthlyPrice(
                                             String(licence.lifetimePrice ?? '0'),
                                             licence.currency,
+                                            locale,
                                         )}
                                     </p>
                                 </div>
@@ -1091,6 +1096,7 @@ export function BillingSettings({
                                             price: formatMonthlyPrice(
                                                 String(licence.lifetimePrice ?? '0'),
                                                 licence.currency,
+                                                locale,
                                             ),
                                         })}
                                     </Button>
@@ -1113,7 +1119,9 @@ export function BillingSettings({
                         className="text-2xl font-semibold text-text dark:text-text-dark"
                         data-testid="billing-balance"
                     >
-                        {balanceCredits === null ? '—' : formatCreditsAsDollars(balanceCredits)}
+                        {balanceCredits === null
+                            ? '—'
+                            : formatCreditsAsDollars(balanceCredits, 'usd', locale)}
                     </span>
                     <span className="text-xs text-text-muted dark:text-text-muted-dark">
                         {t('credits.balanceLabel')}
@@ -1147,6 +1155,7 @@ export function BillingSettings({
                                                 price: formatCreditsAsDollars(
                                                     pack.priceCents,
                                                     pack.currency,
+                                                    locale,
                                                 ),
                                             })}
                                         </p>
@@ -1264,7 +1273,11 @@ export function BillingSettings({
                                     {packs.map((pack) => (
                                         <option key={pack.id} value={pack.id}>
                                             {countText(pack.credits)} —{' '}
-                                            {formatCreditsAsDollars(pack.priceCents, pack.currency)}
+                                            {formatCreditsAsDollars(
+                                                pack.priceCents,
+                                                pack.currency,
+                                                locale,
+                                            )}
                                         </option>
                                     ))}
                                 </Select>
@@ -1339,7 +1352,11 @@ export function BillingSettings({
                                 {seats.seatPriceCents ? (
                                     <span className="text-xs text-text-muted dark:text-text-muted-dark">
                                         {t('seats.price', {
-                                            price: formatCreditsAsDollars(seats.seatPriceCents),
+                                            price: formatCreditsAsDollars(
+                                                seats.seatPriceCents,
+                                                'usd',
+                                                locale,
+                                            ),
                                         })}
                                     </span>
                                 ) : null}
@@ -1419,7 +1436,11 @@ export function BillingSettings({
                                 {t('payg.thisCycle', {
                                     used: countText(payg.cycleUsedCredits),
                                     cap: countText(payg.monthlyCapCredits),
-                                    estimate: formatCreditsAsDollars(payg.cycleEstimateCents),
+                                    estimate: formatCreditsAsDollars(
+                                        payg.cycleEstimateCents,
+                                        'usd',
+                                        locale,
+                                    ),
                                 })}
                                 {paygPeriodEndLabel
                                     ? ` · ${t('payg.cycleEnds', { date: paygPeriodEndLabel })}`
@@ -1445,7 +1466,11 @@ export function BillingSettings({
                             {paygCapEstimateCents !== null ? (
                                 <span className="text-xs text-text-muted dark:text-text-muted-dark">
                                     {t('payg.capEstimate', {
-                                        estimate: formatCreditsAsDollars(paygCapEstimateCents),
+                                        estimate: formatCreditsAsDollars(
+                                            paygCapEstimateCents,
+                                            'usd',
+                                            locale,
+                                        ),
                                     })}
                                 </span>
                             ) : null}
@@ -1480,7 +1505,10 @@ export function BillingSettings({
                                                   })}
                                             {' — '}
                                             {t('payg.perCredit', {
-                                                rate: formatCentsPerCredit(tier.centsPerCredit),
+                                                rate: formatCentsPerCredit(
+                                                    tier.centsPerCredit,
+                                                    locale,
+                                                ),
                                             })}
                                         </li>
                                     );
@@ -1488,7 +1516,11 @@ export function BillingSettings({
                             </ul>
                             <p className="mt-1 text-xs text-text-muted dark:text-text-muted-dark">
                                 {t('payg.invoiceThreshold', {
-                                    amount: formatCreditsAsDollars(payg.invoiceThresholdCents),
+                                    amount: formatCreditsAsDollars(
+                                        payg.invoiceThresholdCents,
+                                        'usd',
+                                        locale,
+                                    ),
                                 })}
                             </p>
                         </div>
@@ -1563,6 +1595,7 @@ export function BillingSettings({
                                             {formatCreditsAsDollars(
                                                 invoice.totalCents,
                                                 invoice.currency,
+                                                locale,
                                             )}
                                         </td>
                                         <td className="py-2 text-right">
@@ -1681,10 +1714,18 @@ export function BillingSettings({
                                                     : 'text-text dark:text-text-dark',
                                             )}
                                         >
-                                            {formatSignedCredits(entry.amountCredits)}
+                                            {formatSignedCredits(
+                                                entry.amountCredits,
+                                                'usd',
+                                                locale,
+                                            )}
                                         </td>
                                         <td className="py-2 text-right whitespace-nowrap text-text-muted dark:text-text-muted-dark">
-                                            {formatCreditsAsDollars(entry.balanceAfter)}
+                                            {formatCreditsAsDollars(
+                                                entry.balanceAfter,
+                                                'usd',
+                                                locale,
+                                            )}
                                         </td>
                                     </tr>
                                 ))}
