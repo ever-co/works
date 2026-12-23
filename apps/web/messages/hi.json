@@ -2830,6 +2830,15 @@
             "scopedSection": {
                 "addExisting": "मौजूदा जोड़ें",
                 "newTask": "नया कार्य",
+                "doneOfTotal": "<pair><strong>{done}</strong> / {total}</pair> पूर्ण",
+                "openCount": "{count, plural, one {# खुला टास्क} other {# खुले टास्क}}",
+                "noneYet": "अभी कोई टास्क नहीं",
+                "allComplete": "सभी टास्क पूर्ण",
+                "scopes": {
+                    "workId": "इस Work में",
+                    "missionId": "इस मिशन में",
+                    "ideaId": "इस आइडिया में"
+                },
                 "assignTitle": "मौजूदा कार्य जोड़ें",
                 "assignSubtitle": "नया बनाने के बजाय अपने बैकलॉग से कोई कार्य चुनें।",
                 "assignSearchPlaceholder": "कार्य खोजें…",
@@ -5347,6 +5356,12 @@
                     "worksUpdated": "Works अपडेट किए गए",
                     "worksSkipped": "Works छोड़ दिए गए",
                     "pluginsImported": "प्लगइन आयात किए गए",
+                    "agentsImported": "एजेंट आयात किए गए",
+                    "agentsSkipped": "एजेंट छोड़ दिए गए",
+                    "skillsImported": "कौशल आयात किए गए",
+                    "skillsSkipped": "कौशल छोड़ दिए गए",
+                    "tasksImported": "टास्क आयात किए गए",
+                    "tasksSkipped": "टास्क छोड़ दिए गए",
                     "warnings": "चेतावनियाँ",
                     "errors": "त्रुटियाँ"
                 },
@@ -6367,7 +6382,13 @@
                     "secretRefPlaceholder": "tenant-job-runtime:42a1b8de:trigger:v3",
                     "jsonLabel": "क्रेडेंशियल JSON (केवल संदर्भ के लिए)",
                     "jsonPlaceholder": "{\n    \"token\": \"...\"\n}",
-                    "jsonHelper": "हर प्रदाता के लिए स्कीमा-आधारित फ़ॉर्म बाद की एक उप-स्टोरी में आएँगे। फ़िलहाल, providers.md से JSON संरचना को मुक्त संदर्भ के रूप में पेस्ट करें।"
+                    "jsonHelper": "हर प्रदाता के लिए स्कीमा-आधारित फ़ॉर्म बाद की एक उप-स्टोरी में आएँगे। फ़िलहाल, providers.md से JSON संरचना को मुक्त संदर्भ के रूप में पेस्ट करें।",
+                    "noTenantCredentialsTitle": "टेनेंट से कोई क्रेडेंशियल नहीं",
+                    "noTenantCredentialsDescription": "इस प्रदाता को सिर्फ़ संचालक सेट करता है: यह किसी टेनेंट से क्रेडेंशियल नहीं लेता।",
+                    "noSchema": "प्रदाता <code>{provider}</code> के लिए कोई क्रेडेंशियल फ़ील्ड ज्ञात नहीं हैं। शायद इसे सिर्फ़ संचालक सेट कर सकता है।",
+                    "required": "आवश्यक",
+                    "revealSecret": "सीक्रेट दिखाएँ",
+                    "hideSecret": "सीक्रेट छिपाएँ"
                 },
                 "trigger": {
                     "banner": {
@@ -6384,6 +6405,53 @@
                         "projectRefHelper": "Trigger.dev परियोजना संदर्भ (उदा. proj_abc123)। BYO / ओवरराइड के लिए आवश्यक।",
                         "apiUrlLabel": "API URL (केवल सेल्फ-होस्टेड)",
                         "apiUrlHelper": "सेल्फ-होस्टेड इंस्टेंस के लिए Trigger.dev API एंडपॉइंट ओवरराइड करें। https://api.trigger.dev इस्तेमाल करने के लिए खाली छोड़ें।"
+                    }
+                },
+                "bullmq": {
+                    "fields": {
+                        "redisUrlLabel": "Redis URL",
+                        "redisUrlHelper": "BullMQ के लिए Redis कनेक्शन स्ट्रिंग। BYO / ओवरराइड के लिए आवश्यक।",
+                        "queuePrefixLabel": "कतारों का प्रीफ़िक्स",
+                        "queuePrefixHelper": "Redis कुंजियों का प्रीफ़िक्स, जो इस टेनेंट की कतारों को अलग रखता है। टेनेंट से बना डिफ़ॉल्ट इस्तेमाल करने के लिए खाली छोड़ें।"
+                    }
+                },
+                "pgboss": {
+                    "fields": {
+                        "connectionStringLabel": "Postgres कनेक्शन स्ट्रिंग",
+                        "connectionStringHelper": "pg-boss कनेक्शन स्ट्रिंग। BYO / ओवरराइड के लिए आवश्यक।",
+                        "schemaLabel": "pg-boss स्कीमा",
+                        "schemaHelper": "Postgres स्कीमा, जो इस टेनेंट की कतारों को अलग रखता है। इंस्टेंस का डिफ़ॉल्ट स्कीमा इस्तेमाल करने के लिए खाली छोड़ें।"
+                    }
+                },
+                "temporal": {
+                    "fields": {
+                        "namespaceLabel": "Temporal namespace",
+                        "namespaceHelper": "इस टेनेंट का Temporal namespace: हर टेनेंट का अपना होता है।",
+                        "addressLabel": "Temporal पता",
+                        "addressHelper": "टेनेंट के Temporal क्लस्टर का gRPC एंडपॉइंट।",
+                        "tlsCertLabel": "TLS क्लाइंट प्रमाणपत्र (PEM)",
+                        "tlsCertHelper": "टेनेंट के क्लस्टर से जुड़ने के लिए mTLS क्लाइंट प्रमाणपत्र। पूरा PEM ब्लॉक चिपकाएँ।",
+                        "tlsKeyLabel": "TLS क्लाइंट कुंजी (PEM)",
+                        "tlsKeyHelper": "ऊपर दिए प्रमाणपत्र के साथ जाने वाली mTLS क्लाइंट कुंजी।"
+                    }
+                },
+                "inngest": {
+                    "fields": {
+                        "eventKeyLabel": "Inngest event key",
+                        "eventKeyHelper": "टेनेंट के Inngest प्रोजेक्ट में इवेंट प्रकाशित करती है। सिर्फ़ होस्ट किए गए Inngest के लिए।",
+                        "signingKeyLabel": "Inngest signing key",
+                        "signingKeyHelper": "Inngest से आने वाले webhook अनुरोधों की जाँच करती है। सिर्फ़ होस्ट किए गए Inngest के लिए।"
+                    }
+                },
+                "node": {
+                    "providerName": "Fleet नोड",
+                    "fields": {
+                        "apiUrlLabel": "प्लेटफ़ॉर्म API URL",
+                        "apiUrlHelper": "वह पता जिससे नोड काम माँगते हैं, जैसे https://api.ever.works। नोड सिर्फ़ बाहर की ओर जुड़ते हैं: मशीन पर कोई पोर्ट नहीं खुलता।",
+                        "leaseTtlSecondsLabel": "आरक्षण की अवधि (सेकंड)",
+                        "leaseTtlSecondsHelper": "कोई नोड अपना आरक्षण नवीनीकृत करने से पहले कितनी देर तक जॉब रखता है। अगर कोई नोड जॉब के बीच में रुक जाए, तो इस समय के बाद जॉब फिर से दिया जाता है।",
+                        "requiredCapabilitiesLabel": "ज़रूरी क्षमता टैग",
+                        "requiredCapabilitiesHelper": "अल्पविराम से अलग टैग, जो इस काम को लेने के लिए नोड के पास होने चाहिए, जैसे workspace,git। किसी भी पंजीकृत नोड को अनुमति देने के लिए खाली छोड़ें।"
                     }
                 },
                 "actions": {
@@ -11463,6 +11531,7 @@
                     "tooShort": "कम से कम {min} वर्ण होने चाहिए।",
                     "tooLong": "अधिकतम {max} वर्ण होने चाहिए।",
                     "patternMismatch": "यह उस पैटर्न से मेल नहीं खाता जो यह ऐप माँगता है।",
+                    "patternUnsupported": "यह ऐप जो पैटर्न माँगता है, उससे मान की जाँच नहीं की जा सकती। App स्पेक में पैटर्न को सरल करें।",
                     "generatedValueUseRotate": "यह मान जनरेट किया गया है। इसे बदलने के लिए रोटेट करें।",
                     "neverRotateNotAcknowledged": "यह ऐप कहता है कि यह मान कभी नहीं बदलना चाहिए। रोटेट करने से पहले पुष्टि करें कि आप समझते हैं।",
                     "rotateConfirmationMismatch": "आपने जो नाम टाइप किया वह इस मान के नाम से मेल नहीं खाता।",
@@ -14064,6 +14133,55 @@
             "project": "परियोजना",
             "default": "Work"
         },
+        "mergePolicyCard": {
+            "workTitle": "मर्ज नीति",
+            "workSubtitle": "एजेंट इस Work के लिए खोले हुए अपने पुल रिक्वेस्ट मर्ज कर सकते हैं या नहीं, और किन शर्तों पर। हर फ़ील्ड का मान संगठन से आता है, जब तक यह Work अपना मान तय न करे।",
+            "origin": {
+                "here": "यहीं सेट किया गया",
+                "default": "प्लेटफ़ॉर्म डिफ़ॉल्ट",
+                "tenant": "टेनेंट से विरासत में मिला",
+                "organization": "संगठन से विरासत में मिला",
+                "work": "Work से विरासत में मिला",
+                "agent": "एजेंट से विरासत में मिला"
+            },
+            "reset": "विरासत में मिले मान पर रीसेट करें",
+            "fields": {
+                "allowAgentMerge": {
+                    "label": "एजेंट पुल रिक्वेस्ट मर्ज कर सकते हैं",
+                    "hint": "पुल रिक्वेस्ट खोलना एजेंट की एक अलग अनुमति है। यह सेटिंग उसे मर्ज करने को नियंत्रित करती है।"
+                },
+                "requireGreenGate": {
+                    "label": "क्वालिटी गेट का पास होना ज़रूरी",
+                    "hint": "एजेंट के मर्ज कर पाने से पहले रन की सभी स्वीकृति जाँचें पास होनी चाहिए।"
+                },
+                "requireHumanApproval": {
+                    "label": "किसी व्यक्ति की स्वीकृति ज़रूरी",
+                    "hint": "एजेंट का अपना काम पूरा कर लेना स्वीकृति नहीं है। इसे चालू रखें, ताकि कोई व्यक्ति प्रक्रिया में शामिल रहे।"
+                },
+                "allowedMergeMethods": {
+                    "label": "अनुमत मर्ज तरीके",
+                    "hint": "कोई तरीका न चुनने पर एजेंट का हर मर्ज अस्वीकार हो जाता है।"
+                },
+                "protectedBranches": {
+                    "label": "सुरक्षित ब्रांच",
+                    "hint": "हर पंक्ति में एक। एजेंट इनमें कभी मर्ज नहीं कर सकते (बड़े और छोटे अक्षरों में अंतर नहीं किया जाता)।"
+                }
+            },
+            "summary": {
+                "loading": "प्रभावी नीति लोड हो रही है…",
+                "notAllowed": "एजेंट यहाँ पुल रिक्वेस्ट खोल सकते हैं, लेकिन उन्हें मर्ज नहीं कर सकते।",
+                "noMethod": "किसी मर्ज तरीके की अनुमति नहीं है, इसलिए एजेंट यहाँ मर्ज नहीं कर सकते।",
+                "always": "एजेंट {methods} से मर्ज कर सकते हैं।",
+                "afterGate": "क्वालिटी गेट पास होने पर एजेंट {methods} से मर्ज कर सकते हैं।",
+                "afterApproval": "किसी व्यक्ति की स्वीकृति के बाद एजेंट {methods} से मर्ज कर सकते हैं।",
+                "afterGateAndApproval": "क्वालिटी गेट पास होने और किसी व्यक्ति की स्वीकृति के बाद एजेंट {methods} से मर्ज कर सकते हैं।"
+            },
+            "saveBranches": "ब्रांच सहेजें",
+            "errors": {
+                "loadFailed": "प्रभावी मर्ज नीति लोड नहीं की जा सकी।",
+                "saveFailed": "मर्ज नीति सहेजी नहीं जा सकी।"
+            }
+        },
         "meetingsPage": {
             "title": "मीटिंग",
             "subtitle": "प्लेटफ़ॉर्म द्वारा दर्ज की गई हर मीटिंग, सबसे नई पहले। ट्रांसक्रिप्ट जोड़ें: उसका सारांश बनता है, उसे याद रखा जाता है और आपकी गतिविधि फ़ीड में पोस्ट किया जाता है।",
@@ -16484,7 +16602,21 @@
                     "warn": "चेतावनी",
                     "info": "नोट"
                 },
-                "since": "{time} से"
+                "since": "{time} से",
+                "actions": {
+                    "open": "खोलें",
+                    "answer": "उत्तर दें",
+                    "showCommand": "कमांड दिखाएँ",
+                    "changeLimits": "सीमाएँ बदलें",
+                    "clearLimit": "सीमा अभी हटाएँ",
+                    "clearLimits": "सीमाएँ अभी हटाएँ",
+                    "start": "शुरू करें",
+                    "cancelRun": "वर्कफ़्लो रन रद्द करें…",
+                    "powerOn": "पावर चालू करें…",
+                    "powerOff": "पावर बंद करें…",
+                    "destroy": "नष्ट करें…",
+                    "remove": "हटाएँ…"
+                }
             },
             "computers": {
                 "heading": "कंप्यूटर",
@@ -17125,6 +17257,11 @@
                 "output": "आउटपुट",
                 "fullOutput": "पूरा आउटपुट खोलें",
                 "truncated": "बीच का हिस्सा कंप्यूटर पर रखा गया है"
+            },
+            "neverRuns": {
+                "consent-missing": "कभी नहीं चलता · प्रबंधन बंद है: {computer} पर `ever-works-node start --manage` चलाएँ",
+                "node-removed": "कभी नहीं चलता · कंप्यूटर हटा दिया गया है: शेड्यूल को दूसरे कंप्यूटर पर ले जाएँ",
+                "node-unsupported": "कभी नहीं चलता · {computer} पर नोड अपडेट करें"
             }
         },
         "commands": {

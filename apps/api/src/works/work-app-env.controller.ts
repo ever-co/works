@@ -114,7 +114,8 @@ export class WorkAppEnvController {
         summary: "Change an App Work's Environment values",
         description:
             'A merge patch `{ values: { NAME: string | null } }`: a string sets the name, `null` removes ' +
-            'the stored value. Every name must be declared by the effective App spec. Emits ' +
+            'the stored value. Every name must be declared by the effective App spec. A value that ' +
+            'cannot be checked with the pattern of the spec is refused as `patternUnsupported`. Emits ' +
             '`app.env.changed` (a build-phase name rebuilds, a runtime one redeploys) and writes one ' +
             'Activity row with the names — never a value.',
     })

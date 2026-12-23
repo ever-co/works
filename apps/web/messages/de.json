@@ -2861,6 +2861,15 @@
             "scopedSection": {
                 "addExisting": "Vorhandene hinzufügen",
                 "newTask": "Neue Aufgabe",
+                "doneOfTotal": "<pair><strong>{done}</strong> / {total}</pair> erledigt",
+                "openCount": "{count, plural, one {# offene Aufgabe} other {# offene Aufgaben}}",
+                "noneYet": "Noch keine Aufgaben",
+                "allComplete": "Alle Aufgaben abgeschlossen",
+                "scopes": {
+                    "workId": "in diesem Work",
+                    "missionId": "in dieser Mission",
+                    "ideaId": "in dieser Idee"
+                },
                 "assignTitle": "Vorhandene Aufgabe hinzufügen",
                 "assignSubtitle": "Wählen Sie eine Aufgabe aus Ihrem Backlog, statt eine neue zu erstellen.",
                 "assignSearchPlaceholder": "Aufgaben suchen…",
@@ -5588,6 +5597,12 @@
                     "worksUpdated": "Works aktualisiert",
                     "worksSkipped": "Works übersprungen",
                     "pluginsImported": "Plugins importiert",
+                    "agentsImported": "Agenten importiert",
+                    "agentsSkipped": "Agenten übersprungen",
+                    "skillsImported": "Fähigkeiten importiert",
+                    "skillsSkipped": "Fähigkeiten übersprungen",
+                    "tasksImported": "Aufgaben importiert",
+                    "tasksSkipped": "Aufgaben übersprungen",
                     "warnings": "Warnungen",
                     "errors": "Fehler"
                 },
@@ -6608,7 +6623,13 @@
                     "secretRefPlaceholder": "tenant-job-runtime:42a1b8de:trigger:v3",
                     "jsonLabel": "Anmeldedaten-JSON (nur zur Information)",
                     "jsonPlaceholder": "{\n    \"token\": \"...\"\n}",
-                    "jsonHelper": "Schemabasierte Formulare pro Anbieter folgen in einer späteren Teil-Story. Fügen Sie bis dahin die JSON-Struktur aus providers.md als formlose Vorlage ein."
+                    "jsonHelper": "Schemabasierte Formulare pro Anbieter folgen in einer späteren Teil-Story. Fügen Sie bis dahin die JSON-Struktur aus providers.md als formlose Vorlage ein.",
+                    "noTenantCredentialsTitle": "Keine Anmeldedaten vom Mandanten",
+                    "noTenantCredentialsDescription": "Nur der Betreiber richtet diesen Anbieter ein: Er nimmt keine Anmeldedaten von einem Mandanten an.",
+                    "noSchema": "Für den Anbieter <code>{provider}</code> sind keine Anmeldefelder bekannt. Möglicherweise kann nur der Betreiber ihn einrichten.",
+                    "required": "erforderlich",
+                    "revealSecret": "Geheimnis anzeigen",
+                    "hideSecret": "Geheimnis ausblenden"
                 },
                 "trigger": {
                     "banner": {
@@ -6625,6 +6646,53 @@
                         "projectRefHelper": "Referenz des Trigger.dev-Projekts (z. B. proj_abc123). Erforderlich für BYO / Überschreiben.",
                         "apiUrlLabel": "API-URL (nur selbst gehostet)",
                         "apiUrlHelper": "Überschreibt den API-Endpunkt von Trigger.dev für eine selbst gehostete Instanz. Leer lassen, um https://api.trigger.dev zu verwenden."
+                    }
+                },
+                "bullmq": {
+                    "fields": {
+                        "redisUrlLabel": "Redis URL",
+                        "redisUrlHelper": "Redis-Verbindungszeichenfolge für BullMQ. Erforderlich für BYO / Überschreiben.",
+                        "queuePrefixLabel": "Präfix der Warteschlangen",
+                        "queuePrefixHelper": "Präfix der Redis-Schlüssel, das die Warteschlangen dieses Mandanten trennt. Leer lassen, um einen aus dem Mandanten abgeleiteten Standard zu verwenden."
+                    }
+                },
+                "pgboss": {
+                    "fields": {
+                        "connectionStringLabel": "Postgres-Verbindungszeichenfolge",
+                        "connectionStringHelper": "Verbindungszeichenfolge für pg-boss. Erforderlich für BYO / Überschreiben.",
+                        "schemaLabel": "pg-boss-Schema",
+                        "schemaHelper": "Postgres-Schema, das die Warteschlangen dieses Mandanten trennt. Leer lassen, um das Standardschema der Instanz zu verwenden."
+                    }
+                },
+                "temporal": {
+                    "fields": {
+                        "namespaceLabel": "Temporal namespace",
+                        "namespaceHelper": "Temporal-Namespace dieses Mandanten: Jeder Mandant hat einen eigenen.",
+                        "addressLabel": "Temporal-Adresse",
+                        "addressHelper": "gRPC-Endpunkt des Temporal-Clusters des Mandanten.",
+                        "tlsCertLabel": "TLS-Clientzertifikat (PEM)",
+                        "tlsCertHelper": "mTLS-Clientzertifikat für die Verbindung zum Cluster des Mandanten. Fügen Sie den ganzen PEM-Block ein.",
+                        "tlsKeyLabel": "TLS-Clientschlüssel (PEM)",
+                        "tlsKeyHelper": "mTLS-Clientschlüssel, der zum Zertifikat oben gehört."
+                    }
+                },
+                "inngest": {
+                    "fields": {
+                        "eventKeyLabel": "Inngest event key",
+                        "eventKeyHelper": "Veröffentlicht Ereignisse im Inngest-Projekt des Mandanten. Nur für das gehostete Inngest.",
+                        "signingKeyLabel": "Inngest signing key",
+                        "signingKeyHelper": "Prüft die Webhook-Anfragen, die Inngest sendet. Nur für das gehostete Inngest."
+                    }
+                },
+                "node": {
+                    "providerName": "Fleet-Nodes",
+                    "fields": {
+                        "apiUrlLabel": "API-URL der Plattform",
+                        "apiUrlHelper": "Adresse, bei der die Nodes Arbeit abfragen, zum Beispiel https://api.ever.works. Nodes verbinden sich nur nach außen: Auf dem Rechner wird kein Port geöffnet.",
+                        "leaseTtlSecondsLabel": "Reservierungsdauer (Sekunden)",
+                        "leaseTtlSecondsHelper": "Wie lange ein Node einen Job hält, bevor er seine Reservierung erneuern muss. Hält ein Node mitten in einem Job an, wird der Job nach dieser Zeit erneut angeboten.",
+                        "requiredCapabilitiesLabel": "Erforderliche Funktions-Tags",
+                        "requiredCapabilitiesHelper": "Durch Kommas getrennte Tags, die ein Node haben muss, um diese Arbeit zu übernehmen, zum Beispiel workspace,git. Leer lassen, um jeden registrierten Node zuzulassen."
                     }
                 },
                 "actions": {
@@ -11704,6 +11772,7 @@
                     "tooShort": "Muss mindestens {min} Zeichen lang sein.",
                     "tooLong": "Darf höchstens {max} Zeichen lang sein.",
                     "patternMismatch": "Das entspricht nicht dem Muster, das diese App verlangt.",
+                    "patternUnsupported": "Mit dem Muster, das diese App verlangt, lässt sich der Wert nicht prüfen. Vereinfachen Sie das Muster in der App-Spec.",
                     "generatedValueUseRotate": "Dieser Wert wird generiert. Rotieren Sie ihn, um ihn zu ersetzen.",
                     "neverRotateNotAcknowledged": "Laut dieser App darf sich dieser Wert nie ändern. Bestätigen Sie vor dem Rotieren, dass Sie das verstanden haben.",
                     "rotateConfirmationMismatch": "Der eingegebene Name stimmt nicht mit dem Namen dieses Werts überein.",
@@ -14094,6 +14163,55 @@
             "project": "Projekt",
             "default": "Work"
         },
+        "mergePolicyCard": {
+            "workTitle": "Merge-Richtlinie",
+            "workSubtitle": "Legt fest, ob Agenten die Pull Requests, die sie für dieses Work öffnen, zusammenführen dürfen und unter welchen Bedingungen. Jedes Feld übernimmt den Wert der Organisation, solange dieses Work keinen eigenen festlegt.",
+            "origin": {
+                "here": "Hier festgelegt",
+                "default": "Plattformstandard",
+                "tenant": "Vom Mandanten geerbt",
+                "organization": "Von der Organisation geerbt",
+                "work": "Vom Work geerbt",
+                "agent": "Vom Agenten geerbt"
+            },
+            "reset": "Auf geerbten Wert zurücksetzen",
+            "fields": {
+                "allowAgentMerge": {
+                    "label": "Agenten dürfen Pull Requests zusammenführen",
+                    "hint": "Das Öffnen eines Pull Requests ist eine eigene Berechtigung des Agenten. Diese Einstellung regelt das Zusammenführen."
+                },
+                "requireGreenGate": {
+                    "label": "Grünes Qualitäts-Gate verlangen",
+                    "hint": "Alle Abnahmeprüfungen der Ausführung müssen bestanden sein, bevor ein Agent zusammenführen darf."
+                },
+                "requireHumanApproval": {
+                    "label": "Freigabe durch einen Menschen verlangen",
+                    "hint": "Dass ein Agent seine eigene Arbeit abschließt, ist keine Freigabe. Lassen Sie dies eingeschaltet, damit ein Mensch beteiligt bleibt."
+                },
+                "allowedMergeMethods": {
+                    "label": "Erlaubte Merge-Methoden",
+                    "hint": "Ist keine ausgewählt, wird jedes Zusammenführen durch Agenten abgelehnt."
+                },
+                "protectedBranches": {
+                    "label": "Geschützte Branches",
+                    "hint": "Einer pro Zeile. In diese Branches dürfen Agenten niemals zusammenführen (Groß- und Kleinschreibung spielt keine Rolle)."
+                }
+            },
+            "summary": {
+                "loading": "Die geltende Richtlinie wird geladen…",
+                "notAllowed": "Agenten dürfen hier Pull Requests öffnen, aber nicht zusammenführen.",
+                "noMethod": "Es ist keine Merge-Methode erlaubt, daher können Agenten hier nichts zusammenführen.",
+                "always": "Agenten dürfen mit {methods} zusammenführen.",
+                "afterGate": "Agenten dürfen mit {methods} zusammenführen, wenn das Qualitäts-Gate grün ist.",
+                "afterApproval": "Agenten dürfen mit {methods} zusammenführen, wenn ein Mensch die Freigabe erteilt hat.",
+                "afterGateAndApproval": "Agenten dürfen mit {methods} zusammenführen, wenn das Qualitäts-Gate grün ist und ein Mensch die Freigabe erteilt hat."
+            },
+            "saveBranches": "Branches speichern",
+            "errors": {
+                "loadFailed": "Die geltende Merge-Richtlinie konnte nicht geladen werden.",
+                "saveFailed": "Die Merge-Richtlinie konnte nicht gespeichert werden."
+            }
+        },
         "meetingsPage": {
             "title": "Meetings",
             "subtitle": "Alle Meetings, die die Plattform erfasst hat, das neueste zuerst. Hängen Sie ein Transkript an, und es wird zusammengefasst, gemerkt und in Ihrem Aktivitäts-Feed veröffentlicht.",
@@ -16483,7 +16601,21 @@
                     "warn": "Warnung",
                     "info": "Hinweis"
                 },
-                "since": "begann {time}"
+                "since": "begann {time}",
+                "actions": {
+                    "open": "Öffnen",
+                    "answer": "Antworten",
+                    "showCommand": "Befehl anzeigen",
+                    "changeLimits": "Limits ändern",
+                    "clearLimit": "Limit jetzt aufheben",
+                    "clearLimits": "Limits jetzt aufheben",
+                    "start": "Starten",
+                    "cancelRun": "Workflow-Ausführung abbrechen…",
+                    "powerOn": "Einschalten…",
+                    "powerOff": "Ausschalten…",
+                    "destroy": "Vernichten…",
+                    "remove": "Entfernen…"
+                }
             },
             "computers": {
                 "heading": "Computer",
@@ -17124,6 +17256,11 @@
                 "output": "Ausgabe",
                 "fullOutput": "Vollständige Ausgabe öffnen",
                 "truncated": "der mittlere Teil liegt auf dem Computer"
+            },
+            "neverRuns": {
+                "consent-missing": "WIRD NIE AUSGEFÜHRT · Geräteverwaltung nicht aktiviert: Führen Sie `ever-works-node start --manage` auf {computer} aus",
+                "node-removed": "WIRD NIE AUSGEFÜHRT · Computer entfernt: Verschieben Sie den Zeitplan auf einen anderen Computer",
+                "node-unsupported": "WIRD NIE AUSGEFÜHRT · Node auf {computer} aktualisieren"
             }
         },
         "commands": {

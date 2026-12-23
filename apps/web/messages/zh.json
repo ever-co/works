@@ -2830,6 +2830,15 @@
             "scopedSection": {
                 "addExisting": "添加已有",
                 "newTask": "新任务",
+                "doneOfTotal": "<pair><strong>{done}</strong> / {total}</pair> 已完成",
+                "openCount": "{count, plural, other {# 个未完成的任务}}",
+                "noneYet": "还没有任务",
+                "allComplete": "所有任务已完成",
+                "scopes": {
+                    "workId": "在此 Work 中",
+                    "missionId": "在此使命中",
+                    "ideaId": "在此想法中"
+                },
                 "assignTitle": "添加已有任务",
                 "assignSubtitle": "从积压任务中选择一个任务，而不是再创建一个。",
                 "assignSearchPlaceholder": "搜索任务…",
@@ -5347,6 +5356,12 @@
                     "worksUpdated": "Works 已更新",
                     "worksSkipped": "Works 已跳过",
                     "pluginsImported": "插件已导入",
+                    "agentsImported": "代理已导入",
+                    "agentsSkipped": "代理已跳过",
+                    "skillsImported": "技能已导入",
+                    "skillsSkipped": "技能已跳过",
+                    "tasksImported": "任务已导入",
+                    "tasksSkipped": "任务已跳过",
                     "warnings": "警告",
                     "errors": "错误"
                 },
@@ -6367,7 +6382,13 @@
                     "secretRefPlaceholder": "tenant-job-runtime:42a1b8de:trigger:v3",
                     "jsonLabel": "凭据 JSON（仅供参考）",
                     "jsonPlaceholder": "{\n    \"token\": \"...\"\n}",
-                    "jsonHelper": "按提供商区分、基于 schema 的表单将在后续子故事中推出。目前请粘贴 providers.md 中的 JSON 结构，作为自由格式的参考。"
+                    "jsonHelper": "按提供商区分、基于 schema 的表单将在后续子故事中推出。目前请粘贴 providers.md 中的 JSON 结构，作为自由格式的参考。",
+                    "noTenantCredentialsTitle": "没有租户提供的凭据",
+                    "noTenantCredentialsDescription": "此提供商只由运维人员配置，不接受租户的凭据。",
+                    "noSchema": "提供商 <code>{provider}</code> 没有已知的凭据字段。可能只有运维人员能配置它。",
+                    "required": "必填",
+                    "revealSecret": "显示密钥",
+                    "hideSecret": "隐藏密钥"
                 },
                 "trigger": {
                     "banner": {
@@ -6384,6 +6405,53 @@
                         "projectRefHelper": "Trigger.dev 项目引用（例如 proj_abc123）。BYO / 覆盖模式下必填。",
                         "apiUrlLabel": "API URL（仅限自托管）",
                         "apiUrlHelper": "为自托管实例覆盖 Trigger.dev API 端点。留空则使用 https://api.trigger.dev。"
+                    }
+                },
+                "bullmq": {
+                    "fields": {
+                        "redisUrlLabel": "Redis URL",
+                        "redisUrlHelper": "BullMQ 的 Redis 连接字符串。BYO / 覆盖模式下必填。",
+                        "queuePrefixLabel": "队列前缀",
+                        "queuePrefixHelper": "用于隔离此租户队列的 Redis 键前缀。留空则使用根据租户生成的默认值。"
+                    }
+                },
+                "pgboss": {
+                    "fields": {
+                        "connectionStringLabel": "Postgres 连接字符串",
+                        "connectionStringHelper": "pg-boss 的连接字符串。BYO / 覆盖模式下必填。",
+                        "schemaLabel": "pg-boss 模式",
+                        "schemaHelper": "用于隔离此租户队列的 Postgres 模式。留空则使用实例的默认模式。"
+                    }
+                },
+                "temporal": {
+                    "fields": {
+                        "namespaceLabel": "Temporal namespace",
+                        "namespaceHelper": "此租户在 Temporal 中的 namespace，每个租户各有一个。",
+                        "addressLabel": "Temporal 地址",
+                        "addressHelper": "租户 Temporal 集群的 gRPC 端点。",
+                        "tlsCertLabel": "TLS 客户端证书（PEM）",
+                        "tlsCertHelper": "连接租户集群所用的 mTLS 客户端证书。请粘贴完整的 PEM 块。",
+                        "tlsKeyLabel": "TLS 客户端私钥（PEM）",
+                        "tlsKeyHelper": "与上方证书配对的 mTLS 客户端私钥。"
+                    }
+                },
+                "inngest": {
+                    "fields": {
+                        "eventKeyLabel": "Inngest event key",
+                        "eventKeyHelper": "向租户的 Inngest 项目发布事件。仅适用于托管版 Inngest。",
+                        "signingKeyLabel": "Inngest signing key",
+                        "signingKeyHelper": "验证 Inngest 发来的 webhook 请求。仅适用于托管版 Inngest。"
+                    }
+                },
+                "node": {
+                    "providerName": "Fleet 节点",
+                    "fields": {
+                        "apiUrlLabel": "平台 API URL",
+                        "apiUrlHelper": "节点获取工作的地址，例如 https://api.ever.works。节点只向外连接，不会在机器上打开任何端口。",
+                        "leaseTtlSecondsLabel": "租约时长（秒）",
+                        "leaseTtlSecondsHelper": "节点持有一个作业、必须续约之前的时长。节点在作业中途停止时，作业会在这段时间后重新分配。",
+                        "requiredCapabilitiesLabel": "必需的能力标签",
+                        "requiredCapabilitiesHelper": "节点承接此工作必须具备的标签，用逗号分隔，例如 workspace,git。留空则允许任何已注册的节点。"
                     }
                 },
                 "actions": {
@@ -11463,6 +11531,7 @@
                     "tooShort": "至少需要 {min} 个字符。",
                     "tooLong": "最多 {max} 个字符。",
                     "patternMismatch": "不符合此应用要求的格式。",
+                    "patternUnsupported": "此应用要求的格式无法用于检查该值。请在应用规范中简化该格式。",
                     "generatedValueUseRotate": "此值为自动生成。请通过轮换来替换它。",
                     "neverRotateNotAcknowledged": "此应用声明此值绝不能更改。轮换前请确认您已了解这一点。",
                     "rotateConfirmationMismatch": "您输入的名称与此值的名称不匹配。",
@@ -14064,6 +14133,55 @@
             "project": "项目",
             "default": "Work"
         },
+        "mergePolicyCard": {
+            "workTitle": "合并策略",
+            "workSubtitle": "决定代理能否合并自己为此 Work 创建的拉取请求，以及需要满足哪些条件。除非此 Work 单独设置，否则每个字段都继承自组织。",
+            "origin": {
+                "here": "已在此处设置",
+                "default": "平台默认",
+                "tenant": "继承自租户",
+                "organization": "继承自组织",
+                "work": "继承自 Work",
+                "agent": "继承自代理"
+            },
+            "reset": "重置为继承值",
+            "fields": {
+                "allowAgentMerge": {
+                    "label": "代理可以合并拉取请求",
+                    "hint": "创建拉取请求是代理的另一项权限。此设置控制能否合并。"
+                },
+                "requireGreenGate": {
+                    "label": "要求通过质量门禁",
+                    "hint": "运行的所有验收检查都通过后，代理才能合并。"
+                },
+                "requireHumanApproval": {
+                    "label": "要求人工批准",
+                    "hint": "代理完成自己的工作并不等于获得批准。请保持开启，让人始终参与其中。"
+                },
+                "allowedMergeMethods": {
+                    "label": "允许的合并方式",
+                    "hint": "如果一个都不选，代理的所有合并都会被拒绝。"
+                },
+                "protectedBranches": {
+                    "label": "受保护的分支",
+                    "hint": "每行一个。代理永远不能合并到这些分支（不区分大小写）。"
+                }
+            },
+            "summary": {
+                "loading": "正在加载生效的策略…",
+                "notAllowed": "代理可以在此创建拉取请求，但不能合并。",
+                "noMethod": "没有允许的合并方式，因此代理无法在此合并。",
+                "always": "代理可以使用 {methods} 合并。",
+                "afterGate": "质量门禁通过后，代理可以使用 {methods} 合并。",
+                "afterApproval": "获得人工批准后，代理可以使用 {methods} 合并。",
+                "afterGateAndApproval": "质量门禁通过并获得人工批准后，代理可以使用 {methods} 合并。"
+            },
+            "saveBranches": "保存分支",
+            "errors": {
+                "loadFailed": "无法加载生效的合并策略。",
+                "saveFailed": "无法保存合并策略。"
+            }
+        },
         "meetingsPage": {
             "title": "会议",
             "subtitle": "平台记录的所有会议，最新的在前。附加转录内容后，系统会生成摘要、写入记忆并发布到你的动态信息流。",
@@ -16484,7 +16602,21 @@
                     "warn": "警告",
                     "info": "提示"
                 },
-                "since": "{time}开始"
+                "since": "{time}开始",
+                "actions": {
+                    "open": "打开",
+                    "answer": "回答",
+                    "showCommand": "显示命令",
+                    "changeLimits": "更改限额",
+                    "clearLimit": "立即解除限额",
+                    "clearLimits": "立即解除所有限额",
+                    "start": "启动",
+                    "cancelRun": "取消工作流运行…",
+                    "powerOn": "开机…",
+                    "powerOff": "关机…",
+                    "destroy": "销毁…",
+                    "remove": "移除…"
+                }
             },
             "computers": {
                 "heading": "计算机",
@@ -17125,6 +17257,11 @@
                 "output": "输出",
                 "fullOutput": "打开完整输出",
                 "truncated": "中间部分保留在计算机上"
+            },
+            "neverRuns": {
+                "consent-missing": "永不运行 · 管理未启用：请在 {computer} 上运行 `ever-works-node start --manage`",
+                "node-removed": "永不运行 · 计算机已移除：请将计划移到另一台计算机",
+                "node-unsupported": "永不运行 · 请更新 {computer} 上的节点"
             }
         },
         "commands": {

@@ -2830,6 +2830,15 @@
             "scopedSection": {
                 "addExisting": "Mevcut olanı ekle",
                 "newTask": "Yeni Görev",
+                "doneOfTotal": "<pair><strong>{done}</strong> / {total}</pair> tamamlandı",
+                "openCount": "{count, plural, one {# açık Görev} other {# açık Görev}}",
+                "noneYet": "Henüz Görev yok",
+                "allComplete": "Tüm Görevler tamamlandı",
+                "scopes": {
+                    "workId": "bu Work içinde",
+                    "missionId": "bu Misyon içinde",
+                    "ideaId": "bu Fikir içinde"
+                },
                 "assignTitle": "Mevcut bir Görev ekle",
                 "assignSubtitle": "Yenisini oluşturmak yerine Bekleyenler’den bir Görev seçin.",
                 "assignSearchPlaceholder": "Görev ara…",
@@ -5347,6 +5356,12 @@
                     "worksUpdated": "Works güncellendi",
                     "worksSkipped": "Works atlandı",
                     "pluginsImported": "Eklentiler içe aktarıldı",
+                    "agentsImported": "Ajanlar içe aktarıldı",
+                    "agentsSkipped": "Ajanlar atlandı",
+                    "skillsImported": "Yetenekler içe aktarıldı",
+                    "skillsSkipped": "Yetenekler atlandı",
+                    "tasksImported": "Görevler içe aktarıldı",
+                    "tasksSkipped": "Görevler atlandı",
                     "warnings": "Uyarılar",
                     "errors": "Hatalar"
                 },
@@ -6367,7 +6382,13 @@
                     "secretRefPlaceholder": "tenant-job-runtime:42a1b8de:trigger:v3",
                     "jsonLabel": "Kimlik bilgileri JSON'u (yalnızca başvuru için)",
                     "jsonPlaceholder": "{\n    \"token\": \"...\"\n}",
-                    "jsonHelper": "Sağlayıcıya özel, şemaya dayalı formlar sonraki bir alt hikâyede gelecek. Şimdilik providers.md içindeki JSON yapısını serbest biçimli bir başvuru olarak yapıştırın."
+                    "jsonHelper": "Sağlayıcıya özel, şemaya dayalı formlar sonraki bir alt hikâyede gelecek. Şimdilik providers.md içindeki JSON yapısını serbest biçimli bir başvuru olarak yapıştırın.",
+                    "noTenantCredentialsTitle": "Kiracıdan kimlik bilgisi yok",
+                    "noTenantCredentialsDescription": "Bu sağlayıcıyı yalnızca operatör yapılandırır: kiracıdan kimlik bilgisi kabul etmez.",
+                    "noSchema": "<code>{provider}</code> sağlayıcısı için bilinen bir kimlik bilgisi alanı yok. Belki yalnızca operatör yapılandırabilir.",
+                    "required": "zorunlu",
+                    "revealSecret": "Gizli bilgiyi göster",
+                    "hideSecret": "Gizli bilgiyi gizle"
                 },
                 "trigger": {
                     "banner": {
@@ -6384,6 +6405,53 @@
                         "projectRefHelper": "Trigger.dev proje referansı (örn. proj_abc123). BYO / Geçersiz kılma için gerekli.",
                         "apiUrlLabel": "API URL'si (yalnızca kendi sunucunuzda)",
                         "apiUrlHelper": "Kendi sunucunuzda barındırılan bir örnek için Trigger.dev API uç noktasını geçersiz kılın. https://api.trigger.dev kullanmak için boş bırakın."
+                    }
+                },
+                "bullmq": {
+                    "fields": {
+                        "redisUrlLabel": "Redis URL",
+                        "redisUrlHelper": "BullMQ için Redis bağlantı dizesi. BYO / Geçersiz kılma için gerekli.",
+                        "queuePrefixLabel": "Kuyruk ön eki",
+                        "queuePrefixHelper": "Bu kiracının kuyruklarını ayıran Redis anahtar ön eki. Kiracıdan türetilen varsayılanı kullanmak için boş bırakın."
+                    }
+                },
+                "pgboss": {
+                    "fields": {
+                        "connectionStringLabel": "Postgres bağlantı dizesi",
+                        "connectionStringHelper": "pg-boss bağlantı dizesi. BYO / Geçersiz kılma için gerekli.",
+                        "schemaLabel": "pg-boss şeması",
+                        "schemaHelper": "Bu kiracının kuyruklarını ayıran Postgres şeması. Sunucu örneğinin varsayılan şemasını kullanmak için boş bırakın."
+                    }
+                },
+                "temporal": {
+                    "fields": {
+                        "namespaceLabel": "Temporal namespace",
+                        "namespaceHelper": "Bu kiracının Temporal namespace'i: her kiracının kendine ait bir tane vardır.",
+                        "addressLabel": "Temporal adresi",
+                        "addressHelper": "Kiracının Temporal kümesinin gRPC uç noktası.",
+                        "tlsCertLabel": "TLS istemci sertifikası (PEM)",
+                        "tlsCertHelper": "Kiracının kümesine bağlanmak için mTLS istemci sertifikası. PEM bloğunun tamamını yapıştırın.",
+                        "tlsKeyLabel": "TLS istemci anahtarı (PEM)",
+                        "tlsKeyHelper": "Yukarıdaki sertifikayla eşleşen mTLS istemci anahtarı."
+                    }
+                },
+                "inngest": {
+                    "fields": {
+                        "eventKeyLabel": "Inngest event key",
+                        "eventKeyHelper": "Kiracının Inngest projesine olay yayımlar. Yalnızca barındırılan Inngest için.",
+                        "signingKeyLabel": "Inngest signing key",
+                        "signingKeyHelper": "Inngest'in gönderdiği webhook isteklerini doğrular. Yalnızca barındırılan Inngest için."
+                    }
+                },
+                "node": {
+                    "providerName": "Fleet düğümleri",
+                    "fields": {
+                        "apiUrlLabel": "Platform API URL'si",
+                        "apiUrlHelper": "Düğümlerin iş istediği adres, örneğin https://api.ever.works. Düğümler yalnızca dışarı bağlanır: makinede hiçbir bağlantı noktası açılmaz.",
+                        "leaseTtlSecondsLabel": "Rezervasyon süresi (saniye)",
+                        "leaseTtlSecondsHelper": "Bir düğümün, rezervasyonunu yenilemesi gerekmeden önce bir işi ne kadar tuttuğu. Bir düğüm işin ortasında durursa iş bu süreden sonra yeniden sunulur.",
+                        "requiredCapabilitiesLabel": "Gerekli yetkinlik etiketleri",
+                        "requiredCapabilitiesHelper": "Bir düğümün bu işi alması için sahip olması gereken, virgülle ayrılmış etiketler, örneğin workspace,git. Kayıtlı her düğüme izin vermek için boş bırakın."
                     }
                 },
                 "actions": {
@@ -11463,6 +11531,7 @@
                     "tooShort": "En az {min} karakter olmalı.",
                     "tooLong": "En fazla {max} karakter olmalı.",
                     "patternMismatch": "Bu, uygulamanın istediği kalıpla eşleşmiyor.",
+                    "patternUnsupported": "Bu uygulamanın istediği kalıp, değeri denetlemek için kullanılamıyor. Kalıbı uygulama belirtiminde sadeleştirin.",
                     "generatedValueUseRotate": "Bu değer otomatik üretilir. Değiştirmek için yenileyin (rotate).",
                     "neverRotateNotAcknowledged": "Bu uygulama, bu değerin asla değişmemesi gerektiğini belirtiyor. Yenilemeden önce bunu anladığınızı onaylayın.",
                     "rotateConfirmationMismatch": "Yazdığınız ad bu değerin adıyla eşleşmiyor.",
@@ -14064,6 +14133,55 @@
             "project": "Proje",
             "default": "Work"
         },
+        "mergePolicyCard": {
+            "workTitle": "Birleştirme politikası",
+            "workSubtitle": "Ajanların bu Work için açtıkları pull request'leri birleştirip birleştiremeyeceğini ve bunun koşullarını belirler. Bu Work kendi değerini belirlemediği sürece her alan kuruluştan devralınır.",
+            "origin": {
+                "here": "Burada ayarlandı",
+                "default": "Platform varsayılanı",
+                "tenant": "Kiracıdan devralındı",
+                "organization": "Kuruluştan devralındı",
+                "work": "Work'ten devralındı",
+                "agent": "Ajandan devralındı"
+            },
+            "reset": "Devralınan değere sıfırla",
+            "fields": {
+                "allowAgentMerge": {
+                    "label": "Ajanlar pull request'leri birleştirebilir",
+                    "hint": "Pull request açmak ajanın ayrı bir iznidir. Bu ayar, birleştirmeyi denetler."
+                },
+                "requireGreenGate": {
+                    "label": "Kalite kapısının geçilmesini zorunlu kıl",
+                    "hint": "Bir ajanın birleştirebilmesi için çalıştırmanın tüm kabul kontrolleri geçmelidir."
+                },
+                "requireHumanApproval": {
+                    "label": "Bir kişinin onayını zorunlu kıl",
+                    "hint": "Bir ajanın kendi işini bitirmesi onay sayılmaz. Bir kişinin sürece dahil kalması için bunu açık bırakın."
+                },
+                "allowedMergeMethods": {
+                    "label": "İzin verilen birleştirme yöntemleri",
+                    "hint": "Hiçbiri seçilmezse ajanların her birleştirmesi reddedilir."
+                },
+                "protectedBranches": {
+                    "label": "Korumalı dallar",
+                    "hint": "Her satıra bir tane. Ajanlar bu dallara hiçbir zaman birleştirme yapamaz (büyük/küçük harf ayrımı yapılmaz)."
+                }
+            },
+            "summary": {
+                "loading": "Geçerli politika yükleniyor…",
+                "notAllowed": "Ajanlar burada pull request açabilir ancak birleştiremez.",
+                "noMethod": "İzin verilen bir birleştirme yöntemi yok, bu nedenle ajanlar burada birleştirme yapamaz.",
+                "always": "Ajanlar {methods} yöntemiyle birleştirebilir.",
+                "afterGate": "Kalite kapısı geçildiğinde ajanlar {methods} yöntemiyle birleştirebilir.",
+                "afterApproval": "Bir kişi onayladığında ajanlar {methods} yöntemiyle birleştirebilir.",
+                "afterGateAndApproval": "Kalite kapısı geçildiğinde ve bir kişi onayladığında ajanlar {methods} yöntemiyle birleştirebilir."
+            },
+            "saveBranches": "Dalları kaydet",
+            "errors": {
+                "loadFailed": "Geçerli birleştirme politikası yüklenemedi.",
+                "saveFailed": "Birleştirme politikası kaydedilemedi."
+            }
+        },
         "meetingsPage": {
             "title": "Toplantılar",
             "subtitle": "Platformun kaydettiği tüm toplantılar, en yeniden eskiye. Bir döküm ekleyin: özetlenir, hatırlanır ve etkinlik akışınızda paylaşılır.",
@@ -16484,7 +16602,21 @@
                     "warn": "Uyarı",
                     "info": "Not"
                 },
-                "since": "{time} başladı"
+                "since": "{time} başladı",
+                "actions": {
+                    "open": "Aç",
+                    "answer": "Yanıtla",
+                    "showCommand": "Komutu göster",
+                    "changeLimits": "Sınırları değiştir",
+                    "clearLimit": "Sınırı şimdi temizle",
+                    "clearLimits": "Sınırları şimdi temizle",
+                    "start": "Başlat",
+                    "cancelRun": "İş akışı çalıştırmasını iptal et…",
+                    "powerOn": "Gücü aç…",
+                    "powerOff": "Gücü kapat…",
+                    "destroy": "Yok et…",
+                    "remove": "Kaldır…"
+                }
             },
             "computers": {
                 "heading": "Bilgisayarlar",
@@ -17125,6 +17257,11 @@
                 "output": "çıktı",
                 "fullOutput": "Tam çıktıyı aç",
                 "truncated": "orta kısım bilgisayarda saklanıyor"
+            },
+            "neverRuns": {
+                "consent-missing": "HİÇ ÇALIŞMAZ · yönetim kapalı: {computer} bilgisayarında `ever-works-node start --manage` komutunu çalıştırın",
+                "node-removed": "HİÇ ÇALIŞMAZ · bilgisayar kaldırıldı: zamanlamayı başka bir bilgisayara taşıyın",
+                "node-unsupported": "HİÇ ÇALIŞMAZ · {computer} bilgisayarındaki düğümü güncelleyin"
             }
         },
         "commands": {
