@@ -1542,7 +1542,13 @@
                 "reset": "Скинути",
                 "status": "Статус"
             },
-            "loadFailed": "Не вдалося завантажити Місії."
+            "loadFailed": "Не вдалося завантажити Місії.",
+            "statuses": {
+                "active": "Активна",
+                "paused": "Призупинена",
+                "completed": "Завершена",
+                "failed": "Провалена"
+            }
         },
         "memoryPage": {
             "files": {
@@ -5424,6 +5430,20 @@
                     "goalError": "Не вдалося поставити запит на збірку в чергу",
                     "goalCanceled": "Запит на збірку Work Agent скасовано",
                     "cancelError": "Не вдалося скасувати запит на збірку"
+                },
+                "statuses": {
+                    "pending": "Очікує",
+                    "queued": "У черзі",
+                    "planning": "Планування",
+                    "researching": "Дослідження",
+                    "generating": "Генерація",
+                    "writing": "Написання",
+                    "running": "Виконується",
+                    "waiting-for-approval": "Очікує затвердження",
+                    "completed": "Завершено",
+                    "canceled": "Скасовано",
+                    "rejected": "Відхилено",
+                    "failed": "Не виконано"
                 }
             },
             "data": {

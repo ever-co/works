@@ -1542,7 +1542,13 @@
                 "created": "미션이 생성되었습니다",
                 "error": "미션을 생성하지 못했습니다. 다시 시도해 주세요."
             },
-            "loadFailed": "미션을 불러오지 못했습니다."
+            "loadFailed": "미션을 불러오지 못했습니다.",
+            "statuses": {
+                "active": "활성",
+                "paused": "일시 중지됨",
+                "completed": "완료",
+                "failed": "실패"
+            }
         },
         "memoryPage": {
             "files": {
@@ -5424,6 +5430,20 @@
                     "goalError": "빌드 요청을 대기열에 추가하지 못했습니다",
                     "goalCanceled": "Work 에이전트 빌드 요청이 취소되었습니다",
                     "cancelError": "빌드 요청을 취소하지 못했습니다"
+                },
+                "statuses": {
+                    "pending": "대기 중",
+                    "queued": "대기열에 있음",
+                    "planning": "계획 중",
+                    "researching": "조사 중",
+                    "generating": "생성 중",
+                    "writing": "작성 중",
+                    "running": "실행 중",
+                    "waiting-for-approval": "승인 대기 중",
+                    "completed": "완료",
+                    "canceled": "취소됨",
+                    "rejected": "거부됨",
+                    "failed": "실패"
                 }
             },
             "data": {

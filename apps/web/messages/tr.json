@@ -1542,7 +1542,13 @@
                 "reset": "Sıfırla",
                 "status": "Durum"
             },
-            "loadFailed": "Misyonlar yüklenemedi."
+            "loadFailed": "Misyonlar yüklenemedi.",
+            "statuses": {
+                "active": "Etkin",
+                "paused": "Duraklatıldı",
+                "completed": "Tamamlandı",
+                "failed": "Başarısız"
+            }
         },
         "memoryPage": {
             "files": {
@@ -5424,6 +5430,20 @@
                     "goalError": "Oluşturma isteği sıraya alınamadı",
                     "goalCanceled": "Work ajanı oluşturma isteği iptal edildi",
                     "cancelError": "Oluşturma isteği iptal edilemedi"
+                },
+                "statuses": {
+                    "pending": "Beklemede",
+                    "queued": "Sırada",
+                    "planning": "Planlanıyor",
+                    "researching": "Araştırılıyor",
+                    "generating": "Oluşturuluyor",
+                    "writing": "Yazılıyor",
+                    "running": "Çalışıyor",
+                    "waiting-for-approval": "Onay bekliyor",
+                    "completed": "Tamamlandı",
+                    "canceled": "İptal edildi",
+                    "rejected": "Reddedildi",
+                    "failed": "Başarısız"
                 }
             },
             "data": {

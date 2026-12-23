@@ -1542,7 +1542,13 @@
                 "reset": "Reimposta",
                 "status": "Stato"
             },
-            "loadFailed": "Impossibile caricare le Missioni."
+            "loadFailed": "Impossibile caricare le Missioni.",
+            "statuses": {
+                "active": "Attiva",
+                "paused": "In pausa",
+                "completed": "Completata",
+                "failed": "Non riuscita"
+            }
         },
         "memoryPage": {
             "files": {
@@ -5424,6 +5430,20 @@
                     "goalError": "Impossibile mettere in coda la richiesta di build",
                     "goalCanceled": "Richiesta di build dell’Agente Work annullata",
                     "cancelError": "Impossibile annullare la richiesta di build"
+                },
+                "statuses": {
+                    "pending": "In attesa",
+                    "queued": "In coda",
+                    "planning": "Pianificazione in corso",
+                    "researching": "Ricerca in corso",
+                    "generating": "Generazione in corso",
+                    "writing": "Scrittura in corso",
+                    "running": "In esecuzione",
+                    "waiting-for-approval": "In attesa di approvazione",
+                    "completed": "Completata",
+                    "canceled": "Annullata",
+                    "rejected": "Rifiutata",
+                    "failed": "Non riuscita"
                 }
             },
             "data": {

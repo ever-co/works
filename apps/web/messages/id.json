@@ -1542,7 +1542,13 @@
                 "reset": "Atur ulang",
                 "status": "Status"
             },
-            "loadFailed": "Misi tidak dapat dimuat."
+            "loadFailed": "Misi tidak dapat dimuat.",
+            "statuses": {
+                "active": "Aktif",
+                "paused": "Dijeda",
+                "completed": "Selesai",
+                "failed": "Gagal"
+            }
         },
         "memoryPage": {
             "files": {
@@ -5424,6 +5430,20 @@
                     "goalError": "Gagal mengantrekan permintaan build",
                     "goalCanceled": "Permintaan build agen Work dibatalkan",
                     "cancelError": "Gagal membatalkan permintaan build"
+                },
+                "statuses": {
+                    "pending": "Menunggu",
+                    "queued": "Dalam antrean",
+                    "planning": "Merencanakan",
+                    "researching": "Meriset",
+                    "generating": "Membuat",
+                    "writing": "Menulis",
+                    "running": "Berjalan",
+                    "waiting-for-approval": "Menunggu persetujuan",
+                    "completed": "Selesai",
+                    "canceled": "Dibatalkan",
+                    "rejected": "Ditolak",
+                    "failed": "Gagal"
                 }
             },
             "data": {

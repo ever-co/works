@@ -1573,7 +1573,13 @@
             "menu": {
                 "chat": "En discuter"
             },
-            "loadFailed": "Impossible de charger les Missions."
+            "loadFailed": "Impossible de charger les Missions.",
+            "statuses": {
+                "active": "Active",
+                "paused": "En pause",
+                "completed": "Terminée",
+                "failed": "Échouée"
+            }
         },
         "memoryPage": {
             "files": {
@@ -5665,6 +5671,20 @@
                     "goalError": "Échec de la mise en file d'attente de la demande de build",
                     "goalCanceled": "Demande de build de l'agent Work annulée",
                     "cancelError": "Échec de l'annulation de la demande de build"
+                },
+                "statuses": {
+                    "pending": "En attente",
+                    "queued": "En file d’attente",
+                    "planning": "Planification en cours",
+                    "researching": "Recherche en cours",
+                    "generating": "Génération en cours",
+                    "writing": "Rédaction en cours",
+                    "running": "En cours",
+                    "waiting-for-approval": "En attente d’approbation",
+                    "completed": "Terminée",
+                    "canceled": "Annulée",
+                    "rejected": "Rejetée",
+                    "failed": "Échouée"
                 }
             },
             "data": {

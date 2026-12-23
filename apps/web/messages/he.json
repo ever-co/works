@@ -1573,7 +1573,13 @@
             "menu": {
                 "chat": "שוחח על זה"
             },
-            "loadFailed": "לא ניתן היה לטעון את היוזמות."
+            "loadFailed": "לא ניתן היה לטעון את היוזמות.",
+            "statuses": {
+                "active": "פעילה",
+                "paused": "מושהית",
+                "completed": "הושלמה",
+                "failed": "נכשלה"
+            }
         },
         "memoryPage": {
             "files": {
@@ -5665,6 +5671,20 @@
                     "goalError": "הוספת בקשת בנייה לתור נכשלה",
                     "goalCanceled": "בקשת בנייה של סוכן Work בוטלה",
                     "cancelError": "ביטול בקשת בנייה נכשל"
+                },
+                "statuses": {
+                    "pending": "ממתינה",
+                    "queued": "בתור",
+                    "planning": "בתכנון",
+                    "researching": "במחקר",
+                    "generating": "ביצירה",
+                    "writing": "בכתיבה",
+                    "running": "פועלת",
+                    "waiting-for-approval": "ממתינה לאישור",
+                    "completed": "הושלמה",
+                    "canceled": "בוטלה",
+                    "rejected": "נדחתה",
+                    "failed": "נכשלה"
                 }
             },
             "data": {

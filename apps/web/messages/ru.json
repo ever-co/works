@@ -1542,7 +1542,13 @@
                 "reset": "Сбросить",
                 "status": "Статус"
             },
-            "loadFailed": "Не удалось загрузить Миссии."
+            "loadFailed": "Не удалось загрузить Миссии.",
+            "statuses": {
+                "active": "Активна",
+                "paused": "Приостановлена",
+                "completed": "Завершена",
+                "failed": "Провалена"
+            }
         },
         "memoryPage": {
             "files": {
@@ -5424,6 +5430,20 @@
                     "goalError": "Не удалось поставить запрос на сборку в очередь",
                     "goalCanceled": "Запрос на сборку Work Agent отменен",
                     "cancelError": "Не удалось отменить запрос на сборку"
+                },
+                "statuses": {
+                    "pending": "Ожидает",
+                    "queued": "В очереди",
+                    "planning": "Планирование",
+                    "researching": "Исследование",
+                    "generating": "Генерация",
+                    "writing": "Написание",
+                    "running": "Выполняется",
+                    "waiting-for-approval": "Ожидает утверждения",
+                    "completed": "Завершён",
+                    "canceled": "Отменён",
+                    "rejected": "Отклонён",
+                    "failed": "Не выполнен"
                 }
             },
             "data": {

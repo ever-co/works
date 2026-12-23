@@ -1573,7 +1573,13 @@
             "menu": {
                 "chat": "الدردشة حول ذلك"
             },
-            "loadFailed": "تعذّر تحميل المبادرات."
+            "loadFailed": "تعذّر تحميل المبادرات.",
+            "statuses": {
+                "active": "نشطة",
+                "paused": "متوقفة مؤقتًا",
+                "completed": "مكتملة",
+                "failed": "فاشلة"
+            }
         },
         "memoryPage": {
             "files": {
@@ -5665,6 +5671,20 @@
                     "goalError": "فشل وضع طلب البناء في قائمة الانتظار",
                     "goalCanceled": "تم إلغاء طلب البناء الخاص بوكيل Work",
                     "cancelError": "فشل إلغاء طلب البناء"
+                },
+                "statuses": {
+                    "pending": "معلق",
+                    "queued": "في قائمة الانتظار",
+                    "planning": "جارٍ التخطيط",
+                    "researching": "جارٍ البحث",
+                    "generating": "جارٍ التوليد",
+                    "writing": "جارٍ الكتابة",
+                    "running": "قيد التشغيل",
+                    "waiting-for-approval": "بانتظار الموافقة",
+                    "completed": "مكتمل",
+                    "canceled": "ملغى",
+                    "rejected": "مرفوض",
+                    "failed": "فاشل"
                 }
             },
             "data": {
