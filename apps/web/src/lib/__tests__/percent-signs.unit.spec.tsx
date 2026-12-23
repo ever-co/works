@@ -1,17 +1,39 @@
 import { render } from '@testing-library/react';
 import { NextIntlClientProvider } from 'next-intl';
-import type { ReactElement } from 'react';
+import type { ComponentProps, ReactElement } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { CanvasArtifactView } from '@/components/ai/canvas/CanvasArtifactView';
 import { ChatAttachmentChips } from '@/components/ai/ChatAttachments';
 import { AttachmentStrip } from '@/components/common/composer/AttachmentStrip';
+import { GenerationConsole } from '@/components/onboarding/GenerationConsole';
+import { INITIAL_CONSOLE_STATE } from '@/components/onboarding/generation-console';
+import { TasksScopedSection } from '@/components/tasks/TasksScopedSection';
+import { LiveRun } from '@/components/work-agent/live-run';
+import { GenerationProgress } from '@/components/works/detail/generator/GenerationProgress';
+import { WorkStatusCard } from '@/components/works/detail/WorkStatusCard';
 import { localeMessages } from './locale-messages';
+
+const WORK = vi.hoisted(() => ({
+    id: 'work-1',
+    generateStatus: { status: 'generating', step: 'collect', progress: 40 },
+}));
 
 vi.mock('@/i18n/navigation', () => ({
     Link: () => null,
     useRouter: () => ({ push: vi.fn(), refresh: vi.fn() }),
 }));
 vi.mock('@/components/ai/ChatMarkdown', () => ({ ChatMarkdown: () => null }));
+vi.mock('@/components/tasks/AddExistingTaskButton', () => ({ AddExistingTaskButton: () => null }));
+vi.mock('@/components/works/detail/generator/CancelGenerationButton', () => ({
+    CancelGenerationButton: () => null,
+}));
+vi.mock('@/components/works/detail/WorkDetailContext', () => ({
+    useWorkDetail: () => ({ work: WORK }),
+}));
+
+type Work = ComponentProps<typeof WorkStatusCard>['work'];
+type Tasks = ComponentProps<typeof TasksScopedSection>['tasks'];
+type Run = ComponentProps<typeof LiveRun>['activeRun'];
 
 const UPLOADING_FILE = {
     kind: 'file' as const,
@@ -21,6 +43,11 @@ const UPLOADING_FILE = {
     progress: 40,
     uploading: true,
 };
+
+const TASKS = ['done', 'done', 'todo', 'todo', 'todo'].map((status, index) => ({
+    id: `task-${index}`,
+    status,
+})) as unknown as Tasks;
 
 function canvas(component: 'progress' | 'gauge' | 'funnel', props: Record<string, unknown>) {
     return (
@@ -63,6 +90,44 @@ const PLACES: Array<[string, () => ReactElement]> = [
             />
         ),
     ],
+    [
+        'the finished Tasks',
+        () => <TasksScopedSection tasks={TASKS} scopeLabel="Work" scopeId="work-1" />,
+    ],
+    [
+        'a run of the Work agent',
+        () => (
+            <LiveRun
+                activeRun={
+                    {
+                        status: 'running',
+                        progressPercent: 40,
+                        summary: { worksCreated: 2, itemsCreated: 11 },
+                    } as unknown as Run
+                }
+                logs={[]}
+                labels={{
+                    worksMetric: '',
+                    itemsMetric: '',
+                    emptyWaitingForUpdate: '',
+                    emptyNoActiveRun: '',
+                }}
+            />
+        ),
+    ],
+    [
+        'the first generation',
+        () => (
+            <GenerationConsole
+                state={{ ...INITIAL_CONSOLE_STATE, phase: 'generating', progress: 40 }}
+                elapsedMs={0}
+                onOpenWork={vi.fn()}
+                onRetry={vi.fn()}
+            />
+        ),
+    ],
+    ['a generation', () => <GenerationProgress work={WORK as unknown as Work} />],
+    ['the status of a Work', () => <WorkStatusCard work={WORK as unknown as Work} />],
 ];
 
 function textIn(locale: string, content: ReactElement): string {

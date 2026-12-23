@@ -1,4 +1,6 @@
+import { useLocale } from 'next-intl';
 import type { WorkAgentRun, WorkAgentRunLog } from '@/lib/api/work-agent';
+import { percentText } from '@/lib/utils/number-text';
 import { LogList } from './log-list';
 import { Metric } from './metric';
 import { WorkAgentStatusPill } from './work-agent-status-pill';
@@ -20,6 +22,11 @@ export interface LiveRunLabels {
     itemsMetric: string;
     emptyWaitingForUpdate: string;
     emptyNoActiveRun: string;
+}
+
+function ProgressPercent({ value }: { value: number }) {
+    const locale = useLocale();
+    return percentText(value, locale);
 }
 
 export function LiveRun({
@@ -44,7 +51,7 @@ export function LiveRun({
             <div className="flex items-center justify-between gap-3">
                 <WorkAgentStatusPill status={activeRun.status} />
                 <span className="text-xs text-text-muted dark:text-text-muted-dark">
-                    {activeRun.progressPercent}%
+                    <ProgressPercent value={activeRun.progressPercent} />
                 </span>
             </div>
             <div className="h-2 rounded-full bg-surface-secondary dark:bg-surface-secondary-dark overflow-hidden">
