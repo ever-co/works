@@ -26,19 +26,19 @@ export function toggledSidebarOpen(state: SidebarOpenState, isDesktop: boolean):
  * Where the side menu stands: off screen, beside the page, or over it. Between
  * `lg` and `xl` a closed menu still sits in the row beside the page, so its
  * negative margin must equal its own width: a larger one pulls the page off
- * the left edge, a smaller one leaves a gap.
+ * the screen, a smaller one leaves a gap. In Arabic and Hebrew it stands on the right.
  */
 export function sidebarPositionClasses(state: SidebarOpenState, isCollapsed: boolean): string {
     if (state === null) {
-        return '-left-80 lg:left-0';
+        return '-start-80 lg:start-0';
     }
     if (state) {
-        return 'left-0';
+        return 'start-0';
     }
     if (isCollapsed) {
-        return '-left-80 lg:-ml-16';
+        return '-start-80 lg:-ms-16';
     }
-    return '-left-80 lg:-ml-60';
+    return '-start-80 lg:-ms-60';
 }
 
 /** The header's menu button hides where the menu already stands beside the page. */

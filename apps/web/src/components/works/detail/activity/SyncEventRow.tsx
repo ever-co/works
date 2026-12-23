@@ -75,9 +75,9 @@ export function SyncEventRow({ event }: SyncEventRowProps) {
                 </div>
                 {event.kind === 'success' && (
                     <div className="mt-1 text-xs text-text-secondary dark:text-text-secondary-dark">
-                        <span className="font-mono">
+                        <bdi dir="ltr" className="font-mono">
                             {sha(event.beforeSha)} → {sha(event.afterSha)}
-                        </span>{' '}
+                        </bdi>{' '}
                         <span>· {t('files', { count: event.filesChanged })}</span>
                         {typeof event.durationMs === 'number' && (
                             <span> · {durationText(event.durationMs, unitText)}</span>

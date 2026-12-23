@@ -452,7 +452,7 @@ describe('IdeaCard (Phase 5 PR M)', () => {
           >
             <button
               aria-label="actions.dismissAria"
-              class="absolute top-3.5 right-3.5 z-10 p-1 rounded-md text-text-muted hover:text-text dark:hover:text-text-dark hover:bg-surface dark:hover:bg-surface-dark transition-colors opacity-0 group-hover:opacity-100 focus:opacity-100 disabled:opacity-40"
+              class="absolute top-3.5 end-3.5 z-10 p-1 rounded-md text-text-muted hover:text-text dark:hover:text-text-dark hover:bg-surface dark:hover:bg-surface-dark transition-colors opacity-0 group-hover:opacity-100 focus:opacity-100 disabled:opacity-40"
               type="button"
             >
               <svg
@@ -482,7 +482,7 @@ describe('IdeaCard (Phase 5 PR M)', () => {
               href="/ideas/prop-1"
             />
             <div
-              class="mb-3 pr-7 flex flex-wrap items-center gap-1.5"
+              class="mb-3 pe-7 flex flex-wrap items-center gap-1.5"
             >
               <span
                 class="inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[11px] font-medium ring-1 ring-inset capitalize bg-slate-500/10 text-slate-600 dark:text-slate-300 ring-slate-500/20"
@@ -496,7 +496,7 @@ describe('IdeaCard (Phase 5 PR M)', () => {
               </span>
             </div>
             <h3
-              class="mb-2 pr-1 min-w-0 text-sm font-semibold text-text dark:text-text-dark leading-snug line-clamp-2"
+              class="mb-2 pe-1 min-w-0 text-sm font-semibold text-text dark:text-text-dark leading-snug line-clamp-2"
             >
               Top AI coding assistants
             </h3>
@@ -528,7 +528,7 @@ describe('IdeaCard (Phase 5 PR M)', () => {
               </span>
             </div>
             <p
-              class="text-[10px] italic text-text-secondary dark:text-text-secondary-dark line-clamp-2 mb-2 border-l-2 border-border/60 dark:border-white/10 pl-2.5"
+              class="text-[10px] italic text-text-secondary dark:text-text-secondary-dark line-clamp-2 mb-2 border-s-2 border-border/60 dark:border-white/10 ps-2.5"
             >
               "
               Picks adjacent to the user accepting Claude Code

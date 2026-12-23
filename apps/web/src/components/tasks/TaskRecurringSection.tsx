@@ -133,9 +133,12 @@ function ActivePanel({ task }: { task: Task }) {
                 {/* Cron and RRULE are stored in separate columns (XOR), so the
                     row names whichever dialect this template actually uses. */}
                 <RecurrenceRow label={task.recurrenceCron ? t('cron') : t('rule')}>
-                    <span className="text-xs font-mono break-all text-text dark:text-text-dark">
+                    <bdi
+                        dir="ltr"
+                        className="text-xs font-mono break-all text-text dark:text-text-dark"
+                    >
                         {task.recurrenceCron ?? task.recurrenceRule ?? '—'}
-                    </span>
+                    </bdi>
                 </RecurrenceRow>
                 {task.recurrenceTimezone && (
                     <RecurrenceRow label={t('timezone')}>

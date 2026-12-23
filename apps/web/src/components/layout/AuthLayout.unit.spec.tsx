@@ -32,4 +32,21 @@ describe('AuthLayout', () => {
         expect(panel.filter((name) => PHYSICAL_SIDE.test(name))).toEqual([]);
         expect(form.filter((name) => PHYSICAL_SIDE.test(name))).toEqual([]);
     });
+
+    it('places the four steps around the picture by the reading direction', () => {
+        render(
+            <AuthLayout title="Sign in" subtitle="">
+                <form />
+            </AuthLayout>,
+        );
+        const places = ['step1', 'step2', 'step3', 'step4'].map((step) => {
+            const label = screen.getByText(`layout.auth.feature.howItWorks.${step}`);
+            return label.closest<HTMLElement>('.absolute')?.getAttribute('style');
+        });
+
+        expect(places[0]).toContain('inset-inline-end: calc(80%)');
+        expect(places[1]).toContain('inset-inline-start: calc(80%)');
+        expect(places[2]).toContain('inset-inline-end: calc(80%)');
+        expect(places[3]).toContain('inset-inline-start: calc(80%)');
+    });
 });

@@ -189,7 +189,9 @@ export function WorkPullRequestsClient({
                                                     #{pr.number} {pr.title}
                                                 </span>
                                                 <span className="mt-0.5 block truncate font-mono text-xs text-text-secondary dark:text-text-secondary-dark">
-                                                    {pr.head} → {pr.base}
+                                                    <bdi dir="ltr">
+                                                        {pr.head} → {pr.base}
+                                                    </bdi>
                                                     {pr.author ? ` · ${pr.author.username}` : ''}
                                                 </span>
                                             </button>

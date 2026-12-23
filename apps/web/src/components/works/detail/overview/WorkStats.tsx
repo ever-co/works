@@ -73,7 +73,7 @@ function StatCard({ title, value, icon, iconColor, className, metricId, hint }: 
                     </p>
                 )}
 
-                <div className="absolute top-2 sm:top-3 right-2 sm:right-3">
+                <div className="absolute top-2 sm:top-3 end-2 sm:end-3">
                     <span className={cn(iconColor, 'block')}>{icon}</span>
                 </div>
             </div>

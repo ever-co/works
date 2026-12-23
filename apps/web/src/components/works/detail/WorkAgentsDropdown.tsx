@@ -238,8 +238,8 @@ export function WorkAgentsDropdown({
                                                 href={ROUTES.DASHBOARD_AGENT(agent.id)}
                                                 className={cn(
                                                     'cursor-pointer items-center gap-2.5 py-2',
-                                                    quickActionCount === 1 && 'pr-10',
-                                                    quickActionCount === 2 && 'pr-18',
+                                                    quickActionCount === 1 && 'pe-10',
+                                                    quickActionCount === 2 && 'pe-18',
                                                 )}
                                             >
                                                 <span
@@ -288,7 +288,7 @@ export function WorkAgentsDropdown({
                                             </Link>
                                         </DropdownMenuItem>
                                         {quickActionCount > 0 && (
-                                            <div className="absolute right-2 top-1/2 z-10 flex -translate-y-1/2 items-center gap-0.5">
+                                            <div className="absolute end-2 top-1/2 z-10 flex -translate-y-1/2 items-center gap-0.5">
                                                 {hasQuickAction && (
                                                     <button
                                                         type="button"
