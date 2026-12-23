@@ -32,9 +32,9 @@ const NOT_CONFIGURED = {
     env: [],
 };
 
-function panel(messages = localeMessages('de')) {
+function panel(locale = 'de', messages = localeMessages(locale)) {
     return (
-        <NextIntlClientProvider locale="de" messages={messages} timeZone="UTC">
+        <NextIntlClientProvider locale={locale} messages={messages} timeZone="UTC">
             <RuntimeEnvManagement work={WORK} />
         </NextIntlClientProvider>
     );
@@ -52,7 +52,9 @@ describe('RuntimeEnvManagement', () => {
         actions.getWorkRuntimeEnv.mockResolvedValue(NOT_CONFIGURED);
     });
 
-    afterEach(() => cleanup());
+    afterEach(() => {
+        cleanup();
+    });
 
     it('reads the panel in the language of the page', async () => {
         render(panel());
@@ -76,6 +78,20 @@ describe('RuntimeEnvManagement', () => {
         expect(screen.getByText('Sie verwenden Ever Works DB')).toBeInTheDocument();
         expect(screen.getByText(/Wechseln Sie oben zu „Eigene DB“/)).toBeInTheDocument();
         expect(screen.getByRole('button', { name: 'Ever Works DB verwenden' })).toBeInTheDocument();
+    });
+
+    it.each([
+        ['ar', '”قاعدة بيانات مخصصة“'],
+        ['he', '”מסד נתונים משלכם“'],
+        ['ja', '「独自の DB」'],
+        ['zh', '“自定义数据库”'],
+    ])('names the other choice in %s', async (locale, quotedCustomCard) => {
+        render(panel(locale));
+
+        fireEvent.click(await screen.findByText('Ever Works DB'));
+
+        const note = screen.getByText((text) => text.includes(quotedCustomCard));
+        expect(note).toBeInTheDocument();
     });
 
     it('says in the language of the page how a test and a save went', async () => {
@@ -119,7 +135,7 @@ describe('RuntimeEnvManagement', () => {
         await screen.findByText('Eigene DB');
         typeConnection();
 
-        rerender(panel(structuredClone(localeMessages('de'))));
+        rerender(panel('de', structuredClone(localeMessages('de'))));
 
         expect(actions.getWorkRuntimeEnv).toHaveBeenCalledTimes(1);
         expect(screen.getByPlaceholderText(/^postgresql:/)).toHaveValue(
