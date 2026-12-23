@@ -1047,7 +1047,7 @@
         "title": "Dasbor",
         "connectGithub": {
             "title": "Hubungkan akun GitHub Anda",
-            "description": "GitHub diperlukan untuk membuat dan mengelola repositori karya. Hubungkan akun Anda untuk memulai.",
+            "description": "GitHub diperlukan untuk membuat dan mengelola repositori Work. Hubungkan akun Anda untuk memulai.",
             "connect": "Hubungkan GitHub",
             "dismiss": "Saya akan melakukannya nanti"
         },
@@ -4754,12 +4754,12 @@
             },
             "empty": {
                 "title": "Belum ada karya",
-                "description": "Buat karya bertenaga AI pertama Anda untuk mulai mengatur dan memamerkan konten Anda.",
+                "description": "Buat Work bertenaga AI pertama Anda untuk mulai mengatur dan memamerkan konten Anda.",
                 "action": "Buat Work Pertama Anda",
                 "notFound": {
                     "title": "Tidak ditemukan karya",
                     "withSearch": "Coba sesuaikan istilah pencarian Anda",
-                    "withoutSearch": "Buat karya bertenaga AI pertama Anda untuk memulai"
+                    "withoutSearch": "Buat Work bertenaga AI pertama Anda untuk memulai"
                 }
             },
             "viewMode": {
@@ -12750,7 +12750,7 @@
             "cannotDisableSystem": "Plugin sistem tidak dapat dinonaktifkan",
             "disableFailed": "Gagal menonaktifkan plugin",
             "autoEnableForWorks": "Juga aktifkan untuk semua karya",
-            "autoEnableForWorksDescription": "Plugin ini akan otomatis aktif di semua karya Anda. Anda masih bisa menonaktifkannya per karya.",
+            "autoEnableForWorksDescription": "Plugin ini akan otomatis aktif di semua Works Anda. Anda masih bisa menonaktifkannya per Work.",
             "confirmDisable": "Konfirmasi Nonaktifkan",
             "cancel": "Batal",
             "missingRequiredFields": "Field yang diperlukan hilang: {fields}",

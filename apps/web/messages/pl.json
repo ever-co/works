@@ -1047,7 +1047,7 @@
         "title": "Pulpit",
         "connectGithub": {
             "title": "Połącz konto GitHub",
-            "description": "GitHub jest wymagany do tworzenia i zarządzania repozytoriami prac. Połącz konto, aby zacząć.",
+            "description": "GitHub jest wymagany do tworzenia i zarządzania repozytoriami Work. Połącz konto, aby zacząć.",
             "connect": "Połącz GitHub",
             "dismiss": "Zrobię to później"
         },
@@ -4754,12 +4754,12 @@
             },
             "empty": {
                 "title": "Brak prac",
-                "description": "Utwórz swoją pierwszą pracę zasilaną AI, aby zacząć organizować i prezentować treści.",
+                "description": "Utwórz swój pierwszy Work zasilany AI, aby zacząć organizować i prezentować treści.",
                 "action": "Utwórz swój pierwszy Work",
                 "notFound": {
                     "title": "Nie znaleziono prac",
                     "withSearch": "Spróbuj dostosować warunki wyszukiwania",
-                    "withoutSearch": "Utwórz swoją pierwszą pracę zasilaną AI, aby zacząć"
+                    "withoutSearch": "Utwórz swój pierwszy Work zasilany AI, aby zacząć"
                 }
             },
             "viewMode": {
@@ -11245,7 +11245,7 @@
             },
             "deployProvider": {
                 "title": "Dostawca wdrożenia",
-                "description": "Wybierz miejsce wdrożenia swojej Pracy",
+                "description": "Wybierz miejsce wdrożenia swojego Work",
                 "noProviders": "Brak dostępnych dostawców wdrożenia",
                 "notConfigured": "Nieskonfigurowany",
                 "configured": "Gotowy do wdrożenia",
@@ -11264,10 +11264,10 @@
             },
             "ai": {
                 "title": "Utwórz z AI",
-                "subtitle": "Opisz pomysł na pracę w naturalnym języku, a AI zajmie się konfiguracją",
+                "subtitle": "Opisz pomysł na Work w naturalnym języku, a AI zajmie się konfiguracją",
                 "getStarted": "Rozpocznij",
-                "formTitle": "Utwórz pracę z AI",
-                "formSubtitle": "Opisz pomysł na pracę, a AI zajmie się konfiguracją i generowaniem początkowej zawartości",
+                "formTitle": "Utwórz Work z AI",
+                "formSubtitle": "Opisz pomysł na Work, a AI zajmie się konfiguracją i generowaniem początkowej zawartości",
                 "workNameLabel": "Nazwa Work",
                 "workNamePlaceholder": "np. Świetne narzędzia AI",
                 "workNameHelp": "AI zasugeruje nazwę, jeśli zostawisz to puste",
@@ -11278,7 +11278,7 @@
                 "slugUseSuggestion": "Użyj {suggestion}",
                 "slugCheckError": "Nie udało się sprawdzić dostępności — możesz mimo to kontynuować",
                 "githubRequired": "Najpierw połącz konto GitHub.",
-                "promptPlaceholder": "Opisz, jaką pracę chcesz utworzyć, jakie elementy powinna zawierać i wszelkie konkretne wymagania...",
+                "promptPlaceholder": "Opisz, jaki Work chcesz utworzyć, jakie elementy powinien zawierać i wszelkie konkretne wymagania...",
                 "inspirationText": "Potrzebujesz inspiracji? Wypróbuj jedną z tych:",
                 "examplePrompts": {
                     "0": {
@@ -11307,7 +11307,7 @@
                     },
                     "6": {
                         "name": "Narzędzia dla twórców indie",
-                        "prompt": "Utwórz pracę katalogującą narzędzia i usługi dla twórców indie i samodzielnych założycieli"
+                        "prompt": "Utwórz Work katalogujący narzędzia i usługi dla twórców indie i samodzielnych założycieli"
                     },
                     "7": {
                         "name": "Inspiracje projektowe",
@@ -11322,12 +11322,12 @@
                     "3": "Skonfiguruje repozytorium GitHub z odpowiednią dokumentacją"
                 },
                 "generateButton": "Generuj z AI",
-                "generatingButton": "Generowanie pracy...",
+                "generatingButton": "Generowanie Work...",
                 "cancelButton": "Anuluj",
                 "noteTitle": "Uwaga:",
-                "noteText": "Generowanie AI zazwyczaj trwa 2-5 minut w zależności od złożoności żądania. Zostaniesz powiadomiony, gdy praca będzie gotowa.",
+                "noteText": "Generowanie AI zazwyczaj trwa 2-5 minut w zależności od złożoności żądania. Zostaniesz powiadomiony, gdy Twój Work będzie gotowy.",
                 "errors": {
-                    "promptRequired": "Opisz, jaką pracę chcesz utworzyć",
+                    "promptRequired": "Opisz, jaki Work chcesz utworzyć",
                     "unconfiguredProviders": "{providers} nie skonfigurowane. Odwiedź Ustawienia → Wtyczki, aby skonfigurować przed generowaniem.",
                     "nameRequired": "Nazwa Work jest wymagana",
                     "slugRequired": "Slug Work jest wymagany",
@@ -11340,7 +11340,7 @@
                 "success": {
                     "started": "Work utworzony, trwa generowanie zawartości…",
                     "generating": "AI generuje zawartość. Może to zająć kilka minut...",
-                    "created": "Praca utworzona pomyślnie!"
+                    "created": "Work utworzony pomyślnie!"
                 },
                 "advancedSettings": "Zaawansowane ustawienia",
                 "advancedSubtitle": "Skonfiguruj ustawienia organizacji i repozytorium",
@@ -11348,7 +11348,7 @@
                 "organizationHelp": "Twórz repozytoria w organizacji zamiast na koncie osobistym",
                 "organizationNameLabel": "Nazwa organizacji",
                 "organizationNamePlaceholder": "Wprowadź nazwę organizacji",
-                "websiteTemplateHelperText": "Wybierz szablon Pracy, który zostanie użyty przy pierwszym utworzeniu repozytorium Pracy.",
+                "websiteTemplateHelperText": "Wybierz szablon Work, który zostanie użyty przy pierwszym utworzeniu repozytorium Work.",
                 "slugLabel": "Slug Work",
                 "slugPlaceholder": "awesome-ai-tools",
                 "slugHelp": "Identyfikator odpowiedni do adresu URL. Generowany automatycznie z nazwy; edytuj go, aby zmienić."
@@ -11358,7 +11358,7 @@
                 "formSubtitle": "Zarejestruj istniejące repozytorium kodu jako Work. Nic nie jest generowane ani wdrażane — zadania, cele i uruchomienia floty po prostu pracują w tym repozytorium.",
                 "urlLabel": "URL repozytorium",
                 "urlPlaceholder": "https://github.com/ever-co/works",
-                "urlHelp": "Repozytorium GitHub, do którego masz dostęp. Staje się bez zmian repozytorium danych Worka.",
+                "urlHelp": "Repozytorium GitHub, do którego masz dostęp. Staje się bez zmian repozytorium danych tego Work.",
                 "nameLabel": "Nazwa Work",
                 "slugLabel": "Slug Work",
                 "slugHelp": "Identyfikator przyjazny dla URL. Pochodzi z nazwy repozytorium — edytuj, aby nadpisać.",
@@ -11375,10 +11375,10 @@
             },
             "manual": {
                 "title": "Utwórz ręcznie",
-                "subtitle": "Skonfiguruj pracę z pełną kontrolą nad każdą opcją",
+                "subtitle": "Skonfiguruj swój Work z pełną kontrolą nad każdą opcją",
                 "configureNow": "Skonfiguruj teraz",
-                "formTitle": "Utwórz pracę ręcznie",
-                "formSubtitle": "Skonfiguruj pracę z pełną kontrolą nad ustawieniami",
+                "formTitle": "Utwórz Work ręcznie",
+                "formSubtitle": "Skonfiguruj swój Work z pełną kontrolą nad ustawieniami",
                 "proposalBanner": {
                     "title": "Wstępnie wypełniono na podstawie propozycji AI.",
                     "subtitle": "Przed utworzeniem możesz wszystko dostosować."
@@ -11395,10 +11395,10 @@
                 "advancedSettings": "Zaawansowane ustawienia",
                 "advancedSubtitle": "Organizacja, niestandardowe nagłówki i więcej",
                 "organizationLabel": "Utwórz w organizacji",
-                "organizationHelp": "Utwórz tę pracę w organizacji GitHub zamiast na koncie osobistym",
+                "organizationHelp": "Utwórz ten Work w organizacji GitHub zamiast na koncie osobistym",
                 "organizationNameLabel": "Nazwa organizacji",
                 "organizationNamePlaceholder": "my-organization",
-                "websiteTemplateHelperText": "Wybierz szablon Pracy, który zostanie użyty przy pierwszym utworzeniu repozytorium Pracy.",
+                "websiteTemplateHelperText": "Wybierz szablon Work, który zostanie użyty przy pierwszym utworzeniu repozytorium Work.",
                 "headerLabel": "Niestandardowy nagłówek README",
                 "headerPlaceholder": "Dodaj niestandardową zawartość na górę pliku README",
                 "headerOverwrite": "Całkowicie zastąp domyślny nagłówek",
@@ -11406,24 +11406,24 @@
                 "footerPlaceholder": "Dodaj niestandardową zawartość na dół pliku README",
                 "footerOverwrite": "Całkowicie zastąp domyślną stopkę",
                 "createButton": "Utwórz Work",
-                "creatingButton": "Tworzenie pracy...",
+                "creatingButton": "Tworzenie Work...",
                 "cancelButton": "Anuluj",
                 "nameRequired": "Nazwa Work jest wymagana",
                 "slugRequired": "Slug Work jest wymagany",
                 "descriptionRequired": "Opis Work jest wymagany",
                 "createFailed": "Nie udało się utworzyć Work",
                 "success": {
-                    "created": "Praca utworzona pomyślnie!"
+                    "created": "Work utworzony pomyślnie!"
                 }
             },
             "import": {
                 "title": "Importuj istniejący",
-                "subtitle": "Importuj pracę z istniejącego repozytorium GitHub",
+                "subtitle": "Importuj Work z istniejącego repozytorium GitHub",
                 "importNow": "Importuj teraz",
                 "aiProviderSettings": "Dostawca AI",
                 "aiProviderSettingsDescription": "Wybierz dostawcę AI do parsowania README",
                 "formTitle": "Importuj Work z GitHub",
-                "formSubtitle": "Importuj elementy z istniejącego repozytorium GitHub, aby utworzyć pracę",
+                "formSubtitle": "Importuj elementy z istniejącego repozytorium GitHub, aby utworzyć swój Work",
                 "sync": {
                     "title": "Utrzymuj synchronizację",
                     "description": "Automatycznie pobieraj aktualizacje z repozytorium źródłowego."
@@ -11482,7 +11482,7 @@
                 "advancedSubtitle": "Skonfiguruj ustawienia organizacji i repozytorium",
                 "attribution": {
                     "title": "Atrybucja źródła:",
-                    "text": "Ta praca będzie odnosiła się do {url} jako źródła"
+                    "text": "Ten Work będzie odnosił się do {url} jako źródła"
                 },
                 "research": {
                     "title": "Tryb importu i badań",
@@ -11508,7 +11508,7 @@
                         "description": "Wybierz, czy Ever Works ma utworzyć wygenerowane repozytorium README, czy zachować źródłowe repozytorium README jako główny punkt odniesienia.",
                         "clone": {
                             "title": "Sklonuj / odtwórz",
-                            "description": "Utwórz dla tej Pracy nowe repozytorium z wygenerowanym plikiem README. Repozytorium danych i repozytorium Pracy nadal zostaną utworzone."
+                            "description": "Utwórz dla tego Work nowe repozytorium z wygenerowanym plikiem README. Repozytorium danych i repozytorium Work nadal zostaną utworzone."
                         },
                         "reuse": {
                             "title": "Użyj źródłowego README",
@@ -11523,7 +11523,7 @@
                 "cancelButton": "Anuluj",
                 "importing": {
                     "title": "Importowanie Work",
-                    "subtitle": "Konfigurowanie pracy z repozytorium źródłowego..."
+                    "subtitle": "Konfigurowanie Twojego Work z repozytorium źródłowego..."
                 },
                 "repositorySelector": {
                     "title": "Wybierz repozytorium",
@@ -11599,7 +11599,7 @@
                     "providerNotConfigured": "{provider} nie jest skonfigurowany. Odwiedź Ustawienia → Wtyczki, aby go skonfigurować przed importem."
                 },
                 "success": {
-                    "started": "Import rozpoczęty! Przekierowuję do pracy...",
+                    "started": "Import rozpoczęty! Przekierowuję do Twojego Work...",
                     "linked": "Work pomyślnie połączony"
                 },
                 "slugConflict": {
@@ -12750,7 +12750,7 @@
             "cannotDisableSystem": "Wtyczek systemowych nie można wyłączyć",
             "disableFailed": "Nie udało się wyłączyć wtyczki",
             "autoEnableForWorks": "Włącz również dla wszystkich prac",
-            "autoEnableForWorksDescription": "Ta wtyczka będzie automatycznie aktywna we wszystkich pracach. Nadal możesz ją wyłączyć dla konkretnej pracy.",
+            "autoEnableForWorksDescription": "Ta wtyczka będzie automatycznie aktywna we wszystkich Twoich Works. Nadal możesz ją wyłączyć dla konkretnego Work.",
             "confirmDisable": "Potwierdź wyłączenie",
             "cancel": "Anuluj",
             "missingRequiredFields": "Brakujące wymagane pola: {fields}",
@@ -12843,7 +12843,7 @@
         },
         "templates": {
             "title": "Szablony",
-            "subtitle": "Przeglądaj wbudowane szablony Pracy, zarządzaj własnym katalogiem oraz kontroluj, od którego szablonu startują nowe Prace.",
+            "subtitle": "Przeglądaj wbudowane szablony Work, zarządzaj własnym katalogiem oraz kontroluj, od którego szablonu startują nowe Works.",
             "kindSwitcher": {
                 "mission": "Szablony misji",
                 "work": "Szablony Work",
@@ -13097,7 +13097,7 @@
                 "pinnedTitle": "Przypięty szablon",
                 "pinnedDescription": "Ten Work będzie nadal używać tego szablonu, nawet jeśli Twój domyślny zmieni się później."
             },
-            "noBlueprintsForKind": "Dla tego rodzaju Pracy nie ma jeszcze blueprintów."
+            "noBlueprintsForKind": "Dla tego rodzaju Work nie ma jeszcze blueprintów."
         },
         "workPlugins": {
             "title": "Wtyczki Work",

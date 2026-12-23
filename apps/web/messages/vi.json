@@ -1047,7 +1047,7 @@
         "title": "Bảng điều khiển",
         "connectGithub": {
             "title": "Kết nối tài khoản GitHub của bạn",
-            "description": "GitHub là bắt buộc để tạo và quản lý kho lưu trữ công việc. Kết nối tài khoản của bạn để bắt đầu.",
+            "description": "Cần có GitHub để tạo và quản lý kho lưu trữ Work. Hãy kết nối tài khoản của bạn để bắt đầu.",
             "connect": "Kết nối GitHub",
             "dismiss": "Tôi sẽ làm điều này sau"
         },
@@ -4754,12 +4754,12 @@
             },
             "empty": {
                 "title": "Chưa có công việc nào",
-                "description": "Tạo công việc được hỗ trợ bởi AI đầu tiên để bắt đầu tổ chức và trưng bày nội dung của bạn.",
+                "description": "Tạo Work đầu tiên có AI hỗ trợ để bắt đầu sắp xếp và giới thiệu nội dung của bạn.",
                 "action": "Tạo Work đầu tiên của bạn",
                 "notFound": {
                     "title": "Không tìm thấy công việc nào",
                     "withSearch": "Hãy thử điều chỉnh từ khóa tìm kiếm",
-                    "withoutSearch": "Tạo công việc được hỗ trợ bởi AI đầu tiên để bắt đầu"
+                    "withoutSearch": "Tạo Work đầu tiên có AI hỗ trợ để bắt đầu"
                 }
             },
             "viewMode": {
@@ -12750,7 +12750,7 @@
             "cannotDisableSystem": "Plugin hệ thống không thể bị tắt",
             "disableFailed": "Không thể tắt plugin",
             "autoEnableForWorks": "Cũng bật cho tất cả công việc",
-            "autoEnableForWorksDescription": "Plugin này sẽ tự động hoạt động trong tất cả công việc của bạn. Bạn vẫn có thể tắt nó từng công việc.",
+            "autoEnableForWorksDescription": "Plugin này sẽ tự động hoạt động trong tất cả Works của bạn. Bạn vẫn có thể tắt nó cho từng Work.",
             "confirmDisable": "Xác nhận tắt",
             "cancel": "Hủy",
             "missingRequiredFields": "Thiếu các trường bắt buộc: {fields}",

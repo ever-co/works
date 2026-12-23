@@ -1047,7 +1047,7 @@
         "title": "仪表板",
         "connectGithub": {
             "title": "连接您的 GitHub 帐户",
-            "description": "创建和管理作品仓库需要 GitHub。请连接您的帐户以开始使用。",
+            "description": "创建和管理 Work 仓库需要 GitHub。请连接您的帐户以开始使用。",
             "connect": "连接 GitHub",
             "dismiss": "我稍后做"
         },
@@ -4754,12 +4754,12 @@
             },
             "empty": {
                 "title": "尚无作品",
-                "description": "创建您的第一个 AI 驱动作品，开始组织和展示您的内容。",
+                "description": "创建您的第一个 AI 驱动 Work，开始组织和展示您的内容。",
                 "action": "创建您的第一个 Work",
                 "notFound": {
                     "title": "未找到作品",
                     "withSearch": "尝试调整搜索词",
-                    "withoutSearch": "创建您的第一个 AI 驱动作品以开始使用"
+                    "withoutSearch": "创建您的第一个 AI 驱动 Work 以开始使用"
                 }
             },
             "viewMode": {
@@ -12750,7 +12750,7 @@
             "cannotDisableSystem": "系统插件无法禁用",
             "disableFailed": "禁用插件失败",
             "autoEnableForWorks": "同时为所有作品启用",
-            "autoEnableForWorksDescription": "此插件将在您所有作品中自动激活。您仍可按作品禁用它。",
+            "autoEnableForWorksDescription": "此插件将在您所有 Works 中自动激活。您仍可按 Work 禁用它。",
             "confirmDisable": "确认禁用",
             "cancel": "取消",
             "missingRequiredFields": "缺少必需字段：{fields}",

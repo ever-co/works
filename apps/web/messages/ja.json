@@ -1047,7 +1047,7 @@
         "title": "ダッシュボード",
         "connectGithub": {
             "title": "GitHub アカウントを接続",
-            "description": "ワークリポジトリの作成と管理には GitHub が必要です。アカウントを接続して開始してください。",
+            "description": "Work リポジトリの作成と管理には GitHub が必要です。アカウントを接続して開始してください。",
             "connect": "GitHub を接続",
             "dismiss": "後でやります"
         },
@@ -4754,12 +4754,12 @@
             },
             "empty": {
                 "title": "まだワークはありません",
-                "description": "コンテンツの整理と表示を開始するために、最初の AI 駆動ワークを作成してください。",
+                "description": "コンテンツの整理と表示を開始するために、最初の AI 駆動 Work を作成してください。",
                 "action": "最初の Work を作成",
                 "notFound": {
                     "title": "ワークが見つかりません",
                     "withSearch": "検索語を調整してみてください",
-                    "withoutSearch": "開始するために最初の AI 駆動ワークを作成してください"
+                    "withoutSearch": "開始するために最初の AI 駆動 Work を作成してください"
                 }
             },
             "viewMode": {
@@ -12750,7 +12750,7 @@
             "cannotDisableSystem": "システムプラグインは無効にできません",
             "disableFailed": "プラグインの無効化に失敗しました",
             "autoEnableForWorks": "すべてのワークでも有効化",
-            "autoEnableForWorksDescription": "このプラグインはすべてのワークで自動的に有効になります。ワークごとに無効にすることは可能です。",
+            "autoEnableForWorksDescription": "このプラグインはすべての Works で自動的に有効になります。Work ごとに無効にすることは可能です。",
             "confirmDisable": "無効化の確認",
             "cancel": "キャンセル",
             "missingRequiredFields": "必須フィールドが不足しています: {fields}",

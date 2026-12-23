@@ -1047,7 +1047,7 @@
         "title": "Pano",
         "connectGithub": {
             "title": "GitHub hesabınızı bağlayın",
-            "description": "İş depolarını oluşturmak ve yönetmek için GitHub gereklidir. Başlamak için hesabınızı bağlayın.",
+            "description": "Work depolarını oluşturmak ve yönetmek için GitHub gereklidir. Başlamak için hesabınızı bağlayın.",
             "connect": "GitHub'ı Bağla",
             "dismiss": "Bunu sonra yapacağım"
         },
@@ -4754,12 +4754,12 @@
             },
             "empty": {
                 "title": "Henüz iş yok",
-                "description": "İçeriğinizi düzenlemeye ve sergilemeye başlamak için ilk AI destekli işinizi oluşturun.",
+                "description": "İçeriğinizi düzenlemeye ve sergilemeye başlamak için ilk AI destekli Work'ünüzü oluşturun.",
                 "action": "İlk Work'ünüzü Oluşturun",
                 "notFound": {
                     "title": "İş bulunamadı",
                     "withSearch": "Arama terimlerinizi ayarlamayı deneyin",
-                    "withoutSearch": "Başlamak için ilk AI destekli işinizi oluşturun"
+                    "withoutSearch": "Başlamak için ilk AI destekli Work'ünüzü oluşturun"
                 }
             },
             "viewMode": {
@@ -12750,7 +12750,7 @@
             "cannotDisableSystem": "Sistem eklentileri devre dışı bırakılamaz",
             "disableFailed": "Eklenti devre dışı bırakılamadı",
             "autoEnableForWorks": "Tüm işler için de etkinleştir",
-            "autoEnableForWorksDescription": "Bu eklenti, tüm işlerinizde otomatik olarak etkin olacaktır. Hala iş başına devre dışı bırakabilirsiniz.",
+            "autoEnableForWorksDescription": "Bu eklenti, tüm Works'ünüzde otomatik olarak etkin olacaktır. Hala Work başına devre dışı bırakabilirsiniz.",
             "confirmDisable": "Devre Dışı Bırakmayı Onayla",
             "cancel": "İptal",
             "missingRequiredFields": "Eksik zorunlu alanlar: {fields}",

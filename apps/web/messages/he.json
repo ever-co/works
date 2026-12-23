@@ -1047,7 +1047,7 @@
         "title": "לוח מחוונים",
         "connectGithub": {
             "title": "חבר את חשבון GitHub שלך",
-            "description": "GitHub נדרש ליצירה וניהול מאגרי עבודות. חבר את החשבון שלך כדי להתחיל.",
+            "description": "GitHub נדרש ליצירה וניהול מאגרי Work. חבר את החשבון שלך כדי להתחיל.",
             "connect": "חבר GitHub",
             "dismiss": "אעשה זאת מאוחר יותר"
         },
@@ -4996,12 +4996,12 @@
             },
             "empty": {
                 "title": "עדיין אין עבודות",
-                "description": "צור את עבודת ה-AI הראשונה שלך כדי להתחיל לארגן ולהציג את התוכן שלך.",
+                "description": "צור את ה-Work הראשון שלך המבוסס על AI כדי להתחיל לארגן ולהציג את התוכן שלך.",
                 "action": "צור את ה-Work הראשון שלך",
                 "notFound": {
                     "title": "לא נמצאו עבודות",
                     "withSearch": "נסה להתאים את מונחי החיפוש",
-                    "withoutSearch": "צור את עבודת ה-AI הראשונה שלך כדי להתחיל"
+                    "withoutSearch": "צור את ה-Work הראשון שלך המבוסס על AI כדי להתחיל"
                 }
             },
             "viewMode": {
@@ -11479,7 +11479,7 @@
             "title": "צור Work חדש",
             "subtitle": "תאר מה ברצונך לבנות, עבור להגדרה ידנית או ייבא מאגר קיים.",
             "backToOptions": "חזור לאפשרויות",
-            "promptLabel": "איזה סוג עבודה אתה רוצה לבנות?",
+            "promptLabel": "איזה סוג Work אתה רוצה לבנות?",
             "or": "או",
             "kinds": {
                 "website": "אתר אינטרנט",
@@ -11517,7 +11517,7 @@
             },
             "deployProvider": {
                 "title": "ספק פריסה",
-                "description": "בחר לאן לפרוס את העבודה שלך",
+                "description": "בחר לאן לפרוס את ה-Work שלך",
                 "noProviders": "אין ספקי פריסה זמינים",
                 "notConfigured": "לא מוגדר",
                 "configured": "מוכן לפריסה",
@@ -11536,10 +11536,10 @@
             },
             "ai": {
                 "title": "צור עם AI",
-                "subtitle": "תאר את רעיון העבודה שלך בשפה טבעית ותן ל-AI לטפל בהגדרה",
+                "subtitle": "תאר את ה-Work שלך בשפה טבעית ותן ל-AI לטפל בהגדרה",
                 "getStarted": "התחל",
-                "formTitle": "צור עבודה עם AI",
-                "formSubtitle": "תאר את רעיון העבודה שלך ותן ל-AI לטפל בהגדרה וביצירת התוכן הראשוני",
+                "formTitle": "צור Work עם AI",
+                "formSubtitle": "תאר את ה-Work שלך ותן ל-AI לטפל בהגדרה וביצירת התוכן הראשוני",
                 "workNameLabel": "שם ה-Work",
                 "workNamePlaceholder": "למשל, כלי AI מדהימים",
                 "workNameHelp": "AI יציע שם אם תשאיר זאת ריק",
@@ -11553,12 +11553,12 @@
                 "slugUseSuggestion": "השתמש ב-{suggestion}",
                 "slugCheckError": "לא ניתן היה לבדוק זמינות — אפשר עדיין להמשיך",
                 "githubRequired": "נא לחבר את חשבון GitHub שלך תחילה.",
-                "promptPlaceholder": "תאר איזו עבודה ברצונך ליצור, אילו פריטים היא צריכה להכיל, וכל דרישות ספציפיות...",
+                "promptPlaceholder": "תאר איזה סוג Work ברצונך ליצור, אילו פריטים הוא צריך להכיל, וכל דרישות ספציפיות...",
                 "inspirationText": "צריך השראה? נסה אחד מאלה:",
                 "examplePrompts": {
                     "0": {
                         "name": "כלי פיתוח AI",
-                        "prompt": "צור עבודה של הכלים הטובים ביותר של AI למפתחים"
+                        "prompt": "צור Work שמקטלג את כלי ה-AI הטובים ביותר למפתחים"
                     },
                     "1": {
                         "name": "מרכז רכיבי React",
@@ -11566,7 +11566,7 @@
                     },
                     "2": {
                         "name": "כלים לצוותים מרוחקים",
-                        "prompt": "צור עבודה של אפליקציות פרודוקטיביות לצוותים מרוחקים"
+                        "prompt": "צור Work שמקטלג אפליקציות פרודוקטיביות לצוותים מרוחקים"
                     },
                     "3": {
                         "name": "אופנה בת קיימא",
@@ -11582,7 +11582,7 @@
                     },
                     "6": {
                         "name": "כלים ליוצרים עצמאיים",
-                        "prompt": "בנה עבודה המקטלגת כלים ושירותים ליוצרים עצמאיים ומייסדי יחיד"
+                        "prompt": "בנה Work שמקטלג כלים ושירותים ליוצרים עצמאיים ומייסדי יחיד"
                     },
                     "7": {
                         "name": "השראת עיצוב",
@@ -11597,12 +11597,12 @@
                     "3": "יגדיר מאגר GitHub עם תיעוד מתאים"
                 },
                 "generateButton": "צור עם AI",
-                "generatingButton": "יוצר עבודה...",
+                "generatingButton": "יוצר Work...",
                 "cancelButton": "בטל",
                 "noteTitle": "הערה:",
-                "noteText": "יצירה עם AI לוקחת בדרך כלל 2-5 דקות בהתאם למורכבות הבקשה. תקבל הודעה כשהעבודה מוכנה.",
+                "noteText": "יצירה עם AI לוקחת בדרך כלל 2-5 דקות בהתאם למורכבות הבקשה. תקבל הודעה כשה-Work שלך יהיה מוכן.",
                 "errors": {
-                    "promptRequired": "נא תאר איזו עבודה ברצונך ליצור",
+                    "promptRequired": "נא תאר איזה סוג Work ברצונך ליצור",
                     "unconfiguredProviders": "{providers} לא מוגדרים. בקר בהגדרות → תוספים כדי להגדיר לפני יצירה.",
                     "nameRequired": "שם ה-Work נדרש",
                     "slugRequired": "Slug של ה-Work נדרש",
@@ -11615,7 +11615,7 @@
                 "success": {
                     "started": "ה-Work נוצר. מייצר תוכן…",
                     "generating": "AI יוצר תוכן. זה עשוי לקחת כמה דקות...",
-                    "created": "עבודה נוצרה בהצלחה!"
+                    "created": "ה-Work נוצר בהצלחה!"
                 },
                 "advancedSettings": "הגדרות מתקדמות",
                 "advancedSubtitle": "הגדר ארגון והגדרות מאגר",
@@ -11623,7 +11623,7 @@
                 "organizationHelp": "צור מאגרים תחת ארגון במקום חשבון אישי",
                 "organizationNameLabel": "שם ארגון",
                 "organizationNamePlaceholder": "הזן שם ארגון",
-                "websiteTemplateHelperText": "בחר את תבנית העבודה שתשמש ביצירה הראשונה של מאגר העבודה."
+                "websiteTemplateHelperText": "בחר את תבנית ה-Work שתשמש ביצירה הראשונה של מאגר ה-Work."
             },
             "repo": {
                 "formTitle": "Work חדש — מאגר",
@@ -11647,10 +11647,10 @@
             },
             "manual": {
                 "title": "צור ידנית",
-                "subtitle": "הגדר את העבודה שלך עם שליטה מלאה בכל הגדרה ואפשרות",
+                "subtitle": "הגדר את ה-Work שלך עם שליטה מלאה בכל הגדרה ואפשרות",
                 "configureNow": "הגדר עכשיו",
-                "formTitle": "צור עבודה ידנית",
-                "formSubtitle": "הגדר את העבודה שלך עם שליטה מלאה בכל הגדרה",
+                "formTitle": "צור Work ידנית",
+                "formSubtitle": "הגדר את ה-Work שלך עם שליטה מלאה בכל הגדרה",
                 "proposalBanner": {
                     "title": "מולא מראש מהצעת AI.",
                     "subtitle": "אפשר לשנות כל דבר לפני היצירה."
@@ -11667,10 +11667,10 @@
                 "advancedSettings": "הגדרות מתקדמות",
                 "advancedSubtitle": "ארגון, כותרות מותאמות אישית ועוד",
                 "organizationLabel": "צור תחת ארגון",
-                "organizationHelp": "צור עבודה זו תחת ארגון GitHub במקום חשבון אישי",
+                "organizationHelp": "צור Work זה תחת ארגון GitHub במקום חשבון אישי",
                 "organizationNameLabel": "שם ארגון",
                 "organizationNamePlaceholder": "my-organization",
-                "websiteTemplateHelperText": "בחר את תבנית העבודה שתשמש ביצירה הראשונה של מאגר העבודה.",
+                "websiteTemplateHelperText": "בחר את תבנית ה-Work שתשמש ביצירה הראשונה של מאגר ה-Work.",
                 "headerLabel": "כותרת README מותאמת",
                 "headerPlaceholder": "הוסף תוכן מותאם לחלק העליון של קובץ README שלך",
                 "headerOverwrite": "החלף את הכותרת המוגדרת מראש לחלוטין",
@@ -11678,24 +11678,24 @@
                 "footerPlaceholder": "הוסף תוכן מותאם לחלק התחתון של קובץ README שלך",
                 "footerOverwrite": "החלף את התחתית המוגדרת מראש לחלוטין",
                 "createButton": "צור Work",
-                "creatingButton": "יוצר עבודה...",
+                "creatingButton": "יוצר Work...",
                 "cancelButton": "בטל",
                 "nameRequired": "שם ה-Work נדרש",
                 "slugRequired": "Slug של ה-Work נדרש",
                 "descriptionRequired": "תיאור ה-Work נדרש",
                 "createFailed": "נכשל ביצירת ה-Work",
                 "success": {
-                    "created": "עבודה נוצרה בהצלחה!"
+                    "created": "ה-Work נוצר בהצלחה!"
                 }
             },
             "import": {
                 "title": "ייבא קיים",
-                "subtitle": "ייבא עבודה ממאגר GitHub קיים",
+                "subtitle": "ייבא Work ממאגר GitHub קיים",
                 "importNow": "ייבא עכשיו",
                 "aiProviderSettings": "ספק AI",
                 "aiProviderSettingsDescription": "בחר באיזה ספק AI להשתמש לניתוח ה-README",
                 "formTitle": "ייבא Work מ-GitHub",
-                "formSubtitle": "ייבא פריטים ממאגר GitHub קיים כדי ליצור את העבודה שלך",
+                "formSubtitle": "ייבא פריטים ממאגר GitHub קיים כדי ליצור את ה-Work שלך",
                 "sync": {
                     "title": "שמור מסונכרן",
                     "description": "משוך עדכונים אוטומטית ממאגר המקור."
@@ -11754,7 +11754,7 @@
                 "advancedSubtitle": "הגדר ארגון והגדרות מאגר",
                 "attribution": {
                     "title": "ייחוס מקור:",
-                    "text": "עבודה זו תפנה ל-{url} כמקור שלה"
+                    "text": "Work זה יפנה ל-{url} כמקור שלו"
                 },
                 "research": {
                     "title": "מצב ייבוא ומחקר",
@@ -11780,7 +11780,7 @@
                         "description": "בחר אם Ever Works ייצור מאגר README שנוצר אוטומטית, או ישאיר את מאגר ה-README המקורי כמקור העיקרי.",
                         "clone": {
                             "title": "שכפול או יצירה מחדש",
-                            "description": "צור מאגר README חדש שנוצר אוטומטית עבור עבודה זו. מאגר הנתונים ומאגר העבודה ייווצרו בכל מקרה."
+                            "description": "צור מאגר README חדש שנוצר אוטומטית עבור Work זה. מאגר הנתונים ומאגר ה-Work ייווצרו בכל מקרה."
                         },
                         "reuse": {
                             "title": "שימוש ב-README המקורי",
@@ -11795,7 +11795,7 @@
                 "cancelButton": "בטל",
                 "importing": {
                     "title": "מייבא Work",
-                    "subtitle": "מגדיר את העבודה שלך ממאגר המקור..."
+                    "subtitle": "מגדיר את ה-Work שלך ממאגר המקור..."
                 },
                 "repositorySelector": {
                     "title": "בחר מאגר",
@@ -11871,7 +11871,7 @@
                     "providerNotConfigured": "{provider} לא מוגדר. בקר בהגדרות → תוספים כדי להגדיר לפני ייבוא."
                 },
                 "success": {
-                    "started": "ייבוא התחיל! מפנה לעבודה שלך...",
+                    "started": "ייבוא התחיל! מפנה ל-Work שלך...",
                     "linked": "ה-Work קושר בהצלחה"
                 },
                 "slugConflict": {
@@ -11942,7 +11942,7 @@
                     "none": "אין Blueprint — סוכן יברר כיצד להריץ אותו",
                     "unavailable": "בדיקת ה-Blueprint אינה זמינה"
                 },
-                "existingAppWork": "כבר יש לך עבודת App עבור מאגר זה: {name}.",
+                "existingAppWork": "כבר יש לך App Work עבור מאגר זה: {name}.",
                 "openExistingAppWork": "פתח אותה",
                 "scanIncomplete": "לא כל החשבונות נבדקו לאיתור Fork קיים.",
                 "modesTitle": "כיצד Ever Works ישתמש במאגר זה?",
@@ -11999,9 +11999,9 @@
                     }
                 },
                 "submit": {
-                    "link": "קשר וצור עבודת App",
-                    "fork": "צור Fork ועבודת App",
-                    "private-copy": "העתק וצור עבודת App"
+                    "link": "קשר וצור App Work",
+                    "fork": "צור Fork ו-App Work",
+                    "private-copy": "העתק וצור App Work"
                 },
                 "submitPending": "יוצר…",
                 "nameLabel": "שם",
@@ -12010,15 +12010,15 @@
                 "slugHelp": "מזהה ידידותי ל-URL. נגזר משם המאגר — ערוך כדי לעקוף.",
                 "invalidSlug": "השתמש באותיות קטנות, ספרות ומקפים בלבד, לדוגמה tasks-app",
                 "cancel": "ביטול",
-                "createFailed": "לא ניתן היה ליצור את עבודת ה-App. נסה שוב.",
+                "createFailed": "לא ניתן היה ליצור את ה-App Work. נסה שוב.",
                 "success": {
-                    "link": "עבודת ה-App נוצרה.",
+                    "link": "ה-App Work נוצר.",
                     "fork": "ה-Fork התבקש — נודיע לך כשהוא יהיה מוכן.",
                     "private-copy": "ההעתקה התחילה — נודיע לך כשהיא תהיה מוכנה."
                 },
                 "reasons": {
                     "invalid_url": "הזן כתובת URL של מאגר GitHub, כמו https://github.com/owner/repo",
-                    "provider_not_connected": "חבר את GitHub כדי ליצור עבודת App.",
+                    "provider_not_connected": "חבר את GitHub כדי ליצור App Work.",
                     "insufficient_scope": "חבר מחדש את GitHub כדי להעניק גישה למאגרים.",
                     "not_found": "לא הצלחנו למצוא את המאגר הזה, או שחשבון ה-GitHub שלך אינו יכול לקרוא אותו.",
                     "sso_authorization_required": "{owner} דורש שתאשר את Ever Works עבור הארגון שלו ב-GitHub.",
@@ -12034,12 +12034,12 @@
                     "uses_lfs": "משתמש ב-Git LFS, שעותק פרטי אינו יכול להעביר. צור לו Fork במקום זאת.",
                     "copy_name_unavailable": "ל-{owner} כבר יש מאגרים בשמות {name} עד {name}-copy-5.",
                     "in_use_by_another_account": "חשבון אחר כבר משתמש במאגר זה ב-Ever Works. בקש מהבעלים שלו להוסיף אותך כחבר.",
-                    "app_work_exists": "כבר יש לך עבודת App עבור {fullName}: {workName}.",
-                    "create_in_progress": "עבודת App זו כבר נמצאת בתהליך יצירה.",
+                    "app_work_exists": "כבר יש לך App Work עבור {fullName}: {workName}.",
+                    "create_in_progress": "App Work זה כבר נמצא בתהליך יצירה.",
                     "rate_limited": "GitHub מגביל את קצב הבקשות של החשבון שלך. נסה שוב ב-{time}.",
                     "managed_hosting_unavailable": "בקרוב — אירוח מנוהל לאפליקציות עדיין לא נפתח.",
                     "cluster_target_unavailable": "לא מותקנת אפשרות פריסה שיכולה להריץ אפליקציות.",
-                    "app_works_disabled": "עבודות App אינן זמינות במופע זה.",
+                    "app_works_disabled": "App Works אינם זמינים במופע זה.",
                     "blueprint_mismatch": "ה-Blueprint של מאגר זה השתנה. בדוק את המאגר שוב."
                 },
                 "catalog": {
@@ -12048,7 +12048,7 @@
                     "listLabel": "Blueprints של אפליקציות",
                     "loading": "טוען את קטלוג ה-Apps…",
                     "unavailable": "קטלוג ה-Apps אינו זמין כרגע. הדבק כתובת URL של מאגר במקום זאת.",
-                    "disabled": "עבודות App אינן זמינות במופע זה.",
+                    "disabled": "App Works אינם זמינים במופע זה.",
                     "error": "לא ניתן היה לטעון את קטלוג ה-Apps. נסה שוב, או הדבק כתובת URL של מאגר.",
                     "empty": "עדיין לא פורסמו Blueprints של אפליקציות. הדבק כתובת URL של מאגר במקום זאת.",
                     "noMatches": "אין אפליקציות שתואמות לחיפוש שלך.",
@@ -12990,7 +12990,7 @@
             "cannotDisableSystem": "תוספי מערכת אינם ניתנים לכיבוי",
             "disableFailed": "נכשל בכיבוי התוסף",
             "autoEnableForWorks": "הפעל גם לכל העבודות",
-            "autoEnableForWorksDescription": "תוסף זה יהיה פעיל אוטומטית בכל עבודות שלך. ניתן עדיין לכבות אותו פר עבודה.",
+            "autoEnableForWorksDescription": "תוסף זה יהיה פעיל אוטומטית בכל ה-Works שלך. ניתן עדיין לכבות אותו פר Work.",
             "confirmDisable": "אשר כיבוי",
             "cancel": "ביטול",
             "missingRequiredFields": "שדות נדרשים חסרים: {fields}",
@@ -13083,7 +13083,7 @@
         },
         "templates": {
             "title": "תבניות",
-            "subtitle": "עיין בתבניות עבודה מובנות, נהל את הקטלוג המותאם שלך, וקבע מאיזו תבנית יתחילו עבודות חדשות.",
+            "subtitle": "עיין בתבניות Work מובנות, נהל את הקטלוג המותאם שלך, וקבע מאיזו תבנית יתחילו Works חדשים.",
             "kindSwitcher": {
                 "mission": "תבניות של יוזמות",
                 "work": "תבניות Work",
@@ -13503,7 +13503,7 @@
         },
         "discover": {
             "title": "גלה",
-            "subtitle": "רעיונות עבודה שנבחרו על ידי AI ומותאמים אישית עבורך."
+            "subtitle": "רעיונות ל-Work שנבחרו על ידי AI ומותאמים אישית עבורך."
         },
         "triggers": {
             "title": "טריגרים נכנסים",

@@ -1047,7 +1047,7 @@
         "title": "Dashboard",
         "connectGithub": {
             "title": "Verbind je GitHub-account",
-            "description": "GitHub is vereist voor het maken en beheren van werk-repositories. Verbind je account om te beginnen.",
+            "description": "GitHub is vereist voor het maken en beheren van Work-repositories. Verbind je account om te beginnen.",
             "connect": "GitHub verbinden",
             "dismiss": "Dit doe ik later"
         },
@@ -4754,12 +4754,12 @@
             },
             "empty": {
                 "title": "Nog geen werken",
-                "description": "Maak je eerste AI-aangedreven werk om te beginnen met organiseren en tonen van je inhoud.",
+                "description": "Maak je eerste AI-aangedreven Work om te beginnen met organiseren en tonen van je inhoud.",
                 "action": "Maak je eerste Work",
                 "notFound": {
                     "title": "Geen werken gevonden",
                     "withSearch": "Pas je zoektermen aan",
-                    "withoutSearch": "Maak je eerste AI-aangedreven werk om te beginnen"
+                    "withoutSearch": "Maak je eerste AI-aangedreven Work om te beginnen"
                 }
             },
             "viewMode": {
@@ -12750,7 +12750,7 @@
             "cannotDisableSystem": "Systeemplug-ins kunnen niet worden uitgeschakeld",
             "disableFailed": "Kon plug-in niet uitschakelen",
             "autoEnableForWorks": "Ook inschakelen voor alle werken",
-            "autoEnableForWorksDescription": "Deze plug-in is automatisch actief in al uw werken. U kunt deze nog steeds per werk uitschakelen.",
+            "autoEnableForWorksDescription": "Deze plug-in is automatisch actief in al uw Works. U kunt deze nog steeds per Work uitschakelen.",
             "confirmDisable": "Bevestig uitschakelen",
             "cancel": "Annuleren",
             "missingRequiredFields": "Ontbrekende vereiste velden: {fields}",

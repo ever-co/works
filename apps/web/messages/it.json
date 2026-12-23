@@ -1047,7 +1047,7 @@
         "title": "Cruscotto",
         "connectGithub": {
             "title": "Collega il tuo account GitHub",
-            "description": "GitHub è necessario per creare e gestire i repository dei lavori. Collega il tuo account per iniziare.",
+            "description": "GitHub è necessario per creare e gestire i repository dei Works. Collega il tuo account per iniziare.",
             "connect": "Collega GitHub",
             "dismiss": "Lo farò più tardi"
         },
@@ -4754,12 +4754,12 @@
             },
             "empty": {
                 "title": "Nessun lavoro ancora",
-                "description": "Crea il tuo primo lavoro con IA per iniziare a organizzare e mostrare i tuoi contenuti.",
+                "description": "Crea il tuo primo Work con IA per iniziare a organizzare e mostrare i tuoi contenuti.",
                 "action": "Crea il Tuo Primo Work",
                 "notFound": {
                     "title": "Nessun lavoro trovato",
                     "withSearch": "Prova a modificare i termini di ricerca",
-                    "withoutSearch": "Crea il tuo primo lavoro con IA per iniziare"
+                    "withoutSearch": "Crea il tuo primo Work con IA per iniziare"
                 }
             },
             "viewMode": {
@@ -12750,7 +12750,7 @@
             "cannotDisableSystem": "I plugin di sistema non possono essere disabilitati",
             "disableFailed": "Impossibile disabilitare il plugin",
             "autoEnableForWorks": "Abilita anche per tutti i lavori",
-            "autoEnableForWorksDescription": "Questo plugin sarà automaticamente attivo in tutti i tuoi lavori. Puoi comunque disabilitarlo per lavoro.",
+            "autoEnableForWorksDescription": "Questo plugin sarà automaticamente attivo in tutti i tuoi Works. Puoi comunque disabilitarlo per singolo Work.",
             "confirmDisable": "Conferma disabilitazione",
             "cancel": "Annulla",
             "missingRequiredFields": "Campi obbligatori mancanti: {fields}",

@@ -1047,7 +1047,7 @@
         "title": "Tablero",
         "connectGithub": {
             "title": "Conecta tu cuenta de GitHub",
-            "description": "GitHub es necesario para crear y gestionar repositorios de trabajos. Conecta tu cuenta para comenzar.",
+            "description": "GitHub es necesario para crear y gestionar repositorios de Works. Conecta tu cuenta para comenzar.",
             "connect": "Conectar GitHub",
             "dismiss": "Lo haré más tarde"
         },
@@ -4996,12 +4996,12 @@
             },
             "empty": {
                 "title": "Aún no hay trabajos",
-                "description": "Crea tu primer trabajo impulsado por IA para comenzar a organizar y mostrar tu contenido.",
+                "description": "Crea tu primer Work impulsado por IA para comenzar a organizar y mostrar tu contenido.",
                 "action": "Crea tu primer Work",
                 "notFound": {
                     "title": "No se encontraron trabajos",
                     "withSearch": "Intenta ajustar tus términos de búsqueda",
-                    "withoutSearch": "Crea tu primer trabajo impulsado por IA para comenzar"
+                    "withoutSearch": "Crea tu primer Work impulsado por IA para comenzar"
                 }
             },
             "viewMode": {
@@ -11479,7 +11479,7 @@
             "title": "Crear Nuevo Work",
             "subtitle": "Describe lo que quieres construir, o pasa directamente a la configuración manual o a importar un repositorio existente.",
             "backToOptions": "Volver a opciones",
-            "promptLabel": "¿Qué tipo de Trabajo quieres construir?",
+            "promptLabel": "¿Qué tipo de Work quieres construir?",
             "or": "o",
             "kinds": {
                 "website": "Sitio web",
@@ -11517,7 +11517,7 @@
             },
             "deployProvider": {
                 "title": "Proveedor de Despliegue",
-                "description": "Selecciona dónde desplegar tu trabajo",
+                "description": "Selecciona dónde desplegar tu Work",
                 "noProviders": "No hay proveedores de despliegue disponibles",
                 "notConfigured": "No configurado",
                 "configured": "Listo para desplegar",
@@ -11538,7 +11538,7 @@
                 "title": "Crear con IA",
                 "subtitle": "Describe tu Work en lenguaje natural y deja que la IA se encargue de la configuración",
                 "getStarted": "Comenzar",
-                "formTitle": "Crear Trabajo con IA",
+                "formTitle": "Crear Work con IA",
                 "formSubtitle": "Describe tu Work y deja que la IA se encargue de la configuración y de la generación del contenido inicial",
                 "workNameLabel": "Nombre del Work",
                 "workNamePlaceholder": "p. ej., Herramientas de IA Geniales",
@@ -11553,12 +11553,12 @@
                 "slugUseSuggestion": "Usar {suggestion}",
                 "slugCheckError": "No se pudo comprobar la disponibilidad: puedes continuar igualmente",
                 "githubRequired": "Por favor, conecta tu cuenta de GitHub primero.",
-                "promptPlaceholder": "Describe qué tipo de trabajo quieres crear, qué elementos debe contener y cualquier requisito específico...",
+                "promptPlaceholder": "Describe qué tipo de Work quieres crear, qué elementos debe contener y cualquier requisito específico...",
                 "inspirationText": "¿Necesitas inspiración? Prueba uno de estos:",
                 "examplePrompts": {
                     "0": {
                         "name": "Herramientas de IA para Desarrolladores",
-                        "prompt": "Crear un trabajo de las mejores herramientas de IA para desarrolladores"
+                        "prompt": "Crear un Work con las mejores herramientas de IA para desarrolladores"
                     },
                     "1": {
                         "name": "Hub de Componentes React",
@@ -11566,7 +11566,7 @@
                     },
                     "2": {
                         "name": "Herramientas para Equipos Remotos",
-                        "prompt": "Generar un trabajo de aplicaciones de productividad para equipos remotos"
+                        "prompt": "Generar un Work con aplicaciones de productividad para equipos remotos"
                     },
                     "3": {
                         "name": "Moda Sostenible",
@@ -11582,7 +11582,7 @@
                     },
                     "6": {
                         "name": "Herramientas para Creadores Indie",
-                        "prompt": "Construir un trabajo que catalogue herramientas y servicios para creadores indie y fundadores en solitario"
+                        "prompt": "Construir un Work que catalogue herramientas y servicios para creadores indie y fundadores en solitario"
                     },
                     "7": {
                         "name": "Inspiración de Diseño",
@@ -11597,12 +11597,12 @@
                     "3": "Configurar repositorio de GitHub con documentación adecuada"
                 },
                 "generateButton": "Generar con IA",
-                "generatingButton": "Generando Trabajo...",
+                "generatingButton": "Generando Work...",
                 "cancelButton": "Cancelar",
                 "noteTitle": "Nota:",
-                "noteText": "La generación con IA suele tomar de 2 a 5 minutos dependiendo de la complejidad de tu solicitud. Serás notificado cuando tu trabajo esté listo.",
+                "noteText": "La generación con IA suele tomar de 2 a 5 minutos dependiendo de la complejidad de tu solicitud. Serás notificado cuando tu Work esté listo.",
                 "errors": {
-                    "promptRequired": "Por favor, describe qué tipo de trabajo quieres crear",
+                    "promptRequired": "Por favor, describe qué tipo de Work quieres crear",
                     "unconfiguredProviders": "{providers} no configurado. Visita Configuración → Plugins para configurarlo antes de generar.",
                     "nameRequired": "El nombre del Work es requerido",
                     "slugRequired": "El slug del Work es requerido",
@@ -11615,7 +11615,7 @@
                 "success": {
                     "started": "Work creado, generando contenido…",
                     "generating": "La IA está generando contenido. Esto puede tomar unos minutos...",
-                    "created": "¡Trabajo creado exitosamente!"
+                    "created": "¡Work creado exitosamente!"
                 },
                 "advancedSettings": "Configuraciones Avanzadas",
                 "advancedSubtitle": "Configura la organización y configuraciones del repositorio",
@@ -11623,7 +11623,7 @@
                 "organizationHelp": "Crear repositorios bajo una organización en lugar de tu cuenta personal",
                 "organizationNameLabel": "Nombre de la Organización",
                 "organizationNamePlaceholder": "Ingresa el nombre de la organización",
-                "websiteTemplateHelperText": "Seleccione la plantilla de trabajo que se utilizará cuando se cree el repositorio del trabajo por primera vez."
+                "websiteTemplateHelperText": "Seleccione la plantilla de Work que se utilizará cuando se cree el repositorio del Work por primera vez."
             },
             "repo": {
                 "formTitle": "Nuevo Work — Repositorio",
@@ -11647,10 +11647,10 @@
             },
             "manual": {
                 "title": "Crear Manualmente",
-                "subtitle": "Configura tu trabajo con control total sobre cada configuración y opción",
+                "subtitle": "Configura tu Work con control total sobre cada configuración y opción",
                 "configureNow": "Configurar ahora",
-                "formTitle": "Crear Trabajo Manualmente",
-                "formSubtitle": "Configura tu trabajo con control total sobre cada configuración",
+                "formTitle": "Crear Work Manualmente",
+                "formSubtitle": "Configura tu Work con control total sobre cada configuración",
                 "proposalBanner": {
                     "title": "Prellenado desde una sugerencia de IA.",
                     "subtitle": "Ajusta lo que quieras antes de crear."
@@ -11667,10 +11667,10 @@
                 "advancedSettings": "Configuraciones Avanzadas",
                 "advancedSubtitle": "Organización, encabezados personalizados y más",
                 "organizationLabel": "Crear bajo organización",
-                "organizationHelp": "Crear este trabajo bajo una organización de GitHub en lugar de tu cuenta personal",
+                "organizationHelp": "Crear este Work bajo una organización de GitHub en lugar de tu cuenta personal",
                 "organizationNameLabel": "Nombre de la Organización",
                 "organizationNamePlaceholder": "my-organization",
-                "websiteTemplateHelperText": "Seleccione la plantilla de trabajo que se utilizará cuando se cree el repositorio del trabajo por primera vez.",
+                "websiteTemplateHelperText": "Seleccione la plantilla de Work que se utilizará cuando se cree el repositorio del Work por primera vez.",
                 "headerLabel": "Encabezado Personalizado de README",
                 "headerPlaceholder": "Agregar contenido personalizado al inicio de tu archivo README",
                 "headerOverwrite": "Reemplazar el encabezado predeterminado completamente",
@@ -11678,24 +11678,24 @@
                 "footerPlaceholder": "Agregar contenido personalizado al final de tu archivo README",
                 "footerOverwrite": "Reemplazar el pie de página predeterminado completamente",
                 "createButton": "Crear Work",
-                "creatingButton": "Creando Trabajo...",
+                "creatingButton": "Creando Work...",
                 "cancelButton": "Cancelar",
                 "nameRequired": "El nombre del Work es requerido",
                 "slugRequired": "El slug del Work es requerido",
                 "descriptionRequired": "La descripción del Work es requerida",
                 "createFailed": "Error al crear el Work",
                 "success": {
-                    "created": "¡Trabajo creado exitosamente!"
+                    "created": "¡Work creado exitosamente!"
                 }
             },
             "import": {
                 "title": "Importar Existente",
-                "subtitle": "Importar un trabajo desde un repositorio de GitHub existente",
+                "subtitle": "Importar un Work desde un repositorio de GitHub existente",
                 "importNow": "Importar ahora",
                 "aiProviderSettings": "Proveedor de IA",
                 "aiProviderSettingsDescription": "Elige qué proveedor de IA usar para analizar el README",
                 "formTitle": "Importar Work desde GitHub",
-                "formSubtitle": "Importar elementos desde un repositorio de GitHub existente para crear tu trabajo",
+                "formSubtitle": "Importar elementos desde un repositorio de GitHub existente para crear tu Work",
                 "sync": {
                     "title": "Mantener sincronizado",
                     "description": "Actualizar automáticamente desde el repositorio fuente."
@@ -11754,7 +11754,7 @@
                 "advancedSubtitle": "Configura la organización y configuraciones del repositorio",
                 "attribution": {
                     "title": "Atribución de Fuente:",
-                    "text": "Este trabajo referenciará {url} como su fuente"
+                    "text": "Este Work referenciará {url} como su fuente"
                 },
                 "research": {
                     "title": "Modo Importar & Investigación",
@@ -11780,7 +11780,7 @@
                         "description": "Elige si Ever Works debe crear un repositorio README generado o conservar el repositorio README de origen como referencia principal.",
                         "clone": {
                             "title": "Clonar / recrear",
-                            "description": "Crear un nuevo repositorio con el README generado para este trabajo. Los repositorios de datos y del trabajo se crean igualmente."
+                            "description": "Crear un nuevo repositorio con el README generado para este Work. Los repositorios de datos y del Work se crean igualmente."
                         },
                         "reuse": {
                             "title": "Reutilizar el README de origen",
@@ -11795,7 +11795,7 @@
                 "cancelButton": "Cancelar",
                 "importing": {
                     "title": "Importando Work",
-                    "subtitle": "Configurando tu trabajo desde el repositorio fuente..."
+                    "subtitle": "Configurando tu Work desde el repositorio fuente..."
                 },
                 "repositorySelector": {
                     "title": "Seleccionar Repositorio",
@@ -11871,7 +11871,7 @@
                     "providerNotConfigured": "{provider} no está configurado. Visita Configuración → Plugins para configurarlo antes de importar."
                 },
                 "success": {
-                    "started": "¡Importación iniciada! Redirigiendo a tu trabajo...",
+                    "started": "¡Importación iniciada! Redirigiendo a tu Work...",
                     "linked": "¡Work vinculado exitosamente!"
                 },
                 "slugConflict": {
@@ -11942,7 +11942,7 @@
                     "none": "Sin Blueprint: un agente averiguará cómo ejecutarlo",
                     "unavailable": "Comprobación de Blueprint no disponible"
                 },
-                "existingAppWork": "Ya tienes un Trabajo de App para este repositorio: {name}.",
+                "existingAppWork": "Ya tienes un App Work para este repositorio: {name}.",
                 "openExistingAppWork": "Abrirlo",
                 "scanIncomplete": "No se comprobaron todas las cuentas en busca de un fork existente.",
                 "modesTitle": "¿Cómo debe usar Ever Works este repositorio?",
@@ -11999,9 +11999,9 @@
                     }
                 },
                 "submit": {
-                    "link": "Vincular y crear Trabajo de App",
-                    "fork": "Hacer fork y crear Trabajo de App",
-                    "private-copy": "Copiar y crear Trabajo de App"
+                    "link": "Vincular y crear App Work",
+                    "fork": "Hacer fork y crear App Work",
+                    "private-copy": "Copiar y crear App Work"
                 },
                 "submitPending": "Creando…",
                 "nameLabel": "Nombre",
@@ -12010,15 +12010,15 @@
                 "slugHelp": "Identificador apto para URL. Se deriva del nombre del repositorio; edítalo para cambiarlo.",
                 "invalidSlug": "Usa solo letras minúsculas, dígitos y guiones, por ejemplo tasks-app",
                 "cancel": "Cancelar",
-                "createFailed": "No se pudo crear el Trabajo de App. Inténtalo de nuevo.",
+                "createFailed": "No se pudo crear el App Work. Inténtalo de nuevo.",
                 "success": {
-                    "link": "Trabajo de App creado.",
+                    "link": "App Work creado.",
                     "fork": "Fork solicitado: te avisaremos cuando esté listo.",
                     "private-copy": "Copia iniciada: te avisaremos cuando esté lista."
                 },
                 "reasons": {
                     "invalid_url": "Introduce la URL de un repositorio de GitHub, como https://github.com/owner/repo",
-                    "provider_not_connected": "Conecta GitHub para crear un Trabajo de App.",
+                    "provider_not_connected": "Conecta GitHub para crear un App Work.",
                     "insufficient_scope": "Vuelve a conectar GitHub para conceder acceso a los repositorios.",
                     "not_found": "No encontramos este repositorio, o tu cuenta de GitHub no puede leerlo.",
                     "sso_authorization_required": "{owner} requiere que autorices Ever Works para su organización en GitHub.",
@@ -12034,12 +12034,12 @@
                     "uses_lfs": "Usa Git LFS, que una copia privada no puede trasladar. Haz un fork en su lugar.",
                     "copy_name_unavailable": "{owner} ya tiene repositorios llamados desde {name} hasta {name}-copy-5.",
                     "in_use_by_another_account": "Otra cuenta ya usa este repositorio en Ever Works. Pide a su propietario que te añada como miembro.",
-                    "app_work_exists": "Ya tienes un Trabajo de App para {fullName}: {workName}.",
-                    "create_in_progress": "Este Trabajo de App ya se está creando.",
+                    "app_work_exists": "Ya tienes un App Work para {fullName}: {workName}.",
+                    "create_in_progress": "Este App Work ya se está creando.",
                     "rate_limited": "GitHub está limitando la frecuencia de tu cuenta. Inténtalo de nuevo a las {time}.",
                     "managed_hosting_unavailable": "Próximamente: el alojamiento gestionado para apps aún no está abierto.",
                     "cluster_target_unavailable": "No hay instalada ninguna opción de despliegue que pueda ejecutar apps.",
-                    "app_works_disabled": "Los Trabajos de App no están disponibles en esta instancia.",
+                    "app_works_disabled": "Los App Works no están disponibles en esta instancia.",
                     "blueprint_mismatch": "El Blueprint de este repositorio ha cambiado. Vuelve a comprobar el repositorio."
                 },
                 "catalog": {
@@ -12048,7 +12048,7 @@
                     "listLabel": "Blueprints de App",
                     "loading": "Cargando el catálogo de Apps…",
                     "unavailable": "El catálogo de Apps no está disponible ahora mismo. Pega la URL de un repositorio en su lugar.",
-                    "disabled": "Los Trabajos de App no están disponibles en esta instancia.",
+                    "disabled": "Los App Works no están disponibles en esta instancia.",
                     "error": "No se pudo cargar el catálogo de Apps. Inténtalo de nuevo o pega la URL de un repositorio.",
                     "empty": "Todavía no hay Blueprints de App publicados. Pega la URL de un repositorio en su lugar.",
                     "noMatches": "Ninguna app coincide con tu búsqueda.",
@@ -12990,7 +12990,7 @@
             "cannotDisableSystem": "Los complementos del sistema no se pueden deshabilitar",
             "disableFailed": "Error al deshabilitar el complemento",
             "autoEnableForWorks": "También habilitar para todos los trabajos",
-            "autoEnableForWorksDescription": "Este complemento estará activo automáticamente en todos tus trabajos. Aún puedes deshabilitarlo por trabajo.",
+            "autoEnableForWorksDescription": "Este complemento estará activo automáticamente en todos tus Works. Aún puedes deshabilitarlo por Work.",
             "confirmDisable": "Confirmar deshabilitación",
             "cancel": "Cancelar",
             "missingRequiredFields": "Faltan campos obligatorios: {fields}",
@@ -13083,7 +13083,7 @@
         },
         "templates": {
             "title": "Plantillas",
-            "subtitle": "Explore las plantillas de trabajo integradas, administre su catálogo personalizado y controle con qué plantilla comienzan los nuevos trabajos.",
+            "subtitle": "Explore las plantillas de Work integradas, administre su catálogo personalizado y controle con qué plantilla comienzan los nuevos Works.",
             "kindSwitcher": {
                 "mission": "Plantillas de misión",
                 "work": "Plantillas de Work",
@@ -13337,7 +13337,7 @@
                 "pinnedTitle": "Plantilla fijada",
                 "pinnedDescription": "Este trabajo seguirá usando esta plantilla incluso si su predeterminado cambia más tarde."
             },
-            "noBlueprintsForKind": "Todavía no hay blueprints para este tipo de trabajo."
+            "noBlueprintsForKind": "Todavía no hay blueprints para este tipo de Work."
         },
         "workPlugins": {
             "title": "Complementos del Work",
@@ -13503,7 +13503,7 @@
         },
         "discover": {
             "title": "Descubrir",
-            "subtitle": "Ideas de trabajo seleccionadas por IA adaptadas para ti."
+            "subtitle": "Ideas de Works seleccionadas por IA adaptadas para ti."
         },
         "triggers": {
             "title": "Disparadores entrantes",
