@@ -8507,7 +8507,12 @@
                         "description": "Complete one successful manual run to unlock automated scheduling. Once your Work has data we can keep it fresh for you.",
                         "refresh": "Refresh status"
                     },
-                    "requiresGeneration": "Run at least one item generation before enabling schedules."
+                    "requiresGeneration": "Run at least one item generation before enabling schedules.",
+                    "blocked": {
+                        "disabled": "Scheduled updates are currently disabled.",
+                        "setupRequired": "Complete an initial Work setup before enabling scheduled updates.",
+                        "checkFailed": "Schedule readiness could not be checked right now. Try again in a moment."
+                    }
                 },
                 "actions": {
                     "invalid": "Invalid data",

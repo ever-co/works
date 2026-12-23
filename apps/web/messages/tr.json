@@ -8009,7 +8009,12 @@
                         "description": "Otomatik programlamayı açmak için başarılı bir manuel çalıştırma tamamlayın. Work'ünüz veri sahibi olduğunda sizin için taze tutabiliriz.",
                         "refresh": "Durumu Yenile"
                     },
-                    "requiresGeneration": "Programları etkinleştirmeden önce en az bir öğe oluşturma çalıştırın."
+                    "requiresGeneration": "Programları etkinleştirmeden önce en az bir öğe oluşturma çalıştırın.",
+                    "blocked": {
+                        "disabled": "Planlanmış güncellemeler şu anda devre dışı.",
+                        "setupRequired": "Planlanmış güncellemeleri açmadan önce Work’ün ilk kurulumunu tamamlayın.",
+                        "checkFailed": "Zamanlamanın kullanılabilir olup olmadığı şu anda denetlenemedi. Biraz sonra yeniden deneyin."
+                    }
                 },
                 "actions": {
                     "invalid": "Geçersiz veri",
