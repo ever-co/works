@@ -31,3 +31,12 @@ describe('ApiKeysSettings: a table wider than the page', () => {
         expect(box).not.toHaveClass('overflow-hidden');
     });
 });
+
+describe('ApiKeysSettings: the head on a phone', () => {
+    it('moves the button under the text instead of off the page', () => {
+        render(<ApiKeysSettings initialKeys={[KEY]} />);
+        const text = screen.getByRole('heading', { level: 2, name: 'title' }).parentElement;
+        expect(text).toHaveClass('min-w-0', 'flex-1', 'basis-60');
+        expect(text?.parentElement).toHaveClass('flex-wrap');
+    });
+});

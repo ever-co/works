@@ -244,8 +244,8 @@ export function IntegrationKeysSection({
 
     return (
         <section className="space-y-4" aria-labelledby="integration-keys-title">
-            <div className="flex justify-between items-start gap-4">
-                <div>
+            <div className="flex flex-wrap justify-between items-start gap-4">
+                <div className="min-w-0 flex-1 basis-60">
                     <h3
                         id="integration-keys-title"
                         className="text-lg font-semibold text-text dark:text-text-dark mb-1"

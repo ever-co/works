@@ -88,6 +88,13 @@ describe('IntegrationKeysSection', () => {
         expect(box).not.toHaveClass('overflow-hidden');
     });
 
+    it('moves the button under the text instead of off the page', () => {
+        render(<IntegrationKeysSection initialKeys={[KEY]} organizations={ORGS} />);
+        const text = screen.getByRole('heading', { level: 3, name: 'title' }).parentElement;
+        expect(text).toHaveClass('min-w-0', 'flex-1', 'basis-60');
+        expect(text?.parentElement).toHaveClass('flex-wrap');
+    });
+
     it('the deep link opens the dialog with the Ever Gauzy preset (all but the opt-in scopes)', () => {
         render(
             <IntegrationKeysSection
