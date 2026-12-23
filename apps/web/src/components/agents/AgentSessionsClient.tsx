@@ -182,7 +182,7 @@ function SessionRow({
                             className="text-[10px] font-mono text-text-muted shrink-0"
                             title={t('tokens', { count: session.totalTokens })}
                         >
-                            {formatCompactTokens(session.totalTokens)}
+                            {formatCompactTokens(session.totalTokens, locale)}
                         </span>
                     )}
                     {session.costCents != null && (

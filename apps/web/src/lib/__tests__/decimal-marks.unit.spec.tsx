@@ -4,6 +4,7 @@ import type { ComponentProps, ReactElement } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { BudgetSummaryCard } from '@/components/budgets/BudgetSummaryCard';
 import { FactRow } from '@/components/memory/FactRow';
+import { formatCompactTokens } from '@/components/tasks/TaskRunChip';
 import { localeMessages } from './locale-messages';
 
 vi.mock('@/i18n/navigation', () => ({
@@ -71,5 +72,13 @@ describe('the decimal sign of the page', () => {
             />
         );
         expect(textIn(locale, row)).toContain(score);
+    });
+
+    it.each([
+        ['en', '12.4k'],
+        ['de', '12.400'],
+        ['fr', '12,4\u00a0k'],
+    ])('is used for the tokens of a run in %s', (locale, tokens) => {
+        expect(formatCompactTokens(12_400, locale)).toBe(tokens);
     });
 });
