@@ -72,6 +72,13 @@ export async function saveAnonymousAccount(input: SaveAccountInput): Promise<Sav
     const t = await getTranslations('validation.auth');
     const tSave = await getTranslations('anonymousAccount.save.errors');
 
+    // Next drops the cookies of a call it hands to another page. The account would be saved and its
+    // old session over, and the person signed out without a word.
+    const wouldLoseNewSession = isForwardedAction(await headers());
+    if (wouldLoseNewSession) {
+        return { success: false, error: tSave('generic'), reason: 'left_page' };
+    }
+
     const schema = z.object({
         email: z.string().trim().email(t('email.invalid')),
         password: z
@@ -107,13 +114,6 @@ export async function saveAnonymousAccount(input: SaveAccountInput): Promise<Sav
                     ? field
                     : undefined,
         };
-    }
-
-    // Next drops the cookies of a call it hands to another page. The account would be saved and its
-    // old session over, and the person signed out without a word.
-    const wouldLoseNewSession = isForwardedAction(await headers());
-    if (wouldLoseNewSession) {
-        return { success: false, error: tSave('generic'), reason: 'left_page' };
     }
 
     let claimed: ClaimAccountResponse;

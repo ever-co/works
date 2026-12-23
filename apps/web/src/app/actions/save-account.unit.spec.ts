@@ -154,6 +154,14 @@ describe('saveAnonymousAccount', () => {
         expect(mocks.claimAccount).not.toHaveBeenCalled();
     });
 
+    it('says that the person has left before it looks at the entries, which are out of sight', async () => {
+        mocks.requestHeaders.set('x-action-forwarded', '1');
+        const result = await saveAnonymousAccount(input({ password: 'short' }));
+        mocks.requestHeaders.delete('x-action-forwarded');
+
+        expect(result).toMatchObject({ reason: 'left_page' });
+    });
+
     it('refreshes nothing and stores nothing when the save fails', async () => {
         mocks.claimAccount.mockRejectedValue(new ApiResponseError('taken', 409));
 
