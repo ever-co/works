@@ -159,6 +159,20 @@ export class SkillsService {
         return skill;
     }
 
+    /**
+     * Whether creating this Skill on the account would be refused because the account already
+     * has a Skill with the slug it takes, which an account import counts as skipped. The preview
+     * of an account import counts these.
+     */
+    async isAccountSlugTaken(userId: string, input: { slug?: string; title: string }): Promise<boolean> {
+        const slug = skillSlugOf(input);
+        if (!slug) {
+            return false;
+        }
+        const conflict = await this.skills.findByOwnerSlug('tenant', userId, slug);
+        return conflict !== null;
+    }
+
     async create(userId: string, input: CreateSkillInput): Promise<Skill> {
         const slug = skillSlugOf(input);
         if (!slug) {
