@@ -5356,8 +5356,8 @@
                     "worksUpdated": "Works 已更新",
                     "worksSkipped": "Works 已跳过",
                     "pluginsImported": "插件已导入",
-                    "agentsImported": "代理已导入",
-                    "agentsSkipped": "代理已跳过",
+                    "agentsImported": "智能体已导入",
+                    "agentsSkipped": "智能体已跳过",
                     "skillsImported": "技能已导入",
                     "skillsSkipped": "技能已跳过",
                     "tasksImported": "任务已导入",
@@ -13622,7 +13622,7 @@
                 "descriptionPlaceholder": "该团队的职责（可选）",
                 "parentLabel": "上级团队",
                 "parentNone": "无上级团队（顶层）",
-                "managerLabel": "管理智能体",
+                "managerLabel": "管理者智能体",
                 "managerNone": "无管理者",
                 "submit": "创建团队",
                 "creating": "创建中…",
@@ -13670,7 +13670,7 @@
                 "nameLabel": "名称",
                 "descriptionLabel": "描述",
                 "parentLabel": "上级团队",
-                "managerLabel": "管理智能体",
+                "managerLabel": "管理者智能体",
                 "save": "保存更改",
                 "saving": "保存中…",
                 "saved": "团队已更新",
@@ -14135,46 +14135,46 @@
         },
         "mergePolicyCard": {
             "workTitle": "合并策略",
-            "workSubtitle": "决定代理能否合并自己为此 Work 创建的拉取请求，以及需要满足哪些条件。除非此 Work 单独设置，否则每个字段都继承自组织。",
+            "workSubtitle": "决定智能体能否合并自己为此 Work 创建的拉取请求，以及需要满足哪些条件。除非此 Work 单独设置，否则每个字段都继承自组织。",
             "origin": {
                 "here": "已在此处设置",
                 "default": "平台默认",
                 "tenant": "继承自租户",
                 "organization": "继承自组织",
                 "work": "继承自 Work",
-                "agent": "继承自代理"
+                "agent": "继承自智能体"
             },
             "reset": "重置为继承值",
             "fields": {
                 "allowAgentMerge": {
-                    "label": "代理可以合并拉取请求",
-                    "hint": "创建拉取请求是代理的另一项权限。此设置控制能否合并。"
+                    "label": "智能体可以合并拉取请求",
+                    "hint": "创建拉取请求是智能体的另一项权限。此设置控制能否合并。"
                 },
                 "requireGreenGate": {
                     "label": "要求通过质量门禁",
-                    "hint": "运行的所有验收检查都通过后，代理才能合并。"
+                    "hint": "运行的所有验收检查都通过后，智能体才能合并。"
                 },
                 "requireHumanApproval": {
                     "label": "要求人工批准",
-                    "hint": "代理完成自己的工作并不等于获得批准。请保持开启，让人始终参与其中。"
+                    "hint": "智能体完成自己的工作并不等于获得批准。请保持开启，让人始终参与其中。"
                 },
                 "allowedMergeMethods": {
                     "label": "允许的合并方式",
-                    "hint": "如果一个都不选，代理的所有合并都会被拒绝。"
+                    "hint": "如果一个都不选，智能体的所有合并都会被拒绝。"
                 },
                 "protectedBranches": {
                     "label": "受保护的分支",
-                    "hint": "每行一个。代理永远不能合并到这些分支（不区分大小写）。"
+                    "hint": "每行一个。智能体永远不能合并到这些分支（不区分大小写）。"
                 }
             },
             "summary": {
                 "loading": "正在加载生效的策略…",
-                "notAllowed": "代理可以在此创建拉取请求，但不能合并。",
-                "noMethod": "没有允许的合并方式，因此代理无法在此合并。",
-                "always": "代理可以使用 {methods} 合并。",
-                "afterGate": "质量门禁通过后，代理可以使用 {methods} 合并。",
-                "afterApproval": "获得人工批准后，代理可以使用 {methods} 合并。",
-                "afterGateAndApproval": "质量门禁通过并获得人工批准后，代理可以使用 {methods} 合并。"
+                "notAllowed": "智能体可以在此创建拉取请求，但不能合并。",
+                "noMethod": "没有允许的合并方式，因此智能体无法在此合并。",
+                "always": "智能体可以使用 {methods} 合并。",
+                "afterGate": "质量门禁通过后，智能体可以使用 {methods} 合并。",
+                "afterApproval": "获得人工批准后，智能体可以使用 {methods} 合并。",
+                "afterGateAndApproval": "质量门禁通过并获得人工批准后，智能体可以使用 {methods} 合并。"
             },
             "saveBranches": "保存分支",
             "errors": {
