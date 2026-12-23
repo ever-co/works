@@ -5,14 +5,14 @@ import { describe, expect, it } from 'vitest';
 const SOURCE_DIR = resolve(process.cwd(), 'src');
 
 /**
- * What makes a page show a date in another language than its own: a formatter that is not told the
- * page's language follows the browser's, and date-fns writes English. `Intl.DateTimeFormat('en-US')`
- * is left out: it is how the app reads the parts of a date in another time zone. So is
- * `toLocaleString('en-US')`: here it writes numbers.
+ * What makes a page show a date or a number in another language than its own: a formatter that is
+ * not told the page's language follows the browser's, and date-fns writes English.
+ * `Intl.DateTimeFormat('en-US')` is left out: it is how the app reads the parts of a date in
+ * another time zone.
  */
 const NOT_THE_PAGE_LANGUAGE: readonly RegExp[] = [
     /\.toLocale(?:Date|Time)?String\(\s*(?:\)|undefined|\[\])/g,
-    /\.toLocale(?:Date|Time)String\(\s*['"]en/g,
+    /\.toLocale(?:Date|Time)?String\(\s*['"]en/g,
     /new Intl\.(?:DateTimeFormat|RelativeTimeFormat)\(\s*(?:\)|undefined|\[\])/g,
     /\b(?:formatDistance|formatDistanceStrict|formatDistanceToNow|formatDistanceToNowStrict|formatRelative)\(/g,
 ];
@@ -48,11 +48,11 @@ function findings(path: string): string[] {
 }
 
 /**
- * Checks that the given files and folders (relative to `src`) format every date in the page's
- * language. `components/ui/show-datetime.tsx` has the hooks to use instead.
+ * Checks that the given files and folders (relative to `src`) format every date and number in the
+ * page's language. `components/ui/show-datetime.tsx` has the hooks to use instead.
  */
 export function describePageLanguageDates(name: string, paths: readonly string[]): void {
-    describe(`dates on ${name}`, () => {
+    describe(`dates and numbers on ${name}`, () => {
         it.each(paths)('%s formats them in the language of the page', (path) => {
             const sources = sourcesUnder(path);
             expect(sources).not.toEqual([]);
