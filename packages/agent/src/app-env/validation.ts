@@ -159,6 +159,8 @@ export interface AppEnvCompiledPattern {
     readonly specHash: string | null;
     /** The RE2 engine. The same object is returned while the entry is cached. */
     readonly engine: AppEnvPatternEngine;
+    /** How large the pattern is ({@link appSpecPatternSize}). */
+    readonly size: number;
     /** True when the WHOLE value matches — what FR-17 requires. */
     matches(value: string): boolean;
 }
@@ -178,6 +180,10 @@ const UNSUPPORTED_PATTERN_SYNTAX = /\(\?(?:[=!]|<[=!])|\\[1-9]/;
 
 /** `(specHash, pattern)` → the compiled pattern. Engines only; no value ever enters. */
 const PATTERN_CACHE = new Map<string, AppEnvCompiledPattern>();
+
+/** What the cache holds at most: so many patterns, and so many steps of all of them together. */
+export const APP_ENV_PATTERN_CACHE_MAX_ENTRIES = 500;
+export const APP_ENV_PATTERN_CACHE_MAX_SIZE = 100_000;
 
 /** A pattern of up to this size checks any value. The largest one of the App Blueprints has 66. */
 const PATTERN_SIZE_FOR_ANY_VALUE = 200;
@@ -238,10 +244,26 @@ export function compileAppEnvPattern(
         pattern,
         specHash: scope,
         engine,
+        size: appSpecPatternSize(pattern),
         matches: (value: string): boolean => engine.matches(value),
     };
     PATTERN_CACHE.set(key, compiled);
+    dropOldestPatterns();
     return compiled;
+}
+
+/** Keep the cache within its two limits, the pattern compiled first out first. */
+function dropOldestPatterns(): void {
+    let total = 0;
+    for (const { size } of PATTERN_CACHE.values()) total += size;
+    for (const [key, { size }] of PATTERN_CACHE) {
+        const isWithinLimits =
+            PATTERN_CACHE.size <= APP_ENV_PATTERN_CACHE_MAX_ENTRIES &&
+            total <= APP_ENV_PATTERN_CACHE_MAX_SIZE;
+        if (isWithinLimits) return;
+        PATTERN_CACHE.delete(key);
+        total -= size;
+    }
 }
 
 /** How many compiled patterns are cached — one per `(specHash, pattern)`. */

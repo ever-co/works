@@ -5,6 +5,7 @@ import {
     APP_ENV_VALUE_MAX_BYTES,
 } from '@ever-works/contracts';
 import {
+    APP_ENV_PATTERN_CACHE_MAX_ENTRIES,
     AppEnvPatternError,
     appEnvPatternCacheSize,
     clearAppEnvPatternCache,
@@ -538,6 +539,25 @@ describe('AppEnv validation (T11, plan §4.4:404-411)', () => {
     });
 
     describe('the pattern cache is per App spec hash (plan §4.4:408)', () => {
+        it('holds a limited number of patterns, the oldest one out first', () => {
+            const oldest = compileAppEnvPattern('^first$', 'h1');
+            const second = compileAppEnvPattern('^second$', 'h1');
+            for (let index = 2; index < APP_ENV_PATTERN_CACHE_MAX_ENTRIES + 1; index += 1) {
+                compileAppEnvPattern(`^entry${index}$`, 'h1');
+            }
+
+            expect(appEnvPatternCacheSize()).toBe(APP_ENV_PATTERN_CACHE_MAX_ENTRIES);
+            expect(compileAppEnvPattern('^second$', 'h1')).toBe(second);
+            expect(compileAppEnvPattern('^first$', 'h1')).not.toBe(oldest);
+        });
+
+        it('holds fewer patterns when they are large', () => {
+            for (let index = 0; index < 30; index += 1) {
+                compileAppEnvPattern(`^${index}${'\\w{0,1000}'.repeat(4)}$`, 'h1');
+            }
+            expect(appEnvPatternCacheSize()).toBe(12);
+        });
+
         it('compiles once per (specHash, pattern) and returns the SAME engine', () => {
             clearAppEnvPatternCache();
             const first = compileAppEnvPattern('^[a-z]+$', 'spec-hash-1');
