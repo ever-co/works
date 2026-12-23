@@ -349,7 +349,7 @@ export function NewAgentDialog({
                             className="gap-1.5"
                         >
                             {t('startFromScratch')}
-                            <ChevronRight className="w-3.5 h-3.5" />
+                            <ChevronRight className="w-3.5 h-3.5 rtl:rotate-180" />
                         </Button>
                     </div>
                 </section>
@@ -427,7 +427,7 @@ export function NewAgentDialog({
                                 onClick={() => setStep('template')}
                                 className="gap-1.5"
                             >
-                                <ChevronLeft className="w-3.5 h-3.5" />
+                                <ChevronLeft className="w-3.5 h-3.5 rtl:rotate-180" />
                                 {t('back')}
                             </Button>
                         ) : (
@@ -453,7 +453,7 @@ export function NewAgentDialog({
                                 className="gap-1.5"
                             >
                                 {t('next')}
-                                <ChevronRight className="w-3.5 h-3.5" />
+                                <ChevronRight className="w-3.5 h-3.5 rtl:rotate-180" />
                             </Button>
                         </div>
                     </div>
@@ -582,7 +582,7 @@ export function NewAgentDialog({
                                 onClick={() => setStep('scope')}
                                 className="gap-1.5"
                             >
-                                <ChevronLeft className="w-3.5 h-3.5" />
+                                <ChevronLeft className="w-3.5 h-3.5 rtl:rotate-180" />
                                 {t('back')}
                             </Button>
                         )}

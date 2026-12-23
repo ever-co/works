@@ -576,7 +576,7 @@ export function MemoryFilesPanel() {
                     </button>
                     {breadcrumb.map((node) => (
                         <span key={node.id} className="inline-flex items-center gap-1">
-                            <ChevronRight className="w-3 h-3" strokeWidth={1.5} />
+                            <ChevronRight className="w-3 h-3 rtl:rotate-180" strokeWidth={1.5} />
                             <button
                                 type="button"
                                 onClick={() => setCurrentFolderId(node.id)}

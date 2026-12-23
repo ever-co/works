@@ -174,7 +174,7 @@ function PaymentMethodManageLink({ label }: { label: string }) {
             className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-primary hover:underline"
         >
             {label}
-            <ArrowRight className="w-3 h-3" />
+            <ArrowRight className="w-3 h-3 rtl:rotate-180" />
         </Link>
     );
 }

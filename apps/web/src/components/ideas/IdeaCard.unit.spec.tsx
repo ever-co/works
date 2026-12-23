@@ -544,7 +544,7 @@ describe('IdeaCard (Phase 5 PR M)', () => {
                 actions.accept
                 <svg
                   aria-hidden="true"
-                  class="lucide lucide-chevron-right w-4 h-4"
+                  class="lucide lucide-chevron-right w-4 h-4 rtl:rotate-180"
                   fill="none"
                   height="24"
                   stroke="currentColor"

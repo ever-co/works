@@ -735,7 +735,7 @@ export function NewTaskForm({ createTask }: { createTask: CreateTaskFn }) {
                             {checksOpen ? (
                                 <ChevronDown className="w-3.5 h-3.5" />
                             ) : (
-                                <ChevronRight className="w-3.5 h-3.5" />
+                                <ChevronRight className="w-3.5 h-3.5 rtl:rotate-180" />
                             )}
                             {t('acceptanceChecks')}
                             {checks.length > 0 && (

@@ -572,7 +572,7 @@ export function IdeaDetailClient({
                         href={ROUTES.DASHBOARD_IDEAS}
                         className="inline-flex min-w-0 items-center gap-1 text-xs text-text-muted dark:text-text-muted-dark hover:text-text dark:hover:text-text-dark transition-colors"
                     >
-                        <ChevronLeft className="w-3.5 h-3.5 shrink-0" />
+                        <ChevronLeft className="w-3.5 h-3.5 shrink-0 rtl:rotate-180" />
                         <span className="truncate">{tPage('title')}</span>
                     </Link>
 
@@ -868,7 +868,7 @@ export function IdeaDetailClient({
                                                     )}
                                                 </span>
                                             )}
-                                            <ArrowRight className="w-3.5 h-3.5 shrink-0 text-text-muted" />
+                                            <ArrowRight className="w-3.5 h-3.5 shrink-0 text-text-muted rtl:rotate-180" />
                                         </Link>
                                     </li>
                                 ))}
@@ -1060,7 +1060,7 @@ export function IdeaDetailClient({
                                 className="mt-4 inline-flex max-w-full items-center gap-0.5 text-xs font-medium text-success hover:text-success/80 transition-colors"
                             >
                                 <span className="min-w-0 truncate">{t('actions.viewWork')}</span>
-                                <ChevronRight className="w-3 h-3 shrink-0" />
+                                <ChevronRight className="w-3 h-3 shrink-0 rtl:rotate-180" />
                             </Link>
                         )}
                     </section>

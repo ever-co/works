@@ -16,6 +16,7 @@ interface PaletteRowProps {
  */
 export function PaletteRow({ row, onActivate }: PaletteRowProps) {
     const Icon = row.icon;
+    const goesOn = row.action.type === 'openList';
     return (
         <Command.Item
             value={row.key}
@@ -31,7 +32,10 @@ export function PaletteRow({ row, onActivate }: PaletteRowProps) {
             )}
         >
             <Icon
-                className="h-4 w-4 shrink-0 text-text-muted dark:text-text-muted-dark"
+                className={cn(
+                    'h-4 w-4 shrink-0 text-text-muted dark:text-text-muted-dark',
+                    goesOn && 'rtl:rotate-180',
+                )}
                 aria-hidden="true"
             />
             <span className="min-w-0 flex-1">

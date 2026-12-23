@@ -394,7 +394,7 @@ export function TaskDetailClient({
                     href={ROUTES.DASHBOARD_TASKS}
                     className="inline-flex items-center gap-1.5 text-xs text-text-muted hover:text-text dark:hover:text-text-dark transition-colors"
                 >
-                    <ArrowLeft className="w-3.5 h-3.5" />
+                    <ArrowLeft className="w-3.5 h-3.5 rtl:rotate-180" />
                     Tasks
                 </Link>
             </div>

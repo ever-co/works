@@ -457,7 +457,7 @@ function KbTreeGroup({
                     'dark:hover:bg-card-primary-dark/40',
                 )}
             >
-                <Chevron className="h-3 w-3" aria-hidden="true" />
+                <Chevron className="h-3 w-3 rtl:-scale-x-100" aria-hidden="true" />
                 <Icon className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>{label}</span>
                 <span className="ml-auto text-text-muted/60">({docs.length})</span>
