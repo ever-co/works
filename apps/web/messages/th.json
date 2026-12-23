@@ -5051,6 +5051,17 @@
                     "signInRefused": "การเข้าสู่ระบบด้วย {provider} ถูกปฏิเสธ",
                     "appReadAppWorks": "{app} อ่าน App Works ของคุณแล้ว",
                     "providerSettingsChanged": "เปลี่ยนการตั้งค่า {provider} แล้ว"
+                },
+                "knowledge": {
+                    "moved": "{title}: ย้ายจาก {from} ไป {to}",
+                    "edited": "{title}: แก้ไขแล้ว",
+                    "archived": "{title}: เก็บถาวรแล้ว",
+                    "unarchived": "{title}: นำออกจากที่เก็บถาวรแล้ว",
+                    "deleted": "{title}: ลบแล้ว",
+                    "createdFromUpload": "{title}: สร้างจากไฟล์ที่อัปโหลด",
+                    "filed": "{title}: จัดเก็บในโฟลเดอร์แล้ว",
+                    "exported": "{title}: ส่งออกแล้ว",
+                    "linksUpdated": "{title}: อัปเดตลิงก์ใน {count, plural, other {# เอกสาร}}แล้ว"
                 }
             },
             "pagination": {

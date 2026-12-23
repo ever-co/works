@@ -5051,6 +5051,17 @@
                     "signInRefused": "{provider} से साइन इन अस्वीकार किया गया",
                     "appReadAppWorks": "{app} ने आपके App Works पढ़े",
                     "providerSettingsChanged": "{provider} की सेटिंग बदली गईं"
+                },
+                "knowledge": {
+                    "moved": "{title}: {from} से {to} में ले जाया गया",
+                    "edited": "{title}: संपादित किया गया",
+                    "archived": "{title}: संग्रहीत किया गया",
+                    "unarchived": "{title}: संग्रह से निकाला गया",
+                    "deleted": "{title}: हटाया गया",
+                    "createdFromUpload": "{title}: अपलोड की गई फ़ाइल से बनाया गया",
+                    "filed": "{title}: एक फ़ोल्डर में दर्ज किया गया",
+                    "exported": "{title}: निर्यात किया गया",
+                    "linksUpdated": "{title}: {count, plural, one {# दस्तावेज़} other {# दस्तावेज़ों}} में लिंक अपडेट किए गए"
                 }
             },
             "pagination": {

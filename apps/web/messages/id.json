@@ -5051,6 +5051,17 @@
                     "signInRefused": "Masuk dengan {provider} ditolak",
                     "appReadAppWorks": "{app} membaca App Works Anda",
                     "providerSettingsChanged": "Pengaturan {provider} diubah"
+                },
+                "knowledge": {
+                    "moved": "{title}: Dipindahkan dari {from} ke {to}",
+                    "edited": "{title}: Diedit",
+                    "archived": "{title}: Diarsipkan",
+                    "unarchived": "{title}: Dikeluarkan dari arsip",
+                    "deleted": "{title}: Dihapus",
+                    "createdFromUpload": "{title}: Dibuat dari berkas yang diunggah",
+                    "filed": "{title}: Dimasukkan ke dalam folder",
+                    "exported": "{title}: Diekspor",
+                    "linksUpdated": "{title}: Tautan diperbarui di {count, plural, other {# dokumen}}"
                 }
             },
             "pagination": {
