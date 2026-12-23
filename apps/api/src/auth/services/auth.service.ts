@@ -39,6 +39,7 @@ import { ForgotPasswordDto, ResendVerificationDto } from '../dto/email-verificat
 import { RequestMagicLinkDto } from '../dto/magic-link.dto';
 import { UpdateProfileDto } from '../dto/update-profile.dto';
 import type { SocialAuthUser } from '../types/social-auth.types';
+import type { EmailLocale } from '../../mail/email-locale';
 import { existingAccountEmailUnverified, socialEmailAmbiguous } from './social-link-errors';
 
 @Injectable()
@@ -337,6 +338,27 @@ export class AuthService {
         });
 
         return user;
+    }
+
+    /**
+     * Keeps the language the person uses the web app in, so the e-mails sent to them are
+     * written in it. Called when an account is created and at each sign-in from the web;
+     * a client that sends no language (`locale` null) changes nothing. Never fails the
+     * sign-in it belongs to.
+     */
+    async rememberLocale(userId: string, locale: EmailLocale | null): Promise<void> {
+        if (!locale) {
+            return;
+        }
+        try {
+            await this.userRepository.update(userId, { locale });
+        } catch (error) {
+            this.logger.warn(
+                `Could not store the language of user ${userId}: ${
+                    error instanceof Error ? error.message : String(error)
+                }`,
+            );
+        }
     }
 
     async sendVerificationEmail(userId: string, callbackUrl?: string) {

@@ -113,6 +113,33 @@ describe('AuthService', () => {
         });
     });
 
+    describe('rememberLocale', () => {
+        it('stores the language the web app sent', async () => {
+            await service.rememberLocale('u1', 'de');
+
+            expect(userRepo.update).toHaveBeenCalledWith('u1', { locale: 'de' });
+        });
+
+        it('writes nothing when the client sent no language', async () => {
+            await service.rememberLocale('u1', null);
+
+            expect(userRepo.update).not.toHaveBeenCalled();
+        });
+
+        it('never fails the sign-in it belongs to, and logs no address', async () => {
+            userRepo.update.mockRejectedValue(new Error('database unavailable'));
+            const warn = jest
+                .spyOn((service as any).logger, 'warn')
+                .mockImplementation(() => undefined);
+
+            await expect(service.rememberLocale('u1', 'ar')).resolves.toBeUndefined();
+
+            expect(warn).toHaveBeenCalledWith(
+                'Could not store the language of user u1: database unavailable',
+            );
+        });
+    });
+
     describe('grantPlatformAdminIfBootstrapped', () => {
         const ORIGINAL = process.env.EVER_WORKS_BOOTSTRAP_PLATFORM_ADMIN_EMAILS;
         afterEach(() => {

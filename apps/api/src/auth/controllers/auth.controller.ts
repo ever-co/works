@@ -52,6 +52,7 @@ import { trustedClientIp } from '../../config/trust-proxy';
 import { Inject } from '@nestjs/common';
 import { Throttle } from '@nestjs/throttler';
 import { toHeaders } from '../providers/request-headers';
+import { readRequestLocale } from '../utils/request-locale';
 import { SocialAuthService } from '../services/social-auth.service';
 import { TermsAcceptanceService } from '../../terms/terms-acceptance.service';
 import type { AuthenticatedUser } from '../types/auth.types';
@@ -202,6 +203,9 @@ export class AuthController {
             }
         }
 
+        // Before the confirmation e-mail below, which is written in this language.
+        await this.authService.rememberLocale(response.user.id, readRequestLocale(req.headers));
+
         // EW-743 Phase A — dev-mode platform-admin bootstrap. When
         // EVER_WORKS_BOOTSTRAP_PLATFORM_ADMIN_EMAILS lists this email,
         // elevate the freshly-created user so e2e specs gated by
@@ -279,6 +283,7 @@ export class AuthController {
             ipAddress,
             userAgent,
         });
+        await this.authService.rememberLocale(response.user.id, readRequestLocale(req.headers));
 
         this.activityLogService
             .log({
@@ -378,6 +383,9 @@ export class AuthController {
             }
         }
 
+        // Before the claim, which sends the confirmation e-mail in this language.
+        await this.authService.rememberLocale(userId, readRequestLocale(req.headers));
+
         const claimed = await this.claimAccountService.claim({
             userId,
             email: claimDto.email,
@@ -474,6 +482,7 @@ export class AuthController {
             loginDto.password,
             toHeaders(req.headers || {}),
         );
+        await this.authService.rememberLocale(result.user.id, readRequestLocale(req.headers));
         this.activityLogService
             .log({
                 userId: result.user.id,
@@ -814,6 +823,7 @@ export class AuthController {
     @ApiResponse({ status: 400, description: 'Invalid or expired token' })
     async redeemMagicLink(@Body() dto: RedeemMagicLinkDto, @Request() req) {
         const user = await this.authService.redeemMagicLink(dto.token);
+        await this.authService.rememberLocale(user.id, readRequestLocale(req.headers));
         const ipAddress = trustedClientIp(req);
         const userAgent =
             typeof req.headers['user-agent'] === 'string'
