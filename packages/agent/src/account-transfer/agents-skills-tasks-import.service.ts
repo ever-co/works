@@ -11,6 +11,7 @@ import {
     type AgentsSkillsTasksImportOptions,
     type ExportedSkillFile,
 } from './agents-skills-tasks-types';
+import { importedTaskWarning } from './imported-task-losses';
 
 /** Per-Task isolation override values (drop-if-unrecognized on import). */
 const TASK_ISOLATION_MODES: readonly string[] = ['on', 'off'];
@@ -286,7 +287,7 @@ export class AgentsSkillsTasksImportService {
                         userId,
                         this.repoConnections,
                     );
-                    await this.tasksService.create(userId, {
+                    const created = await this.tasksService.create(userId, {
                         title: task.title,
                         description: task.description ?? null,
                         priority: task.priority as any,
@@ -304,6 +305,12 @@ export class AgentsSkillsTasksImportService {
                         ...(extraRepos !== undefined ? { extraRepos } : {}),
                     });
                     summary.tasks.imported += 1;
+                    // A part the Task import left out is listed the way an Agent's
+                    // schedule is: the Task itself counts as imported.
+                    const leftBehind = importedTaskWarning(task, created?.slug);
+                    if (leftBehind) {
+                        summary.tasks.errors.push(leftBehind);
+                    }
                 } catch (err) {
                     const msg = err instanceof Error ? err.message : String(err);
                     summary.tasks.errors.push(`${task.slug}: ${msg}`);

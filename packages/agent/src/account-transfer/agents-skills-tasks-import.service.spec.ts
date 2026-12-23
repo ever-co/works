@@ -124,7 +124,7 @@ describe('AgentsSkillsTasksImportService — Task settings round-trip', () => {
 
             const summary = await svc.importTail(
                 'u-1',
-                { tasks: [makeTask({ extraRepos: EXTRA })] } as any,
+                { tasks: [makeTask({ status: 'backlog', extraRepos: EXTRA })] } as any,
                 { importTasks: true } as any,
             );
 
@@ -248,6 +248,44 @@ describe('AgentsSkillsTasksImportService — Task settings round-trip', () => {
         );
 
         expect('maxGateAttempts' in tasksService.create.mock.calls[0][1]).toBe(false);
+    });
+
+    it('lists a Task imported without its status, chat and assignee, with its new number', async () => {
+        const { svc, tasksService } = makeSvc();
+        tasksService.create.mockResolvedValue({ id: 't-new', slug: 'T-2' });
+        const task = makeTask({
+            chat: [
+                {
+                    authorType: 'user',
+                    authorIdentifier: 'lena.hart',
+                    body: 'January pick?',
+                    createdAt: '2026-12-02T09:00:00.000Z',
+                },
+            ],
+            assignees: [{ type: 'agent', identifier: 'reading-coach' }],
+        });
+
+        const summary = await svc.importTail('u1', { tasks: [task] }, { importTasks: true });
+
+        expect(summary.tasks).toEqual({
+            imported: 1,
+            skipped: 0,
+            errors: [
+                'T-1: imported as T-2 without its status "todo", its chat message and its assignee',
+            ],
+        });
+    });
+
+    it('adds nothing for a backlog Task imported whole', async () => {
+        const { svc } = makeSvc();
+
+        const summary = await svc.importTail(
+            'u1',
+            { tasks: [makeTask({ status: 'backlog' })] },
+            { importTasks: true },
+        );
+
+        expect(summary.tasks).toEqual({ imported: 1, skipped: 0, errors: [] });
     });
 
     it('omits all three for a pre-sweep payload that never carried them', async () => {
