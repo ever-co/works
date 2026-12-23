@@ -577,6 +577,12 @@ select:-webkit-autofill:focus {
     body {
         @apply bg-background text-foreground;
     }
+    /* A command, an address or a schedule reads from the left in every language. */
+    code,
+    kbd {
+        direction: ltr;
+        unicode-bidi: isolate;
+    }
 }
 
 /* ─── GenerationProgress ──────────────────────────────────────────────────── */

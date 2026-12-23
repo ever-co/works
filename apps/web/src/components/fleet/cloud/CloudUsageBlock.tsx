@@ -7,6 +7,7 @@ import type { FleetCloudUsageView } from '@ever-works/contracts';
 import { fleetCloudUsageAction } from '@/app/actions/fleet/cloud';
 import type { FleetOverviewBlockProps } from '../registry';
 import { cloudUsageRows, hourly, money } from './cloud.shared';
+import { isolateLeftToRight } from '@/lib/utils/bidi';
 
 /**
  * Cloud computers (FL-17 P2, spec S8, FR-22 – FR-24, §5.7) — the **Cloud
@@ -114,7 +115,7 @@ export default function CloudUsageBlock(_props: Partial<FleetOverviewBlockProps>
                                 {row.destroyedAt
                                     ? t('destroyedName', {
                                           name: row.name,
-                                          date: row.destroyedAt.slice(0, 10),
+                                          date: isolateLeftToRight(row.destroyedAt.slice(0, 10)),
                                       })
                                     : row.name}
                             </td>

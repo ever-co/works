@@ -82,7 +82,7 @@ describe('TaskRecurringSection', () => {
             />,
         );
 
-        expect(screen.getByText('FREQ=WEEKLY;BYDAY=MO')).toBeTruthy();
+        expect(screen.getByText('FREQ=WEEKLY;BYDAY=MO')).toHaveAttribute('dir', 'ltr');
         expect(screen.getByText('Europe/Berlin')).toBeTruthy();
         expect(screen.getByTestId('task-recurring-demote')).toBeTruthy();
     });
