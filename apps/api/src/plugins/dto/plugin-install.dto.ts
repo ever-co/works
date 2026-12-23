@@ -1,5 +1,5 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { IsIn, IsOptional, IsString } from 'class-validator';
+import { IsIn, IsOptional, IsString, MaxLength } from 'class-validator';
 import type {
     PluginCatalogEntry,
     PluginCatalogResponse,
@@ -22,9 +22,11 @@ export class PluginInstallRequestBodyDto implements PluginInstallRequestDto {
     @ApiPropertyOptional({
         description: 'npm version, range or tag to install. Omit for `latest`.',
         example: '1.2.0',
+        maxLength: 1024,
     })
     @IsOptional()
     @IsString()
+    @MaxLength(1024)
     readonly version?: string;
 
     @ApiPropertyOptional({

@@ -277,6 +277,18 @@ describe('PluginInstallerService (EW-693)', () => {
             },
         );
 
+        it('install() asks the registry for a range of 580 characters', async () => {
+            const range = `${'^1.0.0 || '.repeat(57)}^2.10.1000`;
+            const manifest = { version: '1.2.0', _integrity: 'sha512-x' };
+            const pacote = makePacoteStub({ [PACKAGE]: manifest });
+            const installer = makeInstaller({ pacote });
+
+            await installer.install({ pluginId: 'tavily', version: range });
+
+            expect(range).toHaveLength(580);
+            expect(pacote.manifestCalls).toEqual([`${PACKAGE}@${range}`]);
+        });
+
         it.each([undefined, ''])('install() takes the latest version for %j', async (version) => {
             const manifest = { version: '1.2.0', _integrity: 'sha512-x' };
             const pacote = makePacoteStub({ [PACKAGE]: manifest });
