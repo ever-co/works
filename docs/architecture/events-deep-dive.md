@@ -181,15 +181,21 @@ export class MailService {
 
 	@OnEvent(UserCreatedEvent.EVENT_NAME)
 	async sendSignupConfirmation(data: UserCreatedEvent): Promise<void> {
-		await this.mailerService.sendMail({
-			to: data.user.email,
-			subject: `Confirm your ${appName} account`,
-			template: 'signup-confirmation',
-			context: {
-				firstName: data.user.username,
-				confirmationUrl: data.confirmationUrl
-			}
+		const locale = pickEmailLocale(data.user.locale);
+		const written = this.writtenIn('signup-confirmation', locale, {
+			firstName: data.user.username,
+			confirmationUrl: data.confirmationUrl,
+			confirmationToken: data.confirmationToken
 		});
+		await this.mailerService.sendMail(
+			{
+				to: data.user.email,
+				subject: written.subject,
+				template: 'signup-confirmation',
+				context: written.context
+			},
+			PERSONAL_MAIL
+		);
 	}
 
 	@OnEvent(UserForgotPasswordEvent.EVENT_NAME)
@@ -223,6 +229,8 @@ export class MailService {
 	}
 }
 ```
+
+`pickEmailLocale` takes the language stored with the person, and `writtenIn` gives the subject and the texts in it. `PERSONAL_MAIL` keeps the address of the person out of the mail log.
 
 ### WorkCleanupService -- Cache Invalidation
 
@@ -284,7 +292,7 @@ async sendSignupConfirmation(data: UserCreatedEvent): Promise<void> {
         await this.mailerService.sendMail({ /* ... */ });
     } catch (error) {
         this.logger.error(
-            `Failed to send signup confirmation to ${data.user.email}`,
+            `Failed to send signup confirmation to user ${data.user.id}`,
             error?.stack ?? error,
         );
     }
