@@ -16,6 +16,11 @@ const ACTION_WORKSPACE_HEADER = 'x-ever-action-workspace';
 
 const LOCALE_PLACEHOLDER = /^\/(?:\[locale\]|%5Blocale%5D)(?=\/|$)/i;
 
+/** Next has handed this call to a page other than the one of its address. */
+export function isForwardedAction(headers: Pick<Headers, 'has'>): boolean {
+    return headers.has(ACTION_FORWARDED_HEADER);
+}
+
 function signatureOf(actionId: string, workspace: string): Buffer | null {
     if (!AUTH_SECRET) return null;
     const signed = `forwarded-action:${actionId}:${workspace}`;
@@ -55,7 +60,7 @@ function notedActionWorkspace(headers: Headers): WorkspaceScope | null {
  * which is no address of ours: the locale never shows in one, and the workspace is missing.
  */
 export function forwardedActionPathname(pathname: string, headers: Headers): string | null {
-    const isForwarded = headers.has(ACTION_FORWARDED_HEADER);
+    const isForwarded = isForwardedAction(headers);
     if (!isForwarded || !LOCALE_PLACEHOLDER.test(pathname)) return null;
 
     // Without a workspace of its own the action must not run in a guessed one.

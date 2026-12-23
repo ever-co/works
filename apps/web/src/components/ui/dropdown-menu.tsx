@@ -33,7 +33,7 @@ interface DropdownMenuProps {
 
 export function DropdownMenu({ children }: DropdownMenuProps) {
     return (
-        <MenuCompat as="div" className="relative inline-block text-left w-full">
+        <MenuCompat as="div" className="relative inline-block text-start w-full">
             {children}
         </MenuCompat>
     );

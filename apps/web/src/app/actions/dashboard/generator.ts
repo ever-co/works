@@ -13,6 +13,7 @@ import { getAuthFromCookie } from '@/lib/auth';
 import { redirect } from 'next/navigation';
 import { ROUTES } from '@/lib/constants';
 import { checkGitProviderConnection } from './oauth';
+import { providerRefusalText } from '@/lib/works/provider-refusal.server';
 import {
     sanitizeName,
     sanitizePrompt,
@@ -168,6 +169,10 @@ export async function generateItems(workId: string, data: CreateItemsGeneratorDt
         };
     } catch (error) {
         console.error('Failed to generate items:', error);
+        const refusal = await providerRefusalText(error);
+        if (refusal) {
+            return { success: false, error: refusal };
+        }
         return {
             success: false,
             error: error instanceof Error ? error.message : t('failedToGenerateItems'),
@@ -217,6 +222,10 @@ export async function updateItems(workId: string, data: UpdateItemsGeneratorDto)
         };
     } catch (error) {
         console.error('Failed to update items:', error);
+        const refusal = await providerRefusalText(error);
+        if (refusal) {
+            return { success: false, error: refusal };
+        }
         return {
             success: false,
             error: error instanceof Error ? error.message : t('failedToUpdateItems'),

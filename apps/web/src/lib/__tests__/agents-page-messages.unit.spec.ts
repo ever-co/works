@@ -46,7 +46,7 @@ describeAreaStrings({
         'pageTabs.sessions': ['fr'],
         'sessions.title': ['fr'],
         'sessions.detail.viewTaskNamed': ['it', 'vi'],
-        'sessions.detail.roleAgent': ['de', 'fr', 'nl', 'pl'],
+        'sessions.detail.roleAgent': ['de', 'fr', 'nl', 'pl', 'vi'],
         'sessions.detail.unknownTool': ['nl'],
         'sessions.detail.toolError': ['es'],
         'sessions.detail.toolArgs': ['fr'],

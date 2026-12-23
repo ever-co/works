@@ -142,7 +142,7 @@ export const CategoriesField = memo(function CategoriesField({
                         />
 
                         {/* Dropdown trigger button */}
-                        <ComboboxButton className="absolute inset-y-0 right-0 flex items-center pr-3">
+                        <ComboboxButton className="absolute inset-y-0 end-0 flex items-center pe-3">
                             {({ open }) => (
                                 <ChevronDown
                                     className={cn(
@@ -170,7 +170,7 @@ export const CategoriesField = memo(function CategoriesField({
                                 value={query.trim()}
                                 className={({ active }) =>
                                     cn(
-                                        'relative cursor-pointer select-none py-2 pl-10 pr-4',
+                                        'relative cursor-pointer select-none py-2 ps-10 pe-4',
                                         'text-text dark:text-text-dark',
                                         active && 'bg-primary/10 dark:bg-primary-dark/10',
                                     )
@@ -202,7 +202,7 @@ export const CategoriesField = memo(function CategoriesField({
                                         value={category}
                                         className={({ active }) =>
                                             cn(
-                                                'relative cursor-pointer select-none py-2 pl-10 pr-4',
+                                                'relative cursor-pointer select-none py-2 ps-10 pe-4',
                                                 'text-text dark:text-text-dark',
                                                 active &&
                                                     'bg-surface-hover dark:bg-surface-hover-dark',
@@ -220,7 +220,7 @@ export const CategoriesField = memo(function CategoriesField({
                                             {category}
                                         </span>
                                         {isSelected && (
-                                            <span className="absolute inset-y-0 left-0 flex items-center pl-3 text-primary dark:text-primary-dark">
+                                            <span className="absolute inset-y-0 start-0 flex items-center ps-3 text-primary dark:text-primary-dark">
                                                 <Check className="h-4 w-4" />
                                             </span>
                                         )}

@@ -5051,6 +5051,18 @@
                     "signInRefused": "{provider} ile oturum açma reddedildi",
                     "appReadAppWorks": "{app}, App Works'ünüzü okudu",
                     "providerSettingsChanged": "{provider} ayarları değiştirildi"
+                },
+                "knowledge": {
+                    "moved": "{title}: {from} yolundan {to} yoluna taşındı",
+                    "edited": "{title}: Düzenlendi",
+                    "archived": "{title}: Arşivlendi",
+                    "unarchived": "{title}: Arşivden çıkarıldı",
+                    "deleted": "{title}: Silindi",
+                    "createdFromUpload": "{title}: Yüklenen bir dosyadan oluşturuldu",
+                    "filed": "{title}: Bir klasöre dosyalandı",
+                    "unfiled": "{title}: Klasörden çıkarıldı",
+                    "exported": "{title}: Dışa aktarıldı",
+                    "linksUpdated": "{title}: {count, plural, one {# belgedeki} other {# belgedeki}} bağlantılar güncellendi"
                 }
             },
             "pagination": {
@@ -12789,7 +12801,7 @@
             },
             "fields": {
                 "title": "Başlık",
-                "titlePlaceholder": "örn. Aylık {amount} Stripe geliri",
+                "titlePlaceholder": "örn. Stripe: ayda {amount}",
                 "description": "Açıklama",
                 "descriptionPlaceholder": "Bu Hedef için isteğe bağlı bağlam",
                 "goalKind": "Hedef türü",

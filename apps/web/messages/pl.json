@@ -450,7 +450,7 @@
         "pluginStep": {
             "saveButton": "Zapisz ustawienia",
             "savedSuccess": "Ustawienia zapisane.",
-            "noSettings": "Ten plugin nie wymaga konfiguracji.",
+            "noSettings": "Ta wtyczka nie wymaga konfiguracji.",
             "getTokenPrompt": "Najpierw utwórz token, następnie wklej go poniżej i zapisz, aby zweryfikować połączenie.",
             "loadingStatus": "Ładowanie statusu połączenia...",
             "setupGuide": "Instrukcja konfiguracji"
@@ -480,7 +480,7 @@
                         "title": "Weryfikacja",
                         "description": "Zapisz ustawienia i zweryfikuj połączenie.",
                         "cardTitle": "Weryfikuj połączenie",
-                        "cardDescription": "Zapisz bieżące ustawienia i uruchom walidację połączenia pluginu.",
+                        "cardDescription": "Zapisz bieżące ustawienia i uruchom walidację połączenia wtyczki.",
                         "action": "Zapisz i zweryfikuj",
                         "successDefault": "Połączenie zweryfikowane pomyślnie."
                     }
@@ -489,12 +489,12 @@
                     "apiKey": {
                         "eyebrow": "Zakres użytkownika",
                         "title": "Klucz API",
-                        "description": "Użyj klucza API w zakresie użytkownika dla tego pluginu."
+                        "description": "Użyj klucza API w zakresie użytkownika dla tej wtyczki."
                     },
                     "deviceAuth": {
                         "eyebrow": "Zakres użytkownika",
                         "title": "Uwierzytelnianie urządzenia",
-                        "description": "Uruchom przepływ kodu urządzenia dla tego pluginu i ukończ go w przeglądarce."
+                        "description": "Uruchom przepływ kodu urządzenia dla tej wtyczki i ukończ go w przeglądarce."
                     }
                 },
                 "deviceAuth": {
@@ -504,7 +504,7 @@
                     },
                     "status": {
                         "title": "Status uwierzytelniania urządzenia",
-                        "fallback": "Uruchom lub odśwież uwierzytelnianie urządzenia dla tego pluginu.",
+                        "fallback": "Uruchom lub odśwież uwierzytelnianie urządzenia dla tej wtyczki.",
                         "backendHint": "Uwierzytelnianie urządzenia jest przechowywane w zarządzanym obszarze roboczym backendu dla twojego konta użytkownika. Musi być ukończone i używane w tej samej implementacji Ever Works.",
                         "deviceCode": "Kod urządzenia",
                         "verificationUrl": "URL weryfikacji"
@@ -597,7 +597,7 @@
             "steps": {
                 "mode": {
                     "title": "Wybierz tryb uwierzytelniania",
-                    "description": "Wybierz przepływ uwierzytelniania Gemini, który ten plugin ma używać, i potwierdź model w tym samym czasie."
+                    "description": "Wybierz przepływ uwierzytelniania Gemini, którego ma używać ta wtyczka, i potwierdź model w tym samym czasie."
                 },
                 "credentials": {
                     "title": "Skonfiguruj dostęp",
@@ -2928,8 +2928,8 @@
                 "workPlaceholder": "Wybierz Work…",
                 "workHint": "Opcjonalne. Pliki można dołączać tylko do zadań powiązanych z Work.",
                 "workScopedTask": "Zadanie ograniczone do Work",
-                "missionScopedTask": "Zadanie ograniczone do Mission",
-                "ideaScopedTask": "Zadanie ograniczone do Idea",
+                "missionScopedTask": "Zadanie ograniczone do misji",
+                "ideaScopedTask": "Zadanie ograniczone do pomysłu",
                 "prefillPromptNotice": "Ten formularz został wstępnie wypełniony z linku URL. Sprawdź treść przed utworzeniem zadania.",
                 "prefillTemplateNotice": "Wstępnie wypełniono z szablonu <name>{slug}</name>. Sprawdź treść przed utworzeniem zadania.",
                 "priorityP0": "P0 — pilne",
@@ -4402,18 +4402,18 @@
             "newPage": {
                 "link": "Utwórz ręcznie",
                 "or": "Lub",
-                "title": "Nowa Idea",
-                "subtitle": "Napisz własną Idea. Opisz Work, który chcesz utworzyć — później możesz dodać go do kolejki budowania.",
+                "title": "Nowy pomysł",
+                "subtitle": "Napisz własny pomysł. Opisz Work, który chcesz stworzyć. Potem możesz dodać go do kolejki budowania.",
                 "nameLabel": "Tytuł",
                 "namePlaceholder": "Opcjonalnie — pozostaw puste, aby wygenerować na podstawie opisu",
                 "descriptionLabel": "Opis",
-                "descriptionPlaceholder": "Opisz Work, w który ma się przekształcić ta Idea — np. „Wyselekcjonowany katalog otwartoźródłowych frameworków agentów AI, uporządkowany według typu frameworka i licencji.”",
+                "descriptionPlaceholder": "Opisz Work, w który ma się przekształcić ten pomysł, np. „Wyselekcjonowany katalog otwartoźródłowych frameworków agentów AI, uporządkowany według typu frameworka i licencji.”",
                 "descriptionHint": "Co najmniej 10 znaków.",
                 "cancel": "Anuluj",
-                "create": "Utwórz Idea",
+                "create": "Utwórz pomysł",
                 "creating": "Tworzenie…",
                 "minLength": "Opis musi mieć co najmniej 10 znaków.",
-                "error": "Nie udało się utworzyć Idea. Spróbuj ponownie."
+                "error": "Nie udało się utworzyć pomysłu. Spróbuj ponownie."
             },
             "linkedWorks": {
                 "title": "Powiązane Works",
@@ -4741,7 +4741,7 @@
             }
         },
         "activity": {
-            "title": "Dziennik aktywności",
+            "title": "Aktywność",
             "subtitle": "Śledź wszystkie operacje w swoich Works",
             "viewToggle": {
                 "log": "Dziennik",
@@ -5051,6 +5051,18 @@
                     "signInRefused": "Odmówiono logowania przez {provider}",
                     "appReadAppWorks": "Aplikacja {app} odczytała twoje App Works",
                     "providerSettingsChanged": "Zmieniono ustawienia {provider}"
+                },
+                "knowledge": {
+                    "moved": "{title}: Przeniesiono z {from} do {to}",
+                    "edited": "{title}: Edytowano",
+                    "archived": "{title}: Zarchiwizowano",
+                    "unarchived": "{title}: Przywrócono z archiwum",
+                    "deleted": "{title}: Usunięto",
+                    "createdFromUpload": "{title}: Utworzono z przesłanego pliku",
+                    "filed": "{title}: Umieszczono w folderze",
+                    "unfiled": "{title}: Usunięto z folderu",
+                    "exported": "{title}: Wyeksportowano",
+                    "linksUpdated": "{title}: Zaktualizowano linki w {count, plural, one {# dokumencie} few {# dokumentach} many {# dokumentach} other {# dokumentu}}"
                 }
             },
             "pagination": {
@@ -9229,7 +9241,7 @@
                         "sourceOfferMissing": "Prywatne repozytorium potrzebuje adresu URL oferty źródłowej dla tej licencji.",
                         "sourceRelationMismatch": "Specyfikacja deklaruje `source.relation: {declared}`, ale ten App Work został utworzony jako `{recorded}`.",
                         "blueprintUnknown": "Katalog Aplikacji nie zawiera Blueprintu `{id}`.",
-                        "buildStrategyUnavailable": "Żaden włączony plugin budowania nie obsługuje strategii `{strategy}`.",
+                        "buildStrategyUnavailable": "Żadna włączona wtyczka budowania nie obsługuje strategii `{strategy}`.",
                         "dependencyUnavailable": "Nie jest dostępny żaden dostawca {kind}.",
                         "trackedBranchMissing": "Śledzona gałąź nie istnieje.",
                         "overrideNotAllowed": "Nie można tu zmienić `{name}`. Można zmienić: {allowed}.",
@@ -11730,7 +11742,7 @@
                     },
                     "current": "current",
                     "triggers": {
-                        "manual": "Deploy",
+                        "manual": "Wdrożenie",
                         "build": "Build",
                         "rollback": "Rollback",
                         "specApplied": "App spec change",
@@ -11745,7 +11757,7 @@
                 "errors": {
                     "invalidName": "Nazwy zaczynają się od litery lub podkreślenia i zawierają tylko A–Z, 0–9 oraz _.",
                     "reservedName": "Nazwy zaczynające się od EVER_WORKS_ są zarezerwowane dla platformy.",
-                    "valueTooLarge": "Wartość może mieć najwyżej 65 536 bajtów.",
+                    "valueTooLarge": "Wartość może mieć najwyżej 65 536 bajtów.",
                     "controlCharacter": "Wartości nie mogą zawierać znaku NUL.",
                     "lengthMismatch": "Musi mieć dokładnie {expected} znaków — ta ma {actual}.",
                     "tooShort": "Musi mieć co najmniej {min} znaków.",
@@ -12789,7 +12801,7 @@
             },
             "fields": {
                 "title": "Tytuł",
-                "titlePlaceholder": "np. Miesięczny przychód w Stripe: {amount}",
+                "titlePlaceholder": "np. Stripe: {amount}/mies.",
                 "description": "Opis",
                 "descriptionPlaceholder": "Opcjonalny kontekst tego celu",
                 "goalKind": "Rodzaj celu",
@@ -15709,8 +15721,8 @@
             "forgotPassword": "Zapomniałem hasła",
             "resetPassword": "Zresetuj hasło",
             "authError": "Błąd uwierzytelniania",
-            "dashboard": "Pulpit",
-            "activity": "Dziennik aktywności",
+            "dashboard": "Panel główny",
+            "activity": "Aktywność",
             "works": "Works",
             "newWork": "Nowy Work",
             "work": "Work",
@@ -17380,7 +17392,7 @@
             "loading": "Wczytywanie kondycji…",
             "error": "Nie udało się wczytać kondycji.",
             "tryAgain": "Spróbuj ponownie",
-            "footprint": "Historia jest przechowywana przez 7 dni z dokładnością do minuty i przez 90 dni z dokładnością do godziny: około 10 000 próbek tygodniowo na komputer.",
+            "footprint": "Historia jest przechowywana przez 7 dni z dokładnością do minuty i przez 90 dni z dokładnością do godziny: około 10 000 próbek tygodniowo na komputer.",
             "historyOff": "Historia jest wyłączona w tym wdrożeniu.",
             "refreshNow": "Odśwież teraz",
             "refreshUnavailable": "Przycisk „Odśwież teraz” zacznie działać, gdy pojawi się połączenie z węzłem. Następne automatyczne sprawdzenie odbędzie się w ciągu minuty.",

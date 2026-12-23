@@ -259,7 +259,7 @@ export function NewSkillDialog({
                                 key={tpl.slug}
                                 type="button"
                                 onClick={() => handlePickTemplate(tpl)}
-                                className="text-left rounded-lg border border-border/60 dark:border-border-dark/60 p-3 transition-colors hover:border-border-secondary dark:hover:border-border-secondary-dark hover:bg-surface-secondary/50 dark:hover:bg-surface-secondary-dark/50"
+                                className="text-start rounded-lg border border-border/60 dark:border-border-dark/60 p-3 transition-colors hover:border-border-secondary dark:hover:border-border-secondary-dark hover:bg-surface-secondary/50 dark:hover:bg-surface-secondary-dark/50"
                                 data-testid={`skill-template-step-${tpl.slug}`}
                             >
                                 <div className="text-xs font-medium text-text dark:text-text-dark">
@@ -309,7 +309,7 @@ export function NewSkillDialog({
                                         setParentId('');
                                     }}
                                     aria-pressed={scope === c.value}
-                                    className={`w-full text-left rounded-lg border p-3 transition-colors ${
+                                    className={`w-full text-start rounded-lg border p-3 transition-colors ${
                                         scope === c.value
                                             ? 'border-border-secondary dark:border-border-secondary-dark bg-surface-secondary dark:bg-surface-secondary-dark'
                                             : 'border-border/60 dark:border-border-dark/60 hover:border-border dark:hover:border-border-dark'
@@ -388,7 +388,7 @@ export function NewSkillDialog({
                             silent dead-end. Workspace scope always advances. */}
                         <div className="flex flex-col items-end gap-1">
                             {!canAdvance && (
-                                <p className="text-[11px] text-text-muted dark:text-text-muted-dark text-right">
+                                <p className="text-[11px] text-text-muted dark:text-text-muted-dark text-end">
                                     {t('pickParentHint', { scope: scopeName(scope) })}
                                 </p>
                             )}
@@ -457,10 +457,10 @@ export function NewSkillDialog({
                             >
                                 {t('invocationLabel')}
                             </label>
-                            <div className="relative max-w-xs">
+                            <div dir="ltr" className="relative max-w-xs">
                                 <span
                                     aria-hidden="true"
-                                    className="absolute left-2 top-1/2 -translate-y-1/2 text-xs font-mono text-text-muted pointer-events-none"
+                                    className="absolute start-2 top-1/2 -translate-y-1/2 text-xs font-mono text-text-muted pointer-events-none"
                                 >
                                     /
                                 </span>
@@ -474,7 +474,7 @@ export function NewSkillDialog({
                                     autoComplete="off"
                                     spellCheck={false}
                                     maxLength={64}
-                                    className="h-8 pl-5 pr-2 text-xs font-mono"
+                                    className="h-8 ps-5 pe-2 text-xs font-mono"
                                     data-testid="new-skill-invocation-slug"
                                 />
                             </div>

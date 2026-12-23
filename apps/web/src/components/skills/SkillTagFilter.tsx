@@ -188,7 +188,7 @@ export function SkillTagFilter({
                                                     }
                                                     onClick={() => toggle(facet.tag)}
                                                     className={cn(
-                                                        'flex w-full items-center justify-between rounded px-1.5 py-1 text-left text-xs hover:bg-surface-secondary dark:hover:bg-surface-secondary-dark',
+                                                        'flex w-full items-center justify-between rounded px-1.5 py-1 text-start text-xs hover:bg-surface-secondary dark:hover:bg-surface-secondary-dark',
                                                         isSelected
                                                             ? 'text-primary'
                                                             : 'text-text dark:text-text-dark',

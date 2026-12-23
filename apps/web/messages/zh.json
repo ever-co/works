@@ -5051,6 +5051,18 @@
                     "signInRefused": "使用 {provider} 登录被拒绝",
                     "appReadAppWorks": "{app} 读取了您的 App Works",
                     "providerSettingsChanged": "已更改 {provider} 设置"
+                },
+                "knowledge": {
+                    "moved": "{title}：已从{from}移到{to}",
+                    "edited": "{title}：已编辑",
+                    "archived": "{title}：已归档",
+                    "unarchived": "{title}：已取消归档",
+                    "deleted": "{title}：已删除",
+                    "createdFromUpload": "{title}：已从上传的文件创建",
+                    "filed": "{title}：已归入文件夹",
+                    "unfiled": "{title}：已从文件夹中移出",
+                    "exported": "{title}：已导出",
+                    "linksUpdated": "{title}：已更新 {count, plural, other {# 个文档}}中的链接"
                 }
             },
             "pagination": {
@@ -12789,7 +12801,7 @@
             },
             "fields": {
                 "title": "标题",
-                "titlePlaceholder": "例如：Stripe 月收入达到 {amount}",
+                "titlePlaceholder": "例如：Stripe 月收入 {amount}",
                 "description": "描述",
                 "descriptionPlaceholder": "此目标的补充说明（可选）",
                 "goalKind": "目标类型",

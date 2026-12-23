@@ -602,7 +602,7 @@ export function FactsPanel({ initial, initialLoadFailed, onTidyUp }: FactsPanelP
 
                 <div className="relative">
                     <Search
-                        className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-text-muted dark:text-text-muted-dark pointer-events-none"
+                        className="absolute start-3 top-1/2 -translate-y-1/2 w-4 h-4 text-text-muted dark:text-text-muted-dark pointer-events-none"
                         strokeWidth={1.5}
                         aria-hidden
                     />
@@ -618,7 +618,7 @@ export function FactsPanel({ initial, initialLoadFailed, onTidyUp }: FactsPanelP
                         onChange={(event) => setQuery(event.target.value)}
                         placeholder={t('searchPlaceholder')}
                         className={cn(
-                            'w-full text-sm rounded-lg transition-colors outline-none pl-9 pr-9 py-2.5',
+                            'w-full text-sm rounded-lg transition-colors outline-none ps-9 pe-9 py-2.5',
                             'bg-card dark:bg-card-primary-dark border border-card-border dark:border-white/9',
                             'text-text dark:text-text-dark placeholder-text-muted dark:placeholder-text-muted-dark',
                             'focus:border-primary dark:focus:border-white/20 focus:ring-2 focus:ring-primary-800/20',
@@ -626,7 +626,7 @@ export function FactsPanel({ initial, initialLoadFailed, onTidyUp }: FactsPanelP
                     />
                     {loading && !skeleton && (
                         <Loader2
-                            className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-text-muted dark:text-text-muted-dark animate-spin"
+                            className="absolute end-3 top-1/2 -translate-y-1/2 w-4 h-4 text-text-muted dark:text-text-muted-dark animate-spin"
                             strokeWidth={1.5}
                             aria-hidden
                         />
@@ -781,7 +781,7 @@ export function FactsPanel({ initial, initialLoadFailed, onTidyUp }: FactsPanelP
                                 <Plus className="w-4 h-4" strokeWidth={1.5} aria-hidden />
                                 {t('addFact')}
                             </button>
-                            <div className="w-full max-w-md text-left">
+                            <div className="w-full max-w-md text-start">
                                 <p className="text-xs font-medium text-text-muted dark:text-text-muted-dark">
                                     {t('emptyStarterPromptLabel')}
                                 </p>

@@ -196,7 +196,7 @@ export function RecordEditDialog({
                                 className="block text-sm font-medium text-text dark:text-text-dark"
                             >
                                 {t('titleLabel')}
-                                <span aria-hidden="true" className="ml-0.5 text-danger">
+                                <span aria-hidden="true" className="ms-0.5 text-danger">
                                     *
                                 </span>
                             </label>

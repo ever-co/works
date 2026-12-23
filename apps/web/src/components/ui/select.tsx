@@ -272,7 +272,7 @@ const Select = React.forwardRef<HTMLButtonElement, SelectProps>(
                     className={cn(
                         'w-full flex items-center justify-between rounded-lg border',
                         size === 'xs' ? 'text-xs' : 'text-sm',
-                        'transition-colors outline-none text-left cursor-pointer',
+                        'transition-colors outline-none text-start cursor-pointer',
                         'bg-card dark:bg-card-primary-dark',
                         'border-border dark:border-border-secondary-dark',
                         'hover:border-border-secondary dark:hover:border-white/40',
@@ -309,7 +309,7 @@ const Select = React.forwardRef<HTMLButtonElement, SelectProps>(
                     </span>
                     <ChevronDownIcon
                         className={cn(
-                            'ml-2 size-4 shrink-0 opacity-50',
+                            'ms-2 size-4 shrink-0 opacity-50',
                             'text-text-muted dark:text-text-muted-dark',
                             'transition-transform duration-200',
                             open && 'rotate-180',
@@ -449,7 +449,7 @@ function OptionRow({
                     : size === 'xs'
                       ? 'px-2 py-1 mx-1 rounded-sm my-px text-xs'
                       : 'px-2 py-1.5 mx-1 rounded-sm my-px text-sm',
-                indent && 'pl-6',
+                indent && 'ps-6',
                 selected
                     ? 'bg-surface-secondary dark:bg-white/6 font-medium text-text dark:text-text-dark'
                     : 'text-text dark:text-text-dark hover:bg-surface-secondary dark:hover:bg-white/4',
