@@ -13572,6 +13572,11 @@
                     "timeout": "Hết thời gian chờ",
                     "rolled_back": "Đã rollback",
                     "superseded": "Đã bị thay thế",
+                    "disabled": "Đã tắt",
+                    "registered": "Đã đăng ký",
+                    "missing_requirements": "Thiếu yêu cầu",
+                    "system": "Hệ thống",
+                    "no_template": "Không có mẫu",
                     "unknown": "Không xác định"
                 },
                 "domainTypes": {
@@ -13605,6 +13610,7 @@
                     "byDomainType": "theo loại lĩnh vực",
                     "byDeployProvider": "theo nhà cung cấp triển khai",
                     "byTemplate": "theo mẫu trang web",
+                    "byTag": "theo thẻ",
                     "byPlugin": "theo plugin",
                     "byField": "theo {field}",
                     "perDay": "theo ngày",

@@ -13812,6 +13812,11 @@
                     "timeout": "Zeitüberschreitung",
                     "rolled_back": "Zurückgesetzt",
                     "superseded": "Ersetzt",
+                    "disabled": "Deaktiviert",
+                    "registered": "Registriert",
+                    "missing_requirements": "Fehlende Voraussetzungen",
+                    "system": "System",
+                    "no_template": "Ohne Vorlage",
                     "unknown": "Unbekannt"
                 },
                 "domainTypes": {
@@ -13845,6 +13850,7 @@
                     "byDomainType": "nach Fachgebiet",
                     "byDeployProvider": "nach Bereitstellungsanbieter",
                     "byTemplate": "nach Website-Vorlage",
+                    "byTag": "nach Tags",
                     "byPlugin": "nach Plugin",
                     "byField": "nach {field}",
                     "perDay": "pro Tag",

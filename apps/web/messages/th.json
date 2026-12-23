@@ -13572,6 +13572,11 @@
                     "timeout": "หมดเวลา",
                     "rolled_back": "ย้อนกลับแล้ว",
                     "superseded": "ถูกแทนที่",
+                    "disabled": "ปิดใช้งาน",
+                    "registered": "ลงทะเบียนแล้ว",
+                    "missing_requirements": "ขาดข้อกำหนด",
+                    "system": "ระบบ",
+                    "no_template": "ไม่มีเทมเพลต",
                     "unknown": "ไม่ทราบ"
                 },
                 "domainTypes": {
@@ -13605,6 +13610,7 @@
                     "byDomainType": "ตามประเภทธุรกิจ",
                     "byDeployProvider": "ตามผู้ให้บริการปรับใช้",
                     "byTemplate": "ตามเทมเพลตเว็บไซต์",
+                    "byTag": "ตามแท็ก",
                     "byPlugin": "ตามปลั๊กอิน",
                     "byField": "ตาม {field}",
                     "perDay": "ต่อวัน",

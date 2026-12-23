@@ -7,7 +7,7 @@ import { ActivityTypeBadge } from './ActivityTypeBadge';
 /**
  * The agent and task rows the API now writes for a person's own actions:
  * an Agent created, archived or deleted, a blocker removed, the next
- * occurrence of a recurring Task created. A type `TYPE_TO_I18N` does not name
+ * occurrence of a recurring Task created. A type `ACTIVITY_TYPE_KEYS` does not name
  * falls through to the raw wire value ("agent archived") in every locale, so
  * the badge is rendered from the real German bundle and the labels are
  * asserted in all 21 bundles.

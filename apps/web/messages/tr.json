@@ -13572,6 +13572,11 @@
                     "timeout": "Zaman aşımı",
                     "rolled_back": "Geri alındı",
                     "superseded": "Değiştirildi",
+                    "disabled": "Devre dışı",
+                    "registered": "Kayıtlı",
+                    "missing_requirements": "Eksik gereksinimler",
+                    "system": "Sistem",
+                    "no_template": "Şablonsuz",
                     "unknown": "Bilinmiyor"
                 },
                 "domainTypes": {
@@ -13605,6 +13610,7 @@
                     "byDomainType": "alan türüne göre",
                     "byDeployProvider": "dağıtım sağlayıcısına göre",
                     "byTemplate": "web sitesi şablonuna göre",
+                    "byTag": "etikete göre",
                     "byPlugin": "eklentiye göre",
                     "byField": "alan: {field}",
                     "perDay": "güne göre",

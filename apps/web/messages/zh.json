@@ -13572,6 +13572,11 @@
                     "timeout": "超时",
                     "rolled_back": "已回滚",
                     "superseded": "已被取代",
+                    "disabled": "已停用",
+                    "registered": "已注册",
+                    "missing_requirements": "缺少要求",
+                    "system": "系统",
+                    "no_template": "无模板",
                     "unknown": "未知"
                 },
                 "domainTypes": {
@@ -13605,6 +13610,7 @@
                     "byDomainType": "按领域类型",
                     "byDeployProvider": "按部署提供商",
                     "byTemplate": "按网站模板",
+                    "byTag": "按标签",
                     "byPlugin": "按插件",
                     "byField": "按 {field}",
                     "perDay": "按天",

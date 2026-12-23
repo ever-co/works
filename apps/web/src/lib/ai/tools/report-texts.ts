@@ -1,5 +1,7 @@
 import { createTranslator, type Locale, type Messages } from 'next-intl';
 import { formatPeriodMonth } from '@/lib/api/credits.shared';
+import { ACTIVITY_TYPE_KEYS } from '@/lib/activity-types';
+import { SKILL_CARD_STATE_TITLE_KEYS } from '@/lib/skill-readiness';
 import { isInstant, labelize } from './reports-aggregate';
 
 /**
@@ -19,27 +21,40 @@ type FixedHow = Exclude<keyof ReportMessages['how'], 'byField'>;
 const HOW_BY_FIELD: Record<string, FixedHow> = {
     status: 'byStatus',
     state: 'byStatus',
+    registrationStatus: 'byStatus',
+    cardState: 'byStatus',
     priority: 'byPriority',
     type: 'byType',
+    actionType: 'byType',
+    sourceType: 'byType',
     category: 'byCategory',
     scope: 'byScope',
-    aiProvider: 'byAiProvider',
-    model: 'byModel',
+    ownerType: 'byScope',
+    aiProviderId: 'byAiProvider',
+    modelId: 'byModel',
     direction: 'byDirection',
     role: 'byRole',
-    className: 'byClass',
     class: 'byClass',
     verified: 'byVerification',
     enabled: 'byEnabled',
-    read: 'byRead',
+    isRead: 'byRead',
     domainType: 'byDomainType',
     deployProvider: 'byDeployProvider',
-    websiteTemplate: 'byTemplate',
+    websiteTemplateId: 'byTemplate',
+    tags: 'byTag',
     plugin: 'byPlugin',
+    pluginId: 'byPlugin',
 };
 
 /** Fields that hold a name somebody typed: a category called "draft" is not a status. */
-const TYPED_NAMES = new Set(['items.category', 'catalogSkills.category']);
+const TYPED_NAMES = new Set(['items.category', 'comparisons.category', 'catalogSkills.tags']);
+
+/** Fields that are left empty to take the default of the workspace. */
+const EMPTY_MEANS_DEFAULT = new Set([
+    'agents.aiProviderId',
+    'agents.modelId',
+    'works.websiteTemplateId',
+]);
 
 /** Fields whose states are stored in capitals: `READY`, `ROLLED_BACK`. */
 const STORED_IN_CAPITALS = new Set(['deployments.state']);
@@ -47,6 +62,12 @@ const STORED_IN_CAPITALS = new Set(['deployments.state']);
 const CODE = /^[a-z0-9]+(?:[_-][a-z0-9]+)*$/;
 
 type Words = Readonly<Record<string, string>>;
+
+/** The words of a page under the codes the API stores. */
+function withCodes(keys: Words, words: Words): Words {
+    const known = Object.entries(keys).filter(([, key]) => Object.hasOwn(words, key));
+    return Object.fromEntries(known.map(([code, key]) => [code, words[key]]));
+}
 
 /** Pages that already name these values, so a card says the same word as the page. */
 function wordsOfPages(messages: Messages): Record<string, Words> {
@@ -59,11 +80,11 @@ function wordsOfPages(messages: Messages): Record<string, Words> {
         'ideas.status': dashboard.ideasPage.filters,
         'activity.status': dashboard.activity.kanban.columns,
         'kbDocuments.status': dashboard.workDetail.kb.status,
-        'kbDocuments.className': dashboard.workDetail.kb.classes,
         'kbDocuments.class': dashboard.workDetail.kb.classes,
         'members.role': dashboard.workDetail.role,
         'plugins.category': dashboard.settings.pluginCategories,
         'works.domainType': dashboard.aiChat.reports.domainTypes,
+        'works.websiteTemplateId': { custom: dashboard.templates.filters.custom },
         'agents.scope': scope,
         'agents.status': {
             draft: agent.statusDraft,
@@ -73,7 +94,27 @@ function wordsOfPages(messages: Messages): Record<string, Words> {
             error: agent.statusError,
             archived: agent.statusArchived,
         },
-        'skills.scope': scope,
+        'skills.ownerType': scope,
+        'skills.cardState': {
+            ...withCodes(SKILL_CARD_STATE_TITLE_KEYS, dashboard.skillsPage.readiness),
+            // The page counts the missing requirements in its title.
+            missing_requirements: dashboard.aiChat.reports.values.missing_requirements,
+        },
+        'tasks.scope': scope,
+        'activity.actionType': withCodes(ACTIVITY_TYPE_KEYS, dashboard.activity.filters.types),
+        'templates.sourceType': {
+            built_in: dashboard.templates.filters.builtIn,
+            custom: dashboard.templates.filters.custom,
+        },
+        'notifications.category': {
+            ai_credits: dashboard.settings.billing.credits.title,
+            subscription: dashboard.workDetail.schedule.card.billing.subscription,
+            generation: dashboard.activity.filters.types.generation,
+            security: dashboard.settings.tabs.security,
+            agent: dashboard.aiChat.reports.what.agents,
+            task: dashboard.aiChat.reports.what.tasks,
+            digest: dashboard.settings.tabs.digest,
+        },
         'emailAddresses.direction': direction,
         'emailMessages.direction': direction,
         'emailMessages.status': dashboard.agentsPage.email.drafts.status,
@@ -95,6 +136,7 @@ export function createReportTexts(locale: Locale, messages: Messages) {
     const t = createTranslator({ locale, messages, namespace: 'dashboard.aiChat.reports' });
     const pages = wordsOfPages(messages);
     const { values } = messages.dashboard.aiChat.reports;
+    const defaultWord = messages.dashboard.workDetail.generator.default;
 
     const title = (subject: ReportSubject, howText: string) =>
         t('title', { what: t(`what.${subject}`), how: howText });
@@ -130,10 +172,11 @@ export function createReportTexts(locale: Locale, messages: Messages) {
 
         /** The word for a stored value, or the value itself, made readable, when no word is known. */
         value(subject: ReportSubject, field: string, raw: unknown): string {
+            const place = `${subject}.${field}`;
             const isEmpty = raw === undefined || raw === null || raw === '';
+            if (isEmpty && EMPTY_MEANS_DEFAULT.has(place)) return defaultWord;
             if (isEmpty) return values.unknown;
             if (isInstant(raw)) return days.format(new Date(raw));
-            const place = `${subject}.${field}`;
             const sent = String(raw);
             const stored = STORED_IN_CAPITALS.has(place) ? sent.toLowerCase() : sent;
             const isTypedName = TYPED_NAMES.has(place) || !CODE.test(stored);
