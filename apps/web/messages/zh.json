@@ -7121,7 +7121,7 @@
                     "buildFailed": "因合并后的应用规范构建或启动失败而启动。"
                 },
                 "status": {
-                    "backlog": "待办",
+                    "backlog": "积压任务",
                     "todo": "待办",
                     "inProgress": "进行中",
                     "inReview": "审核中",

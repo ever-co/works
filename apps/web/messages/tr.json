@@ -7121,7 +7121,7 @@
                     "buildFailed": "Birleştirilen uygulama belirtimi derlenemediği veya başlatılamadığı için başladı."
                 },
                 "status": {
-                    "backlog": "Yapılacaklar",
+                    "backlog": "Bekleyenler",
                     "todo": "Yapılacak",
                     "inProgress": "Devam ediyor",
                     "inReview": "İncelemede",

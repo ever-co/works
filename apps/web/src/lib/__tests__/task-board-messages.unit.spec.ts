@@ -60,4 +60,15 @@ describe('Task board columns', () => {
 
         expect(new Set(names).size, names.join(', ')).toBe(names.length);
     });
+
+    it.each(localeNames())('are the same on the page of an App Work in %s', (locale) => {
+        const { tasksPage, workDetail } = localeMessages(locale).dashboard;
+        const { in_progress: inProgress, in_review: inReview, ...others } = tasksPage.status;
+
+        expect(workDetail.appProvisioning.status).toMatchObject({
+            ...others,
+            inProgress,
+            inReview,
+        });
+    });
 });
