@@ -2036,7 +2036,7 @@
             "newDialog": {
                 "title": "Yeni Ajan",
                 "step1Title": "Kapsam seçin",
-                "step2Title": "Ajnızı adlandırın",
+                "step2Title": "Ajanınızı adlandırın",
                 "nameLabel": "Ad",
                 "namePlaceholder": "örneğin CEO, İnceleyici, İçerik Hazırlayıcı",
                 "scopeTenantDesc": "Çalışma alanınızın tamamı üzerinde çalışır",
@@ -3754,7 +3754,7 @@
         "templatesPage": {
             "title": "Şablonlar",
             "subtitle": "Ajanlar, Yetenekler ve Görevler için önceden oluşturulan başlangıç noktaları.",
-            "empty": "Henüz hiç şabloon mevcut değil.",
+            "empty": "Henüz hiç şablon mevcut değil.",
             "all": "Tümü ({count, number})",
             "useTemplate": "Şablonu kullan",
             "browse": "Şablonları gözat",
