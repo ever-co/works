@@ -5129,7 +5129,7 @@
                     },
                     "queue": {
                         "title": "Build-Anfrage in die Warteschlange einreihen",
-                        "description": "Geben Sie dem Agenten eine allgemeine Anweisung. Sie startet als ausstehend und läuft innerhalb Ihrer Schutzmechanismen."
+                        "description": "Geben Sie dem Agenten eine allgemeine Anweisung. Er erstellt innerhalb Ihrer Guardrails einen Plan, der zur Freigabe bereit ist."
                     },
                     "liveRun": {
                         "title": "Live-Ausführung",
@@ -12979,7 +12979,7 @@
             "saveSettings": "Einstellungen speichern",
             "saveAndVerify": "Speichern & überprüfen",
             "verifiesOnSaveHint": "Durch das Speichern dieses Plugins wird die Verbindung getestet und Cluster-/Kontoinformationen zurückgemeldet.",
-            "verifyClusterHeader": "Verbunden mit Cluster '{name}' ({version}).",
+            "verifyClusterHeader": "Verbunden mit Cluster „{name}“ ({version}).",
             "verifySuccessHeader": "Verbindung überprüft.",
             "verifyNoIngressClasses": "Keine IngressClass auf diesem Cluster gefunden. Installieren Sie ingress-nginx oder Traefik, speichern Sie dann erneut, um zu aktualisieren.",
             "settingsTitle": "Plugin-Einstellungen",

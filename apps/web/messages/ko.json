@@ -12739,7 +12739,7 @@
             "saveSettings": "설정 저장",
             "saveAndVerify": "저장 및 확인",
             "verifiesOnSaveHint": "이 플러그인을 저장하면 연결을 테스트하고 클러스터/계정 정보를 표시합니다.",
-            "verifyClusterHeader": "Connected to cluster '{name}' ({version}).",
+            "verifyClusterHeader": "클러스터 “{name}”({version})에 연결되었습니다.",
             "verifySuccessHeader": "연결이 확인되었습니다.",
             "verifyNoIngressClasses": "이 클러스터에서 IngressClass를 찾을 수 없습니다. ingress-nginx 또는 Traefik을 설치한 다음 다시 저장하여 새로 고치세요.",
             "settingsTitle": "플러그인 설정",

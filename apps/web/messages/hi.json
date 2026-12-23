@@ -12739,7 +12739,7 @@
             "saveSettings": "सेटिंग्स सहेजें",
             "saveAndVerify": "सहेजें और सत्यापित करें",
             "verifiesOnSaveHint": "इस प्लगइन को सहेजने पर कनेक्शन की जाँच होती है और क्लस्टर/खाते की जानकारी दिखाई जाती है।",
-            "verifyClusterHeader": "Connected to cluster '{name}' ({version}).",
+            "verifyClusterHeader": "क्लस्टर “{name}” ({version}) से कनेक्ट है।",
             "verifySuccessHeader": "कनेक्शन सत्यापित हो गया।",
             "verifyNoIngressClasses": "इस क्लस्टर पर कोई IngressClass नहीं मिला। ingress-nginx या Traefik इंस्टॉल करें, फिर रीफ़्रेश करने के लिए दोबारा सहेजें।",
             "settingsTitle": "प्लगइन सेटिंग्स",

@@ -13539,7 +13539,7 @@
             "saveSettings": "Save Settings",
             "saveAndVerify": "Save & verify",
             "verifiesOnSaveHint": "Saving this plugin tests the connection and reports back cluster/account info.",
-            "verifyClusterHeader": "Connected to cluster '{name}' ({version}).",
+            "verifyClusterHeader": "Connected to cluster “{name}” ({version}).",
             "verifySuccessHeader": "Connection verified.",
             "verifyNoIngressClasses": "No IngressClass found on this cluster. Install ingress-nginx or Traefik, then re-save to refresh.",
             "settingsTitle": "Plugin Settings",

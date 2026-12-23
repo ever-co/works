@@ -5105,7 +5105,7 @@
                     "name": "Имя",
                     "username": "Имя пользователя",
                     "email": "Электронная почта",
-                    "emailHelperText": "Email нельзя изменить"
+                    "emailHelperText": "Электронную почту нельзя изменить"
                 },
                 "placeholders": {
                     "name": "Введите ваше имя",
@@ -12739,7 +12739,7 @@
             "saveSettings": "Сохранить настройки",
             "saveAndVerify": "Сохранить и проверить",
             "verifiesOnSaveHint": "При сохранении этого плагина проверяется подключение и показываются сведения о кластере или аккаунте.",
-            "verifyClusterHeader": "Connected to cluster '{name}' ({version}).",
+            "verifyClusterHeader": "Подключено к кластеру «{name}» ({version}).",
             "verifySuccessHeader": "Подключение проверено.",
             "verifyNoIngressClasses": "В этом кластере не найден IngressClass. Установите ingress-nginx или Traefik, затем сохраните ещё раз, чтобы обновить.",
             "settingsTitle": "Настройки плагина",

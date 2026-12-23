@@ -3753,7 +3753,7 @@
             },
             "clone": {
                 "title": "Kloning Misi ini",
-                "description": "Fork Penuh: menyalin metadata dan Ide yang tidak ditolak (sebagai Menunggu). Works TIDAK dikloning: Works tetap terlampir pada Misi sumber.",
+                "description": "Fork Penuh: menyalin metadata dan Ide yang tidak ditolak (sebagai Tertunda). Works TIDAK dikloning: Works tetap terlampir pada Misi sumber.",
                 "titleLabel": "Judul untuk Misi baru (opsional)",
                 "cancel": "Batal",
                 "confirm": "Kloning Misi"
@@ -6104,7 +6104,7 @@
             },
             "digest": {
                 "title": "Ringkasan",
-                "subtitle": "Ringkasan aktivitas terjadwal: eksekusi agen, pergerakan tugas, pull request, peristiwa dari sumber yang terhubung, dan kemajuan tujuan, dikirim sesuai frekuensi pilihan Anda. Ringkasan pribadi Anda dan ringkasan organisasi Anda adalah pengaturan terpisah: mengaktifkan salah satunya tidak pernah mengubah yang lain.",
+                "subtitle": "Ringkasan aktivitas terjadwal: eksekusi agen, pergerakan tugas, pull request, peristiwa dari sumber yang terhubung, dan kemajuan sasaran, dikirim sesuai frekuensi pilihan Anda. Ringkasan pribadi Anda dan ringkasan organisasi Anda adalah pengaturan terpisah: mengaktifkan salah satunya tidak pernah mengubah yang lain.",
                 "scopes": {
                     "personal": "Pribadi",
                     "organization": "Organisasi"
@@ -12739,7 +12739,7 @@
             "saveSettings": "Simpan Pengaturan",
             "saveAndVerify": "Simpan & verifikasi",
             "verifiesOnSaveHint": "Menyimpan plugin ini akan menguji koneksi dan menampilkan info kluster/akun.",
-            "verifyClusterHeader": "Connected to cluster '{name}' ({version}).",
+            "verifyClusterHeader": "Terhubung ke kluster “{name}” ({version}).",
             "verifySuccessHeader": "Koneksi terverifikasi.",
             "verifyNoIngressClasses": "Tidak ada IngressClass di kluster ini. Pasang ingress-nginx atau Traefik, lalu simpan lagi untuk menyegarkan.",
             "settingsTitle": "Pengaturan Plugin",

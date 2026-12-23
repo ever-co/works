@@ -12739,7 +12739,7 @@
             "saveSettings": "Zapisz ustawienia",
             "saveAndVerify": "Zapisz i sprawdź",
             "verifiesOnSaveHint": "Zapisanie tej wtyczki testuje połączenie i zwraca informacje o klastrze lub koncie.",
-            "verifyClusterHeader": "Connected to cluster '{name}' ({version}).",
+            "verifyClusterHeader": "Połączono z klastrem „{name}” ({version}).",
             "verifySuccessHeader": "Połączenie sprawdzone.",
             "verifyNoIngressClasses": "W tym klastrze nie znaleziono żadnej IngressClass. Zainstaluj ingress-nginx lub Traefik, a następnie zapisz ponownie, aby odświeżyć.",
             "settingsTitle": "Ustawienia wtyczki",

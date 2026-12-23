@@ -12739,7 +12739,7 @@
             "saveSettings": "保存设置",
             "saveAndVerify": "保存并验证",
             "verifiesOnSaveHint": "保存此插件时会测试连接，并返回集群/账户信息。",
-            "verifyClusterHeader": "Connected to cluster '{name}' ({version}).",
+            "verifyClusterHeader": "已连接到集群“{name}”（{version}）。",
             "verifySuccessHeader": "连接已验证。",
             "verifyNoIngressClasses": "在此集群上未找到 IngressClass。请安装 ingress-nginx 或 Traefik，然后重新保存以刷新。",
             "settingsTitle": "插件设置",

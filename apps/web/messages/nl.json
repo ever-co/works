@@ -12739,7 +12739,7 @@
             "saveSettings": "Instellingen opslaan",
             "saveAndVerify": "Opslaan en verifiëren",
             "verifiesOnSaveHint": "Bij het opslaan van deze plug-in wordt de verbinding getest en zie je informatie over het cluster of het account.",
-            "verifyClusterHeader": "Connected to cluster '{name}' ({version}).",
+            "verifyClusterHeader": "Verbonden met cluster “{name}” ({version}).",
             "verifySuccessHeader": "Verbinding geverifieerd.",
             "verifyNoIngressClasses": "Geen IngressClass gevonden op dit cluster. Installeer ingress-nginx of Traefik en sla daarna opnieuw op om te vernieuwen.",
             "settingsTitle": "Plug-ininstellingen",

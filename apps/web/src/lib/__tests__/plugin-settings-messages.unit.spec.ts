@@ -34,8 +34,7 @@ describeAreaStrings({
         'modelSelect.context': ['es', 'fr', 'he', 'id', 'it', 'ja', 'nl', 'pt', 'th', 'tr', 'vi'],
         'settingsField.personalAccount': ['es'],
     },
-    leftOut: ['verifyClusterHeader'],
-    leafCount: 123,
+    leafCount: 124,
 });
 
 describeAreaStrings({

@@ -12739,7 +12739,7 @@
             "saveSettings": "Salva impostazioni",
             "saveAndVerify": "Salva e verifica",
             "verifiesOnSaveHint": "Il salvataggio di questo plugin verifica la connessione e mostra le informazioni sul cluster o sull’account.",
-            "verifyClusterHeader": "Connected to cluster '{name}' ({version}).",
+            "verifyClusterHeader": "Connesso al cluster «{name}» ({version}).",
             "verifySuccessHeader": "Connessione verificata.",
             "verifyNoIngressClasses": "Nessuna IngressClass trovata in questo cluster. Installa ingress-nginx o Traefik, poi salva di nuovo per aggiornare.",
             "settingsTitle": "Impostazioni plugin",

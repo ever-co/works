@@ -5129,7 +5129,7 @@
                     },
                     "queue": {
                         "title": "Mettre une demande de build en file d'attente",
-                        "description": "Donnez à l'agent une instruction générale. Il commence en attente et s'exécute dans vos barrières de sécurité."
+                        "description": "Donnez à l'agent une instruction générale. Il prépare un plan prêt à être approuvé, dans vos barrières de sécurité."
                     },
                     "liveRun": {
                         "title": "Exécution en direct",
@@ -5346,7 +5346,7 @@
                     "name": "Nom",
                     "username": "Nom d’utilisateur",
                     "email": "E-mail",
-                    "emailHelperText": "L’email ne peut pas être modifié"
+                    "emailHelperText": "L’adresse e-mail ne peut pas être modifiée"
                 },
                 "placeholders": {
                     "name": "Entrez votre nom",
@@ -12979,7 +12979,7 @@
             "saveSettings": "Enregistrer les paramètres",
             "saveAndVerify": "Enregistrer & vérifier",
             "verifiesOnSaveHint": "L'enregistrement de ce plugin teste la connexion et renvoie les informations du cluster/compte.",
-            "verifyClusterHeader": "Connecté au cluster '{name}' ({version}).",
+            "verifyClusterHeader": "Connecté au cluster « {name} » ({version}).",
             "verifySuccessHeader": "Connexion vérifiée.",
             "verifyNoIngressClasses": "Aucune IngressClass trouvée sur ce cluster. Installez ingress-nginx ou Traefik, puis enregistrez à nouveau pour actualiser.",
             "settingsTitle": "Paramètres du greffon",

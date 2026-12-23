@@ -12739,7 +12739,7 @@
             "saveSettings": "Lưu cài đặt",
             "saveAndVerify": "Lưu và xác minh",
             "verifiesOnSaveHint": "Khi lưu plugin này, kết nối sẽ được kiểm tra và thông tin cụm/tài khoản sẽ được trả về.",
-            "verifyClusterHeader": "Connected to cluster '{name}' ({version}).",
+            "verifyClusterHeader": "Đã kết nối với cụm “{name}” ({version}).",
             "verifySuccessHeader": "Đã xác minh kết nối.",
             "verifyNoIngressClasses": "Không tìm thấy IngressClass nào trên cụm này. Hãy cài đặt ingress-nginx hoặc Traefik, rồi lưu lại để làm mới.",
             "settingsTitle": "Cài đặt plugin",
