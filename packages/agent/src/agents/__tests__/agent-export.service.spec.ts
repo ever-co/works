@@ -1,6 +1,7 @@
 import { BadRequestException, ConflictException, NotFoundException } from '@nestjs/common';
 import {
     AgentExportService,
+    SCHEDULE_KEPT_WARNING,
     SCHEDULE_NOT_IMPORTED_WARNING,
     type AgentExportEnvelope,
 } from '../agent-export.service';
@@ -318,8 +319,12 @@ describe('AgentExportService', () => {
                 expect(res.warnings).toEqual([SCHEDULE_NOT_IMPORTED_WARNING]);
             });
 
-            it('overwrites the Agent without it, keeping the rest of the envelope', async () => {
-                const existing = makeAgent({ id: 'existing-ceo' });
+            it('overwrites the rest of the Agent and keeps the schedule it had', async () => {
+                const existing = makeAgent({
+                    id: 'existing-ceo',
+                    status: AgentStatus.ACTIVE,
+                    heartbeatCadence: '0 * * * *',
+                });
                 agents.findByUserIdAndSlug.mockResolvedValueOnce(existing);
                 agents.findByIdAndUser.mockResolvedValueOnce(existing);
                 const env = baseEnvelope();
@@ -327,16 +332,14 @@ describe('AgentExportService', () => {
 
                 const res = await svc.importOne('u1', env, { onConflict: 'overwrite' });
 
+                const patch = agents.updateById.mock.calls[0][1];
                 expect(agents.updateById).toHaveBeenCalledWith(
                     'existing-ceo',
-                    expect.objectContaining({
-                        heartbeatCadence: null,
-                        soulMd: '# Hi',
-                        name: 'CEO',
-                    }),
+                    expect.objectContaining({ soulMd: '# Hi', name: 'CEO' }),
                 );
+                expect('heartbeatCadence' in patch).toBe(false);
                 expect(res.conflictResolution).toBe('overwritten');
-                expect(res.warnings).toEqual([SCHEDULE_NOT_IMPORTED_WARNING]);
+                expect(res.warnings).toEqual([SCHEDULE_KEPT_WARNING]);
             });
 
             it('leaves out a schedule that is not a cron expression', async () => {

@@ -62,10 +62,12 @@ function isSupportedAgentTargetType(value: unknown): value is AgentTarget['type'
 export const SCHEDULE_NOT_IMPORTED_WARNING =
     'The schedule was not imported because it has no upcoming time. Set a new one on the Agent.';
 
+export const SCHEDULE_KEPT_WARNING =
+    'The schedule was not imported because it has no upcoming time. The Agent keeps the one it had.';
+
 /**
- * The schedule an import keeps: the envelope's own when a save would accept it (none,
- * manual, or a schedule with an upcoming time), otherwise none, so the rest of the Agent
- * still imports.
+ * The envelope's schedule when a save would accept it (none, manual, or a schedule with an
+ * upcoming time), otherwise none, so the rest of the Agent still imports.
  */
 function importableCadence(cadence: string | null): string | null {
     if (!isScheduledCadence(cadence)) {
@@ -438,9 +440,6 @@ export class AgentExportService {
         const heartbeatCadence = importableCadence(envelope.runtime.heartbeatCadence);
         const warnings: string[] = [];
         const scheduleLeftOut = heartbeatCadence !== envelope.runtime.heartbeatCadence;
-        if (scheduleLeftOut) {
-            warnings.push(SCHEDULE_NOT_IMPORTED_WARNING);
-        }
 
         if (conflict) {
             if (mode === 'skip') {
@@ -458,7 +457,12 @@ export class AgentExportService {
                         `Agent with slug "${originalSlug}" already exists in this scope.`,
                     );
                 }
-                await this.applyEnvelopeToExisting(conflict, envelope, heartbeatCadence);
+                // A refused save leaves the schedule as it was, and so does an
+                // overwrite: writing none would stop an Agent that runs on its own.
+                await this.applyEnvelopeToExisting(conflict, envelope, !scheduleLeftOut);
+                if (scheduleLeftOut) {
+                    warnings.push(SCHEDULE_KEPT_WARNING);
+                }
                 conflictResolution = 'overwritten';
                 const refreshed = (await this.agents.findByIdAndUser(
                     conflict.id,
@@ -510,6 +514,9 @@ export class AgentExportService {
                 ? AgentAvatarMode.INITIALS
                 : envelope.avatar.mode;
 
+        if (scheduleLeftOut) {
+            warnings.push(SCHEDULE_NOT_IMPORTED_WARNING);
+        }
         const created = await this.agents.create({
             userId,
             ...ownershipStamp(ownershipScope),
@@ -731,7 +738,7 @@ export class AgentExportService {
     private async applyEnvelopeToExisting(
         target: Agent,
         envelope: AgentExportEnvelope,
-        heartbeatCadence: string | null,
+        writeSchedule: boolean,
     ): Promise<void> {
         // Review-fix I7: recompute contentHash so subsequent
         // Instructions-editor writes (which use expectedHash for
@@ -775,7 +782,6 @@ export class AgentExportService {
             // explicitly after vetting. Deliberately not the envelope value.
             permissions: { ...AGENT_PERMISSIONS_DEFAULT },
             targets: envelope.runtime.targets,
-            heartbeatCadence,
             idleBehavior: envelope.runtime.idleBehavior,
             pauseAfterFailures: envelope.runtime.pauseAfterFailures,
             soulMd: files.soulMd,
@@ -789,6 +795,9 @@ export class AgentExportService {
             avatarImageUploadId:
                 safeAvatarMode === AgentAvatarMode.IMAGE ? envelope.avatar.imageUploadId : null,
         };
+        if (writeSchedule) {
+            patch.heartbeatCadence = envelope.runtime.heartbeatCadence;
+        }
         await this.agents.updateById(target.id, patch);
     }
 
