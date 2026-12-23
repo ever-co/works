@@ -1,6 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { NextIntlClientProvider } from 'next-intl';
 import type { MergePolicyOverride, ResolvedMergePolicy } from '@ever-works/contracts';
+import { localeMessages } from '@/lib/__tests__/locale-messages';
 // `Button` pulls in `@/i18n/navigation`, whose next-intl client entry does
 // not resolve under vitest's ESM loader. Same stub the other component
 // specs use; nothing about the card's behaviour is mocked.
@@ -43,17 +45,20 @@ const RESOLUTION: ResolvedMergePolicy = {
 function mountCard(
     storedOverride: MergePolicyOverride | null,
     onSave = vi.fn().mockResolvedValue({ success: true }),
+    locale = 'en',
 ) {
     render(
-        <MergePolicyCard
-            scope="work"
-            workId="w1"
-            storedOverride={storedOverride}
-            onSave={onSave}
-            title="Merge policy"
-            subtitle="Whether agents may land pull requests."
-            testIdPrefix="mp"
-        />,
+        <NextIntlClientProvider locale={locale} messages={localeMessages(locale)} timeZone="UTC">
+            <MergePolicyCard
+                scope="work"
+                workId="w1"
+                storedOverride={storedOverride}
+                onSave={onSave}
+                title="Merge policy"
+                subtitle="Whether agents may land pull requests."
+                testIdPrefix="mp"
+            />
+        </NextIntlClientProvider>,
     );
     return onSave;
 }
@@ -63,7 +68,7 @@ function mountCard(
  *
  * The whole card renders immediately — switches, reset buttons, the summary —
  * while `mp-summary` reads "Loading the effective policy…" until the resolver
- * answers (`lib/merge-policy.ts`: `if (!policy) return …`). So `findByTestId`
+ * answers (`lib/merge-policy.ts`: `if (!policy) return 'loading'`). So `findByTestId`
  * hands back a control that exists but is not yet backed by data: a click lands
  * on a pre-hydration element and the save assertion that follows never sees its
  * call. It fails only when the resolver is slower than the test — i.e. on a
@@ -129,7 +134,7 @@ describe('MergePolicyCard', () => {
         mountCard(null);
         // findByTestId resolves as soon as the ELEMENT exists — and mp-summary
         // always exists, rendering "Loading the effective policy…" until the
-        // resolver answers (lib/merge-policy.ts: `if (!policy) return …`). The
+        // resolver answers (lib/merge-policy.ts: `if (!policy) return 'loading'`). The
         // synchronous toHaveTextContent then read the placeholder and failed on
         // a loaded CI runner. Poll the assertion itself, so the wait is for the
         // CONTENT this test is actually about.
@@ -216,5 +221,58 @@ describe('MergePolicyCard', () => {
         mountCard(null);
         expect(await screen.findByTestId('mp-error')).toBeInTheDocument();
         expect(screen.getByTestId('mp-summary')).toHaveTextContent('Loading the effective policy');
+    });
+
+    it('names the merge methods and the conditions in the language of the page', async () => {
+        const policy = {
+            ...RESOLUTION.policy,
+            requireHumanApproval: true,
+            allowedMergeMethods: ['squash', 'rebase'],
+        };
+        vi.stubGlobal(
+            'fetch',
+            vi.fn().mockResolvedValue({ ok: true, json: async () => ({ ...RESOLUTION, policy }) }),
+        );
+        mountCard({ allowAgentMerge: true }, undefined, 'de');
+
+        await waitFor(() =>
+            expect(screen.getByTestId('mp-summary')).toHaveTextContent(
+                'Agenten dürfen mit squash oder rebase zusammenführen, wenn das Qualitäts-Gate grün ist und ein Mensch die Freigabe erteilt hat.',
+            ),
+        );
+        expect(screen.getByTestId('mp-requireGreenGate-origin')).toHaveTextContent(
+            'Vom Mandanten geerbt',
+        );
+        expect(screen.getByTestId('mp-allowAgentMerge-reset')).toHaveTextContent(
+            'Auf geerbten Wert zurücksetzen',
+        );
+        expect(screen.getByText('Geschützte Branches')).toBeInTheDocument();
+        expect(screen.getByTestId('mp-protected-branches-save')).toHaveTextContent(
+            'Branches speichern',
+        );
+    });
+
+    it('says in the language of the page that the policy could not be read', async () => {
+        vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: false, json: async () => ({}) }));
+        mountCard(null, undefined, 'de');
+
+        expect(await screen.findByTestId('mp-error')).toHaveTextContent(
+            'Die geltende Merge-Richtlinie konnte nicht geladen werden.',
+        );
+        expect(screen.getByTestId('mp-summary')).toHaveTextContent(
+            'Die geltende Richtlinie wird geladen…',
+        );
+    });
+
+    it('says in the language of the page that the policy could not be saved', async () => {
+        mountCard(null, vi.fn().mockResolvedValue({ success: false }), 'de');
+        await waitFor(() => expect(screen.getByTestId('mp-allowAgentMerge')).not.toBeDisabled());
+        fireEvent.click(screen.getByTestId('mp-allowAgentMerge'));
+
+        await waitFor(() =>
+            expect(screen.getByTestId('mp-save-error')).toHaveTextContent(
+                'Die Merge-Richtlinie konnte nicht gespeichert werden.',
+            ),
+        );
     });
 });

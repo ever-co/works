@@ -64,7 +64,6 @@ const KNOWN_PLACES: Record<string, number> = {
     'components/organizations/UpgradeOrCreateDialog.tsx': 3,
     'components/plugins/form/GithubPackagesOAuthButton.tsx': 1,
     'components/plugins/form/GithubRepoWidgets.tsx': 2,
-    'components/policy/MergePolicyCard.tsx': 1,
     'components/settings/McpConnectionsClient.tsx': 1,
     'components/settings/WorkAgentSettings.tsx': 7,
     'components/settings/notifications/NotificationMatrix.tsx': 1,
