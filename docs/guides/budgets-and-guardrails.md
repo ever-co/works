@@ -53,7 +53,7 @@ flowchart TD
 | **Quality gates**            | What "done" means for an agent-executed Task                                | **Work → Settings → Quality gates** (`/works/:id/settings`)                                       | Red blocks completion; the Agent iterates within a bounded attempt budget            |
 | **Task isolation**           | Whether an Agent touches your main line at all                              | **Work → Settings → Task isolation** (`/works/:id/settings`)                                      | Work happens on a `task/<slug>` branch and arrives as a pull request                 |
 | **Environment networking**   | Which hosts a managed-agent run may reach                                   | **Settings → Environments** (`/settings/environments`)                                            | Egress outside the allow-list is blocked inside the sandbox                          |
-| **Auto-pause on failures**   | How many consecutive failed runs an Agent gets                              | **Agent → Settings → Pause after failures** (`/agents/:id/settings`)                              | The Agent moves to `error` and its heartbeat is cleared                              |
+| **Auto-pause on failures**   | How many consecutive failed heartbeat runs an Agent gets                    | **Agent → Settings → Pause after failures** (`/agents/:id/settings`)                              | The Agent moves to `error` and its heartbeat is cleared                              |
 
 ## Budgets, level by level
 
@@ -276,12 +276,12 @@ Two behaviours are deliberate: a missing or unpublished Environment resolves sil
 
 Underneath everything above sit the nets that stop a misbehaving Agent while nobody is watching.
 
-| Net                        | What it does                                                                                                                                                                |
-| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Auto-pause on failures** | Each failed run increments the Agent's error count; at **Pause after failures** the Agent moves to `error` and its heartbeat is cleared. A successful run resets the count. |
-| **Doom-loop detector**     | Ends a run cycling on the same failure and files a `loop-detected` escalation with the evidence, instead of spending the rest of the retry budget on identical failures.    |
-| **Escalations**            | Any run that gives up writes a confidence-scored record into your Inbox, ranked so the ones that genuinely need you come first.                                             |
-| **Activity log**           | Budget blocks, environment changes and policy decisions all land in [Activity](../features/activity.md) with a stable action type.                                          |
+| Net                        | What it does                                                                                                                                                                                                            |
+| -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Auto-pause on failures** | Each failed heartbeat run increments the Agent's error count; at **Pause after failures** the Agent moves to `error` and its heartbeat is cleared. A successful heartbeat run resets the count. Task runs do not count. |
+| **Doom-loop detector**     | Ends a run cycling on the same failure and files a `loop-detected` escalation with the evidence, instead of spending the rest of the retry budget on identical failures.                                                |
+| **Escalations**            | Any run that gives up writes a confidence-scored record into your Inbox, ranked so the ones that genuinely need you come first.                                                                                         |
+| **Activity log**           | Budget blocks, environment changes and policy decisions all land in [Activity](../features/activity.md) with a stable action type.                                                                                      |
 
 Set the fuse on **Agent → Settings** (`/agents/:id/settings`) in the **Pause after failures** field: it defaults to **3** and accepts 1–20. Three is the right first value — two identical failures is what a legitimate "fix it and re-run" looks like when the fix was wrong.
 
