@@ -1,5 +1,10 @@
 import { render, type RenderResult } from '@testing-library/react';
-import { createTranslator, NextIntlClientProvider } from 'next-intl';
+import {
+    createTranslator,
+    NextIntlClientProvider,
+    type NamespaceKeys,
+    type NestedKeyOf,
+} from 'next-intl';
 import type { ReactElement, ReactNode } from 'react';
 import messages from '../../../messages/en.json';
 
@@ -17,8 +22,9 @@ export function renderInEnglish(ui: ReactElement): RenderResult {
     return render(ui, { wrapper: EnglishTexts });
 }
 
-/** The English texts of one group of the bundle, for code that takes a translator. */
-export function englishTexts(namespace: string) {
-    const t = createTranslator({ locale: 'en', messages, namespace: namespace as never });
-    return t as unknown as (key: string, values?: Record<string, string | number>) => string;
+/** The English texts of one group of the bundle, for code that takes the translator of that group. */
+export function englishTexts<
+    Namespace extends NamespaceKeys<typeof messages, NestedKeyOf<typeof messages>>,
+>(namespace: Namespace) {
+    return createTranslator({ locale: 'en', messages, namespace });
 }

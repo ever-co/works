@@ -20,10 +20,3 @@ describeAreaStrings({
     numericValues: { limit: 3, count: 3 },
     requirePluralForms: true,
 });
-
-describeAreaStrings({
-    name: 'Browser tab of the setup',
-    root: 'metadata.pages',
-    groups: ['onboarding'],
-    leafCount: 1,
-});

@@ -74,15 +74,17 @@ export interface CreateWorkStepProps {
     readonly pollIntervalMs?: number;
 }
 
-/** The key of the heading for each state of a run; every other state is "Building your Work". */
-const HEADING_KEYS: Partial<Record<ConsolePhase, string>> = {
-    idle: 'headings.idle',
-    generated: 'headings.generated',
-    failed: 'headings.stopped',
-    cancelled: 'headings.stopped',
-    'start-failed': 'headings.start-failed',
-    lost: 'headings.lost',
-};
+/** The heading of the step for each state of a run, a key of `onboarding.setup.create.headings`. */
+const HEADING_KEYS = {
+    idle: 'idle',
+    starting: 'running',
+    generating: 'running',
+    generated: 'generated',
+    failed: 'stopped',
+    cancelled: 'stopped',
+    'start-failed': 'start-failed',
+    lost: 'lost',
+} as const satisfies Record<ConsolePhase, string>;
 
 /**
  * Final step — either:
@@ -113,6 +115,7 @@ export function CreateWorkStep({
     // Defaults to the cloud path, which renders no extra guidance — so a user
     // who never saw the bucket step sees exactly the previous screen.
     const nextStep = desktopNextStep(desktopChoice);
+    const nextStepChoice = nextStep.choice === 'cloud' ? null : nextStep.choice;
     const trimmedPrompt = prompt?.trim() ?? '';
     // Latch the "generate" mode on first render. Once the step is entered via
     // the prompt hand-off it stays in generate mode for the component's
@@ -198,7 +201,7 @@ export function CreateWorkStep({
         onPromptChange?.(value);
     };
 
-    const headingKey = hasPrompt ? (HEADING_KEYS[phase] ?? 'headings.running') : 'headings.first';
+    const headingKey = hasPrompt ? HEADING_KEYS[phase] : 'first';
 
     return (
         <div className="space-y-5 max-w-2xl">
@@ -212,7 +215,7 @@ export function CreateWorkStep({
                 </div>
                 <div className="min-w-0 flex-1">
                     <h3 className="text-lg font-semibold text-text dark:text-text-dark">
-                        {t(headingKey)}
+                        {t(`headings.${headingKey}`)}
                     </h3>
                     <p className="mt-1 text-sm text-text-muted dark:text-text-muted-dark">
                         {!hasPrompt ? t('first') : editable ? (intro ?? t('review')) : t(phase)}
@@ -285,7 +288,7 @@ export function CreateWorkStep({
                             <ArrowRight className="w-4 h-4" />
                         </Link>
                     )}
-                    {nextStep.href ? (
+                    {nextStep.href && nextStepChoice ? (
                         <div
                             data-testid="onboarding-desktop-next-step"
                             className={
@@ -295,17 +298,17 @@ export function CreateWorkStep({
                             }
                         >
                             <p className="text-sm font-medium text-text dark:text-text-dark">
-                                {t(`nextSteps.${nextStep.choice}.title`)}
+                                {t(`nextSteps.${nextStepChoice}.title`)}
                             </p>
                             <p className="mt-1 text-sm text-text-muted dark:text-text-muted-dark">
-                                {t(`nextSteps.${nextStep.choice}.description`)}
+                                {t(`nextSteps.${nextStepChoice}.description`)}
                             </p>
                             <Link
                                 href={nextStep.href}
                                 onClick={onLeave}
                                 className="mt-2 inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline"
                             >
-                                {t(`nextSteps.${nextStep.choice}.title`)}
+                                {t(`nextSteps.${nextStepChoice}.title`)}
                                 <ArrowRight className="w-3.5 h-3.5" />
                             </Link>
                         </div>

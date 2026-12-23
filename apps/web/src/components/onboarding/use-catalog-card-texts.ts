@@ -12,15 +12,17 @@ const ACTIVE_WORKS_LIMIT = /up to (\d+) active works/i;
  */
 export function useCatalogCardTexts() {
     const t = useTranslations('onboarding.setup.cards');
+    /** Any id may come from the API, so each key is looked up before it is used. */
+    type TextKey = Parameters<typeof t>[0];
 
     return function translateCards<Choice extends string>(
         bucket: CatalogBucket,
         cards: ReadonlyArray<OnboardingCard<Choice>>,
     ): ReadonlyArray<OnboardingCard<Choice>> {
         return cards.map((card) => {
-            const titleKey = `${bucket}.${card.choice}.title`;
+            const titleKey = `${bucket}.${card.choice}.title` as TextKey;
             const textKey = card.available ? 'description' : 'planned';
-            const descriptionKey = `${bucket}.${card.choice}.${textKey}`;
+            const descriptionKey = `${bucket}.${card.choice}.${textKey}` as TextKey;
             const title = t.has(titleKey) ? t(titleKey) : card.title;
 
             if (!t.has(descriptionKey)) return { ...card, title };

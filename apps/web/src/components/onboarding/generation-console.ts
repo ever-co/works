@@ -1,3 +1,4 @@
+import type { useTranslations } from 'next-intl';
 import { GenerateStatusType } from '@/lib/api/enums';
 import type { GenerateStatus, GenerationStepLog } from '@/lib/api/types-only';
 import { ROUTES } from '@/lib/constants';
@@ -22,7 +23,7 @@ import { ROUTES } from '@/lib/constants';
  */
 
 /** The console's own texts (`onboarding.setup.console`) in the page's language. */
-export type ConsoleTexts = (key: string, values?: Record<string, string | number>) => string;
+export type ConsoleTexts = ReturnType<typeof useTranslations<'onboarding.setup.console'>>;
 
 export type ConsolePhase =
     | 'idle'
