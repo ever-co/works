@@ -155,7 +155,23 @@ const imageSourceFiles = trackedFiles.filter((file) => {
 });
 const leftOutFiles = imageSourceFiles.filter((file) => findIgnoringLine(file, rules) !== undefined);
 
-/** The source files of the same package, outside the folder, that name a file of it in a relative path. */
+/** The repository paths a source file names: relative ones, and those of the `@src/` alias of its package. */
+function listNamedPaths(file: string, content: string, packageFolder: string): string[] {
+	const quoted = content.matchAll(/['"]((?:\.{1,2}|@src)\/[^'"]+)['"]/g);
+	return [...quoted].map(([, path]) => {
+		if (path.startsWith('@src/')) {
+			return posix.join(packageFolder, path.slice(1));
+		}
+		return posix.join(posix.dirname(file), path);
+	});
+}
+
+/** Whether the path is the folder itself (its index file) or something in it. */
+function isInFolder(path: string, folder: string): boolean {
+	return `${path}/`.startsWith(folder);
+}
+
+/** The source files of the same package, outside the folder, that name the folder or a file of it. */
 function listReaders({ folder, readBy }: LeftOutFolder): string[] {
 	const packageFolder = `${posix.dirname(readBy)}/`;
 	const outsideFiles = imageSourceFiles.filter((file) => {
@@ -163,9 +179,8 @@ function listReaders({ folder, readBy }: LeftOutFolder): string[] {
 		return isOutside && /\.[cm]?[jt]sx?$/.test(file);
 	});
 	return outsideFiles.filter((file) => {
-		const relativePaths = readRepoFile(file).matchAll(/['"](\.{1,2}\/[^'"]+)['"]/g);
-		const namedFiles = [...relativePaths].map(([, path]) => posix.join(posix.dirname(file), path));
-		return namedFiles.some((named) => named.startsWith(folder));
+		const namedPaths = listNamedPaths(file, readRepoFile(file), packageFolder);
+		return namedPaths.some((path) => isInFolder(path, folder));
 	});
 }
 
@@ -221,6 +236,26 @@ describe('the reading of a Dockerfile', () => {
 		].join('\n');
 
 		expect(listCopiedFolders(dockerfile)).toEqual(['docs/', 'apps/docs/', 'packages/plugins/']);
+	});
+});
+
+describe('the readers of a folder that is left out', () => {
+	const readsBuildFolder = (path: string): boolean => {
+		const named = listNamedPaths('packages/tasks/src/run.ts', `import { x } from '${path}';`, 'packages/tasks/');
+		return named.some((namedPath) => isInFolder(namedPath, 'packages/tasks/src/build/'));
+	};
+
+	it('counts a file of the folder, the folder itself and the alias of the package', () => {
+		expect(readsBuildFolder('./build/plan')).toBe(true);
+		expect(readsBuildFolder('./build')).toBe(true);
+		expect(readsBuildFolder('@src/build/plan')).toBe(true);
+		expect(readsBuildFolder('@src/build')).toBe(true);
+	});
+
+	it('does not count a folder or a file whose name only starts the same', () => {
+		expect(readsBuildFolder('./builds/plan')).toBe(false);
+		expect(readsBuildFolder('./build-info')).toBe(false);
+		expect(readsBuildFolder('../build/plan')).toBe(false);
 	});
 });
 
