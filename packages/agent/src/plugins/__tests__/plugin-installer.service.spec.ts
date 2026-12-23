@@ -304,6 +304,7 @@ describe('PluginInstallerService (EW-693)', () => {
             ['the version', { pluginId: 'tavily', version: 'two words' }],
             ['the plugin ID', { pluginId: 'tavily@file:../demo' }],
             ['the plugin ID', { pluginId: 'two words' }],
+            ['the length of the package name', { pluginId: 'a'.repeat(196) }],
             ['the package name', { pluginId: 'tavily', packageName: '@ever-works/demo@1.2.0' }],
         ])('install() answers 400 when %s is not valid, and changes nothing', async (_, input) => {
             const pluginRepo = makePluginRepo();
@@ -314,6 +315,19 @@ describe('PluginInstallerService (EW-693)', () => {
 
             expect(pacote.manifestCalls).toEqual([]);
             expect(pluginRepo.updateInstallState).not.toHaveBeenCalled();
+        });
+
+        it('install() asks the registry for a package name of 214 characters', async () => {
+            const pluginId = 'a'.repeat(195);
+            const longestName = `@ever-works/${pluginId}-plugin`;
+            const manifest = { version: '1.2.0', _integrity: 'sha512-x' };
+            const pacote = makePacoteStub({ [longestName]: manifest });
+            const installer = makeInstaller({ pacote });
+
+            await installer.install({ pluginId });
+
+            expect(longestName).toHaveLength(214);
+            expect(pacote.manifestCalls).toEqual([`${longestName}@latest`]);
         });
 
         it('install() asks the registry for every plugin of this repository', async () => {
