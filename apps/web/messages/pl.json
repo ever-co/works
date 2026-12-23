@@ -1447,7 +1447,8 @@
                 "ideas": "Pomysły",
                 "works": "Works",
                 "sites": "Strony"
-            }
+            },
+            "add": "Dodaj"
         },
         "missionsPage": {
             "title": "Misje",
@@ -1540,7 +1541,8 @@
                 "apply": "Zastosuj",
                 "reset": "Resetuj",
                 "status": "Status"
-            }
+            },
+            "loadFailed": "Nie udało się wczytać Misji."
         },
         "memoryPage": {
             "files": {
@@ -2861,7 +2863,14 @@
                 "confirmBody": "Zadanie „{title}” zostanie usunięte z tej listy. Samo Zadanie zostaje zachowane i można je dodać ponownie później.",
                 "confirmCancel": "Anuluj",
                 "confirmSubmit": "Usuń",
-                "confirmPending": "Usuwanie…"
+                "confirmPending": "Usuwanie…",
+                "columns": {
+                    "slug": "Slug",
+                    "title": "Tytuł",
+                    "status": "Status",
+                    "priority": "Priorytet",
+                    "updated": "Zaktualizowano"
+                }
             },
             "list": {
                 "newTask": "Nowe Zadanie",
@@ -3473,7 +3482,53 @@
                 "answerRecorded": "Zapisano jako Twoją odpowiedź na pytanie, ale nie dotarła ona do żadnego uruchomienia. Wznów uruchomienie, aby kontynuować.",
                 "answerRoutingFailed": "Zapisano, ale nie udało się wysłać tego do uruchomienia jako odpowiedzi na pytanie. Sprawdź pytanie w Skrzynce odbiorczej i odpowiedz tam, jeśli nadal jest otwarte.",
                 "answerTooLong": "Zapisano, ale nie wysłano jako odpowiedzi na pytanie: tekst ma więcej niż {limit} znaków. Skróć go i wyślij ponownie albo odpowiedz w Skrzynce odbiorczej."
-            }
+            },
+            "changesSheet": {
+                "title": "Zmiany",
+                "files": "{count, plural, one {1 plik} few {# pliki} many {# plików} other {# plików}}",
+                "label": "Zmiany w Zadaniu",
+                "loading": "Wczytywanie różnic…",
+                "patchOmitted": "Pominięto łatkę: odpowiedź osiągnęła maksymalny rozmiar.",
+                "cappedLink": "Ten podgląd jest skrócony. <link>Otwórz pełne różnice w pull requeście</link>.",
+                "capped": "Ten podgląd jest skrócony. Otwórz gałąź u dostawcy Git, aby zobaczyć pełne różnice.",
+                "empty": "Na tej gałęzi nie ma jeszcze zmian w plikach.",
+                "errors": {
+                    "notFound": "To Zadanie nie ma jeszcze gałęzi ani pull requesta do porównania.",
+                    "providerUnavailable": "Połączony dostawca Git nie udostępnia różnic. Połącz dostawcę, który to obsługuje, albo otwórz pull request bezpośrednio.",
+                    "failed": "Nie udało się wczytać różnic. Spróbuj ponownie za chwilę."
+                }
+            },
+            "runHistory": {
+                "title": "Uruchomienia",
+                "pages": "Strony historii uruchomień",
+                "range": "Uruchomienia {from}–{to}",
+                "viewLogs": "Zobacz logi"
+            },
+            "prPill": {
+                "title": "Pull request #{number}: {state}",
+                "notFoundLong": "nie znaleziono u dostawcy Git (usunięty lub niewidoczny już dla połączenia)",
+                "blocked": "zablokowany przez ochronę zmian w App Work, nie scalaj go w tej postaci",
+                "states": {
+                    "open": "otwarty",
+                    "draft": "szkic",
+                    "merged": "scalony",
+                    "closed": "zamknięty",
+                    "notFound": "nie znaleziono"
+                },
+                "refused": "odrzucony",
+                "checks": {
+                    "passing": "kontrole zaliczone",
+                    "failing": "kontrole niezaliczone",
+                    "pending": "kontrole w toku",
+                    "unknown": "nie zgłoszono kontroli"
+                },
+                "failingChecks": "Niezaliczone: {names}"
+            },
+            "templatesPage": {
+                "title": "Szablony zadań",
+                "description": "Gotowe wzory Zadań (selekcja błędów, przegląd tygodnia, lista kontrolna wydania) z ustawionym już statusem, etykietami i podzadaniami."
+            },
+            "taskTitle": "Zadanie"
         },
         "skillsPage": {
             "title": "Umiejętności",
@@ -3559,7 +3614,19 @@
                         "config": "Konfiguracja",
                         "asset": "Zasób"
                     }
-                }
+                },
+                "danger": {
+                    "title": "Strefa niebezpieczeństwa",
+                    "cancel": "Anuluj",
+                    "body": "Usunięcie Umiejętności jest trwałe. Jej powiązania są usuwane automatycznie.",
+                    "confirm": "Potwierdź usunięcie",
+                    "delete": "Usuń tę Umiejętność",
+                    "failed": "Nie udało się usunąć"
+                },
+                "saveFailed": "Nie udało się zapisać",
+                "targetRequired": "Najpierw wybierz obiekt docelowy.",
+                "bindFailed": "Nie udało się powiązać",
+                "unbindFailed": "Nie udało się usunąć powiązania"
             },
             "tabs": {
                 "label": "Sekcje umiejętności",
@@ -3749,6 +3816,12 @@
                 "provenanceCatalogLong": "Zainstalowana z katalogu jako „{slug}”, wersja {version}.",
                 "provenanceCapturedLong": "Szkic utworzony na podstawie uruchomienia.",
                 "openRun": "Otwórz to uruchomienie"
+            },
+            "skillTitle": "Umiejętność",
+            "slashCommands": "Polecenia z ukośnikiem dla umiejętności",
+            "templatesPage": {
+                "title": "Szablony umiejętności",
+                "description": "Teksty Umiejętności do wielokrotnego użytku (konwencje, materiały źródłowe, przewodniki stylu), które Twoi Agenci mogą dołączać przez powiązania."
             }
         },
         "templatesPage": {
@@ -4081,7 +4154,8 @@
                 "description": "Pełny fork: kopiuje metadane oraz nieodrzucone Pomysły (jako oczekujące). Works NIE są klonowane: pozostają dołączone do źródłowej Misji.",
                 "titleLabel": "Tytuł nowej Misji (opcjonalnie)",
                 "cancel": "Anuluj",
-                "confirm": "Sklonuj Misję"
+                "confirm": "Sklonuj Misję",
+                "copyOf": "Kopia: {title}"
             },
             "completeDialog": {
                 "title": "Zakończ tę Misję",
@@ -4125,7 +4199,8 @@
                     "tasks-filed": "Zadania zapisane w App Works lub Repository Works misji.",
                     "no-tasks": "Brak nowych zadań do zapisania w App Works lub Repository Works misji.",
                     "spawned-and-tasks-filed": "Utworzono nowe pomysły i zapisano zadania w App Works lub Repository Works misji."
-                }
+                },
+                "runNowStatus": "Uruchom teraz: {status}"
             },
             "goals": {
                 "title": "Cele",
@@ -4194,6 +4269,13 @@
                 "neverRan": "Nigdy nie uruchomiony",
                 "viaStandingTasks": "Stałe zadania w {name}",
                 "viaStandingTasksUnnamed": "Stałe zadania w dołączonym Work"
+            },
+            "agentsTab": {
+                "title": "Agenci",
+                "newAgent": "Nowy Agent",
+                "pageTitle": "Agenci: Misja",
+                "subtitle": "Agenci przypisani do tej Misji.",
+                "empty": "Do tej Misji nie przypisano jeszcze Agentów."
             }
         },
         "ideasPage": {
@@ -4415,7 +4497,8 @@
                     "deleted": "Pomysł usunięty",
                     "actionError": "Nie udało się wykonać akcji. Spróbuj ponownie."
                 }
-            }
+            },
+            "loadFailed": "Nie udało się wczytać Pomysłów."
         },
         "header": {
             "welcome": "Witaj z powrotem, {username}!",
@@ -13276,7 +13359,38 @@
                 "saveFailed": "Zapis nie powiódł się.",
                 "removeLabel": "Usuń {login}"
             },
-            "enableFailed": "Nie udało się włączyć wtyczki"
+            "enableFailed": "Nie udało się włączyć wtyczki",
+            "composio": {
+                "connections": {
+                    "connected": "Połączone",
+                    "connect": "Połącz",
+                    "reconnect": "Połącz ponownie",
+                    "title": "Połączenia Composio",
+                    "refresh": "Odśwież połączenia",
+                    "loading": "Wczytywanie zestawów narzędzi Composio…",
+                    "loadAccountsFailed": "Nie udało się wczytać połączonych kont",
+                    "loadToolkitsFailed": "Nie udało się wczytać zestawów narzędzi",
+                    "authConfigMissing": "Przed połączeniem wpisz identyfikator authConfig (ac_*) dla {toolkit}. Utworzysz go w panelu Composio.",
+                    "connectFailed": "Nie udało się rozpocząć łączenia",
+                    "unsafeRedirect": "Composio zwróciło niebezpieczny adres przekierowania. Połączenie przerwano.",
+                    "empty": "Nie otrzymano zestawów narzędzi. Najpierw ustaw klucz API Composio w ustawieniach wtyczki.",
+                    "authConfigLabel": "authConfigId dla {toolkit}",
+                    "waiting": "Oczekiwanie…"
+                },
+                "triggers": {
+                    "enabled": "Włączone",
+                    "disabled": "Wyłączone",
+                    "title": "Wyzwalacze Composio",
+                    "refresh": "Odśwież wyzwalacze",
+                    "loading": "Wczytywanie wyzwalaczy Composio…",
+                    "loadFailed": "Nie udało się wczytać wyzwalaczy",
+                    "deleteFailed": "Nie udało się usunąć wyzwalacza",
+                    "empty": "Nie ma jeszcze wyzwalaczy. Utwórz wyzwalacz przez <code>POST /api/plugins/composio/triggers</code>, ekran do tego pojawi się później.",
+                    "deliveries": "Dostarczenia: odebrane {received}, odrzucone {rejected}",
+                    "lastFired": "ostatnie wywołanie: {date}",
+                    "delete": "Usuń wyzwalacz {name}"
+                }
+            }
         },
         "templates": {
             "title": "Szablony",
@@ -15037,6 +15151,24 @@
             "seeLicences": "Zobacz licencje",
             "opensInNewTab": "(otwiera się w nowej karcie)",
             "dismiss": "Zamknij"
+        },
+        "adminPluginAllowlist": {
+            "package": "Pakiet",
+            "source": "Źródło",
+            "saving": "Zapisywanie…",
+            "enabled": "Włączone",
+            "disabled": "Wyłączone",
+            "actions": "Akcje",
+            "remove": "Usuń",
+            "title": "Lista dozwolonych wtyczek",
+            "subtitle": "Pakiety innych dostawców, które wolno instalować w trakcie działania (EW-693). Własne wtyczki <code>@ever-works/*</code> są zawsze dozwolone i nie ma ich na tej liście.",
+            "addTitle": "Dodaj pakiet",
+            "packageName": "Nazwa pakietu",
+            "versionRange": "Zakres wersji",
+            "submit": "Dodaj do listy",
+            "required": "Nazwa pakietu i zakres wersji są wymagane.",
+            "empty": "Lista jest jeszcze pusta. Dodaj pakiet powyżej.",
+            "confirmRemove": "Usunąć „{name}” z listy dozwolonych wtyczek?"
         }
     },
     "layout": {
@@ -15469,6 +15601,19 @@
             "descriptionTooLong": "Opis może mieć najwyżej {max} znaków.",
             "saveError": "Nie udało się zapisać zmian. Spróbuj ponownie.",
             "discardConfirm": "Odrzucić niezapisane zmiany?"
+        },
+        "pagination": {
+            "emptyPage": "Brak wyników na tej stronie",
+            "previous": "Poprzednia",
+            "next": "Następna",
+            "showing": "Wyświetlane: {from}-{to}"
+        },
+        "comingSoon": "Wkrótce",
+        "soon": "Wkrótce",
+        "promptChips": {
+            "pick": "Wybierz rodzaj",
+            "previous": "Pokaż poprzednie opcje",
+            "next": "Pokaż następne opcje"
         }
     },
     "organizations": {

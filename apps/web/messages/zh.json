@@ -1447,7 +1447,8 @@
                 "ideas": "想法",
                 "works": "Works",
                 "sites": "网站"
-            }
+            },
+            "add": "添加"
         },
         "missionsPage": {
             "title": "使命",
@@ -1540,7 +1541,8 @@
                 "apply": "应用",
                 "reset": "重置",
                 "status": "状态"
-            }
+            },
+            "loadFailed": "无法加载使命。"
         },
         "memoryPage": {
             "files": {
@@ -2861,7 +2863,14 @@
                 "confirmBody": "{title} 将从此列表中移除。任务本身会保留，之后可以重新添加。",
                 "confirmCancel": "取消",
                 "confirmSubmit": "移除",
-                "confirmPending": "正在移除…"
+                "confirmPending": "正在移除…",
+                "columns": {
+                    "slug": "Slug",
+                    "title": "标题",
+                    "status": "状态",
+                    "priority": "优先级",
+                    "updated": "更新时间"
+                }
             },
             "list": {
                 "newTask": "新任务",
@@ -3473,7 +3482,53 @@
                 "answerRecorded": "已记录为您对该问题的回答，但未送达任何运行。请恢复运行以继续。",
                 "answerRoutingFailed": "已保存，但无法作为问题的回答发送给运行。请在收件箱中查看该问题，如果仍未解决，请在那里回答。",
                 "answerTooLong": "已保存，但未作为问题的回答发送：内容超过 {limit} 个字符。请缩短后重新发送，或在收件箱中回答。"
-            }
+            },
+            "changesSheet": {
+                "title": "变更",
+                "files": "{count, plural, one {1 个文件} other {# 个文件}}",
+                "label": "任务变更",
+                "loading": "正在加载差异…",
+                "patchOmitted": "补丁已省略：响应已达到大小上限。",
+                "cappedLink": "此预览内容有限。<link>在拉取请求中打开完整差异</link>。",
+                "capped": "此预览内容有限。如需查看完整差异，请在 Git 提供商处打开该分支。",
+                "empty": "此分支上还没有文件变更。",
+                "errors": {
+                    "notFound": "此任务还没有可供比较的分支或拉取请求。",
+                    "providerUnavailable": "已连接的 Git 提供商无法提供差异。请连接支持此功能的提供商，或直接打开拉取请求。",
+                    "failed": "无法加载差异。请稍后重试。"
+                }
+            },
+            "runHistory": {
+                "title": "运行记录",
+                "pages": "运行记录的页面",
+                "range": "运行 {from}–{to}",
+                "viewLogs": "查看日志"
+            },
+            "prPill": {
+                "title": "拉取请求 #{number}：{state}",
+                "notFoundLong": "在 Git 提供商处未找到（已删除，或此连接已无法查看）",
+                "blocked": "已被 App Work 的变更保护拦截，请勿按现状合并",
+                "states": {
+                    "open": "已打开",
+                    "draft": "草稿",
+                    "merged": "已合并",
+                    "closed": "已关闭",
+                    "notFound": "未找到"
+                },
+                "refused": "已拒绝",
+                "checks": {
+                    "passing": "检查已通过",
+                    "failing": "检查未通过",
+                    "pending": "检查进行中",
+                    "unknown": "没有检查结果"
+                },
+                "failingChecks": "未通过：{names}"
+            },
+            "templatesPage": {
+                "title": "任务模板",
+                "description": "现成的任务模板（缺陷分类、每周回顾、发布清单），状态、标签和子任务均已设置好。"
+            },
+            "taskTitle": "任务"
         },
         "skillsPage": {
             "title": "技能",
@@ -3559,7 +3614,19 @@
                         "config": "配置文件",
                         "asset": "素材"
                     }
-                }
+                },
+                "danger": {
+                    "title": "危险区域",
+                    "cancel": "取消",
+                    "body": "删除技能后无法恢复。其绑定会自动一并删除。",
+                    "confirm": "确认删除",
+                    "delete": "删除此技能",
+                    "failed": "删除失败"
+                },
+                "saveFailed": "保存失败",
+                "targetRequired": "请先选择目标对象。",
+                "bindFailed": "绑定失败",
+                "unbindFailed": "解除绑定失败"
             },
             "tabs": {
                 "label": "技能分区",
@@ -3749,6 +3816,12 @@
                 "provenanceCatalogLong": "以“{slug}”从目录安装，版本 {version}。",
                 "provenanceCapturedLong": "根据一次运行起草。",
                 "openRun": "打开该运行"
+            },
+            "skillTitle": "技能",
+            "slashCommands": "技能斜杠命令",
+            "templatesPage": {
+                "title": "技能模板",
+                "description": "可重复使用的技能内容（约定、参考资料、风格指南），你的智能体可以通过绑定来引入。"
             }
         },
         "templatesPage": {
@@ -4081,7 +4154,8 @@
                 "description": "完整复刻：复制元数据和未忽略的想法（设为待定）。Works 不会被复制，仍关联在源使命上。",
                 "titleLabel": "新使命的标题（可选）",
                 "cancel": "取消",
-                "confirm": "复制使命"
+                "confirm": "复制使命",
+                "copyOf": "{title} 的副本"
             },
             "completeDialog": {
                 "title": "完成此使命",
@@ -4125,7 +4199,8 @@
                     "tasks-filed": "已在该使命的 App Works 或 Repository Works 上录入任务。",
                     "no-tasks": "该使命的 App Works 或 Repository Works 上没有可录入的新内容。",
                     "spawned-and-tasks-filed": "已生成新的创意，并在该使命的 App Works 或 Repository Works 上录入任务。"
-                }
+                },
+                "runNowStatus": "立即运行：{status}"
             },
             "goals": {
                 "title": "目标",
@@ -4194,6 +4269,13 @@
                 "neverRan": "从未运行",
                 "viaStandingTasks": "{name} 上的定期任务",
                 "viaStandingTasksUnnamed": "已关联 Work 上的定期任务"
+            },
+            "agentsTab": {
+                "title": "智能体",
+                "newAgent": "新智能体",
+                "pageTitle": "智能体：使命",
+                "subtitle": "属于此使命的智能体。",
+                "empty": "此使命还没有智能体。"
             }
         },
         "ideasPage": {
@@ -4415,7 +4497,8 @@
                     "deleted": "想法已删除",
                     "actionError": "操作未完成，请重试。"
                 }
-            }
+            },
+            "loadFailed": "无法加载想法。"
         },
         "header": {
             "welcome": "欢迎回来，{username}！",
@@ -13276,7 +13359,38 @@
                 "saveFailed": "保存失败。",
                 "removeLabel": "移除 {login}"
             },
-            "enableFailed": "无法启用插件"
+            "enableFailed": "无法启用插件",
+            "composio": {
+                "connections": {
+                    "connected": "已连接",
+                    "connect": "连接",
+                    "reconnect": "重新连接",
+                    "title": "Composio 连接",
+                    "refresh": "刷新连接",
+                    "loading": "正在加载 Composio 工具包…",
+                    "loadAccountsFailed": "无法加载已连接的账户",
+                    "loadToolkitsFailed": "无法加载工具包",
+                    "authConfigMissing": "连接之前，请输入 {toolkit} 的 authConfig ID（ac_*）。可在 Composio 控制台中创建。",
+                    "connectFailed": "无法发起连接",
+                    "unsafeRedirect": "Composio 返回了不安全的重定向 URL。连接已中止。",
+                    "empty": "未收到任何工具包。请先在插件设置中填写你的 Composio API 密钥。",
+                    "authConfigLabel": "{toolkit} 的 authConfigId",
+                    "waiting": "等待中…"
+                },
+                "triggers": {
+                    "enabled": "已启用",
+                    "disabled": "已禁用",
+                    "title": "Composio 触发器",
+                    "refresh": "刷新触发器",
+                    "loading": "正在加载 Composio 触发器…",
+                    "loadFailed": "无法加载触发器",
+                    "deleteFailed": "无法删除触发器",
+                    "empty": "还没有触发器。请通过 <code>POST /api/plugins/composio/triggers</code> 创建，相应界面将在后续提供。",
+                    "deliveries": "投递：已接收 {received}，已拒绝 {rejected}",
+                    "lastFired": "上次触发：{date}",
+                    "delete": "删除触发器 {name}"
+                }
+            }
         },
         "templates": {
             "title": "模板",
@@ -15037,6 +15151,24 @@
             "seeLicences": "查看许可证",
             "opensInNewTab": "（在新标签页中打开）",
             "dismiss": "关闭"
+        },
+        "adminPluginAllowlist": {
+            "package": "软件包",
+            "source": "来源",
+            "saving": "保存中…",
+            "enabled": "已启用",
+            "disabled": "已禁用",
+            "actions": "操作",
+            "remove": "移除",
+            "title": "插件允许列表",
+            "subtitle": "允许在运行时安装的第三方软件包 (EW-693)。自有的 <code>@ever-works/*</code> 插件始终允许，不会在此列出。",
+            "addTitle": "添加软件包",
+            "packageName": "软件包名称",
+            "versionRange": "版本范围",
+            "submit": "添加到允许列表",
+            "required": "软件包名称和版本范围为必填项。",
+            "empty": "允许列表目前为空。请在上方添加软件包。",
+            "confirmRemove": "要从允许列表中移除“{name}”吗？"
         }
     },
     "layout": {
@@ -15469,6 +15601,19 @@
             "descriptionTooLong": "描述不得超过 {max} 个字符。",
             "saveError": "无法保存更改。请重试。",
             "discardConfirm": "要放弃未保存的更改吗？"
+        },
+        "pagination": {
+            "emptyPage": "此页面没有结果",
+            "previous": "上一页",
+            "next": "下一页",
+            "showing": "显示第 {from}-{to} 项"
+        },
+        "comingSoon": "即将推出",
+        "soon": "即将推出",
+        "promptChips": {
+            "pick": "选择类型",
+            "previous": "显示上一组选项",
+            "next": "显示下一组选项"
         }
     },
     "organizations": {

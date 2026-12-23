@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { getTranslations } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { Link } from '@/i18n/navigation';
 import { Bot, Plus } from 'lucide-react';
@@ -9,7 +10,8 @@ import { missionsAPI } from '@/lib/api/missions';
 type Params = Promise<{ id: string; locale: string }>;
 
 export async function generateMetadata(): Promise<Metadata> {
-    return { title: 'Agents — Mission' };
+    const t = await getTranslations('dashboard.missionDetail.agentsTab');
+    return { title: t('pageTitle') };
 }
 
 /**
@@ -26,6 +28,8 @@ export default async function MissionAgentsListPage({ params }: { params: Params
     const mission = await missionsAPI.get(id);
     if (!mission) notFound();
 
+    const t = await getTranslations('dashboard.missionDetail.agentsTab');
+
     const { data: agents } = await agentsAPI
         .list({ scope: 'mission', missionId: id, limit: 100 })
         .catch(() => ({
@@ -37,9 +41,11 @@ export default async function MissionAgentsListPage({ params }: { params: Params
         <div className="p-6 max-w-screen-2xl mx-auto space-y-4">
             <header className="flex items-center justify-between">
                 <div>
-                    <h2 className="text-sm font-medium text-text dark:text-text-dark">Agents</h2>
+                    <h2 className="text-sm font-medium text-text dark:text-text-dark">
+                        {t('title')}
+                    </h2>
                     <p className="text-xs text-text-muted dark:text-text-muted-dark mt-1">
-                        Agents scoped to this Mission.
+                        {t('subtitle')}
                     </p>
                 </div>
                 <Link
@@ -47,13 +53,13 @@ export default async function MissionAgentsListPage({ params }: { params: Params
                     className="inline-flex items-center gap-1.5 rounded-lg border border-border dark:border-border-dark px-3 h-8 text-[12px] font-medium text-text-secondary dark:text-text-secondary-dark hover:border-primary/40 hover:text-primary dark:hover:text-primary transition-colors"
                 >
                     <Plus className="w-3.5 h-3.5" />
-                    New Agent
+                    {t('newAgent')}
                 </Link>
             </header>
 
             {agents.length === 0 ? (
                 <div className="rounded-xl border border-border/60 dark:border-border-dark/60 bg-card dark:bg-card-primary-dark p-6 text-sm text-text-muted dark:text-text-muted-dark">
-                    No Agents scoped to this Mission yet.
+                    {t('empty')}
                 </div>
             ) : (
                 <ul className="grid grid-cols-1 @lg/main:grid-cols-2 @3xl/main:grid-cols-3 gap-4">

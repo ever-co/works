@@ -1447,7 +1447,8 @@
                 "ideas": "Ideeën",
                 "works": "Works",
                 "sites": "Sites"
-            }
+            },
+            "add": "Toevoegen"
         },
         "missionsPage": {
             "title": "Missies",
@@ -1540,7 +1541,8 @@
                 },
                 "created": "Missie aangemaakt",
                 "error": "Kon de Missie niet aanmaken. Probeer het opnieuw."
-            }
+            },
+            "loadFailed": "De Missies konden niet worden geladen."
         },
         "memoryPage": {
             "files": {
@@ -2861,7 +2863,14 @@
                 "confirmBody": "{title} wordt uit deze lijst verwijderd. De Taak zelf blijft bestaan en kan later opnieuw worden toegevoegd.",
                 "confirmCancel": "Annuleren",
                 "confirmSubmit": "Verwijderen",
-                "confirmPending": "Verwijderen…"
+                "confirmPending": "Verwijderen…",
+                "columns": {
+                    "slug": "Slug",
+                    "title": "Titel",
+                    "status": "Status",
+                    "priority": "Prioriteit",
+                    "updated": "Bijgewerkt"
+                }
             },
             "list": {
                 "newTask": "Nieuwe Taak",
@@ -3473,7 +3482,53 @@
                 "answerRecorded": "Vastgelegd als jouw antwoord op de vraag, maar het heeft geen uitvoering bereikt. Hervat de uitvoering om door te gaan.",
                 "answerRoutingFailed": "Opgeslagen, maar het kon niet als antwoord op de vraag naar de uitvoering worden gestuurd. Bekijk de vraag in de Inbox en antwoord daar als die nog openstaat.",
                 "answerTooLong": "Opgeslagen, maar niet verstuurd als antwoord op de vraag: de tekst is langer dan {limit} tekens. Maak hem korter en verstuur hem opnieuw, of antwoord in de Inbox."
-            }
+            },
+            "changesSheet": {
+                "title": "Wijzigingen",
+                "files": "{count, plural, one {1 bestand} other {# bestanden}}",
+                "label": "Wijzigingen van de Taak",
+                "loading": "Diff laden…",
+                "patchOmitted": "Patch weggelaten: het antwoord heeft de maximale grootte bereikt.",
+                "cappedLink": "Dit voorbeeld is ingekort. <link>Open de volledige diff in de pull request</link>.",
+                "capped": "Dit voorbeeld is ingekort. Open de branch bij je Git-provider voor de volledige diff.",
+                "empty": "Nog geen bestandswijzigingen op deze branch.",
+                "errors": {
+                    "notFound": "Deze Taak heeft nog geen branch of pull request om te vergelijken.",
+                    "providerUnavailable": "De gekoppelde Git-provider kan geen diff leveren. Koppel een provider die dat wel kan, of open de pull request rechtstreeks.",
+                    "failed": "De diff kon niet worden geladen. Probeer het zo meteen opnieuw."
+                }
+            },
+            "runHistory": {
+                "title": "Runs",
+                "pages": "Pagina's van de runs-geschiedenis",
+                "range": "Runs {from}–{to}",
+                "viewLogs": "Logs bekijken"
+            },
+            "prPill": {
+                "title": "Pull request #{number}: {state}",
+                "notFoundLong": "niet gevonden bij de Git-provider (verwijderd of niet meer zichtbaar voor de koppeling)",
+                "blocked": "geblokkeerd door de wijzigingsbeveiliging van een App Work, voeg hem zo niet samen",
+                "states": {
+                    "open": "open",
+                    "draft": "concept",
+                    "merged": "samengevoegd",
+                    "closed": "gesloten",
+                    "notFound": "niet gevonden"
+                },
+                "refused": "geweigerd",
+                "checks": {
+                    "passing": "controles geslaagd",
+                    "failing": "controles mislukt",
+                    "pending": "controles bezig",
+                    "unknown": "geen controles gemeld"
+                },
+                "failingChecks": "Mislukt: {names}"
+            },
+            "templatesPage": {
+                "title": "Taaksjablonen",
+                "description": "Kant-en-klare Taakvormen (bugtriage, weekoverzicht, releasechecklist) waarvan status, labels en subtaken al zijn ingesteld."
+            },
+            "taskTitle": "Taak"
         },
         "skillsPage": {
             "title": "Vaardigheden",
@@ -3559,7 +3614,19 @@
                         "config": "Configuratie",
                         "asset": "Hulpbestand"
                     }
-                }
+                },
+                "danger": {
+                    "title": "Gevarenzone",
+                    "cancel": "Annuleren",
+                    "body": "Een Vaardigheid verwijderen is definitief. De bindingen worden automatisch mee verwijderd.",
+                    "confirm": "Verwijderen bevestigen",
+                    "delete": "Deze Vaardigheid verwijderen",
+                    "failed": "Verwijderen mislukt"
+                },
+                "saveFailed": "Opslaan mislukt",
+                "targetRequired": "Kies eerst een doel.",
+                "bindFailed": "Koppelen mislukt",
+                "unbindFailed": "Ontkoppelen mislukt"
             },
             "tabs": {
                 "label": "Onderdelen van vaardigheden",
@@ -3749,6 +3816,12 @@
                 "provenanceCatalogLong": "Geïnstalleerd uit de catalogus als “{slug}”, versie {version}.",
                 "provenanceCapturedLong": "Opgesteld op basis van een run.",
                 "openRun": "Deze run openen"
+            },
+            "skillTitle": "Vaardigheid",
+            "slashCommands": "Slash-opdrachten van vaardigheden",
+            "templatesPage": {
+                "title": "Vaardigheidssjablonen",
+                "description": "Herbruikbare Vaardigheidsteksten (conventies, naslag, stijlgidsen) die je Agenten via bindingen kunnen gebruiken."
             }
         },
         "templatesPage": {
@@ -4081,7 +4154,8 @@
                 "description": "Volledige fork: kopieert de metadata en de niet-afgewezen Ideeën (als In afwachting). Works worden NIET gekloond: ze blijven gekoppeld aan de bron.",
                 "titleLabel": "Titel voor de nieuwe Missie (optioneel)",
                 "cancel": "Annuleren",
-                "confirm": "Missie klonen"
+                "confirm": "Missie klonen",
+                "copyOf": "Kopie van {title}"
             },
             "completeDialog": {
                 "title": "Deze Missie voltooien",
@@ -4125,7 +4199,8 @@
                     "tasks-filed": "Taken aangemaakt op de App Works of Repository Works van de Missie.",
                     "no-tasks": "Niets nieuws om aan te maken op de App Works of Repository Works van de Missie.",
                     "spawned-and-tasks-filed": "Nieuwe Ideeën gegenereerd en Taken aangemaakt op de App Works of Repository Works van de Missie."
-                }
+                },
+                "runNowStatus": "Nu uitvoeren: {status}"
             },
             "goals": {
                 "title": "Doelen",
@@ -4194,6 +4269,13 @@
                 "neverRan": "Nooit uitgevoerd",
                 "viaStandingTasks": "Doorlopende taken op {name}",
                 "viaStandingTasksUnnamed": "Doorlopende taken op een gekoppeld Work"
+            },
+            "agentsTab": {
+                "title": "Agenten",
+                "newAgent": "Nieuwe Agent",
+                "pageTitle": "Agenten: Missie",
+                "subtitle": "Agenten die bij deze Missie horen.",
+                "empty": "Bij deze Missie horen nog geen Agenten."
             }
         },
         "ideasPage": {
@@ -4415,7 +4497,8 @@
                     "deleted": "Idee verwijderd",
                     "actionError": "Actie mislukt. Probeer het opnieuw."
                 }
-            }
+            },
+            "loadFailed": "De Ideeën konden niet worden geladen."
         },
         "header": {
             "welcome": "Welkom terug, {username}!",
@@ -13276,7 +13359,38 @@
                 "saveFailed": "Opslaan mislukt.",
                 "removeLabel": "Verwijder {login}"
             },
-            "enableFailed": "De plug-in kon niet worden ingeschakeld"
+            "enableFailed": "De plug-in kon niet worden ingeschakeld",
+            "composio": {
+                "connections": {
+                    "connected": "Verbonden",
+                    "connect": "Verbinden",
+                    "reconnect": "Opnieuw verbinden",
+                    "title": "Composio-koppelingen",
+                    "refresh": "Koppelingen vernieuwen",
+                    "loading": "Composio-toolkits laden…",
+                    "loadAccountsFailed": "De gekoppelde accounts konden niet worden geladen",
+                    "loadToolkitsFailed": "De toolkits konden niet worden geladen",
+                    "authConfigMissing": "Vul de authConfig-id (ac_*) voor {toolkit} in voordat je koppelt. Je maakt er een aan in het Composio-dashboard.",
+                    "connectFailed": "De koppeling kon niet worden gestart",
+                    "unsafeRedirect": "Composio stuurde een onveilige doorstuur-URL. De koppeling is afgebroken.",
+                    "empty": "Geen toolkits ontvangen. Stel eerst je Composio-API-sleutel in bij de plug-ininstellingen.",
+                    "authConfigLabel": "authConfigId voor {toolkit}",
+                    "waiting": "Wachten…"
+                },
+                "triggers": {
+                    "enabled": "Ingeschakeld",
+                    "disabled": "Uitgeschakeld",
+                    "title": "Composio-triggers",
+                    "refresh": "Triggers vernieuwen",
+                    "loading": "Composio-triggers laden…",
+                    "loadFailed": "De triggers konden niet worden geladen",
+                    "deleteFailed": "De trigger kon niet worden verwijderd",
+                    "empty": "Nog geen triggers. Maak er een met <code>POST /api/plugins/composio/triggers</code>, een scherm hiervoor volgt later.",
+                    "deliveries": "Leveringen: {received} ontvangen, {rejected} geweigerd",
+                    "lastFired": "laatst geactiveerd: {date}",
+                    "delete": "Trigger {name} verwijderen"
+                }
+            }
         },
         "templates": {
             "title": "Sjablonen",
@@ -15037,6 +15151,24 @@
             "seeLicences": "Licenties bekijken",
             "opensInNewTab": "(opent in een nieuw tabblad)",
             "dismiss": "Sluiten"
+        },
+        "adminPluginAllowlist": {
+            "package": "Pakket",
+            "source": "Bron",
+            "saving": "Opslaan…",
+            "enabled": "Ingeschakeld",
+            "disabled": "Uitgeschakeld",
+            "actions": "Acties",
+            "remove": "Verwijderen",
+            "title": "Lijst met toegestane plug-ins",
+            "subtitle": "Pakketten van derden die tijdens het draaien mogen worden geïnstalleerd (EW-693). Eigen plug-ins (<code>@ever-works/*</code>) zijn altijd toegestaan en staan niet in deze lijst.",
+            "addTitle": "Pakket toevoegen",
+            "packageName": "Pakketnaam",
+            "versionRange": "Versiebereik",
+            "submit": "Aan de lijst toevoegen",
+            "required": "Pakketnaam en versiebereik zijn verplicht.",
+            "empty": "De lijst is nog leeg. Voeg hierboven een pakket toe.",
+            "confirmRemove": "\"{name}\" uit de lijst met toegestane plug-ins verwijderen?"
         }
     },
     "layout": {
@@ -15469,6 +15601,19 @@
             "descriptionTooLong": "De beschrijving mag maximaal {max} tekens lang zijn.",
             "saveError": "De wijzigingen konden niet worden opgeslagen. Probeer het opnieuw.",
             "discardConfirm": "Niet-opgeslagen wijzigingen verwerpen?"
+        },
+        "pagination": {
+            "emptyPage": "Geen resultaten op deze pagina",
+            "previous": "Vorige",
+            "next": "Volgende",
+            "showing": "{from}-{to} weergegeven"
+        },
+        "comingSoon": "Binnenkort beschikbaar",
+        "soon": "Binnenkort",
+        "promptChips": {
+            "pick": "Kies een soort",
+            "previous": "Vorige opties tonen",
+            "next": "Volgende opties tonen"
         }
     },
     "organizations": {

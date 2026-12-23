@@ -1447,7 +1447,8 @@
                 "ideas": "Ý tưởng",
                 "works": "Works",
                 "sites": "Trang web"
-            }
+            },
+            "add": "Thêm"
         },
         "missionsPage": {
             "title": "Sứ mệnh",
@@ -1540,7 +1541,8 @@
                 "apply": "Áp dụng",
                 "reset": "Đặt lại",
                 "status": "Trạng thái"
-            }
+            },
+            "loadFailed": "Không tải được các Sứ mệnh."
         },
         "memoryPage": {
             "files": {
@@ -2861,7 +2863,14 @@
                 "confirmBody": "{title} sẽ được gỡ khỏi danh sách này. Bản thân Task vẫn được giữ lại và có thể thêm lại sau.",
                 "confirmCancel": "Hủy",
                 "confirmSubmit": "Gỡ",
-                "confirmPending": "Đang gỡ…"
+                "confirmPending": "Đang gỡ…",
+                "columns": {
+                    "slug": "Slug",
+                    "title": "Tiêu đề",
+                    "status": "Trạng thái",
+                    "priority": "Ưu tiên",
+                    "updated": "Đã cập nhật"
+                }
             },
             "list": {
                 "newTask": "Task mới",
@@ -3473,7 +3482,53 @@
                 "answerRecorded": "Đã ghi lại làm câu trả lời của bạn cho câu hỏi, nhưng câu trả lời không đến được lượt chạy nào. Hãy tiếp tục lượt chạy để làm tiếp.",
                 "answerRoutingFailed": "Đã lưu, nhưng không thể gửi đến lượt chạy làm câu trả lời cho câu hỏi. Hãy xem câu hỏi trong Hộp thư đến và trả lời ở đó nếu câu hỏi vẫn còn mở.",
                 "answerTooLong": "Đã lưu, nhưng không gửi làm câu trả lời cho câu hỏi: nội dung dài hơn {limit} ký tự. Hãy rút ngắn rồi gửi lại, hoặc trả lời trong Hộp thư đến."
-            }
+            },
+            "changesSheet": {
+                "title": "Thay đổi",
+                "files": "{count, plural, other {# file}}",
+                "label": "Thay đổi của Task",
+                "loading": "Đang tải phần khác biệt…",
+                "patchOmitted": "Đã bỏ qua bản vá: phản hồi đã đạt kích thước tối đa.",
+                "cappedLink": "Bản xem trước này bị giới hạn. <link>Mở toàn bộ phần khác biệt trong pull request</link>.",
+                "capped": "Bản xem trước này bị giới hạn. Hãy mở nhánh trên nhà cung cấp Git của bạn để xem toàn bộ phần khác biệt.",
+                "empty": "Nhánh này chưa có thay đổi tệp nào.",
+                "errors": {
+                    "notFound": "Task này chưa có nhánh hoặc pull request để so sánh.",
+                    "providerUnavailable": "Nhà cung cấp Git đã kết nối không thể cung cấp phần khác biệt. Hãy kết nối nhà cung cấp có hỗ trợ, hoặc mở trực tiếp pull request.",
+                    "failed": "Không tải được phần khác biệt. Hãy thử lại sau giây lát."
+                }
+            },
+            "runHistory": {
+                "title": "Lượt chạy",
+                "pages": "Các trang lịch sử chạy",
+                "range": "Lượt chạy {from}–{to}",
+                "viewLogs": "Xem nhật ký"
+            },
+            "prPill": {
+                "title": "Pull request #{number}: {state}",
+                "notFoundLong": "không tìm thấy ở nhà cung cấp Git (đã bị xóa hoặc kết nối không còn thấy được)",
+                "blocked": "bị chặn bởi lớp bảo vệ thay đổi của App Work, đừng hợp nhất khi còn như hiện tại",
+                "states": {
+                    "open": "đang mở",
+                    "draft": "bản nháp",
+                    "merged": "đã hợp nhất",
+                    "closed": "đã đóng",
+                    "notFound": "không tìm thấy"
+                },
+                "refused": "bị từ chối",
+                "checks": {
+                    "passing": "kiểm tra đạt",
+                    "failing": "kiểm tra không đạt",
+                    "pending": "đang kiểm tra",
+                    "unknown": "chưa có kết quả kiểm tra"
+                },
+                "failingChecks": "Không đạt: {names}"
+            },
+            "templatesPage": {
+                "title": "Mẫu Task",
+                "description": "Các mẫu Task dựng sẵn (phân loại lỗi, đánh giá hằng tuần, danh sách kiểm tra phát hành) với trạng thái, nhãn và task con đã được thiết lập."
+            },
+            "taskTitle": "Task"
         },
         "skillsPage": {
             "title": "Skills",
@@ -3559,7 +3614,19 @@
                         "config": "Tệp cấu hình",
                         "asset": "Tài nguyên"
                     }
-                }
+                },
+                "danger": {
+                    "title": "Vùng nguy hiểm",
+                    "cancel": "Hủy",
+                    "body": "Xóa một Skill là xóa vĩnh viễn. Các ràng buộc của nó cũng tự động bị xóa.",
+                    "confirm": "Xác nhận xóa",
+                    "delete": "Xóa Skill này",
+                    "failed": "Không xóa được"
+                },
+                "saveFailed": "Không lưu được",
+                "targetRequired": "Hãy chọn đối tượng trước.",
+                "bindFailed": "Không gắn được",
+                "unbindFailed": "Không gỡ được ràng buộc"
             },
             "tabs": {
                 "label": "Các mục của Skill",
@@ -3749,6 +3816,12 @@
                 "provenanceCatalogLong": "Được cài đặt từ danh mục với tên “{slug}”, phiên bản {version}.",
                 "provenanceCapturedLong": "Được soạn nháp từ một lượt chạy.",
                 "openRun": "Mở lượt chạy đó"
+            },
+            "skillTitle": "Skill",
+            "slashCommands": "Lệnh gạch chéo của Skill",
+            "templatesPage": {
+                "title": "Mẫu Skill",
+                "description": "Nội dung Skill dùng lại được (quy ước, tài liệu tham khảo, hướng dẫn phong cách) mà Agent của bạn có thể đưa vào qua ràng buộc."
             }
         },
         "templatesPage": {
@@ -4081,7 +4154,8 @@
                 "description": "Bản fork đầy đủ: sao chép siêu dữ liệu và các Ý tưởng chưa bị loại bỏ (ở trạng thái Đang chờ). Works KHÔNG được nhân bản, chúng vẫn được đính kèm vào Sứ mệnh gốc.",
                 "titleLabel": "Tiêu đề cho Sứ mệnh mới (không bắt buộc)",
                 "cancel": "Hủy",
-                "confirm": "Nhân bản Sứ mệnh"
+                "confirm": "Nhân bản Sứ mệnh",
+                "copyOf": "Bản sao của {title}"
             },
             "completeDialog": {
                 "title": "Hoàn thành Sứ mệnh này",
@@ -4125,7 +4199,8 @@
                     "tasks-filed": "Đã ghi các tác vụ vào App Works hoặc Repository Works của Sứ mệnh.",
                     "no-tasks": "Không có gì mới để ghi vào App Works hoặc Repository Works của Sứ mệnh.",
                     "spawned-and-tasks-filed": "Đã tạo Ý tưởng mới và ghi các tác vụ vào App Works hoặc Repository Works của Sứ mệnh."
-                }
+                },
+                "runNowStatus": "Chạy ngay: {status}"
             },
             "goals": {
                 "title": "Mục tiêu",
@@ -4194,6 +4269,13 @@
                 "neverRan": "Chưa từng chạy",
                 "viaStandingTasks": "Task định kỳ trên {name}",
                 "viaStandingTasksUnnamed": "Task định kỳ trên một Work đính kèm"
+            },
+            "agentsTab": {
+                "title": "Agent",
+                "newAgent": "Agent mới",
+                "pageTitle": "Agent: Sứ mệnh",
+                "subtitle": "Các Agent thuộc Sứ mệnh này.",
+                "empty": "Sứ mệnh này chưa có Agent nào."
             }
         },
         "ideasPage": {
@@ -4415,7 +4497,8 @@
                     "deleted": "Đã xóa Ý tưởng",
                     "actionError": "Không thực hiện được. Vui lòng thử lại."
                 }
-            }
+            },
+            "loadFailed": "Không tải được các Ý tưởng."
         },
         "header": {
             "welcome": "Chào mừng trở lại, {username}!",
@@ -13276,7 +13359,38 @@
                 "saveFailed": "Lưu thất bại.",
                 "removeLabel": "Xóa {login}"
             },
-            "enableFailed": "Không thể bật plugin"
+            "enableFailed": "Không thể bật plugin",
+            "composio": {
+                "connections": {
+                    "connected": "Đã kết nối",
+                    "connect": "Kết nối",
+                    "reconnect": "Kết nối lại",
+                    "title": "Kết nối Composio",
+                    "refresh": "Làm mới kết nối",
+                    "loading": "Đang tải bộ công cụ Composio…",
+                    "loadAccountsFailed": "Không tải được các tài khoản đã kết nối",
+                    "loadToolkitsFailed": "Không tải được bộ công cụ",
+                    "authConfigMissing": "Hãy nhập ID authConfig (ac_*) cho {toolkit} trước khi kết nối. Bạn có thể tạo ID này trong bảng điều khiển Composio.",
+                    "connectFailed": "Không bắt đầu được kết nối",
+                    "unsafeRedirect": "Composio trả về một URL chuyển hướng không an toàn. Đã hủy kết nối.",
+                    "empty": "Không nhận được bộ công cụ nào. Trước tiên hãy đặt khóa API Composio trong phần cài đặt plugin.",
+                    "authConfigLabel": "authConfigId cho {toolkit}",
+                    "waiting": "Đang chờ…"
+                },
+                "triggers": {
+                    "enabled": "Đã bật",
+                    "disabled": "Đã tắt",
+                    "title": "Trình kích hoạt Composio",
+                    "refresh": "Làm mới trình kích hoạt",
+                    "loading": "Đang tải trình kích hoạt Composio…",
+                    "loadFailed": "Không tải được trình kích hoạt",
+                    "deleteFailed": "Không xóa được trình kích hoạt",
+                    "empty": "Chưa có trình kích hoạt nào. Hãy tạo bằng <code>POST /api/plugins/composio/triggers</code>, giao diện cho phần này sẽ có sau.",
+                    "deliveries": "Lượt gửi: đã nhận {received}, bị từ chối {rejected}",
+                    "lastFired": "lần kích hoạt gần nhất: {date}",
+                    "delete": "Xóa trình kích hoạt {name}"
+                }
+            }
         },
         "templates": {
             "title": "Mẫu",
@@ -15037,6 +15151,24 @@
             "seeLicences": "Xem giấy phép",
             "opensInNewTab": "(mở trong thẻ mới)",
             "dismiss": "Đóng"
+        },
+        "adminPluginAllowlist": {
+            "package": "Gói",
+            "source": "Nguồn",
+            "saving": "Đang lưu…",
+            "enabled": "Đã bật",
+            "disabled": "Đã tắt",
+            "actions": "Thao tác",
+            "remove": "Xóa",
+            "title": "Danh sách plugin được phép",
+            "subtitle": "Các gói của bên thứ ba được phép cài đặt khi đang chạy (EW-693). Plugin của chính chúng tôi, <code>@ever-works/*</code>, luôn được phép và không có trong danh sách này.",
+            "addTitle": "Thêm gói",
+            "packageName": "Tên gói",
+            "versionRange": "Khoảng phiên bản",
+            "submit": "Thêm vào danh sách",
+            "required": "Cần có tên gói và khoảng phiên bản.",
+            "empty": "Danh sách còn trống. Hãy thêm một gói ở trên.",
+            "confirmRemove": "Xóa \"{name}\" khỏi danh sách plugin được phép?"
         }
     },
     "layout": {
@@ -15469,6 +15601,19 @@
             "descriptionTooLong": "Mô tả không được dài quá {max} ký tự.",
             "saveError": "Không thể lưu thay đổi. Hãy thử lại.",
             "discardConfirm": "Bỏ các thay đổi chưa lưu?"
+        },
+        "pagination": {
+            "emptyPage": "Không có kết quả nào trên trang này",
+            "previous": "Trước",
+            "next": "Tiếp theo",
+            "showing": "Đang hiển thị {from}-{to}"
+        },
+        "comingSoon": "Sắp ra mắt",
+        "soon": "Sắp ra mắt",
+        "promptChips": {
+            "pick": "Chọn loại",
+            "previous": "Hiện các lựa chọn trước",
+            "next": "Hiện các lựa chọn tiếp theo"
         }
     },
     "organizations": {

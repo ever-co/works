@@ -5,9 +5,10 @@ import { adminUsageAPI, type AdminUsageResponse } from '@/lib/api/budgets';
 import { formatPeriodMonth } from '@/lib/api/credits.shared';
 import { authAPI } from '@/lib/api';
 
-export const metadata: Metadata = {
-    title: 'Platform usage',
-};
+export async function generateMetadata(): Promise<Metadata> {
+    const t = await getTranslations('dashboard.adminUsage');
+    return { title: t('title') };
+}
 
 function formatCents(cents: number, currency = 'usd'): string {
     return new Intl.NumberFormat('en-US', {
