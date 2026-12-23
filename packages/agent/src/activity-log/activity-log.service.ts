@@ -97,7 +97,7 @@ export class ActivityLogService {
         }
 
         const event = analyticsActivityOf(activity);
-        this.analyticsDispatcher.track(event).catch((error) => {
+        this.analyticsDispatcher.track(event).catch((error: unknown) => {
             const message = error instanceof Error ? error.message : String(error);
             this.logger.warn(`Activity analytics dispatch failed: ${message}`);
         });
