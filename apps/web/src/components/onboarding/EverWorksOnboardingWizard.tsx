@@ -347,7 +347,7 @@ export function EverWorksOnboardingWizard({
                     </div>
                 )}
 
-                <div className="grid gap-0 md:grid-cols-[260px_1fr] min-h-[88dvh]">
+                <div className="grid grid-cols-1 gap-0 md:grid-cols-[260px_minmax(0,1fr)] min-h-[88dvh]">
                     {quickStart ? (
                         <QuickStartNav
                             catalog={catalog}
@@ -368,7 +368,7 @@ export function EverWorksOnboardingWizard({
                         />
                     )}
 
-                    <section className="flex flex-col">
+                    <section className="flex min-w-0 flex-col">
                         <div className="flex-1 overflow-y-auto px-8 pt-10 pb-6">
                             {quickStart ? (
                                 <CreateWorkStep
@@ -659,7 +659,7 @@ function SideNav({
                             </span>
                             <span
                                 className={cn(
-                                    'text-sm truncate transition-colors',
+                                    'min-w-0 text-sm transition-colors',
                                     isActive
                                         ? 'font-medium text-text dark:text-text-dark'
                                         : 'text-text-secondary dark:text-text-secondary-dark',

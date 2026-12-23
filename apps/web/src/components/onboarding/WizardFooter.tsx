@@ -44,7 +44,7 @@ export function WizardFooter({
     const t = useTranslations('onboarding.setup.footer');
 
     return (
-        <div className="flex items-center justify-between gap-3 px-8 py-3 border-t border-border dark:border-border-dark bg-surface-secondary dark:bg-surface-secondary-dark/30">
+        <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 px-4 sm:px-8 py-3 border-t border-border dark:border-border-dark bg-surface-secondary dark:bg-surface-secondary-dark/30">
             <div className="flex items-center gap-2">
                 <Button
                     variant="ghost"
@@ -69,10 +69,10 @@ export function WizardFooter({
                     </Button>
                 ) : null}
             </div>
-            <span className="text-xs text-text-muted dark:text-text-muted-dark tabular-nums">
+            <span className="order-first w-full text-center text-xs text-text-muted dark:text-text-muted-dark tabular-nums lg:order-none lg:w-auto">
                 {t('progress', { current: stepIndex + 1, total: totalSteps })}
             </span>
-            <div className="flex items-center gap-2">
+            <div className="ms-auto flex flex-wrap items-center justify-end gap-2 lg:ms-0">
                 {showSkip ? (
                     <Button variant="ghost" size="sm" onClick={onSkip}>
                         {skipLabel}
