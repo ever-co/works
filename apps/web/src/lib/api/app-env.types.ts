@@ -74,6 +74,7 @@ export const APP_ENV_PLAIN_ERROR_CODES = [
     'valueTooLarge',
     'controlCharacter',
     'patternMismatch',
+    'patternUnsupported',
     'generatedValueUseRotate',
     'neverRotateNotAcknowledged',
     'secureStorageUnavailable',

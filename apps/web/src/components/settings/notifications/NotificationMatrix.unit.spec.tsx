@@ -146,6 +146,13 @@ describe('NotificationMatrix', () => {
         vi.useRealTimers();
     });
 
+    it('keeps a long heading inside a narrow screen', () => {
+        render(<NotificationMatrix initialMatrix={matrix()} />);
+        const heading = screen.getByRole('heading', { level: 1 });
+        expect(heading).toHaveClass('break-words', 'max-sm:text-xl');
+        expect(heading.parentElement).toHaveClass('min-w-0');
+    });
+
     it('renders one switch per event and column with the existing accessible names', () => {
         render(<NotificationMatrix initialMatrix={matrix()} />);
         expect(

@@ -695,7 +695,7 @@ export function FleetNodeDrawer({
                                 </label>
                             ))}
                         </div>
-                        <div className="flex items-center gap-2">
+                        <div className="flex flex-wrap items-center gap-2">
                             <Button
                                 onClick={saveLimitCeiling}
                                 loading={isPending}
@@ -769,20 +769,22 @@ export function FleetNodeDrawer({
                                 ))
                             )}
                         </div>
-                        <div className="flex items-center gap-2">
-                            <Input
-                                value={draft}
-                                onChange={(event) => setDraft(event.target.value)}
-                                onKeyDown={(event) => {
-                                    if (event.key === 'Enter') {
-                                        event.preventDefault();
-                                        addTag();
-                                    }
-                                }}
-                                maxLength={MAX_TAG_LENGTH}
-                                placeholder={t('capabilities.placeholder')}
-                                data-testid="fleet-capability-input"
-                            />
+                        <div className="flex flex-wrap items-center gap-2">
+                            <div className="min-w-40 flex-1">
+                                <Input
+                                    value={draft}
+                                    onChange={(event) => setDraft(event.target.value)}
+                                    onKeyDown={(event) => {
+                                        if (event.key === 'Enter') {
+                                            event.preventDefault();
+                                            addTag();
+                                        }
+                                    }}
+                                    maxLength={MAX_TAG_LENGTH}
+                                    placeholder={t('capabilities.placeholder')}
+                                    data-testid="fleet-capability-input"
+                                />
+                            </div>
                             <Button
                                 variant="secondary"
                                 onClick={addTag}

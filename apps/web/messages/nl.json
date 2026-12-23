@@ -2830,6 +2830,15 @@
             "scopedSection": {
                 "addExisting": "Bestaande Taak toevoegen",
                 "newTask": "Nieuwe Taak",
+                "doneOfTotal": "<pair><strong>{done}</strong> / {total}</pair> klaar",
+                "openCount": "{count, plural, one {# open Taak} other {# open Taken}}",
+                "noneYet": "Nog geen Taken",
+                "allComplete": "Alle Taken voltooid",
+                "scopes": {
+                    "workId": "in dit Work",
+                    "missionId": "in deze Missie",
+                    "ideaId": "in dit Idee"
+                },
                 "assignTitle": "Een bestaande Taak toevoegen",
                 "assignSubtitle": "Kies een Taak uit je backlog in plaats van een nieuwe te maken.",
                 "assignSearchPlaceholder": "Taken zoeken…",
@@ -5347,6 +5356,12 @@
                     "worksUpdated": "Works bijgewerkt",
                     "worksSkipped": "Works overgeslagen",
                     "pluginsImported": "Plugins geïmporteerd",
+                    "agentsImported": "Agenten geïmporteerd",
+                    "agentsSkipped": "Agenten overgeslagen",
+                    "skillsImported": "Vaardigheden geïmporteerd",
+                    "skillsSkipped": "Vaardigheden overgeslagen",
+                    "tasksImported": "Taken geïmporteerd",
+                    "tasksSkipped": "Taken overgeslagen",
                     "warnings": "Waarschuwingen",
                     "errors": "Fouten"
                 },
@@ -6367,7 +6382,13 @@
                     "secretRefPlaceholder": "tenant-job-runtime:42a1b8de:trigger:v3",
                     "jsonLabel": "Referenties als JSON (alleen ter informatie)",
                     "jsonPlaceholder": "{\n    \"token\": \"...\"\n}",
-                    "jsonHelper": "Formulieren per provider op basis van een schema komen in een vervolgstap. Plak voorlopig de JSON-structuur uit providers.md als vrije referentie."
+                    "jsonHelper": "Formulieren per provider op basis van een schema komen in een vervolgstap. Plak voorlopig de JSON-structuur uit providers.md als vrije referentie.",
+                    "noTenantCredentialsTitle": "Geen referenties van de tenant",
+                    "noTenantCredentialsDescription": "Alleen de operator stelt deze provider in: hij accepteert geen referenties van een tenant.",
+                    "noSchema": "Er zijn geen referentievelden bekend voor de provider <code>{provider}</code>. Mogelijk kan alleen de operator hem instellen.",
+                    "required": "verplicht",
+                    "revealSecret": "Geheim tonen",
+                    "hideSecret": "Geheim verbergen"
                 },
                 "trigger": {
                     "banner": {
@@ -6384,6 +6405,53 @@
                         "projectRefHelper": "Projectreferentie van Trigger.dev (bijv. proj_abc123). Vereist voor BYO / Overschrijven.",
                         "apiUrlLabel": "API-URL (alleen zelf gehost)",
                         "apiUrlHelper": "Overschrijf het API-eindpunt van Trigger.dev voor een zelf gehoste instantie. Laat leeg om https://api.trigger.dev te gebruiken."
+                    }
+                },
+                "bullmq": {
+                    "fields": {
+                        "redisUrlLabel": "Redis URL",
+                        "redisUrlHelper": "Redis-verbindingsreeks voor BullMQ. Vereist voor BYO / Overschrijven.",
+                        "queuePrefixLabel": "Voorvoegsel van de wachtrijen",
+                        "queuePrefixHelper": "Voorvoegsel van de Redis-sleutels dat de wachtrijen van deze tenant gescheiden houdt. Laat leeg om een standaardwaarde te gebruiken die van de tenant is afgeleid."
+                    }
+                },
+                "pgboss": {
+                    "fields": {
+                        "connectionStringLabel": "Postgres-verbindingsreeks",
+                        "connectionStringHelper": "Verbindingsreeks van pg-boss. Vereist voor BYO / Overschrijven.",
+                        "schemaLabel": "pg-boss-schema",
+                        "schemaHelper": "Postgres-schema dat de wachtrijen van deze tenant gescheiden houdt. Laat leeg om het standaardschema van de instantie te gebruiken."
+                    }
+                },
+                "temporal": {
+                    "fields": {
+                        "namespaceLabel": "Temporal namespace",
+                        "namespaceHelper": "Temporal-namespace van deze tenant: elke tenant heeft een eigen.",
+                        "addressLabel": "Temporal-adres",
+                        "addressHelper": "gRPC-endpoint van het Temporal-cluster van de tenant.",
+                        "tlsCertLabel": "TLS-clientcertificaat (PEM)",
+                        "tlsCertHelper": "mTLS-clientcertificaat om verbinding te maken met het cluster van de tenant. Plak het hele PEM-blok.",
+                        "tlsKeyLabel": "TLS-clientsleutel (PEM)",
+                        "tlsKeyHelper": "mTLS-clientsleutel die bij het certificaat hierboven hoort."
+                    }
+                },
+                "inngest": {
+                    "fields": {
+                        "eventKeyLabel": "Inngest event key",
+                        "eventKeyHelper": "Publiceert events in het Inngest-project van de tenant. Alleen voor gehoste Inngest.",
+                        "signingKeyLabel": "Inngest signing key",
+                        "signingKeyHelper": "Controleert de webhookverzoeken die Inngest stuurt. Alleen voor gehoste Inngest."
+                    }
+                },
+                "node": {
+                    "providerName": "Fleet-nodes",
+                    "fields": {
+                        "apiUrlLabel": "API-URL van het platform",
+                        "apiUrlHelper": "Adres waar de nodes werk ophalen, bijvoorbeeld https://api.ever.works. Nodes maken alleen uitgaande verbindingen: er wordt geen poort op de machine geopend.",
+                        "leaseTtlSecondsLabel": "Reserveringsduur (seconden)",
+                        "leaseTtlSecondsHelper": "Hoelang een node een job vasthoudt voordat hij zijn reservering moet verlengen. Stopt een node midden in een job, dan wordt de job na deze tijd opnieuw aangeboden.",
+                        "requiredCapabilitiesLabel": "Verplichte mogelijkheidstags",
+                        "requiredCapabilitiesHelper": "Door komma's gescheiden tags die een node moet hebben om dit werk op te pakken, bijvoorbeeld workspace,git. Laat leeg om elke geregistreerde node toe te laten."
                     }
                 },
                 "actions": {
@@ -11463,6 +11531,7 @@
                     "tooShort": "Moet minstens {min} tekens lang zijn.",
                     "tooLong": "Mag maximaal {max} tekens lang zijn.",
                     "patternMismatch": "Dat komt niet overeen met het patroon dat deze app vraagt.",
+                    "patternUnsupported": "Het patroon dat deze app vraagt, kan niet worden gebruikt om de waarde te controleren. Vereenvoudig het patroon in de App-spec.",
                     "generatedValueUseRotate": "Deze waarde wordt gegenereerd. Roteer hem om hem te vervangen.",
                     "neverRotateNotAcknowledged": "Volgens deze app mag deze waarde nooit veranderen. Bevestig dat je dit begrijpt voordat je roteert.",
                     "rotateConfirmationMismatch": "De naam die je hebt getypt komt niet overeen met de naam van deze waarde.",
@@ -14064,6 +14133,55 @@
             "project": "Project",
             "default": "Work"
         },
+        "mergePolicyCard": {
+            "workTitle": "Mergebeleid",
+            "workSubtitle": "Bepaalt of agents de pull requests die ze voor dit Work openen, mogen samenvoegen, en onder welke voorwaarden. Elk veld neemt de waarde van de organisatie over, tenzij dit Work zelf iets instelt.",
+            "origin": {
+                "here": "Hier ingesteld",
+                "default": "Platformstandaard",
+                "tenant": "Overgenomen van tenant",
+                "organization": "Overgenomen van organisatie",
+                "work": "Overgenomen van Work",
+                "agent": "Overgenomen van agent"
+            },
+            "reset": "Terugzetten naar overgenomen waarde",
+            "fields": {
+                "allowAgentMerge": {
+                    "label": "Agents mogen pull requests samenvoegen",
+                    "hint": "Een pull request openen is een aparte bevoegdheid van de agent. Deze instelling gaat over het samenvoegen."
+                },
+                "requireGreenGate": {
+                    "label": "Geslaagde kwaliteitspoort vereisen",
+                    "hint": "Alle acceptatiecontroles van de run moeten slagen voordat een agent mag samenvoegen."
+                },
+                "requireHumanApproval": {
+                    "label": "Goedkeuring door een persoon vereisen",
+                    "hint": "Dat een agent zijn eigen werk afrondt, is geen goedkeuring. Laat dit aan staan zodat er een persoon betrokken blijft."
+                },
+                "allowedMergeMethods": {
+                    "label": "Toegestane mergemethoden",
+                    "hint": "Als er geen is geselecteerd, wordt elke samenvoeging door agents geweigerd."
+                },
+                "protectedBranches": {
+                    "label": "Beschermde branches",
+                    "hint": "Eén per regel. Agents mogen nooit in deze branches samenvoegen (hoofdletters en kleine letters maken geen verschil)."
+                }
+            },
+            "summary": {
+                "loading": "Het geldende beleid wordt geladen…",
+                "notAllowed": "Agents mogen hier pull requests openen, maar niet samenvoegen.",
+                "noMethod": "Er is geen mergemethode toegestaan, dus agents kunnen hier niet samenvoegen.",
+                "always": "Agents mogen samenvoegen met {methods}.",
+                "afterGate": "Agents mogen samenvoegen met {methods} als de kwaliteitspoort is geslaagd.",
+                "afterApproval": "Agents mogen samenvoegen met {methods} als een persoon goedkeuring heeft gegeven.",
+                "afterGateAndApproval": "Agents mogen samenvoegen met {methods} als de kwaliteitspoort is geslaagd en een persoon goedkeuring heeft gegeven."
+            },
+            "saveBranches": "Branches opslaan",
+            "errors": {
+                "loadFailed": "Kon het geldende mergebeleid niet laden.",
+                "saveFailed": "Kon het mergebeleid niet opslaan."
+            }
+        },
         "meetingsPage": {
             "title": "Vergaderingen",
             "subtitle": "Alle vergaderingen die het platform heeft vastgelegd, nieuwste eerst. Voeg een transcript toe en het wordt samengevat, onthouden en in je activiteitenfeed geplaatst.",
@@ -16484,7 +16602,21 @@
                     "warn": "Waarschuwing",
                     "info": "Opmerking"
                 },
-                "since": "begonnen {time}"
+                "since": "begonnen {time}",
+                "actions": {
+                    "open": "Openen",
+                    "answer": "Beantwoorden",
+                    "showCommand": "Opdracht tonen",
+                    "changeLimits": "Limieten wijzigen",
+                    "clearLimit": "Limiet nu wissen",
+                    "clearLimits": "Limieten nu wissen",
+                    "start": "Starten",
+                    "cancelRun": "Workflowuitvoering annuleren…",
+                    "powerOn": "Inschakelen…",
+                    "powerOff": "Uitschakelen…",
+                    "destroy": "Vernietigen…",
+                    "remove": "Verwijderen…"
+                }
             },
             "computers": {
                 "heading": "Computers",
@@ -17125,6 +17257,11 @@
                 "output": "uitvoer",
                 "fullOutput": "Volledige uitvoer openen",
                 "truncated": "het middelste deel staat op de computer"
+            },
+            "neverRuns": {
+                "consent-missing": "WORDT NOOIT UITGEVOERD · machinebeheer is niet ingeschakeld: voer `ever-works-node start --manage` uit op {computer}",
+                "node-removed": "WORDT NOOIT UITGEVOERD · computer verwijderd: verplaats het schema naar een andere computer",
+                "node-unsupported": "WORDT NOOIT UITGEVOERD · werk de node op {computer} bij"
             }
         },
         "commands": {
