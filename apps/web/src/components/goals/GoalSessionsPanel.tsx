@@ -1,6 +1,6 @@
 'use client';
 
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import type { GoalSession } from '@/lib/api/goals';
 import { formatCents, formatDuration } from './goal-loop-ui';
@@ -29,6 +29,7 @@ function isKnownRunStatus(status: string): status is KnownRunStatus {
 
 export function GoalSessionsPanel({ sessions }: { sessions: GoalSession[] }) {
     const t = useTranslations('dashboard.goalDetail.sessions');
+    const locale = useLocale();
     const dateTimeText = useDateTimeText();
     const runStatusLabel = (status: string | null) => {
         if (!status) return '—';
@@ -89,7 +90,7 @@ export function GoalSessionsPanel({ sessions }: { sessions: GoalSession[] }) {
                                 {formatDuration(session.durationMs)}
                             </td>
                             <td className="px-3 py-2 tabular-nums">
-                                {formatCents(session.costCents)}
+                                {formatCents(session.costCents, locale)}
                             </td>
                         </tr>
                     ))}
