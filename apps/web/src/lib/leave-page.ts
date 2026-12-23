@@ -42,17 +42,19 @@ function onOtherLink(href: string, callback: () => void): () => void {
 /**
  * Opens an address as a new document, after the saves made on this page.
  *
- * Whoever goes to another page during the wait stays there. The answer says whether the address opens.
+ * Whoever goes to another page during the wait stays there. The answer says whether the address opens,
+ * and comes at once after a click on another link, so that a further click on the first one counts.
  * The click counts by itself, because the browser shows the address of the other page only later. A
  * page change alone does not say who made it: a save that is done may open a page of its own.
  */
 export async function openDocument(href: string): Promise<boolean> {
     const { pathname } = window.location;
-    let hasChosenOtherLink = false;
-    const stopListening = onOtherLink(href, () => {
-        hasChosenOtherLink = true;
+    let stopListening = () => {};
+    const otherLink = new Promise<boolean>((resolve) => {
+        stopListening = onOtherLink(href, () => resolve(true));
     });
-    await waitForEarlierActions();
+    const endOfWait = waitForEarlierActions().then(() => false);
+    const hasChosenOtherLink = await Promise.race([otherLink, endOfWait]);
     stopListening();
     const isOnOtherPage = window.location.pathname !== pathname;
     if (hasChosenOtherLink || isOnOtherPage) return false;

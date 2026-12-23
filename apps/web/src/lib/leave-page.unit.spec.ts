@@ -96,9 +96,24 @@ describe('openDocument', () => {
         const opening = openDocument(TASK);
         clickLink('/settings');
 
-        answer();
         await expect(opening).resolves.toBe(false);
+        answer();
+        await Promise.resolve();
         expect(location.assign).not.toHaveBeenCalled();
+    });
+
+    it('opens the address chosen last when the person comes back to the first one', async () => {
+        const OTHER_TASK = '/org/other/tasks/2';
+        const first = openDocument(TASK);
+        clickLink(OTHER_TASK);
+        const second = openDocument(OTHER_TASK);
+        await expect(first).resolves.toBe(false);
+        clickLink(TASK);
+        const third = openDocument(TASK);
+
+        answer();
+        await expect(Promise.all([second, third])).resolves.toEqual([false, true]);
+        expect(location.assign.mock.calls).toEqual([[TASK]]);
     });
 
     it('goes on after a download, which a save may start by itself, or a jump on the page', async () => {
