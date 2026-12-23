@@ -21,6 +21,7 @@ import { toast } from 'sonner';
 import { DEFAULT_AI_PROVIDER } from '@/lib/constants';
 import { useLocalStorage } from '@/lib/hooks/use-local-storage';
 import { applyBrowserWorkspaceScope } from '@/lib/api/browser-api';
+import { createChatConversation } from '@/lib/api/chat-conversation.client';
 import {
     toUserMessage,
     useWaitingMessages,
@@ -33,7 +34,6 @@ import type { ConversationContextType } from '@ever-works/contracts';
 import {
     listConversations,
     getConversation,
-    createConversation,
     deleteConversation,
     updateConversationModel,
 } from '@/app/actions/dashboard/conversations';
@@ -511,11 +511,11 @@ export function ChatProvider({ children }: { children: React.ReactNode }) {
             // The seed becomes the new thread's own pin, stamped on the
             // row at creation so it survives a reload on any device.
             const modelPin = selectedModelRef.current;
-            startRef.current ??= createConversation(
-                selectedProviderRef.current,
+            startRef.current ??= createChatConversation({
+                providerId: selectedProviderRef.current,
                 title,
-                modelPin ?? undefined,
-            )
+                model: modelPin ?? undefined,
+            })
                 .then((conv) => {
                     const openedAnother = conversationIdRef.current !== null;
                     if (openedAnother) return;
