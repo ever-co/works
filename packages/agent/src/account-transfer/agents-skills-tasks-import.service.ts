@@ -112,6 +112,11 @@ function scopedSkillWarning(slug: string, ownerType: string): string {
     return `${slug}: not imported, it belonged to ${owner} and only account Skills are imported`;
 }
 
+/** An export names a Skill's files without their content: only the account that uploaded a file gets it back. */
+function skillFileNotInExportWarning(skillSlug: string, filename: string): string {
+    return `${skillSlug}: file "${filename}" not restored, an export carries the file's name but not its content. Upload the file to the Skill again.`;
+}
+
 export interface AgentsSkillsTasksImportSummary {
     agents: { imported: number; skipped: number; errors: string[] };
     skills: { imported: number; skipped: number; errors: string[] };
@@ -333,7 +338,7 @@ export class AgentsSkillsTasksImportService {
                 const owned = await this.userUploads.findOwnedByUser(file.uploadId, userId);
                 if (!owned) {
                     summary.skills.errors.push(
-                        `${skillSlug}: file "${file.filename}" not restored — upload ${file.uploadId.slice(0, 12)}… is not present in this account.`,
+                        skillFileNotInExportWarning(skillSlug, file.filename),
                     );
                     continue;
                 }

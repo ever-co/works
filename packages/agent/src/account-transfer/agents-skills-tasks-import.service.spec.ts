@@ -361,7 +361,9 @@ describe('AgentsSkillsTasksImportService — skill invocationSlug + files round-
             'u1',
             expect.objectContaining({ skillId: 'sk-new', filename: 'owned.md' }),
         );
-        expect(summary.skills.errors[0]).toContain('"foreign.md" not restored');
+        expect(summary.skills.errors).toEqual([
+            'cron: file "foreign.md" not restored, an export carries the file\'s name but not its content. Upload the file to the Skill again.',
+        ]);
     });
 
     it('reports (not throws) when file restore is unavailable in this runtime', async () => {
