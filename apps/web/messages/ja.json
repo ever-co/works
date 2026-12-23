@@ -5347,6 +5347,12 @@
                     "worksUpdated": "Works が更新されました",
                     "worksSkipped": "Works がスキップされました",
                     "pluginsImported": "プラグインがインポートされました",
+                    "agentsImported": "エージェントがインポートされました",
+                    "agentsSkipped": "エージェントがスキップされました",
+                    "skillsImported": "スキルがインポートされました",
+                    "skillsSkipped": "スキルがスキップされました",
+                    "tasksImported": "タスクがインポートされました",
+                    "tasksSkipped": "タスクがスキップされました",
                     "warnings": "警告",
                     "errors": "エラー"
                 },

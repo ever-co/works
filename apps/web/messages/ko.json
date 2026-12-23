@@ -5347,6 +5347,12 @@
                     "worksUpdated": "Works 업데이트됨",
                     "worksSkipped": "Works 건너뜀",
                     "pluginsImported": "플러그인 가져와짐",
+                    "agentsImported": "에이전트 가져와짐",
+                    "agentsSkipped": "에이전트 건너뜀",
+                    "skillsImported": "기술 가져와짐",
+                    "skillsSkipped": "기술 건너뜀",
+                    "tasksImported": "작업 가져와짐",
+                    "tasksSkipped": "작업 건너뜀",
                     "warnings": "경고",
                     "errors": "오류"
                 },

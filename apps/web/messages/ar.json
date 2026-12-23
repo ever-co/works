@@ -5588,6 +5588,12 @@
                     "worksUpdated": "الـ Works المُحدثة",
                     "worksSkipped": "الـ Works المُتجاهلة",
                     "pluginsImported": "الإضافات المستوردة",
+                    "agentsImported": "الوكلاء المستوردون",
+                    "agentsSkipped": "الوكلاء المُتجاهَلون",
+                    "skillsImported": "المهارات المستوردة",
+                    "skillsSkipped": "المهارات المُتجاهلة",
+                    "tasksImported": "المهام المستوردة",
+                    "tasksSkipped": "المهام المُتجاهلة",
                     "warnings": "التحذيرات",
                     "errors": "الأخطاء"
                 },

@@ -5347,6 +5347,12 @@
                     "worksUpdated": "Works अपडेट किए गए",
                     "worksSkipped": "Works छोड़ दिए गए",
                     "pluginsImported": "प्लगइन आयात किए गए",
+                    "agentsImported": "एजेंट आयात किए गए",
+                    "agentsSkipped": "एजेंट छोड़ दिए गए",
+                    "skillsImported": "कौशल आयात किए गए",
+                    "skillsSkipped": "कौशल छोड़ दिए गए",
+                    "tasksImported": "टास्क आयात किए गए",
+                    "tasksSkipped": "टास्क छोड़ दिए गए",
                     "warnings": "चेतावनियाँ",
                     "errors": "त्रुटियाँ"
                 },

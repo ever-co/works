@@ -5347,6 +5347,12 @@
                     "worksUpdated": "Works ที่อัปเดต",
                     "worksSkipped": "Works ที่ข้าม",
                     "pluginsImported": "พลักอินที่นำเข้า",
+                    "agentsImported": "เอเจนต์ที่นำเข้า",
+                    "agentsSkipped": "เอเจนต์ที่ข้าม",
+                    "skillsImported": "ทักษะที่นำเข้า",
+                    "skillsSkipped": "ทักษะที่ข้าม",
+                    "tasksImported": "งานที่นำเข้า",
+                    "tasksSkipped": "งานที่ข้าม",
                     "warnings": "คำเตือน",
                     "errors": "ข้อผิดพลาด"
                 },

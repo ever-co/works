@@ -5919,6 +5919,12 @@
                     "worksUpdated": "Works updated",
                     "worksSkipped": "Works skipped",
                     "pluginsImported": "Plugins imported",
+                    "agentsImported": "Agents imported",
+                    "agentsSkipped": "Agents skipped",
+                    "skillsImported": "Skills imported",
+                    "skillsSkipped": "Skills skipped",
+                    "tasksImported": "Tasks imported",
+                    "tasksSkipped": "Tasks skipped",
                     "warnings": "Warnings",
                     "errors": "Errors"
                 },
