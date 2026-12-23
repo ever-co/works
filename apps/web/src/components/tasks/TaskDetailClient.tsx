@@ -97,6 +97,21 @@ const NEXT_STATUS: Record<TaskStatus, TaskStatus[]> = {
     cancelled: ['backlog', 'todo'],
 };
 
+/** A title this long still fits on one line of 17rem. */
+const SHORT_TITLE_LENGTH = 24;
+
+/**
+ * The room a title keeps before the buttons beside it move to the next line. A short one needs
+ * less, so the long button names of German or French still fit next to it. A long one would
+ * stand in a narrow column of four lines there.
+ */
+function titleRoom(title: string): string {
+    if (title.length <= SHORT_TITLE_LENGTH) {
+        return 'flex-[999_1_17rem]';
+    }
+    return 'flex-[999_1_22rem]';
+}
+
 /**
  * Agents/Skills/Tasks PR #1017 — Phase 13.3 client.
  *
@@ -407,11 +422,16 @@ export function TaskDetailClient({
                         <div className="text-[11px] font-mono text-text-muted mb-1.5">
                             {task.slug}
                         </div>
-                        {/* The title keeps 22rem, so buttons without room beside it take the next line.
+                        {/* Buttons without room beside the title take the next line.
                             They fill that line, but beside the title nearly all free room is the
                             title's (999 to 1), so they stay at the end. */}
                         <div className="flex flex-wrap items-start justify-between gap-3">
-                            <h1 className="min-w-0 flex-[999_1_22rem] text-2xl font-semibold leading-tight text-text dark:text-text-dark">
+                            <h1
+                                className={cn(
+                                    'min-w-0 text-2xl font-semibold leading-tight text-text dark:text-text-dark',
+                                    titleRoom(task.title),
+                                )}
+                            >
                                 {task.title}
                             </h1>
                             <div className="relative flex grow flex-wrap items-center gap-1.5">

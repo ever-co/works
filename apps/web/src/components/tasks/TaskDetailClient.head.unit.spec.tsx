@@ -51,27 +51,31 @@ vi.mock('./WorkSelect', () => ({ WorkSelect: () => null }));
 
 import { TaskDetailClient } from './TaskDetailClient';
 
+function renderTask(title: string) {
+    return render(
+        <TaskDetailClient
+            task={
+                {
+                    id: 't1',
+                    slug: 'T-1',
+                    title,
+                    status: 'todo',
+                    priority: 'p3',
+                    description: '',
+                    labels: [],
+                    workId: null,
+                    createdAt: '2026-11-11T09:00:00.000Z',
+                    updatedAt: '2026-11-11T09:00:00.000Z',
+                } as never
+            }
+            initialChat={[]}
+        />,
+    );
+}
+
 describe('TaskDetailClient — the head on a narrow page', () => {
     it('moves the buttons below the title when both do not fit on one line', () => {
-        render(
-            <TaskDetailClient
-                task={
-                    {
-                        id: 't1',
-                        slug: 'T-1',
-                        title: 'Compare three soil mixes',
-                        status: 'todo',
-                        priority: 'p3',
-                        description: '',
-                        labels: [],
-                        workId: null,
-                        createdAt: '2026-11-11T09:00:00.000Z',
-                        updatedAt: '2026-11-11T09:00:00.000Z',
-                    } as never
-                }
-                initialChat={[]}
-            />,
-        );
+        renderTask('Compare three soil mixes for the balcony guides');
         const title = screen.getByRole('heading', { level: 1 });
         const buttons = screen.getByRole('button', { name: 'Run' }).parentElement;
         expect(title.parentElement).toHaveClass('flex-wrap');
@@ -79,5 +83,11 @@ describe('TaskDetailClient — the head on a narrow page', () => {
         expect(buttons).toHaveClass('relative', 'grow', 'flex-wrap');
         expect(buttons).not.toHaveClass('shrink-0');
         expect(title.closest('.wrap-break-word')).not.toBeNull();
+    });
+
+    it('lets a short title share its line with long button names', () => {
+        renderTask('Compare three soil mixes');
+        const title = screen.getByRole('heading', { level: 1 });
+        expect(title).toHaveClass('min-w-0', 'flex-[999_1_17rem]');
     });
 });
