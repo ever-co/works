@@ -50,6 +50,16 @@ Every template receives these branding variables from the `getBrandingContext()`
 | `platformWebsite` | `string` | Platform marketing website URL        |
 | `currentYear`     | `number` | Current year for copyright notice     |
 
+Every template also receives its sentences, finished in the language of the email:
+
+| Variable | Type                     | Description                                                            |
+| -------- | ------------------------ | ---------------------------------------------------------------------- |
+| `text`   | `Record<string, string>` | The sentences, with every value in them HTML-escaped, and `text.title` |
+| `lang`   | `string`                 | The language, one of the 21 of the web app                             |
+| `rtl`    | `boolean`                | `true` in Arabic and Hebrew                                            |
+
+Which language an email is written in: [Languages](./mail.md#languages).
+
 ## Template Details
 
 ### 1. Signup Confirmation (`signup-confirmation.hbs`)
@@ -68,11 +78,10 @@ Sent when a new user registers. Contains an email verification link.
 
 ```handlebars
 <h2 class='title'>
-	Welcome to
-	{{appName}}{{#if firstName}}, {{firstName}}{{/if}}
+	{{{text.heading}}}
 </h2>
 <a href='{{confirmationUrl}}' class='button'>
-	Confirm Email Address
+	{{{text.button}}}
 </a>
 ```
 
@@ -94,10 +103,9 @@ Sent when a user requests a password reset. Contains a time-limited reset link.
 **Handlebars Usage:**
 
 ```handlebars
-{{#if firstName}}Hi {{firstName}}, we{{else}}We{{/if}}
-received a request to reset the password for your
-{{appName}}
-account.
+<p class='subtitle'>
+	{{{text.intro}}}
+</p>
 ```
 
 ### 3. Password Changed (`password-changed.hbs`)
@@ -119,9 +127,9 @@ Security notification sent after a successful password change. Includes device a
 **Conditional Rendering:**
 
 ```handlebars
-<strong>Device:</strong>
+<strong>{{{text.deviceLabel}}}</strong>
 {{device}}{{#if browser}}<br />
-	<strong>Browser:</strong>
+	<strong>{{{text.browserLabel}}}</strong>
 	{{browser}}{{/if}}
 ```
 
@@ -199,29 +207,29 @@ Sent when a user is invited to collaborate on a work.
 
 The template displays an info box with a table layout showing work name, assigned role (with a styled badge), and inviter name.
 
-## Handlebars Patterns Used
+## Sentences
 
-### Conditional Greetings
+The templates hold the layout. The sentences are in `apps/api/src/templates/texts/<locale>.json`, with one section per template:
 
-Templates that greet the user by `firstName` wrap the greeting in `{{#if firstName}}...{{else}}...{{/if}}`, for example:
-
-```handlebars
-{{#if firstName}}{{firstName}}, your{{else}}Your{{/if}}
+```json
+"password-changed": {
+	"subject": "Your {appName} password has been changed",
+	"intro": "{firstName}, your {appName} password has been changed successfully.",
+	"introNoName": "Your {appName} password has been changed successfully.",
+	"copyright": "© {currentYear} {companyOwner} All rights reserved."
+}
 ```
 
-### Branding Footer
-
-Every template's footer carries `{{currentYear}}` and `{{companyOwner}}`. Most end with:
-
-```handlebars
-© {{currentYear}} {{companyOwner}} All rights reserved.
-```
+- `subject` is the subject line. It is also the page title, unless the section has a `title`.
+- `{appName}` and the other names in braces are filled with the values of the email. A value that is missing stops the send.
+- A sentence whose key ends in `NoName` takes the place of its twin when the person has no name.
+- `roles`, `defaults`, `budget-alert-states` and `trial-ending` are not emails. They hold the names and states the code puts into one.
 
 ## Customizing Templates
 
 To customize email templates:
 
-1. Edit the `.hbs` file in `apps/api/src/templates/`
+1. Edit the `.hbs` file in `apps/api/src/templates/` for the layout, and the files in `apps/api/src/templates/texts/` for the words. `en.json` holds the English ones; a test fails when another language misses a sentence or a value
 2. Maintain all existing context variables (removing a used variable will show `undefined`)
 3. Keep the responsive layout (`max-width: 600px` container)
 4. Use inline CSS styles (many email clients strip `<style>` tags from the body)
@@ -234,6 +242,7 @@ To customize email templates:
 3. Add an `@OnEvent` handler in `MailService`
 4. Emit the event from the relevant service using `EventEmitter2`
 5. Add the template name to `KNOWN_EMAIL_TEMPLATES` in `apps/api/src/mail/templates.ts`: a test fails when a `.hbs` file and that list disagree
+6. Add the template name to `TRANSLATED_EMAIL_TEMPLATES` in `apps/api/src/mail/email-texts.ts`, and its sentences to every file in `apps/api/src/templates/texts/`
 
 ```typescript
 // 1. Define the event
@@ -247,15 +256,16 @@ export class MyCustomEvent extends BaseUserEvent {
 // 2. Handle in MailService
 @OnEvent(MyCustomEvent.EVENT_NAME)
 async sendCustomEmail(data: MyCustomEvent): Promise<void> {
+    const locale = pickEmailLocale(data.user.locale);
+    const written = this.writtenIn('my-custom-template', locale, {
+        firstName: data.user.username,
+        customUrl: data.customUrl,
+    });
     await this.mailerService.sendMail({
         to: data.user.email,
-        subject: 'Custom Subject',
+        subject: written.subject,
         template: 'my-custom-template',
-        context: {
-            ...this.getBrandingContext(),
-            firstName: data.user.username,
-            customUrl: data.customUrl,
-        },
+        context: written.context,
     });
 }
 ```
@@ -276,6 +286,8 @@ The active provider is selected via `MAILER_PROVIDER` and the sender address via
 | File                                            | Purpose                                |
 | ----------------------------------------------- | -------------------------------------- |
 | `apps/api/src/templates/*.hbs`                  | Handlebars email templates             |
+| `apps/api/src/templates/texts/*.json`           | The sentences, one file per language   |
+| `apps/api/src/mail/email-texts.ts`              | Fills the sentences of an email        |
 | `apps/api/src/mail/mail.service.ts`             | Event listeners and template rendering |
 | `apps/api/src/events/index.ts`                  | Event class definitions                |
 | `apps/api/src/mail/providers/mailer.service.ts` | Mail transport abstraction             |
