@@ -21,6 +21,10 @@ import { createHash, randomBytes } from 'crypto';
 function hashToken(token: string): string {
     return createHash('sha256').update(token, 'utf8').digest('hex');
 }
+
+/** How long a password reset link and a sign-in link stay valid; the e-mails say it too. */
+const PASSWORD_RESET_MINUTES = 60;
+const MAGIC_LINK_MINUTES = 15;
 import { AuthProvider, config } from '../../config/constants';
 import { getBcryptCost } from '../providers/bcrypt-cost';
 import { User } from '@ever-works/agent/entities';
@@ -541,7 +545,14 @@ export class AuthService {
         return { message: AuthService.RESEND_VERIFICATION_MESSAGE };
     }
 
-    async forgotPassword(forgotPasswordDto: ForgotPasswordDto) {
+    /**
+     * `requestLocale`: the language of the page the request came from. It only chooses
+     * the language of the e-mail when the person has none stored; nothing is written.
+     */
+    async forgotPassword(
+        forgotPasswordDto: ForgotPasswordDto,
+        requestLocale: EmailLocale | null = null,
+    ) {
         // H-03: do the same expensive work on BOTH branches before any
         // branch-specific behaviour so wall-clock time can't distinguish
         // a registered user from an unknown email. We need the bcrypt on
@@ -558,7 +569,7 @@ export class AuthService {
 
         const resetToken = randomBytes(32).toString('hex');
         const expires = new Date();
-        expires.setHours(expires.getHours() + 1); // 1 hour expiry
+        expires.setMinutes(expires.getMinutes() + PASSWORD_RESET_MINUTES);
 
         // H-01: persist sha256(token), email the raw token. See sendVerificationEmail above.
         await this.userRepository.update(user.id, {
@@ -587,7 +598,14 @@ export class AuthService {
         // Emit event to send reset email — the token travels via the email link only.
         this.eventEmitter.emit(
             UserForgotPasswordEvent.EVENT_NAME,
-            new UserForgotPasswordEvent(user, resetToken, callbackUrl, '1 hour'),
+            new UserForgotPasswordEvent(
+                user,
+                resetToken,
+                callbackUrl,
+                '1 hour',
+                PASSWORD_RESET_MINUTES,
+                requestLocale,
+            ),
         );
 
         return {
@@ -648,7 +666,10 @@ export class AuthService {
      *  - The DB stores sha256(token), not the token itself.
      *  - 15-minute TTL matches industry norms for magic-link auth.
      */
-    async requestMagicLink(dto: RequestMagicLinkDto): Promise<{ message: string }> {
+    async requestMagicLink(
+        dto: RequestMagicLinkDto,
+        requestLocale: EmailLocale | null = null,
+    ): Promise<{ message: string }> {
         // Run the same expensive hash on both branches so wall-clock
         // doesn't distinguish "user exists" from "user doesn't exist".
         await this.randomHashedPassword().catch(() => undefined);
@@ -662,7 +683,7 @@ export class AuthService {
 
         const rawToken = randomBytes(32).toString('hex');
         const expires = new Date();
-        expires.setMinutes(expires.getMinutes() + 15); // 15-minute TTL
+        expires.setMinutes(expires.getMinutes() + MAGIC_LINK_MINUTES);
 
         await this.userRepository.update(user.id, {
             magicLinkToken: hashToken(rawToken),
@@ -686,7 +707,14 @@ export class AuthService {
 
         this.eventEmitter.emit(
             UserMagicLinkRequestedEvent.EVENT_NAME,
-            new UserMagicLinkRequestedEvent(user, rawToken, magicLinkUrl, '15 minutes'),
+            new UserMagicLinkRequestedEvent(
+                user,
+                rawToken,
+                magicLinkUrl,
+                '15 minutes',
+                MAGIC_LINK_MINUTES,
+                requestLocale,
+            ),
         );
 
         return {

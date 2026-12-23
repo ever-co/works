@@ -707,8 +707,8 @@ export class AuthController {
     @HttpCode(HttpStatus.OK)
     @ApiOperation({ summary: 'Forgot password', description: 'Request a password reset email' })
     @ApiResponse({ status: 200, description: 'Password reset email sent if email exists' })
-    async forgotPassword(@Body() forgotPasswordDto: ForgotPasswordDto) {
-        return this.authService.forgotPassword(forgotPasswordDto);
+    async forgotPassword(@Body() forgotPasswordDto: ForgotPasswordDto, @Request() req?) {
+        return this.authService.forgotPassword(forgotPasswordDto, readRequestLocale(req?.headers));
     }
 
     @Public()
@@ -797,8 +797,8 @@ export class AuthController {
             'Generates a one-time login link and emails it to the supplied address. Response is identical regardless of whether the email exists.',
     })
     @ApiResponse({ status: 200, description: 'Issuance accepted' })
-    async requestMagicLink(@Body() dto: RequestMagicLinkDto) {
-        return this.authService.requestMagicLink(dto);
+    async requestMagicLink(@Body() dto: RequestMagicLinkDto, @Request() req?) {
+        return this.authService.requestMagicLink(dto, readRequestLocale(req?.headers));
     }
 
     /**

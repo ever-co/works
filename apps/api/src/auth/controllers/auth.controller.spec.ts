@@ -855,6 +855,16 @@ describe('AuthController', () => {
             expect(authService.rememberLocale).toHaveBeenCalledWith('u1', null);
         });
 
+        it('goes with a password reset or sign-in link request, for a person who has none stored', async () => {
+            const dto = { email: 'mara.lind@example.com' } as any;
+
+            await controller.forgotPassword(dto, { headers: german } as any);
+            await controller.requestMagicLink(dto, { headers: german } as any);
+
+            expect(authService.forgotPassword).toHaveBeenCalledWith(dto, 'de');
+            expect(authService.requestMagicLink).toHaveBeenCalledWith(dto, 'de');
+        });
+
         it('is never touched by a password reset or sign-in link request, which need no session', async () => {
             await controller.forgotPassword({ email: 'mara.lind@example.com' } as any);
             await controller.requestMagicLink({ email: 'mara.lind@example.com' } as any);
@@ -1206,7 +1216,7 @@ describe('AuthController', () => {
             const dto: any = { email: 'a@b.co', resetCallbackUrl: 'https://app/r' };
             const result = await controller.forgotPassword(dto);
 
-            expect(authService.forgotPassword).toHaveBeenCalledWith(dto);
+            expect(authService.forgotPassword).toHaveBeenCalledWith(dto, null);
             expect(result).toEqual({ message: 'sent' });
         });
     });
@@ -1304,7 +1314,7 @@ describe('AuthController', () => {
 
             const result = await controller.requestMagicLink({ email: 'a@b.co' } as any);
 
-            expect(authService.requestMagicLink).toHaveBeenCalledWith({ email: 'a@b.co' });
+            expect(authService.requestMagicLink).toHaveBeenCalledWith({ email: 'a@b.co' }, null);
             expect(result).toEqual({
                 message: 'If the email is registered, a magic link has been sent',
             });

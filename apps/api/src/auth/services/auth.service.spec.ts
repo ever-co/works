@@ -1351,6 +1351,20 @@ describe('AuthService', () => {
             expect(event.resetUrl).toBe(`https://x.test/reset?token=${rawToken}`);
         });
 
+        it('says how long the link lasts in minutes too, and carries the language of the page without storing it', async () => {
+            userRepo.findByEmail.mockResolvedValue({ id: 'u-1' } as any);
+            userRepo.update.mockResolvedValue({} as any);
+
+            await service.forgotPassword({ email: 'a@b.co' } as any, 'fr');
+
+            const event = emitter.emit.mock.calls[0][1] as UserForgotPasswordEvent;
+            expect(event.expiresIn).toBe('1 hour');
+            expect(event.expiresInMinutes).toBe(60);
+            expect(event.requestLocale).toBe('fr');
+            expect(userRepo.update).toHaveBeenCalledTimes(1);
+            expect(userRepo.update.mock.calls[0][1]).not.toHaveProperty('locale');
+        });
+
         it('uses default URL when callbackUrl missing', async () => {
             userRepo.findByEmail.mockResolvedValue({ id: 'u-1' } as any);
             userRepo.update.mockResolvedValue({} as any);
@@ -1876,6 +1890,20 @@ describe('AuthService', () => {
             // Timing-uniformity: the dummy hash MUST be called on the no-user
             // branch too, otherwise the user-exists branch takes ~10x longer.
             expect(bcryptSpy).toHaveBeenCalledTimes(1);
+        });
+
+        it('says how long the sign-in link lasts in minutes too, and carries the language of the page without storing it', async () => {
+            userRepo.findByEmail.mockResolvedValue({ id: 'u-1' } as any);
+            userRepo.update.mockResolvedValue({} as any);
+
+            await service.requestMagicLink({ email: 'a@b.co' } as any, 'ko');
+
+            const event = emitter.emit.mock.calls[0][1] as UserMagicLinkRequestedEvent;
+            expect(event.expiresIn).toBe('15 minutes');
+            expect(event.expiresInMinutes).toBe(15);
+            expect(event.requestLocale).toBe('ko');
+            expect(userRepo.update).toHaveBeenCalledTimes(1);
+            expect(userRepo.update.mock.calls[0][1]).not.toHaveProperty('locale');
         });
 
         it('persists sha256(token) and emits UserMagicLinkRequestedEvent with raw token (15 min TTL)', async () => {
