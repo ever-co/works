@@ -92,6 +92,7 @@ describe('GoalLimitsDialog — the spend cap', () => {
         ['en', '12.5', 1250],
         ['en', '0', 0],
         ['en', '', null],
+        ['en', ' ', null],
         ['de', '12,50', 1250],
         ['de', '12.50', 1250],
     ])('sends %s "%s" as %s cents', async (locale, typed, cents) => {
@@ -135,6 +136,16 @@ describe('GoalLimitsDialog — the spend cap', () => {
         fireEvent.mouseDown(within(field).getByRole('button', { name: 'decrement' }));
         expect(spendCap()).toHaveDisplayValue('12,5');
     });
+
+    it.each(['$', '€', 'usd', '.', ',', '-'])(
+        'refuses "%s" instead of saving a cap of 0',
+        (typed) => {
+            open({ goal: goal({ spendCapCents: 1250 }) });
+            typeSpendCap(typed);
+            fireEvent.click(screen.getByText('save'));
+            expect(updateLimits).not.toHaveBeenCalled();
+        },
+    );
 
     it('refuses a negative cap', () => {
         open({ goal: goal() });

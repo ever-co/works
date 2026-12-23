@@ -161,8 +161,20 @@ describe('readTypedMoney with an amount copied from the page', () => {
         },
     );
 
-    it.each(['$', 'usd', '$ USD'])('refuses %s without an amount', (typed) => {
-        expect(readTypedMoney(typed, 'en', usdInputToCents)).toEqual({ kind: 'invalid' });
+    it.each(['usd', 'eur'])('never makes an amount of a sign alone in %s', (currency) => {
+        // `Number('')` is 0, which some fields take.
+        const takesZero = (plain: string) => {
+            const amount = Number(plain);
+            if (!Number.isFinite(amount)) return null;
+            return Math.round(amount * 100);
+        };
+        for (const locale of localeNames()) {
+            for (const typed of ['$', '€', 'usd', 'EUR', '$ USD', '.', ',', '-', '\u200e']) {
+                const read = readTypedMoney(typed, locale, takesZero, currency);
+                expect(read, `${typed} in ${locale}`).toEqual({ kind: 'invalid' });
+            }
+            expect(readTypedMoney(' ', locale, takesZero, currency)).toEqual({ kind: 'empty' });
+        }
     });
 
     it.each(['€12.50', '12,50 EUR', '$12.50 €'])('refuses %s in a dollar budget', (typed) => {

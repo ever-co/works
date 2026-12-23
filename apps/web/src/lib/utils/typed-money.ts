@@ -93,6 +93,9 @@ export function readTypedMoney(
 
     const copied = withPlainDigits(value).replace(SPACE_AROUND, '');
     const typed = withoutCurrencySign(copied, currency, locale).replace(AROUND_THE_AMOUNT, '');
+    // `Number('')` is 0, so a lone `$` would be an amount of nothing.
+    if (typed === '') return { kind: 'invalid' };
+
     const oneSign = ONE_SIGN_THREE_DIGITS.exec(typed);
     if (oneSign && writesDecimalsWithComma(locale)) {
         const [, left, right] = oneSign;

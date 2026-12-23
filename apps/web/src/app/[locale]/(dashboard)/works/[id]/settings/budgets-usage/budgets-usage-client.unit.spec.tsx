@@ -265,6 +265,35 @@ describe('BudgetsUsageClient', () => {
             );
         });
 
+        const WITHOUT_A_NUMBER = ['$', '€', 'usd', ' ', '.', ',', '-'];
+
+        it.each(['global', 'plugin'] as const)(
+            'saves nothing for a %s limit without a number',
+            async (scope) => {
+                const props = makeProps({ initialBudgets: [budget(scope)] });
+                render(<BudgetsUsageClient {...(props as any)} />);
+                const field = screen.getByDisplayValue('7.00');
+                for (const typed of WITHOUT_A_NUMBER) {
+                    await typeInto(field, typed);
+                    await userEvent.click(screen.getByText('saveButton'));
+                    expect(updateBudget, typed).not.toHaveBeenCalled();
+                }
+            },
+        );
+
+        it('saves nothing for a new plugin limit without a number', async () => {
+            const plugin = { pluginId: 'openai', name: 'OpenAI' };
+            const props = makeProps({ availablePlugins: [plugin] });
+            render(<BudgetsUsageClient {...(props as any)} />);
+            await userEvent.type(screen.getByRole('combobox'), 'openai');
+            await userEvent.click(await screen.findByRole('option'));
+            for (const typed of WITHOUT_A_NUMBER) {
+                await typeInto(screen.getByPlaceholderText('20.00'), typed);
+                await userEvent.click(screen.getByText('addButton'));
+                expect(createBudget, typed).not.toHaveBeenCalled();
+            }
+        });
+
         it('steps by one cent with the arrow keys and never reaches zero', async () => {
             const props = makeProps({ initialBudgets: [budget('global')] });
             render(<BudgetsUsageClient {...(props as any)} />);

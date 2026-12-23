@@ -160,15 +160,18 @@ describe('AgentBudgetCapForm', () => {
         expect(input).toHaveDisplayValue('12,50');
     });
 
-    it.each(['', '-5', 'abc'])('refuses %p without calling the API', (value) => {
-        renderForm(snapshot());
+    it.each(['', '-5', 'abc', '$', '€', 'usd', ' ', '.', ',', '-'])(
+        'refuses %p without calling the API',
+        (value) => {
+            renderForm(snapshot());
 
-        typeCap(value);
-        fireEvent.click(screen.getByTestId('agent-budget-cap-save'));
+            typeCap(value);
+            fireEvent.click(screen.getByTestId('agent-budget-cap-save'));
 
-        expect(screen.getByRole('alert')).toHaveTextContent('capInvalid');
-        expect(setCapMock).not.toHaveBeenCalled();
-    });
+            expect(screen.getByRole('alert')).toHaveTextContent('capInvalid');
+            expect(setCapMock).not.toHaveBeenCalled();
+        },
+    );
 
     it('keeps the minus and plus keys out of the field, as the API refuses a negative cap', () => {
         renderForm(snapshot());
