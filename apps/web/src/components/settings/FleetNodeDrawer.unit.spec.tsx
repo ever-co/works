@@ -749,6 +749,19 @@ describe('FleetNodeDrawer — remote node limits (self-build slice AS)', () => {
         expect(screen.getByTestId('fleet-node-limits-clear')).toBeEnabled();
     });
 
+    it('writes the CPU share the way the language of the page does', () => {
+        page.locale = 'de';
+        const limited = node({
+            effectiveLimits: { maxConcurrentJobs: 2, maxCpuPercent: 70, maxMemoryMb: null },
+        });
+        renderDrawer({ node: limited, detail: detail({ node: limited }) });
+        page.locale = 'en';
+
+        expect(screen.getByTestId('fleet-node-limits-effective').textContent).toContain(
+            'limits.enforcing:2,70\u00a0%,',
+        );
+    });
+
     it('says when the node never reported limits, and that no ceiling is set', () => {
         renderDrawer();
         expect(screen.getByTestId('fleet-node-limits-effective')).toHaveTextContent(
