@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { compactCount, fixedText } from './number-text';
+import { compactCount, fixedText, percentText } from './number-text';
 
 describe('fixedText', () => {
     it.each([
@@ -20,6 +20,29 @@ describe('fixedText', () => {
 
     it('never groups the digits', () => {
         expect(fixedText(1234.5, 1, 'de')).toBe('1234,5');
+    });
+});
+
+describe('percentText', () => {
+    it.each([
+        ['en', '97.0%', '31.2%', '40%'],
+        ['de', '97,0\u00a0%', '31,2\u00a0%', '40\u00a0%'],
+        ['tr', '%97,0', '%31,2', '%40'],
+    ])('writes both signs the way %s does', (locale, fixed, short, whole) => {
+        expect(percentText(97, locale, 1)).toBe(fixed);
+        expect(percentText(31.2, locale)).toBe(short);
+        expect(percentText(40, locale)).toBe(whole);
+    });
+
+    it('writes the same digits as before in English', () => {
+        for (let hundredths = 0; hundredths <= 100_000; hundredths += 1) {
+            const percent = hundredths / 100;
+            expect(percentText(percent, 'en', 1)).toBe(`${percent.toFixed(1)}%`);
+        }
+    });
+
+    it('never groups the digits of a process on many cores', () => {
+        expect(percentText(1234.5, 'de', 1)).toBe('1234,5\u00a0%');
     });
 });
 

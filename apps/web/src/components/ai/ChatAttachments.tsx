@@ -1,9 +1,10 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { FileText, Loader2, Paperclip, X } from 'lucide-react';
 import { cn } from '@/lib/utils/cn';
+import { percentText } from '@/lib/utils/number-text';
 import { uploadFile, UploadError } from '@/lib/api/uploads';
 import { useUploadErrorMessage } from '@/lib/hooks/use-upload-error-message';
 import { AttachmentPreview } from '@/components/common/composer/AttachmentPreview';
@@ -219,6 +220,7 @@ export function ChatAttachmentChips({
     readonly onRemove: (localId: string) => void;
 }) {
     const t = useTranslations('dashboard.aiChat.attachments');
+    const locale = useLocale();
     // Exactly the set whose chips are clickable (see `canPreview` below).
     // A failed attachment renders its error instead of a preview button, so
     // letting the overlay's arrow keys step onto it would open something the
@@ -290,7 +292,9 @@ export function ChatAttachmentChips({
                                     </span>
                                 </>
                             )}
-                            {item.uploading ? <span>{item.progress}%</span> : null}
+                            {item.uploading ? (
+                                <span>{percentText(item.progress, locale)}</span>
+                            ) : null}
                             <button
                                 type="button"
                                 aria-label={t('remove')}
