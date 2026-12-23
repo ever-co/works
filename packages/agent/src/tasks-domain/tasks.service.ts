@@ -93,6 +93,7 @@ import { DomainEventPublisher } from '../domain-events/domain-event-publisher.se
 import { describeTaskPatchIn } from '../domain-events/domain-event-task-fields';
 import { WorkKnowledgeUploadRepository } from '../database/repositories/work-knowledge-upload.repository';
 import { WorkRepository } from '../database/repositories/work.repository';
+import { optionalTextWithoutNul } from '../utils/sanitize.util';
 import { RepoConnectionRepository } from '../database/repositories/repo-connection.repository';
 import { WorkProposalRepository } from '../user-research/work-proposal.repository';
 import {
@@ -975,7 +976,8 @@ export class TasksService {
             ownershipScope,
             (options.ownershipStamp ?? ownershipScope)?.organizationId,
         );
-        this.assertTitle(input.title);
+        const title = optionalTextWithoutNul(input.title);
+        this.assertTitle(title);
         if (input.description) assertNoSecrets(input.description, 'task.description');
         // Works-security — a restricted caller files no Task already carrying a
         // control-signal label (a hold, a release marker, a retry counter).
@@ -1071,7 +1073,7 @@ export class TasksService {
                         userId,
                         ...ownershipStamp(options.ownershipStamp ?? ownershipScope),
                         slug,
-                        title: input.title.trim(),
+                        title: title.trim(),
                         description: input.description ?? null,
                         status: input.status ?? TaskStatus.BACKLOG,
                         priority: input.priority ?? TaskPriority.P3,
@@ -1181,8 +1183,9 @@ export class TasksService {
         assertReservedLabelsUnchanged(task.labels, input.labels, options.restrictReservedLabels);
 
         if (input.title !== undefined) {
-            this.assertTitle(input.title);
-            patch.title = input.title.trim();
+            const title = optionalTextWithoutNul(input.title);
+            this.assertTitle(title);
+            patch.title = title.trim();
         }
         if (input.description !== undefined) {
             if (input.description) assertNoSecrets(input.description, 'task.description');

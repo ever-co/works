@@ -775,4 +775,55 @@ describe('TasksService authorization guardrails', () => {
         );
         expect(repos.workUploads.findById).toHaveBeenCalledWith('work-1', 'upload-1');
     });
+
+    it('rejects a new title made only of the NUL character', async () => {
+        const { service, repos } = makeService();
+
+        await expect(
+            service.create('user-1', {
+                title: '\u0000\u0000',
+                createdByType: 'user',
+                createdById: 'user-1',
+            }),
+        ).rejects.toThrow('Task title is required.');
+        expect(repos.tasks.create).not.toHaveBeenCalled();
+    });
+
+    it('checks and stores a new title without the NUL character', async () => {
+        const { service, repos } = makeService();
+        repos.tasks.create.mockResolvedValueOnce(makeTask({ id: 'task-nul' }));
+
+        await service.create('user-1', {
+            title: 'Rotate the keys \u0000',
+            createdByType: 'user',
+            createdById: 'user-1',
+        });
+
+        expect(repos.tasks.create).toHaveBeenCalledWith(
+            expect.objectContaining({ title: 'Rotate the keys' }),
+        );
+    });
+
+    it('rejects an edited title made only of the NUL character', async () => {
+        const task = makeTask();
+        const { service, repos } = makeService();
+        repos.tasks.findByIdAndUser.mockResolvedValueOnce(task);
+
+        await expect(service.update('user-1', task.id, { title: '\u0000' })).rejects.toThrow(
+            'Task title is required.',
+        );
+        expect(repos.tasks.updateById).not.toHaveBeenCalled();
+    });
+
+    it('checks and stores an edited title without the NUL character', async () => {
+        const task = makeTask();
+        const { service, repos } = makeService();
+        repos.tasks.findByIdAndUser.mockResolvedValueOnce(task).mockResolvedValueOnce(task);
+
+        await service.update('user-1', task.id, { title: 'Rotate the old keys \u0000' });
+
+        expect(repos.tasks.updateById).toHaveBeenCalledWith(task.id, {
+            title: 'Rotate the old keys',
+        });
+    });
 });
