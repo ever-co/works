@@ -105,6 +105,7 @@ describeAreaStrings({
             'de',
             'es',
             'fr',
+            'he',
             'hi',
             'id',
             'it',
