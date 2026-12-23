@@ -518,6 +518,14 @@ describe('TasksKanbanView', () => {
         );
     });
 
+    it('moves the date to a second line when the words of the language are too long for one', () => {
+        renderBoard({ tasks: [task()] });
+        const dateLine = screen.getByText('Sep 9').parentElement;
+        expect(dateLine).toHaveClass('ms-auto', 'flex-wrap');
+        expect(dateLine).not.toHaveClass('shrink-0');
+        expect(dateLine?.parentElement).toHaveClass('flex-wrap');
+    });
+
     it('keeps the reason of a refused start inside the card', async () => {
         vi.mocked(runTaskAction).mockResolvedValueOnce({
             ok: false,

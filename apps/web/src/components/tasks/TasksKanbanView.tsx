@@ -370,10 +370,11 @@ function TaskKanbanCard({
                 </div>
             )}
 
-            {/* Footer: move menu + updated */}
-            <div className="relative flex items-center justify-between pt-2 border-t border-border dark:border-border-dark mt-auto">
+            {/* Footer: move menu + updated. In a language with long words the second part takes a
+                line of its own; the move menu counts as wide as its longest word before that. */}
+            <div className="relative flex flex-wrap items-center justify-between gap-x-2 gap-y-1 pt-2 border-t border-border dark:border-border-dark mt-auto">
                 {targets.length > 0 ? (
-                    <div className="relative">
+                    <div className="relative grow basis-[min-content]">
                         <button
                             type="button"
                             onClick={() => setMenuOpen((v) => !v)}
@@ -406,7 +407,7 @@ function TaskKanbanCard({
                 ) : (
                     <span />
                 )}
-                <div className="flex items-center gap-2 shrink-0 ml-2">
+                <div className="ms-auto flex flex-wrap items-center justify-end gap-2">
                     {/* Board dispatch (kanban M3) — run this Task without
                         leaving the board. Also the target of the `r`
                         shortcut and of the board's drag fallback. */}
