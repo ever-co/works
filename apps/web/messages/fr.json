@@ -7890,7 +7890,7 @@
                     "openPlugins": "Aller aux plugins"
                 },
                 "copy": "Copier l’erreur",
-                "copied": "Copié !"
+                "copied": "Copié !"
             }
         },
         "workList": {
@@ -9051,7 +9051,7 @@
                     "downloadingCsv": "Téléchargement du CSV…",
                     "downloadingExcel": "Téléchargement du fichier Excel…",
                     "failed": "Échec de l’exportation",
-                    "failedWith": "Échec de l’exportation : {reason}"
+                    "failedWith": "Échec de l’exportation : {reason}"
                 }
             },
             "generator": {
@@ -15975,7 +15975,7 @@
             "yes": "Oui",
             "no": "Non",
             "listLoadFailed": "Impossible de charger cette liste. Réessayez.",
-            "noMatches": "Aucun résultat pour « {query} »",
+            "noMatches": "Aucun résultat pour « {query} »",
             "nothingToChoose": "Aucun choix disponible",
             "customValue": "Saisir une valeur personnalisée…",
             "setValue": "Appliquer"
