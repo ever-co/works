@@ -3523,7 +3523,7 @@
             "runHistory": {
                 "title": "הרצות",
                 "pages": "עמודי היסטוריית ההרצות",
-                "range": "הרצות {from}–{to}",
+                "range": "הרצות {from} עד {to}",
                 "viewLogs": "הצגת יומנים"
             },
             "prPill": {
@@ -15487,7 +15487,7 @@
             "emptyPage": "אין תוצאות בדף זה",
             "previous": "קודם",
             "next": "הבא",
-            "showing": "מוצגים {from}-{to}"
+            "showing": "מוצגים {from} עד {to}"
         },
         "comingSoon": "בקרוב",
         "soon": "בקרוב",

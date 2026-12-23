@@ -3523,7 +3523,7 @@
             "runHistory": {
                 "title": "التشغيلات",
                 "pages": "صفحات سجل التشغيلات",
-                "range": "التشغيلات {from}–{to}",
+                "range": "التشغيلات {from} إلى {to}",
                 "viewLogs": "عرض السجلات"
             },
             "prPill": {
@@ -15487,7 +15487,7 @@
             "emptyPage": "لا توجد نتائج في هذه الصفحة",
             "previous": "السابق",
             "next": "التالي",
-            "showing": "عرض {from}-{to}"
+            "showing": "عرض {from} إلى {to}"
         },
         "comingSoon": "قريباً",
         "soon": "قريبًا",
