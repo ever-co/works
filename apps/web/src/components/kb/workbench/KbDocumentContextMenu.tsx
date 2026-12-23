@@ -707,7 +707,8 @@ const ContextMenuPanel = function ContextMenuPanel({
             aria-label={`KB document actions for ${document.path}`}
             style={{ top: position.y, left: position.x }}
             className={cn(
-                'fixed z-50 min-w-[14rem] rounded-md border shadow-lg',
+                // Without a width of its own the menu is as narrow as the room beside the pointer.
+                'fixed z-50 w-max min-w-[14rem] max-w-[calc(100vw-1rem)] rounded-md border shadow-lg',
                 'border-border dark:border-border-dark',
                 'bg-surface dark:bg-surface-dark',
                 'p-1 text-sm',

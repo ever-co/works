@@ -107,6 +107,7 @@ describe('KbDocumentContextMenu', () => {
 
     afterEach(() => {
         vi.restoreAllMocks();
+        vi.unstubAllGlobals();
     });
 
     it('does not render the menu until right-click fires', () => {
@@ -181,7 +182,19 @@ describe('KbDocumentContextMenu', () => {
         height.mockReturnValue(300);
         onResize();
         expect(menu).toHaveStyle({ top: `${window.innerHeight - 308}px` });
-        vi.unstubAllGlobals();
+    });
+
+    it('has the same width wherever it opens, so it moves only once', () => {
+        render(
+            <KbDocumentContextMenu workId="work-1" document={doc()}>
+                <a data-testid="row">row</a>
+            </KbDocumentContextMenu>,
+        );
+        openMenu();
+        expect(screen.getByTestId('kb-workbench-context-menu-doc-1')).toHaveClass(
+            'w-max',
+            'max-w-[calc(100vw-1rem)]',
+        );
     });
 
     it('opens the lock submenu and locks with the selected mode', async () => {
