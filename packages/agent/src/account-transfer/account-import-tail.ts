@@ -57,7 +57,10 @@ export function readImportTail(
     return { agents, skills, tasks };
 }
 
-/** Copies what the replay did onto the import result; each row it could not import becomes a warning. */
+/**
+ * Copies what the replay did onto the import result; each row it could not import becomes a
+ * warning, and what the imported Tasks left behind follows them.
+ */
 export function recordTailSummary(
     result: ImportResult,
     summary: AgentsSkillsTasksImportSummary,
@@ -76,5 +79,8 @@ export function recordTailSummary(
     }
     for (const error of summary.tasks.errors) {
         result.warnings.push(`Task ${error}`);
+    }
+    for (const line of summary.tasks.leftBehind ?? []) {
+        result.warnings.push(line);
     }
 }

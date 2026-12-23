@@ -128,7 +128,7 @@ export default function CloudBlock({ nodes }: FleetOverviewBlockProps) {
                     provider: cloud.providerName,
                     region: cloud.regionLabel,
                     vcpus: cloud.vcpus,
-                    memory: formatMemory(cloud.memoryMiB),
+                    memory: formatMemory(cloud.memoryMiB, locale),
                     disk: cloud.diskGiB,
                 })}
                 {' · '}

@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 
 vi.mock('next-intl', () => ({
+    useLocale: () => 'en',
     useTranslations: (ns: string) => (key: string) => `${ns}.${key}`,
 }));
 

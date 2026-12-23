@@ -1,9 +1,10 @@
 'use client';
 
 import dynamic from 'next/dynamic';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { cn } from '@/lib/utils/cn';
 import { Button } from '@/components/ui/button';
+import { sizeText } from '@/lib/utils/size-text';
 
 /**
  * Spec §14.5 (inline-viewer size thresholds): PDFs above 30 MiB
@@ -65,6 +66,7 @@ export function KbPdfViewer({
     maxInlineBytes = KB_PDF_INLINE_MAX_BYTES,
 }: KbPdfViewerProps) {
     const t = useTranslations('dashboard.workDetail.kb.pdf');
+    const locale = useLocale();
     const overCap = sizeBytes > maxInlineBytes;
 
     return (
@@ -79,12 +81,12 @@ export function KbPdfViewer({
                 <KbPdfDownloadFallback
                     url={url}
                     filename={filename}
-                    sizeLabel={formatBytes(sizeBytes)}
-                    capLabel={formatBytes(maxInlineBytes)}
+                    sizeLabel={formatBytes(sizeBytes, locale)}
+                    capLabel={formatBytes(maxInlineBytes, locale)}
                     title={t('tooLargeTitle')}
                     body={t('tooLargeBody', {
-                        size: formatBytes(sizeBytes),
-                        cap: formatBytes(maxInlineBytes),
+                        size: formatBytes(sizeBytes, locale),
+                        cap: formatBytes(maxInlineBytes, locale),
                     })}
                     download={t('download')}
                 />
@@ -145,12 +147,13 @@ function KbPdfDownloadFallback({
 /**
  * Pretty-prints byte counts as `12.3 MB`. Matches the convention used
  * by the items-import progress component (`Math.round * 10 / 10`),
- * with `Bytes` / `KB` / `MB` / `GB` units. Stays inside ASCII so the
- * Playwright `expect(text).toContain('30 MB')` assertion is stable.
+ * with `Bytes` / `KB` / `MB` / `GB` units. In English it stays inside ASCII so
+ * the Playwright `expect(text).toContain('30 MB')` assertion is stable.
  */
-export function formatBytes(bytes: number): string {
-    if (bytes < 1024) return `${bytes} B`;
-    if (bytes < 1024 * 1024) return `${Math.round((bytes / 1024) * 10) / 10} KB`;
-    if (bytes < 1024 * 1024 * 1024) return `${Math.round((bytes / (1024 * 1024)) * 10) / 10} MB`;
-    return `${Math.round((bytes / (1024 * 1024 * 1024)) * 10) / 10} GB`;
+export function formatBytes(bytes: number, locale: string): string {
+    if (bytes < 1024) return sizeText(bytes, 'B', locale);
+    if (bytes < 1024 * 1024) return sizeText(Math.round((bytes / 1024) * 10) / 10, 'KB', locale);
+    if (bytes < 1024 * 1024 * 1024)
+        return sizeText(Math.round((bytes / (1024 * 1024)) * 10) / 10, 'MB', locale);
+    return sizeText(Math.round((bytes / (1024 * 1024 * 1024)) * 10) / 10, 'GB', locale);
 }

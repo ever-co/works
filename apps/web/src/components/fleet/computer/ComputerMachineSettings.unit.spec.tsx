@@ -22,6 +22,7 @@ const router = vi.hoisted(() => ({ refresh: vi.fn(), push: vi.fn() }));
 const drawer = vi.hoisted(() => ({ props: null as null | Record<string, unknown> }));
 
 vi.mock('next-intl', () => ({
+    useLocale: () => 'en',
     useTranslations: () => (key: string) => key,
 }));
 vi.mock('@/i18n/navigation', () => ({

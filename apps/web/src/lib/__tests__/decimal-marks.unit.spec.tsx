@@ -1,0 +1,86 @@
+import { render } from '@testing-library/react';
+import { NextIntlClientProvider } from 'next-intl';
+import type { ComponentProps, ReactElement } from 'react';
+import { describe, expect, it, vi } from 'vitest';
+import { BudgetSummaryCard } from '@/components/budgets/BudgetSummaryCard';
+import { FactRow } from '@/components/memory/FactRow';
+import { formatCompactTokens } from '@/components/tasks/TaskRunChip';
+import { localeMessages } from './locale-messages';
+
+vi.mock('@/i18n/navigation', () => ({
+    Link: () => null,
+    useRouter: () => ({ refresh: vi.fn() }),
+}));
+
+function textIn(locale: string, content: ReactElement): string | null {
+    const { container } = render(
+        <NextIntlClientProvider locale={locale} messages={localeMessages(locale)} timeZone="UTC">
+            {content}
+        </NextIntlClientProvider>,
+    );
+    return container.textContent;
+}
+
+const FOUND_FACT = {
+    id: 'fact-1',
+    body: 'Invoices go out on the first of the month.',
+    status: 'active',
+    origin: 'user',
+    scope: 'workspace',
+    score: 0.81,
+    createdAt: '2026-08-01T12:00:00.000Z',
+    updatedAt: '2026-08-01T12:00:00.000Z',
+} as unknown as ComponentProps<typeof FactRow>['fact'];
+
+describe('the decimal sign of the page', () => {
+    it.each([
+        ['en', 825, '82.5%'],
+        ['de', 825, '82,5%'],
+        ['en', 83.5, '8.3%'],
+        ['de', 83.5, '8,3%'],
+    ])('is used for the share of a budget in %s: %s cents of 1,000', (locale, spent, percent) => {
+        const card = (
+            <BudgetSummaryCard
+                summary={{
+                    ownerType: 'mission',
+                    ownerId: 'mission-1',
+                    periodStart: '2026-05-01T00:00:00.000Z',
+                    periodEnd: '2026-06-01T00:00:00.000Z',
+                    currentSpendCents: spent,
+                    capCents: 1_000,
+                    currency: 'usd',
+                    percentUsed: spent / 10,
+                    allowOverage: true,
+                    blocked: false,
+                }}
+            />
+        );
+        expect(textIn(locale, card)).toContain(percent);
+    });
+
+    it.each([
+        ['en', '0.81'],
+        ['de', '0,81'],
+    ])('is used for the relevance of a fact in %s', (locale, score) => {
+        const row = (
+            <FactRow
+                fact={FOUND_FACT}
+                onEdit={vi.fn()}
+                onTogglePin={vi.fn()}
+                onForget={vi.fn()}
+                onRestore={vi.fn()}
+                onAccept={vi.fn()}
+                onDiscard={vi.fn()}
+            />
+        );
+        expect(textIn(locale, row)).toContain(score);
+    });
+
+    it.each([
+        ['en', '12.4k'],
+        ['de', '12.400'],
+        ['fr', '12,4\u00a0k'],
+    ])('is used for the tokens of a run in %s', (locale, tokens) => {
+        expect(formatCompactTokens(12_400, locale)).toBe(tokens);
+    });
+});

@@ -24,14 +24,17 @@ export function usageMoney(cents: number | null | undefined, locale: string): st
 }
 
 /**
- * `61 k` — one token class, compact; in German `61.000`, in Japanese `6.1万`. The steps differ per
- * language (10,000 in Japanese), so what stays the same is the number of digits, not of decimals.
+ * `61 k` — one token class, compact; in Japanese `6.1万`. The steps differ per language (10,000 in
+ * Japanese), so three digits stay where one decimal would be too coarse. A count the language does
+ * not shorten stays exact: `48.234` in German, which has no short form for thousands.
  */
 export function usageTokens(value: number, locale: string): string {
     if (locale === 'en') return formatFleetUsageTokens(value);
     return new Intl.NumberFormat(locale, {
         notation: 'compact',
+        maximumFractionDigits: 1,
         maximumSignificantDigits: 3,
+        roundingPriority: 'morePrecision',
     }).format(value);
 }
 

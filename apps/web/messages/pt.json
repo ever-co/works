@@ -3579,7 +3579,12 @@
                 "title": "Modelos de tarefa",
                 "description": "Modelos de Tarefas já prontos (triagem de bugs, revisão semanal, checklist de lançamento), com status, etiquetas e subtarefas já configurados."
             },
-            "taskTitle": "Tarefa"
+            "taskTitle": "Tarefa",
+            "refusal": {
+                "blockersOpen": "Esta tarefa ainda tem bloqueios abertos. Conclua-os ou remova-os e mova a tarefa novamente.",
+                "moveNotAllowed": "Esta tarefa mudou desde que a página foi carregada. Recarregue a página e mova a tarefa novamente.",
+                "notPermitted": "Somente o proprietário, os responsáveis, os aprovadores e os revisores desta tarefa podem movê-la. Peça a um deles."
+            }
         },
         "skillsPage": {
             "title": "Habilidades",
@@ -5027,6 +5032,25 @@
                 "generation": {
                     "withChanges": "Adicionados {added}. Alterados {changed}. Total: {total}",
                     "noChanges": "Sem alterações nos itens. Total: {total}"
+                },
+                "account": {
+                    "signedIn": "Sessão iniciada",
+                    "signedInWith": "Sessão iniciada com {provider}",
+                    "signedInFromTerminal": "Sessão iniciada em um terminal com {provider}",
+                    "accountCreated": "Conta criada",
+                    "accountCreatedWith": "Conta criada com {provider}",
+                    "passwordChanged": "Senha alterada",
+                    "signedOutEverywhere": "Sessão encerrada em todos os dispositivos",
+                    "connected": "{provider} conectado",
+                    "disconnected": "{provider} desconectado",
+                    "signedOutElsewhere": "Sessão do {provider} encerrada em outro lugar",
+                    "signedInWithEmail": "Sessão iniciada com e-mail",
+                    "temporaryAccountCreated": "Conta temporária criada",
+                    "accountSaved": "Conta salva",
+                    "accountSavedWith": "Conta salva com {provider}",
+                    "signInRefused": "Início de sessão com {provider} recusado",
+                    "appReadAppWorks": "{app} leu seus App Works",
+                    "providerSettingsChanged": "Configurações de {provider} alteradas"
                 }
             },
             "pagination": {
@@ -6127,8 +6151,8 @@
                     "agentRuns": "Execuções de agentes",
                     "periodNote": "Período exibido: {period}",
                     "expired": "Créditos expirados",
-                    "pricingNote": "{perDollar} créditos = US$ 1 de uso cobrado pela plataforma.",
-                    "pricingNoteWithMargin": "{perDollar} créditos = US$ 1 de uso cobrado pela plataforma. A tarifa da plataforma inclui uma margem de serviço de {margin}% sobre os preços de tabela dos provedores."
+                    "pricingNote": "{perDollar} créditos = {amount} de uso cobrado pela plataforma.",
+                    "pricingNoteWithMargin": "{perDollar} créditos = {amount} de uso cobrado pela plataforma. A tarifa da plataforma inclui uma margem de serviço de {margin}% sobre os preços de tabela dos provedores."
                 },
                 "charts": {
                     "byDay": "Uso por dia",
@@ -6397,7 +6421,7 @@
                     "trippedOn": "Último acionamento",
                     "inputLabel": "Teto diário para todo o Fleet (USD)",
                     "inputPlaceholder": "ex.: 25.00 (deixe vazio para não ter teto)",
-                    "hint": "Centavos inteiros, no máximo US$ 100.000 por dia. Vazio apaga o seu valor e volta ao padrão da implantação.",
+                    "hint": "Centavos inteiros, no máximo {max} por dia. Vazio apaga o seu valor e volta ao padrão da implantação.",
                     "save": "Salvar",
                     "clear": "Limpar",
                     "saved": "Teto de custo do Fleet salvo",
@@ -6516,7 +6540,7 @@
             },
             "jobRuntime": {
                 "title": "Ambiente de execução de jobs",
-                "subtitle": "Use suas próprias credenciais no lugar do provedor de execução de jobs padrão da plataforma. Herdar volta ao padrão da plataforma; BYO mantém o mesmo provedor com credenciais do tenant; Substituir troca tanto o provedor quanto as credenciais.",
+                "subtitle": "Use suas próprias credenciais no lugar do provedor de execução de jobs padrão da plataforma. Herdar volta ao padrão da plataforma; trazendo suas próprias credenciais, o provedor continua o mesmo; Substituir troca tanto o provedor quanto as credenciais.",
                 "mode": {
                     "inherit": "Herdar (padrão da plataforma)",
                     "byo": "Traga suas próprias credenciais",
@@ -6566,15 +6590,15 @@
                     "banner": {
                         "inherit": "Usando o projeto compartilhado do Trigger.dev da plataforma. Nenhuma credencial do tenant é necessária: os jobs são despachados pelo projeto padrão do operador.",
                         "byo": "Traga sua própria conta e projeto do Trigger.dev. Cole o PAT, a chave secreta do projeto e a referência do projeto do seu painel do Trigger.dev.",
-                        "override": "Substitua o padrão da plataforma pelo seu próprio projeto do Trigger.dev. Mesmas credenciais do BYO: escolha esta opção quando quiser abrir mão explicitamente do padrão da plataforma em vez de complementá-lo."
+                        "override": "Substitua o padrão da plataforma pelo seu próprio projeto do Trigger.dev. Mesmas credenciais de quando você traz as suas: escolha esta opção quando quiser abrir mão explicitamente do padrão da plataforma em vez de complementá-lo."
                     },
                     "fields": {
                         "accessTokenLabel": "Token de acesso pessoal (PAT)",
-                        "accessTokenHelper": "PAT de gerenciamento do Trigger.dev (tr_pat_…) da sua conta do Trigger.dev. Obrigatório para BYO / Substituir; não usado no modo Herdar.",
+                        "accessTokenHelper": "PAT de gerenciamento do Trigger.dev (tr_pat_…) da sua conta do Trigger.dev. Obrigatório quando você traz suas próprias credenciais ou substitui o provedor; não usado no modo Herdar.",
                         "secretKeyLabel": "Chave secreta do projeto",
-                        "secretKeyHelper": "Segredo de servidor do projeto (tr_dev_… ou tr_prod_…) usado pelo SDK para autenticar as chamadas tasks.trigger. Obrigatório para BYO / Substituir.",
+                        "secretKeyHelper": "Segredo de servidor do projeto (tr_dev_… ou tr_prod_…) usado pelo SDK para autenticar as chamadas tasks.trigger. Obrigatório quando você traz suas próprias credenciais ou substitui o provedor.",
                         "projectRefLabel": "Referência do projeto",
-                        "projectRefHelper": "Referência do projeto do Trigger.dev (ex.: proj_abc123). Obrigatória para BYO / Substituir.",
+                        "projectRefHelper": "Referência do projeto do Trigger.dev (ex.: proj_abc123). Obrigatória quando você traz suas próprias credenciais ou substitui o provedor.",
                         "apiUrlLabel": "URL da API (somente auto-hospedado)",
                         "apiUrlHelper": "Substitui o endpoint da API do Trigger.dev para uma instância auto-hospedada. Deixe em branco para usar https://api.trigger.dev."
                     }
@@ -6582,7 +6606,7 @@
                 "bullmq": {
                     "fields": {
                         "redisUrlLabel": "Redis URL",
-                        "redisUrlHelper": "String de conexão do Redis para o BullMQ. Obrigatória para BYO / Substituir.",
+                        "redisUrlHelper": "String de conexão do Redis para o BullMQ. Obrigatória quando você traz suas próprias credenciais ou substitui o provedor.",
                         "queuePrefixLabel": "Prefixo das filas",
                         "queuePrefixHelper": "Prefixo das chaves do Redis que separa as filas deste tenant. Deixe em branco para usar um padrão derivado do tenant."
                     }
@@ -6590,7 +6614,7 @@
                 "pgboss": {
                     "fields": {
                         "connectionStringLabel": "String de conexão do Postgres",
-                        "connectionStringHelper": "String de conexão do pg-boss. Obrigatória para BYO / Substituir.",
+                        "connectionStringHelper": "String de conexão do pg-boss. Obrigatória quando você traz suas próprias credenciais ou substitui o provedor.",
                         "schemaLabel": "Schema do pg-boss",
                         "schemaHelper": "Schema do Postgres que separa as filas deste tenant. Deixe em branco para usar o schema padrão da instância."
                     }
@@ -7110,7 +7134,7 @@
                     "copyAddress": "Copiar o endereço {address}",
                     "addressCopied": "Endereço copiado",
                     "addressNotCopied": "Não foi possível copiar. Selecione o endereço para copiá-lo.",
-                    "licenceHint": "Vai usá-lo na sua empresa? Uma licença cobre {included, number} membros, e cada membro adicional custa US$ {price, number} por mês.",
+                    "licenceHint": "Vai usá-lo na sua empresa? Uma licença cobre {included, number} membros, e cada membro adicional custa {price} por mês.",
                     "connect": "Conectar ao Ever Platform",
                     "enableModule": "A conexão está desativada nesta instalação. O operador dela define <code>EVER_CONNECT_ENABLED=true</code> para a API e a reinicia. O formulário para um código de conexão aparece então nesta página.",
                     "askAdmin": "Um administrador da plataforma desta instalação a conecta ao Ever Platform, nesta página.",
@@ -7875,6 +7899,7 @@
                         "emailPlaceholder": "deixe vazio para entrega manual"
                     },
                     "errors": {
+                        "notPermitted": "Sua função neste Work não permite criar este convite. Peça a um proprietário do Work para enviá-lo.",
                         "emailRequired": "Endereço de e-mail é obrigatório.",
                         "providerUsernameRequired": "O nome de usuário no provedor é obrigatório para convites de resgate de propriedade.",
                         "failed": "Falha ao convidar membro. Tente novamente."
@@ -8009,7 +8034,12 @@
                         "description": "Complete uma execução manual com sucesso para desbloquear agendamento automatizado. Uma vez que seu Work tenha dados, podemos mantê-lo atualizado.",
                         "refresh": "Atualizar status"
                     },
-                    "requiresGeneration": "Execute pelo menos uma geração de item antes de ativar agendamentos."
+                    "requiresGeneration": "Execute pelo menos uma geração de item antes de ativar agendamentos.",
+                    "blocked": {
+                        "disabled": "As atualizações agendadas estão desativadas no momento.",
+                        "setupRequired": "Conclua a configuração inicial do Work antes de ativar as atualizações agendadas.",
+                        "checkFailed": "Não foi possível verificar agora se o agendamento está disponível. Tente novamente em instantes."
+                    }
                 },
                 "actions": {
                     "invalid": "Dados inválidos",
@@ -12753,7 +12783,7 @@
             },
             "fields": {
                 "title": "Título",
-                "titlePlaceholder": "ex.: Receita mensal de US$ 1.000 no Stripe",
+                "titlePlaceholder": "ex.: Receita mensal de {amount} no Stripe",
                 "description": "Descrição",
                 "descriptionPlaceholder": "Contexto opcional para este objetivo",
                 "goalKind": "Tipo de objetivo",
@@ -15514,9 +15544,9 @@
         },
         "licenceNotice": {
             "overLicence": "Número de membros: {used, number}. Sua licença cobre {covered, number}.",
-            "overLicenceDetail": "Adicione {gap, plural, one {# membro} other {# membros}}: US$ {price, number} por membro por mês.",
+            "overLicenceDetail": "Adicione {gap, plural, one {# membro} other {# membros}}: {price} por membro por mês.",
             "noLicence": "Número de membros: {used, number}. Gratuito sob a AGPL.",
-            "noLicenceDetail": "Vai usá-lo na sua empresa? Uma licença cobre {included, number} membros, e cada membro adicional custa US$ {price, number} por mês.",
+            "noLicenceDetail": "Vai usá-lo na sua empresa? Uma licença cobre {included, number} membros, e cada membro adicional custa {price} por mês.",
             "addMembers": "Adicionar membros",
             "seeLicences": "Ver licenças",
             "opensInNewTab": "(abre em uma nova aba)",
@@ -15877,6 +15907,7 @@
             },
             "uploadingPercent": "Enviando: {progress} por cento",
             "uploadFailed": "Falha no envio",
+            "tooLarge": "O arquivo é maior que o limite de {size}",
             "attachButton": "Adicionar anexo",
             "attachTitle": "Adicionar imagens, arquivos ou pastas",
             "attachTitleWithRepo": "Adicionar imagens, arquivos, pastas ou um repositório do GitHub",
@@ -16090,6 +16121,8 @@
                     "user_already_a_member": "Essa pessoa já é membro desta organização.",
                     "invalid_email": "Isso não parece ser um endereço de e-mail válido.",
                     "organization_has_no_tenant": "Esta organização ainda não está totalmente configurada, por isso não pode receber membros.",
+                    "seat_limit_reached": "Todos os assentos do seu plano estão em uso. Adicione assentos em Cobrança ou libere um removendo um membro ou arquivando um agente e envie o convite novamente.",
+                    "forbidden": "Somente um administrador desta organização pode convidar pessoas. Peça a um administrador para enviar o convite.",
                     "unknown": "Não foi possível enviar o convite. Tente novamente.",
                     "removeFailed": "Não foi possível remover esse membro. Tente novamente.",
                     "revokeFailed": "Não foi possível revogar esse convite. Tente novamente."

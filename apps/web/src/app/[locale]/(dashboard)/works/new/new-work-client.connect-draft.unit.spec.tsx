@@ -8,6 +8,7 @@ import {
 } from '@/lib/works/create-work-draft.shared';
 
 vi.mock('next-intl', () => ({
+    useLocale: () => 'en',
     useTranslations: (ns: string) => (key: string) => `${ns}.${key}`,
 }));
 vi.mock('@/i18n/navigation', () => ({

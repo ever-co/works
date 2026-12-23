@@ -450,7 +450,7 @@
         "pluginStep": {
             "saveButton": "Guardar configuración",
             "savedSuccess": "Configuración guardada.",
-            "noSettings": "No se requiere configuración para este plugin.",
+            "noSettings": "No se requiere configuración para este complemento.",
             "getTokenPrompt": "Crea un token primero, luego pégalo a continuación y guárdalo para verificar la conexión.",
             "loadingStatus": "Cargando estado de conexión...",
             "setupGuide": "Guía de configuración"
@@ -480,7 +480,7 @@
                         "title": "Verificar",
                         "description": "Guarda la configuración y verifica la conexión.",
                         "cardTitle": "Verificar conexión",
-                        "cardDescription": "Guarda la configuración actual y ejecuta la validación de conexión del plugin.",
+                        "cardDescription": "Guarda la configuración actual y ejecuta la validación de conexión del complemento.",
                         "action": "Guardar y verificar",
                         "successDefault": "Conexión verificada exitosamente."
                     }
@@ -489,12 +489,12 @@
                     "apiKey": {
                         "eyebrow": "Alcance de usuario",
                         "title": "Clave API",
-                        "description": "Usa una clave API de alcance de usuario para este plugin."
+                        "description": "Usa una clave API de alcance de usuario para este complemento."
                     },
                     "deviceAuth": {
                         "eyebrow": "Alcance de usuario",
                         "title": "Autenticación de dispositivo",
-                        "description": "Inicia un flujo de código de dispositivo para este plugin y complétalo en tu navegador."
+                        "description": "Inicia un flujo de código de dispositivo para este complemento y complétalo en tu navegador."
                     }
                 },
                 "deviceAuth": {
@@ -504,7 +504,7 @@
                     },
                     "status": {
                         "title": "Estado de autenticación de dispositivo",
-                        "fallback": "Inicia o actualiza la autenticación de dispositivo para este plugin.",
+                        "fallback": "Inicia o actualiza la autenticación de dispositivo para este complemento.",
                         "backendHint": "La autenticación de dispositivo se almacena en un espacio de trabajo backend gestionado para tu cuenta de usuario. Debe completarse y usarse en el mismo despliegue de Ever Works.",
                         "deviceCode": "Código de dispositivo",
                         "verificationUrl": "URL de verificación"
@@ -597,7 +597,7 @@
             "steps": {
                 "mode": {
                     "title": "Elegir modo de autenticación",
-                    "description": "Elige el flujo de autenticación de Gemini que quieres que use este plugin, y confirma el modelo al mismo tiempo."
+                    "description": "Elige el flujo de autenticación de Gemini que quieres que use este complemento, y confirma el modelo al mismo tiempo."
                 },
                 "credentials": {
                     "title": "Configurar acceso",
@@ -737,7 +737,7 @@
                 "description": "La app de Ever Works para Discord está en camino.",
                 "comingSoon": "Próximamente"
             },
-            "skipHint": "Puedes conectarlos en cualquier momento desde Configuración → Plugins."
+            "skipHint": "Puedes conectarlos en cualquier momento desde Configuración → Complementos."
         },
         "profileStep": {
             "title": "¿A qué te dedicas?",
@@ -1422,7 +1422,7 @@
                 "generic": "No se pudieron actualizar las ideas. Por favor, inténtalo de nuevo."
             },
             "plugins": {
-                "label": "Plugins sugeridos"
+                "label": "Complementos sugeridos"
             },
             "failureKinds": {
                 "transient-network": "Breve fallo de red",
@@ -1708,7 +1708,7 @@
                 "subtitle": "Lo que tus agentes recuerdan de sus ejecuciones, aparte de los documentos subidos.",
                 "title": "Memoria de agentes",
                 "unavailable": "No hay proveedor de memoria de agentes habilitado.",
-                "unavailableHint": "Para usar uno, habilita un plugin de memoria de agentes en la página {plugins}."
+                "unavailableHint": "Para usar uno, habilita un complemento de memoria de agentes en la página {plugins}."
             },
             "review": {
                 "accept": "Aceptar",
@@ -2959,8 +2959,8 @@
                 "workPlaceholder": "Selecciona un Work…",
                 "workHint": "Opcional. Los archivos solo se pueden adjuntar a tareas limitadas a un Work.",
                 "workScopedTask": "Tarea limitada a un Work",
-                "missionScopedTask": "Tarea limitada a una Mission",
-                "ideaScopedTask": "Tarea limitada a una Idea",
+                "missionScopedTask": "Tarea limitada a una misión",
+                "ideaScopedTask": "Tarea limitada a una idea",
                 "prefillPromptNotice": "Este formulario se rellenó previamente desde un enlace URL. Revisa el contenido antes de crear la tarea.",
                 "prefillTemplateNotice": "Rellenado desde la plantilla <name>{slug}</name>. Revisa el contenido antes de crear la tarea.",
                 "priorityP0": "P0 — urgente",
@@ -3610,7 +3610,12 @@
                 "title": "Plantillas de tareas",
                 "description": "Modelos de Tareas ya preparados (clasificación de errores, revisión semanal, lista de publicación) con el estado, las etiquetas y las subtareas configurados."
             },
-            "taskTitle": "Tarea"
+            "taskTitle": "Tarea",
+            "refusal": {
+                "blockersOpen": "Esta Tarea todavía tiene bloqueos abiertos. Termínalos o quítalos y vuelve a moverla.",
+                "moveNotAllowed": "Esta Tarea ha cambiado desde que se cargó la página. Recarga la página y vuelve a moverla.",
+                "notPermitted": "Solo el propietario, los asignados, los aprobadores y los revisores de esta Tarea pueden moverla. Pídeselo a uno de ellos."
+            }
         },
         "skillsPage": {
             "title": "Habilidades",
@@ -4009,7 +4014,7 @@
                 "adoptedLine": "Ya configurado en este espacio de trabajo.",
                 "uncheckedLine": "Algunas comprobaciones no respondieron a tiempo. Actualiza la página en un momento para ver el estado completo.",
                 "providedBy": "Proporcionado por {name}",
-                "nothingProvides": "Ningún plugin habilitado lo proporciona.",
+                "nothingProvides": "Ningún complemento habilitado lo proporciona.",
                 "optional": "Opcional",
                 "connectAction": "Conectar {capability}",
                 "whenItRuns": "Cuándo se ejecuta",
@@ -5011,9 +5016,9 @@
                     "workCreated": "Work creado",
                     "workUpdated": "Work actualizado",
                     "workDeleted": "Work eliminado",
-                    "pluginEnabled": "Plugin activado",
-                    "pluginDisabled": "Plugin desactivado",
-                    "pluginConfigured": "Plugin configurado",
+                    "pluginEnabled": "Complemento activado",
+                    "pluginDisabled": "Complemento desactivado",
+                    "pluginConfigured": "Complemento configurado",
                     "memberInvited": "Miembro invitado",
                     "memberRoleChanged": "Rol cambiado",
                     "memberRemoved": "Miembro eliminado",
@@ -5038,9 +5043,9 @@
                     "itemAdded": "Elemento agregado",
                     "itemUpdated": "Elemento actualizado",
                     "itemRemoved": "Elemento eliminado",
-                    "pluginInstalled": "Plugin instalado",
-                    "pluginInstallFailed": "Error al instalar el plugin",
-                    "pluginUninstalled": "Plugin desinstalado",
+                    "pluginInstalled": "Complemento instalado",
+                    "pluginInstallFailed": "Error al instalar el complemento",
+                    "pluginUninstalled": "Complemento desinstalado",
                     "templateAdded": "Plantilla agregada",
                     "templateUpdated": "Plantilla actualizada",
                     "templateArchived": "Plantilla archivada",
@@ -5268,6 +5273,25 @@
                 "generation": {
                     "withChanges": "Añadidos {added}. Cambiados {changed}. Total: {total}",
                     "noChanges": "Sin cambios en elementos. Total: {total}"
+                },
+                "account": {
+                    "signedIn": "Sesión iniciada",
+                    "signedInWith": "Sesión iniciada con {provider}",
+                    "signedInFromTerminal": "Sesión iniciada desde una terminal con {provider}",
+                    "accountCreated": "Cuenta creada",
+                    "accountCreatedWith": "Cuenta creada con {provider}",
+                    "passwordChanged": "Contraseña cambiada",
+                    "signedOutEverywhere": "Sesión cerrada en todos los dispositivos",
+                    "connected": "{provider} conectado",
+                    "disconnected": "{provider} desconectado",
+                    "signedOutElsewhere": "Sesión de {provider} cerrada en otro lugar",
+                    "signedInWithEmail": "Sesión iniciada con correo electrónico",
+                    "temporaryAccountCreated": "Cuenta temporal creada",
+                    "accountSaved": "Cuenta guardada",
+                    "accountSavedWith": "Cuenta guardada con {provider}",
+                    "signInRefused": "Inicio de sesión con {provider} rechazado",
+                    "appReadAppWorks": "{app} leyó tus App Works",
+                    "providerSettingsChanged": "Ajustes de {provider} cambiados"
                 }
             },
             "pagination": {
@@ -5689,7 +5713,7 @@
             },
             "data": {
                 "exportTitle": "Exportar datos",
-                "exportDescription": "Descarga los datos de tu cuenta, incluyendo Works, configuraciones de plugins e información de perfil, en un archivo JSON.",
+                "exportDescription": "Descarga los datos de tu cuenta, incluyendo Works, configuraciones de complementos e información de perfil, en un archivo JSON.",
                 "includeSecrets": "Incluir configuraciones secretas (claves API, tokens) — exportadas como valores enmascarados",
                 "secretsWarning": "Las configuraciones secretas se exportarán como valores enmascarados. Deberás reemplazarlos manualmente con credenciales reales antes de importar.",
                 "sections": {
@@ -5720,9 +5744,9 @@
                     "summary": "Resumen de importación",
                     "works": "Works",
                     "items": "Elementos",
-                    "userPlugins": "Plugins de usuario",
+                    "userPlugins": "Complementos de usuario",
                     "version": "Versión del formato",
-                    "missingPlugins": "Estos plugins no están instalados y serán omitidos",
+                    "missingPlugins": "Estos complementos no están instalados y serán omitidos",
                     "conflicts": "Conflictos de slug",
                     "existingWork": "Existente",
                     "incoming": "Entrante",
@@ -5744,7 +5768,7 @@
                     "worksCreated": "Works creados",
                     "worksUpdated": "Works actualizados",
                     "worksSkipped": "Works omitidos",
-                    "pluginsImported": "Plugins importados",
+                    "pluginsImported": "Complementos importados",
                     "agentsImported": "Agentes importados",
                     "agentsSkipped": "Agentes omitidos",
                     "skillsImported": "Habilidades importadas",
@@ -5814,7 +5838,7 @@
             "plugins": {
                 "configure": "Configurar",
                 "configureCategory": "Configurar {category}",
-                "noPluginsInCategory": "No hay plugins en esta categoría",
+                "noPluginsInCategory": "No hay complementos en esta categoría",
                 "requiredSettingsMissing": "Configuraciones requeridas no configuradas",
                 "backToCategory": "Volver a {category}",
                 "pipelineDefault": {
@@ -6368,8 +6392,8 @@
                     "agentRuns": "Ejecuciones de agentes",
                     "periodNote": "Periodo mostrado: {period}",
                     "expired": "Créditos caducados",
-                    "pricingNote": "{perDollar} créditos = 1 USD de uso facturado por la plataforma.",
-                    "pricingNoteWithMargin": "{perDollar} créditos = 1 USD de uso facturado por la plataforma. La tarifa de la plataforma incluye un margen de servicio del {margin}% sobre los precios de lista de los proveedores."
+                    "pricingNote": "{perDollar} créditos = {amount} de uso facturado por la plataforma.",
+                    "pricingNoteWithMargin": "{perDollar} créditos = {amount} de uso facturado por la plataforma. La tarifa de la plataforma incluye un margen de servicio del {margin}% sobre los precios de lista de los proveedores."
                 },
                 "charts": {
                     "byDay": "Uso por día",
@@ -6638,7 +6662,7 @@
                     "trippedOn": "Última activación",
                     "inputLabel": "Límite diario para toda la Fleet (USD)",
                     "inputPlaceholder": "p. ej. 25.00; déjalo vacío para no tener límite",
-                    "hint": "Centavos enteros, como máximo 100.000 USD al día. Si lo dejas vacío, se borra tu valor y se usa el valor predeterminado del despliegue.",
+                    "hint": "Centavos enteros, como máximo {max} al día. Si lo dejas vacío, se borra tu valor y se usa el valor predeterminado del despliegue.",
                     "save": "Guardar",
                     "clear": "Borrar",
                     "saved": "Límite de costo de la Fleet guardado",
@@ -6757,7 +6781,7 @@
             },
             "jobRuntime": {
                 "title": "Entorno de ejecución de jobs",
-                "subtitle": "Usa tus propias credenciales en lugar del proveedor de ejecución de jobs predeterminado de la plataforma. Heredar vuelve al predeterminado de la plataforma; BYO mantiene el mismo proveedor con credenciales del inquilino; Sustituir cambia tanto el proveedor como las credenciales.",
+                "subtitle": "Usa tus propias credenciales en lugar del proveedor de ejecución de jobs predeterminado de la plataforma. Heredar vuelve al predeterminado de la plataforma; con tus propias credenciales se mantiene el mismo proveedor; Sustituir cambia tanto el proveedor como las credenciales.",
                 "mode": {
                     "inherit": "Heredar (predeterminado de la plataforma)",
                     "byo": "Trae tus propias credenciales",
@@ -6807,15 +6831,15 @@
                     "banner": {
                         "inherit": "Se usa el proyecto compartido de Trigger.dev de la plataforma. No se necesitan credenciales del inquilino: los jobs se despachan a través del proyecto predeterminado del operador.",
                         "byo": "Trae tu propia cuenta y proyecto de Trigger.dev. Pega el PAT, la clave secreta del proyecto y la referencia del proyecto desde tu panel de Trigger.dev.",
-                        "override": "Sustituye el predeterminado de la plataforma por tu propio proyecto de Trigger.dev. Mismas credenciales que en BYO: elige esta opción cuando quieras prescindir explícitamente del predeterminado de la plataforma en lugar de complementarlo."
+                        "override": "Sustituye el predeterminado de la plataforma por tu propio proyecto de Trigger.dev. Mismas credenciales que cuando traes las tuyas: elige esta opción cuando quieras prescindir explícitamente del predeterminado de la plataforma en lugar de complementarlo."
                     },
                     "fields": {
                         "accessTokenLabel": "Token de acceso personal (PAT)",
-                        "accessTokenHelper": "PAT de gestión de Trigger.dev (tr_pat_…) de tu cuenta de Trigger.dev. Obligatorio para BYO / Sustituir; no se usa en el modo Heredar.",
+                        "accessTokenHelper": "PAT de gestión de Trigger.dev (tr_pat_…) de tu cuenta de Trigger.dev. Obligatorio si traes tus propias credenciales o sustituyes el proveedor; no se usa en el modo Heredar.",
                         "secretKeyLabel": "Clave secreta del proyecto",
-                        "secretKeyHelper": "Secreto de servidor del proyecto (tr_dev_… o tr_prod_…) que usa el SDK para autenticar las llamadas a tasks.trigger. Obligatorio para BYO / Sustituir.",
+                        "secretKeyHelper": "Secreto de servidor del proyecto (tr_dev_… o tr_prod_…) que usa el SDK para autenticar las llamadas a tasks.trigger. Obligatorio si traes tus propias credenciales o sustituyes el proveedor.",
                         "projectRefLabel": "Referencia del proyecto",
-                        "projectRefHelper": "Referencia del proyecto de Trigger.dev (p. ej., proj_abc123). Obligatoria para BYO / Sustituir.",
+                        "projectRefHelper": "Referencia del proyecto de Trigger.dev (p. ej., proj_abc123). Obligatoria si traes tus propias credenciales o sustituyes el proveedor.",
                         "apiUrlLabel": "URL de la API (solo autoalojado)",
                         "apiUrlHelper": "Sustituye el endpoint de la API de Trigger.dev para una instancia autoalojada. Déjalo vacío para usar https://api.trigger.dev."
                     }
@@ -6823,7 +6847,7 @@
                 "bullmq": {
                     "fields": {
                         "redisUrlLabel": "Redis URL",
-                        "redisUrlHelper": "Cadena de conexión de Redis para BullMQ. Obligatoria para BYO / Sustituir.",
+                        "redisUrlHelper": "Cadena de conexión de Redis para BullMQ. Obligatoria si traes tus propias credenciales o sustituyes el proveedor.",
                         "queuePrefixLabel": "Prefijo de las colas",
                         "queuePrefixHelper": "Prefijo de las claves de Redis que separa las colas de este inquilino. Déjalo vacío para usar un valor predeterminado derivado del inquilino."
                     }
@@ -6831,7 +6855,7 @@
                 "pgboss": {
                     "fields": {
                         "connectionStringLabel": "Cadena de conexión de Postgres",
-                        "connectionStringHelper": "Cadena de conexión de pg-boss. Obligatoria para BYO / Sustituir.",
+                        "connectionStringHelper": "Cadena de conexión de pg-boss. Obligatoria si traes tus propias credenciales o sustituyes el proveedor.",
                         "schemaLabel": "Esquema de pg-boss",
                         "schemaHelper": "Esquema de Postgres que separa las colas de este inquilino. Déjalo vacío para usar el esquema predeterminado de la instancia."
                     }
@@ -7018,7 +7042,7 @@
                     "customServer": "Servidor MCP personalizado",
                     "ever-pinler": "Ever Pinler",
                     "external-seo": "Investigación SEO externa",
-                    "providerHelp": "Habilita el plugin correspondiente para tu Work y luego introduce el endpoint MCP del servidor y la credencial bearer.",
+                    "providerHelp": "Habilita el complemento correspondiente para tu Work y luego introduce el endpoint MCP del servidor y la credencial bearer.",
                     "name": "Nombre",
                     "nameHelp": "Letras minúsculas, dígitos y guiones. Se convierte en el prefijo mcp__'<'name>__'<'tool>.",
                     "transport": "Transporte",
@@ -7215,7 +7239,7 @@
             "admin": {
                 "everId": {
                     "title": "Ever ID",
-                    "subtitle": "Permite iniciar sesión en Ever Works con Ever ID. Los valores de abajo provienen del entorno o de la configuración del plugin.",
+                    "subtitle": "Permite iniciar sesión en Ever Works con Ever ID. Los valores de abajo provienen del entorno o de la configuración del complemento.",
                     "status": {
                         "title": "Estado",
                         "state": "Inicio de sesión con Ever ID",
@@ -7250,7 +7274,7 @@
                     "secretSet": "•••••• (configurado)",
                     "sources": {
                         "title": "De dónde viene cada valor",
-                        "admin": "Configuración del plugin",
+                        "admin": "Configuración del complemento",
                         "env": "Entorno",
                         "platform": "Ever Platform",
                         "default": "Predeterminado",
@@ -7351,7 +7375,7 @@
                     "copyAddress": "Copiar la dirección {address}",
                     "addressCopied": "Dirección copiada",
                     "addressNotCopied": "No se pudo copiar. Selecciona la dirección para copiarla.",
-                    "licenceHint": "¿Lo usas para tu empresa? Una licencia cubre {included, number} miembros, y {price, number} $ al mes por cada miembro adicional.",
+                    "licenceHint": "¿Lo usas para tu empresa? Una licencia cubre {included, number} miembros, y {price} al mes por cada miembro adicional.",
                     "connect": "Conectar con Ever Platform",
                     "enableModule": "La conexión está desactivada en esta instalación. Su operador establece <code>EVER_CONNECT_ENABLED=true</code> para la API y la reinicia. Después aparece en esta página el formulario para un código de conexión.",
                     "askAdmin": "Un administrador de la plataforma de esta instalación la conecta con Ever Platform, en esta página.",
@@ -7388,12 +7412,12 @@
                 },
                 "installRequests": {
                     "title": "Solicitudes de instalación",
-                    "description": "Un propietario de una organización puede elegir un plugin en apps.ever.co y pedir que se instale en esta instalación. No se instala nada hasta que un administrador de la plataforma aprueba la solicitud aquí.",
+                    "description": "Un propietario de una organización puede elegir un complemento en apps.ever.co y pedir que se instale en esta instalación. No se instala nada hasta que un administrador de la plataforma aprueba la solicitud aquí.",
                     "docsLink": "Cómo funcionan las solicitudes de instalación",
                     "unavailable": "No se pudieron cargar las solicitudes de instalación en este momento.",
                     "integrationOff": "Las solicitudes de instalación de apps.ever.co no están activadas para esta instalación. Un propietario de una organización las activa en Ever Platform.",
-                    "installerDisabled": "Las instalaciones dinámicas de plugins están desactivadas en esta instalación, así que aquí no se puede aprobar una solicitud. Aún puedes rechazarla.",
-                    "installerDocs": "Acerca de las instalaciones de plugins",
+                    "installerDisabled": "Las instalaciones dinámicas de complementos están desactivadas en esta instalación, así que aquí no se puede aprobar una solicitud. Aún puedes rechazarla.",
+                    "installerDocs": "Acerca de las instalaciones de complementos",
                     "empty": "Todavía no hay solicitudes de instalación.",
                     "integrity": "Integridad",
                     "integrityNotDeclared": "No declarada",
@@ -7402,9 +7426,9 @@
                     "edition": "Edición",
                     "noEdition": "Ninguna",
                     "received": "Recibida el",
-                    "installedAs": "Instalado como el plugin {plugin} {version}",
-                    "removalRequested": "apps.ever.co pidió eliminar este plugin. No se elimina nada a menos que un administrador de la plataforma lo desinstale en Plugins.",
-                    "allowlistCheckbox": "Añadir {package} a la lista de plugins permitidos",
+                    "installedAs": "Instalado como el complemento {plugin} {version}",
+                    "removalRequested": "apps.ever.co pidió eliminar este complemento. No se elimina nada a menos que un administrador de la plataforma lo desinstale en Complementos.",
+                    "allowlistCheckbox": "Añadir {package} a la lista de complementos permitidos",
                     "allowlistNote": "Ever Platform nunca cambia esta lista; solo tú lo haces.",
                     "approve": "Aprobar e instalar",
                     "decline": "Rechazar",
@@ -7422,19 +7446,19 @@
                     },
                     "details": {
                         "checksumMismatch": "El paquete no coincidía con la integridad declarada por apps.ever.co, así que no se instaló.",
-                        "incompatibleVersion": "El paquete no es un plugin que esta instalación pueda ejecutar.",
-                        "installerDisabled": "Las instalaciones dinámicas de plugins están desactivadas en esta instalación.",
-                        "permissionDenied": "No instalado: rechazado aquí o bloqueado por la lista de plugins permitidos.",
+                        "incompatibleVersion": "El paquete no es un complemento que esta instalación pueda ejecutar.",
+                        "installerDisabled": "Las instalaciones dinámicas de complementos están desactivadas en esta instalación.",
+                        "permissionDenied": "No instalado: rechazado aquí o bloqueado por la lista de complementos permitidos.",
                         "unknown": "La instalación no se completó. Los registros de la API indican el motivo."
                     },
                     "notInstallable": {
-                        "sourceNotSupported": "Esta instalación solo instala plugins desde npm, así que esta solicitud no se puede instalar aquí.",
-                        "pluginUnknown": "Ningún plugin de esta instalación está publicado como este paquete, así que esta solicitud no se puede instalar aquí."
+                        "sourceNotSupported": "Esta instalación solo instala complementos desde npm, así que esta solicitud no se puede instalar aquí.",
+                        "pluginUnknown": "Ningún complemento de esta instalación está publicado como este paquete, así que esta solicitud no se puede instalar aquí."
                     },
                     "errors": {
-                        "packageNotAllowlisted": "Este paquete no está en la lista de plugins permitidos. Marca la casilla para añadirlo o rechaza la solicitud.",
-                        "packageAllowlistDisabled": "Este paquete está desactivado en la lista de plugins permitidos. Actívalo allí primero o rechaza la solicitud.",
-                        "installerDisabled": "Las instalaciones dinámicas de plugins están desactivadas en esta instalación.",
+                        "packageNotAllowlisted": "Este paquete no está en la lista de complementos permitidos. Marca la casilla para añadirlo o rechaza la solicitud.",
+                        "packageAllowlistDisabled": "Este paquete está desactivado en la lista de complementos permitidos. Actívalo allí primero o rechaza la solicitud.",
+                        "installerDisabled": "Las instalaciones dinámicas de complementos están desactivadas en esta instalación.",
                         "notInstallable": "Esta solicitud no se puede instalar en esta instalación.",
                         "notOpen": "Esta solicitud ya se respondió o se retiró. Recarga la página.",
                         "integrationNotEnabled": "Las solicitudes de instalación de apps.ever.co ya no están activadas para esta instalación.",
@@ -7476,7 +7500,7 @@
                         "ui": "Desactivado (aquí)",
                         "cloud-managed": "Activado: gestionado por Ever Cloud",
                         "key_unreadable": "Activado, pero no se puede leer la clave de estadísticas (falta la clave de cifrado con la que se guardó o ha cambiado): no se puede enviar nada. Restaura PLUGIN_SECRET_ENCRYPTION_KEY o restablece la identidad de la instancia.",
-                        "sink_unavailable": "Activado, pero el plugin de envío no está disponible: no se puede enviar nada"
+                        "sink_unavailable": "Activado, pero el complemento de envío no está disponible: no se puede enviar nada"
                     },
                     "sendNow": {
                         "button": "Enviar ahora",
@@ -7814,7 +7838,7 @@
             "overviewProgressLabel": "{percent}% del límite de {cap}",
             "overviewOverageSuffix": " (sobrecarga permitida)",
             "overviewEmpty": "No se estableció un límite mensual. Agrega uno en Presupuestos y Uso para habilitar alertas.",
-            "topPluginsTitle": "Principales plugins por gasto",
+            "topPluginsTitle": "Principales complementos por gasto",
             "topPluginsEmpty": "Aún no se ha registrado uso en este período.",
             "trendTitle": "Gasto diario — {period}",
             "trendEmpty": "Aún no se ha registrado uso en este período.",
@@ -8116,6 +8140,7 @@
                         "emailPlaceholder": "déjelo vacío para entrega manual"
                     },
                     "errors": {
+                        "notPermitted": "Tu rol en este Work no te permite crear esta invitación. Pide a un propietario del Work que la envíe.",
                         "emailRequired": "La dirección de correo electrónico es obligatoria.",
                         "providerUsernameRequired": "El nombre de usuario del proveedor es obligatorio para las invitaciones de reclamación de propiedad.",
                         "failed": "No se pudo invitar al miembro. Inténtalo de nuevo."
@@ -8250,7 +8275,12 @@
                         "description": "Completa una ejecución manual exitosa para desbloquear la programación automatizada. Una vez que tu Work tenga datos, lo mantendremos fresco por ti.",
                         "refresh": "Actualizar estado"
                     },
-                    "requiresGeneration": "Ejecuta al menos una generación de elementos antes de activar programaciones."
+                    "requiresGeneration": "Ejecuta al menos una generación de elementos antes de activar programaciones.",
+                    "blocked": {
+                        "disabled": "Las actualizaciones programadas están desactivadas en este momento.",
+                        "setupRequired": "Completa la configuración inicial del Work antes de activar las actualizaciones programadas.",
+                        "checkFailed": "No se ha podido comprobar si la programación está disponible. Inténtalo de nuevo en un momento."
+                    }
                 },
                 "actions": {
                     "invalid": "Datos inválidos",
@@ -8351,7 +8381,7 @@
                 },
                 "schedule": {
                     "label": "Generar según una programación",
-                    "description": "Escribe la siguiente comparación por sí solo con la frecuencia definida en el plugin Comparison Generator. Se comprueba cada 6 horas."
+                    "description": "Escribe la siguiente comparación por sí solo con la frecuencia definida en el complemento Comparison Generator. Se comprueba cada 6 horas."
                 },
                 "manualForm": {
                     "title": "Comparar dos elementos",
@@ -9015,7 +9045,7 @@
                 "requiredInfo": "Información requerida",
                 "updateConfiguration": "Actualizar configuración",
                 "promptRequired": "El prompt es requerido",
-                "unconfiguredProviders": "{providers} no configurado. Visita Configuración → Plugins para configurarlo antes de generar.",
+                "unconfiguredProviders": "{providers} no configurado. Visita Configuración → Complementos para configurarlo antes de generar.",
                 "operationStartedSuccessfully": "Operación iniciada correctamente",
                 "failedToStartOperation": "Error al iniciar la operación",
                 "templateSwitched": "Plantilla cambiada. Inicie la generación de nuevo para continuar con la nueva plantilla.",
@@ -9138,7 +9168,7 @@
                 "useWorkDefault": "Usar predeterminado del Work",
                 "default": "Predeterminado",
                 "notConfigured": "No configurado",
-                "notConfiguredTooltip": "Este proveedor requiere configuración. Visita Configuración → Plugins para configurarlo.",
+                "notConfiguredTooltip": "Este proveedor requiere configuración. Visita Configuración → Complementos para configurarlo.",
                 "changeModels": "Cambio",
                 "jsonObjectError": "El valor debe ser un objeto JSON",
                 "invalidJsonError": "Formato JSON inválido"
@@ -9434,7 +9464,7 @@
                         "sourceOfferMissing": "Un repositorio privado necesita una URL de oferta de origen para esta licencia.",
                         "sourceRelationMismatch": "La especificación declara `source.relation: {declared}` pero esta App Work se creó como `{recorded}`.",
                         "blueprintUnknown": "El catálogo de Apps no lista el Blueprint `{id}`.",
-                        "buildStrategyUnavailable": "Ningún plugin de compilación habilitado soporta la estrategia `{strategy}`.",
+                        "buildStrategyUnavailable": "Ningún complemento de compilación habilitado soporta la estrategia `{strategy}`.",
                         "dependencyUnavailable": "No hay ningún proveedor de {kind} disponible.",
                         "trackedBranchMissing": "La rama rastreada no existe.",
                         "overrideNotAllowed": "`{name}` no se puede cambiar aquí. Lo que se puede cambiar: {allowed}.",
@@ -9524,7 +9554,7 @@
                 },
                 "budgets": {
                     "title": "Presupuestos y Uso",
-                    "description": "Establece límites mensuales de gasto para este Work. Las alertas se activan en el 75%, 90%, 100%; en el 100% las nuevas llamadas de plugin se bloquean a menos que se permita el exceso.",
+                    "description": "Establece límites mensuales de gasto para este Work. Las alertas se activan en el 75%, 90%, 100%; en el 100% las nuevas llamadas de complemento se bloquean a menos que se permita el exceso.",
                     "periodLabel": "{period} · gastado {spent}",
                     "globalCap": {
                         "heading": "Límite global",
@@ -9544,38 +9574,38 @@
                         "deleteError": "Error en la eliminación de presupuesto global"
                     },
                     "pluginCaps": {
-                        "heading": "Límites por plugin",
-                        "subheading": "Opcional. Establece un límite para un plugin individual junto con el límite global.",
-                        "empty": "Sin límites por plugin. Agrega uno a continuación.",
+                        "heading": "Límites por complemento",
+                        "subheading": "Opcional. Establece un límite para un complemento individual junto con el límite global.",
+                        "empty": "Sin límites por complemento. Agrega uno a continuación.",
                         "rowSpend": "Gastado {spent} de {cap} ({percent}%)",
                         "overageSuffix": " · sobrecarga permitida",
-                        "addHeading": "Agregar límite de plugin",
-                        "pluginIdLabel": "Plugin",
+                        "addHeading": "Agregar límite de complemento",
+                        "pluginIdLabel": "Complemento",
                         "pluginIdPlaceholder": "ej. openai",
-                        "pluginSelectPlaceholder": "Selecciona un plugin...",
-                        "noEligiblePlugins": "Habilita un plugin de IA, búsqueda, captura de pantalla o extractor de contenido para este Work para establecer un límite por plugin.",
-                        "allPluginsCapped": "Todos los plugins elegibles ya tienen un límite.",
-                        "noMatchingPlugins": "Ningún plugin coincide con esta búsqueda.",
+                        "pluginSelectPlaceholder": "Selecciona un complemento...",
+                        "noEligiblePlugins": "Habilita un complemento de IA, búsqueda, captura de pantalla o extractor de contenido para este Work para establecer un límite por complemento.",
+                        "allPluginsCapped": "Todos los complementos elegibles ya tienen un límite.",
+                        "noMatchingPlugins": "Ningún complemento coincide con esta búsqueda.",
                         "capLabel": "Límite mensual ({currency})",
                         "allowOverageLabel": "Permitir sobrecarga",
                         "addButton": "Agregar límite",
                         "saveButton": "Guardar",
                         "deleteAria": "Eliminar presupuesto",
-                        "errorPluginRequired": "Se requiere el ID del plugin.",
-                        "errorPluginDuplicate": "Ya existe un presupuesto para este plugin.",
+                        "errorPluginRequired": "Se requiere el ID del complemento.",
+                        "errorPluginDuplicate": "Ya existe un presupuesto para este complemento.",
                         "errorPositive": "Ingresa un valor de límite positivo.",
-                        "createSuccess": "Creación de presupuesto de plugin exitosa",
-                        "createError": "Error en la creación de presupuesto de plugin",
-                        "updateSuccess": "Actualización de presupuesto de plugin exitosa",
-                        "updateError": "Error en la actualización de presupuesto de plugin",
-                        "deleteSuccess": "Eliminación de presupuesto de plugin exitosa",
-                        "deleteError": "Error en la eliminación de presupuesto de plugin"
+                        "createSuccess": "Creación de presupuesto de complemento exitosa",
+                        "createError": "Error en la creación de presupuesto de complemento",
+                        "updateSuccess": "Actualización de presupuesto de complemento exitosa",
+                        "updateError": "Error en la actualización de presupuesto de complemento",
+                        "deleteSuccess": "Eliminación de presupuesto de complemento exitosa",
+                        "deleteError": "Error en la eliminación de presupuesto de complemento"
                     },
                     "spendByPlugin": {
-                        "heading": "Gasto por plugin",
+                        "heading": "Gasto por complemento",
                         "subheading": "{period} — desglose de solo lectura obtenido de PluginUsageEvent.",
                         "empty": "No se registró uso en este período.",
-                        "columnPlugin": "Plugin",
+                        "columnPlugin": "Complemento",
                         "columnCapability": "Capacidad",
                         "columnUnits": "Unidades",
                         "columnCost": "Costo"
@@ -10208,19 +10238,19 @@
                     "title": "Sin Proveedor de Despliegue",
                     "description": "Selecciona un proveedor de despliegue para desplegar tu Work.",
                     "selectButton": "Seleccionar y Continuar",
-                    "noProviders": "No hay proveedores de despliegue disponibles. Instala primero un plugin de despliegue"
+                    "noProviders": "No hay proveedores de despliegue disponibles. Instala primero un complemento de despliegue"
                 },
                 "noTokenAlert": {
                     "title": "Se requiere token de {provider}",
-                    "description": "Para desplegar tu Work, necesitas configurar tu token de API de {provider} en Configuración de Plugins.",
+                    "description": "Para desplegar tu Work, necesitas configurar tu token de API de {provider} en Configuración de Complementos.",
                     "unknownProvider": "proveedor de despliegue",
-                    "configureButton": "Configurar en Configuración de Plugins",
+                    "configureButton": "Configurar en Configuración de Complementos",
                     "getTokenButton": "Obtener Token de API",
                     "howTo": {
                         "title": "Cómo configurar el despliegue:",
                         "step1": "Haz clic en 'Obtener Token de API' para abrir el panel de tu proveedor",
                         "step2": "Crea un nuevo token con permisos de despliegue",
-                        "step3": "Configura tu token de API de {provider} en Configuración de Plugins > {provider}",
+                        "step3": "Configura tu token de API de {provider} en Configuración de Complementos > {provider}",
                         "step4": "Regresa aquí para desplegar tu Work"
                     }
                 },
@@ -11935,7 +11965,7 @@
                     },
                     "current": "current",
                     "triggers": {
-                        "manual": "Deploy",
+                        "manual": "Implementar",
                         "build": "Build",
                         "rollback": "Rollback",
                         "specApplied": "App spec change",
@@ -12317,7 +12347,7 @@
                 "noteText": "La generación con IA suele tomar de 2 a 5 minutos dependiendo de la complejidad de tu solicitud. Serás notificado cuando tu Work esté listo.",
                 "errors": {
                     "promptRequired": "Por favor, describe qué tipo de Work quieres crear",
-                    "unconfiguredProviders": "{providers} no configurado. Visita Configuración → Plugins para configurarlo antes de generar.",
+                    "unconfiguredProviders": "{providers} no configurado. Visita Configuración → Complementos para configurarlo antes de generar.",
                     "nameRequired": "El nombre del Work es requerido",
                     "slugRequired": "El slug del Work es requerido",
                     "slugTaken": "Este slug ya existe en tus Works. Elige otro.",
@@ -12582,7 +12612,7 @@
                     "providerRequired": "Por favor, selecciona un proveedor de Git primero",
                     "importFailed": "Error al importar el Work",
                     "linkFailed": "Error al vincular el Work",
-                    "providerNotConfigured": "{provider} no está configurado. Visita Configuración → Plugins para configurarlo antes de importar."
+                    "providerNotConfigured": "{provider} no está configurado. Visita Configuración → Complementos para configurarlo antes de importar."
                 },
                 "success": {
                     "started": "¡Importación iniciada! Redirigiendo a tu Work...",
@@ -12810,7 +12840,7 @@
                 "canImport": "Puedes importar y gestionar repositorios",
                 "connectToStart": "Conecta un proveedor para comenzar",
                 "noProvidersTitle": "No Hay Proveedores de Git Disponibles",
-                "noProvidersSubtitle": "No hay plugins de proveedores de git habilitados actualmente. Contacta a tu administrador para habilitar los plugins de proveedores de git.",
+                "noProvidersSubtitle": "No hay complementos de proveedores de git habilitados actualmente. Contacta a tu administrador para habilitar los complementos de proveedores de git.",
                 "reconnect": "Reconectar",
                 "reconnecting": "Reconectando...",
                 "disconnect": "Desconectar",
@@ -12832,7 +12862,7 @@
             "subtitle": "Gestiona tus claves API e integraciones de terceros",
             "deployment": {
                 "title": "Integración de Despliegue",
-                "subtitle": "Configura proveedores de despliegue en Configuración de Plugins",
+                "subtitle": "Configura proveedores de despliegue en Configuración de Complementos",
                 "connected": "Conectado",
                 "notConnected": "No Conectado",
                 "connectedMessage": "Tu proveedor de despliegue está configurado. Ahora puedes desplegar Works.",
@@ -12993,7 +13023,7 @@
             },
             "fields": {
                 "title": "Título",
-                "titlePlaceholder": "p. ej. Ingresos mensuales de Stripe de 1000 $",
+                "titlePlaceholder": "p. ej. Ingresos mensuales de Stripe de {amount}",
                 "description": "Descripción",
                 "descriptionPlaceholder": "Contexto opcional para este objetivo",
                 "goalKind": "Tipo de objetivo",
@@ -13438,7 +13468,7 @@
             "dockChat": "Mostrar Ever SI junto a la página",
             "openPanel": "Abrir Ever SI",
             "providersError": "No se pudieron cargar los proveedores de IA. Puede que Ever SI no responda correctamente.",
-            "providerNotConfigured": "Este proveedor no está configurado. Configúralo en Plugins.",
+            "providerNotConfigured": "Este proveedor no está configurado. Configúralo en Complementos.",
             "editMessage": "Editar mensaje",
             "saveEdit": "Guardar y Enviar",
             "cancelEdit": "Cancelar",
@@ -13844,7 +13874,7 @@
             "settings": "Configuración",
             "saveSettings": "Guardar configuración",
             "saveAndVerify": "Guardar y verificar",
-            "verifiesOnSaveHint": "Guardar este plugin prueba la conexión y devuelve información del clúster/cuenta.",
+            "verifiesOnSaveHint": "Guardar este complemento prueba la conexión y devuelve información del clúster/cuenta.",
             "verifyClusterHeader": "Conectado al clúster «{name}» ({version}).",
             "verifySuccessHeader": "Conexión verificada.",
             "verifyNoIngressClasses": "No se encontró IngressClass en este clúster. Instala ingress-nginx o Traefik, luego vuelve a guardar para actualizar.",
@@ -15513,9 +15543,9 @@
         },
         "licenceNotice": {
             "overLicence": "Tienes {used, number} miembros. Tu licencia cubre {covered, number}.",
-            "overLicenceDetail": "Añade {gap, plural, one {# miembro} other {# miembros}}: {price, number} $ al mes por miembro.",
+            "overLicenceDetail": "Añade {gap, plural, one {# miembro} other {# miembros}}: {price} al mes por miembro.",
             "noLicence": "Tienes {used, number} miembros. Gratis bajo la AGPL.",
-            "noLicenceDetail": "¿Lo usas para tu empresa? Una licencia cubre {included, number} miembros, y {price, number} $ al mes por cada miembro adicional.",
+            "noLicenceDetail": "¿Lo usas para tu empresa? Una licencia cubre {included, number} miembros, y {price} al mes por cada miembro adicional.",
             "addMembers": "Añadir miembros",
             "seeLicences": "Ver licencias",
             "opensInNewTab": "(se abre en una pestaña nueva)",
@@ -15876,6 +15906,7 @@
             },
             "uploadingPercent": "Subiendo: {progress} por ciento",
             "uploadFailed": "Error al subir",
+            "tooLarge": "El archivo supera el límite de {size}",
             "attachButton": "Añadir archivo adjunto",
             "attachTitle": "Añadir imágenes, archivos o carpetas",
             "attachTitleWithRepo": "Añadir imágenes, archivos, carpetas o un repositorio de GitHub",
@@ -16089,6 +16120,8 @@
                     "user_already_a_member": "Esa persona ya es miembro de esta organización.",
                     "invalid_email": "Esa dirección de email no parece válida.",
                     "organization_has_no_tenant": "Esta organización aún no está configurada del todo, por lo que no puede aceptar miembros.",
+                    "seat_limit_reached": "Todos los asientos de tu plan están en uso. Añade asientos en Facturación o libera uno quitando a un miembro o archivando un agente, y vuelve a enviar la invitación.",
+                    "forbidden": "Solo un administrador de esta organización puede invitar a personas. Pide a un administrador que envíe la invitación.",
                     "unknown": "No se pudo enviar la invitación. Inténtalo de nuevo.",
                     "removeFailed": "No se pudo eliminar a ese miembro. Inténtalo de nuevo.",
                     "revokeFailed": "No se pudo revocar esa invitación. Inténtalo de nuevo."
@@ -16233,8 +16266,8 @@
                 },
                 "providerQuestion": "¿Qué proveedor la gestiona?",
                 "receivingNote": {
-                    "inbound": "Solo {providers} pueden recibir correo. El plugin del proveedor elegido debe estar activado y configurado en Configuración → Plugins.",
-                    "both": "Solo {providers} pueden enviar y recibir correo. El plugin del proveedor elegido debe estar activado y configurado en Configuración → Plugins."
+                    "inbound": "Solo {providers} pueden recibir correo. El complemento del proveedor elegido debe estar activado y configurado en Configuración → Complementos.",
+                    "both": "Solo {providers} pueden enviar y recibir correo. El complemento del proveedor elegido debe estar activado y configurado en Configuración → Complementos."
                 },
                 "address": "Dirección de correo electrónico",
                 "addressPlaceholder": "agentes@tu-dominio.com",
@@ -16244,8 +16277,8 @@
                 "webhookTitle": "Registra este webhook entrante en {provider}:",
                 "webhookSecretRequired": "Los webhooks entrantes sin un secreto válido se rechazan, así que el correo solo llega cuando el secreto está configurado.",
                 "inboundSecret": {
-                    "postmark": "Configura el campo «Inbound webhook secret» del plugin de Postmark (Configuración → Plugins) y registra la URL con él como autenticación Basic: https://postmark:'<'secret>@…",
-                    "mailgun": "Configura el campo «Webhook signing key» del plugin de Mailgun (Configuración → Plugins) y apunta el forward() de una ruta de Mailgun a la URL.",
+                    "postmark": "Configura el campo «Inbound webhook secret» del complemento de Postmark (Configuración → Complementos) y registra la URL con él como autenticación Basic: https://postmark:'<'secret>@…",
+                    "mailgun": "Configura el campo «Webhook signing key» del complemento de Mailgun (Configuración → Complementos) y apunta el forward() de una ruta de Mailgun a la URL.",
                     "everEmailRouter": "Usa una dirección del dominio del enrutador: @ever.email, salvo que el operador haya configurado EVER_EMAIL_DOMAIN (un propietario por buzón). El enrutador compartido ya envía a esta URL en cuanto el operador configura EVER_EMAIL_ROUTER_SECRET; no tienes que registrar nada."
                 },
                 "invalidAddress": "Introduce una dirección de correo válida.",
@@ -19222,9 +19255,9 @@
                     "overlayVpn": "Cliente de VPN overlay"
                 },
                 "loading": "Cargando regiones y precios…",
-                "loadFailed": "No se pudo leer el proveedor. Revisa su token en Plugins.",
-                "empty": "Primero conecta un proveedor de nube. Activa un proveedor en Plugins y guarda su token o inicia sesión.",
-                "openPlugins": "Abrir Plugins",
+                "loadFailed": "No se pudo leer el proveedor. Revisa su token en Complementos.",
+                "empty": "Primero conecta un proveedor de nube. Activa un proveedor en Complementos y guarda su token o inicia sesión.",
+                "openPlugins": "Abrir Complementos",
                 "disclaimer": "Estimaciones según los precios de lista de {provider}; tu factura puede ser distinta.",
                 "limit": "{used} de {max} computadoras en la nube.",
                 "priceChanged": "Los precios cambiaron: ahora {price}/mes. Revísalos y vuelve a crearla.",
@@ -19234,7 +19267,7 @@
                 "createWithPrice": "Crear · {price}/mes",
                 "created": "Creando {name} en {provider}…",
                 "signIn": "Iniciar sesión con {provider}",
-                "signInFailed": "No se pudo empezar el inicio de sesión; guarda en su lugar un token en la configuración del plugin.",
+                "signInFailed": "No se pudo empezar el inicio de sesión; guarda en su lugar un token en la configuración del complemento.",
                 "vpnKey": "Clave de autenticación de la VPN overlay (opcional)",
                 "vpnKeyHint": "El script del primer arranque la usa una sola vez para unirse a tu red. Ever Works nunca la almacena ni la vuelve a mostrar."
             },

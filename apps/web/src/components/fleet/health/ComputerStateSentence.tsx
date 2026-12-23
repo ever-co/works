@@ -52,6 +52,7 @@ export function ComputerStateSentence({
     const now = nowProp ?? ticking;
     const copy = computerStateCopy(
         preferredStateResolution(null, node, { now, canWake: Boolean(wakeVia) }),
+        locale,
     );
 
     const values: Record<string, string | number> = { ...copy.values };
