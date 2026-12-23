@@ -63,9 +63,9 @@ export function ChoiceCard({
                         {icon}
                     </div>
                 ) : null}
-                <div className="min-w-0 flex-1">
+                <div className="min-w-0 flex-1 break-words">
                     <div className="flex items-center justify-between gap-2">
-                        <h4 className="text-sm font-semibold text-text dark:text-text-dark truncate">
+                        <h4 className="min-w-0 text-sm font-semibold text-text dark:text-text-dark">
                             {title}
                         </h4>
                         {selected ? (

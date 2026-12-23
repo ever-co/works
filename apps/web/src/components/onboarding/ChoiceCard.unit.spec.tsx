@@ -21,6 +21,20 @@ describe('ChoiceCard', () => {
         expect(screen.getByText('BYOK')).toBeInTheDocument();
     });
 
+    it('shows the whole name, also in a narrow card', () => {
+        render(
+            <ChoiceCard
+                title="Ever Works AI"
+                description="d"
+                selected
+                available
+                badges={[]}
+                onSelect={() => undefined}
+            />,
+        );
+        expect(screen.getByText('Ever Works AI')).not.toHaveClass('truncate');
+    });
+
     it('calls onSelect when clicked and available', async () => {
         const onSelect = vi.fn();
         render(
