@@ -413,7 +413,7 @@
     "onboarding": {
         "label": "Primeros pasos",
         "title": "Bienvenido a Ever Works",
-        "subtitle": "Crea y publica tu primer trabajo en minutos.",
+        "subtitle": "Crea y publica tu primer Work en minutos.",
         "skipButton": "Omitir por ahora",
         "nextButton": "Siguiente",
         "stepIndex": "Paso {index}",
@@ -421,7 +421,7 @@
             "welcome": {
                 "title": "¿Qué es Ever Works?",
                 "description": "Ever Works es un constructor de trabajos de código abierto. Crea trabajos de contenido estructurado —herramientas, empleos, enlaces, productos— y publícalos como sitios web en vivo.",
-                "detail": "Configurémonos. Conecta tus proveedores a continuación, luego crea tu primer trabajo.",
+                "detail": "Configurémonos. Conecta tus proveedores a continuación, luego crea tu primer Work.",
                 "feature1": {
                     "title": "Contenido impulsado por IA",
                     "description": "Genera y enriquece elementos del trabajo automáticamente usando tu proveedor de IA"
@@ -432,18 +432,18 @@
                 },
                 "feature3": {
                     "title": "Respaldado por Git",
-                    "description": "Cada trabajo es un repositorio de GitHub que posees y controlas"
+                    "description": "Cada Work es un repositorio de GitHub que posees y controlas"
                 }
             },
             "work": {
                 "title": "Crea tu primer Work",
-                "description": "Un trabajo es tu centro de contenido. Agrega elementos, configura el diseño y publícalo con un clic.",
-                "detail": "¡Todo listo! Crea tu primer trabajo para comenzar a construir y publicar contenido.",
+                "description": "Un Work es tu centro de contenido. Agrega elementos, configura el diseño y publícalo con un clic.",
+                "detail": "¡Todo listo! Crea tu primer Work para comenzar a construir y publicar contenido.",
                 "action": "Crear un Work"
             },
             "publish": {
                 "title": "Publicar en vivo",
-                "description": "Conecta Vercel o GitHub para desplegar tu trabajo como un sitio web público — no se necesita configuración de hosting.",
+                "description": "Conecta Vercel o GitHub para desplegar tu Work como un sitio web público — no se necesita configuración de hosting.",
                 "action": "Configurar publicación"
             }
         },
@@ -553,7 +553,7 @@
             "steps": {
                 "model": {
                     "title": "Elige un modelo",
-                    "description": "Elige el modelo Codex que quieres ejecutar para la generación de trabajo de extremo a extremo."
+                    "description": "Elige el modelo Codex que quieres ejecutar para la generación de Works de extremo a extremo."
                 },
                 "credentials": {
                     "title": "Agregar credenciales",
@@ -625,7 +625,7 @@
         "simWizard": {
             "label": "Configuración de SIM AI",
             "title": "Configura SIM AI en dos pasos",
-            "subtitle": "Agrega tu clave API de SIM AI y verifica la conexión para comenzar a delegar la generación de trabajos a flujos de trabajo de SIM.",
+            "subtitle": "Agrega tu clave API de SIM AI y verifica la conexión para comenzar a delegar la generación de Works a flujos de trabajo de SIM.",
             "stepIndex": "Paso {index}",
             "continueButton": "Continuar",
             "steps": {
@@ -5070,14 +5070,14 @@
                 "columnShow": "Mostrar",
                 "columnPin": "Fijar",
                 "notLive": "No está activo — sin dirección",
-                "exposureOff": "Oculto por el Trabajo · Actívalo en los ajustes del Trabajo",
+                "exposureOff": "Oculto por el Work · Actívalo en los ajustes del Work",
                 "pinCounter": "{count} de 6 fijados en uso",
                 "pinLimit": "El límite son seis fijados. Quita uno primero.",
                 "moveUp": "Subir",
                 "moveDown": "Bajar",
                 "sectionPlatforms": "Apps de Ever",
                 "sectionWorksShort": "Tus apps",
-                "exposureOffAction": "Oculto por el Trabajo · Actívalo en los ajustes del Trabajo",
+                "exposureOffAction": "Oculto por el Work · Actívalo en los ajustes del Work",
                 "showToggleLabel": "Mostrar {name}",
                 "pinToggleLabel": "Fijar {name}",
                 "dragHandleLabel": "Reordenar {name}",
@@ -5121,11 +5121,11 @@
                 "sections": {
                     "agent": {
                         "title": "Planificación del agente de Work",
-                        "description": "Permite que el agente planifique, investigue y prepare trabajos a partir de solicitudes de build de alto nivel."
+                        "description": "Prepara planes de Works listos para aprobar a partir de solicitudes de build de alto nivel. La ejecución en vivo permanece bloqueada hasta que se conecte un ejecutor."
                     },
                     "guardrails": {
                         "title": "Limitaciones",
-                        "description": "Establece límites estrictos antes de que el agente pueda crear trabajos, agregar elementos o gastar presupuesto."
+                        "description": "Establece límites estrictos que la futura ejecución en vivo deberá respetar antes de crear Works, agregar elementos o gastar presupuesto."
                     },
                     "queue": {
                         "title": "Encolar solicitud de build",
@@ -5137,7 +5137,7 @@
                     },
                     "recentGoals": {
                         "title": "Solicitudes de build recientes",
-                        "description": "Instrucciones del agente de trabajo pendientes, en ejecución y completadas."
+                        "description": "Instrucciones del agente de Work pendientes, en ejecución y completadas."
                     },
                     "autoGenerateIdeas": {
                         "title": "Generar Ideas automáticamente",
@@ -5188,7 +5188,7 @@
                     "stop": "Detener"
                 },
                 "queue": {
-                    "placeholder": "Crear un trabajo de las 50 startups de IA en salud más importantes"
+                    "placeholder": "Crear un Work con las 50 startups de IA en salud más importantes"
                 },
                 "metrics": {
                     "works": "Works",
@@ -5199,8 +5199,8 @@
                     "liveRun": "Ejecución en vivo"
                 },
                 "empty": {
-                    "noActiveRun": "No hay ejecución activa del agente de trabajo.",
-                    "noGoals": "Aún no hay solicitudes de build para el agente de trabajo.",
+                    "noActiveRun": "No hay ejecución activa del agente de Work.",
+                    "noGoals": "Aún no hay solicitudes de build para el agente de Work.",
                     "waitingForUpdate": "Esperando la primera actualización de ejecución."
                 },
                 "toasts": {
@@ -5208,7 +5208,7 @@
                     "settingsError": "Error al guardar la configuración",
                     "goalQueued": "Plan del agente de Work preparado",
                     "goalError": "Error al encolar la solicitud de build",
-                    "goalCanceled": "Solicitud de build del agente de trabajo cancelada",
+                    "goalCanceled": "Solicitud de build del agente de Work cancelada",
                     "cancelError": "Error al cancelar la solicitud de build"
                 }
             },
@@ -5319,9 +5319,9 @@
                     "title": "Pipeline predeterminado",
                     "description": "Elige qué pipeline se usa por defecto al generar elementos de trabajo.",
                     "autoLabel": "Automático",
-                    "autoDescription": "Usar el pipeline resuelto por el sistema para cada trabajo",
+                    "autoDescription": "Usar el pipeline resuelto por el sistema para cada Work",
                     "enforceLabel": "Forzar este predeterminado",
-                    "enforceDescription": "Siempre preseleccionar este pipeline, incluso cuando un trabajo tiene su propio pipeline configurado. Aún puedes cambiar pipelines manualmente en el formulario.",
+                    "enforceDescription": "Siempre preseleccionar este pipeline, incluso cuando un Work tiene su propio pipeline configurado. Aún puedes cambiar pipelines manualmente en el formulario.",
                     "saveFailed": "Error al guardar pipeline predeterminado"
                 },
                 "voiceDefault": {
@@ -5339,7 +5339,7 @@
                 "subtitle": "Actualiza la información de tu perfil y avatar",
                 "budgetAlerts": {
                     "title": "Alertas de presupuesto por correo electrónico",
-                    "description": "Recibe un correo electrónico cuando el gasto mensual de un trabajo supera el 75%, 90%, 100% o supera el límite. La notificación en la aplicación siempre se activa independientemente de esta configuración.",
+                    "description": "Recibe un correo electrónico cuando el gasto mensual de un Work supera el 75%, 90%, 100% o supera el límite. La notificación en la aplicación siempre se activa independientemente de esta configuración.",
                     "toggleLabel": "Envíame alertas de presupuesto por correo electrónico"
                 },
                 "fields": {
@@ -5432,7 +5432,7 @@
                     "cannotDisconnect": "Primero añade otra forma de iniciar sesión: Ever ID es la única que tiene esta cuenta.",
                     "setPassword": "Establecer una contraseña",
                     "turnedOff": "Iniciar sesión con Ever ID está desactivado en esta instalación.",
-                    "appsTitle": "Apps que pueden ver tus trabajos de app",
+                    "appsTitle": "Apps que pueden ver tus App Works",
                     "appLastUsed": "{app} — usada por última vez {ago}",
                     "manageInEverId": "Gestionar en Ever ID",
                     "opensInNewTab": "(se abre en una pestaña nueva)",
@@ -7240,7 +7240,7 @@
         },
         "adminUsage": {
             "title": "Uso de la plataforma",
-            "description": "Gasto entre usuarios y trabajos para el período actual. Solo para operadores auto-hospedados.",
+            "description": "Gasto entre usuarios y Works para el período actual. Solo para operadores auto-hospedados.",
             "periodLabel": "{period}",
             "totalSpend": "Gasto total: {amount}",
             "empty": "No se registró uso en este período.",
@@ -12666,7 +12666,7 @@
                 "confirmItems": [
                     "Tu cuenta y perfil",
                     "Todos tus trabajos",
-                    "Todos los elementos y datos de los trabajos",
+                    "Todos los elementos y datos de los Works",
                     "Claves API e integraciones",
                     "Todos los sitios web asociados"
                 ],
@@ -14689,12 +14689,12 @@
             },
             "oauthRequired": "Conexión OAuth requerida. Por favor, conecta tu cuenta {provider} primero.",
             "githubRequired": "Conexión de GitHub requerida. Por favor, conecta tu cuenta de GitHub primero.",
-            "createSuccess": "¡Trabajo creado exitosamente!",
+            "createSuccess": "¡Work creado exitosamente!",
             "createFailed": "Fallo al crear el Work",
-            "updateSuccess": "¡Trabajo actualizado exitosamente!",
+            "updateSuccess": "¡Work actualizado exitosamente!",
             "updateFailed": "Fallo al actualizar el Work",
-            "invalidGeneratedData": "Fallo al generar datos válidos del trabajo",
-            "aiGenerationStarted": "¡Creación de trabajo iniciada! La IA está generando contenido...",
+            "invalidGeneratedData": "Fallo al generar datos válidos del Work",
+            "aiGenerationStarted": "¡Creación del Work iniciada! La IA está generando contenido...",
             "generationNotStarted": "El Work se creó, pero su generación no se inició: {reason}. Ábrelo para volver a intentarlo.",
             "invalidId": "ID de Work inválido",
             "deleteSuccess": "Work eliminado exitosamente",
@@ -14718,7 +14718,7 @@
                 "invalidUrl": "Introduce la URL de un repositorio de GitHub, como https://github.com/owner/repo",
                 "inspectFailed": "No se pudo comprobar este repositorio. Inténtalo de nuevo."
             },
-            "kindUnavailable": "Este tipo de trabajo aún no está disponible."
+            "kindUnavailable": "Este tipo de Work aún no está disponible."
         },
         "generator": {
             "promptRequired": "El prompt es requerido",
@@ -14784,7 +14784,7 @@
         "deploy": {
             "deployFailed": "Fallo al implementar",
             "updateRepositoryFailed": "Fallo al actualizar repositorio",
-            "updateSettingsFailed": "Fallo al actualizar la configuración de la plantilla de trabajo"
+            "updateSettingsFailed": "Fallo al actualizar la configuración de la plantilla de Work"
         }
     },
     "validation": {
@@ -18778,7 +18778,7 @@
             "save": "Guardar mi cuenta"
         },
         "strip": {
-            "message": "Estás usando una cuenta temporal. Regístrate para conservar tus trabajos.",
+            "message": "Estás usando una cuenta temporal. Regístrate para conservar tus Works.",
             "deletedInDays": "Se elimina en {days, plural, one {# día} other {# días}} {hours} h",
             "deletedInHours": "Se elimina en {hours} h",
             "deletedSoon": "Se elimina en menos de una hora",
@@ -18787,16 +18787,16 @@
         "save": {
             "metaTitle": "Guarda tu cuenta",
             "title": "Guarda tu cuenta",
-            "intro": "Añade un email y una contraseña para conservar esta cuenta. Nada cambia de sitio: tus trabajos, sus repositorios y tu configuración se quedan exactamente donde están.",
-            "deadlineDays": "Si no, esta cuenta y sus trabajos se eliminan en {days, plural, one {# día} other {# días}} {hours} h.",
-            "deadlineHours": "Si no, esta cuenta y sus trabajos se eliminan en {hours} h.",
-            "deadlineSoon": "Si no, esta cuenta y sus trabajos se eliminan en menos de una hora.",
-            "deadlineUnknown": "Si no, esta cuenta y sus trabajos se eliminan al cabo de unos días.",
+            "intro": "Añade un email y una contraseña para conservar esta cuenta. Nada cambia de sitio: tus Works, sus repositorios y tu configuración se quedan exactamente donde están.",
+            "deadlineDays": "Si no, esta cuenta y sus Works se eliminan en {days, plural, one {# día} other {# días}} {hours} h.",
+            "deadlineHours": "Si no, esta cuenta y sus Works se eliminan en {hours} h.",
+            "deadlineSoon": "Si no, esta cuenta y sus Works se eliminan en menos de una hora.",
+            "deadlineUnknown": "Si no, esta cuenta y sus Works se eliminan al cabo de unos días.",
             "worksHeading": "Se conservan con tu cuenta",
             "worksMore": "y {count} más",
             "submit": "Guardar mi cuenta",
             "submitting": "Guardando…",
-            "otherAccount": "Iniciar sesión en otra cuenta no mueve estos trabajos a ella.",
+            "otherAccount": "Iniciar sesión en otra cuenta no mueve estos Works a ella.",
             "usernameLabel": "Nombre de usuario (opcional)",
             "usernamePlaceholder": "juan-perez",
             "usernameHint": "Déjalo vacío para obtener uno basado en tu email. Puedes cambiarlo más tarde.",
@@ -18806,7 +18806,7 @@
             "orSaveWith": "O guárdala con",
             "providerNeedsTerms": "Primero acepta los Términos de Servicio y la Política de Privacidad de arriba",
             "errors": {
-                "emailTaken": "Este email ya tiene una cuenta. Usa otro email para conservar estos trabajos en esta cuenta.",
+                "emailTaken": "Este email ya tiene una cuenta. Usa otro email para conservar estos Works en esta cuenta.",
                 "notTemporary": "Esta cuenta ya está guardada o no se puede guardar aquí.",
                 "tooManyAttempts": "Demasiados intentos. Espera un rato y vuelve a intentarlo.",
                 "rejected": "No se pudo guardar la cuenta con estos datos. Revísalos y vuelve a intentarlo.",
@@ -18829,28 +18829,28 @@
         },
         "savedSignIn": {
             "title": "Tu cuenta está guardada",
-            "body": "Confirma tu email si se te pide y luego inicia sesión con tu email y tu contraseña. Tus trabajos te esperan.",
-            "bodyWithProvider": "Inicia sesión con {provider}. Tus trabajos te esperan."
+            "body": "Confirma tu email si se te pide y luego inicia sesión con tu email y tu contraseña. Tus Works te esperan.",
+            "bodyWithProvider": "Inicia sesión con {provider}. Tus Works te esperan."
         },
         "saved": {
             "title": "Cuenta guardada",
-            "description": "Tus trabajos se quedan contigo. A partir de ahora, inicia sesión con tu email y tu contraseña.",
-            "descriptionWithProvider": "Tus trabajos se quedan contigo. A partir de ahora, inicia sesión con {provider}."
+            "description": "Tus Works se quedan contigo. A partir de ahora, inicia sesión con tu email y tu contraseña.",
+            "descriptionWithProvider": "Tus Works se quedan contigo. A partir de ahora, inicia sesión con {provider}."
         },
         "reminder": {
             "ready": "Tu Work está listo",
-            "kept": "Este trabajo está en una cuenta temporal",
+            "kept": "Este Work está en una cuenta temporal",
             "description": "Guarda tu cuenta para conservarlo. Las cuentas temporales se eliminan al cabo de unos días.",
             "action": "Guardar mi cuenta"
         },
         "login": {
             "title": "Has iniciado sesión en una cuenta temporal",
-            "body": "Si inicias sesión en otra cuenta, los trabajos de esta se quedan atrás y se eliminan con ella. Guarda primero esta cuenta para conservarlos.",
+            "body": "Si inicias sesión en otra cuenta, los Works de esta se quedan atrás y se eliminan con ella. Guarda primero esta cuenta para conservarlos.",
             "action": "Guardar primero esta cuenta"
         },
         "signOut": {
             "title": "¿Cerrar sesión en una cuenta temporal?",
-            "body": "Después de cerrar sesión no podrás volver a una cuenta temporal, y sus trabajos se eliminan con ella. Guarda primero la cuenta para conservarlos.",
+            "body": "Después de cerrar sesión no podrás volver a una cuenta temporal, y sus Works se eliminan con ella. Guarda primero la cuenta para conservarlos.",
             "save": "Guardar mi cuenta",
             "confirm": "Cerrar sesión de todos modos",
             "cancel": "Cancelar"
@@ -18921,7 +18921,7 @@
             "transferNote": "Al aceptar se iniciará la transferencia del repositorio. Es posible que después tengas que confirmarla en tu proveedor de Git."
         },
         "errors": {
-            "outsideOrganization": "Este Trabajo pertenece a una organización de la que no formas parte, por lo que no puede pasar a tu cuenta. Pide a la persona que te invitó que te añada al Trabajo como administrador.",
+            "outsideOrganization": "Este Work pertenece a una organización de la que no formas parte, por lo que no puede pasar a tu cuenta. Pide a la persona que te invitó que te añada al Work como administrador.",
             "notFound": "Este enlace de invitación no es válido.",
             "revoked": "Esta invitación se ha revocado.",
             "alreadyAccepted": "Esta invitación ya se ha aceptado.",

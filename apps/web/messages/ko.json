@@ -413,7 +413,7 @@
     "onboarding": {
         "label": "시작하기",
         "title": "Ever Works에 오신 것을 환영합니다",
-        "subtitle": "몇 분 만에 첫 번째 워크를 빌드하고 게시하세요.",
+        "subtitle": "몇 분 만에 첫 번째 Work를 빌드하고 게시하세요.",
         "skipButton": "지금은 건너뛰기",
         "nextButton": "다음",
         "stepIndex": "단계 {index}",
@@ -421,7 +421,7 @@
             "welcome": {
                 "title": "Ever Works란 무엇인가요?",
                 "description": "Ever Works는 오픈 소스 워크 빌더입니다. 도구, 채용, 링크, 제품 등의 구조화된 콘텐츠 워크를 생성하고 라이브 웹사이트로 게시하세요.",
-                "detail": "설정을 시작해 보세요. 아래에서 제공자를 연결한 후 첫 번째 워크를 생성하세요.",
+                "detail": "설정을 시작해 보세요. 아래에서 제공자를 연결한 후 첫 번째 Work를 생성하세요.",
                 "feature1": {
                     "title": "AI 기반 콘텐츠",
                     "description": "AI 제공자를 사용하여 워크 항목을 자동으로 생성하고 풍부하게 만드세요."
@@ -432,18 +432,18 @@
                 },
                 "feature3": {
                     "title": "Git 기반",
-                    "description": "모든 워크는 사용자가 소유하고 제어하는 GitHub 저장소입니다."
+                    "description": "모든 Work는 사용자가 소유하고 제어하는 GitHub 저장소입니다."
                 }
             },
             "work": {
                 "title": "첫 번째 Work 생성",
-                "description": "워크는 콘텐츠 허브입니다. 항목을 추가하고 레이아웃을 구성한 후 한 번의 클릭으로 게시하세요.",
-                "detail": "모든 설정이 완료되었습니다! 콘텐츠를 빌드하고 게시하기 위해 첫 번째 워크를 생성하세요.",
+                "description": "Work는 콘텐츠 허브입니다. 항목을 추가하고 레이아웃을 구성한 후 한 번의 클릭으로 게시하세요.",
+                "detail": "모든 설정이 완료되었습니다! 콘텐츠를 빌드하고 게시하기 위해 첫 번째 Work를 생성하세요.",
                 "action": "Work 생성"
             },
             "publish": {
                 "title": "라이브로 전환",
-                "description": "Vercel 또는 GitHub를 연결하여 워크를 공개 웹사이트로 배포하세요 — 호스팅 구성이 필요 없습니다.",
+                "description": "Vercel 또는 GitHub를 연결하여 Work를 공개 웹사이트로 배포하세요 — 호스팅 구성이 필요 없습니다.",
                 "action": "게시 설정"
             }
         },
@@ -553,7 +553,7 @@
             "steps": {
                 "model": {
                     "title": "모델 선택",
-                    "description": "엔드투엔드 워크 생성에 실행할 Codex 모델을 선택하세요."
+                    "description": "엔드투엔드 Work 생성에 실행할 Codex 모델을 선택하세요."
                 },
                 "credentials": {
                     "title": "자격 증명 추가",
@@ -625,7 +625,7 @@
         "simWizard": {
             "label": "SIM AI 설정",
             "title": "2단계로 SIM AI 설정",
-            "subtitle": "SIM AI API 키를 추가하고 연결을 확인하여 워크 생성을 SIM 워크플로에 위임하세요.",
+            "subtitle": "SIM AI API 키를 추가하고 연결을 확인하여 Work 생성을 SIM 워크플로에 위임하세요.",
             "stepIndex": "단계 {index}",
             "continueButton": "계속",
             "steps": {
@@ -4829,14 +4829,14 @@
                 "columnShow": "표시",
                 "columnPin": "고정",
                 "notLive": "라이브 아님 — 주소 없음",
-                "exposureOff": "워크에서 숨김 · 워크 설정에서 켜세요",
+                "exposureOff": "Work에서 숨김 · Work 설정에서 켜세요",
                 "pinCounter": "6개 중 {count}개 고정 사용",
                 "pinLimit": "고정은 6개까지입니다. 먼저 하나를 해제하세요.",
                 "moveUp": "위로 이동",
                 "moveDown": "아래로 이동",
                 "sectionPlatforms": "Ever 앱",
                 "sectionWorksShort": "내 앱",
-                "exposureOffAction": "워크에서 숨김 · 워크 설정에서 켜세요",
+                "exposureOffAction": "Work에서 숨김 · Work 설정에서 켜세요",
                 "showToggleLabel": "{name} 표시",
                 "pinToggleLabel": "{name} 고정",
                 "dragHandleLabel": "{name} 순서 변경",
@@ -5078,9 +5078,9 @@
                     "title": "기본 파이프라인",
                     "description": "워크 항목 생성 시 기본으로 사용되는 파이프라인을 선택하세요.",
                     "autoLabel": "자동",
-                    "autoDescription": "각 워크에 대해 시스템이 해결한 파이프라인 사용",
+                    "autoDescription": "각 Work에 대해 시스템이 해결한 파이프라인 사용",
                     "enforceLabel": "이 기본값 강제",
-                    "enforceDescription": "워크에 자체 파이프라인이 구성되어 있어도 항상 이 파이프라인을 미리 선택합니다. 폼에서 수동으로 파이프라인을 전환할 수 있습니다.",
+                    "enforceDescription": "Work에 자체 파이프라인이 구성되어 있어도 항상 이 파이프라인을 미리 선택합니다. 폼에서 수동으로 파이프라인을 전환할 수 있습니다.",
                     "saveFailed": "기본 파이프라인 저장에 실패했습니다"
                 },
                 "voiceDefault": {
@@ -5098,7 +5098,7 @@
                 "subtitle": "프로필 정보 및 아바타 업데이트",
                 "budgetAlerts": {
                     "title": "예산 알림 이메일",
-                    "description": "워크의 월간 지출이 75%, 90%, 100%를 넘거나 초과 사용에 들어가면 이메일을 받습니다. 앱 내 알림은 이 설정과 관계없이 항상 전송됩니다.",
+                    "description": "Work의 월간 지출이 75%, 90%, 100%를 넘거나 초과 사용에 들어가면 이메일을 받습니다. 앱 내 알림은 이 설정과 관계없이 항상 전송됩니다.",
                     "toggleLabel": "예산 알림을 이메일로 받기"
                 },
                 "fields": {
@@ -5191,7 +5191,7 @@
                     "cannotDisconnect": "먼저 다른 로그인 방법을 추가하세요. 이 계정의 로그인 방법은 Ever ID뿐입니다.",
                     "setPassword": "비밀번호 설정",
                     "turnedOff": "이 설치에서는 Ever ID 로그인이 꺼져 있습니다.",
-                    "appsTitle": "내 앱 워크를 볼 수 있는 앱",
+                    "appsTitle": "내 App Works를 볼 수 있는 앱",
                     "appLastUsed": "{app} — 마지막 사용: {ago}",
                     "manageInEverId": "Ever ID에서 관리",
                     "opensInNewTab": "(새 탭에서 열림)",
@@ -6999,7 +6999,7 @@
         },
         "adminUsage": {
             "title": "플랫폼 사용량",
-            "description": "현재 기간의 전체 사용자 및 전체 워크 지출입니다. 자체 호스팅 운영자 전용입니다.",
+            "description": "현재 기간의 전체 사용자 및 전체 Work 지출입니다. 자체 호스팅 운영자 전용입니다.",
             "periodLabel": "{period}",
             "totalSpend": "총지출: {amount}",
             "empty": "이 기간에 기록된 사용량이 없습니다.",
@@ -12426,7 +12426,7 @@
                 "confirmItems": [
                     "계정 및 프로필",
                     "모든 워크",
-                    "모든 워크 항목 및 데이터",
+                    "모든 Work 항목 및 데이터",
                     "API 키 및 통합",
                     "모든 관련 웹사이트"
                 ],
@@ -14690,12 +14690,12 @@
             },
             "oauthRequired": "OAuth 연결이 필요합니다. 먼저 {provider} 계정을 연결하세요.",
             "githubRequired": "GitHub 연결이 필요합니다. 먼저 GitHub 계정을 연결하세요.",
-            "createSuccess": "워크가 성공적으로 생성되었습니다!",
+            "createSuccess": "Work가 성공적으로 생성되었습니다!",
             "createFailed": "Work 생성 실패",
-            "updateSuccess": "워크가 성공적으로 업데이트되었습니다!",
+            "updateSuccess": "Work가 성공적으로 업데이트되었습니다!",
             "updateFailed": "Work 업데이트 실패",
-            "invalidGeneratedData": "유효한 워크 데이터 생성 실패",
-            "aiGenerationStarted": "워크 생성이 시작되었습니다! AI가 콘텐츠를 생성 중입니다...",
+            "invalidGeneratedData": "유효한 Work 데이터 생성 실패",
+            "aiGenerationStarted": "Work 생성이 시작되었습니다! AI가 콘텐츠를 생성 중입니다...",
             "generationNotStarted": "Work를 만들었지만 생성 작업이 시작되지 않았습니다: {reason}. Work를 열어 다시 시도하세요.",
             "invalidId": "잘못된 Work ID",
             "deleteSuccess": "Work가 성공적으로 삭제되었습니다",
@@ -14719,7 +14719,7 @@
                 "invalidUrl": "https://github.com/owner/repo 같은 GitHub 리포지토리 URL을 입력하세요",
                 "inspectFailed": "이 리포지토리를 확인할 수 없습니다. 다시 시도해 주세요."
             },
-            "kindUnavailable": "이 유형의 워크는 아직 사용할 수 없습니다."
+            "kindUnavailable": "이 유형의 Work는 아직 사용할 수 없습니다."
         },
         "generator": {
             "promptRequired": "프롬프트가 필요합니다",
@@ -14785,7 +14785,7 @@
         "deploy": {
             "deployFailed": "배포 실패",
             "updateRepositoryFailed": "리포지토리 업데이트 실패",
-            "updateSettingsFailed": "워크 템플릿 설정 업데이트 실패"
+            "updateSettingsFailed": "Work 템플릿 설정 업데이트 실패"
         }
     },
     "validation": {
@@ -18779,7 +18779,7 @@
             "save": "내 계정 저장"
         },
         "strip": {
-            "message": "임시 계정을 사용 중입니다. 워크를 유지하려면 가입하세요.",
+            "message": "임시 계정을 사용 중입니다. Works를 유지하려면 가입하세요.",
             "deletedInDays": "{days, plural, other {#일}} {hours}시간 후 삭제됩니다",
             "deletedInHours": "{hours}시간 후 삭제됩니다",
             "deletedSoon": "1시간 이내에 삭제됩니다",
@@ -18788,16 +18788,16 @@
         "save": {
             "metaTitle": "계정 저장",
             "title": "계정 저장",
-            "intro": "이메일과 비밀번호를 추가하면 이 계정을 유지할 수 있습니다. 옮겨지는 것은 없습니다. 워크와 그 저장소, 설정은 모두 지금 있는 그대로 유지됩니다.",
-            "deadlineDays": "저장하지 않으면 이 계정과 워크가 {days, plural, other {#일}} {hours}시간 후 삭제됩니다.",
-            "deadlineHours": "저장하지 않으면 이 계정과 워크가 {hours}시간 후 삭제됩니다.",
-            "deadlineSoon": "저장하지 않으면 이 계정과 워크가 1시간 이내에 삭제됩니다.",
-            "deadlineUnknown": "저장하지 않으면 이 계정과 워크가 며칠 후 삭제됩니다.",
+            "intro": "이메일과 비밀번호를 추가하면 이 계정을 유지할 수 있습니다. 옮겨지는 것은 없습니다. Works와 그 저장소, 설정은 모두 지금 있는 그대로 유지됩니다.",
+            "deadlineDays": "저장하지 않으면 이 계정과 Works가 {days, plural, other {#일}} {hours}시간 후 삭제됩니다.",
+            "deadlineHours": "저장하지 않으면 이 계정과 Works가 {hours}시간 후 삭제됩니다.",
+            "deadlineSoon": "저장하지 않으면 이 계정과 Works가 1시간 이내에 삭제됩니다.",
+            "deadlineUnknown": "저장하지 않으면 이 계정과 Works가 며칠 후 삭제됩니다.",
             "worksHeading": "계정과 함께 유지되는 워크",
             "worksMore": "외 {count}개",
             "submit": "내 계정 저장",
             "submitting": "저장 중…",
-            "otherAccount": "다른 계정으로 로그인해도 이 워크가 그 계정으로 옮겨지지 않습니다.",
+            "otherAccount": "다른 계정으로 로그인해도 이 Works가 그 계정으로 옮겨지지 않습니다.",
             "usernameLabel": "사용자 이름 (선택 사항)",
             "usernamePlaceholder": "gildong-hong",
             "usernameHint": "비워 두면 이메일을 바탕으로 이름이 만들어집니다. 나중에 변경할 수 있습니다.",
@@ -18807,7 +18807,7 @@
             "orSaveWith": "또는 다음으로 저장",
             "providerNeedsTerms": "먼저 위의 이용 약관 및 개인정보 처리방침에 동의하세요",
             "errors": {
-                "emailTaken": "이 이메일에는 이미 계정이 있습니다. 이 워크를 이 계정에 유지하려면 다른 이메일을 사용하세요.",
+                "emailTaken": "이 이메일에는 이미 계정이 있습니다. 이 Works를 이 계정에 유지하려면 다른 이메일을 사용하세요.",
                 "notTemporary": "이 계정은 이미 저장되었거나 여기에서 저장할 수 없습니다.",
                 "tooManyAttempts": "시도 횟수가 너무 많습니다. 잠시 기다린 후 다시 시도하세요.",
                 "rejected": "입력한 정보로 계정을 저장하지 못했습니다. 정보를 확인한 후 다시 시도하세요.",
@@ -18830,28 +18830,28 @@
         },
         "savedSignIn": {
             "title": "계정이 저장되었습니다",
-            "body": "요청이 있으면 이메일을 확인한 후 이메일과 비밀번호로 로그인하세요. 워크가 그대로 기다리고 있습니다.",
-            "bodyWithProvider": "{provider} 계정으로 로그인하세요. 워크가 그대로 기다리고 있습니다."
+            "body": "요청이 있으면 이메일을 확인한 후 이메일과 비밀번호로 로그인하세요. Works가 그대로 기다리고 있습니다.",
+            "bodyWithProvider": "{provider} 계정으로 로그인하세요. Works가 그대로 기다리고 있습니다."
         },
         "saved": {
             "title": "계정 저장됨",
-            "description": "워크는 그대로 유지됩니다. 이제부터 이메일과 비밀번호로 로그인하세요.",
-            "descriptionWithProvider": "워크는 그대로 유지됩니다. 이제부터 {provider} 계정으로 로그인하세요."
+            "description": "Works는 그대로 유지됩니다. 이제부터 이메일과 비밀번호로 로그인하세요.",
+            "descriptionWithProvider": "Works는 그대로 유지됩니다. 이제부터 {provider} 계정으로 로그인하세요."
         },
         "reminder": {
             "ready": "Work가 준비되었습니다",
-            "kept": "이 워크는 임시 계정에 있습니다",
+            "kept": "이 Work는 임시 계정에 있습니다",
             "description": "워크를 유지하려면 계정을 저장하세요. 임시 계정은 며칠 후 삭제됩니다.",
             "action": "내 계정 저장"
         },
         "login": {
             "title": "임시 계정으로 로그인되어 있습니다",
-            "body": "다른 계정으로 로그인하면 이 계정의 워크는 남겨진 채 계정과 함께 삭제됩니다. 워크를 유지하려면 먼저 이 계정을 저장하세요.",
+            "body": "다른 계정으로 로그인하면 이 계정의 Works는 남겨진 채 계정과 함께 삭제됩니다. Works를 유지하려면 먼저 이 계정을 저장하세요.",
             "action": "먼저 이 계정 저장"
         },
         "signOut": {
             "title": "임시 계정에서 로그아웃할까요?",
-            "body": "로그아웃하면 임시 계정으로 돌아올 수 없으며, 그 워크도 계정과 함께 삭제됩니다. 워크를 유지하려면 먼저 계정을 저장하세요.",
+            "body": "로그아웃하면 임시 계정으로 돌아올 수 없으며, 그 Works도 계정과 함께 삭제됩니다. Works를 유지하려면 먼저 계정을 저장하세요.",
             "save": "내 계정 저장",
             "confirm": "그래도 로그아웃",
             "cancel": "취소"

@@ -413,7 +413,7 @@
     "onboarding": {
         "label": "Başlarken",
         "title": "Ever Works'e Hoş Geldiniz",
-        "subtitle": "İlk işinizi dakikalar içinde oluşturun ve yayınlayın.",
+        "subtitle": "İlk Work'ünüzü dakikalar içinde oluşturun ve yayınlayın.",
         "skipButton": "Şimdi atla",
         "nextButton": "İleri",
         "stepIndex": "Adım {index}",
@@ -421,7 +421,7 @@
             "welcome": {
                 "title": "Ever Works nedir?",
                 "description": "Ever Works açık kaynaklı bir iş oluşturucudur. Yapılandırılmış içerik işleri — araçlar, işler, bağlantılar, ürünler — oluşturun ve bunları canlı web siteleri olarak yayınlayın.",
-                "detail": "Sizi ayarlayalım. Aşağıdaki sağlayıcılarınızı bağlayın, ardından ilk işinizi oluşturun.",
+                "detail": "Sizi ayarlayalım. Aşağıdaki sağlayıcılarınızı bağlayın, ardından ilk Work'ünüzü oluşturun.",
                 "feature1": {
                     "title": "AI destekli içerik",
                     "description": "AI sağlayıcınızı kullanarak iş öğelerini otomatik olarak üretin ve zenginleştirin"
@@ -432,18 +432,18 @@
                 },
                 "feature3": {
                     "title": "Git destekli",
-                    "description": "Her iş, sahip olduğunuz ve kontrol ettiğiniz bir GitHub deposudur"
+                    "description": "Her Work, sahip olduğunuz ve kontrol ettiğiniz bir GitHub deposudur"
                 }
             },
             "work": {
                 "title": "İlk Work'ünüzü oluşturun",
-                "description": "Bir iş, içerik merkezinizdir. Öğeler ekleyin, düzeni yapılandırın ve bir tıkla yayınlayın.",
-                "detail": "Tamam hazır! İçerik oluşturmaya ve yayınlamaya başlamak için ilk işinizi oluşturun.",
+                "description": "Bir Work, içerik merkezinizdir. Öğeler ekleyin, düzeni yapılandırın ve bir tıkla yayınlayın.",
+                "detail": "Tamam hazır! İçerik oluşturmaya ve yayınlamaya başlamak için ilk Work'ünüzü oluşturun.",
                 "action": "Work oluştur"
             },
             "publish": {
                 "title": "Canlıya al",
-                "description": "İşinizi genel bir web sitesi olarak dağıtmak için Vercel veya GitHub'ı bağlayın — barındırma yapılandırması gerekmez.",
+                "description": "Work'ünüzü genel bir web sitesi olarak dağıtmak için Vercel veya GitHub'ı bağlayın — barındırma yapılandırması gerekmez.",
                 "action": "Yayınlamayı ayarla"
             }
         },
@@ -553,7 +553,7 @@
             "steps": {
                 "model": {
                     "title": "Bir model seçin",
-                    "description": "Uçtan uca iş üretimi için çalıştırmak istediğiniz Codex modelini seçin"
+                    "description": "Uçtan uca Work üretimi için çalıştırmak istediğiniz Codex modelini seçin"
                 },
                 "credentials": {
                     "title": "Kimlik bilgileri ekleyin",
@@ -625,7 +625,7 @@
         "simWizard": {
             "label": "SIM AI kurulumu",
             "title": "SIM AI'yi iki adımda kurun",
-            "subtitle": "İş üretimini SIM iş akışlarına devretmeye başlamak için SIM AI API anahtarınızı ekleyin ve bağlantıyı doğrulayın.",
+            "subtitle": "Work üretimini SIM iş akışlarına devretmeye başlamak için SIM AI API anahtarınızı ekleyin ve bağlantıyı doğrulayın.",
             "stepIndex": "Adım {index}",
             "continueButton": "Devam Et",
             "steps": {
@@ -4829,14 +4829,14 @@
                 "columnShow": "Göster",
                 "columnPin": "Sabitle",
                 "notLive": "Yayında değil — adres yok",
-                "exposureOff": "İş tarafından gizlendi · İş ayarlarından açın",
+                "exposureOff": "Work tarafından gizlendi · Work ayarlarından açın",
                 "pinCounter": "6 sabitlemeden {count} tanesi kullanıldı",
                 "pinLimit": "Sınır altı sabitlemedir. Önce birini çözün.",
                 "moveUp": "Yukarı taşı",
                 "moveDown": "Aşağı taşı",
                 "sectionPlatforms": "Ever uygulamaları",
                 "sectionWorksShort": "Uygulamalarınız",
-                "exposureOffAction": "İş tarafından gizlendi · İş ayarlarından açın",
+                "exposureOffAction": "Work tarafından gizlendi · Work ayarlarından açın",
                 "showToggleLabel": "{name} uygulamasını göster",
                 "pinToggleLabel": "{name} uygulamasını sabitle",
                 "dragHandleLabel": "{name} sırasını değiştir",
@@ -5078,9 +5078,9 @@
                     "title": "Varsayılan İş Akışı",
                     "description": "İş öğeleri oluşturulurken varsayılan olarak kullanılan iş akışını seçin.",
                     "autoLabel": "Otomatik",
-                    "autoDescription": "Her iş için sistem tarafından çözümlenen iş akışını kullan",
+                    "autoDescription": "Her Work için sistem tarafından çözümlenen iş akışını kullan",
                     "enforceLabel": "Bu varsayılanı zorunlu kıl",
-                    "enforceDescription": "Bir işin kendi iş akışı yapılandırılmış olsa bile her zaman bu iş akışını önceden seç. Formda manuel olarak iş akışlarını değiştirebilirsiniz.",
+                    "enforceDescription": "Bir Work'ün kendi iş akışı yapılandırılmış olsa bile her zaman bu iş akışını önceden seç. Formda manuel olarak iş akışlarını değiştirebilirsiniz.",
                     "saveFailed": "Varsayılan iş akışı kaydedilemedi"
                 },
                 "voiceDefault": {
@@ -5098,7 +5098,7 @@
                 "subtitle": "Profil bilgilerinizi ve avatarınızı güncelleyin",
                 "budgetAlerts": {
                     "title": "Bütçe uyarısı e-postaları",
-                    "description": "Bir işin aylık harcaması %75, %90, %100'ü geçtiğinde veya limiti aştığında e-posta alın. Uygulama içi bildirim bu ayardan bağımsız olarak her zaman gönderilir.",
+                    "description": "Bir Work'ün aylık harcaması %75, %90, %100'ü geçtiğinde veya limiti aştığında e-posta alın. Uygulama içi bildirim bu ayardan bağımsız olarak her zaman gönderilir.",
                     "toggleLabel": "Bütçe uyarılarını bana e-postayla gönder"
                 },
                 "fields": {
@@ -5191,7 +5191,7 @@
                     "cannotDisconnect": "Önce başka bir oturum açma yöntemi ekleyin — bu hesabın tek yöntemi Ever ID.",
                     "setPassword": "Şifre belirle",
                     "turnedOff": "Bu kurulumda Ever ID ile oturum açma kapalı.",
-                    "appsTitle": "Uygulama İşlerinizi görebilen uygulamalar",
+                    "appsTitle": "App Works'ünüzü görebilen uygulamalar",
                     "appLastUsed": "{app} — en son kullanım: {ago}",
                     "manageInEverId": "Ever ID'de yönet",
                     "opensInNewTab": "(yeni sekmede açılır)",
@@ -6999,7 +6999,7 @@
         },
         "adminUsage": {
             "title": "Platform kullanımı",
-            "description": "Geçerli dönem için tüm kullanıcıların ve tüm işlerin harcaması. Yalnızca kendi sunucusunda barındıran operatörler için.",
+            "description": "Geçerli dönem için tüm kullanıcıların ve tüm Works'ün harcaması. Yalnızca kendi sunucusunda barındıran operatörler için.",
             "periodLabel": "{period}",
             "totalSpend": "Toplam harcama: {amount}",
             "empty": "Bu dönemde kayıtlı kullanım yok.",
@@ -12426,7 +12426,7 @@
                 "confirmItems": [
                     "Hesabınız ve profiliniz",
                     "Tüm işleriniz",
-                    "Tüm iş ögeleri ve veriler",
+                    "Tüm Work ögeleri ve veriler",
                     "API anahtarları ve entegrasyonlar",
                     "Tüm ilişkili web siteleri"
                 ],
@@ -14690,12 +14690,12 @@
             },
             "oauthRequired": "OAuth bağlantısı gerekli. Lütfen önce {provider} hesabınızı bağlayın.",
             "githubRequired": "GitHub bağlantısı gerekli. Lütfen önce GitHub hesabınızı bağlayın.",
-            "createSuccess": "İş başarıyla oluşturuldu!",
+            "createSuccess": "Work başarıyla oluşturuldu!",
             "createFailed": "Work oluşturulamadı",
-            "updateSuccess": "İş başarıyla güncellendi!",
+            "updateSuccess": "Work başarıyla güncellendi!",
             "updateFailed": "Work güncellenemedi",
-            "invalidGeneratedData": "Geçerli iş verisi üretilemedi",
-            "aiGenerationStarted": "İş oluşturma başladı! AI içerik üretiyor...",
+            "invalidGeneratedData": "Geçerli Work verisi üretilemedi",
+            "aiGenerationStarted": "Work oluşturuldu! AI içerik üretiyor...",
             "generationNotStarted": "Work oluşturuldu, ancak üretimi başlamadı: {reason}. Tekrar denemek için açın.",
             "invalidId": "Geçersiz Work kimliği",
             "deleteSuccess": "Work başarıyla silindi",
@@ -14719,7 +14719,7 @@
                 "invalidUrl": "https://github.com/owner/repo gibi bir GitHub depo URL'si girin",
                 "inspectFailed": "Bu depo kontrol edilemedi. Tekrar deneyin."
             },
-            "kindUnavailable": "Bu iş türü henüz kullanılamıyor."
+            "kindUnavailable": "Bu Work türü henüz kullanılamıyor."
         },
         "generator": {
             "promptRequired": "Prompt gerekli",
@@ -14785,7 +14785,7 @@
         "deploy": {
             "deployFailed": "Dağıtım başarısız",
             "updateRepositoryFailed": "Depo güncellenemedi",
-            "updateSettingsFailed": "İş şablonu ayarları güncellenemedi"
+            "updateSettingsFailed": "Work şablonu ayarları güncellenemedi"
         }
     },
     "validation": {
@@ -18779,7 +18779,7 @@
             "save": "Hesabımı kaydet"
         },
         "strip": {
-            "message": "Geçici bir hesap kullanıyorsunuz. İşlerinizi korumak için kaydolun.",
+            "message": "Geçici bir hesap kullanıyorsunuz. Works'ünüzü korumak için kaydolun.",
             "deletedInDays": "{days, plural, one {# gün} other {# gün}} {hours} sa sonra silinecek",
             "deletedInHours": "{hours} sa sonra silinecek",
             "deletedSoon": "Bir saatten kısa süre içinde silinecek",
@@ -18788,16 +18788,16 @@
         "save": {
             "metaTitle": "Hesabınızı kaydedin",
             "title": "Hesabınızı kaydedin",
-            "intro": "Bu hesabı korumak için bir e-posta adresi ve şifre ekleyin. Hiçbir şey taşınmaz: işleriniz, depoları ve ayarlarınız tam olarak oldukları yerde kalır.",
-            "deadlineDays": "Aksi halde bu hesap ve işleri {days, plural, one {# gün} other {# gün}} {hours} sa sonra silinecek.",
-            "deadlineHours": "Aksi halde bu hesap ve işleri {hours} sa sonra silinecek.",
-            "deadlineSoon": "Aksi halde bu hesap ve işleri bir saatten kısa süre içinde silinecek.",
-            "deadlineUnknown": "Aksi halde bu hesap ve işleri birkaç gün sonra silinecek.",
+            "intro": "Bu hesabı korumak için bir e-posta adresi ve şifre ekleyin. Hiçbir şey taşınmaz: Works'ünüz, depoları ve ayarlarınız tam olarak oldukları yerde kalır.",
+            "deadlineDays": "Aksi halde bu hesap ve Works'ü {days, plural, one {# gün} other {# gün}} {hours} sa sonra silinecek.",
+            "deadlineHours": "Aksi halde bu hesap ve Works'ü {hours} sa sonra silinecek.",
+            "deadlineSoon": "Aksi halde bu hesap ve Works'ü bir saatten kısa süre içinde silinecek.",
+            "deadlineUnknown": "Aksi halde bu hesap ve Works'ü birkaç gün sonra silinecek.",
             "worksHeading": "Hesabınızla birlikte korunanlar",
             "worksMore": "ve {count} tane daha",
             "submit": "Hesabımı kaydet",
             "submitting": "Kaydediliyor…",
-            "otherAccount": "Başka bir hesaba giriş yapmak bu işleri o hesaba taşımaz.",
+            "otherAccount": "Başka bir hesaba giriş yapmak bu Works'ü o hesaba taşımaz.",
             "usernameLabel": "Kullanıcı adı (isteğe bağlı)",
             "usernamePlaceholder": "ayse-yilmaz",
             "usernameHint": "E-posta adresinize göre bir ad almak için boş bırakın. Daha sonra değiştirebilirsiniz.",
@@ -18807,7 +18807,7 @@
             "orSaveWith": "Veya şununla kaydedin",
             "providerNeedsTerms": "Önce yukarıdaki Hizmet Şartları ile Gizlilik Politikası metinlerini kabul edin",
             "errors": {
-                "emailTaken": "Bu e-posta adresinin zaten bir hesabı var. Bu işleri bu hesapta tutmak için başka bir e-posta adresi kullanın.",
+                "emailTaken": "Bu e-posta adresinin zaten bir hesabı var. Bu Works'ü bu hesapta tutmak için başka bir e-posta adresi kullanın.",
                 "notTemporary": "Bu hesap zaten kaydedilmiş ya da burada kaydedilemiyor.",
                 "tooManyAttempts": "Çok fazla deneme yapıldı. Bir süre bekleyip tekrar deneyin.",
                 "rejected": "Hesap bu bilgilerle kaydedilemedi. Bilgileri kontrol edip tekrar deneyin.",
@@ -18830,28 +18830,28 @@
         },
         "savedSignIn": {
             "title": "Hesabınız kaydedildi",
-            "body": "İstenirse e-posta adresinizi doğrulayın, ardından e-posta adresiniz ve şifrenizle giriş yapın. İşleriniz sizi bekliyor.",
-            "bodyWithProvider": "{provider} ile giriş yapın. İşleriniz sizi bekliyor."
+            "body": "İstenirse e-posta adresinizi doğrulayın, ardından e-posta adresiniz ve şifrenizle giriş yapın. Works'ünüz sizi bekliyor.",
+            "bodyWithProvider": "{provider} ile giriş yapın. Works'ünüz sizi bekliyor."
         },
         "saved": {
             "title": "Hesap kaydedildi",
-            "description": "İşleriniz sizinle kalır. Bundan sonra e-posta adresiniz ve şifrenizle giriş yapın.",
-            "descriptionWithProvider": "İşleriniz sizinle kalır. Bundan sonra {provider} ile giriş yapın."
+            "description": "Works'ünüz sizinle kalır. Bundan sonra e-posta adresiniz ve şifrenizle giriş yapın.",
+            "descriptionWithProvider": "Works'ünüz sizinle kalır. Bundan sonra {provider} ile giriş yapın."
         },
         "reminder": {
             "ready": "Work'ünüz hazır",
-            "kept": "Bu iş geçici bir hesapta",
+            "kept": "Bu Work geçici bir hesapta",
             "description": "Bu işi korumak için hesabınızı kaydedin. Geçici hesaplar birkaç gün sonra silinir.",
             "action": "Hesabımı kaydet"
         },
         "login": {
             "title": "Geçici bir hesapla giriş yaptınız",
-            "body": "Başka bir hesaba giriş yaparsanız bu hesabın işleri geride kalır ve hesapla birlikte silinir. Onları korumak için önce bu hesabı kaydedin.",
+            "body": "Başka bir hesaba giriş yaparsanız bu hesabın Works'ü geride kalır ve hesapla birlikte silinir. Onları korumak için önce bu hesabı kaydedin.",
             "action": "Önce bu hesabı kaydet"
         },
         "signOut": {
             "title": "Geçici hesabın oturumu kapatılsın mı?",
-            "body": "Oturumu kapattıktan sonra geçici bir hesaba geri dönemezsiniz ve hesabın işleri onunla birlikte silinir. Onları korumak için önce hesabı kaydedin.",
+            "body": "Oturumu kapattıktan sonra geçici bir hesaba geri dönemezsiniz ve hesabın Works'ü onunla birlikte silinir. Onları korumak için önce hesabı kaydedin.",
             "save": "Hesabımı kaydet",
             "confirm": "Yine de oturumu kapat",
             "cancel": "İptal"

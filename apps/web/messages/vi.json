@@ -413,7 +413,7 @@
     "onboarding": {
         "label": "Bắt đầu sử dụng",
         "title": "Chào mừng đến với Ever Works",
-        "subtitle": "Xây dựng và xuất bản công việc đầu tiên của bạn trong vài phút.",
+        "subtitle": "Xây dựng và xuất bản Work đầu tiên của bạn trong vài phút.",
         "skipButton": "Bỏ qua tạm thời",
         "nextButton": "Tiếp theo",
         "stepIndex": "Bước {index}",
@@ -421,7 +421,7 @@
             "welcome": {
                 "title": "Ever Works là gì?",
                 "description": "Ever Works là một công cụ xây dựng công việc mã nguồn mở. Tạo các công việc nội dung có cấu trúc — công cụ, việc làm, liên kết, sản phẩm — và xuất bản chúng dưới dạng trang web trực tiếp.",
-                "detail": "Hãy thiết lập cho bạn. Kết nối nhà cung cấp của bạn bên dưới, sau đó tạo công việc đầu tiên của bạn.",
+                "detail": "Hãy cùng thiết lập. Kết nối các nhà cung cấp của bạn bên dưới, sau đó tạo Work đầu tiên của bạn.",
                 "feature1": {
                     "title": "Nội dung được hỗ trợ bởi AI",
                     "description": "Tạo và làm phong phú các mục công việc tự động bằng nhà cung cấp AI của bạn"
@@ -432,18 +432,18 @@
                 },
                 "feature3": {
                     "title": "Dựa trên Git",
-                    "description": "Mọi công việc đều là kho lưu trữ GitHub mà bạn sở hữu và kiểm soát"
+                    "description": "Mỗi Work là một kho lưu trữ GitHub do bạn sở hữu và kiểm soát."
                 }
             },
             "work": {
                 "title": "Tạo Work đầu tiên của bạn",
-                "description": "Công việc là trung tâm nội dung của bạn. Thêm các mục, cấu hình bố cục và xuất bản chỉ với một cú nhấp chuột.",
-                "detail": "Bạn đã sẵn sàng! Tạo công việc đầu tiên của bạn để bắt đầu xây dựng và xuất bản nội dung.",
+                "description": "Work là trung tâm nội dung của bạn. Thêm các mục, cấu hình bố cục và xuất bản chỉ với một cú nhấp chuột.",
+                "detail": "Bạn đã sẵn sàng! Tạo Work đầu tiên của bạn để bắt đầu xây dựng và xuất bản nội dung.",
                 "action": "Tạo Work"
             },
             "publish": {
                 "title": "Đưa lên trực tuyến",
-                "description": "Kết nối Vercel hoặc GitHub để triển khai công việc của bạn dưới dạng trang web công khai — không cần cấu hình lưu trữ.",
+                "description": "Kết nối Vercel hoặc GitHub để triển khai Work của bạn dưới dạng trang web công khai — không cần cấu hình hosting.",
                 "action": "Thiết lập xuất bản"
             }
         },
@@ -553,7 +553,7 @@
             "steps": {
                 "model": {
                     "title": "Chọn một mô hình",
-                    "description": "Chọn mô hình Codex bạn muốn chạy cho việc tạo công việc từ đầu đến cuối."
+                    "description": "Chọn mô hình Codex bạn muốn dùng để tạo Work từ đầu đến cuối."
                 },
                 "credentials": {
                     "title": "Thêm thông tin xác thực",
@@ -625,7 +625,7 @@
         "simWizard": {
             "label": "Thiết lập SIM AI",
             "title": "Thiết lập SIM AI trong hai bước",
-            "subtitle": "Thêm khóa API SIM AI của bạn và xác minh kết nối để bắt đầu ủy quyền tạo công việc cho các quy trình làm việc SIM.",
+            "subtitle": "Thêm khóa API SIM AI của bạn và xác minh kết nối để bắt đầu giao việc tạo Work cho các quy trình làm việc SIM.",
             "stepIndex": "Bước {index}",
             "continueButton": "Tiếp tục",
             "steps": {
@@ -4829,14 +4829,14 @@
                 "columnShow": "Hiển thị",
                 "columnPin": "Ghim",
                 "notLive": "Chưa hoạt động — không có địa chỉ",
-                "exposureOff": "Bị ẩn bởi Công việc · Bật trong cài đặt của Công việc",
+                "exposureOff": "Bị ẩn bởi Work · Bật trong cài đặt của Work",
                 "pinCounter": "Đã dùng {count} trong 6 ghim",
                 "pinLimit": "Giới hạn là sáu ghim. Hãy bỏ ghim một mục trước.",
                 "moveUp": "Di chuyển lên",
                 "moveDown": "Di chuyển xuống",
                 "sectionPlatforms": "Ứng dụng Ever",
                 "sectionWorksShort": "Ứng dụng của bạn",
-                "exposureOffAction": "Bị ẩn bởi Công việc · Bật trong cài đặt của Công việc",
+                "exposureOffAction": "Bị ẩn bởi Work · Bật trong cài đặt của Work",
                 "showToggleLabel": "Hiển thị {name}",
                 "pinToggleLabel": "Ghim {name}",
                 "dragHandleLabel": "Sắp xếp lại {name}",
@@ -5078,9 +5078,9 @@
                     "title": "Đường ống mặc định",
                     "description": "Chọn đường ống nào được sử dụng mặc định khi tạo mục công việc.",
                     "autoLabel": "Tự động",
-                    "autoDescription": "Sử dụng đường ống được hệ thống giải quyết cho mỗi công việc",
+                    "autoDescription": "Sử dụng đường ống do hệ thống xác định cho mỗi Work",
                     "enforceLabel": "Áp dụng mặc định này",
-                    "enforceDescription": "Luôn chọn trước đường ống này, ngay cả khi công việc có đường ống riêng được cấu hình. Bạn vẫn có thể chuyển đổi đường ống thủ công trong biểu mẫu.",
+                    "enforceDescription": "Luôn chọn trước đường ống này, ngay cả khi Work đã được cấu hình đường ống riêng. Bạn vẫn có thể đổi đường ống thủ công trong biểu mẫu.",
                     "saveFailed": "Không thể lưu đường ống mặc định"
                 },
                 "voiceDefault": {
@@ -5098,7 +5098,7 @@
                 "subtitle": "Cập nhật thông tin hồ sơ và ảnh đại diện",
                 "budgetAlerts": {
                     "title": "Email cảnh báo ngân sách",
-                    "description": "Nhận email khi chi tiêu hàng tháng của một công việc vượt quá 75%, 90%, 100% hoặc vượt hạn mức. Thông báo trong ứng dụng luôn được gửi bất kể cài đặt này.",
+                    "description": "Nhận email khi chi tiêu hàng tháng của một Work chạm mốc 75%, 90%, 100% hạn mức hoặc vượt hạn mức. Thông báo trong ứng dụng luôn được gửi, bất kể cài đặt này.",
                     "toggleLabel": "Gửi email cảnh báo ngân sách cho tôi"
                 },
                 "fields": {
@@ -5191,7 +5191,7 @@
                     "cannotDisconnect": "Hãy thêm một cách đăng nhập khác trước — Ever ID là cách duy nhất của tài khoản này.",
                     "setPassword": "Đặt mật khẩu",
                     "turnedOff": "Đăng nhập bằng Ever ID đã bị tắt trên bản cài đặt này.",
-                    "appsTitle": "Ứng dụng có thể xem Công việc Ứng dụng của bạn",
+                    "appsTitle": "Ứng dụng có thể xem các App Works của bạn",
                     "appLastUsed": "{app} — lần cuối dùng {ago}",
                     "manageInEverId": "Quản lý trong Ever ID",
                     "opensInNewTab": "(mở trong thẻ mới)",
@@ -6999,7 +6999,7 @@
         },
         "adminUsage": {
             "title": "Mức sử dụng nền tảng",
-            "description": "Chi tiêu của mọi người dùng và mọi công việc trong kỳ hiện tại. Chỉ dành cho nhà vận hành tự lưu trữ.",
+            "description": "Chi tiêu của mọi người dùng và mọi Work trong kỳ hiện tại. Chỉ dành cho người vận hành phiên bản tự lưu trữ.",
             "periodLabel": "{period}",
             "totalSpend": "Tổng chi tiêu: {amount}",
             "empty": "Không có mức sử dụng nào được ghi nhận trong kỳ này.",
@@ -12426,7 +12426,7 @@
                 "confirmItems": [
                     "Tài khoản và hồ sơ của bạn",
                     "Tất cả công việc của bạn",
-                    "Tất cả mục và dữ liệu công việc",
+                    "Tất cả mục và dữ liệu của các Works",
                     "Khóa API và tích hợp",
                     "Tất cả trang web liên quan"
                 ],
@@ -14690,12 +14690,12 @@
             },
             "oauthRequired": "Yêu cầu kết nối OAuth. Vui lòng kết nối tài khoản {provider} trước.",
             "githubRequired": "Yêu cầu kết nối GitHub. Vui lòng kết nối tài khoản GitHub trước.",
-            "createSuccess": "Tạo công việc thành công!",
+            "createSuccess": "Tạo Work thành công!",
             "createFailed": "Tạo Work thất bại",
-            "updateSuccess": "Cập nhật công việc thành công!",
+            "updateSuccess": "Cập nhật Work thành công!",
             "updateFailed": "Cập nhật Work thất bại",
-            "invalidGeneratedData": "Tạo dữ liệu công việc hợp lệ thất bại",
-            "aiGenerationStarted": "Tạo công việc đã bắt đầu! AI đang tạo nội dung...",
+            "invalidGeneratedData": "Không tạo được dữ liệu Work hợp lệ",
+            "aiGenerationStarted": "Đã tạo Work. AI đang tạo nội dung…",
             "generationNotStarted": "Work đã được tạo, nhưng quá trình tạo nội dung không khởi động: {reason}. Hãy mở Work để thử lại.",
             "invalidId": "ID Work không hợp lệ",
             "deleteSuccess": "Xóa Work thành công",
@@ -14719,7 +14719,7 @@
                 "invalidUrl": "Nhập URL kho mã GitHub, ví dụ https://github.com/owner/repo",
                 "inspectFailed": "Không thể kiểm tra kho mã này. Hãy thử lại."
             },
-            "kindUnavailable": "Loại công việc này chưa khả dụng."
+            "kindUnavailable": "Loại Work này chưa khả dụng."
         },
         "generator": {
             "promptRequired": "Prompt là bắt buộc",
@@ -14785,7 +14785,7 @@
         "deploy": {
             "deployFailed": "Triển khai thất bại",
             "updateRepositoryFailed": "Cập nhật kho lưu trữ thất bại",
-            "updateSettingsFailed": "Cập nhật cài đặt mẫu Công việc thất bại"
+            "updateSettingsFailed": "Cập nhật cài đặt mẫu Work thất bại"
         }
     },
     "validation": {
@@ -18779,7 +18779,7 @@
             "save": "Lưu tài khoản của tôi"
         },
         "strip": {
-            "message": "Bạn đang dùng tài khoản tạm thời. Hãy đăng ký để giữ lại các công việc của bạn.",
+            "message": "Bạn đang dùng tài khoản tạm thời. Hãy đăng ký để giữ lại các Works của bạn.",
             "deletedInDays": "Bị xóa sau {days, plural, other {# ngày}} {hours} giờ",
             "deletedInHours": "Bị xóa sau {hours} giờ",
             "deletedSoon": "Bị xóa sau chưa đầy một giờ",
@@ -18788,16 +18788,16 @@
         "save": {
             "metaTitle": "Lưu tài khoản của bạn",
             "title": "Lưu tài khoản của bạn",
-            "intro": "Thêm email và mật khẩu để giữ lại tài khoản này. Không có gì bị di chuyển: các công việc của bạn, kho lưu trữ của chúng và phần cài đặt của bạn vẫn ở nguyên chỗ cũ.",
-            "deadlineDays": "Nếu không, tài khoản này và các công việc của nó sẽ bị xóa sau {days, plural, other {# ngày}} {hours} giờ.",
-            "deadlineHours": "Nếu không, tài khoản này và các công việc của nó sẽ bị xóa sau {hours} giờ.",
-            "deadlineSoon": "Nếu không, tài khoản này và các công việc của nó sẽ bị xóa sau chưa đầy một giờ.",
-            "deadlineUnknown": "Nếu không, tài khoản này và các công việc của nó sẽ bị xóa sau vài ngày.",
+            "intro": "Thêm email và mật khẩu để giữ lại tài khoản này. Không có gì bị di chuyển: các Works của bạn, kho lưu trữ của chúng và phần cài đặt của bạn vẫn ở nguyên chỗ cũ.",
+            "deadlineDays": "Nếu không, tài khoản này và các Works của nó sẽ bị xóa sau {days, plural, other {# ngày}} {hours} giờ.",
+            "deadlineHours": "Nếu không, tài khoản này và các Works của nó sẽ bị xóa sau {hours} giờ.",
+            "deadlineSoon": "Nếu không, tài khoản này và các Works của nó sẽ bị xóa sau chưa đầy một giờ.",
+            "deadlineUnknown": "Nếu không, tài khoản này và các Works của nó sẽ bị xóa sau vài ngày.",
             "worksHeading": "Được giữ cùng tài khoản của bạn",
             "worksMore": "và {count} công việc khác",
             "submit": "Lưu tài khoản của tôi",
             "submitting": "Đang lưu…",
-            "otherAccount": "Đăng nhập vào tài khoản khác sẽ không chuyển các công việc này sang tài khoản đó.",
+            "otherAccount": "Đăng nhập vào tài khoản khác sẽ không chuyển các Works này sang tài khoản đó.",
             "usernameLabel": "Tên người dùng (không bắt buộc)",
             "usernamePlaceholder": "nguyen-van-a",
             "usernameHint": "Để trống để nhận một tên dựa trên email của bạn. Bạn có thể đổi tên sau.",
@@ -18807,7 +18807,7 @@
             "orSaveWith": "Hoặc lưu bằng",
             "providerNeedsTerms": "Trước tiên, hãy chấp nhận Điều khoản Dịch vụ và Chính sách Bảo mật ở trên",
             "errors": {
-                "emailTaken": "Email này đã có tài khoản. Hãy dùng email khác để giữ các công việc này trong tài khoản này.",
+                "emailTaken": "Email này đã có tài khoản. Hãy dùng email khác để giữ các Works này trong tài khoản này.",
                 "notTemporary": "Tài khoản này đã được lưu, hoặc không thể lưu tại đây.",
                 "tooManyAttempts": "Quá nhiều lần thử. Hãy đợi một lúc rồi thử lại.",
                 "rejected": "Không thể lưu tài khoản với các thông tin này. Hãy kiểm tra lại rồi thử lại.",
@@ -18830,28 +18830,28 @@
         },
         "savedSignIn": {
             "title": "Tài khoản của bạn đã được lưu",
-            "body": "Hãy xác nhận email nếu được yêu cầu, rồi đăng nhập bằng email và mật khẩu của bạn. Các công việc của bạn đang chờ.",
-            "bodyWithProvider": "Đăng nhập bằng {provider}. Các công việc của bạn đang chờ."
+            "body": "Hãy xác nhận email nếu được yêu cầu, rồi đăng nhập bằng email và mật khẩu của bạn. Các Works của bạn đang chờ bạn.",
+            "bodyWithProvider": "Đăng nhập bằng {provider}. Các Works của bạn đang chờ bạn."
         },
         "saved": {
             "title": "Đã lưu tài khoản",
-            "description": "Các công việc vẫn ở lại với bạn. Từ giờ, hãy đăng nhập bằng email và mật khẩu của bạn.",
-            "descriptionWithProvider": "Các công việc vẫn ở lại với bạn. Từ giờ, hãy đăng nhập bằng {provider}."
+            "description": "Bạn vẫn giữ các Works của mình. Từ giờ, hãy đăng nhập bằng email và mật khẩu của bạn.",
+            "descriptionWithProvider": "Bạn vẫn giữ các Works của mình. Từ giờ, hãy đăng nhập bằng {provider}."
         },
         "reminder": {
             "ready": "Work của bạn đã sẵn sàng",
-            "kept": "Công việc này nằm trong một tài khoản tạm thời",
+            "kept": "Work này nằm trong một tài khoản tạm thời",
             "description": "Hãy lưu tài khoản để giữ lại công việc này. Tài khoản tạm thời sẽ bị xóa sau vài ngày.",
             "action": "Lưu tài khoản của tôi"
         },
         "login": {
             "title": "Bạn đang đăng nhập bằng một tài khoản tạm thời",
-            "body": "Nếu đăng nhập vào tài khoản khác, các công việc của tài khoản này sẽ bị bỏ lại và bị xóa cùng với nó. Hãy lưu tài khoản này trước để giữ lại chúng.",
+            "body": "Nếu đăng nhập vào tài khoản khác, các Works của tài khoản này sẽ bị bỏ lại và bị xóa cùng với nó. Hãy lưu tài khoản này trước để giữ lại chúng.",
             "action": "Lưu tài khoản này trước"
         },
         "signOut": {
             "title": "Đăng xuất khỏi tài khoản tạm thời?",
-            "body": "Sau khi đăng xuất, bạn không thể quay lại tài khoản tạm thời, và các công việc của nó sẽ bị xóa cùng với nó. Hãy lưu tài khoản trước để giữ lại chúng.",
+            "body": "Sau khi đăng xuất, bạn không thể quay lại tài khoản tạm thời, và các Works của nó sẽ bị xóa cùng với nó. Hãy lưu tài khoản trước để giữ lại chúng.",
             "save": "Lưu tài khoản của tôi",
             "confirm": "Vẫn đăng xuất",
             "cancel": "Hủy"

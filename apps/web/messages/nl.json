@@ -413,7 +413,7 @@
     "onboarding": {
         "label": "Aan de slag",
         "title": "Welkom bij Ever Works",
-        "subtitle": "Bouw en publiceer je eerste werk in minuten.",
+        "subtitle": "Bouw en publiceer je eerste Work in minuten.",
         "skipButton": "Overslaan voor nu",
         "nextButton": "Volgende",
         "stepIndex": "Stap {index}",
@@ -421,7 +421,7 @@
             "welcome": {
                 "title": "Wat is Ever Works?",
                 "description": "Ever Works is een open-source werk-builder. Maak gestructureerde contentwerken — tools, banen, links, producten — en publiceer ze als live websites.",
-                "detail": "Laten we je instellen. Verbind je providers hieronder, en maak dan je eerste werk.",
+                "detail": "Laten we je instellen. Verbind je providers hieronder, en maak dan je eerste Work.",
                 "feature1": {
                     "title": "AI-aangedreven content",
                     "description": "Genereer en verrijk werk-items automatisch met je AI-provider."
@@ -432,18 +432,18 @@
                 },
                 "feature3": {
                     "title": "Git-ondersteund",
-                    "description": "Elk werk is een GitHub-repository die jij bezit en beheert."
+                    "description": "Elk Work is een GitHub-repository die jij bezit en beheert."
                 }
             },
             "work": {
                 "title": "Maak je eerste Work",
-                "description": "Een werk is je contenthub. Voeg items toe, configureer de lay-out en publiceer met één klik.",
-                "detail": "Je bent klaar! Maak je eerste werk om te beginnen met bouwen en publiceren van content.",
+                "description": "Een Work is je contenthub. Voeg items toe, configureer de lay-out en publiceer met één klik.",
+                "detail": "Je bent klaar! Maak je eerste Work om te beginnen met bouwen en publiceren van content.",
                 "action": "Work maken"
             },
             "publish": {
                 "title": "Live gaan",
-                "description": "Verbind Vercel of GitHub om je werk als publieke website te deployen — geen hostingconfiguratie nodig.",
+                "description": "Verbind Vercel of GitHub om je Work als publieke website te deployen — geen hostingconfiguratie nodig.",
                 "action": "Publiceren instellen"
             }
         },
@@ -553,7 +553,7 @@
             "steps": {
                 "model": {
                     "title": "Kies een model",
-                    "description": "Kies het Codex-model dat je wilt draaien voor end-to-end werk-generatie."
+                    "description": "Kies het Codex-model dat je wilt draaien voor end-to-end Work-generatie."
                 },
                 "credentials": {
                     "title": "Voeg referenties toe",
@@ -625,7 +625,7 @@
         "simWizard": {
             "label": "SIM AI installatie",
             "title": "Stel SIM AI in twee stappen in",
-            "subtitle": "Voeg je SIM AI API-sleutel toe en verifieer de verbinding om werk-generatie te delegeren aan SIM-workflows.",
+            "subtitle": "Voeg je SIM AI API-sleutel toe en verifieer de verbinding om Work-generatie te delegeren aan SIM-workflows.",
             "stepIndex": "Stap {index}",
             "continueButton": "Doorgaan",
             "steps": {
@@ -4829,14 +4829,14 @@
                 "columnShow": "Weergeven",
                 "columnPin": "Vastzetten",
                 "notLive": "Niet live — geen adres",
-                "exposureOff": "Verborgen door het Werk · Zet dit aan in de instellingen van het Werk",
+                "exposureOff": "Verborgen door het Work · Zet dit aan in de instellingen van het Work",
                 "pinCounter": "{count} van 6 pins gebruikt",
                 "pinLimit": "Zes pins is het maximum. Zet er eerst een uit.",
                 "moveUp": "Omhoog",
                 "moveDown": "Omlaag",
                 "sectionPlatforms": "Ever-apps",
                 "sectionWorksShort": "Jouw apps",
-                "exposureOffAction": "Verborgen door het Werk · Zet dit aan in de instellingen van het Werk",
+                "exposureOffAction": "Verborgen door het Work · Zet dit aan in de instellingen van het Work",
                 "showToggleLabel": "{name} weergeven",
                 "pinToggleLabel": "{name} vastzetten",
                 "dragHandleLabel": "{name} herordenen",
@@ -5078,9 +5078,9 @@
                     "title": "Standaardpipeline",
                     "description": "Kies welke pipeline standaard wordt gebruikt bij het genereren van werk-items.",
                     "autoLabel": "Automatisch",
-                    "autoDescription": "Gebruik de door het systeem opgeloste pipeline voor elk werk",
+                    "autoDescription": "Gebruik de door het systeem opgeloste pipeline voor elk Work",
                     "enforceLabel": "Deze standaard afdwingen",
-                    "enforceDescription": "Selecteer altijd deze pipeline vooraf, zelfs als een werk zijn eigen pipeline heeft geconfigureerd. Je kunt pipelines nog steeds handmatig wisselen in het formulier.",
+                    "enforceDescription": "Selecteer altijd deze pipeline vooraf, zelfs als een Work zijn eigen pipeline heeft geconfigureerd. Je kunt pipelines nog steeds handmatig wisselen in het formulier.",
                     "saveFailed": "Kon standaardpipeline niet opslaan"
                 },
                 "voiceDefault": {
@@ -5098,7 +5098,7 @@
                 "subtitle": "Werk je profielinformatie en avatar bij",
                 "budgetAlerts": {
                     "title": "E-mails met budgetmeldingen",
-                    "description": "Ontvang een e-mail wanneer de maandelijkse uitgaven van een werk 75%, 90% of 100% overschrijden of in overschrijding gaan. De melding in de app wordt altijd verstuurd, ongeacht deze instelling.",
+                    "description": "Ontvang een e-mail wanneer de maandelijkse uitgaven van een Work 75%, 90% of 100% overschrijden of in overschrijding gaan. De melding in de app wordt altijd verstuurd, ongeacht deze instelling.",
                     "toggleLabel": "Stuur me budgetmeldingen per e-mail"
                 },
                 "fields": {
@@ -5191,7 +5191,7 @@
                     "cannotDisconnect": "Voeg eerst een andere manier van inloggen toe — Ever ID is de enige die dit account heeft.",
                     "setPassword": "Een wachtwoord instellen",
                     "turnedOff": "Inloggen met Ever ID is uitgeschakeld op deze installatie.",
-                    "appsTitle": "Apps die je app-werken kunnen zien",
+                    "appsTitle": "Apps die je App Works kunnen zien",
                     "appLastUsed": "{app} — laatst gebruikt {ago}",
                     "manageInEverId": "Beheren in Ever ID",
                     "opensInNewTab": "(opent in een nieuw tabblad)",
@@ -6999,7 +6999,7 @@
         },
         "adminUsage": {
             "title": "Platformgebruik",
-            "description": "Uitgaven van alle gebruikers en alle werken voor de huidige periode. Alleen voor zelf-hostende beheerders.",
+            "description": "Uitgaven van alle gebruikers en alle Works voor de huidige periode. Alleen voor zelf-hostende beheerders.",
             "periodLabel": "{period}",
             "totalSpend": "Totale uitgaven: {amount}",
             "empty": "Geen gebruik geregistreerd in deze periode.",
@@ -12426,7 +12426,7 @@
                 "confirmItems": [
                     "Je account en profiel",
                     "Al je werken",
-                    "Alle werk-items en gegevens",
+                    "Alle Work-items en gegevens",
                     "API-sleutels en integraties",
                     "Alle gekoppelde websites"
                 ],
@@ -14690,12 +14690,12 @@
             },
             "oauthRequired": "OAuth-verbinding vereist. Verbind eerst je {provider}-account.",
             "githubRequired": "GitHub-verbinding vereist. Verbind eerst je GitHub-account.",
-            "createSuccess": "Werk succesvol aangemaakt!",
+            "createSuccess": "Work succesvol aangemaakt!",
             "createFailed": "Work aanmaken mislukt",
-            "updateSuccess": "Werk succesvol bijgewerkt!",
+            "updateSuccess": "Work succesvol bijgewerkt!",
             "updateFailed": "Work bijwerken mislukt",
-            "invalidGeneratedData": "Genereren van geldige werkgegevens mislukt",
-            "aiGenerationStarted": "Werk-aanmaken gestart! AI genereert inhoud...",
+            "invalidGeneratedData": "Genereren van geldige Work-gegevens mislukt",
+            "aiGenerationStarted": "Aanmaken van Work gestart! AI genereert inhoud...",
             "generationNotStarted": "Het Work is aangemaakt, maar de generatie is niet gestart: {reason}. Open het om het opnieuw te proberen.",
             "invalidId": "Ongeldige Work-ID",
             "deleteSuccess": "Work succesvol verwijderd",
@@ -14719,7 +14719,7 @@
                 "invalidUrl": "Voer een GitHub-repository-URL in, zoals https://github.com/owner/repo",
                 "inspectFailed": "Kon deze repository niet controleren. Probeer het opnieuw."
             },
-            "kindUnavailable": "Dit soort werk is nog niet beschikbaar."
+            "kindUnavailable": "Dit soort Work is nog niet beschikbaar."
         },
         "generator": {
             "promptRequired": "Prompt is vereist",
@@ -18779,7 +18779,7 @@
             "save": "Mijn account opslaan"
         },
         "strip": {
-            "message": "Je gebruikt een tijdelijk account. Registreer je om je werken te behouden.",
+            "message": "Je gebruikt een tijdelijk account. Registreer je om je Works te behouden.",
             "deletedInDays": "Wordt verwijderd over {days, plural, one {# dag} other {# dagen}} {hours} u",
             "deletedInHours": "Wordt verwijderd over {hours} u",
             "deletedSoon": "Wordt binnen een uur verwijderd",
@@ -18788,16 +18788,16 @@
         "save": {
             "metaTitle": "Je account opslaan",
             "title": "Je account opslaan",
-            "intro": "Voeg een e-mailadres en een wachtwoord toe om dit account te behouden. Er verhuist niets: je werken, hun repositories en je instellingen blijven precies waar ze zijn.",
-            "deadlineDays": "Zonder dat worden dit account en zijn werken over {days, plural, one {# dag} other {# dagen}} {hours} u verwijderd.",
-            "deadlineHours": "Zonder dat worden dit account en zijn werken over {hours} u verwijderd.",
-            "deadlineSoon": "Zonder dat worden dit account en zijn werken binnen een uur verwijderd.",
-            "deadlineUnknown": "Zonder dat worden dit account en zijn werken na een paar dagen verwijderd.",
+            "intro": "Voeg een e-mailadres en een wachtwoord toe om dit account te behouden. Er verhuist niets: je Works, hun repositories en je instellingen blijven precies waar ze zijn.",
+            "deadlineDays": "Zonder dat worden dit account en zijn Works over {days, plural, one {# dag} other {# dagen}} {hours} u verwijderd.",
+            "deadlineHours": "Zonder dat worden dit account en zijn Works over {hours} u verwijderd.",
+            "deadlineSoon": "Zonder dat worden dit account en zijn Works binnen een uur verwijderd.",
+            "deadlineUnknown": "Zonder dat worden dit account en zijn Works na een paar dagen verwijderd.",
             "worksHeading": "Blijven bij je account",
             "worksMore": "en nog {count}",
             "submit": "Mijn account opslaan",
             "submitting": "Opslaan…",
-            "otherAccount": "Als je inlogt op een ander account, worden deze werken niet daarheen verplaatst.",
+            "otherAccount": "Als je inlogt op een ander account, worden deze Works niet daarheen verplaatst.",
             "usernameLabel": "Gebruikersnaam (optioneel)",
             "usernamePlaceholder": "jan-jansen",
             "usernameHint": "Laat dit leeg om er een te krijgen op basis van je e-mailadres. Je kunt hem later wijzigen.",
@@ -18807,7 +18807,7 @@
             "orSaveWith": "Of sla het op met",
             "providerNeedsTerms": "Ga eerst hierboven akkoord met de Gebruiksvoorwaarden en het Privacybeleid",
             "errors": {
-                "emailTaken": "Er bestaat al een account met dit e-mailadres. Gebruik een ander e-mailadres om deze werken op dit account te houden.",
+                "emailTaken": "Er bestaat al een account met dit e-mailadres. Gebruik een ander e-mailadres om deze Works op dit account te houden.",
                 "notTemporary": "Dit account is al opgeslagen, of kan hier niet worden opgeslagen.",
                 "tooManyAttempts": "Te veel pogingen. Wacht even en probeer het dan opnieuw.",
                 "rejected": "Het account kon niet met deze gegevens worden opgeslagen. Controleer ze en probeer het opnieuw.",
@@ -18830,28 +18830,28 @@
         },
         "savedSignIn": {
             "title": "Je account is opgeslagen",
-            "body": "Bevestig je e-mailadres als daarom wordt gevraagd en log daarna in met je e-mailadres en wachtwoord. Je werken wachten op je.",
-            "bodyWithProvider": "Log in met {provider}. Je werken wachten op je."
+            "body": "Bevestig je e-mailadres als daarom wordt gevraagd en log daarna in met je e-mailadres en wachtwoord. Je Works wachten op je.",
+            "bodyWithProvider": "Log in met {provider}. Je Works wachten op je."
         },
         "saved": {
             "title": "Account opgeslagen",
-            "description": "Je werken blijven bij je. Log voortaan in met je e-mailadres en wachtwoord.",
-            "descriptionWithProvider": "Je werken blijven bij je. Log voortaan in met {provider}."
+            "description": "Je Works blijven bij je. Log voortaan in met je e-mailadres en wachtwoord.",
+            "descriptionWithProvider": "Je Works blijven bij je. Log voortaan in met {provider}."
         },
         "reminder": {
             "ready": "Je Work is klaar",
-            "kept": "Dit werk staat op een tijdelijk account",
+            "kept": "Dit Work staat op een tijdelijk account",
             "description": "Sla je account op om het te behouden. Tijdelijke accounts worden na een paar dagen verwijderd.",
             "action": "Mijn account opslaan"
         },
         "login": {
             "title": "Je bent ingelogd op een tijdelijk account",
-            "body": "Als je inlogt op een ander account, blijven de werken van dit account achter en worden ze samen met dit account verwijderd. Sla dit account eerst op om ze te behouden.",
+            "body": "Als je inlogt op een ander account, blijven de Works van dit account achter en worden ze samen met dit account verwijderd. Sla dit account eerst op om ze te behouden.",
             "action": "Eerst dit account opslaan"
         },
         "signOut": {
             "title": "Afmelden bij een tijdelijk account?",
-            "body": "Na het afmelden kun je niet meer terug naar een tijdelijk account, en de werken ervan worden samen met het account verwijderd. Sla het account eerst op om ze te behouden.",
+            "body": "Na het afmelden kun je niet meer terug naar een tijdelijk account, en de Works ervan worden samen met het account verwijderd. Sla het account eerst op om ze te behouden.",
             "save": "Mijn account opslaan",
             "confirm": "Toch afmelden",
             "cancel": "Annuleren"

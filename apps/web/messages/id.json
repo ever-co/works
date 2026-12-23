@@ -413,7 +413,7 @@
     "onboarding": {
         "label": "Mulai",
         "title": "Selamat datang di Ever Works",
-        "subtitle": "Buat dan terbitkan karya pertama Anda dalam hitungan menit.",
+        "subtitle": "Buat dan terbitkan Work pertama Anda dalam hitungan menit.",
         "skipButton": "Lewati untuk sekarang",
         "nextButton": "Berikutnya",
         "stepIndex": "Langkah {index}",
@@ -421,7 +421,7 @@
             "welcome": {
                 "title": "Apa itu Ever Works?",
                 "description": "Ever Works adalah pembuat karya open-source. Buat karya konten terstruktur — alat, pekerjaan, tautan, produk — dan terbitkan sebagai situs web langsung.",
-                "detail": "Mari kita siapkan Anda. Hubungkan penyedia Anda di bawah ini, lalu buat karya pertama Anda.",
+                "detail": "Mari kita siapkan Anda. Hubungkan penyedia Anda di bawah ini, lalu buat Work pertama Anda.",
                 "feature1": {
                     "title": "Konten bertenaga AI",
                     "description": "Hasilkan dan perkaya item karya secara otomatis menggunakan penyedia AI Anda."
@@ -432,18 +432,18 @@
                 },
                 "feature3": {
                     "title": "Didukung Git",
-                    "description": "Setiap karya adalah repositori GitHub yang Anda miliki dan kendalikan."
+                    "description": "Setiap Work adalah repositori GitHub yang Anda miliki dan kendalikan."
                 }
             },
             "work": {
                 "title": "Buat Work pertama Anda",
-                "description": "Karya adalah pusat konten Anda. Tambahkan item, konfigurasikan tata letak, dan terbitkan dengan satu klik.",
-                "detail": "Anda sudah siap! Buat karya pertama Anda untuk mulai membangun dan menerbitkan konten.",
+                "description": "Work adalah pusat konten Anda. Tambahkan item, konfigurasikan tata letak, dan terbitkan dengan satu klik.",
+                "detail": "Anda sudah siap! Buat Work pertama Anda untuk mulai membangun dan menerbitkan konten.",
                 "action": "Buat Work"
             },
             "publish": {
                 "title": "Hidupkan",
-                "description": "Hubungkan Vercel atau GitHub untuk menerapkan karya Anda sebagai situs web publik — tidak perlu konfigurasi hosting.",
+                "description": "Hubungkan Vercel atau GitHub untuk menerapkan Work Anda sebagai situs web publik — tidak perlu konfigurasi hosting.",
                 "action": "Siapkan penerbitan"
             }
         },
@@ -553,7 +553,7 @@
             "steps": {
                 "model": {
                     "title": "Pilih model",
-                    "description": "Pilih model Codex yang ingin Anda jalankan untuk pembuatan karya end-to-end."
+                    "description": "Pilih model Codex yang ingin Anda jalankan untuk pembuatan Work end-to-end."
                 },
                 "credentials": {
                     "title": "Tambahkan kredensial",
@@ -625,7 +625,7 @@
         "simWizard": {
             "label": "Pengaturan SIM AI",
             "title": "Siapkan SIM AI dalam dua langkah",
-            "subtitle": "Tambahkan kunci API SIM AI Anda dan verifikasi koneksi untuk mulai mendelegasikan pembuatan karya ke alur kerja SIM.",
+            "subtitle": "Tambahkan kunci API SIM AI Anda dan verifikasi koneksi untuk mulai mendelegasikan pembuatan Work ke alur kerja SIM.",
             "stepIndex": "Langkah {index}",
             "continueButton": "Lanjutkan",
             "steps": {
@@ -4829,14 +4829,14 @@
                 "columnShow": "Tampilkan",
                 "columnPin": "Sematkan",
                 "notLive": "Tidak aktif — tidak ada alamat",
-                "exposureOff": "Disembunyikan oleh Karya · Aktifkan di pengaturan Karya",
+                "exposureOff": "Disembunyikan oleh Work · Aktifkan di pengaturan Work",
                 "pinCounter": "{count} dari 6 sematan terpakai",
                 "pinLimit": "Enam sematan adalah batasnya. Lepas satu dulu.",
                 "moveUp": "Pindahkan ke atas",
                 "moveDown": "Pindahkan ke bawah",
                 "sectionPlatforms": "Aplikasi Ever",
                 "sectionWorksShort": "Aplikasi Anda",
-                "exposureOffAction": "Disembunyikan oleh Karya · Aktifkan di pengaturan Karya",
+                "exposureOffAction": "Disembunyikan oleh Work · Aktifkan di pengaturan Work",
                 "showToggleLabel": "Tampilkan {name}",
                 "pinToggleLabel": "Sematkan {name}",
                 "dragHandleLabel": "Susun ulang {name}",
@@ -5078,9 +5078,9 @@
                     "title": "Pipeline Default",
                     "description": "Pilih pipeline mana yang digunakan secara default saat menghasilkan item karya.",
                     "autoLabel": "Otomatis",
-                    "autoDescription": "Gunakan pipeline yang diselesaikan sistem untuk setiap karya",
+                    "autoDescription": "Gunakan pipeline yang diselesaikan sistem untuk setiap Work",
                     "enforceLabel": "Terapkan default ini",
-                    "enforceDescription": "Selalu pra-pilih pipeline ini, bahkan ketika karya memiliki pipeline sendiri yang dikonfigurasi. Anda masih dapat mengganti pipeline secara manual di formulir.",
+                    "enforceDescription": "Selalu pra-pilih pipeline ini, bahkan ketika sebuah Work memiliki pipeline sendiri yang dikonfigurasi. Anda masih dapat mengganti pipeline secara manual di formulir.",
                     "saveFailed": "Gagal menyimpan pipeline default"
                 },
                 "voiceDefault": {
@@ -5098,7 +5098,7 @@
                 "subtitle": "Perbarui informasi profil dan avatar Anda",
                 "budgetAlerts": {
                     "title": "Email peringatan anggaran",
-                    "description": "Terima email saat pengeluaran bulanan sebuah karya melewati 75%, 90%, 100%, atau melampaui batas. Notifikasi di dalam aplikasi selalu dikirim, apa pun pengaturan ini.",
+                    "description": "Terima email saat pengeluaran bulanan sebuah Work melewati 75%, 90%, 100%, atau melampaui batas. Notifikasi di dalam aplikasi selalu dikirim, apa pun pengaturan ini.",
                     "toggleLabel": "Kirimi saya email peringatan anggaran"
                 },
                 "fields": {
@@ -5191,7 +5191,7 @@
                     "cannotDisconnect": "Tambahkan dulu cara masuk lain — Ever ID adalah satu-satunya cara yang dimiliki akun ini.",
                     "setPassword": "Atur kata sandi",
                     "turnedOff": "Masuk dengan Ever ID dinonaktifkan di instalasi ini.",
-                    "appsTitle": "Aplikasi yang dapat melihat Karya Aplikasi Anda",
+                    "appsTitle": "Aplikasi yang dapat melihat App Works Anda",
                     "appLastUsed": "{app} — terakhir dipakai {ago}",
                     "manageInEverId": "Kelola di Ever ID",
                     "opensInNewTab": "(terbuka di tab baru)",
@@ -6999,7 +6999,7 @@
         },
         "adminUsage": {
             "title": "Penggunaan platform",
-            "description": "Pengeluaran lintas pengguna dan lintas karya untuk periode saat ini. Hanya untuk operator self-hosted.",
+            "description": "Pengeluaran lintas pengguna dan lintas Work untuk periode saat ini. Hanya untuk operator self-hosted.",
             "periodLabel": "{period}",
             "totalSpend": "Total pengeluaran: {amount}",
             "empty": "Tidak ada penggunaan yang tercatat pada periode ini.",
@@ -12426,7 +12426,7 @@
                 "confirmItems": [
                     "Akun dan profil Anda",
                     "Semua karya Anda",
-                    "Semua item dan data karya",
+                    "Semua item dan data Works",
                     "Kunci API dan integrasi",
                     "Semua situs web terkait"
                 ],
@@ -14690,12 +14690,12 @@
             },
             "oauthRequired": "Koneksi OAuth diperlukan. Silakan hubungkan akun {provider} Anda terlebih dahulu.",
             "githubRequired": "Koneksi GitHub diperlukan. Silakan hubungkan akun GitHub Anda terlebih dahulu.",
-            "createSuccess": "Karya berhasil dibuat!",
+            "createSuccess": "Work berhasil dibuat!",
             "createFailed": "Gagal membuat Work",
-            "updateSuccess": "Karya berhasil diperbarui!",
+            "updateSuccess": "Work berhasil diperbarui!",
             "updateFailed": "Gagal memperbarui Work",
-            "invalidGeneratedData": "Gagal menghasilkan data karya yang valid",
-            "aiGenerationStarted": "Pembuatan karya dimulai! AI sedang menghasilkan konten...",
+            "invalidGeneratedData": "Gagal menghasilkan data Work yang valid",
+            "aiGenerationStarted": "Pembuatan Work dimulai! AI sedang menghasilkan konten...",
             "generationNotStarted": "Work telah dibuat, tetapi pembuatan isinya tidak dimulai: {reason}. Buka Work tersebut untuk mencoba lagi.",
             "invalidId": "ID Work tidak valid",
             "deleteSuccess": "Work berhasil dihapus",
@@ -14719,7 +14719,7 @@
                 "invalidUrl": "Masukkan URL repositori GitHub seperti https://github.com/owner/repo",
                 "inspectFailed": "Tidak dapat memeriksa repositori ini. Coba lagi."
             },
-            "kindUnavailable": "Jenis karya ini belum tersedia."
+            "kindUnavailable": "Jenis Work ini belum tersedia."
         },
         "generator": {
             "promptRequired": "Prompt wajib diisi",
@@ -14785,7 +14785,7 @@
         "deploy": {
             "deployFailed": "Gagal menerapkan",
             "updateRepositoryFailed": "Gagal memperbarui repositori",
-            "updateSettingsFailed": "Gagal memperbarui pengaturan template Karya"
+            "updateSettingsFailed": "Gagal memperbarui pengaturan template Work"
         }
     },
     "validation": {
@@ -18779,7 +18779,7 @@
             "save": "Simpan akun saya"
         },
         "strip": {
-            "message": "Anda menggunakan akun sementara. Daftar untuk menyimpan karya Anda.",
+            "message": "Anda menggunakan akun sementara. Daftar untuk menyimpan Works Anda.",
             "deletedInDays": "Dihapus dalam {days, plural, other {# hari}} {hours} jam",
             "deletedInHours": "Dihapus dalam {hours} jam",
             "deletedSoon": "Dihapus dalam waktu kurang dari satu jam",
@@ -18788,16 +18788,16 @@
         "save": {
             "metaTitle": "Simpan akun Anda",
             "title": "Simpan akun Anda",
-            "intro": "Tambahkan email dan kata sandi untuk mempertahankan akun ini. Tidak ada yang dipindahkan: karya Anda, repositorinya, dan pengaturan Anda tetap berada di tempatnya.",
-            "deadlineDays": "Tanpa itu, akun ini dan karyanya akan dihapus dalam {days, plural, other {# hari}} {hours} jam.",
-            "deadlineHours": "Tanpa itu, akun ini dan karyanya akan dihapus dalam {hours} jam.",
-            "deadlineSoon": "Tanpa itu, akun ini dan karyanya akan dihapus dalam waktu kurang dari satu jam.",
-            "deadlineUnknown": "Tanpa itu, akun ini dan karyanya akan dihapus setelah beberapa hari.",
+            "intro": "Tambahkan email dan kata sandi untuk mempertahankan akun ini. Tidak ada yang dipindahkan: Works Anda, repositorinya, dan pengaturan Anda tetap berada di tempatnya.",
+            "deadlineDays": "Tanpa itu, akun ini dan Works-nya akan dihapus dalam {days, plural, other {# hari}} {hours} jam.",
+            "deadlineHours": "Tanpa itu, akun ini dan Works-nya akan dihapus dalam {hours} jam.",
+            "deadlineSoon": "Tanpa itu, akun ini dan Works-nya akan dihapus dalam waktu kurang dari satu jam.",
+            "deadlineUnknown": "Tanpa itu, akun ini dan Works-nya akan dihapus setelah beberapa hari.",
             "worksHeading": "Tetap bersama akun Anda",
             "worksMore": "dan {count} lainnya",
             "submit": "Simpan akun saya",
             "submitting": "Menyimpan…",
-            "otherAccount": "Masuk ke akun lain tidak memindahkan karya ini ke akun tersebut.",
+            "otherAccount": "Masuk ke akun lain tidak memindahkan Works ini ke akun tersebut.",
             "usernameLabel": "Nama pengguna (opsional)",
             "usernamePlaceholder": "budi-santoso",
             "usernameHint": "Biarkan kosong untuk mendapatkan nama berdasarkan email Anda. Anda dapat mengubahnya nanti.",
@@ -18807,7 +18807,7 @@
             "orSaveWith": "Atau simpan dengan",
             "providerNeedsTerms": "Setujui dulu Syarat Layanan dan Kebijakan Privasi di atas",
             "errors": {
-                "emailTaken": "Email ini sudah memiliki akun. Gunakan email lain untuk menyimpan karya ini di akun ini.",
+                "emailTaken": "Email ini sudah memiliki akun. Gunakan email lain untuk menyimpan Works ini di akun ini.",
                 "notTemporary": "Akun ini sudah disimpan, atau tidak dapat disimpan di sini.",
                 "tooManyAttempts": "Terlalu banyak percobaan. Tunggu sebentar, lalu coba lagi.",
                 "rejected": "Akun tidak dapat disimpan dengan data ini. Periksa data tersebut, lalu coba lagi.",
@@ -18830,28 +18830,28 @@
         },
         "savedSignIn": {
             "title": "Akun Anda sudah disimpan",
-            "body": "Konfirmasi email Anda jika diminta, lalu masuk dengan email dan kata sandi Anda. Karya Anda sudah menunggu.",
-            "bodyWithProvider": "Masuk dengan {provider}. Karya Anda sudah menunggu."
+            "body": "Konfirmasi email Anda jika diminta, lalu masuk dengan email dan kata sandi Anda. Works Anda sudah menunggu.",
+            "bodyWithProvider": "Masuk dengan {provider}. Works Anda sudah menunggu."
         },
         "saved": {
             "title": "Akun disimpan",
-            "description": "Karya Anda tetap bersama Anda. Mulai sekarang, masuk dengan email dan kata sandi Anda.",
-            "descriptionWithProvider": "Karya Anda tetap bersama Anda. Mulai sekarang, masuk dengan {provider}."
+            "description": "Works Anda tetap bersama Anda. Mulai sekarang, masuk dengan email dan kata sandi Anda.",
+            "descriptionWithProvider": "Works Anda tetap bersama Anda. Mulai sekarang, masuk dengan {provider}."
         },
         "reminder": {
             "ready": "Work Anda sudah siap",
-            "kept": "Karya ini ada di akun sementara",
+            "kept": "Work ini ada di akun sementara",
             "description": "Simpan akun Anda agar karya ini tidak hilang. Akun sementara dihapus setelah beberapa hari.",
             "action": "Simpan akun saya"
         },
         "login": {
             "title": "Anda masuk dengan akun sementara",
-            "body": "Jika Anda masuk ke akun lain, karya akun ini tertinggal dan ikut dihapus bersamanya. Simpan akun ini dulu agar karyanya tidak hilang.",
+            "body": "Jika Anda masuk ke akun lain, Works akun ini tertinggal dan ikut dihapus bersamanya. Simpan akun ini dulu agar Works-nya tidak hilang.",
             "action": "Simpan akun ini dulu"
         },
         "signOut": {
             "title": "Keluar dari akun sementara?",
-            "body": "Setelah keluar, Anda tidak bisa kembali ke akun sementara, dan karyanya ikut dihapus bersamanya. Simpan akun ini dulu agar karyanya tidak hilang.",
+            "body": "Setelah keluar, Anda tidak bisa kembali ke akun sementara, dan Works-nya ikut dihapus bersamanya. Simpan akun ini dulu agar Works-nya tidak hilang.",
             "save": "Simpan akun saya",
             "confirm": "Tetap keluar",
             "cancel": "Batal"

@@ -413,7 +413,7 @@
     "onboarding": {
         "label": "はじめに",
         "title": "Ever Works へようこそ",
-        "subtitle": "数分で最初のワークを作成・公開しましょう。",
+        "subtitle": "数分で最初の Work を作成・公開しましょう。",
         "skipButton": "今はスキップ",
         "nextButton": "次へ",
         "stepIndex": "ステップ {index}",
@@ -421,7 +421,7 @@
             "welcome": {
                 "title": "Ever Works とは？",
                 "description": "Ever Works はオープンソースのワークビルダーです。ツール、求人、リンク、製品などの構造化されたコンテンツワークを作成し、ライブウェブサイトとして公開します。",
-                "detail": "セットアップを始めましょう。以下のプロバイダーを接続し、最初のワークを作成してください。",
+                "detail": "セットアップを始めましょう。以下のプロバイダーを接続し、最初の Work を作成してください。",
                 "feature1": {
                     "title": "AI 駆動のコンテンツ",
                     "description": "AI プロバイダーを使用してワーク項目を自動生成・充実させます。"
@@ -432,18 +432,18 @@
                 },
                 "feature3": {
                     "title": "Git ベース",
-                    "description": "すべてのワークは、あなたが所有・管理する GitHub リポジトリです。"
+                    "description": "すべての Work は、あなたが所有・管理する GitHub リポジトリです。"
                 }
             },
             "work": {
                 "title": "最初の Work を作成",
-                "description": "ワークはコンテンツのハブです。項目を追加し、レイアウトを設定し、1 クリックで公開できます。",
-                "detail": "準備完了です！最初のワークを作成して、コンテンツの構築と公開を始めましょう。",
+                "description": "Work はコンテンツのハブです。項目を追加し、レイアウトを設定し、1 クリックで公開できます。",
+                "detail": "準備完了です！最初の Work を作成して、コンテンツの構築と公開を始めましょう。",
                 "action": "Work を作成"
             },
             "publish": {
                 "title": "公開する",
-                "description": "Vercel または GitHub を接続してワークを公開ウェブサイトとしてデプロイ — ホスティング設定不要です。",
+                "description": "Vercel または GitHub を接続して Work を公開ウェブサイトとしてデプロイ — ホスティング設定不要です。",
                 "action": "公開設定"
             }
         },
@@ -553,7 +553,7 @@
             "steps": {
                 "model": {
                     "title": "モデルを選択",
-                    "description": "エンドツーエンドのワーク生成に使用する Codex モデルを選択してください。"
+                    "description": "エンドツーエンドの Work 生成に使用する Codex モデルを選択してください。"
                 },
                 "credentials": {
                     "title": "認証情報を追加",
@@ -625,7 +625,7 @@
         "simWizard": {
             "label": "SIM AI のセットアップ",
             "title": "2 ステップで SIM AI をセットアップ",
-            "subtitle": "SIM AI API キーを追加し、接続を検証して SIM ワークフローにワーク生成を委任します。",
+            "subtitle": "SIM AI API キーを追加し、接続を検証して SIM ワークフローに Work 生成を委任します。",
             "stepIndex": "ステップ {index}",
             "continueButton": "続ける",
             "steps": {
@@ -4829,14 +4829,14 @@
                 "columnShow": "表示",
                 "columnPin": "ピン留め",
                 "notLive": "非公開 — アドレスなし",
-                "exposureOff": "ワークで非表示 · ワークの設定でオンにしてください",
+                "exposureOff": "Work で非表示 · Work の設定でオンにしてください",
                 "pinCounter": "6 件中 {count} 件をピン留め中",
                 "pinLimit": "ピン留めは 6 件までです。先に 1 件を解除してください。",
                 "moveUp": "上へ移動",
                 "moveDown": "下へ移動",
                 "sectionPlatforms": "Ever のアプリ",
                 "sectionWorksShort": "あなたのアプリ",
-                "exposureOffAction": "ワークで非表示 · ワークの設定でオンにしてください",
+                "exposureOffAction": "Work で非表示 · Work の設定でオンにしてください",
                 "showToggleLabel": "{name} を表示",
                 "pinToggleLabel": "{name} をピン留め",
                 "dragHandleLabel": "{name} を並べ替え",
@@ -5078,9 +5078,9 @@
                     "title": "デフォルト パイプライン",
                     "description": "ワーク項目生成時にデフォルトで使用するパイプラインを選択します。",
                     "autoLabel": "自動",
-                    "autoDescription": "各ワークにシステム解決のパイプラインを使用",
+                    "autoDescription": "各 Work にシステム解決のパイプラインを使用",
                     "enforceLabel": "このデフォルトを強制",
-                    "enforceDescription": "ワークに独自のパイプラインが設定されていても、このパイプラインを常に事前選択します。フォームで手動でパイプラインを切り替えることは可能です。",
+                    "enforceDescription": "Work に独自のパイプラインが設定されていても、このパイプラインを常に事前選択します。フォームで手動でパイプラインを切り替えることは可能です。",
                     "saveFailed": "デフォルト パイプラインの保存に失敗しました"
                 },
                 "voiceDefault": {
@@ -5098,7 +5098,7 @@
                 "subtitle": "プロフィール情報とアバターを更新",
                 "budgetAlerts": {
                     "title": "予算アラートのメール",
-                    "description": "ワークの月間支出が 75%、90%、100% を超えたとき、または超過に入ったときにメールを受け取ります。アプリ内通知はこの設定に関係なく常に送信されます。",
+                    "description": "Work の月間支出が 75%、90%、100% を超えたとき、または超過に入ったときにメールを受け取ります。アプリ内通知はこの設定に関係なく常に送信されます。",
                     "toggleLabel": "予算アラートをメールで受け取る"
                 },
                 "fields": {
@@ -5191,7 +5191,7 @@
                     "cannotDisconnect": "先に別のサインイン方法を追加してください。このアカウントのサインイン方法は Ever ID だけです。",
                     "setPassword": "パスワードを設定",
                     "turnedOff": "このインストールでは Ever ID でのサインインが無効になっています。",
-                    "appsTitle": "あなたのアプリワークを表示できるアプリ",
+                    "appsTitle": "あなたの App Works を表示できるアプリ",
                     "appLastUsed": "{app} — 最終使用: {ago}",
                     "manageInEverId": "Ever ID で管理",
                     "opensInNewTab": "（新しいタブで開きます）",
@@ -6999,7 +6999,7 @@
         },
         "adminUsage": {
             "title": "プラットフォームの使用量",
-            "description": "現在の期間における、全ユーザー・全ワークの支出です。セルフホストの運営者のみ。",
+            "description": "現在の期間における、全ユーザー・全 Work の支出です。セルフホストの運営者のみ。",
             "periodLabel": "{period}",
             "totalSpend": "支出の合計: {amount}",
             "empty": "この期間の使用記録はありません。",
@@ -12426,7 +12426,7 @@
                 "confirmItems": [
                     "アカウントとプロフィール",
                     "すべてのワーク",
-                    "すべてのワークアイテムとデータ",
+                    "すべての Work アイテムとデータ",
                     "API キーと統合",
                     "すべての関連ウェブサイト"
                 ],
@@ -14690,12 +14690,12 @@
             },
             "oauthRequired": "OAuth接続が必要です。まず{provider}アカウントを接続してください。",
             "githubRequired": "GitHub接続が必要です。まずGitHubアカウントを接続してください。",
-            "createSuccess": "ワークが正常に作成されました！",
+            "createSuccess": "Work が正常に作成されました！",
             "createFailed": "Work の作成に失敗しました",
-            "updateSuccess": "ワークが正常に更新されました！",
+            "updateSuccess": "Work が正常に更新されました！",
             "updateFailed": "Work の更新に失敗しました",
-            "invalidGeneratedData": "有効なワークデータを生成できませんでした",
-            "aiGenerationStarted": "ワークの作成が開始されました！AIがコンテンツを生成中です...",
+            "invalidGeneratedData": "有効な Work データを生成できませんでした",
+            "aiGenerationStarted": "Work の作成が開始されました！AIがコンテンツを生成中です...",
             "generationNotStarted": "Work は作成されましたが、生成は開始されませんでした：{reason}。Work を開いてもう一度お試しください。",
             "invalidId": "無効な Work ID です",
             "deleteSuccess": "Work が正常に削除されました",
@@ -14719,7 +14719,7 @@
                 "invalidUrl": "https://github.com/owner/repo のような GitHub リポジトリの URL を入力してください",
                 "inspectFailed": "このリポジトリを確認できませんでした。もう一度お試しください。"
             },
-            "kindUnavailable": "この種類のワークはまだ利用できません。"
+            "kindUnavailable": "この種類の Work はまだ利用できません。"
         },
         "generator": {
             "promptRequired": "プロンプトは必須です",
@@ -14785,7 +14785,7 @@
         "deploy": {
             "deployFailed": "デプロイに失敗しました",
             "updateRepositoryFailed": "リポジトリの更新に失敗しました",
-            "updateSettingsFailed": "ワークテンプレート設定の更新に失敗しました"
+            "updateSettingsFailed": "Work テンプレート設定の更新に失敗しました"
         }
     },
     "validation": {
@@ -18779,7 +18779,7 @@
             "save": "アカウントを保存"
         },
         "strip": {
-            "message": "一時アカウントを使用しています。ワークを残すには登録してください。",
+            "message": "一時アカウントを使用しています。Works を残すには登録してください。",
             "deletedInDays": "{days, plural, other {# 日}} {hours} 時間後に削除されます",
             "deletedInHours": "{hours} 時間後に削除されます",
             "deletedSoon": "1 時間以内に削除されます",
@@ -18788,16 +18788,16 @@
         "save": {
             "metaTitle": "アカウントを保存",
             "title": "アカウントを保存",
-            "intro": "メールアドレスとパスワードを追加すると、このアカウントを残せます。何も移動しません。ワーク、そのリポジトリ、設定はすべて今の場所にそのまま残ります。",
-            "deadlineDays": "保存しない場合、このアカウントとそのワークは {days, plural, other {# 日}} {hours} 時間後に削除されます。",
-            "deadlineHours": "保存しない場合、このアカウントとそのワークは {hours} 時間後に削除されます。",
-            "deadlineSoon": "保存しない場合、このアカウントとそのワークは 1 時間以内に削除されます。",
-            "deadlineUnknown": "保存しない場合、このアカウントとそのワークは数日後に削除されます。",
+            "intro": "メールアドレスとパスワードを追加すると、このアカウントを残せます。何も移動しません。Works、そのリポジトリ、設定はすべて今の場所にそのまま残ります。",
+            "deadlineDays": "保存しない場合、このアカウントとその Works は {days, plural, other {# 日}} {hours} 時間後に削除されます。",
+            "deadlineHours": "保存しない場合、このアカウントとその Works は {hours} 時間後に削除されます。",
+            "deadlineSoon": "保存しない場合、このアカウントとその Works は 1 時間以内に削除されます。",
+            "deadlineUnknown": "保存しない場合、このアカウントとその Works は数日後に削除されます。",
             "worksHeading": "アカウントと一緒に残るワーク",
             "worksMore": "他 {count} 件",
             "submit": "アカウントを保存",
             "submitting": "保存中…",
-            "otherAccount": "別のアカウントにサインインしても、これらのワークはそのアカウントに移動しません。",
+            "otherAccount": "別のアカウントにサインインしても、これらの Works はそのアカウントに移動しません。",
             "usernameLabel": "ユーザー名（任意）",
             "usernamePlaceholder": "taro-yamada",
             "usernameHint": "空欄のままにすると、メールアドレスをもとにしたユーザー名が付きます。後から変更できます。",
@@ -18807,7 +18807,7 @@
             "orSaveWith": "または次の方法で保存",
             "providerNeedsTerms": "先に上の利用規約とプライバシーポリシーに同意してください",
             "errors": {
-                "emailTaken": "このメールアドレスにはすでにアカウントがあります。これらのワークをこのアカウントに残すには、別のメールアドレスを使用してください。",
+                "emailTaken": "このメールアドレスにはすでにアカウントがあります。これらの Works をこのアカウントに残すには、別のメールアドレスを使用してください。",
                 "notTemporary": "このアカウントはすでに保存されているか、ここでは保存できません。",
                 "tooManyAttempts": "試行回数が多すぎます。しばらく待ってから、もう一度お試しください。",
                 "rejected": "この内容ではアカウントを保存できませんでした。内容を確認して、もう一度お試しください。",
@@ -18830,28 +18830,28 @@
         },
         "savedSignIn": {
             "title": "アカウントは保存されています",
-            "body": "求められた場合はメールアドレスを確認してから、メールアドレスとパスワードでサインインしてください。ワークはそのまま残っています。",
-            "bodyWithProvider": "{provider} でサインインしてください。ワークはそのまま残っています。"
+            "body": "求められた場合はメールアドレスを確認してから、メールアドレスとパスワードでサインインしてください。Works はそのまま残っています。",
+            "bodyWithProvider": "{provider} でサインインしてください。Works はそのまま残っています。"
         },
         "saved": {
             "title": "アカウントを保存しました",
-            "description": "ワークはそのまま残ります。今後はメールアドレスとパスワードでサインインしてください。",
-            "descriptionWithProvider": "ワークはそのまま残ります。今後は {provider} でサインインしてください。"
+            "description": "Works はそのまま残ります。今後はメールアドレスとパスワードでサインインしてください。",
+            "descriptionWithProvider": "Works はそのまま残ります。今後は {provider} でサインインしてください。"
         },
         "reminder": {
             "ready": "Work の準備ができました",
-            "kept": "このワークは一時アカウントにあります",
+            "kept": "この Work は一時アカウントにあります",
             "description": "ワークを残すにはアカウントを保存してください。一時アカウントは数日後に削除されます。",
             "action": "アカウントを保存"
         },
         "login": {
             "title": "一時アカウントでサインインしています",
-            "body": "別のアカウントにサインインすると、このアカウントのワークは残されたまま、アカウントと一緒に削除されます。ワークを残すには、先にこのアカウントを保存してください。",
+            "body": "別のアカウントにサインインすると、このアカウントの Works は残されたまま、アカウントと一緒に削除されます。Works を残すには、先にこのアカウントを保存してください。",
             "action": "先にこのアカウントを保存"
         },
         "signOut": {
             "title": "一時アカウントからサインアウトしますか？",
-            "body": "サインアウトすると一時アカウントには戻れず、そのワークもアカウントと一緒に削除されます。ワークを残すには、先にアカウントを保存してください。",
+            "body": "サインアウトすると一時アカウントには戻れず、その Works もアカウントと一緒に削除されます。Works を残すには、先にアカウントを保存してください。",
             "save": "アカウントを保存",
             "confirm": "それでもサインアウト",
             "cancel": "キャンセル"

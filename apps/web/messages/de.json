@@ -413,7 +413,7 @@
     "onboarding": {
         "label": "Erste Schritte",
         "title": "Willkommen bei Ever Works",
-        "subtitle": "Erstellen und veröffentlichen Sie Ihr erstes Werk in Minuten.",
+        "subtitle": "Erstellen und veröffentlichen Sie Ihr erstes Work in Minuten.",
         "skipButton": "Überspringen",
         "nextButton": "Weiter",
         "stepIndex": "Schritt {index}",
@@ -421,7 +421,7 @@
             "welcome": {
                 "title": "Was ist Ever Works?",
                 "description": "Ever Works ist ein Open-Source-Werkersteller. Erstellen Sie strukturierte Inhaltswerke – Tools, Jobs, Links, Produkte – und veröffentlichen Sie sie als Live-Websites.",
-                "detail": "Lassen Sie uns Sie einrichten. Verbinden Sie Ihre Anbieter unten, dann erstellen Sie Ihr erstes Werk.",
+                "detail": "Lassen Sie uns Sie einrichten. Verbinden Sie Ihre Anbieter unten, dann erstellen Sie Ihr erstes Work.",
                 "feature1": {
                     "title": "KI-gestützter Inhalt",
                     "description": "Generieren und bereichern Sie Werkeinträge automatisch mit Ihrem KI-Anbieter."
@@ -432,18 +432,18 @@
                 },
                 "feature3": {
                     "title": "Git-gestützt",
-                    "description": "Jedes Werk ist ein GitHub-Repository, das Sie besitzen und kontrollieren."
+                    "description": "Jedes Work ist ein GitHub-Repository, das Sie besitzen und kontrollieren."
                 }
             },
             "work": {
                 "title": "Erstellen Sie Ihr erstes Work",
-                "description": "Ein Werk ist Ihr Content-Hub. Fügen Sie Elemente hinzu, konfigurieren Sie das Layout und veröffentlichen Sie es mit einem Klick.",
-                "detail": "Sie sind startklar! Erstellen Sie Ihr erstes Werk, um mit dem Erstellen und Veröffentlichen von Inhalten zu beginnen.",
+                "description": "Ein Work ist Ihr Content-Hub. Fügen Sie Elemente hinzu, konfigurieren Sie das Layout und veröffentlichen Sie es mit einem Klick.",
+                "detail": "Sie sind startklar! Erstellen Sie Ihr erstes Work, um mit dem Erstellen und Veröffentlichen von Inhalten zu beginnen.",
                 "action": "Work erstellen"
             },
             "publish": {
                 "title": "Live schalten",
-                "description": "Verbinden Sie Vercel oder GitHub, um Ihr Werk als öffentliche Website bereitzustellen – keine Hosting-Konfiguration erforderlich.",
+                "description": "Verbinden Sie Vercel oder GitHub, um Ihr Work als öffentliche Website bereitzustellen – keine Hosting-Konfiguration erforderlich.",
                 "action": "Veröffentlichung einrichten"
             }
         },
@@ -553,7 +553,7 @@
             "steps": {
                 "model": {
                     "title": "Modell auswählen",
-                    "description": "Wählen Sie das Codex-Modell aus, das Sie für die End-to-End-Werkerstellung ausführen möchten."
+                    "description": "Wählen Sie das Codex-Modell aus, das Sie für die End-to-End-Generierung von Works ausführen möchten."
                 },
                 "credentials": {
                     "title": "Anmeldedaten hinzufügen",
@@ -625,7 +625,7 @@
         "simWizard": {
             "label": "SIM AI Einrichtung",
             "title": "SIM AI in zwei Schritten einrichten",
-            "subtitle": "Fügen Sie Ihren SIM AI API-Schlüssel hinzu und überprüfen Sie die Verbindung, um die Werkerstellung an SIM-Workflows zu delegieren.",
+            "subtitle": "Fügen Sie Ihren SIM AI API-Schlüssel hinzu und überprüfen Sie die Verbindung, um die Generierung von Works an SIM-Workflows zu delegieren.",
             "stepIndex": "Schritt {index}",
             "continueButton": "Fortfahren",
             "steps": {
@@ -5070,14 +5070,14 @@
                 "columnShow": "Anzeigen",
                 "columnPin": "Fixieren",
                 "notLive": "Nicht live — keine Adresse",
-                "exposureOff": "Vom Werk ausgeblendet · In den Einstellungen des Werks aktivieren",
+                "exposureOff": "Vom Work ausgeblendet · In den Einstellungen des Works aktivieren",
                 "pinCounter": "{count} von 6 Fixierungen verwendet",
                 "pinLimit": "Sechs Fixierungen sind das Maximum. Heben Sie zuerst eine auf.",
                 "moveUp": "Nach oben",
                 "moveDown": "Nach unten",
                 "sectionPlatforms": "Ever-Apps",
                 "sectionWorksShort": "Ihre Apps",
-                "exposureOffAction": "Vom Werk ausgeblendet · In den Einstellungen des Werks aktivieren",
+                "exposureOffAction": "Vom Work ausgeblendet · In den Einstellungen des Works aktivieren",
                 "showToggleLabel": "{name} anzeigen",
                 "pinToggleLabel": "{name} fixieren",
                 "dragHandleLabel": "{name} neu anordnen",
@@ -5121,11 +5121,11 @@
                 "sections": {
                     "agent": {
                         "title": "Work-Agent-Planung",
-                        "description": "Lassen Sie den Agenten Build-Anfragen auf hoher Ebene planen, recherchieren und vorbereiten."
+                        "description": "Bereiten Sie aus allgemein formulierten Build-Anfragen freigabereife Work-Pläne vor. Die Live-Ausführung bleibt gesperrt, bis ein Executor verbunden ist."
                     },
                     "guardrails": {
                         "title": "Guardrails",
-                        "description": "Legen Sie Grenzen fest, bevor der Agent Arbeitsaufgaben erstellen, Elemente hinzufügen oder Budgets ausgeben kann."
+                        "description": "Legen Sie verbindliche Grenzen fest, die eine künftige Live-Ausführung einhalten muss, bevor sie Works erstellt, Elemente hinzufügt oder Budget ausgibt."
                     },
                     "queue": {
                         "title": "Build-Anfrage in die Warteschlange einreihen",
@@ -5137,7 +5137,7 @@
                     },
                     "recentGoals": {
                         "title": "Letzte Build-Anfragen",
-                        "description": "Ausstehende, laufende und abgeschlossene Arbeits-Agent-Anweisungen."
+                        "description": "Ausstehende, laufende und abgeschlossene Work-Agent-Anweisungen."
                     },
                     "autoGenerateIdeas": {
                         "title": "Ideen automatisch generieren",
@@ -5188,7 +5188,7 @@
                     "stop": "Stoppen"
                 },
                 "queue": {
-                    "placeholder": "Erstellen Sie eine Arbeitsaufgabe zu den Top-50-KI-Startups im Gesundheitswesen"
+                    "placeholder": "Erstellen Sie ein Work zu den Top-50-KI-Startups im Gesundheitswesen"
                 },
                 "metrics": {
                     "works": "Works",
@@ -5199,8 +5199,8 @@
                     "liveRun": "Live-Ausführung"
                 },
                 "empty": {
-                    "noActiveRun": "Keine aktive Arbeits-Agent-Ausführung.",
-                    "noGoals": "Noch keine Build-Anfragen des Arbeits-Agenten.",
+                    "noActiveRun": "Keine aktive Work-Agent-Ausführung.",
+                    "noGoals": "Noch keine Build-Anfragen des Work-Agenten.",
                     "waitingForUpdate": "Warten auf das erste Update der Ausführung."
                 },
                 "toasts": {
@@ -5208,7 +5208,7 @@
                     "settingsError": "Einstellungen konnten nicht gespeichert werden",
                     "goalQueued": "Plan des Work-Agenten vorbereitet",
                     "goalError": "Build-Anfrage konnte nicht in die Warteschlange eingereiht werden",
-                    "goalCanceled": "Build-Anfrage des Arbeits-Agenten abgebrochen",
+                    "goalCanceled": "Build-Anfrage des Work-Agenten abgebrochen",
                     "cancelError": "Build-Anfrage konnte nicht abgebrochen werden"
                 }
             },
@@ -5319,9 +5319,9 @@
                     "title": "Standard-Pipeline",
                     "description": "Wählen Sie, welche Pipeline standardmäßig beim Generieren von Werkeinträgen verwendet wird.",
                     "autoLabel": "Auto",
-                    "autoDescription": "Systemaufgelöste Pipeline für jedes Werk verwenden",
+                    "autoDescription": "Systemaufgelöste Pipeline für jedes Work verwenden",
                     "enforceLabel": "Diesen Standard durchsetzen",
-                    "enforceDescription": "Diese Pipeline immer vorauswählen, auch wenn ein Werk eine eigene Pipeline konfiguriert hat. Sie können Pipelines weiterhin manuell im Formular wechseln.",
+                    "enforceDescription": "Diese Pipeline immer vorauswählen, auch wenn ein Work eine eigene Pipeline konfiguriert hat. Sie können Pipelines weiterhin manuell im Formular wechseln.",
                     "saveFailed": "Fehler beim Speichern der Standard-Pipeline"
                 },
                 "voiceDefault": {
@@ -5339,7 +5339,7 @@
                 "subtitle": "Aktualisieren Sie Ihre Profilinformationen und Avatar",
                 "budgetAlerts": {
                     "title": "E-Mail-Benachrichtigungen für Budgets",
-                    "description": "Sie erhalten eine E-Mail, wenn die monatlichen Ausgaben eines Werks 75 %, 90 % oder 100 % des Limits überschreiten oder das Budget überziehen. Die Benachrichtigung in der App wird unabhängig von dieser Einstellung immer ausgelöst.",
+                    "description": "Sie erhalten eine E-Mail, wenn die monatlichen Ausgaben eines Works 75 %, 90 % oder 100 % des Limits überschreiten oder das Budget überziehen. Die Benachrichtigung in der App wird unabhängig von dieser Einstellung immer ausgelöst.",
                     "toggleLabel": "Sende mir E-Mail-Benachrichtigungen für Budgets"
                 },
                 "fields": {
@@ -5432,7 +5432,7 @@
                     "cannotDisconnect": "Fügen Sie zuerst eine weitere Anmeldemöglichkeit hinzu – Ever ID ist die einzige, die dieses Konto hat.",
                     "setPassword": "Passwort festlegen",
                     "turnedOff": "Die Anmeldung mit Ever ID ist in dieser Installation deaktiviert.",
-                    "appsTitle": "Apps, die Ihre App-Werke sehen können",
+                    "appsTitle": "Apps, die Ihre App Works sehen können",
                     "appLastUsed": "{app} – zuletzt verwendet {ago}",
                     "manageInEverId": "In Ever ID verwalten",
                     "opensInNewTab": "(öffnet in einem neuen Tab)",
@@ -7240,7 +7240,7 @@
         },
         "adminUsage": {
             "title": "Plattform-Nutzung",
-            "description": "Ausgaben über mehrere Benutzer und Werke für den aktuellen Zeitraum. Nur für selbst gehostete Betreiber.",
+            "description": "Ausgaben über mehrere Benutzer und Works für den aktuellen Zeitraum. Nur für selbst gehostete Betreiber.",
             "periodLabel": "{period}",
             "totalSpend": "Gesamtausgaben: {amount}",
             "empty": "Keine Nutzung für diesen Zeitraum erfasst.",
@@ -12666,7 +12666,7 @@
                 "confirmItems": [
                     "Ihr Konto und Profil",
                     "Alle Ihre Werke",
-                    "Alle Werkelemente und Daten",
+                    "Alle Work-Elemente und Daten",
                     "API-Schlüssel und Integrationen",
                     "Alle zugehörigen Websites"
                 ],
@@ -14689,12 +14689,12 @@
             },
             "oauthRequired": "OAuth-Verbindung erforderlich. Bitte verbinden Sie zuerst Ihr {provider}-Konto.",
             "githubRequired": "GitHub-Verbindung erforderlich. Bitte verbinden Sie zuerst Ihr GitHub-Konto.",
-            "createSuccess": "Werk erfolgreich erstellt!",
+            "createSuccess": "Work erfolgreich erstellt!",
             "createFailed": "Work konnte nicht erstellt werden",
-            "updateSuccess": "Werk erfolgreich aktualisiert!",
+            "updateSuccess": "Work erfolgreich aktualisiert!",
             "updateFailed": "Work konnte nicht aktualisiert werden",
-            "invalidGeneratedData": "Gültige Werkdaten konnten nicht generiert werden",
-            "aiGenerationStarted": "Werkerstellung gestartet! KI generiert Inhalt...",
+            "invalidGeneratedData": "Gültige Work-Daten konnten nicht generiert werden",
+            "aiGenerationStarted": "Work-Erstellung gestartet! KI generiert Inhalt...",
             "generationNotStarted": "Das Work wurde erstellt, aber die Generierung wurde nicht gestartet: {reason}. Öffnen Sie es, um es erneut zu versuchen.",
             "invalidId": "Ungültige Work-ID",
             "deleteSuccess": "Work erfolgreich gelöscht",
@@ -14718,7 +14718,7 @@
                 "invalidUrl": "Geben Sie eine GitHub-Repository-URL wie https://github.com/owner/repo ein",
                 "inspectFailed": "Dieses Repository konnte nicht geprüft werden. Versuchen Sie es erneut."
             },
-            "kindUnavailable": "Diese Art von Werk ist noch nicht verfügbar."
+            "kindUnavailable": "Diese Art von Work ist noch nicht verfügbar."
         },
         "generator": {
             "promptRequired": "Prompt ist erforderlich",
@@ -14784,7 +14784,7 @@
         "deploy": {
             "deployFailed": "Bereitstellung fehlgeschlagen",
             "updateRepositoryFailed": "Repository-Aktualisierung fehlgeschlagen",
-            "updateSettingsFailed": "Werk-Vorlageneinstellungen konnten nicht aktualisiert werden"
+            "updateSettingsFailed": "Work-Vorlageneinstellungen konnten nicht aktualisiert werden"
         }
     },
     "validation": {
@@ -18778,7 +18778,7 @@
             "save": "Mein Konto speichern"
         },
         "strip": {
-            "message": "Sie verwenden ein temporäres Konto. Registrieren Sie sich, um Ihre Werke zu behalten.",
+            "message": "Sie verwenden ein temporäres Konto. Registrieren Sie sich, um Ihre Works zu behalten.",
             "deletedInDays": "Wird in {days, plural, one {# Tag} other {# Tagen}} {hours} Std. gelöscht",
             "deletedInHours": "Wird in {hours} Std. gelöscht",
             "deletedSoon": "Wird in weniger als einer Stunde gelöscht",
@@ -18787,16 +18787,16 @@
         "save": {
             "metaTitle": "Ihr Konto speichern",
             "title": "Ihr Konto speichern",
-            "intro": "Fügen Sie eine E-Mail-Adresse und ein Passwort hinzu, um dieses Konto zu behalten. Nichts wird verschoben: Ihre Werke, ihre Repositories und Ihre Einstellungen bleiben genau dort, wo sie sind.",
-            "deadlineDays": "Andernfalls werden dieses Konto und seine Werke in {days, plural, one {# Tag} other {# Tagen}} {hours} Std. gelöscht.",
-            "deadlineHours": "Andernfalls werden dieses Konto und seine Werke in {hours} Std. gelöscht.",
-            "deadlineSoon": "Andernfalls werden dieses Konto und seine Werke in weniger als einer Stunde gelöscht.",
-            "deadlineUnknown": "Andernfalls werden dieses Konto und seine Werke nach einigen Tagen gelöscht.",
+            "intro": "Fügen Sie eine E-Mail-Adresse und ein Passwort hinzu, um dieses Konto zu behalten. Nichts wird verschoben: Ihre Works, ihre Repositories und Ihre Einstellungen bleiben genau dort, wo sie sind.",
+            "deadlineDays": "Andernfalls werden dieses Konto und seine Works in {days, plural, one {# Tag} other {# Tagen}} {hours} Std. gelöscht.",
+            "deadlineHours": "Andernfalls werden dieses Konto und seine Works in {hours} Std. gelöscht.",
+            "deadlineSoon": "Andernfalls werden dieses Konto und seine Works in weniger als einer Stunde gelöscht.",
+            "deadlineUnknown": "Andernfalls werden dieses Konto und seine Works nach einigen Tagen gelöscht.",
             "worksHeading": "Bleiben bei Ihrem Konto",
             "worksMore": "und {count} weitere",
             "submit": "Mein Konto speichern",
             "submitting": "Wird gespeichert…",
-            "otherAccount": "Wenn Sie sich bei einem anderen Konto anmelden, werden diese Werke nicht dorthin verschoben.",
+            "otherAccount": "Wenn Sie sich bei einem anderen Konto anmelden, werden diese Works nicht dorthin verschoben.",
             "usernameLabel": "Benutzername (optional)",
             "usernamePlaceholder": "max-mustermann",
             "usernameHint": "Lassen Sie das Feld leer, um einen Namen auf Basis Ihrer E-Mail-Adresse zu erhalten. Sie können ihn später ändern.",
@@ -18806,7 +18806,7 @@
             "orSaveWith": "Oder speichern mit",
             "providerNeedsTerms": "Akzeptieren Sie zuerst oben die Nutzungsbedingungen und die Datenschutzerklärung",
             "errors": {
-                "emailTaken": "Für diese E-Mail-Adresse gibt es bereits ein Konto. Verwenden Sie eine andere E-Mail-Adresse, um diese Werke in diesem Konto zu behalten.",
+                "emailTaken": "Für diese E-Mail-Adresse gibt es bereits ein Konto. Verwenden Sie eine andere E-Mail-Adresse, um diese Works in diesem Konto zu behalten.",
                 "notTemporary": "Dieses Konto ist bereits gespeichert oder kann hier nicht gespeichert werden.",
                 "tooManyAttempts": "Zu viele Versuche. Warten Sie eine Weile und versuchen Sie es dann erneut.",
                 "rejected": "Das Konto konnte mit diesen Angaben nicht gespeichert werden. Prüfen Sie sie und versuchen Sie es erneut.",
@@ -18829,28 +18829,28 @@
         },
         "savedSignIn": {
             "title": "Ihr Konto ist gespeichert",
-            "body": "Bestätigen Sie Ihre E-Mail-Adresse, falls Sie dazu aufgefordert werden, und melden Sie sich dann mit Ihrer E-Mail-Adresse und Ihrem Passwort an. Ihre Werke warten auf Sie.",
-            "bodyWithProvider": "Melden Sie sich mit {provider} an. Ihre Werke warten auf Sie."
+            "body": "Bestätigen Sie Ihre E-Mail-Adresse, falls Sie dazu aufgefordert werden, und melden Sie sich dann mit Ihrer E-Mail-Adresse und Ihrem Passwort an. Ihre Works warten auf Sie.",
+            "bodyWithProvider": "Melden Sie sich mit {provider} an. Ihre Works warten auf Sie."
         },
         "saved": {
             "title": "Konto gespeichert",
-            "description": "Ihre Werke bleiben bei Ihnen. Melden Sie sich ab jetzt mit Ihrer E-Mail-Adresse und Ihrem Passwort an.",
-            "descriptionWithProvider": "Ihre Werke bleiben bei Ihnen. Melden Sie sich ab jetzt mit {provider} an."
+            "description": "Ihre Works bleiben bei Ihnen. Melden Sie sich ab jetzt mit Ihrer E-Mail-Adresse und Ihrem Passwort an.",
+            "descriptionWithProvider": "Ihre Works bleiben bei Ihnen. Melden Sie sich ab jetzt mit {provider} an."
         },
         "reminder": {
             "ready": "Ihr Work ist fertig",
-            "kept": "Dieses Werk liegt in einem temporären Konto",
+            "kept": "Dieses Work liegt in einem temporären Konto",
             "description": "Speichern Sie Ihr Konto, um das Werk zu behalten. Temporäre Konten werden nach einigen Tagen gelöscht.",
             "action": "Mein Konto speichern"
         },
         "login": {
             "title": "Sie sind bei einem temporären Konto angemeldet",
-            "body": "Wenn Sie sich bei einem anderen Konto anmelden, bleiben die Werke dieses Kontos zurück und werden mit ihm gelöscht. Speichern Sie zuerst dieses Konto, um sie zu behalten.",
+            "body": "Wenn Sie sich bei einem anderen Konto anmelden, bleiben die Works dieses Kontos zurück und werden mit ihm gelöscht. Speichern Sie zuerst dieses Konto, um sie zu behalten.",
             "action": "Zuerst dieses Konto speichern"
         },
         "signOut": {
             "title": "Von einem temporären Konto abmelden?",
-            "body": "Nach dem Abmelden kommen Sie nicht mehr zu einem temporären Konto zurück, und seine Werke werden mit ihm gelöscht. Speichern Sie zuerst das Konto, um sie zu behalten.",
+            "body": "Nach dem Abmelden kommen Sie nicht mehr zu einem temporären Konto zurück, und seine Works werden mit ihm gelöscht. Speichern Sie zuerst das Konto, um sie zu behalten.",
             "save": "Mein Konto speichern",
             "confirm": "Trotzdem abmelden",
             "cancel": "Abbrechen"

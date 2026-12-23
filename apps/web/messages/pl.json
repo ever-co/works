@@ -413,7 +413,7 @@
     "onboarding": {
         "label": "Rozpoczynanie",
         "title": "Witamy w Ever Works",
-        "subtitle": "Stwórz i opublikuj swoją pierwszą pracę w kilka minut.",
+        "subtitle": "Stwórz i opublikuj swój pierwszy Work w kilka minut.",
         "skipButton": "Pomiń na razie",
         "nextButton": "Dalej",
         "stepIndex": "Krok {index}",
@@ -421,7 +421,7 @@
             "welcome": {
                 "title": "Czym jest Ever Works?",
                 "description": "Ever Works to otwartoźródłowy kreator prac. Twórz uporządkowane prace treści — narzędzia, oferty pracy, linki, produkty — i publikuj je jako działające strony internetowe.",
-                "detail": "Przygotujmy cię do pracy. Połącz swoich dostawców poniżej, a następnie utwórz swoją pierwszą pracę.",
+                "detail": "Przygotujmy cię do pracy. Połącz swoich dostawców poniżej, a następnie utwórz swój pierwszy Work.",
                 "feature1": {
                     "title": "Treść generowana przez AI",
                     "description": "Automatycznie generuj i wzbogacaj elementy pracy za pomocą swojego dostawcy AI."
@@ -432,18 +432,18 @@
                 },
                 "feature3": {
                     "title": "Oparty na Git",
-                    "description": "Każda praca to repozytorium GitHub, które posiadasz i kontrolujesz."
+                    "description": "Każdy Work to repozytorium GitHub, które posiadasz i kontrolujesz."
                 }
             },
             "work": {
                 "title": "Utwórz swój pierwszy Work",
-                "description": "Praca to twój ośrodek treści. Dodawaj elementy, konfiguruj układ i publikuj jednym kliknięciem.",
-                "detail": "Jesteś gotowy! Utwórz swoją pierwszą pracę, aby zacząć budować i publikować treści.",
+                "description": "Work to twój ośrodek treści. Dodawaj elementy, konfiguruj układ i publikuj jednym kliknięciem.",
+                "detail": "Jesteś gotowy! Utwórz swój pierwszy Work, aby zacząć budować i publikować treści.",
                 "action": "Utwórz Work"
             },
             "publish": {
                 "title": "Opublikuj",
-                "description": "Połącz Vercel lub GitHub, aby wdrożyć swoją pracę jako publiczną stronę internetową — bez potrzeby konfiguracji hostingu.",
+                "description": "Połącz Vercel lub GitHub, aby wdrożyć swój Work jako publiczną stronę internetową — bez potrzeby konfiguracji hostingu.",
                 "action": "Skonfiguruj publikację"
             }
         },
@@ -553,7 +553,7 @@
             "steps": {
                 "model": {
                     "title": "Wybierz model",
-                    "description": "Wybierz model Codex, który chcesz uruchomić do generowania pracy end-to-end."
+                    "description": "Wybierz model Codex, który chcesz uruchomić do generowania Work end-to-end."
                 },
                 "credentials": {
                     "title": "Dodaj poświadczenia",
@@ -625,7 +625,7 @@
         "simWizard": {
             "label": "Konfiguracja SIM AI",
             "title": "Skonfiguruj SIM AI w dwóch krokach",
-            "subtitle": "Dodaj swój klucz API SIM AI i zweryfikuj połączenie, aby zacząć delegować generowanie pracy do przepływów pracy SIM.",
+            "subtitle": "Dodaj swój klucz API SIM AI i zweryfikuj połączenie, aby zacząć delegować generowanie Work do przepływów pracy SIM.",
             "stepIndex": "Krok {index}",
             "continueButton": "Kontynuuj",
             "steps": {
@@ -4829,14 +4829,14 @@
                 "columnShow": "Pokaż",
                 "columnPin": "Przypnij",
                 "notLive": "Nieaktywne — brak adresu",
-                "exposureOff": "Ukryte przez Pracę · Włącz to w ustawieniach Pracy",
+                "exposureOff": "Ukryte przez ten Work · Włącz to w ustawieniach Work",
                 "pinCounter": "Wykorzystano {count} z 6 przypięć",
                 "pinLimit": "Sześć przypięć to limit. Najpierw jedno odpnij.",
                 "moveUp": "Przenieś w górę",
                 "moveDown": "Przenieś w dół",
                 "sectionPlatforms": "Aplikacje Ever",
                 "sectionWorksShort": "Twoje aplikacje",
-                "exposureOffAction": "Ukryte przez Pracę · Włącz to w ustawieniach Pracy",
+                "exposureOffAction": "Ukryte przez ten Work · Włącz to w ustawieniach Work",
                 "showToggleLabel": "Pokaż {name}",
                 "pinToggleLabel": "Przypnij {name}",
                 "dragHandleLabel": "Zmień kolejność {name}",
@@ -5078,9 +5078,9 @@
                     "title": "Domyślny potok",
                     "description": "Wybierz domyślny potok używany podczas generowania elementów pracy.",
                     "autoLabel": "Automatycznie",
-                    "autoDescription": "Użyj potoku rozwiązywanego przez system dla każdej pracy",
+                    "autoDescription": "Użyj potoku rozwiązywanego przez system dla każdego Work",
                     "enforceLabel": "Wymuś ten domyślny",
-                    "enforceDescription": "Zawsze wstępnie wybieraj ten potok, nawet gdy praca ma skonfigurowany własny potok. Nadal możesz ręcznie przełączać potoki w formularzu.",
+                    "enforceDescription": "Zawsze wstępnie wybieraj ten potok, nawet gdy Work ma skonfigurowany własny potok. Nadal możesz ręcznie przełączać potoki w formularzu.",
                     "saveFailed": "Nie udało się zapisać domyślnego potoku"
                 },
                 "voiceDefault": {
@@ -5098,7 +5098,7 @@
                 "subtitle": "Zaktualizuj informacje profilu i awatar",
                 "budgetAlerts": {
                     "title": "E-maile z alertami budżetowymi",
-                    "description": "Otrzymuj e-mail, gdy miesięczne wydatki pracy przekroczą 75%, 90%, 100% lub wejdą w przekroczenie limitu. Powiadomienie w aplikacji jest wysyłane zawsze, niezależnie od tego ustawienia.",
+                    "description": "Otrzymuj e-mail, gdy miesięczne wydatki Work przekroczą 75%, 90%, 100% lub wejdą w przekroczenie limitu. Powiadomienie w aplikacji jest wysyłane zawsze, niezależnie od tego ustawienia.",
                     "toggleLabel": "Wysyłaj mi alerty budżetowe e-mailem"
                 },
                 "fields": {
@@ -5191,7 +5191,7 @@
                     "cannotDisconnect": "Najpierw dodaj inny sposób logowania — Ever ID to jedyny, jaki ma to konto.",
                     "setPassword": "Ustaw hasło",
                     "turnedOff": "Logowanie przez Ever ID jest wyłączone w tej instalacji.",
-                    "appsTitle": "Aplikacje, które widzą twoje prace typu aplikacja",
+                    "appsTitle": "Aplikacje, które widzą twoje App Works",
                     "appLastUsed": "{app} — ostatnio użyto {ago}",
                     "manageInEverId": "Zarządzaj w Ever ID",
                     "opensInNewTab": "(otwiera się w nowej karcie)",
@@ -6999,7 +6999,7 @@
         },
         "adminUsage": {
             "title": "Użycie platformy",
-            "description": "Wydatki wszystkich użytkowników i wszystkich prac w bieżącym okresie. Tylko dla operatorów własnych instalacji.",
+            "description": "Wydatki wszystkich użytkowników i wszystkich Works w bieżącym okresie. Tylko dla operatorów własnych instalacji.",
             "periodLabel": "{period}",
             "totalSpend": "Łączne wydatki: {amount}",
             "empty": "Brak zarejestrowanego użycia w tym okresie.",
@@ -12426,7 +12426,7 @@
                 "confirmItems": [
                     "Twoje konto i profil",
                     "Wszystkie twoje prace",
-                    "Wszystkie elementy i dane prac",
+                    "Wszystkie elementy i dane Work",
                     "Klucz API i integracje",
                     "Wszystkie powiązane strony internetowe"
                 ],
@@ -14690,12 +14690,12 @@
             },
             "oauthRequired": "Wymagane połączenie OAuth. Najpierw połącz konto {provider}.",
             "githubRequired": "Wymagane połączenie GitHub. Najpierw połącz konto GitHub.",
-            "createSuccess": "Praca utworzona pomyślnie!",
+            "createSuccess": "Work utworzony pomyślnie!",
             "createFailed": "Nie udało się utworzyć Work",
-            "updateSuccess": "Praca zaktualizowana pomyślnie!",
+            "updateSuccess": "Work zaktualizowany pomyślnie!",
             "updateFailed": "Nie udało się zaktualizować Work",
-            "invalidGeneratedData": "Nie udało się wygenerować poprawnych danych pracy",
-            "aiGenerationStarted": "Rozpoczęto tworzenie pracy! AI generuje treści...",
+            "invalidGeneratedData": "Nie udało się wygenerować poprawnych danych Work",
+            "aiGenerationStarted": "Rozpoczęto tworzenie Work! AI generuje treści...",
             "generationNotStarted": "Work został utworzony, ale jego generowanie się nie rozpoczęło: {reason}. Otwórz go, aby spróbować ponownie.",
             "invalidId": "Nieprawidłowe ID Work",
             "deleteSuccess": "Work usunięty pomyślnie",
@@ -14719,7 +14719,7 @@
                 "invalidUrl": "Wprowadź adres URL repozytorium GitHub, np. https://github.com/owner/repo",
                 "inspectFailed": "Nie udało się sprawdzić tego repozytorium. Spróbuj ponownie."
             },
-            "kindUnavailable": "Ten rodzaj pracy nie jest jeszcze dostępny."
+            "kindUnavailable": "Ten rodzaj Work nie jest jeszcze dostępny."
         },
         "generator": {
             "promptRequired": "Prompt jest wymagany",
@@ -14785,7 +14785,7 @@
         "deploy": {
             "deployFailed": "Nie udało się wdrożyć",
             "updateRepositoryFailed": "Nie udało się zaktualizować repozytorium",
-            "updateSettingsFailed": "Nie udało się zaktualizować ustawień szablonu Pracy"
+            "updateSettingsFailed": "Nie udało się zaktualizować ustawień szablonu Work"
         }
     },
     "validation": {
@@ -18779,7 +18779,7 @@
             "save": "Zapisz moje konto"
         },
         "strip": {
-            "message": "Używasz konta tymczasowego. Zarejestruj się, aby zachować swoje prace.",
+            "message": "Używasz konta tymczasowego. Zarejestruj się, aby zachować swoje Works.",
             "deletedInDays": "Usunięcie za {days, plural, one {# dzień} few {# dni} many {# dni} other {# dnia}} {hours} godz.",
             "deletedInHours": "Usunięcie za {hours} godz.",
             "deletedSoon": "Usunięcie za mniej niż godzinę",
@@ -18788,16 +18788,16 @@
         "save": {
             "metaTitle": "Zapisz swoje konto",
             "title": "Zapisz swoje konto",
-            "intro": "Dodaj adres e-mail i hasło, aby zachować to konto. Nic się nie przenosi: twoje prace, ich repozytoria i twoje ustawienia zostają dokładnie tam, gdzie są.",
-            "deadlineDays": "W przeciwnym razie to konto i jego prace zostaną usunięte za {days, plural, one {# dzień} few {# dni} many {# dni} other {# dnia}} {hours} godz.",
-            "deadlineHours": "W przeciwnym razie to konto i jego prace zostaną usunięte za {hours} godz.",
-            "deadlineSoon": "W przeciwnym razie to konto i jego prace zostaną usunięte za mniej niż godzinę.",
-            "deadlineUnknown": "W przeciwnym razie to konto i jego prace zostaną usunięte po kilku dniach.",
+            "intro": "Dodaj adres e-mail i hasło, aby zachować to konto. Nic się nie przenosi: twoje Works, ich repozytoria i twoje ustawienia zostają dokładnie tam, gdzie są.",
+            "deadlineDays": "W przeciwnym razie to konto i jego Works zostaną usunięte za {days, plural, one {# dzień} few {# dni} many {# dni} other {# dnia}} {hours} godz.",
+            "deadlineHours": "W przeciwnym razie to konto i jego Works zostaną usunięte za {hours} godz.",
+            "deadlineSoon": "W przeciwnym razie to konto i jego Works zostaną usunięte za mniej niż godzinę.",
+            "deadlineUnknown": "W przeciwnym razie to konto i jego Works zostaną usunięte po kilku dniach.",
             "worksHeading": "Zostają z twoim kontem",
             "worksMore": "i jeszcze {count}",
             "submit": "Zapisz moje konto",
             "submitting": "Zapisywanie…",
-            "otherAccount": "Zalogowanie się na inne konto nie przeniesie na nie tych prac.",
+            "otherAccount": "Zalogowanie się na inne konto nie przeniesie na nie tych Works.",
             "usernameLabel": "Nazwa użytkownika (opcjonalnie)",
             "usernamePlaceholder": "jan-kowalski",
             "usernameHint": "Zostaw puste, aby dostać nazwę opartą na adresie e-mail. Możesz ją później zmienić.",
@@ -18807,7 +18807,7 @@
             "orSaveWith": "Lub zapisz za pomocą",
             "providerNeedsTerms": "Najpierw zaakceptuj powyżej Regulamin i Politykę prywatności",
             "errors": {
-                "emailTaken": "Do tego adresu e-mail jest już przypisane konto. Użyj innego adresu e-mail, aby zachować te prace na tym koncie.",
+                "emailTaken": "Do tego adresu e-mail jest już przypisane konto. Użyj innego adresu e-mail, aby zachować te Works na tym koncie.",
                 "notTemporary": "To konto jest już zapisane albo nie można go tu zapisać.",
                 "tooManyAttempts": "Zbyt wiele prób. Odczekaj chwilę, a potem spróbuj ponownie.",
                 "rejected": "Nie udało się zapisać konta z tymi danymi. Sprawdź je i spróbuj ponownie.",
@@ -18830,28 +18830,28 @@
         },
         "savedSignIn": {
             "title": "Twoje konto jest zapisane",
-            "body": "Potwierdź adres e-mail, jeśli pojawi się taka prośba, a potem zaloguj się adresem e-mail i hasłem. Twoje prace czekają.",
-            "bodyWithProvider": "Zaloguj się za pomocą {provider}. Twoje prace czekają."
+            "body": "Potwierdź adres e-mail, jeśli pojawi się taka prośba, a potem zaloguj się adresem e-mail i hasłem. Twoje Works czekają.",
+            "bodyWithProvider": "Zaloguj się za pomocą {provider}. Twoje Works czekają."
         },
         "saved": {
             "title": "Konto zapisane",
-            "description": "Twoje prace zostają z tobą. Od teraz loguj się adresem e-mail i hasłem.",
-            "descriptionWithProvider": "Twoje prace zostają z tobą. Od teraz loguj się za pomocą {provider}."
+            "description": "Twoje Works zostają z tobą. Od teraz loguj się adresem e-mail i hasłem.",
+            "descriptionWithProvider": "Twoje Works zostają z tobą. Od teraz loguj się za pomocą {provider}."
         },
         "reminder": {
             "ready": "Twój Work jest gotowy",
-            "kept": "Ta praca jest na koncie tymczasowym",
+            "kept": "Ten Work jest na koncie tymczasowym",
             "description": "Zapisz swoje konto, aby ją zachować. Konta tymczasowe są usuwane po kilku dniach.",
             "action": "Zapisz moje konto"
         },
         "login": {
             "title": "Korzystasz teraz z konta tymczasowego",
-            "body": "Po zalogowaniu się na inne konto prace tego konta zostaną tutaj i zostaną usunięte razem z nim. Najpierw zapisz to konto, aby je zachować.",
+            "body": "Po zalogowaniu się na inne konto Works tego konta zostaną tutaj i zostaną usunięte razem z nim. Najpierw zapisz to konto, aby je zachować.",
             "action": "Najpierw zapisz to konto"
         },
         "signOut": {
             "title": "Wylogować się z konta tymczasowego?",
-            "body": "Po wylogowaniu nie da się wrócić do konta tymczasowego, a jego prace zostaną usunięte razem z nim. Najpierw zapisz konto, aby je zachować.",
+            "body": "Po wylogowaniu nie da się wrócić do konta tymczasowego, a jego Works zostaną usunięte razem z nim. Najpierw zapisz konto, aby je zachować.",
             "save": "Zapisz moje konto",
             "confirm": "Wyloguj się mimo to",
             "cancel": "Anuluj"

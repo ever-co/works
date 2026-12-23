@@ -413,7 +413,7 @@
     "onboarding": {
         "label": "开始使用",
         "title": "欢迎使用 Ever Works",
-        "subtitle": "几分钟内构建并发布您的第一个作品。",
+        "subtitle": "几分钟内构建并发布您的第一个 Work。",
         "skipButton": "暂时跳过",
         "nextButton": "下一步",
         "stepIndex": "步骤 {index}",
@@ -421,7 +421,7 @@
             "welcome": {
                 "title": "什么是 Ever Works？",
                 "description": "Ever Works 是一个开源作品构建器。创建结构化的内容作品——工具、工作、链接、产品——并将它们发布为实时网站。",
-                "detail": "让我们为您设置。下方连接您的提供商，然后创建您的第一个作品。",
+                "detail": "让我们为您设置。下方连接您的提供商，然后创建您的第一个 Work。",
                 "feature1": {
                     "title": "AI 驱动的内容",
                     "description": "使用您的 AI 提供商自动生成和丰富作品项。"
@@ -432,18 +432,18 @@
                 },
                 "feature3": {
                     "title": "基于 Git",
-                    "description": "每个作品都是您拥有和控制的 GitHub 仓库。"
+                    "description": "每个 Work 都是您拥有和控制的 GitHub 仓库。"
                 }
             },
             "work": {
                 "title": "创建您的第一个 Work",
-                "description": "作品是您的内容中心。添加项目、配置布局，并一键发布。",
-                "detail": "您已准备就绪！创建您的第一个作品，开始构建和发布内容。",
+                "description": "Work 是您的内容中心。添加项目、配置布局，并一键发布。",
+                "detail": "您已准备就绪！创建您的第一个 Work，开始构建和发布内容。",
                 "action": "创建 Work"
             },
             "publish": {
                 "title": "上线",
-                "description": "连接 Vercel 或 GitHub，将您的作品部署为公共网站 —— 无需托管配置。",
+                "description": "连接 Vercel 或 GitHub，将您的 Work 部署为公共网站 —— 无需托管配置。",
                 "action": "设置发布"
             }
         },
@@ -553,7 +553,7 @@
             "steps": {
                 "model": {
                     "title": "选择模型",
-                    "description": "选择您想要运行的用于端到端作品生成的 Codex 模型。"
+                    "description": "选择您想要运行的用于端到端 Work 生成的 Codex 模型。"
                 },
                 "credentials": {
                     "title": "添加凭据",
@@ -625,7 +625,7 @@
         "simWizard": {
             "label": "SIM AI 设置",
             "title": "通过两个步骤设置 SIM AI",
-            "subtitle": "添加您的 SIM AI API 密钥并验证连接，以开始将作品生成委托给 SIM 工作流。",
+            "subtitle": "添加您的 SIM AI API 密钥并验证连接，以开始将 Work 生成委托给 SIM 工作流。",
             "stepIndex": "步骤 {index}",
             "continueButton": "继续",
             "steps": {
@@ -4829,14 +4829,14 @@
                 "columnShow": "显示",
                 "columnPin": "固定",
                 "notLive": "未上线 — 无地址",
-                "exposureOff": "已被作品隐藏 · 请在作品设置中开启",
+                "exposureOff": "已被 Work 隐藏 · 请在 Work 设置中开启",
                 "pinCounter": "已使用 {count}/6 个固定",
                 "pinLimit": "最多固定六个。请先取消一个。",
                 "moveUp": "上移",
                 "moveDown": "下移",
                 "sectionPlatforms": "Ever 应用",
                 "sectionWorksShort": "你的应用",
-                "exposureOffAction": "已被作品隐藏 · 请在作品设置中开启",
+                "exposureOffAction": "已被 Work 隐藏 · 请在 Work 设置中开启",
                 "showToggleLabel": "显示 {name}",
                 "pinToggleLabel": "固定 {name}",
                 "dragHandleLabel": "重新排序 {name}",
@@ -5078,9 +5078,9 @@
                     "title": "默认管道",
                     "description": "选择生成作品项目时默认使用的管道。",
                     "autoLabel": "自动",
-                    "autoDescription": "为每个作品使用系统解析的管道",
+                    "autoDescription": "为每个 Work 使用系统解析的管道",
                     "enforceLabel": "强制使用此默认值",
-                    "enforceDescription": "即使作品有自己的管道配置，也始终预选此管道。您仍可在表单中手动切换管道。",
+                    "enforceDescription": "即使 Work 有自己的管道配置，也始终预选此管道。您仍可在表单中手动切换管道。",
                     "saveFailed": "保存默认管道失败"
                 },
                 "voiceDefault": {
@@ -5098,7 +5098,7 @@
                 "subtitle": "更新您的个人资料信息和头像",
                 "budgetAlerts": {
                     "title": "预算提醒邮件",
-                    "description": "当某个作品的月度支出超过 75%、90%、100% 或进入超额时接收电子邮件。无论此设置如何，应用内通知始终会发送。",
+                    "description": "当某个 Work 的月度支出超过 75%、90%、100% 或进入超额时接收电子邮件。无论此设置如何，应用内通知始终会发送。",
                     "toggleLabel": "通过邮件接收预算提醒"
                 },
                 "fields": {
@@ -5191,7 +5191,7 @@
                     "cannotDisconnect": "请先添加另一种登录方式——Ever ID 是此帐户唯一的登录方式。",
                     "setPassword": "设置密码",
                     "turnedOff": "此安装已关闭 Ever ID 登录。",
-                    "appsTitle": "可以查看您的应用作品的应用",
+                    "appsTitle": "可以查看您的 App Works 的应用",
                     "appLastUsed": "{app} — 上次使用：{ago}",
                     "manageInEverId": "在 Ever ID 中管理",
                     "opensInNewTab": "（在新标签页中打开）",
@@ -6999,7 +6999,7 @@
         },
         "adminUsage": {
             "title": "平台用量",
-            "description": "当前周期内所有用户、所有作品的支出。仅限自托管运营者。",
+            "description": "当前周期内所有用户、所有 Work 的支出。仅限自托管运营者。",
             "periodLabel": "{period}",
             "totalSpend": "总支出：{amount}",
             "empty": "本周期内没有用量记录。",
@@ -12426,7 +12426,7 @@
                 "confirmItems": [
                     "您的帐户和个人资料",
                     "您的所有作品",
-                    "所有作品项目和数据",
+                    "所有 Work 项目和数据",
                     "API 密钥和集成",
                     "所有相关网站"
                 ],
@@ -14690,12 +14690,12 @@
             },
             "oauthRequired": "需要 OAuth 连接。请先连接您的 {provider} 账户。",
             "githubRequired": "需要 GitHub 连接。请先连接您的 GitHub 账户。",
-            "createSuccess": "作品创建成功！",
+            "createSuccess": "Work 创建成功！",
             "createFailed": "创建 Work 失败",
-            "updateSuccess": "作品更新成功！",
+            "updateSuccess": "Work 更新成功！",
             "updateFailed": "更新 Work 失败",
-            "invalidGeneratedData": "生成有效作品数据失败",
-            "aiGenerationStarted": "作品创建已启动！AI 正在生成内容...",
+            "invalidGeneratedData": "生成有效 Work 数据失败",
+            "aiGenerationStarted": "Work 创建已启动！AI 正在生成内容...",
             "generationNotStarted": "Work 已创建，但其生成未能启动：{reason}。请打开该 Work 重试。",
             "invalidId": "无效的 Work ID",
             "deleteSuccess": "Work 删除成功",
@@ -14719,7 +14719,7 @@
                 "invalidUrl": "请输入 GitHub 仓库 URL，例如 https://github.com/owner/repo",
                 "inspectFailed": "无法检查此仓库。请重试。"
             },
-            "kindUnavailable": "此类作品暂不可用。"
+            "kindUnavailable": "此类 Work 暂不可用。"
         },
         "generator": {
             "promptRequired": "提示必填",
@@ -14785,7 +14785,7 @@
         "deploy": {
             "deployFailed": "部署失败",
             "updateRepositoryFailed": "更新仓库失败",
-            "updateSettingsFailed": "更新作品模板设置失败"
+            "updateSettingsFailed": "更新 Work 模板设置失败"
         }
     },
     "validation": {
@@ -18779,7 +18779,7 @@
             "save": "保存我的账户"
         },
         "strip": {
-            "message": "您正在使用临时账户。注册后即可保留您的作品。",
+            "message": "您正在使用临时账户。注册后即可保留您的 Works。",
             "deletedInDays": "将在 {days, plural, other {# 天}} {hours} 小时后删除",
             "deletedInHours": "将在 {hours} 小时后删除",
             "deletedSoon": "将在 1 小时内删除",
@@ -18788,16 +18788,16 @@
         "save": {
             "metaTitle": "保存您的账户",
             "title": "保存您的账户",
-            "intro": "添加电子邮件地址和密码即可保留此账户。所有内容都不会移动：您的作品、作品的仓库和您的设置都会原样保留。",
-            "deadlineDays": "否则，此账户及其作品将在 {days, plural, other {# 天}} {hours} 小时后删除。",
-            "deadlineHours": "否则，此账户及其作品将在 {hours} 小时后删除。",
-            "deadlineSoon": "否则，此账户及其作品将在 1 小时内删除。",
-            "deadlineUnknown": "否则，此账户及其作品将在几天后删除。",
+            "intro": "添加电子邮件地址和密码即可保留此账户。所有内容都不会移动：您的 Works、Works 的仓库和您的设置都会原样保留。",
+            "deadlineDays": "否则，此账户及其 Works 将在 {days, plural, other {# 天}} {hours} 小时后删除。",
+            "deadlineHours": "否则，此账户及其 Works 将在 {hours} 小时后删除。",
+            "deadlineSoon": "否则，此账户及其 Works 将在 1 小时内删除。",
+            "deadlineUnknown": "否则，此账户及其 Works 将在几天后删除。",
             "worksHeading": "随账户一起保留",
             "worksMore": "以及另外 {count} 个",
             "submit": "保存我的账户",
             "submitting": "保存中…",
-            "otherAccount": "登录其他账户不会把这些作品移到该账户。",
+            "otherAccount": "登录其他账户不会把这些 Works 移到该账户。",
             "usernameLabel": "用户名（可选）",
             "usernamePlaceholder": "zhang-san",
             "usernameHint": "留空即可根据您的电子邮件地址生成用户名。之后可以更改。",
@@ -18807,7 +18807,7 @@
             "orSaveWith": "或使用以下方式保存",
             "providerNeedsTerms": "请先接受上方的服务条款和隐私政策",
             "errors": {
-                "emailTaken": "此电子邮件地址已有账户。请使用其他电子邮件地址，将这些作品保留在此账户中。",
+                "emailTaken": "此电子邮件地址已有账户。请使用其他电子邮件地址，将这些 Works 保留在此账户中。",
                 "notTemporary": "此账户已保存，或无法在此处保存。",
                 "tooManyAttempts": "尝试次数过多。请稍候再试。",
                 "rejected": "无法使用这些信息保存账户。请检查后重试。",
@@ -18830,28 +18830,28 @@
         },
         "savedSignIn": {
             "title": "您的账户已保存",
-            "body": "如有要求，请先确认电子邮件地址，然后使用电子邮件地址和密码登录。您的作品都在等着您。",
-            "bodyWithProvider": "请使用 {provider} 登录。您的作品都在等着您。"
+            "body": "如有要求，请先确认电子邮件地址，然后使用电子邮件地址和密码登录。您的 Works 都在等着您。",
+            "bodyWithProvider": "请使用 {provider} 登录。您的 Works 都在等着您。"
         },
         "saved": {
             "title": "账户已保存",
-            "description": "您的作品会一直保留。今后请使用电子邮件地址和密码登录。",
-            "descriptionWithProvider": "您的作品会一直保留。今后请使用 {provider} 登录。"
+            "description": "您的 Works 会一直保留。今后请使用电子邮件地址和密码登录。",
+            "descriptionWithProvider": "您的 Works 会一直保留。今后请使用 {provider} 登录。"
         },
         "reminder": {
             "ready": "您的 Work 已就绪",
-            "kept": "此作品位于临时账户中",
+            "kept": "此 Work 位于临时账户中",
             "description": "保存您的账户即可保留此作品。临时账户会在几天后删除。",
             "action": "保存我的账户"
         },
         "login": {
             "title": "您已登录临时账户",
-            "body": "登录其他账户后，此账户的作品会留在原处，并随此账户一起删除。请先保存此账户以保留这些作品。",
+            "body": "登录其他账户后，此账户的 Works 会留在原处，并随此账户一起删除。请先保存此账户以保留这些 Works。",
             "action": "先保存此账户"
         },
         "signOut": {
             "title": "退出临时账户？",
-            "body": "退出登录后将无法返回临时账户，其作品也会随账户一起删除。请先保存账户以保留这些作品。",
+            "body": "退出登录后将无法返回临时账户，其 Works 也会随账户一起删除。请先保存账户以保留这些 Works。",
             "save": "保存我的账户",
             "confirm": "仍然退出",
             "cancel": "取消"
