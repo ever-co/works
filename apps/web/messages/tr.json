@@ -7636,7 +7636,16 @@
                 "warningsTitle": "Uyarılarla Tamamlandı",
                 "viewDetails": "Oluşturma ayrıntılarını görüntüle",
                 "syncErrorLabel": "Senkronizasyon hatası",
-                "syncErrorTitle": "Yapılandırma Senkronizasyonu Başarısız"
+                "syncErrorTitle": "Yapılandırma Senkronizasyonu Başarısız",
+                "actions": {
+                    "configureAi": "AI sağlayıcısını yapılandır",
+                    "connectGithub": "GitHub'ı Bağla",
+                    "updateGit": "Git ayarlarını değiştir",
+                    "viewBudgets": "Kullanımı ve bütçeleri gör",
+                    "openPlugins": "Eklentilere git"
+                },
+                "copy": "Hatayı kopyala",
+                "copied": "Kopyalandı!"
             }
         },
         "workList": {
@@ -8790,6 +8799,14 @@
                         "rowErrors": "Satır bazında hatalar",
                         "rowError": "<strong>Satır {row}:</strong> {message}"
                     }
+                },
+                "export": {
+                    "label": "Dışa aktar",
+                    "exporting": "Dışa aktarılıyor…",
+                    "downloadingCsv": "CSV indiriliyor…",
+                    "downloadingExcel": "Excel indiriliyor…",
+                    "failed": "Dışa aktarma başarısız",
+                    "failedWith": "Dışa aktarma başarısız: {reason}"
                 }
             },
             "generator": {
@@ -9992,7 +10009,41 @@
             "deploy": {
                 "progress": {
                     "loadingStatus": "Dağıtım durumu yükleniyor...",
-                    "openWebsite": "Web sitesini aç"
+                    "openWebsite": "Web sitesini aç",
+                    "states": {
+                        "initializing": {
+                            "title": "Dağıtım hazırlanıyor",
+                            "message": "Dağıtım ortamı hazırlanıyor."
+                        },
+                        "queued": {
+                            "title": "Sırada",
+                            "message": "Dağıtım iş akışının başlaması bekleniyor."
+                        },
+                        "building": {
+                            "title": "Derleniyor",
+                            "message": "Kapsayıcı imajı oluşturuluyor ve kayıt defterine gönderiliyor."
+                        },
+                        "ready": {
+                            "title": "Başarıyla dağıtıldı",
+                            "message": "Web siteniz yayında."
+                        },
+                        "error": {
+                            "title": "Dağıtım başarısız oldu",
+                            "message": "Dağıtım iş akışı bir hatayla sona erdi. Ayrıntılar için web sitesi deposundaki GitHub Actions günlüklerine bakın."
+                        },
+                        "canceled": {
+                            "title": "Dağıtım iptal edildi",
+                            "message": "Dağıtım iptal edildi."
+                        },
+                        "timeout": {
+                            "title": "Dağıtım zaman aşımına uğradı",
+                            "message": "Dağıtımın tamamlanması çok uzun sürdü. Küme değişiklikleri hâlâ uyguluyor olabilir."
+                        },
+                        "unknown": {
+                            "title": "Durum bilinmiyor",
+                            "message": "Henüz yakın zamanda yapılmış bir dağıtım yok."
+                        }
+                    }
                 },
                 "noProviderAlert": {
                     "title": "Dağıtım Sağlayıcısı Yok",
@@ -10609,7 +10660,8 @@
                         "deleteConfirmInput": "Belge adı",
                         "deleteCancel": "İptal",
                         "deleteConfirm": "Sil",
-                        "duplicateFailed": "Belge çoğaltılamadı. Tekrar deneyin."
+                        "duplicateFailed": "Belge çoğaltılamadı. Tekrar deneyin.",
+                        "copyFailed": "Panoya kopyalanamadı"
                     },
                     "search": {
                         "placeholder": "Bilgi Tabanı belgelerinde ara…",

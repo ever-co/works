@@ -7877,7 +7877,16 @@
                 "warningsTitle": "Mit Warnungen abgeschlossen",
                 "viewDetails": "Generierungsdetails anzeigen",
                 "syncErrorLabel": "Synchronisierungsfehler",
-                "syncErrorTitle": "Konfigurationssynchronisierung fehlgeschlagen"
+                "syncErrorTitle": "Konfigurationssynchronisierung fehlgeschlagen",
+                "actions": {
+                    "configureAi": "KI-Anbieter einrichten",
+                    "connectGithub": "GitHub verbinden",
+                    "updateGit": "Git-Einstellungen ändern",
+                    "viewBudgets": "Nutzung und Budgets ansehen",
+                    "openPlugins": "Zu den Plugins"
+                },
+                "copy": "Fehler kopieren",
+                "copied": "Kopiert!"
             }
         },
         "workList": {
@@ -9031,6 +9040,14 @@
                         "rowErrors": "Fehler pro Zeile",
                         "rowError": "<strong>Zeile {row}:</strong> {message}"
                     }
+                },
+                "export": {
+                    "label": "Exportieren",
+                    "exporting": "Wird exportiert…",
+                    "downloadingCsv": "CSV wird heruntergeladen…",
+                    "downloadingExcel": "Excel wird heruntergeladen…",
+                    "failed": "Export fehlgeschlagen",
+                    "failedWith": "Export fehlgeschlagen: {reason}"
                 }
             },
             "generator": {
@@ -10232,8 +10249,42 @@
             },
             "deploy": {
                 "progress": {
-                    "loadingStatus": "Deploy-Status wird geladen...",
-                    "openWebsite": "Website öffnen"
+                    "loadingStatus": "Bereitstellungsstatus wird geladen...",
+                    "openWebsite": "Website öffnen",
+                    "states": {
+                        "initializing": {
+                            "title": "Bereitstellung wird vorbereitet",
+                            "message": "Die Umgebung für die Bereitstellung wird eingerichtet."
+                        },
+                        "queued": {
+                            "title": "In der Warteschlange",
+                            "message": "Es wird darauf gewartet, dass der Workflow für die Bereitstellung startet."
+                        },
+                        "building": {
+                            "title": "Wird gebaut",
+                            "message": "Das Container-Image wird gebaut und in die Registry hochgeladen."
+                        },
+                        "ready": {
+                            "title": "Erfolgreich bereitgestellt",
+                            "message": "Ihre Website ist online."
+                        },
+                        "error": {
+                            "title": "Bereitstellung fehlgeschlagen",
+                            "message": "Der Workflow für die Bereitstellung wurde mit einem Fehler beendet. Einzelheiten finden Sie in den Protokollen von GitHub Actions im Repository der Website."
+                        },
+                        "canceled": {
+                            "title": "Bereitstellung abgebrochen",
+                            "message": "Die Bereitstellung wurde abgebrochen."
+                        },
+                        "timeout": {
+                            "title": "Zeitüberschreitung bei der Bereitstellung",
+                            "message": "Die Bereitstellung hat zu lange gedauert. Möglicherweise wird sie im Cluster noch ausgerollt."
+                        },
+                        "unknown": {
+                            "title": "Status unbekannt",
+                            "message": "Bisher keine aktuellen Bereitstellungen."
+                        }
+                    }
                 },
                 "noProviderAlert": {
                     "title": "Kein Bereitstellungsanbieter",
@@ -10850,7 +10901,8 @@
                         "deleteConfirmInput": "Dokumentname",
                         "deleteCancel": "Abbrechen",
                         "deleteConfirm": "Löschen",
-                        "duplicateFailed": "Das Dokument konnte nicht dupliziert werden. Versuchen Sie es erneut."
+                        "duplicateFailed": "Das Dokument konnte nicht dupliziert werden. Versuchen Sie es erneut.",
+                        "copyFailed": "Kopieren in die Zwischenablage fehlgeschlagen"
                     },
                     "search": {
                         "placeholder": "Dokumente der Wissensdatenbank durchsuchen…",

@@ -7636,7 +7636,16 @@
                 "warningsTitle": "경고와 함께 완료",
                 "viewDetails": "생성 세부 정보 보기",
                 "syncErrorLabel": "동기화 오류",
-                "syncErrorTitle": "구성 동기화 실패"
+                "syncErrorTitle": "구성 동기화 실패",
+                "actions": {
+                    "configureAi": "AI 제공자 설정",
+                    "connectGithub": "GitHub 연결",
+                    "updateGit": "Git 설정 변경",
+                    "viewBudgets": "사용량 및 예산 보기",
+                    "openPlugins": "플러그인으로 이동"
+                },
+                "copy": "오류 복사",
+                "copied": "복사됨!"
             }
         },
         "workList": {
@@ -8790,6 +8799,14 @@
                         "rowErrors": "행별 오류",
                         "rowError": "<strong>{row}행:</strong> {message}"
                     }
+                },
+                "export": {
+                    "label": "내보내기",
+                    "exporting": "내보내는 중…",
+                    "downloadingCsv": "CSV 다운로드 중…",
+                    "downloadingExcel": "Excel 다운로드 중…",
+                    "failed": "내보내기 실패",
+                    "failedWith": "내보내기 실패: {reason}"
                 }
             },
             "generator": {
@@ -9992,7 +10009,41 @@
             "deploy": {
                 "progress": {
                     "loadingStatus": "배포 상태를 불러오는 중...",
-                    "openWebsite": "웹사이트 열기"
+                    "openWebsite": "웹사이트 열기",
+                    "states": {
+                        "initializing": {
+                            "title": "배포 준비 중",
+                            "message": "배포 환경을 준비하고 있습니다."
+                        },
+                        "queued": {
+                            "title": "대기 중",
+                            "message": "배포 워크플로가 시작되기를 기다리고 있습니다."
+                        },
+                        "building": {
+                            "title": "빌드 중",
+                            "message": "컨테이너 이미지를 빌드하고 레지스트리에 푸시하고 있습니다."
+                        },
+                        "ready": {
+                            "title": "배포 완료",
+                            "message": "웹사이트가 공개되었습니다."
+                        },
+                        "error": {
+                            "title": "배포 실패",
+                            "message": "배포 워크플로가 오류와 함께 종료되었습니다. 자세한 내용은 웹사이트 저장소의 GitHub Actions 로그를 확인하세요."
+                        },
+                        "canceled": {
+                            "title": "배포 취소됨",
+                            "message": "배포가 취소되었습니다."
+                        },
+                        "timeout": {
+                            "title": "배포 시간 초과",
+                            "message": "배포가 너무 오래 걸렸습니다. 클러스터에서 아직 반영 중일 수 있습니다."
+                        },
+                        "unknown": {
+                            "title": "알 수 없는 상태",
+                            "message": "아직 최근 배포가 없습니다."
+                        }
+                    }
                 },
                 "noProviderAlert": {
                     "title": "배포 제공자 없음",
@@ -10609,7 +10660,8 @@
                         "deleteConfirmInput": "문서 이름",
                         "deleteCancel": "취소",
                         "deleteConfirm": "삭제",
-                        "duplicateFailed": "문서를 복제하지 못했습니다. 다시 시도하세요."
+                        "duplicateFailed": "문서를 복제하지 못했습니다. 다시 시도하세요.",
+                        "copyFailed": "클립보드에 복사할 수 없습니다"
                     },
                     "search": {
                         "placeholder": "지식 베이스 문서 검색…",

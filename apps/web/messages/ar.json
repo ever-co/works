@@ -7877,7 +7877,16 @@
                 "warningsTitle": "اكتمل مع تحذيرات",
                 "viewDetails": "عرض تفاصيل الإنشاء",
                 "syncErrorLabel": "خطأ في المزامنة",
-                "syncErrorTitle": "فشل مزامنة الإعدادات"
+                "syncErrorTitle": "فشل مزامنة الإعدادات",
+                "actions": {
+                    "configureAi": "إعداد مزوّد الذكاء الاصطناعي",
+                    "connectGithub": "ربط GitHub",
+                    "updateGit": "تحديث إعدادات Git",
+                    "viewBudgets": "عرض الاستخدام والميزانيات",
+                    "openPlugins": "الانتقال إلى الإضافات"
+                },
+                "copy": "نسخ الخطأ",
+                "copied": "تم النسخ!"
             }
         },
         "workList": {
@@ -9031,6 +9040,14 @@
                         "rowErrors": "الأخطاء حسب الصف",
                         "rowError": "<strong>الصف {row}:</strong> {message}"
                     }
+                },
+                "export": {
+                    "label": "تصدير",
+                    "exporting": "جارٍ التصدير…",
+                    "downloadingCsv": "جارٍ تنزيل CSV…",
+                    "downloadingExcel": "جارٍ تنزيل Excel…",
+                    "failed": "فشل التصدير",
+                    "failedWith": "فشل التصدير: {reason}"
                 }
             },
             "generator": {
@@ -10233,7 +10250,41 @@
             "deploy": {
                 "progress": {
                     "loadingStatus": "تحميل حالة النشر...",
-                    "openWebsite": "فتح الموقع"
+                    "openWebsite": "فتح الموقع",
+                    "states": {
+                        "initializing": {
+                            "title": "جارٍ تجهيز النشر",
+                            "message": "جارٍ إعداد بيئة النشر."
+                        },
+                        "queued": {
+                            "title": "في قائمة الانتظار",
+                            "message": "في انتظار أن يبدأ سير عمل النشر."
+                        },
+                        "building": {
+                            "title": "جارٍ البناء",
+                            "message": "جارٍ بناء صورة الحاوية ورفعها إلى السجل."
+                        },
+                        "ready": {
+                            "title": "تم النشر بنجاح",
+                            "message": "موقعك متاح الآن."
+                        },
+                        "error": {
+                            "title": "فشل النشر",
+                            "message": "انتهى سير عمل النشر بخطأ. راجع سجلات GitHub Actions في مستودع الموقع لمعرفة التفاصيل."
+                        },
+                        "canceled": {
+                            "title": "أُلغي النشر",
+                            "message": "تم إلغاء النشر."
+                        },
+                        "timeout": {
+                            "title": "انتهت مهلة النشر",
+                            "message": "استغرق النشر وقتًا أطول من اللازم. قد لا يزال التحديث جاريًا على المجموعة."
+                        },
+                        "unknown": {
+                            "title": "الحالة غير معروفة",
+                            "message": "لا يوجد نشاط نشر حديث بعد."
+                        }
+                    }
                 },
                 "noProviderAlert": {
                     "title": "لا يوجد مزود نشر",
@@ -10850,7 +10901,8 @@
                         "deleteConfirmInput": "اسم المستند",
                         "deleteCancel": "إلغاء",
                         "deleteConfirm": "حذف",
-                        "duplicateFailed": "تعذّر تكرار المستند. حاول مرة أخرى."
+                        "duplicateFailed": "تعذّر تكرار المستند. حاول مرة أخرى.",
+                        "copyFailed": "تعذّر النسخ إلى الحافظة"
                     },
                     "search": {
                         "placeholder": "البحث في مستندات قاعدة المعرفة…",

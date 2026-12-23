@@ -7636,7 +7636,16 @@
                 "warningsTitle": "Completato con avvisi",
                 "viewDetails": "Visualizza i dettagli della generazione",
                 "syncErrorLabel": "Errore di sincronizzazione",
-                "syncErrorTitle": "Sincronizzazione configurazione non riuscita"
+                "syncErrorTitle": "Sincronizzazione configurazione non riuscita",
+                "actions": {
+                    "configureAi": "Configura il provider IA",
+                    "connectGithub": "Collega GitHub",
+                    "updateGit": "Modifica le impostazioni Git",
+                    "viewBudgets": "Vedi utilizzo e budget",
+                    "openPlugins": "Vai ai plugin"
+                },
+                "copy": "Copia l’errore",
+                "copied": "Copiato!"
             }
         },
         "workList": {
@@ -8790,6 +8799,14 @@
                         "rowErrors": "Errori per riga",
                         "rowError": "<strong>Riga {row}:</strong> {message}"
                     }
+                },
+                "export": {
+                    "label": "Esporta",
+                    "exporting": "Esportazione…",
+                    "downloadingCsv": "Download del CSV…",
+                    "downloadingExcel": "Download del file Excel…",
+                    "failed": "Esportazione non riuscita",
+                    "failedWith": "Esportazione non riuscita: {reason}"
                 }
             },
             "generator": {
@@ -9992,7 +10009,41 @@
             "deploy": {
                 "progress": {
                     "loadingStatus": "Caricamento dello stato di distribuzione...",
-                    "openWebsite": "Apri il sito web"
+                    "openWebsite": "Apri il sito web",
+                    "states": {
+                        "initializing": {
+                            "title": "Preparazione della distribuzione",
+                            "message": "Preparazione dell’ambiente di distribuzione."
+                        },
+                        "queued": {
+                            "title": "In coda",
+                            "message": "In attesa dell’avvio del workflow di distribuzione."
+                        },
+                        "building": {
+                            "title": "Compilazione in corso",
+                            "message": "Creazione dell’immagine del container e caricamento nel registro."
+                        },
+                        "ready": {
+                            "title": "Distribuzione riuscita",
+                            "message": "Il tuo sito web è online."
+                        },
+                        "error": {
+                            "title": "Distribuzione non riuscita",
+                            "message": "Il workflow di distribuzione è terminato con un errore. Per i dettagli, consulta i log di GitHub Actions nel repository del sito web."
+                        },
+                        "canceled": {
+                            "title": "Distribuzione annullata",
+                            "message": "La distribuzione è stata annullata."
+                        },
+                        "timeout": {
+                            "title": "Tempo scaduto per la distribuzione",
+                            "message": "La distribuzione ha richiesto troppo tempo. Il cluster potrebbe essere ancora in aggiornamento."
+                        },
+                        "unknown": {
+                            "title": "Stato sconosciuto",
+                            "message": "Ancora nessuna distribuzione recente."
+                        }
+                    }
                 },
                 "noProviderAlert": {
                     "title": "Nessun Provider di Distribuzione",
@@ -10609,7 +10660,8 @@
                         "deleteConfirmInput": "Nome del documento",
                         "deleteCancel": "Annulla",
                         "deleteConfirm": "Elimina",
-                        "duplicateFailed": "Impossibile duplicare il documento. Riprova."
+                        "duplicateFailed": "Impossibile duplicare il documento. Riprova.",
+                        "copyFailed": "Impossibile copiare negli appunti"
                     },
                     "search": {
                         "placeholder": "Cerca nei documenti della base di conoscenza…",

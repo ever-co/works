@@ -7877,7 +7877,16 @@
                 "warningsTitle": "Terminé avec des avertissements",
                 "viewDetails": "Voir les détails de génération",
                 "syncErrorLabel": "Erreur de synchronisation",
-                "syncErrorTitle": "Échec de la synchronisation de la configuration"
+                "syncErrorTitle": "Échec de la synchronisation de la configuration",
+                "actions": {
+                    "configureAi": "Configurer le fournisseur d’IA",
+                    "connectGithub": "Connecter GitHub",
+                    "updateGit": "Modifier les paramètres Git",
+                    "viewBudgets": "Voir l’utilisation et les budgets",
+                    "openPlugins": "Aller aux plugins"
+                },
+                "copy": "Copier l’erreur",
+                "copied": "Copié !"
             }
         },
         "workList": {
@@ -9031,6 +9040,14 @@
                         "rowErrors": "Erreurs par ligne",
                         "rowError": "<strong>Ligne {row} :</strong> {message}"
                     }
+                },
+                "export": {
+                    "label": "Exporter",
+                    "exporting": "Exportation…",
+                    "downloadingCsv": "Téléchargement du CSV…",
+                    "downloadingExcel": "Téléchargement du fichier Excel…",
+                    "failed": "Échec de l’exportation",
+                    "failedWith": "Échec de l’exportation : {reason}"
                 }
             },
             "generator": {
@@ -10233,7 +10250,41 @@
             "deploy": {
                 "progress": {
                     "loadingStatus": "Chargement du statut de déploiement...",
-                    "openWebsite": "Ouvrir le site web"
+                    "openWebsite": "Ouvrir le site web",
+                    "states": {
+                        "initializing": {
+                            "title": "Préparation du déploiement",
+                            "message": "Préparation de l’environnement de déploiement."
+                        },
+                        "queued": {
+                            "title": "En file d'attente",
+                            "message": "En attente du démarrage du workflow de déploiement."
+                        },
+                        "building": {
+                            "title": "Construction en cours",
+                            "message": "Construction de l’image du conteneur et envoi vers le registre."
+                        },
+                        "ready": {
+                            "title": "Déploiement réussi",
+                            "message": "Votre site web est en ligne."
+                        },
+                        "error": {
+                            "title": "Échec du déploiement",
+                            "message": "Le workflow de déploiement s’est terminé par une erreur. Consultez les journaux GitHub Actions du dépôt du site web pour en savoir plus."
+                        },
+                        "canceled": {
+                            "title": "Déploiement annulé",
+                            "message": "Le déploiement a été annulé."
+                        },
+                        "timeout": {
+                            "title": "Délai de déploiement dépassé",
+                            "message": "Le déploiement a pris trop de temps. Le cluster est peut-être encore en train de le terminer."
+                        },
+                        "unknown": {
+                            "title": "Statut inconnu",
+                            "message": "Aucun déploiement récent pour le moment."
+                        }
+                    }
                 },
                 "noProviderAlert": {
                     "title": "Aucun fournisseur de déploiement",
@@ -10850,7 +10901,8 @@
                         "deleteConfirmInput": "Nom du document",
                         "deleteCancel": "Annuler",
                         "deleteConfirm": "Supprimer",
-                        "duplicateFailed": "Impossible de dupliquer le document. Réessayez."
+                        "duplicateFailed": "Impossible de dupliquer le document. Réessayez.",
+                        "copyFailed": "Impossible de copier dans le presse-papiers"
                     },
                     "search": {
                         "placeholder": "Rechercher dans les documents de la base de connaissances…",

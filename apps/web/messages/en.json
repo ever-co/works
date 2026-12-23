@@ -8230,7 +8230,16 @@
                 "warningsTitle": "Completed with Warnings",
                 "viewDetails": "View generation details",
                 "syncErrorLabel": "Sync error",
-                "syncErrorTitle": "Config Sync Failed"
+                "syncErrorTitle": "Config Sync Failed",
+                "actions": {
+                    "configureAi": "Configure AI provider",
+                    "connectGithub": "Connect GitHub",
+                    "updateGit": "Update Git settings",
+                    "viewBudgets": "View usage & budgets",
+                    "openPlugins": "Go to plugins"
+                },
+                "copy": "Copy error",
+                "copied": "Copied!"
             }
         },
         "workList": {
@@ -9288,6 +9297,14 @@
                         "rowErrors": "Per-row errors",
                         "rowError": "<strong>Row {row}:</strong> {message}"
                     }
+                },
+                "export": {
+                    "label": "Export",
+                    "exporting": "Exporting…",
+                    "downloadingCsv": "Downloading CSV…",
+                    "downloadingExcel": "Downloading Excel…",
+                    "failed": "Export failed",
+                    "failedWith": "Export failed: {reason}"
                 }
             },
             "generator": {
@@ -10562,7 +10579,41 @@
             "deploy": {
                 "progress": {
                     "loadingStatus": "Loading deploy status...",
-                    "openWebsite": "Open website"
+                    "openWebsite": "Open website",
+                    "states": {
+                        "initializing": {
+                            "title": "Initializing deploy",
+                            "message": "Setting up your deploy environment."
+                        },
+                        "queued": {
+                            "title": "Queued",
+                            "message": "Waiting for the deploy workflow runner to pick up the job."
+                        },
+                        "building": {
+                            "title": "Building",
+                            "message": "Building your container image and pushing to the registry."
+                        },
+                        "ready": {
+                            "title": "Deployed successfully",
+                            "message": "Your website is live."
+                        },
+                        "error": {
+                            "title": "Deploy failed",
+                            "message": "The deploy workflow finished with an error. Check the GitHub Actions logs on the website repository for details."
+                        },
+                        "canceled": {
+                            "title": "Deploy canceled",
+                            "message": "The deploy was canceled."
+                        },
+                        "timeout": {
+                            "title": "Deploy timed out",
+                            "message": "The deploy took too long to finish. The cluster may still be rolling out."
+                        },
+                        "unknown": {
+                            "title": "Status unknown",
+                            "message": "No recent deploy activity yet."
+                        }
+                    }
                 },
                 "noProviderAlert": {
                     "title": "No Deployment Provider",
@@ -11179,7 +11230,8 @@
                         "deleteConfirmInput": "Document name",
                         "deleteCancel": "Cancel",
                         "deleteConfirm": "Delete",
-                        "duplicateFailed": "Couldn't duplicate the document. Try again."
+                        "duplicateFailed": "Couldn't duplicate the document. Try again.",
+                        "copyFailed": "Could not copy to clipboard"
                     },
                     "search": {
                         "placeholder": "Search Knowledge Base documents…",
