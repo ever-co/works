@@ -17,6 +17,7 @@ import { AgentReadinessList, type AgentReadinessNode } from './AgentReadinessLis
  */
 
 vi.mock('next-intl', () => ({
+    useLocale: () => 'en',
     useTranslations: () => (key: string, values?: Record<string, unknown>) =>
         values ? `${key}:${Object.values(values).join(',')}` : key,
 }));

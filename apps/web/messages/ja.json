@@ -210,7 +210,7 @@
         },
         "register": {
             "title": "アカウントを作成",
-            "subtitle": "今日から素晴らしいワークを作成開始",
+            "subtitle": "今日から素晴らしい Works を作り始めましょう",
             "form": {
                 "name": {
                     "label": "フルネーム",
@@ -1447,7 +1447,8 @@
                 "ideas": "アイデア",
                 "works": "Works",
                 "sites": "サイト"
-            }
+            },
+            "add": "追加"
         },
         "missionsPage": {
             "title": "ミッション",
@@ -1540,7 +1541,8 @@
                 },
                 "created": "ミッションを作成しました",
                 "error": "ミッションを作成できませんでした。もう一度お試しください。"
-            }
+            },
+            "loadFailed": "ミッションを読み込めませんでした。"
         },
         "memoryPage": {
             "files": {
@@ -1668,7 +1670,8 @@
                 "open": "進行中",
                 "subtitle": "エージェントが実行から記憶した内容 — アップロード文書とは別です。",
                 "title": "エージェントメモリ",
-                "unavailable": "エージェントメモリのプロバイダーが有効になっていません。"
+                "unavailable": "エージェントメモリのプロバイダーが有効になっていません。",
+                "unavailableHint": "使用するには、{plugins} ページでエージェントメモリのプラグインを有効にしてください。"
             },
             "review": {
                 "accept": "承認",
@@ -2830,6 +2833,15 @@
             "scopedSection": {
                 "addExisting": "既存を追加",
                 "newTask": "新しいタスク",
+                "doneOfTotal": "<pair><strong>{done}</strong> / {total}</pair> 完了",
+                "openCount": "{count, plural, other {未完了のタスク # 件}}",
+                "noneYet": "タスクはまだありません",
+                "allComplete": "すべてのタスクが完了",
+                "scopes": {
+                    "workId": "この Work 内",
+                    "missionId": "このミッション内",
+                    "ideaId": "このアイデア内"
+                },
                 "assignTitle": "既存のタスクを追加",
                 "assignSubtitle": "新しく作成する代わりに、バックログからタスクを選びます。",
                 "assignSearchPlaceholder": "タスクを検索…",
@@ -2852,7 +2864,14 @@
                 "confirmBody": "{title} をこのリストから外します。タスク自体は残り、後で再び追加できます。",
                 "confirmCancel": "キャンセル",
                 "confirmSubmit": "外す",
-                "confirmPending": "処理中…"
+                "confirmPending": "処理中…",
+                "columns": {
+                    "slug": "スラッグ",
+                    "title": "タイトル",
+                    "status": "ステータス",
+                    "priority": "優先度",
+                    "updated": "更新日"
+                }
             },
             "list": {
                 "newTask": "新しいタスク",
@@ -2995,7 +3014,7 @@
                     "parkedHint": "この実行は保留中です。再開すると同じセッションを続行でき、必要に応じて新しい指示を追加できます。",
                     "waitingForAnswer": "エージェントがあなたへの質問を残してこの実行を一時停止しました。",
                     "answerInInbox": "受信トレイで回答する",
-                    "parkedHintQuestion": "Answer the question in the Inbox to continue on the same branch. Archive the question there if you want to drop this run.",
+                    "parkedHintQuestion": "このタスクの会話か受信トレイで質問に回答すると、同じブランチで続行します。この実行をやめる場合は、受信トレイで質問をアーカイブしてください。",
                     "steerPlaceholder": "実行中のエージェントにメッセージを送る…",
                     "resumePlaceholder": "再開時の指示（任意）…",
                     "steer": "指示を送信",
@@ -3274,7 +3293,38 @@
                 "section": "アクティビティ",
                 "empty": "このタスクにはまだアクティビティが記録されていません。",
                 "viewRuns": "実行履歴を見る",
-                "truncated": "{total} 件中 {shown} 件を表示"
+                "truncated": "{total} 件中 {shown} 件を表示",
+                "rows": {
+                    "created": "作成",
+                    "deleted": "削除",
+                    "edited": "編集",
+                    "changed": "変更: {fields}",
+                    "fields": {
+                        "title": "タイトル",
+                        "description": "説明",
+                        "priority": "優先度",
+                        "labels": "ラベル",
+                        "parentTaskId": "親タスク",
+                        "requireAllApprovers": "承認ルール",
+                        "estimateMinutes": "見積もり",
+                        "dueAt": "期限",
+                        "startAt": "開始日"
+                    },
+                    "scheduled": "{time} に実行を予定",
+                    "unscheduled": "予定の実行を取り消し",
+                    "moved": "{from} から {to} に移動",
+                    "runStarted": "エージェントで実行を開始",
+                    "runWaiting": "エージェントでの実行は開始待ち",
+                    "runNotStarted": "エージェントでの実行は開始されませんでした",
+                    "assigneeAdded": "担当者を追加",
+                    "assigneeRemoved": "担当者を削除",
+                    "blockerAdded": "別のタスクでブロック中",
+                    "blockerRemoved": "別のタスクによるブロックを解除",
+                    "instanceCreated": "繰り返しを今すぐ開始",
+                    "commented": "コメントを追加",
+                    "line": "<task>{name}</task>: {what}",
+                    "unnamedTask": "タスク"
+                }
             },
             "templates": {
                 "workflowsSection": "マイワークフロー",
@@ -3435,7 +3485,20 @@
                 "pickAgent": "このタスクを実行するエージェントを選んでください。",
                 "alreadyInFlight": "このエージェントはすでに実行中です。",
                 "runFailed": "実行に失敗しました。",
-                "refusedFallback": "実行は開始されませんでした。"
+                "refusedFallback": "実行は開始されませんでした。",
+                "refusals": {
+                    "jobRuntimeNotConfigured": "実行は開始されませんでした。この環境にはバックグラウンドのジョブ実行環境が設定されていません。設定してから、タスクをもう一度実行してください。",
+                    "agentNotFound": "実行は開始されませんでした。このエージェントが見つかりません。別のエージェントを選んでください。",
+                    "appChangesPaused": "アプリの変更は運用者によって一時停止されています。タスクと履歴は保持されます。変更が再開されたら、もう一度お試しください。",
+                    "noCommitPermission": "このエージェントはコミットできません。アプリの変更は必ずブランチを通して行われます。",
+                    "noIsolatedRuntime": "このアプリのコードは、お使いのマシンのいずれか、または隔離されたサンドボックスでのみ実行できますが、どちらも設定されていません。",
+                    "noEligibleMachine": "現在、このアプリの変更を引き受けられるマシンがありません。必要なものがそろったマシンがないためです。マシンを設定するか、このタスクを隔離されたサンドボックスで実行してください。",
+                    "missionAgentCannotOpenPullRequests": "このタスクはミッションに属し、その Work はリポジトリです。コミットとプルリクエストの作成ができるエージェントでのみ実行されます。",
+                    "missionTaskIsolationOff": "このタスクはミッションに属し、その Work はリポジトリです。Work のタスクの分離がオンの間だけ実行されます。",
+                    "missionAgentsMayMerge": "この Work のマージポリシーでは、エージェントが自分のプルリクエストをマージできますが、ミッションはそれを許可していません。そのため、ミッションのタスクは開始されません。",
+                    "missionWorkUnreadable": "このタスクの Work を読み取れなかったため、何も開始されませんでした。もう一度お試しください。",
+                    "containmentDowngrade": "このマシンは、分離されたホームディレクトリなしでアプリの変更を実行します。一度許可するか、このタスクを隔離されたサンドボックスで実行してください。"
+                }
             },
             "deliveryPosts": {
                 "runStarted": "実行を開始しました。",
@@ -3464,7 +3527,53 @@
                 "answerRecorded": "質問への回答として記録しましたが、実行には届きませんでした。続けるには実行を再開してください。",
                 "answerRoutingFailed": "保存しましたが、質問への回答として実行に送信できませんでした。受信トレイで質問を確認し、まだ未回答の場合はそこで回答してください。",
                 "answerTooLong": "保存しましたが、{limit} 文字を超えているため、質問への回答としては送信されませんでした。短くしてもう一度送信するか、受信トレイで回答してください。"
-            }
+            },
+            "changesSheet": {
+                "title": "変更内容",
+                "files": "{count, plural, one {1ファイル} other {#ファイル}}",
+                "label": "タスクの変更",
+                "loading": "差分を読み込んでいます…",
+                "patchOmitted": "パッチは省略されました。応答がサイズの上限に達しました。",
+                "cappedLink": "このプレビューは一部だけです。<link>プルリクエストですべての差分を開く</link>",
+                "capped": "このプレビューは一部だけです。すべての差分は、Git プロバイダーでブランチを開いて確認してください。",
+                "empty": "このブランチにはまだファイルの変更がありません。",
+                "errors": {
+                    "notFound": "このタスクには、比較できるブランチやプルリクエストがまだありません。",
+                    "providerUnavailable": "接続中の Git プロバイダーは差分を提供できません。対応するプロバイダーを接続するか、プルリクエストを直接開いてください。",
+                    "failed": "差分を読み込めませんでした。少し待ってからもう一度お試しください。"
+                }
+            },
+            "runHistory": {
+                "title": "実行履歴",
+                "pages": "実行履歴のページ",
+                "range": "実行 {from}～{to}",
+                "viewLogs": "ログを表示"
+            },
+            "prPill": {
+                "title": "プルリクエスト #{number}: {state}",
+                "notFoundLong": "Git プロバイダーで見つかりません（削除されたか、この接続からは見えなくなっています）",
+                "blocked": "App Work の変更ガードによりブロックされています。このままマージしないでください",
+                "states": {
+                    "open": "オープン",
+                    "draft": "下書き",
+                    "merged": "マージ済み",
+                    "closed": "クローズ",
+                    "notFound": "見つかりません"
+                },
+                "refused": "拒否",
+                "checks": {
+                    "passing": "チェック合格",
+                    "failing": "チェック失敗",
+                    "pending": "チェック実行中",
+                    "unknown": "報告されたチェックなし"
+                },
+                "failingChecks": "失敗: {names}"
+            },
+            "templatesPage": {
+                "title": "タスクテンプレート",
+                "description": "ステータス、ラベル、サブタスクが設定済みの、すぐに使えるタスクのひな形です（バグの仕分け、週次レビュー、リリースのチェックリスト）。"
+            },
+            "taskTitle": "タスク"
         },
         "skillsPage": {
             "title": "スキル",
@@ -3550,7 +3659,19 @@
                         "config": "設定ファイル",
                         "asset": "アセット"
                     }
-                }
+                },
+                "danger": {
+                    "title": "危険領域",
+                    "cancel": "キャンセル",
+                    "body": "スキルを削除すると元に戻せません。バインドも自動的に削除されます。",
+                    "confirm": "削除を確定",
+                    "delete": "このスキルを削除",
+                    "failed": "削除できませんでした"
+                },
+                "saveFailed": "保存できませんでした",
+                "targetRequired": "先に対象を選択してください。",
+                "bindFailed": "バインドできませんでした",
+                "unbindFailed": "バインドを解除できませんでした"
             },
             "tabs": {
                 "label": "スキルのセクション",
@@ -3740,6 +3861,12 @@
                 "provenanceCatalogLong": "カタログから「{slug}」（バージョン {version}）としてインストールされました。",
                 "provenanceCapturedLong": "実行から作成された下書きです。",
                 "openRun": "その実行を開く"
+            },
+            "skillTitle": "スキル",
+            "slashCommands": "スキルのスラッシュコマンド",
+            "templatesPage": {
+                "title": "スキルテンプレート",
+                "description": "エージェントがバインドを通じて取り込める、再利用可能なスキルの文章です（規約、参考資料、スタイルガイド）。"
             }
         },
         "templatesPage": {
@@ -4072,7 +4199,8 @@
                 "description": "完全フォーク: メタデータと、却下されていないアイデア（保留中として）をコピーします。Works は複製されず、コピー元に紐付けられたままです。",
                 "titleLabel": "新しいミッションのタイトル（任意）",
                 "cancel": "キャンセル",
-                "confirm": "ミッションを複製"
+                "confirm": "ミッションを複製",
+                "copyOf": "{title} のコピー"
             },
             "completeDialog": {
                 "title": "このミッションを完了",
@@ -4116,7 +4244,8 @@
                     "tasks-filed": "ミッションの App Works または Repository Works にタスクを登録しました。",
                     "no-tasks": "ミッションの App Works または Repository Works に登録する新しいものはありません。",
                     "spawned-and-tasks-filed": "新しいアイデアを生成し、ミッションの App Works または Repository Works にタスクを登録しました。"
-                }
+                },
+                "runNowStatus": "今すぐ実行: {status}"
             },
             "goals": {
                 "title": "ゴール",
@@ -4185,6 +4314,13 @@
                 "neverRan": "未実行",
                 "viaStandingTasks": "{name} の定期タスク",
                 "viaStandingTasksUnnamed": "紐付けられた Work の定期タスク"
+            },
+            "agentsTab": {
+                "title": "エージェント",
+                "newAgent": "新しいエージェント",
+                "pageTitle": "エージェント: ミッション",
+                "subtitle": "このミッションに属するエージェントです。",
+                "empty": "このミッションに属するエージェントはまだありません。"
             }
         },
         "ideasPage": {
@@ -4406,11 +4542,12 @@
                     "deleted": "アイデアを削除しました",
                     "actionError": "操作を完了できませんでした。もう一度お試しください。"
                 }
-            }
+            },
+            "loadFailed": "アイデアを読み込めませんでした。"
         },
         "header": {
             "welcome": "おかえりなさい、{username}！",
-            "subtitle": "AI 駆動のワークを管理し、パフォーマンスを追跡",
+            "subtitle": "AI 駆動の Works を管理し、パフォーマンスを追跡",
             "onboarding": {
                 "badge": "オンボーディング {currentStep}/{totalSteps}",
                 "dismiss": "オンボーディングショートカットを非表示"
@@ -4446,12 +4583,12 @@
                     "title": "クイックヒント",
                     "tip1": "ダッシュボードの「Work を作成」ボタンをクリックして最初の Work を作成します。",
                     "tip2": "AI ジェネレーターを使用して、Work に関連アイテムを自動的に追加します。",
-                    "tip3": "GitHub アカウントを接続して、ワークをリポジトリとして同期・デプロイします。",
+                    "tip3": "GitHub アカウントを接続して、Works をリポジトリとして同期・デプロイします。",
                     "tip4": "いつでも ? キーを押すと、この「ヘルプとリソース」パネルを再度開けます。"
                 },
                 "shortcuts": {
                     "title": "キーボードショートカット",
-                    "search": "ワークを検索",
+                    "search": "Works を検索",
                     "newWork": "新しい Work を作成",
                     "help": "ヘルプを開く",
                     "hint": "Mac では Cmd、Windows/Linux では Ctrl を使用",
@@ -4482,7 +4619,7 @@
                     "a1s2": "AI が情報源を調べ、アイテム・カテゴリ・タグを下書きします。",
                     "a1s3": "確認し、公開前に自由に編集または再生成します。",
                     "q2": "GitHubはどう接続しますか？",
-                    "a2": "接続すると、works をリポジトリとして同期・デプロイできます:",
+                    "a2": "接続すると、Works をリポジトリとして同期・デプロイできます:",
                     "a2s1": "設定 → 連携 を開き、GitHub の「接続」をクリックします。",
                     "a2s2": "Ever Works を認可し、アカウントまたは組織を選びます。",
                     "a2s3": "Work から同期またはデプロイするリポジトリを選びます。",
@@ -4594,7 +4731,7 @@
         },
         "activity": {
             "title": "アクティビティログ",
-            "subtitle": "ワーク全体のすべての操作を追跡",
+            "subtitle": "Works 全体のすべての操作を追跡",
             "viewToggle": {
                 "log": "ログ",
                 "schedules": "スケジュール",
@@ -4897,7 +5034,7 @@
             },
             "kanban": {
                 "empty": "ここにアクティビティはありません",
-                "noWork": "作業なし",
+                "noWork": "Work なし",
                 "loadMore": "さらに{count}件読み込む",
                 "columns": {
                     "pending": "保留中",
@@ -5054,7 +5191,7 @@
         },
         "works": {
             "title": "Works",
-            "subtitle": "AI 駆動のワークを管理・整理",
+            "subtitle": "AI 駆動の Works を管理・整理",
             "summary": {
                 "totalWorks": "Works 合計",
                 "generating": "生成中",
@@ -5062,20 +5199,20 @@
             },
             "recent": "Works",
             "viewAll": "すべて表示 ({count})",
-            "search": "ワークを検索...",
+            "search": "Works を検索...",
             "create": "Work を作成",
-            "showing": "{total} ワーク中 {current} を表示中",
-            "searchFailed": "ワークの検索に失敗しました。もう一度お試しください。",
+            "showing": "{total} Works 中 {current} を表示中",
+            "searchFailed": "Works の検索に失敗しました。もう一度お試しください。",
             "pagination": {
                 "previous": "前へ",
                 "next": "次へ"
             },
             "empty": {
-                "title": "まだワークはありません",
+                "title": "まだ Works はありません",
                 "description": "コンテンツの整理と表示を開始するために、最初の AI 駆動 Work を作成してください。",
                 "action": "最初の Work を作成",
                 "notFound": {
-                    "title": "ワークが見つかりません",
+                    "title": "Works が見つかりません",
                     "withSearch": "検索語を調整してみてください",
                     "withoutSearch": "開始するために最初の AI 駆動 Work を作成してください"
                 }
@@ -5087,7 +5224,7 @@
             "kanban": {
                 "items": "{count} アイテム",
                 "noDescription": "説明なし",
-                "empty": "ここに作業はありません",
+                "empty": "ここに Works はありません",
                 "loadMore": "さらに{count}件読み込む",
                 "columns": {
                     "not_started": "未開始",
@@ -5291,7 +5428,7 @@
             },
             "data": {
                 "exportTitle": "データをエクスポート",
-                "exportDescription": "ワーク、プラグイン設定、プロフィール情報を含むアカウントデータを JSON ファイルとしてダウンロードします。",
+                "exportDescription": "Works、プラグイン設定、プロフィール情報を含むアカウントデータを JSON ファイルとしてダウンロードします。",
                 "includeSecrets": "シークレット設定（API キー、トークン）を含める — マスクされた値としてエクスポート",
                 "secretsWarning": "シークレット設定はマスクされた値としてエクスポートされます。インポート前に実際の認証情報に手動で置き換える必要があります。",
                 "sections": {
@@ -5308,7 +5445,7 @@
                 "exportSuccess": "データが正常にエクスポートされました",
                 "exportError": "データのエクスポートに失敗しました",
                 "importTitle": "データをインポート",
-                "importDescription": "以前エクスポートした JSON ファイルからデータをインポートします。スラグが一致するワークの競合を解決できます。",
+                "importDescription": "以前エクスポートした JSON ファイルからデータをインポートします。スラグが一致する Works の競合を解決できます。",
                 "importButton": "データをインポート",
                 "syncTitle": "GitHub 同期",
                 "syncDescription": "バックアップとインスタンス間の移行のために、アカウント設定をプライベート GitHub リポジトリに同期します。",
@@ -5347,6 +5484,12 @@
                     "worksUpdated": "Works が更新されました",
                     "worksSkipped": "Works がスキップされました",
                     "pluginsImported": "プラグインがインポートされました",
+                    "agentsImported": "エージェントがインポートされました",
+                    "agentsSkipped": "エージェントがスキップされました",
+                    "skillsImported": "スキルがインポートされました",
+                    "skillsSkipped": "スキルがスキップされました",
+                    "tasksImported": "タスクがインポートされました",
+                    "tasksSkipped": "タスクがスキップされました",
                     "warnings": "警告",
                     "errors": "エラー"
                 },
@@ -5385,10 +5528,31 @@
                 "content-extractor": "コンテンツ エクストラクター",
                 "data-source": "データ ソース",
                 "git-provider": "Git プロバイダー",
-                "pipeline": "パイプライン"
+                "pipeline": "パイプライン",
+                "form": "フォーム",
+                "integration": "連携",
+                "utility": "ユーティリティ",
+                "theme": "テーマ",
+                "storage": "ストレージ",
+                "database": "データベース",
+                "email-provider": "メール プロバイダー",
+                "notification-channel": "通知チャンネル",
+                "connector": "コネクタ",
+                "vector-store": "ベクトル ストア",
+                "dns": "DNS プロバイダー",
+                "secret-store-resolver": "シークレット ストア",
+                "job-runtime": "ジョブ実行環境",
+                "memory": "メモリ フレームワーク",
+                "rag": "RAG パイプライン",
+                "metrics": "メトリクス",
+                "app-dependency": "アプリの依存関係",
+                "build": "ビルド",
+                "identity": "ID プロバイダー",
+                "machine-provider": "マシン プロバイダー"
             },
             "plugins": {
                 "configure": "設定",
+                "configureCategory": "{category}を設定",
                 "noPluginsInCategory": "このカテゴリにプラグインはありません",
                 "requiredSettingsMissing": "必須設定が構成されていません",
                 "backToCategory": "{category} に戻る",
@@ -5534,8 +5698,8 @@
                 "subtitle": "拡張機能のために外部アカウントを接続",
                 "github": {
                     "name": "GitHub",
-                    "connected": "GitHub リポジトリでワークを作成および管理",
-                    "disconnected": "リポジトリからワークを作成するには接続してください",
+                    "connected": "GitHub リポジトリで Works を作成および管理",
+                    "disconnected": "リポジトリから Works を作成するには接続してください",
                     "scopes": "スコープ",
                     "organizations": "接続済み組織",
                     "organizationsHint": "追加の組織へのアクセスを許可するには再接続を使用",
@@ -5640,6 +5804,7 @@
                     },
                     "rotate": {
                         "action": "ローテーション",
+                        "actionFor": "{name} をローテーション",
                         "title": "統合キーをローテーション",
                         "description": "\"{name}\" の現在のシークレットを新しいシークレットに置き換えます。現在のシークレットは猶予期間中も引き続き使用できるため、ダウンタイムなしで他のシステムを更新できます。",
                         "graceLabel": "猶予期間",
@@ -5659,7 +5824,8 @@
                         "title": "統合キーを取り消す",
                         "description": "\"{name}\" を取り消しますか？このキーを使用しているすべてのシステムの接続が直ちに解除されます。この操作は元に戻せません。",
                         "cancel": "キャンセル",
-                        "confirm": "取り消す"
+                        "confirm": "取り消す",
+                        "confirmFor": "{name} を取り消す"
                     },
                     "messages": {
                         "nameRequired": "キーの名前を入力してください",
@@ -5747,7 +5913,7 @@
                     "maxWorks": "最大 {count} 個の Work",
                     "cadences": "{count} 種類のスケジュール間隔",
                     "dailyFreeCredits": "毎日 {amount} 分の無料クレジット",
-                    "payAsYouGo": "Pay-as-you-go from your credits balance",
+                    "payAsYouGo": "使用量はクレジット残高から請求されます",
                     "seatsIncluded": "メンバー {count} 名（従業員と AI エージェント）を含む",
                     "trial": "初回のサブスクリプションは {days} 日間の無料トライアル付き（トライアル期間中は Free プランのクレジット）",
                     "current": "現在のプラン",
@@ -6367,7 +6533,13 @@
                     "secretRefPlaceholder": "tenant-job-runtime:42a1b8de:trigger:v3",
                     "jsonLabel": "認証情報 JSON (参照用のみ)",
                     "jsonPlaceholder": "{\n    \"token\": \"...\"\n}",
-                    "jsonHelper": "プロバイダーごとのスキーマに基づくフォームは、今後のサブストーリーで追加されます。当面は、providers.md にある JSON の形を自由形式の参考として貼り付けてください。"
+                    "jsonHelper": "プロバイダーごとのスキーマに基づくフォームは、今後のサブストーリーで追加されます。当面は、providers.md にある JSON の形を自由形式の参考として貼り付けてください。",
+                    "noTenantCredentialsTitle": "テナントの認証情報はありません",
+                    "noTenantCredentialsDescription": "このプロバイダーを設定するのは運用者だけです。テナントからの認証情報は受け付けません。",
+                    "noSchema": "プロバイダー <code>{provider}</code> の認証情報フィールドは不明です。運用者しか設定できない可能性があります。",
+                    "required": "必須",
+                    "revealSecret": "シークレットを表示",
+                    "hideSecret": "シークレットを隠す"
                 },
                 "trigger": {
                     "banner": {
@@ -6384,6 +6556,53 @@
                         "projectRefHelper": "Trigger.dev のプロジェクト参照 (例: proj_abc123)。BYO / 上書きでは必須です。",
                         "apiUrlLabel": "API URL (セルフホストのみ)",
                         "apiUrlHelper": "セルフホストインスタンス用に Trigger.dev の API エンドポイントを上書きします。https://api.trigger.dev を使う場合は空欄のままにしてください。"
+                    }
+                },
+                "bullmq": {
+                    "fields": {
+                        "redisUrlLabel": "Redis URL",
+                        "redisUrlHelper": "BullMQ の Redis 接続文字列です。BYO / 上書きでは必須です。",
+                        "queuePrefixLabel": "キューのプレフィックス",
+                        "queuePrefixHelper": "このテナントのキューを分ける Redis キーのプレフィックスです。空欄にすると、テナントから導いた既定値を使います。"
+                    }
+                },
+                "pgboss": {
+                    "fields": {
+                        "connectionStringLabel": "Postgres 接続文字列",
+                        "connectionStringHelper": "pg-boss の接続文字列です。BYO / 上書きでは必須です。",
+                        "schemaLabel": "pg-boss スキーマ",
+                        "schemaHelper": "このテナントのキューを分ける Postgres スキーマです。空欄にすると、インスタンスの既定のスキーマを使います。"
+                    }
+                },
+                "temporal": {
+                    "fields": {
+                        "namespaceLabel": "Temporal namespace",
+                        "namespaceHelper": "このテナントの Temporal namespace です。テナントごとに 1 つあります。",
+                        "addressLabel": "Temporal のアドレス",
+                        "addressHelper": "テナントの Temporal クラスターの gRPC エンドポイントです。",
+                        "tlsCertLabel": "TLS クライアント証明書 (PEM)",
+                        "tlsCertHelper": "テナントのクラスターに接続するための mTLS クライアント証明書です。PEM ブロック全体を貼り付けてください。",
+                        "tlsKeyLabel": "TLS クライアントキー (PEM)",
+                        "tlsKeyHelper": "上の証明書と対になる mTLS クライアントキーです。"
+                    }
+                },
+                "inngest": {
+                    "fields": {
+                        "eventKeyLabel": "Inngest event key",
+                        "eventKeyHelper": "テナントの Inngest プロジェクトにイベントを発行します。ホスト型の Inngest のみ。",
+                        "signingKeyLabel": "Inngest signing key",
+                        "signingKeyHelper": "Inngest から届く webhook リクエストを検証します。ホスト型の Inngest のみ。"
+                    }
+                },
+                "node": {
+                    "providerName": "Fleet ノード",
+                    "fields": {
+                        "apiUrlLabel": "プラットフォームの API URL",
+                        "apiUrlHelper": "ノードが作業を取りに行くアドレスです (例: https://api.ever.works)。ノードは外向きにだけ接続し、マシンのポートは開きません。",
+                        "leaseTtlSecondsLabel": "確保の期間 (秒)",
+                        "leaseTtlSecondsHelper": "ノードがジョブを確保しておける時間です。この時間内に確保を更新する必要があります。ジョブの途中でノードが止まると、この時間の後にジョブがもう一度割り当てられます。",
+                        "requiredCapabilitiesLabel": "必要な機能タグ",
+                        "requiredCapabilitiesHelper": "この作業を引き受けるためにノードが持つべきタグをカンマ区切りで入力します (例: workspace,git)。空欄にすると、登録済みのどのノードでも引き受けられます。"
                     }
                 },
                 "actions": {
@@ -7364,8 +7583,8 @@
             "views": "{count} ビュー",
             "updated": "{date} に更新",
             "viewAction": "表示 →",
-            "openingTitle": "ワークを開いています",
-            "openingMessage": "作業を準備しています。詳細はまもなく開きます。このページに留まってください。",
+            "openingTitle": "Work を開いています",
+            "openingMessage": "Work を準備しています。詳細はまもなく開きます。このページに留まってください。",
             "statusPopup": {
                 "errorTitle": "生成に失敗しました",
                 "warningsTitle": "警告付きで完了",
@@ -7628,7 +7847,7 @@
                     },
                     "ownerClaim": {
                         "label": "オーナー（請求）",
-                        "description": "承認時にワークの所有権を移転します。",
+                        "description": "承認時に Work の所有権を移転します。",
                         "usernameLabel": "プロバイダーのユーザー名（例: GitHub のログイン名）",
                         "usernamePlaceholder": "example-user",
                         "emailLabel": "メールアドレス（任意）",
@@ -8120,6 +8339,18 @@
                         "network": "デプロイ済みサイトの URL とネットワークの到達性を確認してください。",
                         "parse_error": "想定どおりのアクティビティのペイロードを返すように、ディレクトリサイトを再デプロイしてください。"
                     }
+                },
+                "sync": {
+                    "success": "同期完了",
+                    "skipped": "同期スキップ",
+                    "failed": "同期失敗",
+                    "source": {
+                        "webhook": "Webhook",
+                        "poll": "定期チェック",
+                        "manual": "手動"
+                    },
+                    "files": "{count, plural, other {# 件のファイル}}",
+                    "reason": "理由: <code>{reason}</code>"
                 },
                 "entry": {
                     "itemsSummary": "{added, plural, =0 {} other {# 件追加}} {updated, plural, =0 {} other {# 件更新}}"
@@ -9799,8 +10030,8 @@
                         "lastUpdated": "最終更新",
                         "lastChecked": "最終チェック",
                         "lastError": "最終エラー",
-                        "inheritedState": "このワークは現在のデフォルトテンプレートを継承しています。",
-                        "explicitState": "このワークは明示的に選択されたテンプレートに固定されています。",
+                        "inheritedState": "この Work は現在のデフォルトテンプレートを継承しています。",
+                        "explicitState": "この Work は明示的に選択されたテンプレートに固定されています。",
                         "originStandard": "標準",
                         "originForked": "フォーク済み",
                         "originCustomUrl": "カスタム URL",
@@ -11463,6 +11694,7 @@
                     "tooShort": "{min} 文字以上である必要があります。",
                     "tooLong": "{max} 文字以下である必要があります。",
                     "patternMismatch": "このアプリが求めるパターンに一致しません。",
+                    "patternUnsupported": "このアプリが求めるパターンでは値を確認できません。アプリスペックのパターンを簡単にしてください。",
                     "generatedValueUseRotate": "この値は生成されたものです。置き換えるにはローテーションしてください。",
                     "neverRotateNotAcknowledged": "このアプリでは、この値を決して変更してはならないとされています。ローテーションする前に、理解したことを確認してください。",
                     "rotateConfirmationMismatch": "入力した名前がこの値の名前と一致しません。",
@@ -12197,7 +12429,7 @@
             "connection": {
                 "alert": {
                     "title": "{provider} が接続されていません",
-                    "subtitle": "{provider} アカウントを接続してワークを作成",
+                    "subtitle": "{provider} アカウントを接続して Works を作成",
                     "connectButton": "{provider} を接続",
                     "connectingButton": "接続中..."
                 }
@@ -12209,6 +12441,7 @@
                 "connected": "接続済み",
                 "connecting": "接続中...",
                 "connect": "接続",
+                "connectProvider": "{provider} に接続",
                 "connectError": "接続に失敗しました",
                 "managed": {
                     "title": "Ever Works Git",
@@ -12217,7 +12450,7 @@
             },
             "settings": {
                 "title": "Git プロバイダー接続",
-                "subtitle": "Git プロバイダーアカウントを接続して、リポジトリをインポート、ワークを作成、プロジェクトを管理します。",
+                "subtitle": "Git プロバイダーアカウントを接続して、リポジトリをインポート、Works を作成、プロジェクトを管理します。",
                 "connectedCount": "{count, plural, =0 {プロバイダーが接続されていません} =1 {1 つのプロバイダーが接続済み} other {# つのプロバイダーが接続済み}}",
                 "noProvidersConnected": "プロバイダーが接続されていません",
                 "canImport": "リポジトリをインポートおよび管理できます",
@@ -12248,7 +12481,7 @@
                 "subtitle": "プラグイン設定でデプロイプロバイダーを設定",
                 "connected": "接続済み",
                 "notConnected": "未接続",
-                "connectedMessage": "デプロイプロバイダーが設定されました。ワークをデプロイできます。",
+                "connectedMessage": "デプロイプロバイダーが設定されました。Works をデプロイできます。",
                 "disconnect": "切断",
                 "disconnecting": "削除中...",
                 "apiTokenLabel": "API トークン",
@@ -12286,15 +12519,15 @@
                 "title": "メール通知",
                 "workUpdates": {
                     "label": "Work の更新",
-                    "description": "ワークの重要な更新に関する通知を受け取る"
+                    "description": "Works の重要な更新に関する通知を受け取る"
                 },
                 "newItems": {
                     "label": "新規アイテム",
-                    "description": "ワークに新しいアイテムが追加されたときに通知"
+                    "description": "Works に新しいアイテムが追加されたときに通知"
                 },
                 "weeklyDigest": {
                     "label": "週間ダイジェスト",
-                    "description": "ワークアクティビティの週間サマリーを受信"
+                    "description": "Works のアクティビティの週間サマリーを受信"
                 },
                 "marketing": {
                     "label": "マーケティングとプロモーション",
@@ -12309,7 +12542,7 @@
                 },
                 "comments": {
                     "label": "コメント",
-                    "description": "ワークへのコメントに関する通知"
+                    "description": "Works へのコメントに関する通知"
                 },
                 "mentions": {
                     "label": "@メンション",
@@ -12783,7 +13016,7 @@
             "subtitle": "元に戻せない破壊的なアクション",
             "export": {
                 "title": "データをエクスポート",
-                "subtitle": "すべてのワーク、アイテム、設定をダウンロード",
+                "subtitle": "すべての Works、アイテム、設定をダウンロード",
                 "action": "データエクスポート (近日公開)"
             },
             "delete": {
@@ -12793,7 +13026,7 @@
                 "confirmTitle": "⚠️ 以下のものが永久に削除されます：",
                 "confirmItems": [
                     "アカウントとプロフィール",
-                    "すべてのワーク",
+                    "すべての Works",
                     "すべての Work アイテムとデータ",
                     "API キーと統合",
                     "すべての関連ウェブサイト"
@@ -12818,7 +13051,7 @@
         "aiChat": {
             "title": "Ever SI",
             "panelTitle": "Ever SI",
-            "subtitle": "自然言語でワークを作成",
+            "subtitle": "自然言語で Works を作成",
             "welcomeTitle": "Ever SI",
             "welcomeSubtitle": "Works の作成、コンテンツの生成、データの整理について質問できます。",
             "disclosure": "Ever の SI アシスタントとチャットしています。誤りを含むことがあります。この会話は削除するまで保存されます。",
@@ -12826,7 +13059,7 @@
             "welcomeMessage": "こんにちは！自然言語を使って Works を作成するお手伝いをします。「AI ツールの Work を作成」などのように尋ねたり、必要なものを説明してください。",
             "capabilities": {
                 "workCreation": "Work 作成",
-                "workCreationDesc": "自然言語の説明からワークを構築",
+                "workCreationDesc": "自然言語の説明から Works を構築",
                 "webResearch": "ウェブリサーチ",
                 "webResearchDesc": "ウェブ全体からデータを検索・収集",
                 "contentGeneration": "コンテンツ生成",
@@ -12861,34 +13094,34 @@
             "selectProvider": "プロバイダー",
             "notConfigured": "未設定",
             "gitNotConnected": "Git プロバイダーが接続されていません",
-            "gitNotConnectedDesc": "ワークの作成と管理のため、Git プロバイダーを接続してください。",
+            "gitNotConnectedDesc": "Works の作成と管理のため、Git プロバイダーを接続してください。",
             "connectGithub": "GitHub を接続",
             "gitConnectedAs": "{provider} 経由で {username} として接続済み",
             "deployNotConfigured": "デプロイプロバイダーが設定されていません",
-            "deployNotConfiguredDesc": "ワークウェブサイトを公開するため、デプロイプロバイダーを設定してください。",
+            "deployNotConfiguredDesc": "Works のウェブサイトを公開するため、デプロイプロバイダーを設定してください。",
             "configureDeployProvider": "デプロイプロバイダーを設定",
             "deployConfigured": "デプロイプロバイダー設定済み ({provider})",
             "opened": "開いた",
             "toolLabels": {
-                "listWorks": "ワークを取得中",
-                "getWorkDetails": "ワークを読み込み中",
+                "listWorks": "Works を取得中",
+                "getWorkDetails": "Work を読み込み中",
                 "getStats": "統計を読み込み中",
                 "getWorkItemsSummary": "アイテムの概要を読み込み中",
                 "getWorkConfig": "設定を読み込み中",
                 "getGenerationHistory": "履歴を読み込み中",
                 "getScheduleStatus": "スケジュールを確認中",
-                "syncWork": "ワークを同期中",
+                "syncWork": "Work を同期中",
                 "checkGitConnection": "Git を確認中",
                 "checkDeployConnection": "デプロイ接続を確認中",
                 "listGitProviders": "プロバイダーを確認中",
                 "listAvailablePipelines": "パイプラインを読み込み中",
-                "createWorkManual": "ワークを作成中",
-                "createWorkWithAI": "AI でワークを作成中",
-                "importWork": "ワークをインポート中",
+                "createWorkManual": "Work を作成中",
+                "createWorkWithAI": "AI で Work を作成中",
+                "importWork": "Work をインポート中",
                 "analyzeImportSource": "リポジトリを分析中",
                 "inspectAppSource": "リポジトリを確認中",
-                "updateWork": "ワークを更新中",
-                "deleteWork": "ワークを削除中",
+                "updateWork": "Work を更新中",
+                "deleteWork": "Work を削除中",
                 "addItem": "アイテムを追加中",
                 "removeItem": "アイテムを削除中",
                 "updateItem": "アイテムを更新中",
@@ -12903,7 +13136,7 @@
                 "cancelSchedule": "スケジュールをキャンセル中",
                 "webSearch": "ウェブを検索中",
                 "getUserInfo": "ユーザープロフィールを読み込み中",
-                "suggestWorks": "新しいワークのアイデアを調査中",
+                "suggestWorks": "新しい Works のアイデアを調査中",
                 "navigate": "ページを移動中",
                 "reloadPage": "更新中"
             },
@@ -12937,7 +13170,7 @@
             "historyYesterday": "昨日",
             "historyDaysAgo": "{days}日前",
             "suggestions": {
-                "s1": "ワークを表示",
+                "s1": "自分の Works を表示",
                 "s2": "AI ツールの Work を作成",
                 "s3": "Git 接続を確認",
                 "s4": "統計を表示"
@@ -13077,7 +13310,7 @@
             "enabled": "有効",
             "disabled": "無効",
             "enable": "有効化",
-            "enableDescription": "このプラグインがワーク間でどのように有効化されるかを構成します。",
+            "enableDescription": "このプラグインが Works 間でどのように有効化されるかを構成します。",
             "disable": "無効化",
             "settings": "設定",
             "saveSettings": "設定を保存",
@@ -13114,10 +13347,10 @@
                 "pipeline": "パイプライン"
             },
             "alwaysEnabled": "常に有効",
-            "disableWarning": "このプラグインを無効にすると、すべてのワークで無効になります",
+            "disableWarning": "このプラグインを無効にすると、すべての Works で無効になります",
             "cannotDisableSystem": "システムプラグインは無効にできません",
             "disableFailed": "プラグインの無効化に失敗しました",
-            "autoEnableForWorks": "すべてのワークでも有効化",
+            "autoEnableForWorks": "すべての Works でも有効化",
             "autoEnableForWorksDescription": "このプラグインはすべての Works で自動的に有効になります。Work ごとに無効にすることは可能です。",
             "confirmDisable": "無効化の確認",
             "cancel": "キャンセル",
@@ -13207,7 +13440,38 @@
                 "saveFailed": "保存に失敗しました。",
                 "removeLabel": "{login} を削除"
             },
-            "enableFailed": "プラグインを有効にできませんでした"
+            "enableFailed": "プラグインを有効にできませんでした",
+            "composio": {
+                "connections": {
+                    "connected": "接続済み",
+                    "connect": "接続",
+                    "reconnect": "再接続",
+                    "title": "Composio の接続",
+                    "refresh": "接続を更新",
+                    "loading": "Composio のツールキットを読み込んでいます…",
+                    "loadAccountsFailed": "接続済みのアカウントを読み込めませんでした",
+                    "loadToolkitsFailed": "ツールキットを読み込めませんでした",
+                    "authConfigMissing": "接続する前に、{toolkit} の authConfig ID（ac_*）を入力してください。ID は Composio のダッシュボードで作成できます。",
+                    "connectFailed": "接続を開始できませんでした",
+                    "unsafeRedirect": "Composio から安全でないリダイレクト URL を受け取りました。接続を中止しました。",
+                    "empty": "ツールキットを取得できませんでした。先にプラグイン設定で Composio の API キーを設定してください。",
+                    "authConfigLabel": "{toolkit} の authConfigId",
+                    "waiting": "待機中…"
+                },
+                "triggers": {
+                    "enabled": "有効",
+                    "disabled": "無効",
+                    "title": "Composio のトリガー",
+                    "refresh": "トリガーを更新",
+                    "loading": "Composio のトリガーを読み込んでいます…",
+                    "loadFailed": "トリガーを読み込めませんでした",
+                    "deleteFailed": "トリガーを削除できませんでした",
+                    "empty": "トリガーはまだありません。<code>POST /api/plugins/composio/triggers</code> で作成してください。画面は今後追加されます。",
+                    "deliveries": "配信: 受信 {received}、拒否 {rejected}",
+                    "lastFired": "最終実行: {date}",
+                    "delete": "トリガー {name} を削除"
+                }
+            }
         },
         "templates": {
             "title": "テンプレート",
@@ -14064,6 +14328,55 @@
             "project": "プロジェクト",
             "default": "Work"
         },
+        "mergePolicyCard": {
+            "workTitle": "マージポリシー",
+            "workSubtitle": "エージェントが、この Work のために自分で作成したプルリクエストをマージできるかどうかと、その条件を指定します。この Work で設定しない限り、各項目は組織の設定を継承します。",
+            "origin": {
+                "here": "ここで設定済み",
+                "default": "プラットフォームのデフォルト",
+                "tenant": "テナントから継承",
+                "organization": "組織から継承",
+                "work": "Work から継承",
+                "agent": "エージェントから継承"
+            },
+            "reset": "継承された設定に戻す",
+            "fields": {
+                "allowAgentMerge": {
+                    "label": "エージェントによるプルリクエストのマージを許可",
+                    "hint": "プルリクエストの作成は、エージェントの別の権限です。この設定はマージできるかどうかを決めます。"
+                },
+                "requireGreenGate": {
+                    "label": "品質ゲートの合格を必須にする",
+                    "hint": "エージェントがマージするには、実行の受け入れチェックがすべて合格している必要があります。"
+                },
+                "requireHumanApproval": {
+                    "label": "人による承認を必須にする",
+                    "hint": "エージェントが自分の作業を終えても、承認したことにはなりません。人が関わり続けるように、オンのままにしてください。"
+                },
+                "allowedMergeMethods": {
+                    "label": "許可するマージ方法",
+                    "hint": "何も選択しない場合、エージェントによるマージはすべて拒否されます。"
+                },
+                "protectedBranches": {
+                    "label": "保護されたブランチ",
+                    "hint": "1 行に 1 つ入力します。エージェントがこれらのブランチにマージすることはできません（大文字と小文字は区別されません）。"
+                }
+            },
+            "summary": {
+                "loading": "適用中のポリシーを読み込み中…",
+                "notAllowed": "エージェントはここでプルリクエストを作成できますが、マージはできません。",
+                "noMethod": "許可されているマージ方法がないため、エージェントはここではマージできません。",
+                "always": "エージェントは {methods} でマージできます。",
+                "afterGate": "品質ゲートに合格すると、エージェントは {methods} でマージできます。",
+                "afterApproval": "人が承認すると、エージェントは {methods} でマージできます。",
+                "afterGateAndApproval": "品質ゲートに合格し、人が承認すると、エージェントは {methods} でマージできます。"
+            },
+            "saveBranches": "ブランチを保存",
+            "errors": {
+                "loadFailed": "適用中のマージポリシーを読み込めませんでした。",
+                "saveFailed": "マージポリシーを保存できませんでした。"
+            }
+        },
         "meetingsPage": {
             "title": "ミーティング",
             "subtitle": "プラットフォームが記録したすべてのミーティングを新しい順に表示します。文字起こしを添付すると、要約・記憶され、アクティビティフィードに投稿されます。",
@@ -14919,6 +15232,24 @@
             "seeLicences": "ライセンスを確認",
             "opensInNewTab": "（新しいタブで開きます）",
             "dismiss": "閉じる"
+        },
+        "adminPluginAllowlist": {
+            "package": "パッケージ",
+            "source": "ソース",
+            "saving": "保存中…",
+            "enabled": "有効",
+            "disabled": "無効",
+            "actions": "操作",
+            "remove": "削除",
+            "title": "プラグインの許可リスト",
+            "subtitle": "実行時のインストールが許可されている、他社製のパッケージです (EW-693)。自社の <code>@ever-works/*</code> プラグインは常に許可されるため、ここには表示されません。",
+            "addTitle": "パッケージを追加",
+            "packageName": "パッケージ名",
+            "versionRange": "バージョン範囲",
+            "submit": "許可リストに追加",
+            "required": "パッケージ名とバージョン範囲は必須です。",
+            "empty": "許可リストはまだ空です。上でパッケージを追加してください。",
+            "confirmRemove": "「{name}」を許可リストから削除しますか？"
         }
     },
     "layout": {
@@ -14926,7 +15257,7 @@
             "backToHome": "ホームに戻る",
             "feature": {
                 "title": "AI で Works を構築",
-                "subtitle": "自然言語を使って数分で美しい検索可能なワークを作成。コーディング不要。",
+                "subtitle": "自然言語を使って数分で美しい検索可能な Works を作成。コーディング不要。",
                 "badge": "AI搭載",
                 "benefits": {
                     "ai": {
@@ -15070,7 +15401,7 @@
             "deleteSuccess": "Work が正常に削除されました",
             "deletePending": "削除しています… アプリを実行環境から取り除いています。完了すると、この Work は表示されなくなります。",
             "deleteFailed": "Work の削除に失敗しました",
-            "fetchFailed": "ワークの取得に失敗しました",
+            "fetchFailed": "Works の取得に失敗しました",
             "organization": {
                 "requiredWhenOwnerProvided": "オーナーが指定されている場合、組織を有効にする必要があります"
             },
@@ -15351,6 +15682,19 @@
             "descriptionTooLong": "説明は {max} 文字以内で入力してください。",
             "saveError": "変更を保存できませんでした。もう一度お試しください。",
             "discardConfirm": "保存されていない変更を破棄しますか？"
+        },
+        "pagination": {
+            "emptyPage": "このページに結果はありません",
+            "previous": "前へ",
+            "next": "次へ",
+            "showing": "{from}-{to} を表示中"
+        },
+        "comingSoon": "近日公開",
+        "soon": "近日公開",
+        "promptChips": {
+            "pick": "種類を選択",
+            "previous": "前の候補を表示",
+            "next": "次の候補を表示"
         }
     },
     "organizations": {
@@ -16484,7 +16828,21 @@
                     "warn": "警告",
                     "info": "参考"
                 },
-                "since": "{time}から"
+                "since": "{time}から",
+                "actions": {
+                    "open": "開く",
+                    "answer": "回答する",
+                    "showCommand": "コマンドを表示",
+                    "changeLimits": "上限を変更",
+                    "clearLimit": "上限を今すぐ解除",
+                    "clearLimits": "すべての上限を今すぐ解除",
+                    "start": "起動",
+                    "cancelRun": "ワークフロー実行をキャンセル…",
+                    "powerOn": "電源を入れる…",
+                    "powerOff": "電源を切る…",
+                    "destroy": "破棄…",
+                    "remove": "削除…"
+                }
             },
             "computers": {
                 "heading": "コンピューター",
@@ -17125,6 +17483,11 @@
                 "output": "出力",
                 "fullOutput": "出力全体を開く",
                 "truncated": "中間部分はコンピューターに保存されています"
+            },
+            "neverRuns": {
+                "consent-missing": "実行されません · 管理が有効になっていません。{computer} で `ever-works-node start --manage` を実行してください",
+                "node-removed": "実行されません · コンピューターが削除されました。別のコンピューターに移してください",
+                "node-unsupported": "実行されません · {computer} のノードを更新してください"
             }
         },
         "commands": {

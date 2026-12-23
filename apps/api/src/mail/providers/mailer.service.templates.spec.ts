@@ -30,8 +30,8 @@
  * performed with the process working directory moved somewhere unrelated,
  * which reproduces the container's condition inside a unit test.
  *
- * This file imports only `MailerService`, so it runs verbatim against the
- * pre-fix tree, where it fails.
+ * This file imports only `MailerService` (and the e-mail texts, read from the
+ * same folder), so it runs verbatim against the pre-fix tree, where it fails.
  */
 import { execFileSync } from 'node:child_process';
 import * as fs from 'node:fs';
@@ -39,6 +39,7 @@ import * as os from 'node:os';
 import * as path from 'node:path';
 
 import { MailerService } from './mailer.service';
+import { emailText } from '../email-texts';
 import type { FakerMailerService } from './faker-mailer.service';
 import type { MailerService as SmtpMailerService } from '@nestjs-modules/mailer';
 import type { Resend } from 'resend';
@@ -164,20 +165,23 @@ describe('MailerService template packaging (no mocks)', () => {
             // without it `users.emailVerified` can never flip, so the account
             // can never authenticate against the API.
             const service = buildService();
+            const values = {
+                appName: 'Ever Works',
+                companyOwner: 'Ever Co. LTD',
+                platformWebsite: 'https://ever.works',
+                currentYear: 2026,
+                firstName: 'Ada',
+                confirmationUrl: 'https://app.ever.works/verify?token=abc123',
+                confirmationToken: 'abc123',
+            };
+            // The sentences come from the texts, as MailService hands them over.
+            const written = emailText('signup-confirmation', 'en', values);
 
             await service.sendMail({
                 to: 'newuser@test.example',
-                subject: 'Confirm your Ever Works account',
+                subject: written.subject,
                 template: 'signup-confirmation',
-                context: {
-                    appName: 'Ever Works',
-                    companyOwner: 'Ever Co. LTD',
-                    platformWebsite: 'https://ever.works',
-                    currentYear: 2026,
-                    firstName: 'Ada',
-                    confirmationUrl: 'https://app.ever.works/verify?token=abc123',
-                    confirmationToken: 'abc123',
-                },
+                context: { ...values, text: written.text, lang: written.lang, rtl: written.rtl },
             });
 
             const sent = resend.emails.send.mock.calls[0][0];

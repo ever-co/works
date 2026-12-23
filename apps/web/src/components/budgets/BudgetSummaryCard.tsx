@@ -1,7 +1,8 @@
 'use client';
 
 import { AlertOctagon } from 'lucide-react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
+import { formatMoneyCents } from '@/lib/utils/money';
 import { useDateTimeText } from '@/components/ui/show-datetime';
 import { cn } from '@/lib/utils/cn';
 import type { OwnerBudgetSummary } from '@/lib/api/missions';
@@ -9,17 +10,6 @@ import type { OwnerBudgetSummary } from '@/lib/api/missions';
 export interface BudgetSummaryCardProps {
     summary: OwnerBudgetSummary;
     fallbackEmpty?: boolean;
-}
-
-function formatMoney(cents: number, currency: string): string {
-    try {
-        return new Intl.NumberFormat('en-US', {
-            style: 'currency',
-            currency: currency.toUpperCase(),
-        }).format(cents / 100);
-    } catch {
-        return `$${(cents / 100).toFixed(2)}`;
-    }
 }
 
 /** A budget month starts at 00:00 UTC, which is still the month before in America. */
@@ -31,6 +21,7 @@ const MONTH_AND_YEAR: Intl.DateTimeFormatOptions = {
 
 export function BudgetSummaryCard({ summary }: BudgetSummaryCardProps) {
     const t = useTranslations('dashboard.budgetSummary');
+    const locale = useLocale();
     const dateTimeText = useDateTimeText();
     const hasCap = summary.capCents !== null;
     const percent = summary.percentUsed ?? 0;
@@ -52,7 +43,7 @@ export function BudgetSummaryCard({ summary }: BudgetSummaryCardProps) {
                         {t('currentSpend')}
                     </p>
                     <p className="text-xl font-semibold text-text dark:text-text-dark tabular-nums truncate">
-                        {formatMoney(summary.currentSpendCents, summary.currency)}
+                        {formatMoneyCents(summary.currentSpendCents, summary.currency, locale)}
                     </p>
                 </div>
                 <div className="flex-1 pl-4 min-w-0">
@@ -61,7 +52,7 @@ export function BudgetSummaryCard({ summary }: BudgetSummaryCardProps) {
                     </p>
                     {hasCap ? (
                         <p className="text-xl font-semibold text-text dark:text-text-dark tabular-nums truncate">
-                            {formatMoney(summary.capCents ?? 0, summary.currency)}
+                            {formatMoneyCents(summary.capCents ?? 0, summary.currency, locale)}
                         </p>
                     ) : (
                         <p className="text-sm italic text-text-muted dark:text-text-muted-dark">

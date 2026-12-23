@@ -7,7 +7,8 @@ import { isResolvedMergePolicy } from '@/lib/merge-policy';
 export interface UseMergePolicyResult {
     resolution: ResolvedMergePolicy | null;
     isLoading: boolean;
-    error: string | null;
+    /** The policy could not be read. The card shows its own translated text for it. */
+    hasFailed: boolean;
     /** Re-fetch after a write, so the chain reflects the new owner. */
     refresh: () => void;
 }
@@ -35,7 +36,7 @@ export function useMergePolicy(params: {
     const { workId, agentId, organizationId } = params;
     const [resolution, setResolution] = useState<ResolvedMergePolicy | null>(null);
     const [isLoading, setIsLoading] = useState(false);
-    const [error, setError] = useState<string | null>(null);
+    const [hasFailed, setHasFailed] = useState(false);
     const [nonce, setNonce] = useState(0);
     const generation = useRef(0);
 
@@ -45,7 +46,7 @@ export function useMergePolicy(params: {
         if (!workId && !agentId && !organizationId) {
             setResolution(null);
             setIsLoading(false);
-            setError(null);
+            setHasFailed(false);
             return;
         }
         const current = ++generation.current;
@@ -55,7 +56,7 @@ export function useMergePolicy(params: {
         if (organizationId) search.set('organizationId', organizationId);
 
         setIsLoading(true);
-        setError(null);
+        setHasFailed(false);
         void (async () => {
             try {
                 // eslint-disable-next-line no-restricted-syntax -- EW-790 ok
@@ -65,21 +66,21 @@ export function useMergePolicy(params: {
                 });
                 if (generation.current !== current) return;
                 if (!response.ok) {
-                    setError('Could not load the effective merge policy.');
+                    setHasFailed(true);
                     setResolution(null);
                     return;
                 }
                 const json: unknown = await response.json();
                 if (generation.current !== current) return;
                 if (!isResolvedMergePolicy(json)) {
-                    setError('Could not load the effective merge policy.');
+                    setHasFailed(true);
                     setResolution(null);
                     return;
                 }
                 setResolution(json);
             } catch {
                 if (generation.current !== current) return;
-                setError('Could not load the effective merge policy.');
+                setHasFailed(true);
                 setResolution(null);
             } finally {
                 if (generation.current === current) setIsLoading(false);
@@ -87,5 +88,5 @@ export function useMergePolicy(params: {
         })();
     }, [workId, agentId, organizationId, nonce]);
 
-    return { resolution, isLoading, error, refresh };
+    return { resolution, isLoading, hasFailed, refresh };
 }

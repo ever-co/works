@@ -21,6 +21,8 @@
  * joins a thread when the sender is one of its participants.
  */
 
+import { withoutNulCharacters } from '@ever-works/agent/utils';
+
 /** U+2060 WORD JOINER — invisible, and breaks `@slug` / `[[…]]` parsing. */
 const JOINER = '⁠';
 
@@ -29,10 +31,10 @@ const MAX_BODY_BYTES = 12_000;
 const MAX_SUBJECT_CHARS = 300;
 const MAX_FROM_CHARS = 320;
 
-/** Make untrusted email text inert inside a Task chat post. */
+/** Make untrusted email text inert inside a Task chat post, as the chat stores it. */
 export function defuseEmailText(text: string): string {
     return (
-        text
+        withoutNulCharacters(text)
             .replace(/@/g, `@${JOINER}`)
             .replace(/\[\[/g, `[${JOINER}[`)
             // A forged closing delimiter must not end the untrusted block early.

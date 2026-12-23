@@ -80,6 +80,9 @@ export function latestRunId(runs: readonly AgentRunSession[] | null | undefined)
 function RunRow({ run, isLatest }: { run: AgentRunSession; isLatest: boolean }) {
     // Slice AU (review): the parked chip reuses the run controls' own strings.
     const t = useTranslations('dashboard.tasksPage.detail.runControls');
+    const tHistory = useTranslations('dashboard.tasksPage.runHistory');
+    const tChip = useTranslations('dashboard.tasksPage.runChip');
+    const tGate = useTranslations('dashboard.tasksPage.gateChip');
     const dateTimeText = useDateTimeText();
     const unitText = useDurationUnitText();
     const tokens = formatTokens(run.totalTokens);
@@ -99,7 +102,7 @@ function RunRow({ run, isLatest }: { run: AgentRunSession; isLatest: boolean }) 
                         STATUS_TONES[run.status],
                     )}
                 >
-                    {run.status}
+                    {tChip(run.status)}
                 </span>
                 {/* Self-build slice AU — a run PARKED on the owner: finished
                     (so its status chip reads "completed") but waiting for an
@@ -130,7 +133,9 @@ function RunRow({ run, isLatest }: { run: AgentRunSession; isLatest: boolean }) 
                 <span className="text-[10px] text-text-muted">{dateTimeText(started)}</span>
                 {duration && <span className="text-[10px] text-text-muted">{duration}</span>}
                 {tokens && (
-                    <span className="text-[10px] font-mono text-text-muted">{tokens} tok</span>
+                    <span className="text-[10px] font-mono text-text-muted">
+                        {tChip('tokens', { count: tokens })}
+                    </span>
                 )}
                 {run.changedFilesCount != null && (
                     <span className="text-[10px] font-mono text-text-muted">
@@ -139,7 +144,7 @@ function RunRow({ run, isLatest }: { run: AgentRunSession; isLatest: boolean }) 
                 )}
                 {run.gateStatus && (
                     <span className="text-[10px] font-mono text-text-muted">
-                        gate: {run.gateStatus}
+                        {tGate(run.gateStatus)}
                     </span>
                 )}
             </div>
@@ -165,7 +170,7 @@ function RunRow({ run, isLatest }: { run: AgentRunSession; isLatest: boolean }) 
                         className="inline-flex items-center gap-1 text-[11px] text-primary hover:underline shrink-0"
                     >
                         <ScrollText className="w-3 h-3" />
-                        View logs
+                        {tHistory('viewLogs')}
                     </Link>
                 </div>
             )}
@@ -186,6 +191,7 @@ function RunRow({ run, isLatest }: { run: AgentRunSession; isLatest: boolean }) 
 const RUNS_PER_PAGE = 7;
 
 export function TaskRunsHistory({ runs }: { runs: AgentRunSession[] }) {
+    const t = useTranslations('dashboard.tasksPage.runHistory');
     const [page, setPage] = useState(0);
 
     const total = runs?.length ?? 0;
@@ -226,7 +232,7 @@ export function TaskRunsHistory({ runs }: { runs: AgentRunSession[] }) {
             data-testid="task-runs-history"
         >
             <div className="flex items-center justify-between gap-3 mb-2">
-                <h2 className="text-sm font-medium text-text dark:text-text-dark">Runs</h2>
+                <h2 className="text-sm font-medium text-text dark:text-text-dark">{t('title')}</h2>
                 <span className="text-[10px] text-text-muted" data-testid="task-runs-history-count">
                     {runs.length}
                 </span>
@@ -250,7 +256,7 @@ export function TaskRunsHistory({ runs }: { runs: AgentRunSession[] }) {
             {tabbed && (
                 <div
                     role="tablist"
-                    aria-label="Run history pages"
+                    aria-label={t('pages')}
                     onKeyDown={onTabKeyDown}
                     data-testid="task-runs-history-tabs"
                     className="flex flex-wrap items-center justify-end gap-1 mt-3 pt-3 border-t border-border/40 dark:border-border-dark/40"
@@ -268,7 +274,7 @@ export function TaskRunsHistory({ runs }: { runs: AgentRunSession[] }) {
                                 aria-selected={selected}
                                 aria-controls="task-runs-history-panel"
                                 tabIndex={selected ? 0 : -1}
-                                title={`Runs ${from}–${to}`}
+                                title={t('range', { from, to })}
                                 onClick={() => setPage(index)}
                                 data-testid="task-runs-history-tab"
                                 className={cn(

@@ -210,7 +210,7 @@
         },
         "register": {
             "title": "创建您的帐户",
-            "subtitle": "今天开始构建精彩的作品",
+            "subtitle": "今天开始构建精彩的 Works",
             "form": {
                 "name": {
                     "label": "全名",
@@ -1447,7 +1447,8 @@
                 "ideas": "想法",
                 "works": "Works",
                 "sites": "网站"
-            }
+            },
+            "add": "添加"
         },
         "missionsPage": {
             "title": "使命",
@@ -1540,7 +1541,8 @@
                 "apply": "应用",
                 "reset": "重置",
                 "status": "状态"
-            }
+            },
+            "loadFailed": "无法加载使命。"
         },
         "memoryPage": {
             "files": {
@@ -1668,7 +1670,8 @@
                 "open": "进行中",
                 "subtitle": "智能体从运行中记住的内容 — 与上传的文档相互独立。",
                 "title": "智能体记忆",
-                "unavailable": "未启用智能体记忆提供程序。"
+                "unavailable": "未启用智能体记忆提供程序。",
+                "unavailableHint": "如需使用，请在“{plugins}”页面启用一个智能体记忆插件。"
             },
             "review": {
                 "accept": "接受",
@@ -2830,6 +2833,15 @@
             "scopedSection": {
                 "addExisting": "添加已有",
                 "newTask": "新任务",
+                "doneOfTotal": "<pair><strong>{done}</strong> / {total}</pair> 已完成",
+                "openCount": "{count, plural, other {# 个未完成的任务}}",
+                "noneYet": "还没有任务",
+                "allComplete": "所有任务已完成",
+                "scopes": {
+                    "workId": "在此 Work 中",
+                    "missionId": "在此使命中",
+                    "ideaId": "在此想法中"
+                },
                 "assignTitle": "添加已有任务",
                 "assignSubtitle": "从积压任务中选择一个任务，而不是再创建一个。",
                 "assignSearchPlaceholder": "搜索任务…",
@@ -2852,7 +2864,14 @@
                 "confirmBody": "{title} 将从此列表中移除。任务本身会保留，之后可以重新添加。",
                 "confirmCancel": "取消",
                 "confirmSubmit": "移除",
-                "confirmPending": "正在移除…"
+                "confirmPending": "正在移除…",
+                "columns": {
+                    "slug": "Slug",
+                    "title": "标题",
+                    "status": "状态",
+                    "priority": "优先级",
+                    "updated": "更新时间"
+                }
             },
             "list": {
                 "newTask": "新任务",
@@ -2995,7 +3014,7 @@
                     "parkedHint": "此运行已挂起。恢复后将继续同一会话，也可以附带一条新指令。",
                     "waitingForAnswer": "代理暂停了此运行，并向您提出了一个问题。",
                     "answerInInbox": "在收件箱中回答",
-                    "parkedHintQuestion": "Answer the question in the Inbox to continue on the same branch. Archive the question there if you want to drop this run.",
+                    "parkedHintQuestion": "在此任务的对话或收件箱中回答问题，即可在同一分支上继续。如果要放弃此运行，请在收件箱中归档该问题。",
                     "steerPlaceholder": "向正在运行的代理发送消息…",
                     "resumePlaceholder": "恢复时附带的指令（可选）…",
                     "steer": "引导",
@@ -3274,7 +3293,38 @@
                 "section": "活动",
                 "empty": "此任务尚无活动记录。",
                 "viewRuns": "查看运行记录",
-                "truncated": "显示 {shown} 条，共 {total} 条"
+                "truncated": "显示 {shown} 条，共 {total} 条",
+                "rows": {
+                    "created": "已创建",
+                    "deleted": "已删除",
+                    "edited": "已编辑",
+                    "changed": "已更改：{fields}",
+                    "fields": {
+                        "title": "标题",
+                        "description": "描述",
+                        "priority": "优先级",
+                        "labels": "标签",
+                        "parentTaskId": "父任务",
+                        "requireAllApprovers": "审批规则",
+                        "estimateMinutes": "预估",
+                        "dueAt": "截止日期",
+                        "startAt": "开始日期"
+                    },
+                    "scheduled": "已计划在 {time} 运行",
+                    "unscheduled": "已移除计划的运行",
+                    "moved": "已从{from}移到{to}",
+                    "runStarted": "已用智能体开始运行",
+                    "runWaiting": "用智能体运行正在等待开始",
+                    "runNotStarted": "未能用智能体开始运行",
+                    "assigneeAdded": "已添加负责人",
+                    "assigneeRemoved": "已移除负责人",
+                    "blockerAdded": "被另一个任务阻塞",
+                    "blockerRemoved": "不再被另一个任务阻塞",
+                    "instanceCreated": "已立即开始一次重复",
+                    "commented": "已添加评论",
+                    "line": "<task>{name}</task>：{what}",
+                    "unnamedTask": "一个任务"
+                }
             },
             "templates": {
                 "workflowsSection": "我的工作流",
@@ -3435,7 +3485,20 @@
                 "pickAgent": "请选择由哪个代理运行此任务。",
                 "alreadyInFlight": "此代理已有一次运行正在进行。",
                 "runFailed": "运行失败。",
-                "refusedFallback": "运行未启动。"
+                "refusedFallback": "运行未启动。",
+                "refusals": {
+                    "jobRuntimeNotConfigured": "运行未启动：此安装未配置后台作业运行时。请先完成配置，然后重新运行此任务。",
+                    "agentNotFound": "运行未启动：找不到此智能体。请选择其他智能体。",
+                    "appChangesPaused": "运营方已暂停对应用的更改。您的任务和历史记录会保留；更改恢复后请重试。",
+                    "noCommitPermission": "此智能体无法提交代码，而对应用的更改始终通过分支进行。",
+                    "noIsolatedRuntime": "此应用的代码只能在您的某台机器上或隔离的沙盒中运行，而目前两者都未设置。",
+                    "noEligibleMachine": "您的机器目前都无法处理此应用更改：没有一台具备所需条件。请设置一台机器，或在隔离的沙盒中运行此任务。",
+                    "missionAgentCannotOpenPullRequests": "此任务属于一个使命，其 Work 是一个代码仓库。只有能够提交代码并创建拉取请求的智能体才能运行它。",
+                    "missionTaskIsolationOff": "此任务属于一个使命，其 Work 是一个代码仓库。只有在该 Work 的任务隔离开启时才会运行。",
+                    "missionAgentsMayMerge": "此 Work 的合并策略允许智能体合并自己的拉取请求，而该使命不允许这样做，因此不会启动其任务。",
+                    "missionWorkUnreadable": "无法读取此任务的 Work，因此未启动任何内容。请重试。",
+                    "containmentDowngrade": "此机器在没有隔离主目录的情况下运行应用更改。请允许一次，或在隔离的沙盒中运行此任务。"
+                }
             },
             "deliveryPosts": {
                 "runStarted": "运行已启动。",
@@ -3464,7 +3527,53 @@
                 "answerRecorded": "已记录为您对该问题的回答，但未送达任何运行。请恢复运行以继续。",
                 "answerRoutingFailed": "已保存，但无法作为问题的回答发送给运行。请在收件箱中查看该问题，如果仍未解决，请在那里回答。",
                 "answerTooLong": "已保存，但未作为问题的回答发送：内容超过 {limit} 个字符。请缩短后重新发送，或在收件箱中回答。"
-            }
+            },
+            "changesSheet": {
+                "title": "变更",
+                "files": "{count, plural, one {1 个文件} other {# 个文件}}",
+                "label": "任务变更",
+                "loading": "正在加载差异…",
+                "patchOmitted": "补丁已省略：响应已达到大小上限。",
+                "cappedLink": "此预览内容有限。<link>在拉取请求中打开完整差异</link>。",
+                "capped": "此预览内容有限。如需查看完整差异，请在 Git 提供商处打开该分支。",
+                "empty": "此分支上还没有文件变更。",
+                "errors": {
+                    "notFound": "此任务还没有可供比较的分支或拉取请求。",
+                    "providerUnavailable": "已连接的 Git 提供商无法提供差异。请连接支持此功能的提供商，或直接打开拉取请求。",
+                    "failed": "无法加载差异。请稍后重试。"
+                }
+            },
+            "runHistory": {
+                "title": "运行记录",
+                "pages": "运行记录的页面",
+                "range": "运行 {from}–{to}",
+                "viewLogs": "查看日志"
+            },
+            "prPill": {
+                "title": "拉取请求 #{number}：{state}",
+                "notFoundLong": "在 Git 提供商处未找到（已删除，或此连接已无法查看）",
+                "blocked": "已被 App Work 的变更保护拦截，请勿按现状合并",
+                "states": {
+                    "open": "已打开",
+                    "draft": "草稿",
+                    "merged": "已合并",
+                    "closed": "已关闭",
+                    "notFound": "未找到"
+                },
+                "refused": "已拒绝",
+                "checks": {
+                    "passing": "检查已通过",
+                    "failing": "检查未通过",
+                    "pending": "检查进行中",
+                    "unknown": "没有检查结果"
+                },
+                "failingChecks": "未通过：{names}"
+            },
+            "templatesPage": {
+                "title": "任务模板",
+                "description": "现成的任务模板（缺陷分类、每周回顾、发布清单），状态、标签和子任务均已设置好。"
+            },
+            "taskTitle": "任务"
         },
         "skillsPage": {
             "title": "技能",
@@ -3550,7 +3659,19 @@
                         "config": "配置文件",
                         "asset": "素材"
                     }
-                }
+                },
+                "danger": {
+                    "title": "危险区域",
+                    "cancel": "取消",
+                    "body": "删除技能后无法恢复。其绑定会自动一并删除。",
+                    "confirm": "确认删除",
+                    "delete": "删除此技能",
+                    "failed": "删除失败"
+                },
+                "saveFailed": "保存失败",
+                "targetRequired": "请先选择目标对象。",
+                "bindFailed": "绑定失败",
+                "unbindFailed": "解除绑定失败"
             },
             "tabs": {
                 "label": "技能分区",
@@ -3740,6 +3861,12 @@
                 "provenanceCatalogLong": "以“{slug}”从目录安装，版本 {version}。",
                 "provenanceCapturedLong": "根据一次运行起草。",
                 "openRun": "打开该运行"
+            },
+            "skillTitle": "技能",
+            "slashCommands": "技能斜杠命令",
+            "templatesPage": {
+                "title": "技能模板",
+                "description": "可重复使用的技能内容（约定、参考资料、风格指南），你的智能体可以通过绑定来引入。"
             }
         },
         "templatesPage": {
@@ -4072,7 +4199,8 @@
                 "description": "完整复刻：复制元数据和未忽略的想法（设为待定）。Works 不会被复制，仍关联在源使命上。",
                 "titleLabel": "新使命的标题（可选）",
                 "cancel": "取消",
-                "confirm": "复制使命"
+                "confirm": "复制使命",
+                "copyOf": "{title} 的副本"
             },
             "completeDialog": {
                 "title": "完成此使命",
@@ -4116,7 +4244,8 @@
                     "tasks-filed": "已在该使命的 App Works 或 Repository Works 上录入任务。",
                     "no-tasks": "该使命的 App Works 或 Repository Works 上没有可录入的新内容。",
                     "spawned-and-tasks-filed": "已生成新的创意，并在该使命的 App Works 或 Repository Works 上录入任务。"
-                }
+                },
+                "runNowStatus": "立即运行：{status}"
             },
             "goals": {
                 "title": "目标",
@@ -4185,6 +4314,13 @@
                 "neverRan": "从未运行",
                 "viaStandingTasks": "{name} 上的定期任务",
                 "viaStandingTasksUnnamed": "已关联 Work 上的定期任务"
+            },
+            "agentsTab": {
+                "title": "智能体",
+                "newAgent": "新智能体",
+                "pageTitle": "智能体：使命",
+                "subtitle": "属于此使命的智能体。",
+                "empty": "此使命还没有智能体。"
             }
         },
         "ideasPage": {
@@ -4406,11 +4542,12 @@
                     "deleted": "想法已删除",
                     "actionError": "操作未完成，请重试。"
                 }
-            }
+            },
+            "loadFailed": "无法加载想法。"
         },
         "header": {
             "welcome": "欢迎回来，{username}！",
-            "subtitle": "管理您的 AI 驱动作品并跟踪其性能",
+            "subtitle": "管理您的 AI 驱动 Works 并跟踪其性能",
             "onboarding": {
                 "badge": "入门 {currentStep}/{totalSteps}",
                 "dismiss": "隐藏入门快捷方式"
@@ -4446,12 +4583,12 @@
                     "title": "快速提示",
                     "tip1": "通过点击仪表板上的“创建 Work”按钮创建您的第一个 Work。",
                     "tip2": "使用 AI 生成器自动用相关项目填充您的 Work。",
-                    "tip3": "连接您的 GitHub 帐户，以将作品作为仓库同步和部署。",
+                    "tip3": "连接您的 GitHub 帐户，以将 Works 作为仓库同步和部署。",
                     "tip4": "随时按 ? 键即可重新打开此“帮助与资源”面板。"
                 },
                 "shortcuts": {
                     "title": "键盘快捷键",
-                    "search": "搜索作品",
+                    "search": "搜索 Works",
                     "newWork": "创建新 Work",
                     "help": "打开帮助",
                     "hint": "在 Mac 上使用 Cmd，在 Windows/Linux 上使用 Ctrl",
@@ -4482,7 +4619,7 @@
                     "a1s2": "AI 研究资料，并起草条目、分类和标签。",
                     "a1s3": "查看后，在发布前随意编辑或重新生成。",
                     "q2": "如何连接 GitHub？",
-                    "a2": "连接后即可将 works 作为仓库同步和部署:",
+                    "a2": "连接后即可将您的 Works 作为仓库同步和部署:",
                     "a2s1": "打开 设置 → 集成，在 GitHub 处点击连接。",
                     "a2s2": "授权 Ever Works，并选择账户或组织。",
                     "a2s3": "在 Work 中选择要同步或部署的仓库。",
@@ -4594,7 +4731,7 @@
         },
         "activity": {
             "title": "活动日志",
-            "subtitle": "跟踪您的作品中的所有操作",
+            "subtitle": "跟踪您的 Works 中的所有操作",
             "viewToggle": {
                 "log": "日志",
                 "schedules": "计划任务",
@@ -4897,7 +5034,7 @@
             },
             "kanban": {
                 "empty": "此处无活动",
-                "noWork": "无工作",
+                "noWork": "无 Work",
                 "loadMore": "加载更多 {count} 项",
                 "columns": {
                     "pending": "待处理",
@@ -5054,7 +5191,7 @@
         },
         "works": {
             "title": "Works",
-            "subtitle": "管理和组织您的 AI 驱动作品",
+            "subtitle": "管理和组织您的 AI 驱动 Works",
             "summary": {
                 "totalWorks": "Works 总数",
                 "generating": "正在生成",
@@ -5062,20 +5199,20 @@
             },
             "recent": "Works",
             "viewAll": "查看全部 ({count})",
-            "search": "搜索作品...",
+            "search": "搜索 Works...",
             "create": "创建 Work",
-            "showing": "显示 {total} 个作品中的 {current} 个",
-            "searchFailed": "搜索作品失败。请重试。",
+            "showing": "显示 {total} 个 Works 中的 {current} 个",
+            "searchFailed": "搜索 Works 失败。请重试。",
             "pagination": {
                 "previous": "上一页",
                 "next": "下一页"
             },
             "empty": {
-                "title": "尚无作品",
+                "title": "尚无 Works",
                 "description": "创建您的第一个 AI 驱动 Work，开始组织和展示您的内容。",
                 "action": "创建您的第一个 Work",
                 "notFound": {
-                    "title": "未找到作品",
+                    "title": "未找到 Works",
                     "withSearch": "尝试调整搜索词",
                     "withoutSearch": "创建您的第一个 AI 驱动 Work 以开始使用"
                 }
@@ -5087,7 +5224,7 @@
             "kanban": {
                 "items": "{count} 个项目",
                 "noDescription": "暂无描述",
-                "empty": "此处无工作",
+                "empty": "此处没有 Works",
                 "loadMore": "加载更多 {count} 项",
                 "columns": {
                     "not_started": "未开始",
@@ -5291,7 +5428,7 @@
             },
             "data": {
                 "exportTitle": "导出数据",
-                "exportDescription": "以 JSON 文件形式下载您的帐户数据，包括作品、插件设置和个人资料信息。",
+                "exportDescription": "以 JSON 文件形式下载您的帐户数据，包括 Works、插件设置和个人资料信息。",
                 "includeSecrets": "包含机密设置（API 密钥、令牌）—以掩码值导出",
                 "secretsWarning": "机密设置将以掩码值导出。导入前，您需要手动用真实凭据替换它们。",
                 "sections": {
@@ -5308,7 +5445,7 @@
                 "exportSuccess": "数据导出成功",
                 "exportError": "导出数据失败",
                 "importTitle": "导入数据",
-                "importDescription": "从以前导出的 JSON 文件导入数据。您可以解决具有匹配 slug 的作品冲突。",
+                "importDescription": "从以前导出的 JSON 文件导入数据。您可以解决具有匹配 slug 的 Works 冲突。",
                 "importButton": "导入数据",
                 "syncTitle": "GitHub 同步",
                 "syncDescription": "将您的帐户配置同步到私有 GitHub 存储库，用于备份和实例间迁移。",
@@ -5347,6 +5484,12 @@
                     "worksUpdated": "Works 已更新",
                     "worksSkipped": "Works 已跳过",
                     "pluginsImported": "插件已导入",
+                    "agentsImported": "代理已导入",
+                    "agentsSkipped": "代理已跳过",
+                    "skillsImported": "技能已导入",
+                    "skillsSkipped": "技能已跳过",
+                    "tasksImported": "任务已导入",
+                    "tasksSkipped": "任务已跳过",
                     "warnings": "警告",
                     "errors": "错误"
                 },
@@ -5385,10 +5528,31 @@
                 "content-extractor": "内容提取器",
                 "data-source": "数据源",
                 "git-provider": "Git 提供商",
-                "pipeline": "管道"
+                "pipeline": "管道",
+                "form": "表单",
+                "integration": "集成",
+                "utility": "实用工具",
+                "theme": "主题",
+                "storage": "存储",
+                "database": "数据库",
+                "email-provider": "邮件提供商",
+                "notification-channel": "通知渠道",
+                "connector": "连接器",
+                "vector-store": "向量存储",
+                "dns": "DNS 提供商",
+                "secret-store-resolver": "密钥存储",
+                "job-runtime": "作业运行时",
+                "memory": "记忆框架",
+                "rag": "RAG 管道",
+                "metrics": "指标",
+                "app-dependency": "应用依赖",
+                "build": "构建",
+                "identity": "身份提供商",
+                "machine-provider": "机器提供商"
             },
             "plugins": {
                 "configure": "配置",
+                "configureCategory": "配置{category}",
                 "noPluginsInCategory": "此类别中没有插件",
                 "requiredSettingsMissing": "必需设置未配置",
                 "backToCategory": "返回 {category}",
@@ -5534,8 +5698,8 @@
                 "subtitle": "连接您的外部帐户以增强功能",
                 "github": {
                     "name": "GitHub",
-                    "connected": "使用 GitHub 存储库创建和管理作品",
-                    "disconnected": "连接以从存储库创建作品",
+                    "connected": "使用 GitHub 存储库创建和管理 Works",
+                    "disconnected": "连接以从存储库创建 Works",
                     "scopes": "权限范围",
                     "organizations": "已连接组织",
                     "organizationsHint": "使用重新连接授予对其他组织的访问权限",
@@ -5640,6 +5804,7 @@
                     },
                     "rotate": {
                         "action": "轮换",
+                        "actionFor": "轮换 {name}",
                         "title": "轮换集成密钥",
                         "description": "新密钥将替换 \"{name}\" 的当前密钥。当前密钥在宽限期内仍可使用，因此您可以在不中断服务的情况下更新其他系统。",
                         "graceLabel": "宽限期",
@@ -5659,7 +5824,8 @@
                         "title": "撤销集成密钥",
                         "description": "撤销 \"{name}\"？所有使用它的系统将立即断开连接。此操作无法撤销。",
                         "cancel": "取消",
-                        "confirm": "撤销"
+                        "confirm": "撤销",
+                        "confirmFor": "撤销 {name}"
                     },
                     "messages": {
                         "nameRequired": "请输入密钥的名称",
@@ -5747,7 +5913,7 @@
                     "maxWorks": "最多 {count} 个 Work",
                     "cadences": "{count} 种调度节奏",
                     "dailyFreeCredits": "每日 {amount} 免费积分",
-                    "payAsYouGo": "Pay-as-you-go from your credits balance",
+                    "payAsYouGo": "用量从您的积分余额中扣费",
                     "seatsIncluded": "包含 {count} 名成员（员工和 AI 智能体）",
                     "trial": "首次订阅可免费试用 {days} 天（试用期间享受 Free 套餐额度）",
                     "current": "当前套餐",
@@ -6367,7 +6533,13 @@
                     "secretRefPlaceholder": "tenant-job-runtime:42a1b8de:trigger:v3",
                     "jsonLabel": "凭据 JSON（仅供参考）",
                     "jsonPlaceholder": "{\n    \"token\": \"...\"\n}",
-                    "jsonHelper": "按提供商区分、基于 schema 的表单将在后续子故事中推出。目前请粘贴 providers.md 中的 JSON 结构，作为自由格式的参考。"
+                    "jsonHelper": "按提供商区分、基于 schema 的表单将在后续子故事中推出。目前请粘贴 providers.md 中的 JSON 结构，作为自由格式的参考。",
+                    "noTenantCredentialsTitle": "没有租户提供的凭据",
+                    "noTenantCredentialsDescription": "此提供商只由运维人员配置，不接受租户的凭据。",
+                    "noSchema": "提供商 <code>{provider}</code> 没有已知的凭据字段。可能只有运维人员能配置它。",
+                    "required": "必填",
+                    "revealSecret": "显示密钥",
+                    "hideSecret": "隐藏密钥"
                 },
                 "trigger": {
                     "banner": {
@@ -6384,6 +6556,53 @@
                         "projectRefHelper": "Trigger.dev 项目引用（例如 proj_abc123）。BYO / 覆盖模式下必填。",
                         "apiUrlLabel": "API URL（仅限自托管）",
                         "apiUrlHelper": "为自托管实例覆盖 Trigger.dev API 端点。留空则使用 https://api.trigger.dev。"
+                    }
+                },
+                "bullmq": {
+                    "fields": {
+                        "redisUrlLabel": "Redis URL",
+                        "redisUrlHelper": "BullMQ 的 Redis 连接字符串。BYO / 覆盖模式下必填。",
+                        "queuePrefixLabel": "队列前缀",
+                        "queuePrefixHelper": "用于隔离此租户队列的 Redis 键前缀。留空则使用根据租户生成的默认值。"
+                    }
+                },
+                "pgboss": {
+                    "fields": {
+                        "connectionStringLabel": "Postgres 连接字符串",
+                        "connectionStringHelper": "pg-boss 的连接字符串。BYO / 覆盖模式下必填。",
+                        "schemaLabel": "pg-boss 模式",
+                        "schemaHelper": "用于隔离此租户队列的 Postgres 模式。留空则使用实例的默认模式。"
+                    }
+                },
+                "temporal": {
+                    "fields": {
+                        "namespaceLabel": "Temporal namespace",
+                        "namespaceHelper": "此租户在 Temporal 中的 namespace，每个租户各有一个。",
+                        "addressLabel": "Temporal 地址",
+                        "addressHelper": "租户 Temporal 集群的 gRPC 端点。",
+                        "tlsCertLabel": "TLS 客户端证书（PEM）",
+                        "tlsCertHelper": "连接租户集群所用的 mTLS 客户端证书。请粘贴完整的 PEM 块。",
+                        "tlsKeyLabel": "TLS 客户端私钥（PEM）",
+                        "tlsKeyHelper": "与上方证书配对的 mTLS 客户端私钥。"
+                    }
+                },
+                "inngest": {
+                    "fields": {
+                        "eventKeyLabel": "Inngest event key",
+                        "eventKeyHelper": "向租户的 Inngest 项目发布事件。仅适用于托管版 Inngest。",
+                        "signingKeyLabel": "Inngest signing key",
+                        "signingKeyHelper": "验证 Inngest 发来的 webhook 请求。仅适用于托管版 Inngest。"
+                    }
+                },
+                "node": {
+                    "providerName": "Fleet 节点",
+                    "fields": {
+                        "apiUrlLabel": "平台 API URL",
+                        "apiUrlHelper": "节点获取工作的地址，例如 https://api.ever.works。节点只向外连接，不会在机器上打开任何端口。",
+                        "leaseTtlSecondsLabel": "租约时长（秒）",
+                        "leaseTtlSecondsHelper": "节点持有一个作业、必须续约之前的时长。节点在作业中途停止时，作业会在这段时间后重新分配。",
+                        "requiredCapabilitiesLabel": "必需的能力标签",
+                        "requiredCapabilitiesHelper": "节点承接此工作必须具备的标签，用逗号分隔，例如 workspace,git。留空则允许任何已注册的节点。"
                     }
                 },
                 "actions": {
@@ -7364,8 +7583,8 @@
             "views": "{count} 次查看",
             "updated": "更新于 {date}",
             "viewAction": "查看 →",
-            "openingTitle": "正在打开作品",
-            "openingMessage": "正在准备您的工作。详情即将打开。请留在此页面。",
+            "openingTitle": "正在打开 Work",
+            "openingMessage": "正在准备您的 Work。详情即将打开。请留在此页面。",
             "statusPopup": {
                 "errorTitle": "生成失败",
                 "warningsTitle": "已完成，但有警告",
@@ -7628,7 +7847,7 @@
                     },
                     "ownerClaim": {
                         "label": "所有者（认领）",
-                        "description": "接受后转移作品的所有权。",
+                        "description": "接受后转移 Work 的所有权。",
                         "usernameLabel": "提供商用户名（例如 GitHub 登录名）",
                         "usernamePlaceholder": "example-user",
                         "emailLabel": "电子邮件地址（可选）",
@@ -8120,6 +8339,18 @@
                         "network": "请检查已部署站点的 URL 和网络可达性。",
                         "parse_error": "请重新部署目录站点，使其返回预期的活动数据。"
                     }
+                },
+                "sync": {
+                    "success": "同步完成",
+                    "skipped": "同步已跳过",
+                    "failed": "同步失败",
+                    "source": {
+                        "webhook": "Webhook",
+                        "poll": "定期检查",
+                        "manual": "手动"
+                    },
+                    "files": "{count, plural, other {# 个文件}}",
+                    "reason": "原因：<code>{reason}</code>"
                 },
                 "entry": {
                     "itemsSummary": "{added, plural, =0 {} other {新增 # 个}} {updated, plural, =0 {} other {更新 # 个}}"
@@ -9799,8 +10030,8 @@
                         "lastUpdated": "最后更新",
                         "lastChecked": "最后检查",
                         "lastError": "最后错误",
-                        "inheritedState": "此工作正在继承您当前的默认模板。",
-                        "explicitState": "此工作已固定到显式模板选择。",
+                        "inheritedState": "此 Work 正在继承您当前的默认模板。",
+                        "explicitState": "此 Work 已固定到显式模板选择。",
                         "originStandard": "标准",
                         "originForked": "派生",
                         "originCustomUrl": "自定义 URL",
@@ -11463,6 +11694,7 @@
                     "tooShort": "至少需要 {min} 个字符。",
                     "tooLong": "最多 {max} 个字符。",
                     "patternMismatch": "不符合此应用要求的格式。",
+                    "patternUnsupported": "此应用要求的格式无法用于检查该值。请在应用规范中简化该格式。",
                     "generatedValueUseRotate": "此值为自动生成。请通过轮换来替换它。",
                     "neverRotateNotAcknowledged": "此应用声明此值绝不能更改。轮换前请确认您已了解这一点。",
                     "rotateConfirmationMismatch": "您输入的名称与此值的名称不匹配。",
@@ -12197,7 +12429,7 @@
             "connection": {
                 "alert": {
                     "title": "{provider} 未连接",
-                    "subtitle": "连接您的 {provider} 帐户以创建作品",
+                    "subtitle": "连接您的 {provider} 帐户以创建 Works",
                     "connectButton": "连接 {provider}",
                     "connectingButton": "连接中..."
                 }
@@ -12209,6 +12441,7 @@
                 "connected": "已连接",
                 "connecting": "连接中...",
                 "connect": "连接",
+                "connectProvider": "连接 {provider}",
                 "connectError": "连接失败",
                 "managed": {
                     "title": "Ever Works Git",
@@ -12217,7 +12450,7 @@
             },
             "settings": {
                 "title": "Git 提供商连接",
-                "subtitle": "连接您的 git 提供商帐户以导入仓库、创建作品和管理您的项目。",
+                "subtitle": "连接您的 git 提供商帐户以导入仓库、创建 Works 和管理您的项目。",
                 "connectedCount": "{count, plural, =0 {没有提供商已连接} =1 {1 个提供商已连接} other {# 个提供商已连接}}",
                 "noProvidersConnected": "没有提供商已连接",
                 "canImport": "您可以导入和管理仓库",
@@ -12248,7 +12481,7 @@
                 "subtitle": "在插件设置中配置部署提供商",
                 "connected": "已连接",
                 "notConnected": "未连接",
-                "connectedMessage": "您的部署提供商已配置。您现在可以部署作品。",
+                "connectedMessage": "您的部署提供商已配置。您现在可以部署 Works。",
                 "disconnect": "断开连接",
                 "disconnecting": "移除中...",
                 "apiTokenLabel": "API 令牌",
@@ -12286,15 +12519,15 @@
                 "title": "电子邮件通知",
                 "workUpdates": {
                     "label": "Work 更新",
-                    "description": "接收作品重要更新的通知"
+                    "description": "接收 Works 重要更新的通知"
                 },
                 "newItems": {
                     "label": "新项目",
-                    "description": "当作品中添加新项目时接收通知"
+                    "description": "当 Works 中添加新项目时接收通知"
                 },
                 "weeklyDigest": {
                     "label": "每周摘要",
-                    "description": "接收作品活动的每周摘要"
+                    "description": "接收 Works 活动的每周摘要"
                 },
                 "marketing": {
                     "label": "营销与促销",
@@ -12309,7 +12542,7 @@
                 },
                 "comments": {
                     "label": "评论",
-                    "description": "接收作品评论的通知"
+                    "description": "接收 Works 评论的通知"
                 },
                 "mentions": {
                     "label": "@提及",
@@ -12783,7 +13016,7 @@
             "subtitle": "不可逆的破坏性操作",
             "export": {
                 "title": "导出您的数据",
-                "subtitle": "下载您的所有作品、项目和设置",
+                "subtitle": "下载您的所有 Works、项目和设置",
                 "action": "导出数据（即将推出）"
             },
             "delete": {
@@ -12793,7 +13026,7 @@
                 "confirmTitle": "⚠️ 这将永久删除：",
                 "confirmItems": [
                     "您的帐户和个人资料",
-                    "您的所有作品",
+                    "您的所有 Works",
                     "所有 Work 项目和数据",
                     "API 密钥和集成",
                     "所有相关网站"
@@ -12818,7 +13051,7 @@
         "aiChat": {
             "title": "Ever SI",
             "panelTitle": "Ever SI",
-            "subtitle": "使用自然语言创建作品",
+            "subtitle": "使用自然语言创建 Works",
             "welcomeTitle": "Ever SI",
             "welcomeSubtitle": "可以询问如何创建 Works、生成内容或整理你的数据。",
             "disclosure": "你正在与 Ever 的 SI 助手聊天。它可能会出错。我们会保留此对话，直到你将其删除。",
@@ -12826,7 +13059,7 @@
             "welcomeMessage": "嗨！我可以使用自然语言帮助您创建 Works。例如询问“为 AI 工具创建一个 Work”或描述您的需求。",
             "capabilities": {
                 "workCreation": "Work 创建",
-                "workCreationDesc": "从自然语言描述构建作品",
+                "workCreationDesc": "从自然语言描述构建 Works",
                 "webResearch": "网络研究",
                 "webResearchDesc": "在整个网络上搜索和收集数据",
                 "contentGeneration": "内容生成",
@@ -12861,34 +13094,34 @@
             "selectProvider": "提供商",
             "notConfigured": "未配置",
             "gitNotConnected": "Git 提供商未连接",
-            "gitNotConnectedDesc": "连接您的 Git 提供商以创建和管理作品。",
+            "gitNotConnectedDesc": "连接您的 Git 提供商以创建和管理 Works。",
             "connectGithub": "连接 GitHub",
             "gitConnectedAs": "通过 {provider} 以 {username} 身份连接",
             "deployNotConfigured": "部署提供商未配置",
-            "deployNotConfiguredDesc": "配置部署提供商以发布您的作品网站。",
+            "deployNotConfiguredDesc": "配置部署提供商以发布您的 Works 网站。",
             "configureDeployProvider": "配置部署提供商",
             "deployConfigured": "部署提供商已配置 ({provider})",
             "opened": "已打开",
             "toolLabels": {
-                "listWorks": "正在获取作品",
-                "getWorkDetails": "正在加载作品",
+                "listWorks": "正在获取 Works",
+                "getWorkDetails": "正在加载 Work",
                 "getStats": "正在加载统计",
                 "getWorkItemsSummary": "正在加载项目摘要",
                 "getWorkConfig": "正在加载配置",
                 "getGenerationHistory": "正在加载历史",
                 "getScheduleStatus": "正在检查计划",
-                "syncWork": "正在同步作品",
+                "syncWork": "正在同步 Work",
                 "checkGitConnection": "正在检查 Git",
                 "checkDeployConnection": "正在检查部署连接",
                 "listGitProviders": "正在检查提供商",
                 "listAvailablePipelines": "正在加载流水线",
-                "createWorkManual": "正在创建作品",
-                "createWorkWithAI": "正在用 AI 创建作品",
-                "importWork": "正在导入作品",
+                "createWorkManual": "正在创建 Work",
+                "createWorkWithAI": "正在用 AI 创建 Work",
+                "importWork": "正在导入 Work",
                 "analyzeImportSource": "正在分析仓库",
                 "inspectAppSource": "正在检查仓库",
-                "updateWork": "正在更新作品",
-                "deleteWork": "正在删除作品",
+                "updateWork": "正在更新 Work",
+                "deleteWork": "正在删除 Work",
                 "addItem": "正在添加项目",
                 "removeItem": "正在移除项目",
                 "updateItem": "正在更新项目",
@@ -12903,7 +13136,7 @@
                 "cancelSchedule": "正在取消计划",
                 "webSearch": "正在搜索网络",
                 "getUserInfo": "正在加载用户资料",
-                "suggestWorks": "正在研究新作品的创意",
+                "suggestWorks": "正在研究新 Works 的创意",
                 "navigate": "正在跳转",
                 "reloadPage": "正在刷新"
             },
@@ -12937,7 +13170,7 @@
             "historyYesterday": "昨天",
             "historyDaysAgo": "{days} 天前",
             "suggestions": {
-                "s1": "显示我的作品",
+                "s1": "显示我的 Works",
                 "s2": "创建一个 AI 工具 Work",
                 "s3": "检查我的 Git 连接",
                 "s4": "显示我的统计信息"
@@ -13077,7 +13310,7 @@
             "enabled": "已启用",
             "disabled": "已禁用",
             "enable": "启用",
-            "enableDescription": "配置此插件在您的作品中的启用方式。",
+            "enableDescription": "配置此插件在您的 Works 中的启用方式。",
             "disable": "禁用",
             "settings": "设置",
             "saveSettings": "保存设置",
@@ -13114,10 +13347,10 @@
                 "pipeline": "流水线"
             },
             "alwaysEnabled": "始终启用",
-            "disableWarning": "禁用此插件也将禁用您所有作品中的插件",
+            "disableWarning": "禁用此插件也将禁用您所有 Works 中的插件",
             "cannotDisableSystem": "系统插件无法禁用",
             "disableFailed": "禁用插件失败",
-            "autoEnableForWorks": "同时为所有作品启用",
+            "autoEnableForWorks": "同时为所有 Works 启用",
             "autoEnableForWorksDescription": "此插件将在您所有 Works 中自动激活。您仍可按 Work 禁用它。",
             "confirmDisable": "确认禁用",
             "cancel": "取消",
@@ -13207,7 +13440,38 @@
                 "saveFailed": "保存失败。",
                 "removeLabel": "移除 {login}"
             },
-            "enableFailed": "无法启用插件"
+            "enableFailed": "无法启用插件",
+            "composio": {
+                "connections": {
+                    "connected": "已连接",
+                    "connect": "连接",
+                    "reconnect": "重新连接",
+                    "title": "Composio 连接",
+                    "refresh": "刷新连接",
+                    "loading": "正在加载 Composio 工具包…",
+                    "loadAccountsFailed": "无法加载已连接的账户",
+                    "loadToolkitsFailed": "无法加载工具包",
+                    "authConfigMissing": "连接之前，请输入 {toolkit} 的 authConfig ID（ac_*）。可在 Composio 控制台中创建。",
+                    "connectFailed": "无法发起连接",
+                    "unsafeRedirect": "Composio 返回了不安全的重定向 URL。连接已中止。",
+                    "empty": "未收到任何工具包。请先在插件设置中填写你的 Composio API 密钥。",
+                    "authConfigLabel": "{toolkit} 的 authConfigId",
+                    "waiting": "等待中…"
+                },
+                "triggers": {
+                    "enabled": "已启用",
+                    "disabled": "已禁用",
+                    "title": "Composio 触发器",
+                    "refresh": "刷新触发器",
+                    "loading": "正在加载 Composio 触发器…",
+                    "loadFailed": "无法加载触发器",
+                    "deleteFailed": "无法删除触发器",
+                    "empty": "还没有触发器。请通过 <code>POST /api/plugins/composio/triggers</code> 创建，相应界面将在后续提供。",
+                    "deliveries": "投递：已接收 {received}，已拒绝 {rejected}",
+                    "lastFired": "上次触发：{date}",
+                    "delete": "删除触发器 {name}"
+                }
+            }
         },
         "templates": {
             "title": "模板",
@@ -14064,6 +14328,55 @@
             "project": "项目",
             "default": "Work"
         },
+        "mergePolicyCard": {
+            "workTitle": "合并策略",
+            "workSubtitle": "决定代理能否合并自己为此 Work 创建的拉取请求，以及需要满足哪些条件。除非此 Work 单独设置，否则每个字段都继承自组织。",
+            "origin": {
+                "here": "已在此处设置",
+                "default": "平台默认",
+                "tenant": "继承自租户",
+                "organization": "继承自组织",
+                "work": "继承自 Work",
+                "agent": "继承自代理"
+            },
+            "reset": "重置为继承值",
+            "fields": {
+                "allowAgentMerge": {
+                    "label": "代理可以合并拉取请求",
+                    "hint": "创建拉取请求是代理的另一项权限。此设置控制能否合并。"
+                },
+                "requireGreenGate": {
+                    "label": "要求通过质量门禁",
+                    "hint": "运行的所有验收检查都通过后，代理才能合并。"
+                },
+                "requireHumanApproval": {
+                    "label": "要求人工批准",
+                    "hint": "代理完成自己的工作并不等于获得批准。请保持开启，让人始终参与其中。"
+                },
+                "allowedMergeMethods": {
+                    "label": "允许的合并方式",
+                    "hint": "如果一个都不选，代理的所有合并都会被拒绝。"
+                },
+                "protectedBranches": {
+                    "label": "受保护的分支",
+                    "hint": "每行一个。代理永远不能合并到这些分支（不区分大小写）。"
+                }
+            },
+            "summary": {
+                "loading": "正在加载生效的策略…",
+                "notAllowed": "代理可以在此创建拉取请求，但不能合并。",
+                "noMethod": "没有允许的合并方式，因此代理无法在此合并。",
+                "always": "代理可以使用 {methods} 合并。",
+                "afterGate": "质量门禁通过后，代理可以使用 {methods} 合并。",
+                "afterApproval": "获得人工批准后，代理可以使用 {methods} 合并。",
+                "afterGateAndApproval": "质量门禁通过并获得人工批准后，代理可以使用 {methods} 合并。"
+            },
+            "saveBranches": "保存分支",
+            "errors": {
+                "loadFailed": "无法加载生效的合并策略。",
+                "saveFailed": "无法保存合并策略。"
+            }
+        },
         "meetingsPage": {
             "title": "会议",
             "subtitle": "平台记录的所有会议，最新的在前。附加转录内容后，系统会生成摘要、写入记忆并发布到你的动态信息流。",
@@ -14919,6 +15232,24 @@
             "seeLicences": "查看许可证",
             "opensInNewTab": "（在新标签页中打开）",
             "dismiss": "关闭"
+        },
+        "adminPluginAllowlist": {
+            "package": "软件包",
+            "source": "来源",
+            "saving": "保存中…",
+            "enabled": "已启用",
+            "disabled": "已禁用",
+            "actions": "操作",
+            "remove": "移除",
+            "title": "插件允许列表",
+            "subtitle": "允许在运行时安装的第三方软件包 (EW-693)。自有的 <code>@ever-works/*</code> 插件始终允许，不会在此列出。",
+            "addTitle": "添加软件包",
+            "packageName": "软件包名称",
+            "versionRange": "版本范围",
+            "submit": "添加到允许列表",
+            "required": "软件包名称和版本范围为必填项。",
+            "empty": "允许列表目前为空。请在上方添加软件包。",
+            "confirmRemove": "要从允许列表中移除“{name}”吗？"
         }
     },
     "layout": {
@@ -14926,7 +15257,7 @@
             "backToHome": "返回首页",
             "feature": {
                 "title": "使用 AI 构建 Works",
-                "subtitle": "使用自然语言在几分钟内创建美丽、可搜索的作品。无需编码。",
+                "subtitle": "使用自然语言在几分钟内创建美丽、可搜索的 Works。无需编码。",
                 "badge": "AI 驱动",
                 "benefits": {
                     "ai": {
@@ -15070,7 +15401,7 @@
             "deleteSuccess": "Work 删除成功",
             "deletePending": "正在删除… 应用正从其运行位置移除。完成后，该 Work 将会消失。",
             "deleteFailed": "删除 Work 失败",
-            "fetchFailed": "获取作品失败",
+            "fetchFailed": "获取 Works 失败",
             "organization": {
                 "requiredWhenOwnerProvided": "当提供所有者时，必须启用组织"
             },
@@ -15351,6 +15682,19 @@
             "descriptionTooLong": "描述不得超过 {max} 个字符。",
             "saveError": "无法保存更改。请重试。",
             "discardConfirm": "要放弃未保存的更改吗？"
+        },
+        "pagination": {
+            "emptyPage": "此页面没有结果",
+            "previous": "上一页",
+            "next": "下一页",
+            "showing": "显示第 {from}-{to} 项"
+        },
+        "comingSoon": "即将推出",
+        "soon": "即将推出",
+        "promptChips": {
+            "pick": "选择类型",
+            "previous": "显示上一组选项",
+            "next": "显示下一组选项"
         }
     },
     "organizations": {
@@ -16484,7 +16828,21 @@
                     "warn": "警告",
                     "info": "提示"
                 },
-                "since": "{time}开始"
+                "since": "{time}开始",
+                "actions": {
+                    "open": "打开",
+                    "answer": "回答",
+                    "showCommand": "显示命令",
+                    "changeLimits": "更改限额",
+                    "clearLimit": "立即解除限额",
+                    "clearLimits": "立即解除所有限额",
+                    "start": "启动",
+                    "cancelRun": "取消工作流运行…",
+                    "powerOn": "开机…",
+                    "powerOff": "关机…",
+                    "destroy": "销毁…",
+                    "remove": "移除…"
+                }
             },
             "computers": {
                 "heading": "计算机",
@@ -17125,6 +17483,11 @@
                 "output": "输出",
                 "fullOutput": "打开完整输出",
                 "truncated": "中间部分保留在计算机上"
+            },
+            "neverRuns": {
+                "consent-missing": "永不运行 · 管理未启用：请在 {computer} 上运行 `ever-works-node start --manage`",
+                "node-removed": "永不运行 · 计算机已移除：请将计划移到另一台计算机",
+                "node-unsupported": "永不运行 · 请更新 {computer} 上的节点"
             }
         },
         "commands": {

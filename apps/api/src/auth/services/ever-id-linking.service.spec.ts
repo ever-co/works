@@ -214,6 +214,64 @@ describe('EverIdLinkingService', () => {
         );
     });
 
+    describe('the language of the page the person is on', () => {
+        const signUp = () =>
+            new EverIdSealService().seal('signUp', {
+                id: 'pending-locale',
+                kind: 'signUp',
+                issuer: claims.issuer,
+                subject: claims.subject,
+                email: claims.email,
+                name: claims.name,
+                sid: null,
+                returnTo: null,
+            });
+        const terms = [
+            { documentId: 'tos:ever-works', version: '1', sha256: 'a'.repeat(64), locale: 'en' },
+        ];
+
+        it('starts a new account in it, before its welcome e-mail goes out', async () => {
+            const { service, users, identities } = build();
+            identities.insertLink.mockResolvedValue({ id: 'identity-1' });
+
+            await service.confirmSignUp(signUp(), terms, { ...ctx, locale: 'th' });
+
+            expect(users.create).toHaveBeenCalledWith(expect.objectContaining({ locale: 'th' }));
+        });
+
+        it('starts a new account without one when the client sent none', async () => {
+            const { service, users, identities } = build();
+            identities.insertLink.mockResolvedValue({ id: 'identity-1' });
+
+            await service.confirmSignUp(signUp(), terms, ctx);
+
+            expect(users.create.mock.calls[0][0]).not.toHaveProperty('locale');
+        });
+
+        it('is written again at each sign-in from the web, with the sign-in time', async () => {
+            const { service, users, identities } = build();
+            identities.findByIssuerSubject.mockResolvedValue({ id: 'identity-1', userId: 'u1' });
+            users.findById.mockResolvedValue({ id: 'u1', isActive: true });
+
+            await service.resolveSignIn(claims, null, { ...ctx, locale: 'vi' });
+
+            expect(users.update).toHaveBeenCalledWith('u1', {
+                lastLoginAt: expect.any(Date),
+                locale: 'vi',
+            });
+        });
+
+        it('stays as it is for a sign-in that sent none', async () => {
+            const { service, users, identities } = build();
+            identities.findByIssuerSubject.mockResolvedValue({ id: 'identity-1', userId: 'u1' });
+            users.findById.mockResolvedValue({ id: 'u1', isActive: true });
+
+            await service.resolveSignIn(claims, null, ctx);
+
+            expect(users.update).toHaveBeenCalledWith('u1', { lastLoginAt: expect.any(Date) });
+        });
+    });
+
     it('refuses an account-exists hand-off value at the sign-up confirmation', async () => {
         const { service } = build();
         const pending = new EverIdSealService().seal('signUp', {

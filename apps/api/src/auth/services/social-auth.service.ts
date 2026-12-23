@@ -17,6 +17,7 @@ import {
 } from '../config/social-auth.providers';
 import type { SocialAuthProviderId, SocialAuthUser } from '../types/social-auth.types';
 import { resolveGitHubAccountEmail } from '../utils/github-email.utils';
+import type { EmailLocale } from '../../mail/email-locale';
 
 interface OAuthTokenResult {
     accessToken: string;
@@ -138,10 +139,17 @@ export class SocialAuthService {
         return `${provider.authorizationUrl}?${params.toString()}`;
     }
 
-    async authenticate(providerId: string, code: string, callbackUrl?: string) {
-        return this.authService.validateSocialUser(
-            await this.fetchSocialUser(providerId, code, callbackUrl),
-        );
+    async authenticate(
+        providerId: string,
+        code: string,
+        callbackUrl?: string,
+        locale: EmailLocale | null = null,
+    ) {
+        const socialUser = await this.fetchSocialUser(providerId, code, callbackUrl);
+        if (!locale) {
+            return this.authService.validateSocialUser(socialUser);
+        }
+        return this.authService.validateSocialUser(socialUser, locale);
     }
 
     /**

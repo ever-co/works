@@ -13,6 +13,7 @@ import {
     parseCatalogOffset,
 } from '@/components/catalog/workflow-pages';
 import { workflowsAPI } from '@/lib/api/workflows';
+import { TextArrow } from '@/components/ui/text-arrow';
 
 type SearchParams = Promise<{ offset?: string | string[] }>;
 
@@ -69,7 +70,7 @@ export default async function CatalogWorkflowsPage({
                 href={ROUTES.DASHBOARD_CATALOG}
                 className="text-xs text-text-muted hover:text-text"
             >
-                ← {t('workflows.back')}
+                <TextArrow to="back" /> {t('workflows.back')}
             </Link>
             <PageHeader
                 icon={GitFork}

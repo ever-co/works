@@ -48,7 +48,7 @@ describe('SoonSection — Today panel', () => {
         const kinds: Array<[HomeScheduleKind, string]> = [
             ['recurring_task', 'recurring task'],
             ['agent_heartbeat', 'heartbeat'],
-            ['work_schedule', 'work schedule'],
+            ['work_schedule', 'Work schedule'],
             ['mission_tick', 'mission tick'],
             ['source_validation', 'source check'],
             ['data_sync', 'data sync'],

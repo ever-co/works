@@ -32,6 +32,7 @@ import {
 } from '@ever-works/contracts';
 import { Button } from '@/components/ui/button';
 import { applyBrowserWorkspaceScope, browserApiFetch } from '@/lib/api/browser-api';
+import { isolateLeftToRight } from '@/lib/utils/bidi';
 import { parseWorkspacePath, withWorkspaceScopeQuery } from '@/lib/workspace-scope';
 import { relativeTime } from '../fleet-hub.shared';
 import { FLEET_FILES_DOCS_URL } from '../fleet-links';
@@ -609,7 +610,7 @@ export default function FilesTab({ node }: FleetComputerTabProps) {
                   ? [t('footer.checkouts', { count: summary.checkouts })]
                   : []),
               ...(summary.workspace ? [t('footer.workspace')] : []),
-              ...summary.listed,
+              ...summary.listed.map(isolateLeftToRight),
           ].join(', ')
         : '';
     const current = transfers?.transfers.find((view) => view.state === 'running') ?? null;

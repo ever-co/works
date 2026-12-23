@@ -64,6 +64,8 @@ const KEY: IntegrationKeySummary = {
     previousKeyGraceUntil: null,
 };
 
+const ROTATE_LABEL = `rotate.actionFor:${JSON.stringify({ name: KEY.name })}`;
+
 describe('IntegrationKeysSection', () => {
     beforeEach(() => {
         createIntegrationKey.mockReset();
@@ -79,6 +81,13 @@ describe('IntegrationKeysSection', () => {
         expect(table.textContent).toContain('ew_int_ab12...');
         expect(table.textContent).toContain('Acme');
         expect(table.textContent).toContain('scopeCount:{"count":2}');
+    });
+
+    it('scrolls a table wider than the page, so the last buttons stay reachable', () => {
+        render(<IntegrationKeysSection initialKeys={[KEY]} organizations={ORGS} />);
+        const box = screen.getByTestId('integration-keys-table').parentElement;
+        expect(box).toHaveClass('overflow-x-auto');
+        expect(box).not.toHaveClass('overflow-hidden');
     });
 
     it('the deep link opens the dialog with the Ever Gauzy preset (all but the opt-in scopes)', () => {
@@ -166,7 +175,7 @@ describe('IntegrationKeysSection', () => {
             error: null,
         });
         render(<IntegrationKeysSection initialKeys={[KEY]} organizations={ORGS} />);
-        fireEvent.click(screen.getByLabelText(`rotate.action ${KEY.name}`));
+        fireEvent.click(screen.getByLabelText(ROTATE_LABEL));
         fireEvent.click(screen.getByText('rotate.confirm'));
         await waitFor(() => expect(rotateApiKey).toHaveBeenCalledWith('k-1', 24));
         await waitFor(() =>
@@ -191,7 +200,7 @@ describe('IntegrationKeysSection', () => {
             error: null,
         });
         render(<IntegrationKeysSection initialKeys={[KEY]} organizations={ORGS} />);
-        fireEvent.click(screen.getByLabelText(`rotate.action ${KEY.name}`));
+        fireEvent.click(screen.getByLabelText(ROTATE_LABEL));
         fireEvent.click(screen.getByText('rotate.confirm'));
         await waitFor(() => expect(screen.getByTestId('integration-key-secret')).toBeTruthy());
         fireEvent.keyDown(document.activeElement ?? document.body, { key: 'Escape' });
@@ -229,7 +238,7 @@ describe('IntegrationKeysSection', () => {
             error: null,
         });
         render(<IntegrationKeysSection initialKeys={[KEY]} organizations={ORGS} />);
-        fireEvent.click(screen.getByLabelText(`rotate.action ${KEY.name}`));
+        fireEvent.click(screen.getByLabelText(ROTATE_LABEL));
         // The custom Select: open it on its current value, pick "None".
         fireEvent.click(screen.getByText('rotate.grace.24'));
         fireEvent.click(screen.getByText('rotate.grace.0'));

@@ -62,7 +62,7 @@ Nothing here is permanent. **Settings → AI Providers** is where you change it 
 `/settings/plugins` has no page of its own: it redirects to `/settings/plugins/ai-provider`, the AI Providers category. That page lists only the AI providers **enabled for you**: OpenRouter, a system plugin that is always on, plus the ones you enabled yourself. A provider you have not enabled does not appear there, so the first thing to do is enable it. (A category page with an empty list answers _page not found_; OpenRouter keeps this one from being empty.)
 
 1. Open `/plugins` and find the provider you want (the search box matches name, description, category and capabilities).
-2. Press **Enable** on its card. A dialog opens carrying one checkbox, **Also enable for all works**, ticked by default. Press **Enable** again in the dialog to commit — the first click only opens it.
+2. Press **Enable** on its card. A dialog opens carrying one checkbox, **Also enable for all Works**, ticked by default. Press **Enable** again in the dialog to commit — the first click only opens it.
 3. Open the plugin's page from **Settings** on its card, or go back to `/settings/plugins/ai-provider`.
 4. Paste the API key and press **Save Settings**.
 5. Open the **Default Model** picker. It is a `model-select` widget that calls the plugin's `listModels()` live, so a working credential is what makes the list appear.
@@ -72,7 +72,7 @@ With the plugin disabled the Save button is greyed out and the page prints _"Ena
 :::
 
 :::caution Account-level "on" does not cascade to your Works
-Disabling a plugin at `/plugins` cascades to every Work. Enabling one does **not** — unless you ticked **Also enable for all works**, or you enable it on the Work's own Plugins tab. This asymmetry is the single most common reason a freshly configured provider appears to do nothing.
+Disabling a plugin at `/plugins` cascades to every Work. Enabling one does **not** — unless you ticked **Also enable for all Works**, or you enable it on the Work's own Plugins tab. This asymmetry is the single most common reason a freshly configured provider appears to do nothing.
 :::
 
 Saved secrets come back **partially revealed** — first four characters, a mask, last four (`sk-1••••9f2a`) — rendered read-only. Press **Modify** to replace one; there is no way to read the old value back, so if you lost it, generate a fresh key at the provider.
@@ -258,7 +258,7 @@ Device-code flows live under `/api/device-auth` — a status read and a start ca
 | A provider is missing from `/settings/plugins/ai-provider`                | The page lists only enabled providers (OpenRouter, a system plugin, is always there)                                       | Enable it at `/plugins` first, then come back                                                          |
 | Save greyed out, _"Enable this plugin first, then save its settings."_    | The plugin is configured but not enabled                                                                                   | Press **Enable** on its card at `/plugins`, confirm in the dialog, then save                           |
 | Key saved, model picker empty                                             | `listModels()` could not authenticate, or the local server is unreachable                                                  | Re-check the key; for local servers fix the Base URL first, then reopen the picker                     |
-| Provider configured, but generation still uses the old one                | Account-level enable does not cascade into Works                                                                           | Tick **Also enable for all works**, or enable it on `/works/:id/plugins`                               |
+| Provider configured, but generation still uses the old one                | Account-level enable does not cascade into Works                                                                           | Tick **Also enable for all Works**, or enable it on `/works/:id/plugins`                               |
 | `<capability> provider not found: <id>`                                   | An Agent pin or per-call override names a plugin that is not registered, loaded, enabled and capable                       | Fix the pin on the Agent, or enable that plugin for the scope — these two overrides never fall through |
 | `Connection refused` from a local server                                  | Base URL missing the `/v1` suffix, wrong port, or the server is not running                                                | Use `http://localhost:11434/v1`, `:1234/v1` or `:8000/v1` as appropriate, and confirm the server is up |
 | Local server reachable from your browser but not from the platform        | Generation runs somewhere your `localhost` does not exist                                                                  | Self-host, use Desktop or a Fleet node, or expose the server at a reachable URL secured with a token   |
