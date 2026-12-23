@@ -18,11 +18,14 @@ export const CALENDAR_CYCLE = { years: 400, months: 4_800, weeks: 20_871, days: 
 const DAY_MS = 86_400_000;
 
 export class RuleCalendar {
+    private readonly options: RuleOptions;
     private readonly daysByKind = new Map<string, boolean[]>();
     private year: number | null = null;
     private days: boolean[] = [];
 
-    constructor(private readonly options: RuleOptions) {}
+    constructor(options: RuleOptions) {
+        this.options = options;
+    }
 
     /** Whether any year has a day the rule allows. Easter does not repeat with the calendar. */
     hasDays(): boolean {
@@ -102,18 +105,21 @@ export class RuleCalendar {
 
     /** BYDAY with a number: the second Tuesday or the last Friday, of the month or of the year. */
     private isNumberedWeekdayListed(date: Date, dayOfYear: number): boolean {
-        const { freq, bymonth } = this.options;
-        const numbered = numberedWeekdays(this.options);
-        if (isEmpty(numbered)) {
+        const { freq, bymonth, bynweekday } = this.options;
+        if (isEmpty(bynweekday)) {
             return true;
         }
         const isInMonth = freq === Frequency.MONTHLY || !isEmpty(bymonth);
-        const place = isInMonth ? date.getUTCDate() - 1 : dayOfYear;
-        const length = isInMonth ? monthLength(date) : yearLength(date.getUTCFullYear());
+        let place = dayOfYear;
+        let length = yearLength(date.getUTCFullYear());
+        if (isInMonth) {
+            place = date.getUTCDate() - 1;
+            length = monthLength(date);
+        }
         const fromStart = Math.floor(place / DAYS_PER_WEEK) + 1;
         const fromEnd = -Math.floor((length - 1 - place) / DAYS_PER_WEEK) - 1;
         const weekday = weekdayOf(date.getTime() / DAY_MS);
-        return numbered.some(([listedWeekday, number]) => {
+        return bynweekday.some(([listedWeekday, number]) => {
             const isListedNumber = number === fromStart || number === fromEnd;
             return listedWeekday === weekday && isListedNumber;
         });
@@ -156,22 +162,21 @@ function isPlaceListed(list: number[] | null | undefined, place: number, length:
     return isEmpty(list) || list.includes(place + 1) || list.includes(place - length);
 }
 
-/** [weekday, number] of each BYDAY entry with a number. The types of `rrule` do not name this list. */
-function numberedWeekdays(options: RuleOptions): [number, number][] {
-    const { bynweekday } = options as RuleOptions & { bynweekday: [number, number][] | null };
-    return bynweekday ?? [];
-}
-
 /** The day of the year week 1 begins on: the first week with four days or more in the year. */
 function firstWeekStart(year: number, wkst: number): number {
     const firstWkst = modulo(wkst - weekdayOf(firstDayOf(year)), DAYS_PER_WEEK);
-    return firstWkst >= 4 ? firstWkst - DAYS_PER_WEEK : firstWkst;
+    if (firstWkst >= 4) {
+        return firstWkst - DAYS_PER_WEEK;
+    }
+    return firstWkst;
 }
 
 /** The number `rrule` gives the last week of the year before. It can take the length of this year for it. */
 function weeksOfYearBefore(year: number, wkst: number): number {
-    const beginsEarly = firstWeekStart(year - 1, wkst) < 0;
-    const countedYear = beginsEarly ? year - 1 : year;
+    let countedYear = year;
+    if (firstWeekStart(year - 1, wkst) < 0) {
+        countedYear = year - 1;
+    }
     const days = yearLength(countedYear) - firstWeekStart(countedYear, wkst);
     return 52 + Math.floor((days % DAYS_PER_WEEK) / 4);
 }

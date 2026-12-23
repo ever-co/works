@@ -128,7 +128,10 @@ export class RuleClock {
 }
 
 function countListed(list: number[] | null | undefined, all: number): number {
-    return isEmpty(list) ? all : list.length;
+    if (isEmpty(list)) {
+        return all;
+    }
+    return list.length;
 }
 
 /** The part of `length` that whole steps fill. */
