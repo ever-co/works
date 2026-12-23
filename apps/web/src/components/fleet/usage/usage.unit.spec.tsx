@@ -115,8 +115,8 @@ describe('usage.shared', () => {
 
     it('reads the scan age and the three Overview states', () => {
         const now = Date.parse('2026-10-21T12:00:00.000Z');
-        expect(usageAge('2026-10-21T11:56:00.000Z', now)).toBe('4 min');
-        expect(usageAge('2026-10-19T12:00:00.000Z', now)).toBe('2 d');
+        expect(usageAge('2026-10-21T11:56:00.000Z', now, 'en')).toBe('4 min');
+        expect(usageAge('2026-10-19T12:00:00.000Z', now, 'en')).toBe('2 d');
         expect(computerUsageLineState(null, null, now, 'en')).toEqual({ kind: 'unsupported' });
         expect(
             computerUsageLineState(

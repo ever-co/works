@@ -224,7 +224,7 @@ export function UsageByComputer({
             </h3>
             <ul className="space-y-1">
                 {view.byNode.map((line) => {
-                    const age = usageAge(line.scan.lastScanAt, now);
+                    const age = usageAge(line.scan.lastScanAt, now, locale);
                     const scan =
                         line.scan.state === 'on'
                             ? [
