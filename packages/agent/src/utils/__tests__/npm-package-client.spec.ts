@@ -6,6 +6,7 @@ import type { AddressInfo } from 'net';
 import * as os from 'os';
 import * as path from 'path';
 import { promisify } from 'util';
+import { gunzipSync, gzipSync } from 'zlib';
 import { create, WriteEntry } from 'tar';
 import type { AgentPluginAllowlistService } from '../../agent-plugins/allowlist.service';
 import { AgentPluginNpmSource } from '../../agent-plugins/npm-source';
@@ -134,6 +135,7 @@ describe('loadNpmPackageClient', () => {
         const installer = new PluginInstallerService(
             { distributionMode: 'dynamic', installDir: path.join(root, 'plugins'), registryUrl },
             plugins,
+            null,
         );
 
         const result = await installer.install({
@@ -194,6 +196,28 @@ describe('loadNpmPackageClient', () => {
 
             await expect(extraction).rejects.toThrow('EINTEGRITY');
             expect(await filesIn(dest)).toEqual([]);
+        });
+
+        it('refuses a package that was cut off while it was compressed', async () => {
+            const packed = await pack(pluginFiles());
+            const half = Math.floor(packed.length / 2);
+            const registry = await startRegistry(packed.subarray(0, half));
+            const client = await loadNpmPackageClient();
+
+            const extraction = client.extract(SPEC, await emptyDir(), { registry });
+
+            await expect(extraction).rejects.toThrow('unexpected end of file');
+        });
+
+        it('refuses a package that was cut off inside a file', async () => {
+            const archive = gunzipSync(await pack(pluginFiles()));
+            const insideFirstFile = 520;
+            const registry = await startRegistry(gzipSync(archive.subarray(0, insideFirstFile)));
+            const client = await loadNpmPackageClient();
+
+            const extraction = client.extract(SPEC, await emptyDir(), { registry });
+
+            await expect(extraction).rejects.toThrow('Truncated input');
         });
 
         it('replaces what was in the folder', async () => {
