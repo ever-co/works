@@ -59,6 +59,12 @@ export function ItemsExportButton({ workId }: ItemsExportButtonProps) {
         return null;
     }
 
+    function exportFailure(error: unknown): string {
+        const reason = readableErrorMessage(error, '');
+        if (!reason) return t('failed');
+        return t('failedWith', { reason });
+    }
+
     const handleDownload = async (format: DownloadFormat) => {
         if (downloading) {
             return;
@@ -67,8 +73,7 @@ export function ItemsExportButton({ workId }: ItemsExportButtonProps) {
         try {
             await downloadFromUrl(`/api/works/${workId}/export-items?format=${format}`);
         } catch (error) {
-            const reason = readableErrorMessage(error, '');
-            toast.error(reason ? t('failedWith', { reason }) : t('failed'));
+            toast.error(exportFailure(error));
         } finally {
             setDownloading(null);
         }
