@@ -30,6 +30,7 @@ describeAreaStrings({
         ],
         'categories.screenshot': ['de', 'it'],
         'categories.ai': ['id', 'ja', 'ko', 'nl', 'pl', 'th', 'vi', 'zh'],
+        'categories.deployment': ['nl'],
         'categories.pipeline': ['de', 'es', 'fr', 'id', 'it', 'nl', 'pt', 'vi'],
         'modelSelect.context': ['es', 'fr', 'he', 'id', 'it', 'ja', 'nl', 'pt', 'th', 'tr', 'vi'],
         'settingsField.personalAccount': ['es'],

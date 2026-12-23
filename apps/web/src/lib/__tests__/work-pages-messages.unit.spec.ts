@@ -55,6 +55,7 @@ describeAreaStrings({
     ],
     sameAsEnglishIn: {
         'missions.title': ['fr'],
+        'activity.filters.deployment': ['nl'],
         'agentsDropdown.trigger': ['fr'],
         'role.editor': ['es', 'id', 'pt'],
         'status.error': ['es'],
