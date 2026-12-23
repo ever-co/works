@@ -2,6 +2,7 @@ import { HttpException, HttpStatus, Inject, Injectable, Logger, Optional } from 
 import { randomUUID } from 'crypto';
 import * as fs from 'fs/promises';
 import * as path from 'path';
+import { loadNpmPackageClient } from '../../utils/npm-package-client';
 import { PLUGINS_MODULE_OPTIONS } from '../plugins.constants';
 import type { PluginsModuleOptions } from '../interfaces/plugins-module-options.interface';
 import { PluginRepository } from '../repositories/plugin.repository';
@@ -1075,8 +1076,7 @@ export class PluginInstallerService {
         // resolved in environments that never enable dynamic mode
         // (e.g. unit-test contexts that mock the installer entirely).
         try {
-            const mod: { default?: PacoteLike } & PacoteLike = await import('pacote');
-            const impl = (mod.default ?? mod) as PacoteLike;
+            const impl: PacoteLike = await loadNpmPackageClient();
             this.pacote = impl;
             return impl;
         } catch (err) {

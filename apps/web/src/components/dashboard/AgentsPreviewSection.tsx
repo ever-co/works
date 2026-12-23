@@ -6,6 +6,7 @@ import { Link } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
 import { cn } from '@/lib/utils/cn';
 import type { Agent } from '@/lib/api/agents';
+import { isolateLeftToRight } from '@/lib/utils/bidi';
 
 const PREVIEW_LIMIT = 3;
 
@@ -155,7 +156,7 @@ function AgentPreviewCard({
                 </span>
                 {agent.heartbeatCadence ? (
                     <span className="truncate text-text-muted dark:text-text-muted-dark">
-                        {t('cadence', { cadence: agent.heartbeatCadence })}
+                        {t('cadence', { cadence: isolateLeftToRight(agent.heartbeatCadence) })}
                     </span>
                 ) : null}
             </div>

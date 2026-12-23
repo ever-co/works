@@ -6,6 +6,7 @@ import en from '../../../../messages/en.json';
 import { UsagePriceHistory } from './UsagePriceHistory';
 
 vi.mock('next-intl', () => ({
+    useLocale: () => 'en',
     useTranslations: (namespace: string) => (key: string, vars?: Record<string, unknown>) => {
         let node: unknown = en;
         for (const part of `${namespace}.${key}`.split('.'))

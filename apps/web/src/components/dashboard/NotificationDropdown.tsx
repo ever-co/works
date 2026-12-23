@@ -73,10 +73,10 @@ function NotificationItem({
     return (
         <div
             className={cn(
-                'p-3 cursor-pointer transition-colors border-l-2',
+                'p-3 cursor-pointer transition-colors border-s-2',
                 !notification.isRead
                     ? [styles.dropdown.bg, styles.dropdown.border]
-                    : 'bg-transparent border-l-transparent',
+                    : 'bg-transparent border-s-transparent',
                 'hover:bg-gray-50 dark:hover:bg-white/4',
             )}
             onClick={handleClick}
@@ -336,7 +336,7 @@ export function NotificationDropdown({ className }: NotificationDropdownProps) {
                         <h3 className="text-sm font-semibold text-text dark:text-text-dark">
                             {t('notifications.title')}
                             {unreadCount > 0 && (
-                                <span className="ml-2 text-xs font-normal text-text-muted dark:text-text-muted-dark">
+                                <span className="ms-2 text-xs font-normal text-text-muted dark:text-text-muted-dark">
                                     {t('notifications.unreadCount', { count: unreadCount })}
                                 </span>
                             )}
@@ -383,7 +383,7 @@ export function NotificationDropdown({ className }: NotificationDropdownProps) {
                     </div>
 
                     {/* AW-13 — the way from the bell to choosing what reaches you. */}
-                    <div className="border-t border-border p-2 text-right dark:border-border-dark">
+                    <div className="border-t border-border p-2 text-end dark:border-border-dark">
                         <a
                             href={ROUTES.DASHBOARD_SETTINGS_NOTIFICATIONS}
                             onClick={(e) => {

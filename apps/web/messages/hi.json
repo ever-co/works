@@ -1447,7 +1447,8 @@
                 "ideas": "आइडिया",
                 "works": "Works",
                 "sites": "साइटें"
-            }
+            },
+            "add": "जोड़ें"
         },
         "missionsPage": {
             "title": "मिशन",
@@ -1540,7 +1541,8 @@
                 "apply": "लागू करें",
                 "reset": "रीसेट करें",
                 "status": "स्थिति"
-            }
+            },
+            "loadFailed": "मिशन लोड नहीं हो सके।"
         },
         "memoryPage": {
             "files": {
@@ -2862,7 +2864,14 @@
                 "confirmBody": "{title} को इस सूची से हटा दिया जाएगा। कार्य स्वयं सुरक्षित रहता है और बाद में दोबारा जोड़ा जा सकता है।",
                 "confirmCancel": "रद्द करें",
                 "confirmSubmit": "हटाएँ",
-                "confirmPending": "हटाया जा रहा है…"
+                "confirmPending": "हटाया जा रहा है…",
+                "columns": {
+                    "slug": "स्लग",
+                    "title": "शीर्षक",
+                    "status": "स्थिति",
+                    "priority": "प्राथमिकता",
+                    "updated": "अपडेट किया गया"
+                }
             },
             "list": {
                 "newTask": "नया कार्य",
@@ -3005,7 +3014,7 @@
                     "parkedHint": "यह रन रुका हुआ है। उसी सेशन को जारी रखने के लिए इसे फिर शुरू करें, चाहें तो नए निर्देश के साथ।",
                     "waitingForAnswer": "एजेंट ने आपके लिए एक प्रश्न के साथ यह रन रोक दिया है।",
                     "answerInInbox": "इनबॉक्स में इसका उत्तर दें",
-                    "parkedHintQuestion": "Answer the question in the Inbox to continue on the same branch. Archive the question there if you want to drop this run.",
+                    "parkedHintQuestion": "उसी ब्रांच पर जारी रखने के लिए प्रश्न का उत्तर यहीं टास्क की बातचीत में या इनबॉक्स में दें। यदि आप इस रन को छोड़ना चाहते हैं, तो इनबॉक्स में प्रश्न को संग्रहीत करें।",
                     "steerPlaceholder": "चल रहे एजेंट को संदेश भेजें…",
                     "resumePlaceholder": "फिर शुरू करने के लिए वैकल्पिक निर्देश…",
                     "steer": "दिशा दें",
@@ -3284,7 +3293,38 @@
                 "section": "गतिविधि",
                 "empty": "इस कार्य के लिए अभी तक कोई गतिविधि दर्ज नहीं हुई।",
                 "viewRuns": "रन देखें",
-                "truncated": "{total} में से {shown} प्रविष्टियाँ दिखाई जा रही हैं"
+                "truncated": "{total} में से {shown} प्रविष्टियाँ दिखाई जा रही हैं",
+                "rows": {
+                    "created": "बनाया गया",
+                    "deleted": "हटाया गया",
+                    "edited": "संपादित किया गया",
+                    "changed": "बदला गया: {fields}",
+                    "fields": {
+                        "title": "शीर्षक",
+                        "description": "विवरण",
+                        "priority": "प्राथमिकता",
+                        "labels": "लेबल",
+                        "parentTaskId": "मूल टास्क",
+                        "requireAllApprovers": "स्वीकृति नियम",
+                        "estimateMinutes": "अनुमान",
+                        "dueAt": "नियत तिथि",
+                        "startAt": "प्रारंभ तिथि"
+                    },
+                    "scheduled": "{time} के लिए रन निर्धारित",
+                    "unscheduled": "निर्धारित रन हटाया गया",
+                    "moved": "{from} से {to} में ले जाया गया",
+                    "runStarted": "एजेंट के साथ रन शुरू हुआ",
+                    "runWaiting": "एजेंट के साथ रन शुरू होने की प्रतीक्षा में",
+                    "runNotStarted": "एजेंट के साथ रन शुरू नहीं हुआ",
+                    "assigneeAdded": "असाइनी जोड़ा गया",
+                    "assigneeRemoved": "असाइनी हटाया गया",
+                    "blockerAdded": "किसी दूसरे टास्क से रुका हुआ",
+                    "blockerRemoved": "अब किसी दूसरे टास्क से रुका हुआ नहीं",
+                    "instanceCreated": "पुनरावृत्ति अभी शुरू हुई",
+                    "commented": "टिप्पणी जोड़ी गई",
+                    "line": "<task>{name}</task>: {what}",
+                    "unnamedTask": "एक टास्क"
+                }
             },
             "templates": {
                 "workflowsSection": "मेरे वर्कफ़्लो",
@@ -3487,7 +3527,53 @@
                 "answerRecorded": "इसे सवाल पर आपके जवाब के रूप में दर्ज किया गया, लेकिन यह किसी रन तक नहीं पहुँचा। जारी रखने के लिए रन फिर शुरू करें।",
                 "answerRoutingFailed": "सहेजा गया, लेकिन सवाल के जवाब के रूप में रन को भेजा नहीं जा सका। इनबॉक्स में सवाल देखें और अगर वह अब भी खुला है तो वहीं जवाब दें।",
                 "answerTooLong": "सहेजा गया, लेकिन सवाल के जवाब के रूप में नहीं भेजा गया: यह {limit} वर्णों से लंबा है। इसे छोटा करके फिर भेजें, या इनबॉक्स में जवाब दें।"
-            }
+            },
+            "changesSheet": {
+                "title": "बदलाव",
+                "files": "{count, plural, one {# फ़ाइल} other {# फ़ाइलें}}",
+                "label": "टास्क में बदलाव",
+                "loading": "अंतर लोड हो रहा है…",
+                "patchOmitted": "पैच छोड़ दिया गया: जवाब अपने अधिकतम आकार तक पहुँच गया।",
+                "cappedLink": "यह पूर्वावलोकन सीमित है। <link>पूरा अंतर पुल रिक्वेस्ट में खोलें</link>।",
+                "capped": "यह पूर्वावलोकन सीमित है। पूरा अंतर देखने के लिए अपने Git प्रदाता पर ब्रांच खोलें।",
+                "empty": "इस ब्रांच पर अभी तक कोई फ़ाइल नहीं बदली है।",
+                "errors": {
+                    "notFound": "तुलना के लिए इस टास्क की अभी कोई ब्रांच या पुल रिक्वेस्ट नहीं है।",
+                    "providerUnavailable": "कनेक्ट किया गया Git प्रदाता अंतर नहीं दिखा सकता। ऐसा प्रदाता कनेक्ट करें जो इसे सपोर्ट करता हो, या पुल रिक्वेस्ट सीधे खोलें।",
+                    "failed": "अंतर लोड नहीं हो सका। थोड़ी देर में फिर कोशिश करें।"
+                }
+            },
+            "runHistory": {
+                "title": "रन",
+                "pages": "रन इतिहास के पेज",
+                "range": "रन {from}–{to}",
+                "viewLogs": "लॉग देखें"
+            },
+            "prPill": {
+                "title": "पुल रिक्वेस्ट #{number}: {state}",
+                "notFoundLong": "Git प्रदाता के पास नहीं मिली (हटा दी गई या इस कनेक्शन को अब दिखाई नहीं देती)",
+                "blocked": "App Work की बदलाव सुरक्षा ने इसे रोका है, इसे इसी रूप में मर्ज न करें",
+                "states": {
+                    "open": "खुली",
+                    "draft": "ड्राफ़्ट",
+                    "merged": "मर्ज की गई",
+                    "closed": "बंद",
+                    "notFound": "नहीं मिली"
+                },
+                "refused": "अस्वीकृत",
+                "checks": {
+                    "passing": "जाँचें पास हुईं",
+                    "failing": "जाँचें विफल हुईं",
+                    "pending": "जाँचें चल रही हैं",
+                    "unknown": "किसी जाँच की सूचना नहीं"
+                },
+                "failingChecks": "विफल: {names}"
+            },
+            "templatesPage": {
+                "title": "टास्क टेम्प्लेट",
+                "description": "टास्क के तैयार नमूने (बग छँटाई, साप्ताहिक समीक्षा, रिलीज़ चेकलिस्ट), जिनमें स्थिति, लेबल और उप-टास्क पहले से सेट हैं।"
+            },
+            "taskTitle": "टास्क"
         },
         "skillsPage": {
             "title": "कौशल",
@@ -3573,7 +3659,19 @@
                         "config": "कॉन्फ़िगरेशन",
                         "asset": "एसेट"
                     }
-                }
+                },
+                "danger": {
+                    "title": "खतरा क्षेत्र",
+                    "cancel": "रद्द करें",
+                    "body": "कौशल हटाने पर वह हमेशा के लिए हट जाता है। उसकी बाइंडिंग अपने आप हट जाती हैं।",
+                    "confirm": "हटाने की पुष्टि करें",
+                    "delete": "यह कौशल हटाएँ",
+                    "failed": "हटाया नहीं जा सका"
+                },
+                "saveFailed": "सहेजा नहीं जा सका",
+                "targetRequired": "पहले कोई लक्ष्य चुनें।",
+                "bindFailed": "बाइंड नहीं हो सका",
+                "unbindFailed": "बाइंडिंग हटाई नहीं जा सकी"
             },
             "tabs": {
                 "label": "कौशल अनुभाग",
@@ -3763,6 +3861,12 @@
                 "provenanceCatalogLong": "कैटलॉग से “{slug}” नाम से इंस्टॉल किया गया, संस्करण {version}।",
                 "provenanceCapturedLong": "एक रन से तैयार किया गया मसौदा।",
                 "openRun": "वह रन खोलें"
+            },
+            "skillTitle": "कौशल",
+            "slashCommands": "कौशल की स्लैश कमांड",
+            "templatesPage": {
+                "title": "कौशल टेम्प्लेट",
+                "description": "कौशल के दोबारा इस्तेमाल होने वाले टेक्स्ट (नियम, संदर्भ, स्टाइल गाइड), जिन्हें आपके एजेंट बाइंडिंग के ज़रिए शामिल कर सकते हैं।"
             }
         },
         "templatesPage": {
@@ -4095,7 +4199,8 @@
                 "description": "पूर्ण फ़ोर्क: मेटाडेटा और खारिज न किए गए आइडिया (लंबित के रूप में) कॉपी करता है। Works क्लोन नहीं किए जाते: वे स्रोत मिशन से जुड़े रहते हैं।",
                 "titleLabel": "नए मिशन का शीर्षक (वैकल्पिक)",
                 "cancel": "रद्द करें",
-                "confirm": "मिशन क्लोन करें"
+                "confirm": "मिशन क्लोन करें",
+                "copyOf": "{title} की कॉपी"
             },
             "completeDialog": {
                 "title": "इस मिशन को पूरा करें",
@@ -4139,7 +4244,8 @@
                     "tasks-filed": "Mission के App या Repository Works पर Tasks दर्ज किए गए।",
                     "no-tasks": "Mission के App या Repository Works पर दर्ज करने के लिए कुछ नया नहीं है।",
                     "spawned-and-tasks-filed": "नए Ideas बनाए गए और Mission के App या Repository Works पर Tasks दर्ज किए गए।"
-                }
+                },
+                "runNowStatus": "अभी चलाएँ: {status}"
             },
             "goals": {
                 "title": "लक्ष्य",
@@ -4208,6 +4314,13 @@
                 "neverRan": "कभी नहीं चला",
                 "viaStandingTasks": "{name} पर स्थायी कार्य",
                 "viaStandingTasksUnnamed": "किसी जुड़े Work पर स्थायी कार्य"
+            },
+            "agentsTab": {
+                "title": "एजेंट",
+                "newAgent": "नया एजेंट",
+                "pageTitle": "एजेंट: मिशन",
+                "subtitle": "इस मिशन के एजेंट।",
+                "empty": "इस मिशन में अभी तक कोई एजेंट नहीं है।"
             }
         },
         "ideasPage": {
@@ -4429,7 +4542,8 @@
                     "deleted": "आइडिया हटाया गया",
                     "actionError": "कार्रवाई पूरी नहीं हो सकी। कृपया पुनः प्रयास करें।"
                 }
-            }
+            },
+            "loadFailed": "आइडिया लोड नहीं हो सके।"
         },
         "header": {
             "welcome": "स्वागत है वापस, {username}!",
@@ -5414,10 +5528,31 @@
                 "content-extractor": "सामग्री निष्कर्षक",
                 "data-source": "डेटा स्रोत",
                 "git-provider": "Git प्रदाता",
-                "pipeline": "पाइपलाइन"
+                "pipeline": "पाइपलाइन",
+                "form": "फ़ॉर्म",
+                "integration": "इंटीग्रेशन",
+                "utility": "उपयोगिताएँ",
+                "theme": "थीम",
+                "storage": "स्टोरेज",
+                "database": "डेटाबेस",
+                "email-provider": "ईमेल प्रदाता",
+                "notification-channel": "सूचना चैनल",
+                "connector": "कनेक्टर",
+                "vector-store": "वेक्टर स्टोर",
+                "dns": "DNS प्रदाता",
+                "secret-store-resolver": "सीक्रेट स्टोर",
+                "job-runtime": "जॉब रनटाइम",
+                "memory": "मेमोरी फ़्रेमवर्क",
+                "rag": "RAG पाइपलाइन",
+                "metrics": "मेट्रिक्स",
+                "app-dependency": "ऐप निर्भरताएँ",
+                "build": "बिल्ड",
+                "identity": "पहचान प्रदाता",
+                "machine-provider": "मशीन प्रदाता"
             },
             "plugins": {
                 "configure": "कॉन्फ़िगर करें",
+                "configureCategory": "{category} कॉन्फ़िगर करें",
                 "noPluginsInCategory": "इस श्रेणी में कोई प्लगइन नहीं",
                 "requiredSettingsMissing": "आवश्यक सेटिंग्स कॉन्फ़िगर नहीं की गईं",
                 "backToCategory": "{category} पर वापस जाएँ",
@@ -5669,6 +5804,7 @@
                     },
                     "rotate": {
                         "action": "बदलें",
+                        "actionFor": "{name} बदलें",
                         "title": "इंटीग्रेशन कुंजी बदलें",
                         "description": "\"{name}\" के मौजूदा सीक्रेट की जगह एक नया सीक्रेट ले लेता है। मौजूदा सीक्रेट छूट अवधि तक काम करता रहता है, ताकि आप बिना किसी रुकावट के दूसरे सिस्टम को अपडेट कर सकें।",
                         "graceLabel": "छूट अवधि",
@@ -5688,7 +5824,8 @@
                         "title": "इंटीग्रेशन कुंजी निरस्त करें",
                         "description": "\"{name}\" को निरस्त करें? इसका उपयोग करने वाला हर सिस्टम तुरंत डिस्कनेक्ट हो जाएगा। इसे पूर्ववत नहीं किया जा सकता।",
                         "cancel": "रद्द करें",
-                        "confirm": "निरस्त करें"
+                        "confirm": "निरस्त करें",
+                        "confirmFor": "{name} निरस्त करें"
                     },
                     "messages": {
                         "nameRequired": "कृपया कुंजी के लिए नाम दर्ज करें",
@@ -5776,7 +5913,7 @@
                     "maxWorks": "अधिकतम {count} Works",
                     "cadences": "{count} शेड्यूल कैडेंस",
                     "dailyFreeCredits": "{amount} के दैनिक मुफ्त क्रेडिट",
-                    "payAsYouGo": "Pay-as-you-go from your credits balance",
+                    "payAsYouGo": "उपयोग का बिल आपके क्रेडिट बैलेंस से कटता है",
                     "seatsIncluded": "{count} सदस्य (कर्मचारी और AI एजेंट) शामिल",
                     "trial": "आपकी पहली सदस्यता पर {days} दिन का निःशुल्क परीक्षण (ट्रायल के दौरान Free प्लान के क्रेडिट)",
                     "current": "वर्तमान प्लान",
@@ -8202,6 +8339,18 @@
                         "network": "तैनात साइट का URL और नेटवर्क पहुँच जाँचें।",
                         "parse_error": "डायरेक्टरी साइट को फिर से तैनात करें ताकि वह अपेक्षित गतिविधि डेटा लौटाए।"
                     }
+                },
+                "sync": {
+                    "success": "सिंक पूरा हुआ",
+                    "skipped": "सिंक छोड़ा गया",
+                    "failed": "सिंक विफल",
+                    "source": {
+                        "webhook": "वेबहुक",
+                        "poll": "नियमित जाँच",
+                        "manual": "मैन्युअल"
+                    },
+                    "files": "{count, plural, one {# फ़ाइल} other {# फ़ाइलें}}",
+                    "reason": "कारण: <code>{reason}</code>"
                 },
                 "entry": {
                     "itemsSummary": "{added, plural, =0 {} one {# आइटम जोड़ा गया} other {# आइटम जोड़े गए}} {updated, plural, =0 {} one {# आइटम अपडेट किया गया} other {# आइटम अपडेट किए गए}}"
@@ -12292,6 +12441,7 @@
                 "connected": "कनेक्टेड",
                 "connecting": "कनेक्ट हो रहा है...",
                 "connect": "कनेक्ट करें",
+                "connectProvider": "{provider} कनेक्ट करें",
                 "connectError": "कनेक्ट करने में विफल",
                 "managed": {
                     "title": "Ever Works Git",
@@ -13290,7 +13440,38 @@
                 "saveFailed": "सहेजने में विफल।",
                 "removeLabel": "{login} हटाएँ"
             },
-            "enableFailed": "प्लगइन सक्षम नहीं किया जा सका"
+            "enableFailed": "प्लगइन सक्षम नहीं किया जा सका",
+            "composio": {
+                "connections": {
+                    "connected": "कनेक्टेड",
+                    "connect": "कनेक्ट करें",
+                    "reconnect": "पुनः कनेक्ट करें",
+                    "title": "Composio कनेक्शन",
+                    "refresh": "कनेक्शन रीफ़्रेश करें",
+                    "loading": "Composio टूलकिट लोड हो रहे हैं…",
+                    "loadAccountsFailed": "कनेक्ट किए गए खाते लोड नहीं हो सके",
+                    "loadToolkitsFailed": "टूलकिट लोड नहीं हो सके",
+                    "authConfigMissing": "कनेक्ट करने से पहले {toolkit} के लिए authConfig आईडी (ac_*) डालें। इसे Composio डैशबोर्ड में बनाएँ।",
+                    "connectFailed": "कनेक्शन शुरू नहीं हो सका",
+                    "unsafeRedirect": "Composio से असुरक्षित रीडायरेक्ट URL मिला। कनेक्शन रोक दिया गया।",
+                    "empty": "कोई टूलकिट नहीं मिला। पहले प्लगइन सेटिंग में अपनी Composio API कुंजी सेट करें।",
+                    "authConfigLabel": "{toolkit} के लिए authConfigId",
+                    "waiting": "प्रतीक्षा हो रही है…"
+                },
+                "triggers": {
+                    "enabled": "सक्षम",
+                    "disabled": "अक्षम",
+                    "title": "Composio ट्रिगर",
+                    "refresh": "ट्रिगर रीफ़्रेश करें",
+                    "loading": "Composio ट्रिगर लोड हो रहे हैं…",
+                    "loadFailed": "ट्रिगर लोड नहीं हो सके",
+                    "deleteFailed": "ट्रिगर हटाया नहीं जा सका",
+                    "empty": "अभी तक कोई ट्रिगर नहीं है। <code>POST /api/plugins/composio/triggers</code> से एक बनाएँ, इसके लिए स्क्रीन बाद में आएगी।",
+                    "deliveries": "डिलीवरी: प्राप्त {received}, अस्वीकृत {rejected}",
+                    "lastFired": "पिछली बार चला: {date}",
+                    "delete": "ट्रिगर {name} हटाएँ"
+                }
+            }
         },
         "templates": {
             "title": "टेम्प्लेट",
@@ -15051,6 +15232,24 @@
             "seeLicences": "लाइसेंस देखें",
             "opensInNewTab": "(नए टैब में खुलता है)",
             "dismiss": "बंद करें"
+        },
+        "adminPluginAllowlist": {
+            "package": "पैकेज",
+            "source": "स्रोत",
+            "saving": "सहेजा जा रहा है…",
+            "enabled": "सक्षम",
+            "disabled": "अक्षम",
+            "actions": "क्रिया",
+            "remove": "हटाएँ",
+            "title": "अनुमत प्लगइन्स की सूची",
+            "subtitle": "तीसरे पक्ष के पैकेज जिन्हें चलते समय इंस्टॉल करने की अनुमति है (EW-693)। हमारे अपने <code>@ever-works/*</code> प्लगइन हमेशा अनुमत हैं और यहाँ नहीं दिखते।",
+            "addTitle": "पैकेज जोड़ें",
+            "packageName": "पैकेज का नाम",
+            "versionRange": "वर्शन की सीमा",
+            "submit": "सूची में जोड़ें",
+            "required": "पैकेज का नाम और वर्शन की सीमा ज़रूरी हैं।",
+            "empty": "सूची अभी खाली है। ऊपर कोई पैकेज जोड़ें।",
+            "confirmRemove": "\"{name}\" को अनुमत प्लगइन्स की सूची से हटाएँ?"
         }
     },
     "layout": {
@@ -15483,6 +15682,19 @@
             "descriptionTooLong": "विवरण {max} या उससे कम वर्णों का रखें।",
             "saveError": "परिवर्तन सहेजे नहीं जा सके। पुनः प्रयास करें।",
             "discardConfirm": "बिना सहेजे गए परिवर्तन छोड़ दें?"
+        },
+        "pagination": {
+            "emptyPage": "इस पेज पर कोई परिणाम नहीं",
+            "previous": "पिछला",
+            "next": "अगला",
+            "showing": "{from}-{to} दिखाए जा रहे हैं"
+        },
+        "comingSoon": "जल्द आ रहा है",
+        "soon": "जल्द ही",
+        "promptChips": {
+            "pick": "प्रकार चुनें",
+            "previous": "पिछले विकल्प दिखाएँ",
+            "next": "अगले विकल्प दिखाएँ"
         }
     },
     "organizations": {

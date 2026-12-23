@@ -1,0 +1,54 @@
+{
+    "signup-confirmation": {
+        "subject": "Xác nhận tài khoản {appName} của bạn",
+        "byline": "của {companyOwner}",
+        "heading": "Chào mừng bạn đến với {appName}, {firstName}",
+        "headingNoName": "Chào mừng bạn đến với {appName}",
+        "intro": "Vui lòng xác nhận địa chỉ email để bắt đầu.",
+        "button": "Xác nhận địa chỉ email",
+        "linkHelp": "Gặp sự cố? Hãy sao chép và dán liên kết này vào trình duyệt:",
+        "ignore": "Nếu bạn chưa từng tạo tài khoản, bạn có thể yên tâm bỏ qua email này.",
+        "copyright": "© {currentYear} {companyOwner} Bảo lưu mọi quyền."
+    },
+    "forgot-password": {
+        "subject": "Đặt lại mật khẩu {appName} của bạn",
+        "byline": "của {companyOwner}",
+        "heading": "Đặt lại mật khẩu",
+        "intro": "Xin chào {firstName}, chúng tôi đã nhận được yêu cầu đặt lại mật khẩu cho tài khoản {appName} của bạn. Nhấn vào nút bên dưới để tạo mật khẩu mới.",
+        "introNoName": "Chúng tôi đã nhận được yêu cầu đặt lại mật khẩu cho tài khoản {appName} của bạn. Nhấn vào nút bên dưới để tạo mật khẩu mới.",
+        "button": "Đặt lại mật khẩu",
+        "expiry": "Vì lý do bảo mật, liên kết này sẽ hết hạn sau {expiresIn}.",
+        "ignore": "Không phải bạn yêu cầu? Bạn có thể yên tâm bỏ qua email này.",
+        "unchanged": "Mật khẩu của bạn sẽ không thay đổi trừ khi bạn nhấn vào nút ở trên.",
+        "copyright": "© {currentYear} {companyOwner} Bảo lưu mọi quyền."
+    },
+    "magic-link": {
+        "subject": "Đăng nhập vào {appName}",
+        "byline": "của {companyOwner}",
+        "heading": "Đăng nhập vào {appName}",
+        "intro": "Xin chào {firstName}, nhấn vào nút bên dưới để đăng nhập vào tài khoản {appName} của bạn. Không cần mật khẩu.",
+        "introNoName": "Nhấn vào nút bên dưới để đăng nhập vào tài khoản {appName} của bạn. Không cần mật khẩu.",
+        "button": "Đăng nhập vào {appName}",
+        "expiry": "Liên kết này sẽ hết hạn sau {expiresIn} và chỉ dùng được một lần.",
+        "ignore": "Không phải bạn yêu cầu? Bạn có thể yên tâm bỏ qua email này.",
+        "mistake": "Có thể ai đó đã vô tình nhập địa chỉ email của bạn.",
+        "copyright": "© {currentYear} {companyOwner} Bảo lưu mọi quyền."
+    },
+    "welcome": {
+        "subject": "Chào mừng bạn đến với {appName}!",
+        "byline": "của {companyOwner}",
+        "heading": "Mọi thứ đã sẵn sàng, {firstName}!",
+        "headingNoName": "Mọi thứ đã sẵn sàng!",
+        "intro": "Tài khoản của bạn đã sẵn sàng. Bắt đầu xây dựng với AI chỉ trong vài phút.",
+        "stepsTitle": "Bắt đầu với 3 bước đơn giản:",
+        "step1Title": "1. Tạo Work đầu tiên của bạn",
+        "step1Text": "Mô tả những gì bạn muốn xây dựng: một trang web, một ứng dụng, một trang danh mục và hơn thế nữa",
+        "step2Title": "2. Tạo nội dung bằng AI",
+        "step2Text": "Dùng trình tạo AI để tự động tạo và sắp xếp nội dung",
+        "step3Title": "3. Triển khai Work của bạn",
+        "step3Text": "Xuất bản Work trực tuyến và để AI giữ cho nó luôn được cập nhật",
+        "button": "Tạo Work đầu tiên của bạn",
+        "help": "Cần trợ giúp? Hãy trả lời email này hoặc truy cập trung tâm trợ giúp của chúng tôi.",
+        "copyright": "© {currentYear} {companyOwner} Bảo lưu mọi quyền."
+    }
+}

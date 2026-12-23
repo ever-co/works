@@ -145,7 +145,7 @@ export function QuietHoursRow({
                         </label>
                         <p
                             id={urgentHintId}
-                            className="pl-6 text-xs text-text-muted dark:text-text-muted-dark"
+                            className="ps-6 text-xs text-text-muted dark:text-text-muted-dark"
                         >
                             {t('quietHours.urgentBypassHint')}
                         </p>

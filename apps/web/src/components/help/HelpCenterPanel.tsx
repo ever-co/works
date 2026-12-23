@@ -36,6 +36,7 @@ import { helpArticleHref } from './HelpArticleBlocks';
 import { HelpArticleReader } from './HelpArticleReader';
 import { HelpBuildStamp } from './HelpBuildStamp';
 import { helpSectionMessageKey } from './help-section-label';
+import { TextArrow } from '@/components/ui/text-arrow';
 
 interface SelectedArticle {
     article: HelpArticleMeta;
@@ -393,7 +394,7 @@ export function HelpCenterPanel({ initialTarget, lead, onClose }: HelpCenterPane
                                                     </span>
                                                     {result.heading ? (
                                                         <span className="mt-0.5 block text-xs text-text-secondary dark:text-text-secondary-dark">
-                                                            → {result.heading.text}
+                                                            <TextArrow /> {result.heading.text}
                                                         </span>
                                                     ) : (
                                                         <span className="mt-0.5 block text-xs text-text-secondary dark:text-text-secondary-dark">

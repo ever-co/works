@@ -309,7 +309,7 @@ export function InboxClient({
                                     aria-current={item.id === activeId}
                                     data-testid="inbox-row"
                                     className={cn(
-                                        'w-full text-left px-4 py-3 pr-10 transition-colors',
+                                        'w-full text-start px-4 py-3 pe-10 transition-colors',
                                         item.id === activeId
                                             ? 'bg-surface-secondary dark:bg-card-secondary-dark'
                                             : 'hover:bg-surface-secondary dark:hover:bg-card-primary-dark',
@@ -356,7 +356,7 @@ export function InboxClient({
                                         <ShowDateTime value={item.createdAt} />
                                     </div>
                                 </button>
-                                <div className="absolute top-2 right-1">
+                                <div className="absolute top-2 end-1">
                                     <DropdownMenu>
                                         <DropdownMenuTrigger asChild>
                                             <button

@@ -14,6 +14,7 @@ import {
 import { HelpBuildStamp } from './HelpBuildStamp';
 import { helpArticleHref } from './HelpArticleBlocks';
 import { helpSectionMessageKey } from './help-section-label';
+import { TextArrow } from '@/components/ui/text-arrow';
 
 /**
  * `/help` — the whole manual on one page (AW-25, spec §6.7): every section
@@ -82,9 +83,13 @@ export function HelpManualIndex() {
                                                 {result.article.title}
                                             </Link>
                                             <p className="text-xs text-text-secondary dark:text-text-secondary-dark">
-                                                {result.heading
-                                                    ? `→ ${result.heading.text}`
-                                                    : result.article.summary}
+                                                {result.heading ? (
+                                                    <>
+                                                        <TextArrow /> {result.heading.text}
+                                                    </>
+                                                ) : (
+                                                    result.article.summary
+                                                )}
                                             </p>
                                         </li>
                                     ))}

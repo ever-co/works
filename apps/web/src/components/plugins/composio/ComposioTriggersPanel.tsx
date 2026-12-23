@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
+import { useTranslations } from 'next-intl';
 import { Loader2, RefreshCw, Trash2, Zap } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { deleteComposioTrigger, listComposioTriggers } from '@/app/actions/plugins';
@@ -18,6 +19,7 @@ import { useDateTimeText } from '@/components/ui/show-datetime';
  * then operators provision via API and this panel surfaces the result.
  */
 export function ComposioTriggersPanel() {
+    const t = useTranslations('dashboard.plugins.composio.triggers');
     const [items, setItems] = useState<ComposioTrigger[]>([]);
     const dateTimeText = useDateTimeText();
     const [loading, setLoading] = useState(true);
@@ -29,33 +31,36 @@ export function ComposioTriggersPanel() {
         setError(null);
         const result = await listComposioTriggers();
         if (result.success && result.data) setItems(result.data);
-        else if (!result.success) setError(result.error ?? 'Failed to load triggers');
+        else if (!result.success) setError(result.error ?? t('loadFailed'));
         setLoading(false);
-    }, []);
+    }, [t]);
 
     useEffect(() => {
         void refresh();
     }, [refresh]);
 
-    const handleDelete = useCallback(async (id: string) => {
-        setDeletingId(id);
-        try {
-            const result = await deleteComposioTrigger(id);
-            if (!result.success) {
-                setError(result.error ?? 'Failed to delete trigger');
-                return;
+    const handleDelete = useCallback(
+        async (id: string) => {
+            setDeletingId(id);
+            try {
+                const result = await deleteComposioTrigger(id);
+                if (!result.success) {
+                    setError(result.error ?? t('deleteFailed'));
+                    return;
+                }
+                setItems((prev) => prev.filter((trigger) => trigger.id !== id));
+            } finally {
+                setDeletingId(null);
             }
-            setItems((prev) => prev.filter((t) => t.id !== id));
-        } finally {
-            setDeletingId(null);
-        }
-    }, []);
+        },
+        [t],
+    );
 
     if (loading) {
         return (
             <div className="rounded-lg border border-border dark:border-border-dark p-6 bg-surface dark:bg-surface-dark flex items-center gap-2 text-sm text-text-muted dark:text-text-muted-dark">
                 <Loader2 className="w-4 h-4 animate-spin" />
-                Loading Composio triggers…
+                {t('loading')}
             </div>
         );
     }
@@ -66,14 +71,14 @@ export function ComposioTriggersPanel() {
                 <div className="flex items-center gap-2">
                     <Zap className="w-4 h-4 text-text-muted dark:text-text-muted-dark" />
                     <h2 className="text-sm font-medium text-text dark:text-text-dark">
-                        Composio triggers
+                        {t('title')}
                     </h2>
                 </div>
                 <Button
                     variant="ghost"
                     size="sm"
                     onClick={() => void refresh()}
-                    aria-label="Refresh triggers"
+                    aria-label={t('refresh')}
                 >
                     <RefreshCw className="w-4 h-4" />
                 </Button>
@@ -87,9 +92,13 @@ export function ComposioTriggersPanel() {
 
             {items.length === 0 ? (
                 <div className="p-6 text-sm text-text-muted dark:text-text-muted-dark">
-                    No triggers yet. Create one via{' '}
-                    <code className="font-mono">POST /api/plugins/composio/triggers</code> — UI is
-                    coming in a follow-up.
+                    {t.rich('empty', {
+                        code: (chunks) => (
+                            <code dir="ltr" className="font-mono">
+                                {chunks}
+                            </code>
+                        ),
+                    })}
                 </div>
             ) : (
                 <ul className="divide-y divide-border dark:divide-border-dark">
@@ -106,19 +115,21 @@ export function ComposioTriggersPanel() {
                                     {trigger.enabled ? (
                                         <span className="inline-flex items-center gap-1 text-xs text-success">
                                             <span className="w-1.5 h-1.5 rounded-full bg-success" />
-                                            Enabled
+                                            {t('enabled')}
                                         </span>
                                     ) : (
                                         <span className="text-xs text-text-muted dark:text-text-muted-dark">
-                                            Disabled
+                                            {t('disabled')}
                                         </span>
                                     )}
                                 </div>
                                 <p className="text-xs text-text-muted dark:text-text-muted-dark mt-1">
-                                    Deliveries: {trigger.deliveriesReceived} received,{' '}
-                                    {trigger.deliveriesRejected} rejected
+                                    {t('deliveries', {
+                                        received: trigger.deliveriesReceived,
+                                        rejected: trigger.deliveriesRejected,
+                                    })}
                                     {trigger.lastFiredAt
-                                        ? ` · last fired ${dateTimeText(trigger.lastFiredAt)}`
+                                        ? ` · ${t('lastFired', { date: dateTimeText(trigger.lastFiredAt) })}`
                                         : ''}
                                 </p>
                             </div>
@@ -128,7 +139,7 @@ export function ComposioTriggersPanel() {
                                 onClick={() => void handleDelete(trigger.id)}
                                 disabled={deletingId === trigger.id}
                                 loading={deletingId === trigger.id}
-                                aria-label={`Delete trigger ${trigger.triggerSlug}`}
+                                aria-label={t('delete', { name: trigger.triggerSlug })}
                                 className="text-danger hover:text-danger hover:bg-danger/10"
                             >
                                 <Trash2 className="w-4 h-4" />

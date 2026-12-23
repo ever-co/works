@@ -1,7 +1,8 @@
 'use client';
 
 import { cn } from '@/lib/utils/cn';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
+import { formatMoneyCents } from '@/lib/utils/money';
 import {
     Bot,
     FolderClosed,
@@ -58,18 +59,6 @@ interface StatsOverviewProps {
     teamsTotal?: number;
 }
 
-function formatMoney(cents: number, currency: string): string {
-    try {
-        return new Intl.NumberFormat('en-US', {
-            style: 'currency',
-            currency: currency.toUpperCase(),
-            maximumFractionDigits: cents % 100 === 0 ? 0 : 2,
-        }).format(cents / 100);
-    } catch {
-        return `$${(cents / 100).toFixed(2)}`;
-    }
-}
-
 export function StatsOverview({
     totalWorks = 0,
     totalItems = 0,
@@ -85,6 +74,8 @@ export function StatsOverview({
     teamsTotal,
 }: StatsOverviewProps) {
     const t = useTranslations('dashboard.stats');
+    const locale = useLocale();
+    const wholeMonthSpend = monthSpendCents % 100 === 0;
 
     const statCards: Array<{
         title: string;
@@ -148,7 +139,9 @@ export function StatsOverview({
         },
         {
             title: t('monthSpend'),
-            value: formatMoney(monthSpendCents, monthSpendCurrency),
+            value: formatMoneyCents(monthSpendCents, monthSpendCurrency, locale, {
+                maximumFractionDigits: wholeMonthSpend ? 0 : 2,
+            }),
             icon: Wallet,
             dotColor: 'bg-rose-500',
             change: '+0%',
