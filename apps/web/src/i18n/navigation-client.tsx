@@ -16,6 +16,7 @@ import {
     serializeWorkspaceScope,
 } from '@/lib/workspace-scope';
 import { openDocument } from '@/lib/leave-page';
+import { opensInThisTab } from '@/lib/opens-in-this-tab';
 import { cn } from '@/lib/utils/cn';
 import { navigationBase } from './navigation-base';
 
@@ -89,13 +90,6 @@ function anchorProps(props: Omit<LinkProps, 'href'>): ComponentProps<'a'> {
     return Object.fromEntries(own);
 }
 
-function opensInThisTab(event: MouseEvent<HTMLAnchorElement>): boolean {
-    const withModifier = event.metaKey || event.ctrlKey || event.shiftKey || event.altKey;
-    const target = event.currentTarget.target;
-    const inThisTab = target === '' || target === '_self';
-    return inThisTab && !withModifier;
-}
-
 type AnchorProps = Omit<ComponentProps<'a'>, 'ref'> & { href: string };
 
 /** Loads a new document after the saves of this page, and shows at once that it is on its way. */
@@ -116,7 +110,7 @@ const NewDocumentLink = forwardRef<HTMLAnchorElement, AnchorProps>(function NewD
 
     const openAnew = (event: MouseEvent<HTMLAnchorElement>) => {
         onClick?.(event);
-        if (event.defaultPrevented || !opensInThisTab(event)) return;
+        if (event.defaultPrevented || !opensInThisTab(event, event.currentTarget)) return;
         event.preventDefault();
         if (isLeaving) return;
         setIsLeaving(true);
