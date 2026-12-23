@@ -15,7 +15,7 @@ import { describe, expect, it } from 'vitest';
  * `x instanceof Error ?`. A read inside a `console.*` call is logging, not a place.
  *
  * The places that were there when the check arrived are counted per file in KNOWN_PLACES. A count
- * may only go down: lower it, or remove the line, when a file is fixed.
+ * may only go down, and the check fails until a fixed file's count is lowered or its line removed.
  */
 
 const SRC = join(__dirname, '..', '..');
@@ -221,6 +221,14 @@ function scannedFiles(): Array<{ name: string; source: string }> {
     }));
 }
 
+/** What to change in KNOWN_PLACES for a file that now has fewer places than its count. */
+function lowerCountAdvice(name: string, found: number, allowed: number): string {
+    if (found === 0) {
+        return `${name}: found none, counted ${allowed}: remove its line`;
+    }
+    return `${name}: found ${found}, counted ${allowed}: lower it to ${found}`;
+}
+
 describe('caughtErrorMessageLines', () => {
     const lines = (source: string) => caughtErrorMessageLines(source, 'Sample.tsx');
 
@@ -249,17 +257,49 @@ describe('caughtErrorMessageLines', () => {
     });
 });
 
+describe('lowerCountAdvice', () => {
+    it('says what to write once a file has fewer places than its count', () => {
+        expect(lowerCountAdvice('components/goals/GoalForm.tsx', 1, 3)).toBe(
+            'components/goals/GoalForm.tsx: found 1, counted 3: lower it to 1',
+        );
+        expect(lowerCountAdvice('components/goals/GoalForm.tsx', 0, 2)).toBe(
+            'components/goals/GoalForm.tsx: found none, counted 2: remove its line',
+        );
+    });
+});
+
+let scanned: Map<string, number[]> | undefined;
+
+/** The lines of each scanned file's places, read once for both checks below. */
+function placesByFile(): Map<string, number[]> {
+    if (!scanned) {
+        scanned = new Map();
+        for (const file of scannedFiles()) {
+            scanned.set(file.name, caughtErrorMessageLines(file.source, file.name));
+        }
+    }
+    return scanned;
+}
+
 describe('caught error messages in client code', () => {
     it('only goes down: each file shows at most its known number of raw error messages', () => {
         const findings: string[] = [];
-        for (const file of scannedFiles()) {
-            const found = caughtErrorMessageLines(file.source, file.name);
-            const allowed = KNOWN_PLACES[file.name] ?? 0;
+        for (const [name, found] of placesByFile()) {
+            const allowed = KNOWN_PLACES[name] ?? 0;
             if (found.length <= allowed) continue;
-            const where = found.map((line) => `${file.name}:${line}`).join(', ');
+            const where = found.map((line) => `${name}:${line}`).join(', ');
             findings.push(`${where} (${found.length} places, ${allowed} known)`);
         }
         const report = findings.length ? `${findings.join('\n')}\n\n${HOW_TO_FIX}` : '';
         expect(report).toBe('');
+    });
+
+    it('keeps each known count at the number of places the file still has', () => {
+        const advice: string[] = [];
+        for (const [name, allowed] of Object.entries(KNOWN_PLACES)) {
+            const found = placesByFile().get(name)?.length ?? 0;
+            if (found < allowed) advice.push(lowerCountAdvice(name, found, allowed));
+        }
+        expect(advice.join('\n')).toBe('');
     });
 });
