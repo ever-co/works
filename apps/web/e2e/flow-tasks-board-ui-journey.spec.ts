@@ -126,6 +126,11 @@ function searchFor(tag: string): string {
     return `?search=${encodeURIComponent(tag)}`;
 }
 
+/** A choice of the open "Move →" menu. It opens over the page, outside the card. */
+function moveTarget(page: Page, status: string) {
+    return page.getByRole('menuitem', { name: status, exact: true });
+}
+
 /** The kanban card element (a draggable div) carrying `title`. */
 function kanbanCard(page: Page, title: string) {
     return page.locator('[draggable="true"]').filter({ hasText: title }).first();
@@ -330,7 +335,7 @@ test.describe('Tasks board — kanban Move → transition (seeded UI)', () => {
         await expect(card).toBeVisible({ timeout: 30_000 });
 
         await expect(async () => {
-            const todoItem = card.getByRole('button', { name: 'To do', exact: true });
+            const todoItem = moveTarget(page, 'To do');
             if (!(await todoItem.isVisible().catch(() => false))) {
                 await card
                     .getByRole('button', { name: /move/i })
@@ -341,12 +346,12 @@ test.describe('Tasks board — kanban Move → transition (seeded UI)', () => {
         }).toPass({ timeout: 30_000 });
 
         // Legal targets present (named from the status catalogue)…
-        await expect(card.getByRole('button', { name: 'To do', exact: true })).toBeVisible();
-        await expect(card.getByRole('button', { name: 'Cancelled', exact: true })).toBeVisible();
+        await expect(moveTarget(page, 'To do')).toBeVisible();
+        await expect(moveTarget(page, 'Cancelled')).toBeVisible();
         // …illegal ones never offered from backlog.
-        await expect(card.getByRole('button', { name: 'Done', exact: true })).toHaveCount(0);
-        await expect(card.getByRole('button', { name: 'In review', exact: true })).toHaveCount(0);
-        await expect(card.getByRole('button', { name: 'In progress', exact: true })).toHaveCount(0);
+        await expect(moveTarget(page, 'Done')).toHaveCount(0);
+        await expect(moveTarget(page, 'In review')).toHaveCount(0);
+        await expect(moveTarget(page, 'In progress')).toHaveCount(0);
     });
 
     test('moving a card backlog → todo via the kanban menu persists (API + reload agree)', async ({
@@ -366,7 +371,7 @@ test.describe('Tasks board — kanban Move → transition (seeded UI)', () => {
         // Open the Move menu and click "To do"; retry until the API confirms
         // the server-action transition landed (absorbs the hydration race).
         await expect(async () => {
-            const todoItem = card.getByRole('button', { name: 'To do', exact: true });
+            const todoItem = moveTarget(page, 'To do');
             if (!(await todoItem.isVisible().catch(() => false))) {
                 await card
                     .getByRole('button', { name: /move/i })
@@ -385,7 +390,7 @@ test.describe('Tasks board — kanban Move → transition (seeded UI)', () => {
         const reloaded = kanbanCard(page, title);
         await expect(reloaded).toBeVisible({ timeout: 30_000 });
         await expect(async () => {
-            const inProgress = reloaded.getByRole('button', { name: 'In progress', exact: true });
+            const inProgress = moveTarget(page, 'In progress');
             if (!(await inProgress.isVisible().catch(() => false))) {
                 await reloaded
                     .getByRole('button', { name: /move/i })
@@ -394,7 +399,7 @@ test.describe('Tasks board — kanban Move → transition (seeded UI)', () => {
             }
             await expect(inProgress).toBeVisible({ timeout: 2_000 });
         }).toPass({ timeout: 30_000 });
-        await expect(reloaded.getByRole('button', { name: 'To do', exact: true })).toHaveCount(0);
+        await expect(moveTarget(page, 'To do')).toHaveCount(0);
     });
 
     test('moving a todo card → in progress via the kanban menu reflects on the API', async ({
@@ -414,7 +419,7 @@ test.describe('Tasks board — kanban Move → transition (seeded UI)', () => {
         await expect(card).toBeVisible({ timeout: 30_000 });
 
         await expect(async () => {
-            const item = card.getByRole('button', { name: 'In progress', exact: true });
+            const item = moveTarget(page, 'In progress');
             if (!(await item.isVisible().catch(() => false))) {
                 await card
                     .getByRole('button', { name: /move/i })
@@ -444,7 +449,7 @@ test.describe('Tasks board — kanban Move → transition (seeded UI)', () => {
 
         // EW-P1-6: NEXT_STATUS.cancelled === ['backlog', 'todo'].
         await expect(async () => {
-            const todoItem = card.getByRole('button', { name: 'To do', exact: true });
+            const todoItem = moveTarget(page, 'To do');
             if (!(await todoItem.isVisible().catch(() => false))) {
                 await card
                     .getByRole('button', { name: /move/i })
@@ -453,9 +458,9 @@ test.describe('Tasks board — kanban Move → transition (seeded UI)', () => {
             }
             await expect(todoItem).toBeVisible({ timeout: 2_000 });
         }).toPass({ timeout: 30_000 });
-        await expect(card.getByRole('button', { name: 'Backlog', exact: true })).toBeVisible();
-        await expect(card.getByRole('button', { name: 'In progress', exact: true })).toHaveCount(0);
-        await expect(card.getByRole('button', { name: 'Done', exact: true })).toHaveCount(0);
+        await expect(moveTarget(page, 'Backlog')).toBeVisible();
+        await expect(moveTarget(page, 'In progress')).toHaveCount(0);
+        await expect(moveTarget(page, 'Done')).toHaveCount(0);
     });
 });
 
