@@ -53,7 +53,7 @@ The morning read at the top of the page (**Today**, **Needs you**, **Working now
 
 1. an explicit `?tz=` on the API call (an override; an unknown zone is a `400`);
 2. your **profile time zone** (Settings → Profile → Time zone) — when you have set one, it always wins, on every device;
-3. your **browser's** time zone, when the profile has none. The dashboard keeps it in a small `ew-browser-tz` cookie, so the server-rendered page already uses it on the first paint, and sends it as `?browserTz=`. An unknown zone there is simply ignored;
+3. your **browser's** time zone, when the profile has none. The sign-in pages, the start without an account and the dashboard keep it in a small `ew-browser-tz` cookie, so the server-rendered page already uses it on the first paint, and sends it as `?browserTz=`. An unknown zone there is simply ignored;
 4. UTC, reported as `timezoneFallback: true`.
 
 Before the browser zone was sent, an account without a profile time zone saw UTC's day, so late in the UTC evening nothing was "today" and the panel said _Nothing scheduled today_ while schedules were active. The dashboard never writes your profile: set the profile time zone if you want one fixed zone everywhere.
@@ -138,7 +138,7 @@ Arriving at the Dashboard with `?newUser=true` and an empty Idea queue **starts 
 
 ### Works
 
-**Works** lists your six most recent Works as cards, with **+ Add** opening the picker at `/new?type=website`. Once you have more than five Works, **View all (N)** opens the `/works` catalog. An account with no Works sees _"No works yet"_ with a **Create Your First Work** button that opens the same picker. See [Creating a Work](./creating-a-work.md).
+**Works** lists your six most recent Works as cards, with **+ Add** opening the picker at `/new?type=website`. Once you have more than five Works, **View all (N)** opens the `/works` catalog. An account with no Works sees _"No Works yet"_ with a **Create Your First Work** button that opens the same picker. See [Creating a Work](./creating-a-work.md).
 
 ### Tasks
 

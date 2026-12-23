@@ -9,6 +9,7 @@ import type { AgentBudgetSnapshot } from '@/lib/api/agents';
 import { SHORT_DATE, useDateTimeText } from '@/components/ui/show-datetime';
 import { cn } from '@/lib/utils/cn';
 import { AgentBudgetCapForm } from './AgentBudgetCapForm';
+import { formatMoneyCents } from '@/lib/utils/money';
 
 interface Props {
     agentId: string;
@@ -20,18 +21,6 @@ interface Props {
 
 /** The API counts a budget in whole UTC days, weeks and months. */
 const PERIOD_DATE: Intl.DateTimeFormatOptions = { ...SHORT_DATE, timeZone: 'UTC' };
-
-function formatMoney(cents: number, currency: string, locale: string): string {
-    try {
-        return new Intl.NumberFormat(locale, {
-            style: 'currency',
-            currency,
-            currencyDisplay: 'narrowSymbol',
-        }).format(cents / 100);
-    } catch {
-        return `${(cents / 100).toFixed(2)} ${currency}`;
-    }
-}
 
 /** A failed read gives null, so the card never shows a spend or a cap it could not read. */
 async function readBudget(agentId: string): Promise<AgentBudgetSnapshot | null> {
@@ -172,12 +161,20 @@ export function AgentBudgetsClient({ agentId, initial, ownerOnly = false }: Prop
                             {t('spentThisPeriod')}
                         </div>
                         <div className="text-2xl font-semibold text-text dark:text-text-dark mt-0.5">
-                            {formatMoney(snapshot.currentSpendCents, snapshot.currency, locale)}
+                            {formatMoneyCents(
+                                snapshot.currentSpendCents,
+                                snapshot.currency,
+                                locale,
+                            )}
                         </div>
                         {snapshot.capCents != null ? (
                             <div className="text-xs text-text-muted dark:text-text-muted-dark">
                                 {t('capOf', {
-                                    cap: formatMoney(snapshot.capCents, snapshot.currency, locale),
+                                    cap: formatMoneyCents(
+                                        snapshot.capCents,
+                                        snapshot.currency,
+                                        locale,
+                                    ),
                                 })}
                             </div>
                         ) : (

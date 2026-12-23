@@ -14,7 +14,9 @@ import {
     cloudRemoveAvailability,
     createLabelPrice,
     formatSince,
+    hourly,
     initialCloudForm,
+    money,
     sizesForRegion,
     withOptionDefaults,
 } from './cloud.shared';
@@ -186,9 +188,20 @@ describe('cloud.shared (FL-17)', () => {
         ]);
     });
 
+    it('writes a price in the language of the page and keeps the currency of the provider', () => {
+        expect(money(2_400, 'USD', 'en')).toBe('$24');
+        expect(money(284, 'USD', 'en')).toBe('$2.84');
+        expect(money(Number.NaN, 'USD', 'en')).toBe('$0.00');
+        expect(hourly(3.6, 'USD', 'en')).toBe('$0.036');
+        expect(hourly(119, undefined, 'en')).toBe('$1.19');
+        expect(money(284, 'EUR', 'de')).toBe('2,84\u00a0€');
+        expect(hourly(3.6, 'USD', 'de')).toBe('0,036\u00a0$');
+    });
+
     it('puts the price on the Create button and reads a changed price', () => {
-        expect(createLabelPrice(OPTIONS.sizes[1], 'USD')).toBe('$24');
-        expect(createLabelPrice(null)).toBeNull();
+        expect(createLabelPrice(OPTIONS.sizes[1], 'USD', 'en')).toBe('$24');
+        expect(createLabelPrice(OPTIONS.sizes[1], 'USD', 'de')).toBe('24\u00a0$');
+        expect(createLabelPrice(null, 'USD', 'en')).toBeNull();
         expect(
             changedPriceOf({
                 code: 'invalid',

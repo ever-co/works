@@ -575,11 +575,12 @@ describe('runStatsAreFloor', () => {
 
 describe('formatAgentCost', () => {
     it('cents as dollars', () => {
-        expect(formatAgentCost(310)).toBe('$3.10');
-        expect(formatAgentCost(0)).toBe('$0.00');
-        expect(formatAgentCost(null)).toBeNull();
-        expect(formatAgentCost(-1)).toBeNull();
-        expect(formatAgentCost(Number.NaN)).toBeNull();
+        expect(formatAgentCost(310, 'en')).toBe('$3.10');
+        expect(formatAgentCost(310, 'de')).toBe('3,10\u00a0$');
+        expect(formatAgentCost(0, 'en')).toBe('$0.00');
+        expect(formatAgentCost(null, 'en')).toBeNull();
+        expect(formatAgentCost(-1, 'en')).toBeNull();
+        expect(formatAgentCost(Number.NaN, 'en')).toBeNull();
     });
 });
 

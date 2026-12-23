@@ -210,7 +210,7 @@
         },
         "register": {
             "title": "Maak uw account aan",
-            "subtitle": "Begin vandaag met het bouwen van geweldige werken",
+            "subtitle": "Begin vandaag met het bouwen van geweldige Works",
             "form": {
                 "name": {
                     "label": "Volledige naam",
@@ -1447,7 +1447,8 @@
                 "ideas": "Ideeën",
                 "works": "Works",
                 "sites": "Sites"
-            }
+            },
+            "add": "Toevoegen"
         },
         "missionsPage": {
             "title": "Missies",
@@ -1540,7 +1541,8 @@
                 },
                 "created": "Missie aangemaakt",
                 "error": "Kon de Missie niet aanmaken. Probeer het opnieuw."
-            }
+            },
+            "loadFailed": "De Missies konden niet worden geladen."
         },
         "memoryPage": {
             "files": {
@@ -1668,7 +1670,8 @@
                 "open": "Open",
                 "subtitle": "Wat je agents onthouden van hun runs — los van geüploade documenten.",
                 "title": "Agentgeheugen",
-                "unavailable": "Geen agentgeheugen-provider ingeschakeld."
+                "unavailable": "Geen agentgeheugen-provider ingeschakeld.",
+                "unavailableHint": "Schakel op de pagina {plugins} een plugin voor agentgeheugen in om er een te gebruiken."
             },
             "review": {
                 "accept": "Accepteren",
@@ -2830,6 +2833,15 @@
             "scopedSection": {
                 "addExisting": "Bestaande Taak toevoegen",
                 "newTask": "Nieuwe Taak",
+                "doneOfTotal": "<pair><strong>{done}</strong> / {total}</pair> klaar",
+                "openCount": "{count, plural, one {# open Taak} other {# open Taken}}",
+                "noneYet": "Nog geen Taken",
+                "allComplete": "Alle Taken voltooid",
+                "scopes": {
+                    "workId": "in dit Work",
+                    "missionId": "in deze Missie",
+                    "ideaId": "in dit Idee"
+                },
                 "assignTitle": "Een bestaande Taak toevoegen",
                 "assignSubtitle": "Kies een Taak uit je backlog in plaats van een nieuwe te maken.",
                 "assignSearchPlaceholder": "Taken zoeken…",
@@ -2852,7 +2864,14 @@
                 "confirmBody": "{title} wordt uit deze lijst verwijderd. De Taak zelf blijft bestaan en kan later opnieuw worden toegevoegd.",
                 "confirmCancel": "Annuleren",
                 "confirmSubmit": "Verwijderen",
-                "confirmPending": "Verwijderen…"
+                "confirmPending": "Verwijderen…",
+                "columns": {
+                    "slug": "Slug",
+                    "title": "Titel",
+                    "status": "Status",
+                    "priority": "Prioriteit",
+                    "updated": "Bijgewerkt"
+                }
             },
             "list": {
                 "newTask": "Nieuwe Taak",
@@ -2995,7 +3014,7 @@
                     "parkedHint": "Deze run staat in de wacht. Hervat hem om dezelfde sessie voort te zetten, eventueel met een nieuwe instructie.",
                     "waitingForAnswer": "De agent heeft deze run gepauzeerd met een vraag voor je.",
                     "answerInInbox": "Beantwoorden in de Inbox",
-                    "parkedHintQuestion": "Answer the question in the Inbox to continue on the same branch. Archive the question there if you want to drop this run.",
+                    "parkedHintQuestion": "Beantwoord de vraag hier in het gesprek van de taak of in de Inbox om op dezelfde branch verder te gaan. Wil je deze run laten vallen, archiveer de vraag dan in de Inbox.",
                     "steerPlaceholder": "Stuur de actieve agent een bericht…",
                     "resumePlaceholder": "Optionele instructie om mee te hervatten…",
                     "steer": "Bijsturen",
@@ -3274,7 +3293,38 @@
                 "section": "Activiteit",
                 "empty": "Nog geen activiteit vastgelegd voor deze Taak.",
                 "viewRuns": "Runs bekijken",
-                "truncated": "{shown} van {total} vermeldingen weergegeven"
+                "truncated": "{shown} van {total} vermeldingen weergegeven",
+                "rows": {
+                    "created": "Gemaakt",
+                    "deleted": "Verwijderd",
+                    "edited": "Bewerkt",
+                    "changed": "Gewijzigd: {fields}",
+                    "fields": {
+                        "title": "titel",
+                        "description": "beschrijving",
+                        "priority": "prioriteit",
+                        "labels": "labels",
+                        "parentTaskId": "bovenliggende taak",
+                        "requireAllApprovers": "goedkeuringsregel",
+                        "estimateMinutes": "schatting",
+                        "dueAt": "einddatum",
+                        "startAt": "startdatum"
+                    },
+                    "scheduled": "Run gepland voor {time}",
+                    "unscheduled": "Geplande run verwijderd",
+                    "moved": "Verplaatst van {from} naar {to}",
+                    "runStarted": "Run gestart met een agent",
+                    "runWaiting": "Run met een agent wacht op start",
+                    "runNotStarted": "Run met een agent niet gestart",
+                    "assigneeAdded": "Verantwoordelijke toegevoegd",
+                    "assigneeRemoved": "Verantwoordelijke verwijderd",
+                    "blockerAdded": "Geblokkeerd door een andere taak",
+                    "blockerRemoved": "Niet meer geblokkeerd door een andere taak",
+                    "instanceCreated": "Herhaling nu gestart",
+                    "commented": "Reactie toegevoegd",
+                    "line": "<task>{name}</task>: {what}",
+                    "unnamedTask": "Een taak"
+                }
             },
             "templates": {
                 "workflowsSection": "Mijn workflows",
@@ -3435,7 +3485,20 @@
                 "pickAgent": "Kies welke Agent deze Taak moet uitvoeren.",
                 "alreadyInFlight": "Er loopt al een uitvoering voor deze Agent.",
                 "runFailed": "Uitvoering mislukt.",
-                "refusedFallback": "De uitvoering is niet gestart."
+                "refusedFallback": "De uitvoering is niet gestart.",
+                "refusals": {
+                    "jobRuntimeNotConfigured": "De uitvoering is niet gestart: op deze installatie is geen job-runtime voor achtergrondjobs geconfigureerd. Stel er een in en voer de Taak daarna opnieuw uit.",
+                    "agentNotFound": "De uitvoering is niet gestart: deze Agent is niet gevonden. Kies een andere.",
+                    "appChangesPaused": "Wijzigingen aan apps zijn door de beheerder gepauzeerd. Je Taken en geschiedenis blijven bewaard; probeer het opnieuw zodra wijzigingen weer mogelijk zijn.",
+                    "noCommitPermission": "Deze Agent mag niet committen, en wijzigingen aan een app lopen altijd via een branch.",
+                    "noIsolatedRuntime": "De code van deze app kan alleen op een van je machines of in een geïsoleerde sandbox draaien, en er is niets ingesteld.",
+                    "noEligibleMachine": "Geen van je machines kan deze app-wijziging nu uitvoeren: geen enkele heeft wat ervoor nodig is. Stel er een in, of voer deze Taak uit in een geïsoleerde sandbox.",
+                    "missionAgentCannotOpenPullRequests": "Deze Taak hoort bij een Missie en het Work ervan is een repository. Hij draait alleen met een Agent die mag committen en pull requests mag openen.",
+                    "missionTaskIsolationOff": "Deze Taak hoort bij een Missie en het Work ervan is een repository. Hij draait alleen zolang de Taakisolatie van het Work aanstaat.",
+                    "missionAgentsMayMerge": "Volgens het Mergebeleid van dit Work mogen Agents hun eigen pull requests mergen, en de Missie staat dat niet toe. De Taken ervan worden niet gestart.",
+                    "missionWorkUnreadable": "Het Work van deze Taak kon niet worden gelezen, dus er is niets gestart. Probeer het opnieuw.",
+                    "containmentDowngrade": "Deze machine voert app-wijzigingen uit zonder geïsoleerde homemap. Sta het één keer toe, of voer deze taak uit in een geïsoleerde sandbox."
+                }
             },
             "deliveryPosts": {
                 "runStarted": "Uitvoering gestart.",
@@ -3464,7 +3527,53 @@
                 "answerRecorded": "Vastgelegd als jouw antwoord op de vraag, maar het heeft geen uitvoering bereikt. Hervat de uitvoering om door te gaan.",
                 "answerRoutingFailed": "Opgeslagen, maar het kon niet als antwoord op de vraag naar de uitvoering worden gestuurd. Bekijk de vraag in de Inbox en antwoord daar als die nog openstaat.",
                 "answerTooLong": "Opgeslagen, maar niet verstuurd als antwoord op de vraag: de tekst is langer dan {limit} tekens. Maak hem korter en verstuur hem opnieuw, of antwoord in de Inbox."
-            }
+            },
+            "changesSheet": {
+                "title": "Wijzigingen",
+                "files": "{count, plural, one {1 bestand} other {# bestanden}}",
+                "label": "Wijzigingen van de Taak",
+                "loading": "Diff laden…",
+                "patchOmitted": "Patch weggelaten: het antwoord heeft de maximale grootte bereikt.",
+                "cappedLink": "Dit voorbeeld is ingekort. <link>Open de volledige diff in de pull request</link>.",
+                "capped": "Dit voorbeeld is ingekort. Open de branch bij je Git-provider voor de volledige diff.",
+                "empty": "Nog geen bestandswijzigingen op deze branch.",
+                "errors": {
+                    "notFound": "Deze Taak heeft nog geen branch of pull request om te vergelijken.",
+                    "providerUnavailable": "De gekoppelde Git-provider kan geen diff leveren. Koppel een provider die dat wel kan, of open de pull request rechtstreeks.",
+                    "failed": "De diff kon niet worden geladen. Probeer het zo meteen opnieuw."
+                }
+            },
+            "runHistory": {
+                "title": "Runs",
+                "pages": "Pagina's van de runs-geschiedenis",
+                "range": "Runs {from}–{to}",
+                "viewLogs": "Logs bekijken"
+            },
+            "prPill": {
+                "title": "Pull request #{number}: {state}",
+                "notFoundLong": "niet gevonden bij de Git-provider (verwijderd of niet meer zichtbaar voor de koppeling)",
+                "blocked": "geblokkeerd door de wijzigingsbeveiliging van een App Work, voeg hem zo niet samen",
+                "states": {
+                    "open": "open",
+                    "draft": "concept",
+                    "merged": "samengevoegd",
+                    "closed": "gesloten",
+                    "notFound": "niet gevonden"
+                },
+                "refused": "geweigerd",
+                "checks": {
+                    "passing": "controles geslaagd",
+                    "failing": "controles mislukt",
+                    "pending": "controles bezig",
+                    "unknown": "geen controles gemeld"
+                },
+                "failingChecks": "Mislukt: {names}"
+            },
+            "templatesPage": {
+                "title": "Taaksjablonen",
+                "description": "Kant-en-klare Taakvormen (bugtriage, weekoverzicht, releasechecklist) waarvan status, labels en subtaken al zijn ingesteld."
+            },
+            "taskTitle": "Taak"
         },
         "skillsPage": {
             "title": "Vaardigheden",
@@ -3550,7 +3659,19 @@
                         "config": "Configuratie",
                         "asset": "Hulpbestand"
                     }
-                }
+                },
+                "danger": {
+                    "title": "Gevarenzone",
+                    "cancel": "Annuleren",
+                    "body": "Een Vaardigheid verwijderen is definitief. De bindingen worden automatisch mee verwijderd.",
+                    "confirm": "Verwijderen bevestigen",
+                    "delete": "Deze Vaardigheid verwijderen",
+                    "failed": "Verwijderen mislukt"
+                },
+                "saveFailed": "Opslaan mislukt",
+                "targetRequired": "Kies eerst een doel.",
+                "bindFailed": "Koppelen mislukt",
+                "unbindFailed": "Ontkoppelen mislukt"
             },
             "tabs": {
                 "label": "Onderdelen van vaardigheden",
@@ -3740,6 +3861,12 @@
                 "provenanceCatalogLong": "Geïnstalleerd uit de catalogus als “{slug}”, versie {version}.",
                 "provenanceCapturedLong": "Opgesteld op basis van een run.",
                 "openRun": "Deze run openen"
+            },
+            "skillTitle": "Vaardigheid",
+            "slashCommands": "Slash-opdrachten van vaardigheden",
+            "templatesPage": {
+                "title": "Vaardigheidssjablonen",
+                "description": "Herbruikbare Vaardigheidsteksten (conventies, naslag, stijlgidsen) die je Agenten via bindingen kunnen gebruiken."
             }
         },
         "templatesPage": {
@@ -4072,7 +4199,8 @@
                 "description": "Volledige fork: kopieert de metadata en de niet-afgewezen Ideeën (als In afwachting). Works worden NIET gekloond: ze blijven gekoppeld aan de bron.",
                 "titleLabel": "Titel voor de nieuwe Missie (optioneel)",
                 "cancel": "Annuleren",
-                "confirm": "Missie klonen"
+                "confirm": "Missie klonen",
+                "copyOf": "Kopie van {title}"
             },
             "completeDialog": {
                 "title": "Deze Missie voltooien",
@@ -4116,7 +4244,8 @@
                     "tasks-filed": "Taken aangemaakt op de App Works of Repository Works van de Missie.",
                     "no-tasks": "Niets nieuws om aan te maken op de App Works of Repository Works van de Missie.",
                     "spawned-and-tasks-filed": "Nieuwe Ideeën gegenereerd en Taken aangemaakt op de App Works of Repository Works van de Missie."
-                }
+                },
+                "runNowStatus": "Nu uitvoeren: {status}"
             },
             "goals": {
                 "title": "Doelen",
@@ -4185,6 +4314,13 @@
                 "neverRan": "Nooit uitgevoerd",
                 "viaStandingTasks": "Doorlopende taken op {name}",
                 "viaStandingTasksUnnamed": "Doorlopende taken op een gekoppeld Work"
+            },
+            "agentsTab": {
+                "title": "Agenten",
+                "newAgent": "Nieuwe Agent",
+                "pageTitle": "Agenten: Missie",
+                "subtitle": "Agenten die bij deze Missie horen.",
+                "empty": "Bij deze Missie horen nog geen Agenten."
             }
         },
         "ideasPage": {
@@ -4406,11 +4542,12 @@
                     "deleted": "Idee verwijderd",
                     "actionError": "Actie mislukt. Probeer het opnieuw."
                 }
-            }
+            },
+            "loadFailed": "De Ideeën konden niet worden geladen."
         },
         "header": {
             "welcome": "Welkom terug, {username}!",
-            "subtitle": "Beheer je AI-aangedreven werken en volg hun prestaties",
+            "subtitle": "Beheer je AI-aangedreven Works en volg hun prestaties",
             "onboarding": {
                 "badge": "Ingebruikname {currentStep}/{totalSteps}",
                 "dismiss": "Ingebruikname-snelkoppeling verbergen"
@@ -4446,12 +4583,12 @@
                     "title": "Snelle tips",
                     "tip1": "Maak je eerste Work door op de knop 'Work maken' op het dashboard te klikken.",
                     "tip2": "Gebruik de AI-generator om je Work automatisch te vullen met relevante items.",
-                    "tip3": "Verbind je GitHub-account om je werken te synchroniseren en als repositories te implementeren.",
+                    "tip3": "Verbind je GitHub-account om je Works te synchroniseren en als repositories te implementeren.",
                     "tip4": "Druk op elk moment op ? om dit Help & Bronnen-paneel opnieuw te openen."
                 },
                 "shortcuts": {
                     "title": "Toetsenbord-snelkoppelingen",
-                    "search": "Werken doorzoeken",
+                    "search": "Works doorzoeken",
                     "newWork": "Nieuw Work maken",
                     "help": "Help openen",
                     "hint": "Gebruik Cmd op Mac of Ctrl op Windows/Linux",
@@ -4482,7 +4619,7 @@
                     "a1s2": "De AI onderzoekt bronnen en stelt items, categorieën en tags op.",
                     "a1s3": "Bekijk en bewerk of genereer alles opnieuw vóór publicatie.",
                     "q2": "Hoe verbind ik GitHub?",
-                    "a2": "Verbind het om je works als repository’s te synchroniseren en te implementeren:",
+                    "a2": "Verbind het om je Works als repository’s te synchroniseren en te implementeren:",
                     "a2s1": "Open Instellingen → Integraties en klik op Verbinden bij GitHub.",
                     "a2s2": "Autoriseer Ever Works en kies een account of organisatie.",
                     "a2s3": "Kies de repository om te synchroniseren of implementeren vanuit je Work.",
@@ -4594,7 +4731,7 @@
         },
         "activity": {
             "title": "Activiteitenlogboek",
-            "subtitle": "Volg alle bewerkingen in je werken",
+            "subtitle": "Volg alle bewerkingen in je Works",
             "viewToggle": {
                 "log": "Logboek",
                 "schedules": "Planningen",
@@ -4897,7 +5034,7 @@
             },
             "kanban": {
                 "empty": "Geen activiteiten hier",
-                "noWork": "Geen werk",
+                "noWork": "Geen Work",
                 "loadMore": "{count} meer laden",
                 "columns": {
                     "pending": "In afwachting",
@@ -5054,7 +5191,7 @@
         },
         "works": {
             "title": "Works",
-            "subtitle": "Beheer en organiseer je AI-aangedreven werken",
+            "subtitle": "Beheer en organiseer je AI-aangedreven Works",
             "summary": {
                 "totalWorks": "Totaal Works",
                 "generating": "Genereren",
@@ -5062,20 +5199,20 @@
             },
             "recent": "Works",
             "viewAll": "Alle bekijken ({count})",
-            "search": "Werken doorzoeken...",
+            "search": "Works doorzoeken...",
             "create": "Work maken",
-            "showing": "Weergeven van {current} van {total} werken",
-            "searchFailed": "Kon werken niet doorzoeken. Probeer het opnieuw.",
+            "showing": "Weergeven van {current} van {total} Works",
+            "searchFailed": "Kon Works niet doorzoeken. Probeer het opnieuw.",
             "pagination": {
                 "previous": "Vorige",
                 "next": "Volgende"
             },
             "empty": {
-                "title": "Nog geen werken",
+                "title": "Nog geen Works",
                 "description": "Maak je eerste AI-aangedreven Work om te beginnen met organiseren en tonen van je inhoud.",
                 "action": "Maak je eerste Work",
                 "notFound": {
-                    "title": "Geen werken gevonden",
+                    "title": "Geen Works gevonden",
                     "withSearch": "Pas je zoektermen aan",
                     "withoutSearch": "Maak je eerste AI-aangedreven Work om te beginnen"
                 }
@@ -5087,7 +5224,7 @@
             "kanban": {
                 "items": "{count} items",
                 "noDescription": "Geen beschrijving",
-                "empty": "Geen werken hier",
+                "empty": "Geen Works hier",
                 "loadMore": "{count} meer laden",
                 "columns": {
                     "not_started": "Niet gestart",
@@ -5291,7 +5428,7 @@
             },
             "data": {
                 "exportTitle": "Gegevens exporteren",
-                "exportDescription": "Download je accountgegevens inclusief werken, plugin-instellingen en profielinformatie als een JSON-bestand.",
+                "exportDescription": "Download je accountgegevens inclusief Works, plugin-instellingen en profielinformatie als een JSON-bestand.",
                 "includeSecrets": "Geheime instellingen opnemen (API-sleutels, tokens) — geëxporteerd als gemaskeerde waarden",
                 "secretsWarning": "Geheime instellingen worden geëxporteerd als gemaskeerde waarden. Je moet ze handmatig vervangen door echte credentials voordat je importeert.",
                 "sections": {
@@ -5308,7 +5445,7 @@
                 "exportSuccess": "Gegevens succesvol geëxporteerd",
                 "exportError": "Kon gegevens niet exporteren",
                 "importTitle": "Gegevens importeren",
-                "importDescription": "Importeer gegevens uit een eerder geëxporteerd JSON-bestand. Je kunt conflicten oplossen voor werken met overeenkomende slugs.",
+                "importDescription": "Importeer gegevens uit een eerder geëxporteerd JSON-bestand. Je kunt conflicten oplossen voor Works met overeenkomende slugs.",
                 "importButton": "Gegevens importeren",
                 "syncTitle": "GitHub-synchronisatie",
                 "syncDescription": "Synchroniseer je accountconfiguratie naar een privé GitHub-repository voor back-up en migratie tussen instanties.",
@@ -5347,6 +5484,12 @@
                     "worksUpdated": "Works bijgewerkt",
                     "worksSkipped": "Works overgeslagen",
                     "pluginsImported": "Plugins geïmporteerd",
+                    "agentsImported": "Agenten geïmporteerd",
+                    "agentsSkipped": "Agenten overgeslagen",
+                    "skillsImported": "Vaardigheden geïmporteerd",
+                    "skillsSkipped": "Vaardigheden overgeslagen",
+                    "tasksImported": "Taken geïmporteerd",
+                    "tasksSkipped": "Taken overgeslagen",
                     "warnings": "Waarschuwingen",
                     "errors": "Fouten"
                 },
@@ -5385,10 +5528,31 @@
                 "content-extractor": "Content-extractors",
                 "data-source": "Gegevensbronnen",
                 "git-provider": "Git-providers",
-                "pipeline": "Pipeline"
+                "pipeline": "Pipeline",
+                "form": "Formulieren",
+                "integration": "Integraties",
+                "utility": "Hulpprogramma's",
+                "theme": "Thema's",
+                "storage": "Opslag",
+                "database": "Databases",
+                "email-provider": "E-mailproviders",
+                "notification-channel": "Meldingskanalen",
+                "connector": "Connectors",
+                "vector-store": "Vectoropslag",
+                "dns": "DNS-providers",
+                "secret-store-resolver": "Geheimenopslag",
+                "job-runtime": "Job-runtimes",
+                "memory": "Geheugenframeworks",
+                "rag": "RAG-pipelines",
+                "metrics": "Statistieken",
+                "app-dependency": "App-afhankelijkheden",
+                "build": "Builds",
+                "identity": "Identiteitsproviders",
+                "machine-provider": "Machineproviders"
             },
             "plugins": {
                 "configure": "Configureren",
+                "configureCategory": "{category} configureren",
                 "noPluginsInCategory": "Geen plugins in deze categorie",
                 "requiredSettingsMissing": "Vereiste instellingen niet geconfigureerd",
                 "backToCategory": "Terug naar {category}",
@@ -5534,8 +5698,8 @@
                 "subtitle": "Koppel je externe accounts voor uitgebreide functionaliteit",
                 "github": {
                     "name": "GitHub",
-                    "connected": "Maak en beheer werken met GitHub-repositories",
-                    "disconnected": "Verbind om werken te maken vanuit repositories",
+                    "connected": "Maak en beheer Works met GitHub-repositories",
+                    "disconnected": "Verbind om Works te maken vanuit repositories",
                     "scopes": "Bereiken",
                     "organizations": "Gekoppelde organisaties",
                     "organizationsHint": "Gebruik Opnieuw verbinden om toegang te verlenen tot extra organisaties",
@@ -5640,6 +5804,7 @@
                     },
                     "rotate": {
                         "action": "Roteren",
+                        "actionFor": "{name} roteren",
                         "title": "Integratiesleutel roteren",
                         "description": "Een nieuw geheim vervangt het huidige voor \"{name}\". Het huidige geheim blijft werken tijdens de overgangsperiode, zodat je het andere systeem zonder onderbreking kunt bijwerken.",
                         "graceLabel": "Overgangsperiode",
@@ -5659,7 +5824,8 @@
                         "title": "Integratiesleutel intrekken",
                         "description": "\"{name}\" intrekken? Elk systeem dat deze sleutel gebruikt, wordt direct ontkoppeld. Dit kan niet ongedaan worden gemaakt.",
                         "cancel": "Annuleren",
-                        "confirm": "Intrekken"
+                        "confirm": "Intrekken",
+                        "confirmFor": "{name} intrekken"
                     },
                     "messages": {
                         "nameRequired": "Voer een naam in voor de sleutel",
@@ -5747,7 +5913,7 @@
                     "maxWorks": "Tot {count} Works",
                     "cadences": "{count} planningsfrequenties",
                     "dailyFreeCredits": "{amount} aan gratis credits per dag",
-                    "payAsYouGo": "Pay-as-you-go from your credits balance",
+                    "payAsYouGo": "Gebruik wordt afgerekend met je creditsaldo",
                     "seatsIncluded": "{count} leden (medewerkers en AI-agents) inbegrepen",
                     "trial": "{days} dagen gratis proberen bij je eerste abonnement (tegoed van het Free-abonnement tijdens de proefperiode)",
                     "current": "Huidig abonnement",
@@ -6367,7 +6533,13 @@
                     "secretRefPlaceholder": "tenant-job-runtime:42a1b8de:trigger:v3",
                     "jsonLabel": "Referenties als JSON (alleen ter informatie)",
                     "jsonPlaceholder": "{\n    \"token\": \"...\"\n}",
-                    "jsonHelper": "Formulieren per provider op basis van een schema komen in een vervolgstap. Plak voorlopig de JSON-structuur uit providers.md als vrije referentie."
+                    "jsonHelper": "Formulieren per provider op basis van een schema komen in een vervolgstap. Plak voorlopig de JSON-structuur uit providers.md als vrije referentie.",
+                    "noTenantCredentialsTitle": "Geen referenties van de tenant",
+                    "noTenantCredentialsDescription": "Alleen de operator stelt deze provider in: hij accepteert geen referenties van een tenant.",
+                    "noSchema": "Er zijn geen referentievelden bekend voor de provider <code>{provider}</code>. Mogelijk kan alleen de operator hem instellen.",
+                    "required": "verplicht",
+                    "revealSecret": "Geheim tonen",
+                    "hideSecret": "Geheim verbergen"
                 },
                 "trigger": {
                     "banner": {
@@ -6384,6 +6556,53 @@
                         "projectRefHelper": "Projectreferentie van Trigger.dev (bijv. proj_abc123). Vereist voor BYO / Overschrijven.",
                         "apiUrlLabel": "API-URL (alleen zelf gehost)",
                         "apiUrlHelper": "Overschrijf het API-eindpunt van Trigger.dev voor een zelf gehoste instantie. Laat leeg om https://api.trigger.dev te gebruiken."
+                    }
+                },
+                "bullmq": {
+                    "fields": {
+                        "redisUrlLabel": "Redis URL",
+                        "redisUrlHelper": "Redis-verbindingsreeks voor BullMQ. Vereist voor BYO / Overschrijven.",
+                        "queuePrefixLabel": "Voorvoegsel van de wachtrijen",
+                        "queuePrefixHelper": "Voorvoegsel van de Redis-sleutels dat de wachtrijen van deze tenant gescheiden houdt. Laat leeg om een standaardwaarde te gebruiken die van de tenant is afgeleid."
+                    }
+                },
+                "pgboss": {
+                    "fields": {
+                        "connectionStringLabel": "Postgres-verbindingsreeks",
+                        "connectionStringHelper": "Verbindingsreeks van pg-boss. Vereist voor BYO / Overschrijven.",
+                        "schemaLabel": "pg-boss-schema",
+                        "schemaHelper": "Postgres-schema dat de wachtrijen van deze tenant gescheiden houdt. Laat leeg om het standaardschema van de instantie te gebruiken."
+                    }
+                },
+                "temporal": {
+                    "fields": {
+                        "namespaceLabel": "Temporal namespace",
+                        "namespaceHelper": "Temporal-namespace van deze tenant: elke tenant heeft een eigen.",
+                        "addressLabel": "Temporal-adres",
+                        "addressHelper": "gRPC-endpoint van het Temporal-cluster van de tenant.",
+                        "tlsCertLabel": "TLS-clientcertificaat (PEM)",
+                        "tlsCertHelper": "mTLS-clientcertificaat om verbinding te maken met het cluster van de tenant. Plak het hele PEM-blok.",
+                        "tlsKeyLabel": "TLS-clientsleutel (PEM)",
+                        "tlsKeyHelper": "mTLS-clientsleutel die bij het certificaat hierboven hoort."
+                    }
+                },
+                "inngest": {
+                    "fields": {
+                        "eventKeyLabel": "Inngest event key",
+                        "eventKeyHelper": "Publiceert events in het Inngest-project van de tenant. Alleen voor gehoste Inngest.",
+                        "signingKeyLabel": "Inngest signing key",
+                        "signingKeyHelper": "Controleert de webhookverzoeken die Inngest stuurt. Alleen voor gehoste Inngest."
+                    }
+                },
+                "node": {
+                    "providerName": "Fleet-nodes",
+                    "fields": {
+                        "apiUrlLabel": "API-URL van het platform",
+                        "apiUrlHelper": "Adres waar de nodes werk ophalen, bijvoorbeeld https://api.ever.works. Nodes maken alleen uitgaande verbindingen: er wordt geen poort op de machine geopend.",
+                        "leaseTtlSecondsLabel": "Reserveringsduur (seconden)",
+                        "leaseTtlSecondsHelper": "Hoelang een node een job vasthoudt voordat hij zijn reservering moet verlengen. Stopt een node midden in een job, dan wordt de job na deze tijd opnieuw aangeboden.",
+                        "requiredCapabilitiesLabel": "Verplichte mogelijkheidstags",
+                        "requiredCapabilitiesHelper": "Door komma's gescheiden tags die een node moet hebben om dit werk op te pakken, bijvoorbeeld workspace,git. Laat leeg om elke geregistreerde node toe te laten."
                     }
                 },
                 "actions": {
@@ -7364,8 +7583,8 @@
             "views": "{count} weergaven",
             "updated": "Bijgewerkt {date}",
             "viewAction": "Bekijken →",
-            "openingTitle": "Werk openen",
-            "openingMessage": "Uw werk wordt voorbereid. Details worden binnenkort geopend. Blijf op deze pagina.",
+            "openingTitle": "Work openen",
+            "openingMessage": "Uw Work wordt voorbereid. Details worden binnenkort geopend. Blijf op deze pagina.",
             "statusPopup": {
                 "errorTitle": "Generatie mislukt",
                 "warningsTitle": "Voltooid met waarschuwingen",
@@ -7628,7 +7847,7 @@
                     },
                     "ownerClaim": {
                         "label": "Eigenaar (overdracht)",
-                        "description": "Draagt het eigendom van het werk over bij acceptatie.",
+                        "description": "Draagt het eigendom van het Work over bij acceptatie.",
                         "usernameLabel": "Gebruikersnaam bij de aanbieder (bijv. GitHub-login)",
                         "usernamePlaceholder": "example-user",
                         "emailLabel": "E-mailadres (optioneel)",
@@ -8120,6 +8339,18 @@
                         "network": "Controleer de URL van de uitgerolde site en of die via het netwerk bereikbaar is.",
                         "parse_error": "Rol de site van de directory opnieuw uit, zodat die de verwachte activiteitsgegevens teruggeeft."
                     }
+                },
+                "sync": {
+                    "success": "Synchronisatie voltooid",
+                    "skipped": "Synchronisatie overgeslagen",
+                    "failed": "Synchronisatie mislukt",
+                    "source": {
+                        "webhook": "Webhook",
+                        "poll": "Periodieke controle",
+                        "manual": "Handmatig"
+                    },
+                    "files": "{count, plural, one {# bestand} other {# bestanden}}",
+                    "reason": "Reden: <code>{reason}</code>"
                 },
                 "entry": {
                     "itemsSummary": "{added, plural, =0 {} one {# toegevoegd} other {# toegevoegd}} {updated, plural, =0 {} one {# bijgewerkt} other {# bijgewerkt}}"
@@ -9799,8 +10030,8 @@
                         "lastUpdated": "Laatst bijgewerkt",
                         "lastChecked": "Laatst gecontroleerd",
                         "lastError": "Laatste fout",
-                        "inheritedState": "Dit werk erft je huidige standaardtemplate.",
-                        "explicitState": "Dit werk is vastgezet op een expliciete template‑selectie.",
+                        "inheritedState": "Dit Work erft je huidige standaardtemplate.",
+                        "explicitState": "Dit Work is vastgezet op een expliciete template‑selectie.",
                         "originStandard": "Standaard",
                         "originForked": "Geforkt",
                         "originCustomUrl": "Aangepaste URL",
@@ -11463,6 +11694,7 @@
                     "tooShort": "Moet minstens {min} tekens lang zijn.",
                     "tooLong": "Mag maximaal {max} tekens lang zijn.",
                     "patternMismatch": "Dat komt niet overeen met het patroon dat deze app vraagt.",
+                    "patternUnsupported": "Het patroon dat deze app vraagt, kan niet worden gebruikt om de waarde te controleren. Vereenvoudig het patroon in de App-spec.",
                     "generatedValueUseRotate": "Deze waarde wordt gegenereerd. Roteer hem om hem te vervangen.",
                     "neverRotateNotAcknowledged": "Volgens deze app mag deze waarde nooit veranderen. Bevestig dat je dit begrijpt voordat je roteert.",
                     "rotateConfirmationMismatch": "De naam die je hebt getypt komt niet overeen met de naam van deze waarde.",
@@ -12197,7 +12429,7 @@
             "connection": {
                 "alert": {
                     "title": "{provider} niet verbonden",
-                    "subtitle": "Verbind je {provider}-account om werken te maken",
+                    "subtitle": "Verbind je {provider}-account om Works te maken",
                     "connectButton": "{provider} verbinden",
                     "connectingButton": "Verbinden..."
                 }
@@ -12209,6 +12441,7 @@
                 "connected": "Verbonden",
                 "connecting": "Verbinden...",
                 "connect": "Verbinden",
+                "connectProvider": "{provider} verbinden",
                 "connectError": "Verbinding mislukt",
                 "managed": {
                     "title": "Ever Works Git",
@@ -12217,7 +12450,7 @@
             },
             "settings": {
                 "title": "Git-providerverbindingen",
-                "subtitle": "Verbind je git-provideraccounts om repositories te importeren, werken te maken en je projecten te beheren.",
+                "subtitle": "Verbind je git-provideraccounts om repositories te importeren, Works te maken en je projecten te beheren.",
                 "connectedCount": "{count, plural, =0 {Geen providers verbonden} =1 {1 provider verbonden} other {# providers verbonden}}",
                 "noProvidersConnected": "Geen providers verbonden",
                 "canImport": "Je kunt repositories importeren en beheren",
@@ -12248,7 +12481,7 @@
                 "subtitle": "Configureer implementatie-providers in de plugin-instellingen",
                 "connected": "Verbonden",
                 "notConnected": "Niet verbonden",
-                "connectedMessage": "Je implementatie-provider is geconfigureerd. Je kunt nu werken implementeren.",
+                "connectedMessage": "Je implementatie-provider is geconfigureerd. Je kunt nu Works implementeren.",
                 "disconnect": "Ontkoppelen",
                 "disconnecting": "Verwijderen...",
                 "apiTokenLabel": "API-token",
@@ -12286,15 +12519,15 @@
                 "title": "E-mailmeldingen",
                 "workUpdates": {
                     "label": "Work-updates",
-                    "description": "Ontvang meldingen over belangrijke updates van je werken"
+                    "description": "Ontvang meldingen over belangrijke updates van je Works"
                 },
                 "newItems": {
                     "label": "Nieuwe items",
-                    "description": "Ontvang meldingen wanneer nieuwe items aan je werken worden toegevoegd"
+                    "description": "Ontvang meldingen wanneer nieuwe items aan je Works worden toegevoegd"
                 },
                 "weeklyDigest": {
                     "label": "Wekelijkse samenvatting",
-                    "description": "Ontvang een wekelijkse samenvatting van je werk-activiteit"
+                    "description": "Ontvang een wekelijkse samenvatting van de activiteit van je Works"
                 },
                 "marketing": {
                     "label": "Marketing en promoties",
@@ -12309,7 +12542,7 @@
                 },
                 "comments": {
                     "label": "Opmerkingen",
-                    "description": "Ontvang meldingen over opmerkingen bij je werken"
+                    "description": "Ontvang meldingen over opmerkingen bij je Works"
                 },
                 "mentions": {
                     "label": "Vermeldingen",
@@ -12783,7 +13016,7 @@
             "subtitle": "Onomkeerbare en destructieve acties",
             "export": {
                 "title": "Je gegevens exporteren",
-                "subtitle": "Download al je werken, items en instellingen",
+                "subtitle": "Download al je Works, items en instellingen",
                 "action": "Gegevens exporteren (Binnenkort beschikbaar)"
             },
             "delete": {
@@ -12793,7 +13026,7 @@
                 "confirmTitle": "⚠️ Dit verwijdert permanent:",
                 "confirmItems": [
                     "Je account en profiel",
-                    "Al je werken",
+                    "Al je Works",
                     "Alle Work-items en gegevens",
                     "API-sleutels en integraties",
                     "Alle gekoppelde websites"
@@ -12818,7 +13051,7 @@
         "aiChat": {
             "title": "Ever SI",
             "panelTitle": "Ever SI",
-            "subtitle": "Maak werken met natuurlijke taal",
+            "subtitle": "Maak Works met natuurlijke taal",
             "welcomeTitle": "Ever SI",
             "welcomeSubtitle": "Vraag naar het maken van Works, het genereren van inhoud of het ordenen van je gegevens.",
             "disclosure": "Je chat met de SI-assistent van Ever. Die kan fouten maken. We bewaren dit gesprek tot je het verwijdert.",
@@ -12826,7 +13059,7 @@
             "welcomeMessage": "Hoi! Ik kan je helpen Works te maken met natuurlijke taal. Vraag iets als \"Maak een Work voor AI-tools\" of beschrijf wat je nodig hebt.",
             "capabilities": {
                 "workCreation": "Work-aanmaak",
-                "workCreationDesc": "Bouw werken op uit natuurlijke taalbeschrijvingen",
+                "workCreationDesc": "Bouw Works op uit natuurlijke taalbeschrijvingen",
                 "webResearch": "Webonderzoek",
                 "webResearchDesc": "Zoek en verzamel gegevens van over het web",
                 "contentGeneration": "Inhoudgeneratie",
@@ -12861,34 +13094,34 @@
             "selectProvider": "Provider",
             "notConfigured": "Niet geconfigureerd",
             "gitNotConnected": "Git-provider niet verbonden",
-            "gitNotConnectedDesc": "Verbind je git-provider om werken te maken en te beheren.",
+            "gitNotConnectedDesc": "Verbind je git-provider om Works te maken en te beheren.",
             "connectGithub": "GitHub verbinden",
             "gitConnectedAs": "Verbonden als {username} via {provider}",
             "deployNotConfigured": "Implementatie-provider niet geconfigureerd",
-            "deployNotConfiguredDesc": "Configureer een implementatie-provider om je werk-websites te publiceren.",
+            "deployNotConfiguredDesc": "Configureer een implementatie-provider om de websites van je Works te publiceren.",
             "configureDeployProvider": "Implementatie-provider configureren",
             "deployConfigured": "Implementatie-provider geconfigureerd ({provider})",
             "opened": "Geopend",
             "toolLabels": {
-                "listWorks": "Werken ophalen",
-                "getWorkDetails": "Werk laden",
+                "listWorks": "Works ophalen",
+                "getWorkDetails": "Work laden",
                 "getStats": "Statistieken laden",
                 "getWorkItemsSummary": "Overzicht van items laden",
                 "getWorkConfig": "Configuratie laden",
                 "getGenerationHistory": "Geschiedenis laden",
                 "getScheduleStatus": "Planning controleren",
-                "syncWork": "Werk synchroniseren",
+                "syncWork": "Work synchroniseren",
                 "checkGitConnection": "Git controleren",
                 "checkDeployConnection": "Implementatieverbinding controleren",
                 "listGitProviders": "Providers controleren",
                 "listAvailablePipelines": "Pipelines laden",
-                "createWorkManual": "Werk aanmaken",
-                "createWorkWithAI": "Werk aanmaken met AI",
-                "importWork": "Werk importeren",
+                "createWorkManual": "Work aanmaken",
+                "createWorkWithAI": "Work aanmaken met AI",
+                "importWork": "Work importeren",
                 "analyzeImportSource": "Repository analyseren",
                 "inspectAppSource": "Repository controleren",
-                "updateWork": "Werk bijwerken",
-                "deleteWork": "Werk verwijderen",
+                "updateWork": "Work bijwerken",
+                "deleteWork": "Work verwijderen",
                 "addItem": "Item toevoegen",
                 "removeItem": "Item verwijderen",
                 "updateItem": "Item bijwerken",
@@ -12903,7 +13136,7 @@
                 "cancelSchedule": "Planning annuleren",
                 "webSearch": "Op het web zoeken",
                 "getUserInfo": "Gebruikersprofiel laden",
-                "suggestWorks": "Ideeën voor nieuwe werken onderzoeken",
+                "suggestWorks": "Ideeën voor nieuwe Works onderzoeken",
                 "navigate": "Pagina openen",
                 "reloadPage": "Vernieuwen"
             },
@@ -12937,7 +13170,7 @@
             "historyYesterday": "Gisteren",
             "historyDaysAgo": "{days}d geleden",
             "suggestions": {
-                "s1": "Toon mijn werken",
+                "s1": "Toon mijn Works",
                 "s2": "Maak een Work voor AI-tools",
                 "s3": "Controleer mijn git-verbinding",
                 "s4": "Toon mijn statistieken"
@@ -13077,7 +13310,7 @@
             "enabled": "Ingeschakeld",
             "disabled": "Uitgeschakeld",
             "enable": "Inschakelen",
-            "enableDescription": "Configureer hoe deze plug-in wordt ingeschakeld in uw werken.",
+            "enableDescription": "Configureer hoe deze plug-in wordt ingeschakeld in uw Works.",
             "disable": "Uitschakelen",
             "settings": "Instellingen",
             "saveSettings": "Instellingen opslaan",
@@ -13114,10 +13347,10 @@
                 "pipeline": "Pipeline"
             },
             "alwaysEnabled": "Altijd ingeschakeld",
-            "disableWarning": "Het uitschakelen van deze plug-in schakelt deze ook uit in al uw werken",
+            "disableWarning": "Het uitschakelen van deze plug-in schakelt deze ook uit in al uw Works",
             "cannotDisableSystem": "Systeemplug-ins kunnen niet worden uitgeschakeld",
             "disableFailed": "Kon plug-in niet uitschakelen",
-            "autoEnableForWorks": "Ook inschakelen voor alle werken",
+            "autoEnableForWorks": "Ook inschakelen voor alle Works",
             "autoEnableForWorksDescription": "Deze plug-in is automatisch actief in al uw Works. U kunt deze nog steeds per Work uitschakelen.",
             "confirmDisable": "Bevestig uitschakelen",
             "cancel": "Annuleren",
@@ -13207,7 +13440,38 @@
                 "saveFailed": "Opslaan mislukt.",
                 "removeLabel": "Verwijder {login}"
             },
-            "enableFailed": "De plug-in kon niet worden ingeschakeld"
+            "enableFailed": "De plug-in kon niet worden ingeschakeld",
+            "composio": {
+                "connections": {
+                    "connected": "Verbonden",
+                    "connect": "Verbinden",
+                    "reconnect": "Opnieuw verbinden",
+                    "title": "Composio-koppelingen",
+                    "refresh": "Koppelingen vernieuwen",
+                    "loading": "Composio-toolkits laden…",
+                    "loadAccountsFailed": "De gekoppelde accounts konden niet worden geladen",
+                    "loadToolkitsFailed": "De toolkits konden niet worden geladen",
+                    "authConfigMissing": "Vul de authConfig-id (ac_*) voor {toolkit} in voordat je koppelt. Je maakt er een aan in het Composio-dashboard.",
+                    "connectFailed": "De koppeling kon niet worden gestart",
+                    "unsafeRedirect": "Composio stuurde een onveilige doorstuur-URL. De koppeling is afgebroken.",
+                    "empty": "Geen toolkits ontvangen. Stel eerst je Composio-API-sleutel in bij de plug-ininstellingen.",
+                    "authConfigLabel": "authConfigId voor {toolkit}",
+                    "waiting": "Wachten…"
+                },
+                "triggers": {
+                    "enabled": "Ingeschakeld",
+                    "disabled": "Uitgeschakeld",
+                    "title": "Composio-triggers",
+                    "refresh": "Triggers vernieuwen",
+                    "loading": "Composio-triggers laden…",
+                    "loadFailed": "De triggers konden niet worden geladen",
+                    "deleteFailed": "De trigger kon niet worden verwijderd",
+                    "empty": "Nog geen triggers. Maak er een met <code>POST /api/plugins/composio/triggers</code>, een scherm hiervoor volgt later.",
+                    "deliveries": "Leveringen: {received} ontvangen, {rejected} geweigerd",
+                    "lastFired": "laatst geactiveerd: {date}",
+                    "delete": "Trigger {name} verwijderen"
+                }
+            }
         },
         "templates": {
             "title": "Sjablonen",
@@ -14064,6 +14328,55 @@
             "project": "Project",
             "default": "Work"
         },
+        "mergePolicyCard": {
+            "workTitle": "Mergebeleid",
+            "workSubtitle": "Bepaalt of agents de pull requests die ze voor dit Work openen, mogen samenvoegen, en onder welke voorwaarden. Elk veld neemt de waarde van de organisatie over, tenzij dit Work zelf iets instelt.",
+            "origin": {
+                "here": "Hier ingesteld",
+                "default": "Platformstandaard",
+                "tenant": "Overgenomen van tenant",
+                "organization": "Overgenomen van organisatie",
+                "work": "Overgenomen van Work",
+                "agent": "Overgenomen van agent"
+            },
+            "reset": "Terugzetten naar overgenomen waarde",
+            "fields": {
+                "allowAgentMerge": {
+                    "label": "Agents mogen pull requests samenvoegen",
+                    "hint": "Een pull request openen is een aparte bevoegdheid van de agent. Deze instelling gaat over het samenvoegen."
+                },
+                "requireGreenGate": {
+                    "label": "Geslaagde kwaliteitspoort vereisen",
+                    "hint": "Alle acceptatiecontroles van de run moeten slagen voordat een agent mag samenvoegen."
+                },
+                "requireHumanApproval": {
+                    "label": "Goedkeuring door een persoon vereisen",
+                    "hint": "Dat een agent zijn eigen werk afrondt, is geen goedkeuring. Laat dit aan staan zodat er een persoon betrokken blijft."
+                },
+                "allowedMergeMethods": {
+                    "label": "Toegestane mergemethoden",
+                    "hint": "Als er geen is geselecteerd, wordt elke samenvoeging door agents geweigerd."
+                },
+                "protectedBranches": {
+                    "label": "Beschermde branches",
+                    "hint": "Eén per regel. Agents mogen nooit in deze branches samenvoegen (hoofdletters en kleine letters maken geen verschil)."
+                }
+            },
+            "summary": {
+                "loading": "Het geldende beleid wordt geladen…",
+                "notAllowed": "Agents mogen hier pull requests openen, maar niet samenvoegen.",
+                "noMethod": "Er is geen mergemethode toegestaan, dus agents kunnen hier niet samenvoegen.",
+                "always": "Agents mogen samenvoegen met {methods}.",
+                "afterGate": "Agents mogen samenvoegen met {methods} als de kwaliteitspoort is geslaagd.",
+                "afterApproval": "Agents mogen samenvoegen met {methods} als een persoon goedkeuring heeft gegeven.",
+                "afterGateAndApproval": "Agents mogen samenvoegen met {methods} als de kwaliteitspoort is geslaagd en een persoon goedkeuring heeft gegeven."
+            },
+            "saveBranches": "Branches opslaan",
+            "errors": {
+                "loadFailed": "Kon het geldende mergebeleid niet laden.",
+                "saveFailed": "Kon het mergebeleid niet opslaan."
+            }
+        },
         "meetingsPage": {
             "title": "Vergaderingen",
             "subtitle": "Alle vergaderingen die het platform heeft vastgelegd, nieuwste eerst. Voeg een transcript toe en het wordt samengevat, onthouden en in je activiteitenfeed geplaatst.",
@@ -14919,6 +15232,24 @@
             "seeLicences": "Licenties bekijken",
             "opensInNewTab": "(opent in een nieuw tabblad)",
             "dismiss": "Sluiten"
+        },
+        "adminPluginAllowlist": {
+            "package": "Pakket",
+            "source": "Bron",
+            "saving": "Opslaan…",
+            "enabled": "Ingeschakeld",
+            "disabled": "Uitgeschakeld",
+            "actions": "Acties",
+            "remove": "Verwijderen",
+            "title": "Lijst met toegestane plug-ins",
+            "subtitle": "Pakketten van derden die tijdens het draaien mogen worden geïnstalleerd (EW-693). Eigen plug-ins (<code>@ever-works/*</code>) zijn altijd toegestaan en staan niet in deze lijst.",
+            "addTitle": "Pakket toevoegen",
+            "packageName": "Pakketnaam",
+            "versionRange": "Versiebereik",
+            "submit": "Aan de lijst toevoegen",
+            "required": "Pakketnaam en versiebereik zijn verplicht.",
+            "empty": "De lijst is nog leeg. Voeg hierboven een pakket toe.",
+            "confirmRemove": "\"{name}\" uit de lijst met toegestane plug-ins verwijderen?"
         }
     },
     "layout": {
@@ -14926,7 +15257,7 @@
             "backToHome": "Terug naar home",
             "feature": {
                 "title": "Works bouwen met AI",
-                "subtitle": "Creëer prachtige, doorzoekbare werken in een paar minuten met natuurlijke taal. Geen codering vereist.",
+                "subtitle": "Creëer prachtige, doorzoekbare Works in een paar minuten met natuurlijke taal. Geen codering vereist.",
                 "badge": "AI-aangedreven",
                 "benefits": {
                     "ai": {
@@ -15070,7 +15401,7 @@
             "deleteSuccess": "Work succesvol verwijderd",
             "deletePending": "Wordt verwijderd… De app wordt weggehaald van de plek waar die draait. Het Work verdwijnt zodra dat klaar is.",
             "deleteFailed": "Work verwijderen mislukt",
-            "fetchFailed": "Werken ophalen mislukt",
+            "fetchFailed": "Works ophalen mislukt",
             "organization": {
                 "requiredWhenOwnerProvided": "Organisatie moet ingeschakeld zijn wanneer eigenaar is opgegeven"
             },
@@ -15351,6 +15682,19 @@
             "descriptionTooLong": "De beschrijving mag maximaal {max} tekens lang zijn.",
             "saveError": "De wijzigingen konden niet worden opgeslagen. Probeer het opnieuw.",
             "discardConfirm": "Niet-opgeslagen wijzigingen verwerpen?"
+        },
+        "pagination": {
+            "emptyPage": "Geen resultaten op deze pagina",
+            "previous": "Vorige",
+            "next": "Volgende",
+            "showing": "{from}-{to} weergegeven"
+        },
+        "comingSoon": "Binnenkort beschikbaar",
+        "soon": "Binnenkort",
+        "promptChips": {
+            "pick": "Kies een soort",
+            "previous": "Vorige opties tonen",
+            "next": "Volgende opties tonen"
         }
     },
     "organizations": {
@@ -16484,7 +16828,21 @@
                     "warn": "Waarschuwing",
                     "info": "Opmerking"
                 },
-                "since": "begonnen {time}"
+                "since": "begonnen {time}",
+                "actions": {
+                    "open": "Openen",
+                    "answer": "Beantwoorden",
+                    "showCommand": "Opdracht tonen",
+                    "changeLimits": "Limieten wijzigen",
+                    "clearLimit": "Limiet nu wissen",
+                    "clearLimits": "Limieten nu wissen",
+                    "start": "Starten",
+                    "cancelRun": "Workflowuitvoering annuleren…",
+                    "powerOn": "Inschakelen…",
+                    "powerOff": "Uitschakelen…",
+                    "destroy": "Vernietigen…",
+                    "remove": "Verwijderen…"
+                }
             },
             "computers": {
                 "heading": "Computers",
@@ -17125,6 +17483,11 @@
                 "output": "uitvoer",
                 "fullOutput": "Volledige uitvoer openen",
                 "truncated": "het middelste deel staat op de computer"
+            },
+            "neverRuns": {
+                "consent-missing": "WORDT NOOIT UITGEVOERD · machinebeheer is niet ingeschakeld: voer `ever-works-node start --manage` uit op {computer}",
+                "node-removed": "WORDT NOOIT UITGEVOERD · computer verwijderd: verplaats het schema naar een andere computer",
+                "node-unsupported": "WORDT NOOIT UITGEVOERD · werk de node op {computer} bij"
             }
         },
         "commands": {

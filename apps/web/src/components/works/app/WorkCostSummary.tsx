@@ -6,17 +6,11 @@ import type { WorkCostRollup } from '@ever-works/contracts';
 import { getWorkCostAction } from '@/app/actions/dashboard/app-changes';
 import { Link } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
+import { formatMoneyCents } from '@/lib/utils/money';
 
 /** Cents as a currency amount in the reader's locale (`$1,234.50`). */
 export function formatCents(cents: number, currency: string, locale: string): string {
-    try {
-        return new Intl.NumberFormat(locale, {
-            style: 'currency',
-            currency: currency.toUpperCase(),
-        }).format(cents / 100);
-    } catch {
-        return `${(cents / 100).toFixed(2)} ${currency.toUpperCase()}`;
-    }
+    return formatMoneyCents(cents, currency, locale);
 }
 
 type State =

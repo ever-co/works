@@ -6,7 +6,7 @@ const mockPush = vi.fn();
 vi.mock('next-intl', () => ({
     useTranslations: () => (key: string) => key,
     useLocale: () => 'en',
-    useFormatter: () => ({ relativeTime: () => '2 hours ago' }),
+    useFormatter: () => ({ relativeTime: () => '2 hours ago', number: String }),
 }));
 vi.mock('@/i18n/navigation', () => ({
     useRouter: () => ({ push: mockPush }),

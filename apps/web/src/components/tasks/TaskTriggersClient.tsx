@@ -455,9 +455,11 @@ export function TaskTriggersClient({
 
     return (
         <div data-testid="task-triggers">
-            <div className="mb-4 flex items-center justify-between gap-3">
-                <p className="text-xs text-text-muted dark:text-text-muted-dark">{t('lead')}</p>
-                <div className="flex items-center gap-2">
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+                <p className="min-w-0 flex-1 basis-60 text-xs text-text-muted dark:text-text-muted-dark">
+                    {t('lead')}
+                </p>
+                <div className="flex flex-wrap items-center gap-2">
                     {/* FL-15 P3 (§5.5): the preset beside New trigger. */}
                     <Button
                         size="sm"

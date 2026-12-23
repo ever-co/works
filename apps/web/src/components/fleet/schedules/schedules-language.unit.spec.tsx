@@ -136,3 +136,34 @@ it('names the time zone of the visitor, without a mismatch to the server page', 
     expect(onRecoverableError).not.toHaveBeenCalled();
     expect(container).toHaveTextContent('Asia/Tokyo');
 });
+
+it('says in German why a schedule never runs, and keeps a reason it does not know', async () => {
+    const schedule = (id: string, reason: string) => ({
+        kind: 'schedule',
+        id,
+        scheduleId: `node_schedule:${id}`,
+        name: id,
+        command: 'backup.sh',
+        nodeId: 'node-1',
+        nodeTimeZone: 'UTC',
+        cadence: { kind: 'weekdays', at: '02:00', timezone: 'node' },
+        cadenceHuman: 'weekdays 02:00',
+        enabled: true,
+        nextRunAt: null,
+        neverRuns: { reason, hint: `NEVER RUNS · ${reason}` },
+    });
+    client.listAll.mockResolvedValue({
+        ok: true,
+        data: {
+            commands: [schedule('Backup', 'node-unsupported'), schedule('Links', 'out-of-paper')],
+            agentSessions: [],
+        },
+    });
+
+    renderInGerman(<SchedulesPanel node={NODE} nodes={[NODE]} />);
+
+    expect(
+        await screen.findByText('WIRD NIE AUSGEFÜHRT · Node auf Studio PC aktualisieren'),
+    ).toBeInTheDocument();
+    expect(screen.getByText('NEVER RUNS · out-of-paper')).toBeInTheDocument();
+});

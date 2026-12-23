@@ -70,6 +70,8 @@ overrides:
   cross-spawn@>=7.0.0 <7.1.2: '>=7.1.2 <8.0.0'
   markdown-it@<14.3.3: '>=14.3.3 <15.0.0'
   tar@<7.5.24: '>=7.5.24 <8.0.0'
+  pacote>tar: '>=8.1.12 <9.0.0'
+  node-gyp@>=13.0.0 <13.2.0: '>=13.2.0 <14.0.0'
   next@>=16.0.0 <16.5.3: '>=16.5.3 <17.0.0'
   launch-editor@<2.14.2: '>=2.14.2 <3.0.0'
   js-yaml@>=4.0.0 <4.3.2: '>=4.3.2 <5.0.0'
@@ -1292,6 +1294,9 @@ importers:
       superjson:
         specifier: ^1.13.3
         version: 1.13.3
+      tar:
+        specifier: ^8.1.12
+        version: 8.1.12
       turndown:
         specifier: ^7.2.5
         version: 7.2.5
@@ -2003,8 +2008,8 @@ importers:
   packages/plugins/codex:
     dependencies:
       tar:
-        specifier: ^8.1.3
-        version: 8.1.3
+        specifier: ^8.1.12
+        version: 8.1.12
     devDependencies:
       '@ever-works/plugin':
         specifier: workspace:*
@@ -3460,8 +3465,8 @@ importers:
         specifier: ^1.0.11
         version: 1.0.11
       tar:
-        specifier: ^8.1.3
-        version: 8.1.3
+        specifier: ^8.1.12
+        version: 8.1.12
     devDependencies:
       '@ever-works/plugin':
         specifier: workspace:*
@@ -12774,9 +12779,8 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@ungap/structured-clone@1.3.0':
-    resolution: {integrity: sha512-WmoN8qaIAo7WTYWbAZuG8PYEhn5fkz7dZrqTBZ7dtt//lL2Gwms1IcnQ5yHqjDfX8Ft5j4YzDM23f87zBfDe9g==}
-    deprecated: Potential CWE-502 - Update to 1.3.1 or higher
+  '@ungap/structured-clone@1.4.0':
+    resolution: {integrity: sha512-1mEZtMKPM09vDmQt5y7YvmN2+DFTP7Tg0EWXdic8/C6VRnpb33e4ghisCIE3WZjsE2N8mf+QV1Zqh7ZFYLWInQ==}
 
   '@unrs/resolver-binding-android-arm-eabi@1.12.2':
     resolution: {integrity: sha512-g5T90pqg1bo/7mytQx6F4iBNC0Wsh9cu+z9veDbFjc7HjpesJFWD7QMS0NGStXM075+7dJPPVvBbpZlnrdpi/w==}
@@ -18760,8 +18764,8 @@ packages:
     engines: {node: ^20.17.0 || >=22.9.0}
     hasBin: true
 
-  node-gyp@13.1.0:
-    resolution: {integrity: sha512-FpNzOLFACKG0oRBYbZ5WOeWD1EqRTIWX90MaRIWTO18lVYPx8fqIjrdS3pihjnCkSmgop6zVGkSqg1vXZLksuw==}
+  node-gyp@13.2.0:
+    resolution: {integrity: sha512-hRNGzgl+ikdZourc5ci/X+xs4bsIi3XspJtdTTpUDWO4k9S5vJAFh/QH6PffFt229Gyl+YlO+U5pGK4ujkY/GA==}
     engines: {node: ^22.22.2 || ^24.15.0 || >=26.0.0}
     hasBin: true
 
@@ -21643,8 +21647,8 @@ packages:
     resolution: {integrity: sha512-to/OxuCk5DeVONcjjODT7aeoRq5NIPPlfPc0tNML+wLlnf6u5BcJz97Uukv3pT3jzorkFhUevylkAiBr+ZmV2w==}
     engines: {node: '>=18'}
 
-  tar@8.1.3:
-    resolution: {integrity: sha512-fHIMw03Uyq1N9ZKZhNjz3lEgr/vvZ8FtkVMxkXVSNFnNGZiSeEelLsP3RkVEq8kZbyT7u8schJSKAuMZpyOIEg==}
+  tar@8.1.12:
+    resolution: {integrity: sha512-4XjYPYgLAbjmPxcXv/3CNUO3aNJ17yVhYGbGLlI7ZUnT9BU8Jy24Vs1+6IhLzx3DGPdTom1SNkuvvXblX4CH2w==}
     engines: {node: '>=22'}
 
   tdigest@0.1.2:
@@ -28502,7 +28506,7 @@ snapshots:
       '@npmcli/node-gyp': 6.0.0
       '@npmcli/package-json': 8.0.1
       '@npmcli/promise-spawn': 10.0.2
-      node-gyp: 13.1.0
+      node-gyp: 13.2.0
       proc-log: 7.0.0
 
   '@octokit/app@16.1.5':
@@ -32723,7 +32727,7 @@ snapshots:
   '@typescript/typescript-win32-x64@7.0.2':
     optional: true
 
-  '@ungap/structured-clone@1.3.0': {}
+  '@ungap/structured-clone@1.4.0': {}
 
   '@unrs/resolver-binding-android-arm-eabi@1.12.2':
     optional: true
@@ -37208,7 +37212,7 @@ snapshots:
     dependencies:
       '@types/hast': 3.0.5
       '@types/unist': 3.0.3
-      '@ungap/structured-clone': 1.3.0
+      '@ungap/structured-clone': 1.4.0
       hast-util-from-parse5: 8.0.3
       hast-util-to-parse5: 8.0.1
       html-void-elements: 3.0.0
@@ -37223,7 +37227,7 @@ snapshots:
   hast-util-sanitize@5.0.2:
     dependencies:
       '@types/hast': 3.0.5
-      '@ungap/structured-clone': 1.3.0
+      '@ungap/structured-clone': 1.4.0
       unist-util-position: 5.0.0
 
   hast-util-to-estree@3.1.3:
@@ -38430,7 +38434,7 @@ snapshots:
   jest-worker@30.5.1:
     dependencies:
       '@types/node': 26.6.11
-      '@ungap/structured-clone': 1.3.0
+      '@ungap/structured-clone': 1.4.0
       jest-util: 30.5.1
       merge-stream: 2.0.0
       supports-color: 8.1.1
@@ -39329,7 +39333,7 @@ snapshots:
     dependencies:
       '@types/hast': 3.0.5
       '@types/mdast': 4.0.4
-      '@ungap/structured-clone': 1.3.0
+      '@ungap/structured-clone': 1.4.0
       devlop: 1.1.0
       micromark-util-sanitize-uri: 2.0.1
       trim-lines: 3.0.1
@@ -40114,7 +40118,7 @@ snapshots:
       undici: 6.29.1
       which: 6.0.1
 
-  node-gyp@13.1.0:
+  node-gyp@13.2.0:
     dependencies:
       env-paths: 2.2.1
       exponential-backoff: 3.1.3
@@ -40122,7 +40126,7 @@ snapshots:
       nopt: 10.0.1
       proc-log: 7.0.0
       semver: 7.8.6
-      tar: 7.5.24
+      tar: 8.1.12
       tinyglobby: 0.2.17
       undici: 8.14.1
       which: 7.0.0
@@ -40639,7 +40643,7 @@ snapshots:
       proc-log: 7.0.0
       sigstore: 5.0.1
       ssri: 14.0.0
-      tar: 7.5.24
+      tar: 8.1.12
     transitivePeerDependencies:
       - kerberos
       - supports-color
@@ -43615,7 +43619,7 @@ snapshots:
       minizlib: 3.1.0
       yallist: 5.0.0
 
-  tar@8.1.3: {}
+  tar@8.1.12: {}
 
   tdigest@0.1.2:
     dependencies:

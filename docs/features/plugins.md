@@ -83,7 +83,7 @@ Three more categories are documented inside the feature they power: **Git Provid
 
 ## Enabling a plugin
 
-Press **Enable** on the card. A dialog opens — titled **Enable**, described as _"Configure how this plugin is enabled across your works."_ — carrying one checkbox, **Also enable for all works**. Press **Enable** again in the dialog to commit.
+Press **Enable** on the card. A dialog opens — titled **Enable**, described as _"Configure how this plugin is enabled across your Works."_ — carrying one checkbox, **Also enable for all Works**. Press **Enable** again in the dialog to commit.
 
 :::caution
 The first click only opens the dialog. Nothing is enabled until you confirm inside it. Plugins that cannot apply to a Work at all — those declaring `user-only` visibility, which never appear in a Work's plugin list — skip the dialog and enable on the first click, so the two flows genuinely differ from card to card.
@@ -91,7 +91,7 @@ The first click only opens the dialog. Nothing is enabled until you confirm insi
 
 If the enable fails, the switch rolls back **and** an error toast appears carrying the server's reason, falling back to _"Failed to enable plugin"_. Disable behaves the same way, with _"Failed to disable plugin"_. A switch that silently snaps back with no message is no longer a state you should see.
 
-### "Also enable for all works"
+### "Also enable for all Works"
 
 This checkbox is the difference between a plugin your account can use and a plugin your Works actually run.
 
@@ -117,19 +117,19 @@ Two switches decide whether a plugin runs inside a given Work — yours and the 
 | The plugin is marked **System**                        | On. Always, everywhere.                                    |
 | You **disabled** it on `/plugins`                      | Off — the account-level off switch cascades to every Work. |
 | The Work has its own on/off record for the plugin      | The Work's setting wins.                                   |
-| You ticked **Also enable for all works**               | On.                                                        |
+| You ticked **Also enable for all Works**               | On.                                                        |
 | You enabled it on `/plugins` and nothing above applies | **Off.** Account-level _on_ does not cascade.              |
 | You have never touched it                              | Off, unless the plugin's manifest sets `autoEnable`.       |
 
 :::caution
-Read that fifth row twice. **Enabling a plugin on `/plugins` does not switch it on inside your Works** unless you ticked "Also enable for all works" or enabled it on the Work itself. Disabling, by contrast, _does_ cascade. This asymmetry is the single most common reason a freshly configured plugin appears to do nothing.
+Read that fifth row twice. **Enabling a plugin on `/plugins` does not switch it on inside your Works** unless you ticked "Also enable for all Works" or enabled it on the Work itself. Disabling, by contrast, _does_ cascade. This asymmetry is the single most common reason a freshly configured plugin appears to do nothing.
 :::
 
 Per-Work control lives on the Work's **Plugins** tab, which requires the **Manager** or **Owner** role on that Work — see [Work members](./work-members.md). The tab's **Show installed only** toggle starts on, so plugins you have not enabled at the account level are hidden until you turn it off.
 
 ## Disabling a plugin
 
-**Disable** always opens a confirmation first, warning that _"Disabling this plugin will also disable it in all your works"_. Press **Confirm Disable** to commit.
+**Disable** always opens a confirmation first, warning that _"Disabling this plugin will also disable it in all your Works"_. Press **Confirm Disable** to commit.
 
 Your settings and saved credentials survive a disable — re-enabling brings them back. System plugins have no Disable button at all.
 
@@ -344,7 +344,7 @@ On a bundled install the catalog is not an error either: with no catalog service
 3. List what is installable: `GET /api/plugins/catalog`.
 4. Install it: `POST /api/plugins/notion-extractor/install`, optionally with a body of `{"version": "1.2.0", "integrity": "sha512-…", "source": "npm"}`.
 5. Poll `GET /api/plugins/notion-extractor/install-status` until `installState` reads `installed`; on `error`, read `installError` for the reason.
-6. Open **Plugins** (`/plugins`), press **Enable** on the card, and decide about **Also enable for all works** exactly as you would for any bundled plugin.
+6. Open **Plugins** (`/plugins`), press **Enable** on the card, and decide about **Also enable for all Works** exactly as you would for any bundled plugin.
 
 ## On small screens
 

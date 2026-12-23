@@ -8,11 +8,13 @@ import { Button } from '@/components/ui/button';
 import { Select } from '@/components/ui/select';
 import { Input } from '@/components/ui/input';
 import { Switch } from '@/components/ui/switch';
-import { JobRuntimeCredentialsForm, validateCredentialFields } from './JobRuntimeCredentialsForm';
 import {
-    JOB_RUNTIME_PROVIDER_MODE_BANNERS,
-    PROVIDERS_WITHOUT_CREDENTIALS,
-} from './job-runtime-schemas';
+    JobRuntimeCredentialsForm,
+    useCredentialFieldList,
+    useModeBannerText,
+    validateCredentialFields,
+} from './JobRuntimeCredentialsForm';
+import { PROVIDERS_WITHOUT_CREDENTIALS } from './job-runtime-schemas';
 import { providerIconMap } from './job-runtime-provider-icons';
 import {
     Dialog,
@@ -60,6 +62,17 @@ const PROVIDER_LABELS: Record<TenantJobRuntimeProviderId, string> = {
     node: 'Fleet nodes',
 };
 
+/**
+ * Provider names are product names and stay as they are, except the Fleet nodes, which the page
+ * names in its own language.
+ */
+function providerLabel(providerId: TenantJobRuntimeProviderId, nodeProviderName: string): string {
+    if (providerId === 'node') {
+        return nodeProviderName;
+    }
+    return PROVIDER_LABELS[providerId] ?? providerId;
+}
+
 const MODE_OPTIONS: { value: TenantJobRuntimeMode; labelKey: string }[] = [
     { value: 'inherit', labelKey: 'mode.inherit' },
     { value: 'byo', labelKey: 'mode.byo' },
@@ -98,15 +111,23 @@ export function JobRuntimeSettings({
     // allow-list. Order follows the operator declaration (the server
     // preserves it). Memoised against the prop so toggling unrelated
     // form state doesn't re-build the array.
+    const nodeProviderName = t('node.providerName');
     const providerOptions = useMemo(
-        () => availableProviders.map((value) => ({ value, label: PROVIDER_LABELS[value] })),
-        [availableProviders],
+        () =>
+            availableProviders.map((value) => ({
+                value,
+                label: providerLabel(value, nodeProviderName),
+            })),
+        [availableProviders, nodeProviderName],
     );
 
     // EW-742 — brand-mark badges for the picker, keyed by provider id and fed
     // to the Select via `iconMap`; each <option> opts in with `data-icon`.
-    // Static (provider set is fixed), so build once.
-    const providerIcons = useMemo(() => providerIconMap(18), []);
+    // The provider set is fixed; only the Fleet nodes name follows the page's language.
+    const providerIcons = useMemo(
+        () => providerIconMap(18, { node: nodeProviderName }),
+        [nodeProviderName],
+    );
 
     // Form-local state mirrors the editable shape of the upsert payload.
     // We initialise providerId with a sane default when the row is the
@@ -142,6 +163,9 @@ export function JobRuntimeSettings({
                 : [],
         [needsCredentials, providerHasCredentials, providerId, mode, credentialValues],
     );
+    const credentialFieldList = useCredentialFieldList(providerId);
+    const modeBanner = useModeBannerText(providerId, mode);
+    const showsBannerAboveForm = !needsCredentials && providerHasCredentials;
 
     const applyConfig = (next: TenantJobRuntimeConfigResponse) => {
         setConfig(next);
@@ -167,9 +191,8 @@ export function JobRuntimeSettings({
             return;
         }
         if (missingRequiredFields.length > 0) {
-            toast.error(
-                t('messages.requiredFieldsMissing', { fields: missingRequiredFields.join(', ') }),
-            );
+            const fields = credentialFieldList(missingRequiredFields);
+            toast.error(t('messages.requiredFieldsMissing', { fields }));
             return;
         }
 
@@ -267,7 +290,7 @@ export function JobRuntimeSettings({
                     <AlertTriangle className="w-5 h-5 text-warning flex-shrink-0 mt-0.5" />
                     <p className="text-sm text-text dark:text-text-dark">
                         {t('messages.providerNoLongerAllowed', {
-                            provider: PROVIDER_LABELS[config.providerId] ?? config.providerId,
+                            provider: providerLabel(config.providerId, nodeProviderName),
                         })}
                     </p>
                 </div>
@@ -375,19 +398,15 @@ export function JobRuntimeSettings({
                   platform's shared project" copy). Render it above so the
                   operator sees what `inherit` means for the picked provider.
                 */}
-                {!needsCredentials &&
-                    providerHasCredentials &&
-                    JOB_RUNTIME_PROVIDER_MODE_BANNERS[providerId]?.[mode] && (
-                        <div
-                            className="flex items-start gap-2 p-3 bg-info/10 border border-info/20 rounded-lg"
-                            data-testid={`job-runtime-mode-banner-${providerId}-${mode}`}
-                        >
-                            <Info className="w-4 h-4 text-info flex-shrink-0 mt-0.5" aria-hidden />
-                            <p className="text-xs text-text dark:text-text-dark">
-                                {JOB_RUNTIME_PROVIDER_MODE_BANNERS[providerId]?.[mode]}
-                            </p>
-                        </div>
-                    )}
+                {showsBannerAboveForm && modeBanner && (
+                    <div
+                        className="flex items-start gap-2 p-3 bg-info/10 border border-info/20 rounded-lg"
+                        data-testid={`job-runtime-mode-banner-${providerId}-${mode}`}
+                    >
+                        <Info className="w-4 h-4 text-info flex-shrink-0 mt-0.5" aria-hidden />
+                        <p className="text-xs text-text dark:text-text-dark">{modeBanner}</p>
+                    </div>
+                )}
 
                 {needsCredentials && (
                     <div className="space-y-4 p-4 rounded-lg border border-border dark:border-border-dark">

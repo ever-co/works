@@ -144,7 +144,7 @@ export function ComparisonDetailClient({
                     className="inline-flex items-center gap-1.5 text-xs font-medium text-text-secondary dark:text-text-secondary-dark hover:text-text dark:hover:text-text-dark transition-colors group"
                 >
                     <svg
-                        className="w-3.5 h-3.5 transition-transform duration-200 group-hover:-translate-x-0.5"
+                        className="w-3.5 h-3.5 transition-transform duration-200 group-hover:-translate-x-0.5 rtl:rotate-180 rtl:group-hover:translate-x-0.5"
                         fill="none"
                         stroke="currentColor"
                         viewBox="0 0 24 24"

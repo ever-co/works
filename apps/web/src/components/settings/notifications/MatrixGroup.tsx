@@ -35,7 +35,7 @@ export function MatrixGroup({
                     <h2 className="text-xs font-semibold uppercase tracking-wide text-text dark:text-text-dark">
                         {t(`groups.${group}`)}
                         {hint ? (
-                            <span className="ml-2 font-normal normal-case tracking-normal text-text-muted dark:text-text-muted-dark">
+                            <span className="ms-2 font-normal normal-case tracking-normal text-text-muted dark:text-text-muted-dark">
                                 {hint}
                             </span>
                         ) : null}

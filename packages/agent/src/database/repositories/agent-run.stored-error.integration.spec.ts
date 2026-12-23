@@ -6,13 +6,14 @@ import { User } from '../../entities/user.entity';
 import { AgentRunRepository } from './agent-run.repository';
 
 /**
- * A run's error text can carry a NUL character, from a tool's raw output for
- * instance. PostgreSQL refuses it in a text column, so the write that ends the
- * run failed every time, and the run read as running until the stuck sweep.
- * The repository stores the text without it, for Agent and Task runs alike.
+ * A run's error text or summary can carry a NUL character, from a tool's raw
+ * output or the model's answer. PostgreSQL refuses it in a text column, so the
+ * write that ends the run failed every time, and the run read as running until
+ * the stuck sweep. The repository stores the text without it, for Agent and
+ * Task runs alike.
  */
 describe.each(agentTestDatabaseEngines())(
-    'AgentRunRepository error texts ($name)',
+    'AgentRunRepository error texts and summaries ($name)',
     ({ options }) => {
         let dataSource: DataSource;
         let rows: Repository<AgentRun>;
@@ -92,6 +93,31 @@ describe.each(agentTestDatabaseEngines())(
             await runs.markStuckFailed([runId], ERROR_WITH_NUL);
 
             await expect(storedError(runId)).resolves.toBe(STORED_ERROR);
+        });
+
+        it.each<AgentRunTriggerKind>(['heartbeat', 'task'])(
+            'completes a %s run whose summary carries a NUL character',
+            async (triggerKind) => {
+                const runId = await queuedRun(triggerKind);
+                await runs.markStarted(runId, null);
+
+                await runs.markCompleted(runId, 'Opened the pull request.\u0000 All checks pass.');
+
+                const row = await rows.findOneByOrFail({ id: runId });
+                expect(row.status).toBe('completed');
+                expect(row.summary).toBe('Opened the pull request. All checks pass.');
+            },
+        );
+
+        it('completes a run without a summary', async () => {
+            const runId = await queuedRun('heartbeat');
+            await runs.markStarted(runId, null);
+
+            await runs.markCompleted(runId, null);
+
+            const row = await rows.findOneByOrFail({ id: runId });
+            expect(row.status).toBe('completed');
+            expect(row.summary).toBeNull();
         });
     },
 );

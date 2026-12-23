@@ -34,18 +34,20 @@ import {
 
 describe('formatCreditsAsDollars / formatCents', () => {
     it('renders credits as USD (1 credit = 1¢)', () => {
-        expect(formatCreditsAsDollars(0)).toBe('$0.00');
-        expect(formatCreditsAsDollars(150)).toBe('$1.50');
-        expect(formatCreditsAsDollars(123456)).toBe('$1,234.56');
-        expect(formatCents(2500)).toBe('$25.00');
+        expect(formatCreditsAsDollars(0, 'usd', 'en')).toBe('$0.00');
+        expect(formatCreditsAsDollars(150, 'usd', 'en')).toBe('$1.50');
+        expect(formatCreditsAsDollars(123456, 'usd', 'en')).toBe('$1,234.56');
+        expect(formatCents(2500, 'usd', 'en')).toBe('$25.00');
+        expect(formatCreditsAsDollars(123456, 'usd', 'de')).toBe('1.234,56\u00a0$');
     });
 });
 
 describe('formatSignedCredits', () => {
     it('prefixes credits with + and debits with −', () => {
-        expect(formatSignedCredits(500)).toBe('+$5.00');
-        expect(formatSignedCredits(-500)).toBe('−$5.00');
-        expect(formatSignedCredits(0)).toBe('+$0.00');
+        expect(formatSignedCredits(500, 'usd', 'en')).toBe('+$5.00');
+        expect(formatSignedCredits(-500, 'usd', 'en')).toBe('−$5.00');
+        expect(formatSignedCredits(-500, 'usd', 'de')).toBe('−5,00\u00a0$');
+        expect(formatSignedCredits(0, 'usd', 'en')).toBe('+$0.00');
     });
 });
 
@@ -185,14 +187,16 @@ describe('buildUsageExportQuery', () => {
 
 describe('formatMonthlyPrice', () => {
     it('formats whole-dollar prices without decimals and keeps fractions', () => {
-        expect(formatMonthlyPrice('29')).toBe('$29');
-        expect(formatMonthlyPrice('29.00')).toBe('$29');
-        expect(formatMonthlyPrice('9.50')).toBe('$9.50');
-        expect(formatMonthlyPrice('0')).toBe('$0');
+        expect(formatMonthlyPrice('29', 'usd', 'en')).toBe('$29');
+        expect(formatMonthlyPrice('29.00', 'usd', 'en')).toBe('$29');
+        expect(formatMonthlyPrice('9.50', 'usd', 'en')).toBe('$9.50');
+        expect(formatMonthlyPrice('9.50', 'usd', 'de')).toBe('9,50\u00a0$');
+        expect(formatMonthlyPrice('29', 'eur', 'de')).toBe('29\u00a0€');
+        expect(formatMonthlyPrice('0', 'usd', 'en')).toBe('$0');
     });
 
     it('falls back to the raw string when the price is not numeric', () => {
-        expect(formatMonthlyPrice('n/a')).toBe('n/a');
+        expect(formatMonthlyPrice('n/a', 'usd', 'en')).toBe('n/a');
     });
 });
 

@@ -15,6 +15,7 @@ import type {
     FleetNodeStatus,
     FleetViewerRole,
 } from '@ever-works/contracts';
+import { formatMoneyCents } from '@/lib/utils/money';
 
 /**
  * Pure presentation helpers for a computer's agent readiness — the list in
@@ -354,7 +355,7 @@ export function untilParts(
 }
 
 /** Cents as dollars with two decimals (`310` → `$3.10`); null for a non-number. */
-export function formatAgentCost(cents: number | null | undefined): string | null {
+export function formatAgentCost(cents: number | null | undefined, locale: string): string | null {
     if (typeof cents !== 'number' || !Number.isFinite(cents) || cents < 0) return null;
-    return `$${(cents / 100).toFixed(2)}`;
+    return formatMoneyCents(cents, 'usd', locale);
 }

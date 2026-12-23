@@ -1,7 +1,7 @@
 'use client';
 
 import { useRef, type KeyboardEvent, type ReactNode } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { Bot, Folder, TerminalSquare } from 'lucide-react';
 import { isFleetSessionLive, type FleetSessionView } from '@ever-works/contracts';
 import { Link } from '@/i18n/navigation';
@@ -93,6 +93,7 @@ export function SessionCard({
     onAnswered?: () => void;
 }) {
     const t = useTranslations('fleet.sessions');
+    const locale = useLocale();
     const glyph = sessionGlyph(session);
     const words = sessionStateWords(session);
     const stateText = words.qualifier
@@ -248,7 +249,7 @@ export function SessionCard({
                     </span>
                 )}
                 {/* FL-20 (spec FR-10): the session's model work at list price fills the cost slot. */}
-                {(slots?.cost || sessionCostChipModel(session)) && (
+                {(slots?.cost || sessionCostChipModel(session, locale)) && (
                     <span data-slot="cost">
                         {slots?.cost ?? (
                             <SessionCostChip

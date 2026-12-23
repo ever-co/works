@@ -289,6 +289,20 @@ describe('IdeaBuildExecutorService', () => {
             ]);
             expect(result.status).toBe('failed');
         });
+
+        it('stores the failure text without the NUL character', async () => {
+            const { service, goals } = build(makeGoal(), {
+                outcome: 'failed',
+                ideaId: 'idea-1',
+                kind: 'unknown' as never,
+                message: 'provider said:\u0000 rate limited',
+            });
+
+            await service.executeBuild({ goalId: 'goal-1', userId: 'user-1', ideaId: 'idea-1' });
+
+            const failed = goals._saved[goals._saved.length - 1];
+            expect(failed.approvalSummary).toBe('Dry-run failed: provider said: rate limited');
+        });
     });
 
     describe('feature flag ON, dry-run OFF (real generation)', () => {

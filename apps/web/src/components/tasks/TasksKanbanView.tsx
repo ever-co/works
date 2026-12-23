@@ -589,7 +589,10 @@ function TaskKanbanColumn({
             >
                 <span className={cn('w-2 h-2 rounded-full shrink-0', col.dotClass)} />
                 <Icon className={cn('w-3.5 h-3.5 shrink-0', col.iconColorClass)} />
-                <span className="text-xs font-semibold text-text dark:text-text-dark flex-1 truncate">
+                <span
+                    data-testid="task-board-column-name"
+                    className="min-w-0 grow truncate text-xs font-semibold text-text dark:text-text-dark"
+                >
                     {label}
                 </span>
                 {runAllEligible && runAllTargets.length > 0 && (
@@ -602,14 +605,15 @@ function TaskKanbanColumn({
                             count: runAllTargets.length,
                             column: label,
                         })}
-                        className="inline-flex items-center gap-1 text-[10px] text-text-muted hover:text-primary disabled:opacity-50"
+                        // In a narrow column this label is cut before the name of the column is.
+                        className="inline-flex min-w-3 shrink-[9999] items-center gap-1 text-[10px] text-text-muted hover:text-primary disabled:opacity-50"
                     >
                         {batchBusy ? (
-                            <Loader2 className="w-3 h-3 animate-spin" />
+                            <Loader2 className="w-3 h-3 shrink-0 animate-spin" />
                         ) : (
-                            <Play className="w-3 h-3" />
+                            <Play className="w-3 h-3 shrink-0" />
                         )}
-                        {t('board.runAll')}
+                        <span className="truncate">{t('board.runAll')}</span>
                     </button>
                 )}
                 <span
