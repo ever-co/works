@@ -42,6 +42,8 @@ done      → in_progress  (reopen)
 cancelled → backlog / todo  (reopen)
 ```
 
+`→ in_progress` requires that no blocker is open. `force=true` does not override it.
+
 `→ done` requires:
 
 1. No open blockers (integrity — `force=true` does NOT override).
