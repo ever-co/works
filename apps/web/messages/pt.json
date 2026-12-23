@@ -19357,7 +19357,7 @@
                 "hours": "horas",
                 "hoursLabel": "Horas de ociosidade para “{mode}”",
                 "range": "Digite um número inteiro de horas de {min} a {max}.",
-                "meaning": "Ocioso significa: nenhuma sessão trabalhando, nenhum job em execução, CPU abaixo de 5 % durante todo esse tempo.",
+                "meaning": "Ocioso significa: nenhuma sessão trabalhando, nenhum job em execução, CPU abaixo de 5% durante todo esse tempo.",
                 "neverDestroys": "O Ever Works nunca destrói um computador na nuvem por conta própria.",
                 "save": "Salvar",
                 "cancel": "Cancelar",

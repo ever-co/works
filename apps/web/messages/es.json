@@ -1304,7 +1304,7 @@
                     "blockingRunParked": "Ejecución en pausa",
                     "blockingTaskBlocked": "Tarea bloqueada",
                     "dormant": "Abierta hace más de 30 días",
-                    "confidence": "{percent}% de certeza",
+                    "confidence": "{percent} % de certeza",
                     "notScored": "sin puntuar"
                 },
                 "detail": {
@@ -4121,7 +4121,7 @@
             "currentSpend": "Gasto actual",
             "cap": "Límite mensual",
             "noCap": "Sin límite establecido",
-            "percentUsed": "{percent}% usado",
+            "percentUsed": "{percent} % usado",
             "blocked": "Límite superado: bloqueado",
             "overCap": "Límite superado",
             "loading": "Loading budget…",
@@ -5865,7 +5865,7 @@
                 "subtitle": "Actualiza la información de tu perfil y avatar",
                 "budgetAlerts": {
                     "title": "Alertas de presupuesto por correo electrónico",
-                    "description": "Recibe un correo electrónico cuando el gasto mensual de un Work supera el 75%, 90%, 100% o supera el límite. La notificación en la aplicación siempre se activa independientemente de esta configuración.",
+                    "description": "Recibe un correo electrónico cuando el gasto mensual de un Work supera el 75 %, 90 %, 100 % o supera el límite. La notificación en la aplicación siempre se activa independientemente de esta configuración.",
                     "toggleLabel": "Envíame alertas de presupuesto por correo electrónico"
                 },
                 "fields": {
@@ -6233,7 +6233,7 @@
                     "comingSoon": "Los pagos llegarán pronto",
                     "comingSoonBody": "Las recargas con tarjeta aún no están disponibles en esta implementación. Tu saldo sigue registrando asignaciones y uso.",
                     "packPrice": "{price}, pago único",
-                    "packBonus": "+{percent}% extra",
+                    "packBonus": "+{percent} % extra",
                     "redirecting": "Redirigiendo…",
                     "checkoutError": "No se pudo iniciar el pago"
                 },
@@ -6393,7 +6393,7 @@
                     "periodNote": "Periodo mostrado: {period}",
                     "expired": "Créditos caducados",
                     "pricingNote": "{perDollar} créditos = {amount} de uso facturado por la plataforma.",
-                    "pricingNoteWithMargin": "{perDollar} créditos = {amount} de uso facturado por la plataforma. La tarifa de la plataforma incluye un margen de servicio del {margin}% sobre los precios de lista de los proveedores."
+                    "pricingNoteWithMargin": "{perDollar} créditos = {amount} de uso facturado por la plataforma. La tarifa de la plataforma incluye un margen de servicio del {margin} % sobre los precios de lista de los proveedores."
                 },
                 "charts": {
                     "byDay": "Uso por día",
@@ -7835,7 +7835,7 @@
         },
         "budgets": {
             "overviewTitle": "Gasto en {period}",
-            "overviewProgressLabel": "{percent}% del límite de {cap}",
+            "overviewProgressLabel": "{percent} % del límite de {cap}",
             "overviewOverageSuffix": " (sobrecarga permitida)",
             "overviewEmpty": "No se estableció un límite mensual. Agrega uno en Presupuestos y Uso para habilitar alertas.",
             "topPluginsTitle": "Principales complementos por gasto",
@@ -7915,8 +7915,8 @@
                 "untitledTask": "Tarea sin título",
                 "openTaskCost": "Abrir la sección Costo de {title}",
                 "alert": {
-                    "75": "75% del presupuesto usado",
-                    "90": "90% del presupuesto usado",
+                    "75": "75 % del presupuesto usado",
+                    "90": "90 % del presupuesto usado",
                     "100": "Presupuesto alcanzado",
                     "none": "Dentro del presupuesto",
                     "overage": "Presupuesto superado (se permite superarlo)"
@@ -9554,16 +9554,16 @@
                 },
                 "budgets": {
                     "title": "Presupuestos y Uso",
-                    "description": "Establece límites mensuales de gasto para este Work. Las alertas se activan en el 75%, 90%, 100%; en el 100% las nuevas llamadas de complemento se bloquean a menos que se permita el exceso.",
+                    "description": "Establece límites mensuales de gasto para este Work. Las alertas se activan en el 75 %, 90 %, 100 %; en el 100 % las nuevas llamadas de complemento se bloquean a menos que se permita el exceso.",
                     "periodLabel": "{period} · gastado {spent}",
                     "globalCap": {
                         "heading": "Límite global",
                         "capLabel": "Límite mensual ({currency})",
-                        "allowOverageLabel": "Permitir sobrecarga (advertir pero no bloquear en el 100%)",
+                        "allowOverageLabel": "Permitir sobrecarga (advertir pero no bloquear en el 100 %)",
                         "createButton": "Crear límite global",
                         "saveButton": "Guardar",
                         "removeButton": "Eliminar",
-                        "rowSpend": "Gastado {spent} de {cap} ({percent}%)",
+                        "rowSpend": "Gastado {spent} de {cap} ({percent} %)",
                         "overageSuffix": " · sobrecarga permitida",
                         "errorPositive": "Ingresa un valor de límite positivo (ej. 50.00).",
                         "createSuccess": "Creación de presupuesto global exitosa",
@@ -9577,7 +9577,7 @@
                         "heading": "Límites por complemento",
                         "subheading": "Opcional. Establece un límite para un complemento individual junto con el límite global.",
                         "empty": "Sin límites por complemento. Agrega uno a continuación.",
-                        "rowSpend": "Gastado {spent} de {cap} ({percent}%)",
+                        "rowSpend": "Gastado {spent} de {cap} ({percent} %)",
                         "overageSuffix": " · sobrecarga permitida",
                         "addHeading": "Agregar límite de complemento",
                         "pluginIdLabel": "Complemento",
@@ -10907,7 +10907,7 @@
                         "label": "Tasa de aciertos de recuperación",
                         "explainer": "De los documentos que ponemos delante de un agente, cuántos usó realmente. Un valor bajo significa que estamos inyectando lo que no es.",
                         "detail": "Se citaron {cited} de {retrieved} documentos inyectados.",
-                        "noSignal": "Todavía no se ha citado ningún documento, así que esto no se puede medir: un 0 % aquí sería una suposición, no un hecho."
+                        "noSignal": "Todavía no se ha citado ningún documento, así que esto no se puede medir: un 0 % aquí sería una suposición, no un hecho."
                     },
                     "stale": {
                         "label": "Decisiones obsoletas",
@@ -15258,7 +15258,7 @@
                 "organizationScope": "esta organización",
                 "runs": "{count, plural, one {# ejecución} other {# ejecuciones}} · {avg} de media por ejecución",
                 "noAverage": "—",
-                "capBar": "{percent}% del límite de toda tu cuenta en este período de facturación",
+                "capBar": "{percent} % del límite de toda tu cuenta en este período de facturación",
                 "capScopeNote": "El límite se aplica al conjunto de tus organizaciones.",
                 "manageDescription": "Abre el gasto de toda la cuenta",
                 "blocked": "Las nuevas ejecuciones están bloqueadas.",
@@ -15960,7 +15960,7 @@
                 "collapseTitle": "{name}: haz clic para contraer",
                 "remove": "Quitar carpeta {name}",
                 "failed": "Fallidos: {failed} de {count}",
-                "uploading": "{progress} % · {count, plural, one {# archivo} other {# archivos}}",
+                "uploading": "{progress} % · {count, plural, one {# archivo} other {# archivos}}",
                 "ready": "{count, plural, one {# archivo} other {# archivos}} · {size}"
             },
             "preview": {
@@ -17221,7 +17221,7 @@
             "draining": "Termina sus jobs y no acepta nuevos",
             "quarantined": "Se detuvo por sí sola: {reason}",
             "quarantinedNoReason": "Se detuvo por sí sola",
-            "throttledCpu": "Trabajo nuevo en pausa: CPU por encima del tope ({value}% de {limit}%)",
+            "throttledCpu": "Trabajo nuevo en pausa: CPU por encima del tope ({value} % de {limit} %)",
             "throttledMemory": "Trabajo nuevo en pausa: memoria por encima del tope ({value} MB de {limit} MB)",
             "throttledDisk": "Trabajo nuevo en pausa: espacio libre en disco por debajo del mínimo ({value} de {limit})",
             "throttled": "Trabajo nuevo en pausa: {reason}",
@@ -17253,13 +17253,13 @@
             "gpu": "GPU",
             "load": "Carga",
             "services": "Servicios",
-            "percentValue": "{value}%",
+            "percentValue": "{value} %",
             "memoryUsed": "{used} de {total}",
             "diskFree": "{free} libres",
             "diskFloor": "Mínimo del nodo: {floor}",
             "diskNoFloor": "Sin mínimo de disco libre definido",
             "gpuNone": "Sin GPU",
-            "gpuUsage": "{util}% en uso",
+            "gpuUsage": "{util} % en uso",
             "gpuMemory": "{used} de {total}",
             "gpuMore": "+{count} más",
             "loadCores": "{count, plural, one {# núcleo} other {# núcleos}}",
@@ -17358,9 +17358,9 @@
             "loading": "Cargando historial…",
             "error": "No se pudo cargar el historial.",
             "tryAgain": "Reintentar",
-            "valuePercent": "{value}%",
-            "summary": "{metric}: {mean}% de media en {range}, pico de {peak}% el {time}.",
-            "summaryNoPeak": "{metric}: {mean}% de media en {range}.",
+            "valuePercent": "{value} %",
+            "summary": "{metric}: {mean} % de media en {range}, pico de {peak} % el {time}.",
+            "summaryNoPeak": "{metric}: {mean} % de media en {range}.",
             "summaryNone": "{metric}: sin mediciones en {range}.",
             "gapNote": "Los cortes en una línea son momentos en los que la computadora no se comunicaba.",
             "sparklineLabel": "CPU en la última hora"
@@ -18972,7 +18972,7 @@
                 "download": "⬇ {label} → tu navegador",
                 "upload": "⬆ {label} → {node}",
                 "copy": "⇄ {label} · {from} → {to}",
-                "running": "{percent}% · {speed}/s",
+                "running": "{percent} % · {speed}/s",
                 "runningNoTotal": "{moved} · {speed}/s",
                 "cancel": "Cancelar",
                 "done": "Listo: {size} en {seconds} s",
@@ -19356,7 +19356,7 @@
                 "hours": "horas",
                 "hoursLabel": "Horas de inactividad para «{mode}»",
                 "range": "Introduce un número entero de horas de {min} a {max}.",
-                "meaning": "Inactiva significa: ninguna sesión trabajando, ningún job en ejecución y la CPU por debajo del 5% durante todo ese tiempo.",
+                "meaning": "Inactiva significa: ninguna sesión trabajando, ningún job en ejecución y la CPU por debajo del 5 % durante todo ese tiempo.",
                 "neverDestroys": "Ever Works nunca destruye una computadora en la nube por su cuenta.",
                 "save": "Guardar",
                 "cancel": "Cancelar",
@@ -19407,7 +19407,7 @@
                 "lineNoScan": "Uso 7 d · {cost} · escaneo activado · aún sin escaneos",
                 "tokensOnly": "solo tokens",
                 "offline": "sin conexión",
-                "catchingUp": "poniéndose al día · {pct}% escaneado",
+                "catchingUp": "poniéndose al día · {pct} % escaneado",
                 "open": "Abrir uso",
                 "off": "El escaneo de uso está desactivado: ejecuta `ever-works-node start --usage-scan` en {computer}",
                 "unsupported": "Actualiza el nodo en {computer} para informar del uso",
@@ -19429,7 +19429,7 @@
                 "otherHidden": "No se muestran: sesiones no iniciadas desde Ever Works en computadoras que no son tuyas",
                 "priceList": "Calculado con los precios de lista de los modelos, v{version}.",
                 "priceListMixed": "Calculado con los precios de lista de los modelos, {versions}; v{version} vigente desde el {since}.",
-                "catchingUp": "poniéndose al día · {pct}% escaneado en {computer}",
+                "catchingUp": "poniéndose al día · {pct} % escaneado en {computer}",
                 "byModel": "Por modelo",
                 "nothingYet": "Aún no se ha contado nada en este período.",
                 "unknownModel": "(desconocido) {model}",
@@ -19735,7 +19735,7 @@
                 "secondary": "Límite secundario",
                 "usage": "Límite de uso"
             },
-            "usage": "{window}: {percent}% usado",
+            "usage": "{window}: {percent} % usado",
             "usageLimited": "{window}: alcanzado",
             "lastSuccess": "Última ejecución correcta {when}",
             "lastSuccessNever": "Aún no hay ninguna ejecución correcta registrada",
