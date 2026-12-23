@@ -25,12 +25,14 @@ const COMMA_DECIMALS = /^\d+,\d{1,2}$/;
 /** `5,` before the cents are typed. */
 const COMMA_AT_THE_END = /^\d+,$/;
 
+/** `0,125`, `1234,567`: in a language with a decimal comma nothing else is left. */
+const ONLY_A_COMMA = /^\d*,\d+$/;
+
 /** `1.234,50`, `1,234.50`, `1 234,50`, `1'234.50`, `1,234`. */
-const GROUPED_THOUSANDS =
-    /^([1-9]\d{0,2}(?:([.,\s'\u2019])\d{3})(?:\2\d{3})*)(?:([.,])(\d{1,2}))?$/;
+const GROUPED_THOUSANDS = /^([1-9]\d{0,2}(?:([.,\s'\u2019])\d{3})(?:\2\d{3})*)(?:([.,])(\d+))?$/;
 
 /** `1,00,000`, the way Hindi groups a large amount. */
-const INDIAN_THOUSANDS = /^\d{1,2}(?:,\d{2})+,\d{3}(?:\.\d{1,2})?$/;
+const INDIAN_THOUSANDS = /^\d{1,2}(?:,\d{2})+,\d{3}(?:\.\d+)?$/;
 
 export function writesDecimalsWithComma(locale: string): boolean {
     const parts = new Intl.NumberFormat(locale).formatToParts(0.5);
@@ -38,16 +40,24 @@ export function writesDecimalsWithComma(locale: string): boolean {
 }
 
 /** The number the way `Number` reads it. Signs that do not fit together stay as they are. */
-function plainNumber(typed: string): string {
+function withDecimalPoint(typed: string, locale: string): string {
     if (COMMA_DECIMALS.test(typed)) return typed.replace(',', '.');
     if (COMMA_AT_THE_END.test(typed)) return typed.replace(',', '');
     if (INDIAN_THOUSANDS.test(typed)) return typed.replaceAll(',', '');
+    if (ONLY_A_COMMA.test(typed) && writesDecimalsWithComma(locale)) return typed.replace(',', '.');
     const grouped = GROUPED_THOUSANDS.exec(typed);
     if (!grouped) return typed;
     const [, thousands, groupSign, decimalSign, decimals] = grouped;
     if (groupSign === decimalSign) return typed;
     const whole = thousands.replace(/\D/g, '');
     return decimals ? `${whole}.${decimals}` : whole;
+}
+
+function plainNumber(typed: string, locale: string, maxDecimals: number): string {
+    const plain = withDecimalPoint(typed, locale);
+    const [, decimals = ''] = plain.split('.');
+    if (decimals.length > maxDecimals) return typed;
+    return plain;
 }
 
 export function withPlainDigits(value: string): string {
@@ -65,12 +75,14 @@ function isNumber(value: number | null | undefined): value is number {
 /**
  * What a person means by the number they typed. Everything `readPlain` takes keeps its meaning,
  * with one exception: in a language with a decimal comma, `1.234` can be a thousand and more, so
- * both readings come back.
+ * both readings come back. With thousands or a comma it takes no more than `maxDecimals`, two as in
+ * an amount of money.
  */
 export function readWrittenNumber(
     typed: string,
     locale: string,
     readPlain: PlainNumberReader,
+    maxDecimals = 2,
 ): WrittenNumber {
     const oneSign = ONE_SIGN_THREE_DIGITS.exec(typed);
     if (oneSign && writesDecimalsWithComma(locale)) {
@@ -81,7 +93,7 @@ export function readWrittenNumber(
         return { kind: 'unclear', choices: [asThousands, asDecimals] };
     }
 
-    const value = readPlain(typed) ?? readPlain(plainNumber(typed));
+    const value = readPlain(typed) ?? readPlain(plainNumber(typed, locale, maxDecimals));
     if (!isNumber(value)) return { kind: 'invalid' };
     return { kind: 'number', value };
 }
