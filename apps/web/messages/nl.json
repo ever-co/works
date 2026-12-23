@@ -13696,6 +13696,55 @@
             "project": "Project",
             "default": "Work"
         },
+        "mergePolicyCard": {
+            "workTitle": "Mergebeleid",
+            "workSubtitle": "Bepaalt of agents de pull requests die ze voor dit Work openen, mogen samenvoegen, en onder welke voorwaarden. Elk veld neemt de waarde van de organisatie over, tenzij dit Work zelf iets instelt.",
+            "origin": {
+                "here": "Hier ingesteld",
+                "default": "Platformstandaard",
+                "tenant": "Overgenomen van tenant",
+                "organization": "Overgenomen van organisatie",
+                "work": "Overgenomen van Work",
+                "agent": "Overgenomen van agent"
+            },
+            "reset": "Terugzetten naar overgenomen waarde",
+            "fields": {
+                "allowAgentMerge": {
+                    "label": "Agents mogen pull requests samenvoegen",
+                    "hint": "Een pull request openen is een aparte bevoegdheid van de agent. Deze instelling gaat over het samenvoegen."
+                },
+                "requireGreenGate": {
+                    "label": "Geslaagde kwaliteitspoort vereisen",
+                    "hint": "Alle acceptatiecontroles van de run moeten slagen voordat een agent mag samenvoegen."
+                },
+                "requireHumanApproval": {
+                    "label": "Goedkeuring door een persoon vereisen",
+                    "hint": "Dat een agent zijn eigen werk afrondt, is geen goedkeuring. Laat dit aan staan zodat er een persoon betrokken blijft."
+                },
+                "allowedMergeMethods": {
+                    "label": "Toegestane mergemethoden",
+                    "hint": "Als er geen is geselecteerd, wordt elke samenvoeging door agents geweigerd."
+                },
+                "protectedBranches": {
+                    "label": "Beschermde branches",
+                    "hint": "Eén per regel. Agents mogen nooit in deze branches samenvoegen (hoofdletters en kleine letters maken geen verschil)."
+                }
+            },
+            "summary": {
+                "loading": "Het geldende beleid wordt geladen…",
+                "notAllowed": "Agents mogen hier pull requests openen, maar niet samenvoegen.",
+                "noMethod": "Er is geen mergemethode toegestaan, dus agents kunnen hier niet samenvoegen.",
+                "always": "Agents mogen samenvoegen met {methods}.",
+                "afterGate": "Agents mogen samenvoegen met {methods} als de kwaliteitspoort is geslaagd.",
+                "afterApproval": "Agents mogen samenvoegen met {methods} als een persoon goedkeuring heeft gegeven.",
+                "afterGateAndApproval": "Agents mogen samenvoegen met {methods} als de kwaliteitspoort is geslaagd en een persoon goedkeuring heeft gegeven."
+            },
+            "saveBranches": "Branches opslaan",
+            "errors": {
+                "loadFailed": "Kon het geldende mergebeleid niet laden.",
+                "saveFailed": "Kon het mergebeleid niet opslaan."
+            }
+        },
         "meetingsPage": {
             "title": "Vergaderingen",
             "subtitle": "Alle vergaderingen die het platform heeft vastgelegd, nieuwste eerst. Voeg een transcript toe en het wordt samengevat, onthouden en in je activiteitenfeed geplaatst.",

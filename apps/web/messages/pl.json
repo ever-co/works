@@ -13696,6 +13696,55 @@
             "project": "Projekt",
             "default": "Work"
         },
+        "mergePolicyCard": {
+            "workTitle": "Zasady scalania",
+            "workSubtitle": "Określają, czy agenci mogą scalać pull requesty, które otwierają dla tego Work, i na jakich warunkach. Każde pole dziedziczy wartość z organizacji, chyba że ten Work ustawi własną.",
+            "origin": {
+                "here": "Ustawione tutaj",
+                "default": "Domyślne dla platformy",
+                "tenant": "Dziedziczone z konta",
+                "organization": "Dziedziczone z organizacji",
+                "work": "Dziedziczone z Work",
+                "agent": "Dziedziczone z agenta"
+            },
+            "reset": "Przywróć wartość dziedziczoną",
+            "fields": {
+                "allowAgentMerge": {
+                    "label": "Agenci mogą scalać pull requesty",
+                    "hint": "Otwieranie pull requesta to osobne uprawnienie agenta. To ustawienie dotyczy jego scalania."
+                },
+                "requireGreenGate": {
+                    "label": "Wymagaj zaliczonej bramki jakości",
+                    "hint": "Wszystkie kontrole akceptacyjne uruchomienia muszą zakończyć się powodzeniem, zanim agent będzie mógł scalać."
+                },
+                "requireHumanApproval": {
+                    "label": "Wymagaj zatwierdzenia przez człowieka",
+                    "hint": "To, że agent skończył własną pracę, nie jest zatwierdzeniem. Pozostaw tę opcję włączoną, aby w procesie uczestniczył człowiek."
+                },
+                "allowedMergeMethods": {
+                    "label": "Dozwolone metody scalania",
+                    "hint": "Jeśli żadna nie jest wybrana, każde scalenie przez agenta jest odrzucane."
+                },
+                "protectedBranches": {
+                    "label": "Chronione gałęzie",
+                    "hint": "Po jednej w wierszu. Agenci nigdy nie mogą scalać do tych gałęzi (wielkość liter nie ma znaczenia)."
+                }
+            },
+            "summary": {
+                "loading": "Wczytywanie obowiązujących zasad…",
+                "notAllowed": "Agenci mogą tu otwierać pull requesty, ale nie mogą ich scalać.",
+                "noMethod": "Żadna metoda scalania nie jest dozwolona, więc agenci nie mogą tu scalać.",
+                "always": "Agenci mogą scalać metodą {methods}.",
+                "afterGate": "Agenci mogą scalać metodą {methods}, gdy bramka jakości jest zaliczona.",
+                "afterApproval": "Agenci mogą scalać metodą {methods}, gdy zatwierdził to człowiek.",
+                "afterGateAndApproval": "Agenci mogą scalać metodą {methods}, gdy bramka jakości jest zaliczona i zatwierdził to człowiek."
+            },
+            "saveBranches": "Zapisz gałęzie",
+            "errors": {
+                "loadFailed": "Nie udało się wczytać obowiązujących zasad scalania.",
+                "saveFailed": "Nie udało się zapisać zasad scalania."
+            }
+        },
         "meetingsPage": {
             "title": "Spotkania",
             "subtitle": "Wszystkie spotkania zarejestrowane przez platformę, od najnowszych. Dołącz transkrypcję, a zostanie podsumowana, zapamiętana i opublikowana w Twoim strumieniu aktywności.",

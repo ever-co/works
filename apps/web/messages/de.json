@@ -13726,6 +13726,55 @@
             "project": "Projekt",
             "default": "Work"
         },
+        "mergePolicyCard": {
+            "workTitle": "Merge-Richtlinie",
+            "workSubtitle": "Legt fest, ob Agenten die Pull Requests, die sie für dieses Work öffnen, zusammenführen dürfen und unter welchen Bedingungen. Jedes Feld übernimmt den Wert der Organisation, solange dieses Work keinen eigenen festlegt.",
+            "origin": {
+                "here": "Hier festgelegt",
+                "default": "Plattformstandard",
+                "tenant": "Vom Mandanten geerbt",
+                "organization": "Von der Organisation geerbt",
+                "work": "Vom Work geerbt",
+                "agent": "Vom Agenten geerbt"
+            },
+            "reset": "Auf geerbten Wert zurücksetzen",
+            "fields": {
+                "allowAgentMerge": {
+                    "label": "Agenten dürfen Pull Requests zusammenführen",
+                    "hint": "Das Öffnen eines Pull Requests ist eine eigene Berechtigung des Agenten. Diese Einstellung regelt das Zusammenführen."
+                },
+                "requireGreenGate": {
+                    "label": "Grünes Qualitäts-Gate verlangen",
+                    "hint": "Alle Abnahmeprüfungen der Ausführung müssen bestanden sein, bevor ein Agent zusammenführen darf."
+                },
+                "requireHumanApproval": {
+                    "label": "Freigabe durch einen Menschen verlangen",
+                    "hint": "Dass ein Agent seine eigene Arbeit abschließt, ist keine Freigabe. Lassen Sie dies eingeschaltet, damit ein Mensch beteiligt bleibt."
+                },
+                "allowedMergeMethods": {
+                    "label": "Erlaubte Merge-Methoden",
+                    "hint": "Ist keine ausgewählt, wird jedes Zusammenführen durch Agenten abgelehnt."
+                },
+                "protectedBranches": {
+                    "label": "Geschützte Branches",
+                    "hint": "Einer pro Zeile. In diese Branches dürfen Agenten niemals zusammenführen (Groß- und Kleinschreibung spielt keine Rolle)."
+                }
+            },
+            "summary": {
+                "loading": "Die geltende Richtlinie wird geladen…",
+                "notAllowed": "Agenten dürfen hier Pull Requests öffnen, aber nicht zusammenführen.",
+                "noMethod": "Es ist keine Merge-Methode erlaubt, daher können Agenten hier nichts zusammenführen.",
+                "always": "Agenten dürfen mit {methods} zusammenführen.",
+                "afterGate": "Agenten dürfen mit {methods} zusammenführen, wenn das Qualitäts-Gate grün ist.",
+                "afterApproval": "Agenten dürfen mit {methods} zusammenführen, wenn ein Mensch die Freigabe erteilt hat.",
+                "afterGateAndApproval": "Agenten dürfen mit {methods} zusammenführen, wenn das Qualitäts-Gate grün ist und ein Mensch die Freigabe erteilt hat."
+            },
+            "saveBranches": "Branches speichern",
+            "errors": {
+                "loadFailed": "Die geltende Merge-Richtlinie konnte nicht geladen werden.",
+                "saveFailed": "Die Merge-Richtlinie konnte nicht gespeichert werden."
+            }
+        },
         "meetingsPage": {
             "title": "Meetings",
             "subtitle": "Alle Meetings, die die Plattform erfasst hat, das neueste zuerst. Hängen Sie ein Transkript an, und es wird zusammengefasst, gemerkt und in Ihrem Aktivitäts-Feed veröffentlicht.",

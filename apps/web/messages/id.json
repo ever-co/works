@@ -13696,6 +13696,55 @@
             "project": "Proyek",
             "default": "Work"
         },
+        "mergePolicyCard": {
+            "workTitle": "Kebijakan merge",
+            "workSubtitle": "Menentukan apakah agen boleh me-merge pull request yang mereka buka untuk Work ini, dan dengan syarat apa. Setiap kolom diwarisi dari organisasi kecuali Work ini menetapkannya.",
+            "origin": {
+                "here": "Ditetapkan di sini",
+                "default": "Bawaan platform",
+                "tenant": "Diwarisi dari tenant",
+                "organization": "Diwarisi dari organisasi",
+                "work": "Diwarisi dari Work",
+                "agent": "Diwarisi dari agen"
+            },
+            "reset": "Setel ulang ke nilai warisan",
+            "fields": {
+                "allowAgentMerge": {
+                    "label": "Agen boleh me-merge pull request",
+                    "hint": "Membuka pull request adalah izin Agen yang terpisah. Pengaturan ini mengatur merge-nya."
+                },
+                "requireGreenGate": {
+                    "label": "Wajibkan gerbang kualitas lulus",
+                    "hint": "Semua pemeriksaan penerimaan pada eksekusi harus lulus sebelum agen boleh melakukan merge."
+                },
+                "requireHumanApproval": {
+                    "label": "Wajibkan persetujuan manusia",
+                    "hint": "Agen yang menyelesaikan pekerjaannya sendiri bukanlah persetujuan. Biarkan ini aktif agar tetap ada orang yang terlibat."
+                },
+                "allowedMergeMethods": {
+                    "label": "Metode merge yang diizinkan",
+                    "hint": "Jika tidak ada yang dipilih, setiap merge oleh agen ditolak."
+                },
+                "protectedBranches": {
+                    "label": "Cabang yang dilindungi",
+                    "hint": "Satu per baris. Agen tidak pernah boleh melakukan merge ke cabang ini (huruf besar dan kecil tidak dibedakan)."
+                }
+            },
+            "summary": {
+                "loading": "Memuat kebijakan yang berlaku…",
+                "notAllowed": "Agen boleh membuka pull request di sini, tetapi tidak boleh me-merge-nya.",
+                "noMethod": "Tidak ada metode merge yang diizinkan, jadi agen tidak dapat melakukan merge di sini.",
+                "always": "Agen boleh melakukan merge dengan {methods}.",
+                "afterGate": "Agen boleh melakukan merge dengan {methods} setelah gerbang kualitas lulus.",
+                "afterApproval": "Agen boleh melakukan merge dengan {methods} setelah disetujui manusia.",
+                "afterGateAndApproval": "Agen boleh melakukan merge dengan {methods} setelah gerbang kualitas lulus dan disetujui manusia."
+            },
+            "saveBranches": "Simpan cabang",
+            "errors": {
+                "loadFailed": "Tidak dapat memuat kebijakan merge yang berlaku.",
+                "saveFailed": "Tidak dapat menyimpan kebijakan merge."
+            }
+        },
         "meetingsPage": {
             "title": "Rapat",
             "subtitle": "Semua rapat yang dicatat platform, dari yang paling baru. Lampirkan transkrip agar diringkas, diingat, dan diposting ke umpan aktivitas Anda.",

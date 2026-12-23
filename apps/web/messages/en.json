@@ -14088,6 +14088,55 @@
             "project": "Project",
             "default": "Work"
         },
+        "mergePolicyCard": {
+            "workTitle": "Merge policy",
+            "workSubtitle": "Whether agents may land the pull requests they open for this Work, and under what conditions. Every field inherits from the organization unless this Work sets it.",
+            "origin": {
+                "here": "Set here",
+                "default": "Platform default",
+                "tenant": "Inherited from tenant",
+                "organization": "Inherited from organization",
+                "work": "Inherited from Work",
+                "agent": "Inherited from agent"
+            },
+            "reset": "Reset to inherit",
+            "fields": {
+                "allowAgentMerge": {
+                    "label": "Agents may merge pull requests",
+                    "hint": "Opening a pull request is a separate Agent permission. This controls landing one."
+                },
+                "requireGreenGate": {
+                    "label": "Require a green quality gate",
+                    "hint": "The run’s acceptance checks must all pass before an agent may merge."
+                },
+                "requireHumanApproval": {
+                    "label": "Require a human approval",
+                    "hint": "An agent finishing its own work is not an approval. Leave this on to keep a person in the loop."
+                },
+                "allowedMergeMethods": {
+                    "label": "Allowed merge methods",
+                    "hint": "An empty selection refuses every agent merge."
+                },
+                "protectedBranches": {
+                    "label": "Protected branches",
+                    "hint": "One per line. Agents may never merge INTO these (case-insensitive)."
+                }
+            },
+            "summary": {
+                "loading": "Loading the effective policy…",
+                "notAllowed": "Agents may open pull requests here, but may not merge them.",
+                "noMethod": "No merge method is allowed, so agents cannot merge here.",
+                "always": "Agents may merge using {methods}.",
+                "afterGate": "Agents may merge using {methods} when the quality gate is green.",
+                "afterApproval": "Agents may merge using {methods} when a human has approved.",
+                "afterGateAndApproval": "Agents may merge using {methods} when the quality gate is green and a human has approved."
+            },
+            "saveBranches": "Save branches",
+            "errors": {
+                "loadFailed": "Could not load the effective merge policy.",
+                "saveFailed": "Could not save the merge policy."
+            }
+        },
         "terminal": {
             "stateStarting": "Connecting…",
             "stateAttached": "Live",

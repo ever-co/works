@@ -13696,6 +13696,55 @@
             "project": "프로젝트",
             "default": "Work"
         },
+        "mergePolicyCard": {
+            "workTitle": "병합 정책",
+            "workSubtitle": "에이전트가 이 Work를 위해 자신이 연 풀 리퀘스트를 병합할 수 있는지, 어떤 조건에서 병합할 수 있는지 정합니다. 이 Work에서 직접 설정하지 않으면 각 필드는 조직의 값을 상속합니다.",
+            "origin": {
+                "here": "여기에서 설정됨",
+                "default": "플랫폼 기본값",
+                "tenant": "테넌트에서 상속됨",
+                "organization": "조직에서 상속됨",
+                "work": "Work에서 상속됨",
+                "agent": "에이전트에서 상속됨"
+            },
+            "reset": "상속값으로 초기화",
+            "fields": {
+                "allowAgentMerge": {
+                    "label": "에이전트의 풀 리퀘스트 병합 허용",
+                    "hint": "풀 리퀘스트를 여는 것은 에이전트의 별도 권한입니다. 이 설정은 병합 여부를 정합니다."
+                },
+                "requireGreenGate": {
+                    "label": "품질 게이트 통과 필수",
+                    "hint": "에이전트가 병합하려면 실행의 인수 검사를 모두 통과해야 합니다."
+                },
+                "requireHumanApproval": {
+                    "label": "사람의 승인 필수",
+                    "hint": "에이전트가 자신의 작업을 마쳤다고 해서 승인된 것은 아닙니다. 사람이 계속 참여하도록 이 설정을 켜 두세요."
+                },
+                "allowedMergeMethods": {
+                    "label": "허용된 병합 방식",
+                    "hint": "아무것도 선택하지 않으면 에이전트의 모든 병합이 거부됩니다."
+                },
+                "protectedBranches": {
+                    "label": "보호된 브랜치",
+                    "hint": "한 줄에 하나씩 입력합니다. 에이전트는 이 브랜치에 절대 병합할 수 없습니다(대소문자 구분 없음)."
+                }
+            },
+            "summary": {
+                "loading": "적용 중인 정책을 불러오는 중…",
+                "notAllowed": "에이전트는 여기에서 풀 리퀘스트를 열 수 있지만 병합할 수는 없습니다.",
+                "noMethod": "허용된 병합 방식이 없어 에이전트가 여기에서 병합할 수 없습니다.",
+                "always": "에이전트는 {methods} 방식으로 병합할 수 있습니다.",
+                "afterGate": "품질 게이트를 통과하면 에이전트는 {methods} 방식으로 병합할 수 있습니다.",
+                "afterApproval": "사람이 승인하면 에이전트는 {methods} 방식으로 병합할 수 있습니다.",
+                "afterGateAndApproval": "품질 게이트를 통과하고 사람이 승인하면 에이전트는 {methods} 방식으로 병합할 수 있습니다."
+            },
+            "saveBranches": "브랜치 저장",
+            "errors": {
+                "loadFailed": "적용 중인 병합 정책을 불러올 수 없습니다.",
+                "saveFailed": "병합 정책을 저장할 수 없습니다."
+            }
+        },
         "meetingsPage": {
             "title": "회의",
             "subtitle": "플랫폼이 기록한 모든 회의를 최신순으로 표시합니다. 대화록을 첨부하면 요약하고 기억하며 활동 피드에 게시합니다.",
