@@ -105,8 +105,8 @@ describe('formatting', () => {
         expect(formatBytes(1.2 * 1024 ** 3, 'en')).toBe('1.2 GB');
         expect(formatBytes(null, 'en')).toBe('—');
         expect(formatBytes(1.2 * 1024 ** 3, 'fr')).toBe('1,2 Go');
-        expect(formatRuntime(724)).toBe('12:04');
-        expect(formatRuntime(3 * 86400)).toBe('3 d');
+        expect(formatRuntime(724, 'en')).toBe('12:04');
+        expect(formatRuntime(3 * 86400, 'en')).toBe('3 d');
     });
 });
 

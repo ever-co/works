@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { fireEvent, render } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { NextIntlClientProvider } from 'next-intl';
 import { LiveRun } from './live-run';
 import { LogList } from './log-list';
 import { Metric } from './metric';
@@ -9,6 +10,7 @@ import { NumberField } from './number-field';
 import { StatusPill, STATUS_STYLES } from './status-pill';
 import { ToggleRow } from './toggle-row';
 import type { WorkAgentRun, WorkAgentRunLog } from '@/lib/api/work-agent';
+import { localeMessages } from '@/lib/__tests__/locale-messages';
 
 /**
  * Phase 4 PR K — first snapshot tests for apps/web (Decision A10).
@@ -220,19 +222,21 @@ describe('work-agent primitives — snapshot lock', () => {
             summary: { worksCreated: 2, itemsCreated: 11 },
         } as unknown as WorkAgentRun;
         const { container } = render(
-            <LiveRun
-                activeRun={activeRun}
-                logs={[]}
-                labels={{
-                    worksMetric: 'Works',
-                    itemsMetric: 'Items',
-                    emptyWaitingForUpdate: 'Waiting for update.',
-                    emptyNoActiveRun: 'No active run.',
-                }}
-            />,
+            <NextIntlClientProvider locale="en" messages={localeMessages('en')}>
+                <LiveRun
+                    activeRun={activeRun}
+                    logs={[]}
+                    labels={{
+                        worksMetric: 'Works',
+                        itemsMetric: 'Items',
+                        emptyWaitingForUpdate: 'Waiting for update.',
+                        emptyNoActiveRun: 'No active run.',
+                    }}
+                />
+            </NextIntlClientProvider>,
         );
         // Status pill rendered.
-        expect(container.querySelector('span.rounded-full')?.textContent).toBe('running');
+        expect(container.querySelector('span.rounded-full')?.textContent).toBe('Running');
         // Progress percent text rendered.
         expect(container.textContent).toContain('40%');
         // Progress bar width style set from progressPercent.

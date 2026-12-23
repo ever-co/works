@@ -577,9 +577,11 @@ select:-webkit-autofill:focus {
     body {
         @apply bg-background text-foreground;
     }
-    /* A command, an address or a schedule reads from the left in every language. */
+    /* A command, an address, a schedule or a block of data reads from the left in every language.
+       A <pre> that shows what a person or an Agent wrote says dir="auto". */
     code,
-    kbd {
+    kbd,
+    pre:not([dir]) {
         direction: ltr;
         unicode-bidi: isolate;
     }

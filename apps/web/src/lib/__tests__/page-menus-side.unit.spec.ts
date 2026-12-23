@@ -16,7 +16,6 @@ const MENUS = [
     'settings/notifications/MatrixOverflowPicker.tsx',
     'skills/SkillTagFilter.tsx',
     'tasks/RunWithAgentMenu.tsx',
-    'tasks/TasksKanbanView.tsx',
     'works/detail/kb/KbCitationHover.tsx',
 ];
 

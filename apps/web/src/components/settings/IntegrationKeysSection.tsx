@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useState, useTransition } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { toast } from 'sonner';
 import { AlertTriangle, Copy, KeyRound, RefreshCw, Trash2 } from 'lucide-react';
 import {
@@ -68,6 +68,12 @@ export function IntegrationKeysSection({
     initialPreset = null,
 }: IntegrationKeysSectionProps) {
     const t = useTranslations('dashboard.settings.apiKeys.integration');
+    const locale = useLocale();
+    const dayFormat = new Intl.NumberFormat(locale, {
+        style: 'unit',
+        unit: 'day',
+        unitDisplay: 'long',
+    });
     const dateTimeText = useDateTimeText();
     const [isPending, startTransition] = useTransition();
     const [keys, setKeys] = useState<IntegrationKeySummary[]>(initialKeys);
@@ -244,8 +250,8 @@ export function IntegrationKeysSection({
 
     return (
         <section className="space-y-4" aria-labelledby="integration-keys-title">
-            <div className="flex justify-between items-start gap-4">
-                <div>
+            <div className="flex flex-wrap justify-between items-start gap-4">
+                <div className="min-w-0 flex-1 basis-60">
                     <h3
                         id="integration-keys-title"
                         className="text-lg font-semibold text-text dark:text-text-dark mb-1"
@@ -267,7 +273,7 @@ export function IntegrationKeysSection({
             </div>
 
             {keys.length === 0 ? (
-                <div className="text-center py-8 text-sm text-text-muted dark:text-text-muted-dark border border-dashed border-border dark:border-border-dark rounded-lg">
+                <div className="text-center px-4 py-8 text-sm text-text-muted dark:text-text-muted-dark border border-dashed border-border dark:border-border-dark rounded-lg">
                     <p>{t('empty')}</p>
                     <p className="mt-1 text-xs">{t('ownerOnly')}</p>
                 </div>
@@ -484,7 +490,7 @@ export function IntegrationKeysSection({
                                 <Select value={expirationDays} onValueChange={setExpirationDays}>
                                     {EXPIRATION_DAYS.map((days) => (
                                         <option key={days} value={days}>
-                                            {days ? `${days} d` : '∞'}
+                                            {days ? dayFormat.format(Number(days)) : '∞'}
                                         </option>
                                     ))}
                                 </Select>

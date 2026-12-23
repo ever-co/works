@@ -8,6 +8,7 @@ import {
     type FleetRootShell,
 } from '@ever-works/contracts';
 import { sizeText, type SizeUnit } from '@/lib/utils/size-text';
+import { fleetDuration } from '../fleet-duration.shared';
 
 /**
  * Machine actions (FL-09) — the pure half of the confirm and root dialogs
@@ -148,7 +149,7 @@ export function formatPercent(value: number | null | undefined): string {
 }
 
 /** `12:04` under an hour, `2 h`, `3 d` — how long something has run. */
-export function formatRuntime(seconds: number | null | undefined): string {
+export function formatRuntime(seconds: number | null | undefined, locale: string): string {
     if (seconds === null || seconds === undefined || !Number.isFinite(seconds) || seconds < 0)
         return '—';
     if (seconds < 3600) {
@@ -156,17 +157,18 @@ export function formatRuntime(seconds: number | null | undefined): string {
         const rest = Math.floor(seconds % 60);
         return `${minutes}:${String(rest).padStart(2, '0')}`;
     }
-    if (seconds < 86_400) return `${Math.floor(seconds / 3600)} h`;
-    return `${Math.floor(seconds / 86_400)} d`;
+    if (seconds < 86_400) return fleetDuration(Math.floor(seconds / 3600), 'hour', locale);
+    return fleetDuration(Math.floor(seconds / 86_400), 'day', locale);
 }
 
 /** How long since an ISO time, as {@link formatRuntime}; null when unknown. */
 export function formatSince(
     iso: string | null | undefined,
+    locale: string,
     now: number = Date.now(),
 ): string | null {
     if (!iso) return null;
     const at = Date.parse(iso);
     if (!Number.isFinite(at)) return null;
-    return formatRuntime(Math.max(0, Math.round((now - at) / 1000)));
+    return formatRuntime(Math.max(0, Math.round((now - at) / 1000)), locale);
 }

@@ -14,6 +14,8 @@ const PATHS = [
     'dashboard.missionsPage.quickAdd.startInChat',
     'dashboard.missionsPage.quickAdd.examples',
     'dashboard.ideasPage.quickAdd.examples',
+    'dashboard.newPage.exampleHint',
+    'dashboard.newPage.examples',
     'dashboard.agentsPage.prompt.examples',
     'common.promptComposer',
     'common.uploadErrors',
@@ -27,6 +29,7 @@ const SAMPLE_VALUES = {
     failed: 1,
     index: 2,
     status: 413,
+    example: 'A directory of tools',
 };
 
 type Tree = { [key: string]: string | Tree };
@@ -65,7 +68,7 @@ const enLeaves = PATHS.flatMap((path) => leaves(en, path));
 describe('Missions quick-add and composer upload strings', () => {
     it('covers every path in en.json', () => {
         expect(localeNames()).toHaveLength(21);
-        expect(enLeaves).toHaveLength(83);
+        expect(enLeaves).toHaveLength(146);
     });
 
     it.each(localeNames())('is complete, valid and translated in %s', (locale) => {

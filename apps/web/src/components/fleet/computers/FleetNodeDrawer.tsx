@@ -25,11 +25,12 @@ import { formatBytes } from '@/components/dashboard/runner-status.shared';
 import { useDurationUnitText } from '@/lib/hooks/use-duration-unit-text';
 import { AgentReadinessList } from '@/components/fleet/agents/AgentReadinessList';
 import { summarizeNodeAgents } from '@/components/fleet/agents/agent-readiness.shared';
+import { CeilingAmountChoice } from '@/components/settings/CeilingAmountChoice';
 import {
     centsToUsdInput,
     formatCeilingCents,
-    usdInputToCents,
 } from '@/components/settings/fleet-cost-ceiling.shared';
+import { useCeilingDraft } from '@/components/settings/use-ceiling-draft';
 import {
     draftToLimitCeiling,
     FLEET_NODE_LIMIT_FIELDS,
@@ -142,7 +143,7 @@ export function FleetNodeDrawer({
     const [jobFilter, setJobFilter] = useState<FleetJobFilter>('all');
     // Fleet cost accounting (EW-777): the per-node daily ceiling, edited
     // in dollars and sent as whole cents.
-    const [ceilingDraft, setCeilingDraft] = useState('');
+    const ceilingInput = useCeilingDraft();
 
     // Re-seed the editor whenever a different node (or fresher data for
     // the same node) arrives, so the form never shows another machine's
@@ -172,7 +173,7 @@ export function FleetNodeDrawer({
     const serverCeiling = detail?.node.dailyCostCeilingCents ?? node?.dailyCostCeilingCents ?? null;
     const ceilingSeedKey = `${nodeId}|${serverCeiling ?? ''}`;
     useEffect(() => {
-        setCeilingDraft(centsToUsdInput(serverCeiling));
+        ceilingInput.changeDraft(centsToUsdInput(serverCeiling));
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [ceilingSeedKey]);
 
@@ -206,11 +207,12 @@ export function FleetNodeDrawer({
     const effectiveLimits = node.effectiveLimits ?? null;
 
     const saveCeiling = () => {
-        const cents = usdInputToCents(ceilingDraft);
-        if (cents === undefined) {
-            toast.error(t('costCeiling.invalid'));
-            return;
-        }
+        const typed = ceilingInput.readDraft();
+        if (typed.kind === 'invalid') toast.error(t('costCeiling.invalid'));
+        if (typed.kind === 'amount') onSaveCostCeiling(typed.cents);
+    };
+    const chooseCeiling = (cents: number) => {
+        ceilingInput.changeDraft(centsToUsdInput(cents));
         onSaveCostCeiling(cents);
     };
 
@@ -603,8 +605,10 @@ export function FleetNodeDrawer({
                             <div className="min-w-0 flex-[1_1_18rem]">
                                 <Input
                                     inputMode="decimal"
-                                    value={ceilingDraft}
-                                    onChange={(event) => setCeilingDraft(event.target.value)}
+                                    value={ceilingInput.draft}
+                                    onChange={(event) =>
+                                        ceilingInput.changeDraft(event.target.value)
+                                    }
                                     onKeyDown={(event) => {
                                         if (event.key === 'Enter') {
                                             event.preventDefault();
@@ -632,6 +636,11 @@ export function FleetNodeDrawer({
                                 {t('costCeiling.clear')}
                             </Button>
                         </div>
+                        <CeilingAmountChoice
+                            choices={ceilingInput.choices}
+                            disabled={isPending}
+                            onChoose={chooseCeiling}
+                        />
                     </section>
 
                     {/* Remote node limits (self-build slice AS): what the node

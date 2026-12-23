@@ -241,7 +241,10 @@ export function AttachmentPreview({
                                 {t('preview.reading')}
                             </p>
                         ) : (
-                            <pre className="min-h-0 flex-1 overflow-auto p-4 text-xs leading-relaxed text-text dark:text-text-dark">
+                            <pre
+                                dir="auto"
+                                className="min-h-0 flex-1 overflow-auto p-4 text-xs leading-relaxed text-text dark:text-text-dark"
+                            >
                                 {shownText}
                             </pre>
                         )}

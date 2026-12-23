@@ -6,6 +6,7 @@ import {
     type FleetUsageTokens,
 } from '@ever-works/contracts';
 import { formatMoneyCents } from '@/lib/utils/money';
+import { fleetDuration } from '../fleet-duration.shared';
 
 /**
  * Usage & cost on the fleet (FL-20, plan §8) — the pure half of every usage
@@ -22,9 +23,21 @@ export function usageMoney(cents: number | null | undefined, locale: string): st
     return formatMoneyCents(cents, 'usd', locale);
 }
 
-/** `61 k` — one token class, compact. */
-export function usageTokens(value: number): string {
-    return formatFleetUsageTokens(value);
+/**
+ * `61 k` — one token class, compact; in German `61.000`, in Japanese `6.1万`. The steps differ per
+ * language (10,000 in Japanese), so what stays the same is the number of digits, not of decimals.
+ */
+export function usageTokens(value: number, locale: string): string {
+    if (locale === 'en') return formatFleetUsageTokens(value);
+    return new Intl.NumberFormat(locale, {
+        notation: 'compact',
+        maximumSignificantDigits: 3,
+    }).format(value);
+}
+
+/** `12,120` — a count of requests or sessions, grouped the way the page's language does it. */
+export function usageCount(value: number, locale: string): string {
+    return new Intl.NumberFormat(locale).format(value);
 }
 
 /** Cache read plus cache write — the receipt's one "cache" figure (spec §5.4). */
@@ -62,21 +75,25 @@ export function sessionCostChipModel(
         kind: 'tokensOnly',
         // The model is named when there is exactly one (spec §5.3: "tokens only with the model named").
         model: models.length === 1 ? models[0] : null,
-        tokens: usageTokens(total),
+        tokens: usageTokens(total, locale),
     };
 }
 
 /** `4 min`, `2 h`, `2 d` since `iso` — the "last scan" age; null when there is none. */
-export function usageAge(iso: string | null | undefined, now: number): string | null {
+export function usageAge(
+    iso: string | null | undefined,
+    now: number,
+    locale: string,
+): string | null {
     if (!iso) return null;
     const at = Date.parse(iso);
     if (!Number.isFinite(at)) return null;
     const minutes = Math.max(0, Math.round((now - at) / 60_000));
-    if (minutes < 1) return '<1 min';
-    if (minutes < 90) return `${minutes} min`;
+    if (minutes < 1) return `<${fleetDuration(1, 'minute', locale)}`;
+    if (minutes < 90) return fleetDuration(minutes, 'minute', locale);
     const hours = Math.round(minutes / 60);
-    if (hours < 48) return `${hours} h`;
-    return `${Math.round(hours / 24)} d`;
+    if (hours < 48) return fleetDuration(hours, 'hour', locale);
+    return fleetDuration(Math.round(hours / 24), 'day', locale);
 }
 
 /** The computer Overview line's state (spec §5.5, FR-14, U1, U2, U3). */
@@ -104,7 +121,7 @@ export function computerUsageLineState(
     return {
         kind: 'on',
         cost: usageMoney(costCents, locale),
-        age: usageAge(scan.lastScanAt, now),
+        age: usageAge(scan.lastScanAt, now, locale),
         online: scan.online,
         scannedPct:
             typeof backlog === 'number' && backlog > 0

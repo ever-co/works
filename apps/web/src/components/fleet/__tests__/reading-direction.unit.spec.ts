@@ -1,6 +1,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { sentences } from '@/lib/__tests__/moving-signs';
 
 /**
  * A path, a command and its output read from left to right on every page. On
@@ -47,6 +48,19 @@ describe('Reading direction of machine text on the Fleet pages', () => {
 
         expect(pathFields.length).toBeGreaterThan(1);
         expect(pathFields.filter(({ field }) => !field.includes('dir='))).toEqual([]);
+    });
+
+    it('names the direction of the image, command and variable fields of a container', () => {
+        const containerFields = sources.flatMap(({ text }) =>
+            [...text.matchAll(/^( *)<input\b[\s\S]*?^\1\/>/gm)]
+                .map((match) => match[0])
+                .filter((field) =>
+                    /value=\{(?:form\.(?:image|command)|variable\.(?:name|value))\}/.test(field),
+                ),
+        );
+
+        expect(containerFields).toHaveLength(4);
+        expect(containerFields.filter((field) => !field.includes('dir="ltr"'))).toEqual([]);
     });
 });
 
@@ -114,70 +128,6 @@ describe('Sides of the Fleet pages', () => {
 const MACHINE_VALUE = /(.?)\{(?:path|folder|command|url|root|flags?)\}(.?)/g;
 const LEFT_TO_RIGHT_MARK = '\u200e';
 
-/**
- * A flag, a path or a file name written into the sentence starts with a sign
- * too: `--manage`, `~/code/app`, `/dev/kvm`, `.env`. Behind a Latin word the
- * sign keeps its place (`git --short`), behind right-to-left text it moves.
- */
-const SIGN_FIRST =
-    /(?<=^|[\s("'`«\u0590-\u06ff]|[\u0590-\u06ff]-)(?:--|~\/|\.{0,2}\/|[.@*]|[$#](?=[A-Za-z_]))(?:[\w./@*-]|\{\w+\})*(?<=[\w*}/])/gu;
-const LAST_READABLE = /[\p{L}\p{N}}\u200e\u200f](?=[^\p{L}\p{N}}\u200e\u200f]*$)/u;
-const RIGHT_TO_LEFT = /[\u0590-\u06ff\u200f]/;
-
-function followsRightToLeft(before: string): boolean {
-    const last = before.match(LAST_READABLE)?.[0];
-    return last === undefined || RIGHT_TO_LEFT.test(last);
-}
-
-function movingSigns(text: string): string[] {
-    return [...text.matchAll(SIGN_FIRST)]
-        .filter((match) => /\w/.test(match[0]))
-        .filter((match) => followsRightToLeft(text.slice(0, match.index)))
-        .map((match) => match[0]);
-}
-
-function sentences(node: object, path: string): Array<{ key: string; text: string }> {
-    return Object.entries(node).flatMap(([name, value]) => {
-        const key = `${path}.${name}`;
-        return typeof value === 'string' ? [{ key, text: value }] : sentences(value, key);
-    });
-}
-
-describe('Signs that move in right-to-left text', () => {
-    it('finds a flag, a path and a file name behind right-to-left text', () => {
-        expect(movingSigns('הפעילו עם --manage תחילה')).toEqual(['--manage']);
-        expect(movingSigns('ממופה ל-/workspace')).toEqual(['/workspace']);
-        expect(movingSigns('~/code/app')).toEqual(['~/code/app']);
-        expect(movingSigns('افتح .env أولاً')).toEqual(['.env']);
-    });
-
-    it('leaves a command, a marked word and a plain slash alone', () => {
-        expect(movingSigns('git -C ~/code/api status --short')).toEqual([]);
-        expect(movingSigns('הפעילו עם \u200e--manage\u200e תחילה')).toEqual([]);
-        expect(movingSigns('Linux/macOS')).toEqual([]);
-        expect(movingSigns('מתחיל ב-/ או באות')).toEqual([]);
-        expect(movingSigns('עד $100 בחודש')).toEqual([]);
-    });
-});
-
-/** The Fleet screens and the parts of other pages that name the same commands and folders. */
-const FLEET_AREAS = [
-    'fleet',
-    'dashboard.settings.fleet',
-    'dashboard.settings.repositories',
-    'dashboard.schedules',
-    'dashboard.computer',
-];
-
-function areaSentences(bundle: Record<string, object>) {
-    return FLEET_AREAS.flatMap((area) => {
-        const group = area
-            .split('.')
-            .reduce((node, name) => node[name] as Record<string, object>, bundle);
-        return sentences(group, area);
-    });
-}
-
 describe.each(['ar', 'he'])('Machine text inside a sentence (%s)', (locale) => {
     const bundle = JSON.parse(
         readFileSync(join(process.cwd(), 'messages', `${locale}.json`), 'utf8'),
@@ -197,14 +147,6 @@ describe.each(['ar', 'he'])('Machine text inside a sentence (%s)', (locale) => {
 
         expect(values.length).toBeGreaterThan(15);
         expect(bare).toEqual([]);
-    });
-
-    it('keeps the sign of a flag or a path written in the sentence in front', () => {
-        const moving = areaSentences(bundle)
-            .map(({ key, text }) => ({ key, signs: movingSigns(text) }))
-            .filter(({ signs }) => signs.length > 0);
-
-        expect(moving).toEqual([]);
     });
 
     it('points from the first value to the second', () => {

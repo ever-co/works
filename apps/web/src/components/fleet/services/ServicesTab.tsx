@@ -263,7 +263,7 @@ export default function ServicesTab({ node }: FleetComputerTabProps) {
                                 const boot = atBootAction(service);
                                 const busy =
                                     machineAction.busyKey?.startsWith(`${service.id}:`) ?? false;
-                                const since = formatSince(service.since);
+                                const since = formatSince(service.since, locale);
                                 return (
                                     <tr
                                         key={service.id}

@@ -10,6 +10,7 @@ import {
 } from '@ever-works/contracts';
 import { formatMoneyCents } from '@/lib/utils/money';
 import { sizeText } from '@/lib/utils/size-text';
+import { usageTokens } from '../usage/usage.shared';
 
 /**
  * Session git & actions (FL-06) — the pure rules the session git surfaces
@@ -178,6 +179,13 @@ export function menuActions(
     return actions.filter((action) => action.available);
 }
 
+/** `14.9k` in English, with one decimal so two small actions can be told apart. */
+function ledgerTokens(tokens: number, locale: string): string {
+    if (locale !== 'en') return usageTokens(tokens, locale);
+    if (tokens < 1000) return String(tokens);
+    return `${(tokens / 1000).toFixed(1)}k`;
+}
+
 /** How a ledger row's cost reads (spec FR-21): unknown until the usage scan, "session total only" for owner sessions. */
 export function ledgerCostText(
     entry: Pick<FleetSessionActionLedgerEntry, 'tokens' | 'costCents' | 'costScope'>,
@@ -188,9 +196,11 @@ export function ledgerCostText(
     | { kind: 'known'; tokens: string; cost: string } {
     if (entry.costScope === 'session-total') return { kind: 'sessionTotal' };
     if (entry.tokens === null || entry.costCents === null) return { kind: 'unknown' };
-    const tokens =
-        entry.tokens >= 1000 ? `${(entry.tokens / 1000).toFixed(1)}k` : String(entry.tokens);
-    return { kind: 'known', tokens, cost: formatMoneyCents(entry.costCents, 'usd', locale) };
+    return {
+        kind: 'known',
+        tokens: ledgerTokens(entry.tokens, locale),
+        cost: formatMoneyCents(entry.costCents, 'usd', locale),
+    };
 }
 
 /** A hidden reason → its `fleet.sessionGit.actions.reasons.*` key (`not-in-checkout` → `notInCheckout`). */

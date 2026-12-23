@@ -105,7 +105,7 @@ export function SessionCard({
     const tint = sessionTint(session);
     const unread = isSessionUnread(session);
     const body = sessionCardBody(session);
-    const elapsed = sessionElapsedSlot(session, now);
+    const elapsed = sessionElapsedSlot(session, now, locale);
     const source = statusSourceNote(session);
     const providerName = t(`providers.${providerKey(session.provider)}`);
     const who =

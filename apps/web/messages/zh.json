@@ -644,21 +644,21 @@
             }
         },
         "rosterStep": {
-            "title": "您的代理",
+            "title": "您的智能体",
             "subtitle": "根据您提供的信息，我们准备了一支可以直接上手的团队。名称可以随意修改，不需要的可以去掉，缺少的可以补上。",
-            "loading": "正在确定您需要哪些代理…",
-            "loadFailed": "无法加载初始团队名单。您可以稍后在“代理”中设置代理。",
+            "loading": "正在确定您需要哪些智能体…",
+            "loadFailed": "无法加载初始团队名单。您可以稍后在“智能体”中设置智能体。",
             "coordinatorChip": "协调者",
             "addLane": "添加工作领域",
-            "addLaneFull": "一次最多设置 8 个代理。您可以随时在“代理”中添加更多。",
+            "addLaneFull": "一次最多设置 8 个智能体。您可以随时在“智能体”中添加更多。",
             "remove": "移除",
-            "guardrailNotice": "其中每个代理在发送、支出或发布任何内容之前，都会先征求您的同意。以后您可以逐个代理放宽这一限制。",
-            "primary": "创建我的代理",
-            "nameRequired": "请为这个代理命名",
+            "guardrailNotice": "其中每个智能体在发送、支出或发布任何内容之前，都会先征求您的同意。以后您可以逐个智能体放宽这一限制。",
+            "primary": "创建我的智能体",
+            "nameRequired": "请为这个智能体命名",
             "nameTooLong": "名称最多 60 个字符",
             "noRolesNotice": "我们为您选了一个起点，您可以随意更改。",
-            "readOnlyNotice": "此操作需要由有权添加代理的人来完成。",
-            "provisionFailed": "无法开始设置您的代理。请重试。",
+            "readOnlyNotice": "此操作需要由有权添加智能体的人来完成。",
+            "provisionFailed": "无法开始设置您的智能体。请重试。",
             "lanes": {
                 "coordination": "协调",
                 "research": "研究",
@@ -679,24 +679,24 @@
             }
         },
         "provisioning": {
-            "working": "正在设置您的代理…",
-            "readyTitle": "您的代理已准备就绪",
+            "working": "正在设置您的智能体…",
+            "readyTitle": "您的智能体已准备就绪",
             "progress": "{done} / {total}",
             "hint": "大约需要一分钟。您可以继续操作，我们会在后台完成设置。",
-            "meetThem": "认识您的代理",
+            "meetThem": "认识您的智能体",
             "renamed": "已命名为 {finalName}，因为您已有 {requestedName}",
-            "partialTitle": "已设置 {done} 个代理，共 {total} 个",
-            "partialBody": "您的套餐还可容纳 {remaining} 个代理。已创建的代理可以开始工作了。",
+            "partialTitle": "已设置 {done} 个智能体，共 {total} 个",
+            "partialBody": "您的套餐还可容纳 {remaining} 个智能体。已创建的智能体可以开始工作了。",
             "finishNow": "完成设置",
-            "failedTitle": "无法设置您的代理",
-            "failedBody": "没有创建任何内容，因此也没有留下半成品。请重试，或者先继续，稍后在“代理”中设置。",
+            "failedTitle": "无法设置您的智能体",
+            "failedBody": "没有创建任何内容，因此也没有留下半成品。请重试，或者先继续，稍后在“智能体”中设置。",
             "retry": "重试",
             "stalledTitle": "所需时间比平时长",
             "stalledBody": "到目前为止已设置 {done} 个，共 {total} 个。没有丢失任何内容，重试会从中断处继续。",
             "keepWaiting": "继续等待",
             "outcomes": {
                 "created": "已创建",
-                "reused": "已复用：您原本就有这个代理",
+                "reused": "已复用：您原本就有这个智能体",
                 "skippedNoSeat": "您的套餐席位不足",
                 "pending": "未尝试",
                 "working": "正在设置…",
@@ -705,17 +705,17 @@
             "failures": {
                 "nameUnavailable": "找不到可用的名称",
                 "noSeat": "您的套餐席位不足",
-                "permissionDenied": "您没有添加代理的权限",
+                "permissionDenied": "您没有添加智能体的权限",
                 "timedOut": "耗时过长，请重试",
                 "unknown": "我们这边出了问题"
             }
         },
         "introduction": {
-            "title": "认识您的代理",
+            "title": "认识您的智能体",
             "reportsTo": "向 {name} 汇报",
-            "everyoneReportsTo": "以下所有代理都向 {name} 汇报。",
+            "everyoneReportsTo": "以下所有智能体都向 {name} 汇报。",
             "skills": "技能：{list}",
-            "guardrailNotice": "没有任何代理会自行采取行动。它们提出建议，由您批准。",
+            "guardrailNotice": "没有任何智能体会自行采取行动。它们提出建议，由您批准。",
             "gotIt": "知道了"
         },
         "communicationStep": {
@@ -810,20 +810,20 @@
                 "enterprise-200-plus": "企业级（200 人以上）"
             },
             "suggestions": {
-                "title": "为您推荐的代理",
-                "description": "根据您的角色推荐。现在就创建一个，以后可在“代理”中自定义。",
-                "create": "创建代理",
+                "title": "为您推荐的智能体",
+                "description": "根据您的角色推荐。现在就创建一个，以后可在“智能体”中自定义。",
+                "create": "创建智能体",
                 "creating": "创建中…",
                 "created": "已创建",
-                "createdToast": "代理已创建，可在“代理”中找到。",
-                "createFailed": "无法创建代理。请重试。",
+                "createdToast": "智能体已创建，可在“智能体”中找到。",
+                "createFailed": "无法创建智能体。请重试。",
                 "skillsTitle": "适合搭配使用的技能",
-                "seedAll": "设置我的初始代理",
+                "seedAll": "设置我的初始智能体",
                 "seeding": "正在设置…",
-                "seedDone": "已设置 {count} 个初始代理，可在“代理”中找到。",
-                "seedAlreadyDone": "您的初始代理已经设置好了。",
-                "seedPartial": "已设置 {created} 个代理；{failed} 个无法创建。",
-                "seedFailed": "无法设置您的初始代理。请重试。"
+                "seedDone": "已设置 {count} 个初始智能体，可在“智能体”中找到。",
+                "seedAlreadyDone": "您的初始智能体已经设置好了。",
+                "seedPartial": "已设置 {created} 个智能体；{failed} 个无法创建。",
+                "seedFailed": "无法设置您的初始智能体。请重试。"
             },
             "skipHint": "选填。如果不想透露，可以跳过。您的回答只用于改进推荐，以后可以更改。"
         },
@@ -855,7 +855,7 @@
                 "deploy-config": "配置部署",
                 "desktop-choice": "运行位置",
                 "profile": "您从事什么工作",
-                "roster": "您的代理",
+                "roster": "您的智能体",
                 "communication": "沟通",
                 "plugins-catalog": "插件与集成",
                 "create-work": "创建您的第一个 Work"
@@ -968,9 +968,9 @@
             },
             "welcome": {
                 "title": "欢迎使用 Ever Works",
-                "description": "Ever Works 是一个开放的 AI 代理运行平台，用于构建内容丰富的网页应用和 Git 仓库，并将它们发布为线上网站。您可以快速创建目录、网站、落地页、博客和 awesome 列表，还可以进一步使用使命、代理、任务和公司。一切均由 AI 生成、由 Git 管理，并可一键部署。这个简短的初始设置会确定几项默认值（AI、存储、部署）；之后您可以随时在“设置”中更改其中任何一项。",
+                "description": "Ever Works 是一个开放的 AI 智能体运行平台，用于构建内容丰富的网页应用和 Git 仓库，并将它们发布为线上网站。您可以快速创建目录、网站、落地页、博客和 awesome 列表，还可以进一步使用使命、智能体、任务和公司。一切均由 AI 生成、由 Git 管理，并可一键部署。这个简短的初始设置会确定几项默认值（AI、存储、部署）；之后您可以随时在“设置”中更改其中任何一项。",
                 "buildTitle": "几乎什么都能构建",
-                "buildDescription": "目录、网站、落地页、博客和 awesome 列表，以及使命、代理、任务和公司。",
+                "buildDescription": "目录、网站、落地页、博客和 awesome 列表，以及使命、智能体、任务和公司。",
                 "generatedTitle": "AI 生成，Git 管理",
                 "generatedDescription": "内容、项目、标签和分类均自动为您生成，并在真实的 Git 仓库中进行版本管理。",
                 "deployTitle": "一键部署",
@@ -1148,7 +1148,7 @@
         "approvals": {
             "header": {
                 "title": "操作审批",
-                "subtitle": "您的代理提出了这些具有副作用的操作。请逐一批准或拒绝。"
+                "subtitle": "您的智能体提出了这些具有副作用的操作。请逐一批准或拒绝。"
             },
             "actions": {
                 "approve": "批准",
@@ -1156,7 +1156,7 @@
                 "approveAll": "全部批准"
             },
             "actionType": {
-                "spawn_agent": "创建代理",
+                "spawn_agent": "创建智能体",
                 "schedule_task": "安排任务",
                 "send_message": "发送消息",
                 "budget_override": "预算覆盖",
@@ -1185,7 +1185,7 @@
         },
         "inbox": {
             "title": "收件箱",
-            "subtitle": "你的代理和 Work 发给你的问题、审批和通知。",
+            "subtitle": "你的智能体和 Work 发给你的问题、审批和通知。",
             "unreadCount": "{count} 条未读",
             "unreadDot": "未读",
             "tabs": {
@@ -1241,7 +1241,7 @@
             },
             "detail": {
                 "none": "选择一条消息以阅读。",
-                "waitingBanner": "代理正在等待你的回复。在你回答之前，其运行会暂停。",
+                "waitingBanner": "智能体正在等待你的回复。在你回答之前，其运行会暂停。",
                 "yourReply": "你的回复",
                 "noReplyText": "未记录回复内容。",
                 "openInDecisions": "在“我的决策”中打开"
@@ -1252,16 +1252,16 @@
                 "recommended": "推荐",
                 "placeholder": "输入你的回复…",
                 "send": "发送回复",
-                "hint": "你的回复会直接发回给代理。",
+                "hint": "你的回复会直接发回给智能体。",
                 "hintIntegration": "你的回复会发回到 {source}。",
                 "needsAnswer": "请先选择一个选项或输入回复。",
                 "reasonRequired": "原因（必填）",
                 "reasonOptional": "原因（选填）",
-                "reasonHelper": "一句话就够了。代理会从中学习。",
+                "reasonHelper": "一句话就够了。智能体会从中学习。",
                 "reasonMissing": "请添加一句话说明原因。"
             },
             "routed": {
-                "steered": "回复已送达：正在运行的代理已收到。",
+                "steered": "回复已送达：正在运行的智能体已收到。",
                 "resumed": "回复已送达：一次新的运行正在回答它。",
                 "approved": "已批准。",
                 "rejected": "已拒绝。",
@@ -1295,7 +1295,7 @@
                     "search": "搜索决策",
                     "clear": "清除筛选条件",
                     "remove": "移除筛选条件",
-                    "agentId": "代理",
+                    "agentId": "智能体",
                     "taskId": "任务",
                     "missionId": "使命"
                 },
@@ -1317,30 +1317,30 @@
                     "previousDecision": "上一个决策",
                     "openTask": "打开任务",
                     "openMission": "打开使命",
-                    "openAgent": "打开代理",
+                    "openAgent": "打开智能体",
                     "pendingOne": "回答后，{agent} 会从中断处继续。",
-                    "pendingOneUnnamed": "回答后，代理会从中断处继续。",
+                    "pendingOneUnnamed": "回答后，智能体会从中断处继续。",
                     "archivedNote": "此决策已归档。要回答它，请在“已归档”标签页中将其移回“活跃”。",
                     "keyboardHint": "按 j 或 k 在决策之间切换。"
                 },
                 "resolution": {
                     "resumed": "{agent} 正在继续这项工作。",
-                    "resumedUnnamed": "代理正在继续这项工作。",
+                    "resumedUnnamed": "智能体正在继续这项工作。",
                     "injected": "已发送到正在进行的运行。",
                     "none": "已回答。没有需要重新启动的暂停工作。",
                     "queued": "已排队：正在等待空闲名额。",
-                    "failed": "已回答，但无法自动重新启动代理。",
+                    "failed": "已回答，但无法自动重新启动智能体。",
                     "alreadyDecided": "此事已在其他地方作出决定。",
                     "runNow": "打开任务以立即运行"
                 },
                 "empty": {
                     "quietTitle": "目前没有需要你处理的事项。",
-                    "quietBody": "这要么是非常好的消息，要么是你的代理正在自行决定本该问你的事情。",
+                    "quietBody": "这要么是非常好的消息，要么是你的智能体正在自行决定本该问你的事情。",
                     "quietFootnote": "已有 {days} 天没有需要你处理的事项。",
                     "firstRunTitle": "还没有决策。",
-                    "firstRunBody": "当代理遇到不该独自决定的事情时，比如花钱、联系客户、在两个切实不同的方向之间做选择，它会停下来在这里询问你。",
-                    "firstRunHint": "在代理的指令中写明何时应该询问，即可告诉它。",
-                    "openAgents": "打开代理列表",
+                    "firstRunBody": "当智能体遇到不该独自决定的事情时，比如花钱、联系客户、在两个切实不同的方向之间做选择，它会停下来在这里询问你。",
+                    "firstRunHint": "在智能体的指令中写明何时应该询问，即可告诉它。",
+                    "openAgents": "打开智能体列表",
                     "reviewActivity": "查看最近活动",
                     "filteredTitle": "没有符合这些筛选条件的决策。",
                     "answeredTitle": "还没有已答复的事项。",
@@ -1406,7 +1406,7 @@
                 "viewWork": "查看 Work",
                 "dismiss": "忽略",
                 "dismissAria": "忽略此想法",
-                "createAgent": "创建限定于该想法的新代理",
+                "createAgent": "创建限定于该想法的新智能体",
                 "refresh": "推荐更多"
             },
             "researching": {
@@ -1438,7 +1438,7 @@
             "viewAll": "查看全部 ({n}) →",
             "empty": {
                 "title": "还没有使命。",
-                "subtitleRich": "<link>开始一个使命</link>，为代理设定一个持续目标，不断为您生成想法。"
+                "subtitleRich": "<link>开始一个使命</link>，为智能体设定一个持续目标，不断为您生成想法。"
             },
             "badges": {
                 "scheduled": "定时"
@@ -1456,7 +1456,7 @@
             "newMission": "新建使命",
             "empty": {
                 "title": "还没有使命。",
-                "subtitle": "开始一个使命，为代理设定一个持续目标。每个使命都会按计划（或一次性）生成想法，并拥有各自的未处理想法上限和自动构建设置。",
+                "subtitle": "开始一个使命，为智能体设定一个持续目标。每个使命都会按计划（或一次性）生成想法，并拥有各自的未处理想法上限和自动构建设置。",
                 "openNew": "打开统一创建页面"
             },
             "card": {
@@ -1474,7 +1474,7 @@
                 "link": "手动创建",
                 "or": "或",
                 "title": "新建使命",
-                "subtitle": "描述一个持续目标。智能体会据此生成创意——可执行一次，也可按计划重复执行。",
+                "subtitle": "描述一个持续目标。智能体会据此生成想法——可执行一次，也可按计划重复执行。",
                 "nameLabel": "标题",
                 "namePlaceholder": "可选——留空则根据描述自动生成",
                 "descriptionLabel": "描述",
@@ -1509,9 +1509,9 @@
                 "proposeNeedsAppWork": "请先选择一个 App Work。",
                 "rulesProposed": "已在 App Work 上创建一个修改应用规则的任务。",
                 "rulesFailed": "无法创建任务，请重试。",
-                "create": "创建 Mission",
+                "create": "创建使命",
                 "templateUnreadable": "无法读取模板，因此只使用了你输入的值。",
-                "templatePartial": "Mission 已创建，但其模板的部分内容未能应用。"
+                "templatePartial": "使命已创建，但其模板的部分内容未能应用。"
             },
             "menu": {
                 "chat": "就此进行对话"
@@ -1542,7 +1542,13 @@
                 "reset": "重置",
                 "status": "状态"
             },
-            "loadFailed": "无法加载使命。"
+            "loadFailed": "无法加载使命。",
+            "statuses": {
+                "active": "活跃",
+                "paused": "已暂停",
+                "completed": "已完成",
+                "failed": "失败"
+            }
         },
         "memoryPage": {
             "files": {
@@ -1891,12 +1897,12 @@
             }
         },
         "agentsPage": {
-            "title": "代理",
-            "subtitle": "您的 AI 队友。每个代理都有自己的灵魂（它是谁）、指令和预算，并在使命、Work 或您的整个工作区中执行操作。",
-            "newAgent": "新代理",
+            "title": "智能体",
+            "subtitle": "您的 AI 队友。每个智能体都有自己的灵魂（它是谁）、指令和预算，并在使命、Work 或您的整个工作区中执行操作。",
+            "newAgent": "新智能体",
             "empty": {
-                "title": "还没有代理。",
-                "subtitle": "创建您的第一个代理，把重复性工作交给它。工作区范围的代理在您的整个账户中运行；使命或 Work 范围的代理则专注于单个目标。"
+                "title": "还没有智能体。",
+                "subtitle": "创建您的第一个智能体，把重复性工作交给它。工作区范围的智能体在您的整个账户中运行；使命或 Work 范围的智能体则专注于单个目标。"
             },
             "card": {
                 "scopeTenant": "工作区",
@@ -1942,20 +1948,20 @@
             "email": {
                 "policy": {
                     "title": "发送策略",
-                    "description": "此代理的电子邮件是否需要等待您批准，以及它可以发送多少。限额在发送邮件时检查，代理写什么都无法提高限额。",
+                    "description": "此智能体的电子邮件是否需要等待您批准，以及它可以发送多少。限额在发送邮件时检查，智能体写什么都无法提高限额。",
                     "modeLabel": "审批",
                     "modeDraftReview": "先存为草稿供审核：在您批准之前不会发送任何内容",
-                    "modeAutoSend": "自动发送：代理在以下限额内自行发送",
+                    "modeAutoSend": "自动发送：智能体在以下限额内自行发送",
                     "modeSource": {
                         "platform": "当前为平台默认设置",
                         "organization": "当前为您组织的默认设置",
-                        "inbox": "已为此代理单独设置"
+                        "inbox": "已为此智能体单独设置"
                     },
-                    "autoSendConfirm": "关闭审批关卡？此代理发送电子邮件前将不再先给您查看。发送限额仍然适用。",
+                    "autoSendConfirm": "关闭审批关卡？此智能体发送电子邮件前将不再先给您查看。发送限额仍然适用。",
                     "keepGate": "保留关卡",
                     "turnItOff": "关闭关卡",
                     "limitsTitle": "发送限额",
-                    "limitsHint": "字段留空即表示继承。此代理一旦有了自己的设置，未在其他任何地方设置的限额将使用推荐值。0 表示此代理没有限额。",
+                    "limitsHint": "字段留空即表示继承。此智能体一旦有了自己的设置，未在其他任何地方设置的限额将使用推荐值。0 表示此智能体没有限额。",
                     "enforcedOff": "此部署已关闭发送限额。",
                     "pausedUntil": "已暂停：已达到每日限额。发送将于 {time} 自动恢复。",
                     "usage": "{used} / {cap}",
@@ -1964,12 +1970,12 @@
                     "source": {
                         "platform": "平台",
                         "organization": "您的组织",
-                        "inbox": "此代理",
+                        "inbox": "此智能体",
                         "recommended": "推荐限额",
                         "unconfigured": "未配置"
                     },
-                    "noLimitsTitle": "此代理未配置任何发送限额",
-                    "noLimitsConfigured": "没有任何地方为此代理设置限额：它自己的设置、所属组织和此部署都没有。因此它会像以前一样继续发送，没有自己的限额。请应用推荐限额来保护它：每 24 小时发送 {daily} 封，每分钟发送 {perMinute} 封，每 5 分钟 {recipients} 个收件人，每封邮件 {perMessage} 个收件人。",
+                    "noLimitsTitle": "此智能体未配置任何发送限额",
+                    "noLimitsConfigured": "没有任何地方为此智能体设置限额：它自己的设置、所属组织和此部署都没有。因此它会像以前一样继续发送，没有自己的限额。请应用推荐限额来保护它：每 24 小时发送 {daily} 封，每分钟发送 {perMinute} 封，每 5 分钟 {recipients} 个收件人，每封邮件 {perMessage} 个收件人。",
                     "applyRecommended": "应用推荐限额",
                     "recommendedApplied": "已应用推荐限额",
                     "notConfigured": "无限额：未配置",
@@ -1997,8 +2003,8 @@
                 },
                 "addresses": {
                     "title": "地址",
-                    "description": "此代理使用您的哪些电子邮件地址来发送和接收邮件。",
-                    "empty": "尚未为此代理分配地址。",
+                    "description": "此智能体使用您的哪些电子邮件地址来发送和接收邮件。",
+                    "empty": "尚未为此智能体分配地址。",
                     "noAddresses": "您还没有电子邮件地址。",
                     "manage": "管理电子邮件地址",
                     "usedFor": "用途",
@@ -2008,7 +2014,7 @@
                     "add": "分配",
                     "remove": "移除",
                     "duplicate": "该地址已分配用于此用途。",
-                    "failed": "无法更新此代理的地址。"
+                    "failed": "无法更新此智能体的地址。"
                 },
                 "drafts": {
                     "status": {
@@ -2037,9 +2043,9 @@
                 }
             },
             "newDialog": {
-                "title": "新代理",
+                "title": "新智能体",
                 "step1Title": "选择范围",
-                "step2Title": "为您的代理命名",
+                "step2Title": "为您的智能体命名",
                 "nameLabel": "名称",
                 "namePlaceholder": "例如：CEO，审核者，内容起草者",
                 "scopeTenantDesc": "在您的整个工作区中运行",
@@ -2049,34 +2055,34 @@
                 "cancel": "取消",
                 "back": "返回",
                 "next": "下一步",
-                "create": "创建代理",
+                "create": "创建智能体",
                 "teamLabel": "团队",
                 "teamNone": "无团队",
                 "reportsToLabel": "汇报对象",
                 "reportsToNone": "无管理者",
                 "parentLabel": "选择：{scope}",
                 "parentPlaceholder": "选择…",
-                "parentRequired": "要继续，请选择代理所属的对象。",
-                "noMissions": "您还没有使命。创建一个后，即可在此处将代理的范围限定于它。",
-                "noWorks": "您还没有 Work。创建一个后，即可在此处将代理的范围限定于它。",
-                "noIdeas": "您还没有想法。添加一个后，即可在此处将代理的范围限定于它。",
+                "parentRequired": "要继续，请选择智能体所属的对象。",
+                "noMissions": "您还没有使命。创建一个后，即可在此处将智能体的范围限定于它。",
+                "noWorks": "您还没有 Work。创建一个后，即可在此处将智能体的范围限定于它。",
+                "noIdeas": "您还没有想法。添加一个后，即可在此处将智能体的范围限定于它。",
                 "templateStepTitle": "从模板开始（可选）",
                 "startFromScratch": "从头开始",
                 "pickParentHint": "要继续，请在上方选择一个 {scope}，或选择“租户”范围。",
-                "nextDisabledReason": "要继续，请选择代理所属的对象，或选择“租户”范围。"
+                "nextDisabledReason": "要继续，请选择智能体所属的对象，或选择“租户”范围。"
             },
             "settings": {
                 "identity": {
                     "runNow": "立即运行",
                     "runStarted": "运行已开始。可在“活动”标签页中查看。",
-                    "runAlreadyStarting": "此代理的一次运行已在启动中。",
+                    "runAlreadyStarting": "此智能体的一次运行已在启动中。",
                     "runBusy": "当前进行中的运行过多，请稍后重试。",
                     "runFailed": "无法开始运行，请重试。",
-                    "runRefused": "无法开始运行。请确认该代理已激活，并查看页面顶部的提示。",
-                    "runReasonPaused": "恢复该代理后即可立即运行。",
-                    "runReasonDraft": "激活该代理后即可立即运行。",
+                    "runRefused": "无法开始运行。请确认该智能体已激活，并查看页面顶部的提示。",
+                    "runReasonPaused": "恢复该智能体后即可立即运行。",
+                    "runReasonDraft": "激活该智能体后即可立即运行。",
                     "runReasonRunning": "正在运行中。可在“活动”标签页中查看。",
-                    "runReasonArchived": "从归档中恢复该代理后即可立即运行。",
+                    "runReasonArchived": "从归档中恢复该智能体后即可立即运行。",
                     "pause": "暂停",
                     "resume": "恢复",
                     "activate": "激活",
@@ -2103,7 +2109,7 @@
                     "jobTitle": "职位",
                     "capabilities": "能力",
                     "runtime": "运行时",
-                    "runtimeHint": "此代理的模型、节奏和空闲时的行为。",
+                    "runtimeHint": "此智能体的模型、节奏和空闲时的行为。",
                     "aiProvider": "AI 提供商",
                     "accountDefault": "账户默认设置",
                     "customProvider": "输入提供商 ID…",
@@ -2120,10 +2126,10 @@
                     "skillContextTokens": "技能上下文令牌数",
                     "pauseAfterFailures": "失败多少次后暂停",
                     "permissions": "权限",
-                    "permissionsHint": "控制此代理可以自行执行哪些操作。",
+                    "permissionsHint": "控制此智能体可以自行执行哪些操作。",
                     "save": "保存设置",
                     "mergePolicy": "合并策略",
-                    "mergePolicyHint": "此代理是否可以合并自己创建的拉取请求，以及需要满足哪些条件。"
+                    "mergePolicyHint": "此智能体是否可以合并自己创建的拉取请求，以及需要满足哪些条件。"
                 },
                 "cadence": {
                     "manual": "手动",
@@ -2137,11 +2143,11 @@
                 "toast": {
                     "organizationSaved": "组织设置已保存",
                     "organizationSaveFailed": "无法保存组织设置",
-                    "saved": "代理设置已保存",
+                    "saved": "智能体设置已保存",
                     "saveFailed": "无法保存设置",
-                    "paused": "代理已暂停",
-                    "pausedDuringRun": "代理已暂停。正在进行的运行会先执行完毕。",
-                    "activated": "代理已激活",
+                    "paused": "智能体已暂停",
+                    "pausedDuringRun": "智能体已暂停。正在进行的运行会先执行完毕。",
+                    "activated": "智能体已激活",
                     "statusFailed": "无法更新状态",
                     "mergePolicySaveFailed": "无法保存合并策略"
                 }
@@ -2159,7 +2165,7 @@
                 "blockedLabel": "已拦截的操作类型",
                 "blockedHint": "被拦截的操作会被自动拒绝，并记录在队列历史中。",
                 "actionTypes": {
-                    "spawn_agent": "创建代理",
+                    "spawn_agent": "创建智能体",
                     "schedule_task": "计划任务",
                     "send_message": "发送消息",
                     "budget_override": "预算覆盖",
@@ -2177,11 +2183,11 @@
                 "refresh": "刷新",
                 "spentThisPeriod": "本期支出",
                 "capOf": "上限 {cap}",
-                "noCap": "此代理未设置上限",
+                "noCap": "此智能体未设置上限",
                 "percentUsed": "已使用上限的 {percent}",
                 "window": "周期：{start} → {end}",
                 "capLabel": "{interval, select, hour {每小时上限} day {每日上限} week {每周上限} other {每月上限}} ({currency})",
-                "capHint": "此代理的支出达到上限后开始的运行将被停止，直到下一个周期开始。",
+                "capHint": "此智能体的支出达到上限后开始的运行将被停止，直到下一个周期开始。",
                 "saveCap": "保存上限",
                 "removeCap": "移除上限",
                 "capInvalid": "请输入 0 或以上的金额，例如 50.00。",
@@ -2189,14 +2195,14 @@
                 "capRemoved": "支出上限已移除",
                 "capSaveFailed": "无法保存支出上限，请重试。",
                 "readError": {
-                    "title": "无法加载此代理的预算。",
+                    "title": "无法加载此智能体的预算。",
                     "retry": "重试",
-                    "ownerOnly": "只有此代理的所有者可以查看其预算。"
+                    "ownerOnly": "只有此智能体的所有者可以查看其预算。"
                 }
             },
             "scorecard": {
                 "title": "记分卡",
-                "empty": "还没有指标。添加量化目标，即可衡量此代理的产出。",
+                "empty": "还没有指标。添加量化目标，即可衡量此智能体的产出。",
                 "addMetric": "添加指标",
                 "edit": "编辑",
                 "cancel": "取消",
@@ -2228,38 +2234,38 @@
                 }
             },
             "orDivider": "或",
-            "createManually": "手动创建代理",
+            "createManually": "手动创建智能体",
             "prompt": {
-                "label": "描述您想要的代理",
-                "minLength": "请再多写几个字来描述您的代理。",
-                "submitTitle": "构建此代理",
+                "label": "描述您想要的智能体",
+                "minLength": "请再多写几个字来描述您的智能体。",
+                "submitTitle": "构建此智能体",
                 "examples": {
                     "researchAssistant": "例如“收集 AI 安全论文并每周进行总结的研究助手”",
                     "contentEditor": "例如“用统一语气改写我们目录描述的内容编辑”",
                     "releaseNotes": "例如“关注代码仓库并起草发布说明的撰写助手”",
-                    "prTriage": "例如“为社区新 PR 添加标签并推荐审阅者的 PR 分诊代理”"
+                    "prTriage": "例如“为社区新 PR 添加标签并推荐审阅者的 PR 分诊智能体”"
                 }
             },
             "chips": {
                 "viewAll": "查看全部",
-                "ariaLabel": "选择代理模板"
+                "ariaLabel": "选择智能体模板"
             },
             "catalog": {
                 "allTemplates": "所有模板",
                 "yourTemplates": "您的模板",
-                "yourTemplatesEmpty": "您创建的代理会作为可重复使用的模板显示在这里。",
+                "yourTemplatesEmpty": "您创建的智能体会作为可重复使用的模板显示在这里。",
                 "openInWizard": "在向导中打开",
                 "browsePage": "打开完整的模板浏览页面"
             },
             "pageTabs": {
-                "agents": "代理",
+                "agents": "智能体",
                 "sessions": "会话",
                 "archived": "已归档",
                 "teams": "团队"
             },
             "sessions": {
                 "title": "会话",
-                "subtitle": "您的代理和 Work 中的每次代理运行：实时活动、令牌、费用和质量门禁，尽在一处。",
+                "subtitle": "您的智能体和 Work 中的每次智能体运行：实时活动、令牌、费用和质量门禁，尽在一处。",
                 "openInRuns": "在运行记录中打开",
                 "status": {
                     "queued": "排队中",
@@ -2278,7 +2284,7 @@
                 "groupByWork": "按 Work 分组",
                 "noWork": "无 Work",
                 "emptyTitle": "还没有会话",
-                "emptyBody": "代理一开始工作，运行就会显示在这里。排队中的会话正在等待空闲的并发槽位，运行中的会话正在工作，等待输入的会话需要得到回复后才会继续。",
+                "emptyBody": "智能体一开始工作，运行就会显示在这里。排队中的会话正在等待空闲的并发槽位，运行中的会话正在工作，等待输入的会话需要得到回复后才会继续。",
                 "detail": {
                     "title": "会话详情",
                     "backToSessions": "返回会话",
@@ -2296,7 +2302,7 @@
                     "loadMore": "加载更多条目",
                     "captureTruncated": "较早的条目已省略：已达到此次运行的记录上限。",
                     "roleUser": "您",
-                    "roleAgent": "代理",
+                    "roleAgent": "智能体",
                     "unknownTool": "工具",
                     "toolError": "错误",
                     "toolArgs": "参数",
@@ -2321,50 +2327,50 @@
                 }
             },
             "archived": {
-                "title": "已归档的代理",
-                "subtitle": "你归档的代理。它们不会运行，也不会出现在目录中。恢复后将以暂停状态返回，或者永久删除。",
+                "title": "已归档的智能体",
+                "subtitle": "你归档的智能体。它们不会运行，也不会出现在目录中。恢复后将以暂停状态返回，或者永久删除。",
                 "empty": {
-                    "title": "没有已归档的代理",
-                    "subtitle": "在设置页面归档代理后，它会出现在这里。"
+                    "title": "没有已归档的智能体",
+                    "subtitle": "在设置页面归档智能体后，它会出现在这里。"
                 },
                 "delete": "永久删除",
                 "deleteAria": "永久删除 {name}",
                 "unarchive": "恢复",
                 "menuAria": "{name} 的操作",
                 "unarchiveSuccess": "已恢复 {name}",
-                "unarchiveError": "无法恢复该代理"
+                "unarchiveError": "无法恢复该智能体"
             },
             "archiveDialog": {
                 "title": "归档 {name}？",
-                "description": "该代理将停止运行并从目录中移除。其运行记录、预算和团队成员关系都会保留。",
+                "description": "该智能体将停止运行并从目录中移除。其运行记录、预算和团队成员关系都会保留。",
                 "hint": "你可以随时在“已归档”标签页中恢复它——恢复后处于暂停状态。",
                 "cancel": "取消",
-                "confirm": "归档代理",
+                "confirm": "归档智能体",
                 "success": "已归档 {name}",
-                "error": "无法归档代理"
+                "error": "无法归档智能体"
             },
             "deleteDialog": {
                 "title": "确定删除 {name}？",
-                "description": "此操作将永久删除该代理及其预算、成员关系和运行记录。",
+                "description": "此操作将永久删除该智能体及其预算、成员关系和运行记录。",
                 "hint": "此操作无法撤销。如果只想在目录中隐藏它，请改为归档。",
                 "cancel": "取消",
                 "confirm": "永久删除",
                 "success": "已删除 {name}",
-                "error": "无法删除该代理"
+                "error": "无法删除该智能体"
             },
             "collaborators": {
-                "title": "协作代理",
-                "description": "选择此代理可以生成哪些代理作为子任务的协作者。向未在此处启用的代理进行的委派会被拒绝。",
-                "empty": "还没有其他代理。请再创建一个代理，以便将其启用为协作者。",
+                "title": "协作智能体",
+                "description": "选择此智能体可以生成哪些智能体作为子任务的协作者。向未在此处启用的智能体进行的委派会被拒绝。",
+                "empty": "还没有其他智能体。请再创建一个智能体，以便将其启用为协作者。",
                 "enabledCount": "已启用 {count} 个",
                 "noTitle": "未设置角色",
                 "toggleFailed": "无法更新协作者",
                 "reset": "清除规则",
-                "legacyNote": "未启用任何协作者时，此代理只能将子任务委派给自己。"
+                "legacyNote": "未启用任何协作者时，此智能体只能将子任务委派给自己。"
             },
             "mcpServers": {
                 "title": "MCP 服务器",
-                "subtitle": "选择此代理可以使用哪些 MCP 连接。除非在此处覆盖，否则会继承整个租户的连接。",
+                "subtitle": "选择此智能体可以使用哪些 MCP 连接。除非在此处覆盖，否则会继承整个租户的连接。",
                 "activeCount": "{count} 个有效",
                 "empty": "尚未配置 MCP 连接。请在 设置 → 连接 中添加。",
                 "inherited": "继承",
@@ -2374,17 +2380,17 @@
             },
             "capabilities": {
                 "title": "能力",
-                "subtitle": "此代理可以做什么——工具、技能和启动脚本。",
+                "subtitle": "此智能体可以做什么——工具、技能和启动脚本。",
                 "tools": {
-                    "title": "代理工具",
-                    "description": "此代理的逐个工具访问权限。更具体的作用域只能收窄其上级作用域所允许的范围：切换某个工具会记录一条代理级限制——更新此代理的拒绝列表，或在已设置允许列表时更新该允许列表——并且被上级作用域拒绝的工具无法在本页面重新启用。",
+                    "title": "智能体工具",
+                    "description": "此智能体的逐个工具访问权限。更具体的作用域只能收窄其上级作用域所允许的范围：切换某个工具会记录一条智能体级限制——更新此智能体的拒绝列表，或在已设置允许列表时更新该允许列表——并且被上级作用域拒绝的工具无法在本页面重新启用。",
                     "groupBuiltin": "内置工具",
                     "groupFacade": "平台工具",
                     "groupDomain": "领域工具",
                     "resetToInherited": "重置为继承",
                     "inheritedDeny": "被 {scope} 拒绝",
                     "permissionOff": "权限已关闭",
-                    "patternDeny": "被此代理上的某个模式拒绝",
+                    "patternDeny": "被此智能体上的某个模式拒绝",
                     "permissionHint": "需要“{permission}”权限——请在设置中启用。",
                     "empty": "没有可用的工具。"
                 },
@@ -2395,7 +2401,7 @@
                 },
                 "skills": {
                     "title": "技能",
-                    "description": "直接绑定到此代理的技能。继承的绑定来自上级作用域，需在该处管理。",
+                    "description": "直接绑定到此智能体的技能。继承的绑定来自上级作用域，需在该处管理。",
                     "attachPlaceholder": "附加技能…",
                     "installAndAttach": "安装并附加",
                     "inherited": "继承",
@@ -2403,7 +2409,7 @@
                 },
                 "mcp": {
                     "title": "MCP 连接",
-                    "description": "此代理可以使用哪些 MCP 连接。除非此代理进行覆盖，否则会继承整个租户的连接。",
+                    "description": "此智能体可以使用哪些 MCP 连接。除非此智能体进行覆盖，否则会继承整个租户的连接。",
                     "inherited": "继承自租户",
                     "overridden": "已覆盖",
                     "connectionDisabled": "连接已禁用",
@@ -2413,7 +2419,7 @@
                 },
                 "repositories": {
                     "title": "仓库",
-                    "description": "您已登记的仓库中，此代理可以在其中工作的仓库。来自某个 Work 的仓库随该 Work 一起管理，在此处仅以只读方式显示。",
+                    "description": "您已登记的仓库中，此智能体可以在其中工作的仓库。来自某个 Work 的仓库随该 Work 一起管理，在此处仅以只读方式显示。",
                     "source": "来源：{source}",
                     "attached": "已附加",
                     "notAttached": "未附加",
@@ -2423,7 +2429,7 @@
                 },
                 "environment": {
                     "title": "环境",
-                    "description": "此代理运行时所用的运行时配方。只能分配已发布的环境。",
+                    "description": "此智能体运行时所用的运行时配方。只能分配已发布的环境。",
                     "none": "无（默认）",
                     "manage": "管理环境",
                     "empty": "还没有已发布的环境。请在 设置 → 环境 中创建。",
@@ -2440,21 +2446,21 @@
                 },
                 "fleet": {
                     "title": "执行位置",
-                    "description": "当您的 Fleet 中有已注册的机器时，此代理的工作在哪里运行：将代理固定到您的某个节点，并查看对您的账户生效的路由规则。",
+                    "description": "当您的 Fleet 中有已注册的机器时，此智能体的工作在哪里运行：将智能体固定到您的某个节点，并查看对您的账户生效的路由规则。",
                     "manage": "管理 Fleet",
                     "nodeLabel": "首选节点",
-                    "nodeHelper": "选择节点后，此代理的作业只会分配给该机器。请选择拥有这项工作所需的工作副本、凭据或硬件的机器。选择“任意节点”时，您的任何一台空闲机器都可以接手作业。",
+                    "nodeHelper": "选择节点后，此智能体的作业只会分配给该机器。请选择拥有这项工作所需的工作副本、凭据或硬件的机器。选择“任意节点”时，您的任何一台空闲机器都可以接手作业。",
                     "anyNode": "任意节点",
                     "missingNode": "已不再注册的节点",
-                    "hintOffline": "{name} 处于离线状态。此代理的作业将一直等待，直到它重新签到。",
-                    "hintDraining": "{name} 已排空（已暂停或已禁用）。此代理的作业将一直等待，直到它恢复服务。",
-                    "hintMissing": "首选节点已从您的 Fleet 中移除。此代理的作业会等待一台已不存在的机器。请选择其他节点或“任意节点”。",
-                    "noNodes": "您的 Fleet 中尚未注册任何机器，因此没有可供固定此代理的机器。",
+                    "hintOffline": "{name} 处于离线状态。此智能体的作业将一直等待，直到它重新签到。",
+                    "hintDraining": "{name} 已排空（已暂停或已禁用）。此智能体的作业将一直等待，直到它恢复服务。",
+                    "hintMissing": "首选节点已从您的 Fleet 中移除。此智能体的作业会等待一台已不存在的机器。请选择其他节点或“任意节点”。",
+                    "noNodes": "您的 Fleet 中尚未注册任何机器，因此没有可供固定此智能体的机器。",
                     "noNodesLink": "在 设置 → Fleet 中注册机器",
-                    "affinityPersonalScope": "只能为组织的代理设置首选节点。要将此代理固定到某台机器，请切换到组织工作区。",
+                    "affinityPersonalScope": "只能为组织的智能体设置首选节点。要将此智能体固定到某台机器，请切换到组织工作区。",
                     "affinityUnavailable": "目前无法加载首选节点。请重新加载页面后重试。",
                     "saved": "首选节点已保存",
-                    "cleared": "首选节点已清除，您的任何节点都可以接手此代理的工作",
+                    "cleared": "首选节点已清除，您的任何节点都可以接手此智能体的工作",
                     "routingLabel": "执行路由",
                     "routingAccountDefault": "您账户的默认设置。",
                     "routingPlatformDefault": "平台默认设置，您的账户尚未配置任何内容。",
@@ -2464,7 +2470,7 @@
                 },
                 "accessLevels": {
                     "title": "访问级别",
-                    "description": "对于每个提供访问级别的提供商，选择此代理可以通过它做什么。建议从较小的范围开始，之后无需重新连接即可放宽。",
+                    "description": "对于每个提供访问级别的提供商，选择此智能体可以通过它做什么。建议从较小的范围开始，之后无需重新连接即可放宽。",
                     "pickerLabel": "{provider} 的访问级别",
                     "levels": {
                         "read": "只读",
@@ -2481,22 +2487,22 @@
                         "tenant": "工作区",
                         "organization": "组织",
                         "work": "Work",
-                        "agent": "代理"
+                        "agent": "智能体"
                     },
                     "unavailable": "无法加载当前的访问级别。",
-                    "reapproval": "代理要通过 {provider} 进行更改，还需要再批准一次。",
+                    "reapproval": "智能体要通过 {provider} 进行更改，还需要再批准一次。",
                     "reapprovalLink": "在“插件”中重新连接",
                     "saved": "{provider} 的访问级别已保存",
-                    "appliesNext": "更改将在此代理下次调用工具时生效，不会重启任何内容。",
-                    "blockedByExistingRule": "被现有规则阻止：{rules}。访问级别绝不会移除在此代理上添加的规则。要使用此级别，请重新开启该工具。"
+                    "appliesNext": "更改将在此智能体下次调用工具时生效，不会重启任何内容。",
+                    "blockedByExistingRule": "被现有规则阻止：{rules}。访问级别绝不会移除在此智能体上添加的规则。要使用此级别，请重新开启该工具。"
                 }
             },
             "messageAgent": "给 {agent} 发消息",
-            "subTabsLabel": "代理分区",
-            "agentsChartCta": "代理组织架构图",
+            "subTabsLabel": "智能体分区",
+            "agentsChartCta": "智能体组织架构图",
             "skillsBlock": {
                 "title": "技能",
-                "subtitle": "您的代理可以使用的技能：已安装的、目录中提供的，以及您自己编写的自定义技能。"
+                "subtitle": "您的智能体可以使用的技能：已安装的、目录中提供的，以及您自己编写的自定义技能。"
             },
             "overview": {
                 "noTitle": "未设置职位",
@@ -2516,7 +2522,7 @@
                 "capabilitiesEmpty": "尚未设置任何能力。"
             },
             "permissions": {
-                "canCreateAgents": "创建代理",
+                "canCreateAgents": "创建智能体",
                 "canAssignTasks": "分配任务",
                 "canEditSkills": "编辑技能",
                 "canEditAgentFiles": "编辑指令",
@@ -2535,7 +2541,7 @@
                 "summary": "摘要",
                 "duration": "时长",
                 "status": "状态",
-                "empty": "暂无活动。调度器触发首次心跳后，代理的运行和状态变更会记录在这里。",
+                "empty": "暂无活动。调度器触发首次心跳后，智能体的运行和状态变更会记录在这里。",
                 "noSummary": "（无摘要）",
                 "cancel": "取消",
                 "loadingDetails": "正在加载运行详情…",
@@ -2576,31 +2582,31 @@
                     "collaboratorRemoved": "协作者已移除"
                 },
                 "eventLines": {
-                    "created": "<time></time>创建了代理",
-                    "paused": "<time></time>暂停了代理",
-                    "resumed": "<time></time>恢复了代理",
-                    "archived": "<time></time>归档了代理",
-                    "unarchived": "<time></time>取消了代理的归档",
-                    "exported": "<time></time>导出了代理",
-                    "imported": "<time></time>导入了代理",
-                    "budgetExceeded": "<time></time>代理超出了预算",
-                    "blockedOnCredential": "<time></time>代理因等待凭据而受阻",
-                    "runHeld": "<time></time>暂缓了代理的运行",
-                    "runsReleased": "<time></time>放行了代理的运行",
-                    "runCancelled": "<time></time>取消了代理的运行",
-                    "runTriggered": "<time></time>触发了代理的运行",
-                    "taskAssigned": "<time></time>向代理分配了任务",
-                    "collaboratorEnabled": "<time></time>启用了代理的协作者",
-                    "collaboratorDisabled": "<time></time>禁用了代理的协作者",
-                    "collaboratorRemoved": "<time></time>移除了代理的协作者",
-                    "other": "<time></time>的代理事件：{event}"
+                    "created": "<time></time>创建了智能体",
+                    "paused": "<time></time>暂停了智能体",
+                    "resumed": "<time></time>恢复了智能体",
+                    "archived": "<time></time>归档了智能体",
+                    "unarchived": "<time></time>取消了智能体的归档",
+                    "exported": "<time></time>导出了智能体",
+                    "imported": "<time></time>导入了智能体",
+                    "budgetExceeded": "<time></time>智能体超出了预算",
+                    "blockedOnCredential": "<time></time>智能体因等待凭据而受阻",
+                    "runHeld": "<time></time>暂缓了智能体的运行",
+                    "runsReleased": "<time></time>放行了智能体的运行",
+                    "runCancelled": "<time></time>取消了智能体的运行",
+                    "runTriggered": "<time></time>触发了智能体的运行",
+                    "taskAssigned": "<time></time>向智能体分配了任务",
+                    "collaboratorEnabled": "<time></time>启用了智能体的协作者",
+                    "collaboratorDisabled": "<time></time>禁用了智能体的协作者",
+                    "collaboratorRemoved": "<time></time>移除了智能体的协作者",
+                    "other": "<time></time>的智能体事件：{event}"
                 }
             },
             "agentInbox": {
                 "title": "收件箱",
-                "summary": "{count, plural, other {此代理收到和发出的电子邮件。共 # 封。}}",
+                "summary": "{count, plural, other {此智能体收到和发出的电子邮件。共 # 封。}}",
                 "compose": "写邮件",
-                "empty": "暂无邮件。请在 设置 → 集成 → 电子邮件地址 中为此代理分配收件地址，即可开始接收邮件。",
+                "empty": "暂无邮件。请在 设置 → 集成 → 电子邮件地址 中为此智能体分配收件地址，即可开始接收邮件。",
                 "direction": "方向",
                 "from": "发件人",
                 "to": "收件人",
@@ -2633,12 +2639,12 @@
             "skillBindings": {
                 "title": "技能",
                 "count": "{count, plural, other {# 个有效绑定}}",
-                "empty": "尚未绑定任何技能。请在技能详情页面将技能绑定到此代理。",
+                "empty": "尚未绑定任何技能。请在技能详情页面将技能绑定到此智能体。",
                 "priority": "优先级 {priority}",
                 "binding": "绑定到：{target}",
                 "removeTitle": "移除绑定",
                 "remove": "移除",
-                "targetAgent": "代理"
+                "targetAgent": "智能体"
             },
             "instructions": {
                 "conflict": "同时发生了另一次编辑。请刷新以加载最新版本，然后重新应用您的更改。",
@@ -2648,9 +2654,9 @@
                 "titlePlaceholder": "职位（可选）",
                 "comingSoon": "{description}（即将推出）",
                 "scopeWithParent": "范围（<strong>{scope}</strong>）：<strong>{parent}</strong>",
-                "managerFailed": "代理已创建，但未能设置其管理者",
-                "teamFailed": "代理已创建，但未能将其添加到团队",
-                "failed": "创建代理失败",
+                "managerFailed": "智能体已创建，但未能设置其管理者",
+                "teamFailed": "智能体已创建，但未能将其添加到团队",
+                "failed": "创建智能体失败",
                 "scopeOnly": "范围：<strong>{scope}</strong>"
             },
             "scorecardEditor": {
@@ -2658,14 +2664,14 @@
                 "removeUnnamedMetric": "移除指标"
             },
             "templatesPage": {
-                "title": "代理模板",
-                "back": "代理",
-                "description": "预先配置好的代理，点击一下即可创建。点击“使用模板”会打开新建流程，内容已预先填好。"
+                "title": "智能体模板",
+                "back": "智能体",
+                "description": "预先配置好的智能体，点击一下即可创建。点击“使用模板”会打开新建流程，内容已预先填好。"
             }
         },
         "runsPage": {
             "title": "运行记录",
-            "subtitle": "代理的每次运行、做了什么以及花费多少。",
+            "subtitle": "智能体的每次运行、做了什么以及花费多少。",
             "timezoneNote": "时间按 {timezone} 显示",
             "today": "今天",
             "previousWindow": "上一个",
@@ -2682,7 +2688,7 @@
             },
             "columns": {
                 "time": "时间",
-                "agent": "代理",
+                "agent": "智能体",
                 "trigger": "触发方式",
                 "duration": "时长",
                 "cost": "费用",
@@ -2710,7 +2716,7 @@
                 "runs": "运行",
                 "succeeded": "成功",
                 "errors": "错误",
-                "agentTime": "代理运行时长",
+                "agentTime": "智能体运行时长",
                 "spend": "支出",
                 "tokens": "令牌",
                 "notEnoughData": "此时段内已完成的运行不足",
@@ -2721,8 +2727,8 @@
             "filters": {
                 "label": "筛选条件",
                 "search": "搜索摘要和错误",
-                "agent": "代理",
-                "agentAll": "所有代理",
+                "agent": "智能体",
+                "agentAll": "所有智能体",
                 "trigger": "触发方式",
                 "triggerAll": "所有触发方式",
                 "outcome": "结果",
@@ -2734,13 +2740,13 @@
             },
             "empty": {
                 "neverTitle": "暂无运行",
-                "neverBody": "代理一开始工作，运行就会显示在这里，无论是您提出请求、计划任务唤醒它，还是有任务分配给它。",
-                "createAgent": "创建代理",
+                "neverBody": "智能体一开始工作，运行就会显示在这里，无论是您提出请求、计划任务唤醒它，还是有任务分配给它。",
+                "createAgent": "创建智能体",
                 "createSchedule": "设置计划任务",
                 "dayTitle": "这一天没有任何运行",
                 "weekTitle": "这一周没有任何运行",
                 "monthTitle": "这个月没有任何运行",
-                "windowBody": "您的代理在整个时段内都处于空闲状态。前后切换时段可查看其他运行。",
+                "windowBody": "您的智能体在整个时段内都处于空闲状态。前后切换时段可查看其他运行。",
                 "filtersTitle": "此时段内没有与这些筛选条件匹配的运行"
             },
             "errors": {
@@ -2760,9 +2766,9 @@
                 "captionFiltered": "运行，{window}，已应用 {count, plural, other {# 个筛选条件}}",
                 "notMeasured": "此次运行未计量",
                 "notSettled": "尚无法归属：费用会在运行结束时结算",
-                "unknownAgent": "已删除的代理",
+                "unknownAgent": "已删除的智能体",
                 "archived": "已归档",
-                "scheduled": "由此代理的计划任务触发",
+                "scheduled": "由此智能体的计划任务触发",
                 "openReceipt": "打开此次运行的明细",
                 "notStarted": "未开始"
             },
@@ -2804,7 +2810,7 @@
                 "mission": "使命",
                 "task": "任务",
                 "work": "Work",
-                "agent": "代理",
+                "agent": "智能体",
                 "noMission": "此次运行不属于任何使命",
                 "openSchedule": "打开触发此次运行的计划任务",
                 "openFleetSession": "在其计算机上打开会话",
@@ -2825,10 +2831,10 @@
         },
         "tasksPage": {
             "title": "任务",
-            "subtitle": "分配给人员或代理的可追踪工作项。",
+            "subtitle": "分配给人员或智能体的可追踪工作项。",
             "empty": {
                 "title": "还没有任务。",
-                "subtitle": "任务将在代理/技能/任务推出的后期阶段提供。该页面已保留，以便侧边栏导航路由能够解析。"
+                "subtitle": "任务将在智能体/技能/任务推出的后期阶段提供。该页面已保留，以便侧边栏导航路由能够解析。"
             },
             "scopedSection": {
                 "addExisting": "添加已有",
@@ -2922,8 +2928,8 @@
                 "workPlaceholder": "选择一个 Work…",
                 "workHint": "可选。文件仅能附加到限定于 Work 的任务。",
                 "workScopedTask": "限定于 Work 的任务",
-                "missionScopedTask": "限定于 Mission 的任务",
-                "ideaScopedTask": "限定于 Idea 的任务",
+                "missionScopedTask": "限定于使命的任务",
+                "ideaScopedTask": "限定于想法的任务",
                 "prefillPromptNotice": "此表单已根据 URL 链接预填充。请在创建任务前检查内容。",
                 "prefillTemplateNotice": "已根据模板 <name>{slug}</name> 预填充。请在创建任务前检查内容。",
                 "priorityP0": "P0 — 紧急",
@@ -2935,7 +2941,7 @@
                 "cancel": "取消",
                 "create": "创建",
                 "acceptanceChecks": "验收检查",
-                "acceptanceChecksHint": "在此任务中，代理创建拉取请求之前必须以退出码 0 结束的命令。留空则继承该 Work 的默认检查。",
+                "acceptanceChecksHint": "在此任务中，智能体创建拉取请求之前必须以退出码 0 结束的命令。留空则继承该 Work 的默认检查。",
                 "maxGateAttempts": "门禁最大尝试次数",
                 "maxGateAttemptsInherit": "继承自 Work",
                 "modeLabel": "创建内容",
@@ -2954,7 +2960,7 @@
                 "featureDescription": "功能描述",
                 "createFromTemplate": "创建工作流",
                 "extraRepos": "同时在以下仓库中工作",
-                "extraReposHint": "可选。任务在您的某台机器上运行时，此处勾选的仓库会被检出到 Work 仓库旁边；每个有变更的仓库都会有各自的拉取请求。代理已关联的仓库会自动包含在内。"
+                "extraReposHint": "可选。任务在您的某台机器上运行时，此处勾选的仓库会被检出到 Work 仓库旁边；每个有变更的仓库都会有各自的拉取请求。智能体已关联的仓库会自动包含在内。"
             },
             "detail": {
                 "moveTo": "移动到",
@@ -2962,7 +2968,7 @@
                 "conversation": "对话",
                 "noMessages": "还没有消息。",
                 "post": "发布",
-                "draftPlaceholder": "写一条消息。使用@agent-slug来提醒代理。",
+                "draftPlaceholder": "写一条消息。使用@agent-slug来提醒智能体。",
                 "attachments": "附件",
                 "fileCount": "{count, plural, one {1 个文件} other {# 个文件}}",
                 "dropFiles": "拖放文件到这里或",
@@ -2976,10 +2982,10 @@
                 "workNone": "无 Work（Workspace）",
                 "workPlaceholder": "选择一个 Work…",
                 "workUpdateError": "更新 Work 失败",
-                "agent": "代理",
-                "agentNone": "未分配代理",
-                "agentPlaceholder": "选择一个代理…",
-                "agentUpdateError": "更新代理失败",
+                "agent": "智能体",
+                "agentNone": "未分配智能体",
+                "agentPlaceholder": "选择一个智能体…",
+                "agentUpdateError": "更新智能体失败",
                 "labels": "标签",
                 "edited": "已编辑",
                 "description": "描述",
@@ -3009,13 +3015,13 @@
                 },
                 "runControls": {
                     "title": "运行控制",
-                    "liveHint": "此运行正在进行中。发送消息即可引导它，代理会在步骤之间读取消息。",
-                    "fleetLiveHint": "此运行正在 Fleet 节点上执行，运行期间无法接收消息。如果代理需要您，它会暂停并在收件箱中向您提问；否则请等待它完成。",
+                    "liveHint": "此运行正在进行中。发送消息即可引导它，智能体会在步骤之间读取消息。",
+                    "fleetLiveHint": "此运行正在 Fleet 节点上执行，运行期间无法接收消息。如果智能体需要您，它会暂停并在收件箱中向您提问；否则请等待它完成。",
                     "parkedHint": "此运行已挂起。恢复后将继续同一会话，也可以附带一条新指令。",
-                    "waitingForAnswer": "代理暂停了此运行，并向您提出了一个问题。",
+                    "waitingForAnswer": "智能体暂停了此运行，并向您提出了一个问题。",
                     "answerInInbox": "在收件箱中回答",
                     "parkedHintQuestion": "在此任务的对话或收件箱中回答问题，即可在同一分支上继续。如果要放弃此运行，请在收件箱中归档该问题。",
-                    "steerPlaceholder": "向正在运行的代理发送消息…",
+                    "steerPlaceholder": "向正在运行的智能体发送消息…",
                     "resumePlaceholder": "恢复时附带的指令（可选）…",
                     "steer": "引导",
                     "interrupt": "中断",
@@ -3023,10 +3029,10 @@
                     "attach": "接入",
                     "attachHint": "打开此运行的实时终端会话",
                     "awaitingInput": "等待输入",
-                    "confirmInterrupt": "要让此代理在当前步骤完成后停止吗？它会在结束时总结目前已完成的工作。",
-                    "steerInjected": "消息已送达正在运行的代理。",
-                    "steerNeedsNewRun": "该运行已经结束，因此消息未送达。在对话中提及该代理即可开始新的运行。",
-                    "interruptRequested": "已请求中断，代理将在当前步骤完成后停止。",
+                    "confirmInterrupt": "要让此智能体在当前步骤完成后停止吗？它会在结束时总结目前已完成的工作。",
+                    "steerInjected": "消息已送达正在运行的智能体。",
+                    "steerNeedsNewRun": "该运行已经结束，因此消息未送达。在对话中提及该智能体即可开始新的运行。",
+                    "interruptRequested": "已请求中断，智能体将在当前步骤完成后停止。",
                     "resumeDispatched": "已恢复，新的运行正在接续同一会话。",
                     "resumeQueued": "恢复已排队，一旦有空闲的并发槽位就会开始。",
                     "genericError": "无法应用该运行控制。",
@@ -3035,16 +3041,16 @@
                 "attachmentAttachAs": "附加为",
                 "attachmentRoleInitial": "输入",
                 "attachmentRoleResult": "结果",
-                "missionNone": "无 Mission",
-                "missionPlaceholder": "选择一个 Mission…",
-                "missionUpdateError": "更新 Mission 失败",
+                "missionNone": "无使命",
+                "missionPlaceholder": "选择一个使命…",
+                "missionUpdateError": "更新使命失败",
                 "ideaNone": "无想法",
                 "ideaPlaceholder": "选择一个想法…",
                 "ideaUpdateError": "更新想法失败",
                 "openWork": "打开此 Work",
-                "openMission": "打开此 Mission",
+                "openMission": "打开此使命",
                 "openIdea": "打开此想法",
-                "openAgent": "打开此代理",
+                "openAgent": "打开此智能体",
                 "extraRepos": "附加仓库",
                 "extraReposUpdateError": "更新附加仓库失败",
                 "systemAuthor": "Ever Works"
@@ -3127,7 +3133,7 @@
                 "diffUnknown": "± 差异",
                 "priorityTooltip": "优先级：{label}",
                 "emptyBoardTitle": "还没有任务。",
-                "emptyBoardBody": "任务是您交给代理或自己承担的一项工作。创建任务后，它会进入“积压任务”，随时可以运行。",
+                "emptyBoardBody": "任务是您交给智能体或自己承担的一项工作。创建任务后，它会进入“积压任务”，随时可以运行。",
                 "emptyBacklog": "没有积压任务。",
                 "emptyTodo": "没有排队的任务。",
                 "emptyInProgress": "没有正在运行的任务。",
@@ -3171,7 +3177,7 @@
                 "discardConfirmMultiRepo": "要舍弃此任务在 {count} 个仓库中的分支吗？所有未合并的更改都将永久丢失，这些分支上仍处于打开状态的拉取请求也会被关闭。此操作无法撤销。",
                 "discardError": "无法舍弃分支",
                 "isolationLabel": "任务隔离",
-                "isolationDescription": "为此任务覆盖 Work 级别的隔离设置。关闭时，代理直接在 Work 的仓库中工作。",
+                "isolationDescription": "为此任务覆盖 Work 级别的隔离设置。关闭时，智能体直接在 Work 的仓库中工作。",
                 "isolationInherit": "继承自 Work",
                 "isolationOn": "开启：隔离的分支",
                 "isolationOff": "关闭：直接工作",
@@ -3420,7 +3426,7 @@
                     "fixTaskUnavailable": "目前无法为此变更创建修复任务。"
                 },
                 "deployNowHint": "此应用已关闭自动部署，因此此构建会等待你来部署。",
-                "createFixTaskConfirm": "要创建一个任务来修复此失败吗？如果此变更有代理，Ever Works 会尝试立即让它开始修复（代理已暂停或达到支出上限时可能会暂缓）；其运行费用计入你的工作区。",
+                "createFixTaskConfirm": "要创建一个任务来修复此失败吗？如果此变更有智能体，Ever Works 会尝试立即让它开始修复（智能体已暂停或达到支出上限时可能会暂缓）；其运行费用计入你的工作区。",
                 "cancel": "取消",
                 "creatingFixTask": "正在创建…",
                 "fixTaskCreated": "已创建修复任务 {slug}。",
@@ -3471,19 +3477,19 @@
                 "run": "运行",
                 "runLabel": "运行此任务",
                 "runTitle": "运行此任务 (r)",
-                "pickerLabel": "选择运行此任务的代理",
-                "runWith": "使用以下代理运行",
+                "pickerLabel": "选择运行此任务的智能体",
+                "runWith": "使用以下智能体运行",
                 "loading": "加载中…",
-                "noAgentAvailable": "没有可用的代理。请先为此任务（或其 Work）分配一个代理。",
+                "noAgentAvailable": "没有可用的智能体。请先为此任务（或其 Work）分配一个智能体。",
                 "sourceAssignee": "已分配",
-                "sourceTask": "任务代理",
+                "sourceTask": "任务智能体",
                 "sourceWorkDefault": "Work 默认",
                 "runStarted": "运行已启动。",
                 "queued": "已排队，正在等待可用容量（{reason}）。",
                 "queuedDefaultReason": "排队中",
-                "noAgentAssigned": "此任务未分配代理，其 Work 也没有默认代理。",
-                "pickAgent": "请选择由哪个代理运行此任务。",
-                "alreadyInFlight": "此代理已有一次运行正在进行。",
+                "noAgentAssigned": "此任务未分配智能体，其 Work 也没有默认智能体。",
+                "pickAgent": "请选择由哪个智能体运行此任务。",
+                "alreadyInFlight": "此智能体已有一次运行正在进行。",
                 "runFailed": "运行失败。",
                 "refusedFallback": "运行未启动。",
                 "refusals": {
@@ -3523,7 +3529,7 @@
                 "followUpOpened": "已创建后续任务 {taskSlug}。",
                 "closedWithoutDeploy": "未部署即关闭。",
                 "answerSent": "已作为问题的回答发送给 @{slug}。",
-                "answerSentUnnamed": "已作为问题的回答发送给代理。",
+                "answerSentUnnamed": "已作为问题的回答发送给智能体。",
                 "answerRecorded": "已记录为您对该问题的回答，但未送达任何运行。请恢复运行以继续。",
                 "answerRoutingFailed": "已保存，但无法作为问题的回答发送给运行。请在收件箱中查看该问题，如果仍未解决，请在那里回答。",
                 "answerTooLong": "已保存，但未作为问题的回答发送：内容超过 {limit} 个字符。请缩短后重新发送，或在收件箱中回答。"
@@ -3577,7 +3583,7 @@
         },
         "skillsPage": {
             "title": "技能",
-            "subtitle": "可重用的、版本化的指令，代理可以在相关时运行。",
+            "subtitle": "可重用的、版本化的指令，智能体可以在相关时运行。",
             "empty": {
                 "title": "还没有技能。",
                 "subtitle": "从目录中安装一项，或为您的工作区创建自定义技能。"
@@ -3593,12 +3599,12 @@
             "detail": {
                 "instructions": "指令",
                 "bindings": "绑定",
-                "bindingHelper": "将此技能绑定到代理、使命、想法或 Work。优先级 1 = 最高优先级。",
+                "bindingHelper": "将此技能绑定到智能体、使命、想法或 Work。优先级 1 = 最高优先级。",
                 "addBinding": "+ 添加绑定",
                 "removeBinding": "移除",
                 "targetType": "绑定到",
                 "priority": "优先级",
-                "agent": "代理",
+                "agent": "智能体",
                 "mission": "使命",
                 "idea": "想法",
                 "work": "Work",
@@ -3610,7 +3616,7 @@
                     "saving": "保存中…",
                     "saved": "已保存",
                     "saveFailed": "保存失败",
-                    "placeholder": "# 此技能的用途\n\n描述当此技能被引入运行时，代理应遵循的步骤、约定和示例。",
+                    "placeholder": "# 此技能的用途\n\n描述当此技能被引入运行时，智能体应遵循的步骤、约定和示例。",
                     "emptyPreview": "还没有可预览的内容。点击此处开始编写。",
                     "clickToEdit": "点击编辑",
                     "markdownHint": "支持 Markdown，包括表格和任务列表 (GFM)。",
@@ -3628,7 +3634,7 @@
                     "loading": "加载中…",
                     "noMatches": "没有匹配项"
                 },
-                "agentOff": "代理：关闭",
+                "agentOff": "智能体：关闭",
                 "generatorOn": "生成器：开启",
                 "add": "添加",
                 "adding": "添加中…",
@@ -3730,11 +3736,11 @@
                 "scopeMissionDesc": "范围仅限于一个使命。",
                 "scopeWorkDesc": "范围仅限于一个 Work。",
                 "scopeIdeaDesc": "范围仅限于一个想法。",
-                "scopeAgentDesc": "由一个代理拥有。",
+                "scopeAgentDesc": "由一个智能体拥有。",
                 "noMissions": "还没有使命。请先创建一个，或选择其他范围。",
                 "noWorks": "还没有 Work。请先创建一个，或选择其他范围。",
                 "noIdeas": "还没有想法。请先创建一个，或选择其他范围。",
-                "noAgents": "还没有代理。请先创建一个，或选择其他范围。",
+                "noAgents": "还没有智能体。请先创建一个，或选择其他范围。",
                 "parentLabel": "选择：{scope}",
                 "parentPlaceholder": "选择…",
                 "pickParentHint": "要继续，请选择一个 {scope}，或选择“工作区”范围。",
@@ -3744,9 +3750,9 @@
                 "titleLabel": "标题",
                 "titlePlaceholder": "例如：代码审查清单",
                 "descriptionLabel": "描述（可选）",
-                "descriptionPlaceholder": "代理在决定是否加载此技能时看到的一行摘要。",
+                "descriptionPlaceholder": "智能体在决定是否加载此技能时看到的一行摘要。",
                 "instructionsLabel": "指令（Markdown，可选）",
-                "instructionsPlaceholder": "# 我的技能\n\n代理应该知道什么或做什么？",
+                "instructionsPlaceholder": "# 我的技能\n\n智能体应该知道什么或做什么？",
                 "instructionsHint": "您可以稍后在技能详情页面完善正文。",
                 "back": "返回",
                 "next": "下一步",
@@ -3787,7 +3793,7 @@
                 "toggleHint": "下次运行时生效。",
                 "toggleFailed": "未能保存。请重试。",
                 "emptyTitle": "还没有技能。",
-                "emptyBody": "有了技能，一次出色的运行就能成为代理可以重复执行的内容。您可以从目录中安装一项，自己编写一项，或者完成一次运行并将其保存。",
+                "emptyBody": "有了技能，一次出色的运行就能成为智能体可以重复执行的内容。您可以从目录中安装一项，自己编写一项，或者完成一次运行并将其保存。",
                 "emptyBrowse": "浏览目录",
                 "emptyNew": "新技能",
                 "emptyFromRun": "从运行中保存",
@@ -3818,13 +3824,13 @@
                 "provenanceTitle": "来源",
                 "readyTitle": "就绪",
                 "readyBody": "它将在下一次匹配的运行中被使用。",
-                "needsSetupTitle": "未提供给任何代理",
+                "needsSetupTitle": "未提供给任何智能体",
                 "needsSetupBody": "没有任何对象与它绑定，因此不会有运行使用它。",
-                "needsSetupMuted": "它的所有绑定都已对代理运行关闭。",
+                "needsSetupMuted": "它的所有绑定都已对智能体运行关闭。",
                 "missingTitle": "{count, plural, other {缺少 # 项要求}}",
                 "missingBody": "在完成连接之前，此技能无法完成工作。",
                 "blockedTitle": "被您的访问规则阻止",
-                "blockedBody": "对于可获得此技能的代理，此技能使用的所有工具均被拒绝。",
+                "blockedBody": "对于可获得此技能的智能体，此技能使用的所有工具均被拒绝。",
                 "reviewTitle": "需要您审核",
                 "reviewBody": "根据一次运行起草。在您接受之前不会被使用。",
                 "disabledTitle": "已关闭",
@@ -3871,20 +3877,20 @@
         },
         "templatesPage": {
             "title": "模板",
-            "subtitle": "代理、技能和任务的预置起点。",
+            "subtitle": "智能体、技能和任务的预置起点。",
             "empty": "还没有可用的模板。",
             "all": "全部 ({count, number})",
             "useTemplate": "使用模板",
             "browse": "浏览模板",
             "entity": {
-                "agent": "代理",
+                "agent": "智能体",
                 "skill": "技能",
                 "task": "任务"
             }
         },
         "catalogPage": {
             "title": "您可以做什么",
-            "subtitle": "代理可以直接运行的现成剧本，以及此工作区中已有的全部能力。",
+            "subtitle": "智能体可以直接运行的现成剧本，以及此工作区中已有的全部能力。",
             "searchLabel": "搜索目录",
             "searchPlaceholder": "搜索…",
             "searchShortcut": "按 / 搜索",
@@ -3959,7 +3965,7 @@
             "startingPoints": {
                 "work": "Work 蓝图",
                 "website": "网站模板",
-                "mission": "Mission 模板",
+                "mission": "使命模板",
                 "browse": "浏览"
             },
             "detail": {
@@ -4000,13 +4006,13 @@
                 },
                 "artefactKinds": {
                     "kbDocument": "知识库文档",
-                    "mission": "Mission",
+                    "mission": "使命",
                     "task": "任务",
                     "emailDraft": "电子邮件草稿",
                     "runReceipt": "运行明细"
                 },
                 "actionTypes": {
-                    "spawnAgent": "启动其他代理",
+                    "spawnAgent": "启动其他智能体",
                     "scheduleTask": "安排任务",
                     "sendMessage": "发送消息",
                     "budgetOverride": "更改预算",
@@ -4014,7 +4020,7 @@
                     "other": "执行任何其他操作"
                 },
                 "buildItYourself": "自行搭建",
-                "buildItYourselfHint": "从一个代理开始，按照上面的步骤操作。剧本的一步式设置即将推出。",
+                "buildItYourselfHint": "从一个智能体开始，按照上面的步骤操作。剧本的一步式设置即将推出。",
                 "providedContentNote": "剧本文字来自其目录提供方，并按提供方的原文显示。"
             },
             "pagination": {
@@ -4124,7 +4130,7 @@
             "tabs": {
                 "overview": "概览",
                 "tasks": "任务",
-                "agents": "代理"
+                "agents": "智能体"
             },
             "badges": {
                 "scheduled": "定时",
@@ -4160,7 +4166,7 @@
             },
             "deleteDialog": {
                 "title": "删除此使命？",
-                "body": "{title} 将被永久删除。子创意和 Works 会被保留，但它们指向此使命的反向链接将失效。此操作无法撤销。",
+                "body": "{title} 将被永久删除。子想法和 Works 会被保留，但它们指向此使命的反向链接将失效。此操作无法撤销。",
                 "confirm": "删除使命",
                 "cancel": "取消",
                 "deleting": "正在删除…",
@@ -4243,7 +4249,7 @@
                     "cron-no-match": "本轮已运行（cron 已跳过）",
                     "tasks-filed": "已在该使命的 App Works 或 Repository Works 上录入任务。",
                     "no-tasks": "该使命的 App Works 或 Repository Works 上没有可录入的新内容。",
-                    "spawned-and-tasks-filed": "已生成新的创意，并在该使命的 App Works 或 Repository Works 上录入任务。"
+                    "spawned-and-tasks-filed": "已生成新的想法，并在该使命的 App Works 或 Repository Works 上录入任务。"
                 },
                 "runNowStatus": "立即运行：{status}"
             },
@@ -4287,8 +4293,8 @@
                 "appliesTo": "适用于以“改进”或“运营”关系附加的 Works。",
                 "noAppWork": "以“改进”或“运营”关系附加一个 App Work 或 Repository Work，才能在其上录入任务。",
                 "repoIsolationOff": "某个附加的 Repository Work 已关闭“任务隔离”，因此不会在其上录入任务。请在该 Work 的设置中开启“任务隔离”。",
-                "repoAgentCannotOpenPullRequests": "将在某个附加的 Repository Work 上运行任务的智能体没有提交和创建拉取请求的权限，因此不会在其上录入任务。请为此 Mission 的任务输出选择同时具备这两项权限的智能体，或为该 Work 的智能体授予这些权限。",
-                "repoAllowsAgentMerge": "某个附加的 Repository Work 的合并策略允许智能体合并自己的拉取请求，因此此 Mission 不会在其上录入任务。请在该 Work 上关闭由智能体合并，以便此 Mission 在其上录入任务。",
+                "repoAgentCannotOpenPullRequests": "将在某个附加的 Repository Work 上运行任务的智能体没有提交和创建拉取请求的权限，因此不会在其上录入任务。请为此使命的任务输出选择同时具备这两项权限的智能体，或为该 Work 的智能体授予这些权限。",
+                "repoAllowsAgentMerge": "某个附加的 Repository Work 的合并策略允许智能体合并自己的拉取请求，因此此使命不会在其上录入任务。请在该 Work 上关闭由智能体合并，以便此使命在其上录入任务。",
                 "tasksOnWorks": "附加的 Works 上的任务",
                 "nothingToFile": "没有可录入任务的附加 App Work 或 Repository Work。",
                 "tasksOnWorksEmpty": "尚未录入任何任务。",
@@ -4301,13 +4307,13 @@
                 "next": "下一页"
             },
             "team": {
-                "title": "团队和代理",
+                "title": "团队和智能体",
                 "loading": "加载中…",
                 "unavailable": "无法加载负责此使命的成员。",
-                "empty": "尚无团队负责此使命，也没有限定于此使命或其关联 Works 的代理。",
-                "teamNoAgents": "此团队中没有您可以查看的代理。",
-                "otherAgents": "其他代理",
-                "agents": "代理",
+                "empty": "尚无团队负责此使命，也没有限定于此使命或其关联 Works 的智能体。",
+                "teamNoAgents": "此团队中没有您可以查看的智能体。",
+                "otherAgents": "其他智能体",
+                "agents": "智能体",
                 "viaMission": "限定于此使命",
                 "viaWork": "负责 {name}",
                 "viaWorkUnnamed": "负责一个已关联的 Work",
@@ -4328,14 +4334,14 @@
             "subtitle": "平台为您起草的所有内容，以及您自己输入的一切。挑出值得构建的想法并构建它们。",
             "quickAdd": {
                 "label": "添加新想法",
-                "placeholder": "描述一个想法，例如“精选今年发布的最佳 AI 编程代理”",
+                "placeholder": "描述一个想法，例如“精选今年发布的最佳 AI 编程智能体”",
                 "submit": "添加",
                 "minLength": "描述至少需要 10 个字符。",
                 "uploading": "请等待附件上传完成后再开始聊天。",
                 "uploadFailed": "请先移除上传失败的附件，再开始聊天。",
                 "startInChat": "在聊天中开始",
                 "examples": {
-                    "aiCodingAgents": "例如“精选今年发布的最佳 AI 编程代理”",
+                    "aiCodingAgents": "例如“精选今年发布的最佳 AI 编程智能体”",
                     "fintechLanding": "例如“为我的金融科技初创公司打造的落地页，包含主视觉、定价和行动号召”",
                     "reactState": "例如“Awesome 列表：附带基准测试的最佳 React 状态管理库”",
                     "mcpDirectory": "例如“MCP 服务器目录：功能、语言、安装命令、源码仓库”",
@@ -4372,8 +4378,8 @@
                 "ideaCreateError": "无法添加想法，请重试。",
                 "ideaQueued": "构建已排队",
                 "ideaQueueError": "无法将构建加入队列，请重试。",
-                "ideaGone": "该创意已不可用。",
-                "ideaDismissError": "无法忽略该创意。"
+                "ideaGone": "该想法已不可用。",
+                "ideaDismissError": "无法忽略该想法。"
             },
             "empty": {
                 "title": "没有符合这些筛选条件的想法。",
@@ -4391,18 +4397,18 @@
             "newPage": {
                 "link": "手动创建",
                 "or": "或",
-                "title": "新建 Idea",
-                "subtitle": "撰写你自己的 Idea。描述你想创建的 Work — 之后即可将其加入构建队列。",
+                "title": "新建想法",
+                "subtitle": "撰写你自己的想法。描述你想创建的 Work — 之后即可将其加入构建队列。",
                 "nameLabel": "标题",
                 "namePlaceholder": "可选 — 留空则根据描述自动生成",
                 "descriptionLabel": "描述",
-                "descriptionPlaceholder": "描述这个 Idea 将要变成的 Work — 例如“一个精选的开源 AI 智能体框架目录，按框架类型和许可证组织。”",
+                "descriptionPlaceholder": "描述这个想法将要变成的 Work — 例如“一个精选的开源 AI 智能体框架目录，按框架类型和许可证组织。”",
                 "descriptionHint": "至少 10 个字符。",
                 "cancel": "取消",
-                "create": "创建 Idea",
+                "create": "创建想法",
                 "creating": "正在创建…",
                 "minLength": "描述至少需要 10 个字符。",
-                "error": "无法创建 Idea，请重试。"
+                "error": "无法创建想法，请重试。"
             },
             "linkedWorks": {
                 "title": "关联的 Works",
@@ -4652,7 +4658,7 @@
             "filters": {
                 "label": "按领域筛选更新",
                 "all": "全部",
-                "agents": "代理与使命",
+                "agents": "智能体与使命",
                 "decisions": "决策与安全",
                 "knowledge": "知识与 Memory",
                 "connections": "连接与计算机",
@@ -4712,7 +4718,7 @@
             "sections": {
                 "startHere": "从这里开始",
                 "runningTheLoop": "运转工作循环",
-                "yourAgents": "您的代理",
+                "yourAgents": "您的智能体",
                 "setupAndConnections": "设置与连接",
                 "moneyAndLimits": "费用与限额",
                 "whenSomethingGoesWrong": "出现问题时"
@@ -4730,7 +4736,7 @@
             }
         },
         "activity": {
-            "title": "活动日志",
+            "title": "活动",
             "subtitle": "跟踪您的 Works 中的所有操作",
             "viewToggle": {
                 "log": "日志",
@@ -4783,9 +4789,9 @@
                     "delegatedAccess": "委托访问",
                     "identityProviderConfigChanged": "已配置身份提供方",
                     "appChange": "应用变更",
-                    "agentCreated": "代理已创建",
-                    "agentArchived": "代理已归档",
-                    "agentDeleted": "代理已删除",
+                    "agentCreated": "智能体已创建",
+                    "agentArchived": "智能体已归档",
+                    "agentDeleted": "智能体已删除",
                     "taskBlockerRemoved": "任务阻塞已移除",
                     "taskRecurrenceFired": "已创建下一次重复",
                     "itemAdded": "项目已添加",
@@ -4849,15 +4855,15 @@
                     "memoryFolderDeleted": "Memory 文件夹已删除",
                     "memoryFolderSynced": "Memory 文件夹已同步",
                     "memoryFolderRenamed": "Memory 文件夹已重命名",
-                    "missionCreated": "Mission 已创建",
-                    "missionPaused": "Mission 已暂停",
-                    "missionResumed": "Mission 已恢复",
-                    "missionCompleted": "Mission 已完成",
-                    "missionFailed": "Mission 失败",
-                    "missionDeleted": "Mission 已删除",
-                    "missionTick": "Mission 轮次",
-                    "missionTickCapped": "Mission 轮次因上限暂缓",
-                    "missionNothingToFile": "Mission 无可录入内容",
+                    "missionCreated": "使命已创建",
+                    "missionPaused": "使命已暂停",
+                    "missionResumed": "使命已恢复",
+                    "missionCompleted": "使命已完成",
+                    "missionFailed": "使命失败",
+                    "missionDeleted": "使命已删除",
+                    "missionTick": "使命轮次",
+                    "missionTickCapped": "使命轮次因上限暂缓",
+                    "missionNothingToFile": "使命无可录入内容",
                     "goalLoopStarted": "目标已开始",
                     "goalLoopPaused": "目标已暂停",
                     "goalLoopResumed": "目标已恢复",
@@ -4876,37 +4882,37 @@
                     "ideaFailed": "想法构建失败",
                     "ideaRebuildStarted": "想法重新构建已开始",
                     "ideaDeleted": "想法已删除",
-                    "agentPaused": "代理已暂停",
-                    "agentResumed": "代理已恢复",
-                    "agentUnarchived": "代理已取消归档",
+                    "agentPaused": "智能体已暂停",
+                    "agentResumed": "智能体已恢复",
+                    "agentUnarchived": "智能体已取消归档",
                     "agentHeartbeatStarted": "心跳运行已开始",
                     "agentHeartbeatCompleted": "心跳运行已完成",
                     "agentHeartbeatFailed": "心跳运行失败",
-                    "agentRunStarted": "代理运行已开始",
-                    "agentRunCompleted": "代理运行已完成",
-                    "agentRunFailed": "代理运行失败",
-                    "agentRunCancelled": "代理运行已取消",
-                    "agentRunTriggered": "代理运行已请求",
-                    "agentTaskAssigned": "任务已分配给代理",
-                    "agentFileEdited": "代理已编辑文件",
-                    "agentFileReverted": "代理的文件编辑已还原",
-                    "agentFileEditFailed": "代理文件编辑失败",
-                    "agentBudgetExceeded": "代理预算已用尽",
-                    "agentExported": "代理已导出",
-                    "agentImported": "代理已导入",
-                    "agentBlockedOnCredential": "代理正在等待凭据",
-                    "agentRunHeld": "代理运行已暂缓",
-                    "agentRunsReleased": "代理运行已放行",
+                    "agentRunStarted": "智能体运行已开始",
+                    "agentRunCompleted": "智能体运行已完成",
+                    "agentRunFailed": "智能体运行失败",
+                    "agentRunCancelled": "智能体运行已取消",
+                    "agentRunTriggered": "智能体运行已请求",
+                    "agentTaskAssigned": "任务已分配给智能体",
+                    "agentFileEdited": "智能体已编辑文件",
+                    "agentFileReverted": "智能体的文件编辑已还原",
+                    "agentFileEditFailed": "智能体文件编辑失败",
+                    "agentBudgetExceeded": "智能体预算已用尽",
+                    "agentExported": "智能体已导出",
+                    "agentImported": "智能体已导入",
+                    "agentBlockedOnCredential": "智能体正在等待凭据",
+                    "agentRunHeld": "智能体运行已暂缓",
+                    "agentRunsReleased": "智能体运行已放行",
                     "agentCollaboratorEnabled": "协作者已启用",
                     "agentCollaboratorDisabled": "协作者已禁用",
                     "agentCollaboratorRemoved": "协作者已移除",
-                    "agentComputerControlled": "代理已使用计算机",
+                    "agentComputerControlled": "智能体已使用计算机",
                     "environmentCreated": "环境已创建",
                     "environmentUpdated": "环境已更新",
                     "environmentPublished": "环境已发布",
                     "environmentDeleted": "环境已删除",
                     "skillInstalled": "技能已安装",
-                    "skillAttachedToAgent": "技能已授予代理",
+                    "skillAttachedToAgent": "技能已授予智能体",
                     "skillInvoked": "技能已使用",
                     "skillFileEdited": "技能文件已编辑",
                     "skillEnabled": "技能已启用",
@@ -4915,8 +4921,8 @@
                     "repoConnectionUpdated": "仓库连接已更新",
                     "repoConnectionDeleted": "仓库已断开连接",
                     "repoConnectionImported": "仓库连接已导入",
-                    "repoAttachedToAgent": "仓库已授予代理",
-                    "repoDetachedFromAgent": "仓库已从代理移除",
+                    "repoAttachedToAgent": "仓库已授予智能体",
+                    "repoDetachedFromAgent": "仓库已从智能体移除",
                     "taskCreated": "任务已创建",
                     "taskUpdated": "任务已更新",
                     "taskDeleted": "任务已删除",
@@ -5054,7 +5060,7 @@
         },
         "feed": {
             "title": "实时动态",
-            "subtitle": "实时显示您的代理正在做的一切。",
+            "subtitle": "实时显示您的智能体正在做的一切。",
             "refreshNote": "每 10 秒刷新一次",
             "listLabel": "实时动态条目",
             "loadOlder": "加载更早的条目",
@@ -5062,24 +5068,24 @@
             "loadOlderFailed": "无法加载更早的活动。",
             "retryOlder": "重试",
             "filters": {
-                "agentsLabel": "代理：",
+                "agentsLabel": "智能体：",
                 "kindsLabel": "类型：",
                 "allAgents": "全部",
                 "moreAgents": "还有 +{count} 个",
                 "onlyFailed": "仅失败",
                 "failedInView": "已加载{count, plural, other { # 条失败记录}}",
                 "clearFilters": "清除筛选",
-                "agentLimit": "最多可同时关注 20 个代理。取消选择一个即可添加另一个。",
-                "agentsGroup": "按代理筛选",
+                "agentLimit": "最多可同时关注 20 个智能体。取消选择一个即可添加另一个。",
+                "agentsGroup": "按智能体筛选",
                 "kindsGroup": "按类型筛选"
             },
             "agentPicker": {
-                "title": "关注代理",
-                "search": "搜索代理",
+                "title": "关注智能体",
+                "search": "搜索智能体",
                 "selectedCount": "已选择 {selected} 个（最多 20 个）",
                 "clearAll": "清除全部选择",
                 "done": "完成",
-                "noMatches": "没有与搜索匹配的代理。",
+                "noMatches": "没有与搜索匹配的智能体。",
                 "entryCount": "{count, plural, other {# 条}}"
             },
             "kinds": {
@@ -5091,18 +5097,18 @@
             },
             "actors": {
                 "you": "您",
-                "unknownAgent": "已删除的代理",
+                "unknownAgent": "已删除的智能体",
                 "external": "外部来源",
                 "system": "Ever Works"
             },
             "empty": {
                 "title": "还没有发生任何事",
-                "body": "当您的代理接手工作、完成运行、发布文档或需要您做出决定时，都会实时显示在这里。",
-                "createAgent": "创建代理",
+                "body": "当您的智能体接手工作、完成运行、发布文档或需要您做出决定时，都会实时显示在这里。",
+                "createAgent": "创建智能体",
                 "startMission": "开始一个使命"
             },
             "emptyFiltered": {
-                "title": "您选择的代理没有活动",
+                "title": "您选择的智能体没有活动",
                 "titleGeneric": "没有符合这些筛选条件的内容",
                 "body": "最近 90 天内没有匹配的内容。新活动发生时仍会显示在这里。"
             },
@@ -5142,8 +5148,8 @@
                 "agentPaused": "<b>{actor}</b> 已被暂停",
                 "agentResumed": "<b>{actor}</b> 已被恢复",
                 "agentBudgetExceeded": "<b>{actor}</b> 已达到预算上限",
-                "agentFileEdited": "<b>{actor}</b> 编辑了{hasSubject, select, yes {代理文件“{subject}”} other {一个代理文件}}",
-                "agentFileEditRejected": "<b>{actor}</b> 无法保存{hasSubject, select, yes {代理文件“{subject}”} other {一个代理文件}}，因为它已在别处被更改",
+                "agentFileEdited": "<b>{actor}</b> 编辑了{hasSubject, select, yes {智能体文件“{subject}”} other {一个智能体文件}}",
+                "agentFileEditRejected": "<b>{actor}</b> 无法保存{hasSubject, select, yes {智能体文件“{subject}”} other {一个智能体文件}}，因为它已在别处被更改",
                 "agentTaskAssigned": "<b>{actor}</b> 被分配了一项任务",
                 "missionCreated": "<b>{actor}</b> 创建了{hasSubject, select, yes {使命“{subject}”} other {一个使命}}",
                 "missionCompleted": "<b>{actor}</b> 完成了{hasSubject, select, yes {使命“{subject}”} other {一个使命}}",
@@ -5172,7 +5178,7 @@
                 "ideaFailed": "<b>{actor}</b> 未能构建一个想法",
                 "skillInvoked": "<b>{actor}</b> 使用了{hasSubject, select, yes {技能“{subject}”} other {一项技能}}",
                 "skillInstalled": "<b>{actor}</b> 安装了一项技能",
-                "skillAttachedToAgent": "<b>{actor}</b> 为一个代理授予了一项技能",
+                "skillAttachedToAgent": "<b>{actor}</b> 为一个智能体授予了一项技能",
                 "inboxItemCreated": "<b>{actor}</b> 需要您做出决定",
                 "inboxItemAnswered": "<b>{actor}</b> 答复了一项决策",
                 "kbDocumentCreated": "<b>{actor}</b> 向知识库添加了{hasSubject, select, yes {“{subject}”} other {一个文档}}",
@@ -5274,7 +5280,7 @@
                 "environments": "环境",
                 "connections": "连接",
                 "repositories": "仓库",
-                "agentPlugins": "代理插件",
+                "agentPlugins": "智能体插件",
                 "everPlatform": "Ever Platform"
             },
             "appLauncher": {
@@ -5424,6 +5430,20 @@
                     "goalError": "将构建请求加入队列失败",
                     "goalCanceled": "Work 智能体构建请求已取消",
                     "cancelError": "取消构建请求失败"
+                },
+                "statuses": {
+                    "pending": "待处理",
+                    "queued": "排队中",
+                    "planning": "规划中",
+                    "researching": "研究中",
+                    "generating": "生成中",
+                    "writing": "撰写中",
+                    "running": "运行中",
+                    "waiting-for-approval": "待批准",
+                    "completed": "已完成",
+                    "canceled": "已取消",
+                    "rejected": "已拒绝",
+                    "failed": "失败"
                 }
             },
             "data": {
@@ -5434,7 +5454,7 @@
                 "sections": {
                     "alsoExport": "同时导出",
                     "alsoSync": "同时同步",
-                    "agents": "代理",
+                    "agents": "智能体",
                     "skills": "技能及其绑定",
                     "tasks": "任务",
                     "taskChat": "任务聊天记录",
@@ -5484,8 +5504,8 @@
                     "worksUpdated": "Works 已更新",
                     "worksSkipped": "Works 已跳过",
                     "pluginsImported": "插件已导入",
-                    "agentsImported": "代理已导入",
-                    "agentsSkipped": "代理已跳过",
+                    "agentsImported": "智能体已导入",
+                    "agentsSkipped": "智能体已跳过",
                     "skillsImported": "技能已导入",
                     "skillsSkipped": "技能已跳过",
                     "tasksImported": "任务已导入",
@@ -6095,7 +6115,7 @@
             },
             "usage": {
                 "title": "用量与积分",
-                "subtitle": "查看您的积分和支出的去向：按天、模型、代理和 Work 细分。",
+                "subtitle": "查看您的积分和支出的去向：按天、模型、智能体和 Work 细分。",
                 "loadError": "部分用量数据无法加载。请刷新页面重试。",
                 "tiles": {
                     "balance": "积分余额",
@@ -6104,7 +6124,7 @@
                     "spend": "当月支出",
                     "tasksCompleted": "已完成任务",
                     "worksActive": "活跃 Work",
-                    "agentRuns": "代理运行次数",
+                    "agentRuns": "智能体运行次数",
                     "periodNote": "显示时段：{period}",
                     "expired": "已过期积分",
                     "pricingNote": "{perDollar} 积分 = $1 的平台计费用量。",
@@ -6113,7 +6133,7 @@
                 "charts": {
                     "byDay": "每日用量",
                     "byModel": "按模型统计的用量",
-                    "byAgent": "按代理统计的用量",
+                    "byAgent": "按智能体统计的用量",
                     "byWork": "按 Work 统计的用量",
                     "range7d": "7 天",
                     "range30d": "30 天",
@@ -6160,7 +6180,7 @@
                     "capabilities": "能力",
                     "lastSeen": "最后在线",
                     "load": "负载",
-                    "cliVersion": "代理 CLI",
+                    "cliVersion": "智能体 CLI",
                     "diskFree": "可用磁盘空间",
                     "cliNotInstalled": "未安装",
                     "billingIdentity": "计费账户",
@@ -6362,7 +6382,7 @@
                     "outcomeText": "{text}",
                     "summaryTask": "任务 {id}",
                     "summaryRun": "运行 {id}",
-                    "summaryAgent": "代理 {id}"
+                    "summaryAgent": "智能体 {id}"
                 },
                 "costCeiling": {
                     "title": "每日费用上限",
@@ -6383,6 +6403,7 @@
                     "saved": "Fleet 费用上限已保存",
                     "cleared": "Fleet 费用上限已清除",
                     "invalid": "请输入不超过 100000 的正美元金额，或将此字段留空",
+                    "whichAmount": "您指的是哪个金额？",
                     "nodeTitle": "此节点的每日费用上限",
                     "nodeHint": "此节点每个 UTC 日可上报的模型支出，单位为 USD。超过后，当天剩余时间内此节点会被排空；UTC 午夜过后，除非是您自己禁用的，否则它会自动恢复服务。留空则沿用部署默认值。如果节点的 CLI 不上报价格（Codex），为其设置上限会按失败关闭处理：第一次完成就会将其排空。",
                     "nodeInherit": "沿用部署默认值",
@@ -6392,7 +6413,7 @@
                 },
                 "killSwitch": {
                     "stoppedTitle": "平台已停止",
-                    "stoppedBody": "运维人员已设置全局停止标志。在其被清除之前，不会调度、路由新的代理运行，也不会将其分配给您的节点。已在运行的工作会继续并持续上报。",
+                    "stoppedBody": "运维人员已设置全局停止标志。在其被清除之前，不会调度、路由新的智能体运行，也不会将其分配给您的节点。已在运行的工作会继续并持续上报。",
                     "reason": "原因：{reason}",
                     "since": "自 {since} 起",
                     "unverifiedTitle": "无法读取停止标志，调度正在拒绝新工作",
@@ -6415,9 +6436,9 @@
                     },
                     "cancelInFlight": {
                         "button": "取消进行中的工作",
-                        "hint": "中止当前正在运行的 Fleet 作业，并取消其背后的代理运行。这是一个单独的显式步骤，排空不会执行此操作。",
+                        "hint": "中止当前正在运行的 Fleet 作业，并取消其背后的智能体运行。这是一个单独的显式步骤，排空不会执行此操作。",
                         "confirmTitle": "要取消进行中的工作吗？",
-                        "confirmBody": "此操作会中止正在运行的工作：您拥有的每个已分配或正在运行的 Fleet 作业都会被取消，其背后的代理运行也会被标记为已取消。节点会在下一次心跳时得知，因此即将完成的作业仍可能上报结果。",
+                        "confirmBody": "此操作会中止正在运行的工作：您拥有的每个已分配或正在运行的 Fleet 作业都会被取消，其背后的智能体运行也会被标记为已取消。节点会在下一次心跳时得知，因此即将完成的作业仍可能上报结果。",
                         "includeQueued": "同时取消尚未开始的排队作业",
                         "confirm": "取消进行中的工作",
                         "cancel": "继续运行",
@@ -6438,7 +6459,7 @@
                 "modelThrottles": {
                     "title": "模型使用限额",
                     "entry": "{cli}：{window}，直到 {until}",
-                    "hint": "此 CLI 的代理工作会在这里等待直到重置（固定的代理会等待，未固定的工作会在其他节点上运行）；其他工作仍会运行。",
+                    "hint": "此 CLI 的智能体工作会在这里等待直到重置（固定的智能体会等待，未固定的工作会在其他节点上运行）；其他工作仍会运行。",
                     "windows": {
                         "weekly": "每周限额",
                         "session": "5 小时限额",
@@ -6641,7 +6662,7 @@
             },
             "digest": {
                 "title": "摘要",
-                "subtitle": "按您选择的频率定期发送的活动简报：代理运行、任务变动、拉取请求、已连接来源的事件以及目标进展。个人摘要和组织摘要是相互独立的设置，开启其中一个不会改变另一个。",
+                "subtitle": "按您选择的频率定期发送的活动简报：智能体运行、任务变动、拉取请求、已连接来源的事件以及目标进展。个人摘要和组织摘要是相互独立的设置，开启其中一个不会改变另一个。",
                 "scopes": {
                     "personal": "个人",
                     "organization": "组织"
@@ -6677,8 +6698,8 @@
             },
             "environments": {
                 "title": "环境",
-                "subtitle": "可分配给代理的具名、可复用运行时环境，包含软件包和网络设置。",
-                "empty": "还没有环境。创建一个环境，定义代理运行时使用的软件包和网络。",
+                "subtitle": "可分配给智能体的具名、可复用运行时环境，包含软件包和网络设置。",
+                "empty": "还没有环境。创建一个环境，定义智能体运行时使用的软件包和网络。",
                 "editor": {
                     "createTitle": "新建环境",
                     "editTitle": "编辑环境"
@@ -6705,7 +6726,7 @@
                     "name": "名称",
                     "description": "描述",
                     "availableInAllProjects": "在所有项目中可用",
-                    "availableInAllProjectsHelper": "在所有为代理分配环境的地方提供此环境。",
+                    "availableInAllProjectsHelper": "在所有为智能体分配环境的地方提供此环境。",
                     "pipPackages": "Python 软件包（pip）",
                     "pipPackagesHelper": "每行一个 pip 需求说明符，例如 pandas>=2.0,<3.0（说明符本身可能包含逗号）。",
                     "npmPackages": "Node 软件包（npm）",
@@ -6734,16 +6755,16 @@
                 },
                 "delete": {
                     "title": "删除环境",
-                    "description": "要删除 \"{name}\" 吗？必须先取消所有代理对它的分配：只要仍有代理在使用它，就无法删除。",
+                    "description": "要删除 \"{name}\" 吗？必须先取消所有智能体对它的分配：只要仍有智能体在使用它，就无法删除。",
                     "cancel": "取消",
                     "confirm": "删除"
                 }
             },
             "connections": {
                 "title": "连接",
-                "subtitle": "代理可以作为工具使用的外部 MCP 服务器。认证标头的值会被加密，且不会再次显示。",
+                "subtitle": "智能体可以作为工具使用的外部 MCP 服务器。认证标头的值会被加密，且不会再次显示。",
                 "addConnection": "添加连接",
-                "empty": "还没有连接。添加 MCP 服务器 URL，即可为代理提供外部工具。",
+                "empty": "还没有连接。添加 MCP 服务器 URL，即可为智能体提供外部工具。",
                 "authHeaders": "认证标头",
                 "lastConnected": "已于 {date} 连接",
                 "test": "测试",
@@ -6790,11 +6811,11 @@
             },
             "repositories": {
                 "title": "仓库",
-                "subtitle": "一个全局仓库注册表，可向您的代理授予其中仓库的访问权限，独立于 Works。",
+                "subtitle": "一个全局仓库注册表，可向您的智能体授予其中仓库的访问权限，独立于 Works。",
                 "addRepo": "添加仓库",
                 "editRepo": "编辑 {name}",
                 "emptyTitle": "暂无仓库",
-                "emptyDescription": "手动添加仓库，或从 GitHub App 安装中导入仓库，即可将其关联到您的代理。",
+                "emptyDescription": "手动添加仓库，或从 GitHub App 安装中导入仓库，即可将其关联到您的智能体。",
                 "columns": {
                     "name": "名称",
                     "url": "URL",
@@ -6855,7 +6876,7 @@
                 },
                 "agentCard": {
                     "title": "仓库",
-                    "subtitle": "授予此代理访问您注册表中仓库的权限。",
+                    "subtitle": "授予此智能体访问您注册表中仓库的权限。",
                     "fleetHint": "已关联的仓库会在 Fleet 运行时挂载到任务仓库旁边，发生更改时会各自生成拉取请求。",
                     "empty": "您的注册表中还没有仓库。",
                     "manageLink": "管理仓库",
@@ -6864,7 +6885,7 @@
             },
             "costs": {
                 "title": "费用",
-                "subtitle": "所选时段内的 AI 总支出及其去向：按天、代理、模型和运行细分。",
+                "subtitle": "所选时段内的 AI 总支出及其去向：按天、智能体、模型和运行细分。",
                 "loadError": "部分费用数据无法加载。请刷新页面重试。",
                 "loading": "加载中…",
                 "empty": "此时段内没有支出。",
@@ -6875,30 +6896,30 @@
                 },
                 "tiles": {
                     "total": "总支出",
-                    "runs": "代理运行次数",
+                    "runs": "智能体运行次数",
                     "avgPerRun": "每次运行平均费用"
                 },
                 "panels": {
-                    "daily": "每日支出（按代理）",
-                    "byAgent": "按代理",
+                    "daily": "每日支出（按智能体）",
+                    "byAgent": "按智能体",
                     "byModel": "按模型",
                     "topRuns": "费用最高的运行"
                 },
                 "series": {
-                    "other": "其他代理",
+                    "other": "其他智能体",
                     "unattributed": "未归属",
-                    "unknownAgent": "已删除的代理",
+                    "unknownAgent": "已删除的智能体",
                     "noModel": "无模型"
                 },
                 "byAgent": {
-                    "colAgent": "代理",
+                    "colAgent": "智能体",
                     "colCost": "费用",
                     "colRuns": "运行次数",
                     "colAvg": "平均 / 次"
                 },
                 "topRuns": {
                     "colCost": "费用",
-                    "colAgent": "代理",
+                    "colAgent": "智能体",
                     "colTask": "任务",
                     "colModel": "模型",
                     "colStarted": "开始时间",
@@ -6921,9 +6942,9 @@
                 }
             },
             "agentPlugins": {
-                "title": "代理插件",
+                "title": "智能体插件",
                 "description": "采用开放 Agent Plugins 格式的软件包为此工作区提供技能和 MCP 服务器。它们可在任何支持该标准的客户端中使用。",
-                "disabled": "此部署已关闭代理插件支持。运维人员可通过设置以下项启用：",
+                "disabled": "此部署已关闭智能体插件支持。运维人员可通过设置以下项启用：",
                 "loadFailed": "无法加载已安装的软件包。这是连接问题，并不表示未安装任何内容。",
                 "scanning": "正在扫描 {roots}",
                 "searchPlaceholder": "搜索软件包和技能",
@@ -7081,7 +7102,7 @@
                     "members": "成员",
                     "membersOf": "{used, number} / {covered, number} 名成员",
                     "membersOnly": "{used, plural, other {# 名成员}}",
-                    "membersCounted": "工作区中的人员和活跃代理",
+                    "membersCounted": "工作区中的人员和活跃智能体",
                     "addMembers": "添加成员",
                     "seeLicences": "查看许可证",
                     "open": "打开",
@@ -7185,7 +7206,7 @@
                 "title": "Ever Platform",
                 "statistics": {
                     "title": "匿名使用统计",
-                    "description": "此安装每天可以向 Ever Platform 发送一份经过签名的小型报告，其中包含计数（例如 Work、代理和部署的数量）、已开启的功能、版本以及安装方式。报告中绝不包含任何可识别个人或组织的信息。",
+                    "description": "此安装每天可以向 Ever Platform 发送一份经过签名的小型报告，其中包含计数（例如 Work、智能体和部署的数量）、已开启的功能、版本以及安装方式。报告中绝不包含任何可识别个人或组织的信息。",
                     "unavailable": "目前无法读取匿名使用统计的状态。",
                     "memberOn": "此安装已开启匿名使用统计。",
                     "memberOff": "此安装已关闭匿名使用统计。",
@@ -7332,7 +7353,7 @@
                     },
                     "appSync": {
                         "title": "Ever Platform 上的应用",
-                        "description": "对于在 app.ever.co 中启用此功能的组织，其 Work 的名称、类型、状态以及部署位置会列在那里的“应用”页面上。Work 内容、仓库、代理、预算和机密绝不会被发送。",
+                        "description": "对于在 app.ever.co 中启用此功能的组织，其 Work 的名称、类型、状态以及部署位置会列在那里的“应用”页面上。Work 内容、仓库、智能体、预算和机密绝不会被发送。",
                         "linksEnabled": "已启用的组织",
                         "pending": "等待发送的 Work",
                         "failed": "被拒绝的 Work",
@@ -7473,7 +7494,7 @@
             "monthSpend": "本月支出",
             "fromLastMonth": "上月",
             "teams": "团队",
-            "agents": "代理",
+            "agents": "智能体",
             "agentsActive": "{count} 个有效",
             "tasksInFlight": "进行中的任务",
             "tasksBlocked": "{count} 个受阻",
@@ -7483,7 +7504,7 @@
             "title": "需要关注",
             "kinds": {
                 "agentError": {
-                    "title": "代理 “{name}” 出错",
+                    "title": "智能体 “{name}” 出错",
                     "subtitle": "多次失败后已自动暂停"
                 },
                 "scheduleFailed": {
@@ -7604,7 +7625,7 @@
                 "pause": "暂停",
                 "resume": "恢复",
                 "dialogTitle": "暂停 {name}",
-                "dialogDescription": "已在运行的内容会继续完成。在您恢复之前，此 Work 不会启动任何新内容（计划更新、同步、检查、其任务的代理运行）。",
+                "dialogDescription": "已在运行的内容会继续完成。在您恢复之前，此 Work 不会启动任何新内容（计划更新、同步、检查、其任务的智能体运行）。",
                 "reasonLabel": "备注（可选）",
                 "reasonPlaceholder": "暂停的原因",
                 "cancel": "取消",
@@ -7643,7 +7664,7 @@
                     "blueprintSpec": "无需预配：此应用的规范来自其 Blueprint。",
                     "autoProvisionOff": "未开始：创建此 App Work 时关闭了自动预配。",
                     "awaitingOwner": "正在等待 Work 所有者启动。",
-                    "queued": "排队中：正在等待其代理启动。",
+                    "queued": "排队中：正在等待其智能体启动。",
                     "running": "预配正在运行。",
                     "inReview": "包含应用规范的拉取请求已可供审查。",
                     "blocked": "预配受阻，需要您在任务中提供输入。",
@@ -7670,7 +7691,7 @@
                 "banner": {
                     "upstreamBroke": "上一次上游同步导致此应用的冒烟测试失败。一个重新预配任务正在查看上游发生了哪些变化。"
                 },
-                "awaitingOwnerNote": "启动后会使用所有者的凭据运行所有者的代理，因此只有所有者可以在任务上点击“运行”。",
+                "awaitingOwnerNote": "启动后会使用所有者的凭据运行所有者的智能体，因此只有所有者可以在任务上点击“运行”。",
                 "openTask": "打开任务 {slug}",
                 "openPullRequest": "打开拉取请求",
                 "actions": {
@@ -7683,7 +7704,7 @@
                     "back": "返回",
                     "start": {
                         "title": "要预配此 App Work 吗？",
-                        "description": "代理会检查仓库，并创建一个只写入 .works/works.yml 和 .works/overlay/ 的拉取请求。仓库中的其他内容不会更改，没有您的参与，也不会合并任何内容。",
+                        "description": "智能体会检查仓库，并创建一个只写入 .works/works.yml 和 .works/overlay/ 的拉取请求。仓库中的其他内容不会更改，没有您的参与，也不会合并任何内容。",
                         "confirm": "预配"
                     },
                     "restart": {
@@ -7724,33 +7745,33 @@
                 }
             },
             "agentsDropdown": {
-                "trigger": "代理",
-                "heading": "此 Work 的代理",
-                "emptyTitle": "还没有代理",
-                "emptySubtitle": "创建一个代理来自动化此 Work。",
-                "pause": "暂停代理",
-                "activate": "激活代理",
-                "pausedToast": "代理已暂停",
-                "activatedToast": "代理已激活",
+                "trigger": "智能体",
+                "heading": "此 Work 的智能体",
+                "emptyTitle": "还没有智能体",
+                "emptySubtitle": "创建一个智能体来自动化此 Work。",
+                "pause": "暂停智能体",
+                "activate": "激活智能体",
+                "pausedToast": "智能体已暂停",
+                "activatedToast": "智能体已激活",
                 "statusUpdateFailed": "无法更新状态",
-                "newAgent": "新代理",
+                "newAgent": "新智能体",
                 "moreAgents": "还有 {count} 个",
-                "assignExisting": "分配现有代理",
-                "assignTitle": "为此 Work 分配代理",
-                "assignSubtitle": "将你已有的代理分配到此 Work，而不是再创建一个。",
-                "assignSearchPlaceholder": "搜索代理…",
-                "assignLoading": "正在加载代理…",
-                "assignNoneAvailable": "没有其他可分配的代理。",
-                "assignNoMatches": "没有与该搜索匹配的代理。",
-                "assignLoadFailed": "无法加载代理",
+                "assignExisting": "分配现有智能体",
+                "assignTitle": "为此 Work 分配智能体",
+                "assignSubtitle": "将你已有的智能体分配到此 Work，而不是再创建一个。",
+                "assignSearchPlaceholder": "搜索智能体…",
+                "assignLoading": "正在加载智能体…",
+                "assignNoneAvailable": "没有其他可分配的智能体。",
+                "assignNoMatches": "没有与该搜索匹配的智能体。",
+                "assignLoadFailed": "无法加载智能体",
                 "assignedToast": "已将 {name} 分配到此 Work",
-                "assignFailed": "无法分配代理",
+                "assignFailed": "无法分配智能体",
                 "assignCancel": "取消",
                 "assignedLabel": "已分配",
                 "assignedHint": "已分配到此 Work — 并非在此创建",
                 "unassign": "从此 Work 中移除",
                 "unassignedToast": "已将 {name} 从此 Work 中移除",
-                "unassignFailed": "无法移除代理"
+                "unassignFailed": "无法移除智能体"
             },
             "failedToGenerateItems": "生成项目失败。请重试。",
             "generationCompleted": "生成成功完成",
@@ -7791,7 +7812,7 @@
                     "generator": "生成 Work，一次性或按计划",
                     "deploy": "部署 Work",
                     "tasks": "此 Work 的任务",
-                    "pullRequests": "此 Work 各仓库中打开的拉取请求，附带代理的审查",
+                    "pullRequests": "此 Work 各仓库中打开的拉取请求，附带智能体的审查",
                     "builds": "从您的仓库构建的容器镜像"
                 },
                 "tasks": "任务",
@@ -8255,7 +8276,7 @@
                 "repoHelp": {
                     "data": {
                         "title": "数据仓库",
-                        "body": "您 Work 的唯一可信来源。它保存着平台为您维护的元数据和内容——对于目录型 Work，就是全部项目、类别和标签；对于其他类型的 Work，则是页面背后的结构化内容。代理会先写入这里，其余的一切都由它生成。它很少变动，可以放心手动编辑。"
+                        "body": "您 Work 的唯一可信来源。它保存着平台为您维护的元数据和内容——对于目录型 Work，就是全部项目、类别和标签；对于其他类型的 Work，则是页面背后的结构化内容。智能体会先写入这里，其余的一切都由它生成。它很少变动，可以放心手动编辑。"
                     },
                     "provider": {
                         "title": "{provider} 仓库",
@@ -9108,7 +9129,7 @@
                         "domains": "域名",
                         "smoke": "冒烟测试",
                         "checks": "检查",
-                        "agents": "代理",
+                        "agents": "智能体",
                         "upstream": "上游"
                     },
                     "issues": {
@@ -9675,7 +9696,7 @@
                     "title": "任务隔离",
                     "subtitle": "让每个隔离的任务在自己的分支上运行，而不是在 Work 的主线上运行。",
                     "enableLabel": "在工作树分支中隔离任务",
-                    "enableDescription": "关闭时，代理直接在 Work 的仓库中工作。开启时，每个任务都会获得一个从基础分支派生的独立分支。",
+                    "enableDescription": "关闭时，智能体直接在 Work 的仓库中工作。开启时，每个任务都会获得一个从基础分支派生的独立分支。",
                     "baseBranchLabel": "基础分支",
                     "baseBranchDescription": "任务分支从此分支派生。留空则使用仓库的默认分支。",
                     "baseBranchPlaceholder": "仓库默认分支",
@@ -9690,14 +9711,14 @@
                     "saveFailed": "更新任务隔离设置失败"
                 },
                 "defaultAgent": {
-                    "title": "默认代理",
-                    "subtitle": "没有人选择代理时，由它运行此 Work 的新任务：运行、Mission 的任务、目标的首次迭代以及应用更改都会优先尝试它。",
-                    "label": "默认代理",
-                    "description": "适用于服务多个 Work 的代理。未设置默认代理时，由该 Work 唯一的代理运行其任务。之后归档的代理会被跳过。",
-                    "none": "无默认代理（使用该 Work 唯一的代理）",
-                    "ownerOnly": "只有 Work 的所有者可以更改默认代理。它会运行所有者的任务。",
-                    "saved": "默认代理已更新",
-                    "saveFailed": "更新默认代理失败"
+                    "title": "默认智能体",
+                    "subtitle": "没有人选择智能体时，由它运行此 Work 的新任务：运行、使命的任务、目标的首次迭代以及应用更改都会优先尝试它。",
+                    "label": "默认智能体",
+                    "description": "适用于服务多个 Work 的智能体。未设置默认智能体时，由该 Work 唯一的智能体运行其任务。之后归档的智能体会被跳过。",
+                    "none": "无默认智能体（使用该 Work 唯一的智能体）",
+                    "ownerOnly": "只有 Work 的所有者可以更改默认智能体。它会运行所有者的任务。",
+                    "saved": "默认智能体已更新",
+                    "saveFailed": "更新默认智能体失败"
                 },
                 "workSi": {
                     "title": "托管 Work SI",
@@ -9787,7 +9808,7 @@
                     "discoverable": "启用 Work SI 聊天期间，任何人都可以通过公开目录订阅源列出这些条目。",
                     "pipeline": "生成流水线",
                     "standard": "标准 · 一次尝试",
-                    "agent": "代理 · 允许一次修正",
+                    "agent": "智能体 · 允许一次修正",
                     "decisionError": "无法记录审核结果。请检查您的访问权限和当前版本。",
                     "rejectDraft": "拒绝草稿",
                     "rejected": "草稿已拒绝。未添加任何条目。",
@@ -9854,7 +9875,7 @@
                 },
                 "qualityGates": {
                     "title": "质量门禁",
-                    "subtitle": "此 Work 下由代理执行的任务在创建拉取请求前必须通过的默认验收检查。",
+                    "subtitle": "此 Work 下由智能体执行的任务在创建拉取请求前必须通过的默认验收检查。",
                     "saved": "质量门禁设置已保存",
                     "saveFailed": "保存质量门禁设置失败",
                     "policyLabel": "检查策略",
@@ -10670,7 +10691,7 @@
                 "openExternal": "在 Git 提供商处打开拉取请求 #{number}",
                 "empty": {
                     "title": "没有打开的拉取请求",
-                    "body": "在此 Work 的仓库中创建的拉取请求会显示在这里，并附带代理的审查。"
+                    "body": "在此 Work 的仓库中创建的拉取请求会显示在这里，并附带智能体的审查。"
                 },
                 "roles": {
                     "work": "主仓库",
@@ -10689,9 +10710,9 @@
                 "detail": {
                     "loading": "正在加载差异…",
                     "refresh": "刷新",
-                    "requestReview": "请求代理审查",
-                    "reviews": "代理审查",
-                    "noReviews": "此拉取请求尚无代理审查记录。",
+                    "requestReview": "请求智能体审查",
+                    "reviews": "智能体审查",
+                    "noReviews": "此拉取请求尚无智能体审查记录。",
                     "fileNotes": "{count} 条文件备注",
                     "notPosted": "未发布到拉取请求",
                     "diff": "差异",
@@ -10702,7 +10723,7 @@
                 "errors": {
                     "list": "加载拉取请求失败",
                     "diff": "加载差异失败",
-                    "review": "运行代理审查失败"
+                    "review": "运行智能体审查失败"
                 }
             },
             "externalEvents": {
@@ -10805,7 +10826,7 @@
             "appChange": {
                 "button": "请求更改",
                 "title": "请求更改此应用",
-                "description": "请用您自己的话描述更改。代理会在分支上进行更改，并创建一个拉取请求供您审查；在该拉取请求合并之前，任何内容都不会影响正在运行的应用。",
+                "description": "请用您自己的话描述更改。智能体会在分支上进行更改，并创建一个拉取请求供您审查；在该拉取请求合并之前，任何内容都不会影响正在运行的应用。",
                 "label": "需要更改什么？",
                 "placeholder": "例如：在设置页面添加深色模式开关。",
                 "counter": "{count} / {max} 个字符",
@@ -10817,10 +10838,10 @@
                 "awaitingOwner": "它已提交给此 App Work 的所有者，由其决定何时开始。",
                 "cloudPushOff": "只有在您的某台计算机上的运行才能发布此更改；云端运行只会将其保留在自身环境中。",
                 "errors": {
-                    "agentRequired": "尚未设置可更改此 App Work 的代理。请创建一个（例如使用 App Engineer 模板）或分配一个，然后重试。",
+                    "agentRequired": "尚未设置可更改此 App Work 的智能体。请创建一个（例如使用 App Engineer 模板）或分配一个，然后重试。",
                     "switchOff": "运营方已暂停对应用的更改。您的任务和历史记录均已保留；请稍后重试。",
                     "appSpecMissing": "此 App Work 尚无应用规范。请合并其设置拉取请求，然后重试。",
-                    "agentNotEligible": "该代理无法更改 App Work。",
+                    "agentNotEligible": "该智能体无法更改 App Work。",
                     "notAppWork": "此 Work 不是 App Work。",
                     "invalid": "请用 1 到 4,000 个字符描述更改。",
                     "generic": "无法请求该更改。请重试。"
@@ -11673,7 +11694,7 @@
                     },
                     "current": "current",
                     "triggers": {
-                        "manual": "Deploy",
+                        "manual": "部署",
                         "build": "Build",
                         "rollback": "Rollback",
                         "specApplied": "App spec change",
@@ -11759,8 +11780,8 @@
             "requestChange": {
                 "title": "要在 {work} 上开始变更吗？",
                 "titleUnnamed": "要开始此变更吗？",
-                "body": "{agent} 将处理此变更。将启动一次代理运行；运行费用计入你的工作区。",
-                "bodyNoAgent": "一个代理将处理此变更。将启动一次代理运行；运行费用计入你的工作区。",
+                "body": "{agent} 将处理此变更。将启动一次智能体运行；运行费用计入你的工作区。",
+                "bodyNoAgent": "一个智能体将处理此变更。将启动一次智能体运行；运行费用计入你的工作区。",
                 "start": "开始",
                 "cancel": "取消"
             }
@@ -11769,7 +11790,7 @@
             "title": "开始新的创作",
             "subtitle": "告诉我们您想构建什么。在下方选择一种类型，让结果偏向该类型。",
             "promptLabel": "您想构建什么？",
-            "promptPlaceholder": "描述您想要的内容，例如“每周精选的新 AI 编程代理列表”或“我的 SaaS 发布落地页”。",
+            "promptPlaceholder": "描述您想要的内容，例如“每周精选的新 AI 编程智能体列表”或“我的 SaaS 发布落地页”。",
             "chipLabel": "选择类型",
             "chips": {
                 "mission": "使命",
@@ -11782,16 +11803,16 @@
                 "knowledge-base": "知识库",
                 "repo": "代码仓库",
                 "company": "公司",
-                "agent": "代理",
+                "agent": "智能体",
                 "task": "任务",
                 "app": "应用",
                 "store": "商店"
             },
             "chipDescriptions": {
-                "mission": "代理持续推进的长期目标：按计划或一次性生成想法。",
-                "idea": "一份一次性的简要说明，代理会将其变成您可以构建的 Work 方案。",
+                "mission": "智能体持续推进的长期目标：按计划或一次性生成想法。",
+                "idea": "一份一次性的简要说明，智能体会将其变成您可以构建的 Work 方案。",
                 "agent": "一位 AI 队友，可在使命、Works 或您的整个工作区中执行操作。",
-                "task": "分配给人员或代理的可跟踪事项。",
+                "task": "分配给人员或智能体的可跟踪事项。",
                 "website": "面向企业、服务或品牌的多页面网站，自动生成内容和代码。",
                 "landing-page": "主题集中的单页网站，适合候补名单、产品发布、网络研讨会报名和潜在客户收集。",
                 "blog": "带有分类、RSS、代码高亮和 SEO 就绪内容的博客。",
@@ -11813,13 +11834,13 @@
                 "missionCreated": "使命已创建",
                 "ideaCreated": "想法已添加",
                 "submitError": "无法创建。请重试。",
-                "agentDraft": "正在打开代理设置，完成后即可创建。",
+                "agentDraft": "正在打开智能体设置，完成后即可创建。",
                 "taskDraft": "正在打开任务设置，完成后即可创建。"
             },
             "cards": {
                 "ai": {
                     "title": "使用 AI 创建 Work",
-                    "subtitle": "描述您的需求，由代理准备一份可供审批的方案。",
+                    "subtitle": "描述您的需求，由智能体准备一份可供审批的方案。",
                     "cta": "立即开始"
                 },
                 "manual": {
@@ -11833,7 +11854,100 @@
                     "cta": "立即导入"
                 }
             },
-            "submitTitle": "创建"
+            "submitTitle": "创建",
+            "exampleHint": "例如“{example}”",
+            "examples": {
+                "mission": {
+                    "aiCodingAssistants": "精选最好的 AI 编程助手，并每周更新列表",
+                    "climateTech": "维护一个支持远程办公的气候科技公司目录",
+                    "mcpServers": "追踪每周发布的新 MCP 服务器，并为其中的佼佼者打上标签",
+                    "observability": "每月发布一份面向投资者的开源可观测性工具最新对比",
+                    "eslintRules": "让 TypeScript ESLint 规则的 awesome 列表与最新版本保持同步"
+                },
+                "idea": {
+                    "aiCodingAgents": "精选今年发布的最佳 AI 编程智能体",
+                    "reactState": "Awesome 列表：附带基准测试的最佳 React 状态管理库",
+                    "mcpDirectory": "MCP 服务器目录：功能、语言、安装命令、源码仓库",
+                    "sdkKnowledgeBase": "为我们的开源 SDK 打造的知识库，支持搜索和版本管理",
+                    "indieGameBlog": "关于独立游戏开发的博客，设有复盘和工具分类"
+                },
+                "agent": {
+                    "safetyPapers": "收集 AI 安全论文并每周总结的研究助手",
+                    "directoryEditor": "以统一语气改写我们目录描述的编辑",
+                    "releaseNotes": "关注代码仓库并提出发布说明草稿的撰写者",
+                    "pullRequestTriage": "为社区新拉取请求添加标签并推荐审阅者的智能体"
+                },
+                "task": {
+                    "missionBacklog": "检查使命的待办事项并标记过时的条目",
+                    "weeklyRefresh": "运行 AI 工具目录的每周数据刷新",
+                    "launchChecklist": "起草新网站模板的上线检查清单",
+                    "pricingSync": "根据最新价格调整网站文案"
+                },
+                "website": {
+                    "designStudio": "小型设计工作室的现代网站，包含案例和联系表单",
+                    "saasMarketing": "B2B SaaS 营销网站，包含定价、集成和文档",
+                    "photographer": "自由摄影师的作品集，包含按类型划分的图库和客户评价",
+                    "dentist": "我的牙科诊所的五页网站：服务、团队和在线预约",
+                    "nonProfit": "公益组织网站，包含捐款、项目、成效数据和志愿者报名"
+                },
+                "landing-page": {
+                    "waitlist": "AI 客服助手的候补名单页面，包含演示和常见问题",
+                    "earbuds": "降噪耳机发布页面：规格、视频和预订",
+                    "pricingBenchmark": "免费 SaaS 定价报告的下载页面",
+                    "webinar": "网络研讨会报名页面，包含讲者、议程和倒计时",
+                    "comparison": "对比页面：我们与'<竞争对手>'，包含功能表和迁移指南"
+                },
+                "blog": {
+                    "indieGames": "关于独立游戏开发的个人博客，包含复盘和工具标签",
+                    "engineering": "工程博客，支持 RSS、代码高亮、作者页面和链接预览",
+                    "aiResearch": "AI 研究博客：每天用 200 字介绍一篇论文，并注明来源",
+                    "founderJournal": "创始人日志：每周进展，带有收入、招聘和产品标签",
+                    "recipes": "食谱博客，包含结构化数据、分量换算和分类筛选"
+                },
+                "directory": {
+                    "codingAssistants": "AI 编程助手目录，包含评测、价格和支持的编辑器",
+                    "agentSkills": "Claude Code 智能体技能目录：分类、安装方法、演示",
+                    "remoteCompanies": "远程公司目录，包含时区、福利和技术栈",
+                    "climateTech": "按领域划分的气候科技初创公司目录，包含融资阶段和团队规模",
+                    "mcpServers": "MCP 服务器目录：功能、语言、安装命令、源代码仓库"
+                },
+                "awesome-repo": {
+                    "reactState": "React 状态管理库 awesome 列表，附基准测试和取舍",
+                    "eslintRules": "TypeScript ESLint 规则 awesome 列表，附示例和何时关闭",
+                    "selfHostable": "可自行托管的开源 SaaS 替代品 awesome 列表，已分类并支持 Docker",
+                    "agentFrameworks": "智能体框架 awesome 列表（LangChain、AutoGen、CrewAI…），附优缺点",
+                    "designResources": "面向独立创始人的免费设计资源 awesome 列表：图标、插图、字体"
+                },
+                "knowledge-base": {
+                    "helpCentre": "项目管理应用的帮助中心：入门、账单、集成、故障排除",
+                    "sdk": "我们开源 SDK 的知识库：安装、配置、API 参考、常见问题",
+                    "smartThermostat": "智能恒温器的支持文章：设置、Wi-Fi、日程、错误代码",
+                    "remoteTeam": "远程团队手册：入职、工具、报销、值班"
+                },
+                "repo": {
+                    "platform": "https://github.com/ever-co/works — 平台的单体仓库",
+                    "directoryTemplate": "https://github.com/ever-works/directory-web-template — 目录模板",
+                    "service": "https://github.com/my-org/my-service — 智能体要在其中工作的服务仓库",
+                    "anyRepository": "https://github.com/my-org/.github — 您有权访问的任何 GitHub 仓库"
+                },
+                "app": {
+                    "ownCopy": "https://github.com/owner/repo — 您想拥有自己副本的开源应用",
+                    "scheduling": "https://github.com/calcom/cal.com — 我想在自己的集群上运行的日程预约",
+                    "analytics": "https://github.com/umami-software/umami — 我想自行托管并持续改进的分析工具"
+                },
+                "company": {
+                    "consultancy": "Acme Inc. — 我们咨询公司的组织",
+                    "productLines": "Globex Holdings — 我们产品线的母公司",
+                    "research": "Soylent Labs — 用于 AI 实验的研究实体",
+                    "billing": "Initech LLC — 面向我们 SaaS 客户的开票实体"
+                },
+                "store": {
+                    "ceramics": "手工陶瓷杯、碗和盘子目录，附价格和保养说明",
+                    "coffee": "按产地和烘焙度分类的精品咖啡，附风味描述和价格",
+                    "refurbishedLaptops": "翻新笔记本电脑，附规格、成色和价格",
+                    "bakery": "社区面包店的面包、糕点和蛋糕，附价格和过敏原"
+                }
+            }
         },
         "workCreation": {
             "title": "新建 Work",
@@ -11971,7 +12085,7 @@
                 "success": "仓库已注册为 Work",
                 "createFailed": "注册仓库失败",
                 "noteTitle": "注意：",
-                "noteText": "代码仓库类型的 Work 不会创建网站模板、提供商仓库或部署。请连接托管该仓库的 Git 提供商，以便代理能够克隆它。"
+                "noteText": "代码仓库类型的 Work 不会创建网站模板、提供商仓库或部署。请连接托管该仓库的 Git 提供商，以便智能体能够克隆它。"
             },
             "manual": {
                 "title": "手动创建",
@@ -12243,7 +12357,7 @@
             "campaign": {
                 "chip": "启动营销活动",
                 "title": "启动营销活动",
-                "subtitle": "描述您的营销活动，我们会为您搭建全套上市推广 (GTM) 配置：一个营销活动 Work、一个对应目的的目标、预置的 GTM 代理，以及管道最初几个阶段的任务。",
+                "subtitle": "描述您的营销活动，我们会为您搭建全套上市推广 (GTM) 配置：一个营销活动 Work、一个对应目的的目标、预置的 GTM 智能体，以及管道最初几个阶段的任务。",
                 "nameLabel": "营销活动名称",
                 "namePlaceholder": "第三季度开发者发布活动",
                 "objectiveLabel": "目的",
@@ -12262,7 +12376,7 @@
                     "title": "将搭建的内容",
                     "work": "一个营销活动类型的 Work",
                     "goal": "一个体现目的的目标",
-                    "agents": "预置的 GTM 代理",
+                    "agents": "预置的 GTM 智能体",
                     "tasks": "管道最初几个阶段的任务",
                     "pipeline": "GTM 管道，作为此 Work 的首选管道"
                 },
@@ -12299,7 +12413,7 @@
                 "blueprintBadge": {
                     "verified": "已验证的 Blueprint",
                     "available": "有可用的 Blueprint",
-                    "none": "无 Blueprint：将由代理摸索如何运行它",
+                    "none": "无 Blueprint：将由智能体摸索如何运行它",
                     "unavailable": "Blueprint 检查不可用"
                 },
                 "existingAppWork": "您已为此仓库创建了 App Work：{name}。",
@@ -12341,7 +12455,7 @@
                     "blueprintNotFound": "您在 Ever Platform 上选择的应用不在此处的 App 目录中。请在下方选择一个应用，或粘贴一个仓库。",
                     "forInstall": "您已在 Ever Platform 上安装此应用。您在这里创建的应用就是该安装所对应的应用。"
                 },
-                "autoProvision": "让代理摸索如何运行它",
+                "autoProvision": "让智能体摸索如何运行它",
                 "autoProvisionHelp": "仓库就绪后开始。它会在预配上限内消耗 AI 令牌和构建运行器分钟数。您可以取消，或取消勾选此项，稍后在“概览”中通过“预配”启动。",
                 "deployTargetTitle": "应在哪里运行？",
                 "deployTargets": {
@@ -12882,7 +12996,7 @@
                     "maxConcurrentIterations": "并发迭代数",
                     "maxConcurrentIterationsHelp": "同时运行的迭代数量（1-10）。留空则每次运行一个。仅当目标的各次迭代不共用分支时才调高。",
                     "sessionBudget": "会话预算（分钟）",
-                    "sessionBudgetHelp": "交给所选代理的参考运行时长，不会强制执行。",
+                    "sessionBudgetHelp": "交给所选智能体的参考运行时长，不会强制执行。",
                     "gracePeriod": "宽限期（分钟）",
                     "gracePeriodHelp": "达到实际时长限制后，留给正在运行的会话的额外时间，使其能够妥善收尾。",
                     "executionTarget": "执行位置",
@@ -12892,11 +13006,11 @@
                     "plannerModelHelp": "自由文本，会原样传给规划运行。",
                     "workerModel": "执行模型建议",
                     "workerModelHelp": "自由文本，会原样传给迭代运行。",
-                    "assignedAgent": "固定的代理",
+                    "assignedAgent": "固定的智能体",
                     "assignedAgentNone": "不固定（轮流）",
-                    "assignedAgentHelp": "路由始终选择此代理。如果不固定，路由会在已处理过此目标的代理之间轮流选择；对于全新的目标，则在其范围内符合条件的代理之间轮流选择。因此，不固定代理也可以启动循环。",
-                    "assignedAgentDeleted": "已删除的代理",
-                    "assignedAgentDeletedHelp": "固定的代理已被删除或不再可用，因此没有代理承接这项工作。请选择其他代理，或取消固定。"
+                    "assignedAgentHelp": "路由始终选择此智能体。如果不固定，路由会在已处理过此目标的智能体之间轮流选择；对于全新的目标，则在其范围内符合条件的智能体之间轮流选择。因此，不固定智能体也可以启动循环。",
+                    "assignedAgentDeleted": "已删除的智能体",
+                    "assignedAgentDeletedHelp": "固定的智能体已被删除或不再可用，因此没有智能体承接这项工作。请选择其他智能体，或取消固定。"
                 },
                 "executionTargets": {
                     "cloud": "云端",
@@ -12927,7 +13041,7 @@
             },
             "sessions": {
                 "empty": "还没有会话",
-                "emptyHint": "循环的每次迭代都会创建一个会话任务，并分配给所选代理。这些任务会显示在这里。",
+                "emptyHint": "循环的每次迭代都会创建一个会话任务，并分配给所选智能体。这些任务会显示在这里。",
                 "columns": {
                     "iteration": "迭代",
                     "task": "会话任务",
@@ -12981,7 +13095,7 @@
                 "ideas": "想法",
                 "works": "Works",
                 "tasks": "任务",
-                "agents": "代理",
+                "agents": "智能体",
                 "memory": "Memory",
                 "plugins": "插件",
                 "skills": "技能",
@@ -13136,7 +13250,7 @@
                 "cancelSchedule": "正在取消计划",
                 "webSearch": "正在搜索网络",
                 "getUserInfo": "正在加载用户资料",
-                "suggestWorks": "正在研究新 Works 的创意",
+                "suggestWorks": "正在研究新 Works 的想法",
                 "navigate": "正在跳转",
                 "reloadPage": "正在刷新"
             },
@@ -13146,7 +13260,7 @@
             "confirmCard": {
                 "title": "确认此操作",
                 "destructive": "此操作无法撤销。",
-                "privileged": "这会改变你的代理能做什么、知道什么或收到什么指示。",
+                "privileged": "这会改变你的智能体能做什么、知道什么或收到什么指示。",
                 "confirm": "确认",
                 "cancel": "取消",
                 "confirming": "正在确认…",
@@ -13226,7 +13340,7 @@
                     "task": "任务",
                     "work": "Work",
                     "idea": "想法",
-                    "agent": "代理"
+                    "agent": "智能体"
                 },
                 "messagesLoadError": "无法加载此对话。",
                 "startHint": "发送一条消息，开始与 {agent} 的对话。",
@@ -13262,36 +13376,36 @@
                 "network": "未发送：消息送达前连接已断开。",
                 "secretDetected": "未发送：此消息似乎包含凭据。请改为将其保存在连接的设置中。",
                 "tooLong": "未发送：此消息过长（{size}/{max}）。",
-                "capacityLimited": "未发送：当前进行中的代理运行过多。请在其中一个完成后重试。",
+                "capacityLimited": "未发送：当前进行中的智能体运行过多。请在其中一个完成后重试。",
                 "forbidden": "未发送：你已无权访问此对话。",
                 "attachInstead": "作为文件附加",
                 "retry": "重试",
                 "discard": "放弃",
                 "sending": "正在发送…",
-                "budgetRefused": "{agent} 未回复：已达到该代理本期的支出上限。",
+                "budgetRefused": "{agent} 未回复：已达到该智能体本期的支出上限。",
                 "openCaps": "打开上限"
             },
             "panel": {
                 "back": "返回",
                 "switch": "切换",
-                "switchPlaceholder": "搜索代理和对话…",
-                "agents": "代理",
+                "switchPlaceholder": "搜索智能体和对话…",
+                "agents": "智能体",
                 "assistant": "Ever SI",
                 "assistantHint": "Works、内容和你的数据",
-                "noAgents": "没有匹配的代理。",
-                "agentsLoadError": "无法加载你的代理。",
+                "noAgents": "没有匹配的智能体。",
+                "agentsLoadError": "无法加载你的智能体。",
                 "close": "关闭 Ever SI",
                 "resetWidth": "重置宽度",
                 "resizeHint": "拖动或使用方向键调整大小。双击或按 Home 键重置。",
                 "unread": "未读",
-                "aboutContext": "选择一个代理来讨论 {name}。",
+                "aboutContext": "选择一个智能体来讨论 {name}。",
                 "notAddressable": "当前无法联系"
             },
             "mentions": {
-                "noMatch": "没有与“{query}”匹配的代理或队友。",
+                "noMatch": "没有与“{query}”匹配的智能体或队友。",
                 "noMatchHint": "继续输入，或按 Esc 保留为文本。",
                 "pickerHint": "↑↓ 移动 · ↵ 插入 · Esc ✕",
-                "pickerLabel": "可提及的代理和队友",
+                "pickerLabel": "可提及的智能体和队友",
                 "loading": "正在查找…",
                 "overLimit": "一条消息最多包含 {max} 个提及，其余保留为纯文本。"
             },
@@ -13300,6 +13414,181 @@
                 "copied": "已复制",
                 "copyNow": "请立即复制：它只在这里显示一次。它不会保存在此对话中，Ever SI 也看不到它。",
                 "shownOnce": "运行时显示过一次密钥。它不会保存在对话中；如果你已不再持有，请在设置中新建一个。"
+            },
+            "canvas": {
+                "yes": "是",
+                "no": "否",
+                "region": "画布",
+                "close": "关闭画布",
+                "image": "图片 {number}",
+                "unreadable": "无法显示此卡片",
+                "empty": {
+                    "chart": "没有可绘制的数据",
+                    "rows": "没有行",
+                    "columns": "没有列",
+                    "values": "没有数值",
+                    "events": "没有事件",
+                    "sides": "需要两方才能比较",
+                    "content": "没有内容",
+                    "images": "没有图片",
+                    "stages": "没有阶段",
+                    "metrics": "没有指标",
+                    "data": "没有数据",
+                    "points": "数据点不足",
+                    "items": "没有条目",
+                    "steps": "没有步骤",
+                    "badges": "没有徽章",
+                    "days": "没有日期"
+                },
+                "question": {
+                    "unreadable": "无法显示此问题",
+                    "freeText": "自由填写的回答",
+                    "yesNo": "{prompt}（是/否）",
+                    "pickAny": "{prompt}（可多选：{options}）",
+                    "inOwnWords": "{prompt}（自由填写）",
+                    "approve": "{prompt}（待批准：{action}）"
+                },
+                "answer": {
+                    "unreadable": "无法显示此回答",
+                    "confirmed": "已确认",
+                    "declined": "已谢绝",
+                    "nothingSelected": "未选择任何内容",
+                    "empty": "（空）",
+                    "approved": "已批准",
+                    "rejected": "已驳回",
+                    "to": "对 {question} 的回答"
+                }
+            },
+            "reports": {
+                "what": {
+                    "tasks": "任务",
+                    "agents": "智能体",
+                    "missions": "使命",
+                    "ideas": "想法",
+                    "works": "Works",
+                    "skills": "技能",
+                    "notifications": "通知",
+                    "webhooks": "Webhook",
+                    "plugins": "插件",
+                    "organizations": "组织",
+                    "templates": "模板",
+                    "comparisons": "比较",
+                    "members": "成员",
+                    "items": "项目",
+                    "activity": "活动",
+                    "channels": "通知渠道",
+                    "deliveries": "Webhook 投递",
+                    "conversations": "对话",
+                    "emailAddresses": "电子邮件地址",
+                    "emailMessages": "电子邮件",
+                    "apiKeys": "API 密钥",
+                    "kbDocuments": "知识库文档",
+                    "kbTags": "知识库标签",
+                    "domains": "自定义域名",
+                    "catalogSkills": "目录中的技能",
+                    "spend": "支出",
+                    "deployments": "部署"
+                },
+                "labels": {
+                    "totalSpend": "总支出",
+                    "period": "周期",
+                    "items": "项目",
+                    "categories": "类别",
+                    "tags": "标签",
+                    "comparisons": "比较",
+                    "count": "数量",
+                    "events": "事件",
+                    "newItems": "新项目",
+                    "spend": "支出 ($)",
+                    "pluginsBilled": "计费的插件",
+                    "budgetUsed": "已用预算",
+                    "currentSpend": "当前支出",
+                    "cap": "每月上限",
+                    "percentUsed": "已用百分比",
+                    "currency": "货币",
+                    "periodStart": "周期开始",
+                    "periodEnd": "周期结束"
+                },
+                "values": {
+                    "true": "是",
+                    "false": "否",
+                    "pending": "待处理",
+                    "in_progress": "进行中",
+                    "completed": "已完成",
+                    "failed": "失败",
+                    "cancelled": "已取消",
+                    "queued": "排队中",
+                    "building": "构建中",
+                    "accepted": "已接受",
+                    "dismissed": "已忽略",
+                    "active": "活跃",
+                    "paused": "已暂停",
+                    "draft": "草稿",
+                    "archived": "已归档",
+                    "running": "运行中",
+                    "error": "错误",
+                    "ready": "就绪",
+                    "success": "成功",
+                    "warning": "警告",
+                    "info": "信息",
+                    "delivered": "已送达",
+                    "retrying": "正在重试",
+                    "sent": "已发送",
+                    "received": "已接收",
+                    "scheduled": "已计划",
+                    "initializing": "初始化中",
+                    "deploying": "部署中",
+                    "verifying": "正在校验",
+                    "timeout": "超时",
+                    "rolled_back": "已回滚",
+                    "superseded": "已被取代",
+                    "unknown": "未知"
+                },
+                "domainTypes": {
+                    "software": "软件",
+                    "ecommerce": "电子商务",
+                    "services": "服务",
+                    "general": "通用"
+                },
+                "title": "{what}（{how}）",
+                "usageOverview": "使用情况概览",
+                "accountSpend": "账户支出",
+                "grouped": "{count, plural, other {# 个条目}}（{how}）",
+                "items": "{count, plural, other {# 个条目}}",
+                "runs": "{count, plural, other {# 次生成}}",
+                "untitled": "无标题",
+                "priority": "优先级：{priority}",
+                "how": {
+                    "byStatus": "按状态",
+                    "byPriority": "按优先级",
+                    "byType": "按类型",
+                    "byCategory": "按类别",
+                    "byScope": "按范围",
+                    "byAiProvider": "按 AI 提供商",
+                    "byModel": "按模型",
+                    "byDirection": "按方向",
+                    "byRole": "按角色",
+                    "byClass": "按类别",
+                    "byVerification": "按验证状态",
+                    "byEnabled": "按启用状态",
+                    "byRead": "按阅读状态",
+                    "byDomainType": "按领域类型",
+                    "byDeployProvider": "按部署提供商",
+                    "byTemplate": "按网站模板",
+                    "byPlugin": "按插件",
+                    "byField": "按 {field}",
+                    "perDay": "按天",
+                    "createdPerDay": "按创建日期",
+                    "generatedPerDay": "按生成日期",
+                    "overTime": "随时间变化",
+                    "total": "总计",
+                    "board": "看板"
+                },
+                "errors": {
+                    "failed": "请求失败",
+                    "noData": "此报告还没有数据。",
+                    "needsWork": "这份报告应针对哪个 Work？"
+                }
             }
         },
         "plugins": {
@@ -13627,8 +13916,8 @@
                 "title": "使用 AI 创建自定义模板",
                 "titleIterate": "再次自定义 {name}",
                 "titleStatus": "自定义状态：{name}",
-                "description": "我们会将基础模板复制到您 GitHub 账户中的一个新仓库，然后运行您选择的 AI 代理，仅对界面进行更改。功能保持不变。",
-                "descriptionIterate": "在同一仓库上再运行一轮代理编辑。每次都会推送一个新提交。",
+                "description": "我们会将基础模板复制到您 GitHub 账户中的一个新仓库，然后运行您选择的 AI 智能体，仅对界面进行更改。功能保持不变。",
+                "descriptionIterate": "在同一仓库上再运行一轮智能体编辑。每次都会推送一个新提交。",
                 "descriptionStatus": "此模板最近一次自定义运行的实时状态。",
                 "templateLabel": "模板",
                 "templateIterateHelp": "在此现有自定义模板的仓库上重新运行。",
@@ -13637,7 +13926,7 @@
                 "nameHelp": "显示在您的目录中，并用于命名新的 GitHub 仓库。",
                 "baseLabel": "基础模板",
                 "baseHelp": "仅列出标记为可用 AI 自定义的基础模板。",
-                "providerLabel": "代码编辑代理",
+                "providerLabel": "代码编辑智能体",
                 "providerHelp": "选择一个已安装的代码编辑插件。默认插件已预先选中。",
                 "aiProviderLabel": "AI 提供商",
                 "aiProviderHelp": "{plugin} 使用外部 LLM 运行，请选择要使用的 LLM。",
@@ -13658,7 +13947,7 @@
                 "status": {
                     "pending": "排队中…",
                     "forking": "正在准备新仓库…",
-                    "customizing": "代理正在应用您的更改…",
+                    "customizing": "智能体正在应用您的更改…",
                     "pushing": "正在推送更改…",
                     "succeeded": "自定义已成功完成。",
                     "failed": "自定义失败。"
@@ -13672,11 +13961,11 @@
                 "messages": {
                     "nameRequired": "模板名称为必填项。",
                     "baseRequired": "请选择基础模板。",
-                    "providerRequired": "请选择代码编辑代理。",
-                    "aiProviderRequired": "请为所选代理选择 AI 提供商。",
+                    "providerRequired": "请选择代码编辑智能体。",
+                    "aiProviderRequired": "请为所选智能体选择 AI 提供商。",
                     "promptTooShort": "请至少用几个词描述所需的更改。",
                     "noCustomizableBases": "没有可自定义的基础模板。",
-                    "noProviders": "尚未安装或启用任何代码编辑代理插件。请从插件目录中安装一个（例如 claude-code、codex、gemini、opencode）。",
+                    "noProviders": "尚未安装或启用任何代码编辑智能体插件。请从插件目录中安装一个（例如 claude-code、codex、gemini、opencode）。",
                     "noAiProviders": "{plugin} 需要 AI 提供商，但尚未安装或启用任何提供商。请从插件目录中安装一个（例如 openai、anthropic、google）。",
                     "noTargets": "请连接 GitHub 账户以选择目标位置。",
                     "browsePlugins": "浏览插件目录",
@@ -13791,21 +14080,21 @@
         },
         "teamsPage": {
             "title": "团队",
-            "subtitle": "在此组织内将您的代理和成员整理成团队。",
+            "subtitle": "在此组织内将您的智能体和成员整理成团队。",
             "orgChartCta": "组织架构图",
             "newTeamCta": "新建团队",
             "empty": {
                 "title": "暂无团队",
-                "description": "创建第一个团队来对代理和成员进行分组，然后在组织架构图中进行排布。",
+                "description": "创建第一个团队来对智能体和成员进行分组，然后在组织架构图中进行排布。",
                 "cta": "创建团队"
             },
             "noOrg": {
                 "title": "团队存在于组织之中",
-                "description": "请先创建一个组织，然后即可将其代理和成员分组到团队中。",
+                "description": "请先创建一个组织，然后即可将其智能体和成员分组到团队中。",
                 "cta": "创建组织"
             },
             "card": {
-                "agents": "{count, plural, other {# 个代理}}",
+                "agents": "{count, plural, other {# 个智能体}}",
                 "members": "{count, plural, other {# 名成员}}",
                 "subTeams": "{count, plural, other {# 个子团队}}"
             },
@@ -13817,7 +14106,7 @@
                 "descriptionPlaceholder": "该团队的职责（可选）",
                 "parentLabel": "上级团队",
                 "parentNone": "无上级团队（顶层）",
-                "managerLabel": "管理代理",
+                "managerLabel": "管理者智能体",
                 "managerNone": "无管理者",
                 "submit": "创建团队",
                 "creating": "创建中…",
@@ -13832,7 +14121,7 @@
                 "parentLabel": "上级团队",
                 "addMemberCta": "添加成员",
                 "addMemberTypeLabel": "类型",
-                "addMemberAgent": "代理",
+                "addMemberAgent": "智能体",
                 "addMemberUser": "成员",
                 "addMemberSelectLabel": "对象",
                 "addMemberSubmit": "添加",
@@ -13840,10 +14129,10 @@
                 "removeMember": "移除",
                 "roleLead": "负责人",
                 "roleMember": "成员",
-                "emptyRoster": "暂无成员 — 请向该团队添加代理或同事。",
+                "emptyRoster": "暂无成员 — 请向该团队添加智能体或同事。",
                 "resourcesTitle": "资源",
-                "resourcesSubtitle": "属于此团队的 Work、代理等。",
-                "emptyResources": "尚未关联任何资源。请关联此团队拥有的 Work 或代理。",
+                "resourcesSubtitle": "属于此团队的 Work、智能体等。",
+                "emptyResources": "尚未关联任何资源。请关联此团队拥有的 Work 或智能体。",
                 "addResourceCta": "关联资源",
                 "addResourceTypeLabel": "类型",
                 "addResourceSelectLabel": "资源",
@@ -13852,9 +14141,9 @@
                 "attaching": "正在关联…",
                 "removeResource": "移除",
                 "resourceTypeWork": "Work",
-                "resourceTypeAgent": "代理",
+                "resourceTypeAgent": "智能体",
                 "resourceGroupWork": "Work",
-                "resourceGroupAgent": "代理",
+                "resourceGroupAgent": "智能体",
                 "resourceGroupMission": "使命",
                 "resourceGroupIdea": "想法",
                 "resourceGroupTask": "任务",
@@ -13865,14 +14154,14 @@
                 "nameLabel": "名称",
                 "descriptionLabel": "描述",
                 "parentLabel": "上级团队",
-                "managerLabel": "管理代理",
+                "managerLabel": "管理者智能体",
                 "save": "保存更改",
                 "saving": "保存中…",
                 "saved": "团队已更新",
                 "deleteTitle": "危险区域",
-                "deleteDescription": "删除团队后，其子团队将上移一级，成员名单将被移除。代理和成员不会被删除。",
+                "deleteDescription": "删除团队后，其子团队将上移一级，成员名单将被移除。智能体和成员不会被删除。",
                 "deleteCta": "删除团队",
-                "deleteConfirm": "确定删除此团队？子团队将上移一级；代理和成员将被保留。",
+                "deleteConfirm": "确定删除此团队？子团队将上移一级；智能体和成员将被保留。",
                 "deleting": "删除中…"
             },
             "errors": {
@@ -13887,19 +14176,19 @@
         },
         "orgChartPage": {
             "title": "组织架构图",
-            "subtitle": "此组织的团队、代理和成员。",
+            "subtitle": "此组织的团队、智能体和成员。",
             "backToTeams": "团队",
             "zoomIn": "放大",
             "zoomOut": "缩小",
             "fitView": "适应视图",
             "unassignedGroup": "未分配",
             "membersBadge": "{count, plural, other {# 名成员}}",
-            "empty": "暂无可展示的内容 — 请先在此组织中创建团队或代理。",
+            "empty": "暂无可展示的内容 — 请先在此组织中创建团队或智能体。",
             "noOrg": "创建一个组织以查看其组织架构图。"
         },
         "schedules": {
             "title": "计划任务",
-            "subtitle": "在您的 Works、代理、使命和任务中计划运行的所有内容",
+            "subtitle": "在您的 Works、智能体、使命和任务中计划运行的所有内容",
             "fetchFailed": "加载计划任务失败",
             "retry": "重试",
             "columns": {
@@ -13908,7 +14197,7 @@
                 "nextRun": "下次运行",
                 "status": "状态",
                 "schedule": "计划任务",
-                "agent": "代理",
+                "agent": "智能体",
                 "next": "下次",
                 "last": "上次",
                 "health": "运行状况"
@@ -13916,8 +14205,8 @@
             "filters": {
                 "all": "全部",
                 "activeOnly": "仅活跃",
-                "agent": "代理",
-                "anyAgent": "任意代理",
+                "agent": "智能体",
+                "anyAgent": "任意智能体",
                 "status": "状态",
                 "anyStatus": "任意状态",
                 "health": "运行状况",
@@ -13932,7 +14221,7 @@
             },
             "sourceTypes": {
                 "recurringTask": "定期任务",
-                "agentHeartbeat": "代理心跳",
+                "agentHeartbeat": "智能体心跳",
                 "workSchedule": "Work 计划任务",
                 "missionTick": "使命滴答",
                 "sourceValidation": "来源验证",
@@ -13965,7 +14254,7 @@
             },
             "empty": {
                 "title": "暂无计划任务",
-                "description": "设置后，定期任务、代理心跳、Work 计划任务、使命滴答、来源验证和数据同步将显示在此处。",
+                "description": "设置后，定期任务、智能体心跳、Work 计划任务、使命滴答、来源验证和数据同步将显示在此处。",
                 "noResults": "没有符合当前筛选条件的计划任务。"
             },
             "pageSubtitle": "无需您参与即可运行的一切",
@@ -13986,9 +14275,9 @@
                 "resume": "恢复",
                 "edit": "编辑",
                 "duplicate": "创建副本",
-                "reassign": "重新分配给其他代理…",
+                "reassign": "重新分配给其他智能体…",
                 "openTask": "打开任务",
-                "openAgent": "打开代理",
+                "openAgent": "打开智能体",
                 "openMission": "打开使命",
                 "openWork": "打开 Work",
                 "openTriggers": "打开触发器",
@@ -14002,9 +14291,9 @@
                 "alreadyPaused": "已经暂停",
                 "notPaused": "未暂停",
                 "ended": "此计划任务已结束",
-                "ownerArchived": "所属代理已归档",
+                "ownerArchived": "所属智能体已归档",
                 "ownerInactive": "所有者未处于活跃状态",
-                "noAgent": "此计划任务未分配代理",
+                "noAgent": "此计划任务未分配智能体",
                 "noAuthoredForm": "此计划任务没有可复制或移动的定义",
                 "notAvailableYet": "此计划任务暂不支持该操作",
                 "nodeOffline": "计算机处于离线状态",
@@ -14047,8 +14336,8 @@
                     "exhausted": "已达到最大运行次数",
                     "pastOneShot": "其一次性运行时间已过",
                     "unparseable": "无法读取其节奏",
-                    "noAgent": "未分配运行它的代理",
-                    "ownerArchived": "运行它的代理已归档或已不存在",
+                    "noAgent": "未分配运行它的智能体",
+                    "ownerArchived": "运行它的智能体已归档或已不存在",
                     "consentMissing": "其计算机启动时未使用 --manage",
                     "nodeRemoved": "其计算机已被移除，请将它移到另一台计算机",
                     "nodeUnsupported": "其计算机上的节点版本过旧，请更新"
@@ -14067,8 +14356,8 @@
                 "missionTickToast": "正在执行一轮。这一轮会提出想法，而不会产生运行。请打开使命查看它提出了什么。",
                 "refused": {
                     "alreadyRunning": "此计划任务已在运行。",
-                    "noAgent": "此计划任务未分配代理。",
-                    "ownerArchived": "所属代理已归档。",
+                    "noAgent": "此计划任务未分配智能体。",
+                    "ownerArchived": "所属智能体已归档。",
                     "rateLimited": "过去一分钟内您已运行计划任务 10 次。请稍后再试。",
                     "unavailable": "此计划任务不支持该操作。",
                     "noRuntime": "未配置作业运行时，因此现在无法运行此计划任务。",
@@ -14099,7 +14388,7 @@
             "emptyWorkspace": {
                 "description": "计划任务是无需您参与就能完成的工作：晨间扫描、每周报告、夜间刷新等。从下面任选一项开始吧。",
                 "recurringTask": "将任务设为定期执行",
-                "heartbeat": "为代理设置心跳",
+                "heartbeat": "为智能体设置心跳",
                 "workUpdates": "让 Work 自动更新"
             },
             "create": {
@@ -14215,16 +14504,16 @@
                 "templateSlug": "任务模板标识符",
                 "templateSlugPlaceholder": "例如 bug-triage（可选）",
                 "templateSlugHint": "模板功能可用后，会按标识符关联任务模板；在触发器触发时解析。",
-                "agent": "分配代理",
-                "agentNone": "无代理",
-                "agentUnknown": "此代理不在您当前的列表中，可能已被移除。",
+                "agent": "分配智能体",
+                "agentNone": "无智能体",
+                "agentUnknown": "此智能体不在您当前的列表中，可能已被移除。",
                 "enabled": "已启用",
                 "enabledHint": "已禁用的触发器会忽略事件并拒绝 Webhook 调用。",
                 "mode": "模式",
                 "modeImmutable": "模式在创建后无法更改。",
-                "agentPrompt": "代理指令",
-                "agentPromptPlaceholder": "代理应如何处理每次投递？",
-                "agentPromptHint": "给代理的指令。Webhook 正文会放在 '<webhook_body>' 标签中附加到末尾。",
+                "agentPrompt": "智能体指令",
+                "agentPromptPlaceholder": "智能体应如何处理每次投递？",
+                "agentPromptHint": "给智能体的指令。Webhook 正文会放在 '<webhook_body>' 标签中附加到末尾。",
                 "variables": "预期变量",
                 "variablesPlaceholder": "repo*\nbranch | 分支名称",
                 "variablesHint": "每行一个键；必填的键在末尾加 *。缺少必填键的投递会被拒绝。在 | 后面添加标签。",
@@ -14330,46 +14619,46 @@
         },
         "mergePolicyCard": {
             "workTitle": "合并策略",
-            "workSubtitle": "决定代理能否合并自己为此 Work 创建的拉取请求，以及需要满足哪些条件。除非此 Work 单独设置，否则每个字段都继承自组织。",
+            "workSubtitle": "决定智能体能否合并自己为此 Work 创建的拉取请求，以及需要满足哪些条件。除非此 Work 单独设置，否则每个字段都继承自组织。",
             "origin": {
                 "here": "已在此处设置",
                 "default": "平台默认",
                 "tenant": "继承自租户",
                 "organization": "继承自组织",
                 "work": "继承自 Work",
-                "agent": "继承自代理"
+                "agent": "继承自智能体"
             },
             "reset": "重置为继承值",
             "fields": {
                 "allowAgentMerge": {
-                    "label": "代理可以合并拉取请求",
-                    "hint": "创建拉取请求是代理的另一项权限。此设置控制能否合并。"
+                    "label": "智能体可以合并拉取请求",
+                    "hint": "创建拉取请求是智能体的另一项权限。此设置控制能否合并。"
                 },
                 "requireGreenGate": {
                     "label": "要求通过质量门禁",
-                    "hint": "运行的所有验收检查都通过后，代理才能合并。"
+                    "hint": "运行的所有验收检查都通过后，智能体才能合并。"
                 },
                 "requireHumanApproval": {
                     "label": "要求人工批准",
-                    "hint": "代理完成自己的工作并不等于获得批准。请保持开启，让人始终参与其中。"
+                    "hint": "智能体完成自己的工作并不等于获得批准。请保持开启，让人始终参与其中。"
                 },
                 "allowedMergeMethods": {
                     "label": "允许的合并方式",
-                    "hint": "如果一个都不选，代理的所有合并都会被拒绝。"
+                    "hint": "如果一个都不选，智能体的所有合并都会被拒绝。"
                 },
                 "protectedBranches": {
                     "label": "受保护的分支",
-                    "hint": "每行一个。代理永远不能合并到这些分支（不区分大小写）。"
+                    "hint": "每行一个。智能体永远不能合并到这些分支（不区分大小写）。"
                 }
             },
             "summary": {
                 "loading": "正在加载生效的策略…",
-                "notAllowed": "代理可以在此创建拉取请求，但不能合并。",
-                "noMethod": "没有允许的合并方式，因此代理无法在此合并。",
-                "always": "代理可以使用 {methods} 合并。",
-                "afterGate": "质量门禁通过后，代理可以使用 {methods} 合并。",
-                "afterApproval": "获得人工批准后，代理可以使用 {methods} 合并。",
-                "afterGateAndApproval": "质量门禁通过并获得人工批准后，代理可以使用 {methods} 合并。"
+                "notAllowed": "智能体可以在此创建拉取请求，但不能合并。",
+                "noMethod": "没有允许的合并方式，因此智能体无法在此合并。",
+                "always": "智能体可以使用 {methods} 合并。",
+                "afterGate": "质量门禁通过后，智能体可以使用 {methods} 合并。",
+                "afterApproval": "获得人工批准后，智能体可以使用 {methods} 合并。",
+                "afterGateAndApproval": "质量门禁通过并获得人工批准后，智能体可以使用 {methods} 合并。"
             },
             "saveBranches": "保存分支",
             "errors": {
@@ -14559,12 +14848,12 @@
             }
         },
         "agentsPreview": {
-            "title": "代理",
+            "title": "智能体",
             "add": "添加",
             "viewAll": "查看全部 ({n}) →",
             "empty": {
-                "title": "还没有代理。",
-                "subtitleLink": "创建您的第一个代理",
+                "title": "还没有智能体。",
+                "subtitleLink": "创建您的第一个智能体",
                 "subtitleSuffix": "来处理重复性工作。"
             },
             "scope": {
@@ -14620,7 +14909,7 @@
             "readOnly": "只读",
             "reconnect": "重新连接",
             "waitingForOutput": "正在等待输出…",
-            "noRuns": "还没有运行。终端会连接到代理的运行。",
+            "noRuns": "还没有运行。终端会连接到智能体的运行。",
             "runPickerLabel": "运行",
             "startSession": "启动会话",
             "startingSession": "正在启动…",
@@ -14628,7 +14917,7 @@
         },
         "jobRuntimeBanner": {
             "title": "未配置后台作业运行时。",
-            "message": "在设置好作业运行时（例如 Trigger.dev 凭据）之前，此安装环境无法执行代理运行。",
+            "message": "在设置好作业运行时（例如 Trigger.dev 凭据）之前，此安装环境无法执行智能体运行。",
             "docsLink": "设置指南",
             "dismiss": "关闭"
         },
@@ -14659,7 +14948,7 @@
             "fields": {
                 "lastSeen": "上次心跳",
                 "daemonVersion": "守护进程",
-                "cliVersion": "代理 CLI",
+                "cliVersion": "智能体 CLI",
                 "diskFree": "可用磁盘空间",
                 "notInstalled": "未安装"
             },
@@ -14723,7 +15012,7 @@
             },
             "empty": {
                 "title": "{agent} 还没有计算机",
-                "body": "代理在您拥有的机器上工作。添加一台，即可实时观看 {agent} 在上面做什么。",
+                "body": "智能体在您拥有的机器上工作。添加一台，即可实时观看 {agent} 在上面做什么。",
                 "addComputer": "添加计算机",
                 "howItWorks": "了解工作原理"
             },
@@ -14819,7 +15108,7 @@
             "profile": {
                 "action": "专用登录信息和文件",
                 "title": "专用登录信息和文件",
-                "body": "{agent} 在 {node} 上拥有自己的浏览器配置文件。其他代理都无法读取其中的 Cookie、会话或文件。",
+                "body": "{agent} 在 {node} 上拥有自己的浏览器配置文件。其他智能体都无法读取其中的 Cookie、会话或文件。",
                 "notYet": "{agent} 尚未使用过 {node}。您首次在该计算机上观看时会创建配置文件。",
                 "loading": "正在检查 {agent} 在 {node} 上的配置文件…",
                 "unknown": "目前无法检查 {agent} 在 {node} 上的配置文件。",
@@ -14831,15 +15120,15 @@
                 "diskUsed": "已用磁盘空间",
                 "lastReset": "上次重置",
                 "never": "从未",
-                "resetAction": "重置此代理的登录信息和文件",
+                "resetAction": "重置此智能体的登录信息和文件",
                 "resetTitle": "重置 {agent} 在 {node} 上的登录信息和文件？",
-                "resetBody": "{agent} 将从 {count, plural, other {# 个网站}}退出登录，其文件会在下次于 {node} 上打开时删除。此计算机上的其他代理不受影响。此操作无法撤销。",
-                "resetConfirmLabel": "请输入代理名称以确认：",
+                "resetBody": "{agent} 将从 {count, plural, other {# 个网站}}退出登录，其文件会在下次于 {node} 上打开时删除。此计算机上的其他智能体不受影响。此操作无法撤销。",
+                "resetConfirmLabel": "请输入智能体名称以确认：",
                 "resetConfirm": "重置",
                 "cancel": "取消",
                 "close": "关闭",
                 "resetBlocked": "{agent} 目前正在此计算机上工作。请将其暂停，或等待运行结束。",
-                "resetMismatch": "请准确输入代理名称以确认。",
+                "resetMismatch": "请准确输入智能体名称以确认。",
                 "resetDone": "{agent} 在 {node} 上的登录信息和文件已重置。",
                 "resetFailed": "重置未成功，请重试。"
             },
@@ -14905,7 +15194,7 @@
         },
         "home": {
             "composer": {
-                "label": "把事情交给您的代理",
+                "label": "把事情交给您的智能体",
                 "send": "发送"
             },
             "needsYou": {
@@ -14924,7 +15213,7 @@
                 "blocking": "正在阻塞工作",
                 "open": "打开",
                 "emptyTitle": "目前没有需要您处理的事项。",
-                "emptyBody": "代理无法自行决定的事项都会向您提出。"
+                "emptyBody": "智能体无法自行决定的事项都会向您提出。"
             },
             "glance": {
                 "needsYou": "需要您处理",
@@ -14959,9 +15248,9 @@
                 "stillGoing": "仍在运行",
                 "seeAll": "查看所有运行",
                 "seeAllCount": "查看所有运行 ({count})",
-                "empty": "目前没有代理在工作。",
+                "empty": "目前没有智能体在工作。",
                 "emptyAction": "分配一些工作",
-                "unknownAgent": "某个代理"
+                "unknownAgent": "某个智能体"
             },
             "recentActivity": {
                 "title": "最近活动",
@@ -14977,7 +15266,7 @@
                     "glance": "今日概览",
                     "today": "今天的计划",
                     "thisWeek": "本周支出",
-                    "workingNow": "正在工作的代理",
+                    "workingNow": "正在工作的智能体",
                     "recentActivity": "最近活动"
                 }
             },
@@ -14988,8 +15277,8 @@
             },
             "firstRun": {
                 "title": "暂无内容。",
-                "body": "代理开始工作后，晨间报告会出现在这里：需要您处理的事项、运行过的内容以及花费。",
-                "action": "设置您的第一个代理"
+                "body": "智能体开始工作后，晨间报告会出现在这里：需要您处理的事项、运行过的内容以及花费。",
+                "action": "设置您的第一个智能体"
             },
             "workspace": {
                 "title": "您的工作区",
@@ -15003,11 +15292,11 @@
             }
         },
         "agentsChartPage": {
-            "title": "代理组织架构图",
-            "subtitle": "您的代理如何组织：团队和汇报关系，不含人类成员。",
-            "backToAgents": "返回代理",
-            "empty": "还没有代理。创建代理后，它会显示在这里。",
-            "noOrg": "请先创建一个组织。代理组织架构图按组织绘制。"
+            "title": "智能体组织架构图",
+            "subtitle": "您的智能体如何组织：团队和汇报关系，不含人类成员。",
+            "backToAgents": "返回智能体",
+            "empty": "还没有智能体。创建智能体后，它会显示在这里。",
+            "noOrg": "请先创建一个组织。智能体组织架构图按组织绘制。"
         },
         "appLauncher": {
             "controlLabel": "应用启动器",
@@ -15063,7 +15352,7 @@
         "about": {
             "title": "关于",
             "product": {
-                "description": "AI 工坊：一个开源、可扩展的代理式运行时，24/7 研究、交付并维护整个企业。",
+                "description": "AI 工坊：一个开源、可扩展的智能体式运行时，24/7 研究、交付并维护整个企业。",
                 "license": "开源，依据 <license>AGPL-3.0</license> 发布"
             },
             "version": {
@@ -15130,7 +15419,7 @@
                 "screens": "页面",
                 "missions": "使命",
                 "tasks": "任务",
-                "agents": "代理",
+                "agents": "智能体",
                 "works": "Works",
                 "ideas": "想法",
                 "skills": "技能",
@@ -15155,7 +15444,7 @@
                 "newIdea": "新建想法",
                 "newWork": "新建 Work",
                 "newTask": "新任务",
-                "newAgent": "新代理",
+                "newAgent": "新智能体",
                 "newTeam": "新建团队",
                 "newSkill": "新技能",
                 "newGoal": "新建目标",
@@ -15178,7 +15467,7 @@
                 "newIdea": "创建想法, 添加想法, 提出想法, 新想法",
                 "newWork": "创建work, 添加work, 构建work, 新建作品, 创建作品",
                 "newTask": "创建任务, 添加任务, 分配任务, 新建任务",
-                "newAgent": "创建代理, 添加代理, 雇用代理, 新建代理, 智能体",
+                "newAgent": "创建代理, 添加代理, 雇用代理, 新建代理, 智能体, 新代理",
                 "newTeam": "创建团队, 添加团队, 新团队",
                 "newSkill": "创建技能, 添加技能, 新建技能",
                 "newGoal": "创建目标, 添加目标, 设定目标, 新目标",
@@ -15318,7 +15607,7 @@
             "resetPassword": "重置密码",
             "authError": "认证错误",
             "dashboard": "仪表板",
-            "activity": "活动日志",
+            "activity": "活动",
             "works": "Works",
             "newWork": "新 Work",
             "work": "Work",
@@ -15763,7 +16052,7 @@
             "selectLabel": "组织",
             "visionLabel": "愿景",
             "visionPlaceholder": "例如：成为小型团队创办并发展 AI 运营型企业的首选平台。",
-            "visionHelp": "与在此组织中工作的每个 AI 代理共享。想法生成、Mission 运行和代理任务都会将其作为上下文接收。",
+            "visionHelp": "与在此组织中工作的每个 AI 智能体共享。想法生成、使命运行和智能体任务都会将其作为上下文接收。",
             "lastUpdated": "愿景上次更新于",
             "save": "保存",
             "saved": "已保存",
@@ -15776,7 +16065,7 @@
             },
             "mergePolicy": {
                 "title": "合并策略",
-                "subtitle": "决定代理能否在此组织中合并自己创建的拉取请求。其下的 Work 和代理仍可单独覆盖任意字段。"
+                "subtitle": "决定智能体能否在此组织中合并自己创建的拉取请求。其下的 Work 和智能体仍可单独覆盖任意字段。"
             },
             "members": {
                 "title": "成员",
@@ -15824,7 +16113,7 @@
             "visionToggle": "添加公司愿景（可选）",
             "visionLabel": "愿景",
             "visionPlaceholder": "例如：成为小型团队创办并发展 AI 运营型企业的首选平台。",
-            "visionHelp": "可选。为在此组织中工作的所有代理提供指引：想法生成、Mission 运行和代理任务都会将其作为上下文接收。您可以稍后在设置中添加或编辑。",
+            "visionHelp": "可选。为在此组织中工作的所有智能体提供指引：想法生成、使命运行和智能体任务都会将其作为上下文接收。您可以稍后在设置中添加或编辑。",
             "title": "创建组织",
             "description": "为您的组织命名。我们会为其 URL 分配一个唯一的 slug。",
             "nameLabel": "名称",
@@ -15845,8 +16134,8 @@
             "templates": {
                 "label": "开始方式",
                 "blankTitle": "空白组织",
-                "blankDescription": "从零开始 — 之后再添加团队和代理。",
-                "meta": "{agents, plural, other {# 个代理}} · {teams, plural, other {# 个团队}}",
+                "blankDescription": "从零开始 — 之后再添加团队和智能体。",
+                "meta": "{agents, plural, other {# 个智能体}} · {teams, plural, other {# 个团队}}",
                 "submitImport": "从模板创建",
                 "importError": "无法基于此模板创建组织"
             }
@@ -15855,7 +16144,7 @@
             "title": "要移动您现有的项目吗？",
             "description": "您可以将现有内容移入此组织，也可以从空白开始。",
             "upgradeOption": "移动现有项目",
-            "upgradeHelp": "推荐。您的 Mission、想法和 Work 将移入此组织。",
+            "upgradeHelp": "推荐。您的使命、想法和 Work 将移入此组织。",
             "emptyOption": "从空白开始",
             "emptyHelp": "现有项目保留在您的个人账户中。此组织从零开始。",
             "confirm": "继续",
@@ -15867,7 +16156,7 @@
         },
         "registerCompany": {
             "title": "注册公司",
-            "description": "注册一个新的法律实体。我们会在您的账户中创建一个组织，以便您在其下运行 Mission、想法和 Work。",
+            "description": "注册一个新的法律实体。我们会在您的账户中创建一个组织，以便您在其下运行使命、想法和 Work。",
             "nameLabel": "公司名称",
             "namePlaceholder": "Acme Inc.",
             "countryCodeLabel": "国家/地区（ISO 3166-1）",
@@ -15891,11 +16180,11 @@
     "notifications-v2": {
         "emails": {
             "title": "电子邮件地址",
-            "subtitle": "由租户管理、供代理使用的收件和发件地址。",
+            "subtitle": "由租户管理、供智能体使用的收件和发件地址。",
             "addAddress": "添加地址",
             "empty": "还没有电子邮件地址。点击<strong>添加地址</strong>以注册 Postmark / Resend / Mailgun / Sendgrid / Mailchimp 收件箱。",
             "disabledMarker": "（已停用）",
-            "notConfirmed": "未确认：代理暂时无法从此地址发送",
+            "notConfirmed": "未确认：智能体暂时无法从此地址发送",
             "directions": {
                 "inbound": "收件",
                 "outbound": "发件",
@@ -15922,7 +16211,7 @@
             },
             "removeDialog": {
                 "title": "移除 {address}？",
-                "description": "分配给它的代理将停止通过它收发邮件。其消息历史会一并移除。如需保留历史，请改为停用该地址。",
+                "description": "分配给它的智能体将停止通过它收发邮件。其消息历史会一并移除。如需保留历史，请改为停用该地址。",
                 "cancel": "取消",
                 "confirm": "移除"
             },
@@ -15933,11 +16222,11 @@
                 "directions": {
                     "outbound": {
                         "label": "发送",
-                        "hint": "代理从此地址发送电子邮件。"
+                        "hint": "智能体从此地址发送电子邮件。"
                     },
                     "inbound": {
                         "label": "接收",
-                        "hint": "发往此地址的邮件会送达代理。"
+                        "hint": "发往此地址的邮件会送达智能体。"
                     },
                     "both": {
                         "label": "发送和接收",
@@ -15963,9 +16252,9 @@
                 },
                 "invalidAddress": "请输入有效的电子邮件地址。",
                 "added": "已添加 <strong>{address}</strong>。",
-                "confirmationSent": "我们已向 {address} 发送确认链接。请打开链接并点击“{action}”。确认后，代理即可从该地址发送。链接 24 小时内有效。",
-                "beforeConfirm": "在代理可以从该地址发送之前，请确认您能读取它的邮件：我们会向该地址发送确认链接。",
-                "receivingOnly": "接收无需确认。在代理的收件箱页面将该地址分配给代理，即可路由其邮件。",
+                "confirmationSent": "我们已向 {address} 发送确认链接。请打开链接并点击“{action}”。确认后，智能体即可从该地址发送。链接 24 小时内有效。",
+                "beforeConfirm": "在智能体可以从该地址发送之前，请确认您能读取它的邮件：我们会向该地址发送确认链接。",
+                "receivingOnly": "接收无需确认。在智能体的收件箱页面将该地址分配给智能体，即可路由其邮件。",
                 "back": "返回",
                 "next": "下一步",
                 "adding": "正在添加…",
@@ -16079,7 +16368,7 @@
             },
             "emptyState": {
                 "title": "暂无可配置的内容",
-                "body": "此工作区没有注册任何事件，因此没有需要分发的通知。您的代理所做的一切仍会显示在实时动态中。",
+                "body": "此工作区没有注册任何事件，因此没有需要分发的通知。您的智能体所做的一切仍会显示在实时动态中。",
                 "openFeed": "打开实时动态 →"
             },
             "announce": {
@@ -16179,7 +16468,7 @@
         },
         "tools": {
             "palette": {
-                "forThisAgent": "此代理的 Fleet 工具"
+                "forThisAgent": "此智能体的 Fleet 工具"
             },
             "capabilities": {
                 "title": "Fleet 工具",
@@ -16209,7 +16498,7 @@
                 "gates": {
                     "killSwitch": "已停止",
                     "workspacePause": "工作区已暂停",
-                    "agentPause": "代理已暂停",
+                    "agentPause": "智能体已暂停",
                     "grants": "已拒绝",
                     "ladder": "已关闭",
                     "caps": "已达限额",
@@ -16240,7 +16529,7 @@
             },
             "decision": {
                 "expiresIn": "{hours} 小时 {minutes} 分钟后过期",
-                "expired": "已超过 24 小时：批准后不会运行任何内容，代理必须重新请求。",
+                "expired": "已超过 24 小时：批准后不会运行任何内容，智能体必须重新请求。",
                 "details": "将要调用的内容（{tool}）",
                 "rungs": {
                     "ask": "询问",
@@ -16251,7 +16540,7 @@
                     "machineRun": "在计算机上运行命令",
                     "writeDestructive": "删除内容",
                     "writeInternal": "更改工作区内的内容",
-                    "agentFanout": "雇用代理并设置计划",
+                    "agentFanout": "雇用智能体并设置计划",
                     "publishExternal": "发布到工作区之外",
                     "spendMetered": "消耗积分",
                     "other": "在计算机上执行操作"
@@ -16276,8 +16565,8 @@
                 "set": "已设置",
                 "notSet": "未设置",
                 "none": "无",
-                "canPushYes": "Ever Works 可代表代理推送：是（{repositories}）",
-                "canPushNo": "Ever Works 可代表代理推送：否（{reason}）",
+                "canPushYes": "Ever Works 可代表智能体推送：是（{repositories}）",
+                "canPushNo": "Ever Works 可代表智能体推送：否（{reason}）",
                 "useMine": "使用我的 Ever Works 身份",
                 "fixHint": "在此计算机的全局 Git 配置中设置名称和电子邮件，不会更改其他内容。",
                 "fixHintIncomplete": "名称或电子邮件未设置。此操作会在此计算机的全局 Git 配置中设置这两项，不会更改其他内容。"
@@ -16301,24 +16590,24 @@
                 "loading": "正在读取 {node} 上的 git…",
                 "needsManage": "{node} 上的 Git：需要 --manage 才能检查",
                 "unknown": "{node} 上的 Git：无法检查",
-                "summary": "Git：{node}   名称 {name} · 电子邮件 {email} · Ever Works 可代表代理推送 {push}"
+                "summary": "Git：{node}   名称 {name} · 电子邮件 {email} · Ever Works 可代表智能体推送 {push}"
             }
         },
         "taskHandoff": {
-            "button": "用此计算机上的代理修复",
+            "button": "用此计算机上的智能体修复",
             "dialog": {
-                "title": "用此计算机上的代理修复",
+                "title": "用此计算机上的智能体修复",
                 "subtitle": "{slug} · {title}",
                 "killSwitch": "所有计算机均已停止。要启动会话，请在 设置 → Fleet 中解除停止。",
                 "loadFailed": "无法读取您的计算机。",
                 "computer": "计算机",
-                "agent": "代理",
+                "agent": "智能体",
                 "checkout": "工作副本",
                 "firstMessage": "第一条消息",
                 "firstMessageHint": "可在会话启动前编辑，它将作为会话的第一轮输入。",
                 "noComputer": "当前没有计算机可以运行 {agent}。",
-                "runWithAgentHint": "可改用“使用代理运行”，在云端运行此任务。",
-                "noAgent": "此任务未分配代理，其 Work 也没有默认代理。",
+                "runWithAgentHint": "可改用“使用智能体运行”，在云端运行此任务。",
+                "noAgent": "此任务未分配智能体，其 Work 也没有默认智能体。",
                 "online": "在线",
                 "offlineShort": "离线",
                 "pinned": "已固定",
@@ -16341,14 +16630,14 @@
             },
             "sources": {
                 "assignee": "已分配",
-                "task": "任务代理",
+                "task": "任务智能体",
                 "workDefault": "Work 默认"
             },
             "reasons": {
                 "offline": "离线",
                 "needsWork": "需要在 {node} 上启用 --work",
                 "missingCli": "{agent} 需要 {cli}",
-                "noSlot": "没有空闲的代理槽位",
+                "noSlot": "没有空闲的智能体槽位",
                 "notPinned": "不是 {agent} 固定的计算机",
                 "killSwitch": "所有计算机均已停止",
                 "noAccess": "不是您的计算机"
@@ -16369,7 +16658,7 @@
                 "title": "计算机",
                 "empty": "还没有在计算机上启动会话",
                 "unknownNode": "计算机",
-                "unknownAgent": "代理",
+                "unknownAgent": "智能体",
                 "endedAgo": "{ago} 前结束",
                 "ended": "已结束",
                 "open": "打开",
@@ -16473,7 +16762,7 @@
                 "worktree": "新工作树",
                 "clone": "全新克隆",
                 "existingNote": "会话直接在此工作副本的当前状态上工作。",
-                "existingAgentNote": "代理直接在此工作副本的当前状态上工作。如果另一个代理也在这里工作，会覆盖它的变更。",
+                "existingAgentNote": "智能体直接在此工作副本的当前状态上工作。如果另一个智能体也在这里工作，会覆盖它的变更。",
                 "worktreeNote": "为此工作副本新建工作树，使用自己的分支：数秒即可就绪，并与其共享历史记录。",
                 "cloneNote": "同一仓库的全新克隆，使用自己的分支和自己的文件夹。"
             },
@@ -16503,8 +16792,8 @@
             "actions": {
                 "button": "操作",
                 "loading": "正在读取此会话可执行的操作…",
-                "theAgent": "代理",
-                "shellNote": "Shell 会话没有可接收提示的代理，请使用“变更”和“清理”。",
+                "theAgent": "智能体",
+                "shellNote": "Shell 会话没有可接收提示的智能体，请使用“变更”和“清理”。",
                 "notInCheckout": "此会话不在工作副本中",
                 "none": "当前没有可用的操作。",
                 "unresolved": "{count, plural, other {# 条未解决}}",
@@ -16521,7 +16810,7 @@
                     "recap": "撰写摘要"
                 },
                 "reasons": {
-                    "shellSession": "Shell 会话没有可接收提示的代理",
+                    "shellSession": "Shell 会话没有可接收提示的智能体",
                     "ended": "会话已结束，请重新启动",
                     "notInCheckout": "此会话不在工作副本中",
                     "noBranch": "工作副本不在任何分支上",
@@ -16535,7 +16824,7 @@
             "sheet": {
                 "title": "{action}：{node} 上的 {who}",
                 "yourSession": "您的会话",
-                "theAgent": "代理",
+                "theAgent": "智能体",
                 "promptLabel": "输入到会话中的提示",
                 "ownTemplate": "{who} 自己的模板",
                 "defaultTemplate": "Ever Works 模板",
@@ -16790,7 +17079,7 @@
             "tracker": "项目进度跟踪",
             "sessions": {
                 "title": "会话将随 {epic} 推出。",
-                "body": "您计算机上的会话：启动代理或 Shell，随时随地都能回到其中。",
+                "body": "您计算机上的会话：启动智能体或 Shell，随时随地都能回到其中。",
                 "switchedOff": "此部署已关闭会话。"
             },
             "checkouts": {
@@ -16870,7 +17159,7 @@
         },
         "empty": {
             "title": "还没有计算机",
-            "body": "注册一台计算机后，Ever Works 就可以在上面运行代理、向您显示它的屏幕，并留意它的运行状况。",
+            "body": "注册一台计算机后，Ever Works 就可以在上面运行智能体、向您显示它的屏幕，并留意它的运行状况。",
             "add": "添加计算机",
             "howItWorks": "工作原理"
         },
@@ -17219,7 +17508,7 @@
                     "kind": "类型",
                     "platform": "平台",
                     "version": "节点版本",
-                    "cli": "代理 CLI",
+                    "cli": "智能体 CLI",
                     "diskFree": "可用磁盘空间",
                     "capabilities": "能力",
                     "enrolled": "注册时间",
@@ -17244,7 +17533,7 @@
                     "heading": "谁可以在 {name} 上执行哪些操作",
                     "intro": "{name} 归您所有。凡是您未在此处允许的操作，都只有您自己可以执行。",
                     "introShared": "{name} 归您组织中的其他人所有。只有其所有者才能更改谁可以执行哪些操作。",
-                    "agentsNote": "只有当代理自身的权限允许使用该工具，并且该类别的允许对象包含代理的所有者时，代理才能执行该类别的操作。",
+                    "agentsNote": "只有当智能体自身的权限允许使用该工具，并且该类别的允许对象包含智能体的所有者时，智能体才能执行该类别的操作。",
                     "save": "保存",
                     "reset": "放弃更改",
                     "saved": "已保存。",
@@ -17319,7 +17608,7 @@
         "schedules": {
             "unattendedCredentialNote": "运行在 {computer} 上进行，使用该计算机上设置的 Claude Code 或 Codex 登录，或 API 密钥。Ever Works 不保留其副本。如果该登录过期，下一次运行将失败，此计划会显示在“需要关注”中，直到有人在 {computer} 上重新登录。",
             "agentSessions": {
-                "title": "代理会话",
+                "title": "智能体会话",
                 "row": "{agent} · {cadence}",
                 "next": "下次 {when}",
                 "paused": "已暂停",
@@ -17397,17 +17686,17 @@
             "dialog": {
                 "runs": "运行内容",
                 "kindCommand": "命令",
-                "kindAgent": "代理会话",
-                "agent": "代理",
+                "kindAgent": "智能体会话",
+                "agent": "智能体",
                 "agentReasons": {
                     "pinnedElsewhere": "已固定到另一台计算机",
-                    "notPinned": "未固定到此计算机，请在代理的“能力”标签页中固定",
+                    "notPinned": "未固定到此计算机，请在智能体的“能力”标签页中固定",
                     "needsOrganization": "固定需要有组织"
                 },
-                "noPinnedAgent": "没有代理固定到 {computer}。请先在代理的“能力”标签页中固定一个。",
+                "noPinnedAgent": "没有智能体固定到 {computer}。请先在智能体的“能力”标签页中固定一个。",
                 "prompt": "提示",
                 "promptPlaceholder": "对 acme/api 中的新 Issue 进行分类并添加标签",
-                "provider": "代理 CLI",
+                "provider": "智能体 CLI",
                 "checkout": "工作副本",
                 "checkoutHome": "主文件夹 (~)",
                 "credentialTitle": "计算机上的登录",
@@ -17607,7 +17896,7 @@
             },
             "kinds": {
                 "owner": "您的",
-                "agent": "代理"
+                "agent": "智能体"
             },
             "states": {
                 "starting": "正在启动",
@@ -17618,7 +17907,7 @@
                 "ended": "已结束",
                 "consentManage": "要使用所有者会话，需要在此计算机上启用管理。",
                 "consentCommand": "在 {node} 上运行以下命令：",
-                "consentWork": "要使用代理，需要在此计算机上启用接收工作：ever-works-node start --work",
+                "consentWork": "要使用智能体，需要在此计算机上启用接收工作：ever-works-node start --work",
                 "daemonDown": "{node} 上的会话守护进程未运行：{reason}",
                 "daemonDownNoReason": "{node} 上的会话守护进程未运行。",
                 "daemonDownBody": "节点以 --manage 或 --work 运行时，它会自动启动。如果一直失败，请在 {node} 上运行 ever-works-node doctor 查看原因。",
@@ -17642,20 +17931,20 @@
                 "live": "运行中",
                 "ended": "已结束",
                 "empty": "{node} 上还没有会话。",
-                "emptyBody": "在此启动 Shell 或代理，关闭标签页后它仍会继续运行。",
+                "emptyBody": "在此启动 Shell 或智能体，关闭标签页后它仍会继续运行。",
                 "newSession": "新建会话",
                 "loadFailed": "无法加载会话。",
                 "retry": "重试",
                 "startedByYou": "由您启动",
                 "startedByOther": "由其他人启动",
-                "startedByAgent": "由代理启动",
+                "startedByAgent": "由智能体启动",
                 "noLive": "{node} 上当前没有正在运行的会话。"
             },
             "start": {
                 "title": "新建会话",
                 "who": "由谁运行",
                 "you": "您：以您的身份，使用您的登录运行",
-                "agent": "代理：隔离运行，拥有自己的运行记录",
+                "agent": "智能体：隔离运行，拥有自己的运行记录",
                 "what": "运行什么",
                 "where": "在哪里运行",
                 "folderLabel": "{node} 上的文件夹",
@@ -17678,10 +17967,10 @@
                 "costAgent": "{agent} 在 {node} 上隔离运行，使用自己的配置，绝不使用您的配置。本次运行及其费用会显示在“活动 → 运行”中。",
                 "noConsent": "要使用所有者会话，{node} 需要 --manage。",
                 "failed": "无法启动会话。",
-                "agentPick": "代理",
-                "noAgents": "您还没有代理。请先在“代理”页面创建一个。",
-                "agentShellNot": "代理操作的是 CLI，而不是 Shell",
-                "firstMessageRequired": "代理会话必填：代理应该做什么（3–4000 个字符）。",
+                "agentPick": "智能体",
+                "noAgents": "您还没有智能体。请先在“智能体”页面创建一个。",
+                "agentShellNot": "智能体操作的是 CLI，而不是 Shell",
+                "firstMessageRequired": "智能体会话必填：智能体应该做什么（3–4000 个字符）。",
                 "queuedHint": "{node} 一有空闲槽位，会话就会启动；在此之前会一直等待。"
             },
             "detail": {
@@ -17703,7 +17992,7 @@
                 "discardHeld": "放弃",
                 "endedExit": "{time} 结束 · 退出代码 {code}",
                 "endedUser": "{time} 结束 · 由用户结束",
-                "endedAgent": "{time} 结束 · 由代理结束",
+                "endedAgent": "{time} 结束 · 由智能体结束",
                 "endedNodeRestart": "{time} 结束 · {node} 已重启，上方是其保留的最后屏幕内容",
                 "endedDrain": "{time} 结束 · Fleet 排空",
                 "endedKillSwitch": "{time} 结束 · Fleet 停止指令",
@@ -17726,7 +18015,7 @@
                 "startedBy": "启动者：{who}",
                 "startedByYou": "您",
                 "startedByOther": "其他人",
-                "startedByAgent": "代理",
+                "startedByAgent": "智能体",
                 "runningFor": "已运行 {elapsed}",
                 "ranFor": "运行了 {elapsed}",
                 "releaseKeyboard": "按两次 Esc 可离开终端。",
@@ -17802,7 +18091,7 @@
                 "nothingYet": "尚未录制任何内容。",
                 "driverSpan": "{name}：{from}–{to} 操作",
                 "someone": "某人",
-                "anAgent": "代理",
+                "anAgent": "智能体",
                 "play": "播放",
                 "pause": "暂停",
                 "restart": "从头开始",
@@ -17815,7 +18104,7 @@
             "card": {
                 "you": "您：{text}",
                 "agent": "{who}：{text}",
-                "agentFallback": "代理",
+                "agentFallback": "智能体",
                 "exited": "已退出，退出代码 {code}",
                 "unconfirmed": "{node} 在完成之前重启了",
                 "needsYouNoPrompt": "正在等待您处理。打开会话查看它在询问什么",
@@ -17834,7 +18123,7 @@
                 "codex": "状态根据屏幕内容判断（Codex 仅在一轮结束时上报）",
                 "screen": "状态根据屏幕内容判断",
                 "fromScreen": "根据屏幕内容",
-                "shell": "Shell：无代理状态",
+                "shell": "Shell：无智能体状态",
                 "notifyReplaced": "您自己的 Codex notify 命令不会在此会话中运行",
                 "noTokens": "获取状态不消耗模型 token"
             },
@@ -17869,11 +18158,11 @@
                 "newSession": "在计算机上启动会话",
                 "toggleBoard": "看板",
                 "toggleList": "列表",
-                "filterAgent": "代理",
+                "filterAgent": "智能体",
                 "filterComputer": "计算机",
                 "filterKind": "类型",
                 "filterState": "状态",
-                "allAgents": "所有代理",
+                "allAgents": "所有智能体",
                 "allComputers": "所有计算机",
                 "allKinds": "所有类型",
                 "allStates": "所有状态",
@@ -17885,14 +18174,14 @@
                 "week": "周",
                 "you": "您",
                 "shells": "Shell",
-                "anAgent": "代理",
+                "anAgent": "智能体",
                 "dayHeading": "{period} · {who} ({count})",
                 "weekHeading": "{period} 当周 · {who} ({count})",
                 "answer": "回答",
                 "reasons": {
                     "exit": "退出代码 {code}",
                     "user": "由用户结束",
-                    "agent": "由其代理结束",
+                    "agent": "由其智能体结束",
                     "nodeRestart": "计算机已重启",
                     "timeout": "已超时",
                     "killSwitch": "Fleet 停止指令",
@@ -17903,7 +18192,7 @@
                 "online": "在线",
                 "offline": "离线",
                 "sessions": "{count, plural, other {# 个会话}}",
-                "manageOnly": "要使用代理，需要在此启用接收工作",
+                "manageOnly": "要使用智能体，需要在此启用接收工作",
                 "newSession": "新建会话",
                 "noComputers": "还没有计算机。请在“Fleet → 计算机”中添加。"
             },
@@ -18112,7 +18401,7 @@
                 "refresh": "刷新画面",
                 "close": "关闭预览",
                 "connecting": "正在 {name} 上启动预览浏览器…",
-                "driving": "您正在操作 {name} 上的预览浏览器。它归您专用，没有代理使用此配置文件。",
+                "driving": "您正在操作 {name} 上的预览浏览器。它归您专用，没有智能体使用此配置文件。",
                 "endsIn": "在您离开时或 {time} 后结束。",
                 "ended": "此预览已结束。请从列表中重新打开。",
                 "a11y": "{name} 上 :{port} 的预览"
@@ -18124,7 +18413,7 @@
             },
             "settings": {
                 "title": "预览浏览器",
-                "body": "允许“打开”在此计算机上没有代理使用的浏览器配置文件中显示页面。",
+                "body": "允许“打开”在此计算机上没有智能体使用的浏览器配置文件中显示页面。",
                 "saved": "已保存。",
                 "failed": "无法开启或关闭预览浏览器。"
             },
@@ -18140,7 +18429,7 @@
                 "limit": "您已打开 4 个预览，请关闭一个。",
                 "limitRow": ":{port}（剩余 {left}）",
                 "failed": "无法打开预览",
-                "openedByAgent": "由代理为您打开"
+                "openedByAgent": "由智能体为您打开"
             },
             "watch": "监视",
             "watchStopped": "{name} 上 :{port} 的服务器已停止",
@@ -18829,7 +19118,7 @@
                     "body": "它会自动重新连接，请稍后重试。"
                 },
                 "settingsOn": "在 {name} 上：{path} → 允许 ever-works-screen。",
-                "browserStill": "您仍可观看此计算机上代理的浏览器。",
+                "browserStill": "您仍可观看此计算机上智能体的浏览器。",
                 "copy": "复制",
                 "copied": "已复制",
                 "tryAgain": "重试",
@@ -19126,7 +19415,7 @@
                 "onComputer": "在 {computer} 上",
                 "sessions": "会话",
                 "agentSessions": "{name} {count}",
-                "unknownAgent": "代理",
+                "unknownAgent": "智能体",
                 "ownerSessions": "所有者会话 {count}",
                 "otherSessions": "其他（并非从 Ever Works 启动）{count}",
                 "otherNotShown": "其他：未显示",
@@ -19145,7 +19434,7 @@
                 "title": "按计算机统计的 Fleet 工作：过去 30 天，按标价",
                 "row": "{cost} · {requests} 次请求",
                 "tokensOnly": "仅 token",
-                "none": "过去 30 天内没有统计到此代理的 Fleet 工作。",
+                "none": "过去 30 天内没有统计到此智能体的 Fleet 工作。",
                 "error": "无法加载 Fleet 用量：{hint}"
             },
             "schedule": {
@@ -19377,11 +19666,11 @@
             }
         },
         "agents": {
-            "title": "代理",
-            "noneReady": "在线，但目前没有代理可以在此计算机上工作。",
-            "noneInstalledOnline": "在线，但此计算机上未安装代理 CLI。",
-            "noneInstalled": "此计算机上未安装代理 CLI。",
-            "unknown": "代理状态未知。请更新此计算机上的节点以查看状态。",
+            "title": "智能体",
+            "noneReady": "在线，但目前没有智能体可以在此计算机上工作。",
+            "noneInstalledOnline": "在线，但此计算机上未安装智能体 CLI。",
+            "noneInstalled": "此计算机上未安装智能体 CLI。",
+            "unknown": "智能体状态未知。请更新此计算机上的节点以查看状态。",
             "status": {
                 "ready": "就绪",
                 "not_signed_in": "未登录",
@@ -19432,7 +19721,7 @@
                 "cost": "花费 {amount}",
                 "countsFloor": "完成至少 {runs} 次，失败至少 {failed} 次"
             },
-            "undetermined": "无法确定代理能否在此计算机上工作。",
+            "undetermined": "无法确定智能体能否在此计算机上工作。",
             "reason": {
                 "org_access_disabled": "该组织已禁用此 CLI 的订阅访问。请使用 API 密钥，或请管理员启用访问。",
                 "permission_denied": "API 拒绝了此账户（403）。它可能无权使用此 CLI 或模型。",
@@ -19448,7 +19737,7 @@
                 "status_unavailable": "此版本的 CLI 无法报告登录状态。请更新 CLI。",
                 "probe_timed_out": "启动时查找此 CLI 超时。请在计算机不太繁忙时重新启动节点。",
                 "cli_too_old": "此 CLI 版本对该节点来说过旧。请更新 CLI。",
-                "no_executor": "此节点版本无法使用此 CLI 运行代理工作。",
+                "no_executor": "此节点版本无法使用此 CLI 运行智能体工作。",
                 "verdict_stale": "上次运行被拒绝，此后没有再运行，因此当前状态未知。"
             },
             "limitWindow": {
@@ -19481,7 +19770,7 @@
             "legalName": "法定名称",
             "staffing": "初始员工",
             "staffingNone": "无",
-            "staffingHelp": "代理加入时处于暂停状态，由您来开启。",
+            "staffingHelp": "智能体加入时处于暂停状态，由您来开启。",
             "missionTitle": "首个使命",
             "missionGoal": "目标",
             "create": "创建公司",
@@ -19722,10 +20011,10 @@
     "emailAddressVerify": {
         "metaTitle": "确认电子邮件地址",
         "title": "确认此电子邮件地址",
-        "intro": "添加此地址是为了让 AI 代理用它发送邮件。仅在您知情的情况下进行确认。",
+        "intro": "添加此地址是为了让 AI 智能体用它发送邮件。仅在您知情的情况下进行确认。",
         "confirm": "确认此地址",
         "confirming": "正在确认…",
-        "confirmed": "地址已确认。代理现在可以用它发送邮件。",
+        "confirmed": "地址已确认。智能体现在可以用它发送邮件。",
         "invalid": "此链接无效或已过期（链接有效期为 24 小时）。请从 {settings} → {integrations} → {emails} 发送新链接。"
     }
 }

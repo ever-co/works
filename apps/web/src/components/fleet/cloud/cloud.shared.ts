@@ -19,6 +19,7 @@ import {
 } from '@ever-works/contracts';
 import { formatMoney, WHOLE_AMOUNT } from '@/lib/utils/money';
 import { sizeText } from '@/lib/utils/size-text';
+import { fleetDuration } from '../fleet-duration.shared';
 
 /**
  * Cloud computers (FL-17) — the pure half of the web surface: what a row, the
@@ -57,17 +58,20 @@ export function formatMemory(mib: number, locale: string): string {
 /** `3 d 7 h`, `4 h`, `12 min` — how long since an instant. */
 export function formatSince(
     at: string | null | undefined,
+    locale: string,
     nowMs: number = Date.now(),
 ): string | null {
     const ms = at ? nowMs - Date.parse(at) : NaN;
     if (!Number.isFinite(ms) || ms < 0) return null;
     const minutes = Math.floor(ms / 60_000);
-    if (minutes < 60) return `${Math.max(1, minutes)} min`;
+    if (minutes < 60) return fleetDuration(Math.max(1, minutes), 'minute', locale);
     const hours = Math.floor(minutes / 60);
-    if (hours < 48) return `${hours} h`;
+    if (hours < 48) return fleetDuration(hours, 'hour', locale);
     const days = Math.floor(hours / 24);
     const rest = hours - days * 24;
-    return rest > 0 ? `${days} d ${rest} h` : `${days} d`;
+    const wholeDays = fleetDuration(days, 'day', locale);
+    if (rest === 0) return wholeDays;
+    return `${wholeDays} ${fleetDuration(rest, 'hour', locale)}`;
 }
 
 /** The message key under `fleet.cloud.progress` for a phase (camelCase keys, CONTRACTS i18n rule). */

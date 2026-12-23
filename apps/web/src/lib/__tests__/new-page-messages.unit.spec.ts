@@ -20,5 +20,6 @@ describeAreaStrings({
         'chips.task': ['it', 'vi'],
         'chips.website': ['de', 'nl'],
     },
-    leafCount: 51,
+    gapsToFillIn: ['examples.landing-page.comparison'],
+    leafCount: 114,
 });

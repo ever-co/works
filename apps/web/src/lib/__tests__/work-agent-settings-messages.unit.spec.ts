@@ -13,5 +13,5 @@ describeAreaStrings({
         'metrics.works': ['hi', 'it', 'ja', 'ko', 'nl', 'pl', 'pt', 'ru', 'th', 'uk', 'vi', 'zh'],
         'sections.guardrails.title': ['de'],
     },
-    leafCount: 59,
+    leafCount: 71,
 });

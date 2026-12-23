@@ -281,7 +281,7 @@ export default function ProcessesTab({ node }: FleetComputerTabProps) {
                                     </td>
                                     <td className="px-3 py-1.5">{process.owner ?? '—'}</td>
                                     <td className="px-3 py-1.5 tabular-nums">
-                                        {formatRuntime(process.runtimeSec)}
+                                        {formatRuntime(process.runtimeSec, locale)}
                                     </td>
                                     <td
                                         dir="ltr"

@@ -1573,7 +1573,13 @@
             "menu": {
                 "chat": "En discuter"
             },
-            "loadFailed": "Impossible de charger les Missions."
+            "loadFailed": "Impossible de charger les Missions.",
+            "statuses": {
+                "active": "Active",
+                "paused": "En pause",
+                "completed": "Terminée",
+                "failed": "Échouée"
+            }
         },
         "memoryPage": {
             "files": {
@@ -5665,6 +5671,20 @@
                     "goalError": "Échec de la mise en file d'attente de la demande de build",
                     "goalCanceled": "Demande de build de l'agent Work annulée",
                     "cancelError": "Échec de l'annulation de la demande de build"
+                },
+                "statuses": {
+                    "pending": "En attente",
+                    "queued": "En file d’attente",
+                    "planning": "Planification en cours",
+                    "researching": "Recherche en cours",
+                    "generating": "Génération en cours",
+                    "writing": "Rédaction en cours",
+                    "running": "En cours",
+                    "waiting-for-approval": "En attente d’approbation",
+                    "completed": "Terminée",
+                    "canceled": "Annulée",
+                    "rejected": "Rejetée",
+                    "failed": "Échouée"
                 }
             },
             "data": {
@@ -6624,6 +6644,7 @@
                     "saved": "Plafond de coûts de la Fleet enregistré",
                     "cleared": "Plafond de coûts de la Fleet effacé",
                     "invalid": "Saisissez un montant positif en dollars jusqu’à 100000, ou laissez le champ vide",
+                    "whichAmount": "Quel montant voulez-vous dire ?",
                     "nodeTitle": "Plafond de coûts quotidien pour ce nœud",
                     "nodeHint": "Dépenses de modèles que ce nœud peut déclarer par jour UTC, en USD. Si le plafond est dépassé, ce nœud est vidé pour le reste de la journée ; après minuit UTC, il reprend du service de lui-même, sauf si vous l’avez désactivé vous-même. Un champ vide hérite de la valeur par défaut du déploiement. Un plafond sur un nœud dont la CLI ne déclare aucun prix (Codex) s’applique par précaution : la première exécution terminée le vide.",
                     "nodeInherit": "Hérite de la valeur par défaut du déploiement",
@@ -12073,6 +12094,99 @@
                     "subtitle": "Importez un Work que vous avez déjà : dépôt, éléments et paramètres du fournisseur.",
                     "cta": "Importer maintenant"
                 }
+            },
+            "exampleHint": "ex. « {example} »",
+            "examples": {
+                "mission": {
+                    "aiCodingAssistants": "Sélectionner les meilleurs assistants de code IA et mettre la liste à jour chaque semaine",
+                    "climateTech": "Tenir un annuaire des entreprises de la climate tech ouvertes au télétravail",
+                    "mcpServers": "Suivre les nouveaux serveurs MCP publiés chaque semaine et signaler les plus marquants",
+                    "observability": "Publier chaque mois un comparatif à jour des outils d'observabilité open source, destiné aux investisseurs",
+                    "eslintRules": "Garder une liste awesome de règles ESLint pour TypeScript à jour avec les dernières versions"
+                },
+                "idea": {
+                    "aiCodingAgents": "Une sélection des meilleurs agents de code IA sortis cette année",
+                    "reactState": "Liste awesome : les meilleures bibliothèques de gestion d'état pour React, avec benchmarks",
+                    "mcpDirectory": "Annuaire de serveurs MCP : fonctionnalités, langage, commande d'installation, dépôt source",
+                    "sdkKnowledgeBase": "Base de connaissances pour notre SDK open source, avec recherche et gestion des versions",
+                    "indieGameBlog": "Blog sur le développement de jeux indépendants, avec des catégories pour les post-mortems et les outils"
+                },
+                "agent": {
+                    "safetyPapers": "Assistant de recherche qui récupère des articles sur la sûreté de l’IA et les résume chaque semaine",
+                    "directoryEditor": "Rédacteur qui réécrit les descriptions de notre annuaire sur un ton homogène",
+                    "releaseNotes": "Rédacteur de notes de version qui suit un dépôt et propose des brouillons",
+                    "pullRequestTriage": "Agent qui étiquette les nouvelles pull requests de la communauté et suggère des relecteurs"
+                },
+                "task": {
+                    "missionBacklog": "Passer en revue le backlog de la Mission et marquer les éléments périmés à vérifier",
+                    "weeklyRefresh": "Lancer la mise à jour hebdomadaire des données de l’annuaire d’outils IA",
+                    "launchChecklist": "Rédiger la liste de vérification pour le lancement du nouveau modèle de site",
+                    "pricingSync": "Aligner les textes du site sur les derniers changements de prix"
+                },
+                "website": {
+                    "designStudio": "Site moderne pour un petit studio de design, avec études de cas et formulaire de contact",
+                    "saasMarketing": "Site marketing pour un SaaS B2B, avec tarifs, intégrations et documentation",
+                    "photographer": "Portfolio d’une photographe indépendante, avec galeries par genre et témoignages",
+                    "dentist": "Site de cinq pages pour mon cabinet dentaire : soins, équipe et rendez-vous en ligne",
+                    "nonProfit": "Site d’une association avec dons, programmes, chiffres d’impact et inscription des bénévoles"
+                },
+                "landing-page": {
+                    "waitlist": "Page d’attente pour un copilote IA de support client, avec démo et FAQ",
+                    "earbuds": "Page de lancement d’écouteurs à réduction de bruit, avec caractéristiques, vidéo et précommande",
+                    "pricingBenchmark": "Page pour télécharger un rapport gratuit sur les prix des SaaS",
+                    "webinar": "Page d’inscription à un webinaire, avec intervenants, programme et compte à rebours",
+                    "comparison": "Page de comparaison : nous et '<concurrent>', avec tableau des fonctions et guide de migration"
+                },
+                "blog": {
+                    "indieGames": "Blog personnel sur le développement de jeux indépendants, avec bilans et tags d’outils",
+                    "engineering": "Blog technique avec RSS, coloration du code, pages d’auteur et aperçus de liens",
+                    "aiResearch": "Blog de résumés de recherche en IA : un article en 200 mots par jour, avec les sources",
+                    "founderJournal": "Journal de fondateur : progrès de la semaine, avec tags revenus, recrutement et produit",
+                    "recipes": "Blog de recettes avec données structurées, calcul des quantités et filtres par catégorie"
+                },
+                "directory": {
+                    "codingAssistants": "Annuaire d’assistants de code IA avec avis, tarifs et éditeurs compatibles",
+                    "agentSkills": "Annuaire de compétences d’agents pour Claude Code : catégories, installation, démos",
+                    "remoteCompanies": "Annuaire d’entreprises en télétravail, avec fuseaux horaires, avantages et technologies",
+                    "climateTech": "Annuaire de start-up du climat par secteur, avec stade de financement et taille d’équipe",
+                    "mcpServers": "Annuaire de serveurs MCP : fonctions, langage, commande d’installation, dépôt source"
+                },
+                "awesome-repo": {
+                    "reactState": "Liste awesome de bibliothèques React de gestion d’état, avec benchmarks et compromis",
+                    "eslintRules": "Liste awesome de règles ESLint pour TypeScript, avec exemples et cas où les désactiver",
+                    "selfHostable": "Liste awesome d’alternatives open source aux SaaS à héberger soi-même, classées et prêtes pour Docker",
+                    "agentFrameworks": "Liste awesome de frameworks d’agents (LangChain, AutoGen, CrewAI…) avec avantages et inconvénients",
+                    "designResources": "Liste awesome de ressources de design gratuites pour fondateurs indépendants : icônes, illustrations, polices"
+                },
+                "knowledge-base": {
+                    "helpCentre": "Centre d’aide pour une app de gestion de projet : premiers pas, facturation, intégrations, dépannage",
+                    "sdk": "Base de connaissances pour notre SDK open source : installation, configuration, référence API, FAQ",
+                    "smartThermostat": "Articles d’aide pour un thermostat connecté : mise en route, Wi-Fi, horaires, codes d’erreur",
+                    "remoteTeam": "Guide pour une équipe à distance : arrivée, outils, frais, astreintes"
+                },
+                "repo": {
+                    "platform": "https://github.com/ever-co/works — le monorepo de la plateforme",
+                    "directoryTemplate": "https://github.com/ever-works/directory-web-template — le modèle d’annuaire",
+                    "service": "https://github.com/my-org/my-service — un dépôt de service où les agents doivent travailler",
+                    "anyRepository": "https://github.com/my-org/.github — n’importe quel dépôt GitHub auquel vous avez accès"
+                },
+                "app": {
+                    "ownCopy": "https://github.com/owner/repo — une app open source dont vous voulez votre propre copie",
+                    "scheduling": "https://github.com/calcom/cal.com — la prise de rendez-vous que je veux exécuter sur mon propre cluster",
+                    "analytics": "https://github.com/umami-software/umami — des statistiques que je veux héberger et faire évoluer"
+                },
+                "company": {
+                    "consultancy": "Acme Inc. — une organisation pour notre cabinet de conseil",
+                    "productLines": "Globex Holdings — l’entité mère de nos gammes de produits",
+                    "research": "Soylent Labs — entité de recherche pour des expériences en IA",
+                    "billing": "Initech LLC — entité de facturation pour nos clients SaaS"
+                },
+                "store": {
+                    "ceramics": "Catalogue de tasses, bols et assiettes en céramique faits main, avec prix et conseils d’entretien",
+                    "coffee": "Cafés de spécialité par origine et torréfaction, avec notes de dégustation et prix",
+                    "refurbishedLaptops": "Ordinateurs portables reconditionnés avec caractéristiques, état et prix",
+                    "bakery": "Pains, viennoiseries et gâteaux d’une boulangerie de quartier, avec prix et allergènes"
+                }
             }
         },
         "workCreation": {
@@ -13540,6 +13654,181 @@
                 "copied": "Copié",
                 "copyNow": "Copiez-le maintenant : il n'est affiché qu'ici, une seule fois. Il n'est pas enregistré dans cette conversation et Ever SI ne peut pas le voir.",
                 "shownOnce": "Un secret a été affiché une fois lors de l'exécution. Il n'est pas conservé dans la conversation ; créez-en un nouveau dans les paramètres si vous ne l'avez plus."
+            },
+            "canvas": {
+                "yes": "Oui",
+                "no": "Non",
+                "region": "Canevas",
+                "close": "Fermer le canevas",
+                "image": "Image {number}",
+                "unreadable": "Impossible d’afficher cette carte",
+                "empty": {
+                    "chart": "Aucune donnée pour le graphique",
+                    "rows": "Aucune ligne",
+                    "columns": "Aucune colonne",
+                    "values": "Aucune valeur",
+                    "events": "Aucun événement",
+                    "sides": "Il faut deux éléments à comparer",
+                    "content": "Aucun contenu",
+                    "images": "Aucune image",
+                    "stages": "Aucune étape",
+                    "metrics": "Aucun indicateur",
+                    "data": "Aucune donnée",
+                    "points": "Pas assez de points",
+                    "items": "Aucun élément",
+                    "steps": "Aucune étape",
+                    "badges": "Aucun badge",
+                    "days": "Aucun jour"
+                },
+                "question": {
+                    "unreadable": "Impossible d’afficher cette question",
+                    "freeText": "Réponse libre",
+                    "yesNo": "{prompt} (oui/non)",
+                    "pickAny": "{prompt} (plusieurs choix possibles : {options})",
+                    "inOwnWords": "{prompt} (texte libre)",
+                    "approve": "{prompt} (à approuver : {action})"
+                },
+                "answer": {
+                    "unreadable": "Impossible d’afficher cette réponse",
+                    "confirmed": "Confirmé",
+                    "declined": "Refusé",
+                    "nothingSelected": "Rien de sélectionné",
+                    "empty": "(vide)",
+                    "approved": "Approuvé",
+                    "rejected": "Rejeté",
+                    "to": "Réponse à {question}"
+                }
+            },
+            "reports": {
+                "what": {
+                    "tasks": "Tâches",
+                    "agents": "Agents",
+                    "missions": "Missions",
+                    "ideas": "Idées",
+                    "works": "Works",
+                    "skills": "Compétences",
+                    "notifications": "Notifications",
+                    "webhooks": "Webhooks",
+                    "plugins": "Plugins",
+                    "organizations": "Organisations",
+                    "templates": "Modèles",
+                    "comparisons": "Comparaisons",
+                    "members": "Membres",
+                    "items": "Éléments",
+                    "activity": "Activité",
+                    "channels": "Canaux de notification",
+                    "deliveries": "Livraisons de webhooks",
+                    "conversations": "Conversations",
+                    "emailAddresses": "Adresses e-mail",
+                    "emailMessages": "Messages e-mail",
+                    "apiKeys": "Clés API",
+                    "kbDocuments": "Documents de la base de connaissances",
+                    "kbTags": "Tags de la base de connaissances",
+                    "domains": "Domaines personnalisés",
+                    "catalogSkills": "Compétences du catalogue",
+                    "spend": "Dépenses",
+                    "deployments": "Déploiements"
+                },
+                "labels": {
+                    "totalSpend": "Dépenses totales",
+                    "period": "Période",
+                    "items": "Éléments",
+                    "categories": "Catégories",
+                    "tags": "Étiquettes",
+                    "comparisons": "Comparaisons",
+                    "count": "Nombre",
+                    "events": "Événements",
+                    "newItems": "Nouveaux éléments",
+                    "spend": "Dépenses ($)",
+                    "pluginsBilled": "Plugins facturés",
+                    "budgetUsed": "Budget utilisé",
+                    "currentSpend": "Dépenses actuelles",
+                    "cap": "Plafond mensuel",
+                    "percentUsed": "Pourcentage utilisé",
+                    "currency": "Devise",
+                    "periodStart": "Début de la période",
+                    "periodEnd": "Fin de la période"
+                },
+                "values": {
+                    "true": "Oui",
+                    "false": "Non",
+                    "pending": "En attente",
+                    "in_progress": "En cours",
+                    "completed": "Terminé",
+                    "failed": "Échoué",
+                    "cancelled": "Annulé",
+                    "queued": "En file d'attente",
+                    "building": "Construction",
+                    "accepted": "Acceptées",
+                    "dismissed": "Écartées",
+                    "active": "Actif",
+                    "paused": "En pause",
+                    "draft": "Brouillon",
+                    "archived": "Archivé",
+                    "running": "En cours",
+                    "error": "Erreur",
+                    "ready": "Prêt",
+                    "success": "Réussi",
+                    "warning": "Avertissement",
+                    "info": "Info",
+                    "delivered": "Livré",
+                    "retrying": "Nouvelle tentative en cours",
+                    "sent": "Envoyé",
+                    "received": "Reçu",
+                    "scheduled": "Planifié",
+                    "initializing": "Initialisation",
+                    "deploying": "Déploiement en cours",
+                    "verifying": "Vérification",
+                    "timeout": "Délai dépassé",
+                    "rolled_back": "Retour arrière effectué",
+                    "superseded": "Remplacé",
+                    "unknown": "Inconnu"
+                },
+                "domainTypes": {
+                    "software": "Logiciel",
+                    "ecommerce": "E-commerce",
+                    "services": "Services",
+                    "general": "Général"
+                },
+                "title": "{what} {how}",
+                "usageOverview": "Aperçu de l’utilisation",
+                "accountSpend": "Dépenses du compte",
+                "grouped": "{count, plural, one {# élément} other {# éléments}} {how}",
+                "items": "{count, plural, one {# élément} other {# éléments}}",
+                "runs": "{count, plural, one {# exécution de génération} other {# exécutions de génération}}",
+                "untitled": "Sans titre",
+                "priority": "Priorité : {priority}",
+                "how": {
+                    "byStatus": "par statut",
+                    "byPriority": "par priorité",
+                    "byType": "par type",
+                    "byCategory": "par catégorie",
+                    "byScope": "par portée",
+                    "byAiProvider": "par fournisseur d’IA",
+                    "byModel": "par modèle",
+                    "byDirection": "par sens",
+                    "byRole": "par rôle",
+                    "byClass": "par classe",
+                    "byVerification": "par vérification",
+                    "byEnabled": "par état d’activation",
+                    "byRead": "par état de lecture",
+                    "byDomainType": "par secteur",
+                    "byDeployProvider": "par fournisseur de déploiement",
+                    "byTemplate": "par modèle de site web",
+                    "byPlugin": "par plugin",
+                    "byField": "par {field}",
+                    "perDay": "par jour",
+                    "createdPerDay": "par jour de création",
+                    "generatedPerDay": "par jour de génération",
+                    "overTime": "au fil du temps",
+                    "total": "au total",
+                    "board": "en tableau"
+                },
+                "errors": {
+                    "failed": "La requête a échoué",
+                    "noData": "Il n’y a pas encore de données pour ce rapport.",
+                    "needsWork": "Sur quel Work ce rapport doit-il porter ?"
+                }
             }
         },
         "plugins": {

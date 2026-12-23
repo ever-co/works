@@ -3,8 +3,8 @@ import { render, screen } from '@testing-library/react';
 import type { FleetNodeView } from '@ever-works/contracts';
 
 vi.mock('next-intl', () => ({
-    useLocale: () => 'en',
     useTranslations: () => (key: string) => key,
+    useLocale: () => 'en',
 }));
 vi.mock('@/i18n/navigation', () => ({ Link: () => null }));
 vi.mock('../machine/MachineTabNotice', () => ({ MachineTabNotice: () => null }));

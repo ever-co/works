@@ -132,7 +132,10 @@ export function WorkflowRunTrace({ run, graph }: { run: WorkflowRunDetail; graph
                     {t('output')}
                 </h3>
                 {hasOutput ? (
-                    <pre className="max-h-96 overflow-auto rounded-md bg-surface-secondary dark:bg-white/5 p-3 text-xs">
+                    <pre
+                        dir="auto"
+                        className="max-h-96 overflow-auto rounded-md bg-surface-secondary dark:bg-white/5 p-3 text-xs"
+                    >
                         {stringifyOutput(run.output)}
                     </pre>
                 ) : (

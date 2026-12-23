@@ -532,7 +532,7 @@ export default function DockerTab({ node }: FleetComputerTabProps) {
                                                 {formatBytes(image.sizeBytes, locale)}
                                             </td>
                                             <td className="px-3 py-1.5 text-xs">
-                                                {formatSince(image.createdAt) ?? '—'}
+                                                {formatSince(image.createdAt, locale) ?? '—'}
                                             </td>
                                             <td className="px-3 py-1.5 text-xs">
                                                 {image.inUseBy > 0

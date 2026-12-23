@@ -164,7 +164,7 @@ export function PluginSettings({ plugin, oauthConnection, deviceAuthStatus }: Pl
                 href={ROUTES.DASHBOARD_PLUGINS}
                 className="inline-flex items-center gap-1.5 text-sm text-text-muted dark:text-text-muted-dark hover:text-text dark:hover:text-text-dark transition-colors"
             >
-                <ArrowLeft className="w-4 h-4" />
+                <ArrowLeft className="w-4 h-4 rtl:rotate-180" />
                 {t('backToPlugins')}
             </Link>
 

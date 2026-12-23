@@ -92,7 +92,7 @@ export function InboxDecisionDetail({
                             aria-label={tDecisions('detail.previousDecision')}
                             data-testid="decision-previous"
                         >
-                            <ArrowLeft className="w-4 h-4" />
+                            <ArrowLeft className="w-4 h-4 rtl:rotate-180" />
                         </Button>
                         {position !== null && (
                             <span
@@ -110,7 +110,7 @@ export function InboxDecisionDetail({
                             aria-label={tDecisions('detail.nextDecision')}
                             data-testid="decision-next"
                         >
-                            <ArrowRight className="w-4 h-4" />
+                            <ArrowRight className="w-4 h-4 rtl:rotate-180" />
                         </Button>
                     </div>
                 </div>
