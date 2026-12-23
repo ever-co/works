@@ -7,6 +7,7 @@ import { Select } from '@/components/ui/select';
 import { listAgentOptionsAction } from '@/app/actions/agents';
 import { cn } from '@/lib/utils/cn';
 import type { AgentPickerOption, AgentStatus } from '@/lib/api/agents.shared';
+import { readableErrorMessage } from '@/lib/readable-error-message';
 
 /** Matches the bulk Agent read the Teams and Skills surfaces already do. */
 const AGENT_PICKER_LIMIT = 100;
@@ -112,7 +113,7 @@ export function AgentSelect({
                 if (!cancelled) setAgents(rows);
             } catch (err) {
                 if (!cancelled) {
-                    setLoadError(err instanceof Error ? err.message : 'Failed to load Agents.');
+                    setLoadError(readableErrorMessage(err, 'Failed to load Agents.'));
                 }
             } finally {
                 if (!cancelled) setLoading(false);

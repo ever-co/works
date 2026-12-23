@@ -17,6 +17,7 @@ import {
     DialogHeader,
     DialogTitle,
 } from '@/components/ui/dialog';
+import { readableErrorMessage } from '@/lib/readable-error-message';
 
 const SEARCH_DEBOUNCE_MS = 250;
 
@@ -110,7 +111,7 @@ export function AssignScopeTaskDialog({
                 if (!signal.cancelled) setCandidates(rows);
             } catch (error) {
                 if (!signal.cancelled) {
-                    setLoadError(error instanceof Error ? error.message : t('assignLoadFailed'));
+                    setLoadError(readableErrorMessage(error, t('assignLoadFailed')));
                 }
             } finally {
                 if (!signal.cancelled) setLoading(false);
@@ -170,7 +171,7 @@ export function AssignScopeTaskDialog({
                 onAssigned?.();
                 router.refresh();
             } catch (error) {
-                toast.error(error instanceof Error ? error.message : t('assignFailed'));
+                toast.error(readableErrorMessage(error, t('assignFailed')));
             } finally {
                 setAssigningId(null);
             }

@@ -21,6 +21,7 @@ import { SHORT_DATE, useDateTimeText } from '@/components/ui/show-datetime';
 import { cn } from '@/lib/utils/cn';
 import { uploadFile, UploadError } from '@/lib/api/uploads';
 import { useUploadErrorMessage } from '@/lib/hooks/use-upload-error-message';
+import { readableErrorMessage } from '@/lib/readable-error-message';
 
 /**
  * Generic per-entity attachment panel — shared by the Mission, Idea,
@@ -248,7 +249,7 @@ export function EntityAttachmentsSection<TRow extends EntityAttachmentRow>({
                         if (err instanceof UploadError) {
                             message = uploadErrorMessage(err);
                         } else if (err instanceof Error) {
-                            message = err.message;
+                            message = readableErrorMessage(err, message);
                         }
                         setError(message);
                     }
@@ -283,11 +284,7 @@ export function EntityAttachmentsSection<TRow extends EntityAttachmentRow>({
                         return next;
                     });
                 } catch (err) {
-                    let message = tPanel('detachFailed');
-                    if (err instanceof Error && err.message) {
-                        message = err.message;
-                    }
-                    setError(message);
+                    setError(readableErrorMessage(err, tPanel('detachFailed')));
                 }
             })();
         });

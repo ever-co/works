@@ -2,6 +2,7 @@ import { createTranslator } from 'next-intl';
 import { describe, expect, it } from 'vitest';
 import { localeMessages, localeNames, readLocaleBundle } from './locale-messages';
 import { missingPluralForms } from './plural-forms';
+import { isOnlyTheProductWord } from './product-word';
 
 type Tree = { [key: string]: string | Tree };
 type Wrap = (chunks: string) => string;
@@ -201,7 +202,7 @@ export function describeAreaStrings(area: AreaStrings): void {
 
     const mayMatchEnglish = (path: string, locale: string): boolean => {
         const key = relative(path);
-        if (sameInEveryLocale.includes(key)) {
+        if (sameInEveryLocale.includes(key) || isOnlyTheProductWord(at(en, path) as string)) {
             return true;
         }
         return sameAsEnglishIn[key]?.includes(locale) ?? false;

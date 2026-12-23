@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import type { TaskAcceptanceCheck } from '@ever-works/contracts';
+import { hiddenServerError } from '@/lib/__tests__/hidden-server-error';
 
 /**
  * Review of #3164 — the New Task form:
@@ -131,5 +132,22 @@ describe('NewTaskForm — acceptance-check limits', () => {
         expect(createTask.mock.calls[0]![0].acceptanceChecks).toHaveLength(20);
         expect(push).toHaveBeenCalled();
         expect(screen.queryByRole('alert')).toBeNull();
+    });
+});
+
+describe('NewTaskForm — a refused create', () => {
+    it("shows the form's own text when a production build hides the reason", async () => {
+        createTask.mockRejectedValueOnce(hiddenServerError());
+        createWithChecks([row(1)]);
+        const alert = await screen.findByRole('alert');
+        expect(alert.textContent).toBe('createError');
+        expect(push).not.toHaveBeenCalled();
+    });
+
+    it('shows a real reason as it is', async () => {
+        createTask.mockRejectedValueOnce(new Error('Task title is too long'));
+        createWithChecks([row(1)]);
+        const alert = await screen.findByRole('alert');
+        expect(alert.textContent).toBe('Task title is too long');
     });
 });

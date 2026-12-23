@@ -52,6 +52,7 @@ import { IdeaSelect } from './IdeaSelect';
 // where a leading `/<invocation-slug>` is resolved server-side; the
 // popup is the discovery affordance for it.
 import { SlashCommandPopup, useSlashCommands } from '@/components/skills/SlashCommandAutocomplete';
+import { readableErrorMessage } from '@/lib/readable-error-message';
 
 // Status tones + dots mirror /tasks (TasksList) so colours stay
 // consistent across the list filter and the detail workflow buttons.
@@ -243,7 +244,7 @@ export function TaskDetailClient({
                     setMessages((prev) => [...prev, message]);
                     setDraft('');
                 } catch (err) {
-                    setPostError(err instanceof Error ? err.message : 'Failed to post');
+                    setPostError(readableErrorMessage(err, 'Failed to post'));
                 }
             })();
         });
@@ -258,7 +259,7 @@ export function TaskDetailClient({
                     const updated = await transitionTaskAction(task.id, to);
                     setCurrentStatus(updated.status);
                 } catch (err) {
-                    setTransitionError(err instanceof Error ? err.message : 'Transition failed');
+                    setTransitionError(readableErrorMessage(err, 'Transition failed'));
                 }
             })();
         });
@@ -276,7 +277,7 @@ export function TaskDetailClient({
                     setEditingDesc(false);
                     setConflictKey((prev) => prev + 1);
                 } catch (err) {
-                    setDescError(err instanceof Error ? err.message : t('saveDescriptionError'));
+                    setDescError(readableErrorMessage(err, t('saveDescriptionError')));
                 }
             })();
         });
@@ -299,9 +300,7 @@ export function TaskDetailClient({
                     router.refresh();
                 } catch (err) {
                     setExtraRepos(previous);
-                    setExtraReposError(
-                        err instanceof Error ? err.message : t('extraReposUpdateError'),
-                    );
+                    setExtraReposError(readableErrorMessage(err, t('extraReposUpdateError')));
                 }
             })();
         });
@@ -317,7 +316,7 @@ export function TaskDetailClient({
                     setWorkId(updated.workId);
                     router.refresh();
                 } catch (err) {
-                    setWorkError(err instanceof Error ? err.message : t('workUpdateError'));
+                    setWorkError(readableErrorMessage(err, t('workUpdateError')));
                 }
             })();
         });
@@ -338,7 +337,7 @@ export function TaskDetailClient({
                     setAgentId(updated.agentId ?? null);
                     router.refresh();
                 } catch (err) {
-                    setAgentError(err instanceof Error ? err.message : t('agentUpdateError'));
+                    setAgentError(readableErrorMessage(err, t('agentUpdateError')));
                 }
             })();
         });
@@ -359,7 +358,7 @@ export function TaskDetailClient({
                     setMissionId(updated.missionId ?? null);
                     router.refresh();
                 } catch (err) {
-                    setMissionError(err instanceof Error ? err.message : t('missionUpdateError'));
+                    setMissionError(readableErrorMessage(err, t('missionUpdateError')));
                 }
             })();
         });
@@ -376,7 +375,7 @@ export function TaskDetailClient({
                     setIdeaId(updated.ideaId ?? null);
                     router.refresh();
                 } catch (err) {
-                    setIdeaError(err instanceof Error ? err.message : t('ideaUpdateError'));
+                    setIdeaError(readableErrorMessage(err, t('ideaUpdateError')));
                 }
             })();
         });

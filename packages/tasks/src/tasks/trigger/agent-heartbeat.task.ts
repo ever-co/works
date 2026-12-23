@@ -180,6 +180,25 @@ async function claimedAgain(runs: AgentRunRepository, runId: string | undefined)
 }
 
 /**
+ * Ends a failed run. A write the database refuses every time must not keep
+ * the Agent from being released and its failure from being counted, so the
+ * hook goes on as before.
+ */
+async function endFailedRun(
+    runs: AgentRunRepository,
+    runId: string,
+    message: string,
+): Promise<void> {
+    try {
+        await runs.markFailed(runId, message);
+    } catch (err) {
+        heartbeatLogger.warn(
+            `Could not mark run ${runId} failed; releasing its Agent anyway: ${err}`,
+        );
+    }
+}
+
+/**
  * True when a later heartbeat or "Run now" claimed the Agent of this run,
  * however that claim ended. Asked when the run starts: the run no longer
  * holds its Agent then, and calling a model would pay for a second heartbeat
@@ -215,9 +234,9 @@ async function laterClaimAnswer(runId: string, question: () => Promise<boolean>)
  * `active`. The real prompt-assembly + LLM + skills + tools loop
  * lands in Phase 7 (`AgentRunService.execute`).
  *
- * Failure path: if the worker throws, the `onFailure` hook
- * increments the Agent's `errorCount` (auto-pausing past the
- * threshold) and marks the AgentRun row as `failed`. Releasing the
+ * Failure path: if the worker throws, the `onFailure` hook marks
+ * the AgentRun row as `failed`, then increments the Agent's
+ * `errorCount` (auto-pausing past the threshold). Releasing the
  * lock is intentional — leaving the Agent stuck in RUNNING would
  * hide it from the dispatcher forever; the stuck-row sweep in the
  * dispatcher is a backstop, not a primary path.
@@ -245,14 +264,18 @@ export const agentHeartbeatTask = task<'agent-heartbeat', AgentHeartbeatPayload>
                 const run = payload.runId
                     ? await runs.findById(payload.runId)
                     : await runs.findInFlightForAgent(payload.agentId);
+                // The run ends before the Agent is released. A resume reads the
+                // run to tell whether it still holds the Agent: one that found it
+                // running after the release put the Agent back to `running` with
+                // nothing left to end it, until the stuck sweep.
+                if (run && (run.status === 'queued' || run.status === 'running')) {
+                    await endFailedRun(runs, run.id, message);
+                }
+
                 const reclaimed = await claimedAgain(runs, run?.id);
                 let failure = { paused: false };
                 if (!reclaimed) {
                     failure = await agents.incrementErrorCount(payload.agentId, next);
-                }
-
-                if (run && (run.status === 'queued' || run.status === 'running')) {
-                    await runs.markFailed(run.id, message);
                 }
 
                 if (reclaimed) return;

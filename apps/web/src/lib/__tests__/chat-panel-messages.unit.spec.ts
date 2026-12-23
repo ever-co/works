@@ -13,9 +13,10 @@ const PATHS = [
     'dashboard.aiChat.panel',
 ] as const;
 
-/** A product name and two layouts that read the same in every language. */
+/** Two product names and two layouts that read the same in every language. */
 const SAME_IN_EVERY_LOCALE = new Set([
     'dashboard.aiChat.panel.assistant',
+    'dashboard.aiChat.conversations.contextTypes.work',
     'dashboard.aiChat.conversations.nameCount',
     'dashboard.aiChat.conversations.contextChip',
 ]);

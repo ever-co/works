@@ -105,6 +105,10 @@ describe('recurrence.computeNextTemplateOccurrence', () => {
 });
 
 describe('recurrence.computeNextOccurrence', () => {
+    afterEach(() => {
+        jest.restoreAllMocks();
+    });
+
     it('returns null when the recurrence is exhausted by count', () => {
         const next = computeNextOccurrence({
             rule: 'FREQ=DAILY',
@@ -132,6 +136,29 @@ describe('recurrence.computeNextOccurrence', () => {
         expect(next).not.toBeNull();
         expect(next!.getTime()).toBeGreaterThan(new Date('2026-05-26T00:00:00Z').getTime());
     });
+
+    it.each([null, 'Europe/Berlin'])(
+        'returns null for a rule without a date (zone %s)',
+        (timezone) => {
+            const readCalendar = Date.UTC;
+            let reads = 0;
+            jest.spyOn(Date, 'UTC').mockImplementation((...parts) => {
+                reads += 1;
+                if (reads > 200_000) {
+                    throw new Error('Read the calendar more often than a complete search has to');
+                }
+                return readCalendar(...parts);
+            });
+
+            const next = computeNextOccurrence({
+                rule: 'FREQ=DAILY;BYMONTH=2;BYMONTHDAY=30',
+                from: new Date('2026-05-31T10:00:00Z'),
+                timezone,
+            });
+
+            expect(next).toBeNull();
+        },
+    );
 
     it('returns null for an invalid rule', () => {
         const next = computeNextOccurrence({

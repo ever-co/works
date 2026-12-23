@@ -436,10 +436,10 @@
                 }
             },
             "work": {
-                "title": "Създайте първата си работа",
+                "title": "Създайте първия си Work",
                 "description": "Работата е вашият център за съдържание. Добавяйте елементи, конфигурирайте оформлението и я публикувайте с един клик.",
                 "detail": "Всичко е готово! Създайте първата си работа, за да започнете да създавате и публикувате съдържание.",
-                "action": "Създай работа"
+                "action": "Създай Work"
             },
             "publish": {
                 "title": "Публикувай онлайн",
@@ -1086,16 +1086,16 @@
                 "titleWithName": "Идеи"
             },
             "actions": {
-                "accept": "Build",
-                "viewWork": "View Work",
+                "accept": "Изгради",
+                "viewWork": "Преглед на Work",
                 "dismiss": "Отхвърляне",
                 "dismissAria": "Отхвърлете тази идея",
-                "createAgent": "Създаване на нов агент, ограничен до Idea",
-                "refresh": "Suggest more"
+                "createAgent": "Създаване на нов агент, ограничен до идеята",
+                "refresh": "Предложи още"
             },
             "researching": {
-                "title": "Изготвяне на идеи от вашия профил…",
-                "subtitle": "Обикновено отнема по-малко от минута."
+                "title": "Генериране на идеи",
+                "subtitle": "Персонализираните предложения ще се появят тук веднага щом са готови."
             },
             "empty": {
                 "title": "Няма идеи в момента.",
@@ -1109,12 +1109,12 @@
                 "label": "Предложени добавки"
             },
             "failureKinds": {
-                "transient-network": "Network blip",
-                "transient-rate-limit": "Rate limited",
-                "transient-upstream-5xx": "Upstream service error",
-                "transient-plugin": "Plugin timeout",
-                "permanent-invalid-input": "Invalid input",
-                "permanent-unknown": "Build failed"
+                "transient-network": "Кратък проблем с мрежата",
+                "transient-rate-limit": "Достигнат е лимитът за заявки",
+                "transient-upstream-5xx": "Грешка на външна услуга",
+                "transient-plugin": "Добавката не отговори навреме",
+                "permanent-invalid-input": "Невалидни входни данни",
+                "permanent-unknown": "Неуспешно изграждане"
             }
         },
         "missionsPreview": {
@@ -1242,7 +1242,7 @@
                 "appWorkPlaceholder": "Изберете App Work",
                 "noAppWorks": "Все още нямате App Work. Първо добавете такъв от Works.",
                 "summary": "Всеки понеделник в 08:00 UTC · до {count} задачи седмично · {amount} на изпълнение",
-                "backlogNote": "Новите задачи чакат вашето одобрение в Backlog.",
+                "backlogNote": "Новите задачи чакат вашето одобрение в „Беклог“.",
                 "suggestedGoals": "Предложени цели (създават се като чернови):",
                 "rules": "Препоръчани правила за приложението: промените в схемата се сливат от човек, PR до {lines} реда",
                 "proposeRules": "Предложи тези правила",
@@ -2546,7 +2546,7 @@
                 "addExisting": "Добавяне на съществуваща",
                 "newTask": "Нова Задача",
                 "assignTitle": "Добавяне на съществуваща Задача",
-                "assignSubtitle": "Изберете Задача от списъка си, вместо да създавате нова.",
+                "assignSubtitle": "Изберете Задача от „Беклог“, вместо да създавате нова.",
                 "assignSearchPlaceholder": "Търсене на Задачи…",
                 "assignSearchLabel": "Търсене на Задачи",
                 "assignLoading": "Зареждане на Задачи…",
@@ -2691,7 +2691,7 @@
                 "scope": "Обхват",
                 "created": "Създадено",
                 "updated": "Актуализирано",
-                "scopeWork": "Работа",
+                "scopeWork": "Work",
                 "scopeMission": "Мисия",
                 "scopeIdea": "Идея",
                 "delete": {
@@ -2758,12 +2758,12 @@
                 "dayOfMonth": "Ден от месеца",
                 "timezone": "Часова зона",
                 "save": "Запази график",
-                "cron": "Cron expression",
-                "cronHint": "Five fields: minute hour day-of-month month day-of-week, evaluated in UTC. Examples: “0 9 * * 1” Mondays at 09:00, “*/15 * * * *” every 15 minutes, “0 0 1 * *” the 1st of each month.",
-                "errorPickWeekday": "Pick at least one weekday.",
-                "errorTimeRequired": "Pick a time of day: the schedule runs at that time in its time zone.",
-                "errorInvalidRule": "A valid recurrence rule is required.",
-                "errorInvalidCron": "A cron expression needs exactly 5 fields.",
+                "cron": "Cron израз",
+                "cronHint": "Пет полета: минута, час, ден от месеца, месец, ден от седмицата, по UTC. Примери: „0 9 * * 1“ в понеделник в 09:00, „*/15 * * * *“ на всеки 15 минути, „0 0 1 * *“ на 1-во число всеки месец.",
+                "errorPickWeekday": "Изберете поне един ден от седмицата.",
+                "errorTimeRequired": "Изберете час: графикът се изпълнява в този час в своята часова зона.",
+                "errorInvalidRule": "Необходимо е валидно правило за повтаряне.",
+                "errorInvalidCron": "Cron изразът трябва да има точно 5 полета.",
                 "frequency": "Честота",
                 "endsAt": "Край (по избор)",
                 "maxOccurrences": "Максимум повторения (по избор)",
@@ -2842,43 +2842,43 @@
                 "dropRefusedCancelled": "Отменена задача може да се отвори отново само в „Беклог“ или „За правене“."
             },
             "runChip": {
-                "queued": "Queued",
-                "running": "Running",
-                "completed": "Completed",
-                "failed": "Failed",
-                "cancelled": "Cancelled",
-                "tokens": "{count} tokens"
+                "queued": "В опашката",
+                "running": "Изпълнява се",
+                "completed": "Завършено",
+                "failed": "Неуспешно",
+                "cancelled": "Отменено",
+                "tokens": "Токени: {count}"
             },
             "branch": {
-                "section": "Branch",
-                "branch": "Branch",
-                "copy": "Copy branch name",
-                "copied": "Copied",
-                "baseSha": "Base",
-                "state": "State",
-                "pullRequest": "Pull request",
-                "openPr": "Open PR",
-                "conflictTitle": "This branch has merge conflicts",
-                "resolve": "Resolve conflicts",
-                "resolving": "Resolving…",
-                "resolveError": "Failed to resolve conflicts",
-                "discard": "Discard branch",
-                "discardConfirm": "Discard this Task's branch? All unmerged changes on the branch will be permanently lost. This cannot be undone.",
-                "discardConfirmMultiRepo": "Discard this Task's branches in {count} repositories? Every unmerged change is permanently lost, and any pull request still open on those branches is closed. This cannot be undone.",
-                "discardError": "Failed to discard branch",
-                "isolationLabel": "Task isolation",
-                "isolationDescription": "Override the Work-level isolation setting for this Task. When off, agents work directly against the Work's repositories.",
-                "isolationInherit": "Inherit from Work",
-                "isolationOn": "On — isolated branch",
-                "isolationOff": "Off — work directly",
-                "isolationSaveError": "Failed to update isolation override",
-                "linkedPullRequests": "Also in",
-                "linkedPrPushed": "branch pushed, no pull request yet",
-                "linkedPrFailed": "branch pushed; opening the pull request failed",
-                "linkedPrRefused": "refused by an App Work's change rules",
-                "linkedPrRefusedDoNotMerge": "This pull request now carries a change those rules refuse. Do not merge it as it stands.",
-                "linkedPrNeedsAttention": "needs attention",
-                "guardRefusalTitle": "An App Work's change guard blocked this branch"
+                "section": "Клон",
+                "branch": "Клон",
+                "copy": "Копирай името на клона",
+                "copied": "Копирано",
+                "baseSha": "Начален commit",
+                "state": "Състояние",
+                "pullRequest": "Заявка за сливане",
+                "openPr": "Отвори PR",
+                "conflictTitle": "Този клон има конфликти при сливане",
+                "resolve": "Разреши конфликтите",
+                "resolving": "Разрешаване…",
+                "resolveError": "Конфликтите не можаха да бъдат разрешени",
+                "discard": "Отхвърли клона",
+                "discardConfirm": "Да се отхвърли ли клонът на тази задача? Всички неслети промени в клона ще бъдат загубени завинаги. Това действие не може да бъде отменено.",
+                "discardConfirmMultiRepo": "Да се отхвърлят ли клоновете на тази задача във всички хранилища ({count})? Всички неслети промени ще бъдат загубени завинаги, а все още отворените заявки за сливане от тези клонове ще бъдат затворени. Това действие не може да бъде отменено.",
+                "discardError": "Клонът не можа да бъде отхвърлен",
+                "isolationLabel": "Изолация на задачите",
+                "isolationDescription": "Променете за тази задача настройката за изолация, зададена на ниво Work. Когато изолацията е изключена, агентите работят направо в хранилищата на Work.",
+                "isolationInherit": "Наследяване от Work",
+                "isolationOn": "Включено: отделен клон",
+                "isolationOff": "Изключено: работа направо",
+                "isolationSaveError": "Настройката за изолация на тази задача не можа да бъде обновена",
+                "linkedPullRequests": "Също в",
+                "linkedPrPushed": "клонът е изпратен, все още няма заявка за сливане",
+                "linkedPrFailed": "клонът е изпратен; заявката за сливане не можа да бъде отворена",
+                "linkedPrRefused": "отказано от правилата за промени на App Work",
+                "linkedPrRefusedDoNotMerge": "Тази заявка за сливане вече съдържа промяна, която тези правила отказват. Не я сливайте в този вид.",
+                "linkedPrNeedsAttention": "изисква внимание",
+                "guardRefusalTitle": "Защитата на промените на App Work блокира този клон"
             },
             "gateChip": {
                 "green": "Контролната точка е премината",
@@ -2887,58 +2887,58 @@
                 "none": "Няма проверки"
             },
             "decisionConflicts": {
-                "title": "This may re-open {count} settled decision(s)",
-                "subtitle": "Your organization already recorded a call on this subject.",
-                "overlap": "Shared terms: {terms}",
-                "advisory": "Advisory only — nothing is blocked. Open a decision to read the rationale, or supersede it if the call has changed.",
+                "title": "Това може да отвори отново вече взети решения: {count}",
+                "subtitle": "Вашата организация вече е записала решение по тази тема.",
+                "overlap": "Общи термини: {terms}",
+                "advisory": "Това е само предупреждение, нищо не е блокирано. Отворете решение, за да прочетете обосновката, или го заменете с ново, ако позицията се е променила.",
                 "signal": {
-                    "strong": "Strong match",
-                    "moderate": "Possible match"
+                    "strong": "Силно съвпадение",
+                    "moderate": "Възможно съвпадение"
                 }
             },
             "checks": {
-                "title": "Checks",
-                "edit": "Edit",
-                "cancel": "Cancel",
-                "save": "Save",
-                "saveError": "Failed to save checks",
-                "empty": "No acceptance checks declared. This Task inherits the Work's default checks, if any.",
-                "optional": "optional",
-                "notRun": "not run yet",
-                "exit": "exit {code}",
-                "attempts": "Attempt {count}",
-                "attemptsOf": "Attempt {count} of {max}",
-                "maxAttempts": "Max gate attempts",
-                "maxAttemptsInherit": "Inherit from Work",
+                "title": "Проверки",
+                "edit": "Редактиране",
+                "cancel": "Отказ",
+                "save": "Запази",
+                "saveError": "Проверките не можаха да бъдат запазени",
+                "empty": "Няма зададени приемни проверки. Тази задача наследява проверките по подразбиране на Work, ако има такива.",
+                "optional": "незадължителна",
+                "notRun": "още не е изпълнена",
+                "exit": "код на изход {code}",
+                "attempts": "Опит {count}",
+                "attemptsOf": "Опит {count} от {max}",
+                "maxAttempts": "Максимален брой опити за контролна точка",
+                "maxAttemptsInherit": "Наследяване от Work",
                 "result": {
-                    "green": "Passed",
-                    "red": "Failed",
-                    "timeout": "Timeout",
-                    "error": "Error",
-                    "notAdmitted": "Not admitted",
-                    "missingTool": "Error — a tool this check needs is missing on this machine"
+                    "green": "Успешна",
+                    "red": "Неуспешна",
+                    "timeout": "Времето изтече",
+                    "error": "Грешка",
+                    "notAdmitted": "Недопусната",
+                    "missingTool": "Грешка: на тази машина липсва инструмент, нужен за тази проверка"
                 }
             },
             "checksEditor": {
-                "empty": "No checks yet. Add a command whose exit code decides green or red.",
-                "name": "Name",
-                "namePlaceholder": "e.g. Build",
-                "id": "Id",
-                "kind": "Kind",
-                "command": "Command",
-                "commandPlaceholder": "e.g. pnpm build",
-                "timeout": "Timeout (s)",
-                "required": "Required",
-                "remove": "Remove",
-                "addCheck": "Add check",
-                "tooManyChecks": "A Task can have at most {max} checks; this one has {count}. Remove some, then save.",
-                "commandTooLong": "The command of the check “{name}” is {length} characters long; a check command can be at most {max} characters.",
+                "empty": "Все още няма проверки. Добавете команда, чийто код на изход определя зелен или червен резултат.",
+                "name": "Име",
+                "namePlaceholder": "напр. Билд",
+                "id": "ID",
+                "kind": "Тип",
+                "command": "Команда",
+                "commandPlaceholder": "напр. pnpm build",
+                "timeout": "Лимит на времето (сек)",
+                "required": "Задължителна",
+                "remove": "Премахни",
+                "addCheck": "Добави проверка",
+                "tooManyChecks": "Най-голям брой проверки в една задача: {max}; тази има {count}. Премахнете някои и после запазете.",
+                "commandTooLong": "Дължина на командата на проверката „{name}“ в знаци: {length}. Командата на проверка може да е най-много {max} знака.",
                 "kinds": {
-                    "build": "Build",
-                    "test": "Test",
-                    "lint": "Lint",
-                    "typecheck": "Type check",
-                    "custom": "Custom"
+                    "build": "Билд",
+                    "test": "Тест",
+                    "lint": "Линтинг",
+                    "typecheck": "Проверка на типовете",
+                    "custom": "Персонализирана"
                 }
             },
             "planning": {
@@ -2956,34 +2956,34 @@
                 "overdue": "Просрочена · {date}"
             },
             "schedule": {
-                "section": "Schedule",
-                "modeOnce": "Run once",
-                "modeScheduled": "Scheduled",
-                "modeRecurring": "Recurring",
-                "onceHint": "This Task runs when it is dispatched — there is no schedule.",
-                "scheduledHint": "Run this Task once, automatically, at the time you pick.",
-                "recurringHint": "Spawn a fresh instance of this Task on a repeating cadence.",
-                "runAt": "Run at",
-                "save": "Schedule",
-                "unschedule": "Remove schedule",
-                "scheduleError": "Failed to schedule this Task",
-                "unscheduleError": "Failed to remove the schedule",
-                "errorInvalidDate": "Pick a valid date and time.",
-                "errorPastDate": "Pick a time in the future.",
-                "armedFor": "Armed for {at}",
-                "firedAt": "Dispatched at {at}",
-                "stillScheduled": "Still scheduled for {at}",
-                "recurringConflict": "This Task is a recurring template. Stop the recurrence before scheduling a one-shot run."
+                "section": "График",
+                "modeOnce": "Изпълни веднъж",
+                "modeScheduled": "Планирана",
+                "modeRecurring": "Повтаряща се",
+                "onceHint": "Тази задача се изпълнява, когато бъде стартирана. Няма график.",
+                "scheduledHint": "Изпълнете тази задача веднъж, автоматично, в избраното от вас време.",
+                "recurringHint": "Създавайте ново копие на тази задача през редовни интервали.",
+                "runAt": "Време на стартиране",
+                "save": "Планирай",
+                "unschedule": "Премахни графика",
+                "scheduleError": "Тази задача не можа да бъде планирана",
+                "unscheduleError": "Графикът не можа да бъде премахнат",
+                "errorInvalidDate": "Изберете валидни дата и час.",
+                "errorPastDate": "Изберете час в бъдещето.",
+                "armedFor": "Стартирането е зададено за {at}",
+                "firedAt": "Стартирана: {at}",
+                "stillScheduled": "Все още е планирана за {at}",
+                "recurringConflict": "Тази задача е повтарящ се шаблон. Спрете повтарянето, преди да планирате еднократно изпълнение."
             },
             "subtasks": {
-                "section": "Sub-tasks",
-                "empty": "No sub-tasks yet.",
-                "add": "Add",
-                "addPlaceholder": "Add a sub-task…",
-                "addError": "Failed to add the sub-task",
-                "approvalPending": "Approval",
-                "approvalCleared": "Approved",
-                "approvalCount": "{approved} of {total} approvers signed off"
+                "section": "Подзадачи",
+                "empty": "Все още няма подзадачи.",
+                "add": "Добави",
+                "addPlaceholder": "Добави подзадача…",
+                "addError": "Подзадачата не можа да бъде добавена",
+                "approvalPending": "Одобрение",
+                "approvalCleared": "Одобрена",
+                "approvalCount": "Одобрения: {approved} от {total}"
             },
             "activity": {
                 "section": "Активност",
@@ -2992,14 +2992,14 @@
                 "truncated": "Показани записи: {shown} от {total}"
             },
             "templates": {
-                "workflowsSection": "My workflows",
-                "workflowsEmpty": "No workflow templates yet.",
-                "useInNewTask": "Use in a new Task",
-                "stepCount": "{count} steps",
-                "delete": "Delete template",
-                "deleteConfirm": "Delete the workflow template “{name}”? Tasks already created from it are kept.",
-                "deleteError": "Failed to delete the template",
-                "requiresApproval": "Requires approval"
+                "workflowsSection": "Моите работни процеси",
+                "workflowsEmpty": "Все още няма шаблони за работни процеси.",
+                "useInNewTask": "Използвай в нова задача",
+                "stepCount": "Стъпки: {count}",
+                "delete": "Изтрий шаблона",
+                "deleteConfirm": "Да се изтрие ли шаблонът за работен процес „{name}“? Вече създадените от него задачи се запазват.",
+                "deleteError": "Шаблонът не можа да бъде изтрит",
+                "requiresApproval": "Изисква одобрение"
             },
             "extraRepos": {
                 "loading": "Зареждане на хранилищата…",
@@ -3008,16 +3008,16 @@
                 "emptyLink": "Добавете от Настройки → Хранилища"
             },
             "proposeUpstream": {
-                "action": "Propose upstream",
-                "theUpstream": "the upstream project",
-                "yourFork": "your fork",
-                "notAvailableYet": "This change can be proposed upstream, but preparing an upstream pull request isn't available yet.",
-                "unavailable": "This Task can't be proposed upstream right now.",
-                "privateCopy": "A private copy isn't connected to {upstream} on GitHub, so it can't propose pull requests there. Use a fork to contribute.",
-                "activeProposal": "This Task already has a proposal. Open it instead of starting another.",
+                "action": "Предложи в изходния проект",
+                "theUpstream": "изходният проект",
+                "yourFork": "вашият форк",
+                "notAvailableYet": "Тази промяна може да бъде предложена в изходния проект, но подготовката на заявка за сливане към него все още не е налична.",
+                "unavailable": "В момента тази задача не може да бъде предложена в изходния проект.",
+                "privateCopy": "Частното копие не е свързано в GitHub с оригинала ({upstream}), затова не може да предлага там заявки за сливане. За да допринесете, използвайте форк.",
+                "activeProposal": "Тази задача вече има предложение. Отворете го, вместо да започвате ново.",
                 "limits": {
-                    "openPerUpstream": "Вече имате {count, plural, one {# отворена заявка} other {# отворени заявки}} към {upstream}.",
-                    "window": "You've reached this limit for now (limit: {count} per 24 hours). Next one available at {time}."
+                    "openPerUpstream": "Вече имате {count, plural, one {# отворена заявка за сливане} other {# отворени заявки за сливане}} към оригинала ({upstream}).",
+                    "window": "Засега достигнахте този лимит (лимит: {count} за 24 часа). Следваща възможност: {time}."
                 }
             },
             "delivery": {
@@ -3129,8 +3129,8 @@
                 }
             },
             "appRules": {
-                "containmentDowngrade": "This machine runs app changes without an isolated home. Allow it once, or run this Task in an isolated sandbox.",
-                "allowOnThisMachine": "Allow on this machine"
+                "containmentDowngrade": "Тази машина изпълнява промени в приложението без изолирана домашна директория. Разрешете го веднъж или изпълнете задачата в изолирана среда.",
+                "allowOnThisMachine": "Разреши на тази машина"
             },
             "runMenu": {
                 "run": "Изпълни",
@@ -3153,32 +3153,32 @@
                 "refusedFallback": "Изпълнението не започна."
             },
             "deliveryPosts": {
-                "runStarted": "Run started.",
-                "prOpened": "Opened pull request #{number}.",
-                "checksPassed": "Checks passed.",
-                "checksFailed": "Checks failed: {names}.",
-                "checksFailedUnnamed": "Checks failed.",
-                "merged": "Merged into {branch}.",
-                "mergedNoBranch": "Merged.",
-                "buildStarted": "Build #{number} started.",
-                "buildStartedUnnumbered": "Build started.",
-                "buildSucceeded": "Build #{number} succeeded.",
-                "buildSucceededUnnumbered": "Build succeeded.",
-                "buildFailed": "Build #{number} failed: {reason}.",
-                "buildFailedUnnumbered": "Build failed: {reason}.",
-                "buildFailedNoReason": "Build #{number} failed.",
-                "buildFailedUnnumberedNoReason": "Build failed.",
-                "deploying": "Deploying.",
-                "live": "Live at {url}.",
-                "liveNoUrl": "Live.",
-                "deployFailed": "Deployment failed: {outcome}.",
-                "followUpOpened": "Opened follow-up {taskSlug}.",
-                "closedWithoutDeploy": "Closed without deploying.",
-                "answerSent": "Sent to @{slug} as the answer to its question.",
-                "answerSentUnnamed": "Sent to the agent as the answer to its question.",
-                "answerRecorded": "Recorded as your answer to the question, but it did not reach a run. Resume the run to continue.",
-                "answerRoutingFailed": "Saved, but it could not be sent to the run as the answer to the question. Check the question in the Inbox and answer there if it is still open.",
-                "answerTooLong": "Saved, but not sent as the answer to the question: it is longer than {limit} characters. Shorten it and send it again, or answer in the Inbox."
+                "runStarted": "Изпълнението започна.",
+                "prOpened": "Отворена е заявка за сливане #{number}.",
+                "checksPassed": "Проверките са успешни.",
+                "checksFailed": "Неуспешни проверки: {names}.",
+                "checksFailedUnnamed": "Проверките са неуспешни.",
+                "merged": "Слята в {branch}.",
+                "mergedNoBranch": "Слята.",
+                "buildStarted": "Билд #{number} започна.",
+                "buildStartedUnnumbered": "Билдът започна.",
+                "buildSucceeded": "Билд #{number} е успешен.",
+                "buildSucceededUnnumbered": "Билдът е успешен.",
+                "buildFailed": "Билд #{number} е неуспешен: {reason}.",
+                "buildFailedUnnumbered": "Билдът е неуспешен: {reason}.",
+                "buildFailedNoReason": "Билд #{number} е неуспешен.",
+                "buildFailedUnnumberedNoReason": "Билдът е неуспешен.",
+                "deploying": "Разполага се.",
+                "live": "Активно на {url}.",
+                "liveNoUrl": "Активно.",
+                "deployFailed": "Разполагането е неуспешно: {outcome}.",
+                "followUpOpened": "Отворена е последваща задача {taskSlug}.",
+                "closedWithoutDeploy": "Затворена без разполагане.",
+                "answerSent": "Изпратено на @{slug} като отговор на зададения въпрос.",
+                "answerSentUnnamed": "Изпратено на агента като отговор на въпроса му.",
+                "answerRecorded": "Записано като ваш отговор на въпроса, но не достигна до изпълнение. Възобновете изпълнението, за да продължите.",
+                "answerRoutingFailed": "Запазено, но не можа да бъде изпратено към изпълнението като отговор на въпроса. Проверете въпроса във „Входящи“ и отговорете там, ако още е отворен.",
+                "answerTooLong": "Запазено, но не е изпратено като отговор на въпроса: по-дълго е от {limit} знака. Съкратете го и го изпратете отново или отговорете във „Входящи“."
             }
         },
         "skillsPage": {
@@ -3687,10 +3687,10 @@
                 "detachDialog": {
                     "title": "Да се отдели ли тази Работа?",
                     "body": "{title} ще бъде премахната от тази Мисия. Самата Работа остава непроменена — това само премахва връзката.",
-                    "confirm": "Отделяне на Работата",
+                    "confirm": "Отделяне на Work",
                     "cancel": "Отказ",
                     "detaching": "Отделяне…",
-                    "error": "Неуспешно отделяне на Работата"
+                    "error": "Неуспешно отделяне на Work"
                 },
                 "noWorksToAttach": "Все още нямате Works за прикачване.",
                 "relations": {
@@ -3875,7 +3875,7 @@
                 "repoIsolationOff": "Настройката „Изолация на задачите“ е изключена за прикачен Repository Work, затова в него не се завеждат задачи. Включете „Изолация на задачите“ в настройките на този Work.",
                 "repoAgentCannotOpenPullRequests": "Агентът, който би изпълнявал задачите в прикачен Repository Work, няма право да прави commit и да отваря pull request-и, затова в него не се завеждат задачи. Изберете за изхода със задачи на тази мисия агент с двете права или ги дайте на агента на този Work.",
                 "repoAllowsAgentMerge": "Политиката за сливане на прикачен Repository Work позволява на агентите да сливат собствените си pull request-и, затова тази мисия не завежда задачи в него. Изключете сливането от агенти за този Work, за да може мисията да завежда задачи там.",
-                "tasksOnWorks": "Задачи в прикачените Работи",
+                "tasksOnWorks": "Задачи в прикачените Works",
                 "nothingToFile": "Няма прикачен App или Repository Work, в който да се заведат задачи.",
                 "tasksOnWorksEmpty": "Все още няма заведени задачи.",
                 "save": "Запазване",
@@ -4165,7 +4165,7 @@
                 "shortcuts": {
                     "title": "Клавишни комбинации",
                     "search": "Търси работи",
-                    "newWork": "Създай нова работа",
+                    "newWork": "Създай нов Work",
                     "help": "Отвори помощ",
                     "hint": "Използвайте Cmd на Mac или Ctrl на Windows/Linux",
                     "palette": "Отваряне на търсене и команди",
@@ -4361,7 +4361,8 @@
                 "weekday": "{day, select, sun {Всяка неделя} mon {Всеки понеделник} tue {Всеки вторник} wed {Всяка сряда} thu {Всеки четвъртък} fri {Всеки петък} other {Всяка събота}}",
                 "weeksOn": "{weeks}: {days}",
                 "monthDay": "Всеки месец, ден {day}",
-                "whenAt": "{when} в {time}"
+                "whenAt": "{when} в {time}",
+                "whenAtMinute": "{when}, в минута {minute}"
             },
             "statuses": {
                 "active": "Активен",
@@ -4531,7 +4532,7 @@
             "columns": {
                 "status": "Статус",
                 "dateTime": "Дата / Час",
-                "work": "Работа",
+                "work": "Work",
                 "type": "Тип",
                 "summary": "Резюме"
             },
@@ -4546,9 +4547,9 @@
                     "appFork": "Форк",
                     "appActions": "Наследени работни потоци",
                     "appUpstream": "Изходно хранилище",
-                    "workCreated": "Работа създадена",
-                    "workUpdated": "Работа актуализирана",
-                    "workDeleted": "Работа изтрита",
+                    "workCreated": "Work създаден",
+                    "workUpdated": "Work актуализиран",
+                    "workDeleted": "Work изтрит",
                     "pluginEnabled": "Плагин активиран",
                     "pluginDisabled": "Плагин деактивиран",
                     "pluginConfigured": "Плагин конфигуриран",
@@ -4592,7 +4593,7 @@
                     "settingsUpdated": "Настройки актуализирани",
                     "websiteSettingsUpdated": "Настройки на уебсайта актуализирани",
                     "promptsUpdated": "Подсказки актуализирани",
-                    "worksConfigSync": "Конфигурация на работите синхронизирана",
+                    "worksConfigSync": "Конфигурация на Works синхронизирана",
                     "providerConnected": "Доставчик свързан",
                     "relayTokenIssued": "Токен за препращане издаден",
                     "chatConversation": "Разговор в чата",
@@ -4975,10 +4976,10 @@
             }
         },
         "works": {
-            "title": "Работи",
+            "title": "Works",
             "subtitle": "Управлявайте и организирайте AI-работите си",
             "summary": {
-                "totalWorks": "Общо работи",
+                "totalWorks": "Общо Works",
                 "generating": "Генериране",
                 "totalItems": "Общо елементи"
             },
@@ -4986,7 +4987,7 @@
             "add": "Добави",
             "viewAll": "Виж всички ({count})",
             "search": "Търси работи…",
-            "create": "Създай работа",
+            "create": "Създай Work",
             "showing": "Показва {current} от {total} работи",
             "searchFailed": "Грешка при търсене на работи. Моля, опитайте отново.",
             "pagination": {
@@ -4996,7 +4997,7 @@
             "empty": {
                 "title": "Още няма работи",
                 "description": "Създайте първата си AI-работа, за да започнете да организирате и представяте съдържанието си.",
-                "action": "Създай първата си работа",
+                "action": "Създай първия си Work",
                 "notFound": {
                     "title": "Не са намерени работи",
                     "withSearch": "Опитайте да коригирате търсачките си",
@@ -5042,7 +5043,7 @@
                 "apiKeys": "API ключове",
                 "data": "Данни",
                 "githubApp": "GitHub App",
-                "workAgent": "Работен агент",
+                "workAgent": "Work агент",
                 "gitProviders": "Git доставчици",
                 "dangerZone": "Опасна зона",
                 "billing": "Фактуриране",
@@ -5119,7 +5120,7 @@
             "workAgent": {
                 "sections": {
                     "agent": {
-                        "title": "Автономен работен агент",
+                        "title": "Планиране с Work агента",
                         "description": "Позволете на агента да планира, изследва и подготвя Работи от заявки за изграждане на високо ниво."
                     },
                     "guardrails": {
@@ -5156,15 +5157,15 @@
                     }
                 },
                 "fields": {
-                    "enabled": "Активиране на работен агент",
+                    "enabled": "Активиране на Work агента",
                     "autoApproveLowImpact": "Автоматично одобрение на промени с ниско въздействие",
                     "dailySuggestions": "Ежедневни предложения",
                     "dryRunByDefault": "Тестово изпълнение по подразбиране",
-                    "maxWorksPerRun": "Максимум Работи на изпълнение",
-                    "maxItemsPerWork": "Максимум елементи на Работа",
+                    "maxWorksPerRun": "Максимум Works на изпълнение",
+                    "maxItemsPerWork": "Максимум елементи на Work",
                     "maxBudgetPerRun": "Максимум бюджет на изпълнение",
                     "approvalThreshold": "Праг на одобрение",
-                    "confirmBeforeCreate": "Потвърждение преди създаване на Работи",
+                    "confirmBeforeCreate": "Потвърждение преди създаване на Works",
                     "confirmBeforeDelete": "Потвърждение преди изтриване на елементи",
                     "dryRunThisGoal": "Тестово изпълнение на тази заявка за изграждане",
                     "autoGenerateCadenceMinutes": "Изпълнение на всеки N минути",
@@ -5190,7 +5191,7 @@
                     "placeholder": "Създайте Работа с топ 50 AI стартапа в здравеопазването"
                 },
                 "metrics": {
-                    "works": "Работи",
+                    "works": "Works",
                     "items": "Елементи"
                 },
                 "labels": {
@@ -5203,9 +5204,9 @@
                     "waitingForUpdate": "Изчакване за първото обновяване на изпълнението."
                 },
                 "toasts": {
-                    "settingsSaved": "Настройките на работния агент са запазени",
+                    "settingsSaved": "Настройките на Work агента са запазени",
                     "settingsError": "Неуспешно запазване на настройките",
-                    "goalQueued": "Заявката за изграждане на работния агент е поставена в опашка",
+                    "goalQueued": "Планът на Work агента е подготвен",
                     "goalError": "Неуспешно поставяне на заявка за изграждане в опашка",
                     "goalCanceled": "Заявката за изграждане на работния агент е отменена",
                     "cancelError": "Неуспешно отменяне на заявка за изграждане"
@@ -5242,7 +5243,7 @@
                     "invalidJson": "Невалиден JSON файл",
                     "previewError": "Грешка при анализ на импорт файла",
                     "summary": "Резюме на импорта",
-                    "works": "Работи",
+                    "works": "Works",
                     "items": "Елементи",
                     "userPlugins": "Потребителски плъгини",
                     "version": "Версия на формата",
@@ -5265,9 +5266,9 @@
                     "validationErrors": "Грешки при валидация",
                     "resultSuccess": "Импортът завърши успешно",
                     "resultFailed": "Импортът се провали",
-                    "worksCreated": "Създадени работи",
-                    "worksUpdated": "Актуализирани работи",
-                    "worksSkipped": "Прескочени работи",
+                    "worksCreated": "Създадени Works",
+                    "worksUpdated": "Актуализирани Works",
+                    "worksSkipped": "Прескочени Works",
                     "pluginsImported": "Импортирани плъгини",
                     "warnings": "Предупреждения",
                     "errors": "Грешки"
@@ -7170,7 +7171,7 @@
         "stats": {
             "totalMissions": "Общо мисии",
             "totalIdeas": "Общо идеи",
-            "totalWorks": "Общо работи",
+            "totalWorks": "Общо Works",
             "totalItems": "Общо елементи",
             "activeWebsites": "Активни уебсайтове",
             "monthSpend": "Разходи за месеца",
@@ -7297,8 +7298,8 @@
             }
         },
         "workList": {
-            "title": "Вашите работи",
-            "createButton": "Създай работа"
+            "title": "Вашите Works",
+            "createButton": "Създай Work"
         },
         "workDetail": {
             "pause": {
@@ -7428,7 +7429,7 @@
             },
             "agentsDropdown": {
                 "trigger": "Агенти",
-                "heading": "Агенти за тази Работа",
+                "heading": "Агенти за този Work",
                 "emptyTitle": "Все още няма Агенти",
                 "emptySubtitle": "Създайте Агент, за да автоматизирате тази Работа.",
                 "pause": "Пауза на Агента",
@@ -7451,7 +7452,7 @@
                 "assignCancel": "Отказ",
                 "assignedLabel": "Присвоен",
                 "assignedHint": "Присвоен към тази Работа — не е създаден тук",
-                "unassign": "Премахване от тази Работа",
+                "unassign": "Премахване от този Work",
                 "unassignedToast": "{name} е премахнат от тази Работа",
                 "unassignFailed": "Агентът не можа да бъде премахнат"
             },
@@ -7493,7 +7494,7 @@
                     "kb": "База знания",
                     "generator": "Генериране на Work — еднократно или по график",
                     "deploy": "Разгръщане на Work",
-                    "tasks": "Задачи за тази работа",
+                    "tasks": "Задачи за този Work",
                     "pullRequests": "Отворени заявки за сливане в хранилищата на тази работа, с прегледа на агента",
                     "builds": "Контейнерни образи, изградени от вашето хранилище"
                 },
@@ -7587,7 +7588,7 @@
                 "page": {
                     "title": "Планирани актуализации",
                     "subtitle": "Автоматизирайте опресняванията за {name} с определен интервал и обработка на неуспехи.",
-                    "fallbackName": "тази работа",
+                    "fallbackName": "този Work",
                     "loadFailed": "Неуспешно зареждане на настройките за график.",
                     "providerCategories": {
                         "pipeline": "Пайплайн",
@@ -7750,7 +7751,7 @@
                 "teamMembers": "Членове на екипа",
                 "agents": "Агенти",
                 "openTasks": "Отворени задачи",
-                "worksOwned": "Работи",
+                "worksOwned": "Works",
                 "pageViews": "Прегледи на страници",
                 "sessions": "Сесии",
                 "conversions": "Реализации",
@@ -7928,7 +7929,7 @@
                 }
             },
             "info": {
-                "title": "Информация за работата",
+                "title": "Информация за Work",
                 "yourRole": "Вашата роля",
                 "role": {
                     "owner": "Собственик",
@@ -7939,7 +7940,7 @@
                 "slug": "Слаг",
                 "repositories": "Репозитории",
                 "dataRepo": "Репозиторий за данни",
-                "websiteRepo": "Репозиторий на работата",
+                "websiteRepo": "Репозиторий на Work",
                 "mainRepo": "{provider} репозиторий",
                 "gitProvider": "Git доставчик",
                 "organization": "Организация",
@@ -7965,7 +7966,7 @@
                         "body": "Четима версия на вашата работа за разглеждане, генерирана от AI въз основа на репозитория за данни. Тя се публикува в {provider}, но никъде не се разполага — хората я четат директно в {provider}. При Awesome списък това означава курирано README, а при другите видове работи — еквивалентният Markdown изглед на същото съдържание. Можете да изключите генерирането ѝ от Настройки."
                     },
                     "work": {
-                        "title": "Репозиторий на работата",
+                        "title": "Репозиторий на Work",
                         "body": "Основният резултат от вашата работа. Платформата взема репозитория за данни, прилага избрания от вас шаблон на работата и създава този репозиторий — обикновено готов за разполагане уебсайт или уеб приложение, но в зависимост от шаблона може да бъде мобилно приложение, сайт с документация или какъвто и да е друг проект. Именно този репозиторий се разполага."
                     },
                     "ariaLabel": "Какво е този репозиторий?"
@@ -7994,8 +7995,8 @@
                 "title": "Поток на активността",
                 "subtitle": "Всичко, което се случва с тази работа",
                 "noActivity": "Още няма активност",
-                "created": "Работа създадена",
-                "workCreated": "Работата беше създадена успешно",
+                "created": "Work създаден",
+                "workCreated": "Work беше създаден успешно",
                 "justNow": "Преди миг",
                 "empty": {
                     "title": "Още няма активност",
@@ -8048,7 +8049,7 @@
                 }
             },
             "items": {
-                "title": "Елементи в работата",
+                "title": "Елементи в Work",
                 "subtitle": "Управлявайте и организирайте елементите в работата си",
                 "noItemsTitle": "Още няма елементи",
                 "noItemsDescription": "Работата ви все още няма елементи. Генерирайте елементи, за да напълните работата си със съдържание.",
@@ -8338,6 +8339,97 @@
                     "saving": "Съхраняване...",
                     "saveSuccess": "Настройките за проверка на източника са съхранени",
                     "saveFailed": "Грешка при съхраняване на настройките за проверка на източника"
+                },
+                "import": {
+                    "button": "Импорт",
+                    "title": "Импортиране на елементи",
+                    "description": "Качете CSV или Excel файл. Нищо не се записва, докато не потвърдите импорта.",
+                    "close": "Затвори",
+                    "dismiss": "Скрий",
+                    "steps": {
+                        "upload": "Качване",
+                        "mapping": "Съпоставяне",
+                        "preview": "Преглед",
+                        "confirm": "Потвърждение",
+                        "results": "Резултати"
+                    },
+                    "cancel": "Откажи",
+                    "back": "Назад",
+                    "continue": "Продължи",
+                    "confirmImport": "Потвърди импорта",
+                    "done": "Готово",
+                    "errors": {
+                        "fileType": "Файлът трябва да е .csv, .xls или .xlsx",
+                        "validate": "Файлът не можа да бъде проверен",
+                        "execute": "Импортът не можа да бъде изпълнен",
+                        "sample": "Изтеглянето на примера не бе успешно",
+                        "sampleReason": "Изтеглянето на примера не бе успешно: {reason}",
+                        "request": "Заявката не бе успешна ({status})"
+                    },
+                    "upload": {
+                        "checking": "Файлът се чете и проверява…",
+                        "drop": "Плъзнете CSV или Excel файл тук",
+                        "or": "или",
+                        "browse": "Избери файл",
+                        "limit": "Най-много {count} реда на файл. Само CSV / XLSX / XLS.",
+                        "sampleHint": "Нужна ви е отправна точка?",
+                        "sampleCsv": "Изтегли примерен CSV",
+                        "sampleExcel": "Изтегли примерен Excel",
+                        "downloadingCsv": "CSV се изтегля…",
+                        "downloadingExcel": "Excel се изтегля…"
+                    },
+                    "mapping": {
+                        "intro": "Съпоставете всяка колона от файла с поле на елемента. Задължителни: <code>name</code>, <code>description</code>, <code>source_url</code> и <code>category</code> (или <code>categories</code>).",
+                        "fileColumn": "Колона от файла",
+                        "itemField": "Поле на елемента",
+                        "skip": "(пропусни)",
+                        "alreadyMapped": "Вече е съпоставено"
+                    },
+                    "preview": {
+                        "total": "Общо редове",
+                        "valid": "Валидни",
+                        "invalid": "Невалидни",
+                        "duplicates": "Дубликати",
+                        "note": "Още нищо не е записано. Потвърждавате импорта в следващата стъпка.",
+                        "row": "Ред",
+                        "status": "Статус",
+                        "problems": "Грешки / предупреждения",
+                        "rowValid": "Валиден",
+                        "rowInvalid": "Невалиден",
+                        "rowDuplicate": "Дубликат",
+                        "duplicateOf": "Дубликат на съществуващ елемент",
+                        "firstRows": "Показани са първите {shown} от {total} реда."
+                    },
+                    "confirm": {
+                        "intro": "Готово за импортиране. Изберете какво да се прави с дубликатите и липсващите полета, след което щракнете върху <strong>{action}</strong>.",
+                        "duplicates": "Обработка на дубликати",
+                        "skip": "Пропускане на дубликатите (препоръчително)",
+                        "update": "Обновяване на съществуващите елементи",
+                        "skipHint": "Дублирани редове за пропускане: {count}",
+                        "updateHint": "Съществуващи елементи за презаписване: {count}",
+                        "status": "Статус по подразбиране за новите елементи",
+                        "pending": "В очакване",
+                        "published": "Публикуван",
+                        "statusHint": "Прилага се за редове без собствен статус.",
+                        "summary": "Обобщение",
+                        "create": "Елементи за създаване: <value>{count}</value>",
+                        "createOrUpdate": "Елементи за създаване или обновяване: <value>{count}</value>",
+                        "invalidRows": "Невалидни редове за пропускане: <value>{count}</value>",
+                        "duplicateRows": "Дублирани редове за пропускане: <value>{count}</value>",
+                        "commitNote": "Към репозитория за данни се добавя един комит. Ако автоматичното одобрение е изключено, вместо това се отваря заявка за сливане."
+                    },
+                    "results": {
+                        "completed": "Импортът завърши.",
+                        "created": "Създадени",
+                        "updated": "Обновени",
+                        "skipped": "Пропуснати",
+                        "errors": "Грешки",
+                        "prOpened": "Отворена е заявка за сливане №{number}",
+                        "prNote": "Елементите ще се появят, след като заявката за сливане бъде приета.",
+                        "directCommit": "Елементите са записани директно в основния клон (автоматичното одобрение е включено).",
+                        "rowErrors": "Грешки по редове",
+                        "rowError": "<strong>Ред {row}:</strong> {message}"
+                    }
                 }
             },
             "generator": {
@@ -8360,7 +8452,7 @@
                 "loadingFormSchema": "Зареждане на конфигурацията на формата...",
                 "failedToLoadFormSchema": "Неуспешно зареждане на конфигурацията на формата",
                 "selectOption": "Изберете опция",
-                "workName": "Име на работата",
+                "workName": "Име на Work",
                 "generationPrompt": "Подсказка за Worker",
                 "modelOverride": "Презаписване на AI модел",
                 "modelOverridePlaceholder": "нпр. openai/gpt-6.1-sol или openrouter/openai/gpt-6.1-sol",
@@ -8376,13 +8468,13 @@
                 "startGeneration": "Започни Work",
                 "regenerateItems": "Регенерирай елементи",
                 "updateItems": "Изпълни генериране",
-                "recreateWork": "Създай отново работата",
+                "recreateWork": "Създай отново Work",
                 "showAdvancedOptions": "Покажи разширените опции",
                 "hideAdvancedOptions": "Скрий разширените опции",
                 "offTopicTitle": "Тази подсказка изглежда е на друга тема",
                 "offTopicDescription": "Изглежда, че не съответства на „{name}“. Можете въпреки това да обновите тази работа или да създадете нова работа от тази подсказка.",
                 "offTopicUpdateAnyway": "Обнови въпреки това",
-                "offTopicCreateNew": "Създай нова работа",
+                "offTopicCreateNew": "Създай нов Work",
                 "cancel": "Откажи",
                 "companyInformation": "Информация за компанията",
                 "companyInfoDescription": "По избор детайли за компанията за брендирано съдържание",
@@ -8415,10 +8507,10 @@
                 "enableBadgeEvaluationDescription": "Оцени и добави значки за качество към елементите",
                 "captureScreenshots": "Заснеми екранни снимки на елементи",
                 "captureScreenshotsDescription": "Автоматично заснемане на екранни снимки или изображения на продукти за всеки елемент по време на генериране",
-                "websiteRepositoryCreationMethod": "Метод за създаване на репозитория на работата",
+                "websiteRepositoryCreationMethod": "Метод за създаване на репозитория на Work",
                 "methodDuplicate": "Дублирай",
                 "methodFork": "Разклоняване",
-                "workNamePlaceholder": "Въведете име на работата",
+                "workNamePlaceholder": "Въведете име на Work",
                 "methodCreateFromTemplate": "Създай от шаблон",
                 "aiProcessingConfiguration": "Конфигурация на AI обработката",
                 "maxSearchQueries": "Макс. брой търсения",
@@ -8473,7 +8565,7 @@
                 "aiProviderDescription": "Доставчик на AI модели за генериране и извличане на съдържание",
                 "contentExtractorProvider": "Извличане на съдържание",
                 "contentExtractorProviderDescription": "Доставчик за извличане на съдържание от уеб страници",
-                "useWorkDefault": "Използвай по подразбиране на работата",
+                "useWorkDefault": "Използвай стойността по подразбиране на Work",
                 "default": "По подразбиране",
                 "notConfigured": "Не конфигурирано",
                 "notConfiguredTooltip": "Този доставчик изисква конфигурация. Отидете в Настройки → Добавки, за да го настроите.",
@@ -8942,7 +9034,7 @@
                         "model": "Модел",
                         "schedule": "Разписание",
                         "providers": "Доставчици",
-                        "websiteRepo": "Репозиторий на работата"
+                        "websiteRepo": "Репозиторий на Work"
                     },
                     "sourceTypes": {
                         "dataRepo": "Репозиторий с данни",
@@ -8963,7 +9055,7 @@
                     "saveFailed": "Неуспешно запазване. Опитайте отново."
                 },
                 "generalTitle": "Общи настройки",
-                "workName": "Име на работа",
+                "workName": "Име на Work",
                 "description": "Описание",
                 "organizationRepository": "Репозиторий на организация",
                 "organizationHelp": "Създавай репозитории под организация вместо в личния си акаунт",
@@ -8987,17 +9079,17 @@
                 "deleteDataRepositoryDescription": "Премахни репозитория с JSON данни от GitHub",
                 "deleteMarkdownRepository": "Изтрий репозитория с markdown",
                 "deleteMarkdownRepositoryDescription": "Премахни репозитория с markdown, съдържащ README",
-                "deleteWebsiteRepository": "Изтрий репозитория на работата",
+                "deleteWebsiteRepository": "Изтрий репозитория на Work",
                 "deleteWebsiteRepositoryDescription": "Премахни разположения репозиторий на работата",
                 "deleteConfirm": "Наистина ли сте сигурни?",
                 "deleteConfirmDetail": "Това действие не може да бъде отменено. Работата и избраните репозитории ще бъдат трайно изтрити.",
                 "confirmWorkName": "Въведете името на работата за потвърждение",
                 "confirmWorkNameDescription": "Въведете \"{name}\" за потвърждение на изтриването",
                 "deleteNameMismatch": "Името на работата не съвпада",
-                "deleteButton": "Изтрий работа",
+                "deleteButton": "Изтрий Work",
                 "deleteConfirmButton": "Да, изтрий",
-                "deleteSuccess": "Работата е изтрита успешно",
-                "deleteFailed": "Грешка при изтриване на работа",
+                "deleteSuccess": "Work е изтрит успешно",
+                "deleteFailed": "Грешка при изтриване на Work",
                 "yesDelete": "Да, изтрий",
                 "cancel": "Откажи",
                 "saveChanges": "Съхрани промените",
@@ -9109,7 +9201,7 @@
                         "siteName": {
                             "title": "Идентичност на сайта",
                             "label": "Име на сайта",
-                            "placeholder": "Моята работа",
+                            "placeholder": "Моят Work",
                             "helper": "Името, показвано в заглавната част на сайта и в таб на браузъра"
                         },
                         "siteUrl": {
@@ -9496,6 +9588,19 @@
                         "tooLong": "Идентификаторите могат да бъдат най-много {max} знака.",
                         "tooMany": "Най-много {max} идентификатора за вид."
                     }
+                },
+                "itemImportExport": {
+                    "title": "Импорт и експорт на елементи",
+                    "description": "Групов импорт и експорт на елементи в CSV или Excel.",
+                    "intro": "И двете са изключени по подразбиране. Включете ги, за да се покажат менюто за експорт на страницата с елементи и помощникът за импорт.",
+                    "exportLabel": "Включи експорта на елементи",
+                    "importLabel": "Включи импорта на елементи",
+                    "maxRows": "Най-много редове на импорт",
+                    "maxRowsHelp": "Горната граница е {max}, а стойността по подразбиране е {standard}. По-големите файлове се отхвърлят, преди да се запише каквото и да е.",
+                    "save": "Съхрани настройките",
+                    "saved": "Настройките за импорт и експорт са записани",
+                    "saveFailed": "Настройките не можаха да бъдат записани",
+                    "loadFailed": "Настройките за импорт и експорт не можаха да бъдат заредени"
                 }
             },
             "deploy": {
@@ -9530,7 +9635,7 @@
                 },
                 "form": {
                     "deployment": {
-                        "title": "Разположи работата",
+                        "title": "Разположи Work",
                         "description": "Разположете репозитория на вашата работа.",
                         "deployButton": "Разположи в {provider}",
                         "unknownProvider": "Доставчик",
@@ -9547,9 +9652,9 @@
                         }
                     },
                     "updateRepository": {
-                        "title": "Актуализирай репозитория на работата",
+                        "title": "Актуализирай репозитория на Work",
                         "description": "Синхронизирайте най-новите промени от шаблона към",
-                        "websiteRepository": "репозитория на работата",
+                        "websiteRepository": "репозитория на Work",
                         "updateButton": "Актуализирай репозиторията",
                         "updatingButton": "Актуализира се..."
                     },
@@ -9571,7 +9676,7 @@
                     "websiteTemplate": {
                         "title": "Автоматични актуализации на шаблона",
                         "description": "Държете работата си автоматично синхронизирана с най-новите промени в шаблона.",
-                        "selectorLabel": "Шаблон на работата",
+                        "selectorLabel": "Шаблон на Work",
                         "currentTemplateLabel": "Текущ шаблон",
                         "unknownTemplate": "Наследен по подразбиране",
                         "currentHelperText": "Избраният шаблон определя как се инициализира и актуализира репозиторият на работата.",
@@ -9604,7 +9709,7 @@
                         "title": "Конфигурирай преди разполагане",
                         "description": "Прегледайте и персонализирайте настройките на уебсайта преди разполагане",
                         "siteName": "Име на сайта",
-                        "siteNamePlaceholder": "Моя работа",
+                        "siteNamePlaceholder": "Моят Work",
                         "siteNameHelper": "Името, показвано на уебсайта ви (по подразбиране: Acme)",
                         "tabGeneral": "Общи",
                         "tabHeader": "Заглавка",
@@ -10297,7 +10402,7 @@
                 "overview": {
                     "changesPaused": "Операторът временно спря промените в приложенията.",
                     "title": "Приложение",
-                    "repository": "Хранилище на Работата",
+                    "repository": "Хранилище на Work",
                     "upstream": "Изходно хранилище",
                     "relationLabel": "Връзка",
                     "readinessLabel": "Готовност",
@@ -11302,77 +11407,77 @@
             }
         },
         "newPage": {
-            "title": "+ New",
-            "subtitle": "Tell us what you want to build. Pick a chip to bias toward a specific kind, or use one of the cards below for the per-mode flow.",
-            "promptLabel": "What do you want to build?",
-            "promptPlaceholder": "Describe what you want — e.g. \"A weekly curated list of new AI coding agents\" or \"Landing page for my SaaS launch\".",
-            "chipLabel": "Pick a kind",
+            "title": "Започнете нещо ново",
+            "subtitle": "Кажете ни какво искате да създадете. Изберете вид по-долу, за да насочите резултата.",
+            "promptLabel": "Какво искате да създадете?",
+            "promptPlaceholder": "Опишете какво искате, напр. „Седмичен подбран списък с нови AI агенти за програмиране“ или „Landing страница за старта на моя SaaS“.",
+            "chipLabel": "Изберете вид",
             "chips": {
-                "mission": "Mission",
-                "idea": "Idea",
+                "mission": "Мисия",
+                "idea": "Идея",
                 "agent": "Агент",
                 "task": "Задача",
-                "website": "Website",
-                "landing-page": "Landing Page",
-                "blog": "Blog",
-                "directory": "Directory",
-                "awesome-repo": "Awesome Repo",
-                "knowledge-base": "Knowledge Base",
+                "website": "Уебсайт",
+                "landing-page": "Landing страница",
+                "blog": "Блог",
+                "directory": "Директория",
+                "awesome-repo": "Awesome хранилище",
+                "knowledge-base": "База знания",
                 "repo": "Хранилище",
-                "company": "Company",
+                "company": "Компания",
                 "app": "Приложение",
-                "store": "Store"
+                "store": "Магазин"
             },
             "chipDescriptions": {
-                "mission": "An ongoing Goal the agent keeps working on — generates Ideas on a schedule or one-shot.",
-                "idea": "A one-shot brief the agent turns into a Work plan you can build.",
-                "agent": "An AI teammate that acts across Missions, Works, or your whole Workspace.",
-                "task": "A trackable item assigned to a person or an Agent.",
-                "website": "A multi-page site for a business, service, or brand — generated content + code.",
-                "landing-page": "A focused one-pager — waitlists, product launches, webinar signups, lead capture.",
-                "blog": "A blog with categories, RSS, code highlighting, and SEO-ready content.",
-                "directory": "A curated directory site with search, filters, and structured item data.",
-                "awesome-repo": "An awesome-list repo — markdown index, categorized links, and refreshable metadata.",
-                "knowledge-base": "A help center of how-to guides and reference articles, grouped in sections.",
+                "mission": "Постоянна Цел, по която агентът продължава да работи: генерира Идеи по график или еднократно.",
+                "idea": "Еднократно описание, което агентът превръща в план за Work, готов за изграждане.",
+                "agent": "AI колега, който действа в мисии, Works или в цялото ви работно пространство.",
+                "task": "Елемент, чийто напредък може да се проследява, възложен на човек или на Агент.",
+                "website": "Многостраничен сайт за бизнес, услуга или марка с генерирано съдържание и код.",
+                "landing-page": "Една страница с една цел: списъци с чакащи, представяне на продукти, записване за уебинари, събиране на контакти.",
+                "blog": "Блог с категории, RSS, подчертаване на код и съдържание, готово за SEO.",
+                "directory": "Сайт директория с подбрани елементи, търсене, филтри и структурирани данни за елементите.",
+                "awesome-repo": "Хранилище от тип awesome-list: Markdown индекс, връзки по категории и метаданни, които могат да се обновяват.",
+                "knowledge-base": "Център за помощ с ръководства и справочни статии, групирани в раздели.",
                 "repo": "Съществуващо кодово хранилище като Работа — задачи, цели и изпълнения на флота се прикачват към него. Нищо не се генерира или разгръща.",
-                "company": "Register a new entity. Becomes an Organization in your account.",
+                "company": "Регистрирайте ново юридическо лице. То става Организация във вашия акаунт.",
                 "app": "Стартирайте и развивайте всяко GitHub хранилище — свържете го или направете форк, след което изберете къде да работи.",
-                "store": "A product catalog — products with prices, categories, and tags, each linking to its own page. No checkout yet."
+                "store": "Каталог с продукти с цени, категории и етикети, всеки с връзка към собствената си страница. Все още без онлайн плащане."
             },
-            "submit": "Create",
+            "submit": "Създай",
             "submitTitle": "Създай",
-            "or": "or",
+            "or": "или",
             "hints": {
-                "minLength": "Add a description (at least 10 characters) to enable Create."
+                "minLength": "Добавете описание (поне 10 символа), за да започнете."
             },
             "toasts": {
-                "missionCreated": "Mission created",
-                "ideaCreated": "Idea added",
-                "agentDraft": "Отваряне на настройките на агента — завърши, за да създадеш.",
-                "taskDraft": "Отваряне на настройките на задачата — завърши, за да създадеш.",
-                "submitError": "Couldn't create. Please try again."
+                "missionCreated": "Мисията е създадена",
+                "ideaCreated": "Идеята е добавена",
+                "agentDraft": "Отваряне на настройките на агента: завършете ги, за да го създадете.",
+                "taskDraft": "Отваряне на настройките на задачата: завършете ги, за да я създадете.",
+                "submitError": "Създаването не успя. Опитайте отново."
             },
             "cards": {
                 "ai": {
-                    "title": "Create Work with AI",
-                    "subtitle": "Describe what you want and let the agent prepare an approval-ready plan.",
-                    "cta": "Get started"
+                    "title": "Създай Work с AI",
+                    "subtitle": "Опишете какво искате и оставете агента да подготви план, готов за одобрение.",
+                    "cta": "Започни"
                 },
                 "manual": {
-                    "title": "Create Work Manually",
-                    "subtitle": "Configure every step yourself — provider, template, items, and deploy.",
-                    "cta": "Configure now"
+                    "title": "Създай Work ръчно",
+                    "subtitle": "Настройте всяка стъпка сами: доставчик, шаблон, елементи и разполагане.",
+                    "cta": "Настрой сега"
                 },
                 "import": {
-                    "title": "Import Existing Work",
-                    "subtitle": "Bring in a Work you already have — repo, items, and provider settings.",
-                    "cta": "Import now"
+                    "title": "Импортирай съществуващ Work",
+                    "subtitle": "Добавете Work, който вече имате: хранилище, елементи и настройки на доставчика.",
+                    "cta": "Импортирай сега"
                 }
             }
         },
         "workCreation": {
-            "title": "Създаване на нова работа",
-            "subtitle": "Изберете как искате да създадете работата си",
+            "title": "Създаване на нов Work",
+            "subtitle": "Опишете какво искате да създадете, преминете към ръчна настройка или импортирайте съществуващо хранилище.",
             "backToOptions": "Назад към опциите",
             "promptLabel": "Какъв вид работа искаш да изградиш?",
             "or": "или",
@@ -11381,30 +11486,30 @@
                 "landing-page": "Landing страница",
                 "blog": "Блог",
                 "directory": "Директория",
-                "awesome-repo": "Awesome Repo",
+                "awesome-repo": "Awesome хранилище",
                 "knowledge-base": "База знания",
                 "repo": "Хранилище",
                 "app": "Приложение",
                 "store": "Магазин"
             },
             "kindDescriptions": {
-                "website": "Многостраничен сайт за бизнес, услуга или марка — генерирано съдържание + код.",
-                "landing-page": "Фокусирана едностранна страница — списъци с чакащи, лансиране на продукти, регистрации за уебинари, улавяне на лидове.",
+                "website": "Многостраничен сайт за бизнес, услуга или марка с генерирано съдържание и код.",
+                "landing-page": "Една страница с една цел: списъци с чакащи, представяне на продукти, записване за уебинари, събиране на контакти.",
                 "blog": "Блог с категории, RSS, подчертаване на код и съдържание, готово за SEO.",
-                "directory": "Подбран сайт директория с търсене, филтри и структурирани данни за елементите.",
-                "awesome-repo": "Хранилище от тип awesome-list — markdown индекс, категоризирани връзки и обновяеми метаданни.",
+                "directory": "Сайт директория с подбрани елементи, търсене, филтри и структурирани данни за елементите.",
+                "awesome-repo": "Хранилище от тип awesome-list: Markdown индекс, връзки по категории и метаданни, които могат да се обновяват.",
                 "knowledge-base": "Център за помощ с ръководства и справочни статии, групирани в раздели.",
                 "repo": "Съществуващо кодово хранилище като Работа — задачи, цели и изпълнения на флота се прикачват към него. Нищо не се генерира или разгръща.",
                 "app": "Стартирайте и развивайте всяко GitHub хранилище — свържете го или направете форк, след което изберете къде да работи.",
                 "store": "Каталог с продукти с цени, категории и етикети, всеки с връзка към собствената си страница. Все още без онлайн плащане."
             },
             "promptHints": {
-                "minLength": "Добави описание (поне 10 символа), за да започнеш.",
-                "submitTitle": "Създай с ИИ"
+                "minLength": "Добавете описание (поне 10 символа), за да започнете.",
+                "submitTitle": "Създай с AI"
             },
             "buttons": {
-                "manual": "Създай работа ръчно",
-                "import": "Импортирай съществуваща работа"
+                "manual": "Създай Work ръчно",
+                "import": "Импортирай съществуващ Work"
             },
             "sidebar": {
                 "selectedProvider": "Git доставчик",
@@ -11427,7 +11532,7 @@
                 "personalHelp": "Хранилището ще бъде създадено под вашата лична GitHub сметка",
                 "organizationHelp": "Хранилището ще бъде създадено под организацията {org}",
                 "connectRequired": "Свържете Git доставчик в страничната лента, за да изберете къде ще бъде създадено хранилището ви.",
-                "managedByEverWorks": "The repository will be created in the managed Ever Works GitHub organization."
+                "managedByEverWorks": "Хранилището ще бъде създадено в управляваната организация на Ever Works в GitHub."
             },
             "ai": {
                 "title": "Създай с AI",
@@ -11435,11 +11540,11 @@
                 "getStarted": "Започни",
                 "formTitle": "Създай работа с AI",
                 "formSubtitle": "Опишете идеята си за работа и нека AI се погрижи за настройката и генерирането на начално съдържание",
-                "workNameLabel": "Име на работа",
-                "workNamePlaceholder": "нпр. Awesome AI Tools",
+                "workNameLabel": "Име на Work",
+                "workNamePlaceholder": "напр. Awesome AI Tools",
                 "workNameHelp": "AI ще предложи име, ако оставите това празно",
-                "promptLabel": "Опишете работата си",
-                "slugLabel": "Работен Slug",
+                "promptLabel": "Опишете вашия Work",
+                "slugLabel": "Идентификатор на Work",
                 "slugPlaceholder": "awesome-ai-tools",
                 "slugHelp": "Идентификатор, подходящ за URL. Автоматично генериран от името — редактирай, за да промениш.",
                 "slugChecking": "Проверка на наличността…",
@@ -11498,17 +11603,17 @@
                 "noteText": "Генерирането с AI обикновено отнема 2-5 минути в зависимост от сложността на заявката ви. Ще бъдете уведомени, когато работата ви е готова.",
                 "errors": {
                     "promptRequired": "Моля, опишете каква работа искате да създадете",
-                    "unconfiguredProviders": "{providers} не са конфигурирани. Посетете Настройки → Плъгини, за да ги настроите преди генериране.",
-                    "nameRequired": "Името на работата е задължително",
-                    "slugRequired": "Slug на работата е задължителен",
+                    "unconfiguredProviders": "{providers} не са конфигурирани. Отидете в Настройки → Добавки, за да ги настроите преди генериране.",
+                    "nameRequired": "Името на Work е задължително",
+                    "slugRequired": "Slug-ът на Work е задължителен",
                     "slugTaken": "Този slug вече съществува в работите ви. Изберете друг.",
                     "slugTooLong": "Slug-ът може да е най-много {max} знака. Съкратете го.",
-                    "descriptionRequired": "Описанието на работата е задължително",
+                    "descriptionRequired": "Описанието на Work е задължително",
                     "githubRequired": "Моля, свържете първо вашата GitHub сметка.",
-                    "createFailed": "Грешка при създаване на работа"
+                    "createFailed": "Грешка при създаване на Work"
                 },
                 "success": {
-                    "started": "Създаването на работа започна!",
+                    "started": "Work е създаден, генерира се съдържание…",
                     "generating": "AI генерира съдържание. Това може да отнеме няколко минути...",
                     "created": "Работата е създадена успешно!"
                 },
@@ -11521,13 +11626,13 @@
                 "websiteTemplateHelperText": "Изберете шаблона на работата, който ще се използва при първоначалното създаване на репозитория на работата."
             },
             "repo": {
-                "formTitle": "Нова Работа — Хранилище",
+                "formTitle": "Нов Work — Хранилище",
                 "formSubtitle": "Регистрирайте съществуващо кодово хранилище като Работа. Нищо не се генерира или разгръща — задачите, целите и изпълненията на флота просто работят в това хранилище.",
                 "urlLabel": "URL на хранилището",
                 "urlPlaceholder": "https://github.com/ever-co/works",
                 "urlHelp": "Хранилище в GitHub, до което имате достъп. То става хранилището с данни на Работата без промяна.",
-                "nameLabel": "Име на Работата",
-                "slugLabel": "Идентификатор на Работата",
+                "nameLabel": "Име на Work",
+                "slugLabel": "Slug на Work",
                 "slugHelp": "Идентификатор за URL. Извлечен от името на хранилището — редактирайте, за да го промените.",
                 "descriptionLabel": "Описание",
                 "submitButton": "Регистрирай хранилището",
@@ -11551,12 +11656,12 @@
                     "subtitle": "Променете каквото пожелаете преди създаване."
                 },
                 "basicInfo": "Основна информация",
-                "nameLabel": "Име на работа *",
-                "namePlaceholder": "нпр. Awesome AI Tools",
-                "slugLabel": "Slug на работа *",
+                "nameLabel": "Име на Work *",
+                "namePlaceholder": "напр. Awesome AI Tools",
+                "slugLabel": "Slug на Work *",
                 "slugPlaceholder": "awesome-ai-tools",
                 "githubRequired": "Моля, свържете първо вашата GitHub сметка.",
-                "slugHelp": "Идентификатор, приятен за URL (само малки букви, цифри и тирета)",
+                "slugHelp": "Идентификатор, подходящ за URL (само малки букви, цифри и тирета)",
                 "descriptionLabel": "Описание *",
                 "descriptionPlaceholder": "Куриран списък с най-добрите AI инструменти и ресурси за разработчици",
                 "advancedSettings": "Разширени настройки",
@@ -11572,13 +11677,13 @@
                 "footerLabel": "Персонализирано README подножие",
                 "footerPlaceholder": "Добави персонализирано съдържание в долната част на README файла",
                 "footerOverwrite": "Замени изцяло стандартното подножие",
-                "createButton": "Създай работа",
+                "createButton": "Създай Work",
                 "creatingButton": "Създаване на работа...",
                 "cancelButton": "Откажи",
-                "nameRequired": "Името на работата е задължително",
-                "slugRequired": "Slug на работата е задължителен",
-                "descriptionRequired": "Описанието на работата е задължително",
-                "createFailed": "Грешка при създаване на работа",
+                "nameRequired": "Името на Work е задължително",
+                "slugRequired": "Slug-ът на Work е задължителен",
+                "descriptionRequired": "Описанието на Work е задължително",
+                "createFailed": "Грешка при създаване на Work",
                 "success": {
                     "created": "Работата е създадена успешно!"
                 }
@@ -11589,7 +11694,7 @@
                 "importNow": "Импортирай сега",
                 "aiProviderSettings": "AI доставчик",
                 "aiProviderSettingsDescription": "Изберете кой AI доставчик да се използва за парсване на README",
-                "formTitle": "Импортирай работа от GitHub",
+                "formTitle": "Импортирай Work от GitHub",
                 "formSubtitle": "Импортирай елементи от съществуващо GitHub хранилище, за да създадете работата си",
                 "sync": {
                     "title": "Поддържай синхронизирано",
@@ -11630,7 +11735,7 @@
                 "detectedType": {
                     "dataRepo": "Открито хранилище с данни",
                     "awesomeReadme": "Открит Awesome списък",
-                    "worksConfig": "Репозиторий с works конфигурация"
+                    "worksConfig": "Хранилище с конфигурация на Works"
                 },
                 "badges": {
                     "dataRepo": "Хранилище с данни",
@@ -11643,13 +11748,13 @@
                     "schedule": "Разписание: {cadence}",
                     "providers": "Доставчици: {providers}"
                 },
-                "nameLabel": "Име на работа",
-                "namePlaceholder": "нпр. My Awesome Work",
+                "nameLabel": "Име на Work",
+                "namePlaceholder": "напр. Моят страхотен Work",
                 "advancedSettings": "Разширени настройки",
                 "advancedSubtitle": "Конфигурирайте организация и настройки на хранилището",
                 "attribution": {
                     "title": "Посочване на източника:",
-                    "text": "Тази работа ще позовава {url} като свой източник"
+                    "text": "Този Work ще посочва {url} като свой източник"
                 },
                 "research": {
                     "title": "Режим Импорт & Проучване",
@@ -11672,24 +11777,24 @@
                     "importingButton": "Стартиране на процеса за проучване...",
                     "mainRepository": {
                         "title": "GitHub репозиторий",
-                        "description": "Choose whether Ever Works should create a generated README repository or keep the source README repository as the main reference.",
+                        "description": "Изберете дали Ever Works да създаде генерирано README хранилище, или да запази изходното README хранилище като основен източник.",
                         "clone": {
-                            "title": "Clone / recreate",
+                            "title": "Клониране / пресъздаване",
                             "description": "Създаване на нов генериран README репозиторий за тази работа. Репозиторият за данни и репозиторият на работата все пак се създават."
                         },
                         "reuse": {
-                            "title": "Reuse source README",
+                            "title": "Използване на изходния README",
                             "description": "Без създаване на генериран README репозиторий. Връзките към GitHub репозитория ще сочат към изходния README репозиторий."
                         }
                     }
                 },
                 "analyzeButton": "Анализирай хранилището",
-                "importButton": "Импортирай работа",
+                "importButton": "Импортирай Work",
                 "importingButton": "Импортиране...",
                 "backButton": "Назад",
                 "cancelButton": "Откажи",
                 "importing": {
-                    "title": "Импортиране на работа",
+                    "title": "Импортиране на Work",
                     "subtitle": "Настройване на работата ви от изходното хранилище..."
                 },
                 "repositorySelector": {
@@ -11703,8 +11808,8 @@
                     "showing": "Показва се {shown} от {total} хранилища",
                     "today": "Днес",
                     "yesterday": "Вчера",
-                    "daysAgo": "{days} дни преди",
-                    "weeksAgo": "{weeks} седмици преди",
+                    "daysAgo": "преди {days} дни",
+                    "weeksAgo": "преди {weeks} седмици",
                     "repositoriesLoaded": "заредени хранилища",
                     "moreAvailable": "още налични",
                     "ownerLabel": "Собственик на хранилището",
@@ -11740,7 +11845,7 @@
                     "descriptionReady": "Всички хранилища са намерени. Готово за свързване.",
                     "dataRepo": "Хранилище с данни",
                     "markdownRepo": "Markdown хранилище",
-                    "websiteRepo": "Хранилище на работата",
+                    "websiteRepo": "Хранилище на Work",
                     "found": "Намерено",
                     "notFound": "Не е намерено",
                     "cancel": "Откажи",
@@ -11751,23 +11856,23 @@
                     "linkRepos": "Свържи хранилища"
                 },
                 "detectionFailed": "Не можахме автоматично да открием формата. Моля, изберете как да импортирате това хранилище.",
-                "detectionFailedMissingConfig": "Не беше намерена поддържана конфигурация. Добавете .works/works.yml в репозиторито или изберете ръчен формат за импортиране по-долу.",
+                "detectionFailedMissingConfig": "Не беше намерена поддържана конфигурация. Добавете .works/works.yml в хранилището или изберете ръчен формат за импортиране по-долу.",
                 "errors": {
                     "urlRequired": "Моля, въведете GitHub URL на хранилище",
                     "unsupportedFormat": "Този формат на хранилище не се поддържа. Моля, използвайте формат Хранилище с данни или Awesome списък.",
                     "analyzeFailed": "Грешка при анализиране на хранилището",
                     "analyzeForLinkingFailed": "Грешка при анализиране за свързване",
-                    "nameRequired": "Името на работата е задължително",
+                    "nameRequired": "Името на Work е задължително",
                     "noAnalysis": "Моля, анализирайте хранилище първо",
                     "githubRequired": "Моля, свържете първо вашата GitHub сметка",
                     "providerRequired": "Моля, първо изберете git доставчик",
-                    "importFailed": "Грешка при импортиране на работа",
-                    "linkFailed": "Грешка при свързване на работа",
-                    "providerNotConfigured": "{provider} не е конфигуриран. Посетете Настройки → Плъгини, за да го настроите преди импортиране."
+                    "importFailed": "Грешка при импортиране на Work",
+                    "linkFailed": "Грешка при свързване на Work",
+                    "providerNotConfigured": "{provider} не е конфигуриран. Отидете в Настройки → Добавки, за да го настроите преди импортиране."
                 },
                 "success": {
                     "started": "Импортът започна! Пренасочваме към работата ви...",
-                    "linked": "Работата е свързана успешно"
+                    "linked": "Work е свързан успешно"
                 },
                 "slugConflict": {
                     "title": "Конфликт с име на хранилище",
@@ -11776,36 +11881,36 @@
                 }
             },
             "campaign": {
-                "chip": "Start a campaign",
-                "title": "Start a campaign",
-                "subtitle": "Describe the campaign and we provision the whole go-to-market setup: a campaign Work, a goal for the objective, the prebuilt go-to-market agents, and tasks for the first pipeline stages.",
-                "nameLabel": "Campaign name",
-                "namePlaceholder": "Q3 developer launch",
-                "objectiveLabel": "Objective",
-                "objectivePlaceholder": "Book 25 qualified demos with platform engineering teams",
-                "targetLabel": "Target (optional)",
+                "chip": "Започни кампания",
+                "title": "Започни кампания",
+                "subtitle": "Опишете кампанията и ние ще подготвим всичко за излизане на пазара: Work за кампанията, цел с желания резултат, готови агенти за излизане на пазара и задачи за първите етапи на конвейера.",
+                "nameLabel": "Име на кампанията",
+                "namePlaceholder": "Представяне за разработчици през 3-то тримесечие",
+                "objectiveLabel": "Желан резултат",
+                "objectivePlaceholder": "Уговаряне на 25 квалифицирани демонстрации с екипи по платформено инженерство",
+                "targetLabel": "Целева стойност (по избор)",
                 "targetValuePlaceholder": "25",
-                "targetUnitPlaceholder": "demos",
-                "channelsLabel": "Channels (optional)",
-                "channelsPlaceholder": "email, linkedin, newsletter",
-                "channelsHelper": "Comma-separated. Recorded as labels on the seeded pipeline tasks.",
-                "submit": "Start campaign",
-                "submitting": "Provisioning your campaign…",
-                "success": "Campaign \"{name}\" is ready",
-                "failed": "Could not start the campaign",
+                "targetUnitPlaceholder": "демонстрации",
+                "channelsLabel": "Канали (по избор)",
+                "channelsPlaceholder": "имейл, linkedin, бюлетин",
+                "channelsHelper": "Разделени със запетая. Записват се като етикети в задачите от конвейера, създадени в началото.",
+                "submit": "Започни кампанията",
+                "submitting": "Кампанията ви се подготвя…",
+                "success": "Кампанията „{name}“ е готова",
+                "failed": "Кампанията не можа да бъде започната",
                 "provisions": {
-                    "title": "What this provisions",
-                    "work": "A Work of kind campaign",
-                    "goal": "A goal capturing the objective",
-                    "agents": "The prebuilt go-to-market agents",
-                    "tasks": "Tasks for the first pipeline stages",
-                    "pipeline": "The go-to-market pipeline as this Work's pipeline preference"
+                    "title": "Какво ще бъде подготвено",
+                    "work": "Work от вид „кампания“",
+                    "goal": "Цел, в която е записан желаният резултат",
+                    "agents": "Готовите агенти за излизане на пазара",
+                    "tasks": "Задачи за първите етапи на конвейера",
+                    "pipeline": "Конвейерът за излизане на пазара като предпочитан конвейер на този Work"
                 },
-                "pipelineNotPinned": "The go-to-market pipeline could not be pinned to this Work; runs will auto-detect a pipeline instead."
+                "pipelineNotPinned": "Конвейерът за излизане на пазара не можа да бъде закрепен към този Work; вместо това изпълненията ще откриват конвейер автоматично."
             },
             "app": {
                 "composerPlaceholder": "напр. „https://github.com/owner/repo — приложение с отворен код, от което искате собствено копие“",
-                "formTitle": "Нова App Работа",
+                "formTitle": "Нов App Work",
                 "formSubtitle": "Започнете от всяко GitHub хранилище. Ever Works го свързва или прави ваше собствено копие, след което ви помага да го стартирате и да продължите да го променяте.",
                 "urlLabel": "URL на хранилището",
                 "urlPlaceholder": "https://github.com/owner/repo",
@@ -11872,6 +11977,10 @@
                 "promptHint": "Blueprint {name} изисква тези стойности. Можете да ги промените по-късно в Настройки.",
                 "promptRequired": "Задължително",
                 "promptsIncomplete": "Първо попълнете стойностите, нужни на приложението.",
+                "handoff": {
+                    "blueprintNotFound": "Приложението, което избрахте в Ever Platform, не е в тукашния каталог с приложения. Изберете приложение по-долу или поставете хранилище.",
+                    "forInstall": "Инсталирахте това приложение в Ever Platform. Приложението, което създадете тук, е именно за тази инсталация."
+                },
                 "autoProvision": "Агент да установи как да се стартира",
                 "autoProvisionHelp": "Започва, когато хранилището е готово. Изразходва AI токени и минути на build runner в рамките на лимитите за осигуряване. Можете да го отмените или да махнете отметката и да го стартирате по-късно от Преглед с Осигуряване.",
                 "deployTargetTitle": "Къде да работи?",
@@ -12048,7 +12157,7 @@
             "email": {
                 "title": "Email известия",
                 "workUpdates": {
-                    "label": "Актуализации на работи",
+                    "label": "Актуализации на Work",
                     "description": "Получавайте известия за важни актуализации на работите ви"
                 },
                 "newItems": {
@@ -12224,8 +12333,8 @@
                 "cancel": "Отказ"
             },
             "work": {
-                "label": "Работа",
-                "none": "Без работа",
+                "label": "Work",
+                "none": "Без Work",
                 "hint": "По избор. Цикълът записва всяка итерация в тази Работа. При Работа-приложение всяка итерация получава собствен клон и заявка за сливане."
             }
         },
@@ -12482,24 +12591,24 @@
                 "cost": "Разходи"
             },
             "work": {
-                "title": "Работа",
-                "none": "Без работа",
+                "title": "Work",
+                "none": "Без Work",
                 "unnamed": "Работа, която вече не можете да отворите",
-                "changeLabel": "Смяна на работата",
+                "changeLabel": "Смяна на Work",
                 "hint": "Цикълът записва всяка итерация в тази Работа.",
                 "lockedWhileRunning": "Поставете цикъла на пауза, за да смените Работата му.",
-                "saved": "Работата е запазена",
-                "saveError": "Работата не можа да бъде сменена"
+                "saved": "Work е запазен",
+                "saveError": "Work не можа да бъде сменен"
             }
         },
         "sidebar": {
             "menu": "Меню",
             "aiChat": "Ever SI",
-            "newWork": "Нова работа",
+            "newWork": "Нов Work",
             "new": "Ново",
             "create": "Създаване",
             "createMore": "Още…",
-            "activityIndicator": "Генериране на работа",
+            "activityIndicator": "Генериране на Work",
             "inboxUnread": "Непрочетени съобщения: {count}",
             "navigation": {
                 "dashboard": "Табло",
@@ -12509,7 +12618,7 @@
                 "missions": "Мисии",
                 "goals": "Цели",
                 "ideas": "Идеи",
-                "works": "Работи",
+                "works": "Works",
                 "tasks": "Задачи",
                 "agents": "Агенти",
                 "memory": "Memory",
@@ -12588,7 +12697,7 @@
             "disclosureTemporary": "Разговаряте със SI асистента на Ever. Той може да греши. Този разговор се изтрива заедно с този временен акаунт.",
             "welcomeMessage": "Здравей! Мога да ви помогна да създавате работи с естествен език. Попитайте нещо като „Създай работа за AI инструменти“ или опишете какво ви трябва.",
             "capabilities": {
-                "workCreation": "Създаване на работи",
+                "workCreation": "Създаване на Work",
                 "workCreationDesc": "Създавайте работи от естествени езикови описания",
                 "webResearch": "Уеб изследвания",
                 "webResearchDesc": "Търсене и събиране на данни от цялата мрежа",
@@ -12690,7 +12799,7 @@
             },
             "inCanvas": "в платното",
             "stats": {
-                "works": "Работи",
+                "works": "Works",
                 "items": "Елементи",
                 "websites": "Уебсайтове"
             },
@@ -12754,7 +12863,7 @@
                 "contextTypes": {
                     "mission": "Мисия",
                     "task": "Задача",
-                    "work": "Работа",
+                    "work": "Work",
                     "idea": "Идея",
                     "agent": "Агент"
                 },
@@ -12976,27 +13085,27 @@
             "title": "Шаблони",
             "subtitle": "Прегледайте вградените шаблони за работи, управлявайте вашия персонализиран каталог и контролирайте кой шаблон се използва за стартиране на нови работи.",
             "kindSwitcher": {
-                "mission": "Mission Templates",
-                "work": "Work Templates",
-                "website": "Website Templates"
+                "mission": "Шаблони за мисии",
+                "work": "Шаблони за Work",
+                "website": "Шаблони за уебсайтове"
             },
             "actions": {
                 "addTemplate": "Добавете персонализиран шаблон",
-                "customizeTemplate": "Създаване с AI",
-                "refreshTemplates": "Опрефрешвайте шаблоните"
+                "customizeTemplate": "Създай с AI",
+                "refreshTemplates": "Опресни шаблоните"
             },
             "hero": {
                 "eyebrow": "Каталог на шаблоните",
-                "catalogHint": "Всеки шаблон в този каталог може да стане вашият подразбиран. Форкнете вграден шаблон, за да го направите собствен стартова точка."
+                "catalogHint": "Всеки шаблон в този каталог може да стане ваш шаблон по подразбиране. Форкнете вграден шаблон, за да го превърнете в своя собствена отправна точка."
             },
             "stats": {
-                "defaultLabel": "Активен подразбиране",
-                "defaultHint": "Нови работи започват от този шаблон, освен ако не го overridете за конкретно дело.",
+                "defaultLabel": "Активен по подразбиране",
+                "defaultHint": "Новите Works започват от този шаблон, освен ако не го смените за конкретен Work.",
                 "builtInLabel": "Вграден",
-                "builtInHint": "Поддръжани шаблони на Ever Works.",
+                "builtInHint": "Поддържани шаблони на Ever Works.",
                 "customLabel": "Персонализиран",
                 "customHint": "Запазени от вашите собствени хранилища на GitHub или форкове.",
-                "none": "Няма подразбиране"
+                "none": "Няма шаблон по подразбиране"
             },
             "filters": {
                 "all": "Всички",
@@ -13010,23 +13119,23 @@
                 "standard": "Стандартен",
                 "forked": "Форкнат",
                 "customUrl": "Персонализиран URL",
-                "standardSource": "Стандартен на Ever Works",
-                "forkedSource": "Форкнат в вашето GitHub",
+                "standardSource": "Стандартен шаблон на Ever Works",
+                "forkedSource": "Форкнат във вашия GitHub",
                 "customUrlSource": "Добавено от URL на GitHub",
                 "default": "По подразбиране",
                 "defaultSelected": "Избрано по подразбиране",
                 "makeDefault": "Направи по подразбиране",
                 "fork": "Форк",
-                "useTemplate": "Use",
-                "useTemplateFull": "Use this Template",
-                "moreActions": "More actions",
+                "useTemplate": "Използвай",
+                "useTemplateFull": "Използвай този шаблон",
+                "moreActions": "Още действия",
                 "edit": "Редактиране",
                 "archive": "Архивиране",
                 "customizeAgain": "Персонализирайте отново",
                 "viewStatus": "Преглед на статуса на персонализацията",
                 "catalogOnly": "Елемент на каталога",
                 "openRepository": "Отвори хранилище",
-                "previewAlt": "{name} преглед",
+                "previewAlt": "Преглед на {name}",
                 "frameworkAgnostic": "Независимо от фреймърк",
                 "branch": "Клон: {branch}",
                 "syncBranches": "{count} синхронизирани клонове",
@@ -13040,50 +13149,50 @@
                     "succeeded": "Персонализирано",
                     "failed": "Последното изпълнение е неуспешно"
                 },
-                "syncBase": "Sync from base"
+                "syncBase": "Синхронизирай с базовия шаблон"
             },
             "dialog": {
                 "title": "Добавете персонализиран шаблон",
-                "description": "Запазете хранилище от GitHub в вашия личен каталог на шаблони. Първият слой запазва метаданните на шаблона, за да може да се избере в следващия поток на присвояване.",
+                "description": "Запазете хранилище от GitHub във вашия личен каталог с шаблони. Тази първа част запазва метаданните на шаблона, за да може да бъде избран в следващата стъпка на присвояване.",
                 "editTitle": "Редактиране на персонализиран шаблон",
-                "editDescription": "Актуализирайте детайлите за показ и предварителен образ, използвани за този персонализиран шаблон в вашия каталог.",
+                "editDescription": "Актуализирайте показваните данни и изображението за преглед на този персонализиран шаблон във вашия каталог.",
                 "repositoryUrlLabel": "URL на хранилището в GitHub",
                 "repositoryUrlPlaceholder": "https://github.com/your-org/your-template",
                 "repositoryUrlLockedHelp": "URL на изходното хранилище не може да се промени след добавянето на шаблона.",
                 "nameLabel": "Име на шаблона",
-                "namePlaceholder": "По избор за показване",
+                "namePlaceholder": "Име за показване (по избор)",
                 "frameworkLabel": "Фреймърк",
                 "frameworkSelectPlaceholder": "Изберете фреймърк",
                 "frameworkUnspecified": "Не е указано",
-                "previewImageLabel": "URL на предварителен образ",
+                "previewImageLabel": "URL на изображението за преглед",
                 "previewImagePlaceholder": "https://example.com/template-preview.png",
-                "previewImageHelp": "По избор. Използвайте curaтирано снимка, ако искате да надпишете прегледа на хранилището в GitHub.",
+                "previewImageHelp": "По избор. Използвайте подбрана екранна снимка, ако искате да замените прегледа на хранилището в GitHub.",
                 "descriptionLabel": "Кратко описание",
-                "descriptionPlaceholder": "Защо е най-подходящ този шаблон",
-                "branchLabel": "Подразбиране клон",
+                "descriptionPlaceholder": "За какво е най-подходящ този шаблон",
+                "branchLabel": "Клон по подразбиране",
                 "branchPlaceholder": "main",
-                "branchHelp": "Оставете празна, за да се използва main по подразбиране.",
+                "branchHelp": "Оставете празно, за да се използва main по подразбиране.",
                 "betaBranchLabel": "Бета клон",
                 "betaBranchPlaceholder": "beta",
-                "betaBranchHelp": "По избор. Клон използван за бета разгръщане.",
+                "betaBranchHelp": "По избор. Клон, използван за бета разгръщания.",
                 "cancel": "Отказ",
                 "submit": "Запазете шаблона",
                 "saveChanges": "Запазете промените"
             },
             "forkDialog": {
                 "title": "Форкнете стандартен шаблон",
-                "description": "Съветете собствена копия на GitHub на този стандартен шаблон, добавете я в каталога си и направите я подразбиране за нови работи.",
+                "description": "Създайте свое копие в GitHub на този стандартен шаблон, добавете го в каталога си и го направете шаблон по подразбиране за новите Works.",
                 "sourceLabel": "Източник на шаблона",
-                "targetLabel": "Дестинация на фърка",
-                "targetPlaceholder": "Select a GitHub account or organization",
-                "targetHelp": "Форкът ще се създаде под {target}.",
+                "targetLabel": "Местоназначение на форка",
+                "targetPlaceholder": "Изберете акаунт или организация в GitHub",
+                "targetHelp": "Форкът ще бъде създаден в {target}.",
                 "personalTarget": "Личен акаунт ({login})",
                 "organizationTarget": "Организация ({login})",
-                "noTargets": "Свързете GitHub и заредете вашите организации преди да forkнете шаблон.",
+                "noTargets": "Свържете GitHub и заредете организациите си, преди да форкнете шаблон.",
                 "resultLabel": "Ново хранилище",
-                "none": "Избраният ви акаунт",
+                "none": "избрания от вас акаунт",
                 "cancel": "Отказ",
-                "submit": "Форкнете и задайте като подразбиране"
+                "submit": "Форкни и задай по подразбиране"
             },
             "archiveDialog": {
                 "title": "Архивиране на персонализиран шаблон",
@@ -13094,33 +13203,33 @@
             },
             "empty": {
                 "title": "Няма намерени шаблони",
-                "default": "Няма шаблони, които да отговарят на този изглед до сега.",
-                "search": "Опитайте друг термин за търсене или изчистете текущия фильтър.",
+                "default": "Все още няма шаблони, които да отговарят на този изглед.",
+                "search": "Опитайте друг термин за търсене или изчистете текущия филтър.",
                 "resetFilters": "Нулиране на филтрите"
             },
             "messages": {
                 "repositoryUrlRequired": "URL на хранилището в GitHub е задължителен.",
                 "repositoryUrlInvalid": "Въведете валиден URL на хранилище в GitHub, например https://github.com/owner/repository.",
-                "forkTargetRequired": "Изберете акаунт или организация в GitHub за fork.",
+                "forkTargetRequired": "Изберете акаунт или организация в GitHub за форка.",
                 "addSuccess": "Шаблонът е запазен от URL на GitHub.",
                 "addFailed": "Неуспешно запазване на шаблона.",
                 "updateSuccess": "Детайлите на шаблона са актуализирани.",
                 "updateFailed": "Неуспешно актуализиране на детайлите на шаблона.",
                 "archiveSuccess": "Шаблонът е архивиран от вашия каталог.",
                 "archiveFailed": "Неуспешно архивиране на шаблон.",
-                "forkSuccess": "Форкнато {repository}, добавено в вашия каталог и зададено като вашето подразбиране.",
-                "forkExisting": "{repository} вече беше в вашия каталог и сега е вашият подразбиран forkнат шаблон.",
-                "forkFailed": "Неуспешно forkване на шаблона.",
+                "forkSuccess": "{repository} е форкнато, добавено във вашия каталог и зададено като шаблон по подразбиране.",
+                "forkExisting": "{repository} вече беше във вашия каталог и сега е вашият форкнат шаблон по подразбиране.",
+                "forkFailed": "Неуспешно форкване на шаблона.",
                 "refreshSuccess": "Каталогът на шаблони е обновен.",
                 "refreshFailed": "Неуспешно обновяване на шаблоните.",
-                "defaultUpdated": "Подразбиращия шаблон е актуализиран.",
-                "defaultFailed": "Неуспешно актуализиране на подразбиращия шаблон.",
+                "defaultUpdated": "Шаблонът по подразбиране е актуализиран.",
+                "defaultFailed": "Неуспешно актуализиране на шаблона по подразбиране.",
                 "customizeFailed": "Неуспешно стартиране на персонализацията на шаблона.",
                 "customizationSucceeded": "Персонализацията на шаблона е завършена.",
                 "customizationFailed": "Персонализацията на шаблона е неуспешна.",
-                "syncBaseSuccess": "Template synced from its base.",
-                "syncBaseUpToDate": "Template is already up to date with its base.",
-                "syncBaseFailed": "Failed to sync template from base."
+                "syncBaseSuccess": "Шаблонът е синхронизиран с базовия.",
+                "syncBaseUpToDate": "Шаблонът вече съответства на най-новата версия на базовия.",
+                "syncBaseFailed": "Шаблонът не можа да бъде синхронизиран с базовия."
             },
             "customizeDialog": {
                 "title": "Създаване на персонализиран шаблон с AI",
@@ -13183,37 +13292,37 @@
                 }
             },
             "syncDialog": {
-                "title": "Sync from base template",
-                "description": "Sync this custom template to the latest built-in base template code.",
-                "templateLabel": "Custom template",
-                "cancel": "Cancel",
-                "submit": "Sync and replace",
-                "warning": "This replaces the custom template repository with the latest base template code, then pushes it to GitHub. AI styling and manual code changes in the template repo can be overwritten."
+                "title": "Синхронизиране с базовия шаблон",
+                "description": "Синхронизирайте този персонализиран шаблон с най-новия код на вградения базов шаблон.",
+                "templateLabel": "Персонализиран шаблон",
+                "cancel": "Отказ",
+                "submit": "Синхронизирай и замени",
+                "warning": "Това заменя хранилището на персонализирания шаблон с най-новия код на базовия шаблон, след което го изпраща в GitHub. Стилът, създаден от AI, и ръчните промени в кода в хранилището на шаблона може да бъдат презаписани."
             }
         },
         "templateSelector": {
             "label": "Шаблон",
-            "defaultOption": "Използвайте подразбиране",
-            "defaultOptionWithName": "Използвайте подразбиране ({name})",
+            "defaultOption": "Използвай шаблона по подразбиране",
+            "defaultOptionWithName": "Използвай шаблона по подразбиране ({name})",
             "optionLabel": "{name}",
-            "optionDefaultLabel": "{name} (Подразбиране)",
+            "optionDefaultLabel": "{name} (по подразбиране)",
             "changeAnywayLink": "Променете все пак",
             "typeLabel": "Тип шаблон",
             "chipType": {
-                "website": "Website",
-                "landing": "Landing",
-                "blog": "Blog",
-                "directory": "Directory",
-                "store": "Store",
-                "company": "Company",
+                "website": "Уебсайт",
+                "landing": "Landing страница",
+                "blog": "Блог",
+                "directory": "Директория",
+                "store": "Магазин",
+                "company": "Компания",
                 "awesome": "Awesome"
             },
             "searchPlaceholder": "Търсене на шаблони…",
             "searchAriaLabel": "Търсене на шаблони",
             "groupYourTemplates": "Вашите шаблони",
-            "groupBlueprints": "Blueprints",
+            "groupBlueprints": "Blueprint-и",
             "featuredBadge": "Популярен",
-            "defaultBadge": "Подразбиране",
+            "defaultBadge": "По подразбиране",
             "empty": "Няма шаблони, съответстващи на търсенето ви.",
             "resultCount": "{count, plural, =0 {Няма шаблони} one {# шаблон} other {# шаблона}}",
             "origin": {
@@ -13222,28 +13331,28 @@
                 "customUrl": "Персонализиран URL"
             },
             "state": {
-                "defaultBadge": "Наследен подразбиране",
-                "inheritedTitle": "Използване на подразбиращ шаблон",
-                "inheritedDescription": "Тази работа ще следва вашия текущ подразбиращ шаблон, докато не закрепите конкретен.",
+                "defaultBadge": "Наследен по подразбиране",
+                "inheritedTitle": "Използва се шаблонът по подразбиране",
+                "inheritedDescription": "Този Work ще следва текущия ви шаблон по подразбиране, докато не закрепите конкретен.",
                 "pinnedTitle": "Закрепен шаблон",
-                "pinnedDescription": "Тази работа ще продължава да използва този шаблон, дори ако вашият подразбиращ шаблон се промени по-късно."
+                "pinnedDescription": "Този Work ще продължи да използва този шаблон, дори ако шаблонът ви по подразбиране се промени по-късно."
             },
-            "noBlueprintsForKind": "Все още няма заготовки за този вид работа."
+            "noBlueprintsForKind": "Все още няма Blueprint-и за този вид Work."
         },
         "workPlugins": {
-            "title": "Плъгини на работа",
+            "title": "Плъгини на Work",
             "subtitle": "Настройте плъгини за тази работа",
             "active": "Активен",
             "enable": "Включи",
             "disable": "Изключи",
-            "enableForWork": "Включи за тази работа",
-            "disableForWork": "Изключи за тази работа",
+            "enableForWork": "Включи за този Work",
+            "disableForWork": "Изключи за този Work",
             "enableAtUserLevelFirst": "Първо включете този плъгин в настройките си",
             "disabledByUser": "Изключен на ниво потребител",
             "systemAlwaysEnabled": "Системен плъгин - винаги включен",
             "showSettings": "Покажи настройки",
             "hideSettings": "Скрий настройки",
-            "workSettingsInfo": "Настройте настройки специфични за работата тук",
+            "workSettingsInfo": "Тук задавате настройките, специфични за този Work",
             "save": "Запази",
             "saved": "Запазено",
             "showInstalledOnly": "Покажи само инсталирани",
@@ -13269,7 +13378,7 @@
             "errors": {
                 "unableToSend": "Не може да се изпрати съобщението."
             },
-            "settingsModalTitle": "Настройки на работа",
+            "settingsModalTitle": "Настройки на Work",
             "settingsModalDescription": "Презапишете настройки за тази работа. Незададените полета наследяват от потребителските ви настройки.",
             "inheritedFrom": "Наследен: {value}",
             "inheritedSecret": "Наследен: ••••••••",
@@ -13603,16 +13712,16 @@
         },
         "workKind": {
             "label": "Тип",
-            "website": "Website",
-            "landing-page": "Landing Page",
-            "blog": "Blog",
-            "directory": "Directory",
-            "awesome-repo": "Awesome Repo",
+            "website": "Уебсайт",
+            "landing-page": "Landing страница",
+            "blog": "Блог",
+            "directory": "Директория",
+            "awesome-repo": "Awesome хранилище",
             "repo": "Хранилище",
             "app": "Приложение",
             "knowledge-base": "База знания",
             "store": "Магазин",
-            "company": "Company",
+            "company": "Компания",
             "campaign": "Кампания",
             "project": "Проект",
             "default": "Work"
@@ -13636,8 +13745,8 @@
             "filterBar": {
                 "source": "Източник",
                 "anySource": "Всеки източник",
-                "work": "Работа",
-                "anyWork": "Всяка Работа",
+                "work": "Work",
+                "anyWork": "Всеки Work",
                 "apply": "Приложи",
                 "reset": "Нулирай"
             },
@@ -13683,8 +13792,8 @@
                 "startedAtHint": "Оставете празно, за да се използва текущият час.",
                 "endedAt": "Край (по избор)",
                 "source": "Източник",
-                "work": "Работа",
-                "workNone": "За цялата организация (без Работа)",
+                "work": "Work",
+                "workNone": "За цялата организация (без Work)",
                 "workHint": "Насочете срещата към една Работа или я оставете за цялата организация.",
                 "sourceUrl": "Връзка към записа (по избор)",
                 "externalId": "ID на срещата при доставчика (по избор)",
@@ -13746,7 +13855,7 @@
                 "endedAt": "Край",
                 "openEnded": "Все още отворена",
                 "duration": "Продължителност",
-                "work": "Работа",
+                "work": "Work",
                 "orgWide": "За цялата организация",
                 "externalId": "ID при доставчика",
                 "createdAt": "Записана",
@@ -13761,8 +13870,8 @@
                 "startedAt": "Начало",
                 "endedAt": "Край",
                 "sourceUrl": "Връзка към записа",
-                "work": "Работа",
-                "workNone": "За цялата организация (без Работа)",
+                "work": "Work",
+                "workNone": "За цялата организация (без Work)",
                 "participants": "Участници",
                 "participantName": "Име",
                 "participantEmail": "Имейл (по избор)",
@@ -13843,34 +13952,34 @@
         },
         "runner": {
             "label": "Runner",
-            "ariaLabel": "Local runners: {online} of {total} online",
-            "count": "{online} of {total} online",
-            "popoverTitle": "Local runners",
-            "refreshNow": "Refresh now",
-            "refreshCaption": "Refreshes every {seconds}s",
-            "manage": "Manage runners",
-            "staleWarning": "Could not refresh — showing the last known status.",
-            "loadUnavailable": "Job activity is temporarily unavailable.",
+            "ariaLabel": "Локални runner-и: онлайн {online} от {total}",
+            "count": "Онлайн {online} от {total}",
+            "popoverTitle": "Локални runner-и",
+            "refreshNow": "Опресни сега",
+            "refreshCaption": "Опреснява се на всеки {seconds} сек",
+            "manage": "Управление на runner-ите",
+            "staleWarning": "Опресняването не успя. Показва се последното известно състояние.",
+            "loadUnavailable": "Данните за активността на заданията временно не са налични.",
             "summary": {
-                "online": "Running",
-                "busy": "Busy",
-                "offline": "Offline",
-                "none": "None"
+                "online": "Работи",
+                "busy": "Зает",
+                "offline": "Офлайн",
+                "none": "Няма"
             },
             "nodeState": {
-                "online": "Online",
-                "busy": "Busy",
-                "offline": "Offline",
-                "paused": "Paused",
-                "disabled": "Disabled",
-                "enrolling": "Enrolling"
+                "online": "Онлайн",
+                "busy": "Зает",
+                "offline": "Офлайн",
+                "paused": "На пауза",
+                "disabled": "Деактивиран",
+                "enrolling": "Регистрира се"
             },
             "fields": {
-                "lastSeen": "Last heartbeat",
-                "daemonVersion": "Daemon",
-                "cliVersion": "Agent CLI",
-                "diskFree": "Disk free",
-                "notInstalled": "Not installed"
+                "lastSeen": "Последен сигнал за активност",
+                "daemonVersion": "Демон",
+                "cliVersion": "CLI на агента",
+                "diskFree": "Свободно на диска",
+                "notInstalled": "Не е инсталиран"
             },
             "relative": {
                 "second": "преди {value} сек",
@@ -14234,8 +14343,8 @@
             "footerHelper": "Може да се наложи да влезете.",
             "manageLink": "Управление на приложения",
             "emptyWorks": "Приложенията, които разположите, ще се появят тук.",
-            "emptyWorksCreateApp": "Създай работа за приложение",
-            "emptyWorksGoToWorks": "Към работите",
+            "emptyWorksCreateApp": "Създай App Work",
+            "emptyWorksGoToWorks": "Към Works",
             "allHidden": "Скрихте всичките си приложения.",
             "catalogError": "Ever apps не можаха да се заредят.",
             "worksError": "Вашите приложения не можаха да се заредят.",
@@ -14340,7 +14449,7 @@
                 "missions": "Мисии",
                 "tasks": "Задачи",
                 "agents": "Агенти",
-                "works": "Работи",
+                "works": "Works",
                 "ideas": "Идеи",
                 "skills": "Умения",
                 "teams": "Екипи",
@@ -14362,7 +14471,7 @@
             "commands": {
                 "newMission": "Нова мисия",
                 "newIdea": "Нова идея",
-                "newWork": "Нова работа",
+                "newWork": "Нов Work",
                 "newTask": "Нова задача",
                 "newAgent": "Нов агент",
                 "newTeam": "Нов екип",
@@ -14447,7 +14556,7 @@
         "auth": {
             "backToHome": "Връщане към началната страница",
             "feature": {
-                "title": "Създаване на работи с AI",
+                "title": "Създаване на Works с AI",
                 "subtitle": "Създайте красиви, търсими работи за минути с естествен език. Не е необходимо кодиране.",
                 "badge": "Задвижвано от AI",
                 "benefits": {
@@ -14510,9 +14619,9 @@
             "authError": "Грешка при автентикация",
             "dashboard": "Табло",
             "activity": "Активност",
-            "works": "Работи",
-            "newWork": "Нова работа",
-            "work": "Работа",
+            "works": "Works",
+            "newWork": "Нов Work",
+            "work": "Work",
             "overview": "Преглед",
             "items": "Елементи",
             "generator": "Worker",
@@ -14581,16 +14690,16 @@
             "oauthRequired": "Изисква се OAuth връзка. Моля, свържете акаунта си {provider} първо.",
             "githubRequired": "Изисква се GitHub връзка. Моля, свържете GitHub акаунта си първо.",
             "createSuccess": "Работата създадена успешно!",
-            "createFailed": "Неуспешно създаване на работа",
+            "createFailed": "Неуспешно създаване на Work",
             "updateSuccess": "Работата актуализирана успешно!",
-            "updateFailed": "Неуспешно актуализиране на работа",
+            "updateFailed": "Неуспешно актуализиране на Work",
             "invalidGeneratedData": "Неуспешно генериране на валидни данни за работа",
             "aiGenerationStarted": "Създаването на работа започна! AI генерира съдържание...",
             "generationNotStarted": "Work е създаден, но генерирането му не започна: {reason}. Отворете го, за да опитате отново.",
-            "invalidId": "Невалиден ID на работа",
-            "deleteSuccess": "Работата изтрита успешно",
+            "invalidId": "Невалиден ID на Work",
+            "deleteSuccess": "Work е изтрит успешно",
             "deletePending": "Изтриване… Приложението се премахва от мястото, на което работи. Work ще изчезне, когато това приключи.",
-            "deleteFailed": "Неуспешно изтриване на работа",
+            "deleteFailed": "Неуспешно изтриване на Work",
             "fetchFailed": "Неуспешно зареждане на работи",
             "organization": {
                 "requiredWhenOwnerProvided": "Организацията трябва да е активирана, когато е предоставен собственик"
@@ -14599,7 +14708,7 @@
                 "invalidUrl": "Моля, въведете валиден URL",
                 "analyzeFailed": "Неуспешно анализ на хранилището",
                 "started": "Импортирането започна успешно",
-                "failed": "Неуспешно импортиране на работа",
+                "failed": "Неуспешно импортиране на Work",
                 "fetchReposFailed": "Неуспешно зареждане на хранилища"
             },
             "app": {
@@ -18729,7 +18838,7 @@
             "descriptionWithProvider": "Работите остават при вас. Отсега нататък влизайте с {provider}."
         },
         "reminder": {
-            "ready": "Работата ви е готова",
+            "ready": "Вашият Work е готов",
             "kept": "Тази работа е във временен акаунт",
             "description": "Запазете акаунта си, за да не я загубите. Временните акаунти се изтриват след няколко дни.",
             "action": "Запазване на акаунта ми"
