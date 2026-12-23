@@ -5,6 +5,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { CanvasArtifactView } from '@/components/ai/canvas/CanvasArtifactView';
 import { ChatAttachmentChips } from '@/components/ai/ChatAttachments';
 import { AttachmentStrip } from '@/components/common/composer/AttachmentStrip';
+import type { ComposerFileAttachment } from '@/components/common/composer/attachments';
 import { GenerationConsole } from '@/components/onboarding/GenerationConsole';
 import { INITIAL_CONSOLE_STATE } from '@/components/onboarding/generation-console';
 import { TasksScopedSection } from '@/components/tasks/TasksScopedSection';
@@ -57,6 +58,17 @@ function canvas(component: 'progress' | 'gauge' | 'funnel', props: Record<string
     );
 }
 
+function strip(attachment: ComposerFileAttachment) {
+    return (
+        <AttachmentStrip
+            attachments={[attachment]}
+            onRemove={vi.fn()}
+            onRetry={vi.fn()}
+            onPreview={vi.fn()}
+        />
+    );
+}
+
 const PLACES: Array<[string, () => ReactElement]> = [
     [
         'a progress bar of the chat',
@@ -79,16 +91,11 @@ const PLACES: Array<[string, () => ReactElement]> = [
     ],
     [
         'a file in a prompt',
-        () => <AttachmentStrip attachments={[UPLOADING_FILE]} onRemove={vi.fn()} />,
+        () => strip(UPLOADING_FILE),
     ],
     [
         'a folder in a prompt',
-        () => (
-            <AttachmentStrip
-                attachments={[{ ...UPLOADING_FILE, kind: 'folder-file', displayName: 'docs/a.md' }]}
-                onRemove={vi.fn()}
-            />
-        ),
+        () => strip({ ...UPLOADING_FILE, kind: 'folder-file', displayName: 'docs/a.md' }),
     ],
     [
         'the finished Tasks',
