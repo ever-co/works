@@ -462,7 +462,7 @@ export function ImportFlow({ onClose, initialPreview, isPullMode }: ImportFlowPr
                 {result.warnings.length > 0 && (
                     <div className="rounded-xl border border-warning/20 overflow-hidden">
                         <div className="px-4 py-2.5 bg-warning/10 border-b border-warning/20">
-                            <h4 className="text-xs font-semibold uppercase tracking-wider text-warning-foreground/80">
+                            <h4 className="text-xs font-semibold uppercase tracking-wider text-warning">
                                 {t('warnings')}
                             </h4>
                         </div>

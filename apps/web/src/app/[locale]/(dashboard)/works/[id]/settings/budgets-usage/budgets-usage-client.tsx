@@ -390,7 +390,7 @@ function GlobalCapForm({
                         onChange={(e) => setCapInput(e.target.value)}
                         disabled={disabled}
                         placeholder="50.00"
-                        className="mt-1 w-32 rounded-md border border-input-border dark:border-border-dark bg-input dark:bg-surface-secondary-dark px-2 py-1.5 text-sm text-text dark:text-text-dark"
+                        className="mt-1 w-32 rounded-md border border-card-border dark:border-border-dark bg-input dark:bg-surface-secondary-dark px-2 py-1.5 text-sm text-text dark:text-text-dark"
                     />
                 </label>
 
@@ -525,7 +525,7 @@ function PluginBudgetRow({
                 value={capInput}
                 onChange={(e) => setCapInput(e.target.value)}
                 disabled={disabled}
-                className="w-28 rounded-md border border-input-border dark:border-border-dark bg-input dark:bg-surface-secondary-dark px-2 py-1.5 text-sm text-text dark:text-text-dark"
+                className="w-28 rounded-md border border-card-border dark:border-border-dark bg-input dark:bg-surface-secondary-dark px-2 py-1.5 text-sm text-text dark:text-text-dark"
             />
 
             <label className="flex items-center gap-2 text-xs text-text dark:text-text-dark">
@@ -670,7 +670,7 @@ function PluginBudgetForm({
                                 <div
                                     className={cn(
                                         'flex min-h-9 items-center gap-2 rounded-md border px-2 py-1.5',
-                                        'border-input-border dark:border-border-dark',
+                                        'border-card-border dark:border-border-dark',
                                         'bg-input dark:bg-surface-secondary-dark',
                                         'focus-within:border-primary dark:focus-within:border-primary-dark',
                                         'focus-within:ring-2 focus-within:ring-primary/15',
@@ -770,7 +770,7 @@ function PluginBudgetForm({
                             onChange={(e) => setCapInput(e.target.value)}
                             disabled={disabled}
                             placeholder="20.00"
-                            className="mt-1 w-32 rounded-md border border-input-border dark:border-border-dark bg-input dark:bg-surface-secondary-dark px-2 py-1.5 text-sm text-text dark:text-text-dark"
+                            className="mt-1 w-32 rounded-md border border-card-border dark:border-border-dark bg-input dark:bg-surface-secondary-dark px-2 py-1.5 text-sm text-text dark:text-text-dark"
                         />
                     </label>
                     <label className="flex items-center gap-2 text-sm text-text dark:text-text-dark mb-1.5">
