@@ -2969,7 +2969,7 @@
                         "description": "descrizione",
                         "priority": "priorità",
                         "labels": "etichette",
-                        "parentTaskId": "attività principale",
+                        "parentTaskId": "task principale",
                         "requireAllApprovers": "regola di approvazione",
                         "estimateMinutes": "stima",
                         "dueAt": "scadenza",
@@ -2981,12 +2981,12 @@
                     "runStarted": "Esecuzione avviata con un agente",
                     "assigneeAdded": "Assegnatario aggiunto",
                     "assigneeRemoved": "Assegnatario rimosso",
-                    "blockerAdded": "Bloccata da un’altra attività",
-                    "blockerRemoved": "Non più bloccata da un’altra attività",
+                    "blockerAdded": "Bloccato da un altro task",
+                    "blockerRemoved": "Non più bloccato da un altro task",
                     "instanceCreated": "Ricorrenza avviata ora",
                     "commented": "Commento aggiunto",
                     "line": "<task>{name}</task>: {what}",
-                    "unnamedTask": "Un’attività"
+                    "unnamedTask": "Un task"
                 }
             },
             "templates": {

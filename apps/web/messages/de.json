@@ -3009,7 +3009,7 @@
                     "scheduled": "Lauf geplant für {time}",
                     "unscheduled": "Geplanter Lauf entfernt",
                     "moved": "Verschoben von {from} nach {to}",
-                    "runStarted": "Lauf mit einem Agent gestartet",
+                    "runStarted": "Lauf mit einem Agenten gestartet",
                     "assigneeAdded": "Bearbeiter hinzugefügt",
                     "assigneeRemoved": "Bearbeiter entfernt",
                     "blockerAdded": "Durch eine andere Aufgabe blockiert",

@@ -2969,7 +2969,7 @@
                         "description": "mô tả",
                         "priority": "mức ưu tiên",
                         "labels": "nhãn",
-                        "parentTaskId": "nhiệm vụ cha",
+                        "parentTaskId": "Task cha",
                         "requireAllApprovers": "quy tắc phê duyệt",
                         "estimateMinutes": "ước tính",
                         "dueAt": "hạn chót",
@@ -2978,15 +2978,15 @@
                     "scheduled": "Đã lên lịch chạy lúc {time}",
                     "unscheduled": "Đã gỡ lượt chạy đã lên lịch",
                     "moved": "Đã chuyển từ {from} sang {to}",
-                    "runStarted": "Đã bắt đầu chạy với một tác nhân",
+                    "runStarted": "Đã bắt đầu chạy với một Agent",
                     "assigneeAdded": "Đã thêm người phụ trách",
                     "assigneeRemoved": "Đã gỡ người phụ trách",
-                    "blockerAdded": "Bị chặn bởi một nhiệm vụ khác",
-                    "blockerRemoved": "Không còn bị chặn bởi nhiệm vụ khác",
+                    "blockerAdded": "Bị chặn bởi một Task khác",
+                    "blockerRemoved": "Không còn bị chặn bởi Task khác",
                     "instanceCreated": "Đã bắt đầu lần lặp ngay bây giờ",
                     "commented": "Đã thêm bình luận",
                     "line": "<task>{name}</task>: {what}",
-                    "unnamedTask": "Một nhiệm vụ"
+                    "unnamedTask": "Một Task"
                 }
             },
             "templates": {
