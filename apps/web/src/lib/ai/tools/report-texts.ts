@@ -2,7 +2,9 @@ import { createTranslator, type Locale, type Messages } from 'next-intl';
 import { formatPeriodMonth } from '@/lib/api/credits.shared';
 import { ACTIVITY_TYPE_KEYS } from '@/lib/activity-types';
 import { SKILL_CARD_STATE_TITLE_KEYS } from '@/lib/skill-readiness';
-import { isInstant, labelize } from './reports-aggregate';
+import { formatMoney } from '@/lib/utils/money';
+import { percentText } from '@/lib/utils/number-text';
+import { isInstant, labelize, money } from './reports-aggregate';
 
 /**
  * The words of the report cards in one language. A report counts what the API stored, so
@@ -165,6 +167,9 @@ export function createReportTexts(locale: Locale, messages: Messages) {
             if (!periodStart) return '—';
             return formatPeriodMonth(periodStart, locale);
         },
+        /** Without a currency the API means US dollars. */
+        amount: (cents: unknown, currency = 'usd') => formatMoney(money(cents), currency, locale),
+        percent: (value: number) => percentText(value, locale, 0),
         day: (instant: string) => days.format(new Date(instant)),
         /** A period ends with the first moment of the next one, so its last day is the one before. */
         lastDayBefore: (instant: string) => days.format(new Date(Date.parse(instant) - 1)),
