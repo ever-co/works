@@ -1,0 +1,144 @@
+import type { ReactNode } from 'react';
+import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { NextIntlClientProvider } from 'next-intl';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import en from '../../../messages/en.json';
+import { localeMessages } from '@/lib/__tests__/locale-messages';
+import type { TenantJobRuntimeProviderId } from '@/lib/api/tenant-job-runtime';
+import { JobRuntimeCredentialsForm } from './JobRuntimeCredentialsForm';
+import {
+    JOB_RUNTIME_CREDENTIAL_SCHEMAS,
+    JOB_RUNTIME_PROVIDER_MODE_BANNERS,
+    PROVIDERS_WITHOUT_CREDENTIALS,
+} from './job-runtime-schemas';
+
+/**
+ * The Job runtime page and its credentials form wrote their texts in English in their code. They
+ * are rendered on a German page here.
+ */
+
+vi.mock('@/i18n/navigation', () => ({ Link: 'a' }));
+
+type Messages = Record<string, unknown>;
+
+const PROVIDERS = Object.keys(JOB_RUNTIME_CREDENTIAL_SCHEMAS) as TenantJobRuntimeProviderId[];
+
+/** Field names the provider's own console shows, so every language keeps them. */
+const CONSOLE_NAMES = new Set([
+    'Redis URL',
+    'Temporal namespace',
+    'Inngest event key',
+    'Inngest signing key',
+]);
+
+function jobRuntimeTexts(
+    messages: Messages,
+): Record<string, Record<string, Record<string, string>>> {
+    const dashboard = messages.dashboard as Messages;
+    const settings = dashboard.settings as Messages;
+    return settings.jobRuntime as Record<string, Record<string, Record<string, string>>>;
+}
+
+function withLocale(ui: ReactNode, locale: string, messages: Messages) {
+    return (
+        <NextIntlClientProvider locale={locale} messages={messages} timeZone="UTC">
+            {ui}
+        </NextIntlClientProvider>
+    );
+}
+
+function renderForm(providerId: TenantJobRuntimeProviderId, messages: Messages, locale = 'de') {
+    const form = (
+        <JobRuntimeCredentialsForm
+            providerId={providerId}
+            mode="byo"
+            values={{}}
+            onChange={vi.fn()}
+        />
+    );
+    return render(withLocale(form, locale, messages));
+}
+
+afterEach(() => {
+    vi.restoreAllMocks();
+});
+
+describe('Job runtime credentials form', () => {
+    const german = localeMessages('de');
+    const germanTexts = jobRuntimeTexts(german);
+
+    it('has an English text for every field and banner the code shows', () => {
+        const englishTexts = jobRuntimeTexts(en);
+        for (const providerId of PROVIDERS) {
+            for (const field of JOB_RUNTIME_CREDENTIAL_SCHEMAS[providerId] ?? []) {
+                expect(englishTexts[providerId].fields[`${field.name}Label`]).toBeTruthy();
+                expect(englishTexts[providerId].fields[`${field.name}Helper`]).toBeTruthy();
+            }
+            const banners = JOB_RUNTIME_PROVIDER_MODE_BANNERS[providerId] ?? {};
+            for (const mode of Object.keys(banners)) {
+                expect(englishTexts[providerId].banner[mode]).toBeTruthy();
+            }
+        }
+    });
+
+    it.each(PROVIDERS)('shows the %s fields with German labels and help', (providerId) => {
+        renderForm(providerId, german);
+
+        for (const field of JOB_RUNTIME_CREDENTIAL_SCHEMAS[providerId] ?? []) {
+            const label = germanTexts[providerId].fields[`${field.name}Label`];
+            const help = germanTexts[providerId].fields[`${field.name}Helper`];
+            expect(screen.getByText(label)).toBeTruthy();
+            expect(screen.getByText(help)).toBeTruthy();
+            expect(screen.queryByText(field.description)).toBeNull();
+            if (!CONSOLE_NAMES.has(field.label)) {
+                expect(screen.queryByText(field.label)).toBeNull();
+            }
+        }
+    });
+
+    it('shows the Trigger.dev mode banner in German', () => {
+        renderForm('trigger', german);
+
+        expect(screen.getByText(germanTexts.trigger.banner.byo)).toBeTruthy();
+        expect(screen.queryByText(JOB_RUNTIME_PROVIDER_MODE_BANNERS.trigger?.byo ?? '')).toBeNull();
+    });
+
+    it('names the required mark and the reveal button in German', async () => {
+        const user = userEvent.setup();
+        renderForm('trigger', german);
+
+        expect(screen.getAllByLabelText('erforderlich').length).toBeGreaterThan(0);
+        const reveal = screen.getAllByRole('button', { name: 'Geheimnis anzeigen' });
+        await user.click(reveal[0]);
+        expect(screen.getAllByRole('button', { name: 'Geheimnis ausblenden' })).toHaveLength(1);
+    });
+
+    it('says in German that a provider has no known credential fields', () => {
+        const { container } = renderForm('custom' as TenantJobRuntimeProviderId, german);
+
+        expect(container.textContent).toContain(
+            'Für den Anbieter custom sind keine Anmeldefelder bekannt.',
+        );
+        expect(container.querySelector('code')?.textContent).toBe('custom');
+    });
+
+    it('says in German that a provider takes no credentials from a tenant', () => {
+        vi.spyOn(
+            PROVIDERS_WITHOUT_CREDENTIALS as Set<TenantJobRuntimeProviderId>,
+            'has',
+        ).mockReturnValue(true);
+        renderForm('node', german);
+
+        expect(screen.getByText('Keine Anmeldedaten vom Mandanten')).toBeTruthy();
+    });
+
+    it('keeps the English of the schema for a field the messages do not hold yet', () => {
+        const messages = structuredClone(en) as Messages;
+        delete jobRuntimeTexts(messages).bullmq;
+        renderForm('bullmq', messages, 'en');
+
+        expect(screen.getByText('Redis URL')).toBeTruthy();
+        expect(screen.getByText('Queue prefix')).toBeTruthy();
+    });
+});
