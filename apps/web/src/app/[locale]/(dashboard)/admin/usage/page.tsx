@@ -4,18 +4,11 @@ import { notFound } from 'next/navigation';
 import { adminUsageAPI, type AdminUsageResponse } from '@/lib/api/budgets';
 import { formatPeriodMonth } from '@/lib/api/credits.shared';
 import { authAPI } from '@/lib/api';
+import { formatMoneyCents } from '@/lib/utils/money';
 
 export const metadata: Metadata = {
     title: 'Platform usage',
 };
-
-function formatCents(cents: number, currency = 'usd'): string {
-    return new Intl.NumberFormat('en-US', {
-        style: 'currency',
-        currency: currency.toUpperCase(),
-        maximumFractionDigits: 2,
-    }).format(cents / 100);
-}
 
 /**
  * EW-602 — Self-hosted platform-admin view: cross-user × cross-Work
@@ -77,7 +70,9 @@ export default async function AdminUsagePage() {
                             })}
                         </p>
                         <p className="text-sm font-medium text-text dark:text-text-dark">
-                            {t('totalSpend', { amount: formatCents(data.totalSpendCents) })}
+                            {t('totalSpend', {
+                                amount: formatMoneyCents(data.totalSpendCents, 'usd', locale),
+                            })}
                         </p>
                     </div>
 
@@ -113,7 +108,7 @@ export default async function AdminUsagePage() {
                                                 {row.units.toLocaleString(locale)}
                                             </td>
                                             <td className="py-2 text-right text-text dark:text-text-dark">
-                                                {formatCents(row.costCents)}
+                                                {formatMoneyCents(row.costCents, 'usd', locale)}
                                             </td>
                                         </tr>
                                     ))}
