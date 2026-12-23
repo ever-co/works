@@ -3458,7 +3458,8 @@
             "templatesPage": {
                 "title": "Task templates",
                 "description": "Pre-built Task shapes — bug triage, weekly review, release checklist — with status / labels / sub-tasks already wired up."
-            }
+            },
+            "taskTitle": "Task"
         },
         "skillsPage": {
             "title": "Skills",

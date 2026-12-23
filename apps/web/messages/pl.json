@@ -3212,7 +3212,8 @@
             "templatesPage": {
                 "title": "Szablony zadań",
                 "description": "Gotowe wzory Zadań (selekcja błędów, przegląd tygodnia, lista kontrolna wydania) z ustawionym już statusem, etykietami i podzadaniami."
-            }
+            },
+            "taskTitle": "Zadanie"
         },
         "skillsPage": {
             "title": "Umiejętności",

@@ -3212,7 +3212,8 @@
             "templatesPage": {
                 "title": "Modelli di task",
                 "description": "Modelli di Task già pronti (smistamento dei bug, revisione settimanale, checklist di rilascio) con stato, etichette e sotto-task già configurati."
-            }
+            },
+            "taskTitle": "Task"
         },
         "skillsPage": {
             "title": "Competenze",

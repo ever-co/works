@@ -3212,7 +3212,8 @@
             "templatesPage": {
                 "title": "Mẫu Task",
                 "description": "Các mẫu Task dựng sẵn (phân loại lỗi, đánh giá hằng tuần, danh sách kiểm tra phát hành) với trạng thái, nhãn và task con đã được thiết lập."
-            }
+            },
+            "taskTitle": "Task"
         },
         "skillsPage": {
             "title": "Skills",

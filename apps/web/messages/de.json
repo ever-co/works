@@ -3243,7 +3243,8 @@
             "templatesPage": {
                 "title": "Aufgabenvorlagen",
                 "description": "Fertige Aufgabenformen (Fehlersichtung, Wochenrückblick, Release-Checkliste), bei denen Status, Labels und Unteraufgaben schon eingerichtet sind."
-            }
+            },
+            "taskTitle": "Aufgabe"
         },
         "skillsPage": {
             "title": "Fähigkeiten",

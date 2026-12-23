@@ -3212,7 +3212,8 @@
             "templatesPage": {
                 "title": "任务模板",
                 "description": "现成的任务模板（缺陷分类、每周回顾、发布清单），状态、标签和子任务均已设置好。"
-            }
+            },
+            "taskTitle": "任务"
         },
         "skillsPage": {
             "title": "技能",

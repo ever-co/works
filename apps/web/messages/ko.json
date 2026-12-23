@@ -3212,7 +3212,8 @@
             "templatesPage": {
                 "title": "작업 템플릿",
                 "description": "상태, 라벨, 하위 작업이 이미 설정된 작업 틀입니다(버그 분류, 주간 검토, 릴리스 체크리스트)."
-            }
+            },
+            "taskTitle": "작업"
         },
         "skillsPage": {
             "title": "기술",

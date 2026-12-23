@@ -3212,7 +3212,8 @@
             "templatesPage": {
                 "title": "Taaksjablonen",
                 "description": "Kant-en-klare Taakvormen (bugtriage, weekoverzicht, releasechecklist) waarvan status, labels en subtaken al zijn ingesteld."
-            }
+            },
+            "taskTitle": "Taak"
         },
         "skillsPage": {
             "title": "Vaardigheden",

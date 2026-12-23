@@ -3243,7 +3243,8 @@
             "templatesPage": {
                 "title": "Plantillas de tareas",
                 "description": "Modelos de Tareas ya preparados (clasificación de errores, revisión semanal, lista de publicación) con el estado, las etiquetas y las subtareas configurados."
-            }
+            },
+            "taskTitle": "Tarea"
         },
         "skillsPage": {
             "title": "Habilidades",

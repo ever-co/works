@@ -3212,7 +3212,8 @@
             "templatesPage": {
                 "title": "Template tugas",
                 "description": "Bentuk Tugas siap pakai (triase bug, tinjauan mingguan, daftar periksa rilis) dengan status, label, dan subtugas yang sudah diatur."
-            }
+            },
+            "taskTitle": "Tugas"
         },
         "skillsPage": {
             "title": "Keterampilan",

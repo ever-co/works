@@ -3212,7 +3212,8 @@
             "templatesPage": {
                 "title": "Görev şablonları",
                 "description": "Durumu, etiketleri ve alt görevleri önceden ayarlanmış hazır Görev kalıpları (hata ayıklama sıralaması, haftalık değerlendirme, sürüm kontrol listesi)."
-            }
+            },
+            "taskTitle": "Görev"
         },
         "skillsPage": {
             "title": "Yetenekler",

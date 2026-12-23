@@ -3212,7 +3212,8 @@
             "templatesPage": {
                 "title": "Modelos de tarefa",
                 "description": "Modelos de Tarefas já prontos (triagem de bugs, revisão semanal, checklist de lançamento), com status, etiquetas e subtarefas já configurados."
-            }
+            },
+            "taskTitle": "Tarefa"
         },
         "skillsPage": {
             "title": "Habilidades",
