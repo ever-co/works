@@ -608,6 +608,28 @@ export class WorkLifecycleService {
         );
     }
 
+    /**
+     * A failed template update reads as a missing website repository only when the provider
+     * agrees: a template branch or file that is gone fails with the same "404" or "not found"
+     * text while the Work's own website is still there. When the provider cannot answer, the
+     * error alone decides, as before.
+     */
+    private async isWebsiteRepositoryMissing(work: Work, error: unknown): Promise<boolean> {
+        if (!this.isMissingWebsiteRepositoryError(error)) {
+            return false;
+        }
+        try {
+            const exists = await this.gitFacade.repositoryExists(
+                work.getRepoOwner('website'),
+                work.getWebsiteRepo(),
+                { userId: work.userId, providerId: work.gitProvider, workId: work.id },
+            );
+            return !exists;
+        } catch {
+            return true;
+        }
+    }
+
     private async hasInitializedWebsiteRepository(work: Work, user: User): Promise<boolean> {
         return this.websiteRepositoryState.isInitialized(work, user);
     }
@@ -2799,7 +2821,8 @@ export class WorkLifecycleService {
             try {
                 await this.websiteUpdateService.updateRepository(work, user);
             } catch (error) {
-                if (!this.isMissingWebsiteRepositoryError(error)) {
+                const repositoryMissing = await this.isWebsiteRepositoryMissing(work, error);
+                if (!repositoryMissing) {
                     work.websiteTemplateId = previousTemplateId;
                     work.websiteTemplateLastCommit = previousTemplateLastCommit;
                     work.websiteTemplateLastError = previousTemplateLastError;
