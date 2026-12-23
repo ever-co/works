@@ -53,7 +53,7 @@ export function WizardFooter({
                     disabled={!canGoBack}
                     aria-label={t('back')}
                 >
-                    <ArrowLeft className="h-3.5 w-3.5" />
+                    <ArrowLeft className="h-3.5 w-3.5 rtl:rotate-180" />
                     {t('back')}
                 </Button>
                 {showRefresh ? (
@@ -81,7 +81,7 @@ export function WizardFooter({
                 {showNext ? (
                     <Button variant="primary" size="sm" onClick={onNext}>
                         {nextLabel}
-                        <ArrowRight className="h-3.5 w-3.5" />
+                        <ArrowRight className="h-3.5 w-3.5 rtl:rotate-180" />
                     </Button>
                 ) : null}
             </div>

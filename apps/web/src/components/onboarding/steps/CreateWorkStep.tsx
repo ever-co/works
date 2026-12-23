@@ -276,7 +276,7 @@ export function CreateWorkStep({
                                 className="inline-flex items-center gap-2 rounded-lg bg-black dark:bg-button-primary-dark px-4 py-2.5 text-sm font-medium text-white dark:text-black transition-colors hover:bg-button-primary-hover dark:hover:bg-button-primary-hover-dark disabled:cursor-not-allowed disabled:opacity-60"
                             >
                                 {t('generateNow')}
-                                <ArrowRight className="w-4 h-4" />
+                                <ArrowRight className="w-4 h-4 rtl:rotate-180" />
                             </button>
                         ) : null
                     ) : (
@@ -286,7 +286,7 @@ export function CreateWorkStep({
                             className="inline-flex items-center gap-2 rounded-lg bg-black dark:bg-button-primary-dark px-4 py-2.5 text-sm font-medium text-white dark:text-black transition-colors hover:bg-button-primary-hover dark:hover:bg-button-primary-hover-dark"
                         >
                             {t('createFirst')}
-                            <ArrowRight className="w-4 h-4" />
+                            <ArrowRight className="w-4 h-4 rtl:rotate-180" />
                         </Link>
                     )}
                     {nextStep.href && nextStepChoice ? (
@@ -310,7 +310,7 @@ export function CreateWorkStep({
                                 className="mt-2 inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline"
                             >
                                 {t(`nextSteps.${nextStepChoice}.title`)}
-                                <ArrowRight className="w-3.5 h-3.5" />
+                                <ArrowRight className="w-3.5 h-3.5 rtl:rotate-180" />
                             </Link>
                         </div>
                     ) : null}

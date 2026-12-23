@@ -162,7 +162,7 @@ export function GenerationConsole({
                     >
                         <div
                             className={cn(
-                                'h-full w-full origin-left rounded-full transition-transform duration-700 ease-out',
+                                'h-full w-full origin-left rtl:origin-right rounded-full transition-transform duration-700 ease-out',
                                 state.phase === 'failed'
                                     ? 'bg-red-500'
                                     : 'bg-text dark:bg-white/80',
@@ -299,7 +299,7 @@ function ConsoleActions({
                     className={openIsPrimary ? primary : secondary}
                 >
                     {t('openWork')}
-                    <ArrowRight className="h-4 w-4" aria-hidden />
+                    <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden />
                 </button>
             ) : null}
             {canRetry ? (

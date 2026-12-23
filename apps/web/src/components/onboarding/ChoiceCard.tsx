@@ -47,7 +47,7 @@ export function ChoiceCard({
             disabled={disabled}
             aria-pressed={selected}
             className={cn(
-                'group relative w-full text-left rounded-xl border bg-surface dark:bg-surface-dark p-4 transition-all',
+                'group relative w-full text-start rounded-xl border bg-surface dark:bg-surface-dark p-4 transition-all',
                 'focus:outline-none focus-visible:ring-2 focus-visible:ring-primary',
                 disabled
                     ? 'opacity-60 cursor-not-allowed border-border dark:border-border-dark'

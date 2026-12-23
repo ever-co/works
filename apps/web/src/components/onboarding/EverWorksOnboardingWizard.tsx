@@ -341,7 +341,7 @@ export function EverWorksOnboardingWizard({
                         )}
                     >
                         <div
-                            className="h-full w-full origin-left bg-text dark:bg-white/70 transition-transform duration-500 ease-out rounded-t-2xl"
+                            className="h-full w-full origin-left rtl:origin-right bg-text dark:bg-white/70 transition-transform duration-500 ease-out rounded-t-2xl"
                             style={{ transform: `scaleX(${progressPercent / 100})` }}
                         />
                     </div>
@@ -500,7 +500,7 @@ function QuickStartNav({
     return (
         <aside
             data-testid="onboarding-quick-start"
-            className="relative flex flex-col bg-surface-secondary/50 dark:bg-surface-secondary-dark/60 border-r border-border dark:border-border-dark"
+            className="relative flex flex-col bg-surface-secondary/50 dark:bg-surface-secondary-dark/60 border-e border-border dark:border-border-dark"
         >
             <div className="px-5 pt-8 pb-5">
                 <span className="inline-flex items-center gap-1.5 text-xs font-medium text-text-muted dark:text-text-muted-dark bg-surface-secondary dark:bg-white/5 px-2.5 py-1 rounded-full mb-3">
@@ -559,7 +559,7 @@ function QuickStartNav({
                 {defaults.map((row) => (
                     <div key={row.label} className="flex items-baseline justify-between gap-3">
                         <dt className="text-text-muted dark:text-text-muted-dark">{row.label}</dt>
-                        <dd className="truncate text-right text-text dark:text-text-dark">
+                        <dd className="truncate text-end text-text dark:text-text-dark">
                             {row.value}
                         </dd>
                     </div>
@@ -574,7 +574,7 @@ function QuickStartNav({
                         className="inline-flex items-center gap-1.5 text-xs font-medium text-text-secondary dark:text-text-secondary-dark hover:text-text dark:hover:text-text-dark hover:underline"
                     >
                         {t('customize', { count: fullStepCount })}
-                        <ArrowRight className="h-3.5 w-3.5" aria-hidden />
+                        <ArrowRight className="h-3.5 w-3.5 rtl:rotate-180" aria-hidden />
                     </button>
                 </div>
             ) : null}
@@ -616,7 +616,7 @@ function SideNav({
     const t = useTranslations('onboarding.setup');
 
     return (
-        <aside className="relative flex flex-col bg-surface-secondary/50 dark:bg-surface-secondary-dark/60 border-r border-border dark:border-border-dark">
+        <aside className="relative flex flex-col bg-surface-secondary/50 dark:bg-surface-secondary-dark/60 border-e border-border dark:border-border-dark">
             <div className="px-5 pt-8 pb-5">
                 <span className="inline-flex items-center gap-1.5 text-xs font-medium text-text-muted dark:text-text-muted-dark bg-surface-secondary dark:bg-white/5 px-2.5 py-1 rounded-full mb-3">
                     {t('badge')}
@@ -639,7 +639,7 @@ function SideNav({
                             onClick={() => onJump(index)}
                             disabled={locked && !isActive}
                             className={cn(
-                                'w-full flex items-center gap-3 rounded-lg px-3 py-2.5 text-left transition-colors disabled:cursor-not-allowed disabled:opacity-60',
+                                'w-full flex items-center gap-3 rounded-lg px-3 py-2.5 text-start transition-colors disabled:cursor-not-allowed disabled:opacity-60',
                                 isActive
                                     ? 'bg-surface dark:bg-white/5'
                                     : 'hover:bg-surface dark:hover:bg-surface-dark',
