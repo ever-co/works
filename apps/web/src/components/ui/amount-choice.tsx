@@ -2,22 +2,23 @@
 
 import { useLocale, useTranslations } from 'next-intl';
 import { Button } from '@/components/ui/button';
-import { formatCeilingCents } from './fleet-cost-ceiling.shared';
+import { formatMoneyCents } from '@/lib/utils/money';
 
-interface CeilingAmountChoiceProps {
+interface AmountChoiceProps {
     choices: readonly number[];
+    currency: string;
     disabled: boolean;
     onChoose: (cents: number) => void;
 }
 
-/** Below a cost ceiling field: asks which amount is meant and saves the one that is clicked. */
-export function CeilingAmountChoice({ choices, disabled, onChoose }: CeilingAmountChoiceProps) {
+/** Below a field for an amount of money: asks which amount is meant and takes the one that is clicked. */
+export function AmountChoice({ choices, currency, disabled, onChoose }: AmountChoiceProps) {
     const t = useTranslations('dashboard.settings.fleet.costCeiling');
     const locale = useLocale();
     if (choices.length === 0) return null;
 
     return (
-        <div role="alert" className="space-y-2" data-testid="fleet-cost-ceiling-choice">
+        <div role="alert" className="space-y-2" data-testid="amount-choice">
             <p className="text-sm text-text dark:text-text-dark">{t('whichAmount')}</p>
             <div className="flex flex-wrap gap-2">
                 {choices.map((cents) => (
@@ -28,7 +29,7 @@ export function CeilingAmountChoice({ choices, disabled, onChoose }: CeilingAmou
                         disabled={disabled}
                         onClick={() => onChoose(cents)}
                     >
-                        {formatCeilingCents(cents, locale)}
+                        {formatMoneyCents(cents, currency, locale)}
                     </Button>
                 ))}
             </div>

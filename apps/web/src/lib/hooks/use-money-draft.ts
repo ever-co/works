@@ -1,11 +1,11 @@
 import { useCallback, useState } from 'react';
 import { useLocale } from 'next-intl';
-import { readTypedCeiling, type TypedCeiling } from './fleet-cost-ceiling.shared';
+import { readTypedMoney, type PlainAmountReader, type TypedMoney } from '@/lib/utils/typed-money';
 
-/** The typed amount of a daily cost ceiling, with the two amounts an unclear one can mean. */
-export function useCeilingDraft() {
+/** The typed amount of a money field, with the two amounts an unclear one can mean. */
+export function useMoneyDraft(readPlain: PlainAmountReader, initialDraft = '') {
     const locale = useLocale();
-    const [draft, setDraft] = useState('');
+    const [draft, setDraft] = useState(initialDraft);
     const [choices, setChoices] = useState<readonly number[]>([]);
 
     const changeDraft = useCallback((value: string) => {
@@ -13,8 +13,8 @@ export function useCeilingDraft() {
         setChoices([]);
     }, []);
 
-    const readDraft = (): TypedCeiling => {
-        const typed = readTypedCeiling(draft, locale);
+    const readDraft = (): TypedMoney => {
+        const typed = readTypedMoney(draft, locale, readPlain);
         if (typed.kind === 'unclear') setChoices(typed.choices);
         return typed;
     };
