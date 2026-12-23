@@ -91,23 +91,26 @@ export class MailService {
         expiresAt: Date;
     }): Promise<void> {
         try {
-            await this.mailerService.sendMail({
-                to: data.recipientEmail,
-                subject: `You've been invited to ${data.organizationName}`,
-                template: 'organization-invitation',
-                context: {
-                    ...this.getBrandingContext(),
-                    organizationName: data.organizationName,
-                    inviterName: data.inviterName,
-                    acceptUrl: data.acceptUrl,
-                    recipientEmail: data.recipientEmail,
-                    expiresAtFormatted: this.formatDateTime(data.expiresAt),
+            await this.mailerService.sendMail(
+                {
+                    to: data.recipientEmail,
+                    subject: `You've been invited to ${data.organizationName}`,
+                    template: 'organization-invitation',
+                    context: {
+                        ...this.getBrandingContext(),
+                        organizationName: data.organizationName,
+                        inviterName: data.inviterName,
+                        acceptUrl: data.acceptUrl,
+                        recipientEmail: data.recipientEmail,
+                        expiresAtFormatted: this.formatDateTime(data.expiresAt),
+                    },
                 },
-            });
+                PERSONAL_MAIL,
+            );
         } catch (error) {
             // Never interpolate `data` — it holds the raw token.
             this.logger.error(
-                `Failed to send organization invitation to ${data.recipientEmail}`,
+                'Failed to send an organization invitation',
                 error instanceof Error ? error.stack : String(error),
             );
             throw error;
@@ -275,26 +278,29 @@ export class MailService {
             if (!recipient) {
                 return;
             }
-            await this.mailerService.sendMail({
-                to: recipient,
-                subject: `Your ${appName} password has been changed`,
-                template: 'password-changed',
-                context: {
-                    ...this.getBrandingContext(),
-                    firstName: data.user.username,
-                    changedAt: this.formatDateTime(data.changedAt),
-                    // Security: strip HTML tags from header-derived fields before
-                    // passing them into the Handlebars context (defence-in-depth).
-                    ipAddress: this.stripHtmlTags(data.ipAddress),
-                    location: this.stripHtmlTags(data.location),
-                    device: this.stripHtmlTags(data.device),
-                    browser: this.stripHtmlTags(data.browser),
-                    secureAccountUrl,
+            await this.mailerService.sendMail(
+                {
+                    to: recipient,
+                    subject: `Your ${appName} password has been changed`,
+                    template: 'password-changed',
+                    context: {
+                        ...this.getBrandingContext(),
+                        firstName: data.user.username,
+                        changedAt: this.formatDateTime(data.changedAt),
+                        // Security: strip HTML tags from header-derived fields before
+                        // passing them into the Handlebars context (defence-in-depth).
+                        ipAddress: this.stripHtmlTags(data.ipAddress),
+                        location: this.stripHtmlTags(data.location),
+                        device: this.stripHtmlTags(data.device),
+                        browser: this.stripHtmlTags(data.browser),
+                        secureAccountUrl,
+                    },
                 },
-            });
+                PERSONAL_MAIL,
+            );
         } catch (error) {
             this.logger.error(
-                `Failed to send password-changed email to ${data.user.email}`,
+                `Failed to send password-changed email to user ${data.user.id}`,
                 error?.stack ?? error,
             );
         }
@@ -348,28 +354,31 @@ export class MailService {
             if (!recipient) {
                 return;
             }
-            await this.mailerService.sendMail({
-                to: recipient,
-                subject: `New login to your ${appName} account`,
-                template: 'new-device-login',
-                context: {
-                    ...this.getBrandingContext(),
-                    firstName: data.user.username,
-                    loginTime: this.formatDateTime(data.loginTime),
-                    // Security: strip HTML tags from header-derived fields before
-                    // passing them into the Handlebars context (defence-in-depth).
-                    device: this.stripHtmlTags(data.device),
-                    browser: this.stripHtmlTags(data.browser),
-                    location: this.stripHtmlTags(data.location),
-                    ipAddress: this.stripHtmlTags(data.ipAddress),
-                    verifyUrl,
-                    verifyToken: data.verifyToken,
-                    secureAccountUrl,
+            await this.mailerService.sendMail(
+                {
+                    to: recipient,
+                    subject: `New login to your ${appName} account`,
+                    template: 'new-device-login',
+                    context: {
+                        ...this.getBrandingContext(),
+                        firstName: data.user.username,
+                        loginTime: this.formatDateTime(data.loginTime),
+                        // Security: strip HTML tags from header-derived fields before
+                        // passing them into the Handlebars context (defence-in-depth).
+                        device: this.stripHtmlTags(data.device),
+                        browser: this.stripHtmlTags(data.browser),
+                        location: this.stripHtmlTags(data.location),
+                        ipAddress: this.stripHtmlTags(data.ipAddress),
+                        verifyUrl,
+                        verifyToken: data.verifyToken,
+                        secureAccountUrl,
+                    },
                 },
-            });
+                PERSONAL_MAIL,
+            );
         } catch (error) {
             this.logger.error(
-                `Failed to send new-device-login email to ${data.user.email}`,
+                `Failed to send new-device-login email to user ${data.user.id}`,
                 error?.stack ?? error,
             );
         }
@@ -388,22 +397,25 @@ export class MailService {
             if (!recipient) {
                 return;
             }
-            await this.mailerService.sendMail({
-                to: recipient,
-                subject: 'Confirm account deletion',
-                template: 'account-deletion',
-                context: {
-                    ...this.getBrandingContext(),
-                    firstName: data.user.username,
-                    deleteUrl,
-                    deleteToken: data.deleteToken,
-                    keepAccountUrl,
-                    expiresIn: data.expiresIn || '24 hours',
+            await this.mailerService.sendMail(
+                {
+                    to: recipient,
+                    subject: 'Confirm account deletion',
+                    template: 'account-deletion',
+                    context: {
+                        ...this.getBrandingContext(),
+                        firstName: data.user.username,
+                        deleteUrl,
+                        deleteToken: data.deleteToken,
+                        keepAccountUrl,
+                        expiresIn: data.expiresIn || '24 hours',
+                    },
                 },
-            });
+                PERSONAL_MAIL,
+            );
         } catch (error) {
             this.logger.error(
-                `Failed to send account-deletion email to ${data.user.email}`,
+                `Failed to send account-deletion email to user ${data.user.id}`,
                 error?.stack ?? error,
             );
         }
@@ -415,30 +427,33 @@ export class MailService {
     @OnEvent(MemberInvitedEvent.EVENT_NAME)
     async sendMemberInvitation(data: MemberInvitedEvent): Promise<void> {
         try {
-            await this.mailerService.sendMail({
-                to: data.invitee.email,
-                subject: `You've been invited to collaborate on ${data.work.name}`,
-                template: 'member-invitation',
-                context: {
-                    ...this.getBrandingContext(),
-                    inviteeName: data.invitee.username,
-                    inviterName: data.inviter.username,
-                    // The member-invitation template renders {{directoryName}}/
-                    // {{directoryUrl}} (legacy naming for the invited Work). The
-                    // context previously passed workName/workUrl, leaving those
-                    // template vars undefined — and with Handlebars strict mode
-                    // (mail.module.ts) that THROWS, so the invitation email
-                    // silently failed to send. Provide both names.
-                    workName: data.work.name,
-                    workUrl: data.workUrl,
-                    directoryName: data.work.name,
-                    directoryUrl: data.workUrl,
-                    roleName: this.formatRoleName(data.role),
+            await this.mailerService.sendMail(
+                {
+                    to: data.invitee.email,
+                    subject: `You've been invited to collaborate on ${data.work.name}`,
+                    template: 'member-invitation',
+                    context: {
+                        ...this.getBrandingContext(),
+                        inviteeName: data.invitee.username,
+                        inviterName: data.inviter.username,
+                        // The member-invitation template renders {{directoryName}}/
+                        // {{directoryUrl}} (legacy naming for the invited Work). The
+                        // context previously passed workName/workUrl, leaving those
+                        // template vars undefined — and with Handlebars strict mode
+                        // (mail.module.ts) that THROWS, so the invitation email
+                        // silently failed to send. Provide both names.
+                        workName: data.work.name,
+                        workUrl: data.workUrl,
+                        directoryName: data.work.name,
+                        directoryUrl: data.workUrl,
+                        roleName: this.formatRoleName(data.role),
+                    },
                 },
-            });
+                PERSONAL_MAIL,
+            );
         } catch (error) {
             this.logger.error(
-                `Failed to send member-invitation email to ${data.invitee.email}`,
+                `Failed to send member-invitation email to user ${data.invitee.id}`,
                 error?.stack ?? error,
             );
         }
@@ -455,26 +470,29 @@ export class MailService {
         }
         try {
             const isOwnerClaim = data.role === OWNER_CLAIM_ROLE;
-            await this.mailerService.sendMail({
-                to: data.recipientEmail,
-                subject: isOwnerClaim
-                    ? `Claim ownership of ${data.work.name}`
-                    : `You've been invited to ${data.work.name}`,
-                template: 'work-invitation-claim',
-                context: {
-                    ...this.getBrandingContext(),
-                    workName: data.work.name,
-                    inviterName: data.inviter.username,
-                    roleName: this.formatRoleName(data.role),
-                    claimUrl: data.claimUrl,
-                    expiresAtFormatted: this.formatDateTime(data.expiresAt),
-                    isOwnerClaim,
-                    expectedProviderUsername: data.expectedProviderUsername,
+            await this.mailerService.sendMail(
+                {
+                    to: data.recipientEmail,
+                    subject: isOwnerClaim
+                        ? `Claim ownership of ${data.work.name}`
+                        : `You've been invited to ${data.work.name}`,
+                    template: 'work-invitation-claim',
+                    context: {
+                        ...this.getBrandingContext(),
+                        workName: data.work.name,
+                        inviterName: data.inviter.username,
+                        roleName: this.formatRoleName(data.role),
+                        claimUrl: data.claimUrl,
+                        expiresAtFormatted: this.formatDateTime(data.expiresAt),
+                        isOwnerClaim,
+                        expectedProviderUsername: data.expectedProviderUsername,
+                    },
                 },
-            });
+                PERSONAL_MAIL,
+            );
         } catch (error) {
             this.logger.error(
-                `Failed to send work-invitation email to ${data.recipientEmail}`,
+                `Failed to send work-invitation email for work ${data.work.id}`,
                 error?.stack ?? error,
             );
         }
@@ -549,33 +567,36 @@ export class MailService {
                     ? `[${appName}] Budget cap reached for ${context.workName}`
                     : `[${appName}] Budget at ${context.threshold}% for ${context.workName}`;
 
-            await this.mailerService.sendMail({
-                to: recipient,
-                subject,
-                template: 'budget-alert',
-                context: {
-                    ...this.getBrandingContext(),
-                    firstName: recipientName,
-                    workName: context.workName,
-                    scopeLabel: context.scopeLabel,
-                    pluginId: context.pluginId,
-                    capability: context.capability,
-                    thresholdIcon,
-                    thresholdTitle: titleByThreshold[context.threshold],
-                    thresholdSubtitle: subtitleByThreshold[context.threshold],
-                    spentLabel: formatCents(context.currentSpendCents),
-                    capLabel: formatCents(context.capCents),
-                    percentLabel: `${percent}%`,
-                    progressWidth: `${Math.min(100, percent)}%`,
-                    progressColor,
-                    periodLabel: context.periodLabel,
-                    actionGuidance,
-                    settingsUrl: context.settingsUrl,
+            await this.mailerService.sendMail(
+                {
+                    to: recipient,
+                    subject,
+                    template: 'budget-alert',
+                    context: {
+                        ...this.getBrandingContext(),
+                        firstName: recipientName,
+                        workName: context.workName,
+                        scopeLabel: context.scopeLabel,
+                        pluginId: context.pluginId,
+                        capability: context.capability,
+                        thresholdIcon,
+                        thresholdTitle: titleByThreshold[context.threshold],
+                        thresholdSubtitle: subtitleByThreshold[context.threshold],
+                        spentLabel: formatCents(context.currentSpendCents),
+                        capLabel: formatCents(context.capCents),
+                        percentLabel: `${percent}%`,
+                        progressWidth: `${Math.min(100, percent)}%`,
+                        progressColor,
+                        periodLabel: context.periodLabel,
+                        actionGuidance,
+                        settingsUrl: context.settingsUrl,
+                    },
                 },
-            });
+                PERSONAL_MAIL,
+            );
         } catch (error) {
             this.logger.error(
-                `Failed to send budget-alert email to ${toEmail}`,
+                `Failed to send budget-alert email (threshold ${context.threshold})`,
                 error?.stack ?? error,
             );
         }
@@ -610,25 +631,28 @@ export class MailService {
                 timeZone: 'UTC',
             }).format(context.trialEnd);
             const title = `Your free trial ends on ${dateLabel}`;
-            await this.mailerService.sendMail({
-                to: recipient,
-                subject: `[${appName}] ${title}`,
-                template: 'notification',
-                context: {
-                    ...this.getBrandingContext(),
-                    firstName: recipientName,
-                    title,
-                    message:
-                        `Your ${planName} free trial ends on ${dateLabel}. On that date the card you ` +
-                        `added at checkout is charged for the plan and billing period you chose, and the ` +
-                        `plan continues without interruption. If you do not want to continue, cancel ` +
-                        `from Settings → Billing before then and you will not be charged.`,
-                    eventTitle: 'Billing',
-                    actionUrl: toWebAppLink(webAppUrl, '/settings/billing'),
-                    actionLabel: 'Manage billing',
-                    settingsUrl: toWebAppLink(webAppUrl, '/settings/billing') ?? webAppUrl,
+            await this.mailerService.sendMail(
+                {
+                    to: recipient,
+                    subject: `[${appName}] ${title}`,
+                    template: 'notification',
+                    context: {
+                        ...this.getBrandingContext(),
+                        firstName: recipientName,
+                        title,
+                        message:
+                            `Your ${planName} free trial ends on ${dateLabel}. On that date the card you ` +
+                            `added at checkout is charged for the plan and billing period you chose, and the ` +
+                            `plan continues without interruption. If you do not want to continue, cancel ` +
+                            `from Settings → Billing before then and you will not be charged.`,
+                        eventTitle: 'Billing',
+                        actionUrl: toWebAppLink(webAppUrl, '/settings/billing'),
+                        actionLabel: 'Manage billing',
+                        settingsUrl: toWebAppLink(webAppUrl, '/settings/billing') ?? webAppUrl,
+                    },
                 },
-            });
+                PERSONAL_MAIL,
+            );
             return true;
         } catch (error) {
             this.logger.error(
@@ -692,9 +716,9 @@ export class MailService {
             },
         };
         if (options.strict) {
-            await this.mailerService.sendMail(mail, { strict: true });
+            await this.mailerService.sendMail(mail, { ...PERSONAL_MAIL, strict: true });
         } else {
-            await this.mailerService.sendMail(mail);
+            await this.mailerService.sendMail(mail, PERSONAL_MAIL);
         }
         return true;
     }

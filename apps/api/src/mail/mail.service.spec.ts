@@ -42,6 +42,7 @@ import {
     UserMagicLinkRequestedEvent,
     UserNewDeviceLoginEvent,
     UserPasswordChangedEvent,
+    WorkInvitationIssuedEvent,
 } from '../events';
 import type { MailerService } from './providers/mailer.service';
 
@@ -153,6 +154,136 @@ describe('MailService (listener layer)', () => {
                 expect(logged).not.toContain('alice');
             },
         );
+    });
+
+    describe('the other e-mails keep the address out of the mail log', () => {
+        const LINK = 'https://app.test/link';
+        const WORK = { id: 'work-1', name: 'Harbor Notes', slug: 'harbor-notes' } as any;
+        const BUDGET = {
+            workName: 'Harbor Notes',
+            scopeLabel: 'Work-wide',
+            pluginId: null,
+            capability: 'ai-provider',
+            threshold: '90' as const,
+            currentSpendCents: 9000,
+            capCents: 10000,
+            currency: 'usd',
+            periodLabel: 'December 2026',
+            settingsUrl: LINK,
+        };
+        it.each([
+            [
+                'password-changed',
+                (s: MailService) =>
+                    s.sendPasswordChanged(new UserPasswordChangedEvent(fakeUser(), new Date())),
+            ],
+            [
+                'new-device-login',
+                (s: MailService) =>
+                    s.sendNewDeviceAlert(
+                        new UserNewDeviceLoginEvent(
+                            fakeUser(),
+                            new Date(),
+                            'Mac',
+                            'Firefox',
+                            'Lisbon',
+                            '203.0.113.7',
+                            't',
+                        ),
+                    ),
+            ],
+            [
+                'account-deletion',
+                (s: MailService) =>
+                    s.sendAccountDeletionConfirmation(
+                        new UserAccountDeletionEvent(fakeUser(), 't', LINK, LINK),
+                    ),
+            ],
+            [
+                'member-invitation',
+                (s: MailService) =>
+                    s.sendMemberInvitation(
+                        new MemberInvitedEvent(
+                            fakeUser(),
+                            fakeUser({ id: 'inviter-1', email: 'inviter@test.example' }),
+                            WORK,
+                            'editor',
+                            LINK,
+                        ),
+                    ),
+            ],
+            [
+                'work-invitation',
+                (s: MailService) =>
+                    s.sendWorkInvitation(
+                        new WorkInvitationIssuedEvent(
+                            fakeUser({ id: 'inviter-1', email: 'inviter@test.example' }),
+                            WORK,
+                            'editor',
+                            LINK,
+                            'recipient@test.example',
+                            new Date(),
+                            null,
+                        ),
+                    ),
+            ],
+            [
+                'organization-invitation',
+                (s: MailService) =>
+                    s
+                        .sendOrganizationInvitation({
+                            recipientEmail: 'recipient@test.example',
+                            organizationName: 'Harbor Co',
+                            inviterName: 'alice',
+                            acceptUrl: LINK,
+                            expiresAt: new Date(),
+                        })
+                        .catch(() => undefined),
+            ],
+            [
+                'budget-alert',
+                (s: MailService) =>
+                    s.sendBudgetAlertEmail('recipient@test.example', 'alice', BUDGET),
+            ],
+            [
+                'trial-ending',
+                (s: MailService) =>
+                    s.sendTrialEndingEmail('recipient@test.example', 'alice', {
+                        planName: 'Pro',
+                        trialEnd: new Date(),
+                        lead: '7d',
+                    }),
+            ],
+        ])('the %s e-mail logs no address, and the send hides it', async (_label, send) => {
+            mailer.sendMail.mockRejectedValueOnce(new Error('smtp down'));
+
+            await send(service);
+
+            expect(mailer.sendMail.mock.calls[0][1]).toEqual({ redactRecipient: true });
+            const logged = JSON.stringify(errorSpy.mock.calls);
+            expect(logged).not.toContain('recipient@test.example');
+            expect(logged).not.toContain('inviter@test.example');
+        });
+
+        it('the notification e-mail hides the address, also when a refusal must throw', async () => {
+            const context = {
+                title: 'Build finished',
+                message: 'Done.',
+                eventTitle: 'Builds',
+                settingsPath: '/settings',
+            };
+
+            await service.sendNotificationEmail('recipient@test.example', 'alice', context);
+            await service.sendNotificationEmail('recipient@test.example', 'alice', context, {
+                strict: true,
+            });
+
+            expect(mailer.sendMail.mock.calls[0][1]).toEqual({ redactRecipient: true });
+            expect(mailer.sendMail.mock.calls[1][1]).toEqual({
+                redactRecipient: true,
+                strict: true,
+            });
+        });
     });
 
     describe('sendSignupConfirmation (UserCreatedEvent)', () => {
@@ -313,7 +444,7 @@ describe('MailService (listener layer)', () => {
             );
             await expect(service.sendPasswordChanged(event)).resolves.toBeUndefined();
             expect(errorSpy).toHaveBeenCalledWith(
-                expect.stringContaining('Failed to send password-changed email to d@x.test'),
+                expect.stringContaining('Failed to send password-changed email to user user-1'),
                 expect.anything(),
             );
         });
@@ -435,7 +566,7 @@ describe('MailService (listener layer)', () => {
                 ),
             ).resolves.toBeUndefined();
             expect(errorSpy).toHaveBeenCalledWith(
-                expect.stringContaining('Failed to send new-device-login email to f@x.test'),
+                expect.stringContaining('Failed to send new-device-login email to user user-1'),
                 expect.anything(),
             );
         });
@@ -492,7 +623,7 @@ describe('MailService (listener layer)', () => {
                 ),
             ).resolves.toBeUndefined();
             expect(errorSpy).toHaveBeenCalledWith(
-                expect.stringContaining('Failed to send account-deletion email to g@x.test'),
+                expect.stringContaining('Failed to send account-deletion email to user user-1'),
                 expect.anything(),
             );
         });
@@ -526,6 +657,7 @@ describe('MailService (listener layer)', () => {
                         workUrl: 'https://app.test/works/w1/members?token=invite',
                     }),
                 }),
+                { redactRecipient: true },
             );
         });
 
@@ -565,22 +697,22 @@ describe('MailService (listener layer)', () => {
             expect(mailer.sendMail.mock.calls[0][0].context.roleName).toBe('');
         });
 
-        it('logs error against invitee email when mailer rejects', async () => {
+        it('logs error against the invitee when mailer rejects', async () => {
             mailer.sendMail.mockRejectedValueOnce(new Error('boom'));
             const event = new MemberInvitedEvent(
-                fakeUser({ email: 'invitee@x.test' }),
-                fakeUser({ email: 'inviter@x.test' }),
+                fakeUser({ id: 'invitee-1', email: 'invitee@x.test' }),
+                fakeUser({ id: 'inviter-1', email: 'inviter@x.test' }),
                 { name: 'X' } as any,
                 'viewer',
                 'https://app.test/x',
             );
             await expect(service.sendMemberInvitation(event)).resolves.toBeUndefined();
-            // Logged against the INVITEE's email (the recipient), NOT the
-            // inviter's — pinned because a future refactor that "improves"
-            // logging by using the inviter would silently lose the routing
-            // signal that ops engineers grep for.
+            // Logged against the INVITEE (the recipient), NOT the inviter —
+            // pinned because a future refactor that "improves" logging by
+            // using the inviter would silently lose the routing signal that
+            // ops engineers grep for. The address itself stays out of the log.
             expect(errorSpy).toHaveBeenCalledWith(
-                'Failed to send member-invitation email to invitee@x.test',
+                'Failed to send member-invitation email to user invitee-1',
                 expect.anything(),
             );
         });
