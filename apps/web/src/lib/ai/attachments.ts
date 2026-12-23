@@ -32,6 +32,7 @@ const BLOCK_START = `${BLOCK_LABEL}\n\`\`\`attachments\n`;
 const BLOCK_END = '\n```';
 
 /** How messages of May 2026 listed their files, without a fence. */
+const FIRST_BLOCK_LABEL = 'Attached files:';
 const FIRST_BLOCK =
     /(?:^|\n\n)Attached files:\n((?:- .+ — (?:\/api\/uploads\/|https:\/\/github\.com\/)\S+\n?)+)$/;
 
@@ -103,6 +104,29 @@ const STORAGE_NAME = /^(?:[a-f0-9]{64}(?:\.\w+)?|[a-f0-9]{57}\.\.\.)$/;
 /** The name a person gave the file. Null for the name of the storage, which says nothing. */
 export function readableFileName(name: string): string | null {
     return STORAGE_NAME.test(name) ? null : name;
+}
+
+function startOfLabel(title: string): number {
+    const whole = Math.max(
+        title.lastIndexOf(BLOCK_LABEL),
+        title.lastIndexOf(`${FIRST_BLOCK_LABEL} - `),
+    );
+    if (whole !== -1 || !title.endsWith('...')) return whole;
+    const shortened = title.slice(0, -'...'.length);
+    const start = shortened.lastIndexOf('Attach');
+    const isLabel = start !== -1 && BLOCK_LABEL.startsWith(shortened.slice(start));
+    return isLabel ? start : -1;
+}
+
+/**
+ * The title of a conversation as a person reads it. Older titles were made from the
+ * stored text, on one line and cut at 60 characters, so the block can be in there too.
+ */
+export function readableTitle(title: string | null | undefined): string | null {
+    if (!title) return null;
+    const start = startOfLabel(title);
+    const text = start === -1 ? title : title.slice(0, start);
+    return readableFileName(text.trim()) || null;
 }
 
 /**

@@ -3,6 +3,7 @@ import {
     attachmentUploadIds,
     formatAttachmentsBlock,
     readableFileName,
+    readableTitle,
     splitAttachmentsBlock,
     type ChatAttachmentRef,
 } from './attachments';
@@ -147,5 +148,45 @@ describe('the name of the storage', () => {
     it('is no name for a person', () => {
         expect(readableFileName(`${SHA}.png`)).toBeNull();
         expect(readableFileName('garden-plan.png')).toBe('garden-plan.png');
+    });
+});
+
+describe('readableTitle', () => {
+    /** As the chat makes it from the first message. */
+    const titleOf = (text: string) => {
+        const line = text.replace(/\s+/g, ' ').trim();
+        return line.length <= 60 ? line : `${line.substring(0, 57)}...`;
+    };
+
+    it.each([5, 20, 44, 50])('drops the block behind a text of %d characters', (length) => {
+        const text = 'Plan my garden for spring and summer with many flowers please'.slice(
+            0,
+            length,
+        );
+        const title = titleOf(`${text}${formatAttachmentsBlock([PLAN])}`);
+        const shown = readableTitle(title) ?? '';
+        expect(shown).not.toContain('Attached');
+        expect(text.startsWith(shown.trim())).toBe(true);
+    });
+
+    it('drops the first form of the block', () => {
+        expect(readableTitle('Plan my garden Attached files: - plan.png (image/png) — /...')).toBe(
+            'Plan my garden',
+        );
+    });
+
+    it('has nothing to show for a file sent alone', () => {
+        expect(readableTitle(titleOf(`${SHA}.png`))).toBeNull();
+        expect(readableTitle(titleOf(formatAttachmentsBlock([PLAN])))).toBeNull();
+        expect(readableTitle(null)).toBeNull();
+    });
+
+    it.each([
+        'Plan my garden',
+        'Attached is my plan',
+        'Which files are Attached files?',
+        'Wait...',
+    ])('keeps "%s"', (title) => {
+        expect(readableTitle(title)).toBe(title);
     });
 });
