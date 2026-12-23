@@ -13699,7 +13699,7 @@
                     "byEnabled": "по активиране",
                     "byRead": "по прочитане",
                     "byDomainType": "по отрасъл",
-                    "byDeployProvider": "по доставчик на разполагане",
+                    "byDeployProvider": "по доставчик за разполагане",
                     "byTemplate": "по шаблон на сайта",
                     "byPlugin": "по плъгин",
                     "byField": "по {field}",

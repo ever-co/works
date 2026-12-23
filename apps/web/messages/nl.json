@@ -13459,7 +13459,7 @@
                     "byEnabled": "per activering",
                     "byRead": "per leesstatus",
                     "byDomainType": "per branche",
-                    "byDeployProvider": "per deploymentprovider",
+                    "byDeployProvider": "per deploy-provider",
                     "byTemplate": "per websitesjabloon",
                     "byPlugin": "per plug-in",
                     "byField": "per {field}",
