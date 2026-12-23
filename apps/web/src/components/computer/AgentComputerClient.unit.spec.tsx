@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { act, render, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import type { ComputerNodeOption } from '@ever-works/contracts';
 import { AgentComputerClient, type AgentComputerClientProps } from './AgentComputerClient';
 
@@ -234,6 +234,22 @@ describe('AgentComputerClient — states shown instead of a picture (no view is 
             },
         });
         expect(screen.getByTestId('computer-stopped')).toHaveTextContent('Maintenance');
+    });
+});
+
+describe('AgentComputerClient — the side its computer list opens to', () => {
+    it('opens back into the page from the header, where the button is at the end', () => {
+        renderClient({ nodes: [node({ status: 'offline', servableChannels: [] })] });
+        fireEvent.click(screen.getByTestId('computer-node-picker-trigger'));
+
+        expect(screen.getByTestId('computer-node-picker')).toHaveClass('end-0');
+    });
+
+    it('opens from the start in the strip of a live view', () => {
+        renderClient({}, vi.fn(() => new Promise(() => {})) as unknown as typeof fetch);
+        fireEvent.click(screen.getByTestId('computer-node-picker-trigger'));
+
+        expect(screen.getByTestId('computer-node-picker')).toHaveClass('start-0');
     });
 });
 
