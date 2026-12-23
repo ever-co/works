@@ -71,7 +71,7 @@ The Bluesky connector's `appPassword` field is for a Bluesky **app password**. T
 ## How to enable a connector
 
 1. Open **Sidebar → Plugins** (`/plugins`), or go straight to **Settings → Plugins → Connectors** (`/settings/plugins/connector`). Filter with **Search plugins…** if the catalog is long.
-2. Press **Enable** on the connector's card. A dialog opens carrying the **Also enable for all works** checkbox — leave it ticked so your Works actually run the plugin, then press **Enable** again to commit. See [Plugins](./plugins.md#account-level-vs-work-level) for why account-level _on_ does not cascade on its own.
+2. Press **Enable** on the connector's card. A dialog opens carrying the **Also enable for all Works** checkbox — leave it ticked so your Works actually run the plugin, then press **Enable** again to commit. See [Plugins](./plugins.md#account-level-vs-work-level) for why account-level _on_ does not cascade on its own.
 3. Open the connector's settings form, paste the credentials from the table above, and press **Save Settings**.
 4. Scope the sweep while you are there. `eventChannelIds`, `teamIds`, `databaseIds`, `projectKeys`, `objectTypes`, `entityTypes`, `driveFolderIds`, `calendarIds` and `surfaces` all narrow what gets pulled — an empty value usually means "everything", which is rarely what you want on a large workspace.
 5. Wait for the next sweep. The `event-ingest-tick` cron runs **every 5 minutes**; there is no "sync now" button.

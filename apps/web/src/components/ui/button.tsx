@@ -45,11 +45,15 @@ const buttonVariants = {
 
 /** Control heights aligned with the Input (h-8/h-9) and Select (h-8/h-9) primitives. */
 const buttonSizes = {
-    sm: 'h-8 px-3 text-xs',
-    md: 'h-9 px-4 text-sm',
-    lg: 'h-11 px-6 text-base',
+    sm: 'h-8 px-3 text-xs in-data-dialog-footer:min-h-8',
+    md: 'h-9 px-4 text-sm in-data-dialog-footer:min-h-9',
+    lg: 'h-11 px-6 text-base in-data-dialog-footer:min-h-11',
     icon: 'p-2',
 };
+
+/** A label wider than its dialog takes a second line there. A label that fits keeps the button's height. */
+const IN_DIALOG_FOOTER =
+    'in-data-dialog-footer:h-auto in-data-dialog-footer:max-w-full in-data-dialog-footer:py-1 in-data-dialog-footer:whitespace-normal';
 
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     (
@@ -78,6 +82,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
                       'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30 dark:focus-visible:ring-white/20',
                       'disabled:opacity-50 disabled:cursor-not-allowed',
                       '[&_svg]:shrink-0',
+                      IN_DIALOG_FOOTER,
                       buttonVariants[variant],
                       buttonSizes[size],
                       fullWidth && 'w-full',

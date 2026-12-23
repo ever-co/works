@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { useLocale, useTranslations } from 'next-intl';
 import { Eye, EyeOff, Lock, AlertCircle, Info } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
@@ -38,6 +39,70 @@ import {
  * stays opaque per the P2.1 contract.
  */
 
+interface CredentialFieldText {
+    readonly label: string;
+    readonly description: string;
+}
+
+/**
+ * A text of the job runtime page in the page's language. A text the bundle does not hold yet, such
+ * as the field of a provider added later, shows the English its schema gives.
+ */
+function useJobRuntimeText() {
+    const t = useTranslations('dashboard.settings.jobRuntime');
+
+    return (key: string, english: string): string => {
+        const messageKey = key as never;
+        if (!t.has(messageKey)) {
+            return english;
+        }
+        return t(messageKey);
+    };
+}
+
+/** The banner that explains a mode of a provider, in the page's language. */
+export function useModeBannerText(
+    providerId: TenantJobRuntimeProviderId,
+    mode: TenantJobRuntimeMode,
+): string | undefined {
+    const text = useJobRuntimeText();
+    const englishBanner = JOB_RUNTIME_PROVIDER_MODE_BANNERS[providerId]?.[mode];
+    if (!englishBanner) {
+        return undefined;
+    }
+    return text(`${providerId}.banner.${mode}`, englishBanner);
+}
+
+/** The label and help a person sees for each credential field of a provider. */
+export function useCredentialFieldText(providerId: TenantJobRuntimeProviderId) {
+    const text = useJobRuntimeText();
+
+    return (field: JobRuntimeCredentialField): CredentialFieldText => {
+        const prefix = `${providerId}.fields.${field.name}`;
+        return {
+            label: text(`${prefix}Label`, field.label),
+            description: text(`${prefix}Helper`, field.description),
+        };
+    };
+}
+
+/**
+ * The labels a person sees for the named credential fields of a provider, listed the way the
+ * page's language lists things.
+ */
+export function useCredentialFieldList(providerId: TenantJobRuntimeProviderId) {
+    const fieldText = useCredentialFieldText(providerId);
+    const locale = useLocale();
+
+    return (names: readonly string[]): string => {
+        const fields = JOB_RUNTIME_CREDENTIAL_SCHEMAS[providerId] ?? [];
+        const named = fields.filter((field) => names.includes(field.name));
+        const labels = named.map((field) => fieldText(field).label);
+        const list = new Intl.ListFormat(locale, { style: 'long', type: 'conjunction' });
+        return list.format(labels);
+    };
+}
+
 interface JobRuntimeCredentialsFormProps {
     /** Selected provider; drives which fields render. */
     readonly providerId: TenantJobRuntimeProviderId;
@@ -74,17 +139,18 @@ export function JobRuntimeCredentialsForm({
     const hasSchema = allFields.length > 0;
     const isNoCredentialsProvider = PROVIDERS_WITHOUT_CREDENTIALS.has(providerId);
     const [revealed, setRevealed] = useState<Record<string, boolean>>({});
-
-    const banner = JOB_RUNTIME_PROVIDER_MODE_BANNERS[providerId]?.[mode];
+    const t = useTranslations('dashboard.settings.jobRuntime.credentials');
+    const fieldText = useCredentialFieldText(providerId);
+    const banner = useModeBannerText(providerId, mode);
 
     if (isNoCredentialsProvider) {
         return (
             <div className="flex items-start gap-2 p-3 bg-info/10 border border-info/20 rounded-lg">
                 <AlertCircle className="w-5 h-5 text-info flex-shrink-0 mt-0.5" />
                 <div className="text-sm text-text dark:text-text-dark space-y-1">
-                    <p className="font-medium">No tenant-supplied credentials</p>
+                    <p className="font-medium">{t('noTenantCredentialsTitle')}</p>
                     <p className="text-text-muted dark:text-text-muted-dark text-xs">
-                        This provider is operator-only — per-tenant credentials are not accepted.
+                        {t('noTenantCredentialsDescription')}
                     </p>
                 </div>
             </div>
@@ -96,8 +162,10 @@ export function JobRuntimeCredentialsForm({
             <div className="flex items-start gap-2 p-3 bg-warning/10 border border-warning/20 rounded-lg">
                 <AlertCircle className="w-5 h-5 text-warning flex-shrink-0 mt-0.5" />
                 <p className="text-sm text-text dark:text-text-dark">
-                    No credential schema registered for provider <code>{providerId}</code>. This
-                    provider may be operator-only.
+                    {t.rich('noSchema', {
+                        provider: providerId,
+                        code: (chunks) => <code>{chunks}</code>,
+                    })}
                 </p>
             </div>
         );
@@ -133,6 +201,7 @@ export function JobRuntimeCredentialsForm({
                 <CredentialField
                     key={field.name}
                     field={field}
+                    text={fieldText(field)}
                     required={isFieldRequired(field, mode)}
                     value={values[field.name] ?? ''}
                     revealed={revealed[field.name] ?? false}
@@ -147,6 +216,8 @@ export function JobRuntimeCredentialsForm({
 
 interface CredentialFieldProps {
     readonly field: JobRuntimeCredentialField;
+    /** The field's label and help in the page's language. */
+    readonly text: CredentialFieldText;
     /** Mode-resolved requiredness (parent computes via `isFieldRequired`). */
     readonly required: boolean;
     readonly value: string;
@@ -158,6 +229,7 @@ interface CredentialFieldProps {
 
 function CredentialField({
     field,
+    text,
     required,
     value,
     revealed,
@@ -165,13 +237,18 @@ function CredentialField({
     onChange,
     compact,
 }: CredentialFieldProps) {
+    const t = useTranslations('dashboard.settings.jobRuntime.credentials');
+    let revealLabel = t('revealSecret');
+    if (revealed) {
+        revealLabel = t('hideSecret');
+    }
     const labelRow = (
         <div className="flex items-center justify-between mb-1.5">
             <label className="flex items-center gap-1.5 text-sm font-medium text-text dark:text-text-dark">
                 {field.secret && <Lock className="w-3.5 h-3.5 text-text-muted" aria-hidden />}
-                <span>{field.label}</span>
+                <span>{text.label}</span>
                 {required && (
-                    <span className="text-danger" aria-label="required">
+                    <span className="text-danger" aria-label={t('required')}>
                         *
                     </span>
                 )}
@@ -193,7 +270,7 @@ function CredentialField({
                     onChange={(e) => onChange(e.target.value)}
                     placeholder={field.placeholder}
                     rows={compact ? 4 : 6}
-                    helperText={field.description}
+                    helperText={text.description}
                     className="font-mono text-xs"
                     autoComplete="off"
                     spellCheck={false}
@@ -223,14 +300,14 @@ function CredentialField({
                         size="sm"
                         onClick={onToggleReveal}
                         className="absolute right-1 top-1/2 -translate-y-1/2 h-7 w-7 p-0"
-                        aria-label={revealed ? 'Hide secret' : 'Reveal secret'}
+                        aria-label={revealLabel}
                     >
                         {revealed ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                     </Button>
                 )}
             </div>
             <p className="mt-1.5 text-xs text-text-muted dark:text-text-muted-dark">
-                {field.description}
+                {text.description}
             </p>
         </div>
     );

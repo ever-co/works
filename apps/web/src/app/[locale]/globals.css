@@ -817,6 +817,23 @@ select:-webkit-autofill:focus {
     }
 }
 
+/* ─── Charts in a right-to-left page ───────────────────────────────────────────
+   A chart is drawn from left to right in every language and places its texts by their
+   left or right edge. SVG calls these edges `start` and `end`, and a right-to-left page
+   swaps them, so the numbers beside a chart covered its first bars. */
+[dir='rtl'] .recharts-text[text-anchor='end'] {
+    text-anchor: start;
+}
+
+[dir='rtl'] .recharts-text[text-anchor='start'] {
+    text-anchor: end;
+}
+
+/* The chart sets the gap between a legend's square and its name inline, on the right. */
+[dir='rtl'] .recharts-legend-item .recharts-surface {
+    margin-inline: 0 4px !important;
+}
+
 /* ─── Meeting detail (`/meetings/[id]`) — summary generation ──────────────────
    The transcript ingest is ONE opaque round trip (store → summarize →
    remember → post), so there is no percentage to report. Everything below

@@ -470,7 +470,7 @@ export function SettingsLayoutClient({
                 </div>
 
                 {/* Content Area */}
-                <div className="flex-1 rounded-lg border border-border dark:border-border-dark">
+                <div className="min-w-0 flex-1 rounded-lg border border-border dark:border-border-dark">
                     <div className="p-6">{children}</div>
                 </div>
             </div>
